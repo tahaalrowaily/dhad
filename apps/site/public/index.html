@@ -601,7 +601,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
       show('جارٍ البحث…',true);
       fetch(apiBase.replace(/\/$/,"")+"/api/verify?text="+encodeURIComponent(q.value)).then(function(r){return r.json();}).then(function(d){
         if(!d.found){show('<p><b>لم يُعثر عليه في أي مصدر مُدرج.</b></p><p class="note">هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن.</p>');return;}
-        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span><span class="pill p-ok">فُحص آلياً</span></div><div class="verse">'+esc(m.display)+'</div><div class="note" style="font-family:var(--f-mono);direction:ltr;text-align:right">'+esc(m.id)+'</div>';}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
+        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span>'+(m.label==="checked"?'<span class="pill p-ok">فُحص آلياً</span>':'<span class="pill p-lapis">من مصدر مُدرج</span>')+'</div><div class="verse">'+esc(m.display)+'</div><div class="note" style="font-family:var(--f-mono);direction:ltr;text-align:right">'+esc(m.id)+'</div>';}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
       }).catch(function(){show('<p style="color:var(--bad)">تعذّر الوصول إلى الخادم. حاول مرة أخرى.</p>');});
       return;
     }

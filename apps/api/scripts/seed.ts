@@ -14,7 +14,7 @@ export function seedSql(d: any): string {
     out.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, ${q(t.section)}, ${q(JSON.stringify(task))}, ${Number(price)}, ${q(d.data_version)});`);
   }
   for (const x of d.quotes ?? []) {
-    out.push(`INSERT OR REPLACE INTO quotes (id, kind, display, text_key, source) VALUES (${q(x.id)}, ${q(x.kind)}, ${q(x.display)}, ${q(matchKey(x.display))}, ${q(x.source)});`);
+    out.push(`INSERT OR REPLACE INTO quotes (id, kind, display, text_key, source, label) VALUES (${q(x.id)}, ${q(x.kind)}, ${q(x.display)}, ${q(matchKey(x.display))}, ${q(x.source)}, ${q(x.label ?? "checked")});`);
   }
   return out.join("\n") + "\n";
 }

@@ -12,7 +12,7 @@
     "node": ">=23.6"
   },
   "scripts": {
-    "test": "node --test \"packages/core/test/*.test.ts\" \"apps/api/test/*.test.ts\"",
+    "test": "node --test \"packages/core/test/*.test.ts\" \"apps/api/test/*.test.ts\" \"tools/test/*.test.ts\"",
     "dhad": "node packages/cli/src/dhad.ts"
   }
 }

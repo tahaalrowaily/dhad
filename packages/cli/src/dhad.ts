@@ -52,6 +52,7 @@ async function api(path: string, init: RequestInit = {}): Promise<any> {
 }
 
 function printVerdict(v: { verdict: string; reason?: string; checker: string; output?: unknown }) {
+  if (v.verdict !== "ACCEPTED") process.exitCode = 1; // so agents can rely on the exit code
   console.log(`${v.verdict}  (${v.checker})`);
   if (v.reason) console.log(`reason: ${v.reason}`);
   const out = v.output as any;

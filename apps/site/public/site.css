@@ -1,0 +1,65 @@
+/* Shared look for the content pages: manuscript paper, lapis ink, gold rulings.
+   Each content type adds its own layout on top (poems: diwan; later books, lexicon, grammar). */
+:root{
+  --paper:#F6F2E9; --sheet:#FFFDF8; --ink:#1F1A14; --ink-2:#5D554B; --rule:#E2D9C7;
+  --lapis:#1E4C8F; --lapis-soft:#E8EEF8; --gold:#A47A2C; --gold-soft:#F3EAD6;
+  --ok:#2E6A39; --ok-soft:#E4EFE2; --warn:#875811; --warn-soft:#F5EAD3; --bad:#9A2D2B; --bad-soft:#F6E2DF;
+  --f-display:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#13110D; --sheet:#1B1813; --ink:#ECE4D3; --ink-2:#A89E8D; --rule:#342E25;
+  --lapis:#8EB1EA; --lapis-soft:#1C283C; --gold:#CFA65B; --gold-soft:#2E2618;
+  --ok:#8FCB97; --ok-soft:#1D2D20; --warn:#E3B566; --warn-soft:#32281A; --bad:#E89B94; --bad-soft:#391F1D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13110D; --sheet:#1B1813; --ink:#ECE4D3; --ink-2:#A89E8D; --rule:#342E25;
+  --lapis:#8EB1EA; --lapis-soft:#1C283C; --gold:#CFA65B; --gold-soft:#2E2618;
+  --ok:#8FCB97; --ok-soft:#1D2D20; --warn:#E3B566; --warn-soft:#32281A; --bad:#E89B94; --bad-soft:#391F1D; color-scheme:dark}
+
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--lapis);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.4;text-wrap:balance;margin:0}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.note{font-size:.84rem;color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--lapis)}
+.brand span{font-size:.82rem;color:var(--ink-2)}
+nav ul{display:flex;gap:2px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.93rem}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:999px}
+nav a:hover{background:var(--paper)}
+nav a.active{color:var(--lapis);background:var(--lapis-soft)}
+nav a.cta{border:1px solid var(--lapis);color:var(--lapis);font-weight:500}
+
+.btn{font:inherit;font-weight:500;border-radius:6px;padding:8px 16px;cursor:pointer;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet)}
+.btn.ghost{background:transparent;color:var(--lapis)}
+.pill{display:inline-block;font-size:.78rem;font-weight:500;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+.p-lapis{background:var(--lapis-soft);color:var(--lapis)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-plain{border:1px solid var(--rule);color:var(--ink-2)}
+
+/* the ruled frame (jadwal) of manuscripts: gold outside, lapis inside */
+.jadwal{background:var(--sheet);border:1.5px solid var(--gold);padding:5px;border-radius:2px}
+.jadwal > .in{border:1px solid var(--lapis);padding:24px 28px}
+
+.crumbs{font-size:.85rem;color:var(--ink-2);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--ink-2)}
+.crumbs span[aria-hidden]{color:var(--rule)}
+
+footer{border-top:1px solid var(--rule);background:var(--sheet);padding-block:24px;font-size:.88rem;color:var(--ink-2);margin-top:56px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+
+@media (max-width:640px){.brand span{display:none}.jadwal > .in{padding:18px 16px}}

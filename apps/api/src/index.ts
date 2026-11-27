@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, scanHemistich, findMeters, feetArabic, matchKey, wordCount,
+  checkMeterSubmission, checkCitationSubmission, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -180,6 +180,77 @@ async function verifyQuote(env: Env, q: string) {
   return { found: true, matches: rows.results };
 }
 
+// A poem is one task, or several tasks named <poem>-c1, -c2… when a long poem was cut into parts.
+const poemIdOf = (taskId: string) => taskId.replace(/-c\d+$/, "");
+const collectionOf = (poemId: string) => {
+  const s = poemId.replace(/^meter\//, "");
+  return s.includes("/") ? s.slice(0, s.lastIndexOf("/")) : "examples";
+};
+
+/** The poem index of every meter collection: one entry per poem, parts merged. */
+async function listPoems(env: Env) {
+  const rows = await env.DB.prepare(
+    `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, json_array_length(t.payload, '$.lines') AS lines,
+            json_extract(t.payload, '$.lines[0].ajuz') AS first_ajuz,
+            (SELECT json_extract(s.result, '$.meter') FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 1) AS meter
+     FROM tasks t WHERE t.section = 'meter' ORDER BY t.id`,
+  ).all<any>();
+  const poems = new Map<string, any>();
+  for (const r of rows.results) {
+    const id = poemIdOf(r.id), meta = JSON.parse(r.poem ?? "{}");
+    const p = poems.get(id) ?? { id, collection: collectionOf(id), title: meta.title, poet: meta.poet, opening: meta.opening,
+      hint: meta.source_meter_hint ?? null, rhyme: rawiy(r.first_ajuz ?? ""), lines: 0, parts: 0, done: 0, meter: null as string | null };
+    p.lines += r.lines; p.parts++;
+    if (r.status === "done") p.done++;
+    if (r.meter) p.meter = r.meter;
+    poems.set(id, p);
+  }
+  const list = [...poems.values()].map((p) => ({ ...p, status: p.done === p.parts ? "done" : p.done ? "partial" : "open", meter_ar: p.meter ? METER_AR[p.meter] ?? p.meter : null }));
+  const collections = [...new Set(list.map((p) => p.collection))].map((c) => {
+    const ps = list.filter((p) => p.collection === c);
+    return { id: c, poet: ps[0]?.poet, poems: ps.length, lines: ps.reduce((a, p) => a + p.lines, 0), done: ps.filter((p) => p.status === "done").length };
+  });
+  return { collections, poems: list };
+}
+
+/** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
+async function poemDetail(env: Env, id: string) {
+  const rows = await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE section = 'meter' AND (id = ?1 OR instr(id, ?2) = 1) ORDER BY id")
+    .bind(id, id + "-c").all<{ id: string; status: string; payload: string }>();
+  if (!rows.results.length) return null;
+  const lines: any[] = [];
+  let poem: any = null, source: any = null, meter: string | null = null, rhyme: string | null = null;
+  const checkedBy: any[] = [];
+  for (const row of rows.results) {
+    const task = JSON.parse(row.payload);
+    poem ??= task.poem; source ??= task.source;
+    const acc = await env.DB.prepare("SELECT owner, model, result, output, checker, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(row.id).first<any>();
+    const result = acc ? JSON.parse(acc.result) : null, output = acc ? JSON.parse(acc.output ?? "{}") : null;
+    if (acc) { meter ??= result.meter; rhyme ??= output.rawiy; checkedBy.push({ owner: acc.owner, model: acc.model, checker: acc.checker, at: acc.created_at }); }
+    const feet = new Map((output?.lines ?? []).map((l: any) => [l.n, l]));
+    const un = new Map((output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
+    const vowelled = new Map((result?.lines ?? []).map((l: any) => [l.n, l]));
+    for (const l of task.lines) {
+      const v: any = vowelled.get(l.n), f: any = feet.get(l.n);
+      lines.push({
+        n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc,
+        ...(un.has(l.n) ? { unscannable: true, reason: un.get(l.n) } : {}),
+        ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
+      });
+    }
+  }
+  const done = rows.results.filter((r) => r.status === "done").length;
+  return {
+    id, collection: collectionOf(id), status: done === rows.results.length ? "done" : done ? "partial" : "open",
+    parts: rows.results.map((r) => ({ task: r.id, status: r.status === "done" ? "done" : "open" })),
+    poem, meter, meter_ar: meter ? METER_AR[meter] ?? meter : null, rhyme: rhyme ?? rawiy(lines[0]?.ajuz ?? ""),
+    lines, checked_by: checkedBy,
+    source: { ...source, url: `https://github.com/${source.repo}/blob/${source.commit}/${source.path}` },
+  };
+}
+
+const METER_AR: Record<string, string> = Object.fromEntries(METERS.map((m) => [m.key, m.ar]));
+
 function scanTool(sadr: string, ajuz: string) {
   const s = scanHemistich(sadr), a = scanHemistich(ajuz);
   const errors = [...s.errors, ...a.errors];
@@ -238,6 +309,12 @@ export default {
             (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week,
             (SELECT COUNT(*) FROM quotes) AS quotes`).first();
         return json({ tasks: r.results, ...live }, 200, { "cache-control": "public, max-age=30" });
+      }
+      if (p === "/api/poems") return json(await listPoems(env), 200, { "cache-control": "public, max-age=60" });
+      const pm = p.match(/^\/api\/poem\/(.+)$/);
+      if (pm) {
+        const out = await poemDetail(env, decodeURIComponent(pm[1]));
+        return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown poem.", 404);
       }
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.

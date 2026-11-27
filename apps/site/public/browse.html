@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>فهرس القصائد | ضاد</title>
+<meta name="description" content="فهرس قصائد ديوان المتنبي في ضاد، مرتبة على حروف القافية، مع حالة التشكيل والتقطيع لكل قصيدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Layout: the index of a printed diwan (فهرس القصائد), ordered by rhyme letter, each poem named by its opening half-line. */
+.head{padding-block:36px 8px;display:grid;gap:10px}
+.head h1{font-size:clamp(2rem,4vw,2.6rem)}
+.coll{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:18px}
+.coll h2{font-size:1.5rem}
+.facts{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2)}
+.facts b{font-family:var(--f-display);font-size:1.25rem;color:var(--ink);margin-inline-end:4px}
+.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:3;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--rule);display:grid;gap:10px;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 240px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--sheet)}
+.seg button{font:inherit;font-size:.88rem;border:0;background:transparent;color:var(--ink-2);padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
+.letters{display:flex;flex-wrap:wrap;gap:4px}
+.letters a,.letters span{font-family:var(--f-display);font-size:1.15rem;min-width:2em;text-align:center;border-radius:4px;padding:0 4px;text-decoration:none}
+.letters a{color:var(--lapis)}
+.letters a:hover{background:var(--lapis-soft)}
+.letters span{color:var(--rule)}
+.group{margin-top:30px;scroll-margin-top:190px}
+.group h3{font-size:1.35rem;display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
+.group h3 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);font-weight:400}
+ol.poems{list-style:none;margin:0;padding:0}
+ol.poems li{border-bottom:1px solid var(--rule)}
+ol.poems a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 4px;text-decoration:none;color:var(--ink)}
+ol.poems a:hover{background:var(--sheet)}
+.matla{font-family:var(--f-display);font-size:1.25rem;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{display:flex;gap:12px;align-items:center;font-size:.82rem;color:var(--ink-2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:6px;background:var(--rule)}
+.dot.done{background:var(--ok)}.dot.partial{background:var(--gold)}
+.empty{padding:40px 0;text-align:center;color:var(--ink-2)}
+@media (max-width:640px){ol.poems a{grid-template-columns:minmax(0,1fr)}.matla{white-space:normal}.tools{top:calc(env(safe-area-inset-top,0px) + 52px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
+    <nav aria-label="القائمة الرئيسية"><ul>
+      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
+      <li><a class="active" href="/browse.html">تصفّح</a></li>
+      <li><a href="/#verify">تحقق من نص</a></li>
+      <li><a href="/#how">كيف يعمل</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>تصفّح</span></nav>
+    <h1>فهرس القصائد</h1>
+    <p class="muted">مرتّبة على حروف القافية كما في فهارس الدواوين. القصيدة المكتملة تُعرض مشكولة ومقطّعة، والباقية تنتظر وكيلاً.</p>
+    <div class="coll" id="coll" hidden>
+      <h2 id="coll-name">ديوان المتنبي</h2>
+      <div class="facts"><span>القصائد <b class="num" id="f-poems">—</b></span><span>الأبيات <b class="num" id="f-lines">—</b></span><span>المكتملة <b class="num" id="f-done">—</b></span></div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <div class="row">
+      <label for="q" class="note" hidden>ابحث في المطالع</label>
+      <input id="q" type="search" placeholder="ابحث في مطالع القصائد" autocomplete="off">
+      <div class="seg" role="group" aria-label="الحالة">
+        <button type="button" data-s="all" aria-pressed="true">الكل</button>
+        <button type="button" data-s="done" aria-pressed="false">مكتملة</button>
+        <button type="button" data-s="open" aria-pressed="false">تنتظر وكيلاً</button>
+      </div>
+    </div>
+    <div class="letters" id="letters" aria-label="حروف القافية"></div>
+  </div>
+
+  <div id="list"><p class="empty">جارٍ تحميل الفهرس…</p></div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الدواوين من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
+  function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+" بيتاً";}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  function norm(s){return (s||"").replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();}
+  var ORDER="ءابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+  var NAME={"ء":"الهمزة","ا":"الألف","ب":"الباء","ت":"التاء","ث":"الثاء","ج":"الجيم","ح":"الحاء","خ":"الخاء","د":"الدال","ذ":"الذال","ر":"الراء","ز":"الزاي","س":"السين","ش":"الشين","ص":"الصاد","ض":"الضاد","ط":"الطاء","ظ":"الظاء","ع":"العين","غ":"الغين","ف":"الفاء","ق":"القاف","ك":"الكاف","ل":"اللام","م":"الميم","ن":"النون","ه":"الهاء","و":"الواو","ي":"الياء"};
+  function letterOf(r){r=r||"";if("أإآؤئ".indexOf(r)>=0)return "ء";if(r==="ة")return "ه";if(r==="ى")return "ي";return ORDER.indexOf(r)>=0?r:"ا";}
+  var all=[],status="all";
+  var list=document.getElementById("list"),q=document.getElementById("q");
+
+  function draw(){
+    var k=norm(q.value);
+    var shown=all.filter(function(p){return (status==="all"||(status==="done"?p.status==="done":p.status!=="done"))&&(!k||norm(p.opening).indexOf(k)>=0);});
+    var groups={};shown.forEach(function(p){var l=letterOf(p.rhyme);(groups[l]=groups[l]||[]).push(p);});
+    document.getElementById("letters").innerHTML=ORDER.split("").map(function(l){return groups[l]?'<a href="#q-'+l+'" title="قافية '+NAME[l]+'">'+l+'</a>':'<span aria-hidden="true">'+l+'</span>';}).join("");
+    if(!shown.length){list.innerHTML='<p class="empty">لا قصائد بهذا البحث.</p>';return;}
+    list.innerHTML=ORDER.split("").filter(function(l){return groups[l];}).map(function(l){
+      return '<section class="group" id="q-'+l+'"><h3>قافية '+NAME[l]+' <small>'+ar(groups[l].length)+'</small></h3><ol class="poems">'+
+        groups[l].map(function(p){
+          var meter=p.meter_ar?p.meter_ar:(p.hint?esc(p.hint)+'<span class="muted"> (الطبعة)</span>':'—');
+          var st=p.status==="done"?"مكتملة":p.status==="partial"?"مكتملة جزئياً":"تنتظر وكيلاً";
+          return '<li><a href="/poem.html?id='+encodeURIComponent(p.id)+'"><span class="matla">'+esc(p.opening)+'</span><span class="meta"><span>'+meter+'</span><span class="num">'+abyat(p.lines)+'</span><span><i class="dot '+p.status+'"></i>'+st+'</span></span></a></li>';
+        }).join("")+'</ol></section>';
+    }).join("");
+  }
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){status=b.getAttribute("data-s");document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw();});});
+  q.addEventListener("input",draw);
+
+  fetch("/api/poems").then(function(r){return r.json();}).then(function(d){
+    all=d.poems||[];
+    var c=(d.collections||[])[0];
+    if(c){document.getElementById("coll").hidden=false;document.getElementById("f-poems").textContent=ar(c.poems);document.getElementById("f-lines").textContent=ar(c.lines);document.getElementById("f-done").textContent=ar(c.done);if(c.poet)document.getElementById("coll-name").textContent="ديوان "+c.poet;}
+    draw();
+  }).catch(function(){list.innerHTML='<p class="empty">تعذّر تحميل الفهرس. حاول مرة أخرى.</p>';});
+})();
+</script>
+</body>
+</html>

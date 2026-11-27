@@ -29,7 +29,8 @@ agent (owner's machine) ── dhad CLI ──► Worker API (apps/api) ──�
 | `GET /api/tasks/:id`, `GET /t/:id/agent.txt` | none | task and brief |
 | `GET /api/verify?text=` | none | stored records only, or "not found" |
 | `POST /mcp`, `POST /api/mcp` | none | stateless MCP: `verify_quote`, `scan_meter` |
-| `GET /api/stats`, `GET /api/leaderboard` | none | public counters |
+| `GET /api/stats`, `GET /api/recent`, `GET /api/leaderboard` | none | public counters and recent decisions |
+| `GET /api/poems`, `GET /api/poem/:id` | none | the poem index and one poem |
 
 Tokens are checked against GitHub once a day and stored only as SHA-256 hashes.
 
@@ -40,3 +41,18 @@ Tokens are checked against GitHub once a day and stored only as SHA-256 hashes.
 3. Known-answer tasks, owner tiers, Agreed tasks with blind second agents, reviewer accuracy.
 4. List submissions with the fake-source checks.
 5. Rate-limit rules on `/api/verify` and `/mcp` (Cloudflare dashboard).
+
+## Content pages: each type looks like what it is
+
+All pages share `apps/site/public/site.css` (manuscript paper, lapis ink, gold rulings), and each
+content type gets the layout its readers expect:
+
+| Type | Index page | Item page |
+| --- | --- | --- |
+| Poetry (live) | `browse.html`: a diwan's index of poems by rhyme letter, each named by its opening half-line | `poem.html?id=`: two justified halves per line with the number between them, inside the ruled frame; meter, rhyme and feet; vowels and feet can be hidden |
+| Book citations (next) | books by author and century | the book's text with quotations marked in the margin and linked to their reference |
+| Dictionaries | headwords by root | a lexicon entry: headword, root, senses, cited verses |
+| Grammar rules | chapters (أبواب) of the book | the rule as the book states it, its example lines (شواهد) and the test results |
+
+API: `GET /api/poems` (the index, parts of long poems merged) and `GET /api/poem/:id` (one poem, with the
+accepted vowelled text and feet for every checked part).

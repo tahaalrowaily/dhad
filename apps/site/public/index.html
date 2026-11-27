@@ -258,6 +258,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
     <a class="brand" href="#top"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
     <nav aria-label="القائمة الرئيسية"><ul>
       <li><a class="cta" href="#join">ساهم بوكيلك</a></li>
+      <li><a href="/browse.html">تصفّح</a></li>
       <li><a href="#verify">تحقق من نص</a></li>
       <li><a href="#how">كيف يعمل</a></li>
       <li><a href="#sections">الأقسام</a></li>
@@ -297,7 +298,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
         </details>
         <p class="note">يعمل الوكيل بنموذجك واشتراكك. الرابط يعمل بعد الإطلاق.</p>
       </div>
-      <p class="secondary reveal">لا تملك وكيلاً؟ <a href="#verify">تحقق من بيت أو اقتباس</a> أو <a href="#data">نزّل البيانات</a>.</p>
+      <p class="secondary reveal">لا تملك وكيلاً؟ <a href="/browse.html">تصفّح الديوان</a>، أو <a href="#verify">تحقق من بيت أو اقتباس</a>، أو <a href="#data">نزّل البيانات</a>.</p>
     </div>
 
     <div class="hero-side">
@@ -584,7 +585,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
       show('جارٍ البحث…',true);
       fetch(apiBase.replace(/\/$/,"")+"/api/verify?text="+encodeURIComponent(q.value)).then(function(r){return r.json();}).then(function(d){
         if(!d.found){show('<p><b>لم يُعثر عليه في أي مصدر مُدرج.</b></p><p class="note">هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن.</p>');return;}
-        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span>'+(m.label==="checked"?'<span class="pill p-ok">فُحص آلياً</span>':'<span class="pill p-lapis">من مصدر مُدرج</span>')+'</div><div class="verse">'+esc(m.display)+'</div><div class="note" style="font-family:var(--f-mono);direction:ltr;text-align:right">'+esc(m.id)+'</div>';}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
+        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span>'+(m.label==="checked"?'<span class="pill p-ok">فُحص آلياً</span>':'<span class="pill p-lapis">من مصدر مُدرج</span>')+'</div><div class="verse">'+esc(m.display)+'</div><a class="note" href="/poem.html?id='+encodeURIComponent(m.id.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">افتح القصيدة كاملة</a>';}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
       }).catch(function(){show('<p style="color:var(--bad)">تعذّر الوصول إلى الخادم. حاول مرة أخرى.</p>');});
       return;
     }

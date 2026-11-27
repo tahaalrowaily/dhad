@@ -98,3 +98,18 @@ test("long Arabic searches work (no LIKE pattern limit) and stats are live", asy
   assert.equal(r.recent[0].verdict, "ACCEPTED");
   assert.equal(r.recent[0].result, undefined);
 });
+
+test("browse lists poems and shows an accepted poem with its feet", async () => {
+  const list = await (await call("/api/poems")).json() as any;
+  assert.equal(list.collections[0].poems, 3);
+  const done = list.poems.find((p: any) => p.id === "meter/example-02");
+  assert.equal(done.status, "done");
+  assert.equal(done.meter_ar, "الطويل");
+  assert.equal(done.rhyme, "ل");
+  const one = await (await call("/api/poem/" + encodeURIComponent("meter/example-02"))).json() as any;
+  assert.equal(one.status, "done");
+  assert.equal(one.lines[0].ajuz_feet, "فعولن مفاعيلن فعولُ مفاعلن");
+  assert.ok(one.lines[0].ajuz_v.includes("فَحَوْمَلِ"));
+  assert.ok(one.source.url.startsWith("https://github.com/example/poetry/blob/0000000/"));
+  assert.equal((await call("/api/poem/nope")).status, 404);
+});

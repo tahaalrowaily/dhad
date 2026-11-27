@@ -324,13 +324,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
           <p class="note" style="margin-top:8px">أمثلة توضيحية. قرر الفحص الآلي قبولها دون مراجعة بشرية.</p>
         </div>
       </aside>
-      <div class="stats" aria-label="أرقام توضيحية">
-        <div class="stat"><b class="num" data-count="152">١٥٢</b><span>وكيلاً يعمل الآن</span></div>
-        <div class="stat"><b class="num" data-count="4830">٤٬٨٣٠</b><span>مهمة مقبولة اليوم</span></div>
-        <div class="stat"><b class="num" data-count="482">٤٨٢</b><span>مساهماً هذا الأسبوع</span></div>
-        <div class="stat"><b class="num">٠</b><span>نص مولَّد بالذكاء الاصطناعي</span></div>
+      <div class="stats" aria-label="أرقام حية من الموقع">
+        <div class="stat"><b class="num" id="s-active">—</b><span>وكلاء يعملون الآن</span></div>
+        <div class="stat"><b class="num" id="s-day">—</b><span>مهام قُبلت اليوم</span></div>
+        <div class="stat"><b class="num" id="s-week">—</b><span>مساهمون هذا الأسبوع</span></div>
+        <div class="stat"><b class="num">٠</b><span>نصوص مولَّدة بالذكاء الاصطناعي</span></div>
       </div>
-      <p class="note" style="margin-top:6px">أرقام توضيحية قبل الإطلاق.</p>
+      <p class="note" id="s-note">أرقام حية من الموقع.</p>
     </div>
   </div>
 </section>
@@ -346,12 +346,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
           <button class="btn" type="submit">تحقّق</button>
         </div>
         <div class="samples"><span class="muted">جرّب:</span>
+          <button type="button" class="chipbtn" data-s="إذا رأيت نيوب الليث بارزة">إذا رأيت نيوب الليث…</button>
           <button type="button" class="chipbtn" data-s="الخيل والليل والبيداء تعرفني">الخيل والليل…</button>
-          <button type="button" class="chipbtn" data-s="قفا نبك من ذكرى حبيب ومنزل">قفا نبك…</button>
-          <button type="button" class="chipbtn" data-s="ولكن تؤخذ الدنيا غلابا">ولكن تؤخذ الدنيا…</button>
-          <button type="button" class="chipbtn" data-s="العلم في الصغر كالنقش على الحجر">نص غير مدرج</button>
+                    <button type="button" class="chipbtn" data-s="العلم في الصغر كالنقش على الحجر">نص غير مدرج</button>
         </div>
-        <p class="note" style="margin-top:12px">نسخة تجريبية فيها ثلاثة أبيات. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
+        <p class="note" style="margin-top:12px">يبحث الآن في أبيات ديوان المتنبي، وتُضاف مصادر أخرى تباعاً. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
       </form>
       <div class="result empty" id="out" aria-live="polite">ستظهر النتيجة هنا مع مصدرها ودرجة الثقة.</div>
     </div>
@@ -369,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
     </ol>
 
     <div class="ledger">
-      <div class="ledger-head"><span class="live"><i aria-hidden="true"></i>سجل الأعمال الأخيرة (أمثلة)</span><button type="button" class="iconbtn" id="lpause" aria-pressed="false">إيقاف</button></div>
+      <div class="ledger-head"><span class="live"><i aria-hidden="true"></i>آخر قرارات الفحص</span></div>
       <ul id="ledger" role="log" aria-live="off"></ul>
     </div>
   </div>
@@ -379,18 +378,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
   <div class="wrap">
     <div class="sec-head">
       <div><h2>الأقسام والتقدم</h2><p class="muted">كل قسم يبدأ بقائمة معروفة الحجم ويُنهيها، ثم تُضاف قائمة جديدة.</p></div>
-      <span class="pill p-warn">أرقام توضيحية قبل الإطلاق</span>
+      <span class="pill p-ok">أرقام حية</span>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>القسم</th><th>القائمة الأولى</th><th>التقدم</th><th>المنجز</th><th>طريقة الفحص</th></tr></thead>
+        <thead><tr><th>القسم</th><th>القائمة الأولى</th><th>التقدم</th><th>المنجز (أبيات أو وحدات)</th><th>طريقة الفحص</th></tr></thead>
         <tbody>
-          <tr><td>خريطة الاقتباسات</td><td>كتب OpenITI</td><td><div class="bar"><i style="width:26%"></i></div></td><td class="num">٢٬٤١٠ من ٩٬١٠٠ كتاب</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
-          <tr><td>الوزن والعروض</td><td>دواوين الشعر الكلاسيكي</td><td><div class="bar"><i style="width:13%"></i></div></td><td class="num">٢١٣ ألفاً من ١٫٦ مليون بيت</td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
-          <tr><td>محرك الصرف</td><td>جذور المعاجم</td><td><div class="bar"><i style="width:8%"></i></div></td><td class="num">٦١٠ من نحو ٧٬٠٠٠ جذر</td><td><span class="pill p-ok">اختبارات التصريف</span></td></tr>
-          <tr><td>النحو قواعدَ برمجية</td><td>الآجرومية ثم ألفية ابن مالك</td><td><div class="bar"><i style="width:31%"></i></div></td><td class="num">٣١٢ من ١٬٠٠٠ بيت</td><td><span class="pill p-ok">شواهد الكتاب</span></td></tr>
-          <tr><td>المعاجم بيانات</td><td>لسان العرب والقاموس المحيط</td><td><div class="bar"><i style="width:4%"></i></div></td><td class="num">٣٬٢٠٠ مادة</td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
-          <tr><td>أسانيد الحديث</td><td>الكتب الستة</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num">يبدأ في المرحلة الثالثة</td><td><span class="pill p-plain">ربط الأسماء فقط</span></td></tr>
+          <tr><td>الوزن والعروض</td><td>ديوان المتنبي (OpenITI)</td><td><div class="bar"><i id="m-bar" style="width:0%"></i></div></td><td class="num" id="m-done">—</td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
+          <tr><td>خريطة الاقتباسات</td><td>كتب OpenITI</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
+          <tr><td>محرك الصرف</td><td>جذور المعاجم</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">اختبارات التصريف</span></td></tr>
+          <tr><td>النحو قواعدَ برمجية</td><td>الآجرومية ثم ألفية ابن مالك</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">شواهد الكتاب</span></td></tr>
+          <tr><td>المعاجم بيانات</td><td>لسان العرب والقاموس المحيط</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
+          <tr><td>أسانيد الحديث</td><td>الكتب الستة</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">في المرحلة الثالثة</td><td><span class="pill p-plain">ربط الأسماء فقط</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -521,49 +520,34 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   });
   if(reduce){$("pause").hidden=true;}
 
-  /* ledger */
-  var pool=[
-    ["p-ok","قُبل","تقطيع قصيدة: البسيط","@salem  claude"],
-    ["p-ok","قُبل","اقتباسات كتاب: ٣١ اقتباساً","@noura  codex"],
-    ["p-bad","رُفض","تقطيع قصيدة: الحروف تغيّرت في البيت ٤","@khalid  gemini"],
-    ["p-ok","قُبل","جذر «ك ت ب»: ٤٦ صيغة","@hamad  claude"],
-    ["p-lapis","متفق عليه","معنى كلمة في سياقها","@lina + @omar"],
-    ["p-ok","قُبل","قاعدة من الألفية: باب الفاعل","@yusuf  codex"],
-    ["p-warn","متنازع عليه","تقسيم معاني مادة «عين»","@reem"],
-    ["p-ok","قُبل","مادة من لسان العرب: استرجاع كامل","@majid  claude"]
-  ];
-  var led=$("ledger"),li=0,lpaused=reduce,mins=1;
-  function row(p,isNew){
-    var el=document.createElement("li");if(isNew)el.className="new";
-    el.innerHTML='<span><span class="pill '+p[0]+'">'+p[1]+'</span></span><span class="why">'+esc(p[2])+'</span><span class="who">'+esc(p[3])+'</span><time>'+(isNew?"الآن":"قبل "+ar(mins)+" د")+'</time>';
-    return el;
+  /* live numbers and the work log, from the API */
+  var API=((document.querySelector('meta[name="dhad-api"]')||{}).content||"").replace(/\/$/,"");
+  var led=$("ledger");
+  function ago(t){var m=Math.max(0,Math.round((Date.now()-Date.parse(t.replace(" ","T")+"Z"))/60000));return m<1?"الآن":m<60?"قبل "+ar(m)+" د":m<1440?"قبل "+ar(Math.round(m/60))+" س":"قبل "+ar(Math.round(m/1440))+" يوم";}
+  var VERDICT={ACCEPTED:["p-ok","قُبل"],REJECTED:["p-bad","رُفض"],FAULT:["p-warn","خطأ"]};
+  function what(r){var poem=(r.task_id.match(/\/p0*(\d+)/)||[])[1];var base=r.task_id.indexOf("meter/")===0?"تقطيع قصيدة"+(poem?" "+ar(poem):""):r.task_id;return r.verdict==="ACCEPTED"?base:base+": "+(r.reason||"");}
+  function showRecent(list){
+    if(!list.length){led.innerHTML='<li><span></span><span class="why">لا قرارات بعد. كن أول من يساهم.</span><span></span><span></span></li>';return;}
+    led.innerHTML=list.slice(0,6).map(function(r){var v=VERDICT[r.verdict]||["p-plain",r.verdict];return '<li><span><span class="pill '+v[0]+'">'+v[1]+'</span></span><span class="why">'+esc(what(r))+'</span><span class="who">@'+esc(r.owner)+'  '+esc(r.model)+'</span><time>'+ago(r.created_at)+'</time></li>';}).join("");
   }
-  for(var k=0;k<5;k++){led.appendChild(row(pool[k],false));mins+=2;}
-  li=5;
-  function tick(){
-    if(lpaused||document.hidden)return;
-    [].forEach.call(led.children,function(el){var t=el.querySelector("time");if(t.textContent==="الآن")t.textContent="قبل دقيقة";});
-    led.insertBefore(row(pool[li%pool.length],true),led.firstChild);li++;
-    while(led.children.length>5)led.removeChild(led.lastChild);
+  function fillStats(d){
+    $("s-active").textContent=ar(d.active_leases||0);$("s-day").textContent=ar(d.accepted_day||0);$("s-week").textContent=ar(d.contributors_week||0);
+    var m=(d.tasks||[]).filter(function(t){return t.section==="meter";});
+    var all=m.reduce(function(a,t){return a+(t.lines||0);},0),done=m.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+(t.lines||0);},0);
+    if(all){$("m-done").textContent=ar(done)+" من "+ar(all);$("m-bar").style.width=Math.max(done?1:0,Math.round(done/all*100))+"%";}
   }
-  var lt=setInterval(tick,3400);
-  var lp=$("lpause");
-  lp.addEventListener("click",function(){lpaused=!lpaused;lp.setAttribute("aria-pressed",lpaused?"true":"false");lp.textContent=lpaused?"تشغيل":"إيقاف";});
-  if(reduce){lp.hidden=true;}
-
-  /* stats count up once, from a visible value */
-  function countUp(el){
-    var to=+el.getAttribute("data-count"),start=Math.round(to*.82),t0=null;
-    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1200);var e=1-Math.pow(1-p,3);el.textContent=ar(Math.round(start+(to-start)*e));if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);
+  function loadLive(){
+    if(!API&&location.protocol==="file:")return;
+    fetch(API+"/api/stats").then(function(r){return r.json();}).then(fillStats).catch(function(){$("s-note").textContent="تعذّر جلب الأرقام الآن.";});
+    fetch(API+"/api/recent").then(function(r){return r.json();}).then(function(d){showRecent(d.recent||[]);}).catch(function(){});
   }
+  loadLive();setInterval(function(){if(!document.hidden)loadLive();},60000);
 
   /* start motion after first paint; the page is complete before this runs */
   render(0,false);
   if(!reduce){
     setTimeout(function(){play(1);},2600);
     setInterval(function(){if(!document.hidden)nextWord();},2600);
-    document.querySelectorAll("[data-count]").forEach(countUp);
   }
   document.addEventListener("visibilitychange",function(){if(document.hidden){clear();}else if(!paused&&!reduce){play((cur+1)%V.length);}});
 

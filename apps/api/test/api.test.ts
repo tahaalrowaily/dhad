@@ -86,3 +86,15 @@ test("MCP lists tools and scans a line", async () => {
   const out = JSON.parse(res.result.content[0].text);
   assert.equal(out.meters[0].meter, "tawil");
 });
+
+test("long Arabic searches work (no LIKE pattern limit) and stats are live", async () => {
+  const long = await (await call("/api/verify?text=" + encodeURIComponent("قفا نبك من ذكرى حبيب ومنزل بسقط اللوى بين الدخول فحومل"))).json() as any;
+  assert.equal(long.found, true);
+  const s = await (await call("/api/stats")).json() as any;
+  assert.equal(s.accepted_day, 1);
+  assert.equal(s.contributors_week, 1);
+  assert.ok(s.tasks.some((t: any) => t.status === "done" && t.lines >= 1));
+  const r = await (await call("/api/recent")).json() as any;
+  assert.equal(r.recent[0].verdict, "ACCEPTED");
+  assert.equal(r.recent[0].result, undefined);
+});

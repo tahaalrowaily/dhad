@@ -100,7 +100,7 @@ async function refsFor(env: Env, book: string, sub: CitationSubmission): Promise
   for (const c of sub.claims) {
     const key = matchKey(book.slice(c.start, c.end));
     if (!key) continue;
-    const rows = await env.DB.prepare("SELECT id, display FROM quotes WHERE text_key LIKE ? LIMIT 50").bind(`%${key}%`).all<{ id: string; display: string }>();
+    const rows = await env.DB.prepare("SELECT id, display FROM quotes WHERE instr(text_key, ?) > 0 LIMIT 50").bind(key).all<{ id: string; display: string }>();
     for (const r of rows.results) map.set(r.id, r.display);
   }
   return map;
@@ -175,7 +175,7 @@ async function addNote(req: Request, env: Env) {
 async function verifyQuote(env: Env, q: string) {
   const key = matchKey(q);
   if (wordCount(key) < 3) return { found: false, error: "Give at least three words, so a common phrase does not match." };
-  const rows = await env.DB.prepare("SELECT id, kind, display, source, label FROM quotes WHERE text_key LIKE ? LIMIT 10").bind(`%${key}%`).all();
+  const rows = await env.DB.prepare("SELECT id, kind, display, source, label FROM quotes WHERE instr(text_key, ?) > 0 LIMIT 10").bind(key).all();
   if (!rows.results.length) return { found: false, message: "Not found in any listed source. This does not mean it does not exist, only that it is not in the sources checked so far." };
   return { found: true, matches: rows.results };
 }
@@ -231,8 +231,18 @@ export default {
       if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
       if (p === "/api/stats") {
-        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all();
-        return json({ tasks: r.results }, 200, { "cache-control": "public, max-age=60" });
+        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(json_array_length(payload, '$.lines')) AS lines FROM tasks GROUP BY section, status").all();
+        const live = await env.DB.prepare(`SELECT
+            (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
+            (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
+            (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week,
+            (SELECT COUNT(*) FROM quotes) AS quotes`).first();
+        return json({ tasks: r.results, ...live }, 200, { "cache-control": "public, max-age=30" });
+      }
+      if (p === "/api/recent") {
+        // Recent decisions for the public work log; the result data itself stays out of it.
+        const r = await env.DB.prepare("SELECT task_id, owner, model, verdict, reason, created_at FROM submissions ORDER BY id DESC LIMIT 8").all();
+        return json({ recent: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       if (p === "/api/leaderboard") {
         const r = await env.DB.prepare("SELECT handle, points, accepted FROM owners ORDER BY points DESC LIMIT 100").all();

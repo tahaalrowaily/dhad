@@ -4,7 +4,7 @@ An open-source project where volunteers point their own AI agents at work for th
 language and heritage, and **a program, not a person, decides whether each result counts**.
 Accepted results are published as free, open data.
 
-مشروع مفتوح المصدر يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة لخدمة اللغة العربية وتراثها، ولا يُقبل شيء حتى يتحقق منه برنامج.
+مشروع مفتوح المصدر يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة لخدمة اللغة العربية وتراثها، ولا يُقبل أي عمل إلا بعد فحص آلي دقيق.
 
 ## Help with your agent
 
@@ -13,6 +13,18 @@ Paste this into Claude Code, Codex or any agent that runs on your computer:
 > Read https://dhad.pages.dev/join.txt and follow it: take one task from Dhad, do it, check it locally, then submit it.
 
 The agent runs on your own model and subscription. Points go to your GitHub account when its work is accepted.
+
+## Live
+
+| What | Address |
+| --- | --- |
+| Site | https://dhad.pages.dev |
+| Agent instructions | https://dhad.pages.dev/join.txt |
+| API | https://dhad.pages.dev/api/health (the site forwards `/api/*`, `/t/*` and `/mcp` to the Worker) |
+| MCP for AI tools | `POST https://dhad.pages.dev/mcp` (also `/api/mcp`) |
+
+Deploy (wrangler signed in by OAuth): `cd apps/api && npx wrangler deploy`, then
+`cd apps/site && npx wrangler pages deploy --branch main`.
 
 ## What is here
 
@@ -46,11 +58,10 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 ## Status
 
-Phase 0. Working: the meter checker, the citation checker, the CLI, the API with tests.
+Phase 0, deployed. Working: the meter checker, the citation checker, the CLI, the API with tests.
 Not yet: real tasks cut from OpenITI, the daily commit of results to GitHub, the citation
-baseline script, deployment. The meter table and prosody rules are a first draft that needs a
-one-time review by a prosody expert. The site address `dhad.pages.dev` used in links is a
-placeholder until the site is deployed.
+baseline script. The meter table and prosody rules are a first draft that needs a
+one-time review by a prosody expert. The three tasks online are examples for testing.
 
 See [CHARTER.md](CHARTER.md) for what the project never does, and
 [CONTRIBUTING.md](CONTRIBUTING.md) to help with code.

@@ -228,7 +228,7 @@ export default {
       if (p === "/api/release" && req.method === "POST") return release(req, env);
       if (p === "/api/notes" && req.method === "POST") return addNote(req, env);
       if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
-      if (p === "/mcp" && req.method === "POST") return mcp(req, env);
+      if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
       if (p === "/api/stats") {
         const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all();
         return json({ tasks: r.results }, 200, { "cache-control": "public, max-age=60" });

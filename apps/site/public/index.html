@@ -66,7 +66,7 @@ nav a.cta{border:1px solid var(--lapis);color:var(--lapis);font-weight:500}
 
 /* hero */
 .hero{padding-block:52px 44px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
 .eyebrow{font-size:.85rem;color:var(--gold);margin-bottom:10px}
 .hero h1{font-size:clamp(2.2rem,4.3vw,3.3rem)}
 .rot{display:inline-grid;vertical-align:baseline;position:relative;color:var(--lapis)}
@@ -101,22 +101,26 @@ details.agentsees ol{margin:8px 0 0;padding-inline-start:20px;font-size:.88rem;c
 .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);position:relative}
 .live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ok);opacity:0}
 .task-id{font-family:var(--f-mono);font-size:.78rem;direction:ltr}
-.bayt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;text-align:center}
-.hemi{font-family:var(--f-display);font-size:1.42rem;line-height:1.6;min-height:2.3em;display:block}
+.bayt{display:grid;gap:12px}
+.bayt > div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:2px 12px;align-items:center}
+.bayt .hlabel{grid-column:1;grid-row:1 / span 2}
+.bayt .hemi{grid-column:2;grid-row:1}
+.bayt .feet{grid-column:2;grid-row:2}
+.hemi{font-family:var(--f-display);font-size:1.3rem;line-height:1.5;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hemi .w,.feet .f{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease),filter .45s}
 .hemi .w{margin-inline:.12em}
 .hemi .w.hide{opacity:0;transform:translateY(6px);filter:blur(2px)}
-.feet{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:6px;min-height:1.9em}
+.feet{display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-top:2px;min-height:1.9em}
 .feet .f{font-size:.78rem;padding:1px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid transparent}
 .feet .f.hide{opacity:0;transform:scale(.85)}
-.hlabel{display:block;font-size:.75rem;color:var(--ink-2);margin-top:4px}
+.hlabel{display:block;font-size:.75rem;color:var(--ink-2);border-inline-start:2px solid var(--gold);padding-inline-start:8px;line-height:2.6}
 .checks{list-style:none;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:.92rem}
 .checks li{display:flex;gap:10px;align-items:center;transition:color .3s}
 .checks li .mark{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:var(--ok-soft);color:var(--ok);transition:background .3s,color .3s,transform .3s var(--ease)}
 .checks li.wait{color:var(--ink-2)}
 .checks li.wait .mark{background:transparent;color:transparent;border:1.5px dashed var(--rule)}
 .checks li.run .mark{border:1.5px solid var(--lapis);border-top-color:transparent;background:transparent;color:transparent}
-.stamp{position:absolute;inset-inline-start:22px;bottom:18px;font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--ok);border:2px solid var(--ok);border-radius:4px;padding:0 12px;transform:rotate(-6deg);opacity:.9;transition:opacity .3s,transform .35s var(--ease)}
+.stamp{display:inline-block;line-height:1.5;font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--ok);border:2px solid var(--ok);border-radius:4px;padding:0 12px;transform:rotate(-6deg);opacity:.9;transition:opacity .3s,transform .35s var(--ease)}
 .stamp.hide{opacity:0;transform:rotate(-6deg) scale(1.4)}
 .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
 .dots{display:flex;gap:6px}
@@ -222,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
 }
 
 @media (max-width:900px){
-  .hero .wrap,.two,.verifybox{grid-template-columns:minmax(0,1fr)}
+  .hero .hero-grid,.two,.verifybox{grid-template-columns:minmax(0,1fr)}
   .hero{padding-block:32px 28px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps li:nth-child(3){border-inline-start:0}
@@ -238,12 +242,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
 }
 @media (max-width:480px){
   .vrow{flex-direction:column}
-  .bayt{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hemi{white-space:normal;min-height:3em;font-size:1.15rem}
   .steps,.labels{grid-template-columns:minmax(0,1fr)}
   .steps li{border-inline-start:0;border-top:1px solid var(--rule)}
   .steps li:first-child{border-top:0}
   .brand span{display:none}
-  .stamp{bottom:auto;top:46px}
 }
 </style>
 </head>
@@ -266,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
 
 <main id="top">
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div>
       <p class="eyebrow reveal">مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</p>
       <h1 class="reveal">نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off"><span class="on">حرف</span><span>بيت</span><span>اقتباس</span><span>جذر</span><span>قاعدة</span></span></h1>
@@ -314,11 +317,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
         </ul>
         <div class="card-foot">
           <div class="dots" id="dots" role="group" aria-label="اختر مثالاً"></div>
+          <div class="stamp hide" id="stamp" aria-hidden="true">مقبول</div>
           <button type="button" class="iconbtn" id="pause" aria-pressed="false">إيقاف الحركة</button>
         </div>
         <p class="note" style="margin-top:8px">أمثلة توضيحية. قرر الفحص الآلي قبولها دون مراجعة بشرية.</p>
       </div>
-      <div class="stamp" id="stamp" aria-hidden="true">مقبول</div>
     </aside>
   </div>
 

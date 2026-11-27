@@ -1,0 +1,80 @@
+// The daily save: pulls every accepted result from the API and writes it to data/results/ as JSON Lines,
+// one file per collection, sorted, so a day with no new work changes nothing.
+//
+//   node tools/export-results.ts [--api https://dhad.pages.dev] [--out data/results]
+
+import { mkdirSync, writeFileSync, readdirSync, rmSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { feetArabic } from "../packages/core/src/index.ts";
+
+export interface Exported {
+  id: number; task_id: string; owner: string; agent: string; model: string; checker: string; created_at: string;
+  result: any; output: any;
+}
+
+const collectionOf = (taskId: string) => {
+  const s = taskId.replace(/^[a-z]+\//, "").replace(/-c\d+$/, "");
+  return s.includes("/") ? s.slice(0, s.lastIndexOf("/")) : "examples";
+};
+
+/** One output record per accepted task: the latest accepted result wins. */
+export function toRecords(rows: Exported[]) {
+  const latest = new Map<string, Exported>();
+  for (const r of rows) latest.set(r.task_id, r);
+  return [...latest.values()].sort((a, b) => a.task_id.localeCompare(b.task_id)).map((r) => {
+    const feet = new Map((r.output?.lines ?? []).map((l: any) => [l.n, l]));
+    const un = new Map((r.output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
+    return {
+      task: r.task_id, section: r.task_id.split("/")[0], collection: collectionOf(r.task_id),
+      meter: r.result?.meter ?? null, rawiy: r.output?.rawiy ?? null,
+      lines: (r.result?.lines ?? []).map((l: any) => {
+        const f: any = feet.get(l.n);
+        return un.has(l.n) ? { n: l.n, unscannable: true, reason: un.get(l.n) }
+          : { n: l.n, sadr: l.sadr, ajuz: l.ajuz, sadr_feet: f ? feetArabic(f.sadrFeet) : null, ajuz_feet: f ? feetArabic(f.ajuzFeet) : null };
+      }),
+      label: "checked", checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at,
+    };
+  });
+}
+
+async function main() {
+  const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
+  const api = arg("--api", "https://dhad.pages.dev").replace(/\/$/, ""), out = arg("--out", "data/results");
+  const rows: Exported[] = [];
+  let after = 0;
+  for (;;) {
+    const res = await fetch(`${api}/api/export?after=${after}`);
+    if (!res.ok) throw new Error(`export failed: ${res.status} ${await res.text()}`);
+    const page = (await res.json()) as { results: Exported[]; next: number | null };
+    rows.push(...page.results);
+    if (!page.next) break;
+    after = page.next;
+  }
+  const records = toRecords(rows);
+  const bySection = new Map<string, Map<string, any[]>>();
+  for (const rec of records) {
+    const sec = bySection.get(rec.section) ?? new Map();
+    sec.set(rec.collection, [...(sec.get(rec.collection) ?? []), rec]);
+    bySection.set(rec.section, sec);
+  }
+  if (existsSync(out)) for (const d of readdirSync(out)) if (d !== "README.md") rmSync(join(out, d), { recursive: true, force: true });
+  const summary: string[] = [];
+  for (const [section, cols] of bySection) {
+    mkdirSync(join(out, section), { recursive: true });
+    for (const [col, recs] of cols) {
+      writeFileSync(join(out, section, `${col}.jsonl`), recs.map((r) => JSON.stringify(r)).join("\n") + "\n");
+      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + r.lines.length, 0)} |`);
+    }
+  }
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, "README.md"), [
+    "# Accepted results", "",
+    "Written once a day from the live site by `tools/export-results.ts` (GitHub Action `daily-export`).",
+    "Every record here passed the automatic check named in its `checker` field.", "",
+    "Texts come from their pinned sources and keep the source license (OpenITI: CC BY-NC-SA 4.0).", "",
+    "| Section | Collection | Accepted tasks | Lines |", "| --- | --- | --- | --- |", ...summary.sort(), "",
+  ].join("\n"));
+  console.log(`${records.length} accepted tasks written to ${out}`);
+}
+
+if (import.meta.main) main().catch((e) => { console.error(e); process.exit(1); });

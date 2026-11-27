@@ -113,3 +113,13 @@ test("browse lists poems and shows an accepted poem with its feet", async () => 
   assert.ok(one.source.url.startsWith("https://github.com/example/poetry/blob/0000000/"));
   assert.equal((await call("/api/poem/nope")).status, 404);
 });
+
+test("export lists accepted results and a rate limit answers 429", async () => {
+  const ex = await (await call("/api/export")).json() as any;
+  assert.ok(ex.results.length >= 1);
+  assert.equal(ex.results[0].verdict, undefined);
+  assert.equal(ex.results[0].result.meter, "tawil");
+  const limited = { ...env, PUBLIC_LIMIT: { limit: async () => ({ success: false }) } };
+  const r = await worker.fetch(new Request("https://api.test/api/verify?text=x"), limited);
+  assert.equal(r.status, 429);
+});

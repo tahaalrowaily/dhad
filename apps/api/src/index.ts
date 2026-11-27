@@ -7,7 +7,10 @@ import {
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
-interface Env { DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string }
+interface Env {
+  DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string;
+  PUBLIC_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
+}
 
 // Minimal D1 types, so the file needs no extra packages to read.
 interface D1Result<T> { results: T[] }
@@ -294,6 +297,13 @@ export default {
     const p = url.pathname;
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
+      // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p.startsWith("/api/poem"))) {
+        const key = req.headers.get("cf-connecting-ip") ?? "anon";
+        if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
+          return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahatalal/dhad/tree/main/data" }, 429, { "retry-after": "60" });
+        }
+      }
       if (p === "/api/health") return json({ ok: true, version: VERSION });
       if (p === "/api/desk/next" && req.method === "GET") return deskNext(req, env, url);
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
@@ -309,6 +319,16 @@ export default {
             (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week,
             (SELECT COUNT(*) FROM quotes) AS quotes`).first();
         return json({ tasks: r.results, ...live }, 200, { "cache-control": "public, max-age=30" });
+      }
+      if (p === "/api/export") {
+        // Every accepted result, in id order, for the daily save to GitHub. Paged with ?after=<id>.
+        const after = Number(url.searchParams.get("after") ?? 0) || 0;
+        const limit = Math.min(500, Number(url.searchParams.get("limit") ?? 500) || 500);
+        const r = await env.DB.prepare(
+          "SELECT id, task_id, owner, agent, model, checker, created_at, result, output FROM submissions WHERE verdict = 'ACCEPTED' AND id > ? ORDER BY id LIMIT ?",
+        ).bind(after, limit).all<any>();
+        const rows = r.results.map((x) => ({ ...x, result: JSON.parse(x.result), output: x.output ? JSON.parse(x.output) : null }));
+        return json({ results: rows, next: rows.length === limit ? rows[rows.length - 1].id : null });
       }
       if (p === "/api/poems") return json(await listPoems(env), 200, { "cache-control": "public, max-age=60" });
       const pm = p.match(/^\/api\/poem\/(.+)$/);

@@ -25,9 +25,12 @@
 
 .abyat{display:grid;gap:4px;max-width:44em;margin-inline:auto}
 .bayt{display:grid;grid-template-columns:minmax(0,1fr) 3em minmax(0,1fr);align-items:start;padding-block:6px}
-.half{font-family:var(--f-display);font-size:1.45rem;line-height:1.85;text-align:justify;text-align-last:justify}
+.half{font-family:var(--f-display);font-size:1.45rem;line-height:1.85}
+/* both halves lean toward the line number in the middle; words keep their natural spacing */
+.bayt > .h1{text-align:left}
+.bayt > .h2{text-align:right}
 .n{font-family:var(--f-display);font-size:.95rem;color:var(--gold);text-align:center;padding-top:.45em}
-.feet{display:block;font-family:var(--f-body);font-size:.74rem;line-height:1.6;color:var(--gold);text-align:center;text-align-last:center;word-spacing:.5em}
+.feet{display:block;font-family:var(--f-body);font-size:.74rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
 .bayt.pending .half{color:var(--ink-2)}
 .why{grid-column:1 / -1;text-align:center;font-size:.8rem;color:var(--warn)}
 .part-note{text-align:center;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px;margin:10px 0}
@@ -46,10 +49,10 @@ body.no-feet .feet{display:none}
 @media (max-width:640px){
   .bayt{grid-template-columns:2em minmax(0,1fr)}
   .bayt .n{grid-row:1 / span 2;padding-top:.3em}
-  .bayt .h1{grid-column:2;text-align:right;text-align-last:right}
-  .bayt .h2{grid-column:2;text-align:left;text-align-last:left;padding-inline-start:1.5em}
+  .bayt > .h1{grid-column:2;text-align:right}
+  .bayt > .h2{grid-column:2;text-align:left;padding-inline-start:1.5em}
   .half{font-size:1.25rem;line-height:1.75}
-  .feet{text-align:inherit;text-align-last:inherit}
+
   .side{grid-template-columns:minmax(0,1fr)}
 }
 </style>

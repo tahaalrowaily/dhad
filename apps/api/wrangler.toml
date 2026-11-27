@@ -14,3 +14,9 @@ migrations_dir = "migrations"
 SITE_URL = "https://dhad.pages.dev"
 LEASE_HOURS = "6"
 MAX_OPEN_LEASES = "5"
+
+# 60 requests a minute per visitor on the public read endpoints (verify, MCP, poems).
+[[ratelimits]]
+name = "PUBLIC_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

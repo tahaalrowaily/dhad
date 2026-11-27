@@ -1,0 +1,32 @@
+name: daily-export
+
+# Saves every accepted result from the live site into data/results/ once a day.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Export accepted results
+        run: node tools/export-results.ts --api https://dhad.pages.dev --out data/results
+      - name: Commit if anything changed
+        run: |
+          git add data/results
+          if git diff --cached --quiet; then echo "No new results"; exit 0; fi
+          git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Daily export of accepted results ($(date -u +%Y-%m-%d))"
+          git push

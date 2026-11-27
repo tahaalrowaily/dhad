@@ -1,0 +1,35 @@
+name: monthly-release
+
+# On the 1st of each month: a GitHub Release with the accepted results and the task files,
+# so each month's data has a fixed, citable download. (Zenodo can mint a DOI for each release
+# once the repository is switched on at zenodo.org.)
+on:
+  schedule:
+    - cron: "41 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the data
+        run: |
+          TAG="data-$(date -u +%Y-%m)"
+          mkdir -p dist
+          tar -czf "dist/dhad-results-$TAG.tar.gz" data/results
+          tar -czf "dist/dhad-tasks-$TAG.tar.gz" data/openiti
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "Data $TAG" \
+              --notes "Accepted results and task files for $TAG. Texts keep their source license (OpenITI: CC BY-NC-SA 4.0); code is MIT."
+          fi

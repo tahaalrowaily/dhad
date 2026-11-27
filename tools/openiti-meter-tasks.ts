@@ -26,26 +26,49 @@ export function cleanHalf(s: string): string {
 
 const ARABIC_ONLY = /^[ء-يً-ٰٟٱ ]+$/;
 
-/** Split an OpenITI text into poems: arrays of clean lines. */
-export function parsePoems(text: string): Line[][] {
+export interface Poem { lines: Line[]; meterHint: string }
+
+/**
+ * Split an OpenITI text into poems. Two verse layouts are read:
+ *   "# first half %~% second half"            (the mARkdown standard)
+ *   "# % first half % % second half % 12"     (older diwans; the number is the line number)
+ * A line "# البحر : وافر تام" opens a poem and names its meter, kept as a hint for agents.
+ * A "### |" header or a prose paragraph closes the current poem.
+ */
+export function parsePoems(text: string): Poem[] {
   const body = text.includes("#META#Header#End#") ? text.split("#META#Header#End#")[1] : text;
-  // Paragraphs start with "# "; "~~" continues the previous paragraph on a new line.
-  const paras: string[] = [];
+  const poems: Poem[] = [];
+  let cur: Line[] = [], hint = "", pending = "";
+  const end = () => { if (cur.length) poems.push({ lines: cur, meterHint: hint }); cur = []; hint = ""; };
   for (const raw of body.split(/\r?\n/)) {
-    if (raw.startsWith("~~")) { if (paras.length) paras[paras.length - 1] += " " + raw.slice(2); }
-    else if (raw.startsWith("#")) paras.push(raw);
-    else if (raw.trim() && paras.length) paras[paras.length - 1] += " " + raw;
-  }
-  const poems: Line[][] = [];
-  let cur: Line[] = [];
-  const end = () => { if (cur.length) poems.push(cur); cur = []; };
-  for (const p of paras) {
-    const isVerse = p.startsWith("# ") && p.includes("%~%");
-    if (!isVerse) { end(); continue; }
-    const [a, b] = p.slice(2).split("%~%");
-    const sadr = cleanHalf(a ?? ""), ajuz = cleanHalf(b ?? "");
-    if (!sadr || !ajuz || !ARABIC_ONLY.test(sadr) || !ARABIC_ONLY.test(ajuz) || sadr.split(" ").length < 2 || ajuz.split(" ").length < 2) continue;
-    cur.push({ n: cur.length + 1, sadr, ajuz });
+    let t: string;
+    if (raw.startsWith("###")) { end(); pending = ""; continue; }
+    // "~~" continues a line whose second half is still missing; otherwise it starts new content.
+    if (raw.startsWith("~~")) { t = pending ? pending + " " + raw.slice(2) : raw.slice(2); pending = ""; }
+    else if (raw.startsWith("# ")) { t = raw.slice(2); pending = ""; }
+    else continue;
+    if (/%~%\s*$/.test(t.replace(/PageV\d+P\d+/g, "").trim())) { pending = t; continue; }
+    t = t.replace(/PageV\d+P\d+/g, " ").trim();
+    const meter = t.match(/^البحر\s*:\s*(.*)$/);
+    if (meter) { end(); const h = meter[1].replace(/[\d٠-٩\s]+$/, "").trim(); hint = h === "-" ? "" : h; continue; }
+    // A page break can glue the next poem's meter heading to the end of a verse line.
+    let nextHint: string | null = null;
+    const glued = t.match(/^(.*%)\s*البحر\s*:?\s*(.*)$/);
+    if (glued && !glued[2].includes("%")) {
+      t = glued[1];
+      const h = glued[2].replace(/[\d٠-٩\s]+$/, "").trim();
+      nextHint = h === "-" ? "" : h;
+    }
+    const closePoem = () => { if (nextHint !== null) { end(); hint = nextHint; } };
+    let halves: string[];
+    if (t.includes("%~%")) halves = t.split("%~%").map(cleanHalf);
+    else if (t.includes("%")) halves = t.split("%").map(cleanHalf).filter(Boolean);
+    else { if (cur.length) end(); continue; }
+    const [sadr, ajuz] = halves;
+    if (halves.length === 2 && sadr && ajuz && ARABIC_ONLY.test(sadr) && ARABIC_ONLY.test(ajuz) && sadr.split(" ").length >= 2 && ajuz.split(" ").length >= 2) {
+      cur.push({ n: cur.length + 1, sadr, ajuz });
+    }
+    closePoem();
   }
   end();
   return poems;
@@ -54,7 +77,7 @@ export function parsePoems(text: string): Line[][] {
 export function makeTasks(text: string, o: Options) {
   const base = o.path.split("/").pop()!.replace(/\.(completed|mARkdown|inProgress)$/, "").replace(/-ara\d+$/, "");
   const tasks: unknown[] = [], quotes: unknown[] = [];
-  parsePoems(text).forEach((poem, pi) => {
+  parsePoems(text).forEach(({ lines: poem, meterHint }, pi) => {
     const pid = `${base}/p${String(pi + 1).padStart(4, "0")}`;
     for (const l of poem) {
       quotes.push({ id: `poem/${pid}#${l.n}`, kind: "poem", display: `${l.sadr} … ${l.ajuz}`,
@@ -65,7 +88,8 @@ export function makeTasks(text: string, o: Options) {
       const suffix = poem.length > o.chunk ? `-c${i / o.chunk + 1}` : "";
       tasks.push({
         id: `meter/${pid}${suffix}`, section: "meter", price: Math.max(4, part.length * 2),
-        poem: { title: `${o.title}، القصيدة ${pi + 1}`, poet: o.poet, opening: poem[0].sadr },
+        poem: { title: `${o.title}، القصيدة ${pi + 1}`, poet: o.poet, opening: poem[0].sadr,
+          ...(meterHint ? { source_meter_hint: meterHint } : {}) }, // the edition's label; a hint, not an answer
         source: { repo: o.repo, commit: o.commit, path: o.path, license: o.license },
         lines: part,
       });

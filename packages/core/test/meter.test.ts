@@ -85,3 +85,15 @@ test("an honest unscannable answer is accepted when it gives a reason", () => {
   const w = checkMeterSubmission(task, { task: task.id, lines: [{ n: 1, unscannable: true }] });
   assert.equal(w.verdict, "REJECTED");
 });
+
+test("مخلع البسيط and الكامل الأحذّ are recognised", () => {
+  const mukhalla = "1010110" + "10110" + "11010";
+  assert.equal(matchLine(mukhalla, mukhalla, "basit")?.form, "mukhalla");
+  const ahadh = "1110110" + "1110110" + "1110";
+  assert.equal(matchLine(ahadh, ahadh, "kamil")?.form, "ahadh");
+});
+
+test("a small waw after a pronoun ha marks صلة, and keeps the letters unchanged", () => {
+  assert.equal(scanHemistich("أُجَرِّبُهُۥ لَكَ فِي ذَا ٱلْفَتَى").units, "1101110111010110");
+  assert.equal(scanHemistich("أُجَرِّبُهُ لَكَ فِي ذَا ٱلْفَتَى").units, "110111111010110");
+});

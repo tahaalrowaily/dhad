@@ -24,9 +24,38 @@ test("cleanHalf drops page markers, milestones and digits", () => {
 test("poems are runs of verse lines, and unclean lines are skipped", () => {
   const poems = parsePoems(SAMPLE);
   assert.equal(poems.length, 2);
-  assert.equal(poems[0].length, 2);
-  assert.deepEqual(poems[0][1], { n: 2, sadr: "وما نيل المطالب بالتمني", ajuz: "ولكن تؤخذ الدنيا غلابا" });
-  assert.equal(poems[1][0].ajuz, "والسيف والرمح والقرطاس والقلم");
+  assert.equal(poems[0].lines.length, 2);
+  assert.deepEqual(poems[0].lines[1], { n: 2, sadr: "وما نيل المطالب بالتمني", ajuz: "ولكن تؤخذ الدنيا غلابا" });
+  assert.equal(poems[1].lines[0].ajuz, "والسيف والرمح والقرطاس والقلم");
+});
+
+// The older percent layout, with a meter heading and a page marker mid-poem.
+const PERCENT = `#META#Header#End#
+### |
+# البحر : طويل تام 1
+# % قفا نبك من ذكرى حبيب ومنزل % % بسقط اللوى بين الدخول فحومل % 2
+# % وما نيل المطالب بالتمني % ولكن تؤخذ الدنيا غلابا ؟ % % PageV01P001
+~~البحر : - 1
+# % الخيل والليل والبيداء تعرفني % % والسيف والرمح والقرطاس والقلم % 2
+`;
+
+test("a meter heading glued to the end of a verse closes the poem", () => {
+  const poems = parsePoems(`#META#Header#End#
+# % قفا نبك من ذكرى حبيب ومنزل % % بسقط اللوى بين الدخول فحومل % PageV01P004 البحر : بسيط تام
+# % الخيل والليل والبيداء تعرفني % % والسيف والرمح والقرطاس والقلم % 2
+`);
+  assert.equal(poems.length, 2);
+  assert.equal(poems[0].lines[0].ajuz, "بسقط اللوى بين الدخول فحومل");
+  assert.equal(poems[1].meterHint, "بسيط تام");
+});
+
+test("the percent layout splits halves and reads the meter heading", () => {
+  const poems = parsePoems(PERCENT);
+  assert.equal(poems.length, 2);
+  assert.equal(poems[0].meterHint, "طويل تام");
+  assert.deepEqual(poems[0].lines[1], { n: 2, sadr: "وما نيل المطالب بالتمني", ajuz: "ولكن تؤخذ الدنيا غلابا" });
+  assert.equal(poems[1].meterHint, "");
+  assert.equal(poems[1].lines[0].sadr, "الخيل والليل والبيداء تعرفني");
 });
 
 test("tasks pin the source and long poems are chunked", () => {

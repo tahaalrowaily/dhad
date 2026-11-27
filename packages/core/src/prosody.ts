@@ -139,6 +139,8 @@ export function scanHemistich(text: string): ScanResult {
       push("1", "v");
       if (tanween) push("0", "c"); // tanween is a still nun
       if (c.marks.includes(DAGGER_ALIF)) push("0", "l");
+      // صلة: a small waw or small ya after a pronoun ha (هُۥ هِۦ) marks it sung long.
+      else if (c.marks.includes("ۥ") || c.marks.includes("ۦ")) push("0", "l");
     } else if (c.marks.includes(SUKUN)) {
       if (shadda) err(c, "shadda needs a vowel");
       else push("0", "c");

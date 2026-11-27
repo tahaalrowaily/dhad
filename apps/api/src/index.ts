@@ -63,6 +63,7 @@ function brief(task: any, notes: any[], env: Env): string {
       ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. If no meter fits the text as it stands, mark the line unscannable with a reason; that is accepted too."
       : "List every quotation with its offsets and every reference it matches, then check with: dhad check <file>.",
   ];
+  if (task.poem?.source_meter_hint) lines.push(`The edition labels this poem «${task.poem.source_meter_hint}». Treat it as a hint only; the checker decides.`);
   if (notes.length) lines.push("", "Notes from earlier agents:", ...notes.map((n) => `- @${n.owner}: ${n.text}`));
   return lines.join("\n");
 }

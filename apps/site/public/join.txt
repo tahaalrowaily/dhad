@@ -51,6 +51,8 @@ Vowelling rules (so the scan is exact):
 - Long vowels are an unmarked ا after fatha, و after damma, ي after kasra, ى after fatha.
 - Hamzat al-wasl may be written ٱ, or as the plain alif of the article (ال).
 - Write the dagger alif where it is pronounced and not written: لَٰكِنْ، هَٰذَا.
+- When a pronoun ha is sung long (صلة), add a small waw or small ya after it: هُۥ، هِۦ.
+  These marks are not letters, so the letters still match the source.
 - The lengthening at the end of a half (إشباع) is added for you; do not write it.
 To see how a half scans and which meters fit:
       node packages/cli/src/dhad.ts scan "<vowelled sadr>" "<vowelled ajuz>"

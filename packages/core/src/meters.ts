@@ -18,7 +18,9 @@ export const FEET: Record<string, Foot> = Object.fromEntries([
 ].map((f) => [f.key, f]));
 
 type Slot = string[]; // allowed foot keys at one position
-export interface MeterForm { form: "tam" | "majzu"; sadr: Slot[]; ajuz: Slot[] }
+// tam: full; majzu: one foot shorter; mukhalla: مخلع البسيط; ahadh: الكامل الأحذّ.
+export type FormName = "tam" | "majzu" | "mukhalla" | "ahadh";
+export interface MeterForm { form: FormName; sadr: Slot[]; ajuz: Slot[] }
 export interface Meter { key: string; ar: string; forms: MeterForm[] }
 
 const faulun = ["faulun", "faulu"];
@@ -30,7 +32,7 @@ const mutaf = ["mutafailun", "mutfailun"];
 const failat = ["failatun", "failatun_k", "failatu", "failatu_s"];
 const kamilEnd = ["mutafailun", "mutfailun", "mutafail", "mutfail"];
 
-const same = (form: "tam" | "majzu", slots: Slot[]): MeterForm => ({ form, sadr: slots, ajuz: slots });
+const same = (form: FormName, slots: Slot[]): MeterForm => ({ form, sadr: slots, ajuz: slots });
 
 export const METERS: Meter[] = [
   { key: "tawil", ar: "الطويل", forms: [{ form: "tam",
@@ -39,9 +41,10 @@ export const METERS: Meter[] = [
   { key: "madid", ar: "المديد", forms: [same("majzu", [failat, failun, ["failatun", "failatun_k", "failun", "failun_k"]])] },
   { key: "basit", ar: "البسيط", forms: [
     { form: "tam", sadr: [mustaf, failun, mustaf, ["failun_k", "failun"]], ajuz: [mustaf, failun, mustaf, ["failun_k", "falun"]] },
-    same("majzu", [mustaf, failun, mustaf]) ] },
+    same("majzu", [mustaf, failun, mustaf]),
+    same("mukhalla", [mustaf, failun, ["faulun"]]) ] },
   { key: "wafir", ar: "الوافر", forms: [same("tam", [mufaal, mufaal, ["faulun"]]), same("majzu", [mufaal, mufaal])] },
-  { key: "kamil", ar: "الكامل", forms: [same("tam", [mutaf, mutaf, kamilEnd]), same("majzu", [mutaf, kamilEnd])] },
+  { key: "kamil", ar: "الكامل", forms: [same("tam", [mutaf, mutaf, kamilEnd]), same("majzu", [mutaf, kamilEnd]), same("ahadh", [mutaf, mutaf, ["failun_k", "falun"]])] },
   { key: "hazaj", ar: "الهزج", forms: [same("majzu", [["mafailun", "mafailu"], ["mafailun", "mafailu"]])] },
   { key: "rajaz", ar: "الرجز", forms: [same("tam", [mustaf, mustaf, mustaf]), same("majzu", [mustaf, mustaf])] },
   { key: "ramal", ar: "الرمل", forms: [
@@ -75,7 +78,7 @@ export function segment(units: string, slots: Slot[]): string[] | null {
   return walk(0, 0);
 }
 
-export interface LineMatch { meter: string; form: "tam" | "majzu"; sadrFeet: string[]; ajuzFeet: string[]; musarra: boolean }
+export interface LineMatch { meter: string; form: FormName; sadrFeet: string[]; ajuzFeet: string[]; musarra: boolean }
 
 /** Does this line (two 0/1 strings) fit the given meter? Returns the feet, or null. */
 export function matchLine(sadr: string, ajuz: string, meterKey: string): LineMatch | null {

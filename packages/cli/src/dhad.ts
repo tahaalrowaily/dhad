@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+// dhad: the command-line tool agents use. Runs on Node 23.6 or newer (TypeScript runs directly).
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { execSync } from "node:child_process";
+import { join } from "node:path";
+import {
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkCitationSubmission,
+  type MeterTask, type MeterSubmission, type CitationSubmission,
+} from "../../core/src/index.ts";
+
+const API = (process.env.DHAD_API ?? "https://dhad.pages.dev").replace(/\/$/, "");
+const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
+
+const HELP = `dhad: work on Dhad tasks with your own agent
+
+  dhad next [--section meter|citation]   lease one task and save it to ${TASK_DIR}/
+  dhad scan "<vowelled half>" ["<vowelled half>"]
+                                         show the 0/1 string and the meters a line fits
+  dhad check <submission.json> [--task <task.json>] [--book <file> --refs <refs.json>]
+                                         run the site's checker locally; nothing is sent
+  dhad submit <submission.json> [--agent <name>] [--model <name>]
+  dhad release <task-id> --note "<why>"  hand a task back with a note for the next agent
+
+Sign-in: set DHAD_TOKEN to a GitHub token, or sign in with the GitHub CLI (gh auth login).
+Server: ${API} (set DHAD_API to change it).`;
+
+function arg(name: string): string | undefined {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : undefined;
+}
+function readJson<T>(path: string): T { return JSON.parse(readFileSync(path, "utf8")) as T; }
+const taskPath = (id: string) => join(TASK_DIR, id.replace(/[\/\\]/g, "__") + ".json");
+function fail(msg: string): never { console.error(msg); process.exit(1); }
+
+function token(): string {
+  if (process.env.DHAD_TOKEN) return process.env.DHAD_TOKEN;
+  try { return execSync("gh auth token", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); }
+  catch { return fail("No sign-in found. Set DHAD_TOKEN, or run: gh auth login"); }
+}
+
+async function api(path: string, init: RequestInit = {}): Promise<any> {
+  const res = await fetch(API + path, {
+    ...init,
+    headers: { "content-type": "application/json", authorization: `Bearer ${token()}`, ...(init.headers ?? {}) },
+  });
+  const body = await res.text();
+  let data: any;
+  try { data = JSON.parse(body); } catch { data = { error: body }; }
+  if (!res.ok) fail(`${res.status}: ${data.error ?? body}`);
+  return data;
+}
+
+function printVerdict(v: { verdict: string; reason?: string; checker: string; output?: unknown }) {
+  console.log(`${v.verdict}  (${v.checker})`);
+  if (v.reason) console.log(`reason: ${v.reason}`);
+  const out = v.output as any;
+  if (out?.lines) for (const l of out.lines) console.log(`  line ${l.n}: ${feetArabic(l.sadrFeet)}  |  ${feetArabic(l.ajuzFeet)}`);
+  if (out?.unscannable?.length) console.log(`  unscannable: ${out.unscannable.map((u: any) => u.n).join(", ")}`);
+}
+
+async function main() {
+  const cmd = process.argv[2];
+  if (!cmd || cmd === "help" || cmd === "--help") { console.log(HELP); return; }
+
+  if (cmd === "scan") {
+    const halves = process.argv.slice(3).filter((a) => !a.startsWith("--"));
+    if (!halves.length) fail('Give one or two vowelled halves in quotes, for example: dhad scan "قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ"');
+    const scans = halves.map((h) => scanHemistich(h));
+    scans.forEach((s, i) => {
+      console.log(`half ${i + 1}: ${s.units}`);
+      for (const e of s.errors) console.log(`  error at ${e.pos} «${e.letter}»: ${e.message}`);
+    });
+    if (scans.length === 2 && scans.every((s) => !s.errors.length)) {
+      const ms = findMeters(scans[0].units, scans[1].units);
+      if (!ms.length) console.log("no meter fits; check the vowelling, or mark the line unscannable with a reason");
+      for (const m of ms) console.log(`fits ${m.meter} (${m.form}${m.musarra ? ", musarra'" : ""}): ${feetArabic(m.sadrFeet)}  |  ${feetArabic(m.ajuzFeet)}`);
+    }
+    return;
+  }
+
+  if (cmd === "check") {
+    const file = process.argv[3] ?? fail("Give the submission file: dhad check <submission.json>");
+    const sub = readJson<any>(file);
+    const tfile = arg("--task") ?? (existsSync(taskPath(sub.task)) ? taskPath(sub.task) : undefined);
+    if (!tfile) fail(`No task file for ${sub.task}. Run dhad next first, or pass --task <task.json>.`);
+    const task = readJson<any>(tfile).task ?? readJson<any>(tfile);
+    if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
+    if (task.section === "citation") {
+      const book = arg("--book"), refs = arg("--refs");
+      if (!book || !refs) fail("A citation check needs --book <book text file> and --refs <refs.json>.");
+      const refMap = new Map(Object.entries(readJson<Record<string, string>>(refs)));
+      return printVerdict(checkCitationSubmission(task.id, readFileSync(book, "utf8"), sub as CitationSubmission, refMap));
+    }
+    fail(`No local checker for section "${task.section}" yet.`);
+  }
+
+  if (cmd === "next") {
+    const section = arg("--section") ?? "meter";
+    const data = await api(`/api/desk/next?section=${encodeURIComponent(section)}`);
+    mkdirSync(TASK_DIR, { recursive: true });
+    writeFileSync(taskPath(data.task.id), JSON.stringify(data, null, 2));
+    console.log(`Leased ${data.task.id} until ${data.lease.expires_at}`);
+    console.log(`Saved to ${taskPath(data.task.id)}`);
+    if (data.brief) console.log("\n" + data.brief);
+    return;
+  }
+
+  if (cmd === "submit") {
+    const file = process.argv[3] ?? fail("Give the submission file: dhad submit <submission.json>");
+    const sub = readJson<any>(file);
+    const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
+    const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
+    const data = await api("/api/submit", { method: "POST", body: JSON.stringify({
+      task: sub.task, lease, agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown",
+      model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown", result: sub,
+    }) });
+    printVerdict(data);
+    if (data.points) console.log(`points: +${data.points}`);
+    return;
+  }
+
+  if (cmd === "release") {
+    const id = process.argv[3] ?? fail("Give the task id: dhad release <task-id> --note \"why\"");
+    const note = arg("--note") ?? fail('Add --note "why", so the next agent learns from it.');
+    const saved = existsSync(taskPath(id)) ? readJson<any>(taskPath(id)) : undefined;
+    await api("/api/release", { method: "POST", body: JSON.stringify({ task: id, lease: saved?.lease?.id, note }) });
+    console.log(`Released ${id}`);
+    return;
+  }
+
+  fail(HELP);
+}
+
+main();

@@ -1,0 +1,13 @@
+{
+  "name": "@dhad/cli",
+  "version": "0.1.0",
+  "description": "dhad: take a task, check it locally with the same checker the site uses, and submit it.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dhad": "./src/dhad.ts"
+  },
+  "dependencies": {
+    "@dhad/core": "0.1.0"
+  }
+}

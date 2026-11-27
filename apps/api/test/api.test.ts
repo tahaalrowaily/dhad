@@ -1,0 +1,88 @@
+// Runs the Worker against an in-memory SQLite database shaped like D1, with GitHub mocked.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import worker from "../src/index.ts";
+
+const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+
+function d1(db: DatabaseSync) {
+  const prep = (sql: string, args: unknown[] = []): any => ({
+    bind: (...v: unknown[]) => prep(sql, v),
+    first: async () => (db.prepare(sql).get(...(args as any[])) as any) ?? null,
+    all: async () => ({ results: db.prepare(sql).all(...(args as any[])) }),
+    run: async () => db.prepare(sql).run(...(args as any[])),
+  });
+  return {
+    prepare: (sql: string) => prep(sql),
+    batch: async (stmts: any[]) => { db.exec("BEGIN"); try { for (const s of stmts) await s.run(); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } },
+  };
+}
+
+const db = new DatabaseSync(":memory:");
+db.exec(readFileSync(here("../migrations/0001_init.sql"), "utf8"));
+db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
+const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
+
+const realFetch = globalThis.fetch;
+globalThis.fetch = (async (input: any, init?: any) => {
+  if (String(input) === "https://api.github.com/user") {
+    const auth = new Headers(init?.headers).get("authorization");
+    return auth === "Bearer good-token" ? new Response(JSON.stringify({ login: "tester" })) : new Response("{}", { status: 401 });
+  }
+  return realFetch(input, init);
+}) as typeof fetch;
+
+const call = (path: string, init: RequestInit = {}) =>
+  worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer good-token", "content-type": "application/json", ...(init.headers ?? {}) } }), env);
+
+const IMRU = { sadr: "قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ", ajuz: "بِسِقْطِ ٱللِّوَى بَيْنَ ٱلدَّخُولِ فَحَوْمَلِ" };
+
+test("health answers", async () => {
+  const r = await call("/api/health");
+  assert.equal(r.status, 200);
+});
+
+test("a bad token is refused", async () => {
+  const r = await worker.fetch(new Request("https://api.test/api/desk/next", { headers: { authorization: "Bearer nope" } }), env);
+  assert.equal(r.status, 401);
+});
+
+test("lease, submit, accept, earn points", async () => {
+  db.exec("UPDATE tasks SET status = 'done' WHERE id != 'meter/example-02'");
+  const next = await (await call("/api/desk/next?section=meter")).json() as any;
+  assert.equal(next.task.id, "meter/example-02");
+  assert.ok(next.lease.id);
+
+  const wrong = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: next.task.id, lease: next.lease.id, agent: "t", model: "t", result: { task: next.task.id, meter: "kamil", lines: [{ n: 1, ...IMRU }] } }) })).json() as any;
+  assert.equal(wrong.verdict, "REJECTED");
+  assert.equal(wrong.points, 0);
+
+  const right = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: next.task.id, lease: next.lease.id, agent: "t", model: "t", result: { task: next.task.id, meter: "tawil", lines: [{ n: 1, ...IMRU }] } }) })).json() as any;
+  assert.equal(right.verdict, "ACCEPTED", right.reason);
+  assert.equal(right.points, 10);
+
+  const board = await (await call("/api/leaderboard")).json() as any;
+  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1 });
+  const again = await call("/api/desk/next?section=meter");
+  assert.equal(again.status, 404); // nothing left that this owner has not done
+});
+
+test("verify-a-quote finds stored lines and says when it finds nothing", async () => {
+  const hit = await (await call("/api/verify?text=" + encodeURIComponent("الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ"))).json() as any;
+  assert.equal(hit.found, true);
+  assert.equal(hit.matches[0].id, "poem/example-01#1");
+  const miss = await (await call("/api/verify?text=" + encodeURIComponent("العلم في الصغر كالنقش على الحجر"))).json() as any;
+  assert.equal(miss.found, false);
+});
+
+test("MCP lists tools and scans a line", async () => {
+  const list = await (await call("/mcp", { method: "POST", body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) })).json() as any;
+  assert.deepEqual(list.result.tools.map((t: any) => t.name), ["verify_quote", "scan_meter"]);
+  const res = await (await call("/mcp", { method: "POST", body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "scan_meter", arguments: IMRU } }) })).json() as any;
+  const out = JSON.parse(res.result.content[0].text);
+  assert.equal(out.meters[0].meter, "tawil");
+});

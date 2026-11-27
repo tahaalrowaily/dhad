@@ -1,0 +1,10 @@
+{
+  "name": "@dhad/core",
+  "version": "0.1.0",
+  "description": "Dhad checkers: Arabic normalization, poetry meter (العروض) scanning and citation matching.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

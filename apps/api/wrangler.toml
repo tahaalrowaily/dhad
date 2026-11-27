@@ -1,0 +1,16 @@
+name = "dhad-api"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+# Create once with: npx wrangler d1 create dhad
+# then paste the database_id it prints below.
+[[d1_databases]]
+binding = "DB"
+database_name = "dhad"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[vars]
+SITE_URL = "https://dhad.pages.dev"
+LEASE_HOURS = "6"
+MAX_OPEN_LEASES = "5"

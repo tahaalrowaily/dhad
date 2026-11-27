@@ -1,0 +1,87 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { scanHemistich, matchLine, findMeters, feetArabic, checkMeterSubmission, rawiy, type MeterTask } from "../src/index.ts";
+
+// Three well-known lines, fully vowelled. Each scan below was worked out by hand first.
+const MUTANABBI = { sadr: "ٱلْخَيْلُ وَٱللَّيْلُ وَٱلْبَيْدَاءُ تَعْرِفُنِي", ajuz: "وَٱلسَّيْفُ وَٱلرُّمْحُ وَٱلْقِرْطَاسُ وَٱلْقَلَمُ" };
+const IMRU = { sadr: "قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ", ajuz: "بِسِقْطِ ٱللِّوَى بَيْنَ ٱلدَّخُولِ فَحَوْمَلِ" };
+const SHAWQI = { sadr: "وَمَا نَيْلُ ٱلْمَطَالِبِ بِٱلتَّمَنِّي", ajuz: "وَلَٰكِنْ تُؤْخَذُ ٱلدُّنْيَا غِلَابَا" };
+
+test("al-Mutanabbi scans as al-basit", () => {
+  const s = scanHemistich(MUTANABBI.sadr), a = scanHemistich(MUTANABBI.ajuz);
+  assert.deepEqual(s.errors, []);
+  assert.equal(s.units, "10101101011010101101110");
+  assert.equal(a.units, "10101101011010101101110");
+  const m = matchLine(s.units, a.units, "basit");
+  assert.ok(m);
+  assert.equal(feetArabic(m.sadrFeet), "مستفعلن فاعلن مستفعلن فعِلن");
+});
+
+test("a bare alif in the article reads like a wasla", () => {
+  const s = scanHemistich("الْخَيْلُ وَاللَّيْلُ وَالْبَيْدَاءُ تَعْرِفُنِي");
+  assert.deepEqual(s.errors, []);
+  assert.equal(s.units, "10101101011010101101110");
+});
+
+test("Imru' al-Qais scans as al-tawil, with qabd in the ajuz", () => {
+  const s = scanHemistich(IMRU.sadr), a = scanHemistich(IMRU.ajuz);
+  assert.equal(s.units, "11010110101011010110110");
+  assert.equal(a.units, "1101011010101101110110");
+  const m = matchLine(s.units, a.units, "tawil");
+  assert.ok(m);
+  assert.equal(feetArabic(m.ajuzFeet), "فعولن مفاعيلن فعولُ مفاعلن");
+});
+
+test("Shawqi scans as al-wafir", () => {
+  const s = scanHemistich(SHAWQI.sadr), a = scanHemistich(SHAWQI.ajuz);
+  assert.equal(s.units, "1101010110111011010");
+  assert.equal(a.units, "1101010110101011010");
+  assert.ok(matchLine(s.units, a.units, "wafir"));
+  assert.equal(matchLine(s.units, a.units, "tawil"), null);
+});
+
+test("findMeters names the right meter", () => {
+  const s = scanHemistich(IMRU.sadr).units, a = scanHemistich(IMRU.ajuz).units;
+  assert.deepEqual(findMeters(s, a).map((m) => m.meter), ["tawil"]);
+});
+
+test("an unmarked consonant is an error, not a guess", () => {
+  const r = scanHemistich("قفا نَبْكِ");
+  assert.ok(r.errors.length > 0);
+});
+
+test("rhyme letter skips a final long vowel", () => {
+  assert.equal(rawiy(SHAWQI.ajuz), "ب");
+  assert.equal(rawiy(MUTANABBI.ajuz), "م");
+});
+
+const task: MeterTask = {
+  id: "meter/example-02", section: "meter", poem: { poet: "امرؤ القيس" },
+  source: { repo: "example/poetry", commit: "0000000", path: "imru.txt" },
+  lines: [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }],
+};
+
+test("a correct submission is accepted with its feet", () => {
+  const v = checkMeterSubmission(task, { task: task.id, meter: "tawil", lines: [{ n: 1, ...IMRU }] });
+  assert.equal(v.verdict, "ACCEPTED", v.reason);
+});
+
+test("the wrong meter is rejected", () => {
+  const v = checkMeterSubmission(task, { task: task.id, meter: "kamil", lines: [{ n: 1, ...IMRU }] });
+  assert.equal(v.verdict, "REJECTED");
+  assert.match(v.reason ?? "", /does not fit/);
+});
+
+test("changing a letter to force a fit is rejected", () => {
+  const forced = { n: 1, sadr: IMRU.sadr.replace("حَبِيبٍ", "حَبِيبَةٍ"), ajuz: IMRU.ajuz };
+  const v = checkMeterSubmission(task, { task: task.id, meter: "tawil", lines: [forced] });
+  assert.equal(v.verdict, "REJECTED");
+  assert.match(v.reason ?? "", /letters/);
+});
+
+test("an honest unscannable answer is accepted when it gives a reason", () => {
+  const v = checkMeterSubmission(task, { task: task.id, lines: [{ n: 1, unscannable: true, reason: "the second half seems damaged in this edition" }] });
+  assert.equal(v.verdict, "ACCEPTED");
+  const w = checkMeterSubmission(task, { task: task.id, lines: [{ n: 1, unscannable: true }] });
+  assert.equal(w.verdict, "REJECTED");
+});

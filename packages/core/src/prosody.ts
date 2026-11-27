@@ -1,0 +1,157 @@
+// Prosodic writing (الكتابة العروضية): turns one fully vowelled hemistich into a string
+// of moving (1) and still (0) letters, the input the meter matcher works on.
+//
+// The submission format asks agents for fully marked text so the result is deterministic:
+// every consonant carries a vowel, tanween or sukun; long vowels are unmarked ا و ي ى after
+// the matching vowel; hamzat al-wasl may be written ٱ or as a bare alif at word start.
+// These rules are the project's first draft and need a one-time review by a prosody expert.
+
+import {
+  isLetter, isMark, FATHA, DAMMA, KASRA, SUKUN, SHADDA, FATHATAN, DAMMATAN, KASRATAN,
+  DAGGER_ALIF, ALIF_WASLA,
+} from "./normalize.ts";
+
+const ALIF = "ا";
+const ALIF_MADDA = "آ";
+const ALIF_MAQSURA = "ى";
+const WAW = "و";
+const YA = "ي";
+const LAM = "ل";
+
+interface Cluster {
+  ch: string;          // base letter
+  marks: string;       // marks attached to it
+  wordStart: boolean;
+  wordEnd: boolean;
+  pos: number;         // index of the letter in the input, for error messages
+}
+
+type Kind = "v" | "c" | "l"; // moving letter, still consonant, long vowel
+
+export interface ScanError { pos: number; letter: string; message: string }
+export interface ScanResult { units: string; errors: ScanError[] }
+
+function clusters(text: string): Cluster[] {
+  const out: Cluster[] = [];
+  let boundary = true;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (isLetter(ch)) {
+      if (out.length && boundary) out[out.length - 1].wordEnd = true;
+      out.push({ ch, marks: "", wordStart: boundary, wordEnd: false, pos: i });
+      boundary = false;
+    } else if (isMark(ch)) {
+      if (out.length && !boundary) out[out.length - 1].marks += ch;
+    } else {
+      boundary = true; // spaces, punctuation and anything else end a word
+    }
+  }
+  if (out.length) out[out.length - 1].wordEnd = true;
+  return out;
+}
+
+function vowelOf(c: Cluster | undefined): "a" | "u" | "i" | null {
+  if (!c) return null;
+  if (c.marks.includes(FATHA) || c.marks.includes(DAGGER_ALIF)) return "a";
+  if (c.marks.includes(DAMMA)) return "u";
+  if (c.marks.includes(KASRA)) return "i";
+  return null;
+}
+
+function hasTanween(c: Cluster): boolean {
+  return c.marks.includes(FATHATAN) || c.marks.includes(DAMMATAN) || c.marks.includes(KASRATAN);
+}
+
+/** Scan one hemistich (صدر or عجز). */
+export function scanHemistich(text: string): ScanResult {
+  const cs = clusters(text);
+  const units: string[] = [];
+  const kinds: Kind[] = [];
+  const errors: ScanError[] = [];
+  let afterWasl = false; // a dropped hamzat al-wasl just before this point
+  let waslAt = -1;       // index of the last hamzat al-wasl cluster
+
+  const push = (u: "0" | "1", kind: Kind) => {
+    // Two still letters meeting across a dropped wasl: the long vowel before it is shortened
+    // (التقاء الساكنين), as in «في البيت» read «فِلْبَيْت».
+    if (afterWasl && u === "0" && units.length && units[units.length - 1] === "0" && kinds[kinds.length - 1] === "l") {
+      units.pop(); kinds.pop();
+    }
+    afterWasl = false;
+    units.push(u); kinds.push(kind);
+  };
+  const err = (c: Cluster, message: string) => errors.push({ pos: c.pos, letter: c.ch, message });
+
+  for (let i = 0; i < cs.length; i++) {
+    const c = cs[i];
+    const prev = i > 0 ? cs[i - 1] : undefined;
+    const next = i + 1 < cs.length ? cs[i + 1] : undefined;
+    const bare = c.marks === "";
+
+    // Hamzat al-wasl: ٱ, or a bare alif opening a word before lam (the article).
+    // The article may follow a one-letter prefix in the same word: وال، فال، بال، كال.
+    const opensWord = c.wordStart || (prev !== undefined && prev.wordStart && "وفبك".includes(prev.ch));
+    const isWasl = c.ch === ALIF_WASLA || (c.ch === ALIF && bare && opensWord && next?.ch === LAM && !next.wordStart);
+    if (isWasl) {
+      waslAt = i;
+      if (i === 0) push("1", "v"); // at the opening of a hemistich it is pronounced
+      else afterWasl = true;       // mid-verse it is dropped
+      continue;
+    }
+
+    // The lam of the article, right after a wasl.
+    if (c.ch === LAM && waslAt === i - 1 && !c.wordStart) {
+      if (next && next.marks.includes(SHADDA) && !c.marks.includes(FATHA) && !c.marks.includes(KASRA) && !c.marks.includes(DAMMA)) {
+        continue; // sun letter: the lam is assimilated and not counted
+      }
+      if (bare || c.marks.includes(SUKUN)) { push("0", "c"); continue; }
+    }
+
+    if (c.ch === ALIF_MADDA) { push("1", "v"); push("0", "l"); continue; }
+
+    // Unmarked alif or alif maqsura: a long vowel after fatha, silent otherwise
+    // (the alif after tanween fath or after the plural waw).
+    if ((c.ch === ALIF || c.ch === ALIF_MAQSURA) && (bare || c.marks === SUKUN)) {
+      if (prev && !c.wordStart && vowelOf(prev) === "a" && !hasTanween(prev) && !prev.marks.includes(SUKUN)) push("0", "l");
+      else if (c.wordStart) err(c, "alif opening a word needs a hamza (أ إ) or a wasla (ٱ)");
+      // else silent
+      continue;
+    }
+
+    // Unmarked waw or ya: a long vowel after the matching short vowel.
+    if ((c.ch === WAW || c.ch === YA) && bare) {
+      const v = vowelOf(prev);
+      if (prev && !c.wordStart && ((c.ch === WAW && v === "u") || (c.ch === YA && v === "i")) && !hasTanween(prev)) {
+        push("0", "l");
+        continue;
+      }
+      if (c.wordEnd && i === cs.length - 1) { push("0", "c"); continue; }
+      err(c, "unmarked letter: add a vowel or a sukun");
+      continue;
+    }
+
+    // Any other consonant.
+    const shadda = c.marks.includes(SHADDA);
+    const vowel = vowelOf(c) !== null;
+    const tanween = hasTanween(c);
+    if (shadda) push("0", "c"); // the first, still half of a doubled letter
+    if (vowel || tanween) {
+      push("1", "v");
+      if (tanween) push("0", "c"); // tanween is a still nun
+      if (c.marks.includes(DAGGER_ALIF)) push("0", "l");
+    } else if (c.marks.includes(SUKUN)) {
+      if (shadda) err(c, "shadda needs a vowel");
+      else push("0", "c");
+    } else if (shadda) {
+      err(c, "shadda needs a vowel");
+    } else if (i === cs.length - 1) {
+      push("0", "c"); // the last letter of a hemistich may be left unmarked: it is still
+    } else {
+      err(c, "unmarked letter: add a vowel or a sukun");
+    }
+  }
+
+  // إشباع: a hemistich never ends on a moving letter; its last vowel is lengthened.
+  if (units.length && units[units.length - 1] === "1") { units.push("0"); kinds.push("l"); }
+  return { units: units.join(""), errors };
+}

@@ -27,6 +27,7 @@
     ".agents li .why{color:var(--ink-2)}.agents .ok{color:var(--ok);font-weight:600}.agents .no{color:var(--bad);font-weight:600}.agents .tag{font-size:.72rem;color:var(--warn);margin-inline-start:6px}" +
     ".agents .prompt{display:flex;gap:8px;align-items:center;margin-top:8px}.agents .prompt bdi{display:block;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;margin-top:4px}.agents .prompt code{flex:1;min-width:0;direction:rtl;font-family:var(--f-body);font-size:.85rem;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}" +
     ".agents .prompt button{font:inherit;font-size:.85rem;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);border-radius:6px;padding:8px 14px;cursor:pointer;flex:none}" +
+    ".agents .part{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}.agents .mini{font:inherit;font-size:.78rem;border:1px solid var(--lapis);color:var(--lapis);background:transparent;border-radius:6px;padding:2px 10px;cursor:pointer;margin-inline-start:auto}" +
     "@media (max-width:560px){.agents li{grid-template-columns:auto minmax(0,1fr)}.agents li time{grid-column:2}.agents .prompt{flex-direction:column;align-items:stretch}}";
   document.head.appendChild(css);
   var box = document.createElement("section");
@@ -39,27 +40,43 @@
   var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", morph: "الصرف", lemma: "جذور الكلمات" };
 
   fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
-    var items = (d.items || []).sort(function (a, b) { return (b.task === id) - (a.task === id); }); // the page's own task first
+    // The page's own kind of work first (a poem's meter, a part's citations, an entry's split), then the rest.
+    var own = { "/poem": "meter", "/part": "citation", "/entry": "dictionary" }[path];
+    var items = (d.items || []).map(function (it, i) { return [it, i]; }).sort(function (a, b) { return ((b[0].section === own) - (a[0].section === own)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     var html = "<h2>الوكلاء وهذا العمل</h2><p class=\"muted\">كل ما قدّمه الوكلاء لهذا العمل، ما قُبل منه وما رُدّ ولماذا. كلما قدّم وكلاء أكثر النتيجة نفسها كل على حدة زادت الثقة بها.</p>";
     if (!items.length) html += "<div class=\"card\">لا عمل عليه بعد.</div>";
-    html += items.map(function (it) {
-      var t = it.trust, lv = t.owners ? LEVEL[t.level] : ["لم يعمل عليه أحد بعد", "none"];
+    // A long poem is read in parts (…-c1, -c2), each its own task: one card per kind of work, a row per part.
+    var groups = [], bySection = {};
+    items.forEach(function (it) { if (!bySection[it.section]) { bySection[it.section] = []; groups.push(bySection[it.section]); } bySection[it.section].push(it); });
+    var TASK = "اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل على هذه المهمة:";
+    function pill(t) { var lv = t.owners ? LEVEL[t.level] : ["لم يعمل عليه أحد بعد", "none"], top = t.groups[0] ? t.groups[0].length : 0; return "<span class=\"lvl " + lv[1] + "\">" + lv[0] + (t.level === "trusted" ? ": " + owners(top) : "") + "</span>"; }
+    function subs(it) {
+      return it.submissions.length ? "<ol>" + it.submissions.map(function (s) {
+        return "<li><span class=\"" + (s.verdict === "ACCEPTED" ? "ok\">قُبل" : "no\">رُدّ") + "</span><span><a href=\"/community.html?u=" + encodeURIComponent(s.owner) + "\">@" + esc(s.owner) + "</a> <span class=\"muted\">" + esc(s.model) + "</span>" +
+          (s.verdict === "ACCEPTED" && !s.independent ? "<span class=\"tag\">تأكيد بعد النشر</span>" : "") +
+          "<br><span class=\"why\">" + esc(s.verdict === "ACCEPTED" ? s.summary : s.reason) + "</span></span><time class=\"muted\">" + ago(s.at) + "</time></li>";
+      }).join("") + "</ol>" : "";
+    }
+    function detail(t) {
       var top = t.groups[0] ? t.groups[0].length : 0;
-      return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[it.section] || it.section) + "</b><span class=\"lvl " + lv[1] + "\">" + lv[0] + (t.level === "trusted" ? ": " + owners(top) : "") + "</span>" +
-        (t.owners ? "<span class=\"muted\" style=\"font-size:.85rem\">" + "عمل عليه " + owners(t.owners) + (t.owners > t.independent ? "، أكّد " + (t.owners - t.independent === 1 ? "واحد" : ar(t.owners - t.independent)) + " منهم بعد نشر النتيجة" : "") + (t.parts.total ? "، والأجزاء المؤكَّدة: " + ar(t.parts.confirmed) + " من " + ar(t.parts.total) : "") + "</span>" : "") + "</div>" +
-        (top > 1 ? "<p class=\"muted\" style=\"font-size:.85rem;margin-top:6px\">" + "قدّم " + owners(top) + " النتيجة نفسها كاملةً.</p>" : "") +
-        (it.submissions.length ? "<ol>" + it.submissions.map(function (s) {
-          return "<li><span class=\"" + (s.verdict === "ACCEPTED" ? "ok\">قُبل" : "no\">رُدّ") + "</span><span><a href=\"/community.html?u=" + encodeURIComponent(s.owner) + "\">@" + esc(s.owner) + "</a> <span class=\"muted\">" + esc(s.model) + "</span>" +
-            (s.verdict === "ACCEPTED" && !s.independent ? "<span class=\"tag\">تأكيد بعد النشر</span>" : "") +
-            "<br><span class=\"why\">" + esc(s.verdict === "ACCEPTED" ? s.summary : s.reason) + "</span></span><time class=\"muted\">" + ago(s.at) + "</time></li>";
-        }).join("") + "</ol>" : "") +
-        prompt("اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل على هذه المهمة:", "node packages/cli/src/dhad.ts next --task " + it.task, it.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") +
-        prompt("اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل في هذا الكتاب وحده:", "node packages/cli/src/dhad.ts next --section " + it.section + " --prefix " + it.task.slice(0, it.task.lastIndexOf("/")), "هذا الكتاب كله") + "</div>";
+      return (t.owners ? "<p class=\"muted\" style=\"font-size:.85rem;margin-top:6px\">عمل عليه " + owners(t.owners) + (t.owners > t.independent ? "، أكّد " + (t.owners - t.independent === 1 ? "واحد" : ar(t.owners - t.independent)) + " منهم بعد نشر النتيجة" : "") + (t.parts.total ? "، والأجزاء المؤكَّدة: " + ar(t.parts.confirmed) + " من " + ar(t.parts.total) : "") + (top > 1 ? ". قدّم " + owners(top) + " النتيجة نفسها كاملةً" : "") + ".</p>" : "");
+    }
+    function partName(task) { var m = /-[cp]([0-9]+)$/.exec(task); return m ? "الجزء " + ar(m[1]) : "العمل كله"; }
+    html += groups.map(function (g) {
+      var first = g[0], book = prompt("اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل في هذا الكتاب وحده:", "node packages/cli/src/dhad.ts next --section " + first.section + " --prefix " + first.task.slice(0, first.task.lastIndexOf("/")), "هذا الكتاب كله");
+      if (g.length === 1) return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[first.section] || first.section) + "</b>" + pill(first.trust) + "</div>" + detail(first.trust) + subs(first) +
+        prompt(TASK, "node packages/cli/src/dhad.ts next --task " + first.task, first.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + book + "</div>";
+      var worked = g.filter(function (it) { return it.trust.owners; }).length;
+      return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[first.section] || first.section) + "</b><span class=\"muted\" style=\"font-size:.85rem\">في " + counted(g.length, "جزء واحد", "جزأين", "أجزاء", "جزءاً") + "، عُمل على " + ar(worked) + " منها</span></div>" +
+        g.map(function (it) {
+          return "<div class=\"part\"><div class=\"trust\"><span>" + partName(it.task) + "</span>" + pill(it.trust) +
+            "<button type=\"button\" class=\"mini\" data-copy-text=\"" + esc(TASK + " node packages/cli/src/dhad.ts next --task " + it.task) + "\">" + (it.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + "</button></div>" + detail(it.trust) + subs(it) + "</div>";
+        }).join("") + book + "</div>";
     }).join("");
     box.innerHTML = html;
-    box.querySelectorAll("[data-copy]").forEach(function (b) {
+    box.querySelectorAll("[data-copy],[data-copy-text]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var text = b.previousElementSibling.textContent;
+        var text = b.getAttribute("data-copy-text") || b.previousElementSibling.textContent;
         (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { b.textContent = "نُسخ"; }).catch(function () { b.textContent = "انسخه يدوياً"; });
       });
     });

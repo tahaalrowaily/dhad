@@ -18,7 +18,7 @@ const WAW = "و";
 const YA = "ي";
 const LAM = "ل";
 
-interface Cluster {
+export interface Cluster {
   ch: string;          // base letter
   marks: string;       // marks attached to it
   wordStart: boolean;
@@ -31,7 +31,7 @@ type Kind = "v" | "c" | "l"; // moving letter, still consonant, long vowel
 export interface ScanError { pos: number; letter: string; message: string }
 export interface ScanResult { units: string; errors: ScanError[] }
 
-function clusters(text: string): Cluster[] {
+export function clusters(text: string): Cluster[] {
   const out: Cluster[] = [];
   let boundary = true;
   for (let i = 0; i < text.length; i++) {
@@ -50,7 +50,7 @@ function clusters(text: string): Cluster[] {
   return out;
 }
 
-function vowelOf(c: Cluster | undefined): "a" | "u" | "i" | null {
+export function vowelOf(c: Cluster | undefined): "a" | "u" | "i" | null {
   if (!c) return null;
   if (c.marks.includes(FATHA) || c.marks.includes(DAGGER_ALIF)) return "a";
   if (c.marks.includes(DAMMA)) return "u";

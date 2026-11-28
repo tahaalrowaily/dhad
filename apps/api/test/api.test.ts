@@ -180,7 +180,7 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
   assert.equal(part.found.length, 2);
   assert.ok(part.refs["poem/example-03#1"].display.includes("غلابا"));
   const slips = await (await call("/api/slips")).json() as any;
-  assert.deepEqual(slips.slips.map((x: any) => [x.book_words, x.ref_words, x.class]), [["نبل", "نيل", "letters"], ["تؤخد", "تؤخذ", "letters"]]);
+  assert.deepEqual(slips.slips.map((x: any) => [x.book_words, x.ref_words, x.class]), [["نبل", "نيل", "dots"], ["تؤخد", "تؤخذ", "dots"]]);
   assert.ok(slips.slips[0].after.startsWith("المطالب"));
 });
 

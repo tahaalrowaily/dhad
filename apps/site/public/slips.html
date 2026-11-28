@@ -34,7 +34,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 .fix{font-family:var(--f-display);font-size:1.2rem;color:var(--ok);font-weight:700;white-space:nowrap}
 .src{font-size:.8rem;color:var(--ink-2)}
 .cls{font-size:.74rem;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.c-letters{background:var(--bad-soft);color:var(--bad)}
+.c-letters,.c-dots{background:var(--bad-soft);color:var(--bad)}.c-missing,.c-added{background:var(--gold-soft);color:var(--warn)}
 .c-spelling{background:var(--lapis-soft);color:var(--lapis)}
 .c-word{background:var(--warn-soft);color:var(--warn)}
 .note{font-size:.88rem;color:var(--ink-2);line-height:1.8}
@@ -58,7 +58,10 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
     <p class="note">حين يقتبس كتابٌ آيةً أو بيتاً ويخالف نصُّه المصدرَ في حرف أو كلمة، يظهر الفرق هنا مع موضعه. هذه اقتراحات مع دليلها، ولم يُغيَّر نص الكتاب. بعضها خطأ في النسخة الرقمية، وبعضها رسم قديم، وبعضها رواية أخرى للبيت أو سهو من المؤلف.</p>
     <div class="seg" role="group" aria-label="النوع">
       <button type="button" data-c="all" aria-pressed="true">الكل</button>
-      <button type="button" data-c="letters" aria-pressed="false">خطأ مطبعي محتمل</button>
+      <button type="button" data-c="dots" aria-pressed="false" title="الحروف نفسها بنقط مختلفة">تصحيف</button>
+      <button type="button" data-c="letters" aria-pressed="false" title="حرف أو حرفان تغيّرا">تحريف</button>
+      <button type="button" data-c="missing" aria-pressed="false" title="كلمة سقطت من الكتاب">سقط</button>
+      <button type="button" data-c="added" aria-pressed="false" title="كلمة زائدة في الكتاب">زيادة</button>
       <button type="button" data-c="spelling" aria-pressed="false">فرق في الرسم</button>
       <button type="button" data-c="word" aria-pressed="false">كلمة مختلفة</button>
       <button type="button" data-c="edition" aria-pressed="false">بين نسختين</button>
@@ -74,7 +77,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var CLS={letters:"خطأ مطبعي محتمل",spelling:"فرق في الرسم",word:"كلمة مختلفة"};
+  var CLS={dots:"تصحيف",letters:"تحريف",missing:"سقط",added:"زيادة",spelling:"فرق في الرسم",word:"كلمة مختلفة"};
   var all=[],titles={},cls="all";
   function where(s){
     if(s.kind==="quran"){var sv=s.ref.slice(6).split(":");return 'القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1]);}

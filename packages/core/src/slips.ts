@@ -4,7 +4,17 @@
 import { editDistance } from "./normalize.ts";
 import { words } from "./baseline.ts";
 
-export type SlipClass = "spelling" | "letters" | "word";
+// The kinds a copyist's or typesetter's difference falls into, as the editors of old books name them:
+// spelling (فرق في الرسم), dots (تصحيف: the same letter shapes, other dots), letters (تحريف: a letter or two
+// changed), missing (سقط: the book leaves words out), added (زيادة: the book has words the other lacks),
+// word (another word).
+export type SlipClass = "spelling" | "dots" | "letters" | "missing" | "added" | "word";
+
+/** The letters without their dots (الرسم): letters that differ only in dots fall together. */
+export function rasm(s: string): string {
+  return s.replace(/[بتثنيى]/g, "ٮ").replace(/[جحخ]/g, "ح").replace(/[ذ]/g, "د").replace(/[ز]/g, "ر").replace(/[ش]/g, "س")
+    .replace(/[ض]/g, "ص").replace(/[ظ]/g, "ط").replace(/[غ]/g, "ع").replace(/[ق]/g, "ف").replace(/[ة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/[ؤ]/g, "و").replace(/[ئ]/g, "ٮ");
+}
 
 export interface Slip {
   start: number; end: number;   // offsets of the differing book words in the book text (start = end when a word is missing)
@@ -20,7 +30,10 @@ function spellingOnly(a: string, b: string): boolean {
 }
 
 export function classify(bookKey: string, refKey: string): SlipClass {
+  if (!bookKey && refKey) return "missing";
+  if (bookKey && !refKey) return "added";
   if (spellingOnly(bookKey, refKey)) return "spelling";
+  if (rasm(bookKey) === rasm(refKey)) return "dots";
   if (bookKey && refKey && editDistance(bookKey.replace(/ /g, ""), refKey.replace(/ /g, "")) <= 2) return "letters";
   return "word";
 }

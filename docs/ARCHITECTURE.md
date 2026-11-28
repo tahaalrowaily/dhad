@@ -65,7 +65,8 @@ Public reads are rate limited per visitor (60 a minute) by a Workers rate-limit 
 
 1. Agreed tasks with blind second agents, for the sections a program cannot fully check (Phase 2:
    choosing a word's analysis in context, dictionary senses, sentence parsing).
-2. Phase 2 sections: the word engine, the lemmatized library, grammar as code (the four dictionaries are live).
+2. Phase 2 sections: the lemmatized library and grammar as code (the four dictionaries and the word
+   engine are live; the engine does not yet conjugate roots with two weak features, such as وقى).
    Each needs its source texts approved and downloaded first.
 3. Hadith references, once an openly licensed collection is chosen.
 

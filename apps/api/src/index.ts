@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, morphFold, paradigm, isSound, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -633,7 +633,7 @@ async function morphRoot(env: Env, root: string) {
   }
   const attested = [...new Set([...forms.values()].map((f) => f.form))].sort((a, b) => FORMS.indexOf(a) - FORMS.indexOf(b));
   const tables = (attested.length ? attested : bab ? ["I"] : []).map((f) => ({ form: f, paradigm: paradigm(root, f as Form, (bab as Bab) ?? null) })).filter((t) => t.paradigm);
-  return { root, fold, sound: isSound(root), bab, forms: [...forms.values()], tables, tasks: ids };
+  return { root, fold, sound: isSound(root), kind: rootKind(root), bab, forms: [...forms.values()], tables, tasks: ids };
 }
 
 async function release(req: Request, env: Env) {

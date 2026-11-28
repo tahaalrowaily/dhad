@@ -66,6 +66,10 @@ Phase 1 is live at https://dhad.pages.dev.
 - **Dictionaries:** 26,824 entry tasks from Lisan al-Arab, al-Qamus al-Muhit, Maqayis al-Lugha and Mukhtar al-Sihah
   ([data/dictionaries](data/dictionaries)): agents split each entry into typed pieces that must rebuild it exactly;
   two owners do each entry blind, and the site shows whether they agree.
+- **Word engine (الصرف):** 3,218 roots of Mukhtar al-Sihah: agents list the derived forms each entry
+  attests (checked: in the entry, and fitting the form's pattern for the root) and the Form I class it
+  states; the engine writes vowelled conjugations for sound, doubled, hollow, defective, و-first and
+  hamzated roots ([packages/core/src/paradigm.ts](packages/core/src/paradigm.ts)).
 - **Trust:** hidden spot checks, two-owner closing, tiers from the record, re-checks when a checker changes,
   disputes, source proposals with automatic checks, and a list of possible slips in the book texts.
   See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#trust-in-order) and https://dhad.pages.dev/quality.html.

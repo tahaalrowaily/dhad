@@ -32,13 +32,13 @@ test("an agent's reading of an entry: in the entry, fitting the slot, the class 
   assert.equal(statedBab.verdict, "ACCEPTED");
 });
 
-test("paradigms for sound roots; none guessed for weak, hamzated or doubled ones", () => {
+test("paradigms for sound roots", () => {
   assert.deepEqual(paradigm("كتب", "I", "نصر"), { past: "كَتَبَ", present: "يَكْتُبُ", imperative: "اُكْتُبْ", active: "كَاتِبٌ", passive: "مَكْتُوبٌ", masdar: null });
   assert.equal(paradigm("خرج", "X")!.masdar, "اِسْتِخْرَاجٌ");
   assert.equal(paradigm("صبر", "VIII")!.past, "اِصْطَبَرَ");
   assert.equal(paradigm("زحم", "VIII")!.past, "اِزْدَحَمَ");
   assert.equal(paradigm("كتب", "I"), null); // Form I needs its class
-  for (const r of ["قول", "سأل", "مدد", "وعد"]) assert.ok(!isSound(r) && paradigm(r, "X") === null, r);
+  for (const r of ["قول", "سأل", "مدد", "وعد"]) assert.ok(!isSound(r), r);
 });
 
 test("a class is stated by its name or by one of its model verbs («من باب دخل»)", async () => {
@@ -49,4 +49,26 @@ test("a class is stated by its name or by one of its model verbs («من باب 
   const t = { id: "m", root: "خرج", text: "خ ر ج خرج من باب دخل وأخرجه غيره" };
   assert.equal(checkMorphSubmission(t, { task: "m", bab: "نصر", forms: [] } as any).verdict, "ACCEPTED");
   assert.equal(checkMorphSubmission(t, { task: "m", bab: "ضرب", forms: [] } as any).verdict, "REJECTED");
+});
+
+test("paradigms for hollow, defective, و-first, doubled and hamzated roots", async () => {
+  const { paradigm, rootKind } = await import("../src/index.ts");
+  const row = (r: string, f: any, b: any) => { const p = paradigm(r, f, b)!; return [p.past, p.present, p.imperative, p.active, p.passive, p.masdar]; };
+  const cases: [string, any, any, (string | null)[]][] = [
+    ["قول", "I", "نصر", ["قَالَ", "يَقُولُ", "قُلْ", "قَائِلٌ", "مَقُولٌ", null]], ["بيع", "I", "ضرب", ["بَاعَ", "يَبِيعُ", "بِعْ", "بَائِعٌ", "مَبِيعٌ", null]],
+    ["خوف", "I", "علم", ["خَافَ", "يَخَافُ", "خَفْ", "خَائِفٌ", "مَخُوفٌ", null]], ["دعو", "I", "نصر", ["دَعَا", "يَدْعُو", "اُدْعُ", "دَاعٍ", "مَدْعُوٌّ", null]],
+    ["رمي", "I", "ضرب", ["رَمَى", "يَرْمِي", "اِرْمِ", "رَامٍ", "مَرْمِيٌّ", null]], ["رضي", "I", "علم", ["رَضِيَ", "يَرْضَى", "اِرْضَ", "رَاضٍ", "مَرْضِيٌّ", null]],
+    ["وعد", "I", "ضرب", ["وَعَدَ", "يَعِدُ", "عِدْ", "وَاعِدٌ", "مَوْعُودٌ", null]], ["مدد", "I", "نصر", ["مَدَّ", "يَمُدُّ", "مُدَّ", "مَادٌّ", "مَمْدُودٌ", null]],
+    ["سأل", "I", "فتح", ["سَأَلَ", "يَسْأَلُ", "اِسْأَلْ", "سَائِلٌ", "مَسْؤُولٌ", null]], ["قرأ", "I", "فتح", ["قَرَأَ", "يَقْرَأُ", "اِقْرَأْ", "قَارِئٌ", "مَقْرُوءٌ", null]],
+    ["أخذ", "I", "نصر", ["أَخَذَ", "يَأْخُذُ", null, "آخِذٌ", "مَأْخُوذٌ", null]],
+    ["قوم", "IV", null, ["أَقَامَ", "يُقِيمُ", "أَقِمْ", "مُقِيمٌ", "مُقَامٌ", "إِقَامَةٌ"]], ["قوم", "X", null, ["اِسْتَقَامَ", "يَسْتَقِيمُ", "اِسْتَقِمْ", "مُسْتَقِيمٌ", "مُسْتَقَامٌ", "اِسْتِقَامَةٌ"]],
+    ["خير", "VIII", null, ["اِخْتَارَ", "يَخْتَارُ", "اِخْتَرْ", "مُخْتَارٌ", "مُخْتَارٌ", "اِخْتِيَارٌ"]], ["عطو", "IV", null, ["أَعْطَى", "يُعْطِي", "أَعْطِ", "مُعْطٍ", "مُعْطًى", "إِعْطَاءٌ"]],
+    ["شري", "VIII", null, ["اِشْتَرَى", "يَشْتَرِي", "اِشْتَرِ", "مُشْتَرٍ", "مُشْتَرًى", "اِشْتِرَاءٌ"]], ["وعد", "IV", null, ["أَوْعَدَ", "يُوعِدُ", "أَوْعِدْ", "مُوعِدٌ", "مُوعَدٌ", "إِيعَادٌ"]],
+    ["وعد", "VIII", null, ["اِتَّعَدَ", "يَتَّعِدُ", "اِتَّعِدْ", "مُتَّعِدٌ", "مُتَّعَدٌ", "اِتِّعَادٌ"]], ["مدد", "IV", null, ["أَمَدَّ", "يُمِدُّ", "أَمِدَّ", "مُمِدٌّ", "مُمَدٌّ", "إِمْدَادٌ"]],
+    ["مدد", "X", null, ["اِسْتَمَدَّ", "يَسْتَمِدُّ", "اِسْتَمِدَّ", "مُسْتَمِدٌّ", "مُسْتَمَدٌّ", "اِسْتِمْدَادٌ"]], ["أمن", "IV", null, ["آمَنَ", "يُؤْمِنُ", "آمِنْ", "مُؤْمِنٌ", "مُؤْمَنٌ", "إِيمَانٌ"]],
+    ["أنف", "X", null, ["اِسْتَأْنَفَ", "يَسْتَأْنِفُ", "اِسْتَأْنِفْ", "مُسْتَأْنِفٌ", "مُسْتَأْنَفٌ", "اِسْتِئْنَافٌ"]],
+  ];
+  for (const [r, f, b, want] of cases) assert.deepEqual(row(r, f, b), want, `${r} ${f}`);
+  // Two features at once are not guessed.
+  for (const r of ["وقي", "روي", "جيء"]) { assert.equal(rootKind(r), "other"); assert.equal(paradigm(r, "I", "ضرب"), null); }
 });

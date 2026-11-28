@@ -77,12 +77,33 @@ async function main() {
     }
   }
   mkdirSync(out, { recursive: true });
+
+  // Possible slips in the book texts, read off near-match quotations: suggestions, never edits.
+  const slips: any[] = [];
+  for (let after = 0; ; ) {
+    const res = await fetch(`${api}/api/slips?after=${after}`);
+    if (!res.ok) throw new Error(`slips failed: ${res.status} ${await res.text()}`);
+    const page = (await res.json()) as { slips: any[]; next: number | null };
+    slips.push(...page.slips);
+    if (!page.next) break;
+    after = page.next;
+  }
+  if (slips.length) {
+    mkdirSync(join(out, "slips"), { recursive: true });
+    const line = (s: any) => JSON.stringify({ task: s.task_id, start: s.start, end: s.end, book: s.book_words, reference: s.ref_words, ref: s.ref, kind: s.kind, class: s.class, found_by: s.owner, at: s.created_at });
+    writeFileSync(join(out, "slips", "possible-slips.jsonl"), slips.sort((a, b) => a.task_id.localeCompare(b.task_id) || a.start - b.start).map(line).join("\n") + "\n");
+  }
+
   writeFileSync(join(out, "README.md"), [
     "# Accepted results", "",
     "Written once a day from the live site by `tools/export-results.ts` (GitHub Action `daily-export`).",
     "Every record here passed the automatic check named in its `checker` field.", "",
     "Texts come from their pinned sources and keep the source license (OpenITI: CC BY-NC-SA 4.0).", "",
     "| Section | Collection | Accepted tasks | Lines or quotations |", "| --- | --- | --- | --- |", ...summary.sort(), "",
+    ...(slips.length ? [
+      `\`slips/possible-slips.jsonl\`: ${slips.length} places where a book's quotation differs from its reference, word by word`,
+      "(class `letters`: a likely typo; `spelling`: old and new spelling; `word`: a different word, a variant or a slip).",
+      "They are suggestions with their evidence; the book texts are never changed.", ""] : []),
   ].join("\n"));
   console.log(`${records.length} accepted tasks written to ${out}`);
 }

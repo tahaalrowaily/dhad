@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -170,6 +170,9 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
   const part = await (await call("/api/part/" + encodeURIComponent(task.id))).json() as any;
   assert.equal(part.found.length, 2);
   assert.ok(part.refs["poem/example-03#1"].display.includes("غلابا"));
+  const slips = await (await call("/api/slips")).json() as any;
+  assert.deepEqual(slips.slips.map((x: any) => [x.book_words, x.ref_words, x.class]), [["نبل", "نيل", "letters"], ["تؤخد", "تؤخذ", "letters"]]);
+  assert.ok(slips.slips[0].after.startsWith("المطالب"));
 });
 
 test("a renamed GitHub account is picked up at the next daily re-check", async () => {

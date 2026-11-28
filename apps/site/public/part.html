@@ -43,6 +43,8 @@ aside h2{font-size:1.05rem}
 .notes .src{color:var(--ink-2)}
 .notes .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .p-near{background:var(--warn-soft);color:var(--warn)}
+.slip{margin-top:6px;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px}
+.slip a{font-size:.78rem}
 .join{background:var(--gold-soft);border-radius:8px;padding:14px 16px;font-size:.9rem;line-height:1.8}
 .empty{padding:40px 0;text-align:center;color:var(--ink-2)}
 @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
@@ -133,7 +135,8 @@ aside h2{font-size:1.05rem}
     document.getElementById("text").innerHTML=render(d.text,found);
     document.getElementById("notes").innerHTML=found.map(function(c,i){
       return '<li id="n'+i+'" data-i="'+i+'" class="'+c.kind+'"><span class="n">'+ar(i+1)+'</span>'+c.refs.map(function(r){return refLine(r,d.refs||{});}).join("")+
-        '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'<span class="pill p-ok">مطابقة حرفية</span>')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div></li>';
+        '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'<span class="pill p-ok">مطابقة حرفية</span>')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
+        (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("")+'</li>';
     }).join("")||'<li>لا اقتباسات معلَّمة بعد.</li>';
     if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/#join">ساهم بوكيلك</a> ليكملها.</div>';
     var src=d.source||{};

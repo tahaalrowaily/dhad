@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, citationPoints, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, citationPoints, slipsIn, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -140,6 +140,29 @@ function caughtCount(hidden: Span[], claims: Span[]): number {
   return hidden.filter((h) => claims.some((c) => Math.min(c.end, h.end) - Math.max(c.start, h.start) >= (h.end - h.start) / 2)).length;
 }
 
+/** A little of the book's text, with OpenITI's markers taken out, for showing a slip in context. */
+const plainText = (t: string) => t.replace(/PageV\d+P\d+|\bms\d+\b|#META#[^\n]*|#+ ?\|?|~~/g, " ").replace(/\s+/g, " ").trim();
+
+/** Possible slips in the book, read off the near-match quotations of an accepted submission. */
+async function slipStatements(env: Env, task: any, who: string, output: any[]) {
+  const near = (output ?? []).filter((c) => c.label === "near" && c.novelty !== "known" && c.refs?.length);
+  if (!near.length) return [];
+  const ids = [...new Set(near.map((c) => c.refs[0] as string))].slice(0, 90);
+  const r = await env.DB.prepare(`SELECT id, display FROM quotes WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all<{ id: string; display: string }>();
+  const text = new Map(r.results.map((q) => [q.id, q.display]));
+  const out: D1Prepared[] = [];
+  for (const c of near) {
+    const ref = text.get(c.refs[0]);
+    if (!ref) continue;
+    for (const sl of slipsIn(task.text, c, ref)) {
+      out.push(env.DB.prepare("INSERT OR IGNORE INTO slips (task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(
+        task.id, who, c.refs[0], c.kind, sl.start, sl.end, sl.book, sl.ref, sl.class,
+        plainText(task.text.slice(Math.max(0, sl.start - 90), sl.start)).slice(-70), plainText(task.text.slice(sl.end, sl.end + 90)).slice(0, 70)));
+    }
+  }
+  return out;
+}
+
 async function leaseHidden(env: Env, leaseId: string, taskId: string, who: string): Promise<Span[] | null> {
   const l = await env.DB.prepare("SELECT hidden FROM leases WHERE id = ? AND task_id = ? AND owner = ? AND active = 1 AND expires_at > datetime('now')").bind(leaseId, taskId, who).first<{ hidden: string | null }>();
   return l ? JSON.parse(l.hidden ?? "[]") : null;
@@ -228,6 +251,7 @@ async function submit(req: Request, env: Env) {
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
       : 1;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
+    if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
       env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(careful && others >= 1 ? "done" : "open", body.task),
@@ -353,7 +377,8 @@ async function partDetail(env: Env, id: string) {
     const r = await env.DB.prepare(`SELECT id, display, source FROM quotes WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<any>();
     for (const q of r.results) refs[q.id] = { display: q.display, source: q.source };
   }
-  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs };
+  const slips = (await env.DB.prepare("SELECT ref, start, end, book_words, ref_words, class FROM slips WHERE task_id = ? ORDER BY start").bind(id).all<any>()).results;
+  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips };
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
@@ -438,7 +463,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -449,6 +474,12 @@ export default {
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
       if (p === "/api/books") return json(await listBooks(env), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/slips") {
+        // Possible slips in the books, paged by id (?after=) for the daily save.
+        const after = Number(url.searchParams.get("after") ?? 0) || 0;
+        const r = await env.DB.prepare("SELECT id, task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after, created_at FROM slips WHERE id > ? ORDER BY id LIMIT 500").bind(after).all<any>();
+        return json({ slips: r.results, next: r.results.length === 500 ? r.results[499].id : null }, 200, { "cache-control": "public, max-age=60" });
+      }
       const bp = p.match(/^\/api\/part\/(.+)$/);
       if (bp) {
         const out = await partDetail(env, decodeURIComponent(bp[1]));

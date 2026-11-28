@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>أخطاء محتملة | ضاد</title>
+<meta name="description" content="مواضع في نصوص الكتب الرقمية يخالف فيها الاقتباسُ مصدرَه: خطأ مطبعي محتمل، أو فرق في الرسم، أو كلمة مختلفة، مع الدليل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Layout: a printed errata sheet (جدول الخطأ والصواب): what the book has, what the source has, and where. */
+.head{padding-block:32px 8px;display:grid;gap:10px}
+.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
+.tabs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tabs a{font-size:.92rem;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;color:var(--ink-2);background:var(--sheet)}
+.tabs a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--sheet);margin-top:14px}
+.seg button{font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--ink-2);padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
+.book{margin-top:28px}
+.book h2{font-size:1.3rem;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
+.book h2 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);font-weight:400;margin-inline-start:8px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:8px 6px;border-bottom:1px solid var(--rule)}
+td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ctx{font-family:var(--f-display);font-size:1.12rem;line-height:1.9;color:var(--ink-2)}
+.ctx del{color:var(--bad);text-decoration-thickness:1.5px;font-weight:700}
+.fix{font-family:var(--f-display);font-size:1.2rem;color:var(--ok);font-weight:700;white-space:nowrap}
+.src{font-size:.8rem;color:var(--ink-2)}
+.cls{font-size:.74rem;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.c-letters{background:var(--bad-soft);color:var(--bad)}
+.c-spelling{background:var(--lapis-soft);color:var(--lapis)}
+.c-word{background:var(--warn-soft);color:var(--warn)}
+.note{font-size:.88rem;color:var(--ink-2);line-height:1.8}
+.empty{padding:40px 0;text-align:center;color:var(--ink-2)}
+@media (max-width:700px){
+  thead{display:none}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  td{border:0;padding:0}
+  td.ctx{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
+    <nav aria-label="القائمة الرئيسية"><ul>
+      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
+      <li><a class="active" href="/browse.html">تصفّح</a></li>
+      <li><a href="/#verify">تحقق من نص</a></li>
+      <li><a href="/#how">كيف يعمل</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/books.html">الكتب</a><span aria-hidden="true">/</span><span>أخطاء محتملة</span></nav>
+    <h1>أخطاء محتملة في نصوص الكتب</h1>
+    <div class="tabs"><a href="/browse.html">الدواوين</a><a href="/books.html">الكتب</a><a href="/slips.html" aria-current="page">أخطاء محتملة</a></div>
+    <p class="note">حين يقتبس كتابٌ آيةً أو بيتاً ويخالف نصُّه المصدرَ في حرف أو كلمة، يظهر الفرق هنا مع موضعه. هذه اقتراحات مع دليلها، ولم يُغيَّر نص الكتاب. بعضها خطأ في النسخة الرقمية، وبعضها رسم قديم، وبعضها رواية أخرى للبيت أو سهو من المؤلف.</p>
+    <div class="seg" role="group" aria-label="النوع">
+      <button type="button" data-c="all" aria-pressed="true">الكل</button>
+      <button type="button" data-c="letters" aria-pressed="false">خطأ مطبعي محتمل</button>
+      <button type="button" data-c="spelling" aria-pressed="false">فرق في الرسم</button>
+      <button type="button" data-c="word" aria-pressed="false">كلمة مختلفة</button>
+    </div>
+  </div>
+  <div id="list"><p class="empty">جارٍ التحميل…</p></div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var CLS={letters:"خطأ مطبعي محتمل",spelling:"فرق في الرسم",word:"كلمة مختلفة"};
+  var all=[],titles={},cls="all";
+  function where(s){
+    if(s.kind==="quran"){var sv=s.ref.slice(6).split(":");return 'القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1]);}
+    return '<a href="/poem.html?id='+encodeURIComponent(s.ref.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">بيت من ديوان</a>';
+  }
+  function draw(){
+    var shown=all.filter(function(s){return cls==="all"||s.class===cls;});
+    if(!shown.length){document.getElementById("list").innerHTML='<p class="empty">'+(all.length?"لا شيء من هذا النوع بعد.":"لم يُعثر على أخطاء محتملة بعد. تظهر هنا حين يجد الوكلاء اقتباسات قريبة من مصادرها.")+'</p>';return;}
+    var groups={},order=[];
+    shown.forEach(function(s){var b=s.task_id.replace(/\/part\d+$/,"");if(!groups[b]){groups[b]=[];order.push(b);}groups[b].push(s);});
+    document.getElementById("list").innerHTML=order.map(function(b){
+      var t=titles[b]||{};
+      return '<section class="book"><h2>'+esc(t.title||b)+'<small>'+esc(t.author||"")+'، '+ar(groups[b].length)+'</small></h2><table><thead><tr><th>في الكتاب</th><th>في المصدر</th><th>النوع</th><th>المصدر والموضع</th></tr></thead><tbody>'+
+        groups[b].map(function(s){
+          var part=+(s.task_id.match(/part(\d+)$/)||[0,0])[1];
+          return '<tr><td class="ctx">…'+esc(s.before)+' <del>'+esc(s.book_words||"—")+'</del> '+esc(s.after)+'…</td><td class="fix">'+esc(s.ref_words||"—")+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'">الجزء '+ar(part)+'</a></td></tr>';
+        }).join("")+'</tbody></table></section>';
+    }).join("");
+  }
+  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){cls=b.getAttribute("data-c");document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw();});});
+  Promise.all([fetch("/api/books").then(function(r){return r.json();}),fetch("/api/slips").then(function(r){return r.json();})]).then(function(res){
+    (res[0].books||[]).forEach(function(b){titles[b.id]={title:b.title,author:b.author};});
+    all=(res[1].slips||[]).sort(function(a,b){return a.task_id.localeCompare(b.task_id)||a.start-b.start;});
+    draw();
+  }).catch(function(){document.getElementById("list").innerHTML='<p class="empty">تعذّر التحميل. حاول مرة أخرى.</p>';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,982 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0001-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 1",
+    "poet": "الشنفرى",
+    "opening": "أقيموا بني أمي صدور مطيكم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أقيموا بني أمي صدور مطيكم",
+     "ajuz": "فإني إلى قوم سواكم لأ ميل"
+    },
+    {
+     "n": 2,
+     "sadr": "جلبنا الخيل من جنبي أريك",
+     "ajuz": "إلى القلعات من أكناف بعر"
+    },
+    {
+     "n": 3,
+     "sadr": "فقد حمت الحاجات والليل مقمر",
+     "ajuz": "وشدت لطيا ت مطايا وأرحل"
+    },
+    {
+     "n": 4,
+     "sadr": "زعمت قتيبة أنها من وائل",
+     "ajuz": "عزا يحق له الذي لا يقهر"
+    },
+    {
+     "n": 5,
+     "sadr": "وفي الأرض منأى للكريم عن الأذى",
+     "ajuz": "وفيها لمن خاف القلى متعزل"
+    },
+    {
+     "n": 6,
+     "sadr": "لعمرك ما في الأرض ضيق على امرىء",
+     "ajuz": "سرى راغبا أو راهبا وهو يعقل"
+    },
+    {
+     "n": 7,
+     "sadr": "ولي دونكم أهلون سيد عملس",
+     "ajuz": "وأرقط زهلول وعرفاء جيئل"
+    },
+    {
+     "n": 8,
+     "sadr": "هم الأهل لا مستودع السر ذائع",
+     "ajuz": "لديهم ولا الجاني بما جر يخذل"
+    },
+    {
+     "n": 9,
+     "sadr": "وكل أبي باسل غير أنني",
+     "ajuz": "إذا عرضت أولى الطرائد أبسل"
+    },
+    {
+     "n": 10,
+     "sadr": "وإن مدت الأيدي إلى الزاد لم أكن",
+     "ajuz": "بأعجلهم إذ أجشع القوم أعجل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0001-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 1",
+    "poet": "الشنفرى",
+    "opening": "أقيموا بني أمي صدور مطيكم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "وما ذاك إلا بسطة عن تفضل",
+     "ajuz": "عليهم وكان الأفضل المتفضل"
+    },
+    {
+     "n": 12,
+     "sadr": "وإني كفاني فقد من ليس جازيا",
+     "ajuz": "بحسنى ولا في قربه متعلل"
+    },
+    {
+     "n": 13,
+     "sadr": "ثلاثة أصحاب فؤاد مشيع",
+     "ajuz": "وأبيض إصليت وصفراء عيطل"
+    },
+    {
+     "n": 14,
+     "sadr": "هتوف من الملس المتون تزينها",
+     "ajuz": "رصائع نيطت إليها ومحمل"
+    },
+    {
+     "n": 15,
+     "sadr": "إذا زل عنهاالسهم حنت كأنها",
+     "ajuz": "مرزأة عجلى ترن وتعول"
+    },
+    {
+     "n": 16,
+     "sadr": "ولست بمهياف يعشي سوامه",
+     "ajuz": "مجدعة سقبانها وهي بهل"
+    },
+    {
+     "n": 17,
+     "sadr": "ولا جبإ أكهى مرب بعرسه",
+     "ajuz": "يطالعها في شأنه كيف يفعل"
+    },
+    {
+     "n": 18,
+     "sadr": "ولا خرق هيق كأن فؤاده",
+     "ajuz": "يظل به المكاء يعلو ويسفل"
+    },
+    {
+     "n": 19,
+     "sadr": "ولا خالف دارية متغزل",
+     "ajuz": "يروح ويغدو داهنا يتكحل"
+    },
+    {
+     "n": 20,
+     "sadr": "ولست بعل شره دون خيره",
+     "ajuz": "ألف إذا ما روعته اهتاج أعزل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0001-c3",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 1",
+    "poet": "الشنفرى",
+    "opening": "أقيموا بني أمي صدور مطيكم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "ولست بمحيار الظلام إذا انتحت",
+     "ajuz": "هدى الهوجل العسيف يهماء هوجل"
+    },
+    {
+     "n": 22,
+     "sadr": "أديم مطال الجوع حتى أميته",
+     "ajuz": "وأضرب عنه الذكر صفحا فأذهل"
+    },
+    {
+     "n": 23,
+     "sadr": "وأستف ترب الأرض كيلا يرى له",
+     "ajuz": "على من الطول امرؤ متطول"
+    },
+    {
+     "n": 24,
+     "sadr": "ولولا اجتناب الذأم لم يلف مشرب",
+     "ajuz": "يعاش به إلا لدي ومأكل"
+    },
+    {
+     "n": 25,
+     "sadr": "ولكن نفسا مرة لا تقيم بي",
+     "ajuz": "على الذام إلا ريثما أتحول"
+    },
+    {
+     "n": 26,
+     "sadr": "وأطوي على الخمص الحوايا كما نطوت",
+     "ajuz": "خيوطة ماري تغار وتفتل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0002-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 2",
+    "poet": "الشنفرى",
+    "opening": "وأغدو على القوت الزهيد كما غدا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وأغدو على القوت الزهيد كما غدا",
+     "ajuz": "أزل تهاداه التنائف أطحل"
+    },
+    {
+     "n": 2,
+     "sadr": "غدا طاويا يعارض الريح هافيا",
+     "ajuz": "يخوت بأذناب الشعاب ويعسل"
+    },
+    {
+     "n": 3,
+     "sadr": "فلم يك إلا نبأة ثم هومت",
+     "ajuz": "دعا فأجابته نظائر نحل"
+    },
+    {
+     "n": 4,
+     "sadr": "مهلهلة شيب الوجوه كأنها",
+     "ajuz": "قداح بأيدي ياسر تتقلقل"
+    },
+    {
+     "n": 5,
+     "sadr": "أو الخشرم المبعوث حثحث دبره",
+     "ajuz": "محابيض أرداهن سام معسل"
+    },
+    {
+     "n": 6,
+     "sadr": "مهرتة فوه كأن شدوقها",
+     "ajuz": "شقوق العصى كالحات وبسل"
+    },
+    {
+     "n": 7,
+     "sadr": "فضج وضجت بالبراج كأنها",
+     "ajuz": "وإياه نوح فوق علياء ثكل"
+    },
+    {
+     "n": 8,
+     "sadr": "وأغضى وأغضت و تسى و تست به",
+     "ajuz": "مراميل عزها وعزته مرمل"
+    },
+    {
+     "n": 9,
+     "sadr": "شكا وشكت ثم رعوى بعد و رعوت",
+     "ajuz": "وللصبر إن لم ينفع الشكو أجمل"
+    },
+    {
+     "n": 10,
+     "sadr": "وفاء وفاءت بادرات وكلها",
+     "ajuz": "على نكظ مما يكاتم مجمل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0002-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 2",
+    "poet": "الشنفرى",
+    "opening": "وأغدو على القوت الزهيد كما غدا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "وتشرب أسآرى القطا الكدر بعدما",
+     "ajuz": "سرت قربا أحناؤها تتصلصل"
+    },
+    {
+     "n": 12,
+     "sadr": "هممت وهمت وابتدرنا وأسدلت",
+     "ajuz": "وشمر مني فارط متمهل"
+    },
+    {
+     "n": 13,
+     "sadr": "فوليت عنها وهي تكبو لعقره",
+     "ajuz": "يباشره منها ذقون وحوصل"
+    },
+    {
+     "n": 14,
+     "sadr": "كان وغاها حجرتيه وحوله",
+     "ajuz": "إذا الأمعز الصوان لاقى مناسمي"
+    },
+    {
+     "n": 15,
+     "sadr": "توافين من شتى إليه فضمها",
+     "ajuz": "كما ضم أذواد الأصاريم منهل"
+    },
+    {
+     "n": 16,
+     "sadr": "فعبت غشاشا ثم مرت كأنها",
+     "ajuz": "مع الصبح ركب من أحاظة مجفل"
+    },
+    {
+     "n": 17,
+     "sadr": "وآلف وجه الأرض عند افتراشها",
+     "ajuz": "بأهدأ تنبيه سناسن قحل"
+    },
+    {
+     "n": 18,
+     "sadr": "وأعدل منحوضا كأن فصوصه",
+     "ajuz": "كعاب دحاها لاعب فهي مثل"
+    },
+    {
+     "n": 19,
+     "sadr": "فإن تبتئس بالشنفرى أم قسطل",
+     "ajuz": "لما غتبطت بالشنفرى قبل أطول"
+    },
+    {
+     "n": 20,
+     "sadr": "طريد جنايات تياسرن لحمه",
+     "ajuz": "عقيرته لأيها حم أول"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0002-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 2",
+    "poet": "الشنفرى",
+    "opening": "وأغدو على القوت الزهيد كما غدا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "تنام إذا ما نام يقظى عيونها",
+     "ajuz": "حثاثا إلى مكروهه تتغلغل"
+    },
+    {
+     "n": 22,
+     "sadr": "وإلف هموم ماتزال تعوده",
+     "ajuz": "عيادا كحمى الربع أوهى أثقل"
+    },
+    {
+     "n": 23,
+     "sadr": "إذا وردت أصدرتها ثم إنها",
+     "ajuz": "تثوب فتأتي من تحيت ومن عل"
+    },
+    {
+     "n": 24,
+     "sadr": "فإما تريني كابنة الرمل ضاحيا",
+     "ajuz": "على رقة أحفى ولا أتنعل"
+    },
+    {
+     "n": 25,
+     "sadr": "فإني لمولى الصبر أجتاب بزه",
+     "ajuz": "على مثل قلب السمع والحزم أنعل"
+    },
+    {
+     "n": 26,
+     "sadr": "وأعدم أحيانا وأغنى وإنما",
+     "ajuz": "ينال الغنى ذو البعدة المتبذل"
+    },
+    {
+     "n": 27,
+     "sadr": "فلا جزع من خلة متكشف",
+     "ajuz": "ولا مرح تحت الغنى أتخيل"
+    },
+    {
+     "n": 28,
+     "sadr": "ولا تزدهي الأجهال حلمي ولا أرى",
+     "ajuz": "سؤولا بأعقاب الأقاويل أنمل"
+    },
+    {
+     "n": 29,
+     "sadr": "وليلة نحس يصطلي القوس ربها",
+     "ajuz": "واقطعه اللاتي بها يتنبل"
+    },
+    {
+     "n": 30,
+     "sadr": "دعست على غطش وبغش وصحبتي",
+     "ajuz": "سعار وإرزير ووجر وأفكل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0002-c4",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 2",
+    "poet": "الشنفرى",
+    "opening": "وأغدو على القوت الزهيد كما غدا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 31,
+     "sadr": "فأيمت نسوانا وأيتمت إلدة",
+     "ajuz": "وعدت كما أبدات والليل أليل"
+    },
+    {
+     "n": 32,
+     "sadr": "وأصبح عنى بالغيمصاء جالسا",
+     "ajuz": "فريقان مسئول وآخر يسأل"
+    },
+    {
+     "n": 33,
+     "sadr": "فقالوا لقد هرت بليل كلابنا",
+     "ajuz": "فقلنا أذئب عس أم عس فرعل"
+    },
+    {
+     "n": 34,
+     "sadr": "فلم تك إلا نبأة ثم هومت",
+     "ajuz": "فقلنا قطاة ريع أم ريع أجدل"
+    },
+    {
+     "n": 35,
+     "sadr": "فإن يك من جن لأبرح طارقا",
+     "ajuz": "وإن يك إنسا ماكها الإنس تفعل"
+    },
+    {
+     "n": 36,
+     "sadr": "ويوم من الشعرى يذوب لعابه",
+     "ajuz": "أفاعيه في رمضائه تتململ"
+    },
+    {
+     "n": 37,
+     "sadr": "نصبت له وجهي ولاكن دونه",
+     "ajuz": "ولا ستر إلا الأتحمي المرعبل"
+    },
+    {
+     "n": 38,
+     "sadr": "وضاف إذا طارت له الريح طيرت",
+     "ajuz": "لبائد عن أعطافه ماترجل"
+    },
+    {
+     "n": 39,
+     "sadr": "بعيد بمس الدهن والفلي عهده",
+     "ajuz": "له عبس عاف من الغسل محول"
+    },
+    {
+     "n": 40,
+     "sadr": "وخرق كظهر الترس قفر قطعته",
+     "ajuz": "بعاملتين ظهره ليس يعمل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001Shanfara.Diwan.JK007509/p0002-c5",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان الشنفرى، القصيدة 2",
+    "poet": "الشنفرى",
+    "opening": "وأغدو على القوت الزهيد كما غدا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.JK007509-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 41,
+     "sadr": "فألحقت أولاه بأخراه موفيا",
+     "ajuz": "على قنة أقعي مرارا وأمثل"
+    },
+    {
+     "n": 42,
+     "sadr": "ترود الأراوى الصحم حولي كأنها",
+     "ajuz": "عذارى عليهن الملاء المذيل"
+    },
+    {
+     "n": 43,
+     "sadr": "ويركدن بالا صال حولي كأنني",
+     "ajuz": "من العصم أدفى ينتحي الكيح أعقل"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#1",
+   "kind": "poem",
+   "display": "أقيموا بني أمي صدور مطيكم … فإني إلى قوم سواكم لأ ميل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#2",
+   "kind": "poem",
+   "display": "جلبنا الخيل من جنبي أريك … إلى القلعات من أكناف بعر",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#3",
+   "kind": "poem",
+   "display": "فقد حمت الحاجات والليل مقمر … وشدت لطيا ت مطايا وأرحل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#4",
+   "kind": "poem",
+   "display": "زعمت قتيبة أنها من وائل … عزا يحق له الذي لا يقهر",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#5",
+   "kind": "poem",
+   "display": "وفي الأرض منأى للكريم عن الأذى … وفيها لمن خاف القلى متعزل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#6",
+   "kind": "poem",
+   "display": "لعمرك ما في الأرض ضيق على امرىء … سرى راغبا أو راهبا وهو يعقل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#7",
+   "kind": "poem",
+   "display": "ولي دونكم أهلون سيد عملس … وأرقط زهلول وعرفاء جيئل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#8",
+   "kind": "poem",
+   "display": "هم الأهل لا مستودع السر ذائع … لديهم ولا الجاني بما جر يخذل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#9",
+   "kind": "poem",
+   "display": "وكل أبي باسل غير أنني … إذا عرضت أولى الطرائد أبسل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#10",
+   "kind": "poem",
+   "display": "وإن مدت الأيدي إلى الزاد لم أكن … بأعجلهم إذ أجشع القوم أعجل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#11",
+   "kind": "poem",
+   "display": "وما ذاك إلا بسطة عن تفضل … عليهم وكان الأفضل المتفضل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#12",
+   "kind": "poem",
+   "display": "وإني كفاني فقد من ليس جازيا … بحسنى ولا في قربه متعلل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#13",
+   "kind": "poem",
+   "display": "ثلاثة أصحاب فؤاد مشيع … وأبيض إصليت وصفراء عيطل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#14",
+   "kind": "poem",
+   "display": "هتوف من الملس المتون تزينها … رصائع نيطت إليها ومحمل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#15",
+   "kind": "poem",
+   "display": "إذا زل عنهاالسهم حنت كأنها … مرزأة عجلى ترن وتعول",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#16",
+   "kind": "poem",
+   "display": "ولست بمهياف يعشي سوامه … مجدعة سقبانها وهي بهل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#17",
+   "kind": "poem",
+   "display": "ولا جبإ أكهى مرب بعرسه … يطالعها في شأنه كيف يفعل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#18",
+   "kind": "poem",
+   "display": "ولا خرق هيق كأن فؤاده … يظل به المكاء يعلو ويسفل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#19",
+   "kind": "poem",
+   "display": "ولا خالف دارية متغزل … يروح ويغدو داهنا يتكحل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#20",
+   "kind": "poem",
+   "display": "ولست بعل شره دون خيره … ألف إذا ما روعته اهتاج أعزل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#21",
+   "kind": "poem",
+   "display": "ولست بمحيار الظلام إذا انتحت … هدى الهوجل العسيف يهماء هوجل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#22",
+   "kind": "poem",
+   "display": "أديم مطال الجوع حتى أميته … وأضرب عنه الذكر صفحا فأذهل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#23",
+   "kind": "poem",
+   "display": "وأستف ترب الأرض كيلا يرى له … على من الطول امرؤ متطول",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#24",
+   "kind": "poem",
+   "display": "ولولا اجتناب الذأم لم يلف مشرب … يعاش به إلا لدي ومأكل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#25",
+   "kind": "poem",
+   "display": "ولكن نفسا مرة لا تقيم بي … على الذام إلا ريثما أتحول",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0001#26",
+   "kind": "poem",
+   "display": "وأطوي على الخمص الحوايا كما نطوت … خيوطة ماري تغار وتفتل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#1",
+   "kind": "poem",
+   "display": "وأغدو على القوت الزهيد كما غدا … أزل تهاداه التنائف أطحل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#2",
+   "kind": "poem",
+   "display": "غدا طاويا يعارض الريح هافيا … يخوت بأذناب الشعاب ويعسل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#3",
+   "kind": "poem",
+   "display": "فلم يك إلا نبأة ثم هومت … دعا فأجابته نظائر نحل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#4",
+   "kind": "poem",
+   "display": "مهلهلة شيب الوجوه كأنها … قداح بأيدي ياسر تتقلقل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#5",
+   "kind": "poem",
+   "display": "أو الخشرم المبعوث حثحث دبره … محابيض أرداهن سام معسل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#6",
+   "kind": "poem",
+   "display": "مهرتة فوه كأن شدوقها … شقوق العصى كالحات وبسل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#7",
+   "kind": "poem",
+   "display": "فضج وضجت بالبراج كأنها … وإياه نوح فوق علياء ثكل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#8",
+   "kind": "poem",
+   "display": "وأغضى وأغضت و تسى و تست به … مراميل عزها وعزته مرمل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#9",
+   "kind": "poem",
+   "display": "شكا وشكت ثم رعوى بعد و رعوت … وللصبر إن لم ينفع الشكو أجمل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#10",
+   "kind": "poem",
+   "display": "وفاء وفاءت بادرات وكلها … على نكظ مما يكاتم مجمل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#11",
+   "kind": "poem",
+   "display": "وتشرب أسآرى القطا الكدر بعدما … سرت قربا أحناؤها تتصلصل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#12",
+   "kind": "poem",
+   "display": "هممت وهمت وابتدرنا وأسدلت … وشمر مني فارط متمهل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#13",
+   "kind": "poem",
+   "display": "فوليت عنها وهي تكبو لعقره … يباشره منها ذقون وحوصل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#14",
+   "kind": "poem",
+   "display": "كان وغاها حجرتيه وحوله … إذا الأمعز الصوان لاقى مناسمي",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#15",
+   "kind": "poem",
+   "display": "توافين من شتى إليه فضمها … كما ضم أذواد الأصاريم منهل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#16",
+   "kind": "poem",
+   "display": "فعبت غشاشا ثم مرت كأنها … مع الصبح ركب من أحاظة مجفل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#17",
+   "kind": "poem",
+   "display": "وآلف وجه الأرض عند افتراشها … بأهدأ تنبيه سناسن قحل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#18",
+   "kind": "poem",
+   "display": "وأعدل منحوضا كأن فصوصه … كعاب دحاها لاعب فهي مثل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#19",
+   "kind": "poem",
+   "display": "فإن تبتئس بالشنفرى أم قسطل … لما غتبطت بالشنفرى قبل أطول",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#20",
+   "kind": "poem",
+   "display": "طريد جنايات تياسرن لحمه … عقيرته لأيها حم أول",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#21",
+   "kind": "poem",
+   "display": "تنام إذا ما نام يقظى عيونها … حثاثا إلى مكروهه تتغلغل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#22",
+   "kind": "poem",
+   "display": "وإلف هموم ماتزال تعوده … عيادا كحمى الربع أوهى أثقل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#23",
+   "kind": "poem",
+   "display": "إذا وردت أصدرتها ثم إنها … تثوب فتأتي من تحيت ومن عل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#24",
+   "kind": "poem",
+   "display": "فإما تريني كابنة الرمل ضاحيا … على رقة أحفى ولا أتنعل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#25",
+   "kind": "poem",
+   "display": "فإني لمولى الصبر أجتاب بزه … على مثل قلب السمع والحزم أنعل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#26",
+   "kind": "poem",
+   "display": "وأعدم أحيانا وأغنى وإنما … ينال الغنى ذو البعدة المتبذل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#27",
+   "kind": "poem",
+   "display": "فلا جزع من خلة متكشف … ولا مرح تحت الغنى أتخيل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#28",
+   "kind": "poem",
+   "display": "ولا تزدهي الأجهال حلمي ولا أرى … سؤولا بأعقاب الأقاويل أنمل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#29",
+   "kind": "poem",
+   "display": "وليلة نحس يصطلي القوس ربها … واقطعه اللاتي بها يتنبل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#30",
+   "kind": "poem",
+   "display": "دعست على غطش وبغش وصحبتي … سعار وإرزير ووجر وأفكل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#31",
+   "kind": "poem",
+   "display": "فأيمت نسوانا وأيتمت إلدة … وعدت كما أبدات والليل أليل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#32",
+   "kind": "poem",
+   "display": "وأصبح عنى بالغيمصاء جالسا … فريقان مسئول وآخر يسأل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#33",
+   "kind": "poem",
+   "display": "فقالوا لقد هرت بليل كلابنا … فقلنا أذئب عس أم عس فرعل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#34",
+   "kind": "poem",
+   "display": "فلم تك إلا نبأة ثم هومت … فقلنا قطاة ريع أم ريع أجدل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#35",
+   "kind": "poem",
+   "display": "فإن يك من جن لأبرح طارقا … وإن يك إنسا ماكها الإنس تفعل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#36",
+   "kind": "poem",
+   "display": "ويوم من الشعرى يذوب لعابه … أفاعيه في رمضائه تتململ",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#37",
+   "kind": "poem",
+   "display": "نصبت له وجهي ولاكن دونه … ولا ستر إلا الأتحمي المرعبل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#38",
+   "kind": "poem",
+   "display": "وضاف إذا طارت له الريح طيرت … لبائد عن أعطافه ماترجل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#39",
+   "kind": "poem",
+   "display": "بعيد بمس الدهن والفلي عهده … له عبس عاف من الغسل محول",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#40",
+   "kind": "poem",
+   "display": "وخرق كظهر الترس قفر قطعته … بعاملتين ظهره ليس يعمل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#41",
+   "kind": "poem",
+   "display": "فألحقت أولاه بأخراه موفيا … على قنة أقعي مرارا وأمثل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#42",
+   "kind": "poem",
+   "display": "ترود الأراوى الصحم حولي كأنها … عذارى عليهن الملاء المذيل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001Shanfara.Diwan.JK007509/p0002#43",
+   "kind": "poem",
+   "display": "ويركدن بالا صال حولي كأنني … من العصم أدفى ينتحي الكيح أعقل",
+   "source": "ديوان الشنفرى، الشنفرى (OpenITI 0001Shanfara.Diwan.JK007509، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

@@ -1,0 +1,5614 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0001",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 1",
+    "poet": "عامر بن الطفيل",
+    "opening": "إني وإن كنت ابن سيد عامر",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إني وإن كنت ابن سيد عامر",
+     "ajuz": "وفارسها المندوب في كل موكب"
+    },
+    {
+     "n": 2,
+     "sadr": "فما سودتني عام ر عنقرابة",
+     "ajuz": "أبى الله أن أسمو بأم ولا أب"
+    },
+    {
+     "n": 3,
+     "sadr": "ولكنني أحمي حماها وأتقي",
+     "ajuz": "أذاها وأرمي من رماها بمنكب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0002-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 2",
+    "poet": "عامر بن الطفيل",
+    "opening": "إني إذا انتترت أصرة أمكم",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إني إذا انتترت أصرة أمكم",
+     "ajuz": "ممن يقال له تسربل فاركب"
+    },
+    {
+     "n": 2,
+     "sadr": "لا ضير قد حكت بمرة بركها",
+     "ajuz": "وتركن أشجع مثل خشب الأثأب"
+    },
+    {
+     "n": 3,
+     "sadr": "لا يخطبون إلى الكرام بناتهم",
+     "ajuz": "وتشيب أيمهم ولما تخطب"
+    },
+    {
+     "n": 4,
+     "sadr": "أفرحت أن غدر الزمان بفارس",
+     "ajuz": "قلح الكلاب وكنت غير مغلب"
+    },
+    {
+     "n": 5,
+     "sadr": "يا مر قد كلب الزمان عليكم",
+     "ajuz": "ونكأت قرحتكم ولما أنكب"
+    },
+    {
+     "n": 6,
+     "sadr": "وتركت جمعهم بلابة ضرغد",
+     "ajuz": "جزر السباع وكل نسر أهدب"
+    },
+    {
+     "n": 7,
+     "sadr": "ولقد أبلت الخيل في عرصاتكم",
+     "ajuz": "وسط الديار بكل خرق محرب"
+    },
+    {
+     "n": 8,
+     "sadr": "وشفيت نفسي من فزارة إنهم",
+     "ajuz": "أهل الفعال وأهل عز أغلب"
+    },
+    {
+     "n": 9,
+     "sadr": "ولقد فخرت بباطل عددته",
+     "ajuz": "فإذا أتيت بيوت قومك فاحسب"
+    },
+    {
+     "n": 10,
+     "sadr": "فلتخبرنك فاقد عن شجوها",
+     "ajuz": "حذل مدامعها بدمع سيكب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0002-c2",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 2",
+    "poet": "عامر بن الطفيل",
+    "opening": "إني إذا انتترت أصرة أمكم",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "ولقد لحقت بخيلنا فكرهتها",
+     "ajuz": "وصددت عن خيشومها المستكلب"
+    },
+    {
+     "n": 12,
+     "sadr": "فبني فضزارة قد علون بكلكل",
+     "ajuz": "والحي أشجع قد رمين بمنكب"
+    },
+    {
+     "n": 13,
+     "sadr": "غادرن منهم تسعة في معرك",
+     "ajuz": "وثلاثة قرنهم في المشعب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0003-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 3",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا من مبلغ عني زيادا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا من مبلغ عني زيادا",
+     "ajuz": "غداة القاع إذ أزف الضراب"
+    },
+    {
+     "n": 2,
+     "sadr": "غداة تثوب خيل بني كلاب",
+     "ajuz": "على لباتها علق يشاب"
+    },
+    {
+     "n": 3,
+     "sadr": "فإن لنا حكومة كل يوم",
+     "ajuz": "يبين في مفاصله الصواب"
+    },
+    {
+     "n": 4,
+     "sadr": "وإني سوف أحكم غير عاد",
+     "ajuz": "ولا قذع إذا التمس الجواب"
+    },
+    {
+     "n": 5,
+     "sadr": "حكومة حازم لا عيب فيها",
+     "ajuz": "إذا ما القوم كظهم الخطاب"
+    },
+    {
+     "n": 6,
+     "sadr": "فإن مطية الحلم التأني",
+     "ajuz": "على مهل وللجهل الشباب"
+    },
+    {
+     "n": 7,
+     "sadr": "وليس الجهل عن سن ولكن",
+     "ajuz": "غدت بنوافذ القول الركاب"
+    },
+    {
+     "n": 8,
+     "sadr": "فإن بني بغيض قد أتاهم",
+     "ajuz": "رسول الناصحين فما أجابوا"
+    },
+    {
+     "n": 9,
+     "sadr": "ولا ردوا محورة ذاك حتى",
+     "ajuz": "أتانا الحلم وانخرق الحجاب"
+    },
+    {
+     "n": 10,
+     "sadr": "فإن مقالتي ما قد علمتم",
+     "ajuz": "وخيلي قد يحل لها النهاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0003-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 3",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا من مبلغ عني زيادا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "إذا يممن خيلا مسرعات",
+     "ajuz": "جرى بنحوس طيرهم الغراب"
+    },
+    {
+     "n": 12,
+     "sadr": "وإن مرت على قوم أعاد",
+     "ajuz": "بساحتهم فقد خسروا وخابوا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0004",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 4",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا أبلغ عويمر عن زياد",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا أبلغ عويمر عن زياد",
+     "ajuz": "فإن مظنة الجهل الشباب"
+    },
+    {
+     "n": 2,
+     "sadr": "فإنك سوف تحلم أو تناهى",
+     "ajuz": "إذا ما شبت أو شاب الغراب"
+    },
+    {
+     "n": 3,
+     "sadr": "فكن كأبيك أو كأبي براء",
+     "ajuz": "توافقك الحكومة والصواب"
+    },
+    {
+     "n": 4,
+     "sadr": "ولا تذهب بحلمك هافيات",
+     "ajuz": "من الخيلاء ليس لهن باب"
+    },
+    {
+     "n": 5,
+     "sadr": "فإن يك رب أذواد بحسمى",
+     "ajuz": "أصابوا في لقائك ما أصابوا"
+    },
+    {
+     "n": 6,
+     "sadr": "فما إن كان من نسب بعيد",
+     "ajuz": "ولكن أدركوك وهم غضاب"
+    },
+    {
+     "n": 7,
+     "sadr": "فوارس من منولة غير ميل",
+     "ajuz": "ومرة فوق جمعهم العقاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0005",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 5",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا كل ما هبت به الريح ذاهب"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا كل ما هبت به الريح ذاهب",
+     "ajuz": "وكل فتى بعد السلامة شاجب"
+    },
+    {
+     "n": 2,
+     "sadr": "ألا إن خير الناس رسلا ونجدة",
+     "ajuz": "بهرجاب لم تحبس عليه الركائب"
+    },
+    {
+     "n": 3,
+     "sadr": "وهون وجدي أنني لو رأيته",
+     "ajuz": "يساوره ذو لبدتين مكالب"
+    },
+    {
+     "n": 4,
+     "sadr": "لمارست عنه الخيل غير مهلل",
+     "ajuz": "لعمر أبي أو تشتعبني الشواعب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0006",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 6",
+    "poet": "عامر بن الطفيل",
+    "opening": "تقول ابنة العمري ما لك بعدما",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تقول ابنة العمري ما لك بعدما",
+     "ajuz": "أراك صحيحا كالسليم المعذب"
+    },
+    {
+     "n": 2,
+     "sadr": "فقلت لها همي الذي تعلمينه",
+     "ajuz": "من الثأر في حيي زبيد وأرحب"
+    },
+    {
+     "n": 3,
+     "sadr": "إن اغز زبيدا أغز قوما أعزة",
+     "ajuz": "مركبهم في الحي خير مركب"
+    },
+    {
+     "n": 4,
+     "sadr": "وإن أغز حيي خثعم فدماؤهم",
+     "ajuz": "شفاء وخير الثأر للمتأوب"
+    },
+    {
+     "n": 5,
+     "sadr": "فما أدرك الأوتار مثل محقق",
+     "ajuz": "بأجرد طاو كالعسيب المشذب"
+    },
+    {
+     "n": 6,
+     "sadr": "وأسمر خطي وأبيض باتر",
+     "ajuz": "وزعف دلاص كالغدير المثوب"
+    },
+    {
+     "n": 7,
+     "sadr": "سلاح امرىء قد يعلم الناس أنه",
+     "ajuz": "طلوب لثأرات الرجال مطلب"
+    },
+    {
+     "n": 8,
+     "sadr": "فإني وإن كنت ابن فارس عامر",
+     "ajuz": "وفي السر منها والصريح المهذب"
+    },
+    {
+     "n": 9,
+     "sadr": "فما سودتني عامر وراثة",
+     "ajuz": "أبى الله أن أسمو بأم ولا أب"
+    },
+    {
+     "n": 10,
+     "sadr": "ولكنني أحمي حماها وأتقي",
+     "ajuz": "أذاها وأرمي من رماها بمقنب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0007",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 7",
+    "poet": "عامر بن الطفيل",
+    "opening": "سود صناعية إذا ما أوردوا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سود صناعية إذا ما أوردوا",
+     "ajuz": "صدرت عتومتهم ولما تحلب"
+    },
+    {
+     "n": 2,
+     "sadr": "صلع صلامعة كأن أنوفهم",
+     "ajuz": "بعر ينظمه الوليد بملعب"
+    },
+    {
+     "n": 3,
+     "sadr": "لا يخطبون إلى الكرام بناتهم",
+     "ajuz": "وتشيب أيمهم ولما تخطب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0008",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 8",
+    "poet": "عامر بن الطفيل",
+    "opening": "لا تسقني بيديك إن لم أغترف",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لا تسقني بيديك إن لم أغترف",
+     "ajuz": "نعم الضجوع بغارة أسراب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0009",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 9",
+    "poet": "عامر بن الطفيل",
+    "opening": "نحن قدنا الجياد حتى أبلنا",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نحن قدنا الجياد حتى أبلنا",
+     "ajuz": "ها بثهلان عنوة فاستقرت"
+    },
+    {
+     "n": 2,
+     "sadr": "وزجرت المزنوق حتى رمى بي",
+     "ajuz": "وسط خيل ملمومة فابذعرت"
+    },
+    {
+     "n": 3,
+     "sadr": "وصبحنا عبسا ومرة كأسا",
+     "ajuz": "في نواحي ديارهم فاسبطرت"
+    },
+    {
+     "n": 4,
+     "sadr": "وجيادا لنا نعودها الإق",
+     "ajuz": "دام إن غارة بدت وازبأرت"
+    },
+    {
+     "n": 5,
+     "sadr": "مقربات كالهيم شعث النواصي",
+     "ajuz": "قد رفعنا من حضرها فاستدرت"
+    },
+    {
+     "n": 6,
+     "sadr": "بشباب من عامر تضرب البي",
+     "ajuz": "ض إذا الخيل بالمضيق اقشعرت"
+    },
+    {
+     "n": 7,
+     "sadr": "بمضيق تطير فيه العوالي",
+     "ajuz": "حين هرت كماتها واستحرت"
+    },
+    {
+     "n": 8,
+     "sadr": "يضربون الكماة في ثورة النق",
+     "ajuz": "ع إذا حربهم بدت واسجهرت"
+    },
+    {
+     "n": 9,
+     "sadr": "وأثارت عجاجة بعد نقع",
+     "ajuz": "وصهيل مسترعد فاكفهرت"
+    },
+    {
+     "n": 10,
+     "sadr": "بجياد غدت بجمع عزيز",
+     "ajuz": "وأصابت عداتها فأضرت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0010",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 10",
+    "poet": "عامر بن الطفيل",
+    "opening": "للمقربات غدو حين نحضرها",
+    "source_meter_hint": "بسيط"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "للمقربات غدو حين نحضرها",
+     "ajuz": "وغارة تستثير النقع في رهج"
+    },
+    {
+     "n": 2,
+     "sadr": "فما يفارقني المزنوق محتملا",
+     "ajuz": "رحالة شدها المضمار بالثبج"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا نعى الحرب ناعوها بدت لهم",
+     "ajuz": "أبناء عامر تزجي كل مخترج"
+    },
+    {
+     "n": 4,
+     "sadr": "عليهم البيض والأبدان سابغة",
+     "ajuz": "يقحمون كأن القوم في رهج"
+    },
+    {
+     "n": 5,
+     "sadr": "صبحن عبسا غداة الروع آونة",
+     "ajuz": "وهن عالين بابن الجون في درج"
+    },
+    {
+     "n": 6,
+     "sadr": "وانقضت الخيل من وادي الذناب وقد",
+     "ajuz": "أصغت أسنتها حمرا من الودج"
+    },
+    {
+     "n": 7,
+     "sadr": "إن تسألي الخيل عنا في مواقفها",
+     "ajuz": "يوم المشقر والأبطال في زعج"
+    },
+    {
+     "n": 8,
+     "sadr": "تخبرك أني أعيد الكر بينهم",
+     "ajuz": "إذا القنا حطمت في يوم معتلج"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0011",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 11",
+    "poet": "عامر بن الطفيل",
+    "opening": "وهل داع فيسمع عبد عمر و",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وهل داع فيسمع عبد عمر و",
+     "ajuz": "لأخرى الخيل تصرعها الرماح"
+    },
+    {
+     "n": 2,
+     "sadr": "فلا وأبيك لا أنسى خليلي",
+     "ajuz": "ببدوة ما تحركت الرياح"
+    },
+    {
+     "n": 3,
+     "sadr": "وكنت صفي نفسي دون قومي",
+     "ajuz": "وودي دون حاملة السلاح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0012",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 12",
+    "poet": "عامر بن الطفيل",
+    "opening": "ويحمل بزي ذو جراء كأنه"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ويحمل بزي ذو جراء كأنه",
+     "ajuz": "أحم الشوى والمقلتين سبوح"
+    },
+    {
+     "n": 2,
+     "sadr": "فرود بصحراء اليفاع كأنه",
+     "ajuz": "إذا ما مشى خلف الظباء نطيح"
+    },
+    {
+     "n": 3,
+     "sadr": "فعاينه قناص أرض فأرسلوا",
+     "ajuz": "ضراء بكل الطاردات مشيح"
+    },
+    {
+     "n": 4,
+     "sadr": "إذا خاف منهن اللحاق ارتمى به",
+     "ajuz": "عن الهول حمشات القوائم روح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0013",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 13",
+    "poet": "عامر بن الطفيل",
+    "opening": "هلا سألت بنا وأنت حفية",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هلا سألت بنا وأنت حفية",
+     "ajuz": "بالقاع يوم تورعت نهد"
+    },
+    {
+     "n": 2,
+     "sadr": "والحي من كلب وجرم كلها",
+     "ajuz": "بالقاع يوم يحثها الجلد"
+    },
+    {
+     "n": 3,
+     "sadr": "بالكور يوم ثوى الحصين وقد رأى",
+     "ajuz": "عبد المدان خيولها تعدو"
+    },
+    {
+     "n": 4,
+     "sadr": "بالباسلين من الكماة عليهم",
+     "ajuz": "حلق الحديد يزينها السرد"
+    },
+    {
+     "n": 5,
+     "sadr": "أي الفوارس كان أنهك في الوغى",
+     "ajuz": "للقوم لما لاحها الجهد"
+    },
+    {
+     "n": 6,
+     "sadr": "لما رأيت رئيسهم فتركته",
+     "ajuz": "جزر السباع كأنه لهد"
+    },
+    {
+     "n": 7,
+     "sadr": "وثوى ربيعة في المكر مجدلا",
+     "ajuz": "فعلا النعي بما جدا الجد"
+    },
+    {
+     "n": 8,
+     "sadr": "هذا مقامي قد سألت وموقفي",
+     "ajuz": "وعن المسير فسائلي بعد"
+    },
+    {
+     "n": 9,
+     "sadr": "أسألت قومي عن زياد إذ جنى",
+     "ajuz": "فيه السنان وإذ جنى عبد"
+    },
+    {
+     "n": 10,
+     "sadr": "والمرء زيدا قد تركت يقوده",
+     "ajuz": "نحو الهضاب ودونها القصد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0014",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 14",
+    "poet": "عامر بن الطفيل",
+    "opening": "لقد تعلم الخيل المغيرة أننا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لقد تعلم الخيل المغيرة أننا",
+     "ajuz": "إذا ابتدر الناس الفعال أسودها"
+    },
+    {
+     "n": 2,
+     "sadr": "على ربذ يزداد جودا إذا جرى",
+     "ajuz": "وقد قلقت تحت السروج لبودها"
+    },
+    {
+     "n": 3,
+     "sadr": "وقد خضبت بالماء حتى كأنما",
+     "ajuz": "تشبه كمت الخيل منهن سودها"
+    },
+    {
+     "n": 4,
+     "sadr": "ونحن نفينا مذحجا عن بلادها",
+     "ajuz": "تقتل حتى عاد فلا شديدها"
+    },
+    {
+     "n": 5,
+     "sadr": "فأما فريق بالمصامة منهم",
+     "ajuz": "ففروا وأخرى قد أبيرت جدودها"
+    },
+    {
+     "n": 6,
+     "sadr": "إذا سنة عزت وطال طوالها",
+     "ajuz": "وأقحط عنها القطر واصفر عودها"
+    },
+    {
+     "n": 7,
+     "sadr": "وجدنا كراما لا يحول ضيفنا",
+     "ajuz": "إذا جف فوق المنزلات جليدها"
+    },
+    {
+     "n": 8,
+     "sadr": "وقد أصبحت عرسي الغداة تلومني",
+     "ajuz": "على غير ذنب هجرها وصدودها"
+    },
+    {
+     "n": 9,
+     "sadr": "فإني إذا ما قلت قولي فانقضى",
+     "ajuz": "أتتني بأخرى خطة لا أريدها"
+    },
+    {
+     "n": 10,
+     "sadr": "فلا خير في ود إذا رث حبله",
+     "ajuz": "وخير حبال الواصلين جديدها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0015",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 15",
+    "poet": "عامر بن الطفيل",
+    "opening": "لتسألن اسماء وهي حفية",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لتسألن اسماء وهي حفية",
+     "ajuz": "نصحاءها أطردت أم لم أطرد"
+    },
+    {
+     "n": 2,
+     "sadr": "قالوا لها إنا طردنا خيله",
+     "ajuz": "قلح الكلاب وكنت غير مطرد"
+    },
+    {
+     "n": 3,
+     "sadr": "فلأبغينكم الملا وعوارضا",
+     "ajuz": "ولأوردن الخيل لابة ضرغد"
+    },
+    {
+     "n": 4,
+     "sadr": "والخيل تردي بالكماة كأنها",
+     "ajuz": "حدأ تتابع في الطريق الأقصد"
+    },
+    {
+     "n": 5,
+     "sadr": "فلأثأرن بمالك وبمالك",
+     "ajuz": "وأخي المروراة الذي لم يوسد"
+    },
+    {
+     "n": 6,
+     "sadr": "وقتيل مرة أثأرن فإنه",
+     "ajuz": "فرع وإن أخاهم لم يقصد"
+    },
+    {
+     "n": 7,
+     "sadr": "يا أسم أخت بني فزارة إنني",
+     "ajuz": "غاز وإن المرء غير مخلد"
+    },
+    {
+     "n": 8,
+     "sadr": "فيئي إليك فلا هوادة بيننا",
+     "ajuz": "بعد الفوارس إذ ثووا بالمرصد"
+    },
+    {
+     "n": 9,
+     "sadr": "إلا بكل أحم نهد سابح",
+     "ajuz": "وعلالة من كل أسمر مذود"
+    },
+    {
+     "n": 10,
+     "sadr": "وأنا ابن حرب لا أزال أشبها",
+     "ajuz": "سعرا وأوقدها إذا لم توقد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0016",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 16",
+    "poet": "عامر بن الطفيل",
+    "opening": "سمونا بالجياد لحي ورد",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سمونا بالجياد لحي ورد",
+     "ajuz": "فلاقوا بعد وقعتنا النكيرا"
+    },
+    {
+     "n": 2,
+     "sadr": "أبدنا حي ذي البزرى وكعبا",
+     "ajuz": "ومالكها وأهلكنا بشيرا"
+    },
+    {
+     "n": 3,
+     "sadr": "وقربنا الربابة يوم فج",
+     "ajuz": "إلى هلك وأعلقنا عشيرا"
+    },
+    {
+     "n": 4,
+     "sadr": "وسيارا فتى سعد بن بكر",
+     "ajuz": "وأقعصنا بمفروق بحيرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0017-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 17",
+    "poet": "عامر بن الطفيل",
+    "opening": "لقد علمت عليا هوازن أنني"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لقد علمت عليا هوازن أنني",
+     "ajuz": "أنا الفارس الحامي حقيقة جعفر"
+    },
+    {
+     "n": 2,
+     "sadr": "وقد علم المزنوق أني أكره",
+     "ajuz": "عشية فيف الريح كر المشهر"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا ازور من وقع الرماح زجرته",
+     "ajuz": "وقلت له ارجع مقبلا غير مدبر"
+    },
+    {
+     "n": 4,
+     "sadr": "فأنباته أن الفرار خزاية",
+     "ajuz": "على المرء ما لم يبل جهدا فيعذر"
+    },
+    {
+     "n": 5,
+     "sadr": "ألست ترى أرماحهم في شرعا",
+     "ajuz": "وأنت حصان ماجد العرق فاصبر"
+    },
+    {
+     "n": 6,
+     "sadr": "أردت لكيلا يعلم الله أنني",
+     "ajuz": "صبرت وأخشى مثل يوم المشقر"
+    },
+    {
+     "n": 7,
+     "sadr": "لعمري وما عمري علي بهين",
+     "ajuz": "لقد شان حر الوجه طعنة مسهر"
+    },
+    {
+     "n": 8,
+     "sadr": "فبئسالفتى إن كنت أعور عاقرا",
+     "ajuz": "جبانا فما عذري لدى كل محضر"
+    },
+    {
+     "n": 9,
+     "sadr": "وقد عضلموا أني أكر عليهم",
+     "ajuz": "عشية فيف الريح كر المدور"
+    },
+    {
+     "n": 10,
+     "sadr": "وما رمت حتى بل صدري وصدره",
+     "ajuz": "نجيع كهداب الدمقسالمسير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0017-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 17",
+    "poet": "عامر بن الطفيل",
+    "opening": "لقد علمت عليا هوازن أنني"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "أقول لنفس لا يجاد بمثلها",
+     "ajuz": "أقلي المراح إنني غير مقصر"
+    },
+    {
+     "n": 12,
+     "sadr": "فلو كان جمعا مثلنا لم يبزنا",
+     "ajuz": "ولكن أتتنا أسرة ذات مفخر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0018-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 18",
+    "poet": "عامر بن الطفيل",
+    "opening": "تجنب نميرا ولا توطها",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تجنب نميرا ولا توطها",
+     "ajuz": "فإن بها عامرا حضر"
+    },
+    {
+     "n": 2,
+     "sadr": "وإن رماح بني عامر",
+     "ajuz": "يقطرن مل علق الأحمر"
+    },
+    {
+     "n": 3,
+     "sadr": "هم الجابرون عظام الكسير",
+     "ajuz": "إذا ما الكسائر لم تجبر"
+    },
+    {
+     "n": 4,
+     "sadr": "وهم يضربون غداة الصبا",
+     "ajuz": "ح أنف المدجج ذي المغفر"
+    },
+    {
+     "n": 5,
+     "sadr": "يقيمون للحرب أصعارها",
+     "ajuz": "إذا ثور القسطل الأغبر"
+    },
+    {
+     "n": 6,
+     "sadr": "كماة حماة إذا ما الشفا",
+     "ajuz": "ه يعجز عن ضمها المشفر"
+    },
+    {
+     "n": 7,
+     "sadr": "يطيلون للحرب تكرارها",
+     "ajuz": "إذا ألهبت لهبا تسعر"
+    },
+    {
+     "n": 8,
+     "sadr": "وإن الذي قد أتيتم به",
+     "ajuz": "سيكذبه عنكم المخبر"
+    },
+    {
+     "n": 9,
+     "sadr": "ستعلم إن رمتموهم إذا",
+     "ajuz": "تلقى كتائبها الحسر"
+    },
+    {
+     "n": 10,
+     "sadr": "تبين في شبهات الأمور",
+     "ajuz": "فإن التجارب قد تؤثر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0018-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 18",
+    "poet": "عامر بن الطفيل",
+    "opening": "تجنب نميرا ولا توطها",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "لقد كان فيما خلا عبرة",
+     "ajuz": "وبالعلم يعتبر المبصر"
+    },
+    {
+     "n": 12,
+     "sadr": "يلام المفرط في أمره",
+     "ajuz": "إذا صرح الأمر للمعذر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0019",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 19",
+    "poet": "عامر بن الطفيل",
+    "opening": "لعمري لقد أهدي زياد مقالة"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لعمري لقد أهدي زياد مقالة",
+     "ajuz": "علينا فهل إن كان ذا مرة ضرر"
+    },
+    {
+     "n": 2,
+     "sadr": "تعيرنا يوم المروراة سادرا",
+     "ajuz": "وعندك من أيامنا قبلها غير"
+    },
+    {
+     "n": 3,
+     "sadr": "فمن مبلغ ذبيان عني رسالة",
+     "ajuz": "مغلغلة مني وما تنفع العذر"
+    },
+    {
+     "n": 4,
+     "sadr": "وقد علمت عليا هوازن أننا",
+     "ajuz": "بنو الحرب لا نعيا بورد ولا صدر"
+    },
+    {
+     "n": 5,
+     "sadr": "نشد عصاب الحرب حتى ندرها",
+     "ajuz": "إذا ما نفوس القوم طالعت الثغر"
+    },
+    {
+     "n": 6,
+     "sadr": "ترى رائدات الخيل حول بيوتنا",
+     "ajuz": "أبابيل تردي بالعشي وبالبكر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0020",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 20",
+    "poet": "عامر بن الطفيل",
+    "opening": "لعمرك ما تنفك عني ملامة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لعمرك ما تنفك عني ملامة",
+     "ajuz": "بنو جعفر ما هيج الضغن جعفرا"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا قلت هذا حين راجع ودها",
+     "ajuz": "أبى حقدها في الصدر إلا تذكرا"
+    },
+    {
+     "n": 3,
+     "sadr": "لمهلك أفراس أصبن وربما",
+     "ajuz": "أصابوا بها أمثالها ثم أكثرا"
+    },
+    {
+     "n": 4,
+     "sadr": "من الأرض أهلا بعد مال وجيرة",
+     "ajuz": "وأبقت لهم مني مآتم حسرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0021",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 21",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا من مبلغ أسماء عني",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا من مبلغ أسماء عني",
+     "ajuz": "ولو حلت بيمن أو جبار"
+    },
+    {
+     "n": 2,
+     "sadr": "بأن حليلها درهت عليه",
+     "ajuz": "خطوب لا تفرج بالسرار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0022",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 22",
+    "poet": "عامر بن الطفيل",
+    "opening": "قضى الله في بعض المكاره للفتى"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قضى الله في بعض المكاره للفتى",
+     "ajuz": "برشد وفي بعض الهوى ما يحاذر"
+    },
+    {
+     "n": 2,
+     "sadr": "ألم تعلمي أني إذا الإلف قادني",
+     "ajuz": "إلى الجور لا أنقاد والإلف جائر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0023",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 23",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا يا ليت أخوالي غنيا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا يا ليت أخوالي غنيا",
+     "ajuz": "عليهم كلما أمسوا دوار"
+    },
+    {
+     "n": 2,
+     "sadr": "ببر إلههم ويكون فيهم",
+     "ajuz": "على العافين أيام قصار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0024",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 24",
+    "poet": "عامر بن الطفيل",
+    "opening": "بعث الرسول بما ترى فكأنما"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بعث الرسول بما ترى فكأنما",
+     "ajuz": "عمدا نشد على المقانب غارا"
+    },
+    {
+     "n": 2,
+     "sadr": "ولقد وردن بنا المدينة شزبا",
+     "ajuz": "ولقد قتلنا بجوها الأنصارا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0025",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 25",
+    "poet": "عامر بن الطفيل",
+    "opening": "هلا سألت إذا اللقاح تروحت",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هلا سألت إذا اللقاح تروحت",
+     "ajuz": "هرج الرئال ولم تبل صرارا"
+    },
+    {
+     "n": 2,
+     "sadr": "إنا لنعجل بالعبيط لضيفنا",
+     "ajuz": "قبل العيال ونطلب الأوتارا"
+    },
+    {
+     "n": 3,
+     "sadr": "ونعد أياما لنا ومآثرا",
+     "ajuz": "قدما نبذ البدو والأمصارا"
+    },
+    {
+     "n": 4,
+     "sadr": "منها خوي والذهاب وبالصفا",
+     "ajuz": "يوم تمهد مجد ذاك فسارا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0026",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 26",
+    "poet": "عامر بن الطفيل",
+    "opening": "وأبو أبي ما منيت بمثله",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وأبو أبي ما منيت بمثله",
+     "ajuz": "يا حبذا هو ممسيا ونهارا"
+    },
+    {
+     "n": 2,
+     "sadr": "لقي الخميس أبو أبي بارزا",
+     "ajuz": "ألوائلي وحرم الإدبارا"
+    },
+    {
+     "n": 3,
+     "sadr": "يحمي إذا جعلت سلول وعامر",
+     "ajuz": "يوم الهياج يجببون فزارا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0027",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 27",
+    "poet": "عامر بن الطفيل",
+    "opening": "وبالفيفا من اليمن استثارت وبالفيفا من اليمن استثارت",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وبالفيفا من اليمن استثارت وبالفيفا من اليمن استثارت",
+     "ajuz": "قبائل كان ألبهم فخارا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0028",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 28",
+    "poet": "عامر بن الطفيل",
+    "opening": "رهبت وما من رهبة الموت أجزع",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "رهبت وما من رهبة الموت أجزع",
+     "ajuz": "وعالجت هما كنت بالهم أولع"
+    },
+    {
+     "n": 2,
+     "sadr": "وليدا إلى أن خالط الشيب مفرقي",
+     "ajuz": "وألبسني منه الثغام المنزع"
+    },
+    {
+     "n": 3,
+     "sadr": "دعاني سميط يوم ذلك دعوة",
+     "ajuz": "فنهنهت عنه والأسنة شرع"
+    },
+    {
+     "n": 4,
+     "sadr": "ولولا دفاعي عن سميط وكرتي",
+     "ajuz": "لعالج قدا قفله يتقعقع"
+    },
+    {
+     "n": 5,
+     "sadr": "وأقسمت لا يجزي سميط بنعمة",
+     "ajuz": "وكيف يجازيك الحمار المجدع"
+    },
+    {
+     "n": 6,
+     "sadr": "وأمكن مني القوم يوم لقيتهم",
+     "ajuz": "نوافذ قد خالطن جسمي أربع"
+    },
+    {
+     "n": 7,
+     "sadr": "فلو شئت نجتني سبوح طمرة",
+     "ajuz": "تحك بخديها العنان وتمزع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0029",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 29",
+    "poet": "عامر بن الطفيل",
+    "opening": "أنبئت قومي أتبعوني ملامة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أنبئت قومي أتبعوني ملامة",
+     "ajuz": "لعل منايا القوم مما أكلف"
+    },
+    {
+     "n": 2,
+     "sadr": "فإن تك أفراس أصبن وفتية",
+     "ajuz": "فإني لجراف بهن مجرف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0030",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 30",
+    "poet": "عامر بن الطفيل",
+    "opening": "زعم الوشاة بأن دومة أخلفت"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "زعم الوشاة بأن دومة أخلفت",
+     "ajuz": "ظني وقلص خيرها الموعود"
+    },
+    {
+     "n": 2,
+     "sadr": "صدقوا وبين لي شواكل أمرها",
+     "ajuz": "وجرى به حرق الجناح قعيد"
+    },
+    {
+     "n": 3,
+     "sadr": "متقارب الحنكين شحاج الضحى",
+     "ajuz": "أرن كأن جناحه مشدود"
+    },
+    {
+     "n": 4,
+     "sadr": "فزجرته أن لا يفرج بيضه",
+     "ajuz": "ويصيبه صدىء الرصاف سديد"
+    },
+    {
+     "n": 5,
+     "sadr": "أفرحت أن جرح ألم بفارس",
+     "ajuz": "لم يبق ممن سدت غير مسود"
+    },
+    {
+     "n": 6,
+     "sadr": "وكأن هاديه إذا استعرضته",
+     "ajuz": "جذع تحسر ليفه مجرود"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0031",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 31",
+    "poet": "عامر بن الطفيل",
+    "opening": "ونعم أخو الصعلوك أمس تركته"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ونعم أخو الصعلوك أمس تركته",
+     "ajuz": "بتضروع يمري باليدين ويعسف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0032",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 32",
+    "poet": "عامر بن الطفيل",
+    "opening": "وأنت لسوداء المعاصم جعدة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وأنت لسوداء المعاصم جعدة",
+     "ajuz": "واقعس من نسل الإماء العوارك"
+    },
+    {
+     "n": 2,
+     "sadr": "تبيع لقوم لم يكن من صميمهم",
+     "ajuz": "ولكنه من نسل آخر هالك"
+    },
+    {
+     "n": 3,
+     "sadr": "أبوك أبو سوء وخالك مثله",
+     "ajuz": "وهل تشبهن إلا أباك وخالك"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0033",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 33",
+    "poet": "عامر بن الطفيل",
+    "opening": "ترعى فزارة في مقر بلادها",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ترعى فزارة في مقر بلادها",
+     "ajuz": "وتهيم بين شقائق ورمال"
+    },
+    {
+     "n": 2,
+     "sadr": "يعطون خرجهم بغير هوادة",
+     "ajuz": "والدهر ذو غير وذو بلبال"
+    },
+    {
+     "n": 3,
+     "sadr": "نحن الكماة لذي الوغى في هوله",
+     "ajuz": "والخاضبون مجوب السربال"
+    },
+    {
+     "n": 4,
+     "sadr": "وقضتكم بكر قضاء واجبا",
+     "ajuz": "وبنو فزارة جلن حين مجال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0034",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 34",
+    "poet": "عامر بن الطفيل",
+    "opening": "جاؤوا بشهران العريضة كلها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جاؤوا بشهران العريضة كلها",
+     "ajuz": "وأكلبها ميلاد بكر بن وائل"
+    },
+    {
+     "n": 2,
+     "sadr": "وسعت شيوخ الحي بين سويقة",
+     "ajuz": "وبين جنوب القهر ميل الشمائل"
+    },
+    {
+     "n": 3,
+     "sadr": "فلو كان جمع مثلنا لم يبزنا",
+     "ajuz": "ولكن أتانا كل جن وخابل"
+    },
+    {
+     "n": 4,
+     "sadr": "فبتنا ومن ينزل به مثل ضيفنا",
+     "ajuz": "يبت عن قرى أضيافه غير غافل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0035",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 35",
+    "poet": "عامر بن الطفيل",
+    "opening": "يا رب قرن قد تركت مجدلا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا رب قرن قد تركت مجدلا",
+     "ajuz": "ضخم الدسيعة رأس حي جحفل"
+    },
+    {
+     "n": 2,
+     "sadr": "وتركت نسوته لهن تفجع",
+     "ajuz": "يندبنه أصلا بنوح معول"
+    },
+    {
+     "n": 3,
+     "sadr": "من آل عبس قد شفيت حرارتي",
+     "ajuz": "وغنمت كل غنيمة لم تضهل"
+    },
+    {
+     "n": 4,
+     "sadr": "ونجا بعنترة الأغر من الردى",
+     "ajuz": "يهوي على عجل هوي الأجدل"
+    },
+    {
+     "n": 5,
+     "sadr": "وتركت عبلة في السواء لفتية",
+     "ajuz": "باتوا على كتف الخيول الجول"
+    },
+    {
+     "n": 6,
+     "sadr": "راحوا بهند والوجيهة عنوة",
+     "ajuz": "يوم الوقاع على نجائب ذمل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0036-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 36",
+    "poet": "عامر بن الطفيل",
+    "opening": "صبحنا الحي من عبس صبوحا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "صبحنا الحي من عبس صبوحا",
+     "ajuz": "بكأس في جوانبها الثميل"
+    },
+    {
+     "n": 2,
+     "sadr": "وأبقينا لمرة يوم نحس",
+     "ajuz": "وإخوتهم فقد ذهب الغليل"
+    },
+    {
+     "n": 3,
+     "sadr": "تركنا دورهم فيها دماء",
+     "ajuz": "وأجساد فقد ظهر العويل"
+    },
+    {
+     "n": 4,
+     "sadr": "فذل الأبلخ المختال إنا",
+     "ajuz": "نخيسه وعز بنا الذليل"
+    },
+    {
+     "n": 5,
+     "sadr": "قتلنا مالكا وأبا رزين",
+     "ajuz": "غداة القاع إذ لمع الدليل"
+    },
+    {
+     "n": 6,
+     "sadr": "لنا في الروع أبطال كرام",
+     "ajuz": "إذا ما الخيل جد بها الصهيل"
+    },
+    {
+     "n": 7,
+     "sadr": "على جرد مسومة عتاق",
+     "ajuz": "توقص بالشباب وبالكهول"
+    },
+    {
+     "n": 8,
+     "sadr": "إذا ما الركض أسهل جانبيها",
+     "ajuz": "وجد السير وانقطع النقيل"
+    },
+    {
+     "n": 9,
+     "sadr": "ويوم الشعب غادرنا لقيطا",
+     "ajuz": "بأبيض صارم عضب صقيل"
+    },
+    {
+     "n": 10,
+     "sadr": "غداة أراد أن يسمو إلينا",
+     "ajuz": "بأسرته وأخلفه القبيل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0036-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 36",
+    "poet": "عامر بن الطفيل",
+    "opening": "صبحنا الحي من عبس صبوحا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "فأبنا غانمين بما استفأنا",
+     "ajuz": "نسوق البيض دعواها الأليل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0037",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 37",
+    "poet": "عامر بن الطفيل",
+    "opening": "يا لهفي على ما ضل سعيي",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا لهفي على ما ضل سعيي",
+     "ajuz": "وسيري في الهواجر ما أقيل"
+    },
+    {
+     "n": 2,
+     "sadr": "فإن الحي خثعم أحرزتهم",
+     "ajuz": "رماحهم وتنذرهم سلول"
+    },
+    {
+     "n": 3,
+     "sadr": "بمخرجنا فلا نخفى عليهم",
+     "ajuz": "ويأتيهم بعورتنا الدليل"
+    },
+    {
+     "n": 4,
+     "sadr": "ولو أني أطعت لكان مني",
+     "ajuz": "لمدرك أكلب يوم طويل"
+    },
+    {
+     "n": 5,
+     "sadr": "ولكني عصيت وكان جهلا",
+     "ajuz": "بهم ألا يبالوا ما أقول"
+    },
+    {
+     "n": 6,
+     "sadr": "يلومني الذين تركت خلفي",
+     "ajuz": "ويعصيني الذين بهم أصول"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0038",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 38",
+    "poet": "عامر بن الطفيل",
+    "opening": "تركت نساء ساعدة بن مر",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تركت نساء ساعدة بن مر",
+     "ajuz": "لهن لدى مزاحفه عويل"
+    },
+    {
+     "n": 2,
+     "sadr": "جمعت له يدي بذي كعوب",
+     "ajuz": "يقدم نصله أظمى طويل"
+    },
+    {
+     "n": 3,
+     "sadr": "شككت به مجامع رحبييه",
+     "ajuz": "فصار رداؤه منه طميل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0039-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 39",
+    "poet": "عامر بن الطفيل",
+    "opening": "قل لزيد قد كنت تؤثر بالحل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قل لزيد قد كنت تؤثر بالحل",
+     "ajuz": "م إذا سفهت حلوم الرجال"
+    },
+    {
+     "n": 2,
+     "sadr": "ليس هذا القتيل من سلف الح",
+     "ajuz": "ي كلاع ويحصب وكلال"
+    },
+    {
+     "n": 3,
+     "sadr": "أو بني آكل المرار ولا صي",
+     "ajuz": "د بني جفنة الملوك الطوال"
+    },
+    {
+     "n": 4,
+     "sadr": "وابن ماء السماء قد علم النا",
+     "ajuz": "س ولا خير في مقالة غالي"
+    },
+    {
+     "n": 5,
+     "sadr": "إن في قتل عامر بن طفيل",
+     "ajuz": "لبواء لطيء الأجبال"
+    },
+    {
+     "n": 6,
+     "sadr": "إنني والذي يحج له النا",
+     "ajuz": "س قليل في عامر أمثالي"
+    },
+    {
+     "n": 7,
+     "sadr": "يوم لا مال للمحارب في الحر",
+     "ajuz": "ب سوى نصل أسمر عسال"
+    },
+    {
+     "n": 8,
+     "sadr": "ولجام في رأس أجرد كالجذ",
+     "ajuz": "ع طوال وأبيض قصال"
+    },
+    {
+     "n": 9,
+     "sadr": "ودلاص كالنهي ذات فضول",
+     "ajuz": "ذاك في حلبة الحوادث مالي"
+    },
+    {
+     "n": 10,
+     "sadr": "ولعمي فضل الرئاسة والس",
+     "ajuz": "ن وجد على هوازن عالي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0039-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 39",
+    "poet": "عامر بن الطفيل",
+    "opening": "قل لزيد قد كنت تؤثر بالحل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "غير أني أولى هوازن في الحر",
+     "ajuz": "ب بضرب المتوج المختال"
+    },
+    {
+     "n": 12,
+     "sadr": "وبطعن الكمي في حمس النق",
+     "ajuz": "ع على متن هيكل جوال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0040",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 40",
+    "poet": "عامر بن الطفيل",
+    "opening": "قضينا الجون عن عبس وكانت"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قضينا الجون عن عبس وكانت",
+     "ajuz": "منية معبد فينا هزالا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0041",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 41",
+    "poet": "عامر بن الطفيل",
+    "opening": "أنازلة أسماء أم غير نازله",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أنازلة أسماء أم غير نازله",
+     "ajuz": "أبيني لنا يا أسم ما أنت فاعله"
+    },
+    {
+     "n": 2,
+     "sadr": "فإن تنزلي أنزل ولا آت موسما",
+     "ajuz": "ولو رحلت للبيع جسر وباهله"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0042-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 42",
+    "poet": "عامر بن الطفيل",
+    "opening": "عرفت بجو عارمة المقاما",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عرفت بجو عارمة المقاما",
+     "ajuz": "لسلمى أو عرفت لها علاما"
+    },
+    {
+     "n": 2,
+     "sadr": "ليالي تستبيك بذي غروب",
+     "ajuz": "ومقلة جؤذر يرعى بشاما"
+    },
+    {
+     "n": 3,
+     "sadr": "فإن يمنعك قومك أن تبيني",
+     "ajuz": "فقد نغنى بعارمة سلاما"
+    },
+    {
+     "n": 4,
+     "sadr": "فلو علمت سليمى علم مثلي",
+     "ajuz": "غداة الروع واصلت الكراما"
+    },
+    {
+     "n": 5,
+     "sadr": "تركنا مذحجا كحديث أمس",
+     "ajuz": "وأرحب إذ تكفنهم فئاما"
+    },
+    {
+     "n": 6,
+     "sadr": "وبعنا شاكرا بتلاد عك",
+     "ajuz": "ولاقى منسر منا جذاما"
+    },
+    {
+     "n": 7,
+     "sadr": "وطحطحنا شنوءة كل أوب",
+     "ajuz": "ولاقت حمير منا غراما"
+    },
+    {
+     "n": 8,
+     "sadr": "وهمدان هنالك ما أبالي",
+     "ajuz": "أحربا أصبحوا لي أم سلاما"
+    },
+    {
+     "n": 9,
+     "sadr": "ولاقينا بأبطح ذي زرود",
+     "ajuz": "نساءهم مسلبة أيامى"
+    },
+    {
+     "n": 10,
+     "sadr": "وقتلنا سراتهم جهارا",
+     "ajuz": "وأشبعنا الضباع خصى عظاما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0042-c2",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 42",
+    "poet": "عامر بن الطفيل",
+    "opening": "عرفت بجو عارمة المقاما",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "وقتلنا حنيفة في قراها",
+     "ajuz": "وأفنى غزونا حكما وحاما"
+    },
+    {
+     "n": 12,
+     "sadr": "قتلنا كبشهم فنجوا شلالا",
+     "ajuz": "كما نفرت بالطرد النعاما"
+    },
+    {
+     "n": 13,
+     "sadr": "وحيا من بني أسد تركنا",
+     "ajuz": "وأذواد فكن لنا طعاما"
+    },
+    {
+     "n": 14,
+     "sadr": "وبيتنا زبيدا بعد هدء",
+     "ajuz": "فصبح دارهم لجبا لهاما"
+    },
+    {
+     "n": 15,
+     "sadr": "وقد نلنا لعبد القيس سبيا",
+     "ajuz": "من البحرين يقتسم اقتساما"
+    },
+    {
+     "n": 16,
+     "sadr": "ولاقينا بذي نجب حصينا",
+     "ajuz": "فأهلكنا بمقلتنا أساما"
+    },
+    {
+     "n": 17,
+     "sadr": "وأفلتنا على الحومان قيس",
+     "ajuz": "وأسلم عرسه ثم استقاما"
+    },
+    {
+     "n": 18,
+     "sadr": "ولو آسى حليلته للاقى",
+     "ajuz": "هنالك من أسنتنا حماما"
+    },
+    {
+     "n": 19,
+     "sadr": "وآل الجون قد ساروا إلينا",
+     "ajuz": "غداة الشعب فاصطلموا اصطلاما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0043",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 43",
+    "poet": "عامر بن الطفيل",
+    "opening": "قتلنا منهم مائة بشيخ"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قتلنا منهم مائة بشيخ",
+     "ajuz": "وصفدناهم عصبا قياما"
+    },
+    {
+     "n": 2,
+     "sadr": "ويوم الشعب لاقينا لقيطا",
+     "ajuz": "كسونا رأسه عضبا حساما"
+    },
+    {
+     "n": 3,
+     "sadr": "أسرنا حاجبا فثوى أسيرا",
+     "ajuz": "ولم نترك لأسرته سواما"
+    },
+    {
+     "n": 4,
+     "sadr": "وجمع بني تميم قد تركنا",
+     "ajuz": "نبين سواعدا منهم وهاما"
+    },
+    {
+     "n": 5,
+     "sadr": "وكان لهم بها يوم طويل",
+     "ajuz": "لتبلي بينها سجلا وخاما"
+    },
+    {
+     "n": 6,
+     "sadr": "بدارهم تركنا يوم نحس",
+     "ajuz": "لدى أوطانهم تسقى السماما"
+    },
+    {
+     "n": 7,
+     "sadr": "فإن لا يرهق الحدثان نفسي",
+     "ajuz": "يؤدوا الخرج لي عاما فعاما"
+    },
+    {
+     "n": 8,
+     "sadr": "يؤدوه على رغم صغارا",
+     "ajuz": "ويعطونا المقادة والزماما"
+    },
+    {
+     "n": 9,
+     "sadr": "فأبلغ إن عرضت جميع سعد",
+     "ajuz": "فبيتوا لن نهيجكم نياما"
+    },
+    {
+     "n": 10,
+     "sadr": "نصحتم بالمغيب ولم تعينوا",
+     "ajuz": "علينا إنكم كنتم كراما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0044",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 44",
+    "poet": "عامر بن الطفيل",
+    "opening": "فلو كنتم مع ابن الجون كنتم"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فلو كنتم مع ابن الجون كنتم",
+     "ajuz": "كمن أودى وأصبح قد ألاما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0045",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 45",
+    "poet": "عامر بن الطفيل",
+    "opening": "وفدنا فآوينا بأشراف دارم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وفدنا فآوينا بأشراف دارم",
+     "ajuz": "غداة جزينا الجونبالجون صيلما"
+    },
+    {
+     "n": 2,
+     "sadr": "ولم يكفنا قوم مقاما ولم نعذ",
+     "ajuz": "بغير القنا في خشية أو تجرما"
+    },
+    {
+     "n": 3,
+     "sadr": "ولم أر قوما يرفعون لواءهم",
+     "ajuz": "لغايتنا في المجد ممن تكلما"
+    },
+    {
+     "n": 4,
+     "sadr": "من الناس إلا يعرفون عليهم",
+     "ajuz": "لنا في جسيم الأمر أن نتكرما"
+    },
+    {
+     "n": 5,
+     "sadr": "ونحن الألى قدنا الجياد على الوجا",
+     "ajuz": "كما لوح القواس نبعا وسأسما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0046",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 46",
+    "poet": "عامر بن الطفيل",
+    "opening": "ونحن صبحنا حي أسماء بالقنا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ونحن صبحنا حي أسماء بالقنا",
+     "ajuz": "ونحن تركنا حي مرة مأتما"
+    },
+    {
+     "n": 2,
+     "sadr": "بقرنا الحبالى من شنوءة بعدما",
+     "ajuz": "خضبطن بفيف الريح نهدا وخثعما"
+    },
+    {
+     "n": 3,
+     "sadr": "مجنبة قد لاحها الغزو بعدما",
+     "ajuz": "تباري مراخيها الوشيج المقوما"
+    },
+    {
+     "n": 4,
+     "sadr": "ونحن صبحنا حي نجران غارة",
+     "ajuz": "تبيل حبالاها مخافتنا دما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0047",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 47",
+    "poet": "عامر بن الطفيل",
+    "opening": "لقد تعلم الحرب أنى ابنها",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لقد تعلم الحرب أنى ابنها",
+     "ajuz": "وأنى الهمام بها المعلم"
+    },
+    {
+     "n": 2,
+     "sadr": "وأني أحل على رهوة",
+     "ajuz": "من المجد في الشرف الأعظم"
+    },
+    {
+     "n": 3,
+     "sadr": "وأني أشمص بالدارعي",
+     "ajuz": "ن في ثورة الرهج الأقتم"
+    },
+    {
+     "n": 4,
+     "sadr": "وأني أكر إذا أحجموا",
+     "ajuz": "بأكرم من عطفة الضيغم"
+    },
+    {
+     "n": 5,
+     "sadr": "وأضرب بالسيف يوم الوغى",
+     "ajuz": "أقد به حلق المبرم"
+    },
+    {
+     "n": 6,
+     "sadr": "فهذا عتادي لو ان الفتى",
+     "ajuz": "يعمر في غير ما مهرم"
+    },
+    {
+     "n": 7,
+     "sadr": "وقد علم الحي من عامر",
+     "ajuz": "بأن لنا ذروة الأجسم"
+    },
+    {
+     "n": 8,
+     "sadr": "وأنا المصاليت يوم الوغى",
+     "ajuz": "إذا ما العواوير لم تقدم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0048",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 48",
+    "poet": "عامر بن الطفيل",
+    "opening": "قتلنا يزد بنعبد المدان",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قتلنا يزد بنعبد المدان",
+     "ajuz": "على غير جرم ولم نظلم"
+    },
+    {
+     "n": 2,
+     "sadr": "بأعوى ويوم لقيناهم",
+     "ajuz": "بأرعن ذي لجب مبهم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0049",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 49",
+    "poet": "عامر بن الطفيل",
+    "opening": "فإن تنج منها يا ضبيع فإنني",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فإن تنج منها يا ضبيع فإنني",
+     "ajuz": "وجدكلم أعقد عليك التمائما"
+    },
+    {
+     "n": 2,
+     "sadr": "فأنزلته إنزال مثلي مثله",
+     "ajuz": "بنجلاء بلت ظهره والمآكما"
+    },
+    {
+     "n": 3,
+     "sadr": "وأديت زيدا بعدما كان ثاويا",
+     "ajuz": "إلى أهله يوم الثنية سالما"
+    },
+    {
+     "n": 4,
+     "sadr": "فأصبحتم لا في سوام فدائه",
+     "ajuz": "وأصبح في تيمان يخطر ناعما"
+    },
+    {
+     "n": 5,
+     "sadr": "يزجى جياد الخيل نحو دياركم",
+     "ajuz": "وقد كان في جلد من القد آزما"
+    },
+    {
+     "n": 6,
+     "sadr": "فلا تعجلن وانظر بأرضك فارسا",
+     "ajuz": "يهز ردينيا وأبيض صارما"
+    },
+    {
+     "n": 7,
+     "sadr": "له كل يوم غارة عرفت له",
+     "ajuz": "إذا قادها للموت جردا سواهما"
+    },
+    {
+     "n": 8,
+     "sadr": "وعبد بني برشا تركنا مجدلا",
+     "ajuz": "غداة ثوى بين الفوارس كازما"
+    },
+    {
+     "n": 9,
+     "sadr": "تناولته فاختل سيفي ذبابه",
+     "ajuz": "شراسيفه العليا وجد المعاصما"
+    },
+    {
+     "n": 10,
+     "sadr": "وأنت قريب قد رأيت مكانه",
+     "ajuz": "تنادي شتيرا يوم ذاك وعاصما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0050",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 50",
+    "poet": "عامر بن الطفيل",
+    "opening": "إذا شئت أن تلقى المناعة فاستجر",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا شئت أن تلقى المناعة فاستجر",
+     "ajuz": "خذام بن زيد إن أجارخذام"
+    },
+    {
+     "n": 2,
+     "sadr": "دعوت أبا الجبار أختص مالكا",
+     "ajuz": "ولم يك قدما من أجرت يضام"
+    },
+    {
+     "n": 3,
+     "sadr": "فقام أبو الجبار يهتز للندى",
+     "ajuz": "كما اهتز عضب الشفرتين حسام"
+    },
+    {
+     "n": 4,
+     "sadr": "وكنت سناما من فزارة تامكا",
+     "ajuz": "وفي كل قوم ذروة وسنام"
+    },
+    {
+     "n": 5,
+     "sadr": "فنكبت عني الشارعين ولم أكن",
+     "ajuz": "مخافة شر الشارعين أنام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0051",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 51",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألسنا نقود الخيل قبا عوابسا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألسنا نقود الخيل قبا عوابسا",
+     "ajuz": "ونخضب يوم الروع أسيافنا دما"
+    },
+    {
+     "n": 2,
+     "sadr": "ونحمي الذمار حين يشتجر القنا",
+     "ajuz": "ونثني عن السرب الرعيل المسوما"
+    },
+    {
+     "n": 3,
+     "sadr": "ونستلب الحو العوابس كالقنا",
+     "ajuz": "سواهم يحملن الوشيج المقوما"
+    },
+    {
+     "n": 4,
+     "sadr": "ونحن صبحنا حي أسماء غارة",
+     "ajuz": "أبالت حبالى الحي من وقعها دما"
+    },
+    {
+     "n": 5,
+     "sadr": "وبالنقع من وادي أبيدة جاهرت",
+     "ajuz": "أنيسا وقد أردين سادة خثعما"
+    },
+    {
+     "n": 6,
+     "sadr": "ويوم عكاظ أنتم تعلمونه",
+     "ajuz": "شهدنا فأقدمنا بها الحي مقدما"
+    },
+    {
+     "n": 7,
+     "sadr": "ونحن فعلنا بالحليفين فعلة",
+     "ajuz": "نفت بعدها عنا الظلوم الغشمشما"
+    },
+    {
+     "n": 8,
+     "sadr": "وما برحت في الدهر من عصابة",
+     "ajuz": "يذودون عن أحسابنا من تعرما"
+    },
+    {
+     "n": 9,
+     "sadr": "يقودون جردا كالسراحين تستمي",
+     "ajuz": "صدور العوالي من كميت وأدهما"
+    },
+    {
+     "n": 10,
+     "sadr": "ونحن أبرنا حي أشجع بالقنا",
+     "ajuz": "ونحن تركنا حي مرة مأتما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0052",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 52",
+    "poet": "عامر بن الطفيل",
+    "opening": "وأهلكني لكم في كل يوم",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وأهلكني لكم في كل يوم",
+     "ajuz": "تعوجكم علي وأستقيم"
+    },
+    {
+     "n": 2,
+     "sadr": "رقاب كالمواجن خاظيات",
+     "ajuz": "وأستاه على الأكوار كوم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0053",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 53",
+    "poet": "عامر بن الطفيل",
+    "opening": "كان التبابع في دهر لهم سلف"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كان التبابع في دهر لهم سلف",
+     "ajuz": "وابن المرار وأملاك على الشام"
+    },
+    {
+     "n": 2,
+     "sadr": "حتى انتهى الملك من لخم إلى ملك",
+     "ajuz": "بادي السنان لمن لم يرمه رامي"
+    },
+    {
+     "n": 3,
+     "sadr": "أنحى علينا بأظفار فطوقنا",
+     "ajuz": "طوق الحمام بإتعاس وإرغام"
+    },
+    {
+     "n": 4,
+     "sadr": "إن يمكن الله من دهر تساء به",
+     "ajuz": "نتركك وحدك تدعو رهط بسطام"
+    },
+    {
+     "n": 5,
+     "sadr": "فانظر إلى الصيد لم يحموك من مضر",
+     "ajuz": "هل في ربيعة إن لم تدعنا حامي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0054",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 54",
+    "poet": "عامر بن الطفيل",
+    "opening": "طلقت إن لم تسألي أي فارس",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "طلقت إن لم تسألي أي فارس",
+     "ajuz": "حليلك إذ لاقى صداء وخثعما"
+    },
+    {
+     "n": 2,
+     "sadr": "أكر عليهم دعلجا ولبانه",
+     "ajuz": "إذا مااشتكى وقع الرماح تحمحما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0055",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 55",
+    "poet": "عامر بن الطفيل",
+    "opening": "وما الأرض إلا قيس عيلان أهلها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وما الأرض إلا قيس عيلان أهلها",
+     "ajuz": "لهم ساحتاها سهلها وحزومها"
+    },
+    {
+     "n": 2,
+     "sadr": "وقد نال آفاق السماوات مجدنا",
+     "ajuz": "لنا الصحو من آفاقها وغيومها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0056",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 56",
+    "poet": "عامر بن الطفيل",
+    "opening": "أظن الكليب خانني أو ظلمته",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أظن الكليب خانني أو ظلمته",
+     "ajuz": "ببرقة حليت وما كان خائنا"
+    },
+    {
+     "n": 2,
+     "sadr": "وأعذره أني خرقت وإنما",
+     "ajuz": "لقيت أخا خب وصودفت بادنا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0057",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 57",
+    "poet": "عامر بن الطفيل",
+    "opening": "لله غارتنا والمحل قد شجيت",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لله غارتنا والمحل قد شجيت",
+     "ajuz": "منه البلاد فصار الأفق عريانا"
+    },
+    {
+     "n": 2,
+     "sadr": "حتى صببنا على همدان صيقة",
+     "ajuz": "سؤر الكلاب وما كانوا لنا شانا"
+    },
+    {
+     "n": 3,
+     "sadr": "فظل بالقاع يوم لم ندع كتدا",
+     "ajuz": "إلا ضربنا ولا وجها ولا شانا"
+    },
+    {
+     "n": 4,
+     "sadr": "ثم نزعنا وما انفكت شقاوتهم",
+     "ajuz": "حتى سقينا أنابيبا وخرصانا"
+    },
+    {
+     "n": 5,
+     "sadr": "وما أردناهم عن غير معذرة",
+     "ajuz": "منا ولكنه قد كان ما كانا"
+    },
+    {
+     "n": 6,
+     "sadr": "سرنا نريد بني نهد وإخوتهم",
+     "ajuz": "جرما ولكن أراد الله همدانا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0058",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 58",
+    "poet": "عامر بن الطفيل",
+    "opening": "عجبا لواصف طارق الأحزان",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عجبا لواصف طارق الأحزان",
+     "ajuz": "ولما تجيء به بنو الديان"
+    },
+    {
+     "n": 2,
+     "sadr": "فخروا علي بجبوة لمحرق",
+     "ajuz": "وإتاوة سيقت إلى النعمان"
+    },
+    {
+     "n": 3,
+     "sadr": "ما أنت وابن محرق وقبيله",
+     "ajuz": "وإتاوة اللخمي في عيلان"
+    },
+    {
+     "n": 4,
+     "sadr": "فاقصد بذرعك قصد قومك نصرهم",
+     "ajuz": "ودع القبائل من بني قحطان"
+    },
+    {
+     "n": 5,
+     "sadr": "إن كان سالفة الإتاوة فيكم",
+     "ajuz": "أولى ففخرك فخر كل يماني"
+    },
+    {
+     "n": 6,
+     "sadr": "وافخر برهط بني الحماس ومالك",
+     "ajuz": "وبني الضباب ورعبل وقيان"
+    },
+    {
+     "n": 7,
+     "sadr": "فأنا المعظم وابن فارس قرزل",
+     "ajuz": "وأبو براء زانني ونماني"
+    },
+    {
+     "n": 8,
+     "sadr": "وأبو جري ذو الفعال ومالك",
+     "ajuz": "منعا الذمار صباح كل طعان"
+    },
+    {
+     "n": 9,
+     "sadr": "وإذا تعاظمت الأمور هوازنا",
+     "ajuz": "كنت المنوه باسمه والباني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0059",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 59",
+    "poet": "عامر بن الطفيل",
+    "opening": "وإنك لو رأيت أميم قومي",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وإنك لو رأيت أميم قومي",
+     "ajuz": "غداة قراقر لنعمت عينا"
+    },
+    {
+     "n": 2,
+     "sadr": "وهن خوارج من حي كعب",
+     "ajuz": "وقد شفي الحرارة واشتفينا"
+    },
+    {
+     "n": 3,
+     "sadr": "وقد صبحن يوم عويرضات",
+     "ajuz": "قبيل الشرق باليمن الحصينا"
+    },
+    {
+     "n": 4,
+     "sadr": "وبالمردات قد لاقين غنما",
+     "ajuz": "ومن أهل اليمامة ما بغينا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0060",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 60",
+    "poet": "عامر بن الطفيل",
+    "opening": "توضحن في علياء قفر كأنها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "توضحن في علياء قفر كأنها",
+     "ajuz": "مهارق فلوج يعارضن تاليا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0061-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 61",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا طرقتك من خبت كنود",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا طرقتك من خبت كنود",
+     "ajuz": "فقد فعلت وآلت لا تعود"
+    },
+    {
+     "n": 2,
+     "sadr": "كأنك لم ترينا يوم غول",
+     "ajuz": "ولم يخبرك بالخبر الجنود"
+    },
+    {
+     "n": 3,
+     "sadr": "بما لاقت سراة بني لجيم",
+     "ajuz": "تعض سراتهم فينا القيود"
+    },
+    {
+     "n": 4,
+     "sadr": "وعبد القيس بالمرداء لاقت",
+     "ajuz": "صباحا مثل ما لقيت ثمود"
+    },
+    {
+     "n": 5,
+     "sadr": "صبحناهم بكل أقب نهد",
+     "ajuz": "ومطرد له يقد الحديد"
+    },
+    {
+     "n": 6,
+     "sadr": "وأبيض يخطف القصرات عضب",
+     "ajuz": "رقيق الحد زينه غمود"
+    },
+    {
+     "n": 7,
+     "sadr": "وكل طمرة خفق حشاها",
+     "ajuz": "ململمة تلاقيها بعيد"
+    },
+    {
+     "n": 8,
+     "sadr": "لقينا جمعهم صبحا فكانوا",
+     "ajuz": "كمثل الضأن عاداهن سيد"
+    },
+    {
+     "n": 9,
+     "sadr": "فغودر منهم عمرو وعمر و",
+     "ajuz": "وأسود والكماة بها شهود"
+    },
+    {
+     "n": 10,
+     "sadr": "وعبد الله غودر وابن بشر",
+     "ajuz": "وعتاب ومرة والوليد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0061-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 61",
+    "poet": "عامر بن الطفيل",
+    "opening": "ألا طرقتك من خبت كنود",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "لقيناهم ببيض مرهفات",
+     "ajuz": "نقتلهم بها حتى أبيدوا"
+    },
+    {
+     "n": 12,
+     "sadr": "وأردفنا نساءهم وجئنا",
+     "ajuz": "وقد دميت من الخمش الخدود"
+    }
+   ]
+  },
+  {
+   "id": "meter/0011CamirIbnTufayl.Diwan.JK007520/p0062",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عامر بن الطفيل، القصيدة 62",
+    "poet": "عامر بن الطفيل",
+    "opening": "بني عامر غضوا الملام إليكم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بني عامر غضوا الملام إليكم",
+     "ajuz": "وهاتوا فعدوا اليوم فيكم مشاهدي"
+    },
+    {
+     "n": 2,
+     "sadr": "ولا تكفروا في النائبات بلاءنا",
+     "ajuz": "إذا عضكم خطب بإحدى الشدائد"
+    },
+    {
+     "n": 3,
+     "sadr": "سلوا تخبروا عنا غداة أقيصر",
+     "ajuz": "وأيام حسمى أو ضوارس حاشد"
+    },
+    {
+     "n": 4,
+     "sadr": "وبالكور إذ ثابت حلائب جعفر",
+     "ajuz": "إليكم وجاءت خثعم للتحاشد"
+    },
+    {
+     "n": 5,
+     "sadr": "لينتزعوا علقاتنا ثم يرتعوا",
+     "ajuz": "فأردت قناتي منهم كل ماجد"
+    },
+    {
+     "n": 6,
+     "sadr": "فأنفذت عبدالله ثم بضربة",
+     "ajuz": "وقد خام عنها كل حام وذائد"
+    },
+    {
+     "n": 7,
+     "sadr": "تركت صريعا بالعراء مجدلا",
+     "ajuz": "ضبيعة إذ نجى شتير بن خالد"
+    },
+    {
+     "n": 8,
+     "sadr": "طمر وزيد الخيل قد نال طعنة",
+     "ajuz": "إذ المرء زيد جائر غير قاصد"
+    },
+    {
+     "n": 9,
+     "sadr": "فذلك ما أعددت في كل مأقط",
+     "ajuz": "كريه وعام للعشيرة آئد"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0001#1",
+   "kind": "poem",
+   "display": "إني وإن كنت ابن سيد عامر … وفارسها المندوب في كل موكب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0001#2",
+   "kind": "poem",
+   "display": "فما سودتني عام ر عنقرابة … أبى الله أن أسمو بأم ولا أب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0001#3",
+   "kind": "poem",
+   "display": "ولكنني أحمي حماها وأتقي … أذاها وأرمي من رماها بمنكب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#1",
+   "kind": "poem",
+   "display": "إني إذا انتترت أصرة أمكم … ممن يقال له تسربل فاركب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#2",
+   "kind": "poem",
+   "display": "لا ضير قد حكت بمرة بركها … وتركن أشجع مثل خشب الأثأب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#3",
+   "kind": "poem",
+   "display": "لا يخطبون إلى الكرام بناتهم … وتشيب أيمهم ولما تخطب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#4",
+   "kind": "poem",
+   "display": "أفرحت أن غدر الزمان بفارس … قلح الكلاب وكنت غير مغلب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#5",
+   "kind": "poem",
+   "display": "يا مر قد كلب الزمان عليكم … ونكأت قرحتكم ولما أنكب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#6",
+   "kind": "poem",
+   "display": "وتركت جمعهم بلابة ضرغد … جزر السباع وكل نسر أهدب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#7",
+   "kind": "poem",
+   "display": "ولقد أبلت الخيل في عرصاتكم … وسط الديار بكل خرق محرب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#8",
+   "kind": "poem",
+   "display": "وشفيت نفسي من فزارة إنهم … أهل الفعال وأهل عز أغلب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#9",
+   "kind": "poem",
+   "display": "ولقد فخرت بباطل عددته … فإذا أتيت بيوت قومك فاحسب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#10",
+   "kind": "poem",
+   "display": "فلتخبرنك فاقد عن شجوها … حذل مدامعها بدمع سيكب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#11",
+   "kind": "poem",
+   "display": "ولقد لحقت بخيلنا فكرهتها … وصددت عن خيشومها المستكلب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#12",
+   "kind": "poem",
+   "display": "فبني فضزارة قد علون بكلكل … والحي أشجع قد رمين بمنكب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0002#13",
+   "kind": "poem",
+   "display": "غادرن منهم تسعة في معرك … وثلاثة قرنهم في المشعب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#1",
+   "kind": "poem",
+   "display": "ألا من مبلغ عني زيادا … غداة القاع إذ أزف الضراب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#2",
+   "kind": "poem",
+   "display": "غداة تثوب خيل بني كلاب … على لباتها علق يشاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#3",
+   "kind": "poem",
+   "display": "فإن لنا حكومة كل يوم … يبين في مفاصله الصواب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#4",
+   "kind": "poem",
+   "display": "وإني سوف أحكم غير عاد … ولا قذع إذا التمس الجواب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#5",
+   "kind": "poem",
+   "display": "حكومة حازم لا عيب فيها … إذا ما القوم كظهم الخطاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#6",
+   "kind": "poem",
+   "display": "فإن مطية الحلم التأني … على مهل وللجهل الشباب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#7",
+   "kind": "poem",
+   "display": "وليس الجهل عن سن ولكن … غدت بنوافذ القول الركاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#8",
+   "kind": "poem",
+   "display": "فإن بني بغيض قد أتاهم … رسول الناصحين فما أجابوا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#9",
+   "kind": "poem",
+   "display": "ولا ردوا محورة ذاك حتى … أتانا الحلم وانخرق الحجاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#10",
+   "kind": "poem",
+   "display": "فإن مقالتي ما قد علمتم … وخيلي قد يحل لها النهاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#11",
+   "kind": "poem",
+   "display": "إذا يممن خيلا مسرعات … جرى بنحوس طيرهم الغراب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0003#12",
+   "kind": "poem",
+   "display": "وإن مرت على قوم أعاد … بساحتهم فقد خسروا وخابوا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#1",
+   "kind": "poem",
+   "display": "ألا أبلغ عويمر عن زياد … فإن مظنة الجهل الشباب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#2",
+   "kind": "poem",
+   "display": "فإنك سوف تحلم أو تناهى … إذا ما شبت أو شاب الغراب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#3",
+   "kind": "poem",
+   "display": "فكن كأبيك أو كأبي براء … توافقك الحكومة والصواب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#4",
+   "kind": "poem",
+   "display": "ولا تذهب بحلمك هافيات … من الخيلاء ليس لهن باب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#5",
+   "kind": "poem",
+   "display": "فإن يك رب أذواد بحسمى … أصابوا في لقائك ما أصابوا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#6",
+   "kind": "poem",
+   "display": "فما إن كان من نسب بعيد … ولكن أدركوك وهم غضاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0004#7",
+   "kind": "poem",
+   "display": "فوارس من منولة غير ميل … ومرة فوق جمعهم العقاب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0005#1",
+   "kind": "poem",
+   "display": "ألا كل ما هبت به الريح ذاهب … وكل فتى بعد السلامة شاجب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0005#2",
+   "kind": "poem",
+   "display": "ألا إن خير الناس رسلا ونجدة … بهرجاب لم تحبس عليه الركائب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0005#3",
+   "kind": "poem",
+   "display": "وهون وجدي أنني لو رأيته … يساوره ذو لبدتين مكالب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0005#4",
+   "kind": "poem",
+   "display": "لمارست عنه الخيل غير مهلل … لعمر أبي أو تشتعبني الشواعب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#1",
+   "kind": "poem",
+   "display": "تقول ابنة العمري ما لك بعدما … أراك صحيحا كالسليم المعذب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#2",
+   "kind": "poem",
+   "display": "فقلت لها همي الذي تعلمينه … من الثأر في حيي زبيد وأرحب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#3",
+   "kind": "poem",
+   "display": "إن اغز زبيدا أغز قوما أعزة … مركبهم في الحي خير مركب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#4",
+   "kind": "poem",
+   "display": "وإن أغز حيي خثعم فدماؤهم … شفاء وخير الثأر للمتأوب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#5",
+   "kind": "poem",
+   "display": "فما أدرك الأوتار مثل محقق … بأجرد طاو كالعسيب المشذب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#6",
+   "kind": "poem",
+   "display": "وأسمر خطي وأبيض باتر … وزعف دلاص كالغدير المثوب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#7",
+   "kind": "poem",
+   "display": "سلاح امرىء قد يعلم الناس أنه … طلوب لثأرات الرجال مطلب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#8",
+   "kind": "poem",
+   "display": "فإني وإن كنت ابن فارس عامر … وفي السر منها والصريح المهذب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#9",
+   "kind": "poem",
+   "display": "فما سودتني عامر وراثة … أبى الله أن أسمو بأم ولا أب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0006#10",
+   "kind": "poem",
+   "display": "ولكنني أحمي حماها وأتقي … أذاها وأرمي من رماها بمقنب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0007#1",
+   "kind": "poem",
+   "display": "سود صناعية إذا ما أوردوا … صدرت عتومتهم ولما تحلب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0007#2",
+   "kind": "poem",
+   "display": "صلع صلامعة كأن أنوفهم … بعر ينظمه الوليد بملعب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0007#3",
+   "kind": "poem",
+   "display": "لا يخطبون إلى الكرام بناتهم … وتشيب أيمهم ولما تخطب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0008#1",
+   "kind": "poem",
+   "display": "لا تسقني بيديك إن لم أغترف … نعم الضجوع بغارة أسراب",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#1",
+   "kind": "poem",
+   "display": "نحن قدنا الجياد حتى أبلنا … ها بثهلان عنوة فاستقرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#2",
+   "kind": "poem",
+   "display": "وزجرت المزنوق حتى رمى بي … وسط خيل ملمومة فابذعرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#3",
+   "kind": "poem",
+   "display": "وصبحنا عبسا ومرة كأسا … في نواحي ديارهم فاسبطرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#4",
+   "kind": "poem",
+   "display": "وجيادا لنا نعودها الإق … دام إن غارة بدت وازبأرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#5",
+   "kind": "poem",
+   "display": "مقربات كالهيم شعث النواصي … قد رفعنا من حضرها فاستدرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#6",
+   "kind": "poem",
+   "display": "بشباب من عامر تضرب البي … ض إذا الخيل بالمضيق اقشعرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#7",
+   "kind": "poem",
+   "display": "بمضيق تطير فيه العوالي … حين هرت كماتها واستحرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#8",
+   "kind": "poem",
+   "display": "يضربون الكماة في ثورة النق … ع إذا حربهم بدت واسجهرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#9",
+   "kind": "poem",
+   "display": "وأثارت عجاجة بعد نقع … وصهيل مسترعد فاكفهرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0009#10",
+   "kind": "poem",
+   "display": "بجياد غدت بجمع عزيز … وأصابت عداتها فأضرت",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#1",
+   "kind": "poem",
+   "display": "للمقربات غدو حين نحضرها … وغارة تستثير النقع في رهج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#2",
+   "kind": "poem",
+   "display": "فما يفارقني المزنوق محتملا … رحالة شدها المضمار بالثبج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#3",
+   "kind": "poem",
+   "display": "إذا نعى الحرب ناعوها بدت لهم … أبناء عامر تزجي كل مخترج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#4",
+   "kind": "poem",
+   "display": "عليهم البيض والأبدان سابغة … يقحمون كأن القوم في رهج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#5",
+   "kind": "poem",
+   "display": "صبحن عبسا غداة الروع آونة … وهن عالين بابن الجون في درج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#6",
+   "kind": "poem",
+   "display": "وانقضت الخيل من وادي الذناب وقد … أصغت أسنتها حمرا من الودج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#7",
+   "kind": "poem",
+   "display": "إن تسألي الخيل عنا في مواقفها … يوم المشقر والأبطال في زعج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0010#8",
+   "kind": "poem",
+   "display": "تخبرك أني أعيد الكر بينهم … إذا القنا حطمت في يوم معتلج",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0011#1",
+   "kind": "poem",
+   "display": "وهل داع فيسمع عبد عمر و … لأخرى الخيل تصرعها الرماح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0011#2",
+   "kind": "poem",
+   "display": "فلا وأبيك لا أنسى خليلي … ببدوة ما تحركت الرياح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0011#3",
+   "kind": "poem",
+   "display": "وكنت صفي نفسي دون قومي … وودي دون حاملة السلاح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0012#1",
+   "kind": "poem",
+   "display": "ويحمل بزي ذو جراء كأنه … أحم الشوى والمقلتين سبوح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0012#2",
+   "kind": "poem",
+   "display": "فرود بصحراء اليفاع كأنه … إذا ما مشى خلف الظباء نطيح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0012#3",
+   "kind": "poem",
+   "display": "فعاينه قناص أرض فأرسلوا … ضراء بكل الطاردات مشيح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0012#4",
+   "kind": "poem",
+   "display": "إذا خاف منهن اللحاق ارتمى به … عن الهول حمشات القوائم روح",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#1",
+   "kind": "poem",
+   "display": "هلا سألت بنا وأنت حفية … بالقاع يوم تورعت نهد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#2",
+   "kind": "poem",
+   "display": "والحي من كلب وجرم كلها … بالقاع يوم يحثها الجلد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#3",
+   "kind": "poem",
+   "display": "بالكور يوم ثوى الحصين وقد رأى … عبد المدان خيولها تعدو",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#4",
+   "kind": "poem",
+   "display": "بالباسلين من الكماة عليهم … حلق الحديد يزينها السرد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#5",
+   "kind": "poem",
+   "display": "أي الفوارس كان أنهك في الوغى … للقوم لما لاحها الجهد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#6",
+   "kind": "poem",
+   "display": "لما رأيت رئيسهم فتركته … جزر السباع كأنه لهد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#7",
+   "kind": "poem",
+   "display": "وثوى ربيعة في المكر مجدلا … فعلا النعي بما جدا الجد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#8",
+   "kind": "poem",
+   "display": "هذا مقامي قد سألت وموقفي … وعن المسير فسائلي بعد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#9",
+   "kind": "poem",
+   "display": "أسألت قومي عن زياد إذ جنى … فيه السنان وإذ جنى عبد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0013#10",
+   "kind": "poem",
+   "display": "والمرء زيدا قد تركت يقوده … نحو الهضاب ودونها القصد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#1",
+   "kind": "poem",
+   "display": "لقد تعلم الخيل المغيرة أننا … إذا ابتدر الناس الفعال أسودها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#2",
+   "kind": "poem",
+   "display": "على ربذ يزداد جودا إذا جرى … وقد قلقت تحت السروج لبودها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#3",
+   "kind": "poem",
+   "display": "وقد خضبت بالماء حتى كأنما … تشبه كمت الخيل منهن سودها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#4",
+   "kind": "poem",
+   "display": "ونحن نفينا مذحجا عن بلادها … تقتل حتى عاد فلا شديدها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#5",
+   "kind": "poem",
+   "display": "فأما فريق بالمصامة منهم … ففروا وأخرى قد أبيرت جدودها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#6",
+   "kind": "poem",
+   "display": "إذا سنة عزت وطال طوالها … وأقحط عنها القطر واصفر عودها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#7",
+   "kind": "poem",
+   "display": "وجدنا كراما لا يحول ضيفنا … إذا جف فوق المنزلات جليدها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#8",
+   "kind": "poem",
+   "display": "وقد أصبحت عرسي الغداة تلومني … على غير ذنب هجرها وصدودها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#9",
+   "kind": "poem",
+   "display": "فإني إذا ما قلت قولي فانقضى … أتتني بأخرى خطة لا أريدها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0014#10",
+   "kind": "poem",
+   "display": "فلا خير في ود إذا رث حبله … وخير حبال الواصلين جديدها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#1",
+   "kind": "poem",
+   "display": "لتسألن اسماء وهي حفية … نصحاءها أطردت أم لم أطرد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#2",
+   "kind": "poem",
+   "display": "قالوا لها إنا طردنا خيله … قلح الكلاب وكنت غير مطرد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#3",
+   "kind": "poem",
+   "display": "فلأبغينكم الملا وعوارضا … ولأوردن الخيل لابة ضرغد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#4",
+   "kind": "poem",
+   "display": "والخيل تردي بالكماة كأنها … حدأ تتابع في الطريق الأقصد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#5",
+   "kind": "poem",
+   "display": "فلأثأرن بمالك وبمالك … وأخي المروراة الذي لم يوسد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#6",
+   "kind": "poem",
+   "display": "وقتيل مرة أثأرن فإنه … فرع وإن أخاهم لم يقصد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#7",
+   "kind": "poem",
+   "display": "يا أسم أخت بني فزارة إنني … غاز وإن المرء غير مخلد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#8",
+   "kind": "poem",
+   "display": "فيئي إليك فلا هوادة بيننا … بعد الفوارس إذ ثووا بالمرصد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#9",
+   "kind": "poem",
+   "display": "إلا بكل أحم نهد سابح … وعلالة من كل أسمر مذود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0015#10",
+   "kind": "poem",
+   "display": "وأنا ابن حرب لا أزال أشبها … سعرا وأوقدها إذا لم توقد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0016#1",
+   "kind": "poem",
+   "display": "سمونا بالجياد لحي ورد … فلاقوا بعد وقعتنا النكيرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0016#2",
+   "kind": "poem",
+   "display": "أبدنا حي ذي البزرى وكعبا … ومالكها وأهلكنا بشيرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0016#3",
+   "kind": "poem",
+   "display": "وقربنا الربابة يوم فج … إلى هلك وأعلقنا عشيرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0016#4",
+   "kind": "poem",
+   "display": "وسيارا فتى سعد بن بكر … وأقعصنا بمفروق بحيرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#1",
+   "kind": "poem",
+   "display": "لقد علمت عليا هوازن أنني … أنا الفارس الحامي حقيقة جعفر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#2",
+   "kind": "poem",
+   "display": "وقد علم المزنوق أني أكره … عشية فيف الريح كر المشهر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#3",
+   "kind": "poem",
+   "display": "إذا ازور من وقع الرماح زجرته … وقلت له ارجع مقبلا غير مدبر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#4",
+   "kind": "poem",
+   "display": "فأنباته أن الفرار خزاية … على المرء ما لم يبل جهدا فيعذر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#5",
+   "kind": "poem",
+   "display": "ألست ترى أرماحهم في شرعا … وأنت حصان ماجد العرق فاصبر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#6",
+   "kind": "poem",
+   "display": "أردت لكيلا يعلم الله أنني … صبرت وأخشى مثل يوم المشقر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#7",
+   "kind": "poem",
+   "display": "لعمري وما عمري علي بهين … لقد شان حر الوجه طعنة مسهر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#8",
+   "kind": "poem",
+   "display": "فبئسالفتى إن كنت أعور عاقرا … جبانا فما عذري لدى كل محضر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#9",
+   "kind": "poem",
+   "display": "وقد عضلموا أني أكر عليهم … عشية فيف الريح كر المدور",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#10",
+   "kind": "poem",
+   "display": "وما رمت حتى بل صدري وصدره … نجيع كهداب الدمقسالمسير",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#11",
+   "kind": "poem",
+   "display": "أقول لنفس لا يجاد بمثلها … أقلي المراح إنني غير مقصر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0017#12",
+   "kind": "poem",
+   "display": "فلو كان جمعا مثلنا لم يبزنا … ولكن أتتنا أسرة ذات مفخر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#1",
+   "kind": "poem",
+   "display": "تجنب نميرا ولا توطها … فإن بها عامرا حضر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#2",
+   "kind": "poem",
+   "display": "وإن رماح بني عامر … يقطرن مل علق الأحمر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#3",
+   "kind": "poem",
+   "display": "هم الجابرون عظام الكسير … إذا ما الكسائر لم تجبر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#4",
+   "kind": "poem",
+   "display": "وهم يضربون غداة الصبا … ح أنف المدجج ذي المغفر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#5",
+   "kind": "poem",
+   "display": "يقيمون للحرب أصعارها … إذا ثور القسطل الأغبر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#6",
+   "kind": "poem",
+   "display": "كماة حماة إذا ما الشفا … ه يعجز عن ضمها المشفر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#7",
+   "kind": "poem",
+   "display": "يطيلون للحرب تكرارها … إذا ألهبت لهبا تسعر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#8",
+   "kind": "poem",
+   "display": "وإن الذي قد أتيتم به … سيكذبه عنكم المخبر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#9",
+   "kind": "poem",
+   "display": "ستعلم إن رمتموهم إذا … تلقى كتائبها الحسر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#10",
+   "kind": "poem",
+   "display": "تبين في شبهات الأمور … فإن التجارب قد تؤثر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#11",
+   "kind": "poem",
+   "display": "لقد كان فيما خلا عبرة … وبالعلم يعتبر المبصر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0018#12",
+   "kind": "poem",
+   "display": "يلام المفرط في أمره … إذا صرح الأمر للمعذر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0019#1",
+   "kind": "poem",
+   "display": "لعمري لقد أهدي زياد مقالة … علينا فهل إن كان ذا مرة ضرر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0019#2",
+   "kind": "poem",
+   "display": "تعيرنا يوم المروراة سادرا … وعندك من أيامنا قبلها غير",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0019#3",
+   "kind": "poem",
+   "display": "فمن مبلغ ذبيان عني رسالة … مغلغلة مني وما تنفع العذر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0019#4",
+   "kind": "poem",
+   "display": "وقد علمت عليا هوازن أننا … بنو الحرب لا نعيا بورد ولا صدر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0019#5",
+   "kind": "poem",
+   "display": "نشد عصاب الحرب حتى ندرها … إذا ما نفوس القوم طالعت الثغر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0019#6",
+   "kind": "poem",
+   "display": "ترى رائدات الخيل حول بيوتنا … أبابيل تردي بالعشي وبالبكر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0020#1",
+   "kind": "poem",
+   "display": "لعمرك ما تنفك عني ملامة … بنو جعفر ما هيج الضغن جعفرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0020#2",
+   "kind": "poem",
+   "display": "إذا قلت هذا حين راجع ودها … أبى حقدها في الصدر إلا تذكرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0020#3",
+   "kind": "poem",
+   "display": "لمهلك أفراس أصبن وربما … أصابوا بها أمثالها ثم أكثرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0020#4",
+   "kind": "poem",
+   "display": "من الأرض أهلا بعد مال وجيرة … وأبقت لهم مني مآتم حسرا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0021#1",
+   "kind": "poem",
+   "display": "ألا من مبلغ أسماء عني … ولو حلت بيمن أو جبار",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0021#2",
+   "kind": "poem",
+   "display": "بأن حليلها درهت عليه … خطوب لا تفرج بالسرار",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0022#1",
+   "kind": "poem",
+   "display": "قضى الله في بعض المكاره للفتى … برشد وفي بعض الهوى ما يحاذر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0022#2",
+   "kind": "poem",
+   "display": "ألم تعلمي أني إذا الإلف قادني … إلى الجور لا أنقاد والإلف جائر",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0023#1",
+   "kind": "poem",
+   "display": "ألا يا ليت أخوالي غنيا … عليهم كلما أمسوا دوار",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0023#2",
+   "kind": "poem",
+   "display": "ببر إلههم ويكون فيهم … على العافين أيام قصار",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0024#1",
+   "kind": "poem",
+   "display": "بعث الرسول بما ترى فكأنما … عمدا نشد على المقانب غارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0024#2",
+   "kind": "poem",
+   "display": "ولقد وردن بنا المدينة شزبا … ولقد قتلنا بجوها الأنصارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0025#1",
+   "kind": "poem",
+   "display": "هلا سألت إذا اللقاح تروحت … هرج الرئال ولم تبل صرارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0025#2",
+   "kind": "poem",
+   "display": "إنا لنعجل بالعبيط لضيفنا … قبل العيال ونطلب الأوتارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0025#3",
+   "kind": "poem",
+   "display": "ونعد أياما لنا ومآثرا … قدما نبذ البدو والأمصارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0025#4",
+   "kind": "poem",
+   "display": "منها خوي والذهاب وبالصفا … يوم تمهد مجد ذاك فسارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0026#1",
+   "kind": "poem",
+   "display": "وأبو أبي ما منيت بمثله … يا حبذا هو ممسيا ونهارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0026#2",
+   "kind": "poem",
+   "display": "لقي الخميس أبو أبي بارزا … ألوائلي وحرم الإدبارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0026#3",
+   "kind": "poem",
+   "display": "يحمي إذا جعلت سلول وعامر … يوم الهياج يجببون فزارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0027#1",
+   "kind": "poem",
+   "display": "وبالفيفا من اليمن استثارت وبالفيفا من اليمن استثارت … قبائل كان ألبهم فخارا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#1",
+   "kind": "poem",
+   "display": "رهبت وما من رهبة الموت أجزع … وعالجت هما كنت بالهم أولع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#2",
+   "kind": "poem",
+   "display": "وليدا إلى أن خالط الشيب مفرقي … وألبسني منه الثغام المنزع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#3",
+   "kind": "poem",
+   "display": "دعاني سميط يوم ذلك دعوة … فنهنهت عنه والأسنة شرع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#4",
+   "kind": "poem",
+   "display": "ولولا دفاعي عن سميط وكرتي … لعالج قدا قفله يتقعقع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#5",
+   "kind": "poem",
+   "display": "وأقسمت لا يجزي سميط بنعمة … وكيف يجازيك الحمار المجدع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#6",
+   "kind": "poem",
+   "display": "وأمكن مني القوم يوم لقيتهم … نوافذ قد خالطن جسمي أربع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0028#7",
+   "kind": "poem",
+   "display": "فلو شئت نجتني سبوح طمرة … تحك بخديها العنان وتمزع",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0029#1",
+   "kind": "poem",
+   "display": "أنبئت قومي أتبعوني ملامة … لعل منايا القوم مما أكلف",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0029#2",
+   "kind": "poem",
+   "display": "فإن تك أفراس أصبن وفتية … فإني لجراف بهن مجرف",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0030#1",
+   "kind": "poem",
+   "display": "زعم الوشاة بأن دومة أخلفت … ظني وقلص خيرها الموعود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0030#2",
+   "kind": "poem",
+   "display": "صدقوا وبين لي شواكل أمرها … وجرى به حرق الجناح قعيد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0030#3",
+   "kind": "poem",
+   "display": "متقارب الحنكين شحاج الضحى … أرن كأن جناحه مشدود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0030#4",
+   "kind": "poem",
+   "display": "فزجرته أن لا يفرج بيضه … ويصيبه صدىء الرصاف سديد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0030#5",
+   "kind": "poem",
+   "display": "أفرحت أن جرح ألم بفارس … لم يبق ممن سدت غير مسود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0030#6",
+   "kind": "poem",
+   "display": "وكأن هاديه إذا استعرضته … جذع تحسر ليفه مجرود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0031#1",
+   "kind": "poem",
+   "display": "ونعم أخو الصعلوك أمس تركته … بتضروع يمري باليدين ويعسف",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0032#1",
+   "kind": "poem",
+   "display": "وأنت لسوداء المعاصم جعدة … واقعس من نسل الإماء العوارك",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0032#2",
+   "kind": "poem",
+   "display": "تبيع لقوم لم يكن من صميمهم … ولكنه من نسل آخر هالك",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0032#3",
+   "kind": "poem",
+   "display": "أبوك أبو سوء وخالك مثله … وهل تشبهن إلا أباك وخالك",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0033#1",
+   "kind": "poem",
+   "display": "ترعى فزارة في مقر بلادها … وتهيم بين شقائق ورمال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0033#2",
+   "kind": "poem",
+   "display": "يعطون خرجهم بغير هوادة … والدهر ذو غير وذو بلبال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0033#3",
+   "kind": "poem",
+   "display": "نحن الكماة لذي الوغى في هوله … والخاضبون مجوب السربال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0033#4",
+   "kind": "poem",
+   "display": "وقضتكم بكر قضاء واجبا … وبنو فزارة جلن حين مجال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0034#1",
+   "kind": "poem",
+   "display": "جاؤوا بشهران العريضة كلها … وأكلبها ميلاد بكر بن وائل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0034#2",
+   "kind": "poem",
+   "display": "وسعت شيوخ الحي بين سويقة … وبين جنوب القهر ميل الشمائل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0034#3",
+   "kind": "poem",
+   "display": "فلو كان جمع مثلنا لم يبزنا … ولكن أتانا كل جن وخابل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0034#4",
+   "kind": "poem",
+   "display": "فبتنا ومن ينزل به مثل ضيفنا … يبت عن قرى أضيافه غير غافل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0035#1",
+   "kind": "poem",
+   "display": "يا رب قرن قد تركت مجدلا … ضخم الدسيعة رأس حي جحفل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0035#2",
+   "kind": "poem",
+   "display": "وتركت نسوته لهن تفجع … يندبنه أصلا بنوح معول",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0035#3",
+   "kind": "poem",
+   "display": "من آل عبس قد شفيت حرارتي … وغنمت كل غنيمة لم تضهل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0035#4",
+   "kind": "poem",
+   "display": "ونجا بعنترة الأغر من الردى … يهوي على عجل هوي الأجدل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0035#5",
+   "kind": "poem",
+   "display": "وتركت عبلة في السواء لفتية … باتوا على كتف الخيول الجول",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0035#6",
+   "kind": "poem",
+   "display": "راحوا بهند والوجيهة عنوة … يوم الوقاع على نجائب ذمل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#1",
+   "kind": "poem",
+   "display": "صبحنا الحي من عبس صبوحا … بكأس في جوانبها الثميل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#2",
+   "kind": "poem",
+   "display": "وأبقينا لمرة يوم نحس … وإخوتهم فقد ذهب الغليل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#3",
+   "kind": "poem",
+   "display": "تركنا دورهم فيها دماء … وأجساد فقد ظهر العويل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#4",
+   "kind": "poem",
+   "display": "فذل الأبلخ المختال إنا … نخيسه وعز بنا الذليل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#5",
+   "kind": "poem",
+   "display": "قتلنا مالكا وأبا رزين … غداة القاع إذ لمع الدليل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#6",
+   "kind": "poem",
+   "display": "لنا في الروع أبطال كرام … إذا ما الخيل جد بها الصهيل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#7",
+   "kind": "poem",
+   "display": "على جرد مسومة عتاق … توقص بالشباب وبالكهول",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#8",
+   "kind": "poem",
+   "display": "إذا ما الركض أسهل جانبيها … وجد السير وانقطع النقيل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#9",
+   "kind": "poem",
+   "display": "ويوم الشعب غادرنا لقيطا … بأبيض صارم عضب صقيل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#10",
+   "kind": "poem",
+   "display": "غداة أراد أن يسمو إلينا … بأسرته وأخلفه القبيل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0036#11",
+   "kind": "poem",
+   "display": "فأبنا غانمين بما استفأنا … نسوق البيض دعواها الأليل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0037#1",
+   "kind": "poem",
+   "display": "يا لهفي على ما ضل سعيي … وسيري في الهواجر ما أقيل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0037#2",
+   "kind": "poem",
+   "display": "فإن الحي خثعم أحرزتهم … رماحهم وتنذرهم سلول",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0037#3",
+   "kind": "poem",
+   "display": "بمخرجنا فلا نخفى عليهم … ويأتيهم بعورتنا الدليل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0037#4",
+   "kind": "poem",
+   "display": "ولو أني أطعت لكان مني … لمدرك أكلب يوم طويل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0037#5",
+   "kind": "poem",
+   "display": "ولكني عصيت وكان جهلا … بهم ألا يبالوا ما أقول",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0037#6",
+   "kind": "poem",
+   "display": "يلومني الذين تركت خلفي … ويعصيني الذين بهم أصول",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0038#1",
+   "kind": "poem",
+   "display": "تركت نساء ساعدة بن مر … لهن لدى مزاحفه عويل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0038#2",
+   "kind": "poem",
+   "display": "جمعت له يدي بذي كعوب … يقدم نصله أظمى طويل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0038#3",
+   "kind": "poem",
+   "display": "شككت به مجامع رحبييه … فصار رداؤه منه طميل",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#1",
+   "kind": "poem",
+   "display": "قل لزيد قد كنت تؤثر بالحل … م إذا سفهت حلوم الرجال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#2",
+   "kind": "poem",
+   "display": "ليس هذا القتيل من سلف الح … ي كلاع ويحصب وكلال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#3",
+   "kind": "poem",
+   "display": "أو بني آكل المرار ولا صي … د بني جفنة الملوك الطوال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#4",
+   "kind": "poem",
+   "display": "وابن ماء السماء قد علم النا … س ولا خير في مقالة غالي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#5",
+   "kind": "poem",
+   "display": "إن في قتل عامر بن طفيل … لبواء لطيء الأجبال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#6",
+   "kind": "poem",
+   "display": "إنني والذي يحج له النا … س قليل في عامر أمثالي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#7",
+   "kind": "poem",
+   "display": "يوم لا مال للمحارب في الحر … ب سوى نصل أسمر عسال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#8",
+   "kind": "poem",
+   "display": "ولجام في رأس أجرد كالجذ … ع طوال وأبيض قصال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#9",
+   "kind": "poem",
+   "display": "ودلاص كالنهي ذات فضول … ذاك في حلبة الحوادث مالي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#10",
+   "kind": "poem",
+   "display": "ولعمي فضل الرئاسة والس … ن وجد على هوازن عالي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#11",
+   "kind": "poem",
+   "display": "غير أني أولى هوازن في الحر … ب بضرب المتوج المختال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0039#12",
+   "kind": "poem",
+   "display": "وبطعن الكمي في حمس النق … ع على متن هيكل جوال",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0040#1",
+   "kind": "poem",
+   "display": "قضينا الجون عن عبس وكانت … منية معبد فينا هزالا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0041#1",
+   "kind": "poem",
+   "display": "أنازلة أسماء أم غير نازله … أبيني لنا يا أسم ما أنت فاعله",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0041#2",
+   "kind": "poem",
+   "display": "فإن تنزلي أنزل ولا آت موسما … ولو رحلت للبيع جسر وباهله",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#1",
+   "kind": "poem",
+   "display": "عرفت بجو عارمة المقاما … لسلمى أو عرفت لها علاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#2",
+   "kind": "poem",
+   "display": "ليالي تستبيك بذي غروب … ومقلة جؤذر يرعى بشاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#3",
+   "kind": "poem",
+   "display": "فإن يمنعك قومك أن تبيني … فقد نغنى بعارمة سلاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#4",
+   "kind": "poem",
+   "display": "فلو علمت سليمى علم مثلي … غداة الروع واصلت الكراما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#5",
+   "kind": "poem",
+   "display": "تركنا مذحجا كحديث أمس … وأرحب إذ تكفنهم فئاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#6",
+   "kind": "poem",
+   "display": "وبعنا شاكرا بتلاد عك … ولاقى منسر منا جذاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#7",
+   "kind": "poem",
+   "display": "وطحطحنا شنوءة كل أوب … ولاقت حمير منا غراما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#8",
+   "kind": "poem",
+   "display": "وهمدان هنالك ما أبالي … أحربا أصبحوا لي أم سلاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#9",
+   "kind": "poem",
+   "display": "ولاقينا بأبطح ذي زرود … نساءهم مسلبة أيامى",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#10",
+   "kind": "poem",
+   "display": "وقتلنا سراتهم جهارا … وأشبعنا الضباع خصى عظاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#11",
+   "kind": "poem",
+   "display": "وقتلنا حنيفة في قراها … وأفنى غزونا حكما وحاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#12",
+   "kind": "poem",
+   "display": "قتلنا كبشهم فنجوا شلالا … كما نفرت بالطرد النعاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#13",
+   "kind": "poem",
+   "display": "وحيا من بني أسد تركنا … وأذواد فكن لنا طعاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#14",
+   "kind": "poem",
+   "display": "وبيتنا زبيدا بعد هدء … فصبح دارهم لجبا لهاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#15",
+   "kind": "poem",
+   "display": "وقد نلنا لعبد القيس سبيا … من البحرين يقتسم اقتساما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#16",
+   "kind": "poem",
+   "display": "ولاقينا بذي نجب حصينا … فأهلكنا بمقلتنا أساما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#17",
+   "kind": "poem",
+   "display": "وأفلتنا على الحومان قيس … وأسلم عرسه ثم استقاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#18",
+   "kind": "poem",
+   "display": "ولو آسى حليلته للاقى … هنالك من أسنتنا حماما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0042#19",
+   "kind": "poem",
+   "display": "وآل الجون قد ساروا إلينا … غداة الشعب فاصطلموا اصطلاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#1",
+   "kind": "poem",
+   "display": "قتلنا منهم مائة بشيخ … وصفدناهم عصبا قياما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#2",
+   "kind": "poem",
+   "display": "ويوم الشعب لاقينا لقيطا … كسونا رأسه عضبا حساما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#3",
+   "kind": "poem",
+   "display": "أسرنا حاجبا فثوى أسيرا … ولم نترك لأسرته سواما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#4",
+   "kind": "poem",
+   "display": "وجمع بني تميم قد تركنا … نبين سواعدا منهم وهاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#5",
+   "kind": "poem",
+   "display": "وكان لهم بها يوم طويل … لتبلي بينها سجلا وخاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#6",
+   "kind": "poem",
+   "display": "بدارهم تركنا يوم نحس … لدى أوطانهم تسقى السماما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#7",
+   "kind": "poem",
+   "display": "فإن لا يرهق الحدثان نفسي … يؤدوا الخرج لي عاما فعاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#8",
+   "kind": "poem",
+   "display": "يؤدوه على رغم صغارا … ويعطونا المقادة والزماما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#9",
+   "kind": "poem",
+   "display": "فأبلغ إن عرضت جميع سعد … فبيتوا لن نهيجكم نياما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0043#10",
+   "kind": "poem",
+   "display": "نصحتم بالمغيب ولم تعينوا … علينا إنكم كنتم كراما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0044#1",
+   "kind": "poem",
+   "display": "فلو كنتم مع ابن الجون كنتم … كمن أودى وأصبح قد ألاما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0045#1",
+   "kind": "poem",
+   "display": "وفدنا فآوينا بأشراف دارم … غداة جزينا الجونبالجون صيلما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0045#2",
+   "kind": "poem",
+   "display": "ولم يكفنا قوم مقاما ولم نعذ … بغير القنا في خشية أو تجرما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0045#3",
+   "kind": "poem",
+   "display": "ولم أر قوما يرفعون لواءهم … لغايتنا في المجد ممن تكلما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0045#4",
+   "kind": "poem",
+   "display": "من الناس إلا يعرفون عليهم … لنا في جسيم الأمر أن نتكرما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0045#5",
+   "kind": "poem",
+   "display": "ونحن الألى قدنا الجياد على الوجا … كما لوح القواس نبعا وسأسما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0046#1",
+   "kind": "poem",
+   "display": "ونحن صبحنا حي أسماء بالقنا … ونحن تركنا حي مرة مأتما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0046#2",
+   "kind": "poem",
+   "display": "بقرنا الحبالى من شنوءة بعدما … خضبطن بفيف الريح نهدا وخثعما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0046#3",
+   "kind": "poem",
+   "display": "مجنبة قد لاحها الغزو بعدما … تباري مراخيها الوشيج المقوما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0046#4",
+   "kind": "poem",
+   "display": "ونحن صبحنا حي نجران غارة … تبيل حبالاها مخافتنا دما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#1",
+   "kind": "poem",
+   "display": "لقد تعلم الحرب أنى ابنها … وأنى الهمام بها المعلم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#2",
+   "kind": "poem",
+   "display": "وأني أحل على رهوة … من المجد في الشرف الأعظم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#3",
+   "kind": "poem",
+   "display": "وأني أشمص بالدارعي … ن في ثورة الرهج الأقتم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#4",
+   "kind": "poem",
+   "display": "وأني أكر إذا أحجموا … بأكرم من عطفة الضيغم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#5",
+   "kind": "poem",
+   "display": "وأضرب بالسيف يوم الوغى … أقد به حلق المبرم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#6",
+   "kind": "poem",
+   "display": "فهذا عتادي لو ان الفتى … يعمر في غير ما مهرم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#7",
+   "kind": "poem",
+   "display": "وقد علم الحي من عامر … بأن لنا ذروة الأجسم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0047#8",
+   "kind": "poem",
+   "display": "وأنا المصاليت يوم الوغى … إذا ما العواوير لم تقدم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0048#1",
+   "kind": "poem",
+   "display": "قتلنا يزد بنعبد المدان … على غير جرم ولم نظلم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0048#2",
+   "kind": "poem",
+   "display": "بأعوى ويوم لقيناهم … بأرعن ذي لجب مبهم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#1",
+   "kind": "poem",
+   "display": "فإن تنج منها يا ضبيع فإنني … وجدكلم أعقد عليك التمائما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#2",
+   "kind": "poem",
+   "display": "فأنزلته إنزال مثلي مثله … بنجلاء بلت ظهره والمآكما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#3",
+   "kind": "poem",
+   "display": "وأديت زيدا بعدما كان ثاويا … إلى أهله يوم الثنية سالما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#4",
+   "kind": "poem",
+   "display": "فأصبحتم لا في سوام فدائه … وأصبح في تيمان يخطر ناعما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#5",
+   "kind": "poem",
+   "display": "يزجى جياد الخيل نحو دياركم … وقد كان في جلد من القد آزما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#6",
+   "kind": "poem",
+   "display": "فلا تعجلن وانظر بأرضك فارسا … يهز ردينيا وأبيض صارما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#7",
+   "kind": "poem",
+   "display": "له كل يوم غارة عرفت له … إذا قادها للموت جردا سواهما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#8",
+   "kind": "poem",
+   "display": "وعبد بني برشا تركنا مجدلا … غداة ثوى بين الفوارس كازما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#9",
+   "kind": "poem",
+   "display": "تناولته فاختل سيفي ذبابه … شراسيفه العليا وجد المعاصما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0049#10",
+   "kind": "poem",
+   "display": "وأنت قريب قد رأيت مكانه … تنادي شتيرا يوم ذاك وعاصما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0050#1",
+   "kind": "poem",
+   "display": "إذا شئت أن تلقى المناعة فاستجر … خذام بن زيد إن أجارخذام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0050#2",
+   "kind": "poem",
+   "display": "دعوت أبا الجبار أختص مالكا … ولم يك قدما من أجرت يضام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0050#3",
+   "kind": "poem",
+   "display": "فقام أبو الجبار يهتز للندى … كما اهتز عضب الشفرتين حسام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0050#4",
+   "kind": "poem",
+   "display": "وكنت سناما من فزارة تامكا … وفي كل قوم ذروة وسنام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0050#5",
+   "kind": "poem",
+   "display": "فنكبت عني الشارعين ولم أكن … مخافة شر الشارعين أنام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#1",
+   "kind": "poem",
+   "display": "ألسنا نقود الخيل قبا عوابسا … ونخضب يوم الروع أسيافنا دما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#2",
+   "kind": "poem",
+   "display": "ونحمي الذمار حين يشتجر القنا … ونثني عن السرب الرعيل المسوما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#3",
+   "kind": "poem",
+   "display": "ونستلب الحو العوابس كالقنا … سواهم يحملن الوشيج المقوما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#4",
+   "kind": "poem",
+   "display": "ونحن صبحنا حي أسماء غارة … أبالت حبالى الحي من وقعها دما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#5",
+   "kind": "poem",
+   "display": "وبالنقع من وادي أبيدة جاهرت … أنيسا وقد أردين سادة خثعما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#6",
+   "kind": "poem",
+   "display": "ويوم عكاظ أنتم تعلمونه … شهدنا فأقدمنا بها الحي مقدما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#7",
+   "kind": "poem",
+   "display": "ونحن فعلنا بالحليفين فعلة … نفت بعدها عنا الظلوم الغشمشما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#8",
+   "kind": "poem",
+   "display": "وما برحت في الدهر من عصابة … يذودون عن أحسابنا من تعرما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#9",
+   "kind": "poem",
+   "display": "يقودون جردا كالسراحين تستمي … صدور العوالي من كميت وأدهما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0051#10",
+   "kind": "poem",
+   "display": "ونحن أبرنا حي أشجع بالقنا … ونحن تركنا حي مرة مأتما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0052#1",
+   "kind": "poem",
+   "display": "وأهلكني لكم في كل يوم … تعوجكم علي وأستقيم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0052#2",
+   "kind": "poem",
+   "display": "رقاب كالمواجن خاظيات … وأستاه على الأكوار كوم",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0053#1",
+   "kind": "poem",
+   "display": "كان التبابع في دهر لهم سلف … وابن المرار وأملاك على الشام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0053#2",
+   "kind": "poem",
+   "display": "حتى انتهى الملك من لخم إلى ملك … بادي السنان لمن لم يرمه رامي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0053#3",
+   "kind": "poem",
+   "display": "أنحى علينا بأظفار فطوقنا … طوق الحمام بإتعاس وإرغام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0053#4",
+   "kind": "poem",
+   "display": "إن يمكن الله من دهر تساء به … نتركك وحدك تدعو رهط بسطام",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0053#5",
+   "kind": "poem",
+   "display": "فانظر إلى الصيد لم يحموك من مضر … هل في ربيعة إن لم تدعنا حامي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0054#1",
+   "kind": "poem",
+   "display": "طلقت إن لم تسألي أي فارس … حليلك إذ لاقى صداء وخثعما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0054#2",
+   "kind": "poem",
+   "display": "أكر عليهم دعلجا ولبانه … إذا مااشتكى وقع الرماح تحمحما",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0055#1",
+   "kind": "poem",
+   "display": "وما الأرض إلا قيس عيلان أهلها … لهم ساحتاها سهلها وحزومها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0055#2",
+   "kind": "poem",
+   "display": "وقد نال آفاق السماوات مجدنا … لنا الصحو من آفاقها وغيومها",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0056#1",
+   "kind": "poem",
+   "display": "أظن الكليب خانني أو ظلمته … ببرقة حليت وما كان خائنا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0056#2",
+   "kind": "poem",
+   "display": "وأعذره أني خرقت وإنما … لقيت أخا خب وصودفت بادنا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0057#1",
+   "kind": "poem",
+   "display": "لله غارتنا والمحل قد شجيت … منه البلاد فصار الأفق عريانا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0057#2",
+   "kind": "poem",
+   "display": "حتى صببنا على همدان صيقة … سؤر الكلاب وما كانوا لنا شانا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0057#3",
+   "kind": "poem",
+   "display": "فظل بالقاع يوم لم ندع كتدا … إلا ضربنا ولا وجها ولا شانا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0057#4",
+   "kind": "poem",
+   "display": "ثم نزعنا وما انفكت شقاوتهم … حتى سقينا أنابيبا وخرصانا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0057#5",
+   "kind": "poem",
+   "display": "وما أردناهم عن غير معذرة … منا ولكنه قد كان ما كانا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0057#6",
+   "kind": "poem",
+   "display": "سرنا نريد بني نهد وإخوتهم … جرما ولكن أراد الله همدانا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#1",
+   "kind": "poem",
+   "display": "عجبا لواصف طارق الأحزان … ولما تجيء به بنو الديان",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#2",
+   "kind": "poem",
+   "display": "فخروا علي بجبوة لمحرق … وإتاوة سيقت إلى النعمان",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#3",
+   "kind": "poem",
+   "display": "ما أنت وابن محرق وقبيله … وإتاوة اللخمي في عيلان",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#4",
+   "kind": "poem",
+   "display": "فاقصد بذرعك قصد قومك نصرهم … ودع القبائل من بني قحطان",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#5",
+   "kind": "poem",
+   "display": "إن كان سالفة الإتاوة فيكم … أولى ففخرك فخر كل يماني",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#6",
+   "kind": "poem",
+   "display": "وافخر برهط بني الحماس ومالك … وبني الضباب ورعبل وقيان",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#7",
+   "kind": "poem",
+   "display": "فأنا المعظم وابن فارس قرزل … وأبو براء زانني ونماني",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#8",
+   "kind": "poem",
+   "display": "وأبو جري ذو الفعال ومالك … منعا الذمار صباح كل طعان",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0058#9",
+   "kind": "poem",
+   "display": "وإذا تعاظمت الأمور هوازنا … كنت المنوه باسمه والباني",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0059#1",
+   "kind": "poem",
+   "display": "وإنك لو رأيت أميم قومي … غداة قراقر لنعمت عينا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0059#2",
+   "kind": "poem",
+   "display": "وهن خوارج من حي كعب … وقد شفي الحرارة واشتفينا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0059#3",
+   "kind": "poem",
+   "display": "وقد صبحن يوم عويرضات … قبيل الشرق باليمن الحصينا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0059#4",
+   "kind": "poem",
+   "display": "وبالمردات قد لاقين غنما … ومن أهل اليمامة ما بغينا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0060#1",
+   "kind": "poem",
+   "display": "توضحن في علياء قفر كأنها … مهارق فلوج يعارضن تاليا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#1",
+   "kind": "poem",
+   "display": "ألا طرقتك من خبت كنود … فقد فعلت وآلت لا تعود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#2",
+   "kind": "poem",
+   "display": "كأنك لم ترينا يوم غول … ولم يخبرك بالخبر الجنود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#3",
+   "kind": "poem",
+   "display": "بما لاقت سراة بني لجيم … تعض سراتهم فينا القيود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#4",
+   "kind": "poem",
+   "display": "وعبد القيس بالمرداء لاقت … صباحا مثل ما لقيت ثمود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#5",
+   "kind": "poem",
+   "display": "صبحناهم بكل أقب نهد … ومطرد له يقد الحديد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#6",
+   "kind": "poem",
+   "display": "وأبيض يخطف القصرات عضب … رقيق الحد زينه غمود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#7",
+   "kind": "poem",
+   "display": "وكل طمرة خفق حشاها … ململمة تلاقيها بعيد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#8",
+   "kind": "poem",
+   "display": "لقينا جمعهم صبحا فكانوا … كمثل الضأن عاداهن سيد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#9",
+   "kind": "poem",
+   "display": "فغودر منهم عمرو وعمر و … وأسود والكماة بها شهود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#10",
+   "kind": "poem",
+   "display": "وعبد الله غودر وابن بشر … وعتاب ومرة والوليد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#11",
+   "kind": "poem",
+   "display": "لقيناهم ببيض مرهفات … نقتلهم بها حتى أبيدوا",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0061#12",
+   "kind": "poem",
+   "display": "وأردفنا نساءهم وجئنا … وقد دميت من الخمش الخدود",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#1",
+   "kind": "poem",
+   "display": "بني عامر غضوا الملام إليكم … وهاتوا فعدوا اليوم فيكم مشاهدي",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#2",
+   "kind": "poem",
+   "display": "ولا تكفروا في النائبات بلاءنا … إذا عضكم خطب بإحدى الشدائد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#3",
+   "kind": "poem",
+   "display": "سلوا تخبروا عنا غداة أقيصر … وأيام حسمى أو ضوارس حاشد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#4",
+   "kind": "poem",
+   "display": "وبالكور إذ ثابت حلائب جعفر … إليكم وجاءت خثعم للتحاشد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#5",
+   "kind": "poem",
+   "display": "لينتزعوا علقاتنا ثم يرتعوا … فأردت قناتي منهم كل ماجد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#6",
+   "kind": "poem",
+   "display": "فأنفذت عبدالله ثم بضربة … وقد خام عنها كل حام وذائد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#7",
+   "kind": "poem",
+   "display": "تركت صريعا بالعراء مجدلا … ضبيعة إذ نجى شتير بن خالد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#8",
+   "kind": "poem",
+   "display": "طمر وزيد الخيل قد نال طعنة … إذ المرء زيد جائر غير قاصد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0011CamirIbnTufayl.Diwan.JK007520/p0062#9",
+   "kind": "poem",
+   "display": "فذلك ما أعددت في كل مأقط … كريه وعام للعشيرة آئد",
+   "source": "ديوان عامر بن الطفيل، عامر بن الطفيل (OpenITI 0011CamirIbnTufayl.Diwan.JK007520، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

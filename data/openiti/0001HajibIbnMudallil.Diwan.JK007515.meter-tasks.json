@@ -1,0 +1,326 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0001HajibIbnMudallil.Diwan.JK007515/p0001",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان حاجب بن ذبيان، القصيدة 1",
+    "poet": "حاجب بن ذبيان",
+    "opening": "وباتت تلوم على ثادق",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001HajibIbnMudallil/0001HajibIbnMudallil.Diwan/0001HajibIbnMudallil.Diwan.JK007515-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وباتت تلوم على ثادق",
+     "ajuz": "ليشرى فقد جد عصيانها"
+    },
+    {
+     "n": 2,
+     "sadr": "ألا إن نجواك في ثادق",
+     "ajuz": "سواء علي وإعلانها"
+    },
+    {
+     "n": 3,
+     "sadr": "وقالت أغثني به إنني",
+     "ajuz": "أرى الخيل قد ثاب أثمانها"
+    },
+    {
+     "n": 4,
+     "sadr": "فقلت ألم تعلمي أنه",
+     "ajuz": "كريم المكبة مبدانها"
+    },
+    {
+     "n": 5,
+     "sadr": "كميت أمر على زفرة",
+     "ajuz": "طويل القوائم عريانها"
+    },
+    {
+     "n": 6,
+     "sadr": "تراه على الخيل ذا جرأة",
+     "ajuz": "إذا ما نقطع أقرانها"
+    },
+    {
+     "n": 7,
+     "sadr": "وهن يردن ورود القطا",
+     "ajuz": "عمان وقد شد مرانها"
+    },
+    {
+     "n": 8,
+     "sadr": "طويل العنان قليل العثا",
+     "ajuz": "ر خاظي الطريقة ريانها"
+    },
+    {
+     "n": 9,
+     "sadr": "وقلت ألم تعلمي أنه",
+     "ajuz": "جميل الطلالة حسانها"
+    },
+    {
+     "n": 10,
+     "sadr": "يجم على الساق بعد المتان",
+     "ajuz": "جموما ويبلغ إمكانها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001HajibIbnMudallil.Diwan.JK007515/p0002",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان حاجب بن ذبيان، القصيدة 2",
+    "poet": "حاجب بن ذبيان",
+    "opening": "أعلنت في حب جمحل أي إعلان"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001HajibIbnMudallil/0001HajibIbnMudallil.Diwan/0001HajibIbnMudallil.Diwan.JK007515-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أعلنت في حب جمحل أي إعلان",
+     "ajuz": "وقد بدا شأنها من بعد كتمان"
+    },
+    {
+     "n": 2,
+     "sadr": "وقد سعى بيننا الواشون واختلفوا",
+     "ajuz": "حتى تجنبتها من غير هجران"
+    },
+    {
+     "n": 3,
+     "sadr": "هل أبلغنها بمثل الفحل ناجية",
+     "ajuz": "عنس عذافرة بالرحل مذعان"
+    },
+    {
+     "n": 4,
+     "sadr": "كأنها واضح القراب حلاه",
+     "ajuz": "عن ماء ماوان رام بعد إمكان"
+    },
+    {
+     "n": 5,
+     "sadr": "فجال هاف كسفود الحديد له",
+     "ajuz": "وسط الأماعز من نقع جنابان"
+    },
+    {
+     "n": 6,
+     "sadr": "تهوي سنابك رجليه محنبة",
+     "ajuz": "في مكره من صفيح القف كذان"
+    },
+    {
+     "n": 7,
+     "sadr": "ينتاب ماء قطيات فاخلفه",
+     "ajuz": "وكان مورده ماء بحوران"
+    },
+    {
+     "n": 8,
+     "sadr": "فلم يهله ولكن خاض غمرته",
+     "ajuz": "يشفي الغليل بعذب غير مدا ن"
+    },
+    {
+     "n": 9,
+     "sadr": "ويل م قوم رأينا أمس سادتهم",
+     "ajuz": "في حادثات ألمت خير جيران"
+    },
+    {
+     "n": 10,
+     "sadr": "يرعين غبا وإن يقصرن ظاهرة",
+     "ajuz": "يعطف كرام على ما أحدث الجاني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001HajibIbnMudallil.Diwan.JK007515/p0003",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان حاجب بن ذبيان، القصيدة 3",
+    "poet": "حاجب بن ذبيان",
+    "opening": "والحارثان إلى غاياتهم سبقا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001HajibIbnMudallil/0001HajibIbnMudallil.Diwan/0001HajibIbnMudallil.Diwan.JK007515-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "والحارثان إلى غاياتهم سبقا",
+     "ajuz": "غفوا كما أحرز السبق الجوادان"
+    },
+    {
+     "n": 2,
+     "sadr": "والمعطيان ابتغاء الحمد مالهما",
+     "ajuz": "والحمد لا يشترى إلا بأثمان"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#1",
+   "kind": "poem",
+   "display": "وباتت تلوم على ثادق … ليشرى فقد جد عصيانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#2",
+   "kind": "poem",
+   "display": "ألا إن نجواك في ثادق … سواء علي وإعلانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#3",
+   "kind": "poem",
+   "display": "وقالت أغثني به إنني … أرى الخيل قد ثاب أثمانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#4",
+   "kind": "poem",
+   "display": "فقلت ألم تعلمي أنه … كريم المكبة مبدانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#5",
+   "kind": "poem",
+   "display": "كميت أمر على زفرة … طويل القوائم عريانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#6",
+   "kind": "poem",
+   "display": "تراه على الخيل ذا جرأة … إذا ما نقطع أقرانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#7",
+   "kind": "poem",
+   "display": "وهن يردن ورود القطا … عمان وقد شد مرانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#8",
+   "kind": "poem",
+   "display": "طويل العنان قليل العثا … ر خاظي الطريقة ريانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#9",
+   "kind": "poem",
+   "display": "وقلت ألم تعلمي أنه … جميل الطلالة حسانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0001#10",
+   "kind": "poem",
+   "display": "يجم على الساق بعد المتان … جموما ويبلغ إمكانها",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#1",
+   "kind": "poem",
+   "display": "أعلنت في حب جمحل أي إعلان … وقد بدا شأنها من بعد كتمان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#2",
+   "kind": "poem",
+   "display": "وقد سعى بيننا الواشون واختلفوا … حتى تجنبتها من غير هجران",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#3",
+   "kind": "poem",
+   "display": "هل أبلغنها بمثل الفحل ناجية … عنس عذافرة بالرحل مذعان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#4",
+   "kind": "poem",
+   "display": "كأنها واضح القراب حلاه … عن ماء ماوان رام بعد إمكان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#5",
+   "kind": "poem",
+   "display": "فجال هاف كسفود الحديد له … وسط الأماعز من نقع جنابان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#6",
+   "kind": "poem",
+   "display": "تهوي سنابك رجليه محنبة … في مكره من صفيح القف كذان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#7",
+   "kind": "poem",
+   "display": "ينتاب ماء قطيات فاخلفه … وكان مورده ماء بحوران",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#8",
+   "kind": "poem",
+   "display": "فلم يهله ولكن خاض غمرته … يشفي الغليل بعذب غير مدا ن",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#9",
+   "kind": "poem",
+   "display": "ويل م قوم رأينا أمس سادتهم … في حادثات ألمت خير جيران",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0002#10",
+   "kind": "poem",
+   "display": "يرعين غبا وإن يقصرن ظاهرة … يعطف كرام على ما أحدث الجاني",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0003#1",
+   "kind": "poem",
+   "display": "والحارثان إلى غاياتهم سبقا … غفوا كما أحرز السبق الجوادان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001HajibIbnMudallil.Diwan.JK007515/p0003#2",
+   "kind": "poem",
+   "display": "والمعطيان ابتغاء الحمد مالهما … والحمد لا يشترى إلا بأثمان",
+   "source": "ديوان حاجب بن ذبيان، حاجب بن ذبيان (OpenITI 0001HajibIbnMudallil.Diwan.JK007515، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

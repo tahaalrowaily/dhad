@@ -7,3 +7,4 @@ dist/
 data/cache/
 .seed.sql
 dhad-tasks/
+data/lemma/

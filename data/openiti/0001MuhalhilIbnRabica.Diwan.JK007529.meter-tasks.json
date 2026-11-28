@@ -1,0 +1,5464 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0001",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 1",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "تنجد حلفا آمنا فأمنته",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تنجد حلفا آمنا فأمنته",
+     "ajuz": "وإن جديرا أن يكون ويكذبا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0002",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 2",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "عجبت أبناؤنا من فعلنا",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عجبت أبناؤنا من فعلنا",
+     "ajuz": "إذ نبيع الخيل بالمعزى اللجاب"
+    },
+    {
+     "n": 2,
+     "sadr": "علموا أن لدينا عقبة",
+     "ajuz": "غير ما قال صعير بن كلاب"
+    },
+    {
+     "n": 3,
+     "sadr": "إنما كانت بنا موصولة",
+     "ajuz": "أكل الناس بها أحرى النهاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0003-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 3",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أن في الصدر من كليب شجونا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أن في الصدر من كليب شجونا",
+     "ajuz": "هاجسات نكأن منه الجراحا"
+    },
+    {
+     "n": 2,
+     "sadr": "أنكرتني حليلتي إذ رأتني",
+     "ajuz": "كاسف اللون لا أطيق المزاحا"
+    },
+    {
+     "n": 3,
+     "sadr": "ولقد كنت إذ أرجل رأسي",
+     "ajuz": "ما أبالي الإفساد و الإصلاحا"
+    },
+    {
+     "n": 4,
+     "sadr": "بئس من عاش في الحياة شقيا",
+     "ajuz": "كاسف اللون هائما ملتاحا"
+    },
+    {
+     "n": 5,
+     "sadr": "يا خليلي ناديا لي كليبا",
+     "ajuz": "و اعلما أنه ملاق كفاحا"
+    },
+    {
+     "n": 6,
+     "sadr": "يا خليلي ناديا لي كليبا",
+     "ajuz": "واعلما أنه هائما ملتاحا"
+    },
+    {
+     "n": 7,
+     "sadr": "يا خليلي ناديا لي كليبا",
+     "ajuz": "قبل أن تبصر العيون الصباحا"
+    },
+    {
+     "n": 8,
+     "sadr": "لم نر الناس مثلنا يوم سرنا",
+     "ajuz": "نسلب الملك غدوة و رواحا"
+    },
+    {
+     "n": 9,
+     "sadr": "وضربنا بمرهفات عتاق",
+     "ajuz": "تترك الهدم فوقهن صياحا"
+    },
+    {
+     "n": 10,
+     "sadr": "ترك الدار ضيفنا وتولى",
+     "ajuz": "عذر الله ضيفنا يوم راحا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0003-c2",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 3",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أن في الصدر من كليب شجونا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "ذهب الدهر بالسماحة منا",
+     "ajuz": "يا أذى الدهر كيف ترضى الجماحا"
+    },
+    {
+     "n": 12,
+     "sadr": "ويح أمي و ويحها لقتيل",
+     "ajuz": "من بني تغلب وويحا وواحا"
+    },
+    {
+     "n": 13,
+     "sadr": "يا قتيلا نماه فرع كريم",
+     "ajuz": "فقده قد أشاب مني المساحا"
+    },
+    {
+     "n": 14,
+     "sadr": "كيف أسلو عن البكاء و قومي",
+     "ajuz": "قد تفانوا فكيف أرجو الفلاحا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0004",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 4",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "إني وجدت زهيرا في مآثرهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إني وجدت زهيرا في مآثرهم",
+     "ajuz": "شبه الليوث إذا استأسدتهم أسدوا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0005",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 5",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أكثرت قتل بني بكر بربهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أكثرت قتل بني بكر بربهم",
+     "ajuz": "حتى بكيت وما يبكي لهم أحد"
+    },
+    {
+     "n": 2,
+     "sadr": "آليت بالله لا أرضى بقتلهم",
+     "ajuz": "حتى أبهرج بكرا أينما وجدوا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0006",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 6",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "لو كنت أقتل جن الخابلين كما",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لو كنت أقتل جن الخابلين كما",
+     "ajuz": "أقتل بكرا لأضحى الجن قد نفدا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0007",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 7",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "دعيني فما في اليوم مصحى لشارب",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "دعيني فما في اليوم مصحى لشارب",
+     "ajuz": "ولا في غد ما أقرب اليوم من غد"
+    },
+    {
+     "n": 2,
+     "sadr": "دعيني فإني في سمادير سكرة",
+     "ajuz": "بها جل همي و استبان تجلدي"
+    },
+    {
+     "n": 3,
+     "sadr": "فإن يطلع الصبح المنير فإنني",
+     "ajuz": "سأغدوا الهوينا غير وان مفرد"
+    },
+    {
+     "n": 4,
+     "sadr": "و أصبح بكرا غارة صيليمة",
+     "ajuz": "ينال لظاها كل شيخ وأمرد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0008",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 8",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "فقتلا بتقتيل و عقرا بعقركم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فقتلا بتقتيل و عقرا بعقركم",
+     "ajuz": "جزاء العطاس لا يموت من اثأر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0009-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 9",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أهاج قذاء عيني الإذكار",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أهاج قذاء عيني الإذكار",
+     "ajuz": "هدوا فالدموع لها انحدار"
+    },
+    {
+     "n": 2,
+     "sadr": "وصار الليل مشتملا علينا",
+     "ajuz": "كأن الليل ليس له نهار"
+    },
+    {
+     "n": 3,
+     "sadr": "وبت أراقب الجوزاء حتى",
+     "ajuz": "تقارب من أوائلهها انحدار"
+    },
+    {
+     "n": 4,
+     "sadr": "أصرف مقلتي في إثر قوم",
+     "ajuz": "تباينت البلاد بهم فغاروا"
+    },
+    {
+     "n": 5,
+     "sadr": "و أبكي و النجوم مطلعات",
+     "ajuz": "كأن لم تحوها عني البحار"
+    },
+    {
+     "n": 6,
+     "sadr": "على من لو نعيت وكان حيا",
+     "ajuz": "لقاد الخيل يحجبها الغبار"
+    },
+    {
+     "n": 7,
+     "sadr": "دعوتك يا كليب فلم تجبني",
+     "ajuz": "و كيف يجيبني البلد القفار"
+    },
+    {
+     "n": 8,
+     "sadr": "أجبني يا كليب خلاك ذم",
+     "ajuz": "ضنينات النفوس لها مزار"
+    },
+    {
+     "n": 9,
+     "sadr": "أجبني يا كليب خلاك ذم",
+     "ajuz": "لقد فجعت بفارسها نزار"
+    },
+    {
+     "n": 10,
+     "sadr": "سقاك الغيث إنك غيثا",
+     "ajuz": "ويسرا حين يلتمس اليسار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0009-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 9",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أهاج قذاء عيني الإذكار",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "أبت عيناي بعدك أن تكفا",
+     "ajuz": "كأن غضا القتاد لها شفار"
+    },
+    {
+     "n": 12,
+     "sadr": "و إنك كنت تحلم عن رجال",
+     "ajuz": "و تعفو عنهم و لك اقتدار"
+    },
+    {
+     "n": 13,
+     "sadr": "و تمنع أن يمسهم لسان",
+     "ajuz": "مخافة من يجير و لا يجار"
+    },
+    {
+     "n": 14,
+     "sadr": "وكنت أعد قربي منك ربحا",
+     "ajuz": "إذا ما عدت الربح التجار"
+    },
+    {
+     "n": 15,
+     "sadr": "فلا تبعد فكل سوف يلقى",
+     "ajuz": "شعوبا يستدير بها المدار"
+    },
+    {
+     "n": 16,
+     "sadr": "يعيش المرء عند بني أبيه",
+     "ajuz": "و يوشك أن يصير بحيث صاروا"
+    },
+    {
+     "n": 17,
+     "sadr": "أرى طول الحياة و قد تولى",
+     "ajuz": "كما قد يسلب الشيء المعار"
+    },
+    {
+     "n": 18,
+     "sadr": "كأني إذ نعى الناعي كليبا",
+     "ajuz": "تطاير بين جنبي الشرار"
+    },
+    {
+     "n": 19,
+     "sadr": "فدرت و قد عشي بصري عليه",
+     "ajuz": "كما دارت بشاربها العقار"
+    },
+    {
+     "n": 20,
+     "sadr": "سألت الحي أين دفنتموه",
+     "ajuz": "فقالوا لي بسفح الحي دار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0009-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 9",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أهاج قذاء عيني الإذكار",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "فسرت إليه من بلدي حثيثا",
+     "ajuz": "وطار النوم وامتنع القرار"
+    },
+    {
+     "n": 22,
+     "sadr": "وحادت ناقتي عن ظل قبر",
+     "ajuz": "ثوى فيه المكارم والفخار"
+    },
+    {
+     "n": 23,
+     "sadr": "لدى أوطان أروع لم يشنه",
+     "ajuz": "ولم يحدث له في الناس عار"
+    },
+    {
+     "n": 24,
+     "sadr": "أتغدوا يا كليب معي إذا ما",
+     "ajuz": "جبان القوم أنجاه الفرار"
+    },
+    {
+     "n": 25,
+     "sadr": "أتغدوا يا كليب معي إذا ما",
+     "ajuz": "خلوق القوم يشحذها الشفار"
+    },
+    {
+     "n": 26,
+     "sadr": "أقول لتغلب و العز فيها",
+     "ajuz": "أثيروها لذلكم انتصار"
+    },
+    {
+     "n": 27,
+     "sadr": "تتابع إخوتي و مضوا لأمر",
+     "ajuz": "عليه تتابع القوم الحسار"
+    },
+    {
+     "n": 28,
+     "sadr": "خذ العهد الأكيد علي عمري",
+     "ajuz": "بتركي كل ما حوت الديار"
+    },
+    {
+     "n": 29,
+     "sadr": "وهجري الغانيات وشرب كأس",
+     "ajuz": "ولبسي جبة لاتستعار"
+    },
+    {
+     "n": 30,
+     "sadr": "و لست بخالع درعي و سيفي",
+     "ajuz": "إلى أن يخلع الليل النهار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0010",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 10",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "وإلا أن تبيد سراة بكر"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وإلا أن تبيد سراة بكر",
+     "ajuz": "فلا يبقى لها أبدا أثار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0011",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 11",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "يا لبكر أنشروا لي كليبا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا لبكر أنشروا لي كليبا",
+     "ajuz": "يا لبكر أين أين الفرار"
+    },
+    {
+     "n": 2,
+     "sadr": "يا لبكر فاظعنوا أو فحلوا",
+     "ajuz": "صرح الشر و بان السرار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0012",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 12",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أنادي بركب الموت للموت غلسوا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أنادي بركب الموت للموت غلسوا",
+     "ajuz": "فإن تلاع العمق بالموت درت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0013-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 13",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أليلتنا بذي حسم أنيري",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أليلتنا بذي حسم أنيري",
+     "ajuz": "إذا أنت انقضيت فلا تحوري"
+    },
+    {
+     "n": 2,
+     "sadr": "فإن يك بالذنائب طال ليلي",
+     "ajuz": "فقد أبكي من الليل القصير"
+    },
+    {
+     "n": 3,
+     "sadr": "وأنقذني بياض الصبح منها",
+     "ajuz": "لقد أنقذت من شر كبير"
+    },
+    {
+     "n": 4,
+     "sadr": "كأن كواكب الجوزاء عود",
+     "ajuz": "معطفة على ربع كسير"
+    },
+    {
+     "n": 5,
+     "sadr": "كأن الفرقدين يدا بغيض",
+     "ajuz": "ألح على إفاضته قميري"
+    },
+    {
+     "n": 6,
+     "sadr": "أرقت و صاحبي بجنوب شعب",
+     "ajuz": "لبرق في تهامة مستطير"
+    },
+    {
+     "n": 7,
+     "sadr": "فلو نبش المقابر عن كليب",
+     "ajuz": "فيعلم بالذنائب أي زير"
+    },
+    {
+     "n": 8,
+     "sadr": "بيوم الشعثمين أقر عينا",
+     "ajuz": "وكيف لقاء من تحت القبور"
+    },
+    {
+     "n": 9,
+     "sadr": "و أني قد تركت بواردات",
+     "ajuz": "بجيرا في دم مثل العبير"
+    },
+    {
+     "n": 10,
+     "sadr": "هتكت به بيوت بني عباد",
+     "ajuz": "وبعض الغشم أشفى للصدور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0013-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 13",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أليلتنا بذي حسم أنيري",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "على أن ليس يوفى من كليب",
+     "ajuz": "إذا برزت مخبأة الخدور"
+    },
+    {
+     "n": 12,
+     "sadr": "وهمام بن مرة قد تركنا",
+     "ajuz": "عليه القشعمان من النسور"
+    },
+    {
+     "n": 13,
+     "sadr": "ينوء بصدره و الرمح فيه",
+     "ajuz": "ويخلجه خدب كالبعير"
+    },
+    {
+     "n": 14,
+     "sadr": "قتيل ما قتيل المرء عمرو",
+     "ajuz": "وجساس بن مرة ذو ضرير"
+    },
+    {
+     "n": 15,
+     "sadr": "كأن التابع المسكين فيها",
+     "ajuz": "أجير في حدابات الوقير"
+    },
+    {
+     "n": 16,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا خاف المغار من المغير"
+    },
+    {
+     "n": 17,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا طرد اليتيم عن الجزور"
+    },
+    {
+     "n": 18,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا ما ضيم جار المستجير"
+    },
+    {
+     "n": 19,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا ضاقت رحيبات الصدور"
+    },
+    {
+     "n": 20,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا خاف المخوف من الثغور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0013-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 13",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أليلتنا بذي حسم أنيري",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا طالت مقاساة الأمور"
+    },
+    {
+     "n": 22,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا هبت رياح الزمهرير"
+    },
+    {
+     "n": 23,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا وثب المثار على المثير"
+    },
+    {
+     "n": 24,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا عجز الغني عن الفقير"
+    },
+    {
+     "n": 25,
+     "sadr": "على أن ليس عدلا من كليب",
+     "ajuz": "إذا هتف المثوب بالعشير"
+    },
+    {
+     "n": 26,
+     "sadr": "تسائلني أميمة عن أبيها",
+     "ajuz": "وما تدري أميمة عن ضمير"
+    },
+    {
+     "n": 27,
+     "sadr": "فلا و أبي أميمة ما أبوها",
+     "ajuz": "من النعم المؤثل والجزور"
+    },
+    {
+     "n": 28,
+     "sadr": "و لكنا طعنا القوم طعنا",
+     "ajuz": "على الأثباج منهم و النحور"
+    },
+    {
+     "n": 29,
+     "sadr": "نكب القوم للأذقان صرعى",
+     "ajuz": "ونأخذ بالترائب والصدور"
+    },
+    {
+     "n": 30,
+     "sadr": "فلولا الريح أسمع من بحجر",
+     "ajuz": "صليل البيض تقرع بالذكور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0013-c4",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 13",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أليلتنا بذي حسم أنيري",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 31,
+     "sadr": "فدى لبني شقيقة يوم جاءوا",
+     "ajuz": "كاسد الغاب لجت في الزئير"
+    },
+    {
+     "n": 32,
+     "sadr": "غداة كأننا و بني أبينا",
+     "ajuz": "بجنب عنيزة رحيا مدير"
+    },
+    {
+     "n": 33,
+     "sadr": "كأن الجدي جدي بنات نعش",
+     "ajuz": "يكب على اليدين بمستدير"
+    },
+    {
+     "n": 34,
+     "sadr": "وتخبو الشعريان إلى سهيل",
+     "ajuz": "يلوح كقمة الجبل الكبير"
+    },
+    {
+     "n": 35,
+     "sadr": "وكانوا قومنا فبغوا علينا",
+     "ajuz": "فقد لاقاهم لفح السعير"
+    },
+    {
+     "n": 36,
+     "sadr": "تظل الطير عاكفة عليهم",
+     "ajuz": "كأن الخيل تنضح بالعبير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0014",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 14",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "وادي الأحص لقد سقاك من العدى"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وادي الأحص لقد سقاك من العدى",
+     "ajuz": "فيض الدموع بأهله الدعس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0015",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 15",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "نبئت أن النار بعدك أوقدت",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نبئت أن النار بعدك أوقدت",
+     "ajuz": "و استب بعدك يا كليب المجلس"
+    },
+    {
+     "n": 2,
+     "sadr": "و تكلموا في أمر كل عظيمة",
+     "ajuz": "لو كنت شاهدهم بها لم ينبسوا"
+    },
+    {
+     "n": 3,
+     "sadr": "و إذا تشاء رأيت وجها واضحا",
+     "ajuz": "وذراع باكية عليها برنس"
+    },
+    {
+     "n": 4,
+     "sadr": "تبكي عليك و لست لائم حرة",
+     "ajuz": "تأسى عليك بعبرة وتنفس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0016",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 16",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "شفيت نفسي وقومي من سراتهم"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "شفيت نفسي وقومي من سراتهم",
+     "ajuz": "يوم الصعاب ووادي حاربى ماس"
+    },
+    {
+     "n": 2,
+     "sadr": "من لم يكن قد شفى نفسا بقتلهم",
+     "ajuz": "مني فذاق الذي ذاقوا من الباس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0017",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 17",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "من مبلغ بكرا و آل أبيهم",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "من مبلغ بكرا و آل أبيهم",
+     "ajuz": "عني مغلغلة الردي الأقعس"
+    },
+    {
+     "n": 2,
+     "sadr": "وقصيدة شعواء باق نورها",
+     "ajuz": "تبلى الجبال وأثرها لم يطمس"
+    },
+    {
+     "n": 3,
+     "sadr": "أكليب إن النار بعدك أخمدت",
+     "ajuz": "و نسيت بعدك طيبات المجلس"
+    },
+    {
+     "n": 4,
+     "sadr": "أكليب من يحمي العشيرة كلها",
+     "ajuz": "أو من يكر على الخميس الأشوس"
+    },
+    {
+     "n": 5,
+     "sadr": "من للأرامل واليتامى والحمى",
+     "ajuz": "والسيف والرمح الدقيق الأملس"
+    },
+    {
+     "n": 6,
+     "sadr": "و لقد شفيت النفس من سرواتهم",
+     "ajuz": "بالسيف في يوم الذنيب الأغبس"
+    },
+    {
+     "n": 7,
+     "sadr": "إن القبائل أضرمت من جمعنا",
+     "ajuz": "يوم الذنائب حر موت أحمس"
+    },
+    {
+     "n": 8,
+     "sadr": "فالإنس قد ذلت لنا وتقاصرت",
+     "ajuz": "و الجن من وقع الحديد الملبس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0018",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 18",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "لما نعى الناعي كليبا أظلمت",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لما نعى الناعي كليبا أظلمت",
+     "ajuz": "شمس النهار فما تريد طلوعا"
+    },
+    {
+     "n": 2,
+     "sadr": "قتلوا كليبا ثم قالوا أرتعوا",
+     "ajuz": "كذبوا لقد منعوا الجياد رتوعا"
+    },
+    {
+     "n": 3,
+     "sadr": "كلا وأنصاب لنا عادية",
+     "ajuz": "معبودة قد قطعت تقطيعا"
+    },
+    {
+     "n": 4,
+     "sadr": "حتى أبيد قبيلة و قبيلة",
+     "ajuz": "و قبيلة و قبيلتين جميعا"
+    },
+    {
+     "n": 5,
+     "sadr": "وتذوق حتفا آل بكر كلها",
+     "ajuz": "ونهد منها سمكها المرفوعا"
+    },
+    {
+     "n": 6,
+     "sadr": "حتى نرى أوصالهم وجماجما",
+     "ajuz": "منهم عليها الخامعات وقوعا"
+    },
+    {
+     "n": 7,
+     "sadr": "و نرى سباع الطير تنقر أعينا",
+     "ajuz": "وتجر أعضاء لهم وضلوعا"
+    },
+    {
+     "n": 8,
+     "sadr": "والمشرفية لا تعرج عنهم",
+     "ajuz": "ضربا يقد مغافرا ودروعا"
+    },
+    {
+     "n": 9,
+     "sadr": "والخيل تقتحم الغبار عوابسا",
+     "ajuz": "يوم الكريهة ما يردن رجوعا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0019",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 19",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "ولما رأى العمق قدامه",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ولما رأى العمق قدامه",
+     "ajuz": "ولما رأى عمرا والمنيفا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0020",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 20",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "فجاءوا يهرعون وهم أسارى"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فجاءوا يهرعون وهم أسارى",
+     "ajuz": "يقودهم على رغم الأنوف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0021-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 21",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "جارت بنو بكر ولم يعدلوا",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جارت بنو بكر ولم يعدلوا",
+     "ajuz": "والمرء قد يعرف قصد الطريق"
+    },
+    {
+     "n": 2,
+     "sadr": "حلت ركاب البغي من وائل",
+     "ajuz": "في رهط جساس ثقال الوسوق"
+    },
+    {
+     "n": 3,
+     "sadr": "يا أيها الجاني على قومه",
+     "ajuz": "ما لم يكن كان له بالخليق"
+    },
+    {
+     "n": 4,
+     "sadr": "جناية لم يدر ما كنهها",
+     "ajuz": "جان ولم يضح لها بالمطيق"
+    },
+    {
+     "n": 5,
+     "sadr": "كقاذف يوما بأجرامه",
+     "ajuz": "في هوة ليس لها من طريق"
+    },
+    {
+     "n": 6,
+     "sadr": "من شاء ولى النفس في مهمة",
+     "ajuz": "ضنك و لكن من له بالمضيق"
+    },
+    {
+     "n": 7,
+     "sadr": "إن ركوب البحر ما لم يكن",
+     "ajuz": "ذا مصدر من تهلكات الغريق"
+    },
+    {
+     "n": 8,
+     "sadr": "ليس لمن لم يعد في بغيه",
+     "ajuz": "عداية تخريق ريح خريق"
+    },
+    {
+     "n": 9,
+     "sadr": "كمن تعدى بغيه قومه",
+     "ajuz": "طار إلى رب اللواء الخفوق"
+    },
+    {
+     "n": 10,
+     "sadr": "إلى رئيس الناس و المرتجى",
+     "ajuz": "لعقدة الشد ورتق الفتوق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0021-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 21",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "جارت بنو بكر ولم يعدلوا",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "من عرفت يوم خزازى له",
+     "ajuz": "عليا معد عند جبذ الوثوق"
+    },
+    {
+     "n": 12,
+     "sadr": "إذ أقبلت حمير في جمعها",
+     "ajuz": "ومذحج كالعارض المستحيق"
+    },
+    {
+     "n": 13,
+     "sadr": "و جمع همدان لهم لجبة",
+     "ajuz": "و راية تهوي هوي الأنوف"
+    },
+    {
+     "n": 14,
+     "sadr": "فقلد الأمر بنو هاجر",
+     "ajuz": "منهم رئيسا كالحسام العتيق"
+    },
+    {
+     "n": 15,
+     "sadr": "مضطلعا بالأمر يسموله",
+     "ajuz": "في يوم لا يستاغ حلق بريق"
+    },
+    {
+     "n": 16,
+     "sadr": "ذاك وقد عن لهم عارض",
+     "ajuz": "كجنح ليل في سماء البروق"
+    },
+    {
+     "n": 17,
+     "sadr": "تلمع لمع الطير راياته",
+     "ajuz": "على أواذي لج بحر عميق"
+    },
+    {
+     "n": 18,
+     "sadr": "فاحتل أوزارهم إزره",
+     "ajuz": "برأي محمود عليهم شفيق"
+    },
+    {
+     "n": 19,
+     "sadr": "وقد علتهم هفوة هبوة",
+     "ajuz": "ذات هياج كلهيب الحريق"
+    },
+    {
+     "n": 20,
+     "sadr": "فانفرجت عن وجهه مسفرا",
+     "ajuz": "منبلجا مثل انبلاج الشروق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0021-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 21",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "جارت بنو بكر ولم يعدلوا",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "فذاك لا يوفي به مثله",
+     "ajuz": "ولست تلقي مثله في فريق"
+    },
+    {
+     "n": 22,
+     "sadr": "قل لبني ذهل يردونه",
+     "ajuz": "أو يصبروا للصيلم الخنفقيق"
+    },
+    {
+     "n": 23,
+     "sadr": "فقد ترويتم وما ذقتم",
+     "ajuz": "توبيله فاعترفوا بالمذوق"
+    },
+    {
+     "n": 24,
+     "sadr": "أبلغ بني شيبان عنا فقد",
+     "ajuz": "أضرمتم نيران حرب عقوق"
+    },
+    {
+     "n": 25,
+     "sadr": "لا يرقأ الدهر لها عاتك",
+     "ajuz": "إلا على أنفاس نجلا تفوق"
+    },
+    {
+     "n": 26,
+     "sadr": "ستحمل الراكب منها على",
+     "ajuz": "سيساء حدبير من الشرنوق"
+    },
+    {
+     "n": 27,
+     "sadr": "أي امريء ضرجتم ثوبه",
+     "ajuz": "بعاتك من دمه كالخلوق"
+    },
+    {
+     "n": 28,
+     "sadr": "سيد سادات إذا ضمهم",
+     "ajuz": "معظم أمر يوم بؤس وضيق"
+    },
+    {
+     "n": 29,
+     "sadr": "لم يك كالسيد في قومه",
+     "ajuz": "بل ملك دين له بالحقوق"
+    },
+    {
+     "n": 30,
+     "sadr": "تنفرج الظلماء عن وجهه",
+     "ajuz": "كالليل ولى عن صديح أنيق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0021-c4",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 21",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "جارت بنو بكر ولم يعدلوا",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 31,
+     "sadr": "إن نحن لم نثأر به فاشحذوا",
+     "ajuz": "شفاركم منا لحز الحلوق"
+    },
+    {
+     "n": 32,
+     "sadr": "ذبحا كذبح الشاة لا تتقي",
+     "ajuz": "ذابحها إلا بشخب العروق"
+    },
+    {
+     "n": 33,
+     "sadr": "أصبح ما بين بني وائل",
+     "ajuz": "منقطع الحبل بعيد الصديق"
+    },
+    {
+     "n": 34,
+     "sadr": "غدا نساقي فاعلموا بيننا",
+     "ajuz": "أرماحنا من عاتك كالرحيق"
+    },
+    {
+     "n": 35,
+     "sadr": "من كل مغوار الضحى بهمة",
+     "ajuz": "شمردل من فوق طرف عتيق"
+    },
+    {
+     "n": 36,
+     "sadr": "سعاليا تحمل من تغلب",
+     "ajuz": "أشباه جن كليوث الطريق"
+    },
+    {
+     "n": 37,
+     "sadr": "ليس أخوكم تاركا وتره",
+     "ajuz": "دون تقضي وتره بالمفيق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0022-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 22",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "طفلة ما ابنة المجلل بيضا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "طفلة ما ابنة المجلل بيضا",
+     "ajuz": "ء لعوب لذيذة في العناق"
+    },
+    {
+     "n": 2,
+     "sadr": "فاذهبي ما إليك غير بعيد",
+     "ajuz": "لا يؤاتي العناق من في الوثاق"
+    },
+    {
+     "n": 3,
+     "sadr": "ضربت نحرها إلي و قالت",
+     "ajuz": "يا عديا لقد وقتك الأواقي"
+    },
+    {
+     "n": 4,
+     "sadr": "ما أرجي في العيش بعد نداما",
+     "ajuz": "ي أراهم سقوا بكأس حلاق"
+    },
+    {
+     "n": 5,
+     "sadr": "بعد عمرو وعامر وحيي",
+     "ajuz": "وربيع الصدوف وابني عناق"
+    },
+    {
+     "n": 6,
+     "sadr": "وامرئ القيس ميت يوم أودى",
+     "ajuz": "ثم خلى علي ذات العراقي"
+    },
+    {
+     "n": 7,
+     "sadr": "وكليب شم الفوارس إذ حم",
+     "ajuz": "م رماه الكماة بالإتفاق"
+    },
+    {
+     "n": 8,
+     "sadr": "إن تحت الاحجار جدا ولينا",
+     "ajuz": "و خصيما ألد ذا معلاق"
+    },
+    {
+     "n": 9,
+     "sadr": "حية في الوجار أربد لا تن",
+     "ajuz": "فع منه السليم نفثة راق"
+    },
+    {
+     "n": 10,
+     "sadr": "لست أرجو لذة العيش ما",
+     "ajuz": "أزمت أجلاد قد بساقي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0022-c2",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 22",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "طفلة ما ابنة المجلل بيضا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "جللوني جلد حوب فقد",
+     "ajuz": "جعلوا نفسي عند التراقي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0023",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 23",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "إن تحت الأحجار حزما وعزما"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن تحت الأحجار حزما وعزما",
+     "ajuz": "وقتيلا من الأراقم كهلا"
+    },
+    {
+     "n": 2,
+     "sadr": "قتلته ذهل فلست براض",
+     "ajuz": "أو نبيد الحيين قيسا وذهلا"
+    },
+    {
+     "n": 3,
+     "sadr": "و يطير الحريق منا شرارا",
+     "ajuz": "فينال الشرار قيسا و ذهلا"
+    },
+    {
+     "n": 4,
+     "sadr": "قد قتلنا به ولا ثأر فيه",
+     "ajuz": "أو تعم السيوف شيبان قتلا"
+    },
+    {
+     "n": 5,
+     "sadr": "ذهب الصلح أو تردوا كليبا",
+     "ajuz": "أو تحلوا على الحكومة حلا"
+    },
+    {
+     "n": 6,
+     "sadr": "ذهب الصلح أو تردوا كليبا",
+     "ajuz": "أو أذيق الغداة شيبان ثكلا"
+    },
+    {
+     "n": 7,
+     "sadr": "ذهب الصلح أو تردوا كليبا",
+     "ajuz": "أو تنال العداة هونا و ذلا"
+    },
+    {
+     "n": 8,
+     "sadr": "ذهب الصلح أو تردوا كليبا",
+     "ajuz": "أو تذوقوا الوبال وردا ونهلا"
+    },
+    {
+     "n": 9,
+     "sadr": "ذهب الصلح أو تردوا كليبا",
+     "ajuz": "أو تميلوا عن الحلائل عزلا"
+    },
+    {
+     "n": 10,
+     "sadr": "أو أرى القتل قد تقاضى رجالا",
+     "ajuz": "لم يميلوا عن السفاهة جهلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0024",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 24",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "إن تحت الأحجار والترب منه"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن تحت الأحجار والترب منه",
+     "ajuz": "لدفينا علا علاء وجلا"
+    },
+    {
+     "n": 2,
+     "sadr": "عز و الله يا كليب علينا",
+     "ajuz": "أن ترى هامتي دهانا وكحلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0025",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 25",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "بات ليلي بالأنعمين طويلا",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بات ليلي بالأنعمين طويلا",
+     "ajuz": "أرقب النجم ساهرا لن يزولا"
+    },
+    {
+     "n": 2,
+     "sadr": "كيف أمدي و لا يزاول قتيل",
+     "ajuz": "من بني وائل ينادي قتيلا"
+    },
+    {
+     "n": 3,
+     "sadr": "أزجر العين أن تبكي الطلولا",
+     "ajuz": "إن في الصدر من كليب غليلا"
+    },
+    {
+     "n": 4,
+     "sadr": "إن في الصدر حاجة لن تقضى",
+     "ajuz": "ما دعا في الغضون داع هديلا"
+    },
+    {
+     "n": 5,
+     "sadr": "كيف أنساك يا كليب و لما",
+     "ajuz": "أقض حزنا ينوبني وغليلا"
+    },
+    {
+     "n": 6,
+     "sadr": "أيها القلب أنجز اليوم نحبا",
+     "ajuz": "من بني الحصن إذ غدوا وذخولا"
+    },
+    {
+     "n": 7,
+     "sadr": "كيف يبكي الطلول من هو رهن",
+     "ajuz": "بطعان الأنام جيلا فجيلا"
+    },
+    {
+     "n": 8,
+     "sadr": "أنبضوا معجس القسي وأبرق",
+     "ajuz": "نا كما توعد الفحول الفحولا"
+    },
+    {
+     "n": 9,
+     "sadr": "و صبرنا تحت البوارق حتى",
+     "ajuz": "ركدت فيهم السيوف طويلا"
+    },
+    {
+     "n": 10,
+     "sadr": "لم يطيقوا أن ينزلوا و نزلنا",
+     "ajuz": "وأخو الحرب من أطاق النزولا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0026",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 26",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "ليس مثلي يخبر الناس عن آ",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ليس مثلي يخبر الناس عن آ",
+     "ajuz": "بائهم قتلوا و ينسى القتالا"
+    },
+    {
+     "n": 2,
+     "sadr": "لم أرم عرصة الكتيبة حتى ان",
+     "ajuz": "تعل الورد من دماء نعالا"
+    },
+    {
+     "n": 3,
+     "sadr": "عرفته رماح بكر فما يأ",
+     "ajuz": "خذن إلا لباته والقذالا"
+    },
+    {
+     "n": 4,
+     "sadr": "غلبونا و لا محالة يوما",
+     "ajuz": "يقلب الدهر ذاك حالا فحالا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0027",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 27",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "غنيت دارنا تهامة في الده",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "غنيت دارنا تهامة في الده",
+     "ajuz": "ر و فيها بنو معد حلولا"
+    },
+    {
+     "n": 2,
+     "sadr": "فتساقوا كأسا أمرت عليهم",
+     "ajuz": "بينهم يقتل العزيز الذليلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0028-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 28",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "رماك الله من بغل",
+    "source_meter_hint": "هزج"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "رماك الله من بغل",
+     "ajuz": "بمشحوذ من النبل"
+    },
+    {
+     "n": 2,
+     "sadr": "أما تبلغني أهلك",
+     "ajuz": "م أو تبلغني أهلي"
+    },
+    {
+     "n": 3,
+     "sadr": "أكل الدهر مركوب",
+     "ajuz": "ء نعلو كل ذي فضل"
+    },
+    {
+     "n": 4,
+     "sadr": "وقد قلت ولم أعدل",
+     "ajuz": "كلاما غير ذي هزل"
+    },
+    {
+     "n": 5,
+     "sadr": "ألا أبلغ بني بكر",
+     "ajuz": "رجالا من بني ذهل"
+    },
+    {
+     "n": 6,
+     "sadr": "و أبلغ سالفا حلوى",
+     "ajuz": "إلى قارعة النخل"
+    },
+    {
+     "n": 7,
+     "sadr": "بدأتم قومكم بالغد",
+     "ajuz": "ر والعدوان والقتل"
+    },
+    {
+     "n": 8,
+     "sadr": "قتلتم سيد الناس",
+     "ajuz": "ومن ليس بذي مثل"
+    },
+    {
+     "n": 9,
+     "sadr": "وقلتم كفؤه رجل",
+     "ajuz": "و ليس الراس كالرجل"
+    },
+    {
+     "n": 10,
+     "sadr": "و ليس الرجل الماجد م",
+     "ajuz": "مثل الرجل النذل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0028-c2",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 28",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "رماك الله من بغل",
+    "source_meter_hint": "هزج"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "فتى كان كألف من",
+     "ajuz": "ذوي الإنعام والفضل"
+    },
+    {
+     "n": 12,
+     "sadr": "لقد جئتم بها دهما",
+     "ajuz": "ء كالحية في الجذل"
+    },
+    {
+     "n": 13,
+     "sadr": "وقد جئتم بها شعوا",
+     "ajuz": "ء شابت مفرق الطفل"
+    },
+    {
+     "n": 14,
+     "sadr": "و قد كنت أخا لهو",
+     "ajuz": "فاصبحت أخا شغل"
+    },
+    {
+     "n": 15,
+     "sadr": "ألا يا عاذلي أقصر",
+     "ajuz": "لحاك الله من عذل"
+    },
+    {
+     "n": 16,
+     "sadr": "رجال ليس في حرج",
+     "ajuz": "لهم مثل و لا شكل"
+    },
+    {
+     "n": 17,
+     "sadr": "بما قدم جساس",
+     "ajuz": "لهم من سيئ الفعل"
+    },
+    {
+     "n": 18,
+     "sadr": "سأجزي رهط جساس",
+     "ajuz": "كحذو النعل بالنعل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0029-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 29",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "هل عرفت الغداة من أطلال",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هل عرفت الغداة من أطلال",
+     "ajuz": "رهن ريح وديمة مهطال"
+    },
+    {
+     "n": 2,
+     "sadr": "يستبين الحليم فيها رسوما",
+     "ajuz": "دارسات كصنعة العمال"
+    },
+    {
+     "n": 3,
+     "sadr": "قد رآها وأهلها أهل صدق",
+     "ajuz": "لا يريدون نية الارتحال"
+    },
+    {
+     "n": 4,
+     "sadr": "يا لقومي للوعة البلبال",
+     "ajuz": "و لقتل الكماة و الأبطال"
+    },
+    {
+     "n": 5,
+     "sadr": "ولعين تبادر الدمع منها",
+     "ajuz": "لكليب إذ فاقها بانهمال"
+    },
+    {
+     "n": 6,
+     "sadr": "لكليب إذ الرياح عليه",
+     "ajuz": "ناسفات التراب بالأذيال"
+    },
+    {
+     "n": 7,
+     "sadr": "إنني زائر جموعا لبكر",
+     "ajuz": "بينهم حارث يريد نضالي"
+    },
+    {
+     "n": 8,
+     "sadr": "قد شفيت الغليل من آل بكر",
+     "ajuz": "أل شيبان بين عم و خال"
+    },
+    {
+     "n": 9,
+     "sadr": "كيف صبري وقد قتلتم كليبا",
+     "ajuz": "و شقيتم بقتله في الخوالي"
+    },
+    {
+     "n": 10,
+     "sadr": "فلعمري لأقتلن بكليب",
+     "ajuz": "كل قيل يسمى من الأقيال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0029-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 29",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "هل عرفت الغداة من أطلال",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "ولعمري لقد وطئت بني بكر",
+     "ajuz": "بما قد جنوه وطء النعال"
+    },
+    {
+     "n": 12,
+     "sadr": "لم أدع غير أكلب و نساء",
+     "ajuz": "و إماء حواطب و عيال"
+    },
+    {
+     "n": 13,
+     "sadr": "فاشربوا ما وردتم الآن منا",
+     "ajuz": "و اصدروا خاسرين عن شر حال"
+    },
+    {
+     "n": 14,
+     "sadr": "زعم القوم أننا جار سوء",
+     "ajuz": "كذب القوم عندنا في المقال"
+    },
+    {
+     "n": 15,
+     "sadr": "لم ير الناس مثلنا يوم سرنا",
+     "ajuz": "نسلب الملك بالرماح الطوال"
+    },
+    {
+     "n": 16,
+     "sadr": "يوم سرنا إلى قبائل عوف",
+     "ajuz": "بجموع زهاؤها كالجبال"
+    },
+    {
+     "n": 17,
+     "sadr": "بينهم مالك وعمرو وعوف",
+     "ajuz": "و عقيل و صالح بن هلال"
+    },
+    {
+     "n": 18,
+     "sadr": "لم يقم سيف حارث بقتال",
+     "ajuz": "أسلم الوالدات في الأثقال"
+    },
+    {
+     "n": 19,
+     "sadr": "صدق الجار إننا قد قتلنا",
+     "ajuz": "بقبال النعال رهط الرجال"
+    },
+    {
+     "n": 20,
+     "sadr": "لا تمل القتال يا ابن عباد",
+     "ajuz": "صبر النفس إنني غير سال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0029-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 29",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "هل عرفت الغداة من أطلال",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "يا خليلي قربا اليوم مني",
+     "ajuz": "كل ورد و أدهم صهال"
+    },
+    {
+     "n": 22,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "لكليب الذي أشاب قذالي"
+    },
+    {
+     "n": 23,
+     "sadr": "قربا مربط المشههر مني",
+     "ajuz": "واسألاني ولا تطيلا سؤالي"
+    },
+    {
+     "n": 24,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "سوف تبدو لنا ذوات الحجال"
+    },
+    {
+     "n": 25,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "إن قولي مطابق لفعالي"
+    },
+    {
+     "n": 26,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "لكليب فداه عمي وخالي"
+    },
+    {
+     "n": 27,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "لأعتناق الكماة والأبطال"
+    },
+    {
+     "n": 28,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "سوف أصلي نيران آل بلال"
+    },
+    {
+     "n": 29,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "إن تلاقت رجالهم ورجالي"
+    },
+    {
+     "n": 30,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "طال ليلي وأقصرت عذالي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0029-c4",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 29",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "هل عرفت الغداة من أطلال",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 31,
+     "sadr": "قربا مربط المهر مني",
+     "ajuz": "يا لبكر وأين منكم وصالي"
+    },
+    {
+     "n": 32,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "لنضال إذا أرادوا نضالي"
+    },
+    {
+     "n": 33,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "لقتيل سفته ريح الشمال"
+    },
+    {
+     "n": 34,
+     "sadr": "قربا مربط المشهر مني",
+     "ajuz": "مع رمح مثقف عسال"
+    },
+    {
+     "n": 35,
+     "sadr": "قربا مربط المهر مني",
+     "ajuz": "قرباه وقربا سربالي"
+    },
+    {
+     "n": 36,
+     "sadr": "ثم قولا لكل كهل وناش",
+     "ajuz": "من بني بكر جردوا للقتال"
+    },
+    {
+     "n": 37,
+     "sadr": "قد ملكناكم فكونوا عبيدا",
+     "ajuz": "مالكم عن ملاكنا من مجال"
+    },
+    {
+     "n": 38,
+     "sadr": "وخذوا حذركم وشدوا وجدوا",
+     "ajuz": "و اصبروا للنزال بعد النزال"
+    },
+    {
+     "n": 39,
+     "sadr": "فلقد أصبحت جمائع بكر",
+     "ajuz": "مثل عاد إذ مزقت في الرمال"
+    },
+    {
+     "n": 40,
+     "sadr": "يا كليبا أجب لدعوة داع",
+     "ajuz": "موجع القلب دائم البلبال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0029-c5",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 29",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "هل عرفت الغداة من أطلال",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 41,
+     "sadr": "فلقد كنت غير نكس لدى البأ",
+     "ajuz": "س و لا واهن و لا مكسال"
+    },
+    {
+     "n": 42,
+     "sadr": "قد ذبحنا الأطفال من آل بكر",
+     "ajuz": "و قهرنا كماتهم بالنضال"
+    },
+    {
+     "n": 43,
+     "sadr": "و كررنا عليهم و انثنينا",
+     "ajuz": "بسيوف تقد في الأوصال"
+    },
+    {
+     "n": 44,
+     "sadr": "أسلموا كل ذات بعل و أخرى",
+     "ajuz": "ذات خدر غراء مثل الهلال"
+    },
+    {
+     "n": 45,
+     "sadr": "يا لبكر فأوعدوا ما أردتم",
+     "ajuz": "و استطعتم فما لذا من زوال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0030",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 30",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "فقلت له بؤ بامرئ لست مثله",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فقلت له بؤ بامرئ لست مثله",
+     "ajuz": "و إن كنت قنعانا لمن يطلب الدما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0031",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 31",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أخ وحريم سيئ إن قطعته",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أخ وحريم سيئ إن قطعته",
+     "ajuz": "فقطع سعود هدمها لك هادم"
+    },
+    {
+     "n": 2,
+     "sadr": "وقفت على ثنتين إحداهما دم",
+     "ajuz": "وأخرى بها منا تحز الغلاصم"
+    },
+    {
+     "n": 3,
+     "sadr": "فما أنت إلا بين هاتين غائص",
+     "ajuz": "وكلتاهما بحر وذو الغي نادم"
+    },
+    {
+     "n": 4,
+     "sadr": "فمنقصة في هذه و مذلة",
+     "ajuz": "و شر بينكم متفاقم"
+    },
+    {
+     "n": 5,
+     "sadr": "و كل حميم أو أخ ذي قرابة",
+     "ajuz": "لك اليوم حتى آخر الدهر لائم"
+    },
+    {
+     "n": 6,
+     "sadr": "فأخر فإن الشر يحسن آخرا",
+     "ajuz": "وقدم فإن الحر للغيظ كاظم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0032",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 32",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "سأمضي له قدما ولو شاب في الذي",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سأمضي له قدما ولو شاب في الذي",
+     "ajuz": "أهم به فيما صنعت المقادم"
+    },
+    {
+     "n": 2,
+     "sadr": "مخافة قول أن يخالف فعله",
+     "ajuz": "و أن يهدم العز المشيد هادم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0033-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 33",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أثبت مرة و السيوف شواهر",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أثبت مرة و السيوف شواهر",
+     "ajuz": "و صرفت مقدمها إلى همام"
+    },
+    {
+     "n": 2,
+     "sadr": "و بني لجيم قد وطأنا وطأة",
+     "ajuz": "بالخيل خارجة عن الأوهام"
+    },
+    {
+     "n": 3,
+     "sadr": "ورجعنا نجتنئ القنا في ضمر",
+     "ajuz": "مثل الذئاب سريعة الإقدام"
+    },
+    {
+     "n": 4,
+     "sadr": "وسقيت تيم اللات كأسا مرة",
+     "ajuz": "كالنار شب وقودها بضرام"
+    },
+    {
+     "n": 5,
+     "sadr": "و بيوت قيس قد وطأنا وطأة",
+     "ajuz": "فتركنا قيسا غير ذات مقام"
+    },
+    {
+     "n": 6,
+     "sadr": "و لقد قتلت الشعثمين و مالكا",
+     "ajuz": "وابن المسور وابن ذات دوام"
+    },
+    {
+     "n": 7,
+     "sadr": "و لقد خبطت بيوت يشكر خبطة",
+     "ajuz": "أخوالنا وهم بنو الأعمام"
+    },
+    {
+     "n": 8,
+     "sadr": "ليست براجعة لهم أيامهم",
+     "ajuz": "حتى تزول شوامخ الأعلام"
+    },
+    {
+     "n": 9,
+     "sadr": "قتلوا كليبا ثم قالوا أرتعوا",
+     "ajuz": "كذبوا و رب الحل و الإحرام"
+    },
+    {
+     "n": 10,
+     "sadr": "حتى تلف كتيبة بكتيبة",
+     "ajuz": "و يحل أصرام على أصرام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0033-c2",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 33",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أثبت مرة و السيوف شواهر",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "و تقوم ربات الخدور حواسرا",
+     "ajuz": "يمسحن عرض تمائم الأيتام"
+    },
+    {
+     "n": 12,
+     "sadr": "حتى نرى غررا تجر وجمة",
+     "ajuz": "و عظام رؤس هشمت بعظام"
+    },
+    {
+     "n": 13,
+     "sadr": "حتى يعض الشيخ من حسراته",
+     "ajuz": "مما يرى جزعا على الإبهام"
+    },
+    {
+     "n": 14,
+     "sadr": "ولقد تركنا الخيل في عرصاتها",
+     "ajuz": "كالطير فوق معالم الأجرام"
+    },
+    {
+     "n": 15,
+     "sadr": "فقضين دينا كن قد ضمنه",
+     "ajuz": "بعزائم غلب الرقاب سوام"
+    },
+    {
+     "n": 16,
+     "sadr": "من خيل تغلب عزة و تكرما",
+     "ajuz": "مثل الليوث بساحة الآنام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0034",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 34",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "يا حار لا تجهل على أشياخنا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا حار لا تجهل على أشياخنا",
+     "ajuz": "إنا ذوو السورات و الأحلام"
+    },
+    {
+     "n": 2,
+     "sadr": "منا إذا بلغ الصبي فطامه",
+     "ajuz": "سائس الأمور وحارب الأقوام"
+    },
+    {
+     "n": 3,
+     "sadr": "قتلوا كليبا ثم قالوا أربعوا",
+     "ajuz": "كذبوا و رب الحل و الإحرام"
+    },
+    {
+     "n": 4,
+     "sadr": "حتى نبيد قبيلة و قبيلة",
+     "ajuz": "قهرا ونفلق بالسيوف الهام"
+    },
+    {
+     "n": 5,
+     "sadr": "و يقمن ربات الخدور حواسرا",
+     "ajuz": "يمسحن عرض ذوائب الأيتام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0035",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 35",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "كل قتيل في كليب حلام",
+    "source_meter_hint": "رجز تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كل قتيل في كليب حلام",
+     "ajuz": "حتى ينال القتل آل همام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0036",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 36",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "قتيل ما قتيل المرء عمرو"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قتيل ما قتيل المرء عمرو",
+     "ajuz": "وجساس بن مرة ذي صريم"
+    },
+    {
+     "n": 2,
+     "sadr": "أصاب فؤاده بأصم لدن",
+     "ajuz": "فلم يعطف هناك على حميم"
+    },
+    {
+     "n": 3,
+     "sadr": "فإن غدا وبعد غد لوهن",
+     "ajuz": "لأمر ما يقام له عظيم"
+    },
+    {
+     "n": 4,
+     "sadr": "جسيما ما بكيت به كليبا",
+     "ajuz": "إذا ذكر الفعال من الجسيم"
+    },
+    {
+     "n": 5,
+     "sadr": "سأشرب كأسها صرفا و أسقي",
+     "ajuz": "بكأس غير منطقة مليم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0037",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 37",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "أنكحها فقدها الأراقم في"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أنكحها فقدها الأراقم في",
+     "ajuz": "جنب و كان الخباء من أدم"
+    },
+    {
+     "n": 2,
+     "sadr": "لو بأبا نين جاء يخطبها",
+     "ajuz": "ضرج ما أنف خاطب بدم"
+    },
+    {
+     "n": 3,
+     "sadr": "أصبحت لا منفسا أصبت و لا",
+     "ajuz": "أبت كريما حرا من الندم"
+    },
+    {
+     "n": 4,
+     "sadr": "هان على تغلب بما لقيت",
+     "ajuz": "أخت بني المالكين من جشم"
+    },
+    {
+     "n": 5,
+     "sadr": "ليسوا بأكفائنا الكرام ولا",
+     "ajuz": "يغنون من عيلة و لا عدم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0038",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 38",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "خلع الملوك و سار تحت لوائه",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "خلع الملوك و سار تحت لوائه",
+     "ajuz": "شجر العرى و عراعر الأقوام"
+    },
+    {
+     "n": 2,
+     "sadr": "إنا لنضرب بالصوارم هامها",
+     "ajuz": "ضرب القدار نقيعة القدام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0039-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 39",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "كنا نغار على العواتق أن ترى",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كنا نغار على العواتق أن ترى",
+     "ajuz": "بالأمس خارجة عن الأوطان"
+    },
+    {
+     "n": 2,
+     "sadr": "فخرجن حين ثوى كليب حسرا",
+     "ajuz": "مستيقنات بعده بهوان"
+    },
+    {
+     "n": 3,
+     "sadr": "فترى الكواعب كالظباء عواطلا",
+     "ajuz": "إذ حان مصرعه من الأكفان"
+    },
+    {
+     "n": 4,
+     "sadr": "يخمشن من أدم الوجوه حواسرا",
+     "ajuz": "من بعده ويعدن بالأزمان"
+    },
+    {
+     "n": 5,
+     "sadr": "متسلبات نكدهن وقد ورى",
+     "ajuz": "أجوافهن بحرقة و رواني"
+    },
+    {
+     "n": 6,
+     "sadr": "و يقلن من للمستضيق إذا دعا",
+     "ajuz": "أم من لخضب عوالي المران"
+    },
+    {
+     "n": 7,
+     "sadr": "أم لا تسار بالجزور إذا غدا",
+     "ajuz": "ريح يقطع معقد الأشطان"
+    },
+    {
+     "n": 8,
+     "sadr": "أم من لاسباق الديات و جمعها",
+     "ajuz": "ولفادحات نوائب الحدثان"
+    },
+    {
+     "n": 9,
+     "sadr": "كان الذخيرة للزمان فقد أتى",
+     "ajuz": "فقدانه و أخل ركن مكاني"
+    },
+    {
+     "n": 10,
+     "sadr": "يا لهف نفسي من زمان فاجع",
+     "ajuz": "ألقى علي بكلكل وجران"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0039-c2",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 39",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "كنا نغار على العواتق أن ترى",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "بمصيبة لا تستقال جليلة",
+     "ajuz": "غلبت عزاء القوم وللشبان"
+    },
+    {
+     "n": 12,
+     "sadr": "هدت حصونا كن قبل ملاوذا",
+     "ajuz": "لذوي الكهول معا والنسوان"
+    },
+    {
+     "n": 13,
+     "sadr": "أضحت و أضحى سورها من بعده",
+     "ajuz": "متهدم الأركان و البنيان"
+    },
+    {
+     "n": 14,
+     "sadr": "فابكين سيد قومه واندبنه",
+     "ajuz": "شدت عليه قباطي الأكفان"
+    },
+    {
+     "n": 15,
+     "sadr": "و ابكين للأيتام لما أقحطوا",
+     "ajuz": "و ابكين عند تخاذل الجيران"
+    },
+    {
+     "n": 16,
+     "sadr": "و ابكين مصرع جيده متزملا",
+     "ajuz": "بدمائه فلذاك ما أبكاني"
+    },
+    {
+     "n": 17,
+     "sadr": "فلأتركن به قبائل تغلب",
+     "ajuz": "قتلى بكل قرارة و مكان"
+    },
+    {
+     "n": 18,
+     "sadr": "قتلى تعاورها النسور أكفها",
+     "ajuz": "ينهشنها و حواجل الغربان"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0040",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 40",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "لو أن خيلي أدركتك وجدتهم",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لو أن خيلي أدركتك وجدتهم",
+     "ajuz": "مثل الليوث بستر غب عرين"
+    },
+    {
+     "n": 2,
+     "sadr": "و لأوردن الخيل بطن أراكة",
+     "ajuz": "و لأقضين بفعل ذاك ديوني"
+    },
+    {
+     "n": 3,
+     "sadr": "و لأقتلن حجاحجا من بكركم",
+     "ajuz": "ولأبكين بها جفون عيون"
+    },
+    {
+     "n": 4,
+     "sadr": "حتى تظل الحاملات مخافة",
+     "ajuz": "من وقعنا يقذفن كل جنين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0041",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 41",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "لو كان ناه لابن حية زاجرا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لو كان ناه لابن حية زاجرا",
+     "ajuz": "لنهاه ذا عن وقعة السلان"
+    },
+    {
+     "n": 2,
+     "sadr": "يوم لنا كانت رئاسة أهله",
+     "ajuz": "دون القبائل من بني عدنان"
+    },
+    {
+     "n": 3,
+     "sadr": "غضبت معد غثها و سمينها",
+     "ajuz": "فيه ممالاة على غسان"
+    },
+    {
+     "n": 4,
+     "sadr": "فأزالهم عنا كليب بطعنة",
+     "ajuz": "في عمر بابل من بني قحطان"
+    },
+    {
+     "n": 5,
+     "sadr": "و لقد مضى عنها ابن حية مدبرا",
+     "ajuz": "تحت العجاجة والحتوف دوان"
+    },
+    {
+     "n": 6,
+     "sadr": "لما رآنا بالكلاب كأننا",
+     "ajuz": "أسد ملاوثة على خفان"
+    },
+    {
+     "n": 7,
+     "sadr": "ترك التي سحبت عليه ذيولها",
+     "ajuz": "تحت العجاج بذلة وهوان"
+    },
+    {
+     "n": 8,
+     "sadr": "ونجا بمهجته وأسلم قومه",
+     "ajuz": "متسربلين رواعف المران"
+    },
+    {
+     "n": 9,
+     "sadr": "يمشون في حلق الحديد كأنهم",
+     "ajuz": "جرب الجمال طلين بالقطران"
+    },
+    {
+     "n": 10,
+     "sadr": "نعم الفوارس لا فوارس مذحج",
+     "ajuz": "يوم الهياج ولا بنو همدان"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0042",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 42",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "هزموا العداة بكل أسمر مارن"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هزموا العداة بكل أسمر مارن",
+     "ajuz": "و مهند مثل الغدير يماني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0043",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 43",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "كل قتيل في كليب حلان",
+    "source_meter_hint": "رجز تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كل قتيل في كليب حلان",
+     "ajuz": "حتى ينال القتل آل شيبان"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0044",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 44",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "كليب لا خير في الدنيا ومن فيها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كليب لا خير في الدنيا ومن فيها",
+     "ajuz": "إن أنت خليتها في من يخليها"
+    },
+    {
+     "n": 2,
+     "sadr": "كليب أي فتى عز ومكرمة",
+     "ajuz": "تحت السفاسف إذ يعلوك سافيها"
+    },
+    {
+     "n": 3,
+     "sadr": "نعى النعاة كليبا لي فقلت لهم",
+     "ajuz": "مادت بنا الأرض أم مادت رواسيها"
+    },
+    {
+     "n": 4,
+     "sadr": "ليت السماء على من تحتها وقعت",
+     "ajuz": "وحالت الأرض فانجابت بمن فيها"
+    },
+    {
+     "n": 5,
+     "sadr": "أضحت منازل بالسلان قد درست",
+     "ajuz": "تبكي كليبا و لم تفزع أقاصيها"
+    },
+    {
+     "n": 6,
+     "sadr": "الحزم والعزم كانا من صنيعته",
+     "ajuz": "ما كل آلائه يا قوم أحصيها"
+    },
+    {
+     "n": 7,
+     "sadr": "القائد الخيل تردي في أعنتها",
+     "ajuz": "زهوا إذا الخيل بحت في تعاديها"
+    },
+    {
+     "n": 8,
+     "sadr": "الناحر الكوم ما ينفك يطعمها",
+     "ajuz": "والواهب المئة الحمرا براعيها"
+    },
+    {
+     "n": 9,
+     "sadr": "من خيل تغلب ما تلقى أسنتها",
+     "ajuz": "إلا وقد خضبتها من أعاديها"
+    },
+    {
+     "n": 10,
+     "sadr": "قد كان يصحبها شعواء مشعلة",
+     "ajuz": "تحت العجاجة معقودا نواصيها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuhalhilIbnRabica.Diwan.JK007529/p0045",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان المهلهل بن ربيعة، القصيدة 45",
+    "poet": "المهلهل بن ربيعة",
+    "opening": "تكون أولها في حين كرتها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.JK007529-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تكون أولها في حين كرتها",
+     "ajuz": "و أنت بالكر يوم الكر حاميها"
+    },
+    {
+     "n": 2,
+     "sadr": "حتى تكسر شزرا في نحورهم",
+     "ajuz": "زرق الأسنة إذ تروى صواديها"
+    },
+    {
+     "n": 3,
+     "sadr": "أمست و قد أوحشت جرد ببلقعة",
+     "ajuz": "للوحش منها مقيل في مراعيها"
+    },
+    {
+     "n": 4,
+     "sadr": "ينفرن عن أم هامات الرجال بها",
+     "ajuz": "والحرب يفترس الأقران صاليها"
+    },
+    {
+     "n": 5,
+     "sadr": "يهزهون من الخطي مدمجة",
+     "ajuz": "كمتا أنابيبها زرقا عواليها"
+    },
+    {
+     "n": 6,
+     "sadr": "نرمي الرماح بأيدينا فنوردها",
+     "ajuz": "بيضا ونصدرها حمرا أعاليها"
+    },
+    {
+     "n": 7,
+     "sadr": "يا رب يوم يكون الناس في رهج",
+     "ajuz": "به تراني على نفسي مكاويها"
+    },
+    {
+     "n": 8,
+     "sadr": "مستقدما غصصا للحرب مقتحما",
+     "ajuz": "نارا أهيجها حينا وأطفيها"
+    },
+    {
+     "n": 9,
+     "sadr": "لا أصلح الله منا من يصالحكم",
+     "ajuz": "ما لاحت الشمس في أعلى مجاريها"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0001#1",
+   "kind": "poem",
+   "display": "تنجد حلفا آمنا فأمنته … وإن جديرا أن يكون ويكذبا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0002#1",
+   "kind": "poem",
+   "display": "عجبت أبناؤنا من فعلنا … إذ نبيع الخيل بالمعزى اللجاب",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0002#2",
+   "kind": "poem",
+   "display": "علموا أن لدينا عقبة … غير ما قال صعير بن كلاب",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0002#3",
+   "kind": "poem",
+   "display": "إنما كانت بنا موصولة … أكل الناس بها أحرى النهاب",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#1",
+   "kind": "poem",
+   "display": "أن في الصدر من كليب شجونا … هاجسات نكأن منه الجراحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#2",
+   "kind": "poem",
+   "display": "أنكرتني حليلتي إذ رأتني … كاسف اللون لا أطيق المزاحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#3",
+   "kind": "poem",
+   "display": "ولقد كنت إذ أرجل رأسي … ما أبالي الإفساد و الإصلاحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#4",
+   "kind": "poem",
+   "display": "بئس من عاش في الحياة شقيا … كاسف اللون هائما ملتاحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#5",
+   "kind": "poem",
+   "display": "يا خليلي ناديا لي كليبا … و اعلما أنه ملاق كفاحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#6",
+   "kind": "poem",
+   "display": "يا خليلي ناديا لي كليبا … واعلما أنه هائما ملتاحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#7",
+   "kind": "poem",
+   "display": "يا خليلي ناديا لي كليبا … قبل أن تبصر العيون الصباحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#8",
+   "kind": "poem",
+   "display": "لم نر الناس مثلنا يوم سرنا … نسلب الملك غدوة و رواحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#9",
+   "kind": "poem",
+   "display": "وضربنا بمرهفات عتاق … تترك الهدم فوقهن صياحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#10",
+   "kind": "poem",
+   "display": "ترك الدار ضيفنا وتولى … عذر الله ضيفنا يوم راحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#11",
+   "kind": "poem",
+   "display": "ذهب الدهر بالسماحة منا … يا أذى الدهر كيف ترضى الجماحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#12",
+   "kind": "poem",
+   "display": "ويح أمي و ويحها لقتيل … من بني تغلب وويحا وواحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#13",
+   "kind": "poem",
+   "display": "يا قتيلا نماه فرع كريم … فقده قد أشاب مني المساحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0003#14",
+   "kind": "poem",
+   "display": "كيف أسلو عن البكاء و قومي … قد تفانوا فكيف أرجو الفلاحا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0004#1",
+   "kind": "poem",
+   "display": "إني وجدت زهيرا في مآثرهم … شبه الليوث إذا استأسدتهم أسدوا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0005#1",
+   "kind": "poem",
+   "display": "أكثرت قتل بني بكر بربهم … حتى بكيت وما يبكي لهم أحد",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0005#2",
+   "kind": "poem",
+   "display": "آليت بالله لا أرضى بقتلهم … حتى أبهرج بكرا أينما وجدوا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0006#1",
+   "kind": "poem",
+   "display": "لو كنت أقتل جن الخابلين كما … أقتل بكرا لأضحى الجن قد نفدا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0007#1",
+   "kind": "poem",
+   "display": "دعيني فما في اليوم مصحى لشارب … ولا في غد ما أقرب اليوم من غد",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0007#2",
+   "kind": "poem",
+   "display": "دعيني فإني في سمادير سكرة … بها جل همي و استبان تجلدي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0007#3",
+   "kind": "poem",
+   "display": "فإن يطلع الصبح المنير فإنني … سأغدوا الهوينا غير وان مفرد",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0007#4",
+   "kind": "poem",
+   "display": "و أصبح بكرا غارة صيليمة … ينال لظاها كل شيخ وأمرد",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0008#1",
+   "kind": "poem",
+   "display": "فقتلا بتقتيل و عقرا بعقركم … جزاء العطاس لا يموت من اثأر",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#1",
+   "kind": "poem",
+   "display": "أهاج قذاء عيني الإذكار … هدوا فالدموع لها انحدار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#2",
+   "kind": "poem",
+   "display": "وصار الليل مشتملا علينا … كأن الليل ليس له نهار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#3",
+   "kind": "poem",
+   "display": "وبت أراقب الجوزاء حتى … تقارب من أوائلهها انحدار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#4",
+   "kind": "poem",
+   "display": "أصرف مقلتي في إثر قوم … تباينت البلاد بهم فغاروا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#5",
+   "kind": "poem",
+   "display": "و أبكي و النجوم مطلعات … كأن لم تحوها عني البحار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#6",
+   "kind": "poem",
+   "display": "على من لو نعيت وكان حيا … لقاد الخيل يحجبها الغبار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#7",
+   "kind": "poem",
+   "display": "دعوتك يا كليب فلم تجبني … و كيف يجيبني البلد القفار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#8",
+   "kind": "poem",
+   "display": "أجبني يا كليب خلاك ذم … ضنينات النفوس لها مزار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#9",
+   "kind": "poem",
+   "display": "أجبني يا كليب خلاك ذم … لقد فجعت بفارسها نزار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#10",
+   "kind": "poem",
+   "display": "سقاك الغيث إنك غيثا … ويسرا حين يلتمس اليسار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#11",
+   "kind": "poem",
+   "display": "أبت عيناي بعدك أن تكفا … كأن غضا القتاد لها شفار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#12",
+   "kind": "poem",
+   "display": "و إنك كنت تحلم عن رجال … و تعفو عنهم و لك اقتدار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#13",
+   "kind": "poem",
+   "display": "و تمنع أن يمسهم لسان … مخافة من يجير و لا يجار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#14",
+   "kind": "poem",
+   "display": "وكنت أعد قربي منك ربحا … إذا ما عدت الربح التجار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#15",
+   "kind": "poem",
+   "display": "فلا تبعد فكل سوف يلقى … شعوبا يستدير بها المدار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#16",
+   "kind": "poem",
+   "display": "يعيش المرء عند بني أبيه … و يوشك أن يصير بحيث صاروا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#17",
+   "kind": "poem",
+   "display": "أرى طول الحياة و قد تولى … كما قد يسلب الشيء المعار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#18",
+   "kind": "poem",
+   "display": "كأني إذ نعى الناعي كليبا … تطاير بين جنبي الشرار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#19",
+   "kind": "poem",
+   "display": "فدرت و قد عشي بصري عليه … كما دارت بشاربها العقار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#20",
+   "kind": "poem",
+   "display": "سألت الحي أين دفنتموه … فقالوا لي بسفح الحي دار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#21",
+   "kind": "poem",
+   "display": "فسرت إليه من بلدي حثيثا … وطار النوم وامتنع القرار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#22",
+   "kind": "poem",
+   "display": "وحادت ناقتي عن ظل قبر … ثوى فيه المكارم والفخار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#23",
+   "kind": "poem",
+   "display": "لدى أوطان أروع لم يشنه … ولم يحدث له في الناس عار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#24",
+   "kind": "poem",
+   "display": "أتغدوا يا كليب معي إذا ما … جبان القوم أنجاه الفرار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#25",
+   "kind": "poem",
+   "display": "أتغدوا يا كليب معي إذا ما … خلوق القوم يشحذها الشفار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#26",
+   "kind": "poem",
+   "display": "أقول لتغلب و العز فيها … أثيروها لذلكم انتصار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#27",
+   "kind": "poem",
+   "display": "تتابع إخوتي و مضوا لأمر … عليه تتابع القوم الحسار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#28",
+   "kind": "poem",
+   "display": "خذ العهد الأكيد علي عمري … بتركي كل ما حوت الديار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#29",
+   "kind": "poem",
+   "display": "وهجري الغانيات وشرب كأس … ولبسي جبة لاتستعار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0009#30",
+   "kind": "poem",
+   "display": "و لست بخالع درعي و سيفي … إلى أن يخلع الليل النهار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0010#1",
+   "kind": "poem",
+   "display": "وإلا أن تبيد سراة بكر … فلا يبقى لها أبدا أثار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0011#1",
+   "kind": "poem",
+   "display": "يا لبكر أنشروا لي كليبا … يا لبكر أين أين الفرار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0011#2",
+   "kind": "poem",
+   "display": "يا لبكر فاظعنوا أو فحلوا … صرح الشر و بان السرار",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0012#1",
+   "kind": "poem",
+   "display": "أنادي بركب الموت للموت غلسوا … فإن تلاع العمق بالموت درت",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#1",
+   "kind": "poem",
+   "display": "أليلتنا بذي حسم أنيري … إذا أنت انقضيت فلا تحوري",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#2",
+   "kind": "poem",
+   "display": "فإن يك بالذنائب طال ليلي … فقد أبكي من الليل القصير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#3",
+   "kind": "poem",
+   "display": "وأنقذني بياض الصبح منها … لقد أنقذت من شر كبير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#4",
+   "kind": "poem",
+   "display": "كأن كواكب الجوزاء عود … معطفة على ربع كسير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#5",
+   "kind": "poem",
+   "display": "كأن الفرقدين يدا بغيض … ألح على إفاضته قميري",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#6",
+   "kind": "poem",
+   "display": "أرقت و صاحبي بجنوب شعب … لبرق في تهامة مستطير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#7",
+   "kind": "poem",
+   "display": "فلو نبش المقابر عن كليب … فيعلم بالذنائب أي زير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#8",
+   "kind": "poem",
+   "display": "بيوم الشعثمين أقر عينا … وكيف لقاء من تحت القبور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#9",
+   "kind": "poem",
+   "display": "و أني قد تركت بواردات … بجيرا في دم مثل العبير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#10",
+   "kind": "poem",
+   "display": "هتكت به بيوت بني عباد … وبعض الغشم أشفى للصدور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#11",
+   "kind": "poem",
+   "display": "على أن ليس يوفى من كليب … إذا برزت مخبأة الخدور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#12",
+   "kind": "poem",
+   "display": "وهمام بن مرة قد تركنا … عليه القشعمان من النسور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#13",
+   "kind": "poem",
+   "display": "ينوء بصدره و الرمح فيه … ويخلجه خدب كالبعير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#14",
+   "kind": "poem",
+   "display": "قتيل ما قتيل المرء عمرو … وجساس بن مرة ذو ضرير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#15",
+   "kind": "poem",
+   "display": "كأن التابع المسكين فيها … أجير في حدابات الوقير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#16",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا خاف المغار من المغير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#17",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا طرد اليتيم عن الجزور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#18",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا ما ضيم جار المستجير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#19",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا ضاقت رحيبات الصدور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#20",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا خاف المخوف من الثغور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#21",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا طالت مقاساة الأمور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#22",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا هبت رياح الزمهرير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#23",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا وثب المثار على المثير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#24",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا عجز الغني عن الفقير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#25",
+   "kind": "poem",
+   "display": "على أن ليس عدلا من كليب … إذا هتف المثوب بالعشير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#26",
+   "kind": "poem",
+   "display": "تسائلني أميمة عن أبيها … وما تدري أميمة عن ضمير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#27",
+   "kind": "poem",
+   "display": "فلا و أبي أميمة ما أبوها … من النعم المؤثل والجزور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#28",
+   "kind": "poem",
+   "display": "و لكنا طعنا القوم طعنا … على الأثباج منهم و النحور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#29",
+   "kind": "poem",
+   "display": "نكب القوم للأذقان صرعى … ونأخذ بالترائب والصدور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#30",
+   "kind": "poem",
+   "display": "فلولا الريح أسمع من بحجر … صليل البيض تقرع بالذكور",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#31",
+   "kind": "poem",
+   "display": "فدى لبني شقيقة يوم جاءوا … كاسد الغاب لجت في الزئير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#32",
+   "kind": "poem",
+   "display": "غداة كأننا و بني أبينا … بجنب عنيزة رحيا مدير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#33",
+   "kind": "poem",
+   "display": "كأن الجدي جدي بنات نعش … يكب على اليدين بمستدير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#34",
+   "kind": "poem",
+   "display": "وتخبو الشعريان إلى سهيل … يلوح كقمة الجبل الكبير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#35",
+   "kind": "poem",
+   "display": "وكانوا قومنا فبغوا علينا … فقد لاقاهم لفح السعير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0013#36",
+   "kind": "poem",
+   "display": "تظل الطير عاكفة عليهم … كأن الخيل تنضح بالعبير",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0014#1",
+   "kind": "poem",
+   "display": "وادي الأحص لقد سقاك من العدى … فيض الدموع بأهله الدعس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0015#1",
+   "kind": "poem",
+   "display": "نبئت أن النار بعدك أوقدت … و استب بعدك يا كليب المجلس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0015#2",
+   "kind": "poem",
+   "display": "و تكلموا في أمر كل عظيمة … لو كنت شاهدهم بها لم ينبسوا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0015#3",
+   "kind": "poem",
+   "display": "و إذا تشاء رأيت وجها واضحا … وذراع باكية عليها برنس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0015#4",
+   "kind": "poem",
+   "display": "تبكي عليك و لست لائم حرة … تأسى عليك بعبرة وتنفس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0016#1",
+   "kind": "poem",
+   "display": "شفيت نفسي وقومي من سراتهم … يوم الصعاب ووادي حاربى ماس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0016#2",
+   "kind": "poem",
+   "display": "من لم يكن قد شفى نفسا بقتلهم … مني فذاق الذي ذاقوا من الباس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#1",
+   "kind": "poem",
+   "display": "من مبلغ بكرا و آل أبيهم … عني مغلغلة الردي الأقعس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#2",
+   "kind": "poem",
+   "display": "وقصيدة شعواء باق نورها … تبلى الجبال وأثرها لم يطمس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#3",
+   "kind": "poem",
+   "display": "أكليب إن النار بعدك أخمدت … و نسيت بعدك طيبات المجلس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#4",
+   "kind": "poem",
+   "display": "أكليب من يحمي العشيرة كلها … أو من يكر على الخميس الأشوس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#5",
+   "kind": "poem",
+   "display": "من للأرامل واليتامى والحمى … والسيف والرمح الدقيق الأملس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#6",
+   "kind": "poem",
+   "display": "و لقد شفيت النفس من سرواتهم … بالسيف في يوم الذنيب الأغبس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#7",
+   "kind": "poem",
+   "display": "إن القبائل أضرمت من جمعنا … يوم الذنائب حر موت أحمس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0017#8",
+   "kind": "poem",
+   "display": "فالإنس قد ذلت لنا وتقاصرت … و الجن من وقع الحديد الملبس",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#1",
+   "kind": "poem",
+   "display": "لما نعى الناعي كليبا أظلمت … شمس النهار فما تريد طلوعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#2",
+   "kind": "poem",
+   "display": "قتلوا كليبا ثم قالوا أرتعوا … كذبوا لقد منعوا الجياد رتوعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#3",
+   "kind": "poem",
+   "display": "كلا وأنصاب لنا عادية … معبودة قد قطعت تقطيعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#4",
+   "kind": "poem",
+   "display": "حتى أبيد قبيلة و قبيلة … و قبيلة و قبيلتين جميعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#5",
+   "kind": "poem",
+   "display": "وتذوق حتفا آل بكر كلها … ونهد منها سمكها المرفوعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#6",
+   "kind": "poem",
+   "display": "حتى نرى أوصالهم وجماجما … منهم عليها الخامعات وقوعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#7",
+   "kind": "poem",
+   "display": "و نرى سباع الطير تنقر أعينا … وتجر أعضاء لهم وضلوعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#8",
+   "kind": "poem",
+   "display": "والمشرفية لا تعرج عنهم … ضربا يقد مغافرا ودروعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0018#9",
+   "kind": "poem",
+   "display": "والخيل تقتحم الغبار عوابسا … يوم الكريهة ما يردن رجوعا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0019#1",
+   "kind": "poem",
+   "display": "ولما رأى العمق قدامه … ولما رأى عمرا والمنيفا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0020#1",
+   "kind": "poem",
+   "display": "فجاءوا يهرعون وهم أسارى … يقودهم على رغم الأنوف",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#1",
+   "kind": "poem",
+   "display": "جارت بنو بكر ولم يعدلوا … والمرء قد يعرف قصد الطريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#2",
+   "kind": "poem",
+   "display": "حلت ركاب البغي من وائل … في رهط جساس ثقال الوسوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#3",
+   "kind": "poem",
+   "display": "يا أيها الجاني على قومه … ما لم يكن كان له بالخليق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#4",
+   "kind": "poem",
+   "display": "جناية لم يدر ما كنهها … جان ولم يضح لها بالمطيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#5",
+   "kind": "poem",
+   "display": "كقاذف يوما بأجرامه … في هوة ليس لها من طريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#6",
+   "kind": "poem",
+   "display": "من شاء ولى النفس في مهمة … ضنك و لكن من له بالمضيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#7",
+   "kind": "poem",
+   "display": "إن ركوب البحر ما لم يكن … ذا مصدر من تهلكات الغريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#8",
+   "kind": "poem",
+   "display": "ليس لمن لم يعد في بغيه … عداية تخريق ريح خريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#9",
+   "kind": "poem",
+   "display": "كمن تعدى بغيه قومه … طار إلى رب اللواء الخفوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#10",
+   "kind": "poem",
+   "display": "إلى رئيس الناس و المرتجى … لعقدة الشد ورتق الفتوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#11",
+   "kind": "poem",
+   "display": "من عرفت يوم خزازى له … عليا معد عند جبذ الوثوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#12",
+   "kind": "poem",
+   "display": "إذ أقبلت حمير في جمعها … ومذحج كالعارض المستحيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#13",
+   "kind": "poem",
+   "display": "و جمع همدان لهم لجبة … و راية تهوي هوي الأنوف",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#14",
+   "kind": "poem",
+   "display": "فقلد الأمر بنو هاجر … منهم رئيسا كالحسام العتيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#15",
+   "kind": "poem",
+   "display": "مضطلعا بالأمر يسموله … في يوم لا يستاغ حلق بريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#16",
+   "kind": "poem",
+   "display": "ذاك وقد عن لهم عارض … كجنح ليل في سماء البروق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#17",
+   "kind": "poem",
+   "display": "تلمع لمع الطير راياته … على أواذي لج بحر عميق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#18",
+   "kind": "poem",
+   "display": "فاحتل أوزارهم إزره … برأي محمود عليهم شفيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#19",
+   "kind": "poem",
+   "display": "وقد علتهم هفوة هبوة … ذات هياج كلهيب الحريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#20",
+   "kind": "poem",
+   "display": "فانفرجت عن وجهه مسفرا … منبلجا مثل انبلاج الشروق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#21",
+   "kind": "poem",
+   "display": "فذاك لا يوفي به مثله … ولست تلقي مثله في فريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#22",
+   "kind": "poem",
+   "display": "قل لبني ذهل يردونه … أو يصبروا للصيلم الخنفقيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#23",
+   "kind": "poem",
+   "display": "فقد ترويتم وما ذقتم … توبيله فاعترفوا بالمذوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#24",
+   "kind": "poem",
+   "display": "أبلغ بني شيبان عنا فقد … أضرمتم نيران حرب عقوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#25",
+   "kind": "poem",
+   "display": "لا يرقأ الدهر لها عاتك … إلا على أنفاس نجلا تفوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#26",
+   "kind": "poem",
+   "display": "ستحمل الراكب منها على … سيساء حدبير من الشرنوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#27",
+   "kind": "poem",
+   "display": "أي امريء ضرجتم ثوبه … بعاتك من دمه كالخلوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#28",
+   "kind": "poem",
+   "display": "سيد سادات إذا ضمهم … معظم أمر يوم بؤس وضيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#29",
+   "kind": "poem",
+   "display": "لم يك كالسيد في قومه … بل ملك دين له بالحقوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#30",
+   "kind": "poem",
+   "display": "تنفرج الظلماء عن وجهه … كالليل ولى عن صديح أنيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#31",
+   "kind": "poem",
+   "display": "إن نحن لم نثأر به فاشحذوا … شفاركم منا لحز الحلوق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#32",
+   "kind": "poem",
+   "display": "ذبحا كذبح الشاة لا تتقي … ذابحها إلا بشخب العروق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#33",
+   "kind": "poem",
+   "display": "أصبح ما بين بني وائل … منقطع الحبل بعيد الصديق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#34",
+   "kind": "poem",
+   "display": "غدا نساقي فاعلموا بيننا … أرماحنا من عاتك كالرحيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#35",
+   "kind": "poem",
+   "display": "من كل مغوار الضحى بهمة … شمردل من فوق طرف عتيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#36",
+   "kind": "poem",
+   "display": "سعاليا تحمل من تغلب … أشباه جن كليوث الطريق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0021#37",
+   "kind": "poem",
+   "display": "ليس أخوكم تاركا وتره … دون تقضي وتره بالمفيق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#1",
+   "kind": "poem",
+   "display": "طفلة ما ابنة المجلل بيضا … ء لعوب لذيذة في العناق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#2",
+   "kind": "poem",
+   "display": "فاذهبي ما إليك غير بعيد … لا يؤاتي العناق من في الوثاق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#3",
+   "kind": "poem",
+   "display": "ضربت نحرها إلي و قالت … يا عديا لقد وقتك الأواقي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#4",
+   "kind": "poem",
+   "display": "ما أرجي في العيش بعد نداما … ي أراهم سقوا بكأس حلاق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#5",
+   "kind": "poem",
+   "display": "بعد عمرو وعامر وحيي … وربيع الصدوف وابني عناق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#6",
+   "kind": "poem",
+   "display": "وامرئ القيس ميت يوم أودى … ثم خلى علي ذات العراقي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#7",
+   "kind": "poem",
+   "display": "وكليب شم الفوارس إذ حم … م رماه الكماة بالإتفاق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#8",
+   "kind": "poem",
+   "display": "إن تحت الاحجار جدا ولينا … و خصيما ألد ذا معلاق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#9",
+   "kind": "poem",
+   "display": "حية في الوجار أربد لا تن … فع منه السليم نفثة راق",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#10",
+   "kind": "poem",
+   "display": "لست أرجو لذة العيش ما … أزمت أجلاد قد بساقي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0022#11",
+   "kind": "poem",
+   "display": "جللوني جلد حوب فقد … جعلوا نفسي عند التراقي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#1",
+   "kind": "poem",
+   "display": "إن تحت الأحجار حزما وعزما … وقتيلا من الأراقم كهلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#2",
+   "kind": "poem",
+   "display": "قتلته ذهل فلست براض … أو نبيد الحيين قيسا وذهلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#3",
+   "kind": "poem",
+   "display": "و يطير الحريق منا شرارا … فينال الشرار قيسا و ذهلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#4",
+   "kind": "poem",
+   "display": "قد قتلنا به ولا ثأر فيه … أو تعم السيوف شيبان قتلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#5",
+   "kind": "poem",
+   "display": "ذهب الصلح أو تردوا كليبا … أو تحلوا على الحكومة حلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#6",
+   "kind": "poem",
+   "display": "ذهب الصلح أو تردوا كليبا … أو أذيق الغداة شيبان ثكلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#7",
+   "kind": "poem",
+   "display": "ذهب الصلح أو تردوا كليبا … أو تنال العداة هونا و ذلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#8",
+   "kind": "poem",
+   "display": "ذهب الصلح أو تردوا كليبا … أو تذوقوا الوبال وردا ونهلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#9",
+   "kind": "poem",
+   "display": "ذهب الصلح أو تردوا كليبا … أو تميلوا عن الحلائل عزلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0023#10",
+   "kind": "poem",
+   "display": "أو أرى القتل قد تقاضى رجالا … لم يميلوا عن السفاهة جهلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0024#1",
+   "kind": "poem",
+   "display": "إن تحت الأحجار والترب منه … لدفينا علا علاء وجلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0024#2",
+   "kind": "poem",
+   "display": "عز و الله يا كليب علينا … أن ترى هامتي دهانا وكحلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#1",
+   "kind": "poem",
+   "display": "بات ليلي بالأنعمين طويلا … أرقب النجم ساهرا لن يزولا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#2",
+   "kind": "poem",
+   "display": "كيف أمدي و لا يزاول قتيل … من بني وائل ينادي قتيلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#3",
+   "kind": "poem",
+   "display": "أزجر العين أن تبكي الطلولا … إن في الصدر من كليب غليلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#4",
+   "kind": "poem",
+   "display": "إن في الصدر حاجة لن تقضى … ما دعا في الغضون داع هديلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#5",
+   "kind": "poem",
+   "display": "كيف أنساك يا كليب و لما … أقض حزنا ينوبني وغليلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#6",
+   "kind": "poem",
+   "display": "أيها القلب أنجز اليوم نحبا … من بني الحصن إذ غدوا وذخولا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#7",
+   "kind": "poem",
+   "display": "كيف يبكي الطلول من هو رهن … بطعان الأنام جيلا فجيلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#8",
+   "kind": "poem",
+   "display": "أنبضوا معجس القسي وأبرق … نا كما توعد الفحول الفحولا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#9",
+   "kind": "poem",
+   "display": "و صبرنا تحت البوارق حتى … ركدت فيهم السيوف طويلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0025#10",
+   "kind": "poem",
+   "display": "لم يطيقوا أن ينزلوا و نزلنا … وأخو الحرب من أطاق النزولا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0026#1",
+   "kind": "poem",
+   "display": "ليس مثلي يخبر الناس عن آ … بائهم قتلوا و ينسى القتالا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0026#2",
+   "kind": "poem",
+   "display": "لم أرم عرصة الكتيبة حتى ان … تعل الورد من دماء نعالا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0026#3",
+   "kind": "poem",
+   "display": "عرفته رماح بكر فما يأ … خذن إلا لباته والقذالا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0026#4",
+   "kind": "poem",
+   "display": "غلبونا و لا محالة يوما … يقلب الدهر ذاك حالا فحالا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0027#1",
+   "kind": "poem",
+   "display": "غنيت دارنا تهامة في الده … ر و فيها بنو معد حلولا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0027#2",
+   "kind": "poem",
+   "display": "فتساقوا كأسا أمرت عليهم … بينهم يقتل العزيز الذليلا",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#1",
+   "kind": "poem",
+   "display": "رماك الله من بغل … بمشحوذ من النبل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#2",
+   "kind": "poem",
+   "display": "أما تبلغني أهلك … م أو تبلغني أهلي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#3",
+   "kind": "poem",
+   "display": "أكل الدهر مركوب … ء نعلو كل ذي فضل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#4",
+   "kind": "poem",
+   "display": "وقد قلت ولم أعدل … كلاما غير ذي هزل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#5",
+   "kind": "poem",
+   "display": "ألا أبلغ بني بكر … رجالا من بني ذهل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#6",
+   "kind": "poem",
+   "display": "و أبلغ سالفا حلوى … إلى قارعة النخل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#7",
+   "kind": "poem",
+   "display": "بدأتم قومكم بالغد … ر والعدوان والقتل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#8",
+   "kind": "poem",
+   "display": "قتلتم سيد الناس … ومن ليس بذي مثل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#9",
+   "kind": "poem",
+   "display": "وقلتم كفؤه رجل … و ليس الراس كالرجل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#10",
+   "kind": "poem",
+   "display": "و ليس الرجل الماجد م … مثل الرجل النذل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#11",
+   "kind": "poem",
+   "display": "فتى كان كألف من … ذوي الإنعام والفضل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#12",
+   "kind": "poem",
+   "display": "لقد جئتم بها دهما … ء كالحية في الجذل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#13",
+   "kind": "poem",
+   "display": "وقد جئتم بها شعوا … ء شابت مفرق الطفل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#14",
+   "kind": "poem",
+   "display": "و قد كنت أخا لهو … فاصبحت أخا شغل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#15",
+   "kind": "poem",
+   "display": "ألا يا عاذلي أقصر … لحاك الله من عذل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#16",
+   "kind": "poem",
+   "display": "رجال ليس في حرج … لهم مثل و لا شكل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#17",
+   "kind": "poem",
+   "display": "بما قدم جساس … لهم من سيئ الفعل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0028#18",
+   "kind": "poem",
+   "display": "سأجزي رهط جساس … كحذو النعل بالنعل",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#1",
+   "kind": "poem",
+   "display": "هل عرفت الغداة من أطلال … رهن ريح وديمة مهطال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#2",
+   "kind": "poem",
+   "display": "يستبين الحليم فيها رسوما … دارسات كصنعة العمال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#3",
+   "kind": "poem",
+   "display": "قد رآها وأهلها أهل صدق … لا يريدون نية الارتحال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#4",
+   "kind": "poem",
+   "display": "يا لقومي للوعة البلبال … و لقتل الكماة و الأبطال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#5",
+   "kind": "poem",
+   "display": "ولعين تبادر الدمع منها … لكليب إذ فاقها بانهمال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#6",
+   "kind": "poem",
+   "display": "لكليب إذ الرياح عليه … ناسفات التراب بالأذيال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#7",
+   "kind": "poem",
+   "display": "إنني زائر جموعا لبكر … بينهم حارث يريد نضالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#8",
+   "kind": "poem",
+   "display": "قد شفيت الغليل من آل بكر … أل شيبان بين عم و خال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#9",
+   "kind": "poem",
+   "display": "كيف صبري وقد قتلتم كليبا … و شقيتم بقتله في الخوالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#10",
+   "kind": "poem",
+   "display": "فلعمري لأقتلن بكليب … كل قيل يسمى من الأقيال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#11",
+   "kind": "poem",
+   "display": "ولعمري لقد وطئت بني بكر … بما قد جنوه وطء النعال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#12",
+   "kind": "poem",
+   "display": "لم أدع غير أكلب و نساء … و إماء حواطب و عيال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#13",
+   "kind": "poem",
+   "display": "فاشربوا ما وردتم الآن منا … و اصدروا خاسرين عن شر حال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#14",
+   "kind": "poem",
+   "display": "زعم القوم أننا جار سوء … كذب القوم عندنا في المقال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#15",
+   "kind": "poem",
+   "display": "لم ير الناس مثلنا يوم سرنا … نسلب الملك بالرماح الطوال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#16",
+   "kind": "poem",
+   "display": "يوم سرنا إلى قبائل عوف … بجموع زهاؤها كالجبال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#17",
+   "kind": "poem",
+   "display": "بينهم مالك وعمرو وعوف … و عقيل و صالح بن هلال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#18",
+   "kind": "poem",
+   "display": "لم يقم سيف حارث بقتال … أسلم الوالدات في الأثقال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#19",
+   "kind": "poem",
+   "display": "صدق الجار إننا قد قتلنا … بقبال النعال رهط الرجال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#20",
+   "kind": "poem",
+   "display": "لا تمل القتال يا ابن عباد … صبر النفس إنني غير سال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#21",
+   "kind": "poem",
+   "display": "يا خليلي قربا اليوم مني … كل ورد و أدهم صهال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#22",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … لكليب الذي أشاب قذالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#23",
+   "kind": "poem",
+   "display": "قربا مربط المشههر مني … واسألاني ولا تطيلا سؤالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#24",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … سوف تبدو لنا ذوات الحجال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#25",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … إن قولي مطابق لفعالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#26",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … لكليب فداه عمي وخالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#27",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … لأعتناق الكماة والأبطال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#28",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … سوف أصلي نيران آل بلال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#29",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … إن تلاقت رجالهم ورجالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#30",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … طال ليلي وأقصرت عذالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#31",
+   "kind": "poem",
+   "display": "قربا مربط المهر مني … يا لبكر وأين منكم وصالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#32",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … لنضال إذا أرادوا نضالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#33",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … لقتيل سفته ريح الشمال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#34",
+   "kind": "poem",
+   "display": "قربا مربط المشهر مني … مع رمح مثقف عسال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#35",
+   "kind": "poem",
+   "display": "قربا مربط المهر مني … قرباه وقربا سربالي",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#36",
+   "kind": "poem",
+   "display": "ثم قولا لكل كهل وناش … من بني بكر جردوا للقتال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#37",
+   "kind": "poem",
+   "display": "قد ملكناكم فكونوا عبيدا … مالكم عن ملاكنا من مجال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#38",
+   "kind": "poem",
+   "display": "وخذوا حذركم وشدوا وجدوا … و اصبروا للنزال بعد النزال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#39",
+   "kind": "poem",
+   "display": "فلقد أصبحت جمائع بكر … مثل عاد إذ مزقت في الرمال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#40",
+   "kind": "poem",
+   "display": "يا كليبا أجب لدعوة داع … موجع القلب دائم البلبال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#41",
+   "kind": "poem",
+   "display": "فلقد كنت غير نكس لدى البأ … س و لا واهن و لا مكسال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#42",
+   "kind": "poem",
+   "display": "قد ذبحنا الأطفال من آل بكر … و قهرنا كماتهم بالنضال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#43",
+   "kind": "poem",
+   "display": "و كررنا عليهم و انثنينا … بسيوف تقد في الأوصال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#44",
+   "kind": "poem",
+   "display": "أسلموا كل ذات بعل و أخرى … ذات خدر غراء مثل الهلال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0029#45",
+   "kind": "poem",
+   "display": "يا لبكر فأوعدوا ما أردتم … و استطعتم فما لذا من زوال",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0030#1",
+   "kind": "poem",
+   "display": "فقلت له بؤ بامرئ لست مثله … و إن كنت قنعانا لمن يطلب الدما",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0031#1",
+   "kind": "poem",
+   "display": "أخ وحريم سيئ إن قطعته … فقطع سعود هدمها لك هادم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0031#2",
+   "kind": "poem",
+   "display": "وقفت على ثنتين إحداهما دم … وأخرى بها منا تحز الغلاصم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0031#3",
+   "kind": "poem",
+   "display": "فما أنت إلا بين هاتين غائص … وكلتاهما بحر وذو الغي نادم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0031#4",
+   "kind": "poem",
+   "display": "فمنقصة في هذه و مذلة … و شر بينكم متفاقم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0031#5",
+   "kind": "poem",
+   "display": "و كل حميم أو أخ ذي قرابة … لك اليوم حتى آخر الدهر لائم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0031#6",
+   "kind": "poem",
+   "display": "فأخر فإن الشر يحسن آخرا … وقدم فإن الحر للغيظ كاظم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0032#1",
+   "kind": "poem",
+   "display": "سأمضي له قدما ولو شاب في الذي … أهم به فيما صنعت المقادم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0032#2",
+   "kind": "poem",
+   "display": "مخافة قول أن يخالف فعله … و أن يهدم العز المشيد هادم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#1",
+   "kind": "poem",
+   "display": "أثبت مرة و السيوف شواهر … و صرفت مقدمها إلى همام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#2",
+   "kind": "poem",
+   "display": "و بني لجيم قد وطأنا وطأة … بالخيل خارجة عن الأوهام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#3",
+   "kind": "poem",
+   "display": "ورجعنا نجتنئ القنا في ضمر … مثل الذئاب سريعة الإقدام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#4",
+   "kind": "poem",
+   "display": "وسقيت تيم اللات كأسا مرة … كالنار شب وقودها بضرام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#5",
+   "kind": "poem",
+   "display": "و بيوت قيس قد وطأنا وطأة … فتركنا قيسا غير ذات مقام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#6",
+   "kind": "poem",
+   "display": "و لقد قتلت الشعثمين و مالكا … وابن المسور وابن ذات دوام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#7",
+   "kind": "poem",
+   "display": "و لقد خبطت بيوت يشكر خبطة … أخوالنا وهم بنو الأعمام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#8",
+   "kind": "poem",
+   "display": "ليست براجعة لهم أيامهم … حتى تزول شوامخ الأعلام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#9",
+   "kind": "poem",
+   "display": "قتلوا كليبا ثم قالوا أرتعوا … كذبوا و رب الحل و الإحرام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#10",
+   "kind": "poem",
+   "display": "حتى تلف كتيبة بكتيبة … و يحل أصرام على أصرام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#11",
+   "kind": "poem",
+   "display": "و تقوم ربات الخدور حواسرا … يمسحن عرض تمائم الأيتام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#12",
+   "kind": "poem",
+   "display": "حتى نرى غررا تجر وجمة … و عظام رؤس هشمت بعظام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#13",
+   "kind": "poem",
+   "display": "حتى يعض الشيخ من حسراته … مما يرى جزعا على الإبهام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#14",
+   "kind": "poem",
+   "display": "ولقد تركنا الخيل في عرصاتها … كالطير فوق معالم الأجرام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#15",
+   "kind": "poem",
+   "display": "فقضين دينا كن قد ضمنه … بعزائم غلب الرقاب سوام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0033#16",
+   "kind": "poem",
+   "display": "من خيل تغلب عزة و تكرما … مثل الليوث بساحة الآنام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0034#1",
+   "kind": "poem",
+   "display": "يا حار لا تجهل على أشياخنا … إنا ذوو السورات و الأحلام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0034#2",
+   "kind": "poem",
+   "display": "منا إذا بلغ الصبي فطامه … سائس الأمور وحارب الأقوام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0034#3",
+   "kind": "poem",
+   "display": "قتلوا كليبا ثم قالوا أربعوا … كذبوا و رب الحل و الإحرام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0034#4",
+   "kind": "poem",
+   "display": "حتى نبيد قبيلة و قبيلة … قهرا ونفلق بالسيوف الهام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0034#5",
+   "kind": "poem",
+   "display": "و يقمن ربات الخدور حواسرا … يمسحن عرض ذوائب الأيتام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0035#1",
+   "kind": "poem",
+   "display": "كل قتيل في كليب حلام … حتى ينال القتل آل همام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0036#1",
+   "kind": "poem",
+   "display": "قتيل ما قتيل المرء عمرو … وجساس بن مرة ذي صريم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0036#2",
+   "kind": "poem",
+   "display": "أصاب فؤاده بأصم لدن … فلم يعطف هناك على حميم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0036#3",
+   "kind": "poem",
+   "display": "فإن غدا وبعد غد لوهن … لأمر ما يقام له عظيم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0036#4",
+   "kind": "poem",
+   "display": "جسيما ما بكيت به كليبا … إذا ذكر الفعال من الجسيم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0036#5",
+   "kind": "poem",
+   "display": "سأشرب كأسها صرفا و أسقي … بكأس غير منطقة مليم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0037#1",
+   "kind": "poem",
+   "display": "أنكحها فقدها الأراقم في … جنب و كان الخباء من أدم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0037#2",
+   "kind": "poem",
+   "display": "لو بأبا نين جاء يخطبها … ضرج ما أنف خاطب بدم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0037#3",
+   "kind": "poem",
+   "display": "أصبحت لا منفسا أصبت و لا … أبت كريما حرا من الندم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0037#4",
+   "kind": "poem",
+   "display": "هان على تغلب بما لقيت … أخت بني المالكين من جشم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0037#5",
+   "kind": "poem",
+   "display": "ليسوا بأكفائنا الكرام ولا … يغنون من عيلة و لا عدم",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0038#1",
+   "kind": "poem",
+   "display": "خلع الملوك و سار تحت لوائه … شجر العرى و عراعر الأقوام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0038#2",
+   "kind": "poem",
+   "display": "إنا لنضرب بالصوارم هامها … ضرب القدار نقيعة القدام",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#1",
+   "kind": "poem",
+   "display": "كنا نغار على العواتق أن ترى … بالأمس خارجة عن الأوطان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#2",
+   "kind": "poem",
+   "display": "فخرجن حين ثوى كليب حسرا … مستيقنات بعده بهوان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#3",
+   "kind": "poem",
+   "display": "فترى الكواعب كالظباء عواطلا … إذ حان مصرعه من الأكفان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#4",
+   "kind": "poem",
+   "display": "يخمشن من أدم الوجوه حواسرا … من بعده ويعدن بالأزمان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#5",
+   "kind": "poem",
+   "display": "متسلبات نكدهن وقد ورى … أجوافهن بحرقة و رواني",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#6",
+   "kind": "poem",
+   "display": "و يقلن من للمستضيق إذا دعا … أم من لخضب عوالي المران",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#7",
+   "kind": "poem",
+   "display": "أم لا تسار بالجزور إذا غدا … ريح يقطع معقد الأشطان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#8",
+   "kind": "poem",
+   "display": "أم من لاسباق الديات و جمعها … ولفادحات نوائب الحدثان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#9",
+   "kind": "poem",
+   "display": "كان الذخيرة للزمان فقد أتى … فقدانه و أخل ركن مكاني",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#10",
+   "kind": "poem",
+   "display": "يا لهف نفسي من زمان فاجع … ألقى علي بكلكل وجران",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#11",
+   "kind": "poem",
+   "display": "بمصيبة لا تستقال جليلة … غلبت عزاء القوم وللشبان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#12",
+   "kind": "poem",
+   "display": "هدت حصونا كن قبل ملاوذا … لذوي الكهول معا والنسوان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#13",
+   "kind": "poem",
+   "display": "أضحت و أضحى سورها من بعده … متهدم الأركان و البنيان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#14",
+   "kind": "poem",
+   "display": "فابكين سيد قومه واندبنه … شدت عليه قباطي الأكفان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#15",
+   "kind": "poem",
+   "display": "و ابكين للأيتام لما أقحطوا … و ابكين عند تخاذل الجيران",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#16",
+   "kind": "poem",
+   "display": "و ابكين مصرع جيده متزملا … بدمائه فلذاك ما أبكاني",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#17",
+   "kind": "poem",
+   "display": "فلأتركن به قبائل تغلب … قتلى بكل قرارة و مكان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0039#18",
+   "kind": "poem",
+   "display": "قتلى تعاورها النسور أكفها … ينهشنها و حواجل الغربان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0040#1",
+   "kind": "poem",
+   "display": "لو أن خيلي أدركتك وجدتهم … مثل الليوث بستر غب عرين",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0040#2",
+   "kind": "poem",
+   "display": "و لأوردن الخيل بطن أراكة … و لأقضين بفعل ذاك ديوني",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0040#3",
+   "kind": "poem",
+   "display": "و لأقتلن حجاحجا من بكركم … ولأبكين بها جفون عيون",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0040#4",
+   "kind": "poem",
+   "display": "حتى تظل الحاملات مخافة … من وقعنا يقذفن كل جنين",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#1",
+   "kind": "poem",
+   "display": "لو كان ناه لابن حية زاجرا … لنهاه ذا عن وقعة السلان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#2",
+   "kind": "poem",
+   "display": "يوم لنا كانت رئاسة أهله … دون القبائل من بني عدنان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#3",
+   "kind": "poem",
+   "display": "غضبت معد غثها و سمينها … فيه ممالاة على غسان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#4",
+   "kind": "poem",
+   "display": "فأزالهم عنا كليب بطعنة … في عمر بابل من بني قحطان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#5",
+   "kind": "poem",
+   "display": "و لقد مضى عنها ابن حية مدبرا … تحت العجاجة والحتوف دوان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#6",
+   "kind": "poem",
+   "display": "لما رآنا بالكلاب كأننا … أسد ملاوثة على خفان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#7",
+   "kind": "poem",
+   "display": "ترك التي سحبت عليه ذيولها … تحت العجاج بذلة وهوان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#8",
+   "kind": "poem",
+   "display": "ونجا بمهجته وأسلم قومه … متسربلين رواعف المران",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#9",
+   "kind": "poem",
+   "display": "يمشون في حلق الحديد كأنهم … جرب الجمال طلين بالقطران",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0041#10",
+   "kind": "poem",
+   "display": "نعم الفوارس لا فوارس مذحج … يوم الهياج ولا بنو همدان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0042#1",
+   "kind": "poem",
+   "display": "هزموا العداة بكل أسمر مارن … و مهند مثل الغدير يماني",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0043#1",
+   "kind": "poem",
+   "display": "كل قتيل في كليب حلان … حتى ينال القتل آل شيبان",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#1",
+   "kind": "poem",
+   "display": "كليب لا خير في الدنيا ومن فيها … إن أنت خليتها في من يخليها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#2",
+   "kind": "poem",
+   "display": "كليب أي فتى عز ومكرمة … تحت السفاسف إذ يعلوك سافيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#3",
+   "kind": "poem",
+   "display": "نعى النعاة كليبا لي فقلت لهم … مادت بنا الأرض أم مادت رواسيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#4",
+   "kind": "poem",
+   "display": "ليت السماء على من تحتها وقعت … وحالت الأرض فانجابت بمن فيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#5",
+   "kind": "poem",
+   "display": "أضحت منازل بالسلان قد درست … تبكي كليبا و لم تفزع أقاصيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#6",
+   "kind": "poem",
+   "display": "الحزم والعزم كانا من صنيعته … ما كل آلائه يا قوم أحصيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#7",
+   "kind": "poem",
+   "display": "القائد الخيل تردي في أعنتها … زهوا إذا الخيل بحت في تعاديها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#8",
+   "kind": "poem",
+   "display": "الناحر الكوم ما ينفك يطعمها … والواهب المئة الحمرا براعيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#9",
+   "kind": "poem",
+   "display": "من خيل تغلب ما تلقى أسنتها … إلا وقد خضبتها من أعاديها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0044#10",
+   "kind": "poem",
+   "display": "قد كان يصحبها شعواء مشعلة … تحت العجاجة معقودا نواصيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#1",
+   "kind": "poem",
+   "display": "تكون أولها في حين كرتها … و أنت بالكر يوم الكر حاميها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#2",
+   "kind": "poem",
+   "display": "حتى تكسر شزرا في نحورهم … زرق الأسنة إذ تروى صواديها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#3",
+   "kind": "poem",
+   "display": "أمست و قد أوحشت جرد ببلقعة … للوحش منها مقيل في مراعيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#4",
+   "kind": "poem",
+   "display": "ينفرن عن أم هامات الرجال بها … والحرب يفترس الأقران صاليها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#5",
+   "kind": "poem",
+   "display": "يهزهون من الخطي مدمجة … كمتا أنابيبها زرقا عواليها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#6",
+   "kind": "poem",
+   "display": "نرمي الرماح بأيدينا فنوردها … بيضا ونصدرها حمرا أعاليها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#7",
+   "kind": "poem",
+   "display": "يا رب يوم يكون الناس في رهج … به تراني على نفسي مكاويها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#8",
+   "kind": "poem",
+   "display": "مستقدما غصصا للحرب مقتحما … نارا أهيجها حينا وأطفيها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0045#9",
+   "kind": "poem",
+   "display": "لا أصلح الله منا من يصالحكم … ما لاحت الشمس في أعلى مجاريها",
+   "source": "ديوان المهلهل بن ربيعة، المهلهل بن ربيعة (OpenITI 0001MuhalhilIbnRabica.Diwan.JK007529، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

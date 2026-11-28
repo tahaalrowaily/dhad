@@ -1,0 +1,4362 @@
+{
+ "data_version": "OpenITI/0100AH@f4686f4",
+ "tasks": [
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0001",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 1",
+    "poet": "ليلى الأخيلية",
+    "opening": "طربت وما هذا بساعة مطرب",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "طربت وما هذا بساعة مطرب",
+     "ajuz": "إلى الحي حلوا بين عاذ فجبجب"
+    },
+    {
+     "n": 2,
+     "sadr": "قديمافأمست دارهم قد تلعبت",
+     "ajuz": "بها خرقات الريح من كل ملعب"
+    },
+    {
+     "n": 3,
+     "sadr": "وكم قد رأى رائيهم ورأيته",
+     "ajuz": "بها لي من عم كريم ومن أب"
+    },
+    {
+     "n": 4,
+     "sadr": "فوارس من آل النفاضة سادة",
+     "ajuz": "ومن آل كعب سؤدد غير معقب"
+    },
+    {
+     "n": 5,
+     "sadr": "وحي حريد قد صبحنا بغارة",
+     "ajuz": "فلم يمس بيت منهم تحت كوكب"
+    },
+    {
+     "n": 6,
+     "sadr": "سننا عليهم كل جرداء شطبة",
+     "ajuz": "لجوج تباري كل أجرد شرجب"
+    },
+    {
+     "n": 7,
+     "sadr": "أجش هزيم في الخبارإذا انتحى",
+     "ajuz": "هوادي عطفيه العنان مقرب"
+    },
+    {
+     "n": 8,
+     "sadr": "لوحشيها من جانبي زفيانها",
+     "ajuz": "حفيف كخذروف الوليد المنقب"
+    },
+    {
+     "n": 9,
+     "sadr": "إذا جاش بالماء الحميم سجالها",
+     "ajuz": "نضخن به نضح البمزاد المسرب"
+    },
+    {
+     "n": 10,
+     "sadr": "فذر ذا ولكن تمنيت راكبا",
+     "ajuz": "إذا قال قولا صادقا لم يكذب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0002-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 2",
+    "poet": "ليلى الأخيلية",
+    "opening": "له ناقة عندي وساع وكورها"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "له ناقة عندي وساع وكورها",
+     "ajuz": "كلا مرفقيها عن رحاها بمجذب"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا حركتها رحلة جنحت به",
+     "ajuz": "جنوح القطاة تنتحي كل سبسب"
+    },
+    {
+     "n": 3,
+     "sadr": "جنوح قطاة الورد في عصب القطا",
+     "ajuz": "قربن مياه النهي من كل مقرب"
+    },
+    {
+     "n": 4,
+     "sadr": "فغادين بالأجزاع فوق صوائق",
+     "ajuz": "ومدفع ذات العين أعذب مشرب"
+    },
+    {
+     "n": 5,
+     "sadr": "فظلن نشاوى بالعيون كأنها",
+     "ajuz": "شروب بدت عن مرزبان محجب"
+    },
+    {
+     "n": 6,
+     "sadr": "فنالت قليلا شافيا وتعجلت",
+     "ajuz": "لنادلها بين الشباك وتنضب"
+    },
+    {
+     "n": 7,
+     "sadr": "تبيت بموماة وتصبح ثاويا",
+     "ajuz": "بها في أفاحيص الغوي المعصب"
+    },
+    {
+     "n": 8,
+     "sadr": "وضمت إلى جوف جناحا وجؤجؤا",
+     "ajuz": "وناطت قليلا في سقاء مجبب"
+    },
+    {
+     "n": 9,
+     "sadr": "إذا فترت ضرب الجناحين عاقبت",
+     "ajuz": "على شزنيها منكبا بعد منكب"
+    },
+    {
+     "n": 10,
+     "sadr": "فلما أحسا جرسها وتضورا",
+     "ajuz": "وأوبتها من ذلك المتأوب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0002-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 2",
+    "poet": "ليلى الأخيلية",
+    "opening": "له ناقة عندي وساع وكورها"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "تدلت إلى حص الرؤوس كأنها",
+     "ajuz": "كرات غلام من كساء مرنب"
+    },
+    {
+     "n": 12,
+     "sadr": "فلما انجلت عنها الدجى وسقتهما",
+     "ajuz": "صبيب سقاء نيط لما يخرب"
+    },
+    {
+     "n": 13,
+     "sadr": "غدت كنواة القسب عنها واصبحت",
+     "ajuz": "تراطنها دوية لم تعرب"
+    },
+    {
+     "n": 14,
+     "sadr": "ولي في المنى ألا يعرج راكبي",
+     "ajuz": "ويحبس عنها كل شيء مترب"
+    },
+    {
+     "n": 15,
+     "sadr": "ويفرج بواب لها عن مناخها",
+     "ajuz": "بقليده باب الرتاج المضبب"
+    },
+    {
+     "n": 16,
+     "sadr": "إذا ما أنيهت بابن مروان ناقتي",
+     "ajuz": "فليس عليها للهبانيق مركبي"
+    },
+    {
+     "n": 17,
+     "sadr": "أدلت بقربي عنده وقضى لها",
+     "ajuz": "قضاء فلم ينقض ولم يتعقب"
+    },
+    {
+     "n": 18,
+     "sadr": "فإنك بعد الله أنت أميرها",
+     "ajuz": "وقنعانها من كل خوف ومرعب"
+    },
+    {
+     "n": 19,
+     "sadr": "فتقضى فلولا أنه كل ريبة",
+     "ajuz": "وكل قليل من وعيدك مزهبي"
+    },
+    {
+     "n": 20,
+     "sadr": "إذا ما ابتغى العادي الظلوم ظلامة",
+     "ajuz": "لدي وما استجلبت للمتجلب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0003",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 3",
+    "poet": "ليلى الأخيلية",
+    "opening": "تبادر أبناء الوشاة وتبتغي"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تبادر أبناء الوشاة وتبتغي",
+     "ajuz": "لها طلبات الحق من كل مطلب"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا أدلجت حتى ترى الصبح واصلت",
+     "ajuz": "أديم نهار الشمس مالم تغيب"
+    },
+    {
+     "n": 3,
+     "sadr": "فلما رأت دار الأمير تحاوصت",
+     "ajuz": "وصوت المنادي بالأذان المثوب"
+    },
+    {
+     "n": 4,
+     "sadr": "وترجيع أصوات الخصوم يردها",
+     "ajuz": "سقوف بيوت في طمار مبوب"
+    },
+    {
+     "n": 5,
+     "sadr": "يظل لأعلاها دوي كأنه",
+     "ajuz": "ترنم قاري بيت نحال مجوب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0004",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 4",
+    "poet": "ليلى الأخيلية",
+    "opening": "معاوي لم أكد آتيك تهوي"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "معاوي لم أكد آتيك تهوي",
+     "ajuz": "برحلي رادة الأصلاب ناب"
+    },
+    {
+     "n": 2,
+     "sadr": "قريح الظهر يفرح أن يراها",
+     "ajuz": "إذا وضعتة ليتها الغراب"
+    },
+    {
+     "n": 3,
+     "sadr": "تجوب الأرض نحوك ما تأنى",
+     "ajuz": "إذا ما الأكم قنعها السراب"
+    },
+    {
+     "n": 4,
+     "sadr": "وكنت المرتجى وبك استغاثت",
+     "ajuz": "لتنعشها إذا بخل السحاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0005",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 5",
+    "poet": "ليلى الأخيلية",
+    "opening": "عقرت على أنصاب توبة مقرما",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عقرت على أنصاب توبة مقرما",
+     "ajuz": "بهيدة إذا لم تختفره أقاربه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0006",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 6",
+    "poet": "ليلى الأخيلية",
+    "opening": "أريقت جفان ابن الخليع فأصبحت",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أريقت جفان ابن الخليع فأصبحت",
+     "ajuz": "حياض الندى زالت بهن المراتب"
+    },
+    {
+     "n": 2,
+     "sadr": "فعفاته لهفى يطوفون حوله",
+     "ajuz": "كما انقض عرش البئر والورد عاصب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0007",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 7",
+    "poet": "ليلى الأخيلية",
+    "opening": "كأن فتى الفتيان توبة لم يرض",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كأن فتى الفتيان توبة لم يرض",
+     "ajuz": "قضيبا ولم يمسح بنقبة مجرب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0008",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 8",
+    "poet": "ليلى الأخيلية",
+    "opening": "دعا قابضأ والموت يخفق ظله",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "دعا قابضأ والموت يخفق ظله",
+     "ajuz": "وما قابض إذ لم يجب بنجيب"
+    },
+    {
+     "n": 2,
+     "sadr": "وآسى عبيد الله ثم ابن أمه",
+     "ajuz": "ولو شاء نجى يوم ذاك حبيبي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0009",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 9",
+    "poet": "ليلى الأخيلية",
+    "opening": "غضوب للمهامه ذات لوث",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "غضوب للمهامه ذات لوث",
+     "ajuz": "أمون الخلق سيرتها غلاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0010",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 10",
+    "poet": "ليلى الأخيلية",
+    "opening": "ألا كل ماقال الرواة وأنشدوا"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا كل ماقال الرواة وأنشدوا",
+     "ajuz": "بها غير ماقال السلولي بهرج"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0011",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 11",
+    "poet": "ليلى الأخيلية",
+    "opening": "فتى لم يزل يزداد خيرا لدن نشا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فتى لم يزل يزداد خيرا لدن نشا",
+     "ajuz": "إلى أن علاه الشيب فوق المسايح"
+    },
+    {
+     "n": 2,
+     "sadr": "تراه إذا ما الموت حل بورده",
+     "ajuz": "ضروبا على أقرانه بالصفائح"
+    },
+    {
+     "n": 3,
+     "sadr": "شجاع لدى الهيجاء ثبت مشايح",
+     "ajuz": "إذا انحاز عن أقرانه كل سابح"
+    },
+    {
+     "n": 4,
+     "sadr": "فعاش حميدا لا ذميما فعاله",
+     "ajuz": "وصولا لقرباه يرى غير كالح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0012-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 12",
+    "poet": "ليلى الأخيلية",
+    "opening": "نطرت وركن من ذقانين دونه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نطرت وركن من ذقانين دونه",
+     "ajuz": "مفاوز حوضى أي نظرة ناظر"
+    },
+    {
+     "n": 2,
+     "sadr": "لأونس إن لم يقصر الطرف عنهم",
+     "ajuz": "فلم تقصر الأخبار والطرف قاصري"
+    },
+    {
+     "n": 3,
+     "sadr": "فوارس أجلى شاؤها عن عقيرة",
+     "ajuz": "لعاقرها فيها عقيرة عاقر"
+    },
+    {
+     "n": 4,
+     "sadr": "قتيل بني عوف وأيصر دونه",
+     "ajuz": "قتيل بني عوف قتيل يحاير"
+    },
+    {
+     "n": 5,
+     "sadr": "توارده أسيافهم فكأنما",
+     "ajuz": "تصادرون عن أقطاع أبيض باتر"
+    },
+    {
+     "n": 6,
+     "sadr": "من الهندوانيات في كل قطعة",
+     "ajuz": "دم زل عن أثر من السيف ظاهر"
+    },
+    {
+     "n": 7,
+     "sadr": "أتته المنايا دون زغف حصينة",
+     "ajuz": "وأسمر خطي وخوصاء ضامر"
+    },
+    {
+     "n": 8,
+     "sadr": "على كل جرداء السراة وسابح",
+     "ajuz": "درأن بشباك الحديد زوافر"
+    },
+    {
+     "n": 9,
+     "sadr": "عوابس بعدو الثعلبية ضمرا",
+     "ajuz": "وهن شواح بالشكيم الشواجر"
+    },
+    {
+     "n": 10,
+     "sadr": "فلا يبعدنك الله ياتوب إنما",
+     "ajuz": "لقاء المنايا دارعا مثل حاسر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0012-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 12",
+    "poet": "ليلى الأخيلية",
+    "opening": "نطرت وركن من ذقانين دونه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "فإلا تك القتلى بواء فإنكم",
+     "ajuz": "ستلقون يوما ورده غير صادر"
+    },
+    {
+     "n": 12,
+     "sadr": "وإن السليل إذ يباوى قتيلكم",
+     "ajuz": "كمرحومة من عركا غير طاهر"
+    },
+    {
+     "n": 13,
+     "sadr": "فإن تكن القتلى بواء فإنكم",
+     "ajuz": "فتى ما قتلتم آل عوف بن عامر"
+    },
+    {
+     "n": 14,
+     "sadr": "فتى لا تخطاه الرفاق ولا يرى",
+     "ajuz": "لقدر عيالا دون جار مجارو"
+    },
+    {
+     "n": 15,
+     "sadr": "ولا تأخذ الكوم الجلاد رماحها",
+     "ajuz": "لتوبة في نحس الشتاء الصنابر"
+    },
+    {
+     "n": 16,
+     "sadr": "إذا ما رأته قائما بسلاحه",
+     "ajuz": "تقته الخفاف بالثقال البهازر"
+    },
+    {
+     "n": 17,
+     "sadr": "إذا لم يجد منها برسل فقصره",
+     "ajuz": "ذرى المرهفات والقلاص التواجر"
+    },
+    {
+     "n": 18,
+     "sadr": "قرى سيفه منها مشاشا وضيفه",
+     "ajuz": "سنام المهاريس السباط المشافر"
+    },
+    {
+     "n": 19,
+     "sadr": "وتوبة أخيا من فتاة حيية",
+     "ajuz": "وأجرأ من ليث بخفان خادر"
+    },
+    {
+     "n": 20,
+     "sadr": "ونعم الفتى إن كان توبة فاجرا",
+     "ajuz": "وفوق الفتى إن كان ليس بفاجر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0012-c3",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 12",
+    "poet": "ليلى الأخيلية",
+    "opening": "نطرت وركن من ذقانين دونه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "فتى ينهل الحاجات ثم يعلها",
+     "ajuz": "فيطلعها عنه ثنايا المصادر"
+    },
+    {
+     "n": 22,
+     "sadr": "كأن فتى الفتيان توبة لم ينخ",
+     "ajuz": "قلائص يفحصن الحصا بالكراكر"
+    },
+    {
+     "n": 23,
+     "sadr": "ولم يبن أبرادا عتاقا لفتية",
+     "ajuz": "كرام ويرحل قبل فيء الهواجر"
+    },
+    {
+     "n": 24,
+     "sadr": "ولم يتجل الصبح عنه وبطنه",
+     "ajuz": "لطيف كطي السب ليس بحادر"
+    },
+    {
+     "n": 25,
+     "sadr": "فتى كان للمولى سناء ورفعة",
+     "ajuz": "وللطارق الساري قرى غير باسر"
+    },
+    {
+     "n": 26,
+     "sadr": "ولم يدع يوما للحفاظ وللندا",
+     "ajuz": "وللحرب يرمى نارها بالشرائر"
+    },
+    {
+     "n": 27,
+     "sadr": "وللبازل الكوماء يرغو حوارها",
+     "ajuz": "وللخيل تعدو بالماة المساعر"
+    },
+    {
+     "n": 28,
+     "sadr": "كأنك لم تقطع فلاة ولم تنخ",
+     "ajuz": "قلاصا لدى فأو من الأرض غائر"
+    },
+    {
+     "n": 29,
+     "sadr": "وتصبح بموماة كأن صريفها",
+     "ajuz": "صريف خطاطيف الصرى في المحاور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0013",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 13",
+    "poet": "ليلى الأخيلية",
+    "opening": "طوت نفها عنا كلاب وى سدت"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "طوت نفها عنا كلاب وى سدت",
+     "ajuz": "بنا أجهليها بين غاو وشاعر"
+    },
+    {
+     "n": 2,
+     "sadr": "وقد كان أن تقول سراتهم",
+     "ajuz": "لعا لأخينا عاليا غير عائر"
+    },
+    {
+     "n": 3,
+     "sadr": "ودوية قفر يحار بها القطا",
+     "ajuz": "تخطيتها بالناعجات الضوامر"
+    },
+    {
+     "n": 4,
+     "sadr": "فتالله تبني بيتها أم عاصم",
+     "ajuz": "على مثله أخرى الليالي الغوابر"
+    },
+    {
+     "n": 5,
+     "sadr": "فليس شهاب الحرب توبة بعدها",
+     "ajuz": "بغاز ولاغاد بركب مسافر"
+    },
+    {
+     "n": 6,
+     "sadr": "وقد كان طلاع النجاد وبين الل",
+     "ajuz": "فآنست خيلا بالرقي مغيرة"
+    },
+    {
+     "n": 7,
+     "sadr": "وقد كان قبل الحادثات إذا انتحى",
+     "ajuz": "وسائق أو مغبوطة لم يغادر"
+    },
+    {
+     "n": 8,
+     "sadr": "وكنت إذا مولاك خاف ظلامة",
+     "ajuz": "دعاك ولم يهتف سواك بناصر"
+    },
+    {
+     "n": 9,
+     "sadr": "فإن يك عبدالله آسى ابن أمه",
+     "ajuz": "وآب بأسلاب الكمي المغاور"
+    },
+    {
+     "n": 10,
+     "sadr": "وكان كذات البو تضرب عنده",
+     "ajuz": "سباعا وقد ألقينه في الجراجر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0014",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 14",
+    "poet": "ليلى الأخيلية",
+    "opening": "فإنك قد فارقته لك عاذرا"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فإنك قد فارقته لك عاذرا",
+     "ajuz": "وأنى لحي عذر من في المقابر"
+    },
+    {
+     "n": 2,
+     "sadr": "فأقسمت أبكي بعد توبة هالكا",
+     "ajuz": "واحفل من نالت صروف المقادر"
+    },
+    {
+     "n": 3,
+     "sadr": "على مثل هما م ولابن مطرف",
+     "ajuz": "لتبك البواكي أو لبشر بن عامر"
+    },
+    {
+     "n": 4,
+     "sadr": "غلامان كانا استوردا كل سورة",
+     "ajuz": "من المجد ثم استوثقا في المصادر"
+    },
+    {
+     "n": 5,
+     "sadr": "ربيعي حيا كانا يفيض نداهما",
+     "ajuz": "على كل مغمور نداه وغامر"
+    },
+    {
+     "n": 6,
+     "sadr": "كأن سنا ناريهما كل شتوة",
+     "ajuz": "سنا البرق يبدو للعيون النواظر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0015",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 15",
+    "poet": "ليلى الأخيلية",
+    "opening": "أياعين بكي توبة ابن حمير",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أياعين بكي توبة ابن حمير",
+     "ajuz": "بسح كفيض الجدول المتفجر"
+    },
+    {
+     "n": 2,
+     "sadr": "لتبك عليه من خفاجة نسوة",
+     "ajuz": "بماء شؤون العبرة المتحدر"
+    },
+    {
+     "n": 3,
+     "sadr": "سمعن بهيجا أرهقت فذكرنه",
+     "ajuz": "ولا يبعث الأحزان مثل التذكر"
+    },
+    {
+     "n": 4,
+     "sadr": "كأن فتى الفتيان توبة لم يسر",
+     "ajuz": "بنجد ولم يطلع مع المتغور"
+    },
+    {
+     "n": 5,
+     "sadr": "ولم يرد الماء السدام إذا بدا",
+     "ajuz": "سنا الصبح في بادي الحواشي منور"
+    },
+    {
+     "n": 6,
+     "sadr": "ولم يغلب الخصم الضجاج ويملأال",
+     "ajuz": "جفان سديفا يوم نكباء صرصر"
+    },
+    {
+     "n": 7,
+     "sadr": "ولم يعل بالجرد الجياد يقودها",
+     "ajuz": "بسرة بين الأشمسات فايصر"
+    },
+    {
+     "n": 8,
+     "sadr": "وصحراء موماة يحار بها القطا",
+     "ajuz": "قطعت على هول الجنان بمنسر"
+    },
+    {
+     "n": 9,
+     "sadr": "يقودون قبا كالسراحين لاحها",
+     "ajuz": "سراهم وسير الراكب المتهجر"
+    },
+    {
+     "n": 10,
+     "sadr": "فلما بدت أرض العدو سقيتها",
+     "ajuz": "مجاج بقيات المزاد المقير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0016",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 16",
+    "poet": "ليلى الأخيلية",
+    "opening": "ولما أهابوا بالنهاب حويتها"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ولما أهابوا بالنهاب حويتها",
+     "ajuz": "بخاظى البضيع كره غير أعسر"
+    },
+    {
+     "n": 2,
+     "sadr": "ممر ككر الأندري مثابر",
+     "ajuz": "إذا ما ونين مهلب الشد محضر"
+    },
+    {
+     "n": 3,
+     "sadr": "فألوت باعناق طوار وراعها",
+     "ajuz": "صلاصل بيض سابغ وسنور"
+    },
+    {
+     "n": 4,
+     "sadr": "ألم تر أن العبد يقتل ربه",
+     "ajuz": "فيظهر جد العبد من غير مظهر"
+    },
+    {
+     "n": 5,
+     "sadr": "قتلتم فتى لا يسقط الروع رمحه",
+     "ajuz": "إذا الخيل جالت في قنا متكسر"
+    },
+    {
+     "n": 6,
+     "sadr": "فيا توب للهيجا وياتوب للندى",
+     "ajuz": "ويا توب للمستنبح المتنور"
+    },
+    {
+     "n": 7,
+     "sadr": "ألا رب مكروب أجبت ونائل",
+     "ajuz": "بذلت ومعروف لديك ومنكر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0017",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 17",
+    "poet": "ليلى الأخيلية",
+    "opening": "كم هاتف بك من باك وباكية",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كم هاتف بك من باك وباكية",
+     "ajuz": "يا توب للضف إذ تدعى وللجار"
+    },
+    {
+     "n": 2,
+     "sadr": "وتوب للخصم إن جاروا وإن عدلوا",
+     "ajuz": "وبدلوا الأمر تقضا بعد إمرار"
+    },
+    {
+     "n": 3,
+     "sadr": "إن يصدروا الأمر تطلعه موارده",
+     "ajuz": "أو يوردوا الأمر تحلله بإصدار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0018",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 18",
+    "poet": "ليلى الأخيلية",
+    "opening": "أقسمت أرثي بعد توبة هالكا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أقسمت أرثي بعد توبة هالكا",
+     "ajuz": "وأحفل من دارت عليه الدوائر"
+    },
+    {
+     "n": 2,
+     "sadr": "لعمرك مابالموت عار على الفتى",
+     "ajuz": "إذا لم تصبه في الحياة المعاير"
+    },
+    {
+     "n": 3,
+     "sadr": "وما أحد حي وإن عاش سالما",
+     "ajuz": "بأخلد ممن غيبته المقابر"
+    },
+    {
+     "n": 4,
+     "sadr": "ومن كان مما يحدث الدهر جازعا",
+     "ajuz": "فلا بد يوما أن يرى وهو صابر"
+    },
+    {
+     "n": 5,
+     "sadr": "وليس لذي عيش عن الموت مقصر",
+     "ajuz": "وليس على الأيام والدهر غابر"
+    },
+    {
+     "n": 6,
+     "sadr": "ولا الحي مما يحدث الدهر معتب",
+     "ajuz": "ولا الميت إن لم يصبر الحي ناشر"
+    },
+    {
+     "n": 7,
+     "sadr": "وكل شباب أو جديد غلى بلى",
+     "ajuz": "وكل امرىء يوما إلى الله صائر"
+    },
+    {
+     "n": 8,
+     "sadr": "وكل قريني إلفة لتفرق",
+     "ajuz": "شتاتا وإن ضنا وطال التعاشر"
+    },
+    {
+     "n": 9,
+     "sadr": "ولكنما أخثى عليه قبيلة",
+     "ajuz": "أخا الحرب إن دارت عليك الدوائر"
+    },
+    {
+     "n": 10,
+     "sadr": "فآليت لا أنفك أبكيك ما دعت",
+     "ajuz": "على فنن ورقاء أو طار طائرث"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0019",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 19",
+    "poet": "ليلى الأخيلية",
+    "opening": "إن كنت تبغي أبا بكر فإنهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن كنت تبغي أبا بكر فإنهم",
+     "ajuz": "بكل ساحة قوم منهم أثر"
+    },
+    {
+     "n": 2,
+     "sadr": "نعمى وبؤسى بآفاق البلاد فما",
+     "ajuz": "أعداؤهم منهم ولا قدروا"
+    },
+    {
+     "n": 3,
+     "sadr": "والعالمون إذا ما الأمر ضاقهم",
+     "ajuz": "أنى يحاول فيه الورد والصدر"
+    },
+    {
+     "n": 4,
+     "sadr": "و خترت آل أبي بكر لحاجتنا",
+     "ajuz": "وكان فيهم لمن يختارهم خير"
+    },
+    {
+     "n": 5,
+     "sadr": "وما اتهمت بني جزء بظنته",
+     "ajuz": "وما أساءوا وما ضاع الذي خطروا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0020",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 20",
+    "poet": "ليلى الأخيلية",
+    "opening": "لعمرك ما الهجران أن تشحط النوى",
+    "source_meter_hint": "طويل ms"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لعمرك ما الهجران أن تشحط النوى",
+     "ajuz": "ولكنما الهجران ما غيب القبر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0021",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 21",
+    "poet": "ليلى الأخيلية",
+    "opening": "شم العرانين أسماط نعالهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "شم العرانين أسماط نعالهم",
+     "ajuz": "بيض السراويل لم يعلق بها الغمر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0022",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 22",
+    "poet": "ليلى الأخيلية",
+    "opening": "لزاز حروب يكره القوم درأه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لزاز حروب يكره القوم درأه",
+     "ajuz": "ويمشي غلى الأقران بالسيف يخطر"
+    },
+    {
+     "n": 2,
+     "sadr": "مطل على أعدائه يحذرونه",
+     "ajuz": "كما يحذر اليث الهزيل الغضنفر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0023",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 23",
+    "poet": "ليلى الأخيلية",
+    "opening": "مهفهف الكشح والسربال منخرق",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "مهفهف الكشح والسربال منخرق",
+     "ajuz": "عنه القميص لسير الليل محتقر"
+    },
+    {
+     "n": 2,
+     "sadr": "لا يأمن الناس ممساه ومصبحه",
+     "ajuz": "في كل فج وإن لم يغز ينتظر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0024",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 24",
+    "poet": "ليلى الأخيلية",
+    "opening": "علي تقاهادائما وفجورها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "علي تقاهادائما وفجورها",
+     "ajuz": "ائما وفجورها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0025",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 25",
+    "poet": "ليلى الأخيلية",
+    "opening": "رموها بأثواب خفاف فلا ترى",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "رموها بأثواب خفاف فلا ترى",
+     "ajuz": "لها شبها إلا النعام المنفرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0026",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 26",
+    "poet": "ليلى الأخيلية",
+    "opening": "نحن الأخايل ما يزال غلامنا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نحن الأخايل ما يزال غلامنا",
+     "ajuz": "حتى يدب على العصا مذكورا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0027",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 27",
+    "poet": "ليلى الأخيلية",
+    "opening": "لتبك العذارى من خفاجة كلها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لتبك العذارى من خفاجة كلها",
+     "ajuz": "شتاء وصيفا دائبات ومربعا"
+    },
+    {
+     "n": 2,
+     "sadr": "على ناشىء نال المكارم كلها",
+     "ajuz": "فما انفك حتى أحرز المجد أجمعا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0028",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 28",
+    "poet": "ليلى الأخيلية",
+    "opening": "جزى الله خيرا والجزاء بكفه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جزى الله خيرا والجزاء بكفه",
+     "ajuz": "فتى من عقيل ساد غير مكلف"
+    },
+    {
+     "n": 2,
+     "sadr": "فتى كانت الدنيا تهون بأسرها",
+     "ajuz": "عليه ولا ينفك جم التصرف"
+    },
+    {
+     "n": 3,
+     "sadr": "ينال عليات الأمور بهونة",
+     "ajuz": "إذا هي أعيت كل خرق مشرف"
+    },
+    {
+     "n": 4,
+     "sadr": "هو الذوب بل أري الخلايا شبيهه",
+     "ajuz": "بدرياقة من خمر بيسان قرقف"
+    },
+    {
+     "n": 5,
+     "sadr": "فيا توب مافي العيش خير ولاندى",
+     "ajuz": "يعد وقد أمسيت في ترب نفنف"
+    },
+    {
+     "n": 6,
+     "sadr": "ومانلت منك النصف حتى ارتمت بك",
+     "ajuz": "المنايا بسهم صائب الوقع أعجف"
+    },
+    {
+     "n": 7,
+     "sadr": "فياالف ألف كنت حيا مسلما",
+     "ajuz": "لألقاك مثل القسور المتطرف"
+    },
+    {
+     "n": 8,
+     "sadr": "كما كنت إذ كنت المنحى من الردى",
+     "ajuz": "غذا الخيل جالت بالقنا المتقصف"
+    },
+    {
+     "n": 9,
+     "sadr": "وكم من لهيف محجر قدأجبته",
+     "ajuz": "بأبيض قطاع الضريبة مرهف"
+    },
+    {
+     "n": 10,
+     "sadr": "فأنقذته والموت يحرق نابه",
+     "ajuz": "عليه ولم يطعن ولم يتسيف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0029",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 29",
+    "poet": "ليلى الأخيلية",
+    "opening": "أنيخت لدى باب ابن مروان ناقتي",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أنيخت لدى باب ابن مروان ناقتي",
+     "ajuz": "ثلاثا لها عند النتاج صريف"
+    },
+    {
+     "n": 2,
+     "sadr": "يطيف بها فتيانه كل ليلة",
+     "ajuz": "بنيرين مئران الجبال وريف"
+    },
+    {
+     "n": 3,
+     "sadr": "غلام تلقى سؤددا وهو ناشىء",
+     "ajuz": "فآتت به رحب الذراع أليف"
+    },
+    {
+     "n": 4,
+     "sadr": "بقيل كتحبير اليماني ونائل",
+     "ajuz": "إذا قلبت دون العطاء كفوف"
+    },
+    {
+     "n": 5,
+     "sadr": "ورحنا كأنا نمتطي اخدرية",
+     "ajuz": "حلي بجنبى ثادق وجفيف"
+    },
+    {
+     "n": 6,
+     "sadr": "أرن عليها قاربا وانتحت له",
+     "ajuz": "مبرة ارساغ اليدين زروف"
+    },
+    {
+     "n": 7,
+     "sadr": "تهادي خجوجا خدد الجري لحمه",
+     "ajuz": "فلا جحشها بالصيف فهي خروف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0030",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 30",
+    "poet": "ليلى الأخيلية",
+    "opening": "دعاك فلا من أنفس القوم أنتم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "دعاك فلا من أنفس القوم أنتم",
+     "ajuz": "ولا نسب من قيس عيلان يعرف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0031",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 31",
+    "poet": "ليلى الأخيلية",
+    "opening": "أبعد عثمان ترجو الخير أمته",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أبعد عثمان ترجو الخير أمته",
+     "ajuz": "وكان آمن من يمشي على ساق"
+    },
+    {
+     "n": 2,
+     "sadr": "خليفة الله أعطاهم وخولهم",
+     "ajuz": "ماكان من ذهب جم وأوراق"
+    },
+    {
+     "n": 3,
+     "sadr": "فلا تكذب بوعد الله وارض به",
+     "ajuz": "قد قدر الله ما كل امرىء لاق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0032",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 32",
+    "poet": "ليلى الأخيلية",
+    "opening": "تخلى عن أبي حرب فولى",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تخلى عن أبي حرب فولى",
+     "ajuz": "بهيدة قابض قبل القتال"
+    },
+    {
+     "n": 2,
+     "sadr": "ونجى قابض ورد سبوح",
+     "ajuz": "يمر كأنه مريخ غال"
+    },
+    {
+     "n": 3,
+     "sadr": "نفخت به اليمين فظل يهوي",
+     "ajuz": "هوي الصقر في يوم الظلال"
+    },
+    {
+     "n": 4,
+     "sadr": "فجاء كأنما يهوي لنحب",
+     "ajuz": "طويل المتن مرتفع القذال"
+    },
+    {
+     "n": 5,
+     "sadr": "ألما أن رايت الخيل تردى",
+     "ajuz": "تباري بالخدود شبا العوالي"
+    },
+    {
+     "n": 6,
+     "sadr": "على زبد القوائم أعوجي",
+     "ajuz": "حثيث الركض منكفت القوالي"
+    },
+    {
+     "n": 7,
+     "sadr": "حباك به ولم يجد بك لما",
+     "ajuz": "راك محارفا صمن الشمال"
+    },
+    {
+     "n": 8,
+     "sadr": "فإنك لو ركضت خلاك ذم",
+     "ajuz": "وفارقك ابن عمك غير قال"
+    },
+    {
+     "n": 9,
+     "sadr": "ألم تعلم جزاك الله شرا",
+     "ajuz": "بأن الموت منهاة الرجال"
+    },
+    {
+     "n": 10,
+     "sadr": "فتضرب ضربة يسمو إليها",
+     "ajuz": "حديث القوم في الرفق العجال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0033",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 33",
+    "poet": "ليلى الأخيلية",
+    "opening": "فلا وأبيك يا ابن أبي عقيل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فلا وأبيك يا ابن أبي عقيل",
+     "ajuz": "يبلك بعدها عندي بلال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0034",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 34",
+    "poet": "ليلى الأخيلية",
+    "opening": "ولنعم الفتى ياتوب كنت إذا التقت",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ولنعم الفتى ياتوب كنت إذا التقت",
+     "ajuz": "صدور العالي واستشال الأسافل"
+    },
+    {
+     "n": 2,
+     "sadr": "ونعم الفتى ياتوب كنت ولم تكن",
+     "ajuz": "لتسبق يوما كنت فيه تحاول"
+    },
+    {
+     "n": 3,
+     "sadr": "ونعم التفى ياتوب كنت لخائف",
+     "ajuz": "أتاك لكي يحمي ونعم الجامل"
+    },
+    {
+     "n": 4,
+     "sadr": "ونعم الفتى ياتوب جارا وصاحبا",
+     "ajuz": "ونعم الفتى ياتوب حين تفاضل"
+    },
+    {
+     "n": 5,
+     "sadr": "لعمري لأنت المرء ابكي لفقده",
+     "ajuz": "بجد ولو لامت عليه العواذل"
+    },
+    {
+     "n": 6,
+     "sadr": "لعمري لنت المرء أبكي لفقده",
+     "ajuz": "ويكثر تسهيدي له لا أوائل"
+    },
+    {
+     "n": 7,
+     "sadr": "لعمري لأنت المرء أبكي لفقده",
+     "ajuz": "ولو لام فيه ناقص الرأي جاهل"
+    },
+    {
+     "n": 8,
+     "sadr": "لعمري لأنت المرء أبكي لفقده",
+     "ajuz": "إذا كثرت بالملحمين التلاتل"
+    },
+    {
+     "n": 9,
+     "sadr": "أبى لك ذم الناس ياتوب كلما",
+     "ajuz": "ذكرت أمور محكمات كوامل"
+    },
+    {
+     "n": 10,
+     "sadr": "أبى لك ذم الناس يا توب كلما",
+     "ajuz": "ذكرت سماح حين تأوي الأرامل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0035",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 35",
+    "poet": "ليلى الأخيلية",
+    "opening": "فلا يبعدنك الله ياتوب إنما"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فلا يبعدنك الله ياتوب إنما",
+     "ajuz": "لقيت حمام الموت والموت عاجل"
+    },
+    {
+     "n": 2,
+     "sadr": "ولايبعدنك الله ياتوب إنها",
+     "ajuz": "كذاك المنايا عاجلات وآجل"
+    },
+    {
+     "n": 3,
+     "sadr": "ولايبعدنك الله ياتوب والتقت",
+     "ajuz": "عليك الغوادي المدجنات الهواطل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0036",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 36",
+    "poet": "ليلى الأخيلية",
+    "opening": "أتاني من الأنباء أن عشيرة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أتاني من الأنباء أن عشيرة",
+     "ajuz": "بشوران يزجون المطي المنعلا"
+    },
+    {
+     "n": 2,
+     "sadr": "يروح ويغدو وفدهم بصحيفة",
+     "ajuz": "ليستجلدوا لي ساء ذلك معملا"
+    },
+    {
+     "n": 3,
+     "sadr": "على غير جرم غير أن قلت عنهم",
+     "ajuz": "يعيش أبوهم في ذراه مغفلا"
+    },
+    {
+     "n": 4,
+     "sadr": "وأعمى أتاه باحجاز نثاهم",
+     "ajuz": "وكان بأطراف الجبال فأسهلا"
+    },
+    {
+     "n": 5,
+     "sadr": "فجاءبه أصحابه يحملونه",
+     "ajuz": "غلى خير حي آخرين وأولا"
+    },
+    {
+     "n": 6,
+     "sadr": "إذا صدرت ورادهم عن حياضهم",
+     "ajuz": "تغادر نهبا للزكاة معقلا"
+    },
+    {
+     "n": 7,
+     "sadr": "تنافر سوارا إلى المجد والعلى",
+     "ajuz": "وأقسم حقا غن فعلت ليفعلا"
+    },
+    {
+     "n": 8,
+     "sadr": "بمجد إذا المرء اللئيم أراده",
+     "ajuz": "هوى دونه في مثبل ثم عضلا"
+    },
+    {
+     "n": 9,
+     "sadr": "وهل أنت إن كان الهجاء محرما",
+     "ajuz": "وفي غيره فضل لمن كان فصلا"
+    },
+    {
+     "n": 10,
+     "sadr": "لنا تامك دون السماء وأصله",
+     "ajuz": "مقيم طوال الدهر لن يتحلحلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0037",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 37",
+    "poet": "ليلى الأخيلية",
+    "opening": "وماكان مجد في أناس علمته"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وماكان مجد في أناس علمته",
+     "ajuz": "من الناس غلا مجدنا كان أولا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0038",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 38",
+    "poet": "ليلى الأخيلية",
+    "opening": "أنابغ لم تنبغ ولم تك أولا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أنابغ لم تنبغ ولم تك أولا",
+     "ajuz": "وكنت صنيا بين صدين مجهلا"
+    },
+    {
+     "n": 2,
+     "sadr": "أنابغ إن تنبغ بلؤمك لا تجد",
+     "ajuz": "للؤمك إلاوسسط جعدة مجعلا"
+    },
+    {
+     "n": 3,
+     "sadr": "أعيرتني داء بأمك مثله",
+     "ajuz": "وأي جواد لا يقال له هلا"
+    },
+    {
+     "n": 4,
+     "sadr": "وما كنت وقاذفت جل عشيرتي",
+     "ajuz": "لأذكر قعبي حارز قد تثملا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0039",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 39",
+    "poet": "ليلى الأخيلية",
+    "opening": "وذي حاجة قلنا له لاتبح بها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وذي حاجة قلنا له لاتبح بها",
+     "ajuz": "فليس إليها ما حييت سبيل"
+    },
+    {
+     "n": 2,
+     "sadr": "لنا صاحب لا ينبغي أن نخونه",
+     "ajuz": "وانت لأخرى فارغ وحليل"
+    },
+    {
+     "n": 3,
+     "sadr": "تخالك تهوى غيرها فأنها",
+     "ajuz": "لها من تظنيها عليك دليل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0040",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 40",
+    "poet": "ليلى الأخيلية",
+    "opening": "بعيد الثرى لا يبلغ القوم قعره",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بعيد الثرى لا يبلغ القوم قعره",
+     "ajuz": "الد ملد يغلب الحق باطله"
+    },
+    {
+     "n": 2,
+     "sadr": "غذا حل ركب في ذراه وظله",
+     "ajuz": "ليمنعهم مما تخاف نوازله"
+    },
+    {
+     "n": 3,
+     "sadr": "حماهم بنصل السيف من كل فادح",
+     "ajuz": "يخافونه حتى تموت خصائله"
+    },
+    {
+     "n": 4,
+     "sadr": "معاذ غلهي كان والله سيدا",
+     "ajuz": "جوادا على العلات جمأ نوافله"
+    },
+    {
+     "n": 5,
+     "sadr": "أغر خفاجيا يرى البخل سبة",
+     "ajuz": "تحلب كفاه الندى وأنامله"
+    },
+    {
+     "n": 6,
+     "sadr": "عفيفا بعيد الهم صلبا قناته",
+     "ajuz": "جميلا محياه قليلا غوائله"
+    },
+    {
+     "n": 7,
+     "sadr": "وكان إذا ما الضيف أرغى بعيره",
+     "ajuz": "لديه أتاه نيله وفواضله"
+    },
+    {
+     "n": 8,
+     "sadr": "وقدعلم الجوع الذي بات ساريا",
+     "ajuz": "على الضيف والجيران أنك قاتله"
+    },
+    {
+     "n": 9,
+     "sadr": "وانك رحب الباع ياتوب بالقرى",
+     "ajuz": "إذا مالئيم القوم ضاقت منازله"
+    },
+    {
+     "n": 10,
+     "sadr": "يبيت قرير العين من بات جاره",
+     "ajuz": "ويضحي بخير ضيفه ومنازله"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0041",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 41",
+    "poet": "ليلى الأخيلية",
+    "opening": "أتته المنايا حين تم تمامه"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أتته المنايا حين تم تمامه",
+     "ajuz": "وأقصرع عنه كل قرن يطاوله"
+    },
+    {
+     "n": 2,
+     "sadr": "وكان كليث الغاب يحمي عرينه",
+     "ajuz": "وترضى به أشباله وحلائله"
+    },
+    {
+     "n": 3,
+     "sadr": "غضوب حليم حين يطلب حلمه",
+     "ajuz": "وسم زعاف لا تصاب مقاتله"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0042",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 42",
+    "poet": "ليلى الأخيلية",
+    "opening": "ستحملني ورحلي ذات وخد",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ستحملني ورحلي ذات وخد",
+     "ajuz": "عليها بنت آباء كرام"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا جعلت سواد الشأم جنبا",
+     "ajuz": "وغلق دونها باب اللئام"
+    },
+    {
+     "n": 3,
+     "sadr": "فليس بعائد أبدا إليهم",
+     "ajuz": "ذوو الحاجات في غلس الظلام"
+    },
+    {
+     "n": 4,
+     "sadr": "أعاتك لو رأيت غداة بنا",
+     "ajuz": "عزاء النفس عنكم واعتزامي"
+    },
+    {
+     "n": 5,
+     "sadr": "إذا لعلمت واستيقنت أني",
+     "ajuz": "مشيعة ولم ترعي ذمامي"
+    },
+    {
+     "n": 6,
+     "sadr": "أأجعل مثل توبة في نداه",
+     "ajuz": "أبا الذبان فوه الدهر دامي"
+    },
+    {
+     "n": 7,
+     "sadr": "معاذ الله عسفت برحلي",
+     "ajuz": "تغذ السير للبلد التهامي"
+    },
+    {
+     "n": 8,
+     "sadr": "أقلت خليفة فسواه أحجى",
+     "ajuz": "بامرته وأولى باللئام"
+    },
+    {
+     "n": 9,
+     "sadr": "لثام الملك حين تعد كعب",
+     "ajuz": "ذوو الأخطار والخطط الجسام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0043",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 43",
+    "poet": "ليلى الأخيلية",
+    "opening": "ياعين بكي بدمع دائم السجم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ياعين بكي بدمع دائم السجم",
+     "ajuz": "وابكي لتوبة عند الروع والبهم"
+    },
+    {
+     "n": 2,
+     "sadr": "على فتى من بني سعد فجعت به",
+     "ajuz": "ماذا أجن به في الحفرة الرجم"
+    },
+    {
+     "n": 3,
+     "sadr": "منكل صافية صرف وقافية",
+     "ajuz": "مثل السنان وأمر غير مقتسم"
+    },
+    {
+     "n": 4,
+     "sadr": "ومصدر حين يعيي القوم مصدرهم",
+     "ajuz": "وحفنة عند نحس الكوكب الشبم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0044",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 44",
+    "poet": "ليلى الأخيلية",
+    "opening": "حداك الحين أن عالبت ملكا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "حداك الحين أن عالبت ملكا",
+     "ajuz": "أريبا ذا مخاتلة وحزم"
+    },
+    {
+     "n": 2,
+     "sadr": "ومصنوعا له فيماأتاه",
+     "ajuz": "إلى الأملاك من وتر وغم"
+    },
+    {
+     "n": 3,
+     "sadr": "فدونكها فذق كأسا قتولا",
+     "ajuz": "على طعمين ممقور وسم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0045",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 45",
+    "poet": "ليلى الأخيلية",
+    "opening": "نحن منعنا بين أسفل ناعت"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نحن منعنا بين أسفل ناعت",
+     "ajuz": "إلى واردات بالخميس العرمرم"
+    },
+    {
+     "n": 2,
+     "sadr": "بحي إذا قيل اظعنوا قد أتيتم",
+     "ajuz": "أقاموا على هول الجنان الرجم"
+    },
+    {
+     "n": 3,
+     "sadr": "تحمل أولاهم من الدار غدوة",
+     "ajuz": "وتمسي بها أخراهم لم تصرم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0046",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 46",
+    "poet": "ليلى الأخيلية",
+    "opening": "يشبهون ملوكا في تجلتهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يشبهون ملوكا في تجلتهم",
+     "ajuz": "وطول انصية الأعناق واللمم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0047",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 47",
+    "poet": "ليلى الأخيلية",
+    "opening": "تشافي رواياهم هبالة بعدما",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تشافي رواياهم هبالة بعدما",
+     "ajuz": "وردن وحول الماء بالجم يرتمي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0048",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 48",
+    "poet": "ليلى الأخيلية",
+    "opening": "لما تخايلت الحمول حسبتها",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لما تخايلت الحمول حسبتها",
+     "ajuz": "دوما بأيلة ناعما مكموما"
+    },
+    {
+     "n": 2,
+     "sadr": "يا أيها السدم الملوي رأسه",
+     "ajuz": "ليقود من أهل الحجاز بريما"
+    },
+    {
+     "n": 3,
+     "sadr": "أتريد عمرو بن الخليع ودونه",
+     "ajuz": "كعب غذا لوجدته مرؤوما"
+    },
+    {
+     "n": 4,
+     "sadr": "أن الخليع ورهطه في عامر",
+     "ajuz": "كالقلب البس جؤجؤا وحزيما"
+    },
+    {
+     "n": 5,
+     "sadr": "لاتسرعن إلى ربيعة إنهم",
+     "ajuz": "جمعوا سوادا للعدو عظيما"
+    },
+    {
+     "n": 6,
+     "sadr": "شعبا تفرق من جماع واحد",
+     "ajuz": "عدلت معدا تابعا وصميما"
+    },
+    {
+     "n": 7,
+     "sadr": "لا تغزون الدهر آل مطرف",
+     "ajuz": "لاظالما أبدا ولامظلوما"
+    },
+    {
+     "n": 8,
+     "sadr": "فاقصد بذرعك لو وطئت بلادهم",
+     "ajuz": "لاقت بكارتك الحقاق قروما"
+    },
+    {
+     "n": 9,
+     "sadr": "وتعاقبتك كتائب ابن مطرف",
+     "ajuz": "فأرتك في وضح الصباح نجوما"
+    },
+    {
+     "n": 10,
+     "sadr": "قوم رباط الخيل وسط بيوتهم",
+     "ajuz": "وأسنة زرق تخال نجوما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0049",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 49",
+    "poet": "ليلى الأخيلية",
+    "opening": "ومخرق عنه القميص تخاله"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ومخرق عنه القميص تخاله",
+     "ajuz": "وسط البيوت من الحياء سقيما"
+    },
+    {
+     "n": 2,
+     "sadr": "حتى إذا رفع اللواء رأيته",
+     "ajuz": "تحت اللواء على الخميس زعيما"
+    },
+    {
+     "n": 3,
+     "sadr": "وإذا تشاء وجدت منهم مانعا",
+     "ajuz": "فلجا على سخط العدو مقيما"
+    },
+    {
+     "n": 4,
+     "sadr": "أو ناشئا حدثا تحكم مثله",
+     "ajuz": "صلع الرجال توارث التحكيما"
+    },
+    {
+     "n": 5,
+     "sadr": "لن تستطيع بأن تحول عزهم",
+     "ajuz": "حتى تحول ذا الهضاب يسوما"
+    },
+    {
+     "n": 6,
+     "sadr": "إن سالموك فدغهم من هذه",
+     "ajuz": "وارقد كفى لك بالرقاد نعيما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0050",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 50",
+    "poet": "ليلى الأخيلية",
+    "opening": "لعمرك ما بالموت عار على الفتى",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لعمرك ما بالموت عار على الفتى",
+     "ajuz": "إذا ما الفتى لاقى الحمام كريما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0051",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 51",
+    "poet": "ليلى الأخيلية",
+    "opening": "قتل ابن عفان الإما",
+    "source_meter_hint": "مجزوء الكامل"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قتل ابن عفان الإما",
+     "ajuz": "م فضاع أمر المسلمينا"
+    },
+    {
+     "n": 2,
+     "sadr": "وتشتت سبل الرشا",
+     "ajuz": "د بصادرين وواردينا"
+    },
+    {
+     "n": 3,
+     "sadr": "فانهض معاوي نهضة",
+     "ajuz": "تشفي بها الداء الدفينا"
+    },
+    {
+     "n": 4,
+     "sadr": "أنت الذي من بعده",
+     "ajuz": "ندعو أمير المؤمنينا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0052",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 52",
+    "poet": "ليلى الأخيلية",
+    "opening": "أحجاج إن الله أعطاك غاية"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أحجاج إن الله أعطاك غاية",
+     "ajuz": "يقصرخ عنها من أراد مداها"
+    },
+    {
+     "n": 2,
+     "sadr": "أحجاج لا يفلل سلاحك إنما ال",
+     "ajuz": "منايا بكف الله حيث تراها"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا هبط الحجاج أرضا مريضة",
+     "ajuz": "تتبع أقصى دائها فشفاها"
+    },
+    {
+     "n": 4,
+     "sadr": "شفاها من الداء العضال الذي بها",
+     "ajuz": "غلام إذا هز القناة سقاها"
+    },
+    {
+     "n": 5,
+     "sadr": "سقاها دماء المارقين وعلها",
+     "ajuz": "غذا جمحت يوما وخيف أذاها"
+    },
+    {
+     "n": 6,
+     "sadr": "إذا سمع الحجاج رز كتيبة",
+     "ajuz": "أعد لها قبل النزول قراها"
+    },
+    {
+     "n": 7,
+     "sadr": "أعد لها مصقولة فارسية",
+     "ajuz": "بأيدي رجال يحلبون صراها"
+    },
+    {
+     "n": 8,
+     "sadr": "ولد الأبكار والعون مثله",
+     "ajuz": "بنجد ولا أرض يجف تراها"
+    },
+    {
+     "n": 9,
+     "sadr": "أحجاج لا تعط العصاة مناهم",
+     "ajuz": "ولا الله يعطي للعصاة مناها"
+    },
+    {
+     "n": 10,
+     "sadr": "ولا كل حلاف تقلد بيعة",
+     "ajuz": "فأعظم عهد الله ثم شراها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0053",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 53",
+    "poet": "ليلى الأخيلية",
+    "opening": "تحوط العشيرة أفعاله",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تحوط العشيرة أفعاله",
+     "ajuz": "وتحمل عنه الذي آدها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0080LaylaAkhyaliyya.Diwan.JK007559/p0054",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان ليلى الأخيلية، القصيدة 54",
+    "poet": "ليلى الأخيلية",
+    "opening": "جزى الله شرا قابضا بصنيعه"
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جزى الله شرا قابضا بصنيعه",
+     "ajuz": "وكل امرىء يجزى بما كان ساعيا"
+    },
+    {
+     "n": 2,
+     "sadr": "دعا قابضا والمرهفات يردنه",
+     "ajuz": "فقبحت مدعوا ولبيك داعيا"
+    },
+    {
+     "n": 3,
+     "sadr": "فليت عبيد الله كان مكانه",
+     "ajuz": "صريعا ولم أسمع لتوبة ناعيا"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#1",
+   "kind": "poem",
+   "display": "طربت وما هذا بساعة مطرب … إلى الحي حلوا بين عاذ فجبجب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#2",
+   "kind": "poem",
+   "display": "قديمافأمست دارهم قد تلعبت … بها خرقات الريح من كل ملعب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#3",
+   "kind": "poem",
+   "display": "وكم قد رأى رائيهم ورأيته … بها لي من عم كريم ومن أب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#4",
+   "kind": "poem",
+   "display": "فوارس من آل النفاضة سادة … ومن آل كعب سؤدد غير معقب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#5",
+   "kind": "poem",
+   "display": "وحي حريد قد صبحنا بغارة … فلم يمس بيت منهم تحت كوكب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#6",
+   "kind": "poem",
+   "display": "سننا عليهم كل جرداء شطبة … لجوج تباري كل أجرد شرجب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#7",
+   "kind": "poem",
+   "display": "أجش هزيم في الخبارإذا انتحى … هوادي عطفيه العنان مقرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#8",
+   "kind": "poem",
+   "display": "لوحشيها من جانبي زفيانها … حفيف كخذروف الوليد المنقب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#9",
+   "kind": "poem",
+   "display": "إذا جاش بالماء الحميم سجالها … نضخن به نضح البمزاد المسرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0001#10",
+   "kind": "poem",
+   "display": "فذر ذا ولكن تمنيت راكبا … إذا قال قولا صادقا لم يكذب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#1",
+   "kind": "poem",
+   "display": "له ناقة عندي وساع وكورها … كلا مرفقيها عن رحاها بمجذب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#2",
+   "kind": "poem",
+   "display": "إذا حركتها رحلة جنحت به … جنوح القطاة تنتحي كل سبسب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#3",
+   "kind": "poem",
+   "display": "جنوح قطاة الورد في عصب القطا … قربن مياه النهي من كل مقرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#4",
+   "kind": "poem",
+   "display": "فغادين بالأجزاع فوق صوائق … ومدفع ذات العين أعذب مشرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#5",
+   "kind": "poem",
+   "display": "فظلن نشاوى بالعيون كأنها … شروب بدت عن مرزبان محجب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#6",
+   "kind": "poem",
+   "display": "فنالت قليلا شافيا وتعجلت … لنادلها بين الشباك وتنضب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#7",
+   "kind": "poem",
+   "display": "تبيت بموماة وتصبح ثاويا … بها في أفاحيص الغوي المعصب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#8",
+   "kind": "poem",
+   "display": "وضمت إلى جوف جناحا وجؤجؤا … وناطت قليلا في سقاء مجبب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#9",
+   "kind": "poem",
+   "display": "إذا فترت ضرب الجناحين عاقبت … على شزنيها منكبا بعد منكب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#10",
+   "kind": "poem",
+   "display": "فلما أحسا جرسها وتضورا … وأوبتها من ذلك المتأوب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#11",
+   "kind": "poem",
+   "display": "تدلت إلى حص الرؤوس كأنها … كرات غلام من كساء مرنب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#12",
+   "kind": "poem",
+   "display": "فلما انجلت عنها الدجى وسقتهما … صبيب سقاء نيط لما يخرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#13",
+   "kind": "poem",
+   "display": "غدت كنواة القسب عنها واصبحت … تراطنها دوية لم تعرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#14",
+   "kind": "poem",
+   "display": "ولي في المنى ألا يعرج راكبي … ويحبس عنها كل شيء مترب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#15",
+   "kind": "poem",
+   "display": "ويفرج بواب لها عن مناخها … بقليده باب الرتاج المضبب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#16",
+   "kind": "poem",
+   "display": "إذا ما أنيهت بابن مروان ناقتي … فليس عليها للهبانيق مركبي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#17",
+   "kind": "poem",
+   "display": "أدلت بقربي عنده وقضى لها … قضاء فلم ينقض ولم يتعقب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#18",
+   "kind": "poem",
+   "display": "فإنك بعد الله أنت أميرها … وقنعانها من كل خوف ومرعب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#19",
+   "kind": "poem",
+   "display": "فتقضى فلولا أنه كل ريبة … وكل قليل من وعيدك مزهبي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0002#20",
+   "kind": "poem",
+   "display": "إذا ما ابتغى العادي الظلوم ظلامة … لدي وما استجلبت للمتجلب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0003#1",
+   "kind": "poem",
+   "display": "تبادر أبناء الوشاة وتبتغي … لها طلبات الحق من كل مطلب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0003#2",
+   "kind": "poem",
+   "display": "إذا أدلجت حتى ترى الصبح واصلت … أديم نهار الشمس مالم تغيب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0003#3",
+   "kind": "poem",
+   "display": "فلما رأت دار الأمير تحاوصت … وصوت المنادي بالأذان المثوب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0003#4",
+   "kind": "poem",
+   "display": "وترجيع أصوات الخصوم يردها … سقوف بيوت في طمار مبوب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0003#5",
+   "kind": "poem",
+   "display": "يظل لأعلاها دوي كأنه … ترنم قاري بيت نحال مجوب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0004#1",
+   "kind": "poem",
+   "display": "معاوي لم أكد آتيك تهوي … برحلي رادة الأصلاب ناب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0004#2",
+   "kind": "poem",
+   "display": "قريح الظهر يفرح أن يراها … إذا وضعتة ليتها الغراب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0004#3",
+   "kind": "poem",
+   "display": "تجوب الأرض نحوك ما تأنى … إذا ما الأكم قنعها السراب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0004#4",
+   "kind": "poem",
+   "display": "وكنت المرتجى وبك استغاثت … لتنعشها إذا بخل السحاب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0005#1",
+   "kind": "poem",
+   "display": "عقرت على أنصاب توبة مقرما … بهيدة إذا لم تختفره أقاربه",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0006#1",
+   "kind": "poem",
+   "display": "أريقت جفان ابن الخليع فأصبحت … حياض الندى زالت بهن المراتب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0006#2",
+   "kind": "poem",
+   "display": "فعفاته لهفى يطوفون حوله … كما انقض عرش البئر والورد عاصب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0007#1",
+   "kind": "poem",
+   "display": "كأن فتى الفتيان توبة لم يرض … قضيبا ولم يمسح بنقبة مجرب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0008#1",
+   "kind": "poem",
+   "display": "دعا قابضأ والموت يخفق ظله … وما قابض إذ لم يجب بنجيب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0008#2",
+   "kind": "poem",
+   "display": "وآسى عبيد الله ثم ابن أمه … ولو شاء نجى يوم ذاك حبيبي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0009#1",
+   "kind": "poem",
+   "display": "غضوب للمهامه ذات لوث … أمون الخلق سيرتها غلاب",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0010#1",
+   "kind": "poem",
+   "display": "ألا كل ماقال الرواة وأنشدوا … بها غير ماقال السلولي بهرج",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0011#1",
+   "kind": "poem",
+   "display": "فتى لم يزل يزداد خيرا لدن نشا … إلى أن علاه الشيب فوق المسايح",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0011#2",
+   "kind": "poem",
+   "display": "تراه إذا ما الموت حل بورده … ضروبا على أقرانه بالصفائح",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0011#3",
+   "kind": "poem",
+   "display": "شجاع لدى الهيجاء ثبت مشايح … إذا انحاز عن أقرانه كل سابح",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0011#4",
+   "kind": "poem",
+   "display": "فعاش حميدا لا ذميما فعاله … وصولا لقرباه يرى غير كالح",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#1",
+   "kind": "poem",
+   "display": "نطرت وركن من ذقانين دونه … مفاوز حوضى أي نظرة ناظر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#2",
+   "kind": "poem",
+   "display": "لأونس إن لم يقصر الطرف عنهم … فلم تقصر الأخبار والطرف قاصري",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#3",
+   "kind": "poem",
+   "display": "فوارس أجلى شاؤها عن عقيرة … لعاقرها فيها عقيرة عاقر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#4",
+   "kind": "poem",
+   "display": "قتيل بني عوف وأيصر دونه … قتيل بني عوف قتيل يحاير",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#5",
+   "kind": "poem",
+   "display": "توارده أسيافهم فكأنما … تصادرون عن أقطاع أبيض باتر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#6",
+   "kind": "poem",
+   "display": "من الهندوانيات في كل قطعة … دم زل عن أثر من السيف ظاهر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#7",
+   "kind": "poem",
+   "display": "أتته المنايا دون زغف حصينة … وأسمر خطي وخوصاء ضامر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#8",
+   "kind": "poem",
+   "display": "على كل جرداء السراة وسابح … درأن بشباك الحديد زوافر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#9",
+   "kind": "poem",
+   "display": "عوابس بعدو الثعلبية ضمرا … وهن شواح بالشكيم الشواجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#10",
+   "kind": "poem",
+   "display": "فلا يبعدنك الله ياتوب إنما … لقاء المنايا دارعا مثل حاسر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#11",
+   "kind": "poem",
+   "display": "فإلا تك القتلى بواء فإنكم … ستلقون يوما ورده غير صادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#12",
+   "kind": "poem",
+   "display": "وإن السليل إذ يباوى قتيلكم … كمرحومة من عركا غير طاهر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#13",
+   "kind": "poem",
+   "display": "فإن تكن القتلى بواء فإنكم … فتى ما قتلتم آل عوف بن عامر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#14",
+   "kind": "poem",
+   "display": "فتى لا تخطاه الرفاق ولا يرى … لقدر عيالا دون جار مجارو",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#15",
+   "kind": "poem",
+   "display": "ولا تأخذ الكوم الجلاد رماحها … لتوبة في نحس الشتاء الصنابر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#16",
+   "kind": "poem",
+   "display": "إذا ما رأته قائما بسلاحه … تقته الخفاف بالثقال البهازر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#17",
+   "kind": "poem",
+   "display": "إذا لم يجد منها برسل فقصره … ذرى المرهفات والقلاص التواجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#18",
+   "kind": "poem",
+   "display": "قرى سيفه منها مشاشا وضيفه … سنام المهاريس السباط المشافر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#19",
+   "kind": "poem",
+   "display": "وتوبة أخيا من فتاة حيية … وأجرأ من ليث بخفان خادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#20",
+   "kind": "poem",
+   "display": "ونعم الفتى إن كان توبة فاجرا … وفوق الفتى إن كان ليس بفاجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#21",
+   "kind": "poem",
+   "display": "فتى ينهل الحاجات ثم يعلها … فيطلعها عنه ثنايا المصادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#22",
+   "kind": "poem",
+   "display": "كأن فتى الفتيان توبة لم ينخ … قلائص يفحصن الحصا بالكراكر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#23",
+   "kind": "poem",
+   "display": "ولم يبن أبرادا عتاقا لفتية … كرام ويرحل قبل فيء الهواجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#24",
+   "kind": "poem",
+   "display": "ولم يتجل الصبح عنه وبطنه … لطيف كطي السب ليس بحادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#25",
+   "kind": "poem",
+   "display": "فتى كان للمولى سناء ورفعة … وللطارق الساري قرى غير باسر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#26",
+   "kind": "poem",
+   "display": "ولم يدع يوما للحفاظ وللندا … وللحرب يرمى نارها بالشرائر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#27",
+   "kind": "poem",
+   "display": "وللبازل الكوماء يرغو حوارها … وللخيل تعدو بالماة المساعر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#28",
+   "kind": "poem",
+   "display": "كأنك لم تقطع فلاة ولم تنخ … قلاصا لدى فأو من الأرض غائر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0012#29",
+   "kind": "poem",
+   "display": "وتصبح بموماة كأن صريفها … صريف خطاطيف الصرى في المحاور",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#1",
+   "kind": "poem",
+   "display": "طوت نفها عنا كلاب وى سدت … بنا أجهليها بين غاو وشاعر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#2",
+   "kind": "poem",
+   "display": "وقد كان أن تقول سراتهم … لعا لأخينا عاليا غير عائر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#3",
+   "kind": "poem",
+   "display": "ودوية قفر يحار بها القطا … تخطيتها بالناعجات الضوامر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#4",
+   "kind": "poem",
+   "display": "فتالله تبني بيتها أم عاصم … على مثله أخرى الليالي الغوابر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#5",
+   "kind": "poem",
+   "display": "فليس شهاب الحرب توبة بعدها … بغاز ولاغاد بركب مسافر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#6",
+   "kind": "poem",
+   "display": "وقد كان طلاع النجاد وبين الل … فآنست خيلا بالرقي مغيرة",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#7",
+   "kind": "poem",
+   "display": "وقد كان قبل الحادثات إذا انتحى … وسائق أو مغبوطة لم يغادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#8",
+   "kind": "poem",
+   "display": "وكنت إذا مولاك خاف ظلامة … دعاك ولم يهتف سواك بناصر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#9",
+   "kind": "poem",
+   "display": "فإن يك عبدالله آسى ابن أمه … وآب بأسلاب الكمي المغاور",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0013#10",
+   "kind": "poem",
+   "display": "وكان كذات البو تضرب عنده … سباعا وقد ألقينه في الجراجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0014#1",
+   "kind": "poem",
+   "display": "فإنك قد فارقته لك عاذرا … وأنى لحي عذر من في المقابر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0014#2",
+   "kind": "poem",
+   "display": "فأقسمت أبكي بعد توبة هالكا … واحفل من نالت صروف المقادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0014#3",
+   "kind": "poem",
+   "display": "على مثل هما م ولابن مطرف … لتبك البواكي أو لبشر بن عامر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0014#4",
+   "kind": "poem",
+   "display": "غلامان كانا استوردا كل سورة … من المجد ثم استوثقا في المصادر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0014#5",
+   "kind": "poem",
+   "display": "ربيعي حيا كانا يفيض نداهما … على كل مغمور نداه وغامر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0014#6",
+   "kind": "poem",
+   "display": "كأن سنا ناريهما كل شتوة … سنا البرق يبدو للعيون النواظر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#1",
+   "kind": "poem",
+   "display": "أياعين بكي توبة ابن حمير … بسح كفيض الجدول المتفجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#2",
+   "kind": "poem",
+   "display": "لتبك عليه من خفاجة نسوة … بماء شؤون العبرة المتحدر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#3",
+   "kind": "poem",
+   "display": "سمعن بهيجا أرهقت فذكرنه … ولا يبعث الأحزان مثل التذكر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#4",
+   "kind": "poem",
+   "display": "كأن فتى الفتيان توبة لم يسر … بنجد ولم يطلع مع المتغور",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#5",
+   "kind": "poem",
+   "display": "ولم يرد الماء السدام إذا بدا … سنا الصبح في بادي الحواشي منور",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#6",
+   "kind": "poem",
+   "display": "ولم يغلب الخصم الضجاج ويملأال … جفان سديفا يوم نكباء صرصر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#7",
+   "kind": "poem",
+   "display": "ولم يعل بالجرد الجياد يقودها … بسرة بين الأشمسات فايصر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#8",
+   "kind": "poem",
+   "display": "وصحراء موماة يحار بها القطا … قطعت على هول الجنان بمنسر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#9",
+   "kind": "poem",
+   "display": "يقودون قبا كالسراحين لاحها … سراهم وسير الراكب المتهجر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0015#10",
+   "kind": "poem",
+   "display": "فلما بدت أرض العدو سقيتها … مجاج بقيات المزاد المقير",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#1",
+   "kind": "poem",
+   "display": "ولما أهابوا بالنهاب حويتها … بخاظى البضيع كره غير أعسر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#2",
+   "kind": "poem",
+   "display": "ممر ككر الأندري مثابر … إذا ما ونين مهلب الشد محضر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#3",
+   "kind": "poem",
+   "display": "فألوت باعناق طوار وراعها … صلاصل بيض سابغ وسنور",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#4",
+   "kind": "poem",
+   "display": "ألم تر أن العبد يقتل ربه … فيظهر جد العبد من غير مظهر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#5",
+   "kind": "poem",
+   "display": "قتلتم فتى لا يسقط الروع رمحه … إذا الخيل جالت في قنا متكسر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#6",
+   "kind": "poem",
+   "display": "فيا توب للهيجا وياتوب للندى … ويا توب للمستنبح المتنور",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0016#7",
+   "kind": "poem",
+   "display": "ألا رب مكروب أجبت ونائل … بذلت ومعروف لديك ومنكر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0017#1",
+   "kind": "poem",
+   "display": "كم هاتف بك من باك وباكية … يا توب للضف إذ تدعى وللجار",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0017#2",
+   "kind": "poem",
+   "display": "وتوب للخصم إن جاروا وإن عدلوا … وبدلوا الأمر تقضا بعد إمرار",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0017#3",
+   "kind": "poem",
+   "display": "إن يصدروا الأمر تطلعه موارده … أو يوردوا الأمر تحلله بإصدار",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#1",
+   "kind": "poem",
+   "display": "أقسمت أرثي بعد توبة هالكا … وأحفل من دارت عليه الدوائر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#2",
+   "kind": "poem",
+   "display": "لعمرك مابالموت عار على الفتى … إذا لم تصبه في الحياة المعاير",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#3",
+   "kind": "poem",
+   "display": "وما أحد حي وإن عاش سالما … بأخلد ممن غيبته المقابر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#4",
+   "kind": "poem",
+   "display": "ومن كان مما يحدث الدهر جازعا … فلا بد يوما أن يرى وهو صابر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#5",
+   "kind": "poem",
+   "display": "وليس لذي عيش عن الموت مقصر … وليس على الأيام والدهر غابر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#6",
+   "kind": "poem",
+   "display": "ولا الحي مما يحدث الدهر معتب … ولا الميت إن لم يصبر الحي ناشر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#7",
+   "kind": "poem",
+   "display": "وكل شباب أو جديد غلى بلى … وكل امرىء يوما إلى الله صائر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#8",
+   "kind": "poem",
+   "display": "وكل قريني إلفة لتفرق … شتاتا وإن ضنا وطال التعاشر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#9",
+   "kind": "poem",
+   "display": "ولكنما أخثى عليه قبيلة … أخا الحرب إن دارت عليك الدوائر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0018#10",
+   "kind": "poem",
+   "display": "فآليت لا أنفك أبكيك ما دعت … على فنن ورقاء أو طار طائرث",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0019#1",
+   "kind": "poem",
+   "display": "إن كنت تبغي أبا بكر فإنهم … بكل ساحة قوم منهم أثر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0019#2",
+   "kind": "poem",
+   "display": "نعمى وبؤسى بآفاق البلاد فما … أعداؤهم منهم ولا قدروا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0019#3",
+   "kind": "poem",
+   "display": "والعالمون إذا ما الأمر ضاقهم … أنى يحاول فيه الورد والصدر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0019#4",
+   "kind": "poem",
+   "display": "و خترت آل أبي بكر لحاجتنا … وكان فيهم لمن يختارهم خير",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0019#5",
+   "kind": "poem",
+   "display": "وما اتهمت بني جزء بظنته … وما أساءوا وما ضاع الذي خطروا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0020#1",
+   "kind": "poem",
+   "display": "لعمرك ما الهجران أن تشحط النوى … ولكنما الهجران ما غيب القبر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0021#1",
+   "kind": "poem",
+   "display": "شم العرانين أسماط نعالهم … بيض السراويل لم يعلق بها الغمر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0022#1",
+   "kind": "poem",
+   "display": "لزاز حروب يكره القوم درأه … ويمشي غلى الأقران بالسيف يخطر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0022#2",
+   "kind": "poem",
+   "display": "مطل على أعدائه يحذرونه … كما يحذر اليث الهزيل الغضنفر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0023#1",
+   "kind": "poem",
+   "display": "مهفهف الكشح والسربال منخرق … عنه القميص لسير الليل محتقر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0023#2",
+   "kind": "poem",
+   "display": "لا يأمن الناس ممساه ومصبحه … في كل فج وإن لم يغز ينتظر",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0024#1",
+   "kind": "poem",
+   "display": "علي تقاهادائما وفجورها … ائما وفجورها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0025#1",
+   "kind": "poem",
+   "display": "رموها بأثواب خفاف فلا ترى … لها شبها إلا النعام المنفرا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0026#1",
+   "kind": "poem",
+   "display": "نحن الأخايل ما يزال غلامنا … حتى يدب على العصا مذكورا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0027#1",
+   "kind": "poem",
+   "display": "لتبك العذارى من خفاجة كلها … شتاء وصيفا دائبات ومربعا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0027#2",
+   "kind": "poem",
+   "display": "على ناشىء نال المكارم كلها … فما انفك حتى أحرز المجد أجمعا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#1",
+   "kind": "poem",
+   "display": "جزى الله خيرا والجزاء بكفه … فتى من عقيل ساد غير مكلف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#2",
+   "kind": "poem",
+   "display": "فتى كانت الدنيا تهون بأسرها … عليه ولا ينفك جم التصرف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#3",
+   "kind": "poem",
+   "display": "ينال عليات الأمور بهونة … إذا هي أعيت كل خرق مشرف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#4",
+   "kind": "poem",
+   "display": "هو الذوب بل أري الخلايا شبيهه … بدرياقة من خمر بيسان قرقف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#5",
+   "kind": "poem",
+   "display": "فيا توب مافي العيش خير ولاندى … يعد وقد أمسيت في ترب نفنف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#6",
+   "kind": "poem",
+   "display": "ومانلت منك النصف حتى ارتمت بك … المنايا بسهم صائب الوقع أعجف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#7",
+   "kind": "poem",
+   "display": "فياالف ألف كنت حيا مسلما … لألقاك مثل القسور المتطرف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#8",
+   "kind": "poem",
+   "display": "كما كنت إذ كنت المنحى من الردى … غذا الخيل جالت بالقنا المتقصف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#9",
+   "kind": "poem",
+   "display": "وكم من لهيف محجر قدأجبته … بأبيض قطاع الضريبة مرهف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0028#10",
+   "kind": "poem",
+   "display": "فأنقذته والموت يحرق نابه … عليه ولم يطعن ولم يتسيف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#1",
+   "kind": "poem",
+   "display": "أنيخت لدى باب ابن مروان ناقتي … ثلاثا لها عند النتاج صريف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#2",
+   "kind": "poem",
+   "display": "يطيف بها فتيانه كل ليلة … بنيرين مئران الجبال وريف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#3",
+   "kind": "poem",
+   "display": "غلام تلقى سؤددا وهو ناشىء … فآتت به رحب الذراع أليف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#4",
+   "kind": "poem",
+   "display": "بقيل كتحبير اليماني ونائل … إذا قلبت دون العطاء كفوف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#5",
+   "kind": "poem",
+   "display": "ورحنا كأنا نمتطي اخدرية … حلي بجنبى ثادق وجفيف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#6",
+   "kind": "poem",
+   "display": "أرن عليها قاربا وانتحت له … مبرة ارساغ اليدين زروف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0029#7",
+   "kind": "poem",
+   "display": "تهادي خجوجا خدد الجري لحمه … فلا جحشها بالصيف فهي خروف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0030#1",
+   "kind": "poem",
+   "display": "دعاك فلا من أنفس القوم أنتم … ولا نسب من قيس عيلان يعرف",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0031#1",
+   "kind": "poem",
+   "display": "أبعد عثمان ترجو الخير أمته … وكان آمن من يمشي على ساق",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0031#2",
+   "kind": "poem",
+   "display": "خليفة الله أعطاهم وخولهم … ماكان من ذهب جم وأوراق",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0031#3",
+   "kind": "poem",
+   "display": "فلا تكذب بوعد الله وارض به … قد قدر الله ما كل امرىء لاق",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#1",
+   "kind": "poem",
+   "display": "تخلى عن أبي حرب فولى … بهيدة قابض قبل القتال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#2",
+   "kind": "poem",
+   "display": "ونجى قابض ورد سبوح … يمر كأنه مريخ غال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#3",
+   "kind": "poem",
+   "display": "نفخت به اليمين فظل يهوي … هوي الصقر في يوم الظلال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#4",
+   "kind": "poem",
+   "display": "فجاء كأنما يهوي لنحب … طويل المتن مرتفع القذال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#5",
+   "kind": "poem",
+   "display": "ألما أن رايت الخيل تردى … تباري بالخدود شبا العوالي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#6",
+   "kind": "poem",
+   "display": "على زبد القوائم أعوجي … حثيث الركض منكفت القوالي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#7",
+   "kind": "poem",
+   "display": "حباك به ولم يجد بك لما … راك محارفا صمن الشمال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#8",
+   "kind": "poem",
+   "display": "فإنك لو ركضت خلاك ذم … وفارقك ابن عمك غير قال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#9",
+   "kind": "poem",
+   "display": "ألم تعلم جزاك الله شرا … بأن الموت منهاة الرجال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0032#10",
+   "kind": "poem",
+   "display": "فتضرب ضربة يسمو إليها … حديث القوم في الرفق العجال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0033#1",
+   "kind": "poem",
+   "display": "فلا وأبيك يا ابن أبي عقيل … يبلك بعدها عندي بلال",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#1",
+   "kind": "poem",
+   "display": "ولنعم الفتى ياتوب كنت إذا التقت … صدور العالي واستشال الأسافل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#2",
+   "kind": "poem",
+   "display": "ونعم الفتى ياتوب كنت ولم تكن … لتسبق يوما كنت فيه تحاول",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#3",
+   "kind": "poem",
+   "display": "ونعم التفى ياتوب كنت لخائف … أتاك لكي يحمي ونعم الجامل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#4",
+   "kind": "poem",
+   "display": "ونعم الفتى ياتوب جارا وصاحبا … ونعم الفتى ياتوب حين تفاضل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#5",
+   "kind": "poem",
+   "display": "لعمري لأنت المرء ابكي لفقده … بجد ولو لامت عليه العواذل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#6",
+   "kind": "poem",
+   "display": "لعمري لنت المرء أبكي لفقده … ويكثر تسهيدي له لا أوائل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#7",
+   "kind": "poem",
+   "display": "لعمري لأنت المرء أبكي لفقده … ولو لام فيه ناقص الرأي جاهل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#8",
+   "kind": "poem",
+   "display": "لعمري لأنت المرء أبكي لفقده … إذا كثرت بالملحمين التلاتل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#9",
+   "kind": "poem",
+   "display": "أبى لك ذم الناس ياتوب كلما … ذكرت أمور محكمات كوامل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0034#10",
+   "kind": "poem",
+   "display": "أبى لك ذم الناس يا توب كلما … ذكرت سماح حين تأوي الأرامل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0035#1",
+   "kind": "poem",
+   "display": "فلا يبعدنك الله ياتوب إنما … لقيت حمام الموت والموت عاجل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0035#2",
+   "kind": "poem",
+   "display": "ولايبعدنك الله ياتوب إنها … كذاك المنايا عاجلات وآجل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0035#3",
+   "kind": "poem",
+   "display": "ولايبعدنك الله ياتوب والتقت … عليك الغوادي المدجنات الهواطل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#1",
+   "kind": "poem",
+   "display": "أتاني من الأنباء أن عشيرة … بشوران يزجون المطي المنعلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#2",
+   "kind": "poem",
+   "display": "يروح ويغدو وفدهم بصحيفة … ليستجلدوا لي ساء ذلك معملا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#3",
+   "kind": "poem",
+   "display": "على غير جرم غير أن قلت عنهم … يعيش أبوهم في ذراه مغفلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#4",
+   "kind": "poem",
+   "display": "وأعمى أتاه باحجاز نثاهم … وكان بأطراف الجبال فأسهلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#5",
+   "kind": "poem",
+   "display": "فجاءبه أصحابه يحملونه … غلى خير حي آخرين وأولا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#6",
+   "kind": "poem",
+   "display": "إذا صدرت ورادهم عن حياضهم … تغادر نهبا للزكاة معقلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#7",
+   "kind": "poem",
+   "display": "تنافر سوارا إلى المجد والعلى … وأقسم حقا غن فعلت ليفعلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#8",
+   "kind": "poem",
+   "display": "بمجد إذا المرء اللئيم أراده … هوى دونه في مثبل ثم عضلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#9",
+   "kind": "poem",
+   "display": "وهل أنت إن كان الهجاء محرما … وفي غيره فضل لمن كان فصلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0036#10",
+   "kind": "poem",
+   "display": "لنا تامك دون السماء وأصله … مقيم طوال الدهر لن يتحلحلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0037#1",
+   "kind": "poem",
+   "display": "وماكان مجد في أناس علمته … من الناس غلا مجدنا كان أولا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0038#1",
+   "kind": "poem",
+   "display": "أنابغ لم تنبغ ولم تك أولا … وكنت صنيا بين صدين مجهلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0038#2",
+   "kind": "poem",
+   "display": "أنابغ إن تنبغ بلؤمك لا تجد … للؤمك إلاوسسط جعدة مجعلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0038#3",
+   "kind": "poem",
+   "display": "أعيرتني داء بأمك مثله … وأي جواد لا يقال له هلا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0038#4",
+   "kind": "poem",
+   "display": "وما كنت وقاذفت جل عشيرتي … لأذكر قعبي حارز قد تثملا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0039#1",
+   "kind": "poem",
+   "display": "وذي حاجة قلنا له لاتبح بها … فليس إليها ما حييت سبيل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0039#2",
+   "kind": "poem",
+   "display": "لنا صاحب لا ينبغي أن نخونه … وانت لأخرى فارغ وحليل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0039#3",
+   "kind": "poem",
+   "display": "تخالك تهوى غيرها فأنها … لها من تظنيها عليك دليل",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#1",
+   "kind": "poem",
+   "display": "بعيد الثرى لا يبلغ القوم قعره … الد ملد يغلب الحق باطله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#2",
+   "kind": "poem",
+   "display": "غذا حل ركب في ذراه وظله … ليمنعهم مما تخاف نوازله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#3",
+   "kind": "poem",
+   "display": "حماهم بنصل السيف من كل فادح … يخافونه حتى تموت خصائله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#4",
+   "kind": "poem",
+   "display": "معاذ غلهي كان والله سيدا … جوادا على العلات جمأ نوافله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#5",
+   "kind": "poem",
+   "display": "أغر خفاجيا يرى البخل سبة … تحلب كفاه الندى وأنامله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#6",
+   "kind": "poem",
+   "display": "عفيفا بعيد الهم صلبا قناته … جميلا محياه قليلا غوائله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#7",
+   "kind": "poem",
+   "display": "وكان إذا ما الضيف أرغى بعيره … لديه أتاه نيله وفواضله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#8",
+   "kind": "poem",
+   "display": "وقدعلم الجوع الذي بات ساريا … على الضيف والجيران أنك قاتله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#9",
+   "kind": "poem",
+   "display": "وانك رحب الباع ياتوب بالقرى … إذا مالئيم القوم ضاقت منازله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0040#10",
+   "kind": "poem",
+   "display": "يبيت قرير العين من بات جاره … ويضحي بخير ضيفه ومنازله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0041#1",
+   "kind": "poem",
+   "display": "أتته المنايا حين تم تمامه … وأقصرع عنه كل قرن يطاوله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0041#2",
+   "kind": "poem",
+   "display": "وكان كليث الغاب يحمي عرينه … وترضى به أشباله وحلائله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0041#3",
+   "kind": "poem",
+   "display": "غضوب حليم حين يطلب حلمه … وسم زعاف لا تصاب مقاتله",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#1",
+   "kind": "poem",
+   "display": "ستحملني ورحلي ذات وخد … عليها بنت آباء كرام",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#2",
+   "kind": "poem",
+   "display": "إذا جعلت سواد الشأم جنبا … وغلق دونها باب اللئام",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#3",
+   "kind": "poem",
+   "display": "فليس بعائد أبدا إليهم … ذوو الحاجات في غلس الظلام",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#4",
+   "kind": "poem",
+   "display": "أعاتك لو رأيت غداة بنا … عزاء النفس عنكم واعتزامي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#5",
+   "kind": "poem",
+   "display": "إذا لعلمت واستيقنت أني … مشيعة ولم ترعي ذمامي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#6",
+   "kind": "poem",
+   "display": "أأجعل مثل توبة في نداه … أبا الذبان فوه الدهر دامي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#7",
+   "kind": "poem",
+   "display": "معاذ الله عسفت برحلي … تغذ السير للبلد التهامي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#8",
+   "kind": "poem",
+   "display": "أقلت خليفة فسواه أحجى … بامرته وأولى باللئام",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0042#9",
+   "kind": "poem",
+   "display": "لثام الملك حين تعد كعب … ذوو الأخطار والخطط الجسام",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0043#1",
+   "kind": "poem",
+   "display": "ياعين بكي بدمع دائم السجم … وابكي لتوبة عند الروع والبهم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0043#2",
+   "kind": "poem",
+   "display": "على فتى من بني سعد فجعت به … ماذا أجن به في الحفرة الرجم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0043#3",
+   "kind": "poem",
+   "display": "منكل صافية صرف وقافية … مثل السنان وأمر غير مقتسم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0043#4",
+   "kind": "poem",
+   "display": "ومصدر حين يعيي القوم مصدرهم … وحفنة عند نحس الكوكب الشبم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0044#1",
+   "kind": "poem",
+   "display": "حداك الحين أن عالبت ملكا … أريبا ذا مخاتلة وحزم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0044#2",
+   "kind": "poem",
+   "display": "ومصنوعا له فيماأتاه … إلى الأملاك من وتر وغم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0044#3",
+   "kind": "poem",
+   "display": "فدونكها فذق كأسا قتولا … على طعمين ممقور وسم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0045#1",
+   "kind": "poem",
+   "display": "نحن منعنا بين أسفل ناعت … إلى واردات بالخميس العرمرم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0045#2",
+   "kind": "poem",
+   "display": "بحي إذا قيل اظعنوا قد أتيتم … أقاموا على هول الجنان الرجم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0045#3",
+   "kind": "poem",
+   "display": "تحمل أولاهم من الدار غدوة … وتمسي بها أخراهم لم تصرم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0046#1",
+   "kind": "poem",
+   "display": "يشبهون ملوكا في تجلتهم … وطول انصية الأعناق واللمم",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0047#1",
+   "kind": "poem",
+   "display": "تشافي رواياهم هبالة بعدما … وردن وحول الماء بالجم يرتمي",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#1",
+   "kind": "poem",
+   "display": "لما تخايلت الحمول حسبتها … دوما بأيلة ناعما مكموما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#2",
+   "kind": "poem",
+   "display": "يا أيها السدم الملوي رأسه … ليقود من أهل الحجاز بريما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#3",
+   "kind": "poem",
+   "display": "أتريد عمرو بن الخليع ودونه … كعب غذا لوجدته مرؤوما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#4",
+   "kind": "poem",
+   "display": "أن الخليع ورهطه في عامر … كالقلب البس جؤجؤا وحزيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#5",
+   "kind": "poem",
+   "display": "لاتسرعن إلى ربيعة إنهم … جمعوا سوادا للعدو عظيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#6",
+   "kind": "poem",
+   "display": "شعبا تفرق من جماع واحد … عدلت معدا تابعا وصميما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#7",
+   "kind": "poem",
+   "display": "لا تغزون الدهر آل مطرف … لاظالما أبدا ولامظلوما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#8",
+   "kind": "poem",
+   "display": "فاقصد بذرعك لو وطئت بلادهم … لاقت بكارتك الحقاق قروما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#9",
+   "kind": "poem",
+   "display": "وتعاقبتك كتائب ابن مطرف … فأرتك في وضح الصباح نجوما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#10",
+   "kind": "poem",
+   "display": "قوم رباط الخيل وسط بيوتهم … وأسنة زرق تخال نجوما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0049#1",
+   "kind": "poem",
+   "display": "ومخرق عنه القميص تخاله … وسط البيوت من الحياء سقيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0049#2",
+   "kind": "poem",
+   "display": "حتى إذا رفع اللواء رأيته … تحت اللواء على الخميس زعيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0049#3",
+   "kind": "poem",
+   "display": "وإذا تشاء وجدت منهم مانعا … فلجا على سخط العدو مقيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0049#4",
+   "kind": "poem",
+   "display": "أو ناشئا حدثا تحكم مثله … صلع الرجال توارث التحكيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0049#5",
+   "kind": "poem",
+   "display": "لن تستطيع بأن تحول عزهم … حتى تحول ذا الهضاب يسوما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0049#6",
+   "kind": "poem",
+   "display": "إن سالموك فدغهم من هذه … وارقد كفى لك بالرقاد نعيما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0050#1",
+   "kind": "poem",
+   "display": "لعمرك ما بالموت عار على الفتى … إذا ما الفتى لاقى الحمام كريما",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0051#1",
+   "kind": "poem",
+   "display": "قتل ابن عفان الإما … م فضاع أمر المسلمينا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0051#2",
+   "kind": "poem",
+   "display": "وتشتت سبل الرشا … د بصادرين وواردينا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0051#3",
+   "kind": "poem",
+   "display": "فانهض معاوي نهضة … تشفي بها الداء الدفينا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0051#4",
+   "kind": "poem",
+   "display": "أنت الذي من بعده … ندعو أمير المؤمنينا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#1",
+   "kind": "poem",
+   "display": "أحجاج إن الله أعطاك غاية … يقصرخ عنها من أراد مداها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#2",
+   "kind": "poem",
+   "display": "أحجاج لا يفلل سلاحك إنما ال … منايا بكف الله حيث تراها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#3",
+   "kind": "poem",
+   "display": "إذا هبط الحجاج أرضا مريضة … تتبع أقصى دائها فشفاها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#4",
+   "kind": "poem",
+   "display": "شفاها من الداء العضال الذي بها … غلام إذا هز القناة سقاها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#5",
+   "kind": "poem",
+   "display": "سقاها دماء المارقين وعلها … غذا جمحت يوما وخيف أذاها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#6",
+   "kind": "poem",
+   "display": "إذا سمع الحجاج رز كتيبة … أعد لها قبل النزول قراها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#7",
+   "kind": "poem",
+   "display": "أعد لها مصقولة فارسية … بأيدي رجال يحلبون صراها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#8",
+   "kind": "poem",
+   "display": "ولد الأبكار والعون مثله … بنجد ولا أرض يجف تراها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#9",
+   "kind": "poem",
+   "display": "أحجاج لا تعط العصاة مناهم … ولا الله يعطي للعصاة مناها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0052#10",
+   "kind": "poem",
+   "display": "ولا كل حلاف تقلد بيعة … فأعظم عهد الله ثم شراها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0053#1",
+   "kind": "poem",
+   "display": "تحوط العشيرة أفعاله … وتحمل عنه الذي آدها",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0054#1",
+   "kind": "poem",
+   "display": "جزى الله شرا قابضا بصنيعه … وكل امرىء يجزى بما كان ساعيا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0054#2",
+   "kind": "poem",
+   "display": "دعا قابضا والمرهفات يردنه … فقبحت مدعوا ولبيك داعيا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0054#3",
+   "kind": "poem",
+   "display": "فليت عبيد الله كان مكانه … صريعا ولم أسمع لتوبة ناعيا",
+   "source": "ديوان ليلى الأخيلية، ليلى الأخيلية (OpenITI 0080LaylaAkhyaliyya.Diwan.JK007559، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

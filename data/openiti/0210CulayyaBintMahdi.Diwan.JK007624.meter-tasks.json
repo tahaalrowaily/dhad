@@ -1,0 +1,4910 @@
+{
+ "data_version": "OpenITI/0225AH@2cfdc8c",
+ "tasks": [
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0001",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 1",
+    "poet": "علية بنت المهدي",
+    "opening": "بأبي من هو دائي",
+    "source_meter_hint": "مجزوء الرمل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بأبي من هو دائي",
+     "ajuz": "ومن السقم شفائي"
+    },
+    {
+     "n": 2,
+     "sadr": "وهو همي ومنى نف",
+     "ajuz": "سي وسؤلي ورجائي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0002",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 2",
+    "poet": "علية بنت المهدي",
+    "opening": "ألله يحفظه ويجمع بيننا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألله يحفظه ويجمع بيننا",
+     "ajuz": "رب قريب للدعاء مجيب"
+    },
+    {
+     "n": 2,
+     "sadr": "ياطيب عيش كنت فيه وسيدي",
+     "ajuz": "نسقى بكأس والجناب خصيب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0003",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 3",
+    "poet": "علية بنت المهدي",
+    "opening": "سلطان ماذا الغضب",
+    "source_meter_hint": "رجز تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سلطان ماذا الغضب",
+     "ajuz": "يعتب إن لم تعتبوا"
+    },
+    {
+     "n": 2,
+     "sadr": "ما لي ذنب فإذا",
+     "ajuz": "شئت فإني مذنب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0004",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 4",
+    "poet": "علية بنت المهدي",
+    "opening": "وفي القلب من وجد بسلمى مع الذي",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وفي القلب من وجد بسلمى مع الذي",
+     "ajuz": "أرى من توانيها ومن ذاك أعجب"
+    },
+    {
+     "n": 2,
+     "sadr": "جروح دوام ماتداوى كلومها",
+     "ajuz": "كما لا أرى كسر الزجاجة يشعب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0005",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 5",
+    "poet": "علية بنت المهدي",
+    "opening": "نفسي فدا ظالم يظلمني",
+    "source_meter_hint": "منسرح"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نفسي فدا ظالم يظلمني",
+     "ajuz": "في كفه مهجتي يقلبها"
+    },
+    {
+     "n": 2,
+     "sadr": "ثم تولى غضبان يحلف لي",
+     "ajuz": "كفرت بالله إن ذهبت بها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0006",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 6",
+    "poet": "علية بنت المهدي",
+    "opening": "ما أقصر اسم الحب يا ويح ذا الحب",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ما أقصر اسم الحب يا ويح ذا الحب",
+     "ajuz": "وأطول بلواه على العاشق الصب"
+    },
+    {
+     "n": 2,
+     "sadr": "يمر به لفظ اللسان مسهلا",
+     "ajuz": "ويرمي بمن قاساه في هائر صعب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0007",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 7",
+    "poet": "علية بنت المهدي",
+    "opening": "القلب مشتاق إلى ريب",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "القلب مشتاق إلى ريب",
+     "ajuz": "يا رب ما هذا من العيب"
+    },
+    {
+     "n": 2,
+     "sadr": "قد تيمت قلبي فلم أستطع",
+     "ajuz": "إلا البكا ياعالم الغيب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0008",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 8",
+    "poet": "علية بنت المهدي",
+    "opening": "أي ذنب أذنبته أي ذنب"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أي ذنب أذنبته أي ذنب",
+     "ajuz": "أي ذنب لولا مخافة ربي"
+    },
+    {
+     "n": 2,
+     "sadr": "بمقامي بطيزناباذ يوما",
+     "ajuz": "بعده ليلة على غير شرب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0009",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 9",
+    "poet": "علية بنت المهدي",
+    "opening": "ومغترب بالمرج يبكي لشجوه"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ومغترب بالمرج يبكي لشجوه",
+     "ajuz": "وقد غاب عنه المسعدون على الحب"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا ما أتاه الركب من نحو أرضه",
+     "ajuz": "تنشق يستشفي برائحة الركب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0010",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 10",
+    "poet": "علية بنت المهدي",
+    "opening": "أسعى فما أجزى وأظما فما",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أسعى فما أجزى وأظما فما",
+     "ajuz": "أروى من البارد والعذب"
+    },
+    {
+     "n": 2,
+     "sadr": "يحملني الحب على مركب",
+     "ajuz": "من هجركم يا أملي صعب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0011",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 11",
+    "poet": "علية بنت المهدي",
+    "opening": "شغف الفؤاد بجارة الجنب"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "شغف الفؤاد بجارة الجنب",
+     "ajuz": "فظللت ذا حزن وذا كرب"
+    },
+    {
+     "n": 2,
+     "sadr": "يا جارتي أمسيت مالكة",
+     "ajuz": "رقي وغالبتي على لبي"
+    },
+    {
+     "n": 3,
+     "sadr": "وأنا الذليل لمن بليت به",
+     "ajuz": "حسبي به عاذلتي حسبي"
+    },
+    {
+     "n": 4,
+     "sadr": "أما النهار ففيه شغل تحمل",
+     "ajuz": "والليل يجلب لي هوى الحب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0012",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 12",
+    "poet": "علية بنت المهدي",
+    "opening": "قل للإمام ابن الإما",
+    "source_meter_hint": "مجزوء الكامل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قل للإمام ابن الإما",
+     "ajuz": "م مقال ذا النصح المصيب"
+    },
+    {
+     "n": 2,
+     "sadr": "لولا قدومك ما انجلى",
+     "ajuz": "عنا الجيل من الخطوب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0013",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 13",
+    "poet": "علية بنت المهدي",
+    "opening": "ياخلتي وصفيتي وعذابي"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ياخلتي وصفيتي وعذابي",
+     "ajuz": "ما لي كتبت فلم ترد جوابي"
+    },
+    {
+     "n": 2,
+     "sadr": "خنت المواثق أم لقيت حواسدا",
+     "ajuz": "يهوين هجري أم مللت عتابي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0014",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 14",
+    "poet": "علية بنت المهدي",
+    "opening": "بليت منك بطول الهجر والغضب",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بليت منك بطول الهجر والغضب",
+     "ajuz": "واليوم أول يوم كان في رجب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0015",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 15",
+    "poet": "علية بنت المهدي",
+    "opening": "كأنها من طيبها في يدي",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كأنها من طيبها في يدي",
+     "ajuz": "تشم في المحضر أو في المغيب"
+    },
+    {
+     "n": 2,
+     "sadr": "ريحانة طينتها عنبر",
+     "ajuz": "تسقى مع الراح بماء مشوب"
+    },
+    {
+     "n": 3,
+     "sadr": "عروقها من ذا وتسقى بذا",
+     "ajuz": "ممزوجة يا صاح طيبا بطيب"
+    },
+    {
+     "n": 4,
+     "sadr": "تلك التي هام فؤادي بها",
+     "ajuz": "ما إن لدائي غيرها من طبيب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0016",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 16",
+    "poet": "علية بنت المهدي",
+    "opening": "غوثاه غوثي بربي",
+    "source_meter_hint": "مجتث"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "غوثاه غوثي بربي",
+     "ajuz": "من طول جهدي وكربي"
+    },
+    {
+     "n": 2,
+     "sadr": "من حب من لا يجازي ال",
+     "ajuz": "معشار من عشر حبي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0017",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 17",
+    "poet": "علية بنت المهدي",
+    "opening": "ألفت الهوى حتى تشبث بي الهوى",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألفت الهوى حتى تشبث بي الهوى",
+     "ajuz": "وأردفني منه على مركب صعب"
+    },
+    {
+     "n": 2,
+     "sadr": "كتابي لا يقرى ومابي لا يرى",
+     "ajuz": "ونار الهوى شوقا توقد في قلبي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0018",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 18",
+    "poet": "علية بنت المهدي",
+    "opening": "الشأن في التصابي",
+    "source_meter_hint": "مجزوء الرجز"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "الشأن في التصابي",
+     "ajuz": "واللهو والشراب"
+    },
+    {
+     "n": 2,
+     "sadr": "من قهوة شمول",
+     "ajuz": "في الكأس كالشهاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0019",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 19",
+    "poet": "علية بنت المهدي",
+    "opening": "كم تجنى ذنبا علي بلا ذن",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كم تجنى ذنبا علي بلا ذن",
+     "ajuz": "ب وما إن أمرتني فعصيت"
+    },
+    {
+     "n": 2,
+     "sadr": "إن تكن قد صددت عني لما",
+     "ajuz": "أن تملكتني فصدك موت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0020",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 20",
+    "poet": "علية بنت المهدي",
+    "opening": "تعالوا ثم نصطبح"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تعالوا ثم نصطبح",
+     "ajuz": "ونلهو ثم نقترح"
+    },
+    {
+     "n": 2,
+     "sadr": "ونجمع في لذاذتنا",
+     "ajuz": "فإن القوم قد جمحوا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0021",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 21",
+    "poet": "علية بنت المهدي",
+    "opening": "جاءني عاذلي بوجه مشيح",
+    "source_meter_hint": "خفيف"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جاءني عاذلي بوجه مشيح",
+     "ajuz": "لام في حب ذات وجه مليح"
+    },
+    {
+     "n": 2,
+     "sadr": "قلت والله لا أطعتك فيها",
+     "ajuz": "هي روحي فكيف أترك روحي"
+    },
+    {
+     "n": 3,
+     "sadr": "ظبية تسكن القباب وترعى",
+     "ajuz": "مرتعا غير ذي أراك وشيح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0022",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 22",
+    "poet": "علية بنت المهدي",
+    "opening": "قل لذي الطرة والأص",
+    "source_meter_hint": "مجزوء الرمل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قل لذي الطرة والأص",
+     "ajuz": "داغ والوجه المليح"
+    },
+    {
+     "n": 2,
+     "sadr": "ولمن أشعل نار ال",
+     "ajuz": "حب في قلب قريح"
+    },
+    {
+     "n": 3,
+     "sadr": "ما صحيح عملت عي",
+     "ajuz": "ناك فيه بصحيح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0023",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 23",
+    "poet": "علية بنت المهدي",
+    "opening": "الشوق بين جوانحي يتردد",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "الشوق بين جوانحي يتردد",
+     "ajuz": "ودموع عيني تستهل وتنفد"
+    },
+    {
+     "n": 2,
+     "sadr": "إني لأطمع ثم أنهض المنى",
+     "ajuz": "واليأس يجذبني إليه فأقعد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0024",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 24",
+    "poet": "علية بنت المهدي",
+    "opening": "وحدثني عن مجلس كنت زينه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وحدثني عن مجلس كنت زينه",
+     "ajuz": "رسول أمين والنساء شهود"
+    },
+    {
+     "n": 2,
+     "sadr": "فقلت له كر الحديث الذي مضى",
+     "ajuz": "وذكرك من ذاك الحديث أريد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0025",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 25",
+    "poet": "علية بنت المهدي",
+    "opening": "كتمت اسم الحبيب من العباد",
+    "source_meter_hint": "وافر تام ms"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كتمت اسم الحبيب من العباد",
+     "ajuz": "ورددت الصبابة في فؤادي"
+    },
+    {
+     "n": 2,
+     "sadr": "فوا شوقي إلى بلد خلي",
+     "ajuz": "لعلي باسم من أهوى أنادي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0026",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 26",
+    "poet": "علية بنت المهدي",
+    "opening": "ما لي نسيت وقد نودي بأصحابي"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ما لي نسيت وقد نودي بأصحابي",
+     "ajuz": "وكنت والذكر عندي رائح غادي"
+    },
+    {
+     "n": 2,
+     "sadr": "أنا التي لا أطيق الدهر فرقتكم",
+     "ajuz": "فرق لي يا أخي من طول إبعاد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0027",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 27",
+    "poet": "علية بنت المهدي",
+    "opening": "أمسيت في عنقي من حب جارية",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أمسيت في عنقي من حب جارية",
+     "ajuz": "غل فلا فك عني آخر الأبد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0028",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 28",
+    "poet": "علية بنت المهدي",
+    "opening": "طالت علي ليالي الصوم واتصلت",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "طالت علي ليالي الصوم واتصلت",
+     "ajuz": "حتى لقد خلتها زادت على العدد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0029",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 29",
+    "poet": "علية بنت المهدي",
+    "opening": "أطلت عاذلتي لومي وتفنيدي",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أطلت عاذلتي لومي وتفنيدي",
+     "ajuz": "وأنت جاهلة شوقي وتسهيدي"
+    },
+    {
+     "n": 2,
+     "sadr": "قام الأمين فأغنى الناس كلهم",
+     "ajuz": "فما فقير على حال بموجود"
+    },
+    {
+     "n": 3,
+     "sadr": "لا تشرب الراح بين المسمعات وزر",
+     "ajuz": "ظبيا غريرا نقي الخد والجيد"
+    },
+    {
+     "n": 4,
+     "sadr": "قد رنحته شمول فهو منجدل",
+     "ajuz": "يحكي بوجنته ماء العناقيد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0030",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 30",
+    "poet": "علية بنت المهدي",
+    "opening": "شريت نوما بسهر",
+    "source_meter_hint": "مجزوء الرجز"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "شريت نوما بسهر",
+     "ajuz": "وغصت في بحر الفكر"
+    },
+    {
+     "n": 2,
+     "sadr": "ما للتصابي والغير",
+     "ajuz": "من عرف الحب عذر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0031",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 31",
+    "poet": "علية بنت المهدي",
+    "opening": "إن يمس حبلك بعد طول تواصل",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن يمس حبلك بعد طول تواصل",
+     "ajuz": "خلقا وأصبح بيتكم مهجورا"
+    },
+    {
+     "n": 2,
+     "sadr": "فلقد أراني والجديد إلى بلى",
+     "ajuz": "زمنا بوصلك راضيا مسرورا"
+    },
+    {
+     "n": 3,
+     "sadr": "كنت الهوى وأعز من وطىء الحصى",
+     "ajuz": "عندي وكنت بذاك منك جديرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0032",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 32",
+    "poet": "علية بنت المهدي",
+    "opening": "مالك رقي أنت مسرور",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "مالك رقي أنت مسرور",
+     "ajuz": "وبالذي تهواه محبور"
+    },
+    {
+     "n": 2,
+     "sadr": "أوحشتني يا نور عيني فمن",
+     "ajuz": "يؤنسني غيرك يا نور"
+    },
+    {
+     "n": 3,
+     "sadr": "أنت على الأعداء ياسيدي",
+     "ajuz": "مظفر الآراء منصور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0033",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 33",
+    "poet": "علية بنت المهدي",
+    "opening": "اشرب وغن على صوت النواعير"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "اشرب وغن على صوت النواعير",
+     "ajuz": "ما كنت أعرفها لولا ابن منصور"
+    },
+    {
+     "n": 2,
+     "sadr": "لولا الرجاء لمن أملت رؤيته",
+     "ajuz": "ماجزت بغداد في جوف وتغرير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0034",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 34",
+    "poet": "علية بنت المهدي",
+    "opening": "تكاتبنا برمز في الحضور",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تكاتبنا برمز في الحضور",
+     "ajuz": "وإيحاء يلوح بلا سطور"
+    },
+    {
+     "n": 2,
+     "sadr": "سوى مقل تخبر ماعناها",
+     "ajuz": "بكف الوهم في ورق الصدور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0035",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 35",
+    "poet": "علية بنت المهدي",
+    "opening": "وددت وبيت الله في الحب أنني"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وددت وبيت الله في الحب أنني",
+     "ajuz": "قدرت على ما تقدرين من الصبر"
+    },
+    {
+     "n": 2,
+     "sadr": "فإن تك أنفاسي عليك كثيرة",
+     "ajuz": "فلم يك من عيني عليك دم يجري"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0036",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 36",
+    "poet": "علية بنت المهدي",
+    "opening": "حق الذي يعشق نفسين أن",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "حق الذي يعشق نفسين أن",
+     "ajuz": "يصلب أو ينشر بمنشار"
+    },
+    {
+     "n": 2,
+     "sadr": "وعاشق الواحد مثل الذي",
+     "ajuz": "أخلص دين الواحد الباري"
+    },
+    {
+     "n": 3,
+     "sadr": "صبرت حتى ظفر السقم بي",
+     "ajuz": "كم تصبر الحلفاء للنار"
+    },
+    {
+     "n": 4,
+     "sadr": "لولا رجائي العطف من سيدي",
+     "ajuz": "بقيت بين الباب والدار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0037",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 37",
+    "poet": "علية بنت المهدي",
+    "opening": "بت قبل الصباح إن بت إلا",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بت قبل الصباح إن بت إلا",
+     "ajuz": "في إزار على فراش حرير"
+    },
+    {
+     "n": 2,
+     "sadr": "أو يحل دون ذاك غلق قصور",
+     "ajuz": "كم قتيل من الهوى في القصور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0038",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 38",
+    "poet": "علية بنت المهدي",
+    "opening": "سأمنع طرفي أن يلف بنظرة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سأمنع طرفي أن يلف بنظرة",
+     "ajuz": "وأحجبه بالدمع عن كل منظر"
+    },
+    {
+     "n": 2,
+     "sadr": "وأشكر قلبي فيك حسن بلائه",
+     "ajuz": "أليس به ألقاك عند التفكر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0039",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 39",
+    "poet": "علية بنت المهدي",
+    "opening": "أمسي فلا أرجو صباحا وإن",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أمسي فلا أرجو صباحا وإن",
+     "ajuz": "أصبحت حيا قلت لا أمسي"
+    },
+    {
+     "n": 2,
+     "sadr": "لا يستوي والله هذا كما",
+     "ajuz": "لايستوي في قدها خمسي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0040",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 40",
+    "poet": "علية بنت المهدي",
+    "opening": "لأشربن بكأس بعدما كأس",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لأشربن بكأس بعدما كأس",
+     "ajuz": "راحا تدور بأخماس وأسداس"
+    },
+    {
+     "n": 2,
+     "sadr": "وأرضع الدر منها باكرا أبدا",
+     "ajuz": "حتى أغيب في لحد وأرماس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0041",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 41",
+    "poet": "علية بنت المهدي",
+    "opening": "لا حزن إلا دون حزن نالني",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لا حزن إلا دون حزن نالني",
+     "ajuz": "يوم الفراق وقد غدوت مودعا"
+    },
+    {
+     "n": 2,
+     "sadr": "فإذا الأحبة قد تولت عيرهم",
+     "ajuz": "وبقيت فردا والها متوجعا"
+    },
+    {
+     "n": 3,
+     "sadr": "ودعت من أهوى ورحت بحسرة",
+     "ajuz": "عجبا لقلبي كيف لن يتصدعا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0042",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 42",
+    "poet": "علية بنت المهدي",
+    "opening": "أيا رب حتى متى أصرع",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أيا رب حتى متى أصرع",
+     "ajuz": "وحتام أبكي وأسترجع"
+    },
+    {
+     "n": 2,
+     "sadr": "لقد قطع اليأس حبل الرجاء",
+     "ajuz": "فما في وصالك لي مطمع"
+    },
+    {
+     "n": 3,
+     "sadr": "بليت بقلب ضعيف القوى",
+     "ajuz": "وعين تضر ولا تنفع"
+    },
+    {
+     "n": 4,
+     "sadr": "إذا ما ذكرت الهوى والمنى",
+     "ajuz": "تحدر من جفنها أربع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0043",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 43",
+    "poet": "علية بنت المهدي",
+    "opening": "أليست سليمى تحت سقف يكنها"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أليست سليمى تحت سقف يكنها",
+     "ajuz": "وإياي هذا في الهوى لي نافع"
+    },
+    {
+     "n": 2,
+     "sadr": "ويلبسها الليل البهيم إذا دجى",
+     "ajuz": "وتبصر ضوء الفجر والفجر ساطع"
+    },
+    {
+     "n": 3,
+     "sadr": "تدوس بساطا قد أراه وأنثني",
+     "ajuz": "أطأه برجلي كل ذا لي شافع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0044",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 44",
+    "poet": "علية بنت المهدي",
+    "opening": "قد كان ما كلفته زمنا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قد كان ما كلفته زمنا",
+     "ajuz": "ياطل من وجد بكم يكفي"
+    },
+    {
+     "n": 2,
+     "sadr": "حتى أتيتك زائرا عجلا",
+     "ajuz": "أمشي على حتف إلي حتفي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0045",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 45",
+    "poet": "علية بنت المهدي",
+    "opening": "هل لكم أن نكر حلو التصابي"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هل لكم أن نكر حلو التصابي",
+     "ajuz": "ونميت الجفاء بالألطاف"
+    },
+    {
+     "n": 2,
+     "sadr": "لم يكن حادث يشتت شعبا",
+     "ajuz": "لا ولا نبوة تجر التجافي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0046",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 46",
+    "poet": "علية بنت المهدي",
+    "opening": "لطغيان خف مذ ثلاثين حجة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لطغيان خف مذ ثلاثين حجة",
+     "ajuz": "جديد فلا يبلى ولا يتخرق"
+    },
+    {
+     "n": 2,
+     "sadr": "وكيف بلى خف هو الدهر كله",
+     "ajuz": "على قدميها في السماء معلق"
+    },
+    {
+     "n": 3,
+     "sadr": "فما خرقت خفا ولم تبل جوربا",
+     "ajuz": "وأما سراويلاتها فتمزق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0047",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 47",
+    "poet": "علية بنت المهدي",
+    "opening": "صحائفنا إشارتنا",
+    "source_meter_hint": "مجزوء الوافر"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "صحائفنا إشارتنا",
+     "ajuz": "وأكثر رسلنا الحدق"
+    },
+    {
+     "n": 2,
+     "sadr": "لأن الكتب قد تقرا",
+     "ajuz": "وليس برسلنا نثق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0048",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 48",
+    "poet": "علية بنت المهدي",
+    "opening": "أصابني بعدك ضر الهوى",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أصابني بعدك ضر الهوى",
+     "ajuz": "واعتادني للبعد إقلاق"
+    },
+    {
+     "n": 2,
+     "sadr": "قد يعلم المولى وحسبي به",
+     "ajuz": "أني إلى وجهك مشتاق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0049",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 49",
+    "poet": "علية بنت المهدي",
+    "opening": "يا موقد النار بالصحراء من عمق"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا موقد النار بالصحراء من عمق",
+     "ajuz": "قم فاصطل النار من قلب بكم قلق"
+    },
+    {
+     "n": 2,
+     "sadr": "النار توقدها حينا وتطفئها",
+     "ajuz": "ونار قلبي لا يطفى من الحرق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0050",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 50",
+    "poet": "علية بنت المهدي",
+    "opening": "ليت شعري متى يكون التلاقي",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ليت شعري متى يكون التلاقي",
+     "ajuz": "قد براني وسل جسمي اشتياقي"
+    },
+    {
+     "n": 2,
+     "sadr": "غاب عني من لا أسميه خوفا",
+     "ajuz": "ففؤادي معلق بالتراقي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0051",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 51",
+    "poet": "علية بنت المهدي",
+    "opening": "ألا يانفس ويحك لاتتوقي",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا يانفس ويحك لاتتوقي",
+     "ajuz": "إلى من ليس بالبر الشفيق"
+    },
+    {
+     "n": 2,
+     "sadr": "ألا يا نفس أنت جنيت هذا",
+     "ajuz": "فذوقي ثم ذوقي ثم ذوقي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0052",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 52",
+    "poet": "علية بنت المهدي",
+    "opening": "ما زلت مذ دخلت القصر في كرب",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ما زلت مذ دخلت القصر في كرب",
+     "ajuz": "أهذي بذكرك صبا لست أنساك"
+    },
+    {
+     "n": 2,
+     "sadr": "لا تحسبيني وإن حجاب قصركم",
+     "ajuz": "سدوا الحجاب وحالوا دون رؤياك"
+    },
+    {
+     "n": 3,
+     "sadr": "أني تغيرت عما كنت يا سكني",
+     "ajuz": "أيام كنت إذا ما شئت ألقاك"
+    },
+    {
+     "n": 4,
+     "sadr": "لكن حبك أبلاني وعذبني",
+     "ajuz": "وأنت في راحة طوباك طوباك"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0053",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 53",
+    "poet": "علية بنت المهدي",
+    "opening": "منفصل عني وما",
+    "source_meter_hint": "مجزوء الرجز"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "منفصل عني وما",
+     "ajuz": "قلبي عنه منفصل"
+    },
+    {
+     "n": 2,
+     "sadr": "يا قاطعي اليوم لمن",
+     "ajuz": "نويت بعدي أن تصل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0054",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 54",
+    "poet": "علية بنت المهدي",
+    "opening": "فرجوا كربي قليلا",
+    "source_meter_hint": "مجزوء"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فرجوا كربي قليلا",
+     "ajuz": "فلقد صرت نحيلا"
+    },
+    {
+     "n": 2,
+     "sadr": "افعلوا في أمر مشغو",
+     "ajuz": "ف بكم فعلا جميلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0055",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 55",
+    "poet": "علية بنت المهدي",
+    "opening": "تفديك أختك قد حييت بنعمة",
+    "source_meter_hint": "كامل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تفديك أختك قد حييت بنعمة",
+     "ajuz": "لسنا نعد لها الزمان عديلا"
+    },
+    {
+     "n": 2,
+     "sadr": "إلا الخلود وذاك قربك سيدي",
+     "ajuz": "لازال قربك والبقاء طويلا"
+    },
+    {
+     "n": 3,
+     "sadr": "وحمدت ربي في إجابة دعوتي",
+     "ajuz": "ورأيت حمدي عند ذاك قليلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0056",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 56",
+    "poet": "علية بنت المهدي",
+    "opening": "يا عاذلتي قد كنت قبلك عاذلا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا عاذلتي قد كنت قبلك عاذلا",
+     "ajuz": "حتى ابتليت فصرت صبا جاهلا"
+    },
+    {
+     "n": 2,
+     "sadr": "الحب أول مايكون جهالة",
+     "ajuz": "فإذا تمكن صار شغلا شاغلا"
+    },
+    {
+     "n": 3,
+     "sadr": "أرضى فيغضب قاتلي فتعجبوا",
+     "ajuz": "يرضى القتيل ولا يرضي القاتلا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0057",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 57",
+    "poet": "علية بنت المهدي",
+    "opening": "ياابن الخلائف والجحاجحة العلى",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ياابن الخلائف والجحاجحة العلى",
+     "ajuz": "والأكرمين مناسبا وأصولا"
+    },
+    {
+     "n": 2,
+     "sadr": "والأعظمين إذا العظام تنافسوا",
+     "ajuz": "بالمكرمات وحصلوا تحصيلا"
+    },
+    {
+     "n": 3,
+     "sadr": "والقائدين إلى العزيز بأرضه",
+     "ajuz": "حتى يذل عساكرا وخيولا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0058",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 58",
+    "poet": "علية بنت المهدي",
+    "opening": "أيا سروة البستان طال تشوقي",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أيا سروة البستان طال تشوقي",
+     "ajuz": "فهل لي إلى ظل لديك سبيل"
+    },
+    {
+     "n": 2,
+     "sadr": "متى يلتقي من ليس يقضى خروجه",
+     "ajuz": "وليس لما يقضى إليه دخول"
+    },
+    {
+     "n": 3,
+     "sadr": "عسى الله أو نرتاح من كربة لنا",
+     "ajuz": "فيلقى اغتباطا خلة وخليل"
+    },
+    {
+     "n": 4,
+     "sadr": "عسى الله أن يرتاح منه برحمة",
+     "ajuz": "فيشفى جوى من مدنف وعويل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0059",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 59",
+    "poet": "علية بنت المهدي",
+    "opening": "هارون يا سؤلي وقيت الردى",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هارون يا سؤلي وقيت الردى",
+     "ajuz": "قلبي بعتب منك مشغول"
+    },
+    {
+     "n": 2,
+     "sadr": "ما زلت مذ خلفتني في عمى",
+     "ajuz": "كأنني في الناس مخبول"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0060",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 60",
+    "poet": "علية بنت المهدي",
+    "opening": "سلم على ذكر الغزا"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سلم على ذكر الغزا",
+     "ajuz": "ل الأغيد المسبي الدلال"
+    },
+    {
+     "n": 2,
+     "sadr": "سلم عليه وقل له",
+     "ajuz": "يا غل ألباب الرجال"
+    },
+    {
+     "n": 3,
+     "sadr": "خليت جسمي صاحيا",
+     "ajuz": "وسكنت في ظل الحجال"
+    },
+    {
+     "n": 4,
+     "sadr": "وبلغت مني غاية",
+     "ajuz": "لم أدر فيها ما احتيالي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0061",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 61",
+    "poet": "علية بنت المهدي",
+    "opening": "إذل لمن أهوى لأدرك عزة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذل لمن أهوى لأدرك عزة",
+     "ajuz": "وكم عزة قد نالها المرء بالذل"
+    },
+    {
+     "n": 2,
+     "sadr": "فلو كنت أسلوه لسوء فعاله",
+     "ajuz": "لقد كان في إقصائه لي ما يسلي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0062",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 62",
+    "poet": "علية بنت المهدي",
+    "opening": "صرمت أسماء حبلي فانصرم",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "صرمت أسماء حبلي فانصرم",
+     "ajuz": "ظلمتنا كل من شاء ظلم"
+    },
+    {
+     "n": 2,
+     "sadr": "و ستحلت قتلنا عامدة",
+     "ajuz": "وتجنت عللا لم تجترم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0063",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 63",
+    "poet": "علية بنت المهدي",
+    "opening": "شغلت اشتغالي ونفسي بكم"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "شغلت اشتغالي ونفسي بكم",
+     "ajuz": "وأمسيت صبا إلى قربكم"
+    },
+    {
+     "n": 2,
+     "sadr": "فإن بالهوى مرة عدتم",
+     "ajuz": "فإني إذن عدت عبدا لكم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0064",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 64",
+    "poet": "علية بنت المهدي",
+    "opening": "قد رابني أن صددتم في مجاملة"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قد رابني أن صددتم في مجاملة",
+     "ajuz": "وأنكر القلب أن جئنا بحجكم"
+    },
+    {
+     "n": 2,
+     "sadr": "فما الصدود وقلبي عندكم علق",
+     "ajuz": "وما الذنوب التي هاجت بحربكم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0065",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 65",
+    "poet": "علية بنت المهدي",
+    "opening": "ألبس الماء المداما",
+    "source_meter_hint": "مجزوء الرمل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألبس الماء المداما",
+     "ajuz": "واسقني حتى أناما"
+    },
+    {
+     "n": 2,
+     "sadr": "وأفض جودك في النا",
+     "ajuz": "س تكن فيهم إماما"
+    },
+    {
+     "n": 3,
+     "sadr": "لعن الله أخا ال",
+     "ajuz": "بخل وإن صلى وصاما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0066",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 66",
+    "poet": "علية بنت المهدي",
+    "opening": "أوقعت في قلبي الهوى",
+    "source_meter_hint": "مجزوء"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أوقعت في قلبي الهوى",
+     "ajuz": "ونجوت منه سالمه"
+    },
+    {
+     "n": 2,
+     "sadr": "وبدأتني بالوصل ثم",
+     "ajuz": "م قطعت وصلي ظالمه"
+    },
+    {
+     "n": 3,
+     "sadr": "توبي فإنك عالمه",
+     "ajuz": "أو لا فإني آثمه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0067",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 67",
+    "poet": "علية بنت المهدي",
+    "opening": "هنيئا رضيت بما تصنعين",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هنيئا رضيت بما تصنعين",
+     "ajuz": "وإن كان في الحب غير استقامه"
+    },
+    {
+     "n": 2,
+     "sadr": "أموت بدائي وكرب الهوى",
+     "ajuz": "وأنت مناتي رزقت السلامه"
+    },
+    {
+     "n": 3,
+     "sadr": "أهان بهجركم كلما",
+     "ajuz": "أريتكم بالوصال الكرامه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0068",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 68",
+    "poet": "علية بنت المهدي",
+    "opening": "باح بالوجد قلبك المستهام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "باح بالوجد قلبك المستهام",
+     "ajuz": "وجرت في عظامك الأسقام"
+    },
+    {
+     "n": 2,
+     "sadr": "يوم لا يملك البكاء أخو ال",
+     "ajuz": "شوق فيشفى ولا يرد السلام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0069",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 69",
+    "poet": "علية بنت المهدي",
+    "opening": "أرى جسدي يبلى وسقمي باطن",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرى جسدي يبلى وسقمي باطن",
+     "ajuz": "وفي كبدي داء وقلبي سالم"
+    },
+    {
+     "n": 2,
+     "sadr": "فما السقم إلا دون سقم أصابني",
+     "ajuz": "ولا الجهد إلا والذي بي أعظم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0070",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 70",
+    "poet": "علية بنت المهدي",
+    "opening": "سلام على من لا يرد سلامي",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سلام على من لا يرد سلامي",
+     "ajuz": "ومن لا يراني موضعا لكلام"
+    },
+    {
+     "n": 2,
+     "sadr": "وماذا عليه أن يرد مسلما",
+     "ajuz": "إذا كان يقضي بالسلام ذمامي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0071",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 71",
+    "poet": "علية بنت المهدي",
+    "opening": "بين الإزارين من المحرم",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بين الإزارين من المحرم",
+     "ajuz": "تدليه عقل الرجل المسلم"
+    },
+    {
+     "n": 2,
+     "sadr": "في قد غصن البان لكنه",
+     "ajuz": "من طيبات الشجر المطعم"
+    },
+    {
+     "n": 3,
+     "sadr": "مر إلى الركن فزاحمته",
+     "ajuz": "فالتمس الركن ولم يلثم"
+    },
+    {
+     "n": 4,
+     "sadr": "وفات بالسبق إلى زمزم",
+     "ajuz": "وكانت اللذات في زمزم"
+    },
+    {
+     "n": 5,
+     "sadr": "شربت فضل الماء من بعده",
+     "ajuz": "فلست أنسى طعمه في الفم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0072",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 72",
+    "poet": "علية بنت المهدي",
+    "opening": "نام عذالي ولم أنم"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نام عذالي ولم أنم",
+     "ajuz": "واشتفى الواشون من سقمي"
+    },
+    {
+     "n": 2,
+     "sadr": "وإذا ماقلت بي ألم",
+     "ajuz": "شك من أهواه في ألمي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0073",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 73",
+    "poet": "علية بنت المهدي",
+    "opening": "ما صنع الهجران لا كانا"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ما صنع الهجران لا كانا",
+     "ajuz": "هاج علي الهجر أحزانا"
+    },
+    {
+     "n": 2,
+     "sadr": "ونم طرفي بدخيل الهوى",
+     "ajuz": "فصار ما أسررت إعلانا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0074",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 74",
+    "poet": "علية بنت المهدي",
+    "opening": "زودني يوم سار أحزانا"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "زودني يوم سار أحزانا",
+     "ajuz": "كان له الله حيثما كانا"
+    },
+    {
+     "n": 2,
+     "sadr": "إن لم يكن حبه قد أقلقني",
+     "ajuz": "فلا صفا العيش لي ولا لانا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0075",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 75",
+    "poet": "علية بنت المهدي",
+    "opening": "واكبدي من زفرات الضنى",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "واكبدي من زفرات الضنى",
+     "ajuz": "حق لها مما تذوب الفنا"
+    },
+    {
+     "n": 2,
+     "sadr": "لم يضع اللوم على عاشق",
+     "ajuz": "شفرته إلا انتحاني أنا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0076",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 76",
+    "poet": "علية بنت المهدي",
+    "opening": "ومدمن الخمر يصحو بعد سكرته"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ومدمن الخمر يصحو بعد سكرته",
+     "ajuz": "وصاحب الحب يلقى الدهر سكرانا"
+    },
+    {
+     "n": 2,
+     "sadr": "وقد سكرت بلا خمر يخامرني",
+     "ajuz": "لما ذكرت وما أنساه إنسانا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0077",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 77",
+    "poet": "علية بنت المهدي",
+    "opening": "أما والله جوزي",
+    "source_meter_hint": "هزج"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أما والله جوزي",
+     "ajuz": "ت بالإحسان إحسانا"
+    },
+    {
+     "n": 2,
+     "sadr": "لما صد الذي أهوى",
+     "ajuz": "ولا مل ولا خانا"
+    },
+    {
+     "n": 3,
+     "sadr": "رأيت الناس من ألقى",
+     "ajuz": "عليهم نفسه هانا"
+    },
+    {
+     "n": 4,
+     "sadr": "فزر غبا تزد حبا",
+     "ajuz": "وإن جرعت أحزانا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0078",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 78",
+    "poet": "علية بنت المهدي",
+    "opening": "تغيب فأخلو بالهموم ونلتقي",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تغيب فأخلو بالهموم ونلتقي",
+     "ajuz": "كأني إذا ألزمتني ليس لي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0079",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 79",
+    "poet": "علية بنت المهدي",
+    "opening": "ألا يا أقبح الثقلين فعلا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا يا أقبح الثقلين فعلا",
+     "ajuz": "وأحسن ما تأملت العيون"
+    },
+    {
+     "n": 2,
+     "sadr": "يرى حسنا فلا يجزي عليه",
+     "ajuz": "وينزل بي عقوبته الظنون"
+    },
+    {
+     "n": 3,
+     "sadr": "ولكني أكذب فيه ظني",
+     "ajuz": "وعندي من شواهده يقين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0080",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 80",
+    "poet": "علية بنت المهدي",
+    "opening": "أشكو انفرادي بالهموم ووحشتي"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أشكو انفرادي بالهموم ووحشتي",
+     "ajuz": "لفراقكم وصبابتي وحنيني"
+    },
+    {
+     "n": 2,
+     "sadr": "وتلفتي كيما أراك وماأرى",
+     "ajuz": "إلا خيالا مذكرا يؤذيني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0081",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 81",
+    "poet": "علية بنت المهدي",
+    "opening": "ألا من لي بإنسان",
+    "source_meter_hint": "هزج"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا من لي بإنسان",
+     "ajuz": "كوى قلبي بهجران"
+    },
+    {
+     "n": 2,
+     "sadr": "وقاض حاكم في",
+     "ajuz": "بظلم وبعدوان"
+    },
+    {
+     "n": 3,
+     "sadr": "لقد سلط ذا الحب",
+     "ajuz": "علينا شر سلطان"
+    },
+    {
+     "n": 4,
+     "sadr": "فيا عوناه من يطل",
+     "ajuz": "ب لي مرضاة غضبان"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0082",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 82",
+    "poet": "علية بنت المهدي",
+    "opening": "ياحب بالله لم هجرتيني",
+    "source_meter_hint": "منسرح"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ياحب بالله لم هجرتيني",
+     "ajuz": "صددت عني فما تباليني"
+    },
+    {
+     "n": 2,
+     "sadr": "وآمل الوعد منك ذو غرر",
+     "ajuz": "لاتخدعيه كما خدعتيني"
+    },
+    {
+     "n": 3,
+     "sadr": "أين اليمين التي حلفت بها",
+     "ajuz": "والشاهد الله ثم خنتيني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0083",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 83",
+    "poet": "علية بنت المهدي",
+    "opening": "ليت سلمى تراني",
+    "source_meter_hint": "مجزوء الخفيف"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ليت سلمى تراني",
+     "ajuz": "أو تنبى بشاني"
+    },
+    {
+     "n": 2,
+     "sadr": "كي تفك أسيرا",
+     "ajuz": "متعب القلب عاني"
+    },
+    {
+     "n": 3,
+     "sadr": "يا ديار الغواني",
+     "ajuz": "الملاح الحسان"
+    },
+    {
+     "n": 4,
+     "sadr": "جادك الغيث منه",
+     "ajuz": "بالغوادي الرواني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0084",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 84",
+    "poet": "علية بنت المهدي",
+    "opening": "يا رب إني حرضت بهجرها"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا رب إني حرضت بهجرها",
+     "ajuz": "فإليك أشكو ذاك يا رباه"
+    },
+    {
+     "n": 2,
+     "sadr": "مولاة سوء تستهين بعبدها",
+     "ajuz": "نعم الغلام وبئست المولاه"
+    },
+    {
+     "n": 3,
+     "sadr": "ظل ولكني حرمت نعيمه",
+     "ajuz": "وهواه إن لم يغثني الله"
+    },
+    {
+     "n": 4,
+     "sadr": "يا رب إن كانت حياتي هكذا",
+     "ajuz": "ضرا علي فما أريد حياه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0085",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 85",
+    "poet": "علية بنت المهدي",
+    "opening": "يا ذا الذي أكتم حبيه",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا ذا الذي أكتم حبيه",
+     "ajuz": "ولست من خوف أسميه"
+    },
+    {
+     "n": 2,
+     "sadr": "لم يدر ما بي من هواه ولم",
+     "ajuz": "يعلم بما قاسيته فيه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0086",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 86",
+    "poet": "علية بنت المهدي",
+    "opening": "وجد الفؤاد بزينبا"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وجد الفؤاد بزينبا",
+     "ajuz": "وجدا شديدا متعبا"
+    },
+    {
+     "n": 2,
+     "sadr": "أصبحت من وجد بها",
+     "ajuz": "أدعى شقيا منصبا"
+    },
+    {
+     "n": 3,
+     "sadr": "ولقد كنيت عن اسمها",
+     "ajuz": "عمدا لكيلا تغضبا"
+    },
+    {
+     "n": 4,
+     "sadr": "وجعلت زينب سترة",
+     "ajuz": "وأتيت أمرا معجبا"
+    },
+    {
+     "n": 5,
+     "sadr": "قالت وقد عز الوصا",
+     "ajuz": "ل ولم أجد لي مذهبا"
+    },
+    {
+     "n": 6,
+     "sadr": "والله لانلت المو",
+     "ajuz": "دة أو تنال الكوكبا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0087",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 87",
+    "poet": "علية بنت المهدي",
+    "opening": "تحبب فإن الحب داعية الحب",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تحبب فإن الحب داعية الحب",
+     "ajuz": "وكم من بعيد الدار مستوجب القرب"
+    },
+    {
+     "n": 2,
+     "sadr": "تبصر فإن حدثت أن أخا هوى",
+     "ajuz": "نجا سالما فارج النجاة من الحب"
+    },
+    {
+     "n": 3,
+     "sadr": "وأطيب أيام الهوى يومك الذي",
+     "ajuz": "تروع بالتحريش فيه وبالعتب"
+    },
+    {
+     "n": 4,
+     "sadr": "وإذا لم يكن في الحب سخط ولا رضا",
+     "ajuz": "فأين حلاوات الرسائل والكتب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0088",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 88",
+    "poet": "علية بنت المهدي",
+    "opening": "بني الحب على الجور فلو",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بني الحب على الجور فلو",
+     "ajuz": "أنصف المعشوق فيه لسمج"
+    },
+    {
+     "n": 2,
+     "sadr": "ليس يستحسن في وصف الهوى",
+     "ajuz": "عاشق يعرف تأليف الحجج"
+    },
+    {
+     "n": 3,
+     "sadr": "لا تعيبن من محب ذلة",
+     "ajuz": "ذلة العاشق مفتاح الفرج"
+    },
+    {
+     "n": 4,
+     "sadr": "وقليل الحب صرفا خالصا",
+     "ajuz": "لك خير من كثير قد مزج"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0089",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 89",
+    "poet": "علية بنت المهدي",
+    "opening": "لو كان يمنع حسن الوجه صاحبه"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لو كان يمنع حسن الوجه صاحبه",
+     "ajuz": "من أن يكون له ذنب إلى أحد"
+    },
+    {
+     "n": 2,
+     "sadr": "كانت عليه أبرى الناس كلهم",
+     "ajuz": "من أن تكافا بسوء آخر الأبد"
+    },
+    {
+     "n": 3,
+     "sadr": "مالي إذا غبت لم أذكر بواحدة",
+     "ajuz": "وإن سقمت فطال السقم لم أعد"
+    },
+    {
+     "n": 4,
+     "sadr": "ما أعجب الشيء ترجوه فتحرمه",
+     "ajuz": "قد كنت أحسب أني قد ملات يدي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0090",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 90",
+    "poet": "علية بنت المهدي",
+    "opening": "إني كثرت عليه في زيارته",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إني كثرت عليه في زيارته",
+     "ajuz": "فمل والشيء مملول إذا كثرا"
+    },
+    {
+     "n": 2,
+     "sadr": "ورابني منه أني لا أزال أرى",
+     "ajuz": "في طرفه قصرا عني إذا نظرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0091",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 91",
+    "poet": "علية بنت المهدي",
+    "opening": "ألا أيهذا الراكب العيس بلغن",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا أيهذا الراكب العيس بلغن",
+     "ajuz": "سباعا وقل إن ضم داركم السفر"
+    },
+    {
+     "n": 2,
+     "sadr": "أتسلبني مالي ولو جاء سائل",
+     "ajuz": "رققت له إن حطه نحوك الفقر"
+    },
+    {
+     "n": 3,
+     "sadr": "كشافية المرضى بفائدة الزنا",
+     "ajuz": "تؤمل أجرا حيث ليس لها أجر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0092",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 92",
+    "poet": "علية بنت المهدي",
+    "opening": "ليس خطب الهوى بخطب يسير",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ليس خطب الهوى بخطب يسير",
+     "ajuz": "لاينبئك عنه مثل خبير"
+    },
+    {
+     "n": 2,
+     "sadr": "ليس خطب الهوى يدبر بالرأ",
+     "ajuz": "ي ولا بالقياس والتقدير"
+    },
+    {
+     "n": 3,
+     "sadr": "إنما الأمر في الهوى خطرات",
+     "ajuz": "محدثات الأمور بعد الأمور"
+    },
+    {
+     "n": 4,
+     "sadr": "إن تكن صادق المودة فاقنع",
+     "ajuz": "وارض ممن تحبه باليسير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0093",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 93",
+    "poet": "علية بنت المهدي",
+    "opening": "أقول والركب قد مالت عمائمهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أقول والركب قد مالت عمائمهم",
+     "ajuz": "بعد الهدوء بقفر غير مأنوس"
+    },
+    {
+     "n": 2,
+     "sadr": "والعيس قد وخدت عرض الفلاة بهم",
+     "ajuz": "وماترى لهم هما بتعريس"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا أقول أتاني اليوم نعره",
+     "ajuz": "زجر الحداة وحث الركب للعيس"
+    },
+    {
+     "n": 4,
+     "sadr": "سقيا لأرض إذا ما نمت نبهني",
+     "ajuz": "قبل الصباح بها نقر النواقيس"
+    },
+    {
+     "n": 5,
+     "sadr": "صوت التداريج لا المكاء تسمعه",
+     "ajuz": "بين البساتين فيها والفراديس"
+    },
+    {
+     "n": 6,
+     "sadr": "إذا أضاءت من البستان حاوية",
+     "ajuz": "بألف صوت بديع غير ملبوس"
+    },
+    {
+     "n": 7,
+     "sadr": "كأنما أرضها والياسمين بها",
+     "ajuz": "زبرجن والنسرين يغشى بالقراطيس"
+    },
+    {
+     "n": 8,
+     "sadr": "الورد والسوسن في كل شارقة",
+     "ajuz": "على الميادين أذناب الطواويس"
+    },
+    {
+     "n": 9,
+     "sadr": "خلاله الآس والخيري عن كثب",
+     "ajuz": "والنخل من بين خذروف ومغروس"
+    },
+    {
+     "n": 10,
+     "sadr": "لتلك أشهى إلي أن أموت بها",
+     "ajuz": "من السقام بأرض القفر والبوس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0094",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 94",
+    "poet": "علية بنت المهدي",
+    "opening": "إذا كنت لا يسليك عمن تحبه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا كنت لا يسليك عمن تحبه",
+     "ajuz": "ثناء ولا يشفيك طول تلاقي"
+    },
+    {
+     "n": 2,
+     "sadr": "فما أنت إلا مستعير حشاشة",
+     "ajuz": "لمهجة نفس آذنت بفراق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0095",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 95",
+    "poet": "علية بنت المهدي",
+    "opening": "طال تكذيبي وتصديقي"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "طال تكذيبي وتصديقي",
+     "ajuz": "لم أجد عهدا لمخلوق"
+    },
+    {
+     "n": 2,
+     "sadr": "إن ناسا في الهوى حدثوا",
+     "ajuz": "أحدثوا نقض المواثيق"
+    },
+    {
+     "n": 3,
+     "sadr": "لا تراني بعدهم أبدا",
+     "ajuz": "أشتكي عشقا لمعشوق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0096",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 96",
+    "poet": "علية بنت المهدي",
+    "opening": "تمارضت كي أشجى وما بك علة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تمارضت كي أشجى وما بك علة",
+     "ajuz": "تريدين قتلي قد ظفرت بذلك"
+    },
+    {
+     "n": 2,
+     "sadr": "وقولك للعواد كيف ترونه",
+     "ajuz": "فقالوا قتيلا قلت أهون هالك"
+    },
+    {
+     "n": 3,
+     "sadr": "لئن ساءني أن نلتني بمساءة",
+     "ajuz": "فقد سرني أني خطرت ببالك"
+    }
+   ]
+  },
+  {
+   "id": "meter/0210CulayyaBintMahdi.Diwan.JK007624/p0097",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان علية بنت المهدي، القصيدة 97",
+    "poet": "علية بنت المهدي",
+    "opening": "أهلي سلوا ربكم العافيه",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0225AH",
+    "commit": "2cfdc8cf1b89abfd15463d1c429fbb822aa5d9a5",
+    "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.JK007624-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أهلي سلوا ربكم العافيه",
+     "ajuz": "فقد دهتني بعدكم داهيه"
+    },
+    {
+     "n": 2,
+     "sadr": "فارقني بعدكم سيدي",
+     "ajuz": "فعبرتي منهلة جاريه"
+    },
+    {
+     "n": 3,
+     "sadr": "مالي أرى الأبصار بي جافية",
+     "ajuz": "ما تنثني مني إلى ناحيه"
+    },
+    {
+     "n": 4,
+     "sadr": "ما ينظر الناس إلى المبتلى",
+     "ajuz": "وإنما الناس مع العافيه"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0001#1",
+   "kind": "poem",
+   "display": "بأبي من هو دائي … ومن السقم شفائي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0001#2",
+   "kind": "poem",
+   "display": "وهو همي ومنى نف … سي وسؤلي ورجائي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0002#1",
+   "kind": "poem",
+   "display": "ألله يحفظه ويجمع بيننا … رب قريب للدعاء مجيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0002#2",
+   "kind": "poem",
+   "display": "ياطيب عيش كنت فيه وسيدي … نسقى بكأس والجناب خصيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0003#1",
+   "kind": "poem",
+   "display": "سلطان ماذا الغضب … يعتب إن لم تعتبوا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0003#2",
+   "kind": "poem",
+   "display": "ما لي ذنب فإذا … شئت فإني مذنب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0004#1",
+   "kind": "poem",
+   "display": "وفي القلب من وجد بسلمى مع الذي … أرى من توانيها ومن ذاك أعجب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0004#2",
+   "kind": "poem",
+   "display": "جروح دوام ماتداوى كلومها … كما لا أرى كسر الزجاجة يشعب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0005#1",
+   "kind": "poem",
+   "display": "نفسي فدا ظالم يظلمني … في كفه مهجتي يقلبها",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0005#2",
+   "kind": "poem",
+   "display": "ثم تولى غضبان يحلف لي … كفرت بالله إن ذهبت بها",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0006#1",
+   "kind": "poem",
+   "display": "ما أقصر اسم الحب يا ويح ذا الحب … وأطول بلواه على العاشق الصب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0006#2",
+   "kind": "poem",
+   "display": "يمر به لفظ اللسان مسهلا … ويرمي بمن قاساه في هائر صعب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0007#1",
+   "kind": "poem",
+   "display": "القلب مشتاق إلى ريب … يا رب ما هذا من العيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0007#2",
+   "kind": "poem",
+   "display": "قد تيمت قلبي فلم أستطع … إلا البكا ياعالم الغيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0008#1",
+   "kind": "poem",
+   "display": "أي ذنب أذنبته أي ذنب … أي ذنب لولا مخافة ربي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0008#2",
+   "kind": "poem",
+   "display": "بمقامي بطيزناباذ يوما … بعده ليلة على غير شرب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0009#1",
+   "kind": "poem",
+   "display": "ومغترب بالمرج يبكي لشجوه … وقد غاب عنه المسعدون على الحب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0009#2",
+   "kind": "poem",
+   "display": "إذا ما أتاه الركب من نحو أرضه … تنشق يستشفي برائحة الركب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0010#1",
+   "kind": "poem",
+   "display": "أسعى فما أجزى وأظما فما … أروى من البارد والعذب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0010#2",
+   "kind": "poem",
+   "display": "يحملني الحب على مركب … من هجركم يا أملي صعب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0011#1",
+   "kind": "poem",
+   "display": "شغف الفؤاد بجارة الجنب … فظللت ذا حزن وذا كرب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0011#2",
+   "kind": "poem",
+   "display": "يا جارتي أمسيت مالكة … رقي وغالبتي على لبي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0011#3",
+   "kind": "poem",
+   "display": "وأنا الذليل لمن بليت به … حسبي به عاذلتي حسبي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0011#4",
+   "kind": "poem",
+   "display": "أما النهار ففيه شغل تحمل … والليل يجلب لي هوى الحب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0012#1",
+   "kind": "poem",
+   "display": "قل للإمام ابن الإما … م مقال ذا النصح المصيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0012#2",
+   "kind": "poem",
+   "display": "لولا قدومك ما انجلى … عنا الجيل من الخطوب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0013#1",
+   "kind": "poem",
+   "display": "ياخلتي وصفيتي وعذابي … ما لي كتبت فلم ترد جوابي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0013#2",
+   "kind": "poem",
+   "display": "خنت المواثق أم لقيت حواسدا … يهوين هجري أم مللت عتابي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0014#1",
+   "kind": "poem",
+   "display": "بليت منك بطول الهجر والغضب … واليوم أول يوم كان في رجب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0015#1",
+   "kind": "poem",
+   "display": "كأنها من طيبها في يدي … تشم في المحضر أو في المغيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0015#2",
+   "kind": "poem",
+   "display": "ريحانة طينتها عنبر … تسقى مع الراح بماء مشوب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0015#3",
+   "kind": "poem",
+   "display": "عروقها من ذا وتسقى بذا … ممزوجة يا صاح طيبا بطيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0015#4",
+   "kind": "poem",
+   "display": "تلك التي هام فؤادي بها … ما إن لدائي غيرها من طبيب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0016#1",
+   "kind": "poem",
+   "display": "غوثاه غوثي بربي … من طول جهدي وكربي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0016#2",
+   "kind": "poem",
+   "display": "من حب من لا يجازي ال … معشار من عشر حبي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0017#1",
+   "kind": "poem",
+   "display": "ألفت الهوى حتى تشبث بي الهوى … وأردفني منه على مركب صعب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0017#2",
+   "kind": "poem",
+   "display": "كتابي لا يقرى ومابي لا يرى … ونار الهوى شوقا توقد في قلبي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0018#1",
+   "kind": "poem",
+   "display": "الشأن في التصابي … واللهو والشراب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0018#2",
+   "kind": "poem",
+   "display": "من قهوة شمول … في الكأس كالشهاب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0019#1",
+   "kind": "poem",
+   "display": "كم تجنى ذنبا علي بلا ذن … ب وما إن أمرتني فعصيت",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0019#2",
+   "kind": "poem",
+   "display": "إن تكن قد صددت عني لما … أن تملكتني فصدك موت",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0020#1",
+   "kind": "poem",
+   "display": "تعالوا ثم نصطبح … ونلهو ثم نقترح",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0020#2",
+   "kind": "poem",
+   "display": "ونجمع في لذاذتنا … فإن القوم قد جمحوا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0021#1",
+   "kind": "poem",
+   "display": "جاءني عاذلي بوجه مشيح … لام في حب ذات وجه مليح",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0021#2",
+   "kind": "poem",
+   "display": "قلت والله لا أطعتك فيها … هي روحي فكيف أترك روحي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0021#3",
+   "kind": "poem",
+   "display": "ظبية تسكن القباب وترعى … مرتعا غير ذي أراك وشيح",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0022#1",
+   "kind": "poem",
+   "display": "قل لذي الطرة والأص … داغ والوجه المليح",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0022#2",
+   "kind": "poem",
+   "display": "ولمن أشعل نار ال … حب في قلب قريح",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0022#3",
+   "kind": "poem",
+   "display": "ما صحيح عملت عي … ناك فيه بصحيح",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0023#1",
+   "kind": "poem",
+   "display": "الشوق بين جوانحي يتردد … ودموع عيني تستهل وتنفد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0023#2",
+   "kind": "poem",
+   "display": "إني لأطمع ثم أنهض المنى … واليأس يجذبني إليه فأقعد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0024#1",
+   "kind": "poem",
+   "display": "وحدثني عن مجلس كنت زينه … رسول أمين والنساء شهود",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0024#2",
+   "kind": "poem",
+   "display": "فقلت له كر الحديث الذي مضى … وذكرك من ذاك الحديث أريد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0025#1",
+   "kind": "poem",
+   "display": "كتمت اسم الحبيب من العباد … ورددت الصبابة في فؤادي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0025#2",
+   "kind": "poem",
+   "display": "فوا شوقي إلى بلد خلي … لعلي باسم من أهوى أنادي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0026#1",
+   "kind": "poem",
+   "display": "ما لي نسيت وقد نودي بأصحابي … وكنت والذكر عندي رائح غادي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0026#2",
+   "kind": "poem",
+   "display": "أنا التي لا أطيق الدهر فرقتكم … فرق لي يا أخي من طول إبعاد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0027#1",
+   "kind": "poem",
+   "display": "أمسيت في عنقي من حب جارية … غل فلا فك عني آخر الأبد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0028#1",
+   "kind": "poem",
+   "display": "طالت علي ليالي الصوم واتصلت … حتى لقد خلتها زادت على العدد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0029#1",
+   "kind": "poem",
+   "display": "أطلت عاذلتي لومي وتفنيدي … وأنت جاهلة شوقي وتسهيدي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0029#2",
+   "kind": "poem",
+   "display": "قام الأمين فأغنى الناس كلهم … فما فقير على حال بموجود",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0029#3",
+   "kind": "poem",
+   "display": "لا تشرب الراح بين المسمعات وزر … ظبيا غريرا نقي الخد والجيد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0029#4",
+   "kind": "poem",
+   "display": "قد رنحته شمول فهو منجدل … يحكي بوجنته ماء العناقيد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0030#1",
+   "kind": "poem",
+   "display": "شريت نوما بسهر … وغصت في بحر الفكر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0030#2",
+   "kind": "poem",
+   "display": "ما للتصابي والغير … من عرف الحب عذر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0031#1",
+   "kind": "poem",
+   "display": "إن يمس حبلك بعد طول تواصل … خلقا وأصبح بيتكم مهجورا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0031#2",
+   "kind": "poem",
+   "display": "فلقد أراني والجديد إلى بلى … زمنا بوصلك راضيا مسرورا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0031#3",
+   "kind": "poem",
+   "display": "كنت الهوى وأعز من وطىء الحصى … عندي وكنت بذاك منك جديرا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0032#1",
+   "kind": "poem",
+   "display": "مالك رقي أنت مسرور … وبالذي تهواه محبور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0032#2",
+   "kind": "poem",
+   "display": "أوحشتني يا نور عيني فمن … يؤنسني غيرك يا نور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0032#3",
+   "kind": "poem",
+   "display": "أنت على الأعداء ياسيدي … مظفر الآراء منصور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0033#1",
+   "kind": "poem",
+   "display": "اشرب وغن على صوت النواعير … ما كنت أعرفها لولا ابن منصور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0033#2",
+   "kind": "poem",
+   "display": "لولا الرجاء لمن أملت رؤيته … ماجزت بغداد في جوف وتغرير",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0034#1",
+   "kind": "poem",
+   "display": "تكاتبنا برمز في الحضور … وإيحاء يلوح بلا سطور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0034#2",
+   "kind": "poem",
+   "display": "سوى مقل تخبر ماعناها … بكف الوهم في ورق الصدور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0035#1",
+   "kind": "poem",
+   "display": "وددت وبيت الله في الحب أنني … قدرت على ما تقدرين من الصبر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0035#2",
+   "kind": "poem",
+   "display": "فإن تك أنفاسي عليك كثيرة … فلم يك من عيني عليك دم يجري",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0036#1",
+   "kind": "poem",
+   "display": "حق الذي يعشق نفسين أن … يصلب أو ينشر بمنشار",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0036#2",
+   "kind": "poem",
+   "display": "وعاشق الواحد مثل الذي … أخلص دين الواحد الباري",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0036#3",
+   "kind": "poem",
+   "display": "صبرت حتى ظفر السقم بي … كم تصبر الحلفاء للنار",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0036#4",
+   "kind": "poem",
+   "display": "لولا رجائي العطف من سيدي … بقيت بين الباب والدار",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0037#1",
+   "kind": "poem",
+   "display": "بت قبل الصباح إن بت إلا … في إزار على فراش حرير",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0037#2",
+   "kind": "poem",
+   "display": "أو يحل دون ذاك غلق قصور … كم قتيل من الهوى في القصور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0038#1",
+   "kind": "poem",
+   "display": "سأمنع طرفي أن يلف بنظرة … وأحجبه بالدمع عن كل منظر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0038#2",
+   "kind": "poem",
+   "display": "وأشكر قلبي فيك حسن بلائه … أليس به ألقاك عند التفكر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0039#1",
+   "kind": "poem",
+   "display": "أمسي فلا أرجو صباحا وإن … أصبحت حيا قلت لا أمسي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0039#2",
+   "kind": "poem",
+   "display": "لا يستوي والله هذا كما … لايستوي في قدها خمسي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0040#1",
+   "kind": "poem",
+   "display": "لأشربن بكأس بعدما كأس … راحا تدور بأخماس وأسداس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0040#2",
+   "kind": "poem",
+   "display": "وأرضع الدر منها باكرا أبدا … حتى أغيب في لحد وأرماس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0041#1",
+   "kind": "poem",
+   "display": "لا حزن إلا دون حزن نالني … يوم الفراق وقد غدوت مودعا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0041#2",
+   "kind": "poem",
+   "display": "فإذا الأحبة قد تولت عيرهم … وبقيت فردا والها متوجعا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0041#3",
+   "kind": "poem",
+   "display": "ودعت من أهوى ورحت بحسرة … عجبا لقلبي كيف لن يتصدعا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0042#1",
+   "kind": "poem",
+   "display": "أيا رب حتى متى أصرع … وحتام أبكي وأسترجع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0042#2",
+   "kind": "poem",
+   "display": "لقد قطع اليأس حبل الرجاء … فما في وصالك لي مطمع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0042#3",
+   "kind": "poem",
+   "display": "بليت بقلب ضعيف القوى … وعين تضر ولا تنفع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0042#4",
+   "kind": "poem",
+   "display": "إذا ما ذكرت الهوى والمنى … تحدر من جفنها أربع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0043#1",
+   "kind": "poem",
+   "display": "أليست سليمى تحت سقف يكنها … وإياي هذا في الهوى لي نافع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0043#2",
+   "kind": "poem",
+   "display": "ويلبسها الليل البهيم إذا دجى … وتبصر ضوء الفجر والفجر ساطع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0043#3",
+   "kind": "poem",
+   "display": "تدوس بساطا قد أراه وأنثني … أطأه برجلي كل ذا لي شافع",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0044#1",
+   "kind": "poem",
+   "display": "قد كان ما كلفته زمنا … ياطل من وجد بكم يكفي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0044#2",
+   "kind": "poem",
+   "display": "حتى أتيتك زائرا عجلا … أمشي على حتف إلي حتفي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0045#1",
+   "kind": "poem",
+   "display": "هل لكم أن نكر حلو التصابي … ونميت الجفاء بالألطاف",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0045#2",
+   "kind": "poem",
+   "display": "لم يكن حادث يشتت شعبا … لا ولا نبوة تجر التجافي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0046#1",
+   "kind": "poem",
+   "display": "لطغيان خف مذ ثلاثين حجة … جديد فلا يبلى ولا يتخرق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0046#2",
+   "kind": "poem",
+   "display": "وكيف بلى خف هو الدهر كله … على قدميها في السماء معلق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0046#3",
+   "kind": "poem",
+   "display": "فما خرقت خفا ولم تبل جوربا … وأما سراويلاتها فتمزق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0047#1",
+   "kind": "poem",
+   "display": "صحائفنا إشارتنا … وأكثر رسلنا الحدق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0047#2",
+   "kind": "poem",
+   "display": "لأن الكتب قد تقرا … وليس برسلنا نثق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0048#1",
+   "kind": "poem",
+   "display": "أصابني بعدك ضر الهوى … واعتادني للبعد إقلاق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0048#2",
+   "kind": "poem",
+   "display": "قد يعلم المولى وحسبي به … أني إلى وجهك مشتاق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0049#1",
+   "kind": "poem",
+   "display": "يا موقد النار بالصحراء من عمق … قم فاصطل النار من قلب بكم قلق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0049#2",
+   "kind": "poem",
+   "display": "النار توقدها حينا وتطفئها … ونار قلبي لا يطفى من الحرق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0050#1",
+   "kind": "poem",
+   "display": "ليت شعري متى يكون التلاقي … قد براني وسل جسمي اشتياقي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0050#2",
+   "kind": "poem",
+   "display": "غاب عني من لا أسميه خوفا … ففؤادي معلق بالتراقي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0051#1",
+   "kind": "poem",
+   "display": "ألا يانفس ويحك لاتتوقي … إلى من ليس بالبر الشفيق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0051#2",
+   "kind": "poem",
+   "display": "ألا يا نفس أنت جنيت هذا … فذوقي ثم ذوقي ثم ذوقي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0052#1",
+   "kind": "poem",
+   "display": "ما زلت مذ دخلت القصر في كرب … أهذي بذكرك صبا لست أنساك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0052#2",
+   "kind": "poem",
+   "display": "لا تحسبيني وإن حجاب قصركم … سدوا الحجاب وحالوا دون رؤياك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0052#3",
+   "kind": "poem",
+   "display": "أني تغيرت عما كنت يا سكني … أيام كنت إذا ما شئت ألقاك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0052#4",
+   "kind": "poem",
+   "display": "لكن حبك أبلاني وعذبني … وأنت في راحة طوباك طوباك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0053#1",
+   "kind": "poem",
+   "display": "منفصل عني وما … قلبي عنه منفصل",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0053#2",
+   "kind": "poem",
+   "display": "يا قاطعي اليوم لمن … نويت بعدي أن تصل",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0054#1",
+   "kind": "poem",
+   "display": "فرجوا كربي قليلا … فلقد صرت نحيلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0054#2",
+   "kind": "poem",
+   "display": "افعلوا في أمر مشغو … ف بكم فعلا جميلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0055#1",
+   "kind": "poem",
+   "display": "تفديك أختك قد حييت بنعمة … لسنا نعد لها الزمان عديلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0055#2",
+   "kind": "poem",
+   "display": "إلا الخلود وذاك قربك سيدي … لازال قربك والبقاء طويلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0055#3",
+   "kind": "poem",
+   "display": "وحمدت ربي في إجابة دعوتي … ورأيت حمدي عند ذاك قليلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0056#1",
+   "kind": "poem",
+   "display": "يا عاذلتي قد كنت قبلك عاذلا … حتى ابتليت فصرت صبا جاهلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0056#2",
+   "kind": "poem",
+   "display": "الحب أول مايكون جهالة … فإذا تمكن صار شغلا شاغلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0056#3",
+   "kind": "poem",
+   "display": "أرضى فيغضب قاتلي فتعجبوا … يرضى القتيل ولا يرضي القاتلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0057#1",
+   "kind": "poem",
+   "display": "ياابن الخلائف والجحاجحة العلى … والأكرمين مناسبا وأصولا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0057#2",
+   "kind": "poem",
+   "display": "والأعظمين إذا العظام تنافسوا … بالمكرمات وحصلوا تحصيلا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0057#3",
+   "kind": "poem",
+   "display": "والقائدين إلى العزيز بأرضه … حتى يذل عساكرا وخيولا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0058#1",
+   "kind": "poem",
+   "display": "أيا سروة البستان طال تشوقي … فهل لي إلى ظل لديك سبيل",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0058#2",
+   "kind": "poem",
+   "display": "متى يلتقي من ليس يقضى خروجه … وليس لما يقضى إليه دخول",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0058#3",
+   "kind": "poem",
+   "display": "عسى الله أو نرتاح من كربة لنا … فيلقى اغتباطا خلة وخليل",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0058#4",
+   "kind": "poem",
+   "display": "عسى الله أن يرتاح منه برحمة … فيشفى جوى من مدنف وعويل",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0059#1",
+   "kind": "poem",
+   "display": "هارون يا سؤلي وقيت الردى … قلبي بعتب منك مشغول",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0059#2",
+   "kind": "poem",
+   "display": "ما زلت مذ خلفتني في عمى … كأنني في الناس مخبول",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0060#1",
+   "kind": "poem",
+   "display": "سلم على ذكر الغزا … ل الأغيد المسبي الدلال",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0060#2",
+   "kind": "poem",
+   "display": "سلم عليه وقل له … يا غل ألباب الرجال",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0060#3",
+   "kind": "poem",
+   "display": "خليت جسمي صاحيا … وسكنت في ظل الحجال",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0060#4",
+   "kind": "poem",
+   "display": "وبلغت مني غاية … لم أدر فيها ما احتيالي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0061#1",
+   "kind": "poem",
+   "display": "إذل لمن أهوى لأدرك عزة … وكم عزة قد نالها المرء بالذل",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0061#2",
+   "kind": "poem",
+   "display": "فلو كنت أسلوه لسوء فعاله … لقد كان في إقصائه لي ما يسلي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0062#1",
+   "kind": "poem",
+   "display": "صرمت أسماء حبلي فانصرم … ظلمتنا كل من شاء ظلم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0062#2",
+   "kind": "poem",
+   "display": "و ستحلت قتلنا عامدة … وتجنت عللا لم تجترم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0063#1",
+   "kind": "poem",
+   "display": "شغلت اشتغالي ونفسي بكم … وأمسيت صبا إلى قربكم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0063#2",
+   "kind": "poem",
+   "display": "فإن بالهوى مرة عدتم … فإني إذن عدت عبدا لكم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0064#1",
+   "kind": "poem",
+   "display": "قد رابني أن صددتم في مجاملة … وأنكر القلب أن جئنا بحجكم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0064#2",
+   "kind": "poem",
+   "display": "فما الصدود وقلبي عندكم علق … وما الذنوب التي هاجت بحربكم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0065#1",
+   "kind": "poem",
+   "display": "ألبس الماء المداما … واسقني حتى أناما",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0065#2",
+   "kind": "poem",
+   "display": "وأفض جودك في النا … س تكن فيهم إماما",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0065#3",
+   "kind": "poem",
+   "display": "لعن الله أخا ال … بخل وإن صلى وصاما",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0066#1",
+   "kind": "poem",
+   "display": "أوقعت في قلبي الهوى … ونجوت منه سالمه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0066#2",
+   "kind": "poem",
+   "display": "وبدأتني بالوصل ثم … م قطعت وصلي ظالمه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0066#3",
+   "kind": "poem",
+   "display": "توبي فإنك عالمه … أو لا فإني آثمه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0067#1",
+   "kind": "poem",
+   "display": "هنيئا رضيت بما تصنعين … وإن كان في الحب غير استقامه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0067#2",
+   "kind": "poem",
+   "display": "أموت بدائي وكرب الهوى … وأنت مناتي رزقت السلامه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0067#3",
+   "kind": "poem",
+   "display": "أهان بهجركم كلما … أريتكم بالوصال الكرامه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0068#1",
+   "kind": "poem",
+   "display": "باح بالوجد قلبك المستهام … وجرت في عظامك الأسقام",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0068#2",
+   "kind": "poem",
+   "display": "يوم لا يملك البكاء أخو ال … شوق فيشفى ولا يرد السلام",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0069#1",
+   "kind": "poem",
+   "display": "أرى جسدي يبلى وسقمي باطن … وفي كبدي داء وقلبي سالم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0069#2",
+   "kind": "poem",
+   "display": "فما السقم إلا دون سقم أصابني … ولا الجهد إلا والذي بي أعظم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0070#1",
+   "kind": "poem",
+   "display": "سلام على من لا يرد سلامي … ومن لا يراني موضعا لكلام",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0070#2",
+   "kind": "poem",
+   "display": "وماذا عليه أن يرد مسلما … إذا كان يقضي بالسلام ذمامي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0071#1",
+   "kind": "poem",
+   "display": "بين الإزارين من المحرم … تدليه عقل الرجل المسلم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0071#2",
+   "kind": "poem",
+   "display": "في قد غصن البان لكنه … من طيبات الشجر المطعم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0071#3",
+   "kind": "poem",
+   "display": "مر إلى الركن فزاحمته … فالتمس الركن ولم يلثم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0071#4",
+   "kind": "poem",
+   "display": "وفات بالسبق إلى زمزم … وكانت اللذات في زمزم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0071#5",
+   "kind": "poem",
+   "display": "شربت فضل الماء من بعده … فلست أنسى طعمه في الفم",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0072#1",
+   "kind": "poem",
+   "display": "نام عذالي ولم أنم … واشتفى الواشون من سقمي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0072#2",
+   "kind": "poem",
+   "display": "وإذا ماقلت بي ألم … شك من أهواه في ألمي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0073#1",
+   "kind": "poem",
+   "display": "ما صنع الهجران لا كانا … هاج علي الهجر أحزانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0073#2",
+   "kind": "poem",
+   "display": "ونم طرفي بدخيل الهوى … فصار ما أسررت إعلانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0074#1",
+   "kind": "poem",
+   "display": "زودني يوم سار أحزانا … كان له الله حيثما كانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0074#2",
+   "kind": "poem",
+   "display": "إن لم يكن حبه قد أقلقني … فلا صفا العيش لي ولا لانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0075#1",
+   "kind": "poem",
+   "display": "واكبدي من زفرات الضنى … حق لها مما تذوب الفنا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0075#2",
+   "kind": "poem",
+   "display": "لم يضع اللوم على عاشق … شفرته إلا انتحاني أنا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0076#1",
+   "kind": "poem",
+   "display": "ومدمن الخمر يصحو بعد سكرته … وصاحب الحب يلقى الدهر سكرانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0076#2",
+   "kind": "poem",
+   "display": "وقد سكرت بلا خمر يخامرني … لما ذكرت وما أنساه إنسانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0077#1",
+   "kind": "poem",
+   "display": "أما والله جوزي … ت بالإحسان إحسانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0077#2",
+   "kind": "poem",
+   "display": "لما صد الذي أهوى … ولا مل ولا خانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0077#3",
+   "kind": "poem",
+   "display": "رأيت الناس من ألقى … عليهم نفسه هانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0077#4",
+   "kind": "poem",
+   "display": "فزر غبا تزد حبا … وإن جرعت أحزانا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0078#1",
+   "kind": "poem",
+   "display": "تغيب فأخلو بالهموم ونلتقي … كأني إذا ألزمتني ليس لي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0079#1",
+   "kind": "poem",
+   "display": "ألا يا أقبح الثقلين فعلا … وأحسن ما تأملت العيون",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0079#2",
+   "kind": "poem",
+   "display": "يرى حسنا فلا يجزي عليه … وينزل بي عقوبته الظنون",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0079#3",
+   "kind": "poem",
+   "display": "ولكني أكذب فيه ظني … وعندي من شواهده يقين",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0080#1",
+   "kind": "poem",
+   "display": "أشكو انفرادي بالهموم ووحشتي … لفراقكم وصبابتي وحنيني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0080#2",
+   "kind": "poem",
+   "display": "وتلفتي كيما أراك وماأرى … إلا خيالا مذكرا يؤذيني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0081#1",
+   "kind": "poem",
+   "display": "ألا من لي بإنسان … كوى قلبي بهجران",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0081#2",
+   "kind": "poem",
+   "display": "وقاض حاكم في … بظلم وبعدوان",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0081#3",
+   "kind": "poem",
+   "display": "لقد سلط ذا الحب … علينا شر سلطان",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0081#4",
+   "kind": "poem",
+   "display": "فيا عوناه من يطل … ب لي مرضاة غضبان",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0082#1",
+   "kind": "poem",
+   "display": "ياحب بالله لم هجرتيني … صددت عني فما تباليني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0082#2",
+   "kind": "poem",
+   "display": "وآمل الوعد منك ذو غرر … لاتخدعيه كما خدعتيني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0082#3",
+   "kind": "poem",
+   "display": "أين اليمين التي حلفت بها … والشاهد الله ثم خنتيني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0083#1",
+   "kind": "poem",
+   "display": "ليت سلمى تراني … أو تنبى بشاني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0083#2",
+   "kind": "poem",
+   "display": "كي تفك أسيرا … متعب القلب عاني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0083#3",
+   "kind": "poem",
+   "display": "يا ديار الغواني … الملاح الحسان",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0083#4",
+   "kind": "poem",
+   "display": "جادك الغيث منه … بالغوادي الرواني",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0084#1",
+   "kind": "poem",
+   "display": "يا رب إني حرضت بهجرها … فإليك أشكو ذاك يا رباه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0084#2",
+   "kind": "poem",
+   "display": "مولاة سوء تستهين بعبدها … نعم الغلام وبئست المولاه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0084#3",
+   "kind": "poem",
+   "display": "ظل ولكني حرمت نعيمه … وهواه إن لم يغثني الله",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0084#4",
+   "kind": "poem",
+   "display": "يا رب إن كانت حياتي هكذا … ضرا علي فما أريد حياه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0085#1",
+   "kind": "poem",
+   "display": "يا ذا الذي أكتم حبيه … ولست من خوف أسميه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0085#2",
+   "kind": "poem",
+   "display": "لم يدر ما بي من هواه ولم … يعلم بما قاسيته فيه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0086#1",
+   "kind": "poem",
+   "display": "وجد الفؤاد بزينبا … وجدا شديدا متعبا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0086#2",
+   "kind": "poem",
+   "display": "أصبحت من وجد بها … أدعى شقيا منصبا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0086#3",
+   "kind": "poem",
+   "display": "ولقد كنيت عن اسمها … عمدا لكيلا تغضبا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0086#4",
+   "kind": "poem",
+   "display": "وجعلت زينب سترة … وأتيت أمرا معجبا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0086#5",
+   "kind": "poem",
+   "display": "قالت وقد عز الوصا … ل ولم أجد لي مذهبا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0086#6",
+   "kind": "poem",
+   "display": "والله لانلت المو … دة أو تنال الكوكبا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0087#1",
+   "kind": "poem",
+   "display": "تحبب فإن الحب داعية الحب … وكم من بعيد الدار مستوجب القرب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0087#2",
+   "kind": "poem",
+   "display": "تبصر فإن حدثت أن أخا هوى … نجا سالما فارج النجاة من الحب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0087#3",
+   "kind": "poem",
+   "display": "وأطيب أيام الهوى يومك الذي … تروع بالتحريش فيه وبالعتب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0087#4",
+   "kind": "poem",
+   "display": "وإذا لم يكن في الحب سخط ولا رضا … فأين حلاوات الرسائل والكتب",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0088#1",
+   "kind": "poem",
+   "display": "بني الحب على الجور فلو … أنصف المعشوق فيه لسمج",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0088#2",
+   "kind": "poem",
+   "display": "ليس يستحسن في وصف الهوى … عاشق يعرف تأليف الحجج",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0088#3",
+   "kind": "poem",
+   "display": "لا تعيبن من محب ذلة … ذلة العاشق مفتاح الفرج",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0088#4",
+   "kind": "poem",
+   "display": "وقليل الحب صرفا خالصا … لك خير من كثير قد مزج",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0089#1",
+   "kind": "poem",
+   "display": "لو كان يمنع حسن الوجه صاحبه … من أن يكون له ذنب إلى أحد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0089#2",
+   "kind": "poem",
+   "display": "كانت عليه أبرى الناس كلهم … من أن تكافا بسوء آخر الأبد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0089#3",
+   "kind": "poem",
+   "display": "مالي إذا غبت لم أذكر بواحدة … وإن سقمت فطال السقم لم أعد",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0089#4",
+   "kind": "poem",
+   "display": "ما أعجب الشيء ترجوه فتحرمه … قد كنت أحسب أني قد ملات يدي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0090#1",
+   "kind": "poem",
+   "display": "إني كثرت عليه في زيارته … فمل والشيء مملول إذا كثرا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0090#2",
+   "kind": "poem",
+   "display": "ورابني منه أني لا أزال أرى … في طرفه قصرا عني إذا نظرا",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0091#1",
+   "kind": "poem",
+   "display": "ألا أيهذا الراكب العيس بلغن … سباعا وقل إن ضم داركم السفر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0091#2",
+   "kind": "poem",
+   "display": "أتسلبني مالي ولو جاء سائل … رققت له إن حطه نحوك الفقر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0091#3",
+   "kind": "poem",
+   "display": "كشافية المرضى بفائدة الزنا … تؤمل أجرا حيث ليس لها أجر",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0092#1",
+   "kind": "poem",
+   "display": "ليس خطب الهوى بخطب يسير … لاينبئك عنه مثل خبير",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0092#2",
+   "kind": "poem",
+   "display": "ليس خطب الهوى يدبر بالرأ … ي ولا بالقياس والتقدير",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0092#3",
+   "kind": "poem",
+   "display": "إنما الأمر في الهوى خطرات … محدثات الأمور بعد الأمور",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0092#4",
+   "kind": "poem",
+   "display": "إن تكن صادق المودة فاقنع … وارض ممن تحبه باليسير",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#1",
+   "kind": "poem",
+   "display": "أقول والركب قد مالت عمائمهم … بعد الهدوء بقفر غير مأنوس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#2",
+   "kind": "poem",
+   "display": "والعيس قد وخدت عرض الفلاة بهم … وماترى لهم هما بتعريس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#3",
+   "kind": "poem",
+   "display": "إذا أقول أتاني اليوم نعره … زجر الحداة وحث الركب للعيس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#4",
+   "kind": "poem",
+   "display": "سقيا لأرض إذا ما نمت نبهني … قبل الصباح بها نقر النواقيس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#5",
+   "kind": "poem",
+   "display": "صوت التداريج لا المكاء تسمعه … بين البساتين فيها والفراديس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#6",
+   "kind": "poem",
+   "display": "إذا أضاءت من البستان حاوية … بألف صوت بديع غير ملبوس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#7",
+   "kind": "poem",
+   "display": "كأنما أرضها والياسمين بها … زبرجن والنسرين يغشى بالقراطيس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#8",
+   "kind": "poem",
+   "display": "الورد والسوسن في كل شارقة … على الميادين أذناب الطواويس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#9",
+   "kind": "poem",
+   "display": "خلاله الآس والخيري عن كثب … والنخل من بين خذروف ومغروس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0093#10",
+   "kind": "poem",
+   "display": "لتلك أشهى إلي أن أموت بها … من السقام بأرض القفر والبوس",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0094#1",
+   "kind": "poem",
+   "display": "إذا كنت لا يسليك عمن تحبه … ثناء ولا يشفيك طول تلاقي",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0094#2",
+   "kind": "poem",
+   "display": "فما أنت إلا مستعير حشاشة … لمهجة نفس آذنت بفراق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0095#1",
+   "kind": "poem",
+   "display": "طال تكذيبي وتصديقي … لم أجد عهدا لمخلوق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0095#2",
+   "kind": "poem",
+   "display": "إن ناسا في الهوى حدثوا … أحدثوا نقض المواثيق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0095#3",
+   "kind": "poem",
+   "display": "لا تراني بعدهم أبدا … أشتكي عشقا لمعشوق",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0096#1",
+   "kind": "poem",
+   "display": "تمارضت كي أشجى وما بك علة … تريدين قتلي قد ظفرت بذلك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0096#2",
+   "kind": "poem",
+   "display": "وقولك للعواد كيف ترونه … فقالوا قتيلا قلت أهون هالك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0096#3",
+   "kind": "poem",
+   "display": "لئن ساءني أن نلتني بمساءة … فقد سرني أني خطرت ببالك",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0097#1",
+   "kind": "poem",
+   "display": "أهلي سلوا ربكم العافيه … فقد دهتني بعدكم داهيه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0097#2",
+   "kind": "poem",
+   "display": "فارقني بعدكم سيدي … فعبرتي منهلة جاريه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0097#3",
+   "kind": "poem",
+   "display": "مالي أرى الأبصار بي جافية … ما تنثني مني إلى ناحيه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0210CulayyaBintMahdi.Diwan.JK007624/p0097#4",
+   "kind": "poem",
+   "display": "ما ينظر الناس إلى المبتلى … وإنما الناس مع العافيه",
+   "source": "ديوان علية بنت المهدي، علية بنت المهدي (OpenITI 0210CulayyaBintMahdi.Diwan.JK007624، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

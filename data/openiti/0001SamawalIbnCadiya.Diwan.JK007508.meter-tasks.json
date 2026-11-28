@@ -1,0 +1,1505 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0001",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 1",
+    "poet": "السموأل",
+    "opening": "إرفع ضعيفك لا يحر بك ضعفه",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إرفع ضعيفك لا يحر بك ضعفه",
+     "ajuz": "يوما فتدركه العواقب قد نما"
+    },
+    {
+     "n": 2,
+     "sadr": "يجزيك أو يثني عليك وإن من",
+     "ajuz": "أثنى عليك بما فعلت فقد جزى"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0002",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 2",
+    "poet": "السموأل",
+    "opening": "لم يقض من حاجة الصبا أربا",
+    "source_meter_hint": "منسرح"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لم يقض من حاجة الصبا أربا",
+     "ajuz": "وقد شآك الشباب إذ ذهبا"
+    },
+    {
+     "n": 2,
+     "sadr": "وعاود القلب بعد صحته",
+     "ajuz": "سقم فلاقى من الهوى تعبا"
+    },
+    {
+     "n": 3,
+     "sadr": "إن لنا فخمة ململمة",
+     "ajuz": "تقري العدو السمام واللهبا"
+    },
+    {
+     "n": 4,
+     "sadr": "رجراجة عضل الفضاء بها",
+     "ajuz": "خيلا ورجلا ومنصبا عجبا"
+    },
+    {
+     "n": 5,
+     "sadr": "أكنافها كل فارس بطل",
+     "ajuz": "أغلب كالليث عاديا حربا"
+    },
+    {
+     "n": 6,
+     "sadr": "في كفة مرهف الغرار إذا",
+     "ajuz": "أهوى به من كريهة رسبا"
+    },
+    {
+     "n": 7,
+     "sadr": "والشمر مطرورة مثقفة",
+     "ajuz": "والبيض تزهى تخالها شهبا"
+    },
+    {
+     "n": 8,
+     "sadr": "يا قيس إن الاحساب أحرزها",
+     "ajuz": "من كان يغشى الذ وائب القضبا"
+    },
+    {
+     "n": 9,
+     "sadr": "من غادر السيد السبطر لدى",
+     "ajuz": "المعرك عمرا مخضبا تربا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0003",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 3",
+    "poet": "السموأل",
+    "opening": "جاش من الكاهنين إذ برزوا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جاش من الكاهنين إذ برزوا",
+     "ajuz": "أمواج بحر تقمص الحدبا"
+    },
+    {
+     "n": 2,
+     "sadr": "لنصركم والسيوف تطلبهم",
+     "ajuz": "حتى تولوا وأمعنوا هربا"
+    },
+    {
+     "n": 3,
+     "sadr": "وأنت في البيت إذ يحم لك",
+     "ajuz": "الماء وتدعو قتالنا لعبا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0004",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 4",
+    "poet": "السموأل",
+    "opening": "ولسنا بأول من فاته",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ولسنا بأول من فاته",
+     "ajuz": "على رفقه بعض ما يطلب"
+    },
+    {
+     "n": 2,
+     "sadr": "وقد يدرك الأمر غير الأريب",
+     "ajuz": "وقد يصرع الحول القلب"
+    },
+    {
+     "n": 3,
+     "sadr": "ولكن لها آمر قادر",
+     "ajuz": "إذا حاول الأمر لا يغلب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0005",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 5",
+    "poet": "السموأل",
+    "opening": "رأيت اليتامى لا يسد فقورهم"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "رأيت اليتامى لا يسد فقورهم",
+     "ajuz": "قرانا لهم في كل قعب مشعب"
+    },
+    {
+     "n": 2,
+     "sadr": "فقلت لعبد ينا أريحا عليهم",
+     "ajuz": "سأجعل بيتي مثل آخر معزب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0006-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 6",
+    "poet": "السموأل",
+    "opening": "نطفة ما منيت يوم منيت",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "نطفة ما منيت يوم منيت",
+     "ajuz": "أمرت أمرها وفيها بريت"
+    },
+    {
+     "n": 2,
+     "sadr": "كنها الله في مكان خفي",
+     "ajuz": "وخفي مكانها لو خفيت"
+    },
+    {
+     "n": 3,
+     "sadr": "ميت دهر قد كنت ثم حييت",
+     "ajuz": "وحياتي رهن بأن سأموت"
+    },
+    {
+     "n": 4,
+     "sadr": "إن حلمي إذاتغيب عني",
+     "ajuz": "فاعلمي أنني كبيرا رزيت"
+    },
+    {
+     "n": 5,
+     "sadr": "ضيق الصدر بالأمانة لا",
+     "ajuz": "قص فقري أمانتي ما بقيت"
+    },
+    {
+     "n": 6,
+     "sadr": "رب شتم سمعته فتصامم",
+     "ajuz": "ت وغي تركته فكفيت"
+    },
+    {
+     "n": 7,
+     "sadr": "ألي الفضل أم علي إذا حو",
+     "ajuz": "سبت أني على الحساب مقيت"
+    },
+    {
+     "n": 8,
+     "sadr": "وأتاني اليقين أني إذا مت",
+     "ajuz": "مت أو رم أعظمي مبعوت"
+    },
+    {
+     "n": 9,
+     "sadr": "هل أقولن إذ تداركذ نبي",
+     "ajuz": "وتذ كى علي إني نهيت"
+    },
+    {
+     "n": 10,
+     "sadr": "أبفضل من المليك ونعمى",
+     "ajuz": "أم بذ نب قد مته فجزيت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0006-c2",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 6",
+    "poet": "السموأل",
+    "opening": "نطفة ما منيت يوم منيت",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "ينفع الطيب القليل من الرز",
+     "ajuz": "ق ولا ينفع الكثير الخبيت"
+    },
+    {
+     "n": 12,
+     "sadr": "فاجعلن رزقي الحلال من الكس",
+     "ajuz": "ب وبرا سريرتي ما حييت"
+    },
+    {
+     "n": 13,
+     "sadr": "وأتتني الأنباء عن ملك داو",
+     "ajuz": "فقرت عيني به ورضيت"
+    },
+    {
+     "n": 14,
+     "sadr": "ليس يعطى القوي فضلا من الرزق",
+     "ajuz": "ولا يحرم الضعيف الشخيت"
+    },
+    {
+     "n": 15,
+     "sadr": "بل لكل من رزقه ما قضى الله",
+     "ajuz": "وإ ن حزأ نفه ا لمستميت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0007",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 7",
+    "poet": "السموأل",
+    "opening": "إسلم سلمت ولا سليم على البلى",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إسلم سلمت ولا سليم على البلى",
+     "ajuz": "فني الرجال ذوو القوى ففنيت"
+    },
+    {
+     "n": 2,
+     "sadr": "كيف السلامة إن أرد ت سلامة",
+     "ajuz": "والموت يطلبني ولست أفوت"
+    },
+    {
+     "n": 3,
+     "sadr": "وأقيل حيث أرى فلا أخفى له",
+     "ajuz": "و يرى فلا يعيا بحيث أبيت"
+    },
+    {
+     "n": 4,
+     "sadr": "ميتا خلقت ولم أكن من قبلها",
+     "ajuz": "شيئا يموت فمت حيث حييت"
+    },
+    {
+     "n": 5,
+     "sadr": "وأموت اخرى بعدها ولأعلمن",
+     "ajuz": "إن كان ينفع أنني سأموت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0008",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 8",
+    "poet": "السموأل",
+    "opening": "أصبحت أفني عاديا وبقيت",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أصبحت أفني عاديا وبقيت",
+     "ajuz": "لم يبق غير حشاشتي وأموت"
+    },
+    {
+     "n": 2,
+     "sadr": "ولقد لبست على الزمان جديدة",
+     "ajuz": "ولبست إخوان الصبى فبليت"
+    },
+    {
+     "n": 3,
+     "sadr": "غلب العزى عمن أرى فتبعته",
+     "ajuz": "و خدعت عما في يدي فأسيت"
+    },
+    {
+     "n": 4,
+     "sadr": "ومسالك يسرتها فتركتها",
+     "ajuz": "و مواعظ علمتها فنسيت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0009",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 9",
+    "poet": "السموأل",
+    "opening": "أعاذلتي ألا لا تعذ ليني"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أعاذلتي ألا لا تعذ ليني",
+     "ajuz": "فكم من أمر عاذلة عصيت"
+    },
+    {
+     "n": 2,
+     "sadr": "دعيني وارشدي إن كنت أغوى",
+     "ajuz": "ولا تغوي زعمت كما غويت"
+    },
+    {
+     "n": 3,
+     "sadr": "أعاذل قد أطلت اللوم حتى",
+     "ajuz": "لو اني منته لقد انتهيت"
+    },
+    {
+     "n": 4,
+     "sadr": "وصفراء المعاصم قد دعتني",
+     "ajuz": "إلى وصل فقلت لها أبيت"
+    },
+    {
+     "n": 5,
+     "sadr": "وزق قد جررت إلى الندامى",
+     "ajuz": "وزق قد شربت وقد سقيت"
+    },
+    {
+     "n": 6,
+     "sadr": "وحتى لو يكون فتى أناس",
+     "ajuz": "بكى من عذل عاذلة بكيت"
+    },
+    {
+     "n": 7,
+     "sadr": "ألا يا بيت بالعلياء بيت",
+     "ajuz": "ولولا حب أهلك ما أتيت"
+    },
+    {
+     "n": 8,
+     "sadr": "ألا يا بيت أهلك أوعدوني",
+     "ajuz": "كأني كل ذنبهم جنيت"
+    },
+    {
+     "n": 9,
+     "sadr": "إذا ما فاتني لحم غريض",
+     "ajuz": "ضربت ذراع بكري فاشتويت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0010-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 10",
+    "poet": "السموأل",
+    "opening": "عفا من آل فاطمة الخبيت"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عفا من آل فاطمة الخبيت",
+     "ajuz": "إلى الإحرا م ليس بهن بيت"
+    },
+    {
+     "n": 2,
+     "sadr": "أغا ذلتي قو لكما عصيت",
+     "ajuz": "لنفسي إن رشد ت وإن غويت"
+    },
+    {
+     "n": 3,
+     "sadr": "بنى لي عاديا حصنا حصينا",
+     "ajuz": "وعينا كلما شئت استقيت"
+    },
+    {
+     "n": 4,
+     "sadr": "طمرا تزلق العقبان عنه",
+     "ajuz": "إذا ما نابني ضيم أبيت"
+    },
+    {
+     "n": 5,
+     "sadr": "وأوصى عاديا قدما بأن لا",
+     "ajuz": "تهدم يا سموأل ما بنيت"
+    },
+    {
+     "n": 6,
+     "sadr": "وبيت قد بنيت بغير طين",
+     "ajuz": "ولا خشب ومجد قد أتيت"
+    },
+    {
+     "n": 7,
+     "sadr": "وجيش فيد جى الظلماء مجر",
+     "ajuz": "يؤم بلاد ملك قد هديت"
+    },
+    {
+     "n": 8,
+     "sadr": "وذنب قد عفوت لغير باع",
+     "ajuz": "ولا واع وعنه قد عفوت"
+    },
+    {
+     "n": 9,
+     "sadr": "فإن أهلك فقد أبليت عذرا",
+     "ajuz": "وقضيت اللبانة واشتفيت"
+    },
+    {
+     "n": 10,
+     "sadr": "وأصرف عن قوارص تجتد يني",
+     "ajuz": "ولو أني أشاء بها جزيت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0010-c2",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 10",
+    "poet": "السموأل",
+    "opening": "عفا من آل فاطمة الخبيت"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "فأحمي الجار في الجلى فيمسي",
+     "ajuz": "عزيزا لا يرام إذا حميت"
+    },
+    {
+     "n": 12,
+     "sadr": "وفيت بأدرع الكند ي إني",
+     "ajuz": "إذا ما خان أقوام وفيت"
+    },
+    {
+     "n": 13,
+     "sadr": "وقالوا إنه كنز رغيب",
+     "ajuz": "فلا والله أعذر ما مشيت"
+    },
+    {
+     "n": 14,
+     "sadr": "ولولا أن يقال حبا عنيس إلى بعض",
+     "ajuz": "البيوت لقد حبوت"
+    },
+    {
+     "n": 15,
+     "sadr": "وقبة حاصن أدخلت رأسي",
+     "ajuz": "ومعصمها الموشم قد لويت"
+    },
+    {
+     "n": 16,
+     "sadr": "وداهية يظل الناس منها",
+     "ajuz": "قياما بالمحارف قد كفيت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0011-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 11",
+    "poet": "السموأل",
+    "opening": "إن امرأ أمن الحوادث جاهل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن امرأ أمن الحوادث جاهل",
+     "ajuz": "ير جو الخلود كضارب بقداح"
+    },
+    {
+     "n": 2,
+     "sadr": "من بعد عادي الدهور ومآرب",
+     "ajuz": "ومقاول بيض الوجوه صباح"
+    },
+    {
+     "n": 3,
+     "sadr": "مرت عليهم آفة فكأنها",
+     "ajuz": "عفت على آثارهم بمتاح"
+    },
+    {
+     "n": 4,
+     "sadr": "ياليت شعري حين أند ب هالكا",
+     "ajuz": "ماذا تؤبنني به أنواحي"
+    },
+    {
+     "n": 5,
+     "sadr": "أيقلن لا تبعد فرب كريهة",
+     "ajuz": "فرجتها بشجاعة وسماح"
+    },
+    {
+     "n": 6,
+     "sadr": "ومغيرة شعواء يخشى درؤها",
+     "ajuz": "يوما رددت سلاحها بسلاحي"
+    },
+    {
+     "n": 7,
+     "sadr": "ولرب مشعلة يشب وقودها",
+     "ajuz": "أطفأت حر رماحها برماحي"
+    },
+    {
+     "n": 8,
+     "sadr": "وكتيبة أدنيتها لكتيبة",
+     "ajuz": "ومضاغن صبحت شر صباح"
+    },
+    {
+     "n": 9,
+     "sadr": "وإذا عمدت لصخرة أسهلتها",
+     "ajuz": "أدعو بأفلح مرة ورباح"
+    },
+    {
+     "n": 10,
+     "sadr": "لا تبعدن فكل حي هالك",
+     "ajuz": "لا بد من تلف فبن بفلاح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0011-c2",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 11",
+    "poet": "السموأل",
+    "opening": "إن امرأ أمن الحوادث جاهل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "إن امرأ أمن الحوادث جاهلا",
+     "ajuz": "ورجا الخلود كضارب بقداح"
+    },
+    {
+     "n": 12,
+     "sadr": "ولقد أخذت الحق غير مخاصم",
+     "ajuz": "ولقد بذ لت الحق غير ملاح"
+    },
+    {
+     "n": 13,
+     "sadr": "ولقد ضربت بفضل مالي حقه",
+     "ajuz": "عند الشتاء وهبة الأرواح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0012",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 12",
+    "poet": "السموأل",
+    "opening": "بالأبلق الفرد بيتي به",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بالأبلق الفرد بيتي به",
+     "ajuz": "وبيت المصير سوى الأبلق"
+    },
+    {
+     "n": 2,
+     "sadr": "ببلقعة أثبتت حفرة",
+     "ajuz": "ذراعين في أربع خيسق"
+    },
+    {
+     "n": 3,
+     "sadr": "فلاأ دفع الضيف عن رزقه",
+     "ajuz": "لدي إذا قيل لم يرزق"
+    },
+    {
+     "n": 4,
+     "sadr": "وفي البيت ضخماء مملوءة",
+     "ajuz": "وجفن على همع مدهق"
+    },
+    {
+     "n": 5,
+     "sadr": "أبيت الذي قد أتى عاديا",
+     "ajuz": "وحيا من الحلق الأروق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0013",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 13",
+    "poet": "السموأل",
+    "opening": "إن كان ما بلغت عني فلامني"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن كان ما بلغت عني فلامني",
+     "ajuz": "صديقي وحزت من يدي الأنامل"
+    },
+    {
+     "n": 2,
+     "sadr": "وكفنت وحدي منذرا في ثيابه",
+     "ajuz": "وصادف حوطا من عدوي قاتل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0014",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 14",
+    "poet": "السموأل",
+    "opening": "إني إذا ما المرء بين شكه",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إني إذا ما المرء بين شكه",
+     "ajuz": "وبدت عواقبه لمن يتأمل"
+    },
+    {
+     "n": 2,
+     "sadr": "وتبرأ الضعفاء من إخوانهم",
+     "ajuz": "وألح من حر الصميم الكلكل"
+    },
+    {
+     "n": 3,
+     "sadr": "أدع التي هي أرمق الحالات بي",
+     "ajuz": "عند الحفيظة للتي هي أجمل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001SamawalIbnCadiya.Diwan.JK007508/p0015",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان السموأل، القصيدة 15",
+    "poet": "السموأل",
+    "opening": "ولم بيل سربال الدجى منه ركضه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.JK007508-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ولم بيل سربال الدجى منه ركضه",
+     "ajuz": "إذا المرء لم يد نس من اللؤم عرضه"
+    },
+    {
+     "n": 2,
+     "sadr": "يؤازي الجبال الراسيات وقارنا",
+     "ajuz": "وتبنى على هام المجرة دارنا"
+    },
+    {
+     "n": 3,
+     "sadr": "ولما حللنا الشام تمت أموره",
+     "ajuz": "وكيما يفوزوا بالغنيمة أهلها"
+    },
+    {
+     "n": 4,
+     "sadr": "نغيث بني الد نيا ونحمل هولهم",
+     "ajuz": "يغذيهم العالي بخير المآكل"
+    },
+    {
+     "n": 5,
+     "sadr": "ببيض جلا ليل العجاج صقالها",
+     "ajuz": "معودة أن لا تسيل نصالها"
+    },
+    {
+     "n": 6,
+     "sadr": "لئن ثلم الأعداء عر ضي بلو مهم",
+     "ajuz": "وأرسل نورا كالعمود أمامهم"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0001#1",
+   "kind": "poem",
+   "display": "إرفع ضعيفك لا يحر بك ضعفه … يوما فتدركه العواقب قد نما",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0001#2",
+   "kind": "poem",
+   "display": "يجزيك أو يثني عليك وإن من … أثنى عليك بما فعلت فقد جزى",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#1",
+   "kind": "poem",
+   "display": "لم يقض من حاجة الصبا أربا … وقد شآك الشباب إذ ذهبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#2",
+   "kind": "poem",
+   "display": "وعاود القلب بعد صحته … سقم فلاقى من الهوى تعبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#3",
+   "kind": "poem",
+   "display": "إن لنا فخمة ململمة … تقري العدو السمام واللهبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#4",
+   "kind": "poem",
+   "display": "رجراجة عضل الفضاء بها … خيلا ورجلا ومنصبا عجبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#5",
+   "kind": "poem",
+   "display": "أكنافها كل فارس بطل … أغلب كالليث عاديا حربا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#6",
+   "kind": "poem",
+   "display": "في كفة مرهف الغرار إذا … أهوى به من كريهة رسبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#7",
+   "kind": "poem",
+   "display": "والشمر مطرورة مثقفة … والبيض تزهى تخالها شهبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#8",
+   "kind": "poem",
+   "display": "يا قيس إن الاحساب أحرزها … من كان يغشى الذ وائب القضبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0002#9",
+   "kind": "poem",
+   "display": "من غادر السيد السبطر لدى … المعرك عمرا مخضبا تربا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0003#1",
+   "kind": "poem",
+   "display": "جاش من الكاهنين إذ برزوا … أمواج بحر تقمص الحدبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0003#2",
+   "kind": "poem",
+   "display": "لنصركم والسيوف تطلبهم … حتى تولوا وأمعنوا هربا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0003#3",
+   "kind": "poem",
+   "display": "وأنت في البيت إذ يحم لك … الماء وتدعو قتالنا لعبا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0004#1",
+   "kind": "poem",
+   "display": "ولسنا بأول من فاته … على رفقه بعض ما يطلب",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0004#2",
+   "kind": "poem",
+   "display": "وقد يدرك الأمر غير الأريب … وقد يصرع الحول القلب",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0004#3",
+   "kind": "poem",
+   "display": "ولكن لها آمر قادر … إذا حاول الأمر لا يغلب",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0005#1",
+   "kind": "poem",
+   "display": "رأيت اليتامى لا يسد فقورهم … قرانا لهم في كل قعب مشعب",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0005#2",
+   "kind": "poem",
+   "display": "فقلت لعبد ينا أريحا عليهم … سأجعل بيتي مثل آخر معزب",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#1",
+   "kind": "poem",
+   "display": "نطفة ما منيت يوم منيت … أمرت أمرها وفيها بريت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#2",
+   "kind": "poem",
+   "display": "كنها الله في مكان خفي … وخفي مكانها لو خفيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#3",
+   "kind": "poem",
+   "display": "ميت دهر قد كنت ثم حييت … وحياتي رهن بأن سأموت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#4",
+   "kind": "poem",
+   "display": "إن حلمي إذاتغيب عني … فاعلمي أنني كبيرا رزيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#5",
+   "kind": "poem",
+   "display": "ضيق الصدر بالأمانة لا … قص فقري أمانتي ما بقيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#6",
+   "kind": "poem",
+   "display": "رب شتم سمعته فتصامم … ت وغي تركته فكفيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#7",
+   "kind": "poem",
+   "display": "ألي الفضل أم علي إذا حو … سبت أني على الحساب مقيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#8",
+   "kind": "poem",
+   "display": "وأتاني اليقين أني إذا مت … مت أو رم أعظمي مبعوت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#9",
+   "kind": "poem",
+   "display": "هل أقولن إذ تداركذ نبي … وتذ كى علي إني نهيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#10",
+   "kind": "poem",
+   "display": "أبفضل من المليك ونعمى … أم بذ نب قد مته فجزيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#11",
+   "kind": "poem",
+   "display": "ينفع الطيب القليل من الرز … ق ولا ينفع الكثير الخبيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#12",
+   "kind": "poem",
+   "display": "فاجعلن رزقي الحلال من الكس … ب وبرا سريرتي ما حييت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#13",
+   "kind": "poem",
+   "display": "وأتتني الأنباء عن ملك داو … فقرت عيني به ورضيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#14",
+   "kind": "poem",
+   "display": "ليس يعطى القوي فضلا من الرزق … ولا يحرم الضعيف الشخيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0006#15",
+   "kind": "poem",
+   "display": "بل لكل من رزقه ما قضى الله … وإ ن حزأ نفه ا لمستميت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0007#1",
+   "kind": "poem",
+   "display": "إسلم سلمت ولا سليم على البلى … فني الرجال ذوو القوى ففنيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0007#2",
+   "kind": "poem",
+   "display": "كيف السلامة إن أرد ت سلامة … والموت يطلبني ولست أفوت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0007#3",
+   "kind": "poem",
+   "display": "وأقيل حيث أرى فلا أخفى له … و يرى فلا يعيا بحيث أبيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0007#4",
+   "kind": "poem",
+   "display": "ميتا خلقت ولم أكن من قبلها … شيئا يموت فمت حيث حييت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0007#5",
+   "kind": "poem",
+   "display": "وأموت اخرى بعدها ولأعلمن … إن كان ينفع أنني سأموت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0008#1",
+   "kind": "poem",
+   "display": "أصبحت أفني عاديا وبقيت … لم يبق غير حشاشتي وأموت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0008#2",
+   "kind": "poem",
+   "display": "ولقد لبست على الزمان جديدة … ولبست إخوان الصبى فبليت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0008#3",
+   "kind": "poem",
+   "display": "غلب العزى عمن أرى فتبعته … و خدعت عما في يدي فأسيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0008#4",
+   "kind": "poem",
+   "display": "ومسالك يسرتها فتركتها … و مواعظ علمتها فنسيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#1",
+   "kind": "poem",
+   "display": "أعاذلتي ألا لا تعذ ليني … فكم من أمر عاذلة عصيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#2",
+   "kind": "poem",
+   "display": "دعيني وارشدي إن كنت أغوى … ولا تغوي زعمت كما غويت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#3",
+   "kind": "poem",
+   "display": "أعاذل قد أطلت اللوم حتى … لو اني منته لقد انتهيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#4",
+   "kind": "poem",
+   "display": "وصفراء المعاصم قد دعتني … إلى وصل فقلت لها أبيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#5",
+   "kind": "poem",
+   "display": "وزق قد جررت إلى الندامى … وزق قد شربت وقد سقيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#6",
+   "kind": "poem",
+   "display": "وحتى لو يكون فتى أناس … بكى من عذل عاذلة بكيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#7",
+   "kind": "poem",
+   "display": "ألا يا بيت بالعلياء بيت … ولولا حب أهلك ما أتيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#8",
+   "kind": "poem",
+   "display": "ألا يا بيت أهلك أوعدوني … كأني كل ذنبهم جنيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0009#9",
+   "kind": "poem",
+   "display": "إذا ما فاتني لحم غريض … ضربت ذراع بكري فاشتويت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#1",
+   "kind": "poem",
+   "display": "عفا من آل فاطمة الخبيت … إلى الإحرا م ليس بهن بيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#2",
+   "kind": "poem",
+   "display": "أغا ذلتي قو لكما عصيت … لنفسي إن رشد ت وإن غويت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#3",
+   "kind": "poem",
+   "display": "بنى لي عاديا حصنا حصينا … وعينا كلما شئت استقيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#4",
+   "kind": "poem",
+   "display": "طمرا تزلق العقبان عنه … إذا ما نابني ضيم أبيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#5",
+   "kind": "poem",
+   "display": "وأوصى عاديا قدما بأن لا … تهدم يا سموأل ما بنيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#6",
+   "kind": "poem",
+   "display": "وبيت قد بنيت بغير طين … ولا خشب ومجد قد أتيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#7",
+   "kind": "poem",
+   "display": "وجيش فيد جى الظلماء مجر … يؤم بلاد ملك قد هديت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#8",
+   "kind": "poem",
+   "display": "وذنب قد عفوت لغير باع … ولا واع وعنه قد عفوت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#9",
+   "kind": "poem",
+   "display": "فإن أهلك فقد أبليت عذرا … وقضيت اللبانة واشتفيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#10",
+   "kind": "poem",
+   "display": "وأصرف عن قوارص تجتد يني … ولو أني أشاء بها جزيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#11",
+   "kind": "poem",
+   "display": "فأحمي الجار في الجلى فيمسي … عزيزا لا يرام إذا حميت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#12",
+   "kind": "poem",
+   "display": "وفيت بأدرع الكند ي إني … إذا ما خان أقوام وفيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#13",
+   "kind": "poem",
+   "display": "وقالوا إنه كنز رغيب … فلا والله أعذر ما مشيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#14",
+   "kind": "poem",
+   "display": "ولولا أن يقال حبا عنيس إلى بعض … البيوت لقد حبوت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#15",
+   "kind": "poem",
+   "display": "وقبة حاصن أدخلت رأسي … ومعصمها الموشم قد لويت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0010#16",
+   "kind": "poem",
+   "display": "وداهية يظل الناس منها … قياما بالمحارف قد كفيت",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#1",
+   "kind": "poem",
+   "display": "إن امرأ أمن الحوادث جاهل … ير جو الخلود كضارب بقداح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#2",
+   "kind": "poem",
+   "display": "من بعد عادي الدهور ومآرب … ومقاول بيض الوجوه صباح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#3",
+   "kind": "poem",
+   "display": "مرت عليهم آفة فكأنها … عفت على آثارهم بمتاح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#4",
+   "kind": "poem",
+   "display": "ياليت شعري حين أند ب هالكا … ماذا تؤبنني به أنواحي",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#5",
+   "kind": "poem",
+   "display": "أيقلن لا تبعد فرب كريهة … فرجتها بشجاعة وسماح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#6",
+   "kind": "poem",
+   "display": "ومغيرة شعواء يخشى درؤها … يوما رددت سلاحها بسلاحي",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#7",
+   "kind": "poem",
+   "display": "ولرب مشعلة يشب وقودها … أطفأت حر رماحها برماحي",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#8",
+   "kind": "poem",
+   "display": "وكتيبة أدنيتها لكتيبة … ومضاغن صبحت شر صباح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#9",
+   "kind": "poem",
+   "display": "وإذا عمدت لصخرة أسهلتها … أدعو بأفلح مرة ورباح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#10",
+   "kind": "poem",
+   "display": "لا تبعدن فكل حي هالك … لا بد من تلف فبن بفلاح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#11",
+   "kind": "poem",
+   "display": "إن امرأ أمن الحوادث جاهلا … ورجا الخلود كضارب بقداح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#12",
+   "kind": "poem",
+   "display": "ولقد أخذت الحق غير مخاصم … ولقد بذ لت الحق غير ملاح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0011#13",
+   "kind": "poem",
+   "display": "ولقد ضربت بفضل مالي حقه … عند الشتاء وهبة الأرواح",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0012#1",
+   "kind": "poem",
+   "display": "بالأبلق الفرد بيتي به … وبيت المصير سوى الأبلق",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0012#2",
+   "kind": "poem",
+   "display": "ببلقعة أثبتت حفرة … ذراعين في أربع خيسق",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0012#3",
+   "kind": "poem",
+   "display": "فلاأ دفع الضيف عن رزقه … لدي إذا قيل لم يرزق",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0012#4",
+   "kind": "poem",
+   "display": "وفي البيت ضخماء مملوءة … وجفن على همع مدهق",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0012#5",
+   "kind": "poem",
+   "display": "أبيت الذي قد أتى عاديا … وحيا من الحلق الأروق",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0013#1",
+   "kind": "poem",
+   "display": "إن كان ما بلغت عني فلامني … صديقي وحزت من يدي الأنامل",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0013#2",
+   "kind": "poem",
+   "display": "وكفنت وحدي منذرا في ثيابه … وصادف حوطا من عدوي قاتل",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0014#1",
+   "kind": "poem",
+   "display": "إني إذا ما المرء بين شكه … وبدت عواقبه لمن يتأمل",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0014#2",
+   "kind": "poem",
+   "display": "وتبرأ الضعفاء من إخوانهم … وألح من حر الصميم الكلكل",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0014#3",
+   "kind": "poem",
+   "display": "أدع التي هي أرمق الحالات بي … عند الحفيظة للتي هي أجمل",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0015#1",
+   "kind": "poem",
+   "display": "ولم بيل سربال الدجى منه ركضه … إذا المرء لم يد نس من اللؤم عرضه",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0015#2",
+   "kind": "poem",
+   "display": "يؤازي الجبال الراسيات وقارنا … وتبنى على هام المجرة دارنا",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0015#3",
+   "kind": "poem",
+   "display": "ولما حللنا الشام تمت أموره … وكيما يفوزوا بالغنيمة أهلها",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0015#4",
+   "kind": "poem",
+   "display": "نغيث بني الد نيا ونحمل هولهم … يغذيهم العالي بخير المآكل",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0015#5",
+   "kind": "poem",
+   "display": "ببيض جلا ليل العجاج صقالها … معودة أن لا تسيل نصالها",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001SamawalIbnCadiya.Diwan.JK007508/p0015#6",
+   "kind": "poem",
+   "display": "لئن ثلم الأعداء عر ضي بلو مهم … وأرسل نورا كالعمود أمامهم",
+   "source": "ديوان السموأل، السموأل (OpenITI 0001SamawalIbnCadiya.Diwan.JK007508، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

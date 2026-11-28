@@ -1,0 +1,2081 @@
+{
+ "data_version": "OpenITI/0200AH@599f22f",
+ "tasks": [
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0001",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 1",
+    "poet": "عبد الله بن المبارك",
+    "opening": "ياعابد الحرمين لو أبصرتنا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ياعابد الحرمين لو أبصرتنا",
+     "ajuz": "لعلمت أنك في العبادة تلعب"
+    },
+    {
+     "n": 2,
+     "sadr": "من كان يخضب جيده بدموعه",
+     "ajuz": "فنحورنا بدمائنا تتخضب"
+    },
+    {
+     "n": 3,
+     "sadr": "أو كان يتعب خيله في باطل",
+     "ajuz": "فخيولنا يوم الصبيحة تتعب"
+    },
+    {
+     "n": 4,
+     "sadr": "ريح العبير لكم ونحن عبيرنا",
+     "ajuz": "رهج السنابك والغبار الأطيب"
+    },
+    {
+     "n": 5,
+     "sadr": "ولقد أتانا من مقال نبينا",
+     "ajuz": "قول صحيح صادق لا يكذب"
+    },
+    {
+     "n": 6,
+     "sadr": "لا يستوي غبار خيل الله في",
+     "ajuz": "أنف امرىء ودخان نار تلهب"
+    },
+    {
+     "n": 7,
+     "sadr": "هذا كتاب الله ينطق بيننا",
+     "ajuz": "ليس الشهيد بميت لا يكذب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0002",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 2",
+    "poet": "عبد الله بن المبارك",
+    "opening": "أبإذن نزلت بي يا مشيب",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أبإذن نزلت بي يا مشيب",
+     "ajuz": "أي عيش وقد نزلت يطيب"
+    },
+    {
+     "n": 2,
+     "sadr": "وكفى الشيب واعظا غير أني",
+     "ajuz": "آمل العيش والممات قريب"
+    },
+    {
+     "n": 3,
+     "sadr": "كم أنادي الشباب إذ بان مني",
+     "ajuz": "وندائي موليا ما يجيب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0003",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 3",
+    "poet": "عبد الله بن المبارك",
+    "opening": "لا خير في المال لكنازه",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لا خير في المال لكنازه",
+     "ajuz": "إلا جواد الكف وهابه"
+    },
+    {
+     "n": 2,
+     "sadr": "يفعل أحيانا بزواره",
+     "ajuz": "ما يفعل الخمر بشرابه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0004",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 4",
+    "poet": "عبد الله بن المبارك",
+    "opening": "يد المعروف غنم حيث كانت",
+    "source_meter_hint": "وافر"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يد المعروف غنم حيث كانت",
+     "ajuz": "تحملها شكور أو كفور"
+    },
+    {
+     "n": 2,
+     "sadr": "ففي شكر الشكور لها جزاء",
+     "ajuz": "وعند الله ما كفر الكفور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0005",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 5",
+    "poet": "عبد الله بن المبارك",
+    "opening": "رأيت أبا حنيفة كل يوم",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "رأيت أبا حنيفة كل يوم",
+     "ajuz": "يزيد نبالة ويزيد خيرا"
+    },
+    {
+     "n": 2,
+     "sadr": "وينطق بالصواب ويصطفيه",
+     "ajuz": "إذا ما قال أهل الجور جورا"
+    },
+    {
+     "n": 3,
+     "sadr": "يقايس من يقايسه بلب",
+     "ajuz": "فمن ذا يجعلون له نظيرا"
+    },
+    {
+     "n": 4,
+     "sadr": "كفانا فقد حماد وكانت",
+     "ajuz": "مصيبتنا به أمرا كبيرا"
+    },
+    {
+     "n": 5,
+     "sadr": "فرد شماتة الأعداء عنا",
+     "ajuz": "وأبدى لعبده علما كثيرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0006",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 6",
+    "poet": "عبد الله بن المبارك",
+    "opening": "تنعم قوم بالعبادة والتقى",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تنعم قوم بالعبادة والتقى",
+     "ajuz": "ألذ النعيم لا اللذاذة بالخمر"
+    },
+    {
+     "n": 2,
+     "sadr": "فقرت بهم طول الحياة عيونهم",
+     "ajuz": "وكانت لهم والله زادا إلى القبر"
+    },
+    {
+     "n": 3,
+     "sadr": "على برهة نالوا بها العز والتقى",
+     "ajuz": "ألا ولذيذ العيش بالبر والصبر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0007",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 7",
+    "poet": "عبد الله بن المبارك",
+    "opening": "إنها دار بلاء",
+    "source_meter_hint": "مجزوء الرمل"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إنها دار بلاء",
+     "ajuz": "وزوال وغرور"
+    },
+    {
+     "n": 2,
+     "sadr": "كم لعمري صرعت قب",
+     "ajuz": "لك أصحاب القصور"
+    },
+    {
+     "n": 3,
+     "sadr": "وذوي الهيئة في المج",
+     "ajuz": "لس والجمع الكثير"
+    },
+    {
+     "n": 4,
+     "sadr": "أخرجوا منها فما كا",
+     "ajuz": "ن لديهم من نكير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0008",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 8",
+    "poet": "عبد الله بن المبارك",
+    "opening": "غاية الصبر لذيذ طعمها",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "غاية الصبر لذيذ طعمها",
+     "ajuz": "ورديء الذوق منه كالصبر"
+    },
+    {
+     "n": 2,
+     "sadr": "إن في الصبر لفضلا بينا",
+     "ajuz": "فاحمل النفس عليه تصطبر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0009",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 9",
+    "poet": "عبد الله بن المبارك",
+    "opening": "ما بال دينك ترضى أن تدنه"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ما بال دينك ترضى أن تدنه",
+     "ajuz": "وثوبك الدهر مغسول من الدنس"
+    },
+    {
+     "n": 2,
+     "sadr": "ترجو النجاة ولم تسلك طريقتها",
+     "ajuz": "إن السفينة لا تجري على اليبس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0010",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 10",
+    "poet": "عبد الله بن المبارك",
+    "opening": "كل عيش قد أراه نكدا",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "كل عيش قد أراه نكدا",
+     "ajuz": "غير ركن الرمح في ظل الفرس"
+    },
+    {
+     "n": 2,
+     "sadr": "وقيام في ليال دجن",
+     "ajuz": "حارسا للناس في أقصى الحرس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0011",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 11",
+    "poet": "عبد الله بن المبارك",
+    "opening": "قص أيضمن لي فتى ترك المعاصي"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قص أيضمن لي فتى ترك المعاصي",
+     "ajuz": "وأرهنه الكفالة بالخلاص"
+    },
+    {
+     "n": 2,
+     "sadr": "أطاع الله قوم فاستراحوا",
+     "ajuz": "ولم يتجرعوا غصص المعاصي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0012",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 12",
+    "poet": "عبد الله بن المبارك",
+    "opening": "أفي الجنان وفوز لا انقطاع له",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أفي الجنان وفوز لا انقطاع له",
+     "ajuz": "أم الجحيم فما تبقي ولا تدع"
+    },
+    {
+     "n": 2,
+     "sadr": "تهوي بهلكاتها طورا وترفعهم",
+     "ajuz": "إذا رجوا مخرجا من غمها وقعوا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0013",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 13",
+    "poet": "عبد الله بن المبارك",
+    "opening": "ومن البلاء وللبلاء علامة",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ومن البلاء وللبلاء علامة",
+     "ajuz": "أن لا يرى لك عن هواك نزوع"
+    },
+    {
+     "n": 2,
+     "sadr": "العبد عبد النفس في شهواتها",
+     "ajuz": "والحر يشبع مرة ويجوع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0014",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 14",
+    "poet": "عبد الله بن المبارك",
+    "opening": "إذا ما الليل أظلم كابدوه",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا ما الليل أظلم كابدوه",
+     "ajuz": "فيسفر عنهم وهم ركوع"
+    },
+    {
+     "n": 2,
+     "sadr": "أطار الخوف نومهم فقاموا",
+     "ajuz": "وأهل الأمن في الدنيا هجوع"
+    },
+    {
+     "n": 3,
+     "sadr": "لهم تحت الظلام وهم سجود",
+     "ajuz": "أنين منه تنفرج الضلوع"
+    },
+    {
+     "n": 4,
+     "sadr": "وخرس بالنهار لطول صمت",
+     "ajuz": "عليهم من سكينتهم خشوع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0015",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 15",
+    "poet": "عبد الله بن المبارك",
+    "opening": "تعصى الإله وأنت تظهر حبه"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تعصى الإله وأنت تظهر حبه",
+     "ajuz": "هذا لعمري في الفعال بديع"
+    },
+    {
+     "n": 2,
+     "sadr": "لو كان حبك صادقا لأطعته",
+     "ajuz": "إن المحب لمن يحب مطيع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0016",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 16",
+    "poet": "عبد الله بن المبارك",
+    "opening": "إلى الله أشكو لا إلى الناس أنني",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إلى الله أشكو لا إلى الناس أنني",
+     "ajuz": "أرى صالح الأخلاق لا أستطيعها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0017",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 17",
+    "poet": "عبد الله بن المبارك",
+    "opening": "أرى خلة في إخوة وعشيرة"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرى خلة في إخوة وعشيرة",
+     "ajuz": "وذي رحم ما كنت ممن يضيعها"
+    },
+    {
+     "n": 2,
+     "sadr": "فلو طاوعتني بالمكارم قدرة",
+     "ajuz": "لجاد عليها بالنوال ربيعها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0018",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 18",
+    "poet": "عبد الله بن المبارك",
+    "opening": "يا طالبض العلم بادر الورعا",
+    "source_meter_hint": "منسرح"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا طالبض العلم بادر الورعا",
+     "ajuz": "وهاجر النوم واهجر الشبعا"
+    },
+    {
+     "n": 2,
+     "sadr": "يا أيها الناس أنتم عشب",
+     "ajuz": "يحصده الموت كلما طلعا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0019",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 19",
+    "poet": "عبد الله بن المبارك",
+    "opening": "لله در القنوع من خلق"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لله در القنوع من خلق",
+     "ajuz": "كم من وضيع به قد ارتفعا"
+    },
+    {
+     "n": 2,
+     "sadr": "يضيق صدر الفتى بحاجته",
+     "ajuz": "ومن تأسى بدونه اتسعا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0020",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 20",
+    "poet": "عبد الله بن المبارك",
+    "opening": "إذا صاحبت في الأسفار قوما"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا صاحبت في الأسفار قوما",
+     "ajuz": "فكن لهم كذي الرحم الشفيق"
+    },
+    {
+     "n": 2,
+     "sadr": "بعيب النفس ذو بصر وعلم",
+     "ajuz": "غني النفس عن عيب الرفيق"
+    },
+    {
+     "n": 3,
+     "sadr": "ولا تأخذ بعثرة كل قوم",
+     "ajuz": "ولكن قل هلم إلى الطريق"
+    },
+    {
+     "n": 4,
+     "sadr": "فإن تأخذ بهفوتهم تمل",
+     "ajuz": "وتبقى في الزمان بلا صديق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0021",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 21",
+    "poet": "عبد الله بن المبارك",
+    "opening": "دنيا تداولها العباد ذميمة",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "دنيا تداولها العباد ذميمة",
+     "ajuz": "شيبت بأكره من نقيع الحنظل"
+    },
+    {
+     "n": 2,
+     "sadr": "وبنات دهر لا تزال ملمة",
+     "ajuz": "فيها فجائع مثل وقع الجندل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0022",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 22",
+    "poet": "عبد الله بن المبارك",
+    "opening": "وفتى خلا من ماله",
+    "source_meter_hint": "مجزوء الكامل"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وفتى خلا من ماله",
+     "ajuz": "ومن المروءة غير خال"
+    },
+    {
+     "n": 2,
+     "sadr": "أعطاك قبل سؤاله",
+     "ajuz": "وكفاك مكروه السؤال"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0023",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 23",
+    "poet": "عبد الله بن المبارك",
+    "opening": "ألا إن تقوى الله أكرم نسبة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا إن تقوى الله أكرم نسبة",
+     "ajuz": "يسامي بها الفخار كريم"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا أنت نافست الرجال على التقى",
+     "ajuz": "خرجت من الدنيا وأنت سليم"
+    },
+    {
+     "n": 3,
+     "sadr": "أراك امرأ ترجو من الله عفوه",
+     "ajuz": "وأنت على ما لا يحب مقيم"
+    },
+    {
+     "n": 4,
+     "sadr": "وإن امرأ لا يرتجي الناس عفوه",
+     "ajuz": "ولم يأمنوا منه الأذى للئيم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0024",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 24",
+    "poet": "عبد الله بن المبارك",
+    "opening": "عجبت لشيطان أتى الناس داعيا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عجبت لشيطان أتى الناس داعيا",
+     "ajuz": "إلى النار واشتق اسمه من جهنم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0025",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 25",
+    "poet": "عبد الله بن المبارك",
+    "opening": "من كان ملتمسا جليسا صالحا",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "من كان ملتمسا جليسا صالحا",
+     "ajuz": "فليأت حلقة مسعر بن كدام"
+    },
+    {
+     "n": 2,
+     "sadr": "فيها السكينة والوقار وأهلها",
+     "ajuz": "أهل العفاف وعلية الأقوام"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0026",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 26",
+    "poet": "عبد الله بن المبارك",
+    "opening": "همومك بالعيش مقرونة",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "همومك بالعيش مقرونة",
+     "ajuz": "فما تقطع العيش إلا بهم"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا تم أمر بدا نقصه",
+     "ajuz": "ترقب زوالا إذا قيل تم"
+    },
+    {
+     "n": 3,
+     "sadr": "حلاوة دنياك مسمومة",
+     "ajuz": "فما تأكل الشهد إلا بسم"
+    },
+    {
+     "n": 4,
+     "sadr": "وكان الذي نالهم كالحلم",
+     "ajuz": "صلوا بالجحيم وفات النعيم"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0027",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 27",
+    "poet": "عبد الله بن المبارك",
+    "opening": "رأيت الذنوب تميت القلوب",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "رأيت الذنوب تميت القلوب",
+     "ajuz": "ويتبعها الذل إدمانها"
+    },
+    {
+     "n": 2,
+     "sadr": "وترك الذنوب حياة القلوب",
+     "ajuz": "وخير لنفسك عصيانها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0028",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 28",
+    "poet": "عبد الله بن المبارك",
+    "opening": "وهل أفسد الدين الملوك"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وهل أفسد الدين الملوك",
+     "ajuz": "وأحبار سوء ورهبانها"
+    },
+    {
+     "n": 2,
+     "sadr": "فباعوا النفوس ولم يربحوا",
+     "ajuz": "ولم تغل في البيع أثمانها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0029",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 29",
+    "poet": "عبد الله بن المبارك",
+    "opening": "تذكرت أيام من قد مضى",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تذكرت أيام من قد مضى",
+     "ajuz": "فهاج لي الدمع سحا هتونا"
+    },
+    {
+     "n": 2,
+     "sadr": "فرددت في النفس ذكراهم",
+     "ajuz": "ليحدث ذلك للقلب لينا"
+    },
+    {
+     "n": 3,
+     "sadr": "وإخوان صدق لحقنا بهم",
+     "ajuz": "فقد كنت بالقرب منهم ضنينا"
+    },
+    {
+     "n": 4,
+     "sadr": "وأوحشت الدار من بعدهم",
+     "ajuz": "أظل على ذكرهم مستكينا"
+    },
+    {
+     "n": 5,
+     "sadr": "وإن كنت بالعيش مغترة",
+     "ajuz": "تمنيك نفسك فيها الظنونا"
+    },
+    {
+     "n": 6,
+     "sadr": "فنادي قبورك ثم انظري",
+     "ajuz": "مصارع أهلك والأقربينا"
+    },
+    {
+     "n": 7,
+     "sadr": "إلى أين صاروا وماذا لقوا",
+     "ajuz": "وكانوا كمثلك في الدور حينا"
+    },
+    {
+     "n": 8,
+     "sadr": "وأين الملوك وأهل الحجا",
+     "ajuz": "ومن كنت ترضين أو تحذرينا"
+    },
+    {
+     "n": 9,
+     "sadr": "وأين الذين بنوا قبلنا",
+     "ajuz": "قرونا تتابع تتلو القرونا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0030",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 30",
+    "poet": "عبد الله بن المبارك",
+    "opening": "أتيت بسنين قد رمتا"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أتيت بسنين قد رمتا",
+     "ajuz": "من الحصن لما أثاروا الدفينا"
+    },
+    {
+     "n": 2,
+     "sadr": "على وزن منين إحداهما",
+     "ajuz": "تقل به الكف شيئا رزينا"
+    },
+    {
+     "n": 3,
+     "sadr": "ثلاثين أخرى على قدرها",
+     "ajuz": "تباركت يا أحسن الخالقينا"
+    },
+    {
+     "n": 4,
+     "sadr": "فماذا يقوم لأفواههم",
+     "ajuz": "وما كان يملأ تلك البطونا"
+    },
+    {
+     "n": 5,
+     "sadr": "وكل على ذاك لاقى الردى",
+     "ajuz": "فبادوا جميعا فهم خامدونا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0031",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 31",
+    "poet": "عبد الله بن المبارك",
+    "opening": "بغض الحياة وخوف الله أخرجني",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بغض الحياة وخوف الله أخرجني",
+     "ajuz": "وبيع نفسي بما ليست له ثمنا"
+    },
+    {
+     "n": 2,
+     "sadr": "إني وزنت الذي يبقى ليعدله",
+     "ajuz": "ما ليس يبقى فلا والله ما اتزنا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0032",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 32",
+    "poet": "عبد الله بن المبارك",
+    "opening": "أرى الناس يبكون موتاهم",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرى الناس يبكون موتاهم",
+     "ajuz": "وما الحي أبقى من الميتينا"
+    },
+    {
+     "n": 2,
+     "sadr": "أليس مصيرهم للفنا",
+     "ajuz": "وإن عمر القوم أيضا سنينا"
+    },
+    {
+     "n": 3,
+     "sadr": "يساقون سوقا إلى يومهم",
+     "ajuz": "فهم السياق وما يشعرونا"
+    },
+    {
+     "n": 4,
+     "sadr": "فإن كنت تبكين من قد مضى",
+     "ajuz": "فبكي لنفسك في الهالكينا"
+    },
+    {
+     "n": 5,
+     "sadr": "فإن السبيل لكم واحد",
+     "ajuz": "سيتبع الآخر الأولينا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0033",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 33",
+    "poet": "عبد الله بن المبارك",
+    "opening": "أرى أناسا بأدنى الدين قد قنعوا"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرى أناسا بأدنى الدين قد قنعوا",
+     "ajuz": "ولا أراهم رضوا في العيش بالدون"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0034",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 34",
+    "poet": "عبد الله بن المبارك",
+    "opening": "فاستغن بالله عن دنيا الملوك كما"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فاستغن بالله عن دنيا الملوك كما",
+     "ajuz": "استغنى الملوك بدنياهم عن الدين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0035",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 35",
+    "poet": "عبد الله بن المبارك",
+    "opening": "يا جاعل العلم له بازيا",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا جاعل العلم له بازيا",
+     "ajuz": "يصيد أموال المساكين"
+    },
+    {
+     "n": 2,
+     "sadr": "احتلت للدنيا ولذاتها",
+     "ajuz": "بحيلة تذهب بالدين"
+    },
+    {
+     "n": 3,
+     "sadr": "وصرت مجنونا بها بعدما",
+     "ajuz": "كنت دواء للمجانين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0036",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 36",
+    "poet": "عبد الله بن المبارك",
+    "opening": "قد يفتح المرء حانوتا لمتجره",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قد يفتح المرء حانوتا لمتجره",
+     "ajuz": "وقد فتحت لك الحانوت بالدين"
+    },
+    {
+     "n": 2,
+     "sadr": "بين الأساطين حانوت بلا غلق",
+     "ajuz": "تبتاع بالدين أموال المساكين"
+    },
+    {
+     "n": 3,
+     "sadr": "صيرت دينك شاهينا تصيد به",
+     "ajuz": "وليس يفلح أصحاب الشواهين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0037",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 37",
+    "poet": "عبد الله بن المبارك",
+    "opening": "إن تلبست عن سؤالك عبد الله",
+    "source_meter_hint": "خفيف تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن تلبست عن سؤالك عبد الله",
+     "ajuz": "له ترجع غدا بخفي حنين"
+    },
+    {
+     "n": 2,
+     "sadr": "فاعنت الشيخ بالسؤال تجده",
+     "ajuz": "سلسا يلتقيك بالراحتين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0038",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 38",
+    "poet": "عبد الله بن المبارك",
+    "opening": "الصمت أزين بالفتى"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "الصمت أزين بالفتى",
+     "ajuz": "من منطق في غير حينه"
+    },
+    {
+     "n": 2,
+     "sadr": "والصدق أجمل بالفتى",
+     "ajuz": "في القول عندي من يمينه"
+    },
+    {
+     "n": 3,
+     "sadr": "وعلى الفتى بوقاره",
+     "ajuz": "سمة تلوح على جبينه"
+    },
+    {
+     "n": 4,
+     "sadr": "فمن الذي يخفى علي",
+     "ajuz": "ك إذا نظرت إلى قرينه"
+    },
+    {
+     "n": 5,
+     "sadr": "رب امرىء متيقن",
+     "ajuz": "غلب الشقاء على يقينه"
+    },
+    {
+     "n": 6,
+     "sadr": "فأزاله عن رأيه",
+     "ajuz": "فابتاع دنياه بدينه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0181IbnMubarak.Diwan.JK007552/p0039",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عبد الله بن المبارك، القصيدة 39",
+    "poet": "عبد الله بن المبارك",
+    "opening": "لقد زان المسلمين وما عليها",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لقد زان المسلمين وما عليها",
+     "ajuz": "في الناس محمدة بلينه"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#1",
+   "kind": "poem",
+   "display": "ياعابد الحرمين لو أبصرتنا … لعلمت أنك في العبادة تلعب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#2",
+   "kind": "poem",
+   "display": "من كان يخضب جيده بدموعه … فنحورنا بدمائنا تتخضب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#3",
+   "kind": "poem",
+   "display": "أو كان يتعب خيله في باطل … فخيولنا يوم الصبيحة تتعب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#4",
+   "kind": "poem",
+   "display": "ريح العبير لكم ونحن عبيرنا … رهج السنابك والغبار الأطيب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#5",
+   "kind": "poem",
+   "display": "ولقد أتانا من مقال نبينا … قول صحيح صادق لا يكذب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#6",
+   "kind": "poem",
+   "display": "لا يستوي غبار خيل الله في … أنف امرىء ودخان نار تلهب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0001#7",
+   "kind": "poem",
+   "display": "هذا كتاب الله ينطق بيننا … ليس الشهيد بميت لا يكذب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0002#1",
+   "kind": "poem",
+   "display": "أبإذن نزلت بي يا مشيب … أي عيش وقد نزلت يطيب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0002#2",
+   "kind": "poem",
+   "display": "وكفى الشيب واعظا غير أني … آمل العيش والممات قريب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0002#3",
+   "kind": "poem",
+   "display": "كم أنادي الشباب إذ بان مني … وندائي موليا ما يجيب",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0003#1",
+   "kind": "poem",
+   "display": "لا خير في المال لكنازه … إلا جواد الكف وهابه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0003#2",
+   "kind": "poem",
+   "display": "يفعل أحيانا بزواره … ما يفعل الخمر بشرابه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0004#1",
+   "kind": "poem",
+   "display": "يد المعروف غنم حيث كانت … تحملها شكور أو كفور",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0004#2",
+   "kind": "poem",
+   "display": "ففي شكر الشكور لها جزاء … وعند الله ما كفر الكفور",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0005#1",
+   "kind": "poem",
+   "display": "رأيت أبا حنيفة كل يوم … يزيد نبالة ويزيد خيرا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0005#2",
+   "kind": "poem",
+   "display": "وينطق بالصواب ويصطفيه … إذا ما قال أهل الجور جورا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0005#3",
+   "kind": "poem",
+   "display": "يقايس من يقايسه بلب … فمن ذا يجعلون له نظيرا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0005#4",
+   "kind": "poem",
+   "display": "كفانا فقد حماد وكانت … مصيبتنا به أمرا كبيرا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0005#5",
+   "kind": "poem",
+   "display": "فرد شماتة الأعداء عنا … وأبدى لعبده علما كثيرا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0006#1",
+   "kind": "poem",
+   "display": "تنعم قوم بالعبادة والتقى … ألذ النعيم لا اللذاذة بالخمر",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0006#2",
+   "kind": "poem",
+   "display": "فقرت بهم طول الحياة عيونهم … وكانت لهم والله زادا إلى القبر",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0006#3",
+   "kind": "poem",
+   "display": "على برهة نالوا بها العز والتقى … ألا ولذيذ العيش بالبر والصبر",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0007#1",
+   "kind": "poem",
+   "display": "إنها دار بلاء … وزوال وغرور",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0007#2",
+   "kind": "poem",
+   "display": "كم لعمري صرعت قب … لك أصحاب القصور",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0007#3",
+   "kind": "poem",
+   "display": "وذوي الهيئة في المج … لس والجمع الكثير",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0007#4",
+   "kind": "poem",
+   "display": "أخرجوا منها فما كا … ن لديهم من نكير",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0008#1",
+   "kind": "poem",
+   "display": "غاية الصبر لذيذ طعمها … ورديء الذوق منه كالصبر",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0008#2",
+   "kind": "poem",
+   "display": "إن في الصبر لفضلا بينا … فاحمل النفس عليه تصطبر",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0009#1",
+   "kind": "poem",
+   "display": "ما بال دينك ترضى أن تدنه … وثوبك الدهر مغسول من الدنس",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0009#2",
+   "kind": "poem",
+   "display": "ترجو النجاة ولم تسلك طريقتها … إن السفينة لا تجري على اليبس",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0010#1",
+   "kind": "poem",
+   "display": "كل عيش قد أراه نكدا … غير ركن الرمح في ظل الفرس",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0010#2",
+   "kind": "poem",
+   "display": "وقيام في ليال دجن … حارسا للناس في أقصى الحرس",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0011#1",
+   "kind": "poem",
+   "display": "قص أيضمن لي فتى ترك المعاصي … وأرهنه الكفالة بالخلاص",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0011#2",
+   "kind": "poem",
+   "display": "أطاع الله قوم فاستراحوا … ولم يتجرعوا غصص المعاصي",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0012#1",
+   "kind": "poem",
+   "display": "أفي الجنان وفوز لا انقطاع له … أم الجحيم فما تبقي ولا تدع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0012#2",
+   "kind": "poem",
+   "display": "تهوي بهلكاتها طورا وترفعهم … إذا رجوا مخرجا من غمها وقعوا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0013#1",
+   "kind": "poem",
+   "display": "ومن البلاء وللبلاء علامة … أن لا يرى لك عن هواك نزوع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0013#2",
+   "kind": "poem",
+   "display": "العبد عبد النفس في شهواتها … والحر يشبع مرة ويجوع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0014#1",
+   "kind": "poem",
+   "display": "إذا ما الليل أظلم كابدوه … فيسفر عنهم وهم ركوع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0014#2",
+   "kind": "poem",
+   "display": "أطار الخوف نومهم فقاموا … وأهل الأمن في الدنيا هجوع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0014#3",
+   "kind": "poem",
+   "display": "لهم تحت الظلام وهم سجود … أنين منه تنفرج الضلوع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0014#4",
+   "kind": "poem",
+   "display": "وخرس بالنهار لطول صمت … عليهم من سكينتهم خشوع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0015#1",
+   "kind": "poem",
+   "display": "تعصى الإله وأنت تظهر حبه … هذا لعمري في الفعال بديع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0015#2",
+   "kind": "poem",
+   "display": "لو كان حبك صادقا لأطعته … إن المحب لمن يحب مطيع",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0016#1",
+   "kind": "poem",
+   "display": "إلى الله أشكو لا إلى الناس أنني … أرى صالح الأخلاق لا أستطيعها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0017#1",
+   "kind": "poem",
+   "display": "أرى خلة في إخوة وعشيرة … وذي رحم ما كنت ممن يضيعها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0017#2",
+   "kind": "poem",
+   "display": "فلو طاوعتني بالمكارم قدرة … لجاد عليها بالنوال ربيعها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0018#1",
+   "kind": "poem",
+   "display": "يا طالبض العلم بادر الورعا … وهاجر النوم واهجر الشبعا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0018#2",
+   "kind": "poem",
+   "display": "يا أيها الناس أنتم عشب … يحصده الموت كلما طلعا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0019#1",
+   "kind": "poem",
+   "display": "لله در القنوع من خلق … كم من وضيع به قد ارتفعا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0019#2",
+   "kind": "poem",
+   "display": "يضيق صدر الفتى بحاجته … ومن تأسى بدونه اتسعا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0020#1",
+   "kind": "poem",
+   "display": "إذا صاحبت في الأسفار قوما … فكن لهم كذي الرحم الشفيق",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0020#2",
+   "kind": "poem",
+   "display": "بعيب النفس ذو بصر وعلم … غني النفس عن عيب الرفيق",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0020#3",
+   "kind": "poem",
+   "display": "ولا تأخذ بعثرة كل قوم … ولكن قل هلم إلى الطريق",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0020#4",
+   "kind": "poem",
+   "display": "فإن تأخذ بهفوتهم تمل … وتبقى في الزمان بلا صديق",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0021#1",
+   "kind": "poem",
+   "display": "دنيا تداولها العباد ذميمة … شيبت بأكره من نقيع الحنظل",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0021#2",
+   "kind": "poem",
+   "display": "وبنات دهر لا تزال ملمة … فيها فجائع مثل وقع الجندل",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0022#1",
+   "kind": "poem",
+   "display": "وفتى خلا من ماله … ومن المروءة غير خال",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0022#2",
+   "kind": "poem",
+   "display": "أعطاك قبل سؤاله … وكفاك مكروه السؤال",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0023#1",
+   "kind": "poem",
+   "display": "ألا إن تقوى الله أكرم نسبة … يسامي بها الفخار كريم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0023#2",
+   "kind": "poem",
+   "display": "إذا أنت نافست الرجال على التقى … خرجت من الدنيا وأنت سليم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0023#3",
+   "kind": "poem",
+   "display": "أراك امرأ ترجو من الله عفوه … وأنت على ما لا يحب مقيم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0023#4",
+   "kind": "poem",
+   "display": "وإن امرأ لا يرتجي الناس عفوه … ولم يأمنوا منه الأذى للئيم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0024#1",
+   "kind": "poem",
+   "display": "عجبت لشيطان أتى الناس داعيا … إلى النار واشتق اسمه من جهنم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0025#1",
+   "kind": "poem",
+   "display": "من كان ملتمسا جليسا صالحا … فليأت حلقة مسعر بن كدام",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0025#2",
+   "kind": "poem",
+   "display": "فيها السكينة والوقار وأهلها … أهل العفاف وعلية الأقوام",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0026#1",
+   "kind": "poem",
+   "display": "همومك بالعيش مقرونة … فما تقطع العيش إلا بهم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0026#2",
+   "kind": "poem",
+   "display": "إذا تم أمر بدا نقصه … ترقب زوالا إذا قيل تم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0026#3",
+   "kind": "poem",
+   "display": "حلاوة دنياك مسمومة … فما تأكل الشهد إلا بسم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0026#4",
+   "kind": "poem",
+   "display": "وكان الذي نالهم كالحلم … صلوا بالجحيم وفات النعيم",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0027#1",
+   "kind": "poem",
+   "display": "رأيت الذنوب تميت القلوب … ويتبعها الذل إدمانها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0027#2",
+   "kind": "poem",
+   "display": "وترك الذنوب حياة القلوب … وخير لنفسك عصيانها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0028#1",
+   "kind": "poem",
+   "display": "وهل أفسد الدين الملوك … وأحبار سوء ورهبانها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0028#2",
+   "kind": "poem",
+   "display": "فباعوا النفوس ولم يربحوا … ولم تغل في البيع أثمانها",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#1",
+   "kind": "poem",
+   "display": "تذكرت أيام من قد مضى … فهاج لي الدمع سحا هتونا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#2",
+   "kind": "poem",
+   "display": "فرددت في النفس ذكراهم … ليحدث ذلك للقلب لينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#3",
+   "kind": "poem",
+   "display": "وإخوان صدق لحقنا بهم … فقد كنت بالقرب منهم ضنينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#4",
+   "kind": "poem",
+   "display": "وأوحشت الدار من بعدهم … أظل على ذكرهم مستكينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#5",
+   "kind": "poem",
+   "display": "وإن كنت بالعيش مغترة … تمنيك نفسك فيها الظنونا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#6",
+   "kind": "poem",
+   "display": "فنادي قبورك ثم انظري … مصارع أهلك والأقربينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#7",
+   "kind": "poem",
+   "display": "إلى أين صاروا وماذا لقوا … وكانوا كمثلك في الدور حينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#8",
+   "kind": "poem",
+   "display": "وأين الملوك وأهل الحجا … ومن كنت ترضين أو تحذرينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0029#9",
+   "kind": "poem",
+   "display": "وأين الذين بنوا قبلنا … قرونا تتابع تتلو القرونا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0030#1",
+   "kind": "poem",
+   "display": "أتيت بسنين قد رمتا … من الحصن لما أثاروا الدفينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0030#2",
+   "kind": "poem",
+   "display": "على وزن منين إحداهما … تقل به الكف شيئا رزينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0030#3",
+   "kind": "poem",
+   "display": "ثلاثين أخرى على قدرها … تباركت يا أحسن الخالقينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0030#4",
+   "kind": "poem",
+   "display": "فماذا يقوم لأفواههم … وما كان يملأ تلك البطونا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0030#5",
+   "kind": "poem",
+   "display": "وكل على ذاك لاقى الردى … فبادوا جميعا فهم خامدونا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0031#1",
+   "kind": "poem",
+   "display": "بغض الحياة وخوف الله أخرجني … وبيع نفسي بما ليست له ثمنا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0031#2",
+   "kind": "poem",
+   "display": "إني وزنت الذي يبقى ليعدله … ما ليس يبقى فلا والله ما اتزنا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0032#1",
+   "kind": "poem",
+   "display": "أرى الناس يبكون موتاهم … وما الحي أبقى من الميتينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0032#2",
+   "kind": "poem",
+   "display": "أليس مصيرهم للفنا … وإن عمر القوم أيضا سنينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0032#3",
+   "kind": "poem",
+   "display": "يساقون سوقا إلى يومهم … فهم السياق وما يشعرونا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0032#4",
+   "kind": "poem",
+   "display": "فإن كنت تبكين من قد مضى … فبكي لنفسك في الهالكينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0032#5",
+   "kind": "poem",
+   "display": "فإن السبيل لكم واحد … سيتبع الآخر الأولينا",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0033#1",
+   "kind": "poem",
+   "display": "أرى أناسا بأدنى الدين قد قنعوا … ولا أراهم رضوا في العيش بالدون",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0034#1",
+   "kind": "poem",
+   "display": "فاستغن بالله عن دنيا الملوك كما … استغنى الملوك بدنياهم عن الدين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0035#1",
+   "kind": "poem",
+   "display": "يا جاعل العلم له بازيا … يصيد أموال المساكين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0035#2",
+   "kind": "poem",
+   "display": "احتلت للدنيا ولذاتها … بحيلة تذهب بالدين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0035#3",
+   "kind": "poem",
+   "display": "وصرت مجنونا بها بعدما … كنت دواء للمجانين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0036#1",
+   "kind": "poem",
+   "display": "قد يفتح المرء حانوتا لمتجره … وقد فتحت لك الحانوت بالدين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0036#2",
+   "kind": "poem",
+   "display": "بين الأساطين حانوت بلا غلق … تبتاع بالدين أموال المساكين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0036#3",
+   "kind": "poem",
+   "display": "صيرت دينك شاهينا تصيد به … وليس يفلح أصحاب الشواهين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0037#1",
+   "kind": "poem",
+   "display": "إن تلبست عن سؤالك عبد الله … له ترجع غدا بخفي حنين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0037#2",
+   "kind": "poem",
+   "display": "فاعنت الشيخ بالسؤال تجده … سلسا يلتقيك بالراحتين",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0038#1",
+   "kind": "poem",
+   "display": "الصمت أزين بالفتى … من منطق في غير حينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0038#2",
+   "kind": "poem",
+   "display": "والصدق أجمل بالفتى … في القول عندي من يمينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0038#3",
+   "kind": "poem",
+   "display": "وعلى الفتى بوقاره … سمة تلوح على جبينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0038#4",
+   "kind": "poem",
+   "display": "فمن الذي يخفى علي … ك إذا نظرت إلى قرينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0038#5",
+   "kind": "poem",
+   "display": "رب امرىء متيقن … غلب الشقاء على يقينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0038#6",
+   "kind": "poem",
+   "display": "فأزاله عن رأيه … فابتاع دنياه بدينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0181IbnMubarak.Diwan.JK007552/p0039#1",
+   "kind": "poem",
+   "display": "لقد زان المسلمين وما عليها … في الناس محمدة بلينه",
+   "source": "ديوان عبد الله بن المبارك، عبد الله بن المبارك (OpenITI 0181IbnMubarak.Diwan.JK007552، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

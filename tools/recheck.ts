@@ -12,6 +12,7 @@ import {
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 import { expandEvidence } from "./evidence-tasks.ts";
 import { scanTasks } from "./scan-tasks.ts";
+import { lemmaTask } from "./lemma-tasks.ts";
 
 export interface Row { id: number; task_id: string; owner: string; checker: string; created_at: string; result: any }
 export interface Finding { id: number; task: string; owner: string; was: string; now: string; reason: string }
@@ -19,7 +20,7 @@ export interface Finding { id: number; task: string; owner: string; was: string;
 /** Every task payload kept in the repository, by id. */
 export function loadTasks(root = "data"): Map<string, any> {
   const tasks = new Map<string, any>();
-  const dirs = ["openiti", "citation", "examples", "lemma", "heritage"].map((d) => join(root, d));
+  const dirs = ["openiti", "citation", "examples", "heritage"].map((d) => join(root, d));
   if (existsSync(join(root, "morph"))) for (const d of readdirSync(join(root, "morph"), { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(root, "morph", d.name));
   const dict = join(root, "dictionaries");
   if (existsSync(dict)) for (const d of readdirSync(dict, { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(dict, d.name));
@@ -35,7 +36,7 @@ export function loadTasks(root = "data"): Map<string, any> {
   // Rhymed-prose and gloss tasks are made from the book parts and the poems.
   for (const t of [...tasks.values()]) {
     if (t.section === "citation") { const x = sajFrom(t); tasks.set(x.id, x); }
-    if (t.section === "meter") { const x = glossFrom(t); tasks.set(x.id, x); }
+    if (t.section === "meter") { const x = glossFrom(t); tasks.set(x.id, x); const l = lemmaTask(t); tasks.set(l.id, l); }
     for (const sec of Object.keys(MARKUP)) if ((MARKUP[sec].on === "part" && t.section === "citation") || (MARKUP[sec].on === "poem" && t.section === "meter")) { const x = markupFrom(sec, t); tasks.set(x.id, x); }
   }
   // Evidence tasks keep only their finds; the text is the dictionary task's.

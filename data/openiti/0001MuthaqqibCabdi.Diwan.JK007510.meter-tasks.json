@@ -1,0 +1,2363 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0001-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 1",
+    "poet": "المثقب العبدي",
+    "opening": "هل عند غان لفؤاد صد",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هل عند غان لفؤاد صد",
+     "ajuz": "من نهلة في اليوم أو في غد"
+    },
+    {
+     "n": 2,
+     "sadr": "يجزي بها الجازون عني ولو",
+     "ajuz": "يمنع شربى لسقتني يدى"
+    },
+    {
+     "n": 3,
+     "sadr": "قاتل ألا لا يشترى ذاكم",
+     "ajuz": "إلا بما شئنا ولم يوجد"
+    },
+    {
+     "n": 4,
+     "sadr": "إلا ببدري ذهب خالص",
+     "ajuz": "كل صباح آخر السند"
+    },
+    {
+     "n": 5,
+     "sadr": "من مال من يجني ويجنى له",
+     "ajuz": "سبعون قنطارا من المسجد"
+    },
+    {
+     "n": 6,
+     "sadr": "أو مائة تجعل أولادها",
+     "ajuz": "لغوا وعرض المائة الجلمد"
+    },
+    {
+     "n": 7,
+     "sadr": "إذ لم أجد حبلا له مرة",
+     "ajuz": "إذ أنا بين الخل والأوبد"
+    },
+    {
+     "n": 8,
+     "sadr": "حتى تلوفيت بلكية",
+     "ajuz": "معجمة الحارك والموقد"
+    },
+    {
+     "n": 9,
+     "sadr": "تعطيك مشيا حسنا مرة",
+     "ajuz": "حثك بالمرود والمحصد"
+    },
+    {
+     "n": 10,
+     "sadr": "في بلدة تعزف جناتها",
+     "ajuz": "ناو كرأس الفدن المؤيد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0001-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 1",
+    "poet": "المثقب العبدي",
+    "opening": "هل عند غان لفؤاد صد",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "كأنما أوب يديها إلى",
+     "ajuz": "حيزومها فوق حصى الفدفد"
+    },
+    {
+     "n": 12,
+     "sadr": "نوح أبنه الجون على هالك",
+     "ajuz": "تندبه رافعة المجلد"
+    },
+    {
+     "n": 13,
+     "sadr": "كلفتها تهجير داوية",
+     "ajuz": "من بعد شأوى ليلها الأبعد"
+    },
+    {
+     "n": 14,
+     "sadr": "لا يرفع السوط لها راكب",
+     "ajuz": "إذا المهارى خودت في البد"
+    },
+    {
+     "n": 15,
+     "sadr": "تسمع تعزافا له رنة",
+     "ajuz": "في باطن الوادي وفي القردد"
+    },
+    {
+     "n": 16,
+     "sadr": "كأنها أسفع ذو جدة",
+     "ajuz": "يمسده الوبل وليل سد"
+    },
+    {
+     "n": 17,
+     "sadr": "ملممع الخدين قد أردفت",
+     "ajuz": "أكرعه بالزمع الأسود"
+    },
+    {
+     "n": 18,
+     "sadr": "كأنما ينظر في برقغ",
+     "ajuz": "من تحت روق سلب المذود"
+    },
+    {
+     "n": 19,
+     "sadr": "ضم صماخيه لنكربة",
+     "ajuz": "من خشية القانص والموسد"
+    },
+    {
+     "n": 20,
+     "sadr": "وانتصب القلب لتقسيمه",
+     "ajuz": "أمرا فريقين ولم يبلد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0001-c3",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 1",
+    "poet": "المثقب العبدي",
+    "opening": "هل عند غان لفؤاد صد",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "يتبعه في إثره واصل",
+     "ajuz": "مثل رشاء الخلب الأجرد"
+    },
+    {
+     "n": 22,
+     "sadr": "في بلدة تعزف جنانها",
+     "ajuz": "فيها خناطيل من الرود"
+    },
+    {
+     "n": 23,
+     "sadr": "قاظ إلى العليا إلى المنتهى",
+     "ajuz": "مستعرض المغرب لم يعضد"
+    },
+    {
+     "n": 24,
+     "sadr": "فذاكم شبهته ناقتي",
+     "ajuz": "مرتجلا فيها ولم أعتد"
+    },
+    {
+     "n": 25,
+     "sadr": "بالمربأ المرهوب أعلامه",
+     "ajuz": "بالمفرع الكاثبة الأكبد"
+    },
+    {
+     "n": 26,
+     "sadr": "لما رأى فاليه ما عنده",
+     "ajuz": "أعجب ذا الروحة والمغتدى"
+    },
+    {
+     "n": 27,
+     "sadr": "كالأجدل الطالب رهو القطا",
+     "ajuz": "مستنشطا في العنق الأصيد"
+    },
+    {
+     "n": 28,
+     "sadr": "يجمع في الوكر وزيما كما",
+     "ajuz": "يجمع ذو الوفضة في المزود"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0002-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 2",
+    "poet": "المثقب العبدي",
+    "opening": "هل لهذا القلب سمع أو بصر",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هل لهذا القلب سمع أو بصر",
+     "ajuz": "أو تناه عن حبينب يذكر"
+    },
+    {
+     "n": 2,
+     "sadr": "أو لدمع عن سفاه نهية",
+     "ajuz": "تمنرى منه أسابى الدرر"
+    },
+    {
+     "n": 3,
+     "sadr": "مرمعلات كسمطي لؤلؤ",
+     "ajuz": "خذلت أخراته فيه مغر"
+    },
+    {
+     "n": 4,
+     "sadr": "إن رأى ظعنا لليلى غدوة",
+     "ajuz": "قد علا الحزماء منهن أسر"
+    },
+    {
+     "n": 5,
+     "sadr": "قد علت من فوقها أنماطها",
+     "ajuz": "وعلى الأحداج رقم كالشقر"
+    },
+    {
+     "n": 6,
+     "sadr": "وإلى عمر و وإن لم آته",
+     "ajuz": "تجلب المدحة أو يمضى السفر"
+    },
+    {
+     "n": 7,
+     "sadr": "واضح الوجه كريم نجره",
+     "ajuz": "ملك السيف إلى بطن العشر"
+    },
+    {
+     "n": 8,
+     "sadr": "حجري عائدي نسبا",
+     "ajuz": "ثم للمنذر إذ حلى الخمر"
+    },
+    {
+     "n": 9,
+     "sadr": "باحرى الدم مر طعمه",
+     "ajuz": "يبرىء الكلب إذا عض وهر"
+    },
+    {
+     "n": 10,
+     "sadr": "كل يوم كان عنا جللا",
+     "ajuz": "غير يوم الحنو في جنبي قطر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0002-c2",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 2",
+    "poet": "المثقب العبدي",
+    "opening": "هل لهذا القلب سمع أو بصر",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "ضربت دوسر فينا ضربة",
+     "ajuz": "أثبتت أوتاد ملك مستقر"
+    },
+    {
+     "n": 12,
+     "sadr": "صبحتنا فيلق ملمومة",
+     "ajuz": "تمنع الأعقاب منهن الأخر"
+    },
+    {
+     "n": 13,
+     "sadr": "فجزاه الله من ذى نعمة",
+     "ajuz": "وجزاه الله إن عبد كفر"
+    },
+    {
+     "n": 14,
+     "sadr": "وأقام الرأس وقع صادق",
+     "ajuz": "بعد ما صاف وفي الخد صعر"
+    },
+    {
+     "n": 15,
+     "sadr": "ولقد راموا بسعي ناقص",
+     "ajuz": "كي يزيلوه فأعيا وأبر"
+    },
+    {
+     "n": 16,
+     "sadr": "ولقد أودى بمن أودى به",
+     "ajuz": "عيش دهر كان حلوا فأمر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0003",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 3",
+    "poet": "المثقب العبدي",
+    "opening": "ألا إن هتدا أمس رث جديدها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا إن هتدا أمس رث جديدها",
+     "ajuz": "وضنت وما كان المتاع يؤودها"
+    },
+    {
+     "n": 2,
+     "sadr": "فلو أنها من قبل جادت لنا به",
+     "ajuz": "على العهد إذ تصطادني وأصيدها"
+    },
+    {
+     "n": 3,
+     "sadr": "ولكنها مما تميط بودها",
+     "ajuz": "بشاشة أدنى خلة تستفيدها"
+    },
+    {
+     "n": 4,
+     "sadr": "أعاذل ما يدريك أن رب بلدة",
+     "ajuz": "إذا الشمس في الأيامطال ركودها"
+    },
+    {
+     "n": 5,
+     "sadr": "وآمت صواديح النهار وأعرضت",
+     "ajuz": "لوامع يطوى ريطها وبرودها"
+    },
+    {
+     "n": 6,
+     "sadr": "قطعت بفتلاء اليدين ذريعة",
+     "ajuz": "يغول البلاد سومها وبريدها"
+    },
+    {
+     "n": 7,
+     "sadr": "فبت وباتت بالتنوفة ناقتي",
+     "ajuz": "وباتت عليها صفنتي وقتودها"
+    },
+    {
+     "n": 8,
+     "sadr": "وأغضت كما أغضيت عيني فعرست",
+     "ajuz": "على الثفنات والجران هجودها"
+    },
+    {
+     "n": 9,
+     "sadr": "على طريق عند اليراعة تارة",
+     "ajuz": "تؤازى شريم البحر وهو قعيدها"
+    },
+    {
+     "n": 10,
+     "sadr": "كأن جنيبا عند معقد غرزها",
+     "ajuz": "تراوده عن نفسه ويريدها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0004",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 4",
+    "poet": "المثقب العبدي",
+    "opening": "تهالك منه في النجاء تهالكا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تهالك منه في النجاء تهالكا",
+     "ajuz": "تقاذف إحدى الجون حان ورودها"
+    },
+    {
+     "n": 2,
+     "sadr": "فنهنهت منها والمناسم ترنمى",
+     "ajuz": "بمعزاء شتى لا يرد عنودها"
+    },
+    {
+     "n": 3,
+     "sadr": "وأيقنت إن شاء الإله بأنه",
+     "ajuz": "سيبلغني أجلادها وقصيدها"
+    },
+    {
+     "n": 4,
+     "sadr": "فإن أبا قابوس عندي بلاؤه",
+     "ajuz": "جزاء بنعمى لا يحل كنودها"
+    },
+    {
+     "n": 5,
+     "sadr": "وجدت زناد الصالحين نمينه",
+     "ajuz": "قديما كما بذ النجوم سعودها"
+    },
+    {
+     "n": 6,
+     "sadr": "فلو علم الله الجبال ظلمنه",
+     "ajuz": "أتاه بأمراس الجبال يقودها"
+    },
+    {
+     "n": 7,
+     "sadr": "فإن تك منا في عمان قبيلة",
+     "ajuz": "تواصت بإجناب وطال عنودها"
+    },
+    {
+     "n": 8,
+     "sadr": "وقد أدركتها المدركات فأصبحت",
+     "ajuz": "إلى خير من تحت السماء وفودها"
+    },
+    {
+     "n": 9,
+     "sadr": "إلى ملك بذ الملوك بسعيه",
+     "ajuz": "أفاعليه حزم الملوك وجودها"
+    },
+    {
+     "n": 10,
+     "sadr": "وأي أناس لا يبيح بقتلة",
+     "ajuz": "يؤازى كبيدات السماء عمودها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0005",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 5",
+    "poet": "المثقب العبدي",
+    "opening": "وجأواء فيها كوكب الموت فخمة"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وجأواء فيها كوكب الموت فخمة",
+     "ajuz": "تقمص بالأرض الفضاء وئيدها"
+    },
+    {
+     "n": 2,
+     "sadr": "لها فرط يحمي النهاب كأنه",
+     "ajuz": "لوامع عقبان مروع طريدها"
+    },
+    {
+     "n": 3,
+     "sadr": "وأمكن أطراف الأسنة والقنا",
+     "ajuz": "يعاسيب قود ما تثنى قتودها"
+    },
+    {
+     "n": 4,
+     "sadr": "تنبع من أعطافها وجلودها",
+     "ajuz": "حميم وآضت كالحماليج قودها"
+    },
+    {
+     "n": 5,
+     "sadr": "وطار قشارى الحديد كأنه",
+     "ajuz": "نخالة أقواع يطير حصيدها"
+    },
+    {
+     "n": 6,
+     "sadr": "بكل مقصي وكل صفيحة",
+     "ajuz": "تتابع بعد الحارشى خدودها"
+    },
+    {
+     "n": 7,
+     "sadr": "فأنعم أبيت اللعن إنك أصبحت",
+     "ajuz": "لديك لكيز كهلها ووليدها"
+    },
+    {
+     "n": 8,
+     "sadr": "وأطلقهم تمشي النساء خلالهم",
+     "ajuz": "مفككة وسط الرجال قيودها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0006",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 6",
+    "poet": "المثقب العبدي",
+    "opening": "وسار تعناه المبيت فلم يدع",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وسار تعناه المبيت فلم يدع",
+     "ajuz": "له طامس الظلماء والليل مذهبا"
+    },
+    {
+     "n": 2,
+     "sadr": "رأى ضوء نار من بعيد فخالها",
+     "ajuz": "لقد أكذبته النفس بل راء كوكبا"
+    },
+    {
+     "n": 3,
+     "sadr": "فلما استبان أنها آنسية",
+     "ajuz": "وصدق ظنا بعد ماكان كذبا"
+    },
+    {
+     "n": 4,
+     "sadr": "رفعت له بالكف نارا تشبها",
+     "ajuz": "شآمية نكباء أو عاصف صبا"
+    },
+    {
+     "n": 5,
+     "sadr": "وقلت ارفعاها بالصعيد كفى بها",
+     "ajuz": "مناد لسار ليلة إن تأوبا"
+    },
+    {
+     "n": 6,
+     "sadr": "فلما اتاني والسماء تبله",
+     "ajuz": "فلقيته أهلا وسهلا ومرحبا"
+    },
+    {
+     "n": 7,
+     "sadr": "وقمت إلى البرك الهواجد فاتقت",
+     "ajuz": "بكوماء لم يذهب بها الني مذهبا"
+    },
+    {
+     "n": 8,
+     "sadr": "فرحبت أعلى الجنب متها بطعنة",
+     "ajuz": "دعت مستكن الجوف حتى تصببا"
+    },
+    {
+     "n": 9,
+     "sadr": "تسامى بنات الغلي في حجراتها",
+     "ajuz": "تسامي عتاق الخيل وردا وأشهبا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0007-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 7",
+    "poet": "المثقب العبدي",
+    "opening": "أفاطم قبل بيتك متعينى",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أفاطم قبل بيتك متعينى",
+     "ajuz": "ومنعك ما سألتك أن تبينى"
+    },
+    {
+     "n": 2,
+     "sadr": "فلا تعدي مواعد كاذبات",
+     "ajuz": "بصادقة الوجيف كأن هرا"
+    },
+    {
+     "n": 3,
+     "sadr": "فإنى لو تخالفني شمالى",
+     "ajuz": "خلافك ما وصلت بها يميني"
+    },
+    {
+     "n": 4,
+     "sadr": "إذا لقطعتها ولقلت بيني",
+     "ajuz": "كذلك أجتوى من يجتويني"
+    },
+    {
+     "n": 5,
+     "sadr": "لمن ظعن تطلع من ضبيب",
+     "ajuz": "خواية فرج مقلات دهين"
+    },
+    {
+     "n": 6,
+     "sadr": "مررن على شراف فذات هجل",
+     "ajuz": "ونكبن الذرابح باليمين"
+    },
+    {
+     "n": 7,
+     "sadr": "وهن كذاك حين قطعن فلجا",
+     "ajuz": "كأن حدوجهن على سفين"
+    },
+    {
+     "n": 8,
+     "sadr": "يشبهن السفين وهن بخت",
+     "ajuz": "عراضات الأباهر والشؤون"
+    },
+    {
+     "n": 9,
+     "sadr": "وهن على الرجائز واكنات",
+     "ajuz": "قواتل كل أشجع مستكين"
+    },
+    {
+     "n": 10,
+     "sadr": "كغزلان خذلن بذات ضال",
+     "ajuz": "تنوش الدانيات من الغصون"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0007-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 7",
+    "poet": "المثقب العبدي",
+    "opening": "أفاطم قبل بيتك متعينى",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "ظهرن بكلة وسدلن رقما",
+     "ajuz": "وثقبن الوصاوص للعيون"
+    },
+    {
+     "n": 12,
+     "sadr": "أرين محاسنا وكنن أخرى",
+     "ajuz": "من الأجياد والبشر المصون"
+    },
+    {
+     "n": 13,
+     "sadr": "ومن ذهب يلوح على تريب",
+     "ajuz": "كلون العاج ليس بذي غضون"
+    },
+    {
+     "n": 14,
+     "sadr": "وهن على الظلام مطلبات",
+     "ajuz": "طويلات الذوائب والقرون"
+    },
+    {
+     "n": 15,
+     "sadr": "إذا ما فتنه يوما برهن",
+     "ajuz": "يعز عليه لم يرجع يحين"
+    },
+    {
+     "n": 16,
+     "sadr": "بتلهية أريش بها سهامي",
+     "ajuz": "تبذ المرشقات من الفطين"
+    },
+    {
+     "n": 17,
+     "sadr": "علون رباوة وهبطن غيبا",
+     "ajuz": "فلم يرجعن قائلة لحين"
+    },
+    {
+     "n": 18,
+     "sadr": "فقلت لبعضهن وشد رحلى",
+     "ajuz": "لهاجرة عصبت لها جبينى"
+    },
+    {
+     "n": 19,
+     "sadr": "لعلك إن صرمت الحبل مني",
+     "ajuz": "أكون كذاك مصحبتي قرونى"
+    },
+    {
+     "n": 20,
+     "sadr": "فسل الهم بذات لوث",
+     "ajuz": "عذافرة كمطرقة القيون"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0007-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 7",
+    "poet": "المثقب العبدي",
+    "opening": "أفاطم قبل بيتك متعينى",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "كساها تامكا قردا عليها",
+     "ajuz": "سوادي الرضيح من اللجين"
+    },
+    {
+     "n": 22,
+     "sadr": "إذا قلقت أشد لها سنافا",
+     "ajuz": "أمام الزور من قلق الوضين"
+    },
+    {
+     "n": 23,
+     "sadr": "كأن مواقع الثفنات منها",
+     "ajuz": "معرس باكرات الورد جون"
+    },
+    {
+     "n": 24,
+     "sadr": "يجد تنقس الصعداء منها",
+     "ajuz": "قوى النسع المحرم ذى المئون"
+    },
+    {
+     "n": 25,
+     "sadr": "تصك الجانبين بمشفتر",
+     "ajuz": "له صوت أبح من الرنين"
+    },
+    {
+     "n": 26,
+     "sadr": "كأن نفى ما تتفى يداها",
+     "ajuz": "قذاف غريبة بيدى معين"
+    },
+    {
+     "n": 27,
+     "sadr": "تسد بدائم الخطران جثل",
+     "ajuz": "يباريها ويأخذ بالوضين"
+    },
+    {
+     "n": 28,
+     "sadr": "وتسع للذباب إذا تغنى",
+     "ajuz": "كتغريد الحمام على الوكون"
+    },
+    {
+     "n": 29,
+     "sadr": "وألقيت الزمام لها فنامت",
+     "ajuz": "لعادنها من السدف المبين"
+    },
+    {
+     "n": 30,
+     "sadr": "كأن مناخها ملقى لجام",
+     "ajuz": "على معزائها وعلى الوجنين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0007-c4",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 7",
+    "poet": "المثقب العبدي",
+    "opening": "أفاطم قبل بيتك متعينى",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 31,
+     "sadr": "كأن الكور والأنساع منها",
+     "ajuz": "على قرواء ماهرة دهين"
+    },
+    {
+     "n": 32,
+     "sadr": "يشق الماء جؤجؤها وتعلو",
+     "ajuz": "غوارب كل ذي حدب بطين"
+    },
+    {
+     "n": 33,
+     "sadr": "غدت قوداء منشقا نساها",
+     "ajuz": "تجاسر بالنخاع وبالوتين"
+    },
+    {
+     "n": 34,
+     "sadr": "إذا ما قمت أرحلها بليل",
+     "ajuz": "تأوه آهة الرجل الحزين"
+    },
+    {
+     "n": 35,
+     "sadr": "تقول إذا درأت لها وضيني",
+     "ajuz": "أهذا دينه أبدا ودينى"
+    },
+    {
+     "n": 36,
+     "sadr": "أكل الدهر حل وارتحال",
+     "ajuz": "أما يبقى على وما بقينى"
+    },
+    {
+     "n": 37,
+     "sadr": "فأبقى باطلي والجد منها",
+     "ajuz": "كدكان الدرابنة المطين"
+    },
+    {
+     "n": 38,
+     "sadr": "ثنيت زمامها ووضعت رحلي",
+     "ajuz": "ونمرقة رفدت بها يمينى"
+    },
+    {
+     "n": 39,
+     "sadr": "فرحت بها تعارض مسبكرا",
+     "ajuz": "على ضحضاحه وعلى المتون"
+    },
+    {
+     "n": 40,
+     "sadr": "إلى عمرو ومن عمرو أتتني",
+     "ajuz": "أخى النجدات والحلم الرصين"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0008",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 8",
+    "poet": "المثقب العبدي",
+    "opening": "فإما أن تكون أخى بحق"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فإما أن تكون أخى بحق",
+     "ajuz": "فأعرف منك غثي من سميني"
+    },
+    {
+     "n": 2,
+     "sadr": "وإلا فاطرحيني واتخذنى",
+     "ajuz": "عدوا أتقيك وتتقيني"
+    },
+    {
+     "n": 3,
+     "sadr": "وما أدري إذا يممت وجها",
+     "ajuz": "أريد الخير أيهما يليني"
+    },
+    {
+     "n": 4,
+     "sadr": "أألخير الذي أنا أبتغيه",
+     "ajuz": "أم الشر الذي هو يبتغيني"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0009",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 9",
+    "poet": "المثقب العبدي",
+    "opening": "ألا حييا الدار المحيل رسومها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا حييا الدار المحيل رسومها",
+     "ajuz": "تهيج علينا ما يهيج قديمها"
+    },
+    {
+     "n": 2,
+     "sadr": "سقى تلك من دار ومن حل ربعها",
+     "ajuz": "ذهاب الغوادي وبلها ومديمها"
+    },
+    {
+     "n": 3,
+     "sadr": "ظللت أود العين عن عبراتها",
+     "ajuz": "إذا نزفت كانت سراعا جمومها"
+    },
+    {
+     "n": 4,
+     "sadr": "كأني أقاسي من سوابق عبرة",
+     "ajuz": "ومن ليلة قد ضاف صدري همومها"
+    },
+    {
+     "n": 5,
+     "sadr": "ترد بأثناء كأن نجومها",
+     "ajuz": "حيارى إذا ما قلت غاب نجومه"
+    },
+    {
+     "n": 6,
+     "sadr": "افبت أضم الرثكبتين إلى الحثا",
+     "ajuz": "كأني راقي حية أو سليمها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0010",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 10",
+    "poet": "المثقب العبدي",
+    "opening": "وللموت خير للفتى من حياته",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وللموت خير للفتى من حياته",
+     "ajuz": "إذا لم يثب للأمر إلا بقائد"
+    },
+    {
+     "n": 2,
+     "sadr": "فعالج جسيمات الأمور ولا تكن",
+     "ajuz": "هبيت الفؤاد همه للوسائد"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا الريح جاءت بالجهام تشله",
+     "ajuz": "هذا ليله شل القلاص الطرائد"
+    },
+    {
+     "n": 4,
+     "sadr": "وأعقب نوء المرزمين بغبرة",
+     "ajuz": "وقط قليل الماء بالليل بارد"
+    },
+    {
+     "n": 5,
+     "sadr": "كفى حاجة الاضياف حتى يريحها",
+     "ajuz": "على الحي منا كل أروع ماجد"
+    },
+    {
+     "n": 6,
+     "sadr": "تراه بتفريج الأمور ولفها",
+     "ajuz": "لما نال من معروفها غير زاهد"
+    },
+    {
+     "n": 7,
+     "sadr": "وليس أخونا عند شر يخافه",
+     "ajuz": "ولا عند خير إن رجاه بواحد"
+    },
+    {
+     "n": 8,
+     "sadr": "إذا قيل من للمعضلات أجابه",
+     "ajuz": "عظام اللهى منا طوال السواعد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0011",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 11",
+    "poet": "المثقب العبدي",
+    "opening": "ألا من مبلغ عدوان عني",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا من مبلغ عدوان عني",
+     "ajuz": "وما يغنى التوعد من بعيد"
+    },
+    {
+     "n": 2,
+     "sadr": "فإنك لو رأيت رجال أبوى",
+     "ajuz": "غداة تسربلوا حلق الحديد"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا لظننت جنة ذى عرين",
+     "ajuz": "وآساد الغريفة في صعيد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0012",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 12",
+    "poet": "المثقب العبدي",
+    "opening": "فبات يجتاب شقارى كما"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فبات يجتاب شقارى كما",
+     "ajuz": "بيقر من يمشى إلى الجلد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0013",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 13",
+    "poet": "المثقب العبدي",
+    "opening": "داويته بالمحض حتى شتا"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "داويته بالمحض حتى شتا",
+     "ajuz": "يجتذب الآرى بالمرود"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0014",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 14",
+    "poet": "المثقب العبدي",
+    "opening": "إذا ما تدبرت الأمور تبينت"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا ما تدبرت الأمور تبينت",
+     "ajuz": "عيانا صحيحات الأمور وعورها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0015",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 15",
+    "poet": "المثقب العبدي",
+    "opening": "تهزأت عرسي واستنكرت",
+    "source_meter_hint": "منسرح"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تهزأت عرسي واستنكرت",
+     "ajuz": "شيبي ففيها جنف وازورار"
+    },
+    {
+     "n": 2,
+     "sadr": "لا تكثرى هزءا ولا تعجبي",
+     "ajuz": "فليس بالشيب على المرء عار"
+    },
+    {
+     "n": 3,
+     "sadr": "عمرك هل تدرين أن الفتى",
+     "ajuz": "شبابه ثوب عليه معار"
+    },
+    {
+     "n": 4,
+     "sadr": "ولا أرى مالا إذا لم يكن",
+     "ajuz": "زغف وخطار نهد مغار"
+    },
+    {
+     "n": 5,
+     "sadr": "مستشرف القطرين عبل الشوى",
+     "ajuz": "محنب الرجلين فيه اقورار"
+    },
+    {
+     "n": 6,
+     "sadr": "فذاك عصر قد خلا والفتى",
+     "ajuz": "تلوي لياليه به والنهار"
+    },
+    {
+     "n": 7,
+     "sadr": "لا ينفع الهارب إيغاله",
+     "ajuz": "ولا ينحى ذا الحذار الحذار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0016",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 16",
+    "poet": "المثقب العبدي",
+    "opening": "ألا تلك العمود تصد عنا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا تلك العمود تصد عنا",
+     "ajuz": "كأنا في الرخيمة من جديس"
+    },
+    {
+     "n": 2,
+     "sadr": "لحى الرحمن أقواما أضاعوا",
+     "ajuz": "على الوعواع أفراسي وعيسي"
+    },
+    {
+     "n": 3,
+     "sadr": "ونصب الحي قد عطلتموه",
+     "ajuz": "ونقر بالأثامج والوكوس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0017",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 17",
+    "poet": "المثقب العبدي",
+    "opening": "وقد تخذت رجلي إلى جنب غرزها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وقد تخذت رجلي إلى جنب غرزها",
+     "ajuz": "نسيفا كأفحوص القطاة المطرق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001MuthaqqibCabdi.Diwan.JK007510/p0018",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان المثقب العبدي، القصيدة 18",
+    "poet": "المثقب العبدي",
+    "opening": "لعمرك إنني وأبا رياح",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.JK007510-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لعمرك إنني وأبا رياح",
+     "ajuz": "على طول التهاجر منذ حين"
+    },
+    {
+     "n": 2,
+     "sadr": "ليبغضني وأبغضه وأيضا",
+     "ajuz": "يراني دونه وأراه دونى"
+    },
+    {
+     "n": 3,
+     "sadr": "فلو أنا على حجر ذبحنا",
+     "ajuz": "جرى الدميان بالخبر اليقين"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#1",
+   "kind": "poem",
+   "display": "هل عند غان لفؤاد صد … من نهلة في اليوم أو في غد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#2",
+   "kind": "poem",
+   "display": "يجزي بها الجازون عني ولو … يمنع شربى لسقتني يدى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#3",
+   "kind": "poem",
+   "display": "قاتل ألا لا يشترى ذاكم … إلا بما شئنا ولم يوجد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#4",
+   "kind": "poem",
+   "display": "إلا ببدري ذهب خالص … كل صباح آخر السند",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#5",
+   "kind": "poem",
+   "display": "من مال من يجني ويجنى له … سبعون قنطارا من المسجد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#6",
+   "kind": "poem",
+   "display": "أو مائة تجعل أولادها … لغوا وعرض المائة الجلمد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#7",
+   "kind": "poem",
+   "display": "إذ لم أجد حبلا له مرة … إذ أنا بين الخل والأوبد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#8",
+   "kind": "poem",
+   "display": "حتى تلوفيت بلكية … معجمة الحارك والموقد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#9",
+   "kind": "poem",
+   "display": "تعطيك مشيا حسنا مرة … حثك بالمرود والمحصد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#10",
+   "kind": "poem",
+   "display": "في بلدة تعزف جناتها … ناو كرأس الفدن المؤيد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#11",
+   "kind": "poem",
+   "display": "كأنما أوب يديها إلى … حيزومها فوق حصى الفدفد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#12",
+   "kind": "poem",
+   "display": "نوح أبنه الجون على هالك … تندبه رافعة المجلد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#13",
+   "kind": "poem",
+   "display": "كلفتها تهجير داوية … من بعد شأوى ليلها الأبعد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#14",
+   "kind": "poem",
+   "display": "لا يرفع السوط لها راكب … إذا المهارى خودت في البد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#15",
+   "kind": "poem",
+   "display": "تسمع تعزافا له رنة … في باطن الوادي وفي القردد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#16",
+   "kind": "poem",
+   "display": "كأنها أسفع ذو جدة … يمسده الوبل وليل سد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#17",
+   "kind": "poem",
+   "display": "ملممع الخدين قد أردفت … أكرعه بالزمع الأسود",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#18",
+   "kind": "poem",
+   "display": "كأنما ينظر في برقغ … من تحت روق سلب المذود",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#19",
+   "kind": "poem",
+   "display": "ضم صماخيه لنكربة … من خشية القانص والموسد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#20",
+   "kind": "poem",
+   "display": "وانتصب القلب لتقسيمه … أمرا فريقين ولم يبلد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#21",
+   "kind": "poem",
+   "display": "يتبعه في إثره واصل … مثل رشاء الخلب الأجرد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#22",
+   "kind": "poem",
+   "display": "في بلدة تعزف جنانها … فيها خناطيل من الرود",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#23",
+   "kind": "poem",
+   "display": "قاظ إلى العليا إلى المنتهى … مستعرض المغرب لم يعضد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#24",
+   "kind": "poem",
+   "display": "فذاكم شبهته ناقتي … مرتجلا فيها ولم أعتد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#25",
+   "kind": "poem",
+   "display": "بالمربأ المرهوب أعلامه … بالمفرع الكاثبة الأكبد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#26",
+   "kind": "poem",
+   "display": "لما رأى فاليه ما عنده … أعجب ذا الروحة والمغتدى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#27",
+   "kind": "poem",
+   "display": "كالأجدل الطالب رهو القطا … مستنشطا في العنق الأصيد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#28",
+   "kind": "poem",
+   "display": "يجمع في الوكر وزيما كما … يجمع ذو الوفضة في المزود",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#1",
+   "kind": "poem",
+   "display": "هل لهذا القلب سمع أو بصر … أو تناه عن حبينب يذكر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#2",
+   "kind": "poem",
+   "display": "أو لدمع عن سفاه نهية … تمنرى منه أسابى الدرر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#3",
+   "kind": "poem",
+   "display": "مرمعلات كسمطي لؤلؤ … خذلت أخراته فيه مغر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#4",
+   "kind": "poem",
+   "display": "إن رأى ظعنا لليلى غدوة … قد علا الحزماء منهن أسر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#5",
+   "kind": "poem",
+   "display": "قد علت من فوقها أنماطها … وعلى الأحداج رقم كالشقر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#6",
+   "kind": "poem",
+   "display": "وإلى عمر و وإن لم آته … تجلب المدحة أو يمضى السفر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#7",
+   "kind": "poem",
+   "display": "واضح الوجه كريم نجره … ملك السيف إلى بطن العشر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#8",
+   "kind": "poem",
+   "display": "حجري عائدي نسبا … ثم للمنذر إذ حلى الخمر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#9",
+   "kind": "poem",
+   "display": "باحرى الدم مر طعمه … يبرىء الكلب إذا عض وهر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#10",
+   "kind": "poem",
+   "display": "كل يوم كان عنا جللا … غير يوم الحنو في جنبي قطر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#11",
+   "kind": "poem",
+   "display": "ضربت دوسر فينا ضربة … أثبتت أوتاد ملك مستقر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#12",
+   "kind": "poem",
+   "display": "صبحتنا فيلق ملمومة … تمنع الأعقاب منهن الأخر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#13",
+   "kind": "poem",
+   "display": "فجزاه الله من ذى نعمة … وجزاه الله إن عبد كفر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#14",
+   "kind": "poem",
+   "display": "وأقام الرأس وقع صادق … بعد ما صاف وفي الخد صعر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#15",
+   "kind": "poem",
+   "display": "ولقد راموا بسعي ناقص … كي يزيلوه فأعيا وأبر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0002#16",
+   "kind": "poem",
+   "display": "ولقد أودى بمن أودى به … عيش دهر كان حلوا فأمر",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#1",
+   "kind": "poem",
+   "display": "ألا إن هتدا أمس رث جديدها … وضنت وما كان المتاع يؤودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#2",
+   "kind": "poem",
+   "display": "فلو أنها من قبل جادت لنا به … على العهد إذ تصطادني وأصيدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#3",
+   "kind": "poem",
+   "display": "ولكنها مما تميط بودها … بشاشة أدنى خلة تستفيدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#4",
+   "kind": "poem",
+   "display": "أعاذل ما يدريك أن رب بلدة … إذا الشمس في الأيامطال ركودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#5",
+   "kind": "poem",
+   "display": "وآمت صواديح النهار وأعرضت … لوامع يطوى ريطها وبرودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#6",
+   "kind": "poem",
+   "display": "قطعت بفتلاء اليدين ذريعة … يغول البلاد سومها وبريدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#7",
+   "kind": "poem",
+   "display": "فبت وباتت بالتنوفة ناقتي … وباتت عليها صفنتي وقتودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#8",
+   "kind": "poem",
+   "display": "وأغضت كما أغضيت عيني فعرست … على الثفنات والجران هجودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#9",
+   "kind": "poem",
+   "display": "على طريق عند اليراعة تارة … تؤازى شريم البحر وهو قعيدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0003#10",
+   "kind": "poem",
+   "display": "كأن جنيبا عند معقد غرزها … تراوده عن نفسه ويريدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#1",
+   "kind": "poem",
+   "display": "تهالك منه في النجاء تهالكا … تقاذف إحدى الجون حان ورودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#2",
+   "kind": "poem",
+   "display": "فنهنهت منها والمناسم ترنمى … بمعزاء شتى لا يرد عنودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#3",
+   "kind": "poem",
+   "display": "وأيقنت إن شاء الإله بأنه … سيبلغني أجلادها وقصيدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#4",
+   "kind": "poem",
+   "display": "فإن أبا قابوس عندي بلاؤه … جزاء بنعمى لا يحل كنودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#5",
+   "kind": "poem",
+   "display": "وجدت زناد الصالحين نمينه … قديما كما بذ النجوم سعودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#6",
+   "kind": "poem",
+   "display": "فلو علم الله الجبال ظلمنه … أتاه بأمراس الجبال يقودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#7",
+   "kind": "poem",
+   "display": "فإن تك منا في عمان قبيلة … تواصت بإجناب وطال عنودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#8",
+   "kind": "poem",
+   "display": "وقد أدركتها المدركات فأصبحت … إلى خير من تحت السماء وفودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#9",
+   "kind": "poem",
+   "display": "إلى ملك بذ الملوك بسعيه … أفاعليه حزم الملوك وجودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0004#10",
+   "kind": "poem",
+   "display": "وأي أناس لا يبيح بقتلة … يؤازى كبيدات السماء عمودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#1",
+   "kind": "poem",
+   "display": "وجأواء فيها كوكب الموت فخمة … تقمص بالأرض الفضاء وئيدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#2",
+   "kind": "poem",
+   "display": "لها فرط يحمي النهاب كأنه … لوامع عقبان مروع طريدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#3",
+   "kind": "poem",
+   "display": "وأمكن أطراف الأسنة والقنا … يعاسيب قود ما تثنى قتودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#4",
+   "kind": "poem",
+   "display": "تنبع من أعطافها وجلودها … حميم وآضت كالحماليج قودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#5",
+   "kind": "poem",
+   "display": "وطار قشارى الحديد كأنه … نخالة أقواع يطير حصيدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#6",
+   "kind": "poem",
+   "display": "بكل مقصي وكل صفيحة … تتابع بعد الحارشى خدودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#7",
+   "kind": "poem",
+   "display": "فأنعم أبيت اللعن إنك أصبحت … لديك لكيز كهلها ووليدها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0005#8",
+   "kind": "poem",
+   "display": "وأطلقهم تمشي النساء خلالهم … مفككة وسط الرجال قيودها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#1",
+   "kind": "poem",
+   "display": "وسار تعناه المبيت فلم يدع … له طامس الظلماء والليل مذهبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#2",
+   "kind": "poem",
+   "display": "رأى ضوء نار من بعيد فخالها … لقد أكذبته النفس بل راء كوكبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#3",
+   "kind": "poem",
+   "display": "فلما استبان أنها آنسية … وصدق ظنا بعد ماكان كذبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#4",
+   "kind": "poem",
+   "display": "رفعت له بالكف نارا تشبها … شآمية نكباء أو عاصف صبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#5",
+   "kind": "poem",
+   "display": "وقلت ارفعاها بالصعيد كفى بها … مناد لسار ليلة إن تأوبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#6",
+   "kind": "poem",
+   "display": "فلما اتاني والسماء تبله … فلقيته أهلا وسهلا ومرحبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#7",
+   "kind": "poem",
+   "display": "وقمت إلى البرك الهواجد فاتقت … بكوماء لم يذهب بها الني مذهبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#8",
+   "kind": "poem",
+   "display": "فرحبت أعلى الجنب متها بطعنة … دعت مستكن الجوف حتى تصببا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0006#9",
+   "kind": "poem",
+   "display": "تسامى بنات الغلي في حجراتها … تسامي عتاق الخيل وردا وأشهبا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#1",
+   "kind": "poem",
+   "display": "أفاطم قبل بيتك متعينى … ومنعك ما سألتك أن تبينى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#2",
+   "kind": "poem",
+   "display": "فلا تعدي مواعد كاذبات … بصادقة الوجيف كأن هرا",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#3",
+   "kind": "poem",
+   "display": "فإنى لو تخالفني شمالى … خلافك ما وصلت بها يميني",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#4",
+   "kind": "poem",
+   "display": "إذا لقطعتها ولقلت بيني … كذلك أجتوى من يجتويني",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#5",
+   "kind": "poem",
+   "display": "لمن ظعن تطلع من ضبيب … خواية فرج مقلات دهين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#6",
+   "kind": "poem",
+   "display": "مررن على شراف فذات هجل … ونكبن الذرابح باليمين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#7",
+   "kind": "poem",
+   "display": "وهن كذاك حين قطعن فلجا … كأن حدوجهن على سفين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#8",
+   "kind": "poem",
+   "display": "يشبهن السفين وهن بخت … عراضات الأباهر والشؤون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#9",
+   "kind": "poem",
+   "display": "وهن على الرجائز واكنات … قواتل كل أشجع مستكين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#10",
+   "kind": "poem",
+   "display": "كغزلان خذلن بذات ضال … تنوش الدانيات من الغصون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#11",
+   "kind": "poem",
+   "display": "ظهرن بكلة وسدلن رقما … وثقبن الوصاوص للعيون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#12",
+   "kind": "poem",
+   "display": "أرين محاسنا وكنن أخرى … من الأجياد والبشر المصون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#13",
+   "kind": "poem",
+   "display": "ومن ذهب يلوح على تريب … كلون العاج ليس بذي غضون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#14",
+   "kind": "poem",
+   "display": "وهن على الظلام مطلبات … طويلات الذوائب والقرون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#15",
+   "kind": "poem",
+   "display": "إذا ما فتنه يوما برهن … يعز عليه لم يرجع يحين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#16",
+   "kind": "poem",
+   "display": "بتلهية أريش بها سهامي … تبذ المرشقات من الفطين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#17",
+   "kind": "poem",
+   "display": "علون رباوة وهبطن غيبا … فلم يرجعن قائلة لحين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#18",
+   "kind": "poem",
+   "display": "فقلت لبعضهن وشد رحلى … لهاجرة عصبت لها جبينى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#19",
+   "kind": "poem",
+   "display": "لعلك إن صرمت الحبل مني … أكون كذاك مصحبتي قرونى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#20",
+   "kind": "poem",
+   "display": "فسل الهم بذات لوث … عذافرة كمطرقة القيون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#21",
+   "kind": "poem",
+   "display": "كساها تامكا قردا عليها … سوادي الرضيح من اللجين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#22",
+   "kind": "poem",
+   "display": "إذا قلقت أشد لها سنافا … أمام الزور من قلق الوضين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#23",
+   "kind": "poem",
+   "display": "كأن مواقع الثفنات منها … معرس باكرات الورد جون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#24",
+   "kind": "poem",
+   "display": "يجد تنقس الصعداء منها … قوى النسع المحرم ذى المئون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#25",
+   "kind": "poem",
+   "display": "تصك الجانبين بمشفتر … له صوت أبح من الرنين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#26",
+   "kind": "poem",
+   "display": "كأن نفى ما تتفى يداها … قذاف غريبة بيدى معين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#27",
+   "kind": "poem",
+   "display": "تسد بدائم الخطران جثل … يباريها ويأخذ بالوضين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#28",
+   "kind": "poem",
+   "display": "وتسع للذباب إذا تغنى … كتغريد الحمام على الوكون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#29",
+   "kind": "poem",
+   "display": "وألقيت الزمام لها فنامت … لعادنها من السدف المبين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#30",
+   "kind": "poem",
+   "display": "كأن مناخها ملقى لجام … على معزائها وعلى الوجنين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#31",
+   "kind": "poem",
+   "display": "كأن الكور والأنساع منها … على قرواء ماهرة دهين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#32",
+   "kind": "poem",
+   "display": "يشق الماء جؤجؤها وتعلو … غوارب كل ذي حدب بطين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#33",
+   "kind": "poem",
+   "display": "غدت قوداء منشقا نساها … تجاسر بالنخاع وبالوتين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#34",
+   "kind": "poem",
+   "display": "إذا ما قمت أرحلها بليل … تأوه آهة الرجل الحزين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#35",
+   "kind": "poem",
+   "display": "تقول إذا درأت لها وضيني … أهذا دينه أبدا ودينى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#36",
+   "kind": "poem",
+   "display": "أكل الدهر حل وارتحال … أما يبقى على وما بقينى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#37",
+   "kind": "poem",
+   "display": "فأبقى باطلي والجد منها … كدكان الدرابنة المطين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#38",
+   "kind": "poem",
+   "display": "ثنيت زمامها ووضعت رحلي … ونمرقة رفدت بها يمينى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#39",
+   "kind": "poem",
+   "display": "فرحت بها تعارض مسبكرا … على ضحضاحه وعلى المتون",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#40",
+   "kind": "poem",
+   "display": "إلى عمرو ومن عمرو أتتني … أخى النجدات والحلم الرصين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0008#1",
+   "kind": "poem",
+   "display": "فإما أن تكون أخى بحق … فأعرف منك غثي من سميني",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0008#2",
+   "kind": "poem",
+   "display": "وإلا فاطرحيني واتخذنى … عدوا أتقيك وتتقيني",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0008#3",
+   "kind": "poem",
+   "display": "وما أدري إذا يممت وجها … أريد الخير أيهما يليني",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0008#4",
+   "kind": "poem",
+   "display": "أألخير الذي أنا أبتغيه … أم الشر الذي هو يبتغيني",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0009#1",
+   "kind": "poem",
+   "display": "ألا حييا الدار المحيل رسومها … تهيج علينا ما يهيج قديمها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0009#2",
+   "kind": "poem",
+   "display": "سقى تلك من دار ومن حل ربعها … ذهاب الغوادي وبلها ومديمها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0009#3",
+   "kind": "poem",
+   "display": "ظللت أود العين عن عبراتها … إذا نزفت كانت سراعا جمومها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0009#4",
+   "kind": "poem",
+   "display": "كأني أقاسي من سوابق عبرة … ومن ليلة قد ضاف صدري همومها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0009#5",
+   "kind": "poem",
+   "display": "ترد بأثناء كأن نجومها … حيارى إذا ما قلت غاب نجومه",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0009#6",
+   "kind": "poem",
+   "display": "افبت أضم الرثكبتين إلى الحثا … كأني راقي حية أو سليمها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#1",
+   "kind": "poem",
+   "display": "وللموت خير للفتى من حياته … إذا لم يثب للأمر إلا بقائد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#2",
+   "kind": "poem",
+   "display": "فعالج جسيمات الأمور ولا تكن … هبيت الفؤاد همه للوسائد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#3",
+   "kind": "poem",
+   "display": "إذا الريح جاءت بالجهام تشله … هذا ليله شل القلاص الطرائد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#4",
+   "kind": "poem",
+   "display": "وأعقب نوء المرزمين بغبرة … وقط قليل الماء بالليل بارد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#5",
+   "kind": "poem",
+   "display": "كفى حاجة الاضياف حتى يريحها … على الحي منا كل أروع ماجد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#6",
+   "kind": "poem",
+   "display": "تراه بتفريج الأمور ولفها … لما نال من معروفها غير زاهد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#7",
+   "kind": "poem",
+   "display": "وليس أخونا عند شر يخافه … ولا عند خير إن رجاه بواحد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0010#8",
+   "kind": "poem",
+   "display": "إذا قيل من للمعضلات أجابه … عظام اللهى منا طوال السواعد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0011#1",
+   "kind": "poem",
+   "display": "ألا من مبلغ عدوان عني … وما يغنى التوعد من بعيد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0011#2",
+   "kind": "poem",
+   "display": "فإنك لو رأيت رجال أبوى … غداة تسربلوا حلق الحديد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0011#3",
+   "kind": "poem",
+   "display": "إذا لظننت جنة ذى عرين … وآساد الغريفة في صعيد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0012#1",
+   "kind": "poem",
+   "display": "فبات يجتاب شقارى كما … بيقر من يمشى إلى الجلد",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0013#1",
+   "kind": "poem",
+   "display": "داويته بالمحض حتى شتا … يجتذب الآرى بالمرود",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0014#1",
+   "kind": "poem",
+   "display": "إذا ما تدبرت الأمور تبينت … عيانا صحيحات الأمور وعورها",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#1",
+   "kind": "poem",
+   "display": "تهزأت عرسي واستنكرت … شيبي ففيها جنف وازورار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#2",
+   "kind": "poem",
+   "display": "لا تكثرى هزءا ولا تعجبي … فليس بالشيب على المرء عار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#3",
+   "kind": "poem",
+   "display": "عمرك هل تدرين أن الفتى … شبابه ثوب عليه معار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#4",
+   "kind": "poem",
+   "display": "ولا أرى مالا إذا لم يكن … زغف وخطار نهد مغار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#5",
+   "kind": "poem",
+   "display": "مستشرف القطرين عبل الشوى … محنب الرجلين فيه اقورار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#6",
+   "kind": "poem",
+   "display": "فذاك عصر قد خلا والفتى … تلوي لياليه به والنهار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0015#7",
+   "kind": "poem",
+   "display": "لا ينفع الهارب إيغاله … ولا ينحى ذا الحذار الحذار",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0016#1",
+   "kind": "poem",
+   "display": "ألا تلك العمود تصد عنا … كأنا في الرخيمة من جديس",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0016#2",
+   "kind": "poem",
+   "display": "لحى الرحمن أقواما أضاعوا … على الوعواع أفراسي وعيسي",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0016#3",
+   "kind": "poem",
+   "display": "ونصب الحي قد عطلتموه … ونقر بالأثامج والوكوس",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0017#1",
+   "kind": "poem",
+   "display": "وقد تخذت رجلي إلى جنب غرزها … نسيفا كأفحوص القطاة المطرق",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0018#1",
+   "kind": "poem",
+   "display": "لعمرك إنني وأبا رياح … على طول التهاجر منذ حين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0018#2",
+   "kind": "poem",
+   "display": "ليبغضني وأبغضه وأيضا … يراني دونه وأراه دونى",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0018#3",
+   "kind": "poem",
+   "display": "فلو أنا على حجر ذبحنا … جرى الدميان بالخبر اليقين",
+   "source": "ديوان المثقب العبدي، المثقب العبدي (OpenITI 0001MuthaqqibCabdi.Diwan.JK007510، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

@@ -1049,10 +1049,13 @@ const collectionOf = (poemId: string) => {
  * The poem index. Every call lists the collections (one light row per task); the poems themselves
  * are listed for one collection only: the one asked for, else the one with the most checked work.
  */
+// The collections summary reads every meter task, so it is kept for ten minutes in this Worker instance.
+let collectionsCache: { at: number; rows: any[] } | null = null;
 async function listPoems(env: Env, want: string | null) {
-  const light = await env.DB.prepare(
+  if (!collectionsCache || Date.now() - collectionsCache.at > 600_000) collectionsCache = { at: Date.now(), rows: (await env.DB.prepare(
     "SELECT id, status, json_array_length(payload, '$.lines') AS lines, json_extract(payload, '$.poem.poet') AS poet, json_extract(payload, '$.poem.title') AS title FROM tasks WHERE section = 'meter' ORDER BY id",
-  ).all<any>();
+  ).all<any>()).results };
+  const light = { results: collectionsCache.rows };
   const cols = new Map<string, any>(), poemDone = new Map<string, boolean>();
   for (const r of light.results) {
     const pid = poemIdOf(r.id), c = collectionOf(pid);
@@ -1304,7 +1307,7 @@ export default {
         const rows = r.results.map((x) => ({ ...x, result: JSON.parse(x.result), output: x.output ? JSON.parse(x.output) : null }));
         return json({ results: rows, next: rows.length === limit ? rows[rows.length - 1].id : null });
       }
-      if (p === "/api/poems") return json(await listPoems(env, url.searchParams.get("collection")), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/poems") return json(await listPoems(env, url.searchParams.get("collection")), 200, { "cache-control": "public, max-age=300" });
       const pm = p.match(/^\/api\/poem\/(.+)$/);
       if (pm) {
         const out = await poemDetail(env, decodeURIComponent(pm[1]));

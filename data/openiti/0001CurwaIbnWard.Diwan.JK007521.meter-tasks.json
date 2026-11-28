@@ -1,0 +1,3690 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0001",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 1",
+    "poet": "عروة بن الورد",
+    "opening": "أيا راكبا إما عرضت فبلغن",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أيا راكبا إما عرضت فبلغن",
+     "ajuz": "بني ناشب عني ومن يتنشب"
+    },
+    {
+     "n": 2,
+     "sadr": "آكلكم مختار دار يحلها",
+     "ajuz": "وتارك هدم ليس عنها مذنب"
+    },
+    {
+     "n": 3,
+     "sadr": "وابلغ بني عوذ بن زيد رسالة",
+     "ajuz": "بآية ما إن يقصبوني يكذبوا"
+    },
+    {
+     "n": 4,
+     "sadr": "فإن شئتم عني نهيتم سفيهكم",
+     "ajuz": "وقال له ذو حلمكم أين تذهب"
+    },
+    {
+     "n": 5,
+     "sadr": "وإن شئتم حاربتموني إلى مدى",
+     "ajuz": "فيجهدكم شأو الكظاظ المغرب"
+    },
+    {
+     "n": 6,
+     "sadr": "فيلحق بالخيرات من كان أهلها",
+     "ajuz": "وتعلم عبس رأس من يتصوب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0002",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 2",
+    "poet": "عروة بن الورد",
+    "opening": "إن تأخذوا أسماء موقف ساعة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن تأخذوا أسماء موقف ساعة",
+     "ajuz": "فمأخذ ليلى وهي عذراء أعجب"
+    },
+    {
+     "n": 2,
+     "sadr": "لبسنا زمانا حسنها وشبابها",
+     "ajuz": "وردت إلى شعواء والرأس أشيب"
+    },
+    {
+     "n": 3,
+     "sadr": "كمأخذنا حسناء كرها ودمعها",
+     "ajuz": "غداة اللوى مغصوبة يتصبب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0003",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 3",
+    "poet": "عروة بن الورد",
+    "opening": "لا تلم شيخي فما أدري به",
+    "source_meter_hint": "رمل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لا تلم شيخي فما أدري به",
+     "ajuz": "غير أن شارك نهدا في النسب"
+    },
+    {
+     "n": 2,
+     "sadr": "كان في قيس حسيبا ماجدا",
+     "ajuz": "فأتت نهد على ذاك الحسب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0004",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 4",
+    "poet": "عروة بن الورد",
+    "opening": "إذا المرء لم يبعث سواما ولم يرح",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا المرء لم يبعث سواما ولم يرح",
+     "ajuz": "عليه ولم تعطف عليه أقاربه"
+    },
+    {
+     "n": 2,
+     "sadr": "فللموت خير للفتى من حياته",
+     "ajuz": "فقيرا ومن مولى تدب عقاربه"
+    },
+    {
+     "n": 3,
+     "sadr": "وسائلة أين الرحيل وسائل",
+     "ajuz": "ومت يسأل الصعلوك أين مذاهبه"
+    },
+    {
+     "n": 4,
+     "sadr": "مذاهبه أن الفجاج عريضة",
+     "ajuz": "إذا ضن عنه بالفعال أقاربه"
+    },
+    {
+     "n": 5,
+     "sadr": "فلا أترك الإخوان ما عشت للردى",
+     "ajuz": "كما أنه لا يترك الماء شاربه"
+    },
+    {
+     "n": 6,
+     "sadr": "ولا يستضام الدهر جاري ولا أرى",
+     "ajuz": "كمن بات تسري للصديق عقاربه"
+    },
+    {
+     "n": 7,
+     "sadr": "وإن جارتي ألوت رياح ببيتها",
+     "ajuz": "تغافلت حتى يستر البيت جانبه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0005",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 5",
+    "poet": "عروة بن الورد",
+    "opening": "أفي ناب منحناها فقيرا",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أفي ناب منحناها فقيرا",
+     "ajuz": "له بطنابنا طنب مصيت"
+    },
+    {
+     "n": 2,
+     "sadr": "وفضلة سمنة ذهبت إليه",
+     "ajuz": "وأكثر حقه ما لا يفوت"
+    },
+    {
+     "n": 3,
+     "sadr": "تبيت على المرافق أم وهب",
+     "ajuz": "وقد نام العيون لها كتيت"
+    },
+    {
+     "n": 4,
+     "sadr": "فإن حميتنا أبدا حرام",
+     "ajuz": "وليس لجار منزلنا حميت"
+    },
+    {
+     "n": 5,
+     "sadr": "وربت شبعة آثرت فيها",
+     "ajuz": "يدا جاءت تغير لها هتيت"
+    },
+    {
+     "n": 6,
+     "sadr": "يقول الحق مطلبه جميل",
+     "ajuz": "وقد طلبوا إليك فلم يقيتوا"
+    },
+    {
+     "n": 7,
+     "sadr": "فقلت له ألا احي وأنت حر",
+     "ajuz": "ستشبع في حياتك أو تموت"
+    },
+    {
+     "n": 8,
+     "sadr": "إذا ما فاتني لم أستقله",
+     "ajuz": "حياتي والملائم لا تفوت"
+    },
+    {
+     "n": 9,
+     "sadr": "وقد علمت سليمى أن رأيي",
+     "ajuz": "ورأي البخل مختلف شتيت"
+    },
+    {
+     "n": 10,
+     "sadr": "وأني لا يريني البخل رأي",
+     "ajuz": "سواء إن عطشت وإن رويت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0006",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 6",
+    "poet": "عروة بن الورد",
+    "opening": "وأني حين تشتجر العوالي"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وأني حين تشتجر العوالي",
+     "ajuz": "حوالي اللب ذو رأي زميت"
+    },
+    {
+     "n": 2,
+     "sadr": "وأكفى ما علمت بفضل علم",
+     "ajuz": "وأسأل ذا البيان إذا عميت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0007",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 7",
+    "poet": "عروة بن الورد",
+    "opening": "قلت لقوم في الكنيف تروحوا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قلت لقوم في الكنيف تروحوا",
+     "ajuz": "عشية بتنا عند ماوان رزح"
+    },
+    {
+     "n": 2,
+     "sadr": "تنالوا الغنى أو تبلغوا بنفوسكم",
+     "ajuz": "إلى مستراح من حمام مبرح"
+    },
+    {
+     "n": 3,
+     "sadr": "ومن يك مثلي ذا عيال ومقترا",
+     "ajuz": "من المال يطرح نفسه كل مطرح"
+    },
+    {
+     "n": 4,
+     "sadr": "ليبلغ عذرا أو يصيب رغيبة",
+     "ajuz": "ومبلغ نفس عذرها مثل منجح"
+    },
+    {
+     "n": 5,
+     "sadr": "لعلكم أن تصلحوا بعدما أرى",
+     "ajuz": "نبات العضاه الثائب المتروح"
+    },
+    {
+     "n": 6,
+     "sadr": "ينوؤون بالأيدي وأفضل زادهم",
+     "ajuz": "بقية لحم من جزور مملح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0008",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 8",
+    "poet": "عروة بن الورد",
+    "opening": "هلا سألت بني عيلان كلهم",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "هلا سألت بني عيلان كلهم",
+     "ajuz": "عند السنين إذا ما هبت الريح"
+    },
+    {
+     "n": 2,
+     "sadr": "قد حان قدح عيال الحي إذ شبعوا",
+     "ajuz": "وآخر لذوي الجيران ممنوح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0009",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 9",
+    "poet": "عروة بن الورد",
+    "opening": "قالت تماضر إذ رأت ما لي خوى",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قالت تماضر إذ رأت ما لي خوى",
+     "ajuz": "وجفا الأقارب فالفؤاد قريح"
+    },
+    {
+     "n": 2,
+     "sadr": "ما لي رأيتك في الندي منكسا",
+     "ajuz": "وصبا كأنك في الندي نطيح"
+    },
+    {
+     "n": 3,
+     "sadr": "خاطر بنفسك كي تصيب غنيمة",
+     "ajuz": "إن القعود مع العيال قبيح"
+    },
+    {
+     "n": 4,
+     "sadr": "المال فيه مهابة وتجلة",
+     "ajuz": "والفقر فيه مذلة وفضوح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0010",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 10",
+    "poet": "عروة بن الورد",
+    "opening": "إذا آذاك مالك فامتهنه"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا آذاك مالك فامتهنه",
+     "ajuz": "لجاديه وإن قرع المراح"
+    },
+    {
+     "n": 2,
+     "sadr": "وإن أخنى عليك فلم تجده",
+     "ajuz": "فنبت الأرض والماء القراح"
+    },
+    {
+     "n": 3,
+     "sadr": "فرغم العيش إلف فناء قوم",
+     "ajuz": "وإن آسوك والموت الرواح"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0011",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 11",
+    "poet": "عروة بن الورد",
+    "opening": "جزى الله خيرا كلما ذكر اسمه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "جزى الله خيرا كلما ذكر اسمه",
+     "ajuz": "أبا مالك إن ذلك الحي أصعدوا"
+    },
+    {
+     "n": 2,
+     "sadr": "وزود خيرا مالكا إن مالكا",
+     "ajuz": "له ردة فينا إذا القوم زهد"
+    },
+    {
+     "n": 3,
+     "sadr": "فهل يطربن في إثركم من تركتكم",
+     "ajuz": "إذا قام يعلوه حلال فيقعد"
+    },
+    {
+     "n": 4,
+     "sadr": "تولى بنو زبان عنا بفضلهم",
+     "ajuz": "وود شريك لو نسير فنبعد"
+    },
+    {
+     "n": 5,
+     "sadr": "ليهنىء شريكا وطبه ولقاحه",
+     "ajuz": "وذوو العس بعد نومة المتبرد"
+    },
+    {
+     "n": 6,
+     "sadr": "وما كان منا مسكنا قد علمتم",
+     "ajuz": "مدافع ذي رضوى فعظم فصندد"
+    },
+    {
+     "n": 7,
+     "sadr": "ولكنها والدهر يوم وليلة",
+     "ajuz": "بلاد بها الأجناء والمتصيد"
+    },
+    {
+     "n": 8,
+     "sadr": "وقلت لأصحاب الكنيف ترحلوا",
+     "ajuz": "فليس لكم في ساحة الدار مقعد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0012",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 12",
+    "poet": "عروة بن الورد",
+    "opening": "مابي من عار إخال علمته"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "مابي من عار إخال علمته",
+     "ajuz": "سوى أن أخوالي نسبوا نهد"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا ما أردت المجد قصر مجدهم",
+     "ajuz": "فاعيا علي أن يقاربني المجد"
+    },
+    {
+     "n": 3,
+     "sadr": "فيا ليتهم لم يضربوا في ضربة",
+     "ajuz": "وأني عبد فيهم وأبي عبد"
+    },
+    {
+     "n": 4,
+     "sadr": "ثعالب في الحرب العوان فإن تنج",
+     "ajuz": "وتنفرج الجلى فإنهم الأسد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0013",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 13",
+    "poet": "عروة بن الورد",
+    "opening": "إني امؤ عافي إنائي شركة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إني امؤ عافي إنائي شركة",
+     "ajuz": "وأنت امرؤ عافي إنائك واحد"
+    },
+    {
+     "n": 2,
+     "sadr": "اتهزأ مني أن سمنت وأن ترى",
+     "ajuz": "بوجهي شحوب الحق والحق جاهد"
+    },
+    {
+     "n": 3,
+     "sadr": "أقسم جسمي في جسوم كثيرة",
+     "ajuz": "وأحسو قراح الماء والماء بارد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0014",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 14",
+    "poet": "عروة بن الورد",
+    "opening": "ما بالثراء يسود كل مسود",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ما بالثراء يسود كل مسود",
+     "ajuz": "مثر ولكن بالفعال يسود"
+    },
+    {
+     "n": 2,
+     "sadr": "بل لا أكاثر صاحبي في يسره",
+     "ajuz": "وأصد إذ في عيشه تصريد"
+    },
+    {
+     "n": 3,
+     "sadr": "فإذا غنيت فأن جاري نيله",
+     "ajuz": "من نائلي وميسري معهود"
+    },
+    {
+     "n": 4,
+     "sadr": "وإذا افتقرت فلن أرى متخشعا",
+     "ajuz": "لأخي غنى معروفه مكدود"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0015",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 15",
+    "poet": "عروة بن الورد",
+    "opening": "أخذت معاقلها اللقاح لمجلس",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أخذت معاقلها اللقاح لمجلس",
+     "ajuz": "حول ابن أكثم من بني أنمار"
+    },
+    {
+     "n": 2,
+     "sadr": "ولقد أتيتكم بليل دامس",
+     "ajuz": "ولقد أتيت سراتكم بنهار"
+    },
+    {
+     "n": 3,
+     "sadr": "فوجدتكم لقحا حبسن بخلة",
+     "ajuz": "وحبسن إذ صرين غير غزار"
+    },
+    {
+     "n": 4,
+     "sadr": "منعوا البكارة والافال كليهما",
+     "ajuz": "ولهم أضن بأم كل حوار"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0016",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 16",
+    "poet": "عروة بن الورد",
+    "opening": "أقلي علي اللوم يا ابنة منذر",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أقلي علي اللوم يا ابنة منذر",
+     "ajuz": "ونامي فإن لم تشتهي النوم فاسهري"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0017",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 17",
+    "poet": "عروة بن الورد",
+    "opening": "ذريني ونفسي أم حسان إنني"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ذريني ونفسي أم حسان إنني",
+     "ajuz": "بها قبل أن لا أملك البيع مشتري"
+    },
+    {
+     "n": 2,
+     "sadr": "أحاديث تبقى والفتى غير خالد",
+     "ajuz": "إذا هو أمسى هامة فوق صير"
+    },
+    {
+     "n": 3,
+     "sadr": "تجاوب أحجار الكناس وتشتكي",
+     "ajuz": "إلى كل معروف تراه ومنكر"
+    },
+    {
+     "n": 4,
+     "sadr": "ذريني أطوف في البلاد لعلني",
+     "ajuz": "أخليك أو أغنيك عن سوء محضر"
+    },
+    {
+     "n": 5,
+     "sadr": "فإن فاز سهم للمنية لم أكن",
+     "ajuz": "جزوعا وهل عن ذاك من متأخر"
+    },
+    {
+     "n": 6,
+     "sadr": "وإن فاز سهمي كفكم عن مقاعد",
+     "ajuz": "لكم خلف أدبار البيوت ومنظر"
+    },
+    {
+     "n": 7,
+     "sadr": "تقول لك الويلات هل أنت تارك",
+     "ajuz": "ضبوءا برجل تارة وبمنسر"
+    },
+    {
+     "n": 8,
+     "sadr": "ومستثبت في مالك العام إنني",
+     "ajuz": "أراك على أقتاد صرماء مذكر"
+    },
+    {
+     "n": 9,
+     "sadr": "فجوع بها للصالحين مزلة",
+     "ajuz": "مخوف رداها أن تصيبك فاحذر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0018",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 18",
+    "poet": "عروة بن الورد",
+    "opening": "أبى الخفض من يغشاك من ذي قرابة"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أبى الخفض من يغشاك من ذي قرابة",
+     "ajuz": "ومن كل سوداء المعاصم تعتري"
+    },
+    {
+     "n": 2,
+     "sadr": "ومستهنيء زيد أبوه فلا أرى",
+     "ajuz": "له مدفعا فاقني حياءك واصبري"
+    },
+    {
+     "n": 3,
+     "sadr": "لحى الله صعلوكا إذا جن ليله",
+     "ajuz": "مصافي المشاش آلفا كل مجزر"
+    },
+    {
+     "n": 4,
+     "sadr": "ينام عشاء ثم يصبح قاعدا",
+     "ajuz": "يحت الحصى عن جنبه المتعفر"
+    },
+    {
+     "n": 5,
+     "sadr": "يعين نساء الحي ما يستعنه",
+     "ajuz": "ويمسي طليحا كالبعير المسحر"
+    },
+    {
+     "n": 6,
+     "sadr": "ولكن صعلوكا صفيحة وجهه",
+     "ajuz": "كضوء شهاب القابس المتنور"
+    },
+    {
+     "n": 7,
+     "sadr": "مطلا على أعدائه يزجرونه",
+     "ajuz": "بساحتهم زجر المنيح المشهر"
+    },
+    {
+     "n": 8,
+     "sadr": "وإن بعدوا لا يأمنون اقترابه",
+     "ajuz": "تشوف أهل الغائب المتنظر"
+    },
+    {
+     "n": 9,
+     "sadr": "فذلك إن يلق المنية يلقها",
+     "ajuz": "حميدا وإن يستغن يوما فأجدر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0019",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 19",
+    "poet": "عروة بن الورد",
+    "opening": "أيهلك معتم وزيد ولم أقم"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أيهلك معتم وزيد ولم أقم",
+     "ajuz": "على ندب يوما ولي نفس مخطر"
+    },
+    {
+     "n": 2,
+     "sadr": "ستفزع بعد اليأس من لا يخافنا",
+     "ajuz": "كواسع في أخرى السوام المنفر"
+    },
+    {
+     "n": 3,
+     "sadr": "يطاعن عنها أول القوم بالقنا",
+     "ajuz": "وبيض خفاف ذات لون مشهر"
+    },
+    {
+     "n": 4,
+     "sadr": "يناقلن بالشمط الكرام أولي القوى",
+     "ajuz": "نقاب الحجاز في السريح المسير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0020",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 20",
+    "poet": "عروة بن الورد",
+    "opening": "يريح علي الليل أضياف ماجد"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يريح علي الليل أضياف ماجد",
+     "ajuz": "كريم ومالي سارحا مال مقتر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0021",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 21",
+    "poet": "عروة بن الورد",
+    "opening": "أرقت وصحبتي بمضيق عمق",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرقت وصحبتي بمضيق عمق",
+     "ajuz": "لبرق من تهامة مستطير"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا قلت استهل على قديد",
+     "ajuz": "يحور ربابه حور الكسير"
+    },
+    {
+     "n": 3,
+     "sadr": "تكشف عائذ بلقاء تنفي",
+     "ajuz": "ذكور الخيل عن ولد شفور"
+    },
+    {
+     "n": 4,
+     "sadr": "سقى سلمى وأين ديار سلمى",
+     "ajuz": "إذا حلت مجاورة السرير"
+    },
+    {
+     "n": 5,
+     "sadr": "إذا حلت بأرض بني علي",
+     "ajuz": "وأهلي بين زامرة وكير"
+    },
+    {
+     "n": 6,
+     "sadr": "ذكرت منازلا من أم وهب",
+     "ajuz": "محل الحي أسفل ذي النقير"
+    },
+    {
+     "n": 7,
+     "sadr": "أطعت الآمرين بصرم سلمى",
+     "ajuz": "فطاروا في عراه اليستعور"
+    },
+    {
+     "n": 8,
+     "sadr": "سقوني النسء ثم تكنفوني",
+     "ajuz": "عداة الله من كذب وزور"
+    },
+    {
+     "n": 9,
+     "sadr": "وقالوا ليس بعد فداء سلمى",
+     "ajuz": "بمغن ما لديك ولا فقير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0022",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 22",
+    "poet": "عروة بن الورد",
+    "opening": "ولا وأبيك لو كاليوم أمري"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ولا وأبيك لو كاليوم أمري",
+     "ajuz": "ومن لك بالتدبر في الأمور"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا لملكت عصمة أم وهب",
+     "ajuz": "على ما كان من حسك الصدور"
+    },
+    {
+     "n": 3,
+     "sadr": "فيا للناس كيف غلبت نفسي",
+     "ajuz": "على شيء ويكرهه ضميري"
+    },
+    {
+     "n": 4,
+     "sadr": "ألا يا ليتني عاصيت طلقا",
+     "ajuz": "وجبارا ومن لي من أمير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0023",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 23",
+    "poet": "عروة بن الورد",
+    "opening": "عفت بعدنا من أم حسان غضور",
+    "source_meter_hint": "طويل ms"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عفت بعدنا من أم حسان غضور",
+     "ajuz": "وفي الرحل منها آية لا تغير"
+    },
+    {
+     "n": 2,
+     "sadr": "وبالغر والغراء منها منازل",
+     "ajuz": "وحول الصفا من أهلها متدور"
+    },
+    {
+     "n": 3,
+     "sadr": "ليالينا إذ جيبها لك ناصح",
+     "ajuz": "وإذ ريحها مسك زكي وعنبر"
+    },
+    {
+     "n": 4,
+     "sadr": "ألم تعلمي يا أم حسان أننا",
+     "ajuz": "خليطا زيال ليس عن ذاك مقصر"
+    },
+    {
+     "n": 5,
+     "sadr": "وأن المنايا ثغر كل ثنية",
+     "ajuz": "فهل ذاك عما يبتغي القوم محصر"
+    },
+    {
+     "n": 6,
+     "sadr": "وغبراء مخشي رداها مخوفة",
+     "ajuz": "أخوها بأسباب المنايا مغرر"
+    },
+    {
+     "n": 7,
+     "sadr": "قطعت بها شك الخلاج ولم أقل",
+     "ajuz": "لخيابة هياية كيف تأمر"
+    },
+    {
+     "n": 8,
+     "sadr": "تدارك عوذا بعد ما ساء ظنها",
+     "ajuz": "بماوان عرق من أسامة أزهر"
+    },
+    {
+     "n": 9,
+     "sadr": "هم عيروني أن أمي غريبة",
+     "ajuz": "وهل في كريم ماجد ما يعير"
+    },
+    {
+     "n": 10,
+     "sadr": "وقد عيروني المال حين جمعته",
+     "ajuz": "وقد عيروني الفقر إذ أنا مقتر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0024",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 24",
+    "poet": "عروة بن الورد",
+    "opening": "وعيرني قومي شبابي ولمتي"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وعيرني قومي شبابي ولمتي",
+     "ajuz": "متى ما يشا رهط امرىء يتعير"
+    },
+    {
+     "n": 2,
+     "sadr": "حوى حي أحياء شتير بن خالد",
+     "ajuz": "وقد طمعت في غنم آخر جعفر"
+    },
+    {
+     "n": 3,
+     "sadr": "ولا أنتمي إلا لجار مجاور",
+     "ajuz": "فما آخر العيش الذي أتنظر"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0025",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 25",
+    "poet": "عروة بن الورد",
+    "opening": "دعيني للغنى أسعى فإني",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "دعيني للغنى أسعى فإني",
+     "ajuz": "رأيت الناس شرهم الفقير"
+    },
+    {
+     "n": 2,
+     "sadr": "وأبعدهم وأهونهم عليهم",
+     "ajuz": "وإن أمسى له حسب وخير"
+    },
+    {
+     "n": 3,
+     "sadr": "ويقصيه الندي وتزدريه",
+     "ajuz": "حليلته وينهره الصغير"
+    },
+    {
+     "n": 4,
+     "sadr": "ويلقى ذا الغنى وله جلال",
+     "ajuz": "يكاد فؤاد صاحبه يطير"
+    },
+    {
+     "n": 5,
+     "sadr": "قليل ذنبه والذنب جم",
+     "ajuz": "ولكن للغنى رب غفور"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0026",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 26",
+    "poet": "عروة بن الورد",
+    "opening": "تحن إلى سلمى بحر بلادها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تحن إلى سلمى بحر بلادها",
+     "ajuz": "وأنت عليها بالملا كنت أقدر"
+    },
+    {
+     "n": 2,
+     "sadr": "تحل بواد من كراء مضلة",
+     "ajuz": "تحاول سلمى أن أهاب وأحصرا"
+    },
+    {
+     "n": 3,
+     "sadr": "وكيف ترجيها وقد حيل دونها",
+     "ajuz": "وقد جاورت حيا بتيمن منكرا"
+    },
+    {
+     "n": 4,
+     "sadr": "تبغاني الأعداء إما إلى دم",
+     "ajuz": "وإما عراض الساعدين مصدرا"
+    },
+    {
+     "n": 5,
+     "sadr": "يظل الأباء ساقطا فوق متنه",
+     "ajuz": "له العدوة الأولى إذا القرن أصحرا"
+    },
+    {
+     "n": 6,
+     "sadr": "كأن خوات الرعد رزء زئيره",
+     "ajuz": "من اللاء يسكن العرين بعثرا"
+    },
+    {
+     "n": 7,
+     "sadr": "إذا نحن أبردنا وردت ركابنا",
+     "ajuz": "وعن لنا من أمرنا ما تيسرا"
+    },
+    {
+     "n": 8,
+     "sadr": "بدا لك مني عند ذاك صريمتي",
+     "ajuz": "وصبري إذا ما الشيء ولى فأدبرا"
+    },
+    {
+     "n": 9,
+     "sadr": "وما أنس مالأشياء لا أنس قولها",
+     "ajuz": "لجارتها ما إن يعيش بأحورا"
+    },
+    {
+     "n": 10,
+     "sadr": "لعلك يوما أن تسري ندامة",
+     "ajuz": "علي بما حشمتني يوم غضورا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0027",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 27",
+    "poet": "عروة بن الورد",
+    "opening": "فغربت إن لم تخبريهم فلا أرى"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فغربت إن لم تخبريهم فلا أرى",
+     "ajuz": "لي اليوم أدنى منك علما وأخبرا"
+    },
+    {
+     "n": 2,
+     "sadr": "قعيدك عمر الله هل تعلمينني",
+     "ajuz": "كريما إذا اسود الأنامل أزهرا"
+    },
+    {
+     "n": 3,
+     "sadr": "صبورا على رزء الموالي وحافظا",
+     "ajuz": "لعرضي حتى يؤكل النبت أخضرا"
+    },
+    {
+     "n": 4,
+     "sadr": "أقب ومخماص الشتاء مرزأ",
+     "ajuz": "إذا اغبر أولاد الأذلة أسفرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0028",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 28",
+    "poet": "عروة بن الورد",
+    "opening": "ونحن صبحنا عامرا إذ تمرست",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ونحن صبحنا عامرا إذ تمرست",
+     "ajuz": "علالة أرماح وضربا مذكرا"
+    },
+    {
+     "n": 2,
+     "sadr": "بكل رقاق الشفرتين مهند",
+     "ajuz": "ولدن من الخطي قد طر أسمرا"
+    },
+    {
+     "n": 3,
+     "sadr": "عجبت لهم إذ يخنقون نفوسهم",
+     "ajuz": "ومقتلهم تحت الوغى كان أعذرا"
+    },
+    {
+     "n": 4,
+     "sadr": "يشد الحليم منهم عقد حبله",
+     "ajuz": "ألا إنما يأتي الذي كان حذرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0029",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 29",
+    "poet": "عروة بن الورد",
+    "opening": "إذا المرء لم يطلب معاشا لنفسه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إذا المرء لم يطلب معاشا لنفسه",
+     "ajuz": "شكا الفقر أو لام الصديق فأكثرا"
+    },
+    {
+     "n": 2,
+     "sadr": "وصار على الأدنين كلا وأوشكت",
+     "ajuz": "صلات ذوي القربى له أن تنكرا"
+    },
+    {
+     "n": 3,
+     "sadr": "وماطالب الحاجات من كل وجهة",
+     "ajuz": "من الناس إلا من أجد وشمرا"
+    },
+    {
+     "n": 4,
+     "sadr": "فسر في بلاد الله والتمس الغنى",
+     "ajuz": "تعش ذا يسار أو تموت فتعذرا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0030",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 30",
+    "poet": "عروة بن الورد",
+    "opening": "أبلغ لديك عامرا إن لقيتها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أبلغ لديك عامرا إن لقيتها",
+     "ajuz": "فقد بلغت دار الحفاظ قرارها"
+    },
+    {
+     "n": 2,
+     "sadr": "رحلنا من الأجبال أجبال طيء",
+     "ajuz": "نسوق النساء عوذها وعشارها"
+    },
+    {
+     "n": 3,
+     "sadr": "ترى كل بيضاء العوارض طفلة",
+     "ajuz": "تفري إذا شال السماك صدارها"
+    },
+    {
+     "n": 4,
+     "sadr": "وقد علمت أن لا انقلاب لرحلها",
+     "ajuz": "إذا تركت من آخر الليل دارها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0031",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 31",
+    "poet": "عروة بن الورد",
+    "opening": "وقالوا احب وانهق لا تضيرك خيبر",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وقالوا احب وانهق لا تضيرك خيبر",
+     "ajuz": "وذلك من دين اليهود ولوع"
+    },
+    {
+     "n": 2,
+     "sadr": "لعمري لئن عشرت من خشية الردى",
+     "ajuz": "نهاق الحمير إنني لجزوع"
+    },
+    {
+     "n": 3,
+     "sadr": "فلا والت تلك النفوس ولا أتت",
+     "ajuz": "على روضة الأجداد وهي جميع"
+    },
+    {
+     "n": 4,
+     "sadr": "فكيف وقد ذكيت واشتد جانبي",
+     "ajuz": "سليمى وعندي سامع ومطيع"
+    },
+    {
+     "n": 5,
+     "sadr": "لسان وسيف صارم وحفيظة",
+     "ajuz": "ورأي لآراء الرجال صروع"
+    },
+    {
+     "n": 6,
+     "sadr": "تخوفني ريب المنون وقد مضى",
+     "ajuz": "لنا سلف قيس معا وربيع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0032",
+   "section": "meter",
+   "price": 16,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 32",
+    "poet": "عروة بن الورد",
+    "opening": "أتجعل إقدامي إذا الخيل أحجمت",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أتجعل إقدامي إذا الخيل أحجمت",
+     "ajuz": "وكري إذا لم يمنع الدبر مانع"
+    },
+    {
+     "n": 2,
+     "sadr": "سواء ومن لا يقدم المهر في الوغى",
+     "ajuz": "ومن دبره عند الهزاهز ضائع"
+    },
+    {
+     "n": 3,
+     "sadr": "إذا قيل يا ابن الورد أقدم إلى الوغى",
+     "ajuz": "أجبت فلاقاني كمي مقارع"
+    },
+    {
+     "n": 4,
+     "sadr": "بكفي من المأثور كالملح لونه",
+     "ajuz": "حديث بإخلاص الذكورة قاطع"
+    },
+    {
+     "n": 5,
+     "sadr": "فأتركه بالقاع رهنا ببلدة",
+     "ajuz": "تعاوره فيها الضباع الخوامع"
+    },
+    {
+     "n": 6,
+     "sadr": "محالف قاع كان عنه بمعزل",
+     "ajuz": "ولكن حين المرء لا بد واقع"
+    },
+    {
+     "n": 7,
+     "sadr": "فلا أنا مما جرت الحرب مشتك",
+     "ajuz": "ولا أنا مما أحدث الدهر جازع"
+    },
+    {
+     "n": 8,
+     "sadr": "ولا بصري عند الهياج بطامح",
+     "ajuz": "كأني بعير فارق الشول نازع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0033",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 33",
+    "poet": "عروة بن الورد",
+    "opening": "تقول ألا أقصر من الغزو واشتكى",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تقول ألا أقصر من الغزو واشتكى",
+     "ajuz": "لها القول طرف أحور العين دامع"
+    },
+    {
+     "n": 2,
+     "sadr": "سأغنيك عن رجع الملام بمزمع",
+     "ajuz": "من الأمر لا يعشو عليه المطاوع"
+    },
+    {
+     "n": 3,
+     "sadr": "لبوس ثياب الموت حتى إلى الذي",
+     "ajuz": "يوائم إما سائم أو مصارع"
+    },
+    {
+     "n": 4,
+     "sadr": "ويدعونني كهلا وقد عشت حقبة",
+     "ajuz": "وهن عن الأزواج نحوي نوازع"
+    },
+    {
+     "n": 5,
+     "sadr": "كأني حصان مال عنه جلاله",
+     "ajuz": "أغر كريم حوله العوذ راتع"
+    },
+    {
+     "n": 6,
+     "sadr": "فما شاب رأسي من سنن تتابعت",
+     "ajuz": "طوال ولكن شيبته الوقائع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0034",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 34",
+    "poet": "عروة بن الورد",
+    "opening": "فراشي فراش الضيف والبيت بيته",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "فراشي فراش الضيف والبيت بيته",
+     "ajuz": "ولم يلهني عنه غزال مقنع"
+    },
+    {
+     "n": 2,
+     "sadr": "أحدثه إن الحديث من القرى",
+     "ajuz": "وتعلم نفسي أنه سوف يهجع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0035",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 35",
+    "poet": "عروة بن الورد",
+    "opening": "لكل أناس سيد يعرفونه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لكل أناس سيد يعرفونه",
+     "ajuz": "وسيدنا حتى الممات ربيع"
+    },
+    {
+     "n": 2,
+     "sadr": "إذا أمرتني بالعقوق حليلتي",
+     "ajuz": "فلم أعصها إني إذا لمضيع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0036",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 36",
+    "poet": "عروة بن الورد",
+    "opening": "أعيرتموني أن أمي تريعة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أعيرتموني أن أمي تريعة",
+     "ajuz": "وهل ينجبن في القوم غير الترائع"
+    },
+    {
+     "n": 2,
+     "sadr": "وما طالب الأوتار إلا ابن حرة",
+     "ajuz": "طويل نجاد السيف عاري الأشاجع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0037",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 37",
+    "poet": "عروة بن الورد",
+    "opening": "وخل كنت عين الرشد منه",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "وخل كنت عين الرشد منه",
+     "ajuz": "إذا نظرت ومستمعا سميعا"
+    },
+    {
+     "n": 2,
+     "sadr": "أطاف بغيه فعدلت عنه",
+     "ajuz": "وقلت له أرى أمرا فظيعا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0038",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 38",
+    "poet": "عروة بن الورد",
+    "opening": "أرى أم حسان الغداة تلومني"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرى أم حسان الغداة تلومني",
+     "ajuz": "تخوفني الأعداء والنفس أخوف"
+    },
+    {
+     "n": 2,
+     "sadr": "تقول سليمى لو أقمت لسرنا",
+     "ajuz": "ولم تدر أني للمقام أطوف"
+    },
+    {
+     "n": 3,
+     "sadr": "لعل الذي خوفتنا من أمامنا",
+     "ajuz": "يصادفه في أهله المتخلف"
+    },
+    {
+     "n": 4,
+     "sadr": "إذا قلت قد جاء الغنى حال دونه",
+     "ajuz": "أبو صبية يشكو المفاقر أعجف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0039",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 39",
+    "poet": "عروة بن الورد",
+    "opening": "له خلة لا يدخل الحق دونها"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "له خلة لا يدخل الحق دونها",
+     "ajuz": "كريم أصابته خطوب تجرف"
+    },
+    {
+     "n": 2,
+     "sadr": "فإني لمستاف البلاد بسربة",
+     "ajuz": "فمبلغ نفسي عذرها أو مطوف"
+    },
+    {
+     "n": 3,
+     "sadr": "رأيت بني لبنى عليهم غضاضة",
+     "ajuz": "بيوتهم وسط الحلول التكنف"
+    },
+    {
+     "n": 4,
+     "sadr": "أرى أم سرياح غدت في ظعائن",
+     "ajuz": "تأمل من شام العراق تطوف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0040",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 40",
+    "poet": "عروة بن الورد",
+    "opening": "أليس ورائي أن ادب على العصا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أليس ورائي أن ادب على العصا",
+     "ajuz": "فيشمت أعدائي ويسأمني أهلي"
+    },
+    {
+     "n": 2,
+     "sadr": "رهينة قعر البيت كل عشية",
+     "ajuz": "يطيف بي الولدان أهدج كالرأل"
+    },
+    {
+     "n": 3,
+     "sadr": "أقيموا بني لبنى صدور ركابكم",
+     "ajuz": "فكل منايا النفس خير من الهزل"
+    },
+    {
+     "n": 4,
+     "sadr": "فإنكم لن تبلغوا كل همتي",
+     "ajuz": "ولا أربي حتى تروا منبت الأثل"
+    },
+    {
+     "n": 5,
+     "sadr": "فلو كنت مثلوج الفؤاد إذا بدت",
+     "ajuz": "بلا الأعادي لا أمر ولا أحلي"
+    },
+    {
+     "n": 6,
+     "sadr": "رجعت على حرسين إذ قال مالك",
+     "ajuz": "هلكت وهل يلحى على بغية مثلي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0041",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 41",
+    "poet": "عروة بن الورد",
+    "opening": "لعل انطلاقي في البلاد ورحلتي"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لعل انطلاقي في البلاد ورحلتي",
+     "ajuz": "وشدي حيازيم المطية بالرحل"
+    },
+    {
+     "n": 2,
+     "sadr": "سيدفعني يوما إلى رب هجمة",
+     "ajuz": "يدافع عنها بالعقوق وبالبخل"
+    },
+    {
+     "n": 3,
+     "sadr": "قليل تواليها وطالب وترها",
+     "ajuz": "إذا صحت فيها بالفوارس والرجل"
+    },
+    {
+     "n": 4,
+     "sadr": "إذا ما هبطنا منهلا في مخوفة",
+     "ajuz": "بعثنا ربيئا في المرابئ كالجذل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0042",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 42",
+    "poet": "عروة بن الورد",
+    "opening": "يقلب في الأرض الفضاء بطرفه"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يقلب في الأرض الفضاء بطرفه",
+     "ajuz": "وهن مناخات ومرجلنا يغلي"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0043",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 43",
+    "poet": "عروة بن الورد",
+    "opening": "تبغ عداء حيث حلت ديارها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تبغ عداء حيث حلت ديارها",
+     "ajuz": "وأبناء عوف في القرون الأوائل"
+    },
+    {
+     "n": 2,
+     "sadr": "فإلا أنل أوسا فإني حسبها",
+     "ajuz": "بمنبطح الأوعال من ذي الشلائل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0044-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 44",
+    "poet": "عروة بن الورد",
+    "opening": "ألا إن أصحاب الكنيف وجدتهم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا إن أصحاب الكنيف وجدتهم",
+     "ajuz": "كما الناس لما أخصبوا وتمولوا"
+    },
+    {
+     "n": 2,
+     "sadr": "وإني لمدفوع إلي ولاؤهم",
+     "ajuz": "بماوان إذ نمشي وإذ نتململ"
+    },
+    {
+     "n": 3,
+     "sadr": "وإذ ما يريح الحي صرماء جونة",
+     "ajuz": "ينوس عليها رحلها ما يحلل"
+    },
+    {
+     "n": 4,
+     "sadr": "موقعة الصفقين حدباء شارف",
+     "ajuz": "تقيد أحيانا لديهم وترحل"
+    },
+    {
+     "n": 5,
+     "sadr": "عليها من الولدان ما قد رأيتم",
+     "ajuz": "وتمشي بجنبيها أرامل عيل"
+    },
+    {
+     "n": 6,
+     "sadr": "وقلت لها يا أم بيضاء فتية",
+     "ajuz": "طعامهم من القدور المعجل"
+    },
+    {
+     "n": 7,
+     "sadr": "مضيغ من النيب المسان ومسخن",
+     "ajuz": "من الماء نعلوه بآخر من عل"
+    },
+    {
+     "n": 8,
+     "sadr": "فإني وأياهم كذي الأم أرهنت",
+     "ajuz": "له ماء عينيها تفدي وتحمل"
+    },
+    {
+     "n": 9,
+     "sadr": "فلما ترجت نفعه وشبابه",
+     "ajuz": "أتت دونها أخرى جديدا تكحل"
+    },
+    {
+     "n": 10,
+     "sadr": "تخير من أمرين ليسا بغبطة",
+     "ajuz": "هو الثكل إلا أنها قد تجمل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0044-c2",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 44",
+    "poet": "عروة بن الورد",
+    "opening": "ألا إن أصحاب الكنيف وجدتهم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "كليلة شيباء التي لست ناسيا",
+     "ajuz": "وليلتنا إذ من ما من قرمل"
+    },
+    {
+     "n": 12,
+     "sadr": "أقول له يا مال أمك هابل",
+     "ajuz": "متى حسبت على الأفيح تعقل"
+    },
+    {
+     "n": 13,
+     "sadr": "بديمومة ما إن تكاد ترى بها",
+     "ajuz": "من الظمأ الكوم الجلاود تنول"
+    },
+    {
+     "n": 14,
+     "sadr": "تنكر آيات البلاد لمالك",
+     "ajuz": "وأيقن أن لا شيء فيها يقول"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0045",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 45",
+    "poet": "عروة بن الورد",
+    "opening": "تمنى غربتي قيس وإني",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تمنى غربتي قيس وإني",
+     "ajuz": "لأخشى إن طحى بك ما تقول"
+    },
+    {
+     "n": 2,
+     "sadr": "وصارت دارنا شحطا عليكم",
+     "ajuz": "وجف السيف كنت به تصول"
+    },
+    {
+     "n": 3,
+     "sadr": "عليك السلم فاسلمها إذا ما",
+     "ajuz": "آواك له مبيت أو مقيل"
+    },
+    {
+     "n": 4,
+     "sadr": "بأن يعيا القليل عليك حتى",
+     "ajuz": "تصير له ويأكلك الذليل"
+    },
+    {
+     "n": 5,
+     "sadr": "فإن الحرب لو دارت رحاها",
+     "ajuz": "وفاض العز واتبع القليل"
+    },
+    {
+     "n": 6,
+     "sadr": "أخذت وراءنا بذناب عيش",
+     "ajuz": "إذا ما الشمس قامت لا تزول"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0046",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 46",
+    "poet": "عروة بن الورد",
+    "opening": "دعيني أطوف في البلاد لعلني",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "دعيني أطوف في البلاد لعلني",
+     "ajuz": "أفيد غنى فيه لذي الحق محمل"
+    },
+    {
+     "n": 2,
+     "sadr": "أليس عظيما أن تلم ملمة",
+     "ajuz": "وليس علينا في الحقوق معول"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0047",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 47",
+    "poet": "عروة بن الورد",
+    "opening": "بنيت على خلق الرجال بأعظم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "بنيت على خلق الرجال بأعظم",
+     "ajuz": "خفاف تثنى تحتهن المفاصل"
+    },
+    {
+     "n": 2,
+     "sadr": "وقلب جلا عنه الشكوك فإن تشا",
+     "ajuz": "يخبرك ظهر الغيب ما أنت فاعل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0048",
+   "section": "meter",
+   "price": 8,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 48",
+    "poet": "عروة بن الورد",
+    "opening": "إلى حكم تناجل منسماها",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إلى حكم تناجل منسماها",
+     "ajuz": "حصى المعزاء من كنفي حقيل"
+    },
+    {
+     "n": 2,
+     "sadr": "ولم أسالك شيئا قبل هاتي",
+     "ajuz": "ولكني على أثر الدليل"
+    },
+    {
+     "n": 3,
+     "sadr": "وكانت لا تلوم فأرقتني",
+     "ajuz": "ملامتها على دل الجميل"
+    },
+    {
+     "n": 4,
+     "sadr": "وآست نفسها وطوت حشاها",
+     "ajuz": "على الماء القراح مع المليل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0001CurwaIbnWard.Diwan.JK007521/p0049",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عروة بن الورد، القصيدة 49",
+    "poet": "عروة بن الورد",
+    "opening": "أأي الناس آمن بعد بلج",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.JK007521-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أأي الناس آمن بعد بلج",
+     "ajuz": "وقرة صاحبي بذي طلال"
+    },
+    {
+     "n": 2,
+     "sadr": "ألما أغزرت في العس برك",
+     "ajuz": "ودرعة بنتها نسيا فعالي"
+    },
+    {
+     "n": 3,
+     "sadr": "سمن على الربيع فهن ضبط",
+     "ajuz": "لهن لبالب تحت السخال"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0001#1",
+   "kind": "poem",
+   "display": "أيا راكبا إما عرضت فبلغن … بني ناشب عني ومن يتنشب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0001#2",
+   "kind": "poem",
+   "display": "آكلكم مختار دار يحلها … وتارك هدم ليس عنها مذنب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0001#3",
+   "kind": "poem",
+   "display": "وابلغ بني عوذ بن زيد رسالة … بآية ما إن يقصبوني يكذبوا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0001#4",
+   "kind": "poem",
+   "display": "فإن شئتم عني نهيتم سفيهكم … وقال له ذو حلمكم أين تذهب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0001#5",
+   "kind": "poem",
+   "display": "وإن شئتم حاربتموني إلى مدى … فيجهدكم شأو الكظاظ المغرب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0001#6",
+   "kind": "poem",
+   "display": "فيلحق بالخيرات من كان أهلها … وتعلم عبس رأس من يتصوب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0002#1",
+   "kind": "poem",
+   "display": "إن تأخذوا أسماء موقف ساعة … فمأخذ ليلى وهي عذراء أعجب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0002#2",
+   "kind": "poem",
+   "display": "لبسنا زمانا حسنها وشبابها … وردت إلى شعواء والرأس أشيب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0002#3",
+   "kind": "poem",
+   "display": "كمأخذنا حسناء كرها ودمعها … غداة اللوى مغصوبة يتصبب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0003#1",
+   "kind": "poem",
+   "display": "لا تلم شيخي فما أدري به … غير أن شارك نهدا في النسب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0003#2",
+   "kind": "poem",
+   "display": "كان في قيس حسيبا ماجدا … فأتت نهد على ذاك الحسب",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#1",
+   "kind": "poem",
+   "display": "إذا المرء لم يبعث سواما ولم يرح … عليه ولم تعطف عليه أقاربه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#2",
+   "kind": "poem",
+   "display": "فللموت خير للفتى من حياته … فقيرا ومن مولى تدب عقاربه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#3",
+   "kind": "poem",
+   "display": "وسائلة أين الرحيل وسائل … ومت يسأل الصعلوك أين مذاهبه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#4",
+   "kind": "poem",
+   "display": "مذاهبه أن الفجاج عريضة … إذا ضن عنه بالفعال أقاربه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#5",
+   "kind": "poem",
+   "display": "فلا أترك الإخوان ما عشت للردى … كما أنه لا يترك الماء شاربه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#6",
+   "kind": "poem",
+   "display": "ولا يستضام الدهر جاري ولا أرى … كمن بات تسري للصديق عقاربه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0004#7",
+   "kind": "poem",
+   "display": "وإن جارتي ألوت رياح ببيتها … تغافلت حتى يستر البيت جانبه",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#1",
+   "kind": "poem",
+   "display": "أفي ناب منحناها فقيرا … له بطنابنا طنب مصيت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#2",
+   "kind": "poem",
+   "display": "وفضلة سمنة ذهبت إليه … وأكثر حقه ما لا يفوت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#3",
+   "kind": "poem",
+   "display": "تبيت على المرافق أم وهب … وقد نام العيون لها كتيت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#4",
+   "kind": "poem",
+   "display": "فإن حميتنا أبدا حرام … وليس لجار منزلنا حميت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#5",
+   "kind": "poem",
+   "display": "وربت شبعة آثرت فيها … يدا جاءت تغير لها هتيت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#6",
+   "kind": "poem",
+   "display": "يقول الحق مطلبه جميل … وقد طلبوا إليك فلم يقيتوا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#7",
+   "kind": "poem",
+   "display": "فقلت له ألا احي وأنت حر … ستشبع في حياتك أو تموت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#8",
+   "kind": "poem",
+   "display": "إذا ما فاتني لم أستقله … حياتي والملائم لا تفوت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#9",
+   "kind": "poem",
+   "display": "وقد علمت سليمى أن رأيي … ورأي البخل مختلف شتيت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0005#10",
+   "kind": "poem",
+   "display": "وأني لا يريني البخل رأي … سواء إن عطشت وإن رويت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0006#1",
+   "kind": "poem",
+   "display": "وأني حين تشتجر العوالي … حوالي اللب ذو رأي زميت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0006#2",
+   "kind": "poem",
+   "display": "وأكفى ما علمت بفضل علم … وأسأل ذا البيان إذا عميت",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#1",
+   "kind": "poem",
+   "display": "قلت لقوم في الكنيف تروحوا … عشية بتنا عند ماوان رزح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#2",
+   "kind": "poem",
+   "display": "تنالوا الغنى أو تبلغوا بنفوسكم … إلى مستراح من حمام مبرح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#3",
+   "kind": "poem",
+   "display": "ومن يك مثلي ذا عيال ومقترا … من المال يطرح نفسه كل مطرح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#4",
+   "kind": "poem",
+   "display": "ليبلغ عذرا أو يصيب رغيبة … ومبلغ نفس عذرها مثل منجح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#5",
+   "kind": "poem",
+   "display": "لعلكم أن تصلحوا بعدما أرى … نبات العضاه الثائب المتروح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#6",
+   "kind": "poem",
+   "display": "ينوؤون بالأيدي وأفضل زادهم … بقية لحم من جزور مملح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0008#1",
+   "kind": "poem",
+   "display": "هلا سألت بني عيلان كلهم … عند السنين إذا ما هبت الريح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0008#2",
+   "kind": "poem",
+   "display": "قد حان قدح عيال الحي إذ شبعوا … وآخر لذوي الجيران ممنوح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0009#1",
+   "kind": "poem",
+   "display": "قالت تماضر إذ رأت ما لي خوى … وجفا الأقارب فالفؤاد قريح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0009#2",
+   "kind": "poem",
+   "display": "ما لي رأيتك في الندي منكسا … وصبا كأنك في الندي نطيح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0009#3",
+   "kind": "poem",
+   "display": "خاطر بنفسك كي تصيب غنيمة … إن القعود مع العيال قبيح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0009#4",
+   "kind": "poem",
+   "display": "المال فيه مهابة وتجلة … والفقر فيه مذلة وفضوح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0010#1",
+   "kind": "poem",
+   "display": "إذا آذاك مالك فامتهنه … لجاديه وإن قرع المراح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0010#2",
+   "kind": "poem",
+   "display": "وإن أخنى عليك فلم تجده … فنبت الأرض والماء القراح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0010#3",
+   "kind": "poem",
+   "display": "فرغم العيش إلف فناء قوم … وإن آسوك والموت الرواح",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#1",
+   "kind": "poem",
+   "display": "جزى الله خيرا كلما ذكر اسمه … أبا مالك إن ذلك الحي أصعدوا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#2",
+   "kind": "poem",
+   "display": "وزود خيرا مالكا إن مالكا … له ردة فينا إذا القوم زهد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#3",
+   "kind": "poem",
+   "display": "فهل يطربن في إثركم من تركتكم … إذا قام يعلوه حلال فيقعد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#4",
+   "kind": "poem",
+   "display": "تولى بنو زبان عنا بفضلهم … وود شريك لو نسير فنبعد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#5",
+   "kind": "poem",
+   "display": "ليهنىء شريكا وطبه ولقاحه … وذوو العس بعد نومة المتبرد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#6",
+   "kind": "poem",
+   "display": "وما كان منا مسكنا قد علمتم … مدافع ذي رضوى فعظم فصندد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#7",
+   "kind": "poem",
+   "display": "ولكنها والدهر يوم وليلة … بلاد بها الأجناء والمتصيد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0011#8",
+   "kind": "poem",
+   "display": "وقلت لأصحاب الكنيف ترحلوا … فليس لكم في ساحة الدار مقعد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0012#1",
+   "kind": "poem",
+   "display": "مابي من عار إخال علمته … سوى أن أخوالي نسبوا نهد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0012#2",
+   "kind": "poem",
+   "display": "إذا ما أردت المجد قصر مجدهم … فاعيا علي أن يقاربني المجد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0012#3",
+   "kind": "poem",
+   "display": "فيا ليتهم لم يضربوا في ضربة … وأني عبد فيهم وأبي عبد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0012#4",
+   "kind": "poem",
+   "display": "ثعالب في الحرب العوان فإن تنج … وتنفرج الجلى فإنهم الأسد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0013#1",
+   "kind": "poem",
+   "display": "إني امؤ عافي إنائي شركة … وأنت امرؤ عافي إنائك واحد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0013#2",
+   "kind": "poem",
+   "display": "اتهزأ مني أن سمنت وأن ترى … بوجهي شحوب الحق والحق جاهد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0013#3",
+   "kind": "poem",
+   "display": "أقسم جسمي في جسوم كثيرة … وأحسو قراح الماء والماء بارد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0014#1",
+   "kind": "poem",
+   "display": "ما بالثراء يسود كل مسود … مثر ولكن بالفعال يسود",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0014#2",
+   "kind": "poem",
+   "display": "بل لا أكاثر صاحبي في يسره … وأصد إذ في عيشه تصريد",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0014#3",
+   "kind": "poem",
+   "display": "فإذا غنيت فأن جاري نيله … من نائلي وميسري معهود",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0014#4",
+   "kind": "poem",
+   "display": "وإذا افتقرت فلن أرى متخشعا … لأخي غنى معروفه مكدود",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0015#1",
+   "kind": "poem",
+   "display": "أخذت معاقلها اللقاح لمجلس … حول ابن أكثم من بني أنمار",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0015#2",
+   "kind": "poem",
+   "display": "ولقد أتيتكم بليل دامس … ولقد أتيت سراتكم بنهار",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0015#3",
+   "kind": "poem",
+   "display": "فوجدتكم لقحا حبسن بخلة … وحبسن إذ صرين غير غزار",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0015#4",
+   "kind": "poem",
+   "display": "منعوا البكارة والافال كليهما … ولهم أضن بأم كل حوار",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0016#1",
+   "kind": "poem",
+   "display": "أقلي علي اللوم يا ابنة منذر … ونامي فإن لم تشتهي النوم فاسهري",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#1",
+   "kind": "poem",
+   "display": "ذريني ونفسي أم حسان إنني … بها قبل أن لا أملك البيع مشتري",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#2",
+   "kind": "poem",
+   "display": "أحاديث تبقى والفتى غير خالد … إذا هو أمسى هامة فوق صير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#3",
+   "kind": "poem",
+   "display": "تجاوب أحجار الكناس وتشتكي … إلى كل معروف تراه ومنكر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#4",
+   "kind": "poem",
+   "display": "ذريني أطوف في البلاد لعلني … أخليك أو أغنيك عن سوء محضر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#5",
+   "kind": "poem",
+   "display": "فإن فاز سهم للمنية لم أكن … جزوعا وهل عن ذاك من متأخر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#6",
+   "kind": "poem",
+   "display": "وإن فاز سهمي كفكم عن مقاعد … لكم خلف أدبار البيوت ومنظر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#7",
+   "kind": "poem",
+   "display": "تقول لك الويلات هل أنت تارك … ضبوءا برجل تارة وبمنسر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#8",
+   "kind": "poem",
+   "display": "ومستثبت في مالك العام إنني … أراك على أقتاد صرماء مذكر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0017#9",
+   "kind": "poem",
+   "display": "فجوع بها للصالحين مزلة … مخوف رداها أن تصيبك فاحذر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#1",
+   "kind": "poem",
+   "display": "أبى الخفض من يغشاك من ذي قرابة … ومن كل سوداء المعاصم تعتري",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#2",
+   "kind": "poem",
+   "display": "ومستهنيء زيد أبوه فلا أرى … له مدفعا فاقني حياءك واصبري",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#3",
+   "kind": "poem",
+   "display": "لحى الله صعلوكا إذا جن ليله … مصافي المشاش آلفا كل مجزر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#4",
+   "kind": "poem",
+   "display": "ينام عشاء ثم يصبح قاعدا … يحت الحصى عن جنبه المتعفر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#5",
+   "kind": "poem",
+   "display": "يعين نساء الحي ما يستعنه … ويمسي طليحا كالبعير المسحر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#6",
+   "kind": "poem",
+   "display": "ولكن صعلوكا صفيحة وجهه … كضوء شهاب القابس المتنور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#7",
+   "kind": "poem",
+   "display": "مطلا على أعدائه يزجرونه … بساحتهم زجر المنيح المشهر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#8",
+   "kind": "poem",
+   "display": "وإن بعدوا لا يأمنون اقترابه … تشوف أهل الغائب المتنظر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0018#9",
+   "kind": "poem",
+   "display": "فذلك إن يلق المنية يلقها … حميدا وإن يستغن يوما فأجدر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0019#1",
+   "kind": "poem",
+   "display": "أيهلك معتم وزيد ولم أقم … على ندب يوما ولي نفس مخطر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0019#2",
+   "kind": "poem",
+   "display": "ستفزع بعد اليأس من لا يخافنا … كواسع في أخرى السوام المنفر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0019#3",
+   "kind": "poem",
+   "display": "يطاعن عنها أول القوم بالقنا … وبيض خفاف ذات لون مشهر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0019#4",
+   "kind": "poem",
+   "display": "يناقلن بالشمط الكرام أولي القوى … نقاب الحجاز في السريح المسير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0020#1",
+   "kind": "poem",
+   "display": "يريح علي الليل أضياف ماجد … كريم ومالي سارحا مال مقتر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#1",
+   "kind": "poem",
+   "display": "أرقت وصحبتي بمضيق عمق … لبرق من تهامة مستطير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#2",
+   "kind": "poem",
+   "display": "إذا قلت استهل على قديد … يحور ربابه حور الكسير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#3",
+   "kind": "poem",
+   "display": "تكشف عائذ بلقاء تنفي … ذكور الخيل عن ولد شفور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#4",
+   "kind": "poem",
+   "display": "سقى سلمى وأين ديار سلمى … إذا حلت مجاورة السرير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#5",
+   "kind": "poem",
+   "display": "إذا حلت بأرض بني علي … وأهلي بين زامرة وكير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#6",
+   "kind": "poem",
+   "display": "ذكرت منازلا من أم وهب … محل الحي أسفل ذي النقير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#7",
+   "kind": "poem",
+   "display": "أطعت الآمرين بصرم سلمى … فطاروا في عراه اليستعور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#8",
+   "kind": "poem",
+   "display": "سقوني النسء ثم تكنفوني … عداة الله من كذب وزور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0021#9",
+   "kind": "poem",
+   "display": "وقالوا ليس بعد فداء سلمى … بمغن ما لديك ولا فقير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0022#1",
+   "kind": "poem",
+   "display": "ولا وأبيك لو كاليوم أمري … ومن لك بالتدبر في الأمور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0022#2",
+   "kind": "poem",
+   "display": "إذا لملكت عصمة أم وهب … على ما كان من حسك الصدور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0022#3",
+   "kind": "poem",
+   "display": "فيا للناس كيف غلبت نفسي … على شيء ويكرهه ضميري",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0022#4",
+   "kind": "poem",
+   "display": "ألا يا ليتني عاصيت طلقا … وجبارا ومن لي من أمير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#1",
+   "kind": "poem",
+   "display": "عفت بعدنا من أم حسان غضور … وفي الرحل منها آية لا تغير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#2",
+   "kind": "poem",
+   "display": "وبالغر والغراء منها منازل … وحول الصفا من أهلها متدور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#3",
+   "kind": "poem",
+   "display": "ليالينا إذ جيبها لك ناصح … وإذ ريحها مسك زكي وعنبر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#4",
+   "kind": "poem",
+   "display": "ألم تعلمي يا أم حسان أننا … خليطا زيال ليس عن ذاك مقصر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#5",
+   "kind": "poem",
+   "display": "وأن المنايا ثغر كل ثنية … فهل ذاك عما يبتغي القوم محصر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#6",
+   "kind": "poem",
+   "display": "وغبراء مخشي رداها مخوفة … أخوها بأسباب المنايا مغرر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#7",
+   "kind": "poem",
+   "display": "قطعت بها شك الخلاج ولم أقل … لخيابة هياية كيف تأمر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#8",
+   "kind": "poem",
+   "display": "تدارك عوذا بعد ما ساء ظنها … بماوان عرق من أسامة أزهر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#9",
+   "kind": "poem",
+   "display": "هم عيروني أن أمي غريبة … وهل في كريم ماجد ما يعير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0023#10",
+   "kind": "poem",
+   "display": "وقد عيروني المال حين جمعته … وقد عيروني الفقر إذ أنا مقتر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0024#1",
+   "kind": "poem",
+   "display": "وعيرني قومي شبابي ولمتي … متى ما يشا رهط امرىء يتعير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0024#2",
+   "kind": "poem",
+   "display": "حوى حي أحياء شتير بن خالد … وقد طمعت في غنم آخر جعفر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0024#3",
+   "kind": "poem",
+   "display": "ولا أنتمي إلا لجار مجاور … فما آخر العيش الذي أتنظر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0025#1",
+   "kind": "poem",
+   "display": "دعيني للغنى أسعى فإني … رأيت الناس شرهم الفقير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0025#2",
+   "kind": "poem",
+   "display": "وأبعدهم وأهونهم عليهم … وإن أمسى له حسب وخير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0025#3",
+   "kind": "poem",
+   "display": "ويقصيه الندي وتزدريه … حليلته وينهره الصغير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0025#4",
+   "kind": "poem",
+   "display": "ويلقى ذا الغنى وله جلال … يكاد فؤاد صاحبه يطير",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0025#5",
+   "kind": "poem",
+   "display": "قليل ذنبه والذنب جم … ولكن للغنى رب غفور",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#1",
+   "kind": "poem",
+   "display": "تحن إلى سلمى بحر بلادها … وأنت عليها بالملا كنت أقدر",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#2",
+   "kind": "poem",
+   "display": "تحل بواد من كراء مضلة … تحاول سلمى أن أهاب وأحصرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#3",
+   "kind": "poem",
+   "display": "وكيف ترجيها وقد حيل دونها … وقد جاورت حيا بتيمن منكرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#4",
+   "kind": "poem",
+   "display": "تبغاني الأعداء إما إلى دم … وإما عراض الساعدين مصدرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#5",
+   "kind": "poem",
+   "display": "يظل الأباء ساقطا فوق متنه … له العدوة الأولى إذا القرن أصحرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#6",
+   "kind": "poem",
+   "display": "كأن خوات الرعد رزء زئيره … من اللاء يسكن العرين بعثرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#7",
+   "kind": "poem",
+   "display": "إذا نحن أبردنا وردت ركابنا … وعن لنا من أمرنا ما تيسرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#8",
+   "kind": "poem",
+   "display": "بدا لك مني عند ذاك صريمتي … وصبري إذا ما الشيء ولى فأدبرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#9",
+   "kind": "poem",
+   "display": "وما أنس مالأشياء لا أنس قولها … لجارتها ما إن يعيش بأحورا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0026#10",
+   "kind": "poem",
+   "display": "لعلك يوما أن تسري ندامة … علي بما حشمتني يوم غضورا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0027#1",
+   "kind": "poem",
+   "display": "فغربت إن لم تخبريهم فلا أرى … لي اليوم أدنى منك علما وأخبرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0027#2",
+   "kind": "poem",
+   "display": "قعيدك عمر الله هل تعلمينني … كريما إذا اسود الأنامل أزهرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0027#3",
+   "kind": "poem",
+   "display": "صبورا على رزء الموالي وحافظا … لعرضي حتى يؤكل النبت أخضرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0027#4",
+   "kind": "poem",
+   "display": "أقب ومخماص الشتاء مرزأ … إذا اغبر أولاد الأذلة أسفرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0028#1",
+   "kind": "poem",
+   "display": "ونحن صبحنا عامرا إذ تمرست … علالة أرماح وضربا مذكرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0028#2",
+   "kind": "poem",
+   "display": "بكل رقاق الشفرتين مهند … ولدن من الخطي قد طر أسمرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0028#3",
+   "kind": "poem",
+   "display": "عجبت لهم إذ يخنقون نفوسهم … ومقتلهم تحت الوغى كان أعذرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0028#4",
+   "kind": "poem",
+   "display": "يشد الحليم منهم عقد حبله … ألا إنما يأتي الذي كان حذرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0029#1",
+   "kind": "poem",
+   "display": "إذا المرء لم يطلب معاشا لنفسه … شكا الفقر أو لام الصديق فأكثرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0029#2",
+   "kind": "poem",
+   "display": "وصار على الأدنين كلا وأوشكت … صلات ذوي القربى له أن تنكرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0029#3",
+   "kind": "poem",
+   "display": "وماطالب الحاجات من كل وجهة … من الناس إلا من أجد وشمرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0029#4",
+   "kind": "poem",
+   "display": "فسر في بلاد الله والتمس الغنى … تعش ذا يسار أو تموت فتعذرا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0030#1",
+   "kind": "poem",
+   "display": "أبلغ لديك عامرا إن لقيتها … فقد بلغت دار الحفاظ قرارها",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0030#2",
+   "kind": "poem",
+   "display": "رحلنا من الأجبال أجبال طيء … نسوق النساء عوذها وعشارها",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0030#3",
+   "kind": "poem",
+   "display": "ترى كل بيضاء العوارض طفلة … تفري إذا شال السماك صدارها",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0030#4",
+   "kind": "poem",
+   "display": "وقد علمت أن لا انقلاب لرحلها … إذا تركت من آخر الليل دارها",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0031#1",
+   "kind": "poem",
+   "display": "وقالوا احب وانهق لا تضيرك خيبر … وذلك من دين اليهود ولوع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0031#2",
+   "kind": "poem",
+   "display": "لعمري لئن عشرت من خشية الردى … نهاق الحمير إنني لجزوع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0031#3",
+   "kind": "poem",
+   "display": "فلا والت تلك النفوس ولا أتت … على روضة الأجداد وهي جميع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0031#4",
+   "kind": "poem",
+   "display": "فكيف وقد ذكيت واشتد جانبي … سليمى وعندي سامع ومطيع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0031#5",
+   "kind": "poem",
+   "display": "لسان وسيف صارم وحفيظة … ورأي لآراء الرجال صروع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0031#6",
+   "kind": "poem",
+   "display": "تخوفني ريب المنون وقد مضى … لنا سلف قيس معا وربيع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#1",
+   "kind": "poem",
+   "display": "أتجعل إقدامي إذا الخيل أحجمت … وكري إذا لم يمنع الدبر مانع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#2",
+   "kind": "poem",
+   "display": "سواء ومن لا يقدم المهر في الوغى … ومن دبره عند الهزاهز ضائع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#3",
+   "kind": "poem",
+   "display": "إذا قيل يا ابن الورد أقدم إلى الوغى … أجبت فلاقاني كمي مقارع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#4",
+   "kind": "poem",
+   "display": "بكفي من المأثور كالملح لونه … حديث بإخلاص الذكورة قاطع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#5",
+   "kind": "poem",
+   "display": "فأتركه بالقاع رهنا ببلدة … تعاوره فيها الضباع الخوامع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#6",
+   "kind": "poem",
+   "display": "محالف قاع كان عنه بمعزل … ولكن حين المرء لا بد واقع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#7",
+   "kind": "poem",
+   "display": "فلا أنا مما جرت الحرب مشتك … ولا أنا مما أحدث الدهر جازع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0032#8",
+   "kind": "poem",
+   "display": "ولا بصري عند الهياج بطامح … كأني بعير فارق الشول نازع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0033#1",
+   "kind": "poem",
+   "display": "تقول ألا أقصر من الغزو واشتكى … لها القول طرف أحور العين دامع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0033#2",
+   "kind": "poem",
+   "display": "سأغنيك عن رجع الملام بمزمع … من الأمر لا يعشو عليه المطاوع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0033#3",
+   "kind": "poem",
+   "display": "لبوس ثياب الموت حتى إلى الذي … يوائم إما سائم أو مصارع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0033#4",
+   "kind": "poem",
+   "display": "ويدعونني كهلا وقد عشت حقبة … وهن عن الأزواج نحوي نوازع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0033#5",
+   "kind": "poem",
+   "display": "كأني حصان مال عنه جلاله … أغر كريم حوله العوذ راتع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0033#6",
+   "kind": "poem",
+   "display": "فما شاب رأسي من سنن تتابعت … طوال ولكن شيبته الوقائع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0034#1",
+   "kind": "poem",
+   "display": "فراشي فراش الضيف والبيت بيته … ولم يلهني عنه غزال مقنع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0034#2",
+   "kind": "poem",
+   "display": "أحدثه إن الحديث من القرى … وتعلم نفسي أنه سوف يهجع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0035#1",
+   "kind": "poem",
+   "display": "لكل أناس سيد يعرفونه … وسيدنا حتى الممات ربيع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0035#2",
+   "kind": "poem",
+   "display": "إذا أمرتني بالعقوق حليلتي … فلم أعصها إني إذا لمضيع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0036#1",
+   "kind": "poem",
+   "display": "أعيرتموني أن أمي تريعة … وهل ينجبن في القوم غير الترائع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0036#2",
+   "kind": "poem",
+   "display": "وما طالب الأوتار إلا ابن حرة … طويل نجاد السيف عاري الأشاجع",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0037#1",
+   "kind": "poem",
+   "display": "وخل كنت عين الرشد منه … إذا نظرت ومستمعا سميعا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0037#2",
+   "kind": "poem",
+   "display": "أطاف بغيه فعدلت عنه … وقلت له أرى أمرا فظيعا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0038#1",
+   "kind": "poem",
+   "display": "أرى أم حسان الغداة تلومني … تخوفني الأعداء والنفس أخوف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0038#2",
+   "kind": "poem",
+   "display": "تقول سليمى لو أقمت لسرنا … ولم تدر أني للمقام أطوف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0038#3",
+   "kind": "poem",
+   "display": "لعل الذي خوفتنا من أمامنا … يصادفه في أهله المتخلف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0038#4",
+   "kind": "poem",
+   "display": "إذا قلت قد جاء الغنى حال دونه … أبو صبية يشكو المفاقر أعجف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0039#1",
+   "kind": "poem",
+   "display": "له خلة لا يدخل الحق دونها … كريم أصابته خطوب تجرف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0039#2",
+   "kind": "poem",
+   "display": "فإني لمستاف البلاد بسربة … فمبلغ نفسي عذرها أو مطوف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0039#3",
+   "kind": "poem",
+   "display": "رأيت بني لبنى عليهم غضاضة … بيوتهم وسط الحلول التكنف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0039#4",
+   "kind": "poem",
+   "display": "أرى أم سرياح غدت في ظعائن … تأمل من شام العراق تطوف",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0040#1",
+   "kind": "poem",
+   "display": "أليس ورائي أن ادب على العصا … فيشمت أعدائي ويسأمني أهلي",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0040#2",
+   "kind": "poem",
+   "display": "رهينة قعر البيت كل عشية … يطيف بي الولدان أهدج كالرأل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0040#3",
+   "kind": "poem",
+   "display": "أقيموا بني لبنى صدور ركابكم … فكل منايا النفس خير من الهزل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0040#4",
+   "kind": "poem",
+   "display": "فإنكم لن تبلغوا كل همتي … ولا أربي حتى تروا منبت الأثل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0040#5",
+   "kind": "poem",
+   "display": "فلو كنت مثلوج الفؤاد إذا بدت … بلا الأعادي لا أمر ولا أحلي",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0040#6",
+   "kind": "poem",
+   "display": "رجعت على حرسين إذ قال مالك … هلكت وهل يلحى على بغية مثلي",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0041#1",
+   "kind": "poem",
+   "display": "لعل انطلاقي في البلاد ورحلتي … وشدي حيازيم المطية بالرحل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0041#2",
+   "kind": "poem",
+   "display": "سيدفعني يوما إلى رب هجمة … يدافع عنها بالعقوق وبالبخل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0041#3",
+   "kind": "poem",
+   "display": "قليل تواليها وطالب وترها … إذا صحت فيها بالفوارس والرجل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0041#4",
+   "kind": "poem",
+   "display": "إذا ما هبطنا منهلا في مخوفة … بعثنا ربيئا في المرابئ كالجذل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0042#1",
+   "kind": "poem",
+   "display": "يقلب في الأرض الفضاء بطرفه … وهن مناخات ومرجلنا يغلي",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0043#1",
+   "kind": "poem",
+   "display": "تبغ عداء حيث حلت ديارها … وأبناء عوف في القرون الأوائل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0043#2",
+   "kind": "poem",
+   "display": "فإلا أنل أوسا فإني حسبها … بمنبطح الأوعال من ذي الشلائل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#1",
+   "kind": "poem",
+   "display": "ألا إن أصحاب الكنيف وجدتهم … كما الناس لما أخصبوا وتمولوا",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#2",
+   "kind": "poem",
+   "display": "وإني لمدفوع إلي ولاؤهم … بماوان إذ نمشي وإذ نتململ",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#3",
+   "kind": "poem",
+   "display": "وإذ ما يريح الحي صرماء جونة … ينوس عليها رحلها ما يحلل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#4",
+   "kind": "poem",
+   "display": "موقعة الصفقين حدباء شارف … تقيد أحيانا لديهم وترحل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#5",
+   "kind": "poem",
+   "display": "عليها من الولدان ما قد رأيتم … وتمشي بجنبيها أرامل عيل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#6",
+   "kind": "poem",
+   "display": "وقلت لها يا أم بيضاء فتية … طعامهم من القدور المعجل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#7",
+   "kind": "poem",
+   "display": "مضيغ من النيب المسان ومسخن … من الماء نعلوه بآخر من عل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#8",
+   "kind": "poem",
+   "display": "فإني وأياهم كذي الأم أرهنت … له ماء عينيها تفدي وتحمل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#9",
+   "kind": "poem",
+   "display": "فلما ترجت نفعه وشبابه … أتت دونها أخرى جديدا تكحل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#10",
+   "kind": "poem",
+   "display": "تخير من أمرين ليسا بغبطة … هو الثكل إلا أنها قد تجمل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#11",
+   "kind": "poem",
+   "display": "كليلة شيباء التي لست ناسيا … وليلتنا إذ من ما من قرمل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#12",
+   "kind": "poem",
+   "display": "أقول له يا مال أمك هابل … متى حسبت على الأفيح تعقل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#13",
+   "kind": "poem",
+   "display": "بديمومة ما إن تكاد ترى بها … من الظمأ الكوم الجلاود تنول",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0044#14",
+   "kind": "poem",
+   "display": "تنكر آيات البلاد لمالك … وأيقن أن لا شيء فيها يقول",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0045#1",
+   "kind": "poem",
+   "display": "تمنى غربتي قيس وإني … لأخشى إن طحى بك ما تقول",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0045#2",
+   "kind": "poem",
+   "display": "وصارت دارنا شحطا عليكم … وجف السيف كنت به تصول",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0045#3",
+   "kind": "poem",
+   "display": "عليك السلم فاسلمها إذا ما … آواك له مبيت أو مقيل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0045#4",
+   "kind": "poem",
+   "display": "بأن يعيا القليل عليك حتى … تصير له ويأكلك الذليل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0045#5",
+   "kind": "poem",
+   "display": "فإن الحرب لو دارت رحاها … وفاض العز واتبع القليل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0045#6",
+   "kind": "poem",
+   "display": "أخذت وراءنا بذناب عيش … إذا ما الشمس قامت لا تزول",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0046#1",
+   "kind": "poem",
+   "display": "دعيني أطوف في البلاد لعلني … أفيد غنى فيه لذي الحق محمل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0046#2",
+   "kind": "poem",
+   "display": "أليس عظيما أن تلم ملمة … وليس علينا في الحقوق معول",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0047#1",
+   "kind": "poem",
+   "display": "بنيت على خلق الرجال بأعظم … خفاف تثنى تحتهن المفاصل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0047#2",
+   "kind": "poem",
+   "display": "وقلب جلا عنه الشكوك فإن تشا … يخبرك ظهر الغيب ما أنت فاعل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0048#1",
+   "kind": "poem",
+   "display": "إلى حكم تناجل منسماها … حصى المعزاء من كنفي حقيل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0048#2",
+   "kind": "poem",
+   "display": "ولم أسالك شيئا قبل هاتي … ولكني على أثر الدليل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0048#3",
+   "kind": "poem",
+   "display": "وكانت لا تلوم فأرقتني … ملامتها على دل الجميل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0048#4",
+   "kind": "poem",
+   "display": "وآست نفسها وطوت حشاها … على الماء القراح مع المليل",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0049#1",
+   "kind": "poem",
+   "display": "أأي الناس آمن بعد بلج … وقرة صاحبي بذي طلال",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0049#2",
+   "kind": "poem",
+   "display": "ألما أغزرت في العس برك … ودرعة بنتها نسيا فعالي",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0001CurwaIbnWard.Diwan.JK007521/p0049#3",
+   "kind": "poem",
+   "display": "سمن على الربيع فهن ضبط … لهن لبالب تحت السخال",
+   "source": "ديوان عروة بن الورد، عروة بن الورد (OpenITI 0001CurwaIbnWard.Diwan.JK007521، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

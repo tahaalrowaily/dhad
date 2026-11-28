@@ -1,0 +1,959 @@
+{
+ "data_version": "OpenITI/0050AH@13b275a",
+ "tasks": [
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0001",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 1",
+    "poet": "الخرنق بنت بدر",
+    "opening": "عددناله خمسا وعشرين حجة",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عددناله خمسا وعشرين حجة",
+     "ajuz": "فلما توفاها استوى سيدا ضخما"
+    },
+    {
+     "n": 2,
+     "sadr": "فجعنا به لما انتظرنا إيابه",
+     "ajuz": "على خير حال لا وليدا ولا قحما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0002",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 2",
+    "poet": "الخرنق بنت بدر",
+    "opening": "إن بني الحصن استحلت دماءهم",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "إن بني الحصن استحلت دماءهم",
+     "ajuz": "بنو أسد حاربها ثم والبه"
+    },
+    {
+     "n": 2,
+     "sadr": "هم جدعوا الأنف الأشم فأوعبوا",
+     "ajuz": "وجبوا السنام فالتحوه وغاربه"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0003",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 3",
+    "poet": "الخرنق بنت بدر",
+    "opening": "أعاذلتي على رزء أفيقي",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أعاذلتي على رزء أفيقي",
+     "ajuz": "فقد أشرفتني بالعذل ريقي"
+    },
+    {
+     "n": 2,
+     "sadr": "ألا أقسمت آسى بعد بشر",
+     "ajuz": "على حي يموت ولا صديق"
+    },
+    {
+     "n": 3,
+     "sadr": "و يعد الخير علقمة بن بشر",
+     "ajuz": "إذا نزت النفوس إلى الحلوق"
+    },
+    {
+     "n": 4,
+     "sadr": "وبعد بني ضبيعة حول بشر",
+     "ajuz": "كما مال الجذوع من الحريق"
+    },
+    {
+     "n": 5,
+     "sadr": "منت لهم بوالبة المنايا",
+     "ajuz": "بجنب قلاب للحين المسوق"
+    },
+    {
+     "n": 6,
+     "sadr": "فكم بقلاب من أوصال خرق",
+     "ajuz": "أخي ثقة وجمجمة فليق"
+    },
+    {
+     "n": 7,
+     "sadr": "ندامى للملوك إذا لقوهم",
+     "ajuz": "حبوا وسقوا بكأسهم الرحيق"
+    },
+    {
+     "n": 8,
+     "sadr": "هم جدعوا الأنوف وأوعبوها",
+     "ajuz": "فما ينساغ لي من بعد ريقي"
+    },
+    {
+     "n": 9,
+     "sadr": "و بيض قد قعدن وكل كحل",
+     "ajuz": "بأعينهن أصبح لا يليق"
+    },
+    {
+     "n": 10,
+     "sadr": "أضاع بضوعهن مصاب بشر",
+     "ajuz": "و طعنة فاتك فمتى تفيق"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0004",
+   "section": "meter",
+   "price": 18,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 4",
+    "poet": "الخرنق بنت بدر",
+    "opening": "لايبعدن قومي الذين هم",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لايبعدن قومي الذين هم",
+     "ajuz": "سم العداة وآفة الجزر"
+    },
+    {
+     "n": 2,
+     "sadr": "النازلون بكل معترك",
+     "ajuz": "و الطيبون معاقد الأرز"
+    },
+    {
+     "n": 3,
+     "sadr": "الضاربون بحومة نزلت",
+     "ajuz": "والطاعنون بأذرع شعر"
+    },
+    {
+     "n": 4,
+     "sadr": "والخالطون نحيتهم بنضارهم",
+     "ajuz": "و ذوي الغنى منهم بذي الفقر"
+    },
+    {
+     "n": 5,
+     "sadr": "إن يشربوا يهبوا وإن يذروا",
+     "ajuz": "يتواعظوا عن منطق الهجر"
+    },
+    {
+     "n": 6,
+     "sadr": "قوم إذا ركبوا سمعت لهم",
+     "ajuz": "لغطا من التأييه والزجر"
+    },
+    {
+     "n": 7,
+     "sadr": "من غير ما فحش يكون بهم",
+     "ajuz": "في منتج المهرات والمهر"
+    },
+    {
+     "n": 8,
+     "sadr": "لاقوا غداة قلاب حتفهم",
+     "ajuz": "سوق العتير يساق للعتر"
+    },
+    {
+     "n": 9,
+     "sadr": "هذا ثنائي ما بقيت لهم",
+     "ajuz": "فإذا هلكت أجنني قبري"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0005",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 5",
+    "poet": "الخرنق بنت بدر",
+    "opening": "ألا لاتفخرن أسد علينا"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا لاتفخرن أسد علينا",
+     "ajuz": "بيوم كان حينا في الكتاب"
+    },
+    {
+     "n": 2,
+     "sadr": "فقد قطعت رؤوس من قعين",
+     "ajuz": "وقد نقعت صدور من شراب"
+    },
+    {
+     "n": 3,
+     "sadr": "وأردينا ابن حسحاس فأضحى",
+     "ajuz": "تجول بشلوه نجس الذئاب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0006",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 6",
+    "poet": "الخرنق بنت بدر",
+    "opening": "سمعت بنو أسد الصياح فزادها",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "سمعت بنو أسد الصياح فزادها",
+     "ajuz": "عند اللقاء مع النفار نفارا"
+    },
+    {
+     "n": 2,
+     "sadr": "و رأت فوارس من صليبة وائل",
+     "ajuz": "صبرا إذا نقع السنابك ثارا"
+    },
+    {
+     "n": 3,
+     "sadr": "بيضا يحززن العظام كأنما",
+     "ajuz": "يوقدن في حلق المغافر نارا"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0007",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 7",
+    "poet": "الخرنق بنت بدر",
+    "opening": "ألا ذهب الحلال في القفرات",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا ذهب الحلال في القفرات",
+     "ajuz": "و من يملأ الجفنات في الجحرات"
+    },
+    {
+     "n": 2,
+     "sadr": "و من يرجع الرمح الأصم كعوبه",
+     "ajuz": "عليه دماء القوم كالشقرات"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0008",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 8",
+    "poet": "الخرنق بنت بدر",
+    "opening": "يارب غيث قد قرى عازب",
+    "source_meter_hint": "سريع"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يارب غيث قد قرى عازب",
+     "ajuz": "أجش أحوى في جمادى مطير"
+    },
+    {
+     "n": 2,
+     "sadr": "قاد به أجرد ذو ميعة",
+     "ajuz": "عبلا شواه غير كاب عثور"
+    },
+    {
+     "n": 3,
+     "sadr": "فألبس الوحش بحافاته",
+     "ajuz": "و التقط البيض بجنب السدير"
+    },
+    {
+     "n": 4,
+     "sadr": "ذاك وقدما يعجل البازل ال",
+     "ajuz": "كوماء بالموت كشبه الحصير"
+    },
+    {
+     "n": 5,
+     "sadr": "يبغي عليها القوم إذ أرملوا",
+     "ajuz": "و ساء ظن الألمعي القرور"
+    },
+    {
+     "n": 6,
+     "sadr": "آب وقد غنم أصحابه",
+     "ajuz": "يلوي على أصحابه بالبشير"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0009",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 9",
+    "poet": "الخرنق بنت بدر",
+    "opening": "لقد علمت جديلة أن بشرا"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لقد علمت جديلة أن بشرا",
+     "ajuz": "غداة مربح مر التقاضي"
+    },
+    {
+     "n": 2,
+     "sadr": "غداة أتاهم بالخيل شعثا",
+     "ajuz": "يدق نسورهاحد القضاض"
+    },
+    {
+     "n": 3,
+     "sadr": "عليها كل أصيد تغلبي",
+     "ajuz": "كريم مركب الحدين ماض"
+    },
+    {
+     "n": 4,
+     "sadr": "بأيديهم صوارم مرهفات",
+     "ajuz": "جلاها القين خالصة البياض"
+    },
+    {
+     "n": 5,
+     "sadr": "و كل مثقف بالكف لدن",
+     "ajuz": "وسابغة من الحلق المفاض"
+    },
+    {
+     "n": 6,
+     "sadr": "فغادر معقلا وأخاه حصنا",
+     "ajuz": "عفير الوجه ليس بذي انتهاض"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0010",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 10",
+    "poet": "الخرنق بنت بدر",
+    "opening": "ألا من مبلغ بن هند"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا من مبلغ بن هند",
+     "ajuz": "وقد لا تعدم الحسناء ذاما"
+    },
+    {
+     "n": 2,
+     "sadr": "كما أخرجتنا من أرض صدق",
+     "ajuz": "ترى فيها لمغتبط مقاما"
+    },
+    {
+     "n": 3,
+     "sadr": "كما قالت فتاة الحي لما",
+     "ajuz": "أحس جنانها جيشا لهاما"
+    },
+    {
+     "n": 4,
+     "sadr": "لوالدها وأرأته بليل",
+     "ajuz": "قطا ولقل ما تسري ظلاما"
+    },
+    {
+     "n": 5,
+     "sadr": "ألست ترى القطا متوترات",
+     "ajuz": "ولو ترك القطا لغفا وناما"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0011",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 11",
+    "poet": "الخرنق بنت بدر",
+    "opening": "ألا هلك الملوك وعبد عمرو",
+    "source_meter_hint": "وافر تام"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ألا هلك الملوك وعبد عمرو",
+     "ajuz": "و خليت العراق لمن بغاها"
+    },
+    {
+     "n": 2,
+     "sadr": "فكم من والد لك يابن بشر",
+     "ajuz": "تأزر بالمكارم وارتداها"
+    },
+    {
+     "n": 3,
+     "sadr": "بنى لك مرثد وأبوك بشر",
+     "ajuz": "على الشم البواذخ من ذراها"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0012",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 12",
+    "poet": "الخرنق بنت بدر",
+    "opening": "أرى عبد عمرو قد أساط ابن عمه",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أرى عبد عمرو قد أساط ابن عمه",
+     "ajuz": "و أنضجه في غلي قدر وما يدري"
+    },
+    {
+     "n": 2,
+     "sadr": "فهلا ابن حسحاس قتلت ومعبدا",
+     "ajuz": "هما تركاك لا تريش ولا تبري"
+    },
+    {
+     "n": 3,
+     "sadr": "هما طعنا مولاك في خرج دبره",
+     "ajuz": "و أقبلت ما تلوي على محجر تجري"
+    }
+   ]
+  },
+  {
+   "id": "meter/0050KhirniqBintBadr.Diwan.JK007506/p0013",
+   "section": "meter",
+   "price": 10,
+   "poem": {
+    "title": "ديوان الخرنق بنت بدر، القصيدة 13",
+    "poet": "الخرنق بنت بدر",
+    "opening": "عفا من آل ليلى السه",
+    "source_meter_hint": "هزج"
+   },
+   "source": {
+    "repo": "OpenITI/0050AH",
+    "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+    "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.JK007506-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "عفا من آل ليلى السه",
+     "ajuz": "ب فالأملاح فالغمر"
+    },
+    {
+     "n": 2,
+     "sadr": "فعرق فالرماح فال",
+     "ajuz": "سلوى من أهله قفر"
+    },
+    {
+     "n": 3,
+     "sadr": "وأبلي إلى العزا",
+     "ajuz": "فالمأوان فالحجر"
+    },
+    {
+     "n": 4,
+     "sadr": "فأمواه الدنا فالنج",
+     "ajuz": "د فالصحراء فالنسر"
+    },
+    {
+     "n": 5,
+     "sadr": "فلاة ترتعيها العي",
+     "ajuz": "ن فالظلمان فالعفر"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0001#1",
+   "kind": "poem",
+   "display": "عددناله خمسا وعشرين حجة … فلما توفاها استوى سيدا ضخما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0001#2",
+   "kind": "poem",
+   "display": "فجعنا به لما انتظرنا إيابه … على خير حال لا وليدا ولا قحما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0002#1",
+   "kind": "poem",
+   "display": "إن بني الحصن استحلت دماءهم … بنو أسد حاربها ثم والبه",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0002#2",
+   "kind": "poem",
+   "display": "هم جدعوا الأنف الأشم فأوعبوا … وجبوا السنام فالتحوه وغاربه",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#1",
+   "kind": "poem",
+   "display": "أعاذلتي على رزء أفيقي … فقد أشرفتني بالعذل ريقي",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#2",
+   "kind": "poem",
+   "display": "ألا أقسمت آسى بعد بشر … على حي يموت ولا صديق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#3",
+   "kind": "poem",
+   "display": "و يعد الخير علقمة بن بشر … إذا نزت النفوس إلى الحلوق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#4",
+   "kind": "poem",
+   "display": "وبعد بني ضبيعة حول بشر … كما مال الجذوع من الحريق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#5",
+   "kind": "poem",
+   "display": "منت لهم بوالبة المنايا … بجنب قلاب للحين المسوق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#6",
+   "kind": "poem",
+   "display": "فكم بقلاب من أوصال خرق … أخي ثقة وجمجمة فليق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#7",
+   "kind": "poem",
+   "display": "ندامى للملوك إذا لقوهم … حبوا وسقوا بكأسهم الرحيق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#8",
+   "kind": "poem",
+   "display": "هم جدعوا الأنوف وأوعبوها … فما ينساغ لي من بعد ريقي",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#9",
+   "kind": "poem",
+   "display": "و بيض قد قعدن وكل كحل … بأعينهن أصبح لا يليق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0003#10",
+   "kind": "poem",
+   "display": "أضاع بضوعهن مصاب بشر … و طعنة فاتك فمتى تفيق",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#1",
+   "kind": "poem",
+   "display": "لايبعدن قومي الذين هم … سم العداة وآفة الجزر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#2",
+   "kind": "poem",
+   "display": "النازلون بكل معترك … و الطيبون معاقد الأرز",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#3",
+   "kind": "poem",
+   "display": "الضاربون بحومة نزلت … والطاعنون بأذرع شعر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#4",
+   "kind": "poem",
+   "display": "والخالطون نحيتهم بنضارهم … و ذوي الغنى منهم بذي الفقر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#5",
+   "kind": "poem",
+   "display": "إن يشربوا يهبوا وإن يذروا … يتواعظوا عن منطق الهجر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#6",
+   "kind": "poem",
+   "display": "قوم إذا ركبوا سمعت لهم … لغطا من التأييه والزجر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#7",
+   "kind": "poem",
+   "display": "من غير ما فحش يكون بهم … في منتج المهرات والمهر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#8",
+   "kind": "poem",
+   "display": "لاقوا غداة قلاب حتفهم … سوق العتير يساق للعتر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0004#9",
+   "kind": "poem",
+   "display": "هذا ثنائي ما بقيت لهم … فإذا هلكت أجنني قبري",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0005#1",
+   "kind": "poem",
+   "display": "ألا لاتفخرن أسد علينا … بيوم كان حينا في الكتاب",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0005#2",
+   "kind": "poem",
+   "display": "فقد قطعت رؤوس من قعين … وقد نقعت صدور من شراب",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0005#3",
+   "kind": "poem",
+   "display": "وأردينا ابن حسحاس فأضحى … تجول بشلوه نجس الذئاب",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0006#1",
+   "kind": "poem",
+   "display": "سمعت بنو أسد الصياح فزادها … عند اللقاء مع النفار نفارا",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0006#2",
+   "kind": "poem",
+   "display": "و رأت فوارس من صليبة وائل … صبرا إذا نقع السنابك ثارا",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0006#3",
+   "kind": "poem",
+   "display": "بيضا يحززن العظام كأنما … يوقدن في حلق المغافر نارا",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0007#1",
+   "kind": "poem",
+   "display": "ألا ذهب الحلال في القفرات … و من يملأ الجفنات في الجحرات",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0007#2",
+   "kind": "poem",
+   "display": "و من يرجع الرمح الأصم كعوبه … عليه دماء القوم كالشقرات",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0008#1",
+   "kind": "poem",
+   "display": "يارب غيث قد قرى عازب … أجش أحوى في جمادى مطير",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0008#2",
+   "kind": "poem",
+   "display": "قاد به أجرد ذو ميعة … عبلا شواه غير كاب عثور",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0008#3",
+   "kind": "poem",
+   "display": "فألبس الوحش بحافاته … و التقط البيض بجنب السدير",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0008#4",
+   "kind": "poem",
+   "display": "ذاك وقدما يعجل البازل ال … كوماء بالموت كشبه الحصير",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0008#5",
+   "kind": "poem",
+   "display": "يبغي عليها القوم إذ أرملوا … و ساء ظن الألمعي القرور",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0008#6",
+   "kind": "poem",
+   "display": "آب وقد غنم أصحابه … يلوي على أصحابه بالبشير",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0009#1",
+   "kind": "poem",
+   "display": "لقد علمت جديلة أن بشرا … غداة مربح مر التقاضي",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0009#2",
+   "kind": "poem",
+   "display": "غداة أتاهم بالخيل شعثا … يدق نسورهاحد القضاض",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0009#3",
+   "kind": "poem",
+   "display": "عليها كل أصيد تغلبي … كريم مركب الحدين ماض",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0009#4",
+   "kind": "poem",
+   "display": "بأيديهم صوارم مرهفات … جلاها القين خالصة البياض",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0009#5",
+   "kind": "poem",
+   "display": "و كل مثقف بالكف لدن … وسابغة من الحلق المفاض",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0009#6",
+   "kind": "poem",
+   "display": "فغادر معقلا وأخاه حصنا … عفير الوجه ليس بذي انتهاض",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0010#1",
+   "kind": "poem",
+   "display": "ألا من مبلغ بن هند … وقد لا تعدم الحسناء ذاما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0010#2",
+   "kind": "poem",
+   "display": "كما أخرجتنا من أرض صدق … ترى فيها لمغتبط مقاما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0010#3",
+   "kind": "poem",
+   "display": "كما قالت فتاة الحي لما … أحس جنانها جيشا لهاما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0010#4",
+   "kind": "poem",
+   "display": "لوالدها وأرأته بليل … قطا ولقل ما تسري ظلاما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0010#5",
+   "kind": "poem",
+   "display": "ألست ترى القطا متوترات … ولو ترك القطا لغفا وناما",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0011#1",
+   "kind": "poem",
+   "display": "ألا هلك الملوك وعبد عمرو … و خليت العراق لمن بغاها",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0011#2",
+   "kind": "poem",
+   "display": "فكم من والد لك يابن بشر … تأزر بالمكارم وارتداها",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0011#3",
+   "kind": "poem",
+   "display": "بنى لك مرثد وأبوك بشر … على الشم البواذخ من ذراها",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0012#1",
+   "kind": "poem",
+   "display": "أرى عبد عمرو قد أساط ابن عمه … و أنضجه في غلي قدر وما يدري",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0012#2",
+   "kind": "poem",
+   "display": "فهلا ابن حسحاس قتلت ومعبدا … هما تركاك لا تريش ولا تبري",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0012#3",
+   "kind": "poem",
+   "display": "هما طعنا مولاك في خرج دبره … و أقبلت ما تلوي على محجر تجري",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0013#1",
+   "kind": "poem",
+   "display": "عفا من آل ليلى السه … ب فالأملاح فالغمر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0013#2",
+   "kind": "poem",
+   "display": "فعرق فالرماح فال … سلوى من أهله قفر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0013#3",
+   "kind": "poem",
+   "display": "وأبلي إلى العزا … فالمأوان فالحجر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0013#4",
+   "kind": "poem",
+   "display": "فأمواه الدنا فالنج … د فالصحراء فالنسر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0050KhirniqBintBadr.Diwan.JK007506/p0013#5",
+   "kind": "poem",
+   "display": "فلاة ترتعيها العي … ن فالظلمان فالعفر",
+   "source": "ديوان الخرنق بنت بدر، الخرنق بنت بدر (OpenITI 0050KhirniqBintBadr.Diwan.JK007506، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

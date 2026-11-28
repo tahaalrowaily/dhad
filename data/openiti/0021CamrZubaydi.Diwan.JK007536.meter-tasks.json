@@ -1,0 +1,1374 @@
+{
+ "data_version": "OpenITI/0025AH@05bfb1c",
+ "tasks": [
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0001",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 1",
+    "poet": "عمرو بن معديكرب",
+    "opening": "يا دار أسماء بين السفح فالرحب",
+    "source_meter_hint": "بسيط تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "يا دار أسماء بين السفح فالرحب",
+     "ajuz": "أقوت وعفى عليها ذاهب الحقب"
+    },
+    {
+     "n": 2,
+     "sadr": "فما تبين منها غير منتضد",
+     "ajuz": "وراسيات ثلاث حول منتصب"
+    },
+    {
+     "n": 3,
+     "sadr": "وعرصة الدار تستن الرياح بها",
+     "ajuz": "تحن فيها حنين الوله السلب"
+    },
+    {
+     "n": 4,
+     "sadr": "دار لأسماء إذ قلبي بها كلف",
+     "ajuz": "وإذ أقرب منها غير مقترب"
+    },
+    {
+     "n": 5,
+     "sadr": "إن الحبيب الذي أمسيت أهجره",
+     "ajuz": "من غير مقلية مني ولا غضب"
+    },
+    {
+     "n": 6,
+     "sadr": "أصد عنه ارتقابا أن ألم به",
+     "ajuz": "ومن يخف قالة الوشين يرتقب"
+    },
+    {
+     "n": 7,
+     "sadr": "إني حويت على الأقوام مكرمة",
+     "ajuz": "قدما وحذرني ما يتقون أبي"
+    },
+    {
+     "n": 8,
+     "sadr": "فقال لي قول ذي رأي ومقدرة",
+     "ajuz": "بسالفات أمور الدهر والحقب"
+    },
+    {
+     "n": 9,
+     "sadr": "قد نلت مجدا فحاذر أن تدنسه",
+     "ajuz": "أب كريم وجد غير مؤتشب"
+    },
+    {
+     "n": 10,
+     "sadr": "أمرت ك الخير فافعل ما أمرت به",
+     "ajuz": "فقد تركتك ذا مال وذا نشب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0002",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 2",
+    "poet": "عمرو بن معديكرب",
+    "opening": "واترك خلائق قوم لا خلاق لهم"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "واترك خلائق قوم لا خلاق لهم",
+     "ajuz": "واعمد لأخلاق أهل الفضل والأدب"
+    },
+    {
+     "n": 2,
+     "sadr": "وإن دعيت لغدر أو أمرت به",
+     "ajuz": "فاهرب بنفسك عنه آبد الهرب"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0003",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 3",
+    "poet": "عمرو بن معديكرب",
+    "opening": "ومرد على جرد شهدت طرادها",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "ومرد على جرد شهدت طرادها",
+     "ajuz": "قبيل طلوع الشمس أو حين ذرت"
+    },
+    {
+     "n": 2,
+     "sadr": "صبحتهم بيضاء يبرق بيضها",
+     "ajuz": "إذا نظرت فيها العيون ازمهرت"
+    },
+    {
+     "n": 3,
+     "sadr": "ولما رأيت الخيل رهوا كأنها",
+     "ajuz": "جداول زرع أرسلت فاسبطرت"
+    },
+    {
+     "n": 4,
+     "sadr": "فجاشت إلي النفس أول مرة",
+     "ajuz": "فردت على مكروهها فاستقرت"
+    },
+    {
+     "n": 5,
+     "sadr": "علام تقول الرمح يثقل عاتقي",
+     "ajuz": "إذا أنا أطعن إذا الخيل كرت"
+    },
+    {
+     "n": 6,
+     "sadr": "عقرت جواد ابني دريد كليهما",
+     "ajuz": "وما أخذتني في الختونة عزتي"
+    },
+    {
+     "n": 7,
+     "sadr": "لحا الله جرما كلما ذر شارق",
+     "ajuz": "وجوه كلاب هارشت فازبأرت"
+    },
+    {
+     "n": 8,
+     "sadr": "ظللت كأني للرماح دريئة",
+     "ajuz": "أقاتل عن أبناء جرم وفرت"
+    },
+    {
+     "n": 9,
+     "sadr": "فلم تغن جرم نهدها إذ تلاقتا",
+     "ajuz": "ولكن جرما في اللقاء ابذعرت"
+    },
+    {
+     "n": 10,
+     "sadr": "فلو أن قومي أنطقتني رماحهم",
+     "ajuz": "نطقت ولكن الرماح أجرت"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0004",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 4",
+    "poet": "عمرو بن معديكرب",
+    "opening": "لقيت أبا شأس وشأسا ومالكا",
+    "source_meter_hint": "طويل"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "لقيت أبا شأس وشأسا ومالكا",
+     "ajuz": "وقيسا فجاشت من لقائهم نفسي"
+    },
+    {
+     "n": 2,
+     "sadr": "لقونا فضموا جانبينا بصادق",
+     "ajuz": "من الطعن حش النار في الحطب اليبس"
+    },
+    {
+     "n": 3,
+     "sadr": "كأن جلود النمر جبيت عليهم",
+     "ajuz": "إذا جعجعوا بين الإناخة والحبس"
+    },
+    {
+     "n": 4,
+     "sadr": "ولما دخلنا تحت فيء رماحهم",
+     "ajuz": "خبطت بكفي أطلب الأرض باللمس"
+    },
+    {
+     "n": 5,
+     "sadr": "فأبت سليما لم تمزق عمامتي",
+     "ajuz": "ولكنهم بالطعن قد خرقوا ترسي"
+    },
+    {
+     "n": 6,
+     "sadr": "وليس يعاب المرء من جبن يومه",
+     "ajuz": "إذا عرفت منه الشجاعة بالأمس"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0005",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 5",
+    "poet": "عمرو بن معديكرب",
+    "opening": "أعددت للحرب فضفاضة",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أعددت للحرب فضفاضة",
+     "ajuz": "دلاصا تثنى على الراهش"
+    },
+    {
+     "n": 2,
+     "sadr": "وأجرد مطردا كالرشاء",
+     "ajuz": "وسيف سلامة ذهي فائش"
+    },
+    {
+     "n": 3,
+     "sadr": "وعز يفوت يد الناهش",
+     "ajuz": "برتها رماة بني وابش"
+    },
+    {
+     "n": 4,
+     "sadr": "وكل نحيص فتيق الغرار",
+     "ajuz": "عزوف على ظفر الرائش"
+    },
+    {
+     "n": 5,
+     "sadr": "وأجرد ساط كشاة الإرا",
+     "ajuz": "ن ريع فعن على الناجش"
+    },
+    {
+     "n": 6,
+     "sadr": "تمتعت ذاك وكنت أمرأ",
+     "ajuz": "أصد عن الخلق الفاحش"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0006-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 6",
+    "poet": "عمرو بن معديكرب",
+    "opening": "أمن ريحانة الداعي السميع",
+    "source_meter_hint": "وافر"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "أمن ريحانة الداعي السميع",
+     "ajuz": "يؤرقني وأصحابي هجوع"
+    },
+    {
+     "n": 2,
+     "sadr": "ينادي من براقش أو معين",
+     "ajuz": "فأسمع واتلأب بنا مليع"
+    },
+    {
+     "n": 3,
+     "sadr": "وقد جاوزن من غمدان دارا",
+     "ajuz": "لأبوال البغال بها وقيع"
+    },
+    {
+     "n": 4,
+     "sadr": "ورب محرش في جنب سلمى",
+     "ajuz": "يعل بعيبها عندي شفيع"
+    },
+    {
+     "n": 5,
+     "sadr": "كأن الأثمد الحاري فيها",
+     "ajuz": "يسف بحيث تبتدر الدموع"
+    },
+    {
+     "n": 6,
+     "sadr": "وأبكار لهوت بهن حينا",
+     "ajuz": "نواعم في أسرتها الردوع"
+    },
+    {
+     "n": 7,
+     "sadr": "أمشي حولها وأطوف فيها",
+     "ajuz": "وتعجبني المحاجر والفزوع"
+    },
+    {
+     "n": 8,
+     "sadr": "إذا يضحكن أو يبسمن يوما",
+     "ajuz": "ترى بردا ألح به الصقيع"
+    },
+    {
+     "n": 9,
+     "sadr": "كأن على عوارضهن راحا",
+     "ajuz": "يفض عليه رمان ينيع"
+    },
+    {
+     "n": 10,
+     "sadr": "تراها الدهر مقترة كباء",
+     "ajuz": "وتقدح صحفة فيها نقيع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0006-c2",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 6",
+    "poet": "عمرو بن معديكرب",
+    "opening": "أمن ريحانة الداعي السميع",
+    "source_meter_hint": "وافر"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "وصبغ ثيابها في زعفران",
+     "ajuz": "بجدتها كما احمر النجيع"
+    },
+    {
+     "n": 12,
+     "sadr": "وقد عجبت أمامة أن رأتني",
+     "ajuz": "تفرع لمتي شيب فظيع"
+    },
+    {
+     "n": 13,
+     "sadr": "وقد أغدو يدافعني سبوح",
+     "ajuz": "شديد أسره فعم سريع"
+    },
+    {
+     "n": 14,
+     "sadr": "وأحمرة الهجيرة كل يوم",
+     "ajuz": "يضوع جحاشهن بما يضوع"
+    },
+    {
+     "n": 15,
+     "sadr": "فأرسلنا ربيئتنا فأوفى",
+     "ajuz": "فقال ألا أولى خمس رتوع"
+    },
+    {
+     "n": 16,
+     "sadr": "رباعية وقارحها وجحش",
+     "ajuz": "وهادية وتالية زموع"
+    },
+    {
+     "n": 17,
+     "sadr": "فنادانا أنكمن أم نبادي",
+     "ajuz": "فلما مس حالبه القطيع"
+    },
+    {
+     "n": 18,
+     "sadr": "أرن عشية فاستعجلته",
+     "ajuz": "قوائم كلها ربذ سطوع"
+    },
+    {
+     "n": 19,
+     "sadr": "فأوفى عند أقصاهن شخص",
+     "ajuz": "يلوح كأنه سيف صنيع"
+    },
+    {
+     "n": 20,
+     "sadr": "تراه حين يعثر في دماء",
+     "ajuz": "كما يمشي بأقدحه الخليع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0006-c3",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 6",
+    "poet": "عمرو بن معديكرب",
+    "opening": "أمن ريحانة الداعي السميع",
+    "source_meter_hint": "وافر"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 21,
+     "sadr": "أشاب الرأس أيام طوال",
+     "ajuz": "وهم ما تبلغه الضلوع"
+    },
+    {
+     "n": 22,
+     "sadr": "وسوق كتيبة دلفت لأخرى",
+     "ajuz": "كأن زهاءها رأس صليع"
+    },
+    {
+     "n": 23,
+     "sadr": "دنت واستأخر الأوغال عنها",
+     "ajuz": "وخلي بينهم إلا الوريع"
+    },
+    {
+     "n": 24,
+     "sadr": "فدى لهم معا عمي وخالي",
+     "ajuz": "وشرخ شبابهم إن لم يضيعوا"
+    },
+    {
+     "n": 25,
+     "sadr": "وإسناد الأسنة نحو نحري",
+     "ajuz": "وهز المشرفية والوقوع"
+    },
+    {
+     "n": 26,
+     "sadr": "فإن تنب النوائب آل عصم",
+     "ajuz": "ترى حكماتهم فيها رفوع"
+    },
+    {
+     "n": 27,
+     "sadr": "إذا لم تستطع شيئا فدعه",
+     "ajuz": "وجاوزه إلى ما تستطيع"
+    },
+    {
+     "n": 28,
+     "sadr": "وصله بالزماع فكل أمر",
+     "ajuz": "سما لك أو سموت له ولوع"
+    },
+    {
+     "n": 29,
+     "sadr": "فكم من غائط من دون سلمى",
+     "ajuz": "قليل الأنس ليس به كتيع"
+    },
+    {
+     "n": 30,
+     "sadr": "به السرحان مفترشا يديه",
+     "ajuz": "كأن بياض لبته الصديع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0006-c4",
+   "section": "meter",
+   "price": 14,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 6",
+    "poet": "عمرو بن معديكرب",
+    "opening": "أمن ريحانة الداعي السميع",
+    "source_meter_hint": "وافر"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 31,
+     "sadr": "وأرض قد قطعت بها الهواهي",
+     "ajuz": "من الجنان سربخها مليع"
+    },
+    {
+     "n": 32,
+     "sadr": "ترى جيف المطي بحافتيه",
+     "ajuz": "كأن عظامها الرخم الوقوع"
+    },
+    {
+     "n": 33,
+     "sadr": "لعمرك ما ثلاث حائمات",
+     "ajuz": "على ربع يرعن وما يريع"
+    },
+    {
+     "n": 34,
+     "sadr": "وناب ما يعيش لها حوار",
+     "ajuz": "شديد الطعن مثكال جزوع"
+    },
+    {
+     "n": 35,
+     "sadr": "سديس نضجته بعد حمل",
+     "ajuz": "تحرى في الحنين وتستليع"
+    },
+    {
+     "n": 36,
+     "sadr": "بأوجع لوعة مني ووجدا",
+     "ajuz": "غداة تحمل الأنس الجميع"
+    },
+    {
+     "n": 37,
+     "sadr": "فإما كنت سائلة بمهري",
+     "ajuz": "فمهري إن سألت به الرفيع"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0007",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 7",
+    "poet": "عمرو بن معديكرب",
+    "opening": "من مبلغ عامرا مني مغلغلة"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "من مبلغ عامرا مني مغلغلة",
+     "ajuz": "أبا علي مقال الحق يعترف"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0008",
+   "section": "meter",
+   "price": 6,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 8",
+    "poet": "عمرو بن معديكرب",
+    "opening": "الحرب أول ما تكون فتية",
+    "source_meter_hint": "كامل تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "الحرب أول ما تكون فتية",
+     "ajuz": "تبدو بزينتها لكل جهول"
+    },
+    {
+     "n": 2,
+     "sadr": "حتى إذا حميت وشب ضرامها",
+     "ajuz": "عادت عجوزا غير ذات خليل"
+    },
+    {
+     "n": 3,
+     "sadr": "شمطاء جزت رأسها وتنكرت",
+     "ajuz": "مكروهة للشم والتقبيل"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0009-c1",
+   "section": "meter",
+   "price": 20,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 9",
+    "poet": "عمرو بن معديكرب",
+    "opening": "تطاول ليلك بالأثمد",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "تطاول ليلك بالأثمد",
+     "ajuz": "ونام الخلي ولم ترقد"
+    },
+    {
+     "n": 2,
+     "sadr": "وبات وباتت له ليلة",
+     "ajuz": "كليلة ذي العائر الأرمد"
+    },
+    {
+     "n": 3,
+     "sadr": "وذلك من نبأ جاءني",
+     "ajuz": "وخبرته عن أبي الأسود"
+    },
+    {
+     "n": 4,
+     "sadr": "ولو عن نثا غيره جاءني",
+     "ajuz": "وجرح اللسان كجرح اليد"
+    },
+    {
+     "n": 5,
+     "sadr": "لقلت من القول ما لا يزا",
+     "ajuz": "ل يؤثر عني يد المسند"
+    },
+    {
+     "n": 6,
+     "sadr": "بأي علاقتنا ترغبون",
+     "ajuz": "أعن دم عمر و على مرثد"
+    },
+    {
+     "n": 7,
+     "sadr": "فإن تدفنوا الداء لا نخفه",
+     "ajuz": "وإن تبعثوا الحرب لا نقعد"
+    },
+    {
+     "n": 8,
+     "sadr": "فإن تقتلونا نقتلكم",
+     "ajuz": "وإن تقصدوا لدم نقصد"
+    },
+    {
+     "n": 9,
+     "sadr": "متى عهدنا بطعان الكما",
+     "ajuz": "ة والحمد والمجد والسؤدد"
+    },
+    {
+     "n": 10,
+     "sadr": "وبني القباب وملء الجفا",
+     "ajuz": "ن والنار والحطب المفأد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0009-c2",
+   "section": "meter",
+   "price": 12,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 9",
+    "poet": "عمرو بن معديكرب",
+    "opening": "تطاول ليلك بالأثمد",
+    "source_meter_hint": "متقارب تام"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 11,
+     "sadr": "وأعددت للحرب وثابة",
+     "ajuz": "جواد المحثة والمرود"
+    },
+    {
+     "n": 12,
+     "sadr": "سبوحا جموحا وإحضارها",
+     "ajuz": "كمعمعة السعف الموقد"
+    },
+    {
+     "n": 13,
+     "sadr": "ومشدودة السك موضونة",
+     "ajuz": "تضاءل في الطي كالمبرد"
+    },
+    {
+     "n": 14,
+     "sadr": "تفيض على المرء أردانها",
+     "ajuz": "كفيض الأتي على الجدجد"
+    },
+    {
+     "n": 15,
+     "sadr": "ومطردا كرشاء الجرو",
+     "ajuz": "ر من خلب النخلة الأجرد"
+    },
+    {
+     "n": 16,
+     "sadr": "وذا شطب غامضا كلمه",
+     "ajuz": "إذا صال بالعظم لم ينأد"
+    }
+   ]
+  },
+  {
+   "id": "meter/0021CamrZubaydi.Diwan.JK007536/p0010",
+   "section": "meter",
+   "price": 4,
+   "poem": {
+    "title": "ديوان عمرو بن معديكرب، القصيدة 10",
+    "poet": "عمرو بن معديكرب",
+    "opening": "قوم إذا سمعوا الصريخ رأيتهم"
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.JK007536-ara1",
+    "license": "CC BY-NC-SA 4.0"
+   },
+   "lines": [
+    {
+     "n": 1,
+     "sadr": "قوم إذا سمعوا الصريخ رأيتهم",
+     "ajuz": "من بين ملجم مهره أو سافع"
+    }
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#1",
+   "kind": "poem",
+   "display": "يا دار أسماء بين السفح فالرحب … أقوت وعفى عليها ذاهب الحقب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#2",
+   "kind": "poem",
+   "display": "فما تبين منها غير منتضد … وراسيات ثلاث حول منتصب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#3",
+   "kind": "poem",
+   "display": "وعرصة الدار تستن الرياح بها … تحن فيها حنين الوله السلب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#4",
+   "kind": "poem",
+   "display": "دار لأسماء إذ قلبي بها كلف … وإذ أقرب منها غير مقترب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#5",
+   "kind": "poem",
+   "display": "إن الحبيب الذي أمسيت أهجره … من غير مقلية مني ولا غضب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#6",
+   "kind": "poem",
+   "display": "أصد عنه ارتقابا أن ألم به … ومن يخف قالة الوشين يرتقب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#7",
+   "kind": "poem",
+   "display": "إني حويت على الأقوام مكرمة … قدما وحذرني ما يتقون أبي",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#8",
+   "kind": "poem",
+   "display": "فقال لي قول ذي رأي ومقدرة … بسالفات أمور الدهر والحقب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#9",
+   "kind": "poem",
+   "display": "قد نلت مجدا فحاذر أن تدنسه … أب كريم وجد غير مؤتشب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0001#10",
+   "kind": "poem",
+   "display": "أمرت ك الخير فافعل ما أمرت به … فقد تركتك ذا مال وذا نشب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0002#1",
+   "kind": "poem",
+   "display": "واترك خلائق قوم لا خلاق لهم … واعمد لأخلاق أهل الفضل والأدب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0002#2",
+   "kind": "poem",
+   "display": "وإن دعيت لغدر أو أمرت به … فاهرب بنفسك عنه آبد الهرب",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#1",
+   "kind": "poem",
+   "display": "ومرد على جرد شهدت طرادها … قبيل طلوع الشمس أو حين ذرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#2",
+   "kind": "poem",
+   "display": "صبحتهم بيضاء يبرق بيضها … إذا نظرت فيها العيون ازمهرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#3",
+   "kind": "poem",
+   "display": "ولما رأيت الخيل رهوا كأنها … جداول زرع أرسلت فاسبطرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#4",
+   "kind": "poem",
+   "display": "فجاشت إلي النفس أول مرة … فردت على مكروهها فاستقرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#5",
+   "kind": "poem",
+   "display": "علام تقول الرمح يثقل عاتقي … إذا أنا أطعن إذا الخيل كرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#6",
+   "kind": "poem",
+   "display": "عقرت جواد ابني دريد كليهما … وما أخذتني في الختونة عزتي",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#7",
+   "kind": "poem",
+   "display": "لحا الله جرما كلما ذر شارق … وجوه كلاب هارشت فازبأرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#8",
+   "kind": "poem",
+   "display": "ظللت كأني للرماح دريئة … أقاتل عن أبناء جرم وفرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#9",
+   "kind": "poem",
+   "display": "فلم تغن جرم نهدها إذ تلاقتا … ولكن جرما في اللقاء ابذعرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0003#10",
+   "kind": "poem",
+   "display": "فلو أن قومي أنطقتني رماحهم … نطقت ولكن الرماح أجرت",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0004#1",
+   "kind": "poem",
+   "display": "لقيت أبا شأس وشأسا ومالكا … وقيسا فجاشت من لقائهم نفسي",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0004#2",
+   "kind": "poem",
+   "display": "لقونا فضموا جانبينا بصادق … من الطعن حش النار في الحطب اليبس",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0004#3",
+   "kind": "poem",
+   "display": "كأن جلود النمر جبيت عليهم … إذا جعجعوا بين الإناخة والحبس",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0004#4",
+   "kind": "poem",
+   "display": "ولما دخلنا تحت فيء رماحهم … خبطت بكفي أطلب الأرض باللمس",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0004#5",
+   "kind": "poem",
+   "display": "فأبت سليما لم تمزق عمامتي … ولكنهم بالطعن قد خرقوا ترسي",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0004#6",
+   "kind": "poem",
+   "display": "وليس يعاب المرء من جبن يومه … إذا عرفت منه الشجاعة بالأمس",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0005#1",
+   "kind": "poem",
+   "display": "أعددت للحرب فضفاضة … دلاصا تثنى على الراهش",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0005#2",
+   "kind": "poem",
+   "display": "وأجرد مطردا كالرشاء … وسيف سلامة ذهي فائش",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0005#3",
+   "kind": "poem",
+   "display": "وعز يفوت يد الناهش … برتها رماة بني وابش",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0005#4",
+   "kind": "poem",
+   "display": "وكل نحيص فتيق الغرار … عزوف على ظفر الرائش",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0005#5",
+   "kind": "poem",
+   "display": "وأجرد ساط كشاة الإرا … ن ريع فعن على الناجش",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0005#6",
+   "kind": "poem",
+   "display": "تمتعت ذاك وكنت أمرأ … أصد عن الخلق الفاحش",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#1",
+   "kind": "poem",
+   "display": "أمن ريحانة الداعي السميع … يؤرقني وأصحابي هجوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#2",
+   "kind": "poem",
+   "display": "ينادي من براقش أو معين … فأسمع واتلأب بنا مليع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#3",
+   "kind": "poem",
+   "display": "وقد جاوزن من غمدان دارا … لأبوال البغال بها وقيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#4",
+   "kind": "poem",
+   "display": "ورب محرش في جنب سلمى … يعل بعيبها عندي شفيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#5",
+   "kind": "poem",
+   "display": "كأن الأثمد الحاري فيها … يسف بحيث تبتدر الدموع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#6",
+   "kind": "poem",
+   "display": "وأبكار لهوت بهن حينا … نواعم في أسرتها الردوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#7",
+   "kind": "poem",
+   "display": "أمشي حولها وأطوف فيها … وتعجبني المحاجر والفزوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#8",
+   "kind": "poem",
+   "display": "إذا يضحكن أو يبسمن يوما … ترى بردا ألح به الصقيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#9",
+   "kind": "poem",
+   "display": "كأن على عوارضهن راحا … يفض عليه رمان ينيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#10",
+   "kind": "poem",
+   "display": "تراها الدهر مقترة كباء … وتقدح صحفة فيها نقيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#11",
+   "kind": "poem",
+   "display": "وصبغ ثيابها في زعفران … بجدتها كما احمر النجيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#12",
+   "kind": "poem",
+   "display": "وقد عجبت أمامة أن رأتني … تفرع لمتي شيب فظيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#13",
+   "kind": "poem",
+   "display": "وقد أغدو يدافعني سبوح … شديد أسره فعم سريع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#14",
+   "kind": "poem",
+   "display": "وأحمرة الهجيرة كل يوم … يضوع جحاشهن بما يضوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#15",
+   "kind": "poem",
+   "display": "فأرسلنا ربيئتنا فأوفى … فقال ألا أولى خمس رتوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#16",
+   "kind": "poem",
+   "display": "رباعية وقارحها وجحش … وهادية وتالية زموع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#17",
+   "kind": "poem",
+   "display": "فنادانا أنكمن أم نبادي … فلما مس حالبه القطيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#18",
+   "kind": "poem",
+   "display": "أرن عشية فاستعجلته … قوائم كلها ربذ سطوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#19",
+   "kind": "poem",
+   "display": "فأوفى عند أقصاهن شخص … يلوح كأنه سيف صنيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#20",
+   "kind": "poem",
+   "display": "تراه حين يعثر في دماء … كما يمشي بأقدحه الخليع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#21",
+   "kind": "poem",
+   "display": "أشاب الرأس أيام طوال … وهم ما تبلغه الضلوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#22",
+   "kind": "poem",
+   "display": "وسوق كتيبة دلفت لأخرى … كأن زهاءها رأس صليع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#23",
+   "kind": "poem",
+   "display": "دنت واستأخر الأوغال عنها … وخلي بينهم إلا الوريع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#24",
+   "kind": "poem",
+   "display": "فدى لهم معا عمي وخالي … وشرخ شبابهم إن لم يضيعوا",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#25",
+   "kind": "poem",
+   "display": "وإسناد الأسنة نحو نحري … وهز المشرفية والوقوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#26",
+   "kind": "poem",
+   "display": "فإن تنب النوائب آل عصم … ترى حكماتهم فيها رفوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#27",
+   "kind": "poem",
+   "display": "إذا لم تستطع شيئا فدعه … وجاوزه إلى ما تستطيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#28",
+   "kind": "poem",
+   "display": "وصله بالزماع فكل أمر … سما لك أو سموت له ولوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#29",
+   "kind": "poem",
+   "display": "فكم من غائط من دون سلمى … قليل الأنس ليس به كتيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#30",
+   "kind": "poem",
+   "display": "به السرحان مفترشا يديه … كأن بياض لبته الصديع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#31",
+   "kind": "poem",
+   "display": "وأرض قد قطعت بها الهواهي … من الجنان سربخها مليع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#32",
+   "kind": "poem",
+   "display": "ترى جيف المطي بحافتيه … كأن عظامها الرخم الوقوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#33",
+   "kind": "poem",
+   "display": "لعمرك ما ثلاث حائمات … على ربع يرعن وما يريع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#34",
+   "kind": "poem",
+   "display": "وناب ما يعيش لها حوار … شديد الطعن مثكال جزوع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#35",
+   "kind": "poem",
+   "display": "سديس نضجته بعد حمل … تحرى في الحنين وتستليع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#36",
+   "kind": "poem",
+   "display": "بأوجع لوعة مني ووجدا … غداة تحمل الأنس الجميع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0006#37",
+   "kind": "poem",
+   "display": "فإما كنت سائلة بمهري … فمهري إن سألت به الرفيع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0007#1",
+   "kind": "poem",
+   "display": "من مبلغ عامرا مني مغلغلة … أبا علي مقال الحق يعترف",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0008#1",
+   "kind": "poem",
+   "display": "الحرب أول ما تكون فتية … تبدو بزينتها لكل جهول",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0008#2",
+   "kind": "poem",
+   "display": "حتى إذا حميت وشب ضرامها … عادت عجوزا غير ذات خليل",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0008#3",
+   "kind": "poem",
+   "display": "شمطاء جزت رأسها وتنكرت … مكروهة للشم والتقبيل",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#1",
+   "kind": "poem",
+   "display": "تطاول ليلك بالأثمد … ونام الخلي ولم ترقد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#2",
+   "kind": "poem",
+   "display": "وبات وباتت له ليلة … كليلة ذي العائر الأرمد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#3",
+   "kind": "poem",
+   "display": "وذلك من نبأ جاءني … وخبرته عن أبي الأسود",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#4",
+   "kind": "poem",
+   "display": "ولو عن نثا غيره جاءني … وجرح اللسان كجرح اليد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#5",
+   "kind": "poem",
+   "display": "لقلت من القول ما لا يزا … ل يؤثر عني يد المسند",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#6",
+   "kind": "poem",
+   "display": "بأي علاقتنا ترغبون … أعن دم عمر و على مرثد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#7",
+   "kind": "poem",
+   "display": "فإن تدفنوا الداء لا نخفه … وإن تبعثوا الحرب لا نقعد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#8",
+   "kind": "poem",
+   "display": "فإن تقتلونا نقتلكم … وإن تقصدوا لدم نقصد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#9",
+   "kind": "poem",
+   "display": "متى عهدنا بطعان الكما … ة والحمد والمجد والسؤدد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#10",
+   "kind": "poem",
+   "display": "وبني القباب وملء الجفا … ن والنار والحطب المفأد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#11",
+   "kind": "poem",
+   "display": "وأعددت للحرب وثابة … جواد المحثة والمرود",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#12",
+   "kind": "poem",
+   "display": "سبوحا جموحا وإحضارها … كمعمعة السعف الموقد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#13",
+   "kind": "poem",
+   "display": "ومشدودة السك موضونة … تضاءل في الطي كالمبرد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#14",
+   "kind": "poem",
+   "display": "تفيض على المرء أردانها … كفيض الأتي على الجدجد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#15",
+   "kind": "poem",
+   "display": "ومطردا كرشاء الجرو … ر من خلب النخلة الأجرد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0009#16",
+   "kind": "poem",
+   "display": "وذا شطب غامضا كلمه … إذا صال بالعظم لم ينأد",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  },
+  {
+   "id": "poem/0021CamrZubaydi.Diwan.JK007536/p0010#1",
+   "kind": "poem",
+   "display": "قوم إذا سمعوا الصريخ رأيتهم … من بين ملجم مهره أو سافع",
+   "source": "ديوان عمرو بن معديكرب، عمرو بن معديكرب (OpenITI 0021CamrZubaydi.Diwan.JK007536، CC BY-NC-SA 4.0)",
+   "label": "listed"
+  }
+ ]
+}

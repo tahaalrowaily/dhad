@@ -58,6 +58,19 @@ test("the percent layout splits halves and reads the meter heading", () => {
   assert.equal(poems[1].lines[0].sadr, "الخيل والليل والبيداء تعرفني");
 });
 
+test("a percent-layout half that wraps onto a ~~ line is joined, and a stray number line is ignored", () => {
+  const poems = parsePoems(`#META#Header#End#
+# % قفا نبك من ذكرى حبيب ومنزل % % بسقط اللوى بين
+~~الدخول فحومل % % 13
+# % وما نيل المطالب بالتمني % ولكن تؤخذ الدنيا غلابا %
+~~% 14
+# % الخيل والليل والبيداء تعرفني % %
+~~والسيف والرمح والقرطاس والقلم % 15
+`);
+  assert.equal(poems.length, 1);
+  assert.deepEqual(poems[0].lines.map((l) => l.ajuz), ["بسقط اللوى بين الدخول فحومل", "ولكن تؤخذ الدنيا غلابا", "والسيف والرمح والقرطاس والقلم"]);
+});
+
 test("tasks pin the source and long poems are chunked", () => {
   const out = makeTasks(SAMPLE, { repo: "OpenITI/0375AH", commit: "16ef2958043f", path: "data/x/0354Mutanabbi.Diwan.JK007610-ara1.completed", poet: "المتنبي", title: "ديوان المتنبي", license: "CC BY-NC-SA 4.0", chunk: 1 });
   assert.equal(out.tasks.length, 3);

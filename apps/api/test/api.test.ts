@@ -102,6 +102,10 @@ test("long Arabic searches work (no LIKE pattern limit) and stats are live", asy
 test("browse lists poems and shows an accepted poem with its feet", async () => {
   const list = await (await call("/api/poems")).json() as any;
   assert.equal(list.collections[0].poems, 3);
+  assert.equal(list.collection, "examples");
+  assert.equal(list.collections[0].done, 3); // the first test marked the other examples done
+  const none = await (await call("/api/poems?collection=nope")).json() as any;
+  assert.equal(none.collection, "examples"); // an unknown name falls back to the busiest collection
   const done = list.poems.find((p: any) => p.id === "meter/example-02");
   assert.equal(done.status, "done");
   assert.equal(done.meter_ar, "الطويل");

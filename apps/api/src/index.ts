@@ -190,18 +190,41 @@ const collectionOf = (poemId: string) => {
   return s.includes("/") ? s.slice(0, s.lastIndexOf("/")) : "examples";
 };
 
-/** The poem index of every meter collection: one entry per poem, parts merged. */
-async function listPoems(env: Env) {
+/**
+ * The poem index. Every call lists the collections (one light row per task); the poems themselves
+ * are listed for one collection only: the one asked for, else the one with the most checked work.
+ */
+async function listPoems(env: Env, want: string | null) {
+  const light = await env.DB.prepare(
+    "SELECT id, status, json_array_length(payload, '$.lines') AS lines, json_extract(payload, '$.poem.poet') AS poet, json_extract(payload, '$.poem.title') AS title FROM tasks WHERE section = 'meter' ORDER BY id",
+  ).all<any>();
+  const cols = new Map<string, any>(), poemDone = new Map<string, boolean>();
+  for (const r of light.results) {
+    const pid = poemIdOf(r.id), c = collectionOf(pid);
+    const col = cols.get(c) ?? { id: c, poet: r.poet, title: String(r.title ?? "").split("، القصيدة")[0], poems: 0, lines: 0, done: 0, parts_done: 0 };
+    if (!poemDone.has(pid)) col.poems++;
+    poemDone.set(pid, (poemDone.get(pid) ?? true) && r.status === "done");
+    col.lines += r.lines; if (r.status === "done") col.parts_done++;
+    cols.set(c, col);
+  }
+  for (const [pid, done] of poemDone) if (done) cols.get(collectionOf(pid)).done++;
+  const collections = [...cols.values()].map(({ parts_done, ...c }) => ({ ...c, started: parts_done > 0 }));
+  const chosen = collections.find((c) => c.id === want)?.id
+    ?? [...cols.values()].sort((x, y) => y.parts_done - x.parts_done)[0]?.id ?? null;
+  if (!chosen) return { collections, collection: null, poems: [] };
+
   const rows = await env.DB.prepare(
     `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, json_array_length(t.payload, '$.lines') AS lines,
             json_extract(t.payload, '$.lines[0].ajuz') AS first_ajuz,
             (SELECT json_extract(s.result, '$.meter') FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 1) AS meter
-     FROM tasks t WHERE t.section = 'meter' ORDER BY t.id`,
-  ).all<any>();
+     FROM tasks t WHERE t.section = 'meter' AND instr(t.id, ?) = 1 ORDER BY t.id`,
+  ).bind(chosen === "examples" ? "meter/" : `meter/${chosen}/`).all<any>();
   const poems = new Map<string, any>();
   for (const r of rows.results) {
-    const id = poemIdOf(r.id), meta = JSON.parse(r.poem ?? "{}");
-    const p = poems.get(id) ?? { id, collection: collectionOf(id), title: meta.title, poet: meta.poet, opening: meta.opening,
+    const id = poemIdOf(r.id);
+    if (collectionOf(id) !== chosen) continue;
+    const meta = JSON.parse(r.poem ?? "{}");
+    const p = poems.get(id) ?? { id, collection: chosen, title: meta.title, poet: meta.poet, opening: meta.opening,
       hint: meta.source_meter_hint ?? null, rhyme: rawiy(r.first_ajuz ?? ""), lines: 0, parts: 0, done: 0, meter: null as string | null };
     p.lines += r.lines; p.parts++;
     if (r.status === "done") p.done++;
@@ -209,11 +232,7 @@ async function listPoems(env: Env) {
     poems.set(id, p);
   }
   const list = [...poems.values()].map((p) => ({ ...p, status: p.done === p.parts ? "done" : p.done ? "partial" : "open", meter_ar: p.meter ? METER_AR[p.meter] ?? p.meter : null }));
-  const collections = [...new Set(list.map((p) => p.collection))].map((c) => {
-    const ps = list.filter((p) => p.collection === c);
-    return { id: c, poet: ps[0]?.poet, poems: ps.length, lines: ps.reduce((a, p) => a + p.lines, 0), done: ps.filter((p) => p.status === "done").length };
-  });
-  return { collections, poems: list };
+  return { collections, collection: chosen, poems: list };
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
@@ -330,7 +349,7 @@ export default {
         const rows = r.results.map((x) => ({ ...x, result: JSON.parse(x.result), output: x.output ? JSON.parse(x.output) : null }));
         return json({ results: rows, next: rows.length === limit ? rows[rows.length - 1].id : null });
       }
-      if (p === "/api/poems") return json(await listPoems(env), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/poems") return json(await listPoems(env, url.searchParams.get("collection")), 200, { "cache-control": "public, max-age=60" });
       const pm = p.match(/^\/api\/poem\/(.+)$/);
       if (pm) {
         const out = await poemDetail(env, decodeURIComponent(pm[1]));

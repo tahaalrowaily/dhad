@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>فهرس القصائد | ضاد</title>
-<meta name="description" content="فهرس قصائد ديوان المتنبي في ضاد، مرتبة على حروف القافية، مع حالة التشكيل والتقطيع لكل قصيدة.">
+<meta name="description" content="فهارس دواوين الشعر العربي في ضاد، مرتبة على حروف القافية، مع حالة التشكيل والتقطيع لكل قصيدة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -14,6 +14,13 @@
 /* Layout: the index of a printed diwan (فهرس القصائد), ordered by rhyme letter, each poem named by its opening half-line. */
 .head{padding-block:36px 8px;display:grid;gap:10px}
 .head h1{font-size:clamp(2rem,4vw,2.6rem)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.shelf button{font:inherit;text-align:start;display:grid;gap:2px;padding:12px 14px 10px;border:1px solid var(--rule);border-inline-start:4px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
+.shelf button:hover{border-inline-start-color:var(--gold);transform:translateY(-1px)}
+.shelf button[aria-pressed="true"]{border-color:var(--lapis);border-inline-start-color:var(--lapis);background:var(--lapis-soft)}
+.shelf b{font-family:var(--f-display);font-size:1.15rem;font-weight:700;line-height:1.4}
+.shelf small{font-size:.78rem;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.shelf button{transition:none}.shelf button:hover{transform:none}}
 .coll{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:18px}
 .coll h2{font-size:1.5rem}
 .facts{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2)}
@@ -62,8 +69,9 @@ ol.poems a:hover{background:var(--sheet)}
     <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>تصفّح</span></nav>
     <h1>فهرس القصائد</h1>
     <p class="muted">مرتّبة على حروف القافية كما في فهارس الدواوين. القصيدة المكتملة تُعرض مشكولة ومقطّعة، والباقية تنتظر وكيلاً.</p>
+    <div class="shelf" id="shelf" role="group" aria-label="الدواوين"></div>
     <div class="coll" id="coll" hidden>
-      <h2 id="coll-name">ديوان المتنبي</h2>
+      <h2 id="coll-name"></h2>
       <div class="facts"><span>القصائد <b class="num" id="f-poems">—</b></span><span>الأبيات <b class="num" id="f-lines">—</b></span><span>المكتملة <b class="num" id="f-done">—</b></span></div>
     </div>
   </div>
@@ -91,6 +99,7 @@ ol.poems a:hover{background:var(--sheet)}
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+" بيتاً";}
+  function qasaid(n){return n===1?"قصيدة واحدة":n===2?"قصيدتان":(n%100>=3&&n%100<=10)?ar(n)+" قصائد":ar(n)+" قصيدة";}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   function norm(s){return (s||"").replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();}
   var ORDER="ءابتثجحخدذرزسشصضطظعغفقكلمنهوي";
@@ -117,12 +126,30 @@ ol.poems a:hover{background:var(--sheet)}
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){status=b.getAttribute("data-s");document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw();});});
   q.addEventListener("input",draw);
 
-  fetch("/api/poems").then(function(r){return r.json();}).then(function(d){
-    all=d.poems||[];
-    var c=(d.collections||[])[0];
-    if(c){document.getElementById("coll").hidden=false;document.getElementById("f-poems").textContent=ar(c.poems);document.getElementById("f-lines").textContent=ar(c.lines);document.getElementById("f-done").textContent=ar(c.done);if(c.poet)document.getElementById("coll-name").textContent="ديوان "+c.poet;}
-    draw();
-  }).catch(function(){list.innerHTML='<p class="empty">تعذّر تحميل الفهرس. حاول مرة أخرى.</p>';});
+  // OpenITI names a collection by the author's death year (AH) and name: 0231AbuTamam.Diwan…
+  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+ar(m[1])+" هـ":"";}
+  function shelf(cols,cur){
+    document.getElementById("shelf").innerHTML=cols.length<2?"":cols.map(function(c){
+      return '<button type="button" data-c="'+esc(c.id)+'" aria-pressed="'+(c.id===cur)+'"><b>'+esc(c.poet||c.title)+'</b><small>'+died(c.id)+(died(c.id)?"، ":"")+qasaid(c.poems)+'</small><small>'+(c.done?"المكتملة "+ar(c.done):"لم تبدأ بعد")+'</small></button>';
+    }).join("");
+    document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){load(b.getAttribute("data-c"));});});
+  }
+  function load(want){
+    list.innerHTML='<p class="empty">جارٍ تحميل الفهرس…</p>';
+    fetch("/api/poems"+(want?"?collection="+encodeURIComponent(want):"")).then(function(r){return r.json();}).then(function(d){
+      all=d.poems||[];
+      var cols=d.collections||[],c=cols.filter(function(x){return x.id===d.collection;})[0];
+      shelf(cols,d.collection);
+      if(c){
+        document.getElementById("coll").hidden=false;
+        document.getElementById("f-poems").textContent=ar(c.poems);document.getElementById("f-lines").textContent=ar(c.lines);document.getElementById("f-done").textContent=ar(c.done);
+        document.getElementById("coll-name").textContent=c.title||("ديوان "+c.poet);
+        try{history.replaceState(null,"","?c="+encodeURIComponent(c.id));}catch(e){}
+      }
+      draw();
+    }).catch(function(){list.innerHTML='<p class="empty">تعذّر تحميل الفهرس. حاول مرة أخرى.</p>';});
+  }
+  load(new URLSearchParams(location.search).get("c"));
 })();
 </script>
 </body>

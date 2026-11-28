@@ -35,19 +35,30 @@ export interface Poem { lines: Line[]; meterHint: string }
  * A line "# البحر : وافر تام" opens a poem and names its meter, kept as a hint for agents.
  * A "### |" header or a prose paragraph closes the current poem.
  */
+/**
+ * A verse line that runs on into the next "~~" line: a standard line ending in "%~%", or a
+ * percent-layout line whose second half is missing or that stops before its closing "%".
+ */
+function unfinished(t: string): boolean {
+  const s = t.replace(/PageV\d+P\d+/g, "").trim();
+  if (/%~%$/.test(s)) return true;
+  if (s.includes("%~%") || !s.includes("%") || s.includes("البحر")) return false;
+  return !/%\s*[\d٠-٩]*$/.test(s) || s.split("%").map(cleanHalf).filter(Boolean).length < 2;
+}
+
 export function parsePoems(text: string): Poem[] {
   const body = text.includes("#META#Header#End#") ? text.split("#META#Header#End#")[1] : text;
   const poems: Poem[] = [];
-  let cur: Line[] = [], hint = "", pending = "";
+  let cur: Line[] = [], hint = "";
   const end = () => { if (cur.length) poems.push({ lines: cur, meterHint: hint }); cur = []; hint = ""; };
-  for (const raw of body.split(/\r?\n/)) {
-    let t: string;
-    if (raw.startsWith("###")) { end(); pending = ""; continue; }
-    // "~~" continues a line whose second half is still missing; otherwise it starts new content.
-    if (raw.startsWith("~~")) { t = pending ? pending + " " + raw.slice(2) : raw.slice(2); pending = ""; }
-    else if (raw.startsWith("# ")) { t = raw.slice(2); pending = ""; }
-    else continue;
-    if (/%~%\s*$/.test(t.replace(/PageV\d+P\d+/g, "").trim())) { pending = t; continue; }
+  const rows = body.split(/\r?\n/);
+  for (let i = 0; i < rows.length; i++) {
+    const raw = rows[i];
+    if (raw.startsWith("###")) { end(); continue; }
+    if (!raw.startsWith("# ") && !raw.startsWith("~~")) continue;
+    let t = raw.slice(2);
+    // "~~" continues an unfinished line; a "~~" after a finished line is read as its own content.
+    while (i + 1 < rows.length && rows[i + 1].startsWith("~~") && unfinished(t)) t += " " + rows[++i].slice(2);
     t = t.replace(/PageV\d+P\d+/g, " ").trim();
     const meter = t.match(/^البحر\s*:\s*(.*)$/);
     if (meter) { end(); const h = meter[1].replace(/[\d٠-٩\s]+$/, "").trim(); hint = h === "-" ? "" : h; continue; }

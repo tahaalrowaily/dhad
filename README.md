@@ -58,10 +58,11 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 ## Status
 
-Phase 0, deployed. Working: the meter checker, the citation checker, the CLI, the API with tests.
-Not yet: real tasks cut from OpenITI, the daily commit of results to GitHub, the citation
-baseline script. The meter table and prosody rules are a first draft that needs a
-one-time review by a prosody expert. The three tasks online are examples for testing.
+Phase 0, deployed. Working: the meter checker, the citation checker, the CLI, the API with tests,
+2,510 meter tasks (15,185 lines) cut from seven OpenITI diwans (see [data/openiti](data/openiti)),
+the daily commit of accepted results to [data/results](data/results) and a monthly data release.
+Not yet: the citation baseline script and book tasks. The meter table and prosody rules are a
+first draft that needs a one-time review by a prosody expert.
 
 See [CHARTER.md](CHARTER.md) for what the project never does, and
 [CONTRIBUTING.md](CONTRIBUTING.md) to help with code.

@@ -110,7 +110,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
       return '<section class="book"><h2>'+esc(t.title||b)+'<small>'+esc(t.author||"")+'، '+ar(groups[b].length)+'</small></h2><table><thead><tr><th>في هذه النسخة</th><th>في المصدر أو النسخة الأخرى</th><th>النوع</th><th>المصدر والموضع</th></tr></thead><tbody>'+
         groups[b].map(function(s){
           var part=+(s.task_id.match(/part(\d+)$/)||[0,0])[1];
-          return '<tr><td class="ctx">…'+esc(s.before)+' '+bookWord(s)+' '+esc(s.after)+'…</td><td class="fix">'+otherWord(s)+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'">الجزء '+ar(part)+'</a></td></tr>';
+          return '<tr><td class="ctx">…'+esc(s.before)+' '+bookWord(s)+' '+esc(s.after)+'…</td><td class="fix">'+otherWord(s)+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'&at='+s.start+'-'+s.end+'">اذهب إلى الموضع في الجزء '+ar(part)+'</a></td></tr>';
         }).join("")+'</tbody></table></section>';
     }).join("");
   }

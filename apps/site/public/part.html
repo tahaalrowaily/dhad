@@ -31,6 +31,10 @@ mark.near{border-bottom-style:dashed}
 mark sup{font-family:var(--f-body);font-size:.62rem;color:var(--lapis);margin-inline-start:2px}
 mark.quran sup{color:var(--ok)}
 mark.on,mark:hover{background:var(--lapis-soft)}
+.focus{background:var(--warn-soft);color:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--warn);scroll-margin-top:140px}
+.focus.pulse{animation:pulse 1.4s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 2px var(--warn)}50%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 2px var(--warn)}}
+@media (prefers-reduced-motion:reduce){.focus.pulse{animation:none}}
 mark.quran.on,mark.quran:hover{background:var(--ok-soft)}
 aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);max-height:calc(100vh - 90px);overflow:auto;display:grid;gap:10px}
 aside h2{font-size:1.05rem}
@@ -38,6 +42,7 @@ aside h2{font-size:1.05rem}
 .notes li{background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--lapis);border-radius:6px;padding:10px 12px;font-size:.86rem;cursor:pointer;scroll-margin-top:10px;transition:border-color .2s}
 .notes li.quran{border-inline-start-color:var(--ok)}
 .notes li.ed{border-inline-start-color:var(--warn);cursor:default}
+.notes .go{float:left;font-size:.75rem}
 .notes li.on{border-color:var(--lapis)}
 .notes .n{font-family:var(--f-mono);color:var(--ink-2);font-size:.75rem}
 .notes .ref{font-family:var(--f-display);font-size:1.05rem;line-height:1.8;margin:4px 0}
@@ -85,7 +90,8 @@ aside h2{font-size:1.05rem}
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var id=new URLSearchParams(location.search).get("id");
+  var qs=new URLSearchParams(location.search),id=qs.get("id");
+  var at=/^(\d+)-(\d+)$/.exec(qs.get("at")||""),F=at?{s:+at[1],e:+at[2]}:null;
   if(!id){document.getElementById("text").innerHTML='<p class="empty">لم يُحدَّد جزء. <a href="/books.html">اختر من الكتب</a>.</p>';return;}
 
   // The part is OpenITI mARkdown: "# " opens a paragraph, "~~" continues one, "### |" is a heading,
@@ -93,10 +99,15 @@ aside h2{font-size:1.05rem}
   function render(text,found){
     var marks=found.slice().sort(function(a,b){return a.start-b.start;}),mi=0,cur=null,out=[];
     function open(){out.push('<mark data-i="'+cur+'" class="'+marks[cur].kind+(marks[cur].label==="near"?" near":"")+'">');}
+    function put(a,e){
+      if(!F||e<=F.s||a>=F.e){out.push(esc(text.slice(a,e)));return;}
+      var x=Math.max(a,F.s),y=Math.min(e,F.e);
+      out.push(esc(text.slice(a,x))+'<span class="focus">'+esc(text.slice(x,y))+'</span>'+esc(text.slice(y,e)));
+    }
     function plain(a,b){
       while(a<b){
-        if(cur!==null){var e=Math.min(b,marks[cur].end);out.push(esc(text.slice(a,e)));a=e;if(a===marks[cur].end){out.push('<sup>'+ar(cur+1)+'</sup></mark>');cur=null;mi++;}}
-        else{var nx=mi<marks.length?marks[mi].start:Infinity,e2=Math.min(b,nx);out.push(esc(text.slice(a,e2)));a=e2;if(a===nx&&a<b){cur=mi;open();}}
+        if(cur!==null){var e=Math.min(b,marks[cur].end);put(a,e);a=e;if(a===marks[cur].end){out.push('<sup>'+ar(cur+1)+'</sup></mark>');cur=null;mi++;}}
+        else{var nx=mi<marks.length?marks[mi].start:Infinity,e2=Math.min(b,nx);put(a,e2);a=e2;if(a===nx&&a<b){cur=mi;open();}}
       }
     }
     function brk(html){if(cur!==null){out.push("</mark>"+html);open();}else out.push(html);}
@@ -134,6 +145,13 @@ aside h2{font-size:1.05rem}
     document.getElementById("pager").innerHTML=(b.part>1?'<a href="/part.html?id='+encodeURIComponent(base+"part"+pad(b.part-1))+'">الجزء السابق</a>':'<span>الجزء السابق</span>')+
       (b.part<b.parts?'<a href="/part.html?id='+encodeURIComponent(base+"part"+pad(b.part+1))+'">التالي</a>':'<span>التالي</span>');
     document.getElementById("text").innerHTML=render(d.text,found);
+    var fx=document.querySelector(".focus");
+    if(fx){
+      // Jump once the Arabic fonts have loaded, so the layout no longer moves under the scroll.
+      try{history.scrollRestoration="manual";}catch(e){}
+      var go=function(){fx.scrollIntoView({block:"center"});fx.classList.add("pulse");};
+      (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(go);});
+    }
     document.getElementById("notes").innerHTML=found.map(function(c,i){
       return '<li id="n'+i+'" data-i="'+i+'" class="'+c.kind+'"><span class="n">'+ar(i+1)+'</span>'+c.refs.map(function(r){return refLine(r,d.refs||{});}).join("")+
         '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'<span class="pill p-ok">مطابقة حرفية</span>')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
@@ -142,7 +160,7 @@ aside h2{font-size:1.05rem}
     if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/#join">ساهم بوكيلك</a> ليكملها.</div>';
     var eds=(d.slips||[]).filter(function(s){return s.kind==="edition";});
     if(eds.length)document.getElementById("editions").innerHTML='<h2 style="margin-top:14px">اختلاف النسخ</h2><ul class="notes">'+eds.map(function(s){
-      return '<li class="ed"><div class="ref">…'+esc(s.before.slice(-30))+' <b>'+esc(s.book_words)+'</b> '+esc(s.after.slice(0,30))+'…</div><div class="src">في نسخة أخرى «'+esc(s.ref_words)+'»'+(s.likely==="ref"?'، وهو الأرجح':s.likely==="book"?'، وما هنا هو الأرجح':'')+'</div></li>';
+      return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+s.start+'-'+s.end+'">اذهب إلى الموضع</a><div class="ref">…'+esc(s.before.slice(-30))+' <b>'+esc(s.book_words)+'</b> '+esc(s.after.slice(0,30))+'…</div><div class="src">في نسخة أخرى «'+esc(s.ref_words)+'»'+(s.likely==="ref"?'، وهو الأرجح':s.likely==="book"?'، وما هنا هو الأرجح':'')+'</div></li>';
     }).join("")+'</ul><p class="muted" style="font-size:.8rem"><a href="/slips.html">كل الأخطاء المحتملة</a></p>';
     var src=d.source||{};
     document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(src.license)+'، ونص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.';

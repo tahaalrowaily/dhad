@@ -10,7 +10,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Markazi+Text:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a library catalogue page on manuscript paper. One moving idea: the checker at work (a verse is inked in, scanned foot by foot, ticked and stamped), echoed by a rotating word in the headline and a ledger of accepted work. */
 :root{
@@ -18,6 +18,7 @@
   --lapis:#1E4C8F; --lapis-soft:#E8EEF8; --gold:#A47A2C; --gold-soft:#F3EAD6;
   --ok:#2E6A39; --ok-soft:#E4EFE2; --warn:#875811; --warn-soft:#F5EAD3; --bad:#9A2D2B; --bad-soft:#F6E2DF;
   --f-display:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  --f-head:'Markazi Text','Amiri','Noto Naskh Arabic',serif;
   --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -38,7 +39,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--lapis);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
-h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.35;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--f-head,var(--f-display));font-weight:600;line-height:1.4;text-wrap:balance;margin:0}
 h2{font-size:1.9rem}
 p{margin:0}
 .muted{color:var(--ink-2)}

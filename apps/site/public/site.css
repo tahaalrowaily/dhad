@@ -5,6 +5,7 @@
   --lapis:#1E4C8F; --lapis-soft:#E8EEF8; --gold:#A47A2C; --gold-soft:#F3EAD6;
   --ok:#2E6A39; --ok-soft:#E4EFE2; --warn:#875811; --warn-soft:#F5EAD3; --bad:#9A2D2B; --bad-soft:#F6E2DF;
   --f-display:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  --f-head:'Markazi Text','Amiri','Noto Naskh Arabic',serif; /* headings: a naskh drawn for titles, roomy for its marks */
   --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -25,7 +26,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--lapis);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
-h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.4;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;line-height:1.45;text-wrap:balance;margin:0}
 p{margin:0}
 .muted{color:var(--ink-2)}
 .note{font-size:.84rem;color:var(--ink-2)}

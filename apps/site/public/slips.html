@@ -28,6 +28,9 @@ th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:
 td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 .ctx{font-family:var(--f-display);font-size:1.12rem;line-height:1.9;color:var(--ink-2)}
 .ctx del{color:var(--bad);text-decoration-thickness:1.5px;font-weight:700}
+.ctx .alt{color:var(--warn);font-weight:700;border-bottom:1.5px dotted var(--warn)}
+.lk{display:block;font-family:var(--f-body);font-size:.7rem;font-weight:500;color:var(--ink-2)}
+.ctx .lk{display:inline;margin-inline-start:4px;color:var(--ok)}
 .fix{font-family:var(--f-display);font-size:1.2rem;color:var(--ok);font-weight:700;white-space:nowrap}
 .src{font-size:.8rem;color:var(--ink-2)}
 .cls{font-size:.74rem;border-radius:999px;padding:1px 9px;white-space:nowrap}
@@ -68,6 +71,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
       <button type="button" data-c="letters" aria-pressed="false">خطأ مطبعي محتمل</button>
       <button type="button" data-c="spelling" aria-pressed="false">فرق في الرسم</button>
       <button type="button" data-c="word" aria-pressed="false">كلمة مختلفة</button>
+      <button type="button" data-c="edition" aria-pressed="false">بين نسختين</button>
     </div>
   </div>
   <div id="list"><p class="empty">جارٍ التحميل…</p></div>
@@ -84,19 +88,29 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
   var all=[],titles={},cls="all";
   function where(s){
     if(s.kind==="quran"){var sv=s.ref.slice(6).split(":");return 'القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1]);}
+    if(s.kind==="edition")return 'نسخة أخرى من الكتاب في OpenITI';
     return '<a href="/poem.html?id='+encodeURIComponent(s.ref.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">بيت من ديوان</a>';
   }
+  // Strike the book's word only when the evidence is against it: a quoted source, or a form found
+  // nowhere else while the other is common. Otherwise the two readings stand side by side.
+  function bookWord(s){
+    var w=esc(s.book_words||"—");
+    return s.likely==="ref"?'<del>'+w+'</del>':'<b class="alt">'+w+'</b>'+(s.likely==="book"?'<small class="lk">الأرجح</small>':'');
+  }
+  function otherWord(s){
+    return esc(s.ref_words||"—")+(s.kind==="edition"?'<small class="lk">'+(s.likely==="ref"?"الأرجح":"في النسخة الأخرى")+'</small>':'');
+  }
   function draw(){
-    var shown=all.filter(function(s){return cls==="all"||s.class===cls;});
+    var shown=all.filter(function(s){return cls==="all"||(cls==="edition"?s.kind==="edition":s.class===cls&&s.kind!=="edition");});
     if(!shown.length){document.getElementById("list").innerHTML='<p class="empty">'+(all.length?"لا شيء من هذا النوع بعد.":"لم يُعثر على أخطاء محتملة بعد. تظهر هنا حين يجد الوكلاء اقتباسات قريبة من مصادرها.")+'</p>';return;}
     var groups={},order=[];
     shown.forEach(function(s){var b=s.task_id.replace(/\/part\d+$/,"");if(!groups[b]){groups[b]=[];order.push(b);}groups[b].push(s);});
     document.getElementById("list").innerHTML=order.map(function(b){
       var t=titles[b]||{};
-      return '<section class="book"><h2>'+esc(t.title||b)+'<small>'+esc(t.author||"")+'، '+ar(groups[b].length)+'</small></h2><table><thead><tr><th>في الكتاب</th><th>في المصدر</th><th>النوع</th><th>المصدر والموضع</th></tr></thead><tbody>'+
+      return '<section class="book"><h2>'+esc(t.title||b)+'<small>'+esc(t.author||"")+'، '+ar(groups[b].length)+'</small></h2><table><thead><tr><th>في هذه النسخة</th><th>في المصدر أو النسخة الأخرى</th><th>النوع</th><th>المصدر والموضع</th></tr></thead><tbody>'+
         groups[b].map(function(s){
           var part=+(s.task_id.match(/part(\d+)$/)||[0,0])[1];
-          return '<tr><td class="ctx">…'+esc(s.before)+' <del>'+esc(s.book_words||"—")+'</del> '+esc(s.after)+'…</td><td class="fix">'+esc(s.ref_words||"—")+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'">الجزء '+ar(part)+'</a></td></tr>';
+          return '<tr><td class="ctx">…'+esc(s.before)+' '+bookWord(s)+' '+esc(s.after)+'…</td><td class="fix">'+otherWord(s)+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'">الجزء '+ar(part)+'</a></td></tr>';
         }).join("")+'</tbody></table></section>';
     }).join("");
   }

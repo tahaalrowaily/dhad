@@ -23,7 +23,7 @@ for (const b of books) for (const part of b.parts) {
     if (!ref) continue;
     for (const s of slipsIn(d.text, c, ref)) {
       const before = plainText(d.text.slice(Math.max(0, s.start - 90), s.start)).slice(-70), after = plainText(d.text.slice(s.end, s.end + 90)).slice(0, 70);
-      console.log(`INSERT OR IGNORE INTO slips (task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after) VALUES (${[d.id, c.by, c.refs[0], c.kind, s.start, s.end, s.book, s.ref, s.class, before, after].map(q).join(", ")});`);
+      console.log(`INSERT OR IGNORE INTO slips (task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after, likely) VALUES (${[d.id, c.by, c.refs[0], c.kind, s.start, s.end, s.book, s.ref, s.class, before, after, "ref"].map(q).join(", ")});`);
       n++;
     }
   }

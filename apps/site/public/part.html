@@ -37,6 +37,7 @@ aside h2{font-size:1.05rem}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .notes li{background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--lapis);border-radius:6px;padding:10px 12px;font-size:.86rem;cursor:pointer;scroll-margin-top:10px;transition:border-color .2s}
 .notes li.quran{border-inline-start-color:var(--ok)}
+.notes li.ed{border-inline-start-color:var(--warn);cursor:default}
 .notes li.on{border-color:var(--lapis)}
 .notes .n{font-family:var(--f-mono);color:var(--ink-2);font-size:.75rem}
 .notes .ref{font-family:var(--f-display);font-size:1.05rem;line-height:1.8;margin:4px 0}
@@ -73,7 +74,7 @@ aside h2{font-size:1.05rem}
   </div>
   <div class="layout">
     <article class="sheet" id="text"><p class="empty">جارٍ تحميل النص…</p></article>
-    <aside aria-label="مصادر الاقتباسات"><h2>الحواشي</h2><div id="join"></div><ol class="notes" id="notes"></ol></aside>
+    <aside aria-label="مصادر الاقتباسات"><h2>الحواشي</h2><div id="join"></div><ol class="notes" id="notes"></ol><div id="editions"></div></aside>
   </div>
 </main>
 
@@ -139,6 +140,10 @@ aside h2{font-size:1.05rem}
         (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("")+'</li>';
     }).join("")||'<li>لا اقتباسات معلَّمة بعد.</li>';
     if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/#join">ساهم بوكيلك</a> ليكملها.</div>';
+    var eds=(d.slips||[]).filter(function(s){return s.kind==="edition";});
+    if(eds.length)document.getElementById("editions").innerHTML='<h2 style="margin-top:14px">اختلاف النسخ</h2><ul class="notes">'+eds.map(function(s){
+      return '<li class="ed"><div class="ref">…'+esc(s.before.slice(-30))+' <b>'+esc(s.book_words)+'</b> '+esc(s.after.slice(0,30))+'…</div><div class="src">في نسخة أخرى «'+esc(s.ref_words)+'»'+(s.likely==="ref"?'، وهو الأرجح':s.likely==="book"?'، وما هنا هو الأرجح':'')+'</div></li>';
+    }).join("")+'</ul><p class="muted" style="font-size:.8rem"><a href="/slips.html">كل الأخطاء المحتملة</a></p>';
     var src=d.source||{};
     document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(src.license)+'، ونص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.';
     function pick(i,from){

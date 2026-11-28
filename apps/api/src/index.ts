@@ -155,7 +155,7 @@ async function slipStatements(env: Env, task: any, who: string, output: any[]) {
     const ref = text.get(c.refs[0]);
     if (!ref) continue;
     for (const sl of slipsIn(task.text, c, ref)) {
-      out.push(env.DB.prepare("INSERT OR IGNORE INTO slips (task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(
+      out.push(env.DB.prepare("INSERT OR IGNORE INTO slips (task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after, likely) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ref')").bind(
         task.id, who, c.refs[0], c.kind, sl.start, sl.end, sl.book, sl.ref, sl.class,
         plainText(task.text.slice(Math.max(0, sl.start - 90), sl.start)).slice(-70), plainText(task.text.slice(sl.end, sl.end + 90)).slice(0, 70)));
     }
@@ -377,7 +377,7 @@ async function partDetail(env: Env, id: string) {
     const r = await env.DB.prepare(`SELECT id, display, source FROM quotes WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<any>();
     for (const q of r.results) refs[q.id] = { display: q.display, source: q.source };
   }
-  const slips = (await env.DB.prepare("SELECT ref, start, end, book_words, ref_words, class FROM slips WHERE task_id = ? ORDER BY start").bind(id).all<any>()).results;
+  const slips = (await env.DB.prepare("SELECT ref, kind, start, end, book_words, ref_words, class, likely, before, after FROM slips WHERE task_id = ? ORDER BY start").bind(id).all<any>()).results;
   return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips };
 }
 
@@ -477,7 +477,7 @@ export default {
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.
         const after = Number(url.searchParams.get("after") ?? 0) || 0;
-        const r = await env.DB.prepare("SELECT id, task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after, created_at FROM slips WHERE id > ? ORDER BY id LIMIT 500").bind(after).all<any>();
+        const r = await env.DB.prepare("SELECT id, task_id, owner, ref, kind, start, end, book_words, ref_words, class, before, after, likely, created_at FROM slips WHERE id > ? ORDER BY id LIMIT 500").bind(after).all<any>();
         return json({ slips: r.results, next: r.results.length === 500 ? r.results[499].id : null }, 200, { "cache-control": "public, max-age=60" });
       }
       const bp = p.match(/^\/api\/part\/(.+)$/);

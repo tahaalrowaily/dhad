@@ -19,3 +19,16 @@ Made with:
 node tools/citation-tasks.ts <downloaded file> --repo OpenITI/0400AH --commit <sha> --path data/<author>/<book>/<file> \
   --title "<title>" --author "<author>" --license "CC BY-NC-SA 4.0" > data/citation/<book>.citation-tasks.json
 ```
+
+## Second editions compared
+
+Each book was also compared word by word with another edition in OpenITI (`tools/edition-compare.ts`).
+One-for-one word differences of one or two letters are listed with the possible slips
+(`data/results/slips`, kind `edition`); a form found nowhere else in either edition, against one found
+often, is marked as the likely slip. Long stretches present in only one edition are skipped.
+
+| Book | Other edition | Pinned commit | Differences |
+| --- | --- | --- | --- |
+| الموازنة | [Sham19Y0026183](https://github.com/OpenITI/0375AH/blob/16ef2958043f734f4296c596e254846e4a33c3e1/data/0370AbuQasimAmidi/0370AbuQasimAmidi.Muwazana/0370AbuQasimAmidi.Muwazana.Sham19Y0026183-ara1.mARkdown) | `16ef295804` | 41 |
+| الوساطة | [Shamela0000489](https://github.com/OpenITI/0400AH/blob/5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29/data/0392IbnCabdCazizJurjani/0392IbnCabdCazizJurjani.Wisata/0392IbnCabdCazizJurjani.Wisata.Shamela0000489-ara1) | `5bb6966d8d` | 1 |
+| أبو الطيب المتنبي وما له وما عليه | no second edition in OpenITI | | |

@@ -90,7 +90,7 @@ async function main() {
   }
   if (slips.length) {
     mkdirSync(join(out, "slips"), { recursive: true });
-    const line = (s: any) => JSON.stringify({ task: s.task_id, start: s.start, end: s.end, book: s.book_words, reference: s.ref_words, ref: s.ref, kind: s.kind, class: s.class, found_by: s.owner, at: s.created_at });
+    const line = (s: any) => JSON.stringify({ task: s.task_id, start: s.start, end: s.end, book: s.book_words, reference: s.ref_words, ref: s.ref, kind: s.kind, class: s.class, likely: s.likely ?? null, found_by: s.owner, at: s.created_at });
     writeFileSync(join(out, "slips", "possible-slips.jsonl"), slips.sort((a, b) => a.task_id.localeCompare(b.task_id) || a.start - b.start).map(line).join("\n") + "\n");
   }
 

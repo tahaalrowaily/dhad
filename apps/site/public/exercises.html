@@ -58,7 +58,7 @@
         if(box.querySelector(".right,.wrong"))return;
         asked++;var ok=b.textContent===e.answer;if(ok)right++;
         box.querySelectorAll(".choices button").forEach(function(x){if(x.textContent===e.answer)x.className="right";else if(x===b)x.className="wrong";});
-        document.getElementById("after").innerHTML='<p class="why">'+(ok?'أحسنت. ':'الجواب «'+esc(e.answer)+'». ')+esc(e.explain)+(e.link?' <a href="'+esc(e.link)+'">المصدر</a>':'')+'</p><button type="button" class="next" id="nx">سؤال آخر</button>';
+        document.getElementById("after").innerHTML='<p class="why">'+(ok?'أحسنت. ':'الجواب «'+esc(e.answer)+'». ')+esc(e.explain)+(e.link?' <a href="'+esc(e.link)+'">من أين جاء السؤال</a>':'')+'</p><button type="button" class="next" id="nx">سؤال آخر</button>';
         document.getElementById("score").textContent="أصبت "+ar(right)+" من "+ar(asked);
         document.getElementById("nx").onclick=load;document.getElementById("nx").focus();
       });});

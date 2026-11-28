@@ -30,8 +30,7 @@ export function conjugationExercise(root: string, form: Form, slot: string, bab:
     kind: "conjugate",
     question: `ما ${SLOT_AR[slot]} من الجذر «${root}» على وزن «${FORM_AR[form]}»؟`,
     choices: shuffle([p[slot], ...shuffle([...others], rnd).slice(0, 3)], rnd), answer: p[slot],
-    explain: `يولّد محرّك الصرف في ضاد هذه الصيغة من الجذر والوزن: ${SLOT_AR[slot]} «${p[slot]}»، والماضي «${p.past}»${p.present ? ` والمضارع «${p.present}»` : ""}.`,
-    link: `/api/morph/${encodeURIComponent(root)}`,
+    explain: `يولّد محرّك الصرف في ضاد هذه الصيغة من الجذر والوزن: ${["past", "present", slot].filter((x, i, xs) => p[x] && xs.indexOf(x) === i).map((x) => `${SLOT_AR[x]} «${p[x]}»`).join("، و")}.`,
   };
 }
 

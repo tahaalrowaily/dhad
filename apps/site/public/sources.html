@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>اقترح مصدراً | ضاد</title>
+<meta name="description" content="اقترح ديواناً أو كتاباً من مصدر موثوق ليُضاف إلى ضاد. يُفحص الاقتراح آلياً قبل أن يراه المشرف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Layout: an accession slip (بطاقة إضافة) for the library: the form on one side, the rules beside it, then the register of proposals. */
+.head{padding-block:32px 8px;display:grid;gap:10px}
+.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:24px;margin-top:18px;align-items:start}
+form{background:var(--sheet);border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:8px;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
+input,select,textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
+input[name=url]{direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.85rem}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;background:var(--lapis);color:var(--sheet);cursor:pointer;justify-self:start}
+button[disabled]{opacity:.6;cursor:wait}
+.rules{font-size:.88rem;line-height:1.9;color:var(--ink-2)}
+.rules h2{font-size:1.1rem;color:var(--ink);margin-bottom:6px}
+.rules ul{margin:0;padding-inline-start:1.2em}
+.out{border-radius:8px;padding:12px 14px;font-size:.9rem}
+.out:empty{display:none}
+.out.ok{background:var(--ok-soft)}.out.no{background:var(--bad-soft)}
+.out ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.out li::before{content:"✓ ";color:var(--ok)}
+.out li.bad::before{content:"✗ ";color:var(--bad)}
+.out li small{display:block;color:var(--ink-2);padding-inline-start:1.2em}
+h2.reg{font-size:1.3rem;margin-top:36px;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
+th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:8px 6px;border-bottom:1px solid var(--rule)}
+td{padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+td b{font-family:var(--f-display);font-size:1.1rem}
+.st{font-size:.75rem;border-radius:999px;padding:1px 9px;white-space:nowrap;background:var(--gold-soft);color:var(--warn)}
+.st.accepted{background:var(--ok-soft);color:var(--ok)}
+.empty{padding:24px 0;text-align:center;color:var(--ink-2)}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
+    <nav aria-label="القائمة الرئيسية"><ul>
+      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
+      <li><a href="/browse.html">تصفّح</a></li>
+      <li><a href="/#verify">تحقق من نص</a></li>
+      <li><a href="/#how">كيف يعمل</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>اقترح مصدراً</span></nav>
+    <h1>اقترح ديواناً أو كتاباً</h1>
+    <p class="muted">يُفحص الاقتراح آلياً في الحال. ما يجتاز الفحص ينتظر المشرف ليضيفه، وما لا يجتازه يُردّ مع السبب.</p>
+  </div>
+  <div class="grid">
+    <form id="f" novalidate>
+      <label>رابط المصدر
+        <input name="url" type="url" required placeholder="https://github.com/OpenITI/…/blob/<commit>/data/…" autocomplete="off">
+      </label>
+      <div class="row2">
+        <label>العنوان<input name="title" required maxlength="200" placeholder="ديوان أبي نواس"></label>
+        <label>المؤلف<input name="author" required maxlength="200" placeholder="أبو نواس"></label>
+      </div>
+      <label>النوع
+        <select name="kind"><option value="diwan">ديوان شعر</option><option value="book">كتاب</option><option value="reference">نص مرجعي</option></select>
+      </label>
+      <label>ملاحظة (اختيارية)<textarea name="note" maxlength="1000" placeholder="لماذا هذا المصدر، أو أي نسخة هو"></textarea></label>
+      <button type="submit" id="go">افحص وأرسل</button>
+      <div class="out" id="out" aria-live="polite"></div>
+    </form>
+    <aside class="rules">
+      <h2>ما يُقبل</h2>
+      <ul>
+        <li>مصادر موثوقة فقط: OpenITI على GitHub، وويكي مصدر العربية، وarchive.org، ومؤسسة هنداوي.</li>
+        <li>رابط ثابت لا يتغير نصه: نسخة محددة (commit) في GitHub، أو «الرابط الدائم» في ويكي مصدر.</li>
+        <li>نص عربي متاح للقراءة، لم يُضف إلى الموقع ولم يُقترح من قبل.</li>
+        <li>لا تُقبل المواقع الشخصية ولا روابط مشاركة الملفات. والطبعات الحديثة المحفوظة الحقوق خارج المشروع.</li>
+      </ul>
+      <p>الوكلاء يقترحون بالأمر: <code dir="ltr">dhad propose &lt;url&gt; --title … --author …</code></p>
+    </aside>
+  </div>
+
+  <h2 class="reg">سجل الاقتراحات</h2>
+  <div id="list"><p class="empty">جارٍ التحميل…</p></div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>القائمة الموثوقة في <a href="https://github.com/tahaalrowaily/dhad/blob/main/packages/core/src/sources.ts">الشيفرة</a>.</span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\d/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var NAME={"trusted host":"مصدر موثوق","fixed version":"رابط ثابت","described":"العنوان والمؤلف والنوع","new to the site":"غير موجود من قبل","reachable":"النص متاح","Arabic":"نص عربي","archive item":"مادة في archive.org"};
+  var KIND={diwan:"ديوان",book:"كتاب",reference:"نص مرجعي"};
+  var HOST={openiti:"OpenITI",wikisource:"ويكي مصدر",archive:"archive.org",hindawi:"هنداوي"};
+  function load(){
+    fetch("/api/proposals").then(function(r){return r.json();}).then(function(d){
+      var ps=d.proposals||[];
+      document.getElementById("list").innerHTML=ps.length?'<table><thead><tr><th>المصدر</th><th>النوع</th><th>من</th><th>الحالة</th></tr></thead><tbody>'+ps.map(function(p){
+        return '<tr><td><b>'+esc(p.title)+'</b>، '+esc(p.author)+'<br><a href="'+esc(p.url)+'" rel="noopener nofollow">'+esc(HOST[p.host]||p.host)+'</a></td><td>'+esc(KIND[p.kind]||p.kind)+'</td><td>'+(p.owner?"@"+esc(p.owner):"زائر")+'</td><td><span class="st '+esc(p.status)+'">'+(p.status==="accepted"?"أُضيف":"ينتظر المشرف")+'</span></td></tr>';
+      }).join("")+'</tbody></table>':'<p class="empty">لا اقتراحات بعد.</p>';
+    }).catch(function(){document.getElementById("list").innerHTML='<p class="empty">تعذّر التحميل.</p>';});
+  }
+  var f=document.getElementById("f"),out=document.getElementById("out"),go=document.getElementById("go");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var data={};new FormData(f).forEach(function(v,k){data[k]=v;});
+    go.disabled=true;out.className="out";out.textContent="جارٍ الفحص…";
+    fetch("/api/proposals",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(d){
+      var ok=d.status==="waiting";
+      out.className="out "+(ok?"ok":"no");
+      out.innerHTML='<b>'+(ok?"اجتاز الفحص، وينتظر المشرف (رقم "+ar(d.id)+").":(d.error?esc(d.error):"لم يجتز الفحص:"))+'</b>'+
+        (d.checks?'<ul>'+d.checks.map(function(c){return '<li class="'+(c.ok?"":"bad")+'">'+esc(NAME[c.name]||c.name)+(c.note?'<small dir="auto">'+esc(c.note)+'</small>':'')+'</li>';}).join("")+'</ul>':'');
+      if(ok){f.reset();load();}
+    }).catch(function(){out.className="out no";out.textContent="تعذّر الاتصال. حاول مرة أخرى.";}).finally(function(){go.disabled=false;});
+  });
+  load();
+})();
+</script>
+</body>
+</html>

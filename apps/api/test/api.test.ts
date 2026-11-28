@@ -25,12 +25,17 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: any, init?: any) => {
+  const u = String(input);
+  if (u.startsWith("https://raw.githubusercontent.com/OpenITI/")) {
+    if (u.includes("/missing")) return new Response("404", { status: 404 });
+    return new Response(u.includes("latin") ? "#META#Header#End#\n# This is an English text about poetry." : "#META#Header#End#\n# قفا نبك من ذكرى حبيب ومنزل بسقط اللوى بين الدخول فحومل");
+  }
   if (String(input) === "https://api.github.com/user") {
     const auth = new Headers(init?.headers).get("authorization");
     if (auth === "Bearer other-token") return new Response(JSON.stringify({ login: "other" }));
@@ -220,4 +225,24 @@ test("a part lists its other editions and serves one with the differing words", 
   const other = await (await call("/api/part/" + encodeURIComponent(id) + "?edition=edition%2Fx")).json() as any;
   assert.equal(other.view.text, "# قال أبو الطيب شعرا");
   assert.equal(other.view.diffs[0].other, "وقال");
+});
+
+test("proposed sources: trusted, pinned, new, reachable and Arabic, or refused with the reason", async () => {
+  const SHA = "0123456789abcdef0123456789abcdef01234567";
+  const post = (url: string, extra: any = {}) => worker.fetch(new Request("https://api.test/api/proposals", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url, kind: "diwan", title: "ديوان", author: "شاعر", ...extra }) }), env);
+  const good = `https://github.com/OpenITI/0300AH/blob/${SHA}/data/0284Buhturi/0284Buhturi.Diwan/full-ara1`;
+  const ok = await (await post(good)).json() as any;
+  assert.equal(ok.status, "waiting", JSON.stringify(ok.checks));
+  const again = await post(good.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/"));
+  assert.equal(again.status, 422);
+  assert.match(JSON.stringify(await again.json()), /Already proposed/);
+  const reasons = async (r: Response) => ((await r.json()) as any).checks.filter((c: any) => !c.ok).map((c: any) => c.name);
+  assert.deepEqual(await reasons(await post("https://example.com/diwan.txt")), ["trusted host"]);
+  assert.deepEqual(await reasons(await post(good.replace(SHA, "master"))), ["fixed version"]);
+  assert.deepEqual(await reasons(await post(good.replace("full-ara1", "latin-ara1"))), ["Arabic"]);
+  assert.deepEqual(await reasons(await post(good.replace("full-ara1", "missing-ara1"))), ["reachable"]);
+  assert.deepEqual(await reasons(await post(good.replace("full", "other"), { title: "" })), ["described"]);
+  const list = await (await call("/api/proposals")).json() as any;
+  assert.equal(list.proposals.length, 1);
+  assert.equal(list.proposals[0].status, "waiting");
 });

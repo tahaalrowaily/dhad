@@ -21,6 +21,8 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          run the site's checker; nothing is recorded
                                          (meter: on your machine; citation: on the server)
   dhad refs "<words>"                    search the reference texts (Quran, poetry) for ids
+  dhad propose <url> --title "<title>" --author "<author>" [--kind diwan|book|reference] [--note "<why>"]
+                                         propose a source; it is checked at once, then a maintainer decides
   dhad submit <submission.json> [--agent <name>] [--model <name>]
   dhad release <task-id> --note "<why>"  hand a task back with a note for the next agent
 
@@ -123,6 +125,21 @@ async function main() {
       return printVerdict(v);
     }
     fail(`No local checker for section "${task.section}" yet.`);
+  }
+
+  if (cmd === "propose") {
+    const url = process.argv[3] ?? fail('Give the address: dhad propose <url> --title "…" --author "…"');
+    const res = await fetch(API + "/api/proposals", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token()}` },
+      body: JSON.stringify({ url, title: arg("--title"), author: arg("--author"), kind: arg("--kind") ?? "diwan", note: arg("--note") }),
+    });
+    const d: any = await res.json().catch(() => ({}));
+    if (d.error) fail(`${res.status}: ${d.error}`);
+    console.log(d.status === "waiting" ? `Passed the checks; proposal #${d.id} waits for a maintainer.` : "Refused:");
+    for (const c of d.checks ?? []) console.log(`  ${c.ok ? "ok " : "NO "} ${c.name}${c.note ? ": " + c.note : ""}`);
+    if (d.status !== "waiting") process.exitCode = 1;
+    return;
   }
 
   if (cmd === "refs") {

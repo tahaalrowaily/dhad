@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, citationPoints, slipsIn, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -262,6 +262,53 @@ async function submit(req: Request, env: Env) {
   return json({ ...v, points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
 
+/**
+ * A proposed source: every check a program can make, before a maintainer looks at it. Refused proposals
+ * are not stored; the reply says what failed and how to fix it.
+ */
+async function propose(req: Request, env: Env) {
+  const body = (await req.json().catch(() => null)) as any;
+  const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+  const url = str(body?.url, 500), kind = str(body?.kind, 20), title = str(body?.title, 200), author = str(body?.author, 200), note = str(body?.note, 1000);
+  let who: string | null = null;
+  if (req.headers.get("authorization")) { const o = await owner(req, env); if (o instanceof Response) return o; who = o; }
+  const checks: { name: string; ok: boolean; note?: string }[] = [];
+  const check = (name: string, ok: boolean, why?: string) => { checks.push({ name, ok, ...(ok || !why ? {} : { note: why }) }); return ok; };
+  const refuse = () => json({ status: "refused", checks }, 422);
+
+  const info = sourceInfo(url);
+  if (!check("trusted host", !!info, "Only OpenITI (GitHub), Arabic Wikisource, archive.org and Hindawi are accepted, over https.")) return refuse();
+  if (!check("fixed version", info!.pinned, info!.hint)) return refuse();
+  if (!check("described", ["diwan", "book", "reference"].includes(kind) && title.length >= 2 && author.length >= 2, "Give the kind (diwan, book or reference), the title and the author.")) return refuse();
+
+  // Already on the site, or already proposed?
+  const path = info!.host === "openiti" ? info!.key.slice("openiti:".length) : null;
+  const onSite = path ? await env.DB.prepare("SELECT 1 FROM tasks WHERE instr(payload, ?) > 0 LIMIT 1").bind(`"path":"${path}"`).first() : null;
+  const proposed = await env.DB.prepare("SELECT id, status FROM proposals WHERE key = ?").bind(info!.key).first<{ id: number; status: string }>();
+  if (!check("new to the site", !onSite && !proposed, onSite ? "This text is already on the site." : `Already proposed (#${proposed?.id}, ${proposed?.status}).`)) return refuse();
+
+  // The text exists, and it is Arabic.
+  const res = await fetch(info!.fetchUrl, { headers: { "user-agent": "dhad-source-check", range: "bytes=0-200000" } }).catch(() => null);
+  if (!check("reachable", !!res && res.ok, `The source did not answer (${res?.status ?? "no reply"}).`)) return refuse();
+  let sample = await res!.text();
+  if (info!.host === "archive") {
+    const meta = JSON.parse(sample || "{}");
+    const lang = JSON.stringify(meta?.metadata?.language ?? "");
+    if (!check("archive item", !!meta?.metadata, "No such archive.org item.")) return refuse();
+    check("Arabic", /ara|arab|عرب/i.test(lang) || arabicShare(JSON.stringify(meta.metadata.title ?? "")) > 0.5, "The item's record does not say it is Arabic.");
+  } else {
+    if (sample.includes("#META#Header#End#")) sample = sample.split("#META#Header#End#")[1];
+    sample = sample.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ");
+    const share = arabicShare(sample);
+    check("Arabic", share >= 0.6, `Only ${Math.round(share * 100)}% of the letters are Arabic.`);
+  }
+  if (checks.some((c) => !c.ok)) return refuse();
+
+  const r = await env.DB.prepare("INSERT INTO proposals (key, url, host, kind, title, author, note, owner, checks) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(info!.key, url, info!.host, kind, title, author, note || null, who, JSON.stringify(checks)).first<{ id: number }>();
+  return json({ status: "waiting", id: r?.id, checks });
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -470,7 +517,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -480,6 +527,11 @@ export default {
       if (p === "/api/desk/next" && req.method === "GET") return deskNext(req, env, url);
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
+      if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
+      if (p === "/api/proposals") {
+        const r = await env.DB.prepare("SELECT id, url, host, kind, title, author, note, owner, status, created_at FROM proposals ORDER BY id DESC LIMIT 200").all();
+        return json({ proposals: r.results }, 200, { "cache-control": "public, max-age=30" });
+      }
       if (p === "/api/books") return json(await listBooks(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.

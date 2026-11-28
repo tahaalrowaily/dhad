@@ -355,3 +355,27 @@ test("a word is looked up in the dictionaries by its root", async () => {
   const none = await (await call("/api/lookup?word=" + encodeURIComponent("كتاب"))).json() as any;
   assert.deepEqual(none.entries, []);
 });
+
+test("word engine: forms found in the entry, only new finds score, the root's page builds paradigms", async () => {
+  const task = { id: "morph/t.Mukhtar/e00001", section: "morph", price: 12, dictionary: { title: "مختار", author: "الرازي" }, root: "خرج",
+    source: { repo: "x", commit: "0", path: "p", license: "l", range: [0, 1] }, text: "خ ر ج خرج من باب دخل وأخرجه غيره واستخرجه واستخراج الشيء", states_bab: ["نصر"] };
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [task] }), encoding: "utf8" }).toString());
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const a = as("other-token"), b = as("squatter-token");
+  const la = await (await a("/api/desk/next?section=morph")).json() as any;
+  assert.equal(la.task.id, task.id);
+  assert.match(la.brief, /names a class: نصر/);
+  const first = { task: task.id, bab: "نصر", forms: [{ form: "IV", slot: "past", word: "وأخرجه" }, { form: "X", slot: "masdar", word: "واستخراج" }] };
+  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "t", result: first }) })).json() as any;
+  assert.equal(sa.verdict, "ACCEPTED", sa.reason);
+  assert.equal(sa.points, 3);
+  const lb = await (await b("/api/desk/next?section=morph")).json() as any;
+  assert.equal(lb.task.found.length, 2);
+  const second = { task: task.id, bab: "نصر", forms: [{ form: "IV", slot: "past", word: "وأخرجه" }, { form: "X", slot: "past", word: "واستخرجه" }] };
+  const sb = await (await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "t", result: second }) })).json() as any;
+  assert.equal(sb.points, 1); // only «استخرج» is new
+  const root = await (await call("/api/morph/" + encodeURIComponent("خرج"))).json() as any;
+  assert.equal(root.bab, "نصر");
+  assert.deepEqual(root.tables.map((t: any) => t.form), ["IV", "X"]);
+  assert.equal(root.tables[1].paradigm.past, "اِسْتَخْرَجَ");
+});

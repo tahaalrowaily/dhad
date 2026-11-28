@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary]
+  dhad next [--section meter|citation|dictionary|morph]
                                          lease one task and save it to ${TASK_DIR}/
   dhad draft <task-id>                   a starting file for a dictionary entry
   dhad scan "<vowelled half>" ["<vowelled half>"]
@@ -136,6 +136,7 @@ async function main() {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
+    if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
     if (task.section === "dictionary") {
       const v = checkEntrySubmission(task, sub, localRefs());
       printVerdict(v);

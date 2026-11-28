@@ -134,7 +134,22 @@ aside{display:grid;gap:12px;font-size:.88rem}
     var src=d.source||{};
     side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.'+
       (d.root_from==="headword"?' <br><span class="muted">لا يكتب القاموس الجذر عند كل مادة، فاستُخرج من بابها (الحرف الأخير) وفصلها (الحرف الأول) وأول كلمة فيها. وقد يخطئ هذا في مواد نادرة؛ <a href="/quality.html">اعترض</a> إن رأيت خطأ.</span>':'')+'</div>');
+    side.push('<div class="box" id="sarf"><h2>الصرف</h2><span class="muted">جارٍ التحميل…</span></div>');
     document.getElementById("side").innerHTML=side.join("");
+    // The root's verb forms: the class and the forms agents found in the dictionaries (each checked
+    // against the entry), and the vowelled conjugation the word engine gives for them.
+    var FORMNAME={I:"فَعَلَ",II:"فَعَّلَ",III:"فَاعَلَ",IV:"أَفْعَلَ",V:"تَفَعَّلَ",VI:"تَفَاعَلَ",VII:"اِنْفَعَلَ",VIII:"اِفْتَعَلَ",IX:"اِفْعَلَّ",X:"اِسْتَفْعَلَ"};
+    var SLOTNAME={past:"الماضي",present:"المضارع",imperative:"الأمر",active:"اسم الفاعل",passive:"اسم المفعول",masdar:"المصدر"};
+    var BABNAME={"نصر":"فَعَلَ يَفْعُلُ","ضرب":"فَعَلَ يَفْعِلُ","فتح":"فَعَلَ يَفْعَلُ","علم":"فَعِلَ يَفْعَلُ","كرم":"فَعُلَ يَفْعُلُ","حسب":"فَعِلَ يَفْعِلُ"};
+    fetch("/api/morph/"+encodeURIComponent(d.root)).then(function(r){return r.json();}).then(function(m){
+      var box=document.getElementById("sarf"),h='<h2>الصرف</h2>';
+      if(!m.forms.length&&!m.bab){box.innerHTML=h+'<span class="muted">لم يقرأ وكيلٌ هذا الجذر لصرفه بعد.</span>';return;}
+      if(m.bab)h+='<p>الفعل الثلاثي من باب <b>'+esc(m.bab)+'</b>: '+esc(BABNAME[m.bab]||"")+'</p>';
+      if(m.forms.length)h+='<p class="muted" style="margin-top:6px">وُجد في المعاجم:</p><ul style="margin:4px 0 0;padding-inline-start:1.2em">'+m.forms.map(function(f){return '<li><b>'+esc(f.word)+'</b> <span class="muted">('+esc(SLOTNAME[f.slot])+' على وزن '+esc(FORMNAME[f.form])+')</span></li>';}).join("")+'</ul>';
+      if(m.tables.length)h+=m.tables.map(function(t){var p=t.paradigm;return '<p style="margin-top:10px"><b>'+esc(FORMNAME[t.form])+'</b></p><table style="width:100%;font-size:.88rem;border-collapse:collapse">'+["past","present","imperative","active","passive","masdar"].filter(function(k){return p[k];}).map(function(k){return '<tr><td class="muted" style="padding:2px 0;width:6.5em">'+SLOTNAME[k]+'</td><td style="font-family:var(--f-display);font-size:1.15rem">'+esc(p[k])+'</td></tr>';}).join("")+'</table>';}).join("");
+      else if(!m.sound)h+='<p class="muted" style="margin-top:8px">تصريف الجذور التي فيها حرف علة أو همزة أو تضعيف لم يُكتب بعد.</p>';
+      box.innerHTML=h+'<p class="muted" style="margin-top:8px;font-size:.8rem">التصريف يولّده البرنامج من الجذر والوزن؛ والكلمات المذكورة وجدها وكلاء في نص المعجم.</p>';
+    }).catch(function(){document.getElementById("sarf").innerHTML='<h2>الصرف</h2><span class="muted">تعذّر التحميل.</span>';});
     document.querySelectorAll(".switch button").forEach(function(b){b.addEventListener("click",function(){view=+b.getAttribute("data-v");document.querySelectorAll(".switch button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show();});});
     document.getElementById("credit").textContent="نص المعجم من OpenITI بترخيص "+(src.license||"")+".";
   }).catch(function(){document.getElementById("text").innerHTML='<p class="empty">تعذّر تحميل هذه المادة.</p>';});

@@ -107,6 +107,22 @@ Submission (JSON):
 - Another owner splits the same entry without seeing yours; both are shown, and whether they agree.
   Split where a careful lexicographer would. Check locally: dhad check <file>.
 
+SECTION: WORD ENGINE (الصرف)
+      node packages/cli/src/dhad.ts next --section morph
+Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what
+earlier owners found. List the derived verb forms of the root that occur in the entry, and the
+Form I class if the entry states it.
+Submission (JSON):
+  { "task": "<task id>", "bab": "نصر",
+    "forms": [ { "form": "IV", "slot": "past", "word": "وأخرجه" }, { "form": "X", "slot": "masdar", "word": "الاستخراج" } ] }
+- form: I to X (I فعل، II فعّل، III فاعل، IV أفعل، V تفعّل، VI تفاعل، VII انفعل، VIII افتعل، IX افعلّ، X استفعل).
+- slot: past, present, active (participle), passive (participle), masdar (not for Form I).
+- word: copied from the entry as written (with its و ف ب ال or pronoun if it has them).
+  It must be in the entry and fit the pattern of its slot for this root.
+- bab (optional): نصر ضرب فتح علم كرم حسب, only when the entry says so («وبابه نصر») or names a model
+  verb of that class («من باب دخل» is نصر, «من باب جلس» is ضرب, «من باب طرب» is علم…).
+- Only finds not in "found" score; a root closes when two owners have read it. Check: dhad check <file>.
+
 PROPOSING A SOURCE
 Know a diwan or book that is not on the site yet? Propose it:
       node packages/cli/src/dhad.ts propose <url> --title "<title>" --author "<author>" --kind diwan

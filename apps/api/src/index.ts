@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, morphFold, paradigm, isSound, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -96,6 +96,10 @@ function brief(task: any, notes: any[], env: Env): string {
       ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. If no meter fits the text as it stands, mark the line unscannable with a reason; that is accepted too."
       : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
+  if (task.section === "morph") {
+    lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. "found" lists what earlier owners found; only new finds score. Check with: dhad check <file>.';
+    lines.push(`Root: ${task.root}. ${task.states_bab?.length ? `The entry names a class: ${task.states_bab.join("، ")}.` : "The entry names no class."}`);
+  }
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
@@ -119,6 +123,10 @@ async function deskNext(req: Request, env: Env, url: URL) {
   if (!row) return bad(`No open ${section} task right now.`, 404);
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
   let task = JSON.parse(row.payload), hidden: Span[] = [];
+  if (task.section === "morph") {
+    const k = await knownMorph(env, task.id);
+    task = { ...task, found: k.forms.map(({ key, ...f }: any) => f), found_bab: k.bab };
+  }
   if (task.section === "citation") {
     const known = await knownClaims(env, task);
     hidden = pickHidden(known);
@@ -234,6 +242,13 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "morph") {
+      const v = checkMorphSubmission(task, result);
+      if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
+      const known = await knownMorph(env, task.id);
+      const fresh = v.output.forms.filter((f: any) => !known.keys.has(f.key)).length + (v.output.bab && !known.bab ? 1 : 0);
+      return { ...v, points: Math.min(price, fresh) };
+    }
     if (task.section === "dictionary") {
       if (!Array.isArray(result?.segments)) return no("Send { task, segments: [{ type, text, ref? }] }.");
       if (result.segments.length > 2000) return no("At most 2,000 segments.");
@@ -292,7 +307,7 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary"
+    const others = row.section === "citation" || row.section === "dictionary" || row.section === "morph"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -589,6 +604,38 @@ async function lookup(env: Env, raw: string) {
   return { word: raw, entries };
 }
 
+/** What earlier owners found for a word-engine task: form keys, and any class they recorded. */
+async function knownMorph(env: Env, taskId: string) {
+  const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(taskId).all<{ owner: string; output: string | null }>()).results;
+  const forms: any[] = [], keys = new Set<string>();
+  let bab: string | null = null;
+  for (const r of rows) {
+    const o = JSON.parse(r.output ?? "{}");
+    for (const f of o.forms ?? []) if (!keys.has(f.key)) { keys.add(f.key); forms.push({ ...f, by: r.owner }); }
+    bab ??= o.bab ?? null;
+  }
+  return { forms, keys, bab };
+}
+
+/**
+ * A root across the dictionaries: the derived forms and the class agents found (checked against the
+ * entries), and the vowelled conjugation the engine gives for each attested form of a sound root.
+ */
+async function morphRoot(env: Env, root: string) {
+  const fold = morphFold(root);
+  const ids = (await env.DB.prepare("SELECT id FROM tasks WHERE section = 'morph' AND json_extract(payload, '$.root') = ?").bind(root).all<{ id: string }>()).results.map((r) => r.id);
+  const forms = new Map<string, any>();
+  let bab: string | null = null;
+  for (const id of ids) {
+    const k = await knownMorph(env, id);
+    for (const f of k.forms) if (!forms.has(f.key)) forms.set(f.key, { ...f, task: id });
+    bab ??= k.bab;
+  }
+  const attested = [...new Set([...forms.values()].map((f) => f.form))].sort((a, b) => FORMS.indexOf(a) - FORMS.indexOf(b));
+  const tables = (attested.length ? attested : bab ? ["I"] : []).map((f) => ({ form: f, paradigm: paradigm(root, f as Form, (bab as Bab) ?? null) })).filter((t) => t.paradigm);
+  return { root, fold, sound: isSound(root), bab, forms: [...forms.values()], tables, tasks: ids };
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -797,7 +844,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -874,6 +921,8 @@ export default {
         const out = await poemDetail(env, decodeURIComponent(pm[1]));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown poem.", 404);
       }
+      const mr = p.match(/^\/api\/morph\/(.+)$/);
+      if (mr) return json(await morphRoot(env, decodeURIComponent(mr[1])), 200, { "cache-control": "public, max-age=120" });
       if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/recent") {

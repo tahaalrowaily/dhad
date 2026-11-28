@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 
@@ -18,6 +18,7 @@ export interface Finding { id: number; task: string; owner: string; was: string;
 export function loadTasks(root = "data"): Map<string, any> {
   const tasks = new Map<string, any>();
   const dirs = ["openiti", "citation", "examples"].map((d) => join(root, d));
+  if (existsSync(join(root, "morph"))) for (const d of readdirSync(join(root, "morph"), { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(root, "morph", d.name));
   const dict = join(root, "dictionaries");
   if (existsSync(dict)) for (const d of readdirSync(dict, { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(dict, d.name));
   for (const d of dirs) {
@@ -40,6 +41,7 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
     const v = t.section === "meter" ? checkMeterSubmission(t, r.result)
       : t.section === "citation" ? checkCitationSubmission(t.id, t.text, r.result, refs)
       : t.section === "dictionary" ? checkEntrySubmission(t, r.result, refs)
+      : t.section === "morph" ? checkMorphSubmission(t, r.result)
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }

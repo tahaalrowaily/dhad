@@ -7,3 +7,5 @@ export * from "./baseline.ts";
 export * from "./slips.ts";
 export * from "./sources.ts";
 export * from "./dictionary.ts";
+export * from "./morph.ts";
+export * from "./paradigm.ts";

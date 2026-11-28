@@ -384,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
         <tbody>
           <tr><td>الوزن والعروض</td><td>سبعة دواوين (OpenITI)</td><td><div class="bar"><i id="m-bar" style="width:0%"></i></div></td><td class="num" id="m-done">—</td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
           <tr><td><a href="/books.html">خريطة الاقتباسات</a></td><td>ثلاثة كتب في نقد الشعر (OpenITI)</td><td><div class="bar"><i id="c-bar" style="width:0%"></i></div></td><td class="num" id="c-done">—</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
-          <tr><td>محرك الصرف</td><td>جذور المعاجم</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">اختبارات التصريف</span></td></tr>
+          <tr><td><a href="/dictionaries.html">محرك الصرف</a></td><td>جذور مختار الصحاح الثلاثية</td><td><div class="bar"><i id="w-bar" style="width:0%"></i></div></td><td class="num" id="w-done">—</td><td><span class="pill p-ok">الوزن والورود في المعجم</span></td></tr>
           <tr><td>النحو قواعدَ برمجية</td><td>الآجرومية ثم ألفية ابن مالك</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">شواهد الكتاب</span></td></tr>
           <tr><td><a href="/dictionaries.html">المعاجم بيانات</a></td><td>لسان العرب والقاموس المحيط ومقاييس اللغة ومختار الصحاح</td><td><div class="bar"><i id="d-bar" style="width:0%"></i></div></td><td class="num" id="d-done">—</td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
           <tr><td>أسانيد الحديث</td><td>الكتب الستة</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">في المرحلة الثالثة</td><td><span class="pill p-plain">ربط الأسماء فقط</span></td></tr>
@@ -555,6 +555,9 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     var dt=(d.tasks||[]).filter(function(t){return t.section==="dictionary";});
     var dall=dt.reduce(function(a,t){return a+t.n;},0),ddone=dt.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+t.n;},0);
     if(dall&&$("d-done")){$("d-done").textContent=ar(ddone)+" من "+ar(dall)+" مادة";$("d-bar").style.width=Math.max(ddone?1:0,Math.round(ddone/dall*100))+"%";}
+    var wt=(d.tasks||[]).filter(function(t){return t.section==="morph";});
+    var wall=wt.reduce(function(a,t){return a+t.n;},0),wdone=wt.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+t.n;},0);
+    if(wall&&$("w-done")){$("w-done").textContent=ar(wdone)+" من "+ar(wall)+" جذراً";$("w-bar").style.width=Math.max(wdone?1:0,Math.round(wdone/wall*100))+"%";}
     if(parts&&$("c-done")){$("c-done").textContent=ar(cdone)+" من "+ar(parts)+" جزءاً";$("c-bar").style.width=Math.max(cdone?1:0,Math.round(cdone/parts*100))+"%";}
   }
   // The card shows real accepted work, one per section, with each section's live count. The fixed

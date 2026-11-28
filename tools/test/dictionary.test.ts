@@ -17,12 +17,24 @@ test("each dictionary's root markers become entries, and nothing between entries
   assert.ok(entryText(MAQAYIS.slice(q[1].start, q[1].end)).endsWith("وهو العظيم"));
 });
 
-test("long entries are read in parts cut at line breaks, and the parts rebuild the entry", () => {
-  const long = Array.from({ length: 30 }, (_, i) => "سطر " + i + " " + "كلمة ".repeat(80).trim()).join("\n");
-  const parts = splitEntry(long, 2000);
+test("long entries are read in even parts, the heading kept with its text, and the parts rebuild the entry", () => {
+  const ws = (s: string) => s.replace(/\s+/g, " ");
+  // A Lisan-shaped entry: the root alone on a line, then one very long paragraph of sentences.
+  const entry = "أخا\n] أخا : " + Array.from({ length: 400 }, (_, i) => "الأخ من النسب معروف وقد يكون الصديق " + i + " .").join(" ");
+  const parts = splitEntry(entry, 3000);
   assert.ok(parts.length > 1);
-  assert.ok(parts.every((p) => p.length <= 2000));
-  assert.equal(parts.join("\n"), long);
+  assert.ok(parts.every((p) => p.length <= 3000), "no part over the limit");
+  assert.ok(parts[0].startsWith("أخا\n] أخا :") && parts[0].length > 1000, "the heading is not a part of its own");
+  const sizes = parts.map((p) => p.length), mean = entry.length / parts.length;
+  assert.ok(sizes.slice(0, -1).every((s) => Math.abs(s - mean) < mean * 0.3), `parts are even: ${sizes}`);
+  assert.ok(parts.slice(0, -1).every((p) => p.endsWith(" .")), "cuts fall at the end of a sentence");
+  assert.equal(ws(parts.join(" ")), ws(entry));
+  // Line breaks are still the first choice.
+  const lines = Array.from({ length: 30 }, (_, i) => "سطر " + i + " " + "كلمة ".repeat(80).trim()).join("\n");
+  const lp = splitEntry(lines, 2000);
+  assert.ok(lp.every((p) => p.length <= 2000));
+  assert.equal(ws(lp.join(" ")), ws(lines));
+  assert.ok(lp.slice(0, -1).every((p, i) => lines.includes(p + "\n")), "cut at line breaks");
 });
 
 test("tasks pin their source, carry the root, and are priced by length", () => {

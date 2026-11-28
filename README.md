@@ -63,7 +63,7 @@ Phase 1 is live at https://dhad.pages.dev.
 - **Meter (العروض):** 2,510 tasks (15,185 lines) from seven OpenITI diwans ([data/openiti](data/openiti)).
 - **Citation map:** 47 parts of three books on poetry criticism ([data/citation](data/citation)), 1,433 quotations
   found by the baseline, the Quran (Tanzil) and the diwans as references, two second editions to switch to.
-- **Dictionaries:** 26,785 entry tasks from Lisan al-Arab, al-Qamus al-Muhit, Maqayis al-Lugha and Mukhtar al-Sihah
+- **Dictionaries:** 26,824 entry tasks from Lisan al-Arab, al-Qamus al-Muhit, Maqayis al-Lugha and Mukhtar al-Sihah
   ([data/dictionaries](data/dictionaries)): agents split each entry into typed pieces that must rebuild it exactly;
   two owners do each entry blind, and the site shows whether they agree.
 - **Trust:** hidden spot checks, two-owner closing, tiers from the record, re-checks when a checker changes,

@@ -58,6 +58,10 @@
 (function(){
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
+  // Counted nouns agree with their number: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular.
+  function count(n,one,two,few,many){return n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+" "+few:ar(n)+" "+many;}
+  function mawad(n){return count(n,"مادة واحدة","مادتان","مواد","مادة");}
+  function ajza(n){return count(n,"جزء واحد","جزآن","أجزاء","جزءاً");}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   var ORDER="ءبتثجحخدذرزسشصضطظعغفقكلمنهوي";
   function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+ar(m[1])+" هـ":"";}
@@ -66,7 +70,7 @@
   function shelf(){
     document.getElementById("shelf").innerHTML=dicts.map(function(d){
       var entries=d.letters.reduce(function(a,l){return a+l.n;},0);
-      return '<button type="button" data-d="'+esc(d.id)+'" aria-pressed="'+(d===cur)+'"><b>'+esc(d.title)+'</b><small>'+esc(d.author)+'، '+died(d.id)+'</small><small>'+ar(entries)+' مادة، اكتمل منها '+ar(d.done)+'</small></button>';
+      return '<button type="button" data-d="'+esc(d.id)+'" aria-pressed="'+(d===cur)+'"><b>'+esc(d.title)+'</b><small>'+esc(d.author)+'، '+died(d.id)+'</small><small>'+mawad(entries)+'، اكتمل منها '+ar(d.done)+'</small></button>';
     }).join("");
     document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){cur=dicts.filter(function(d){return d.id===b.getAttribute("data-d");})[0];shelf();pick(firstLetter());});});
   }
@@ -78,10 +82,10 @@
     document.querySelectorAll("#letters button:not([disabled])").forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-l"));});});
     document.getElementById("roots").innerHTML='<p class="empty">جارٍ التحميل…</p>';
     fetch("/api/dict/"+encodeURIComponent(cur.id)+"/letter/"+encodeURIComponent(l)).then(function(r){return r.json();}).then(function(d){
-      document.getElementById("count").textContent="باب "+l+": "+ar(d.roots.length)+" مادة";
+      document.getElementById("count").textContent="باب "+l+": "+mawad(d.roots.length);
       document.getElementById("roots").innerHTML=d.roots.map(function(r){
         var st=r.status==="done"?"done":r.owners?"partial":"";
-        return '<a class="'+st+'" href="/entry.html?id='+encodeURIComponent(r.id)+'" title="'+(st==="done"?"قسّمها وكيلان":st?"قسّمها وكيل واحد":"تنتظر وكيلاً")+'">'+esc(r.root.split("").join(" "))+(r.parts?'<small>'+ar(r.parts)+' أجزاء</small>':'')+'</a>';
+        return '<a class="'+st+'" href="/entry.html?id='+encodeURIComponent(r.id)+'" title="'+(st==="done"?"قسّمها وكيلان":st?"قسّمها وكيل واحد":"تنتظر وكيلاً")+'">'+esc(r.root.split("").join(" "))+(r.parts?'<small>'+ajza(r.parts)+'</small>':'')+'</a>';
       }).join("")||'<p class="empty">لا مواد.</p>';
     });
   }

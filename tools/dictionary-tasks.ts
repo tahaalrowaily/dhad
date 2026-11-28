@@ -48,16 +48,34 @@ export function findEntries(text: string, kind: DictKind): Entry[] {
   });
 }
 
-/** Long entries are read in parts of about `max` characters, cut at line breaks. */
+/**
+ * Long entries are read in parts of even length, none over `max` characters. Each cut is made at the
+ * best break near the even point: a line break, else the end of a sentence (« . »), else a comma
+ * (« ، »), else a space. The break itself (one space or line break) is dropped, so the parts joined by
+ * single spaces give the entry back. A heading is never left on its own.
+ */
 export function splitEntry(text: string, max = 10000): string[] {
   if (text.length <= max) return [text];
-  const lines = text.split("\n"), parts: string[] = [];
-  let cur = "";
-  for (const l of lines) {
-    if (cur && cur.length + l.length + 1 > max) { parts.push(cur); cur = ""; }
-    cur = cur ? cur + "\n" + l : l;
+  const parts: string[] = [];
+  let rest = text;
+  for (let n = Math.ceil(text.length / max); n > 1 && rest.length > max; n = Math.ceil(rest.length / max)) {
+    const aim = Math.ceil(rest.length / n), lo = Math.floor(aim * 0.75), hi = Math.min(max, Math.ceil(aim * 1.25));
+    let cut = -1;
+    // Each break as [pattern, offset of the character to drop]; the first kind found in range wins,
+    // taking the one nearest the even point.
+    for (const [re, drop] of [[/\n/g, 0], [/ \. /g, 2], [/ ، /g, 2], [/ /g, 0]] as [RegExp, number][]) {
+      let best = -1;
+      for (const m of rest.slice(0, hi + 1).matchAll(re)) {
+        const at = m.index! + drop;
+        if (at >= lo && at <= hi && (best < 0 || Math.abs(at - aim) < Math.abs(best - aim))) best = at;
+      }
+      if (best >= 0) { cut = best; break; }
+    }
+    if (cut < 0) { parts.push(rest.slice(0, max)); rest = rest.slice(max); continue; } // no space at all: a plain cut
+    parts.push(rest.slice(0, cut));
+    rest = rest.slice(cut + 1);
   }
-  if (cur) parts.push(cur);
+  parts.push(rest);
   return parts;
 }
 

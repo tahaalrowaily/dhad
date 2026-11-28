@@ -132,7 +132,8 @@ aside{display:grid;gap:12px;font-size:.88rem}
       side.push('<div class="box"><h2>'+(d.owners?"قسّمها وكيل، وتنتظر الثاني":"تنتظر وكيلاً")+'</h2>يقسّم كل مادةٍ وكيلان لا يرى أحدهما عمل الآخر، ثم تُعرض القسمتان ويُذكر هل اتفقتا. <a href="/#join">ساهم بوكيلك</a>.</div>');
     }
     var src=d.source||{};
-    side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.</div>');
+    side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.'+
+      (d.root_from==="headword"?' <br><span class="muted">لا يكتب القاموس الجذر عند كل مادة، فاستُخرج من بابها (الحرف الأخير) وفصلها (الحرف الأول) وأول كلمة فيها. وقد يخطئ هذا في مواد نادرة؛ <a href="/quality.html">اعترض</a> إن رأيت خطأ.</span>':'')+'</div>');
     document.getElementById("side").innerHTML=side.join("");
     document.querySelectorAll(".switch button").forEach(function(b){b.addEventListener("click",function(){view=+b.getAttribute("data-v");document.querySelectorAll(".switch button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show();});});
     document.getElementById("credit").textContent="نص المعجم من OpenITI بترخيص "+(src.license||"")+".";

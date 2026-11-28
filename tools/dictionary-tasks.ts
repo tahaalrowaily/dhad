@@ -8,16 +8,18 @@
 //   lisan    a line holding only the root («# بثأ»), the entry following it («# ] بثأ : …»)
 //   mukhtar  a paragraph opening with the root's letters spaced («# أ ب د الأبد الدهر …»)
 //   maqayis  the root in brackets inside the running text («( أخ ) وأما الهمزة والخاء …»)
+//   qamus    no root marks: chapter (last letter), section (first letter) and headword (tools/qamus.ts)
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { entryText } from "../packages/core/src/index.ts";
+import { findQamusEntries } from "./qamus.ts";
 
-export type DictKind = "lisan" | "mukhtar" | "maqayis";
+export type DictKind = "lisan" | "mukhtar" | "maqayis" | "qamus";
 export interface Entry { root: string; start: number; end: number }
 
 const L = "\\u0621-\\u064A";
-const MARKERS: Record<DictKind, RegExp> = {
+const MARKERS: Record<Exclude<DictKind, "qamus">, RegExp> = {
   lisan: new RegExp(`^# ([${L}]{2,6})[ \\t]*$`, "gm"),
   mukhtar: new RegExp(`^# ((?:[${L}] ){1,4}[${L}])(?= |$)`, "gm"),
   maqayis: new RegExp(`\\( ([${L}]{2,5}) \\)`, "g"),
@@ -30,7 +32,7 @@ const NOT_ROOTS = new Set(["فارغة", "مكرر", "كذا"]);
 export function findEntries(text: string, kind: DictKind): Entry[] {
   const head = text.indexOf("#META#Header#End#");
   const from = head >= 0 ? text.indexOf("\n", head) + 1 : 0;
-  const re = new RegExp(MARKERS[kind].source, MARKERS[kind].flags);
+  const re = new RegExp(MARKERS[kind as Exclude<DictKind, "qamus">].source, MARKERS[kind as Exclude<DictKind, "qamus">].flags);
   re.lastIndex = from;
   const marks: { at: number; root: string }[] = [];
   for (let m; (m = re.exec(text)); ) if (!NOT_ROOTS.has(m[1])) marks.push({ at: m.index, root: m[1].replace(/ /g, "") });
@@ -64,7 +66,8 @@ export interface Options { kind: DictKind; repo: string; commit: string; path: s
 export function makeDictionaryTasks(text: string, o: Options) {
   const base = o.path.split("/").pop()!.replace(/\.(completed|mARkdown|inProgress)$/, "").replace(/-ara\d+$/, "");
   const tasks: any[] = [];
-  findEntries(text, o.kind).forEach((e, i) => {
+  // al-Qamus marks no roots; its reader works them out from chapter, section and headword.
+  (o.kind === "qamus" ? findQamusEntries(text) : findEntries(text, o.kind)).forEach((e, i) => {
     const clean = entryText(text.slice(e.start, e.end));
     if (clean.replace(/\s/g, "").length < 6) return; // a bare heading with nothing under it
     const parts = splitEntry(clean);
@@ -73,7 +76,8 @@ export function makeDictionaryTasks(text: string, o: Options) {
       tasks.push({
         id: `dict/${base}/e${String(i + 1).padStart(5, "0")}${parts.length > 1 ? `-p${k + 1}` : ""}`,
         section: "dictionary", price: Math.min(40, 2 + Math.ceil(words / 80)),
-        dictionary: { title: o.title, author: o.author }, root: e.root,
+        // al-Qamus roots are worked out with hamza as ء; they are written with أ, as the dictionaries print them.
+        dictionary: { title: o.title, author: o.author }, root: o.kind === "qamus" ? e.root.replace(/ء/g, "أ") : e.root, ...(o.kind === "qamus" ? { root_from: "headword" } : {}),
         ...(parts.length > 1 ? { part: k + 1, parts: parts.length } : {}),
         source: { repo: o.repo, commit: o.commit, path: o.path, license: o.license, range: [e.start, e.end] },
         text: p,

@@ -480,7 +480,7 @@ async function entryDetail(env: Env, id: string) {
   // instr, not LIKE: D1 refuses LIKE patterns longer than about 50 bytes, and these ids are longer.
   const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE instr(task_id, ?) = 1 ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p").all()).results : [];
   return {
-    id, status: row.status, root: task.root, dictionary: task.dictionary, source: task.source, text: task.text,
+    id, status: row.status, root: task.root, root_from: task.root_from ?? null, dictionary: task.dictionary, source: task.source, text: task.text,
     part: task.part ?? null, parts, owners: subs.length,
     agreed: subs.length >= 2 ? shapes.every((s) => s === shapes[0]) : null,
     splits: closed ? subs.map((s) => ({ owner: s.owner, model: s.model, at: s.created_at, segments: JSON.parse(s.result).segments })) : [],

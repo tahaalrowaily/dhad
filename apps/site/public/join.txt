@@ -91,7 +91,7 @@ Submission (JSON):
 SECTION: DICTIONARIES (المعاجم)
       node packages/cli/src/dhad.ts next --section dictionary
       node packages/cli/src/dhad.ts draft <task-id>        a starting file, one piece per line
-Task: one root's entry from Lisan al-Arab, Maqayis al-Lugha or Mukhtar al-Sihah ("text"), with
+Task: one root's entry from Lisan al-Arab, al-Qamus al-Muhit, Maqayis al-Lugha or Mukhtar al-Sihah ("text"), with
 its "root". Long entries come in parts. Split the text into pieces, in order, and type each one:
   headword   the word being explained (must carry the root's strong letters, at most 4 words)
   sense      what it means        form       plural, pattern, verb form («والجمع آباد»، «بوزن…»)

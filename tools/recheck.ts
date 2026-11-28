@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 import { expandEvidence } from "./evidence-tasks.ts";
@@ -50,6 +50,7 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
       : t.section === "morph" ? checkMorphSubmission(t, r.result)
       : t.section === "lemma" ? checkLemmaSubmission(t, r.result, (x: string) => roots.has(morphFold(x)))
       : t.section === "evidence" ? checkEvidenceSubmission(t, r.result, refs)
+      : t.section === "irab" ? checkIrab(t, r.result)
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }
@@ -70,7 +71,16 @@ async function main() {
   }
   const refs = new Map([...loadQuran("data/references/quran-simple-clean.txt"), ...loadPoems("data/openiti")].map((r) => [r.id, r.text]));
   const roots = new Set(readFileSync("data/dictionaries/roots.txt", "utf8").split(/\r?\n/).filter(Boolean));
-  const { checked, missing, failed } = recheck(rows, loadTasks(), refs, roots);
+  // Parsing tasks are made from accepted vowelling, so they are rebuilt here from the meter results.
+  const tasks = loadTasks();
+  for (const r of rows) {
+    const mt = tasks.get(r.task_id);
+    if (mt?.section !== "meter") continue;
+    const mv = checkMeterSubmission(mt, r.result);
+    const it = mv.verdict === "ACCEPTED" ? irabTaskFrom(r.task_id, mt.poem, r.result, mv.output) : null;
+    if (it && !tasks.has(it.id)) tasks.set(it.id, it);
+  }
+  const { checked, missing, failed } = recheck(rows, tasks, refs, roots);
   writeFileSync(out, [
     "# Re-check of accepted results", "",
     `Every accepted result on the site, checked again with today's checkers (${METER_CHECKER_VERSION}, ${CITATION_CHECKER_VERSION}, ${DICTIONARY_CHECKER_VERSION}).`,

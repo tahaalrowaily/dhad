@@ -37,7 +37,7 @@
   main.after(box); // beside main: some pages redraw main once their data arrives
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };
-  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", morph: "الصرف", lemma: "جذور الكلمات" };
+  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", morph: "الصرف", lemma: "جذور الكلمات" };
 
   fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
     // The page's own kind of work first (a poem's meter, a part's citations, an entry's split), then the rest.

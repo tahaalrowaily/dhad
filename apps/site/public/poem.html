@@ -33,6 +33,7 @@
 .feet{display:block;font-family:var(--f-body);font-size:.74rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
 .bayt.pending .half{color:var(--ink-2)}
 .why{grid-column:1 / -1;text-align:center;font-size:.8rem;color:var(--warn)}
+.irab{grid-column:1 / -1;font-size:.82rem;color:var(--ink-2);margin-top:4px}.irab summary{cursor:pointer;color:var(--lapis);text-align:center}.irab ul{margin:6px 0 0;padding-inline-start:1.2em;columns:2 16em}
 .part-note{text-align:center;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px;margin:10px 0}
 body.no-feet .feet{display:none}
 
@@ -109,6 +110,7 @@ body.no-feet .feet{display:none}
         '<div class="half h1"><span class="t" data-plain="'+esc(l.sadr)+'" data-v="'+esc(l.sadr_v||"")+'">'+esc(v?l.sadr_v:l.sadr)+'</span>'+(l.sadr_feet?'<span class="feet">'+esc(l.sadr_feet)+'</span>':'')+'</div>'+
         '<div class="n">'+ar(l.n)+'</div>'+
         '<div class="half h2"><span class="t" data-plain="'+esc(l.ajuz)+'" data-v="'+esc(l.ajuz_v||"")+'">'+esc(v?l.ajuz_v:l.ajuz)+'</span>'+(l.ajuz_feet?'<span class="feet">'+esc(l.ajuz_feet)+'</span>':'')+'</div>'+
+        (l.irab?'<details class="irab"><summary>الإعراب</summary><ul>'+l.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></details>':'')+
         (l.unscannable?'<p class="why">تعذّر وزنه كما ورد في الطبعة: '+esc(l.reason)+'</p>':'')+
       '</div>';
     });

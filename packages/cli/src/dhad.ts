@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, morphFold, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, morphFold, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary|evidence|morph|lemma]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
@@ -141,6 +141,7 @@ async function main() {
       return printVerdict(v);
     }
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
+    if (task.section === "irab") return printVerdict(checkIrab(task, sub));
     if (task.section === "lemma") {
       // Roots the dictionaries have, from the list in this repository.
       const roots = new Set(readFileSync(new URL("../../../data/dictionaries/roots.txt", import.meta.url), "utf8").split(/\r?\n/).filter(Boolean));

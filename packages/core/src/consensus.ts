@@ -18,6 +18,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${ws(l.sadr)}|${ws(l.ajuz)}`))];
     case "citation":
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
+    case "irab":
+      return output?.roles ?? [];
     case "evidence":
       return (output?.verses ?? []).map((v: any) => `${v.start}-${v.end}:${v.meter ?? "unscannable"}:${v.poet ?? ""}:${[...(v.refs ?? [])].sort().join(",")}`);
     case "dictionary":
@@ -80,7 +82,7 @@ export function consensus(items: Contribution[]): Consensus {
 }
 
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const arNum = (n: number) => String(n).replace(/d/g, (d) => AR_DIGITS[Number(d)]);
+const arNum = (n: number) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
 /** A counted noun as Arabic says it: one, two, three to ten (plural), eleven and up (singular). */
 export function counted(n: number, one: string, two: string, few: string, many: string): string {
   const m = n % 100;
@@ -102,6 +104,7 @@ export function summaryOf(section: string, result: any, output: any): string {
       const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
       return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");
     }
+    case "irab": return `أعرب ${counted(output?.tokens ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")}`;
     case "evidence": {
       const vs = output?.verses ?? [], ok = vs.filter((v: any) => !v.unscannable).length, links = vs.filter((v: any) => v.refs?.length).length;
       if (!vs.length) return "لم يجد في المادة شعراً";

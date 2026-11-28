@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,10 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (task.section === "irab") {
+    lines[2] = 'Parse (أعرب) every word of these vowelled lines. For each half give one entry per word, in order: { w: "<the word exactly as vowelled>", role, case, sign, of? } or, for a word with attached particles or pronouns, { w, parts: [{ t, role, case, sign, of? }, ...] } whose t values spell w. Roles, cases and signs follow al-Ajurrumiyya (see join.txt); "of" is the index (from 0, counting every part across the poem) of the word this one depends on. Your signs must match the vowels on the page. Check with: dhad check <file>. Another owner parses the same lines blind.';
+    lines.push(`Poem: ${task.poem?.title ?? ""}${task.poem?.poet ? ", " + task.poem.poet : ""}. Lines: ${task.lines?.length ?? 0}.`);
   }
   if (task.section === "evidence") {
     lines[2] = 'Find every verse (or رجز line, or single hemistich) this dictionary entry quotes. For each: copy its words as "text", give the poet as the entry names him just before it ("poet", or null), vowel it fully ("sadr", and "ajuz" for a full verse) changing no letter, and name its meter ("meter"), or mark it "unscannable" with a reason. If the verse is in one of the diwans on the site, give the line in "refs". Every diwan line already found must be among your verses. Check with: dhad check <file>.';
@@ -263,6 +267,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "irab") {
+      const v = checkIrab(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "evidence") {
       if (!Array.isArray(result?.verses)) return no("Send { task, verses: [{ text, poet, sadr, ajuz?, meter, refs? }] }.");
       const ids = [...new Set(result.verses.flatMap((v: any) => (Array.isArray(v?.refs) ? v.refs : [])).filter((r: unknown) => typeof r === "string"))].slice(0, 180) as string[];
@@ -349,13 +357,18 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "morph" || row.section === "lemma"
+    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
       : 1;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
+    // A poem whose vowelling is accepted can now be parsed: its parsing task opens.
+    if (row.section === "meter") {
+      const it = irabTaskFrom(body.task, task.poem, body.result, v.output);
+      if (it) { const { price: ip, ...payload } = it; stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'irab', ?, ?, ?)").bind(it.id, JSON.stringify(payload), ip, "from " + body.task)); }
+    }
     if (row.section === "evidence") for (const ev of v.output.verses) for (const r of ev.refs)
       stmts.push(env.DB.prepare("INSERT OR IGNORE INTO evidence_links (poem_quote, task_id, entry, root, by) VALUES (?, ?, ?, ?, ?)").bind(r, body.task, task.entry, task.root ?? "", who));
     if (row.section === "lemma") for (const [n, t] of (body.result.words as any[]).entries()) {
@@ -748,8 +761,10 @@ async function occurrences(env: Env, root: string) {
 async function history(env: Env, ids: string[]) {
   const items = [];
   for (const id of ids) {
-    const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE id = ? OR instr(id, ?) = 1 OR id = ? OR instr(id, ?) = 1 ORDER BY id LIMIT 12")
-      .bind(id, id + "-c", id.replace(/^meter\//, "lemma/"), id.replace(/^meter\//, "lemma/") + "-c").all<{ id: string; section: string; status: string }>()).results;
+    // A poem takes in its parts (-c1, -c2…), and its tagging and parsing tasks.
+    const lem = id.replace(/^meter\//, "lemma/"), irb = id.replace(/^meter\//, "irab/");
+    const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE id IN (?1, ?3, ?5) OR instr(id, ?2) = 1 OR instr(id, ?4) = 1 OR instr(id, ?6) = 1 ORDER BY id LIMIT 18")
+      .bind(id, id + "-c", lem, lem + "-c", irb, irb + "-c").all<{ id: string; section: string; status: string }>()).results;
     for (const t of tasks) {
       const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
       const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
@@ -912,12 +927,17 @@ async function poemDetail(env: Env, id: string) {
     const feet = new Map((output?.lines ?? []).map((l: any) => [l.n, l]));
     const un = new Map((output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
     const vowelled = new Map((result?.lines ?? []).map((l: any) => [l.n, l]));
+    // The accepted parsing (الإعراب) of these lines, word by word: "word: role, case".
+    const ir = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("irab/" + row.id.slice("meter/".length)).first<{ result: string }>();
+    const parsed = new Map(((ir ? JSON.parse(ir.result).lines : []) as any[]).map((l) => [l.n, l]));
+    const said = (w: any) => (w.parts?.length ? w.parts : [w]).map((t: any) => `${t.t ?? t.w}: ${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`).join("؛ ");
     for (const l of task.lines) {
       const v: any = vowelled.get(l.n), f: any = feet.get(l.n);
       lines.push({
         n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc,
         ...(un.has(l.n) ? { unscannable: true, reason: un.get(l.n) } : {}),
         ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
+        ...(parsed.has(l.n) ? { irab: [...parsed.get(l.n).sadr, ...parsed.get(l.n).ajuz].map(said) } : {}),
       });
     }
   }

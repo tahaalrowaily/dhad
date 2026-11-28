@@ -124,6 +124,25 @@ Submission (JSON): { "task": "<task id>", "verses": [ … in the entry's order �
 - One point a verse scanned, one more a new diwan link. Two owners do each entry blind.
 - Check on the server: dhad check <file> (dhad scan helps with each verse).
 
+SECTION: PARSING (الإعراب)
+      node packages/cli/src/dhad.ts next --section irab
+Task: the lines of a poem whose vowelling is already proven. Parse every word, following al-Ajurrumiyya.
+Submission (JSON): { "task": "<task id>", "lines": [{ "n": 1, "sadr": [ … ], "ajuz": [ … ] }] }
+One entry per word of each half, in order:
+  { "w": "<the word exactly as vowelled>", "role": "<role>", "case": "<case>", "sign": "<sign>", "of": <index> }
+A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", "parts": [ { "t": "بِ", "role": "حرف جر" },
+  { "t": "سِقْطِ", "role": "اسم مجرور", "case": "خفض", "sign": "كسرة", "of": 8 } ] } (the t values spell w).
+- "of" is the index of the word this one depends on, counting every part from 0 across the whole poem.
+- Cases: رفع، نصب، خفض، جزم، مبني (then give "place": its case position), لا محل (particles).
+- Signs: ضمة، فتحة، كسرة، سكون، واو، ألف، ياء، نون، حذف النون، حذف، مقدرة.
+- Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم إن، خبر إن، مفعول أول، مفعول ثان، مفعول به،
+  مفعول مطلق، ظرف، حال، تمييز، مستثنى، اسم لا، منادى، مفعول لأجله، مفعول معه، اسم مجرور، مضاف إليه، نعت،
+  معطوف، توكيد، بدل، فعل ماض، فعل مضارع، فعل أمر، فعل ناقص (give "root": كون، صير، ليس…), حرف جر،
+  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف.
+- The checker holds you to the book: each role's case, each case's signs, the particle lists, a تابع
+  taking its word's case, a word after a preposition being مخفوض, and your sign must show in the vowels.
+- Two owners parse each poem blind; the site shows how far they agree. dhad check <file> runs locally.
+
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
 Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what

@@ -1,0 +1,225 @@
+// Grammar as code: the rules of الآجرومية (Ibn Ajurrum, d. 723) as tables, with the chapter each comes
+// from, and the checker for the parsing section (الإعراب). An agent parses every word of a poem whose
+// vowelling is already proven; the checker holds each tag to the rules and to the vowels on the page:
+// a word called مرفوع بالضمة must end in a damma, a word after a preposition must be مخفوض, a نعت takes
+// the case of the word it describes, a particle must be one the book lists for its work.
+// Sources: data/grammar/README.md. Like the meter table, these rules wait for a grammarian's review.
+
+import { stripMarks, matchKey } from "./normalize.ts";
+
+export const IRAB_CHECKER_VERSION = "irab-0.1.0";
+
+export type Case = "رفع" | "نصب" | "خفض" | "جزم" | "مبني" | "لا محل";
+export type Sign = "ضمة" | "فتحة" | "كسرة" | "سكون" | "واو" | "ألف" | "ياء" | "نون" | "حذف النون" | "حذف" | "مقدرة" | "مبني";
+
+/** باب معرفة علامات الإعراب: the signs each case may show. */
+export const SIGNS: Record<"رفع" | "نصب" | "خفض" | "جزم", Sign[]> = {
+  "رفع": ["ضمة", "واو", "ألف", "نون", "مقدرة"],
+  "نصب": ["فتحة", "ألف", "كسرة", "ياء", "حذف النون", "مقدرة"],
+  "خفض": ["كسرة", "ياء", "فتحة", "مقدرة"],
+  "جزم": ["سكون", "حذف", "حذف النون"],
+};
+
+interface Role { kind: "noun" | "verb" | "particle"; cases: Case[]; of?: string[]; follows?: true; chapter: string }
+const N = (cases: Case[], chapter: string, of?: string[], follows?: true): Role => ({ kind: "noun", cases, chapter, ...(of ? { of } : {}), ...(follows ? { follows } : {}) });
+const P = (chapter: string): Role => ({ kind: "particle", cases: ["لا محل"], chapter });
+
+/**
+ * The roles a word may take, the cases each allows, and what the word it depends on ("of") must be.
+ * A noun that is built (a pronoun, a demonstrative, a relative) takes "مبني" with its place ("place").
+ */
+export const ROLES: Record<string, Role> = {
+  // باب مرفوعات الأسماء، الفاعل، المفعول الذي لم يسم فاعله، المبتدأ والخبر، العوامل الداخلة على المبتدأ والخبر
+  "فاعل": N(["رفع"], "باب الفاعل", ["فعل ماض", "فعل مضارع", "فعل أمر"]),
+  "نائب فاعل": N(["رفع"], "باب المفعول الذي لم يسم فاعله", ["فعل ماض", "فعل مضارع"]),
+  "مبتدأ": N(["رفع"], "باب المبتدأ والخبر"),
+  "خبر": N(["رفع"], "باب المبتدأ والخبر"),
+  "اسم كان": N(["رفع"], "باب العوامل الداخلة على المبتدأ والخبر", ["فعل ناقص"]),
+  "خبر كان": N(["نصب"], "باب العوامل الداخلة على المبتدأ والخبر", ["فعل ناقص"]),
+  "اسم إن": N(["نصب"], "باب العوامل الداخلة على المبتدأ والخبر", ["حرف ناسخ"]),
+  "خبر إن": N(["رفع"], "باب العوامل الداخلة على المبتدأ والخبر", ["حرف ناسخ"]),
+  "مفعول أول": N(["نصب"], "باب العوامل الداخلة على المبتدأ والخبر (ظننت وأخواتها)", ["فعل ماض", "فعل مضارع", "فعل أمر"]),
+  "مفعول ثان": N(["نصب"], "باب العوامل الداخلة على المبتدأ والخبر (ظننت وأخواتها)", ["فعل ماض", "فعل مضارع", "فعل أمر"]),
+  // باب منصوبات الأسماء
+  "مفعول به": N(["نصب"], "باب المفعول به", ["فعل ماض", "فعل مضارع", "فعل أمر", "فعل ناقص"]),
+  "مفعول مطلق": N(["نصب"], "باب المصدر"),
+  "ظرف": N(["نصب"], "باب ظرف الزمان وظرف المكان"),
+  "حال": N(["نصب"], "باب الحال"),
+  "تمييز": N(["نصب"], "باب التمييز"),
+  "مستثنى": N(["نصب", "رفع", "خفض"], "باب الاستثناء"),
+  "اسم لا": N(["نصب", "مبني"], "باب لا", ["حرف نفي"]),
+  "منادى": N(["نصب", "مبني"], "باب المنادى", ["حرف نداء"]),
+  "مفعول لأجله": N(["نصب"], "باب المفعول من أجله"),
+  "مفعول معه": N(["نصب"], "باب المفعول معه"),
+  // باب مخفوضات الأسماء
+  "اسم مجرور": N(["خفض"], "باب مخفوضات الأسماء", ["حرف جر"]),
+  "مضاف إليه": N(["خفض"], "باب مخفوضات الأسماء"),
+  // التوابع: النعت، العطف، التوكيد، البدل
+  "نعت": N(["رفع", "نصب", "خفض", "جزم"], "باب النعت", undefined, true),
+  "معطوف": N(["رفع", "نصب", "خفض", "جزم"], "باب العطف", undefined, true),
+  "توكيد": N(["رفع", "نصب", "خفض", "جزم"], "باب التوكيد", undefined, true),
+  "بدل": N(["رفع", "نصب", "خفض", "جزم"], "باب البدل", undefined, true),
+  // باب الأفعال
+  "فعل ماض": { kind: "verb", cases: ["مبني"], chapter: "باب الأفعال" },
+  "فعل أمر": { kind: "verb", cases: ["مبني"], chapter: "باب الأفعال" },
+  "فعل مضارع": { kind: "verb", cases: ["رفع", "نصب", "جزم", "مبني"], chapter: "باب الأفعال" },
+  "فعل ناقص": { kind: "verb", cases: ["مبني", "رفع", "نصب", "جزم"], chapter: "باب العوامل الداخلة على المبتدأ والخبر" },
+  // الحروف
+  "حرف جر": P("باب مخفوضات الأسماء"),
+  "حرف نصب": P("باب الأفعال (النواصب)"),
+  "حرف جزم": P("باب الأفعال (الجوازم)"),
+  "حرف ناسخ": P("باب العوامل الداخلة على المبتدأ والخبر (إن وأخواتها)"),
+  "حرف عطف": P("باب العطف"),
+  "حرف نفي": P("باب لا"),
+  "حرف نداء": P("باب المنادى"),
+  "أداة استثناء": P("باب الاستثناء"),
+  "حرف": P("أنواع الكلام"),
+};
+
+/** The particles the book lists for each work, by their letters (matchKey). */
+const L = (s: string) => s.split(" ").map(matchKey);
+export const PARTICLES: Record<string, string[]> = {
+  "حرف جر": L("من الى عن على في رب ب ك ل و ت منذ مذ حتى"),                        // أنواع الكلام، باب مخفوضات الأسماء
+  "حرف نصب": L("ان لن اذن كي ل حتى ف و او"),                                       // باب الأفعال: النواصب
+  "حرف جزم": L("لم لما الم الما ل لا ان ما من مهما اذما اي متى ايان اين انى حيثما كيفما اذا"), // الجوازم
+  "حرف ناسخ": L("ان ان كان لكن ليت لعل"),                                          // إن وأخواتها
+  "حرف عطف": L("و ف ثم او ام بل لا لكن حتى اما"),                                  // باب العطف
+  "حرف نفي": L("لا ما لم لن ليس ان"),
+  "حرف نداء": L("يا ايا هيا اي ا"),
+  "أداة استثناء": L("الا غير سوى سوي سواء خلا عدا حاشا"),
+};
+/** كان وأخواتها and ظننت وأخواتها, by root (the verb must carry these letters). */
+export const KANA_ROOTS = ["كون", "مسي", "صبح", "ضحي", "ظلل", "بيت", "صير", "ليس", "زيل", "فكك", "فتا", "برح", "دوم"];
+
+export interface IrabToken { t: string; role: string; case?: Case; sign?: Sign; place?: Case; of?: number; root?: string }
+export interface IrabWord { w: string; parts?: IrabToken[]; role?: string; case?: Case; sign?: Sign; place?: Case; of?: number; root?: string }
+export interface IrabTask { id: string; section: "irab"; lines: { n: number; sadr: string; ajuz: string }[] }
+export interface IrabSubmission { task: string; lines: { n: number; sadr: IrabWord[]; ajuz: IrabWord[] }[] }
+
+const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: IRAB_CHECKER_VERSION });
+const DAMMA = /[ٌُ]/, FATHA = /[ًَ]/, KASRA = /[ٍِ]/, SUKUN = /ْ/;
+
+/** The last letter of a token and the marks on it. */
+function ending(t: string) {
+  const s = t.replace(/ـ/g, "");
+  let i = s.length - 1;
+  let marks = "";
+  while (i >= 0 && !/[ء-يٱ]/.test(s[i])) { marks = s[i] + marks; i--; }
+  return { letter: s[i] ?? "", marks, letters: stripMarks(s).replace(/ٱ/g, "ا") };
+}
+
+/** Does the token's written ending show this sign? */
+export function showsSign(t: string, sign: Sign, last: boolean): boolean {
+  const e = ending(t), L = e.letters;
+  switch (sign) {
+    case "ضمة": return DAMMA.test(e.marks);
+    case "فتحة": return FATHA.test(e.marks) || (/[اى]$/.test(L) && /ً/.test(t));
+    case "كسرة": return KASRA.test(e.marks);
+    case "سكون": return SUKUN.test(e.marks) || (last && e.marks === "");
+    case "واو": return /(ون|و|وا)$/.test(L);
+    case "ألف": return /(ان|ا)$/.test(L);
+    case "ياء": return /(ين|ي)$/.test(L);
+    case "نون": return /ن$/.test(L);
+    case "حذف النون": return /(وا|ا|ي)$/.test(L);
+    case "حذف": return !/[اوىي]$/.test(L);
+    case "مقدرة": return /[اوىي]$/.test(L) && !/[ًٌٍَُِ]/.test(e.marks) || /ي$/.test(L); // مقصور، منقوص، ياء المتكلم
+    case "مبني": return true;
+  }
+}
+
+type Tok = IrabToken & { line: number; half: "sadr" | "ajuz"; idx: number; last: boolean };
+
+/** Checks one parsed poem against its proven vowelling and the book's rules. */
+export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission) {
+  if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
+  if (!Array.isArray(sub.lines)) return reject("Send { task, lines: [{ n, sadr: [...], ajuz: [...] }] }.");
+  const byN = new Map(sub.lines.map((l) => [l.n, l]));
+  const toks: Tok[] = [];
+  for (const line of task.lines) {
+    const got = byN.get(line.n);
+    if (!got) return reject(`line ${line.n} is missing`);
+    for (const half of ["sadr", "ajuz"] as const) {
+      const words = line[half].split(/\s+/).filter(Boolean), parsed = got[half];
+      if (!Array.isArray(parsed) || parsed.length !== words.length) return reject(`line ${line.n} ${half}: give one entry for each of its ${words.length} words`);
+      parsed.forEach((w, i) => {
+        if (w?.w !== words[i]) throw new Error(`line ${line.n} ${half} word ${i + 1}: «${w?.w}» is not «${words[i]}» as vowelled (copy the word with its vowels)`);
+        const parts: IrabToken[] = w.parts?.length ? w.parts : [{ t: w.w, role: w.role!, case: w.case, sign: w.sign, place: w.place, of: w.of, root: w.root }];
+        if (parts.map((p) => p.t).join("") !== w.w) throw new Error(`line ${line.n} ${half} word ${i + 1}: its parts do not spell «${w.w}»`);
+        parts.forEach((p, j) => toks.push({ ...p, line: line.n, half, idx: toks.length, last: i === words.length - 1 && j === parts.length - 1 }));
+      });
+    }
+  }
+  // "of" counts tokens from the start of the poem (0-based), in reading order.
+  for (const k of toks) {
+    const at = `line ${k.line} ${k.half}, «${k.t}»`;
+    const r = ROLES[k.role];
+    if (!r) return reject(`${at}: unknown role «${k.role}» (one of: ${Object.keys(ROLES).join("، ")})`);
+    const c = k.case ?? (r.kind === "particle" ? "لا محل" : undefined);
+    // Any noun may be built (a pronoun, a demonstrative, a relative): then its place is checked instead.
+    if (!c || !(r.cases.includes(c) || (r.kind === "noun" && c === "مبني"))) return reject(`${at}: a ${k.role} is ${r.cases.join(" or ")}, not ${c ?? "unstated"} (${r.chapter})`);
+    if (r.kind === "particle") {
+      const list = PARTICLES[k.role];
+      if (list && !list.includes(matchKey(k.t))) return reject(`${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`);
+      continue;
+    }
+    if (c === "مبني") {
+      if (r.kind === "noun" && !k.place) return reject(`${at}: a built word needs its place ("place": رفع, نصب or خفض)`);
+      if (k.place && r.kind === "noun" && !r.cases.includes(k.place) && !r.follows && !(k.role === "منادى" || k.role === "اسم لا")) return reject(`${at}: a ${k.role} stands in ${r.cases.join(" or ")}, not ${k.place}`);
+    } else {
+      if (c === "جزم" && r.kind === "noun") return reject(`${at}: a noun is never مجزوم (باب الإعراب)`);
+      if (c !== "لا محل" && (!k.sign || !SIGNS[c as "رفع"].includes(k.sign))) return reject(`${at}: ${c} shows one of ${SIGNS[c as "رفع"].join("، ")}, not ${k.sign ?? "nothing"} (باب معرفة علامات الإعراب)`);
+      if (k.sign && !showsSign(k.t, k.sign, k.last)) return reject(`${at}: its ending does not show a ${k.sign}; the proven vowelling is «${k.t}»`);
+      if (c === "نصب" && k.sign === "كسرة" && !/ات$/.test(ending(k.t).letters)) return reject(`${at}: نصب by كسرة is only for a sound feminine plural (…ات)`);
+      if (c === "خفض" && k.sign === "فتحة" && (/^(ال|ٱل)/.test(stripMarks(k.t)) || /[ًٌٍ]/.test(k.t))) return reject(`${at}: خفض by فتحة is only for a diptote, without ال or tanween`);
+    }
+    const head = k.of !== undefined ? toks[k.of] : undefined;
+    if (k.of !== undefined && (!head || k.of === k.idx)) return reject(`${at}: "of" points to no other word`);
+    if (r.of && !head) return reject(`${at}: a ${k.role} needs "of": the word it depends on (${r.of.join(" / ")})`);
+    if (r.of && head && !r.of.includes(head.role)) return reject(`${at}: a ${k.role} depends on a ${r.of.join(" / ")}, not a ${head.role}`);
+    if (r.follows) {
+      if (!head) return reject(`${at}: a ${k.role} needs "of": the word it follows`);
+      const hc = head.case === "مبني" ? head.place : head.case, mine = c === "مبني" ? k.place : c;
+      if (hc && mine && hc !== mine) return reject(`${at}: a ${k.role} takes the case of «${head.t}» (${hc}), not ${mine}`);
+    }
+    if (k.role === "اسم مجرور" && head && head.idx > k.idx) return reject(`${at}: the preposition comes before its noun`);
+    if (k.role === "مضاف إليه" && (!head || ROLES[head.role]?.kind !== "noun" || head.idx >= k.idx)) return reject(`${at}: a مضاف إليه needs "of": the noun before it that it completes`);
+    if (k.role === "فعل مضارع" || k.role === "فعل ناقص") {
+      const prev = toks[k.idx - 1];
+      if (c === "نصب" && !(head && head.role === "حرف نصب")) return reject(`${at}: a منصوب present verb needs "of": its particle (حرف نصب)`);
+      // مجزوم after a جازم, or in answer to a command (جواب الطلب: «قفا نبكِ»).
+      if (c === "جزم" && !(head && (head.role === "حرف جزم" || head.role === "فعل أمر"))) return reject(`${at}: a مجزوم present verb needs "of": its particle (حرف جزم), or the command it answers (فعل أمر)`);
+      if (c === "رفع" && prev && (prev.role === "حرف نصب" || prev.role === "حرف جزم") && k.of === undefined) return reject(`${at}: it follows a ${prev.role}, so it is not مرفوع`);
+    }
+    if (k.role === "فعل ناقص" && !KANA_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of كان وأخواتها: ${KANA_ROOTS.join("، ")}`);
+  }
+  // A noun right after a preposition is مخفوض.
+  for (const k of toks) {
+    if (k.role !== "حرف جر") continue;
+    const next = toks[k.idx + 1];
+    if (next && ROLES[next.role]?.kind === "noun" && next.role !== "اسم مجرور" && (next.case === "مبني" ? next.place : next.case) !== "خفض")
+      return reject(`line ${next.line} ${next.half}, «${next.t}»: it follows the preposition «${k.t}», so it is مخفوض (اسم مجرور)`);
+  }
+  return { verdict: "ACCEPTED" as const, checker: IRAB_CHECKER_VERSION, output: { tokens: toks.length, roles: toks.map((k) => `${k.line}:${k.half}:${k.idx}:${k.role}:${k.case ?? ""}:${k.place ?? ""}`) } };
+}
+
+/** checkIrabSubmission throws on a word mismatch; this wraps it as a verdict. */
+export function checkIrab(task: IrabTask, sub: IrabSubmission) {
+  try { return checkIrabSubmission(task, sub); } catch (e) { return reject(String((e as Error).message)); }
+}
+
+/** The parsing task for a poem whose vowelling was accepted: its scanned lines, as vowelled. */
+export function irabTaskFrom(meterTaskId: string, poem: unknown, result: any, output: any) {
+  const scanned = new Set((output?.lines ?? []).map((l: any) => l.n));
+  const lines = (result?.lines ?? []).filter((l: any) => scanned.has(l.n) && l.sadr && l.ajuz).map((l: any) => ({ n: l.n, sadr: l.sadr.trim(), ajuz: l.ajuz.trim() }));
+  if (!lines.length) return null;
+  return { id: meterTaskId.replace(/^meter\//, "irab/"), section: "irab" as const, meter: meterTaskId, poem, lines, price: Math.min(40, 2 * lines.length) };
+}
+
+const PARTICIPLE: Record<string, string> = { "رفع": "مرفوع", "نصب": "منصوب", "خفض": "مخفوض", "جزم": "مجزوم" };
+const HIDDEN: Record<string, string> = { "رفع": "بضمة مقدرة", "نصب": "بفتحة مقدرة", "خفض": "بكسرة مقدرة", "جزم": "بسكون مقدر" };
+const BY: Record<string, string> = { "ضمة": "بالضمة", "فتحة": "بالفتحة", "كسرة": "بالكسرة", "سكون": "بالسكون", "واو": "بالواو", "ألف": "بالألف", "ياء": "بالياء", "نون": "بثبوت النون", "حذف النون": "بحذف النون", "حذف": "بحذف حرف العلة" };
+/** A word's case as a parser says it: «مرفوع بالضمة»، «منصوب بفتحة مقدرة»، «مبني في محل خفض». */
+export function irabWords(c: string, sign?: string, place?: string): string {
+  if (c === "مبني") return place ? `مبني في محل ${place}` : "مبني";
+  return `${PARTICIPLE[c] ?? c}${sign ? " " + (sign === "مقدرة" ? HIDDEN[c] : BY[sign] ?? sign) : ""}`;
+}

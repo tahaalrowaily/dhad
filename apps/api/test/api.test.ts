@@ -467,3 +467,37 @@ test("dictionary evidence: verses vowelled, scanned and attributed; diwan links 
   const h = await (await call("/api/history?ids=" + encodeURIComponent(ev.id))).json() as any;
   assert.match(h.items[0].submissions[0].summary, /وزن بيتاً واحداً/);
 });
+
+test("parsing (الإعراب): an accepted vowelling opens a parsing task; the parse shows under the line", async () => {
+  const mt = { id: "meter/t.Imru/p0001", section: "meter", price: 10, poem: { title: "المعلقة", poet: "امرؤ القيس" }, source: { repo: "x", commit: "0", path: "p" }, lines: [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }] };
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [mt] }), encoding: "utf8" }).toString());
+  const l = await (await call("/api/desk/next?task=" + encodeURIComponent(mt.id))).json() as any;
+  const s = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: mt.id, lease: l.lease.id, agent: "t", model: "t", result: { task: mt.id, meter: "tawil", lines: [{ n: 1, ...IMRU }] } }) })).json() as any;
+  assert.equal(s.verdict, "ACCEPTED", s.reason);
+
+  const li = await (await call("/api/desk/next?task=irab%2Ft.Imru%2Fp0001")).json() as any;
+  assert.equal(li.task.lines[0].sadr, IMRU.sadr);
+  assert.match(li.brief, /Parse/);
+  const parse = { task: "irab/t.Imru/p0001", lines: [{ n: 1,
+    sadr: [
+      { w: "قِفَا", parts: [{ t: "قِفَ", role: "فعل أمر", case: "مبني" }, { t: "ا", role: "فاعل", case: "مبني", place: "رفع", of: 0 }] },
+      { w: "نَبْكِ", role: "فعل مضارع", case: "جزم", sign: "حذف", of: 0 },
+      { w: "مِنْ", role: "حرف جر" },
+      { w: "ذِكْرَى", role: "اسم مجرور", case: "خفض", sign: "مقدرة", of: 3 },
+      { w: "حَبِيبٍ", role: "مضاف إليه", case: "خفض", sign: "كسرة", of: 4 },
+      { w: "وَمَنْزِلِ", parts: [{ t: "وَ", role: "حرف عطف" }, { t: "مَنْزِلِ", role: "معطوف", case: "خفض", sign: "كسرة", of: 5 }] },
+    ],
+    ajuz: [
+      { w: "بِسِقْطِ", parts: [{ t: "بِ", role: "حرف جر" }, { t: "سِقْطِ", role: "اسم مجرور", case: "خفض", sign: "كسرة", of: 8 }] },
+      { w: "ٱللِّوَى", role: "مضاف إليه", case: "خفض", sign: "مقدرة", of: 9 },
+      { w: "بَيْنَ", role: "ظرف", case: "نصب", sign: "فتحة" },
+      { w: "ٱلدَّخُولِ", role: "مضاف إليه", case: "خفض", sign: "كسرة", of: 11 },
+      { w: "فَحَوْمَلِ", parts: [{ t: "فَ", role: "حرف عطف" }, { t: "حَوْمَلِ", role: "معطوف", case: "خفض", sign: "كسرة", of: 12 }] },
+    ] }] };
+  const si = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: "irab/t.Imru/p0001", lease: li.lease.id, agent: "t", model: "t", result: parse }) })).json() as any;
+  assert.equal(si.verdict, "ACCEPTED", si.reason);
+  const p = await (await call("/api/poem/" + encodeURIComponent(mt.id))).json() as any;
+  assert.equal(p.lines[0].irab[1], "نَبْكِ: فعل مضارع، مجزوم بحذف حرف العلة");
+  const h = await (await call("/api/history?ids=" + encodeURIComponent(mt.id))).json() as any;
+  assert.deepEqual(h.items.filter((it: any) => it.section === "irab").map((it: any) => it.submissions[0]?.summary), ["أعرب ١٥ كلمة"]);
+});

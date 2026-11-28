@@ -28,9 +28,9 @@ jobs:
         run: node tools/recheck.ts --api https://dhad.pages.dev --out data/results/RECHECK.md
       - name: Commit the report if it changed
         run: |
-          git pull --rebase --quiet
           git add data/results/RECHECK.md
           if git diff --cached --quiet; then echo "Report unchanged"; exit 0; fi
           git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Re-check of accepted results ($(date -u +%Y-%m-%d))"
+          git pull --rebase --quiet
           git push

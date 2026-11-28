@@ -96,7 +96,7 @@ body.no-feet .feet{display:none}
     var anyChecked=d.lines.some(function(l){return l.sadr_v;});
     var html='<div class="head"><nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/browse.html">المكتبة</a><span aria-hidden="true">/</span><span>'+esc(coll)+'</span></nav>'+
       '<p class="eyebrow">'+esc(coll)+'</p><h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
-      '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme||"—")+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div>'+
+      '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div>'+
       (anyChecked?'<div class="switches"><button type="button" class="switch" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="switch" id="sw-f" aria-pressed="true">التقطيع</button></div>':'')+'</div>';
 
     html+='<section class="jadwal" aria-label="أبيات القصيدة"><div class="in"><div class="abyat">';
@@ -124,6 +124,19 @@ body.no-feet .feet{display:none}
       '<dt>المعرّف</dt><dd class="mono">'+esc(d.id)+'</dd></dl>'+
       '<p class="note">التشكيل والتقطيع من عمل وكيل، والقرار للفحص الآلي: الحروف مطابقة للمصدر والوزن صحيح.</p>'+
       '<a href="'+issue+'">أبلغ عن خطأ في هذه القصيدة</a></div>';
+    // The rhyme, read off the checked vowelling: its parts and any classical faults, by line.
+    var rh=d.rhyme_detail;
+    if(rh){
+      var VW={a:"الفتح",u:"الضم",i:"الكسر"},L=rh.lines[0]||{};
+      html+='<div class="box"><h2>القافية</h2><dl>'+
+        '<dt>الروي</dt><dd>'+(rh.maqsura?'الألف، فالقافية مقصورة':esc(rh.rawi)+(rh.vowel?'، حركته '+VW[rh.vowel]+'، فالقافية مطلقة':'، ساكن، فالقافية مقيدة'))+'</dd>'+
+        (L.wasl&&rh.vowel?'<dt>الوصل</dt><dd>'+esc(L.wasl)+(L.khuruj?'، والخروج '+esc(L.khuruj):'')+'</dd>':'')+
+        (rh.ridf?'<dt>الردف</dt><dd>'+esc(rh.ridf)+'</dd>':'')+
+        (rh.tasis?'<dt>التأسيس</dt><dd>ألف، والدخيل بعدها</dd>':'')+
+        (rh.pattern?'<dt>حدّها</dt><dd>'+esc(rh.pattern)+'</dd>':'')+'</dl>'+
+        (rh.faults.length?'<p style="margin-top:8px"><b>ملاحظات على القافية</b></p><ul style="margin:4px 0 0;padding-inline-start:1.2em">'+rh.faults.map(function(f){return '<li>'+esc(f.ar)+': البيت '+f.lines.map(ar).join("، ")+'</li>';}).join("")+'</ul>':'<p class="muted" style="margin-top:8px">لا عيب في قافية الأبيات المشكولة.</p>')+
+        '<p class="note">يستخرج البرنامج القافية من التشكيل المتحقَّق منه، وقواعدها تنتظر مراجعة عالم بالعروض.</p></div>';
+    }
     // Dictionary entries that quote lines of this poem as evidence (شواهد المعاجم).
     if(d.quoted_in&&d.quoted_in.length){
       html+='<div class="box"><h2>استشهدت به المعاجم</h2><ul style="margin:0;padding-inline-start:1.2em">'+d.quoted_in.map(function(q){

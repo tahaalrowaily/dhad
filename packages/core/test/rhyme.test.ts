@@ -30,3 +30,17 @@ test("rhyme: a poem's name and its faults", () => {
   assert.deepEqual(p.faults.find((f) => f.kind === "repeat")?.lines, [7]);
   assert.equal(p.faults.find((f) => f.kind === "sinad-ridf"), undefined);
 });
+
+test("rhyme: المقصورة rhymes on the alif, and the meter checker accepts it", async () => {
+  const { checkMeterSubmission } = await import("../src/index.ts");
+  const p = poemRhyme([{ n: 1, ajuz: "وَبَابُهُ كُلُّ غُلَامٍ عَتَا" }, { n: 2, ajuz: "أُجَرِّبُهُۥ لَكَ فِي ذَا ٱلْفَتَى" }])!;
+  assert.equal(p.maqsura, true);
+  assert.equal(p.name, "مقصورة، رويّها الألف");
+  // Different letters before the alif (الهوى، عتا) are one rhyme in a مقصورة.
+  const task = { id: "m", section: "meter" as const, poem: {}, source: { repo: "", commit: "", path: "" }, lines: [
+    { n: 1, sadr: "أرى مرهفا مدهش الصيقلين", ajuz: "وبابه كل غلام عتا" }, { n: 2, sadr: "أتأذن لي ولك السابقات", ajuz: "أجربه لك في ذا الهوى" }] };
+  const v = checkMeterSubmission(task, { task: "m", meter: "mutaqarib", lines: [
+    { n: 1, sadr: "أَرَى مُرْهَفًا مُدْهِشَ ٱلصَّيْقَلَيْنِ", ajuz: "وَبَابُهُ كُلُّ غُلَامٍ عَتَا" }, { n: 2, sadr: "أَتَأْذَنُ لِي وَلَكَ ٱلسَّابِقَاتُ", ajuz: "أُجَرِّبُهُۥ لَكَ فِي ذَا ٱلْهَوَى" }] });
+  assert.equal(v.verdict, "ACCEPTED", v.reason);
+  assert.equal((v.output as any).rawiy, "ى");
+});

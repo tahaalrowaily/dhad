@@ -14,6 +14,7 @@
 
 import { clusters, vowelOf, scanHemistich, type Cluster } from "./prosody.ts";
 import { lettersKey } from "./normalize.ts";
+import { isMaqsura } from "./meter-check.ts";
 
 const SUKUN = "ْ", FATHA = "َ";
 const LONG: Record<string, string> = { "ا": "a", "ى": "a", "و": "u", "ي": "i" };
@@ -72,7 +73,7 @@ export function lineRhyme(ajuz: string): LineRhyme {
 }
 
 export interface RhymeFault { kind: string; ar: string; lines: number[] }
-export interface PoemRhyme { rawi: string; name: string; vowel: LineRhyme["vowel"]; ridf: string | null; tasis: boolean; pattern: string; faults: RhymeFault[]; lines: (LineRhyme & { n: number })[] }
+export interface PoemRhyme { maqsura?: boolean; rawi: string; name: string; vowel: LineRhyme["vowel"]; ridf: string | null; tasis: boolean; pattern: string; faults: RhymeFault[]; lines: (LineRhyme & { n: number })[] }
 
 const RAWI_NAME: Record<string, string> = {
   "ء": "همزية", "أ": "همزية", "إ": "همزية", "ؤ": "همزية", "ئ": "همزية", "ب": "بائية", "ت": "تائية", "ة": "تائية", "ث": "ثائية", "ج": "جيمية", "ح": "حائية",
@@ -89,6 +90,13 @@ const most = <T,>(xs: T[]) => { const m = new Map<T, number>(); for (const x of 
 export function poemRhyme(lines: { n: number; ajuz: string }[]): PoemRhyme | null {
   const ls = lines.filter((l) => l.ajuz).map((l) => ({ n: l.n, ...lineRhyme(l.ajuz) }));
   if (!ls.length) return null;
+  // المقصورة: the alif is the rhyme letter, still; nothing before it is ردف or تأسيس.
+  if (isMaqsura(lines.filter((l) => l.ajuz).map((l) => l.ajuz))) {
+    const rep: number[] = [];
+    ls.forEach((l, i) => { if (ls.slice(Math.max(0, i - 6), i).some((o) => o.word === l.word)) rep.push(l.n); });
+    return { maqsura: true, rawi: "ى", name: "مقصورة، رويّها الألف", vowel: null, ridf: null, tasis: false, pattern: most(ls.map((l) => l.pattern)) ?? "",
+      faults: rep.length ? [{ kind: "repeat", ar: "تكررت كلمة القافية في أقل من سبعة أبيات (قد يكون إيطاءً إن اتحد المعنى)", lines: rep }] : [], lines: ls };
+  }
   const faults: RhymeFault[] = [];
   const odd = (kind: string, ar: string, pick: (l: LineRhyme) => unknown) => {
     const main = most(ls.map(pick)), off = ls.filter((l) => pick(l) !== main).map((l) => l.n);

@@ -4,7 +4,7 @@ import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, METER_BY_KEY } from "./meters.ts";
 
-export const METER_CHECKER_VERSION = "meter-0.3.0"; // 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ
+export const METER_CHECKER_VERSION = "meter-0.4.0"; // 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة
 
 /** A meter task: one poem, its unvowelled lines cut from the pinned source. */
 export interface MeterTask {
@@ -33,6 +33,16 @@ export interface Verdict {
 }
 
 const reject = (reason: string): Verdict => ({ verdict: "REJECTED", reason, checker: METER_CHECKER_VERSION });
+
+/**
+ * A poem rhymes on the alif itself (المقصورة: الفتى، الهوى، عتا) when every line ends in ا or ى and
+ * either one ends in ى or the letters before the alif differ; a long alif after one fixed letter is إطلاق.
+ */
+export function isMaqsura(ajuzList: string[]): boolean {
+  const ends = ajuzList.map((a) => lettersKey(a).replace(/ /g, "")); // lettersKey leaves single spaces only
+  if (!ends.length || !ends.every((e) => /[اى]$/.test(e))) return false;
+  return ends.some((e) => e.endsWith("ى")) || new Set(ends.map((e) => e.slice(-2, -1))).size > 1;
+}
 
 /** The rhyme letter (الروي): the last letter, skipping a final long vowel used for إطلاق. */
 export function rawiy(ajuz: string): string {
@@ -76,6 +86,8 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
   if (scanned.length) {
     const forms = new Set(scanned.map((x) => x.form));
     if (forms.size > 1) return reject("lines mix the full and shortened (مجزوء) forms of the meter");
+    const ajuzs = task.lines.filter((l) => scanned.some((x) => x.n === l.n)).map((l) => l.ajuz);
+    if (rhymes.size > 1 && isMaqsura(ajuzs)) { rhymes.clear(); rhymes.set("ى", scanned.map((x) => x.n)); }
     if (rhymes.size > 1) {
       const list = [...rhymes.entries()].map(([k, ns]) => `«${k}»: ${ns.join(", ")}`).join("; ");
       return reject(`the rhyme letter differs between lines (${list})`);

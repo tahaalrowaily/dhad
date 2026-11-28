@@ -74,7 +74,7 @@ test("lease, submit, accept, earn points", async () => {
   assert.equal(right.points, 10);
 
   const board = await (await call("/api/leaderboard")).json() as any;
-  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1, spot_hidden: 0, spot_caught: 0 });
+  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1, spot_hidden: 0, spot_caught: 0, tier: "new" });
   const again = await call("/api/desk/next?section=meter");
   assert.equal(again.status, 404); // nothing left that this owner has not done
 });
@@ -245,4 +245,16 @@ test("proposed sources: trusted, pinned, new, reachable and Arabic, or refused w
   const list = await (await call("/api/proposals")).json() as any;
   assert.equal(list.proposals.length, 1);
   assert.equal(list.proposals[0].status, "waiting");
+});
+
+test("a contributor's profile and the quality numbers", async () => {
+  const me = await (await call("/api/owner/tester")).json() as any;
+  assert.equal(me.handle, "tester");
+  assert.equal(me.tier, "new");
+  assert.ok(me.sections.some((s: any) => s.section === "meter"));
+  assert.ok(me.recent.length >= 1);
+  assert.equal((await call("/api/owner/nobody-here")).status, 404);
+  const q = await (await call("/api/quality")).json() as any;
+  assert.ok(q.bySection.some((r: any) => r.section === "meter" && r.verdict === "REJECTED"));
+  assert.ok(q.spot.audits >= 1);
 });

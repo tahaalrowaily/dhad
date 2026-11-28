@@ -309,6 +309,43 @@ async function propose(req: Request, env: Env) {
   return json({ status: "waiting", id: r?.id, checks });
 }
 
+/**
+ * Tiers come from the record only: accepted work, and how many hidden spot checks were found again.
+ * new: under 5 accepted. contributor: 5 or more. trusted: 20 or more, with at least 10 spot checks
+ * seen and 90% of them found.
+ */
+function tierOf(accepted: number, hidden: number, caught: number): "new" | "contributor" | "trusted" {
+  if (accepted >= 20 && hidden >= 10 && caught / hidden >= 0.9) return "trusted";
+  return accepted >= 5 ? "contributor" : "new";
+}
+
+/** One contributor's public record. */
+async function ownerProfile(env: Env, handle: string) {
+  const o = await env.DB.prepare("SELECT handle, points, accepted, created_at FROM owners WHERE handle = ?").bind(handle).first<any>();
+  if (!o) return null;
+  const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
+  const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
+  const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
+  const recent = (await env.DB.prepare("SELECT task_id, model, checker, created_at FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 20").bind(handle).all()).results;
+  const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
+  return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, slips: slips?.n ?? 0 };
+}
+
+/** The numbers behind the claim that the data is checked. */
+async function quality(env: Env) {
+  const bySection = (await env.DB.prepare(
+    "SELECT t.section, s.verdict, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id GROUP BY t.section, s.verdict",
+  ).all()).results;
+  const reasons = (await env.DB.prepare(
+    "SELECT substr(reason, 1, 80) AS reason, COUNT(*) AS n FROM submissions WHERE verdict != 'ACCEPTED' AND reason IS NOT NULL GROUP BY substr(reason, 1, 80) ORDER BY n DESC LIMIT 8",
+  ).all()).results;
+  const checkers = (await env.DB.prepare("SELECT checker, COUNT(*) AS n FROM submissions WHERE verdict = 'ACCEPTED' GROUP BY checker ORDER BY checker").all()).results;
+  const spot = await env.DB.prepare("SELECT COUNT(*) AS audits, COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits").first();
+  const slips = (await env.DB.prepare("SELECT kind, class, COUNT(*) AS n FROM slips GROUP BY kind, class").all()).results;
+  const proposals = (await env.DB.prepare("SELECT status, COUNT(*) AS n FROM proposals GROUP BY status").all()).results;
+  return { bySection, reasons, checkers, spot, slips, proposals };
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -517,7 +554,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p.startsWith("/api/owner/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -528,6 +565,12 @@ export default {
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
       if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
+      if (p === "/api/quality") return json(await quality(env), 200, { "cache-control": "public, max-age=120" });
+      const op = p.match(/^\/api\/owner\/([A-Za-z0-9-]{1,39})$/);
+      if (op) {
+        const out = await ownerProfile(env, op[1]);
+        return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("No such contributor.", 404);
+      }
       if (p === "/api/proposals") {
         const r = await env.DB.prepare("SELECT id, url, host, kind, title, author, note, owner, status, created_at FROM proposals ORDER BY id DESC LIMIT 200").all();
         return json({ proposals: r.results }, 200, { "cache-control": "public, max-age=30" });
@@ -581,7 +624,8 @@ export default {
       if (p === "/api/leaderboard") {
         const r = await env.DB.prepare(
           "SELECT o.handle, o.points, o.accepted, COALESCE(SUM(a.hidden), 0) AS spot_hidden, COALESCE(SUM(a.caught), 0) AS spot_caught FROM owners o LEFT JOIN audits a ON a.owner = o.handle GROUP BY o.handle ORDER BY o.points DESC LIMIT 100",
-        ).all();
+        ).all<any>();
+        for (const o of r.results) o.tier = tierOf(o.accepted, o.spot_hidden, o.spot_caught);
         return json({ owners: r.results }, 200, { "cache-control": "public, max-age=60" });
       }
       const m = p.match(/^\/t\/(.+)\/agent\.txt$/) ?? p.match(/^\/api\/tasks\/(.+)$/);

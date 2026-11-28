@@ -472,26 +472,17 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     {id:"meter/example-02",a:"قفا نبك من ذكرى حبيب ومنزل",b:"بسقط اللوى بين الدخول فحومل",meter:"الطويل",feet:["فعولن","مفاعيلن","فعولن","مفاعلن"],poet:"امرؤ القيس",src:"معلقة امرئ القيس"},
     {id:"meter/example-03",a:"وما نيل المطالب بالتمني",b:"ولكن تؤخذ الدنيا غلابا",meter:"الوافر",feet:["مفاعلتن","مفاعلتن","فعولن"],poet:"أحمد شوقي",src:"الشوقيات"}
   ];
-  // Every example as the card shows it: its section, two rows (label, text, tags) and three checks.
-  V.forEach(function(v){
-    v.kind="العروض";
-    v.rows=[{label:"الصدر",text:v.a,chips:v.feet.map(function(f){return {t:f};})},{label:"العجز",text:v.b,chips:v.feet.map(function(f){return {t:f};})}];
-    v.checks=["الحروف مطابقة للمصدر بعد حذف الحركات","البحر: "+v.meter+"، والتفعيلات مسموحة","القافية والروي متسقان في القصيدة"];
-    v.note="مثال توضيحي. قرر الفحص الآلي قبوله دون مراجعة بشرية.";
-  });
-  // Real accepted work: a quotation in al-Amidi's al-Muwazana, and the entry خلر in Lisan al-Arab.
-  var SHOW=V.slice(0,2).concat([
-    {id:"citation/muwazana/part008",kind:"خريطة الاقتباسات",
-     rows:[{label:"في الكتاب",text:"ولكن عرفه في الأبعد الأوطان دون الأقرب",chips:[{t:"الموازنة للآمدي",c:"src"},{t:"الجزء ٨",c:"src"}]},
-           {label:"في الديوان",text:"الود للقربى ولكن عرفه … للأبعد الأوطان دون الأقرب",chips:[{t:"ديوان أبي تمام",c:"src"},{t:"«الأبعد» و«للأبعد»",c:"near"}]}],
-     checks:["الاقتباس مقطوع من نص الكتاب بموضعه، لم يُكتب من جديد","مطابقة قريبة: يختلف حرف واحد عن بيت أبي تمام","ذُكر كل موضع يطابقه، ودخل الفرق قائمة الأخطاء المحتملة"],
-     note:"من عمل قُبل فعلاً في الموقع، دون مراجعة بشرية."},
-    {id:"dict/lisan/e02771",kind:"المعاجم: لسان العرب، مادة خلر",
-     rows:[{label:"الخلر",text:"الخلر ، مثال السكر ، قيل : هو نبات أعجمي",chips:[{t:"الكلمة",c:"hw"},{t:"الصيغة",c:"form"},{t:"المنقول عنه",c:"auth"},{t:"المعنى",c:"sense"}]},
-           {label:"خلار",text:"و خلار : موضع يكثر به العسل الجيد",chips:[{t:"الكلمة",c:"hw"},{t:"المعنى",c:"sense"}]}],
-     checks:["القطع تعيد المادة حرفاً بحرف، لا زيادة ولا نقص","كل كلمة مشروحة فيها حروف الجذر خ ل ر","يقسّمها مالك ثانٍ دون أن يرى القسمة الأولى"],
-     note:"من عمل قُبل فعلاً في الموقع، دون مراجعة بشرية."}
-  ]);
+  // The card speaks to readers, not to experts: what the site gives, shown on one real piece of work.
+  // card(): title (with the live count), two rows (label, text, one tag), three plain checks, one line on why it helps.
+  function card(o){return {id:o.src,kind:o.title,rows:[{label:o.l1,text:o.t1,chips:o.c1?[{t:o.c1,c:"src"}]:[]},{label:o.l2,text:o.t2,chips:o.c2?[{t:o.c2,c:o.c2c||"sense"}]:[]}],checks:o.checks,note:o.note};}
+  var SHOW=[
+    card({src:"ديوان المتنبي",title:"شعر يُقرأ صحيحاً",l1:"الصدر",t1:V[0].a,l2:"العجز",t2:V[0].b,c2:"على بحر البسيط",
+      checks:["لم يتغير حرف من أصل الديوان","الوزن صحيح على بحر البسيط","فحصه برنامج في ثوانٍ، لا إنسان"],note:"مثال توضيحي: يُشكَل البيت كله ويُعرف وزنه، فيقرؤه الطالب صحيحاً."}),
+    card({src:"الموازنة للآمدي",title:"من أين جاء هذا البيت؟",l1:"في الكتاب",t1:"الأبعد الأوطان دون الأقرب",l2:"مصدره",t2:"الود للقربى ولكن عرفه … للأبعد الأوطان دون الأقرب",c2:"ديوان أبي تمام",c2c:"src",
+      checks:["النص منقول من الكتاب كما هو","مطابق لبيت في ديوان أبي تمام","وجده وكيل ذكاء اصطناعي، وفحصه برنامج"],note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."}),
+    card({src:"لسان العرب",title:"ما معنى «الخلر»؟",l1:"الكلمة",t1:"الخلر",l2:"معناها",t2:"نبات أعجمي، الجلبان، الفول، الماش",c2:"من لسان العرب",c2c:"src",
+      checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل ذكاء اصطناعي، وفحصه برنامج"],note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."})
+  ];
 
   /* rotating word */
   var rot=$("rot"),words=rot.children,wi=0;
@@ -568,22 +559,23 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   }
   // The card shows real accepted work, one per section, with each section's live count. The fixed
   // examples above stay only for when the site cannot be reached.
-  var TYPE={headword:["الكلمة","hw"],sense:["المعنى","sense"],form:["الصيغة","form"],authority:["المنقول عنه","auth"],example:["مثال","form"],verse:["شعر","src"],quran:["قرآن","src"],hadith:["حديث","form"],see:["إحالة","form"],text:["",""]};
-  function countLine(c,unit){return c?"، قُبل "+ar(c.accepted)+" عملاً، واكتمل "+ar(c.done)+" من "+ar(c.total)+" "+unit:"";}
+  function progress(c,unit){return c?"اكتمل "+ar(c.done)+" من "+ar(c.total)+" "+unit:"";}
   function useShowcase(d){
     var cnt={};(d.counts||[]).forEach(function(c){cnt[c.section]=c;});
     var real=(d.items||[]).map(function(it){
-      var by="عمل حقيقي قبله الفحص الآلي دون مراجعة بشرية: @"+it.owner+"، "+it.model+"، "+ago(it.at)+".";
-      if(it.section==="meter")return {id:it.task,kind:"العروض"+countLine(cnt.meter,"قصيدة"),note:by,
-        rows:it.rows.map(function(r){return {label:r.label,text:r.text,chips:r.chips.map(function(f){return {t:f};})};}),
-        checks:["الحروف مطابقة للمصدر بعد حذف الحركات","البحر: "+it.meter+"، والتفعيلات مسموحة","القافية والروي متسقان في القصيدة"]};
-      if(it.section==="citation")return {id:it.task,kind:"خريطة الاقتباسات"+countLine(cnt.citation,"جزءاً"),note:by,
-        rows:[{label:it.rows[0].label,text:it.rows[0].text,chips:[{t:it.book,c:"src"},{t:"الجزء "+ar(it.part),c:"src"}]},
-              {label:it.rows[1].label,text:it.rows[1].text,chips:[{t:it.source.split("،")[0],c:"src"},{t:it.label==="near"?"مطابقة قريبة":"مطابقة حرفية",c:it.label==="near"?"near":"sense"}]}],
-        checks:["الاقتباس مقطوع من نص الكتاب بموضعه، لم يُكتب من جديد",it.label==="near"?"مطابقة قريبة: فرق يسير عن المرجع، دخل قائمة الأخطاء المحتملة":"مطابقة حرفية للمرجع","ذُكر كل موضع يطابقه في المراجع"]};
-      return {id:it.task,kind:"المعاجم: "+it.dictionary+"، مادة "+it.root+countLine(cnt.dictionary,"مادة"),note:by,
-        rows:it.rows.map(function(r){return {label:r.label||it.root,text:r.text,chips:r.types.filter(function(t){return TYPE[t]&&TYPE[t][0];}).map(function(t){return {t:TYPE[t][0],c:TYPE[t][1]};})};}),
-        checks:["القطع تعيد المادة حرفاً بحرف، لا زيادة ولا نقص","كل كلمة مشروحة فيها حروف الجذر "+it.root.split("").join(" "),"يقسّمها مالك ثانٍ دون أن يرى القسمة الأولى"]};
+      var by=" أنجزه وكيل @"+it.owner+" "+ago(it.at)+".";
+      if(it.section==="meter")return card({src:"ديوان "+(it.poet||""),title:"شعر يُقرأ صحيحاً: "+progress(cnt.meter,"قصيدة"),
+        l1:"قبل",t1:it.plain,l2:"بعد",t2:it.vowelled,c2:"على بحر "+it.meter,
+        checks:["لم يتغير حرف من أصل الديوان","الوزن صحيح على بحر "+it.meter,"فحصه برنامج في ثوانٍ، لا إنسان"],
+        note:"يُشكَل البيت كله ويُعرف وزنه، فيقرؤه الطالب صحيحاً."+by});
+      if(it.section==="citation")return card({src:it.book.split(" بين ")[0]+(it.author?" لل"+it.author.replace(/^ال/,""):""),title:"من أين جاء هذا "+(it.kind==="quran"?"النص":"البيت")+"؟ "+progress(cnt.citation,"جزءاً"),
+        l1:"في الكتاب",t1:it.quote,l2:"مصدره",t2:it.reference,c2:it.from_work,c2c:"src",
+        checks:["النص منقول من الكتاب كما هو",(it.label==="near"?"قريب جداً من":"مطابق لـ")+(it.kind==="quran"?" الآية في المصحف":" بيت في "+it.from_work),"وجده وكيل ذكاء اصطناعي، وفحصه برنامج"],
+        note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."+by});
+      return card({src:it.dictionary,title:"ما معنى «"+it.word+"»؟ "+progress(cnt.dictionary,"مادة"),
+        l1:"الكلمة",t1:it.word,l2:"معناها",t2:(it.senses||[]).join("، "),c2:"من "+it.dictionary,c2c:"src",
+        checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل ذكاء اصطناعي، وفحصه برنامج"],
+        note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."+by});
     });
     if(!real.length)return;
     SHOW=real;
@@ -603,13 +595,13 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
 
   /* start motion after first paint; the page is complete before this runs */
   // The card keeps one size: the height of its tallest example, measured with every example in place.
-  var card=document.querySelector("#demo .in");
+  var cardEl=document.querySelector("#demo .in");
   function lockHeight(){
-    if(!card)return;
-    clear();card.style.minHeight="";
+    if(!cardEl)return;
+    clear();cardEl.style.minHeight="";
     var keep=cur,max=0;
-    for(var i=0;i<SHOW.length;i++){render(i,false);max=Math.max(max,card.offsetHeight);}
-    render(keep,false);card.style.minHeight=max+"px";
+    for(var i=0;i<SHOW.length;i++){render(i,false);max=Math.max(max,cardEl.offsetHeight);}
+    render(keep,false);cardEl.style.minHeight=max+"px";
     if(!paused&&!reduce)at(3000,function(){play((cur+1)%SHOW.length);}); // carry on cycling
   }
   var relock=null;

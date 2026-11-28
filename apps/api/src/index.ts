@@ -504,7 +504,8 @@ async function showcase(env: Env) {
     const res = JSON.parse(r.result), out = JSON.parse(r.output ?? "{}"), task = JSON.parse(r.payload);
     const l = res.lines?.find((x: any) => x.sadr && !x.unscannable), f = out.lines?.find((x: any) => x.n === l?.n);
     if (!l || !f) continue;
-    items.push({ section: "meter", ...who(r), poet: task.poem?.poet, meter: METER_AR[res.meter] ?? res.meter,
+    const plain = task.lines?.find((x: any) => x.n === l.n)?.sadr ?? "";
+    items.push({ section: "meter", ...who(r), poet: task.poem?.poet, meter: METER_AR[res.meter] ?? res.meter, plain, vowelled: l.sadr,
       rows: [{ label: "الصدر", text: l.sadr, chips: feetArabic(f.sadrFeet).split(" ") }, { label: "العجز", text: l.ajuz, chips: feetArabic(f.ajuzFeet).split(" ") }] });
     break;
   }
@@ -519,7 +520,8 @@ async function showcase(env: Env) {
     if (!ref) continue;
     // A little of the book around the quotation, so the reader sees it in place.
     const from = Math.max(0, task.text.lastIndexOf(" ", Math.max(0, c.start - 25))), to = task.text.indexOf(" ", Math.min(task.text.length, c.end + 1));
-    items.push({ section: "citation", ...who(r), book: task.book?.title, part: task.book?.part, label: c.label, kind: c.kind, ref: c.refs[0], source: ref.source,
+    items.push({ section: "citation", ...who(r), book: task.book?.title, author: task.book?.author, part: task.book?.part, label: c.label, kind: c.kind, ref: c.refs[0], source: ref.source,
+      quote: plainText(task.text.slice(c.start, c.end)), reference: ref.display, from_work: ref.source.split("،")[0].trim(),
       rows: [{ label: "في الكتاب", text: plainText(task.text.slice(from, to < 0 ? undefined : to)) }, { label: c.kind === "quran" ? "في المصحف" : "في الديوان", text: ref.display }] });
     break;
   }
@@ -539,7 +541,19 @@ async function showcase(env: Env) {
       types: [...new Set(g.segs.map((s: any) => s.type))],
     }));
     if (rows.length < 2) continue;
-    items.push({ section: "dictionary", ...who(r), dictionary: task.dictionary?.title, root: task.root, rows });
+    // The word and its meanings, for readers: the sense pieces, tidied of edge punctuation and a leading «هو».
+    // The word as the entry defines it: a headword with the article if there is one («الخلر»), else the first.
+    const heads = segs.filter((s: any) => s.type === "headword" && /[ء-ي]{3,}/.test(s.text.replace(/\s/g, "")) && !/^\]/.test(s.text.trim()));
+    const word = plainText((heads.find((s: any) => /^ال/.test(s.text.trim())) ?? heads[0])?.text ?? task.root).replace(/[\[\]:،.]/g, "").trim();
+    // Only the first word's meanings: stop at the first headword that is a different word («خلار» after «الخلر»).
+    const key = (t: string) => matchKey(t).replace(/^و\s*/, "").replace(/^ال/, "").replace(/[^ء-ي]/g, "");
+    const firstKey = key(word), senses: string[] = [];
+    for (const s of segs) {
+      if (s.type === "headword" && key(s.text) && key(s.text) !== firstKey && senses.length) break;
+      if (s.type === "sense") senses.push(plainText(s.text).replace(/^هو\s+/, "").replace(/[\s،.:]+$/, ""));
+    }
+    senses.splice(5);
+    items.push({ section: "dictionary", ...who(r), dictionary: task.dictionary?.title, root: task.root, word, senses, rows });
     break;
   }
 

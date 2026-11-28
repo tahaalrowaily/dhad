@@ -40,7 +40,7 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
   if (!gh.ok) return bad("GitHub did not accept that token", 401);
   const handle = ((await gh.json()) as { login: string }).login;
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO tokens (hash, handle, checked_at) VALUES (?, ?, datetime('now')) ON CONFLICT(hash) DO UPDATE SET checked_at = excluded.checked_at").bind(hash, handle),
+    env.DB.prepare("INSERT INTO tokens (hash, handle, checked_at) VALUES (?, ?, datetime('now')) ON CONFLICT(hash) DO UPDATE SET handle = excluded.handle, checked_at = excluded.checked_at").bind(hash, handle),
     env.DB.prepare("INSERT OR IGNORE INTO owners (handle) VALUES (?)").bind(handle),
   ]);
   return handle;

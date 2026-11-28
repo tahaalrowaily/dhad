@@ -171,3 +171,10 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
   assert.equal(part.found.length, 2);
   assert.ok(part.refs["poem/example-03#1"].display.includes("غلابا"));
 });
+
+test("a renamed GitHub account is picked up at the next daily re-check", async () => {
+  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("good-token")))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  db.prepare("UPDATE tokens SET handle = 'old-name', checked_at = datetime('now','-2 day') WHERE hash = ?").run(hash);
+  await call("/api/desk/next?section=meter");
+  assert.equal((db.prepare("SELECT handle FROM tokens WHERE hash = ?").get(hash) as any).handle, "tester");
+});

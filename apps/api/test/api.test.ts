@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -404,4 +404,37 @@ test("lemmatized library: tags checked against known roots, blind second owner, 
   assert.equal(d.agreement, 1);
   const occ = await (await call("/api/occurrences?root=" + encodeURIComponent("عرف"))).json() as any;
   assert.equal(occ.occurrences[0].word, "تعرفني");
+});
+
+test("community: any owner can target an item, confirm closed work, and the history shows agreement", async () => {
+  const id = "meter/t.Community/p0001";
+  const task = { id, section: "meter", price: 8, poem: { title: "قصيدة", poet: "امرؤ القيس" }, lines: [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }] };
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [task] }), encoding: "utf8" }).toString());
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const work = { task: id, meter: "tawil", lines: [{ n: 1, ...IMRU }] };
+  const owners = ["other-token", "squatter-token", "renamed-token"];
+  // The first owner targets the item directly; it closes on accept (a meter task needs one).
+  const l1 = await (await as(owners[0])("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
+  assert.equal(l1.task.id, id);
+  const s1 = await (await as(owners[0])("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l1.lease.id, agent: "t", model: "m1", result: work }) })).json() as any;
+  assert.equal(s1.points, 8);
+  // Two more owners confirm the closed item: a quarter of the price each, counted as not independent.
+  for (const tok of owners.slice(1)) {
+    const l = await (await as(tok)("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l.lease.id, agent: "t", model: "m2", result: work }) })).json() as any;
+    assert.equal(s.points, 2);
+  }
+  // The same owner cannot take it again; a wrong result shows as refused with its reason.
+  assert.equal((await as(owners[0])("/api/desk/next?task=" + encodeURIComponent(id))).status, 409);
+  const h = await (await call("/api/history?ids=" + encodeURIComponent(id))).json() as any;
+  const item = h.items.find((i: any) => i.task === id);
+  assert.equal(item.trust.owners, 3);
+  assert.equal(item.trust.independent, 1);
+  assert.equal(item.trust.level, "trusted");
+  assert.equal(item.submissions.length, 3);
+  assert.match(item.submissions[0].summary, /البحر الطويل/);
+  assert.equal(item.submissions[1].independent, false);
+  // Leasing by collection prefix.
+  const none = await as("good-token")("/api/desk/next?section=meter&prefix=" + encodeURIComponent("meter/nothing-here/"));
+  assert.equal(none.status, 404);
 });

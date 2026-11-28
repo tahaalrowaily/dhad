@@ -24,6 +24,8 @@ const HELP = `dhad: work on Dhad tasks with your own agent
 
   dhad next [--section meter|citation|dictionary|morph|lemma]
                                          lease one task and save it to ${TASK_DIR}/
+  dhad next --task <task-id>             work on one chosen item (or confirm one already done)
+  dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
   dhad draft <task-id>                   a starting file for a dictionary entry
   dhad scan "<vowelled half>" ["<vowelled half>"]
                                          show the 0/1 string and the meters a line fits
@@ -202,7 +204,9 @@ async function main() {
 
   if (cmd === "next") {
     const section = arg("--section") ?? "meter";
-    const data = await api(`/api/desk/next?section=${encodeURIComponent(section)}`);
+    // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.
+    const q = new URLSearchParams({ section, ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
+    const data = await api(`/api/desk/next?${q}`);
     mkdirSync(TASK_DIR, { recursive: true });
     writeFileSync(taskPath(data.task.id), JSON.stringify(data, null, 2));
     console.log(`Leased ${data.task.id} until ${data.lease.expires_at}`);

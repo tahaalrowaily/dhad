@@ -1,0 +1,108 @@
+// Community trust: many owners' agents may work the same item. Each accepted result is cut into parts
+// (a line, a quotation, a piece of an entry, a word's tag, a form found), and the item's trust comes
+// from how many different owners gave the same parts: one is a single piece of work, two agree, three
+// or more are trusted. Results given after the item's work was public are counted apart, since they
+// could have been copied.
+
+import { morphFold } from "./morph.ts";
+import { METERS } from "./meters.ts";
+
+
+export interface Contribution { owner: string; section: string; result: any; output: any; independent: boolean }
+
+/** The parts of one accepted result, each a short key; the same work gives the same keys. */
+export function partsOf(section: string, result: any, output: any): string[] {
+  const ws = (s: string) => String(s ?? "").replace(/\s+/g, " ").trim();
+  switch (section) {
+    case "meter":
+      return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${ws(l.sadr)}|${ws(l.ajuz)}`))];
+    case "citation":
+      return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
+    case "dictionary":
+      return String(output?.shape ?? "").split(",").filter(Boolean);
+    case "morph":
+      return [...(output?.bab ? [`bab:${output.bab}`] : []), ...(output?.forms ?? []).map((f: any) => f.key)];
+    case "lemma":
+      return (result?.words ?? []).map((t: any, i: number) => `${i}:${t.kind}:${t.root ? morphFold(t.root) : ""}`);
+    default:
+      return [];
+  }
+}
+
+/** What a part says, for a reader (the line's letters, the quotation's place, the piece's type…). */
+export function partLabel(section: string, key: string): string {
+  if (section === "meter") return key.startsWith("meter:") ? "البحر" : `البيت ${key.split(":")[0]}`;
+  if (section === "lemma") { const [i, kind, root] = key.split(":"); return `الكلمة ${Number(i) + 1}: ${kind}${root ? " " + root : ""}`; }
+  return key;
+}
+
+export type TrustLevel = "single" | "confirmed" | "trusted";
+export const trustLevel = (owners: number): TrustLevel => (owners >= 3 ? "trusted" : owners === 2 ? "confirmed" : "single");
+
+export interface Consensus {
+  owners: number;                 // different owners with accepted work
+  independent: number;            // of them, working before the item's work was public
+  level: TrustLevel;              // from the largest group of owners who gave the same whole result
+  groups: { fingerprint: string; owners: string[] }[];
+  parts: { key: string; owners: number; independent: number; level: TrustLevel }[];
+}
+
+/**
+ * Groups accepted results by owner: each owner's latest result counts once. The whole result's
+ * fingerprint is its sorted parts; parts are counted one by one, so partial agreement shows too.
+ */
+export function consensus(items: Contribution[]): Consensus {
+  const byOwner = new Map<string, Contribution>();
+  for (const c of items) byOwner.set(c.owner, c);
+  const groups = new Map<string, string[]>();
+  const parts = new Map<string, { owners: Set<string>; independent: Set<string> }>();
+  for (const [owner, c] of byOwner) {
+    const ps = partsOf(c.section, c.result, c.output);
+    const fp = [...ps].sort().join("\n");
+    groups.set(fp, [...(groups.get(fp) ?? []), owner]);
+    for (const p of new Set(ps)) {
+      const e = parts.get(p) ?? { owners: new Set(), independent: new Set() };
+      e.owners.add(owner);
+      if (c.independent) e.independent.add(owner);
+      parts.set(p, e);
+    }
+  }
+  const g = [...groups.entries()].map(([fingerprint, owners]) => ({ fingerprint, owners })).sort((a, b) => b.owners.length - a.owners.length);
+  return {
+    owners: byOwner.size,
+    independent: [...byOwner.values()].filter((c) => c.independent).length,
+    level: trustLevel(g[0]?.owners.length ?? 0),
+    groups: g,
+    parts: [...parts.entries()].map(([key, e]) => ({ key, owners: e.owners.size, independent: e.independent.size, level: trustLevel(e.owners.size) })).sort((a, b) => b.owners - a.owners),
+  };
+}
+
+const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const arNum = (n: number) => String(n).replace(/d/g, (d) => AR_DIGITS[Number(d)]);
+/** A counted noun as Arabic says it: one, two, three to ten (plural), eleven and up (singular). */
+export function counted(n: number, one: string, two: string, few: string, many: string): string {
+  const m = n % 100;
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (m >= 3 && m <= 10) return `${arNum(n)} ${few}`;
+  return `${arNum(n)} ${many}`;
+}
+
+/** A short account of what a result did, for the history list. */
+export function summaryOf(section: string, result: any, output: any): string {
+  switch (section) {
+    case "meter": {
+      const lines = result?.lines ?? [], un = lines.filter((l: any) => l.unscannable).length, ok = lines.length - un;
+      const meter = METERS.find((m) => m.key === result?.meter)?.ar ?? result?.meter ?? "—";
+      return `البحر ${meter}، وشكّل ${counted(ok, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${un ? `، و${counted(un, "بيت واحد", "بيتان", "أبيات", "بيتاً")} خارج الوزن` : ""}`;
+    }
+    case "citation": {
+      const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
+      return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");
+    }
+    case "dictionary": return `قسّم المادة إلى ${counted(result?.segments?.length ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}`;
+    case "morph": return `صرّف ${counted(output?.forms?.length ?? 0, "صيغة واحدة", "صيغتين", "صيغ", "صيغة")}${output?.bab ? `، والباب: ${output.bab}` : ""}`;
+    case "lemma": return `ردّ ${counted(result?.words?.length ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")} إلى جذورها`;
+    default: return "";
+  }
+}

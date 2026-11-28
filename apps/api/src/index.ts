@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, lemmaAgreement, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -117,14 +117,26 @@ function brief(task: any, notes: any[], env: Env): string {
 async function deskNext(req: Request, env: Env, url: URL) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
-  const section = url.searchParams.get("section") ?? "meter";
+  const section = url.searchParams.get("section") ?? "meter", want = url.searchParams.get("task"), prefix = url.searchParams.get("prefix");
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
-  const row = await env.DB.prepare(
-    "SELECT id, section, payload, price FROM tasks WHERE section = ? AND status = 'open' AND id NOT IN (SELECT task_id FROM submissions WHERE owner = ?) ORDER BY RANDOM() LIMIT 1",
-  ).bind(section, who).first<{ id: string; section: string; payload: string; price: number }>();
-  if (!row) return bad(`No open ${section} task right now.`, 404);
+  let row: { id: string; section: string; payload: string; price: number; status: string } | null;
+  if (want) {
+    // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
+    row = await env.DB.prepare("SELECT id, section, payload, price, status FROM tasks WHERE id = ?").bind(want).first<any>();
+    if (!row) return bad("Unknown task.", 404);
+    if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(want, who).first()) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
+    if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
+  } else {
+    row = await env.DB.prepare(
+      `SELECT id, section, payload, price, status FROM tasks WHERE section = ? AND status = 'open' ${prefix ? "AND instr(id, ?) = 1" : ""} AND id NOT IN (SELECT task_id FROM submissions WHERE owner = ?) ORDER BY RANDOM() LIMIT 1`,
+    ).bind(...(prefix ? [section, prefix, who] : [section, who])).first<any>();
+    if (!row) return bad(`No open ${section} task ${prefix ? "in " + prefix + " " : ""}right now.`, 404);
+  }
+  // Was the item's work already public? Then this work is a confirmation, counted apart from independent work.
+  const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
+  const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
   let task = JSON.parse(row.payload), hidden: Span[] = [];
   if (task.section === "morph") {
@@ -137,8 +149,9 @@ async function deskNext(req: Request, env: Env, url: URL) {
     task = { ...task, found: known.filter((k) => !hidden.some((h) => sameSpan(h, k))) };
   }
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden) VALUES (?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, hidden.length ? JSON.stringify(hidden) : null),
-    env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ?").bind(row.id),
+    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, hidden.length ? JSON.stringify(hidden) : null, afterPublic),
+    // A done item stays done while others confirm it.
+    env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
   ]);
   const notes = await notesFor(env, row.id);
   return json({ task, price: row.price, lease, notes, brief: brief(task, notes, env) });
@@ -300,17 +313,21 @@ async function submit(req: Request, env: Env) {
   if (!body?.task || !body?.lease || !body?.result) return bad("Send { task, lease, agent, model, result }.");
   const hidden = await leaseHidden(env, String(body.lease), body.task, who);
   if (!hidden) return bad("That lease is not active. Take the task again with dhad next.", 409);
-  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>();
+  const row = await env.DB.prepare("SELECT payload, section, price, status FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number; status: string }>();
   if (!row) return bad("Unknown task.", 404);
   const task = JSON.parse(row.payload);
+  const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
+  const independent = leaseRow?.after_public ? 0 : 1, wasDone = row.status === "done";
 
   const v = await runCheck(env, task, row.price, body.result, hidden);
+  // Confirming work already done is worth a quarter of the price (new finds still count in full).
+  if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
   const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
 
   const stmts = [
-    env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null, v.verdict === "ACCEPTED" ? v.points : 0),
+    env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null, v.verdict === "ACCEPTED" ? v.points : 0, independent),
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
@@ -328,7 +345,7 @@ async function submit(req: Request, env: Env) {
     }
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(careful && others >= 1 ? "done" : "open", body.task),
+      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(wasDone || (careful && others >= 1) ? "done" : "open", body.task),
       env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who),
     );
   }
@@ -681,6 +698,35 @@ async function occurrences(env: Env, root: string) {
   return { root, occurrences: r.map((x) => ({ task: x.task_id, poem: x.task_id.replace(/^lemma\//, "meter/").replace(/-c\d+$/, ""), word: x.word, poet: x.poet, opening: x.opening })) };
 }
 
+/**
+ * The history of one or more items: every submission (accepted and refused, with the checker's reason),
+ * what each accepted one did, and the community's agreement on the item and on each of its parts.
+ * Poem ids (meter/…/p0001) take in their parts (-c1, -c2…) and the poem's tagging.
+ */
+async function history(env: Env, ids: string[]) {
+  const items = [];
+  for (const id of ids) {
+    const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE id = ? OR instr(id, ?) = 1 OR id = ? OR instr(id, ?) = 1 ORDER BY id LIMIT 12")
+      .bind(id, id + "-c", id.replace(/^meter\//, "lemma/"), id.replace(/^meter\//, "lemma/") + "-c").all<{ id: string; section: string; status: string }>()).results;
+    for (const t of tasks) {
+      const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
+      const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
+      const c = consensus(accepted);
+      items.push({
+        task: t.id, section: t.section, status: t.status,
+        trust: { owners: c.owners, independent: c.independent, level: c.level, groups: c.groups.map((g) => g.owners),
+          parts: { total: c.parts.length, confirmed: c.parts.filter((p) => p.owners >= 2).length, trusted: c.parts.filter((p) => p.owners >= 3).length },
+          weakest: c.parts.filter((p) => p.owners < c.owners).slice(-5).map((p) => ({ label: partLabel(t.section, p.key), owners: p.owners })) },
+        submissions: subs.map((s) => ({
+          id: s.id, owner: s.owner, agent: s.agent, model: s.model, verdict: s.verdict, at: s.created_at, points: s.points, independent: !!s.independent,
+          ...(s.verdict === "ACCEPTED" ? { summary: summaryOf(t.section, JSON.parse(s.result), JSON.parse(s.output ?? "null")) } : { reason: s.reason }),
+        })),
+      });
+    }
+  }
+  return { items };
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -889,7 +935,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -971,6 +1017,7 @@ export default {
       const lm = p.match(/^\/api\/lemma\/(.+)$/);
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/recent") {

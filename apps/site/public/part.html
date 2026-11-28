@@ -42,7 +42,7 @@ mark.on,mark:hover{background:var(--lapis-soft)}
 @keyframes pulse{0%{box-shadow:0 0 0 2px var(--warn)}50%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 2px var(--warn)}}
 @media (prefers-reduced-motion:reduce){.focus.pulse{animation:none}}
 mark.quran.on,mark.quran:hover{background:var(--ok-soft)}
-aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);max-height:calc(100vh - 90px);overflow:auto;display:grid;gap:10px}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h) + 12px);max-height:calc(100vh - var(--head-h) - 24px);overflow:auto;display:grid;gap:10px}
 aside h2{font-size:1.05rem}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .notes li{background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--lapis);border-radius:6px;padding:10px 12px;font-size:.86rem;cursor:pointer;scroll-margin-top:10px;transition:border-color .2s}
@@ -64,17 +64,8 @@ aside h2{font-size:1.05rem}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
-    <nav aria-label="القائمة الرئيسية"><ul>
-      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
-      <li><a class="active" href="/browse.html">تصفّح</a></li>
-      <li><a href="/#verify">تحقق من نص</a></li>
-      <li><a href="/community.html">المساهمون</a></li>
-    </ul></nav>
-  </div>
-</header>
+<header class="top"></header>
+<script src="/nav.js"></script>
 
 <main class="wrap">
   <div class="head">

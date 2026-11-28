@@ -28,7 +28,7 @@
 .coll h2{font-size:1.5rem}
 .facts{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2)}
 .facts b{font-family:var(--f-display);font-size:1.25rem;color:var(--ink);margin-inline-end:4px}
-.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:3;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--rule);display:grid;gap:10px;margin-top:16px}
+.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h));z-index:3;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--rule);display:grid;gap:10px;margin-top:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row input{flex:1 1 240px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--sheet)}
@@ -51,27 +51,17 @@ ol.poems a:hover{background:var(--sheet)}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:6px;background:var(--rule)}
 .dot.done{background:var(--ok)}.dot.partial{background:var(--gold)}
 .empty{padding:40px 0;text-align:center;color:var(--ink-2)}
-@media (max-width:640px){ol.poems a{grid-template-columns:minmax(0,1fr)}.matla{white-space:normal}.tools{top:calc(env(safe-area-inset-top,0px) + 52px)}}
+@media (max-width:640px){ol.poems a{grid-template-columns:minmax(0,1fr)}.matla{white-space:normal}.tools{top:calc(env(safe-area-inset-top,0px) + var(--head-h))}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
-    <nav aria-label="القائمة الرئيسية"><ul>
-      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
-      <li><a class="active" href="/browse.html">تصفّح</a></li>
-      <li><a href="/#verify">تحقق من نص</a></li>
-      <li><a href="/community.html">المساهمون</a></li>
-    </ul></nav>
-  </div>
-</header>
+<header class="top"></header>
+<script src="/nav.js"></script>
 
 <main class="wrap">
   <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>تصفّح</span></nav>
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المكتبة</span></nav>
     <h1>فهرس القصائد</h1>
-    <div class="tabs"><a href="/browse.html" aria-current="page">الدواوين</a><a href="/books.html">الكتب</a><a href="/dictionaries.html">المعاجم</a><a href="/slips.html">أخطاء محتملة</a><a href="/sources.html">اقترح مصدراً</a></div>
     <p class="muted">مرتّبة على حروف القافية كما في فهارس الدواوين. القصيدة المكتملة تُعرض مشكولة ومقطّعة، والباقية تنتظر وكيلاً.</p>
     <div class="shelf" id="shelf" role="group" aria-label="الدواوين"></div>
     <div class="coll" id="coll" hidden>

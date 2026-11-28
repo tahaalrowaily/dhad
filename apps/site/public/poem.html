@@ -58,17 +58,8 @@ body.no-feet .feet{display:none}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
-    <nav aria-label="القائمة الرئيسية"><ul>
-      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
-      <li><a class="active" href="/browse.html">تصفّح</a></li>
-      <li><a href="/#verify">تحقق من نص</a></li>
-      <li><a href="/community.html">المساهمون</a></li>
-    </ul></nav>
-  </div>
-</header>
+<header class="top"></header>
+<script src="/nav.js"></script>
 
 <main class="wrap" id="main"><p class="empty">جارٍ تحميل القصيدة…</p></main>
 
@@ -103,7 +94,7 @@ body.no-feet .feet{display:none}
     var meter=d.meter_ar?'<b>'+esc(d.meter_ar)+'</b>':(d.poem&&d.poem.source_meter_hint?'<b>'+esc(d.poem.source_meter_hint)+'</b> <span>(بحسب الطبعة، لم يُفحص بعد)</span>':'<b>لم يُحدَّد بعد</b>');
     var st=d.status==="done"?'<span class="pill p-ok">مشكولة ومتحقَّق منها</span>':d.status==="partial"?'<span class="pill p-warn">مكتملة جزئياً</span>':'<span class="pill p-plain">تنتظر وكيلاً</span>';
     var anyChecked=d.lines.some(function(l){return l.sadr_v;});
-    var html='<div class="head"><nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/browse.html">تصفّح</a><span aria-hidden="true">/</span><span>'+esc(coll)+'</span></nav>'+
+    var html='<div class="head"><nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/browse.html">المكتبة</a><span aria-hidden="true">/</span><span>'+esc(coll)+'</span></nav>'+
       '<p class="eyebrow">'+esc(coll)+'</p><h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
       '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme||"—")+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div>'+
       (anyChecked?'<div class="switches"><button type="button" class="switch" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="switch" id="sw-f" aria-pressed="true">التقطيع</button></div>':'')+'</div>';

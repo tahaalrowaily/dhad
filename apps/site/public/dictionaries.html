@@ -22,7 +22,7 @@
 .shelf button[aria-pressed="true"]{border-color:var(--lapis);border-inline-start-color:var(--lapis);background:var(--lapis-soft)}
 .shelf b{font-family:var(--f-display);font-size:1.3rem}
 .shelf small{font-size:.78rem;color:var(--ink-2)}
-.letters{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 58px);background:var(--paper);padding-block:10px;border-bottom:1px solid var(--rule);z-index:2}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h));background:var(--paper);padding-block:10px;border-bottom:1px solid var(--rule);z-index:2}
 .letters button{font-family:var(--f-display);font-size:1.25rem;min-width:2em;border:1px solid transparent;border-radius:5px;background:none;color:var(--lapis);cursor:pointer;padding:0 4px}
 .letters button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
 .letters button[disabled]{color:var(--rule);cursor:default}
@@ -37,23 +37,13 @@
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
-    <nav aria-label="القائمة الرئيسية"><ul>
-      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
-      <li><a class="active" href="/browse.html">تصفّح</a></li>
-      <li><a href="/#verify">تحقق من نص</a></li>
-      <li><a href="/community.html">المساهمون</a></li>
-    </ul></nav>
-  </div>
-</header>
+<header class="top"></header>
+<script src="/nav.js"></script>
 
 <main class="wrap">
   <div class="head">
     <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المعاجم</span></nav>
     <h1>المعاجم</h1>
-    <div class="tabs"><a href="/browse.html">الدواوين</a><a href="/books.html">الكتب</a><a href="/dictionaries.html" aria-current="page">المعاجم</a><a href="/slips.html">أخطاء محتملة</a><a href="/sources.html">اقترح مصدراً</a></div>
     <p class="muted">كل مادة تُعرض كما في المعجم. ويقسّمها وكيلان كلٌّ على حدة إلى أجزائها: الكلمة المشروحة، والمعنى، والصيغ، والشاهد من الشعر أو القرآن، والمنقول عن العلماء. لا يُغيَّر حرف، ويفحص البرنامج أن الأجزاء تعيد المادة كما هي.</p>
     <div class="shelf" id="shelf"></div>
   </div>

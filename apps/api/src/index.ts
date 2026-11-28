@@ -886,7 +886,11 @@ async function scanPage(env: Env, id: string) {
     g.owners.push(x.owner);
     groups.set(key, g);
   }
-  return { id, status: row.status, task: JSON.parse(row.payload), transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
+  // Every page of the book with its state, for the page navigator: done, worked (one transcription), or open.
+  const base = id.slice(0, id.lastIndexOf("/") + 1);
+  const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.section = 'scan' AND instr(t.id, ?) = 1 ORDER BY t.id").bind(base).all<{ id: string; status: string; worked: number }>()).results
+    .map((p) => ({ n: Number(p.id.slice(base.length + 1)), state: p.status === "done" ? "done" : p.worked ? "worked" : "" }));
+  return { id, status: row.status, task: JSON.parse(row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
 async function release(req: Request, env: Env) {

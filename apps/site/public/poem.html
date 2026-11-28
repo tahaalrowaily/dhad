@@ -61,6 +61,7 @@ body.no-feet .feet{display:none}
 <body>
 <header class="top"></header>
 <script src="/nav.js"></script>
+<script src="/pager.js"></script>
 
 <main class="wrap" id="main"><p class="empty">جارٍ تحميل القصيدة…</p></main>
 
@@ -97,7 +98,7 @@ body.no-feet .feet{display:none}
     var anyChecked=d.lines.some(function(l){return l.sadr_v;});
     var html='<div class="head"><nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/browse.html">المكتبة</a><span aria-hidden="true">/</span><span>'+esc(coll)+'</span></nav>'+
       '<p class="eyebrow">'+esc(coll)+'</p><h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
-      '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div>'+
+      '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div><div id="pg-poem"></div>'+
       (anyChecked?'<div class="switches"><button type="button" class="switch" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="switch" id="sw-f" aria-pressed="true">التقطيع</button></div>':'')+'</div>';
 
     html+='<section class="jadwal" aria-label="أبيات القصيدة"><div class="in"><div class="abyat">';
@@ -149,6 +150,14 @@ body.no-feet .feet{display:none}
     html+='</div>';
     main.innerHTML=html;
     disputeBadge(d.id,document.querySelector(".props"));
+    // Poem to poem within the diwan (poems are numbered p0001, p0002…).
+    var pm=/^(.*\/p)(\d+)$/.exec(d.id);
+    if(pm)fetch("/api/poems").then(function(r){return r.json();}).then(function(pl){
+      var c=(pl.collections||[]).find(function(x){return x.id===d.collection;});
+      if(!c)return;
+      var w=pm[2].length;
+      dhadPager(document.getElementById("pg-poem"),{n:Number(pm[2]),first:1,last:c.poems,noun:"القصيدة",url:function(n){return "/poem.html?id="+encodeURIComponent(pm[1]+String(n).padStart(w,"0"));}});
+    }).catch(function(){});
 
     var swv=document.getElementById("sw-v"),swf=document.getElementById("sw-f");
     if(swv)swv.addEventListener("click",function(){vowels=!vowels;swv.setAttribute("aria-pressed",vowels);document.querySelectorAll('.bayt[data-v="1"] .t').forEach(function(t){t.textContent=vowels?t.getAttribute("data-v"):t.getAttribute("data-plain");});});

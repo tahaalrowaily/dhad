@@ -66,6 +66,7 @@ aside h2{font-size:1.05rem}
 <body>
 <header class="top"></header>
 <script src="/nav.js"></script>
+<script src="/pager.js"></script>
 
 <main class="wrap">
   <div class="head">
@@ -167,8 +168,7 @@ aside h2{font-size:1.05rem}
       document.getElementById("by").textContent=b.author+"، الجزء "+ar(b.part)+" من "+ar(b.parts)+"، "+view.label;
       document.getElementById("facts").textContent="كلمات تختلف عن النسخة المعتمدة: "+ar(view.diffs.length);
       var base0=id.replace(/part\d+$/,""),pad0=function(n){return ("00"+n).slice(-3);},edq="&ed="+encodeURIComponent(view.edition);
-      document.getElementById("pager").innerHTML=(b.part>1?'<a href="/part.html?id='+encodeURIComponent(base0+"part"+pad0(b.part-1))+edq+'">الجزء السابق</a>':'<span>الجزء السابق</span>')+
-        (b.part<b.parts?'<a href="/part.html?id='+encodeURIComponent(base0+"part"+pad0(b.part+1))+edq+'">التالي</a>':'<span>التالي</span>');
+      dhadPager(document.getElementById("pager"),{n:b.part,first:1,last:b.parts,noun:"الجزء",url:function(n){return "/part.html?id="+encodeURIComponent(base0+"part"+pad0(n))+edq;}});
       document.getElementById("text").innerHTML=render(view.text,[]);
       document.querySelector("aside h2").textContent="بين النسختين";
       document.getElementById("notes").innerHTML='<li class="ed">هذا نص الجزء كما في '+esc(view.label)+'. الاقتباسات معلَّمة على <a href="'+link()+'">النسخة المعتمدة</a>، والكلمات المظلَّلة هنا تختلف عنها.</li>'+
@@ -183,8 +183,7 @@ aside h2{font-size:1.05rem}
     document.getElementById("by").textContent=b.author+"، الجزء "+ar(b.part)+" من "+ar(b.parts);
     document.getElementById("facts").textContent="الكلمات: "+ar(b.words)+"، الاقتباسات المعلَّمة: "+ar(found.length);
     var base=id.replace(/part\d+$/,""),pad=function(n){return ("00"+n).slice(-3);};
-    document.getElementById("pager").innerHTML=(b.part>1?'<a href="/part.html?id='+encodeURIComponent(base+"part"+pad(b.part-1))+'">الجزء السابق</a>':'<span>الجزء السابق</span>')+
-      (b.part<b.parts?'<a href="/part.html?id='+encodeURIComponent(base+"part"+pad(b.part+1))+'">التالي</a>':'<span>التالي</span>');
+    dhadPager(document.getElementById("pager"),{n:b.part,first:1,last:b.parts,noun:"الجزء",url:function(n){return "/part.html?id="+encodeURIComponent(base+"part"+pad(n));}});
     document.getElementById("text").innerHTML=render(d.text,found);
     var fx=document.querySelector(".focus");
     if(fx){

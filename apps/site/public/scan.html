@@ -28,6 +28,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js"></script>
+<script src="/pager.js"></script>
 <main class="wrap" id="main"><p class="muted">جارٍ التحميل…</p></main>
 <script>
 (function(){
@@ -52,7 +53,7 @@
 
   // One page: the image beside what owners typed, the agreeing transcription first.
   fetch("/api/scan/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
-    var t=d.task,base=id.replace(/n\d+$/,""),go=function(n,label){return n<0?'<span></span>':'<a href="/scan.html?id='+encodeURIComponent(base+"n"+String(n).padStart(4,"0"))+'">'+label+'</a>';};
+    var t=d.task,base=id.slice(0,id.lastIndexOf("/")+1),urlOf=function(n){return "/scan.html?id="+encodeURIComponent(base+"n"+String(n).padStart(4,"0"));};
     document.title=t.book.title+"، صفحة "+t.page+" | ضاد";
     var trs=d.transcriptions.map(function(g){
       var r=g.result;
@@ -62,11 +63,16 @@
         (r.prose||[]).map(function(p){return '<p class="n">'+esc(p)+'</p>';}).join("")+
         (r.notes||[]).map(function(n){return '<p class="n">('+ar(n.n)+') '+esc(n.text)+'</p>';}).join("")+'</div>';
     }).join("");
-    main.innerHTML=head+'<h1>'+esc(t.book.title)+'، صفحة '+ar(t.page)+'</h1>'+
+    main.innerHTML=head+'<h1>'+esc(t.book.title)+'، صفحة '+ar(t.page)+'</h1><div id="pg-top"></div>'+
       '<p class="muted">'+(d.status==="done"?'تمّت: اتفق تفريغان.':d.transcriptions.length?'تنتظر تفريغاً ثانياً يوافق الأول.':'لم يفرّغها أحد بعد.')+'</p>'+
-      '<div class="page"><div><a href="'+esc(t.viewer)+'" rel="noopener"><img src="'+esc(t.image)+'" alt="صورة الصفحة '+ar(t.page)+'" loading="lazy"></a><p class="muted" style="font-size:.8rem">الصورة من archive.org (مكتبة الإسكندرية).</p></div>'+
+      '<div class="page"><div><a href="'+esc(t.viewer)+'" rel="noopener"><img src="'+esc(t.image.replace("_w1200","_w800"))+'" alt="صورة الصفحة '+ar(t.page)+'" decoding="async"></a><p class="muted" style="font-size:.8rem">الصورة من archive.org (مكتبة الإسكندرية).</p></div>'+
       '<div>'+(trs||'<div class="tr muted">لا تفريغ بعد.</div>')+'</div></div>'+
-      '<div class="pager">'+go(t.page-1,"الصفحة السابقة")+go(t.page+1,"الصفحة التالية")+'</div>';
+      '<div id="pg-bottom"></div>';
+    // Page navigation above and below: jump to a page, nearby pages by state, arrow keys; the next image loads ahead.
+    var states={};(d.pages||[]).forEach(function(p){states[p.n]=p.state;});
+    var last=Math.max(t.page,(d.pages||[]).length-1);
+    dhadPager(document.getElementById("pg-top"),{n:t.page,first:0,last:last,url:urlOf,noun:"صفحة",statuses:states,prefetch:function(n){return t.image.replace("/n"+t.page+"_","/n"+n+"_");}});
+    dhadPager(document.getElementById("pg-bottom"),{n:t.page,first:0,last:last,url:urlOf,noun:"صفحة"});
   }).catch(function(e){main.innerHTML=head+'<p class="empty">'+(e===404?"هذه الصفحة غير موجودة.":"تعذّر التحميل.")+'</p>';});
 })();
 </script>

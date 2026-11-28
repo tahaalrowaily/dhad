@@ -19,7 +19,7 @@ export function loadTasks(root = "data"): Map<string, any> {
   const tasks = new Map<string, any>();
   const dirs = ["openiti", "citation", "examples"].map((d) => join(root, d));
   const dict = join(root, "dictionaries");
-  if (existsSync(dict)) for (const d of readdirSync(dict)) dirs.push(join(dict, d));
+  if (existsSync(dict)) for (const d of readdirSync(dict, { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(dict, d.name));
   for (const d of dirs) {
     if (!existsSync(d)) continue;
     for (const f of readdirSync(d)) {

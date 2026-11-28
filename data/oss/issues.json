@@ -1,0 +1,3964 @@
+{
+ "data_version": "github search 2026-11-28",
+ "tasks": [
+  {
+   "id": "oss/NousResearch__hermes-agent/157750",
+   "section": "oss",
+   "price": 50,
+   "repo": "NousResearch/hermes-agent",
+   "issue": 157750,
+   "url": "https://github.com/NousResearch/hermes-agent/issues/157750",
+   "title": "Arabic (RTL) text renders scrambled in desktop/web UI: reversed word order, mirrored segments, reversed embedded numbers (bidi not applied)",
+   "labels": [
+    "type/bug",
+    "comp/tui",
+    "P2"
+   ],
+   "stars": 266727,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/NousResearch__hermes-agent/139392",
+   "section": "oss",
+   "price": 50,
+   "repo": "NousResearch/hermes-agent",
+   "issue": 139392,
+   "url": "https://github.com/NousResearch/hermes-agent/issues/139392",
+   "title": "[Bug][Desktop]: clarify question cards ignore RTL/bidi (Arabic renders LTR, scrambled around English terms)",
+   "labels": [
+    "type/bug",
+    "P3",
+    "comp/desktop",
+    "area/i18n"
+   ],
+   "stars": 266727,
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "oss/NousResearch__hermes-agent/41454",
+   "section": "oss",
+   "price": 50,
+   "repo": "NousResearch/hermes-agent",
+   "issue": 41454,
+   "url": "https://github.com/NousResearch/hermes-agent/issues/41454",
+   "title": "feat(tui): full RTL/Bidi support for Persian, Arabic, Hebrew, and Urdu text",
+   "labels": [
+    "type/feature",
+    "comp/tui",
+    "P3"
+   ],
+   "stars": 266727,
+   "updated": "2026-07-30"
+  },
+  {
+   "id": "oss/NousResearch__hermes-agent/29047",
+   "section": "oss",
+   "price": 50,
+   "repo": "NousResearch/hermes-agent",
+   "issue": 29047,
+   "url": "https://github.com/NousResearch/hermes-agent/issues/29047",
+   "title": "Web dashboard: Arabic text in chat pane renders LTR with disconnected letters (no BiDi / no shaping)",
+   "labels": [
+    "type/bug",
+    "comp/gateway",
+    "comp/tui",
+    "P3"
+   ],
+   "stars": 266727,
+   "updated": "2026-07-29"
+  },
+  {
+   "id": "oss/microsoft__vscode/319371",
+   "section": "oss",
+   "price": 50,
+   "repo": "microsoft/vscode",
+   "issue": 319371,
+   "url": "https://github.com/microsoft/vscode/issues/319371",
+   "title": "cursoring down through Arabic letters in parenthesis is odd",
+   "labels": [
+    "bug",
+    "editor-core",
+    "editor-RTL"
+   ],
+   "stars": 195712,
+   "updated": "2026-06-05"
+  },
+  {
+   "id": "oss/microsoft__vscode/243122",
+   "section": "oss",
+   "price": 50,
+   "repo": "microsoft/vscode",
+   "issue": 243122,
+   "url": "https://github.com/microsoft/vscode/issues/243122",
+   "title": "Bug: Arabic search fails to find words without diacritics (Tashkeel)",
+   "labels": [
+    "bug",
+    "search"
+   ],
+   "stars": 195712,
+   "updated": "2025-12-21"
+  },
+  {
+   "id": "oss/microsoft__vscode/182422",
+   "section": "oss",
+   "price": 50,
+   "repo": "microsoft/vscode",
+   "issue": 182422,
+   "url": "https://github.com/microsoft/vscode/issues/182422",
+   "title": "Not able to fully select an Arabic text inside quotation ",
+   "labels": [
+    "bug",
+    "editor-core"
+   ],
+   "stars": 195712,
+   "updated": "2025-04-17"
+  },
+  {
+   "id": "oss/microsoft__vscode/296495",
+   "section": "oss",
+   "price": 50,
+   "repo": "microsoft/vscode",
+   "issue": 296495,
+   "url": "https://github.com/microsoft/vscode/issues/296495",
+   "title": "Arabic (RTL) Rendering Issues in Integrated Terminal on macOS",
+   "labels": [],
+   "stars": 195712,
+   "updated": "2026-02-24"
+  },
+  {
+   "id": "oss/flutter__flutter/143941",
+   "section": "oss",
+   "price": 50,
+   "repo": "flutter/flutter",
+   "issue": 143941,
+   "url": "https://github.com/flutter/flutter/issues/143941",
+   "title": "Flutter Update Rendering Issue with Custom Arabic Font",
+   "labels": [
+    "framework",
+    "a: internationalization",
+    "a: typography",
+    "has reproducible steps",
+    "P2",
+    "team-engine",
+    "triaged-engine",
+    "found in release: 3.19",
+    "found in release: 3.20"
+   ],
+   "stars": 181372,
+   "updated": "2024-04-04"
+  },
+  {
+   "id": "oss/flutter__flutter/143975",
+   "section": "oss",
+   "price": 50,
+   "repo": "flutter/flutter",
+   "issue": 143975,
+   "url": "https://github.com/flutter/flutter/issues/143975",
+   "title": "Arabic Text Rendering Issue with Specific Letter in Flutter",
+   "labels": [
+    "framework",
+    "a: internationalization",
+    "a: typography",
+    "has reproducible steps",
+    "P2",
+    "team-engine",
+    "triaged-engine",
+    "found in release: 3.19",
+    "found in release: 3.20"
+   ],
+   "stars": 181372,
+   "updated": "2024-03-29"
+  },
+  {
+   "id": "oss/flutter__flutter/122284",
+   "section": "oss",
+   "price": 50,
+   "repo": "flutter/flutter",
+   "issue": 122284,
+   "url": "https://github.com/flutter/flutter/issues/122284",
+   "title": "[Web] Arabic text rendering issue on a web platform",
+   "labels": [
+    "c: regression",
+    "engine",
+    "platform-web",
+    "c: rendering",
+    "has reproducible steps",
+    "assigned for triage",
+    "P2",
+    "found in release: 3.7",
+    "found in release: 3.9",
+    "team-web",
+    "triaged-web"
+   ],
+   "stars": 181372,
+   "updated": "2024-03-06"
+  },
+  {
+   "id": "oss/anthropics__claude-code/110351",
+   "section": "oss",
+   "price": 50,
+   "repo": "anthropics/claude-code",
+   "issue": 110351,
+   "url": "https://github.com/anthropics/claude-code/issues/110351",
+   "title": "[Bug] Arabic text displays reversed/incorrectly in terminal input",
+   "labels": [
+    "bug",
+    "duplicate",
+    "platform:windows",
+    "area:tui",
+    "area:a11y"
+   ],
+   "stars": 157387,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/anthropics__claude-code/103134",
+   "section": "oss",
+   "price": 50,
+   "repo": "anthropics/claude-code",
+   "issue": 103134,
+   "url": "https://github.com/anthropics/claude-code/issues/103134",
+   "title": "[Bug] Arabic (RTL) text renders reversed in PhpStorm terminal on Windows 11",
+   "labels": [
+    "bug",
+    "has repro",
+    "platform:windows",
+    "area:tui",
+    "platform:intellij"
+   ],
+   "stars": 157387,
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "oss/anthropics__claude-code/95850",
+   "section": "oss",
+   "price": 50,
+   "repo": "anthropics/claude-code",
+   "issue": 95850,
+   "url": "https://github.com/anthropics/claude-code/issues/95850",
+   "title": "[BUG] Desktop app (macOS): RTL text (Persian/Arabic/Hebrew) renders broken, especially when mixed with LTR code and paths",
+   "labels": [
+    "bug",
+    "duplicate",
+    "platform:macos",
+    "area:a11y",
+    "area:ui",
+    "area:desktop",
+    "stale"
+   ],
+   "stars": 157387,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/anthropics__claude-code/89489",
+   "section": "oss",
+   "price": 50,
+   "repo": "anthropics/claude-code",
+   "issue": 89489,
+   "url": "https://github.com/anthropics/claude-code/issues/89489",
+   "title": "RTL (Arabic/Hebrew) text renders reversed in all Claude Code TUI surfaces — assistant messages, tool-result previews, and live input",
+   "labels": [
+    "bug",
+    "duplicate",
+    "platform:linux",
+    "area:tui",
+    "area:a11y"
+   ],
+   "stars": 157387,
+   "updated": "2026-11-17"
+  },
+  {
+   "id": "oss/anthropics__claude-code/107628",
+   "section": "oss",
+   "price": 50,
+   "repo": "anthropics/claude-code",
+   "issue": 107628,
+   "url": "https://github.com/anthropics/claude-code/issues/107628",
+   "title": "[BUG] Desktop Code tab (Windows): fenced code blocks with Persian/Arabic/Hebrew prose stay LTR and left-aligned, so list numbers and punctuation land on the wrong side",
+   "labels": [
+    "bug",
+    "has repro",
+    "platform:windows",
+    "area:desktop"
+   ],
+   "stars": 157387,
+   "updated": "2026-11-05"
+  },
+  {
+   "id": "oss/anthropics__claude-code/103923",
+   "section": "oss",
+   "price": 50,
+   "repo": "anthropics/claude-code",
+   "issue": 103923,
+   "url": "https://github.com/anthropics/claude-code/issues/103923",
+   "title": "[BUG] VS Code extension: RTL messages (Persian/Arabic/Hebrew) get right-aligned text but left-side list markers and indentation — set an explicit block direction instead of relying only on `unicode-bidi: plaintext`",
+   "labels": [
+    "bug",
+    "platform:windows",
+    "area:a11y",
+    "platform:vscode",
+    "area:vscode"
+   ],
+   "stars": 157387,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "oss/stablyai__orca/44278",
+   "section": "oss",
+   "price": 50,
+   "repo": "stablyai/orca",
+   "issue": 44278,
+   "url": "https://github.com/stablyai/orca/issues/44278",
+   "title": "[Bug]: Arabic, Hebrew and other RTL languages render LTR/jumbled in desktop chat view (works correctly on mobile)",
+   "labels": [
+    "bug",
+    "os:Windows"
+   ],
+   "stars": 143569,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/stablyai__orca/28271",
+   "section": "oss",
+   "price": 50,
+   "repo": "stablyai/orca",
+   "issue": 28271,
+   "url": "https://github.com/stablyai/orca/issues/28271",
+   "title": "[Feature]: RTL/BiDi support in chat (Persian/Arabic/Hebrew)",
+   "labels": [
+    "enhancement"
+   ],
+   "stars": 143569,
+   "updated": "2026-10-16"
+  },
+  {
+   "id": "oss/golang__go/27281",
+   "section": "oss",
+   "price": 50,
+   "repo": "golang/go",
+   "issue": 27281,
+   "url": "https://github.com/golang/go/issues/27281",
+   "title": "x/image/font: rendering texts in Arabic ",
+   "labels": [
+    "help wanted",
+    "NeedsInvestigation",
+    "FeatureRequest"
+   ],
+   "stars": 139838,
+   "updated": "2026-08-02"
+  },
+  {
+   "id": "oss/openai__codex/57973",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 57973,
+   "url": "https://github.com/openai/codex/issues/57973",
+   "title": "Codex's failure to handle Arabic academic research",
+   "labels": [
+    "bug",
+    "model-behavior",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-11-10"
+  },
+  {
+   "id": "oss/openai__codex/35303",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 35303,
+   "url": "https://github.com/openai/codex/issues/35303",
+   "title": "Arabic with English words: Outputs",
+   "labels": [
+    "bug",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-23"
+  },
+  {
+   "id": "oss/openai__codex/56322",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 56322,
+   "url": "https://github.com/openai/codex/issues/56322",
+   "title": "macOS Arabic primary language clips native window controls in desktop app",
+   "labels": [
+    "bug",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-23"
+  },
+  {
+   "id": "oss/openai__codex/48131",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 48131,
+   "url": "https://github.com/openai/codex/issues/48131",
+   "title": "Problem with the Arabic interface in the Windows app",
+   "labels": [
+    "bug",
+    "windows-os",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-09-25"
+  },
+  {
+   "id": "oss/openai__codex/53195",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 53195,
+   "url": "https://github.com/openai/codex/issues/53195",
+   "title": "[Windows][RTL] Arabic UI overlaps native window controls and blocks navigation buttons",
+   "labels": [
+    "bug",
+    "windows-os",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-24"
+  },
+  {
+   "id": "oss/openai__codex/53316",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 53316,
+   "url": "https://github.com/openai/codex/issues/53316",
+   "title": "Windows app: Arabic RTL text is visually reordered in the Question dialog",
+   "labels": [
+    "bug",
+    "windows-os",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-12"
+  },
+  {
+   "id": "oss/openai__codex/36236",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 36236,
+   "url": "https://github.com/openai/codex/issues/36236",
+   "title": "Incorrect RTL layout when Arabic text contains inline code",
+   "labels": [
+    "bug",
+    "windows-os",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "oss/openai__codex/41624",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 41624,
+   "url": "https://github.com/openai/codex/issues/41624",
+   "title": "[Windows][RTL] Arabic UI makes title bar navigation controls unclickable",
+   "labels": [
+    "bug",
+    "windows-os",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-11"
+  },
+  {
+   "id": "oss/openai__codex/48454",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 48454,
+   "url": "https://github.com/openai/codex/issues/48454",
+   "title": "[ChatGPT Web] Arabic RTL/BiDi rendering regression with mixed English, numbers, and Markdown tables",
+   "labels": [
+    "bug",
+    "codex-web",
+    "regression"
+   ],
+   "stars": 136694,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/openai__codex/45196",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 45196,
+   "url": "https://github.com/openai/codex/issues/45196",
+   "title": "Codex Review pane shows phantom Arabic filenames after failed tool calls",
+   "labels": [
+    "bug",
+    "tool-calls",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-09-13"
+  },
+  {
+   "id": "oss/openai__codex/47942",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 47942,
+   "url": "https://github.com/openai/codex/issues/47942",
+   "title": "[Windows] Arabic RTL toolbar overlap in Codex desktop app and built-in browser",
+   "labels": [
+    "bug",
+    "windows-os",
+    "app",
+    "browser"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-11"
+  },
+  {
+   "id": "oss/openai__codex/54659",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 54659,
+   "url": "https://github.com/openai/codex/issues/54659",
+   "title": "[Dots][iOS] Spanish conversation receives Arabic input that the user says they did not send",
+   "labels": [
+    "bug",
+    "iOS",
+    "dots"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-16"
+  },
+  {
+   "id": "oss/openai__codex/26250",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 26250,
+   "url": "https://github.com/openai/codex/issues/26250",
+   "title": "Fix RTL/LTR text rendering for mixed Arabic and English in Codex",
+   "labels": [
+    "bug",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-23"
+  },
+  {
+   "id": "oss/openai__codex/50234",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 50234,
+   "url": "https://github.com/openai/codex/issues/50234",
+   "title": "[macOS][Arabic/RTL] Window controls extend beyond the left edge, hiding the full-screen button",
+   "labels": [
+    "bug",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-10-02"
+  },
+  {
+   "id": "oss/openai__codex/43440",
+   "section": "oss",
+   "price": 50,
+   "repo": "openai/codex",
+   "issue": 43440,
+   "url": "https://github.com/openai/codex/issues/43440",
+   "title": "Arabic word order is reversed in PPTX file preview despite correct source RTL metadata",
+   "labels": [
+    "bug",
+    "app"
+   ],
+   "stars": 136694,
+   "updated": "2026-09-07"
+  },
+  {
+   "id": "oss/paperclipai__paperclip/13073",
+   "section": "oss",
+   "price": 50,
+   "repo": "paperclipai/paperclip",
+   "issue": 13073,
+   "url": "https://github.com/paperclipai/paperclip/issues/13073",
+   "title": "Arabic texts are showing up as ???????? in chats",
+   "labels": [
+    "bug"
+   ],
+   "stars": 117813,
+   "updated": "2026-09-28"
+  },
+  {
+   "id": "oss/deepseek-ai__DeepSeek-V3/1662",
+   "section": "oss",
+   "price": 50,
+   "repo": "deepseek-ai/DeepSeek-V3",
+   "issue": 1662,
+   "url": "https://github.com/deepseek-ai/DeepSeek-V3/issues/1662",
+   "title": "RTL Support Bug Report – Arabic Text Rendering (GitHub Issue #1382)",
+   "labels": [],
+   "stars": 104929,
+   "updated": "2026-10-02"
+  },
+  {
+   "id": "oss/storytold__photocraft/12353",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/photocraft",
+   "issue": 12353,
+   "url": "https://github.com/storytold/photocraft/issues/12353",
+   "title": "Feature Request: Support for Arabic text formatting (RTL, Alignment, and Contextual Shaping)",
+   "labels": [
+    "priority: medium",
+    "multiple issues",
+    "missing feature",
+    "i18n",
+    "parity"
+   ],
+   "stars": 81970,
+   "updated": "2026-11-25"
+  },
+  {
+   "id": "oss/ComposioHQ__awesome-claude-skills/2499",
+   "section": "oss",
+   "price": 50,
+   "repo": "ComposioHQ/awesome-claude-skills",
+   "issue": 2499,
+   "url": "https://github.com/ComposioHQ/awesome-claude-skills/issues/2499",
+   "title": "Skill submission: Arabic Guard (Language / RTL)",
+   "labels": [],
+   "stars": 80509,
+   "updated": "2026-11-25"
+  },
+  {
+   "id": "oss/ComposioHQ__awesome-claude-skills/2432",
+   "section": "oss",
+   "price": 50,
+   "repo": "ComposioHQ/awesome-claude-skills",
+   "issue": 2432,
+   "url": "https://github.com/ComposioHQ/awesome-claude-skills/issues/2432",
+   "title": "Add arabic-rtl skill to Development & Code Tools",
+   "labels": [],
+   "stars": 80509,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "oss/tesseract-ocr__tesseract/4680",
+   "section": "oss",
+   "price": 50,
+   "repo": "tesseract-ocr/tesseract",
+   "issue": 4680,
+   "url": "https://github.com/tesseract-ocr/tesseract/issues/4680",
+   "title": "Short Hebrew lines with English words come out with the English first (CurrentParagraphIsLtr breaks ties to LTR)",
+   "labels": [
+    "RTL"
+   ],
+   "stars": 77707,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/cathrynlavery__diagram-design/254",
+   "section": "oss",
+   "price": 50,
+   "repo": "cathrynlavery/diagram-design",
+   "issue": 254,
+   "url": "https://github.com/cathrynlavery/diagram-design/issues/254",
+   "title": "Add RTL / Arabic label support (stack, layout direction, bidi rules)",
+   "labels": [],
+   "stars": 74839,
+   "updated": "2026-09-29"
+  },
+  {
+   "id": "oss/docling-project__docling/3802",
+   "section": "oss",
+   "price": 50,
+   "repo": "docling-project/docling",
+   "issue": 3802,
+   "url": "https://github.com/docling-project/docling/issues/3802",
+   "title": "Arabic في (fī) replaced by # in markdown serialization",
+   "labels": [
+    "bug",
+    "priority:medium",
+    "pdf",
+    "triage/close-fixed"
+   ],
+   "stars": 71168,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/docling-project__docling/5238",
+   "section": "oss",
+   "price": 50,
+   "repo": "docling-project/docling",
+   "issue": 5238,
+   "url": "https://github.com/docling-project/docling/issues/5238",
+   "title": "Reading order: right-to-left pages (Hebrew, Arabic) come out left column first",
+   "labels": [
+    "bug",
+    "priority:medium",
+    "pdf"
+   ],
+   "stars": 71168,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/docling-project__docling/3462",
+   "section": "oss",
+   "price": 50,
+   "repo": "docling-project/docling",
+   "issue": 3462,
+   "url": "https://github.com/docling-project/docling/issues/3462",
+   "title": "Mixed Arabic-English PDFs produce incorrect OCR/output text",
+   "labels": [
+    "bug",
+    "priority:medium",
+    "pdf"
+   ],
+   "stars": 71168,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/LadybirdBrowser__ladybird/15371",
+   "section": "oss",
+   "price": 50,
+   "repo": "LadybirdBrowser/ladybird",
+   "issue": 15371,
+   "url": "https://github.com/LadybirdBrowser/ladybird/issues/15371",
+   "title": "RTL: mixed Arabic/Latin text is shown in left-to-right order when Arabic uses a fallback font",
+   "labels": [
+    "bidi"
+   ],
+   "stars": 69827,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/warpdotdev__warp/10355",
+   "section": "oss",
+   "price": 50,
+   "repo": "warpdotdev/warp",
+   "issue": 10355,
+   "url": "https://github.com/warpdotdev/warp/issues/10355",
+   "title": "RTL (Right-to-Left) text direction support for Hebrew, Arabic, and other languages",
+   "labels": [
+    "bug",
+    "triaged",
+    "repro:high",
+    "accessibility",
+    "os:mac",
+    "area:shell-terminal",
+    "area:terminal-input",
+    "warp:auto-triage-review"
+   ],
+   "stars": 66159,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/warpdotdev__warp/16523",
+   "section": "oss",
+   "price": 50,
+   "repo": "warpdotdev/warp",
+   "issue": 16523,
+   "url": "https://github.com/warpdotdev/warp/issues/16523",
+   "title": "RTL for Arabic",
+   "labels": [
+    "enhancement",
+    "duplicate",
+    "triaged",
+    "repro:unknown",
+    "accessibility",
+    "os:windows",
+    "area:shell-terminal",
+    "warp:auto-triage-review",
+    "agent:feature"
+   ],
+   "stars": 66159,
+   "updated": "2026-10-17"
+  },
+  {
+   "id": "oss/typst__typst/8726",
+   "section": "oss",
+   "price": 50,
+   "repo": "typst/typst",
+   "issue": 8726,
+   "url": "https://github.com/typst/typst/issues/8726",
+   "title": "PNG export truncates Arabic letter TAH in Aref Ruqaa Ink",
+   "labels": [
+    "bug",
+    "text",
+    "png"
+   ],
+   "stars": 57507,
+   "updated": "2026-09-26"
+  },
+  {
+   "id": "oss/typst__typst/7245",
+   "section": "oss",
+   "price": 50,
+   "repo": "typst/typst",
+   "issue": 7245,
+   "url": "https://github.com/typst/typst/issues/7245",
+   "title": "Odd bounding boxes for dotted Arabic glyphs when rendering in Noto Arabic fonts",
+   "labels": [
+    "bug",
+    "text",
+    "needs-investigation"
+   ],
+   "stars": 57507,
+   "updated": "2025-10-28"
+  },
+  {
+   "id": "oss/typst__typst/7955",
+   "section": "oss",
+   "price": 50,
+   "repo": "typst/typst",
+   "issue": 7955,
+   "url": "https://github.com/typst/typst/issues/7955",
+   "title": "Shaping: Coloring diacritics (Harakat) breaks Arabic cursive joining",
+   "labels": [
+    "bug",
+    "text"
+   ],
+   "stars": 57507,
+   "updated": "2026-03-06"
+  },
+  {
+   "id": "oss/laurent22__joplin/17150",
+   "section": "oss",
+   "price": 50,
+   "repo": "laurent22/joplin",
+   "issue": 17150,
+   "url": "https://github.com/laurent22/joplin/issues/17150",
+   "title": "Note title renders mixed Arabic and Latin text in wrong order",
+   "labels": [
+    "bug",
+    "desktop",
+    "medium"
+   ],
+   "stars": 57397,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/laurent22__joplin/17151",
+   "section": "oss",
+   "price": 50,
+   "repo": "laurent22/joplin",
+   "issue": 17151,
+   "url": "https://github.com/laurent22/joplin/issues/17151",
+   "title": "Desktop: Ctrl+Z exits app instead of undoing when keyboard layout is Arabic (Ctrl+W undoes)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 57397,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/iamkun__dayjs/2977",
+   "section": "oss",
+   "price": 50,
+   "repo": "iamkun/dayjs",
+   "issue": 2977,
+   "url": "https://github.com/iamkun/dayjs/issues/2977",
+   "title": "Arabic locale (ar) uses unnecessary Right-to-Left Mark (U+200F) in format L, causing incorrect date rendering",
+   "labels": [],
+   "stars": 48641,
+   "updated": "2025-11-20"
+  },
+  {
+   "id": "oss/omacom__omarchy/19519",
+   "section": "oss",
+   "price": 50,
+   "repo": "omacom/omarchy",
+   "issue": 19519,
+   "url": "https://github.com/omacom/omarchy/issues/19519",
+   "title": "Agents panel: Arabic, Hebrew and Irish 'free resets' line shows the count where the expiry time belongs",
+   "labels": [
+    "bug"
+   ],
+   "stars": 47728,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "oss/omacom__omarchy/8928",
+   "section": "oss",
+   "price": 50,
+   "repo": "omacom/omarchy",
+   "issue": 8928,
+   "url": "https://github.com/omacom/omarchy/issues/8928",
+   "title": "Last-resort Noto Naskh Arabic rule renders Latin digits in GTK apps as serif",
+   "labels": [
+    "bug"
+   ],
+   "stars": 47728,
+   "updated": "2026-10-09"
+  },
+  {
+   "id": "oss/iina__iina/4850",
+   "section": "oss",
+   "price": 50,
+   "repo": "iina/iina",
+   "issue": 4850,
+   "url": "https://github.com/iina/iina/issues/4850",
+   "title": "Arabic subtitles with English words order is incorrect",
+   "labels": [
+    "bug",
+    "type: localization",
+    "feature: subtitle",
+    "upstream: mpv"
+   ],
+   "stars": 47341,
+   "updated": "2024-06-22"
+  },
+  {
+   "id": "oss/storytold__craft-anything/1153",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/craft-anything",
+   "issue": 1153,
+   "url": "https://github.com/storytold/craft-anything/issues/1153",
+   "title": "# Arabic / RTL text is not supported in the desktop app (unshaped letters, LTR layout)",
+   "labels": [
+    "bug",
+    "priority: high",
+    "i18n",
+    "in progress"
+   ],
+   "stars": 45127,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "oss/storytold__artcraft/2321",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/artcraft",
+   "issue": 2321,
+   "url": "https://github.com/storytold/artcraft/issues/2321",
+   "title": "Feature Request: Add Arabic Language Support and RTL UI",
+   "labels": [],
+   "stars": 42601,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "oss/vim__vim/14115",
+   "section": "oss",
+   "price": 50,
+   "repo": "vim/vim",
+   "issue": 14115,
+   "url": "https://github.com/vim/vim/issues/14115",
+   "title": "Arabic characters are misaligned when `notermbidi`",
+   "labels": [
+    "bug"
+   ],
+   "stars": 41305,
+   "updated": "2024-10-21"
+  },
+  {
+   "id": "oss/aseprite__aseprite/4942",
+   "section": "oss",
+   "price": 50,
+   "repo": "aseprite/aseprite",
+   "issue": 4942,
+   "url": "https://github.com/aseprite/aseprite/issues/4942",
+   "title": "New beta's text tool breaks Arabic and RTL support",
+   "labels": [
+    "bug",
+    "needs more info",
+    "we cannot reproduce it",
+    "i18n"
+   ],
+   "stars": 41219,
+   "updated": "2025-02-27"
+  },
+  {
+   "id": "oss/agentscope-ai__QwenPaw/2120",
+   "section": "oss",
+   "price": 50,
+   "repo": "agentscope-ai/QwenPaw",
+   "issue": 2120,
+   "url": "https://github.com/agentscope-ai/QwenPaw/issues/2120",
+   "title": "[Bug]: BiDi text rendering issue when mixing Arabic and English input",
+   "labels": [
+    "bug"
+   ],
+   "stars": 38280,
+   "updated": "2026-09-07"
+  },
+  {
+   "id": "oss/block__buzz/4330",
+   "section": "oss",
+   "price": 50,
+   "repo": "block/buzz",
+   "issue": 4330,
+   "url": "https://github.com/block/buzz/issues/4330",
+   "title": "RTL languages (Hebrew, Arabic) are unusable in the desktop client: no bidi handling in message bodies or composer",
+   "labels": [],
+   "stars": 37815,
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "oss/yuliskov__SmartTube/6485",
+   "section": "oss",
+   "price": 50,
+   "repo": "yuliskov/SmartTube",
+   "issue": 6485,
+   "url": "https://github.com/yuliskov/SmartTube/issues/6485",
+   "title": "[BUG]: Arabic Videos Titles",
+   "labels": [
+    "bug"
+   ],
+   "stars": 36738,
+   "updated": "2026-11-18"
+  },
+  {
+   "id": "oss/ccch1mneyyy__dsh-Go/2096",
+   "section": "oss",
+   "price": 50,
+   "repo": "ccch1mneyyy/dsh-Go",
+   "issue": 2096,
+   "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/2096",
+   "title": "Full Arabic Language Support & RTL Layout",
+   "labels": [],
+   "stars": 33874,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/Zackriya-Solutions__meetily/427",
+   "section": "oss",
+   "price": 50,
+   "repo": "Zackriya-Solutions/meetily",
+   "issue": 427,
+   "url": "https://github.com/Zackriya-Solutions/meetily/issues/427",
+   "title": "[BUG] Arabic is not reading well in all Models",
+   "labels": [
+    "bug"
+   ],
+   "stars": 33113,
+   "updated": "2026-04-21"
+  },
+  {
+   "id": "oss/AvaloniaUI__Avalonia/22375",
+   "section": "oss",
+   "price": 50,
+   "repo": "AvaloniaUI/Avalonia",
+   "issue": 22375,
+   "url": "https://github.com/AvaloniaUI/Avalonia/issues/22375",
+   "title": "[Windows][TextBox][RTL] Visual caret stays at the opposite edge while typing Arabic",
+   "labels": [
+    "bug"
+   ],
+   "stars": 31890,
+   "updated": "2026-11-03"
+  },
+  {
+   "id": "oss/koreader__koreader/12736",
+   "section": "oss",
+   "price": 50,
+   "repo": "koreader/koreader",
+   "issue": 12736,
+   "url": "https://github.com/koreader/koreader/issues/12736",
+   "title": "Lines empty in bookmarks list when highlighting Arabic text",
+   "labels": [
+    "bug"
+   ],
+   "stars": 31393,
+   "updated": "2024-11-15"
+  },
+  {
+   "id": "oss/manaflow-ai__cmux/5007",
+   "section": "oss",
+   "price": 50,
+   "repo": "manaflow-ai/cmux",
+   "issue": 5007,
+   "url": "https://github.com/manaflow-ai/cmux/issues/5007",
+   "title": "Support RTL / bidirectional (Hebrew, Arabic) text input and rendering",
+   "labels": [
+    "area: localization"
+   ],
+   "stars": 29003,
+   "updated": "2026-09-28"
+  },
+  {
+   "id": "oss/milind-soni__OpenMausBot/4787",
+   "section": "oss",
+   "price": 50,
+   "repo": "milind-soni/OpenMausBot",
+   "issue": 4787,
+   "url": "https://github.com/milind-soni/OpenMausBot/issues/4787",
+   "title": "Arabic (ar) locale pack + RTL layer — patch files attached",
+   "labels": [],
+   "stars": 28763,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "oss/milind-soni__OpenMausBot/4766",
+   "section": "oss",
+   "price": 50,
+   "repo": "milind-soni/OpenMausBot",
+   "issue": 4766,
+   "url": "https://github.com/milind-soni/OpenMausBot/issues/4766",
+   "title": "Arabic (ar) localization pack and RTL layer contributed for OpenMausBot",
+   "labels": [],
+   "stars": 28763,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "oss/activepieces__activepieces/14993",
+   "section": "oss",
+   "price": 50,
+   "repo": "activepieces/activepieces",
+   "issue": 14993,
+   "url": "https://github.com/activepieces/activepieces/issues/14993",
+   "title": "[BUG]: UI shows mixed Arabic/English on same page until language is re-selected manually",
+   "labels": [
+    "🐛 bug",
+    "🌀 area/misc",
+    "bug",
+    "🛟 support",
+    "ready"
+   ],
+   "stars": 25769,
+   "updated": "2026-11-10"
+  },
+  {
+   "id": "oss/libgdx__libgdx/1589",
+   "section": "oss",
+   "price": 50,
+   "repo": "libgdx/libgdx",
+   "issue": 1589,
+   "url": "https://github.com/libgdx/libgdx/issues/1589",
+   "title": "Support for complex font rendering (Chinese, Arabic, ...)",
+   "labels": [
+    "enhancement",
+    "fonts"
+   ],
+   "stars": 25574,
+   "updated": "2026-01-21"
+  },
+  {
+   "id": "oss/libgdx__libgdx/7751",
+   "section": "oss",
+   "price": 50,
+   "repo": "libgdx/libgdx",
+   "issue": 7751,
+   "url": "https://github.com/libgdx/libgdx/issues/7751",
+   "title": "[Bug] gdx-freetype doesn't support RTL languages, breaking text rendering for Arabic/Hebrew/Persian",
+   "labels": [],
+   "stars": 25574,
+   "updated": "2026-01-24"
+  },
+  {
+   "id": "oss/processing__p5.js/6392",
+   "section": "oss",
+   "price": 50,
+   "repo": "processing/p5.js",
+   "issue": 6392,
+   "url": "https://github.com/processing/p5.js/issues/6392",
+   "title": "textAlign wrong for Arabic",
+   "labels": [
+    "Bug",
+    "Area:Typography"
+   ],
+   "stars": 24440,
+   "updated": "2024-11-10"
+  },
+  {
+   "id": "oss/processing__p5.js/6931",
+   "section": "oss",
+   "price": 50,
+   "repo": "processing/p5.js",
+   "issue": 6931,
+   "url": "https://github.com/processing/p5.js/issues/6931",
+   "title": "Broken link in Slovak, Chinese, Arabic contributior _docs README.md",
+   "labels": [
+    "Bug"
+   ],
+   "stars": 24440,
+   "updated": "2024-04-09"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/6419",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 6419,
+   "url": "https://github.com/storytold/pdfcraft/issues/6419",
+   "title": "Arabic text edit",
+   "labels": [
+    "bug",
+    "priority: high",
+    "needs info",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/5137",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 5137,
+   "url": "https://github.com/storytold/pdfcraft/issues/5137",
+   "title": "arabic font probleme",
+   "labels": [
+    "bug",
+    "priority: high",
+    "needs info",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/7796",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 7796,
+   "url": "https://github.com/storytold/pdfcraft/issues/7796",
+   "title": "[Bug Report] Arabic language UI",
+   "labels": [
+    "bug",
+    "priority: low",
+    "multiple issues",
+    "ui",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-18"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/7243",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 7243,
+   "url": "https://github.com/storytold/pdfcraft/issues/7243",
+   "title": "Arabic Editing is not working anymore",
+   "labels": [
+    "bug",
+    "duplicate",
+    "priority: high",
+    "multiple issues",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/6879",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 6879,
+   "url": "https://github.com/storytold/pdfcraft/issues/6879",
+   "title": "Text Box is not displaying Arabic text",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-11"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/5727",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 5727,
+   "url": "https://github.com/storytold/pdfcraft/issues/5727",
+   "title": "Edit text: existing Arabic text can't be edited, and the fallback fonts don't join Arabic letters",
+   "labels": [
+    "bug",
+    "priority: high",
+    "multiple issues",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-03"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/5597",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 5597,
+   "url": "https://github.com/storytold/pdfcraft/issues/5597",
+   "title": "Arabic word not artifacted anymore in web version after 0.16.1 as per #2538 issue, but the arabic words become disjointed",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "i18n",
+    "web"
+   ],
+   "stars": 22013,
+   "updated": "2026-10-31"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/7220",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 7220,
+   "url": "https://github.com/storytold/pdfcraft/issues/7220",
+   "title": "[UI/RTL] Dropdown and menu items remain LTR when Arabic UI language is selected",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "ui",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/5424",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 5424,
+   "url": "https://github.com/storytold/pdfcraft/issues/5424",
+   "title": "Persian/Arabic text rendering broken - letters appear disconnected (missing text shaping/harfbuzz support)",
+   "labels": [
+    "bug",
+    "needs info",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-01"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/7496",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 7496,
+   "url": "https://github.com/storytold/pdfcraft/issues/7496",
+   "title": "OCR: Document language list shows only English even when Tesseract is the engine and other language data is installed (Arabic unreachable)",
+   "labels": [
+    "bug",
+    "priority: high"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/250",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 250,
+   "url": "https://github.com/storytold/pdfcraft/issues/250",
+   "title": "Full Arabic/RTL Support and Automatic System Font Discovery",
+   "labels": [],
+   "stars": 22013,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/8081",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 8081,
+   "url": "https://github.com/storytold/pdfcraft/issues/8081",
+   "title": "Edit PDF: numbers typed inside Arabic (RTL) text are placed in the wrong visual order (bidi)",
+   "labels": [],
+   "stars": 22013,
+   "updated": "2026-11-22"
+  },
+  {
+   "id": "oss/storytold__pdfcraft/2101",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/pdfcraft",
+   "issue": 2101,
+   "url": "https://github.com/storytold/pdfcraft/issues/2101",
+   "title": "Bug: RTL (Hebrew/Arabic) text rendering is reversed and cursor positioning is broken",
+   "labels": [
+    "i18n"
+   ],
+   "stars": 22013,
+   "updated": "2026-11-10"
+  },
+  {
+   "id": "oss/longbridge__gpui-kit/4194",
+   "section": "oss",
+   "price": 50,
+   "repo": "longbridge/gpui-kit",
+   "issue": 4194,
+   "url": "https://github.com/longbridge/gpui-kit/issues/4194",
+   "title": "input: Arabic/RTL caret collapses and clicks map to the wrong characters",
+   "labels": [],
+   "stars": 21534,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "oss/elastic__kibana/181737",
+   "section": "oss",
+   "price": 50,
+   "repo": "elastic/kibana",
+   "issue": 181737,
+   "url": "https://github.com/elastic/kibana/issues/181737",
+   "title": "Dev Console displays right-to-left arabic text incorrectly",
+   "labels": [
+    "bug",
+    "Feature:Console",
+    "Team:Kibana Management"
+   ],
+   "stars": 21396,
+   "updated": "2025-10-06"
+  },
+  {
+   "id": "oss/monkeytypegame__monkeytype/5909",
+   "section": "oss",
+   "price": 50,
+   "repo": "monkeytypegame/monkeytype",
+   "issue": 5909,
+   "url": "https://github.com/monkeytypegame/monkeytype/issues/5909",
+   "title": "Arabic letters not connecting when on Safari",
+   "labels": [
+    "bug",
+    "waiting for update"
+   ],
+   "stars": 21099,
+   "updated": "2026-08-15"
+  },
+  {
+   "id": "oss/monkeytypegame__monkeytype/6411",
+   "section": "oss",
+   "price": 50,
+   "repo": "monkeytypegame/monkeytype",
+   "issue": 6411,
+   "url": "https://github.com/monkeytypegame/monkeytype/issues/6411",
+   "title": "Keymap doesn’t highlight \"لا\" as a Single Key in react mode ( arabic_101 / arabic_102 Layout).",
+   "labels": [
+    "bug"
+   ],
+   "stars": 21099,
+   "updated": "2025-03-29"
+  },
+  {
+   "id": "oss/google__fonts/7089",
+   "section": "oss",
+   "price": 50,
+   "repo": "google/fonts",
+   "issue": 7089,
+   "url": "https://github.com/google/fonts/issues/7089",
+   "title": "Issue with IBM Plex Sans Arabic Font Rendering for Central Kurdish (ckb)",
+   "labels": [
+    "I Font Bug"
+   ],
+   "stars": 20818,
+   "updated": "2024-09-16"
+  },
+  {
+   "id": "oss/simplex-chat__simplex-chat/7188",
+   "section": "oss",
+   "price": 50,
+   "repo": "simplex-chat/simplex-chat",
+   "issue": 7188,
+   "url": "https://github.com/simplex-chat/simplex-chat/issues/7188",
+   "title": "[Bug]: Links encoded with non-ASCI Arabic script are not clickable",
+   "labels": [
+    "bug",
+    "triage"
+   ],
+   "stars": 19788,
+   "updated": "2026-07-01"
+  },
+  {
+   "id": "oss/storytold__filmcraft/4734",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/filmcraft",
+   "issue": 4734,
+   "url": "https://github.com/storytold/filmcraft/issues/4734",
+   "title": "Official Arabic Language Support (RTL) for FilmCraft",
+   "labels": [
+    "enhancement",
+    "priority: medium",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 19165,
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "oss/ruffle-rs__ruffle/25349",
+   "section": "oss",
+   "price": 50,
+   "repo": "ruffle-rs/ruffle",
+   "issue": 25349,
+   "url": "https://github.com/ruffle-rs/ruffle/issues/25349",
+   "title": "RTL languages are desplayed LTR",
+   "labels": [
+    "bug",
+    "A-desktop",
+    "rtl"
+   ],
+   "stars": 18980,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/ruffle-rs__ruffle/24907",
+   "section": "oss",
+   "price": 50,
+   "repo": "ruffle-rs/ruffle",
+   "issue": 24907,
+   "url": "https://github.com/ruffle-rs/ruffle/issues/24907",
+   "title": "Arabic shaping and bidirectional layout in AVM1 TextFields (web player)",
+   "labels": [
+    "bug",
+    "text",
+    "rtl",
+    "device-fonts"
+   ],
+   "stars": 18980,
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "oss/storytold__wordcraft/5143",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 5143,
+   "url": "https://github.com/storytold/wordcraft/issues/5143",
+   "title": "Farsi, Arabic on formula shows wrong",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "needs info",
+    "i18n"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-01"
+  },
+  {
+   "id": "oss/storytold__wordcraft/5222",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 5222,
+   "url": "https://github.com/storytold/wordcraft/issues/5222",
+   "title": "MS-Word Compatibility Issue No.1 (Arabic document)",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "needs info",
+    "file-compat"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-01"
+  },
+  {
+   "id": "oss/storytold__wordcraft/5586",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 5586,
+   "url": "https://github.com/storytold/wordcraft/issues/5586",
+   "title": "[Bug/Feature]: Arabic UI Display Order Reversed in Multi-Page View",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "ui",
+    "i18n"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "oss/storytold__wordcraft/7095",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 7095,
+   "url": "https://github.com/storytold/wordcraft/issues/7095",
+   "title": "Tab stops on the horizontal ruler do not move text in Arabic (RTL) paragraphs",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "ui",
+    "i18n"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/storytold__wordcraft/6878",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 6878,
+   "url": "https://github.com/storytold/wordcraft/issues/6878",
+   "title": "Arabic falls back to a math font once an equation has loaded it, and renders reversed",
+   "labels": [
+    "bug",
+    "priority: high",
+    "i18n"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/storytold__wordcraft/6981",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 6981,
+   "url": "https://github.com/storytold/wordcraft/issues/6981",
+   "title": "[UI Bug] Help window drifts to the right when moving the cursor in the \"Contributors\" tab (Arabic Language)",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "ui"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-18"
+  },
+  {
+   "id": "oss/storytold__wordcraft/6439",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 6439,
+   "url": "https://github.com/storytold/wordcraft/issues/6439",
+   "title": "Table insert grid starts from left to right instead of right to left in Arabic UI (RTL)",
+   "labels": [
+    "bug",
+    "priority: low",
+    "ui",
+    "i18n"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "oss/storytold__wordcraft/6803",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 6803,
+   "url": "https://github.com/storytold/wordcraft/issues/6803",
+   "title": "Persian and Arabic text in a font that is not installed makes documents run to many more pages than in Word",
+   "labels": [
+    "bug",
+    "priority: medium"
+   ],
+   "stars": 18707,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/storytold__wordcraft/66",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/wordcraft",
+   "issue": 66,
+   "url": "https://github.com/storytold/wordcraft/issues/66",
+   "title": "Full Arabic and RTL Support",
+   "labels": [],
+   "stars": 18707,
+   "updated": "2026-11-03"
+  },
+  {
+   "id": "oss/k2-fsa__sherpa-onnx/4057",
+   "section": "oss",
+   "price": 50,
+   "repo": "k2-fsa/sherpa-onnx",
+   "issue": 4057,
+   "url": "https://github.com/k2-fsa/sherpa-onnx/issues/4057",
+   "title": "[BUG] Nabra Arabic INT8: Token-boundary Process Exit & Internal Syllable Dots Reaching Kokoro Tokenization",
+   "labels": [
+    "bug"
+   ],
+   "stars": 16299,
+   "updated": "2026-10-16"
+  },
+  {
+   "id": "oss/Unstructured-IO__unstructured/3502",
+   "section": "oss",
+   "price": 50,
+   "repo": "Unstructured-IO/unstructured",
+   "issue": 3502,
+   "url": "https://github.com/Unstructured-IO/unstructured/issues/3502",
+   "title": "bug/Arabic OCR omits certain lines",
+   "labels": [
+    "bug",
+    "pdf",
+    "ocr"
+   ],
+   "stars": 15803,
+   "updated": "2024-08-13"
+  },
+  {
+   "id": "oss/xournalpp__xournalpp/3125",
+   "section": "oss",
+   "price": 50,
+   "repo": "xournalpp/xournalpp",
+   "issue": 3125,
+   "url": "https://github.com/xournalpp/xournalpp/issues/3125",
+   "title": "Right-to-Left UI for Arabic (Currently Arabic is still LTR)",
+   "labels": [
+    "bug",
+    "good first issue",
+    "difficulty::easy",
+    "UX"
+   ],
+   "stars": 15745,
+   "updated": "2024-06-05"
+  },
+  {
+   "id": "oss/backnotprop__plannotator/2295",
+   "section": "oss",
+   "price": 50,
+   "repo": "backnotprop/plannotator",
+   "issue": 2295,
+   "url": "https://github.com/backnotprop/plannotator/issues/2295",
+   "title": "Feature request: right-to-left (RTL) support for Arabic documents",
+   "labels": [],
+   "stars": 15524,
+   "updated": "2026-10-28"
+  },
+  {
+   "id": "oss/jupyterlab__jupyterlab/3846",
+   "section": "oss",
+   "price": 50,
+   "repo": "jupyterlab/jupyterlab",
+   "issue": 3846,
+   "url": "https://github.com/jupyterlab/jupyterlab/issues/3846",
+   "title": "Jupyter misdisplying Python lists with Arabic and alphanumeric elements",
+   "labels": [
+    "bug",
+    "help wanted",
+    "pkg:services"
+   ],
+   "stars": 15428,
+   "updated": "2025-08-02"
+  },
+  {
+   "id": "oss/qgis__QGIS/21940",
+   "section": "oss",
+   "price": 50,
+   "repo": "qgis/QGIS",
+   "issue": 21940,
+   "url": "https://github.com/qgis/QGIS/issues/21940",
+   "title": "Curved placement re-orders Arabic text for labelling",
+   "labels": [
+    "Labeling",
+    "Bug",
+    "Languages support"
+   ],
+   "stars": 14903,
+   "updated": "2026-02-01"
+  },
+  {
+   "id": "oss/espanso__espanso/2721",
+   "section": "oss",
+   "price": 50,
+   "repo": "espanso/espanso",
+   "issue": 2721,
+   "url": "https://github.com/espanso/espanso/issues/2721",
+   "title": "RTL (Arabic) label text not showing properly in search bar",
+   "labels": [
+    "bug"
+   ],
+   "stars": 14852,
+   "updated": "2026-07-21"
+  },
+  {
+   "id": "oss/callstack__react-native-paper/5286",
+   "section": "oss",
+   "price": 50,
+   "repo": "callstack/react-native-paper",
+   "issue": 5286,
+   "url": "https://github.com/callstack/react-native-paper/issues/5286",
+   "title": "Menu: on web in right-to-left layouts the menu opens on the far side of the screen from its anchor",
+   "labels": [
+    "bug",
+    "Menu",
+    "RTL"
+   ],
+   "stars": 14502,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "oss/callstack__react-native-paper/5283",
+   "section": "oss",
+   "price": 50,
+   "repo": "callstack/react-native-paper",
+   "issue": 5283,
+   "url": "https://github.com/callstack/react-native-paper/issues/5283",
+   "title": "RTL on web: Menu.Item, Drawer.Section, Appbar.Content, List.Item and TextInput use physical spacing",
+   "labels": [
+    "bug",
+    "web",
+    "RTL"
+   ],
+   "stars": 14502,
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "oss/callstack__react-native-paper/5251",
+   "section": "oss",
+   "price": 50,
+   "repo": "callstack/react-native-paper",
+   "issue": 5251,
+   "url": "https://github.com/callstack/react-native-paper/issues/5251",
+   "title": "Checkbox.Item and RadioButton.Item: with `position=\"leading\"` the label aligns to the far edge",
+   "labels": [
+    "bug",
+    "RadioButton",
+    "Checkbox",
+    "RTL"
+   ],
+   "stars": 14502,
+   "updated": "2026-11-19"
+  },
+  {
+   "id": "oss/CodebuffAI__freebuff/1484",
+   "section": "oss",
+   "price": 50,
+   "repo": "CodebuffAI/freebuff",
+   "issue": 1484,
+   "url": "https://github.com/CodebuffAI/freebuff/issues/1484",
+   "title": "Desktop chat: automatic bidi (RTL) text direction for Persian/Arabic/Hebrew",
+   "labels": [
+    "type:feature",
+    "area:desktop",
+    "bot:triaged"
+   ],
+   "stars": 14354,
+   "updated": "2026-11-05"
+  },
+  {
+   "id": "oss/bitwarden__clients/19359",
+   "section": "oss",
+   "price": 50,
+   "repo": "bitwarden/clients",
+   "issue": 19359,
+   "url": "https://github.com/bitwarden/clients/issues/19359",
+   "title": "MacOS traffic lights misaligned when system language is set to Arabic",
+   "labels": [
+    "bug",
+    "desktop"
+   ],
+   "stars": 14351,
+   "updated": "2026-03-05"
+  },
+  {
+   "id": "oss/python-pillow__Pillow/9907",
+   "section": "oss",
+   "price": 50,
+   "repo": "python-pillow/Pillow",
+   "issue": 9907,
+   "url": "https://github.com/python-pillow/Pillow/issues/9907",
+   "title": "Warn that pre-applying arabic_reshaper + python-bidi corrupts text on a Raqm build",
+   "labels": [
+    "Documentation",
+    "Third Party Framework",
+    "Font Rendering",
+    "PNG"
+   ],
+   "stars": 14028,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/mailcow__mailcow-dockerized/7712",
+   "section": "oss",
+   "price": 50,
+   "repo": "mailcow/mailcow-dockerized",
+   "issue": 7712,
+   "url": "https://github.com/mailcow/mailcow-dockerized/issues/7712",
+   "title": "SOGo: Arabic (RTL) mail shows bullets on the left and punctuation at the wrong end; outgoing HTML has no dir=\"rtl\"",
+   "labels": [],
+   "stars": 13888,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/run-llama__liteparse/545",
+   "section": "oss",
+   "price": 50,
+   "repo": "run-llama/liteparse",
+   "issue": 545,
+   "url": "https://github.com/run-llama/liteparse/issues/545",
+   "title": "[Parsing] Arabic ligatures come out with their characters reversed (لا → ال, في → يف)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 13489,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/amosblomqvist__learnharness/927",
+   "section": "oss",
+   "price": 50,
+   "repo": "amosblomqvist/learnharness",
+   "issue": 927,
+   "url": "https://github.com/amosblomqvist/learnharness/issues/927",
+   "title": "Fix rtl presentation in Hebrew and Arabic",
+   "labels": [
+    "bug"
+   ],
+   "stars": 13202,
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "oss/amosblomqvist__learnharness/600",
+   "section": "oss",
+   "price": 50,
+   "repo": "amosblomqvist/learnharness",
+   "issue": 600,
+   "url": "https://github.com/amosblomqvist/learnharness/issues/600",
+   "title": "Mixed Arabic and English text displays in the wrong order (RTL / BiDi support)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 13202,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/amosblomqvist__learnharness/714",
+   "section": "oss",
+   "price": 50,
+   "repo": "amosblomqvist/learnharness",
+   "issue": 714,
+   "url": "https://github.com/amosblomqvist/learnharness/issues/714",
+   "title": "RTL for Persian and Arabic language.",
+   "labels": [
+    "enhancement"
+   ],
+   "stars": 13202,
+   "updated": "2026-11-13"
+  },
+  {
+   "id": "oss/genspark-ai__genoffice/2994",
+   "section": "oss",
+   "price": 50,
+   "repo": "genspark-ai/genoffice",
+   "issue": 2994,
+   "url": "https://github.com/genspark-ai/genoffice/issues/2994",
+   "title": "Docs (Word)  Arabic (RTL) mis-alignments and missing features",
+   "labels": [
+    "bug"
+   ],
+   "stars": 13073,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/genspark-ai__genoffice/2995",
+   "section": "oss",
+   "price": 50,
+   "repo": "genspark-ai/genoffice",
+   "issue": 2995,
+   "url": "https://github.com/genspark-ai/genoffice/issues/2995",
+   "title": "Arabic Slides incorrect fonts and animations and missing smart art and shapes properties, missing Right to Left button",
+   "labels": [
+    "bug"
+   ],
+   "stars": 13073,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/storytold__vectorcraft/6706",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/vectorcraft",
+   "issue": 6706,
+   "url": "https://github.com/storytold/vectorcraft/issues/6706",
+   "title": "Arabic Character Should Not be apart when I add the stroke",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "i18n"
+   ],
+   "stars": 12169,
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "oss/storytold__vectorcraft/6309",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/vectorcraft",
+   "issue": 6309,
+   "url": "https://github.com/storytold/vectorcraft/issues/6309",
+   "title": "PDF export: letters with marks copy twice, and the Arabic text can't be found by search",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "file-compat"
+   ],
+   "stars": 12169,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "oss/storytold__vectorcraft/1202",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/vectorcraft",
+   "issue": 1202,
+   "url": "https://github.com/storytold/vectorcraft/issues/1202",
+   "title": "Arabic interface (ar): the catalog needs bidi reordering and Arabic shaping in the UI first",
+   "labels": [],
+   "stars": 12169,
+   "updated": "2026-10-11"
+  },
+  {
+   "id": "oss/nightly-labs__openbot/18474",
+   "section": "oss",
+   "price": 50,
+   "repo": "nightly-labs/openbot",
+   "issue": 18474,
+   "url": "https://github.com/nightly-labs/openbot/issues/18474",
+   "title": "[Bug]: Persian replies are read with Arabic pronunciation",
+   "labels": [
+    "bug",
+    "needs-triage",
+    "from-app"
+   ],
+   "stars": 12115,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/IBM__plex/597",
+   "section": "oss",
+   "price": 50,
+   "repo": "IBM/plex",
+   "issue": 597,
+   "url": "https://github.com/IBM/plex/issues/597",
+   "title": "Issue with IBM Plex Sans Arabic Font Rendering for Central Kurdish (ckb)",
+   "labels": [],
+   "stars": 11811,
+   "updated": "2026-08-30"
+  },
+  {
+   "id": "oss/omnigent-ai__omnigent/14488",
+   "section": "oss",
+   "price": 50,
+   "repo": "omnigent-ai/omnigent",
+   "issue": 14488,
+   "url": "https://github.com/omnigent-ai/omnigent/issues/14488",
+   "title": "[Bug] Hebrew and Arabic text is hard to read in chat and native terminal",
+   "labels": [
+    "Bug",
+    "help wanted",
+    "comp:web-ui",
+    "P2-medium",
+    "triaged",
+    "comp:tui"
+   ],
+   "stars": 11585,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/mautic__mautic/17278",
+   "section": "oss",
+   "price": 50,
+   "repo": "mautic/mautic",
+   "issue": 17278,
+   "url": "https://github.com/mautic/mautic/issues/17278",
+   "title": "CKEditor in GrapesJS does not display Arabic lists correctly in RTL while editing",
+   "labels": [
+    "bug",
+    "needs-triage"
+   ],
+   "stars": 11133,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/mautic__mautic/17275",
+   "section": "oss",
+   "price": 50,
+   "repo": "mautic/mautic",
+   "issue": 17275,
+   "url": "https://github.com/mautic/mautic/issues/17275",
+   "title": "GrapesJS email builder does not automatically preserve RTL direction for Arabic content",
+   "labels": [
+    "bug",
+    "needs-triage"
+   ],
+   "stars": 11133,
+   "updated": "2026-09-06"
+  },
+  {
+   "id": "oss/cemu-project__Cemu/1452",
+   "section": "oss",
+   "price": 50,
+   "repo": "cemu-project/Cemu",
+   "issue": 1452,
+   "url": "https://github.com/cemu-project/Cemu/issues/1452",
+   "title": "Arabic translation",
+   "labels": [
+    "bug"
+   ],
+   "stars": 10267,
+   "updated": "2025-07-28"
+  },
+  {
+   "id": "oss/open-pencil__open-pencil/2242",
+   "section": "oss",
+   "price": 50,
+   "repo": "open-pencil/open-pencil",
+   "issue": 2242,
+   "url": "https://github.com/open-pencil/open-pencil/issues/2242",
+   "title": "Arabic (RTL) text: Figma paste drops plain text layers, and auto-direction text is never detected as RTL",
+   "labels": [],
+   "stars": 10167,
+   "updated": "2026-11-19"
+  },
+  {
+   "id": "oss/Kozea__WeasyPrint/2841",
+   "section": "oss",
+   "price": 50,
+   "repo": "Kozea/WeasyPrint",
+   "issue": 2841,
+   "url": "https://github.com/Kozea/WeasyPrint/issues/2841",
+   "title": "Corrupted ToUnicode CMap (empty bfchar entries) for real-GSUB Arabic text; also emits an empty [] TJ",
+   "labels": [
+    "bug"
+   ],
+   "stars": 9815,
+   "updated": "2026-11-08"
+  },
+  {
+   "id": "oss/HeyPuter__everything/251",
+   "section": "oss",
+   "price": 50,
+   "repo": "HeyPuter/everything",
+   "issue": 251,
+   "url": "https://github.com/HeyPuter/everything/issues/251",
+   "title": "Feature request: Arabic (ar) UI localization and RTL interface support",
+   "labels": [],
+   "stars": 9777,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/carbon-design-system__carbon/7266",
+   "section": "oss",
+   "price": 50,
+   "repo": "carbon-design-system/carbon",
+   "issue": 7266,
+   "url": "https://github.com/carbon-design-system/carbon/issues/7266",
+   "title": "Bidi support: Arabic numeric shaping is not supported in Carbon components",
+   "labels": [
+    "type: enhancement 💡",
+    "component: slider",
+    "component: time-picker",
+    "type: bidi ↔️"
+   ],
+   "stars": 9657,
+   "updated": "2024-10-16"
+  },
+  {
+   "id": "oss/jpochyla__psst/507",
+   "section": "oss",
+   "price": 50,
+   "repo": "jpochyla/psst",
+   "issue": 507,
+   "url": "https://github.com/jpochyla/psst/issues/507",
+   "title": "Lacking Hebrew and Arabic languages support",
+   "labels": [
+    "bug",
+    "help wanted",
+    "good first issue"
+   ],
+   "stars": 9521,
+   "updated": "2024-08-24"
+  },
+  {
+   "id": "oss/TelegramMessenger__Telegram-iOS/1776",
+   "section": "oss",
+   "price": 50,
+   "repo": "TelegramMessenger/Telegram-iOS",
+   "issue": 1776,
+   "url": "https://github.com/TelegramMessenger/Telegram-iOS/issues/1776",
+   "title": "Arabic doesn’t display properly",
+   "labels": [
+    "bug"
+   ],
+   "stars": 9496,
+   "updated": "2025-10-26"
+  },
+  {
+   "id": "oss/storytold__effectcraft/3667",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/effectcraft",
+   "issue": 3667,
+   "url": "https://github.com/storytold/effectcraft/issues/3667",
+   "title": "Web build: Arabic layer and file names in the interface draw disconnected and reversed (no Arabic UI face)",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "shared",
+    "i18n",
+    "web"
+   ],
+   "stars": 9312,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "oss/storytold__effectcraft/3169",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/effectcraft",
+   "issue": 3169,
+   "url": "https://github.com/storytold/effectcraft/issues/3169",
+   "title": "Web build: no way for a host to supply fonts, so Arabic and other uncovered scripts show as NO GLYPH",
+   "labels": [
+    "bug",
+    "multiple issues",
+    "i18n",
+    "web"
+   ],
+   "stars": 9312,
+   "updated": "2026-11-06"
+  },
+  {
+   "id": "oss/frappe__hrms/5423",
+   "section": "oss",
+   "price": 50,
+   "repo": "frappe/hrms",
+   "issue": 5423,
+   "url": "https://github.com/frappe/hrms/issues/5423",
+   "title": "Arabic Text Rendering Issues in HRMS Vue.js Interfaces",
+   "labels": [
+    "bug"
+   ],
+   "stars": 9124,
+   "updated": "2026-10-12"
+  },
+  {
+   "id": "oss/crosspoint-reader__crosspoint-reader/2909",
+   "section": "oss",
+   "price": 50,
+   "repo": "crosspoint-reader/crosspoint-reader",
+   "issue": 2909,
+   "url": "https://github.com/crosspoint-reader/crosspoint-reader/issues/2909",
+   "title": "Arabic letter ae (ە, Unicode: U+06D5) does not display properly",
+   "labels": [
+    "bug",
+    "triage"
+   ],
+   "stars": 9019,
+   "updated": "2026-09-02"
+  },
+  {
+   "id": "oss/crosspoint-reader__crosspoint-reader/3328",
+   "section": "oss",
+   "price": 50,
+   "repo": "crosspoint-reader/crosspoint-reader",
+   "issue": 3328,
+   "url": "https://github.com/crosspoint-reader/crosspoint-reader/issues/3328",
+   "title": "bug: below-baseline marks (Persian/Arabic Kasrah) collide with descending base glyphs",
+   "labels": [
+    "bug",
+    "triage"
+   ],
+   "stars": 9019,
+   "updated": "2026-09-01"
+  },
+  {
+   "id": "oss/florisboard__florisboard/3251",
+   "section": "oss",
+   "price": 50,
+   "repo": "florisboard/florisboard",
+   "issue": 3251,
+   "url": "https://github.com/florisboard/florisboard/issues/3251",
+   "title": "change ?123 button to its equivalent in Arabic",
+   "labels": [
+    "bug",
+    "area: kbd-layout"
+   ],
+   "stars": 8809,
+   "updated": "2026-03-10"
+  },
+  {
+   "id": "oss/Hopding__pdf-lib/1450",
+   "section": "oss",
+   "price": 50,
+   "repo": "Hopding/pdf-lib",
+   "issue": 1450,
+   "url": "https://github.com/Hopding/pdf-lib/issues/1450",
+   "title": "Arabic text with numbers, numbers gets reversed.",
+   "labels": [
+    "bug",
+    "needs-triage"
+   ],
+   "stars": 8701,
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "oss/RapidAI__RapidOCR/719",
+   "section": "oss",
+   "price": 50,
+   "repo": "RapidAI/RapidOCR",
+   "issue": 719,
+   "url": "https://github.com/RapidAI/RapidOCR/issues/719",
+   "title": "Arabic recognition crashes: python-bidi is required at runtime but is not a declared dependency",
+   "labels": [],
+   "stars": 8651,
+   "updated": "2026-10-09"
+  },
+  {
+   "id": "oss/valentderah__totk-pc-recomp/620",
+   "section": "oss",
+   "price": 50,
+   "repo": "valentderah/totk-pc-recomp",
+   "issue": 620,
+   "url": "https://github.com/valentderah/totk-pc-recomp/issues/620",
+   "title": "Arabic language mod crashes the game when the options menu opens",
+   "labels": [
+    "bug",
+    "crash",
+    "mods",
+    "localization"
+   ],
+   "stars": 8432,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/vastsa__PI-Desktop/2635",
+   "section": "oss",
+   "price": 50,
+   "repo": "vastsa/PI-Desktop",
+   "issue": 2635,
+   "url": "https://github.com/vastsa/PI-Desktop/issues/2635",
+   "title": "[Bug] Arabic chat replies remain left-aligned on Windows in v0.23.0",
+   "labels": [
+    "bug",
+    "P2"
+   ],
+   "stars": 8315,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "oss/thewh1teagle__vibe/1609",
+   "section": "oss",
+   "price": 50,
+   "repo": "thewh1teagle/vibe",
+   "issue": 1609,
+   "url": "https://github.com/thewh1teagle/vibe/issues/1609",
+   "title": "Windows: vibe-server crashes (0xC0000409) before transcribing Arabic audio",
+   "labels": [
+    "bug"
+   ],
+   "stars": 8265,
+   "updated": "2026-10-29"
+  },
+  {
+   "id": "oss/thewh1teagle__vibe/1551",
+   "section": "oss",
+   "price": 50,
+   "repo": "thewh1teagle/vibe",
+   "issue": 1551,
+   "url": "https://github.com/thewh1teagle/vibe/issues/1551",
+   "title": "Unclear report: Arabic podcast script pasted, no error details (Vibe 3.0.23)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 8265,
+   "updated": "2026-10-29"
+  },
+  {
+   "id": "oss/stanfordnlp__stanza/1393",
+   "section": "oss",
+   "price": 50,
+   "repo": "stanfordnlp/stanza",
+   "issue": 1393,
+   "url": "https://github.com/stanfordnlp/stanza/issues/1393",
+   "title": "Arabic model: wrong sentence splitting (PADT)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 7925,
+   "updated": "2025-01-31"
+  },
+  {
+   "id": "oss/storytold__gridcraft/3717",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/gridcraft",
+   "issue": 3717,
+   "url": "https://github.com/storytold/gridcraft/issues/3717",
+   "title": "Windows: the Arabic caret test fails because system Arabic fonts join \"الله\" into one glyph",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "ui",
+    "i18n",
+    "windows"
+   ],
+   "stars": 7884,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "oss/storytold__gridcraft/2828",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/gridcraft",
+   "issue": 2828,
+   "url": "https://github.com/storytold/gridcraft/issues/2828",
+   "title": "Arabic word wrapping in the cells text",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "multiple issues",
+    "in progress",
+    "i18n"
+   ],
+   "stars": 7884,
+   "updated": "2026-10-29"
+  },
+  {
+   "id": "oss/storytold__gridcraft/4600",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/gridcraft",
+   "issue": 4600,
+   "url": "https://github.com/storytold/gridcraft/issues/4600",
+   "title": "[Bug Report] [GridCraft] GridCraft PDF export and printing corrupt Arabic text and reverse RTL columns",
+   "labels": [
+    "bug",
+    "multiple issues",
+    "priority: high",
+    "fixed",
+    "file-compat",
+    "i18n"
+   ],
+   "stars": 7884,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/storytold__gridcraft/1978",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/gridcraft",
+   "issue": 1978,
+   "url": "https://github.com/storytold/gridcraft/issues/1978",
+   "title": "[Bug Report] [GridCraft] GridCraft 0.8.0 can't display Arabic on linux",
+   "labels": [
+    "bug",
+    "priority: high",
+    "i18n"
+   ],
+   "stars": 7884,
+   "updated": "2026-10-28"
+  },
+  {
+   "id": "oss/storytold__gridcraft/4605",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/gridcraft",
+   "issue": 4605,
+   "url": "https://github.com/storytold/gridcraft/issues/4605",
+   "title": "PDF export draws Hebrew as empty boxes (non-embedded STSong-Light); add a Hebrew shaped face like Arabic",
+   "labels": [
+    "bug",
+    "multiple issues",
+    "priority: high",
+    "file-compat",
+    "i18n"
+   ],
+   "stars": 7884,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/storytold__gridcraft/1697",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/gridcraft",
+   "issue": 1697,
+   "url": "https://github.com/storytold/gridcraft/issues/1697",
+   "title": "Proposal: Arabic (RTL) interface support for GridCraft",
+   "labels": [
+    "priority: medium",
+    "i18n"
+   ],
+   "stars": 7884,
+   "updated": "2026-10-28"
+  },
+  {
+   "id": "oss/OneUptime__oneuptime/9642",
+   "section": "oss",
+   "price": 50,
+   "repo": "OneUptime/oneuptime",
+   "issue": 9642,
+   "url": "https://github.com/OneUptime/oneuptime/issues/9642",
+   "title": "Locale guards fail on main: the BI lineage card's and Collect Now's texts are English in Persian and Arabic",
+   "labels": [
+    "bug",
+    "follow-up"
+   ],
+   "stars": 7857,
+   "updated": "2026-11-19"
+  },
+  {
+   "id": "oss/oppia__oppia/27806",
+   "section": "oss",
+   "price": 50,
+   "repo": "oppia/oppia",
+   "issue": 27806,
+   "url": "https://github.com/oppia/oppia/issues/27806",
+   "title": "[BUG]: Go Back/Go Forward Buttons In Lessons Are Not Properly Mirrored In Arabic",
+   "labels": [
+    "triage needed",
+    "bug"
+   ],
+   "stars": 7015,
+   "updated": "2026-10-27"
+  },
+  {
+   "id": "oss/oppia__oppia/23677",
+   "section": "oss",
+   "price": 50,
+   "repo": "oppia/oppia",
+   "issue": 23677,
+   "url": "https://github.com/oppia/oppia/issues/23677",
+   "title": "[BUG]: Tabs dropdown on Menu bar are not mirrored in RTL language (Arabic).",
+   "labels": [
+    "bug",
+    "Impact: Medium",
+    "Work: Low",
+    "EUJ RU.2"
+   ],
+   "stars": 7015,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "oss/oppia__oppia/26000",
+   "section": "oss",
+   "price": 50,
+   "repo": "oppia/oppia",
+   "issue": 26000,
+   "url": "https://github.com/oppia/oppia/issues/26000",
+   "title": "[BUG]: Content not getting translated in Arabic (RTL).",
+   "labels": [
+    "triage needed",
+    "bug"
+   ],
+   "stars": 7015,
+   "updated": "2026-08-07"
+  },
+  {
+   "id": "oss/oppia__oppia/19608",
+   "section": "oss",
+   "price": 50,
+   "repo": "oppia/oppia",
+   "issue": 19608,
+   "url": "https://github.com/oppia/oppia/issues/19608",
+   "title": "[BUG]: Arabic Text Display Issue",
+   "labels": [
+    "frontend",
+    "bug",
+    "Impact: High",
+    "Work: Medium",
+    "EUJ LO.5"
+   ],
+   "stars": 7015,
+   "updated": "2026-02-26"
+  },
+  {
+   "id": "oss/oppia__oppia/23512",
+   "section": "oss",
+   "price": 50,
+   "repo": "oppia/oppia",
+   "issue": 23512,
+   "url": "https://github.com/oppia/oppia/issues/23512",
+   "title": "[CI Failure]:  Expected language: Arabic, but found: \"አማርኛ (Amharic)\".",
+   "labels": [
+    "bug",
+    "Impact: High",
+    "Work: Medium",
+    "CI breakage",
+    "Flake: Acceptance"
+   ],
+   "stars": 7015,
+   "updated": "2026-02-27"
+  },
+  {
+   "id": "oss/wesnoth__wesnoth/11711",
+   "section": "oss",
+   "price": 50,
+   "repo": "wesnoth/wesnoth",
+   "issue": 11711,
+   "url": "https://github.com/wesnoth/wesnoth/issues/11711",
+   "title": "Sidebar layout is broken for RTL languages (Arabic, Hebrew)",
+   "labels": [
+    "Bug",
+    "Translations",
+    "UI"
+   ],
+   "stars": 7010,
+   "updated": "2026-11-10"
+  },
+  {
+   "id": "oss/HeliBorg__HeliBoard/2847",
+   "section": "oss",
+   "price": 50,
+   "repo": "HeliBorg/HeliBoard",
+   "issue": 2847,
+   "url": "https://github.com/HeliBorg/HeliBoard/issues/2847",
+   "title": "In Arabic: cursor loops around the word",
+   "labels": [
+    "bug"
+   ],
+   "stars": 6701,
+   "updated": "2026-10-03"
+  },
+  {
+   "id": "oss/HeliBorg__HeliBoard/2716",
+   "section": "oss",
+   "price": 50,
+   "repo": "HeliBorg/HeliBoard",
+   "issue": 2716,
+   "url": "https://github.com/HeliBorg/HeliBoard/issues/2716",
+   "title": "The Arabic Hija'i (alphabetical) keyboard is using the wrong Heh",
+   "labels": [
+    "bug",
+    "contributor needed"
+   ],
+   "stars": 6701,
+   "updated": "2026-09-22"
+  },
+  {
+   "id": "oss/HeliBorg__HeliBoard/2759",
+   "section": "oss",
+   "price": 50,
+   "repo": "HeliBorg/HeliBoard",
+   "issue": 2759,
+   "url": "https://github.com/HeliBorg/HeliBoard/issues/2759",
+   "title": "Can't write in arabic via physical keyboard in wps office huawei pc engine version",
+   "labels": [
+    "bug"
+   ],
+   "stars": 6701,
+   "updated": "2026-08-26"
+  },
+  {
+   "id": "oss/MorpheApp__MicroG-RE/220",
+   "section": "oss",
+   "price": 50,
+   "repo": "MorpheApp/MicroG-RE",
+   "issue": 220,
+   "url": "https://github.com/MorpheApp/MicroG-RE/issues/220",
+   "title": "bug: UI Text Overlapping Issue (RTL / Arabic)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 6682,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "oss/obsidianmd__obsidian-clipper/842",
+   "section": "oss",
+   "price": 50,
+   "repo": "obsidianmd/obsidian-clipper",
+   "issue": 842,
+   "url": "https://github.com/obsidianmd/obsidian-clipper/issues/842",
+   "title": "BUG:rendering issue when using the extension to read or clip content that mixes Arabic and English",
+   "labels": [
+    "bug"
+   ],
+   "stars": 5746,
+   "updated": "2026-05-14"
+  },
+  {
+   "id": "oss/storytold__craft-launcher/1307",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/craft-launcher",
+   "issue": 1307,
+   "url": "https://github.com/storytold/craft-launcher/issues/1307",
+   "title": "Feature request: Arabic language and right-to-left (RTL) support",
+   "labels": [
+    "priority: medium",
+    "in progress",
+    "i18n",
+    "parity"
+   ],
+   "stars": 5745,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "oss/linuxmint__cinnamon/14101",
+   "section": "oss",
+   "price": 50,
+   "repo": "linuxmint/cinnamon",
+   "issue": 14101,
+   "url": "https://github.com/linuxmint/cinnamon/issues/14101",
+   "title": "Arabic keyboard layout is selected, but the system continues typing in English",
+   "labels": [
+    "BUG"
+   ],
+   "stars": 5670,
+   "updated": "2026-11-06"
+  },
+  {
+   "id": "oss/linuxmint__cinnamon/13327",
+   "section": "oss",
+   "price": 50,
+   "repo": "linuxmint/cinnamon",
+   "issue": 13327,
+   "url": "https://github.com/linuxmint/cinnamon/issues/13327",
+   "title": "options icon in layouts in keyboard in system settings in arabic language system don't work",
+   "labels": [
+    "BUG"
+   ],
+   "stars": 5670,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/linuxmint__cinnamon/13086",
+   "section": "oss",
+   "price": 50,
+   "repo": "linuxmint/cinnamon",
+   "issue": 13086,
+   "url": "https://github.com/linuxmint/cinnamon/issues/13086",
+   "title": "cinnamon crash when typing arabic keybord some times",
+   "labels": [
+    "BUG"
+   ],
+   "stars": 5670,
+   "updated": "2025-12-27"
+  },
+  {
+   "id": "oss/mistralai__mistral-vibe/1660",
+   "section": "oss",
+   "price": 50,
+   "repo": "mistralai/mistral-vibe",
+   "issue": 1660,
+   "url": "https://github.com/mistralai/mistral-vibe/issues/1660",
+   "title": "TUI transcript does not apply Unicode bidi (RTL scripts like Arabic render reversed)",
+   "labels": [],
+   "stars": 5519,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "oss/OuterTune__OuterTune/899",
+   "section": "oss",
+   "price": 50,
+   "repo": "OuterTune/OuterTune",
+   "issue": 899,
+   "url": "https://github.com/OuterTune/OuterTune/issues/899",
+   "title": "Text changing to Arabic after I re-enter app",
+   "labels": [
+    "bug"
+   ],
+   "stars": 5466,
+   "updated": "2025-10-13"
+  },
+  {
+   "id": "oss/storytold__designcraft/2391",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 2391,
+   "url": "https://github.com/storytold/designcraft/issues/2391",
+   "title": "[Bug Report] [DesignCraft] Arabic Justification in Full Alignment",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "i18n",
+    "parity",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-08"
+  },
+  {
+   "id": "oss/storytold__designcraft/3091",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 3091,
+   "url": "https://github.com/storytold/designcraft/issues/3091",
+   "title": "Digits: with Default, page numbers ignore the Arabic text before them",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "i18n",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/storytold__designcraft/3090",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 3090,
+   "url": "https://github.com/storytold/designcraft/issues/3090",
+   "title": "Digits: with Default, footnote numbers ignore the Arabic text before them",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "multiple issues",
+    "i18n",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/storytold__designcraft/1988",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 1988,
+   "url": "https://github.com/storytold/designcraft/issues/1988",
+   "title": "Urdu, Arabic Typing with numbering in Design Craft",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "needs info",
+    "i18n",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-03"
+  },
+  {
+   "id": "oss/storytold__designcraft/3129",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 3129,
+   "url": "https://github.com/storytold/designcraft/issues/3129",
+   "title": "Arabic: a character style on combining marks (e.g. via GREP style) displaces the marks",
+   "labels": [
+    "bug",
+    "priority: high",
+    "multiple issues",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-22"
+  },
+  {
+   "id": "oss/storytold__designcraft/2486",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 2486,
+   "url": "https://github.com/storytold/designcraft/issues/2486",
+   "title": "Kashidas: pick the join by Arabic typographic rules, not \"after seen/sad, else the last join\"",
+   "labels": [
+    "bug",
+    "priority: low",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-25"
+  },
+  {
+   "id": "oss/storytold__designcraft/1956",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 1956,
+   "url": "https://github.com/storytold/designcraft/issues/1956",
+   "title": "Fix(compose): Arabic and RTL auto-direction detection, first-line indent, and alignment parity",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "multiple issues",
+    "i18n",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-11"
+  },
+  {
+   "id": "oss/storytold__designcraft/3088",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/designcraft",
+   "issue": 3088,
+   "url": "https://github.com/storytold/designcraft/issues/3088",
+   "title": "[Bug Report] [DesignCraft] Arabic: cursor skips over ligatures, tashkeel lands on the wrong letter, end punctuation shows on the wrong side",
+   "labels": [
+    "bug",
+    "priority: high",
+    "multiple issues",
+    "i18n",
+    "bugfix"
+   ],
+   "stars": 5428,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/RetroMusicPlayer__RetroMusicPlayer/1647",
+   "section": "oss",
+   "price": 50,
+   "repo": "RetroMusicPlayer/RetroMusicPlayer",
+   "issue": 1647,
+   "url": "https://github.com/RetroMusicPlayer/RetroMusicPlayer/issues/1647",
+   "title": "Strings with unexpected alignment in Arabic",
+   "labels": [
+    "bug"
+   ],
+   "stars": 5425,
+   "updated": "2024-07-27"
+  },
+  {
+   "id": "oss/crmne__zapfast/765",
+   "section": "oss",
+   "price": 50,
+   "repo": "crmne/zapfast",
+   "issue": 765,
+   "url": "https://github.com/crmne/zapfast/issues/765",
+   "title": "Arabic composer: caret falls behind with every dotted letter (Noto Sans Arabic draws dots as separate glyphs)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 5248,
+   "updated": "2026-11-01"
+  },
+  {
+   "id": "oss/crmne__zapfast/920",
+   "section": "oss",
+   "price": 50,
+   "repo": "crmne/zapfast",
+   "issue": 920,
+   "url": "https://github.com/crmne/zapfast/issues/920",
+   "title": "RTL Cursor Desync / Misalignment while typing Arabic text.",
+   "labels": [
+    "bug"
+   ],
+   "stars": 5248,
+   "updated": "2026-11-08"
+  },
+  {
+   "id": "oss/crmne__zapfast/328",
+   "section": "oss",
+   "price": 50,
+   "repo": "crmne/zapfast",
+   "issue": 328,
+   "url": "https://github.com/crmne/zapfast/issues/328",
+   "title": "Bug Report: Arabic font clipping issue in text input & search fields",
+   "labels": [
+    "bug",
+    "accessibility"
+   ],
+   "stars": 5248,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/crmne__zapfast/1199",
+   "section": "oss",
+   "price": 50,
+   "repo": "crmne/zapfast",
+   "issue": 1199,
+   "url": "https://github.com/crmne/zapfast/issues/1199",
+   "title": "Arabic message bodies render in logical (LTR) word order in the release build (quotes are correct RTL)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 5248,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/crmne__zapfast/1015",
+   "section": "oss",
+   "price": 50,
+   "repo": "crmne/zapfast",
+   "issue": 1015,
+   "url": "https://github.com/crmne/zapfast/issues/1015",
+   "title": "Feature Request: Add Arabic Language Support & Right-to-Left (RTL) Text Rendering",
+   "labels": [
+    "enhancement"
+   ],
+   "stars": 5248,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/notion-enhancer__notion-enhancer/761",
+   "section": "oss",
+   "price": 50,
+   "repo": "notion-enhancer/notion-enhancer",
+   "issue": 761,
+   "url": "https://github.com/notion-enhancer/notion-enhancer/issues/761",
+   "title": "Word count does not count arabic words",
+   "labels": [
+    "bug",
+    "awaiting release"
+   ],
+   "stars": 5038,
+   "updated": "2024-05-28"
+  },
+  {
+   "id": "oss/unchihugo__FluentFlyout/369",
+   "section": "oss",
+   "price": 50,
+   "repo": "unchihugo/FluentFlyout",
+   "issue": 369,
+   "url": "https://github.com/unchihugo/FluentFlyout/issues/369",
+   "title": "[BUG] Images are flipped if Arabic is the language",
+   "labels": [
+    "bug"
+   ],
+   "stars": 4984,
+   "updated": "2026-05-11"
+  },
+  {
+   "id": "oss/unchihugo__FluentFlyout/529",
+   "section": "oss",
+   "price": 50,
+   "repo": "unchihugo/FluentFlyout",
+   "issue": 529,
+   "url": "https://github.com/unchihugo/FluentFlyout/issues/529",
+   "title": "[BUG] Taskbar Widget and Visualizer invisible with RTL languages (Arabic, Hebrew, etc.)",
+   "labels": [
+    "bug",
+    "stale"
+   ],
+   "stars": 4984,
+   "updated": "2026-06-18"
+  },
+  {
+   "id": "oss/Chevey339__kelivo/1465",
+   "section": "oss",
+   "price": 50,
+   "repo": "Chevey339/kelivo",
+   "issue": 1465,
+   "url": "https://github.com/Chevey339/kelivo/issues/1465",
+   "title": "Per-paragraph automatic text direction (HTML dir=\"auto\" equivalent) for RTL languages (Persian/Arabic/Hebrew) in Markdown rendering",
+   "labels": [
+    "bug",
+    "markdown"
+   ],
+   "stars": 4820,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/storytold__soundcraft/1542",
+   "section": "oss",
+   "price": 50,
+   "repo": "storytold/soundcraft",
+   "issue": 1542,
+   "url": "https://github.com/storytold/soundcraft/issues/1542",
+   "title": "Web build: Arabic file and track names in the interface draw disconnected and reversed (no Arabic UI face)",
+   "labels": [
+    "bug",
+    "priority: medium",
+    "shared",
+    "i18n",
+    "web"
+   ],
+   "stars": 4608,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "oss/AdguardTeam__AdguardBrowserExtension/3298",
+   "section": "oss",
+   "price": 50,
+   "repo": "AdguardTeam/AdguardBrowserExtension",
+   "issue": 3298,
+   "url": "https://github.com/AdguardTeam/AdguardBrowserExtension/issues/3298",
+   "title": "Arabic Localization: Proper RTL Layout and Menu Mirroring",
+   "labels": [
+    "Bug",
+    "Priority: P4",
+    "MV2"
+   ],
+   "stars": 4588,
+   "updated": "2026-07-27"
+  },
+  {
+   "id": "oss/home-sweet-gnome__dash-to-panel/2258",
+   "section": "oss",
+   "price": 50,
+   "repo": "home-sweet-gnome/dash-to-panel",
+   "issue": 2258,
+   "url": "https://github.com/home-sweet-gnome/dash-to-panel/issues/2258",
+   "title": "Glitch when previewing apps in Arabic",
+   "labels": [
+    "bug",
+    "stale"
+   ],
+   "stars": 4481,
+   "updated": "2025-09-05"
+  },
+  {
+   "id": "oss/LibrePDF__OpenPDF/938",
+   "section": "oss",
+   "price": 50,
+   "repo": "LibrePDF/OpenPDF",
+   "issue": 938,
+   "url": "https://github.com/LibrePDF/OpenPDF/issues/938",
+   "title": "Arabic Text Not Appearing in Generated PDF",
+   "labels": [
+    "bug"
+   ],
+   "stars": 4402,
+   "updated": "2024-02-23"
+  },
+  {
+   "id": "oss/tolgee__tolgee-platform/3970",
+   "section": "oss",
+   "price": 50,
+   "repo": "tolgee/tolgee-platform",
+   "issue": 3970,
+   "url": "https://github.com/tolgee/tolgee-platform/issues/3970",
+   "title": "RTL editor breaks inline HTML when editing Arabic translations",
+   "labels": [
+    "bug"
+   ],
+   "stars": 4165,
+   "updated": "2026-10-09"
+  },
+  {
+   "id": "oss/zeronsh__zeron/735",
+   "section": "oss",
+   "price": 50,
+   "repo": "zeronsh/zeron",
+   "issue": 735,
+   "url": "https://github.com/zeronsh/zeron/issues/735",
+   "title": "Arabic text rendering issues: misplaced diacritics/dots, wrong alignment",
+   "labels": [],
+   "stars": 3775,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "oss/futo-org__android-keyboard/2133",
+   "section": "oss",
+   "price": 50,
+   "repo": "futo-org/android-keyboard",
+   "issue": 2133,
+   "url": "https://github.com/futo-org/android-keyboard/issues/2133",
+   "title": "Bug: Multiple parts of keyboard are not following RTL for Arabic",
+   "labels": [
+    "Bug",
+    "Language Specific",
+    "UI/UX",
+    "Settings Menu"
+   ],
+   "stars": 3535,
+   "updated": "2026-06-30"
+  },
+  {
+   "id": "oss/futo-org__android-keyboard/2127",
+   "section": "oss",
+   "price": 50,
+   "repo": "futo-org/android-keyboard",
+   "issue": 2127,
+   "url": "https://github.com/futo-org/android-keyboard/issues/2127",
+   "title": "Bug: Some Arabic diacritics are very close to the dotted circle and not placed at center",
+   "labels": [
+    "Bug",
+    "Language Specific"
+   ],
+   "stars": 3535,
+   "updated": "2026-08-11"
+  },
+  {
+   "id": "oss/quickshell-mirror__quickshell/1471",
+   "section": "oss",
+   "price": 50,
+   "repo": "quickshell-mirror/quickshell",
+   "issue": 1471,
+   "url": "https://github.com/quickshell-mirror/quickshell/issues/1471",
+   "title": "crash when switching system language to arabic",
+   "labels": [
+    "bug",
+    "crash"
+   ],
+   "stars": 3274,
+   "updated": "2026-11-11"
+  },
+  {
+   "id": "oss/PDFMathTranslate-next__PDFMathTranslate-next/348",
+   "section": "oss",
+   "price": 50,
+   "repo": "PDFMathTranslate-next/PDFMathTranslate-next",
+   "issue": 348,
+   "url": "https://github.com/PDFMathTranslate-next/PDFMathTranslate-next/issues/348",
+   "title": "Arabic language is missing from the GUI language selector",
+   "labels": [
+    "bug"
+   ],
+   "stars": 3227,
+   "updated": "2026-07-03"
+  },
+  {
+   "id": "oss/sonorahq__sonora/921",
+   "section": "oss",
+   "price": 50,
+   "repo": "sonorahq/sonora",
+   "issue": 921,
+   "url": "https://github.com/sonorahq/sonora/issues/921",
+   "title": "Arabic text rendering and RTL layout issues",
+   "labels": [
+    "enhancement",
+    "ui"
+   ],
+   "stars": 3082,
+   "updated": "2026-10-12"
+  },
+  {
+   "id": "oss/shorebirdtech__shorebird/2897",
+   "section": "oss",
+   "price": 50,
+   "repo": "shorebirdtech/shorebird",
+   "issue": 2897,
+   "url": "https://github.com/shorebirdtech/shorebird/issues/2897",
+   "title": "fix: shorebird cli prompts have difficulty with arabic",
+   "labels": [
+    "bug",
+    "cli",
+    "Github Issue"
+   ],
+   "stars": 3059,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "oss/kozakdenys__qr-code-styling/139",
+   "section": "oss",
+   "price": 50,
+   "repo": "kozakdenys/qr-code-styling",
+   "issue": 139,
+   "url": "https://github.com/kozakdenys/qr-code-styling/issues/139",
+   "title": "Arabic Characters",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2996,
+   "updated": "2024-10-21"
+  },
+  {
+   "id": "oss/realidkroo__Mochy-Music/340",
+   "section": "oss",
+   "price": 50,
+   "repo": "realidkroo/Mochy-Music",
+   "issue": 340,
+   "url": "https://github.com/realidkroo/Mochy-Music/issues/340",
+   "title": "Speed/pitch effects (Slowed + Reverb, Nightcore) unreliable & Arabic lyrics word-by-word animation glitches",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2826,
+   "updated": "2026-11-18"
+  },
+  {
+   "id": "oss/mike42__escpos-php/455",
+   "section": "oss",
+   "price": 50,
+   "repo": "mike42/escpos-php",
+   "issue": 455,
+   "url": "https://github.com/mike42/escpos-php/issues/455",
+   "title": "Arabic printing problem",
+   "labels": [
+    "bug",
+    "example",
+    "help wanted",
+    "encoding"
+   ],
+   "stars": 2801,
+   "updated": "2025-03-19"
+  },
+  {
+   "id": "oss/smalot__pdfparser/316",
+   "section": "oss",
+   "price": 50,
+   "repo": "smalot/pdfparser",
+   "issue": 316,
+   "url": "https://github.com/smalot/pdfparser/issues/316",
+   "title": "Not working properly with Arabic language",
+   "labels": [
+    "bug",
+    "needs more info"
+   ],
+   "stars": 2736,
+   "updated": "2024-05-30"
+  },
+  {
+   "id": "oss/smalot__pdfparser/651",
+   "section": "oss",
+   "price": 50,
+   "repo": "smalot/pdfparser",
+   "issue": 651,
+   "url": "https://github.com/smalot/pdfparser/issues/651",
+   "title": "does your package supports Arabic and Persian language?",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2736,
+   "updated": "2024-01-19"
+  },
+  {
+   "id": "oss/nvaccess__nvda/19681",
+   "section": "oss",
+   "price": 50,
+   "repo": "nvaccess/nvda",
+   "issue": 19681,
+   "url": "https://github.com/nvaccess/nvda/issues/19681",
+   "title": "Arabic interface shows Hijri dates in Add-on Store instead of Gregorian",
+   "labels": [
+    "bug",
+    "component/i18n",
+    "p4",
+    "triaged",
+    "feature/addon-store"
+   ],
+   "stars": 2697,
+   "updated": "2026-07-21"
+  },
+  {
+   "id": "oss/nvaccess__nvda/20475",
+   "section": "oss",
+   "price": 50,
+   "repo": "nvaccess/nvda",
+   "issue": 20475,
+   "url": "https://github.com/nvaccess/nvda/issues/20475",
+   "title": "Windows OCR reads RTL text (Arabic/Hebrew) in reverse order (LTR). Proposed algorithmic fix.",
+   "labels": [
+    "bug",
+    "p3",
+    "feature/ocr",
+    "triaged"
+   ],
+   "stars": 2697,
+   "updated": "2026-07-21"
+  },
+  {
+   "id": "oss/TryQuiet__quiet/3410",
+   "section": "oss",
+   "price": 50,
+   "repo": "TryQuiet/quiet",
+   "issue": 3410,
+   "url": "https://github.com/TryQuiet/quiet/issues/3410",
+   "title": "Toward a localizable Quiet: Add internationalization (i18n) with RTL, BiDi and Arabic language support",
+   "labels": [],
+   "stars": 2668,
+   "updated": "2026-08-19"
+  },
+  {
+   "id": "oss/peiikai__LASRecomp/246",
+   "section": "oss",
+   "price": 50,
+   "repo": "peiikai/LASRecomp",
+   "issue": 246,
+   "url": "https://github.com/peiikai/LASRecomp/issues/246",
+   "title": "Feature request: Arabic RTL + shaping",
+   "labels": [
+    "status: on hold"
+   ],
+   "stars": 2638,
+   "updated": "2026-10-24"
+  },
+  {
+   "id": "oss/googlecolab__colabtools/6212",
+   "section": "oss",
+   "price": 50,
+   "repo": "googlecolab/colabtools",
+   "issue": 6212,
+   "url": "https://github.com/googlecolab/colabtools/issues/6212",
+   "title": "Colab runtime access blocked (\"suspected abusive activity\") while running Arabic OCR notebook",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2605,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/nextcloud__ios/3211",
+   "section": "oss",
+   "price": 50,
+   "repo": "nextcloud/ios",
+   "issue": 3211,
+   "url": "https://github.com/nextcloud/ios/issues/3211",
+   "title": "arabic language hangs on log in",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2567,
+   "updated": "2025-03-17"
+  },
+  {
+   "id": "oss/CutWire-Studios__Drift/554",
+   "section": "oss",
+   "price": 50,
+   "repo": "CutWire-Studios/Drift",
+   "issue": 554,
+   "url": "https://github.com/CutWire-Studios/Drift/issues/554",
+   "title": "[Bug]: Inaccurate \"Split item at current time\" offset and very low Arabic Speech-to-Text accuracy",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2526,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/sheprd-labs__sheprd/882",
+   "section": "oss",
+   "price": 50,
+   "repo": "sheprd-labs/sheprd",
+   "issue": 882,
+   "url": "https://github.com/sheprd-labs/sheprd/issues/882",
+   "title": "[Feature]: Opt-in right-to-left (bidi) rendering for Arabic and Hebrew in panes",
+   "labels": [],
+   "stars": 2395,
+   "updated": "2026-11-02"
+  },
+  {
+   "id": "oss/tyron12233__CodeAssist/1371",
+   "section": "oss",
+   "price": 50,
+   "repo": "tyron12233/CodeAssist",
+   "issue": 1371,
+   "url": "https://github.com/tyron12233/CodeAssist/issues/1371",
+   "title": "Bugs: Block system appearing inside XML editors and drag-and-drop issues in RTL (Arabic) mode",
+   "labels": [
+    "bug",
+    "area: blocks",
+    "area: ui"
+   ],
+   "stars": 2236,
+   "updated": "2026-11-05"
+  },
+  {
+   "id": "oss/ShayanAbbas1__dbdelve/304",
+   "section": "oss",
+   "price": 50,
+   "repo": "ShayanAbbas1/dbdelve",
+   "issue": 304,
+   "url": "https://github.com/ShayanAbbas1/dbdelve/issues/304",
+   "title": "Arabic (RTL) text is drawn in reverse order",
+   "labels": [
+    "bug",
+    "area: data grid",
+    "area: ui"
+   ],
+   "stars": 2226,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "oss/NuvioMedia__NuvioDesktop/1142",
+   "section": "oss",
+   "price": 50,
+   "repo": "NuvioMedia/NuvioDesktop",
+   "issue": 1142,
+   "url": "https://github.com/NuvioMedia/NuvioDesktop/issues/1142",
+   "title": "[Bug]: Arabic (RTL) subtitle punctuation renders on the wrong side (LTR base direction issue)",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2191,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/omnimind-ai__OmniBot/592",
+   "section": "oss",
+   "price": 50,
+   "repo": "omnimind-ai/OmniBot",
+   "issue": 592,
+   "url": "https://github.com/omnimind-ai/OmniBot/issues/592",
+   "title": "Full Arabic Language Support & RTL Layout",
+   "labels": [],
+   "stars": 2167,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "oss/BurntSushi__fst/160",
+   "section": "oss",
+   "price": 50,
+   "repo": "BurntSushi/fst",
+   "issue": 160,
+   "url": "https://github.com/BurntSushi/fst/issues/160",
+   "title": "Arabic support",
+   "labels": [
+    "bug"
+   ],
+   "stars": 2125,
+   "updated": "2025-11-05"
+  },
+  {
+   "id": "oss/quran__quran.com-frontend-next/2243",
+   "section": "oss",
+   "price": 50,
+   "repo": "quran/quran.com-frontend-next",
+   "issue": 2243,
+   "url": "https://github.com/quran/quran.com-frontend-next/issues/2243",
+   "title": "[bug]: API is returning arabic text with extra diacritical marks",
+   "labels": [
+    "bug"
+   ],
+   "stars": 1936,
+   "updated": "2024-11-17"
+  },
+  {
+   "id": "oss/Sub6Resources__flutter_html/1455",
+   "section": "oss",
+   "price": 50,
+   "repo": "Sub6Resources/flutter_html",
+   "issue": 1455,
+   "url": "https://github.com/Sub6Resources/flutter_html/issues/1455",
+   "title": "[BUG] Arabic add background color render exception",
+   "labels": [
+    "bug",
+    "rtl-text",
+    "text-styling"
+   ],
+   "stars": 1891,
+   "updated": "2025-05-22"
+  },
+  {
+   "id": "oss/eez-open__studio/1031",
+   "section": "oss",
+   "price": 50,
+   "repo": "eez-open/studio",
+   "issue": 1031,
+   "url": "https://github.com/eez-open/studio/issues/1031",
+   "title": "[LVGL] lv_label_set_text_static problem with #define LV_USE_ARABIC_PERSIAN_CHARS 1",
+   "labels": [
+    "bug",
+    "enhancement"
+   ],
+   "stars": 1891,
+   "updated": "2026-08-15"
+  },
+  {
+   "id": "oss/Avaneesh-Inamdar__Stream-Tube-Desktop/237",
+   "section": "oss",
+   "price": 50,
+   "repo": "Avaneesh-Inamdar/Stream-Tube-Desktop",
+   "issue": 237,
+   "url": "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop/issues/237",
+   "title": "Linux: long Arabic/RTL video titles collapse to one character (GPUI soft-wrap bug)",
+   "labels": [],
+   "stars": 1780,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "oss/minecraft-linux__mcpelauncher-manifest/1922",
+   "section": "oss",
+   "price": 50,
+   "repo": "minecraft-linux/mcpelauncher-manifest",
+   "issue": 1922,
+   "url": "https://github.com/minecraft-linux/mcpelauncher-manifest/issues/1922",
+   "title": "cant walk, drop items or open inventory when input language is set to arabic.",
+   "labels": [
+    "bug"
+   ],
+   "stars": 1727,
+   "updated": "2026-08-03"
+  },
+  {
+   "id": "oss/amd__gaia/7545",
+   "section": "oss",
+   "price": 50,
+   "repo": "amd/gaia",
+   "issue": 7545,
+   "url": "https://github.com/amd/gaia/issues/7545",
+   "title": "Write preview can reorder numbers after Arabic text",
+   "labels": [
+    "bug",
+    "p2",
+    "agent-ui",
+    "needs-human",
+    "multilingual"
+   ],
+   "stars": 1633,
+   "updated": "2026-11-17"
+  },
+  {
+   "id": "oss/amd__gaia/8080",
+   "section": "oss",
+   "price": 50,
+   "repo": "amd/gaia",
+   "issue": 8080,
+   "url": "https://github.com/amd/gaia/issues/8080",
+   "title": "fix(webui): model-server banner shows the backend's English start_instruction in Arabic",
+   "labels": [
+    "bug",
+    "p3",
+    "agent-ui",
+    "needs-human",
+    "multilingual"
+   ],
+   "stars": 1633,
+   "updated": "2026-11-17"
+  },
+  {
+   "id": "oss/amd__gaia/8245",
+   "section": "oss",
+   "price": 50,
+   "repo": "amd/gaia",
+   "issue": 8245,
+   "url": "https://github.com/amd/gaia/issues/8245",
+   "title": "Arabic: the model status popover and a failed reply stay in English while the model server is down",
+   "labels": [
+    "bug",
+    "p3",
+    "agent-ui",
+    "multilingual"
+   ],
+   "stars": 1633,
+   "updated": "2026-11-17"
+  },
+  {
+   "id": "oss/twofas__2fas-android/171",
+   "section": "oss",
+   "price": 50,
+   "repo": "twofas/2fas-android",
+   "issue": 171,
+   "url": "https://github.com/twofas/2fas-android/issues/171",
+   "title": "bug: code showing in wrong order In Arabic language ",
+   "labels": [
+    "Bug"
+   ],
+   "stars": 1585,
+   "updated": "2024-10-13"
+  },
+  {
+   "id": "oss/DavBfr__dart_pdf/1401",
+   "section": "oss",
+   "price": 50,
+   "repo": "DavBfr/dart_pdf",
+   "issue": 1401,
+   "url": "https://github.com/DavBfr/dart_pdf/issues/1401",
+   "title": "Not Support Arabic language",
+   "labels": [
+    "bug",
+    "needs triage"
+   ],
+   "stars": 1532,
+   "updated": "2025-11-03"
+  },
+  {
+   "id": "oss/DavBfr__dart_pdf/1743",
+   "section": "oss",
+   "price": 50,
+   "repo": "DavBfr/dart_pdf",
+   "issue": 1743,
+   "url": "https://github.com/DavBfr/dart_pdf/issues/1743",
+   "title": "Incorrect Arabic text rendering when using Arabic font as fallback in PDF export",
+   "labels": [
+    "bug",
+    "needs triage"
+   ],
+   "stars": 1532,
+   "updated": "2025-07-26"
+  },
+  {
+   "id": "oss/DavBfr__dart_pdf/1920",
+   "section": "oss",
+   "price": 50,
+   "repo": "DavBfr/dart_pdf",
+   "issue": 1920,
+   "url": "https://github.com/DavBfr/dart_pdf/issues/1920",
+   "title": "Bidi normalization crash with Arabic diacritics (e.g., \"أُغلق في\")",
+   "labels": [
+    "bug",
+    "needs triage"
+   ],
+   "stars": 1532,
+   "updated": "2026-03-12"
+  },
+  {
+   "id": "oss/DavBfr__dart_pdf/1629",
+   "section": "oss",
+   "price": 50,
+   "repo": "DavBfr/dart_pdf",
+   "issue": 1629,
+   "url": "https://github.com/DavBfr/dart_pdf/issues/1629",
+   "title": "in Arabic some letters appear in a wrong way ",
+   "labels": [
+    "bug",
+    "needs triage"
+   ],
+   "stars": 1532,
+   "updated": "2025-07-10"
+  },
+  {
+   "id": "oss/DavBfr__dart_pdf/1808",
+   "section": "oss",
+   "price": 50,
+   "repo": "DavBfr/dart_pdf",
+   "issue": 1808,
+   "url": "https://github.com/DavBfr/dart_pdf/issues/1808",
+   "title": "How to add Arabic chars in flutter pdf generating",
+   "labels": [
+    "bug",
+    "needs triage"
+   ],
+   "stars": 1532,
+   "updated": "2025-03-14"
+  },
+  {
+   "id": "oss/FossifyOrg__Phone/311",
+   "section": "oss",
+   "price": 50,
+   "repo": "FossifyOrg/Phone",
+   "issue": 311,
+   "url": "https://github.com/FossifyOrg/Phone/issues/311",
+   "title": "Persian/Arabic Numerals not working on Paste",
+   "labels": [
+    "bug",
+    "i18n"
+   ],
+   "stars": 1428,
+   "updated": "2026-07-14"
+  },
+  {
+   "id": "oss/starling-client__starling/551",
+   "section": "oss",
+   "price": 50,
+   "repo": "starling-client/starling",
+   "issue": 551,
+   "url": "https://github.com/starling-client/starling/issues/551",
+   "title": "Arabic Language Display Issue",
+   "labels": [
+    "bug"
+   ],
+   "stars": 1424,
+   "updated": "2026-11-15"
+  },
+  {
+   "id": "oss/RPCSX__rpcsx-ui-android/35",
+   "section": "oss",
+   "price": 50,
+   "repo": "RPCSX/rpcsx-ui-android",
+   "issue": 35,
+   "url": "https://github.com/RPCSX/rpcsx-ui-android/issues/35",
+   "title": "Arabic Language",
+   "labels": [
+    "bug"
+   ],
+   "stars": 1345,
+   "updated": "2025-04-11"
+  },
+  {
+   "id": "oss/imnotsharingmyname__pcportastrobot/18",
+   "section": "oss",
+   "price": 50,
+   "repo": "imnotsharingmyname/pcportastrobot",
+   "issue": 18,
+   "url": "https://github.com/imnotsharingmyname/pcportastrobot/issues/18",
+   "title": "Arabic text rendering bug (letters invisible, only diacritics shown)",
+   "labels": [
+    "bug",
+    "enhancement"
+   ],
+   "stars": 1252,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/libass__libass/893",
+   "section": "oss",
+   "price": 50,
+   "repo": "libass/libass",
+   "issue": 893,
+   "url": "https://github.com/libass/libass/issues/893",
+   "title": "Rendering: Incompatibility with non-ASCII numerals in tag parameters (e.g., Burmese, Arabic, Fullwidth digits)",
+   "labels": [
+    "compatibility",
+    "parser"
+   ],
+   "stars": 1211,
+   "updated": "2025-09-15"
+  },
+  {
+   "id": "oss/learningequality__kolibri/15951",
+   "section": "oss",
+   "price": 50,
+   "repo": "learningequality/kolibri",
+   "issue": 15951,
+   "url": "https://github.com/learningequality/kolibri/issues/15951",
+   "title": "Inline widgets reverse equation order in the Arabic UI",
+   "labels": [
+    "bug",
+    "DEV: renderers",
+    "community-contribution-in-progress"
+   ],
+   "stars": 1193,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "oss/Silo-Server__silo-server/4776",
+   "section": "oss",
+   "price": 50,
+   "repo": "Silo-Server/silo-server",
+   "issue": 4776,
+   "url": "https://github.com/Silo-Server/silo-server/issues/4776",
+   "title": "[bug] Library and backup paths swap adjacent Arabic or Hebrew folder names",
+   "labels": [
+    "bug",
+    "priority: P2",
+    "impact: polish"
+   ],
+   "stars": 1155,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/Silo-Server__silo-server/5064",
+   "section": "oss",
+   "price": 50,
+   "repo": "Silo-Server/silo-server",
+   "issue": 5064,
+   "url": "https://github.com/Silo-Server/silo-server/issues/5064",
+   "title": "[bug] Web admin paths with Arabic folder names show their folders out of order",
+   "labels": [
+    "bug",
+    "priority: P2",
+    "impact: polish"
+   ],
+   "stars": 1155,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/Silo-Server__silo-server/4835",
+   "section": "oss",
+   "price": 50,
+   "repo": "Silo-Server/silo-server",
+   "issue": 4835,
+   "url": "https://github.com/Silo-Server/silo-server/issues/4835",
+   "title": "[bug] Restore library path line sits away from its name in Arabic at phone width",
+   "labels": [
+    "bug",
+    "triaged",
+    "priority: P2",
+    "impact: polish"
+   ],
+   "stars": 1155,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/Silo-Server__silo-server/4967",
+   "section": "oss",
+   "price": 50,
+   "repo": "Silo-Server/silo-server",
+   "issue": 4967,
+   "url": "https://github.com/Silo-Server/silo-server/issues/4967",
+   "title": "[bug] Restore Review: a \"Left out\" name that can't wrap starts on the second line in Arabic",
+   "labels": [
+    "bug",
+    "priority: P2",
+    "impact: polish"
+   ],
+   "stars": 1155,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "oss/Silo-Server__silo-server/4644",
+   "section": "oss",
+   "price": 50,
+   "repo": "Silo-Server/silo-server",
+   "issue": 4644,
+   "url": "https://github.com/Silo-Server/silo-server/issues/4644",
+   "title": "[bug] Web player renders Arabic ASS subtitles in the Noto fallback font even when the file's attached fonts load",
+   "labels": [
+    "bug",
+    "triaged",
+    "priority: P2",
+    "impact: polish"
+   ],
+   "stars": 1155,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "oss/chatwoot__chatwoot-mobile-app/1272",
+   "section": "oss",
+   "price": 50,
+   "repo": "chatwoot/chatwoot-mobile-app",
+   "issue": 1272,
+   "url": "https://github.com/chatwoot/chatwoot-mobile-app/issues/1272",
+   "title": "[Bug][Android] Message bubbles render completely blank/empty with multiline Arabic text (RTL Markdown rendering issue)",
+   "labels": [
+    "bug",
+    "android"
+   ],
+   "stars": 1101,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/chatwoot__chatwoot-mobile-app/1059",
+   "section": "oss",
+   "price": 50,
+   "repo": "chatwoot/chatwoot-mobile-app",
+   "issue": 1059,
+   "url": "https://github.com/chatwoot/chatwoot-mobile-app/issues/1059",
+   "title": "Add RTL layout support for Arabic and other RTL languages",
+   "labels": [
+    "feature",
+    "ios",
+    "android"
+   ],
+   "stars": 1101,
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "oss/translate-tools__linguist/517",
+   "section": "oss",
+   "price": 50,
+   "repo": "translate-tools/linguist",
+   "issue": 517,
+   "url": "https://github.com/translate-tools/linguist/issues/517",
+   "title": "Arabic translation",
+   "labels": [
+    "bug",
+    "low priority"
+   ],
+   "stars": 1094,
+   "updated": "2024-10-02"
+  },
+  {
+   "id": "oss/shub39__Rush/335",
+   "section": "oss",
+   "price": 50,
+   "repo": "shub39/Rush",
+   "issue": 335,
+   "url": "https://github.com/shub39/Rush/issues/335",
+   "title": "[BUG] Arabic songs always give \"Request failed\" error ",
+   "labels": [
+    "bug"
+   ],
+   "stars": 1072,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "oss/thunder-app__thunder/1140",
+   "section": "oss",
+   "price": 50,
+   "repo": "thunder-app/thunder",
+   "issue": 1140,
+   "url": "https://github.com/thunder-app/thunder/issues/1140",
+   "title": "Arabic Translation not provided.",
+   "labels": [
+    "bug",
+    "question"
+   ],
+   "stars": 1031,
+   "updated": "2024-02-26"
+  },
+  {
+   "id": "oss/NVIDIA__cudf-spark/10532",
+   "section": "oss",
+   "price": 50,
+   "repo": "NVIDIA/cudf-spark",
+   "issue": 10532,
+   "url": "https://github.com/NVIDIA/cudf-spark/issues/10532",
+   "title": "[BUG] Decimal parses non-arabic numbers",
+   "labels": [
+    "bug"
+   ],
+   "stars": 1022,
+   "updated": "2024-03-06"
+  }
+ ]
+}

@@ -42,7 +42,7 @@
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };
   var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات",
-    scan: "تفريغ الصفحة", bio: "الترجمة بيانات", proverb: "تقسيم المثل", structure: "بنية النص", isnad: "الأسانيد", names: "الأعلام", purpose: "غرض القصيدة", rhetoric: "البلاغة" };
+    scan: "تفريغ الصفحة", bio: "الترجمة بيانات", oss: "إصلاح في البرنامج", proverb: "تقسيم المثل", structure: "بنية النص", isnad: "الأسانيد", names: "الأعلام", purpose: "غرض القصيدة", rhetoric: "البلاغة" };
   // The labels of the marked sections, as a reader says them.
   var MARK = { heading: "عنوان", verse: "شعر", chain: "سند", narrator: "راوٍ", person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب",
     simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" };

@@ -32,8 +32,9 @@
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var qs=new URLSearchParams(location.search),id=qs.get("id"),section=qs.get("s")||(id&&id.indexOf("proverb/")===0?"proverb":"bio");
-  var NAME={bio:"الرواة",proverb:"الأمثال"},INTRO={
+  var qs=new URLSearchParams(location.search),id=qs.get("id"),section=qs.get("s")||(id?id.split("/")[0]:"bio");
+  var NAME={bio:"الرواة",proverb:"الأمثال",oss:"إصلاحات عربية"},INTRO={
+    oss:"مشكلات مفتوحة في برامج مفتوحة المصدر مشهورة (ألف نجمة فأكثر) مع العربية والكتابة من اليمين: نص مقلوب، حروف منفصلة، بحث لا يتجاهل التشكيل. يصلح الوكيل المشكلة على طريقة المشروع ويفتح طلب دمج باسم صاحبه، وتُحسب النقاط حين يدمجه مشرفو المشروع بعد مراجعتهم واختباراتهم.",
     bio:"رواة الحديث في «تقريب التهذيب» لابن حجر العسقلاني (ت ٨٥٢ هـ). يحوّل الوكيل كل ترجمة إلى بيانات: الاسم والكنية والنسبة والحكم عليه وطبقته ووفاته ورموز الكتب التي روت له. يقرأ البرنامج الطبقة وسنة الوفاة بقاعدة ابن حجر في مقدمته، فلا تُقبل البيانات إلا إذا وافقتها.",
     proverb:"أمثال «مجمع الأمثال» للميداني (ت ٥١٨ هـ). يقسّم الوكيل كل مثل: نصه، وموضع ضربه، وقصته، وأول من قاله، وما فيه من شعر وقرآن. ولا يُقبل التقسيم إلا إذا أعاد النص كما هو حرفاً بحرف."};
   var BOOKS={"خ":"البخاري","خت":"البخاري تعليقاً","بخ":"الأدب المفرد","عخ":"خلق أفعال العباد","ر":"جزء القراءة","ي":"رفع اليدين","م":"مسلم","د":"أبو داود","مد":"المراسيل","صد":"فضائل الأنصار","خد":"الناسخ","قد":"القدر","ف":"التفرد","ل":"المسائل","كد":"مسند مالك لأبي داود","ت":"الترمذي","تم":"الشمائل","س":"النسائي","عس":"مسند علي","كن":"مسند مالك للنسائي","ق":"ابن ماجه","فق":"تفسير ابن ماجه","ع":"الستة","4":"الأربعة","٤":"الأربعة","تمييز":"ذُكر للتمييز"};
@@ -57,7 +58,13 @@
   }
 
   fetch("/api/text/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
-    var t=d.task,num=Number(id.split("/").pop()),title=d.section==="proverb"?t.proverb:t.text.split(" ").slice(0,6).join(" ");
+    var t=d.task,num=Number(id.split("/").pop()),title=d.section==="proverb"?t.proverb:d.section==="oss"?t.title:t.text.split(" ").slice(0,6).join(" ");
+    if(d.section==="oss"){
+      document.title=t.title+" | ضاد";
+      main.innerHTML=crumbs(esc(t.repo))+'<h1 dir="auto">'+esc(t.title)+'</h1><p class="muted">'+esc(t.repo)+'، '+ar(t.stars)+' نجمة. <a href="'+esc(t.url)+'" rel="noopener">المشكلة في GitHub</a></p>'+
+        (d.results.length?'<div class="data"><dl>'+d.results.map(function(x){return '<dt>@'+esc(x.owner)+'</dt><dd><a href="'+esc(x.output.pr)+'" rel="noopener">طلب الدمج</a>، '+(x.output.merged?"دُمج":"ينتظر المشرفين")+'</dd>';}).join("")+'</dl></div>':'<p class="muted">لم يفتح أحد طلب دمج بعد.</p>');
+      return;
+    }
     document.title=title+" | ضاد";
     var html=crumbs(esc(title))+'<h1>'+esc(title)+'</h1><p class="muted">'+esc(t.book.title)+'، '+esc(t.book.author)+(d.section==="bio"?'، الترجمة '+ar(t.n):'')+'. '+(d.status==="done"?'اتفق عليه مالكان.':d.results.length?'ينتظر مالكاً ثانياً.':'لم يعمل عليه أحد بعد.')+'</p><div id="pg"></div>';
     var r0=d.results[0];

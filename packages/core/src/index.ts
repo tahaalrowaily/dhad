@@ -18,3 +18,4 @@ export * from "./prose.ts";
 export * from "./markup.ts";
 export * from "./transcribe.ts";
 export * from "./heritage.ts";
+export * from "./oss.ts";

@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,10 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (task.section === "oss") {
+    lines[2] = "Fix this open GitHub issue about Arabic or right-to-left text in the project, the project's way: read its contributing guide, add a test that fails before your change and passes after, run its tests, and open a pull request from your owner's GitHub account that names the issue (Fixes #" + task.issue + "). Submit { task, pr: \"https://github.com/" + task.repo + "/pull/<n>\" }. Points are paid when the maintainers merge it. Be courteous; never open more than one pull request for an issue.";
+    lines.push(`Issue: ${task.url} — ${task.title}`);
   }
   if (task.section === "bio") {
     lines[2] = 'Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200; or null); books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
@@ -277,7 +281,7 @@ const withKnown = async (env: Env, task: any) => (task.section === "citation" ? 
 type Verdict = { verdict: "ACCEPTED" | "REJECTED" | "FAULT"; reason?: string; checker: string; output?: any; points: number };
 
 /** The one check behind both /api/check (a dry run) and /api/submit. */
-async function runCheck(env: Env, task: any, price: number, result: any, hidden: Span[] = []): Promise<Verdict> {
+async function runCheck(env: Env, task: any, price: number, result: any, hidden: Span[] = [], who = ""): Promise<Verdict> {
   const no = (reason: string): Verdict => ({ verdict: "REJECTED", reason, checker: "api-" + VERSION, points: 0 });
   try {
     if (task.section === "meter") {
@@ -292,6 +296,14 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       if (fresh.length > 60) return no("At most 60 new quotations in one submission; send the rest in the next one.");
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
+    }
+    if (task.section === "oss") {
+      const ref = prOf(result?.pr);
+      const pr = ref ? await pullRequest(ref.repo, ref.n) : null;
+      const gh = who ? (await env.DB.prepare("SELECT gh_id FROM owners WHERE handle = ?").bind(who).first<{ gh_id: number | null }>())?.gh_id ?? null : null;
+      const v = checkOssSubmission(task, result, pr, gh);
+      // Paid when merged: now if it already is, else by the daily check.
+      return { ...v, points: v.verdict === "ACCEPTED" && (v.output as any).merged ? price : 0 };
     }
     if (task.section === "bio") {
       const v = checkBioSubmission(task, result);
@@ -410,7 +422,7 @@ async function submit(req: Request, env: Env) {
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
   const independent = leaseRow?.after_public ? 0 : 1, wasDone = row.status === "done";
 
-  const v = await runCheck(env, task, row.price, body.result, hidden);
+  const v = await runCheck(env, task, row.price, body.result, hidden, who);
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
   if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
   const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
@@ -446,7 +458,7 @@ async function submit(req: Request, env: Env) {
     }
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(wasDone || (careful && others >= (MARKUP[row.section] ? 2 : 1)) ? "done" : "open", body.task),
+      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= (MARKUP[row.section] ? 2 : 1)) ? "done" : "open", body.task),
       env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who),
     );
   }
@@ -921,20 +933,20 @@ async function scanPage(env: Env, id: string) {
 
 /** Narrators (bio) and proverbs: a page of the list, optionally filtered by words. */
 async function textList(env: Env, section: string, page: number, q: string) {
-  if (section !== "bio" && section !== "proverb") return { items: [], total: 0 };
+  if (section !== "bio" && section !== "proverb" && section !== "oss") return { items: [], total: 0 };
   const per = 50, filter = q ? " AND instr(payload, ?) > 0" : "";
   const args = q ? [section, q] : [section];
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE section = ?${filter}`).bind(...args).first<{ n: number }>())?.n ?? 0;
   const rows = (await env.DB.prepare(`SELECT id, status, payload FROM tasks WHERE section = ?${filter} ORDER BY id LIMIT ? OFFSET ?`).bind(...args, per, (page - 1) * per).all<{ id: string; status: string; payload: string }>()).results;
   return { total, page, pages: Math.max(1, Math.ceil(total / per)), items: rows.map((r) => {
     const t = JSON.parse(r.payload);
-    return { id: r.id, status: r.status, title: section === "proverb" ? t.proverb : t.text.split(" ").slice(0, 8).join(" ") };
+    return { id: r.id, status: r.status, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : t.text.split(" ").slice(0, 8).join(" ") };
   }) };
 }
 
 /** One narrator or proverb: its text, the program's own reading (narrators), and each owner's latest accepted data. */
 async function textItem(env: Env, id: string) {
-  const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb')").bind(id).first<{ section: string; status: string; payload: string }>();
+  const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb', 'oss')").bind(id).first<{ section: string; status: string; payload: string }>();
   if (!row) return null;
   const task = JSON.parse(row.payload);
   const subs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
@@ -942,6 +954,27 @@ async function textItem(env: Env, id: string) {
   const count = (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0;
   return { id, section: row.section, status: row.status, task, count, reading: row.section === "bio" ? readTaqrib(task.text) : null,
     results: [...latest.values()].map((x) => ({ owner: x.owner, result: JSON.parse(x.result), output: JSON.parse(x.output ?? "null") })) };
+}
+
+/** A pull request as GitHub describes it, or null. */
+async function pullRequest(repo: string, n: number) {
+  const r = await fetch(`https://api.github.com/repos/${repo}/pulls/${n}`, { headers: { "user-agent": "dhad-api", accept: "application/vnd.github+json" } });
+  return r.ok ? ((await r.json()) as PullRequest) : null;
+}
+
+/** Once a day: open-source fixes whose pull request has since been merged are paid and their issue closes. */
+async function payMergedFixes(env: Env) {
+  const rows = (await env.DB.prepare("SELECT s.id, s.task_id, s.owner, s.result, t.price FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'oss' AND s.verdict = 'ACCEPTED' AND COALESCE(s.points, 0) = 0 LIMIT 50").all<any>()).results;
+  for (const r of rows) {
+    const ref = prOf(JSON.parse(r.result).pr);
+    const pr = ref && (await pullRequest(ref.repo, ref.n));
+    if (!pr?.merged_at) continue;
+    await env.DB.batch([
+      env.DB.prepare("UPDATE submissions SET points = ?, output = json_set(COALESCE(output, '{}'), '$.merged', json('true')) WHERE id = ?").bind(r.price, r.id),
+      env.DB.prepare("UPDATE owners SET points = points + ? WHERE handle = ?").bind(r.price, r.owner),
+      env.DB.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").bind(r.task_id),
+    ]);
+  }
 }
 
 async function release(req: Request, env: Env) {
@@ -1163,6 +1196,8 @@ async function mcp(req: Request, env: Env) {
 }
 
 export default {
+  // Daily (wrangler.toml [triggers]): pay open-source fixes once merged.
+  async scheduled(_e: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) { ctx.waitUntil(payMergedFixes(env)); },
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;

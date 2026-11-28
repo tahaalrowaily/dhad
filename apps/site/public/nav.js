@@ -6,7 +6,7 @@
   // Which library section a page belongs to (an item page counts as its section).
   var LIB = { "/browse": "diwans", "/poem": "diwans", "/books": "books", "/part": "books", "/dictionaries": "dicts", "/entry": "dicts", "/slips": "slips", "/sources": "sources", "/scan": "scans" };
   // The narrators and proverbs share one page, told apart by ?s= or by the item's id.
-  if (path === "/text") LIB["/text"] = /proverb/.test(location.search) ? "proverbs" : "narrators";
+  if (path === "/text") LIB["/text"] = /proverb/.test(location.search) ? "proverbs" : /oss/.test(location.search) ? "oss" : "narrators";
   var lib = LIB[path] || null;
   var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/" || path === "/index" ? "home" : "";
   var home = main === "home";
@@ -25,6 +25,7 @@
     { id: "narrators", href: "/text.html?s=bio", label: "الرواة" },
     { id: "proverbs", href: "/text.html?s=proverb", label: "الأمثال" },
     { id: "scans", href: "/scan.html", label: "مطبوعات مصوّرة" },
+    { id: "oss", href: "/text.html?s=oss", label: "إصلاحات عربية" },
     { id: "slips", href: "/slips.html", label: "أخطاء محتملة" },
     { id: "sources", href: "/sources.html", label: "اقترح مصدراً" },
   ];

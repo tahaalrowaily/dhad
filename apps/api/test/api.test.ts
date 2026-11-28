@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -277,4 +277,27 @@ test("owners follow their GitHub id: a rename keeps the record, and a newcomer o
   await as("squatter-token");
   const fresh = db.prepare("SELECT points, gh_id FROM owners WHERE handle = 'tester'").get() as any;
   assert.deepEqual({ ...fresh }, { points: 0, gh_id: 3 });
+});
+
+test("disputes: today's checker runs first; a result it refuses is taken back at once", async () => {
+  const as = (tok: string, body: any) => worker.fetch(new Request("https://api.test/api/disputes", { method: "POST", headers: { authorization: "Bearer " + tok, "content-type": "application/json" }, body: JSON.stringify(body) }), env);
+  assert.equal((await as("other-token", { task: "meter/example-02", note: "short" })).status, 400);
+  const open = await (await as("other-token", { task: "meter/example-02", note: "The second half is quoted differently in another edition.", evidence: "https://example.org/scan" })).json() as any;
+  assert.equal(open.status, "open");
+  assert.equal((await as("other-token", { task: "meter/example-02", note: "The second half is quoted differently in another edition." })).status, 409);
+
+  // A stored result that today's checker refuses (as if an older checker had let it through).
+  const sub = db.prepare("SELECT id, owner, result FROM submissions WHERE task_id = 'meter/example-02' AND verdict = 'ACCEPTED'").get() as any;
+  const r = JSON.parse(sub.result); r.meter = "kamil";
+  db.prepare("UPDATE submissions SET result = ? WHERE id = ?").run(JSON.stringify(r), sub.id);
+  const before = (db.prepare("SELECT points FROM owners WHERE handle = ?").get(sub.owner) as any).points;
+  const upheld = await (await as("squatter-token", { task: "meter/example-02", note: "This poem is on al-tawil, not al-kamil; the checker says so too." })).json() as any;
+  assert.equal(upheld.status, "upheld");
+  const taken = db.prepare("SELECT verdict, reason FROM submissions WHERE id = ?").get(sub.id) as any;
+  assert.equal(taken.verdict, "REJECTED");
+  assert.match(taken.reason, /^Taken back after a dispute/);
+  assert.equal((db.prepare("SELECT points FROM owners WHERE handle = ?").get(sub.owner) as any).points, before - 10);
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'meter/example-02'").get() as any).status, "open");
+  const list = await (await call("/api/disputes?task=meter/example-02")).json() as any;
+  assert.deepEqual(list.disputes.map((d: any) => d.status), ["upheld", "open"]);
 });

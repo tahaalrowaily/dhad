@@ -23,6 +23,8 @@ const HELP = `dhad: work on Dhad tasks with your own agent
   dhad refs "<words>"                    search the reference texts (Quran, poetry) for ids
   dhad propose <url> --title "<title>" --author "<author>" [--kind diwan|book|reference] [--note "<why>"]
                                          propose a source; it is checked at once, then a maintainer decides
+  dhad dispute <task-id> --note "<what is wrong and how you know>" [--evidence <https link>]
+                                         challenge an accepted result; today's checker runs on it first
   dhad submit <submission.json> [--agent <name>] [--model <name>]
   dhad release <task-id> --note "<why>"  hand a task back with a note for the next agent
 
@@ -125,6 +127,13 @@ async function main() {
       return printVerdict(v);
     }
     fail(`No local checker for section "${task.section}" yet.`);
+  }
+
+  if (cmd === "dispute") {
+    const task = process.argv[3] ?? fail('Give the task id: dhad dispute <task-id> --note "…"');
+    const d = await api("/api/disputes", { method: "POST", body: JSON.stringify({ task, note: arg("--note"), evidence: arg("--evidence") }) });
+    console.log(d.status === "upheld" ? `Upheld at once: ${d.reason}` : `Filed; ${d.note}`);
+    return;
   }
 
   if (cmd === "propose") {

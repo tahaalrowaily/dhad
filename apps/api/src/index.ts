@@ -268,8 +268,8 @@ async function submit(req: Request, env: Env) {
   const careful = !spot || spot.caught * 2 >= spot.hidden;
 
   const stmts = [
-    env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null),
+    env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null, v.verdict === "ACCEPTED" ? v.points : 0),
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
@@ -373,7 +373,49 @@ async function quality(env: Env) {
   const spot = await env.DB.prepare("SELECT COUNT(*) AS audits, COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits").first();
   const slips = (await env.DB.prepare("SELECT kind, class, COUNT(*) AS n FROM slips GROUP BY kind, class").all()).results;
   const proposals = (await env.DB.prepare("SELECT status, COUNT(*) AS n FROM proposals GROUP BY status").all()).results;
-  return { bySection, reasons, checkers, spot, slips, proposals };
+  const disputes = (await env.DB.prepare("SELECT status, COUNT(*) AS n FROM disputes GROUP BY status").all()).results;
+  return { bySection, reasons, checkers, spot, slips, proposals, disputes };
+}
+
+/** Statements that take back an accepted result: its points, its accepted count, and the task reopened. */
+function revokeStatements(env: Env, sub: { id: number; owner: string; task_id: string }, points: number, why: string): D1Prepared[] {
+  return [
+    env.DB.prepare("UPDATE submissions SET verdict = 'REJECTED', reason = ? WHERE id = ?").bind(`Taken back after a dispute: ${why}`.slice(0, 500), sub.id),
+    env.DB.prepare("UPDATE owners SET points = MAX(0, points - ?), accepted = MAX(0, accepted - 1) WHERE handle = ?").bind(points, sub.owner),
+    env.DB.prepare("UPDATE tasks SET status = 'open' WHERE id = ?").bind(sub.task_id),
+  ];
+}
+
+/**
+ * A challenge to the latest accepted result of a task. Today's checker runs on it first; if it no longer
+ * passes, the challenge is upheld at once. Otherwise it waits for a maintainer.
+ */
+async function dispute(req: Request, env: Env) {
+  const who = await owner(req, env);
+  if (who instanceof Response) return who;
+  const body = (await req.json().catch(() => null)) as any;
+  const note = String(body?.note ?? "").trim(), evidence = String(body?.evidence ?? "").trim();
+  if (!body?.task || note.length < 20) return bad("Send { task, note, evidence? } with a note of at least 20 characters: what is wrong, and how you know.");
+  if (evidence && !/^https:\/\//.test(evidence)) return bad("Evidence must be an https link.");
+  const sub = await env.DB.prepare("SELECT id, owner, task_id, result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(body.task).first<{ id: number; owner: string; task_id: string; result: string }>();
+  if (!sub) return bad("This task has no accepted result to challenge.", 404);
+  const dup = await env.DB.prepare("SELECT id FROM disputes WHERE submission_id = ? AND owner = ? AND status = 'open'").bind(sub.id, who).first();
+  if (dup) return bad("You already have an open challenge on this result.", 409);
+  const row = await env.DB.prepare("SELECT payload, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; price: number }>();
+  const task = JSON.parse(row!.payload);
+  // The re-check: today's checker, with nothing hidden.
+  const v = await runCheck(env, task, row!.price, JSON.parse(sub.result));
+  const upheld = v.verdict === "REJECTED";
+  const stmts = [env.DB.prepare("INSERT INTO disputes (task_id, submission_id, owner, note, evidence, status, resolution, resolved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(body.task, sub.id, who, note.slice(0, 2000), evidence.slice(0, 500) || null, upheld ? "upheld" : "open", upheld ? `Today's checker (${v.checker}) refuses it: ${v.reason}` : null, upheld ? new Date().toISOString().replace("T", " ").slice(0, 19) : null)];
+  if (upheld) {
+    // The points it was given (kept since migration 0008); older results are worked out again.
+    const accepted = await env.DB.prepare("SELECT output, points FROM submissions WHERE id = ?").bind(sub.id).first<{ output: string | null; points: number | null }>();
+    const points = accepted?.points ?? (task.section === "citation" ? citationPoints(JSON.parse(accepted?.output ?? "[]"), row!.price) : row!.price);
+    stmts.push(...revokeStatements(env, sub, points, v.reason ?? "today's checker refuses it"));
+  }
+  await env.DB.batch(stmts);
+  return json({ status: upheld ? "upheld" : "open", ...(upheld ? { reason: v.reason } : { note: "Today's checker still accepts this result; a maintainer will look at your evidence." }) });
 }
 
 async function release(req: Request, env: Env) {
@@ -584,7 +626,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p.startsWith("/api/owner/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p.startsWith("/api/owner/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -595,6 +637,13 @@ export default {
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
       if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
+      if (p === "/api/disputes" && req.method === "POST") return dispute(req, env);
+      if (p === "/api/disputes") {
+        const task = url.searchParams.get("task");
+        const r = await env.DB.prepare(`SELECT id, task_id, submission_id, owner, note, evidence, status, resolution, created_at, resolved_at FROM disputes ${task ? "WHERE task_id = ? OR instr(task_id, ?) = 1" : ""} ORDER BY id DESC LIMIT 200`)
+          .bind(...(task ? [task, task + "-c"] : [])).all();
+        return json({ disputes: r.results }, 200, { "cache-control": "public, max-age=30" });
+      }
       if (p === "/api/quality") return json(await quality(env), 200, { "cache-control": "public, max-age=120" });
       const op = p.match(/^\/api\/owner\/([A-Za-z0-9-]{1,39})$/);
       if (op) {

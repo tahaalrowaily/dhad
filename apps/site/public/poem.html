@@ -86,6 +86,17 @@ body.no-feet .feet{display:none}
   if(!id){main.innerHTML='<p class="empty">لم تُحدَّد قصيدة. <a href="/browse.html">افتح الفهرس</a>.</p>';return;}
   var vowels=true,feet=true;
 
+  // A challenged result says so, with a link to the challenge.
+  function disputeBadge(taskPrefix,el){
+    if(!el)return;
+    fetch("/api/disputes?task="+encodeURIComponent(taskPrefix)).then(function(r){return r.json();}).then(function(d){
+      var open=d.disputes.filter(function(x){return x.status==="open";}).length,up=d.disputes.filter(function(x){return x.status==="upheld";}).length;
+      if(!open&&!up)return;
+      var b=document.createElement("a");b.href="/quality.html#disputes";b.className="pill "+(open?"p-warn":"p-plain");
+      b.textContent=open?"معترض عليه":"سُحبت نتيجة سابقة بعد اعتراض";el.appendChild(b);
+    }).catch(function(){});
+  }
+
   function render(d){
     var coll=d.poem&&d.poem.poet?"ديوان "+d.poem.poet:"ديوان";
     document.title=(d.lines[0]?d.lines[0].sadr:"قصيدة")+" | ضاد";
@@ -129,6 +140,7 @@ body.no-feet .feet{display:none}
     }
     html+='</div>';
     main.innerHTML=html;
+    disputeBadge(d.id,document.querySelector(".props"));
 
     var swv=document.getElementById("sw-v"),swf=document.getElementById("sw-f");
     if(swv)swv.addEventListener("click",function(){vowels=!vowels;swv.setAttribute("aria-pressed",vowels);document.querySelectorAll('.bayt[data-v="1"] .t').forEach(function(t){t.textContent=vowels?t.getAttribute("data-v"):t.getAttribute("data-plain");});});

@@ -140,6 +140,16 @@ aside h2{font-size:1.05rem}
     return out.join("").replace(/<p>\s*<\/p>/g,"");
   }
 
+
+  // A challenged result says so, with a link to the challenge.
+  function disputeBadge(taskPrefix,el){
+    fetch("/api/disputes?task="+encodeURIComponent(taskPrefix)).then(function(r){return r.json();}).then(function(d){
+      var open=d.disputes.filter(function(x){return x.status==="open";}).length,up=d.disputes.filter(function(x){return x.status==="upheld";}).length;
+      if(!open&&!up)return;
+      var b=document.createElement("a");b.href="/quality.html#disputes";b.className="pill "+(open?"p-near":"p-lapis");b.style.marginInlineStart="8px";
+      b.textContent=open?"معترض عليه":"سُحبت نتيجة سابقة بعد اعتراض";el.appendChild(b);
+    }).catch(function(){});
+  }
   function text0(t,x){return t.slice(x.start,x.end);}
   function refLine(ref,refs){
     var r=refs[ref]||{};
@@ -150,6 +160,7 @@ aside h2{font-size:1.05rem}
 
   fetch("/api/part/"+encodeURIComponent(id)+(ed?"?edition="+encodeURIComponent(ed):"")).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){
     var b=d.book||{},found=(d.found||[]).slice().sort(function(a,c){return a.start-c.start;});
+    disputeBadge(id,document.getElementById("by"));
     var view=d.view,link=function(extra){return "/part.html?id="+encodeURIComponent(id)+(extra||"");};
     // The edition switch: the task's own edition (quotations marked) and any other edition of this part.
     if((d.editions||[]).length){

@@ -69,6 +69,12 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
   </section>
 
   <section>
+    <h2>الاعتراضات</h2>
+    <p class="muted" style="font-size:.88rem;margin-bottom:10px">يعترض المساهم على نتيجة مقبولة بالأمر <code>dhad dispute</code> مع الدليل. يُعاد فحصها في الحال: إن ردّها برنامج اليوم سُحبت ونقاطها وأُعيدت المهمة، وإلا نظر فيها المشرف.</p>
+    <div id="disputes" class="muted">…</div>
+  </section>
+
+  <section>
     <h2>أكثر أسباب الرد</h2>
     <div id="reasons" class="muted">…</div>
   </section>
@@ -99,6 +105,13 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
       box(ar(slips),'<a href="/slips.html">خطأ محتملاً</a> في نصوص الكتب')+box(ar(waiting),'<a href="/sources.html">مصدراً مقترحاً</a> ينتظر المشرف');
     document.getElementById("reasons").innerHTML=q.reasons.length?'<table><thead><tr><th>السبب كما كتبه البرنامج</th><th>المرات</th></tr></thead><tbody>'+q.reasons.map(function(r){return '<tr><td><code>'+esc(r.reason)+'</code></td><td class="n">'+ar(r.n)+'</td></tr>';}).join("")+'</tbody></table>':"لم يُرد شيء بعد.";
     document.getElementById("checkers").innerHTML='<table><thead><tr><th>البرنامج ونسخته</th><th>أعمال قبلها</th></tr></thead><tbody>'+q.checkers.map(function(c){return '<tr><td><code>'+esc(c.checker)+'</code></td><td class="n">'+ar(c.n)+'</td></tr>';}).join("")+'</tbody></table>';
+    fetch("/api/disputes").then(function(r){return r.json();}).then(function(d){
+      var ST={open:"قيد النظر",upheld:"قُبل الاعتراض",rejected:"رُدّ الاعتراض"};
+      document.getElementById("disputes").innerHTML=d.disputes.length?'<table><thead><tr><th>المهمة</th><th>الاعتراض</th><th>الحالة</th></tr></thead><tbody>'+d.disputes.map(function(x){
+        var link=x.task_id.indexOf("citation/")===0?"/part.html?id="+encodeURIComponent(x.task_id):"/poem.html?id="+encodeURIComponent(x.task_id.replace(/-cd+$/,""));
+        return '<tr><td><a href="'+link+'"><code>'+esc(x.task_id)+'</code></a></td><td>'+esc(x.note)+(x.evidence?' <a href="'+esc(x.evidence)+'" rel="noopener nofollow">الدليل</a>':'')+(x.resolution?'<br><span class="muted">'+esc(x.resolution)+'</span>':'')+'</td><td>'+ST[x.status]+'</td></tr>';
+      }).join("")+'</tbody></table>':"لا اعتراضات بعد.";
+    });
   }).catch(function(){document.getElementById("nums").innerHTML='<div><b>—</b><span>تعذّر التحميل</span></div>';});
 })();
 </script>

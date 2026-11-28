@@ -67,7 +67,7 @@ async function main() {
     sec.set(rec.collection, [...(sec.get(rec.collection) ?? []), rec]);
     bySection.set(rec.section, sec);
   }
-  if (existsSync(out)) for (const d of readdirSync(out)) if (d !== "README.md") rmSync(join(out, d), { recursive: true, force: true });
+  if (existsSync(out)) for (const d of readdirSync(out)) if (d !== "README.md" && d !== "RECHECK.md") rmSync(join(out, d), { recursive: true, force: true });
   const summary: string[] = [];
   for (const [section, cols] of bySection) {
     mkdirSync(join(out, section), { recursive: true });

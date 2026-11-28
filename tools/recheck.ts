@@ -1,0 +1,74 @@
+// Re-runs today's checkers over every accepted result on the live site, so a change to a checker can
+// never leave wrong data marked as checked. Writes a report; a result that no longer passes is listed
+// with the reason, for review (nothing is changed on the site by this script).
+//
+//   node tools/recheck.ts [--api https://dhad.pages.dev] [--out data/results/RECHECK.md]
+
+import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import {
+  checkMeterSubmission, checkCitationSubmission, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION,
+} from "../packages/core/src/index.ts";
+import { loadQuran, loadPoems } from "./citation-tasks.ts";
+
+export interface Row { id: number; task_id: string; owner: string; checker: string; created_at: string; result: any }
+export interface Finding { id: number; task: string; owner: string; was: string; now: string; reason: string }
+
+/** Every task payload kept in the repository, by id. */
+export function loadTasks(root = "data"): Map<string, any> {
+  const tasks = new Map<string, any>();
+  for (const dir of ["openiti", "citation", "examples"]) {
+    const d = join(root, dir);
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d)) {
+      if (!/tasks\.json$/.test(f)) continue;
+      for (const t of JSON.parse(readFileSync(join(d, f), "utf8")).tasks ?? []) tasks.set(t.id, t);
+    }
+  }
+  return tasks;
+}
+
+export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, string>): { checked: number; missing: string[]; failed: Finding[] } {
+  const failed: Finding[] = [], missing: string[] = [];
+  let checked = 0;
+  for (const r of rows) {
+    const t = tasks.get(r.task_id);
+    if (!t) { missing.push(r.task_id); continue; }
+    checked++;
+    const v = t.section === "meter" ? checkMeterSubmission(t, r.result)
+      : t.section === "citation" ? checkCitationSubmission(t.id, t.text, r.result, refs)
+      : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
+    if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
+  }
+  return { checked, missing, failed };
+}
+
+async function main() {
+  const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
+  const api = arg("--api", "https://dhad.pages.dev").replace(/\/$/, ""), out = arg("--out", "data/results/RECHECK.md");
+  const rows: Row[] = [];
+  for (let after = 0; ; ) {
+    const res = await fetch(`${api}/api/export?after=${after}`);
+    if (!res.ok) throw new Error(`export failed: ${res.status}`);
+    const page = (await res.json()) as { results: Row[]; next: number | null };
+    rows.push(...page.results);
+    if (!page.next) break;
+    after = page.next;
+  }
+  const refs = new Map([...loadQuran("data/references/quran-simple-clean.txt"), ...loadPoems("data/openiti")].map((r) => [r.id, r.text]));
+  const { checked, missing, failed } = recheck(rows, loadTasks(), refs);
+  writeFileSync(out, [
+    "# Re-check of accepted results", "",
+    `Every accepted result on the site, checked again with today's checkers (${METER_CHECKER_VERSION}, ${CITATION_CHECKER_VERSION}).`,
+    "Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.", "",
+    `- Results checked: ${checked}`,
+    `- Still passing: ${checked - failed.length}`,
+    `- No longer passing: ${failed.length}`,
+    ...(missing.length ? [`- Task not found in the repository: ${missing.length}`] : []), "",
+    ...(failed.length ? ["| Submission | Task | Owner | Accepted by | Reason now |", "| --- | --- | --- | --- | --- |",
+      ...failed.map((f) => `| ${f.id} | \`${f.task}\` | ${f.owner} | ${f.was} | ${f.reason.replace(/\|/g, "/")} |`), ""] : ["Nothing to review.", ""]),
+  ].join("\n"));
+  console.log(`${checked} checked, ${failed.length} no longer pass, ${missing.length} tasks missing`);
+}
+
+if (import.meta.main) main().catch((e) => { console.error(e); process.exit(1); });

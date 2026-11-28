@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, conjugationExercise, meterExercise, rootExercise, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -893,6 +893,36 @@ async function scanPage(env: Env, id: string) {
   return { id, status: row.status, task: JSON.parse(row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
+/** One learner exercise whose answer is proven: by the word engine, an accepted scan, or an accepted tagging. */
+async function exercise(env: Env, kind: string) {
+  const kinds = ["conjugate", "meter", "root"];
+  const k = kinds.includes(kind) ? kind : kinds[Math.floor(Math.random() * kinds.length)];
+  for (let tries = 0; tries < 8; tries++) {
+    if (k === "conjugate") {
+      const r = await env.DB.prepare("SELECT root FROM dict_index WHERE instr(base, 'MukhtarSihah') > 0 ORDER BY RANDOM() LIMIT 1").first<{ root: string }>();
+      const forms = ["II", "III", "IV", "V", "VI", "VII", "VIII", "X"], slots = ["past", "present", "imperative", "active", "passive", "masdar"];
+      const e = r && conjugationExercise(r.root, forms[Math.floor(Math.random() * forms.length)] as Form, slots[Math.floor(Math.random() * slots.length)]);
+      if (e) return e;
+    }
+    if (k === "meter") {
+      const r = await env.DB.prepare("SELECT s.task_id, s.result FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'meter' AND s.verdict = 'ACCEPTED' ORDER BY RANDOM() LIMIT 1").first<{ task_id: string; result: string }>();
+      if (!r) break;
+      const res = JSON.parse(r.result), ls = (res.lines ?? []).filter((l: any) => l.sadr && l.ajuz && !l.unscannable);
+      const l = ls[Math.floor(Math.random() * ls.length)];
+      const e = l && meterExercise(l.sadr, l.ajuz, res.meter, r.task_id.replace(/-c[0-9]+$/, ""));
+      if (e) return e;
+    }
+    if (k === "root") {
+      const r = await env.DB.prepare("SELECT task_id, word, root FROM lemma_index ORDER BY RANDOM() LIMIT 1").first<{ task_id: string; word: string; root: string }>();
+      if (!r) break;
+      const others = (await env.DB.prepare("SELECT DISTINCT root FROM lemma_index WHERE root != ? ORDER BY RANDOM() LIMIT 6").bind(r.root).all<{ root: string }>()).results.map((x) => x.root);
+      const e = rootExercise(r.word, r.root, others, r.task_id);
+      if (e) return e;
+    }
+  }
+  return { kind: k, empty: true };
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -1200,6 +1230,7 @@ export default {
       const lm = p.match(/^\/api\/lemma\/(.+)$/);
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/exercise") return json(await exercise(env, url.searchParams.get("kind") ?? ""), 200, { "cache-control": "no-store" });
       if (p === "/api/scans") return json(await scans(env), 200, { "cache-control": "public, max-age=60" });
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });

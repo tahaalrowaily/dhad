@@ -6,7 +6,7 @@
   // Which library section a page belongs to (an item page counts as its section).
   var LIB = { "/browse": "diwans", "/poem": "diwans", "/books": "books", "/part": "books", "/dictionaries": "dicts", "/entry": "dicts", "/slips": "slips", "/sources": "sources", "/scan": "scans" };
   var lib = LIB[path] || null;
-  var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/" || path === "/index" ? "home" : "";
+  var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/exercises" ? "exercises" : path === "/" || path === "/index" ? "home" : "";
   var home = main === "home";
 
   var MAIN = [
@@ -14,6 +14,7 @@
     { id: "library", href: "/browse.html", label: "المكتبة" },
     { id: "verify", href: home ? "#verify" : "/#verify", label: "تحقق من نص" },
     { id: "community", href: "/community.html", label: "المساهمون" },
+    { id: "exercises", href: "/exercises.html", label: "تمارين" },
     { id: "quality", href: "/quality.html", label: "الجودة" },
   ];
   var LIBRARY = [

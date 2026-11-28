@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, lemmaAgreement, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -96,6 +96,10 @@ function brief(task: any, notes: any[], env: Env): string {
       ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. If no meter fits the text as it stands, mark the line unscannable with a reason; that is accepted too."
       : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
+  if (task.section === "lemma") {
+    lines[2] = 'Tag every word of the text, in order: { w: "<the word>", kind: "verb" | "noun" | "function" | "name", root: "<root>" (for verb and noun), form and slot (optional, for verbs and derived nouns) }. A function word (particle, pronoun, demonstrative, relative) must be one of the listed ones; a root must be one the dictionaries have (data/dictionaries/roots.txt) and the word must carry its letters. Another owner tags the same text without seeing yours; the site shows how far you agree. Start from: dhad draft <task-id>. Check with: dhad check <file>.';
+    lines.push(`Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
+  }
   if (task.section === "morph") {
     lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. "found" lists what earlier owners found; only new finds score. Check with: dhad check <file>.';
     lines.push(`Root: ${task.root}. ${task.states_bab?.length ? `The entry names a class: ${task.states_bab.join("، ")}.` : "The entry names no class."}`);
@@ -242,6 +246,11 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "lemma") {
+      const roots = await knownRoots(env);
+      const v = checkLemmaSubmission(task, result, (r: string) => roots.has(morphFold(r)));
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "morph") {
       const v = checkMorphSubmission(task, result);
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
@@ -307,13 +316,16 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary" || row.section === "morph"
+    const others = row.section === "citation" || row.section === "dictionary" || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
       : 1;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
+    if (row.section === "lemma") for (const [n, t] of (body.result.words as any[]).entries()) {
+      if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
+    }
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
       env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(careful && others >= 1 ? "done" : "open", body.task),
@@ -601,7 +613,9 @@ async function lookup(env: Env, raw: string) {
     const t = await env.DB.prepare("SELECT substr(json_extract(payload, '$.text'), 1, 220) AS text FROM tasks WHERE id = ?").bind(h.task_id).first<{ text: string }>();
     entries.push({ id: h.task_id, root: h.root, dictionary: names[h.base.slice(0, 4)] ?? h.base, text: plainText(t?.text ?? "").replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") });
   }
-  return { word: raw, entries };
+  // Where the root occurs in the tagged diwans.
+  const occ = hits.length ? (await occurrences(env, hits[0].root)).occurrences.slice(0, 6) : [];
+  return { word: raw, entries, occurrences: occ };
 }
 
 /** What earlier owners found for a word-engine task: form keys, and any class they recorded. */
@@ -634,6 +648,37 @@ async function morphRoot(env: Env, root: string) {
   const attested = [...new Set([...forms.values()].map((f) => f.form))].sort((a, b) => FORMS.indexOf(a) - FORMS.indexOf(b));
   const tables = (attested.length ? attested : bab ? ["I"] : []).map((f) => ({ form: f, paradigm: paradigm(root, f as Form, (bab as Bab) ?? null) })).filter((t) => t.paradigm);
   return { root, fold, sound: isSound(root), kind: rootKind(root), bab, forms: [...forms.values()], tables, tasks: ids };
+}
+
+// The roots the dictionaries have, folded, kept for ten minutes in the Worker (one read of the index).
+let ROOT_CACHE: { set: Set<string>; at: number } | null = null;
+async function knownRoots(env: Env): Promise<Set<string>> {
+  if (ROOT_CACHE && Date.now() - ROOT_CACHE.at < 600_000) return ROOT_CACHE.set;
+  const rows = (await env.DB.prepare("SELECT DISTINCT root FROM dict_index").all<{ root: string }>()).results;
+  ROOT_CACHE = { set: new Set(rows.map((r) => morphFold(r.root))), at: Date.now() };
+  return ROOT_CACHE.set;
+}
+
+/** A tagged poem part: its words, and once closed, each owner's tags and how far they agree. */
+async function lemmaDetail(env: Env, id: string) {
+  const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'lemma'").bind(id).first<{ status: string; payload: string }>();
+  if (!row) return null;
+  const task = JSON.parse(row.payload);
+  const subs = (await env.DB.prepare("SELECT owner, model, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
+  const roots = subs.map((s) => JSON.parse(s.output ?? "{}").roots ?? []);
+  return {
+    id, status: row.status, poem: task.poem, words: task.words, owners: subs.length,
+    agreement: subs.length >= 2 ? lemmaAgreement(roots[0], roots[1]) : null,
+    taggings: row.status === "done" ? subs.map((s) => ({ owner: s.owner, model: s.model, words: JSON.parse(s.result).words })) : [],
+  };
+}
+
+/** Where a root occurs in the tagged diwans: words and the poems they are in. */
+async function occurrences(env: Env, root: string) {
+  const r = (await env.DB.prepare(
+    "SELECT l.task_id, l.word, json_extract(t.payload, '$.poem.poet') AS poet, json_extract(t.payload, '$.poem.opening') AS opening FROM lemma_index l JOIN tasks t ON t.id = l.task_id WHERE l.root = ? GROUP BY l.task_id, l.word LIMIT 40",
+  ).bind(morphFold(root)).all<any>()).results;
+  return { root, occurrences: r.map((x) => ({ task: x.task_id, poem: x.task_id.replace(/^lemma\//, "meter/").replace(/-c\d+$/, ""), word: x.word, poet: x.poet, opening: x.opening })) };
 }
 
 async function release(req: Request, env: Env) {
@@ -844,7 +889,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -923,6 +968,9 @@ export default {
       }
       const mr = p.match(/^\/api\/morph\/(.+)$/);
       if (mr) return json(await morphRoot(env, decodeURIComponent(mr[1])), 200, { "cache-control": "public, max-age=120" });
+      const lm = p.match(/^\/api\/lemma\/(.+)$/);
+      if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
+      if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/recent") {

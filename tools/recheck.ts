@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 
@@ -17,7 +17,7 @@ export interface Finding { id: number; task: string; owner: string; was: string;
 /** Every task payload kept in the repository, by id. */
 export function loadTasks(root = "data"): Map<string, any> {
   const tasks = new Map<string, any>();
-  const dirs = ["openiti", "citation", "examples"].map((d) => join(root, d));
+  const dirs = ["openiti", "citation", "examples", "lemma"].map((d) => join(root, d));
   if (existsSync(join(root, "morph"))) for (const d of readdirSync(join(root, "morph"), { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(root, "morph", d.name));
   const dict = join(root, "dictionaries");
   if (existsSync(dict)) for (const d of readdirSync(dict, { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(dict, d.name));
@@ -31,7 +31,7 @@ export function loadTasks(root = "data"): Map<string, any> {
   return tasks;
 }
 
-export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, string>): { checked: number; missing: string[]; failed: Finding[] } {
+export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, string>, roots: Set<string> = new Set()): { checked: number; missing: string[]; failed: Finding[] } {
   const failed: Finding[] = [], missing: string[] = [];
   let checked = 0;
   for (const r of rows) {
@@ -42,6 +42,7 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
       : t.section === "citation" ? checkCitationSubmission(t.id, t.text, r.result, refs)
       : t.section === "dictionary" ? checkEntrySubmission(t, r.result, refs)
       : t.section === "morph" ? checkMorphSubmission(t, r.result)
+      : t.section === "lemma" ? checkLemmaSubmission(t, r.result, (x: string) => roots.has(morphFold(x)))
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }
@@ -61,7 +62,8 @@ async function main() {
     after = page.next;
   }
   const refs = new Map([...loadQuran("data/references/quran-simple-clean.txt"), ...loadPoems("data/openiti")].map((r) => [r.id, r.text]));
-  const { checked, missing, failed } = recheck(rows, loadTasks(), refs);
+  const roots = new Set(readFileSync("data/dictionaries/roots.txt", "utf8").split(/\r?\n/).filter(Boolean));
+  const { checked, missing, failed } = recheck(rows, loadTasks(), refs, roots);
   writeFileSync(out, [
     "# Re-check of accepted results", "",
     `Every accepted result on the site, checked again with today's checkers (${METER_CHECKER_VERSION}, ${CITATION_CHECKER_VERSION}, ${DICTIONARY_CHECKER_VERSION}).`,

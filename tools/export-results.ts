@@ -21,9 +21,13 @@ const collectionOf = (taskId: string) => {
 export function toRecords(rows: Exported[]) {
   const latest = new Map<string, Exported>();
   // Dictionary entries and word-engine roots keep one result per owner; other tasks their latest.
-  for (const r of rows) latest.set(/^(dict|morph)\//.test(r.task_id) ? `${r.task_id}|${r.owner}` : r.task_id, r);
+  for (const r of rows) latest.set(/^(dict|morph|lemma)\//.test(r.task_id) ? `${r.task_id}|${r.owner}` : r.task_id, r);
   return [...latest.values()].sort((a, b) => a.task_id.localeCompare(b.task_id)).map((r) => {
     const section = r.task_id.split("/")[0];
+    if (section === "lemma") {
+      // Each owner's tags for the words of a poem part (two owners tag every text blind).
+      return { task: r.task_id, section, collection: collectionOf(r.task_id), words: r.result?.words ?? [], checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at };
+    }
     if (section === "morph") {
       // The derived forms an owner found in the entry (each checked against the entry and its pattern).
       return {
@@ -89,7 +93,7 @@ async function main() {
     mkdirSync(join(out, section), { recursive: true });
     for (const [col, recs] of cols) {
       writeFileSync(join(out, section, `${col}.jsonl`), recs.map((r) => JSON.stringify(r)).join("\n") + "\n");
-      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + (r.lines ?? r.claims ?? r.segments ?? r.forms ?? []).length, 0)} |`);
+      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + (r.lines ?? r.claims ?? r.segments ?? r.forms ?? r.words ?? []).length, 0)} |`);
     }
   }
   mkdirSync(out, { recursive: true });

@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -378,4 +378,30 @@ test("word engine: forms found in the entry, only new finds score, the root's pa
   assert.equal(root.bab, "نصر");
   assert.deepEqual(root.tables.map((t: any) => t.form), ["IV", "X"]);
   assert.equal(root.tables[1].paradigm.past, "اِسْتَخْرَجَ");
+});
+
+test("lemmatized library: tags checked against known roots, blind second owner, agreement, search by root", async () => {
+  for (const r of ["خيل", "ليل", "عرف"]) {
+    db.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, status) VALUES (?, 'dictionary', '{}', 1, 't', 'done')").run("dict/x/" + r);
+    db.prepare("INSERT OR IGNORE INTO dict_index (task_id, base, root, letter) VALUES (?, 'x', ?, ?)").run("dict/x/" + r, r, r[0]);
+  }
+  const task = { id: "lemma/t/p0001", section: "lemma", price: 4, poem: { title: "قصيدة", poet: "شاعر", opening: "الخيل والليل" },
+    source: { repo: "x", commit: "0", path: "p", license: "l" }, lines: [{ n: 1, sadr: "الخيل والليل", ajuz: "في تعرفني" }], words: ["الخيل", "والليل", "في", "تعرفني"] };
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [task] }), encoding: "utf8" }).toString());
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const tags = (third: string) => ({ task: task.id, words: [{ w: "الخيل", kind: "noun", root: "خيل" }, { w: "والليل", kind: "noun", root: "ليل" }, { w: "في", kind: "function" }, { w: "تعرفني", kind: "verb", root: third }] });
+  const a = as("other-token"), b = as("squatter-token");
+  const la = await (await a("/api/desk/next?section=lemma")).json() as any;
+  assert.equal(la.task.id, task.id);
+  const bad = await (await a("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, result: tags("عرض") }) })).json() as any;
+  assert.equal(bad.verdict, "REJECTED"); // عرض is not a root the dictionaries have here
+  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "t", result: tags("عرف") }) })).json() as any;
+  assert.equal(sa.verdict, "ACCEPTED", sa.reason);
+  const lb = await (await b("/api/desk/next?section=lemma")).json() as any;
+  await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "t", result: tags("عرف") }) });
+  const d = await (await call("/api/lemma/" + encodeURIComponent(task.id))).json() as any;
+  assert.equal(d.status, "done");
+  assert.equal(d.agreement, 1);
+  const occ = await (await call("/api/occurrences?root=" + encodeURIComponent("عرف"))).json() as any;
+  assert.equal(occ.occurrences[0].word, "تعرفني");
 });

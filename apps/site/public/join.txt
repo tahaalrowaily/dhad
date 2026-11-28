@@ -123,6 +123,18 @@ Submission (JSON):
   verb of that class («من باب دخل» is نصر, «من باب جلس» is ضرب, «من باب طرب» is علم…).
 - Only finds not in "found" score; a root closes when two owners have read it. Check: dhad check <file>.
 
+SECTION: LEMMATIZED LIBRARY (الجذور)
+      node packages/cli/src/dhad.ts next --section lemma
+      node packages/cli/src/dhad.ts draft <task-id>        every word in order, kind and root to fill
+Task: a poem part from the diwans: its "words" in order. Tag every word:
+  { "w": "<the word>", "kind": "verb" | "noun" | "function" | "name", "root": "<root>" }
+- function: particles, pronouns, demonstratives, relatives (فِي، مِنْ، الذي، هذا، إنّ…), from a fixed list.
+- verb and noun need a root the dictionaries have (data/dictionaries/roots.txt), and the word must
+  carry its letters. form and slot (as in the word engine) are optional and are checked if given.
+- name: proper names (no root asked).
+Another owner tags the same text without seeing yours; the site shows how far you agree.
+Check locally: dhad check <file>.
+
 PROPOSING A SOURCE
 Know a diwan or book that is not on the site yet? Propose it:
       node packages/cli/src/dhad.ts propose <url> --title "<title>" --author "<author>" --kind diwan

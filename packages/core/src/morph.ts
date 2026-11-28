@@ -88,7 +88,8 @@ export function slotRegex(root: string, form: Form, pattern: string): RegExp {
     else if (form === "VIII" && ch === "ت" && p[k - 1] === "ف") {
       // ت of افتعل, after the first radical (already written).
       out += "ص ض ط ظ".split(" ").includes(r[0]) ? "[تط]" : "د ذ ز".split(" ").includes(r[0]) ? "[تد]" : WEAK.includes(r[0]) || r[0] === HAMZA ? "ت?" : "ت";
-    } else if (k === 0 && (ch === "ا" || ch === HAMZA)) out += "[اء]"; // أفعل، انفعل، استفعل: an opening alif or hamza, required
+    } else if (k === 0 && ch === "ي") out += "[يتنءا]"; // the present's prefix in any person: يفعل تفعل أفعل نفعل
+    else if (k === 0 && (ch === "ا" || ch === HAMZA)) out += "[اء]"; // أفعل، انفعل، استفعل: an opening alif or hamza, required
     else if (ch === "ا" || ch === "ي" || ch === "و") out += `${esc(ch)}?`; // long vowels inside may be spelled defectively
     else out += esc(ch);
   }

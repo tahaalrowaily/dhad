@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, morphFold, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary|morph]
+  dhad next [--section meter|citation|dictionary|morph|lemma]
                                          lease one task and save it to ${TASK_DIR}/
   dhad draft <task-id>                   a starting file for a dictionary entry
   dhad scan "<vowelled half>" ["<vowelled half>"]
@@ -137,6 +137,11 @@ async function main() {
       return printVerdict(v);
     }
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
+    if (task.section === "lemma") {
+      // Roots the dictionaries have, from the list in this repository.
+      const roots = new Set(readFileSync(new URL("../../../data/dictionaries/roots.txt", import.meta.url), "utf8").split(/\r?\n/).filter(Boolean));
+      return printVerdict(checkLemmaSubmission(task, sub, (r: string) => roots.has(morphFold(r))));
+    }
     if (task.section === "dictionary") {
       const v = checkEntrySubmission(task, sub, localRefs());
       printVerdict(v);
@@ -151,8 +156,14 @@ async function main() {
     const id = process.argv[3] ?? fail("Give the task id: dhad draft <task-id>");
     const saved = existsSync(taskPath(id)) ? readJson<any>(taskPath(id)) : fail(`No saved task ${id}. Run dhad next first.`);
     const task = saved.task;
-    if (task.section !== "dictionary") fail("dhad draft is for dictionary entries.");
     const out = `submission-${id.replace(/[\/\\]/g, "__")}.json`;
+    if (task.section === "lemma") {
+      // A starting file for tagging: every word in order, its kind and root left to fill.
+      writeFileSync(out, JSON.stringify({ task: id, words: task.words.map((w: string) => ({ w, kind: "", root: "" })) }, null, 2));
+      console.log(`Wrote ${out}: ${task.words.length} words. Give each its kind (verb, noun, function, name) and, for verbs and nouns, its root; then: dhad check ${out}`);
+      return;
+    }
+    if (task.section !== "dictionary") fail("dhad draft is for dictionary entries and texts to tag.");
     writeFileSync(out, JSON.stringify({ task: id, segments: task.text.split("\n").map((t: string) => ({ type: "text", text: t })) }, null, 2));
     console.log(`Wrote ${out}: ${task.text.split("\n").length} pieces of type "text". Split them and give each its type, then: dhad check ${out}`);
     return;

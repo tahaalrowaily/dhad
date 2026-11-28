@@ -651,7 +651,9 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
       show('جارٍ البحث في المعاجم…',true);
       fetch(apiBase.replace(/\/$/,"")+"/api/lookup?word="+encodeURIComponent(q.value.trim())).then(function(r){return r.json();}).then(function(d){
         if(!d.entries||!d.entries.length){show('<p><b>لم نجد «'+esc(q.value.trim())+'» في المعاجم.</b></p><p class="note">جرّب الكلمة بلا زوائد، أو اكتب ثلاث كلمات فأكثر من بيت أو نص لنبحث عن مصدره.</p>');return;}
-        show('<p><b>«'+esc(q.value.trim())+'» في المعاجم</b></p>'+d.entries.map(function(e){return '<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(e.dictionary)+'، مادة «'+esc(e.root)+'»</span><a class="note" href="/entry.html?id='+encodeURIComponent(e.id)+'">المادة كاملة</a></div><div class="verse" style="font-size:1.05rem">'+esc(e.text)+'…</div></div>';}).join("")+'<p class="note" style="margin-top:10px">للبحث عن مصدر بيت أو اقتباس اكتب ثلاث كلمات فأكثر.</p>');
+        show('<p><b>«'+esc(q.value.trim())+'» في المعاجم</b></p>'+d.entries.map(function(e){return '<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(e.dictionary)+'، مادة «'+esc(e.root)+'»</span><a class="note" href="/entry.html?id='+encodeURIComponent(e.id)+'">المادة كاملة</a></div><div class="verse" style="font-size:1.05rem">'+esc(e.text)+'…</div></div>';}).join("")+
+          ((d.occurrences||[]).length?'<p style="margin-top:12px"><b>ورد في الدواوين</b></p>'+d.occurrences.map(function(o){return '<div class="note" style="margin-top:4px">«'+esc(o.word)+'» في <a href="/poem.html?id='+encodeURIComponent(o.poem)+'">'+esc(o.opening||"قصيدة")+'</a>، '+esc(o.poet||"")+'</div>';}).join(""):'')+
+          '<p class="note" style="margin-top:10px">للبحث عن مصدر بيت أو اقتباس اكتب ثلاث كلمات فأكثر.</p>');
       }).catch(function(){show('<p style="color:var(--bad)">تعذّر الوصول إلى الخادم. حاول مرة أخرى.</p>');});
       return;
     }

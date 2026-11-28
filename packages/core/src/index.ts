@@ -9,3 +9,4 @@ export * from "./sources.ts";
 export * from "./dictionary.ts";
 export * from "./morph.ts";
 export * from "./paradigm.ts";
+export * from "./lemma.ts";

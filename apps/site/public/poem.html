@@ -36,6 +36,7 @@
 .irab.gl p{margin:2px 0}.irab{grid-column:1 / -1;font-size:.82rem;color:var(--ink-2);margin-top:4px}.irab summary{cursor:pointer;color:var(--lapis);text-align:center}.irab ul{margin:6px 0 0;padding-inline-start:1.2em;columns:2 16em}
 .part-note{text-align:center;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px;margin:10px 0}
 body.no-feet .feet{display:none}
+.irab.parse{display:none}body.show-irab .irab.parse{display:block}
 
 .side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:28px}
 .box{border:1px solid var(--rule);background:var(--sheet);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start}
@@ -99,7 +100,7 @@ body.no-feet .feet{display:none}
     var html='<div class="head"><nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/browse.html">المكتبة</a><span aria-hidden="true">/</span><span>'+esc(coll)+'</span></nav>'+
       '<p class="eyebrow">'+esc(coll)+'</p><h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
       '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div><div id="pg-poem"></div>'+
-      (anyChecked?'<div class="switches"><button type="button" class="switch" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="switch" id="sw-f" aria-pressed="true">التقطيع</button></div>':'')+'</div>';
+      (anyChecked?'<div class="switches"><button type="button" class="switch" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="switch" id="sw-f" aria-pressed="true">التقطيع</button>'+(d.lines.some(function(l){return l.irab;})?'<button type="button" class="switch" id="sw-i" aria-pressed="false">الإعراب</button>':'')+'</div>':'')+'</div>';
 
     html+='<section class="jadwal" aria-label="أبيات القصيدة"><div class="in"><div class="abyat">';
     var lastChecked=null;
@@ -112,7 +113,7 @@ body.no-feet .feet{display:none}
         '<div class="n">'+ar(l.n)+'</div>'+
         '<div class="half h2"><span class="t" data-plain="'+esc(l.ajuz)+'" data-v="'+esc(l.ajuz_v||"")+'">'+esc(v?l.ajuz_v:l.ajuz)+'</span>'+(l.ajuz_feet?'<span class="feet">'+esc(l.ajuz_feet)+'</span>':'')+'</div>'+
         (l.glosses&&l.glosses.length?'<div class="irab gl">'+l.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+
-        (l.irab?'<details class="irab"><summary>الإعراب</summary><ul>'+l.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></details>':'')+
+        (l.irab?'<div class="irab parse"><ul>'+l.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>':'')+
         (l.unscannable?'<p class="why">تعذّر وزنه كما ورد في الطبعة: '+esc(l.reason)+'</p>':'')+
       '</div>';
     });
@@ -162,6 +163,9 @@ body.no-feet .feet{display:none}
     var swv=document.getElementById("sw-v"),swf=document.getElementById("sw-f");
     if(swv)swv.addEventListener("click",function(){vowels=!vowels;swv.setAttribute("aria-pressed",vowels);document.querySelectorAll('.bayt[data-v="1"] .t').forEach(function(t){t.textContent=vowels?t.getAttribute("data-v"):t.getAttribute("data-plain");});});
     if(swf)swf.addEventListener("click",function(){feet=!feet;swf.setAttribute("aria-pressed",feet);document.body.classList.toggle("no-feet",!feet);});
+    // الإعراب: hidden until asked for, then shown under every parsed verse at once.
+    var swi=document.getElementById("sw-i");
+    if(swi)swi.addEventListener("click",function(){var on=swi.getAttribute("aria-pressed")!=="true";swi.setAttribute("aria-pressed",on);document.body.classList.toggle("show-irab",on);});
     var cp=document.getElementById("copyp");
     if(cp)cp.addEventListener("click",function(){var t=document.getElementById("prompt");try{navigator.clipboard.writeText(t.value).then(function(){cp.textContent="نُسخ";},function(){t.select();});}catch(e){t.select();}});
   }

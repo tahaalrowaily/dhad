@@ -23,6 +23,8 @@ jobs:
           node-version: 24
       - name: Export accepted results
         run: node tools/export-results.ts --api https://dhad.pages.dev --out data/results
+      - name: Export lexemes for Wikidata (not uploaded)
+        run: node tools/lexemes.ts --api https://dhad.pages.dev --out data/results
       - name: Commit if anything changed
         run: |
           git add data/results

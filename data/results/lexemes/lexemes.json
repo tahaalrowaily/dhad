@@ -1,0 +1,188 @@
+[
+ {
+  "lemma": {
+   "ar": "حَازَ"
+  },
+  "language": "Q13955",
+  "lexicalCategory": "Q24905",
+  "root": "حوز",
+  "pattern": "I",
+  "forms": [
+   {
+    "representation": {
+     "ar": "حَازَ"
+    },
+    "grammaticalFeatures": [
+     "Q1240211"
+    ],
+    "note": "perfective, 3rd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "يَحُوزُ"
+    },
+    "grammaticalFeatures": [
+     "Q192613"
+    ],
+    "note": "imperfective, 3rd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "حُزْ"
+    },
+    "grammaticalFeatures": [
+     "Q22716"
+    ],
+    "note": "imperative, 2nd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "حَائِزٌ"
+    },
+    "grammaticalFeatures": [
+     "Q814722"
+    ],
+    "note": "active participle"
+   },
+   {
+    "representation": {
+     "ar": "مَحُوزٌ"
+    },
+    "grammaticalFeatures": [
+     "Q72249544"
+    ],
+    "note": "passive participle"
+   }
+  ],
+  "evidence": [
+   "https://dhad.pages.dev/entry.html?id=dict%2F0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107%2Fe00726"
+  ]
+ },
+ {
+  "lemma": {
+   "ar": "اِحْتَازَ"
+  },
+  "language": "Q13955",
+  "lexicalCategory": "Q24905",
+  "root": "حوز",
+  "pattern": "VIII",
+  "forms": [
+   {
+    "representation": {
+     "ar": "اِحْتَازَ"
+    },
+    "grammaticalFeatures": [
+     "Q1240211"
+    ],
+    "note": "perfective, 3rd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "يَحْتَازُ"
+    },
+    "grammaticalFeatures": [
+     "Q192613"
+    ],
+    "note": "imperfective, 3rd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "اِحْتَزْ"
+    },
+    "grammaticalFeatures": [
+     "Q22716"
+    ],
+    "note": "imperative, 2nd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "مُحْتَازٌ"
+    },
+    "grammaticalFeatures": [
+     "Q814722"
+    ],
+    "note": "active participle"
+   },
+   {
+    "representation": {
+     "ar": "مُحْتَازٌ"
+    },
+    "grammaticalFeatures": [
+     "Q72249544"
+    ],
+    "note": "passive participle"
+   },
+   {
+    "representation": {
+     "ar": "اِحْتِيَازٌ"
+    },
+    "grammaticalFeatures": [
+     "Q1923028"
+    ],
+    "note": "verbal noun"
+   }
+  ],
+  "evidence": [
+   "https://dhad.pages.dev/entry.html?id=dict%2F0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107%2Fe00726"
+  ]
+ },
+ {
+  "lemma": {
+   "ar": "اِنْحَازَ"
+  },
+  "language": "Q13955",
+  "lexicalCategory": "Q24905",
+  "root": "حوز",
+  "pattern": "VII",
+  "forms": [
+   {
+    "representation": {
+     "ar": "اِنْحَازَ"
+    },
+    "grammaticalFeatures": [
+     "Q1240211"
+    ],
+    "note": "perfective, 3rd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "يَنْحَازُ"
+    },
+    "grammaticalFeatures": [
+     "Q192613"
+    ],
+    "note": "imperfective, 3rd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "اِنْحَزْ"
+    },
+    "grammaticalFeatures": [
+     "Q22716"
+    ],
+    "note": "imperative, 2nd person masculine singular"
+   },
+   {
+    "representation": {
+     "ar": "مُنْحَازٌ"
+    },
+    "grammaticalFeatures": [
+     "Q814722"
+    ],
+    "note": "active participle"
+   },
+   {
+    "representation": {
+     "ar": "اِنْحِيَازٌ"
+    },
+    "grammaticalFeatures": [
+     "Q1923028"
+    ],
+    "note": "verbal noun"
+   }
+  ],
+  "evidence": [
+   "https://dhad.pages.dev/entry.html?id=dict%2F0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107%2Fe00726"
+  ]
+ }
+]

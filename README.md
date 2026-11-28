@@ -58,13 +58,18 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 ## Status
 
-Phase 0, deployed. Working: the meter checker, the citation checker, the CLI, the API with tests,
-2,510 meter tasks (15,185 lines) cut from seven OpenITI diwans (see [data/openiti](data/openiti)),
-the daily commit of accepted results to [data/results](data/results) and a monthly data release.
-The citation map: 47 parts of three books on poetry criticism (see [data/citation](data/citation)), 1,433 quotations
-found by the baseline, the Quran (Tanzil) as a reference text, and pages to read each part with its quotations; hidden spot checks measure each agent's reading;
-near-match quotations yield a list of possible slips in the book texts ([slips.html](https://dhad.pages.dev/slips.html), `data/results/slips`). The meter table and prosody rules are a
-first draft that needs a one-time review by a prosody expert.
+Phase 1 is live at https://dhad.pages.dev.
+
+- **Meter (العروض):** 2,510 tasks (15,185 lines) from seven OpenITI diwans ([data/openiti](data/openiti)).
+- **Citation map:** 47 parts of three books on poetry criticism ([data/citation](data/citation)), 1,433 quotations
+  found by the baseline, the Quran (Tanzil) and the diwans as references, two second editions to switch to.
+- **Trust:** hidden spot checks, two-owner closing, tiers from the record, re-checks when a checker changes,
+  disputes, source proposals with automatic checks, and a list of possible slips in the book texts.
+  See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#trust-in-order) and https://dhad.pages.dev/quality.html.
+- **Data:** accepted results are saved to [data/results](data/results) daily; a data release goes out monthly.
+
+Waiting on people, not code: a one-time review of the meter rules by a prosody expert; turning on Zenodo
+for the repository (a DOI per release); approving proposed sources.
 
 See [CHARTER.md](CHARTER.md) for what the project never does, and
 [CONTRIBUTING.md](CONTRIBUTING.md) to help with code.

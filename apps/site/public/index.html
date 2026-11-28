@@ -96,6 +96,12 @@ details.agentsees ol{margin:8px 0 0;padding-inline-start:20px;font-size:.88rem;c
 /* the checker card */
 .jadwal{background:var(--sheet);border:1.5px solid var(--gold);padding:5px;border-radius:2px;position:relative}
 .jadwal > .in{border:1px solid var(--lapis);padding:18px 20px 16px;min-height:100%}
+.outs{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0;margin:10px 0 4px}
+.outs dt,.outs dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule);min-height:2.4em;display:flex;align-items:center}
+.outs dt{color:var(--ink-2);font-size:.82rem}
+.outs dd{font-family:var(--f-display);font-size:1.05rem;min-width:0}
+.outs dd span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}
+.outs .hide{opacity:0}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-2);margin-bottom:14px}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);position:relative}
@@ -304,10 +310,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
             <span class="task-id" id="did">meter/example-01</span>
           </div>
           <div class="dkind" id="dkind">العروض</div>
-          <div class="bayt">
-            <div><span class="hemi" id="h1"></span><span class="feet" id="f1"></span><span class="hlabel" id="l1">الصدر</span></div>
-            <div><span class="hemi" id="h2"></span><span class="feet" id="f2"></span><span class="hlabel" id="l2">العجز</span></div>
-          </div>
+          <dl class="outs" id="outs" aria-live="off"></dl>
           <ul class="checks" id="checks">
             <li data-k="0"><span class="mark" aria-hidden="true">✓</span><span id="c0">الحروف مطابقة للمصدر بعد حذف الحركات</span></li>
             <li data-k="1"><span class="mark" aria-hidden="true">✓</span><span id="c1">البحر: البسيط، والتفعيلات مسموحة</span></li>
@@ -474,7 +477,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   ];
   // The card speaks to readers, not to experts: what the site gives, shown on one real piece of work.
   // card(): title (with the live count), two rows (label, text, one tag), three plain checks, one line on why it helps.
-  function card(o){return {id:o.src,kind:o.title,rows:[{label:o.l1,text:o.t1,chips:o.c1?[{t:o.c1,c:"src"}]:[]},{label:o.l2,text:o.t2,chips:o.c2?[{t:o.c2,c:o.c2c||"sense"}]:[]}],checks:o.checks,note:o.note};}
+  function card(o){return {id:o.src,kind:o.title,outs:o.outs||[{label:o.l1,text:o.t1},{label:o.l2,text:o.t2+(o.c2?" ("+o.c2+")":"")}],checks:o.checks,note:o.note};}
   var SHOW=[
     card({src:"ديوان المتنبي",title:"شعر يُقرأ صحيحاً",l1:"الصدر",t1:V[0].a,l2:"العجز",t2:V[0].b,c2:"على بحر البسيط",
       checks:["لم يتغير حرف من أصل الديوان","الوزن صحيح على بحر البسيط","فحصه برنامج في ثوانٍ، لا إنسان"],note:"مثال توضيحي: يُشكَل البيت كله ويُعرف وزنه، فيقرؤه الطالب صحيحاً."}),
@@ -494,16 +497,17 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   }
 
   /* checker demo */
-  var h1=$("h1"),h2=$("h2"),f1=$("f1"),f2=$("f2"),checks=$("checks").children,stamp=$("stamp"),dstatus=$("dstatus"),did=$("did"),dots=$("dots");
+  var checks=$("checks").children,stamp=$("stamp"),dstatus=$("dstatus"),did=$("did"),dots=$("dots");
   var cur=0,timers=[],paused=reduce;
   SHOW.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","المثال "+(i+1));b.addEventListener("click",function(){play(i,true);});dots.appendChild(b);});
+  var outsEl=$("outs");
+  function outs2(list,hide){var rows=list.slice(0,5);while(rows.length<5)rows.push({label:"",text:""});outsEl.innerHTML=rows.map(function(r){return '<dt>'+esc(r.label)+'</dt><dd><span class="'+(hide?"hide":"")+'" title="'+esc(r.text)+'">'+esc(r.text)+'</span></dd>';}).join("");}
   function words2(el,s,hide){el.innerHTML=s.split(" ").map(function(w){return '<span class="w'+(hide?' hide':'')+'">'+esc(w)+'</span>';}).join(" ");}
   function feet2(el,arr,hide){el.innerHTML=arr.map(function(f){return '<span class="f'+(f.c?' '+f.c:'')+(hide?' hide':'')+'">'+esc(f.t)+'</span>';}).join("");}
   function setDots(){[].forEach.call(dots.children,function(b,i){b.classList.toggle("on",i===cur);b.setAttribute("aria-pressed",i===cur?"true":"false");});}
   function render(i,hidden){
     var v=SHOW[i];cur=i;setDots();did.textContent=v.id;$("dkind").textContent=v.kind;$("dnote").textContent=v.note;
-    $("l1").textContent=v.rows[0].label;$("l2").textContent=v.rows[1].label;
-    words2(h1,v.rows[0].text,hidden);words2(h2,v.rows[1].text,hidden);feet2(f1,v.rows[0].chips,hidden);feet2(f2,v.rows[1].chips,hidden);
+    outs2(v.outs,hidden);
     v.checks.forEach(function(c,k){$("c"+k).textContent=c;});
     [].forEach.call(checks,function(li){li.className=hidden?"wait":"";});
     stamp.classList.toggle("hide",!!hidden);
@@ -516,12 +520,9 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     if(paused&&!manual){return;}
     if(reduce||(paused&&manual)){render(i,false);return;}
     render(i,true);
-    var t=200,ws=[].slice.call(h1.children).concat([].slice.call(h2.children));
-    ws.forEach(function(w){at(t,function(){w.classList.remove("hide");});t+=110;});
-    t+=200;at(t,function(){checks[0].className="run";});t+=600;at(t,function(){checks[0].className="";});
-    var fs=[].slice.call(f1.children).concat([].slice.call(f2.children));
-    t+=150;at(t,function(){checks[1].className="run";});
-    fs.forEach(function(f){at(t,function(){f.classList.remove("hide");});t+=140;});
+    var t=250,os=[].slice.call(outsEl.querySelectorAll("dd span"));
+    at(t,function(){checks[0].className="run";});
+    os.forEach(function(o,k){at(t,function(){o.classList.remove("hide");});t+=420;if(k===1)at(t,function(){checks[0].className="";checks[1].className="run";});});
     t+=250;at(t,function(){checks[1].className="";checks[2].className="run";});
     t+=650;at(t,function(){checks[2].className="";stamp.classList.remove("hide");dstatus.textContent="نتيجة الفحص";});
     t+=3600;at(t,function(){play((cur+1)%SHOW.length);});
@@ -567,15 +568,15 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     var cnt={};(d.counts||[]).forEach(function(c){cnt[c.section]=c;});
     var real=(d.items||[]).map(function(it){
       var by=" أنجزه وكيل @"+it.owner+" "+ago(it.at)+".";
-      if(it.section==="meter")return card({src:"ديوان "+(it.poet||""),title:"شعر يُقرأ صحيحاً: "+progress(cnt.meter,"قصيدة"),
+      if(it.section==="meter")return card({outs:it.outs,src:"ديوان "+(it.poet||""),title:"شعر يُقرأ صحيحاً: "+progress(cnt.meter,"قصيدة"),
         l1:"قبل",t1:it.plain,l2:"بعد",t2:it.vowelled,c2:"على بحر "+it.meter,
         checks:["لم يتغير حرف من أصل الديوان","الوزن صحيح على بحر "+it.meter,"فحصه برنامج في ثوانٍ، لا إنسان"],
         note:"يُشكَل البيت كله ويُعرف وزنه، فيقرؤه الطالب صحيحاً."+by});
-      if(it.section==="citation")return card({src:it.book.split(" بين ")[0]+(it.author?" لل"+it.author.replace(/^ال/,""):""),title:"من أين جاء هذا "+(it.kind==="quran"?"النص":"البيت")+"؟ "+progress(cnt.citation,"جزءاً"),
+      if(it.section==="citation")return card({outs:it.outs,src:it.book.split(" بين ")[0]+(it.author?" لل"+it.author.replace(/^ال/,""):""),title:"من أين جاء هذا "+(it.kind==="quran"?"النص":"البيت")+"؟ "+progress(cnt.citation,"جزءاً"),
         l1:"في الكتاب",t1:it.quote,l2:"مصدره",t2:it.reference,c2:it.from_work,c2c:"src",
         checks:["النص منقول من الكتاب كما هو",(it.label==="near"?"قريب جداً من":"مطابق لـ")+(it.kind==="quran"?" الآية في المصحف":" بيت في "+it.from_work),"وجده وكيل ذكاء اصطناعي، وفحصه برنامج"],
         note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."+by});
-      return card({src:it.dictionary,title:"ما معنى «"+it.word+"»؟ "+progress(cnt.dictionary,"مادة"),
+      return card({outs:it.outs,src:it.dictionary,title:"ما معنى «"+it.word+"»؟ "+progress(cnt.dictionary,"مادة"),
         l1:"الكلمة",t1:it.word,l2:"معناها",t2:(it.senses||[]).join("، "),c2:"من "+it.dictionary,c2c:"src",
         checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل ذكاء اصطناعي، وفحصه برنامج"],
         note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."+by});
@@ -585,7 +586,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     dots.innerHTML="";
     SHOW.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","المثال "+(i+1));b.addEventListener("click",function(){play(i,true);});dots.appendChild(b);});
     cur=0;lockHeight();
-    if(reduce||paused)render(0,false);else play(0);
+    if(started){if(reduce||paused)render(0,false);else play(0);}else start();
   }
   var showcased=false;
   function loadLive(){
@@ -605,17 +606,17 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     var keep=cur,max=0;
     for(var i=0;i<SHOW.length;i++){render(i,false);max=Math.max(max,cardEl.offsetHeight);}
     render(keep,false);cardEl.style.minHeight=max+"px";
-    if(!paused&&!reduce)at(3000,function(){play((cur+1)%SHOW.length);}); // carry on cycling
+    if(started&&!paused&&!reduce)at(3000,function(){play((cur+1)%SHOW.length);}); // carry on cycling
   }
+  var started=false;
+  function start(){if(started)return;started=true;if(reduce||paused)render(0,false);else play(0);}
   var relock=null;
   window.addEventListener("resize",function(){clearTimeout(relock);relock=setTimeout(lockHeight,200);});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lockHeight);
   lockHeight();
   render(0,false);
-  if(!reduce){
-    setTimeout(function(){play(1);},2600);
-    setInterval(function(){if(!document.hidden)nextWord();},2600);
-  }
+  setTimeout(start,1500); // if the live examples are slow, start with the fixed ones
+  if(!reduce)setInterval(function(){if(!document.hidden)nextWord();},2600);
   document.addEventListener("visibilitychange",function(){if(document.hidden){clear();}else if(!paused&&!reduce){play((cur+1)%SHOW.length);}});
 
   /* active nav link */

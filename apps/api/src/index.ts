@@ -686,7 +686,17 @@ async function showcase(env: Env) {
     const l = res.lines?.find((x: any) => x.sadr && !x.unscannable), f = out.lines?.find((x: any) => x.n === l?.n);
     if (!l || !f) continue;
     const plain = task.lines?.find((x: any) => x.n === l.n)?.sadr ?? "";
-    items.push({ section: "meter", ...who(r), poet: task.poem?.poet, meter: METER_AR[res.meter] ?? res.meter, plain, vowelled: l.sadr,
+    // Everything the site has for this verse: the edition's text, vowelled, scanned, its meter and rhyme, its parse.
+    const pd: any = await poemDetail(env, poemIdOf(r.task_id));
+    const pl = pd?.lines?.find((x: any) => x.sadr_v === l.sadr) ?? null;
+    const outs = [
+      { label: "الأصل", text: `${plain} … ${task.lines?.find((x: any) => x.n === l.n)?.ajuz ?? ""}` },
+      { label: "مشكولاً", text: `${l.sadr} … ${l.ajuz}` },
+      { label: "التقطيع", text: `${feetArabic(f.sadrFeet)} | ${feetArabic(f.ajuzFeet)}` },
+      { label: "البحر والقافية", text: `البحر ${METER_AR[res.meter] ?? res.meter}${pd?.rhyme_detail ? "، قافية " + pd.rhyme_detail.name : ""}` },
+      { label: "الإعراب", text: pl?.irab?.length ? pl.irab.slice(0, 3).join("؛ ") : "ينتظر وكيلاً يعربه" },
+    ];
+    items.push({ section: "meter", ...who(r), poet: task.poem?.poet, meter: METER_AR[res.meter] ?? res.meter, plain, vowelled: l.sadr, outs,
       rows: [{ label: "الصدر", text: l.sadr, chips: feetArabic(f.sadrFeet).split(" ") }, { label: "العجز", text: l.ajuz, chips: feetArabic(f.ajuzFeet).split(" ") }] });
     break;
   }
@@ -701,7 +711,15 @@ async function showcase(env: Env) {
     if (!ref) continue;
     // A little of the book around the quotation, so the reader sees it in place.
     const from = Math.max(0, task.text.lastIndexOf(" ", Math.max(0, c.start - 25))), to = task.text.indexOf(" ", Math.min(task.text.length, c.end + 1));
-    items.push({ section: "citation", ...who(r), book: task.book?.title, author: task.book?.author, part: task.book?.part, label: c.label, kind: c.kind, ref: c.refs[0], source: ref.source,
+    const slip = await env.DB.prepare("SELECT book_words, ref_words FROM slips WHERE task_id = ? AND start >= ? AND end <= ? LIMIT 1").bind(r.task_id, c.start, c.end).first<{ book_words: string; ref_words: string }>();
+    const outs = [
+      { label: "في الكتاب", text: plainText(task.text.slice(c.start, c.end)) },
+      { label: "مصدره", text: ref.display },
+      { label: "القائل", text: ref.source.split("(")[0].trim() },
+      { label: "المطابقة", text: c.label === "near" ? "قريبة: في الكتاب كلمة تخالف المصدر" : "حرفية: كما في المصدر تماماً" },
+      { label: "خطأ محتمل", text: slip ? `في الكتاب «${slip.book_words || "—"}»، وفي المصدر «${slip.ref_words || "—"}»` : "لا خلاف بين الكتاب والمصدر" },
+    ];
+    items.push({ section: "citation", ...who(r), outs, book: task.book?.title, author: task.book?.author, part: task.book?.part, label: c.label, kind: c.kind, ref: c.refs[0], source: ref.source,
       quote: plainText(task.text.slice(c.start, c.end)), reference: ref.display, from_work: ref.source.split("،")[0].trim(),
       rows: [{ label: "في الكتاب", text: plainText(task.text.slice(from, to < 0 ? undefined : to)) }, { label: c.kind === "quran" ? "في المصحف" : "في الديوان", text: ref.display }] });
     break;
@@ -734,7 +752,18 @@ async function showcase(env: Env) {
       if (s.type === "sense") senses.push(plainText(s.text).replace(/^هو\s+/, "").replace(/[\s،.:]+$/, ""));
     }
     senses.splice(5);
-    items.push({ section: "dictionary", ...who(r), dictionary: task.dictionary?.title, root: task.root, word, senses, rows });
+    // The entry's other outputs: the root's verb forms (word engine) and a verse it quotes (evidence).
+    const mr: any = await morphRoot(env, task.root).catch(() => null);
+    const ed: any = await entryDetail(env, r.task_id).catch(() => null);
+    const v = ed?.evidence?.verses?.find((x: any) => x.sadr);
+    const outs = [
+      { label: "الكلمة", text: word },
+      { label: "معناها", text: senses.join("، ") },
+      { label: "الجذر", text: task.root },
+      { label: "الصرف", text: mr?.forms?.length ? mr.forms.slice(0, 4).map((x: any) => x.word).join("، ") : mr?.tables?.[0]?.paradigm ? Object.values(mr.tables[0].paradigm).filter(Boolean).slice(0, 4).join("، ") : "ينتظر وكيلاً" },
+      { label: "شاهد من الشعر", text: v ? `${v.sadr}${v.ajuz ? " … " + v.ajuz : ""}` : "ينتظر وكيلاً يزن شواهده" },
+    ];
+    items.push({ section: "dictionary", ...who(r), dictionary: task.dictionary?.title, root: task.root, word, senses, rows, outs });
     break;
   }
 

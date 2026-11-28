@@ -365,7 +365,7 @@ async function listBooks(env: Env) {
 }
 
 /** One part of a book: its text and every quotation found in it, with the reference texts. */
-async function partDetail(env: Env, id: string) {
+async function partDetail(env: Env, id: string, edition: string | null = null) {
   const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'citation'").bind(id).first<{ status: string; payload: string }>();
   if (!row) return null;
   const task = JSON.parse(row.payload);
@@ -378,7 +378,14 @@ async function partDetail(env: Env, id: string) {
     for (const q of r.results) refs[q.id] = { display: q.display, source: q.source };
   }
   const slips = (await env.DB.prepare("SELECT ref, kind, start, end, book_words, ref_words, class, likely, before, after FROM slips WHERE task_id = ? ORDER BY start").bind(id).all<any>()).results;
-  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips };
+  // Other editions of this part, for reading side by side; the quotations stay marked on this one.
+  const editions = (await env.DB.prepare("SELECT edition AS id, label FROM part_editions WHERE task_id = ? ORDER BY edition").bind(id).all<{ id: string; label: string }>()).results;
+  let view = null;
+  if (edition) {
+    const e = await env.DB.prepare("SELECT edition, label, source, text, diffs FROM part_editions WHERE task_id = ? AND edition = ?").bind(id, edition).first<any>();
+    if (e) view = { edition: e.edition, label: e.label, source: JSON.parse(e.source), text: e.text, diffs: JSON.parse(e.diffs) };
+  }
+  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view };
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
@@ -482,7 +489,7 @@ export default {
       }
       const bp = p.match(/^\/api\/part\/(.+)$/);
       if (bp) {
-        const out = await partDetail(env, decodeURIComponent(bp[1]));
+        const out = await partDetail(env, decodeURIComponent(bp[1]), url.searchParams.get("edition"));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown part.", 404);
       }
       if (p === "/api/release" && req.method === "POST") return release(req, env);

@@ -31,6 +31,12 @@ mark.near{border-bottom-style:dashed}
 mark sup{font-family:var(--f-body);font-size:.62rem;color:var(--lapis);margin-inline-start:2px}
 mark.quran sup{color:var(--ok)}
 mark.on,mark:hover{background:var(--lapis-soft)}
+.eds{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.88rem;margin-top:6px}
+.eds:empty{display:none}
+.eds a{padding:4px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink-2);background:var(--sheet)}
+.eds a small{font-family:var(--f-mono);font-size:.7rem;opacity:.75}
+.eds a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+.dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px;cursor:help}
 .focus{background:var(--warn-soft);color:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--warn);scroll-margin-top:140px}
 .focus.pulse{animation:pulse 1.4s ease-out 2}
 @keyframes pulse{0%{box-shadow:0 0 0 2px var(--warn)}50%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 2px var(--warn)}}
@@ -76,6 +82,7 @@ aside h2{font-size:1.05rem}
     <h1 id="title">…</h1>
     <div class="by" id="by"></div>
     <div class="bar"><span id="facts" class="muted"></span><span class="pager" id="pager"></span></div>
+    <div class="eds" id="eds"></div>
   </div>
   <div class="layout">
     <article class="sheet" id="text"><p class="empty">جارٍ تحميل النص…</p></article>
@@ -91,7 +98,9 @@ aside h2{font-size:1.05rem}
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   var qs=new URLSearchParams(location.search),id=qs.get("id");
-  var at=/^(\d+)-(\d+)$/.exec(qs.get("at")||""),F=at?{s:+at[1],e:+at[2]}:null;
+  var at=/^(\d+)-(\d+)$/.exec(qs.get("at")||""),ed=qs.get("ed");
+  // Highlighted stretches of the text: the place asked for (?at=), or the words that differ in another edition.
+  var HL=at&&!ed?[{s:+at[1],e:+at[2],cls:"focus"}]:[];
   if(!id){document.getElementById("text").innerHTML='<p class="empty">لم يُحدَّد جزء. <a href="/books.html">اختر من الكتب</a>.</p>';return;}
 
   // The part is OpenITI mARkdown: "# " opens a paragraph, "~~" continues one, "### |" is a heading,
@@ -100,9 +109,12 @@ aside h2{font-size:1.05rem}
     var marks=found.slice().sort(function(a,b){return a.start-b.start;}),mi=0,cur=null,out=[];
     function open(){out.push('<mark data-i="'+cur+'" class="'+marks[cur].kind+(marks[cur].label==="near"?" near":"")+'">');}
     function put(a,e){
-      if(!F||e<=F.s||a>=F.e){out.push(esc(text.slice(a,e)));return;}
-      var x=Math.max(a,F.s),y=Math.min(e,F.e);
-      out.push(esc(text.slice(a,x))+'<span class="focus">'+esc(text.slice(x,y))+'</span>'+esc(text.slice(y,e)));
+      for(var k=0;k<HL.length&&a<e;k++){
+        var h=HL[k];if(h.e<=a||h.s>=e)continue;
+        var x=Math.max(a,h.s),y=Math.min(e,h.e);
+        out.push(esc(text.slice(a,x))+'<span class="'+h.cls+'"'+(h.title?' title="'+esc(h.title)+'"':'')+'>'+esc(text.slice(x,y))+'</span>');a=y;
+      }
+      out.push(esc(text.slice(a,e)));
     }
     function plain(a,b){
       while(a<b){
@@ -111,13 +123,14 @@ aside h2{font-size:1.05rem}
       }
     }
     function brk(html){if(cur!==null){out.push("</mark>"+html);open();}else out.push(html);}
-    var tok=/(^|\n)### \|*([^\n]*)|(^|\n)# |\n~~|PageV(\d+)P(\d+)|\bms\d+\b|#META#[^\n]*/g,i=0,m;
+    var tok=/(^|\n)### \|*([^\n]*)|(^|\n)# |\n~~|%~%|PageV(\d+)P(\d+)|\bms\d+\b|#META#[^\n]*/g,i=0,m;
     out.push("<p>");
     while((m=tok.exec(text))){
       plain(i,m.index);
       if(m[2]!==undefined&&/###/.test(m[0]))brk("</p><h3>"+esc(m[2].trim())+"</h3><p>");
       else if(/# $/.test(m[0]))brk("</p><p>");
       else if(m[0]==="\n~~")brk(" ");
+      else if(m[0]==="%~%")brk(" … "); // the mark between the two halves of a verse
       else if(m[4])brk('<span class="pg">ص '+ar(+m[5])+'</span>');
       i=m.index+m[0].length;
     }
@@ -127,6 +140,7 @@ aside h2{font-size:1.05rem}
     return out.join("").replace(/<p>\s*<\/p>/g,"");
   }
 
+  function text0(t,x){return t.slice(x.start,x.end);}
   function refLine(ref,refs){
     var r=refs[ref]||{};
     if(ref.indexOf("quran/")===0){var sa=ref.slice(6),sv=sa.split(":");return '<div class="ref">﴿'+esc(r.display)+'﴾</div><div class="src">القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1])+'، <a href="https://tanzil.net/#'+esc(sa)+'" rel="noopener">في تنزيل</a></div>';}
@@ -134,8 +148,33 @@ aside h2{font-size:1.05rem}
     return '<div class="ref">'+esc(r.display)+'</div><div class="src">'+esc(r.source)+'، <a href="/poem.html?id='+encodeURIComponent(pid)+'">القصيدة</a></div>';
   }
 
-  fetch("/api/part/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){
+  fetch("/api/part/"+encodeURIComponent(id)+(ed?"?edition="+encodeURIComponent(ed):"")).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){
     var b=d.book||{},found=(d.found||[]).slice().sort(function(a,c){return a.start-c.start;});
+    var view=d.view,link=function(extra){return "/part.html?id="+encodeURIComponent(id)+(extra||"");};
+    // The edition switch: the task's own edition (quotations marked) and any other edition of this part.
+    if((d.editions||[]).length){
+      var own=(d.source&&d.source.path||"").split("/").pop().replace(/\.(completed|mARkdown)$/,"").replace(/-ara\d+$/,"").split(".").pop();
+      document.getElementById("eds").innerHTML='<span class="muted">النسخة:</span><a href="'+link()+'"'+(view?'':' aria-current="true"')+'>المعتمدة <small>'+esc(own)+'</small></a>'+
+        d.editions.map(function(e){return '<a href="'+link("&ed="+encodeURIComponent(e.id))+'"'+(view&&view.edition===e.id?' aria-current="true"':'')+'>'+esc(e.label)+'</a>';}).join("");
+    }
+    if(view){
+      HL=view.diffs.map(function(x){return {s:x.start,e:x.end,cls:"dif",title:"في النسخة المعتمدة: "+x.other};});
+      document.title="الجزء "+ar(b.part)+" من "+b.title+"، "+view.label+" | ضاد";
+      document.getElementById("crumb").textContent=b.title;
+      document.getElementById("title").textContent=b.title;
+      document.getElementById("by").textContent=b.author+"، الجزء "+ar(b.part)+" من "+ar(b.parts)+"، "+view.label;
+      document.getElementById("facts").textContent="كلمات تختلف عن النسخة المعتمدة: "+ar(view.diffs.length);
+      var base0=id.replace(/part\d+$/,""),pad0=function(n){return ("00"+n).slice(-3);},edq="&ed="+encodeURIComponent(view.edition);
+      document.getElementById("pager").innerHTML=(b.part>1?'<a href="/part.html?id='+encodeURIComponent(base0+"part"+pad0(b.part-1))+edq+'">الجزء السابق</a>':'<span>الجزء السابق</span>')+
+        (b.part<b.parts?'<a href="/part.html?id='+encodeURIComponent(base0+"part"+pad0(b.part+1))+edq+'">التالي</a>':'<span>التالي</span>');
+      document.getElementById("text").innerHTML=render(view.text,[]);
+      document.querySelector("aside h2").textContent="بين النسختين";
+      document.getElementById("notes").innerHTML='<li class="ed">هذا نص الجزء كما في '+esc(view.label)+'. الاقتباسات معلَّمة على <a href="'+link()+'">النسخة المعتمدة</a>، والكلمات المظلَّلة هنا تختلف عنها.</li>'+
+        view.diffs.map(function(x){return '<li class="ed"><div class="src">هنا «'+esc(text0(view.text,x))+'»، وفي المعتمدة «'+esc(x.other)+'»</div></li>';}).join("");
+      var vs=view.source||{};
+      document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(vs.repo)+'/blob/'+esc(vs.commit)+'/'+esc(vs.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(vs.license)+'.';
+      return;
+    }
     document.title="الجزء "+ar(b.part)+" من "+b.title+" | ضاد";
     document.getElementById("crumb").textContent=b.title;
     document.getElementById("title").textContent=b.title;

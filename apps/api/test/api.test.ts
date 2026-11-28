@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -208,4 +208,16 @@ test("spot checks: a hidden quotation found again scores and is recorded; a dry 
   const me = board.owners.find((o: any) => o.handle === "tester");
   assert.equal(me.spot_hidden, 1);
   assert.equal(me.spot_caught, 1);
+});
+
+test("a part lists its other editions and serves one with the differing words", async () => {
+  const id = (db.prepare("SELECT id FROM tasks WHERE section = 'citation' ORDER BY id LIMIT 1").get() as any).id;
+  db.prepare("INSERT INTO part_editions (task_id, edition, label, source, text, diffs) VALUES (?, 'edition/x', 'طبعة أخرى', '{}', ?, ?)")
+    .run(id, "# قال أبو الطيب شعرا", JSON.stringify([{ start: 2, end: 5, other: "وقال" }]));
+  const base = await (await call("/api/part/" + encodeURIComponent(id))).json() as any;
+  assert.deepEqual(base.editions, [{ id: "edition/x", label: "طبعة أخرى" }]);
+  assert.equal(base.view, null);
+  const other = await (await call("/api/part/" + encodeURIComponent(id) + "?edition=edition%2Fx")).json() as any;
+  assert.equal(other.view.text, "# قال أبو الطيب شعرا");
+  assert.equal(other.view.diffs[0].other, "وقال");
 });

@@ -93,6 +93,43 @@ if (import.meta.main) {
     out.push({ task: t.id, start: w.start - t.source.range[0], end: w.end - t.source.range[0], a: ta.slice(w.start, w.end), b: tb.slice(body(tb) + wb[d.b].start, body(tb) + wb[d.b].end), class: cls, likely: likelyOf(d.aKey, d.bKey) });
   }
   console.error(`${wa.length} / ${wb.length} words, ${diffs.length} one-for-one differences, kept ${out.length}: ${JSON.stringify(counts)}`);
+  if (process.argv.includes("--parts")) {
+    // Each part as the other edition has it: the stretch between the words that line up with the part's
+    // first and last words, widened to whole paragraphs. Differing words are given in the slice's offsets.
+    const pairs = anchorPairs(wa.map((w) => w.key), wb.map((w) => w.key));
+    const toB = (i: number) => {
+      let lo = 0, hi = pairs.length - 1, best = -1;
+      while (lo <= hi) { const m = (lo + hi) >> 1; if (pairs[m][0] <= i) { best = m; lo = m + 1; } else hi = m - 1; }
+      return best < 0 ? -1 : pairs[best][1] + (i - pairs[best][0]);
+    };
+    const bodyB = body(tb), parts = [];
+    for (const t of tasks) {
+      const [r0, r1] = t.source.range;
+      const ia = wa.findIndex((w) => w.start >= r0);
+      let ja = -1;
+      for (let k = wa.length - 1; k >= 0; k--) if (wa[k].end <= r1) { ja = k; break; }
+      if (ia < 0 || ja < ia) continue;
+      const b0 = toB(ia), b1 = toB(ja);
+      if (b0 < 0 || b1 < b0 || b1 >= wb.length) continue;
+      const ratio = (b1 - b0 + 1) / (ja - ia + 1);
+      if (ratio < 0.5 || ratio > 3) continue; // the other edition does not have this stretch in the same shape
+      const from = tb.lastIndexOf("\n", bodyB + wb[b0].start) + 1;
+      const next = tb.slice(bodyB + wb[b1].end).search(/\n(# |###)/);
+      const to = next < 0 ? tb.length : bodyB + wb[b1].end + next + 1;
+      const diffsHere = [];
+      for (const d of diffs) {
+        if (d.a < ia || d.a > ja) continue;
+        if (d.aKey.length < 2 || d.bKey.length < 2 || editDistance(d.aKey, d.bKey) > 2) continue;
+        const w = wb[d.b];
+        diffsHere.push({ start: bodyB + w.start - from, end: bodyB + w.end - from, other: ta.slice(wa[d.a].start, wa[d.a].end) });
+      }
+      parts.push({ task: t.id, range: [from, to], text: tb.slice(from, to), diffs: diffsHere });
+    }
+    const label = arg("--b-label") ?? bBase;
+    console.error(parts.length + " of " + tasks.length + " parts found in the other edition");
+    process.stdout.write(JSON.stringify({ edition: { id: "edition/" + bBase, label, repo: arg("--b-repo"), commit: arg("--b-commit"), path: bPath, license: "CC BY-NC-SA 4.0" }, parts }, null, 1));
+    process.exit(0);
+  }
   if (process.argv.includes("--sql")) {
     // Rows for the slips table: the first edition's words, the other edition's words, and the context.
     const q = (v: unknown) => (v === null ? "NULL" : typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);

@@ -16,6 +16,11 @@ export function seedSql(d: any): string {
   for (const x of d.quotes ?? []) {
     out.push(`INSERT OR REPLACE INTO quotes (id, kind, display, text_key, source, label) VALUES (${q(x.id)}, ${q(x.kind)}, ${q(x.display)}, ${q(matchKey(x.display))}, ${q(x.source)}, ${q(x.label ?? "checked")});`);
   }
+  // Another edition of a book's parts (tools/edition-compare.ts --parts).
+  if (d.edition) for (const p of d.parts ?? []) {
+    const { id, label, ...source } = d.edition;
+    out.push(`INSERT OR REPLACE INTO part_editions (task_id, edition, label, source, text, diffs) VALUES (${q(p.task)}, ${q(id)}, ${q(label)}, ${q(JSON.stringify({ ...source, range: p.range }))}, ${q(p.text)}, ${q(JSON.stringify(p.diffs))});`);
+  }
   return out.join("\n") + "\n";
 }
 

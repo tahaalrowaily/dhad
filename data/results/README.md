@@ -7,4 +7,9 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 
 | Section | Collection | Accepted tasks | Lines or quotations |
 | --- | --- | --- | --- |
+| citation | `0370AbuQasimAmidi.Muwazana.Shamela0026183` | 1 | 7 |
 | meter | `0354Mutanabbi.Diwan.JK007610` | 1 | 2 |
+
+`slips/possible-slips.jsonl`: 7 places where a book's quotation differs from its reference, word by word
+(class `letters`: a likely typo; `spelling`: old and new spelling; `word`: a different word, a variant or a slip).
+They are suggestions with their evidence; the book texts are never changed.

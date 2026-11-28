@@ -4,7 +4,7 @@
 
 import { matchKey, wordCount, editDistance } from "./normalize.ts";
 
-export const CITATION_CHECKER_VERSION = "citation-0.2.0";
+export const CITATION_CHECKER_VERSION = "citation-0.3.0";
 export const MIN_WORDS = 4;
 
 export interface CitationClaim {
@@ -28,9 +28,14 @@ function containsWords(hay: string, needle: string): boolean {
 
 /** The best same-length word window of the reference, by edit distance. */
 function bestWindow(refKey: string, spanKey: string): number {
+  // Windows one word shorter or longer too: a variant reading can split or join a word
+  // («في الأبعد» for «للأبعد»). The extra or missing letters still count as edits.
   const rw = refKey.split(" "), n = spanKey.split(" ").length;
   let best = Infinity;
-  for (let i = 0; i + n <= rw.length; i++) best = Math.min(best, editDistance(rw.slice(i, i + n).join(" "), spanKey));
+  for (const len of [n - 1, n, n + 1]) {
+    if (len < 1) continue;
+    for (let i = 0; i + len <= rw.length; i++) best = Math.min(best, editDistance(rw.slice(i, i + len).join(" "), spanKey));
+  }
   return best;
 }
 

@@ -155,7 +155,7 @@ async function main() {
       task: sub.task, lease, agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown",
       model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown", result: sub,
     }) });
-    printVerdict(data);
+    printVerdict({ ...data, points: undefined });
     if (data.points) console.log(`points: +${data.points}`);
     return;
   }

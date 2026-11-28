@@ -477,7 +477,8 @@ async function entryDetail(env: Env, id: string) {
     "SELECT task_id AS id, root FROM dict_index WHERE base = ? AND task_id IN ((SELECT MAX(task_id) FROM dict_index WHERE base = ?1 AND task_id < ?2 AND (part IS NULL OR part = 1)), (SELECT MIN(task_id) FROM dict_index WHERE base = ?1 AND task_id > ?2 AND (part IS NULL OR part = 1))) ORDER BY task_id",
   ).bind(task.id.split("/")[1], id).all<{ id: string; root: string }>()).results;
   // Long entries are read in parts: list them all.
-  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE task_id LIKE ? ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p%").all()).results : [];
+  // instr, not LIKE: D1 refuses LIKE patterns longer than about 50 bytes, and these ids are longer.
+  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE instr(task_id, ?) = 1 ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p").all()).results : [];
   return {
     id, status: row.status, root: task.root, dictionary: task.dictionary, source: task.source, text: task.text,
     part: task.part ?? null, parts, owners: subs.length,

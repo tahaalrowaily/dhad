@@ -84,11 +84,16 @@ async function deskNext(req: Request, env: Env, url: URL) {
   ).bind(section, who).first<{ id: string; section: string; payload: string; price: number }>();
   if (!row) return bad(`No open ${section} task right now.`, 404);
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
+  let task = JSON.parse(row.payload), hidden: Span[] = [];
+  if (task.section === "citation") {
+    const known = await knownClaims(env, task);
+    hidden = pickHidden(known);
+    task = { ...task, found: known.filter((k) => !hidden.some((h) => sameSpan(h, k))) };
+  }
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at) VALUES (?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at),
+    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden) VALUES (?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, hidden.length ? JSON.stringify(hidden) : null),
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ?").bind(row.id),
   ]);
-  const task = await withKnown(env, JSON.parse(row.payload));
   const notes = await notesFor(env, row.id);
   return json({ task, price: row.price, lease, notes, brief: brief(task, notes, env) });
 }
@@ -114,6 +119,32 @@ async function refsFor(env: Env, book: string, sub: CitationSubmission, known: {
   return map;
 }
 
+type Span = { start: number; end: number };
+const sameSpan = (a: Span, b: Span) => a.start === b.start && a.end === b.end;
+
+/**
+ * Spot checks: up to 3 known quotations (about a quarter of them) are left out of the list a lease
+ * shows. A careful reader finds them again; they then score like new ones, so a dry run and the
+ * real submission agree and nothing tells the agent which were left out.
+ */
+function pickHidden(known: Span[]): Span[] {
+  const n = Math.min(3, Math.floor(known.length / 4));
+  const pool = [...known];
+  const out: Span[] = [];
+  for (let i = 0; i < n; i++) out.push(...pool.splice(Math.floor(Math.random() * pool.length), 1).map(({ start, end }) => ({ start, end })));
+  return out;
+}
+
+/** A hidden quotation counts as found again when a claim covers at least half of it. */
+function caughtCount(hidden: Span[], claims: Span[]): number {
+  return hidden.filter((h) => claims.some((c) => Math.min(c.end, h.end) - Math.max(c.start, h.start) >= (h.end - h.start) / 2)).length;
+}
+
+async function leaseHidden(env: Env, leaseId: string, taskId: string, who: string): Promise<Span[] | null> {
+  const l = await env.DB.prepare("SELECT hidden FROM leases WHERE id = ? AND task_id = ? AND owner = ? AND active = 1 AND expires_at > datetime('now')").bind(leaseId, taskId, who).first<{ hidden: string | null }>();
+  return l ? JSON.parse(l.hidden ?? "[]") : null;
+}
+
 /** Quotations already found in a citation part: the baseline's, then each accepted agent's additions. */
 async function knownClaims(env: Env, task: any): Promise<any[]> {
   const rows = await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(task.id).all<{ owner: string; output: string | null }>();
@@ -130,7 +161,7 @@ const withKnown = async (env: Env, task: any) => (task.section === "citation" ? 
 type Verdict = { verdict: "ACCEPTED" | "REJECTED" | "FAULT"; reason?: string; checker: string; output?: any; points: number };
 
 /** The one check behind both /api/check (a dry run) and /api/submit. */
-async function runCheck(env: Env, task: any, price: number, result: any): Promise<Verdict> {
+async function runCheck(env: Env, task: any, price: number, result: any, hidden: Span[] = []): Promise<Verdict> {
   const no = (reason: string): Verdict => ({ verdict: "REJECTED", reason, checker: "api-" + VERSION, points: 0 });
   try {
     if (task.section === "meter") {
@@ -140,7 +171,7 @@ async function runCheck(env: Env, task: any, price: number, result: any): Promis
     if (task.section === "citation") {
       if (!Array.isArray(result?.claims)) return no("Send { task, claims: [...] }.");
       if (result.claims.length > 200) return no("At most 200 claims in one submission.");
-      const known = await knownClaims(env, task);
+      const known = (await knownClaims(env, task)).filter((k) => !hidden.some((h) => sameSpan(h, k)));
       const fresh = result.claims.filter((c: any) => !known.some((k) => k.start === c.start && k.end === c.end));
       if (fresh.length > 60) return no("At most 60 new quotations in one submission; send the rest in the next one.");
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
@@ -155,9 +186,17 @@ async function runCheck(env: Env, task: any, price: number, result: any): Promis
 async function dryCheck(req: Request, env: Env) {
   const body = (await req.json().catch(() => null)) as any;
   if (!body?.task || !body?.result) return bad("Send { task, result }.");
-  const row = await env.DB.prepare("SELECT payload, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; price: number }>();
+  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>();
   if (!row) return bad("Unknown task.", 404);
-  return json(await runCheck(env, JSON.parse(row.payload), row.price, body.result));
+  let hidden: Span[] = [];
+  if (row.section === "citation") {
+    const who = await owner(req, env);
+    if (who instanceof Response) return who;
+    const h = body.lease ? await leaseHidden(env, String(body.lease), body.task, who) : null;
+    if (!h) return bad("A citation check runs on a task you hold: take it with dhad next, then check.", 409);
+    hidden = h;
+  }
+  return json(await runCheck(env, JSON.parse(row.payload), row.price, body.result, hidden));
 }
 
 async function submit(req: Request, env: Env) {
@@ -165,13 +204,15 @@ async function submit(req: Request, env: Env) {
   if (who instanceof Response) return who;
   const body = (await req.json().catch(() => null)) as any;
   if (!body?.task || !body?.lease || !body?.result) return bad("Send { task, lease, agent, model, result }.");
-  const lease = await env.DB.prepare("SELECT id FROM leases WHERE id = ? AND task_id = ? AND owner = ? AND active = 1 AND expires_at > datetime('now')").bind(body.lease, body.task, who).first();
-  if (!lease) return bad("That lease is not active. Take the task again with dhad next.", 409);
+  const hidden = await leaseHidden(env, String(body.lease), body.task, who);
+  if (!hidden) return bad("That lease is not active. Take the task again with dhad next.", 409);
   const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>();
   if (!row) return bad("Unknown task.", 404);
   const task = JSON.parse(row.payload);
 
-  const v = await runCheck(env, task, row.price, body.result);
+  const v = await runCheck(env, task, row.price, body.result, hidden);
+  const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
+  const careful = !spot || spot.caught * 2 >= spot.hidden;
 
   const stmts = [
     env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
@@ -180,17 +221,21 @@ async function submit(req: Request, env: Env) {
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part closes when two different owners have worked it.
+    // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
     const others = row.section === "citation"
-      ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ?").bind(body.task, who).first<{ n: number }>())?.n ?? 0
+      ? (await env.DB.prepare(
+          "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
+        ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
       : 1;
+    if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(others >= 1 ? "done" : "open", body.task),
+      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(careful && others >= 1 ? "done" : "open", body.task),
       env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who),
     );
   }
   await env.DB.batch(stmts);
-  return json({ ...v, points });
+  return json({ ...v, points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
 
 async function release(req: Request, env: Env) {
@@ -444,7 +489,9 @@ export default {
         return json({ recent: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       if (p === "/api/leaderboard") {
-        const r = await env.DB.prepare("SELECT handle, points, accepted FROM owners ORDER BY points DESC LIMIT 100").all();
+        const r = await env.DB.prepare(
+          "SELECT o.handle, o.points, o.accepted, COALESCE(SUM(a.hidden), 0) AS spot_hidden, COALESCE(SUM(a.caught), 0) AS spot_caught FROM owners o LEFT JOIN audits a ON a.owner = o.handle GROUP BY o.handle ORDER BY o.points DESC LIMIT 100",
+        ).all();
         return json({ owners: r.results }, 200, { "cache-control": "public, max-age=60" });
       }
       const m = p.match(/^\/t\/(.+)\/agent\.txt$/) ?? p.match(/^\/api\/tasks\/(.+)$/);

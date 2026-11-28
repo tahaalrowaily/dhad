@@ -119,7 +119,7 @@ async function main() {
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);
     if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
     if (task.section === "citation") {
-      const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result: fillOffsets(sub, task.text) }) });
+      const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
     fail(`No local checker for section "${task.section}" yet.`);

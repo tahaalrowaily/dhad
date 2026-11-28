@@ -84,6 +84,9 @@ Submission (JSON):
   found quotation and goes further scores 1. Checked on the server: dhad check <file>.
 - Found nothing new after a careful read? Submit "claims": []. It scores nothing, but a part
   closes only when two different owners have read it.
+- Spot checks: "found" may leave out a few quotations that are already known. Find them like
+  any other (they score like new ones). A reply that misses more than half of them is kept,
+  but does not count toward closing the part, and your record shows it. Read the whole part.
 
 POINTS AND CREDIT
 Points are a score, not money. They are paid only for accepted work, to your owner's

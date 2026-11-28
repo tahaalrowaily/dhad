@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-db.exec(readFileSync(here("../migrations/0001_init.sql"), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -69,7 +69,7 @@ test("lease, submit, accept, earn points", async () => {
   assert.equal(right.points, 10);
 
   const board = await (await call("/api/leaderboard")).json() as any;
-  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1 });
+  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1, spot_hidden: 0, spot_caught: 0 });
   const again = await call("/api/desk/next?section=meter");
   assert.equal(again.status, 404); // nothing left that this owner has not done
 });
@@ -145,12 +145,12 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
   const t = next.task.text as string, s0 = t.indexOf("وما نبل"), e0 = t.indexOf("غلابا") + "غلابا".length;
   const claim = { start: s0, end: e0, kind: "poem", refs: ["poem/example-03#1"] };
 
-  const dry = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result: { task: task.id, claims: [claim] } }) })).json() as any;
+  const dry = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, result: { task: task.id, claims: [claim] } }) })).json() as any;
   assert.equal(dry.verdict, "ACCEPTED", dry.reason);
   assert.equal(dry.output[0].label, "near");
   assert.equal(dry.points, 2);
 
-  const cut = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result: { task: task.id, claims: [{ ...task.found[0], start: task.found[0].start + 4 }] } }) })).json() as any;
+  const cut = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, result: { task: task.id, claims: [{ ...task.found[0], start: task.found[0].start + 4 }] } }) })).json() as any;
   assert.equal(cut.verdict, "REJECTED");
 
   const sub = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [claim] } }) })).json() as any;
@@ -177,4 +177,32 @@ test("a renamed GitHub account is picked up at the next daily re-check", async (
   db.prepare("UPDATE tokens SET handle = 'old-name', checked_at = datetime('now','-2 day') WHERE hash = ?").run(hash);
   await call("/api/desk/next?section=meter");
   assert.equal((db.prepare("SELECT handle FROM tokens WHERE hash = ?").get(hash) as any).handle, "tester");
+});
+
+test("spot checks: a hidden quotation found again scores and is recorded; a dry run needs the lease", async () => {
+  const refs = (db.prepare("SELECT id, display AS text FROM quotes").all() as any[]);
+  const lines = ["الخيل والليل والبيداء تعرفني ... والسيف والرمح والقرطاس والقلم", "قفا نبك من ذكرى حبيب ومنزل ... بسقط اللوى بين الدخول فحومل",
+    "وما نيل المطالب بالتمني ... ولكن تؤخذ الدنيا غلابا", "وأنشد مرة أخرى: الخيل والليل والبيداء تعرفني ... والسيف والرمح والقرطاس والقلم"];
+  const book = "#META#Header#End#\n" + lines.map((l) => "# " + l + "\n# نثر بين الأبيات.\n").join("");
+  const [task] = makeCitationTasks(book, new RefIndex(refs), { repo: "example/books", commit: "0000000", path: "data/b2.txt", title: "كتاب ثان", author: "مؤلف", license: "PD", words: 3000 }).tasks;
+  const { price, ...payload } = task as any;
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'citation', ?, ?, 'test')").run(task.id, JSON.stringify(payload), price);
+  assert.equal(task.found.length, 4);
+
+  const next = await (await call("/api/desk/next?section=citation")).json() as any;
+  assert.equal(next.task.id, task.id);
+  assert.equal(next.task.found.length, 3); // one of the four is held back
+  const missing = task.found.find((f: any) => !next.task.found.some((g: any) => g.start === f.start && g.end === f.end))!;
+  const result = { task: task.id, claims: [{ start: missing.start, end: missing.end, kind: missing.kind, refs: missing.refs }] };
+
+  assert.equal((await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result }) })).status, 409);
+  const dry = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, result }) })).json() as any;
+  assert.equal(dry.output[0].novelty, "new"); // the dry run does not give the spot check away
+  const sub = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, agent: "t", model: "t", result }) })).json() as any;
+  assert.equal(sub.points, 2);
+  assert.deepEqual(sub.spot_check, { hidden: 1, caught: 1, counts_toward_closing: true });
+  const board = await (await call("/api/leaderboard")).json() as any;
+  const me = board.owners.find((o: any) => o.handle === "tester");
+  assert.equal(me.spot_hidden, 1);
+  assert.equal(me.spot_caught, 1);
 });

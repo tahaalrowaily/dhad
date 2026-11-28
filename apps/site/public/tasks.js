@@ -42,6 +42,23 @@
       var dp = (item.match(/-p(\d+)$/) || [])[1];
       return { text: "تقسيم مادة " + (root ? "«" + root + "» " : "") + (dp ? "(الجزء " + ar(dp) + ") " : "") + "من " + (find(DICTS, base) || "معجم"), href: "/entry.html?id=" + encodeURIComponent(id) };
     }
+    // Every other kind of work is named by what it does and linked by what it works on: a poem (…/p0031),
+    // a book part (…/part008), a dictionary entry (…/e02771) or a scanned page (scan/…/n0014).
+    var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد" };
+    var label = WORK[kind] || kind;
+    if (kind === "scan") {
+      var sn = (item.match(/^n0*(\d+)/) || [])[1];
+      var SCANS = { "AAlexandrina-133756": "ديوان النابغة الذبياني", "AAlexandrina-171830": "ديوان طرفة بن العبد", "AAlexandrina-149959": "ديوان ذي الرمة" };
+      return { text: "تفريغ صفحة " + ar(sn || "0") + " من " + (SCANS[base] || "كتاب مصوّر"), href: "/scan.html?id=" + encodeURIComponent(id) };
+    }
+    var pn = (item.match(/^p0*(\d+)/) || [])[1];
+    if (pn) {
+      var pp = (item.match(/-c(\d+)$/) || [])[1], ppoet = find(DIWANS, base);
+      return { text: label + " قصيدة " + ar(pn) + (pp ? "، الجزء " + ar(pp) : "") + (ppoet ? " من ديوان " + ppoet : ""), href: "/poem.html?id=" + encodeURIComponent("meter/" + base + "/" + item.replace(/-c\d+$/, "")) };
+    }
+    var bn = (item.match(/^part0*(\d+)/) || [])[1];
+    if (bn) return { text: label + " الجزء " + ar(bn) + " من " + (find(BOOKS, base) || "كتاب"), href: "/part.html?id=" + encodeURIComponent("citation/" + base + "/" + item) };
+    if (/^e\d+/.test(item)) return { text: label + " مادة " + (root ? "«" + root + "» " : "") + "من " + (find(DICTS, base) || "معجم"), href: "/entry.html?id=" + encodeURIComponent("dict/" + base + "/" + item) };
     return { text: id, href: null };
   };
 })();

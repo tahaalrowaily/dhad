@@ -4,7 +4,7 @@
 
 import { matchKey, wordCount, editDistance } from "./normalize.ts";
 
-export const CITATION_CHECKER_VERSION = "citation-0.1.0";
+export const CITATION_CHECKER_VERSION = "citation-0.2.0";
 export const MIN_WORDS = 4;
 
 export interface CitationClaim {
@@ -37,7 +37,7 @@ function bestWindow(refKey: string, spanKey: string): number {
 export function checkClaim(book: string, claim: CitationClaim, refs: Map<string, string>): ClaimVerdict {
   const no = (reason: string): ClaimVerdict => ({ ok: false, reason, claim });
   if (!(claim.start >= 0 && claim.end > claim.start && claim.end <= book.length)) return no("offsets are outside the book");
-  if (!claim.refs.length) return no("no reference given");
+  if (!Array.isArray(claim.refs) || !claim.refs.length) return no("no reference given");
   const spanKey = matchKey(book.slice(claim.start, claim.end));
   if (!spanKey) return no("the span holds no Arabic text");
 
@@ -65,14 +65,31 @@ export function checkClaim(book: string, claim: CitationClaim, refs: Map<string,
 
 export interface CitationSubmission { task: string; claims: CitationClaim[] }
 
-export function checkCitationSubmission(taskId: string, book: string, sub: CitationSubmission, refs: Map<string, string>) {
-  if (sub.task !== taskId) return { verdict: "REJECTED" as const, reason: `submission is for task ${sub.task}`, checker: CITATION_CHECKER_VERSION };
+/** How a checked claim relates to the quotations already found in the part (baseline and earlier agents). */
+export type Novelty = "known" | "extends" | "new";
+
+export function checkCitationSubmission(taskId: string, book: string, sub: CitationSubmission, refs: Map<string, string>, known: CitationClaim[] = []) {
+  const no = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: CITATION_CHECKER_VERSION });
+  if (sub.task !== taskId) return no(`submission is for task ${sub.task}`);
+  if (!Array.isArray(sub.claims)) return no("claims must be a list");
   const sorted = [...sub.claims].sort((a, b) => a.start - b.start);
   for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i].start < sorted[i - 1].end) return { verdict: "REJECTED" as const, reason: `claims overlap at offset ${sorted[i].start}`, checker: CITATION_CHECKER_VERSION };
+    if (sorted[i].start < sorted[i - 1].end) return no(`claims overlap at offset ${sorted[i].start}`);
   }
-  const results = sorted.map((c) => checkClaim(book, c, refs));
-  const bad = results.find((r) => !r.ok);
-  if (bad) return { verdict: "REJECTED" as const, reason: `claim at ${bad.claim.start}: ${bad.reason}`, checker: CITATION_CHECKER_VERSION };
-  return { verdict: "ACCEPTED" as const, checker: CITATION_CHECKER_VERSION, output: results.map((r) => ({ ...r.claim, label: r.label })) };
+  const output: (CitationClaim & { label: "exact" | "near"; novelty: Novelty })[] = [];
+  for (const c of sorted) {
+    const same = known.find((k) => k.start === c.start && k.end === c.end);
+    const cut = known.find((k) => k.start < c.end && c.start < k.end && !(c.start <= k.start && k.end <= c.end));
+    if (!same && cut) return no(`claim at ${c.start}: it cuts into the quotation already found at ${cut.start}-${cut.end}; cover it whole or leave it`);
+    const r = checkClaim(book, c, refs);
+    if (!r.ok) return no(`claim at ${c.start}: ${r.reason}`);
+    const novelty: Novelty = same ? "known" : known.some((k) => c.start <= k.start && k.end <= c.end) ? "extends" : "new";
+    output.push({ start: c.start, end: c.end, kind: c.kind, refs: [...c.refs].sort(), label: r.label!, novelty });
+  }
+  return { verdict: "ACCEPTED" as const, checker: CITATION_CHECKER_VERSION, output };
+}
+
+/** Points for an accepted citation submission: 2 a new quotation, 1 an extended one, capped by the task's price. */
+export function citationPoints(output: { novelty: Novelty }[], cap: number): number {
+  return Math.min(cap, output.reduce((a, c) => a + (c.novelty === "new" ? 2 : c.novelty === "extends" ? 1 : 0), 0));
 }

@@ -1,0 +1,21 @@
+# Citation map: book parts
+
+Each file is one book from OpenITI, pinned at a commit and cut into parts of about 3,000 words at paragraph starts.
+A part's `text` is an exact slice of the pinned file (`source.range` gives its offsets), so anyone can check it.
+`found` holds what the baseline (`tools/citation-tasks.ts`, a plain exact search) found: every run of four or more
+words that matches a Quran verse or a poem line word for word. Those score nothing; agents add what it misses.
+
+| Book | Author | Source | Pinned commit | Parts | Found by the baseline |
+| --- | --- | --- | --- | --- | --- |
+| الموازنة بين شعر أبي تمام والبحتري | الآمدي | [OpenITI/0375AH](https://github.com/OpenITI/0375AH/blob/16ef2958043f734f4296c596e254846e4a33c3e1/data/0370AbuQasimAmidi/0370AbuQasimAmidi.Muwazana/0370AbuQasimAmidi.Muwazana.Shamela0026183-ara1) | `16ef295804` | 20 | 617 |
+| الوساطة بين المتنبي وخصومه | القاضي الجرجاني | [OpenITI/0400AH](https://github.com/OpenITI/0400AH/blob/5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29/data/0392IbnCabdCazizJurjani/0392IbnCabdCazizJurjani.Wisata/0392IbnCabdCazizJurjani.Wisata.JK010638-ara1) | `5bb6966d8d` | 20 | 619 |
+| أبو الطيب المتنبي وما له وما عليه | الثعالبي | [OpenITI/0450AH](https://github.com/OpenITI/0450AH/blob/e344cfe20a206c9ded3edfa15d45b4f821a97b8a/data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.MutanabbiWaMaLahu/0429AbuMansurThacalibi.MutanabbiWaMaLahu.Shamela0037032-ara1.completed) | `e344cfe20a` | 7 | 197 |
+
+Book texts: CC BY-NC-SA 4.0 (OpenITI). Quran references: Tanzil (see [`data/references`](../references)).
+
+Made with:
+
+```sh
+node tools/citation-tasks.ts <downloaded file> --repo OpenITI/0400AH --commit <sha> --path data/<author>/<book>/<file> \
+  --title "<title>" --author "<author>" --license "CC BY-NC-SA 4.0" > data/citation/<book>.citation-tasks.json
+```

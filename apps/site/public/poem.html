@@ -113,7 +113,7 @@ body.no-feet .feet{display:none}
     html+='</div></div></section>';
 
     var checked=(d.checked_by||[]).map(function(c){return '<dd>@'+esc(c.owner)+'، <span class="mono">'+esc(c.model)+'</span>، '+esc(day(c.at))+'</dd>';}).join("");
-    var issue="https://github.com/tahatalal/dhad/issues/new?title="+encodeURIComponent("خطأ في "+d.id)+"&body="+encodeURIComponent("الصفحة: "+location.href+"\n\nما الخطأ، وما الدليل عليه (مصدر آخر، صورة صفحة، قاعدة):\n");
+    var issue="https://github.com/tahaalrowaily/dhad/issues/new?title="+encodeURIComponent("خطأ في "+d.id)+"&body="+encodeURIComponent("الصفحة: "+location.href+"\n\nما الخطأ، وما الدليل عليه (مصدر آخر، صورة صفحة، قاعدة):\n");
     html+='<div class="side"><div class="box"><h2>عن هذا النص</h2><dl>'+
       '<dt>المصدر</dt><dd><a href="'+esc(d.source.url)+'">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((d.source.commit||"").slice(0,7))+'</span></dd>'+
       '<dt>الترخيص</dt><dd>'+esc(d.source.license||"")+'</dd>'+

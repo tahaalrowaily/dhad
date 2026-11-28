@@ -50,7 +50,7 @@ content type gets the layout its readers expect:
 | Type | Index page | Item page |
 | --- | --- | --- |
 | Poetry (live) | `browse.html`: a diwan's index of poems by rhyme letter, each named by its opening half-line | `poem.html?id=`: two justified halves per line with the number between them, inside the ruled frame; meter, rhyme and feet; vowels and feet can be hidden |
-| Book citations (next) | books by author and century | the book's text with quotations marked in the margin and linked to their reference |
+| Book citations (live: books.html, part.html) | books by author and century | the book's text with quotations marked in the margin and linked to their reference |
 | Dictionaries | headwords by root | a lexicon entry: headword, root, senses, cited verses |
 | Grammar rules | chapters (أبواب) of the book | the rule as the book states it, its example lines (شواهد) and the test results |
 

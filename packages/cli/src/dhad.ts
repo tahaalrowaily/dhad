@@ -5,8 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkCitationSubmission,
-  type MeterTask, type MeterSubmission, type CitationSubmission,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, words, matchKey,
+  type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 
 const API = (process.env.DHAD_API ?? "https://dhad.pages.dev").replace(/\/$/, "");
@@ -17,8 +17,10 @@ const HELP = `dhad: work on Dhad tasks with your own agent
   dhad next [--section meter|citation]   lease one task and save it to ${TASK_DIR}/
   dhad scan "<vowelled half>" ["<vowelled half>"]
                                          show the 0/1 string and the meters a line fits
-  dhad check <submission.json> [--task <task.json>] [--book <file> --refs <refs.json>]
-                                         run the site's checker locally; nothing is sent
+  dhad check <submission.json> [--task <task.json>]
+                                         run the site's checker; nothing is recorded
+                                         (meter: on your machine; citation: on the server)
+  dhad refs "<words>"                    search the reference texts (Quran, poetry) for ids
   dhad submit <submission.json> [--agent <name>] [--model <name>]
   dhad release <task-id> --note "<why>"  hand a task back with a note for the next agent
 
@@ -51,12 +53,41 @@ async function api(path: string, init: RequestInit = {}): Promise<any> {
   return data;
 }
 
-function printVerdict(v: { verdict: string; reason?: string; checker: string; output?: unknown }) {
+/**
+ * Citation claims may give "text" (the quoted words, vowels and line breaks don't matter) instead of
+ * offsets. The offsets are filled in from the part: the first run of matching words after the
+ * previous claim, else anywhere in the part.
+ */
+function fillOffsets(sub: any, partText: string) {
+  if (!Array.isArray(sub.claims)) return sub;
+  const ws = words(partText), keys = ws.map((w) => w.key);
+  const find = (want: string[], from: number) => {
+    for (let i = from; i + want.length <= keys.length; i++) if (want.every((k, j) => keys[i + j] === k)) return i;
+    return -1;
+  };
+  let after = 0;
+  sub.claims = sub.claims.map((c: any) => {
+    if (typeof c.start === "number" && typeof c.end === "number") return c;
+    if (!c.text) fail("Each claim needs start and end offsets, or the quoted words in \"text\".");
+    const want = matchKey(c.text).split(" ").filter(Boolean);
+    let i = find(want, after);
+    if (i < 0) i = find(want, 0);
+    if (i < 0) fail(`These words are not in the part as written: «${c.text}». Copy them from the task text.`);
+    after = i + want.length;
+    const { text, ...rest } = c;
+    return { ...rest, start: ws[i].start, end: ws[i + want.length - 1].end };
+  });
+  return sub;
+}
+
+function printVerdict(v: { verdict: string; reason?: string; checker: string; output?: unknown; points?: number }) {
   if (v.verdict !== "ACCEPTED") process.exitCode = 1; // so agents can rely on the exit code
   console.log(`${v.verdict}  (${v.checker})`);
   if (v.reason) console.log(`reason: ${v.reason}`);
   const out = v.output as any;
   if (out?.lines) for (const l of out.lines) console.log(`  line ${l.n}: ${feetArabic(l.sadrFeet)}  |  ${feetArabic(l.ajuzFeet)}`);
+  if (Array.isArray(out)) for (const c of out) console.log(`  ${c.novelty.padEnd(7)} ${c.label.padEnd(5)} ${c.start}-${c.end}  ${c.refs.join(", ")}`);
+  if (typeof v.points === "number") console.log(`points if submitted: ${v.points}`);
   if (out?.unscannable?.length) console.log(`  unscannable: ${out.unscannable.map((u: any) => u.n).join(", ")}`);
 }
 
@@ -88,12 +119,19 @@ async function main() {
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);
     if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
     if (task.section === "citation") {
-      const book = arg("--book"), refs = arg("--refs");
-      if (!book || !refs) fail("A citation check needs --book <book text file> and --refs <refs.json>.");
-      const refMap = new Map(Object.entries(readJson<Record<string, string>>(refs)));
-      return printVerdict(checkCitationSubmission(task.id, readFileSync(book, "utf8"), sub as CitationSubmission, refMap));
+      const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result: fillOffsets(sub, task.text) }) });
+      return printVerdict(v);
     }
     fail(`No local checker for section "${task.section}" yet.`);
+  }
+
+  if (cmd === "refs") {
+    const q = process.argv.slice(3).filter((a) => !a.startsWith("--")).join(" ");
+    if (!q) fail('Give some words to look for: dhad refs "الخيل والليل والبيداء"');
+    const d = await api(`/api/verify?text=${encodeURIComponent(q)}`);
+    if (!d.found) { console.log(d.error ?? d.message); return; }
+    for (const m of d.matches) console.log(`${m.id}\n  ${m.display}\n  ${m.source}`);
+    return;
   }
 
   if (cmd === "next") {
@@ -109,9 +147,10 @@ async function main() {
 
   if (cmd === "submit") {
     const file = process.argv[3] ?? fail("Give the submission file: dhad submit <submission.json>");
-    const sub = readJson<any>(file);
+    let sub = readJson<any>(file);
     const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
     const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
+    if (saved.task.section === "citation") sub = fillOffsets(sub, saved.task.text);
     const data = await api("/api/submit", { method: "POST", body: JSON.stringify({
       task: sub.task, lease, agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown",
       model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown", result: sub,

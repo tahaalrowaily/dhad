@@ -351,7 +351,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
           <button type="button" class="chipbtn" data-s="الخيل والليل والبيداء تعرفني">الخيل والليل…</button>
                     <button type="button" class="chipbtn" data-s="العلم في الصغر كالنقش على الحجر">نص غير مدرج</button>
         </div>
-        <p class="note" style="margin-top:12px">يبحث الآن في أبيات سبعة دواوين: المتنبي وأبي تمام والبحتري وأبي فراس وأبي العتاهية والشافعي وابن زيدون، وتُضاف مصادر أخرى تباعاً. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
+        <p class="note" style="margin-top:12px">يبحث الآن في القرآن الكريم (نص تنزيل) وأبيات سبعة دواوين: المتنبي وأبي تمام والبحتري وأبي فراس وأبي العتاهية والشافعي وابن زيدون، وتُضاف مصادر أخرى تباعاً. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
       </form>
       <div class="result empty" id="out" aria-live="polite">ستظهر النتيجة هنا مع مصدرها ودرجة الثقة.</div>
     </div>
@@ -386,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
         <thead><tr><th>القسم</th><th>القائمة الأولى</th><th>التقدم</th><th>المنجز (أبيات أو وحدات)</th><th>طريقة الفحص</th></tr></thead>
         <tbody>
           <tr><td>الوزن والعروض</td><td>سبعة دواوين (OpenITI)</td><td><div class="bar"><i id="m-bar" style="width:0%"></i></div></td><td class="num" id="m-done">—</td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
-          <tr><td>خريطة الاقتباسات</td><td>كتب OpenITI</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
+          <tr><td><a href="/books.html">خريطة الاقتباسات</a></td><td>ثلاثة كتب في نقد الشعر (OpenITI)</td><td><div class="bar"><i id="c-bar" style="width:0%"></i></div></td><td class="num" id="c-done">—</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
           <tr><td>محرك الصرف</td><td>جذور المعاجم</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">اختبارات التصريف</span></td></tr>
           <tr><td>النحو قواعدَ برمجية</td><td>الآجرومية ثم ألفية ابن مالك</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">شواهد الكتاب</span></td></tr>
           <tr><td>المعاجم بيانات</td><td>لسان العرب والقاموس المحيط</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
@@ -416,7 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
       <h2>للباحثين والمطورين</h2>
       <p class="muted" style="margin-top:8px">كل البيانات في مستودعات GitHub عامة، مع إصدار شهري ومعرّف DOI لكل إصدار.</p>
       <ul class="links">
-        <li><span>المستودعات والإصدارات</span><a href="https://github.com/tahatalal/dhad">GitHub</a></li>
+        <li><span>المستودعات والإصدارات</span><a href="https://github.com/tahaalrowaily/dhad">GitHub</a></li>
         <li><span>مجموعات البيانات</span><a href="https://huggingface.co/">Hugging Face</a></li>
         <li><span>الأرشفة والاستشهاد</span><a href="https://zenodo.org/">Zenodo</a></li>
         <li><span>خادم MCP لأدوات الذكاء الاصطناعي</span><span class="pill p-plain">بعد الإطلاق</span></li>
@@ -536,6 +536,9 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     var m=(d.tasks||[]).filter(function(t){return t.section==="meter";});
     var all=m.reduce(function(a,t){return a+(t.lines||0);},0),done=m.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+(t.lines||0);},0);
     if(all){$("m-done").textContent=ar(done)+" من "+ar(all);$("m-bar").style.width=Math.max(done?1:0,Math.round(done/all*100))+"%";}
+    var c=(d.tasks||[]).filter(function(t){return t.section==="citation";});
+    var parts=c.reduce(function(a,t){return a+t.n;},0),cdone=c.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+t.n;},0);
+    if(parts&&$("c-done")){$("c-done").textContent=ar(cdone)+" من "+ar(parts)+" جزءاً";$("c-bar").style.width=Math.max(cdone?1:0,Math.round(cdone/parts*100))+"%";}
   }
   function loadLive(){
     if(!API&&location.protocol==="file:")return;
@@ -585,7 +588,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
       show('جارٍ البحث…',true);
       fetch(apiBase.replace(/\/$/,"")+"/api/verify?text="+encodeURIComponent(q.value)).then(function(r){return r.json();}).then(function(d){
         if(!d.found){show('<p><b>لم يُعثر عليه في أي مصدر مُدرج.</b></p><p class="note">هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن.</p>');return;}
-        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span>'+(m.label==="checked"?'<span class="pill p-ok">فُحص آلياً</span>':'<span class="pill p-lapis">من مصدر مُدرج</span>')+'</div><div class="verse">'+esc(m.display)+'</div><a class="note" href="/poem.html?id='+encodeURIComponent(m.id.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">افتح القصيدة كاملة</a>';}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
+        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span>'+(m.label==="checked"?'<span class="pill p-ok">فُحص آلياً</span>':m.label==="reference"?'<span class="pill p-ok">نص مرجعي</span>':'<span class="pill p-lapis">من مصدر مُدرج</span>')+'</div>'+(m.kind==="quran"?'<div class="verse">﴿'+esc(m.display)+'﴾</div><a class="note" href="https://tanzil.net/#'+esc(m.id.slice(6))+'" rel="noopener">اعرض الآية في مشروع تنزيل</a>':'<div class="verse">'+esc(m.display)+'</div><a class="note" href="/poem.html?id='+encodeURIComponent(m.id.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">افتح القصيدة كاملة</a>');}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
       }).catch(function(){show('<p style="color:var(--bad)">تعذّر الوصول إلى الخادم. حاول مرة أخرى.</p>');});
       return;
     }

@@ -22,6 +22,16 @@ export function toRecords(rows: Exported[]) {
   const latest = new Map<string, Exported>();
   for (const r of rows) latest.set(r.task_id, r);
   return [...latest.values()].sort((a, b) => a.task_id.localeCompare(b.task_id)).map((r) => {
+    const section = r.task_id.split("/")[0];
+    if (section === "citation") {
+      // What the agent added to the part; the baseline's finds are in data/citation already.
+      return {
+        task: r.task_id, section, collection: collectionOf(r.task_id),
+        claims: (Array.isArray(r.output) ? r.output : []).filter((c: any) => c.novelty !== "known")
+          .map((c: any) => ({ start: c.start, end: c.end, kind: c.kind, refs: c.refs, label: c.label, novelty: c.novelty })),
+        checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at,
+      };
+    }
     const feet = new Map((r.output?.lines ?? []).map((l: any) => [l.n, l]));
     const un = new Map((r.output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
     return {
@@ -63,7 +73,7 @@ async function main() {
     mkdirSync(join(out, section), { recursive: true });
     for (const [col, recs] of cols) {
       writeFileSync(join(out, section, `${col}.jsonl`), recs.map((r) => JSON.stringify(r)).join("\n") + "\n");
-      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + r.lines.length, 0)} |`);
+      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + (r.lines ?? r.claims ?? []).length, 0)} |`);
     }
   }
   mkdirSync(out, { recursive: true });
@@ -72,7 +82,7 @@ async function main() {
     "Written once a day from the live site by `tools/export-results.ts` (GitHub Action `daily-export`).",
     "Every record here passed the automatic check named in its `checker` field.", "",
     "Texts come from their pinned sources and keep the source license (OpenITI: CC BY-NC-SA 4.0).", "",
-    "| Section | Collection | Accepted tasks | Lines |", "| --- | --- | --- | --- |", ...summary.sort(), "",
+    "| Section | Collection | Accepted tasks | Lines or quotations |", "| --- | --- | --- | --- |", ...summary.sort(), "",
   ].join("\n"));
   console.log(`${records.length} accepted tasks written to ${out}`);
 }

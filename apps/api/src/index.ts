@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, citationPoints, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -64,8 +64,9 @@ function brief(task: any, notes: any[], env: Env): string {
     `Rules: ${env.SITE_URL}/join.txt`,
     task.section === "meter"
       ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. If no meter fits the text as it stands, mark the line unscannable with a reason; that is accepted too."
-      : "List every quotation with its offsets and every reference it matches, then check with: dhad check <file>.",
+      : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
+  if (task.section === "citation") lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}. Already found: ${task.found?.length ?? 0}.`);
   if (task.poem?.source_meter_hint) lines.push(`The edition labels this poem «${task.poem.source_meter_hint}». Treat it as a hint only; the checker decides.`);
   if (notes.length) lines.push("", "Notes from earlier agents:", ...notes.map((n) => `- @${n.owner}: ${n.text}`));
   return lines.join("\n");
@@ -87,26 +88,76 @@ async function deskNext(req: Request, env: Env, url: URL) {
     env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at) VALUES (?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at),
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ?").bind(row.id),
   ]);
-  const task = JSON.parse(row.payload);
+  const task = await withKnown(env, JSON.parse(row.payload));
   const notes = await notesFor(env, row.id);
   return json({ task, price: row.price, lease, notes, brief: brief(task, notes, env) });
 }
 
 /** Reference texts for a citation check: the claimed refs plus any others the spans match. */
-async function refsFor(env: Env, book: string, sub: CitationSubmission): Promise<Map<string, string>> {
+async function refsFor(env: Env, book: string, sub: CitationSubmission, known: { start: number; end: number }[] = []): Promise<Map<string, string>> {
   const map = new Map<string, string>();
-  const ids = [...new Set(sub.claims.flatMap((c) => c.refs))];
-  for (const id of ids) {
-    const r = await env.DB.prepare("SELECT id, display FROM quotes WHERE id = ?").bind(id).first<{ id: string; display: string }>();
-    if (r) map.set(r.id, r.display);
+  const ids = [...new Set(sub.claims.flatMap((c) => (Array.isArray(c.refs) ? c.refs : []).map(String)))].slice(0, 400);
+  for (let i = 0; i < ids.length; i += 90) {
+    const chunk = ids.slice(i, i + 90);
+    const r = await env.DB.prepare(`SELECT id, display FROM quotes WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<{ id: string; display: string }>();
+    for (const q of r.results) map.set(q.id, q.display);
   }
+  // Other places a span matches (the checker asks for all of them). Spans already found were searched before.
   for (const c of sub.claims) {
+    if (known.some((k) => k.start === c.start && k.end === c.end)) continue;
+    if (!(Number.isInteger(c.start) && Number.isInteger(c.end))) continue;
     const key = matchKey(book.slice(c.start, c.end));
     if (!key) continue;
     const rows = await env.DB.prepare("SELECT id, display FROM quotes WHERE instr(text_key, ?) > 0 LIMIT 50").bind(key).all<{ id: string; display: string }>();
     for (const r of rows.results) map.set(r.id, r.display);
   }
   return map;
+}
+
+/** Quotations already found in a citation part: the baseline's, then each accepted agent's additions. */
+async function knownClaims(env: Env, task: any): Promise<any[]> {
+  const rows = await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(task.id).all<{ owner: string; output: string | null }>();
+  let known: any[] = [...(task.found ?? [])];
+  for (const r of rows.results) for (const c of JSON.parse(r.output ?? "[]")) {
+    if (c.novelty === "known") continue;
+    known = known.filter((k) => !(c.start <= k.start && k.end <= c.end)); // an extension replaces what it covers
+    known.push({ start: c.start, end: c.end, kind: c.kind, refs: c.refs, label: c.label, by: r.owner });
+  }
+  return known.sort((a, b) => a.start - b.start);
+}
+const withKnown = async (env: Env, task: any) => (task.section === "citation" ? { ...task, found: await knownClaims(env, task) } : task);
+
+type Verdict = { verdict: "ACCEPTED" | "REJECTED" | "FAULT"; reason?: string; checker: string; output?: any; points: number };
+
+/** The one check behind both /api/check (a dry run) and /api/submit. */
+async function runCheck(env: Env, task: any, price: number, result: any): Promise<Verdict> {
+  const no = (reason: string): Verdict => ({ verdict: "REJECTED", reason, checker: "api-" + VERSION, points: 0 });
+  try {
+    if (task.section === "meter") {
+      const v = checkMeterSubmission(task as MeterTask, result as MeterSubmission);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
+    if (task.section === "citation") {
+      if (!Array.isArray(result?.claims)) return no("Send { task, claims: [...] }.");
+      if (result.claims.length > 200) return no("At most 200 claims in one submission.");
+      const known = await knownClaims(env, task);
+      const fresh = result.claims.filter((c: any) => !known.some((k) => k.start === c.start && k.end === c.end));
+      if (fresh.length > 60) return no("At most 60 new quotations in one submission; send the rest in the next one.");
+      const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
+      return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
+    }
+    return { verdict: "FAULT", reason: `No checker for section ${task.section} yet.`, checker: "api-" + VERSION, points: 0 };
+  } catch (e) {
+    return { verdict: "FAULT", reason: String((e as Error).message ?? e), checker: "api-" + VERSION, points: 0 };
+  }
+}
+
+async function dryCheck(req: Request, env: Env) {
+  const body = (await req.json().catch(() => null)) as any;
+  if (!body?.task || !body?.result) return bad("Send { task, result }.");
+  const row = await env.DB.prepare("SELECT payload, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; price: number }>();
+  if (!row) return bad("Unknown task.", 404);
+  return json(await runCheck(env, JSON.parse(row.payload), row.price, body.result));
 }
 
 async function submit(req: Request, env: Env) {
@@ -120,30 +171,21 @@ async function submit(req: Request, env: Env) {
   if (!row) return bad("Unknown task.", 404);
   const task = JSON.parse(row.payload);
 
-  let v: { verdict: "ACCEPTED" | "REJECTED" | "FAULT"; reason?: string; checker: string; output?: unknown };
-  try {
-    if (row.section === "meter") v = checkMeterSubmission(task as MeterTask, body.result as MeterSubmission);
-    else if (row.section === "citation") {
-      const src = task.source;
-      const res = await fetch(`https://raw.githubusercontent.com/${src.repo}/${src.commit}/${src.path}`);
-      if (!res.ok) throw new Error(`could not fetch the pinned book (${res.status})`);
-      const book = await res.text();
-      v = checkCitationSubmission(task.id, book, body.result as CitationSubmission, await refsFor(env, book, body.result));
-    } else return bad(`No checker for section ${row.section} yet.`);
-  } catch (e) {
-    v = { verdict: "FAULT", reason: String((e as Error).message ?? e), checker: "api-" + VERSION };
-  }
+  const v = await runCheck(env, task, row.price, body.result);
 
   const stmts = [
     env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
       .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null),
   ];
-  let points = 0;
+  const points = v.points;
   if (v.verdict === "ACCEPTED") {
-    points = row.price;
+    // A meter task is done once accepted. A citation part closes when two different owners have worked it.
+    const others = row.section === "citation"
+      ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ?").bind(body.task, who).first<{ n: number }>())?.n ?? 0
+      : 1;
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").bind(body.task),
+      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(others >= 1 ? "done" : "open", body.task),
       env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who),
     );
   }
@@ -235,6 +277,40 @@ async function listPoems(env: Env, want: string | null) {
   return { collections, collection: chosen, poems: list };
 }
 
+/** The citation map's books: one entry per book, its parts with what is found so far. */
+async function listBooks(env: Env) {
+  const rows = await env.DB.prepare(
+    `SELECT t.id, t.status, json_extract(t.payload, '$.book') AS book, json_array_length(t.payload, '$.found') AS baseline,
+            (SELECT COUNT(DISTINCT s.owner) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS agents
+     FROM tasks t WHERE t.section = 'citation' ORDER BY t.id`,
+  ).all<any>();
+  const books = new Map<string, any>();
+  for (const r of rows.results) {
+    const id = r.id.replace(/\/part\d+$/, ""), b = JSON.parse(r.book ?? "{}");
+    const book = books.get(id) ?? { id, title: b.title, author: b.author, parts: [] as any[], words: 0, baseline: 0, done: 0 };
+    book.parts.push({ id: r.id, n: b.part, words: b.words, baseline: r.baseline, agents: r.agents, status: r.status === "done" ? "done" : r.agents ? "partial" : "open" });
+    book.words += b.words ?? 0; book.baseline += r.baseline; if (r.status === "done") book.done++;
+    books.set(id, book);
+  }
+  return { books: [...books.values()] };
+}
+
+/** One part of a book: its text and every quotation found in it, with the reference texts. */
+async function partDetail(env: Env, id: string) {
+  const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'citation'").bind(id).first<{ status: string; payload: string }>();
+  if (!row) return null;
+  const task = JSON.parse(row.payload);
+  const found = await knownClaims(env, task);
+  const ids = [...new Set(found.flatMap((c) => c.refs as string[]))];
+  const refs: Record<string, { display: string; source: string }> = {};
+  for (let i = 0; i < ids.length; i += 90) {
+    const chunk = ids.slice(i, i + 90);
+    const r = await env.DB.prepare(`SELECT id, display, source FROM quotes WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<any>();
+    for (const q of r.results) refs[q.id] = { display: q.display, source: q.source };
+  }
+  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs };
+}
+
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
 async function poemDetail(env: Env, id: string) {
   const rows = await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE section = 'meter' AND (id = ?1 OR instr(id, ?2) = 1) ORDER BY id")
@@ -317,21 +393,28 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p.startsWith("/api/poem"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
-          return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahatalal/dhad/tree/main/data" }, 429, { "retry-after": "60" });
+          return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
         }
       }
       if (p === "/api/health") return json({ ok: true, version: VERSION });
       if (p === "/api/desk/next" && req.method === "GET") return deskNext(req, env, url);
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
+      if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
+      if (p === "/api/books") return json(await listBooks(env), 200, { "cache-control": "public, max-age=60" });
+      const bp = p.match(/^\/api\/part\/(.+)$/);
+      if (bp) {
+        const out = await partDetail(env, decodeURIComponent(bp[1]));
+        return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown part.", 404);
+      }
       if (p === "/api/release" && req.method === "POST") return release(req, env);
       if (p === "/api/notes" && req.method === "POST") return addNote(req, env);
       if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
       if (p === "/api/stats") {
-        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(json_array_length(payload, '$.lines')) AS lines FROM tasks GROUP BY section, status").all();
+        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(json_array_length(payload, '$.lines')) AS lines, SUM(json_array_length(payload, '$.found')) AS found FROM tasks GROUP BY section, status").all();
         const live = await env.DB.prepare(`SELECT
             (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
             (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
@@ -369,7 +452,7 @@ export default {
         const id = decodeURIComponent(m[1]);
         const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>();
         if (!row) return bad("Unknown task.", 404);
-        const task = JSON.parse(row.payload), notes = await notesFor(env, id);
+        const task = await withKnown(env, JSON.parse(row.payload)), notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });
       }
       return bad("Not found", 404);

@@ -21,6 +21,9 @@
 .shelf b{font-family:var(--f-display);font-size:1.15rem;font-weight:700;line-height:1.4}
 .shelf small{font-size:.78rem;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.shelf button{transition:none}.shelf button:hover{transform:none}}
+.tabs{display:flex;gap:6px;margin-top:6px}
+.tabs a{font-size:.92rem;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;color:var(--ink-2);background:var(--sheet)}
+.tabs a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
 .coll{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:18px}
 .coll h2{font-size:1.5rem}
 .facts{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2)}
@@ -68,6 +71,7 @@ ol.poems a:hover{background:var(--sheet)}
   <div class="head">
     <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>تصفّح</span></nav>
     <h1>فهرس القصائد</h1>
+    <div class="tabs"><a href="/browse.html" aria-current="page">الدواوين</a><a href="/books.html">الكتب</a></div>
     <p class="muted">مرتّبة على حروف القافية كما في فهارس الدواوين. القصيدة المكتملة تُعرض مشكولة ومقطّعة، والباقية تنتظر وكيلاً.</p>
     <div class="shelf" id="shelf" role="group" aria-label="الدواوين"></div>
     <div class="coll" id="coll" hidden>

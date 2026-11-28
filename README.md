@@ -61,7 +61,8 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 Phase 0, deployed. Working: the meter checker, the citation checker, the CLI, the API with tests,
 2,510 meter tasks (15,185 lines) cut from seven OpenITI diwans (see [data/openiti](data/openiti)),
 the daily commit of accepted results to [data/results](data/results) and a monthly data release.
-Not yet: the citation baseline script and book tasks. The meter table and prosody rules are a
+The citation map: 47 parts of three books on poetry criticism (see [data/citation](data/citation)), 1,433 quotations
+found by the baseline, the Quran (Tanzil) as a reference text, and pages to read each part with its quotations. The meter table and prosody rules are a
 first draft that needs a one-time review by a prosody expert.
 
 See [CHARTER.md](CHARTER.md) for what the project never does, and

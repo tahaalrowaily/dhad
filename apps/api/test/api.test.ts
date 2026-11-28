@@ -6,6 +6,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import worker from "../src/index.ts";
+import { RefIndex } from "../../../packages/core/src/index.ts";
+import { makeCitationTasks } from "../../../tools/citation-tasks.ts";
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -31,6 +33,7 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: any, init?: any) => {
   if (String(input) === "https://api.github.com/user") {
     const auth = new Headers(init?.headers).get("authorization");
+    if (auth === "Bearer other-token") return new Response(JSON.stringify({ login: "other" }));
     return auth === "Bearer good-token" ? new Response(JSON.stringify({ login: "tester" })) : new Response("{}", { status: 401 });
   }
   return realFetch(input, init);
@@ -126,4 +129,45 @@ test("export lists accepted results and a rate limit answers 429", async () => {
   const limited = { ...env, PUBLIC_LIMIT: { limit: async () => ({ success: false }) } };
   const r = await worker.fetch(new Request("https://api.test/api/verify?text=x"), limited);
   assert.equal(r.status, 429);
+});
+
+test("a citation part: baseline found, a near match scores 2, and two owners close it", async () => {
+  const refs = (db.prepare("SELECT id, display AS text FROM quotes").all() as any[]);
+  const book = "#META#Header#End#\n# قال أبو الطيب: الخيل والليل والبيداء تعرفني ... والسيف والرمح والقرطاس والقلم\n# وأنشد غيره: وما نبل المطالب بالتمنى ولكن تؤخد الدنيا غلابا\n";
+  const [task] = makeCitationTasks(book, new RefIndex(refs), { repo: "example/books", commit: "0000000", path: "data/book.txt", title: "كتاب مثال", author: "مؤلف", license: "PD", words: 3000 }).tasks;
+  const { price, ...payload } = task as any;
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'citation', ?, ?, 'test')").run(task.id, JSON.stringify(payload), price);
+  assert.equal(task.found.length, 1); // the exact line; the second line has two typos and is left for agents
+
+  const next = await (await call("/api/desk/next?section=citation")).json() as any;
+  assert.equal(next.task.id, task.id);
+  assert.match(next.brief, /already found: 1/i);
+  const t = next.task.text as string, s0 = t.indexOf("وما نبل"), e0 = t.indexOf("غلابا") + "غلابا".length;
+  const claim = { start: s0, end: e0, kind: "poem", refs: ["poem/example-03#1"] };
+
+  const dry = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result: { task: task.id, claims: [claim] } }) })).json() as any;
+  assert.equal(dry.verdict, "ACCEPTED", dry.reason);
+  assert.equal(dry.output[0].label, "near");
+  assert.equal(dry.points, 2);
+
+  const cut = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, result: { task: task.id, claims: [{ ...task.found[0], start: task.found[0].start + 4 }] } }) })).json() as any;
+  assert.equal(cut.verdict, "REJECTED");
+
+  const sub = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [claim] } }) })).json() as any;
+  assert.equal(sub.points, 2);
+  let books = await (await call("/api/books")).json() as any;
+  assert.equal(books.books[0].parts[0].status, "partial"); // one owner so far: still open
+
+  const other = (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer other-token", "content-type": "application/json" } }), env);
+  const n2 = await (await other("/api/desk/next?section=citation")).json() as any;
+  assert.equal(n2.task.found.length, 2); // the first agent's find is now listed
+  const s2 = await (await other("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: n2.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [] } }) })).json() as any;
+  assert.equal(s2.verdict, "ACCEPTED");
+  assert.equal(s2.points, 0);
+  books = await (await call("/api/books")).json() as any;
+  assert.equal(books.books[0].parts[0].status, "done");
+
+  const part = await (await call("/api/part/" + encodeURIComponent(task.id))).json() as any;
+  assert.equal(part.found.length, 2);
+  assert.ok(part.refs["poem/example-03#1"].display.includes("غلابا"));
 });

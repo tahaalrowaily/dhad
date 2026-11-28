@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -38,8 +38,12 @@ globalThis.fetch = (async (input: any, init?: any) => {
   }
   if (String(input) === "https://api.github.com/user") {
     const auth = new Headers(init?.headers).get("authorization");
-    if (auth === "Bearer other-token") return new Response(JSON.stringify({ login: "other" }));
-    return auth === "Bearer good-token" ? new Response(JSON.stringify({ login: "tester" })) : new Response("{}", { status: 401 });
+    const users: Record<string, { login: string; id: number }> = {
+      "Bearer good-token": { login: "tester", id: 1 }, "Bearer other-token": { login: "other", id: 2 },
+      "Bearer renamed-token": { login: "tester-new", id: 1 }, "Bearer squatter-token": { login: "tester", id: 3 },
+    };
+    const user = users[auth ?? ""];
+    return user ? new Response(JSON.stringify(user)) : new Response("{}", { status: 401 });
   }
   return realFetch(input, init);
 }) as typeof fetch;
@@ -257,4 +261,20 @@ test("a contributor's profile and the quality numbers", async () => {
   const q = await (await call("/api/quality")).json() as any;
   assert.ok(q.bySection.some((r: any) => r.section === "meter" && r.verdict === "REJECTED"));
   assert.ok(q.spot.audits >= 1);
+});
+
+test("owners follow their GitHub id: a rename keeps the record, and a newcomer on an old login gets a new one", async () => {
+  const as = (tok: string) => worker.fetch(new Request("https://api.test/api/desk/next?section=meter", { headers: { authorization: "Bearer " + tok } }), env);
+  const before = { ...(db.prepare("SELECT points, accepted FROM owners WHERE handle = 'tester'").get() as any) };
+  await as("renamed-token");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM owners WHERE handle = 'tester'").get()!.n, 0);
+  const moved = db.prepare("SELECT points, accepted, gh_id FROM owners WHERE handle = 'tester-new'").get() as any;
+  assert.deepEqual({ points: moved.points, accepted: moved.accepted }, before);
+  assert.equal(moved.gh_id, 1);
+  assert.ok((db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE owner = 'tester-new'").get() as any).n >= 1);
+  assert.equal((db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE owner = 'tester'").get() as any).n, 0);
+  // Someone else now registers the old login: a fresh, empty record.
+  await as("squatter-token");
+  const fresh = db.prepare("SELECT points, gh_id FROM owners WHERE handle = 'tester'").get() as any;
+  assert.deepEqual({ ...fresh }, { points: 0, gh_id: 3 });
 });

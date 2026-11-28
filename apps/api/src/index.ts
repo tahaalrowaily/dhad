@@ -29,6 +29,38 @@ async function sha256(s: string): Promise<string> {
 }
 
 /** The GitHub handle behind a bearer token, cached for a day as a hash. */
+/** Every table that names an owner, so a renamed account carries its whole record with it. */
+const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"]];
+
+/**
+ * The record for a GitHub account: found by its numeric id (the login can change). A renamed account
+ * moves its record to the new login; a login already held by another account gets a suffixed handle.
+ */
+async function ownerFor(env: Env, login: string, ghId: number): Promise<string> {
+  const byId = await env.DB.prepare("SELECT handle FROM owners WHERE gh_id = ?").bind(ghId).first<{ handle: string }>();
+  if (byId && byId.handle === login) return login;
+  const byName = await env.DB.prepare("SELECT handle, gh_id FROM owners WHERE handle = ?").bind(login).first<{ handle: string; gh_id: number | null }>();
+  if (!byId) {
+    if (byName && byName.gh_id === null) { // a record from before ids were kept: it is this account's
+      await env.DB.prepare("UPDATE owners SET gh_id = ? WHERE handle = ?").bind(ghId, login).run();
+      return login;
+    }
+    const handle = byName ? `${login}-${ghId}` : login;
+    await env.DB.prepare("INSERT OR IGNORE INTO owners (handle, gh_id) VALUES (?, ?)").bind(handle, ghId).run();
+    return handle;
+  }
+  // Renamed on GitHub: move the record to the new login (or a suffixed one if that login is taken).
+  const to = byName ? `${login}-${ghId}` : login, from = byId.handle;
+  if (to === from) return from;
+  await env.DB.batch([
+    env.DB.prepare("UPDATE owners SET gh_id = NULL WHERE handle = ?").bind(from),
+    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id) SELECT ?, created_at, points, accepted, tier, ? FROM owners WHERE handle = ?").bind(to, ghId, from),
+    ...OWNER_COLUMNS.map(([t, c]) => env.DB.prepare(`UPDATE ${t} SET ${c} = ? WHERE ${c} = ?`).bind(to, from)),
+    env.DB.prepare("DELETE FROM owners WHERE handle = ?").bind(from),
+  ]);
+  return to;
+}
+
 async function owner(req: Request, env: Env): Promise<string | Response> {
   const auth = req.headers.get("authorization") ?? "";
   const tok = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
@@ -38,11 +70,9 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
   if (cached) return cached.handle;
   const gh = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${tok}`, "user-agent": "dhad-api", accept: "application/vnd.github+json" } });
   if (!gh.ok) return bad("GitHub did not accept that token", 401);
-  const handle = ((await gh.json()) as { login: string }).login;
-  await env.DB.batch([
-    env.DB.prepare("INSERT INTO tokens (hash, handle, checked_at) VALUES (?, ?, datetime('now')) ON CONFLICT(hash) DO UPDATE SET handle = excluded.handle, checked_at = excluded.checked_at").bind(hash, handle),
-    env.DB.prepare("INSERT OR IGNORE INTO owners (handle) VALUES (?)").bind(handle),
-  ]);
+  const user = (await gh.json()) as { login: string; id: number };
+  const handle = await ownerFor(env, user.login, user.id);
+  await env.DB.prepare("INSERT INTO tokens (hash, handle, checked_at) VALUES (?, ?, datetime('now')) ON CONFLICT(hash) DO UPDATE SET handle = excluded.handle, checked_at = excluded.checked_at").bind(hash, handle).run();
   return handle;
 }
 

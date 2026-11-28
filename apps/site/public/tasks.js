@@ -1,0 +1,33 @@
+// Names a task in plain Arabic, with the page where it can be read. Used wherever task ids appear
+// (the work log on the home page, contributor profiles).
+//   dhadTask("meter/0354Mutanabbi.Diwan.JK007610/p0031")  → { text: "تقطيع قصيدة ٣١ من ديوان المتنبي", href: "/poem.html?id=…" }
+(function () {
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[d]; }); }
+  // Collections by the start of their OpenITI id (author's death year and name).
+  var DIWANS = { "0354Mutanabbi": "المتنبي", "0231AbuTamam": "أبي تمام", "0284Buhturi": "البحتري", "0357AbuFirasHamdani": "أبي فراس الحمداني", "0211AbuCatahiya": "أبي العتاهية", "0204Shafici": "الإمام الشافعي", "0463IbnZaydun": "ابن زيدون" };
+  var BOOKS = { "0370AbuQasimAmidi.Muwazana": "الموازنة للآمدي", "0392IbnCabdCazizJurjani.Wisata": "الوساطة للقاضي الجرجاني", "0429AbuMansurThacalibi.MutanabbiWaMaLahu": "المتنبي وما له وما عليه للثعالبي" };
+  var DICTS = { "0711IbnManzurIfriqi.LisanCarab": "لسان العرب", "0817MajdDinFiruzabadi.QamusMuhit": "القاموس المحيط", "0395IbnFarisQazwini.MucjamMaqayis": "مقاييس اللغة", "0666IbnAbiBakrZaynDinRazi.MukhtarSihah": "مختار الصحاح" };
+  function find(map, base) { for (var k in map) if (base.indexOf(k) === 0) return map[k]; return null; }
+
+  window.dhadTask = function (id, root) {
+    var p = id.split("/"), kind = p[0], base = p[1] || "", item = p[2] || "";
+    if (kind === "meter") {
+      var n = (item.match(/^p0*(\d+)/) || [])[1], part = (item.match(/-c(\d+)$/) || [])[1];
+      var poet = find(DIWANS, base);
+      return {
+        text: (n ? "تقطيع قصيدة " + ar(n) : "تقطيع مثال") + (part ? "، الجزء " + ar(part) : "") + (poet ? " من ديوان " + poet : ""),
+        href: "/poem.html?id=" + encodeURIComponent(id.replace(/-c\d+$/, "")),
+      };
+    }
+    if (kind === "citation") {
+      var k = (item.match(/^part0*(\d+)/) || [])[1];
+      return { text: "اقتباسات الجزء " + ar(k || "") + " من " + (find(BOOKS, base) || "كتاب"), href: "/part.html?id=" + encodeURIComponent(id) };
+    }
+    if (kind === "dict") {
+      var dp = (item.match(/-p(\d+)$/) || [])[1];
+      return { text: "تقسيم مادة " + (root ? "«" + root + "» " : "") + (dp ? "(الجزء " + ar(dp) + ") " : "") + "من " + (find(DICTS, base) || "معجم"), href: "/entry.html?id=" + encodeURIComponent(id) };
+    }
+    return { text: id, href: null };
+  };
+})();

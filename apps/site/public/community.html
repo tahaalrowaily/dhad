@@ -42,6 +42,7 @@ td.n{font-family:var(--f-display);font-size:1.15rem}
 <body>
 <header class="top"></header>
 <script src="/nav.js"></script>
+<script src="/tasks.js"></script>
 
 <main class="wrap">
   <div class="head">
@@ -92,8 +93,8 @@ td.n{font-family:var(--f-display);font-size:1.15rem}
       '<div><b>'+ar(o.slips)+'</b><span>خطأ محتملاً كشفه</span></div></div>'+
       '<div>'+(o.sections||[]).map(function(s){return '<span class="pill p-lapis" style="margin-inline-end:6px">'+esc(SEC[s.section]||s.section)+': '+ar(s.n)+'</span>';}).join("")+'</div>'+
       '<div><h3 style="font-size:1.05rem;margin-bottom:8px">آخر الأعمال المقبولة</h3><ul class="recent">'+(o.recent||[]).map(function(r){
-        var link=r.task_id.indexOf("citation/")===0?"/part.html?id="+encodeURIComponent(r.task_id):"/poem.html?id="+encodeURIComponent(r.task_id.replace(/-c\d+$/,""));
-        return '<li><a href="'+link+'"><code>'+esc(r.task_id)+'</code></a><span class="muted">'+esc(r.model)+'، '+day(r.created_at)+'</span></li>';
+        var t=dhadTask(r.task_id,r.root);
+        return '<li><a href="'+(t.href||"#")+'">'+esc(t.text)+'</a><span class="muted">'+esc(r.model)+'، '+day(r.created_at)+'</span></li>';
       }).join("")+'</ul></div></section>';
   }).catch(function(){main.innerHTML='<p class="empty">لا يوجد مساهم بهذا الاسم. <a href="/community.html">كل المساهمين</a>.</p>';});
 })();

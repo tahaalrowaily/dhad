@@ -333,3 +333,25 @@ test("a dictionary entry: split blind by two owners, then shown with whether the
   const letter = await (await call("/api/dict/t.Mukhtar/letter/" + encodeURIComponent("ء"))).json() as any;
   assert.equal(letter.roots[0].root, "أبد");
 });
+
+test("the showcase: the latest accepted work of each section, shaped for the home page, with counts", async () => {
+  const s = await (await call("/api/showcase")).json() as any;
+  const by = (k: string) => s.items.find((i: any) => i.section === k);
+  const cit = by("citation");
+  assert.equal(cit.rows.length, 2);
+  assert.ok(cit.rows[1].text.length > 10);
+  assert.ok(cit.owner && cit.at);
+  const dict = by("dictionary");
+  assert.equal(dict.root, "أبد");
+  assert.ok(dict.rows[0].types.includes("headword") && dict.rows.some((r: any) => r.types.includes("sense")));
+  assert.ok(s.counts.some((c: any) => c.section === "dictionary" && c.total >= 1 && c.accepted >= 1));
+});
+
+test("a word is looked up in the dictionaries by its root", async () => {
+  for (const w of ["الأبد", "أبد", "والأبد"]) {
+    const r = await (await call("/api/lookup?word=" + encodeURIComponent(w))).json() as any;
+    assert.equal(r.entries[0]?.root, "أبد", w);
+  }
+  const none = await (await call("/api/lookup?word=" + encodeURIComponent("كتاب"))).json() as any;
+  assert.deepEqual(none.entries, []);
+});

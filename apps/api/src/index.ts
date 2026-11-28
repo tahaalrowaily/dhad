@@ -373,7 +373,7 @@ async function ownerProfile(env: Env, handle: string) {
   const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
   const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
   const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
-  const recent = (await env.DB.prepare("SELECT task_id, model, checker, created_at FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 20").bind(handle).all()).results;
+  const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
   return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, slips: slips?.n ?? 0 };
 }
@@ -486,6 +486,93 @@ async function entryDetail(env: Env, id: string) {
     splits: closed ? subs.map((s) => ({ owner: s.owner, model: s.model, at: s.created_at, segments: JSON.parse(s.result).segments })) : [],
     prev: siblings.find((s) => s.id < id) ?? null, next: siblings.find((s) => s.id > id) ?? null,
   };
+}
+
+/**
+ * Real accepted work for the home page's checker card: the latest accepted result in each section,
+ * shaped for the card (two rows of text with tags, three checks), and each section's live counts.
+ */
+async function showcase(env: Env) {
+  const latest = (section: string, extra = "") => env.DB.prepare(
+    `SELECT s.task_id, s.owner, s.model, s.created_at, s.result, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = ? AND s.verdict = 'ACCEPTED' ${extra} ORDER BY s.id DESC LIMIT 5`,
+  ).bind(section).all<any>();
+  const who = (r: any) => ({ task: r.task_id, owner: r.owner, model: r.model, at: r.created_at });
+  const items: any[] = [];
+
+  // Meter: the first line of the poem, vowelled, with its feet.
+  for (const r of (await latest("meter")).results) {
+    const res = JSON.parse(r.result), out = JSON.parse(r.output ?? "{}"), task = JSON.parse(r.payload);
+    const l = res.lines?.find((x: any) => x.sadr && !x.unscannable), f = out.lines?.find((x: any) => x.n === l?.n);
+    if (!l || !f) continue;
+    items.push({ section: "meter", ...who(r), poet: task.poem?.poet, meter: METER_AR[res.meter] ?? res.meter,
+      rows: [{ label: "الصدر", text: l.sadr, chips: feetArabic(f.sadrFeet).split(" ") }, { label: "العجز", text: l.ajuz, chips: feetArabic(f.ajuzFeet).split(" ") }] });
+    break;
+  }
+
+  // Citation map: a quotation an agent added (a poem line first), the book's words beside the reference.
+  for (const r of (await latest("citation")).results) {
+    const out = JSON.parse(r.output ?? "[]"), task = JSON.parse(r.payload);
+    const added = out.filter((c: any) => c.novelty !== "known");
+    const c = added.find((x: any) => x.kind === "poem") ?? added[0];
+    if (!c) continue;
+    const ref = await env.DB.prepare("SELECT display, source FROM quotes WHERE id = ?").bind(c.refs[0]).first<{ display: string; source: string }>();
+    if (!ref) continue;
+    // A little of the book around the quotation, so the reader sees it in place.
+    const from = Math.max(0, task.text.lastIndexOf(" ", Math.max(0, c.start - 25))), to = task.text.indexOf(" ", Math.min(task.text.length, c.end + 1));
+    items.push({ section: "citation", ...who(r), book: task.book?.title, part: task.book?.part, label: c.label, kind: c.kind, ref: c.refs[0], source: ref.source,
+      rows: [{ label: "في الكتاب", text: plainText(task.text.slice(from, to < 0 ? undefined : to)) }, { label: c.kind === "quran" ? "في المصحف" : "في الديوان", text: ref.display }] });
+    break;
+  }
+
+  // Dictionaries: the entry's first pieces, grouped under their headwords.
+  for (const r of (await latest("dictionary")).results) {
+    const segs = JSON.parse(r.result).segments ?? [], task = JSON.parse(r.payload);
+    const groups: any[] = [];
+    for (const s of segs) {
+      if (s.type === "headword" || !groups.length) groups.push({ head: s.type === "headword" ? s.text : "", segs: [] });
+      groups[groups.length - 1].segs.push(s);
+    }
+    const withSense = groups.filter((g) => g.segs.some((s: any) => s.type === "sense"));
+    const rows = (withSense.length >= 2 ? withSense : groups).slice(0, 2).map((g) => ({
+      label: plainText(g.head).replace(/[\[\]:]/g, "").trim(),
+      text: plainText(g.segs.map((s: any) => s.text).join(" ")).replace(/^\]\s*|\s*\[$/g, ""),
+      types: [...new Set(g.segs.map((s: any) => s.type))],
+    }));
+    if (rows.length < 2) continue;
+    items.push({ section: "dictionary", ...who(r), dictionary: task.dictionary?.title, root: task.root, rows });
+    break;
+  }
+
+  const counts = (await env.DB.prepare(
+    "SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done, (SELECT COUNT(*) FROM submissions s JOIN tasks t2 ON t2.id = s.task_id WHERE t2.section = t.section AND s.verdict = 'ACCEPTED') AS accepted FROM tasks t GROUP BY section",
+  ).all<any>()).results;
+  return { items, counts };
+}
+
+/**
+ * A word looked up in the dictionaries: its root is guessed by taking off the common additions (the
+ * article, و ب ف ل before it, ة ه ات ون ين after it), and every entry with one of those roots is listed.
+ */
+async function lookup(env: Env, raw: string) {
+  const fold = (s: string) => matchKey(s.replace(/آ/g, "ءا").replace(/[أإؤئ]/g, "ء")).replace(/ /g, "").replace(/ى/g, "ي");
+  const w = fold(raw.split(/\s+/)[0] ?? "");
+  if (w.length < 2) return { word: raw, entries: [] };
+  const forms = new Set<string>([w]);
+  for (const f of [...forms]) for (const p of ["وال", "بال", "فال", "لل", "ال", "و", "ف", "ب"]) if (f.startsWith(p) && f.length - p.length >= 2) forms.add(f.slice(p.length));
+  for (const f of [...forms]) for (const s of ["ات", "ون", "ين", "ة", "ه"]) if (f.endsWith(s) && f.length - s.length >= 2) forms.add(f.slice(0, -s.length));
+  // Patterns with a long vowel inside (كتاب، كبير، رسول) drop it to give the root.
+  for (const f of [...forms]) if (f.length >= 4) for (let k = 1; k < f.length - 1; k++) if ("اوي".includes(f[k])) forms.add(f.slice(0, k) + f.slice(k + 1));
+  // Doubled roots are written with two letters («مد» for مدد).
+  for (const f of [...forms]) if (f.length === 2) forms.add(f + f[1]);
+  const roots = (await env.DB.prepare("SELECT task_id, base, root FROM dict_index WHERE part IS NULL OR part = 1").all<{ task_id: string; base: string; root: string }>()).results;
+  const hits = roots.filter((r) => forms.has(fold(r.root)));
+  const names: Record<string, string> = { "0711": "لسان العرب", "0817": "القاموس المحيط", "0395": "مقاييس اللغة", "0666": "مختار الصحاح" };
+  const entries = [];
+  for (const h of hits.slice(0, 8)) {
+    const t = await env.DB.prepare("SELECT substr(json_extract(payload, '$.text'), 1, 220) AS text FROM tasks WHERE id = ?").bind(h.task_id).first<{ text: string }>();
+    entries.push({ id: h.task_id, root: h.root, dictionary: names[h.base.slice(0, 4)] ?? h.base, text: plainText(t?.text ?? "").replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") });
+  }
+  return { word: raw, entries };
 }
 
 async function release(req: Request, env: Env) {
@@ -696,7 +783,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p.startsWith("/api/owner/") || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -773,9 +860,11 @@ export default {
         const out = await poemDetail(env, decodeURIComponent(pm[1]));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown poem.", 404);
       }
+      if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });
+      if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.
-        const r = await env.DB.prepare("SELECT task_id, owner, model, verdict, reason, created_at FROM submissions ORDER BY id DESC LIMIT 8").all();
+        const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id = s.task_id ORDER BY s.id DESC LIMIT 8").all();
         return json({ recent: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       if (p === "/api/leaderboard") {

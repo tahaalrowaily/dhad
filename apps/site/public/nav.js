@@ -5,8 +5,10 @@
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   // Which library section a page belongs to (an item page counts as its section).
   var LIB = { "/browse": "diwans", "/poem": "diwans", "/books": "books", "/part": "books", "/dictionaries": "dicts", "/entry": "dicts", "/slips": "slips", "/sources": "sources", "/scan": "scans" };
+  // The narrators and proverbs share one page, told apart by ?s= or by the item's id.
+  if (path === "/text") LIB["/text"] = /proverb/.test(location.search) ? "proverbs" : "narrators";
   var lib = LIB[path] || null;
-  var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/exercises" ? "exercises" : path === "/" || path === "/index" ? "home" : "";
+  var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/" || path === "/index" ? "home" : "";
   var home = main === "home";
 
   var MAIN = [
@@ -14,13 +16,14 @@
     { id: "library", href: "/browse.html", label: "المكتبة" },
     { id: "verify", href: home ? "#verify" : "/#verify", label: "تحقق من نص" },
     { id: "community", href: "/community.html", label: "المساهمون" },
-    { id: "exercises", href: "/exercises.html", label: "تمارين" },
     { id: "quality", href: "/quality.html", label: "الجودة" },
   ];
   var LIBRARY = [
     { id: "diwans", href: "/browse.html", label: "الدواوين" },
     { id: "books", href: "/books.html", label: "الكتب" },
     { id: "dicts", href: "/dictionaries.html", label: "المعاجم" },
+    { id: "narrators", href: "/text.html?s=bio", label: "الرواة" },
+    { id: "proverbs", href: "/text.html?s=proverb", label: "الأمثال" },
     { id: "scans", href: "/scan.html", label: "مطبوعات مصوّرة" },
     { id: "slips", href: "/slips.html", label: "أخطاء محتملة" },
     { id: "sources", href: "/sources.html", label: "اقترح مصدراً" },

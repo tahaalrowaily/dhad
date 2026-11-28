@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, conjugationExercise, meterExercise, rootExercise, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,14 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (task.section === "bio") {
+    lines[2] = 'Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200; or null); books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
+    lines.push(`Entry ${task.n} of ${task.book?.title}.`);
+  }
+  if (task.section === "proverb") {
+    lines[2] = 'Split this proverb’s entry of al-Maydani’s Majma‘ al-Amthal into typed pieces that rebuild it exactly, in order: { task, segments: [{ type, text, ref? }] } with type one of proverb (first), meaning (يضرب…), story, said_by (the name after «أول من قاله»), verse, quran (ref quran/<sura>:<aya>), hadith, authority, gloss, text. Check with: dhad check <file>. Another owner splits it blind.';
+    lines.push(`Proverb: ${task.proverb}`);
   }
   if (task.section === "scan") {
     lines[2] = 'Open the page image (task.image; task.viewer shows it on archive.org) and type the page as printed: { task, header?, verses: [{ sadr, ajuz, note? }], notes: [{ n, text }], prose?: [...] }, or { task, blank: true } for a page with no text. Type letters as printed; add no vowels the print lacks; never correct the text. A page is done when two owners typed the same verses. Check with: dhad check <file>.';
@@ -285,12 +293,30 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "bio") {
+      const v = checkBioSubmission(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
+    if (task.section === "proverb") {
+      if (!Array.isArray(result?.segments)) return no("Send { task, segments: [{ type, text, ref? }] }.");
+      const ids = [...new Set(result.segments.map((x: any) => x?.ref).filter((r: unknown) => typeof r === "string"))].slice(0, 60) as string[];
+      const refs = new Map<string, string>();
+      for (const rid of ids) { const q = await env.DB.prepare("SELECT display FROM quotes WHERE id = ?").bind(rid).first<{ display: string }>(); if (q) refs.set(rid, q.display); }
+      const v = checkProverbSubmission(task, result, refs);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "scan") {
       const v = checkScanSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + 1) : 0 };
     }
     if (MARKUP[task.section]) {
-      const v = checkMarkup(task.section, task, result);
+      // Narrators linked to Taqrib entries: their entries, for the name and generation checks.
+      const narrators = new Map<string, string>();
+      for (const w of [...new Set((result?.marks ?? []).map((m: any) => m?.who).filter((x: unknown) => typeof x === "string"))].slice(0, 40) as string[]) {
+        const b = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? AND section = 'bio'").bind(w).first<{ payload: string }>();
+        if (b) narrators.set(w, JSON.parse(b.payload).text);
+      }
+      const v = checkMarkup(task.section, task, result, narrators);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.marks.length) : 0 };
     }
     if (task.section === "saj") {
@@ -401,7 +427,7 @@ async function submit(req: Request, env: Env) {
     // A scanned page closes when another owner typed the same verses; other sections count owners.
     const others = row.section === "scan"
       ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).first<{ n: number }>())?.n ?? 0
-      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -893,34 +919,29 @@ async function scanPage(env: Env, id: string) {
   return { id, status: row.status, task: JSON.parse(row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
-/** One learner exercise whose answer is proven: by the word engine, an accepted scan, or an accepted tagging. */
-async function exercise(env: Env, kind: string) {
-  const kinds = ["conjugate", "meter", "root"];
-  const k = kinds.includes(kind) ? kind : kinds[Math.floor(Math.random() * kinds.length)];
-  for (let tries = 0; tries < 8; tries++) {
-    if (k === "conjugate") {
-      const r = await env.DB.prepare("SELECT root FROM dict_index WHERE instr(base, 'MukhtarSihah') > 0 ORDER BY RANDOM() LIMIT 1").first<{ root: string }>();
-      const forms = ["II", "III", "IV", "V", "VI", "VII", "VIII", "X"], slots = ["past", "present", "imperative", "active", "passive", "masdar"];
-      const e = r && conjugationExercise(r.root, forms[Math.floor(Math.random() * forms.length)] as Form, slots[Math.floor(Math.random() * slots.length)]);
-      if (e) return e;
-    }
-    if (k === "meter") {
-      const r = await env.DB.prepare("SELECT s.task_id, s.result FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'meter' AND s.verdict = 'ACCEPTED' ORDER BY RANDOM() LIMIT 1").first<{ task_id: string; result: string }>();
-      if (!r) break;
-      const res = JSON.parse(r.result), ls = (res.lines ?? []).filter((l: any) => l.sadr && l.ajuz && !l.unscannable);
-      const l = ls[Math.floor(Math.random() * ls.length)];
-      const e = l && meterExercise(l.sadr, l.ajuz, res.meter, r.task_id.replace(/-c[0-9]+$/, ""));
-      if (e) return e;
-    }
-    if (k === "root") {
-      const r = await env.DB.prepare("SELECT task_id, word, root FROM lemma_index ORDER BY RANDOM() LIMIT 1").first<{ task_id: string; word: string; root: string }>();
-      if (!r) break;
-      const others = (await env.DB.prepare("SELECT DISTINCT root FROM lemma_index WHERE root != ? ORDER BY RANDOM() LIMIT 6").bind(r.root).all<{ root: string }>()).results.map((x) => x.root);
-      const e = rootExercise(r.word, r.root, others, r.task_id);
-      if (e) return e;
-    }
-  }
-  return { kind: k, empty: true };
+/** Narrators (bio) and proverbs: a page of the list, optionally filtered by words. */
+async function textList(env: Env, section: string, page: number, q: string) {
+  if (section !== "bio" && section !== "proverb") return { items: [], total: 0 };
+  const per = 50, filter = q ? " AND instr(payload, ?) > 0" : "";
+  const args = q ? [section, q] : [section];
+  const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE section = ?${filter}`).bind(...args).first<{ n: number }>())?.n ?? 0;
+  const rows = (await env.DB.prepare(`SELECT id, status, payload FROM tasks WHERE section = ?${filter} ORDER BY id LIMIT ? OFFSET ?`).bind(...args, per, (page - 1) * per).all<{ id: string; status: string; payload: string }>()).results;
+  return { total, page, pages: Math.max(1, Math.ceil(total / per)), items: rows.map((r) => {
+    const t = JSON.parse(r.payload);
+    return { id: r.id, status: r.status, title: section === "proverb" ? t.proverb : t.text.split(" ").slice(0, 8).join(" ") };
+  }) };
+}
+
+/** One narrator or proverb: its text, the program's own reading (narrators), and each owner's latest accepted data. */
+async function textItem(env: Env, id: string) {
+  const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb')").bind(id).first<{ section: string; status: string; payload: string }>();
+  if (!row) return null;
+  const task = JSON.parse(row.payload);
+  const subs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
+  const latest = new Map(subs.map((x) => [x.owner, x]));
+  const count = (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0;
+  return { id, section: row.section, status: row.status, task, count, reading: row.section === "bio" ? readTaqrib(task.text) : null,
+    results: [...latest.values()].map((x) => ({ owner: x.owner, result: JSON.parse(x.result), output: JSON.parse(x.output ?? "null") })) };
 }
 
 async function release(req: Request, env: Env) {
@@ -1148,7 +1169,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -1230,7 +1251,8 @@ export default {
       const lm = p.match(/^\/api\/lemma\/(.+)$/);
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
-      if (p === "/api/exercise") return json(await exercise(env, url.searchParams.get("kind") ?? ""), 200, { "cache-control": "no-store" });
+      if (p === "/api/texts") return json(await textList(env, url.searchParams.get("section") ?? "", Math.max(1, Number(url.searchParams.get("page") ?? 1) || 1), (url.searchParams.get("q") ?? "").slice(0, 40)), 200, { "cache-control": "public, max-age=60" });
+      if (p.startsWith("/api/text/")) { const ti = await textItem(env, decodeURIComponent(p.slice("/api/text/".length))); return ti ? json(ti, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown item.", 404); }
       if (p === "/api/scans") return json(await scans(env), 200, { "cache-control": "public, max-age=60" });
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });

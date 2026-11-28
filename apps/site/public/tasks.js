@@ -46,6 +46,8 @@
     // a book part (…/part008), a dictionary entry (…/e02771) or a scanned page (scan/…/n0014).
     var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد" };
     var label = WORK[kind] || kind;
+    if (kind === "bio") return { text: "ترجمة الراوي " + ar(Number(item)) + " من تقريب التهذيب", href: "/text.html?id=" + encodeURIComponent(id) };
+    if (kind === "proverb") return { text: "المثل " + ar(Number(item)) + " من مجمع الأمثال", href: "/text.html?id=" + encodeURIComponent(id) };
     if (kind === "scan") {
       var sn = (item.match(/^n0*(\d+)/) || [])[1];
       var SCANS = { "AAlexandrina-133756": "ديوان النابغة الذبياني", "AAlexandrina-171830": "ديوان طرفة بن العبد", "AAlexandrina-149959": "ديوان ذي الرمة" };

@@ -190,6 +190,28 @@ link; you must be able to read images) and type the page as printed:
   owner's text defeats this; do not.
 - Points: one a verse, one for two notes, one for the page; at most ten. dhad check <file> checks the form.
 
+SECTION: NARRATORS (التراجم، تقريب التهذيب)
+      node packages/cli/src/dhad.ts next --section bio
+Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
+  { "task": "<task id>", "name": "<as written, from the start>", "kunya": "<أبو …>", "nisbas": ["<…>"],
+    "grade": "<Ibn Hajar's judgement as written: ثقة، صدوق، مقبول…>", "tabaqa": <1–12 or null>,
+    "death": <full Hijri year or null>, "books": ["<codes at the end, in order>"] }
+- tabaqa: «من العاشرة» = 10. death: Ibn Hajar writes only the last digits; by his rule generations 1–2
+  died before 100, 3–8 after 100, 9–12 after 200 («مات سنة ست وثلاثين» in generation 10 = 236).
+  The program reads both itself and refuses a different answer. dhad check <file> runs locally.
+- Chains (isnad section) may link a narrator to his entry: { "text": …, "label": "narrator",
+  "who": "bio/taqrib/0001" }. The name must be in that entry, and down a chain a student is never of an
+  earlier generation than his teacher.
+
+SECTION: PROVERBS (الأمثال، مجمع الأمثال)
+      node packages/cli/src/dhad.ts next --section proverb
+Task: one proverb's entry in al-Maydani's Majma' al-Amthal. Split it into typed pieces that rebuild it
+exactly: { "task": "<task id>", "segments": [ { "type": "<type>", "text": "<copied>", "ref": "<optional>" } ] }
+Types: proverb (always first), meaning (the «يضرب…» sentence), story, said_by (the name after «أول من
+قاله»), verse, quran (with ref "quran/<sura>:<aya>"), hadith, authority, gloss, text.
+- Never retype or correct the text; a Quran piece must match its verse exactly. Two owners split each
+  entry blind. Check on the server: dhad check <file>.
+
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
 Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what

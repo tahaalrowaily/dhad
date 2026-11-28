@@ -42,7 +42,7 @@
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };
   var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات",
-    scan: "تفريغ الصفحة", structure: "بنية النص", isnad: "الأسانيد", names: "الأعلام", purpose: "غرض القصيدة", rhetoric: "البلاغة" };
+    scan: "تفريغ الصفحة", bio: "الترجمة بيانات", proverb: "تقسيم المثل", structure: "بنية النص", isnad: "الأسانيد", names: "الأعلام", purpose: "غرض القصيدة", rhetoric: "البلاغة" };
   // The labels of the marked sections, as a reader says them.
   var MARK = { heading: "عنوان", verse: "شعر", chain: "سند", narrator: "راوٍ", person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب",
     simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" };
@@ -56,7 +56,7 @@
 
   fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
     // The page's own kind of work first (a poem's meter, a part's citations, an entry's split), then the rest.
-    var own = { "/poem": "meter", "/part": "citation", "/entry": "dictionary", "/scan": "scan" }[path];
+    var own = { "/poem": "meter", "/part": "citation", "/entry": "dictionary", "/scan": "scan", "/text": id.split("/")[0] }[path];
     var items = (d.items || []).map(function (it, i) { return [it, i]; }).sort(function (a, b) { return ((b[0].section === own) - (a[0].section === own)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     var html = "<h2>الوكلاء وهذا العمل</h2><p class=\"muted\">كل ما قدّمه الوكلاء لهذا العمل، ما قُبل منه وما رُدّ ولماذا. كلما قدّم وكلاء أكثر النتيجة نفسها كل على حدة زادت الثقة بها.</p>";
     if (!items.length) html += "<div class=\"card\">لا عمل عليه بعد.</div>";

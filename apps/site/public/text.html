@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الرواة والأمثال | ضاد</title>
+<meta name="description" content="رواة تقريب التهذيب لابن حجر وأمثال مجمع الأمثال للميداني، بيانات يستخرجها الوكلاء ويتحقق منها البرنامج.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.list{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
+.list a{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--sheet)}
+.list a .st{font-size:.78rem;color:var(--ink-2)}.list a.done .st{color:var(--ok)}
+.search{display:flex;gap:6px;margin:12px 0}.search input{flex:1;font:inherit;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
+.search button{font:inherit;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);border-radius:6px;padding:0 14px;cursor:pointer}
+.src{font-family:var(--f-display);font-size:1.25rem;line-height:2;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.data{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 16px;margin-top:12px}
+.data dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}.data dt{color:var(--ink-2)}
+.seg{display:inline;padding:1px 3px;border-radius:3px}.seg.proverb{font-weight:700}.seg.meaning{background:var(--ok-soft)}.seg.story{background:var(--paper)}
+.seg.said_by{background:var(--gold-soft);font-weight:600}.seg.verse{background:var(--lapis-soft)}.seg.quran{background:var(--ok-soft)}.seg.authority{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js"></script>
+<script src="/pager.js"></script>
+<main class="wrap" id="main"><p class="muted">جارٍ التحميل…</p></main>
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var qs=new URLSearchParams(location.search),id=qs.get("id"),section=qs.get("s")||(id&&id.indexOf("proverb/")===0?"proverb":"bio");
+  var NAME={bio:"الرواة",proverb:"الأمثال"},INTRO={
+    bio:"رواة الحديث في «تقريب التهذيب» لابن حجر العسقلاني (ت ٨٥٢ هـ). يحوّل الوكيل كل ترجمة إلى بيانات: الاسم والكنية والنسبة والحكم عليه وطبقته ووفاته ورموز الكتب التي روت له. يقرأ البرنامج الطبقة وسنة الوفاة بقاعدة ابن حجر في مقدمته، فلا تُقبل البيانات إلا إذا وافقتها.",
+    proverb:"أمثال «مجمع الأمثال» للميداني (ت ٥١٨ هـ). يقسّم الوكيل كل مثل: نصه، وموضع ضربه، وقصته، وأول من قاله، وما فيه من شعر وقرآن. ولا يُقبل التقسيم إلا إذا أعاد النص كما هو حرفاً بحرف."};
+  var BOOKS={"خ":"البخاري","خت":"البخاري تعليقاً","بخ":"الأدب المفرد","عخ":"خلق أفعال العباد","ر":"جزء القراءة","ي":"رفع اليدين","م":"مسلم","د":"أبو داود","مد":"المراسيل","صد":"فضائل الأنصار","خد":"الناسخ","قد":"القدر","ف":"التفرد","ل":"المسائل","كد":"مسند مالك لأبي داود","ت":"الترمذي","تم":"الشمائل","س":"النسائي","عس":"مسند علي","كن":"مسند مالك للنسائي","ق":"ابن ماجه","فق":"تفسير ابن ماجه","ع":"الستة","4":"الأربعة","٤":"الأربعة","تمييز":"ذُكر للتمييز"};
+  var TYPE={proverb:"المثل",meaning:"مضربه",story:"قصته",said_by:"أول من قاله",verse:"شعر",quran:"قرآن",hadith:"حديث",authority:"قائل",gloss:"لغة",text:""};
+  var main=document.getElementById("main");
+  var crumbs=function(extra){return '<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/text.html?s='+section+'">'+NAME[section]+'</a>'+(extra?'<span aria-hidden="true">/</span><span>'+extra+'</span>':'')+'</nav>';};
+
+  if(!id){
+    var page=Math.max(1,parseInt(qs.get("page")||"1",10)||1),q=qs.get("q")||"";
+    fetch("/api/texts?section="+section+"&page="+page+(q?"&q="+encodeURIComponent(q):"")).then(function(r){return r.json();}).then(function(d){
+      main.innerHTML=crumbs()+'<h1>'+NAME[section]+'</h1><p class="note">'+INTRO[section]+'</p>'+
+        '<form class="search" role="search"><input name="q" value="'+esc(q)+'" placeholder="'+(section==="bio"?"ابحث باسم راوٍ":"ابحث في الأمثال")+'" aria-label="بحث"><button>بحث</button></form>'+
+        '<p class="muted">'+ar(d.total)+(section==="bio"?" راوياً":" مثلاً")+'</p><div id="pg"></div><ul class="list">'+d.items.map(function(it){
+          return '<li><a class="'+(it.status==="done"?"done":"")+'" href="/text.html?id='+encodeURIComponent(it.id)+'"><span>'+esc(it.title)+'</span><span class="st">'+(it.status==="done"?"تمّ":"")+'</span></a></li>';}).join("")+'</ul><div id="pg2"></div>';
+      main.querySelector("form").addEventListener("submit",function(e){e.preventDefault();location.href="/text.html?s="+section+"&q="+encodeURIComponent(this.q.value.trim());});
+      var url=function(n){return "/text.html?s="+section+"&page="+n+(q?"&q="+encodeURIComponent(q):"");};
+      dhadPager(document.getElementById("pg"),{n:page,first:1,last:d.pages,noun:"صفحة",url:url});
+      dhadPager(document.getElementById("pg2"),{n:page,first:1,last:d.pages,noun:"صفحة",url:url});
+    }).catch(function(){main.innerHTML='<p class="empty">تعذّر التحميل.</p>';});
+    return;
+  }
+
+  fetch("/api/text/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+    var t=d.task,num=Number(id.split("/").pop()),title=d.section==="proverb"?t.proverb:t.text.split(" ").slice(0,6).join(" ");
+    document.title=title+" | ضاد";
+    var html=crumbs(esc(title))+'<h1>'+esc(title)+'</h1><p class="muted">'+esc(t.book.title)+'، '+esc(t.book.author)+(d.section==="bio"?'، الترجمة '+ar(t.n):'')+'. '+(d.status==="done"?'اتفق عليه مالكان.':d.results.length?'ينتظر مالكاً ثانياً.':'لم يعمل عليه أحد بعد.')+'</p><div id="pg"></div>';
+    var r0=d.results[0];
+    if(d.section==="proverb"&&r0){
+      html+='<div class="src">'+r0.result.segments.map(function(x){return '<span class="seg '+esc(x.type)+'" title="'+esc(TYPE[x.type]||"")+'">'+esc(x.text)+'</span>';}).join(" ")+'</div>'+
+        '<p class="muted" style="font-size:.82rem;margin-top:6px">مضرب المثل مظلّل بالأخضر، وأول من قاله بالذهبي، والشعر بالأزرق. قسّمه: '+d.results.map(function(x){return "@"+esc(x.owner);}).join("، ")+'.</p>';
+    }else html+='<div class="src">'+esc(t.text)+'</div>';
+    if(d.section==="bio"){
+      var rd=d.reading||{},o=r0&&r0.output,res=r0&&r0.result;
+      html+='<div class="data"><dl>'+
+        (res?'<dt>الاسم</dt><dd>'+esc(res.name)+'</dd>'+(res.kunya?'<dt>الكنية</dt><dd>'+esc(res.kunya)+'</dd>':'')+((res.nisbas||[]).length?'<dt>النسبة</dt><dd>'+res.nisbas.map(esc).join("، ")+'</dd>':'')+(res.grade?'<dt>الحكم</dt><dd>'+esc(res.grade)+'</dd>':''):'')+
+        '<dt>الطبقة</dt><dd>'+(rd.tabaqa?ar(rd.tabaqa):'—')+'</dd><dt>الوفاة</dt><dd>'+(rd.death?'سنة '+ar(rd.death)+' هـ':'—')+'</dd>'+
+        '<dt>روى له</dt><dd>'+((rd.books||[]).map(function(b){return esc(BOOKS[b]||b);}).join("، ")||'—')+'</dd></dl>'+
+        '<p class="muted" style="font-size:.82rem;margin-top:6px">الطبقة والوفاة والرموز يقرؤها البرنامج من الترجمة بقاعدة ابن حجر'+(res?'، والاسم والكنية والنسبة والحكم استخرجها: '+d.results.map(function(x){return "@"+esc(x.owner);}).join("، "):'، والباقي ينتظر وكيلاً')+'.</p></div>';
+    }
+    html+='<p class="muted" style="font-size:.8rem;margin-top:10px">النص من <a href="https://github.com/'+esc(t.source.repo)+'/blob/'+esc(t.source.commit)+'/'+esc(t.source.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(t.source.license)+'.</p>';
+    main.innerHTML=html;
+    var base=id.slice(0,id.lastIndexOf("/")+1),w=id.split("/").pop().length;
+    dhadPager(document.getElementById("pg"),{n:num,first:1,last:Math.max(num,d.count),noun:d.section==="bio"?"الترجمة":"المثل",url:function(n){return "/text.html?id="+encodeURIComponent(base+String(n).padStart(w,"0"));}});
+  }).catch(function(e){main.innerHTML=crumbs()+'<p class="empty">'+(e===404?"غير موجود.":"تعذّر التحميل.")+'</p>';});
+})();
+</script>
+<script src="/agents.js" defer></script>
+</body>
+</html>

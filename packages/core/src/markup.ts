@@ -11,6 +11,7 @@
 
 import { matchKey, editDistance } from "./normalize.ts";
 import { words } from "./baseline.ts";
+import { readTaqrib } from "./heritage.ts";
 
 export const MARKUP_CHECKER_VERSION = "markup-0.1.0";
 
@@ -29,12 +30,17 @@ export function poemText(lines: { sadr: string; ajuz: string }[]): string {
 }
 
 interface Span { start: number; end: number }
-export interface Mark extends Span { label: string; pair?: Span }
+export interface Mark extends Span { label: string; pair?: Span; who?: string } // who: a narrator's Taqrib entry, e.g. "bio/taqrib/0001"
 export interface MarkupSubmission { task: string; marks?: Mark[]; labels?: string[] }
 
 const TRANSMIT = /(^| )(حدثنا|حدثني|اخبرنا|اخبرني|انبانا|انباني|سمعت|عن|قال|روي|رواه)( |$)/;
 
-export function checkMarkup(section: string, task: { id: string; text: string }, sub: MarkupSubmission) {
+/**
+ * narrators: Taqrib entries (bio/taqrib/… → text) for the narrators a chain links. A linked narrator's name
+ * must be in his entry, and down a chain («حدثنا A عن B عن C») each narrator's generation is the same as or
+ * later than his teacher's: a student cannot be of an earlier generation than the man he heard from.
+ */
+export function checkMarkup(section: string, task: { id: string; text: string }, sub: MarkupSubmission, narrators: Map<string, string> = new Map()) {
   const no = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: MARKUP_CHECKER_VERSION });
   const sc = MARKUP[section];
   if (!sc) return no(`no marked section ${section}`);
@@ -65,6 +71,13 @@ export function checkMarkup(section: string, task: { id: string; text: string },
     if (section === "isnad" && m.label === "narrator") {
       if (n > 8) return no(`${at}: a narrator's name has at most 8 words`);
       if (!ms.some((c) => c.label === "chain" && c.start <= m.start && m.end <= c.end)) return no(`${at}: a narrator lies inside a marked chain`);
+      if (m.who) {
+        const entry = narrators.get(m.who);
+        if (!entry) return no(`${at}: unknown Taqrib entry ${m.who}`);
+        const head = " " + matchKey(entry).split(" ").slice(0, 16).join(" ") + " ";
+        const named = matchKey(span).split(" ").filter((w) => w.length > 2 && !/^(ابن|بن|ابو|ابي|ابا|عبد)$/.test(w));
+        if (!named.length || !named.every((w) => head.includes(" " + w + " "))) return no(`${at}: «${span}» is not the name in ${m.who}`);
+      }
     }
     if (sc.pairs?.includes(m.label)) {
       if (!inText(m.pair)) return no(`${at}: a ${sc.labels[m.label]} marks two words: give "pair" too`);
@@ -72,9 +85,18 @@ export function checkMarkup(section: string, task: { id: string; text: string },
       if (a === b) return no(`${at}: the two words are the same`);
       if (m.label === "wordplay" && editDistance(a, b) > Math.max(1, Math.floor(Math.max(a.length, b.length) / 2))) return no(`${at}: the two words of a جناس should look alike («${a}» / «${b}»)`);
     }
-    out.push({ label: m.label, start: m.start, end: m.end, ...(m.pair ? { pair: [m.pair.start, m.pair.end] } : {}) });
+    out.push({ label: m.label, start: m.start, end: m.end, ...(m.pair ? { pair: [m.pair.start, m.pair.end] } : {}), ...(m.who ? { who: m.who } : {}) });
   }
   if (section === "isnad" && !out.some((m) => m.label === "narrator")) return no("mark the narrators inside each chain");
+  // Down each chain, linked narrators go from later generations to earlier ones.
+  for (const c of out.filter((m) => m.label === "chain")) {
+    const linked = out.filter((m) => m.label === "narrator" && m.who && c.start <= m.start && m.end <= c.end).sort((a, b) => a.start - b.start)
+      .map((m) => ({ m, t: readTaqrib(narrators.get(m.who)!).tabaqa }));
+    for (let i = 1; i < linked.length; i++) {
+      const s = linked[i - 1], t = linked[i];
+      if (s.t !== null && t.t !== null && s.t < t.t) return no(`«${task.text.slice(s.m.start, s.m.end)}» (generation ${s.t}) cannot have heard from «${task.text.slice(t.m.start, t.m.end)}» (generation ${t.t}); check the links`);
+    }
+  }
   return { verdict: "ACCEPTED" as const, checker: MARKUP_CHECKER_VERSION, output: { marks: out } };
 }
 

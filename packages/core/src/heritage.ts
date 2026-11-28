@@ -1,0 +1,117 @@
+// Two sections on heritage books read from pinned OpenITI texts.
+//
+// Biographies (التراجم), from Ibn Hajar's Taqrib al-Tahdhib: an agent turns one narrator's entry into data:
+// name, kunya, nisbas, grade, generation (طبقة), death year and the books that cite him. The program
+// reads the generation and the death year itself, by the rules Ibn Hajar states in his introduction
+// (generations 1–2 died before 100, 3–8 after 100, 9–12 after 200, unless he says otherwise), and the
+// book codes from his list; the agent's data must agree, and every name it gives must be in the entry.
+//
+// Proverbs (الأمثال), from al-Maydani's Majma' al-Amthal: an agent splits one proverb's entry into typed
+// pieces (the proverb, when it is used, its story, who first said it, verses, Quran, glosses). The pieces
+// must rebuild the entry exactly; a Quran piece must match its verse; "who first said it" must follow
+// «أول من قال».
+
+import { matchKey, lettersKey, wordCount } from "./normalize.ts";
+
+export const BIO_CHECKER_VERSION = "bio-0.1.0";
+export const PROVERB_CHECKER_VERSION = "proverb-0.1.0";
+const reject = (checker: string) => (reason: string) => ({ verdict: "REJECTED" as const, reason, checker });
+
+// ---------- Taqrib al-Tahdhib ----------
+
+const TABAQAT: [string, number][] = [["الحادية عشرة", 11], ["الثانية عشرة", 12], ["الأولى", 1], ["الثانية", 2], ["الثالثة", 3], ["الرابعة", 4], ["الخامسة", 5], ["السادسة", 6], ["السابعة", 7], ["الثامنة", 8], ["التاسعة", 9], ["العاشرة", 10]];
+const UNITS: Record<string, number> = { "احدي": 1, "احد": 1, "واحد": 1, "واحده": 1, "اثنتين": 2, "اثنين": 2, "اثنتي": 2, "اثني": 2, "ثلاث": 3, "ثلاثه": 3, "اربع": 4, "اربعه": 4, "خمس": 5, "خمسه": 5, "ست": 6, "سته": 6, "سبع": 7, "سبعه": 7, "ثمان": 8, "ثماني": 8, "ثمانيه": 8, "تسع": 9, "تسعه": 9, "عشر": 10, "عشره": 10 };
+const TENS: Record<string, number> = { "عشرين": 20, "ثلاثين": 30, "اربعين": 40, "خمسين": 50, "ستين": 60, "سبعين": 70, "ثمانين": 80, "تسعين": 90 };
+const HUNDREDS: Record<string, number> = { "مائه": 100, "مايه": 100, "مئه": 100, "مائتين": 200, "مايتين": 200, "مائتان": 200, "ثلاثمائه": 300, "ثلاثمايه": 300, "اربعمائه": 400 };
+/** Book codes, as Ibn Hajar lists them in his introduction. */
+export const TAQRIB_CODES = ["خ", "خت", "بخ", "عخ", "ر", "ي", "م", "د", "مد", "صد", "خد", "قد", "ف", "ل", "كد", "ت", "تم", "س", "عس", "كن", "ق", "فق", "ع", "4", "٤", "تمييز"];
+const GRADE_START = /^(ثقه|صدوق|مقبول|مستور|مجهول|ضعيف|متروك|متهم|كذاب|صحابي|له صحبه|لين|ليس|ثبت|حافظ|امام|فقيه|عابد|زاهد)/;
+
+/** A number written in words («ست وثلاثين», «إحدى عشرة ومائة») with whether it states its hundreds. */
+export function numberWords(s: string): { n: number; hundreds: boolean } | null {
+  const ws = matchKey(s).split(" ").map((w) => w.replace(/^و/, "")).filter(Boolean);
+  let n = 0, hundreds = false, any = false;
+  for (const w of ws) {
+    if (UNITS[w] !== undefined) { n += UNITS[w]; any = true; }
+    else if (TENS[w] !== undefined) { n += TENS[w]; any = true; }
+    else if (HUNDREDS[w] !== undefined) { n += HUNDREDS[w]; hundreds = true; any = true; }
+    else if (w === "سنه" || w === "او" || w === "بعدها" || w === "قبلها") break;
+    else break;
+  }
+  return any ? { n, hundreds } : null;
+}
+
+/** What the program reads in a Taqrib entry: the generation, the death year in full, the book codes. */
+export function readTaqrib(text: string) {
+  const k = matchKey(text);
+  let tabaqa: number | null = null;
+  for (const [w, n] of TABAQAT) if (k.includes("من " + matchKey(w))) { tabaqa = n; break; }
+  let death: number | null = null;
+  const m = /مات سنه ((?:\S+ ?){1,5})/.exec(k);
+  if (m) {
+    const nw = numberWords(m[1]);
+    if (nw) death = nw.hundreds || tabaqa === null ? nw.n : nw.n + (tabaqa <= 2 ? 0 : tabaqa <= 8 ? 100 : 200);
+  }
+  const tail = text.trim().split(/\s+/).reverse(), books: string[] = [];
+  for (const w of tail) { if (TAQRIB_CODES.includes(w)) books.unshift(w); else break; }
+  return { tabaqa, death, books };
+}
+
+export interface BioTask { id: string; section: "bio"; n: number; text: string }
+export interface BioSubmission { task: string; name: string; kunya?: string; nisbas?: string[]; grade?: string; tabaqa?: number | null; death?: number | null; books?: string[] }
+
+export function checkBioSubmission(task: BioTask, sub: BioSubmission) {
+  const no = reject(BIO_CHECKER_VERSION);
+  if (sub?.task !== task.id) return no(`submission is for task ${sub?.task}, not ${task.id}`);
+  const k = " " + matchKey(task.text) + " ", inText = (s?: string) => !!s && k.includes(" " + matchKey(s) + " ");
+  if (!sub.name || wordCount(matchKey(sub.name)) < 1 || !inText(sub.name)) return no(`"name" must be the narrator's name as the entry writes it`);
+  if (!k.slice(0, 40 + matchKey(sub.name).length).includes(matchKey(sub.name))) return no("the name opens the entry: give it from the start");
+  if (sub.kunya && (!inText(sub.kunya) || !/^(ابو|ابي|ابا|ام)/.test(matchKey(sub.kunya)))) return no(`"kunya" is the entry's أبو… / أم… as written`);
+  for (const n of sub.nisbas ?? []) if (!inText(n)) return no(`the nisba «${n}» is not in the entry`);
+  if (sub.grade && (!inText(sub.grade) || !GRADE_START.test(matchKey(sub.grade)))) return no(`"grade" is Ibn Hajar's judgement as written (ثقة، صدوق، مقبول…)`);
+  const r = readTaqrib(task.text);
+  if ((sub.tabaqa ?? null) !== r.tabaqa) return no(`the entry says generation ${r.tabaqa ?? "none"}, not ${sub.tabaqa ?? "none"}`);
+  if ((sub.death ?? null) !== r.death) return no(`by Ibn Hajar's rule the death year is ${r.death ?? "not given"}, not ${sub.death ?? "none"} (generations 1–2 before 100, 3–8 after 100, 9–12 after 200)`);
+  if (JSON.stringify(sub.books ?? []) !== JSON.stringify(r.books)) return no(`the book codes at the end of the entry are ${r.books.join(" ") || "none"}`);
+  return { verdict: "ACCEPTED" as const, checker: BIO_CHECKER_VERSION, output: { name: matchKey(sub.name), kunya: sub.kunya ? matchKey(sub.kunya) : null, nisbas: (sub.nisbas ?? []).map(matchKey), grade: sub.grade ? matchKey(sub.grade) : null, tabaqa: r.tabaqa, death: r.death, books: r.books } };
+}
+
+// ---------- Majma' al-Amthal ----------
+
+export const PROVERB_TYPES = ["proverb", "meaning", "story", "said_by", "verse", "quran", "hadith", "authority", "gloss", "text"];
+export interface ProverbTask { id: string; section: "proverb"; proverb: string; text: string }
+export interface ProverbSubmission { task: string; segments: { type: string; text: string; ref?: string }[] }
+
+/** refs: quran/… and poem/… ids → their text, for the Quran and verse pieces that name one. */
+export function checkProverbSubmission(task: ProverbTask, sub: ProverbSubmission, refs: Map<string, string>) {
+  const no = reject(PROVERB_CHECKER_VERSION);
+  if (sub?.task !== task.id) return no(`submission is for task ${sub?.task}, not ${task.id}`);
+  const segs = sub.segments ?? [];
+  if (!Array.isArray(segs) || !segs.length) return no("Send { task, segments: [{ type, text, ref? }] }.");
+  if (segs.length > 120) return no("At most 120 pieces.");
+  const bad = segs.find((x) => !PROVERB_TYPES.includes(x?.type));
+  if (bad) return no(`unknown type «${bad?.type}»: one of ${PROVERB_TYPES.join(", ")}`);
+  if (lettersKey(segs.map((x) => x.text).join(" ")) !== lettersKey(task.text)) return no("the pieces do not rebuild the entry exactly: keep every word, in order, and add none");
+  if (segs[0].type !== "proverb" || lettersKey(segs[0].text) !== lettersKey(task.proverb)) return no("the first piece is the proverb itself");
+  if (/(^| )يضرب( |$)/.test(matchKey(task.text)) && !segs.some((x) => x.type === "meaning" && / ?يضرب /.test(" " + matchKey(x.text) + " "))) return no("the entry says when the proverb is used («يضرب…»): mark that as a meaning piece");
+  const out: string[] = [];
+  let before = "";
+  for (const [i, x] of segs.entries()) {
+    const at = `piece ${i + 1}`;
+    if (x.type === "quran") {
+      if (!x.ref || !refs.has(x.ref)) return no(`${at}: a Quran piece names its verse (ref "quran/<sura>:<aya>")`);
+      if (!(" " + matchKey(refs.get(x.ref)!) + " ").includes(" " + matchKey(x.text).replace(/^[(﴿ ]+|[)﴾ ]+$/g, "") + " ")) return no(`${at}: the words do not match ${x.ref}`);
+    }
+    if (x.type === "verse" && x.ref) {
+      if (!refs.has(x.ref)) return no(`${at}: unknown line ${x.ref}`);
+      if (!matchKey(refs.get(x.ref)!).includes(matchKey(x.text).split(" ").slice(0, 3).join(" "))) return no(`${at}: the words do not match ${x.ref}`);
+    }
+    if (x.type === "said_by") {
+      if (wordCount(matchKey(x.text)) > 8) return no(`${at}: who first said it is a name, at most 8 words`);
+      if (!/اول من قال(ه|ها)?\s*$/.test(matchKey(before).slice(-30)) && !/اول من قال/.test(matchKey(before).slice(-40))) return no(`${at}: «who first said it» follows the words «أول من قال»`);
+    }
+    out.push(`${i}:${x.type}:${wordCount(matchKey(x.text))}${x.ref ? ":" + x.ref : ""}`);
+    before = x.text;
+  }
+  return { verdict: "ACCEPTED" as const, checker: PROVERB_CHECKER_VERSION, output: { shape: out.join(","), said_by: segs.filter((x) => x.type === "said_by").map((x) => matchKey(x.text)), pieces: segs.length } };
+}

@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, morphFold, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, checkBioSubmission, morphFold, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric|scan]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric|scan|bio|proverb]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
@@ -139,7 +139,7 @@ async function main() {
     if (!tfile) fail(`No task file for ${sub.task}. Run dhad next first, or pass --task <task.json>.`);
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);
     if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
-    if (task.section === "citation" || task.section === "evidence" || task.section === "gloss") {
+    if (task.section === "citation" || task.section === "evidence" || task.section === "gloss" || task.section === "proverb") {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
@@ -147,6 +147,7 @@ async function main() {
     if (task.section === "irab") return printVerdict(checkIrab(task, sub));
     if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));
     if (task.section === "scan") return printVerdict(checkScanSubmission(task, sub));
+    if (task.section === "bio") return printVerdict(checkBioSubmission(task, sub));
     if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text)));
     if (task.section === "lemma") {
       // Roots the dictionaries have, from the list in this repository.

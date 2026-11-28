@@ -20,6 +20,10 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
     case "irab":
       return output?.roles ?? [];
+    case "bio":
+      return output ? [`name:${output.name}`, `kunya:${output.kunya ?? ""}`, `nisbas:${(output.nisbas ?? []).join(",")}`, `grade:${output.grade ?? ""}`] : [];
+    case "proverb":
+      return String(output?.shape ?? "").split(",").filter(Boolean);
     case "scan":
       return output?.lines ?? (output?.blank ? ["blank"] : []);
     case "structure": case "isnad": case "names": case "purpose": case "rhetoric":
@@ -112,6 +116,8 @@ export function summaryOf(section: string, result: any, output: any): string {
       const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
       return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");
     }
+    case "bio": return `${output?.grade ? output.grade + "، " : ""}${output?.tabaqa ? "الطبقة " + arNum(output.tabaqa) : "بلا طبقة"}${output?.death ? "، توفي سنة " + arNum(output.death) : ""}`;
+    case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;
     case "scan": return output?.blank ? "قال إنها صفحة بلا نص" : `فرّغ ${counted(output?.verses ?? 0, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${output?.notes ? ` و${counted(output.notes, "حاشية واحدة", "حاشيتين", "حواشٍ", "حاشية")}` : ""}`;
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
     case "structure": case "isnad": case "names": case "rhetoric": return `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;

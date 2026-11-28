@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, checkSajSubmission, checkGlossSubmission, sajFrom, glossFrom, checkMarkup, markupFrom, MARKUP, checkScanSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, checkSajSubmission, checkGlossSubmission, sajFrom, glossFrom, checkMarkup, markupFrom, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 import { expandEvidence } from "./evidence-tasks.ts";
@@ -19,7 +19,7 @@ export interface Finding { id: number; task: string; owner: string; was: string;
 /** Every task payload kept in the repository, by id. */
 export function loadTasks(root = "data"): Map<string, any> {
   const tasks = new Map<string, any>();
-  const dirs = ["openiti", "citation", "examples", "lemma"].map((d) => join(root, d));
+  const dirs = ["openiti", "citation", "examples", "lemma", "heritage"].map((d) => join(root, d));
   if (existsSync(join(root, "morph"))) for (const d of readdirSync(join(root, "morph"), { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(root, "morph", d.name));
   const dict = join(root, "dictionaries");
   if (existsSync(dict)) for (const d of readdirSync(dict, { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(dict, d.name));
@@ -49,6 +49,7 @@ export function loadTasks(root = "data"): Map<string, any> {
 export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, string>, roots: Set<string> = new Set()): { checked: number; missing: string[]; failed: Finding[] } {
   const failed: Finding[] = [], missing: string[] = [];
   let checked = 0;
+  const bios = new Map([...tasks.values()].filter((x) => x.section === "bio").map((x) => [x.id, x.text] as [string, string]));
   for (const r of rows) {
     const t = tasks.get(r.task_id);
     if (!t) { missing.push(r.task_id); continue; }
@@ -61,7 +62,9 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
       : t.section === "evidence" ? checkEvidenceSubmission(t, r.result, refs)
       : t.section === "irab" ? checkIrab(t, r.result)
       : t.section === "scan" ? checkScanSubmission(t, r.result)
-      : MARKUP[t.section] ? checkMarkup(t.section, t, r.result)
+      : t.section === "bio" ? checkBioSubmission(t, r.result)
+      : t.section === "proverb" ? checkProverbSubmission(t, r.result, refs)
+      : MARKUP[t.section] ? checkMarkup(t.section, t, r.result, bios)
       : t.section === "saj" ? checkSajSubmission(t, r.result)
       : t.section === "gloss" ? checkGlossSubmission(t, r.result, new Map([...tasks.values()].filter((d) => d.section === "dictionary" && (r.result?.glosses ?? []).some((g: any) => g.entry === d.id)).map((d) => [d.id, { root: d.root, text: d.text }])))
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };

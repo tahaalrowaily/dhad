@@ -24,6 +24,20 @@
       var k = (item.match(/^part0*(\d+)/) || [])[1];
       return { text: "اقتباسات الجزء " + ar(k || "") + " من " + (find(BOOKS, base) || "كتاب"), href: "/part.html?id=" + encodeURIComponent(id) };
     }
+    if (kind === "lemma") {
+      var ln = (item.match(/^p0*(\d+)/) || [])[1], lp = (item.match(/-c(\d+)$/) || [])[1], lpoet = find(DIWANS, base);
+      return {
+        text: "جذور كلمات قصيدة " + ar(ln || "") + (lp ? "، الجزء " + ar(lp) : "") + (lpoet ? " من ديوان " + lpoet : ""),
+        href: "/poem.html?id=" + encodeURIComponent("meter/" + base + "/" + item.replace(/-c\d+$/, "")),
+      };
+    }
+    if (kind === "evidence" || kind === "morph") {
+      var ep = (item.match(/-p(\d+)$/) || [])[1];
+      return {
+        text: (kind === "evidence" ? "شواهد مادة " : "صرف مادة ") + (root ? "«" + root + "» " : "") + (ep ? "(الجزء " + ar(ep) + ") " : "") + "من " + (find(DICTS, base) || "معجم"),
+        href: "/entry.html?id=" + encodeURIComponent("dict/" + base + "/" + item),
+      };
+    }
     if (kind === "dict") {
       var dp = (item.match(/-p(\d+)$/) || [])[1];
       return { text: "تقسيم مادة " + (root ? "«" + root + "» " : "") + (dp ? "(الجزء " + ar(dp) + ") " : "") + "من " + (find(DICTS, base) || "معجم"), href: "/entry.html?id=" + encodeURIComponent(id) };

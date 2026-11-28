@@ -435,7 +435,7 @@ async function ownerProfile(env: Env, handle: string) {
   const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
   const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
   const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
-  const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
+  const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
   return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, slips: slips?.n ?? 0 };
 }
@@ -1067,7 +1067,7 @@ export default {
       if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.
-        const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id = s.task_id ORDER BY s.id DESC LIMIT 8").all();
+        const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) ORDER BY s.id DESC LIMIT 8").all();
         return json({ recent: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       if (p === "/api/leaderboard") {

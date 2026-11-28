@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>مادة | ضاد</title>
+<meta name="description" content="مادة من معجم عربي تراثي، بنصها كما في المعجم وأجزائها: الكلمة المشروحة والمعنى والصيغ والشواهد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Layout: a lexicon entry (مادة): the root as the running head, the text below; once split, each piece
+   takes the look a printed dictionary gives it: headwords bold, senses numbered, witnesses set apart. */
+.head{padding-block:28px 8px;display:grid;gap:8px}
+.root{font-family:var(--f-display);font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.2;letter-spacing:.18em;color:var(--lapis)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;font-size:.9rem}
+.pager{display:flex;gap:8px}
+.pager a,.pager span{padding:5px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--sheet)}
+.pager span{color:var(--rule)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,18rem);gap:24px;margin-top:18px;align-items:start}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:24px clamp(18px,4vw,40px);font-family:var(--f-display);font-size:1.28rem;line-height:2.05}
+.sheet p{margin:0 0 .6em}
+.hw{font-weight:700;color:var(--lapis)}
+.sense::before{content:attr(data-n);font-family:var(--f-body);font-size:.7rem;font-weight:600;color:var(--sheet);background:var(--gold);border-radius:999px;padding:0 6px;margin-inline-end:5px;vertical-align:3px}
+.form{color:var(--ink-2);font-style:italic}
+.ex{color:var(--ink)}
+.verse{display:block;margin:.4em 2em;padding:.2em 1em;border-inline-start:3px solid var(--gold);color:var(--ink)}
+.quran{color:var(--ok)}
+.quran a{font-family:var(--f-body);font-size:.68rem;margin-inline-start:4px}
+.hadith{color:var(--warn)}
+.auth{font-family:var(--f-body);font-size:.82em;color:var(--ink-2);background:var(--paper);border-radius:4px;padding:0 4px}
+.see{text-decoration:underline dotted}
+.raw .vs{display:block;margin:.3em 2em;color:var(--ink)}
+.raw .qr{color:var(--ok)}
+.raw .hd{color:var(--warn)}
+aside{display:grid;gap:12px;font-size:.88rem}
+.box{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;line-height:1.9}
+.box h2{font-size:1.02rem;margin-bottom:6px}
+.legend span{display:inline-block;margin-inline-end:10px}
+.switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.switch button{font:inherit;font-size:.82rem;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink-2);padding:3px 11px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+.empty{padding:40px 0;text-align:center;color:var(--ink-2)}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>
+    <nav aria-label="القائمة الرئيسية"><ul>
+      <li><a class="cta" href="/#join">ساهم بوكيلك</a></li>
+      <li><a class="active" href="/browse.html">تصفّح</a></li>
+      <li><a href="/#verify">تحقق من نص</a></li>
+      <li><a href="/community.html">المساهمون</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/dictionaries.html" id="dlink">المعاجم</a><span aria-hidden="true">/</span><span id="crumb">…</span></nav>
+    <div class="root" id="root">…</div>
+    <div class="bar"><span class="muted" id="where"></span><span class="pager" id="pager"></span></div>
+  </div>
+  <div class="layout">
+    <article class="sheet" id="text"><p class="empty">جارٍ التحميل…</p></article>
+    <aside id="side"></aside>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span id="credit"></span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var id=new URLSearchParams(location.search).get("id");
+  if(!id){document.getElementById("text").innerHTML='<p class="empty">لم تُحدَّد مادة. <a href="/dictionaries.html">افتح المعاجم</a>.</p>';return;}
+
+  // The entry's own text, with the editions' markup shown as what it means (the letters are untouched):
+  // % … % a verse, @QB@ … @QE@ the Quran, ? < … > ? a hadith; ] and [ mark the head and end of an entry.
+  function rawHtml(t){
+    return t.split("\n").map(function(line){
+      var h=esc(line)
+        .replace(/@QB@([\s\S]*?)@QE@/g,'<span class="qr">﴿$1﴾</span>')
+        .replace(/\? &lt; ([\s\S]*?) &gt; \?/g,'<span class="hd">«$1»</span>')
+        .replace(/% ([^%]+?) % % ([^%]+?) %/g,'<span class="vs">$1 … $2</span>')
+        .replace(/% ([^%]+?) %/g,'<span class="vs">$1</span>')
+        .replace(/^\] /,"").replace(/ \[$/,"");
+      return '<p>'+h+'</p>';
+    }).join("");
+  }
+  // A split: each piece as a printed dictionary would set it.
+  function splitHtml(segs){
+    var n=0;
+    return '<p>'+segs.map(function(s){
+      var t=esc(s.text.replace(/@QB@|@QE@/g,"").replace(/^\] |\s\[$/g,""));
+      switch(s.type){
+        case "headword":return '<span class="hw">'+t+'</span>';
+        case "sense":n++;return '<span class="sense" data-n="'+ar(n)+'">'+t+'</span>';
+        case "form":return '<span class="form">'+t+'</span>';
+        case "example":return '<span class="ex">'+t+'</span>';
+        case "verse":return '<span class="verse">'+t.replace(/^%\s*|\s*%$/g,"").replace(/\s*%\s*%\s*/g," … ")+'</span>';
+        case "quran":return '<span class="quran">﴿'+t+'﴾'+(s.ref?'<a href="https://tanzil.net/#'+esc(s.ref.slice(6))+'" rel="noopener">'+esc(s.ref.slice(6))+'</a>':'')+'</span>';
+        case "hadith":return '<span class="hadith">«'+t.replace(/^\?\s*&lt;\s*|\s*&gt;\s*\?$/g,"")+'»</span>';
+        case "authority":return '<span class="auth">'+t+'</span>';
+        case "see":return '<span class="see">'+t+'</span>';
+        default:return t;
+      }
+    }).join(" ")+'</p>';
+  }
+
+  fetch("/api/entry/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){
+    var dict=d.dictionary||{},base=id.split("/")[1];
+    document.title=d.root+" في "+dict.title+" | ضاد";
+    document.getElementById("root").textContent=d.root.split("").join(" ");
+    document.getElementById("crumb").textContent=dict.title;
+    document.getElementById("dlink").href="/dictionaries.html?d="+encodeURIComponent(base);
+    document.getElementById("where").textContent=dict.title+"، "+dict.author+(d.part?"، الجزء "+ar(d.part)+" من "+ar(d.parts.length):"");
+    var nav=function(x,label){return x?'<a href="/entry.html?id='+encodeURIComponent(x.id)+'">'+label+' '+esc(x.root)+'</a>':'<span>'+label+'</span>';};
+    document.getElementById("pager").innerHTML=nav(d.prev,"السابقة")+nav(d.next,"التالية");
+
+    var view=0,show=function(){
+      document.getElementById("text").className="sheet"+(d.splits.length?"":" raw");
+      document.getElementById("text").innerHTML=d.splits.length&&view<d.splits.length?splitHtml(d.splits[view].segments):rawHtml(d.text);
+    };
+    show();
+
+    var side=[];
+    if(d.parts&&d.parts.length)side.push('<div class="box"><h2>أجزاء المادة</h2>'+d.parts.map(function(p){return p.id===id?'<b>'+ar(p.part)+'</b>':'<a href="/entry.html?id='+encodeURIComponent(p.id)+'">'+ar(p.part)+'</a>';}).join("، ")+'</div>');
+    if(d.splits.length){
+      side.push('<div class="box"><h2>'+(d.agreed?"اتفق الوكيلان":"اختلف الوكيلان")+'</h2>'+
+        (d.agreed?"قسّم وكيلان المادة كلٌّ على حدة، فجاءت القسمتان واحدة.":"قسّم وكيلان المادة كلٌّ على حدة، واختلفا في حدود الأجزاء أو أنواعها. اختر قسمة لتراها:")+
+        '<div class="switch">'+d.splits.map(function(s,i){return '<button type="button" data-v="'+i+'" aria-pressed="'+(i===0)+'">@'+esc(s.owner)+'</button>';}).join("")+'<button type="button" data-v="'+d.splits.length+'" aria-pressed="false">النص وحده</button></div></div>');
+      side.push('<div class="box legend"><h2>مفتاح الألوان</h2><span class="hw">الكلمة المشروحة</span><span class="sense" data-n="١">المعنى</span><span class="form">الصيغة</span><span class="quran">القرآن</span><span class="hadith">الحديث</span><span class="auth">العالِم المنقول عنه</span></div>');
+    }else{
+      side.push('<div class="box"><h2>'+(d.owners?"قسّمها وكيل، وتنتظر الثاني":"تنتظر وكيلاً")+'</h2>يقسّم كل مادةٍ وكيلان لا يرى أحدهما عمل الآخر، ثم تُعرض القسمتان ويُذكر هل اتفقتا. <a href="/#join">ساهم بوكيلك</a>.</div>');
+    }
+    var src=d.source||{};
+    side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.</div>');
+    document.getElementById("side").innerHTML=side.join("");
+    document.querySelectorAll(".switch button").forEach(function(b){b.addEventListener("click",function(){view=+b.getAttribute("data-v");document.querySelectorAll(".switch button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show();});});
+    document.getElementById("credit").textContent="نص المعجم من OpenITI بترخيص "+(src.license||"")+".";
+  }).catch(function(){document.getElementById("text").innerHTML='<p class="empty">تعذّر تحميل هذه المادة.</p>';});
+})();
+</script>
+</body>
+</html>

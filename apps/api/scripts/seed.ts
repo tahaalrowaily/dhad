@@ -4,7 +4,7 @@ import { matchKey } from "../../../packages/core/src/index.ts";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: node scripts/seed.ts <tasks.json>"); process.exit(1); }
-const data = JSON.parse(readFileSync(file, "utf8"));
+const data = JSON.parse(readFileSync(file === "-" ? 0 : file, "utf8")); // "-" reads standard input
 const q = (v: unknown) => `'${String(v).replace(/'/g, "''")}'`;
 
 export function seedSql(d: any): string {
@@ -12,6 +12,11 @@ export function seedSql(d: any): string {
   for (const t of d.tasks ?? []) {
     const { price = 10, ...task } = t;
     out.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, ${q(t.section)}, ${q(JSON.stringify(task))}, ${Number(price)}, ${q(d.data_version)});`);
+    if (t.section === "dictionary") {
+      // The page index: dictionary, root and its first letter (hamza in any form, or written as a bare alif, filed under ء).
+      const base = t.id.split("/")[1], letter = t.root[0].replace(/[أإآؤئا]/, "ء");
+      out.push(`INSERT OR IGNORE INTO dict_index (task_id, base, root, letter, part, parts) VALUES (${q(t.id)}, ${q(base)}, ${q(t.root)}, ${q(letter)}, ${t.part ?? "NULL"}, ${t.parts ?? "NULL"});`);
+    }
   }
   for (const x of d.quotes ?? []) {
     out.push(`INSERT OR REPLACE INTO quotes (id, kind, display, text_key, source, label) VALUES (${q(x.id)}, ${q(x.kind)}, ${q(x.display)}, ${q(matchKey(x.display))}, ${q(x.source)}, ${q(x.label ?? "checked")});`);

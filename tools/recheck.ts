@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 
@@ -17,11 +17,13 @@ export interface Finding { id: number; task: string; owner: string; was: string;
 /** Every task payload kept in the repository, by id. */
 export function loadTasks(root = "data"): Map<string, any> {
   const tasks = new Map<string, any>();
-  for (const dir of ["openiti", "citation", "examples"]) {
-    const d = join(root, dir);
+  const dirs = ["openiti", "citation", "examples"].map((d) => join(root, d));
+  const dict = join(root, "dictionaries");
+  if (existsSync(dict)) for (const d of readdirSync(dict)) dirs.push(join(dict, d));
+  for (const d of dirs) {
     if (!existsSync(d)) continue;
     for (const f of readdirSync(d)) {
-      if (!/tasks\.json$/.test(f)) continue;
+      if (!/tasks(-\d+)?\.json$/.test(f)) continue;
       for (const t of JSON.parse(readFileSync(join(d, f), "utf8")).tasks ?? []) tasks.set(t.id, t);
     }
   }
@@ -37,6 +39,7 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
     checked++;
     const v = t.section === "meter" ? checkMeterSubmission(t, r.result)
       : t.section === "citation" ? checkCitationSubmission(t.id, t.text, r.result, refs)
+      : t.section === "dictionary" ? checkEntrySubmission(t, r.result, refs)
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }
@@ -59,7 +62,7 @@ async function main() {
   const { checked, missing, failed } = recheck(rows, loadTasks(), refs);
   writeFileSync(out, [
     "# Re-check of accepted results", "",
-    `Every accepted result on the site, checked again with today's checkers (${METER_CHECKER_VERSION}, ${CITATION_CHECKER_VERSION}).`,
+    `Every accepted result on the site, checked again with today's checkers (${METER_CHECKER_VERSION}, ${CITATION_CHECKER_VERSION}, ${DICTIONARY_CHECKER_VERSION}).`,
     "Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.", "",
     `- Results checked: ${checked}`,
     `- Still passing: ${checked - failed.length}`,

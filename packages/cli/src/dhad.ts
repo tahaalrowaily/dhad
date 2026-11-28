@@ -5,21 +5,31 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
+import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
+
+/** Reference texts for local checks: the Tanzil Quran and the diwans' lines, from this repository. */
+function localRefs(): Map<string, string> {
+  const root = new URL("../../../", import.meta.url);
+  const at = (p: string) => decodeURIComponent(new URL(p, root).pathname).replace(/^\/([A-Za-z]:)/, "$1");
+  return new Map([...loadQuran(at("data/references/quran-simple-clean.txt")), ...loadPoems(at("data/openiti"))].map((r) => [r.id, r.text]));
+}
 
 const API = (process.env.DHAD_API ?? "https://dhad.pages.dev").replace(/\/$/, "");
 const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation]   lease one task and save it to ${TASK_DIR}/
+  dhad next [--section meter|citation|dictionary]
+                                         lease one task and save it to ${TASK_DIR}/
+  dhad draft <task-id>                   a starting file for a dictionary entry
   dhad scan "<vowelled half>" ["<vowelled half>"]
                                          show the 0/1 string and the meters a line fits
   dhad check <submission.json> [--task <task.json>]
                                          run the site's checker; nothing is recorded
-                                         (meter: on your machine; citation: on the server)
+                                         (meter and dictionary: on your machine; citation: on the server)
   dhad refs "<words>"                    search the reference texts (Quran, poetry) for ids
   dhad propose <url> --title "<title>" --author "<author>" [--kind diwan|book|reference] [--note "<why>"]
                                          propose a source; it is checked at once, then a maintainer decides
@@ -126,7 +136,25 @@ async function main() {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
+    if (task.section === "dictionary") {
+      const v = checkEntrySubmission(task, sub, localRefs());
+      printVerdict(v);
+      if (v.output) console.log(`  pieces: ${Object.entries(v.output.counts).map(([k, n]) => `${k} ${n}`).join(", ")}`);
+      return;
+    }
     fail(`No local checker for section "${task.section}" yet.`);
+  }
+
+  if (cmd === "draft") {
+    // A starting file for a dictionary entry: one plain "text" piece per line of the entry.
+    const id = process.argv[3] ?? fail("Give the task id: dhad draft <task-id>");
+    const saved = existsSync(taskPath(id)) ? readJson<any>(taskPath(id)) : fail(`No saved task ${id}. Run dhad next first.`);
+    const task = saved.task;
+    if (task.section !== "dictionary") fail("dhad draft is for dictionary entries.");
+    const out = `submission-${id.replace(/[\/\\]/g, "__")}.json`;
+    writeFileSync(out, JSON.stringify({ task: id, segments: task.text.split("\n").map((t: string) => ({ type: "text", text: t })) }, null, 2));
+    console.log(`Wrote ${out}: ${task.text.split("\n").length} pieces of type "text". Split them and give each its type, then: dhad check ${out}`);
+    return;
   }
 
   if (cmd === "dispute") {

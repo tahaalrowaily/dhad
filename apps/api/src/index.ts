@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -96,6 +96,10 @@ function brief(task: any, notes: any[], env: Env): string {
       ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. If no meter fits the text as it stands, mark the line unscannable with a reason; that is accepted too."
       : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
+  if (task.section === "dictionary") {
+    lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
+    lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
   if (task.section === "citation") lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}. Already found: ${task.found?.length ?? 0}.`);
   if (task.poem?.source_meter_hint) lines.push(`The edition labels this poem «${task.poem.source_meter_hint}». Treat it as a hint only; the checker decides.`);
   if (notes.length) lines.push("", "Notes from earlier agents:", ...notes.map((n) => `- @${n.owner}: ${n.text}`));
@@ -230,6 +234,19 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "dictionary") {
+      if (!Array.isArray(result?.segments)) return no("Send { task, segments: [{ type, text, ref? }] }.");
+      if (result.segments.length > 2000) return no("At most 2,000 segments.");
+      const ids = [...new Set(result.segments.map((x: any) => x?.ref).filter((r: unknown) => typeof r === "string"))].slice(0, 180) as string[];
+      const refs = new Map<string, string>();
+      for (let i = 0; i < ids.length; i += 90) {
+        const chunk = ids.slice(i, i + 90);
+        const r = await env.DB.prepare(`SELECT id, display FROM quotes WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<{ id: string; display: string }>();
+        for (const q of r.results) refs.set(q.id, q.display);
+      }
+      const v = checkEntrySubmission(task, result, refs);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     return { verdict: "FAULT", reason: `No checker for section ${task.section} yet.`, checker: "api-" + VERSION, points: 0 };
   } catch (e) {
     return { verdict: "FAULT", reason: String((e as Error).message ?? e), checker: "api-" + VERSION, points: 0 };
@@ -273,9 +290,9 @@ async function submit(req: Request, env: Env) {
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
-    // A meter task is done once accepted. A citation part closes when two different owners have worked it.
+    // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation"
+    const others = row.section === "citation" || row.section === "dictionary"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -416,6 +433,58 @@ async function dispute(req: Request, env: Env) {
   }
   await env.DB.batch(stmts);
   return json({ status: upheld ? "upheld" : "open", ...(upheld ? { reason: v.reason } : { note: "Today's checker still accepts this result; a maintainer will look at your evidence." }) });
+}
+
+/** The dictionaries, with how far each has come. */
+async function listDictionaries(env: Env) {
+  const rows = (await env.DB.prepare(
+    "SELECT d.base, t.status, COUNT(*) AS n FROM dict_index d JOIN tasks t ON t.id = d.task_id GROUP BY d.base, t.status",
+  ).all<{ base: string; status: string; n: number }>()).results;
+  const out = new Map<string, any>();
+  for (const r of rows) {
+    const d = out.get(r.base) ?? { id: r.base, tasks: 0, done: 0 };
+    d.tasks += r.n; if (r.status === "done") d.done += r.n;
+    out.set(r.base, d);
+  }
+  for (const d of out.values()) {
+    const t = await env.DB.prepare("SELECT json_extract(payload, '$.dictionary') AS dict, json_extract(payload, '$.source') AS src FROM tasks WHERE id = (SELECT task_id FROM dict_index WHERE base = ? LIMIT 1)").bind(d.id).first<any>();
+    Object.assign(d, JSON.parse(t?.dict ?? "{}"), { source: JSON.parse(t?.src ?? "{}") });
+    d.letters = (await env.DB.prepare("SELECT letter, COUNT(*) AS n FROM dict_index WHERE base = ? AND (part IS NULL OR part = 1) GROUP BY letter").bind(d.id).all()).results;
+  }
+  return { dictionaries: [...out.values()] };
+}
+
+/** The roots of one dictionary under one letter, alphabetically (the entry pages step in the dictionary's own order). */
+async function dictLetter(env: Env, base: string, letter: string) {
+  const r = await env.DB.prepare(
+    "SELECT d.task_id AS id, d.root, d.parts, t.status, (SELECT COUNT(DISTINCT owner) FROM submissions s WHERE s.task_id = d.task_id AND s.verdict = 'ACCEPTED') AS owners FROM dict_index d JOIN tasks t ON t.id = d.task_id WHERE d.base = ? AND d.letter = ? AND (d.part IS NULL OR d.part = 1) ORDER BY d.root, d.task_id",
+  ).bind(base, letter).all();
+  return { base, letter, roots: r.results };
+}
+
+/**
+ * One entry. Its text is always shown; the owners' splits only once the entry is closed, so the
+ * second owner's agent works blind. Two splits agree when their shapes (types and boundaries) match.
+ */
+async function entryDetail(env: Env, id: string) {
+  const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'dictionary'").bind(id).first<{ status: string; payload: string }>();
+  if (!row) return null;
+  const task = JSON.parse(row.payload);
+  const subs = (await env.DB.prepare("SELECT owner, model, result, output, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
+  const shapes = subs.map((s) => JSON.parse(s.output ?? "{}").shape);
+  const closed = row.status === "done";
+  const siblings = (await env.DB.prepare(
+    "SELECT task_id AS id, root FROM dict_index WHERE base = ? AND task_id IN ((SELECT MAX(task_id) FROM dict_index WHERE base = ?1 AND task_id < ?2 AND (part IS NULL OR part = 1)), (SELECT MIN(task_id) FROM dict_index WHERE base = ?1 AND task_id > ?2 AND (part IS NULL OR part = 1))) ORDER BY task_id",
+  ).bind(task.id.split("/")[1], id).all<{ id: string; root: string }>()).results;
+  // Long entries are read in parts: list them all.
+  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE task_id LIKE ? ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p%").all()).results : [];
+  return {
+    id, status: row.status, root: task.root, dictionary: task.dictionary, source: task.source, text: task.text,
+    part: task.part ?? null, parts, owners: subs.length,
+    agreed: subs.length >= 2 ? shapes.every((s) => s === shapes[0]) : null,
+    splits: closed ? subs.map((s) => ({ owner: s.owner, model: s.model, at: s.created_at, segments: JSON.parse(s.result).segments })) : [],
+    prev: siblings.find((s) => s.id < id) ?? null, next: siblings.find((s) => s.id > id) ?? null,
+  };
 }
 
 async function release(req: Request, env: Env) {
@@ -626,7 +695,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p.startsWith("/api/owner/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p.startsWith("/api/owner/") || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -653,6 +722,14 @@ export default {
       if (p === "/api/proposals") {
         const r = await env.DB.prepare("SELECT id, url, host, kind, title, author, note, owner, status, created_at FROM proposals ORDER BY id DESC LIMIT 200").all();
         return json({ proposals: r.results }, 200, { "cache-control": "public, max-age=30" });
+      }
+      if (p === "/api/dictionaries") return json(await listDictionaries(env), 200, { "cache-control": "public, max-age=300" });
+      const dl = p.match(/^\/api\/dict\/([^/]+)\/letter\/(.+)$/);
+      if (dl) return json(await dictLetter(env, decodeURIComponent(dl[1]), decodeURIComponent(dl[2])), 200, { "cache-control": "public, max-age=120" });
+      const de = p.match(/^\/api\/entry\/(.+)$/);
+      if (de) {
+        const out = await entryDetail(env, decodeURIComponent(de[1]));
+        return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown entry.", 404);
       }
       if (p === "/api/books") return json(await listBooks(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {

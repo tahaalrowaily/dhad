@@ -6,3 +6,4 @@ export * from "./citation.ts";
 export * from "./baseline.ts";
 export * from "./slips.ts";
 export * from "./sources.ts";
+export * from "./dictionary.ts";

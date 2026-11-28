@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -300,4 +300,36 @@ test("disputes: today's checker runs first; a result it refuses is taken back at
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'meter/example-02'").get() as any).status, "open");
   const list = await (await call("/api/disputes?task=meter/example-02")).json() as any;
   assert.deepEqual(list.disputes.map((d: any) => d.status), ["upheld", "open"]);
+});
+
+test("a dictionary entry: split blind by two owners, then shown with whether they agree", async () => {
+  const task = { id: "dict/t.Mukhtar/e00001", section: "dictionary", price: 4, dictionary: { title: "مختار", author: "الرازي" }, root: "أبد", source: { repo: "x", commit: "0", path: "p", license: "l", range: [0, 1] }, text: "أ ب د الأبد الدهر والجمع آباد" };
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [task] }), encoding: "utf8" }).toString());
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const a = as("other-token"), b = as("squatter-token");
+  const split = { task: task.id, segments: [{ type: "headword", text: "أ ب د" }, { type: "headword", text: "الأبد" }, { type: "sense", text: "الدهر" }, { type: "form", text: "والجمع آباد" }] };
+
+  const la = await (await a("/api/desk/next?section=dictionary")).json() as any;
+  assert.equal(la.task.id, task.id);
+  assert.match(la.brief, /Root: أبد/);
+  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "t", result: split }) })).json() as any;
+  assert.equal(sa.verdict, "ACCEPTED", sa.reason);
+  assert.equal(sa.points, 4);
+  let e = await (await call("/api/entry/" + encodeURIComponent(task.id))).json() as any;
+  assert.equal(e.status, "open");
+  assert.deepEqual(e.splits, []); // not shown before the second owner has worked blind
+
+  const lb = await (await b("/api/desk/next?section=dictionary")).json() as any;
+  assert.equal(JSON.stringify(lb.task).includes("headword"), false);
+  await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "t", result: split }) });
+  e = await (await call("/api/entry/" + encodeURIComponent(task.id))).json() as any;
+  assert.equal(e.status, "done");
+  assert.equal(e.agreed, true);
+  assert.equal(e.splits.length, 2);
+
+  const ds = await (await call("/api/dictionaries")).json() as any;
+  assert.equal(ds.dictionaries[0].title, "مختار");
+  assert.equal(ds.dictionaries[0].done, 1);
+  const letter = await (await call("/api/dict/t.Mukhtar/letter/" + encodeURIComponent("ء"))).json() as any;
+  assert.equal(letter.roots[0].root, "أبد");
 });

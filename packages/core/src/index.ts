@@ -15,3 +15,4 @@ export * from "./evidence.ts";
 export * from "./rhyme.ts";
 export * from "./grammar.ts";
 export * from "./prose.ts";
+export * from "./markup.ts";

@@ -160,6 +160,21 @@ Submission (JSON): { "task": "<task id>", "glosses": [ { "n": <line>, "half": "s
   own and name the word or its root. Find entries: https://dhad.pages.dev/api/lookup?q=<word>
 - One point a gloss. Check on the server: dhad check <file>.
 
+SECTIONS MARKED BY AGREEMENT: structure, isnad, names, purpose, rhetoric
+      node packages/cli/src/dhad.ts next --section names        (or structure, isnad, purpose, rhetoric)
+Task: a text (a book part, or a poem written as «sadr … ajuz», one line each). Mark spans with labels:
+  { "task": "<task id>", "marks": [ { "text": "<the words, copied>", "label": "<label>" } ] }
+  structure (book parts): heading (≤ 15 words), verse (a verse inside prose, showing its two halves)
+  isnad (book parts): chain (holds حدثنا، أخبرنا، عن، سمعت…), narrator (a name inside a chain, ≤ 8 words)
+  names (poems): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
+  rhetoric (poems): simile, metaphor, metonymy (≤ 25 words); antithesis and wordplay mark two words:
+    { "text": "<first>", "label": "wordplay", "pair": { "text": "<second>" } }; a wordplay pair must look alike
+  purpose (poems), no spans: { "task": "<task id>", "labels": [ one to three of مدح، هجاء، رثاء، غزل، فخر، وصف،
+    حكمة، زهد، اعتذار، عتاب، شكوى، حنين، خمر، طرد، وعظ ] }
+- The program proves only that every span is the text's own words and the rules above. Whether a label is
+  right is judged by agreement: a mark is trusted when three owners give it independently, and the task
+  stays open until three owners have worked it. Never copy another owner's marks. dhad check <file>.
+
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
 Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what

@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,12 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (MARKUP[task.section]) {
+    const sc = MARKUP[task.section];
+    lines[2] = sc.whole
+      ? `Read the poem and say what it is for: { task, labels: [one to three of ${sc.whole.join("، ")}] }. Three owners who agree make it trusted. Check with: dhad check <file>.`
+      : `Mark the text: { task, marks: [{ text: "<the words, copied>", label${sc.pairs ? ', pair?: { text }' : ""} }] } with label one of ${Object.entries(sc.labels).map(([k, v]) => k + " (" + v + ")").join(", ")}. Every span must be the text's own words; three owners who agree make a mark trusted. See join.txt. Check with: dhad check <file>.`;
   }
   if (task.section === "saj") {
     lines[2] = 'Mark the rhymed prose (السجع) in this part of a prose book: runs of clauses that follow one another and end on the same letter, read at a pause. Give { task, runs: [{ clauses: [{ text: "<the clause, copied>" }, ...] }] } (the CLI fills start and end from "text"). A clause has 2 to 30 words; a run 2 to 20 clauses. Check with: dhad check <file>. Another owner marks the same part blind.';
@@ -275,6 +281,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (MARKUP[task.section]) {
+      const v = checkMarkup(task.section, task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.marks.length) : 0 };
+    }
     if (task.section === "saj") {
       const v = checkSajSubmission(task, result);
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
@@ -380,7 +390,7 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "morph" || row.section === "lemma"
+    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -399,7 +409,7 @@ async function submit(req: Request, env: Env) {
     }
     stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(wasDone || (careful && others >= 1) ? "done" : "open", body.task),
+      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(wasDone || (careful && others >= (MARKUP[row.section] ? 2 : 1)) ? "done" : "open", body.task),
       env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who),
     );
   }
@@ -792,8 +802,15 @@ async function history(env: Env, ids: string[]) {
       const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
       const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
       const c = consensus(accepted);
+      // Marked sections show what was marked and by how many owners (trusted at three).
+      let marks: any[] | undefined;
+      if (MARKUP[t.section]) {
+        const tp = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(t.id).first<{ payload: string }>();
+        const latest = new Map(accepted.map((a) => [a.owner, a]));
+        marks = gatherMarks(JSON.parse(tp?.payload ?? "{}").text ?? "", [...latest.values()]).slice(0, 60);
+      }
       items.push({
-        task: t.id, section: t.section, status: t.status,
+        task: t.id, section: t.section, status: t.status, ...(marks ? { marks } : {}),
         trust: { owners: c.owners, independent: c.independent, level: c.level, groups: c.groups.map((g) => g.owners),
           parts: { total: c.parts.length, confirmed: c.parts.filter((p) => p.owners >= 2).length, trusted: c.parts.filter((p) => p.owners >= 3).length },
           weakest: c.parts.filter((p) => p.owners < c.owners).slice(-5).map((p) => ({ label: partLabel(t.section, p.key), owners: p.owners })) },

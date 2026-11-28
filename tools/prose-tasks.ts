@@ -4,15 +4,17 @@
 //   node tools/prose-tasks.ts gloss [from] [count] | node apps/api/scripts/seed.ts - > gloss.sql
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { sajFrom, glossFrom } from "../packages/core/src/index.ts";
+import { sajFrom, glossFrom, markupFrom, MARKUP } from "../packages/core/src/index.ts";
 
-export function proseTasks(kind: "saj" | "gloss", root = "data") {
-  const dir = join(root, kind === "saj" ? "citation" : "openiti"), suffix = kind === "saj" ? ".citation-tasks.json" : ".meter-tasks.json";
-  return readdirSync(dir).filter((f) => f.endsWith(suffix)).sort()
-    .flatMap((f) => (JSON.parse(readFileSync(join(dir, f), "utf8")).tasks as any[]).map((t) => (kind === "saj" ? sajFrom(t) : glossFrom(t))));
+/** kind: saj, gloss, or a marked section (structure, isnad, names, purpose, rhetoric). */
+export function proseTasks(kind: string, root = "data") {
+  const onParts = kind === "saj" || MARKUP[kind]?.on === "part";
+  const dir = join(root, onParts ? "citation" : "openiti"), suffix = onParts ? ".citation-tasks.json" : ".meter-tasks.json";
+  const make = (t: any) => (kind === "saj" ? sajFrom(t) : kind === "gloss" ? glossFrom(t) : markupFrom(kind, t));
+  return readdirSync(dir).filter((f) => f.endsWith(suffix)).sort().flatMap((f) => (JSON.parse(readFileSync(join(dir, f), "utf8")).tasks as any[]).map(make));
 }
 
 if (import.meta.main) {
-  const kind = process.argv[2] as "saj" | "gloss", from = Number(process.argv[3] ?? 0), count = Number(process.argv[4] ?? 1e9);
+  const kind = process.argv[2], from = Number(process.argv[3] ?? 0), count = Number(process.argv[4] ?? 1e9);
   process.stdout.write(JSON.stringify({ data_version: "from the repository's task files", tasks: proseTasks(kind).slice(from, from + count) }));
 }

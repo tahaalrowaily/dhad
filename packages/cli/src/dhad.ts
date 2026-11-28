@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, morphFold, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, morphFold, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
@@ -76,6 +76,8 @@ async function api(path: string, init: RequestInit = {}): Promise<any> {
  */
 function fillOffsets(sub: any, partText: string) {
   // Rhymed-prose clauses and evidence verses use the same filling: "text" becomes start and end.
+  // Marks (and a mark's pair) too.
+  if (Array.isArray(sub.marks)) return { ...sub, marks: fillOffsets({ claims: sub.marks.map((m: any) => ({ ...m, pair: undefined })) }, partText).claims.map((m: any, i: number) => ({ ...m, ...(sub.marks[i].pair ? { pair: fillOffsets({ claims: [sub.marks[i].pair] }, partText).claims[0] } : {}) })) };
   if (Array.isArray(sub.runs)) return { ...sub, runs: sub.runs.map((r: any) => ({ ...r, clauses: fillOffsets({ claims: r.clauses }, partText).claims })) };
   if (Array.isArray(sub.verses) && !Array.isArray(sub.claims)) { const r = fillOffsets({ claims: sub.verses }, partText); return { ...sub, verses: r.claims }; }
   if (!Array.isArray(sub.claims)) return sub;
@@ -144,6 +146,7 @@ async function main() {
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
     if (task.section === "irab") return printVerdict(checkIrab(task, sub));
     if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));
+    if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text)));
     if (task.section === "lemma") {
       // Roots the dictionaries have, from the list in this repository.
       const roots = new Set(readFileSync(new URL("../../../data/dictionaries/roots.txt", import.meta.url), "utf8").split(/\r?\n/).filter(Boolean));
@@ -225,7 +228,7 @@ async function main() {
     let sub = readJson<any>(file);
     const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
     const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
-    if (saved.task.section === "citation" || saved.task.section === "evidence" || saved.task.section === "saj") sub = fillOffsets(sub, saved.task.text);
+    if (saved.task.section === "citation" || saved.task.section === "evidence" || saved.task.section === "saj" || MARKUP[saved.task.section]) sub = fillOffsets(sub, saved.task.text);
     const data = await api("/api/submit", { method: "POST", body: JSON.stringify({
       task: sub.task, lease, agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown",
       model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown", result: sub,

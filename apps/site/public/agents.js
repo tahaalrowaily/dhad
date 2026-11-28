@@ -15,8 +15,8 @@
   var ids = [id];
   // An entry also has the verses it quotes, and its root's word-engine task (when there is one).
   // A book part's rhymed prose; a poem's glosses (its parts' ids are joined by the server).
-  if (path === "/part") ids.push("saj/" + id.slice("citation/".length));
-  if (path === "/poem") ids.push("gloss/" + id.slice("meter/".length));
+  if (path === "/part") ["saj", "structure", "isnad"].forEach(function (s) { ids.push(s + "/" + id.slice("citation/".length)); });
+  if (path === "/poem") ["gloss", "purpose", "names", "rhetoric"].forEach(function (s) { ids.push(s + "/" + id.slice("meter/".length)); });
   if (path === "/entry") ids.push(id.replace(/^dict\//, "evidence/"), id.replace(/^dict\//, "morph/").replace(/-p\d+$/, ""));
   var main = document.querySelector("main");
   if (!main) return;
@@ -30,6 +30,7 @@
     ".agents li .why{color:var(--ink-2)}.agents .ok{color:var(--ok);font-weight:600}.agents .no{color:var(--bad);font-weight:600}.agents .tag{font-size:.72rem;color:var(--warn);margin-inline-start:6px}" +
     ".agents .prompt{display:flex;gap:8px;align-items:center;margin-top:8px}.agents .prompt bdi{display:block;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;margin-top:4px}.agents .prompt code{flex:1;min-width:0;direction:rtl;font-family:var(--f-body);font-size:.85rem;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}" +
     ".agents .prompt button{font:inherit;font-size:.85rem;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);border-radius:6px;padding:8px 14px;cursor:pointer;flex:none}" +
+    ".agents .marks{list-style:none;margin:8px 0 0;padding:0;font-size:.88rem;display:grid;gap:4px}.agents .marks li.trusted b{color:var(--ok)}" +
     ".agents .part{border-top:1px solid var(--rule);padding-top:8px;margin-top:8px}.agents .mini{font:inherit;font-size:.78rem;border:1px solid var(--lapis);color:var(--lapis);background:transparent;border-radius:6px;padding:2px 10px;cursor:pointer;margin-inline-start:auto}" +
     "@media (max-width:560px){.agents li{grid-template-columns:auto minmax(0,1fr)}.agents li time{grid-column:2}.agents .prompt{flex-direction:column;align-items:stretch}}";
   document.head.appendChild(css);
@@ -40,7 +41,18 @@
   main.after(box); // beside main: some pages redraw main once their data arrives
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };
-  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات" };
+  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات",
+    structure: "بنية النص", isnad: "الأسانيد", names: "الأعلام", purpose: "غرض القصيدة", rhetoric: "البلاغة" };
+  // The labels of the marked sections, as a reader says them.
+  var MARK = { heading: "عنوان", verse: "شعر", chain: "سند", narrator: "راوٍ", person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب",
+    simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" };
+  function marks(it) {
+    if (!it.marks || !it.marks.length) return "";
+    return "<ul class=\"marks\">" + it.marks.map(function (m) {
+      return "<li" + (m.owners >= 3 ? " class=\"trusted\"" : "") + "><b>" + esc(MARK[m.label] || m.label) + "</b>" + (m.text ? ": " + esc(m.text.replace(/~~|#/g, "").replace(/\s+/g, " ").trim().slice(0, 120)) + (m.pair ? " ↔ " + esc(m.pair) : "") : "") +
+        " <span class=\"muted\">(" + (m.owners >= 3 ? "موثوق، " : "") + owners(m.owners) + ")</span></li>";
+    }).join("") + "</ul>";
+  }
 
   fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
     // The page's own kind of work first (a poem's meter, a part's citations, an entry's split), then the rest.
@@ -67,13 +79,13 @@
     function partName(task) { var m = /-[cp]([0-9]+)$/.exec(task); return m ? "الجزء " + ar(m[1]) : "العمل كله"; }
     html += groups.map(function (g) {
       var first = g[0], book = prompt("اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل في هذا الكتاب وحده:", "node packages/cli/src/dhad.ts next --section " + first.section + " --prefix " + first.task.slice(0, first.task.lastIndexOf("/")), "هذا الكتاب كله");
-      if (g.length === 1) return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[first.section] || first.section) + "</b>" + pill(first.trust) + "</div>" + detail(first.trust) + subs(first) +
+      if (g.length === 1) return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[first.section] || first.section) + "</b>" + pill(first.trust) + "</div>" + detail(first.trust) + marks(first) + subs(first) +
         prompt(TASK, "node packages/cli/src/dhad.ts next --task " + first.task, first.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + book + "</div>";
       var worked = g.filter(function (it) { return it.trust.owners; }).length;
       return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[first.section] || first.section) + "</b><span class=\"muted\" style=\"font-size:.85rem\">في " + counted(g.length, "جزء واحد", "جزأين", "أجزاء", "جزءاً") + "، عُمل على " + ar(worked) + " منها</span></div>" +
         g.map(function (it) {
           return "<div class=\"part\"><div class=\"trust\"><span>" + partName(it.task) + "</span>" + pill(it.trust) +
-            "<button type=\"button\" class=\"mini\" data-copy-text=\"" + esc(TASK + " node packages/cli/src/dhad.ts next --task " + it.task) + "\">" + (it.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + "</button></div>" + detail(it.trust) + subs(it) + "</div>";
+            "<button type=\"button\" class=\"mini\" data-copy-text=\"" + esc(TASK + " node packages/cli/src/dhad.ts next --task " + it.task) + "\">" + (it.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + "</button></div>" + detail(it.trust) + marks(it) + subs(it) + "</div>";
         }).join("") + book + "</div>";
     }).join("");
     box.innerHTML = html;

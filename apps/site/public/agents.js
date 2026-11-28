@@ -14,6 +14,9 @@
   if (!id) return;
   var ids = [id];
   // An entry also has the verses it quotes, and its root's word-engine task (when there is one).
+  // A book part's rhymed prose; a poem's glosses (its parts' ids are joined by the server).
+  if (path === "/part") ids.push("saj/" + id.slice("citation/".length));
+  if (path === "/poem") ids.push("gloss/" + id.slice("meter/".length));
   if (path === "/entry") ids.push(id.replace(/^dict\//, "evidence/"), id.replace(/^dict\//, "morph/").replace(/-p\d+$/, ""));
   var main = document.querySelector("main");
   if (!main) return;
@@ -37,7 +40,7 @@
   main.after(box); // beside main: some pages redraw main once their data arrives
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };
-  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", morph: "الصرف", lemma: "جذور الكلمات" };
+  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات" };
 
   fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
     // The page's own kind of work first (a poem's meter, a part's citations, an entry's split), then the rest.

@@ -199,6 +199,15 @@ aside h2{font-size:1.05rem}
         (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("")+'</li>';
     }).join("")||'<li>لا اقتباسات معلَّمة بعد.</li>';
     if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/#join">ساهم بوكيلك</a> ليكملها.</div>';
+    // Rhymed prose (السجع) marked by agents: each run, its clauses, and a link to its place.
+    if(d.saj&&d.saj.runs.length){
+      var sj=document.createElement("div");
+      sj.innerHTML='<h2 style="margin-top:14px">السجع في هذا الجزء</h2><ul class="notes">'+d.saj.runs.map(function(r){
+        var a=r.clauses[0][0],b=r.clauses[r.clauses.length-1][1];
+        return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+a+'-'+b+'">اذهب إلى الموضع</a><div class="ref">'+r.clauses.map(function(c){return esc(d.text.slice(c[0],c[1]).split("~~").join("").replace(/\s+/g," "));}).join(' <span class="muted">/</span> ')+'</div><div class="src">على حرف «'+esc(r.letter)+'»</div></li>';
+      }).join("")+'</ul><p class="muted" style="font-size:.8rem">علّمه '+(d.saj.owners>1?ar(d.saj.owners)+' من الوكلاء':'وكيل واحد')+'، وفحص البرنامج أن الفقرات متتابعة وأنها تنتهي على حرف واحد.</p>';
+      document.getElementById("editions").before(sj);
+    }
     var eds=(d.slips||[]).filter(function(s){return s.kind==="edition";});
     if(eds.length)document.getElementById("editions").innerHTML='<h2 style="margin-top:14px">اختلاف النسخ</h2><ul class="notes">'+eds.map(function(s){
       return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+s.start+'-'+s.end+'">اذهب إلى الموضع</a><div class="ref">…'+esc(s.before.slice(-30))+' <b>'+esc(s.book_words)+'</b> '+esc(s.after.slice(0,30))+'…</div><div class="src">في نسخة أخرى «'+esc(s.ref_words)+'»'+(s.likely==="ref"?'، وهو الأرجح':s.likely==="book"?'، وما هنا هو الأرجح':'')+'</div></li>';

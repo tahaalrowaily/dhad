@@ -20,6 +20,10 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
     case "irab":
       return output?.roles ?? [];
+    case "saj":
+      return (output?.runs ?? []).flatMap((r: any) => r.clauses.map((c: number[]) => `${c[0]}-${c[1]}`));
+    case "gloss":
+      return (output?.glosses ?? []).map((g: any) => `${g.key}:${g.entry}`);
     case "evidence":
       return (output?.verses ?? []).map((v: any) => `${v.start}-${v.end}:${v.meter ?? "unscannable"}:${v.poet ?? ""}:${[...(v.refs ?? [])].sort().join(",")}`);
     case "dictionary":
@@ -104,6 +108,8 @@ export function summaryOf(section: string, result: any, output: any): string {
       const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
       return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");
     }
+    case "saj": { const rs = output?.runs ?? [], cl = rs.reduce((n: number, r: any) => n + r.clauses.length, 0); return `علّم ${counted(rs.length, "فقرة مسجوعة واحدة", "فقرتين مسجوعتين", "فقرات مسجوعة", "فقرة مسجوعة")} فيها ${counted(cl, "سجعة واحدة", "سجعتان", "سجعات", "سجعة")}`; }
+    case "gloss": return `شرح ${counted(output?.glosses?.length ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")} من المعاجم`;
     case "irab": return `أعرب ${counted(output?.tokens ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")}`;
     case "evidence": {
       const vs = output?.verses ?? [], ok = vs.filter((v: any) => !v.unscannable).length, links = vs.filter((v: any) => v.refs?.length).length;

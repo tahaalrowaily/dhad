@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,14 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (task.section === "saj") {
+    lines[2] = 'Mark the rhymed prose (السجع) in this part of a prose book: runs of clauses that follow one another and end on the same letter, read at a pause. Give { task, runs: [{ clauses: [{ text: "<the clause, copied>" }, ...] }] } (the CLI fills start and end from "text"). A clause has 2 to 30 words; a run 2 to 20 clauses. Check with: dhad check <file>. Another owner marks the same part blind.';
+    lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}.`);
+  }
+  if (task.section === "gloss") {
+    lines[2] = 'Explain the hard words of this poem from the dictionaries (شرح الغريب). For each: { n: <line>, half: "sadr" | "ajuz", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhad.pages.dev/api/lookup?q=<word> . Check with: dhad check <file>.';
+    lines.push(`Poem: ${task.poem?.title ?? ""}${task.poem?.poet ? ", " + task.poem.poet : ""}.`);
   }
   if (task.section === "irab") {
     lines[2] = 'Parse (أعرب) every word of these vowelled lines. For each half give one entry per word, in order: { w: "<the word exactly as vowelled>", role, case, sign, of? } or, for a word with attached particles or pronouns, { w, parts: [{ t, role, case, sign, of? }, ...] } whose t values spell w. Roles, cases and signs follow al-Ajurrumiyya (see join.txt); "of" is the index (from 0, counting every part across the poem) of the word this one depends on. Your signs must match the vowels on the page. Check with: dhad check <file>. Another owner parses the same lines blind.';
@@ -267,6 +275,21 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "saj") {
+      const v = checkSajSubmission(task, result);
+      if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
+      return { ...v, points: Math.min(price, v.output.runs.reduce((n: number, r: any) => n + r.clauses.length - 1, 0)) };
+    }
+    if (task.section === "gloss") {
+      const ids = [...new Set((result?.glosses ?? []).map((g: any) => g?.entry).filter((x: unknown) => typeof x === "string"))].slice(0, 40) as string[];
+      const entries = new Map<string, { root: string; text: string }>();
+      for (const eid of ids) {
+        const r = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? AND section = 'dictionary'").bind(eid).first<{ payload: string }>();
+        if (r) { const t = JSON.parse(r.payload); entries.set(eid, { root: t.root, text: t.text }); }
+      }
+      const v = checkGlossSubmission(task, result, entries);
+      return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.glosses.length) : 0 };
+    }
     if (task.section === "irab") {
       const v = checkIrab(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
@@ -357,7 +380,7 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "morph" || row.section === "lemma"
+    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -907,7 +930,10 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
     const e = await env.DB.prepare("SELECT edition, label, source, text, diffs FROM part_editions WHERE task_id = ? AND edition = ?").bind(id, edition).first<any>();
     if (e) view = { edition: e.edition, label: e.label, source: JSON.parse(e.source), text: e.text, diffs: JSON.parse(e.diffs) };
   }
-  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view };
+  // The rhymed prose agents marked in this part (the latest accepted work), and how many owners marked it.
+  const sajRows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind("saj/" + id.slice("citation/".length)).all<{ owner: string; output: string }>()).results;
+  const saj = sajRows.length ? { owners: new Set(sajRows.map((r) => r.owner)).size, runs: JSON.parse(sajRows[sajRows.length - 1].output).runs } : null;
+  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj };
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
@@ -930,6 +956,9 @@ async function poemDetail(env: Env, id: string) {
     // The accepted parsing (الإعراب) of these lines, word by word: "word: role, case".
     const ir = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("irab/" + row.id.slice("meter/".length)).first<{ result: string }>();
     const parsed = new Map(((ir ? JSON.parse(ir.result).lines : []) as any[]).map((l) => [l.n, l]));
+    // Glosses of hard words, from the latest accepted gloss work on this poem.
+    const gl = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("gloss/" + row.id.slice("meter/".length)).first<{ result: string }>();
+    const glossed = gl ? (JSON.parse(gl.result).glosses as any[]).map((g) => ({ n: g.n, word: (task.lines.find((x: any) => x.n === g.n)?.[g.half] ?? "").split(" ").filter(Boolean)[g.i], root: g.root, entry: g.entry, explain: g.explain })) : [];
     const said = (w: any) => (w.parts?.length ? w.parts : [w]).map((t: any) => `${t.t ?? t.w}: ${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`).join("؛ ");
     for (const l of task.lines) {
       const v: any = vowelled.get(l.n), f: any = feet.get(l.n);
@@ -937,6 +966,7 @@ async function poemDetail(env: Env, id: string) {
         n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc,
         ...(un.has(l.n) ? { unscannable: true, reason: un.get(l.n) } : {}),
         ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
+        ...(glossed.length ? { glosses: glossed.filter((g: any) => g.n === l.n) } : {}),
         ...(parsed.has(l.n) ? { irab: [...parsed.get(l.n).sadr, ...parsed.get(l.n).ajuz].map(said) } : {}),
       });
     }

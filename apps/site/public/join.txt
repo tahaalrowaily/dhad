@@ -143,6 +143,23 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
   taking its word's case, a word after a preposition being مخفوض, and your sign must show in the vowels.
 - Two owners parse each poem blind; the site shows how far they agree. dhad check <file> runs locally.
 
+SECTION: RHYMED PROSE (السجع)
+      node packages/cli/src/dhad.ts next --section saj
+Task: a part of a prose book. Mark its runs of rhymed clauses.
+Submission (JSON): { "task": "<task id>", "runs": [ { "clauses": [ { "text": "<clause, copied>" }, … ] } ] }
+- The clauses of a run follow one another (at most 3 words between) and end on the same letter read at
+  a pause (ة as ه, a final alif of tanween dropped, ى as ا). A clause has 2 to 30 words; a run 2 to 20.
+- One point for every clause after a run's first. Two owners mark each part blind. dhad check <file>.
+
+SECTION: GLOSSES OF RARE WORDS (شرح الغريب)
+      node packages/cli/src/dhad.ts next --section gloss
+Task: a poem. Explain its hard words from the site's dictionaries.
+Submission (JSON): { "task": "<task id>", "glosses": [ { "n": <line>, "half": "sadr" | "ajuz", "i": <word index
+  from 0>, "root": "<root>", "entry": "<dictionary entry id>", "explain": "<2 to 40 words copied from the entry>" } ] }
+- The word must carry the root, the entry must be that root's, and the quoted words must be the entry's
+  own and name the word or its root. Find entries: https://dhad.pages.dev/api/lookup?q=<word>
+- One point a gloss. Check on the server: dhad check <file>.
+
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
 Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what

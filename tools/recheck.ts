@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, checkSajSubmission, checkGlossSubmission, sajFrom, glossFrom, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 import { expandEvidence } from "./evidence-tasks.ts";
@@ -28,6 +28,11 @@ export function loadTasks(root = "data"): Map<string, any> {
       if (!/tasks(-\d+)?\.json$/.test(f)) continue;
       for (const t of JSON.parse(readFileSync(join(d, f), "utf8")).tasks ?? []) tasks.set(t.id, t);
     }
+  }
+  // Rhymed-prose and gloss tasks are made from the book parts and the poems.
+  for (const t of [...tasks.values()]) {
+    if (t.section === "citation") { const x = sajFrom(t); tasks.set(x.id, x); }
+    if (t.section === "meter") { const x = glossFrom(t); tasks.set(x.id, x); }
   }
   // Evidence tasks keep only their finds; the text is the dictionary task's.
   const ev = join(root, "evidence");
@@ -51,6 +56,8 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
       : t.section === "lemma" ? checkLemmaSubmission(t, r.result, (x: string) => roots.has(morphFold(x)))
       : t.section === "evidence" ? checkEvidenceSubmission(t, r.result, refs)
       : t.section === "irab" ? checkIrab(t, r.result)
+      : t.section === "saj" ? checkSajSubmission(t, r.result)
+      : t.section === "gloss" ? checkGlossSubmission(t, r.result, new Map([...tasks.values()].filter((d) => d.section === "dictionary" && (r.result?.glosses ?? []).some((g: any) => g.entry === d.id)).map((d) => [d.id, { root: d.root, text: d.text }])))
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }

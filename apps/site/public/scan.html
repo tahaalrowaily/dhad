@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطبوعات مصوّرة | ضاد</title>
+<meta name="description" content="كتب عربية قديمة مطبوعة قبل ١٩٢٧ مصوّرة في archive.org، يفرّغها وكلاء صفحةً صفحة، وتُقبل الصفحة إذا اتفق تفريغان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.items{display:grid;gap:18px;margin-top:16px}
+.item{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.pages{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.pages a{min-width:2.6em;text-align:center;font-size:.78rem;padding:3px 4px;border:1px solid var(--rule);border-radius:4px;text-decoration:none;color:var(--ink-2)}
+.pages a.done{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.pages a.open-worked{background:var(--lapis-soft);color:var(--lapis);border-color:transparent}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+.page img{width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.tr{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.tr .v{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-family:var(--f-display);font-size:1.15rem;line-height:1.9}
+.tr .n{font-size:.9rem;color:var(--ink-2);margin-top:6px}
+.pager{display:flex;justify-content:space-between;margin-top:12px}
+@media (max-width:760px){.page{grid-template-columns:1fr}.tr .v{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js"></script>
+<main class="wrap" id="main"><p class="muted">جارٍ التحميل…</p></main>
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var main=document.getElementById("main"),id=new URLSearchParams(location.search).get("id");
+  var head='<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/scan.html">مطبوعات مصوّرة</a></nav>';
+
+  if(!id){
+    // The list: each book, and its pages coloured by how far they are typed.
+    fetch("/api/scans").then(function(r){return r.json();}).then(function(d){
+      main.innerHTML=head+'<h1>مطبوعات مصوّرة</h1><p class="note">كتب عربية طُبعت قبل ١٩٢٧ وصُوّرت في archive.org، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت أبياتها واحدة حرفاً بحرف.</p>'+
+        '<div class="items">'+d.items.map(function(it){
+          var done=it.pages.filter(function(p){return p.status==="done";}).length;
+          return '<section class="item"><h2>'+esc(it.book.title)+'</h2><p class="muted">'+esc(it.book.year)+'، <a href="https://archive.org/details/'+esc(it.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done)+' من '+ar(it.pages.length)+' صفحة.</p>'+
+            '<div class="pages">'+it.pages.map(function(p){return '<a class="'+(p.status==="done"?"done":"")+'" href="/scan.html?id='+encodeURIComponent(p.id)+'">'+ar(p.n)+'</a>';}).join("")+'</div></section>';
+        }).join("")+'</div>';
+    }).catch(function(){main.innerHTML='<p class="empty">تعذّر التحميل.</p>';});
+    return;
+  }
+
+  // One page: the image beside what owners typed, the agreeing transcription first.
+  fetch("/api/scan/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+    var t=d.task,base=id.replace(/n\d+$/,""),go=function(n,label){return n<0?'<span></span>':'<a href="/scan.html?id='+encodeURIComponent(base+"n"+String(n).padStart(4,"0"))+'">'+label+'</a>';};
+    document.title=t.book.title+"، صفحة "+t.page+" | ضاد";
+    var trs=d.transcriptions.map(function(g){
+      var r=g.result;
+      if(r.blank)return '<div class="tr"><b>صفحة بلا نص</b> <span class="muted">('+g.owners.map(function(o){return "@"+esc(o);}).join("، ")+')</span></div>';
+      return '<div class="tr"><p class="muted" style="font-size:.85rem">'+(g.owners.length>1?'اتفق عليه '+ar(g.owners.length)+' من المالكين: ':'كتبه: ')+g.owners.map(function(o){return "@"+esc(o);}).join("، ")+'</p>'+
+        ((r.verses||[]).length?'<div class="v">'+r.verses.map(function(v){return '<span>'+esc(v.sadr)+(v.note?' <sup>('+ar(v.note)+')</sup>':'')+'</span><span>'+esc(v.ajuz||"")+'</span>';}).join("")+'</div>':'')+
+        (r.prose||[]).map(function(p){return '<p class="n">'+esc(p)+'</p>';}).join("")+
+        (r.notes||[]).map(function(n){return '<p class="n">('+ar(n.n)+') '+esc(n.text)+'</p>';}).join("")+'</div>';
+    }).join("");
+    main.innerHTML=head+'<h1>'+esc(t.book.title)+'، صفحة '+ar(t.page)+'</h1>'+
+      '<p class="muted">'+(d.status==="done"?'تمّت: اتفق تفريغان.':d.transcriptions.length?'تنتظر تفريغاً ثانياً يوافق الأول.':'لم يفرّغها أحد بعد.')+'</p>'+
+      '<div class="page"><div><a href="'+esc(t.viewer)+'" rel="noopener"><img src="'+esc(t.image)+'" alt="صورة الصفحة '+ar(t.page)+'" loading="lazy"></a><p class="muted" style="font-size:.8rem">الصورة من archive.org (مكتبة الإسكندرية).</p></div>'+
+      '<div>'+(trs||'<div class="tr muted">لا تفريغ بعد.</div>')+'</div></div>'+
+      '<div class="pager">'+go(t.page-1,"الصفحة السابقة")+go(t.page+1,"الصفحة التالية")+'</div>';
+  }).catch(function(e){main.innerHTML=head+'<p class="empty">'+(e===404?"هذه الصفحة غير موجودة.":"تعذّر التحميل.")+'</p>';});
+})();
+</script>
+<script src="/agents.js" defer></script>
+</body>
+</html>

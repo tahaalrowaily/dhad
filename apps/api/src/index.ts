@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,10 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (task.section === "scan") {
+    lines[2] = 'Open the page image (task.image; task.viewer shows it on archive.org) and type the page as printed: { task, header?, verses: [{ sadr, ajuz, note? }], notes: [{ n, text }], prose?: [...] }, or { task, blank: true } for a page with no text. Type letters as printed; add no vowels the print lacks; never correct the text. A page is done when two owners typed the same verses. Check with: dhad check <file>.';
+    lines.push(`Book: ${task.book?.title} (${task.book?.year}), page ${task.page}. Image: ${task.image}`);
   }
   if (MARKUP[task.section]) {
     const sc = MARKUP[task.section];
@@ -281,6 +285,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "scan") {
+      const v = checkScanSubmission(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + 1) : 0 };
+    }
     if (MARKUP[task.section]) {
       const v = checkMarkup(task.section, task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.marks.length) : 0 };
@@ -390,7 +398,10 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+    // A scanned page closes when another owner typed the same verses; other sections count owners.
+    const others = row.section === "scan"
+      ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).first<{ n: number }>())?.n ?? 0
+      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -851,6 +862,33 @@ async function attributions(env: Env) {
   return { lines: out };
 }
 
+/** The scanned books and how far their pages are typed. */
+async function scans(env: Env) {
+  const rows = (await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE section = 'scan' ORDER BY id").all<{ id: string; status: string; payload: string }>()).results;
+  const items = new Map<string, any>();
+  for (const r of rows) {
+    const t = JSON.parse(r.payload), it = items.get(t.item) ?? { id: t.item, book: t.book, pages: [] as any[] };
+    it.pages.push({ id: r.id, n: t.page, status: r.status });
+    items.set(t.item, it);
+  }
+  return { items: [...items.values()] };
+}
+
+/** One scanned page: the task, and each owner's latest accepted transcription, grouped by agreement. */
+async function scanPage(env: Env, id: string) {
+  const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'scan'").bind(id).first<{ status: string; payload: string }>();
+  if (!row) return null;
+  const subs = (await env.DB.prepare("SELECT owner, model, result, output, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
+  const latest = new Map(subs.map((x) => [x.owner, x]));
+  const groups = new Map<string, any>();
+  for (const x of latest.values()) {
+    const key = JSON.parse(x.output).key, g = groups.get(key) ?? { owners: [] as string[], result: JSON.parse(x.result) };
+    g.owners.push(x.owner);
+    groups.set(key, g);
+  }
+  return { id, status: row.status, task: JSON.parse(row.payload), transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -1076,7 +1114,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
     try {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -1158,6 +1196,8 @@ export default {
       const lm = p.match(/^\/api\/lemma\/(.+)$/);
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/scans") return json(await scans(env), 200, { "cache-control": "public, max-age=60" });
+      if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });

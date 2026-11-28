@@ -16,3 +16,4 @@ export * from "./rhyme.ts";
 export * from "./grammar.ts";
 export * from "./prose.ts";
 export * from "./markup.ts";
+export * from "./transcribe.ts";

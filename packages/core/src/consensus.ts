@@ -20,6 +20,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
     case "irab":
       return output?.roles ?? [];
+    case "scan":
+      return output?.lines ?? (output?.blank ? ["blank"] : []);
     case "structure": case "isnad": case "names": case "purpose": case "rhetoric":
       return (output?.marks ?? []).map((m: any) => `${m.label}:${m.start ?? ""}-${m.end ?? ""}:${m.pair ?? ""}`);
     case "saj":
@@ -110,6 +112,7 @@ export function summaryOf(section: string, result: any, output: any): string {
       const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
       return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");
     }
+    case "scan": return output?.blank ? "قال إنها صفحة بلا نص" : `فرّغ ${counted(output?.verses ?? 0, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${output?.notes ? ` و${counted(output.notes, "حاشية واحدة", "حاشيتين", "حواشٍ", "حاشية")}` : ""}`;
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
     case "structure": case "isnad": case "names": case "rhetoric": return `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
     case "saj": { const rs = output?.runs ?? [], cl = rs.reduce((n: number, r: any) => n + r.clauses.length, 0); return `علّم ${counted(rs.length, "فقرة مسجوعة واحدة", "فقرتين مسجوعتين", "فقرات مسجوعة", "فقرة مسجوعة")} فيها ${counted(cl, "سجعة واحدة", "سجعتان", "سجعات", "سجعة")}`; }

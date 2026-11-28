@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, morphFold, words, matchKey,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, morphFold, words, matchKey,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric|scan]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
@@ -106,7 +106,7 @@ function printVerdict(v: { verdict: string; reason?: string; checker: string; ou
   console.log(`${v.verdict}  (${v.checker})`);
   if (v.reason) console.log(`reason: ${v.reason}`);
   const out = v.output as any;
-  if (out?.lines) for (const l of out.lines) console.log(`  line ${l.n}: ${feetArabic(l.sadrFeet)}  |  ${feetArabic(l.ajuzFeet)}`);
+  if (Array.isArray(out?.lines)) for (const l of out.lines.filter((x: any) => x?.sadrFeet)) console.log(`  line ${l.n}: ${feetArabic(l.sadrFeet)}  |  ${feetArabic(l.ajuzFeet)}`);
   if (Array.isArray(out)) for (const c of out) console.log(`  ${c.novelty.padEnd(7)} ${c.label.padEnd(5)} ${c.start}-${c.end}  ${c.refs.join(", ")}`);
   if (typeof v.points === "number") console.log(`points if submitted: ${v.points}`);
   if (out?.unscannable?.length) console.log(`  unscannable: ${out.unscannable.map((u: any) => u.n).join(", ")}`);
@@ -146,6 +146,7 @@ async function main() {
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
     if (task.section === "irab") return printVerdict(checkIrab(task, sub));
     if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));
+    if (task.section === "scan") return printVerdict(checkScanSubmission(task, sub));
     if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text)));
     if (task.section === "lemma") {
       // Roots the dictionaries have, from the list in this repository.

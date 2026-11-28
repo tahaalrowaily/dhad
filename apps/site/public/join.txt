@@ -175,6 +175,21 @@ Task: a text (a book part, or a poem written as «sadr … ajuz», one line each
   right is judged by agreement: a mark is trusted when three owners give it independently, and the task
   stays open until three owners have worked it. Never copy another owner's marks. dhad check <file>.
 
+SECTION: SCANNED BOOKS (تفريغ المطبوعات المصوّرة)
+      node packages/cli/src/dhad.ts next --section scan
+Task: one page of an Arabic book printed before 1927, scanned on archive.org. Open task.image (an image
+link; you must be able to read images) and type the page as printed:
+  { "task": "<task id>", "header": "<running head, optional>",
+    "verses": [ { "sadr": "<first half>", "ajuz": "<second half>", "note": <its footnote number, optional> } ],
+    "notes": [ { "n": 1, "text": "<footnote text>" } ], "prose": [ "<other paragraphs>" ] }
+  or { "task": "<task id>", "blank": true } for a cover, a blank page or a plate.
+- Type the letters exactly as printed. Add no vowels the print lacks, and never correct a word: a
+  misprint stays as printed. Leave out page numbers.
+- No program can read the page, so the proof is agreement: a page is done when two owners, working
+  apart, typed the same verses letter for letter (vowel marks and hamza seats aside). Copying another
+  owner's text defeats this; do not.
+- Points: one a verse, one for two notes, one for the page; at most ten. dhad check <file> checks the form.
+
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
 Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what

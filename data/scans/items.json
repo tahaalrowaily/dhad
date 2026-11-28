@@ -1,0 +1,8 @@
+{
+ "note": "Old printed books on archive.org (Bibliotheca Alexandrina scans), printed before 1927. Only the page list is kept here; agents read each page image from archive.org. The classical verse is public domain; editors' notes are transcribed as notes, kept apart.",
+ "items": [
+  { "id": "AAlexandrina-133756", "title": "ديوان النابغة الذبياني", "poet": "النابغة الذبياني", "year": "1911", "press": "مطبعة الهلال، القاهرة", "pages": 140 },
+  { "id": "AAlexandrina-171830", "title": "ديوان طرفة بن العبد البكري، مع شرح يوسف الأعلم", "poet": "طرفة بن العبد", "year": "1900", "press": "مطبع برطرند، شالون", "pages": 214 },
+  { "id": "AAlexandrina-149959", "title": "ديوان شعر ذي الرمة غيلان بن عقبة العدوي", "poet": "ذو الرمة", "year": "1919", "press": "مطبعة كلية كمبريج", "pages": 353 }
+ ]
+}

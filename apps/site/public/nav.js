@@ -4,7 +4,7 @@
 (function () {
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
   // Which library section a page belongs to (an item page counts as its section).
-  var LIB = { "/browse": "diwans", "/poem": "diwans", "/books": "books", "/part": "books", "/dictionaries": "dicts", "/entry": "dicts", "/slips": "slips", "/sources": "sources" };
+  var LIB = { "/browse": "diwans", "/poem": "diwans", "/books": "books", "/part": "books", "/dictionaries": "dicts", "/entry": "dicts", "/slips": "slips", "/sources": "sources", "/scan": "scans" };
   var lib = LIB[path] || null;
   var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/" || path === "/index" ? "home" : "";
   var home = main === "home";
@@ -20,6 +20,7 @@
     { id: "diwans", href: "/browse.html", label: "الدواوين" },
     { id: "books", href: "/books.html", label: "الكتب" },
     { id: "dicts", href: "/dictionaries.html", label: "المعاجم" },
+    { id: "scans", href: "/scan.html", label: "مطبوعات مصوّرة" },
     { id: "slips", href: "/slips.html", label: "أخطاء محتملة" },
     { id: "sources", href: "/sources.html", label: "اقترح مصدراً" },
   ];

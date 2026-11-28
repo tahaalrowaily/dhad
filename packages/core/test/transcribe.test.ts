@@ -1,0 +1,22 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { checkScanSubmission, scanTask } from "../src/index.ts";
+
+const task = scanTask({ id: "AAlexandrina-133756", title: "ديوان النابغة", poet: "النابغة" }, 14);
+
+test("transcription: a typed page passes the form check; two owners' verses give the same key", () => {
+  assert.equal(task.id, "scan/AAlexandrina-133756/n0014");
+  assert.match(task.image, /page\/n14_w1200\.jpg$/);
+  const sub = { task: task.id, header: "ديوان النابغة الذبياني", verses: [{ sadr: "وصدر أراح الليل عازب همه", ajuz: "تضاعف فيه الحزن من كل جانب", note: 1 }], notes: [{ n: 1, text: "اراح رد يقال اراح الرجل ابله اذا ردها الى اهله" }] };
+  const a = checkScanSubmission(task, sub) as any;
+  assert.equal(a.verdict, "ACCEPTED", a.reason);
+  const b = checkScanSubmission(task, { ...sub, verses: [{ sadr: "وَصَدْرٍ أَرَاحَ اللَّيْلُ عَازِبَ هَمِّهِ", ajuz: "تضاعف فيه الحزن من كل جانب", note: 1 }] }) as any;
+  assert.equal(a.output.key, b.output.key); // vowels and hamza seats do not split agreement
+});
+
+test("transcription: transliteration, a missing note, a blank page with text are refused", () => {
+  assert.match((checkScanSubmission(task, { task: task.id, verses: [{ sadr: "wa sadrin araha al-laylu", ajuz: "تضاعف" }] }) as any).reason, /Arabic/);
+  assert.match((checkScanSubmission(task, { task: task.id, verses: [{ sadr: "وصدر أراح الليل", ajuz: "تضاعف فيه", note: 2 }] }) as any).reason, /note 2/);
+  assert.match((checkScanSubmission(task, { task: task.id, blank: true, prose: ["نص"] }) as any).reason, /blank/);
+  assert.equal(checkScanSubmission(task, { task: task.id, blank: true }).verdict, "ACCEPTED");
+});

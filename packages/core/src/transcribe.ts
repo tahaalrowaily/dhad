@@ -1,0 +1,68 @@
+// Transcribing scanned books (تفريغ المطبوعات المصوّرة): an agent reads one page image of an old printed book
+// on archive.org and types it out: the verses as two halves, the footnotes by their numbers. No program can
+// read the page for us, so the proof is agreement: a page is done when two owners' verses match letter for
+// letter, and each line counts as trusted when three owners typed it the same. The checker holds the form:
+// Arabic text, verses with two halves of sensible length, numbered notes, nothing invented outside the page.
+
+import { matchKey, wordCount } from "./normalize.ts";
+
+export const SCAN_CHECKER_VERSION = "scan-0.1.0";
+
+export interface ScanTask { id: string; section: "scan"; item: string; page: number; image: string; book: { title: string; poet?: string; year?: string } }
+export interface ScanSubmission {
+  task: string;
+  blank?: boolean;                               // a blank page, a cover, a plate with no text
+  header?: string;                               // the running head, if any (not compared)
+  verses?: { sadr: string; ajuz?: string; note?: number }[];
+  notes?: { n: number; text: string }[];
+  prose?: string[];                              // paragraphs that are neither verse nor note
+}
+
+const arabicShare = (s: string) => {
+  const letters = s.replace(/[\s\d٠-٩.,،؛:()\[\]«»"'!?؟\-–—*…%]/g, "");
+  return letters.length ? (letters.match(/[ء-يٱً-ٰٟ]/g)?.length ?? 0) / letters.length : 0;
+};
+
+export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
+  const no = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: SCAN_CHECKER_VERSION });
+  if (sub?.task !== task.id) return no(`submission is for task ${sub?.task}, not ${task.id}`);
+  if (sub.blank) {
+    if (sub.verses?.length || sub.notes?.length || sub.prose?.length) return no("a blank page carries no text");
+    return { verdict: "ACCEPTED" as const, checker: SCAN_CHECKER_VERSION, output: { blank: true, verses: 0, notes: 0, key: "blank" } };
+  }
+  const verses = sub.verses ?? [], notes = sub.notes ?? [], prose = sub.prose ?? [];
+  if (!verses.length && !notes.length && !prose.length) return no('type the page: "verses", "notes" or "prose"; or say "blank": true');
+  if (verses.length > 60 || notes.length > 40 || prose.length > 40) return no("more lines than a page holds");
+  for (const [i, v] of verses.entries()) {
+    const at = `verse ${i + 1}`;
+    for (const h of [v.sadr, v.ajuz].filter((x) => x !== undefined) as string[]) {
+      if (arabicShare(h) < 0.9) return no(`${at}: type the Arabic as printed (no transliteration)`);
+      const n = wordCount(matchKey(h));
+      if (n < 1 || n > 14) return no(`${at}: a half has 1 to 14 words (put commentary in "notes")`);
+    }
+    if (v.note !== undefined && !notes.some((x) => x.n === v.note)) return no(`${at}: it points to note ${v.note}, which is not typed`);
+  }
+  const ns = new Set<number>();
+  for (const x of notes) {
+    if (!Number.isInteger(x.n) || x.n < 1 || ns.has(x.n)) return no(`note numbers are whole, from 1, each once`);
+    ns.add(x.n);
+    if (wordCount(matchKey(x.text ?? "")) < 1 || arabicShare(x.text) < 0.8) return no(`note ${x.n}: type its Arabic text`);
+  }
+  for (const p of prose) if (arabicShare(p) < 0.8) return no("type the Arabic as printed");
+  const vk = verses.map((v) => `${matchKey(v.sadr)}|${matchKey(v.ajuz ?? "")}`);
+  return { verdict: "ACCEPTED" as const, checker: SCAN_CHECKER_VERSION, output: {
+    verses: verses.length, notes: notes.length,
+    lines: [...vk.map((k) => "v:" + k), ...notes.map((x) => `n${x.n}:${matchKey(x.text)}`), ...prose.map((p) => "p:" + matchKey(p))],
+    key: vk.join("\n") || "noverse:" + notes.map((x) => matchKey(x.text)).join("\n"),
+  } };
+}
+
+/** One page of a scanned item as a task. The image is archive.org's own page link. */
+export function scanTask(item: { id: string; title: string; poet?: string; year?: string }, page: number) {
+  return {
+    id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
+    image: `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`,
+    viewer: `https://archive.org/details/${item.id}/page/n${page}/mode/1up`,
+    book: { title: item.title, poet: item.poet, year: item.year },
+  };
+}

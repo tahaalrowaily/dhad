@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -107,6 +107,10 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "dictionary") {
     lines[2] = 'Split the entry into typed pieces that rebuild its text exactly, in order: headword, sense, form, example, verse, quran, hadith, authority, see, text. Headwords must carry the root; a quran piece names its verse (ref "quran/<sura>:<aya>") and must match it word for word; a verse may name its line (ref "poem/…#n"). Start from: dhad draft <task-id>. Check with: dhad check <file>. Another owner does the same entry blind; your splits are compared.';
     lines.push(`Dictionary: ${task.dictionary?.title}, by ${task.dictionary?.author}. Root: ${task.root}${task.part ? `, part ${task.part} of ${task.parts}` : ""}.`);
+  }
+  if (task.section === "evidence") {
+    lines[2] = 'Find every verse (or رجز line, or single hemistich) this dictionary entry quotes. For each: copy its words as "text", give the poet as the entry names him just before it ("poet", or null), vowel it fully ("sadr", and "ajuz" for a full verse) changing no letter, and name its meter ("meter"), or mark it "unscannable" with a reason. If the verse is in one of the diwans on the site, give the line in "refs". Every diwan line already found must be among your verses. Check with: dhad check <file>.';
+    lines.push(`Dictionary: ${task.dictionary?.title}. Root: ${task.root}. Diwan lines already found: ${(task.found ?? []).filter((f: any) => f.kind === "poem").length}.`);
   }
   if (task.section === "citation") lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}. Already found: ${task.found?.length ?? 0}.`);
   if (task.poem?.source_meter_hint) lines.push(`The edition labels this poem «${task.poem.source_meter_hint}». Treat it as a hint only; the checker decides.`);
@@ -259,6 +263,18 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkCitationSubmission(task.id, task.text, result as CitationSubmission, await refsFor(env, task.text, result, known), known);
       return { ...v, points: v.verdict === "ACCEPTED" ? citationPoints(v.output, price) : 0 };
     }
+    if (task.section === "evidence") {
+      if (!Array.isArray(result?.verses)) return no("Send { task, verses: [{ text, poet, sadr, ajuz?, meter, refs? }] }.");
+      const ids = [...new Set(result.verses.flatMap((v: any) => (Array.isArray(v?.refs) ? v.refs : [])).filter((r: unknown) => typeof r === "string"))].slice(0, 180) as string[];
+      const refs = new Map<string, string>();
+      for (let i = 0; i < ids.length; i += 90) {
+        const chunk = ids.slice(i, i + 90);
+        const r = await env.DB.prepare(`SELECT id, display FROM quotes WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<{ id: string; display: string }>();
+        for (const q of r.results) refs.set(q.id, q.display);
+      }
+      const v = checkEvidenceSubmission(task, result, refs);
+      return { ...v, points: v.verdict === "ACCEPTED" ? evidencePoints(v.output, task, price) : 0 };
+    }
     if (task.section === "lemma") {
       const roots = await knownRoots(env);
       const v = checkLemmaSubmission(task, result, (r: string) => roots.has(morphFold(r)));
@@ -333,13 +349,15 @@ async function submit(req: Request, env: Env) {
   if (v.verdict === "ACCEPTED") {
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    const others = row.section === "citation" || row.section === "dictionary" || row.section === "morph" || row.section === "lemma"
+    const others = row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
       : 1;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
+    if (row.section === "evidence") for (const ev of v.output.verses) for (const r of ev.refs)
+      stmts.push(env.DB.prepare("INSERT OR IGNORE INTO evidence_links (poem_quote, task_id, entry, root, by) VALUES (?, ?, ?, ?, ?)").bind(r, body.task, task.entry, task.root ?? "", who));
     if (row.section === "lemma") for (const [n, t] of (body.result.words as any[]).entries()) {
       if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
     }
@@ -523,12 +541,36 @@ async function entryDetail(env: Env, id: string) {
   // Long entries are read in parts: list them all.
   // instr, not LIKE: D1 refuses LIKE patterns longer than about 50 bytes, and these ids are longer.
   const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE instr(task_id, ?) = 1 ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p").all()).results : [];
+  // The entry's evidence verses: the latest accepted work of each owner, verse by verse, with how many owners gave it.
+  const evId = "evidence/" + id.slice("dict/".length);
+  const ev = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ?").bind(evId).first<{ status: string; payload: string }>();
+  let evidence: any = null;
+  if (ev) {
+    const evTask = JSON.parse(ev.payload);
+    const evSubs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(evId).all<any>()).results;
+    const latest = new Map<string, any>();
+    for (const s2 of evSubs) latest.set(s2.owner, s2);
+    const verses = new Map<string, any>();
+    for (const s2 of latest.values()) {
+      const res = JSON.parse(s2.result), out = JSON.parse(s2.output ?? "{}");
+      (out.verses ?? []).forEach((o: any, i: number) => {
+        const r = res.verses?.[i] ?? {}, key = `${o.start}-${o.end}:${o.meter ?? "u"}`;
+        const e = verses.get(key) ?? { start: o.start, end: o.end, poet: o.poet, meter: o.meter ? METER_AR[o.meter] ?? o.meter : null, unscannable: !!o.unscannable,
+          sadr: r.sadr, ajuz: r.ajuz ?? null, feet: o.sadrFeet ? [feetArabic(o.sadrFeet), o.ajuzFeet ? feetArabic(o.ajuzFeet) : null] : null, refs: o.refs ?? [], owners: 0 };
+        e.owners++;
+        verses.set(key, e);
+      });
+    }
+    evidence = { task: evId, status: ev.status, owners: latest.size, verses: [...verses.values()].sort((a, b) => a.start - b.start),
+      found: (evTask.found ?? []).map((f: any) => ({ start: f.start, end: f.end, kind: f.kind, refs: f.refs })) };
+  }
   return {
     id, status: row.status, root: task.root, root_from: task.root_from ?? null, dictionary: task.dictionary, source: task.source, text: task.text,
     part: task.part ?? null, parts, owners: subs.length,
     agreed: subs.length >= 2 ? shapes.every((s) => s === shapes[0]) : null,
     splits: closed ? subs.map((s) => ({ owner: s.owner, model: s.model, at: s.created_at, segments: JSON.parse(s.result).segments })) : [],
     prev: siblings.find((s) => s.id < id) ?? null, next: siblings.find((s) => s.id > id) ?? null,
+    evidence,
   };
 }
 
@@ -885,6 +927,9 @@ async function poemDetail(env: Env, id: string) {
     parts: rows.results.map((r) => ({ task: r.id, status: r.status === "done" ? "done" : "open" })),
     poem, meter, meter_ar: meter ? METER_AR[meter] ?? meter : null, rhyme: rhyme ?? rawiy(lines[0]?.ajuz ?? ""),
     lines, checked_by: checkedBy,
+    // Dictionary entries that quote lines of this poem as evidence.
+    quoted_in: (await env.DB.prepare("SELECT DISTINCT l.poem_quote, l.entry, l.root, t.payload FROM evidence_links l JOIN tasks t ON t.id = l.entry WHERE instr(l.poem_quote, ?) = 1 LIMIT 40")
+      .bind("poem/" + id.slice("meter/".length) + "#").all<any>()).results.map((r) => ({ line: Number(r.poem_quote.split("#")[1]), entry: r.entry, root: r.root, dictionary: JSON.parse(r.payload).dictionary?.title })),
     source: { ...source, url: `https://github.com/${source.repo}/blob/${source.commit}/${source.path}` },
   };
 }

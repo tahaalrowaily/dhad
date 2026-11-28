@@ -17,6 +17,8 @@ export function seedSql(d: any): string {
       const base = t.id.split("/")[1], letter = t.root[0].replace(/[أإآؤئا]/, "ء");
       out.push(`INSERT OR IGNORE INTO dict_index (task_id, base, root, letter, part, parts) VALUES (${q(t.id)}, ${q(base)}, ${q(t.root)}, ${q(letter)}, ${t.part ?? "NULL"}, ${t.parts ?? "NULL"});`);
     }
+    if (t.section === "evidence") for (const f of t.found ?? []) if (f.kind === "poem") for (const r of f.refs)
+      out.push(`INSERT OR IGNORE INTO evidence_links (poem_quote, task_id, entry, root, by) VALUES (${q(r)}, ${q(t.id)}, ${q(t.entry)}, ${q(t.root ?? "")}, 'baseline');`);
   }
   for (const x of d.quotes ?? []) {
     out.push(`INSERT OR REPLACE INTO quotes (id, kind, display, text_key, source, label) VALUES (${q(x.id)}, ${q(x.kind)}, ${q(x.display)}, ${q(matchKey(x.display))}, ${q(x.source)}, ${q(x.label ?? "checked")});`);

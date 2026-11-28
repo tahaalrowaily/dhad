@@ -11,3 +11,4 @@ export * from "./morph.ts";
 export * from "./paradigm.ts";
 export * from "./lemma.ts";
 export * from "./consensus.ts";
+export * from "./evidence.ts";

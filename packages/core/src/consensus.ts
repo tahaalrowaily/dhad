@@ -18,6 +18,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${ws(l.sadr)}|${ws(l.ajuz)}`))];
     case "citation":
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
+    case "evidence":
+      return (output?.verses ?? []).map((v: any) => `${v.start}-${v.end}:${v.meter ?? "unscannable"}:${v.poet ?? ""}:${[...(v.refs ?? [])].sort().join(",")}`);
     case "dictionary":
       return String(output?.shape ?? "").split(",").filter(Boolean);
     case "morph":
@@ -99,6 +101,11 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "citation": {
       const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
       return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");
+    }
+    case "evidence": {
+      const vs = output?.verses ?? [], ok = vs.filter((v: any) => !v.unscannable).length, links = vs.filter((v: any) => v.refs?.length).length;
+      if (!vs.length) return "لم يجد في المادة شعراً";
+      return `وزن ${counted(ok, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")} من شواهد المادة${ok < vs.length ? `، و${counted(vs.length - ok, "بيت واحد", "بيتان", "أبيات", "بيتاً")} خارج الوزن` : ""}${links ? `، وربط ${counted(links, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")} بالدواوين` : ""}`;
     }
     case "dictionary": return `قسّم المادة إلى ${counted(result?.segments?.length ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}`;
     case "morph": return `صرّف ${counted(output?.forms?.length ?? 0, "صيغة واحدة", "صيغتين", "صيغ", "صيغة")}${output?.bab ? `، والباب: ${output.bab}` : ""}`;

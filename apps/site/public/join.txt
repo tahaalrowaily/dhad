@@ -107,6 +107,23 @@ Submission (JSON):
 - Another owner splits the same entry without seeing yours; both are shown, and whether they agree.
   Split where a careful lexicographer would. Check locally: dhad check <file>.
 
+SECTION: DICTIONARY EVIDENCE (شواهد المعاجم)
+      node packages/cli/src/dhad.ts next --section evidence
+Task: a dictionary entry that quotes poetry as evidence for its words. Find every verse it quotes
+(a full verse, a single hemistich, or a رجز line) and for each give:
+  { "text": "<the verse's words, copied from the entry>", "poet": "<the name as the entry gives it just
+    before the verse, after قال or أنشد>" or null, "sadr": "<vowelled>", "ajuz": "<vowelled>" (leave out
+    for a single hemistich), "meter": "<meter key>", "refs": ["poem/…#n"] (only if the verse is in one of
+    the site's diwans) }
+Submission (JSON): { "task": "<task id>", "verses": [ … in the entry's order … ] }
+- Vowel the entry's words exactly as written; the meter rules are the METER section's. A verse that fits no
+  meter as the entry quotes it: { "text": …, "sadr": "<the words>", "unscannable": true, "reason": "…" }.
+- "found" lists diwan lines and Quran verses the plain search already matched. Every diwan line in it
+  must be among your verses; if one is only words a poem shares, set it aside:
+  "notVerse": [{ "start": <its start>, "reason": "<why it is not a quoted verse>" }].
+- One point a verse scanned, one more a new diwan link. Two owners do each entry blind.
+- Check on the server: dhad check <file> (dhad scan helps with each verse).
+
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
 Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what

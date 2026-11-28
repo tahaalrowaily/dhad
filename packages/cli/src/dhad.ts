@@ -22,7 +22,7 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
-  dhad next [--section meter|citation|dictionary|morph|lemma]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
@@ -75,6 +75,8 @@ async function api(path: string, init: RequestInit = {}): Promise<any> {
  * previous claim, else anywhere in the part.
  */
 function fillOffsets(sub: any, partText: string) {
+  // Evidence verses use the same filling: "text" becomes start and end.
+  if (Array.isArray(sub.verses) && !Array.isArray(sub.claims)) { const r = fillOffsets({ claims: sub.verses }, partText); return { ...sub, verses: r.claims }; }
   if (!Array.isArray(sub.claims)) return sub;
   const ws = words(partText), keys = ws.map((w) => w.key);
   const find = (want: string[], from: number) => {
@@ -134,7 +136,7 @@ async function main() {
     if (!tfile) fail(`No task file for ${sub.task}. Run dhad next first, or pass --task <task.json>.`);
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);
     if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
-    if (task.section === "citation") {
+    if (task.section === "citation" || task.section === "evidence") {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
@@ -220,7 +222,7 @@ async function main() {
     let sub = readJson<any>(file);
     const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
     const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
-    if (saved.task.section === "citation") sub = fillOffsets(sub, saved.task.text);
+    if (saved.task.section === "citation" || saved.task.section === "evidence") sub = fillOffsets(sub, saved.task.text);
     const data = await api("/api/submit", { method: "POST", body: JSON.stringify({
       task: sub.task, lease, agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown",
       model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown", result: sub,

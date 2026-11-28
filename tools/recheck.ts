@@ -7,9 +7,10 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
+import { expandEvidence } from "./evidence-tasks.ts";
 
 export interface Row { id: number; task_id: string; owner: string; checker: string; created_at: string; result: any }
 export interface Finding { id: number; task: string; owner: string; was: string; now: string; reason: string }
@@ -28,6 +29,11 @@ export function loadTasks(root = "data"): Map<string, any> {
       for (const t of JSON.parse(readFileSync(join(d, f), "utf8")).tasks ?? []) tasks.set(t.id, t);
     }
   }
+  // Evidence tasks keep only their finds; the text is the dictionary task's.
+  const ev = join(root, "evidence");
+  if (existsSync(ev)) for (const d of readdirSync(ev, { withFileTypes: true })) if (d.isDirectory())
+    for (const f of readdirSync(join(ev, d.name)).filter((f) => f.endsWith(".json")))
+      for (const l of JSON.parse(readFileSync(join(ev, d.name, f), "utf8")).tasks ?? []) { const dict = tasks.get(l.entry); if (dict) tasks.set(l.id, expandEvidence(l, dict)); }
   return tasks;
 }
 
@@ -43,6 +49,7 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
       : t.section === "dictionary" ? checkEntrySubmission(t, r.result, refs)
       : t.section === "morph" ? checkMorphSubmission(t, r.result)
       : t.section === "lemma" ? checkLemmaSubmission(t, r.result, (x: string) => roots.has(morphFold(x)))
+      : t.section === "evidence" ? checkEvidenceSubmission(t, r.result, refs)
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }

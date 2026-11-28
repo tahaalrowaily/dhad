@@ -1,0 +1,1517 @@
+{
+ "data_version": "OpenITI/0675AH@36a31aa",
+ "tasks": [
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00007",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00007",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00010",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00010",
+   "found": [
+    {
+     "start": 507,
+     "end": 541,
+     "kind": "quran",
+     "refs": [
+      "quran/2:133"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00015",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00015",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00025",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00025",
+   "found": [
+    {
+     "start": 96,
+     "end": 110,
+     "kind": "quran",
+     "refs": [
+      "quran/112:1"
+     ]
+    },
+    {
+     "start": 364,
+     "end": 383,
+     "kind": "quran",
+     "refs": [
+      "quran/33:32"
+     ]
+    },
+    {
+     "start": 399,
+     "end": 425,
+     "kind": "quran",
+     "refs": [
+      "quran/69:47"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00027",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00027",
+   "found": [
+    {
+     "start": 281,
+     "end": 296,
+     "kind": "quran",
+     "refs": [
+      "quran/4:11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00034",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00034",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00035",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00035",
+   "found": [
+    {
+     "start": 313,
+     "end": 357,
+     "kind": "quran",
+     "refs": [
+      "quran/30:36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00051",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00051",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00081",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00081",
+   "found": [
+    {
+     "start": 386,
+     "end": 419,
+     "kind": "quran",
+     "refs": [
+      "quran/21:22"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00088",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00088",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00090",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00090",
+   "found": [
+    {
+     "start": 303,
+     "end": 333,
+     "kind": "quran",
+     "refs": [
+      "quran/4:2"
+     ]
+    },
+    {
+     "start": 349,
+     "end": 367,
+     "kind": "quran",
+     "refs": [
+      "quran/3:52",
+      "quran/61:14"
+     ]
+    },
+    {
+     "start": 383,
+     "end": 408,
+     "kind": "quran",
+     "refs": [
+      "quran/20:107"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00105",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00105",
+   "found": [
+    {
+     "start": 882,
+     "end": 912,
+     "kind": "quran",
+     "refs": [
+      "quran/7:43"
+     ]
+    },
+    {
+     "start": 1058,
+     "end": 1081,
+     "kind": "quran",
+     "refs": [
+      "quran/67:20"
+     ]
+    },
+    {
+     "start": 1516,
+     "end": 1550,
+     "kind": "quran",
+     "refs": [
+      "quran/6:109"
+     ]
+    },
+    {
+     "start": 1631,
+     "end": 1657,
+     "kind": "quran",
+     "refs": [
+      "quran/38:6"
+     ]
+    },
+    {
+     "start": 1701,
+     "end": 1719,
+     "kind": "quran",
+     "refs": [
+      "quran/12:96"
+     ]
+    },
+    {
+     "start": 1757,
+     "end": 1780,
+     "kind": "quran",
+     "refs": [
+      "quran/8:34"
+     ]
+    },
+    {
+     "start": 1980,
+     "end": 2004,
+     "kind": "quran",
+     "refs": [
+      "quran/86:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00110",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00110",
+   "found": [
+    {
+     "start": 149,
+     "end": 171,
+     "kind": "quran",
+     "refs": [
+      "quran/34:24"
+     ]
+    },
+    {
+     "start": 456,
+     "end": 487,
+     "kind": "quran",
+     "refs": [
+      "quran/37:147"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00111",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00111",
+   "found": [
+    {
+     "start": 379,
+     "end": 395,
+     "kind": "quran",
+     "refs": [
+      "quran/34:10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00116",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00116",
+   "found": [
+    {
+     "start": 1028,
+     "end": 1075,
+     "kind": "quran",
+     "refs": [
+      "quran/17:36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00123",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00123",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00127",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00127",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00129",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00129",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00131",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00131",
+   "found": [
+    {
+     "start": 479,
+     "end": 504,
+     "kind": "quran",
+     "refs": [
+      "quran/31:34"
+     ]
+    },
+    {
+     "start": 595,
+     "end": 616,
+     "kind": "quran",
+     "refs": [
+      "quran/18:12"
+     ]
+    },
+    {
+     "start": 637,
+     "end": 672,
+     "kind": "quran",
+     "refs": [
+      "quran/26:227"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00132",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00132",
+   "found": [
+    {
+     "start": 534,
+     "end": 556,
+     "kind": "quran",
+     "refs": [
+      "quran/25:31"
+     ]
+    },
+    {
+     "start": 624,
+     "end": 648,
+     "kind": "quran",
+     "refs": [
+      "quran/3:75"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00167",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00167",
+   "found": [
+    {
+     "start": 327,
+     "end": 350,
+     "kind": "quran",
+     "refs": [
+      "quran/46:9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00217",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00217",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00221",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00221",
+   "found": [
+    {
+     "start": 122,
+     "end": 143,
+     "kind": "quran",
+     "refs": [
+      "quran/20:96"
+     ]
+    },
+    {
+     "start": 239,
+     "end": 263,
+     "kind": "quran",
+     "refs": [
+      "quran/27:13"
+     ]
+    },
+    {
+     "start": 505,
+     "end": 530,
+     "kind": "quran",
+     "refs": [
+      "quran/75:14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00255",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00255",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00275",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00275",
+   "found": [
+    {
+     "start": 735,
+     "end": 762,
+     "kind": "quran",
+     "refs": [
+      "quran/38:2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00309",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00309",
+   "found": [
+    {
+     "start": 414,
+     "end": 443,
+     "kind": "quran",
+     "refs": [
+      "quran/4:108"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00312",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00312",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00413",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00413",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00432",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00432",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00451",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00451",
+   "found": [
+    {
+     "start": 843,
+     "end": 866,
+     "kind": "quran",
+     "refs": [
+      "quran/35:27"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00527",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00527",
+   "found": [
+    {
+     "start": 1658,
+     "end": 1682,
+     "kind": "quran",
+     "refs": [
+      "quran/54:44"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00574",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00574",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00642",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00642",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00693",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00693",
+   "found": [
+    {
+     "start": 512,
+     "end": 531,
+     "kind": "quran",
+     "refs": [
+      "quran/2:196"
+     ]
+    },
+    {
+     "start": 1056,
+     "end": 1077,
+     "kind": "quran",
+     "refs": [
+      "quran/13:31"
+     ]
+    },
+    {
+     "start": 1765,
+     "end": 1807,
+     "kind": "quran",
+     "refs": [
+      "quran/19:71"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00705",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00705",
+   "found": [
+    {
+     "start": 84,
+     "end": 110,
+     "kind": "quran",
+     "refs": [
+      "quran/20:100"
+     ]
+    },
+    {
+     "start": 165,
+     "end": 190,
+     "kind": "quran",
+     "refs": [
+      "quran/20:101"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00707",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00707",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00718",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00718",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00808",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00808",
+   "found": [
+    {
+     "start": 191,
+     "end": 221,
+     "kind": "quran",
+     "refs": [
+      "quran/18:80"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00819",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00819",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00839",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00839",
+   "found": [
+    {
+     "start": 326,
+     "end": 352,
+     "kind": "quran",
+     "refs": [
+      "quran/20:15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00847",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00847",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00849",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00849",
+   "found": [
+    {
+     "start": 546,
+     "end": 577,
+     "kind": "quran",
+     "refs": [
+      "quran/25:62"
+     ]
+    },
+    {
+     "start": 790,
+     "end": 816,
+     "kind": "quran",
+     "refs": [
+      "quran/9:87",
+      "quran/9:93"
+     ]
+    },
+    {
+     "start": 1873,
+     "end": 1908,
+     "kind": "quran",
+     "refs": [
+      "quran/9:81"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00884",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00884",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00976",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e00976",
+   "found": [
+    {
+     "start": 490,
+     "end": 511,
+     "kind": "quran",
+     "refs": [
+      "quran/75:33"
+     ]
+    },
+    {
+     "start": 631,
+     "end": 652,
+     "kind": "quran",
+     "refs": [
+      "quran/2:188"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01001",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01001",
+   "found": [
+    {
+     "start": 450,
+     "end": 470,
+     "kind": "quran",
+     "refs": [
+      "quran/68:9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01014",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01014",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01026",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01026",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01063",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01063",
+   "found": [
+    {
+     "start": 888,
+     "end": 907,
+     "kind": "quran",
+     "refs": [
+      "quran/19:74"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01064",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01064",
+   "found": [
+    {
+     "start": 505,
+     "end": 525,
+     "kind": "quran",
+     "refs": [
+      "quran/15:2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01072",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01072",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01079",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01079",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01086",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01086",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01116",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01116",
+   "found": [
+    {
+     "start": 238,
+     "end": 263,
+     "kind": "quran",
+     "refs": [
+      "quran/56:82"
+     ]
+    },
+    {
+     "start": 369,
+     "end": 414,
+     "kind": "quran",
+     "refs": [
+      "quran/45:5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01125",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01125",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01237",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01237",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01290",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01290",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01308",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01308",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01348",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01348",
+   "found": [
+    {
+     "start": 252,
+     "end": 283,
+     "kind": "quran",
+     "refs": [
+      "quran/7:160"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01357",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01357",
+   "found": [
+    {
+     "start": 344,
+     "end": 362,
+     "kind": "quran",
+     "refs": [
+      "quran/19:61"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01382",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01382",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01384",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01384",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01468",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01468",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01469",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01469",
+   "found": [
+    {
+     "start": 58,
+     "end": 88,
+     "kind": "quran",
+     "refs": [
+      "quran/2:7"
+     ]
+    },
+    {
+     "start": 293,
+     "end": 319,
+     "kind": "quran",
+     "refs": [
+      "quran/37:8"
+     ]
+    },
+    {
+     "start": 387,
+     "end": 408,
+     "kind": "quran",
+     "refs": [
+      "quran/41:26"
+     ]
+    },
+    {
+     "start": 424,
+     "end": 450,
+     "kind": "quran",
+     "refs": [
+      "quran/37:8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01476",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01476",
+   "found": [
+    {
+     "start": 439,
+     "end": 454,
+     "kind": "quran",
+     "refs": [
+      "quran/19:65"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01504",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01504",
+   "found": [
+    {
+     "start": 39,
+     "end": 59,
+     "kind": "quran",
+     "refs": [
+      "quran/8:58"
+     ]
+    },
+    {
+     "start": 1272,
+     "end": 1289,
+     "kind": "quran",
+     "refs": [
+      "quran/4:42"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01529",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01529",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01538",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01538",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01582",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01582",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01679",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01679",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01690",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01690",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01760",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01760",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01783",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01783",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01852",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01852",
+   "found": [
+    {
+     "start": 251,
+     "end": 277,
+     "kind": "quran",
+     "refs": [
+      "quran/69:5"
+     ]
+    },
+    {
+     "start": 372,
+     "end": 425,
+     "kind": "quran",
+     "refs": [
+      "quran/4:60"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01883",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01883",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01895",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01895",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01909",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01909",
+   "found": [
+    {
+     "start": 238,
+     "end": 260,
+     "kind": "quran",
+     "refs": [
+      "quran/66:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01937",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01937",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01940",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01940",
+   "found": [
+    {
+     "start": 526,
+     "end": 553,
+     "kind": "quran",
+     "refs": [
+      "quran/26:198"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01941",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01941",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01963",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01963",
+   "found": [
+    {
+     "start": 951,
+     "end": 977,
+     "kind": "quran",
+     "refs": [
+      "quran/18:100"
+     ]
+    },
+    {
+     "start": 2411,
+     "end": 2440,
+     "kind": "quran",
+     "refs": [
+      "quran/2:224"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01995",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e01995",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02014",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02014",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02028",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02028",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02051",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02051",
+   "found": [
+    {
+     "start": 1218,
+     "end": 1247,
+     "kind": "quran",
+     "refs": [
+      "quran/83:2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02151",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02151",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02173",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02173",
+   "found": [
+    {
+     "start": 129,
+     "end": 154,
+     "kind": "quran",
+     "refs": [
+      "quran/10:71"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02188",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02188",
+   "found": [
+    {
+     "start": 654,
+     "end": 678,
+     "kind": "quran",
+     "refs": [
+      "quran/16:115",
+      "quran/2:173",
+      "quran/6:145"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02205",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02205",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02208",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02208",
+   "found": [
+    {
+     "start": 153,
+     "end": 186,
+     "kind": "quran",
+     "refs": [
+      "quran/85:10"
+     ]
+    },
+    {
+     "start": 407,
+     "end": 430,
+     "kind": "quran",
+     "refs": [
+      "quran/51:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02234",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02234",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02308",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02308",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02346",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02346",
+   "found": [
+    {
+     "start": 143,
+     "end": 166,
+     "kind": "quran",
+     "refs": [
+      "quran/20:71"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02371",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02371",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02377",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02377",
+   "found": [
+    {
+     "start": 118,
+     "end": 139,
+     "kind": "quran",
+     "refs": [
+      "quran/11:98"
+     ]
+    },
+    {
+     "start": 404,
+     "end": 433,
+     "kind": "quran",
+     "refs": [
+      "quran/49:1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02405",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02405",
+   "found": [
+    {
+     "start": 1094,
+     "end": 1111,
+     "kind": "quran",
+     "refs": [
+      "quran/43:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02437",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02437",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02448",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02448",
+   "found": [
+    {
+     "start": 602,
+     "end": 627,
+     "kind": "quran",
+     "refs": [
+      "quran/50:17"
+     ]
+    },
+    {
+     "start": 711,
+     "end": 731,
+     "kind": "quran",
+     "refs": [
+      "quran/26:16"
+     ]
+    },
+    {
+     "start": 754,
+     "end": 776,
+     "kind": "quran",
+     "refs": [
+      "quran/66:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02490",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02490",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02522",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02522",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02546",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02546",
+   "found": [
+    {
+     "start": 311,
+     "end": 332,
+     "kind": "quran",
+     "refs": [
+      "quran/16:116"
+     ]
+    },
+    {
+     "start": 849,
+     "end": 869,
+     "kind": "quran",
+     "refs": [
+      "quran/69:8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02573",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02573",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02574",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02574",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02599",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02599",
+   "found": [
+    {
+     "start": 60,
+     "end": 95,
+     "kind": "quran",
+     "refs": [
+      "quran/70:38"
+     ]
+    },
+    {
+     "start": 153,
+     "end": 184,
+     "kind": "quran",
+     "refs": [
+      "quran/96:15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02601",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02601",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02625",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02625",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02630",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02630",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02632",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02632",
+   "found": [
+    {
+     "start": 182,
+     "end": 203,
+     "kind": "quran",
+     "refs": [
+      "quran/25:70",
+      "quran/33:5",
+      "quran/33:50",
+      "quran/33:59",
+      "quran/33:73",
+      "quran/48:14",
+      "quran/4:100",
+      "quran/4:152",
+      "quran/4:96"
+     ]
+    },
+    {
+     "start": 1037,
+     "end": 1066,
+     "kind": "quran",
+     "refs": [
+      "quran/36:67"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02637",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02637",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02643",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02643",
+   "found": [
+    {
+     "start": 200,
+     "end": 216,
+     "kind": "quran",
+     "refs": [
+      "quran/7:12"
+     ]
+    },
+    {
+     "start": 225,
+     "end": 240,
+     "kind": "quran",
+     "refs": [
+      "quran/38:75"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02645",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02645",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02693",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02693",
+   "found": [
+    {
+     "start": 116,
+     "end": 134,
+     "kind": "quran",
+     "refs": [
+      "quran/88:11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02742",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02742",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02743",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02743",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02749",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02749",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02754",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02754",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02849",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02849",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02861",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02861",
+   "found": [
+    {
+     "start": 105,
+     "end": 130,
+     "kind": "quran",
+     "refs": [
+      "quran/21:82"
+     ]
+    },
+    {
+     "start": 502,
+     "end": 537,
+     "kind": "quran",
+     "refs": [
+      "quran/24:43"
+     ]
+    },
+    {
+     "start": 696,
+     "end": 721,
+     "kind": "quran",
+     "refs": [
+      "quran/22:30"
+     ]
+    },
+    {
+     "start": 808,
+     "end": 840,
+     "kind": "quran",
+     "refs": [
+      "quran/39:75"
+     ]
+    },
+    {
+     "start": 863,
+     "end": 896,
+     "kind": "quran",
+     "refs": [
+      "quran/33:4"
+     ]
+    },
+    {
+     "start": 1005,
+     "end": 1036,
+     "kind": "quran",
+     "refs": [
+      "quran/9:108"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02950",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02950",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02988",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02988",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02998",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e02998",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03038",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03038",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03048",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03048",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03102",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03102",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03125",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03125",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03160",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03160",
+   "found": [
+    {
+     "start": 411,
+     "end": 436,
+     "kind": "quran",
+     "refs": [
+      "quran/7:43"
+     ]
+    },
+    {
+     "start": 459,
+     "end": 476,
+     "kind": "quran",
+     "refs": [
+      "quran/10:35"
+     ]
+    },
+    {
+     "start": 510,
+     "end": 532,
+     "kind": "quran",
+     "refs": [
+      "quran/38:22"
+     ]
+    },
+    {
+     "start": 578,
+     "end": 601,
+     "kind": "quran",
+     "refs": [
+      "quran/16:37"
+     ]
+    },
+    {
+     "start": 739,
+     "end": 758,
+     "kind": "quran",
+     "refs": [
+      "quran/2:196"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03188",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03188",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03245",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03245",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03258",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03258",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03300",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03300",
+   "found": []
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03306",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03306",
+   "found": [
+    {
+     "start": 374,
+     "end": 388,
+     "kind": "quran",
+     "refs": [
+      "quran/30:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03355",
+   "entry": "dict/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107/e03355",
+   "found": []
+  }
+ ]
+}

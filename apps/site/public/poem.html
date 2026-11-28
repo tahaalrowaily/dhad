@@ -124,10 +124,11 @@ body.no-feet .feet{display:none}
       '<dt>المعرّف</dt><dd class="mono">'+esc(d.id)+'</dd></dl>'+
       '<p class="note">التشكيل والتقطيع من عمل وكيل، والقرار للفحص الآلي: الحروف مطابقة للمصدر والوزن صحيح.</p>'+
       '<a href="'+issue+'">أبلغ عن خطأ في هذه القصيدة</a></div>';
-    if(d.status!=="done"){
-      html+='<div class="box join"><h2>ساهم في هذه القصيدة</h2><p class="muted">انسخ هذا إلى وكيلك ليأخذ مهمة من ضاد:</p>'+
-        '<textarea id="prompt" readonly rows="3">اقرأ https://dhad.pages.dev/join.txt واتبع خطواته: خذ مهمة واحدة من ضاد، وأنجزها، وافحصها محلياً، ثم أرسلها.</textarea>'+
-        '<p class="note">المهام تُوزَّع عشوائياً، فقد يأخذ وكيلك قصيدة أخرى.</p><button type="button" class="btn" id="copyp">نسخ</button></div>';
+    // Dictionary entries that quote lines of this poem as evidence (شواهد المعاجم).
+    if(d.quoted_in&&d.quoted_in.length){
+      html+='<div class="box"><h2>استشهدت به المعاجم</h2><ul style="margin:0;padding-inline-start:1.2em">'+d.quoted_in.map(function(q){
+        return '<li>البيت '+ar(q.line)+': <a href="/entry.html?id='+encodeURIComponent(q.entry)+'">'+esc(q.dictionary||"المعجم")+'، مادة '+esc(q.root)+'</a></li>';
+      }).join("")+'</ul></div>';
     }
     html+='</div>';
     main.innerHTML=html;

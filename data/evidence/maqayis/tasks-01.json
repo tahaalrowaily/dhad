@@ -1,0 +1,3497 @@
+{
+ "data_version": "OpenITI/0400AH@5bb6966",
+ "tasks": [
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00001",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00001",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00002",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00002",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00003",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00003",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00004",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00004",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00005",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00005",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00006",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00006",
+   "found": [
+    {
+     "start": 148,
+     "end": 165,
+     "kind": "quran",
+     "refs": [
+      "quran/19:89"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00007",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00007",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00008",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00008",
+   "found": [
+    {
+     "start": 178,
+     "end": 227,
+     "kind": "quran",
+     "refs": [
+      "quran/19:83"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00013",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00013",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00015",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00015",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00016",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00016",
+   "found": [
+    {
+     "start": 2044,
+     "end": 2073,
+     "kind": "quran",
+     "refs": [
+      "quran/9:10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00017",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00017",
+   "found": [
+    {
+     "start": 3673,
+     "end": 3697,
+     "kind": "quran",
+     "refs": [
+      "quran/43:22",
+      "quran/43:23"
+     ]
+    },
+    {
+     "start": 4059,
+     "end": 4078,
+     "kind": "quran",
+     "refs": [
+      "quran/2:213"
+     ]
+    },
+    {
+     "start": 4106,
+     "end": 4138,
+     "kind": "quran",
+     "refs": [
+      "quran/2:213"
+     ]
+    },
+    {
+     "start": 4223,
+     "end": 4241,
+     "kind": "quran",
+     "refs": [
+      "quran/16:120"
+     ]
+    },
+    {
+     "start": 4331,
+     "end": 4366,
+     "kind": "quran",
+     "refs": [
+      "quran/3:104"
+     ]
+    },
+    {
+     "start": 6371,
+     "end": 6392,
+     "kind": "quran",
+     "refs": [
+      "quran/5:2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00018",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00018",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00021",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00021",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00030",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00030",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00032",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00032",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00036",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00036",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00037",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00037",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00040",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00040",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00041",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00041",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00043",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00043",
+   "found": [
+    {
+     "start": 1916,
+     "end": 1931,
+     "kind": "quran",
+     "refs": [
+      "quran/46:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00044",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00044",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00045",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00045",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00046",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00046",
+   "found": [
+    {
+     "start": 411,
+     "end": 461,
+     "kind": "quran",
+     "refs": [
+      "quran/7:33"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00051",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00051",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00057",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00057",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00058",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00058",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00065",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00065",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00067",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00067",
+   "found": [
+    {
+     "start": 536,
+     "end": 574,
+     "kind": "quran",
+     "refs": [
+      "quran/9:61"
+     ]
+    },
+    {
+     "start": 1550,
+     "end": 1582,
+     "kind": "quran",
+     "refs": [
+      "quran/14:7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00073",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00073",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00076",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00076",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00077",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00077",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00081",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00081",
+   "found": [
+    {
+     "start": 227,
+     "end": 252,
+     "kind": "quran",
+     "refs": [
+      "quran/24:31"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00084",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00084",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00086",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00086",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00087",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00087",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00088",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00088",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00089",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00089",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00110",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00110",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00126",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00126",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00127",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00127",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00133",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00133",
+   "found": [
+    {
+     "start": 655,
+     "end": 677,
+     "kind": "quran",
+     "refs": [
+      "quran/14:35"
+     ]
+    },
+    {
+     "start": 1241,
+     "end": 1258,
+     "kind": "quran",
+     "refs": [
+      "quran/12:17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00140",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00140",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00148",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00148",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00153",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00153",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00160",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00160",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00161",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00161",
+   "found": [
+    {
+     "start": 2999,
+     "end": 3019,
+     "kind": "quran",
+     "refs": [
+      "quran/7:53"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00166",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00166",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00172",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00172",
+   "found": [
+    {
+     "start": 1182,
+     "end": 1204,
+     "kind": "quran",
+     "refs": [
+      "quran/100:1",
+      "quran/101:1",
+      "quran/102:1",
+      "quran/103:1",
+      "quran/104:1",
+      "quran/105:1",
+      "quran/106:1",
+      "quran/107:1",
+      "quran/108:1",
+      "quran/109:1",
+      "quran/10:1",
+      "quran/110:1",
+      "quran/111:1",
+      "quran/112:1",
+      "quran/113:1",
+      "quran/114:1",
+      "quran/11:1",
+      "quran/12:1",
+      "quran/13:1",
+      "quran/14:1",
+      "quran/15:1",
+      "quran/16:1",
+      "quran/17:1",
+      "quran/18:1",
+      "quran/19:1",
+      "quran/1:1",
+      "quran/20:1",
+      "quran/21:1",
+      "quran/22:1",
+      "quran/23:1",
+      "quran/24:1",
+      "quran/25:1",
+      "quran/26:1",
+      "quran/27:1",
+      "quran/27:30",
+      "quran/28:1",
+      "quran/29:1",
+      "quran/2:1",
+      "quran/30:1",
+      "quran/31:1",
+      "quran/32:1",
+      "quran/33:1",
+      "quran/34:1",
+      "quran/35:1",
+      "quran/36:1",
+      "quran/37:1",
+      "quran/38:1",
+      "quran/39:1",
+      "quran/3:1",
+      "quran/40:1",
+      "quran/41:1",
+      "quran/42:1",
+      "quran/43:1",
+      "quran/44:1",
+      "quran/45:1",
+      "quran/46:1",
+      "quran/47:1",
+      "quran/48:1",
+      "quran/49:1",
+      "quran/4:1",
+      "quran/50:1",
+      "quran/51:1",
+      "quran/52:1",
+      "quran/53:1",
+      "quran/54:1",
+      "quran/55:1",
+      "quran/56:1",
+      "quran/57:1",
+      "quran/58:1",
+      "quran/59:1",
+      "quran/5:1",
+      "quran/60:1",
+      "quran/61:1",
+      "quran/62:1",
+      "quran/63:1",
+      "quran/64:1",
+      "quran/65:1",
+      "quran/66:1",
+      "quran/67:1",
+      "quran/68:1",
+      "quran/69:1",
+      "quran/6:1",
+      "quran/70:1",
+      "quran/71:1",
+      "quran/72:1",
+      "quran/73:1",
+      "quran/74:1",
+      "quran/75:1",
+      "quran/76:1",
+      "quran/77:1",
+      "quran/78:1",
+      "quran/79:1",
+      "quran/7:1",
+      "quran/80:1",
+      "quran/81:1",
+      "quran/82:1",
+      "quran/83:1",
+      "quran/84:1",
+      "quran/85:1",
+      "quran/86:1",
+      "quran/87:1",
+      "quran/88:1",
+      "quran/89:1",
+      "quran/8:1",
+      "quran/90:1",
+      "quran/91:1",
+      "quran/92:1",
+      "quran/93:1",
+      "quran/94:1",
+      "quran/95:1",
+      "quran/96:1",
+      "quran/97:1",
+      "quran/98:1",
+      "quran/99:1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00175",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00175",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00183",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00183",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00189",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00189",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00190",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00190",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00192",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00192",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00193",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00193",
+   "found": [
+    {
+     "start": 412,
+     "end": 432,
+     "kind": "quran",
+     "refs": [
+      "quran/8:12"
+     ]
+    },
+    {
+     "start": 774,
+     "end": 794,
+     "kind": "quran",
+     "refs": [
+      "quran/8:12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00208",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00208",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00225",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00225",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00228",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00228",
+   "found": [
+    {
+     "start": 172,
+     "end": 208,
+     "kind": "quran",
+     "refs": [
+      "quran/10:15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00229",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00229",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00231",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00231",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00232",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00232",
+   "found": [
+    {
+     "start": 142,
+     "end": 159,
+     "kind": "quran",
+     "refs": [
+      "quran/85:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00233",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00233",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00234",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00234",
+   "found": [
+    {
+     "start": 153,
+     "end": 185,
+     "kind": "quran",
+     "refs": [
+      "quran/17:27"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00238",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00238",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00239",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00239",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00244",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00244",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00246",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00246",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00247",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00247",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00248",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00248",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00249",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00249",
+   "found": [
+    {
+     "start": 2628,
+     "end": 2648,
+     "kind": "quran",
+     "refs": [
+      "quran/43:26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00253",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00253",
+   "found": [
+    {
+     "start": 343,
+     "end": 362,
+     "kind": "quran",
+     "refs": [
+      "quran/20:91"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00254",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00254",
+   "found": [
+    {
+     "start": 877,
+     "end": 906,
+     "kind": "quran",
+     "refs": [
+      "quran/78:24"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00258",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00258",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00264",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00264",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00268",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00268",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00277",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00277",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00278",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00278",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00282",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00282",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00288",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00288",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00289",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00289",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00290",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00290",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00297",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00297",
+   "found": [
+    {
+     "start": 368,
+     "end": 401,
+     "kind": "quran",
+     "refs": [
+      "quran/40:28"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00300",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00300",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00308",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00308",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00310",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00310",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00311",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00311",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00313",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00313",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00315",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00315",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00320",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00320",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00321",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00321",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00323",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00323",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00334",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00334",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00355",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00355",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00358",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00358",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00360",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00360",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00363",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00363",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00369",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00369",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00378",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00378",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00384",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00384",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00404",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00404",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00412",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00412",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00428",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00428",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00434",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00434",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00444",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00444",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00465",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00465",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00467",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00467",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00484",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00484",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00516",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00516",
+   "found": [
+    {
+     "start": 148,
+     "end": 181,
+     "kind": "quran",
+     "refs": [
+      "quran/2:125"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00524",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00524",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00527",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00527",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00528",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00528",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00530",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00530",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00538",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00538",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00544",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00544",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00551",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00551",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00553",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00553",
+   "found": [
+    {
+     "start": 426,
+     "end": 454,
+     "kind": "quran",
+     "refs": [
+      "quran/27:14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00586",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00586",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00590",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00590",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00615",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00615",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00616",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00616",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00621",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00621",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00623",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00623",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00629",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00629",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00651",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00651",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00654",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00654",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00675",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00675",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00708",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00708",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00712",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00712",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00742",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00742",
+   "found": [
+    {
+     "start": 1702,
+     "end": 1721,
+     "kind": "quran",
+     "refs": [
+      "quran/19:71"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00743",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00743",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00746",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00746",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00765",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00765",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00771",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00771",
+   "found": [
+    {
+     "start": 97,
+     "end": 120,
+     "kind": "quran",
+     "refs": [
+      "quran/21:95"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00774",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00774",
+   "found": [
+    {
+     "start": 577,
+     "end": 601,
+     "kind": "quran",
+     "refs": [
+      "quran/19:11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00797",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00797",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00798",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00798",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00814",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00814",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00816",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00816",
+   "found": [
+    {
+     "start": 544,
+     "end": 576,
+     "kind": "quran",
+     "refs": [
+      "quran/23:97"
+     ]
+    },
+    {
+     "start": 577,
+     "end": 598,
+     "kind": "quran",
+     "refs": [
+      "quran/23:98"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00817",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00817",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00831",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00831",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00858",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00858",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00874",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00874",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00885",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00885",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00904",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00904",
+   "found": [
+    {
+     "start": 692,
+     "end": 710,
+     "kind": "quran",
+     "refs": [
+      "quran/30:15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00913",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00913",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00922",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00922",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00927",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00927",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00938",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00938",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00945",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00945",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00947",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00947",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00964",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00964",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00965",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e00965",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01001",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01001",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01018",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01018",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01022",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01022",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01034",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01034",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01052",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01052",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01074",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01074",
+   "found": [
+    {
+     "start": 565,
+     "end": 583,
+     "kind": "quran",
+     "refs": [
+      "quran/35:14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01079",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01079",
+   "found": [
+    {
+     "start": 224,
+     "end": 264,
+     "kind": "quran",
+     "refs": [
+      "quran/2:275"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01096",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01096",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01112",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01112",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01119",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01119",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01126",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01126",
+   "found": [
+    {
+     "start": 638,
+     "end": 681,
+     "kind": "quran",
+     "refs": [
+      "quran/10:16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01127",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01127",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01131",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01131",
+   "found": [
+    {
+     "start": 133,
+     "end": 149,
+     "kind": "quran",
+     "refs": [
+      "quran/91:10"
+     ]
+    },
+    {
+     "start": 324,
+     "end": 340,
+     "kind": "quran",
+     "refs": [
+      "quran/91:9"
+     ]
+    },
+    {
+     "start": 341,
+     "end": 357,
+     "kind": "quran",
+     "refs": [
+      "quran/91:10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01136",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01136",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01138",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01138",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01139",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01139",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01161",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01161",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01175",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01175",
+   "found": [
+    {
+     "start": 453,
+     "end": 474,
+     "kind": "quran",
+     "refs": [
+      "quran/2:188"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01192",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01192",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01196",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01196",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01211",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01211",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01213",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01213",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01221",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01221",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01229",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01229",
+   "found": [
+    {
+     "start": 711,
+     "end": 741,
+     "kind": "quran",
+     "refs": [
+      "quran/12:76"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01243",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01243",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01251",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01251",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01262",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01262",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01268",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01268",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01273",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01273",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01274",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01274",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01278",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01278",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01279",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01279",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01285",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01285",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01289",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01289",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01297",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01297",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01310",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01310",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01311",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01311",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01320",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01320",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01324",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01324",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01372",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01372",
+   "found": [
+    {
+     "start": 259,
+     "end": 293,
+     "kind": "quran",
+     "refs": [
+      "quran/22:2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01393",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01393",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01411",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01411",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01420",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01420",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01421",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01421",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01437",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01437",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01461",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01461",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01472",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01472",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01476",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01476",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01492",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01492",
+   "found": [
+    {
+     "start": 102,
+     "end": 119,
+     "kind": "quran",
+     "refs": [
+      "quran/10:37",
+      "quran/2:2",
+      "quran/32:2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01493",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01493",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01509",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01509",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01516",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01516",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01519",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01519",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01521",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01521",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01523",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01523",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01524",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01524",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01527",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01527",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01532",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01532",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01535",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01535",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01549",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01549",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01562",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01562",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01576",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01576",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01586",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01586",
+   "found": [
+    {
+     "start": 159,
+     "end": 187,
+     "kind": "quran",
+     "refs": [
+      "quran/64:7"
+     ]
+    },
+    {
+     "start": 666,
+     "end": 721,
+     "kind": "quran",
+     "refs": [
+      "quran/12:72"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01625",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01625",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01633",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01633",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01634",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01634",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01646",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01646",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01651",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01651",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01671",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01671",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01691",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01691",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01693",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01693",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01698",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01698",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01699",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01699",
+   "found": [
+    {
+     "start": 646,
+     "end": 676,
+     "kind": "quran",
+     "refs": [
+      "quran/10:54",
+      "quran/34:33"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01705",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01705",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01722",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01722",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01727",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01727",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01728",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01728",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01743",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01743",
+   "found": [
+    {
+     "start": 249,
+     "end": 274,
+     "kind": "quran",
+     "refs": [
+      "quran/10:25"
+     ]
+    },
+    {
+     "start": 1039,
+     "end": 1064,
+     "kind": "quran",
+     "refs": [
+      "quran/8:61"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01744",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01744",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01754",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01754",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01763",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01763",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01765",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01765",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01772",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01772",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01776",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01776",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01788",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01788",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01791",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01791",
+   "found": [
+    {
+     "start": 765,
+     "end": 790,
+     "kind": "quran",
+     "refs": [
+      "quran/37:55"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01797",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01797",
+   "found": [
+    {
+     "start": 333,
+     "end": 355,
+     "kind": "quran",
+     "refs": [
+      "quran/89:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01798",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01798",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01811",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01811",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01816",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01816",
+   "found": [
+    {
+     "start": 441,
+     "end": 456,
+     "kind": "quran",
+     "refs": [
+      "quran/73:7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01828",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01828",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01830",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01830",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01832",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01832",
+   "found": [
+    {
+     "start": 363,
+     "end": 390,
+     "kind": "quran",
+     "refs": [
+      "quran/55:60"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01841",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01841",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01872",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01872",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01877",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01877",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01879",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01879",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01881",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01881",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01882",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01882",
+   "found": [
+    {
+     "start": 474,
+     "end": 527,
+     "kind": "quran",
+     "refs": [
+      "quran/16:7"
+     ]
+    },
+    {
+     "start": 834,
+     "end": 855,
+     "kind": "quran",
+     "refs": [
+      "quran/9:42"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01884",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01884",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01885",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01885",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01893",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01893",
+   "found": [
+    {
+     "start": 235,
+     "end": 256,
+     "kind": "quran",
+     "refs": [
+      "quran/77:32"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01900",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01900",
+   "found": [
+    {
+     "start": 1010,
+     "end": 1040,
+     "kind": "quran",
+     "refs": [
+      "quran/2:144",
+      "quran/2:150"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01909",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01909",
+   "found": [
+    {
+     "start": 1706,
+     "end": 1736,
+     "kind": "quran",
+     "refs": [
+      "quran/2:158"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01910",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01910",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01917",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01917",
+   "found": [
+    {
+     "start": 112,
+     "end": 129,
+     "kind": "quran",
+     "refs": [
+      "quran/29:10",
+      "quran/2:8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01929",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01929",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01930",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01930",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01944",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01944",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01949",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01949",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01951",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01951",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01954",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01954",
+   "found": [
+    {
+     "start": 440,
+     "end": 456,
+     "kind": "quran",
+     "refs": [
+      "quran/2:246"
+     ]
+    },
+    {
+     "start": 750,
+     "end": 776,
+     "kind": "quran",
+     "refs": [
+      "quran/3:18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01959",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01959",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01962",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01962",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01970",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01970",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01971",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01971",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01972",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01972",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01977",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01977",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01984",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01984",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01986",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01986",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01997",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e01997",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02004",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02004",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02009",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02009",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02015",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02015",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02016",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02016",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02031",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02031",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02036",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02036",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02037",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02037",
+   "found": [
+    {
+     "start": 172,
+     "end": 199,
+     "kind": "quran",
+     "refs": [
+      "quran/5:48"
+     ]
+    },
+    {
+     "start": 220,
+     "end": 248,
+     "kind": "quran",
+     "refs": [
+      "quran/45:18"
+     ]
+    },
+    {
+     "start": 864,
+     "end": 896,
+     "kind": "quran",
+     "refs": [
+      "quran/7:163"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02042",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02042",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02043",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02043",
+   "found": [
+    {
+     "start": 765,
+     "end": 788,
+     "kind": "quran",
+     "refs": [
+      "quran/2:93"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02047",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02047",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02062",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02062",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02066",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02066",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02084",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02084",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02094",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02094",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02096",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02096",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02101",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02101",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02129",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02129",
+   "found": [
+    {
+     "start": 363,
+     "end": 380,
+     "kind": "quran",
+     "refs": [
+      "quran/2:19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02131",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02131",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02150",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02150",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02151",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02151",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02163",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02163",
+   "found": [
+    {
+     "start": 387,
+     "end": 418,
+     "kind": "quran",
+     "refs": [
+      "quran/22:46"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02171",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02171",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02177",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02177",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02194",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02194",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02215",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02215",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02227",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02227",
+   "found": [
+    {
+     "start": 125,
+     "end": 143,
+     "kind": "quran",
+     "refs": [
+      "quran/2:17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02240",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02240",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02262",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02262",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02301",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02301",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02304",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02304",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02307",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02307",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02325",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02325",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02360",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02360",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02365",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02365",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02370",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02370",
+   "found": [
+    {
+     "start": 470,
+     "end": 500,
+     "kind": "quran",
+     "refs": [
+      "quran/7:171"
+     ]
+    },
+    {
+     "start": 1045,
+     "end": 1076,
+     "kind": "quran",
+     "refs": [
+      "quran/2:249"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02371",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02371",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02377",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02377",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02386",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02386",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02388",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02388",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02389",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02389",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02391",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02391",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02392",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02392",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02393",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02393",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02394",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02394",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02395",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02395",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02396",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02396",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02398",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02398",
+   "found": [
+    {
+     "start": 1463,
+     "end": 1489,
+     "kind": "quran",
+     "refs": [
+      "quran/48:25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02399",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02399",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02400",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02400",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02401",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02401",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02403",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02403",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02405",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02405",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02406",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02406",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02413",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02413",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02418",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02418",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02421",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02421",
+   "found": [
+    {
+     "start": 400,
+     "end": 430,
+     "kind": "quran",
+     "refs": [
+      "quran/13:11"
+     ]
+    },
+    {
+     "start": 3847,
+     "end": 3865,
+     "kind": "quran",
+     "refs": [
+      "quran/27:10",
+      "quran/28:31"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02422",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02422",
+   "found": [
+    {
+     "start": 526,
+     "end": 556,
+     "kind": "quran",
+     "refs": [
+      "quran/5:89"
+     ]
+    },
+    {
+     "start": 3026,
+     "end": 3050,
+     "kind": "quran",
+     "refs": [
+      "quran/113:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02423",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02423",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02424",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02424",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02430",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02430",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02435",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02435",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02438",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02438",
+   "found": [
+    {
+     "start": 986,
+     "end": 1008,
+     "kind": "quran",
+     "refs": [
+      "quran/37:182",
+      "quran/6:45"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02441",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02441",
+   "found": [
+    {
+     "start": 467,
+     "end": 488,
+     "kind": "quran",
+     "refs": [
+      "quran/28:4"
+     ]
+    },
+    {
+     "start": 2365,
+     "end": 2390,
+     "kind": "quran",
+     "refs": [
+      "quran/83:18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02452",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02452",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02457",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02457",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02463",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02463",
+   "found": [
+    {
+     "start": 792,
+     "end": 815,
+     "kind": "quran",
+     "refs": [
+      "quran/20:111"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02466",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02466",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02467",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02467",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02468",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02468",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02470",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02470",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02473",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02473",
+   "found": [
+    {
+     "start": 698,
+     "end": 721,
+     "kind": "quran",
+     "refs": [
+      "quran/26:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02474",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02474",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02476",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02476",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02478",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02478",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02479",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02479",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02480",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02480",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02481",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02481",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02482",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02482",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02483",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02483",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02487",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02487",
+   "found": [
+    {
+     "start": 1110,
+     "end": 1144,
+     "kind": "quran",
+     "refs": [
+      "quran/33:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02489",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02489",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02496",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02496",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02498",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02498",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02506",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02506",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02512",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02512",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02518",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02518",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02524",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02524",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02528",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02528",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02531",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02531",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02532",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02532",
+   "found": [
+    {
+     "start": 340,
+     "end": 376,
+     "kind": "quran",
+     "refs": [
+      "quran/72:12"
+     ]
+    },
+    {
+     "start": 399,
+     "end": 424,
+     "kind": "quran",
+     "refs": [
+      "quran/29:22",
+      "quran/42:31"
+     ]
+    },
+    {
+     "start": 690,
+     "end": 713,
+     "kind": "quran",
+     "refs": [
+      "quran/34:38"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02533",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02533",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02535",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02535",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02547",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02547",
+   "found": [
+    {
+     "start": 359,
+     "end": 384,
+     "kind": "quran",
+     "refs": [
+      "quran/6:108"
+     ]
+    },
+    {
+     "start": 2658,
+     "end": 2686,
+     "kind": "quran",
+     "refs": [
+      "quran/26:77"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02549",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02549",
+   "found": [
+    {
+     "start": 714,
+     "end": 734,
+     "kind": "quran",
+     "refs": [
+      "quran/7:164"
+     ]
+    },
+    {
+     "start": 873,
+     "end": 897,
+     "kind": "quran",
+     "refs": [
+      "quran/9:90"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02552",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02552",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02555",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02555",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02556",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02556",
+   "found": [
+    {
+     "start": 164,
+     "end": 184,
+     "kind": "quran",
+     "refs": [
+      "quran/12:100"
+     ]
+    },
+    {
+     "start": 571,
+     "end": 591,
+     "kind": "quran",
+     "refs": [
+      "quran/22:45"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02557",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02557",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02558",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02558",
+   "found": [
+    {
+     "start": 5482,
+     "end": 5507,
+     "kind": "quran",
+     "refs": [
+      "quran/7:169"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02560",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02560",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02564",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02564",
+   "found": [
+    {
+     "start": 1179,
+     "end": 1218,
+     "kind": "quran",
+     "refs": [
+      "quran/2:256"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02565",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02565",
+   "found": [
+    {
+     "start": 305,
+     "end": 320,
+     "kind": "quran",
+     "refs": [
+      "quran/37:35",
+      "quran/47:19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02572",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02572",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02576",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02576",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02577",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02577",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02578",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02578",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02579",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02579",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02590",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02590",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02597",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02597",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02598",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02598",
+   "found": [
+    {
+     "start": 166,
+     "end": 184,
+     "kind": "quran",
+     "refs": [
+      "quran/103:2"
+     ]
+    },
+    {
+     "start": 1704,
+     "end": 1739,
+     "kind": "quran",
+     "refs": [
+      "quran/78:14"
+     ]
+    },
+    {
+     "start": 1786,
+     "end": 1812,
+     "kind": "quran",
+     "refs": [
+      "quran/12:49"
+     ]
+    },
+    {
+     "start": 2268,
+     "end": 2297,
+     "kind": "quran",
+     "refs": [
+      "quran/2:266"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02600",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02600",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02604",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02604",
+   "found": [
+    {
+     "start": 309,
+     "end": 334,
+     "kind": "quran",
+     "refs": [
+      "quran/18:51"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02627",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02627",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02628",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02628",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02633",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02633",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02661",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02661",
+   "found": [
+    {
+     "start": 709,
+     "end": 761,
+     "kind": "poem",
+     "refs": [
+      "poem/0204Shafici.Diwan.JK007599/p0124#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02709",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02709",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02736",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02736",
+   "found": [
+    {
+     "start": 157,
+     "end": 212,
+     "kind": "poem",
+     "refs": [
+      "poem/0354Mutanabbi.Diwan.JK007610/p0009#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02740",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02740",
+   "found": [
+    {
+     "start": 156,
+     "end": 177,
+     "kind": "quran",
+     "refs": [
+      "quran/49:9"
+     ]
+    },
+    {
+     "start": 497,
+     "end": 532,
+     "kind": "quran",
+     "refs": [
+      "quran/59:7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02746",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02746",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02754",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02754",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02759",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02759",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02768",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02768",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02773",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02773",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02787",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02787",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02821",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02821",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02825",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02825",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02826",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02826",
+   "found": [
+    {
+     "start": 1014,
+     "end": 1048,
+     "kind": "quran",
+     "refs": [
+      "quran/4:176"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02867",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02867",
+   "found": [
+    {
+     "start": 197,
+     "end": 229,
+     "kind": "quran",
+     "refs": [
+      "quran/26:63"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02869",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02869",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02871",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02871",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02878",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02878",
+   "found": [
+    {
+     "start": 237,
+     "end": 258,
+     "kind": "quran",
+     "refs": [
+      "quran/34:23"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02889",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02889",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02928",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02928",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02931",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02931",
+   "found": [
+    {
+     "start": 535,
+     "end": 574,
+     "kind": "quran",
+     "refs": [
+      "quran/38:16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02937",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02937",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02961",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02961",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02980",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02980",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02986",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02986",
+   "found": [
+    {
+     "start": 211,
+     "end": 233,
+     "kind": "quran",
+     "refs": [
+      "quran/53:9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03052",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03052",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03057",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03057",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03058",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03058",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03075",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03075",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03118",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03118",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03233",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03233",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03234",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03234",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03248",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03248",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03268",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03268",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03271",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03271",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03272",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03272",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03288",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03288",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03293",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03293",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03297",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03297",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03299",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03299",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03305",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03305",
+   "found": [
+    {
+     "start": 156,
+     "end": 173,
+     "kind": "quran",
+     "refs": [
+      "quran/19:97"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03322",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03322",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03324",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03324",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03326",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03326",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03361",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03361",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03365",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03365",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03367",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03367",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03375",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03375",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03458",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03458",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03477",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03477",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03519",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03519",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03543",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03543",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03546",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03546",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03565",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03565",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03623",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03623",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03626",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03626",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03659",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03659",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03675",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03675",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03696",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03696",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03706",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03706",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03758",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03758",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03763",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03763",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03772",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03772",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03787",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03787",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03797",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03797",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03808",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03808",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03829",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03829",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03863",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03863",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03877",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03877",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03887",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03887",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03917",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03917",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03941",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03941",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03966",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03966",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03992",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03992",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03996",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03996",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03997",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e03997",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04010",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04010",
+   "found": [
+    {
+     "start": 1039,
+     "end": 1056,
+     "kind": "quran",
+     "refs": [
+      "quran/53:3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04026",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04026",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04030",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04030",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04168",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04168",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04200",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04200",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04215",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04215",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04308",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04308",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04382",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04382",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04392",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04392",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04411",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04411",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04415",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04415",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04420",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04420",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04422",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04422",
+   "found": [
+    {
+     "start": 235,
+     "end": 256,
+     "kind": "quran",
+     "refs": [
+      "quran/13:31"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04424",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04424",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04435",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04435",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04436",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04436",
+   "found": []
+  },
+  {
+   "id": "evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04443",
+   "entry": "dict/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e04443",
+   "found": []
+  }
+ ]
+}

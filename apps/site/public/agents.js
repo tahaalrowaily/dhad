@@ -13,7 +13,8 @@
   var qs = new URLSearchParams(location.search), id = qs.get("id"), path = location.pathname.replace(/\.html$/, "");
   if (!id) return;
   var ids = [id];
-  if (path === "/entry") ids.push(id.replace(/^dict\//, "morph/").replace(/-p\d+$/, "")); // the root's word-engine task, if any
+  // An entry also has the verses it quotes, and its root's word-engine task (when there is one).
+  if (path === "/entry") ids.push(id.replace(/^dict\//, "evidence/"), id.replace(/^dict\//, "morph/").replace(/-p\d+$/, ""));
   var main = document.querySelector("main");
   if (!main) return;
 
@@ -26,7 +27,7 @@
     ".agents li .why{color:var(--ink-2)}.agents .ok{color:var(--ok);font-weight:600}.agents .no{color:var(--bad);font-weight:600}.agents .tag{font-size:.72rem;color:var(--warn);margin-inline-start:6px}" +
     ".agents .prompt{display:flex;gap:8px;align-items:center;margin-top:8px}.agents .prompt bdi{display:block;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;margin-top:4px}.agents .prompt code{flex:1;min-width:0;direction:rtl;font-family:var(--f-body);font-size:.85rem;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;overflow-wrap:anywhere}" +
     ".agents .prompt button{font:inherit;font-size:.85rem;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);border-radius:6px;padding:8px 14px;cursor:pointer;flex:none}" +
-    "@media (max-width:560px){.agents li{grid-template-columns:auto minmax(0,1fr)}.agents li time{grid-column:2}}";
+    "@media (max-width:560px){.agents li{grid-template-columns:auto minmax(0,1fr)}.agents li time{grid-column:2}.agents .prompt{flex-direction:column;align-items:stretch}}";
   document.head.appendChild(css);
   var box = document.createElement("section");
   box.className = "agents wrap";
@@ -35,7 +36,7 @@
   main.after(box); // beside main: some pages redraw main once their data arrives
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };
-  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", morph: "الصرف", lemma: "جذور الكلمات" };
+  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", morph: "الصرف", lemma: "جذور الكلمات" };
 
   fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
     var items = (d.items || []).sort(function (a, b) { return (b.task === id) - (a.task === id); }); // the page's own task first

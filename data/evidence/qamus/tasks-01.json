@@ -1,0 +1,2109 @@
+{
+ "data_version": "OpenITI/0825AH@2630748",
+ "tasks": [
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00056",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00056",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00140",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00140",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00168",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00168",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00267",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00267",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00277",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00277",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00297",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00297",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00433",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00433",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00441",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00441",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00444",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00444",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00467",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00467",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00478",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00478",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00529",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00529",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00533",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00533",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00544",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00544",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00584",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00584",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00595",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00595",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00616",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00616",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00639",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00639",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00794",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00794",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00798",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00798",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00835",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00835",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00872",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00872",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00910",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00910",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00987",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00987",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00999",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e00999",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01195",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01195",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01229",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01229",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01358",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01358",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01454",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01454",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01458",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01458",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01604",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01604",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01621",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01621",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01686",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01686",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01706",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01706",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01769",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01769",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01796",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01796",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01865",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01865",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01873",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01873",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01897",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e01897",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02114",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02114",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02130",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02130",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02189",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02189",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02231",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02231",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02260",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02260",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02266",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02266",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02276",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02276",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02290",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02290",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02415",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02415",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02487",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02487",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02495",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02495",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02496",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02496",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02554",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02554",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02670",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02670",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02671",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02671",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02691",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02691",
+   "found": [
+    {
+     "start": 1429,
+     "end": 1452,
+     "kind": "quran",
+     "refs": [
+      "quran/17:12"
+     ]
+    },
+    {
+     "start": 1471,
+     "end": 1495,
+     "kind": "quran",
+     "refs": [
+      "quran/17:59"
+     ]
+    },
+    {
+     "start": 1518,
+     "end": 1542,
+     "kind": "quran",
+     "refs": [
+      "quran/27:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02696",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02696",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02701",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02701",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02801",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02801",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02808",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02808",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02814",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02814",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02881",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02881",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02941",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02941",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02944",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02944",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02998",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e02998",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03008",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03008",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03032",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03032",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03036",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03036",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03047",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03047",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03057",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03057",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03101",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03101",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03128",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03128",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03151",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03151",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03227-p1",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03227-p1",
+   "found": [
+    {
+     "start": 59,
+     "end": 75,
+     "kind": "quran",
+     "refs": [
+      "quran/16:115",
+      "quran/2:173",
+      "quran/6:145"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03254",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03254",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03352",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03352",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03374",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03374",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03378",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03378",
+   "found": [
+    {
+     "start": 2041,
+     "end": 2060,
+     "kind": "quran",
+     "refs": [
+      "quran/20:40"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03387",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03387",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03388",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03388",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03432",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03432",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03492",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03492",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03493",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03493",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03497",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03497",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03511",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03511",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03708",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03708",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03816",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03816",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03888",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03888",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03909",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e03909",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04057",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04057",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04089",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04089",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04132",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04132",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04133",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04133",
+   "found": [
+    {
+     "start": 648,
+     "end": 664,
+     "kind": "quran",
+     "refs": [
+      "quran/58:3",
+      "quran/58:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04138",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04138",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04162",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04162",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04259",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04259",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04264",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04264",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04489",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04489",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04525",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04525",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04615",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04615",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04861",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04861",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04896",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04896",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04926",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04926",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04929",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e04929",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05202",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05202",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05205",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05205",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05247",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05247",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05281",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05281",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05287",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05287",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05304",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05304",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05449",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05449",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05497",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05497",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05517",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05517",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05519",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05519",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05564",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05564",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05569",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05569",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05582",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05582",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05638",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05638",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05772",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05772",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05854",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05854",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05939",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05939",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05955",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05955",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05958",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e05958",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06017",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06017",
+   "found": [
+    {
+     "start": 1082,
+     "end": 1103,
+     "kind": "quran",
+     "refs": [
+      "quran/2:151"
+     ]
+    },
+    {
+     "start": 1425,
+     "end": 1444,
+     "kind": "quran",
+     "refs": [
+      "quran/93:3"
+     ]
+    },
+    {
+     "start": 1609,
+     "end": 1633,
+     "kind": "quran",
+     "refs": [
+      "quran/17:62"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06186",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06186",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06191",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06191",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06207",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06207",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06218",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06218",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06241",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06241",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06249",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06249",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06387",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06387",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06393",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06393",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06449",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06449",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06564",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06564",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06570",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06570",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06737",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06737",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06751",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06751",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06752",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06752",
+   "found": [
+    {
+     "start": 973,
+     "end": 993,
+     "kind": "quran",
+     "refs": [
+      "quran/2:249"
+     ]
+    },
+    {
+     "start": 1061,
+     "end": 1094,
+     "kind": "quran",
+     "refs": [
+      "quran/21:22"
+     ]
+    },
+    {
+     "start": 1213,
+     "end": 1254,
+     "kind": "quran",
+     "refs": [
+      "quran/2:150"
+     ]
+    },
+    {
+     "start": 1255,
+     "end": 1275,
+     "kind": "quran",
+     "refs": [
+      "quran/27:10"
+     ]
+    },
+    {
+     "start": 1276,
+     "end": 1306,
+     "kind": "quran",
+     "refs": [
+      "quran/27:11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06790",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06790",
+   "found": [
+    {
+     "start": 3538,
+     "end": 3559,
+     "kind": "quran",
+     "refs": [
+      "quran/21:26"
+     ]
+    },
+    {
+     "start": 3600,
+     "end": 3623,
+     "kind": "quran",
+     "refs": [
+      "quran/87:16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06791",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06791",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06834",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06834",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06853",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06853",
+   "found": [
+    {
+     "start": 225,
+     "end": 267,
+     "kind": "quran",
+     "refs": [
+      "quran/43:19"
+     ]
+    },
+    {
+     "start": 285,
+     "end": 307,
+     "kind": "quran",
+     "refs": [
+      "quran/43:3"
+     ]
+    },
+    {
+     "start": 379,
+     "end": 413,
+     "kind": "quran",
+     "refs": [
+      "quran/5:97"
+     ]
+    },
+    {
+     "start": 529,
+     "end": 552,
+     "kind": "quran",
+     "refs": [
+      "quran/15:91"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06860",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06860",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06881",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06881",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06955",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06955",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06973",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e06973",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07014",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07014",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07092",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07092",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07251",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07251",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07268",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07268",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07382",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07382",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07422",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07422",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07457",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07457",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07498",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07498",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07508",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07508",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07535",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07535",
+   "found": [
+    {
+     "start": 874,
+     "end": 889,
+     "kind": "quran",
+     "refs": [
+      "quran/37:35",
+      "quran/47:19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07560",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07560",
+   "found": [
+    {
+     "start": 2061,
+     "end": 2102,
+     "kind": "quran",
+     "refs": [
+      "quran/2:26"
+     ]
+    },
+    {
+     "start": 2136,
+     "end": 2161,
+     "kind": "quran",
+     "refs": [
+      "quran/18:79"
+     ]
+    },
+    {
+     "start": 2646,
+     "end": 2663,
+     "kind": "quran",
+     "refs": [
+      "quran/18:86"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07617",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07617",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07635",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07635",
+   "found": [
+    {
+     "start": 409,
+     "end": 449,
+     "kind": "quran",
+     "refs": [
+      "quran/9:118"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07690",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07690",
+   "found": [
+    {
+     "start": 1639,
+     "end": 1658,
+     "kind": "quran",
+     "refs": [
+      "quran/22:30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07693",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07693",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07696",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07696",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07844",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07844",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07865",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07865",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07903",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07903",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07921",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07921",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07929",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07929",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07945",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07945",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07973",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e07973",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08043",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08043",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08073",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08073",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08197",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08197",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08239",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08239",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08282",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08282",
+   "found": [
+    {
+     "start": 1037,
+     "end": 1067,
+     "kind": "quran",
+     "refs": [
+      "quran/28:76"
+     ]
+    },
+    {
+     "start": 1157,
+     "end": 1184,
+     "kind": "quran",
+     "refs": [
+      "quran/5:115"
+     ]
+    },
+    {
+     "start": 1290,
+     "end": 1311,
+     "kind": "quran",
+     "refs": [
+      "quran/63:1"
+     ]
+    },
+    {
+     "start": 1487,
+     "end": 1508,
+     "kind": "quran",
+     "refs": [
+      "quran/21:108"
+     ]
+    },
+    {
+     "start": 1707,
+     "end": 1741,
+     "kind": "quran",
+     "refs": [
+      "quran/6:109"
+     ]
+    },
+    {
+     "start": 1779,
+     "end": 1811,
+     "kind": "quran",
+     "refs": [
+      "quran/8:38"
+     ]
+    },
+    {
+     "start": 1874,
+     "end": 1898,
+     "kind": "quran",
+     "refs": [
+      "quran/9:40"
+     ]
+    },
+    {
+     "start": 1962,
+     "end": 1982,
+     "kind": "quran",
+     "refs": [
+      "quran/67:20"
+     ]
+    },
+    {
+     "start": 1994,
+     "end": 2013,
+     "kind": "quran",
+     "refs": [
+      "quran/9:107"
+     ]
+    },
+    {
+     "start": 2068,
+     "end": 2092,
+     "kind": "quran",
+     "refs": [
+      "quran/86:4"
+     ]
+    },
+    {
+     "start": 2112,
+     "end": 2134,
+     "kind": "quran",
+     "refs": [
+      "quran/10:68"
+     ]
+    },
+    {
+     "start": 2135,
+     "end": 2161,
+     "kind": "quran",
+     "refs": [
+      "quran/72:25"
+     ]
+    },
+    {
+     "start": 2403,
+     "end": 2429,
+     "kind": "quran",
+     "refs": [
+      "quran/5:57"
+     ]
+    },
+    {
+     "start": 2430,
+     "end": 2468,
+     "kind": "quran",
+     "refs": [
+      "quran/48:27"
+     ]
+    },
+    {
+     "start": 2880,
+     "end": 2898,
+     "kind": "quran",
+     "refs": [
+      "quran/2:184"
+     ]
+    },
+    {
+     "start": 2956,
+     "end": 2990,
+     "kind": "quran",
+     "refs": [
+      "quran/57:16"
+     ]
+    },
+    {
+     "start": 2996,
+     "end": 3023,
+     "kind": "quran",
+     "refs": [
+      "quran/10:37"
+     ]
+    },
+    {
+     "start": 3031,
+     "end": 3057,
+     "kind": "quran",
+     "refs": [
+      "quran/63:10"
+     ]
+    },
+    {
+     "start": 3181,
+     "end": 3204,
+     "kind": "quran",
+     "refs": [
+      "quran/2:233"
+     ]
+    },
+    {
+     "start": 3262,
+     "end": 3288,
+     "kind": "quran",
+     "refs": [
+      "quran/23:27"
+     ]
+    },
+    {
+     "start": 3374,
+     "end": 3401,
+     "kind": "quran",
+     "refs": [
+      "quran/50:2"
+     ]
+    },
+    {
+     "start": 3427,
+     "end": 3449,
+     "kind": "quran",
+     "refs": [
+      "quran/4:176"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08284",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08284",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08293",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08293",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08319",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08319",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08360",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08360",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08404",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08404",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08416",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08416",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08420",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08420",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08520",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08520",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08523",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08523",
+   "found": [
+    {
+     "start": 1080,
+     "end": 1105,
+     "kind": "quran",
+     "refs": [
+      "quran/18:55"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08569",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08569",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08621",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08621",
+   "found": [
+    {
+     "start": 1884,
+     "end": 1907,
+     "kind": "quran",
+     "refs": [
+      "quran/2:123",
+      "quran/2:48"
+     ]
+    },
+    {
+     "start": 1920,
+     "end": 1938,
+     "kind": "quran",
+     "refs": [
+      "quran/47:38"
+     ]
+    },
+    {
+     "start": 1949,
+     "end": 1991,
+     "kind": "quran",
+     "refs": [
+      "quran/9:114"
+     ]
+    },
+    {
+     "start": 2005,
+     "end": 2027,
+     "kind": "quran",
+     "refs": [
+      "quran/23:40"
+     ]
+    },
+    {
+     "start": 2074,
+     "end": 2090,
+     "kind": "quran",
+     "refs": [
+      "quran/20:42"
+     ]
+    },
+    {
+     "start": 2103,
+     "end": 2132,
+     "kind": "quran",
+     "refs": [
+      "quran/42:25"
+     ]
+    },
+    {
+     "start": 2148,
+     "end": 2165,
+     "kind": "quran",
+     "refs": [
+      "quran/53:3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08656",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08656",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08715",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08715",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08716",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08716",
+   "found": [
+    {
+     "start": 266,
+     "end": 286,
+     "kind": "quran",
+     "refs": [
+      "quran/19:26"
+     ]
+    },
+    {
+     "start": 440,
+     "end": 484,
+     "kind": "quran",
+     "refs": [
+      "quran/28:17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08736",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08736",
+   "found": [
+    {
+     "start": 1452,
+     "end": 1468,
+     "kind": "quran",
+     "refs": [
+      "quran/2:253"
+     ]
+    },
+    {
+     "start": 1544,
+     "end": 1583,
+     "kind": "quran",
+     "refs": [
+      "quran/35:2"
+     ]
+    },
+    {
+     "start": 1625,
+     "end": 1656,
+     "kind": "quran",
+     "refs": [
+      "quran/9:38"
+     ]
+    },
+    {
+     "start": 1898,
+     "end": 1925,
+     "kind": "quran",
+     "refs": [
+      "quran/2:220"
+     ]
+    },
+    {
+     "start": 1941,
+     "end": 1958,
+     "kind": "quran",
+     "refs": [
+      "quran/42:45"
+     ]
+    },
+    {
+     "start": 1971,
+     "end": 2002,
+     "kind": "quran",
+     "refs": [
+      "quran/39:22"
+     ]
+    },
+    {
+     "start": 2015,
+     "end": 2040,
+     "kind": "quran",
+     "refs": [
+      "quran/35:40",
+      "quran/46:4"
+     ]
+    },
+    {
+     "start": 2041,
+     "end": 2070,
+     "kind": "quran",
+     "refs": [
+      "quran/62:9"
+     ]
+    },
+    {
+     "start": 2086,
+     "end": 2131,
+     "kind": "quran",
+     "refs": [
+      "quran/3:10",
+      "quran/3:116",
+      "quran/58:17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08960",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e08960",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09008",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09008",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09045",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09045",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09047",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09047",
+   "found": [
+    {
+     "start": 332,
+     "end": 362,
+     "kind": "quran",
+     "refs": [
+      "quran/2:26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09134",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09134",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09146",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09146",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09187",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09187",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09199",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09199",
+   "found": [
+    {
+     "start": 78,
+     "end": 102,
+     "kind": "quran",
+     "refs": [
+      "quran/23:22",
+      "quran/40:80"
+     ]
+    },
+    {
+     "start": 119,
+     "end": 137,
+     "kind": "quran",
+     "refs": [
+      "quran/2:177"
+     ]
+    },
+    {
+     "start": 190,
+     "end": 216,
+     "kind": "quran",
+     "refs": [
+      "quran/2:185"
+     ]
+    },
+    {
+     "start": 228,
+     "end": 253,
+     "kind": "quran",
+     "refs": [
+      "quran/28:15"
+     ]
+    },
+    {
+     "start": 266,
+     "end": 295,
+     "kind": "quran",
+     "refs": [
+      "quran/83:2"
+     ]
+    },
+    {
+     "start": 305,
+     "end": 337,
+     "kind": "quran",
+     "refs": [
+      "quran/7:105"
+     ]
+    },
+    {
+     "start": 366,
+     "end": 380,
+     "kind": "quran",
+     "refs": [
+      "quran/12:87"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09200",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09200",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09219",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09219",
+   "found": []
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09368-p1",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09368-p1",
+   "found": [
+    {
+     "start": 1561,
+     "end": 1597,
+     "kind": "quran",
+     "refs": [
+      "quran/62:11"
+     ]
+    },
+    {
+     "start": 1823,
+     "end": 1848,
+     "kind": "quran",
+     "refs": [
+      "quran/2:187"
+     ]
+    },
+    {
+     "start": 1859,
+     "end": 1893,
+     "kind": "quran",
+     "refs": [
+      "quran/17:1"
+     ]
+    },
+    {
+     "start": 1933,
+     "end": 1951,
+     "kind": "quran",
+     "refs": [
+      "quran/3:52",
+      "quran/61:14"
+     ]
+    },
+    {
+     "start": 2063,
+     "end": 2079,
+     "kind": "quran",
+     "refs": [
+      "quran/12:33"
+     ]
+    },
+    {
+     "start": 2123,
+     "end": 2147,
+     "kind": "quran",
+     "refs": [
+      "quran/4:87",
+      "quran/6:12"
+     ]
+    },
+    {
+     "start": 2330,
+     "end": 2361,
+     "kind": "quran",
+     "refs": [
+      "quran/14:37"
+     ]
+    },
+    {
+     "start": 2513,
+     "end": 2532,
+     "kind": "quran",
+     "refs": [
+      "quran/2:13"
+     ]
+    },
+    {
+     "start": 2818,
+     "end": 2844,
+     "kind": "quran",
+     "refs": [
+      "quran/24:22"
+     ]
+    },
+    {
+     "start": 3195,
+     "end": 3215,
+     "kind": "quran",
+     "refs": [
+      "quran/2:249"
+     ]
+    },
+    {
+     "start": 3238,
+     "end": 3260,
+     "kind": "quran",
+     "refs": [
+      "quran/4:66"
+     ]
+    },
+    {
+     "start": 3356,
+     "end": 3389,
+     "kind": "quran",
+     "refs": [
+      "quran/21:22"
+     ]
+    },
+    {
+     "start": 3479,
+     "end": 3520,
+     "kind": "quran",
+     "refs": [
+      "quran/2:150"
+     ]
+    },
+    {
+     "start": 3521,
+     "end": 3541,
+     "kind": "quran",
+     "refs": [
+      "quran/27:10"
+     ]
+    },
+    {
+     "start": 4421,
+     "end": 4453,
+     "kind": "quran",
+     "refs": [
+      "quran/2:54"
+     ]
+    },
+    {
+     "start": 4518,
+     "end": 4538,
+     "kind": "quran",
+     "refs": [
+      "quran/3:123"
+     ]
+    },
+    {
+     "start": 4748,
+     "end": 4772,
+     "kind": "quran",
+     "refs": [
+      "quran/25:25"
+     ]
+    },
+    {
+     "start": 4775,
+     "end": 4793,
+     "kind": "quran",
+     "refs": [
+      "quran/82:6"
+     ]
+    },
+    {
+     "start": 4807,
+     "end": 4825,
+     "kind": "quran",
+     "refs": [
+      "quran/3:75"
+     ]
+    },
+    {
+     "start": 4837,
+     "end": 4860,
+     "kind": "quran",
+     "refs": [
+      "quran/76:6"
+     ]
+    },
+    {
+     "start": 6229,
+     "end": 6244,
+     "kind": "quran",
+     "refs": [
+      "quran/2:282"
+     ]
+    },
+    {
+     "start": 7133,
+     "end": 7175,
+     "kind": "quran",
+     "refs": [
+      "quran/2:36"
+     ]
+    },
+    {
+     "start": 7259,
+     "end": 7337,
+     "kind": "quran",
+     "refs": [
+      "quran/23:14"
+     ]
+    },
+    {
+     "start": 7414,
+     "end": 7434,
+     "kind": "quran",
+     "refs": [
+      "quran/28:15"
+     ]
+    },
+    {
+     "start": 7444,
+     "end": 7465,
+     "kind": "quran",
+     "refs": [
+      "quran/56:52"
+     ]
+    },
+    {
+     "start": 7486,
+     "end": 7508,
+     "kind": "quran",
+     "refs": [
+      "quran/56:54"
+     ]
+    },
+    {
+     "start": 7553,
+     "end": 7587,
+     "kind": "quran",
+     "refs": [
+      "quran/6:17"
+     ]
+    },
+    {
+     "start": 7590,
+     "end": 7647,
+     "kind": "quran",
+     "refs": [
+      "quran/5:118"
+     ]
+    },
+    {
+     "start": 7710,
+     "end": 7732,
+     "kind": "quran",
+     "refs": [
+      "quran/18:39"
+     ]
+    },
+    {
+     "start": 7754,
+     "end": 7779,
+     "kind": "quran",
+     "refs": [
+      "quran/2:271"
+     ]
+    },
+    {
+     "start": 7804,
+     "end": 7831,
+     "kind": "quran",
+     "refs": [
+      "quran/3:31"
+     ]
+    },
+    {
+     "start": 7874,
+     "end": 7902,
+     "kind": "quran",
+     "refs": [
+      "quran/12:77"
+     ]
+    },
+    {
+     "start": 7914,
+     "end": 7950,
+     "kind": "quran",
+     "refs": [
+      "quran/27:90"
+     ]
+    },
+    {
+     "start": 8119,
+     "end": 8156,
+     "kind": "quran",
+     "refs": [
+      "quran/2:180"
+     ]
+    },
+    {
+     "start": 8868,
+     "end": 8896,
+     "kind": "quran",
+     "refs": [
+      "quran/60:1"
+     ]
+    },
+    {
+     "start": 8911,
+     "end": 8933,
+     "kind": "quran",
+     "refs": [
+      "quran/20:92"
+     ]
+    },
+    {
+     "start": 8964,
+     "end": 8984,
+     "kind": "quran",
+     "refs": [
+      "quran/57:29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09368-p2",
+   "entry": "dict/0817MajdDinFiruzabadi.QamusMuhit.JK001437/e09368-p2",
+   "found": [
+    {
+     "start": 75,
+     "end": 105,
+     "kind": "quran",
+     "refs": [
+      "quran/16:96"
+     ]
+    },
+    {
+     "start": 177,
+     "end": 202,
+     "kind": "quran",
+     "refs": [
+      "quran/2:271"
+     ]
+    },
+    {
+     "start": 1496,
+     "end": 1520,
+     "kind": "quran",
+     "refs": [
+      "quran/2:197"
+     ]
+    },
+    {
+     "start": 1521,
+     "end": 1538,
+     "kind": "quran",
+     "refs": [
+      "quran/2:106"
+     ]
+    },
+    {
+     "start": 1556,
+     "end": 1586,
+     "kind": "quran",
+     "refs": [
+      "quran/9:7"
+     ]
+    },
+    {
+     "start": 1952,
+     "end": 1969,
+     "kind": "quran",
+     "refs": [
+      "quran/9:128"
+     ]
+    },
+    {
+     "start": 1983,
+     "end": 2010,
+     "kind": "quran",
+     "refs": [
+      "quran/32:14"
+     ]
+    },
+    {
+     "start": 2036,
+     "end": 2058,
+     "kind": "quran",
+     "refs": [
+      "quran/64:16"
+     ]
+    },
+    {
+     "start": 2228,
+     "end": 2246,
+     "kind": "quran",
+     "refs": [
+      "quran/4:171"
+     ]
+    },
+    {
+     "start": 2247,
+     "end": 2269,
+     "kind": "quran",
+     "refs": [
+      "quran/8:6"
+     ]
+    },
+    {
+     "start": 2944,
+     "end": 2961,
+     "kind": "quran",
+     "refs": [
+      "quran/3:159"
+     ]
+    },
+    {
+     "start": 3008,
+     "end": 3032,
+     "kind": "quran",
+     "refs": [
+      "quran/4:22"
+     ]
+    },
+    {
+     "start": 3033,
+     "end": 3051,
+     "kind": "quran",
+     "refs": [
+      "quran/4:3"
+     ]
+    },
+    {
+     "start": 3216,
+     "end": 3236,
+     "kind": "quran",
+     "refs": [
+      "quran/7:132"
+     ]
+    },
+    {
+     "start": 3792,
+     "end": 3817,
+     "kind": "quran",
+     "refs": [
+      "quran/57:26"
+     ]
+    },
+    {
+     "start": 3831,
+     "end": 3864,
+     "kind": "quran",
+     "refs": [
+      "quran/42:3"
+     ]
+    },
+    {
+     "start": 4000,
+     "end": 4034,
+     "kind": "quran",
+     "refs": [
+      "quran/28:7"
+     ]
+    },
+    {
+     "start": 4407,
+     "end": 4428,
+     "kind": "quran",
+     "refs": [
+      "quran/6:27"
+     ]
+    },
+    {
+     "start": 6248,
+     "end": 6271,
+     "kind": "quran",
+     "refs": [
+      "quran/18:37"
+     ]
+    },
+    {
+     "start": 8366,
+     "end": 8382,
+     "kind": "quran",
+     "refs": [
+      "quran/12:29"
+     ]
+    },
+    {
+     "start": 8578,
+     "end": 8595,
+     "kind": "quran",
+     "refs": [
+      "quran/4:73"
+     ]
+    },
+    {
+     "start": 9338,
+     "end": 9356,
+     "kind": "quran",
+     "refs": [
+      "quran/36:30"
+     ]
+    }
+   ]
+  }
+ ]
+}

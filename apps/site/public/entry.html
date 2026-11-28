@@ -134,8 +134,32 @@ aside{display:grid;gap:12px;font-size:.88rem}
     var src=d.source||{};
     side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.'+
       (d.root_from==="headword"?' <br><span class="muted">لا يكتب القاموس الجذر عند كل مادة، فاستُخرج من بابها (الحرف الأخير) وفصلها (الحرف الأول) وأول كلمة فيها. وقد يخطئ هذا في مواد نادرة؛ <a href="/quality.html">اعترض</a> إن رأيت خطأ.</span>':'')+'</div>');
+    if(d.evidence)side.push('<div class="box" id="shawahid"></div>');
     side.push('<div class="box" id="sarf"><h2>الصرف</h2><span class="muted">جارٍ التحميل…</span></div>');
     document.getElementById("side").innerHTML=side.join("");
+    // The verses the entry quotes as evidence: vowelled and scanned by agents (each proven by the checker),
+    // with the poet as the entry names him and the diwan line when the site has it.
+    if(d.evidence)fetch("/api/poems").then(function(r){return r.json();}).catch(function(){return {collections:[]};}).then(function(pl){
+      var ev=d.evidence,names={},box=document.getElementById("shawahid");
+      (pl.collections||[]).forEach(function(c){names[c.id]=c.title;});
+      var link=function(ref){var m=/^poem\/([^/]+)\/([^#]+)#(\d+)$/.exec(ref);if(!m)return "";return '<a href="/poem.html?id='+encodeURIComponent("meter/"+m[1]+"/"+m[2])+'">'+esc(names[m[1]]||"الديوان")+'، البيت '+ar(m[3])+'</a>';};
+      var h='<h2>شواهد المادة من الشعر</h2>';
+      if(ev.verses.length){
+        h+=ev.verses.map(function(v){
+          return '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)">'+
+            (v.unscannable?'<p>'+esc(d.text.slice(v.start,v.end))+'</p>':'<p style="font-family:var(--f-display);font-size:1.15rem;line-height:1.9">'+esc(v.sadr)+(v.ajuz?'<br>'+esc(v.ajuz):'')+'</p>')+
+            '<p class="muted" style="font-size:.82rem">'+(v.poet?esc(v.poet)+'، ':'')+(v.meter?'البحر '+esc(v.meter):'خارج الوزن كما رُوي هنا')+
+            (v.owners===2?'، واتفق عليه وكيلان':v.owners>2?'، واتفق عليه '+ar(v.owners)+(v.owners>10?' وكيلاً':' وكلاء'):'')+(v.refs.length?'<br>في '+v.refs.map(link).join("، "):'')+'</p></div>';
+        }).join("");
+      }else{
+        var poems=ev.found.filter(function(f){return f.kind==="poem";});
+        h+='<p class="muted">لم يزن وكيلٌ شواهد هذه المادة بعد'+(poems.length?'. ووجد البحث الآلي فيها '+(poems.length===1?'بيتاً من الدواوين':ar(poems.length)+' من أبيات الدواوين')+':':'.')+'</p>'+
+          (poems.length?'<ul style="margin:4px 0 0;padding-inline-start:1.2em">'+poems.map(function(f){return '<li>'+link(f.refs[0])+'</li>';}).join("")+'</ul>':'');
+      }
+      var q=ev.found.filter(function(f){return f.kind==="quran";});
+      if(q.length)h+='<p class="muted" style="margin-top:10px;font-size:.82rem">آيات ربطها البحث الآلي بالمصحف: '+q.map(function(f){var r=f.refs[0].slice(6);return '<a href="https://tanzil.net/#'+esc(r)+'" rel="noopener">'+esc(r)+'</a>';}).join("، ")+'</p>';
+      box.innerHTML=h;
+    });
     // The root's verb forms: the class and the forms agents found in the dictionaries (each checked
     // against the entry), and the vowelled conjugation the word engine gives for them.
     var FORMNAME={I:"فَعَلَ",II:"فَعَّلَ",III:"فَاعَلَ",IV:"أَفْعَلَ",V:"تَفَعَّلَ",VI:"تَفَاعَلَ",VII:"اِنْفَعَلَ",VIII:"اِفْتَعَلَ",IX:"اِفْعَلَّ",X:"اِسْتَفْعَلَ"};

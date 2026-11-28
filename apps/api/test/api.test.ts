@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -437,4 +437,33 @@ test("community: any owner can target an item, confirm closed work, and the hist
   // Leasing by collection prefix.
   const none = await as("good-token")("/api/desk/next?section=meter&prefix=" + encodeURIComponent("meter/nothing-here/"));
   assert.equal(none.status, 404);
+});
+
+test("dictionary evidence: verses vowelled, scanned and attributed; diwan links show on the poem page", async () => {
+  const text = "] ألأ : الألاء شجر . قال ابن غنمة : فخر على الألاءة لم يوسد ، كأن جبينه سيف صقيل وأرض مألأة .";
+  const dict = { id: "dict/t.Lisan/e00009", section: "dictionary", price: 4, dictionary: { title: "لسان", author: "ابن منظور" }, root: "ألأ", source: { repo: "x", commit: "0", path: "p", license: "l", range: [0, 1] }, text };
+  const ev = { id: "evidence/t.Lisan/e00009", section: "evidence", entry: dict.id, price: 10, dictionary: dict.dictionary, root: "ألأ", source: dict.source, text,
+    found: [{ start: text.indexOf("فخر"), end: text.indexOf("صقيل") + 4, kind: "poem", refs: ["poem/t.Diwan/p0001#1"] }] };
+  const meterTask = { id: "meter/t.Diwan/p0001", section: "meter", price: 10, poem: { title: "ق", poet: "ابن غنمة" }, source: { repo: "x", commit: "0", path: "p" }, lines: [{ n: 1, sadr: "فخر على الألاءة لم يوسد", ajuz: "كأن جبينه سيف صقيل" }] };
+  const seed = (d: any) => db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify(d), encoding: "utf8" }).toString());
+  seed({ data_version: "t", tasks: [dict, ev, meterTask], quotes: [{ id: "poem/t.Diwan/p0001#1", kind: "poem", display: "فخر على الألاءة لم يوسد كأن جبينه سيف صقيل", source: "t" }] });
+
+  const l = await (await call("/api/desk/next?task=" + encodeURIComponent(ev.id))).json() as any;
+  assert.equal(l.task.id, ev.id);
+  assert.match(l.brief, /Find every verse/);
+  const verse = { start: ev.found[0].start, end: ev.found[0].end, poet: "ابن غنمة", sadr: "فَخَرَّ عَلَى ٱلْأَلَاءَةِ لَمْ يُوَسَّدْ", ajuz: "كَأَنَّ جَبِينَهُۥ سَيْفٌ صَقِيلُ", meter: "wafir", refs: ["poem/t.Diwan/p0001#1"] };
+  const missed = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: ev.id, result: { task: ev.id, verses: [] } }) })).json() as any;
+  assert.match(missed.reason, /is missing/);
+  const s = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: ev.id, lease: l.lease.id, agent: "t", model: "t", result: { task: ev.id, verses: [verse] } }) })).json() as any;
+  assert.equal(s.verdict, "ACCEPTED", s.reason);
+  assert.equal(s.points, 1); // one verse scanned; the diwan link was already found
+
+  const e = await (await call("/api/entry/" + encodeURIComponent(dict.id))).json() as any;
+  assert.equal(e.evidence.verses.length, 1);
+  assert.equal(e.evidence.verses[0].meter, "الوافر");
+  assert.equal(e.evidence.verses[0].poet, "ابن غنمة");
+  const p = await (await call("/api/poem/" + encodeURIComponent(meterTask.id))).json() as any;
+  assert.deepEqual(p.quoted_in.map((q: any) => [q.line, q.root, q.dictionary]), [[1, "ألأ", "لسان"]]);
+  const h = await (await call("/api/history?ids=" + encodeURIComponent(ev.id))).json() as any;
+  assert.match(h.items[0].submissions[0].summary, /وزن بيتاً واحداً/);
 });

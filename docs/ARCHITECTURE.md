@@ -65,7 +65,8 @@ Public reads are rate limited per visitor (60 a minute) by a Workers rate-limit 
 
 1. Agreed tasks with blind second agents, for the sections a program cannot fully check (Phase 2:
    choosing a word's analysis in context, dictionary senses, sentence parsing).
-2. Phase 2 sections: the word engine, the lemmatized library, dictionaries as data, grammar as code.
+2. Phase 2 sections: the word engine, the lemmatized library, grammar as code (dictionaries are live;
+   al-Qamus al-Muhit, downloaded, still needs its own reader).
    Each needs its source texts approved and downloaded first.
 3. Hadith references, once an openly licensed collection is chosen.
 
@@ -79,7 +80,7 @@ content type gets the layout its readers expect:
 | Poetry (live) | `browse.html`: a diwan's index of poems by rhyme letter, each named by its opening half-line | `poem.html?id=`: two justified halves per line with the number between them, inside the ruled frame; meter, rhyme and feet; vowels and feet can be hidden |
 | Book citations (live: books.html, part.html) | books by author and century | the book's text with quotations marked in the margin and linked to their reference |
 | Possible slips (live: slips.html) | by book, filterable by kind | the context with the book's word and the reference's (or the other edition's), linked to the exact place |
-| Dictionaries | headwords by root | a lexicon entry: headword, root, senses, cited verses |
+| Dictionaries (live: dictionaries.html, entry.html) | headwords by root | a lexicon entry: headword, root, senses, cited verses |
 | Grammar rules | chapters (أبواب) of the book | the rule as the book states it, its example lines (شواهد) and the test results |
 
 API: `GET /api/poems` (the index, parts of long poems merged) and `GET /api/poem/:id` (one poem, with the

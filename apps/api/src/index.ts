@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -807,6 +807,33 @@ async function history(env: Env, ids: string[]) {
   return { items };
 }
 
+/**
+ * Verses with two attributions: a diwan line that an accepted dictionary-evidence result gives to another
+ * poet, by the name the dictionary uses just before it («قال النابغة» before a line in al-Mutanabbi's diwan).
+ */
+async function attributions(env: Env) {
+  const rows = (await env.DB.prepare("SELECT s.task_id, s.owner, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'evidence' AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 500").all<any>()).results;
+  const poets = new Map<string, string>(), out: any[] = [], seen = new Set<string>();
+  for (const r of rows) {
+    const task = JSON.parse(r.payload);
+    for (const v of JSON.parse(r.output ?? "{}").verses ?? []) {
+      if (!v.poet || !v.refs?.length) continue;
+      for (const ref of v.refs) {
+        const poemTask = "meter/" + ref.split("#")[0].slice("poem/".length);
+        if (!poets.has(poemTask)) {
+          const pt = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? OR instr(id, ?) = 1 LIMIT 1").bind(poemTask, poemTask + "-c").first<{ payload: string }>();
+          poets.set(poemTask, pt ? JSON.parse(pt.payload).poem?.poet ?? "" : "");
+        }
+        const diwanPoet = poets.get(poemTask)!;
+        if (!diwanPoet || samePoet(v.poet, diwanPoet) || seen.has(ref + v.poet)) continue;
+        seen.add(ref + v.poet);
+        out.push({ ref, poem: poemTask, diwan_poet: diwanPoet, named: v.poet, by: task.dictionary?.title, entry: task.entry, root: task.root, text: task.text.slice(v.start, v.end).replace(/%/g, " ").replace(/ +/g, " ").trim() });
+      }
+    }
+  }
+  return { lines: out };
+}
+
 async function release(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -1114,6 +1141,7 @@ export default {
       const lm = p.match(/^\/api\/lemma\/(.+)$/);
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });

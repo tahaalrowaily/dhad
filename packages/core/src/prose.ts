@@ -97,3 +97,35 @@ export function glossFrom(t: any) {
   const { id, section, price, ...rest } = t;
   return { ...rest, id: id.replace(/^meter\//, "gloss/"), section: "gloss" as const, price: 10 };
 }
+
+// Poets by the names books call them (كنية، لقب، اسم), for telling a second attribution from the same poet.
+export const POET_NAMES: Record<string, string[]> = {
+  "المتنبي": ["المتنبي", "ابو الطيب", "ابي الطيب", "احمد بن الحسين"],
+  "أبو تمام": ["ابو تمام", "ابي تمام", "الطائي", "حبيب بن اوس"],
+  "البحتري": ["البحتري", "ابو عبادة", "ابي عبادة", "الوليد بن عبيد"],
+  "أبو فراس الحمداني": ["ابو فراس", "ابي فراس", "الحمداني"],
+  "أبو العتاهية": ["ابو العتاهية", "ابي العتاهية"],
+  "الإمام الشافعي": ["الشافعي"],
+  "ابن زيدون": ["ابن زيدون"],
+};
+const GENERIC = /^(الشاعر|اخر|الاخر|بعضهم|القائل|رجل|بعض|الراجز|الاول|ايضا|فيه|في|له|لي)$/;
+
+/** The poet a book names just before a quotation («قال النابغة :»), or null if it names none or a generic one. */
+export function poetNamed(before: string): string | null {
+  // «قال النابغة :» or «قال أبو نواس (من الطويل):» right before the quotation: the colon must be there.
+  const raw = before.replace(/~~|#/g, " ").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ");
+  const m = /(?:^|\s)(?:قال|وقال|أنشد|وأنشد|أنشدنا|أنشدني|لقول|كقول)\s+([^:،.؛]{2,40}?)\s*:\s*$/.exec(raw);
+  if (!m) return null;
+  const ws = matchKey(m[1]).split(" ").filter((w) => !/^(يصف|يمدح|يهجو|يرثي|رحمه|الله|تعالي|تعالى)$/.test(w));
+  if (!ws.length || ws.length > 4 || GENERIC.test(ws[0])) return null;
+  if (/^ف/.test(ws[0]) && ws[0].length > 3) return null; // «فأحسن»، «فأحال»: the book goes on talking
+  // Commentary, not a name: «هذا المعنى أيضاً»، «أخذه»، «قوله».
+  if (ws.some((w) => /^(هذا|هذه|ذلك|في|ما|اذا|اخذ|اخذه|قوله|وقوله|المعني|المعنى|ايضا|فيه|منه|لا|ان|قد|كما|حين|لما|بعد|قبل|يقول)$/.test(w))) return null;
+  return ws.join(" ");
+}
+
+/** Is this name one of the poet's names? */
+export function samePoet(named: string, poet: string): boolean {
+  const n = matchKey(named).replace(/ /g, ""), names = (POET_NAMES[poet] ?? [poet]).map((x) => matchKey(x).replace(/ /g, ""));
+  return names.some((x) => n.includes(x) || x.includes(n));
+}

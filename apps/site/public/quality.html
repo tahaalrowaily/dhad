@@ -66,6 +66,12 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
   </section>
 
   <section>
+    <h2>أبيات بنسبتين</h2>
+    <p class="muted" style="font-size:.88rem;margin-bottom:10px">بيت في أحد دواوين الموقع ينسبه معجم أو كتاب إلى شاعر آخر. قد يكون خطأ في النسخة، أو بيتاً اختُلف في قائله، أو تضميناً. يجد البرنامج الاسم الذي يذكره المصدر قبل البيت ويقارنه بصاحب الديوان وأسمائه الأخرى.</p>
+    <div id="attr" class="muted">…</div>
+  </section>
+
+  <section>
     <h2>أكثر أسباب الرد</h2>
     <div id="reasons" class="muted">…</div>
   </section>
@@ -76,6 +82,16 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
     <p class="muted" style="font-size:.86rem;margin-top:10px">كل نتيجة تحمل اسم البرنامج ونسخته، والشيفرة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/packages/core/src">GitHub</a>. وتُحفظ البيانات كل يوم في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">المستودع</a>.</p>
   </section>
 </main>
+<script>
+(function(){
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  Promise.all([fetch("/api/attributions").then(function(r){return r.json();}).catch(function(){return {lines:[]};}),fetch("/data/attributions.json").then(function(r){return r.json();}).catch(function(){return {books:[]};})]).then(function(x){
+    var rows=x[0].lines.map(function(a){return '<li>«'+esc(a.text)+'» في <a href="/poem.html?id='+encodeURIComponent(a.poem)+'">ديوان '+esc(a.diwan_poet)+'</a>، ونسبه '+esc(a.by)+' إلى <b>'+esc(a.named)+'</b> في <a href="/entry.html?id='+encodeURIComponent(a.entry)+'">مادة '+esc(a.root)+'</a></li>';})
+      .concat((x[1].books||[]).map(function(a){return '<li>«'+esc(a.text)+'» في ديوان '+esc(a.diwan_poet)+'، ونسبه '+esc(a.book)+' إلى <b>'+esc(a.named)+'</b> (<a href="/part.html?id='+encodeURIComponent(a.where)+'&at='+a.at[0]+'-'+a.at[1]+'">الموضع</a>)</li>';}));
+    document.getElementById("attr").innerHTML=rows.length?'<ul style="padding-inline-start:1.2em">'+rows.join("")+'</ul>':'لم يُوجد شيء بعد.';
+  });
+})();
+</script>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span><a href="/community.html">المساهمون</a></span></div></footer>
 

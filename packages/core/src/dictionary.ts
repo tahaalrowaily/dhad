@@ -38,7 +38,8 @@ const WEAK = /[اويىءأإآؤئة]/g;
  * hamza change shape or drop out in derivation, so they are not required.
  */
 export function carriesRoot(word: string, root: string): boolean {
-  const strong = [...matchKey(root).replace(/ /g, "").replace(WEAK, "")];
+  // A doubled root's repeated letter may be written once (حبب in حبيك، مدد in مدّ).
+  const strong = [...matchKey(root).replace(/ /g, "").replace(WEAK, "").replace(/(.)\1+/g, "$1")];
   const w = matchKey(word).replace(/ /g, "");
   let i = 0;
   for (const ch of w) if (ch === strong[i]) i++;

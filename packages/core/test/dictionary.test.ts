@@ -46,3 +46,10 @@ test("roots: strong letters in order; weak letters and hamza may change", () => 
 test("entry text drops page markers and joins continued lines", () => {
   assert.equal(entryText("# ] بثأ : بثاء موضع PageV01P002 معروف\n~~أنشد ms12 بنفسي\n# وقال"), "] بثأ : بثاء موضع معروف أنشد بنفسي\nوقال");
 });
+
+test("a doubled root's repeated letter may be written once", async () => {
+  const { carriesRoot } = await import("../src/index.ts");
+  assert.ok(carriesRoot("حبيك", "حبب"));
+  assert.ok(carriesRoot("مد", "مدد"));
+  assert.ok(!carriesRoot("حلو", "حبب"));
+});

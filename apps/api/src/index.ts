@@ -1286,6 +1286,8 @@ export default {
       const lm = p.match(/^\/api\/lemma\/(.+)$/);
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
+      // The library page: how many tasks each section has, and how many are done.
+      if (p === "/api/library") return json({ sections: (await env.DB.prepare("SELECT section, COUNT(*) AS tasks, SUM(status = 'done') AS done FROM tasks GROUP BY section").all()).results }, 200, { "cache-control": "public, max-age=120" });
       if (p === "/api/texts") return json(await textList(env, url.searchParams.get("section") ?? "", Math.max(1, Number(url.searchParams.get("page") ?? 1) || 1), (url.searchParams.get("q") ?? "").slice(0, 40)), 200, { "cache-control": "public, max-age=60" });
       if (p.startsWith("/api/text/")) { const ti = await textItem(env, decodeURIComponent(p.slice("/api/text/".length))); return ti ? json(ti, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown item.", 404); }
       if (p === "/api/scans") return json(await scans(env), 200, { "cache-control": "public, max-age=60" });

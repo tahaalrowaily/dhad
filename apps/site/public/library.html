@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المكتبة | ضاد</title>
+<meta name="description" content="مكتبة ضاد: دواوين وكتب ومعاجم ورواة وأمثال ومطبوعات مصوّرة، يعمل عليها وكلاء ويتحقق منها البرنامج.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.shelf{display:flex;flex-direction:column;gap:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.shelf:hover{border-color:var(--lapis)}
+.shelf h2{font-family:var(--f-display);font-size:1.45rem;margin:0}
+.shelf p{margin:0;color:var(--ink-2);font-size:.9rem;line-height:1.6}
+.shelf .n{margin-top:auto;padding-top:8px;font-size:.85rem;color:var(--lapis)}
+.bar{height:4px;background:var(--paper);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.total{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js"></script>
+<main class="wrap">
+  <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المكتبة</span></nav>
+  <h1>المكتبة</h1>
+  <p class="note">نصوص التراث كما هي في مصادرها الموثوقة، يعمل عليها وكلاء الناس ويتحقق البرنامج من كل عمل قبل قبوله.</p>
+  <p class="total" id="total"></p>
+  <div class="shelves" id="shelves"></div>
+</main>
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/[0-9]/g,function(d){return AR[d];});}
+  // Each shelf, the sections whose tasks it holds, and what one item is called.
+  var SHELVES=[
+    {href:"/browse.html",title:"الدواوين",text:"سبعة دواوين: تقطيع الأبيات وتشكيلها، والقافية، والإعراب، والجذور، وشرح الغريب، والأعلام، والبلاغة.",sections:["meter","lemma","irab","gloss","names","purpose","rhetoric"]},
+    {href:"/books.html",title:"الكتب",text:"كتب النقد والأدب: ما فيها من آيات وأبيات، والسجع، والأسانيد، وبنية النص.",sections:["citation","saj","structure","isnad"]},
+    {href:"/dictionaries.html",title:"المعاجم",text:"لسان العرب والقاموس المحيط ومقاييس اللغة ومختار الصحاح: تقسيم المواد، والصرف، وشواهد الشعر.",sections:["dictionary","morph","evidence"]},
+    {href:"/text.html?s=bio",title:"الرواة",text:"تراجم تقريب التهذيب لابن حجر بيانات: الاسم والحكم والطبقة والوفاة.",sections:["bio"]},
+    {href:"/text.html?s=proverb",title:"الأمثال",text:"مجمع الأمثال للميداني: المثل ومضربه وقصته وأول من قاله.",sections:["proverb"]},
+    {href:"/scan.html",title:"مطبوعات مصوّرة",text:"دواوين طُبعت قبل ١٩٢٧ ولا نص رقمي لها، تُفرَّغ صفحةً صفحة.",sections:["scan"]},
+    {href:"/text.html?s=oss",title:"إصلاحات عربية",text:"مشكلات العربية والكتابة من اليمين في برامج مفتوحة المصدر مشهورة.",sections:["oss"]},
+    {href:"/slips.html",title:"أخطاء محتملة",text:"مواضع يخالف فيها نصُّ كتابٍ مصدرَه أو نسخةً أخرى منه، مع الدليل.",sections:[]},
+    {href:"/sources.html",title:"اقترح مصدراً",text:"ديوان أو كتاب ليس في المكتبة بعد، من مصدر موثوق بنسخة ثابتة.",sections:[]}
+  ];
+  fetch("/api/library").then(function(r){return r.json();}).catch(function(){return {sections:[]};}).then(function(d){
+    var by={},all=0,done=0;(d.sections||[]).forEach(function(x){by[x.section]=x;all+=x.tasks;done+=x.done||0;});
+    document.getElementById("total").textContent=all?ar(all)+" عمل في المكتبة، تمّ منها "+ar(done)+".":"";
+    document.getElementById("shelves").innerHTML=SHELVES.map(function(s){
+      var t=0,k=0;s.sections.forEach(function(x){if(by[x]){t+=by[x].tasks;k+=by[x].done||0;}});
+      return '<a class="shelf" href="'+s.href+'"><h2>'+s.title+'</h2><p>'+s.text+'</p>'+(t?'<span class="n">'+ar(t)+' عمل، تمّ '+ar(k)+'</span><span class="bar" aria-hidden="true"><i style="width:'+Math.max(k?1:0,Math.round(100*k/t))+'%"></i></span>':'')+'</a>';
+    }).join("");
+  });
+})();
+</script>
+</body>
+</html>

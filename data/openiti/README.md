@@ -144,3 +144,12 @@ node tools/openiti-meter-tasks.ts <downloaded file> --repo OpenITI/0375AH \
   --path data/0354Mutanabbi/0354Mutanabbi.Diwan/0354Mutanabbi.Diwan.JK007610-ara1.completed \
   --poet "المتنبي" --title "ديوان المتنبي" --license "CC BY-NC-SA 4.0" > data/openiti/0354Mutanabbi.Diwan.JK007610.meter-tasks.json
 ```
+
+## Later diwans (2026-11-29)
+
+15 more diwans from 700 AH to 1364 AH, from Safi al-Din al-Hilli and Ibn Nubata to Abd al-Ghani al-Nabulusi,
+Haydar al-Hilli, Ibrahim al-Yaziji and Ma'ruf al-Rusafi (`node tools/import-diwans.ts <list>`). Poets who
+died after 1375 AH (1956) are left out, since their work may still be under copyright. Editions that do
+not mark their verses (the Hindawi diwans of al-Barudi, Shawqi, al-Jarim, Ali Mahmud Taha and others, and
+the scrambled al-Shamela copy of Shawqi) are left out until a reader for them is written. Their task
+texts are in the release `texts-2` (`data/texts/`).

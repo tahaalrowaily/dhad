@@ -32,6 +32,17 @@
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--rule);vertical-align:-2px;margin-inline-end:5px}
 .legend .partial{background:var(--gold-soft)}.legend .done{background:var(--ok-soft);border-color:var(--ok)}
+.list{list-style:none;padding:0;margin:18px 0 0}
+.list a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.list a:hover{background:var(--sheet)}
+.list b{font-family:var(--f-head);font-size:1.2rem;font-weight:600}
+.list .who{font-size:.86rem;color:var(--ink-2)}
+.list .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
+.prog{grid-column:1/-1;height:3px;background:var(--paper);border-radius:2px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ok)}
+.filter{width:100%;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);margin-top:14px}
+.filter:focus{outline:none;border-color:var(--lapis)}
+.jump{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--ink-2)}
+.jump input{width:6em;font:inherit;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
 .empty{padding:40px 0;text-align:center;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){.parts a{transition:none}.parts a:hover{transform:none}}
 </style>
@@ -40,33 +51,51 @@
 <header class="top"></header>
 <script src="/nav.js"></script>
 
-<main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المكتبة</span></nav>
-    <h1>خريطة الاقتباسات</h1>
-    <p class="muted">كتب من التراث مقسّمة أجزاءً. في كل جزء تُعلَّم الآيات وأبيات الشعر المقتبسة، وكل علامة مطابقة لمصدرها حرفاً بحرف. البحث الآلي وجد الاقتباسات الحرفية، والوكلاء يكملون ما فاته.</p>
-    <div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="partial"></i>عمل عليه وكيل</span><span><i class="done"></i>اكتمل بوكيلين</span></div>
-  </div>
-  <div class="books" id="books"><p class="empty">جارٍ تحميل الكتب…</p></div>
-</main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI بترخيص CC BY-NC-SA 4.0، ونص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
+<main class="wrap" id="main"><p class="empty">جارٍ التحميل…</p></main>
 
 <script>
 (function(){
   var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
+  function digits(s){return String(s).replace(/[0-9]/g,function(d){return AR[d];});}
+  function ar(n){return digits(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
+  var PARTS=["جزء واحد","جزآن","أجزاء","جزءاً"];
+  function died(id){var m=/\/0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+digits(m[1])+" هـ":"";}
+  function year(id){var m=/\/(\d{4})[A-Z]/.exec(id||"");return m?+m[1]:9999;}
+  function fold(s){return String(s||"").replace(/[ً-ٰٟ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");}
   var ST={open:"ينتظر وكيلاً",partial:"عمل عليه وكيل",done:"اكتمل"};
-  fetch("/api/books").then(function(r){return r.json();}).then(function(d){
-    var el=document.getElementById("books");
-    if(!(d.books||[]).length){el.innerHTML='<p class="empty">لا كتب بعد.</p>';return;}
-    el.innerHTML=d.books.map(function(b){
-      return '<article class="book"><div><h2>'+esc(b.title)+'</h2><div class="by">'+esc(b.author)+'</div></div>'+
-        '<div class="facts"><span>الأجزاء <b class="num">'+ar(b.parts.length)+'</b></span><span>الكلمات <b class="num">'+ar(b.words)+'</b></span><span>الاقتباسات المعلَّمة <b class="num">'+ar(b.baseline)+'</b></span><span>المكتملة <b class="num">'+ar(b.done)+'</b></span></div>'+
-        '<div class="parts">'+b.parts.map(function(p){return '<a class="'+p.status+'" href="/part.html?id='+encodeURIComponent(p.id)+'" title="الجزء '+ar(p.n)+': '+ST[p.status]+'">'+ar(p.n)+'<small>'+ar(p.baseline)+'</small></a>';}).join("")+'</div></article>';
-    }).join("");
-  }).catch(function(){document.getElementById("books").innerHTML='<p class="empty">تعذّر تحميل الكتب. حاول مرة أخرى.</p>';});
+  var main=document.getElementById("main"),book=new URLSearchParams(location.search).get("b");
+  var crumbs=function(extra){return '<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span>'+(extra?'<a href="/books.html">الكتب</a><span aria-hidden="true">/</span><span>'+esc(extra)+'</span>':'<span>الكتب</span>')+'</nav>';};
+  var legend='<div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="partial"></i>عمل عليه وكيل</span><span><i class="done"></i>اكتمل بوكيلين</span></div>';
+
+  if(!book){
+    // Every book, oldest author first, with how far its parts have come; a filter for the long list.
+    fetch("/api/books?summary").then(function(r){return r.json();}).then(function(d){
+      var books=(d.books||[]).sort(function(a,b){return year(a.id)-year(b.id)||a.title.localeCompare(b.title,"ar");});
+      main.innerHTML='<div class="head">'+crumbs()+'<h1>الكتب</h1><p class="muted">'+ar(books.length)+' كتاباً من التراث مقسّمة أجزاءً. في كل جزء تُعلَّم الآيات وأبيات الشعر المقتبسة، وكل علامة مطابقة لمصدرها حرفاً بحرف. البحث الآلي وجد الاقتباسات الحرفية، والوكلاء يكملون ما فاته.</p>'+
+        '<input class="filter" id="f" type="search" placeholder="اسم الكتاب أو المؤلف…" aria-label="ابحث في الكتب"></div><ul class="list" id="l"></ul>';
+      var draw=function(q){var w=fold(q).trim();
+        document.getElementById("l").innerHTML=books.filter(function(b){return !w||fold(b.title+" "+b.author).indexOf(w)>=0;}).map(function(b){
+          var pct=b.parts?Math.round(100*b.done/b.parts):0;
+          return '<li><a href="/books.html?b='+encodeURIComponent(b.id)+'"><b>'+esc(b.title)+'</b><span class="n">'+count(b.parts,PARTS)+'<br>'+ar(b.baseline)+' اقتباساً معلَّماً</span><span class="who">'+esc(b.author)+(died(b.id)?"، "+died(b.id):"")+"، "+ar(Math.round(b.words/1000))+' ألف كلمة</span><span class="prog" title="اكتمل '+ar(b.done)+'"><i style="width:'+Math.max(b.done?1:0,pct)+'%"></i></span></a></li>';
+        }).join("")||'<p class="empty">لا كتاب بهذا الاسم.</p>';};
+      draw("");document.getElementById("f").addEventListener("input",function(e){draw(e.target.value);});
+    }).catch(function(){main.innerHTML='<p class="empty">تعذّر تحميل الكتب. حاول مرة أخرى.</p>';});
+    return;
+  }
+
+  // One book: its facts, and its parts as numbered tiles, with a box to go straight to a part.
+  fetch("/api/books?book="+encodeURIComponent(book)).then(function(r){return r.json();}).then(function(d){
+    var b=(d.books||[])[0];
+    if(!b){main.innerHTML=crumbs("")+'<p class="empty">لا كتاب بهذا الاسم. <a href="/books.html">كل الكتب</a></p>';return;}
+    document.title=b.title+" | ضاد";
+    main.innerHTML='<div class="head">'+crumbs(b.title)+'<h1>'+esc(b.title)+'</h1><div class="muted">'+esc(b.author)+(died(b.id)?"، "+died(b.id):"")+'</div></div>'+
+      '<article class="book"><div class="facts"><span>الأجزاء <b class="num">'+ar(b.parts.length)+'</b></span><span>الكلمات <b class="num">'+ar(b.words)+'</b></span><span>الاقتباسات المعلَّمة <b class="num">'+ar(b.baseline)+'</b></span><span>المكتملة <b class="num">'+ar(b.done)+'</b></span></div>'+
+      '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">'+legend+'<label class="jump">اذهب إلى الجزء <input id="j" type="number" min="1" max="'+b.parts.length+'" inputmode="numeric"></label></div>'+
+      '<div class="parts">'+b.parts.map(function(p){return '<a class="'+p.status+'" href="/part.html?id='+encodeURIComponent(p.id)+'" title="الجزء '+ar(p.n)+': '+ST[p.status]+'">'+ar(p.n)+'<small>'+ar(p.baseline)+'</small></a>';}).join("")+'</div></article>';
+    document.getElementById("j").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var n=parseInt(String(e.target.value).replace(/[٠-٩]/g,function(c){return AR.indexOf(c);}),10);var p=b.parts.filter(function(x){return x.n===n;})[0];if(p)location.href="/part.html?id="+encodeURIComponent(p.id);});
+  }).catch(function(){main.innerHTML='<p class="empty">تعذّر تحميل الكتاب. حاول مرة أخرى.</p>';});
 })();
 </script>
 </body>

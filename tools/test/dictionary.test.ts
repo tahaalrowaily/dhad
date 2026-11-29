@@ -72,3 +72,10 @@ test("heading-marked dictionaries: plain, spaced and bracketed roots; chapter ti
   // The entry starts after its heading line.
   assert.equal(entryText(text.slice(e[1].start, e[1].end)), "لا أفعله أبد الآباد طويل الآباد");
 });
+
+test("Ibn Sida's al-Muhkam: a root named in letter words, and its other orders after «مقلوبه»", () => {
+  const text = ["#META#Header#End#", "### | العين والكاف والزاي", "# عكز: العكاز عصا في أسفلها زج", "### | مقلوبه: (ك ع ز)", "# كعز الشيء جمعه", "### | ومن خفيف هذا الباب", "# كلام", "### | العين والضاد والراء", "# عضر حي من اليمن"].join("\n");
+  const e = findEntries(text, "muhkam");
+  assert.deepEqual(e.map((x) => x.root), ["عكز", "كعز", "عضر"]);
+  assert.equal(entryText(text.slice(e[1].start, e[1].end)), "كعز الشيء جمعه"); // a chapter note ends it
+});

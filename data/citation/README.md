@@ -53,3 +53,13 @@ often, is marked as the likely slip. Long stretches present in only one edition 
 | الموازنة | [Sham19Y0026183](https://github.com/OpenITI/0375AH/blob/16ef2958043f734f4296c596e254846e4a33c3e1/data/0370AbuQasimAmidi/0370AbuQasimAmidi.Muwazana/0370AbuQasimAmidi.Muwazana.Sham19Y0026183-ara1.mARkdown) | `16ef295804` | 41 |
 | الوساطة | [Shamela0000489](https://github.com/OpenITI/0400AH/blob/5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29/data/0392IbnCabdCazizJurjani/0392IbnCabdCazizJurjani.Wisata/0392IbnCabdCazizJurjani.Wisata.Shamela0000489-ara1) | `5bb6966d8d` | 1 |
 | أبو الطيب المتنبي وما له وما عليه | no second edition in OpenITI | | |
+
+## More books (2026-11-29)
+
+18 more books, listed in `books.json`: Sibawayh's al-Kitab, Ibn al-Sarraj's al-Usul, al-Jahiz's al-Hayawan
+and al-Bukhala, Ibn al-Mu'tazz's al-Badi', al-Tawhidi's al-Imta' wa-l-Mu'anasa, Ibn Sida's al-Mukhassas,
+Ibn Abd al-Barr's Bahjat al-Majalis, Ibn Sinan's Sirr al-Fasaha, Yaqut's Mu'jam al-Buldan, Ibn Khallikan's
+Wafayat al-A'yan, Ibn Aqil's commentary on the Alfiyya, Ibn Battuta's Rihla, Ibn Khaldun's history with
+the Muqaddima, al-Suyuti's al-Muzhir and Sharh Shawahid al-Mughni, and al-Baghdadi's Khizanat al-Adab and
+Sharh Abyat Mughni al-Labib: 2,343 parts, each also cut into rhymed-prose, structure and narrator-chain
+tasks. Their texts are in the release `texts-3`.

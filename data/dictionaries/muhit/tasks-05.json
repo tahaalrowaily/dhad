@@ -1,0 +1,3932 @@
+{
+ "data_version": "OpenITI/0400AH@5bb6966",
+ "tasks": [
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04040",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أدر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2121372,
+     2121414
+    ]
+   },
+   "text": "الأدر: المنتفخ الخصيتين، والفعل أدر يأد"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04041",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رأد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2121425,
+     2121486
+    ]
+   },
+   "text": "را، وهي الأدرة والأدرة. والمادير: هم الأدر، والقياس مئدار."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04042",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "درى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2121496,
+     2122261
+    ]
+   },
+   "text": "درى: علم. وفعل ذاك من غير درية. ويقولون: لا أدر. وكان ذلك قبل دريي بكذا: أي قبل دريتي - على وزن صليي -. وادرى الرجل: إذا ختل، ودرى: مثله. والدرية: ناقة أو بقرة يسيبها الصائد ليأنس الصيد بها ثم يرمي ويختل، ودريت الصيد وداريته، ومنه أخذ مداراة الناس، وادريت غفلته. وهي - أيضا -: شيء من أدم يتعلم عليه الطعان كالحلقة. وادريت درية من الإبل: وهي السيقة والذريعة.\nوقوس درية أشد الذرى: أي ملتوية، وأدريتها.\nوادرى بنو فلان بني فلان: اعتمدوهم بالعداوة والغارة والغزو. وتدريت فلانا في طريق كذا: أي تحريته في ممره. والمدري: المحتقر. والمدرى للنساء: معروف، ويشبه به قرون الثور، وهي المدراة والمداري، والمدرية: لغة فيه.\nودرى فلان شعره تدرية: رجله. وادرت المرأة تدري: أي سرحت شعرها. وتدرى الرجل: امتشط.\nوالمدريان: طبيا الشاة.\nوالمدراة: اسم واد للعرب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04043",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "درأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2122271,
+     2123555
+    ]
+   },
+   "text": "الدرء: العوج في كل شيء تصلب إقامته، درأ العود دروءا ودرءا. وبئر ذات درء: أي ذات طائق.\nوطريق ذو دروء: أي فيه كسور. ودرء كل شيء: حيده. وفلان ذو تدرإ في الحرب: أي ذو منعة وقوة على أعدائه.\nودرأت فلانا عني: دفعته. واللهم إني أدرأ بك في نحره. ودرأت الحذ: أسقطته، وفي الحديث: \" ادرأوا الحدود بالشبهات \".\nوكان بين القوم درء وتدارؤ: أي اختلاف واعوجاج، من قوله عزوجل: \" فادارأتم فيها \". ودارأته: كاتمته ما في نفسي.\nوهو يدارئه: أي ينازعه. ودرأ علينا درءا ودرءة: أي طلع وخرج مفاجأة. ودرأى علينا الماشية: هجمت. والدريء: الجريء. والدرءآن: الذي يدرأ عليك أي يطرأ. والدارئ: الغريب، وقوم درءاء. وأدرأت الناقة بضرعها؛ وهي مدرئ: إذا أرخت ضرعها عند النتاج. ودرأ البعير فهو دارئ: إذا ورم ظهره وظهرت غدته. ودرأت الغدة. وإبل بها درأة ودروء. ورجل مدروء: مطعون، ودارئ: نحوه.\nوتقرأ: كوكب دريء - على فعيل -: أي كأنه يخرج نفسه من السماء، من درأ درؤا. ودرأت النار: أضاءت. والدراري: الكواكب اللآتي تدرأ فتقتحم اقتحام القمر. وهو دريء القوم: أي كبيرهم.\nوتدرأ: اسم موضع. وسال الوادي درءا ودرءا: أي من غير مطر أرضه، ودروءا: كذلك. ودرأ الوادي: دفع بالسيل من مكان آخر. والدارئ: الوادي. ودرأت الوسادة: بسطتها. ودرأت وضين الناقة: شددته وبسطته على الأرض. وادارأت للصيد: اتخذت دريئة؛ فهمزه. والدريئة: السترة أيضا. وادرأ بنو فلان بفلان: أي نصبوه للغرض والخصومة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04044",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رأد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2123565,
+     2123941
+    ]
+   },
+   "text": "رأد الضحى: ارتفاعه، وقد ترأد ورأد. ويقال: رائد الضحى. والرأد: أصل اللحي؛ وكذلك الرؤد، والجميع الأرآد. وترأدت الحية: اهتزت في انسيابها وارتفاعها. وكذلك الجارية تترأد في مشيتها.\nوالرؤد: الغصن الناعم الرطب. وامرأة رؤدة، ورؤد شبابها، ورأدة.\nوترأدت في قيامي ترؤدا شديدا. وكذلك إذا أخذته رعدة. وذهبنا في رأد الأرض: أي في خلائها.\nوالرئد: الترب والصديق، والجميع الأرآد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04045",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ريد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2123951,
+     2125165
+    ]
+   },
+   "text": "الريد: الحيد من حيود الجبل، وجمعه ريود. والريد: الأمر الذي تريده وتزاوله. وراودته عن هذا: أي زاولته.\nوأردته بكل ريدة: أي بكل إرادة. وراد يرود: أي جاء وذهب. وهو رائد الوساد: أي قلق لا يطمئن. ورويد: تصغير رود؛ من غير أن يستعمل الرود، وهو بمعنى الوعيد؛ وينصب بلا تنوين.\nوبمعنى المهلة؛ وينصب وينون. ويقولون: أرود: في معنى رويد. والرود: الاسم من الإرواد، وهو تكبير رويد.\nوالرويداء: الرويد من المشي.\nوما في الأرض رويداء: أي رفق، ولا رويدية: أي هوادة؛ ولا رودة. وأرودني حتى ألحقك: أي انتظرني.\nوالإرادة: أصلها الواو، وتقول: راودته على فعل كذا: أي أردته. والريدة: مصدر الإرادة والارتياد والرود. والإرادة: التمكث عن حاجتك حتى تكاد تفوتك، وأصله من أرود إروادا: إذا تمكث.\nوالرود: مصدر الرائد وهو المبعوث في طلب الكلاأو غيره، وكذلك الراد. وفي المثل: \" لا يكذب الرائد أهله \".\nورائد الرحى: يدها ومقبضها؛ سمي لرودانها أي دورانها. والرودان: الذهاب والمجيء، راد يرود رودانا ومرودا.\nورادت المرأة ترود: إذا كانت تختلف إلى بيوت جاراتها، فهي رادة ورؤودة. والمرود - بالكسر -: الآري؛ لأنها ترود حوله. ومراود البكرة: حدائدها. ومرود البازي والمهر. ومرود الكحل: الملمول. وزائد العين: عوارها. والرادة: السهلة من الرياح وغيرها. ورائد الضحى: بمعنى رأد الضحى.\nورائد الموت ورياده."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04046",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ورد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2125175,
+     2125830
+    ]
+   },
+   "text": "الورد: معروف. ونور كل شجرة: ورد. ووردت الشجرة. ووردت المرأة خدها: عالجته بالورد. والورد: صوفة مصبوغة تلون بها الخدود. وليلة وردة: حمراء الطرفين. والورد: لون يضرب إلى صفرة حسنة؛ والأنثى وردة. وقد ورد ورودة، وايراد يوراد: لغة.\nوالورد: الجريء، رجل ورد ومتورد. والأسد الورد: الذي يتورد على أقرانه أي يقدم عليهم. وقوم وراد. وأبو الورد: كنية الذكر. وورد: حصن من حجارة حمر وبلق. والورد: من أسماء الحمى، ورد الرجل؛ فهو مورود: محموم ووقت يوم الورود. واسم من: ورد يوم الورد. وما ورد من جماعة الطير فهو ورد.\nوقوله عزوجل: \" ونسوق المجرمين إلى جهنم وردا \" أي عطاشا.\nوقوله عز وجل: \" فأرسلوا واردهم \" أي ساقيهم. والوردة: الورد. والمورد: القوم الوا"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04047",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ردو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2125840,
+     2126181
+    ]
+   },
+   "text": "ن الماء.\nوالوريدان: عرقان مكتنفا صفقي العنق مما يلي مقدمه. ويقال للغضبان: انتفخ وريداه. والجميع الأوردة والورد.\nوأرنبة واردة: إذا كانت مقبلة على السبلة. وشفة واردة: مسترخية. وفي وجهه موارد: أي غضون.\nوشعر وارد: طويل، وكل طويل وارد. والإيراد من سير الخيل: ما دون الجري، أوردوا خيلهم.\nواستوردني فلان بكذا: أي ائتمنني به ولزمني."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04048",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ردأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2126191,
+     2126805
+    ]
+   },
+   "text": "الردءة - مهموزة -: من قولهم ردأته بكذا: أي جعلته قوة له وعمادا تردؤه به. وأردأت فلانا: أعنته وصرت له ردءا أي معينا. وترادأوا: تعاونوا.\nوالردء: العدل الثقيل، وجمعه أرداء - بوزن أدراع -. وأردأ هذا الأمر على غيره - مهموز -: أي زاد، ومنهم من يلينه. وأردأت الستر: أرخيته، والحائط: دعمته بخشب أو بناء، وكذلك ردأته.\nوأردأ الشيخ إلى الوسادة: أسند ظهره إليه. وأردأت إلى قوله: سكنت إليه. والراعي يردأ الإبل: أي يحسن القيام عليها.\nوردأوا علينا ردءا: وهو أن يتحمل قوم على إبل ثم يردأوا على قوم آخرين ليتحقلوا. لم والرداءة: مصدر الشيء الرديء، ردؤ يردؤ. وهو مردئ: إذا فعل رديئا، وإذا أصاب شيئا رديئا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04049",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ردى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2126815,
+     2127893
+    ]
+   },
+   "text": "الردى: الهلاك، وقد ردي فهو رد، وأرداه الله؛ من قوله عزوجل: \" تالله إن كدت لتردين \". والتردي في مهواة: التهور فيها. والمتردية في القرآن: منه.\nوردي من رأس الجبل وفي الركية: تردئ فيها. والرداء: معروف، ومنه التردي والارتداء، وفلان غمر الرداء: أي واسع المعروف. والسيف أيضا.\nوالرداء: الذين، من قولهم: فلان خفيف الرداء: أي لا دين عليه. ويقولون: لبست رداءتي - بالهاء -: أي ردائي، ومرداتي أيضا.\nوامرأة هيفاء المردى: أي ضامرة الموشح.\nوالردي: الرديان في الإقبال والإدبار. والخيل تردي، وأرديتها أنا. والجواري يردين، وكذلك الغراب. وأن تردي بصخرة أو شيء صلب حائطا.\nوالمرداة: الصخرة تنصبها علامة. وهي - أيضا -: صخرة يكسر بها الحجارة. ومثل: \" كل ضب عنده مرداته \". وفلان مردى حرب: أي به تصدم الحرب. والمرادي: الذي يرادي الحائط بمراديه ليهده.\nوتسمى قوائم الإبل: مرادي؛ لثقلها وشدة وطئها.\nوالمرداة: الناقة القوية.\nوالرداة: الصخرة، وجمعها ردى.\nوراديت عن القوم: أي ناضلت عنهم. وراديته عن الأمر: بمعنى راودته. والمراداة: بمعنى المساهلة والمداراة. وهي المصاداة أيضا.\nوردت غنمك على الخمسين تردي؛ وأردت أيضا: أي زادت. وردى القوم مائة رجل: أي زيادتهم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04050",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ردو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2127903,
+     2127979
+    ]
+   },
+   "text": "ردوت أردو ردوانا: في العدو. وردت الخيل تردو. وردوته بالصخرة: ضربته بها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04051",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دلو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2128109,
+     2128725
+    ]
+   },
+   "text": "الدلو: معروفة. وأدليتها: أرسلتها في البئر، ودلوتها أدلوها: مثله. والجميع الدلاء والدلي والدلي، والعدد أدل ويقال: دلاة أيضا. والجنس الدلاء \". ومثل: \" قد علقت دلوك دلو اخرى \"، وفي المثل: \" ألق دلوك في الدلاء \".\nوالدلو: السوق الرفيق، ودلاركابه دلوا: رفق بها. واسم أربعة كواكب في السماء. والداهية. وسمة باللهزمة والفخذ.\nوالدالية: شيء يتخذ من خوص وخشب يستقى به. ودلوت حاجتي أدلوها: أي طلبتها بالشفعاء كما يجر الدلو.\nودلوت به إلى فلان: أي متت به إليه.\nوالإنسان يدلي شيئا في مهوى، ويتدلى هو.\nوأدلى بحقه وحجته: إذا أحضرها واحتج بها. وداليته مدالاة: أي داجيته وداريته. ودلي يدلى: إذا تدله وتحير."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04052",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لدى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2128735,
+     2128925
+    ]
+   },
+   "text": "لدى: معناه عند، جاءني من لديك. ولديك فلانا: أي عليك به. ويقولون في معنى لدن: لد. واجتمعوا إلى لد ما بينهم: أي ميعاد مابينهم. ولديتني عن حقي: أي منعتني. ولدأته - مهموز -: دفعته ومطلته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04053",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ولد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2128935,
+     2128988
+    ]
+   },
+   "text": "أته بالعصا: ضربته بها.\nولداته بداهية: رميته بها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04054",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دول",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2128998,
+     2129857
+    ]
+   },
+   "text": "الدولة والدولة: لغتان، ومنه الإدالة. لان الخطوب دوال: أي دول، وهو واحد دواليك. واستدل الدهر: أي استعطفه. وبنو الدول: حف من بني حنيفة. وبنو الديل: حي من بكر بن علي. والدول: رجل من بني حنيفة.\nوالدألان: مشية فيها ضعف وعجلة.\nوالدئل: النشيط. ودأل دألانا: مشى مشي النشيط.\nوهو يدائله: أي يخاتله. والذئب يدأل للغراب. والدألن: مشية بتبختر. ودألان الثعلب يجمع دآليل.\nوهو يدأل بكذا: أي يحتمله وينقله. وهو يداول بين قدميه: أي يراوح ليعتمد مرة على هذه ومرة على هذه.\nوالدؤلول: داهية من دواهي الدهر وشدائده، والجميع الدآليل. واندال بطنه: عظم واسترخى من الشحم. واندال الجرح؛ وهو مندال.\nوالدولة: الحوصلة؛ لانديالها. وشيء مثل المزادة ضيقة الفم. وما أعظم دولة بطنه: أي سرته. والدولة والدولة: الداهية، جاءنا بالدولات والدولات. والدئل: دويئة صغيرة شبيهة بابن عرس. والدويل من النبات: الذي أتى عليه عام فجف. وكل ماتكسر من النبت فهو دولل. ودولان: موضع."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04055",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أدل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2129867,
+     2130143
+    ]
+   },
+   "text": "الإدل: ضرب من اللبن يتغير عن مخضه فيصير إدلا، وكذلك الإدلة؛ يقال: جاء بإدلة ما تطاق حموضة.\nوالأدل: إغلاق الباب، بابه مأدول، وقد أدل بابه.\nوالإدل: ما يأدله الرجل أي يدلح به مثقلا.\nوأدل الجرح يأدل: إذا سقط جلبه. والإدل: وجع العنق من تعادي الوساد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04056",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ولد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2130153,
+     2131194
+    ]
+   },
+   "text": "الولد: معروف، يجمع الواحد والكثير والذكر والأنثى. والوليد: الصبي. والوليدة: الأمة. وولد الرجل: ولده ورهطه، وهو واحد وجمع.\nوالولدة: جماعة الأولاد. وفي المثل: \" ولدك من دمى عقبيك \" أي من ولدته. وشاة والد، والجميع وئد، بينة الولاد.\nفأما الولادة فهي: وضع المرأة ولدها. والمولد: الذي ولد عندك. والتليد: ما ولد عند غيرك. والتليد: المال القديم، وكذلك التلاد.\nوالمولد من الغنم والبقر: كالخلفة من النوق.\nوالوالد: التي قد ولدت \" كالعاند.\nوجارية مولدة: تولد بين العرب. والتليدة: ما تلد في ملك قوم وعندهم أبواها. وأولدت الشاة إيلادا: ضخم بطنها ودنا ولادها فهي مولد، وجمعها مواليد. وأولدت الغنم: حان ولادها. وإنها لتولد: إذا همت بالولاد.\nوولدناها: نتجناها. والمولدة: القابلة.\nولهم ولد في بني فلان: أي ولادة؛ أمهم منهم.\nوفعل ذلك في ولوديته: أي في صغره. وهو فصيح قليل الولودية في كلامه والولودية. ويقال لفرخ الحمامة: الولد.\nوكنية الدجاج: أم الوليد.\nومثل: \" زين في عين والد ولده \". و \" هذا أمر لا ينادى وليده \" أي لا يطلب فيه زيادة من كثرته، وقيل: هو في الشدة؛ وفي أمر عجيب أيضا. واللدة: الترب، والجميع اللدون واللدات."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04057",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لود",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2131204,
+     2131315
+    ]
+   },
+   "text": "الألود: الرجل الذي لا يكاد يميل إلى غزل؛ ولا ينقاد لأمر، وفعله لود يلود لودا. وقوم ألواد. وعنق ألود: غليظ."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04058",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ليد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2131325,
+     2131364
+    ]
+   },
+   "text": "ما تركت له ليادا ولا حيادا: أي شيئا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04059",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ألد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2131374,
+     2131471
+    ]
+   },
+   "text": "تألد فلان وتلدد: أي تحير. وجاء متالدا: أي مترددا. وألد فينا فلان: أي ولد. ويقال: إلدة وولدة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04060",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دون",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2131500,
+     2131728
+    ]
+   },
+   "text": "يقال في الإغراء: دونك هذا الأمر: أي عليكه.\nوالدون: الخسيس، زيد دونك. ودون: ظرف، ونعت، لا يشتق منه فعل، وهذا أدون ذاك. ويكون دون بمعنى غير، وبمعنى فوق، وتحت. ودان يدون دونا: ضعف. وأدين إدانة: أضعف.\nولم يدن: أي لم يقصر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04061",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دين",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2131738,
+     2132079
+    ]
+   },
+   "text": "الدين: معروف، وجمعه ديون وديان. وكل ما ليس بحاضر فهو دين.\nوأدنته وأنا أدينه: أي أعطيته دينا. ومديون: ركبه دين، ومدان - خفيفة - وادان وهو مدان: أي مستدين. ودائن: عليه دين، وقد يقال للذي يعطي الدين: دائن. ومدين: كثير الدين، ومديان أيضا.\nوجئت أطلب الدينة: أي الدين. وبعته بدينة: أي بتأخير.\nورأيت بفلان دينه وديانته: أي حتفه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04062",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ودن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2132089,
+     2132861
+    ]
+   },
+   "text": "ت الرجل: بمعنى أقرضته، فهو مدين ومديون. ويجوز أن يكون بمعنى: ذو دين. وداينته: أي أقرضته إلى أجل، أو بايعته إلى أجل. والدين: معروف، والجميع الأديان، ورجل دين. والجزاء، ولا يجمع لأنه مصدر، والله ديان يوم الدين. والقضاء، من قوله عز وجل: \" وإن الدين لواقع \".\nوالطاعة، دانوا له: أي انقادوا وأطاعوا، وقوله: \" كما تدين تدان \" أي كما تأتي يؤتى إليك. والحال. والعادة. ومطر يتعاهد موضعا لا يزال يرب به ويصيبه. وهذا دين قلبك الذي دانه. وهو الحكم أيضا، من قوله عز ذكره: \" ما كان ليأخذ أخاه في دين الملك \". والعبد: المدين، والأمة: المدينة. وقوله جل ذكره: \" أئنا لمدينون \" أي مملوكون بعد الموت، وقيل: مجازون. ودينته أمري: أي ملكته إياه.\nودانهم يدينهم: إذا قهرهم. ودانوا له: أي ذلوا وخضعوا، فهم دائنون له، وهم دين له. ودين يدان: أي حمل على ما يكره."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04063",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ودن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2132871,
+     2133285
+    ]
+   },
+   "text": "الودن - مجزوم -: حسن القيام على العروس. والأودن: الناعم والودان: النعمة، وهو من ودنت الشيء أدنه: أي بللته.\nوالمودن: المنقع.\nوالمودن من الناس: الضاوي القصير العنق الضيق المنكبين مع قصر الألواح واليدين. وودنت الشيء: أي قصرته ودققته، فهو مودون. والمؤدنة: دخلة من الدخاخيل صغيرة الحبة. ومودون: اسم فرس كان لرجل من بني تميم. وودنته بالعصا: ضربته بها. والميدان: الموضع الذي ترسل فيه الخيل، وهو ميدان أيضا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04064",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دنا",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2133295,
+     2133511
+    ]
+   },
+   "text": "الدناءة: مصدر الدنيء، دنؤ يدنؤ ودنأ يدنأ، وهو الدقيق الخلق الحقير. ونفس فلان تتدناه: أي تحمله على الدناءة. وهم قوم دناء. وما كنت دانئا ولقد دنأت ودنؤت. وقوم أدنياء أيضا.\nورجل أدنا، وأجنأ: وهو المنخفض المنكب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04065",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دنو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2133521,
+     2134307
+    ]
+   },
+   "text": "دنا يدنو؛ فهو دان: قرب. وسئيت الدنيا لأنها دنت، والنسبة إليها دنياوي ودنيي ودنيوي. وهو ابن عمه دنيا ودنيا ودنية: أي لحا، ودنيا - غير منون -. وهو في دنيا دانية: أي في نعمة. وأدنيت لذاك - بالألف -: أي دنوت. وأدنت الشمس للغروب ودنت. والدناوة: القرابة. وأدنت الناقة - فهي مدن، ونوق مدان -: دنا نتاجها واسترخى بطنها.\nودانيت بين الشيئين: قاربت بينهما. والمدني: الضيف الدني. ودنن فلان في محثه ومبيته. وفي الحديث: \" إذا أكلتم فدنوا \" أي كلوا مما يليكم ومن أدنى الطعام إليكم. وبنو فلان يتدنون بني فلان: أي يأخذون الأدنى فالأدنى في ثارهم.\nودنى فلان تدنية: طلب أمرا دانيا خسيسا، وهو مدن. والدني: الساقط، دني يدنى ودنا يدنو، وقوم أدنياء، دنا ودناية. ونفسه تتدناه: أي تحمله علن الدناءة. والدنية: مثلها. وفي المثل: \" المنية ولا الدنية \".\nودنى يدني: إذا قصر عما أراد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04066",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ندو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2134317,
+     2134467
+    ]
+   },
+   "text": "النادي: المجلس يندو القوم حواليه، وهو الندي، والأندية جمعه. وسميت دار الندوة بمكة لبني هاشم: لأنهم إذا حزبهم أمر ندوا إليها فاجتمعوا للتشاور. و"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04067",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ندا",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2134478,
+     2135038
+    ]
+   },
+   "text": "فلان الناس: أي دعاهم؛ يندوهم. وقيل: دار الندوة: دار الدعوة إلى الطعام.\nوناديته مناداة: أي جالسته.\nوتنادى القوم: جلسوا في ناديهم، وانتدوا: كذلك. والندوة: أن تندو الإبل من المشرب إلى مرعى قريب ثم تعود إلى الماء من يومها، وكذلك تندو من الحمض إلى الخلة، وهي المندى أيضا.\nوإبل نادية. وأنديتها فندت.\nوالندوة - أيضا -: المكان الذي تندى فيه الإبل، والنداة: مثله. وتندية الخيل: أن تعرق بقدر ما تندى لبودها.\nوشرب فلان حتى تندى: أي انتشى.\nويقولون: إن هذه الناقة لتندو إلى نوق كرام: أي تنزع إليها في النسب. وهو يناديه: أي يفاخره. وكلمة"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04068",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ناد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2135048,
+     2136012
+    ]
+   },
+   "text": "ية من فلان: أي خارجة منه. وهي النوادي والنوادر. وناديات الشيء: أوائله.\nونوادي الدهر: حوادثه. والندى: ندى الماء والخير والشر والصوت والحضر. وأرض ندية. ويوم ند. والمصدر: الندوة. والنديان: الندي.\nوأندى علينا ندى كثيرا من خير. وما نديت كفي له بشيء. وانتدى: كثر نداه. وما نديني من فلان شيء أكرهه: أي ما نالني. وندى الصوت: بعد مذهبه وصحة جرمه. والمنديات من الشر: هي البلايا المخزيات.\nوندى الحضر: بقاؤه وحده. والندى: ضرب من الدخنة من غير فعل. والمدى والغاية، وجمعه أندية.\nوأعطاه فأنده: أي أصابه بندى. ورجل ندي: سخي، وند: كذلك. وفلان لا يندي الوتر: أي ليس عنده خير.\nويسمى الشحم: ندى؛ لأنه بالنبت يكون. والنداء: الدعاء برفع الصوت، يقولون: أناديك ولا أناجيك. وهو النداء أيضا.\nوما ندا منهم أحد: أي ما انفلت. ونداه بحجر: أصابه به. وما نديته: أي ما قربته. والنداة من الفرس: ما فوق السرة، وقيل: هي الغر الذي بباطن الفائل، وهما نداتان. والندوة: أقرب إلى الوادي من العدوة، وهي نوادي الوادي، الواحد ناد.\nوالناديات: النخيل البعيدة من الماء."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04069",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ندأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2136022,
+     2136538
+    ]
+   },
+   "text": "الندأة والندأة: قوس قزح. ودارة الشمس والقمر.\nوندأة الصبي: إذا تندى جلده.\nوالندأة في لحم الجزور: طريقة مخالفة للون اللحم.\nوندأت اللحم في الملة: دفنته حتى ينضج اللحم النديء. وندأت الناقة بالدرج في حيائها: وذلك إذا استعصت عند عطافها أن ترأم.\nوالذي يحشى به: الندأة والندأة.\nوالندأ: من منابت العشب إذا كانت متفرقة ناحية كذا وناحية كذا. وندأ علينا فلان: أي طرأ. وندأه بحجر: أي رماه به.\nوندأت به الأرض: أي صرعته. وندأته: ذعرته.\nناد\nالنأد: الداهية، وكذلك النؤود والنأدى. ونأدته الدواهي. والناد: الحسد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04070",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نود",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2136548,
+     2136655
+    ]
+   },
+   "text": "نادت اليهود في قراءتها تنود: إذا حركت رؤوسها. وناد نوده: أي مال ميله. وناد من النعاس ينود نودا ونوادا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04071",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فود",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2136684,
+     2136922
+    ]
+   },
+   "text": "الفود: أحد فودي الرأس؛ وهما معظم شعر اللمة. وكذلك فودا جناحي العقاب. والفودان: الجوالقان.\nوالأفواد: الأفواج، الواحد فود. والنواحي أيضا. والركن. والفؤاد: جمع الفتاد لذكر البوم. لأنه لمتلاف مفواد: أي مفيد. وفاد الرجل يفود: إذا مات."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04072",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فيد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2137216,
+     2137803
+    ]
+   },
+   "text": "فيد: اسم موضع بالبادية. والفيد: الشعر على جحفلة الفرس، وبه سمي فيد بن سلامة. والفيد: أن تفيد بيدك الملة عن الخبزة. والدوف أيضا، فدت الدواء والطيب في الماء أفيد. - والفياد: ذكر البوم. والفتادة من الرجال: الأكول الذي يلف كل شيء. وقيل: هو الضخم الثقيل. والفائدة: كل خير يستفيده الإنسان ويستحدثه، أفاد خيرا واستفاد.\nوفادت له من عندنا فائدة. وهما يتفايدان ويتفاودان: من الفائدة. وهو فيدي وأنا فيده: أي يفيدك وتفيده.\nوالتفييد: أن تحذر الشيء فتأخذ جانبا. وهما يتفايدان بالمال: أي يفتخران به. وفاد يفيد: تبختر. وفاد المال يفيد: أي يثوب ويجيء، والمال فائد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04073",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وفد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2137813,
+     2138118
+    ]
+   },
+   "text": "الوفد: معروف، الواحد وافد، وقوم وفد.\nوالوافد من الإبل والقطا: ما سبق السرب في طيرانه. وتوفدت الأوعال فوق الجبل: أي تشوفت.\nوأوفد إيفادا: أشرف. وناقة موفدة: أي مشرفة عظيمة. وسنام موفد. واستوفد فلان في قعدته: أي استوفز وانتصب. ولقيته على أوفاد: أي أوفاز.\nوالوافدان: الناشزان من الخدين عند المضغ."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04074",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ودف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2138128,
+     2138599
+    ]
+   },
+   "text": "استودفت لبنا في الإناء: إذا فتحت رأسه فأشرفت عليه. واستودفت الشحمة: استقطرتها. وفي الحديث: \" في الوداف الغسل \" وهو القطر الغليظ من الذكر. واستيداف المرأة: أن تجمع ماء الرجل في رحمها.\nواستودفت الخبر: بحثت عنه. وهو يتودف الأخبار: أي يتوكفها. واستودف النبت: طال. والأرض ودفة واحدة خصبا.\nوالودفة: الروضة الخضراء الممطورة، والنصي والصليان وغيرهما. ووديفة من بقل وعشب وودفت له العطاء: أي قللته له.\nوودفة: اسم رجل. وهي البظر أيضا.\nوالأداف: الذكر، وأصله الواو."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04075",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دفأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2138609,
+     2139109
+    ]
+   },
+   "text": "الدفء: ضد حدة البرد. والدفاء: الشيء يدفئك، ثوب دفئ.\nورجل دفئ - على فعل -: لبس ما يدفئه. وادفأت واستدفأت. ورجل دفآن، وامرأة دفأى ودفآنة.\nوثوب ذو دفء ودفاءة: أي يدفئ لابسه.\nوالمطر الدفئي: يكون في الصيف بعد الربيع. وناقة دفائية اللقح. وأدفأت الرجل: أعطيته عطاء كثيرا، والاسم الدفء.\nوأدفأت القوم إدفاء فدفئوا: أي جمعتهم حتى اجتمعوا. والدفء: نتاج الإبل وألبانها. وهو في كنفه ودفئه: بمعنى.\nوإبل مدفأة: كثيرة الأوبار والشحوم. وفدفئة: كثيرة العدد. والمدفئة: جماعة من الثمانين إلى المائة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04076",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دفو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2139119,
+     2139402
+    ]
+   },
+   "text": "الدفا: مصدر الأدفى؛ والأنثى دفواء. وهو من الطير: ما طال جناحاه من استواء أطراف قوادمه، وهو أدفى الجناح.\nوالأدفى من الأوعال: ما طال قرناه.\nوالدفواء من النجائب: الطويلة العنق والظهر. وقيل: هي التي فيها ميل من نشاطها. وشجرة دفواء: أثيثة.\nوأذن دفواء: تقبل على الأخرى."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04077",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فدى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2139412,
+     2139794
+    ]
+   },
+   "text": "الفدى: جمع فدية. والفداء: ما تفدي به وتفادي. والفعل: الافتداء. وفداه تفدية: قال له أفديك.\nوفاديته: أي جازيته.\nوتفادى القوم تفاديا: استتر بعضهم ببعض مخافة. وهو النفار أيضا. وتفديته أتفداه: أي فديته. والفداء: جماعة الطعام من البر والشعير وغيرهما. وهو الأنبار، وجمعه أفدية. وقد أفدينا لتمرنا فداء؛ وهو المسطح الذي يجفف فيه التمر.\nوخذ على هديتك وفديتك: أي فيما كنت فيه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04078",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دوف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2139804,
+     2139864
+    ]
+   },
+   "text": "الدوف: خلطك الزعفران أو الدواء بماء ليبتل، ودافه يدوفه وي"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04079",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ديف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2139874,
+     2140024
+    ]
+   },
+   "text": "ه، والشيء مدوف؛ ومدووف - سماعا -. ويقال للكابوس: الدوفان.\nديف\nالديافي من الزيت والجمال: منسوب إلى موضع بالجزيرة. وقيل: هو البعير المسن الضخم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04080",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أفد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2140034,
+     2140197
+    ]
+   },
+   "text": "الأفد: الأجل والأمد.\nوأسرعوا فقد أفدتم: أي أبطأتم. وخرجنا مؤفدين: أي في آخر الشهر والوقت. ورجل أفد: واقع في الأفد والغاية.\nوأفد الرحيل: قرب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04081",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دبى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2140226,
+     2140547
+    ]
+   },
+   "text": "الدبا: فراخ الجراد قبل أن يطير، الواحدة دباة. وصغار النمل. ودبيت الأرض فهي مدبية: أكلها الدبا.\nوجاءنا بدبي: إذا جاء بالمال كالدبا، وجاء بدبادبي. ودبي: موضع. والدباء: القرع، الواحدة دباءة.\nوأدبى الرمث إدباء: إذا أورق. ودبأت الشيء: إذا غطيته. وبهضني الأمر ودباني: بمعنى. ودبأت: سكنت.\nووقعوا في دبي: أي داهية."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04082",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بدو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2140557,
+     2141335
+    ]
+   },
+   "text": "بدا الشيء يبدو بدوا: إذا ظهر. وباديته: جاهرته. وركي مبد: بارز ماؤه، وبئر مبدية. وبديت فلانا أبديه برحيل أو جري: إذا قدمته. وأبديت في منطقك: إذا جرت. والبداء: اسم من بدا يبدو - على وزن العلاء -. وهو ذو بدوات: لأنه يأمر ثم ينهى. وبدا له في الأمر: انصرف عنه.\nوالبادية: اسم للأرض التي لا حضر فيها، واسمه البدو. والبداوة: هم أهل البدو. وبدا الرجل يبدو: نزل البادية؛ فهو باد، وفي الحديث: \" من بدا جفا \". ورجل بداوي: أي بدوي. والأبداء: المفاصل، واحدها بدا - مقصور -، وهو أيضا: بدؤ؛ وجمعه بدو.\nوما هو لك بعد ولا بدو: أي بنظير؛ وذلك إذا كان يباديه. وباد بين الخيطين: أي قايس بينهما. والبدا: البطل من الرجال.\nوبدو الرجل: سلحه، بدا الرجل بدوا. وبدا - مقصور -: اسم موضع أو قرية على ساحل البحر.\nودارة بدوتين: لربيعة بن عقيل. وبدوتان: هضبتان في أجوافهما ماء."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04083",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بدأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2141345,
+     2142395
+    ]
+   },
+   "text": "البدء - مهموز -:مصدر بدأ يبدأ؛ وهو أن يفعل شيئا قبل غيره. والله بدأ الخلق وأبدأهم - سبحانه وتعالى -.\nوالبديء: الشيء المخلوق. والأمر العجيب. وبئر بديء: هي التي ابتدئ حفرها في الإسلام، وبئر بدء، وماء بدء - على فعل -: بمعناه. وبدئت في الأمر وبدأت. وقوله عز وجل: \" إلا الذين هم أراذلنا بادئ الرأي \" أي ابتداء الرأي. وفي المثل: \" ابدأهم بالصراخ يفروا \". والبدء من الرجال: السيد الذي يعد في أول من يعد.\nوالبدأة: الكريم، والجميع البدءاء والأبداء.\nوالبدء من اللحم: النحضة، ويقال: عضو تام. ورجل مبدوء: أي مجدور. وما يعيد وما يبدئ: إذا لم يكن له حيلة.\nوفعل ذلك عودا وبدءا؛ وفي عوده وبدئه؛ وفي عودته وبدأته. والبدأة من كل شيء: خياره، وجمعه بدء. والنصيب من أنصباء الجزور، وجمعه بدوء، وقيل: هو العجز والقصص والوركان والكتفان والفخذان.\nوالبدأة من القداح: الفائز. ويقال عند المناضلة: لك البدأة والبداءة - بوزن فعالة؛ خفيف - وبداءة - بوزن فعالة -: أي لك أن تبدأ قبل غيرك الرمي. وكلمته في بداءاته: أي انطلاقه إلى مكة.\nواكتر للبدأة: أي للرجعة.\nوأبدأ القوم: إذا خرجوا من بلد إلى بلد. وافعل كذا بدءا ما وبدء ذي بدء: أي إثرا ما. واب"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04084",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دأب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2142406,
+     2142627
+    ]
+   },
+   "text": "ه أول شيء وبادئ بدء وبادي بديء وبادي بدي وبدأة ذي بدء وبادي بدا: أي الساعة الساعة.\nوهاتها من ذي تبدئت ومن ذي تبدئ: أي أعد الكلمة من أولها. وبدأة ذي بدء: يهمز ولا يهمز.\nوالبدأة: تراب من الثرى يجتمع؛ كأنها الكمء."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04085",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بود",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2142637,
+     2142653
+    ]
+   },
+   "text": "البود: البئر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04086",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بيد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2142663,
+     2142954
+    ]
+   },
+   "text": "البيد: من قولك باد يبيد بيادا. وأباده الله إبادة. وييد: بمعنى غير، وبمعنى على. وأتى فلان بطعام بيد: أي رديء.\nوالبيداء: مفازة، وجمعها بيد. وموضع بين مكة والمدينة. وأتان بيدانة: تسكن البيداء. والبيدانة: الصحراء.\nوبادت النخلة تبيد بيدا: إذا لم تحمل.\nوبيدان: اسم موضع."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04087",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دأب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2142964,
+     2143098
+    ]
+   },
+   "text": "الدؤوب: المبالغة في السير، وأدأبت الدابة فدأبت. ودأب الأمر: طال. والدائبان: الليل والنهار. والدأب: العادة، والشان، والأصل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04088",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وبد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2143108,
+     2143344
+    ]
+   },
+   "text": "الوبد: سوء الحال والعيش. وفلان وبد: شديد العين يتوبد أموال أي يصيبها بعينه. ووبد بنو فلان: ذهبت أموالهم وماشيتهم. والوبد: الجائع. والأوبا د: المساكين. وهو مستوبد بالمكان: أي جاهل به. وأوبدوني: أي أفردوني. ووبدت عليه: غضبت عليه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04089",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أبد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2143354,
+     2143844
+    ]
+   },
+   "text": "الأبده: الغريبة من الكلام. وذهبوا أبابيد: أي تفرقوا. وآباد الدهر: طوال الدهر.\nولا آتيك أبد الأبيد وأبد الأباد وأبد الأبدين: أي أبدا، وأبد الأبدية. ويقال للذي ذهبت أسنانه من طول عمره: إنه لأبد وهما أبدان وهم أبد. وهو - أيضا -: العالم بالأمور. وأبد بالمكان: أقام به.\nوالأوابد: الوحش. والطير التي تقيم بارض شتاءها وصيفها أبدا. وأوابد الشعر: ما لا يشاكل غيره من الشعر. والآ بدة: الداهية. وناقة أبدة: إذا كانت ولودا. والإبد: الجوارح من المال. والأتان.\nوأبد عليه: إذا غضب عليه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04090",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أدب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2143854,
+     2144201
+    ]
+   },
+   "text": "الأدب: معروف؛ والجميع الآداب، أديب وأدباء، وأدب الرجل يأدب أدبا.\nوالأدب: كثرة ماء البحر. والمأدبة - مفعلة -: من الأدب. وطعام الدعوة. والأدبة: المأدبة. والمؤدب: صاحب المأدبة، آدب إيدابا. والإدب: العجب؛ وكذلك الأدب، جاء بالأدب الآدب والأديب: المروض من الإبل.\nوأدبت القوم على أمر كذا آدبهم وآدبهم أدبا: أي جمعتهم عليه، ومنه مأدبة الدعوة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04091",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ديب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2144211,
+     2144265
+    ]
+   },
+   "text": "الديابود - فارسية -: ضرب من الثياب لحمته على طاقين."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04092",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دوم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2144294,
+     2144309
+    ]
+   },
+   "text": "الدوام: مصدر"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04093",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دام",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2144320,
+     2145380
+    ]
+   },
+   "text": "يدوم. والمدوم والمدوام: ما أدمت به غليان القدر أي سكنتها. والمستديم: المتأني في أمره. واستدم ذاك: أي انتظره. ودوم الشيء: ثبت. والمديم: الساكت المطرق. والراعف: مديم. وأدام رأسه: أي نكسه. ويقال: دمت تدام، ودمت تدوم. ومصدره دوام ودؤوم ودوم.\nوالمدامة: المكان الذي يدام فيه الكون للعب وغيره. ويقول الصبيان: خرجنا إلى مدامتنا: وهو أن يخرجوا إلى قرب بيوتهم إلى شجرة هو معلم لهم.\nوتدمت الشيء: استدمته وبقيته.\nوالديمة: مطر يدوم يوما. وديمت السماء: جادت بديمة، وأدامت. وديمت الأرض: مطرت بالديمة. والمدامة: الخمرة، سميت لإدامة شربه، وقيل: لأنها تسكن فلا تفور. والتدويم: تحليق الطائر في الهواء ودورانه. والشمس لها تدويم. ومنه اشتقت الدوامة. وأخذه دوام: أي دوار، وقد ديم به وأديم به. ودوم برأسه.\nوالتدويم في العين: أن تدور الحدقة كأنها في فلكة. والدومان: حومان الطائر، وطير متداومات.\nويقال للكلاب إذا أمعنت في العدو: دومت. وتدويم الزعفران: دوفه وإدارته. ودومت الشيء: بللته.\nومفازة ديمومة: دائمة البعد.\nوالدوم: شجر المقل، الواحدة دومة. والإدامة: تنفيز السهم على الظفر. والدومة: الخصية. ويدوم: اسم واد، وقيل: جبل. وال"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04094",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دأم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2145390,
+     2145701
+    ]
+   },
+   "text": "اء: البحر.\nدأم\nالدأم: أن ترفع حائطا فتدأمه على شيء بمرة في وهدة. وتداءمت عليه الأمواج والهموم. وتدأم الماء الشيء: غمره.\nوتداءمت السماء: مطرت.\nوتدأم الجمل الناقة: تنوخها واشتمل عليها. ودأمت القوم بنفسي: رميت بها عليهم. ودأمت الرجل: إذا خصمته فأفلحت. أو وثبت على فرس فركبته. ودئمه الشيء: أي دهمه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04095",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "دمى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2145711,
+     2146119
+    ]
+   },
+   "text": "الدم: معروف، والقطعة: دمة، وأصله دمي، ويقال: دما - على وزن رحى -. ويقولون: \" الدم الدم \" أي أحالفك على أن دمي في دمك. وفلان دامي الشفة: وهو أن يتعرض للمعروف. ودمي فوه: من الحرص. ويقال للخمر: دم الزق. والمستدمي: المطأطئ رأسه يقطر منه الدم. والمدماة من الخيل: أشقر شديد الحمرة. وسهم مدمى: مبارك يتيمن به؛ في الحديث. ولعله أخذ من الدامياء وهي البركة. وقدح مدمى: كثير الفوز.\nوبقلة لها زهرة يقال له"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04096",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "مدى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2146505,
+     2146835
+    ]
+   },
+   "text": "المدية: الشفرة، وهي المدى، ويقال: مدية ومدية. ومدى كل شيء: غايته. وأمر له مدية وتماد وتماد: أي مدى بعيد.\nوأمدى الرجل: إذا شاخ وبلغ مدى الحياة.\nوالمدي: الحوض الذي لا نصائب له، وجمعه أمدية. وجدول من البئر إلى الحوض. وهومجرى الماء أيضا.\nوالمدي: القفيز. والمكيال الصغير، وجمعه أمداء. وأمديت لفلان: أي أمليت له، و"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04097",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ماد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2146845,
+     2146900
+    ]
+   },
+   "text": "يته وماددته.\nوالممدي: الأمر المماد. ومدى: اسم واد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04098",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ومد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2146910,
+     2147036
+    ]
+   },
+   "text": "يوم ومد وليلة ومدة: وهو ندى يجيء في صميم الحر من البحر. وهو - أيضا -: سكون الريح مع شدة الحر.\nوومدت عليه: أي غضبت عليه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04099",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ميد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2147046,
+     2147517
+    ]
+   },
+   "text": "المائدة: الخوان، اشتقت من الميد وهو الذهاب والمجيء والاضطراب، من قوله عزوجل: \" أن تميد بكم \". وقيل: تميد الأكلين أي تميرهم.\nوفعل ذلك في ميد شبابه: أي عنفوانه، وميدة شبابه. والميدان: العيش الناعم. والمائد: منه. وماد المطر النبت يميده: أي أنماه. ومادت السماء الرمل حتى تلبد؛ فهو مميد. ومادت المرأة: ماست وتبخترت. ومنه ابن ميادة الشاعر.\nوالتمييد: التمييل. والميادة: المياحة، مدته: أعطيته خيرا. وامتدته: طلبت خيره. ومادهم: أي مارهم. والممتاد: المعطي والمعطى."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04100",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أمد",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2147527,
+     2147953
+    ]
+   },
+   "text": "الأمد: منتهى كل شيء وآخره. وليس لهذا الأمر أمد مأمود: أي منتهى إليه. وأصبح سقاؤك مؤمدا: أي ليس فيه جرعة من ماء. والبقية: الأمدة.\nوالأمد: المملوء من خير وشر، وبه سمي البلد وأمد عليه: أي غضب عليه.\nماد\nالمأد من النبات: ما ارتوى، وأمأده الري والربيع. وجارية مأدة الشباب: أي تارة، وهي يمؤود.\nوالمأد: النز الذي يظهر قبل أن ينبع الماء. والمآد - بوزن فعال -: مصدر من مأد الغصن. وامتأد الرجل: اكتسب خيرا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04101",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أدم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2147963,
+     2148984
+    ]
+   },
+   "text": "الأدم: جماعة الأديم. والأدمة: خلاف البشرة، يقال: أدمته: أخذت أدمته أي قشره. وفلان مؤدم مبشر: إذا جمع لين الأدمة وخشونة البشرة. وما أحسن أدمته وإدامته: أي سحنته. وأدمة الأرض: وجهها، وآدم: مشتق منه. وبات أديم التيل لا ينام: أي الليل كله. وأديم الضحى: ارتفاعه.\nوفلان أدمة بني أبيه: أي يعرفون به، أدمهم يأدمهم أدما. والأدمة في الناس: شربة من سواد، وفي الإبل والظباء: بياض.\nوالأدمة - أيضا -: الوسيلة. ومن الأول: ما أحسن إدامته: أي أدمته. والأدمانة والأدماء. وما كان آدم؛ ولقد أدم واءدام واءدودم.\nوالأدم: معروف؛ وهو الإدام يؤتدم به. وطعام مأدوم وأديم. واستأدمني فأدمته وآدمته. وهو أدم أهله: أي ثمالهم.\nوفي المثل: \" سمنكم هريق في أديمكم \" أي في طعامكم المأدوم. وقول المرأة: أطعمتك مأدومي: أي أتيتك بعذرتي.\nوالأدم: الاتفاق، أدم الله بينهما يأدم أدما. وجعلته أدمة فلان: أي أسوته. وعميد القوم وإدامهم: بمعنى.\nوائتدم العود: جرى فيه الماء. وشاب مؤدم: ناعم. وعنان مؤدم: لين. والأدمى - على فعلى: حجارة في أرض بني قشير. وموضع أيضا. وأديمة: اسم جبل. والأياديم: متون الأرض الغليظة، الواحد إيدامة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04102",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2158052,
+     2158065
+    ]
+   },
+   "text": "اء.</span>"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04103",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ثت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2158111,
+     2158152
+    ]
+   },
+   "text": "الثت: الشق في الصخرة. والعذيوط."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04104",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2158180,
+     2158194
+    ]
+   },
+   "text": "الترارة: ام"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04105",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2158203,
+     2158681
+    ]
+   },
+   "text": "اء الجسم وري العظم، تر يتر ترارة وترورا، ورجل تار، وقصرة تارة. وهو أيضا: المسترخي من الجوع.\nوالترور: وثبة النواة من الحيس. وضرب يده فأتراها: أي أندرها. وتر البعير بسلحه يتر ويتر: قذف به. والسلح مترور. وترت يده تتر وتتر. والترى: اليد المقطوعة. والترترة: أن تقبض على يدي رجل ثم تترتره: أي تحركه. والترترة: الإنعاظ. ويقولون: لأقيمنه على التر. ولم يفسره.\nوالأترور: الجلواز. والتار: المنفرد، تر عن قومه وبلاده يتر ويتر. وأتره قومه. وأتره القضاء.\nوالتراتر: الشدائد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04106",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2158690,
+     2158866
+    ]
+   },
+   "text": "الرتة في عجلة في الكلام، رجل أرت. والرت: شيء يشبه بالخنزير البري، وجمعه رتوت. والرت: الرئيس في الشرف والعطاء. وهو من رتوت الناس: أي من عليتهم ومن يعتمد عليهم. وقوم رتان."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04107",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2159979,
+     2160306
+    ]
+   },
+   "text": "التني: الترب، وصبية أتنان قيل، وجمعه تننة كقرد وقردة. وتان بين الخيطين متانة: أي قايس بينهما.\nوالتينان: مثال الشيء وشخصه - على فيعال -. وقيل: هو الذئب. والتنين: التن أيضا وهو الشبه.\nوأتنه المرض: أي قصعه فلا يشب. ويقولون: أتن فأبن: أي بعد عن قومه فأقام. والتنين: ضرب من الحيات من أعظمها. ونجم من نجوم الحساب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04108",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2160315,
+     2160626
+    ]
+   },
+   "text": "النتن: مغروف، نثن الشيء تتنا، وآنتن إتتانا، وهو منتن ومنتن ومنتن. ونتنه: جعله منتنا. وهم مناتين وأنتان: أي منتنون.\nوفي الحديث: \" إذا رأى أحدكم امرأة فأعجبته فليذكر مناتنها \". والنتيت والكتيت: واحد. والنتنة: من نبت الجبل وهي شجرة خبيثة الرائحة لا شوك لها. ويقال للسيف الكهام: منتن وددان."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04109",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2160654,
+     2161028
+    ]
+   },
+   "text": "الفتات: ما يتفتت من الخبز. والفتيت: الشيء المفتوت. والمتقطع، والفتوت أيضا. والفتة: بعرة أو روثة مفتوتة، وهي الفتة أيضا. وفي المثل: \" هو أشبه به من الفتة بالفتة \". وفت في عضده: كقولهم رتا في ذرعه.\nوما في يدي منك حت ولا فت: أي شيء.\nوتركه الله حتا فتا: لايملأ كفا.\nوالفتفتة: أن تشرب الإبل دون ريها. والسرار، يقال: كان بين القوم فتافت: في السر الذي يسمع ولا يفهم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04110",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2161037,
+     2161248
+    ]
+   },
+   "text": "التف: وسخ الأظفار.\nوالتتفيف من التف: كالتأفيف من الأف؛ وهو البعد، وجمع التف تففة.\nوالتفتاف والمتفتف: اللذان يلتقطان أحاديث النساء، وجمعه تفتافون وتفاتف.\nوالتفاتف من الكلام: شبه المقطعات من الشعر. وأتيتك"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04111",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2161257,
+     2161314
+    ]
+   },
+   "text": "فان ذاك وتفئة ذاك: أي بعدانه، وعلى تفانه: أي على حينه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04112",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2161916,
+     2162394
+    ]
+   },
+   "text": "التب: الخسارة، تبا له، وتببته: قلت له ذلك. والتباب: الهلاك. ووقعوا في تبوب منكرة: أي في مهلكة. وتب تبوبة وتبابا وتبوبة وتبابا وتببا. واتخذه فلان ترتبة وتبة: أي شبه الطريق يطأه. واستتبني: استضعفني.\nوأتب الله قوتها: أي أوهنها. ورجل تاب: ضعيف، وجمعه أتباب، تب يتب. والتابة: الكبيرة. واستتب الأمر: تهيأ له.\nوطريق مستتب: مذلل.\nورأيته بتبة: أي بحال شديدة.\nوالتبي: ضرب من التمر بالبحرين. وضرب من السمك. والتابوت: ما انطوت عليه الأضلاع كالصدر والقلب، وهو التبوت أيضا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04113",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2162422,
+     2163456
+    ]
+   },
+   "text": "تم الشيء يتم تماما، وتممه الله تتمة، وأتمه أيضا. والتم: الشيء التام. والتم: من قولهم أبى قائلها إلاتما وتما وتما: أي تماما.\nوالتمم: التام الخلق، وكذلك التميم. وهو الشديد الخلق أيضا. والليلة التمام: أطول ليلة في السنة.\nوقيل: ليلة ثلاث عشرة لا يستبان نقصانها من زيادتها. وقيل: ليلة أربع عشرة. وحملته المرأة لتمام ولتمام. والمتم: التي تمت أيام حملها، أتمت إتماما. والتميمة: قلادة من سيور للصبيان، وجمعها تمائم. وتممت عن فلان العين أتممها: إذا علقت عليه تميمة، وهو متمم. وتتاممت الشيء أتتاممه: إذا رجيته وتبلغت به. وبقيت فيه تمامة وتمة. والتم: المسحاة. وقيل: الفأس، وجمعه تممة.\nوتم الشيء: أي كسر. والتتمم: التكسر.\nوتمم على الجريح: إذا أجهز عليه.\nوالتمة والتمى: ما تطلبه المرأة من صوف أو شعر لتتم به نسجها. وهي المستتمة. ويقولون: أتمونا من جزاز غنمكم. ويسمى الجزاز التمى والتميمة. وتقى: اسم امرأة؛ سميت بذلك. والمتم في البطن: منقطع عرق السرة. والصالغ من الشاء يقال له: التمم، وجمعه أتمام. وهو في الخيل: بعد القروح.\nوالمتمم: الذي يتمم للقوم ثمن جزورهم. وهو - أيضا -: أن يطعم فوز قدحه تاما."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04114",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "مت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2163465,
+     2163738
+    ]
+   },
+   "text": "مت: اسم أعجمي. والمت: المد. وتوصل بقرابة أو دالة يمت بها الرجل. وماتت فلانا، أماته مماتة: أي أشاده. وماتته بالرحم: سألته بها. والمت في القدح: مثل الفتل، وفي الغزل: سرعة تتابعه.\nومتى: اسم والد يونس عليه السلام.\nومتى: لغة في متى.\nوالمتوت من السمك: الحساس."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04115",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ثتل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2163816,
+     2163862
+    ]
+   },
+   "text": "الثيتل: العنين. والتيس الجبلي، وجمعه ثياتل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04116",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ثنت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2163898,
+     2163979
+    ]
+   },
+   "text": "ثنت اللحم: إذا تغير، ونثت: مثله، وثتن: لغة. ورجل ثنتاية: أي فحاشة سيئ الخلق."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04117",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ثتن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2163989,
+     2164074
+    ]
+   },
+   "text": "ثتن اللحم ثتنا: أنتن.\nولثة ثتنة: مسترخية، ونثتة. والبيضة الثتنة: المذرة الفاسدة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04118",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تفث",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2164110,
+     2164183
+    ]
+   },
+   "text": "التفث: أعمال الحج وهي الأخذ من الشارب وغير ذلك؛ عند الخروج من الإحرام."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04119",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ثبت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2164219,
+     2164752
+    ]
+   },
+   "text": "ثبت الجنان: ماض في الأمر والحرب. وأثبت حجته: أقامها. وثبت القول والأمر: وضح. ورجل ثبت: أي حجة.\nوالثابت: اللازم الواقف.\nوالثبت: المتثبت في الأمور.\nوأثبت الله لبدك، وثبت لبدك: أي دام أمرك. وداء ثبات: يثبت الإنسان حتى لا يتحرك.\nوالثبات: الإثخان في القتل.\nومريض مثبت: ليس به حراك. وثابت: اسم. والثبات: السير الذي يشد به الشيء، أثبت به إثباتا، وجمعه ثبت. وهو - أيضا -: شبام البرقع وهي خيوطه. والثبيت: ضد الهبيت؛ وهو العاقل المتمسك.\nوالثبتة: الثبات.\nويوم إثبيت: يوم معروف، وكان لكلب على بني نمير. وإثبيت: اسم موضع."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04120",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ثتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2164788,
+     2164986
+    ]
+   },
+   "text": "مهمل عنده. ثتم بما في بطنه: رمى به، ومصدره الثتوم. والانثتام: الانفجار بالقول القبيح، وكذلك التثتم. وهو انخرام الخرزة إلى الخرزة. وتثتم الثوب: تقطع، واللحم: تهرأ، والحسي: تهدم.\nالتاء والراء"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04121",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رتل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165024,
+     2165206
+    ]
+   },
+   "text": "الرتل: تنسق الشيء، ثغر رتل: حسن التنضيد؛ ورتل. ورتلت القراءة: مهلت فيها. ورجل أرتل في لسانه: وهو نحو الأرت، وامرأة رتلاء. والرتيلاء والرتيلى والرتيل: من الحشرات."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04122",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ترل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165216,
+     2165257
+    ]
+   },
+   "text": "وقع في التورلى والتورلاء: أي في داهية."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04123",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رتن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165293,
+     2165392
+    ]
+   },
+   "text": "المرتنة: الخبزة المشحمة.\nوالترتين: خلط الشحم بالعجين. والراتين: صمغ مع الصفارين للإلحام، دخيل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04124",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تنر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165402,
+     2165562
+    ]
+   },
+   "text": "التنور: معروف، وصاحبه تنار. وهو وجه الأرض في قوله عزوجل: \" وفار التنور \"، وقيل: هو الموضع الذي ينبع منه الماء من العين. وذات التنانير: اسم موضع بالبادية."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04125",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نتر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165572,
+     2165833
+    ]
+   },
+   "text": "النتر: جذب فيه جفوة. والشق أيضا. والإنسان ينتتر في مشيه: كأنما يجذب جذبا. والنواتر: القسي التي قد انقطعت أوتارها. والنتر: غاية النزع في القوس.\nالقوس.\nوطعن نتر: مثل خلس. والنتر: الفساد والضياع. ونتره بكلام ينتره: أي شدده وغلظه. وكلمته مناترة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04126",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ترن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165843,
+     2165891
+    ]
+   },
+   "text": "ابن ترنا: من أسماء العبيد. ويقال للأمة: ترنا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04127",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ترف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2165927,
+     2166080
+    ]
+   },
+   "text": "الترف: التنعيم في الغذاء، صبي مترف ومتروف: موسع عليه عيشه. واستترف القوم: طغوا، وهو من الأول. والترفة: هنة في وسط الشفة العليا خلقة، وصاحبها أترف."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04128",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فتر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2166090,
+     2166566
+    ]
+   },
+   "text": "فتر الشيء يفتر فتورا: سكن عن حدته. وطرف فاتر: فيه فتور. والفترة: الضعفة. واستفتر الفرس: استجم، وفتر.\nوفتر السحاب تفتيرا: تحير وسكن وتهيأ للمطر. والفتر: ما بين طرف الإبهام وطرف المشيرة. وفترته بفتري؛ كما تقول: شبرته، وجمع الفتر أفتار. وفي نسور حوافر الخيل فتور: وهو ما لان من أطراف النسور وتشرث.\nوالفتر: الذي يعمل من خوص ينخل عليه الدقيق كالسفرة. والفتر - مشدد التاء -: سمكة رقطاء يعلوها سواد. وكذلك الفترة: سمكة إذا وطئها الرجل أخذته الفترة في رجليه حتى يغرق."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04129",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رفت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2166576,
+     2166754
+    ]
+   },
+   "text": "رفث الشيء بيدي أرفته؛ كما يرفت المدر والعظم؛ فيصير رفاتا. وفلان رفت طحن: يرفت كل شيء ويكسره. وضرب رفت.\nورفات المسك: فتاته.\nوفي مثل: الضبع ترفت العظام ولا تعرف قدر استها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04130",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فرت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2166764,
+     2166885
+    ]
+   },
+   "text": "الماء الفرات: العذب، ولا يثنى ولا يجمع، والمصدر الفروتة. والفرات: نهر معروف، وجمعه فرتان.\nوقيل: الفرات البحر نفسه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04131",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تفر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2166895,
+     2167155
+    ]
+   },
+   "text": "مهمل عنده.\nالخارزنجي: التفرة: الفرض الذي في ظاهر الشفة، وقيل: هي أسفل من وترة الأنف. والتفرة من النبات: ما لم يكن من الجنبة. وهو - أيضا -: العشب إذا جف. وما نبت تحت الشجر. وأتفر الطلح: نبتت فيه نشأته؛ فهو متفر. وأرض متفرة وتفرة: إذا كان كلاما قصيرا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04132",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رتب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2167191,
+     2167882
+    ]
+   },
+   "text": "رتب الرجل يرتب: إذا انتصب قائما كما يرتب المصلي. وكذلك الكعب، وأرتبه الصبي إرتابا.\nوما أرتب فخذ فلان: أي ما أشد لحمه. وإن ساقيه لراتبان: يعني عضلهما ولحمهما. والرتب: ما أشرف من الأرض كالدرج، والرتبة: مثله.\nوالمراتب في الجبل والصحاري: الأعلام التي يرتب عليها العيون. وما في عيشه رتب: أي هوسهل.\nوالرتب: ما بين السابة إلى الوسطى، وقيل: ما بين الخنصر والبنصر. والمرتبة: المنزلة عند الملوك، والرتبة أيضا.\nوالترتب: الأبد.\nوجاء الناس ترتبا: أي جميعا.\nوالترتب: الدائم الثابت. وفي المثل: \" هو أثبت من رويتب الأظل \" وهو القراد إذا صار في أظل الناقة.\nواتخذ ترتبة - مشدد الباء -: أي شبه طريق يطأه. ورتب الرجل ثيابه: شدها عليه. ورتب الأمر: دام، وهو راتب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04133",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ترب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2167892,
+     2168279
+    ]
+   },
+   "text": "الترب والتراب: واحد. وأرض طيبة التربة. ولحم ترب: لطخ بالتراب. وتزبت الكتاب تتريبا. والترباء: نفس الأرض. وريح تربة: حملت ترابا. والتورب والتوراب والتيرب: التراب. وجمع التراب أتربة وتربان. وهو التريب أيضا.\nورأى رجل آخر ينظر إلى إبله وهو يفوق فقال: فق بلحم حرباء لا بلحم ترباء. وتربت يده: أي خسرت فلم تظفر بشيء.\nوترب: لصق بالتراب.\nوالتربة: بقلة خضراء ملأى ترابا. وشجرة شاكة ث"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04134",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "مرت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2168289,
+     2168670
+    ]
+   },
+   "text": "ها كأنها بسرة. وأترب الرجل: استغنى؛ وهو مترب وتارب. وقوله عزوجل: \" أو مسكينا ذا متربة \" من ذلك، وقيل: مضعفة ومذلة. والتربة: الضفة وشدة الحال.\nوالترب: اللدة، وجمعه أتراب. والمتاربة: مصاحبة الأتراب. والتريبة: ما بين الثندوتين إلى الترقوتين. ولكهل عظم تريبة. والجميع ترائب. وجمل تربوت: أي ذلول منقاد، وجمعه ترابيت.\nوتربة: واد من أودية اليمن.\nويترب: موضع بناحية اليمامة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04135",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تبر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2168680,
+     2168970
+    ]
+   },
+   "text": "التبر: الذهب والفضة قبل أن يعملا. وهو - أيضا -: كل جوهر كالنحاس والصفر. والتبرة: القطعة من الذهب.\nوالتبار: الهلاك، تبر الشيء يتبر تبارا. وقوله عزوجل: \" وكلا تبرنا تتبيرا \" أي أهلكناهم. والتبرة: الهلاك.\nوالتبرئة: مثل الهبرئة في الرأس.\nوالتتبير - في لغة حمير -: التكسير والتقطيع."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04136",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بتر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2168980,
+     2169350
+    ]
+   },
+   "text": "البتر: قطع الذنب ونحوه إذا استأصلته، بترته فانبتر، وأبترته فبتر، وصاحبه أبتر.\nوسيف باتر: يبتر الضريبة.\nوحلف له بتراء: أي ليس بعدها شيء.\nوالأبتر: الذي لا عقب له. والخاسر أيضا. ورجل أباتر: يبنر رحمه، وأبتر: مثله. والبترة: القطعة من الثوب والزمان.\nوالبتيراء: الشمس؛ في الحديث. والانبتار: العدو.\nوهومتبتر: أي ثقيل بطيء. والأبتران: العبد والعير؛ لقلة خيرهما."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04137",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "برت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2169360,
+     2169691
+    ]
+   },
+   "text": "البرت: الفأس، وجمعه أبرات. وقيل: خرته. والمبرت: السكر الطبرزذ. والبريت: المفازة؛ والبرية، والجميع البراريت. وقيل: الدليل، وهو البرت أيضا، والجميع أبرات.\nوبرت الشيء يبرته: أي قطعه، فهو مبروت. والبروت: صفاح الأقتاب، الواحد برت. والبرت: من أداة البيت؛ واحدته برتة، وهو زر من خشب يحفر وسطه ويثبت في مواضع عمد البيت."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04138",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ربت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2169701,
+     2169867
+    ]
+   },
+   "text": "مهمل عنده.\nالخارزنجي: التربيت: التربية، ربت الصبي: أي رببه. وضرب المرأة بيدها قليلا قليلا على جنب الصبي لينام.\nوالربت: الاستغلاق، يقال: ليس عليك غلت ولا ربت."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04139",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2169903,
+     2170406
+    ]
+   },
+   "text": "الرتم: خيط يعقد على الإصبع للعلامة، وهي الرتيمة، والجميع الرتائم. وارتتم الرجل ارتتاما: شد الرتيمة.\nوالرتمة: نبات من دق الشجر؛ شبه لدقته بالرتم. والحمامة ترتم: أي تلقط ذاك. ورتمت المعزى. ورتم الإنسان: إذا أخذه غشي من أكل الرتم، وقوم رتامى. ورتم فلان في بني فلان: أي نشأ.\nوغلام ما رتم بعد: ما أبان الكلام.\nوأرتم الفصيل فهو مرتم: إذا أجذى في سنامه. ورتمت الشيء: كسرته. ورتم الله أنفه. وشيء رتام: رفات، ومرتم: مثله.\nوما زلت راتما على الأمر: أي مقيما. وشر ترتم وترتتم: دائم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04140",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "مرت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2170416,
+     2170565
+    ]
+   },
+   "text": "أرض مرت، ومكان مرت: أملس، وجمعه مروت. ومرت الشيء يمرته: أي ملسه. وهو مرت الحاجبين والجسد: أي لا شعر عليه. والمرمريت: المكان الأملس؛ نحو المرت."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04141",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "متر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2170575,
+     2170699
+    ]
+   },
+   "text": "مترته: قطعته، والمتر: القطع.\nورأيتها تتماتر: أي تتجاذب.\nومترت به أمه: أي رمت به. ومتر بسلحه. ومترت الحبل مترا: مددته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04142",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تمر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2170709,
+     2171502
+    ]
+   },
+   "text": "التمر: معروف، وأتمرت النخلة. ورجل تامر: ذو تمر، وتمرني. وجمع التمر تمران. ولحم متمر: جعل على قدر التمر. وهو الميبس أيضا. وأتمر القوم: كثر عندهم التمر. وفي المثل: \" وجد عنده تمرة الغراب \" أي كل ما أراد. و \" هو أشبه به من التمرة بالتمرة \". و \" التمرة إلى التمرة تمر \". و \" كلاهما وتمرا \".\nوالتتمير: التقديد.\nوالتمر: طائر صغير أصغر من العصفور. والتمارى: شجيرة تنبت فيها مصع كأنها مصع العوسج.\nوبارك الله فيه وأتمر: بمعنى. ونفسه تمرة: أي طيبة. والتمرة: عجية تكون عند أصل الفوق. والمتمئر: الصلب الشديد في وصف الجردان. والتامور: القدح. وقيل: الإبريق. والتامورة: الحقة للسويقة. وغيل الأسد. وكل شيء غيب شيئا وواراه. والصومعة. والنفس. ودم القلب. والزعفران. وما بقي في الركية تامور: أي شيء من الماء. وما بها تامور: أي أحد، وكذلك تؤمري وتؤمور.\nوالتؤمري: المرأة الجميلة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04143",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ترم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2171512,
+     2171547
+    ]
+   },
+   "text": "مهمل عنده.\nالترم: وجع الخوران."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04144",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نتل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2171576,
+     2172030
+    ]
+   },
+   "text": "النتل: بيض النعام، وقيل: نتل. وجذب إلى قدم، يقال: استنتل الرجل من بين أصحابه: أي تقدم. وفلان نتل وناتل ومستنتل: أي عجل إلى الشر. واستنتل برأيه: تفرد به. واستنتل للأمر: استعد له.\nونتل في عدوه: أسرع، وهو النتلان. ورجل تنتل وينتيل: قصير، وكذلك التنتالة؛ كذا حكى الخارزنجي.\nوالنتل: العبد الضخم.\nوالنتل: الزجر والنهي. وتناتل النبت: إذا صار بعضه أطول من بعض. والنتيلة: الوسيلة. ونتل الحصان الفرس ينتلها: إذا علاها.\nونتلت الجراب: بمعنى نثلته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04145",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تلن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2172040,
+     2172208
+    ]
+   },
+   "text": "لي فيها تلونة وتلونة وتلنة وتلنة وتلانة: أي حاجة. والتلنة: التبث والمكث. وهي لك هبة لاتلنة فيها: أي لارجوع.\nويقال تلان: بمعنى الأن؛ في قول القائل: كما زعمت تلانا"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04146",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تلف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2172244,
+     2172457
+    ]
+   },
+   "text": "التلف: عطب وهلاك، تلف يتلف تلفا، وأتلف ماله. والمتلفة: مهواة مشرفة على التلف، وجمعها متالف.\nوقول الفرزدق: فأتلفنا المنايا وأتلفوا أي جعلناها تلفا لهم وجعلوها تلفا لنا، وقيل: صادفناها تتلفنا وصادفوها كذلك."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04147",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لفت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2172467,
+     2173070
+    ]
+   },
+   "text": "التفت: لي بالشيء على غير جهته؛ كلفت العنق، وعنق لفتاء. ولفت فلانا عن رأيه: أي صرفته عنه، ومنه الالتفات. ولفتاه: شقاه. والألفت من التيوس: الذي اعوج قرناه والتويا، وعنز لفتاء. والأحول، والتفتاء: الحولاء. والأحمق. والأضبط العامل يعمل بيديه جميعا.\nواللفوت: العسر الخلق. والمرأة التي تلتفت إلى زوجها الأول. والعيي اللسان.\nواللفت: الحمقاء. واللفوت: الناقة التي تلتفت أنت إلى صاحبها إذا غبطتها فتقول: لاشيء بها من السمن.\nواللفت: السلجم.\nواللفيتة: مرقة كالحيس، وقيل: عصيدة من تمر. وقيل: طعام من هبيد. ولفت به الأرض: ضربته بها.\nولفته بالعصا. ويقال للبقرة: اللفت، وليس بثبت."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04148",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فلت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2173080,
+     2173537
+    ]
+   },
+   "text": "الفلتة: آخر يوم من الشهر الذي بعده الشهر الحرام. والأمر الذي يقع عن غير إحكام. وأفلت الرجل وانفلت. وأفلت فلان فلانا: خلصه.\nوتفلت إلى الأمر: نازع إليه. وافتلته: اختلسه. وافتلت الرجل: مات فجأة. وافتلت الكلام: ارتجله.\nوجاء وقت الفلات: أي ساعة الفجاءة. وفرس فلتان: إذا كان نشيطا حديد الفؤاد، وفلتان: مثله. وثوب فلوت: لا ينضم طرفاه من صغره يفلت من اليد. وفلت كلت؛ وفلت: أي سريع. والفلتان من الرجال: التار الغليظ الربعة.\nوبردة فلتة: قصيرة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04149",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تفل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2173547,
+     2173812
+    ]
+   },
+   "text": "التتفل والتتفل والتتفل والتتفل: ولد الثعلب. والتتقل: شجيرة يقال لها: مشط الذئب، لها جراء كجراء القثاء. والتفل: رميك بالبزاق. والبزاق: التفل.\nوالتفل: سوء الريح وقذر الجلد، رجل تفل، وامرأة تفلة متفال، وقد تفل وتفل. والتفالة: دابة فيها نقط بيض، وجمعها تفافيل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04150",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فتل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2173822,
+     2174273
+    ]
+   },
+   "text": "الفتل: لي الحبل. والفتيلة: عنز فتلاء؛ في معنى لفتاء. ويقولون: فتلت ذؤابته: أي أزيل عن رأيه. وفتل في ذروته وغاربه. والفتيل: سحاءة في مشق النواة. وما فتلته بين أصابعك من خيط وغيره. وقوله عز وجل: \" ولا يظلمون فتيلا \" أي قدر ذلك. وفتلته عن حاجته: صرفته عنها. وانفتل من صلاته: التوى ملتفتا. وناقة فتلاء: إذا كان في ذراعها فتل وبيون عن الجنب. والفتلة: حمل السمر والعرفط، يقال: أفتلت السمرة إفتالا. وما أغنى عنه فتلة: أي شيئا. والفتال: البلبل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04151",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تبل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2174309,
+     2174632
+    ]
+   },
+   "text": "التبل: عداوة يطلب بها، تبلني، ولي عنده تبل، والجميع التبول والتبابيل.\nوتبلهم الدهر: رماهم بصروفه. وتبل فؤاده عشقا. وتبله الحب وأتبله. وأتبل قلبه - أيضا -: فسد.\nوتبالة: بلاد مخصبة باليمن. وفي المثل: \" ما حللت بطن تبالة لتحرم الأضياف \" أي لم تبتدئ في أمرك بالجود وأنت تريد تركه. والتابل والتوابل: أبزار القدر، تو"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04152",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بلت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2174643,
+     2174702
+    ]
+   },
+   "text": "القدر وتبلتها وتابلتها: بزرتها.\nوالتبال: صاحب التوابل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04153",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بتل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2174712,
+     2175590
+    ]
+   },
+   "text": "البتل: تمييز الشيء من الشيء. وأعطيته بتا بتلا، وأصله القطع. وفي الصدقة: بتة بتلة. وعمرة بتلاء. والبتلة: الواجبة.\nورمل بتل وبتل: منقطع من الرمال. وكثيب بتل. والبتول: كل امرأة تنقبض عن الرجال ولا شهوة لها فيهم. ومنه التبتل وهو ترك النكاح. ومنه قيل لمريم - عليها السلام -: البتول. فأما قوله عز وجل: \" وتبتل إليه تبتيلا \" أي أخلص له إخلاصا. والانبتال: الانقطاع والانفراد. ومر على بتيلة وبتلاء من رأيه: أي على عزيمة لا ترد، ومنبتلة من رأيه: مثله.\nوالبتيلة: كل عضو بلحمه من أعضاء اللحم؛ مكتنزة على حيالها، وجمعها بتائل.\nوامرأة مبتلة: تامة الأعضاء والخلق، وجمل مبتل. والبتل في النساء: انفراد كل شيء منها بحسنه.\nورجل أبتل: بعيد ما بين الوركين. وخصر بتيل: منخزل. والتبتل: التجرد في الشر والعذل. وانبتل في السير: مضى وجد.\nوالبتل: أسفل الجبل كهيئات المسايل، الواحد بتيل. والبتول: الفسيلة من النخل. والمبتل: المتدلي كبائسه. وكذلك البتيلة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04154",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بلت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2175600,
+     2175875
+    ]
+   },
+   "text": "المبنت: المهر المضمون.\nوتبا لفلان وبلتا. وبلت الشيء: إذا قطعته. وبلت لسانه بلاتة؛ فهو بليت: أي طليق. وبلت الرجل يبلت: فصضل وبين. والبليتب: الأريب واللبيب، وقيل: الفصيح من الرجال. وبلت يبلت: إذا انقطع كلامه ولم يتحرك، وبلت تبليتا: مثله.\nوبلتيت اللحم بلتاة: قطعته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04155",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تلب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2175885,
+     2176229
+    ]
+   },
+   "text": "التلب في قول الشاعر:\nأهل التلب كلهم مهجوره\nاسم موضع. والتألب: القصير، وقيل: الغليظ المجتمع. وهو من النساء: النصف، ومن الدواب: الثني. وشجر تتخذ منه القسي.\nوالتولب: الحمار الصغير. والصبي الطفل، والجميع التوالب. وقيل: هو السائس والتابع. والتلأبيبة: من اتلأب الشيء أي امتد واستوى. والمتلئب - أيضا -: الساقط عن المنزلة التي كان عليها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04156",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لتب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2176239,
+     2176411
+    ]
+   },
+   "text": "اللتب: اللبس، لتب عليه ثوبه.\nولتب في سبلة الناقة: وجأ فيها.\nولتب على الأمر وثبت: واحد. ولتب به: أي لزق به. وألتبت الجل على الدابة: أثبته عليه. وألتبت الشيء: أدمته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04157",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تلم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2176447,
+     2176694
+    ]
+   },
+   "text": "التلم: مشق الكراب من الأرض؛ بلغة اليمن. وأثر اللؤمة والفدان، والجميع الاتلام. وهم يتلمون الأرض تلما. والتلام: الأكرة يتلمون الأرض. والتلام: الصاغة، الواحد تلم. وقيل: الحملاج الذي ينفخ فيه وهو التلمود.\nوالتلام: التلاميذ، فرخم، وكذلك التلم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04158",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2176704,
+     2176819
+    ]
+   },
+   "text": "اللتم: طعن في نحر البعير بالشفرة ونحوها. ولتم رأسه بصخرة: رضخه بها. ولتم وجهه ولطمه: واحد. ولتم بخرئه: رمى به."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04159",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تمل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2176829,
+     2176991
+    ]
+   },
+   "text": "التميلة: دويبة مثل الهرة، والجميع التملان. والتملول: القنا برى - بالنبطية -. واتمأل السنام: انتصب وطال.\nوأبو تميلة: ذكر عناق الأرض.\nوالتميلة: عناق الأرض."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04160",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ملت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2177001,
+     2177060
+    ]
+   },
+   "text": "الأماليت: الإبل السراع؛ كالأماليس.\nوالمليت: سنف المرخ."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04161",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نتف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2177115,
+     2177326
+    ]
+   },
+   "text": "النتف: نزع الشعر والريش.\nوالنتاف: ما انتتف من ذلك.\nوفلان نتفة، وقد نتف من كل شيء طرفا، وقوم نتفون. ونتف في القوس: نزع فيها خفيفا، وهونتيف.\nوكان بينهم نتفة: أي شيء هين. وغراب نتف الجناح: منتتفه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04162",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نفت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2177336,
+     2177534
+    ]
+   },
+   "text": "القدر تنفت نفتانا: إذا غلى المرق فلزق بجوانب القدر فيبس عليه. والنفيتة: أغلظ من السخينة. والقدر تنافت: أي ترمي بمثل السهام من الغلي. ورجل نفات الصدر: يجيش صدره بالغش والعداوة، ينفت عليه غضبا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04163",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تنف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2177544,
+     2177632
+    ]
+   },
+   "text": "التنوفة: القفر من الأرض، والجميع التنائف. ويقال: تنائف تنف: أي واسعة بعيدة الأطراف."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04164",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فتن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2177642,
+     2178194
+    ]
+   },
+   "text": "فتن يفتن فتونا، وهو فاتن مفتتن. والفتنة: العذاب. والبلاء. وما يقع بين الناس من الحروب. والفتانان: الدرهم والدينار.\nوفي العشق: فتن بها. وفتنته وأفتنته: بمعنى. والفتن: إحراق الشيء بالنار كالورق. والفتين: المحترق. ومنه قوله عز وجل: \" يوم هم علف النار يفتنون \". ودينار مفتون: أدخل النار. وقوله عزوجل: \" ما أنتم عليه بفاتنين \" أي بمضلين.\nوالفتان: من أحلاس الرحل.\nوالفتن: الضرب واللون، والعيش فتنان: أي لونان، وجمعه أفتن. ومضى فتن من الدهر: أي حين منه.\nوالفتنان: الغدوة والعشية.\nوالفتين: الحرة من الأرض، وجمعه فتائن وفتن."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04165",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تبن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2178229,
+     2178548
+    ]
+   },
+   "text": "التبن: معروف، والتبن: لغة. والعس الكبير. وهو من الرجال: السمح. السيد. والشريف. واسم من أسماء الذئاب.\nوفرس متبون: معلوف بالتبن. ورجل تبن طبن: ذو تبانة وتبن. وتبنت: دققت النظر في الأمور.\nوالتبانية: كالطبانية. وتكلم من غير تبنة: أي من غير فطنة. والتبان: شبه السراويل، وجمعه تبابين.\nواتبن الثوب اتبانا: لبسه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04166",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نبت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2178558,
+     2178882
+    ]
+   },
+   "text": "النبت: الحشيش وما ينبت من الأرض. والنبات: فعله، يقال: أنبت الله النبات إنباتا ونباتا. ونبت الحب تنبيتا. وهي النبائت. والنبتة: ضرب من فعل النبات.\nوالنبيت: الأصل.\nوالمنبت: الموضع الذي ينبت منه الشيء.\nوأنبت البقل: بمعنى نبت. والنابتة: قوم من الحشوية لا رأي لهم. والينبوتة: شجر الخشخاش. وهوخبيت نبيت: بمعنى الثاء."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04167",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بنت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2178892,
+     2179056
+    ]
+   },
+   "text": "مهمل عنده.\nالخارزنجي: شرح الأمر فبنته تبنيتا: أي بينه تبيينا. وحديث مبنت: أي مقصوص.\nوبنته بكذا: أي بكته به.\nوبنت كلامه: أي وضعه موضعه. والمبنت: المستخبر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04168",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نتب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2179066,
+     2179113
+    ]
+   },
+   "text": "مهمل أيضا: النتوب: النتو والنهود، نتب الثدي."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04169",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تنم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2179149,
+     2179231
+    ]
+   },
+   "text": "التنوم: شجر له حمل صغار تزول مع الشمس. ويقال: كأن وجهه تنومة: يعني به الخضرة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04170",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "متن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2179248,
+     2180103
+    ]
+   },
+   "text": "المتن: يذكر ويؤنث، ويقال: متنة.\nوالمتنان: لحمتان معصوبتان بينهما صلب الظهر، معلوبان بعقب، والجميع المتون. ومتنته: ضربت متنه بالسوط.\nوالممتون: الممدود.\nومتن في الأرض: ذهب فيها. ومتن بالمكان: أقام به. والمتين من كل شيء: القوي، متن متانة.\nوالمتن من الأرض: ما ظهر وارتفع وصلب، والجميع المتان. وكذلك كل شيء كالسيف والمزادة.\nورجل متن: صلب.\nوالمماتنة: المباعدة في الغاية. ومتن بما في بطنه: خذف به. وسار سيرا مماتنا: أي صابرا على العدو. وهو في الشعر: المغالبة. والمتن: استخراج أنثيي الدابة بعروقهما، متنته فهو ممتون.\nوالمتنان: النبت الذي يسمى الكرة. والتماتين في المظلة: التضريب في البيت ليستقيم، يقال للمرأة: متني بيتك. والمتن: ما بين كل طريقين من المظلة. والتمتين: أن تقول لمن يسابقك: تقدمني إلى موضع كذا ثم ألحقك. ومتن به متنا: إذا مضى به يومه أجمع. ومتن علينا بالزيارة: أي ألح علينا. ومتن لي بالله: أي حلف.\nوالمتن: النكاح."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04171",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نمت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2180113,
+     2180148
+    ]
+   },
+   "text": "النمت: ضرب من النبت، يؤكل ثمرها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04172",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2180203,
+     2180230
+    ]
+   },
+   "text": "البتم: حصن ببلاد فرغانة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04173",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ظأت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2180284,
+     2180337
+    ]
+   },
+   "text": "ظأته وذاته: خنقه. والذات: أشد الخنق."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04174",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تثا",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2180366,
+     2180418
+    ]
+   },
+   "text": "التثا: سويق المقل. وتثاة وتثى: قشور التمر ورديئه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04175",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "توث",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2180428,
+     2180458
+    ]
+   },
+   "text": "التوث: الفرصاد، ويقال: ثوت."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04176",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وتر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2180487,
+     2181822
+    ]
+   },
+   "text": "الوتر: لغة في الوتر وهو الفرد، ومنه: صلاة الوتر، والفعل أوتر إيتارا. والواتر والموتر: الفرد.\nوالوتر: ظلامة في دم. وإذا أدركه بمكروه فقد وتره. وأنا موتور وهو واتر. والوتير: الوتر. ويقال: وتر أيضا. وفي الحديث: \" قلدوا الخيل ولا تقلدوها الأوتار \" على الذحول، وكذلك قوله: \" من فاتته صلاة العصر فكأنما وتر أهله وماله \". والوتيرة: الغميزة في الأمر. والفرضة في وسط الشفة. والمنقاد من الأرض المرتفع. وقطعة من الأرض مطردة. والطريقة. والسجية. والوردة البيضاء. وغرة الفرس إذا كانت مستديرة. وحلقة يتعلم عليها الطعن. والفترة عن العمل والمشي. والمداومة على الشيء؛ مأخوذ من التواتر.\nوالمواترة: المتابعة.\nوتواترت القطاة والإبل: جاء بعضها في إثر بعض ولم يجئن مصطفات. ومنه: واتر كتبك. وقوله عزوجل: \" ثم أرسلنا رسلنا تترى \" من ذلك؛ ومعناه: وترى، ويقرأ: تترا - بالتنوين - ومعناه: بعثا.\nوالمواترة من النوق: التي إذا بركت وضعت إحدى يديها؛ فإذا اطمأنت وضعتهما جميعا؛ ثم تضع وركيها قليلا قليلا. وفلان ما يواتره الهم: أي يفارقه ولا يغبه. والوتر: وتر القوس، وجمعه أوتار. ووتر قوسه وأوترها.\nوالتوتير في قوائم الفرس: كالشنج. والوترة: جليدة بين الإبهام والسبابة. والحاجز بين المنخرين: وترة. ووتيرة أيضا - فيهما جميعا -. وأسافل ما بين كل إصبعين: وتيرة. والوتائر: اللحمات التي بين مخالب الضبع وغيرها من السبع. والوترة: إطار الكمرة. ووترة الفخذ: عصبة باطنها.\nووترة البيت: ما يوتر بالأعمدة.\nوالوترة: الفترة في السير."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04177",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رتو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2181832,
+     2182489
+    ]
+   },
+   "text": "الرتو: المشي والخطو. وكل خطوة: رتوة. وهويترتى في مشيته. والرتأن: كالرتكان. والرتوة: المرحلة أيضا. والفضاء من الأرض. والمشرف منها. والمنزلة عند السلطان. والرمية.\nومشى رتوة: أي قليلا.\nوالرتو: شد الشيء بالشيء. ورتا في ذرعه: كقولهم فت في عضده. ولا يرتو لبنه شيء: أي لا يملاصدره.\nورتوت القوس: شددت وترها. وكذلك إذا أرخيتها، وهو من الأضداد. ورتا الدلو يرتو رتوا: أي مد مدا رفيقا. ورتا برأسه: أومأ به. وقوله: ترتى بالعرى تشذ. ويروى: ترتو: تقطر. والرتوة: القطرة. ورتوت الشيء: أصلحته. وقوله - صلى الله عليه وسلم - في الحساء: \" يرتو فؤاد الحزين \" أي يقويه ويسكنه. وما رتا شيئا من الطعام: أي ما أكله.\nوأرتأت الضحك إرتاء: إذا ضحكت ضحكا في فتور."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04178",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "رتأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2182499,
+     2182586
+    ]
+   },
+   "text": "رتأت بالمكان رتوا: أقمت به. ورتأه: أي خنقه. ورتأت في ذرعه - مهموز -: أي ملأت صدره."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04179",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تور",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2182596,
+     2182643
+    ]
+   },
+   "text": "التور: تذكره العرب. وتارة: ألفها واو، والجمع"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04180",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تار",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2182653,
+     2183004
+    ]
+   },
+   "text": "ات وتير. والتور: الرسول. والتورة: الجارية التي تترسل بين العشاق. والتؤور: اتباع الشرط. وهو يتار علىكذا: أي يدار عليه. ومنه فراء متاز: أي يرمى بالأبصار. وأترته بصري: بمعنى أتارته. ويقولون: أفردوني وأتاروني.\nوأترت الشيء: فعلته تارة بعد تارة.\nويقال: تاورته، وهما يتتاوران. وذكر الخارزنجي: توريت الكتاب، والتورية: الكتاب، وجعل ا"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04181",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لتا",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2183014,
+     2183069
+    ]
+   },
+   "text": "ء أصلية. وحكمه أن يكون في باب \" ورى \" في لفيف الراء."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04182",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تأر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2183079,
+     2183157
+    ]
+   },
+   "text": "التأتر: الانتهار وأتارني بالعصا: ضربني بها.\nوأتارني بعينه إتأرا: حدق إلي."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04183",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "روت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2183174,
+     2183231
+    ]
+   },
+   "text": "مهمل عنده.\nأهل اليمن يسمون التبن: الرات، وجمعه روات."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04184",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تير",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2183241,
+     2183294
+    ]
+   },
+   "text": "التير: التيه، وما أتيره، ورجل تتار: إذا كان تياها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04185",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أتر",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2183304,
+     2183332
+    ]
+   },
+   "text": "أترت القوس ووترتها: واحد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04186",
+   "section": "dictionary",
+   "price": 5,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تلو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2183361,
+     2184507
+    ]
+   },
+   "text": "تلا يتلو تلاوة: أي قرأ. والمتلى: المردد للتلاوة. وتلاه: أي رواه. وتلا الشيء يتلو تلوا: تبع، فهو تال،: تابع.\nوالمتالي: الأمهات تلاهن الأولاد، الواحدة متل. وناقة متلية: تنتج في آخر النتاج. وأتلى القوم فهم متلون: صارت لهم إبل متال. ويقولون: \" لا دريت ولا أتليت \" أي لا استطعت. والتلى: الأعجاز، واحدها تلوة. والتلو: ولد الشاة، وجمعه تلاء. والتلوة: الأنثى؛ وهي التي استكرشت. وهذه تلية ما تقدم: أي تالية.\nوالتلاء: الذمة والجوار؛ وهو أن يكتب على سهم: فلان جاري، يقال: أتله سهما. واستتليته فأتلاني.\nوالتلاء: الحوالة، أتليت فلانا على فلان: أحلته عليه. وتلاالقوم عني يتلون: أي تركوني وخذلوني.\nوتلوت القوم: طردتهم وسقتهم. وتلوته: صرعته. وتلاسهاما: أمرها على يده. وتلي من الشهر كذا: أي بقي؛ يتلى تلى.\nوتليت له عندي تلاوة: أي بقية. وتتليت حقي: أي تتبعته. واتليت حقي: اقتضيت. وذهبت تلية الشباب: أي بقيته. والتتلية: قضاء بعض الصلاة. والرجل متل. وتلى يتلي تتلية: إذا كان بآخر رمق.\nوهو أنكد من تالي النجم: يعنون الدبران.\nوالتلوة: النمرة. والتلي: القدح الصغير. والعس الضخم. والتليان: ماءان لبني الأضبط؛ واحدهما تلي، وهما من الآبار التي يستقى منها بالدلاء والأرشية. وما زلت أتلو زيدا حتى أتليته: أي سبقته فجعلته خلفي يتلوني."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04187",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ليت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2184768,
+     2185328
+    ]
+   },
+   "text": "ليت: كلمة تمن، يقولون: ليتني وليتي. وقوله عزوجل: \" لا يلتكم من أعمالكم شيئا \" من قوله: ألاتني حقي وألاتني عن وجهي.\nولاتني - أيضا -: صرفني.\nولات الخبر عليه: أي عماه وخلطه؛ يليته.\nولاته حقه يليته ويلوته. ويقولون: الحمد لله الذي لا يفات ولا يلات: أي لا يستبد عليه بأمر ولا يمنع مما يريد.\nويقال: اللآت: بمعنى الليل، وأنشدوا:\nكأن طعم ريقها باللات ... قبيل أن تقوم للصلاة\nولات في الناس مثله: أي ليس.\nوقوله: \" ولات حين مناص \" بمعنى ليس.\nولت أنك فعلت كذا: أي ليت. والليت: صفحة العنق، وهما ليتان، والجمع الليتة. واللآت: اسم صنم كان يعبد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04188",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أتل",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2185338,
+     2185503
+    ]
+   },
+   "text": "الأتل: سواد البرمة. وأتل الرجل: امتلأ غضبا فقصر في مشيته وقارب خطوه، وهو الأتلان. وشرب حتى أتل: أي امتلأ.\nوقوم أتل ووتل: شباع. والأوتل: الشبعان."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04189",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لتأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2185513,
+     2185649
+    ]
+   },
+   "text": "لتأت المرأة لتأ: نكحتها. ولتأت أنفه: كسرته. ولتأت إليه ببصري: حددت إليه النظر. ولعن الله أما لتأت به: أي رمت به ولتأ بسلحه: مصع به."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04190",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "ألت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2185659,
+     2185820
+    ]
+   },
+   "text": "ألت يألت: أي نقص، من قوله عزوجل: \" وما ألتناهم من عملهم من شيء \". وآلته بيمين شديدة: أي شدد عليه. والألت: القسم. والظلم والجور، ويقولون: ولت وألت: أي ظلم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04191",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "لوت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2185830,
+     2186032
+    ]
+   },
+   "text": "مهمل عنده.\nاللوت: الكتمان، لات السر يلوته. ولاته حقه يلوته ويليته: أي حبسه. ومايلوتك عني: أي مايحبسك عني.\nولات قوسه يلوتها: أي خطمها.\nوهي اللت فعلت كذا: بمعنى اللذ. وهن اللات واللآتي واللوات."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04192",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تين",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2186061,
+     2186112
+    ]
+   },
+   "text": "التين: من الفواكه، الواحدة تينة. والتينة: الدبر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04193",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "يتن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2186122,
+     2186187
+    ]
+   },
+   "text": "اليتن: الولاد المنكوس؛ فالولد موتن، وأيتنت المرأة تؤين إيتانا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04194",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وتن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2186197,
+     2186510
+    ]
+   },
+   "text": "الوتين: عرق يسقي الكبد، وثلاثة أوتنة، والجميع الوتن. ورجل موتون: إذا انقطع ويينه. واستوتنت عني الخبر: حبسته عني.\nوواتنه مواتنة: أي لزمه. وهي المقاربة أيضا.\nوالواتن من المياه: الدائم العفن. ووتن بالمكان: أقام به؛ وتونا. وواتنته مواتنة: إذا فعلت مثل فعله.\nوالوتن: لغة في اليتن، وقد أوتنت المرأة وأيتنت."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04195",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أتن",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2186520,
+     2186906
+    ]
+   },
+   "text": "الأتان: الحمار، والأتن والاتن جمعه. وأتان الضحل: صخرة في الماء. وأتن يأتن - بمعنى أتل -: قارب خطوه.\nوالأتان: قاعدة الهودج. ومقام المستقي. وفي المثل: \" كان حمارا فاستأتن \". والمأتوناء: الأتن. والأتون: الثبات في الموضع، يقال: أتن ووتن. والأتون: معروف. والأتن والوتن: بمعنى اليتن في الولاد، وقد آتنت وأوتنت وأيتنت. والأتن: المرتفعة من الأرض. وأتن الرجل: امتلأ غضبا وقارب خطوه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04196",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نتأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2186916,
+     2187153
+    ]
+   },
+   "text": "النتوء: خروج الشيء من موضعه من غير بينونة، وهو ناتئ. وتنتى فلان إلي وتنزى: بمعنى.\nواستنتى الدمل: أي استقرن، ونتأ - بالهمز -: مثله.\nونتن من فلان لفلان: إذا خاف منه وفزع. وفي المثل: \" تحقره وينتأ \".\nوأنتى الرجل: إذا تأخر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04197",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أنت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2187163,
+     2187338
+    ]
+   },
+   "text": "مهمل عنده.\nالمأنوت: الذي يأنته الناس أي يحسدونه. وأنته - أيضا -: إذا عانه، ومأنوت: أي معيون. ومثله: تاءنت له.\nوالأنيت: كالزحير والأنين. ويقولون: يا أنت: بمعنى يا هذا."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04198",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تون",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2187348,
+     2187462
+    ]
+   },
+   "text": "مهمل عنده: التتاون: احتيال كأنه خديعة، يستعمل ذلك في الصيد وغيره. والتان: غزل يثبت به الخياط القطن على الثوب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04199",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "نأت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2187472,
+     2187678
+    ]
+   },
+   "text": "مهمل أيضا: نأت ينأت: أي حسد. وكذلك إذ أن أنينا. والنئيت: اعتماد الصدر بالزفير. ونأت الحمار: نهق وصاح.\nوالنتأت: نحو النهات.\nونات ينوت نوتا: أي تمايل من النعاس. والنؤتي: الملاح. ويقال للناس: النات."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04200",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تنأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2187688,
+     2187778
+    ]
+   },
+   "text": "تنأت بالبلد تنؤا: قطنته. وتنأ على كذا: لزمه، ومنه التناء لجمع التانئ: المولود بالبلد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04201",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فوت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2187807,
+     2187886
+    ]
+   },
+   "text": "فات يفوت فوتا؛ فهو فائت ومفوت. وبينهما فوت فائت: أي بون، وتفاوت. وإنه لا ي"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04202",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فتا",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2187896,
+     2188305
+    ]
+   },
+   "text": "ت: أي لا يسبق إليه.\nويقال للخلل الذي بين الأصابع: فوت، وجمعه أفوات. وجعل الله رزقه فوت فمه: أي قدر ما يفوت فمه ولا يقدر عليه.\nوأفلتنا فوت اليد وفويت الظفر. وافتات كلاما: ابتدعه. وافتئت على فلان في ابنته: أي زوجت من غير أمره، وقيل: غير مهموز أيضا.\nوتفوت على أبيه في ماله: أى فات أباه بماله. وافتات الأمر: بمعنى فات. وموت الفوات: موت الفجاءة. وافتات علينا فلان وافترى: بمعنى.\nوافت"
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04203",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أتب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2188316,
+     2188410
+    ]
+   },
+   "text": "أمره: استبد به؛ افتئاتا؛ ومضى على رأيه. ورجل فويت: لا يشاور أحدا. وافتئت فلان: مات فجاءة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04204",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فتأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2188420,
+     2188573
+    ]
+   },
+   "text": "فتئ فلان يفعل كذا: أي طفق، من قوله عزوجل: \" تفتؤ تذكر يوسف \". وفتأت به: رفقت به. وفتأته عن رأيه: صرفته عنه. وفتئت عن الأمر: إذا انقدعت عنه ونسيته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04205",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تفأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2188583,
+     2188708
+    ]
+   },
+   "text": "أتيتهم على تفئة ذاك: أي إتجانه وحينه، وكذلك: تثفة ذاك: بمعناه - على القلب -، وتفيئة - بوزن فعيلة -، وتئفة - بوزن تعفة -."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04206",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "فتى",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2188718,
+     2189188
+    ]
+   },
+   "text": "الفتى والفتاة: الشاب والشابة، فتي يفتى. وفعل ذاك في فتائه - ممدود -. وجمعه فتية وفتيان وفتو وفتيات وأفتاء وفتياء. وفتي: جمع الفتى.\nوأقمت عنده فتى من النهار: أي ساعة منه. والفتيان: الليل والنهار. وقيل في تصغير الفتية: أفيتية. وللفتيان: فتين.\nوأفتى الفقيه يفتي إفتاء: إذا بين المبهم، وهي الفتيا؛ وفي لغة: الفتوى. وفتوت القوم أفتوهم: أي غلبتهم بالفتوة.\nوالفتي: قدح الشطار من الأعراب. وأفتى الرجل: شرب بالفتي. والفتين: الحرار، واحدها فتة، كعزة وعزين."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04207",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "توف",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2189198,
+     2189623
+    ]
+   },
+   "text": "مهمل.\nالخارزنجي: في سيره توفة: أي إبطاء. وما تركت له توفة: أي حاجة. وتاف - فهو تائف -: أي أبطأ.\nوالتوفة - أيضا -: العيب والمطعن. والغرة. وإنه لذو توفات: أي كذب وخيانة وذنب. وتاف بصر الرجل: أي تاه.\nوجاء على تئفة ذاك وتفئة ذاك: أي على حينه وإبانه. وما فيه توفة: أي مزيد. وطلب علي توفة: أي عثرة.\nويقال للمرأة المحقورة الخاملة: تفة. والتفة: عناق الأرض، وقيل: دويبة تأكل اللحم، ومنه: \" أغنى من التفة عن الرفة \"."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04208",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أفت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2189633,
+     2189824
+    ]
+   },
+   "text": "الأفت: الجمل السريع الذي يفتئت على الإبل في السير؛ وهو غلبته إياها. وقيل: هو الكريم من الإبل.\nوهو أفت من الأفتات: أي داهية من الرجال. وقيل: هو العجب. والإفت: الإفك. وأفت: حي من هذيل."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04209",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "توب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2189853,
+     2189988
+    ]
+   },
+   "text": "تاب إلى الله توبة ومتابا. وقوله عزوجل: \" وقابل التوب \" أراد التوبة. والتوبة: الإسلام، يقال: أدرك فلان زمن التوبة. والتابة: التوبة."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04210",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بيت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2189998,
+     2190942
+    ]
+   },
+   "text": "بيت الله: الكعبة. والبيت: من أبيات الشعر؛ ومن بيوت الناس. وبيوتات العرب: أحياؤها. وبيت فلان أبياتا تبييتا: بناها. والبيتوتة: دخولك في الليل. وبت أفعل كذا: بالليل، ويستعمل في النهار أيضا.\nوبات يبات ويبيت. وأباتهم الله إباتة حسنة؛ وبيتوتة.\nأباتهم الليل بياتا.\nوما عنده بيت ليلة وبيتة ليلة: أي قوتها. وامرأة الرجل وبيته: واحد. والبيوت: النساء، وقيل: النكاح، وبات يبيت بيتا. وبنى عليه بيتا: إذا تزوج. والبيت: الفرش. ولبن وماء بيوت: إذا مضى عليه ليل فبرد وصفا.\nوحوض بيوت: ملىء بالأمس. وبيوت الهم: الذي بات في الصدر. وسن بيوتة: لا تسقط. وتبيت الطعام تبييتا؛ والقوم. وبيتهم: إذا طرقتهم ليلا. وتبيته عن كذا: أي احتبسته فابته عندي. ويقولون: بيتك الله في عافية، ولا يقولون أباتك. والمستبيت: الفقير. وابتات يبتات: بمعنى بيت.\nوبيت فلان قول فلان: أي غيره. وسمي بيت الشعر بيتا لأنه مقدر بوزن معلوم. وبيت: قدر، من قوله عز وجل: \" إذ يبيتون ما لا يرضى من القول \". والتبييت في النخل: أن يشذبها من شوكها وسعفها."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04211",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أتب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2190952,
+     2191273
+    ]
+   },
+   "text": "الإتب: شيء لا رباط له كالتكة؛ وهو قميص غير مخيط الجانبين، وهو المئتبة أيضا. وقيل: الإتب الدرع، وجمعه آتاب وأتوب. وائتتبت المرأة: لبست الإتب. وأتبتها: درعتها. والتأتب: الاستعداد.\nوتأتب قوسه: وهو أن يخرج منكبيه من حمالة قوسه. والمؤتب الظهر: الأحنف المائل. وتأتب السلاح: تقلده وقوي على احتماله. وتأتب: تصلب وتشدد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04212",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أبت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2191283,
+     2191401
+    ]
+   },
+   "text": "يوم أبت وليلة أبتة: أي شديد الحر مع سكون ريح. وأبت من الشراب يأبت: أي شرب حتى ينتفخ.\nوالمأبوت: الذي أصابه الحر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04213",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تئب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2191411,
+     2191619
+    ]
+   },
+   "text": "مهمل عنده.\nالخارزنجي: التياب: الشديد الضخم من الدواب. وجري تيأب: أي سريع. وسقاء تيأبي: ضخم ذكره في هذا الباب، ولوذكره في اللفيف من الباء لكان أولى.\nوذكر التيباية: القصير الجسم الذي إذا مشى رمى بيديه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04214",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وبت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2191629,
+     2191665
+    ]
+   },
+   "text": "وبت بالمكان يبت وبتا: إذا ثبت به."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04215",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وتب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2191675,
+     2191709
+    ]
+   },
+   "text": "وتبت الثوب توتيبا: بمعنى الإتب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04216",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تاب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2191719,
+     2191878
+    ]
+   },
+   "text": "ذكر أيضا: التواب: القصير من الخيل الغليظ اللحم الفسيح القدر، والأنثى توابة. والتوأباني: خلف الناقة.\nوهو بباب اللفيف من كتاب الباء أولى، لأن أصله من وأب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04217",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "توم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2191907,
+     2192741
+    ]
+   },
+   "text": "التومة: القرط. والدرة، وجمعها توم. والمتوم: المقلد ذاك. وقيل: هي حبة تتخذ من فضة كالدرة.\nوالتوم: البيض. ويقال للصدفة: أم تومة. والتوام: اسم الثاني من القداح. وكوكب من كواكب الجوزاء. والتؤامية: الدرة؛ نسبت إلى تؤام قصبة عمان. وتوائم النجوم: السماكان والفرقدان والنسران. وقصيدة متاءمة: وهي التي على اثنتين أي قافيتها على حرفين. والتوأمان: ولدان في بطن، أتأمت المرأة وهي متئم. والتؤوم من النساء: التي تلد التوأم، وهي المتآم أيضا.\nوالتوأمان: بقلة لها ثمرة مثل الكمون؛ كثيرة الورق واللبن، الواحدة توأمانة.\nوالتوأمات: من مراكب النساء. والمتائم: الذي يجيء بعدو تؤام. والمتاءمة في النسج: المبرم على خيطين. وقيل: غزل متاوم أيضا. وقالوا: هما توامان - بغيرهمز -، ونساء متاويم. ويقال للفلاة البعيدة: متام؛ أي تهلك سالكها جماعات جماعات وقيل: تري الشخص شخصين من اضطراب السراب. والتويمة: اسم ماء من مياه بني سليم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04218",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "تيم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2192751,
+     2193126
+    ]
+   },
+   "text": "تيم: قبيلة. والتيمة: الشاة الربيبة، واتام الرجل واتامت المرأة: ذبحا ذلك. وهي - أيضا -: الشاة الزائدة على الأربعين.\nوالتيم: العبد، ومنه سمي تيم اللآت أي عبد اللات. وتيمه الحب: أي عبده واستعبده. وقيل: هو المضلل، ومنه أرض تيماء: أي تضلل من يدخلها. وتامت فؤادك: أي علقته. ومنه التيمة: للتي تعلق على الصبي. والتيماء: المفازة التي تتيم الناس أي تذهب بهم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04219",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "يتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2193136,
+     2193481
+    ]
+   },
+   "text": "اليتم: فقدان الأب، يتم ييتم يتما، وأيتمه الله، ويتم يتما. والميتمة: اليتامى. وأيتمت المراة، وامرأة موتم: لها أيتام.\nواليتيمة من الرمل: الصريمة المنقطعة المنفردة. واليتم: الانفراد. واليتيم: البطيء من الخيل، من قولهم: في سيره يتم وأتم: أي بطء. ويتم ييتم: أبطأ. واليتم: الهم. والدرة اليتيمة: معروفة. واليتائم: اسم جبل من جبال بني سليم."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04220",
+   "section": "dictionary",
+   "price": 4,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "موت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2193491,
+     2194165
+    ]
+   },
+   "text": "مات يموت. وميت أصله ميوت، ويقولون: ميت. والميتة: ما لم تدرك ذكاته. والميتة: الموت. والموتة: الواحدة منه، والموتان والموات كذلك. وموتان الأرض: التي لم تعمر بعد. والموات: ما لم يكن ذا روح. والموتان مثل الموات في الأرض. والموتة: الجنون. ومؤتة: اسم أرض. وهو مستميت إلى كذا: أي يظن أنه إن لم يصل إليه مات. وقيل: هو الخاضع الذليل، واستمات الشيء: استرخى. وقيل: هو الذي يتجان وليس بمجنون. والمستقتل في الحرب. والموتة في الكلام: فتور وضعف؛ منه.\nورجل موتان الفؤاد: إذا لم يكن حركا. والمماوتة: المصابرة في الحرب. وناقة مميت ومميتة: تموت أولادها. وأمات فلان بنين: أي مات له بنون. وأمات الناس: وقع الموت في إبلهم. وموت مائت: شديد. وهو يمات من الوجع: إذا اشتد وجعه."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04221",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أمت",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2194175,
+     2194549
+    ]
+   },
+   "text": "الأمت: العوج. والعيب. والحزر والتقدير. والتقصير. والتهوين. والطريقة الحسنة. والأكمة المحددة. والناشز من الأرض المرتفع. وشيء مأموت: معروف؛ في شعررؤبة. ورجل مأموت: مذموم الخلق لا يدوم على شيء. والمؤمت: الشيء المملوء. وملاقربته فلم يترك فيها أمتا: أي هزمة.\nوالمأموت: الموقوت، كل إلى أجل مأموت، وأمت له وقتا يأمته، واءمت لنا، وقوم مأموتون. وماة مأموت: مطلوب."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04222",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "أتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2194559,
+     2194921
+    ]
+   },
+   "text": "ما في سيره أتم: أي بطء. وأتم يأتم أتما: عجز؛ وهو آتم. والآتمات في الشعر: الإبل الكالة المعيية. وأتم بالمكان يأتم أتوما: ثبت. والأتم: أن تنفتق خرزتان من السقاء. ومنه الأتوم: للمرأة المفضاة، والماتوم والمؤتمة مثله، وآتمها إيتاما: جعلها أتوما، وأتمها: مثله. والأتم: التواني. والأتم: القطع. ومنه المأتم: لجماعة النساء يجتمعن لفرح أو شرور. والإتم: اسم واد."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04223",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "وتم",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2194931,
+     2194960
+    ]
+   },
+   "text": "وتم بالمكان يوتم: أقام به."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04224",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "متو",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2194970,
+     2195215
+    ]
+   },
+   "text": "متى: كلمة استفهام. وتجيء بمعنى من؛ كقوله متى لجج. وتجيء بمعنى وسط كقولهم: وضعته متى كمي.\nوالتمتي في النزع: أن يمد الرجل صلبه ويده ولا يدع جهدا. ومتوت الشيء: مددته؛ فتمتن. ومتوت في الأرض متوا: أي مطوت فيها. وأمتى الرجل: امتد رزقه وكثر."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04225",
+   "section": "dictionary",
+   "price": 3,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "متأ",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2195225,
+     2195248
+    ]
+   },
+   "text": "متأته بالعصا: ضربته."
+  },
+  {
+   "id": "dict/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083/e04226",
+   "section": "dictionary",
+   "price": 9,
+   "dictionary": {
+    "title": "المحيط في اللغة",
+    "author": "الصاحب بن عباد"
+   },
+   "root": "بإب",
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+    "path": "data/0385SahibIbnCabbadTalqani/0385SahibIbnCabbadTalqani.MuhitFiLugha/0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083-ara1",
+    "license": "CC BY-NC-SA 4.0",
+    "range": [
+     2302388,
+     2305511
+    ]
+   },
+   "text": "لنا رما: إذا كانت مقيدة بقيد مرخى. والرمم: العقل.\nورم العظم: إذا انتشر فصار رميما.\nو\" جاء بالطم والرم \": أي بالكثرة، وهو ما على وجه الأرض من فتات الأشياء، وقيل: الرم: التراب والحشيش.\nوالرمام: بمعنى الرميم.\nورممت العظم وترممته: إذا تعرقته.\nوشيخ رمة: هم.\nوأرمت السنة الناس إرماما: حطمتهم.\nويقولون: \" كنا أهل ثمه ورمه \" ويضمان، والثم: الإصلاح، والرم: من المطعم.\nوالشاة ترم الحشيش بمرمتها ترمه من وجه الأرض.\nوترمرم القوم: حركوا أفواههم بالكلام ولما يتكلموا.\nوالرم: الأكل.\nوالرمام من النبات الواحدة رمامة: حين تنبت رؤوسها فترم وتؤكل.\nوالرمة والقمة: مقدم فم الشاة. والمرمة: فمها.\nوأرم الرجل: سكت على أمر في نفسه.\nوالرمرام: حشيش الربيع، والواحدة رمرامة.\nوالرم: النقي والمخ. والمرم: صاحب الرم. وأرمت الناقة: أمخت. ورمت: بليت.\nوالمراميم: المرامي وهي السهام المرمومة بالريش المصلحة، الواحد مرموم. والرم: الريش الذي قد بلي.\nورم سهمه بعينه: أي نظر فيه ليسويه.\nورمامة من عيش: أي علقة.\nوالرمة: قاع عظيم بنجد تنصب فيه أودية. وهي الجبهة أيضا في شعر امرىء القيس:\nلها رمة مثل المداك\nوالرمة: الأرضة.\nوأخذت منه رماما ورمامة: أي شيئا رممت منه؛ حديثا كان أو غيره.\nمر: المر والمرور، والمرة الأولى والمر الأول. والدهر أيضا. والذي يعمل به في الطين.\nويقولون في \" مر فلان علينا \": مر بكسر الميم؛ وهي لغة بني يربوع.\nوحملت المرأة حملا فاستمرت به: أي قويت على حمله واستقلت به، ومنه: \" في يوم نحس مستمر \" أي ثقيل شديد، ومرت به: من المرور والاختلاف.\nومر على فلان مرور: أي مكاره.\nوماررت البعير: إذا أخذت بذنبه من ذا الجانب مرة ومن ذا أخرى يترجح بذنبه.\nوالمر: دواء. وشيء مر: نقيض الحلو. ومر عيشه وأمر. و \" ما أمر ولا أحلى \". وشيء مرير: أي مر. ومر يمر ويمر، وأمر واستمر، وفسر قوله عز وجل: \" في يوم نحس مستمر \" على ذلك، وقيل: استمر عليهم بنحوسه، وقال الفراء: أي سيذهب ويبطل.\nوالاستمرار: المضي والانقياد. واستمرت مريرته: أي مضت عزيمته، وكذلك المرة.\nوهذه البقلة من أمرار البقل: أي فيه مرارة.\nوفي الحديث: \" هما المريان: الإمساك في الحياة والتبذير عند الموت \"، والمرى: الخصلة المرة.\nوالأمران: الصبر والثفاء، وقيل: الصبر والحضض.\nوالمرار: نبت مر. وكان الحرث بن آكل المرار من ملوك اليمن.\nومرة: اسم شجر، وبه سمي ابن مرة.\nوالمريراء: حبة سوداء في الحنطة مرة.\nوالمرارة: لكل ذي روح؛ إلا البعير فإنه لا مرارة له، وجمعه مرار ومرارات.\nوالمرة: مزاج من أمزجة الجسد.\nوالمرة: الحال؛ في قوله:\nوالدهر يحدث بعد المرة الحالا\nوالنوى والبعد. والقوة أيضا.\nوالمرة: شدة الفتل. وشدة أسر الخلق، وفي الحديه: \" لا تحل الصدقة لغضني ولا لذي مرة سوي \"، وجمعها مرر.\nوالمرير: الحبل المفتول، أمررته إمرارا، وأمر ممر، ورجل ممر الخلق.\nوالمريرة: عزة النفس.\nوأمررت على البعير ومررت: شددت عليه المرار من الليف. والمرار: الحبل، وكذلك المر.\nوأبو مرة: كنية إبليس.\nومران: موضع بالحجاز.\nومرار: اسم شاعر.\nوالمرار: الكهان.\nوالقوم في مرامر: أي في باطل.\nوالأمر: المصارين.\nولقيت منه الأمرين: أي الدواهي. ويقولون: هذه الأمرون.\nوالمرمر: الرخام. وضرب من تقطيع ثياب النساء.\nوامرأة مرمارة الخلق ومرمورة: إذا مشت تمرمر في خلقها.\nوكل شيء انقادت طريقته فهو: مستمر.\nوتمرمر فلان: أي تأمر على أصحابه.\nوالمرمار: ضرب من الرمان لا شحم له كثير الماء.\nويقال للمطر القليل: المرمرة.\nوذكر الخارزنجي المروراة: المفازة، وجمعها مروريات في هذا ال"
+  }
+ ]
+}

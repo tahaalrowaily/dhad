@@ -1,0 +1,62 @@
+// The library's catalog: every work on the site (diwans, books, dictionaries, proverb books, the narrators'
+// book, printed scans) with its author, death year and size, read from the task files in the repository.
+// The library page searches and filters it in the browser, so it stays fast however many works there are.
+//   node tools/catalog.ts            → apps/site/public/data/catalog.json
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+export interface Work { id: string; kind: string; title: string; author: string; died: number | null; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string }
+
+const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
+/** OpenITI names start with the author's death year (AH): «0354Mutanabbi…». */
+const diedOf = (base: string) => { const m = /^(\d{4})[A-Z]/.exec(base); return m ? Number(m[1]) || null : null; };
+const baseOf = (path: string) => path.split("/").pop()!.replace(/\.(completed|mARkdown|inProgress)$/, "").replace(/-ara\d+$/, "");
+
+export function catalog(root = "."): Work[] {
+  const out: Work[] = [];
+  const dir = (d: string) => (existsSync(join(root, d)) ? readdirSync(join(root, d)).sort() : []);
+  for (const f of dir("data/openiti").filter((f) => f.endsWith(".meter-tasks.json"))) {
+    const base = f.replace(".meter-tasks.json", ""), tasks = read(join(root, "data/openiti", f)).tasks as any[];
+    if (!tasks.length) continue;
+    const poems = new Set(tasks.map((t) => t.id.replace(/-c\d+$/, ""))).size;
+    out.push({ id: base, kind: "diwan", title: String(tasks[0].poem.title).split("، القصيدة")[0], author: tasks[0].poem.poet, died: diedOf(base),
+      size: poems, unit: "poem", lines: tasks.reduce((n, t) => n + t.lines.length, 0), href: `/browse.html?c=${encodeURIComponent(base)}` });
+  }
+  for (const f of dir("data/citation").filter((f) => f.endsWith(".citation-tasks.json"))) {
+    const tasks = read(join(root, "data/citation", f)).tasks as any[];
+    if (!tasks.length) continue;
+    const id = tasks[0].id.replace(/\/part\d+$/, ""), b = tasks[0].book;
+    out.push({ id, kind: "book", title: b.title, author: b.author, died: diedOf(id.split("/")[1] ?? ""), size: tasks.length, unit: "part",
+      words: tasks.reduce((n, t) => n + (t.book?.words ?? 0), 0), href: `/books.html?b=${encodeURIComponent(id)}` });
+  }
+  for (const d of dir("data/dictionaries").filter((d) => existsSync(join(root, "data/dictionaries", d, "tasks-01.json")))) {
+    const tasks = dir(join("data/dictionaries", d)).filter((f) => /^tasks-\d+\.json$/.test(f)).flatMap((f) => read(join(root, "data/dictionaries", d, f)).tasks as any[]);
+    const base = tasks[0].id.split("/")[1];
+    out.push({ id: base, kind: "dictionary", title: tasks[0].dictionary.title, author: tasks[0].dictionary.author, died: diedOf(base),
+      size: new Set(tasks.map((t) => t.id.replace(/-p\d+$/, ""))).size, unit: "entry", href: `/dictionaries.html?d=${encodeURIComponent(base)}` });
+  }
+  for (const [f, kind, unit, href] of [["proverb-tasks.json", "proverbs", "proverb", "/text.html?s=proverb"], ["askari-tasks.json", "proverbs", "proverb", "/text.html?s=proverb"], ["bio-tasks.json", "narrators", "narrator", "/text.html?s=bio"]] as const) {
+    if (!existsSync(join(root, "data/heritage", f))) continue;
+    const tasks = read(join(root, "data/heritage", f)).tasks as any[];
+    const t = tasks[0], base = baseOf(t.source?.path ?? "");
+    out.push({ id: t.id.split("/").slice(0, 2).join("/"), kind, title: t.book?.title ?? "", author: t.book?.author ?? "", died: diedOf(base), size: tasks.length, unit, href });
+  }
+  if (existsSync(join(root, "data/scans/items.json"))) for (const it of read(join(root, "data/scans/items.json")).items as any[]) {
+    out.push({ id: it.id, kind: "scan", title: it.title, author: it.poet ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", href: `/scan.html?item=${encodeURIComponent(it.id)}` });
+  }
+  // A printed diwan takes its poet's death year from the poet's diwan on the site, when there is one.
+  const fold = (s: string) => s.replace(/[ًٌٍَُِّْ]/g, "").replace(/[أإآ]/g, "ا").trim();
+  for (const w of out) if (w.kind === "scan" && w.died === null) {
+    const same = out.find((x) => x.kind === "diwan" && fold(x.author) === fold(w.author));
+    if (same) w.died = same.died;
+  }
+  return out.sort((a, b) => (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
+}
+
+if (import.meta.main) {
+  const works = catalog();
+  writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
+  const by: Record<string, number> = {};
+  for (const w of works) by[w.kind] = (by[w.kind] ?? 0) + 1;
+  console.log(`${works.length} works`, by);
+}

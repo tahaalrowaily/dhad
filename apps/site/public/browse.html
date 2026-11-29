@@ -14,7 +14,9 @@
 /* Layout: the index of a printed diwan (فهرس القصائد), ordered by rhyme letter, each poem named by its opening half-line. */
 .head{padding-block:36px 8px;display:grid;gap:10px}
 .head h1{font-size:clamp(2rem,4vw,2.6rem)}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.shelf-filter{width:100%;box-sizing:border-box;font:inherit;padding:9px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);margin-top:14px}
+.shelf-filter:focus{outline:none;border-color:var(--lapis)}
+.shelf{max-height:min(46vh,420px);overflow-y:auto;padding:2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
 .shelf button{font:inherit;text-align:start;display:grid;gap:2px;padding:12px 14px 10px;border:1px solid var(--rule);border-inline-start:4px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
 .shelf button:hover{border-inline-start-color:var(--gold);transform:translateY(-1px)}
 .shelf button[aria-pressed="true"]{border-color:var(--lapis);border-inline-start-color:var(--lapis);background:var(--lapis-soft)}
@@ -63,6 +65,7 @@ ol.poems a:hover{background:var(--sheet)}
     <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المكتبة</span></nav>
     <h1>فهرس القصائد</h1>
     <p class="muted">مرتّبة على حروف القافية كما في فهارس الدواوين. القصيدة المكتملة تُعرض مشكولة ومقطّعة، والباقية تنتظر وكيلاً.</p>
+    <input class="shelf-filter" id="sf" type="search" placeholder="ابحث عن شاعر…" aria-label="ابحث عن شاعر">
     <div class="shelf" id="shelf" role="group" aria-label="الدواوين"></div>
     <div class="coll" id="coll" hidden>
       <h2 id="coll-name"></h2>
@@ -121,9 +124,14 @@ ol.poems a:hover{background:var(--sheet)}
   q.addEventListener("input",draw);
 
   // OpenITI names a collection by the author's death year (AH) and name: 0231AbuTamam.Diwan…
-  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+m[1].replace(/[0-9]/g,function(d){return AR[d];})+" هـ":"";}
+  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m&&+m[1]<=1?"جاهلي":m?"ت "+m[1].replace(/[0-9]/g,function(d){return AR[d];})+" هـ":"";}
+  var shelfCols=[],shelfCur=null;
+  function foldName(x){return String(x||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");}
+  document.getElementById("sf").addEventListener("input",function(){shelf(shelfCols,shelfCur);});
   function shelf(cols,cur){
-    document.getElementById("shelf").innerHTML=cols.length<2?"":cols.map(function(c){
+    shelfCols=cols;shelfCur=cur;var w=foldName(document.getElementById("sf").value.trim());
+    document.getElementById("sf").hidden=cols.length<2;
+    document.getElementById("shelf").innerHTML=cols.length<2?"":cols.filter(function(c){return !w||foldName((c.poet||"")+" "+(c.title||"")).indexOf(w)>=0;}).map(function(c){
       return '<button type="button" data-c="'+esc(c.id)+'" aria-pressed="'+(c.id===cur)+'"><b>'+esc(c.poet||c.title)+'</b><small>'+died(c.id)+(died(c.id)?"، ":"")+qasaid(c.poems)+'</small><small>'+(c.done?"المكتملة "+ar(c.done):"لم تبدأ بعد")+'</small></button>';
     }).join("");
     document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){load(b.getAttribute("data-c"));});});

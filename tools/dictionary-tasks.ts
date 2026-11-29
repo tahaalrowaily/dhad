@@ -9,6 +9,7 @@
 //   mukhtar  a paragraph opening with the root's letters spaced («# أ ب د الأبد الدهر …»)
 //   maqayis  the root in brackets inside the running text («( أخ ) وأما الهمزة والخاء …»)
 //   heading  a heading line with only the root (see HEADING below)
+//   muhkam   the root's letters named in words, and «مقلوبه: (ك ع ز)» for its other orders
 //   qamus    no root marks: chapter (last letter), section (first letter) and headword (tools/qamus.ts)
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -16,11 +17,11 @@ import { join } from "node:path";
 import { entryText } from "../packages/core/src/index.ts";
 import { findQamusEntries } from "./qamus.ts";
 
-export type DictKind = "lisan" | "mukhtar" | "maqayis" | "qamus" | "heading";
+export type DictKind = "lisan" | "mukhtar" | "maqayis" | "qamus" | "heading" | "muhkam";
 export interface Entry { root: string; start: number; end: number }
 
 const L = "\\u0621-\\u064A";
-const MARKERS: Record<Exclude<DictKind, "qamus" | "heading">, RegExp> = {
+const MARKERS: Record<Exclude<DictKind, "qamus" | "heading" | "muhkam">, RegExp> = {
   lisan: new RegExp(`^# ([${L}]{2,6})[ \\t]*$`, "gm"),
   mukhtar: new RegExp(`^# ((?:[${L}] ){1,4}[${L}])(?= |$)`, "gm"),
   maqayis: new RegExp(`\\( ([${L}]{2,5}) \\)`, "g"),
@@ -37,11 +38,30 @@ const NOT_ROOTS = new Set(["فارغة", "مكرر", "كذا"]);
 const HEADING = new RegExp(`^### \\| [\\[(]?((?:[${L}]{1,2} ){1,4}[${L}]{1,2}|[${L}]{2,6})[\\])]?(?: ms\\d+)?[ \\t]*$`);
 const NOT_HEADWORDS = new Set(["مقدمة", "تمهيد", "خاتمة", "فصل", "باب", "كتاب", "تنبيه", "فائدة", "تذييل", "تكملة", "المقدمة", "الخاتمة", "تتمة"]);
 
-function findHeadingEntries(text: string, from: number): Entry[] {
+// muhkam: Ibn Sida names a root's letters in words («### | العين والكاف والزاي») and gives each other
+// order of them as «### | مقلوبه: (ك ع ز)».
+const LETTER_NAMES: Record<string, string> = {
+  "الهمزة": "ء", "الألف": "ا", "الباء": "ب", "التاء": "ت", "الثاء": "ث", "الجيم": "ج", "الحاء": "ح", "الخاء": "خ", "الدال": "د",
+  "الذال": "ذ", "الراء": "ر", "الزاي": "ز", "السين": "س", "الشين": "ش", "الصاد": "ص", "الضاد": "ض", "الطاء": "ط", "الظاء": "ظ",
+  "العين": "ع", "الغين": "غ", "الفاء": "ف", "القاف": "ق", "الكاف": "ك", "اللام": "ل", "الميم": "م", "النون": "ن", "الهاء": "ه",
+  "الواو": "و", "الياء": "ي",
+};
+const INVERTED = new RegExp(`^### \\| مقلوبه:? ?\\(((?:[${L}] ){1,4}[${L}])\\)`);
+function muhkamRoot(line: string): string | null {
+  const inv = INVERTED.exec(line);
+  if (inv) return inv[1];
+  const words = line.replace(/^### \| /, "").trim().split(/ و(?=ال)/);
+  if (words.length < 2 || words.length > 5) return null;
+  const letters = words.map((w) => LETTER_NAMES[w.trim()]);
+  return letters.every(Boolean) ? letters.join("") : null;
+}
+
+function findHeadingEntries(text: string, from: number, muhkam = false): Entry[] {
   const lines = [...text.slice(from).matchAll(/^### \|.*$/gm)].map((m) => ({ at: from + m.index!, line: m[0] }));
   const out: Entry[] = [];
   lines.forEach((h, i) => {
-    const m = HEADING.exec(h.line);
+    const mk = muhkam ? muhkamRoot(h.line) : null;
+    const m = mk ? [h.line, mk] : HEADING.exec(h.line);
     if (!m) return;
     const root = m[1].replace(/ /g, "").replace(/ء/g, "أ");
     // Roots have two to five letters; a longer heading or one with the article is a word list's title.
@@ -56,8 +76,8 @@ function findHeadingEntries(text: string, from: number): Entry[] {
 export function findEntries(text: string, kind: DictKind): Entry[] {
   const head = text.indexOf("#META#Header#End#");
   const from = head >= 0 ? text.indexOf("\n", head) + 1 : 0;
-  if (kind === "heading") return findHeadingEntries(text, from);
-  const re = new RegExp(MARKERS[kind as Exclude<DictKind, "qamus" | "heading">].source, MARKERS[kind as Exclude<DictKind, "qamus" | "heading">].flags);
+  if (kind === "heading" || kind === "muhkam") return findHeadingEntries(text, from, kind === "muhkam");
+  const re = new RegExp(MARKERS[kind as Exclude<DictKind, "qamus" | "heading" | "muhkam">].source, MARKERS[kind as Exclude<DictKind, "qamus" | "heading" | "muhkam">].flags);
   re.lastIndex = from;
   const marks: { at: number; root: string }[] = [];
   for (let m; (m = re.exec(text)); ) if (!NOT_ROOTS.has(m[1])) marks.push({ at: m.index, root: m[1].replace(/ /g, "") });

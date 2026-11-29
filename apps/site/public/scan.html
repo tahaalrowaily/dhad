@@ -23,6 +23,13 @@
 .tr .n{font-size:.9rem;color:var(--ink-2);margin-top:6px}
 .pager{display:flex;justify-content:space-between;margin-top:12px}
 @media (max-width:760px){.page{grid-template-columns:1fr}.tr .v{grid-template-columns:1fr}}
+.itemlist{list-style:none;padding:0;margin:18px 0 0}
+.itemlist a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.itemlist a:hover{background:var(--sheet)}
+.itemlist b{font-family:var(--f-head);font-size:1.15rem;font-weight:600}
+.itemlist .who{font-size:.86rem;color:var(--ink-2)}
+.itemlist .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
+.prog{grid-column:1/-1;height:3px;background:var(--paper);border-radius:2px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ok)}
 </style>
 </head>
 <body>
@@ -38,15 +45,26 @@
   var main=document.getElementById("main"),id=new URLSearchParams(location.search).get("id");
   var head='<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/scan.html">مطبوعات مصوّرة</a></nav>';
 
+  function pages(n){return n===1?"صفحة واحدة":n===2?"صفحتان":(n%100>=3&&n%100<=10)?ar(n)+" صفحات":ar(n)+" صفحة";}
+  var item=new URLSearchParams(location.search).get("item");
   if(!id){
-    // The list: each book, and its pages coloured by how far they are typed.
+    // The list: each printed book with how far it is typed; one book (?item=) shows its pages.
     fetch("/api/scans").then(function(r){return r.json();}).then(function(d){
+      var items=d.items||[];
+      var one=items.filter(function(it){return it.id===item;})[0];
+      if(one){
+        var done1=one.pages.filter(function(p){return p.status==="done";}).length;
+        document.title=one.book.title+" | ضاد";
+        main.innerHTML=head.replace("</nav>",'<span aria-hidden="true">/</span><span>'+esc(one.book.title)+'</span></nav>')+'<h1>'+esc(one.book.title)+'</h1>'+
+          '<p class="muted">طبعة '+ar(one.book.year)+'، <a href="https://archive.org/details/'+esc(one.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done1)+' من '+ar(one.pages.length)+' صفحة.</p>'+
+          '<div class="pages">'+one.pages.map(function(p){return '<a class="'+(p.status==="done"?"done":"")+'" href="/scan.html?id='+encodeURIComponent(p.id)+'">'+ar(p.n)+'</a>';}).join("")+'</div>';
+        return;
+      }
       main.innerHTML=head+'<h1>مطبوعات مصوّرة</h1><p class="note">كتب عربية طُبعت قبل ١٩٢٧ وصُوّرت في archive.org، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت أبياتها واحدة حرفاً بحرف.</p>'+
-        '<div class="items">'+d.items.map(function(it){
-          var done=it.pages.filter(function(p){return p.status==="done";}).length;
-          return '<section class="item"><h2>'+esc(it.book.title)+'</h2><p class="muted">'+esc(it.book.year)+'، <a href="https://archive.org/details/'+esc(it.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done)+' من '+ar(it.pages.length)+' صفحة.</p>'+
-            '<div class="pages">'+it.pages.map(function(p){return '<a class="'+(p.status==="done"?"done":"")+'" href="/scan.html?id='+encodeURIComponent(p.id)+'">'+ar(p.n)+'</a>';}).join("")+'</div></section>';
-        }).join("")+'</div>';
+        '<ul class="itemlist">'+items.map(function(it){
+          var done=it.pages.filter(function(p){return p.status==="done";}).length,pct=Math.round(100*done/Math.max(1,it.pages.length));
+          return '<li><a href="/scan.html?item='+encodeURIComponent(it.id)+'"><b>'+esc(it.book.title)+'</b><span class="n">'+pages(it.pages.length)+'<br>تمّ '+ar(done)+'</span><span class="who">'+esc(it.book.poet||"")+(it.book.poet?"، ":"")+'طبعة '+ar(it.book.year)+'</span><span class="prog"><i style="width:'+Math.max(done?1:0,pct)+'%"></i></span></a></li>';
+        }).join("")+'</ul>';
     }).catch(function(){main.innerHTML='<p class="empty">تعذّر التحميل.</p>';});
     return;
   }

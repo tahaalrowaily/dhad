@@ -6,8 +6,8 @@ CREATE TABLE packs (
   bytes   INTEGER NOT NULL,
   sha256  TEXT NOT NULL
 );
--- The slim copy of the tasks table that tools/pack-texts.ts --export fills; it replaces tasks in one step
--- (apps/api/migrations/swap-tasks.sql), after the statuses that changed meanwhile are copied over.
+-- The slim copy of the tasks table that tools/pack-texts.ts --export fills; its payloads then replace
+-- those in tasks (apps/api/migrations/slim-tasks.sql), and it is dropped.
 CREATE TABLE tasks_new (
   id            TEXT PRIMARY KEY,
   section       TEXT NOT NULL,

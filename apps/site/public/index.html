@@ -352,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
           <button type="button" class="chipbtn" data-s="القمر">كلمة: القمر</button>
                     <button type="button" class="chipbtn" data-s="العلم في الصغر كالنقش على الحجر">نص غير مدرج</button>
         </div>
-        <p class="note" style="margin-top:12px">يبحث الآن في القرآن الكريم (نص تنزيل) وأبيات ١٢١ ديواناً من امرئ القيس إلى البوصيري، وتُضاف مصادر أخرى تباعاً. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
+        <p class="note" style="margin-top:12px">يبحث الآن في القرآن الكريم (نص تنزيل) وأبيات ١٣٦ ديواناً من امرئ القيس إلى معروف الرصافي، وتُضاف مصادر أخرى تباعاً. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
       </form>
       <div class="result empty" id="out" aria-live="polite">ستظهر النتيجة هنا مع مصدرها ودرجة الثقة.</div>
     </div>
@@ -386,11 +386,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
       <table>
         <thead><tr><th>القسم</th><th>القائمة الأولى</th><th>التقدم</th><th>المنجز (أبيات أو وحدات)</th><th>طريقة الفحص</th></tr></thead>
         <tbody>
-          <tr><td>الوزن والعروض</td><td>١٢١ ديواناً (OpenITI)</td><td><div class="bar"><i id="m-bar" style="width:0%"></i></div></td><td class="num" id="m-done">—</td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
-          <tr><td><a href="/books.html">خريطة الاقتباسات</a></td><td>٢٢ كتاباً في الأدب ونقد الشعر، منها الأغاني والبيان والتبيين (OpenITI)</td><td><div class="bar"><i id="c-bar" style="width:0%"></i></div></td><td class="num" id="c-done">—</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
+          <tr><td>الوزن والعروض</td><td>١٣٦ ديواناً (OpenITI)</td><td><div class="bar"><i id="m-bar" style="width:0%"></i></div></td><td class="num" id="m-done">—</td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
+          <tr><td><a href="/books.html">خريطة الاقتباسات</a></td><td>٤٠ كتاباً في الأدب والنحو واللغة والتاريخ، منها الأغاني وكتاب سيبويه وخزانة الأدب (OpenITI)</td><td><div class="bar"><i id="c-bar" style="width:0%"></i></div></td><td class="num" id="c-done">—</td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
           <tr><td><a href="/dictionaries.html">محرك الصرف</a></td><td>جذور مختار الصحاح الثلاثية</td><td><div class="bar"><i id="w-bar" style="width:0%"></i></div></td><td class="num" id="w-done">—</td><td><span class="pill p-ok">الوزن والورود في المعجم</span></td></tr>
           <tr><td>النحو قواعدَ برمجية</td><td>الآجرومية ثم ألفية ابن مالك</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">قريباً</td><td><span class="pill p-ok">شواهد الكتاب</span></td></tr>
-          <tr><td><a href="/dictionaries.html">المعاجم بيانات</a></td><td>تسعة معاجم، من جمهرة اللغة إلى تاج العروس</td><td><div class="bar"><i id="d-bar" style="width:0%"></i></div></td><td class="num" id="d-done">—</td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
+          <tr><td><a href="/dictionaries.html">المعاجم بيانات</a></td><td>أحد عشر معجماً، من جمهرة اللغة إلى تاج العروس</td><td><div class="bar"><i id="d-bar" style="width:0%"></i></div></td><td class="num" id="d-done">—</td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
           <tr><td>أسانيد الحديث</td><td>الكتب الستة</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="muted">في المرحلة الثالثة</td><td><span class="pill p-plain">ربط الأسماء فقط</span></td></tr>
         </tbody>
       </table>
@@ -643,6 +643,8 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   function norm(s){return s.replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/[^ء-ي\s]/g," ").replace(/\s+/g," ").trim();}
   var vform=$("vform"),q=$("q"),out=$("out");
   function show(html,empty){out.className="result"+(empty?" empty":"");out.innerHTML=html;}
+  var handed=new URLSearchParams(location.search).get("q");
+  if(handed)setTimeout(function(){q.value=handed;vform.requestSubmit?vform.requestSubmit():vform.dispatchEvent(new Event("submit",{cancelable:true}));document.getElementById("verify").scrollIntoView();},0);
   vform.addEventListener("submit",function(e){
     e.preventDefault();
     var n=norm(q.value);

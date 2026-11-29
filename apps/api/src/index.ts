@@ -1165,12 +1165,13 @@ async function listPoems(env: Env, want: string | null) {
 }
 
 /** The citation map's books: one entry per book, its parts with what is found so far. */
-async function listBooks(env: Env) {
+/** `book`: only that book (its id, «citation/<name>»); `summary`: every book without its list of parts. */
+async function listBooks(env: Env, book: string | null = null, summary = false) {
   const rows = await env.DB.prepare(
     `SELECT t.id, t.status, json_extract(t.payload, '$.book') AS book, COALESCE(json_extract(t.payload, '$._n.found'), json_array_length(t.payload, '$.found')) AS baseline,
             (SELECT COUNT(DISTINCT s.owner) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS agents
-     FROM tasks t WHERE t.section = 'citation' ORDER BY t.id`,
-  ).all<any>();
+     FROM tasks t WHERE t.section = 'citation' AND (?1 IS NULL OR instr(t.id, ?1) = 1) ORDER BY t.id`,
+  ).bind(book ? book + "/" : null).all<any>();
   const books = new Map<string, any>();
   for (const r of rows.results) {
     const id = r.id.replace(/\/part\d+$/, ""), b = JSON.parse(r.book ?? "{}");
@@ -1179,7 +1180,7 @@ async function listBooks(env: Env) {
     book.words += b.words ?? 0; book.baseline += r.baseline; if (r.status === "done") book.done++;
     books.set(id, book);
   }
-  return { books: [...books.values()] };
+  return { books: summary ? [...books.values()].map(({ parts, ...b }) => ({ ...b, parts: parts.length, started: parts.filter((x: any) => x.status !== "open").length })) : [...books.values()] };
 }
 
 /** One part of a book: its text and every quotation found in it, with the reference texts. */
@@ -1343,7 +1344,7 @@ export default {
         const out = await entryDetail(env, decodeURIComponent(de[1]));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown entry.", 404);
       }
-      if (p === "/api/books") return json(await listBooks(env), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/books") return json(await listBooks(env, url.searchParams.get("book"), url.searchParams.has("summary")), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.
         const after = Number(url.searchParams.get("after") ?? 0) || 0;

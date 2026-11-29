@@ -776,6 +776,28 @@ async function entryDetail(env: Env, id: string) {
  * shaped for the card (two rows of text with tags, three checks), and each section's live counts.
  */
 async function showcase(env: Env) {
+  return showcaseItems(env);
+}
+
+/**
+ * One sura of the Quran as the site's tasks hold it (Tanzil's vowelled text, verbatim) with how far its parsing
+ * and rare-words tasks have come. The verses are read from the parsing tasks; nothing is typed or changed.
+ */
+async function quranSura(env: Env, sura: number) {
+  const s = `s${String(sura).padStart(3, "0")}`, next = `s${String(sura + 1).padStart(3, "0")}`;
+  const rows = (await env.DB.prepare("SELECT id, section, status, payload FROM tasks WHERE (id >= ? AND id < ?) OR (id >= ? AND id < ?) ORDER BY id")
+    .bind(`irab/quran/${s}`, `irab/quran/${next}`, `gloss/quran/${s}`, `gloss/quran/${next}`).all<{ id: string; section: string; status: string; payload: string }>()).results;
+  const gloss = new Map(rows.filter((r) => r.section === "gloss").map((r) => [r.id.replace(/^gloss\//, ""), r.status]));
+  const groups: any[] = [], verses: { n: number; text: string }[] = [];
+  for (const r of rows.filter((r) => r.section === "irab")) {
+    const t = await hydrate(env, r.payload), key = r.id.replace(/^irab\//, "");
+    for (const l of t.lines ?? []) verses.push({ n: l.n, text: l.sadr });
+    groups.push({ first: t.lines?.[0]?.n, last: t.lines?.[t.lines.length - 1]?.n, irab: { id: r.id, status: r.status }, gloss: { id: "gloss/" + key, status: gloss.get(key) ?? null } });
+  }
+  return { sura, verses, groups, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };
+}
+
+async function showcaseItems(env: Env) {
   const latest = (section: string, extra = "") => env.DB.prepare(
     `SELECT s.task_id, s.owner, s.model, s.created_at, s.result, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = ? AND s.verdict = 'ACCEPTED' ${extra} ORDER BY s.id DESC LIMIT 5`,
   ).bind(section).all<any>();
@@ -1436,6 +1458,11 @@ export default {
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? "").trim().slice(0, 40); return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
       if (p === "/api/showcase") return edgeCached("showcase", 60, () => showcase(env));
+      if (p === "/api/quran") {
+        const sura = Math.trunc(Number(url.searchParams.get("sura")));
+        if (!(sura >= 1 && sura <= 114)) return bad("Give ?sura=1..114.", 400);
+        return edgeCached("quran/" + sura, 300, () => quranSura(env, sura));
+      }
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.
         const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) ORDER BY s.id DESC LIMIT 8").all();

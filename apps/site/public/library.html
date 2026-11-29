@@ -106,15 +106,15 @@
   // Counted nouns agree with their number: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular.
   function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
   var UNITS={poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],part:["جزء واحد","جزآن","أجزاء","جزءاً"],entry:["مادة واحدة","مادتان","مواد","مادة"],
-    proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],work:["عمل واحد","عملان","أعمال","عملاً"]};
-  var KINDS=[{id:"",label:"الكل"},{id:"diwan",label:"الدواوين",one:"ديوان"},{id:"book",label:"الكتب",one:"كتاب"},{id:"dictionary",label:"المعاجم",one:"معجم"},
+    proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],sura:["سورة واحدة","سورتان","سور","سورة"],work:["عمل واحد","عملان","أعمال","عملاً"]};
+  var KINDS=[{id:"",label:"الكل"},{id:"quran",label:"القرآن الكريم",one:"القرآن الكريم"},{id:"diwan",label:"الدواوين",one:"ديوان"},{id:"book",label:"الكتب",one:"كتاب"},{id:"dictionary",label:"المعاجم",one:"معجم"},
     {id:"proverbs",label:"الأمثال",one:"أمثال"},{id:"narrators",label:"الرواة",one:"رواة"},{id:"scan",label:"مطبوعات مصوّرة",one:"مطبوع مصوّر"}];
   // The ages of Arabic letters by the author's death (AH). OpenITI writes «0001» for a poet of the Jahiliyya.
   var ERAS=[{id:"",label:"كل العصور"},{id:"j",label:"الجاهلية وصدر الإسلام",to:40,span:"إلى ٤٠ هـ"},{id:"u",label:"العصر الأموي",to:132,span:"٤١–١٣٢ هـ"},
     {id:"a1",label:"العصر العباسي الأول",to:334,span:"١٣٢–٣٣٤ هـ"},{id:"a2",label:"العصر العباسي الثاني",to:656,span:"٣٣٤–٦٥٦ هـ"},
     {id:"m",label:"المماليك والعثمانيون",to:1213,span:"٦٥٦–١٢١٣ هـ"},{id:"n",label:"عصر النهضة",to:99999,span:"بعد ١٢١٣ هـ"}];
-  function eraOf(w){if(w.died==null)return null;for(var i=1;i<ERAS.length;i++)if(w.died<=ERAS[i].to)return ERAS[i].id;return null;}
-  function died(w){return w.died==null?(w.printed?"طُبع "+digits(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+digits(w.died)+" هـ";}
+  function eraOf(w){if(w.kind==="quran")return "q";if(w.died==null)return null;for(var i=1;i<ERAS.length;i++)if(w.died<=ERAS[i].to)return ERAS[i].id;return null;}
+  function died(w){return w.kind==="quran"?"نص مشروع تنزيل":w.died==null?(w.printed?"طُبع "+digits(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+digits(w.died)+" هـ";}
   // Search ignores vowel marks, hamza seats, ta marbuta and alif maqsura, and «ال».
   function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
   function words(q){return fold(q).split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^(وال|بال|فال|ال)/,"")||w;});}
@@ -165,7 +165,7 @@
     else if(state.sort==="time"){
       var cur=null,open=false;
       part.forEach(function(w){var e=eraOf(w)||"x";if(e!==cur){if(open)html+="</ul>";var era=ERAS.filter(function(x){return x.id===e;})[0];
-        html+='<h2 class="era">'+(era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2><ul class="works">';cur=e;open=true;}html+=row(w,ws);});
+        html+='<h2 class="era">'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2><ul class="works">';cur=e;open=true;}html+=row(w,ws);});
       html+="</ul>";
     } else html='<ul class="works">'+part.map(function(w){return row(w,ws);}).join("")+"</ul>";
     if(list.length>shown)html+='<button type="button" class="more" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';

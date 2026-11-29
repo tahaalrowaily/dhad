@@ -52,6 +52,8 @@ export function catalog(root = "."): Work[] {
     const same = out.find((x) => x.kind === "diwan" && fold(x.author) === fold(w.author));
     if (same) w.died = same.died;
   }
+  // The Quran (data/references/quran-simple.txt, Tanzil): one entry, first in the list.
+  if (existsSync(join(root, "apps/site/public/data/suras.json"))) out.push({ id: "quran", kind: "quran", title: "القرآن الكريم", author: "", died: null, size: 114, unit: "sura", href: "/quran.html" });
   // Wikidata as a second source (data/wikidata/authors.json, tools/wikidata-authors.ts): each work's author gets
   // their Wikidata item when the death years agree, so the same person links across diwans, books and chains.
   const wdFile = join(root, "data/wikidata/authors.json");
@@ -60,7 +62,7 @@ export function catalog(root = "."): Work[] {
     for (const a of read(wdFile).authors as any[]) if (a.agrees && a.qid) for (const id of a.works) byWork.set(id, a.qid);
     for (const w of out) { const q = byWork.get(w.id); if (q) w.wikidata = q; }
   }
-  return out.sort((a, b) => (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
+  return out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
 }
 
 if (import.meta.main) {

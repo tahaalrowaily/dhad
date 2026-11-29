@@ -37,3 +37,30 @@ test("i'rab: a case against the rules, a sign the vowels do not show, a wrong pa
   assert.match(edit((s) => { s.lines[0].sadr[1].w = "نَبْكِي"; }), /is not «نَبْكِ»/);
   assert.match(edit((s) => { delete (s.lines[0].sadr[1] as any).of; }), /needs "of"/);
 });
+
+// From the Alfiyya: «مَا هَذَا بَشَرًا» (ما الحجازية), «نِعْمَ ٱلْعَبْدُ», «كَادَ ٱلْفَقْرُ يَكُونُ كُفْرًا».
+const alf = { id: "irab/x/p2", section: "irab" as const, lines: [{ n: 1, sadr: "مَا هَذَا بَشَرًا نِعْمَ ٱلْعَبْدُ", ajuz: "كَادَ ٱلْفَقْرُ يَكُونُ كُفْرًا" }] };
+const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
+  sadr: [
+    { w: "مَا", role: "حرف مشبه بليس" },
+    { w: "هَذَا", role: "اسم ما", case: "مبني", place: "رفع", of: 0 },
+    { w: "بَشَرًا", role: "خبر ما", case: "نصب", sign: "فتحة", of: 0 },
+    { w: "نِعْمَ", role: "فعل مدح أو ذم", case: "مبني", root: "نعم" },
+    { w: "ٱلْعَبْدُ", role: "فاعل", case: "رفع", sign: "ضمة", of: 3 },
+  ],
+  ajuz: [
+    { w: "كَادَ", role: "فعل مقاربة", case: "مبني", root: "كود" },
+    { w: "ٱلْفَقْرُ", role: "اسم كاد", case: "رفع", sign: "ضمة", of: 5 },
+    { w: "يَكُونُ", role: "فعل ناقص", case: "رفع", sign: "ضمة", root: "كون" },
+    { w: "كُفْرًا", role: "خبر كان", case: "نصب", sign: "فتحة", of: 7 },
+  ] }] });
+
+test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
+  const v = checkIrab(alf, alfGood());
+  assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
+  assert.equal((v as any).checker, "irab-0.2.0");
+  const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
+  assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
+  assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);
+  assert.match(edit((s) => { s.lines[0].sadr[3].root = "حسن"; }), /نعم وبئس/);
+});

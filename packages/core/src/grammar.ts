@@ -7,7 +7,7 @@
 
 import { stripMarks, matchKey } from "./normalize.ts";
 
-export const IRAB_CHECKER_VERSION = "irab-0.1.0";
+export const IRAB_CHECKER_VERSION = "irab-0.2.0";
 
 export type Case = "رفع" | "نصب" | "خفض" | "جزم" | "مبني" | "لا محل";
 export type Sign = "ضمة" | "فتحة" | "كسرة" | "سكون" | "واو" | "ألف" | "ياء" | "نون" | "حذف النون" | "حذف" | "مقدرة" | "مبني";
@@ -74,20 +74,42 @@ export const ROLES: Record<string, Role> = {
   "حرف نداء": P("باب المنادى"),
   "أداة استثناء": P("باب الاستثناء"),
   "حرف": P("أنواع الكلام"),
+
+  // From the Alfiyya of Ibn Malik (with Ibn Aqil's commentary): the chapters al-Ajurrumiyya does not have.
+  "حرف مشبه بليس": P("الألفية: ما ولا ولات وإن المشبهات بليس"),
+  "اسم ما": N(["رفع"], "الألفية: ما ولا ولات وإن المشبهات بليس", ["حرف مشبه بليس"]),
+  "خبر ما": N(["نصب"], "الألفية: ما ولا ولات وإن المشبهات بليس", ["حرف مشبه بليس"]),
+  "خبر لا": N(["رفع"], "الألفية: لا التي لنفي الجنس", ["حرف نفي"]),
+  "فعل مقاربة": { kind: "verb", cases: ["مبني", "رفع", "نصب", "جزم"], chapter: "الألفية: أفعال المقاربة (كاد وأخواتها)" },
+  "اسم كاد": N(["رفع"], "الألفية: أفعال المقاربة (كاد وأخواتها)", ["فعل مقاربة"]),
+  "مفعول ثالث": N(["نصب"], "الألفية: أعلم وأرى", ["فعل ماض", "فعل مضارع", "فعل أمر"]),
+  "فعل مدح أو ذم": { kind: "verb", cases: ["مبني"], chapter: "الألفية: نعم وبئس وما جرى مجراهما" },
+  "مخصوص بالمدح أو الذم": N(["رفع"], "الألفية: نعم وبئس وما جرى مجراهما"),
+  "اسم فعل": { kind: "verb", cases: ["مبني"], chapter: "الألفية: أسماء الأفعال والأصوات" },
+  "منصوب على الإغراء أو التحذير": N(["نصب"], "الألفية: التحذير والإغراء"),
+  "مندوب": N(["نصب", "مبني"], "الألفية: الندبة", ["حرف نداء"]),
 };
+// The verbs a فاعل or a مفعول به may belong to, with those the Alfiyya adds (نعم وبئس، أسماء الأفعال).
+ROLES["فاعل"].of!.push("فعل مدح أو ذم", "اسم فعل");
+ROLES["مفعول به"].of!.push("اسم فعل");
 
 /** The particles the book lists for each work, by their letters (matchKey). */
 const L = (s: string) => s.split(" ").map(matchKey);
 export const PARTICLES: Record<string, string[]> = {
-  "حرف جر": L("من الى عن على في رب ب ك ل و ت منذ مذ حتى"),                        // أنواع الكلام، باب مخفوضات الأسماء
+  "حرف جر": L("من الى عن على في رب ب ك ل و ت منذ مذ حتى كي خلا عدا حاشا"),        // أنواع الكلام، باب مخفوضات الأسماء؛ الألفية: حروف الجر
   "حرف نصب": L("ان لن اذن كي ل حتى ف و او"),                                       // باب الأفعال: النواصب
   "حرف جزم": L("لم لما الم الما ل لا ان ما من مهما اذما اي متى ايان اين انى حيثما كيفما اذا"), // الجوازم
   "حرف ناسخ": L("ان ان كان لكن ليت لعل"),                                          // إن وأخواتها
   "حرف عطف": L("و ف ثم او ام بل لا لكن حتى اما"),                                  // باب العطف
   "حرف نفي": L("لا ما لم لن ليس ان"),
-  "حرف نداء": L("يا ايا هيا اي ا"),
+  "حرف نداء": L("يا ايا هيا اي ا وا"),                                              // وا: الألفية، الندبة
   "أداة استثناء": L("الا غير سوى سوي سواء خلا عدا حاشا"),
+  "حرف مشبه بليس": L("ما لا لات ان"),                                               // الألفية: ما ولا ولات وإن
 };
+/** كاد وأخواتها (الألفية: أفعال المقاربة), by root: كاد كرب أوشك عسى حرى اخلولق شرع أنشأ طفق أخذ جعل علق هب قام. */
+export const KADA_ROOTS = L("كود كرب وشك عسي حري خلق شرع نشأ طفق أخذ جعل علق هبب قوم");
+/** نعم وبئس وما جرى مجراهما: نعم، بئس، ساء، حبذا. */
+export const MADH_ROOTS = L("نعم بأس سوء حبب");
 /** كان وأخواتها and ظننت وأخواتها, by root (the verb must carry these letters). */
 export const KANA_ROOTS = ["كون", "مسي", "صبح", "ضحي", "ظلل", "بيت", "صير", "ليس", "زيل", "فكك", "فتا", "برح", "دوم"];
 
@@ -191,6 +213,10 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission) {
       if (c === "رفع" && prev && (prev.role === "حرف نصب" || prev.role === "حرف جزم") && k.of === undefined) return reject(`${at}: it follows a ${prev.role}, so it is not مرفوع`);
     }
     if (k.role === "فعل ناقص" && !KANA_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of كان وأخواتها: ${KANA_ROOTS.join("، ")}`);
+    if (k.role === "فعل مقاربة" && !KADA_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of كاد وأخواتها: ${KADA_ROOTS.join("، ")} (الألفية: أفعال المقاربة)`);
+    if (k.role === "فعل مدح أو ذم" && !MADH_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of نعم وبئس وأخواتهما: ${MADH_ROOTS.join("، ")}`);
+    if (k.role === "فعل مقاربة" && c === "نصب" && !(head && head.role === "حرف نصب")) return reject(`${at}: a منصوب present verb needs "of": its particle (حرف نصب)`);
+    if (k.role === "فعل مقاربة" && c === "جزم" && !(head && head.role === "حرف جزم")) return reject(`${at}: a مجزوم present verb needs "of": its particle (حرف جزم)`);
   }
   // A noun right after a preposition is مخفوض.
   for (const k of toks) {

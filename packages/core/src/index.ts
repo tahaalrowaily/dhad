@@ -20,3 +20,4 @@ export * from "./transcribe.ts";
 export * from "./heritage.ts";
 export * from "./oss.ts";
 export * from "./vowels.ts";
+export * from "./texts.ts";

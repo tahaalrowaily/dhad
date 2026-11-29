@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -74,6 +74,38 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
   const handle = await ownerFor(env, user.login, user.id);
   await env.DB.prepare("INSERT INTO tokens (hash, handle, checked_at) VALUES (?, ?, datetime('now')) ON CONFLICT(hash) DO UPDATE SET handle = excluded.handle, checked_at = excluded.checked_at").bind(hash, handle).run();
   return handle;
+}
+
+// Task texts are files of a GitHub release (packages/core/src/texts.ts). A pack is read whole once and
+// kept in the edge cache for good (packs never change), and the latest few stay in this Worker's memory.
+let packUrls: Map<number, string> | null = null;
+const packMemo = new Map<number, Promise<Uint8Array>>();
+async function packBytes(env: Env, id: number): Promise<Uint8Array> {
+  const memo = packMemo.get(id);
+  if (memo) { packMemo.delete(id); packMemo.set(id, memo); return memo; }
+  if (!packUrls?.has(id)) packUrls = new Map((await env.DB.prepare("SELECT id, url FROM packs").all<{ id: number; url: string }>()).results.map((r) => [r.id, r.url]));
+  const url = packUrls.get(id);
+  if (!url) throw new Error(`no pack ${id}`);
+  const load = (async () => {
+    const cache = (globalThis as any).caches?.default as { match(r: Request): Promise<Response | undefined>; put(r: Request, res: Response): Promise<void> } | undefined;
+    const key = new Request(url);
+    const hit = cache ? await cache.match(key) : undefined;
+    if (hit) return new Uint8Array(await hit.arrayBuffer());
+    const res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    if (!res.ok) throw new Error(`pack ${id}: GitHub answered ${res.status}`);
+    const buf = await res.arrayBuffer();
+    if (cache) await cache.put(key, new Response(buf, { headers: { "cache-control": "public, max-age=31536000, immutable" } }));
+    return new Uint8Array(buf);
+  })();
+  packMemo.set(id, load);
+  load.catch(() => packMemo.delete(id));
+  while (packMemo.size > 8) packMemo.delete(packMemo.keys().next().value!);
+  return load;
+}
+const utf8 = new TextDecoder();
+/** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
+async function hydrate(env: Env, payload: string): Promise<any> {
+  return fullTask(JSON.parse(payload), async (r) => utf8.decode((await packBytes(env, r.pack)).subarray(r.start, r.start + r.length)));
 }
 
 /** Return tasks whose leases ran out to the open pool. */
@@ -176,7 +208,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
   const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
-  let task = JSON.parse(row.payload), hidden: Span[] = [];
+  let task = await hydrate(env, row.payload), hidden: Span[] = [];
   if (task.section === "morph") {
     const k = await knownMorph(env, task.id);
     task = { ...task, found: k.forms.map(({ key, ...f }: any) => f), found_bab: k.bab };
@@ -326,7 +358,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const narrators = new Map<string, string>();
       for (const w of [...new Set((result?.marks ?? []).map((m: any) => m?.who).filter((x: unknown) => typeof x === "string"))].slice(0, 40) as string[]) {
         const b = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? AND section = 'bio'").bind(w).first<{ payload: string }>();
-        if (b) narrators.set(w, JSON.parse(b.payload).text);
+        if (b) narrators.set(w, (await hydrate(env, b.payload)).text);
       }
       const v = checkMarkup(task.section, task, result, narrators);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.marks.length) : 0 };
@@ -341,7 +373,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const entries = new Map<string, { root: string; text: string }>();
       for (const eid of ids) {
         const r = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? AND section = 'dictionary'").bind(eid).first<{ payload: string }>();
-        if (r) { const t = JSON.parse(r.payload); entries.set(eid, { root: t.root, text: t.text }); }
+        if (r) { const t = await hydrate(env, r.payload); entries.set(eid, { root: t.root, text: t.text }); }
       }
       const v = checkGlossSubmission(task, result, entries);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.glosses.length) : 0 };
@@ -406,7 +438,7 @@ async function dryCheck(req: Request, env: Env) {
     if (!h) return bad("A citation check runs on a task you hold: take it with dhad next, then check.", 409);
     hidden = h;
   }
-  return json(await runCheck(env, JSON.parse(row.payload), row.price, body.result, hidden));
+  return json(await runCheck(env, await hydrate(env, row.payload), row.price, body.result, hidden));
 }
 
 async function submit(req: Request, env: Env) {
@@ -418,7 +450,7 @@ async function submit(req: Request, env: Env) {
   if (!hidden) return bad("That lease is not active. Take the task again with dhad next.", 409);
   const row = await env.DB.prepare("SELECT payload, section, price, status FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number; status: string }>();
   if (!row) return bad("Unknown task.", 404);
-  const task = JSON.parse(row.payload);
+  const task = await hydrate(env, row.payload);
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
   const independent = leaseRow?.after_public ? 0 : 1, wasDone = row.status === "done";
 
@@ -487,7 +519,9 @@ async function propose(req: Request, env: Env) {
 
   // Already on the site, or already proposed?
   const path = info!.host === "openiti" ? info!.key.slice("openiti:".length) : null;
-  const onSite = path ? await env.DB.prepare("SELECT 1 FROM tasks WHERE instr(payload, ?) > 0 LIMIT 1").bind(`"path":"${path}"`).first() : null;
+  // Task ids carry the text's OpenITI name («0354Mutanabbi.Diwan.JK007610»), so an id search finds it.
+  const name = path ? path.split("/").pop()!.replace(/[.](completed|mARkdown|inProgress)$/, "").replace(/-ara[0-9]+$/, "") : null;
+  const onSite = name ? await env.DB.prepare("SELECT 1 FROM tasks WHERE instr(id, ?) > 0 LIMIT 1").bind(name).first() : null;
   const proposed = await env.DB.prepare("SELECT id, status FROM proposals WHERE key = ?").bind(info!.key).first<{ id: number; status: string }>();
   if (!check("new to the site", !onSite && !proposed, onSite ? "This text is already on the site." : `Already proposed (#${proposed?.id}, ${proposed?.status}).`)) return refuse();
 
@@ -611,7 +645,7 @@ async function dispute(req: Request, env: Env) {
   const dup = await env.DB.prepare("SELECT id FROM disputes WHERE submission_id = ? AND owner = ? AND status = 'open'").bind(sub.id, who).first();
   if (dup) return bad("You already have an open challenge on this result.", 409);
   const row = await env.DB.prepare("SELECT payload, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; price: number }>();
-  const task = JSON.parse(row!.payload);
+  const task = await hydrate(env, row!.payload);
   // The re-check: today's checker, with nothing hidden.
   const v = await runCheck(env, task, row!.price, JSON.parse(sub.result));
   const upheld = v.verdict === "REJECTED";
@@ -639,7 +673,8 @@ async function listDictionaries(env: Env) {
     out.set(r.base, d);
   }
   for (const d of out.values()) {
-    const t = await env.DB.prepare("SELECT json_extract(payload, '$.dictionary') AS dict, json_extract(payload, '$.source') AS src FROM tasks WHERE id = (SELECT task_id FROM dict_index WHERE base = ? LIMIT 1)").bind(d.id).first<any>();
+    const one = await env.DB.prepare("SELECT payload FROM tasks WHERE id = (SELECT task_id FROM dict_index WHERE base = ? LIMIT 1)").bind(d.id).first<{ payload: string }>();
+    const full = one ? await hydrate(env, one.payload) : null, t = full ? { dict: JSON.stringify(full.dictionary ?? null), src: JSON.stringify(full.source ?? null) } : null;
     Object.assign(d, JSON.parse(t?.dict ?? "{}"), { source: JSON.parse(t?.src ?? "{}") });
     d.letters = (await env.DB.prepare("SELECT letter, COUNT(*) AS n FROM dict_index WHERE base = ? AND (part IS NULL OR part = 1) GROUP BY letter").bind(d.id).all()).results;
   }
@@ -661,7 +696,7 @@ async function dictLetter(env: Env, base: string, letter: string) {
 async function entryDetail(env: Env, id: string) {
   const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'dictionary'").bind(id).first<{ status: string; payload: string }>();
   if (!row) return null;
-  const task = JSON.parse(row.payload);
+  const task = await hydrate(env, row.payload);
   const subs = (await env.DB.prepare("SELECT owner, model, result, output, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
   const shapes = subs.map((s) => JSON.parse(s.output ?? "{}").shape);
   const closed = row.status === "done";
@@ -676,7 +711,7 @@ async function entryDetail(env: Env, id: string) {
   const ev = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ?").bind(evId).first<{ status: string; payload: string }>();
   let evidence: any = null;
   if (ev) {
-    const evTask = JSON.parse(ev.payload);
+    const evTask = await hydrate(env, ev.payload);
     const evSubs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(evId).all<any>()).results;
     const latest = new Map<string, any>();
     for (const s2 of evSubs) latest.set(s2.owner, s2);
@@ -717,7 +752,7 @@ async function showcase(env: Env) {
 
   // Meter: the first line of the poem, vowelled, with its feet.
   for (const r of (await latest("meter")).results) {
-    const res = JSON.parse(r.result), out = JSON.parse(r.output ?? "{}"), task = JSON.parse(r.payload);
+    const res = JSON.parse(r.result), out = JSON.parse(r.output ?? "{}"), task = await hydrate(env, r.payload);
     const l = res.lines?.find((x: any) => x.sadr && !x.unscannable), f = out.lines?.find((x: any) => x.n === l?.n);
     if (!l || !f) continue;
     const plain = task.lines?.find((x: any) => x.n === l.n)?.sadr ?? "";
@@ -738,7 +773,7 @@ async function showcase(env: Env) {
 
   // Citation map: a quotation an agent added (a poem line first), the book's words beside the reference.
   for (const r of (await latest("citation")).results) {
-    const out = JSON.parse(r.output ?? "[]"), task = JSON.parse(r.payload);
+    const out = JSON.parse(r.output ?? "[]"), task = await hydrate(env, r.payload);
     const added = out.filter((c: any) => c.novelty !== "known");
     const c = added.find((x: any) => x.kind === "poem") ?? added[0];
     if (!c) continue;
@@ -762,7 +797,7 @@ async function showcase(env: Env) {
 
   // Dictionaries: the entry's first pieces, grouped under their headwords.
   for (const r of (await latest("dictionary")).results) {
-    const segs = JSON.parse(r.result).segments ?? [], task = JSON.parse(r.payload);
+    const segs = JSON.parse(r.result).segments ?? [], task = await hydrate(env, r.payload);
     const groups: any[] = [];
     for (const s of segs) {
       if (s.type === "headword" || !groups.length) groups.push({ head: s.type === "headword" ? s.text : "", segs: [] });
@@ -827,7 +862,8 @@ async function lookup(env: Env, raw: string) {
   const hits = roots.filter((r) => forms.has(fold(r.root)));
   const entries = [];
   for (const h of hits.slice(0, 8)) {
-    const t = await env.DB.prepare("SELECT substr(json_extract(payload, '$.text'), 1, 220) AS text, json_extract(payload, '$.dictionary.title') AS dict FROM tasks WHERE id = ?").bind(h.task_id).first<{ text: string; dict: string }>();
+    const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(h.task_id).first<{ payload: string }>();
+    const full = row ? await hydrate(env, row.payload) : null, t = full ? { text: String(full.text ?? "").slice(0, 220), dict: full.dictionary?.title } : null;
     // The text after the root's own line («# بثأ ]», «| أب د»).
     entries.push({ id: h.task_id, root: h.root, dictionary: t?.dict ?? h.base, text: plainText((t?.text ?? "").replace(/^\|[^\n]*\n/, "")).replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") });
   }
@@ -881,7 +917,7 @@ async function knownRoots(env: Env): Promise<Set<string>> {
 async function lemmaDetail(env: Env, id: string) {
   const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'lemma'").bind(id).first<{ status: string; payload: string }>();
   if (!row) return null;
-  const task = JSON.parse(row.payload);
+  const task = await hydrate(env, row.payload);
   const subs = (await env.DB.prepare("SELECT owner, model, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
   const roots = subs.map((s) => JSON.parse(s.output ?? "{}").roots ?? []);
   return {
@@ -920,7 +956,7 @@ async function history(env: Env, ids: string[]) {
       if (MARKUP[t.section]) {
         const tp = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(t.id).first<{ payload: string }>();
         const latest = new Map(accepted.map((a) => [a.owner, a]));
-        marks = gatherMarks(JSON.parse(tp?.payload ?? "{}").text ?? "", [...latest.values()]).slice(0, 60);
+        marks = gatherMarks((tp ? (await hydrate(env, tp.payload)).text : "") ?? "", [...latest.values()]).slice(0, 60);
       }
       items.push({
         task: t.id, section: t.section, status: t.status, ...(marks ? { marks } : {}),
@@ -945,7 +981,7 @@ async function attributions(env: Env) {
   const rows = (await env.DB.prepare("SELECT s.task_id, s.owner, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'evidence' AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 500").all<any>()).results;
   const poets = new Map<string, string>(), out: any[] = [], seen = new Set<string>();
   for (const r of rows) {
-    const task = JSON.parse(r.payload);
+    const task = await hydrate(env, r.payload);
     for (const v of JSON.parse(r.output ?? "{}").verses ?? []) {
       if (!v.poet || !v.refs?.length) continue;
       for (const ref of v.refs) {
@@ -992,7 +1028,7 @@ async function scanPage(env: Env, id: string) {
   const base = id.slice(0, id.lastIndexOf("/") + 1);
   const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.section = 'scan' AND instr(t.id, ?) = 1 ORDER BY t.id").bind(base).all<{ id: string; status: string; worked: number }>()).results
     .map((p) => ({ n: Number(p.id.slice(base.length + 1)), state: p.status === "done" ? "done" : p.worked ? "worked" : "" }));
-  return { id, status: row.status, task: JSON.parse(row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
+  return { id, status: row.status, task: await hydrate(env, row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
 /** Narrators (bio) and proverbs: a page of the list, optionally filtered by words. */
@@ -1004,7 +1040,7 @@ async function textList(env: Env, section: string, page: number, q: string) {
   const rows = (await env.DB.prepare(`SELECT id, status, payload FROM tasks WHERE section = ?${filter} ORDER BY id LIMIT ? OFFSET ?`).bind(...args, per, (page - 1) * per).all<{ id: string; status: string; payload: string }>()).results;
   return { total, page, pages: Math.max(1, Math.ceil(total / per)), items: rows.map((r) => {
     const t = JSON.parse(r.payload);
-    return { id: r.id, status: r.status, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : t.text.split(" ").slice(0, 8).join(" ") };
+    return { id: r.id, status: r.status, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : (t.text ?? t._head ?? "").split(" ").slice(0, 8).join(" ") };
   }) };
 }
 
@@ -1012,7 +1048,7 @@ async function textList(env: Env, section: string, page: number, q: string) {
 async function textItem(env: Env, id: string) {
   const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb', 'oss')").bind(id).first<{ section: string; status: string; payload: string }>();
   if (!row) return null;
-  const task = JSON.parse(row.payload);
+  const task = await hydrate(env, row.payload);
   const subs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
   const latest = new Map(subs.map((x) => [x.owner, x]));
   const count = (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0;
@@ -1088,7 +1124,7 @@ const collectionOf = (poemId: string) => {
 let collectionsCache: { at: number; rows: any[] } | null = null;
 async function listPoems(env: Env, want: string | null) {
   if (!collectionsCache || Date.now() - collectionsCache.at > 600_000) collectionsCache = { at: Date.now(), rows: (await env.DB.prepare(
-    "SELECT id, status, json_array_length(payload, '$.lines') AS lines, json_extract(payload, '$.poem.poet') AS poet, json_extract(payload, '$.poem.title') AS title FROM tasks WHERE section = 'meter' ORDER BY id",
+    "SELECT id, status, COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines')) AS lines, json_extract(payload, '$.poem.poet') AS poet, json_extract(payload, '$.poem.title') AS title FROM tasks WHERE section = 'meter' ORDER BY id",
   ).all<any>()).results };
   const light = { results: collectionsCache.rows };
   const cols = new Map<string, any>(), poemDone = new Map<string, boolean>();
@@ -1107,8 +1143,8 @@ async function listPoems(env: Env, want: string | null) {
   if (!chosen) return { collections, collection: null, poems: [] };
 
   const rows = await env.DB.prepare(
-    `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, json_array_length(t.payload, '$.lines') AS lines,
-            json_extract(t.payload, '$.lines[0].ajuz') AS first_ajuz,
+    `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, COALESCE(json_extract(t.payload, '$._n.lines'), json_array_length(t.payload, '$.lines')) AS lines,
+            COALESCE(json_extract(t.payload, '$._first.ajuz'), json_extract(t.payload, '$.lines[0].ajuz')) AS first_ajuz,
             (SELECT json_extract(s.result, '$.meter') FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 1) AS meter
      FROM tasks t WHERE t.section = 'meter' AND instr(t.id, ?) = 1 ORDER BY t.id`,
   ).bind(chosen === "examples" ? "meter/" : `meter/${chosen}/`).all<any>();
@@ -1131,7 +1167,7 @@ async function listPoems(env: Env, want: string | null) {
 /** The citation map's books: one entry per book, its parts with what is found so far. */
 async function listBooks(env: Env) {
   const rows = await env.DB.prepare(
-    `SELECT t.id, t.status, json_extract(t.payload, '$.book') AS book, json_array_length(t.payload, '$.found') AS baseline,
+    `SELECT t.id, t.status, json_extract(t.payload, '$.book') AS book, COALESCE(json_extract(t.payload, '$._n.found'), json_array_length(t.payload, '$.found')) AS baseline,
             (SELECT COUNT(DISTINCT s.owner) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS agents
      FROM tasks t WHERE t.section = 'citation' ORDER BY t.id`,
   ).all<any>();
@@ -1150,7 +1186,7 @@ async function listBooks(env: Env) {
 async function partDetail(env: Env, id: string, edition: string | null = null) {
   const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'citation'").bind(id).first<{ status: string; payload: string }>();
   if (!row) return null;
-  const task = JSON.parse(row.payload);
+  const task = await hydrate(env, row.payload);
   const found = await knownClaims(env, task);
   const ids = [...new Set(found.flatMap((c) => c.refs as string[]))];
   const refs: Record<string, { display: string; source: string }> = {};
@@ -1182,7 +1218,7 @@ async function poemDetail(env: Env, id: string) {
   let poem: any = null, source: any = null, meter: string | null = null, rhyme: string | null = null;
   const checkedBy: any[] = [];
   for (const row of rows.results) {
-    const task = JSON.parse(row.payload);
+    const task = await hydrate(env, row.payload);
     poem ??= task.poem; source ??= task.source;
     const acc = await env.DB.prepare("SELECT owner, model, result, output, checker, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(row.id).first<any>();
     const result = acc ? JSON.parse(acc.result) : null, output = acc ? JSON.parse(acc.output ?? "{}") : null;
@@ -1324,7 +1360,7 @@ export default {
       if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
       if (p === "/api/stats") {
-        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(json_array_length(payload, '$.lines')) AS lines, SUM(json_array_length(payload, '$.found')) AS found FROM tasks GROUP BY section, status").all();
+        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks GROUP BY section, status").all();
         const live = await env.DB.prepare(`SELECT
             (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
             (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
@@ -1386,7 +1422,7 @@ export default {
         const id = decodeURIComponent(m[1]);
         const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>();
         if (!row) return bad("Unknown task.", 404);
-        const task = await withKnown(env, JSON.parse(row.payload)), notes = await notesFor(env, id);
+        const task = await withKnown(env, await hydrate(env, row.payload)), notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });
       }
       return bad("Not found", 404);

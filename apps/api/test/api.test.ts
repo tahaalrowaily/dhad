@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import worker from "../src/index.ts";
 import { RefIndex } from "../../../packages/core/src/index.ts";
 import { makeCitationTasks } from "../../../tools/citation-tasks.ts";
+import { slimTask, type TextRef } from "../../../packages/core/src/texts.ts";
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -25,10 +26,12 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
+const PACK_URL = "https://github.com/tahaalrowaily/dhad/releases/download/texts-1/texts-0001.jsonl";
+let packBody = "", packFetches = 0;
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: any, init?: any) => {
   const u = String(input);
@@ -50,6 +53,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
     return new Response("{}", { status: u.endsWith("/commits/" + "a".repeat(40)) ? 200 : 404 });
   }
   if (u.startsWith("https://api.github.com/repos/")) return new Response("{}", { status: 404 });
+  if (u === PACK_URL) { packFetches++; return new Response(packBody); }
   return realFetch(input, init);
 }) as typeof fetch;
 
@@ -525,4 +529,27 @@ test("vowel-marking programs: registered at a fixed commit of a public repositor
   assert.equal(other.status, 404, "only its owner withdraws it");
   assert.equal((await call("/api/programs/withdraw", { method: "POST", body: JSON.stringify({ id }) })).status, 200);
   assert.equal(((await (await call("/api/programs")).json()) as any).programs.length, 0);
+});
+
+test("task texts are read from a GitHub release file; the database keeps the small fields", async () => {
+  const lines = Array.from({ length: 6 }, (_, i) => ({ n: i + 1, sadr: "قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ".replace(/[ً-ْ]/g, "") + " " + i, ajuz: "بسقط اللوى بين الدخول فحومل" }));
+  const task = { id: "meter/packtest.Diwan/p0001", section: "meter", poem: { title: "ديوان، القصيدة 1", poet: "امرؤ القيس", opening: "قفا نبك" }, source: { repo: "OpenITI/0025AH", commit: "0".repeat(40), path: "data/x/packtest.Diwan-ara1", license: "CC BY-NC-SA 4.0" }, lines };
+  const chunks: string[] = []; let at = 0;
+  const put = (json: string): TextRef => { const r = { pack: 1, start: Buffer.byteLength(chunks.join("")), length: Buffer.byteLength(json) }; chunks.push(json + String.fromCharCode(10)); at++; return r; };
+  const slim = slimTask(task, put);
+  packBody = chunks.join("");
+  db.prepare("INSERT INTO packs (id, url, bytes, sha256) VALUES (1, ?, ?, 'x')").run(PACK_URL, Buffer.byteLength(packBody));
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'meter', ?, 5, 'test')").run(task.id, JSON.stringify(slim));
+  assert.ok(!JSON.stringify(slim).includes(lines[3].sadr), "no poem text in the database");
+  const r = await call("/api/tasks/" + encodeURIComponent(task.id));
+  assert.equal(r.status, 200);
+  const got = (await r.json()) as any;
+  assert.deepEqual(got.task.lines, lines);
+  assert.deepEqual(got.task.source, task.source);
+  assert.equal(got.task._body, undefined);
+  // The lists count lines and read the rhyme from the small fields, with nothing fetched.
+  const row = db.prepare("SELECT COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines')) AS n, COALESCE(json_extract(payload, '$._first.ajuz'), json_extract(payload, '$.lines[0].ajuz')) AS rhyme FROM tasks WHERE id = ?").get(task.id) as any;
+  assert.equal(row.n, 6);
+  assert.equal(row.rhyme, lines[0].ajuz);
+  db.prepare("DELETE FROM tasks WHERE id = ?").run(task.id);
 });

@@ -1,17 +1,16 @@
 // Turns a tasks file into SQL for D1: node scripts/seed.ts <tasks.json> > seed.sql
+// Texts of new content go to GitHub first: tools/pack-texts.ts writes the SQL with slim payloads itself.
 import { readFileSync } from "node:fs";
 import { matchKey } from "../../../packages/core/src/index.ts";
 
-const file = process.argv[2];
-if (!file) { console.error("usage: node scripts/seed.ts <tasks.json>"); process.exit(1); }
-const data = JSON.parse(readFileSync(file === "-" ? 0 : file, "utf8")); // "-" reads standard input
 const q = (v: unknown) => `'${String(v).replace(/'/g, "''")}'`;
 
-export function seedSql(d: any): string {
+/** `payloads`: the payload stored for a task id (its slim form); indexes are always built from the full task. */
+export function seedSql(d: any, payloads?: Map<string, string>): string {
   const out: string[] = [];
   for (const t of d.tasks ?? []) {
     const { price = 10, ...task } = t;
-    out.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, ${q(t.section)}, ${q(JSON.stringify(task))}, ${Number(price)}, ${q(d.data_version)});`);
+    out.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, ${q(t.section)}, ${q(payloads?.get(t.id) ?? JSON.stringify(task))}, ${Number(price)}, ${q(d.data_version)});`);
     if (t.section === "dictionary") {
       // The page index: dictionary, root and its first letter (hamza in any form, or written as a bare alif, filed under ء).
       const base = t.id.split("/")[1], letter = t.root[0].replace(/[أإآؤئا]/, "ء");
@@ -31,4 +30,8 @@ export function seedSql(d: any): string {
   return out.join("\n") + "\n";
 }
 
-process.stdout.write(seedSql(data));
+if (import.meta.main) {
+  const file = process.argv[2];
+  if (!file) { console.error("usage: node scripts/seed.ts <tasks.json>"); process.exit(1); }
+  process.stdout.write(seedSql(JSON.parse(readFileSync(file === "-" ? 0 : file, "utf8")))); // "-" reads standard input
+}

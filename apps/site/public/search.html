@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ابحث في التراث | ضاد</title>
+<meta name="description" content="ابحث عن مصدر بيت أو اقتباس في القرآن الكريم ودواوين الشعر، وعن معنى كلمة في المعاجم الكبرى، وعن أي كتاب أو ديوان في مكتبة ضاد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.head{padding-block:32px 6px;display:grid;gap:10px}
+.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
+.sform{display:flex;gap:8px;margin-top:8px}
+.sform input{flex:1;min-width:0;font:inherit;font-family:var(--f-display);font-size:1.25rem;padding:10px 16px;border:1.5px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink)}
+.sform input:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis-soft)}
+.sform button{font:inherit;font-weight:500;padding:0 26px;border-radius:8px;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);cursor:pointer}
+.samples{display:flex;flex-wrap:wrap;gap:8px;font-size:.88rem;align-items:center;color:var(--ink-2)}
+.samples a{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:3px 12px;text-decoration:none}
+.samples a:hover{border-color:var(--lapis)}
+.results{display:grid;gap:22px;margin-top:22px}
+.results:empty{display:none}
+.block h2{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
+.block h2 small{font-family:var(--f-body);font-size:.8rem;font-weight:400;color:var(--ink-2)}
+.hit{padding:14px 18px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;display:grid;gap:6px}
+.hit+.hit{margin-top:8px}
+.hit .v{font-family:var(--f-display);font-size:1.35rem;line-height:1.9}
+.hit .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2)}
+.found{background:var(--sheet);border:1.5px solid var(--gold);padding:5px;border-radius:2px}
+.found > .in{border:1px solid var(--lapis);padding:16px 20px;display:grid;gap:4px}
+.found .ok{font-size:.85rem;font-weight:500;color:var(--ok)}
+.found .in + .in{margin-top:5px}
+.works{list-style:none;margin:0;padding:0}
+.works a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.works a:hover{background:var(--sheet)}
+.works b{font-weight:500}
+.works small{color:var(--ink-2);font-size:.85rem;white-space:nowrap}
+.none{padding:14px 18px;border:1px dashed var(--rule);border-radius:8px;color:var(--ink-2);font-size:.92rem}
+.wait{color:var(--ink-2);font-size:.92rem}
+mark{background:var(--gold-soft);color:inherit;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){.sform{flex-direction:column}.sform button{padding:10px}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js"></script>
+
+<main class="wrap" style="max-width:860px">
+  <div class="head">
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>ابحث</span></nav>
+    <h1>ابحث في التراث</h1>
+    <p class="muted">الصق بيتاً أو اقتباساً لتعرف مصدره الموثّق، أو اكتب كلمة لتجد معناها في المعاجم، أو اسم كتاب أو شاعر.</p>
+    <form class="sform" id="f" role="search" autocomplete="off">
+      <label class="sr" for="q">ابحث</label>
+      <input id="q" name="q" type="search" placeholder="مثل: الخيل والليل والبيداء تعرفني" enterkeyhint="search">
+      <button type="submit">ابحث</button>
+    </form>
+    <div class="samples"><span>جرّب:</span>
+      <a href="?q=إذا رأيت نيوب الليث بارزة">إذا رأيت نيوب الليث…</a>
+      <a href="?q=الخيل والليل والبيداء تعرفني">الخيل والليل…</a>
+      <a href="?q=القمر">كلمة: القمر</a>
+      <a href="?q=المتنبي">شاعر: المتنبي</a>
+      <a href="?q=لسان العرب">كتاب: لسان العرب</a>
+    </div>
+  </div>
+  <div class="results" id="out" aria-live="polite"></div>
+  <p class="note" style="margin-top:28px">يبحث في القرآن الكريم (نص مشروع تنزيل كما هو)، وأبيات دواوين المكتبة، ومعاجمها، وفهرس كتبها. لا تولّد الصفحة أي نص: تعرض المحفوظ ومصدره فقط. وإن لم يُعثر على نص فهذا لا يعني أنه غير موجود، بل أنه ليس في المصادر المدرجة حتى الآن.</p>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span><a href="/library.html">المكتبة</a>، <a href="/sources.html">اقترح مصدراً</a></span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/[0-9]/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");}
+  function words(q){return fold(q).split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^(وال|بال|فال|ال)/,"")||w;});}
+  var out=document.getElementById("out"),input=document.getElementById("q"),catalog=null;
+  function works(){if(!catalog)catalog=fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){return d.works||[];}).catch(function(){return [];});return catalog;}
+  var UNIT={poem:"قصيدة",part:"جزءاً",entry:"مادة",proverb:"مثلاً",narrator:"راوياً",page:"صفحة"};
+  function died(w){return w.died==null?(w.printed?"طُبع "+ar(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+ar(w.died)+" هـ";}
+
+  function block(id,title,inner){var el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="block";el.id=id;out.appendChild(el);}el.innerHTML='<h2>'+title+'</h2>'+inner;}
+
+  function run(q){
+    q=q.trim();out.innerHTML="";
+    if(!q)return;
+    document.title="«"+q+"» | ابحث في ضاد";
+    var n=fold(q).replace(/[^ء-ي\s]/g," ").trim().split(/\s+/).filter(Boolean).length;
+    // The order of the blocks follows what was most likely meant: a verse first, a word first, or a title first.
+    if(n>=3)block("b-src","مصدر النص",'<p class="wait">جارٍ البحث في المصادر…</p>');
+    else if(n)block("b-dict","في المعاجم",'<p class="wait">جارٍ البحث في المعاجم…</p>');
+    block("b-lib","في المكتبة",'<p class="wait">…</p>');
+
+    works().then(function(all){
+      var ws=words(q),hits=ws.length?all.filter(function(w){var h=fold(w.title+" "+w.author);return ws.every(function(x){return h.indexOf(x)>=0;});}):[];
+      block("b-lib","في المكتبة <small>"+(hits.length?ar(hits.length)+" عملاً":"")+"</small>",hits.length?'<ul class="works">'+hits.slice(0,12).map(function(w){
+        return '<li><a href="'+esc(w.href)+'"><span><b>'+esc(w.title)+'</b> <small>'+esc(w.author)+(died(w)?"، "+died(w):"")+'</small></span><small>'+ar(w.size)+" "+(UNIT[w.unit]||"")+'</small></a></li>';}).join("")+'</ul>'+(hits.length>12?'<p class="note" style="margin-top:8px"><a href="/library.html?q='+encodeURIComponent(q)+'">كل الأعمال في المكتبة</a></p>':""):'<p class="none">لا كتاب ولا ديوان بهذا الاسم في المكتبة.</p>');
+    });
+
+    if(n>=3){
+      fetch("/api/verify?text="+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){
+        if(!d.found){block("b-src","مصدر النص",'<p class="none">لم يُعثر عليه في أي مصدر مدرج. هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن. <a href="/sources.html">اقترح مصدراً</a></p>');return;}
+        block("b-src","مصدر النص <small>"+ar(d.matches.length)+"</small>",'<div class="found">'+d.matches.map(function(m){
+          var quran=m.kind==="quran";
+          var link=quran?'<a href="https://tanzil.net/#'+esc(m.id.slice(6))+'" rel="noopener">الآية في مشروع تنزيل</a>':'<a href="/poem.html?id='+encodeURIComponent(m.id.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">القصيدة كاملة</a>';
+          return '<div class="in"><span class="ok">✓ '+(quran?"في القرآن الكريم":"في مصدر موثّق")+'</span><div class="v" style="font-family:var(--f-display);font-size:1.4rem;line-height:1.9">'+(quran?"﴿"+esc(m.display)+"﴾":esc(m.display))+'</div><div class="meta" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2)"><span>'+esc(quran?"القرآن الكريم، نص تنزيل":m.source.split("(")[0].trim())+'</span>'+link+'</div></div>';}).join("")+'</div>');
+      }).catch(function(){block("b-src","مصدر النص",'<p class="none">تعذّر الوصول إلى الخادم. حاول مرة أخرى بعد قليل.</p>');});
+    } else if(n){
+      fetch("/api/lookup?word="+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){
+        if(!d.entries||!d.entries.length){block("b-dict","في المعاجم",'<p class="none">لم نجد «'+esc(q)+'» في المعاجم. جرّب الكلمة بلا زوائد، أو اكتب ثلاث كلمات فأكثر من بيت لنبحث عن مصدره.</p>');return;}
+        block("b-dict","في المعاجم <small>«"+esc(q)+"»</small>",d.entries.map(function(e){
+          return '<div class="hit"><div class="meta"><span>'+esc(e.dictionary)+'، مادة «'+esc(e.root)+'»</span><a href="/entry.html?id='+encodeURIComponent(e.id)+'">المادة كاملة</a></div><div class="v" style="font-size:1.1rem">'+esc(e.text)+'…</div></div>';}).join("")+
+          ((d.occurrences||[]).length?'<p class="note" style="margin-top:12px"><b>ورد في الدواوين:</b> '+d.occurrences.map(function(o){return '«'+esc(o.word)+'» في <a href="/poem.html?id='+encodeURIComponent(o.poem)+'">'+esc(o.opening||"قصيدة")+'</a>'+(o.poet?"، "+esc(o.poet):"");}).join("؛ ")+'</p>':""));
+      }).catch(function(){block("b-dict","في المعاجم",'<p class="none">تعذّر الوصول إلى الخادم. حاول مرة أخرى بعد قليل.</p>');});
+    }
+  }
+
+  var start=new URLSearchParams(location.search).get("q")||"";
+  input.value=start;
+  if(start)run(start);else input.focus();
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();var q=input.value.trim();
+    try{history.replaceState(null,"","/search.html"+(q?"?q="+encodeURIComponent(q):""));}catch(_){}
+    run(q);
+  });
+})();
+</script>
+</body>
+</html>

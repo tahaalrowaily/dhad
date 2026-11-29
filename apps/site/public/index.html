@@ -10,16 +10,16 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Markazi+Text:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a library catalogue page on manuscript paper. One moving idea: the checker at work (a verse is inked in, scanned foot by foot, ticked and stamped), echoed by a rotating word in the headline and a ledger of accepted work. */
 :root{
   --paper:#F6F2E9; --sheet:#FFFDF8; --ink:#1F1A14; --ink-2:#5D554B; --rule:#E2D9C7;
   --lapis:#1E4C8F; --lapis-soft:#E8EEF8; --gold:#A47A2C; --gold-soft:#F3EAD6;
   --ok:#2E6A39; --ok-soft:#E4EFE2; --warn:#875811; --warn-soft:#F5EAD3; --bad:#9A2D2B; --bad-soft:#F6E2DF;
-  --f-display:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
-  --f-head:'Markazi Text','Amiri','Noto Naskh Arabic',serif;
-  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-display:'Noto Naskh Arabic','Traditional Arabic',serif; /* poetry and texts: a naskh whose marks stay clear */
+  --f-head:'Readex Pro','Segoe UI',Tahoma,sans-serif; /* headings and interface: one clear face drawn for screens */
+  --f-body:'Readex Pro','Segoe UI',Tahoma,sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -50,7 +50,7 @@ p{margin:0}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--rule)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
-.brand b{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--lapis)}
+.brand b{font-family:var(--f-head);font-weight:600;font-size:1.9rem;line-height:1;color:var(--lapis)}
 .brand span{font-size:.82rem;color:var(--ink-2)}
 nav ul{display:flex;gap:2px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.93rem}
 nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:999px;transition:background .2s,color .2s}
@@ -69,7 +69,7 @@ nav a.cta{border:1px solid var(--lapis);color:var(--lapis);font-weight:500}
 .hero{padding-block:52px 44px}
 .hero .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
 .eyebrow{font-size:.85rem;color:var(--gold);margin-bottom:10px}
-.hero h1{font-size:clamp(2.2rem,4.3vw,3.3rem)}
+.hero h1{font-size:clamp(2rem,3.7vw,2.85rem)}
 .rot{display:inline-grid;vertical-align:baseline;position:relative;color:var(--lapis)}
 .rot > span{grid-area:1/1;white-space:nowrap;opacity:0;clip-path:inset(0 0 0 100%)}
 .rot > span.on{opacity:1;clip-path:inset(0 0 0 0)}
@@ -97,6 +97,28 @@ details.agentsees ol{margin:8px 0 0;padding-inline-start:20px;font-size:.88rem;c
 /* the checker card */
 .jadwal{background:var(--sheet);border:1.5px solid var(--gold);padding:5px;border-radius:2px;position:relative}
 .jadwal > .in{border:1px solid var(--lapis);padding:18px 20px 16px;min-height:100%}
+.folio > .in{padding:0;display:flex;flex-direction:column}
+.f-page{display:grid;grid-template-columns:minmax(0,1fr) 124px;flex:1}
+.f-main{padding:20px 22px 16px;display:flex;flex-direction:column;gap:12px;border-inline-end:1px solid var(--rule);min-width:0}
+.rubric{margin:0;font-family:var(--f-display);font-size:1rem;color:var(--bad)}
+.f-verse{text-align:center;padding:12px 0;border-block:1px solid var(--rule);display:grid;gap:2px}
+.f-verse .fl{margin:0;font-family:var(--f-display);font-size:1.32rem;line-height:1.95;text-wrap:balance;transition:opacity .45s}
+.f-verse .fl.hide{opacity:0}
+.f-note{margin:0;font-size:.86rem;color:var(--ink-2);line-height:1.8}
+.f-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.f-who{font-size:.8rem;color:var(--ink-2)}
+.seal{flex:none;width:76px;height:76px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4px var(--ok);transition:opacity .3s,transform .35s var(--ease)}
+.seal b{font-family:var(--f-display);font-size:1.12rem;line-height:1.25}
+.seal small{font-size:.6rem}
+.seal.hide{opacity:0;transform:rotate(-10deg) scale(1.4)}
+.f-margin{padding:20px 12px 16px;display:flex;flex-direction:column;gap:12px}
+.f-mhead{font-family:var(--f-display);font-size:1rem;color:var(--gold)}
+.folio .checks{margin:0;padding:0;border:0;gap:14px;font-size:.8rem;line-height:1.65}
+.folio .checks li{align-items:flex-start;gap:6px}
+.folio .checks li .mark{width:16px;height:16px;font-size:.6rem;margin-top:3px}
+.f-sec{margin-top:auto;font-size:.76rem;color:var(--gold)}
+.folio .card-foot{padding:10px 16px;border-top:1px solid var(--rule);margin-top:0}
+@media (max-width:520px){.f-page{grid-template-columns:minmax(0,1fr)}.f-main{border-inline-end:0;border-bottom:1px solid var(--rule)}.f-margin{padding:14px 18px}.folio .checks{gap:6px}}
 .outs{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0;margin:10px 0 4px}
 .outs dt,.outs dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule);min-height:2.4em;display:flex;align-items:center}
 .outs dt{color:var(--ink-2);font-size:.82rem}
@@ -161,7 +183,11 @@ section.band{padding-block:52px;border-top:1px solid var(--rule)}
 .p-bad{background:var(--bad-soft);color:var(--bad)}
 .p-plain{border:1px solid var(--rule);color:var(--ink-2)}
 
-.verifybox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.findband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:22px 26px}
+.findband h2{font-size:1.4rem}
+.findband .muted{margin:4px 0 0;font-size:.92rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.findband{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}}
 .vrow{display:flex;gap:8px}
 .vrow input{flex:1;min-width:0;font:inherit;font-size:1.08rem;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
 .vrow input::placeholder{color:var(--ink-2)}
@@ -300,29 +326,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
         </details>
         <p class="note">يعمل الوكيل بنموذجك واشتراكك. الرابط يعمل بعد الإطلاق.</p>
       </div>
-      <p class="secondary reveal">لا تملك وكيلاً؟ <a href="/browse.html">تصفّح المكتبة</a>، أو <a href="#verify">تحقق من بيت أو اقتباس</a>، أو <a href="#data">نزّل البيانات</a>.</p>
+      <p class="secondary reveal">لا تملك وكيلاً؟ <a href="/browse.html">تصفّح المكتبة</a>، أو <a href="/search.html">ابحث عن بيت أو كلمة</a>، أو <a href="#data">نزّل البيانات</a>.</p>
     </div>
 
     <div class="hero-side">
-      <aside class="jadwal" aria-label="عرض حي للفحص الآلي على مثال" id="demo">
+      <aside class="jadwal folio" aria-label="مثال لعمل قُبل بعد الفحص الآلي" id="demo">
         <div class="in">
-          <div class="card-top">
-            <span class="live"><i aria-hidden="true"></i><span id="dstatus">نتيجة الفحص</span></span>
-            <span class="task-id" id="did">meter/example-01</span>
+          <div class="f-page">
+            <div class="f-main">
+              <p class="rubric" id="drub">قال المتنبي، من البسيط:</p>
+              <div class="f-verse"><p class="fl" id="dl1"></p><p class="fl" id="dl2"></p></div>
+              <p class="f-note" id="dnote"></p>
+              <div class="f-foot">
+                <span class="f-who" id="dwho"></span>
+                <span class="seal hide" id="stamp" aria-hidden="true"><b>مقبول</b><small>فحص آلي</small></span>
+              </div>
+            </div>
+            <div class="f-margin">
+              <span class="f-mhead">الحواشي</span>
+              <ul class="checks" id="checks" aria-label="ما فحصه البرنامج">
+                <li><span class="mark" aria-hidden="true">✓</span><span id="c0"></span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span id="c1"></span></li>
+                <li><span class="mark" aria-hidden="true">✓</span><span id="c2"></span></li>
+              </ul>
+              <span class="f-sec" id="dkind">العروض</span>
+            </div>
           </div>
-          <div class="dkind" id="dkind">العروض</div>
-          <dl class="outs" id="outs" aria-live="off"></dl>
-          <ul class="checks" id="checks">
-            <li data-k="0"><span class="mark" aria-hidden="true">✓</span><span id="c0">الحروف مطابقة للمصدر بعد حذف الحركات</span></li>
-            <li data-k="1"><span class="mark" aria-hidden="true">✓</span><span id="c1">البحر: البسيط، والتفعيلات مسموحة</span></li>
-            <li data-k="2"><span class="mark" aria-hidden="true">✓</span><span id="c2">القافية والروي متسقان في القصيدة</span></li>
-          </ul>
           <div class="card-foot">
             <div class="dots" id="dots" role="group" aria-label="اختر مثالاً"></div>
-            <div class="stamp hide" id="stamp" aria-hidden="true">مقبول</div>
+            <span class="live"><i aria-hidden="true"></i><span id="dstatus">نتيجة الفحص</span></span>
             <button type="button" class="iconbtn" id="pause" aria-pressed="false">إيقاف الحركة</button>
           </div>
-          <p class="note" style="margin-top:8px" id="dnote">مثال توضيحي. قرر الفحص الآلي قبوله دون مراجعة بشرية.</p>
         </div>
       </aside>
       <div class="stats" aria-label="أرقام حية من الموقع">
@@ -338,24 +372,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
 
 <section class="band" id="verify">
   <div class="wrap">
-    <div class="sec-head"><div><h2>تحقق من بيت أو اقتباس</h2><p class="muted">الصق نصاً لتعرف مصدره الموثّق، أو لتعرف أنه غير موجود في المصادر المدرجة.</p></div></div>
-    <div class="verifybox">
-      <form id="vform" autocomplete="off">
-        <label for="q" class="note" style="display:block;margin-bottom:6px">كلمة لمعرفة معناها، أو بيت أو اقتباس لمعرفة مصدره</label>
-        <div class="vrow">
-          <input id="q" name="q" type="search" placeholder="مثل: كتاب، أو: الخيل والليل والبيداء تعرفني">
-          <button class="btn" type="submit">تحقّق</button>
-        </div>
-        <div class="samples"><span class="muted">جرّب:</span>
-          <button type="button" class="chipbtn" data-s="إذا رأيت نيوب الليث بارزة">إذا رأيت نيوب الليث…</button>
-          <button type="button" class="chipbtn" data-s="الخيل والليل والبيداء تعرفني">الخيل والليل…</button>
-          <button type="button" class="chipbtn" data-s="القمر">كلمة: القمر</button>
-                    <button type="button" class="chipbtn" data-s="العلم في الصغر كالنقش على الحجر">نص غير مدرج</button>
-        </div>
-        <p class="note" style="margin-top:12px">يبحث الآن في القرآن الكريم (نص تنزيل) وأبيات ١٣٦ ديواناً من امرئ القيس إلى معروف الرصافي، وتُضاف مصادر أخرى تباعاً. لا تولّد الأداة أي نص: تعرض السجل المحفوظ ومصدره فقط.</p>
-      </form>
-      <div class="result empty" id="out" aria-live="polite">ستظهر النتيجة هنا مع مصدرها ودرجة الثقة.</div>
-    </div>
+    <form class="findband" action="/search.html" method="get" role="search" autocomplete="off">
+      <div><h2>ابحث في التراث</h2><p class="muted">بيتٌ أو اقتباس لتعرف مصدره، أو كلمة لتجد معناها، أو كتاب أو شاعر.</p></div>
+      <div class="vrow">
+        <label for="q" class="sr-only">ابحث</label>
+        <input id="q" name="q" type="search" placeholder="مثل: الخيل والليل والبيداء تعرفني" enterkeyhint="search">
+        <button class="btn" type="submit">ابحث</button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -476,16 +500,16 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     {id:"meter/example-02",a:"قفا نبك من ذكرى حبيب ومنزل",b:"بسقط اللوى بين الدخول فحومل",meter:"الطويل",feet:["فعولن","مفاعيلن","فعولن","مفاعلن"],poet:"امرؤ القيس",src:"معلقة امرئ القيس"},
     {id:"meter/example-03",a:"وما نيل المطالب بالتمني",b:"ولكن تؤخذ الدنيا غلابا",meter:"الوافر",feet:["مفاعلتن","مفاعلتن","فعولن"],poet:"أحمد شوقي",src:"الشوقيات"}
   ];
-  // The card speaks to readers, not to experts: what the site gives, shown on one real piece of work.
-  // card(): title (with the live count), two rows (label, text, one tag), three plain checks, one line on why it helps.
-  function card(o){return {id:o.src,kind:o.title,outs:o.outs||[{label:o.l1,text:o.t1},{label:o.l2,text:o.t2+(o.c2?" ("+o.c2+")":"")}],checks:o.checks,note:o.note};}
+  // The card is a manuscript page: a rubric in red ink, the text in the middle, the program's checks as notes in
+  // the margin, and a seal once they pass. These fixed examples show until the live ones arrive.
+  function card(o){return {sec:o.sec,rubric:o.rubric,l1:o.l1,l2:o.l2||"",checks:o.checks,note:o.note,who:o.who||""};}
   var SHOW=[
-    card({src:"ديوان المتنبي",title:"شعر يُقرأ صحيحاً",l1:"الصدر",t1:V[0].a,l2:"العجز",t2:V[0].b,c2:"على بحر البسيط",
-      checks:["لم يتغير حرف من أصل الديوان","الوزن صحيح على بحر البسيط","فحصه برنامج في ثوانٍ، لا إنسان"],note:"مثال توضيحي: يُشكَل البيت كله ويُعرف وزنه، فيقرؤه الطالب صحيحاً."}),
-    card({src:"الموازنة للآمدي",title:"من أين جاء هذا البيت؟",l1:"في الكتاب",t1:"الأبعد الأوطان دون الأقرب",l2:"مصدره",t2:"الود للقربى ولكن عرفه … للأبعد الأوطان دون الأقرب",c2:"ديوان أبي تمام",c2c:"src",
-      checks:["النص منقول من الكتاب كما هو","مطابق لبيت في ديوان أبي تمام","وجده وكيل ذكاء اصطناعي، وفحصه برنامج"],note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."}),
-    card({src:"لسان العرب",title:"ما معنى «الخلر»؟",l1:"الكلمة",t1:"الخلر",l2:"معناها",t2:"نبات أعجمي، الجلبان، الفول، الماش",c2:"من لسان العرب",c2c:"src",
-      checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل ذكاء اصطناعي، وفحصه برنامج"],note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."})
+    card({sec:"العروض",rubric:"قال المتنبي، من البسيط:",l1:"الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني",l2:"وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ",
+      checks:["الحروف كما في الديوان","الوزن: البسيط","فحصه برنامج، لا إنسان"],note:"مثال توضيحي: يشكل وكيلٌ البيت كله ويعيّن وزنه، فيقرؤه الطالب صحيحاً."}),
+    card({sec:"الاقتباسات",rubric:"في الموازنة للآمدي، ومصدره ديوان أبي تمام:",l1:"الود للقربى ولكن عرفه",l2:"للأبعد الأوطان دون الأقرب",
+      checks:["منقول كما في الكتاب","مطابق لبيت أبي تمام","وجده وكيل، وفحصه برنامج"],note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."}),
+    card({sec:"المعاجم",rubric:"ما معنى «الخلر»؟ من لسان العرب:",l1:"الخلر",l2:"نبات أعجمي، الجلبان، الفول، الماش",
+      checks:["نص المعجم كما هو","كل معنى مربوط بكلمته","قسّمه وكيل، وفحصه برنامج"],note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."})
   ];
 
   /* rotating word */
@@ -497,18 +521,16 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
     nx.classList.add("on");rot.classList.remove("redraw");void rot.offsetWidth;rot.classList.add("redraw");
   }
 
-  /* checker demo */
-  var checks=$("checks").children,stamp=$("stamp"),dstatus=$("dstatus"),did=$("did"),dots=$("dots");
+  /* the example card */
+  var checks=$("checks").children,stamp=$("stamp"),dstatus=$("dstatus"),dots=$("dots");
   var cur=0,timers=[],paused=reduce;
   SHOW.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","المثال "+(i+1));b.addEventListener("click",function(){play(i,true);});dots.appendChild(b);});
-  var outsEl=$("outs");
-  function outs2(list,hide){var rows=list.slice(0,5);while(rows.length<5)rows.push({label:"",text:""});outsEl.innerHTML=rows.map(function(r){return '<dt>'+esc(r.label)+'</dt><dd><span class="'+(hide?"hide":"")+'" title="'+esc(r.text)+'">'+esc(r.text)+'</span></dd>';}).join("");}
-  function words2(el,s,hide){el.innerHTML=s.split(" ").map(function(w){return '<span class="w'+(hide?' hide':'')+'">'+esc(w)+'</span>';}).join(" ");}
-  function feet2(el,arr,hide){el.innerHTML=arr.map(function(f){return '<span class="f'+(f.c?' '+f.c:'')+(hide?' hide':'')+'">'+esc(f.t)+'</span>';}).join("");}
   function setDots(){[].forEach.call(dots.children,function(b,i){b.classList.toggle("on",i===cur);b.setAttribute("aria-pressed",i===cur?"true":"false");});}
   function render(i,hidden){
-    var v=SHOW[i];cur=i;setDots();did.textContent=v.id;$("dkind").textContent=v.kind;$("dnote").textContent=v.note;
-    outs2(v.outs,hidden);
+    var v=SHOW[i];cur=i;setDots();
+    $("drub").textContent=v.rubric;$("dkind").textContent=v.sec;$("dnote").textContent=v.note;$("dwho").textContent=v.who;
+    $("dl1").textContent=v.l1;$("dl2").textContent=v.l2;$("dl2").hidden=!v.l2;
+    $("dl1").classList.toggle("hide",!!hidden);$("dl2").classList.toggle("hide",!!hidden);
     v.checks.forEach(function(c,k){$("c"+k).textContent=c;});
     [].forEach.call(checks,function(li){li.className=hidden?"wait":"";});
     stamp.classList.toggle("hide",!!hidden);
@@ -516,17 +538,18 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   }
   function clear(){timers.forEach(clearTimeout);timers=[];}
   function at(ms,fn){timers.push(setTimeout(fn,ms));}
+  // The text appears, the margin notes are checked one by one, then the seal.
   function play(i,manual){
     clear();
     if(paused&&!manual){return;}
     if(reduce||(paused&&manual)){render(i,false);return;}
     render(i,true);
-    var t=250,os=[].slice.call(outsEl.querySelectorAll("dd span"));
-    at(t,function(){checks[0].className="run";});
-    os.forEach(function(o,k){at(t,function(){o.classList.remove("hide");});t+=420;if(k===1)at(t,function(){checks[0].className="";checks[1].className="run";});});
-    t+=250;at(t,function(){checks[1].className="";checks[2].className="run";});
-    t+=650;at(t,function(){checks[2].className="";stamp.classList.remove("hide");dstatus.textContent="نتيجة الفحص";});
-    t+=3600;at(t,function(){play((cur+1)%SHOW.length);});
+    at(250,function(){$("dl1").classList.remove("hide");checks[0].className="run";});
+    at(700,function(){$("dl2").classList.remove("hide");});
+    at(1150,function(){checks[0].className="";checks[1].className="run";});
+    at(1650,function(){checks[1].className="";checks[2].className="run";});
+    at(2200,function(){checks[2].className="";stamp.classList.remove("hide");dstatus.textContent="نتيجة الفحص";});
+    at(5800,function(){play((cur+1)%SHOW.length);});
   }
   $("pause").addEventListener("click",function(){
     paused=!paused;this.setAttribute("aria-pressed",paused?"true":"false");this.textContent=paused?"تشغيل الحركة":"إيقاف الحركة";
@@ -565,22 +588,21 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   // The card shows real accepted work, one per section, with each section's live count. The fixed
   // examples above stay only for when the site cannot be reached.
   function progress(c,unit){return c?"اكتمل "+ar(c.done)+" من "+ar(c.total)+" "+unit:"";}
+  function pnote(c,u){var p=progress(c,u);return p?" "+p+".":"";}
   function useShowcase(d){
     var cnt={};(d.counts||[]).forEach(function(c){cnt[c.section]=c;});
+    var halves=function(t){var p=String(t||"").split("…");return [p[0].trim(),(p[1]||"").trim()];};
     var real=(d.items||[]).map(function(it){
-      var by=" أنجزه وكيل @"+it.owner+" "+ago(it.at)+".";
-      if(it.section==="meter")return card({outs:it.outs,src:"ديوان "+(it.poet||""),title:"شعر يُقرأ صحيحاً: "+progress(cnt.meter,"قصيدة"),
-        l1:"قبل",t1:it.plain,l2:"بعد",t2:it.vowelled,c2:"على بحر "+it.meter,
-        checks:["لم يتغير حرف من أصل الديوان","الوزن صحيح على بحر "+it.meter,"فحصه برنامج في ثوانٍ، لا إنسان"],
-        note:"يُشكَل البيت كله ويُعرف وزنه، فيقرؤه الطالب صحيحاً."+by});
-      if(it.section==="citation")return card({outs:it.outs,src:it.book.split(" بين ")[0]+(it.author?" لل"+it.author.replace(/^ال/,""):""),title:"من أين جاء هذا "+(it.kind==="quran"?"النص":"البيت")+"؟ "+progress(cnt.citation,"جزءاً"),
-        l1:"في الكتاب",t1:it.quote,l2:"مصدره",t2:it.reference,c2:it.from_work,c2c:"src",
-        checks:["النص منقول من الكتاب كما هو",(it.label==="near"?"قريب جداً من":"مطابق لـ")+(it.kind==="quran"?" الآية في المصحف":" بيت في "+it.from_work),"وجده وكيل ذكاء اصطناعي، وفحصه برنامج"],
-        note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."+by});
-      return card({outs:it.outs,src:it.dictionary,title:"ما معنى «"+it.word+"»؟ "+progress(cnt.dictionary,"مادة"),
-        l1:"الكلمة",t1:it.word,l2:"معناها",t2:(it.senses||[]).join("، "),c2:"من "+it.dictionary,c2c:"src",
-        checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل ذكاء اصطناعي، وفحصه برنامج"],
-        note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."+by});
+      var by="أنجزه وكيل @"+it.owner+"، "+ago(it.at);
+      if(it.section==="meter"){var r=it.rows||[];return card({sec:"العروض",rubric:"قال "+(it.poet||"الشاعر")+"، من "+it.meter+":",l1:(r[0]||{}).text||it.vowelled,l2:(r[1]||{}).text||"",
+        checks:["الحروف كما في الديوان","الوزن: "+it.meter,"فحصه برنامج، لا إنسان"],
+        note:"يشكل وكيلٌ البيت كله ويعيّن وزنه، فيقرؤه الطالب صحيحاً."+pnote(cnt.meter,"قصيدة"),who:by});}
+      if(it.section==="citation"){var h=halves(it.reference);return card({sec:"الاقتباسات",rubric:"في «"+String(it.book||"").split(" بين ")[0]+"»"+(it.author?" لل"+it.author.replace(/^ال/,""):"")+"، ومصدره "+it.from_work+":",l1:h[0],l2:h[1],
+        checks:["منقول كما في الكتاب",(it.label==="near"?"قريب جداً من ":"مطابق لـ")+(it.kind==="quran"?"آية في المصحف":"بيت في "+it.from_work),"وجده وكيل، وفحصه برنامج"],
+        note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."+pnote(cnt.citation,"جزءاً"),who:by});}
+      return card({sec:"المعاجم",rubric:"ما معنى «"+it.word+"»؟ من "+it.dictionary+":",l1:it.word,l2:(it.senses||[]).join("، "),
+        checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل، وفحصه برنامج"],
+        note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."+pnote(cnt.dictionary,"مادة"),who:by});
     });
     if(!real.length)return;
     SHOW=real;
@@ -639,43 +661,9 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   var copy=$("copy");
   copy.addEventListener("click",function(){copyText($("code").innerText,copy,"نسخ",function(){var r=document.createRange();r.selectNodeContents($("code"));var s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent="حدِّد ثم انسخ";});});
 
-  /* verify */
-  function norm(s){return s.replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/[^ء-ي\s]/g," ").replace(/\s+/g," ").trim();}
-  var vform=$("vform"),q=$("q"),out=$("out");
-  function show(html,empty){out.className="result"+(empty?" empty":"");out.innerHTML=html;}
+  /* old links to the home page's check (?q=) now go to the search page */
   var handed=new URLSearchParams(location.search).get("q");
-  if(handed)setTimeout(function(){q.value=handed;vform.requestSubmit?vform.requestSubmit():vform.dispatchEvent(new Event("submit",{cancelable:true}));document.getElementById("verify").scrollIntoView();},0);
-  vform.addEventListener("submit",function(e){
-    e.preventDefault();
-    var n=norm(q.value);
-    if(!n){show('<p style="color:var(--bad)">اكتب بيتاً أو جزءاً منه أولاً.</p>');return;}
-    var apiBase=(document.querySelector('meta[name="dhad-api"]')||{}).content||"";
-    // One or two words: look the word up in the dictionaries. Three or more: check a verse or quotation.
-    if(n.split(" ").length<3){
-      show('جارٍ البحث في المعاجم…',true);
-      fetch(apiBase.replace(/\/$/,"")+"/api/lookup?word="+encodeURIComponent(q.value.trim())).then(function(r){return r.json();}).then(function(d){
-        if(!d.entries||!d.entries.length){show('<p><b>لم نجد «'+esc(q.value.trim())+'» في المعاجم.</b></p><p class="note">جرّب الكلمة بلا زوائد، أو اكتب ثلاث كلمات فأكثر من بيت أو نص لنبحث عن مصدره.</p>');return;}
-        show('<p><b>«'+esc(q.value.trim())+'» في المعاجم</b></p>'+d.entries.map(function(e){return '<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(e.dictionary)+'، مادة «'+esc(e.root)+'»</span><a class="note" href="/entry.html?id='+encodeURIComponent(e.id)+'">المادة كاملة</a></div><div class="verse" style="font-size:1.05rem">'+esc(e.text)+'…</div></div>';}).join("")+
-          ((d.occurrences||[]).length?'<p style="margin-top:12px"><b>ورد في الدواوين</b></p>'+d.occurrences.map(function(o){return '<div class="note" style="margin-top:4px">«'+esc(o.word)+'» في <a href="/poem.html?id='+encodeURIComponent(o.poem)+'">'+esc(o.opening||"قصيدة")+'</a>، '+esc(o.poet||"")+'</div>';}).join(""):'')+
-          '<p class="note" style="margin-top:10px">للبحث عن مصدر بيت أو اقتباس اكتب ثلاث كلمات فأكثر.</p>');
-      }).catch(function(){show('<p style="color:var(--bad)">تعذّر الوصول إلى الخادم. حاول مرة أخرى.</p>');});
-      return;
-    }
-    if(apiBase){
-      show('جارٍ البحث…',true);
-      fetch(apiBase.replace(/\/$/,"")+"/api/verify?text="+encodeURIComponent(q.value)).then(function(r){return r.json();}).then(function(d){
-        if(!d.found){show('<p><b>لم يُعثر عليه في أي مصدر مُدرج.</b></p><p class="note">هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن.</p>');return;}
-        show(d.matches.map(function(m){return '<div style="display:flex;justify-content:space-between;gap:8px"><span class="note">'+esc(m.source)+'</span>'+(m.label==="checked"?'<span class="pill p-ok">فُحص آلياً</span>':m.label==="reference"?'<span class="pill p-ok">نص مرجعي</span>':'<span class="pill p-lapis">من مصدر مُدرج</span>')+'</div>'+(m.kind==="quran"?'<div class="verse">﴿'+esc(m.display)+'﴾</div><a class="note" href="https://tanzil.net/#'+esc(m.id.slice(6))+'" rel="noopener">اعرض الآية في مشروع تنزيل</a>':'<div class="verse">'+esc(m.display)+'</div><a class="note" href="/poem.html?id='+encodeURIComponent(m.id.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">افتح القصيدة كاملة</a>');}).join('<hr style="border:0;border-top:1px solid var(--rule)">'));
-      }).catch(function(){show('<p style="color:var(--bad)">تعذّر الوصول إلى الخادم. حاول مرة أخرى.</p>');});
-      return;
-    }
-    var hit=null;for(var i=0;i<V.length;i++){if(norm(V[i].a+" "+V[i].b).indexOf(n)!==-1){hit=V[i];break;}}
-    if(!hit){show('<p><b>لم يُعثر عليه في أي مصدر مُدرج.</b></p><p class="note">هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن. يمكن اقتراح مصدره ليُفحص.</p>');return;}
-    show('<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="note">وُجد في سجل محفوظ</span><span class="pill p-ok">فُحص آلياً</span></div>'+
-      '<div class="verse">'+esc(hit.a)+' &nbsp;…&nbsp; '+esc(hit.b)+'</div>'+
-      '<dl><dt>الشاعر</dt><dd>'+esc(hit.poet)+'</dd><dt>البحر</dt><dd>'+esc(hit.meter)+'</dd><dt>المصدر</dt><dd>'+esc(hit.src)+' <span class="note">(مثال توضيحي)</span></dd><dt>المعرّف</dt><dd style="font-family:var(--f-mono);direction:ltr;text-align:right">'+esc(hit.id)+'</dd></dl>');
-  });
-  document.querySelectorAll(".chipbtn").forEach(function(b){b.addEventListener("click",function(){q.value=b.getAttribute("data-s");vform.requestSubmit();});});
+  if(handed)location.replace("/search.html?q="+encodeURIComponent(handed));
 })();
 </script>
 

@@ -7,7 +7,7 @@
 <meta name="description" content="فهرس مكتبة ضاد: كل ديوان وكتاب ومعجم ومطبوع مصوّر فيها، يُبحث فيه بالاسم ويُتصفّح بالعصر والنوع.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Markazi+Text:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css">
 <style>
 /* Layout: a library's card catalogue (فهرس المكتبة): one search over every work, then two rows of index
@@ -30,7 +30,8 @@
 .tabs button:disabled{opacity:.45;cursor:default}
 .tabs-label{font-size:.78rem;color:var(--ink-2);margin-top:6px}
 @media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tabs::-webkit-scrollbar{display:none}}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px;padding-bottom:8px;border-bottom:1.5px solid var(--gold)}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding-bottom:8px;border-bottom:1.5px solid var(--gold)}
+.bar .picks{display:flex;gap:8px;flex-wrap:wrap}
 .bar .n{font-size:.9rem;color:var(--ink-2)}
 .bar select{font:inherit;font-size:.85rem;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);padding:4px 8px}
 .era{font-family:var(--f-head);font-size:1.25rem;margin:22px 0 4px;color:var(--gold)}
@@ -71,14 +72,15 @@
       <input id="q" type="search" placeholder="ديوان أو كتاب أو شاعر أو مؤلف…" autocomplete="off" enterkeyhint="search">
     </label>
     <div class="also" id="also" aria-live="polite"></div>
-    <div class="tabs-label" id="kinds-label">النوع</div>
-    <div class="tabs" id="kinds" role="group" aria-labelledby="kinds-label"></div>
-    <div class="tabs-label" id="eras-label">العصر</div>
-    <div class="tabs" id="eras" role="group" aria-labelledby="eras-label"></div>
+    <div class="tabs" id="kinds" role="group" aria-label="نوع العمل"></div>
   </div>
 
+  <!-- One row of tabs (the kind); the era and the order are quieter choices beside the count. -->
   <div class="bar"><span class="n" id="count"></span>
-    <label><span class="sr">الترتيب</span><select id="sort"><option value="time">بالزمن</option><option value="name">بالاسم</option><option value="size">بالحجم</option></select></label>
+    <span class="picks">
+      <label><span class="sr">العصر</span><select id="era"></select></label>
+      <label><span class="sr">الترتيب</span><select id="sort"><option value="time">بالزمن</option><option value="name">بالاسم</option><option value="size">بالحجم</option></select></label>
+    </span>
   </div>
   <div id="list"><p class="empty">جارٍ التحميل…</p></div>
 
@@ -120,7 +122,7 @@
   var works=[],state={q:"",k:"",e:"",sort:"time"},shown=150;
   var qs=new URLSearchParams(location.search);
   state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";
-  var input=document.getElementById("q"),sort=document.getElementById("sort");
+  var input=document.getElementById("q"),sort=document.getElementById("sort"),eraSel=document.getElementById("era");
   input.value=state.q;sort.value=state.sort;
 
   function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);
@@ -152,7 +154,8 @@
     // Each row of tabs counts what the other row and the search leave.
     var kc={"":0},ec={"":0};
     found.forEach(function(w){var e=eraOf(w);if(!state.e||e===state.e){kc[w.kind]=(kc[w.kind]||0)+1;kc[""]++;}if(!state.k||w.kind===state.k){if(e)ec[e]=(ec[e]||0)+1;ec[""]++;}});
-    tabs("kinds",KINDS,"k",kc);tabs("eras",ERAS,"e",ec);
+    tabs("kinds",KINDS,"k",kc);
+    eraSel.innerHTML=ERAS.map(function(t){var n=ec[t.id]||0;return '<option value="'+t.id+'"'+(state.e===t.id?" selected":"")+(t.id&&!n?" disabled":"")+'>'+esc(t.id?t.label:"كل العصور")+" ("+ar(n)+")</option>";}).join("");
     var list=found.filter(function(w){return (!state.k||w.kind===state.k)&&(!state.e||eraOf(w)===state.e);});
     if(state.sort==="name")list.sort(function(a,b){return a.title.localeCompare(b.title,"ar");});
     else if(state.sort==="size")list.sort(function(a,b){return (b.lines||b.words/20||b.size*10)-(a.lines||a.words/20||a.size*10);});
@@ -170,12 +173,13 @@
     var m=document.getElementById("more");if(m)m.addEventListener("click",function(){shown+=150;render();});
     // A search can also be a word to look up, or a line to check.
     var q=state.q.trim(),also=document.getElementById("also");
-    also.innerHTML=q?'<a href="/?q='+encodeURIComponent(q)+'#verify">'+(q.split(/\s+/).length<3?'ابحث عن «'+esc(q)+'» في المعاجم':'ابحث عن مصدر «'+esc(q.length>30?q.slice(0,30)+"…":q)+'» في القرآن والشعر')+'</a>':"";
+    also.innerHTML=q?'<a href="/search.html?q='+encodeURIComponent(q)+'">'+(q.split(/\s+/).length<3?'ابحث عن «'+esc(q)+'» في المعاجم':'ابحث عن مصدر «'+esc(q.length>30?q.slice(0,30)+"…":q)+'» في القرآن والشعر')+'</a>':"";
   }
 
   var t=null;
   input.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=input.value;shown=150;render();},120);});
   sort.addEventListener("change",function(){state.sort=sort.value;render();});
+  eraSel.addEventListener("change",function(){state.e=eraSel.value;shown=150;render();});
   document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==input){e.preventDefault();input.focus();}});
 
   fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){works=d.works||[];render();})

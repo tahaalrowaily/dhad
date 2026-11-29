@@ -4,9 +4,9 @@
   --paper:#F6F2E9; --sheet:#FFFDF8; --ink:#1F1A14; --ink-2:#5D554B; --rule:#E2D9C7;
   --lapis:#1E4C8F; --lapis-soft:#E8EEF8; --gold:#A47A2C; --gold-soft:#F3EAD6;
   --ok:#2E6A39; --ok-soft:#E4EFE2; --warn:#875811; --warn-soft:#F5EAD3; --bad:#9A2D2B; --bad-soft:#F6E2DF;
-  --f-display:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
-  --f-head:'Markazi Text','Amiri','Noto Naskh Arabic',serif; /* headings: a naskh drawn for titles, roomy for its marks */
-  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-display:'Noto Naskh Arabic','Traditional Arabic',serif; /* poetry and texts: a naskh whose marks stay clear */
+  --f-head:'Readex Pro','Segoe UI',Tahoma,sans-serif; /* headings and interface: one clear face drawn for screens */
+  --f-body:'Readex Pro','Segoe UI',Tahoma,sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -36,7 +36,7 @@ p{margin:0}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--rule)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding-block:10px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
-.brand b{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--lapis)}
+.brand b{font-family:var(--f-head);font-weight:600;font-size:1.9rem;line-height:1;color:var(--lapis)}
 .brand span{font-size:.82rem;color:var(--ink-2)}
 /* Old per-page menus and tab rows, should any remain. */
 nav ul{display:flex;gap:2px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.93rem}

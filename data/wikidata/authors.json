@@ -1,0 +1,2601 @@
+{
+ "about": "Wikidata items for the site's poets and authors (tools/wikidata-authors.ts); taken only when the death year agrees with the site's. Wikidata data is CC0.",
+ "authors": [
+  {
+   "author": "أبو طالب",
+   "site_died_ah": 1,
+   "works": [
+    "0001AbuTalibCabdManaf.Diwan.JK007501"
+   ],
+   "qid": "Q297913",
+   "label": "أبو طالب بن عبد المطلب",
+   "wikidata_died_ce": 619,
+   "wikidata_died_ah": -3,
+   "agrees": true
+  },
+  {
+   "author": "الحارث بن حلزة",
+   "site_died_ah": 1,
+   "works": [
+    "0001HarithIbnHilliza.Diwan.JK007505"
+   ],
+   "qid": "Q833752",
+   "label": "الحارث بن حلزة اليشكري",
+   "wikidata_died_ce": 580,
+   "wikidata_died_ah": -43,
+   "agrees": true
+  },
+  {
+   "author": "السليك بن السلكة",
+   "site_died_ah": 1,
+   "works": [
+    "0001SulaykIbnSulaka.Diwan.JK007507"
+   ],
+   "qid": "Q12188507",
+   "label": "السليك بن السلكة",
+   "wikidata_died_ce": 600,
+   "wikidata_died_ah": -23,
+   "agrees": true
+  },
+  {
+   "author": "السموأل",
+   "site_died_ah": 1,
+   "works": [
+    "0001SamawalIbnCadiya.Diwan.JK007508"
+   ],
+   "qid": "Q2920519",
+   "label": "السموأل",
+   "wikidata_died_ce": 560,
+   "wikidata_died_ah": -64,
+   "agrees": true
+  },
+  {
+   "author": "الشنفرى",
+   "site_died_ah": 1,
+   "works": [
+    "0001Shanfara.Diwan.JK007509"
+   ],
+   "qid": "Q374253",
+   "label": "الشنفرى الأزدي",
+   "wikidata_died_ce": 600,
+   "wikidata_died_ah": -23,
+   "agrees": true
+  },
+  {
+   "author": "المثقب العبدي",
+   "site_died_ah": 1,
+   "works": [
+    "0001MuthaqqibCabdi.Diwan.JK007510"
+   ],
+   "qid": "Q12192265",
+   "label": "المثقب العبدي",
+   "wikidata_died_ce": 587,
+   "wikidata_died_ah": -36,
+   "agrees": true
+  },
+  {
+   "author": "المهلهل بن ربيعة",
+   "site_died_ah": 1,
+   "works": [
+    "AAlexandrina-028709",
+    "0001MuhalhilIbnRabica.Diwan.JK007529"
+   ],
+   "qid": "Q19309",
+   "label": "عدي بن ربيعة",
+   "wikidata_died_ce": 531,
+   "wikidata_died_ah": -94,
+   "agrees": true
+  },
+  {
+   "author": "النابغة الذبياني",
+   "site_died_ah": 1,
+   "works": [
+    "0001NabighaDhubyani.Diwan.JK007511",
+    "AAlexandrina-133756"
+   ],
+   "qid": "Q248308",
+   "label": "النابغة الذبياني",
+   "wikidata_died_ce": 604,
+   "wikidata_died_ah": -19,
+   "agrees": true
+  },
+  {
+   "author": "شعراء هذيل",
+   "site_died_ah": 1,
+   "works": [
+    "0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "امرؤ القيس",
+   "site_died_ah": 1,
+   "works": [
+    "0001ImruQaysIbnHujr.Diwan.JK007512"
+   ],
+   "qid": "Q1051776",
+   "label": "امرؤ القيس",
+   "wikidata_died_ce": 544,
+   "wikidata_died_ah": -80,
+   "agrees": true
+  },
+  {
+   "author": "أوس بن حجر",
+   "site_died_ah": 1,
+   "works": [
+    "0001AwsIbnHajar.Diwan.JK007502"
+   ],
+   "qid": "Q12181084",
+   "label": "أوس بن حجر",
+   "wikidata_died_ce": 625,
+   "wikidata_died_ah": 3,
+   "agrees": true
+  },
+  {
+   "author": "تأبط شراً",
+   "site_died_ah": 1,
+   "works": [
+    "0001TaabbataSharran.Diwan.JK007513"
+   ],
+   "qid": "Q716682",
+   "label": "تأبط شرا",
+   "wikidata_died_ce": 530,
+   "wikidata_died_ah": -95,
+   "agrees": true
+  },
+  {
+   "author": "حاتم الطائي",
+   "site_died_ah": 1,
+   "works": [
+    "0001HatimTai.Diwan.JK007514"
+   ],
+   "qid": "Q2746159",
+   "label": "حاتم الطائي",
+   "wikidata_died_ce": 578,
+   "wikidata_died_ah": -45,
+   "agrees": true
+  },
+  {
+   "author": "حاجب بن ذبيان",
+   "site_died_ah": 1,
+   "works": [
+    "0001HajibIbnMudallil.Diwan.JK007515"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "زهير بن أبي سلمى",
+   "site_died_ah": 1,
+   "works": [
+    "0001ZuhayrIbnAbiSulma.Diwan.JK007516"
+   ],
+   "qid": "Q228566",
+   "label": "زهير بن أبي سلمى",
+   "wikidata_died_ce": 607,
+   "wikidata_died_ah": -15,
+   "agrees": true
+  },
+  {
+   "author": "سلامة بن جندل",
+   "site_died_ah": 1,
+   "works": [
+    "0001SalamaIbnJandal.Diwan.JK007517"
+   ],
+   "qid": "Q12216368",
+   "label": "سلامة بن جندل",
+   "wikidata_died_ce": 600,
+   "wikidata_died_ah": -23,
+   "agrees": true
+  },
+  {
+   "author": "طرفة بن العبد",
+   "site_died_ah": 1,
+   "works": [
+    "0001TarafaIbnCabd.Diwan.JK007518",
+    "AAlexandrina-171830"
+   ],
+   "qid": "Q1047131",
+   "label": "طرفة بن العبد",
+   "wikidata_died_ce": 569,
+   "wikidata_died_ah": -55,
+   "agrees": true
+  },
+  {
+   "author": "طفيل الغنوي",
+   "site_died_ah": 1,
+   "works": [
+    "0001TufaylGhanawi.Diwan.JK007519"
+   ],
+   "qid": "Q12189772",
+   "label": "الطفيل الغنوي",
+   "wikidata_died_ce": 610,
+   "wikidata_died_ah": -12,
+   "agrees": true
+  },
+  {
+   "author": "عروة بن الورد",
+   "site_died_ah": 1,
+   "works": [
+    "0001CurwaIbnWard.Diwan.JK007521",
+    "AAlexandrina-144692"
+   ],
+   "qid": "Q1400169",
+   "label": "عروة بن الورد",
+   "wikidata_died_ce": 600,
+   "wikidata_died_ah": -23,
+   "agrees": true
+  },
+  {
+   "author": "علقمة الفحل",
+   "site_died_ah": 1,
+   "works": [
+    "0001CalqamaFahl.Diwan.JK007522",
+    "AAlexandrina-142534"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "عمرو بن قميئة",
+   "site_died_ah": 1,
+   "works": [
+    "0001CamrIbnQumaya.Diwan.JK007523"
+   ],
+   "qid": "Q12228533",
+   "label": "عمرو بن قميئة",
+   "wikidata_died_ce": 540,
+   "wikidata_died_ah": -85,
+   "agrees": true
+  },
+  {
+   "author": "عمرو بن كلثوم",
+   "site_died_ah": 1,
+   "works": [
+    "0001CamrIbnKulthum.Diwan.JK007524"
+   ],
+   "qid": "Q696929",
+   "label": "عمرو بن كلثوم",
+   "wikidata_died_ce": 600,
+   "wikidata_died_ah": -23,
+   "agrees": true
+  },
+  {
+   "author": "عمرو بن كلثوم والحارث بن حلزة",
+   "site_died_ah": 1,
+   "works": [
+    "AAlexandrina-071790"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "عمرو بن مالك",
+   "site_died_ah": 1,
+   "works": [
+    "0001CamrIbnMalik.Diwan.JK007525"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "عنترة بن شداد",
+   "site_died_ah": 1,
+   "works": [
+    "0001CantaraIbnShaddad.Diwan.JK007526",
+    "AAlexandrina-027929"
+   ],
+   "qid": "Q771877",
+   "label": "عنترة بن شداد",
+   "wikidata_died_ce": 608,
+   "wikidata_died_ah": -14,
+   "agrees": true
+  },
+  {
+   "author": "قيس بن الخطيم",
+   "site_died_ah": 1,
+   "works": [
+    "0001QaysIbnKhatim.Diwan.JK007527"
+   ],
+   "qid": "Q12233989",
+   "label": "قيس بن الخطيم",
+   "wikidata_died_ce": 620,
+   "wikidata_died_ah": -2,
+   "agrees": true
+  },
+  {
+   "author": "لقيط بن يعمر",
+   "site_died_ah": 1,
+   "works": [
+    "0001LaqitIbnYacmur.Diwan.JK007528"
+   ],
+   "qid": "Q6402823",
+   "label": "لقيط بن يعمر الإيادي",
+   "wikidata_died_ce": 380,
+   "wikidata_died_ah": -249,
+   "agrees": true
+  },
+  {
+   "author": "الحادرة",
+   "site_died_ah": 5,
+   "works": [
+    "0005Hadira.Diwan.JK007504"
+   ],
+   "qid": "Q12185908",
+   "label": "الحادرة",
+   "wikidata_died_ce": 626,
+   "wikidata_died_ah": 4,
+   "agrees": true
+  },
+  {
+   "author": "الأعشى",
+   "site_died_ah": 7,
+   "works": [
+    "0007MaymunIbnQaysAcsha.Diwan.JK007503"
+   ],
+   "qid": "Q479063",
+   "label": "أعشى قيس",
+   "wikidata_died_ce": 629,
+   "wikidata_died_ah": 7,
+   "agrees": true
+  },
+  {
+   "author": "عامر بن الطفيل",
+   "site_died_ah": 11,
+   "works": [
+    "0011CamirIbnTufayl.Diwan.JK007520"
+   ],
+   "qid": "Q18351755",
+   "label": "عامر بن الطفيل",
+   "wikidata_died_ce": 632,
+   "wikidata_died_ah": 10,
+   "agrees": true
+  },
+  {
+   "author": "عمرو بن معديكرب",
+   "site_died_ah": 21,
+   "works": [
+    "0021CamrZubaydi.Diwan.JK007536"
+   ],
+   "qid": "Q12228535",
+   "label": "عمرو بن معديكرب",
+   "wikidata_died_ce": 642,
+   "wikidata_died_ah": 21,
+   "agrees": true
+  },
+  {
+   "author": "الشماخ بن ضرار",
+   "site_died_ah": 22,
+   "works": [
+    "0022ShammakhIbnDirar.Diwan.JK007533"
+   ],
+   "qid": "Q20407922",
+   "label": "الشماخ بن ضرار",
+   "wikidata_died_ce": 643,
+   "wikidata_died_ah": 22,
+   "agrees": true
+  },
+  {
+   "author": "الخنساء",
+   "site_died_ah": 24,
+   "works": [
+    "AAlexandrina-149802",
+    "0024TumadirBinCamrKhansa.Diwan.JK007532"
+   ],
+   "qid": "Q2420369",
+   "label": "الخنساء",
+   "wikidata_died_ce": 645,
+   "wikidata_died_ah": 24,
+   "agrees": true
+  },
+  {
+   "author": "كعب بن زهير",
+   "site_died_ah": 26,
+   "works": [
+    "0026KacbIbnZuhayr.Diwan.JK007537"
+   ],
+   "qid": "Q953200",
+   "label": "كعب بن زهير",
+   "wikidata_died_ce": 647,
+   "wikidata_died_ah": 26,
+   "agrees": true
+  },
+  {
+   "author": "عروة بن حزام",
+   "site_died_ah": 30,
+   "works": [
+    "0030CurwaIbnHizam.Diwan.JK007555"
+   ],
+   "qid": "Q12224757",
+   "label": "عروة بن حزام",
+   "wikidata_died_ce": 650,
+   "wikidata_died_ah": 29,
+   "agrees": true
+  },
+  {
+   "author": "ابن مقبل",
+   "site_died_ah": 37,
+   "works": [
+    "0037IbnMuqbil.Diwan.JK007530"
+   ],
+   "qid": "Q12203280",
+   "label": "تميم بن مقبل",
+   "wikidata_died_ce": 657,
+   "wikidata_died_ah": 36,
+   "agrees": true
+  },
+  {
+   "author": "علي بن أبي طالب",
+   "site_died_ah": 40,
+   "works": [
+    "0040CaliIbnAbiTalib.Diwan.JK007540"
+   ],
+   "qid": "Q39619",
+   "label": "علي بن أبي طالب",
+   "wikidata_died_ce": 661,
+   "wikidata_died_ah": 40,
+   "agrees": true
+  },
+  {
+   "author": "لبيد بن ربيعة",
+   "site_died_ah": 41,
+   "works": [
+    "AAlexandrina-161463",
+    "0041LabidIbnRabica.Diwan.JK007538"
+   ],
+   "qid": "Q924484",
+   "label": "لبيد بن ربيعة",
+   "wikidata_died_ce": 661,
+   "wikidata_died_ah": 40,
+   "agrees": true
+  },
+  {
+   "author": "الحطيئة",
+   "site_died_ah": 45,
+   "works": [
+    "0045JarwalIbnAwsHutaya.Diwan.JK007531"
+   ],
+   "qid": "Q11037017",
+   "label": "الحطيئة",
+   "wikidata_died_ce": 665,
+   "wikidata_died_ah": 44,
+   "agrees": true
+  },
+  {
+   "author": "الخرنق بنت بدر",
+   "site_died_ah": 50,
+   "works": [
+    "0050KhirniqBintBadr.Diwan.JK007506"
+   ],
+   "qid": "Q19559920",
+   "label": "الخرنق بنت بدر",
+   "wikidata_died_ce": 670,
+   "wikidata_died_ah": 49,
+   "agrees": true
+  },
+  {
+   "author": "حسان بن ثابت",
+   "site_died_ah": 54,
+   "works": [
+    "0054HassanIbnThabit.Diwan.JK007534",
+    "AAlexandrina-136357"
+   ],
+   "qid": "Q2315457",
+   "label": "حسان بن ثابت",
+   "wikidata_died_ce": 674,
+   "wikidata_died_ah": 54,
+   "agrees": true
+  },
+  {
+   "author": "سويد بن أبي كاهل",
+   "site_died_ah": 60,
+   "works": [
+    "0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485"
+   ],
+   "qid": "Q12217453",
+   "label": "سويد بن أبي كاهل",
+   "wikidata_died_ce": 680,
+   "wikidata_died_ah": 60,
+   "agrees": true
+  },
+  {
+   "author": "معاوية بن أبي سفيان",
+   "site_died_ah": 60,
+   "works": [
+    "0060MucawiyaIbnAbiSufyan.Diwan.JK007541"
+   ],
+   "qid": "Q181154",
+   "label": "معاوية بن أبي سفيان",
+   "wikidata_died_ce": 680,
+   "wikidata_died_ah": 60,
+   "agrees": true
+  },
+  {
+   "author": "أبو دهبل الجمحي",
+   "site_died_ah": 63,
+   "works": [
+    "0063AbuDihbilJumahi.Diwan.Sham19Y0149016"
+   ],
+   "qid": "Q11903886",
+   "label": "أبو دهبل الجمحي",
+   "wikidata_died_ce": 682,
+   "wikidata_died_ah": 62,
+   "agrees": true
+  },
+  {
+   "author": "قيس بن ذريح",
+   "site_died_ah": 68,
+   "works": [
+    "0068QaysIbnDharihLubna.Diwan.JK007557"
+   ],
+   "qid": "Q12233988",
+   "label": "قيس بن ذريح",
+   "wikidata_died_ce": 688,
+   "wikidata_died_ah": 68,
+   "agrees": true
+  },
+  {
+   "author": "مجنون ليلى",
+   "site_died_ah": 68,
+   "works": [
+    "0068QaysMajnunLayla.Diwan.JK007560"
+   ],
+   "qid": "Q14354376",
+   "label": "قيس بن الملوح",
+   "wikidata_died_ce": 688,
+   "wikidata_died_ah": 68,
+   "agrees": true
+  },
+  {
+   "author": "أبو الأسود الدؤلي",
+   "site_died_ah": 69,
+   "works": [
+    "0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539"
+   ],
+   "qid": "Q337029",
+   "label": "أبو الأسود الدؤلي",
+   "wikidata_died_ce": 688,
+   "wikidata_died_ah": 68,
+   "agrees": true
+  },
+  {
+   "author": "الأقيشر الأسدي",
+   "site_died_ah": 80,
+   "works": [
+    "0080UqayshirAsadi.Diwan.JK007539"
+   ],
+   "qid": "Q97462586",
+   "label": "الأقيشر الأسدي",
+   "wikidata_died_ce": 700,
+   "wikidata_died_ah": 80,
+   "agrees": true
+  },
+  {
+   "author": "ليلى الأخيلية",
+   "site_died_ah": 80,
+   "works": [
+    "0080LaylaAkhyaliyya.Diwan.JK007559"
+   ],
+   "qid": "Q6505604",
+   "label": "ليلى الأخيلية",
+   "wikidata_died_ce": 699,
+   "wikidata_died_ah": 79,
+   "agrees": true
+  },
+  {
+   "author": "جميل بثينة",
+   "site_died_ah": 82,
+   "works": [
+    "0082JamilButhayna.Diwan.JK007550"
+   ],
+   "qid": "Q3806816",
+   "label": "جميل بن معمر العذري",
+   "wikidata_died_ce": 701,
+   "wikidata_died_ah": 81,
+   "agrees": true
+  },
+  {
+   "author": "الأخطل",
+   "site_died_ah": 90,
+   "works": [
+    "0090AkhtalShacir.Diwan.JK007544"
+   ],
+   "qid": "Q2385789",
+   "label": "الأخطل",
+   "wikidata_died_ce": 709,
+   "wikidata_died_ah": 90,
+   "agrees": true
+  },
+  {
+   "author": "الراعي النميري",
+   "site_died_ah": 90,
+   "works": [
+    "0090RaciNumayriShacir.Diwan.JK007545"
+   ],
+   "qid": "Q12187631",
+   "label": "الراعي النميري",
+   "wikidata_died_ce": 708,
+   "wikidata_died_ah": 89,
+   "agrees": true
+  },
+  {
+   "author": "وضاح اليمن",
+   "site_died_ah": 90,
+   "works": [
+    "0090WaddahYaman.Diwan.JK007562"
+   ],
+   "qid": "Q4120134",
+   "label": "وضاح اليمن",
+   "wikidata_died_ce": 708,
+   "wikidata_died_ah": 89,
+   "agrees": true
+  },
+  {
+   "author": "عمر بن أبي ربيعة",
+   "site_died_ah": 93,
+   "works": [
+    "0093IbnAbiRabica.Diwan.JK007556"
+   ],
+   "qid": "Q1058694",
+   "label": "عمر بن أبي ربيعة",
+   "wikidata_died_ce": 712,
+   "wikidata_died_ah": 93,
+   "agrees": true
+  },
+  {
+   "author": "عدي بن الرقاع",
+   "site_died_ah": 95,
+   "works": [
+    "0095CadiIbnRiqac.Diwan.JK007553"
+   ],
+   "qid": "Q12224536",
+   "label": "عدي بن الرقاع العاملي",
+   "wikidata_died_ce": 714,
+   "wikidata_died_ah": 95,
+   "agrees": true
+  },
+  {
+   "author": "الأحوص الأنصاري",
+   "site_died_ah": 105,
+   "works": [
+    "0105AhwasAnsari.Diwan.JK007543"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "كثير عزة",
+   "site_died_ah": 105,
+   "works": [
+    "0105KuthayyirCazza.Diwan.JK007558"
+   ],
+   "qid": "Q6448423",
+   "label": "كثير عزة",
+   "wikidata_died_ce": 723,
+   "wikidata_died_ah": 104,
+   "agrees": true
+  },
+  {
+   "author": "الفرزدق",
+   "site_died_ah": 110,
+   "works": [
+    "0110Farazdaq.Diwan.JK007547"
+   ],
+   "qid": "Q591558",
+   "label": "الفرزدق",
+   "wikidata_died_ce": 728,
+   "wikidata_died_ah": 109,
+   "agrees": true
+  },
+  {
+   "author": "جرير",
+   "site_died_ah": 110,
+   "works": [
+    "0110JarirShacir.Diwan.JK007549"
+   ],
+   "qid": "Q912031",
+   "label": "جرير",
+   "wikidata_died_ce": 728,
+   "wikidata_died_ah": 109,
+   "agrees": true
+  },
+  {
+   "author": "ذو الرمة",
+   "site_died_ah": 117,
+   "works": [
+    "0117DhuRumma.Diwan.JK007551",
+    "AAlexandrina-149959"
+   ],
+   "qid": "Q12212653",
+   "label": "ذو الرمة",
+   "wikidata_died_ce": 735,
+   "wikidata_died_ah": 116,
+   "agrees": true
+  },
+  {
+   "author": "الطرماح",
+   "site_died_ah": 125,
+   "works": [
+    "0125Tirimmah.Diwan.JK007546"
+   ],
+   "qid": "Q12189678",
+   "label": "الطرماح بن الحكيم",
+   "wikidata_died_ce": 743,
+   "wikidata_died_ah": 125,
+   "agrees": true
+  },
+  {
+   "author": "النابغة الشيباني",
+   "site_died_ah": 125,
+   "works": [
+    "0125NabighaShaybani.Diwan.JK007548"
+   ],
+   "qid": "Q42341448",
+   "label": "النابغة الشيباني",
+   "wikidata_died_ce": 743,
+   "wikidata_died_ah": 125,
+   "agrees": true
+  },
+  {
+   "author": "ابن بشير الخارجي",
+   "site_died_ah": 130,
+   "works": [
+    "0130IbnBashirKhariji.Diwan.JK007627"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "عروة بن أذينة",
+   "site_died_ah": 130,
+   "works": [
+    "0130CurwaIbnUdhayna.Diwan.JK007554"
+   ],
+   "qid": "Q12224754",
+   "label": "عروة بن أذينة",
+   "wikidata_died_ce": 748,
+   "wikidata_died_ah": 130,
+   "agrees": true
+  },
+  {
+   "author": "بشار بن برد",
+   "site_died_ah": 167,
+   "works": [
+    "0167BashsharIbnBurdShacir.Diwan.JK007613"
+   ],
+   "qid": "Q2669767",
+   "label": "بشار بن برد",
+   "wikidata_died_ce": 784,
+   "wikidata_died_ah": 167,
+   "agrees": true
+  },
+  {
+   "author": "شعراء المفضليات",
+   "site_died_ah": 168,
+   "works": [
+    "AAlexandrina-164755"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "السيد الحميري",
+   "site_died_ah": 173,
+   "works": [
+    "0173SayyidHimyari.Diwan.ShamAY0037888"
+   ],
+   "qid": "Q44966238",
+   "label": "السيد الحميري",
+   "wikidata_died_ce": 789,
+   "wikidata_died_ah": 172,
+   "agrees": true
+  },
+  {
+   "author": "سيبويه",
+   "site_died_ah": 180,
+   "works": [
+    "citation/0180Sibawayhi.KitabSibawayhi.Shamela0023018"
+   ],
+   "qid": "Q983355",
+   "label": "سيبويه",
+   "wikidata_died_ce": 797,
+   "wikidata_died_ah": 180,
+   "agrees": true
+  },
+  {
+   "author": "أبو الشمقمق",
+   "site_died_ah": 180,
+   "works": [
+    "0180AbuShamaqmaq.Diwan.JK007542"
+   ],
+   "qid": "Q12177744",
+   "label": "أبو الشمقمق",
+   "wikidata_died_ce": 796,
+   "wikidata_died_ah": 179,
+   "agrees": true
+  },
+  {
+   "author": "عبد الله بن المبارك",
+   "site_died_ah": 181,
+   "works": [
+    "0181IbnMubarak.Diwan.JK007552"
+   ],
+   "qid": "Q4666111",
+   "label": "عبد الله بن المبارك",
+   "wikidata_died_ce": 797,
+   "wikidata_died_ah": 180,
+   "agrees": true
+  },
+  {
+   "author": "مروان بن أبي حفصة",
+   "site_died_ah": 182,
+   "works": [
+    "0182MarwanIbnAbiHafsa.Diwan.JK007561"
+   ],
+   "qid": "Q22689868",
+   "label": "مروان بن أبي حفصة",
+   "wikidata_died_ce": 798,
+   "wikidata_died_ah": 181,
+   "agrees": true
+  },
+  {
+   "author": "أبو حية النميري",
+   "site_died_ah": 183,
+   "works": [
+    "0183AbuHayyaNumayri.Shicr.Sham19Y0148540"
+   ],
+   "qid": "Q27825674",
+   "label": "أبو حية النميري",
+   "wikidata_died_ce": 799,
+   "wikidata_died_ah": 182,
+   "agrees": true
+  },
+  {
+   "author": "العباس بن الأحنف",
+   "site_died_ah": 192,
+   "works": [
+    "0192IbnAhnaf.Diwan.JK007582"
+   ],
+   "qid": "Q2412506",
+   "label": "عباس بن الأحنف",
+   "wikidata_died_ce": 808,
+   "wikidata_died_ah": 192,
+   "agrees": true
+  },
+  {
+   "author": "أبو نواس",
+   "site_died_ah": 198,
+   "works": [
+    "0198AbuNuwasShacir.Diwan.JK007586"
+   ],
+   "qid": "Q5670",
+   "label": "أبو نواس",
+   "wikidata_died_ce": 814,
+   "wikidata_died_ah": 198,
+   "agrees": true
+  },
+  {
+   "author": "ربيعة الرقي",
+   "site_died_ah": 198,
+   "works": [
+    "0198RabicaRaqqi.Diwan.JK007617"
+   ],
+   "qid": "Q28713317",
+   "label": "ربيعة بن ثابت الرقي",
+   "wikidata_died_ce": 814,
+   "wikidata_died_ah": 198,
+   "agrees": true
+  },
+  {
+   "author": "أبو الشيص",
+   "site_died_ah": 200,
+   "works": [
+    "0200AbuShis.Diwan.JK007578"
+   ],
+   "qid": "Q12177746",
+   "label": "أبو الشيص محمد",
+   "wikidata_died_ce": 816,
+   "wikidata_died_ah": 200,
+   "agrees": true
+  },
+  {
+   "author": "الإمام الشافعي",
+   "site_died_ah": 204,
+   "works": [
+    "0204Shafici.Diwan.JK007599"
+   ],
+   "qid": "Q294281",
+   "label": "محمد بن إدريس الشافعي",
+   "wikidata_died_ce": 820,
+   "wikidata_died_ah": 204,
+   "agrees": true
+  },
+  {
+   "author": "مسلم بن الوليد",
+   "site_died_ah": 208,
+   "works": [
+    "AAlexandrina-161954"
+   ],
+   "qid": "Q6857194",
+   "label": "مسلم بن الوليد",
+   "wikidata_died_ce": 823,
+   "wikidata_died_ah": 207,
+   "agrees": true
+  },
+  {
+   "author": "علية بنت المهدي",
+   "site_died_ah": 210,
+   "works": [
+    "0210CulayyaBintMahdi.Diwan.JK007624"
+   ],
+   "qid": "Q4663558",
+   "label": "علية بنت المهدي",
+   "wikidata_died_ce": 825,
+   "wikidata_died_ah": 209,
+   "agrees": true
+  },
+  {
+   "author": "أبو العتاهية",
+   "site_died_ah": 211,
+   "works": [
+    "0211AbuCatahiya.Diwan.JK007579"
+   ],
+   "qid": "Q481493",
+   "label": "أبو العتاهية",
+   "wikidata_died_ce": 826,
+   "wikidata_died_ah": 210,
+   "agrees": true
+  },
+  {
+   "author": "علي بن جبلة",
+   "site_died_ah": 213,
+   "works": [
+    "0213IbnJabalaShacir.Diwan.JK007622"
+   ],
+   "qid": "Q12227992",
+   "label": "علي بن جبلة",
+   "wikidata_died_ce": 828,
+   "wikidata_died_ah": 212,
+   "agrees": true
+  },
+  {
+   "author": "محمد بن حازم الباهلي",
+   "site_died_ah": 215,
+   "works": [
+    "0215IbnHazimBahili.Diwan.JK007628"
+   ],
+   "qid": "Q22689639",
+   "label": "محمد بن حازم الباهلي",
+   "wikidata_died_ce": 830,
+   "wikidata_died_ah": 214,
+   "agrees": true
+  },
+  {
+   "author": "أبو تمام",
+   "site_died_ah": 231,
+   "works": [
+    "0231AbuTamam.Diwan.JK007583"
+   ],
+   "qid": "Q1750054",
+   "label": "أبو تمام",
+   "wikidata_died_ce": 845,
+   "wikidata_died_ah": 230,
+   "agrees": true
+  },
+  {
+   "author": "شعراء الحماسة",
+   "site_died_ah": 231,
+   "works": [
+    "AAlexandrina-135931"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن سلام الجمحي",
+   "site_died_ah": 231,
+   "works": [
+    "citation/0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296"
+   ],
+   "qid": "Q6536134",
+   "label": "ابن سلام الجمحي",
+   "wikidata_died_ce": 845,
+   "wikidata_died_ah": 230,
+   "agrees": true
+  },
+  {
+   "author": "ديك الجن",
+   "site_died_ah": 235,
+   "works": [
+    "0235DikJinn.Diwan.JK007616"
+   ],
+   "qid": "Q12212491",
+   "label": "ديك الجن",
+   "wikidata_died_ce": 850,
+   "wikidata_died_ah": 235,
+   "agrees": true
+  },
+  {
+   "author": "عمارة بن عقيل",
+   "site_died_ah": 239,
+   "works": [
+    "0239CumaraIbnCaqil.Diwan.Sham19Y0149872"
+   ],
+   "qid": "Q12228307",
+   "label": "عمارة بن عقيل",
+   "wikidata_died_ce": 853,
+   "wikidata_died_ah": 238,
+   "agrees": true
+  },
+  {
+   "author": "عبد الصمد بن المعذل",
+   "site_died_ah": 240,
+   "works": [
+    "0240CabdSamadIbnMucadhdhal.Diwan.JK007619"
+   ],
+   "qid": "Q28716251",
+   "label": "عبد الصمد المعذل",
+   "wikidata_died_ce": 854,
+   "wikidata_died_ah": 239,
+   "agrees": true
+  },
+  {
+   "author": "دعبل الخزاعي",
+   "site_died_ah": 246,
+   "works": [
+    "0246DicbilKhuzaci.Diwan.JK007615"
+   ],
+   "qid": "Q6412209",
+   "label": "دعبل الخزاعي",
+   "wikidata_died_ce": 860,
+   "wikidata_died_ah": 245,
+   "agrees": true
+  },
+  {
+   "author": "الجاحظ",
+   "site_died_ah": 255,
+   "works": [
+    "citation/0255Jahiz.Bukhala.Shamela0010501",
+    "citation/0255Jahiz.BayanWaTabyin.Shamela0010614",
+    "citation/0255Jahiz.Hayawan.Shamela0023775"
+   ],
+   "qid": "Q293497",
+   "label": "الجاحظ",
+   "wikidata_died_ce": 868,
+   "wikidata_died_ah": 254,
+   "agrees": true
+  },
+  {
+   "author": "ابن قتيبة",
+   "site_died_ah": 276,
+   "works": [
+    "citation/0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785",
+    "citation/0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790"
+   ],
+   "qid": "Q984663",
+   "label": "ابن قتيبة",
+   "wikidata_died_ce": 889,
+   "wikidata_died_ah": 275,
+   "agrees": true
+  },
+  {
+   "author": "ابن الرومي",
+   "site_died_ah": 283,
+   "works": [
+    "0283IbnRumi.Diwan.JK007589",
+    "AAlexandrina-161468"
+   ],
+   "qid": "Q3141116",
+   "label": "ابن الرومي",
+   "wikidata_died_ce": 896,
+   "wikidata_died_ah": 282,
+   "agrees": true
+  },
+  {
+   "author": "البحتري",
+   "site_died_ah": 284,
+   "works": [
+    "0284Buhturi.Diwan.JK007601"
+   ],
+   "qid": "Q930082",
+   "label": "البحتري",
+   "wikidata_died_ce": 897,
+   "wikidata_died_ah": 283,
+   "agrees": true
+  },
+  {
+   "author": "المبرد",
+   "site_died_ah": 285,
+   "works": [
+    "citation/0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505"
+   ],
+   "qid": "Q2829242",
+   "label": "المبرد",
+   "wikidata_died_ce": 898,
+   "wikidata_died_ah": 284,
+   "agrees": true
+  },
+  {
+   "author": "ابن المعتز",
+   "site_died_ah": 296,
+   "works": [
+    "citation/0296IbnMuctazz.Badic.Shamela0011661",
+    "0296IbnMuctazz.Diwan.JK007592",
+    "AAlexandrina-206566"
+   ],
+   "qid": "Q2476971",
+   "label": "عبد الله بن المعتز",
+   "wikidata_died_ce": 908,
+   "wikidata_died_ah": 295,
+   "agrees": true
+  },
+  {
+   "author": "ابن السراج",
+   "site_died_ah": 316,
+   "works": [
+    "citation/0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365"
+   ],
+   "qid": "Q26849011",
+   "label": "أبو بكر بن السراج",
+   "wikidata_died_ce": 929,
+   "wikidata_died_ah": 316,
+   "agrees": true
+  },
+  {
+   "author": "ابن دريد",
+   "site_died_ah": 321,
+   "works": [
+    "0321IbnDuraydAzdi.JamharatLugha.Shamela0007032",
+    "0321IbnDuraydAzdi.Diwan.JK007595"
+   ],
+   "qid": "Q788374",
+   "label": "ابن دريد",
+   "wikidata_died_ce": 933,
+   "wikidata_died_ah": 321,
+   "agrees": true
+  },
+  {
+   "author": "ابن طباطبا",
+   "site_died_ah": 322,
+   "works": [
+    "citation/0322IbnTabataba.CiyarShicr.Shamela0006911"
+   ],
+   "qid": "Q6536568",
+   "label": "أبو الحسن بن طباطبا",
+   "wikidata_died_ce": 934,
+   "wikidata_died_ah": 322,
+   "agrees": true
+  },
+  {
+   "author": "ابن عبد ربه",
+   "site_died_ah": 328,
+   "works": [
+    "citation/0328IbnCabdRabbih.CiqdFarid.Shamela0023789",
+    "0328IbnCabdRabbih.Diwan.JK007571"
+   ],
+   "qid": "Q3143113",
+   "label": "ابن عبد ربه",
+   "wikidata_died_ce": 940,
+   "wikidata_died_ah": 328,
+   "agrees": true
+  },
+  {
+   "author": "قدامة بن جعفر",
+   "site_died_ah": 337,
+   "works": [
+    "citation/0337QudamaIbnJacfar.NaqdShicr.Shamela0028181"
+   ],
+   "qid": "Q1046622",
+   "label": "قدامة بن جعفر",
+   "wikidata_died_ce": 948,
+   "wikidata_died_ah": 336,
+   "agrees": true
+  },
+  {
+   "author": "المتنبي",
+   "site_died_ah": 354,
+   "works": [
+    "0354Mutanabbi.Diwan.JK007610"
+   ],
+   "qid": "Q284542",
+   "label": "أبو الطيب المتنبي",
+   "wikidata_died_ce": 965,
+   "wikidata_died_ah": 354,
+   "agrees": true
+  },
+  {
+   "author": "أبو علي القالي",
+   "site_died_ah": 356,
+   "works": [
+    "citation/0356AbuCaliQali.AmaliFiLugha.Shamela0009160"
+   ],
+   "qid": "Q12178123",
+   "label": "أبو علي القالي",
+   "wikidata_died_ce": 967,
+   "wikidata_died_ah": 356,
+   "agrees": true
+  },
+  {
+   "author": "أبو فراس الحمداني",
+   "site_died_ah": 357,
+   "works": [
+    "0357AbuFirasHamdani.Diwan.JK007584"
+   ],
+   "qid": "Q481409",
+   "label": "أبو فراس الحمداني",
+   "wikidata_died_ce": 968,
+   "wikidata_died_ah": 357,
+   "agrees": true
+  },
+  {
+   "author": "كشاجم",
+   "site_died_ah": 360,
+   "works": [
+    "0360KushajimShacir.Diwan.JK007626"
+   ],
+   "qid": "Q6839207",
+   "label": "كشاجم",
+   "wikidata_died_ce": 970,
+   "wikidata_died_ah": 359,
+   "agrees": true
+  },
+  {
+   "author": "أبو الفرج الأصفهاني",
+   "site_died_ah": 362,
+   "works": [
+    "citation/0362AbuFarajIsbahani.Aghani.JK000927"
+   ],
+   "qid": "Q335599",
+   "label": "أبو الفرج الأصفهاني",
+   "wikidata_died_ce": 973,
+   "wikidata_died_ah": 362,
+   "agrees": true
+  },
+  {
+   "author": "ابن هانئ الأندلسي",
+   "site_died_ah": 362,
+   "works": [
+    "0362IbnHaniAndalusi.Diwan.JK007572"
+   ],
+   "qid": "Q3327522",
+   "label": "ابن هانئ",
+   "wikidata_died_ce": 972,
+   "wikidata_died_ah": 361,
+   "agrees": true
+  },
+  {
+   "author": "السري الرفاء",
+   "site_died_ah": 362,
+   "works": [
+    "0362SariRaffa.Diwan.JK007606"
+   ],
+   "qid": "Q12188361",
+   "label": "السري الرفاء",
+   "wikidata_died_ce": 976,
+   "wikidata_died_ah": 365,
+   "agrees": true
+  },
+  {
+   "author": "الآمدي",
+   "site_died_ah": 370,
+   "works": [
+    "citation/0370AbuQasimAmidi.Muwazana.Shamela0026183"
+   ],
+   "qid": "Q131567194",
+   "label": "حسن الآمدي",
+   "wikidata_died_ce": 981,
+   "wikidata_died_ah": 370,
+   "agrees": true
+  },
+  {
+   "author": "الخالديان",
+   "site_died_ah": 380,
+   "works": [
+    "0380Khalidiyyan.Diwan.ShamAY0037826"
+   ],
+   "qid": "Q40378709",
+   "label": "الخالديان",
+   "wikidata_died_ce": 990,
+   "wikidata_died_ah": 379,
+   "agrees": true
+  },
+  {
+   "author": "المرزباني",
+   "site_died_ah": 384,
+   "works": [
+    "citation/0384IbnCimranMarzubani.Muwashshah.Shamela0009427",
+    "citation/0384IbnCimranMarzubani.MucjamShucara.Shamela0026552"
+   ],
+   "qid": "Q5602779",
+   "label": "المرزباني",
+   "wikidata_died_ce": 994,
+   "wikidata_died_ah": 383,
+   "agrees": true
+  },
+  {
+   "author": "الصاحب بن عباد",
+   "site_died_ah": 385,
+   "works": [
+    "0385SahibIbnCabbadTalqani.MuhitFiLugha.Shamela0000083"
+   ],
+   "qid": "Q7531254",
+   "label": "الصاحب بن عباد",
+   "wikidata_died_ce": 995,
+   "wikidata_died_ah": 384,
+   "agrees": true
+  },
+  {
+   "author": "الوأواء الدمشقي",
+   "site_died_ah": 385,
+   "works": [
+    "0385WaWaDimashqi.Diwan.JK007611"
+   ],
+   "qid": "Q6738660",
+   "label": "الوأواء الدمشقي",
+   "wikidata_died_ce": 995,
+   "wikidata_died_ah": 384,
+   "agrees": true
+  },
+  {
+   "author": "القاضي الجرجاني",
+   "site_died_ah": 392,
+   "works": [
+    "citation/0392IbnCabdCazizJurjani.Wisata.JK010638"
+   ],
+   "qid": "Q6538289",
+   "label": "القاضي الجرجاني",
+   "wikidata_died_ce": 1001,
+   "wikidata_died_ah": 391,
+   "agrees": true
+  },
+  {
+   "author": "الجوهري",
+   "site_died_ah": 393,
+   "works": [
+    "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q141126510",
+    "label": "عبد الرحمن بن إسحاق الجوهري",
+    "died_ah": 320
+   },
+   "agrees": false
+  },
+  {
+   "author": "أبو هلال العسكري",
+   "site_died_ah": 395,
+   "works": [
+    "citation/0395AbuHilalCaskari.Sinacatayn.Shamela0023787",
+    "proverb/askari",
+    "citation/0395AbuHilalCaskari.DiwanMacani.Shamela0006909"
+   ],
+   "qid": "Q4670215",
+   "label": "أبو هلال العسكري",
+   "wikidata_died_ce": 1005,
+   "wikidata_died_ah": 395,
+   "agrees": true
+  },
+  {
+   "author": "ابن فارس",
+   "site_died_ah": 395,
+   "works": [
+    "0395IbnFarisQazwini.MucjamMaqayis.JK008008"
+   ],
+   "qid": "Q6419062",
+   "label": "ابن فارس",
+   "wikidata_died_ce": 1004,
+   "wikidata_died_ah": 394,
+   "agrees": true
+  },
+  {
+   "author": "بديع الزمان الهمذاني",
+   "site_died_ah": 398,
+   "works": [
+    "0398BadicZamanHamadhani.Diwan.JK007612"
+   ],
+   "qid": "Q374608",
+   "label": "بديع الزمان الهمذاني",
+   "wikidata_died_ce": 1007,
+   "wikidata_died_ah": 397,
+   "agrees": true
+  },
+  {
+   "author": "الشريف الرضي",
+   "site_died_ah": 406,
+   "works": [
+    "0406SharifRadi.Diwan.JK007608"
+   ],
+   "qid": "Q130561",
+   "label": "الشريف الرضي",
+   "wikidata_died_ce": 1015,
+   "wikidata_died_ah": 405,
+   "agrees": true
+  },
+  {
+   "author": "أبو حيان التوحيدي",
+   "site_died_ah": 414,
+   "works": [
+    "citation/0414AbuHayyanTawhidi.Imtac.Shamela0010521"
+   ],
+   "qid": "Q2695766",
+   "label": "أبو حيان التوحيدي",
+   "wikidata_died_ce": 1023,
+   "wikidata_died_ah": 413,
+   "agrees": true
+  },
+  {
+   "author": "أبو الحسن التهامي",
+   "site_died_ah": 416,
+   "works": [
+    "0416CaliIbnMuhammadTihami.Diwan.JK007623",
+    "AAlexandrina-152023"
+   ],
+   "qid": "Q124768433",
+   "label": "أَبُو الحَسَن التَّهامي",
+   "wikidata_died_ce": 1025,
+   "wikidata_died_ah": 415,
+   "agrees": true
+  },
+  {
+   "author": "ابن دراج القسطلي",
+   "site_died_ah": 421,
+   "works": [
+    "0421IbnDarrajQastali.Diwan.JK007566"
+   ],
+   "qid": "Q2829267",
+   "label": "ابن دراج القسطلي",
+   "wikidata_died_ce": 1030,
+   "wikidata_died_ah": 421,
+   "agrees": true
+  },
+  {
+   "author": "ابن شهيد الأندلسي",
+   "site_died_ah": 426,
+   "works": [
+    "0426IbnShuhaydAshjaci.Diwan.JK007570"
+   ],
+   "qid": "Q3147459",
+   "label": "ابن شُهيد",
+   "wikidata_died_ce": 1035,
+   "wikidata_died_ah": 426,
+   "agrees": true
+  },
+  {
+   "author": "مهيار الديلمي",
+   "site_died_ah": 428,
+   "works": [
+    "0428MihyarDaylami.Diwan.JK007630",
+    "AAlexandrina-028579"
+   ],
+   "qid": "Q4165644",
+   "label": "مهيار الديلمي",
+   "wikidata_died_ce": 1037,
+   "wikidata_died_ah": 428,
+   "agrees": true
+  },
+  {
+   "author": "الثعالبي",
+   "site_died_ah": 429,
+   "works": [
+    "citation/0429AbuMansurThacalibi.MutanabbiWaMaLahu.Shamela0037032",
+    "0429AbuMansurThacalibi.Diwan.JK007585",
+    "citation/0429AbuMansurThacalibi.YatimatDahr.Shamela0006743"
+   ],
+   "qid": "Q1231017",
+   "label": "أبو منصور الثعالبي",
+   "wikidata_died_ce": 1038,
+   "wikidata_died_ah": 429,
+   "agrees": true
+  },
+  {
+   "author": "أبو الفضل الميكالي",
+   "site_died_ah": 436,
+   "works": [
+    "0436AbuFadlMikali.Diwan.JK007581"
+   ],
+   "qid": "Q29512489",
+   "label": "أبو الفضل عبيد الله الميكالي",
+   "wikidata_died_ce": 1045,
+   "wikidata_died_ah": 436,
+   "agrees": true
+  },
+  {
+   "author": "الشريف المرتضى",
+   "site_died_ah": 436,
+   "works": [
+    "0436SharifMurtada.Diwan.ShamAY0037891"
+   ],
+   "qid": "Q130169",
+   "label": "الشريف المرتضى",
+   "wikidata_died_ce": 1044,
+   "wikidata_died_ah": 435,
+   "agrees": true
+  },
+  {
+   "author": "أبو العلاء المعري",
+   "site_died_ah": 449,
+   "works": [
+    "0449AbuCalaMacarri.Diwan.JK007580"
+   ],
+   "qid": "Q277073",
+   "label": "أبو العلاء المعري",
+   "wikidata_died_ce": 1057,
+   "wikidata_died_ah": 448,
+   "agrees": true
+  },
+  {
+   "author": "ابن أبي حصينة",
+   "site_died_ah": 457,
+   "works": [
+    "0457IbnAbiHasina.Diwan.Sham19Y0148536"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن سيده",
+   "site_died_ah": 458,
+   "works": [
+    "0458IbnSidaMursi.MuhkamWaMuhit.Shamela0009757",
+    "citation/0458IbnSidaMursi.Mukhassas.Shamela0003590"
+   ],
+   "qid": "Q3778265",
+   "label": "ابن سيده",
+   "wikidata_died_ce": 1066,
+   "wikidata_died_ah": 458,
+   "agrees": true
+  },
+  {
+   "author": "أبو إسحاق الإلبيري",
+   "site_died_ah": 460,
+   "works": [
+    "0460AbuIshaqIlbiri.Diwan.JK000032"
+   ],
+   "qid": "Q11903899",
+   "label": "أبو إسحاق الإلبيري",
+   "wikidata_died_ce": 1068,
+   "wikidata_died_ah": 460,
+   "agrees": true
+  },
+  {
+   "author": "ابن رشيق القيرواني",
+   "site_died_ah": 463,
+   "works": [
+    "citation/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909",
+    "0463IbnRashiqQayrawani.Diwan.JK007596"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q3147452",
+    "label": "ابن رشيق القيرواني",
+    "died_ah": 456
+   },
+   "agrees": false
+  },
+  {
+   "author": "ابن عبد البر",
+   "site_died_ah": 463,
+   "works": [
+    "citation/0463IbnCabdBarr.BahjatMajalis.Shamela0000558"
+   ],
+   "qid": "Q732363",
+   "label": "ابن عبد البر",
+   "wikidata_died_ce": 1071,
+   "wikidata_died_ah": 463,
+   "agrees": true
+  },
+  {
+   "author": "ابن زيدون",
+   "site_died_ah": 463,
+   "works": [
+    "0463IbnZaydun.Diwan.JK007568"
+   ],
+   "qid": "Q555348",
+   "label": "ابن زيدون",
+   "wikidata_died_ce": 1071,
+   "wikidata_died_ah": 463,
+   "agrees": true
+  },
+  {
+   "author": "ابن سنان الخفاجي",
+   "site_died_ah": 466,
+   "works": [
+    "0466IbnSinanKhafaji.Diwan.JK007620",
+    "citation/0466IbnSinanKhafaji.SirrFasaha.Shamela0011239"
+   ],
+   "qid": "Q16118155",
+   "label": "Ibn Sinān al-Khafājī",
+   "wikidata_died_ce": 1073,
+   "wikidata_died_ah": 465,
+   "agrees": true
+  },
+  {
+   "author": "الباخرزي",
+   "site_died_ah": 467,
+   "works": [
+    "0467IbnHasanBakharzi.Diwan.JK007600"
+   ],
+   "qid": "Q3334439",
+   "label": "علي الباخرزي",
+   "wikidata_died_ce": 1074,
+   "wikidata_died_ah": 466,
+   "agrees": true
+  },
+  {
+   "author": "عبد القاهر الجرجاني",
+   "site_died_ah": 471,
+   "works": [
+    "citation/0471CabdQahirJurjani.AsrarBalagha.Shamela0008187",
+    "citation/0471CabdQahirJurjani.DalailIcjaz.Shamela0012055"
+   ],
+   "qid": "Q3456753",
+   "label": "عبد القاهر الجرجاني",
+   "wikidata_died_ce": 1078,
+   "wikidata_died_ah": 470,
+   "agrees": true
+  },
+  {
+   "author": "ابن حيوس",
+   "site_died_ah": 473,
+   "works": [
+    "0473IbnHayyus.Diwan.JK007594"
+   ],
+   "qid": "Q6535347",
+   "label": "ابن حيوس",
+   "wikidata_died_ce": 1080,
+   "wikidata_died_ah": 472,
+   "agrees": true
+  },
+  {
+   "author": "ابن الحداد الأندلسي",
+   "site_died_ah": 480,
+   "works": [
+    "0480IbnHaddadQaysi.Diwan.JK007573"
+   ],
+   "qid": "Q11482162",
+   "label": "ابن الحداد الأندلسي",
+   "wikidata_died_ce": 1087,
+   "wikidata_died_ah": 479,
+   "agrees": true
+  },
+  {
+   "author": "الأبيوردي",
+   "site_died_ah": 507,
+   "works": [
+    "0507AbiwardiShacir.Diwan.JK007598"
+   ],
+   "qid": "Q124771284",
+   "label": "محمد بن أحمد الأبيوردي",
+   "wikidata_died_ce": 1113,
+   "wikidata_died_ah": 506,
+   "agrees": true
+  },
+  {
+   "author": "ابن الخياط",
+   "site_died_ah": 517,
+   "works": [
+    "0517IbnKhayyatShacir.Diwan.JK007588"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q28713068",
+    "label": "ابن الخياط",
+    "died_ah": 513
+   },
+   "agrees": false
+  },
+  {
+   "author": "ابن الخياط الدمشقي",
+   "site_died_ah": 517,
+   "works": [
+    "AAlexandrina-203030"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "الميداني",
+   "site_died_ah": 518,
+   "works": [
+    "proverb/maydani"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q141127100",
+    "label": "محمد بن محمد الميداني",
+    "died_ah": 1033
+   },
+   "agrees": false
+  },
+  {
+   "author": "ابن حمديس",
+   "site_died_ah": 527,
+   "works": [
+    "0527IbnHamdis.Diwan.JK007576"
+   ],
+   "qid": "Q2473936",
+   "label": "ابن حمديس",
+   "wikidata_died_ce": 1133,
+   "wikidata_died_ah": 527,
+   "agrees": true
+  },
+  {
+   "author": "ابن الزقاق البلنسي",
+   "site_died_ah": 528,
+   "works": [
+    "0528IbnZaqqaqBalansi.Diwan.JK007564"
+   ],
+   "qid": "Q3825171",
+   "label": "ابن الزقاق البلنسي",
+   "wikidata_died_ce": 1133,
+   "wikidata_died_ah": 527,
+   "agrees": true
+  },
+  {
+   "author": "أبو الصلت الأندلسي",
+   "site_died_ah": 529,
+   "works": [
+    "0528HakamIbnAbiSalt.Diwan.ShamAY0037851"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن خفاجة",
+   "site_died_ah": 533,
+   "works": [
+    "0533IbnKhafajaShacir.Diwan.JK007565"
+   ],
+   "qid": "Q3108081",
+   "label": "ابن خفاجة",
+   "wikidata_died_ce": 1138,
+   "wikidata_died_ah": 532,
+   "agrees": true
+  },
+  {
+   "author": "الزمخشري",
+   "site_died_ah": 538,
+   "works": [
+    "0538JarAllahZamakhshari.AsasBalagha.Shamela0021568"
+   ],
+   "qid": "Q482451",
+   "label": "الزمخشري",
+   "wikidata_died_ce": 1144,
+   "wikidata_died_ah": 538,
+   "agrees": true
+  },
+  {
+   "author": "ابن القيسراني",
+   "site_died_ah": 548,
+   "works": [
+    "0548IbnQaysaraniShacir.Diwan.JK007591"
+   ],
+   "qid": "Q57422105",
+   "label": "ابن القيسراني",
+   "wikidata_died_ce": 1154,
+   "wikidata_died_ah": 548,
+   "agrees": true
+  },
+  {
+   "author": "ابن قلاقس",
+   "site_died_ah": 567,
+   "works": [
+    "AAlexandrina-154301"
+   ],
+   "qid": "Q141127723",
+   "label": "ابن قلاقس",
+   "wikidata_died_ce": 1172,
+   "wikidata_died_ah": 567,
+   "agrees": true
+  },
+  {
+   "author": "عرقلة الكلبي",
+   "site_died_ah": 567,
+   "works": [
+    "0567CarqalaKalbi.Diwan.JK007621"
+   ],
+   "qid": "Q28713091",
+   "label": "عرقلة الدمشقي",
+   "wikidata_died_ce": 1172,
+   "wikidata_died_ah": 567,
+   "agrees": true
+  },
+  {
+   "author": "الرصافي البلنسي",
+   "site_died_ah": 572,
+   "works": [
+    "0572RusafiBalansi.Diwan.JK007575"
+   ],
+   "qid": "Q16168898",
+   "label": "أبو عبد الله محمد بن غالب الرصافي البلنسي",
+   "wikidata_died_ce": 1177,
+   "wikidata_died_ah": 572,
+   "agrees": true
+  },
+  {
+   "author": "سبط ابن التعاويذي",
+   "site_died_ah": 583,
+   "works": [
+    "0583SibtIbnTacawidhiShacir.Diwan.JK007618",
+    "AAlexandrina-028036"
+   ],
+   "qid": "Q16126291",
+   "label": "ابن التعاويذي",
+   "wikidata_died_ce": 1187,
+   "wikidata_died_ah": 582,
+   "agrees": true
+  },
+  {
+   "author": "أسامة بن منقذ",
+   "site_died_ah": 584,
+   "works": [
+    "0584IbnMunqidhShayzari.Diwan.JK007587"
+   ],
+   "qid": "Q451427",
+   "label": "أسامة بن منقذ",
+   "wikidata_died_ce": 1188,
+   "wikidata_died_ah": 583,
+   "agrees": true
+  },
+  {
+   "author": "العماد الأصفهاني",
+   "site_died_ah": 597,
+   "works": [
+    "0597CimadDinKatibIsfahani.Diwan.JK007625"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن النبيه",
+   "site_died_ah": 619,
+   "works": [
+    "0619IbnNabih.Diwan.JK007593"
+   ],
+   "qid": "Q6534697",
+   "label": "ابن النبيه المصري",
+   "wikidata_died_ce": 1222,
+   "wikidata_died_ah": 618,
+   "agrees": true
+  },
+  {
+   "author": "ياقوت الحموي",
+   "site_died_ah": 626,
+   "works": [
+    "citation/0626YaqutHamawi.MucjamBuldan.Shamela0023735"
+   ],
+   "qid": "Q316364",
+   "label": "ياقوت الحموي",
+   "wikidata_died_ce": 1229,
+   "wikidata_died_ah": 626,
+   "agrees": true
+  },
+  {
+   "author": "ابن عنين",
+   "site_died_ah": 630,
+   "works": [
+    "0630IbnCunayn.Diwan.JK007597"
+   ],
+   "qid": "Q27665683",
+   "label": "ابن عنين",
+   "wikidata_died_ce": 1233,
+   "wikidata_died_ah": 630,
+   "agrees": true
+  },
+  {
+   "author": "ابن الفارض",
+   "site_died_ah": 632,
+   "works": [
+    "0632SharafDinIbnFarid.Diwan.JK007590"
+   ],
+   "qid": "Q203142",
+   "label": "ابن الفارض",
+   "wikidata_died_ce": 1234,
+   "wikidata_died_ah": 631,
+   "agrees": true
+  },
+  {
+   "author": "ضياء الدين ابن الأثير",
+   "site_died_ah": 637,
+   "works": [
+    "citation/0637IbnAthirDiyaDin.MathalSair.Shamela0010551"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن عربي",
+   "site_died_ah": 638,
+   "works": [
+    "0638IbnCarabi.Diwan.JK007629"
+   ],
+   "qid": "Q46420",
+   "label": "محيي الدين بن عربي",
+   "wikidata_died_ce": 1240,
+   "wikidata_died_ah": 637,
+   "agrees": true
+  },
+  {
+   "author": "ابن سهل الأندلسي",
+   "site_died_ah": 649,
+   "works": [
+    "0649IbnSahlAndalusi.Diwan.JK007569"
+   ],
+   "qid": "Q3395599",
+   "label": "ابن سهل الأندلسي",
+   "wikidata_died_ce": 1251,
+   "wikidata_died_ah": 648,
+   "agrees": true
+  },
+  {
+   "author": "البهاء زهير",
+   "site_died_ah": 656,
+   "works": [
+    "0656BahaDinZuhayr.Diwan.ShamAY0037942"
+   ],
+   "qid": "Q2879252",
+   "label": "البهاء زهير",
+   "wikidata_died_ce": 1258,
+   "wikidata_died_ah": 656,
+   "agrees": true
+  },
+  {
+   "author": "زين الدين الرازي",
+   "site_died_ah": 666,
+   "works": [
+    "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107"
+   ],
+   "qid": "Q12240061",
+   "label": "زين الدين الرازي",
+   "wikidata_died_ce": 1268,
+   "wikidata_died_ah": 666,
+   "agrees": true
+  },
+  {
+   "author": "ابن خلكان",
+   "site_died_ah": 681,
+   "works": [
+    "citation/0681IbnKhallikan.WafayatAcyan.Shamela0001000"
+   ],
+   "qid": "Q71394",
+   "label": "ابن خلكان",
+   "wikidata_died_ce": 1282,
+   "wikidata_died_ah": 680,
+   "agrees": true
+  },
+  {
+   "author": "الشاب الظريف",
+   "site_died_ah": 688,
+   "works": [
+    "0688ShabZarif.Diwan.JK007607"
+   ],
+   "qid": "Q12188728",
+   "label": "الشاب الظريف",
+   "wikidata_died_ce": 1289,
+   "wikidata_died_ah": 687,
+   "agrees": true
+  },
+  {
+   "author": "محيي الدين بن عبد الظاهر",
+   "site_died_ah": 692,
+   "works": [
+    "0692IbnCabdZahir.Diwan.GVDB20221231"
+   ],
+   "qid": "Q3147431",
+   "label": "محيي الدين بن عبد الظاهر",
+   "wikidata_died_ce": 1293,
+   "wikidata_died_ah": 692,
+   "agrees": true
+  },
+  {
+   "author": "البوصيري",
+   "site_died_ah": 696,
+   "works": [
+    "0696SharafDinBusiri.Diwan.JK007603"
+   ],
+   "qid": "Q2922506",
+   "label": "البوصيري",
+   "wikidata_died_ce": 1294,
+   "wikidata_died_ah": 693,
+   "agrees": true
+  },
+  {
+   "author": "ابن منظور",
+   "site_died_ah": 711,
+   "works": [
+    "0711IbnManzurIfriqi.LisanCarab.JK000880"
+   ],
+   "qid": "Q1397028",
+   "label": "ابن منظور",
+   "wikidata_died_ce": 1312,
+   "wikidata_died_ah": 711,
+   "agrees": true
+  },
+  {
+   "author": "صفي الدين الحلي",
+   "site_died_ah": 750,
+   "works": [
+    "0750SafiDinHilli.Diwan.JK007639"
+   ],
+   "qid": "Q12220068",
+   "label": "صفي الدين الحلي",
+   "wikidata_died_ce": 1349,
+   "wikidata_died_ah": 749,
+   "agrees": true
+  },
+  {
+   "author": "ابن نباتة المصري",
+   "site_died_ah": 768,
+   "works": [
+    "0768IbnNubataShacir.Diwan.JK007636"
+   ],
+   "qid": "Q1655892",
+   "label": "ابن نباتة المصري",
+   "wikidata_died_ce": 1366,
+   "wikidata_died_ah": 767,
+   "agrees": true
+  },
+  {
+   "author": "ابن عقيل",
+   "site_died_ah": 769,
+   "works": [
+    "citation/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904"
+   ],
+   "qid": "Q12178189",
+   "label": "ابن عقيل",
+   "wikidata_died_ce": 1367,
+   "wikidata_died_ah": 768,
+   "agrees": true
+  },
+  {
+   "author": "الفيومي",
+   "site_died_ah": 770,
+   "works": [
+    "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145"
+   ],
+   "qid": "Q125098087",
+   "label": "أحمد بن محمد الفيومي",
+   "wikidata_died_ce": 1368,
+   "wikidata_died_ah": 769,
+   "agrees": true
+  },
+  {
+   "author": "لسان الدين بن الخطيب",
+   "site_died_ah": 776,
+   "works": [
+    "0776LisanDinIbnKhatib.Diwan.JK007577"
+   ],
+   "qid": "Q2737184",
+   "label": "لسان الدين بن الخطيب",
+   "wikidata_died_ce": 1374,
+   "wikidata_died_ah": 775,
+   "agrees": true
+  },
+  {
+   "author": "ابن بطوطة",
+   "site_died_ah": 779,
+   "works": [
+    "citation/0779IbnBattuta.Rihla.Shamela0011769"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q7331",
+    "label": "ابن بطوطة",
+    "died_ah": 769
+   },
+   "agrees": false
+  },
+  {
+   "author": "ابن زمرك",
+   "site_died_ah": 795,
+   "works": [
+    "0795IbnZumruq.Diwan.JK007567"
+   ],
+   "qid": "Q3099172",
+   "label": "ابن زمرك",
+   "wikidata_died_ce": 1393,
+   "wikidata_died_ah": 795,
+   "agrees": true
+  },
+  {
+   "author": "ابن خلدون",
+   "site_died_ah": 808,
+   "works": [
+    "citation/0808IbnKhaldun.Tarikh.Shamela0012320"
+   ],
+   "qid": "Q9294",
+   "label": "ابن خلدون",
+   "wikidata_died_ce": 1406,
+   "wikidata_died_ah": 808,
+   "agrees": true
+  },
+  {
+   "author": "الفيروزآبادي",
+   "site_died_ah": 817,
+   "works": [
+    "0817MajdDinFiruzabadi.QamusMuhit.JK001437"
+   ],
+   "qid": "Q4115262",
+   "label": "مجد الدين الفيروزابادي",
+   "wikidata_died_ce": 1415,
+   "wikidata_died_ah": 817,
+   "agrees": true
+  },
+  {
+   "author": "عبد الرحيم البرعي",
+   "site_died_ah": 830,
+   "works": [
+    "0830BuraciYamaniShacir.Diwan.JK007602"
+   ],
+   "qid": "Q12184381",
+   "label": "البرعي",
+   "wikidata_died_ce": 1427,
+   "wikidata_died_ah": 830,
+   "agrees": true
+  },
+  {
+   "author": "ابن حجر العسقلاني",
+   "site_died_ah": 852,
+   "works": [
+    "bio/taqrib"
+   ],
+   "qid": "Q471116",
+   "label": "ابن حجر العسقلاني",
+   "wikidata_died_ce": 1449,
+   "wikidata_died_ah": 852,
+   "agrees": true
+  },
+  {
+   "author": "السيوطي",
+   "site_died_ah": 911,
+   "works": [
+    "citation/0911Suyuti.MuzhirFiCulumLugha.Shamela0006936",
+    "citation/0911Suyuti.SharhShawahidMughni.Sham19Y0017724"
+   ],
+   "qid": "Q468432",
+   "label": "جلال الدين السيوطي",
+   "wikidata_died_ce": 1505,
+   "wikidata_died_ah": 910,
+   "agrees": true
+  },
+  {
+   "author": "الحسن بن علي الهبل",
+   "site_died_ah": 1079,
+   "works": [
+    "1079HabalShacir.Diwan.JK007637"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن معتوق",
+   "site_died_ah": 1087,
+   "works": [
+    "1087IbnMactuqShacir.Diwan.JK007634"
+   ],
+   "qid": "Q6537777",
+   "label": "أبو معتوق الموسوي",
+   "wikidata_died_ce": 1676,
+   "wikidata_died_ah": 1086,
+   "agrees": true
+  },
+  {
+   "author": "عبد القادر البغدادي",
+   "site_died_ah": 1093,
+   "works": [
+    "citation/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732",
+    "citation/1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966"
+   ],
+   "qid": "Q6813535",
+   "label": "عبد القادر البغدادي",
+   "wikidata_died_ce": 1682,
+   "wikidata_died_ah": 1093,
+   "agrees": true
+  },
+  {
+   "author": "ابن معصوم المدني",
+   "site_died_ah": 1119,
+   "works": [
+    "1119IbnMacsum.Diwan.JK007635"
+   ],
+   "qid": "Q6537801",
+   "label": "ابن معصوم",
+   "wikidata_died_ce": 1708,
+   "wikidata_died_ah": 1119,
+   "agrees": true
+  },
+  {
+   "author": "عبد الغني النابلسي",
+   "site_died_ah": 1143,
+   "works": [
+    "1143CabdGhaniNabulusi.Diwan.JK007641"
+   ],
+   "qid": "Q4164547",
+   "label": "عبد الغني النابلسي",
+   "wikidata_died_ce": 1731,
+   "wikidata_died_ah": 1143,
+   "agrees": true
+  },
+  {
+   "author": "الزبيدي",
+   "site_died_ah": 1205,
+   "works": [
+    "1205MurtadaZabidi.TajCarus.Shamela0007030"
+   ],
+   "qid": "Q4120098",
+   "label": "مرتضى الزبيدي",
+   "wikidata_died_ce": 1791,
+   "wikidata_died_ah": 1205,
+   "agrees": true
+  },
+  {
+   "author": "كاظم الأزري",
+   "site_died_ah": 1211,
+   "works": [
+    "1211KazimUzri.DiwanUzri.Shia004045"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "علي النبهاني",
+   "site_died_ah": 1264,
+   "works": [
+    "1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "ابن مشرف",
+   "site_died_ah": 1285,
+   "works": [
+    "1285IbnMushrifShacir.Diwan.JK007633"
+   ],
+   "qid": "Q54877831",
+   "label": "ابن مشرف",
+   "wikidata_died_ce": 1868,
+   "wikidata_died_ah": 1284,
+   "agrees": true
+  },
+  {
+   "author": "عبد الغفار الأخرس",
+   "site_died_ah": 1290,
+   "works": [
+    "1290CabdGhaffarAkhras.Diwan.JK007640"
+   ],
+   "qid": "Q8221494",
+   "label": "عبد الغفار الأخرس",
+   "wikidata_died_ce": 1872,
+   "wikidata_died_ah": 1288,
+   "agrees": true
+  },
+  {
+   "author": "حيدر الحلي",
+   "site_died_ah": 1304,
+   "works": [
+    "1304HaydarIbnSulaymanHilli.Diwan.JK007638"
+   ],
+   "qid": "Q44958240",
+   "label": "حيدر بن سليمان الحلي",
+   "wikidata_died_ce": 1886,
+   "wikidata_died_ah": 1303,
+   "agrees": true
+  },
+  {
+   "author": "محسن أبو الحب",
+   "site_died_ah": 1305,
+   "works": [
+    "1305MuhsinAbuHubb.Diwan.Rafed0001633"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q129488096",
+    "label": "محسن ابو الحب",
+    "died_ah": 1368
+   },
+   "agrees": false
+  },
+  {
+   "author": "إبراهيم اليازجي",
+   "site_died_ah": 1324,
+   "works": [
+    "1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937"
+   ],
+   "qid": "Q1399375",
+   "label": "إبراهيم اليازجي",
+   "wikidata_died_ce": 1906,
+   "wikidata_died_ah": 1323,
+   "agrees": true
+  },
+  {
+   "author": "أبو الهدى الصيادي",
+   "site_died_ah": 1328,
+   "works": [
+    "1328AbuHudaSayyadi.Diwan.JK007631"
+   ],
+   "qid": "Q12470629",
+   "label": "أبو الهدى الصيادي",
+   "wikidata_died_ce": 1909,
+   "wikidata_died_ah": 1326,
+   "agrees": true
+  },
+  {
+   "author": "محمود سامي البارودي",
+   "site_died_ah": 1332,
+   "works": [
+    "1332MahmudSamiBarudi.Diwan.Hindawi041969168"
+   ],
+   "qid": null,
+   "nearest": {
+    "qid": "Q2528405",
+    "label": "محمود سامي البارودي",
+    "died_ah": 1321
+   },
+   "agrees": false
+  },
+  {
+   "author": "أبو مسلم البهلاني",
+   "site_died_ah": 1338,
+   "works": [
+    "1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653"
+   ],
+   "qid": null,
+   "nearest": null,
+   "agrees": false
+  },
+  {
+   "author": "محمد تيمور",
+   "site_died_ah": 1339,
+   "works": [
+    "1339MuhammadTaymur.Diwan.Hindawi064273975"
+   ],
+   "qid": "Q4120495",
+   "label": "محمد تيمور",
+   "wikidata_died_ce": 1921,
+   "wikidata_died_ah": 1339,
+   "agrees": true
+  },
+  {
+   "author": "أبو بكر بن شهاب",
+   "site_died_ah": 1341,
+   "works": [
+    "1341AbuBakrIbnShihab.Diwan.ShamAY0037872"
+   ],
+   "qid": "Q16117926",
+   "label": "أبو بكر بن شهاب",
+   "wikidata_died_ce": 1922,
+   "wikidata_died_ah": 1340,
+   "agrees": true
+  },
+  {
+   "author": "إسماعيل صبري",
+   "site_died_ah": 1341,
+   "works": [
+    "1341IsmacilSabri.Diwan.Hindawi083084604"
+   ],
+   "qid": "Q10973271",
+   "label": "إسماعيل صبري",
+   "wikidata_died_ce": 1923,
+   "wikidata_died_ah": 1341,
+   "agrees": true
+  },
+  {
+   "author": "فوزي المعلوف",
+   "site_died_ah": 1348,
+   "works": [
+    "1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585"
+   ],
+   "qid": "Q3740514",
+   "label": "فوزي المعلوف",
+   "wikidata_died_ce": 1930,
+   "wikidata_died_ah": 1348,
+   "agrees": true
+  },
+  {
+   "author": "أحمد شوقي",
+   "site_died_ah": 1351,
+   "works": [
+    "1359AhmadShawqi.Shawqiyyat.Hindawi070706142"
+   ],
+   "qid": "Q401491",
+   "label": "أحمد شوقي",
+   "wikidata_died_ce": 1932,
+   "wikidata_died_ah": 1350,
+   "agrees": true
+  },
+  {
+   "author": "حافظ إبراهيم",
+   "site_died_ah": 1351,
+   "works": [
+    "1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362"
+   ],
+   "qid": "Q2993475",
+   "label": "حافظ إبراهيم",
+   "wikidata_died_ce": 1932,
+   "wikidata_died_ah": 1350,
+   "agrees": true
+  },
+  {
+   "author": "محمد توفيق علي",
+   "site_died_ah": 1356,
+   "works": [
+    "1356MuhammadTawfiqCali.Diwan.Hindawi075941839"
+   ],
+   "qid": "Q124771628",
+   "label": "محمد توفيق علي",
+   "wikidata_died_ce": 1937,
+   "wikidata_died_ah": 1355,
+   "agrees": true
+  },
+  {
+   "author": "إبراهيم طوقان",
+   "site_died_ah": 1360,
+   "works": [
+    "1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535"
+   ],
+   "qid": "Q1292364",
+   "label": "إبراهيم طوقان",
+   "wikidata_died_ce": 1941,
+   "wikidata_died_ah": 1359,
+   "agrees": true
+  },
+  {
+   "author": "أحمد محرم",
+   "site_died_ah": 1364,
+   "works": [
+    "1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802"
+   ],
+   "qid": "Q11016588",
+   "label": "أحمد محرم",
+   "wikidata_died_ce": 1945,
+   "wikidata_died_ah": 1364,
+   "agrees": true
+  },
+  {
+   "author": "معروف الرصافي",
+   "site_died_ah": 1364,
+   "works": [
+    "1364MacrufRusafi.Diwan.JK007642"
+   ],
+   "qid": "Q4164543",
+   "label": "معروف الرصافي",
+   "wikidata_died_ce": 1945,
+   "wikidata_died_ah": 1364,
+   "agrees": true
+  },
+  {
+   "author": "إلياس أبو شبكة",
+   "site_died_ah": 1366,
+   "works": [
+    "1366IlyasAbuShabaka.AfaciFirdaws.Hindawi086370791",
+    "1366IlyasAbuShabaka.Alhan.Hindawi029186172",
+    "1366IliyasAbuShabaka.Qithara.Hindawi039474130",
+    "1366IlyasAbuShabaka.MaridSamit.Hindawi036314957",
+    "1366IlyasAbuShabaka.Ghulwa.Hindawi035369249",
+    "1366IlyasAbuShabaka.MinSacidAliha.Hindawi050275740",
+    "1366IlyasAbuShabaka.NidaQalb.Hindawi024742939"
+   ],
+   "qid": "Q4115816",
+   "label": "إلياس أبو شبكة",
+   "wikidata_died_ce": 1947,
+   "wikidata_died_ah": 1366,
+   "agrees": true
+  },
+  {
+   "author": "إبراهيم عبد القادر المازني",
+   "site_died_ah": 1368,
+   "works": [
+    "1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026"
+   ],
+   "qid": "Q4165852",
+   "label": "إبراهيم المازني",
+   "wikidata_died_ce": 1949,
+   "wikidata_died_ah": 1368,
+   "agrees": true
+  },
+  {
+   "author": "خليل مطران",
+   "site_died_ah": 1368,
+   "works": [
+    "1349JibranKhalilJibran.Diwan.ShamAY0037946"
+   ],
+   "qid": "Q1059713",
+   "label": "خليل مطران",
+   "wikidata_died_ce": 1949,
+   "wikidata_died_ah": 1368,
+   "agrees": true
+  },
+  {
+   "author": "شكيب أرسلان",
+   "site_died_ah": 1368,
+   "works": [
+    "1368ShakibArslan.Diwan.Hindawi086427138"
+   ],
+   "qid": "Q2474371",
+   "label": "شكيب أرسلان",
+   "wikidata_died_ce": 1946,
+   "wikidata_died_ah": 1365,
+   "agrees": true
+  },
+  {
+   "author": "علي الجارم",
+   "site_died_ah": 1368,
+   "works": [
+    "1368CaliJarim.DiwanCaliJarim.Hindawi048252913"
+   ],
+   "qid": "Q12227863",
+   "label": "علي الجارم",
+   "wikidata_died_ce": 1949,
+   "wikidata_died_ah": 1368,
+   "agrees": true
+  },
+  {
+   "author": "علي محمود طه",
+   "site_died_ah": 1368,
+   "works": [
+    "1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963"
+   ],
+   "qid": "Q4724986",
+   "label": "علي محمود طه",
+   "wikidata_died_ce": 1949,
+   "wikidata_died_ah": 1368,
+   "agrees": true
+  },
+  {
+   "author": "عبد العزيز فهمي",
+   "site_died_ah": 1370,
+   "works": [
+    "1370CabdCazizFahmi.Diwan.Hindawi017957071"
+   ],
+   "qid": "Q11018320",
+   "label": "عبد العزيز فهمي",
+   "wikidata_died_ce": 1951,
+   "wikidata_died_ah": 1370,
+   "agrees": true
+  },
+  {
+   "author": "نبوية موسى",
+   "site_died_ah": 1370,
+   "works": [
+    "1370NabawiyyaMusa.Diwan.Hindawi059424964"
+   ],
+   "qid": "Q4120257",
+   "label": "نبوية موسى",
+   "wikidata_died_ce": 1951,
+   "wikidata_died_ah": 1370,
+   "agrees": true
+  },
+  {
+   "author": "إبراهيم ناجي",
+   "site_died_ah": 1372,
+   "works": [
+    "1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752"
+   ],
+   "qid": "Q3147508",
+   "label": "إبراهيم ناجي",
+   "wikidata_died_ce": 1953,
+   "wikidata_died_ah": 1372,
+   "agrees": true
+  }
+ ]
+}

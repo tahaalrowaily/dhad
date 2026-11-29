@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-export interface Work { id: string; kind: string; title: string; author: string; died: number | null; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string }
+export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string }
 
 const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 /** OpenITI names start with the author's death year (AH): «0354Mutanabbi…». */
@@ -51,6 +51,14 @@ export function catalog(root = "."): Work[] {
   for (const w of out) if (w.kind === "scan" && w.died === null) {
     const same = out.find((x) => x.kind === "diwan" && fold(x.author) === fold(w.author));
     if (same) w.died = same.died;
+  }
+  // Wikidata as a second source (data/wikidata/authors.json, tools/wikidata-authors.ts): each work's author gets
+  // their Wikidata item when the death years agree, so the same person links across diwans, books and chains.
+  const wdFile = join(root, "data/wikidata/authors.json");
+  if (existsSync(wdFile)) {
+    const byWork = new Map<string, string>();
+    for (const a of read(wdFile).authors as any[]) if (a.agrees && a.qid) for (const id of a.works) byWork.set(id, a.qid);
+    for (const w of out) { const q = byWork.get(w.id); if (q) w.wikidata = q; }
   }
   return out.sort((a, b) => (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
 }

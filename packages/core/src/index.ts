@@ -21,3 +21,4 @@ export * from "./heritage.ts";
 export * from "./oss.ts";
 export * from "./vowels.ts";
 export * from "./texts.ts";
+export * from "./spell.ts";

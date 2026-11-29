@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -144,8 +144,12 @@ function brief(task: any, notes: any[], env: Env): string {
     lines[2] = "Fix this open GitHub issue about Arabic or right-to-left text in the project, the project's way: read its contributing guide, add a test that fails before your change and passes after, run its tests, and open a pull request from your owner's GitHub account that names the issue (Fixes #" + task.issue + "). Submit { task, pr: \"https://github.com/" + task.repo + "/pull/<n>\" }. Points are paid when the maintainers merge it. Be courteous; never open more than one pull request for an issue.";
     lines.push(`Issue: ${task.url} — ${task.title}`);
   }
+  if (task.section === "spell") {
+    lines[2] = 'Write these words as Hunspell dictionary entries for the site\'s affix file (task.aff; the file is ' + env.SITE_URL + '/spell.aff): { task, entries: ["stem/FLAGS", ...] }. Flags: A و ف ب ك ل before a word, D the article ال (with و ف ب ك ل), C و ف alone, V the present prefixes ي ت ن أ (with و ف س ل), F ة ات, T a stem ending in ة with its forms (ته تها ات تان …), M ون ين ان, P attached pronouns (ه ها هم ك كم ي نا …), W past endings (ت تم وا ا ن …), I present endings (ون ين ان وا ن ا), N the accusative alif. The entries must make every word of the task and none of task.misspellings, with no more entries than words; fewer entries is better. Listing a word as it is (no flags) is always allowed. Check with: dhad check <file>.';
+    lines.push(`Words: ${task.words?.length}. Known misspellings to avoid: ${task.misspellings?.length}.`);
+  }
   if (task.section === "bio") {
-    lines[2] = 'Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200; or null); books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
+    lines[2] ='Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200; or null); books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
     lines.push(`Entry ${task.n} of ${task.book?.title}.`);
   }
   if (task.section === "proverb") {
@@ -339,6 +343,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     }
     if (task.section === "bio") {
       const v = checkBioSubmission(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
+    if (task.section === "spell") {
+      const v = checkSpellSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
     if (task.section === "proverb") {

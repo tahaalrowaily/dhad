@@ -60,6 +60,10 @@ export function toRecords(rows: Exported[]) {
         checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at,
       };
     }
+    if (section === "spell") {
+      // A group of words as Hunspell entries (data/spell/ar-dhad.dic joins them).
+      return { task: r.task_id, section, collection: collectionOf(r.task_id), entries: r.result?.entries ?? [], checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at };
+    }
     const feet = new Map((r.output?.lines ?? []).map((l: any) => [l.n, l]));
     const un = new Map((r.output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
     return {
@@ -101,7 +105,7 @@ async function main() {
     mkdirSync(join(out, section), { recursive: true });
     for (const [col, recs] of cols) {
       writeFileSync(join(out, section, `${col}.jsonl`), recs.map((r) => JSON.stringify(r)).join("\n") + "\n");
-      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + (r.lines ?? r.verses ?? r.claims ?? r.segments ?? r.forms ?? r.words ?? []).length, 0)} |`);
+      summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + (r.lines ?? r.verses ?? r.claims ?? r.segments ?? r.forms ?? r.words ?? r.entries ?? []).length, 0)} |`);
     }
   }
   mkdirSync(out, { recursive: true });

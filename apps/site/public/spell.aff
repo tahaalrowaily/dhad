@@ -1,0 +1,134 @@
+# Arabic affixes for the «ضاد» word list (dhad.pages.dev). Vowel marks are not written.
+SET UTF-8
+FLAG UTF-8
+TRY اليمونتبرهعكدسفقحجشصطخزضغثظذءأإآؤئةى
+WORDCHARS ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي
+
+PFX A Y 14
+PFX A 0 و .
+PFX A 0 ف .
+PFX A 0 ب .
+PFX A 0 ك .
+PFX A 0 ل .
+PFX A 0 وب .
+PFX A 0 فب .
+PFX A 0 ول .
+PFX A 0 فل .
+PFX A 0 وك .
+PFX A 0 فك .
+PFX A 0 أب .
+PFX A 0 أف .
+PFX A 0 أو .
+
+PFX D N 14
+PFX D 0 ال .
+PFX D 0 وال .
+PFX D 0 فال .
+PFX D 0 بال .
+PFX D 0 كال .
+PFX D 0 لل .
+PFX D 0 وبال .
+PFX D 0 فبال .
+PFX D 0 وكال .
+PFX D 0 فكال .
+PFX D 0 ولل .
+PFX D 0 فلل .
+PFX D 0 أبال .
+PFX D 0 أفال .
+
+PFX C Y 2
+PFX C 0 و .
+PFX C 0 ف .
+
+PFX V Y 28
+PFX V 0 ي .
+PFX V 0 ت .
+PFX V 0 ن .
+PFX V 0 أ .
+PFX V 0 وي .
+PFX V 0 وت .
+PFX V 0 ون .
+PFX V 0 وأ .
+PFX V 0 في .
+PFX V 0 فت .
+PFX V 0 فن .
+PFX V 0 فأ .
+PFX V 0 سي .
+PFX V 0 ست .
+PFX V 0 سن .
+PFX V 0 سأ .
+PFX V 0 وسي .
+PFX V 0 وست .
+PFX V 0 وسن .
+PFX V 0 وسأ .
+PFX V 0 لي .
+PFX V 0 لت .
+PFX V 0 لن .
+PFX V 0 لأ .
+PFX V 0 ولي .
+PFX V 0 فلي .
+PFX V 0 ولت .
+PFX V 0 فلت .
+
+SFX F Y 2
+SFX F 0 ة .
+SFX F 0 ات .
+
+SFX T Y 15
+SFX T ة ات ة
+SFX T ة تان ة
+SFX T ة تين ة
+SFX T ة ته ة
+SFX T ة تها ة
+SFX T ة تهما ة
+SFX T ة تهم ة
+SFX T ة تهن ة
+SFX T ة تك ة
+SFX T ة تكما ة
+SFX T ة تكم ة
+SFX T ة تكن ة
+SFX T ة تي ة
+SFX T ة تنا ة
+SFX T ة تا ة
+
+SFX M Y 5
+SFX M 0 ون .
+SFX M 0 ين .
+SFX M 0 ان .
+SFX M 0 و .
+SFX M 0 ي .
+
+SFX P Y 11
+SFX P 0 ه .
+SFX P 0 ها .
+SFX P 0 هما .
+SFX P 0 هم .
+SFX P 0 هن .
+SFX P 0 ك .
+SFX P 0 كما .
+SFX P 0 كم .
+SFX P 0 كن .
+SFX P 0 ي .
+SFX P 0 نا .
+
+SFX W Y 9
+SFX W 0 ت .
+SFX W 0 تا .
+SFX W 0 تما .
+SFX W 0 تم .
+SFX W 0 تن .
+SFX W 0 نا .
+SFX W 0 وا .
+SFX W 0 ا .
+SFX W 0 ن .
+
+SFX I Y 6
+SFX I 0 ون .
+SFX I 0 ين .
+SFX I 0 ان .
+SFX I 0 وا .
+SFX I 0 ن .
+SFX I 0 ا .
+
+SFX N Y 1
+SFX N 0 ا [^اىةء]

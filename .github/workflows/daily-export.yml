@@ -25,9 +25,11 @@ jobs:
         run: node tools/export-results.ts --api https://dhad.pages.dev --out data/results
       - name: Export lexemes for Wikidata (not uploaded)
         run: node tools/lexemes.ts --api https://dhad.pages.dev --out data/results
+      - name: Rebuild the spell-checker dictionary from the accepted entries
+        run: node tools/data-files.ts fetch data/spell && node tools/spell-dic.ts
       - name: Commit if anything changed
         run: |
-          git add data/results
+          git add data/results data/spell/ar-dhad.dic data/spell/ar-dhad.aff
           if git diff --cached --quiet; then echo "No new results"; exit 0; fi
           git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Daily export of accepted results ($(date -u +%Y-%m-%d))"

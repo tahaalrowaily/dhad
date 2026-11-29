@@ -51,6 +51,7 @@
     var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد" };
     var label = WORK[kind] || kind;
     if (kind === "oss") return { text: "إصلاح عربي في " + base.replace("__", "/") + " (المشكلة " + ar(item) + ")", href: "/text.html?id=" + encodeURIComponent(id) };
+    if (kind === "spell") return { text: "مدقق إملائي: المجموعة " + ar(Number(item.replace(/^s0*/, ""))) + " من قائمة الكلمات", href: "https://github.com/tahaalrowaily/dhad/tree/main/data/spell" };
     if (kind === "bio") return { text: "ترجمة الراوي " + ar(Number(item)) + " من تقريب التهذيب", href: "/text.html?id=" + encodeURIComponent(id) };
     if (kind === "proverb") return { text: "المثل " + ar(Number(item.replace(/b+$/, ""))) + (base === "askari" ? " من جمهرة الأمثال" : " من مجمع الأمثال"), href: "/text.html?id=" + encodeURIComponent(id) };
     if (kind === "scan") {

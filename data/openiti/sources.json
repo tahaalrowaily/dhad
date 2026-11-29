@@ -322,6 +322,23 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "diwan": "0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485",
+   "poet": "سويد بن أبي كاهل",
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0060SuwaydIbnAbiKahil/0060SuwaydIbnAbiKahil.Diwan/0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "0063AbuDihbilJumahi.Diwan.Sham19Y0149016",
+   "poet": "أبو دهبل الجمحي",
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0063AbuDihbilJumahi/0063AbuDihbilJumahi.Diwan/0063AbuDihbilJumahi.Diwan.Sham19Y0149016-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "sep"
+  },
+  {
    "diwan": "0068QaysIbnDharihLubna.Diwan.JK007557",
    "poet": "قيس بن ذريح",
    "repo": "OpenITI/0075AH",
@@ -482,6 +499,14 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "diwan": "0173SayyidHimyari.Diwan.ShamAY0037888",
+   "poet": "السيد الحميري",
+   "repo": "OpenITI/0175AH",
+   "commit": "05dc25c7100ec8f34099c1e6d21bb2c382b8bfcd",
+   "path": "data/0173SayyidHimyari/0173SayyidHimyari.Diwan/0173SayyidHimyari.Diwan.ShamAY0037888-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
    "diwan": "0180AbuShamaqmaq.Diwan.JK007542",
    "poet": "أبو الشمقمق",
    "repo": "OpenITI/0200AH",
@@ -504,6 +529,15 @@
    "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
    "path": "data/0182MarwanIbnAbiHafsa/0182MarwanIbnAbiHafsa.Diwan/0182MarwanIbnAbiHafsa.Diwan.JK007561-ara1",
    "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "0183AbuHayyaNumayri.Shicr.Sham19Y0148540",
+   "poet": "أبو حية النميري",
+   "repo": "OpenITI/0200AH",
+   "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+   "path": "data/0183AbuHayyaNumayri/0183AbuHayyaNumayri.Shicr/0183AbuHayyaNumayri.Shicr.Sham19Y0148540-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "sep"
   },
   {
    "diwan": "0192IbnAhnaf.Diwan.JK007582",
@@ -594,6 +628,15 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "diwan": "0239CumaraIbnCaqil.Diwan.Sham19Y0149872",
+   "poet": "عمارة بن عقيل",
+   "repo": "OpenITI/0250AH",
+   "commit": "0cc00c0646c81988c75a3815fe6d9a5fa65ce592",
+   "path": "data/0239CumaraIbnCaqil/0239CumaraIbnCaqil.Diwan/0239CumaraIbnCaqil.Diwan.Sham19Y0149872-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "sep"
+  },
+  {
    "diwan": "0240CabdSamadIbnMucadhdhal.Diwan.JK007619",
    "poet": "عبد الصمد بن المعذل",
    "repo": "OpenITI/0250AH",
@@ -608,6 +651,15 @@
    "commit": "0cc00c0646c81988c75a3815fe6d9a5fa65ce592",
    "path": "data/0246DicbilKhuzaci/0246DicbilKhuzaci.Diwan/0246DicbilKhuzaci.Diwan.JK007615-ara1",
    "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539",
+   "poet": "أبو الأسود الدؤلي",
+   "repo": "OpenITI/0275AH",
+   "commit": "44e1c36738a2bf5c14dafa232a6ae1891e6171cd",
+   "path": "data/0275Sukkari/0275Sukkari.DiwanAbiAswadDuali/0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "sep"
   },
   {
    "diwan": "0283IbnRumi.Diwan.JK007589",
@@ -690,6 +742,14 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "diwan": "0380Khalidiyyan.Diwan.ShamAY0037826",
+   "poet": "الخالديان",
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0380Khalidiyyan/0380Khalidiyyan.Diwan/0380Khalidiyyan.Diwan.ShamAY0037826-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
    "diwan": "0385WaWaDimashqi.Diwan.JK007611",
    "poet": "الوأواء الدمشقي",
    "repo": "OpenITI/0400AH",
@@ -762,12 +822,29 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "diwan": "0436SharifMurtada.Diwan.ShamAY0037891",
+   "poet": "الشريف المرتضى",
+   "repo": "OpenITI/0450AH",
+   "commit": "e344cfe20a206c9ded3edfa15d45b4f821a97b8a",
+   "path": "data/0436SharifMurtada/0436SharifMurtada.Diwan/0436SharifMurtada.Diwan.ShamAY0037891-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
    "diwan": "0449AbuCalaMacarri.Diwan.JK007580",
    "poet": "أبو العلاء المعري",
    "repo": "OpenITI/0450AH",
    "commit": "e344cfe20a206c9ded3edfa15d45b4f821a97b8a",
    "path": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.Diwan/0449AbuCalaMacarri.Diwan.JK007580-ara1",
    "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "0457IbnAbiHasina.Diwan.Sham19Y0148536",
+   "poet": "ابن أبي حصينة",
+   "repo": "OpenITI/0475AH",
+   "commit": "cc9beb0d9645e8cdce892556423b9926a127054f",
+   "path": "data/0457IbnAbiHasina/0457IbnAbiHasina.Diwan/0457IbnAbiHasina.Diwan.Sham19Y0148536-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "sep"
   },
   {
    "diwan": "0460AbuIshaqIlbiri.Diwan.JK000032",
@@ -847,6 +924,14 @@
    "repo": "OpenITI/0550AH",
    "commit": "6c414b1e23f2646d30e4f7f08f4b07be9832367c",
    "path": "data/0527IbnHamdis/0527IbnHamdis.Diwan/0527IbnHamdis.Diwan.JK007576-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "0528HakamIbnAbiSalt.Diwan.ShamAY0037851",
+   "poet": "أبو الصلت الأندلسي",
+   "repo": "OpenITI/0550AH",
+   "commit": "6c414b1e23f2646d30e4f7f08f4b07be9832367c",
+   "path": "data/0528HakamIbnAbiSalt/0528HakamIbnAbiSalt.Diwan/0528HakamIbnAbiSalt.Diwan.ShamAY0037851-ara1",
    "license": "CC BY-NC-SA 4.0"
   },
   {
@@ -954,11 +1039,27 @@
    "license": "CC BY-NC-SA 4.0"
   },
   {
+   "diwan": "0656BahaDinZuhayr.Diwan.ShamAY0037942",
+   "poet": "البهاء زهير",
+   "repo": "OpenITI/0675AH",
+   "commit": "36a31aa05aa92262563409bb324528f78c0cc952",
+   "path": "data/0656BahaDinZuhayr/0656BahaDinZuhayr.Diwan/0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
    "diwan": "0688ShabZarif.Diwan.JK007607",
    "poet": "الشاب الظريف",
    "repo": "OpenITI/0700AH",
    "commit": "be0d457b3830bdef87b286d7e619726a36ac5fc9",
    "path": "data/0688ShabZarif/0688ShabZarif.Diwan/0688ShabZarif.Diwan.JK007607-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "0692IbnCabdZahir.Diwan.GVDB20221231",
+   "poet": "محيي الدين بن عبد الظاهر",
+   "repo": "OpenITI/0700AH",
+   "commit": "be0d457b3830bdef87b286d7e619726a36ac5fc9",
+   "path": "data/0692IbnCabdZahir/0692IbnCabdZahir.Diwan/0692IbnCabdZahir.Diwan.GVDB20221231-ara1.completed",
    "license": "CC BY-NC-SA 4.0"
   },
   {

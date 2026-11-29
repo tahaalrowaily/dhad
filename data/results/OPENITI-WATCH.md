@@ -2,36 +2,24 @@
 
 Made weekly by `tools/openiti-watch.ts` (GitHub Action `openiti-watch`); the commit date is the check date.
 
-## Poets on OpenITI not on the site yet (28 files)
+## Poets on OpenITI not on the site yet (16 files)
 
 Authors who died by 1375 AH. To add them: a list of { repo, path, layout? } for `node tools/import-diwans.ts`.
 «ديوان» in a title is not always poetry (a register of narrators, a book of rulings): look before adding.
 
 | File | Repository |
 | --- | --- |
-| 0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485-ara1 | 0075AH |
-| 0063AbuDihbilJumahi.Diwan.Sham19Y0149016-ara1 | 0075AH |
-| 0173SayyidHimyari.Diwan.ShamAY0037888-ara1 | 0175AH |
-| 0183AbuHayyaNumayri.Shicr.Sham19Y0148540-ara1 | 0200AH |
-| 0239CumaraIbnCaqil.Diwan.Sham19Y0149872-ara1 | 0250AH |
-| 0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539-ara1 | 0275AH |
 | 0276IbnQutaybaDinawari.ShicrWaShucara.JK010554-ara2 | 0300AH |
 | 0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785-ara1.mARkdown | 0300AH |
-| 0380Khalidiyyan.Diwan.ShamAY0037826-ara1 | 0400AH |
 | 0395AbuHilalCaskari.DiwanMacani.JK006921-ara1 | 0400AH |
 | 0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1.completed | 0400AH |
-| 0436SharifMurtada.Diwan.ShamAY0037891-ara1 | 0450AH |
-| 0457IbnAbiHasina.Diwan.Sham19Y0148536-ara1 | 0475AH |
 | 0470MuayyadFiDinShirazi.Diwan.Kraken210904174302-ara1 | 0475AH |
 | 0475MahmudKashghari.DiwanLughatTurk.Kraken220806202730-ara1 | 0475AH |
 | 0486AbuAsbaghGharnati.DiwanAhkamKubra.Sham19Y0014593-ara1 | 0500AH |
 | 0486AbuAsbaghGharnati.DiwanAhkamKubra.ShamAY0034231-ara1 | 0500AH |
 | 0502IbnCaliTabriziShaybani.DiwanHamasa.JK001099-ara1 | 0525AH |
 | 0502IbnCaliTabriziShaybani.DiwanHamasa.Shamela0006907-ara1 | 0525AH |
-| 0528HakamIbnAbiSalt.Diwan.ShamAY0037851-ara1 | 0550AH |
 | 0561CabdQadirJilani.Diwan.Kraken22021606121600-ara1 | 0575AH |
-| 0656BahaDinZuhayr.Diwan.ShamAY0037942-ara1 | 0675AH |
-| 0692IbnCabdZahir.Diwan.GVDB20221231-ara1.completed | 0700AH |
 | 0748Dhahabi.DiwanDucafa.Shamela0096955-ara1.mARkdown | 0750AH |
 | 0776IbnAbiHajala.DiwanSababa.JK010580-ara1 | 0800AH |
 | 0776IbnAbiHajala.DiwanSababa.Shamela0000580-ara1.completed | 0800AH |

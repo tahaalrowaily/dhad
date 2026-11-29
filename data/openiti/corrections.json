@@ -44,5 +44,17 @@
  },
  "1366IlyasAbuShabaka.MaridSamit.Hindawi036314957": {
   "title": "المريض الصامت"
+ },
+ "0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539": {
+  "died": 69,
+  "note": "Abu al-Aswad al-Du'ali's diwan in al-Sukkari's recension; OpenITI files it under al-Sukkari (d. 275), the poet died in 69 AH."
+ },
+ "0380Khalidiyyan.Diwan.ShamAY0037826": {
+  "title": "ديوان الخالديين"
+ },
+ "0528HakamIbnAbiSalt.Diwan.ShamAY0037851": {
+  "title": "ديوان أبي الصلت الأندلسي",
+  "died": 529,
+  "note": "The file's header names the poet Umayya ibn Abd al-Aziz Abu al-Salt al-Andalusi (1068–1134 CE); al-Shamela titles it «ديوان الحكم بن أبي الصلت». Not Umayya ibn Abi al-Salt, the pre-Islamic poet."
  }
 }

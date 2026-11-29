@@ -1435,7 +1435,7 @@ export default {
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? "").trim().slice(0, 40); return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
-      if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/showcase") return edgeCached("showcase", 60, () => showcase(env));
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.
         const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) ORDER BY s.id DESC LIMIT 8").all();

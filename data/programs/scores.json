@@ -1,0 +1,29 @@
+{
+ "updated": "2026-11-29",
+ "programs": [
+  {
+   "id": 1,
+   "owner": "tahaalrowaily",
+   "name": "الخط الأساسي (baseline)",
+   "repo": "tahaalrowaily/dhad",
+   "commit": "a77f82cfca96226d464d1e1fdda3294d7f50e056",
+   "dir": "programs/baseline",
+   "image": "node",
+   "registered_at": "2026-11-29 03:35:23",
+   "scored_at": "2026-11-29 03:36:56",
+   "hidden_lines": 0,
+   "hidden": null,
+   "practice": {
+    "lines": 4,
+    "letters": 68,
+    "words": 17,
+    "mismatched": 0,
+    "der": 0,
+    "der_no_end": 0,
+    "wer": 0
+   },
+   "seconds": 0,
+   "error": null
+  }
+ ]
+}

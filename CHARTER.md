@@ -7,7 +7,12 @@ What Dhad never does:
 2. **Retype, correct or generate Quran or hadith text.** Sacred text is only cut from its
    authoritative reference by position and compared, exactly.
 3. **Grade hadith or give religious rulings (fatwas).** It links names and sources; it judges nothing.
-4. **Take sides** between schools of thought, regions or eras.
+   A grade is shown only where the source book itself states it, and a name is linked to a narrator only
+   when the match is certain.
+4. **Take sides** between schools of thought, regions or eras in literature and language: poets, authors
+   and dictionaries of every school are included. Its religious sources are the Sunni canon (the six
+   books, al-Muwatta', the Musnad of Ahmad, Ibn Hajar's Taqrib for narrators); this says where those
+   sources come from and judges no one.
 5. **Run ads, sell data, or pay money.** Points are a score. There are no paid rewards.
 6. **Accept a source whose origin is not proved**: a trusted host, a snapshot from before 2022,
    and a second independent copy.

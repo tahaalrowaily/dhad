@@ -103,6 +103,30 @@ async function packBytes(env: Env, id: number): Promise<Uint8Array> {
   return load;
 }
 const utf8 = new TextDecoder();
+/**
+ * A result kept in this isolate for a while: for reads that scan a big table (every task, every dictionary root)
+ * and whose answer changes slowly. Many visitors at once then cost one scan, not one each (D1 refuses work
+ * beyond its budget for a 10-second window).
+ */
+const remembered = new Map<string, { at: number; value: Promise<any> }>();
+function remember<T>(key: string, ms: number, fn: () => Promise<T>): Promise<T> {
+  const hit = remembered.get(key);
+  if (hit && Date.now() - hit.at < ms) return hit.value;
+  const value = fn();
+  remembered.set(key, { at: Date.now(), value });
+  value.catch(() => remembered.delete(key));
+  return value;
+}
+/** A JSON answer shared by every isolate through Cloudflare's edge cache for `seconds`. */
+async function edgeCached(key: string, seconds: number, fn: () => Promise<unknown>): Promise<Response> {
+  const cache = (globalThis as any).caches?.default as Cache | undefined;
+  const req = new Request(`https://dhad-cache.internal/${key}`);
+  const hit = cache ? await cache.match(req) : undefined;
+  if (hit) return hit;
+  const res = json(await fn(), 200, { "cache-control": `public, max-age=${seconds}` });
+  if (cache) await cache.put(req, res.clone());
+  return res;
+}
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
   return fullTask(JSON.parse(payload), async (r) => utf8.decode((await packBytes(env, r.pack)).subarray(r.start, r.start + r.length)));
@@ -866,7 +890,7 @@ async function lookup(env: Env, raw: string) {
   for (const f of [...forms]) if (f.length >= 4) for (let k = 1; k < f.length - 1; k++) if ("اوي".includes(f[k])) forms.add(f.slice(0, k) + f.slice(k + 1));
   // Doubled roots are written with two letters («مد» for مدد).
   for (const f of [...forms]) if (f.length === 2) forms.add(f + f[1]);
-  const roots = (await env.DB.prepare("SELECT task_id, base, root FROM dict_index WHERE part IS NULL OR part = 1").all<{ task_id: string; base: string; root: string }>()).results;
+  const roots = await remember("dict-roots", 10 * 60_000, async () => (await env.DB.prepare("SELECT task_id, base, root FROM dict_index WHERE part IS NULL OR part = 1").all<{ task_id: string; base: string; root: string }>()).results);
   const hits = roots.filter((r) => forms.has(fold(r.root)));
   const entries = [];
   for (const h of hits.slice(0, 8)) {
@@ -1369,13 +1393,17 @@ export default {
       if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
       if (p === "/api/stats") {
-        const r = await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks GROUP BY section, status").all();
-        const live = await env.DB.prepare(`SELECT
-            (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
-            (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
-            (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week,
-            (SELECT COUNT(*) FROM quotes) AS quotes`).first();
-        return json({ tasks: r.results, ...live }, 200, { "cache-control": "public, max-age=30" });
+        // The per-section totals read every task row, so they are kept ten minutes; the live counts are cheap.
+        // The whole answer is shared through the edge cache for a minute.
+        return edgeCached("stats", 60, async () => {
+          const tasks = await remember("stats-tasks", 10 * 60_000, async () => (await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks GROUP BY section, status").all()).results);
+          const live = await env.DB.prepare(`SELECT
+              (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
+              (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
+              (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week,
+              (SELECT COUNT(*) FROM quotes) AS quotes`).first();
+          return { tasks, ...live };
+        });
       }
       if (p === "/api/export") {
         // Every accepted result, in id order, for the daily save to GitHub. Paged with ?after=<id>.
@@ -1406,7 +1434,7 @@ export default {
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
-      if (p === "/api/lookup") return json(await lookup(env, url.searchParams.get("word") ?? ""), 200, { "cache-control": "public, max-age=3600" });
+      if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? "").trim().slice(0, 40); return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
       if (p === "/api/showcase") return json(await showcase(env), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.

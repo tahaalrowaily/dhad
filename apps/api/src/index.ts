@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -30,7 +30,7 @@ async function sha256(s: string): Promise<string> {
 
 /** The GitHub handle behind a bearer token, cached for a day as a hash. */
 /** Every table that names an owner, so a renamed account carries its whole record with it. */
-const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"]];
+const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"]];
 
 /**
  * The record for a GitHub account: found by its numeric id (the login can change). A renamed account
@@ -524,6 +524,41 @@ function tierOf(accepted: number, hidden: number, caught: number): "new" | "cont
 }
 
 /** One contributor's public record. */
+/**
+ * Registers a vowel-marking program: a public GitHub repository at a fixed commit. The server's clock sets
+ * registered_at, and the program is scored only on verses accepted after it (tools/vowel-programs.ts).
+ */
+async function registerProgram(req: Request, env: Env) {
+  const who = await owner(req, env);
+  if (who instanceof Response) return who;
+  const body = (await req.json().catch(() => null)) as any;
+  const p = { name: String(body?.name ?? "").trim().slice(0, 60), repo: body?.repo, commit: String(body?.commit ?? "").toLowerCase(), dir: String(body?.dir ?? "").replace(/^\.?\/+|\/+$/g, ""), run: body?.run, image: body?.image };
+  const problem = programFieldsProblem(p) ?? (p.name.length < 2 ? "name: give the program a short name" : null);
+  if (problem) return bad(problem);
+  const active = await env.DB.prepare("SELECT COUNT(*) AS n FROM programs WHERE owner = ? AND withdrawn = 0").bind(who).first<{ n: number }>();
+  if ((active?.n ?? 0) >= 3) return bad("At most 3 programs per owner: withdraw one first (POST /api/programs/withdraw { id }).");
+  // The repository must be public and hold the commit; asked with the owner's own token.
+  const gh = (path: string) => fetch(`https://api.github.com/repos/${p.repo}${path}`, { headers: { authorization: req.headers.get("authorization")!, "user-agent": "dhad-api", accept: "application/vnd.github+json" } });
+  const repo = await gh("").catch(() => null);
+  const info = repo?.ok ? ((await repo.json()) as any) : null;
+  if (!info || info.private) return bad(`GitHub has no public repository ${p.repo}.`);
+  const c = await gh(`/commits/${p.commit}`).catch(() => null);
+  if (!c?.ok) return bad(`The repository has no commit ${p.commit}.`);
+  const dup = await env.DB.prepare("SELECT id FROM programs WHERE repo = ? AND commit_sha = ? AND dir = ? AND run = ?").bind(p.repo, p.commit, p.dir, p.run).first<{ id: number }>();
+  if (dup) return bad(`Already registered as program ${dup.id}.`);
+  const r = await env.DB.prepare("INSERT INTO programs (owner, name, repo, commit_sha, dir, run, image) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id, registered_at")
+    .bind(who, p.name, p.repo, p.commit, p.dir, p.run, p.image).first<{ id: number; registered_at: string }>();
+  return json({ id: r?.id, registered_at: r?.registered_at, note: "Scored once a week, on verses accepted from now on that you did not vowel yourself. Board: " + env.SITE_URL + "/programs.html" });
+}
+
+async function withdrawProgram(req: Request, env: Env) {
+  const who = await owner(req, env);
+  if (who instanceof Response) return who;
+  const body = (await req.json().catch(() => null)) as any;
+  const r = await env.DB.prepare("UPDATE programs SET withdrawn = 1 WHERE id = ? AND owner = ? AND withdrawn = 0 RETURNING id").bind(Number(body?.id), who).first();
+  return r ? json({ withdrawn: Number(body?.id) }) : bad("No active program of yours has that id.", 404);
+}
+
 async function ownerProfile(env: Env, handle: string) {
   const o = await env.DB.prepare("SELECT handle, points, accepted, created_at FROM owners WHERE handle = ?").bind(handle).first<any>();
   if (!o) return null;
@@ -1332,6 +1367,12 @@ export default {
         // Recent decisions for the public work log; the result data itself stays out of it.
         const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) ORDER BY s.id DESC LIMIT 8").all();
         return json({ recent: r.results }, 200, { "cache-control": "public, max-age=30" });
+      }
+      if (p === "/api/programs" && req.method === "POST") return registerProgram(req, env);
+      if (p === "/api/programs/withdraw" && req.method === "POST") return withdrawProgram(req, env);
+      if (p === "/api/programs") {
+        const r = await env.DB.prepare("SELECT id, owner, name, repo, commit_sha AS 'commit', dir, run, image, registered_at FROM programs WHERE withdrawn = 0 ORDER BY id").all();
+        return json({ programs: r.results }, 200, { "cache-control": "public, max-age=60" });
       }
       if (p === "/api/leaderboard") {
         const r = await env.DB.prepare(

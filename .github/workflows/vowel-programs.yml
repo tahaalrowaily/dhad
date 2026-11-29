@@ -1,0 +1,120 @@
+name: vowel-programs
+
+# Once a week, runs every registered vowel-marking program on the verses accepted since it was
+# registered and saves the board to data/programs/scores.json (tools/vowel-programs.ts).
+# Programs are other people's code: tools/run-program.sh runs each in a container with no network,
+# no token and no secrets. Only the last job, which runs no program, can write to the repository.
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: vowel-programs
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      programs: ${{ steps.list.outputs.programs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: list
+        run: node tools/vowel-programs.ts list --api https://dhad.pages.dev >> "$GITHUB_OUTPUT"
+      - run: node tools/vowel-programs.ts inputs --api https://dhad.pages.dev --out io
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inputs
+          path: io/inputs
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: references
+          path: io/references
+          retention-days: 7
+
+  run:
+    needs: list
+    if: needs.list.outputs.programs != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        program: ${{ fromJSON(needs.list.outputs.programs) }}
+    # Every value was checked by tools/vowel-programs.ts list, and reaches the shell only as a variable.
+    env:
+      ID: ${{ matrix.program.id }}
+      REPO: ${{ matrix.program.repo }}
+      SHA: ${{ matrix.program.commit }}
+      DIR: ${{ matrix.program.dir }}
+      RUN: ${{ matrix.program.run }}
+      KIND: ${{ matrix.program.image }}
+      IMAGE: ${{ matrix.program.docker }}
+      SINCE: ${{ matrix.program.since }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: dhad
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: inputs
+          path: in
+      - name: Run the program without network
+        run: bash dhad/tools/run-program.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.program.id }}
+          path: out
+          retention-days: 7
+
+  score:
+    needs: [list, run]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: data-commit
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: references
+          path: io/references
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: out-*
+          path: outs
+      - name: Score the outputs (as text; nothing from them runs)
+        run: node tools/vowel-programs.ts score --api https://dhad.pages.dev --io io --outs outs --out data/programs
+      - name: Commit if anything changed
+        run: |
+          git add data/programs
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Vowel-marking programs scored ($(date -u +%Y-%m-%d))"
+          git pull --rebase -q && git push

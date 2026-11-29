@@ -8,7 +8,7 @@
   // The narrators and proverbs share one page, told apart by ?s= or by the item's id.
   if (path === "/text") LIB["/text"] = /proverb/.test(location.search) ? "proverbs" : /oss/.test(location.search) ? "oss" : "narrators";
   var lib = LIB[path] || null;
-  var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/" || path === "/index" ? "home" : "";
+  var main = lib ? "library" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/programs" ? "programs" : path === "/" || path === "/index" ? "home" : "";
   var home = main === "home";
 
   var MAIN = [
@@ -17,6 +17,7 @@
     { id: "verify", href: home ? "#verify" : "/#verify", label: "تحقق من نص" },
     { id: "community", href: "/community.html", label: "المساهمون" },
     { id: "quality", href: "/quality.html", label: "الجودة" },
+    { id: "programs", href: "/programs.html", label: "برامج التشكيل" },
   ];
   var LIBRARY = [
     { id: "all", href: "/library.html", label: "كل المكتبة" },

@@ -25,7 +25,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -45,6 +45,11 @@ globalThis.fetch = (async (input: any, init?: any) => {
     const user = users[auth ?? ""];
     return user ? new Response(JSON.stringify(user)) : new Response("{}", { status: 401 });
   }
+  if (u.startsWith("https://api.github.com/repos/tester/vowels")) {
+    if (u.endsWith("/vowels")) return new Response(JSON.stringify({ private: false }));
+    return new Response("{}", { status: u.endsWith("/commits/" + "a".repeat(40)) ? 200 : 404 });
+  }
+  if (u.startsWith("https://api.github.com/repos/")) return new Response("{}", { status: 404 });
   return realFetch(input, init);
 }) as typeof fetch;
 
@@ -500,4 +505,24 @@ test("parsing (الإعراب): an accepted vowelling opens a parsing task; the 
   assert.equal(p.lines[0].irab[1], "نَبْكِ: فعل مضارع، مجزوم بحذف حرف العلة");
   const h = await (await call("/api/history?ids=" + encodeURIComponent(mt.id))).json() as any;
   assert.deepEqual(h.items.filter((it: any) => it.section === "irab").map((it: any) => it.submissions[0]?.summary), ["أعرب ١٥ كلمة"]);
+});
+
+test("vowel-marking programs: registered at a fixed commit of a public repository, listed, withdrawn", async () => {
+  const reg = (body: any) => call("/api/programs", { method: "POST", body: JSON.stringify(body) });
+  const ok = { name: "my vowels", repo: "tester/vowels", commit: "a".repeat(40), run: "python3 vowel.py", image: "python" };
+  assert.equal((await reg({ ...ok, commit: "main" })).status, 400);
+  assert.equal((await reg({ ...ok, image: "ubuntu" })).status, 400);
+  assert.equal((await reg({ ...ok, repo: "tester/missing" })).status, 400);
+  assert.equal((await reg({ ...ok, commit: "b".repeat(40) })).status, 400);
+  const r = await reg(ok);
+  assert.equal(r.status, 200);
+  const { id, registered_at } = (await r.json()) as any;
+  assert.ok(id && registered_at);
+  assert.equal((await reg(ok)).status, 400, "the same program twice");
+  const list = (await (await call("/api/programs")).json()) as any;
+  assert.deepEqual(list.programs.map((p: any) => [p.id, p.owner, p.commit, p.dir]), [[id, list.programs[0].owner, "a".repeat(40), ""]]);
+  const other = await worker.fetch(new Request("https://api.test/api/programs/withdraw", { method: "POST", body: JSON.stringify({ id }), headers: { authorization: "Bearer other-token" } }), env);
+  assert.equal(other.status, 404, "only its owner withdraws it");
+  assert.equal((await call("/api/programs/withdraw", { method: "POST", body: JSON.stringify({ id }) })).status, 200);
+  assert.equal(((await (await call("/api/programs")).json()) as any).programs.length, 0);
 });

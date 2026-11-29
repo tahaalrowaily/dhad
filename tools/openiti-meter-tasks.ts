@@ -73,6 +73,9 @@ export function parsePoems(text: string): Poem[] {
     }
     const closePoem = () => { if (nextHint !== null) { end(); hint = nextHint; } };
     let halves: string[];
+    // Some al-Shamela editions glue the next verse on in brackets, with a blessing in it: «… ( أبوك … * … )».
+    // Where one verse ends is then a guess, so the line is left out.
+    if (t.includes("%~%") && /\(.*\*/.test(t)) { closePoem(); continue; }
     if (t.includes("%~%")) halves = t.split("%~%").map(cleanHalf);
     else if (t.includes("%")) halves = t.split("%").map(cleanHalf).filter(Boolean);
     else { if (cur.length) end(); continue; }

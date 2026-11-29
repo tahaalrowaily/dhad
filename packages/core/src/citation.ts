@@ -3,8 +3,9 @@
 // pinned book by position and compared with the pinned reference; nothing is retyped.
 
 import { matchKey, wordCount, editDistance } from "./normalize.ts";
+import { COMMON_HALVES } from "./common-halves.ts";
 
-export const CITATION_CHECKER_VERSION = "citation-0.3.0";
+export const CITATION_CHECKER_VERSION = "citation-0.4.0";
 export const MIN_WORDS = 4;
 
 export interface CitationClaim {
@@ -39,6 +40,45 @@ function bestWindow(refKey: string, spanKey: string): number {
   return best;
 }
 
+/**
+ * Formulas every book repeats: the basmala, the praise, the blessings on the Prophet, the prayers for the
+ * Companions. Some are words of the Quran, but in a book they open a chapter or follow a name; they are not a
+ * quotation. A match made only of a formula's words does not count; one that runs on past it still does.
+ */
+export const FORMULAS = [
+  "بسم الله الرحمن الرحيم", "الحمد لله رب العالمين", "صلى الله عليه وسلم", "صلى الله عليه وآله وسلم", "صلى الله عليه وعلى آله وسلم",
+  "رسول الله صلى الله عليه وسلم", "رضي الله عنه", "رضي الله عنها", "رضي الله عنهما", "رضي الله عنهم", "عليه السلام", "عليه الصلاة والسلام",
+  "لا إله إلا الله", "لا إله إلا الله وحده لا شريك له", "لا حول ولا قوة إلا بالله", "إنا لله وإنا إليه راجعون", "سبحان الله وبحمده",
+  "والله أعلم", "الله أعلم", "حسبنا الله ونعم الوكيل", "أستغفر الله", "تبارك وتعالى", "سبحانه وتعالى", "عز وجل",
+].map((f) => matchKey(f));
+export const isFormula = (spanKey: string) => {
+  const bare = spanKey.replace(/^[وف](?=\S{3})/, ""); // «وحسبنا الله ونعم الوكيل» is the formula with «و»
+  return FORMULAS.some((f) => [spanKey, bare].some((s) => f === s || (" " + f + " ").includes(" " + s + " ")));
+};
+
+/** The fewest words a quotation of this verse must cover: its shorter half-line. */
+export function halfLineWords(verse: string): number {
+  const halves = verse.split("…").map((h) => matchKey(h).split(" ").filter(Boolean).length).filter((x) => x > 0);
+  return halves.length ? Math.max(MIN_WORDS, Math.min(...halves)) : MIN_WORDS;
+}
+/** Names only («علي بن أبي طالب»): a chain of narrators, not a quotation, unless the whole verse is there. */
+export const nameLike = (spanKey: string) => /(^| )(بن|ابن|بنت|ابي|ابو)( |$)/.test(spanKey);
+/**
+ * Whether a span may stand as a quotation of a verse (poetry only). An exact span must hold one of its half-lines
+ * whole (a few words inside a half are a common phrase: «يا رسول الله هذا»), and the whole verse when that
+ * half is only names or one of the half-lines the books use as a phrase (COMMON_HALVES). A near span (a slip or
+ * two) must be as long as the longer half less one word.
+ */
+export function poemSpanOk(spanKey: string, verse: string, near = false): boolean {
+  const halves = verse.split("…").map((h) => matchKey(h)).filter(Boolean);
+  const n = wordCount(spanKey), wholeKey = halves.join(" ");
+  if (near) return n >= Math.max(MIN_WORDS, Math.max(...halves.map(wordCount)) - 1);
+  const held = halves.filter((h) => containsWords(spanKey, h));
+  if (!held.length) return false;
+  const weak = (h: string) => nameLike(h) || COMMON_HALVES.has(h);
+  return !held.every(weak) || containsWords(spanKey, wholeKey);
+}
+
 export function checkClaim(book: string, claim: CitationClaim, refs: Map<string, string>): ClaimVerdict {
   const no = (reason: string): ClaimVerdict => ({ ok: false, reason, claim });
   if (!(claim.start >= 0 && claim.end > claim.start && claim.end <= book.length)) return no("offsets are outside the book");
@@ -53,7 +93,10 @@ export function checkClaim(book: string, claim: CitationClaim, refs: Map<string,
     const refKey = matchKey(text);
     const short = wordCount(refKey) < MIN_WORDS;
     if (wordCount(spanKey) < MIN_WORDS && !(short && spanKey === refKey)) return no(`a quotation needs at least ${MIN_WORDS} words, or the whole reference`);
-    if (containsWords(refKey, spanKey)) continue;
+    if (isFormula(spanKey)) return no("a formula (the basmala, a blessing, a prayer) is not a quotation");
+    const exact = containsWords(refKey, spanKey);
+    if (ref.startsWith("poem/") && text.includes("…") && !poemSpanOk(spanKey, text, !exact)) return no("a quotation of poetry holds at least one whole half-line, and the whole verse when that half is only names or a phrase the books often use");
+    if (exact) continue;
     const allowed = Math.floor(spanKey.replace(/ /g, "").length / 10);
     if (allowed > 0 && bestWindow(refKey, spanKey) <= allowed) { label = "near"; continue; }
     return no(`the span does not match ${ref}`);

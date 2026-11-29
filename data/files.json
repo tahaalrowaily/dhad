@@ -2,244 +2,292 @@
  "about": "Task files kept in GitHub releases; node tools/data-files.ts fetch downloads them.",
  "files": [
   {
+   "path": "data/citation/0179MalikIbnAnas.Muwatta.JK000466.citation-tasks.json",
+   "bytes": 1417918,
+   "sha256": "0c34ec1fa35cb5f7e881181b1494cd4c9ee52a4ee98964c50e6f94f4fe802f33",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0c34ec1fa35c-0179MalikIbnAnas.Muwatta.JK000466.citation-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0180Sibawayhi.KitabSibawayhi.Shamela0023018.citation-tasks.json",
-   "bytes": 2964319,
-   "sha256": "eae49246ec230e4aaeef51882313b0a0987a599ab2613a830f0851133b65674b",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/eae49246ec23-0180Sibawayhi.KitabSibawayhi.Shamela0023018.citation-tasks.json.gz"
+   "bytes": 2902694,
+   "sha256": "5b89bfcc3fe070675e150daf50ee89329ce77fdb88002ba1e158ff1f5fee452d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5b89bfcc3fe0-0180Sibawayhi.KitabSibawayhi.Shamela0023018.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296.citation-tasks.json",
-   "bytes": 719309,
-   "sha256": "f8db70f23439661b9abe64b620e341e4a21591b2d37ced26f22cf9661f088155",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f8db70f23439-0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296.citation-tasks.json.gz"
+   "bytes": 660818,
+   "sha256": "13f64927967dc6043090f58deb8eaf28113a3670e110b157b0f747e10282d2a1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/13f64927967d-0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0241IbnHanbal.Musnad.JK000145.citation-tasks.json",
+   "bytes": 16497373,
+   "sha256": "0a30d08868adf64f762044bd31017666dc805756430bf4549c9d17f625de2454",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0a30d08868ad-0241IbnHanbal.Musnad.JK000145.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0255Jahiz.BayanWaTabyin.Shamela0010614.citation-tasks.json",
-   "bytes": 1917952,
-   "sha256": "06976830d24d17ec44abfcd426712a0dc04b97e4df64ee160610feeb199d7ebc",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/06976830d24d-0255Jahiz.BayanWaTabyin.Shamela0010614.citation-tasks.json.gz"
+   "bytes": 1843083,
+   "sha256": "69dc4a4d59971b2ea31ad193c624b4e73a0151888c417e20501bc02848b426c7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/69dc4a4d5997-0255Jahiz.BayanWaTabyin.Shamela0010614.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0255Jahiz.Bukhala.Shamela0010501.citation-tasks.json",
-   "bytes": 575574,
-   "sha256": "3260714470fb690dcaade7e9af0961453fec9b703eea8f113dc4b0d8972b7e72",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3260714470fb-0255Jahiz.Bukhala.Shamela0010501.citation-tasks.json.gz"
+   "bytes": 545544,
+   "sha256": "de592466ae499c6087021b8ba2ee15fac3e85f0951c4e6e9d1e053d0af3837d0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/de592466ae49-0255Jahiz.Bukhala.Shamela0010501.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0255Jahiz.Hayawan.Shamela0023775.citation-tasks.json",
-   "bytes": 4034494,
-   "sha256": "6d05afe173e2d067cb2c7691e90862b38d5fa67d90635f4726d16323e9a37d5b",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6d05afe173e2-0255Jahiz.Hayawan.Shamela0023775.citation-tasks.json.gz"
+   "bytes": 3901518,
+   "sha256": "d35fe67eb106ad1deed00e3a52435a22ce17340d1ccc2d343616d315c0816975",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d35fe67eb106-0255Jahiz.Hayawan.Shamela0023775.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0256Bukhari.Sahih.JK000110.citation-tasks.json",
+   "bytes": 6147995,
+   "sha256": "081383a15daa8ffef656e9ea5099b5e140e1bbbec4508942e293dcb7ba37260a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/081383a15daa-0256Bukhari.Sahih.JK000110.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0261Muslim.Sahih.JK000109.citation-tasks.json",
+   "bytes": 4848187,
+   "sha256": "add581735b5b0f6e428441fedce0b277dad983b66ba62a2fa62a3f202909377b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/add581735b5b-0261Muslim.Sahih.JK000109.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0273IbnMaja.Sunan.JK000141.citation-tasks.json",
+   "bytes": 2426854,
+   "sha256": "00faad533156afad984ae48d2591b575a0bcd0fe1c7073fbee9279327f0d5f9b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/00faad533156-0273IbnMaja.Sunan.JK000141.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0275AbuDawudSijistani.Sunan.JK000142.citation-tasks.json",
+   "bytes": 3327356,
+   "sha256": "94f6b905d403a89a75371493af333a7e6d5ef0ee9c89d46c6397e9c16d3b5faa",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/94f6b905d403-0275AbuDawudSijistani.Sunan.JK000142.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790.citation-tasks.json",
-   "bytes": 2551495,
-   "sha256": "120890cf5d8a9b758c003fd2fa4653fca4d1565fa5ecb9dcccc7bff5cf967197",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/120890cf5d8a-0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790.citation-tasks.json.gz"
+   "bytes": 2452029,
+   "sha256": "c030263c2f0481c76d92c82e1da8b234fadb66ab77f7dc8dd787544ba96a04f8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c030263c2f04-0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785.citation-tasks.json",
-   "bytes": 1277826,
-   "sha256": "d0b7842c18d8695bd356e661bc7732569136a620c8c33fce4a15f1f58433a10a",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d0b7842c18d8-0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785.citation-tasks.json.gz"
+   "bytes": 1205363,
+   "sha256": "3ecf2246be038bf995886ccebf0d059e0bf58f4444a61d27681a4f6187b5b443",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3ecf2246be03-0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0279Tirmidhi.Sunan.JK000140.citation-tasks.json",
+   "bytes": 3727034,
+   "sha256": "7a54037812d5a01b36a2017946bc6e793045886754aa9125ef4b632ea6e0a6bf",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7a54037812d5-0279Tirmidhi.Sunan.JK000140.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505.citation-tasks.json",
-   "bytes": 2371502,
-   "sha256": "a58ab2150f113dc6d08eb8f5ed890ccd9ee6074d04c937c89be9a73122b6e800",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a58ab2150f11-0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505.citation-tasks.json.gz"
+   "bytes": 2227618,
+   "sha256": "bdc3b2598baa018ddf2c12452d748e091de980670187c90ae024732dca2b8b90",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bdc3b2598baa-0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0296IbnMuctazz.Badic.Shamela0011661.citation-tasks.json",
-   "bytes": 149685,
-   "sha256": "86e78519c2a398e41c2dbcd6fb56f893638c674528f67672f2b125c60a7b57b6",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/86e78519c2a3-0296IbnMuctazz.Badic.Shamela0011661.citation-tasks.json.gz"
+   "bytes": 136382,
+   "sha256": "2b8568abe5635c702fd9b832829d8b9141264d61172695d804e25778f027856d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2b8568abe563-0296IbnMuctazz.Badic.Shamela0011661.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0303Nasai.SunanSughra.JK000130.citation-tasks.json",
+   "bytes": 3440318,
+   "sha256": "0db3c0f77309677b7c54973095b25ecb216c7ebd07e0333b57486caca1d7251e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0db3c0f77309-0303Nasai.SunanSughra.JK000130.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365.citation-tasks.json",
-   "bytes": 2426421,
-   "sha256": "57c7de8da6bdb4241b8f6f5e17186559efa4c7c24acb34ee0e04dee3a8ab5b4f",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/57c7de8da6bd-0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365.citation-tasks.json.gz"
+   "bytes": 2381147,
+   "sha256": "5286b9477810781a5be4cc49cc6459b3e9235e8f3417309fc44615564878f702",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5286b9477810-0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0322IbnTabataba.CiyarShicr.Shamela0006911.citation-tasks.json",
-   "bytes": 298383,
-   "sha256": "e636c10ed8a969232ea26c4163d42b0e3c2772373a3593e50423481786fe6ab7",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e636c10ed8a9-0322IbnTabataba.CiyarShicr.Shamela0006911.citation-tasks.json.gz"
+   "bytes": 276367,
+   "sha256": "726e68d5060867eb99b66145000d65890745a1e614cbb37bc6094473840dfe4e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/726e68d50608-0322IbnTabataba.CiyarShicr.Shamela0006911.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0328IbnCabdRabbih.CiqdFarid.Shamela0023789.citation-tasks.json",
-   "bytes": 6717698,
-   "sha256": "aa7f19bb007cb202758f5a1b4e5cf1ecbcf45aefd59d84ac0d2555becbebdf86",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/aa7f19bb007c-0328IbnCabdRabbih.CiqdFarid.Shamela0023789.citation-tasks.json.gz"
+   "bytes": 6421381,
+   "sha256": "c1d77c9b76eca66730a27b840c02f58df068bd8bad10db7cca9ab6800aa0a2af",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c1d77c9b76ec-0328IbnCabdRabbih.CiqdFarid.Shamela0023789.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0337QudamaIbnJacfar.NaqdShicr.Shamela0028181.citation-tasks.json",
-   "bytes": 290495,
-   "sha256": "18c1870e922966592e0bb7856148dd1158c4dbe2d44e0a310a98052b1572d93e",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/18c1870e9229-0337QudamaIbnJacfar.NaqdShicr.Shamela0028181.citation-tasks.json.gz"
+   "bytes": 278627,
+   "sha256": "b4696819f3ff032af648042233532142ab0f62e6f8e091db8d9569c8572a3df6",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b4696819f3ff-0337QudamaIbnJacfar.NaqdShicr.Shamela0028181.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0356AbuCaliQali.AmaliFiLugha.Shamela0009160.citation-tasks.json",
-   "bytes": 1928297,
-   "sha256": "2d7c7d2a347038df02733f6c07d62f89f7ab3fbb5b31b61d9383dd96bb5e4daf",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2d7c7d2a3470-0356AbuCaliQali.AmaliFiLugha.Shamela0009160.citation-tasks.json.gz"
+   "bytes": 1835172,
+   "sha256": "9e18353efc5717aa5c6feaab22f05a4e95774d68cc82c30c10a942258b69ec3d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9e18353efc57-0356AbuCaliQali.AmaliFiLugha.Shamela0009160.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0362AbuFarajIsbahani.Aghani.JK000927.citation-tasks.json",
-   "bytes": 17980163,
-   "sha256": "8ff51d938de4a3a8581ce04ac11efd2e05896f116199052132f7f19efa6fe7b5",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8ff51d938de4-0362AbuFarajIsbahani.Aghani.JK000927.citation-tasks.json.gz"
+   "bytes": 17132510,
+   "sha256": "efd07d9a7699133164c653a3365024436efcd44924a12bcda84e08914dabc097",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/efd07d9a7699-0362AbuFarajIsbahani.Aghani.JK000927.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0370AbuQasimAmidi.Muwazana.Shamela0026183.citation-tasks.json",
-   "bytes": 756684,
-   "sha256": "3c1eb1949be5ce5c202bc48b3a98c733c0cce0de46e99a7dbd13275311d1e328",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3c1eb1949be5-0370AbuQasimAmidi.Muwazana.Shamela0026183.citation-tasks.json.gz"
+   "bytes": 775279,
+   "sha256": "457cc933dcfa16dce722ba94081227101dc62d5de47a30e67ca07e238fec9120",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/457cc933dcfa-0370AbuQasimAmidi.Muwazana.Shamela0026183.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0384IbnCimranMarzubani.MucjamShucara.Shamela0026552.citation-tasks.json",
-   "bytes": 996011,
-   "sha256": "b00d9d13d63af9a1912d7950f75a19b158ef43f3abae65f9358fafc17e91cec5",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b00d9d13d63a-0384IbnCimranMarzubani.MucjamShucara.Shamela0026552.citation-tasks.json.gz"
+   "bytes": 921984,
+   "sha256": "66f4eddcd603064ad318e4635bad715f31c07935e4e25e8070865cf36f2e0ec0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/66f4eddcd603-0384IbnCimranMarzubani.MucjamShucara.Shamela0026552.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0384IbnCimranMarzubani.Muwashshah.Shamela0009427.citation-tasks.json",
-   "bytes": 1045304,
-   "sha256": "3957238e8a163fad6f29dd7ca57624a7eec936a67f27dde4283a1c1e1d9da6e0",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3957238e8a16-0384IbnCimranMarzubani.Muwashshah.Shamela0009427.citation-tasks.json.gz"
+   "bytes": 986731,
+   "sha256": "bfa3c15a272f7f7c8b8f8bd103396dd1ea7d176e1758743686e748308f54d34d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bfa3c15a272f-0384IbnCimranMarzubani.Muwashshah.Shamela0009427.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0392IbnCabdCazizJurjani.Wisata.JK010638.citation-tasks.json",
-   "bytes": 742206,
-   "sha256": "104206cd3067d9882b52e637a115eb097d938c910a8ddca3a1013fc70e902cdd",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/104206cd3067-0392IbnCabdCazizJurjani.Wisata.JK010638.citation-tasks.json.gz"
+   "bytes": 798464,
+   "sha256": "738df25ac1e87771a03482aac8ab5411d91e34d98007f9acfbeb928ee61f1440",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/738df25ac1e8-0392IbnCabdCazizJurjani.Wisata.JK010638.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0395AbuHilalCaskari.DiwanMacani.Shamela0006909.citation-tasks.json",
-   "bytes": 1789903,
-   "sha256": "681ebefd971dac0c570c3ac4b8a4d679d22c2790c60f4ddf7352c1ee533705ce",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/681ebefd971d-0395AbuHilalCaskari.DiwanMacani.Shamela0006909.citation-tasks.json.gz"
+   "bytes": 1660120,
+   "sha256": "595f5cdb9f45956088b04c5ab93f88958755efbc1115e3602786fdc6d60f78d0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/595f5cdb9f45-0395AbuHilalCaskari.DiwanMacani.Shamela0006909.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0395AbuHilalCaskari.Sinacatayn.Shamela0023787.citation-tasks.json",
-   "bytes": 1079046,
-   "sha256": "8a00b3846a1e7746cf7a9032fc83041f8d6764bb6de8540e224814bdda3493fa",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8a00b3846a1e-0395AbuHilalCaskari.Sinacatayn.Shamela0023787.citation-tasks.json.gz"
+   "bytes": 1026114,
+   "sha256": "88f008206d1153719b5d321f02eb105eeb0326e8f58db216dd82e317f5125a34",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/88f008206d11-0395AbuHilalCaskari.Sinacatayn.Shamela0023787.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0414AbuHayyanTawhidi.Imtac.Shamela0010521.citation-tasks.json",
-   "bytes": 1261799,
-   "sha256": "0b6efc2c8921cb2cf3c3fda91ff6da84a1e48f0394b352f06efa036ceca555d0",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0b6efc2c8921-0414AbuHayyanTawhidi.Imtac.Shamela0010521.citation-tasks.json.gz"
+   "bytes": 1221081,
+   "sha256": "e5c42cc67a248e96ff3cfb2b94c91c6215bbf0f07c8814f017f5915f7062bea3",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e5c42cc67a24-0414AbuHayyanTawhidi.Imtac.Shamela0010521.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0429AbuMansurThacalibi.MutanabbiWaMaLahu.Shamela0037032.citation-tasks.json",
-   "bytes": 240668,
-   "sha256": "94336f9aef09fcdb6cb1848a807079f28765275a1c5b5261cb41d56d6a775ef5",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/94336f9aef09-0429AbuMansurThacalibi.MutanabbiWaMaLahu.Shamela0037032.citation-tasks.json.gz"
+   "bytes": 248309,
+   "sha256": "f88c17e2852fbae6dd18335bb41284236a76199c1e756d8d11a96bb4198fa432",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f88c17e2852f-0429AbuMansurThacalibi.MutanabbiWaMaLahu.Shamela0037032.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0429AbuMansurThacalibi.YatimatDahr.Shamela0006743.citation-tasks.json",
-   "bytes": 4762548,
-   "sha256": "64f262f1568e30fded93aef80d8cc087ef527c55e744c3dfabdfb9a005811ad6",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/64f262f1568e-0429AbuMansurThacalibi.YatimatDahr.Shamela0006743.citation-tasks.json.gz"
+   "bytes": 4565099,
+   "sha256": "a3fb41fc2c498e8e39625f0ef7f5e579262844d06cf41820edae50cf9a5b1b14",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a3fb41fc2c49-0429AbuMansurThacalibi.YatimatDahr.Shamela0006743.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0458IbnSidaMursi.Mukhassas.Shamela0003590.citation-tasks.json",
-   "bytes": 9840461,
-   "sha256": "a26f6ba4bcb04beff4681b292184e3f9e4729acc83124216e50c5b298a776574",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a26f6ba4bcb0-0458IbnSidaMursi.Mukhassas.Shamela0003590.citation-tasks.json.gz"
+   "bytes": 9694978,
+   "sha256": "d4c0bfc1878c2c8ced4c09d5249c062673a584efc2217931d9a34389e6f772ae",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d4c0bfc1878c-0458IbnSidaMursi.Mukhassas.Shamela0003590.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0463IbnCabdBarr.BahjatMajalis.Shamela0000558.citation-tasks.json",
-   "bytes": 1714678,
-   "sha256": "fef48ef4d8ca644e1e8f5882348e967bdb945c330848beadc42a0bfbff45b8df",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fef48ef4d8ca-0463IbnCabdBarr.BahjatMajalis.Shamela0000558.citation-tasks.json.gz"
+   "bytes": 1573609,
+   "sha256": "84f3a8c32df8e22f0dc2042f6cdb74aa9b4e570cd0bd18f12b60c86aa25f5156",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/84f3a8c32df8-0463IbnCabdBarr.BahjatMajalis.Shamela0000558.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909.citation-tasks.json",
-   "bytes": 1615472,
-   "sha256": "0c4ad8ec4f09a134f20026d34a34e8127c6bf307f48e1310fd7091d3b7010575",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0c4ad8ec4f09-0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909.citation-tasks.json.gz"
+   "bytes": 1529016,
+   "sha256": "525d0b2e21812b8c0d1fe88fce5260906de35dc7c2994520a4d1245f5b2988b3",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/525d0b2e2181-0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0466IbnSinanKhafaji.SirrFasaha.Shamela0011239.citation-tasks.json",
-   "bytes": 659282,
-   "sha256": "d4cadf4b4b00b8bcb4f3e9741ea6c5b7a15d9b7da4bc385da1cf4b7ef57095ce",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d4cadf4b4b00-0466IbnSinanKhafaji.SirrFasaha.Shamela0011239.citation-tasks.json.gz"
+   "bytes": 628446,
+   "sha256": "57dd37d7e3ac232ae37362813eabbc8c6ac1f2334463ce19c986271a911b8791",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/57dd37d7e3ac-0466IbnSinanKhafaji.SirrFasaha.Shamela0011239.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0471CabdQahirJurjani.AsrarBalagha.Shamela0008187.citation-tasks.json",
-   "bytes": 853495,
-   "sha256": "bb3cfd333833ce2022f176b047331ca5526bee6fd8863f5be409997820046d7e",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bb3cfd333833-0471CabdQahirJurjani.AsrarBalagha.Shamela0008187.citation-tasks.json.gz"
+   "bytes": 828990,
+   "sha256": "7ed50a18e1036a3e9f24fd319a637cb206d29b855aa18b75039b8ce1c2e40134",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7ed50a18e103-0471CabdQahirJurjani.AsrarBalagha.Shamela0008187.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0471CabdQahirJurjani.DalailIcjaz.Shamela0012055.citation-tasks.json",
-   "bytes": 1419487,
-   "sha256": "3db66ae37a869fc477258d19c2cc3b824f15bb979592e73a5048b84793e6d9db",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3db66ae37a86-0471CabdQahirJurjani.DalailIcjaz.Shamela0012055.citation-tasks.json.gz"
+   "bytes": 1361172,
+   "sha256": "053bfa0cf4d7e18682bd6033918b59768e45404a0becc88659f2e2e2bf2992a0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/053bfa0cf4d7-0471CabdQahirJurjani.DalailIcjaz.Shamela0012055.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0626YaqutHamawi.MucjamBuldan.Shamela0023735.citation-tasks.json",
-   "bytes": 11638111,
-   "sha256": "cae8d1051e4d947ba68fee924fe3f4240860ff2906d768a1069c68ea0bd11173",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cae8d1051e4d-0626YaqutHamawi.MucjamBuldan.Shamela0023735.citation-tasks.json.gz"
+   "bytes": 11119960,
+   "sha256": "f3e6d60ec12ca11c85fe7c0495c7a3ea7b8ff5457d209297934efef55da35a9e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f3e6d60ec12c-0626YaqutHamawi.MucjamBuldan.Shamela0023735.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0637IbnAthirDiyaDin.MathalSair.Shamela0010551.citation-tasks.json",
-   "bytes": 2090950,
-   "sha256": "7abd11249c9f7b9efcd651cc4dac44ccf63f936db52f23aa1cc1c7e536d21f59",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7abd11249c9f-0637IbnAthirDiyaDin.MathalSair.Shamela0010551.citation-tasks.json.gz"
+   "bytes": 2049095,
+   "sha256": "473f8c45c6cb055e30d53de4fa4f75e54c27f65c548b88120fdc16b3e11a5b36",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/473f8c45c6cb-0637IbnAthirDiyaDin.MathalSair.Shamela0010551.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0681IbnKhallikan.WafayatAcyan.Shamela0001000.citation-tasks.json",
-   "bytes": 7361307,
-   "sha256": "d2da0cbfca8eb37b0721b3cdd16b8c3220827031690d591e232d02da23462f56",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d2da0cbfca8e-0681IbnKhallikan.WafayatAcyan.Shamela0001000.citation-tasks.json.gz"
+   "bytes": 7060792,
+   "sha256": "1371fea80ecb9fc359a440916a3c6a7c9fb1320ec8332bbcd11b66dd294c8b6b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1371fea80ecb-0681IbnKhallikan.WafayatAcyan.Shamela0001000.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904.citation-tasks.json",
-   "bytes": 1116340,
-   "sha256": "1dc64553b97841ed4bcc561e0d7273273ee78644d690c9cef8aa72426e08bdf4",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1dc64553b978-0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904.citation-tasks.json.gz"
+   "bytes": 1094238,
+   "sha256": "df0eb7d8c47ed608ddc0409615d2826a4a2f68f0d937b28e2e008cb875545f04",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/df0eb7d8c47e-0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0779IbnBattuta.Rihla.Shamela0011769.citation-tasks.json",
-   "bytes": 2131384,
-   "sha256": "0d9eeac57bd7a8b5e5a43df6d31424c599cec5e0069d6e7d814a79083c815cd3",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0d9eeac57bd7-0779IbnBattuta.Rihla.Shamela0011769.citation-tasks.json.gz"
+   "bytes": 2087634,
+   "sha256": "13cde205773fbb088c54187df6345027ea3e9519a4c04eaec33c12373998ec17",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/13cde205773f-0779IbnBattuta.Rihla.Shamela0011769.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0808IbnKhaldun.Tarikh.Shamela0012320.citation-tasks.json",
-   "bytes": 14932256,
-   "sha256": "b93cb40b91084ce23a208b7352bcec337b58bbc93bc33878fa86c9ee02583da6",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b93cb40b9108-0808IbnKhaldun.Tarikh.Shamela0012320.citation-tasks.json.gz"
+   "bytes": 14680837,
+   "sha256": "5cc5e7795d4ed2376f2075a920da2a30828e6f371c9a75e1b4c561eec432022c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5cc5e7795d4e-0808IbnKhaldun.Tarikh.Shamela0012320.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0911Suyuti.MuzhirFiCulumLugha.Shamela0006936.citation-tasks.json",
-   "bytes": 2126184,
-   "sha256": "fb68ac9e6aacd0c8fd215ef6fe3dca32680a3e14f28c0fce99547b2604213bd9",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fb68ac9e6aac-0911Suyuti.MuzhirFiCulumLugha.Shamela0006936.citation-tasks.json.gz"
+   "bytes": 2092174,
+   "sha256": "d1aa8a9dc32f3d4665be6a6b682144985e2bcb7599af3a654463c6e78753dc4d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d1aa8a9dc32f-0911Suyuti.MuzhirFiCulumLugha.Shamela0006936.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/0911Suyuti.SharhShawahidMughni.Sham19Y0017724.citation-tasks.json",
-   "bytes": 2137474,
-   "sha256": "5e941f26a57fca30398927972c51278a3662270d9702b25c852e2bfd4593b69e",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5e941f26a57f-0911Suyuti.SharhShawahidMughni.Sham19Y0017724.citation-tasks.json.gz"
+   "bytes": 2026606,
+   "sha256": "53c44e62427e85ba1a839265d68c57182843bc1b712c4881bf042bf1237d51c8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/53c44e62427e-0911Suyuti.SharhShawahidMughni.Sham19Y0017724.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732.citation-tasks.json",
-   "bytes": 11116206,
-   "sha256": "7f469d2cb575f10d6f2cb91598b430195d8e456ecd9640faee0a761e2d6f1515",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7f469d2cb575-1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732.citation-tasks.json.gz"
+   "bytes": 10765353,
+   "sha256": "961bbd7b13c0a5a18d84d1818b2d95c1be6a4194ed69b64117b8b26987fa0e80",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/961bbd7b13c0-1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966.citation-tasks.json",
-   "bytes": 6798997,
-   "sha256": "08d726d7db1623066c617ae194dbb3c61b9ebc1d02ea79adf231948ee893b131",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/08d726d7db16-1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966.citation-tasks.json.gz"
+   "bytes": 6523476,
+   "sha256": "5df393bf5da53628b465bc585845ef115022e1eb73b71782e43f438d6bd64b89",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5df393bf5da5-1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966.citation-tasks.json.gz"
   },
   {
    "path": "data/dictionaries/asas/tasks-01.json",
@@ -1221,9 +1269,9 @@
   },
   {
    "path": "data/openiti/0173SayyidHimyari.Diwan.ShamAY0037888.meter-tasks.json",
-   "bytes": 1129868,
-   "sha256": "4f34e18321862252df9d562c5dfad26f0eb6a922b14864f66f902ec71ccf9c85",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4f34e1832186-0173SayyidHimyari.Diwan.ShamAY0037888.meter-tasks.json.gz"
+   "bytes": 1125550,
+   "sha256": "553c48e9c9f4c3fd50f72ddd0bb72337f5ab1c466fd4f4377b440aa4a74f880d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/553c48e9c9f4-0173SayyidHimyari.Diwan.ShamAY0037888.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0180AbuShamaqmaq.Diwan.JK007542.meter-tasks.json",
@@ -1461,9 +1509,9 @@
   },
   {
    "path": "data/openiti/0436SharifMurtada.Diwan.ShamAY0037891.meter-tasks.json",
-   "bytes": 7654618,
-   "sha256": "4c8170eeba78d17bbb36a51278e36f685971a1b568743bad12d9608c2decb073",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4c8170eeba78-0436SharifMurtada.Diwan.ShamAY0037891.meter-tasks.json.gz"
+   "bytes": 7653863,
+   "sha256": "8c98286095714dd1a9d22e840d7e91b56567f07fbddfaee2a732291450683340",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8c9828609571-0436SharifMurtada.Diwan.ShamAY0037891.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0449AbuCalaMacarri.Diwan.JK007580.meter-tasks.json",

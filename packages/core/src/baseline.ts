@@ -3,7 +3,7 @@
 // What it finds is recorded with no points; agents score on what it leaves.
 
 import { matchKey } from "./normalize.ts";
-import { MIN_WORDS, type CitationClaim } from "./citation.ts";
+import { MIN_WORDS, isFormula, halfLineWords, poemSpanOk, type CitationClaim } from "./citation.ts";
 
 export interface RefText { id: string; text: string }
 export interface Word { key: string; start: number; end: number }
@@ -30,13 +30,22 @@ export class RefIndex {
   readonly ids: string[] = [];
   readonly keys: string[] = [];
   readonly words: string[][] = [];
+  /**
+   * The fewest words a match must run to count. A line of poetry is quoted at least a whole half-line: four
+   * words inside a verse («رسول الله صلى الله») are a common phrase, not a quotation of it. The Quran keeps
+   * MIN_WORDS, since it is quoted in short phrases.
+   */
+  readonly need: number[] = [];
+  readonly texts: string[] = [];
   private grams = new Map<string, number[]>(); // gram -> [ref, pos, ref, pos, ...]
 
   constructor(refs: Iterable<RefText>) {
     for (const r of refs) {
       const key = matchKey(r.text), w = key.split(" ");
       const n = this.ids.length;
-      this.ids.push(r.id); this.keys.push(key); this.words.push(w);
+      const halves = r.text.split("…").map((h) => matchKey(h).split(" ").filter(Boolean).length).filter((x) => x > 0);
+      this.need.push(kindOf(r.id) === "poem" && halves.length ? halfLineWords(r.text) : MIN_WORDS);
+      this.ids.push(r.id); this.keys.push(key); this.words.push(w); this.texts.push(r.text);
       for (let p = 0; p + MIN_WORDS <= w.length; p++) {
         const g = w.slice(p, p + MIN_WORDS).join(" ");
         const list = this.grams.get(g);
@@ -48,6 +57,7 @@ export class RefIndex {
   get size() { return this.ids.length; }
   hits(gram: string): number[] { return this.grams.get(gram) ?? []; }
 }
+
 
 /**
  * Exact quotations in a text, left to right, never overlapping. Each is as long as the longest
@@ -62,12 +72,14 @@ export function findExact(text: string, index: RefIndex): CitationClaim[] {
       const rw = index.words[hits[h]], p = hits[h + 1];
       let k = MIN_WORDS;
       while (i + k < ws.length && p + k < rw.length && ws[i + k].key === rw[p + k]) k++;
-      if (k > best) best = k;
+      if (k >= index.need[hits[h]] && k > best) best = k;
     }
     if (!best) { i++; continue; }
     const spanKey = ws.slice(i, i + best).map((w) => w.key).join(" ");
+    if (isFormula(spanKey)) { i += best; continue; }
     const refs = [...new Set(Array.from({ length: hits.length / 2 }, (_, j) => hits[2 * j])
-      .filter((r) => containsWords(index.keys[r], spanKey)).map((r) => index.ids[r]))].sort();
+      .filter((r) => best >= index.need[r] && containsWords(index.keys[r], spanKey) && (kindOf(index.ids[r]) !== "poem" || !index.texts[r].includes("…") || poemSpanOk(spanKey, index.texts[r]))).map((r) => index.ids[r]))].sort();
+    if (!refs.length) { i += best; continue; }
     out.push({ start: ws[i].start, end: ws[i + best - 1].end, kind: refs.some((r) => kindOf(r) === "quran") ? "quran" : kindOf(refs[0]), refs });
     i += best;
   }

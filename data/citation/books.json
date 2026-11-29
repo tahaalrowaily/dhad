@@ -1,39 +1,325 @@
 [
- { "repo": "0275AH", "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Shamela0010614-ara1.completed", "title": "البيان والتبيين", "author": "الجاحظ", "short": "البيان والتبيين للجاحظ" },
- { "repo": "0300AH", "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505-ara1.mARkdown", "title": "الكامل في اللغة والأدب", "author": "المبرد", "short": "الكامل للمبرد" },
- { "repo": "0300AH", "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.CuyunAkhbar/0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790-ara1.completed", "title": "عيون الأخبار", "author": "ابن قتيبة", "short": "عيون الأخبار لابن قتيبة" },
- { "repo": "0300AH", "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.ShicrWaShucara/0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785-ara1.mARkdown", "title": "الشعر والشعراء", "author": "ابن قتيبة", "short": "الشعر والشعراء لابن قتيبة" },
- { "repo": "0250AH", "path": "data/0231IbnSallamJumahi/0231IbnSallamJumahi.TabaqatFuhulShucara/0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296-ara1.mARkdown", "title": "طبقات فحول الشعراء", "author": "ابن سلام الجمحي", "short": "طبقات فحول الشعراء لابن سلام" },
- { "repo": "0350AH", "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.Shamela0023789-ara1.completed", "title": "العقد الفريد", "author": "ابن عبد ربه", "short": "العقد الفريد لابن عبد ربه" },
- { "repo": "0350AH", "path": "data/0337QudamaIbnJacfar/0337QudamaIbnJacfar.NaqdShicr/0337QudamaIbnJacfar.NaqdShicr.Shamela0028181-ara1", "title": "نقد الشعر", "author": "قدامة بن جعفر", "short": "نقد الشعر لقدامة" },
- { "repo": "0325AH", "path": "data/0322IbnTabataba/0322IbnTabataba.CiyarShicr/0322IbnTabataba.CiyarShicr.Shamela0006911-ara1.completed", "title": "عيار الشعر", "author": "ابن طباطبا", "short": "عيار الشعر لابن طباطبا" },
- { "repo": "0375AH", "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.Shamela0009160-ara1", "title": "الأمالي", "author": "أبو علي القالي", "short": "أمالي القالي" },
- { "repo": "0375AH", "path": "data/0362AbuFarajIsbahani/0362AbuFarajIsbahani.Aghani/0362AbuFarajIsbahani.Aghani.JK000927-ara1.completed", "title": "الأغاني", "author": "أبو الفرج الأصفهاني", "short": "الأغاني لأبي الفرج" },
- { "repo": "0400AH", "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.Muwashshah/0384IbnCimranMarzubani.Muwashshah.Shamela0009427-ara1.completed", "title": "الموشح في مآخذ العلماء على الشعراء", "author": "المرزباني", "short": "الموشح للمرزباني" },
- { "repo": "0400AH", "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.MucjamShucara/0384IbnCimranMarzubani.MucjamShucara.Shamela0026552-ara1.completed", "title": "معجم الشعراء", "author": "المرزباني", "short": "معجم الشعراء للمرزباني" },
- { "repo": "0400AH", "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.Sinacatayn/0395AbuHilalCaskari.Sinacatayn.Shamela0023787-ara1", "title": "الصناعتين", "author": "أبو هلال العسكري", "short": "الصناعتين للعسكري" },
- { "repo": "0400AH", "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1.completed", "title": "ديوان المعاني", "author": "أبو هلال العسكري", "short": "ديوان المعاني للعسكري" },
- { "repo": "0450AH", "path": "data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.YatimatDahr/0429AbuMansurThacalibi.YatimatDahr.Shamela0006743-ara1.mARkdown", "title": "يتيمة الدهر", "author": "الثعالبي", "short": "يتيمة الدهر للثعالبي" },
- { "repo": "0475AH", "path": "data/0463IbnRashiqQayrawani/0463IbnRashiqQayrawani.CumdaFiMahasinShicr/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909-ara1", "title": "العمدة في محاسن الشعر وآدابه", "author": "ابن رشيق القيرواني", "short": "العمدة لابن رشيق" },
- { "repo": "0475AH", "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0012055-ara1", "title": "دلائل الإعجاز", "author": "عبد القاهر الجرجاني", "short": "دلائل الإعجاز للجرجاني" },
- { "repo": "0475AH", "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.AsrarBalagha/0471CabdQahirJurjani.AsrarBalagha.Shamela0008187-ara1", "title": "أسرار البلاغة", "author": "عبد القاهر الجرجاني", "short": "أسرار البلاغة للجرجاني" },
- { "repo": "0650AH", "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.Shamela0010551-ara1.mARkdown", "title": "المثل السائر في أدب الكاتب والشاعر", "author": "ضياء الدين ابن الأثير", "short": "المثل السائر لابن الأثير" },
- { "repo": "0200AH", "path": "data/0180Sibawayhi/0180Sibawayhi.KitabSibawayhi/0180Sibawayhi.KitabSibawayhi.Shamela0023018-ara1.mARkdown", "title": "الكتاب", "author": "سيبويه", "short": "كتاب سيبويه" },
- { "repo": "0275AH", "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.Shamela0023775-ara1.completed", "title": "الحيوان", "author": "الجاحظ", "short": "الحيوان للجاحظ" },
- { "repo": "0275AH", "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.Shamela0010501-ara1.mARkdown", "title": "البخلاء", "author": "الجاحظ", "short": "البخلاء للجاحظ" },
- { "repo": "0300AH", "path": "data/0296IbnMuctazz/0296IbnMuctazz.Badic/0296IbnMuctazz.Badic.Shamela0011661-ara1.completed", "title": "البديع", "author": "ابن المعتز", "short": "البديع لابن المعتز" },
- { "repo": "0325AH", "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365-ara1", "title": "الأصول في النحو", "author": "ابن السراج", "short": "الأصول لابن السراج" },
- { "repo": "0425AH", "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.Shamela0010521-ara1.mARkdown", "title": "الإمتاع والمؤانسة", "author": "أبو حيان التوحيدي", "short": "الإمتاع والمؤانسة للتوحيدي" },
- { "repo": "0475AH", "path": "data/0458IbnSidaMursi/0458IbnSidaMursi.Mukhassas/0458IbnSidaMursi.Mukhassas.Shamela0003590-ara1", "title": "المخصص", "author": "ابن سيده", "short": "المخصص لابن سيده" },
- { "repo": "0475AH", "path": "data/0463IbnCabdBarr/0463IbnCabdBarr.BahjatMajalis/0463IbnCabdBarr.BahjatMajalis.Shamela0000558-ara1", "title": "بهجة المجالس وأنس المجالس", "author": "ابن عبد البر", "short": "بهجة المجالس لابن عبد البر" },
- { "repo": "0475AH", "path": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.Shamela0011239-ara1", "title": "سر الفصاحة", "author": "ابن سنان الخفاجي", "short": "سر الفصاحة لابن سنان" },
- { "repo": "0650AH", "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Shamela0023735-ara1.mARkdown", "title": "معجم البلدان", "author": "ياقوت الحموي", "short": "معجم البلدان لياقوت" },
- { "repo": "0700AH", "path": "data/0681IbnKhallikan/0681IbnKhallikan.WafayatAcyan/0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1.mARkdown", "title": "وفيات الأعيان", "author": "ابن خلكان", "short": "وفيات الأعيان لابن خلكان" },
- { "repo": "0775AH", "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904-ara1", "title": "شرح ابن عقيل على ألفية ابن مالك", "author": "ابن عقيل", "short": "شرح ابن عقيل" },
- { "repo": "0800AH", "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Shamela0011769-ara1.completed", "title": "رحلة ابن بطوطة", "author": "ابن بطوطة", "short": "رحلة ابن بطوطة" },
- { "repo": "0825AH", "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.Shamela0012320-ara1.mARkdown", "title": "تاريخ ابن خلدون (ومعه المقدمة)", "author": "ابن خلدون", "short": "تاريخ ابن خلدون" },
- { "repo": "0925AH", "path": "data/0911Suyuti/0911Suyuti.MuzhirFiCulumLugha/0911Suyuti.MuzhirFiCulumLugha.Shamela0006936-ara1", "title": "المزهر في علوم اللغة", "author": "السيوطي", "short": "المزهر للسيوطي" },
- { "repo": "0925AH", "path": "data/0911Suyuti/0911Suyuti.SharhShawahidMughni/0911Suyuti.SharhShawahidMughni.Sham19Y0017724-ara1", "title": "شرح شواهد المغني", "author": "السيوطي", "short": "شرح شواهد المغني للسيوطي" },
- { "repo": "1100AH", "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732-ara1", "title": "خزانة الأدب", "author": "عبد القادر البغدادي", "short": "خزانة الأدب للبغدادي" },
- { "repo": "1100AH", "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.SharhAbyatMughni/1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966-ara1", "title": "شرح أبيات مغني اللبيب", "author": "عبد القادر البغدادي", "short": "شرح أبيات المغني للبغدادي" }
+ {
+  "repo": "0275AH",
+  "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Shamela0010614-ara1.completed",
+  "title": "البيان والتبيين",
+  "author": "الجاحظ",
+  "short": "البيان والتبيين للجاحظ"
+ },
+ {
+  "repo": "0300AH",
+  "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505-ara1.mARkdown",
+  "title": "الكامل في اللغة والأدب",
+  "author": "المبرد",
+  "short": "الكامل للمبرد"
+ },
+ {
+  "repo": "0300AH",
+  "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.CuyunAkhbar/0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790-ara1.completed",
+  "title": "عيون الأخبار",
+  "author": "ابن قتيبة",
+  "short": "عيون الأخبار لابن قتيبة"
+ },
+ {
+  "repo": "0300AH",
+  "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.ShicrWaShucara/0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785-ara1.mARkdown",
+  "title": "الشعر والشعراء",
+  "author": "ابن قتيبة",
+  "short": "الشعر والشعراء لابن قتيبة"
+ },
+ {
+  "repo": "0250AH",
+  "path": "data/0231IbnSallamJumahi/0231IbnSallamJumahi.TabaqatFuhulShucara/0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296-ara1.mARkdown",
+  "title": "طبقات فحول الشعراء",
+  "author": "ابن سلام الجمحي",
+  "short": "طبقات فحول الشعراء لابن سلام"
+ },
+ {
+  "repo": "0350AH",
+  "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.Shamela0023789-ara1.completed",
+  "title": "العقد الفريد",
+  "author": "ابن عبد ربه",
+  "short": "العقد الفريد لابن عبد ربه"
+ },
+ {
+  "repo": "0350AH",
+  "path": "data/0337QudamaIbnJacfar/0337QudamaIbnJacfar.NaqdShicr/0337QudamaIbnJacfar.NaqdShicr.Shamela0028181-ara1",
+  "title": "نقد الشعر",
+  "author": "قدامة بن جعفر",
+  "short": "نقد الشعر لقدامة"
+ },
+ {
+  "repo": "0325AH",
+  "path": "data/0322IbnTabataba/0322IbnTabataba.CiyarShicr/0322IbnTabataba.CiyarShicr.Shamela0006911-ara1.completed",
+  "title": "عيار الشعر",
+  "author": "ابن طباطبا",
+  "short": "عيار الشعر لابن طباطبا"
+ },
+ {
+  "repo": "0375AH",
+  "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.Shamela0009160-ara1",
+  "title": "الأمالي",
+  "author": "أبو علي القالي",
+  "short": "أمالي القالي"
+ },
+ {
+  "repo": "0375AH",
+  "path": "data/0362AbuFarajIsbahani/0362AbuFarajIsbahani.Aghani/0362AbuFarajIsbahani.Aghani.JK000927-ara1.completed",
+  "title": "الأغاني",
+  "author": "أبو الفرج الأصفهاني",
+  "short": "الأغاني لأبي الفرج"
+ },
+ {
+  "repo": "0400AH",
+  "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.Muwashshah/0384IbnCimranMarzubani.Muwashshah.Shamela0009427-ara1.completed",
+  "title": "الموشح في مآخذ العلماء على الشعراء",
+  "author": "المرزباني",
+  "short": "الموشح للمرزباني"
+ },
+ {
+  "repo": "0400AH",
+  "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.MucjamShucara/0384IbnCimranMarzubani.MucjamShucara.Shamela0026552-ara1.completed",
+  "title": "معجم الشعراء",
+  "author": "المرزباني",
+  "short": "معجم الشعراء للمرزباني"
+ },
+ {
+  "repo": "0400AH",
+  "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.Sinacatayn/0395AbuHilalCaskari.Sinacatayn.Shamela0023787-ara1",
+  "title": "الصناعتين",
+  "author": "أبو هلال العسكري",
+  "short": "الصناعتين للعسكري"
+ },
+ {
+  "repo": "0400AH",
+  "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1.completed",
+  "title": "ديوان المعاني",
+  "author": "أبو هلال العسكري",
+  "short": "ديوان المعاني للعسكري"
+ },
+ {
+  "repo": "0450AH",
+  "path": "data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.YatimatDahr/0429AbuMansurThacalibi.YatimatDahr.Shamela0006743-ara1.mARkdown",
+  "title": "يتيمة الدهر",
+  "author": "الثعالبي",
+  "short": "يتيمة الدهر للثعالبي"
+ },
+ {
+  "repo": "0475AH",
+  "path": "data/0463IbnRashiqQayrawani/0463IbnRashiqQayrawani.CumdaFiMahasinShicr/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909-ara1",
+  "title": "العمدة في محاسن الشعر وآدابه",
+  "author": "ابن رشيق القيرواني",
+  "short": "العمدة لابن رشيق"
+ },
+ {
+  "repo": "0475AH",
+  "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0012055-ara1",
+  "title": "دلائل الإعجاز",
+  "author": "عبد القاهر الجرجاني",
+  "short": "دلائل الإعجاز للجرجاني"
+ },
+ {
+  "repo": "0475AH",
+  "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.AsrarBalagha/0471CabdQahirJurjani.AsrarBalagha.Shamela0008187-ara1",
+  "title": "أسرار البلاغة",
+  "author": "عبد القاهر الجرجاني",
+  "short": "أسرار البلاغة للجرجاني"
+ },
+ {
+  "repo": "0650AH",
+  "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.Shamela0010551-ara1.mARkdown",
+  "title": "المثل السائر في أدب الكاتب والشاعر",
+  "author": "ضياء الدين ابن الأثير",
+  "short": "المثل السائر لابن الأثير"
+ },
+ {
+  "repo": "0200AH",
+  "path": "data/0180Sibawayhi/0180Sibawayhi.KitabSibawayhi/0180Sibawayhi.KitabSibawayhi.Shamela0023018-ara1.mARkdown",
+  "title": "الكتاب",
+  "author": "سيبويه",
+  "short": "كتاب سيبويه"
+ },
+ {
+  "repo": "0275AH",
+  "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.Shamela0023775-ara1.completed",
+  "title": "الحيوان",
+  "author": "الجاحظ",
+  "short": "الحيوان للجاحظ"
+ },
+ {
+  "repo": "0275AH",
+  "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.Shamela0010501-ara1.mARkdown",
+  "title": "البخلاء",
+  "author": "الجاحظ",
+  "short": "البخلاء للجاحظ"
+ },
+ {
+  "repo": "0300AH",
+  "path": "data/0296IbnMuctazz/0296IbnMuctazz.Badic/0296IbnMuctazz.Badic.Shamela0011661-ara1.completed",
+  "title": "البديع",
+  "author": "ابن المعتز",
+  "short": "البديع لابن المعتز"
+ },
+ {
+  "repo": "0325AH",
+  "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365-ara1",
+  "title": "الأصول في النحو",
+  "author": "ابن السراج",
+  "short": "الأصول لابن السراج"
+ },
+ {
+  "repo": "0425AH",
+  "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.Shamela0010521-ara1.mARkdown",
+  "title": "الإمتاع والمؤانسة",
+  "author": "أبو حيان التوحيدي",
+  "short": "الإمتاع والمؤانسة للتوحيدي"
+ },
+ {
+  "repo": "0475AH",
+  "path": "data/0458IbnSidaMursi/0458IbnSidaMursi.Mukhassas/0458IbnSidaMursi.Mukhassas.Shamela0003590-ara1",
+  "title": "المخصص",
+  "author": "ابن سيده",
+  "short": "المخصص لابن سيده"
+ },
+ {
+  "repo": "0475AH",
+  "path": "data/0463IbnCabdBarr/0463IbnCabdBarr.BahjatMajalis/0463IbnCabdBarr.BahjatMajalis.Shamela0000558-ara1",
+  "title": "بهجة المجالس وأنس المجالس",
+  "author": "ابن عبد البر",
+  "short": "بهجة المجالس لابن عبد البر"
+ },
+ {
+  "repo": "0475AH",
+  "path": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.Shamela0011239-ara1",
+  "title": "سر الفصاحة",
+  "author": "ابن سنان الخفاجي",
+  "short": "سر الفصاحة لابن سنان"
+ },
+ {
+  "repo": "0650AH",
+  "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Shamela0023735-ara1.mARkdown",
+  "title": "معجم البلدان",
+  "author": "ياقوت الحموي",
+  "short": "معجم البلدان لياقوت"
+ },
+ {
+  "repo": "0700AH",
+  "path": "data/0681IbnKhallikan/0681IbnKhallikan.WafayatAcyan/0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1.mARkdown",
+  "title": "وفيات الأعيان",
+  "author": "ابن خلكان",
+  "short": "وفيات الأعيان لابن خلكان"
+ },
+ {
+  "repo": "0775AH",
+  "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904-ara1",
+  "title": "شرح ابن عقيل على ألفية ابن مالك",
+  "author": "ابن عقيل",
+  "short": "شرح ابن عقيل"
+ },
+ {
+  "repo": "0800AH",
+  "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Shamela0011769-ara1.completed",
+  "title": "رحلة ابن بطوطة",
+  "author": "ابن بطوطة",
+  "short": "رحلة ابن بطوطة"
+ },
+ {
+  "repo": "0825AH",
+  "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.Shamela0012320-ara1.mARkdown",
+  "title": "تاريخ ابن خلدون (ومعه المقدمة)",
+  "author": "ابن خلدون",
+  "short": "تاريخ ابن خلدون"
+ },
+ {
+  "repo": "0925AH",
+  "path": "data/0911Suyuti/0911Suyuti.MuzhirFiCulumLugha/0911Suyuti.MuzhirFiCulumLugha.Shamela0006936-ara1",
+  "title": "المزهر في علوم اللغة",
+  "author": "السيوطي",
+  "short": "المزهر للسيوطي"
+ },
+ {
+  "repo": "0925AH",
+  "path": "data/0911Suyuti/0911Suyuti.SharhShawahidMughni/0911Suyuti.SharhShawahidMughni.Sham19Y0017724-ara1",
+  "title": "شرح شواهد المغني",
+  "author": "السيوطي",
+  "short": "شرح شواهد المغني للسيوطي"
+ },
+ {
+  "repo": "1100AH",
+  "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732-ara1",
+  "title": "خزانة الأدب",
+  "author": "عبد القادر البغدادي",
+  "short": "خزانة الأدب للبغدادي"
+ },
+ {
+  "repo": "1100AH",
+  "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.SharhAbyatMughni/1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966-ara1",
+  "title": "شرح أبيات مغني اللبيب",
+  "author": "عبد القادر البغدادي",
+  "short": "شرح أبيات المغني للبغدادي"
+ },
+ {
+  "repo": "0275AH",
+  "path": "data/0256Bukhari/0256Bukhari.Sahih/0256Bukhari.Sahih.JK000110-ara1.completed",
+  "title": "صحيح البخاري",
+  "author": "البخاري",
+  "short": "صحيح البخاري",
+  "hadith": true
+ },
+ {
+  "repo": "0275AH",
+  "path": "data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.JK000109-ara1",
+  "title": "صحيح مسلم",
+  "author": "مسلم بن الحجاج",
+  "short": "صحيح مسلم",
+  "hadith": true
+ },
+ {
+  "repo": "0275AH",
+  "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.JK000142-ara1",
+  "title": "سنن أبي داود",
+  "author": "أبو داود السجستاني",
+  "short": "سنن أبي داود",
+  "hadith": true
+ },
+ {
+  "repo": "0300AH",
+  "path": "data/0279Tirmidhi/0279Tirmidhi.Sunan/0279Tirmidhi.Sunan.JK000140-ara1.completed",
+  "title": "سنن الترمذي",
+  "author": "الترمذي",
+  "short": "سنن الترمذي",
+  "hadith": true
+ },
+ {
+  "repo": "0325AH",
+  "path": "data/0303Nasai/0303Nasai.SunanSughra/0303Nasai.SunanSughra.JK000130-ara1.mARkdown",
+  "title": "سنن النسائي (المجتبى)",
+  "author": "النسائي",
+  "short": "سنن النسائي",
+  "hadith": true
+ },
+ {
+  "repo": "0275AH",
+  "path": "data/0273IbnMaja/0273IbnMaja.Sunan/0273IbnMaja.Sunan.JK000141-ara1",
+  "title": "سنن ابن ماجه",
+  "author": "ابن ماجه",
+  "short": "سنن ابن ماجه",
+  "hadith": true
+ },
+ {
+  "repo": "0200AH",
+  "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.JK000466-ara1",
+  "title": "الموطأ",
+  "author": "مالك بن أنس",
+  "short": "موطأ مالك",
+  "hadith": true
+ },
+ {
+  "repo": "0250AH",
+  "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.JK000145-ara2",
+  "title": "المسند",
+  "author": "أحمد بن حنبل",
+  "short": "مسند أحمد",
+  "hadith": true
+ }
 ]

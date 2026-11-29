@@ -14,7 +14,9 @@ import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 function localRefs(): Map<string, string> {
   const root = new URL("../../../", import.meta.url);
   const at = (p: string) => decodeURIComponent(new URL(p, root).pathname).replace(/^\/([A-Za-z]:)/, "$1");
-  return new Map([...loadQuran(at("data/references/quran-simple-clean.txt")), ...loadPoems(at("data/openiti"))].map((r) => [r.id, r.text]));
+  const poems = loadPoems(at("data/openiti"));
+  if (!poems.length) console.error("No diwan lines here yet: run «node tools/data-files.ts fetch data/openiti» once (the task files live in GitHub releases).");
+  return new Map([...loadQuran(at("data/references/quran-simple-clean.txt")), ...poems].map((r) => [r.id, r.text]));
 }
 
 const API = (process.env.DHAD_API ?? "https://dhad.pages.dev").replace(/\/$/, "");

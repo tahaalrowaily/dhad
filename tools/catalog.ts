@@ -14,12 +14,14 @@ const baseOf = (path: string) => path.split("/").pop()!.replace(/\.(completed|mA
 
 export function catalog(root = "."): Work[] {
   const out: Work[] = [];
+  // Fixes to a file's own header (a wrong author's year, a collection's year): data/openiti/corrections.json.
+  const fixes: Record<string, { died?: number }> = existsSync(join(root, "data/openiti/corrections.json")) ? read(join(root, "data/openiti/corrections.json")) : {};
   const dir = (d: string) => (existsSync(join(root, d)) ? readdirSync(join(root, d)).sort() : []);
   for (const f of dir("data/openiti").filter((f) => f.endsWith(".meter-tasks.json"))) {
     const base = f.replace(".meter-tasks.json", ""), tasks = read(join(root, "data/openiti", f)).tasks as any[];
     if (!tasks.length) continue;
     const poems = new Set(tasks.map((t) => t.id.replace(/-c\d+$/, ""))).size;
-    out.push({ id: base, kind: "diwan", title: String(tasks[0].poem.title).split("، القصيدة")[0], author: tasks[0].poem.poet, died: diedOf(base),
+    out.push({ id: base, kind: "diwan", title: String(tasks[0].poem.title).split("، القصيدة")[0], author: tasks[0].poem.poet, died: fixes[base]?.died ?? diedOf(base),
       size: poems, unit: "poem", lines: tasks.reduce((n, t) => n + t.lines.length, 0), href: `/browse.html?c=${encodeURIComponent(base)}` });
   }
   for (const f of dir("data/citation").filter((f) => f.endsWith(".citation-tasks.json"))) {

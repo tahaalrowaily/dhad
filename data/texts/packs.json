@@ -502,5 +502,59 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-3/texts-0084.jsonl",
   "bytes": 2474250,
   "sha256": "2685f278dfc7561225f7a8df836f64fbd98aab59eee1a8cd8bd53c55b11626d4"
+ },
+ {
+  "id": 85,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-4/texts-0085.jsonl",
+  "bytes": 3999766,
+  "sha256": "801ce170e89c562c80191b23731f49cbd7de386617c596bc812d102830c8be2e"
+ },
+ {
+  "id": 86,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-4/texts-0086.jsonl",
+  "bytes": 3999241,
+  "sha256": "82c57537633b8422cae6ecae2345da6d83b7ee66fd4f77085ba590a64bafb2cb"
+ },
+ {
+  "id": 87,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-4/texts-0087.jsonl",
+  "bytes": 3998962,
+  "sha256": "b58068af175a37d1686995f9bc95bfab574b58d1145f1108ea13f48900e95888"
+ },
+ {
+  "id": 88,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-4/texts-0088.jsonl",
+  "bytes": 3999278,
+  "sha256": "7e9f583fdc52f19a6120884d42bbdfb6cf547ab33aac92baec5cf3e525b4571a"
+ },
+ {
+  "id": 89,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-4/texts-0089.jsonl",
+  "bytes": 3999937,
+  "sha256": "7e0d8811663c3a7dd6f2c359c0cfb7129363defadfc6bff7bdefa224aab1e026"
+ },
+ {
+  "id": 90,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-4/texts-0090.jsonl",
+  "bytes": 2217368,
+  "sha256": "878b1a177a70ddedb645d327c62c28cde945f31135a7d8105c34447052c066c1"
+ },
+ {
+  "id": 91,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-5/texts-0091.jsonl",
+  "bytes": 3999358,
+  "sha256": "4f244ad2bca4fd306784e68ffba4bd7502ca6c641bfa3324506367da870f91a3"
+ },
+ {
+  "id": 92,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-5/texts-0092.jsonl",
+  "bytes": 3999943,
+  "sha256": "d0288194764e09c073b8a82fb95d4d844e02b02cbc3c2b572eec062403ccc943"
+ },
+ {
+  "id": 93,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-5/texts-0093.jsonl",
+  "bytes": 1353747,
+  "sha256": "6f4dd7f32ef8d26e0fd37f13b0d7372073f21be864bc800004e6173c3dc46915"
  }
 ]

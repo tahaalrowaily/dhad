@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Download the diwans' lines (task files live in releases, data/files.json)
+        run: node tools/data-files.ts fetch data/openiti
       - name: Check every accepted result again
         run: node tools/recheck.ts --api https://dhad.pages.dev --out data/results/RECHECK.md
       - name: Commit the report if it changed

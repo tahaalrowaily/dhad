@@ -10,6 +10,7 @@
 
 import { readFileSync } from "node:fs";
 import { matchKey } from "../packages/core/src/index.ts";
+import { toStandard } from "./verse-layouts.ts";
 
 export interface Line { n: number; sadr: string; ajuz: string }
 export interface Options { repo: string; commit: string; path: string; poet: string; title: string; license: string; chunk: number }
@@ -120,8 +121,8 @@ if (import.meta.main) {
   const a = (n: string, d?: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
   const file = process.argv[2];
   const need = (n: string) => a(n) ?? (console.error(`missing ${n}`), process.exit(1));
-  if (!file) { console.error("usage: node tools/openiti-meter-tasks.ts <file> --repo --commit --path --poet --title --license [--chunk 10]"); process.exit(1); }
-  const out = makeTasks(readFileSync(file, "utf8"), {
+  if (!file) { console.error("usage: node tools/openiti-meter-tasks.ts <file> --repo --commit --path --poet --title --license [--chunk 10] [--layout halves|sep]"); process.exit(1); }
+  const out = makeTasks(toStandard(readFileSync(file, "utf8"), a("--layout", "standard")!), {
     repo: need("--repo"), commit: need("--commit"), path: need("--path"), poet: need("--poet"),
     title: need("--title"), license: need("--license"), chunk: Number(a("--chunk", "10")),
   });

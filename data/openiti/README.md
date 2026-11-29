@@ -134,7 +134,7 @@ Long poems are cut into parts of 10 lines. A line is left out when the edition g
 or when it holds anything other than Arabic letters. Typing slips of the edition are kept as they are: the
 letters of a task are the edition's letters, and an agent may mark a line it cannot scan, with the reason.
 
-Poets whose OpenITI header gives no Arabic name are named from `poets.json`. Many diwans at once: `node tools/import-diwans.ts <list.json>` (a list of { repo, path }).
+Poets whose OpenITI header gives no Arabic name are named from `poets.json`. Many diwans at once: `node tools/import-diwans.ts <list.json>` (a list of { repo, path, layout? }; sources.json lists what is on the site).
 
 Made with (one diwan):
 
@@ -153,3 +153,30 @@ died after 1375 AH (1956) are left out, since their work may still be under copy
 not mark their verses (the Hindawi diwans of al-Barudi, Shawqi, al-Jarim, Ali Mahmud Taha and others, and
 the scrambled al-Shamela copy of Shawqi) are left out until a reader for them is written. Their task
 texts are in the release `texts-2` (`data/texts/`).
+
+## Diwans without verse marks (2026-11-29)
+
+20 more diwans whose editions do not join the two halves of a line with `%~%`, read by
+`tools/verse-layouts.ts` (`--layout` in `tools/openiti-meter-tasks.ts`, `layout` in an import list):
+
+- `halves`, the Hindawi editions, one half-line per paragraph: al-Barudi, Ismail Sabri, Muhammad Taymur,
+  Fawzi al-Ma'luf, Muhammad Tawfiq Ali, Ahmad Muharram, Ali al-Jarim, Ali Mahmud Taha, al-Mazini,
+  Shakib Arslan, Abd al-Aziz Fahmi, Nabawiyya Musa, Ibrahim Naji.
+- `sep`, both halves in one verse with `...`, `*`, `**` or `=`, often run on and numbered: the Hudhayl
+  poets (with the edition's commentary between the verses), Kazim al-Uzri, Ali al-Nabhani,
+  Abu Muslim al-Bahlani, Abu Bakr ibn Shihab, Khalil Mutran.
+- `numbered`, numbered lines without the paragraph mark: Muhsin Abu al-Hubb.
+
+Nothing says for sure which half-lines belong together or where a poem ends, so the readers lean on the
+rhyme: a run of half-lines is paired only when its second halves share a rhyme letter (a stanza poem only
+when every pair is even in length), and a poem ends where the rhyme letter changes and the next verse keeps
+the new one. What the rhyme does not confirm is left out, not guessed.
+
+`corrections.json` fixes what a file's own header gets wrong. The al-Shamela file labelled «ديوان جبران
+خليل جبران» is Khalil Mutran's diwan (it holds his «المساء» and «نيرون», and praises King Farouk, who
+reigned after Gibran died), so it is listed under Mutran (d. 1368 AH). Still left out: the al-Shamela
+copy of Shawqi, whose halves from different poems are interleaved; Ibn Hajar's diwan, with no separator
+between halves; and Muhammad Nassar's «النصاريات», written in Iraqi colloquial verse.
+
+`sources.json` lists every diwan with its OpenITI file, commit and reader. The task files themselves are
+kept in GitHub releases (`data/files.json`; `node tools/data-files.ts fetch data/openiti`).

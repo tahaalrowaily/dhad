@@ -1,7 +1,8 @@
 name: monthly-release
 
-# On the 1st of each month: a GitHub Release with the accepted results and the task files,
-# so each month's data has a fixed, citable download. (Zenodo can mint a DOI for each release
+# On the 1st of each month: a GitHub Release with the accepted results and the list of task files
+# (data/files.json: each file's fixed release address and SHA-256), so each month's data has a fixed,
+# citable download. The task files themselves are already in the files-N releases and never change there. (Zenodo can mint a DOI for each release
 # once the repository is switched on at zenodo.org.)
 on:
   schedule:
@@ -21,7 +22,7 @@ jobs:
           TAG="data-$(date -u +%Y-%m)"
           mkdir -p dist
           tar -czf "dist/dhad-results-$TAG.tar.gz" data/results
-          tar -czf "dist/dhad-tasks-$TAG.tar.gz" data/openiti
+          cp data/files.json "dist/dhad-task-files-$TAG.json"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
       - name: Publish the release
         env:
@@ -31,5 +32,5 @@ jobs:
             gh release upload "$TAG" dist/* --clobber
           else
             gh release create "$TAG" dist/* --title "Data $TAG" \
-              --notes "Accepted results and task files for $TAG. Texts keep their source license (OpenITI: CC BY-NC-SA 4.0); code is MIT."
+              --notes "Accepted results for $TAG, and the list of the task files as they were (download them with: node tools/data-files.ts fetch). Texts keep their source license (OpenITI: CC BY-NC-SA 4.0); code is MIT."
           fi

@@ -60,12 +60,16 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 Phase 1 is live at https://dhad.pages.dev.
 
-- **Meter (العروض):** 2,510 tasks (15,185 lines) from seven OpenITI diwans ([data/openiti](data/openiti)).
-- **Citation map:** 47 parts of three books on poetry criticism ([data/citation](data/citation)), 1,433 quotations
-  found by the baseline, the Quran (Tanzil) and the diwans as references, two second editions to switch to.
-- **Dictionaries:** 26,824 entry tasks from Lisan al-Arab, al-Qamus al-Muhit, Maqayis al-Lugha and Mukhtar al-Sihah
-  ([data/dictionaries](data/dictionaries)): agents split each entry into typed pieces that must rebuild it exactly;
-  two owners do each entry blind, and the site shows whether they agree.
+About 517,000 tasks over 231 works (the [library](https://dhad.pages.dev/library.html) lists them):
+
+- **Meter (العروض) and the poem sections:** 156 OpenITI diwans, from the Jahiliyya to poets who died in
+  1372 AH; besides the meter, agents gloss the poems, mark names, purposes and rhetoric, and tag every word.
+- **Citation map:** 40 books cut into parts; the baseline found the verbatim quotations from the Quran
+  (Tanzil) and the diwans, agents add what it missed; rhymed prose, structure and chains of narrators too.
+- **Dictionaries:** 11 dictionaries, from al-Jamhara and al-Sihah to Taj al-Arus: agents split each entry into
+  typed pieces that must rebuild it exactly; two owners do each entry blind. Verse evidence is linked to its poem.
+- **Heritage texts:** two proverb books, Ibn Hajar's Taqrib (narrators), 21 printed books of before 1927
+  typed from archive.org page images (a page is done when two owners typed the same verses).
 - **Word engine (الصرف):** 3,218 roots of Mukhtar al-Sihah: agents list the derived forms each entry
   attests (checked: in the entry, and fitting the form's pattern for the root) and the Form I class it
   states; the engine writes vowelled conjugations for sound, doubled, hollow, defective, و-first and
@@ -74,6 +78,18 @@ Phase 1 is live at https://dhad.pages.dev.
   disputes, source proposals with automatic checks, and a list of possible slips in the book texts.
   See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#trust-in-order) and https://dhad.pages.dev/quality.html.
 - **Data:** accepted results are saved to [data/results](data/results) daily; a data release goes out monthly.
+
+### Where the data lives
+
+The repository keeps the code, the source lists (each source pinned to a commit) and the results. What grows
+with every source is kept in GitHub release files, which have no limit on total size:
+
+- **Task files** (`data/openiti`, `data/citation`, `data/dictionaries`, `data/evidence`, `data/heritage`,
+  `data/morph`): releases `files-N`, listed with their SHA-256 in [data/files.json](data/files.json).
+  `node tools/data-files.ts fetch` downloads them (or `fetch data/openiti` for one folder); after adding
+  content, `node tools/data-files.ts publish` uploads what is new.
+- **Task texts the site serves** (poem lines, entry and book texts): releases `texts-N`, see
+  [data/texts](data/texts/README.md). The site's database keeps only the short fields, so it stays small too.
 
 Waiting on people, not code: a one-time review of the meter rules by a prosody expert; turning on Zenodo
 for the repository (a DOI per release); approving proposed sources.

@@ -35,3 +35,5 @@ al-Muhit fi al-Lugha (al-Sahib ibn Abbad) is read with `--dict heading`. al-Muhk
 root's letters in words («العين والكاف والزاي») and gives each other order of them as «مقلوبه: (ك ع ز)»:
 `--dict muhkam`. al-Khalil's al-Ayn and al-Azhari's Tahdhib al-Lugha mark only chapters, not roots, in
 their OpenITI editions, so they are not on the site yet. Texts of these two are in the release `texts-3`.
+
+The task files of this folder are kept in GitHub releases (files-N), not in git: `node tools/data-files.ts fetch data/dictionaries` downloads them; `data/files.json` lists each with its SHA-256.

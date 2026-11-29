@@ -19,3 +19,5 @@ line and 5 words (shorter matches were mostly lexicographers' prose that a poem 
 
 An agent lists every verse with the poet as the entry names him, the verse fully vowelled and its meter
 (`packages/core/src/evidence.ts`, checker evidence-0.1.0). Text license: CC BY-NC-SA 4.0 (OpenITI).
+
+The task files of this folder are kept in GitHub releases (files-N), not in git: `node tools/data-files.ts fetch data/evidence` downloads them; `data/files.json` lists each with its SHA-256.

@@ -63,3 +63,5 @@ Wafayat al-A'yan, Ibn Aqil's commentary on the Alfiyya, Ibn Battuta's Rihla, Ibn
 the Muqaddima, al-Suyuti's al-Muzhir and Sharh Shawahid al-Mughni, and al-Baghdadi's Khizanat al-Adab and
 Sharh Abyat Mughni al-Labib: 2,343 parts, each also cut into rhymed-prose, structure and narrator-chain
 tasks. Their texts are in the release `texts-3`.
+
+The task files of this folder are kept in GitHub releases (files-N), not in git: `node tools/data-files.ts fetch data/citation` downloads them; `data/files.json` lists each with its SHA-256.

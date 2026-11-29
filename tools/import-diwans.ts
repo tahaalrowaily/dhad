@@ -6,13 +6,15 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const list = JSON.parse(readFileSync(process.argv[2], "utf8")) as { repo: string; path: string }[];
+const list = JSON.parse(readFileSync(process.argv[2], "utf8")) as { repo: string; path: string; layout?: "halves" | "sep" | "numbered" }[];
 const heads = new Map<string, string>();
 const head = (repo: string) => heads.get(repo) ?? (heads.set(repo, execFileSync("gh", ["api", `repos/OpenITI/${repo}/commits/HEAD`, "--jq", ".sha"], { encoding: "utf8" }).trim()), heads.get(repo)!);
 mkdirSync("data/cache/diwans", { recursive: true });
 const done: any[] = [];
 // Arabic names for authors whose OpenITI header gives none (data/openiti/poets.json).
 const POETS: Record<string, string> = existsSync("data/openiti/poets.json") ? JSON.parse(readFileSync("data/openiti/poets.json", "utf8")) : {};
+// Fixes to what a file's own header says (a wrong author, a collection's year): data/openiti/corrections.json.
+const CORRECTIONS: Record<string, { title?: string; died?: number; note?: string }> = existsSync("data/openiti/corrections.json") ? JSON.parse(readFileSync("data/openiti/corrections.json", "utf8")) : {};
 const redo = process.argv.includes("--redo");
 for (const it of list) {
   const file = it.path.split("/").pop()!, base = file.replace(/-ara\d.*$/, "");
@@ -31,8 +33,8 @@ for (const it of list) {
     const aka = meta("AuthorAKA"), name = meta("AuthorNAME");
     const author = base.split(".")[0];
     const poet = POETS[author] ?? ((aka && aka !== "NODATA" ? aka : name.split(" ").slice(0, 4).join(" ")) || author);
-    const t = meta("BookTITLE"), title = POETS[author] || !t || t === "NODATA" || /[A-Za-z]/.test(t) ? `ديوان ${poet.replace(/^أبو /, "أبي ")}` : t; // «ديوان أبي نواس»: the name follows in the genitive
-    const json = execFileSync(process.execPath, ["tools/openiti-meter-tasks.ts", local, "--repo", `OpenITI/${it.repo}`, "--commit", sha, "--path", it.path, "--poet", poet, "--title", title, "--license", "CC BY-NC-SA 4.0"], { encoding: "utf8", maxBuffer: 500e6 });
+    const t = meta("BookTITLE"), title = CORRECTIONS[base]?.title ?? (POETS[author] || !t || t === "NODATA" || /[A-Za-z]/.test(t) ? `ديوان ${poet.replace(/^أبو /, "أبي ")}` : t); // «ديوان أبي نواس»: the name follows in the genitive
+    const json = execFileSync(process.execPath, ["tools/openiti-meter-tasks.ts", local, "--repo", `OpenITI/${it.repo}`, "--commit", sha, "--path", it.path, "--poet", poet, "--title", title, "--license", "CC BY-NC-SA 4.0", ...(it.layout ? ["--layout", it.layout] : [])], { encoding: "utf8", maxBuffer: 500e6 });
     const n = JSON.parse(json).tasks.length;
     if (!n) { console.error("no tasks", file); continue; }
     writeFileSync(out, json);

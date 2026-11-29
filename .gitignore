@@ -8,3 +8,10 @@ data/cache/
 .seed.sql
 dhad-tasks/
 data/lemma/
+# Task files live in GitHub releases (files-N), listed in data/files.json: node tools/data-files.ts fetch
+data/openiti/*tasks*.json
+data/citation/*tasks*.json
+data/dictionaries/**/*tasks*.json
+data/evidence/**/*tasks*.json
+data/heritage/*tasks*.json
+data/morph/**/*tasks*.json

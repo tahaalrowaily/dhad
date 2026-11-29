@@ -117,7 +117,7 @@ function brief(task: any, notes: any[], env: Env): string {
     lines.push(`Entry ${task.n} of ${task.book?.title}.`);
   }
   if (task.section === "proverb") {
-    lines[2] = 'Split this proverb’s entry of al-Maydani’s Majma‘ al-Amthal into typed pieces that rebuild it exactly, in order: { task, segments: [{ type, text, ref? }] } with type one of proverb (first), meaning (يضرب…), story, said_by (the name after «أول من قاله»), verse, quran (ref quran/<sura>:<aya>), hadith, authority, gloss, text. Check with: dhad check <file>. Another owner splits it blind.';
+    lines[2] = `Split this proverb’s entry of ${task.book?.title} (${task.book?.author}) into typed pieces that rebuild it exactly, in order: { task, segments: [{ type, text, ref? }] } with type one of proverb (first), meaning (يضرب…), story, said_by (the name after «أول من قاله»), verse, quran (ref quran/<sura>:<aya>), hadith, authority, gloss, text. Check with: dhad check <file>. Another owner splits it blind.`;
     lines.push(`Proverb: ${task.proverb}`);
   }
   if (task.section === "scan") {
@@ -790,11 +790,11 @@ async function lookup(env: Env, raw: string) {
   for (const f of [...forms]) if (f.length === 2) forms.add(f + f[1]);
   const roots = (await env.DB.prepare("SELECT task_id, base, root FROM dict_index WHERE part IS NULL OR part = 1").all<{ task_id: string; base: string; root: string }>()).results;
   const hits = roots.filter((r) => forms.has(fold(r.root)));
-  const names: Record<string, string> = { "0711": "لسان العرب", "0817": "القاموس المحيط", "0395": "مقاييس اللغة", "0666": "مختار الصحاح" };
   const entries = [];
   for (const h of hits.slice(0, 8)) {
-    const t = await env.DB.prepare("SELECT substr(json_extract(payload, '$.text'), 1, 220) AS text FROM tasks WHERE id = ?").bind(h.task_id).first<{ text: string }>();
-    entries.push({ id: h.task_id, root: h.root, dictionary: names[h.base.slice(0, 4)] ?? h.base, text: plainText(t?.text ?? "").replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") });
+    const t = await env.DB.prepare("SELECT substr(json_extract(payload, '$.text'), 1, 220) AS text, json_extract(payload, '$.dictionary.title') AS dict FROM tasks WHERE id = ?").bind(h.task_id).first<{ text: string; dict: string }>();
+    // The text after the root's own line («# بثأ ]», «| أب د»).
+    entries.push({ id: h.task_id, root: h.root, dictionary: t?.dict ?? h.base, text: plainText((t?.text ?? "").replace(/^\|[^\n]*\n/, "")).replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") });
   }
   // Where the root occurs in the tagged diwans.
   const occ = hits.length ? (await occurrences(env, hits[0].root)).occurrences.slice(0, 6) : [];

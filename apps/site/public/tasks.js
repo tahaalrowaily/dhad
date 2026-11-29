@@ -4,13 +4,14 @@
 (function () {
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[d]; }); }
-  // Diwans by the start of their OpenITI id (author’s death year and name), named as in «ديوان …».
-  // The list is the repository’s data file apps/site/public/data/diwans.json (tools/diwan-names.ts makes it);
+  // Diwans, books and dictionaries by the start of their OpenITI id (author’s death year and name); diwans are
+  // named as in «ديوان …». The lists are the repository’s data files apps/site/public/data/diwans.json,
+  // books.json, dictionaries.json and scans.json (tools/diwan-names.ts, tools/import-books.ts and tools/scan-tasks.ts
+  // make all but dictionaries.json);
   // pages wait for window.dhadTaskNames before naming tasks.
-  var DIWANS = {};
-  window.dhadTaskNames = fetch("/data/diwans.json").then(function (r) { return r.json(); }).then(function (d) { DIWANS = d; }).catch(function () {});
-  var BOOKS = { "0370AbuQasimAmidi.Muwazana": "الموازنة للآمدي", "0392IbnCabdCazizJurjani.Wisata": "الوساطة للقاضي الجرجاني", "0429AbuMansurThacalibi.MutanabbiWaMaLahu": "المتنبي وما له وما عليه للثعالبي" };
-  var DICTS = { "0711IbnManzurIfriqi.LisanCarab": "لسان العرب", "0817MajdDinFiruzabadi.QamusMuhit": "القاموس المحيط", "0395IbnFarisQazwini.MucjamMaqayis": "مقاييس اللغة", "0666IbnAbiBakrZaynDinRazi.MukhtarSihah": "مختار الصحاح" };
+  var DIWANS = {}, BOOKS = {}, DICTS = {}, SCANS = {};
+  var load = function (name, set) { return fetch("/data/" + name + ".json").then(function (r) { return r.json(); }).then(set).catch(function () {}); };
+  window.dhadTaskNames = Promise.all([load("diwans", function (d) { DIWANS = d; }), load("books", function (d) { BOOKS = d; }), load("dictionaries", function (d) { DICTS = d; }), load("scans", function (d) { SCANS = d; })]);
   function find(map, base) { for (var k in map) if (base.indexOf(k) === 0) return map[k]; return null; }
 
   window.dhadTask = function (id, root) {
@@ -51,10 +52,9 @@
     var label = WORK[kind] || kind;
     if (kind === "oss") return { text: "إصلاح عربي في " + base.replace("__", "/") + " (المشكلة " + ar(item) + ")", href: "/text.html?id=" + encodeURIComponent(id) };
     if (kind === "bio") return { text: "ترجمة الراوي " + ar(Number(item)) + " من تقريب التهذيب", href: "/text.html?id=" + encodeURIComponent(id) };
-    if (kind === "proverb") return { text: "المثل " + ar(Number(item)) + " من مجمع الأمثال", href: "/text.html?id=" + encodeURIComponent(id) };
+    if (kind === "proverb") return { text: "المثل " + ar(Number(item.replace(/b+$/, ""))) + (base === "askari" ? " من جمهرة الأمثال" : " من مجمع الأمثال"), href: "/text.html?id=" + encodeURIComponent(id) };
     if (kind === "scan") {
       var sn = (item.match(/^n0*(\d+)/) || [])[1];
-      var SCANS = { "AAlexandrina-133756": "ديوان النابغة الذبياني", "AAlexandrina-171830": "ديوان طرفة بن العبد", "AAlexandrina-149959": "ديوان ذي الرمة" };
       return { text: "تفريغ صفحة " + ar(sn || "0") + " من " + (SCANS[base] || "كتاب مصوّر"), href: "/scan.html?id=" + encodeURIComponent(id) };
     }
     var pn = (item.match(/^p0*(\d+)/) || [])[1];

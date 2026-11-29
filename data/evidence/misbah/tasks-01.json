@@ -1,0 +1,799 @@
+{
+ "data_version": "OpenITI/0775AH@61b0c78",
+ "tasks": [
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00012",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00012",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00027",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00027",
+   "found": [
+    {
+     "start": 1042,
+     "end": 1076,
+     "kind": "quran",
+     "refs": [
+      "quran/3:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00029",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00029",
+   "found": [
+    {
+     "start": 428,
+     "end": 462,
+     "kind": "poem",
+     "refs": [
+      "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00036",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00036",
+   "found": [
+    {
+     "start": 221,
+     "end": 265,
+     "kind": "quran",
+     "refs": [
+      "quran/30:36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00049",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00049",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00050",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00050",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00066",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00066",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00085",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00085",
+   "found": [
+    {
+     "start": 217,
+     "end": 260,
+     "kind": "quran",
+     "refs": [
+      "quran/42:23"
+     ]
+    },
+    {
+     "start": 405,
+     "end": 446,
+     "kind": "quran",
+     "refs": [
+      "quran/2:150"
+     ]
+    },
+    {
+     "start": 683,
+     "end": 709,
+     "kind": "quran",
+     "refs": [
+      "quran/21:22"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00089",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00089",
+   "found": [
+    {
+     "start": 550,
+     "end": 598,
+     "kind": "poem",
+     "refs": [
+      "poem/0105KuthayyirCazza.Diwan.JK007558/p0033#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00093",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00093",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00100",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00100",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00106",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00106",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00107",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00107",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00119",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00119",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00120",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00120",
+   "found": [
+    {
+     "start": 128,
+     "end": 147,
+     "kind": "quran",
+     "refs": [
+      "quran/57:16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00122",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00122",
+   "found": [
+    {
+     "start": 730,
+     "end": 750,
+     "kind": "quran",
+     "refs": [
+      "quran/40:81"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00139",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00139",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00171",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00171",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00200",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00200",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00219",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00219",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00222",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00222",
+   "found": [
+    {
+     "start": 50,
+     "end": 105,
+     "kind": "poem",
+     "refs": [
+      "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0169#8"
+     ]
+    },
+    {
+     "start": 226,
+     "end": 282,
+     "kind": "poem",
+     "refs": [
+      "poem/0090RaciNumayriShacir.Diwan.JK007545/p0093#7"
+     ]
+    },
+    {
+     "start": 305,
+     "end": 359,
+     "kind": "poem",
+     "refs": [
+      "poem/0093IbnAbiRabica.Diwan.JK007556/p0095#11",
+      "poem/0130CurwaIbnUdhayna.Diwan.JK007554/p0095#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00235",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00235",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00238",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00238",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00240",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00240",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00250",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00250",
+   "found": [
+    {
+     "start": 392,
+     "end": 412,
+     "kind": "quran",
+     "refs": [
+      "quran/85:20"
+     ]
+    },
+    {
+     "start": 428,
+     "end": 443,
+     "kind": "quran",
+     "refs": [
+      "quran/85:21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00252",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00252",
+   "found": [
+    {
+     "start": 435,
+     "end": 463,
+     "kind": "quran",
+     "refs": [
+      "quran/75:3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00270",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00270",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00306",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00306",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00348",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00348",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00417",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00417",
+   "found": [
+    {
+     "start": 544,
+     "end": 578,
+     "kind": "poem",
+     "refs": [
+      "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#36"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00434",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00434",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00451",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00451",
+   "found": [
+    {
+     "start": 705,
+     "end": 723,
+     "kind": "quran",
+     "refs": [
+      "quran/9:19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00471",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00471",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00492",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00492",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00509",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00509",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00527",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00527",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00568",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00568",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00585",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00585",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00592",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00592",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00820",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00820",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00845",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00845",
+   "found": [
+    {
+     "start": 360,
+     "end": 385,
+     "kind": "quran",
+     "refs": [
+      "quran/12:41"
+     ]
+    },
+    {
+     "start": 579,
+     "end": 626,
+     "kind": "poem",
+     "refs": [
+      "poem/0001HarithIbnHilliza.Diwan.JK007505/p0003#20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00846",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00846",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00953",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00953",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00993",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00993",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01053",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01053",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01054",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01054",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01118",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01118",
+   "found": [
+    {
+     "start": 452,
+     "end": 505,
+     "kind": "poem",
+     "refs": [
+      "poem/0110JarirShacir.Diwan.JK007549/p0564#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01213",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01213",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01357",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01357",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01392",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01392",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01478",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01478",
+   "found": [
+    {
+     "start": 549,
+     "end": 582,
+     "kind": "poem",
+     "refs": [
+      "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0044#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01512",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01512",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01522",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01522",
+   "found": [
+    {
+     "start": 284,
+     "end": 341,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0006#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01542",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01542",
+   "found": [
+    {
+     "start": 99,
+     "end": 126,
+     "kind": "quran",
+     "refs": [
+      "quran/2:46"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01615",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01615",
+   "found": [
+    {
+     "start": 63,
+     "end": 89,
+     "kind": "poem",
+     "refs": [
+      "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0024#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01659",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01659",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01668",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01668",
+   "found": [
+    {
+     "start": 61,
+     "end": 97,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0155#9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01680",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01680",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01681",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01681",
+   "found": [
+    {
+     "start": 214,
+     "end": 231,
+     "kind": "quran",
+     "refs": [
+      "quran/5:83"
+     ]
+    },
+    {
+     "start": 268,
+     "end": 291,
+     "kind": "quran",
+     "refs": [
+      "poem/0638IbnCarabi.Diwan.JK007629/p0582#4",
+      "quran/8:60"
+     ]
+    },
+    {
+     "start": 354,
+     "end": 398,
+     "kind": "poem",
+     "refs": [
+      "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0005#6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01709",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01709",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01731",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01731",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01768",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01768",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01778",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01778",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01838",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01838",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01901",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01901",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01917",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01917",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01920",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01920",
+   "found": [
+    {
+     "start": 59,
+     "end": 80,
+     "kind": "quran",
+     "refs": [
+      "quran/49:9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01961",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01961",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01971",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01971",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02028",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02028",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02031",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02031",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02133",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02133",
+   "found": [
+    {
+     "start": 879,
+     "end": 897,
+     "kind": "quran",
+     "refs": [
+      "quran/24:35",
+      "quran/24:64",
+      "quran/2:282",
+      "quran/49:16",
+      "quran/4:176",
+      "quran/64:11"
+     ]
+    },
+    {
+     "start": 975,
+     "end": 996,
+     "kind": "quran",
+     "refs": [
+      "quran/46:25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02134",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02134",
+   "found": [
+    {
+     "start": 689,
+     "end": 718,
+     "kind": "quran",
+     "refs": [
+      "quran/2:229"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02142",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02142",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02151",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02151",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02156",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02156",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02216",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02216",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02224",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02224",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02304",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02304",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02336",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02336",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02340",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02340",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02422",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02422",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02441",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02441",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02451",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02451",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02461",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02461",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02497",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02497",
+   "found": []
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02518",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02518",
+   "found": [
+    {
+     "start": 603,
+     "end": 639,
+     "kind": "quran",
+     "refs": [
+      "quran/29:42"
+     ]
+    },
+    {
+     "start": 882,
+     "end": 901,
+     "kind": "quran",
+     "refs": [
+      "quran/87:13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02552",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02552",
+   "found": [
+    {
+     "start": 384,
+     "end": 413,
+     "kind": "poem",
+     "refs": [
+      "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0035#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02565",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02565",
+   "found": [
+    {
+     "start": 228,
+     "end": 254,
+     "kind": "poem",
+     "refs": [
+      "poem/0095CadiIbnRiqac.Diwan.JK007553/p0048#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02672",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02672",
+   "found": [
+    {
+     "start": 409,
+     "end": 454,
+     "kind": "poem",
+     "refs": [
+      "poem/0090RaciNumayriShacir.Diwan.JK007545/p0081#3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02752",
+   "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02752",
+   "found": [
+    {
+     "start": 124,
+     "end": 181,
+     "kind": "poem",
+     "refs": [
+      "poem/0001TufaylGhanawi.Diwan.JK007519/p0061#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

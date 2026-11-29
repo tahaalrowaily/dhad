@@ -46,3 +46,28 @@ test("tasks pin their source, carry the root, and are priced by length", () => {
   assert.deepEqual(tasks[1].source.range, [LISAN.indexOf("# بدأ"), LISAN.length]);
   assert.ok(tasks[1].price >= 2);
 });
+
+test("heading-marked dictionaries: plain, spaced and bracketed roots; chapter titles end an entry", () => {
+  const text = [
+    "#META#Header#End#",
+    "### | [كتاب الألف]",
+    "### | (ء ب ر)",
+    "# أبرت النخل أبرا لقحته",
+    "### | [الألف مع التاء]",
+    "### | أب د",
+    "# لا أفعله أبد الآباد",
+    "~~طويل الآباد",
+    "### | [نفأ]",
+    "# النفأ القطع من النبت",
+    "### | (مقدمة) ms00008",
+    "# كلام في أول الكتاب",
+    "### | باب الثنائي الصحيح",
+    "### | طسأ",
+    "# طسئ الرجل",
+  ].join("\n");
+  const e = findEntries(text, "heading");
+  assert.deepEqual(e.map((x) => x.root), ["أبر", "أبد", "نفأ", "طسأ"]);
+  // al-Fayyumi's entry stops at the chapter title after it.
+  assert.ok(!text.slice(e[0].start, e[0].end).includes("الألف مع التاء"));
+  assert.equal(entryText(text.slice(e[1].start, e[1].end)), "| أب د\nلا أفعله أبد الآباد طويل الآباد");
+});

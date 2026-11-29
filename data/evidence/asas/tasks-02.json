@@ -1,0 +1,1001 @@
+{
+ "data_version": "OpenITI/0550AH@6c414b1",
+ "tasks": [
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03564",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03564",
+   "found": [
+    {
+     "start": 506,
+     "end": 561,
+     "kind": "poem",
+     "refs": [
+      "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0002#3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03566",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03566",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03568",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03568",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03571",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03571",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03572",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03572",
+   "found": [
+    {
+     "start": 56,
+     "end": 93,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0003#3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03577",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03577",
+   "found": [
+    {
+     "start": 344,
+     "end": 386,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0035#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03578",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03578",
+   "found": [
+    {
+     "start": 110,
+     "end": 155,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0060#8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03580",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03580",
+   "found": [
+    {
+     "start": 197,
+     "end": 242,
+     "kind": "poem",
+     "refs": [
+      "poem/0105KuthayyirCazza.Diwan.JK007558/p0204#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03581",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03581",
+   "found": [
+    {
+     "start": 357,
+     "end": 414,
+     "kind": "poem",
+     "refs": [
+      "poem/0001AwsIbnHajar.Diwan.JK007502/p0058#2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03583",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03583",
+   "found": [
+    {
+     "start": 97,
+     "end": 161,
+     "kind": "poem",
+     "refs": [
+      "poem/0110JarirShacir.Diwan.JK007549/p0291#5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03586",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03586",
+   "found": [
+    {
+     "start": 62,
+     "end": 121,
+     "kind": "poem",
+     "refs": [
+      "poem/0198RabicaRaqqi.Diwan.JK007617/p0038#2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03587",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03587",
+   "found": [
+    {
+     "start": 82,
+     "end": 131,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#48"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03590",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03590",
+   "found": [
+    {
+     "start": 49,
+     "end": 109,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0002#18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03593",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03593",
+   "found": [
+    {
+     "start": 672,
+     "end": 704,
+     "kind": "quran",
+     "refs": [
+      "quran/16:116"
+     ]
+    },
+    {
+     "start": 743,
+     "end": 774,
+     "kind": "poem",
+     "refs": [
+      "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0034#17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03594",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03594",
+   "found": [
+    {
+     "start": 80,
+     "end": 100,
+     "kind": "quran",
+     "refs": [
+      "quran/28:51"
+     ]
+    },
+    {
+     "start": 407,
+     "end": 447,
+     "kind": "quran",
+     "refs": [
+      "quran/5:103"
+     ]
+    },
+    {
+     "start": 897,
+     "end": 953,
+     "kind": "poem",
+     "refs": [
+      "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0062#33"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03595",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03595",
+   "found": [
+    {
+     "start": 245,
+     "end": 295,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03599",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03599",
+   "found": [
+    {
+     "start": 117,
+     "end": 165,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0172#9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03600",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03600",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03601",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03601",
+   "found": [
+    {
+     "start": 167,
+     "end": 215,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0199#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03614",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03614",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03615",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03615",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03623",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03623",
+   "found": [
+    {
+     "start": 334,
+     "end": 392,
+     "kind": "poem",
+     "refs": [
+      "poem/0090RaciNumayriShacir.Diwan.JK007545/p0057#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03629",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03629",
+   "found": [
+    {
+     "start": 493,
+     "end": 544,
+     "kind": "poem",
+     "refs": [
+      "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0030#24"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03632",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03632",
+   "found": [
+    {
+     "start": 119,
+     "end": 169,
+     "kind": "poem",
+     "refs": [
+      "poem/0125Tirimmah.Diwan.JK007546/p0070#17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03633",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03633",
+   "found": [
+    {
+     "start": 338,
+     "end": 392,
+     "kind": "poem",
+     "refs": [
+      "poem/0090RaciNumayriShacir.Diwan.JK007545/p0050#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03642",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03642",
+   "found": [
+    {
+     "start": 235,
+     "end": 292,
+     "kind": "poem",
+     "refs": [
+      "poem/0110JarirShacir.Diwan.JK007549/p0335#8"
+     ]
+    },
+    {
+     "start": 928,
+     "end": 984,
+     "kind": "poem",
+     "refs": [
+      "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0169#26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03647",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03647",
+   "found": [
+    {
+     "start": 264,
+     "end": 297,
+     "kind": "poem",
+     "refs": [
+      "poem/0082JamilButhayna.Diwan.JK007550/p0124#10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03651",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03651",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03654",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03654",
+   "found": [
+    {
+     "start": 249,
+     "end": 284,
+     "kind": "poem",
+     "refs": [
+      "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0047#6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03663",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03663",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03665",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03665",
+   "found": [
+    {
+     "start": 59,
+     "end": 110,
+     "kind": "poem",
+     "refs": [
+      "poem/0125Tirimmah.Diwan.JK007546/p0102#5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03670",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03670",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03671",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03671",
+   "found": [
+    {
+     "start": 51,
+     "end": 78,
+     "kind": "poem",
+     "refs": [
+      "poem/0090RaciNumayriShacir.Diwan.JK007545/p0081#16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03681",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03681",
+   "found": [
+    {
+     "start": 120,
+     "end": 172,
+     "kind": "poem",
+     "refs": [
+      "poem/0001TufaylGhanawi.Diwan.JK007519/p0028#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03684",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03684",
+   "found": [
+    {
+     "start": 99,
+     "end": 153,
+     "kind": "poem",
+     "refs": [
+      "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0053#48"
+     ]
+    },
+    {
+     "start": 172,
+     "end": 189,
+     "kind": "quran",
+     "refs": [
+      "quran/19:4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03688",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03688",
+   "found": [
+    {
+     "start": 464,
+     "end": 518,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0009#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03694",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03694",
+   "found": [
+    {
+     "start": 307,
+     "end": 361,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0007#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03698",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03698",
+   "found": [
+    {
+     "start": 115,
+     "end": 171,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0006#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03699",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03699",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03702",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03702",
+   "found": [
+    {
+     "start": 184,
+     "end": 225,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03703",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03703",
+   "found": [
+    {
+     "start": 854,
+     "end": 904,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0034#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03708",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03708",
+   "found": [
+    {
+     "start": 270,
+     "end": 324,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0083#3"
+     ]
+    },
+    {
+     "start": 462,
+     "end": 519,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0061#3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03709",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03709",
+   "found": [
+    {
+     "start": 181,
+     "end": 227,
+     "kind": "poem",
+     "refs": [
+      "poem/0054HassanIbnThabit.Diwan.JK007534/p0084#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03714",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03714",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03720",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03720",
+   "found": [
+    {
+     "start": 511,
+     "end": 569,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0006#10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03728",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03728",
+   "found": [
+    {
+     "start": 43,
+     "end": 98,
+     "kind": "poem",
+     "refs": [
+      "poem/0037IbnMuqbil.Diwan.JK007530/p0041#2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03730",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03730",
+   "found": [
+    {
+     "start": 302,
+     "end": 361,
+     "kind": "poem",
+     "refs": [
+      "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0001#12"
+     ]
+    },
+    {
+     "start": 689,
+     "end": 744,
+     "kind": "poem",
+     "refs": [
+      "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0219#3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03732",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03732",
+   "found": [
+    {
+     "start": 294,
+     "end": 353,
+     "kind": "poem",
+     "refs": [
+      "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0026#9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03739",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03739",
+   "found": []
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03741",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03741",
+   "found": [
+    {
+     "start": 134,
+     "end": 191,
+     "kind": "poem",
+     "refs": [
+      "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0009#11"
+     ]
+    },
+    {
+     "start": 230,
+     "end": 286,
+     "kind": "poem",
+     "refs": [
+      "poem/0125Tirimmah.Diwan.JK007546/p0026#3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03745",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03745",
+   "found": [
+    {
+     "start": 191,
+     "end": 208,
+     "kind": "quran",
+     "refs": [
+      "quran/20:18"
+     ]
+    },
+    {
+     "start": 507,
+     "end": 546,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0184#5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03746",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03746",
+   "found": [
+    {
+     "start": 393,
+     "end": 435,
+     "kind": "poem",
+     "refs": [
+      "poem/0005Hadira.Diwan.JK007504/p0017#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03752",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03752",
+   "found": [
+    {
+     "start": 215,
+     "end": 266,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0044#43"
+     ]
+    },
+    {
+     "start": 648,
+     "end": 696,
+     "kind": "poem",
+     "refs": [
+      "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0018#47"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03754",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03754",
+   "found": [
+    {
+     "start": 318,
+     "end": 366,
+     "kind": "poem",
+     "refs": [
+      "poem/0090RaciNumayriShacir.Diwan.JK007545/p0144#1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03761",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03761",
+   "found": [
+    {
+     "start": 244,
+     "end": 294,
+     "kind": "poem",
+     "refs": [
+      "poem/0054HassanIbnThabit.Diwan.JK007534/p0067#3"
+     ]
+    },
+    {
+     "start": 295,
+     "end": 338,
+     "kind": "poem",
+     "refs": [
+      "poem/0054HassanIbnThabit.Diwan.JK007534/p0067#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03765",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03765",
+   "found": [
+    {
+     "start": 620,
+     "end": 677,
+     "kind": "poem",
+     "refs": [
+      "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0015#5"
+     ]
+    },
+    {
+     "start": 962,
+     "end": 1015,
+     "kind": "poem",
+     "refs": [
+      "poem/0001AbuTalibCabdManaf.Diwan.JK007501/p0053#1"
+     ]
+    },
+    {
+     "start": 1027,
+     "end": 1083,
+     "kind": "poem",
+     "refs": [
+      "poem/0082JamilButhayna.Diwan.JK007550/p0113#5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03775",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03775",
+   "found": [
+    {
+     "start": 417,
+     "end": 470,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0003#18"
+     ]
+    },
+    {
+     "start": 721,
+     "end": 774,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0075#8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03781",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03781",
+   "found": [
+    {
+     "start": 143,
+     "end": 174,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0014#14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03788",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03788",
+   "found": [
+    {
+     "start": 696,
+     "end": 753,
+     "kind": "poem",
+     "refs": [
+      "poem/0001AwsIbnHajar.Diwan.JK007502/p0038#15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03791",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03791",
+   "found": [
+    {
+     "start": 51,
+     "end": 79,
+     "kind": "poem",
+     "refs": [
+      "poem/0406SharifRadi.Diwan.JK007608/p0699#2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03792",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03792",
+   "found": [
+    {
+     "start": 284,
+     "end": 333,
+     "kind": "poem",
+     "refs": [
+      "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0053#7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03798",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03798",
+   "found": [
+    {
+     "start": 246,
+     "end": 300,
+     "kind": "poem",
+     "refs": [
+      "poem/0117DhuRumma.Diwan.JK007551/p0084#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03804",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03804",
+   "found": [
+    {
+     "start": 200,
+     "end": 219,
+     "kind": "quran",
+     "refs": [
+      "quran/20:77"
+     ]
+    },
+    {
+     "start": 386,
+     "end": 433,
+     "kind": "poem",
+     "refs": [
+      "poem/0110JarirShacir.Diwan.JK007549/p0245#5"
+     ]
+    },
+    {
+     "start": 434,
+     "end": 492,
+     "kind": "poem",
+     "refs": [
+      "poem/0110JarirShacir.Diwan.JK007549/p0245#6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03808",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03808",
+   "found": [
+    {
+     "start": 778,
+     "end": 831,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#22"
+     ]
+    },
+    {
+     "start": 837,
+     "end": 880,
+     "kind": "poem",
+     "refs": [
+      "poem/0041LabidIbnRabica.Diwan.JK007538/p0044#16"
+     ]
+    },
+    {
+     "start": 984,
+     "end": 1041,
+     "kind": "poem",
+     "refs": [
+      "poem/0125Tirimmah.Diwan.JK007546/p0024#5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03812",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03812",
+   "found": [
+    {
+     "start": 91,
+     "end": 107,
+     "kind": "quran",
+     "refs": [
+      "quran/94:6"
+     ]
+    },
+    {
+     "start": 1178,
+     "end": 1225,
+     "kind": "poem",
+     "refs": [
+      "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#62"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03815",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03815",
+   "found": [
+    {
+     "start": 39,
+     "end": 88,
+     "kind": "poem",
+     "refs": [
+      "poem/0001NabighaDhubyani.Diwan.JK007511/p0052#4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03820",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03820",
+   "found": [
+    {
+     "start": 107,
+     "end": 150,
+     "kind": "poem",
+     "refs": [
+      "poem/0021CamrZubaydi.Diwan.JK007536/p0006#9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03822",
+   "entry": "dict/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568/e03822",
+   "found": [
+    {
+     "start": 189,
+     "end": 245,
+     "kind": "poem",
+     "refs": [
+      "poem/0001NabighaDhubyani.Diwan.JK007511/p0094#4"
+     ]
+    }
+   ]
+  }
+ ]
+}

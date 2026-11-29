@@ -203,9 +203,9 @@ Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
   "who": "bio/taqrib/0001" }. The name must be in that entry, and down a chain a student is never of an
   earlier generation than his teacher.
 
-SECTION: PROVERBS (الأمثال، مجمع الأمثال)
+SECTION: PROVERBS (الأمثال: مجمع الأمثال، جمهرة الأمثال)
       node packages/cli/src/dhad.ts next --section proverb
-Task: one proverb's entry in al-Maydani's Majma' al-Amthal. Split it into typed pieces that rebuild it
+Task: one proverb's entry in al-Maydani's Majma' al-Amthal or al-Askari's Jamharat al-Amthal. Split it into typed pieces that rebuild it
 exactly: { "task": "<task id>", "segments": [ { "type": "<type>", "text": "<copied>", "ref": "<optional>" } ] }
 Types: proverb (always first), meaning (the «يضرب…» sentence), story, said_by (the name after «أول من
 قاله»), verse, quran (with ref "quran/<sura>:<aya>"), hadith, authority, gloss, text.

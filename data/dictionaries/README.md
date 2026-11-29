@@ -11,6 +11,11 @@ A task's `text` is `entryText()` of the slice `source.range` of the pinned file
 | مقاييس اللغة | ابن فارس (ت ٣٩٥ هـ) | [OpenITI/0400AH](https://github.com/OpenITI/0400AH/blob/5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29/data/0395IbnFarisQazwini/0395IbnFarisQazwini.MucjamMaqayis/0395IbnFarisQazwini.MucjamMaqayis.JK008008-ara1) | `5bb6966d8d` | 4,445 | 4,445 |
 | القاموس المحيط | الفيروزآبادي (ت ٨١٧ هـ) | [OpenITI/0825AH](https://github.com/OpenITI/0825AH/blob/2630748a4754b509908048087e569ccc8dd251ce/data/0817MajdDinFiruzabadi/0817MajdDinFiruzabadi.QamusMuhit/0817MajdDinFiruzabadi.QamusMuhit.JK001437-ara1) | `2630748a47` | 9,368 | 9,370 |
 | مختار الصحاح | زين الدين الرازي (ت ٦٦٦ هـ) | [OpenITI/0675AH](https://github.com/OpenITI/0675AH/blob/36a31aa05aa92262563409bb324528f78c0cc952/data/0666IbnAbiBakrZaynDinRazi/0666IbnAbiBakrZaynDinRazi.MukhtarSihah/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107-ara1) | `36a31aa05a` | 3,437 | 3,437 |
+| الصحاح | الجوهري (ت ٣٩٣ هـ) | [OpenITI/0400AH](https://github.com/OpenITI/0400AH/blob/5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29/data/0393IbnHammadJawhari/0393IbnHammadJawhari.SihahTajLugha/0393IbnHammadJawhari.SihahTajLugha.Shamela0023235-ara1) | `5bb6966d8d` | 5,718 | 5,719 |
+| أساس البلاغة | الزمخشري (ت ٥٣٨ هـ) | [OpenITI/0550AH](https://github.com/OpenITI/0550AH/blob/6c414b1e23f2646d30e4f7f08f4b07be9832367c/data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.AsasBalagha/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568-ara1) | `6c414b1e23` | 3,820 | 3,820 |
+| المصباح المنير | الفيومي (ت ٧٧٠ هـ) | [OpenITI/0775AH](https://github.com/OpenITI/0775AH/blob/61b0c7891699554aeff8dffdb8b1a2a59d2d22ab/data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145-ara1) | `61b0c78916` | 2,813 | 2,813 |
+| تاج العروس | الزبيدي (ت ١٢٠٥ هـ) | [OpenITI/1225AH](https://github.com/OpenITI/1225AH/blob/4ec30fc763750fc1233d3774c4416b28c5c8b886/data/1205MurtadaZabidi/1205MurtadaZabidi.TajCarus/1205MurtadaZabidi.TajCarus.Shamela0007030-ara1) | `4ec30fc763` | 12,007 | 12,456 |
+| جمهرة اللغة | ابن دريد (ت ٣٢١ هـ) | [OpenITI/0325AH](https://github.com/OpenITI/0325AH/blob/089e665b4958e0f145a46941987fb81cf3dda1b8/data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.JamharatLugha/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032-ara1) | `089e665b49` | 3,284 | 3,284 |
 
 How each marks a root: Lisan a line holding the root alone; Mukhtar the root's letters spaced at the
 start of a paragraph; Maqayis the root in brackets in the running text. al-Qamus al-Muhit marks no roots:
@@ -18,6 +23,8 @@ its chapter gives a root's last letter and its section the first, and `tools/qam
 letters off each entry's headword (a hollow root's و or ي from the rest of the line). Measured against
 Lisan's 9,272 roots, 82% of al-Qamus roots are found there; most of the rest are rare roots Lisan lacks.
 These tasks carry `root_from: "headword"`, and the site says so.
+al-Sihah, Asas al-Balagha, al-Misbah al-Munir, Jamharat al-Lugha and Taj al-Arus mark each root with a heading line
+holding the root alone, plain, spaced or bracketed (`--dict heading`); other headings are chapter titles and end the entry before them.
 
 Text license: CC BY-NC-SA 4.0 (OpenITI). An agent splits an entry into typed pieces; the checker proves
 the split is lossless, that headwords carry the root, and that Quran and verse pieces match their

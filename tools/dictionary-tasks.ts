@@ -8,6 +8,7 @@
 //   lisan    a line holding only the root («# بثأ»), the entry following it («# ] بثأ : …»)
 //   mukhtar  a paragraph opening with the root's letters spaced («# أ ب د الأبد الدهر …»)
 //   maqayis  the root in brackets inside the running text («( أخ ) وأما الهمزة والخاء …»)
+//   heading  a heading line with only the root (see HEADING below)
 //   qamus    no root marks: chapter (last letter), section (first letter) and headword (tools/qamus.ts)
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -15,11 +16,11 @@ import { join } from "node:path";
 import { entryText } from "../packages/core/src/index.ts";
 import { findQamusEntries } from "./qamus.ts";
 
-export type DictKind = "lisan" | "mukhtar" | "maqayis" | "qamus";
+export type DictKind = "lisan" | "mukhtar" | "maqayis" | "qamus" | "heading";
 export interface Entry { root: string; start: number; end: number }
 
 const L = "\\u0621-\\u064A";
-const MARKERS: Record<Exclude<DictKind, "qamus">, RegExp> = {
+const MARKERS: Record<Exclude<DictKind, "qamus" | "heading">, RegExp> = {
   lisan: new RegExp(`^# ([${L}]{2,6})[ \\t]*$`, "gm"),
   mukhtar: new RegExp(`^# ((?:[${L}] ){1,4}[${L}])(?= |$)`, "gm"),
   maqayis: new RegExp(`\\( ([${L}]{2,5}) \\)`, "g"),
@@ -28,11 +29,34 @@ const MARKERS: Record<Exclude<DictKind, "qamus">, RegExp> = {
 // Words the editions put in brackets that are not roots («فارغة»: an empty page).
 const NOT_ROOTS = new Set(["فارغة", "مكرر", "كذا"]);
 
+// heading: a heading line holding only the root, plain, spaced or bracketed («### | أب د», «### | [نفأ]»,
+// «### | (ء ب ر)»), as al-Jawhari, al-Zamakhshari, al-Fayyumi, Ibn Durayd and al-Zabidi are marked in
+// OpenITI. Any other heading («### | [كتاب الألف]») is a chapter title and ends the entry before it.
+// Spaced roots come in groups of one or two letters (al-Zamakhshari writes «أب د»), so a short chapter title
+// («باب ما») is not taken for one.
+const HEADING = new RegExp(`^### \\| [\\[(]?((?:[${L}]{1,2} ){1,4}[${L}]{1,2}|[${L}]{2,6})[\\])]?(?: ms\\d+)?[ \\t]*$`);
+const NOT_HEADWORDS = new Set(["مقدمة", "تمهيد", "خاتمة", "فصل", "باب", "كتاب", "تنبيه", "فائدة", "تذييل", "تكملة", "المقدمة", "الخاتمة", "تتمة"]);
+
+function findHeadingEntries(text: string, from: number): Entry[] {
+  const lines = [...text.slice(from).matchAll(/^### \|.*$/gm)].map((m) => ({ at: from + m.index!, line: m[0] }));
+  const out: Entry[] = [];
+  lines.forEach((h, i) => {
+    const m = HEADING.exec(h.line);
+    if (!m) return;
+    const root = m[1].replace(/ /g, "").replace(/ء/g, "أ");
+    // Roots have two to five letters; a longer heading or one with the article is a word list's title.
+    if (NOT_ROOTS.has(root) || NOT_HEADWORDS.has(root) || root.length > 5 || (root.startsWith("ال") && root.length > 3)) return;
+    out.push({ root, start: h.at, end: i + 1 < lines.length ? lines[i + 1].at : text.length });
+  });
+  return out;
+}
+
 /** The entries of a dictionary: each root marker to the next (a numbered chapter heading also ends an entry). */
 export function findEntries(text: string, kind: DictKind): Entry[] {
   const head = text.indexOf("#META#Header#End#");
   const from = head >= 0 ? text.indexOf("\n", head) + 1 : 0;
-  const re = new RegExp(MARKERS[kind as Exclude<DictKind, "qamus">].source, MARKERS[kind as Exclude<DictKind, "qamus">].flags);
+  if (kind === "heading") return findHeadingEntries(text, from);
+  const re = new RegExp(MARKERS[kind as Exclude<DictKind, "qamus" | "heading">].source, MARKERS[kind as Exclude<DictKind, "qamus" | "heading">].flags);
   re.lastIndex = from;
   const marks: { at: number; root: string }[] = [];
   for (let m; (m = re.exec(text)); ) if (!NOT_ROOTS.has(m[1])) marks.push({ at: m.index, root: m[1].replace(/ /g, "") });

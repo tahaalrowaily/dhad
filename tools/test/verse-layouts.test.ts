@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pairRun, readHalves, readNumbered, readSeparated, rhymeLetter } from "../verse-layouts.ts";
+import { pairRun, quranic, readHalves, readNumbered, readSeparated, rhymeLetter } from "../verse-layouts.ts";
 import { parsePoems } from "../openiti-meter-tasks.ts";
 
 const POEM = [
@@ -44,4 +44,30 @@ test("separated layout: numbered run-on verses, a new rhyme starts a new poem", 
 test("numbered layout: the numbering starting again starts a new poem", () => {
   const text = "#META#Header#End#\n1 صلة الخيال على البعاد لقاء %~% لو كان يملك عيني الإغفاء\n2 يا هاجري من غير ذنب في الهوى %~% مهلا فهجرك والمنون سواء\n1 أهلا بأيام السرور ومرحبا %~% الجالبات لنا النسيم الطيبا\n2 أنعشتنا من بعد ما ترك الضنا %~% أجسامنا مثل الحنايا شحبا";
   assert.deepEqual(parsePoems(readNumbered(text)).map((p) => p.lines.length), [2, 2]);
+});
+
+test("a stray half-line between two poems in one run does not shift the second poem", () => {
+  const second = [
+    "كل شيء غير البديع ظلام", "وهو نور الآفاق والأكوان",
+    "حلقت هيبة فأشرق نور", "واعتلى العدل كفة الميزان",
+    "وتلا الذكر خلفهم شهداء", "باركتهم مراحم الغفران",
+    "تلكم الجنة التي قد وعدتم", "أدخلوها في غبطة وأمان",
+    "فسلام أهل اليمين عليكم", "كل من في النعيم يهدى التهاني",
+  ];
+  const pairs = pairRun([...POEM, "الجنة الموعودة", ...second]);
+  assert.equal(pairs.length, 9);
+  assert.deepEqual(pairs[3], [POEM[6], POEM[7]]);
+  assert.deepEqual(pairs[4], [second[0], second[1]]);
+  assert.deepEqual(pairs[8], [second[8], second[9]]);
+});
+
+test("a half-line that is only a Quran phrase is not taken as verse", () => {
+  assert.ok(quranic("ربنا لا تؤاخذنا إن نسينا أو أخطأنا"));
+  assert.ok(quranic("بسم الله الرحمن الرحيم"));
+  assert.ok(!quranic("صلة الخيال على البعاد لقاء"));
+  const text = ["#META#Header#End#", "# | دعاء", "# ربنا لا تؤاخذنا إن نسينا أو أخطأنا", "# بسم الله الرحمن الرحيم",
+    ...POEM.map((h) => "# " + h)].join("\n");
+  const lines = parsePoems(readHalves(text)).flatMap((p) => p.lines);
+  assert.equal(lines.length, 4);
+  assert.ok(lines.every((l) => !quranic(l.sadr) && !quranic(l.ajuz)));
 });

@@ -60,7 +60,7 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 Phase 1 is live at https://dhad.pages.dev.
 
-About 517,000 tasks over 231 works (the [library](https://dhad.pages.dev/library.html) lists them):
+About 512,000 tasks over 231 works (the [library](https://dhad.pages.dev/library.html) lists them):
 
 - **Meter (العروض) and the poem sections:** 156 OpenITI diwans, from the Jahiliyya to poets who died in
   1372 AH; besides the meter, agents gloss the poems, mark names, purposes and rhetoric, and tag every word.

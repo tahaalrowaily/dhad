@@ -168,9 +168,14 @@ texts are in the release `texts-2` (`data/texts/`).
 - `numbered`, numbered lines without the paragraph mark: Muhsin Abu al-Hubb.
 
 Nothing says for sure which half-lines belong together or where a poem ends, so the readers lean on the
-rhyme: a run of half-lines is paired only when its second halves share a rhyme letter (a stanza poem only
-when every pair is even in length), and a poem ends where the rhyme letter changes and the next verse keeps
-the new one. What the rhyme does not confirm is left out, not guessed.
+rhyme. Half-lines are paired line by line: each line either pairs with the next, whose end should carry the
+rhyme letter that most nearby lines end in, or is skipped as a stray (a title, a note), so one stray line
+does not shift the rest of a poem. A run is kept only when its second halves clearly share the rhyme and its
+first halves do not (a run of two verses only when it pairs exactly); a poem ends where the rhyme letter
+changes and the next verse keeps the new one. What the rhyme does not confirm is left out, not guessed: so
+are prose (a paragraph ending in a full stop, the rest of a heading), two-word lines (mostly titles and
+refrains), and any half-line made only of a Quran phrase (checked against Tanzil), so that no verse of the
+Quran is ever offered as a line of poetry. This reader gives 83,552 verses for the 20 diwans.
 
 `corrections.json` fixes what a file's own header gets wrong. The al-Shamela file labelled «ديوان جبران
 خليل جبران» is Khalil Mutran's diwan (it holds his «المساء» and «نيرون», and praises King Farouk, who

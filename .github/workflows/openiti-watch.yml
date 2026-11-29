@@ -1,0 +1,36 @@
+name: openiti-watch
+
+# Weekly: which diwans OpenITI has that the site does not yet, and which pinned diwans changed upstream.
+# Writes data/results/OPENITI-WATCH.md; adding a diwan stays a maintainer's step (tools/import-diwans.ts).
+on:
+  schedule:
+    - cron: "53 4 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read OpenITI's period repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/openiti-watch.ts --out data/results/OPENITI-WATCH.md
+      - name: Commit the report if it changed
+        run: |
+          git add data/results/OPENITI-WATCH.md
+          if git diff --cached --quiet; then echo "Report unchanged"; exit 0; fi
+          git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "OpenITI watch ($(date -u +%Y-%m-%d))"
+          git pull --rebase --quiet
+          git push

@@ -69,7 +69,7 @@ export function checkGlossSubmission(task: GlossTask, sub: GlossSubmission, entr
   for (const [k, g] of sub.glosses.entries()) {
     const at = `gloss ${k + 1}`;
     const line = task.lines.find((l) => l.n === g.n);
-    const half = line && (g.half === "sadr" || g.half === "ajuz") ? line[g.half].split(/\s+/).filter(Boolean) : null;
+    const half = line && (g.half === "sadr" || g.half === "ajuz") ? line[g.half].split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)) : null; // a pause sign is not a word
     if (!half || !Number.isInteger(g.i) || !half[g.i]) return no(`${at}: there is no word ${g.i} in line ${g.n} ${g.half} (words count from 0)`);
     const word = half[g.i], key = `${g.n}:${g.half}:${g.i}`;
     if (seen.has(key)) return no(`${at}: «${word}» is glossed twice`);

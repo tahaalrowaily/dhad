@@ -1964,6 +1964,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a1e2c8905729-1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json.gz"
   },
   {
+   "path": "data/quran/tasks-01.json",
+   "bytes": 4759851,
+   "sha256": "87bfd0db60f773bdea3d1078a0aa7aae04b08cb5e1b9339cc23ddf7b4ab7272e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/87bfd0db60f7-tasks-01.json.gz"
+  },
+  {
    "path": "data/spell/tasks-01.json",
    "bytes": 3031966,
    "sha256": "ac86eba6d1bf1d2500df848c22bfdfe7a5b760a8ecf1778898517d64f8667cc0",

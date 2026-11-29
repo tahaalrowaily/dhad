@@ -16,3 +16,4 @@ data/evidence/**/*tasks*.json
 data/heritage/*tasks*.json
 data/morph/**/*tasks*.json
 data/spell/tasks-*.json
+data/quran/tasks-*.json

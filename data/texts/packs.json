@@ -682,5 +682,11 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-11/texts-0114.jsonl",
   "bytes": 27538,
   "sha256": "98b5330a53437a615359c7e8cd2c349c405fd6fe623846485fd858dbf746926b"
+ },
+ {
+  "id": 115,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-12/texts-0115.jsonl",
+  "bytes": 1224992,
+  "sha256": "ccbd006bc5c0c264071bede34a8f3583c206b284206066c93cf519ee9817050f"
  }
 ]

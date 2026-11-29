@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 export const REPO = "tahaalrowaily/dhad";
 export const MANIFEST = "data/files.json";
 /** Folders whose task files live in releases, and which of their files those are. */
-export const MOVED = ["data/openiti", "data/citation", "data/dictionaries", "data/evidence", "data/heritage", "data/morph", "data/spell"];
+export const MOVED = ["data/openiti", "data/citation", "data/dictionaries", "data/evidence", "data/heritage", "data/morph", "data/spell", "data/quran"];
 export const isMoved = (path: string) => MOVED.some((d) => path.startsWith(d + "/")) && /tasks[^/]*\.json$/.test(path);
 const PER_RELEASE = 900; // GitHub allows 1,000 files in a release
 

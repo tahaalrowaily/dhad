@@ -3,7 +3,7 @@
 // path line («الرئيسية / المكتبة / الدواوين»); the library page itself lists every kind of work.
 (function () {
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  var LIB = { "/library": 1, "/browse": 1, "/poem": 1, "/books": 1, "/part": 1, "/dictionaries": 1, "/entry": 1, "/slips": 1, "/sources": 1, "/scan": 1, "/text": 1, "/quran": 1 };
+  var LIB = { "/library": 1, "/browse": 1, "/poem": 1, "/books": 1, "/part": 1, "/dictionaries": 1, "/entry": 1, "/slips": 1, "/sources": 1, "/scan": 1, "/text": 1, "/quran": 1, "/hadith": 1 };
   var main = LIB[path] ? "library" : path === "/search" ? "search" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/programs" ? "programs" : path === "/" || path === "/index" ? "home" : "";
   var home = main === "home";
 

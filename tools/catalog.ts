@@ -14,6 +14,7 @@ const baseOf = (path: string) => path.split("/").pop()!.replace(/\.(completed|mA
 
 export function catalog(root = "."): Work[] {
   const out: Work[] = [];
+  const HADITH = new Set(existsSync(join(root, "data/citation/books.json")) ? (read(join(root, "data/citation/books.json")) as any[]).filter((b) => b.hadith).map((b) => baseOf(b.path)) : []);
   // Fixes to a file's own header (a wrong author's year, a collection's year): data/openiti/corrections.json.
   const fixes: Record<string, { died?: number }> = existsSync(join(root, "data/openiti/corrections.json")) ? read(join(root, "data/openiti/corrections.json")) : {};
   const dir = (d: string) => (existsSync(join(root, d)) ? readdirSync(join(root, d)).sort() : []);
@@ -28,7 +29,9 @@ export function catalog(root = "."): Work[] {
     const tasks = read(join(root, "data/citation", f)).tasks as any[];
     if (!tasks.length) continue;
     const id = tasks[0].id.replace(/\/part\d+$/, ""), b = tasks[0].book;
-    out.push({ id, kind: "book", title: b.title, author: b.author, died: diedOf(id.split("/")[1] ?? ""), size: tasks.length, unit: "part",
+    // The hadith collections (flagged in data/citation/books.json) are their own kind, with their own page.
+    const hadith = HADITH.has(id.split("/")[1] ?? "");
+    out.push({ id, kind: hadith ? "hadith" : "book", title: b.title, author: b.author, died: diedOf(id.split("/")[1] ?? ""), size: tasks.length, unit: "part",
       words: tasks.reduce((n, t) => n + (t.book?.words ?? 0), 0), href: `/books.html?b=${encodeURIComponent(id)}` });
   }
   for (const d of dir("data/dictionaries").filter((d) => existsSync(join(root, "data/dictionaries", d, "tasks-01.json")))) {

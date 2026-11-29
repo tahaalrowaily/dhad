@@ -107,7 +107,7 @@
   function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
   var UNITS={poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],part:["جزء واحد","جزآن","أجزاء","جزءاً"],entry:["مادة واحدة","مادتان","مواد","مادة"],
     proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],sura:["سورة واحدة","سورتان","سور","سورة"],work:["عمل واحد","عملان","أعمال","عملاً"]};
-  var KINDS=[{id:"",label:"الكل"},{id:"quran",label:"القرآن الكريم",one:"القرآن الكريم"},{id:"diwan",label:"الدواوين",one:"ديوان"},{id:"book",label:"الكتب",one:"كتاب"},{id:"dictionary",label:"المعاجم",one:"معجم"},
+  var KINDS=[{id:"",label:"الكل"},{id:"quran",label:"القرآن الكريم",one:"القرآن الكريم"},{id:"hadith",label:"الحديث",one:"حديث"},{id:"diwan",label:"الدواوين",one:"ديوان"},{id:"book",label:"الكتب",one:"كتاب"},{id:"dictionary",label:"المعاجم",one:"معجم"},
     {id:"proverbs",label:"الأمثال",one:"أمثال"},{id:"narrators",label:"الرواة",one:"رواة"},{id:"scan",label:"مطبوعات مصوّرة",one:"مطبوع مصوّر"}];
   // The ages of Arabic letters by the author's death (AH). OpenITI writes «0001» for a poet of the Jahiliyya.
   var ERAS=[{id:"",label:"كل العصور"},{id:"j",label:"الجاهلية وصدر الإسلام",to:40,span:"إلى ٤٠ هـ"},{id:"u",label:"العصر الأموي",to:132,span:"٤١–١٣٢ هـ"},

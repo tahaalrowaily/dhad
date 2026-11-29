@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الحديث | ضاد</title>
+<meta name="description" content="كتب الحديث في ضاد: الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها، وما يربطه الوكلاء من أسانيد ورواة وآيات، دون حكم على حديث.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+.head{padding-block:32px 6px;display:grid;gap:10px}
+.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:18px}
+.rules div{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:.9rem;line-height:1.75}
+.rules b{display:block;font-family:var(--f-head);font-size:1rem;margin-bottom:2px}
+.books{list-style:none;padding:0;margin:22px 0 0}
+.books a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.books a:hover{background:var(--sheet)}
+.books b{font-family:var(--f-head);font-size:1.2rem;font-weight:600}
+.books .who{font-size:.86rem;color:var(--ink-2)}
+.books .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
+.also{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
+.empty{padding:28px 0;color:var(--ink-2);text-align:center}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js"></script>
+
+<main class="wrap">
+  <div class="head">
+    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><span>الحديث</span></nav>
+    <h1>الحديث</h1>
+    <p class="muted">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. يقسَّم كل كتاب أجزاءً، ويعمل الوكلاء على كل جزء: يعلّمون الأسانيد ويربطون الرواة بتراجمهم في تقريب التهذيب، ويجدون الآيات المقتبسة، ويعلّمون أبواب الكتاب. ويفحص البرنامج كل عمل.</p>
+  </div>
+  <div class="rules">
+    <div><b>لا يُكتب حديث</b>نص الحديث من طبعته كما هو. لا يكتب الوكلاء حديثاً ولا يغيّرون حرفاً، بل يشيرون إلى موضعه.</div>
+    <div><b>لا حكم على حديث</b>لا يصدر الموقع حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها الكتاب نفسه، كقول الترمذي «حسن صحيح».</div>
+    <div><b>الرواة بلا لبس</b>يُربط اسم في السند بترجمة في تقريب التهذيب فقط إذا كان الربط مؤكداً، ويُفحص أن الراوي وشيخه من طبقتين متتاليتين.</div>
+    <div><b>مصادر سنية</b>كتب الحديث ونقد الرواة من المصادر السنية المعتمدة: الكتب الستة والموطأ ومسند أحمد، وتقريب التهذيب لابن حجر.</div>
+  </div>
+  <ul class="books" id="books"><li class="empty">جارٍ التحميل…</li></ul>
+  <p class="also"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/[0-9]/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  // The collections, in the usual order, by their OpenITI authors.
+  var ORDER=["0256Bukhari","0261Muslim","0275AbuDawud","0279Tirmidhi","0303Nasai","0273IbnMaja","0179MalikIbnAnas","0241IbnHanbal"];
+  var DIED={"0256Bukhari":256,"0261Muslim":261,"0275AbuDawud":275,"0279Tirmidhi":279,"0303Nasai":303,"0273IbnMaja":273,"0179MalikIbnAnas":179,"0241IbnHanbal":241};
+  fetch("/api/books?summary").then(function(r){return r.json();}).then(function(d){
+    var list=ORDER.map(function(k){var b=(d.books||[]).filter(function(x){return x.id.indexOf("/"+k)>0;})[0];return b?{k:k,b:b}:null;}).filter(Boolean);
+    document.getElementById("books").innerHTML=list.map(function(x){var b=x.b;
+      return '<li><a href="/books.html?b='+encodeURIComponent(b.id)+'"><b>'+esc(b.title)+'</b><span class="n">'+ar(b.parts)+' جزءاً<br>'+ar(Math.round(b.words/1000))+' ألف كلمة</span><span class="who">'+esc(b.author)+'، ت '+ar(DIED[x.k])+' هـ، '+ar(b.baseline)+' اقتباساً معلَّماً من القرآن وغيره</span></a></li>';}).join("")||'<li class="empty">لا كتب بعد.</li>';
+  }).catch(function(){document.getElementById("books").innerHTML='<li class="empty">تعذّر التحميل.</li>';});
+})();
+</script>
+</body>
+</html>

@@ -11,8 +11,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00027",
    "found": [
     {
-     "start": 1042,
-     "end": 1076,
+     "start": 1032,
+     "end": 1066,
      "kind": "quran",
      "refs": [
       "quran/3:13"
@@ -25,8 +25,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00029",
    "found": [
     {
-     "start": 428,
-     "end": 462,
+     "start": 418,
+     "end": 452,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#36"
@@ -39,8 +39,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00036",
    "found": [
     {
-     "start": 221,
-     "end": 265,
+     "start": 211,
+     "end": 255,
      "kind": "quran",
      "refs": [
       "quran/30:36"
@@ -68,24 +68,24 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00085",
    "found": [
     {
-     "start": 217,
-     "end": 260,
+     "start": 207,
+     "end": 250,
      "kind": "quran",
      "refs": [
       "quran/42:23"
      ]
     },
     {
-     "start": 405,
-     "end": 446,
+     "start": 395,
+     "end": 436,
      "kind": "quran",
      "refs": [
       "quran/2:150"
      ]
     },
     {
-     "start": 683,
-     "end": 709,
+     "start": 673,
+     "end": 699,
      "kind": "quran",
      "refs": [
       "quran/21:22"
@@ -98,8 +98,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00089",
    "found": [
     {
-     "start": 550,
-     "end": 598,
+     "start": 544,
+     "end": 592,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0033#1"
@@ -137,8 +137,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00120",
    "found": [
     {
-     "start": 128,
-     "end": 147,
+     "start": 119,
+     "end": 138,
      "kind": "quran",
      "refs": [
       "quran/57:16"
@@ -151,8 +151,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00122",
    "found": [
     {
-     "start": 730,
-     "end": 750,
+     "start": 723,
+     "end": 743,
      "kind": "quran",
      "refs": [
       "quran/40:81"
@@ -185,24 +185,24 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00222",
    "found": [
     {
-     "start": 50,
-     "end": 105,
+     "start": 44,
+     "end": 99,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0169#8"
      ]
     },
     {
-     "start": 226,
-     "end": 282,
+     "start": 220,
+     "end": 276,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0093#7"
      ]
     },
     {
-     "start": 305,
-     "end": 359,
+     "start": 299,
+     "end": 353,
      "kind": "poem",
      "refs": [
       "poem/0093IbnAbiRabica.Diwan.JK007556/p0095#11",
@@ -231,16 +231,16 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00250",
    "found": [
     {
-     "start": 392,
-     "end": 412,
+     "start": 386,
+     "end": 406,
      "kind": "quran",
      "refs": [
       "quran/85:20"
      ]
     },
     {
-     "start": 428,
-     "end": 443,
+     "start": 422,
+     "end": 437,
      "kind": "quran",
      "refs": [
       "quran/85:21"
@@ -253,8 +253,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00252",
    "found": [
     {
-     "start": 435,
-     "end": 463,
+     "start": 425,
+     "end": 453,
      "kind": "quran",
      "refs": [
       "quran/75:3"
@@ -282,8 +282,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00417",
    "found": [
     {
-     "start": 544,
-     "end": 578,
+     "start": 534,
+     "end": 568,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#36"
@@ -301,8 +301,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00451",
    "found": [
     {
-     "start": 705,
-     "end": 723,
+     "start": 695,
+     "end": 713,
      "kind": "quran",
      "refs": [
       "quran/9:19"
@@ -355,16 +355,16 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e00845",
    "found": [
     {
-     "start": 360,
-     "end": 385,
+     "start": 350,
+     "end": 375,
      "kind": "quran",
      "refs": [
       "quran/12:41"
      ]
     },
     {
-     "start": 579,
-     "end": 626,
+     "start": 569,
+     "end": 616,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0003#20"
@@ -402,8 +402,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01118",
    "found": [
     {
-     "start": 452,
-     "end": 505,
+     "start": 442,
+     "end": 495,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0564#1"
@@ -431,8 +431,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01478",
    "found": [
     {
-     "start": 549,
-     "end": 582,
+     "start": 539,
+     "end": 572,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0044#1"
@@ -450,8 +450,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01522",
    "found": [
     {
-     "start": 284,
-     "end": 341,
+     "start": 274,
+     "end": 331,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0006#7"
@@ -464,8 +464,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01542",
    "found": [
     {
-     "start": 99,
-     "end": 126,
+     "start": 89,
+     "end": 116,
      "kind": "quran",
      "refs": [
       "quran/2:46"
@@ -478,8 +478,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01615",
    "found": [
     {
-     "start": 63,
-     "end": 89,
+     "start": 53,
+     "end": 79,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0024#1"
@@ -497,8 +497,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01668",
    "found": [
     {
-     "start": 61,
-     "end": 97,
+     "start": 51,
+     "end": 87,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0155#9"
@@ -516,16 +516,16 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01681",
    "found": [
     {
-     "start": 214,
-     "end": 231,
+     "start": 204,
+     "end": 221,
      "kind": "quran",
      "refs": [
       "quran/5:83"
      ]
     },
     {
-     "start": 268,
-     "end": 291,
+     "start": 258,
+     "end": 281,
      "kind": "quran",
      "refs": [
       "poem/0638IbnCarabi.Diwan.JK007629/p0582#4",
@@ -533,8 +533,8 @@
      ]
     },
     {
-     "start": 354,
-     "end": 398,
+     "start": 344,
+     "end": 388,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0005#6"
@@ -582,8 +582,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e01920",
    "found": [
     {
-     "start": 59,
-     "end": 80,
+     "start": 50,
+     "end": 71,
      "kind": "quran",
      "refs": [
       "quran/49:9"
@@ -616,8 +616,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02133",
    "found": [
     {
-     "start": 879,
-     "end": 897,
+     "start": 872,
+     "end": 890,
      "kind": "quran",
      "refs": [
       "quran/24:35",
@@ -629,8 +629,8 @@
      ]
     },
     {
-     "start": 975,
-     "end": 996,
+     "start": 968,
+     "end": 989,
      "kind": "quran",
      "refs": [
       "quran/46:25"
@@ -643,8 +643,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02134",
    "found": [
     {
-     "start": 689,
-     "end": 718,
+     "start": 679,
+     "end": 708,
      "kind": "quran",
      "refs": [
       "quran/2:229"
@@ -722,16 +722,16 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02518",
    "found": [
     {
-     "start": 603,
-     "end": 639,
+     "start": 593,
+     "end": 629,
      "kind": "quran",
      "refs": [
       "quran/29:42"
      ]
     },
     {
-     "start": 882,
-     "end": 901,
+     "start": 872,
+     "end": 891,
      "kind": "quran",
      "refs": [
       "quran/87:13"
@@ -744,8 +744,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02552",
    "found": [
     {
-     "start": 384,
-     "end": 413,
+     "start": 374,
+     "end": 403,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0035#7"
@@ -758,8 +758,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02565",
    "found": [
     {
-     "start": 228,
-     "end": 254,
+     "start": 221,
+     "end": 247,
      "kind": "poem",
      "refs": [
       "poem/0095CadiIbnRiqac.Diwan.JK007553/p0048#1"
@@ -772,8 +772,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02672",
    "found": [
     {
-     "start": 409,
-     "end": 454,
+     "start": 400,
+     "end": 445,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0081#3"
@@ -786,8 +786,8 @@
    "entry": "dict/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145/e02752",
    "found": [
     {
-     "start": 124,
-     "end": 181,
+     "start": 115,
+     "end": 172,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0061#1"

@@ -73,7 +73,7 @@
   function ajza(n){return count(n,"جزء واحد","جزآن","أجزاء","جزءاً");}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   var ORDER="ءبتثجحخدذرزسشصضطظعغفقكلمنهوي";
-  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+ar(m[1])+" هـ":"";}
+  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+m[1].replace(/\d/g,function(d){return AR[d];})+" هـ":"";} // a year, never grouped («١٢٠٥»)
   var qs=new URLSearchParams(location.search),dicts=[],cur=null,letter=null;
   function save(){try{history.replaceState(null,"","?d="+encodeURIComponent(cur.id)+"&l="+encodeURIComponent(letter));}catch(e){}}
   function shelf(){

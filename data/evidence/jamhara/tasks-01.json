@@ -6,8 +6,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00001",
    "found": [
     {
-     "start": 324,
-     "end": 376,
+     "start": 315,
+     "end": 367,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0001#14"
@@ -40,8 +40,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00007",
    "found": [
     {
-     "start": 455,
-     "end": 472,
+     "start": 448,
+     "end": 465,
      "kind": "quran",
      "refs": [
       "quran/19:89"
@@ -79,16 +79,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00017",
    "found": [
     {
-     "start": 498,
-     "end": 527,
+     "start": 491,
+     "end": 520,
      "kind": "quran",
      "refs": [
       "quran/9:10"
      ]
     },
     {
-     "start": 1301,
-     "end": 1351,
+     "start": 1294,
+     "end": 1344,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0059#16"
@@ -101,40 +101,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00018",
    "found": [
     {
-     "start": 839,
-     "end": 870,
+     "start": 832,
+     "end": 863,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnMalik.Diwan.JK007525/p0004#9"
      ]
     },
     {
-     "start": 1206,
-     "end": 1262,
+     "start": 1199,
+     "end": 1255,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0243#4"
      ]
     },
     {
-     "start": 1332,
-     "end": 1350,
+     "start": 1325,
+     "end": 1343,
      "kind": "quran",
      "refs": [
       "quran/16:120"
      ]
     },
     {
-     "start": 1430,
-     "end": 1453,
+     "start": 1423,
+     "end": 1446,
      "kind": "quran",
      "refs": [
       "quran/23:52"
      ]
     },
     {
-     "start": 2180,
-     "end": 2213,
+     "start": 2173,
+     "end": 2206,
      "kind": "quran",
      "refs": [
       "quran/43:4"
@@ -162,24 +162,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00026",
    "found": [
     {
-     "start": 891,
-     "end": 936,
+     "start": 883,
+     "end": 928,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0103#24"
      ]
     },
     {
-     "start": 1603,
-     "end": 1653,
+     "start": 1595,
+     "end": 1645,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0015#14"
      ]
     },
     {
-     "start": 1752,
-     "end": 1781,
+     "start": 1744,
+     "end": 1773,
      "kind": "quran",
      "refs": [
       "quran/38:32"
@@ -222,8 +222,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00033",
    "found": [
     {
-     "start": 417,
-     "end": 462,
+     "start": 409,
+     "end": 454,
      "kind": "poem",
      "refs": [
       "poem/0030CurwaIbnHizam.Diwan.JK007555/p0015#9"
@@ -241,24 +241,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00035",
    "found": [
     {
-     "start": 384,
-     "end": 419,
+     "start": 376,
+     "end": 411,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0017#9"
      ]
     },
     {
-     "start": 687,
-     "end": 720,
+     "start": 679,
+     "end": 712,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0219#7"
      ]
     },
     {
-     "start": 1447,
-     "end": 1492,
+     "start": 1439,
+     "end": 1484,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0026#5"
@@ -296,8 +296,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00043",
    "found": [
     {
-     "start": 291,
-     "end": 344,
+     "start": 283,
+     "end": 336,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnQumaya.Diwan.JK007523/p0029#1"
@@ -320,8 +320,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00054",
    "found": [
     {
-     "start": 147,
-     "end": 197,
+     "start": 139,
+     "end": 189,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0011#4"
@@ -354,8 +354,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00073",
    "found": [
     {
-     "start": 534,
-     "end": 567,
+     "start": 526,
+     "end": 559,
      "kind": "quran",
      "refs": [
       "quran/14:26"
@@ -403,24 +403,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00089",
    "found": [
     {
-     "start": 132,
-     "end": 193,
+     "start": 124,
+     "end": 185,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0021#18"
      ]
     },
     {
-     "start": 643,
-     "end": 687,
+     "start": 635,
+     "end": 679,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#65"
      ]
     },
     {
-     "start": 1088,
-     "end": 1110,
+     "start": 1080,
+     "end": 1102,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0004#3"
@@ -448,8 +448,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00095",
    "found": [
     {
-     "start": 1247,
-     "end": 1298,
+     "start": 1239,
+     "end": 1290,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0482#8"
@@ -462,16 +462,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00097",
    "found": [
     {
-     "start": 301,
-     "end": 343,
+     "start": 293,
+     "end": 335,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0033#19"
      ]
     },
     {
-     "start": 353,
-     "end": 400,
+     "start": 345,
+     "end": 392,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0033#20"
@@ -484,16 +484,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00099",
    "found": [
     {
-     "start": 354,
-     "end": 392,
+     "start": 346,
+     "end": 384,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0213#6"
      ]
     },
     {
-     "start": 1172,
-     "end": 1189,
+     "start": 1164,
+     "end": 1181,
      "kind": "quran",
      "refs": [
       "quran/56:4"
@@ -506,8 +506,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00100",
    "found": [
     {
-     "start": 556,
-     "end": 607,
+     "start": 548,
+     "end": 599,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0043#8"
@@ -535,8 +535,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00108",
    "found": [
     {
-     "start": 96,
-     "end": 148,
+     "start": 88,
+     "end": 140,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0064#1"
@@ -549,16 +549,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00110",
    "found": [
     {
-     "start": 317,
-     "end": 369,
+     "start": 309,
+     "end": 361,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0059#10"
      ]
     },
     {
-     "start": 780,
-     "end": 827,
+     "start": 772,
+     "end": 819,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0004#1"
@@ -571,8 +571,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00111",
    "found": [
     {
-     "start": 795,
-     "end": 853,
+     "start": 787,
+     "end": 845,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0019#3"
@@ -590,8 +590,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00113",
    "found": [
     {
-     "start": 70,
-     "end": 106,
+     "start": 63,
+     "end": 99,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0098#14"
@@ -609,16 +609,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00117",
    "found": [
     {
-     "start": 549,
-     "end": 610,
+     "start": 541,
+     "end": 602,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0037#1"
      ]
     },
     {
-     "start": 680,
-     "end": 724,
+     "start": 672,
+     "end": 716,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0018#11"
@@ -631,8 +631,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00118",
    "found": [
     {
-     "start": 419,
-     "end": 473,
+     "start": 411,
+     "end": 465,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0013#1"
@@ -645,32 +645,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00119",
    "found": [
     {
-     "start": 162,
-     "end": 186,
+     "start": 154,
+     "end": 178,
      "kind": "quran",
      "refs": [
       "quran/3:35"
      ]
     },
     {
-     "start": 1064,
-     "end": 1113,
+     "start": 1056,
+     "end": 1105,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0049#7"
      ]
     },
     {
-     "start": 1205,
-     "end": 1247,
+     "start": 1197,
+     "end": 1239,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0002#11"
      ]
     },
     {
-     "start": 1591,
-     "end": 1636,
+     "start": 1583,
+     "end": 1628,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0028#2"
@@ -713,8 +713,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00130",
    "found": [
     {
-     "start": 397,
-     "end": 449,
+     "start": 389,
+     "end": 441,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0016#8"
@@ -732,8 +732,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00134",
    "found": [
     {
-     "start": 203,
-     "end": 229,
+     "start": 195,
+     "end": 221,
      "kind": "poem",
      "refs": [
       "poem/0406SharifRadi.Diwan.JK007608/p1366#4",
@@ -741,8 +741,8 @@
      ]
     },
     {
-     "start": 390,
-     "end": 442,
+     "start": 382,
+     "end": 434,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0054#2"
@@ -775,16 +775,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00149",
    "found": [
     {
-     "start": 168,
-     "end": 208,
+     "start": 158,
+     "end": 198,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0033#24"
      ]
     },
     {
-     "start": 763,
-     "end": 812,
+     "start": 753,
+     "end": 802,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#11"
@@ -807,8 +807,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00157",
    "found": [
     {
-     "start": 265,
-     "end": 293,
+     "start": 257,
+     "end": 285,
      "kind": "quran",
      "refs": [
       "quran/18:94"
@@ -821,16 +821,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00159",
    "found": [
     {
-     "start": 160,
-     "end": 210,
+     "start": 152,
+     "end": 202,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0041#3"
      ]
     },
     {
-     "start": 327,
-     "end": 345,
+     "start": 319,
+     "end": 337,
      "kind": "quran",
      "refs": [
       "quran/43:57"
@@ -848,8 +848,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00163",
    "found": [
     {
-     "start": 172,
-     "end": 222,
+     "start": 164,
+     "end": 214,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0003#2"
@@ -872,8 +872,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00168",
    "found": [
     {
-     "start": 476,
-     "end": 528,
+     "start": 468,
+     "end": 520,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0001#9"
@@ -891,8 +891,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00170",
    "found": [
     {
-     "start": 73,
-     "end": 119,
+     "start": 65,
+     "end": 111,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0068#11"
@@ -905,16 +905,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00171",
    "found": [
     {
-     "start": 490,
-     "end": 510,
+     "start": 483,
+     "end": 503,
      "kind": "quran",
      "refs": [
       "quran/19:96"
      ]
     },
     {
-     "start": 625,
-     "end": 680,
+     "start": 618,
+     "end": 673,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0005#1"
@@ -937,8 +937,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00180",
    "found": [
     {
-     "start": 236,
-     "end": 277,
+     "start": 228,
+     "end": 269,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0086#12"
@@ -956,8 +956,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00183",
    "found": [
     {
-     "start": 262,
-     "end": 281,
+     "start": 254,
+     "end": 273,
      "kind": "quran",
      "refs": [
       "quran/16:69"
@@ -970,8 +970,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00184",
    "found": [
     {
-     "start": 485,
-     "end": 529,
+     "start": 477,
+     "end": 521,
      "kind": "poem",
      "refs": [
       "poem/0005Hadira.Diwan.JK007504/p0018#2"
@@ -984,8 +984,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00185",
    "found": [
     {
-     "start": 123,
-     "end": 152,
+     "start": 115,
+     "end": 144,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#13"
@@ -1008,8 +1008,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00192",
    "found": [
     {
-     "start": 485,
-     "end": 519,
+     "start": 477,
+     "end": 511,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0433#2"
@@ -1022,8 +1022,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00193",
    "found": [
     {
-     "start": 770,
-     "end": 816,
+     "start": 762,
+     "end": 808,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0055#7"
@@ -1041,8 +1041,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00195",
    "found": [
     {
-     "start": 153,
-     "end": 203,
+     "start": 145,
+     "end": 195,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0014#8"
@@ -1055,24 +1055,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00196",
    "found": [
     {
-     "start": 147,
-     "end": 194,
+     "start": 139,
+     "end": 186,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0070#5"
      ]
     },
     {
-     "start": 502,
-     "end": 546,
+     "start": 494,
+     "end": 538,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0091#11"
      ]
     },
     {
-     "start": 752,
-     "end": 812,
+     "start": 744,
+     "end": 804,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0033#15"
@@ -1090,8 +1090,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00198",
    "found": [
     {
-     "start": 246,
-     "end": 292,
+     "start": 238,
+     "end": 284,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0039#12"
@@ -1104,8 +1104,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00199",
    "found": [
     {
-     "start": 1387,
-     "end": 1431,
+     "start": 1379,
+     "end": 1423,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#66"
@@ -1118,16 +1118,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00201",
    "found": [
     {
-     "start": 111,
-     "end": 148,
+     "start": 103,
+     "end": 140,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0019#4"
      ]
     },
     {
-     "start": 1137,
-     "end": 1192,
+     "start": 1129,
+     "end": 1184,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0001#6"
@@ -1140,8 +1140,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00202",
    "found": [
     {
-     "start": 106,
-     "end": 159,
+     "start": 98,
+     "end": 151,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0019#7"
@@ -1154,8 +1154,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00204",
    "found": [
     {
-     "start": 154,
-     "end": 183,
+     "start": 146,
+     "end": 175,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0219#2"
@@ -1173,8 +1173,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00211",
    "found": [
     {
-     "start": 535,
-     "end": 592,
+     "start": 527,
+     "end": 584,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0030#3"
@@ -1192,8 +1192,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00214",
    "found": [
     {
-     "start": 608,
-     "end": 669,
+     "start": 600,
+     "end": 661,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0291#7"
@@ -1206,16 +1206,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00215",
    "found": [
     {
-     "start": 66,
-     "end": 108,
+     "start": 58,
+     "end": 100,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0068#6"
      ]
     },
     {
-     "start": 314,
-     "end": 349,
+     "start": 306,
+     "end": 341,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0083#2"
@@ -1253,8 +1253,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00224",
    "found": [
     {
-     "start": 247,
-     "end": 299,
+     "start": 239,
+     "end": 291,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0027#3"
@@ -1267,8 +1267,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00225",
    "found": [
     {
-     "start": 343,
-     "end": 396,
+     "start": 335,
+     "end": 388,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0008#4"
@@ -1286,8 +1286,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00228",
    "found": [
     {
-     "start": 382,
-     "end": 409,
+     "start": 374,
+     "end": 401,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0025#6"
@@ -1300,8 +1300,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00233",
    "found": [
     {
-     "start": 82,
-     "end": 121,
+     "start": 74,
+     "end": 113,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0004#3"
@@ -1339,8 +1339,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00242",
    "found": [
     {
-     "start": 336,
-     "end": 389,
+     "start": 328,
+     "end": 381,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0003#5"
@@ -1358,8 +1358,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00244",
    "found": [
     {
-     "start": 327,
-     "end": 380,
+     "start": 319,
+     "end": 372,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0011#1"
@@ -1387,8 +1387,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00257",
    "found": [
     {
-     "start": 224,
-     "end": 258,
+     "start": 217,
+     "end": 251,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0171#2"
@@ -1406,8 +1406,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00261",
    "found": [
     {
-     "start": 562,
-     "end": 599,
+     "start": 554,
+     "end": 591,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0002#8"
@@ -1430,8 +1430,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00265",
    "found": [
     {
-     "start": 62,
-     "end": 82,
+     "start": 54,
+     "end": 74,
      "kind": "quran",
      "refs": [
       "quran/28:32"
@@ -1454,16 +1454,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00273",
    "found": [
     {
-     "start": 298,
-     "end": 325,
+     "start": 290,
+     "end": 317,
      "kind": "quran",
      "refs": [
       "quran/38:16"
      ]
     },
     {
-     "start": 360,
-     "end": 415,
+     "start": 352,
+     "end": 407,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0040#13"
@@ -1476,16 +1476,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00275",
    "found": [
     {
-     "start": 102,
-     "end": 123,
+     "start": 94,
+     "end": 115,
      "kind": "quran",
      "refs": [
       "quran/2:265"
      ]
     },
     {
-     "start": 625,
-     "end": 675,
+     "start": 617,
+     "end": 667,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0044#1"
@@ -1523,8 +1523,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00290",
    "found": [
     {
-     "start": 529,
-     "end": 556,
+     "start": 521,
+     "end": 548,
      "kind": "quran",
      "refs": [
       "quran/38:6"
@@ -1547,16 +1547,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00293",
    "found": [
     {
-     "start": 324,
-     "end": 368,
+     "start": 316,
+     "end": 360,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0046#10"
      ]
     },
     {
-     "start": 1099,
-     "end": 1155,
+     "start": 1091,
+     "end": 1147,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0137#2"
@@ -1574,8 +1574,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00295",
    "found": [
     {
-     "start": 498,
-     "end": 546,
+     "start": 490,
+     "end": 538,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0070#50"
@@ -1588,8 +1588,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00299",
    "found": [
     {
-     "start": 88,
-     "end": 141,
+     "start": 80,
+     "end": 133,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0018#2"
@@ -1602,16 +1602,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00302",
    "found": [
     {
-     "start": 65,
-     "end": 84,
+     "start": 57,
+     "end": 76,
      "kind": "quran",
      "refs": [
       "quran/3:161"
      ]
     },
     {
-     "start": 395,
-     "end": 451,
+     "start": 387,
+     "end": 443,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0004#2"
@@ -1634,8 +1634,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00307",
    "found": [
     {
-     "start": 705,
-     "end": 757,
+     "start": 697,
+     "end": 749,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0007#11"
@@ -1658,8 +1658,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00315",
    "found": [
     {
-     "start": 306,
-     "end": 363,
+     "start": 298,
+     "end": 355,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0095#8"
@@ -1697,16 +1697,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00330",
    "found": [
     {
-     "start": 163,
-     "end": 218,
+     "start": 155,
+     "end": 210,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0076#7"
      ]
     },
     {
-     "start": 395,
-     "end": 440,
+     "start": 387,
+     "end": 432,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#73"
@@ -1734,8 +1734,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00342",
    "found": [
     {
-     "start": 591,
-     "end": 645,
+     "start": 581,
+     "end": 635,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0003#1"
@@ -1758,8 +1758,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00345",
    "found": [
     {
-     "start": 103,
-     "end": 149,
+     "start": 93,
+     "end": 139,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0007#9"
@@ -1827,16 +1827,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00380",
    "found": [
     {
-     "start": 144,
-     "end": 200,
+     "start": 134,
+     "end": 190,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0082#4"
      ]
     },
     {
-     "start": 203,
-     "end": 261,
+     "start": 193,
+     "end": 251,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0082#7"
@@ -1889,8 +1889,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00402",
    "found": [
     {
-     "start": 326,
-     "end": 363,
+     "start": 316,
+     "end": 353,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0024#6"
@@ -1908,8 +1908,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00404",
    "found": [
     {
-     "start": 114,
-     "end": 171,
+     "start": 104,
+     "end": 161,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0008#2"
@@ -1932,8 +1932,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00411",
    "found": [
     {
-     "start": 602,
-     "end": 643,
+     "start": 592,
+     "end": 633,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0015#53"
@@ -1991,8 +1991,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00445",
    "found": [
     {
-     "start": 113,
-     "end": 167,
+     "start": 101,
+     "end": 155,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0007#1"
@@ -2015,16 +2015,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00460",
    "found": [
     {
-     "start": 67,
-     "end": 117,
+     "start": 57,
+     "end": 107,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0003#2"
      ]
     },
     {
-     "start": 210,
-     "end": 258,
+     "start": 200,
+     "end": 248,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0029#16"
@@ -2047,8 +2047,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00469",
    "found": [
     {
-     "start": 285,
-     "end": 337,
+     "start": 275,
+     "end": 327,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0152#3"
@@ -2071,8 +2071,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00486",
    "found": [
     {
-     "start": 196,
-     "end": 230,
+     "start": 186,
+     "end": 220,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0433#2"
@@ -2090,8 +2090,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00488",
    "found": [
     {
-     "start": 293,
-     "end": 349,
+     "start": 283,
+     "end": 339,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0016#1"
@@ -2124,8 +2124,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00496",
    "found": [
     {
-     "start": 377,
-     "end": 421,
+     "start": 367,
+     "end": 411,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0116#1"
@@ -2148,8 +2148,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00513",
    "found": [
     {
-     "start": 384,
-     "end": 432,
+     "start": 374,
+     "end": 422,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0028#1"
@@ -2192,8 +2192,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00528",
    "found": [
     {
-     "start": 352,
-     "end": 389,
+     "start": 342,
+     "end": 379,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0041#2"
@@ -2211,8 +2211,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00530",
    "found": [
     {
-     "start": 86,
-     "end": 139,
+     "start": 76,
+     "end": 129,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0053#36"
@@ -2225,8 +2225,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00538",
    "found": [
     {
-     "start": 276,
-     "end": 331,
+     "start": 266,
+     "end": 321,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0025#4",
@@ -2265,8 +2265,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00565",
    "found": [
     {
-     "start": 60,
-     "end": 104,
+     "start": 50,
+     "end": 94,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0169#5"
@@ -2294,8 +2294,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00573",
    "found": [
     {
-     "start": 286,
-     "end": 313,
+     "start": 276,
+     "end": 303,
      "kind": "quran",
      "refs": [
       "quran/38:6"
@@ -2318,8 +2318,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00581",
    "found": [
     {
-     "start": 409,
-     "end": 444,
+     "start": 399,
+     "end": 434,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0212#4"
@@ -2347,8 +2347,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00590",
    "found": [
     {
-     "start": 127,
-     "end": 182,
+     "start": 117,
+     "end": 172,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0098#14"
@@ -2381,8 +2381,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00611",
    "found": [
     {
-     "start": 238,
-     "end": 295,
+     "start": 228,
+     "end": 285,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0086#11"
@@ -2405,8 +2405,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00626",
    "found": [
     {
-     "start": 426,
-     "end": 482,
+     "start": 417,
+     "end": 473,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0002#20"
@@ -2449,8 +2449,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00646",
    "found": [
     {
-     "start": 341,
-     "end": 384,
+     "start": 333,
+     "end": 376,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0015#16"
@@ -2473,24 +2473,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00651",
    "found": [
     {
-     "start": 404,
-     "end": 418,
+     "start": 396,
+     "end": 410,
      "kind": "quran",
      "refs": [
       "quran/7:139"
      ]
     },
     {
-     "start": 518,
-     "end": 561,
+     "start": 510,
+     "end": 553,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0017#23"
      ]
     },
     {
-     "start": 978,
-     "end": 1031,
+     "start": 970,
+     "end": 1023,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0049#9"
@@ -2518,8 +2518,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00657",
    "found": [
     {
-     "start": 74,
-     "end": 128,
+     "start": 66,
+     "end": 120,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnMalik.Diwan.JK007525/p0003#9"
@@ -2542,24 +2542,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00663",
    "found": [
     {
-     "start": 218,
-     "end": 266,
+     "start": 210,
+     "end": 258,
      "kind": "quran",
      "refs": [
       "quran/7:97"
      ]
     },
     {
-     "start": 688,
-     "end": 740,
+     "start": 680,
+     "end": 732,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0029#2"
      ]
     },
     {
-     "start": 798,
-     "end": 888,
+     "start": 790,
+     "end": 880,
      "kind": "quran",
      "refs": [
       "quran/29:41"
@@ -2582,8 +2582,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00673",
    "found": [
     {
-     "start": 521,
-     "end": 552,
+     "start": 513,
+     "end": 544,
      "kind": "poem",
      "refs": [
       "poem/0060MucawiyaIbnAbiSufyan.Diwan.JK007541/p0060#2"
@@ -2601,8 +2601,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00676",
    "found": [
     {
-     "start": 355,
-     "end": 409,
+     "start": 347,
+     "end": 401,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0002#4"
@@ -2620,8 +2620,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00684",
    "found": [
     {
-     "start": 710,
-     "end": 764,
+     "start": 702,
+     "end": 756,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0005#3",
@@ -2640,8 +2640,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00687",
    "found": [
     {
-     "start": 203,
-     "end": 244,
+     "start": 195,
+     "end": 236,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0026#5"
@@ -2664,32 +2664,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00697",
    "found": [
     {
-     "start": 295,
-     "end": 341,
+     "start": 287,
+     "end": 333,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0117#4"
      ]
     },
     {
-     "start": 1056,
-     "end": 1080,
+     "start": 1048,
+     "end": 1072,
      "kind": "quran",
      "refs": [
       "quran/36:62"
      ]
     },
     {
-     "start": 1833,
-     "end": 1884,
+     "start": 1825,
+     "end": 1876,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0003#17"
      ]
     },
     {
-     "start": 2275,
-     "end": 2310,
+     "start": 2267,
+     "end": 2302,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0047#1"
@@ -2702,8 +2702,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00699",
    "found": [
     {
-     "start": 360,
-     "end": 382,
+     "start": 352,
+     "end": 374,
      "kind": "quran",
      "refs": [
       "quran/37:103"
@@ -2716,8 +2716,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00700",
    "found": [
     {
-     "start": 337,
-     "end": 367,
+     "start": 329,
+     "end": 359,
      "kind": "quran",
      "refs": [
       "quran/89:9"
@@ -2730,8 +2730,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00703",
    "found": [
     {
-     "start": 390,
-     "end": 410,
+     "start": 382,
+     "end": 402,
      "kind": "quran",
      "refs": [
       "quran/21:96"
@@ -2744,8 +2744,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00704",
    "found": [
     {
-     "start": 455,
-     "end": 484,
+     "start": 447,
+     "end": 476,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#30"
@@ -2758,8 +2758,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00705",
    "found": [
     {
-     "start": 2583,
-     "end": 2628,
+     "start": 2575,
+     "end": 2620,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0018#3"
@@ -2772,8 +2772,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00706",
    "found": [
     {
-     "start": 114,
-     "end": 141,
+     "start": 106,
+     "end": 133,
      "kind": "quran",
      "refs": [
       "quran/58:22"
@@ -2786,8 +2786,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00707",
    "found": [
     {
-     "start": 576,
-     "end": 619,
+     "start": 568,
+     "end": 611,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0036#1"
@@ -2805,40 +2805,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00709",
    "found": [
     {
-     "start": 216,
-     "end": 240,
+     "start": 208,
+     "end": 232,
      "kind": "quran",
      "refs": [
       "quran/21:98"
      ]
     },
     {
-     "start": 344,
-     "end": 389,
+     "start": 336,
+     "end": 381,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0005#1"
      ]
     },
     {
-     "start": 978,
-     "end": 1031,
+     "start": 970,
+     "end": 1023,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnQumaya.Diwan.JK007523/p0029#1"
      ]
     },
     {
-     "start": 1714,
-     "end": 1767,
+     "start": 1706,
+     "end": 1759,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0151#3"
      ]
     },
     {
-     "start": 2297,
-     "end": 2314,
+     "start": 2289,
+     "end": 2306,
      "kind": "quran",
      "refs": [
       "quran/21:43"
@@ -2866,8 +2866,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00715",
    "found": [
     {
-     "start": 824,
-     "end": 857,
+     "start": 816,
+     "end": 849,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0030#2"
@@ -2880,16 +2880,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00716",
    "found": [
     {
-     "start": 653,
-     "end": 694,
+     "start": 645,
+     "end": 686,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0054#18"
      ]
     },
     {
-     "start": 890,
-     "end": 936,
+     "start": 882,
+     "end": 928,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#44"
@@ -2902,8 +2902,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00718",
    "found": [
     {
-     "start": 761,
-     "end": 802,
+     "start": 753,
+     "end": 794,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0052#2"
@@ -2916,24 +2916,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00719",
    "found": [
     {
-     "start": 908,
-     "end": 926,
+     "start": 900,
+     "end": 918,
      "kind": "quran",
      "refs": [
       "quran/4:2"
      ]
     },
     {
-     "start": 1137,
-     "end": 1178,
+     "start": 1129,
+     "end": 1170,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0011#1"
      ]
     },
     {
-     "start": 2327,
-     "end": 2345,
+     "start": 2319,
+     "end": 2337,
      "kind": "quran",
      "refs": [
       "quran/38:32"
@@ -2946,8 +2946,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00724",
    "found": [
     {
-     "start": 500,
-     "end": 546,
+     "start": 490,
+     "end": 536,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0119#27"
@@ -2965,16 +2965,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00727",
    "found": [
     {
-     "start": 166,
-     "end": 211,
+     "start": 156,
+     "end": 201,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0034#8"
      ]
     },
     {
-     "start": 680,
-     "end": 734,
+     "start": 670,
+     "end": 724,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0008#13"
@@ -2997,24 +2997,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00730",
    "found": [
     {
-     "start": 102,
-     "end": 124,
+     "start": 92,
+     "end": 114,
      "kind": "quran",
      "refs": [
       "quran/2:275"
      ]
     },
     {
-     "start": 414,
-     "end": 452,
+     "start": 404,
+     "end": 442,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0014#2"
      ]
     },
     {
-     "start": 715,
-     "end": 758,
+     "start": 705,
+     "end": 748,
      "kind": "quran",
      "refs": [
       "quran/2:235"
@@ -3027,8 +3027,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00732",
    "found": [
     {
-     "start": 328,
-     "end": 379,
+     "start": 318,
+     "end": 369,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0083#1"
@@ -3046,16 +3046,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00736",
    "found": [
     {
-     "start": 714,
-     "end": 747,
+     "start": 704,
+     "end": 737,
      "kind": "quran",
      "refs": [
       "quran/9:47"
      ]
     },
     {
-     "start": 954,
-     "end": 1022,
+     "start": 944,
+     "end": 1012,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0022#3"
@@ -3073,32 +3073,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00741",
    "found": [
     {
-     "start": 565,
-     "end": 594,
+     "start": 557,
+     "end": 586,
      "kind": "quran",
      "refs": [
       "quran/78:24"
      ]
     },
     {
-     "start": 1770,
-     "end": 1831,
+     "start": 1762,
+     "end": 1823,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0014#18"
      ]
     },
     {
-     "start": 1883,
-     "end": 1932,
+     "start": 1875,
+     "end": 1924,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#20"
      ]
     },
     {
-     "start": 4736,
-     "end": 4771,
+     "start": 4728,
+     "end": 4763,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0017#16"
@@ -3126,24 +3126,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00748",
    "found": [
     {
-     "start": 206,
-     "end": 229,
+     "start": 198,
+     "end": 221,
      "kind": "quran",
      "refs": [
       "quran/46:9"
      ]
     },
     {
-     "start": 1398,
-     "end": 1417,
+     "start": 1390,
+     "end": 1409,
      "kind": "quran",
      "refs": [
       "quran/26:22"
      ]
     },
     {
-     "start": 1522,
-     "end": 1555,
+     "start": 1514,
+     "end": 1547,
      "kind": "poem",
      "refs": [
       "poem/0001HatimTai.Diwan.JK007514/p0016#3"
@@ -3166,16 +3166,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00753",
    "found": [
     {
-     "start": 1199,
-     "end": 1239,
+     "start": 1191,
+     "end": 1231,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0459#6"
      ]
     },
     {
-     "start": 2199,
-     "end": 2221,
+     "start": 2191,
+     "end": 2213,
      "kind": "quran",
      "refs": [
       "quran/72:19"
@@ -3188,16 +3188,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00755",
    "found": [
     {
-     "start": 86,
-     "end": 140,
+     "start": 78,
+     "end": 132,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0002#10"
      ]
     },
     {
-     "start": 907,
-     "end": 959,
+     "start": 899,
+     "end": 951,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0002#5"
@@ -3235,8 +3235,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00768",
    "found": [
     {
-     "start": 915,
-     "end": 964,
+     "start": 907,
+     "end": 956,
      "kind": "poem",
      "refs": [
       "poem/0584IbnMunqidhShayzari.Diwan.JK007587/p0363#4"
@@ -3249,8 +3249,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00770",
    "found": [
     {
-     "start": 831,
-     "end": 878,
+     "start": 823,
+     "end": 870,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0008#1"
@@ -3263,16 +3263,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00772",
    "found": [
     {
-     "start": 806,
-     "end": 841,
+     "start": 798,
+     "end": 833,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0108#3"
      ]
     },
     {
-     "start": 1131,
-     "end": 1155,
+     "start": 1123,
+     "end": 1147,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0055#9"
@@ -3285,48 +3285,48 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00773",
    "found": [
     {
-     "start": 620,
-     "end": 661,
+     "start": 612,
+     "end": 653,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0044#6"
      ]
     },
     {
-     "start": 967,
-     "end": 1017,
+     "start": 959,
+     "end": 1009,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0002#7"
      ]
     },
     {
-     "start": 1318,
-     "end": 1372,
+     "start": 1310,
+     "end": 1364,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0001#1"
      ]
     },
     {
-     "start": 1807,
-     "end": 1856,
+     "start": 1799,
+     "end": 1848,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0003#1"
      ]
     },
     {
-     "start": 2670,
-     "end": 2691,
+     "start": 2662,
+     "end": 2683,
      "kind": "poem",
      "refs": [
       "poem/0406SharifRadi.Diwan.JK007608/p1539#7"
      ]
     },
     {
-     "start": 2980,
-     "end": 3027,
+     "start": 2972,
+     "end": 3019,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0026#10"
@@ -3339,24 +3339,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00775",
    "found": [
     {
-     "start": 148,
-     "end": 209,
+     "start": 142,
+     "end": 203,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0203#10"
      ]
     },
     {
-     "start": 671,
-     "end": 695,
+     "start": 665,
+     "end": 689,
      "kind": "quran",
      "refs": [
       "quran/42:23"
      ]
     },
     {
-     "start": 1558,
-     "end": 1611,
+     "start": 1552,
+     "end": 1605,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0050#15"
@@ -3369,32 +3369,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00776",
    "found": [
     {
-     "start": 510,
-     "end": 564,
+     "start": 502,
+     "end": 556,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0218#1"
      ]
     },
     {
-     "start": 1085,
-     "end": 1136,
+     "start": 1077,
+     "end": 1128,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0012#25"
      ]
     },
     {
-     "start": 1611,
-     "end": 1629,
+     "start": 1603,
+     "end": 1621,
      "kind": "quran",
      "refs": [
       "quran/23:25"
      ]
     },
     {
-     "start": 2451,
-     "end": 2504,
+     "start": 2443,
+     "end": 2496,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0017#3"
@@ -3407,24 +3407,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00777",
    "found": [
     {
-     "start": 232,
-     "end": 270,
+     "start": 224,
+     "end": 262,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0102#3"
      ]
     },
     {
-     "start": 1709,
-     "end": 1735,
+     "start": 1701,
+     "end": 1727,
      "kind": "poem",
      "refs": [
       "poem/0167BashsharIbnBurdShacir.Diwan.JK007613/p0349#7"
      ]
     },
     {
-     "start": 2200,
-     "end": 2219,
+     "start": 2192,
+     "end": 2211,
      "kind": "quran",
      "refs": [
       "quran/4:101"
@@ -3437,8 +3437,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00778",
    "found": [
     {
-     "start": 1439,
-     "end": 1492,
+     "start": 1431,
+     "end": 1484,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0008#17"
@@ -3456,40 +3456,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00780",
    "found": [
     {
-     "start": 2943,
-     "end": 2990,
+     "start": 2935,
+     "end": 2982,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0232#7"
      ]
     },
     {
-     "start": 3530,
-     "end": 3566,
+     "start": 3522,
+     "end": 3558,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#26"
      ]
     },
     {
-     "start": 6864,
-     "end": 6884,
+     "start": 6856,
+     "end": 6876,
      "kind": "quran",
      "refs": [
       "quran/25:38"
      ]
     },
     {
-     "start": 7496,
-     "end": 7542,
+     "start": 7488,
+     "end": 7534,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#25"
      ]
     },
     {
-     "start": 7701,
-     "end": 7738,
+     "start": 7693,
+     "end": 7730,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0109#10"
@@ -3502,16 +3502,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00781",
    "found": [
     {
-     "start": 1218,
-     "end": 1266,
+     "start": 1210,
+     "end": 1258,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0007#4"
      ]
     },
     {
-     "start": 1519,
-     "end": 1540,
+     "start": 1511,
+     "end": 1532,
      "kind": "quran",
      "refs": [
       "quran/26:171",
@@ -3525,56 +3525,56 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00783",
    "found": [
     {
-     "start": 388,
-     "end": 442,
+     "start": 380,
+     "end": 434,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0093#2"
      ]
     },
     {
-     "start": 536,
-     "end": 580,
+     "start": 528,
+     "end": 572,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0015#28"
      ]
     },
     {
-     "start": 1372,
-     "end": 1425,
+     "start": 1364,
+     "end": 1417,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0002#1"
      ]
     },
     {
-     "start": 1888,
-     "end": 1908,
+     "start": 1880,
+     "end": 1900,
      "kind": "quran",
      "refs": [
       "quran/2:70"
      ]
     },
     {
-     "start": 2239,
-     "end": 2291,
+     "start": 2231,
+     "end": 2283,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0019#5"
      ]
     },
     {
-     "start": 2647,
-     "end": 2688,
+     "start": 2639,
+     "end": 2680,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0012#1"
      ]
     },
     {
-     "start": 6081,
-     "end": 6130,
+     "start": 6073,
+     "end": 6122,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0048#4"
@@ -3587,56 +3587,56 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00784",
    "found": [
     {
-     "start": 164,
-     "end": 222,
+     "start": 156,
+     "end": 214,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0030#1"
      ]
     },
     {
-     "start": 1807,
-     "end": 1857,
+     "start": 1799,
+     "end": 1849,
      "kind": "poem",
      "refs": [
       "poem/0093IbnAbiRabica.Diwan.JK007556/p0147#1"
      ]
     },
     {
-     "start": 4203,
-     "end": 4236,
+     "start": 4195,
+     "end": 4228,
      "kind": "quran",
      "refs": [
       "quran/24:11"
      ]
     },
     {
-     "start": 4311,
-     "end": 4351,
+     "start": 4303,
+     "end": 4343,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0023#14"
      ]
     },
     {
-     "start": 4713,
-     "end": 4751,
+     "start": 4705,
+     "end": 4743,
      "kind": "quran",
      "refs": [
       "quran/40:57"
      ]
     },
     {
-     "start": 4979,
-     "end": 5008,
+     "start": 4971,
+     "end": 5000,
      "kind": "quran",
      "refs": [
       "quran/4:31"
      ]
     },
     {
-     "start": 5326,
-     "end": 5385,
+     "start": 5318,
+     "end": 5377,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0016#8"
@@ -3649,16 +3649,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00786",
    "found": [
     {
-     "start": 598,
-     "end": 624,
+     "start": 590,
+     "end": 616,
      "kind": "quran",
      "refs": [
       "quran/43:79"
      ]
     },
     {
-     "start": 949,
-     "end": 987,
+     "start": 941,
+     "end": 979,
      "kind": "poem",
      "refs": [
       "poem/0080LaylaAkhyaliyya.Diwan.JK007559/p0048#2"
@@ -3681,16 +3681,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00790",
    "found": [
     {
-     "start": 467,
-     "end": 498,
+     "start": 461,
+     "end": 492,
      "kind": "poem",
      "refs": [
       "poem/0093IbnAbiRabica.Diwan.JK007556/p0062#11"
      ]
     },
     {
-     "start": 1868,
-     "end": 1922,
+     "start": 1862,
+     "end": 1916,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0036#2"
@@ -3708,8 +3708,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00794",
    "found": [
     {
-     "start": 447,
-     "end": 503,
+     "start": 439,
+     "end": 495,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0147#1"
@@ -3732,8 +3732,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00799",
    "found": [
     {
-     "start": 242,
-     "end": 277,
+     "start": 234,
+     "end": 269,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#28"
@@ -3761,16 +3761,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00807",
    "found": [
     {
-     "start": 1190,
-     "end": 1235,
+     "start": 1182,
+     "end": 1227,
      "kind": "quran",
      "refs": [
       "quran/2:261"
      ]
     },
     {
-     "start": 1588,
-     "end": 1640,
+     "start": 1580,
+     "end": 1632,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0018#12"
@@ -3788,24 +3788,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00812",
    "found": [
     {
-     "start": 2494,
-     "end": 2515,
+     "start": 2486,
+     "end": 2507,
      "kind": "quran",
      "refs": [
       "quran/21:80"
      ]
     },
     {
-     "start": 2614,
-     "end": 2637,
+     "start": 2606,
+     "end": 2629,
      "kind": "quran",
      "refs": [
       "quran/6:9"
      ]
     },
     {
-     "start": 2811,
-     "end": 2852,
+     "start": 2803,
+     "end": 2844,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0029#4"
@@ -3833,16 +3833,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00820",
    "found": [
     {
-     "start": 60,
-     "end": 93,
+     "start": 52,
+     "end": 85,
      "kind": "quran",
      "refs": [
       "quran/54:36"
      ]
     },
     {
-     "start": 621,
-     "end": 664,
+     "start": 613,
+     "end": 656,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0008#5"
@@ -3875,8 +3875,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00830",
    "found": [
     {
-     "start": 433,
-     "end": 484,
+     "start": 425,
+     "end": 476,
      "kind": "poem",
      "refs": [
       "poem/0001SalamaIbnJandal.Diwan.JK007517/p0033#1",
@@ -3895,8 +3895,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00835",
    "found": [
     {
-     "start": 1999,
-     "end": 2054,
+     "start": 1991,
+     "end": 2046,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0001#10"
@@ -3909,16 +3909,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00838",
    "found": [
     {
-     "start": 244,
-     "end": 299,
+     "start": 236,
+     "end": 291,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0008#14"
      ]
     },
     {
-     "start": 365,
-     "end": 396,
+     "start": 357,
+     "end": 388,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0004#4"
@@ -3931,16 +3931,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00840",
    "found": [
     {
-     "start": 85,
-     "end": 133,
+     "start": 77,
+     "end": 125,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#60"
      ]
     },
     {
-     "start": 567,
-     "end": 619,
+     "start": 559,
+     "end": 611,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0001#20",
@@ -3954,8 +3954,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00842",
    "found": [
     {
-     "start": 271,
-     "end": 301,
+     "start": 263,
+     "end": 293,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0035#1"
@@ -3968,16 +3968,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00843",
    "found": [
     {
-     "start": 160,
-     "end": 219,
+     "start": 152,
+     "end": 211,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0235#11"
      ]
     },
     {
-     "start": 431,
-     "end": 479,
+     "start": 423,
+     "end": 471,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0002#19"
@@ -3995,16 +3995,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00848",
    "found": [
     {
-     "start": 1002,
-     "end": 1056,
+     "start": 994,
+     "end": 1048,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#16"
      ]
     },
     {
-     "start": 2759,
-     "end": 2812,
+     "start": 2751,
+     "end": 2804,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0025#10"
@@ -4017,8 +4017,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00849",
    "found": [
     {
-     "start": 859,
-     "end": 909,
+     "start": 851,
+     "end": 901,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0039#14"
@@ -4036,8 +4036,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00856",
    "found": [
     {
-     "start": 316,
-     "end": 356,
+     "start": 308,
+     "end": 348,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0017#9"
@@ -4050,8 +4050,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00858",
    "found": [
     {
-     "start": 300,
-     "end": 353,
+     "start": 292,
+     "end": 345,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0011#1"
@@ -4069,24 +4069,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00861",
    "found": [
     {
-     "start": 268,
-     "end": 314,
+     "start": 260,
+     "end": 306,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#77"
      ]
     },
     {
-     "start": 733,
-     "end": 765,
+     "start": 725,
+     "end": 757,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0103#4"
      ]
     },
     {
-     "start": 851,
-     "end": 902,
+     "start": 843,
+     "end": 894,
      "kind": "poem",
      "refs": [
       "poem/0328IbnCabdRabbih.Diwan.JK007571/p0182#5"
@@ -4099,8 +4099,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00862",
    "found": [
     {
-     "start": 708,
-     "end": 759,
+     "start": 700,
+     "end": 751,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0056#18"
@@ -4113,16 +4113,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00864",
    "found": [
     {
-     "start": 182,
-     "end": 232,
+     "start": 174,
+     "end": 224,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0031#3"
      ]
     },
     {
-     "start": 653,
-     "end": 671,
+     "start": 645,
+     "end": 663,
      "kind": "quran",
      "refs": [
       "quran/84:19"
@@ -4140,40 +4140,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00868",
    "found": [
     {
-     "start": 339,
-     "end": 394,
+     "start": 331,
+     "end": 386,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0049#4"
      ]
     },
     {
-     "start": 584,
-     "end": 608,
+     "start": 576,
+     "end": 600,
      "kind": "quran",
      "refs": [
       "quran/3:118"
      ]
     },
     {
-     "start": 1613,
-     "end": 1661,
+     "start": 1605,
+     "end": 1653,
      "kind": "poem",
      "refs": [
       "poem/0026KacbIbnZuhayr.Diwan.JK007537/p0060#12"
      ]
     },
     {
-     "start": 2220,
-     "end": 2256,
+     "start": 2212,
+     "end": 2248,
      "kind": "poem",
      "refs": [
       "poem/0001SalamaIbnJandal.Diwan.JK007517/p0027#1"
      ]
     },
     {
-     "start": 2614,
-     "end": 2675,
+     "start": 2606,
+     "end": 2667,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0116#6"
@@ -4186,8 +4186,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00869",
    "found": [
     {
-     "start": 440,
-     "end": 485,
+     "start": 432,
+     "end": 477,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0040#3"
@@ -4210,16 +4210,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00874",
    "found": [
     {
-     "start": 191,
-     "end": 244,
+     "start": 183,
+     "end": 236,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0003#17"
      ]
     },
     {
-     "start": 536,
-     "end": 583,
+     "start": 528,
+     "end": 575,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0121#3"
@@ -4232,8 +4232,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00877",
    "found": [
     {
-     "start": 1215,
-     "end": 1254,
+     "start": 1207,
+     "end": 1246,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0067#26"
@@ -4251,48 +4251,48 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00879",
    "found": [
     {
-     "start": 88,
-     "end": 120,
+     "start": 80,
+     "end": 112,
      "kind": "quran",
      "refs": [
       "quran/37:125"
      ]
     },
     {
-     "start": 1362,
-     "end": 1410,
+     "start": 1354,
+     "end": 1402,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0133#13"
      ]
     },
     {
-     "start": 1557,
-     "end": 1598,
+     "start": 1549,
+     "end": 1590,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0002#18"
      ]
     },
     {
-     "start": 2536,
-     "end": 2583,
+     "start": 2528,
+     "end": 2575,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0012#10"
      ]
     },
     {
-     "start": 3863,
-     "end": 3895,
+     "start": 3855,
+     "end": 3887,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0033#7"
      ]
     },
     {
-     "start": 3915,
-     "end": 3950,
+     "start": 3907,
+     "end": 3942,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0033#8"
@@ -4320,8 +4320,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00889",
    "found": [
     {
-     "start": 1218,
-     "end": 1234,
+     "start": 1210,
+     "end": 1226,
      "kind": "quran",
      "refs": [
       "quran/50:38"
@@ -4334,8 +4334,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00891",
    "found": [
     {
-     "start": 133,
-     "end": 187,
+     "start": 125,
+     "end": 179,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0004#8"
@@ -4348,8 +4348,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00894",
    "found": [
     {
-     "start": 370,
-     "end": 399,
+     "start": 362,
+     "end": 391,
      "kind": "quran",
      "refs": [
       "quran/24:33"
@@ -4362,24 +4362,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00897",
    "found": [
     {
-     "start": 615,
-     "end": 670,
+     "start": 607,
+     "end": 662,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0022#7"
      ]
     },
     {
-     "start": 2771,
-     "end": 2812,
+     "start": 2763,
+     "end": 2804,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0048#2"
      ]
     },
     {
-     "start": 2886,
-     "end": 2939,
+     "start": 2878,
+     "end": 2931,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0009#1"
@@ -4397,24 +4397,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00899",
    "found": [
     {
-     "start": 1175,
-     "end": 1231,
+     "start": 1167,
+     "end": 1223,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0009#2"
      ]
     },
     {
-     "start": 1911,
-     "end": 1961,
+     "start": 1903,
+     "end": 1953,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0025#1"
      ]
     },
     {
-     "start": 2513,
-     "end": 2553,
+     "start": 2505,
+     "end": 2545,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0005#2"
@@ -4427,16 +4427,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00900",
    "found": [
     {
-     "start": 294,
-     "end": 347,
+     "start": 286,
+     "end": 339,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0175#4"
      ]
     },
     {
-     "start": 886,
-     "end": 905,
+     "start": 878,
+     "end": 897,
      "kind": "quran",
      "refs": [
       "quran/113:3"
@@ -4454,16 +4454,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00903",
    "found": [
     {
-     "start": 489,
-     "end": 537,
+     "start": 481,
+     "end": 529,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0469#1"
      ]
     },
     {
-     "start": 899,
-     "end": 952,
+     "start": 891,
+     "end": 944,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0008#8"
@@ -4486,8 +4486,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00911",
    "found": [
     {
-     "start": 821,
-     "end": 868,
+     "start": 813,
+     "end": 860,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0153#3"
@@ -4500,8 +4500,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00912",
    "found": [
     {
-     "start": 1199,
-     "end": 1253,
+     "start": 1191,
+     "end": 1245,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0047#16"
@@ -4514,8 +4514,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00913",
    "found": [
     {
-     "start": 873,
-     "end": 929,
+     "start": 865,
+     "end": 921,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0023#1"
@@ -4533,8 +4533,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00919",
    "found": [
     {
-     "start": 282,
-     "end": 317,
+     "start": 274,
+     "end": 309,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0084#9"
@@ -4547,8 +4547,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00920",
    "found": [
     {
-     "start": 91,
-     "end": 126,
+     "start": 83,
+     "end": 118,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0144#4"
@@ -4561,8 +4561,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00921",
    "found": [
     {
-     "start": 266,
-     "end": 309,
+     "start": 259,
+     "end": 302,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0036#1"
@@ -4580,8 +4580,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00943",
    "found": [
     {
-     "start": 201,
-     "end": 232,
+     "start": 193,
+     "end": 224,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnMalik.Diwan.JK007525/p0004#9"
@@ -4594,8 +4594,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00947",
    "found": [
     {
-     "start": 732,
-     "end": 758,
+     "start": 724,
+     "end": 750,
      "kind": "quran",
      "refs": [
       "quran/28:76"
@@ -4623,8 +4623,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00955",
    "found": [
     {
-     "start": 166,
-     "end": 220,
+     "start": 158,
+     "end": 212,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0028#1"
@@ -4637,8 +4637,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00957",
    "found": [
     {
-     "start": 86,
-     "end": 144,
+     "start": 76,
+     "end": 134,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0017#1"
@@ -4656,8 +4656,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00960",
    "found": [
     {
-     "start": 100,
-     "end": 154,
+     "start": 90,
+     "end": 144,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0008#13"
@@ -4685,8 +4685,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00989",
    "found": [
     {
-     "start": 194,
-     "end": 251,
+     "start": 186,
+     "end": 243,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0027#9"
@@ -4709,8 +4709,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00994",
    "found": [
     {
-     "start": 1046,
-     "end": 1086,
+     "start": 1038,
+     "end": 1078,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0030#4"
@@ -4733,8 +4733,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e00999",
    "found": [
     {
-     "start": 476,
-     "end": 532,
+     "start": 468,
+     "end": 524,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0004#9"
@@ -4747,8 +4747,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01000",
    "found": [
     {
-     "start": 104,
-     "end": 154,
+     "start": 96,
+     "end": 146,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0060#14"
@@ -4761,8 +4761,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01001",
    "found": [
     {
-     "start": 821,
-     "end": 867,
+     "start": 813,
+     "end": 859,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0045#8"
@@ -4775,8 +4775,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01003",
    "found": [
     {
-     "start": 1243,
-     "end": 1291,
+     "start": 1237,
+     "end": 1285,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#60"
@@ -4789,8 +4789,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01004",
    "found": [
     {
-     "start": 154,
-     "end": 211,
+     "start": 146,
+     "end": 203,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0018#2"
@@ -4818,8 +4818,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01024",
    "found": [
     {
-     "start": 113,
-     "end": 151,
+     "start": 105,
+     "end": 143,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0144#11"
@@ -4857,8 +4857,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01059",
    "found": [
     {
-     "start": 817,
-     "end": 870,
+     "start": 809,
+     "end": 862,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#19"
@@ -4886,8 +4886,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01075",
    "found": [
     {
-     "start": 143,
-     "end": 192,
+     "start": 135,
+     "end": 184,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0139#2"
@@ -4915,8 +4915,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01084",
    "found": [
     {
-     "start": 101,
-     "end": 137,
+     "start": 93,
+     "end": 129,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0218#9"
@@ -4929,16 +4929,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01085",
    "found": [
     {
-     "start": 204,
-     "end": 230,
+     "start": 196,
+     "end": 222,
      "kind": "quran",
      "refs": [
       "quran/4:85"
      ]
     },
     {
-     "start": 411,
-     "end": 441,
+     "start": 403,
+     "end": 433,
      "kind": "quran",
      "refs": [
       "quran/4:22"
@@ -4981,16 +4981,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01103",
    "found": [
     {
-     "start": 909,
-     "end": 964,
+     "start": 901,
+     "end": 956,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0022#7"
      ]
     },
     {
-     "start": 1134,
-     "end": 1180,
+     "start": 1126,
+     "end": 1172,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0146#9"
@@ -5008,8 +5008,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01107",
    "found": [
     {
-     "start": 601,
-     "end": 660,
+     "start": 593,
+     "end": 652,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0088#10"
@@ -5022,8 +5022,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01110",
    "found": [
     {
-     "start": 454,
-     "end": 476,
+     "start": 446,
+     "end": 468,
      "kind": "quran",
      "refs": [
       "quran/37:182",
@@ -5037,8 +5037,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01121",
    "found": [
     {
-     "start": 508,
-     "end": 565,
+     "start": 500,
+     "end": 557,
      "kind": "poem",
      "refs": [
       "poem/0001HatimTai.Diwan.JK007514/p0085#2"
@@ -5051,8 +5051,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01122",
    "found": [
     {
-     "start": 217,
-     "end": 258,
+     "start": 209,
+     "end": 250,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0001#3"
@@ -5065,8 +5065,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01124",
    "found": [
     {
-     "start": 448,
-     "end": 499,
+     "start": 440,
+     "end": 491,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0008#5"
@@ -5104,16 +5104,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01172",
    "found": [
     {
-     "start": 454,
-     "end": 487,
+     "start": 446,
+     "end": 479,
      "kind": "quran",
      "refs": [
       "quran/2:197"
      ]
     },
     {
-     "start": 736,
-     "end": 750,
+     "start": 728,
+     "end": 742,
      "kind": "quran",
      "refs": [
       "poem/0429AbuMansurThacalibi.Diwan.JK007585/p0096#5",
@@ -5127,16 +5127,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01174",
    "found": [
     {
-     "start": 152,
-     "end": 196,
+     "start": 144,
+     "end": 188,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0033#27"
      ]
     },
     {
-     "start": 442,
-     "end": 492,
+     "start": 434,
+     "end": 484,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0010#6"
@@ -5149,8 +5149,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01176",
    "found": [
     {
-     "start": 647,
-     "end": 703,
+     "start": 639,
+     "end": 695,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0085#2"
@@ -5183,8 +5183,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01183",
    "found": [
     {
-     "start": 201,
-     "end": 223,
+     "start": 193,
+     "end": 215,
      "kind": "quran",
      "refs": [
       "quran/38:44"
@@ -5212,8 +5212,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01197",
    "found": [
     {
-     "start": 265,
-     "end": 315,
+     "start": 257,
+     "end": 307,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0272#19"
@@ -5226,8 +5226,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01205",
    "found": [
     {
-     "start": 401,
-     "end": 450,
+     "start": 393,
+     "end": 442,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0072#2"
@@ -5250,8 +5250,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01211",
    "found": [
     {
-     "start": 175,
-     "end": 196,
+     "start": 167,
+     "end": 188,
      "kind": "quran",
      "refs": [
       "quran/8:57"
@@ -5264,8 +5264,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01215",
    "found": [
     {
-     "start": 303,
-     "end": 327,
+     "start": 295,
+     "end": 319,
      "kind": "quran",
      "refs": [
       "quran/113:4"
@@ -5283,8 +5283,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01232",
    "found": [
     {
-     "start": 254,
-     "end": 288,
+     "start": 247,
+     "end": 281,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0431#4"
@@ -5307,8 +5307,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01238",
    "found": [
     {
-     "start": 338,
-     "end": 374,
+     "start": 332,
+     "end": 368,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#26"
@@ -5331,32 +5331,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01250",
    "found": [
     {
-     "start": 394,
-     "end": 448,
+     "start": 386,
+     "end": 440,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0022#6"
      ]
     },
     {
-     "start": 768,
-     "end": 821,
+     "start": 760,
+     "end": 813,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0009#5"
      ]
     },
     {
-     "start": 2670,
-     "end": 2698,
+     "start": 2662,
+     "end": 2690,
      "kind": "quran",
      "refs": [
       "quran/45:21"
      ]
     },
     {
-     "start": 2908,
-     "end": 2955,
+     "start": 2900,
+     "end": 2947,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0009#4"
@@ -5384,16 +5384,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01262",
    "found": [
     {
-     "start": 848,
-     "end": 891,
+     "start": 840,
+     "end": 883,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0024#2"
      ]
     },
     {
-     "start": 1304,
-     "end": 1335,
+     "start": 1296,
+     "end": 1327,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0213#11"
@@ -5411,8 +5411,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01264",
    "found": [
     {
-     "start": 754,
-     "end": 779,
+     "start": 746,
+     "end": 771,
      "kind": "quran",
      "refs": [
       "quran/8:61"
@@ -5440,8 +5440,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01274",
    "found": [
     {
-     "start": 1200,
-     "end": 1254,
+     "start": 1190,
+     "end": 1244,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0012#10"
@@ -5469,8 +5469,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01281",
    "found": [
     {
-     "start": 2986,
-     "end": 3038,
+     "start": 2978,
+     "end": 3030,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0001#1"
@@ -5493,8 +5493,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01287",
    "found": [
     {
-     "start": 114,
-     "end": 135,
+     "start": 106,
+     "end": 127,
      "kind": "quran",
      "refs": [
       "quran/6:121"
@@ -5507,16 +5507,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01289",
    "found": [
     {
-     "start": 487,
-     "end": 527,
+     "start": 479,
+     "end": 519,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0145#6"
      ]
     },
     {
-     "start": 1404,
-     "end": 1427,
+     "start": 1396,
+     "end": 1419,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#12"
@@ -5534,8 +5534,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01292",
    "found": [
     {
-     "start": 1022,
-     "end": 1079,
+     "start": 1014,
+     "end": 1071,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0026#7"
@@ -5553,16 +5553,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01295",
    "found": [
     {
-     "start": 577,
-     "end": 620,
+     "start": 571,
+     "end": 614,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0014#7"
      ]
     },
     {
-     "start": 818,
-     "end": 835,
+     "start": 812,
+     "end": 829,
      "kind": "quran",
      "refs": [
       "quran/17:79"
@@ -5605,16 +5605,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01311",
    "found": [
     {
-     "start": 1711,
-     "end": 1754,
+     "start": 1703,
+     "end": 1746,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0048#5"
      ]
     },
     {
-     "start": 1881,
-     "end": 1902,
+     "start": 1873,
+     "end": 1894,
      "kind": "quran",
      "refs": [
       "quran/7:135"
@@ -5627,8 +5627,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01313",
    "found": [
     {
-     "start": 1766,
-     "end": 1807,
+     "start": 1760,
+     "end": 1801,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0072#4"
@@ -5641,8 +5641,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01314",
    "found": [
     {
-     "start": 506,
-     "end": 549,
+     "start": 498,
+     "end": 541,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0081#4"
@@ -5655,16 +5655,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01316",
    "found": [
     {
-     "start": 448,
-     "end": 503,
+     "start": 440,
+     "end": 495,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0216#1"
      ]
     },
     {
-     "start": 766,
-     "end": 824,
+     "start": 758,
+     "end": 816,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0022#12"
@@ -5677,16 +5677,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01318",
    "found": [
     {
-     "start": 1699,
-     "end": 1716,
+     "start": 1691,
+     "end": 1708,
      "kind": "quran",
      "refs": [
       "quran/96:8"
      ]
     },
     {
-     "start": 4166,
-     "end": 4217,
+     "start": 4158,
+     "end": 4209,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0056#2"
@@ -5699,16 +5699,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01320",
    "found": [
     {
-     "start": 2089,
-     "end": 2140,
+     "start": 2081,
+     "end": 2132,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0048#4"
      ]
     },
     {
-     "start": 2380,
-     "end": 2436,
+     "start": 2372,
+     "end": 2428,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#8"
@@ -5721,16 +5721,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01322",
    "found": [
     {
-     "start": 820,
-     "end": 869,
+     "start": 812,
+     "end": 861,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0152#6"
      ]
     },
     {
-     "start": 989,
-     "end": 1046,
+     "start": 981,
+     "end": 1038,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0153#4"
@@ -5743,40 +5743,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01323",
    "found": [
     {
-     "start": 308,
-     "end": 360,
+     "start": 300,
+     "end": 352,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0043#1"
      ]
     },
     {
-     "start": 363,
-     "end": 413,
+     "start": 355,
+     "end": 405,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0043#2"
      ]
     },
     {
-     "start": 2348,
-     "end": 2404,
+     "start": 2340,
+     "end": 2396,
      "kind": "poem",
      "refs": [
       "poem/0026KacbIbnZuhayr.Diwan.JK007537/p0052#7"
      ]
     },
     {
-     "start": 2865,
-     "end": 2917,
+     "start": 2857,
+     "end": 2909,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0070#1"
      ]
     },
     {
-     "start": 3788,
-     "end": 3802,
+     "start": 3780,
+     "end": 3794,
      "kind": "quran",
      "refs": [
       "quran/55:15"
@@ -5809,8 +5809,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01329",
    "found": [
     {
-     "start": 1323,
-     "end": 1376,
+     "start": 1315,
+     "end": 1368,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0054#27"
@@ -5833,8 +5833,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01335",
    "found": [
     {
-     "start": 774,
-     "end": 824,
+     "start": 766,
+     "end": 816,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0028#9"
@@ -5847,8 +5847,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01336",
    "found": [
     {
-     "start": 375,
-     "end": 392,
+     "start": 367,
+     "end": 384,
      "kind": "quran",
      "refs": [
       "quran/11:40",
@@ -5856,8 +5856,8 @@
      ]
     },
     {
-     "start": 453,
-     "end": 490,
+     "start": 445,
+     "end": 482,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0071#3"
@@ -5900,8 +5900,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01351",
    "found": [
     {
-     "start": 471,
-     "end": 515,
+     "start": 463,
+     "end": 507,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0046#5"
@@ -5954,8 +5954,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01375",
    "found": [
     {
-     "start": 59,
-     "end": 105,
+     "start": 51,
+     "end": 97,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0070#26"
@@ -5988,8 +5988,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01393",
    "found": [
     {
-     "start": 949,
-     "end": 985,
+     "start": 941,
+     "end": 977,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0053#43"
@@ -6002,8 +6002,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01394",
    "found": [
     {
-     "start": 1728,
-     "end": 1763,
+     "start": 1720,
+     "end": 1755,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0068#25"
@@ -6016,32 +6016,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01395",
    "found": [
     {
-     "start": 476,
-     "end": 535,
+     "start": 468,
+     "end": 527,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0016#8"
      ]
     },
     {
-     "start": 793,
-     "end": 836,
+     "start": 785,
+     "end": 828,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0108#8"
      ]
     },
     {
-     "start": 1423,
-     "end": 1473,
+     "start": 1415,
+     "end": 1465,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0303#1"
      ]
     },
     {
-     "start": 1574,
-     "end": 1629,
+     "start": 1566,
+     "end": 1621,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0011#2"
@@ -6059,8 +6059,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01403",
    "found": [
     {
-     "start": 555,
-     "end": 582,
+     "start": 547,
+     "end": 574,
      "kind": "quran",
      "refs": [
       "quran/2:182"
@@ -6073,24 +6073,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01404",
    "found": [
     {
-     "start": 359,
-     "end": 417,
+     "start": 351,
+     "end": 409,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0044#2"
      ]
     },
     {
-     "start": 1010,
-     "end": 1025,
+     "start": 1002,
+     "end": 1017,
      "kind": "quran",
      "refs": [
       "quran/18:17"
      ]
     },
     {
-     "start": 1394,
-     "end": 1425,
+     "start": 1386,
+     "end": 1417,
      "kind": "quran",
      "refs": [
       "quran/59:6"
@@ -6113,16 +6113,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01413",
    "found": [
     {
-     "start": 84,
-     "end": 135,
+     "start": 76,
+     "end": 127,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0006#18"
      ]
     },
     {
-     "start": 399,
-     "end": 425,
+     "start": 391,
+     "end": 417,
      "kind": "quran",
      "refs": [
       "quran/7:40"
@@ -6135,8 +6135,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01414",
    "found": [
     {
-     "start": 152,
-     "end": 203,
+     "start": 144,
+     "end": 195,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#4"
@@ -6169,8 +6169,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01420",
    "found": [
     {
-     "start": 227,
-     "end": 281,
+     "start": 219,
+     "end": 273,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0062#1"
@@ -6183,24 +6183,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01421",
    "found": [
     {
-     "start": 81,
-     "end": 135,
+     "start": 73,
+     "end": 127,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0002#5"
      ]
     },
     {
-     "start": 1104,
-     "end": 1150,
+     "start": 1096,
+     "end": 1142,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0006#14"
      ]
     },
     {
-     "start": 1862,
-     "end": 1903,
+     "start": 1854,
+     "end": 1895,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0007#9"
@@ -6233,8 +6233,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01428",
    "found": [
     {
-     "start": 511,
-     "end": 533,
+     "start": 503,
+     "end": 525,
      "kind": "quran",
      "refs": [
       "quran/37:182",
@@ -6248,16 +6248,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01430",
    "found": [
     {
-     "start": 508,
-     "end": 561,
+     "start": 500,
+     "end": 553,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0100#5"
      ]
     },
     {
-     "start": 641,
-     "end": 698,
+     "start": 633,
+     "end": 690,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0100#8"
@@ -6275,16 +6275,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01434",
    "found": [
     {
-     "start": 125,
-     "end": 176,
+     "start": 117,
+     "end": 168,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0003#3"
      ]
     },
     {
-     "start": 719,
-     "end": 758,
+     "start": 711,
+     "end": 750,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0009#1",
@@ -6303,16 +6303,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01438",
    "found": [
     {
-     "start": 147,
-     "end": 202,
+     "start": 139,
+     "end": 194,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0114#6"
      ]
     },
     {
-     "start": 897,
-     "end": 959,
+     "start": 889,
+     "end": 951,
      "kind": "poem",
      "refs": [
       "poem/0082JamilButhayna.Diwan.JK007550/p0020#1"
@@ -6345,8 +6345,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01446",
    "found": [
     {
-     "start": 309,
-     "end": 347,
+     "start": 301,
+     "end": 339,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0037#43"
@@ -6369,8 +6369,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01454",
    "found": [
     {
-     "start": 449,
-     "end": 481,
+     "start": 441,
+     "end": 473,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#57"
@@ -6388,8 +6388,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01456",
    "found": [
     {
-     "start": 719,
-     "end": 771,
+     "start": 711,
+     "end": 763,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#55"
@@ -6402,8 +6402,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01459",
    "found": [
     {
-     "start": 785,
-     "end": 815,
+     "start": 777,
+     "end": 807,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#50"
@@ -6416,8 +6416,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01460",
    "found": [
     {
-     "start": 1212,
-     "end": 1232,
+     "start": 1204,
+     "end": 1224,
      "kind": "quran",
      "refs": [
       "quran/26:153",
@@ -6425,8 +6425,8 @@
      ]
     },
     {
-     "start": 1373,
-     "end": 1393,
+     "start": 1365,
+     "end": 1385,
      "kind": "quran",
      "refs": [
       "quran/26:153",
@@ -6434,48 +6434,48 @@
      ]
     },
     {
-     "start": 1451,
-     "end": 1508,
+     "start": 1443,
+     "end": 1500,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0030#5"
      ]
     },
     {
-     "start": 1632,
-     "end": 1675,
+     "start": 1624,
+     "end": 1667,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0024#2"
      ]
     },
     {
-     "start": 1825,
-     "end": 1875,
+     "start": 1817,
+     "end": 1867,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0045#14"
      ]
     },
     {
-     "start": 2425,
-     "end": 2476,
+     "start": 2417,
+     "end": 2468,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0006#1"
      ]
     },
     {
-     "start": 2769,
-     "end": 2816,
+     "start": 2761,
+     "end": 2808,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0006#30"
      ]
     },
     {
-     "start": 3148,
-     "end": 3195,
+     "start": 3140,
+     "end": 3187,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#16"
@@ -6493,40 +6493,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01462",
    "found": [
     {
-     "start": 69,
-     "end": 86,
+     "start": 61,
+     "end": 78,
      "kind": "quran",
      "refs": [
       "quran/16:37"
      ]
     },
     {
-     "start": 571,
-     "end": 625,
+     "start": 563,
+     "end": 617,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0585#9"
      ]
     },
     {
-     "start": 738,
-     "end": 772,
+     "start": 730,
+     "end": 764,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0068#10"
      ]
     },
     {
-     "start": 997,
-     "end": 1023,
+     "start": 989,
+     "end": 1015,
      "kind": "quran",
      "refs": [
       "quran/17:8"
      ]
     },
     {
-     "start": 2141,
-     "end": 2159,
+     "start": 2133,
+     "end": 2151,
      "kind": "quran",
      "refs": [
       "quran/27:44"
@@ -6539,8 +6539,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01463",
    "found": [
     {
-     "start": 2020,
-     "end": 2055,
+     "start": 2012,
+     "end": 2047,
      "kind": "quran",
      "refs": [
       "quran/21:12"
@@ -6558,8 +6558,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01467",
    "found": [
     {
-     "start": 1810,
-     "end": 1855,
+     "start": 1802,
+     "end": 1847,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0111#1"
@@ -6572,40 +6572,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01468",
    "found": [
     {
-     "start": 155,
-     "end": 213,
+     "start": 147,
+     "end": 205,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0027#4"
      ]
     },
     {
-     "start": 414,
-     "end": 445,
+     "start": 406,
+     "end": 437,
      "kind": "quran",
      "refs": [
       "quran/20:97"
      ]
     },
     {
-     "start": 1297,
-     "end": 1344,
+     "start": 1289,
+     "end": 1336,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0116#2"
      ]
     },
     {
-     "start": 2324,
-     "end": 2365,
+     "start": 2316,
+     "end": 2357,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0007#9"
      ]
     },
     {
-     "start": 3192,
-     "end": 3239,
+     "start": 3184,
+     "end": 3231,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0073#9"
@@ -6623,8 +6623,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01470",
    "found": [
     {
-     "start": 449,
-     "end": 474,
+     "start": 441,
+     "end": 466,
      "kind": "quran",
      "refs": [
       "quran/11:43"
@@ -6637,48 +6637,48 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01471",
    "found": [
     {
-     "start": 391,
-     "end": 442,
+     "start": 383,
+     "end": 434,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0090#3"
      ]
     },
     {
-     "start": 964,
-     "end": 1018,
+     "start": 956,
+     "end": 1010,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0002#1"
      ]
     },
     {
-     "start": 1156,
-     "end": 1212,
+     "start": 1148,
+     "end": 1204,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0150#4"
      ]
     },
     {
-     "start": 1594,
-     "end": 1649,
+     "start": 1586,
+     "end": 1641,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0006#21"
      ]
     },
     {
-     "start": 4178,
-     "end": 4214,
+     "start": 4170,
+     "end": 4206,
      "kind": "quran",
      "refs": [
       "quran/4:1"
      ]
     },
     {
-     "start": 4705,
-     "end": 4766,
+     "start": 4697,
+     "end": 4758,
      "kind": "quran",
      "refs": [
       "quran/17:110"
@@ -6696,24 +6696,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01474",
    "found": [
     {
-     "start": 83,
-     "end": 100,
+     "start": 75,
+     "end": 92,
      "kind": "quran",
      "refs": [
       "quran/84:14"
      ]
     },
     {
-     "start": 1934,
-     "end": 1971,
+     "start": 1926,
+     "end": 1963,
      "kind": "quran",
      "refs": [
       "quran/17:85"
      ]
     },
     {
-     "start": 2236,
-     "end": 2255,
+     "start": 2228,
+     "end": 2247,
      "kind": "quran",
      "refs": [
       "quran/26:193"
@@ -6726,8 +6726,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01483",
    "found": [
     {
-     "start": 498,
-     "end": 540,
+     "start": 490,
+     "end": 532,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0023#4"
@@ -6745,16 +6745,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01487",
    "found": [
     {
-     "start": 530,
-     "end": 561,
+     "start": 524,
+     "end": 555,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0066#5"
      ]
     },
     {
-     "start": 1072,
-     "end": 1131,
+     "start": 1066,
+     "end": 1125,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0029#4"
@@ -6772,8 +6772,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01495",
    "found": [
     {
-     "start": 178,
-     "end": 234,
+     "start": 170,
+     "end": 226,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0137#2"
@@ -6786,24 +6786,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01497",
    "found": [
     {
-     "start": 230,
-     "end": 290,
+     "start": 222,
+     "end": 282,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0019#6"
      ]
     },
     {
-     "start": 410,
-     "end": 441,
+     "start": 402,
+     "end": 433,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0033#49"
      ]
     },
     {
-     "start": 566,
-     "end": 600,
+     "start": 558,
+     "end": 592,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnMalik.Diwan.JK007525/p0005#2"
@@ -6816,16 +6816,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01498",
    "found": [
     {
-     "start": 217,
-     "end": 268,
+     "start": 209,
+     "end": 260,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#6"
      ]
     },
     {
-     "start": 1047,
-     "end": 1104,
+     "start": 1039,
+     "end": 1096,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0029#3"
@@ -6838,32 +6838,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01499",
    "found": [
     {
-     "start": 921,
-     "end": 965,
+     "start": 913,
+     "end": 957,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0015#28"
      ]
     },
     {
-     "start": 1247,
-     "end": 1300,
+     "start": 1239,
+     "end": 1292,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0003#17"
      ]
     },
     {
-     "start": 1527,
-     "end": 1581,
+     "start": 1519,
+     "end": 1573,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0002#7"
      ]
     },
     {
-     "start": 1785,
-     "end": 1810,
+     "start": 1777,
+     "end": 1802,
      "kind": "quran",
      "refs": [
       "quran/11:43"
@@ -6891,8 +6891,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01509",
    "found": [
     {
-     "start": 963,
-     "end": 1000,
+     "start": 955,
+     "end": 992,
      "kind": "quran",
      "refs": [
       "quran/16:90"
@@ -6905,8 +6905,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01510",
    "found": [
     {
-     "start": 193,
-     "end": 234,
+     "start": 185,
+     "end": 226,
      "kind": "poem",
      "refs": [
       "poem/0105AhwasAnsari.Diwan.JK007543/p0033#1"
@@ -6919,24 +6919,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01511",
    "found": [
     {
-     "start": 102,
-     "end": 143,
+     "start": 94,
+     "end": 135,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0030#3"
      ]
     },
     {
-     "start": 275,
-     "end": 331,
+     "start": 267,
+     "end": 323,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0081#3"
      ]
     },
     {
-     "start": 931,
-     "end": 956,
+     "start": 923,
+     "end": 948,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0001#14"
@@ -6954,8 +6954,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01514",
    "found": [
     {
-     "start": 113,
-     "end": 164,
+     "start": 107,
+     "end": 158,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0098#1"
@@ -6968,8 +6968,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01515",
    "found": [
     {
-     "start": 435,
-     "end": 470,
+     "start": 427,
+     "end": 462,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0090#3"
@@ -6987,8 +6987,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01518",
    "found": [
     {
-     "start": 134,
-     "end": 154,
+     "start": 126,
+     "end": 146,
      "kind": "quran",
      "refs": [
       "quran/77:25"
@@ -7001,32 +7001,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01520",
    "found": [
     {
-     "start": 1846,
-     "end": 1901,
+     "start": 1838,
+     "end": 1893,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0024#1"
      ]
     },
     {
-     "start": 2597,
-     "end": 2627,
+     "start": 2589,
+     "end": 2619,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0044#47"
      ]
     },
     {
-     "start": 2720,
-     "end": 2742,
+     "start": 2712,
+     "end": 2734,
      "kind": "quran",
      "refs": [
       "quran/43:5"
      ]
     },
     {
-     "start": 2940,
-     "end": 2998,
+     "start": 2932,
+     "end": 2990,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0017#1"
@@ -7044,8 +7044,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01524",
    "found": [
     {
-     "start": 198,
-     "end": 238,
+     "start": 190,
+     "end": 230,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0226#1"
@@ -7058,8 +7058,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01526",
    "found": [
     {
-     "start": 467,
-     "end": 528,
+     "start": 459,
+     "end": 520,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0034#5"
@@ -7077,8 +7077,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01532",
    "found": [
     {
-     "start": 710,
-     "end": 756,
+     "start": 702,
+     "end": 748,
      "kind": "poem",
      "refs": [
       "poem/0001CamrIbnMalik.Diwan.JK007525/p0023#23",
@@ -7092,16 +7092,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01533",
    "found": [
     {
-     "start": 344,
-     "end": 394,
+     "start": 336,
+     "end": 386,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0009#5"
      ]
     },
     {
-     "start": 731,
-     "end": 780,
+     "start": 723,
+     "end": 772,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0006#2"
@@ -7119,16 +7119,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01535",
    "found": [
     {
-     "start": 935,
-     "end": 989,
+     "start": 927,
+     "end": 981,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0010#1"
      ]
     },
     {
-     "start": 1177,
-     "end": 1229,
+     "start": 1169,
+     "end": 1221,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0059#10"
@@ -7156,16 +7156,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01543",
    "found": [
     {
-     "start": 716,
-     "end": 767,
+     "start": 708,
+     "end": 759,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0516#1"
      ]
     },
     {
-     "start": 824,
-     "end": 873,
+     "start": 816,
+     "end": 865,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#8"
@@ -7178,16 +7178,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01544",
    "found": [
     {
-     "start": 51,
-     "end": 75,
+     "start": 43,
+     "end": 67,
      "kind": "quran",
      "refs": [
       "quran/27:18"
      ]
     },
     {
-     "start": 260,
-     "end": 293,
+     "start": 252,
+     "end": 285,
      "kind": "quran",
      "refs": [
       "quran/57:20"
@@ -7200,8 +7200,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01545",
    "found": [
     {
-     "start": 602,
-     "end": 634,
+     "start": 594,
+     "end": 626,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#10"
@@ -7219,8 +7219,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01554",
    "found": [
     {
-     "start": 1155,
-     "end": 1204,
+     "start": 1147,
+     "end": 1196,
      "kind": "poem",
      "refs": [
       "poem/0105AhwasAnsari.Diwan.JK007543/p0033#1"
@@ -7233,16 +7233,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01556",
    "found": [
     {
-     "start": 1413,
-     "end": 1458,
+     "start": 1405,
+     "end": 1450,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0145#7"
      ]
     },
     {
-     "start": 2639,
-     "end": 2689,
+     "start": 2631,
+     "end": 2681,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0015#3",
@@ -7256,8 +7256,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01557",
    "found": [
     {
-     "start": 188,
-     "end": 241,
+     "start": 180,
+     "end": 233,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0093#2"
@@ -7275,24 +7275,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01563",
    "found": [
     {
-     "start": 186,
-     "end": 239,
+     "start": 178,
+     "end": 231,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0147#6"
      ]
     },
     {
-     "start": 2648,
-     "end": 2687,
+     "start": 2640,
+     "end": 2679,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#56"
      ]
     },
     {
-     "start": 3179,
-     "end": 3231,
+     "start": 3171,
+     "end": 3223,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#45"
@@ -7315,8 +7315,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01566",
    "found": [
     {
-     "start": 107,
-     "end": 148,
+     "start": 99,
+     "end": 140,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0208#6"
@@ -7329,8 +7329,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01569",
    "found": [
     {
-     "start": 2338,
-     "end": 2383,
+     "start": 2330,
+     "end": 2375,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#73"
@@ -7343,8 +7343,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01570",
    "found": [
     {
-     "start": 445,
-     "end": 495,
+     "start": 437,
+     "end": 487,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0001#21"
@@ -7367,48 +7367,48 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01575",
    "found": [
     {
-     "start": 848,
-     "end": 898,
+     "start": 840,
+     "end": 890,
      "kind": "poem",
      "refs": [
       "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0035#1"
      ]
     },
     {
-     "start": 924,
-     "end": 975,
+     "start": 916,
+     "end": 967,
      "kind": "poem",
      "refs": [
       "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0043#1"
      ]
     },
     {
-     "start": 1365,
-     "end": 1399,
+     "start": 1357,
+     "end": 1391,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0474#3"
      ]
     },
     {
-     "start": 5304,
-     "end": 5337,
+     "start": 5296,
+     "end": 5329,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0012#9"
      ]
     },
     {
-     "start": 5544,
-     "end": 5589,
+     "start": 5536,
+     "end": 5581,
      "kind": "poem",
      "refs": [
       "poem/0001CurwaIbnWard.Diwan.JK007521/p0007#6"
      ]
     },
     {
-     "start": 6700,
-     "end": 6757,
+     "start": 6692,
+     "end": 6749,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0026#7"
@@ -7421,40 +7421,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01578",
    "found": [
     {
-     "start": 797,
-     "end": 840,
+     "start": 789,
+     "end": 832,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0030#1"
      ]
     },
     {
-     "start": 1479,
-     "end": 1531,
+     "start": 1471,
+     "end": 1523,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0145#5"
      ]
     },
     {
-     "start": 2221,
-     "end": 2275,
+     "start": 2213,
+     "end": 2267,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0112#6"
      ]
     },
     {
-     "start": 2401,
-     "end": 2455,
+     "start": 2393,
+     "end": 2447,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0152#1"
      ]
     },
     {
-     "start": 3501,
-     "end": 3556,
+     "start": 3493,
+     "end": 3548,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0098#14"
@@ -7467,8 +7467,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01581",
    "found": [
     {
-     "start": 174,
-     "end": 198,
+     "start": 166,
+     "end": 190,
      "kind": "quran",
      "refs": [
       "quran/49:3"
@@ -7486,8 +7486,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01583",
    "found": [
     {
-     "start": 452,
-     "end": 504,
+     "start": 444,
+     "end": 496,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0006#25"
@@ -7500,8 +7500,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01585",
    "found": [
     {
-     "start": 588,
-     "end": 641,
+     "start": 580,
+     "end": 633,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0008#17"
@@ -7519,8 +7519,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01588",
    "found": [
     {
-     "start": 126,
-     "end": 174,
+     "start": 118,
+     "end": 166,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0002#23"
@@ -7533,24 +7533,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01590",
    "found": [
     {
-     "start": 232,
-     "end": 267,
+     "start": 225,
+     "end": 260,
      "kind": "quran",
      "refs": [
       "quran/42:51"
      ]
     },
     {
-     "start": 331,
-     "end": 351,
+     "start": 324,
+     "end": 344,
      "kind": "quran",
      "refs": [
       "quran/19:11"
      ]
     },
     {
-     "start": 672,
-     "end": 709,
+     "start": 665,
+     "end": 702,
      "kind": "quran",
      "refs": [
       "quran/41:11"
@@ -7563,8 +7563,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01591",
    "found": [
     {
-     "start": 306,
-     "end": 328,
+     "start": 298,
+     "end": 320,
      "kind": "quran",
      "refs": [
       "quran/37:182",
@@ -7583,8 +7583,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01595",
    "found": [
     {
-     "start": 173,
-     "end": 210,
+     "start": 163,
+     "end": 200,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0020#2"
@@ -7602,8 +7602,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01598",
    "found": [
     {
-     "start": 228,
-     "end": 272,
+     "start": 218,
+     "end": 262,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0026#6"
@@ -7626,8 +7626,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01605",
    "found": [
     {
-     "start": 591,
-     "end": 649,
+     "start": 581,
+     "end": 639,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0001#1"
@@ -7640,8 +7640,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01610",
    "found": [
     {
-     "start": 209,
-     "end": 267,
+     "start": 199,
+     "end": 257,
      "kind": "poem",
      "refs": [
       "poem/0090AkhtalShacir.Diwan.JK007544/p0219#19"
@@ -7659,8 +7659,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01621",
    "found": [
     {
-     "start": 181,
-     "end": 238,
+     "start": 171,
+     "end": 228,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0187#9"
@@ -7673,24 +7673,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01624",
    "found": [
     {
-     "start": 365,
-     "end": 399,
+     "start": 355,
+     "end": 389,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0063#10"
      ]
     },
     {
-     "start": 766,
-     "end": 822,
+     "start": 756,
+     "end": 812,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0064#1"
      ]
     },
     {
-     "start": 863,
-     "end": 886,
+     "start": 853,
+     "end": 876,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0064#2"
@@ -7723,16 +7723,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01633",
    "found": [
     {
-     "start": 492,
-     "end": 548,
+     "start": 482,
+     "end": 538,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0090#1"
      ]
     },
     {
-     "start": 934,
-     "end": 989,
+     "start": 924,
+     "end": 979,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0007#1"
@@ -7750,32 +7750,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01636",
    "found": [
     {
-     "start": 631,
-     "end": 681,
+     "start": 621,
+     "end": 671,
      "kind": "poem",
      "refs": [
       "poem/0357AbuFirasHamdani.Diwan.JK007584/p0365#4"
      ]
     },
     {
-     "start": 996,
-     "end": 1048,
+     "start": 986,
+     "end": 1038,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0128#2"
      ]
     },
     {
-     "start": 2271,
-     "end": 2326,
+     "start": 2261,
+     "end": 2316,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0084#5"
      ]
     },
     {
-     "start": 2756,
-     "end": 2805,
+     "start": 2746,
+     "end": 2795,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#15"
@@ -7803,8 +7803,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01645",
    "found": [
     {
-     "start": 244,
-     "end": 273,
+     "start": 234,
+     "end": 263,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0137#9"
@@ -7822,8 +7822,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01651",
    "found": [
     {
-     "start": 277,
-     "end": 321,
+     "start": 267,
+     "end": 311,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0057#5"
@@ -7836,16 +7836,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01652",
    "found": [
     {
-     "start": 215,
-     "end": 271,
+     "start": 205,
+     "end": 261,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0022#5"
      ]
     },
     {
-     "start": 548,
-     "end": 570,
+     "start": 538,
+     "end": 560,
      "kind": "quran",
      "refs": [
       "quran/12:55"
@@ -7858,16 +7858,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01654",
    "found": [
     {
-     "start": 243,
-     "end": 288,
+     "start": 237,
+     "end": 282,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#22"
      ]
     },
     {
-     "start": 296,
-     "end": 349,
+     "start": 290,
+     "end": 343,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0065#23"
@@ -7890,24 +7890,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01668",
    "found": [
     {
-     "start": 193,
-     "end": 245,
+     "start": 183,
+     "end": 235,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0015#3"
      ]
     },
     {
-     "start": 808,
-     "end": 859,
+     "start": 798,
+     "end": 849,
      "kind": "quran",
      "refs": [
       "quran/43:31"
      ]
     },
     {
-     "start": 1380,
-     "end": 1433,
+     "start": 1370,
+     "end": 1423,
      "kind": "poem",
      "refs": [
       "poem/0130CurwaIbnUdhayna.Diwan.JK007554/p0094#1"
@@ -7925,32 +7925,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01682",
    "found": [
     {
-     "start": 166,
-     "end": 206,
+     "start": 156,
+     "end": 196,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0085#3"
      ]
     },
     {
-     "start": 331,
-     "end": 366,
+     "start": 321,
+     "end": 356,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0012#17"
      ]
     },
     {
-     "start": 410,
-     "end": 467,
+     "start": 400,
+     "end": 457,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0135#31"
      ]
     },
     {
-     "start": 724,
-     "end": 762,
+     "start": 714,
+     "end": 752,
      "kind": "poem",
      "refs": [
       "poem/0001SalamaIbnJandal.Diwan.JK007517/p0009#6"
@@ -7968,40 +7968,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01692",
    "found": [
     {
-     "start": 168,
-     "end": 204,
+     "start": 158,
+     "end": 194,
      "kind": "quran",
      "refs": [
       "quran/38:21"
      ]
     },
     {
-     "start": 340,
-     "end": 355,
+     "start": 330,
+     "end": 345,
      "kind": "quran",
      "refs": [
       "quran/43:58"
      ]
     },
     {
-     "start": 485,
-     "end": 507,
+     "start": 475,
+     "end": 497,
      "kind": "quran",
      "refs": [
       "quran/43:18"
      ]
     },
     {
-     "start": 1077,
-     "end": 1118,
+     "start": 1067,
+     "end": 1108,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0034#11"
      ]
     },
     {
-     "start": 1305,
-     "end": 1347,
+     "start": 1295,
+     "end": 1337,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0034#2"
@@ -8019,16 +8019,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01698",
    "found": [
     {
-     "start": 89,
-     "end": 112,
+     "start": 79,
+     "end": 102,
      "kind": "quran",
      "refs": [
       "quran/26:4"
      ]
     },
     {
-     "start": 889,
-     "end": 935,
+     "start": 879,
+     "end": 925,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0157#3"
@@ -8061,16 +8061,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01710",
    "found": [
     {
-     "start": 316,
-     "end": 348,
+     "start": 306,
+     "end": 338,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0070#9"
      ]
     },
     {
-     "start": 627,
-     "end": 644,
+     "start": 617,
+     "end": 634,
      "kind": "quran",
      "refs": [
       "quran/37:10"
@@ -8083,16 +8083,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01712",
    "found": [
     {
-     "start": 415,
-     "end": 477,
+     "start": 405,
+     "end": 467,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0043#4"
      ]
     },
     {
-     "start": 656,
-     "end": 696,
+     "start": 646,
+     "end": 686,
      "kind": "quran",
      "refs": [
       "quran/38:24"
@@ -8110,8 +8110,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01717",
    "found": [
     {
-     "start": 952,
-     "end": 1009,
+     "start": 942,
+     "end": 999,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0003#5"
@@ -8144,8 +8144,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01728",
    "found": [
     {
-     "start": 485,
-     "end": 522,
+     "start": 475,
+     "end": 512,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0382#3"
@@ -8158,16 +8158,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01730",
    "found": [
     {
-     "start": 249,
-     "end": 290,
+     "start": 239,
+     "end": 280,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0017#1"
      ]
     },
     {
-     "start": 404,
-     "end": 421,
+     "start": 394,
+     "end": 411,
      "kind": "quran",
      "refs": [
       "quran/19:59",
@@ -8175,8 +8175,8 @@
      ]
     },
     {
-     "start": 449,
-     "end": 503,
+     "start": 439,
+     "end": 493,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0009#2",
@@ -8184,24 +8184,24 @@
      ]
     },
     {
-     "start": 2300,
-     "end": 2342,
+     "start": 2290,
+     "end": 2332,
      "kind": "poem",
      "refs": [
       "poem/0105AhwasAnsari.Diwan.JK007543/p0109#1"
      ]
     },
     {
-     "start": 2416,
-     "end": 2457,
+     "start": 2406,
+     "end": 2447,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0001#3"
      ]
     },
     {
-     "start": 2803,
-     "end": 2834,
+     "start": 2793,
+     "end": 2824,
      "kind": "quran",
      "refs": [
       "quran/25:62"
@@ -8219,16 +8219,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01737",
    "found": [
     {
-     "start": 520,
-     "end": 549,
+     "start": 510,
+     "end": 539,
      "kind": "quran",
      "refs": [
       "quran/19:92"
      ]
     },
     {
-     "start": 911,
-     "end": 931,
+     "start": 901,
+     "end": 921,
      "kind": "quran",
      "refs": [
       "quran/6:100"
@@ -8251,8 +8251,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01748",
    "found": [
     {
-     "start": 574,
-     "end": 595,
+     "start": 564,
+     "end": 585,
      "kind": "quran",
      "refs": [
       "quran/69:7"
@@ -8275,8 +8275,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01766",
    "found": [
     {
-     "start": 945,
-     "end": 971,
+     "start": 939,
+     "end": 965,
      "kind": "quran",
      "refs": [
       "quran/54:13"
@@ -8294,32 +8294,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01768",
    "found": [
     {
-     "start": 1391,
-     "end": 1442,
+     "start": 1385,
+     "end": 1436,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0023#3"
      ]
     },
     {
-     "start": 1722,
-     "end": 1761,
+     "start": 1716,
+     "end": 1755,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0016#27"
      ]
     },
     {
-     "start": 2056,
-     "end": 2106,
+     "start": 2050,
+     "end": 2100,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0028#8"
      ]
     },
     {
-     "start": 2292,
-     "end": 2335,
+     "start": 2286,
+     "end": 2329,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0109#3"
@@ -8332,8 +8332,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01770",
    "found": [
     {
-     "start": 277,
-     "end": 335,
+     "start": 271,
+     "end": 329,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0028#6"
@@ -8346,24 +8346,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01772",
    "found": [
     {
-     "start": 680,
-     "end": 726,
+     "start": 674,
+     "end": 720,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0033#8"
      ]
     },
     {
-     "start": 1317,
-     "end": 1357,
+     "start": 1311,
+     "end": 1351,
      "kind": "poem",
      "refs": [
       "poem/0068QaysIbnDharihLubna.Diwan.JK007557/p0031#2"
      ]
     },
     {
-     "start": 2617,
-     "end": 2659,
+     "start": 2611,
+     "end": 2653,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0038#15"
@@ -8376,8 +8376,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01773",
    "found": [
     {
-     "start": 782,
-     "end": 836,
+     "start": 776,
+     "end": 830,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0235#8"
@@ -8390,24 +8390,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01774",
    "found": [
     {
-     "start": 1051,
-     "end": 1102,
+     "start": 1045,
+     "end": 1096,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0016#30"
      ]
     },
     {
-     "start": 1619,
-     "end": 1672,
+     "start": 1613,
+     "end": 1666,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0145#10"
      ]
     },
     {
-     "start": 1874,
-     "end": 1931,
+     "start": 1868,
+     "end": 1925,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0020#4"
@@ -8420,8 +8420,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01775",
    "found": [
     {
-     "start": 278,
-     "end": 335,
+     "start": 272,
+     "end": 329,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0027#6"
@@ -8434,8 +8434,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01776",
    "found": [
     {
-     "start": 611,
-     "end": 635,
+     "start": 605,
+     "end": 629,
      "kind": "quran",
      "refs": [
       "quran/4:145"
@@ -8448,16 +8448,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01778",
    "found": [
     {
-     "start": 971,
-     "end": 1008,
+     "start": 965,
+     "end": 1002,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0068#32"
      ]
     },
     {
-     "start": 1524,
-     "end": 1563,
+     "start": 1518,
+     "end": 1557,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0167#1"
@@ -8470,8 +8470,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01779",
    "found": [
     {
-     "start": 208,
-     "end": 250,
+     "start": 202,
+     "end": 244,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0053#24"
@@ -8484,16 +8484,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01780",
    "found": [
     {
-     "start": 77,
-     "end": 119,
+     "start": 71,
+     "end": 113,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0070#27"
      ]
     },
     {
-     "start": 375,
-     "end": 421,
+     "start": 369,
+     "end": 415,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0004#5"
@@ -8506,8 +8506,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01782",
    "found": [
     {
-     "start": 1220,
-     "end": 1233,
+     "start": 1214,
+     "end": 1227,
      "kind": "quran",
      "refs": [
       "quran/31:16"
@@ -8525,8 +8525,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01793",
    "found": [
     {
-     "start": 145,
-     "end": 174,
+     "start": 139,
+     "end": 168,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0018#49"
@@ -8544,8 +8544,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01796",
    "found": [
     {
-     "start": 2149,
-     "end": 2197,
+     "start": 2143,
+     "end": 2191,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0250#1"
@@ -8558,8 +8558,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01799",
    "found": [
     {
-     "start": 451,
-     "end": 510,
+     "start": 445,
+     "end": 504,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0027#2"
@@ -8572,8 +8572,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01800",
    "found": [
     {
-     "start": 96,
-     "end": 144,
+     "start": 90,
+     "end": 138,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0008#1"
@@ -8586,8 +8586,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01801",
    "found": [
     {
-     "start": 707,
-     "end": 763,
+     "start": 701,
+     "end": 757,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0171#5"
@@ -8610,8 +8610,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01804",
    "found": [
     {
-     "start": 32,
-     "end": 90,
+     "start": 26,
+     "end": 84,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0352#2"
@@ -8639,8 +8639,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01817",
    "found": [
     {
-     "start": 338,
-     "end": 380,
+     "start": 332,
+     "end": 374,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0009#1"
@@ -8653,16 +8653,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01822",
    "found": [
     {
-     "start": 644,
-     "end": 691,
+     "start": 638,
+     "end": 685,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0006#30"
      ]
     },
     {
-     "start": 1290,
-     "end": 1302,
+     "start": 1284,
+     "end": 1296,
      "kind": "quran",
      "refs": [
       "poem/0429AbuMansurThacalibi.Diwan.JK007585/p0052#4",
@@ -8691,8 +8691,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01828",
    "found": [
     {
-     "start": 877,
-     "end": 934,
+     "start": 871,
+     "end": 928,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0050#9"
@@ -8705,8 +8705,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01832",
    "found": [
     {
-     "start": 494,
-     "end": 549,
+     "start": 488,
+     "end": 543,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0049#1"
@@ -8724,16 +8724,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01838",
    "found": [
     {
-     "start": 419,
-     "end": 474,
+     "start": 413,
+     "end": 468,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0024#3"
      ]
     },
     {
-     "start": 477,
-     "end": 538,
+     "start": 471,
+     "end": 532,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0024#4"
@@ -8756,8 +8756,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01850",
    "found": [
     {
-     "start": 2786,
-     "end": 2829,
+     "start": 2780,
+     "end": 2823,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0089#1"
@@ -8780,16 +8780,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01853",
    "found": [
     {
-     "start": 1602,
-     "end": 1660,
+     "start": 1596,
+     "end": 1654,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0048#4"
      ]
     },
     {
-     "start": 1800,
-     "end": 1850,
+     "start": 1794,
+     "end": 1844,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0044#53"
@@ -8807,24 +8807,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01855",
    "found": [
     {
-     "start": 571,
-     "end": 608,
+     "start": 565,
+     "end": 602,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0098#11"
      ]
     },
     {
-     "start": 692,
-     "end": 717,
+     "start": 686,
+     "end": 711,
      "kind": "quran",
      "refs": [
       "quran/6:108"
      ]
     },
     {
-     "start": 2775,
-     "end": 2794,
+     "start": 2769,
+     "end": 2788,
      "kind": "quran",
      "refs": [
       "quran/93:3"
@@ -8847,8 +8847,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01863",
    "found": [
     {
-     "start": 1237,
-     "end": 1272,
+     "start": 1231,
+     "end": 1266,
      "kind": "quran",
      "refs": [
       "quran/21:12"
@@ -8891,16 +8891,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01877",
    "found": [
     {
-     "start": 165,
-     "end": 181,
+     "start": 159,
+     "end": 175,
      "kind": "quran",
      "refs": [
       "quran/59:5"
      ]
     },
     {
-     "start": 213,
-     "end": 259,
+     "start": 207,
+     "end": 253,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0045#33"
@@ -8923,8 +8923,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01880",
    "found": [
     {
-     "start": 214,
-     "end": 267,
+     "start": 208,
+     "end": 261,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0021#8"
@@ -8937,8 +8937,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01883",
    "found": [
     {
-     "start": 1229,
-     "end": 1266,
+     "start": 1223,
+     "end": 1260,
      "kind": "quran",
      "refs": [
       "quran/7:179"
@@ -8956,8 +8956,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01885",
    "found": [
     {
-     "start": 274,
-     "end": 322,
+     "start": 268,
+     "end": 316,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0007#37"
@@ -8980,24 +8980,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01894",
    "found": [
     {
-     "start": 789,
-     "end": 839,
+     "start": 783,
+     "end": 833,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0058#12"
      ]
     },
     {
-     "start": 1125,
-     "end": 1157,
+     "start": 1119,
+     "end": 1151,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0457#10"
      ]
     },
     {
-     "start": 1191,
-     "end": 1243,
+     "start": 1185,
+     "end": 1237,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0152#3"
@@ -9015,8 +9015,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01897",
    "found": [
     {
-     "start": 583,
-     "end": 641,
+     "start": 577,
+     "end": 635,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0007#10"
@@ -9029,8 +9029,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01899",
    "found": [
     {
-     "start": 586,
-     "end": 637,
+     "start": 580,
+     "end": 631,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0018#3"
@@ -9048,8 +9048,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01901",
    "found": [
     {
-     "start": 1941,
-     "end": 1976,
+     "start": 1935,
+     "end": 1970,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0377#1"
@@ -9062,24 +9062,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01902",
    "found": [
     {
-     "start": 670,
-     "end": 717,
+     "start": 664,
+     "end": 711,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0001#7"
      ]
     },
     {
-     "start": 758,
-     "end": 788,
+     "start": 752,
+     "end": 782,
      "kind": "quran",
      "refs": [
       "quran/12:76"
      ]
     },
     {
-     "start": 816,
-     "end": 854,
+     "start": 810,
+     "end": 848,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0031#2"
@@ -9092,8 +9092,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01905",
    "found": [
     {
-     "start": 387,
-     "end": 427,
+     "start": 381,
+     "end": 421,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0217#1"
@@ -9111,8 +9111,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01909",
    "found": [
     {
-     "start": 2217,
-     "end": 2257,
+     "start": 2211,
+     "end": 2251,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0026#5"
@@ -9140,8 +9140,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01916",
    "found": [
     {
-     "start": 147,
-     "end": 186,
+     "start": 141,
+     "end": 180,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0078#7"
@@ -9154,8 +9154,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01917",
    "found": [
     {
-     "start": 446,
-     "end": 498,
+     "start": 440,
+     "end": 492,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0070#1"
@@ -9198,8 +9198,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01960",
    "found": [
     {
-     "start": 377,
-     "end": 411,
+     "start": 371,
+     "end": 405,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0145#1"
@@ -9237,8 +9237,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01977",
    "found": [
     {
-     "start": 294,
-     "end": 347,
+     "start": 288,
+     "end": 341,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0014#1"
@@ -9251,8 +9251,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01979",
    "found": [
     {
-     "start": 69,
-     "end": 123,
+     "start": 63,
+     "end": 117,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0218#3"
@@ -9265,16 +9265,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01981",
    "found": [
     {
-     "start": 692,
-     "end": 733,
+     "start": 686,
+     "end": 727,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0073#1"
      ]
     },
     {
-     "start": 1367,
-     "end": 1413,
+     "start": 1361,
+     "end": 1407,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0026#2"
@@ -9287,24 +9287,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01982",
    "found": [
     {
-     "start": 108,
-     "end": 150,
+     "start": 102,
+     "end": 144,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0050#1"
      ]
     },
     {
-     "start": 601,
-     "end": 640,
+     "start": 595,
+     "end": 634,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0003#4"
      ]
     },
     {
-     "start": 818,
-     "end": 856,
+     "start": 812,
+     "end": 850,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0026#5"
@@ -9327,8 +9327,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01985",
    "found": [
     {
-     "start": 638,
-     "end": 663,
+     "start": 632,
+     "end": 657,
      "kind": "quran",
      "refs": [
       "quran/20:102"
@@ -9341,8 +9341,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01986",
    "found": [
     {
-     "start": 39,
-     "end": 55,
+     "start": 33,
+     "end": 49,
      "kind": "quran",
      "refs": [
       "quran/19:98"
@@ -9355,8 +9355,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01988",
    "found": [
     {
-     "start": 358,
-     "end": 418,
+     "start": 352,
+     "end": 412,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0143#8"
@@ -9369,8 +9369,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01989",
    "found": [
     {
-     "start": 399,
-     "end": 439,
+     "start": 393,
+     "end": 433,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0226#1"
@@ -9383,8 +9383,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e01991",
    "found": [
     {
-     "start": 1442,
-     "end": 1467,
+     "start": 1436,
+     "end": 1461,
      "kind": "quran",
      "refs": [
       "quran/6:31"
@@ -9412,16 +9412,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02001",
    "found": [
     {
-     "start": 995,
-     "end": 1018,
+     "start": 989,
+     "end": 1012,
      "kind": "quran",
      "refs": [
       "quran/62:5"
      ]
     },
     {
-     "start": 1217,
-     "end": 1274,
+     "start": 1211,
+     "end": 1268,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0032#2"
@@ -9439,24 +9439,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02006",
    "found": [
     {
-     "start": 195,
-     "end": 250,
+     "start": 189,
+     "end": 244,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0083#1"
      ]
     },
     {
-     "start": 655,
-     "end": 686,
+     "start": 649,
+     "end": 680,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0068#11"
      ]
     },
     {
-     "start": 1008,
-     "end": 1055,
+     "start": 1002,
+     "end": 1049,
      "kind": "poem",
      "refs": [
       "poem/0001AbuTalibCabdManaf.Diwan.JK007501/p0076#5"
@@ -9474,40 +9474,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02008",
    "found": [
     {
-     "start": 322,
-     "end": 379,
+     "start": 316,
+     "end": 373,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0144#4"
      ]
     },
     {
-     "start": 645,
-     "end": 698,
+     "start": 639,
+     "end": 692,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0007#9"
      ]
     },
     {
-     "start": 902,
-     "end": 957,
+     "start": 896,
+     "end": 951,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0317#13"
      ]
     },
     {
-     "start": 1004,
-     "end": 1056,
+     "start": 998,
+     "end": 1050,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0063#34"
      ]
     },
     {
-     "start": 2004,
-     "end": 2054,
+     "start": 1998,
+     "end": 2048,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0009#5"
@@ -9520,16 +9520,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02009",
    "found": [
     {
-     "start": 219,
-     "end": 263,
+     "start": 213,
+     "end": 257,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0061#13"
      ]
     },
     {
-     "start": 1156,
-     "end": 1215,
+     "start": 1150,
+     "end": 1209,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0026#9"
@@ -9542,8 +9542,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02010",
    "found": [
     {
-     "start": 1218,
-     "end": 1255,
+     "start": 1212,
+     "end": 1249,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0007#5"
@@ -9556,16 +9556,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02013",
    "found": [
     {
-     "start": 467,
-     "end": 514,
+     "start": 461,
+     "end": 508,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0030#4"
      ]
     },
     {
-     "start": 726,
-     "end": 777,
+     "start": 720,
+     "end": 771,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0044#5"
@@ -9578,8 +9578,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02015",
    "found": [
     {
-     "start": 3619,
-     "end": 3673,
+     "start": 3613,
+     "end": 3667,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0003#1"
@@ -9592,16 +9592,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02017",
    "found": [
     {
-     "start": 1094,
-     "end": 1144,
+     "start": 1088,
+     "end": 1138,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0098#15"
      ]
     },
     {
-     "start": 1579,
-     "end": 1616,
+     "start": 1573,
+     "end": 1610,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0002#8"
@@ -9614,24 +9614,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02018",
    "found": [
     {
-     "start": 1249,
-     "end": 1297,
+     "start": 1243,
+     "end": 1291,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0029#30"
      ]
     },
     {
-     "start": 2361,
-     "end": 2414,
+     "start": 2355,
+     "end": 2408,
      "kind": "poem",
      "refs": [
       "poem/0328IbnCabdRabbih.Diwan.JK007571/p0134#5"
      ]
     },
     {
-     "start": 3046,
-     "end": 3101,
+     "start": 3040,
+     "end": 3095,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0116#3"
@@ -9644,16 +9644,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02019",
    "found": [
     {
-     "start": 583,
-     "end": 632,
+     "start": 577,
+     "end": 626,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0066#23"
      ]
     },
     {
-     "start": 2194,
-     "end": 2233,
+     "start": 2188,
+     "end": 2227,
      "kind": "poem",
      "refs": [
       "poem/0110Farazdaq.Diwan.JK007547/p0089#4"
@@ -9671,16 +9671,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02023",
    "found": [
     {
-     "start": 695,
-     "end": 711,
+     "start": 689,
+     "end": 705,
      "kind": "quran",
      "refs": [
       "quran/80:22"
      ]
     },
     {
-     "start": 726,
-     "end": 774,
+     "start": 720,
+     "end": 768,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0033#13"
@@ -9693,8 +9693,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02024",
    "found": [
     {
-     "start": 625,
-     "end": 668,
+     "start": 619,
+     "end": 662,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0012#10"
@@ -9707,16 +9707,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02025",
    "found": [
     {
-     "start": 135,
-     "end": 173,
+     "start": 129,
+     "end": 167,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0005#1"
      ]
     },
     {
-     "start": 214,
-     "end": 253,
+     "start": 208,
+     "end": 247,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0035#5"
@@ -9734,72 +9734,72 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02030",
    "found": [
     {
-     "start": 946,
-     "end": 997,
+     "start": 940,
+     "end": 991,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0043#8"
      ]
     },
     {
-     "start": 1318,
-     "end": 1372,
+     "start": 1312,
+     "end": 1366,
      "kind": "poem",
      "refs": [
       "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0002#1"
      ]
     },
     {
-     "start": 1375,
-     "end": 1422,
+     "start": 1369,
+     "end": 1416,
      "kind": "poem",
      "refs": [
       "poem/0001MuhalhilIbnRabica.Diwan.JK007529/p0002#2"
      ]
     },
     {
-     "start": 2896,
-     "end": 2949,
+     "start": 2890,
+     "end": 2943,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0045#5"
      ]
     },
     {
-     "start": 3016,
-     "end": 3069,
+     "start": 3010,
+     "end": 3063,
      "kind": "poem",
      "refs": [
       "poem/0328IbnCabdRabbih.Diwan.JK007571/p0134#5"
      ]
     },
     {
-     "start": 3138,
-     "end": 3164,
+     "start": 3132,
+     "end": 3158,
      "kind": "quran",
      "refs": [
       "quran/12:49"
      ]
     },
     {
-     "start": 3274,
-     "end": 3311,
+     "start": 3268,
+     "end": 3305,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0028#53"
      ]
     },
     {
-     "start": 3727,
-     "end": 3756,
+     "start": 3721,
+     "end": 3750,
      "kind": "quran",
      "refs": [
       "quran/78:14"
      ]
     },
     {
-     "start": 3874,
-     "end": 3903,
+     "start": 3868,
+     "end": 3897,
      "kind": "quran",
      "refs": [
       "quran/2:266"
@@ -9812,64 +9812,64 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02032",
    "found": [
     {
-     "start": 957,
-     "end": 1002,
+     "start": 951,
+     "end": 996,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0040#3"
      ]
     },
     {
-     "start": 1582,
-     "end": 1632,
+     "start": 1576,
+     "end": 1626,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0006#17"
      ]
     },
     {
-     "start": 2428,
-     "end": 2465,
+     "start": 2422,
+     "end": 2459,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0020#2"
      ]
     },
     {
-     "start": 4111,
-     "end": 4145,
+     "start": 4105,
+     "end": 4139,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0001#30"
      ]
     },
     {
-     "start": 4716,
-     "end": 4768,
+     "start": 4710,
+     "end": 4762,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0218#11"
      ]
     },
     {
-     "start": 5601,
-     "end": 5656,
+     "start": 5595,
+     "end": 5650,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0034#17"
      ]
     },
     {
-     "start": 6006,
-     "end": 6028,
+     "start": 6000,
+     "end": 6022,
      "kind": "quran",
      "refs": [
       "quran/55:72"
      ]
     },
     {
-     "start": 6223,
-     "end": 6258,
+     "start": 6217,
+     "end": 6252,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0070#2"
@@ -9887,16 +9887,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02036",
    "found": [
     {
-     "start": 433,
-     "end": 481,
+     "start": 427,
+     "end": 475,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0098#8"
      ]
     },
     {
-     "start": 693,
-     "end": 744,
+     "start": 687,
+     "end": 738,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0144#11"
@@ -9909,8 +9909,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02037",
    "found": [
     {
-     "start": 252,
-     "end": 269,
+     "start": 246,
+     "end": 263,
      "kind": "quran",
      "refs": [
       "quran/23:101",
@@ -9924,8 +9924,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02038",
    "found": [
     {
-     "start": 155,
-     "end": 191,
+     "start": 149,
+     "end": 185,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0034#15"
@@ -9948,8 +9948,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02043",
    "found": [
     {
-     "start": 156,
-     "end": 206,
+     "start": 149,
+     "end": 199,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0070#1"
@@ -9967,8 +9967,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02045",
    "found": [
     {
-     "start": 1346,
-     "end": 1392,
+     "start": 1340,
+     "end": 1386,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0225#3"
@@ -9981,16 +9981,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02047",
    "found": [
     {
-     "start": 664,
-     "end": 713,
+     "start": 658,
+     "end": 707,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0069#10"
      ]
     },
     {
-     "start": 716,
-     "end": 766,
+     "start": 710,
+     "end": 760,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0070#1"
@@ -10013,32 +10013,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02057",
    "found": [
     {
-     "start": 376,
-     "end": 423,
+     "start": 370,
+     "end": 417,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0006#1"
      ]
     },
     {
-     "start": 1025,
-     "end": 1068,
+     "start": 1019,
+     "end": 1062,
      "kind": "poem",
      "refs": [
       "poem/0001TarafaIbnCabd.Diwan.JK007518/p0008#1"
      ]
     },
     {
-     "start": 1852,
-     "end": 1890,
+     "start": 1846,
+     "end": 1884,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#23"
      ]
     },
     {
-     "start": 3469,
-     "end": 3501,
+     "start": 3463,
+     "end": 3495,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0070#4"
@@ -10051,32 +10051,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02058",
    "found": [
     {
-     "start": 574,
-     "end": 614,
+     "start": 568,
+     "end": 608,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0040#9"
      ]
     },
     {
-     "start": 1752,
-     "end": 1788,
+     "start": 1746,
+     "end": 1782,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0095#6"
      ]
     },
     {
-     "start": 2613,
-     "end": 2671,
+     "start": 2607,
+     "end": 2665,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0017#1"
      ]
     },
     {
-     "start": 5098,
-     "end": 5148,
+     "start": 5092,
+     "end": 5142,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0045#14"
@@ -10094,8 +10094,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02061",
    "found": [
     {
-     "start": 323,
-     "end": 367,
+     "start": 317,
+     "end": 361,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0049#7"
@@ -10108,8 +10108,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02062",
    "found": [
     {
-     "start": 158,
-     "end": 197,
+     "start": 152,
+     "end": 191,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0086#6"
@@ -10147,8 +10147,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02072",
    "found": [
     {
-     "start": 96,
-     "end": 118,
+     "start": 90,
+     "end": 112,
      "kind": "quran",
      "refs": [
       "quran/57:13"
@@ -10166,24 +10166,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02077",
    "found": [
     {
-     "start": 3669,
-     "end": 3726,
+     "start": 3663,
+     "end": 3720,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0006#16"
      ]
     },
     {
-     "start": 4466,
-     "end": 4511,
+     "start": 4460,
+     "end": 4505,
      "kind": "poem",
      "refs": [
       "poem/0030CurwaIbnHizam.Diwan.JK007555/p0001#8"
      ]
     },
     {
-     "start": 5256,
-     "end": 5295,
+     "start": 5250,
+     "end": 5289,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0031#8"
@@ -10196,16 +10196,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02078",
    "found": [
     {
-     "start": 2274,
-     "end": 2325,
+     "start": 2268,
+     "end": 2319,
      "kind": "poem",
      "refs": [
       "poem/0001TufaylGhanawi.Diwan.JK007519/p0023#3"
      ]
     },
     {
-     "start": 3206,
-     "end": 3254,
+     "start": 3200,
+     "end": 3248,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0072#3"
@@ -10218,16 +10218,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02079",
    "found": [
     {
-     "start": 750,
-     "end": 802,
+     "start": 744,
+     "end": 796,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0031#5"
      ]
     },
     {
-     "start": 1385,
-     "end": 1428,
+     "start": 1379,
+     "end": 1422,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0028#5"
@@ -10240,8 +10240,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02080",
    "found": [
     {
-     "start": 84,
-     "end": 120,
+     "start": 78,
+     "end": 114,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0058#53"
@@ -10254,8 +10254,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02081",
    "found": [
     {
-     "start": 1422,
-     "end": 1463,
+     "start": 1416,
+     "end": 1457,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0029#45"
@@ -10273,16 +10273,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02083",
    "found": [
     {
-     "start": 605,
-     "end": 653,
+     "start": 599,
+     "end": 647,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0584#1"
      ]
     },
     {
-     "start": 1255,
-     "end": 1299,
+     "start": 1249,
+     "end": 1293,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0045#24"
@@ -10295,24 +10295,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02084",
    "found": [
     {
-     "start": 1049,
-     "end": 1106,
+     "start": 1043,
+     "end": 1100,
      "kind": "poem",
      "refs": [
       "poem/0045JarwalIbnAwsHutaya.Diwan.JK007531/p0038#8"
      ]
     },
     {
-     "start": 1254,
-     "end": 1296,
+     "start": 1248,
+     "end": 1290,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0009#1"
      ]
     },
     {
-     "start": 1299,
-     "end": 1344,
+     "start": 1293,
+     "end": 1338,
      "kind": "poem",
      "refs": [
       "poem/0021CamrZubaydi.Diwan.JK007536/p0009#2"
@@ -10330,40 +10330,40 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02086",
    "found": [
     {
-     "start": 705,
-     "end": 741,
+     "start": 699,
+     "end": 735,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0095#6"
      ]
     },
     {
-     "start": 1207,
-     "end": 1254,
+     "start": 1201,
+     "end": 1248,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0103#26"
      ]
     },
     {
-     "start": 2419,
-     "end": 2465,
+     "start": 2413,
+     "end": 2459,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0021#1"
      ]
     },
     {
-     "start": 2998,
-     "end": 3051,
+     "start": 2992,
+     "end": 3045,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0151#3"
      ]
     },
     {
-     "start": 3292,
-     "end": 3341,
+     "start": 3286,
+     "end": 3335,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0172#5"
@@ -10376,24 +10376,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02087",
    "found": [
     {
-     "start": 1457,
-     "end": 1511,
+     "start": 1451,
+     "end": 1505,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0183#7"
      ]
     },
     {
-     "start": 2887,
-     "end": 2935,
+     "start": 2881,
+     "end": 2929,
      "kind": "poem",
      "refs": [
       "poem/0001QaysIbnKhatim.Diwan.JK007527/p0009#9"
      ]
     },
     {
-     "start": 3045,
-     "end": 3090,
+     "start": 3039,
+     "end": 3084,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0087#22"
@@ -10416,8 +10416,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02092",
    "found": [
     {
-     "start": 2207,
-     "end": 2226,
+     "start": 2201,
+     "end": 2220,
      "kind": "quran",
      "refs": [
       "quran/25:65"
@@ -10435,8 +10435,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02095",
    "found": [
     {
-     "start": 606,
-     "end": 624,
+     "start": 600,
+     "end": 618,
      "kind": "quran",
      "refs": [
       "quran/67:30"
@@ -10454,32 +10454,32 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02098",
    "found": [
     {
-     "start": 1117,
-     "end": 1173,
+     "start": 1111,
+     "end": 1167,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0057#16"
      ]
     },
     {
-     "start": 1297,
-     "end": 1341,
+     "start": 1291,
+     "end": 1335,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0133#15"
      ]
     },
     {
-     "start": 1515,
-     "end": 1547,
+     "start": 1509,
+     "end": 1541,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0013#1"
      ]
     },
     {
-     "start": 3066,
-     "end": 3098,
+     "start": 3060,
+     "end": 3092,
      "kind": "quran",
      "refs": [
       "quran/8:41"
@@ -10492,8 +10492,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02099",
    "found": [
     {
-     "start": 294,
-     "end": 321,
+     "start": 288,
+     "end": 315,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0245#3"
@@ -10506,8 +10506,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02100",
    "found": [
     {
-     "start": 605,
-     "end": 653,
+     "start": 598,
+     "end": 646,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#1"
@@ -10530,8 +10530,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02104",
    "found": [
     {
-     "start": 1373,
-     "end": 1431,
+     "start": 1367,
+     "end": 1425,
      "kind": "poem",
      "refs": [
       "poem/0001HatimTai.Diwan.JK007514/p0033#1"
@@ -10544,8 +10544,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02106",
    "found": [
     {
-     "start": 276,
-     "end": 328,
+     "start": 270,
+     "end": 322,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0001#2"
@@ -10558,16 +10558,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02109",
    "found": [
     {
-     "start": 2414,
-     "end": 2466,
+     "start": 2408,
+     "end": 2460,
      "kind": "poem",
      "refs": [
       "poem/0007MaymunIbnQaysAcsha.Diwan.JK007503/p0034#3"
      ]
     },
     {
-     "start": 3564,
-     "end": 3601,
+     "start": 3558,
+     "end": 3595,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0071#3"
@@ -10580,8 +10580,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02110",
    "found": [
     {
-     "start": 820,
-     "end": 868,
+     "start": 814,
+     "end": 862,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0032#7"
@@ -10599,8 +10599,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02112",
    "found": [
     {
-     "start": 1681,
-     "end": 1723,
+     "start": 1675,
+     "end": 1717,
      "kind": "poem",
      "refs": [
       "poem/0001TaabbataSharran.Diwan.JK007513/p0025#1"
@@ -10623,8 +10623,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02115",
    "found": [
     {
-     "start": 8,
-     "end": 54,
+     "start": 2,
+     "end": 48,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0007#8"
@@ -10642,16 +10642,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02119",
    "found": [
     {
-     "start": 302,
-     "end": 337,
+     "start": 296,
+     "end": 331,
      "kind": "poem",
      "refs": [
       "poem/0041LabidIbnRabica.Diwan.JK007538/p0073#20"
      ]
     },
     {
-     "start": 880,
-     "end": 901,
+     "start": 874,
+     "end": 895,
      "kind": "quran",
      "refs": [
       "quran/11:70"
@@ -10664,8 +10664,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02121",
    "found": [
     {
-     "start": 801,
-     "end": 856,
+     "start": 795,
+     "end": 850,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0030#6"
@@ -10688,8 +10688,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02128",
    "found": [
     {
-     "start": 769,
-     "end": 815,
+     "start": 763,
+     "end": 809,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0144#6"
@@ -10722,8 +10722,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02133",
    "found": [
     {
-     "start": 1054,
-     "end": 1109,
+     "start": 1048,
+     "end": 1103,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0033#16"
@@ -10741,8 +10741,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02136",
    "found": [
     {
-     "start": 1370,
-     "end": 1391,
+     "start": 1364,
+     "end": 1385,
      "kind": "quran",
      "refs": [
       "quran/83:14"
@@ -10795,24 +10795,24 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02172",
    "found": [
     {
-     "start": 870,
-     "end": 905,
+     "start": 864,
+     "end": 899,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0012#3"
      ]
     },
     {
-     "start": 1225,
-     "end": 1273,
+     "start": 1219,
+     "end": 1267,
      "kind": "poem",
      "refs": [
       "poem/0001SalamaIbnJandal.Diwan.JK007517/p0002#8"
      ]
     },
     {
-     "start": 1374,
-     "end": 1395,
+     "start": 1368,
+     "end": 1389,
      "kind": "quran",
      "refs": [
       "quran/34:23"
@@ -10825,8 +10825,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02173",
    "found": [
     {
-     "start": 436,
-     "end": 493,
+     "start": 430,
+     "end": 487,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0057#1"
@@ -10839,16 +10839,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02176",
    "found": [
     {
-     "start": 138,
-     "end": 191,
+     "start": 132,
+     "end": 185,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0116#5"
      ]
     },
     {
-     "start": 645,
-     "end": 679,
+     "start": 639,
+     "end": 673,
      "kind": "poem",
      "refs": [
       "poem/0022ShammakhIbnDirar.Diwan.JK007533/p0026#1"
@@ -10861,8 +10861,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02177",
    "found": [
     {
-     "start": 159,
-     "end": 187,
+     "start": 153,
+     "end": 181,
      "kind": "quran",
      "refs": [
       "quran/64:7"
@@ -10885,8 +10885,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02180",
    "found": [
     {
-     "start": 689,
-     "end": 724,
+     "start": 683,
+     "end": 718,
      "kind": "quran",
      "refs": [
       "quran/27:19",
@@ -10910,16 +10910,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02186",
    "found": [
     {
-     "start": 305,
-     "end": 356,
+     "start": 299,
+     "end": 350,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0071#5"
      ]
     },
     {
-     "start": 429,
-     "end": 460,
+     "start": 423,
+     "end": 454,
      "kind": "poem",
      "refs": [
       "poem/0001AwsIbnHajar.Diwan.JK007502/p0038#16"
@@ -10977,8 +10977,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02209",
    "found": [
     {
-     "start": 436,
-     "end": 491,
+     "start": 430,
+     "end": 485,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0240#8"
@@ -10991,8 +10991,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02210",
    "found": [
     {
-     "start": 247,
-     "end": 282,
+     "start": 241,
+     "end": 276,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0048#6"
@@ -11015,8 +11015,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02216",
    "found": [
     {
-     "start": 161,
-     "end": 202,
+     "start": 155,
+     "end": 196,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0193#10"
@@ -11034,8 +11034,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02219",
    "found": [
     {
-     "start": 782,
-     "end": 829,
+     "start": 776,
+     "end": 823,
      "kind": "poem",
      "refs": [
       "poem/0001MuthaqqibCabdi.Diwan.JK007510/p0001#28"
@@ -11063,8 +11063,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02223",
    "found": [
     {
-     "start": 289,
-     "end": 322,
+     "start": 283,
+     "end": 316,
      "kind": "poem",
      "refs": [
       "poem/0105KuthayyirCazza.Diwan.JK007558/p0209#9"
@@ -11082,8 +11082,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02225",
    "found": [
     {
-     "start": 298,
-     "end": 352,
+     "start": 292,
+     "end": 346,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0079#1"
@@ -11111,8 +11111,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02248",
    "found": [
     {
-     "start": 700,
-     "end": 732,
+     "start": 692,
+     "end": 724,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0103#1"
@@ -11125,8 +11125,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02250",
    "found": [
     {
-     "start": 176,
-     "end": 206,
+     "start": 170,
+     "end": 200,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0063#1"
@@ -11139,8 +11139,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02251",
    "found": [
     {
-     "start": 711,
-     "end": 731,
+     "start": 705,
+     "end": 725,
      "kind": "quran",
      "refs": [
       "quran/49:9",
@@ -11149,8 +11149,8 @@
      ]
     },
     {
-     "start": 774,
-     "end": 805,
+     "start": 768,
+     "end": 799,
      "kind": "quran",
      "refs": [
       "quran/72:15"
@@ -11163,8 +11163,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02253",
    "found": [
     {
-     "start": 64,
-     "end": 111,
+     "start": 58,
+     "end": 105,
      "kind": "poem",
      "refs": [
       "poem/0125Tirimmah.Diwan.JK007546/p0033#20"
@@ -11177,8 +11177,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02254",
    "found": [
     {
-     "start": 1020,
-     "end": 1054,
+     "start": 1014,
+     "end": 1048,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0553#6"
@@ -11216,8 +11216,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02263",
    "found": [
     {
-     "start": 770,
-     "end": 818,
+     "start": 764,
+     "end": 812,
      "kind": "poem",
      "refs": [
       "poem/0001HarithIbnHilliza.Diwan.JK007505/p0007#4"
@@ -11230,8 +11230,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02264",
    "found": [
     {
-     "start": 699,
-     "end": 732,
+     "start": 693,
+     "end": 726,
      "kind": "poem",
      "refs": [
       "poem/0110JarirShacir.Diwan.JK007549/p0320#2"
@@ -11254,8 +11254,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02267",
    "found": [
     {
-     "start": 918,
-     "end": 971,
+     "start": 912,
+     "end": 965,
      "kind": "poem",
      "refs": [
       "poem/0090RaciNumayriShacir.Diwan.JK007545/p0144#4"
@@ -11268,16 +11268,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02270",
    "found": [
     {
-     "start": 900,
-     "end": 923,
+     "start": 894,
+     "end": 917,
      "kind": "poem",
      "refs": [
       "poem/0037IbnMuqbil.Diwan.JK007530/p0119#27"
      ]
     },
     {
-     "start": 1160,
-     "end": 1176,
+     "start": 1154,
+     "end": 1170,
      "kind": "quran",
      "refs": [
       "quran/66:5"
@@ -11290,8 +11290,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02274",
    "found": [
     {
-     "start": 279,
-     "end": 331,
+     "start": 273,
+     "end": 325,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0116#3"
@@ -11304,8 +11304,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02276",
    "found": [
     {
-     "start": 340,
-     "end": 391,
+     "start": 334,
+     "end": 385,
      "kind": "poem",
      "refs": [
       "poem/0054HassanIbnThabit.Diwan.JK007534/p0318#1"
@@ -11328,8 +11328,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02282",
    "found": [
     {
-     "start": 1255,
-     "end": 1305,
+     "start": 1249,
+     "end": 1299,
      "kind": "poem",
      "refs": [
       "poem/0001CalqamaFahl.Diwan.JK007522/p0002#7"
@@ -11357,16 +11357,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02289",
    "found": [
     {
-     "start": 991,
-     "end": 1036,
+     "start": 985,
+     "end": 1030,
      "kind": "poem",
      "refs": [
       "poem/0001ImruQaysIbnHujr.Diwan.JK007512/p0021#17"
      ]
     },
     {
-     "start": 1198,
-     "end": 1252,
+     "start": 1192,
+     "end": 1246,
      "kind": "poem",
      "refs": [
       "poem/0001NabighaDhubyani.Diwan.JK007511/p0003#1"
@@ -11379,16 +11379,16 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02290",
    "found": [
     {
-     "start": 1756,
-     "end": 1807,
+     "start": 1750,
+     "end": 1801,
      "kind": "poem",
      "refs": [
       "poem/0001CantaraIbnShaddad.Diwan.JK007526/p0168#5"
      ]
     },
     {
-     "start": 1852,
-     "end": 1905,
+     "start": 1846,
+     "end": 1899,
      "kind": "poem",
      "refs": [
       "poem/0001ZuhayrIbnAbiSulma.Diwan.JK007516/p0028#4"
@@ -11421,8 +11421,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02295",
    "found": [
     {
-     "start": 264,
-     "end": 279,
+     "start": 258,
+     "end": 273,
      "kind": "quran",
      "refs": [
       "quran/74:42"
@@ -11435,8 +11435,8 @@
    "entry": "dict/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032/e02296",
    "found": [
     {
-     "start": 245,
-     "end": 294,
+     "start": 239,
+     "end": 288,
      "kind": "poem",
      "refs": [
       "poem/0117DhuRumma.Diwan.JK007551/p0008#14"

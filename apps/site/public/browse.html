@@ -121,7 +121,7 @@ ol.poems a:hover{background:var(--sheet)}
   q.addEventListener("input",draw);
 
   // OpenITI names a collection by the author's death year (AH) and name: 0231AbuTamam.Diwan…
-  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+ar(m[1])+" هـ":"";}
+  function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+m[1].replace(/[0-9]/g,function(d){return AR[d];})+" هـ":"";}
   function shelf(cols,cur){
     document.getElementById("shelf").innerHTML=cols.length<2?"":cols.map(function(c){
       return '<button type="button" data-c="'+esc(c.id)+'" aria-pressed="'+(c.id===cur)+'"><b>'+esc(c.poet||c.title)+'</b><small>'+died(c.id)+(died(c.id)?"، ":"")+qasaid(c.poems)+'</small><small>'+(c.done?"المكتملة "+ar(c.done):"لم تبدأ بعد")+'</small></button>';

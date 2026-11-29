@@ -69,5 +69,6 @@ test("heading-marked dictionaries: plain, spaced and bracketed roots; chapter ti
   assert.deepEqual(e.map((x) => x.root), ["أبر", "أبد", "نفأ", "طسأ"]);
   // al-Fayyumi's entry stops at the chapter title after it.
   assert.ok(!text.slice(e[0].start, e[0].end).includes("الألف مع التاء"));
-  assert.equal(entryText(text.slice(e[1].start, e[1].end)), "| أب د\nلا أفعله أبد الآباد طويل الآباد");
+  // The entry starts after its heading line.
+  assert.equal(entryText(text.slice(e[1].start, e[1].end)), "لا أفعله أبد الآباد طويل الآباد");
 });

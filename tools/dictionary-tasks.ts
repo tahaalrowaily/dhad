@@ -46,7 +46,8 @@ function findHeadingEntries(text: string, from: number): Entry[] {
     const root = m[1].replace(/ /g, "").replace(/ء/g, "أ");
     // Roots have two to five letters; a longer heading or one with the article is a word list's title.
     if (NOT_ROOTS.has(root) || NOT_HEADWORDS.has(root) || root.length > 5 || (root.startsWith("ال") && root.length > 3)) return;
-    out.push({ root, start: h.at, end: i + 1 < lines.length ? lines[i + 1].at : text.length });
+    // The entry starts after its heading line: the root is the task's own field, so agents split only the text.
+    out.push({ root, start: h.at + h.line.length + 1, end: i + 1 < lines.length ? lines[i + 1].at : text.length });
   });
   return out;
 }

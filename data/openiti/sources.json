@@ -1181,11 +1181,38 @@
    "layout": "sep"
   },
   {
+   "diwan": "1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362",
+   "poet": "حافظ إبراهيم",
+   "repo": "OpenITI/1350AH",
+   "commit": "6d0c197e84a46a3cadbd36a045d09cb2bc9aa71e",
+   "path": "data/1350MuhammadHafizIbrahim/1350MuhammadHafizIbrahim.MuallafatKamila/1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
    "diwan": "1356MuhammadTawfiqCali.Diwan.Hindawi075941839",
    "poet": "محمد توفيق علي",
    "repo": "OpenITI/1375AH",
    "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
    "path": "data/1356MuhammadTawfiqCali/1356MuhammadTawfiqCali.Diwan/1356MuhammadTawfiqCali.Diwan.Hindawi075941839-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1359AhmadShawqi.Shawqiyyat.Hindawi070706142",
+   "poet": "أحمد شوقي",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1359AhmadShawqi/1359AhmadShawqi.Shawqiyyat/1359AhmadShawqi.Shawqiyyat.Hindawi070706142-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535",
+   "poet": "إبراهيم طوقان",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1360IbrahimTuqan/1360IbrahimTuqan.AcmalShicriyyaKamila/1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535-ara1",
    "license": "CC BY-NC-SA 4.0",
    "layout": "halves"
   },
@@ -1205,6 +1232,69 @@
    "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
    "path": "data/1364MacrufRusafi/1364MacrufRusafi.Diwan/1364MacrufRusafi.Diwan.JK007642-ara1",
    "license": "CC BY-NC-SA 4.0"
+  },
+  {
+   "diwan": "1366IliyasAbuShabaka.Qithara.Hindawi039474130",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IliyasAbuShabaka/1366IliyasAbuShabaka.Qithara/1366IliyasAbuShabaka.Qithara.Hindawi039474130-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1366IlyasAbuShabaka.AfaciFirdaws.Hindawi086370791",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IlyasAbuShabaka/1366IlyasAbuShabaka.AfaciFirdaws/1366IlyasAbuShabaka.AfaciFirdaws.Hindawi086370791-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1366IlyasAbuShabaka.Alhan.Hindawi029186172",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IlyasAbuShabaka/1366IlyasAbuShabaka.Alhan/1366IlyasAbuShabaka.Alhan.Hindawi029186172-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1366IlyasAbuShabaka.Ghulwa.Hindawi035369249",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IlyasAbuShabaka/1366IlyasAbuShabaka.Ghulwa/1366IlyasAbuShabaka.Ghulwa.Hindawi035369249-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1366IlyasAbuShabaka.MaridSamit.Hindawi036314957",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IlyasAbuShabaka/1366IlyasAbuShabaka.MaridSamit/1366IlyasAbuShabaka.MaridSamit.Hindawi036314957-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1366IlyasAbuShabaka.MinSacidAliha.Hindawi050275740",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IlyasAbuShabaka/1366IlyasAbuShabaka.MinSacidAliha/1366IlyasAbuShabaka.MinSacidAliha.Hindawi050275740-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
+  },
+  {
+   "diwan": "1366IlyasAbuShabaka.NidaQalb.Hindawi024742939",
+   "poet": "إلياس أبو شبكة",
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1366IlyasAbuShabaka/1366IlyasAbuShabaka.NidaQalb/1366IlyasAbuShabaka.NidaQalb.Hindawi024742939-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "layout": "halves"
   },
   {
    "diwan": "1368CaliJarim.DiwanCaliJarim.Hindawi048252913",

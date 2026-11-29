@@ -1683,9 +1683,9 @@
   },
   {
    "path": "data/openiti/1332MahmudSamiBarudi.Diwan.Hindawi041969168.meter-tasks.json",
-   "bytes": 3334802,
-   "sha256": "021a8ed3a3343fed3e9e4abcd5dfbc5d6d9e4b3ad84b218b7265b97086f0d239",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/021a8ed3a334-1332MahmudSamiBarudi.Diwan.Hindawi041969168.meter-tasks.json.gz"
+   "bytes": 3330885,
+   "sha256": "feb5c4cf55a7575b1b5f594cb89f5f960c26813598f6d9b6417eec4b9ca5a2c7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/feb5c4cf55a7-1332MahmudSamiBarudi.Diwan.Hindawi041969168.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653.meter-tasks.json",
@@ -1695,9 +1695,9 @@
   },
   {
    "path": "data/openiti/1339MuhammadTaymur.Diwan.Hindawi064273975.meter-tasks.json",
-   "bytes": 409882,
-   "sha256": "fc19c588eae28144be4a34a2fb00013321b875728e1d48e9086312a0a61831a5",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fc19c588eae2-1339MuhammadTaymur.Diwan.Hindawi064273975.meter-tasks.json.gz"
+   "bytes": 403357,
+   "sha256": "268a82b7a419f8a64263cfec1a4fe1b0332e6b412e7cc045ff378a6e3f269e9e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/268a82b7a419-1339MuhammadTaymur.Diwan.Hindawi064273975.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1341AbuBakrIbnShihab.Diwan.ShamAY0037872.meter-tasks.json",
@@ -1707,15 +1707,15 @@
   },
   {
    "path": "data/openiti/1341IsmacilSabri.Diwan.Hindawi083084604.meter-tasks.json",
-   "bytes": 2084491,
-   "sha256": "004d798a41dc43ac4f065f3f1520546af488c57745f1d5891191b03ea487ee94",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/004d798a41dc-1341IsmacilSabri.Diwan.Hindawi083084604.meter-tasks.json.gz"
+   "bytes": 2082535,
+   "sha256": "b59427d03bb38d38e695b6fc5baed32b8e789a01c4795099b0ea0b29eba18aed",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b59427d03bb3-1341IsmacilSabri.Diwan.Hindawi083084604.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585.meter-tasks.json",
-   "bytes": 357330,
-   "sha256": "5b613662d7b6143bc62e6257ca517f70ea716bdfc57531eae2a828f264b8204c",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5b613662d7b6-1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585.meter-tasks.json.gz"
+   "bytes": 353149,
+   "sha256": "0f966aa69821c590c2f28dde8aea356505b8d78e9ce9723aa418e758f6daab11",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0f966aa69821-1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1349JibranKhalilJibran.Diwan.ShamAY0037946.meter-tasks.json",
@@ -1724,16 +1724,34 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4b8655adf198-1349JibranKhalilJibran.Diwan.ShamAY0037946.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362.meter-tasks.json",
+   "bytes": 3443235,
+   "sha256": "a777291c8529101e12bd54c595177e56501cae180cccaa48cc11e67cdb1e2731",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a777291c8529-1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1356MuhammadTawfiqCali.Diwan.Hindawi075941839.meter-tasks.json",
-   "bytes": 2931108,
-   "sha256": "fc3443a476c18df94b143c0a431c0152fd0ef87df3a95060c3a9caaa801d4437",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fc3443a476c1-1356MuhammadTawfiqCali.Diwan.Hindawi075941839.meter-tasks.json.gz"
+   "bytes": 2925307,
+   "sha256": "1692bbfaf043bcd9a11dfd1299d5b6f494aabac532a45416f2d8f10069aee204",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1692bbfaf043-1356MuhammadTawfiqCali.Diwan.Hindawi075941839.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1359AhmadShawqi.Shawqiyyat.Hindawi070706142.meter-tasks.json",
+   "bytes": 5303698,
+   "sha256": "0d350dff14af0a0416ae95bc062dac47c6f51711e923dd51e33a5415f6376c69",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0d350dff14af-1359AhmadShawqi.Shawqiyyat.Hindawi070706142.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535.meter-tasks.json",
+   "bytes": 909836,
+   "sha256": "35db036c675de5037d4d8c7c76d49efcd08a01865ad205c342453eb649bb29ad",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/35db036c675d-1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802.meter-tasks.json",
-   "bytes": 2864185,
-   "sha256": "8c45acd106a6614ffe4b06aef7cc61b71116bec025b125736bf94aa560450a07",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8c45acd106a6-1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802.meter-tasks.json.gz"
+   "bytes": 2861619,
+   "sha256": "16dd2e3759a3858729562a939b7b7dbbe7bf10776d38ac47d42625330461399e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/16dd2e3759a3-1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1364MacrufRusafi.Diwan.JK007642.meter-tasks.json",
@@ -1742,28 +1760,70 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/612ffcac61dc-1364MacrufRusafi.Diwan.JK007642.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1366IliyasAbuShabaka.Qithara.Hindawi039474130.meter-tasks.json",
+   "bytes": 870096,
+   "sha256": "0409159abd12600477703dc58299fed260eb79f3bd75022ec22c7f0ff1d8f993",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0409159abd12-1366IliyasAbuShabaka.Qithara.Hindawi039474130.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1366IlyasAbuShabaka.AfaciFirdaws.Hindawi086370791.meter-tasks.json",
+   "bytes": 228095,
+   "sha256": "6a6f7a68da2320ff4356020303f5b419b790b188eb3e302acc2b4dc16a2ee109",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6a6f7a68da23-1366IlyasAbuShabaka.AfaciFirdaws.Hindawi086370791.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1366IlyasAbuShabaka.Alhan.Hindawi029186172.meter-tasks.json",
+   "bytes": 14827,
+   "sha256": "cb4068caef8b82d6dc74a8f201ea289f612b2eb3f8d452e5657d46e08033f490",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cb4068caef8b-1366IlyasAbuShabaka.Alhan.Hindawi029186172.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1366IlyasAbuShabaka.Ghulwa.Hindawi035369249.meter-tasks.json",
+   "bytes": 73119,
+   "sha256": "bad29168858797057015950af24297c8556890d8687b503f19417ecb5710a5cd",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bad291688587-1366IlyasAbuShabaka.Ghulwa.Hindawi035369249.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1366IlyasAbuShabaka.MaridSamit.Hindawi036314957.meter-tasks.json",
+   "bytes": 83426,
+   "sha256": "7891e3c00e04ca6c687d27a1869e51c87b478f03058908386e3f8e2b0d919364",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7891e3c00e04-1366IlyasAbuShabaka.MaridSamit.Hindawi036314957.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1366IlyasAbuShabaka.MinSacidAliha.Hindawi050275740.meter-tasks.json",
+   "bytes": 280406,
+   "sha256": "2acf47b9166395b11af7a1957e9337a8e4f8a0cd5ab0d350d55789288b6e62ff",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2acf47b91663-1366IlyasAbuShabaka.MinSacidAliha.Hindawi050275740.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1366IlyasAbuShabaka.NidaQalb.Hindawi024742939.meter-tasks.json",
+   "bytes": 89942,
+   "sha256": "4c8d77d3a0ef2e9a7c00ad07181cb349ed90d6f746f76ae68f5a0f6613d3bc31",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4c8d77d3a0ef-1366IlyasAbuShabaka.NidaQalb.Hindawi024742939.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1368CaliJarim.DiwanCaliJarim.Hindawi048252913.meter-tasks.json",
-   "bytes": 3302081,
-   "sha256": "f42ede173f31a0232e41043fa0e44a14ffb5b538c27e652fa644ed59cac1236b",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f42ede173f31-1368CaliJarim.DiwanCaliJarim.Hindawi048252913.meter-tasks.json.gz"
+   "bytes": 3298387,
+   "sha256": "49611eb48525fee90b648af5585fbbfaa10491185f118136c53d7e8b3e8a1b94",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/49611eb48525-1368CaliJarim.DiwanCaliJarim.Hindawi048252913.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963.meter-tasks.json",
-   "bytes": 2389375,
-   "sha256": "085c1f835f7ce4aa4f840727c2acc4fdc27b94dba8c28a2a5e8737c8d2e35f18",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/085c1f835f7c-1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963.meter-tasks.json.gz"
+   "bytes": 2383306,
+   "sha256": "db1180c7289f5773ffef19b85bd754acfc772ca83fe95531c874069077cabbb7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/db1180c7289f-1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026.meter-tasks.json",
-   "bytes": 1860142,
-   "sha256": "e854b58be9215ed000a0075df93fbe5adf80fee0a550394028745b7f8ee8b6a7",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e854b58be921-1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026.meter-tasks.json.gz"
+   "bytes": 1858508,
+   "sha256": "ffb13cead14aa6e61bd22614f7dc8f1b9480f1e6666c291885da03c9a4eff617",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ffb13cead14a-1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1368ShakibArslan.Diwan.Hindawi086427138.meter-tasks.json",
-   "bytes": 1916727,
-   "sha256": "27f224f150f1d7f8eb85b2fc0233059ea9457b2f8ba987a38c251ee9706e71cc",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/27f224f150f1-1368ShakibArslan.Diwan.Hindawi086427138.meter-tasks.json.gz"
+   "bytes": 1910867,
+   "sha256": "7b68c0bcd15307ba69a89cdd8b78b5d5efe2afe262958528e1cb3f512fff5422",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7b68c0bcd153-1368ShakibArslan.Diwan.Hindawi086427138.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1370CabdCazizFahmi.Diwan.Hindawi017957071.meter-tasks.json",
@@ -1773,15 +1833,15 @@
   },
   {
    "path": "data/openiti/1370NabawiyyaMusa.Diwan.Hindawi059424964.meter-tasks.json",
-   "bytes": 809800,
-   "sha256": "2ac625fd392eb731e2bbbb4f2539bd06cbf586acd9d0e508824e97ef0eed93f9",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2ac625fd392e-1370NabawiyyaMusa.Diwan.Hindawi059424964.meter-tasks.json.gz"
+   "bytes": 791327,
+   "sha256": "eb8ebf3647915d0beb8b9c99e8e3d167c37c5bd4fcaa76b5e4356567c3abcc3c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/eb8ebf364791-1370NabawiyyaMusa.Diwan.Hindawi059424964.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json",
-   "bytes": 1689896,
-   "sha256": "e64776a66bfb5c7b01d241983599e824480fc7556f71faafc7ef49cf6126bf2e",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e64776a66bfb-1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json.gz"
+   "bytes": 1684300,
+   "sha256": "a1e2c8905729e1bc56784fd24b1d14b02d872e5e8196fbfbf323e7dcb1964c0c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a1e2c8905729-1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json.gz"
   }
  ]
 }

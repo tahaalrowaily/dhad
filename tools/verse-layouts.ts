@@ -88,7 +88,12 @@ export function pairRun(run: string[]): [string, string][] {
   const aj = pairs.filter((_, i) => rhymesNear(pairs, i)).length / pairs.length;
   const sa = rhymeShare(pairs.map((pr) => pr[0]));
   if (pairs.length === 2 && (skipped > 0 || aj < 1 || sa > 0.5)) return [];
-  return aj >= 0.6 && aj - sa >= 0.2 ? pairs : [];
+  if (aj < 0.6 || aj - sa < 0.2) return [];
+  // A pair at either edge whose second half breaks the rhyme is a stray: a title or a dedication taken for a
+  // half-line, or a half whose partner the edition lost. It is dropped rather than shift the poem.
+  while (pairs.length > 2 && !rhymesNear(pairs, 0)) pairs.shift();
+  while (pairs.length > 2 && !rhymesNear(pairs, pairs.length - 1)) pairs.pop();
+  return pairs;
 }
 /** Whether the second half of pair i rhymes with at least half of the second halves of the pairs around it. */
 function rhymesNear(pairs: [string, string][], i: number): boolean {
@@ -126,7 +131,8 @@ export function readHalves(text: string): string {
     if (!h) continue; // a footnote number or a page mark on its own line
     // An introduction ("قال في النسيب: (من الكامل)"), a title or prose: the next verses start a new poem.
     // Also prose: a paragraph that ends with a full stop, and two-word lines (titles, refrains) are not taken.
-    if (/[:：]\s*(\(.*\))?\s*$/.test(t) || meterOf(t) || !goodHalf(h) || words(h) < 3 || /[^.]\.$/.test(t) || /‏/.test(raw)) { poemBreak(meterOf(t)); continue; }
+    // A line that opens with a bracketed number is a poem's numbered title («(27) شكر وزير زار حافظا»).
+    if (/[:：]\s*(\(.*\))?\s*$/.test(t) || /^\(\s*[\d٠-٩]+\s*\)/.test(t) || meterOf(t) || !goodHalf(h) || words(h) < 3 || /[^.]\.$/.test(t) || /‏/.test(raw)) { poemBreak(meterOf(t)); continue; }
     run.push(h);
   }
   flush();

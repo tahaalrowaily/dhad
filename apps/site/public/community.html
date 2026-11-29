@@ -80,7 +80,7 @@ td.n{font-family:var(--f-display);font-size:1.15rem}
     return;
   }
 
-  fetch("/api/owner/"+encodeURIComponent(u)).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(o){
+  fetch("/api/owner/"+encodeURIComponent(u)).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(o){return (window.dhadTaskNames||Promise.resolve()).then(function(){return o;});}).then(function(o){
     document.title="@"+o.handle+" | ضاد";
     document.getElementById("h").textContent="@"+o.handle;
     document.getElementById("crumb").innerHTML='<span aria-hidden="true">/</span><span>@'+esc(o.handle)+'</span>';

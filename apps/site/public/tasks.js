@@ -4,8 +4,11 @@
 (function () {
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[d]; }); }
-  // Collections by the start of their OpenITI id (author's death year and name).
-  var DIWANS = { "0354Mutanabbi": "المتنبي", "0231AbuTamam": "أبي تمام", "0284Buhturi": "البحتري", "0357AbuFirasHamdani": "أبي فراس الحمداني", "0211AbuCatahiya": "أبي العتاهية", "0204Shafici": "الإمام الشافعي", "0463IbnZaydun": "ابن زيدون" };
+  // Diwans by the start of their OpenITI id (author’s death year and name), named as in «ديوان …».
+  // The list is the repository’s data file apps/site/public/data/diwans.json (tools/diwan-names.ts makes it);
+  // pages wait for window.dhadTaskNames before naming tasks.
+  var DIWANS = {};
+  window.dhadTaskNames = fetch("/data/diwans.json").then(function (r) { return r.json(); }).then(function (d) { DIWANS = d; }).catch(function () {});
   var BOOKS = { "0370AbuQasimAmidi.Muwazana": "الموازنة للآمدي", "0392IbnCabdCazizJurjani.Wisata": "الوساطة للقاضي الجرجاني", "0429AbuMansurThacalibi.MutanabbiWaMaLahu": "المتنبي وما له وما عليه للثعالبي" };
   var DICTS = { "0711IbnManzurIfriqi.LisanCarab": "لسان العرب", "0817MajdDinFiruzabadi.QamusMuhit": "القاموس المحيط", "0395IbnFarisQazwini.MucjamMaqayis": "مقاييس اللغة", "0666IbnAbiBakrZaynDinRazi.MukhtarSihah": "مختار الصحاح" };
   function find(map, base) { for (var k in map) if (base.indexOf(k) === 0) return map[k]; return null; }

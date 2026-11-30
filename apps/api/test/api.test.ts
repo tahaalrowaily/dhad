@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 

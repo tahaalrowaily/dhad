@@ -1,0 +1,7 @@
+{
+ "about": "Author names settled by hand for tools/scan-select.ts: the Wikidata item that the books themselves show is the author (their titles are his known works and editions).",
+ "authors": {
+  "زكى، احمد": { "qid": "Q3361879", "died_ce": 1934, "why": "أحمد زكي باشا: the books are his editions (التاج، الأصنام، مسالك الأبصار، الأدب الصغير) and his own works (السفر إلى المؤتمر، الهداية العباسية، قاموس الجغرافية القديمة)" },
+  "زكى، احمد.": { "qid": "Q3361879", "died_ce": 1934, "why": "as above" }
+ }
+}

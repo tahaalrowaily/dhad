@@ -1,0 +1,83 @@
+// The authors of the harvested scans (data/scans/harvest.json) on Wikidata, for the site's rule that an author
+// must have died by 1375 AH (1956 CE). archive.org gives the name only («الجوهري، إسماعيل بن حماد»), so the name is
+// searched as written and in its usual order («إسماعيل بن حماد الجوهري»), and every human Wikidata finds is kept
+// with his birth and death years. Nothing is decided here: tools/scan-select.ts reads these candidates.
+// Writes data/scans/authors.json; read-only on Wikidata (CC0). Answers are cached in data/cache/scans/wikidata.json.
+//   node tools/scan-authors.ts
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+
+const UA = { "user-agent": "dhad-site/0.1 (https://dhad.pages.dev)" };
+const API = "https://www.wikidata.org/w/api.php";
+
+/** A creator field as names to search: the parts of a joint authorship, each as written and in its usual order. */
+export function namesOf(creator: string): string[][] {
+  const s = creator.replace(/[‎‏"«»\[\]()]/g, " ").replace(/\s+/g, " ").trim().replace(/[.،,\s]+$/, "");
+  return s.split(/\s+و\s+(?=\S)|\s*؛\s*/).map((one) => {
+    const parts = one.split(/\s*[،,]\s*/).filter((p) => p && !/\d/.test(p));
+    const forms = new Set<string>();
+    if (parts.length >= 2) forms.add(`${parts[1]} ${parts[0]}`.trim());
+    forms.add(parts.join(" ").trim());
+    if (parts.length >= 2 && parts[0].includes(" ")) forms.add(parts[0]);   // «مالك بن أنس ، أبو عبد الله»
+    // A classical name («الغزالي، أبو حامد محمد بن محمد») is known on Wikidata by its nisba alone («الغزالي»).
+    if (parts.length >= 2 && / بن /.test(parts[1]) && /^ال\S+$/.test(parts[0])) forms.add(parts[0]);
+    // The same with the usual spelling: a final «ى» that is «ي», a bare alif that takes a hamza.
+    for (const f of [...forms]) {
+      const g = f.replace(/ى(?=\s|$)/g, "ي").replace(/(^|\s)احمد/g, "$1أحمد").replace(/(^|\s)ابراهيم/g, "$1إبراهيم").replace(/(^|\s)اسماعيل/g, "$1إسماعيل").replace(/(^|\s)امين/g, "$1أمين").replace(/(^|\s)اسعد/g, "$1أسعد");
+      forms.add(g);
+    }
+    return [...forms].filter((f) => f.length >= 3);
+  }).filter((f) => f.length);
+}
+
+/** A creator that is a press, a library or a body, not a person. */
+export const institution = (creator: string) => /^\s*$|د\.?\s*ن|مطبعة|المطبعة|دار\s|نقابة|جمعية|وزارة|نظارة|مكتبة|الحكومة|مجلس|لجنة|شركة|مدرسة|المدرسة|جامعة|الجامعة|ادارة|إدارة|^مصر\.?$|طبع بمعرفة|Leroux|Brill|Imprimerie|Librairie|Verlag|Société/.test(creator);
+
+const yearOf = (claim: any): number | null => {
+  const t = claim?.mainsnak?.datavalue?.value?.time as string | undefined;
+  const m = t && /^([+-])(\d+)-/.exec(t);
+  return m ? (m[1] === "-" ? -1 : 1) * Number(m[2]) : null;
+};
+
+async function get(params: Record<string, string>): Promise<any> {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(API + "?" + new URLSearchParams({ format: "json", maxlag: "5", ...params }), { headers: UA });
+      if (r.ok) { const d = await r.json(); if (!d.error) return d; }
+    } catch { /* retry */ }
+    if (i >= 4) throw new Error(`Wikidata did not answer: ${params.action} ${params.search ?? ""}`);
+    await new Promise((ok) => setTimeout(ok, 3000 * (i + 1)));
+  }
+}
+
+export interface Candidate { qid: string; label: string; born: number | null; died: number | null }
+
+if (import.meta.main) {
+  const books = JSON.parse(readFileSync("data/scans/harvest.json", "utf8")).books as { author: string }[];
+  const cacheFile = "data/cache/scans/wikidata.json";
+  const cache: Record<string, Candidate[]> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
+  const creators = [...new Set(books.map((b) => b.author))].filter((c) => !institution(c));
+  const queries = [...new Set(creators.flatMap((c) => namesOf(c).flat()))].filter((q) => !(q in cache));
+  console.error(`${creators.length} creators, ${queries.length} names to search`);
+  let n = 0;
+  for (let i = 0; i < queries.length; i += 4) {
+    await Promise.all(queries.slice(i, i + 4).map(async (q) => {
+      const s = await get({ action: "wbsearchentities", search: q, language: "ar", uselang: "ar", type: "item", limit: "10" });
+      const ids: string[] = (s.search ?? []).map((x: any) => x.id);
+      if (!ids.length) { cache[q] = []; return; }
+      const e = await get({ action: "wbgetentities", ids: ids.join("|"), props: "labels|claims", languages: "ar|en" });
+      cache[q] = ids.map((id) => e.entities[id]).filter((x: any) => (x?.claims?.P31 ?? []).some((c: any) => c.mainsnak?.datavalue?.value?.id === "Q5"))
+        .map((x: any) => ({ qid: x.id, label: x.labels?.ar?.value ?? x.labels?.en?.value ?? "", born: yearOf(x.claims.P569?.[0]), died: yearOf(x.claims.P570?.[0]) }));
+    }));
+    n += 4;
+    if (n % 200 === 0) { writeFileSync(cacheFile, JSON.stringify(cache)); console.error(`${n} of ${queries.length}`); }
+    await new Promise((ok) => setTimeout(ok, 250));
+  }
+  writeFileSync(cacheFile, JSON.stringify(cache));
+  const out: Record<string, { names: string[][]; candidates: Candidate[][] }> = {};
+  for (const c of creators) {
+    const names = namesOf(c);
+    out[c] = { names, candidates: names.map((forms) => { const m = new Map<string, Candidate>(); for (const f of forms) for (const x of cache[f] ?? []) m.set(x.qid, x); return [...m.values()]; }) };
+  }
+  writeFileSync("data/scans/authors.json", JSON.stringify({ about: "Wikidata humans found for each creator name of the harvested scans (tools/scan-authors.ts), with birth and death years CE. Wikidata data is CC0.", authors: out }, null, 1) + "\n");
+  console.error(`${creators.length} creators written`);
+}

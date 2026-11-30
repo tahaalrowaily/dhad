@@ -20,3 +20,13 @@ test("transcription: transliteration, a missing note, a blank page with text are
   assert.match((checkScanSubmission(task, { task: task.id, blank: true, prose: ["نص"] }) as any).reason, /blank/);
   assert.equal(checkScanSubmission(task, { task: task.id, blank: true }).verdict, "ACCEPTED");
 });
+
+test("transcription: prose pages agree only when their words agree, however the paragraphs are split", () => {
+  const one = checkScanSubmission(task, { task: task.id, prose: ["قال الأصمعي حدثني أبو عمرو", "قال كان النابغة يضرب له قبة"] }) as any;
+  const two = checkScanSubmission(task, { task: task.id, prose: ["قال الأصمعي حدثني أبو عمرو قال كان النابغة يضرب له قبة"] }) as any;
+  const other = checkScanSubmission(task, { task: task.id, prose: ["قال الأصمعي حدثني أبو عبيدة قال كان النابغة يضرب له قبة"] }) as any;
+  assert.equal(one.verdict, "ACCEPTED", one.reason);
+  assert.equal(one.output.key, two.output.key);
+  assert.notEqual(one.output.key, other.output.key); // a different word is a different page
+  assert.equal(one.output.words, 11);
+});

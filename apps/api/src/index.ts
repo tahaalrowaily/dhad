@@ -108,6 +108,9 @@ const utf8 = new TextDecoder();
  * and whose answer changes slowly. Many visitors at once then cost one scan, not one each (D1 refuses work
  * beyond its budget for a 10-second window).
  */
+/** The end of an id range: every id that starts with p sorts in [p, upTo(p)), so the primary key finds them
+ *  without reading the table (instr(id, p) = 1 reads every row). */
+const upTo = (p: string) => p + "\u{10FFFF}";
 const remembered = new Map<string, { at: number; value: Promise<any> }>();
 function remember<T>(key: string, ms: number, fn: () => Promise<T>): Promise<T> {
   const hit = remembered.get(key);
@@ -181,8 +184,8 @@ function brief(task: any, notes: any[], env: Env): string {
     lines.push(`Proverb: ${task.proverb}`);
   }
   if (task.section === "scan") {
-    lines[2] = 'Open the page image (task.image; task.viewer shows it on archive.org) and type the page as printed: { task, header?, verses: [{ sadr, ajuz, note? }], notes: [{ n, text }], prose?: [...] }, or { task, blank: true } for a page with no text. Type letters as printed; add no vowels the print lacks; never correct the text. A page is done when two owners typed the same verses. Check with: dhad check <file>.';
-    lines.push(`Book: ${task.book?.title} (${task.book?.year}), page ${task.page}. Image: ${task.image}`);
+    lines[2] = 'Open the page image (task.image; task.viewer shows it on archive.org) and type the page as printed: { task, header?, verses: [{ sadr, ajuz, note? }], prose: [paragraphs], notes: [{ n, text }] }, or { task, blank: true } for a page with no text. A verse goes in verses as its two halves, running text in prose, footnotes in notes. Type letters as printed; add no vowels the print lacks; never correct the text. A page is done when two owners typed the same words. Check with: dhad check <file>.';
+    lines.push(`Book: ${task.book?.title}${task.book?.author || task.book?.poet ? ", " + (task.book.author || task.book.poet) : ""} (${task.book?.year}), page ${task.page}. Image: ${task.image}`);
   }
   if (MARKUP[task.section]) {
     const sc = MARKUP[task.section];
@@ -212,6 +215,27 @@ function brief(task: any, notes: any[], env: Env): string {
   return lines.join("\n");
 }
 
+type TaskRow = { id: string; section: string; payload: string; price: number; status: string };
+const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = tasks.id AND s.owner = ?)";
+/** An open task of the section the owner has not worked, picked at random without reading the whole section:
+ *  a random point between the first and last open task, then the next one from there (or the one before). */
+async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
+  const end = (dir: string) => env.DB.prepare(`SELECT rowid AS r FROM tasks WHERE section = ? AND status = 'open' ORDER BY rowid ${dir} LIMIT 1`).bind(section).first<{ r: number }>();
+  const [lo, hi] = await Promise.all([end("ASC"), end("DESC")]);
+  if (!lo || !hi) return null;
+  const at = lo.r + Math.floor(Math.random() * (hi.r - lo.r + 1));
+  const pick = (cmp: string, dir: string) => env.DB.prepare(
+    `SELECT id, section, payload, price, status FROM tasks WHERE section = ? AND status = 'open' AND rowid ${cmp} ? AND ${NOT_MINE} ORDER BY rowid ${dir} LIMIT 1`,
+  ).bind(section, at, who).first<TaskRow>();
+  return (await pick(">=", "ASC")) ?? (await pick("<", "DESC"));
+}
+/** The same within one item (a diwan, a book, a scanned book): its ids are a range of the primary key. */
+async function randomOpenIn(env: Env, section: string, prefix: string, who: string): Promise<TaskRow | null> {
+  return env.DB.prepare(
+    `SELECT id, section, payload, price, status FROM tasks WHERE id >= ? AND id < ? AND +section = ? AND +status = 'open' AND ${NOT_MINE} ORDER BY RANDOM() LIMIT 1`,
+  ).bind(prefix, upTo(prefix), section, who).first<TaskRow>();
+}
+
 async function deskNext(req: Request, env: Env, url: URL) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -227,9 +251,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(want, who).first()) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
   } else {
-    row = await env.DB.prepare(
-      `SELECT id, section, payload, price, status FROM tasks WHERE section = ? AND status = 'open' ${prefix ? "AND instr(id, ?) = 1" : ""} AND id NOT IN (SELECT task_id FROM submissions WHERE owner = ?) ORDER BY RANDOM() LIMIT 1`,
-    ).bind(...(prefix ? [section, prefix, who] : [section, who])).first<any>();
+    row = prefix ? await randomOpenIn(env, section, prefix, who) : await randomOpen(env, section, who);
     if (!row) return bad(`No open ${section} task ${prefix ? "in " + prefix + " " : ""}right now.`, 404);
   }
   // Was the item's work already public? Then this work is a confirmation, counted apart from independent work.
@@ -383,7 +405,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     }
     if (task.section === "scan") {
       const v = checkScanSubmission(task, result);
-      return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + 1) : 0 };
+      return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + Math.ceil(((v.output as any).words ?? 0) / 40) + 1) : 0 };
     }
     if (MARKUP[task.section]) {
       // Narrators linked to Taqrib entries: their entries, for the name and generation checks.
@@ -1022,8 +1044,8 @@ async function history(env: Env, ids: string[]) {
   for (const id of ids) {
     // A poem takes in its parts (-c1, -c2…), and its tagging and parsing tasks.
     const lem = id.replace(/^meter\//, "lemma/"), irb = id.replace(/^meter\//, "irab/");
-    const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE id IN (?1, ?3, ?5) OR instr(id, ?2) = 1 OR instr(id, ?4) = 1 OR instr(id, ?6) = 1 ORDER BY id LIMIT 18")
-      .bind(id, id + "-c", lem, lem + "-c", irb, irb + "-c").all<{ id: string; section: string; status: string }>()).results;
+    const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE id IN (?1, ?3, ?5) OR id >= ?2 AND id < ?7 OR id >= ?4 AND id < ?8 OR id >= ?6 AND id < ?9 ORDER BY id LIMIT 18")
+      .bind(id, id + "-c", lem, lem + "-c", irb, irb + "-c", upTo(id + "-c"), upTo(lem + "-c"), upTo(irb + "-c")).all<{ id: string; section: string; status: string }>()).results;
     for (const t of tasks) {
       const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
       const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
@@ -1064,7 +1086,7 @@ async function attributions(env: Env) {
       for (const ref of v.refs) {
         const poemTask = "meter/" + ref.split("#")[0].slice("poem/".length);
         if (!poets.has(poemTask)) {
-          const pt = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? OR instr(id, ?) = 1 LIMIT 1").bind(poemTask, poemTask + "-c").first<{ payload: string }>();
+          const pt = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? OR id >= ? AND id < ? LIMIT 1").bind(poemTask, poemTask + "-c", upTo(poemTask + "-c")).first<{ payload: string }>();
           poets.set(poemTask, pt ? JSON.parse(pt.payload).poem?.poet ?? "" : "");
         }
         const diwanPoet = poets.get(poemTask)!;
@@ -1078,15 +1100,28 @@ async function attributions(env: Env) {
 }
 
 /** The scanned books and how far their pages are typed. */
-async function scans(env: Env) {
-  const rows = (await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE section = 'scan' ORDER BY id").all<{ id: string; status: string; payload: string }>()).results;
-  const items = new Map<string, any>();
-  for (const r of rows) {
-    const t = JSON.parse(r.payload), it = items.get(t.item) ?? { id: t.item, book: t.book, pages: [] as any[] };
-    it.pages.push({ id: r.id, n: t.page, status: r.status });
-    items.set(t.item, it);
+async function scans(env: Env, url: URL) {
+  const item = url.searchParams.get("item");
+  if (item) {
+    // One book: its row and every page with its state.
+    const it = await env.DB.prepare("SELECT id, title, author, year, press, pages FROM scan_items WHERE id = ?").bind(item).first<any>();
+    if (!it) return null;
+    const base = `scan/${item}/`;
+    const pages = (await env.DB.prepare("SELECT id, status FROM tasks WHERE id >= ? AND id < ? AND +section = 'scan' ORDER BY id").bind(base, upTo(base)).all<{ id: string; status: string }>()).results
+      .map((r) => ({ id: r.id, n: Number(r.id.slice(base.length + 1)), status: r.status }));
+    return { item: it, pages };
   }
-  return { items: [...items.values()] };
+  // The list: fifty books to a page, found by title or author; pages done are counted from the done tasks alone.
+  const q = (url.searchParams.get("q") ?? "").trim().slice(0, 60), page = Math.max(1, Number(url.searchParams.get("p")) || 1), per = 50;
+  const done = await remember("scan-done", 300e3, async () => new Map((await env.DB.prepare(
+    "SELECT substr(id, 6, length(id) - 11) AS item, COUNT(*) AS n FROM tasks WHERE section = 'scan' AND status = 'done' GROUP BY item",
+  ).all<{ item: string; n: number }>()).results.map((r) => [r.item, r.n])));
+  const where = q ? "WHERE instr(title, ?1) > 0 OR instr(author, ?1) > 0" : "";
+  const total = (await env.DB.prepare(`SELECT COUNT(*) AS n, SUM(pages) AS pages FROM scan_items ${where}`).bind(...(q ? [q] : [])).first<{ n: number; pages: number }>()) ?? { n: 0, pages: 0 };
+  // Books with typed pages first, then by printed year.
+  const rows = (await env.DB.prepare(`SELECT id, title, author, year, press, pages FROM scan_items ${where} ORDER BY year, id`).bind(...(q ? [q] : [])).all<any>()).results
+    .map((r) => ({ ...r, done: done.get(r.id) ?? 0 })).sort((a, b) => Number(b.done > 0) - Number(a.done > 0));
+  return { total: total.n, all_pages: total.pages ?? 0, page, pages: Math.max(1, Math.ceil(total.n / per)), items: rows.slice((page - 1) * per, page * per) };
 }
 
 /** One scanned page: the task, and each owner's latest accepted transcription, grouped by agreement. */
@@ -1103,7 +1138,7 @@ async function scanPage(env: Env, id: string) {
   }
   // Every page of the book with its state, for the page navigator: done, worked (one transcription), or open.
   const base = id.slice(0, id.lastIndexOf("/") + 1);
-  const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.section = 'scan' AND instr(t.id, ?) = 1 ORDER BY t.id").bind(base).all<{ id: string; status: string; worked: number }>()).results
+  const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'scan' ORDER BY t.id").bind(base, upTo(base)).all<{ id: string; status: string; worked: number }>()).results
     .map((p) => ({ n: Number(p.id.slice(base.length + 1)), state: p.status === "done" ? "done" : p.worked ? "worked" : "" }));
   return { id, status: row.status, task: await hydrate(env, row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
@@ -1223,8 +1258,8 @@ async function listPoems(env: Env, want: string | null) {
     `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, COALESCE(json_extract(t.payload, '$._n.lines'), json_array_length(t.payload, '$.lines')) AS lines,
             COALESCE(json_extract(t.payload, '$._first.ajuz'), json_extract(t.payload, '$.lines[0].ajuz')) AS first_ajuz,
             (SELECT json_extract(s.result, '$.meter') FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 1) AS meter
-     FROM tasks t WHERE t.section = 'meter' AND instr(t.id, ?) = 1 ORDER BY t.id`,
-  ).bind(chosen === "examples" ? "meter/" : `meter/${chosen}/`).all<any>();
+     FROM tasks t WHERE t.id >= ?1 AND t.id < ?2 AND +t.section = 'meter' ORDER BY t.id`,
+  ).bind(chosen === "examples" ? "meter/" : `meter/${chosen}/`, upTo(chosen === "examples" ? "meter/" : `meter/${chosen}/`)).all<any>();
   const poems = new Map<string, any>();
   for (const r of rows.results) {
     const id = poemIdOf(r.id);
@@ -1289,8 +1324,8 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
 async function poemDetail(env: Env, id: string) {
-  const rows = await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE section = 'meter' AND (id = ?1 OR instr(id, ?2) = 1) ORDER BY id")
-    .bind(id, id + "-c").all<{ id: string; status: string; payload: string }>();
+  const rows = await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE (id = ?1 OR id >= ?2 AND id < ?3) AND +section = 'meter' ORDER BY id")
+    .bind(id, id + "-c", upTo(id + "-c")).all<{ id: string; status: string; payload: string }>();
   if (!rows.results.length) return null;
   const lines: any[] = [];
   let poem: any = null, source: any = null, meter: string | null = null, rhyme: string | null = null;
@@ -1475,7 +1510,7 @@ export default {
       if (p === "/api/library") return json({ sections: (await env.DB.prepare("SELECT section, COUNT(*) AS tasks, SUM(status = 'done') AS done FROM tasks GROUP BY section").all()).results }, 200, { "cache-control": "public, max-age=120" });
       if (p === "/api/texts") return json(await textList(env, url.searchParams.get("section") ?? "", Math.max(1, Number(url.searchParams.get("page") ?? 1) || 1), (url.searchParams.get("q") ?? "").slice(0, 40)), 200, { "cache-control": "public, max-age=60" });
       if (p.startsWith("/api/text/")) { const ti = await textItem(env, decodeURIComponent(p.slice("/api/text/".length))); return ti ? json(ti, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown item.", 404); }
-      if (p === "/api/scans") return json(await scans(env), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/scans") { const s = await scans(env, url); return s ? json(s, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown book.", 404); }
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });

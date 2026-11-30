@@ -47,7 +47,7 @@ export function catalog(root = "."): Work[] {
     out.push({ id: t.id.split("/").slice(0, 2).join("/"), kind, title: t.book?.title ?? "", author: t.book?.author ?? "", died: diedOf(base), size: tasks.length, unit, href });
   }
   if (existsSync(join(root, "data/scans/items.json"))) for (const it of read(join(root, "data/scans/items.json")).items as any[]) {
-    out.push({ id: it.id, kind: "scan", title: it.title, author: it.poet ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", href: `/scan.html?item=${encodeURIComponent(it.id)}` });
+    out.push({ id: it.id, kind: "scan", title: it.title, author: it.poet ?? it.author ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", href: `/scan.html?item=${encodeURIComponent(it.id)}` });
   }
   // A printed diwan takes its poet's death year from the poet's diwan on the site, when there is one.
   const fold = (s: string) => s.replace(/[ًٌٍَُِّْ]/g, "").replace(/[أإآ]/g, "ا").trim();

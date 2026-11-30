@@ -47,24 +47,32 @@
 
   function pages(n){return n===1?"صفحة واحدة":n===2?"صفحتان":(n%100>=3&&n%100<=10)?ar(n)+" صفحات":ar(n)+" صفحة";}
   var item=new URLSearchParams(location.search).get("item");
+  function sep(n){return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
+  if(!id&&item){
+    // One book: every page with its state.
+    fetch("/api/scans?item="+encodeURIComponent(item)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+      var it=d.item,done1=d.pages.filter(function(p){return p.status==="done";}).length;
+      document.title=it.title+" | ضاد";
+      main.innerHTML=head.replace("</nav>",'<span aria-hidden="true">/</span><span>'+esc(it.title)+'</span></nav>')+'<h1>'+esc(it.title)+'</h1>'+
+        '<p class="muted">'+(it.author?esc(it.author)+'، ':'')+'طبعة '+ar(it.year)+(it.press?'، '+esc(it.press):'')+'. <a href="https://archive.org/details/'+esc(it.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done1)+' من '+pages(d.pages.length)+'.</p>'+
+        '<div class="pages">'+d.pages.map(function(p){return '<a class="'+(p.status==="done"?"done":"")+'" href="/scan.html?id='+encodeURIComponent(p.id)+'">'+ar(p.n)+'</a>';}).join("")+'</div>';
+    }).catch(function(e){main.innerHTML=head+'<p class="empty">'+(e===404?"لا كتاب بهذا الرقم.":"تعذّر التحميل.")+'</p>';});
+    return;
+  }
   if(!id){
-    // The list: each printed book with how far it is typed; one book (?item=) shows its pages.
-    fetch("/api/scans").then(function(r){return r.json();}).then(function(d){
+    // The list: fifty books to a page, those with typed pages first, found by title or author.
+    var qs=new URLSearchParams(location.search),q=qs.get("q")||"",pg=Math.max(1,Number(qs.get("p"))||1);
+    var link=function(p){return "/scan.html?"+new URLSearchParams(Object.assign(q?{q:q}:{},p>1?{p:p}:{})).toString();};
+    fetch("/api/scans?"+new URLSearchParams({q:q,p:pg})).then(function(r){return r.json();}).then(function(d){
       var items=d.items||[];
-      var one=items.filter(function(it){return it.id===item;})[0];
-      if(one){
-        var done1=one.pages.filter(function(p){return p.status==="done";}).length;
-        document.title=one.book.title+" | ضاد";
-        main.innerHTML=head.replace("</nav>",'<span aria-hidden="true">/</span><span>'+esc(one.book.title)+'</span></nav>')+'<h1>'+esc(one.book.title)+'</h1>'+
-          '<p class="muted">طبعة '+ar(one.book.year)+'، <a href="https://archive.org/details/'+esc(one.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done1)+' من '+ar(one.pages.length)+' صفحة.</p>'+
-          '<div class="pages">'+one.pages.map(function(p){return '<a class="'+(p.status==="done"?"done":"")+'" href="/scan.html?id='+encodeURIComponent(p.id)+'">'+ar(p.n)+'</a>';}).join("")+'</div>';
-        return;
-      }
-      main.innerHTML=head+'<h1>مطبوعات مصوّرة</h1><p class="note">كتب عربية طُبعت قبل ١٩٢٧ وصُوّرت في archive.org، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت أبياتها واحدة حرفاً بحرف.</p>'+
+      main.innerHTML=head+'<h1>مطبوعات مصوّرة</h1><p class="note">كتب عربية طُبعت قبل ١٩٢٧ وصوّرتها مكتبة الإسكندرية في archive.org، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت كلماتها واحدة حرفاً بحرف. ولا يُؤخذ كتاب إلا ومؤلفه توفي قبل سنة ١٣٧٥ هـ، ولا من كتب الدين إلا ما كان من أهل السنة.</p>'+
+        '<form class="find" role="search" style="margin:16px 0 4px"><input name="q" type="search" value="'+esc(q)+'" placeholder="عنوان أو مؤلف…" autocomplete="off" enterkeyhint="search" style="width:100%;box-sizing:border-box;font:inherit;padding:11px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink)"></form>'+
+        '<p class="muted" style="font-size:.9rem">'+(q?sep(d.total)+' كتاباً فيها «'+esc(q)+'»':sep(d.total)+' كتاباً، '+sep(d.all_pages)+' صفحة')+'.</p>'+
         '<ul class="itemlist">'+items.map(function(it){
-          var done=it.pages.filter(function(p){return p.status==="done";}).length,pct=Math.round(100*done/Math.max(1,it.pages.length));
-          return '<li><a href="/scan.html?item='+encodeURIComponent(it.id)+'"><b>'+esc(it.book.title)+'</b><span class="n">'+pages(it.pages.length)+'<br>تمّ '+ar(done)+'</span><span class="who">'+esc(it.book.poet||"")+(it.book.poet?"، ":"")+'طبعة '+ar(it.book.year)+'</span><span class="prog"><i style="width:'+Math.max(done?1:0,pct)+'%"></i></span></a></li>';
-        }).join("")+'</ul>';
+          var pct=Math.round(100*it.done/Math.max(1,it.pages));
+          return '<li><a href="/scan.html?item='+encodeURIComponent(it.id)+'"><b>'+esc(it.title)+'</b><span class="n">'+pages(it.pages)+(it.done?'<br>تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author?"، ":"")+'طبعة '+ar(it.year)+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a></li>';
+        }).join("")+'</ul>'+
+        (d.pages>1?'<div class="pager">'+(pg>1?'<a href="'+link(pg-1)+'">→ السابق</a>':'<span></span>')+'<span class="muted">'+ar(pg)+' من '+ar(d.pages)+'</span>'+(pg<d.pages?'<a href="'+link(pg+1)+'">التالي ←</a>':'<span></span>')+'</div>':'');
     }).catch(function(){main.innerHTML='<p class="empty">تعذّر التحميل.</p>';});
     return;
   }

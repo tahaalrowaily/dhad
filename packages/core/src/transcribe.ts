@@ -6,9 +6,9 @@
 
 import { matchKey, wordCount } from "./normalize.ts";
 
-export const SCAN_CHECKER_VERSION = "scan-0.1.0";
+export const SCAN_CHECKER_VERSION = "scan-0.2.0";
 
-export interface ScanTask { id: string; section: "scan"; item: string; page: number; image: string; book: { title: string; poet?: string; year?: string } }
+export interface ScanTask { id: string; section: "scan"; item: string; page: number; image: string; book: { title: string; poet?: string; author?: string; year?: string } }
 export interface ScanSubmission {
   task: string;
   blank?: boolean;                               // a blank page, a cover, a plate with no text
@@ -50,19 +50,22 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
   }
   for (const p of prose) if (arabicShare(p) < 0.8) return no("type the Arabic as printed");
   const vk = verses.map((v) => `${matchKey(v.sadr)}|${matchKey(v.ajuz ?? "")}`);
+  // Prose is compared word by word, whatever the paragraphs: two owners who split a page differently still agree.
+  const pk = prose.map((x) => matchKey(x)).join(" ").replace(/\s+/g, " ").trim();
+  const words = pk ? pk.split(" ").length : 0;
   return { verdict: "ACCEPTED" as const, checker: SCAN_CHECKER_VERSION, output: {
-    verses: verses.length, notes: notes.length,
+    verses: verses.length, notes: notes.length, words,
     lines: [...vk.map((k) => "v:" + k), ...notes.map((x) => `n${x.n}:${matchKey(x.text)}`), ...prose.map((p) => "p:" + matchKey(p))],
-    key: vk.join("\n") || "noverse:" + notes.map((x) => matchKey(x.text)).join("\n"),
+    key: (vk.join("\n") || "noverse:" + notes.map((x) => matchKey(x.text)).join("\n")) + (pk ? "\n¶" + pk : ""),
   } };
 }
 
 /** One page of a scanned item as a task. The image is archive.org's own page link. */
-export function scanTask(item: { id: string; title: string; poet?: string; year?: string }, page: number) {
+export function scanTask(item: { id: string; title: string; poet?: string; author?: string; year?: string }, page: number) {
   return {
     id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
     image: `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`,
     viewer: `https://archive.org/details/${item.id}/page/n${page}/mode/1up`,
-    book: { title: item.title, poet: item.poet, year: item.year },
+    book: item.poet ? { title: item.title, poet: item.poet, year: item.year } : { title: item.title, author: item.author, year: item.year },
   };
 }

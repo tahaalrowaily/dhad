@@ -14,7 +14,8 @@ How a book gets here:
 3. `node tools/scan-select.ts` applies the site's rules (CHARTER.md) → `items.json` (taken) and `left-out.json`
    (each book not taken, and why):
    - religious works only from the Sunni tradition (scripture, liturgy and doctrine of other faiths and schools are
-     left out; literature, history, language and science stay);
+     left out, and so are works held in Shia scripture even when read as literature, such as Nahj al-Balagha and
+     al-Murtada's Amali, by the owner's decision of 2026-11-30; literature, history, language and science stay);
    - every author died by 1375 AH: when any person of the author's name on Wikidata who could have written the book
      died later, or none has a known death year, the book is held. A book printed by 1885 needs no check.
      `authors-checked.json` settles a name by hand, naming the Wikidata item the book shows is its author;

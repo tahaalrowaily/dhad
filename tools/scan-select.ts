@@ -21,8 +21,8 @@ const LAST_AH = 1375, NO_CHECK_BY = 1885;
 /** Scripture, liturgy, sermons and doctrine outside the Sunni tradition, and tracts that defame a people. */
 const OTHER_RELIGION = /العهد الجديد|العهد القديم|الكتاب المقدس|الانجيل المقدس|الإنجيل المقدس|إنجيل سيدنا|انجيل سيدنا|سفر المزامير|التوراة السامرية|ترجمة التوراة|القداس|تاريخ الكنيسة|رسالة لاهوتية|سياحة المسيحى|سياحة المسيحي|امجاد مريم|أمجاد مريم|المجامع المارونية|تاريخ الاصلاح على ما اخترعه|البهائية|وسائل الشيعة|العظات الذهبية|^مواعظ$|مقالة فى الاسلام|مقالة في الإسلام|الذبائح التلمودية|حكماء صهيون|الآداب الماسونية|الاداب الماسونية/;
 const OTHER_SCHOOL_AUTHOR = /ابن المطهر الحلي|الحر العاملي|الكليني|المجلسي|ابن بابويه/;
-/** Works read as literature but held in Shia scripture; whether they belong is the owner's call. */
-const ASK_OWNER = /نهج البلاغة|امالى السيد المرتضى|أمالي السيد المرتضى|امالي السيد المرتضى/;
+/** Works read as literature but held in Shia scripture: left out too (the owner's decision, 2026-11-30). */
+const SHIA_SCRIPTURE = /نهج البلاغة|امالى السيد المرتضى|أمالي السيد المرتضى|امالي السيد المرتضى/;
 
 const fold = (s: string) => String(s ?? "").replace(/[‎‏"«»\[\]().]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^كتاب\s+/, "").replace(/\s+/g, " ").trim();
 
@@ -73,7 +73,7 @@ if (import.meta.main) {
   for (const b of harvest) {
     if (have.has(b.id)) continue;
     if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author)) { out(b, "religious work outside the Sunni tradition"); continue; }
-    if (ASK_OWNER.test(b.title)) { out(b, "held for the owner: read as literature, held in Shia scripture"); continue; }
+    if (SHIA_SCRIPTURE.test(b.title)) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
     const key = [fold(b.title), fold(b.author), b.year, fold(b.press)].join("|");
     const twin = (copies.get(key) ?? []).find((x) => Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }

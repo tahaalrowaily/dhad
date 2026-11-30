@@ -4,7 +4,7 @@ import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, METER_BY_KEY } from "./meters.ts";
 
-export const METER_CHECKER_VERSION = "meter-0.4.0"; // 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة
+export const METER_CHECKER_VERSION = "meter-0.4.1"; // 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء
 
 /** A meter task: one poem, its unvowelled lines cut from the pinned source. */
 export interface MeterTask {
@@ -48,7 +48,9 @@ export function isMaqsura(ajuzList: string[]): boolean {
 export function rawiy(ajuz: string): string {
   let s = lettersKey(ajuz).replace(/\s/g, "");
   if (s.length > 2 && /[اويى]$/.test(s)) s = s.slice(0, -1);
-  return s.slice(-1);
+  // A hamza is the rhyme letter whatever its seat: «شفائي» and «الضعفاء» rhyme in ء.
+  const c = s.slice(-1);
+  return /[أإئؤ]/.test(c) ? "ء" : c;
 }
 
 export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Verdict {

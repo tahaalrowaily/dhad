@@ -23,13 +23,29 @@
 .books .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
 .also{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
 .empty{padding:28px 0;color:var(--ink-2);text-align:center}
+.kitab{font-family:var(--f-head);font-size:1.15rem;color:var(--gold);margin:22px 0 6px}
+.chapters{list-style:none;padding:0;margin:0}
+.chapters a{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:.95rem}
+.chapters a:hover{background:var(--sheet)}
+.chapters small{color:var(--ink-2);white-space:nowrap}
+.nar{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin-top:12px}
+.nar .no{font-size:.8rem;color:var(--gold)}
+.nar .isnad{font-size:.88rem;color:var(--ink-2);line-height:1.9;margin:4px 0}
+.nar .matn{font-family:var(--f-display);font-size:1.3rem;line-height:2.1;margin:4px 0}
+.nar .comment{font-size:.86rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px;margin-top:6px}
+.nar .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;margin-top:6px}
+.q{color:var(--ok)}
+.score{font-size:.8rem;color:var(--ink-2)}
+.pagerow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js"></script>
 
-<main class="wrap">
+<main class="wrap" id="main">
+  <div id="view"></div>
+  <div id="intro">
   <div class="head">
     <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><span>الحديث</span></nav>
     <h1>الحديث</h1>
@@ -42,25 +58,12 @@
     <div><b>مصادر سنية</b>كتب الحديث ونقد الرواة من المصادر السنية المعتمدة: الكتب الستة والموطأ ومسند أحمد، وتقريب التهذيب لابن حجر.</div>
   </div>
   <ul class="books" id="books"><li class="empty">جارٍ التحميل…</li></ul>
+  </div>
   <p class="also"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
 </main>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/[0-9]/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  // The collections, in the usual order, by their OpenITI authors.
-  var ORDER=["0256Bukhari","0261Muslim","0275AbuDawud","0279Tirmidhi","0303Nasai","0273IbnMaja","0179MalikIbnAnas","0241IbnHanbal"];
-  var DIED={"0256Bukhari":256,"0261Muslim":261,"0275AbuDawud":275,"0279Tirmidhi":279,"0303Nasai":303,"0273IbnMaja":273,"0179MalikIbnAnas":179,"0241IbnHanbal":241};
-  fetch("/api/books?summary").then(function(r){return r.json();}).then(function(d){
-    var list=ORDER.map(function(k){var b=(d.books||[]).filter(function(x){return x.id.indexOf("/"+k)>0;})[0];return b?{k:k,b:b}:null;}).filter(Boolean);
-    document.getElementById("books").innerHTML=list.map(function(x){var b=x.b;
-      return '<li><a href="/books.html?b='+encodeURIComponent(b.id)+'"><b>'+esc(b.title)+'</b><span class="n">'+ar(b.parts)+' جزءاً<br>'+ar(Math.round(b.words/1000))+' ألف كلمة</span><span class="who">'+esc(b.author)+'، ت '+ar(DIED[x.k])+' هـ، '+ar(b.baseline)+' اقتباساً معلَّماً من القرآن وغيره</span></a></li>';}).join("")||'<li class="empty">لا كتب بعد.</li>';
-  }).catch(function(){document.getElementById("books").innerHTML='<li class="empty">تعذّر التحميل.</li>';});
-})();
-</script>
+<script src="/hadith.js"></script>
 </body>
 </html>

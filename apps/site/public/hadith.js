@@ -1,0 +1,100 @@
+// The hadith page: the collections, a collection's books and chapters, a chapter's narrations, and one narration
+// with the same or a close text in the other collections. The texts are the editions' own; only their markup is
+// shown differently (a Quran quotation, @QB@ … @QE@, as ﴿ … ﴾).
+(function () {
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬").replace(/[0-9]/g, function (d) { return AR[d]; }); }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+  /** The edition's text for reading: Quran quotations marked, leftover page marks dropped. */
+  function show(s) {
+    return esc(String(s || "").replace(/PageV\d+P\d+/g, " ").replace(/\bms\d+\b/g, " ").replace(/\s+/g, " ").trim())
+      .replace(/@QB@\s*([\s\S]*?)\s*@QE@/g, '<span class="q">﴿$1﴾</span>').replace(/@Q[BE]@/g, "");
+  }
+  var COLS = [
+    { key: "bukhari", who: "0256Bukhari", title: "صحيح البخاري", author: "البخاري", died: 256 },
+    { key: "muslim", who: "0261Muslim", title: "صحيح مسلم", author: "مسلم بن الحجاج", died: 261 },
+    { key: "abudawud", who: "0275AbuDawud", title: "سنن أبي داود", author: "أبو داود السجستاني", died: 275 },
+    { key: "tirmidhi", who: "0279Tirmidhi", title: "سنن الترمذي", author: "الترمذي", died: 279 },
+    { key: "nasai", who: "0303Nasai", title: "سنن النسائي", author: "النسائي", died: 303 },
+    { key: "ibnmajah", who: "0273IbnMaja", title: "سنن ابن ماجه", author: "ابن ماجه", died: 273 },
+    { key: "malik", who: "0179MalikIbnAnas", title: "الموطأ", author: "مالك بن أنس", died: 179 },
+    { key: "ahmad", who: "0241IbnHanbal", title: "مسند أحمد", author: "أحمد بن حنبل", died: 241 },
+  ];
+  var byKey = {}; COLS.forEach(function (c) { byKey[c.key] = c; });
+  var qs = new URLSearchParams(location.search), view = document.getElementById("view"), intro = document.getElementById("intro");
+  var col = qs.get("c"), ch = Number(qs.get("ch")) || 0, hid = qs.get("h"), page = Math.max(0, Number(qs.get("p")) || 0);
+  var crumbs = function (items) {
+    return '<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span>' +
+      items.map(function (x, i) { return (i ? '<span aria-hidden="true">/</span>' : "") + (x[1] ? '<a href="' + x[1] + '">' + esc(x[0]) + "</a>" : "<span>" + esc(x[0]) + "</span>"); }).join("") + "</nav>";
+  };
+  var fail = function () { view.innerHTML = '<p class="empty">تعذّر التحميل. حاول مرة أخرى.</p>'; };
+  var nar = function (h, c) {
+    return '<article class="nar"><span class="no">' + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + "</span>" +
+      '<p class="isnad">' + show(h.isnad) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +
+      (h.comment ? '<p class="comment">' + show(h.comment) + "</p>" : "") +
+      '<div class="meta"><span></span>' + (h.links ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">النص في كتب أخرى (' + ar(h.links) + ")</a>" : "") + "</div></article>";
+  };
+
+  if (!col && !hid) {
+    // The list: the collections, each opening its chapters.
+    view.hidden = true;
+    fetch("/api/books?summary").then(function (r) { return r.json(); }).then(function (d) {
+      document.getElementById("books").innerHTML = COLS.map(function (c) {
+        var b = (d.books || []).filter(function (x) { return x.id.indexOf("/" + c.who) > 0; })[0];
+        return '<li><a href="/hadith.html?c=' + c.key + '"><b>' + esc(c.title) + '</b><span class="n">' + (b ? ar(b.parts) + " جزءاً للوكلاء" : "") + "</span>" +
+          '<span class="who">' + esc(c.author) + "، ت " + ar(c.died) + " هـ</span></a></li>";
+      }).join("");
+    }).catch(function () {});
+    return;
+  }
+  intro.hidden = true;
+
+  if (hid) {
+    // One narration, and the same or a close text in the other collections.
+    fetch("/api/hadith?id=" + encodeURIComponent(hid)).then(function (r) { return r.json(); }).then(function (h) {
+      if (h.error) { view.innerHTML = '<p class="empty">لا حديث بهذا الرقم.</p>'; return; }
+      var c = byKey[h.col] || { title: h.col };
+      document.title = c.title + " " + h.n + " | ضاد";
+      view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col], ["رقم " + ar(h.n), ""]]) +
+        "<h1>" + esc(c.title) + "، رقم " + ar(h.n) + '</h1><p class="muted">' + show(h.book) + (h.book && h.chapter ? "، " : "") + show(h.chapter) + "</p></div>" +
+        nar({ n: h.n, isnad: h.isnad, matn: h.matn, comment: h.comment }) +
+        '<h2 style="font-size:1.2rem;margin-top:26px">النص في الكتب الأخرى</h2>' +
+        '<p class="muted" style="font-size:.88rem">يقارن البرنامج كلمات النص وحدها: «النص نفسه تقريباً» إذا وُجد ٨٥٪ فأكثر من كلمات الأقصر في الآخر، و«نص قريب» إذا وُجد ٦٠٪ فأكثر. وليس في هذا حكم على الحديث.</p>' +
+        (h.links.length ? h.links.map(function (l) {
+          var lc = byKey[l.col] || { title: l.col };
+          return '<article class="nar"><div class="meta" style="margin:0"><a href="/hadith.html?h=' + encodeURIComponent(l.id) + '">' + esc(lc.title) + "، رقم " + ar(l.n) + "</a>" +
+            '<span class="score">' + (l.label === "same" ? "النص نفسه تقريباً" : "نص قريب") + "، " + ar(Math.round(l.score * 100)) + "٪</span></div>" +
+            '<p class="matn">' + show(l.matn) + '</p><p class="isnad" style="margin:0">' + show(l.book) + (l.book && l.chapter ? "، " : "") + show(l.chapter) + "</p></article>";
+        }).join("") : '<p class="empty">لم يجد البرنامج هذا النص في الكتب الأخرى.</p>');
+    }).catch(fail);
+    return;
+  }
+
+  var c = byKey[col];
+  if (!c) { view.innerHTML = '<p class="empty">لا كتاب بهذا الاسم. <a href="/hadith.html">كتب الحديث</a></p>'; return; }
+  document.title = c.title + " | ضاد";
+  fetch("/api/hadith?col=" + col).then(function (r) { return r.json(); }).then(function (d) {
+    var chs = d.chapters || [];
+    if (!ch) {
+      // The books and chapters, in the edition's order.
+      var html = "", book = null;
+      chs.forEach(function (x) {
+        if (x.book !== book) { if (book !== null) html += "</ul>"; html += '<h2 class="kitab">' + show(x.book || c.title) + '</h2><ul class="chapters">'; book = x.book; }
+        html += '<li><a href="/hadith.html?c=' + col + "&ch=" + x.ch + '"><span>' + show(x.chapter || x.book || "—") + "</span><small>" + ar(x.count) + "</small></a></li>";
+      });
+      view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, ""]]) + "<h1>" + esc(c.title) + '</h1><p class="muted">' + esc(c.author) + "، ت " + ar(c.died) + " هـ. " + ar(chs.length) + " باباً، وعدد الروايات بجانب كل باب.</p></div>" + html + (book !== null ? "</ul>" : "");
+      return;
+    }
+    // One chapter: its narrations, a hundred to a page.
+    var x = chs.filter(function (y) { return y.ch === ch; })[0];
+    if (!x) { view.innerHTML = '<p class="empty">لا باب بهذا الرقم.</p>'; return; }
+    var from = x.first + page * 100, to = Math.min(x.last, from + 99), i = chs.indexOf(x);
+    fetch("/api/hadith?col=" + col + "&from=" + from + "&to=" + to).then(function (r) { return r.json(); }).then(function (r) {
+      var prev = i > 0 ? '<a href="/hadith.html?c=' + col + "&ch=" + chs[i - 1].ch + '">→ الباب السابق</a>' : "<span></span>";
+      var next = to < x.last ? '<a href="/hadith.html?c=' + col + "&ch=" + ch + "&p=" + (page + 1) + '">تتمة الباب ←</a>' : i < chs.length - 1 ? '<a href="/hadith.html?c=' + col + "&ch=" + chs[i + 1].ch + '">الباب التالي ←</a>' : "<span></span>";
+      view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + col], [x.chapter ? "باب" : "الكتاب", ""]]) +
+        '<p class="kitab" style="margin:0">' + show(x.book) + "</p><h1 style=\"font-size:1.5rem\">" + show(x.chapter || x.book) + "</h1></div>" +
+        r.hadiths.map(function (h) { return nar(h); }).join("") + '<div class="pagerow">' + prev + next + "</div>";
+    }).catch(fail);
+  }).catch(fail);
+})();

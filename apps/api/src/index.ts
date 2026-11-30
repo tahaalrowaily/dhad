@@ -797,6 +797,29 @@ async function quranSura(env: Env, sura: number) {
   return { sura, verses, groups, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };
 }
 
+/** A collection's books and chapters, in the edition's order, each with the hadith numbers it holds. */
+async function hadithChapters(env: Env, col: string) {
+  const rows = (await env.DB.prepare("SELECT ch, book, chapter, MIN(pos) AS first, MAX(pos) AS last, MIN(n) AS from_n, MAX(n) AS to_n, COUNT(*) AS count FROM hadiths WHERE col = ? GROUP BY ch ORDER BY ch").bind(col).all<any>()).results;
+  return { col, chapters: rows };
+}
+/** The narrations in places from..to of the book (a chapter), with their chains and texts, and how many other collections carry each. */
+async function hadithRange(env: Env, col: string, from: number, to: number) {
+  const rows = (await env.DB.prepare("SELECT h.id, h.n, h.k, h.book, h.chapter, h.payload, (SELECT COUNT(*) FROM hadith_links l WHERE l.a = h.id) AS links FROM hadiths h WHERE h.col = ? AND h.pos BETWEEN ? AND ? ORDER BY h.pos").bind(col, from, to).all<any>()).results;
+  const out = [];
+  for (const r of rows) { const t = await hydrate(env, r.payload); out.push({ id: r.id, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links: r.links }); }
+  return { col, from, to, hadiths: out };
+}
+/** One narration, and the narrations of other collections with the same or a close text (tools/hadith-links.ts). */
+async function hadithOne(env: Env, id: string) {
+  const r = await env.DB.prepare("SELECT id, col, n, k, book, chapter, payload FROM hadiths WHERE id = ?").bind(id).first<any>();
+  if (!r) return { error: "Unknown hadith." };
+  const t = await hydrate(env, r.payload);
+  const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
+  const links = [];
+  for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, matn: lt.matn, score: l.score, label: l.label }); }
+  return { id: r.id, col: r.col, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links };
+}
+
 async function showcaseItems(env: Env) {
   const latest = (section: string, extra = "") => env.DB.prepare(
     `SELECT s.task_id, s.owner, s.model, s.created_at, s.result, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = ? AND s.verdict = 'ACCEPTED' ${extra} ORDER BY s.id DESC LIMIT 5`,
@@ -1458,6 +1481,14 @@ export default {
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? "").trim().slice(0, 40); return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
       if (p === "/api/showcase") return edgeCached("showcase", 60, () => showcase(env));
+      if (p === "/api/hadith") {
+        const id = (url.searchParams.get("id") ?? "").slice(0, 40), col = (url.searchParams.get("col") ?? "").slice(0, 20);
+        if (id) return edgeCached("hadith2/" + encodeURIComponent(id), 3600, () => hadithOne(env, id));
+        if (!/^[a-z]+$/.test(col)) return bad("Give ?col=bukhari (the chapters), ?col=…&from=&to= (narrations) or ?id=bukhari/35.", 400);
+        const from = Number(url.searchParams.get("from")), to = Number(url.searchParams.get("to"));
+        if (from > 0 && to >= from) return edgeCached(`hadith2/${col}/${from}-${to}`, 3600, () => hadithRange(env, col, from, Math.min(to, from + 200)));
+        return edgeCached("hadith2/" + col, 3600, () => hadithChapters(env, col));
+      }
       if (p === "/api/quran") {
         const sura = Math.trunc(Number(url.searchParams.get("sura")));
         if (!(sura >= 1 && sura <= 114)) return bad("Give ?sura=1..114.", 400);

@@ -854,6 +854,60 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d3b7d4252e2c-tasks-06.json.gz"
   },
   {
+   "path": "data/hadith/abudawud.json",
+   "bytes": 3799583,
+   "sha256": "82aa1e595d54c8b7d32aa76f8255029cb7719d8da8f31e98d96a805691cf6a9a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/82aa1e595d54-abudawud.json.gz"
+  },
+  {
+   "path": "data/hadith/ahmad.json",
+   "bytes": 19558578,
+   "sha256": "0dbce921fb05c76d843b41692cdbc271a8ba5f06747ef7f6239e2c53af44525d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0dbce921fb05-ahmad.json.gz"
+  },
+  {
+   "path": "data/hadith/bukhari.json",
+   "bytes": 6481916,
+   "sha256": "046664aa4026c6e3743495facb0e71dcd83b8b465ddb25fe8f60b96de414d9b9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/046664aa4026-bukhari.json.gz"
+  },
+  {
+   "path": "data/hadith/ibnmajah.json",
+   "bytes": 2834807,
+   "sha256": "b2ee924a8dad2a31f31de19259eaa4f0a1c0fa4850290e4229a6058cc51143d1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b2ee924a8dad-ibnmajah.json.gz"
+  },
+  {
+   "path": "data/hadith/links.json",
+   "bytes": 5631781,
+   "sha256": "b850384f9d324b83286c289b397b5987b405a29e056adc1439e17b07ce82237d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b850384f9d32-links.json.gz"
+  },
+  {
+   "path": "data/hadith/malik.json",
+   "bytes": 1527074,
+   "sha256": "cb99c6808ecbd891e0c78bf41d918bd3680a1d42d762f76cdb3e6ba7d8297485",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cb99c6808ecb-malik.json.gz"
+  },
+  {
+   "path": "data/hadith/muslim.json",
+   "bytes": 5828033,
+   "sha256": "de7510236cc59fdb88a0bc3f4ac3f0dcc8b39fbcc18c3dd6404a62488b7895aa",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/de7510236cc5-muslim.json.gz"
+  },
+  {
+   "path": "data/hadith/nasai.json",
+   "bytes": 3965493,
+   "sha256": "88df27e0b6441214987ccefe91bed6378428edc9c750bca790b3019f81a4c544",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/88df27e0b644-nasai.json.gz"
+  },
+  {
+   "path": "data/hadith/tirmidhi.json",
+   "bytes": 3996412,
+   "sha256": "f33e172cf155e538adcc5c76272aeb98757e5da672b253e9be2148f8cc02b5cc",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f33e172cf155-tirmidhi.json.gz"
+  },
+  {
    "path": "data/heritage/askari-tasks.json",
    "bytes": 1882045,
    "sha256": "762dc8cd9a96e83f9d8d171094d072c7bdd2c81ac534cdc6f2d2c7263ea1cf7b",

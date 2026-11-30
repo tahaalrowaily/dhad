@@ -111,19 +111,31 @@ aside h2{font-size:1.05rem}
     function plain(a,b){
       while(a<b){
         if(cur!==null){var e=Math.min(b,marks[cur].end);put(a,e);a=e;if(a===marks[cur].end){out.push('<sup>'+ar(cur+1)+'</sup></mark>');cur=null;mi++;}}
-        else{var nx=mi<marks.length?marks[mi].start:Infinity,e2=Math.min(b,nx);put(a,e2);a=e2;if(a===nx&&a<b){cur=mi;open();}}
+        else{
+          // A quotation that began inside a heading (already shown) opens here, never before where we are.
+          while(mi<marks.length&&marks[mi].end<=a)mi++;
+          var nx=mi<marks.length?Math.max(a,marks[mi].start):Infinity,e2=Math.min(b,nx);put(a,e2);a=e2;if(a===nx&&a<b){cur=mi;open();}
+        }
       }
     }
     function brk(html){if(cur!==null){out.push("</mark>"+html);open();}else out.push(html);}
-    var tok=/(^|\n)### \|*([^\n]*)|(^|\n)# |\n~~|%~%|PageV(\d+)P(\d+)|\bms\d+\b|#META#[^\n]*/g,i=0,m;
+    // Also: "# |" headings (al-Shamela and JK hadith books), @QB@ … @QE@ around a Quran quotation, "\ 12 \" the end
+    // of a numbered hadith and " * " between its chain and its text: shown as headings, ﴿ ﴾, nothing and a space.
+    var tok=/(^|\n)#{1,3} \|+([^\n]*)|(^|\n)### \|*([^\n]*)|(^|\n)# |\n~~|%~%|PageV(\d+)P(\d+)|\bms\d+\b|#META#[^\n]*|@QB@|@QE@|\\(?:\s|~~|ms\d+|PageV\d+P\d+)*\d+(?:\s|~~|ms\d+|PageV\d+P\d+)*\\|(?<=\s|~~)\*(?=\s)/g,i=0,m;
+    function heading(s){return esc(s.replace(/PageV\d+P\d+|\bms\d+\b/g," ").replace(/\s+/g," ").trim()).replace(/@QB@\s*([\s\S]*?)\s*@QE@/g,"﴿$1﴾").replace(/@Q[BE]@/g,"");}
     out.push("<p>");
     while((m=tok.exec(text))){
       plain(i,m.index);
-      if(m[2]!==undefined&&/###/.test(m[0]))brk("</p><h3>"+esc(m[2].trim())+"</h3><p>");
+      if(m[2]!==undefined||m[4]!==undefined){brk("</p><h3>"+heading(m[2]!==undefined?m[2]:m[4])+"</h3><p>");i=m.index+m[0].length;continue;}
+      if(m[0]==="@QB@"){brk("﴿");i=m.index+m[0].length;continue;}
+      if(m[0]==="@QE@"){brk("﴾");i=m.index+m[0].length;continue;}
+      if(m[0]==="*"){i=m.index+m[0].length;continue;}
+      if(/^\\/.test(m[0])){i=m.index+m[0].length;continue;}
+      if(false);
       else if(/# $/.test(m[0]))brk("</p><p>");
       else if(m[0]==="\n~~")brk(" ");
       else if(m[0]==="%~%")brk(" … "); // the mark between the two halves of a verse
-      else if(m[4])brk('<span class="pg">ص '+ar(+m[5])+'</span>');
+      else if(m[6])brk('<span class="pg">ص '+ar(+m[7])+'</span>');
       i=m.index+m[0].length;
     }
     plain(i,text.length);

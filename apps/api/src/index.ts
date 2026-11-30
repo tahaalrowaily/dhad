@@ -218,14 +218,12 @@ function brief(task: any, notes: any[], env: Env): string {
 type TaskRow = { id: string; section: string; payload: string; price: number; status: string };
 const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = tasks.id AND s.owner = ?)";
 /** An open task of the section the owner has not worked, picked at random without reading the whole section:
- *  a random point between the first and last open task, then the next one from there (or the one before). */
+ *  every task carries a random key (rnd, migration 0018), so the first open task at or after a random point is a
+ *  fair pick (or the last one before it, near the end). */
 async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
-  const end = (dir: string) => env.DB.prepare(`SELECT rowid AS r FROM tasks WHERE section = ? AND status = 'open' ORDER BY rowid ${dir} LIMIT 1`).bind(section).first<{ r: number }>();
-  const [lo, hi] = await Promise.all([end("ASC"), end("DESC")]);
-  if (!lo || !hi) return null;
-  const at = lo.r + Math.floor(Math.random() * (hi.r - lo.r + 1));
+  const at = Math.random();
   const pick = (cmp: string, dir: string) => env.DB.prepare(
-    `SELECT id, section, payload, price, status FROM tasks WHERE section = ? AND status = 'open' AND rowid ${cmp} ? AND ${NOT_MINE} ORDER BY rowid ${dir} LIMIT 1`,
+    `SELECT id, section, payload, price, status FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
   ).bind(section, at, who).first<TaskRow>();
   return (await pick(">=", "ASC")) ?? (await pick("<", "DESC"));
 }

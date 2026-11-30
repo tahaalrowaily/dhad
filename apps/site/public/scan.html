@@ -54,7 +54,7 @@
       var it=d.item,done1=d.pages.filter(function(p){return p.status==="done";}).length;
       document.title=it.title+" | ضاد";
       main.innerHTML=head.replace("</nav>",'<span aria-hidden="true">/</span><span>'+esc(it.title)+'</span></nav>')+'<h1>'+esc(it.title)+'</h1>'+
-        '<p class="muted">'+(it.author?esc(it.author)+'، ':'')+'طبعة '+ar(it.year)+(it.press?'، '+esc(it.press):'')+'. <a href="https://archive.org/details/'+esc(it.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done1)+' من '+pages(d.pages.length)+'.</p>'+
+        '<p class="muted">'+(it.author?esc(it.author)+(it.year?'، ':''):'')+(it.year?'طبعة '+ar(it.year):'')+(it.press?'، '+esc(it.press):'')+'. <a href="https://archive.org/details/'+esc(it.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done1)+' من '+pages(d.pages.length)+'.</p>'+
         '<div class="pages">'+d.pages.map(function(p){return '<a class="'+(p.status==="done"?"done":"")+'" href="/scan.html?id='+encodeURIComponent(p.id)+'">'+ar(p.n)+'</a>';}).join("")+'</div>';
     }).catch(function(e){main.innerHTML=head+'<p class="empty">'+(e===404?"لا كتاب بهذا الرقم.":"تعذّر التحميل.")+'</p>';});
     return;
@@ -70,7 +70,7 @@
         '<p class="muted" style="font-size:.9rem">'+(q?sep(d.total)+' كتاباً فيها «'+esc(q)+'»':sep(d.total)+' كتاباً، '+sep(d.all_pages)+' صفحة')+'.</p>'+
         '<ul class="itemlist">'+items.map(function(it){
           var pct=Math.round(100*it.done/Math.max(1,it.pages));
-          return '<li><a href="/scan.html?item='+encodeURIComponent(it.id)+'"><b>'+esc(it.title)+'</b><span class="n">'+pages(it.pages)+(it.done?'<br>تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author?"، ":"")+'طبعة '+ar(it.year)+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a></li>';
+          return '<li><a href="/scan.html?item='+encodeURIComponent(it.id)+'"><b>'+esc(it.title)+'</b><span class="n">'+pages(it.pages)+(it.done?'<br>تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?'طبعة '+ar(it.year):'')+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a></li>';
         }).join("")+'</ul>'+
         (d.pages>1?'<div class="pager">'+(pg>1?'<a href="'+link(pg-1)+'">→ السابق</a>':'<span></span>')+'<span class="muted">'+ar(pg)+' من '+ar(d.pages)+'</span>'+(pg<d.pages?'<a href="'+link(pg+1)+'">التالي ←</a>':'<span></span>')+'</div>':'');
     }).catch(function(){main.innerHTML='<p class="empty">تعذّر التحميل.</p>';});

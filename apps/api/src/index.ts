@@ -1446,7 +1446,8 @@ export default {
         const r = await env.DB.prepare("SELECT id, url, host, kind, title, author, note, owner, status, created_at FROM proposals ORDER BY id DESC LIMIT 200").all();
         return json({ proposals: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
-      if (p === "/api/dictionaries") return json(await listDictionaries(env), 200, { "cache-control": "public, max-age=300" });
+      // Counts over every dictionary entry: shared through the edge cache for five minutes.
+      if (p === "/api/dictionaries") return edgeCached("dictionaries", 300, () => remember("dictionaries", 300e3, () => listDictionaries(env)));
       const dl = p.match(/^\/api\/dict\/([^/]+)\/letter\/(.+)$/);
       if (dl) return json(await dictLetter(env, decodeURIComponent(dl[1]), decodeURIComponent(dl[2])), 200, { "cache-control": "public, max-age=120" });
       const de = p.match(/^\/api\/entry\/(.+)$/);
@@ -1474,7 +1475,12 @@ export default {
         // The per-section totals read every task row, so they are kept ten minutes; the live counts are cheap.
         // The whole answer is shared through the edge cache for a minute.
         return edgeCached("stats", 60, async () => {
-          const tasks = await remember("stats-tasks", 10 * 60_000, async () => (await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks GROUP BY section, status").all()).results);
+          const tasks = await remember("stats-tasks", 10 * 60_000, async () => [
+            ...(await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks GROUP BY section, status").all()).results,
+            // The Quran's tasks belong to the parsing and rare-words sections; counted apart for its own row.
+            ...(await env.DB.prepare("SELECT 'quran' AS section, status, COUNT(*) AS n FROM tasks WHERE (id >= 'irab/quran/' AND id < ?1) OR (id >= 'gloss/quran/' AND id < ?2) GROUP BY status")
+              .bind(upTo("irab/quran/"), upTo("gloss/quran/")).all()).results,
+          ]);
           const live = await env.DB.prepare(`SELECT
               (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
               (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,

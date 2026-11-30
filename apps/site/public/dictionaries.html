@@ -56,6 +56,7 @@
     <p class="muted">كل مادة تُعرض كما في المعجم. ويقسّمها وكيلان كلٌّ على حدة إلى أجزائها: الكلمة المشروحة، والمعنى، والصيغ، والشاهد من الشعر أو القرآن، والمنقول عن العلماء. لا يُغيَّر حرف، ويفحص البرنامج أن الأجزاء تعيد المادة كما هي.</p>
     <div class="shelf" id="shelf"></div>
   </div>
+  <p class="note" id="order" hidden style="margin-top:14px"></p>
   <div class="letters" id="letters" aria-label="الحروف"></div>
   <div class="count" id="count"></div>
   <div class="roots" id="roots"><p class="empty">جارٍ التحميل…</p></div>
@@ -84,8 +85,16 @@
     document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){cur=dicts.filter(function(d){return d.id===b.getAttribute("data-d");})[0];shelf();pick(firstLetter());});});
   }
   function firstLetter(){var has={};cur.letters.forEach(function(l){has[l.letter]=1;});return ORDER.split("").filter(function(l){return has[l];})[0]||"ء";}
+  // Three dictionaries keep a root together with its other letter orders (تقليبات) under one heading, so a root
+  // can sit under a letter that is not its first. Say so, rather than let the letter row look wrong.
+  var ORDER_NOTE={
+    JamharatLugha:"يجمع ابن دريد في الجمهرة الجذرَ وتقليباته (حروفه نفسها بترتيب آخر) في موضع واحد. فالحروف هنا على ترتيب الكتاب، وقد تجد الجذر في باب حرف آخر من حروفه.",
+    MuhitFiLugha:"رتّب الصاحب بن عباد المحيط على مخارج الحروف كما في كتاب العين، ويجمع الجذر وتقليباته في موضع واحد. فالحروف هنا على ترتيب الكتاب، وقد تجد الجذر في باب حرف آخر من حروفه.",
+    MuhkamWaMuhit:"رتّب ابن سيده المحكم على مخارج الحروف كما في كتاب العين، ويجمع الجذر وتقليباته في موضع واحد. فالحروف هنا على ترتيب الكتاب، وقد تجد الجذر في باب حرف آخر من حروفه."};
   function pick(l){
     letter=l;save();
+    var note=document.getElementById("order"),k=Object.keys(ORDER_NOTE).filter(function(x){return cur.id.indexOf(x)>=0;})[0];
+    note.hidden=!k;note.textContent=k?ORDER_NOTE[k]:"";
     var has={};cur.letters.forEach(function(x){has[x.letter]=x.n;});
     document.getElementById("letters").innerHTML=ORDER.split("").map(function(c){return '<button type="button" data-l="'+c+'"'+(has[c]?'':' disabled')+' aria-pressed="'+(c===l)+'">'+c+'</button>';}).join("");
     document.querySelectorAll("#letters button:not([disabled])").forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-l"));});});
@@ -98,12 +107,12 @@
       }).join("")||'<p class="empty">لا مواد.</p>';
     });
   }
-  fetch("/api/dictionaries").then(function(r){return r.json();}).then(function(d){
+  fetch("/api/dictionaries").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
     dicts=(d.dictionaries||[]).sort(function(a,b){return a.id.localeCompare(b.id);});
     if(!dicts.length){document.getElementById("roots").innerHTML='<p class="empty">لا معاجم بعد.</p>';return;}
     cur=dicts.filter(function(x){return x.id===qs.get("d");})[0]||dicts[0];
     shelf();pick(qs.get("l")||firstLetter());
-  }).catch(function(){document.getElementById("roots").innerHTML='<p class="empty">تعذّر التحميل.</p>';});
+  }).catch(function(){document.getElementById("roots").innerHTML='<p class="empty">تعذّر التحميل. أعد تحميل الصفحة بعد قليل.</p>';});
 })();
 </script>
 </body>

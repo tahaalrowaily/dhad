@@ -65,6 +65,7 @@ if (import.meta.main) {
   const harvest = JSON.parse(readFileSync("data/scans/harvest.json", "utf8")).books as any[];
   const found = JSON.parse(readFileSync("data/scans/authors.json", "utf8")).authors as Record<string, { candidates: Candidate[][] }>;
   const checked = existsSync("data/scans/authors-checked.json") ? JSON.parse(readFileSync("data/scans/authors-checked.json", "utf8")).authors : {};
+  const seen = existsSync("data/scans/copies.json") ? JSON.parse(readFileSync("data/scans/copies.json", "utf8")).copies as Record<string, { copy_of: string }> : {};
   const current = JSON.parse(readFileSync("data/scans/items.json", "utf8"));
   const have = new Set((current.items as any[]).map((x) => x.id));
   const left: { id: string; title: string; author: string; year: string; reason: string }[] = [];
@@ -75,6 +76,7 @@ if (import.meta.main) {
     if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author)) { out(b, "religious work outside the Sunni tradition"); continue; }
     if (SHIA_SCRIPTURE.test(b.title)) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
     const key = [fold(b.title), fold(b.author), b.year, fold(b.press)].join("|");
+    if (seen[b.id]) { out(b, `a second copy of ${seen[b.id].copy_of} (checked by eye)`); continue; }
     const twin = (copies.get(key) ?? []).find((x) => Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
     const v = authorRule(b, found[b.author]?.candidates, checked);

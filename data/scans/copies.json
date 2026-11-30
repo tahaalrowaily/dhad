@@ -1,0 +1,7 @@
+{
+ "about": "Scans checked by eye to be a second copy of a book already taken (same printing; archive.org does not say which scans are volumes and which are copies). tools/scan-select.ts leaves these out.",
+ "copies": {
+  "AAlexandrina-070248": { "copy_of": "AAlexandrina-028630", "why": "العقد الثمين، بيروت ١٨٨٦: both open on Tarafa's diwan; this copy lacks the title page" },
+  "AAlexandrina-145450": { "copy_of": "AAlexandrina-028630", "why": "العقد الثمين، بيروت ١٨٨٦: a third scan, opening on Tarafa's diwan" }
+ }
+}

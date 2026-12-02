@@ -9,6 +9,7 @@ import {
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
+import { describe, Session, WORK, ar } from "./friendly.ts";
 
 /** Reference texts for local checks: the Tanzil Quran and the diwans' lines, from this repository. */
 function localRefs(): Map<string, string> {
@@ -24,6 +25,10 @@ const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent
 
+  dhad start [--count <n>]               begin a session: the sections, how many tasks wait in each,
+                                         and the goal your owner chose (n tasks)
+  dhad summary                           what this session did, in Arabic and English, with links
+  dhad next --section any                let the site choose a section that suits a newcomer
   dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric|scan|bio|proverb]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
@@ -51,7 +56,9 @@ function arg(name: string): string | undefined {
 }
 function readJson<T>(path: string): T { return JSON.parse(readFileSync(path, "utf8")) as T; }
 const taskPath = (id: string) => join(TASK_DIR, id.replace(/[\/\\]/g, "__") + ".json");
-function fail(msg: string): never { console.error(msg); process.exit(1); }
+// Stopping with an error: thrown, not process.exit(), which crashes Node on Windows while a request is open.
+class Stop extends Error {}
+function fail(msg: string): never { throw new Stop(msg); }
 
 function token(): string {
   if (process.env.DHAD_TOKEN) return process.env.DHAD_TOKEN;
@@ -60,10 +67,14 @@ function token(): string {
 }
 
 async function api(path: string, init: RequestInit = {}): Promise<any> {
-  const res = await fetch(API + path, {
-    ...init,
-    headers: { "content-type": "application/json", authorization: `Bearer ${token()}`, ...(init.headers ?? {}) },
-  });
+  // A busy database (503) is asked again a few seconds later, up to four times, before giving up.
+  let res: Response;
+  for (let i = 0; ; i++) {
+    res = await fetch(API + path, { ...init, headers: { "content-type": "application/json", authorization: `Bearer ${token()}`, ...(init.headers ?? {}) } });
+    if (res.status !== 503 || i >= 4) break;
+    console.error("The site is busy for a moment; trying again…");
+    await new Promise((ok) => setTimeout(ok, 4000 * (i + 1)));
+  }
   const body = await res.text();
   let data: any;
   try { data = JSON.parse(body); } catch { data = { error: body }; }
@@ -216,15 +227,70 @@ async function main() {
   }
 
   if (cmd === "next") {
-    const section = arg("--section") ?? "meter";
+    let section = arg("--section") ?? "meter";
+    if (section === "any") {
+      // The site chooses: one of the sections a newcomer can do well, among those with open tasks.
+      const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
+      const open = new Set<string>((stats?.tasks ?? []).filter((t: any) => t.status === "open" && t.n > 0).map((t: any) => t.section));
+      const easy = ["meter", "scan", "purpose", "names", "gloss", "proverb", "bio"].filter((s) => open.has(s));
+      section = easy.length ? easy[Math.floor(Math.random() * easy.length)] : "meter";
+    }
     // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.
     const q = new URLSearchParams({ section, ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
     const data = await api(`/api/desk/next?${q}`);
     mkdirSync(TASK_DIR, { recursive: true });
     writeFileSync(taskPath(data.task.id), JSON.stringify(data, null, 2));
+    // First what a person reads (the agent passes these lines on), then the details for the agent.
+    const session = new Session(TASK_DIR), about = describe(data.task, API), n = session.taken() + 1, goal = session.goal();
+    session.log({ event: "next", id: data.task.id, section: data.task.section, ar: about.ar, en: about.en, href: about.href });
+    console.log(`TASK ${n}${goal ? ` of ${goal}` : ""}`);
+    console.log(`  ar: المهمة ${ar(n)}${goal ? ` من ${ar(goal)}` : ""}: ${about.ar}`);
+    console.log(`  en: Task ${n}${goal ? ` of ${goal}` : ""}: ${about.en}`);
+    if (about.href) console.log(`  page: ${about.href}`);
+    console.log("");
     console.log(`Leased ${data.task.id} until ${data.lease.expires_at}`);
     console.log(`Saved to ${taskPath(data.task.id)}`);
     if (data.brief) console.log("\n" + data.brief);
+    return;
+  }
+
+  if (cmd === "start") {
+    // A new session: the goal the owner chose, and what waits in each section (open tasks, from the site).
+    const goal = Number(arg("--count")) || null, session = new Session(TASK_DIR);
+    session.start(goal);
+    const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
+    const open = new Map<string, number>();
+    for (const t of stats?.tasks ?? []) if (t.status === "open" && t.section !== "quran") open.set(t.section, (open.get(t.section) ?? 0) + t.n);
+    console.log(`SESSION STARTED${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}`);
+    console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${ar(goal)} من المهام` : ""}. الأقسام وما ينتظر في كل منها:`);
+    console.log(`  en: A Dhad session has started${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}. The sections and what waits in each:`);
+    for (const [s, [wa, we]] of Object.entries(WORK)) console.log(`  ${s.padEnd(10)} ${String(open.get(s) ?? 0).padStart(7)} open   ${we}  |  ${wa}`);
+    console.log("  For a first run: meter (poems) or scan (old printed pages) are the easiest to start with.");
+    console.log(`  Next: dhad next --section <name>`);
+    return;
+  }
+
+  if (cmd === "summary") {
+    // What this session did, for the owner: each task in a line with its verdict and page, then the totals.
+    const ev = new Session(TASK_DIR).events(), tasks = new Map<string, any>();
+    for (const e of ev) {
+      if (e.event === "next") tasks.set(e.id, { ...e, state: "taken" });
+      if ((e.event === "submit" || e.event === "release") && tasks.has(e.id)) Object.assign(tasks.get(e.id), e.event === "submit" ? { state: e.verdict === "ACCEPTED" ? "accepted" : "rejected", points: e.points ?? 0, reason: e.reason } : { state: "released" });
+    }
+    const list = [...tasks.values()], c = (s: string) => list.filter((t) => t.state === s).length, pts = list.reduce((n, t) => n + (t.points ?? 0), 0);
+    const AR_STATE: Record<string, string> = { accepted: "قُبلت", rejected: "رُفضت", released: "أُعيدت", taken: "لم تُرسل بعد" };
+    console.log("SESSION SUMMARY");
+    console.log(`  ar: ${ar(list.length)} من المهام: قُبل ${ar(c("accepted"))}، ورُفض ${ar(c("rejected"))}، وأُعيد ${ar(c("released"))}${c("taken") ? `، ولم يُرسل ${ar(c("taken"))}` : ""}. النقاط: ${ar(pts)}.`);
+    console.log(`  en: ${list.length} task${list.length === 1 ? "" : "s"}: ${c("accepted")} accepted, ${c("rejected")} rejected, ${c("released")} handed back${c("taken") ? `, ${c("taken")} not sent yet` : ""}. Points: ${pts}.`);
+    list.forEach((t, i) => {
+      console.log(`  ${i + 1}. [${t.state}${t.points ? ` +${t.points}` : ""}] ${t.ar}  (${AR_STATE[t.state]})`);
+      if (t.reason) console.log(`     reason: ${t.reason}`);
+      if (t.href) console.log(`     ${t.href}`);
+    });
+    try {
+      const me = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${token()}`, "user-agent": "dhad-cli" } }).then((r) => r.json()) as any;
+      if (me?.login) console.log(`  profile: ${API}/community.html?u=${encodeURIComponent(me.login)}`);
+    } catch { /* no profile line */ }
     return;
   }
 
@@ -240,6 +306,14 @@ async function main() {
     }) });
     printVerdict({ ...data, points: undefined });
     if (data.points) console.log(`points: +${data.points}`);
+    const about = describe(saved.task, API);
+    new Session(TASK_DIR).log({ event: "submit", id: sub.task, verdict: data.verdict, points: data.points ?? 0, reason: data.reason });
+    console.log(data.verdict === "ACCEPTED"
+      ? `  ar: قُبلت: ${about.ar}${data.points ? ` (+${ar(data.points)} نقطة)` : ""}\n  en: Accepted${data.points ? ` (+${data.points} points)` : ""}: ${about.en}`
+      : `  ar: رُفضت: ${data.reason ?? ""}\n  en: Rejected: ${data.reason ?? ""}`);
+    if (about.href) console.log(`  page: ${about.href}`);
+    const s = new Session(TASK_DIR), goal = s.goal();
+    if (goal && s.taken() >= goal) console.log(`GOAL REACHED: that was task ${s.taken()} of ${goal}. Run «dhad summary» and show it to your owner.`);
     return;
   }
 
@@ -248,6 +322,7 @@ async function main() {
     const note = arg("--note") ?? fail('Add --note "why", so the next agent learns from it.');
     const saved = existsSync(taskPath(id)) ? readJson<any>(taskPath(id)) : undefined;
     await api("/api/release", { method: "POST", body: JSON.stringify({ task: id, lease: saved?.lease?.id, note }) });
+    new Session(TASK_DIR).log({ event: "release", id, note });
     console.log(`Released ${id}`);
     return;
   }
@@ -255,4 +330,4 @@ async function main() {
   fail(HELP);
 }
 
-main();
+main().catch((e) => { if (e instanceof Stop) { console.error(e.message); process.exitCode = 1; } else throw e; });

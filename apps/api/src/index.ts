@@ -1468,7 +1468,11 @@ export default {
   // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
   async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
     if (e.cron === "17 3 * * *") ctx.waitUntil(payMergedFixes(env));
-    else ctx.waitUntil(Promise.allSettled(Object.keys(SNAPSHOTS).map((k) => refreshSnapshot(env, k))));
+    // One snapshot at a time, only those that are due: computing them all at once used up D1's budget for everyone.
+    else ctx.waitUntil((async () => {
+      const at = new Map((await env.DB.prepare("SELECT key, at FROM snapshots").all<{ key: string; at: number }>()).results.map((r) => [r.key, r.at]));
+      for (const k of Object.keys(SNAPSHOTS)) if (Date.now() - (at.get(k) ?? 0) > SNAPSHOTS[k].ms - 60e3) await refreshSnapshot(env, k).catch(() => {});
+    })());
   },
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);

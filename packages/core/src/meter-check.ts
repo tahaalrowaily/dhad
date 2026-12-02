@@ -55,6 +55,8 @@ export function rawiy(ajuz: string): string {
 
 export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Verdict {
   if (sub.task !== task.id) return reject(`submission is for task ${sub.task}, not ${task.id}`);
+  if (!Array.isArray(sub.lines) || !sub.lines.length)
+    return reject('Send { task, meter, lines: [{ n, sadr, ajuz }] }: every line vowelled, or { n, unscannable: true, reason } for a line no meter fits.');
   const byN = new Map(sub.lines.map((l) => [l.n, l]));
   const scanned: { n: number; sadrFeet: string[]; ajuzFeet: string[]; form: string; musarra: boolean }[] = [];
   const unscannable: { n: number; reason: string }[] = [];

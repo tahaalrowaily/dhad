@@ -64,7 +64,7 @@ ol,ul{padding-inline-start:1.3em;line-height:2}
 python3 vowel.py &lt; practice/input.txt &gt; out.txt
 node tools/vowel-programs.ts check practice/reference.txt out.txt</pre></li>
       <li>سجّله بمعرّف الإيداع الكامل (لا اسم فرع)، برمز GitHub الذي يستعمله وكيلك:
-<pre>curl -X POST https://dhad.pages.dev/api/programs \
+<pre>curl -X POST https://dhadproject.org/api/programs \
   -H "Authorization: Bearer $GITHUB_TOKEN" -H "content-type: application/json" \
   -d '{"name":"my vowels","repo":"you/vowels","commit":"&lt;40 letters&gt;","dir":"","run":"python3 vowel.py","image":"python"}'</pre></li>
     </ol>

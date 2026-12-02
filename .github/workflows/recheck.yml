@@ -27,7 +27,7 @@ jobs:
       - name: Download the task files (they live in releases, listed in data/files.json)
         run: node tools/data-files.ts fetch
       - name: Check every accepted result again
-        run: node tools/recheck.ts --api https://dhad.pages.dev --out data/results/RECHECK.md
+        run: node tools/recheck.ts --api https://dhadproject.org --out data/results/RECHECK.md
       - name: Commit the report if it changed
         run: |
           git add data/results/RECHECK.md

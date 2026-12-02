@@ -1,13 +1,13 @@
 // Rebuilds the possible-slips rows from the live site's parts, for near matches accepted before slips
 // were recorded (or after the slip rules change). Prints SQL; rows already there are left alone.
 //
-//   node tools/slips-backfill.ts [--api https://dhad.pages.dev] > slips.sql
+//   node tools/slips-backfill.ts [--api https://dhadproject.org] > slips.sql
 //   npx wrangler d1 execute dhad --remote --file slips.sql
 
 import { slipsIn } from "../packages/core/src/index.ts";
 
 const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-const api = arg("--api", "https://dhad.pages.dev").replace(/\/$/, "");
+const api = arg("--api", "https://dhadproject.org").replace(/\/$/, "");
 const q = (v: unknown) => (typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const plainText = (t: string) => t.replace(/PageV\d+P\d+|\bms\d+\b|#META#[^\n]*|#+ ?\|?|~~/g, " ").replace(/\s+/g, " ").trim();
 

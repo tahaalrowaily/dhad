@@ -6,7 +6,7 @@
 //   node tools/wikidata-authors.ts
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
-const UA = { "user-agent": "dhad-site/0.1 (https://dhad.pages.dev)" };
+const UA = { "user-agent": "dhad-site/0.1 (https://dhadproject.org)" };
 const API = "https://www.wikidata.org/w/api.php";
 
 /** A CE year as an AH year (the Hijri year that the CE year mostly falls in). */

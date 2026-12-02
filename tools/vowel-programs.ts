@@ -74,7 +74,7 @@ const lines = (f: string) => existsSync(f) ? readFileSync(f, "utf8").replace(/\r
 const writeLines = (f: string, ls: string[]) => writeFileSync(f, ls.join("\n") + (ls.length ? "\n" : ""));
 
 async function main() {
-  const cmd = process.argv[2], api = arg("--api", "https://dhad.pages.dev").replace(/\/$/, "");
+  const cmd = process.argv[2], api = arg("--api", "https://dhadproject.org").replace(/\/$/, "");
   if (cmd === "list") {
     const ps = (await programs(api)).map((p) => ({ ...p, docker: IMAGES[p.image], since: isoTime(p.registered_at) }));
     process.stdout.write(`programs=${JSON.stringify(ps)}\n`);

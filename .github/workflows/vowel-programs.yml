@@ -30,8 +30,8 @@ jobs:
         with:
           node-version: 24
       - id: list
-        run: node tools/vowel-programs.ts list --api https://dhad.pages.dev >> "$GITHUB_OUTPUT"
-      - run: node tools/vowel-programs.ts inputs --api https://dhad.pages.dev --out io
+        run: node tools/vowel-programs.ts list --api https://dhadproject.org >> "$GITHUB_OUTPUT"
+      - run: node tools/vowel-programs.ts inputs --api https://dhadproject.org --out io
       - uses: actions/upload-artifact@v4
         with:
           name: inputs
@@ -110,7 +110,7 @@ jobs:
           pattern: out-*
           path: outs
       - name: Score the outputs (as text; nothing from them runs)
-        run: node tools/vowel-programs.ts score --api https://dhad.pages.dev --io io --outs outs --out data/programs
+        run: node tools/vowel-programs.ts score --api https://dhadproject.org --io io --outs outs --out data/programs
       - name: Commit if anything changed
         run: |
           git add data/programs

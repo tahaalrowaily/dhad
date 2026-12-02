@@ -1,7 +1,7 @@
 // The daily save: pulls every accepted result from the API and writes it to data/results/ as JSON Lines,
 // one file per collection, sorted, so a day with no new work changes nothing.
 //
-//   node tools/export-results.ts [--api https://dhad.pages.dev] [--out data/results]
+//   node tools/export-results.ts [--api https://dhadproject.org] [--out data/results]
 
 import { mkdirSync, writeFileSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -81,7 +81,7 @@ export function toRecords(rows: Exported[]) {
 
 async function main() {
   const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-  const api = arg("--api", "https://dhad.pages.dev").replace(/\/$/, ""), out = arg("--out", "data/results");
+  const api = arg("--api", "https://dhadproject.org").replace(/\/$/, ""), out = arg("--out", "data/results");
   const rows: Exported[] = [];
   let after = 0;
   for (;;) {

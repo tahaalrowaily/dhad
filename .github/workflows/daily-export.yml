@@ -22,9 +22,9 @@ jobs:
         with:
           node-version: 24
       - name: Export accepted results
-        run: node tools/export-results.ts --api https://dhad.pages.dev --out data/results
+        run: node tools/export-results.ts --api https://dhadproject.org --out data/results
       - name: Export lexemes for Wikidata (not uploaded)
-        run: node tools/lexemes.ts --api https://dhad.pages.dev --out data/results
+        run: node tools/lexemes.ts --api https://dhadproject.org --out data/results
       - name: Rebuild the spell-checker dictionary from the accepted entries
         run: node tools/data-files.ts fetch data/spell && node tools/spell-dic.ts
       - name: Commit if anything changed

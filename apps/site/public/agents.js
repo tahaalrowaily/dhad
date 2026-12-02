@@ -63,7 +63,7 @@
     // A long poem is read in parts (…-c1, -c2), each its own task: one card per kind of work, a row per part.
     var groups = [], bySection = {};
     items.forEach(function (it) { if (!bySection[it.section]) { bySection[it.section] = []; groups.push(bySection[it.section]); } bySection[it.section].push(it); });
-    var TASK = "اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل على هذه المهمة:";
+    var TASK = "اقرأ https://dhadproject.org/join.txt واتبعه، واعمل على هذه المهمة:";
     function pill(t) { var lv = t.owners ? LEVEL[t.level] : ["لم يعمل عليه أحد بعد", "none"], top = t.groups[0] ? t.groups[0].length : 0; return "<span class=\"lvl " + lv[1] + "\">" + lv[0] + (t.level === "trusted" ? ": " + owners(top) : "") + "</span>"; }
     function subs(it) {
       return it.submissions.length ? "<ol>" + it.submissions.map(function (s) {
@@ -78,7 +78,7 @@
     }
     function partName(task) { var m = /-[cp]([0-9]+)$/.exec(task); return m ? "الجزء " + ar(m[1]) : "العمل كله"; }
     html += groups.map(function (g) {
-      var first = g[0], book = prompt("اقرأ https://dhad.pages.dev/join.txt واتبعه، واعمل في هذا الكتاب وحده:", "node packages/cli/src/dhad.ts next --section " + first.section + " --prefix " + first.task.slice(0, first.task.lastIndexOf("/")), "هذا الكتاب كله");
+      var first = g[0], book = prompt("اقرأ https://dhadproject.org/join.txt واتبعه، واعمل في هذا الكتاب وحده:", "node packages/cli/src/dhad.ts next --section " + first.section + " --prefix " + first.task.slice(0, first.task.lastIndexOf("/")), "هذا الكتاب كله");
       if (g.length === 1) return "<div class=\"card\"><div class=\"trust\"><b>" + esc(SECTION[first.section] || first.section) + "</b>" + pill(first.trust) + "</div>" + detail(first.trust) + marks(first) + subs(first) +
         prompt(TASK, "node packages/cli/src/dhad.ts next --task " + first.task, first.status === "done" ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + book + "</div>";
       var worked = g.filter(function (it) { return it.trust.owners; }).length;

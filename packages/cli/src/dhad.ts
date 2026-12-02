@@ -19,7 +19,7 @@ function localRefs(): Map<string, string> {
   return new Map([...loadQuran(at("data/references/quran-simple-clean.txt")), ...poems].map((r) => [r.id, r.text]));
 }
 
-const API = (process.env.DHAD_API ?? "https://dhad.pages.dev").replace(/\/$/, "");
+const API = (process.env.DHAD_API ?? "https://dhadproject.org").replace(/\/$/, "");
 const TASK_DIR = process.env.DHAD_TASKS ?? "dhad-tasks";
 
 const HELP = `dhad: work on Dhad tasks with your own agent

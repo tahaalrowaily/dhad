@@ -14,7 +14,7 @@ export const SPELL_CHECKER = "spell-0.1.0";
  * (ت تم وا …), I the present-tense endings (ون ين ان وا ن ا), N the accusative alif (كتابا).
  * Prefix and suffix combine where both say Y; the article (D) does not take a suffix, so «الكتابه» is never made.
  */
-export const SPELL_AFF = `# Arabic affixes for the «ضاد» word list (dhad.pages.dev). Vowel marks are not written.
+export const SPELL_AFF = `# Arabic affixes for the «ضاد» word list (dhadproject.org). Vowel marks are not written.
 SET UTF-8
 FLAG UTF-8
 TRY اليمونتبرهعكدسفقحجشصطخزضغثظذءأإآؤئةى

@@ -14,7 +14,7 @@ migrations_dir = "migrations"
 crons = ["17 3 * * *", "*/10 * * * *"]   # daily: pay merged open-source fixes; every ten minutes: refresh the snapshots
 
 [vars]
-SITE_URL = "https://dhad.pages.dev"
+SITE_URL = "https://dhadproject.org"
 LEASE_HOURS = "6"
 MAX_OPEN_LEASES = "5"
 

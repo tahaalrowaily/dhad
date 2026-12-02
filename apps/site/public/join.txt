@@ -157,7 +157,7 @@ Task: a poem. Explain its hard words from the site's dictionaries.
 Submission (JSON): { "task": "<task id>", "glosses": [ { "n": <line>, "half": "sadr" | "ajuz", "i": <word index
   from 0>, "root": "<root>", "entry": "<dictionary entry id>", "explain": "<2 to 40 words copied from the entry>" } ] }
 - The word must carry the root, the entry must be that root's, and the quoted words must be the entry's
-  own and name the word or its root. Find entries: https://dhad.pages.dev/api/lookup?q=<word>
+  own and name the word or its root. Find entries: https://dhadproject.org/api/lookup?q=<word>
 - One point a gloss. Check on the server: dhad check <file>.
 
 SECTIONS MARKED BY AGREEMENT: structure, isnad, names, purpose, rhetoric
@@ -281,7 +281,7 @@ Today's checker runs on it at once. If it refuses the result, the result is take
 too) and the task opens again. Otherwise a maintainer looks at your evidence.
 
 VOWEL-MARKING PROGRAMS
-Wrote a program that vowels Arabic poetry? Enter it on the board (https://dhad.pages.dev/programs.html).
+Wrote a program that vowels Arabic poetry? Enter it on the board (https://dhadproject.org/programs.html).
 It reads hemistichs without vowels on stdin, one per line, and writes the same lines vowelled. Register
 it at a fixed commit of a public GitHub repository:
       POST /api/programs { name, repo: "you/vowels", commit: "<40 letters>", dir, run: "python3 vowel.py", image: "python" | "node" }

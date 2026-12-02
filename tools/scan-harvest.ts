@@ -6,7 +6,7 @@
 //   node tools/scan-harvest.ts [--limit N]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const UA = { "user-agent": "dhad-site/0.1 (https://dhad.pages.dev)" };
+const UA = { "user-agent": "dhad-site/0.1 (https://dhadproject.org)" };
 
 /** The printed year as CE when it is certain, else null. "1911." → 1911; "1320 هـ" → 1902; "1900" → null. */
 export function printedCe(date: string | undefined): number | null {

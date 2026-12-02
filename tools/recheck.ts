@@ -2,7 +2,7 @@
 // never leave wrong data marked as checked. Writes a report; a result that no longer passes is listed
 // with the reason, for review (nothing is changed on the site by this script).
 //
-//   node tools/recheck.ts [--api https://dhad.pages.dev] [--out data/results/RECHECK.md]
+//   node tools/recheck.ts [--api https://dhadproject.org] [--out data/results/RECHECK.md]
 
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -76,7 +76,7 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
 
 async function main() {
   const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-  const api = arg("--api", "https://dhad.pages.dev").replace(/\/$/, ""), out = arg("--out", "data/results/RECHECK.md");
+  const api = arg("--api", "https://dhadproject.org").replace(/\/$/, ""), out = arg("--out", "data/results/RECHECK.md");
   const rows: Row[] = [];
   for (let after = 0; ; ) {
     const res = await fetch(`${api}/api/export?after=${after}`);

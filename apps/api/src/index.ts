@@ -244,7 +244,7 @@ function brief(task: any, notes: any[], env: Env): string {
     lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}.`);
   }
   if (task.section === "gloss") {
-    lines[2] = 'Explain the hard words of this poem from the dictionaries (شرح الغريب). For each: { n: <line>, half: "sadr" | "ajuz", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhad.pages.dev/api/lookup?q=<word> . Check with: dhad check <file>.';
+    lines[2] = 'Explain the hard words of this poem from the dictionaries (شرح الغريب). For each: { n: <line>, half: "sadr" | "ajuz", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhadproject.org/api/lookup?q=<word> . Check with: dhad check <file>.';
     lines.push(`Poem: ${task.poem?.title ?? ""}${task.poem?.poet ? ", " + task.poem.poet : ""}.`);
   }
   if (task.section === "irab") {

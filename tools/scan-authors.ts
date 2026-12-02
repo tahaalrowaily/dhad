@@ -6,7 +6,7 @@
 //   node tools/scan-authors.ts
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const UA = { "user-agent": "dhad-site/0.1 (https://dhad.pages.dev)" };
+const UA = { "user-agent": "dhad-site/0.1 (https://dhadproject.org)" };
 const API = "https://www.wikidata.org/w/api.php";
 
 /** A creator field as names to search: the parts of a joint authorship, each as written and in its usual order. */

@@ -175,3 +175,29 @@ window.dhadGet = function (url, onData, onFail, opts) {
   });
   document.addEventListener("click", function (e) { if (!form.contains(e.target)) close(); });
 })();
+
+// The site's one footer, the same on every page (the home page's). What a page says about its own sources
+// (OpenITI's licence, Tanzil for the Quran) is kept, moved into a line of its own under it.
+(function () {
+  function build() {
+    var old = document.querySelector("body > footer"), credit = [];
+    if (old) {
+      old.querySelectorAll(".wrap > span").forEach(function (s) { if (!/^\s*ضاد مشروع/.test(s.textContent)) credit.push(s); });
+    }
+    var f = document.createElement("footer");
+    f.innerHTML = '<div class="wrap">' +
+      '<span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً.</span>' +
+      '<span>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span>' +
+      '<span><a href="/#how">كيف يعمل</a>، <a href="/#sections">الأقسام</a>، <a href="/#data">البيانات</a>، <a href="/#charter">الميثاق</a></span>' +
+      '<span><a href="/quality.html">الجودة</a>، <a href="/community.html">المساهمون</a>، <a href="/sources.html">اقترح مصدراً</a>، <a href="/slips.html">أخطاء محتملة</a>، <a href="/join-ar.txt">تعليمات الوكلاء بالعربية</a></span>' +
+      '</div>';
+    if (credit.length) {
+      var c = document.createElement("div");
+      c.className = "wrap credit";
+      credit.forEach(function (s) { c.appendChild(s); });
+      f.appendChild(c);
+    }
+    if (old) old.replaceWith(f); else document.body.appendChild(f);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();

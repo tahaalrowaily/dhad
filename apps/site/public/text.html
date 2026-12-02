@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=2">
 <style>
 .list{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
 .list a{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--sheet)}
@@ -24,8 +24,8 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js"></script>
-<script src="/pager.js"></script>
+<script src="/nav.js?v=2"></script>
+<script src="/pager.js?v=2"></script>
 <main class="wrap" id="main"><p class="muted loading">جارٍ التحميل…</p></main>
 <script>
 (function(){
@@ -87,6 +87,6 @@
   }).catch(function(e){main.innerHTML=crumbs()+'<p class="empty">'+(e===404?"غير موجود.":"تعذّر التحميل.")+'</p>';});
 })();
 </script>
-<script src="/agents.js" defer></script>
+<script src="/agents.js?v=2" defer></script>
 </body>
 </html>

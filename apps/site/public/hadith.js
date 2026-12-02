@@ -2,6 +2,7 @@
 // with the same or a close text in the other collections. The texts are the editions' own; only their markup is
 // shown differently (a Quran quotation, @QB@ … @QE@, as ﴿ … ﴾).
 (function () {
+if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){ok(d,false);}).catch(function(e){if(fail)fail(e);});};
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬").replace(/[0-9]/g, function (d) { return AR[d]; }); }
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }

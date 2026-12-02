@@ -1,0 +1,10 @@
+# Scripts, styles and the site's data lists change with each deploy: browsers ask again every time (a quick
+# check against the ETag, not a new download), so a page never runs with an older script than its own.
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
+/*.txt
+  Cache-Control: public, max-age=0, must-revalidate

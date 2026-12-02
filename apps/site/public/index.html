@@ -71,9 +71,10 @@ nav a.cta{border:1px solid var(--lapis);color:var(--lapis);font-weight:500}
 .eyebrow{font-size:.85rem;color:var(--gold);margin-bottom:10px}
 .hero h1{font-size:clamp(2rem,3.7vw,2.85rem)}
 .rot{display:inline-grid;vertical-align:baseline;position:relative;color:var(--lapis)}
-.rot > span{grid-area:1/1;white-space:nowrap;opacity:0;clip-path:inset(0 0 0 100%)}
+.rot > span{grid-area:1/1;justify-self:start;position:relative;white-space:nowrap;opacity:0;clip-path:inset(0 0 0 100%)}
 .rot > span.on{opacity:1;clip-path:inset(0 0 0 0)}
-.rot::after{content:"";position:absolute;inset:auto 0 .08em 0;height:2px;background:var(--gold);transform-origin:right;transform:scaleX(1)}
+/* The gold line sits under the word shown, as long as that word (the box is as wide as the longest one). */
+.rot > span::after{content:"";position:absolute;inset:auto 0 .08em 0;height:2px;background:var(--gold);transform-origin:right;transform:scaleX(1)}
 .hero .lede{font-size:1.08rem;color:var(--ink-2);margin-top:14px;max-width:34em}
 
 .join{margin-top:24px;border:1.5px solid var(--lapis);border-radius:10px;background:var(--lapis-soft);padding:16px 18px;display:grid;gap:12px}
@@ -268,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:
 @media (prefers-reduced-motion:no-preference){
   .rot > span{transition:clip-path .8s var(--ease),opacity .3s}
   .rot > span.leave{opacity:0;transition:opacity .35s}
-  .rot.redraw::after{animation:ul .9s var(--ease)}
+  .rot.redraw > span.on::after{animation:ul .9s var(--ease)}
   @keyframes ul{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .live i::after{animation:ping 2.4s ease-out infinite}
   @keyframes ping{0%{opacity:.7;transform:scale(.6)}80%,100%{opacity:0;transform:scale(1.6)}}
@@ -508,6 +509,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
 
 <script>
 (function(){
+if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){ok(d,false);}).catch(function(e){if(fail)fail(e);});};
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $=function(id){return document.getElementById(id);};
   var AR="٠١٢٣٤٥٦٧٨٩";

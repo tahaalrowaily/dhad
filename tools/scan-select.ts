@@ -33,6 +33,22 @@ export function tooCommon(creator: string): boolean {
   return words.length > 0 && words.length <= 3 && words.every((w) => COMMON.has(w));
 }
 
+/**
+ * The title shown on the site, in Arabic. archive.org often adds the editor's European title («… = Book of
+ * religions») or gives only that; a magazine issue is catalogued in English («Al Muqtataf issue-60 Year-1922»).
+ * The Arabic part is kept, a magazine gets its Arabic name, and data/scans/titles.json names the rest.
+ */
+export function arabicTitle(id: string, title: string, names: Record<string, string> = {}): string {
+  const ar = (s: string) => s.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+  if (names[id]) return names[id];
+  const m = /^Al (Muqtataf|Muqtabas) issue-(\d+)(?:-(\d))?.*?Year-(\d{4})/i.exec(title);
+  if (m) return ar(`${m[1].toLowerCase() === "muqtataf" ? "المقتطف" : "المقتبس"}، المجلد ${m[2]}${m[3] ? `، الجزء ${m[3]}` : ""}، سنة ${m[4]}`);
+  let t = title.split(/\s=\s/)[0];
+  if (!/[ء-ي]/.test(t)) t = title;
+  t = t.replace(/\s+merged$/i, "").replace(/[A-Za-zÀ-ÿ'’`][A-Za-zÀ-ÿ'’`\-.,;:()\d\s]*/g, " ").replace(/\s+/g, " ").trim().replace(/[؛،,:\-–]+$/, "").trim();
+  return /[ء-ي]/.test(t) ? t : title;
+}
+
 export interface Verdict { take: boolean; reason: string; died?: number; qid?: string }
 
 /** The author rule for one book. */
@@ -66,6 +82,8 @@ if (import.meta.main) {
   const found = JSON.parse(readFileSync("data/scans/authors.json", "utf8")).authors as Record<string, { candidates: Candidate[][] }>;
   const checked = existsSync("data/scans/authors-checked.json") ? JSON.parse(readFileSync("data/scans/authors-checked.json", "utf8")).authors : {};
   const seen = existsSync("data/scans/copies.json") ? JSON.parse(readFileSync("data/scans/copies.json", "utf8")).copies as Record<string, { copy_of: string }> : {};
+  const heldOut = existsSync("data/scans/held-out.json") ? JSON.parse(readFileSync("data/scans/held-out.json", "utf8")).books as Record<string, string> : {};
+  const names = existsSync("data/scans/titles.json") ? JSON.parse(readFileSync("data/scans/titles.json", "utf8")).titles as Record<string, string> : {};
   const current = JSON.parse(readFileSync("data/scans/items.json", "utf8"));
   const have = new Set((current.items as any[]).map((x) => x.id));
   const left: { id: string; title: string; author: string; year: string; reason: string }[] = [];
@@ -78,12 +96,13 @@ if (import.meta.main) {
     const key = [fold(b.title), fold(b.author), b.year, fold(b.press)].join("|");
     // A copy checked by eye still counts as a copy of the book, so a further scan of it is found as one too.
     if (seen[b.id]) { out(b, `a second copy of ${seen[b.id].copy_of} (checked by eye)`); copies.set(key, [...(copies.get(key) ?? []), b]); continue; }
+    if (heldOut[b.id]) { out(b, heldOut[b.id]); copies.set(key, [...(copies.get(key) ?? []), b]); continue; }
     const twin = (copies.get(key) ?? []).find((x) => Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
     const v = authorRule(b, found[b.author]?.candidates, checked);
     if (!v.take) { out(b, v.reason); continue; }
     copies.set(key, [...(copies.get(key) ?? []), b]);
-    taken.push({ id: b.id, title: b.title, author: b.author, year: b.year, press: b.press, pages: b.pages, ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}) });
+    taken.push({ id: b.id, title: arabicTitle(b.id, b.title, names), ...(arabicTitle(b.id, b.title, names) !== b.title ? { catalog_title: b.title } : {}), author: b.author, year: b.year, press: b.press, pages: b.pages, ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}) });
   }
   const { items: _, ...rest } = current;
   writeFileSync("data/scans/items.json", "{\n" + Object.entries(rest).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)},\n`).join("") +

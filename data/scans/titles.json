@@ -1,0 +1,16 @@
+{
+ "about": "Arabic titles for scans catalogued only in a European language (tools/scan-select.ts reads this). The books are Arabic texts; archive.org gives the editor's title.",
+ "titles": {
+  "AAlexandrina-157120": "شوق المستهام في معرفة رموز الأقلام",
+  "AAlexandrina-145627": "وصف عراق العجم",
+  "AAlexandrina-144676": "منتخبات عربية من المخطوطات",
+  "AAlexandrina-223891": "منتخبات عربية من المخطوطات والمطبوعات النادرة",
+  "AAlexandrina-154904": "صفة جزيرة العرب",
+  "AAlexandrina-144506": "تحفة ذوي الأرب",
+  "AAlexandrina-144538": "ملحة الإعراب",
+  "AAlexandrina-187968": "كتاب الطواسين",
+  "AAlexandrina-170410": "ملحق المكتبة العربية الصقلية",
+  "AAlexandrina-223976": "فتوح مصر والمغرب والأندلس",
+  "AAlexandrina-204303": "الوجديات"
+ }
+}

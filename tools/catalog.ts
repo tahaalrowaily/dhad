@@ -46,8 +46,15 @@ export function catalog(root = "."): Work[] {
     const t = tasks[0], base = baseOf(t.source?.path ?? "");
     out.push({ id: t.id.split("/").slice(0, 2).join("/"), kind, title: t.book?.title ?? "", author: t.book?.author ?? "", died: diedOf(base), size: tasks.length, unit, href });
   }
+  // Volumes of one printing (same title, author, year and press) are one work, sized by all their pages; it
+  // opens on the scanned books' list filtered to it, where each volume is a link.
+  const printings = new Map<string, any>();
   if (existsSync(join(root, "data/scans/items.json"))) for (const it of read(join(root, "data/scans/items.json")).items as any[]) {
-    out.push({ id: it.id, kind: "scan", title: it.title, author: it.poet ?? it.author ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", href: `/scan.html?item=${encodeURIComponent(it.id)}` });
+    const key = [it.title, it.poet ?? it.author ?? "", it.year, it.press].join("|"), w = printings.get(key);
+    if (w) { w.size += it.pages; w.volumes++; w.href = `/scan.html?q=${encodeURIComponent(it.title)}`; continue; }
+    const work = { id: it.id, kind: "scan", title: it.title, author: it.poet ?? it.author ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", volumes: 1, href: `/scan.html?item=${encodeURIComponent(it.id)}` };
+    printings.set(key, work);
+    out.push(work);
   }
   // A printed diwan takes its poet's death year from the poet's diwan on the site, when there is one.
   const fold = (s: string) => s.replace(/[ًٌٍَُِّْ]/g, "").replace(/[أإآ]/g, "ا").trim();

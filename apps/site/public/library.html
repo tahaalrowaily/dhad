@@ -144,7 +144,7 @@
   }
   function row(w,ws){var k=KINDS.filter(function(x){return x.id===w.kind;})[0]||{};
     return '<li><a href="'+esc(w.href)+'"><span class="kind '+w.kind+'">'+esc(k.one||"")+'</span><b>'+mark(w.title,ws)+'</b>'+
-      '<span class="size">'+count(w.size,UNITS[w.unit]||UNITS.work)+(w.lines?'<br>'+ar(w.lines)+' بيتاً':w.words?'<br>'+ar(Math.round(w.words/1000))+' ألف كلمة':'')+'</span>'+
+      '<span class="size">'+(w.volumes>1?(w.volumes===2?'مجلدان':ar(w.volumes)+(w.volumes<=10?' مجلدات':' مجلداً'))+'<br>':'')+count(w.size,UNITS[w.unit]||UNITS.work)+(w.lines?'<br>'+ar(w.lines)+' بيتاً':w.words?'<br>'+ar(Math.round(w.words/1000))+' ألف كلمة':'')+'</span>'+
       '<span class="who">'+mark(w.author,ws)+(died(w)?"، "+died(w):"")+'</span></a></li>';}
 
   function render(){

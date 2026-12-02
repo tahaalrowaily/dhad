@@ -2,6 +2,13 @@
  "about": "Harvested scans not taken (tools/scan-select.ts), each with the reason.",
  "books": [
   {
+   "id": "AAlexandrina-084872",
+   "title": "غنائم الايام فى مسائل الحلال والحرام",
+   "author": "القمي، أبو القاسم بن محمد",
+   "year": "1807",
+   "reason": "Shia fiqh (غنائم الأيام، القمي)"
+  },
+  {
    "id": "AAlexandrina-027903",
    "title": "كتاب خاص الخاص",
    "author": "السكرى، محمود.",
@@ -37,6 +44,13 @@
    "reason": "a second copy of AAlexandrina-027900"
   },
   {
+   "id": "AAlexandrina-167010",
+   "title": "مفاتيح الاصول",
+   "author": "الطباطبائي، علي بن محمد علي",
+   "year": "1814",
+   "reason": "Shia usul al-fiqh (مفاتيح الأصول، الطباطبائي)"
+  },
+  {
    "id": "AAlexandrina-164136",
    "title": "الفتاوى العالمكيرية فى الفروع الحنفية",
    "author": "نظام",
@@ -49,6 +63,13 @@
    "author": "رستم، أسد",
    "year": "1832",
    "reason": "a second copy of AAlexandrina-204331"
+  },
+  {
+   "id": "AAlexandrina-223527",
+   "title": "Corani textus arabicus",
+   "author": "Tauchnitii",
+   "year": "1834",
+   "reason": "printed Quran text (Flügel): the Quran is never retyped"
   },
   {
    "id": "AAlexandrina-095389",
@@ -70,6 +91,13 @@
    "author": "قاضي خان، حسن بن منصور",
    "year": "1835",
    "reason": "a second copy of AAlexandrina-161109"
+  },
+  {
+   "id": "AAlexandrina-144578",
+   "title": "Vocabulaire français arabe des dialectes vulgaire Marok",
+   "author": "MARCEL, J. J.",
+   "year": "1837",
+   "reason": "a French book (French–Arabic dictionary of Moroccan dialects)"
   },
   {
    "id": "AAlexandrina-102619",
@@ -135,6 +163,13 @@
    "reason": "a second copy of AAlexandrina-033486 (checked by eye)"
   },
   {
+   "id": "AAlexandrina-144592",
+   "title": "Dictionnaire français berbère dialecte écrit et pa sion d",
+   "author": "Imprimerie royale",
+   "year": "1844",
+   "reason": "a French book (French–Berber dictionary)"
+  },
+  {
    "id": "AAlexandrina-181169",
    "title": "الجلدان الاولان من شرح الوقاية",
    "author": "صدر الشريعة الأصغر، عبيد الله بن مسعود",
@@ -149,11 +184,53 @@
    "reason": "a second copy of AAlexandrina-027839"
   },
   {
+   "id": "AAlexandrina-144584",
+   "title": "Cours synthétique, analytique et pratique de langu llèges",
+   "author": "BLED de BRAINE, J. F.",
+   "year": "1846",
+   "reason": "a French book (a course in Arabic)"
+  },
+  {
+   "id": "AAlexandrina-169093",
+   "title": "Mutanabbi und Seifuddaula aus der Edelperle des Hands",
+   "author": "Dieterici, Friedrich Heinrich",
+   "year": "1847",
+   "reason": "a German book (al-Mutanabbi and Sayf al-Dawla)"
+  },
+  {
+   "id": "AAlexandrina-144589",
+   "title": "Traité de langue arabe vulgaire",
+   "author": "TANTAVY, Mouhammad Ayyad el- الطنطاوي، محمد عياد",
+   "year": "1848",
+   "reason": "a French book (treatise on spoken Arabic)"
+  },
+  {
    "id": "AAlexandrina-156911",
    "title": "هذه شرح المقامات للحريرى",
    "author": "البانى، كريم الدين بن سراج الدين.",
    "year": "1848",
    "reason": "a second copy of AAlexandrina-155842"
+  },
+  {
+   "id": "AAlexandrina-164708",
+   "title": "Chronicon samaritanum - Arabice conscriptum",
+   "author": "Joshua",
+   "year": "1848",
+   "reason": "the Samaritan chronicle (Book of Joshua): scripture outside the Sunni tradition"
+  },
+  {
+   "id": "AAlexandrina-144550",
+   "title": "Grammaire arabe",
+   "author": "SCHIER, Charles",
+   "year": "1849",
+   "reason": "a French book (an Arabic grammar)"
+  },
+  {
+   "id": "AAlexandrina-144586",
+   "title": "Cours d'arabe vulgaire",
+   "author": "GORGUOS, A.",
+   "year": "1850",
+   "reason": "a French book (a course in spoken Arabic)"
   },
   {
    "id": "AAlexandrina-145793",
@@ -217,6 +294,20 @@
    "author": "فان ديك، كورنيليوس",
    "year": "1857",
    "reason": "a second copy of AAlexandrina-055723"
+  },
+  {
+   "id": "AAlexandrina-117216",
+   "title": "The tarikh al kholafaa, or, History of the Caliphs from he",
+   "author": "السيوطي، عبد الرحمن بن أبي بكر",
+   "year": "1857",
+   "reason": "an English book (a translation of al-Suyuti's History of the Caliphs)"
+  },
+  {
+   "id": "AAlexandrina-144622",
+   "title": "Notices biographiques de quelques médecins tiré arabe",
+   "author": "S[AFADI^, Hali^l ibn Aybak al-",
+   "year": "1857",
+   "reason": "a French book (notes on physicians, translated)"
   },
   {
    "id": "AAlexandrina-028221",
@@ -324,6 +415,13 @@
    "reason": "a second copy of AAlexandrina-052096"
   },
   {
+   "id": "AAlexandrina-144539",
+   "title": "Djaroumiya grammaire arabe elementaire المقد جرومية",
+   "author": "IBN A^G",
+   "year": "1866",
+   "reason": "a French book (the Ajurrumiyya, translated)"
+  },
+  {
    "id": "AAlexandrina-154716",
    "title": "نفحة اليمن",
    "author": "الشرواني، أحمد بن محمد",
@@ -422,6 +520,27 @@
    "reason": "religious work outside the Sunni tradition"
   },
   {
+   "id": "AAlexandrina-144221",
+   "title": "Les fourberies de Delilah conte extrait de Mille et e fran",
+   "author": "Cherbonneau, A.",
+   "year": "1872",
+   "reason": "a French book (a tale from the Nights, translated)"
+  },
+  {
+   "id": "AAlexandrina-144576",
+   "title": "Petit dictionnaire français arabe et arabe français d ; su",
+   "author": "BUSSY, Roland de",
+   "year": "1872",
+   "reason": "a French book (French–Arabic dictionary)"
+  },
+  {
+   "id": "AAlexandrina-144580",
+   "title": "Dictionnaire français arabe idiome parlé en Algérie",
+   "author": "PAULMIER, A.",
+   "year": "1872",
+   "reason": "a French book (French–Arabic dictionary, Algeria)"
+  },
+  {
    "id": "AAlexandrina-148420",
    "title": "كتاب المسالك والممالك",
    "author": "ابن خرداذبه، عبيد الله بن عبد الله",
@@ -448,6 +567,13 @@
    "author": "ابن العربي",
    "year": "1874",
    "reason": "a second copy of AAlexandrina-138184"
+  },
+  {
+   "id": "AAlexandrina-057360",
+   "title": "نجوم الفرقان فى اطراف القران = concordantiae corani arabicae",
+   "author": "Flügel, Gustav",
+   "year": "1875",
+   "reason": "a Quran concordance: typing it would retype Quran text"
   },
   {
    "id": "AAlexandrina-161955",
@@ -695,6 +821,13 @@
    "reason": "a second copy of AAlexandrina-150356"
   },
   {
+   "id": "AAlexandrina-223529",
+   "title": "Corani textus arabicus",
+   "author": "Sumtibus Ernesti Bredtii",
+   "year": "1881",
+   "reason": "printed Quran text (Flügel): the Quran is never retyped"
+  },
+  {
    "id": "AAlexandrina-027932",
    "title": "علم الدين",
    "author": "مبارك، علي",
@@ -777,6 +910,13 @@
    "author": "مبارك، علي",
    "year": "1882",
    "reason": "a second copy of AAlexandrina-027931"
+  },
+  {
+   "id": "AAlexandrina-144574",
+   "title": "Petit dictionnaire arabe français de la langue parlé ots",
+   "author": "BEN SEDIRA, Belkassem",
+   "year": "1882",
+   "reason": "a French book (Arabic–French dictionary)"
   },
   {
    "id": "AAlexandrina-145495",
@@ -875,6 +1015,13 @@
    "author": "ابن أبي أصيبعة، أحمد بن القاسم",
    "year": "1882",
    "reason": "a second copy of AAlexandrina-140111"
+  },
+  {
+   "id": "AAlexandrina-238809",
+   "title": "مكارم الاخلاق",
+   "author": "الطبرسي، الفضل بن الحسن",
+   "year": "1882",
+   "reason": "Shia hadith and ethics (مكارم الأخلاق، الطبرسي)"
   },
   {
    "id": "AAlexandrina-051672",
@@ -1780,6 +1927,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-144591",
+   "title": "Remarques sur les mots français dérivés de l'arabe",
+   "author": "LAMMENS, Henri",
+   "year": "1890",
+   "reason": "a French book (French words from Arabic)"
+  },
+  {
    "id": "AAlexandrina-149304",
    "title": "دليل الهائم فى صناعة الناثر والناظم",
    "author": "البتلوني، شاكر.",
@@ -1869,6 +2023,13 @@
    "author": "IBN al- MUQAFFA`, `Abd Alla^h / MAS`U^DI^, `Ali^b. al- H[usayn al-",
    "year": "1891",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-145032",
+   "title": "Grammaire arabe composée d'après les sources pr vol 1",
+   "author": "VERNIER, Donat",
+   "year": "1891",
+   "reason": "a French book (an Arabic grammar)"
   },
   {
    "id": "AAlexandrina-192983",
@@ -2137,6 +2298,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-064665",
+   "title": "كتاب جواهر الكلام شرح شرائع الاسلام",
+   "author": "النجفي، محمد حسن بن محمد باقر",
+   "year": "1894",
+   "reason": "Shia fiqh (جواهر الكلام، النجفي)"
+  },
+  {
    "id": "AAlexandrina-133258",
    "title": "لصوص فينسيا",
    "author": "زيدان، جرجى",
@@ -2170,6 +2338,13 @@
    "author": "تاوضروس، روفائيل.",
    "year": "1894",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-142562",
+   "title": "Arabisch deutsches Handworterbuch zum Koran u Genien",
+   "author": "Dieterici, Friedrich Heinrich",
+   "year": "1894",
+   "reason": "a German book (an Arabic–German dictionary)"
   },
   {
    "id": "AAlexandrina-146000",
@@ -2282,6 +2457,13 @@
    "author": "كمال، أحمد",
    "year": "1895",
    "reason": "name too common to tell who wrote it"
+  },
+  {
+   "id": "AAlexandrina-144594",
+   "title": "Etude sur la Zenatia de l'Ouarsenis et du Maghreb central",
+   "author": "BASSET, René",
+   "year": "1895",
+   "reason": "a French book (a study of the Zenatia dialect)"
   },
   {
    "id": "AAlexandrina-145861",
@@ -2984,6 +3166,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-194253",
+   "title": "كتاب لسان الصدق جوابا لكتاب ميزان الحق فى الرد على النصارى",
+   "author": "البحراني، علي بن عبد الله",
+   "year": "1901",
+   "reason": "Shia religious polemic (لسان الصدق، البحراني)"
+  },
+  {
    "id": "AAlexandrina-195153",
    "title": "تقرير عن مصلحة البوستة سنة 1896",
    "author": "د.ن",
@@ -3185,6 +3374,13 @@
    "author": "الجزائري، محمد بن عبد القادر",
    "year": "1903",
    "reason": "a second copy of AAlexandrina-027758"
+  },
+  {
+   "id": "AAlexandrina-124932",
+   "title": "كتاب تذكرة الفقهاء",
+   "author": "ابن المطهر الحلى، الحسن بن يوسف",
+   "year": "1903",
+   "reason": "Shia fiqh (تذكرة الفقهاء، العلامة الحلي)"
   },
   {
    "id": "AAlexandrina-127753",
@@ -4034,6 +4230,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-144568",
+   "title": "Le Guide de l'interprète recueil de lettres arabes a perso",
+   "author": "MACHUEL, Louis",
+   "year": "1908",
+   "reason": "a French book (a guide for interpreters)"
+  },
+  {
    "id": "AAlexandrina-144604",
    "title": "كتاب القلصادي في علم الحساب",
    "author": "القلصادي، علي بن محمد",
@@ -4797,11 +5000,25 @@
    "reason": "religious work outside the Sunni tradition"
   },
   {
+   "id": "AAlexandrina-142936",
+   "title": "كتاب المجلى الموسوم بمسلك الانهار والنور المنجى من الظلام",
+   "author": "الأحسائي، محمد بن علي",
+   "year": "1911",
+   "reason": "Shia theology (المجلي، ابن أبي جمهور الأحسائي)"
+  },
+  {
    "id": "AAlexandrina-144492",
    "title": "كتاب النفحة الأحمدية في بيان الأوقات المحمدية جزء 1 و2",
    "author": "إبن الشمس ، أبو العباس أحمد / الغيث ، محمد",
    "year": "1911",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-144620",
+   "title": "Avenzoar - sa vie et ses oeuvres",
+   "author": "COLIN, Gabriel",
+   "year": "1911",
+   "reason": "a French book (Avenzoar, his life and works)"
   },
   {
    "id": "AAlexandrina-145236",
@@ -5623,6 +5840,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-144654",
+   "title": "Dentelle ... tunisienne - chebka",
+   "author": "COMTE, P.",
+   "year": "1914",
+   "reason": "a French book (Tunisian lace)"
+  },
+  {
    "id": "AAlexandrina-144668",
    "title": "Chansons populaires recueillies dans la Haute Egy pectio",
    "author": "IFAO",
@@ -5999,6 +6223,13 @@
    "author": "الاسكندرى، عمر.",
    "year": "1916",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-141108",
+   "title": "Streitschrift des Gazali gegen die Batinijja-sekte",
+   "author": "Goldziher, Ignác",
+   "year": "1916",
+   "reason": "a German book (a study of al-Ghazali)"
   },
   {
    "id": "AAlexandrina-149842",

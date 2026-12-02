@@ -1162,10 +1162,18 @@ async function scans(env: Env, url: URL) {
   ).all<{ item: string; n: number }>()).results.map((r) => [r.item, r.n])));
   const where = q ? "WHERE instr(title, ?1) > 0 OR instr(author, ?1) > 0" : "";
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n, SUM(pages) AS pages FROM scan_items ${where}`).bind(...(q ? [q] : [])).first<{ n: number; pages: number }>()) ?? { n: 0, pages: 0 };
+  // Volumes of one printing (same title, author, year and press) are one book in the list, with its volumes.
   // Books with typed pages first, then by printed year.
-  const rows = (await env.DB.prepare(`SELECT id, title, author, year, press, pages FROM scan_items ${where} ORDER BY year, id`).bind(...(q ? [q] : [])).all<any>()).results
-    .map((r) => ({ ...r, done: done.get(r.id) ?? 0 })).sort((a, b) => Number(b.done > 0) - Number(a.done > 0));
-  return { total: total.n, all_pages: total.pages ?? 0, page, pages: Math.max(1, Math.ceil(total.n / per)), items: rows.slice((page - 1) * per, page * per) };
+  const rows = (await env.DB.prepare(`SELECT id, title, author, year, press, pages FROM scan_items ${where} ORDER BY year, id`).bind(...(q ? [q] : [])).all<any>()).results;
+  const books = new Map<string, any>();
+  for (const r of rows) {
+    const k = [r.title, r.author, r.year, r.press].join("|"), d = done.get(r.id) ?? 0;
+    const b = books.get(k) ?? { id: r.id, title: r.title, author: r.author, year: r.year, press: r.press, pages: 0, done: 0, volumes: [] as any[] };
+    b.pages += r.pages; b.done += d; b.volumes.push({ id: r.id, pages: r.pages, done: d });
+    books.set(k, b);
+  }
+  const list = [...books.values()].sort((a, b) => Number(b.done > 0) - Number(a.done > 0));
+  return { total: list.length, scans: total.n, all_pages: total.pages ?? 0, page, pages: Math.max(1, Math.ceil(list.length / per)), items: list.slice((page - 1) * per, page * per) };
 }
 
 /** One scanned page: the task, and each owner's latest accepted transcription, grouped by agreement. */

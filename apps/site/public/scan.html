@@ -26,6 +26,9 @@
 .itemlist{list-style:none;padding:0;margin:18px 0 0}
 .itemlist a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
 .itemlist a:hover{background:var(--sheet)}
+.itemlist .vols{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 12px;border-bottom:1px solid var(--rule);margin-top:-6px}
+.itemlist .vols a{display:inline-block;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;font-size:.84rem;color:var(--lapis)}
+.itemlist li:has(.vols) > a{border-bottom:0}
 .itemlist b{font-family:var(--f-head);font-size:1.15rem;font-weight:600}
 .itemlist .who{font-size:.86rem;color:var(--ink-2)}
 .itemlist .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
@@ -46,6 +49,7 @@
   var head='<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/scan.html">مطبوعات مصوّرة</a></nav>';
 
   function pages(n){return n===1?"صفحة واحدة":n===2?"صفحتان":(n%100>=3&&n%100<=10)?ar(n)+" صفحات":ar(n)+" صفحة";}
+  function volumes(n){return n===2?"مجلدان":(n%100>=3&&n%100<=10)?ar(n)+" مجلدات":ar(n)+" مجلداً";}
   var item=new URLSearchParams(location.search).get("item");
   function sep(n){return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
   if(!id&&item){
@@ -69,8 +73,10 @@
         '<form class="find" role="search" style="margin:16px 0 4px"><input name="q" type="search" value="'+esc(q)+'" placeholder="عنوان أو مؤلف…" autocomplete="off" enterkeyhint="search" style="width:100%;box-sizing:border-box;font:inherit;padding:11px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink)"></form>'+
         '<p class="muted" style="font-size:.9rem">'+(q?sep(d.total)+' كتاباً فيها «'+esc(q)+'»':sep(d.total)+' كتاباً، '+sep(d.all_pages)+' صفحة')+'.</p>'+
         '<ul class="itemlist">'+items.map(function(it){
-          var pct=Math.round(100*it.done/Math.max(1,it.pages));
-          return '<li><a href="/scan.html?item='+encodeURIComponent(it.id)+'"><b>'+esc(it.title)+'</b><span class="n">'+pages(it.pages)+(it.done?'<br>تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?'طبعة '+ar(it.year):'')+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a></li>';
+          var pct=Math.round(100*it.done/Math.max(1,it.pages)),vols=it.volumes||[{id:it.id,pages:it.pages}],many=vols.length>1;
+          // A book in several volumes is one entry: its volumes are links under it (archive.org does not say their order).
+          return '<li><a href="/scan.html?item='+encodeURIComponent(vols[0].id)+'"><b>'+esc(it.title)+'</b><span class="n">'+(many?volumes(vols.length)+'<br>':'')+pages(it.pages)+(it.done?'<br>تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?'طبعة '+ar(it.year):'')+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a>'+
+            (many?'<div class="vols">'+vols.map(function(v,i){return '<a href="/scan.html?item='+encodeURIComponent(v.id)+'">مجلد '+ar(i+1)+' <small>('+pages(v.pages)+')</small></a>';}).join("")+'</div>':'')+'</li>';
         }).join("")+'</ul>'+
         (d.pages>1?'<div class="pager">'+(pg>1?'<a href="'+link(pg-1)+'">→ السابق</a>':'<span></span>')+'<span class="muted">'+ar(pg)+' من '+ar(d.pages)+'</span>'+(pg<d.pages?'<a href="'+link(pg+1)+'">التالي ←</a>':'<span></span>')+'</div>':'');
     }).catch(function(){main.innerHTML='<p class="empty">تعذّر التحميل.</p>';});

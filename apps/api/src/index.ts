@@ -120,6 +120,52 @@ function remember<T>(key: string, ms: number, fn: () => Promise<T>): Promise<T> 
   value.catch(() => remembered.delete(key));
   return value;
 }
+type Ctx = { waitUntil(p: Promise<unknown>): void };
+/** The per-section totals: every task row is read, so this is a snapshot, never a per-visit query. */
+async function statsTotals(env: Env) {
+  return {
+    tasks: [
+      // Counts come from the (section, status) index alone; only the two sections that count lines or found
+      // quotations read their task data (reading every task's data no longer fits D1's ten-second budget).
+      ...(await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks WHERE section NOT IN ('meter', 'citation') GROUP BY section, status").all()).results,
+      ...(await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks WHERE section IN ('meter', 'citation') GROUP BY section, status").all()).results,
+      // The Quran's tasks belong to the parsing and rare-words sections; counted apart for its own row.
+      ...(await env.DB.prepare("SELECT 'quran' AS section, status, COUNT(*) AS n FROM tasks WHERE (id >= 'irab/quran/' AND id < ?1) OR (id >= 'gloss/quran/' AND id < ?2) GROUP BY status")
+        .bind(upTo("irab/quran/"), upTo("gloss/quran/")).all()).results,
+    ],
+    quotes: (await env.DB.prepare("SELECT COUNT(*) AS n FROM quotes").first<{ n: number }>())?.n ?? 0,
+  };
+}
+/**
+ * Answers that read a big table, kept ready in the snapshots table (migration 0019). A visitor always gets the
+ * last one at once; when it is older than `ms`, the next one is computed in the background (and the schedule
+ * refreshes them every ten minutes anyway), so no visit waits for a full scan however large the data grows.
+ */
+const SNAPSHOTS: Record<string, { ms: number; fn: (env: Env) => Promise<unknown> }> = {
+  stats: { ms: 10 * 60e3, fn: statsTotals },
+  showcase: { ms: 10 * 60e3, fn: (env) => showcase(env) },
+  dictionaries: { ms: 30 * 60e3, fn: (env) => listDictionaries(env) },
+  "books-summary": { ms: 30 * 60e3, fn: (env) => listBooks(env, null, true) },
+  poems: { ms: 30 * 60e3, fn: (env) => listPoems(env, null) },
+};
+const refreshing = new Set<string>();
+async function refreshSnapshot(env: Env, key: string): Promise<string> {
+  const value = JSON.stringify(await SNAPSHOTS[key].fn(env));
+  await env.DB.prepare("INSERT INTO snapshots (key, value, at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, at = excluded.at")
+    .bind(key, value, Date.now()).run();
+  return value;
+}
+async function snapshotValue(env: Env, ctx: Ctx, key: string): Promise<string> {
+  const row = await env.DB.prepare("SELECT value, at FROM snapshots WHERE key = ?").bind(key).first<{ value: string; at: number }>();
+  if (!row) return remember("snap/" + key, 60e3, () => refreshSnapshot(env, key));
+  if (Date.now() - row.at > SNAPSHOTS[key].ms && !refreshing.has(key)) {
+    refreshing.add(key);
+    ctx.waitUntil(refreshSnapshot(env, key).catch(() => {}).finally(() => refreshing.delete(key)));
+  }
+  return row.value;
+}
+const snapshotResponse = async (env: Env, ctx: Ctx, key: string, seconds = 60) =>
+  edgeCached("snap/" + key, seconds, async () => JSON.parse(await snapshotValue(env, ctx, key)));
 /** A JSON answer shared by every isolate through Cloudflare's edge cache for `seconds`. */
 async function edgeCached(key: string, seconds: number, fn: () => Promise<unknown>): Promise<Response> {
   const cache = (globalThis as any).caches?.default as Cache | undefined;
@@ -649,7 +695,7 @@ async function ownerProfile(env: Env, handle: string) {
   const o = await env.DB.prepare("SELECT handle, points, accepted, created_at FROM owners WHERE handle = ?").bind(handle).first<any>();
   if (!o) return null;
   const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
-  const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
+  const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
   const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
   const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
@@ -659,7 +705,7 @@ async function ownerProfile(env: Env, handle: string) {
 /** The numbers behind the claim that the data is checked. */
 async function quality(env: Env) {
   const bySection = (await env.DB.prepare(
-    "SELECT t.section, s.verdict, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id GROUP BY t.section, s.verdict",
+    "SELECT t.section, s.verdict, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id GROUP BY t.section, s.verdict",
   ).all()).results;
   const reasons = (await env.DB.prepare(
     "SELECT substr(reason, 1, 80) AS reason, COUNT(*) AS n FROM submissions WHERE verdict != 'ACCEPTED' AND reason IS NOT NULL GROUP BY substr(reason, 1, 80) ORDER BY n DESC LIMIT 8",
@@ -842,7 +888,7 @@ async function hadithOne(env: Env, id: string) {
 
 async function showcaseItems(env: Env) {
   const latest = (section: string, extra = "") => env.DB.prepare(
-    `SELECT s.task_id, s.owner, s.model, s.created_at, s.result, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = ? AND s.verdict = 'ACCEPTED' ${extra} ORDER BY s.id DESC LIMIT 5`,
+    `SELECT s.task_id, s.owner, s.model, s.created_at, s.result, s.output, t.payload FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE t.section = ? AND s.verdict = 'ACCEPTED' ${extra} ORDER BY s.id DESC LIMIT 5`,
   ).bind(section).all<any>();
   const who = (r: any) => ({ task: r.task_id, owner: r.owner, model: r.model, at: r.created_at });
   const items: any[] = [];
@@ -1075,7 +1121,7 @@ async function history(env: Env, ids: string[]) {
  * poet, by the name the dictionary uses just before it («قال النابغة» before a line in al-Mutanabbi's diwan).
  */
 async function attributions(env: Env) {
-  const rows = (await env.DB.prepare("SELECT s.task_id, s.owner, s.output, t.payload FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'evidence' AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 500").all<any>()).results;
+  const rows = (await env.DB.prepare("SELECT s.task_id, s.owner, s.output, t.payload FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE t.section = 'evidence' AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 500").all<any>()).results;
   const poets = new Map<string, string>(), out: any[] = [], seen = new Set<string>();
   for (const r of rows) {
     const task = await hydrate(env, r.payload);
@@ -1174,7 +1220,7 @@ async function pullRequest(repo: string, n: number) {
 
 /** Once a day: open-source fixes whose pull request has since been merged are paid and their issue closes. */
 async function payMergedFixes(env: Env) {
-  const rows = (await env.DB.prepare("SELECT s.id, s.task_id, s.owner, s.result, t.price FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE t.section = 'oss' AND s.verdict = 'ACCEPTED' AND COALESCE(s.points, 0) = 0 LIMIT 50").all<any>()).results;
+  const rows = (await env.DB.prepare("SELECT s.id, s.task_id, s.owner, s.result, t.price FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE t.section = 'oss' AND s.verdict = 'ACCEPTED' AND COALESCE(s.points, 0) = 0 LIMIT 50").all<any>()).results;
   for (const r of rows) {
     const ref = prOf(JSON.parse(r.result).pr);
     const pr = ref && (await pullRequest(ref.repo, ref.n));
@@ -1411,12 +1457,18 @@ async function mcp(req: Request, env: Env) {
 
 export default {
   // Daily (wrangler.toml [triggers]): pay open-source fixes once merged.
-  async scheduled(_e: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) { ctx.waitUntil(payMergedFixes(env)); },
-  async fetch(req: Request, env: Env): Promise<Response> {
+  // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
+  async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
+    if (e.cron === "17 3 * * *") ctx.waitUntil(payMergedFixes(env));
+    else ctx.waitUntil(Promise.allSettled(Object.keys(SNAPSHOTS).map((k) => refreshSnapshot(env, k))));
+  },
+  async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
     if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
-    try {
+    // Every route runs inside this awaited call, so a failure anywhere (D1 overloaded, a bad row) comes back as
+    // a JSON error the page can show, never as Cloudflare's bare "error code: 1101".
+    try { return await (async (): Promise<Response> => {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
       if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
@@ -1447,7 +1499,7 @@ export default {
         return json({ proposals: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       // Counts over every dictionary entry: shared through the edge cache for five minutes.
-      if (p === "/api/dictionaries") return edgeCached("dictionaries", 300, () => remember("dictionaries", 300e3, () => listDictionaries(env)));
+      if (p === "/api/dictionaries") return snapshotResponse(env, ctx, "dictionaries", 300);
       const dl = p.match(/^\/api\/dict\/([^/]+)\/letter\/(.+)$/);
       if (dl) return json(await dictLetter(env, decodeURIComponent(dl[1]), decodeURIComponent(dl[2])), 200, { "cache-control": "public, max-age=120" });
       const de = p.match(/^\/api\/entry\/(.+)$/);
@@ -1455,6 +1507,7 @@ export default {
         const out = await entryDetail(env, decodeURIComponent(de[1]));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown entry.", 404);
       }
+      if (p === "/api/books" && url.searchParams.has("summary") && !url.searchParams.get("book")) return snapshotResponse(env, ctx, "books-summary", 300);
       if (p === "/api/books") return json(await listBooks(env, url.searchParams.get("book"), url.searchParams.has("summary")), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.
@@ -1474,19 +1527,14 @@ export default {
       if (p === "/api/stats") {
         // The per-section totals read every task row, so they are kept ten minutes; the live counts are cheap.
         // The whole answer is shared through the edge cache for a minute.
-        return edgeCached("stats", 60, async () => {
-          const tasks = await remember("stats-tasks", 10 * 60_000, async () => [
-            ...(await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks GROUP BY section, status").all()).results,
-            // The Quran's tasks belong to the parsing and rare-words sections; counted apart for its own row.
-            ...(await env.DB.prepare("SELECT 'quran' AS section, status, COUNT(*) AS n FROM tasks WHERE (id >= 'irab/quran/' AND id < ?1) OR (id >= 'gloss/quran/' AND id < ?2) GROUP BY status")
-              .bind(upTo("irab/quran/"), upTo("gloss/quran/")).all()).results,
-          ]);
+        // The totals come ready from the snapshots table; only the live counts are read now.
+        return edgeCached("stats", 30, async () => {
+          const { tasks, quotes } = JSON.parse(await snapshotValue(env, ctx, "stats"));
           const live = await env.DB.prepare(`SELECT
               (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
               (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
-              (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week,
-              (SELECT COUNT(*) FROM quotes) AS quotes`).first();
-          return { tasks, ...live };
+              (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week`).first();
+          return { tasks, quotes, ...live };
         });
       }
       if (p === "/api/export") {
@@ -1499,6 +1547,7 @@ export default {
         const rows = r.results.map((x) => ({ ...x, result: JSON.parse(x.result), output: x.output ? JSON.parse(x.output) : null }));
         return json({ results: rows, next: rows.length === limit ? rows[rows.length - 1].id : null });
       }
+      if (p === "/api/poems" && !url.searchParams.get("collection")) return snapshotResponse(env, ctx, "poems", 300);
       if (p === "/api/poems") return json(await listPoems(env, url.searchParams.get("collection")), 200, { "cache-control": "public, max-age=300" });
       const pm = p.match(/^\/api\/poem\/(.+)$/);
       if (pm) {
@@ -1519,7 +1568,7 @@ export default {
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? "").trim().slice(0, 40); return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
-      if (p === "/api/showcase") return edgeCached("showcase", 60, () => showcase(env));
+      if (p === "/api/showcase") return snapshotResponse(env, ctx, "showcase", 60);
       if (p === "/api/hadith") {
         const id = (url.searchParams.get("id") ?? "").slice(0, 40), col = (url.searchParams.get("col") ?? "").slice(0, 20);
         if (id) return edgeCached("hadith2/" + encodeURIComponent(id), 3600, () => hadithOne(env, id));
@@ -1560,8 +1609,11 @@ export default {
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });
       }
       return bad("Not found", 404);
-    } catch (e) {
-      return bad("Server error: " + String((e as Error).message ?? e), 500);
+    })(); } catch (e) {
+      const msg = String((e as Error).message ?? e);
+      // D1 refuses work for a moment when it is busy: say so plainly, and let the page try again.
+      if (/overloaded|Too many resources/i.test(msg)) return json({ error: "The database is busy for a moment. Try again shortly.", retry: true }, 503, { "retry-after": "5" });
+      return bad("Server error: " + msg, 500);
     }
   },
 };

@@ -76,7 +76,8 @@ if (import.meta.main) {
     if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author)) { out(b, "religious work outside the Sunni tradition"); continue; }
     if (SHIA_SCRIPTURE.test(b.title)) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
     const key = [fold(b.title), fold(b.author), b.year, fold(b.press)].join("|");
-    if (seen[b.id]) { out(b, `a second copy of ${seen[b.id].copy_of} (checked by eye)`); continue; }
+    // A copy checked by eye still counts as a copy of the book, so a further scan of it is found as one too.
+    if (seen[b.id]) { out(b, `a second copy of ${seen[b.id].copy_of} (checked by eye)`); copies.set(key, [...(copies.get(key) ?? []), b]); continue; }
     const twin = (copies.get(key) ?? []).find((x) => Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
     const v = authorRule(b, found[b.author]?.candidates, checked);

@@ -62,3 +62,10 @@ footer{border-top:1px solid var(--rule);background:var(--sheet);padding-block:24
 footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
 
 @media (max-width:640px){.brand span{display:none}.jadwal > .in{padding:18px 16px}}
+
+/* Loading: a soft shimmer where a number will be, a small spinner before «جارٍ التحميل…». */
+.skel{display:inline-block;min-width:3.2em;height:.9em;border-radius:4px;vertical-align:middle;color:transparent;background:linear-gradient(90deg,var(--rule) 0%,var(--sheet) 50%,var(--rule) 100%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+@keyframes skel{from{background-position:100% 0}to{background-position:-100% 0}}
+.loading::before{content:"";display:inline-block;width:.85em;height:.85em;margin-inline-end:.5em;border:2px solid var(--rule);border-top-color:var(--lapis);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-.1em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.skel,.loading::before{animation:none}}

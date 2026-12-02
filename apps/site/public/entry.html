@@ -58,7 +58,7 @@ aside{display:grid;gap:12px;font-size:.88rem}
     <div class="bar"><span class="muted" id="where"></span><span class="pager" id="pager"></span></div>
   </div>
   <div class="layout">
-    <article class="sheet" id="text"><p class="empty">جارٍ التحميل…</p></article>
+    <article class="sheet" id="text"><p class="empty loading">جارٍ التحميل…</p></article>
     <aside id="side"></aside>
   </div>
 </main>
@@ -136,7 +136,7 @@ aside{display:grid;gap:12px;font-size:.88rem}
     side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.'+
       (d.root_from==="headword"?' <br><span class="muted">لا يكتب القاموس الجذر عند كل مادة، فاستُخرج من بابها (الحرف الأخير) وفصلها (الحرف الأول) وأول كلمة فيها. وقد يخطئ هذا في مواد نادرة؛ <a href="/quality.html">اعترض</a> إن رأيت خطأ.</span>':'')+'</div>');
     if(d.evidence)side.push('<div class="box" id="shawahid"></div>');
-    side.push('<div class="box" id="sarf"><h2>الصرف</h2><span class="muted">جارٍ التحميل…</span></div>');
+    side.push('<div class="box" id="sarf"><h2>الصرف</h2><span class="muted loading">جارٍ التحميل…</span></div>');
     document.getElementById("side").innerHTML=side.join("");
     // The verses the entry quotes as evidence: vowelled and scanned by agents (each proven by the checker),
     // with the poet as the entry names him and the diwan line when the site has it.

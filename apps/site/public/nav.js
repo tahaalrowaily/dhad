@@ -1,3 +1,21 @@
+// A page's data, fast: the answer this browser saw last is shown at once, then the fresh one replaces it.
+// A busy database (503) is asked again a few seconds later. opts.once: show the stored answer only, and keep
+// the fresh one for next time (for parts that animate). Answers over 300 kB are not stored.
+window.dhadGet = function (url, onData, onFail, opts) {
+  var key = "dhad:" + url, shown = false, tries = 0;
+  try { var c = localStorage.getItem(key); if (c) { onData(JSON.parse(c), true); shown = true; } } catch (e) {}
+  (function go() {
+    fetch(url).then(function (r) {
+      if (r.status === 503 && tries++ < 4) { setTimeout(go, 3000); return null; }
+      if (!r.ok) throw r.status;
+      return r.text();
+    }).then(function (t) {
+      if (t == null) return;
+      try { if (t.length < 300000) localStorage.setItem(key, t); } catch (e) {}
+      if (!(opts && opts.once && shown)) onData(JSON.parse(t), false);
+    }).catch(function (e) { if (!shown && onFail) onFail(e); });
+  })();
+};
 // The site's one header. Every page has an empty <header class="top"> and loads this file right after it,
 // so the menu and the search box are the same everywhere. Library pages show where they are with their own
 // path line («الرئيسية / المكتبة / الدواوين»); the library page itself lists every kind of work.

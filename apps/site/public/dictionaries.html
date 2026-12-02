@@ -59,7 +59,7 @@
   <p class="note" id="order" hidden style="margin-top:14px"></p>
   <div class="letters" id="letters" aria-label="الحروف"></div>
   <div class="count" id="count"></div>
-  <div class="roots" id="roots"><p class="empty">جارٍ التحميل…</p></div>
+  <div class="roots" id="roots"><p class="empty loading">جارٍ التحميل…</p></div>
 </main>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص المعاجم من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
@@ -98,7 +98,7 @@
     var has={};cur.letters.forEach(function(x){has[x.letter]=x.n;});
     document.getElementById("letters").innerHTML=ORDER.split("").map(function(c){return '<button type="button" data-l="'+c+'"'+(has[c]?'':' disabled')+' aria-pressed="'+(c===l)+'">'+c+'</button>';}).join("");
     document.querySelectorAll("#letters button:not([disabled])").forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-l"));});});
-    document.getElementById("roots").innerHTML='<p class="empty">جارٍ التحميل…</p>';
+    document.getElementById("roots").innerHTML='<p class="empty loading">جارٍ التحميل…</p>';
     fetch("/api/dict/"+encodeURIComponent(cur.id)+"/letter/"+encodeURIComponent(l)).then(function(r){return r.json();}).then(function(d){
       document.getElementById("count").textContent="باب "+l+": "+mawad(d.roots.length);
       document.getElementById("roots").innerHTML=d.roots.map(function(r){
@@ -107,12 +107,12 @@
       }).join("")||'<p class="empty">لا مواد.</p>';
     });
   }
-  fetch("/api/dictionaries").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+  dhadGet("/api/dictionaries",function(d){
     dicts=(d.dictionaries||[]).sort(function(a,b){return a.id.localeCompare(b.id);});
     if(!dicts.length){document.getElementById("roots").innerHTML='<p class="empty">لا معاجم بعد.</p>';return;}
     cur=dicts.filter(function(x){return x.id===qs.get("d");})[0]||dicts[0];
     shelf();pick(qs.get("l")||firstLetter());
-  }).catch(function(){document.getElementById("roots").innerHTML='<p class="empty">تعذّر التحميل. أعد تحميل الصفحة بعد قليل.</p>';});
+  },function(){document.getElementById("roots").innerHTML='<p class="empty">تعذّر التحميل. أعد تحميل الصفحة بعد قليل.</p>';},{once:true});
 })();
 </script>
 </body>

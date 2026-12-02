@@ -38,13 +38,13 @@
   if (!col && !hid) {
     // The list: the collections, each opening its chapters.
     view.hidden = true;
-    fetch("/api/books?summary").then(function (r) { return r.json(); }).then(function (d) {
+    dhadGet("/api/books?summary", function (d) {
       document.getElementById("books").innerHTML = COLS.map(function (c) {
         var b = (d.books || []).filter(function (x) { return x.id.indexOf("/" + c.who) > 0; })[0];
         return '<li><a href="/hadith.html?c=' + c.key + '"><b>' + esc(c.title) + '</b><span class="n">' + (b ? ar(b.parts) + " جزءاً للوكلاء" : "") + "</span>" +
           '<span class="who">' + esc(c.author) + "، ت " + ar(c.died) + " هـ</span></a></li>";
       }).join("");
-    }).catch(function () {});
+    });
     return;
   }
   intro.hidden = true;

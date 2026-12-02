@@ -35,7 +35,7 @@
 <header class="top"></header>
 <script src="/nav.js"></script>
 
-<main class="wrap" id="main"><p class="empty">جارٍ التحميل…</p></main>
+<main class="wrap" id="main"><p class="empty loading">جارٍ التحميل…</p></main>
 
 <footer><div class="wrap"><span>نص القرآن الكريم من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a> كما هو، دون أي تغيير.</span><span><a href="/library.html">المكتبة</a>، <a href="/quality.html">الجودة</a></span></div></footer>
 
@@ -58,7 +58,7 @@
     }
     var me=suras[s-1];
     document.title="سورة "+me.name+" | ضاد";
-    main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية</p></div><p class="empty">جارٍ التحميل…</p>';
+    main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية</p></div><p class="empty loading">جارٍ التحميل…</p>';
     fetch("/api/quran?sura="+s).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
       var text=d.verses.map(function(v){return esc(v.text)+' <a class="aya" href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener" title="الآية '+ar(v.n)+' في مشروع تنزيل">﴿'+ar(v.n)+'﴾</a>';}).join(" ");
       var groups=d.groups.map(function(g){return '<div class="group"><b>'+(g.first===g.last?'الآية '+ar(g.first):'الآيات '+ar(g.first)+'–'+ar(g.last))+'</b><span class="st">الإعراب '+pill(g.irab.status)+'</span><span class="st">الغريب '+pill(g.gloss.status)+'</span></div>';}).join("");

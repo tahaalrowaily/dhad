@@ -51,7 +51,7 @@
 <header class="top"></header>
 <script src="/nav.js"></script>
 
-<main class="wrap" id="main"><p class="empty">جارٍ التحميل…</p></main>
+<main class="wrap" id="main"><p class="empty loading">جارٍ التحميل…</p></main>
 
 <script>
 (function(){
@@ -71,7 +71,7 @@
 
   if(!book){
     // Every book, oldest author first, with how far its parts have come; a filter for the long list.
-    fetch("/api/books?summary").then(function(r){return r.json();}).then(function(d){
+    dhadGet("/api/books?summary",function(d){
       var books=(d.books||[]).sort(function(a,b){return year(a.id)-year(b.id)||a.title.localeCompare(b.title,"ar");});
       main.innerHTML='<div class="head">'+crumbs()+'<h1>الكتب</h1><p class="muted">'+ar(books.length)+' كتاباً من التراث مقسّمة أجزاءً. في كل جزء تُعلَّم الآيات وأبيات الشعر المقتبسة، وكل علامة مطابقة لمصدرها حرفاً بحرف. البحث الآلي وجد الاقتباسات الحرفية، والوكلاء يكملون ما فاته.</p>'+
         '<input class="filter" id="f" type="search" placeholder="اسم الكتاب أو المؤلف…" aria-label="ابحث في الكتب"></div><ul class="list" id="l"></ul>';
@@ -81,7 +81,7 @@
           return '<li><a href="/books.html?b='+encodeURIComponent(b.id)+'"><b>'+esc(b.title)+'</b><span class="n">'+count(b.parts,PARTS)+'<br>'+ar(b.baseline)+' اقتباساً معلَّماً</span><span class="who">'+esc(b.author)+(died(b.id)?"، "+died(b.id):"")+"، "+ar(Math.round(b.words/1000))+' ألف كلمة</span><span class="prog" title="اكتمل '+ar(b.done)+'"><i style="width:'+Math.max(b.done?1:0,pct)+'%"></i></span></a></li>';
         }).join("")||'<p class="empty">لا كتاب بهذا الاسم.</p>';};
       draw("");document.getElementById("f").addEventListener("input",function(e){draw(e.target.value);});
-    }).catch(function(){main.innerHTML='<p class="empty">تعذّر تحميل الكتب. حاول مرة أخرى.</p>';});
+    },function(){main.innerHTML='<p class="empty">تعذّر تحميل الكتب. أعد تحميل الصفحة بعد قليل.</p>';});
     return;
   }
 

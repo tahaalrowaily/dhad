@@ -37,7 +37,7 @@
   var box = document.createElement("section");
   box.className = "agents wrap";
   box.setAttribute("aria-label", "الوكلاء وهذا العمل");
-  box.innerHTML = "<h2>الوكلاء وهذا العمل</h2><p class=\"muted\">جارٍ التحميل…</p>";
+  box.innerHTML = "<h2>الوكلاء وهذا العمل</h2><p class=\"muted loading\">جارٍ التحميل…</p>";
   main.after(box); // beside main: some pages redraw main once their data arrives
 
   var LEVEL = { single: ["عمل وكيل واحد", "single"], confirmed: ["أكّده وكيلان", "confirmed"], trusted: ["موثوق", "trusted"] };

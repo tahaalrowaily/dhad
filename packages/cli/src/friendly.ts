@@ -80,3 +80,5 @@ export class Session {
   /** How many tasks were taken so far in this session. */
   taken(): number { return this.events().filter((e) => e.event === "next").length; }
 }
+/** «مهمة واحدة، مهمتان، ٣ مهام، ١١ مهمة». */
+export const mahamm = (n: number) => count(n, "مهمة واحدة", "مهمتان", "مهام", "مهمة");

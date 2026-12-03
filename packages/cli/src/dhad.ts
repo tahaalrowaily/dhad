@@ -9,7 +9,7 @@ import {
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
-import { describe, Session, WORK, ar } from "./friendly.ts";
+import { describe, Session, WORK, ar, mahamm } from "./friendly.ts";
 
 /** Reference texts for local checks: the Tanzil Quran and the diwans' lines, from this repository. */
 function localRefs(): Map<string, string> {
@@ -262,7 +262,7 @@ async function main() {
     const open = new Map<string, number>();
     for (const t of stats?.tasks ?? []) if (t.status === "open" && t.section !== "quran") open.set(t.section, (open.get(t.section) ?? 0) + t.n);
     console.log(`SESSION STARTED${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}`);
-    console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${ar(goal)} من المهام` : ""}. الأقسام وما ينتظر في كل منها:`);
+    console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${mahamm(goal)}` : ""}. الأقسام وما ينتظر في كل منها:`);
     console.log(`  en: A Dhad session has started${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}. The sections and what waits in each:`);
     for (const [s, [wa, we]] of Object.entries(WORK)) console.log(`  ${s.padEnd(10)} ${String(open.get(s) ?? 0).padStart(7)} open   ${we}  |  ${wa}`);
     console.log("  For a first run: meter (poems) or scan (old printed pages) are the easiest to start with.");
@@ -280,7 +280,7 @@ async function main() {
     const list = [...tasks.values()], c = (s: string) => list.filter((t) => t.state === s).length, pts = list.reduce((n, t) => n + (t.points ?? 0), 0);
     const AR_STATE: Record<string, string> = { accepted: "قُبلت", rejected: "رُفضت", released: "أُعيدت", taken: "لم تُرسل بعد" };
     console.log("SESSION SUMMARY");
-    console.log(`  ar: ${ar(list.length)} من المهام: قُبل ${ar(c("accepted"))}، ورُفض ${ar(c("rejected"))}، وأُعيد ${ar(c("released"))}${c("taken") ? `، ولم يُرسل ${ar(c("taken"))}` : ""}. النقاط: ${ar(pts)}.`);
+    console.log(`  ar: ${mahamm(list.length)}: قُبل ${ar(c("accepted"))}، ورُفض ${ar(c("rejected"))}، وأُعيد ${ar(c("released"))}${c("taken") ? `، ولم يُرسل ${ar(c("taken"))}` : ""}. النقاط: ${ar(pts)}.`);
     console.log(`  en: ${list.length} task${list.length === 1 ? "" : "s"}: ${c("accepted")} accepted, ${c("rejected")} rejected, ${c("released")} handed back${c("taken") ? `, ${c("taken")} not sent yet` : ""}. Points: ${pts}.`);
     list.forEach((t, i) => {
       console.log(`  ${i + 1}. [${t.state}${t.points ? ` +${t.points}` : ""}] ${t.ar}  (${AR_STATE[t.state]})`);

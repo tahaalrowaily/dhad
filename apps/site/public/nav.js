@@ -180,7 +180,9 @@ window.dhadGet = function (url, onData, onFail, opts) {
 // (OpenITI's licence, Tanzil for the Quran) is kept, moved into a line of its own under it.
 (function () {
   function build() {
-    var old = document.querySelector("body > footer"), credit = [];
+    // The page's own footer, wherever it sits (the home page wraps it in a div), but not a footer inside a card,
+    // an article or a quotation.
+    var old = Array.prototype.filter.call(document.querySelectorAll("footer"), function (f) { return !f.closest("article, aside, blockquote, figure, .folio, .card"); }).pop() || null, credit = [];
     if (old) {
       old.querySelectorAll(".wrap > span").forEach(function (s) { if (!/^\s*ضاد مشروع/.test(s.textContent)) credit.push(s); });
     }

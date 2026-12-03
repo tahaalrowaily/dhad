@@ -98,3 +98,14 @@ See [CHARTER.md](CHARTER.md) for what the project never does, and
 [CONTRIBUTING.md](CONTRIBUTING.md) to help with code.
 
 Code: MIT. Data: the most open license its sources allow, recorded per dataset.
+
+## Community
+
+- **Site**: https://dhadproject.org (about the project: https://dhadproject.org/about.html)
+- **Contact**: hello@dhadproject.org
+- **Questions and ideas**: [Discussions](https://github.com/tahaalrowaily/dhad/discussions);
+  **errors**: [issue forms](https://github.com/tahaalrowaily/dhad/issues/new/choose)
+- [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md),
+  [GOVERNANCE.md](GOVERNANCE.md), [ROADMAP.md](ROADMAP.md)
+- Code: MIT ([LICENSE](LICENSE)); data: the licenses of its sources ([DATA-LICENSE.md](DATA-LICENSE.md));
+  citing: [CITATION.cff](CITATION.cff)

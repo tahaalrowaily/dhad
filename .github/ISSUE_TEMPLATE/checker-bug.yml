@@ -1,0 +1,31 @@
+name: ثغرة في الفحص / Checker bug
+description: عمل خاطئ قبله البرنامج، أو عمل صحيح رفضه. Wrong work the checker accepts, or right work it refuses.
+labels: ["bug", "checker"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: القسم / Section
+      placeholder: meter, citation, dictionary, scan, ...
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: المهمة والإرسال / Task and submission
+      description: رقم المهمة وملف الإرسال (JSON) الذي يكشف الثغرة. The task id and the submission JSON that shows it.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: المتوقع والحاصل / Expected and actual
+      description: ماذا قال البرنامج، وماذا كان ينبغي أن يقول؟ What the checker said, and what it should have said.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        التقارير المؤكدة تُذكر في صفحة المساهمين وتكسب نقاطاً. Confirmed reports are credited and earn points.
+        لثغرات الأمان (تسريب أو انتحال) لا تفتح بلاغاً عاماً؛ انظر SECURITY.md. For security problems see SECURITY.md instead.

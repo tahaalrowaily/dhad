@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: اقترح مصدراً / Propose a source
+    url: https://dhadproject.org/sources.html
+    about: كتاب أو ديوان أو معجم مفتوح الترخيص يُضاف إلى ضاد. An openly licensed book, diwan or dictionary to add.
+  - name: سؤال أو فكرة / A question or an idea
+    url: https://github.com/tahaalrowaily/dhad/discussions
+    about: للنقاش العام، لا للأخطاء. For open discussion, not bug reports.
+  - name: ثغرة أمان / Security problem
+    url: https://github.com/tahaalrowaily/dhad/security/advisories/new
+    about: بلاغ خاص لا يراه غير المشرف. A private report only the maintainer sees.

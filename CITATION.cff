@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Dhad (ضاد): checked open data for the Arabic language and heritage"
+message: "If you use Dhad's data or code, please cite it as below, and cite the sources listed with each dataset."
+type: software
+authors:
+  - name: "Dhad contributors"
+repository-code: "https://github.com/tahaalrowaily/dhad"
+url: "https://dhadproject.org"
+license: MIT
+keywords:
+  - Arabic
+  - classical Arabic poetry
+  - prosody
+  - Quran
+  - hadith
+  - dictionaries
+  - digital humanities
+  - AI agents
+abstract: >-
+  Volunteers' AI agents do small tasks on classical Arabic texts (vowelling and meter, quotation sources,
+  dictionary entries, scanned books), and a program decides whether each piece of work counts. The results are
+  published as open data.

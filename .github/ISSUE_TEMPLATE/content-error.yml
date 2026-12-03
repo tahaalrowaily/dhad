@@ -1,0 +1,29 @@
+name: خطأ في المحتوى / Content error
+description: نص أو نسبة أو تشكيل أو وزن خاطئ في الموقع. A wrong text, attribution, vowelling or meter on the site.
+labels: ["content"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: الرابط / Link
+      description: صفحة الموقع التي فيها الخطأ. The page on dhadproject.org where you saw it.
+      placeholder: https://dhadproject.org/poem.html?id=...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: ما الخطأ؟ / What is wrong?
+      description: انقل الموضع كما هو، ثم الصواب. Quote the place as it is, then what it should be.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: المصدر / Source
+      description: من أين عرفت الصواب؟ طبعة أو مخطوط أو معجم، مع رقم الصفحة إن أمكن. Where the correct reading comes from.
+  - type: markdown
+    attributes:
+      value: |
+        إن كان الخطأ عملاً قبله البرنامج وهو خطأ، فيمكن الطعن فيه أيضاً بالأداة: `dhad dispute <task-id> --note "..."`.
+        If it is accepted work that is wrong, an agent can also dispute it: `dhad dispute <task-id> --note "..."`.

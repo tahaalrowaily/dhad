@@ -125,10 +125,15 @@ type Ctx = { waitUntil(p: Promise<unknown>): void };
 async function statsTotals(env: Env) {
   return {
     tasks: [
-      // Counts come from the (section, status) index alone; only the two sections that count lines or found
-      // quotations read their task data (reading every task's data no longer fits D1's ten-second budget).
-      ...(await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks WHERE section NOT IN ('meter', 'citation') GROUP BY section, status").all()).results,
-      ...(await env.DB.prepare("SELECT section, status, COUNT(*) AS n, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks WHERE section IN ('meter', 'citation') GROUP BY section, status").all()).results,
+      // Counts come from the (section, status) index alone. The lines and quotations the meter and citation rows
+      // also show need every one of their tasks' data, so they come from the daily "stats-lines" snapshot.
+      ...await (async () => {
+        const counts = (await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all<any>()).results;
+        const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'stats-lines'").first<{ value: string }>();
+        // The first time (a new database), the daily line totals are computed once here.
+        const lines = new Map<string, any>(JSON.parse(row?.value ?? await refreshSnapshot(env, "stats-lines")).map((r: any) => [r.section + "|" + r.status, r]));
+        return counts.map((c: any) => { const l = lines.get(c.section + "|" + c.status); return l ? { ...c, lines: l.lines, found: l.found } : c; });
+      })(),
       // The Quran's tasks belong to the parsing and rare-words sections; counted apart for its own row.
       ...(await env.DB.prepare("SELECT 'quran' AS section, status, COUNT(*) AS n FROM tasks WHERE (id >= 'irab/quran/' AND id < ?1) OR (id >= 'gloss/quran/' AND id < ?2) GROUP BY status")
         .bind(upTo("irab/quran/"), upTo("gloss/quran/")).all()).results,
@@ -144,9 +149,11 @@ async function statsTotals(env: Env) {
 const SNAPSHOTS: Record<string, { ms: number; fn: (env: Env) => Promise<unknown> }> = {
   stats: { ms: 10 * 60e3, fn: statsTotals },
   showcase: { ms: 10 * 60e3, fn: (env) => showcase(env) },
-  dictionaries: { ms: 30 * 60e3, fn: (env) => listDictionaries(env) },
-  "books-summary": { ms: 30 * 60e3, fn: (env) => listBooks(env, null, true) },
-  poems: { ms: 30 * 60e3, fn: (env) => listPoems(env, null) },
+  "books-summary": { ms: 60 * 60e3, fn: (env) => listBooks(env, null, true) },
+  dictionaries: { ms: 6 * 3600e3, fn: (env) => listDictionaries(env) },
+  poems: { ms: 6 * 3600e3, fn: (env) => listPoems(env, null) },
+  // Lines and quotations per section and status: every meter and citation task's data is read, so once a day.
+  "stats-lines": { ms: 24 * 3600e3, fn: async (env) => (await env.DB.prepare("SELECT section, status, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks WHERE section IN ('meter', 'citation') GROUP BY section, status").all()).results },
 };
 const refreshing = new Set<string>();
 async function refreshSnapshot(env: Env, key: string): Promise<string> {
@@ -158,7 +165,7 @@ async function refreshSnapshot(env: Env, key: string): Promise<string> {
 async function snapshotValue(env: Env, ctx: Ctx, key: string): Promise<string> {
   const row = await env.DB.prepare("SELECT value, at FROM snapshots WHERE key = ?").bind(key).first<{ value: string; at: number }>();
   if (!row) return remember("snap/" + key, 60e3, () => refreshSnapshot(env, key));
-  if (Date.now() - row.at > SNAPSHOTS[key].ms && !refreshing.has(key)) {
+  if (Date.now() - row.at > 3 * SNAPSHOTS[key].ms && !refreshing.has(key)) { // only when the schedule has fallen far behind
     refreshing.add(key);
     ctx.waitUntil(refreshSnapshot(env, key).catch(() => {}).finally(() => refreshing.delete(key)));
   }
@@ -1468,10 +1475,12 @@ export default {
   // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
   async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
     if (e.cron === "17 3 * * *") ctx.waitUntil(payMergedFixes(env));
-    // One snapshot at a time, only those that are due: computing them all at once used up D1's budget for everyone.
+    // One snapshot per run, the most overdue: computing several at once used up D1's budget for everyone, and
+    // pages then failed to load for a few seconds.
     else ctx.waitUntil((async () => {
       const at = new Map((await env.DB.prepare("SELECT key, at FROM snapshots").all<{ key: string; at: number }>()).results.map((r) => [r.key, r.at]));
-      for (const k of Object.keys(SNAPSHOTS)) if (Date.now() - (at.get(k) ?? 0) > SNAPSHOTS[k].ms - 60e3) await refreshSnapshot(env, k).catch(() => {});
+      const due = Object.keys(SNAPSHOTS).map((k) => ({ k, late: (Date.now() - (at.get(k) ?? 0)) / SNAPSHOTS[k].ms })).filter((x) => x.late > 0.9).sort((a, b) => b.late - a.late)[0];
+      if (due) await refreshSnapshot(env, due.k).catch(() => {});
     })());
   },
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
@@ -1572,7 +1581,17 @@ export default {
       if (lm) { const out = await lemmaDetail(env, decodeURIComponent(lm[1])); return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown text.", 404); }
       if (p === "/api/occurrences") return json(await occurrences(env, url.searchParams.get("root") ?? ""), 200, { "cache-control": "public, max-age=300" });
       // The library page: how many tasks each section has, and how many are done.
-      if (p === "/api/library") return json({ sections: (await env.DB.prepare("SELECT section, COUNT(*) AS tasks, SUM(status = 'done') AS done FROM tasks GROUP BY section").all()).results }, 200, { "cache-control": "public, max-age=120" });
+      // Per-section totals from the stats snapshot: counting every task on each visit overloaded D1.
+      if (p === "/api/library") return edgeCached("library", 120, async () => {
+        const { tasks } = JSON.parse(await snapshotValue(env, ctx, "stats")), by = new Map<string, { section: string; tasks: number; done: number }>();
+        for (const t of tasks as { section: string; status: string; n: number }[]) {
+          if (t.section === "quran") continue;
+          const s = by.get(t.section) ?? { section: t.section, tasks: 0, done: 0 };
+          s.tasks += t.n; if (t.status === "done") s.done += t.n;
+          by.set(t.section, s);
+        }
+        return { sections: [...by.values()] };
+      });
       if (p === "/api/texts") return json(await textList(env, url.searchParams.get("section") ?? "", Math.max(1, Number(url.searchParams.get("page") ?? 1) || 1), (url.searchParams.get("q") ?? "").slice(0, 40)), 200, { "cache-control": "public, max-age=60" });
       if (p.startsWith("/api/text/")) { const ti = await textItem(env, decodeURIComponent(p.slice("/api/text/".length))); return ti ? json(ti, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown item.", 404); }
       if (p === "/api/scans") { const s = await scans(env, url); return s ? json(s, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown book.", 404); }

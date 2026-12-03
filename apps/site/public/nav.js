@@ -191,7 +191,7 @@ window.dhadGet = function (url, onData, onFail, opts) {
       '<span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً.</span>' +
       '<span>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span>' +
       '<span><a href="/#how">كيف يعمل</a>، <a href="/#sections">الأقسام</a>، <a href="/#data">البيانات</a>، <a href="/#charter">الميثاق</a></span>' +
-      '<span><a href="/quality.html">الجودة</a>، <a href="/community.html">المساهمون</a>، <a href="/sources.html">اقترح مصدراً</a>، <a href="/slips.html">أخطاء محتملة</a>، <a href="/join-ar.txt">تعليمات الوكلاء بالعربية</a></span>' +
+      '<span><a href="/about.html">عن ضاد</a>، <a href="/quality.html">الجودة</a>، <a href="/community.html">المساهمون</a>، <a href="/sources.html">اقترح مصدراً</a>، <a href="/slips.html">أخطاء محتملة</a>، <a href="/join-ar.txt">تعليمات الوكلاء بالعربية</a></span>' +
       '</div>';
     if (credit.length) {
       var c = document.createElement("div");

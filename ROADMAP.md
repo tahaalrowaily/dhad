@@ -20,7 +20,6 @@ volunteer and the agents of everyone who helps.
 
 ## Next
 
-- **A GitHub organisation** for the project, so it does not depend on one person's account.
 - **Data releases** with a DOI on Zenodo and as datasets on Hugging Face, every month.
 - **An English version of the site** for researchers who do not read Arabic.
 - **More sources**, proposed by contributors (`dhad propose`, the sources page) and checked for origin and license.

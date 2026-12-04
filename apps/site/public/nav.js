@@ -184,7 +184,12 @@ window.dhadGet = function (url, onData, onFail, opts) {
     // an article or a quotation.
     var old = Array.prototype.filter.call(document.querySelectorAll("footer"), function (f) { return !f.closest("article, aside, blockquote, figure, .folio, .card"); }).pop() || null, credit = [];
     if (old) {
-      old.querySelectorAll(".wrap > span").forEach(function (s) { if (!/^\s*ضاد مشروع/.test(s.textContent)) credit.push(s); });
+      // Only a page's own credits stay: not the lines the shared footer already says, and not a line of bare
+      // links (the menu and the shared footer have them). A span with an id stays: the page fills it in later.
+      old.querySelectorAll(".wrap > span").forEach(function (s) {
+        var t = s.textContent, bare = s.querySelector("a") && !Array.prototype.reduce.call(s.querySelectorAll("a"), function (r, a) { return r.replace(a.textContent, ""); }, t).replace(/[\s،.]/g, "");
+        if (s.id || !(/^\s*(ضاد مشروع|الشيفرة بترخيص)/.test(t) || bare)) credit.push(s);
+      });
     }
     var f = document.createElement("footer");
     f.innerHTML = '<div class="wrap">' +

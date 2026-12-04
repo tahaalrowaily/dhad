@@ -1,0 +1,50 @@
+name: uptime
+
+# Every 15 minutes: is the site up (home page, API, database, texts on GitHub)? When it is down, an issue
+# labelled "outage" is opened and assigned to the maintainer, so GitHub sends an email. One issue per outage:
+# while it is open nothing more is posted, and it is closed with a note when every check passes again.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the site
+        id: check
+        run: |
+          set +e
+          node tools/uptime.ts --out report.md
+          echo "down=$?" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open an outage issue, or close it once the site is back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOWN: ${{ steps.check.outputs.down }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label outage --state open --json number --jq '.[0].number // empty')
+          if [ "$DOWN" != "0" ]; then
+            if [ -z "$open" ]; then
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "The site is down" --label outage \
+                --assignee "$GITHUB_REPOSITORY_OWNER" --body-file report.md
+            else
+              echo "Outage issue #$open is already open"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "$(cat report.md) The site is back."
+          fi

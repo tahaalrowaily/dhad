@@ -80,12 +80,16 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
 // kept in the edge cache for good (packs never change), and the latest few stay in this Worker's memory.
 let packUrls: Map<number, string> | null = null;
 const packMemo = new Map<number, Promise<Uint8Array>>();
-async function packBytes(env: Env, id: number): Promise<Uint8Array> {
-  const memo = packMemo.get(id);
-  if (memo) { packMemo.delete(id); packMemo.set(id, memo); return memo; }
+async function packUrl(env: Env, id: number): Promise<string> {
   if (!packUrls?.has(id)) packUrls = new Map((await env.DB.prepare("SELECT id, url FROM packs").all<{ id: number; url: string }>()).results.map((r) => [r.id, r.url]));
   const url = packUrls.get(id);
   if (!url) throw new Error(`no pack ${id}`);
+  return url;
+}
+async function packBytes(env: Env, id: number): Promise<Uint8Array> {
+  const memo = packMemo.get(id);
+  if (memo) { packMemo.delete(id); packMemo.set(id, memo); return memo; }
+  const url = await packUrl(env, id);
   const load = (async () => {
     const cache = (globalThis as any).caches?.default as { match(r: Request): Promise<Response | undefined>; put(r: Request, res: Response): Promise<void> } | undefined;
     const key = new Request(url);
@@ -185,7 +189,35 @@ async function edgeCached(key: string, seconds: number, fn: () => Promise<unknow
 }
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
-  return fullTask(JSON.parse(payload), async (r) => utf8.decode((await packBytes(env, r.pack)).subarray(r.start, r.start + r.length)));
+  return fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
+}
+
+/**
+ * A few bytes of a pack. A pack this Worker already holds is sliced; otherwise the edge cache is asked for
+ * just that range, so showing a short text does not pull a whole 4 MB pack into a fresh Worker. When the
+ * pack is not in the edge cache yet, the whole pack is loaded once (and cached), as before.
+ */
+async function packSlice(env: Env, id: number, start: number, length: number): Promise<Uint8Array> {
+  const memo = packMemo.get(id);
+  if (memo) return (await memo).subarray(start, start + length);
+  const cache = (globalThis as any).caches?.default as { match(r: Request): Promise<Response | undefined> } | undefined;
+  if (cache && length > 0) {
+    const url = await packUrl(env, id);
+    const hit = await cache.match(new Request(url, { headers: { range: `bytes=${start}-${start + length - 1}` } })).catch(() => undefined);
+    if (hit?.status === 206) {
+      const b = new Uint8Array(await hit.arrayBuffer());
+      if (b.length === length) return b;
+      console.log(`pack ${id}: range answer of ${b.length} bytes, wanted ${length}`);
+    } else if (hit?.ok) {
+      // The cache answered with the whole pack: keep it, as packBytes would.
+      console.log(`pack ${id}: the cache ignored the range`);
+      const whole = new Uint8Array(await hit.arrayBuffer());
+      if (!packMemo.has(id)) { packMemo.set(id, Promise.resolve(whole)); while (packMemo.size > 8) packMemo.delete(packMemo.keys().next().value!); }
+      return whole.subarray(start, start + length);
+    }
+  }
+  console.log(`pack ${id}: not in the edge cache here, loading it whole`);
+  return (await packBytes(env, id)).subarray(start, start + length);
 }
 
 /** Return tasks whose leases ran out to the open pool. */
@@ -1002,24 +1034,35 @@ async function lookup(env: Env, raw: string) {
   const w = fold(raw.split(/\s+/)[0] ?? "");
   if (w.length < 2) return { word: raw, entries: [] };
   const forms = new Set<string>([w]);
-  for (const f of [...forms]) for (const p of ["وال", "بال", "فال", "لل", "ال", "و", "ف", "ب"]) if (f.startsWith(p) && f.length - p.length >= 2) forms.add(f.slice(p.length));
-  for (const f of [...forms]) for (const s of ["ات", "ون", "ين", "ة", "ه"]) if (f.endsWith(s) && f.length - s.length >= 2) forms.add(f.slice(0, -s.length));
+  // Twice, so stacked additions come off too («وبالقلم»: و, then بال).
+  for (let pass = 0; pass < 2; pass++) for (const f of [...forms]) for (const p of ["وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ك", "ل"]) if (f.startsWith(p) && f.length - p.length >= 2) forms.add(f.slice(p.length));
+  for (const f of [...forms]) for (const s of ["ات", "ون", "ين", "ان", "اء", "ها", "هم", "ة", "ه"]) if (f.endsWith(s) && f.length - s.length >= 2) forms.add(f.slice(0, -s.length));
+  // The م of participles and places (مكتوب، مكتب، مجلس), the present prefixes (يكتب، تكتب) and the أ of
+  // plurals (أشجار), on longer words.
+  for (const f of [...forms]) if (f.length >= 4) for (const p of ["م", "ي", "ت", "ن", "ء"]) if (f.startsWith(p)) forms.add(f.slice(1));
   // Patterns with a long vowel inside (كتاب، كبير، رسول) drop it to give the root.
   for (const f of [...forms]) if (f.length >= 4) for (let k = 1; k < f.length - 1; k++) if ("اوي".includes(f[k])) forms.add(f.slice(0, k) + f.slice(k + 1));
   // Doubled roots are written with two letters («مد» for مدد).
   for (const f of [...forms]) if (f.length === 2) forms.add(f + f[1]);
-  const roots = await remember("dict-roots", 10 * 60_000, async () => (await env.DB.prepare("SELECT task_id, base, root FROM dict_index WHERE part IS NULL OR part = 1").all<{ task_id: string; base: string; root: string }>()).results);
-  const hits = roots.filter((r) => forms.has(fold(r.root)));
-  const entries = [];
-  for (const h of hits.slice(0, 8)) {
-    const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(h.task_id).first<{ payload: string }>();
-    const full = row ? await hydrate(env, row.payload) : null, t = full ? { text: String(full.text ?? "").slice(0, 220), dict: full.dictionary?.title } : null;
+  // dict_index.root_key is the root folded the same way (migration 0020), so this is one indexed read.
+  // The forms were made in order of how much was taken off: the closest guess's entries come first.
+  const keys = [...forms].slice(0, 90);
+  const hits = (await env.DB.prepare(`SELECT task_id, base, root FROM dict_index WHERE root_key IN (${keys.map(() => "?").join(", ")}) AND (part IS NULL OR part = 1) ORDER BY instr(?, '|' || root_key || '|'), rowid LIMIT 8`)
+    .bind(...keys, "|" + keys.join("|") + "|").all<{ task_id: string; base: string; root: string }>()).results;
+  if (!hits.length) return { word: raw, entries: [], occurrences: [] };
+  // The entries' texts and where the root occurs in the tagged diwans, all at once.
+  const [rows, occ] = await Promise.all([
+    env.DB.prepare(`SELECT id, payload FROM tasks WHERE id IN (${hits.map(() => "?").join(", ")})`).bind(...hits.map((h) => h.task_id)).all<{ id: string; payload: string }>(),
+    occurrences(env, hits[0].root),
+  ]);
+  const payloads = new Map(rows.results.map((r) => [r.id, r.payload]));
+  const entries = await Promise.all(hits.map(async (h) => {
+    const p = payloads.get(h.task_id), full = p ? await hydrate(env, p) : null;
+    const t = full ? { text: String(full.text ?? "").slice(0, 220), dict: full.dictionary?.title } : null;
     // The text after the root's own line («# بثأ ]», «| أب د»).
-    entries.push({ id: h.task_id, root: h.root, dictionary: t?.dict ?? h.base, text: plainText((t?.text ?? "").replace(/^\|[^\n]*\n/, "")).replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") });
-  }
-  // Where the root occurs in the tagged diwans.
-  const occ = hits.length ? (await occurrences(env, hits[0].root)).occurrences.slice(0, 6) : [];
-  return { word: raw, entries, occurrences: occ };
+    return { id: h.task_id, root: h.root, dictionary: t?.dict ?? h.base, text: plainText((t?.text ?? "").replace(/^\|[^\n]*\n/, "")).replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") };
+  }));
+  return { word: raw, entries, occurrences: occ.occurrences.slice(0, 6) };
 }
 
 /** What earlier owners found for a word-engine task: form keys, and any class they recorded. */

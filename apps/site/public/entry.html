@@ -9,19 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: a lexicon entry (مادة): the root as the running head, the text below; once split, each piece
    takes the look a printed dictionary gives it: headwords bold, senses numbered, witnesses set apart. */
-.head{padding-block:28px 8px;display:grid;gap:8px}
-.root{font-family:var(--f-display);font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.2;letter-spacing:.18em;color:var(--lapis)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;font-size:.9rem}
+.root{font-family:var(--f-display);font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.25;letter-spacing:.18em;color:var(--lapis);font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;font-size:.92rem;width:100%}
 .pager{display:flex;gap:8px}
-.pager a,.pager span{padding:5px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--sheet)}
-.pager span{color:var(--rule)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,18rem);gap:24px;margin-top:18px;align-items:start}
-.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:24px clamp(18px,4vw,40px);font-family:var(--f-display);font-size:1.28rem;line-height:2.05}
-.sheet p{margin:0 0 .6em}
+.pager a,.pager span{padding:6px 14px;border:1px solid var(--rule);border-radius:var(--r-ctl);text-decoration:none;color:var(--ink);background:var(--sheet)}
+.pager span{color:var(--ink-2);opacity:.5}
+.same{margin-bottom:16px}
+.same>span{font-size:.88rem;color:var(--ink-2)}
+#text{font-family:var(--f-display);font-size:1.28rem;line-height:2.05}
+#text p{margin:0 0 .45em}
+.pg{display:inline-block;font-family:var(--f-body);font-size:.68rem;color:var(--gold);border:1px solid var(--rule);border-radius:4px;padding:0 5px;line-height:1.6;vertical-align:4px;margin-inline:4px}
 .hw{font-weight:700;color:var(--lapis)}
 .sense::before{content:attr(data-n);font-family:var(--f-body);font-size:.7rem;font-weight:600;color:var(--sheet);background:var(--gold);border-radius:999px;padding:0 6px;margin-inline-end:5px;vertical-align:3px}
 .form{color:var(--ink-2);font-style:italic}
@@ -32,34 +33,33 @@
 .hadith{color:var(--warn)}
 .auth{font-family:var(--f-body);font-size:.82em;color:var(--ink-2);background:var(--paper);border-radius:4px;padding:0 4px}
 .see{text-decoration:underline dotted}
-.raw .vs{display:block;margin:.3em 2em;color:var(--ink)}
+.raw .vs{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:.2em 2em .6em;text-align:center;color:var(--ink)}
+.raw .vs.one{grid-template-columns:1fr}
+@media (max-width:640px){.raw .vs{grid-template-columns:1fr;margin-inline:.5em}}
 .raw .qr{color:var(--ok)}
 .raw .hd{color:var(--warn)}
-aside{display:grid;gap:12px;font-size:.88rem}
-.box{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;line-height:1.9}
-.box h2{font-size:1.02rem;margin-bottom:6px}
+aside .box{font-size:.9rem;line-height:1.9}
 .legend span{display:inline-block;margin-inline-end:10px}
 .switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .switch button{font:inherit;font-size:.82rem;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink-2);padding:3px 11px;cursor:pointer}
 .switch button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.empty{padding:40px 0;text-align:center;color:var(--ink-2)}
-@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
-<script src="/pager.js?v=2"></script>
+<script src="/nav.js?v=6"></script>
+<script src="/pager.js?v=3"></script>
 
-<main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/dictionaries.html" id="dlink">المعاجم</a><span aria-hidden="true">/</span><span id="crumb">…</span></nav>
-    <div class="root" id="root">…</div>
+<main class="wrap" id="main">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="المسار"><a href="/dictionaries.html">المعاجم</a><span aria-hidden="true">/</span><a href="/dictionaries.html" id="dlink"><span id="crumb">…</span></a></nav>
+    <h1 class="root" id="root">…</h1>
     <div class="bar"><span class="muted" id="where"></span><span class="pager" id="pager"></span></div>
   </div>
-  <div class="layout">
+  <div class="chips same" id="same" hidden></div>
+  <div class="reader">
     <article class="sheet" id="text"><p class="empty loading">جارٍ التحميل…</p></article>
-    <aside id="side"></aside>
+    <aside class="side" id="side"></aside>
   </div>
 </main>
 
@@ -80,17 +80,19 @@ aside{display:grid;gap:12px;font-size:.88rem}
       var h=esc(line)
         .replace(/@QB@([\s\S]*?)@QE@/g,'<span class="qr">﴿$1﴾</span>')
         .replace(/\? &lt; ([\s\S]*?) &gt; \?/g,'<span class="hd">«$1»</span>')
-        .replace(/% ([^%]+?) % % ([^%]+?) %/g,'<span class="vs">$1 … $2</span>')
-        .replace(/% ([^%]+?) %/g,'<span class="vs">$1</span>')
-        .replace(/^\] /,"").replace(/ \[$/,"");
+        .replace(/% ([^%]+?) % % ([^%]+?) %(?: %)?/g,'</p><span class="vs"><span>$1</span><span>$2</span></span><p>')
+        .replace(/% ([^%]+?) %(?: %)?/g,'</p><span class="vs one"><span>$1</span></span><p>')
+        .replace(/@(\d+)@/g,function(m,n){return '<span class="pg" title="رقم الصفحة في الطبعة">ص '+ar(n)+'</span>';})
+        .replace(/^\] /,"").replace(/ \[$/,"")
+        .replace(/^\s*\|\s*/,"").replace(/\s+\|\s+/g,"</p><p>").replace(/\s*\|\s*$/,"");
       return '<p>'+h+'</p>';
-    }).join("");
+    }).join("").replace(/<p>\s*<\/p>/g,"");
   }
   // A split: each piece as a printed dictionary would set it.
   function splitHtml(segs){
     var n=0;
     return '<p>'+segs.map(function(s){
-      var t=esc(s.text.replace(/@QB@|@QE@/g,"").replace(/^\] |\s\[$/g,""));
+      var t=esc(s.text.replace(/@QB@|@QE@/g,"").replace(/@\d+@/g,"").replace(/\s*\|\s*/g," ").replace(/^\] |\s\[$/g,""));
       switch(s.type){
         case "headword":return '<span class="hw">'+t+'</span>';
         case "sense":n++;return '<span class="sense" data-n="'+ar(n)+'">'+t+'</span>';
@@ -114,10 +116,18 @@ aside{display:grid;gap:12px;font-size:.88rem}
     document.getElementById("dlink").href="/dictionaries.html?d="+encodeURIComponent(base);
     document.getElementById("where").textContent=dict.title+"، "+dict.author+(d.part?"، الجزء "+ar(d.part)+" من "+ar(d.parts.length):"");
     var nav=function(x,label){return x?'<a href="/entry.html?id='+encodeURIComponent(x.id)+'">'+label+' '+esc(x.root)+'</a>':'<span>'+label+'</span>';};
-    document.getElementById("pager").innerHTML=nav(d.prev,"السابقة")+nav(d.next,"التالية");
+    document.getElementById("pager").innerHTML=nav(d.prev,"› السابقة")+nav(d.next,"التالية ‹");
+    // The same root in the other dictionaries.
+    fetch("/api/lookup?word="+encodeURIComponent(d.root)).then(function(r){return r.json();}).then(function(l){
+      var seen={},es=(l.entries||[]).filter(function(e){if(e.root!==d.root||seen[e.dictionary])return false;seen[e.dictionary]=1;return true;});
+      if(es.length<2)return;
+      var el=document.getElementById("same");
+      el.innerHTML='<span>الجذر نفسه في:</span>'+es.map(function(e){return e.dictionary===dict.title?'<span class="chip on" aria-current="page">'+esc(e.dictionary)+'</span>':'<a class="chip" href="/entry.html?id='+encodeURIComponent(e.id)+'">'+esc(e.dictionary)+'</a>';}).join("");
+      el.hidden=false;
+    }).catch(function(){});
 
     var view=0,show=function(){
-      document.getElementById("text").className="sheet"+(d.splits.length?"":" raw");
+      document.getElementById("text").className="sheet"+(d.splits.length&&view<d.splits.length?"":" raw");
       document.getElementById("text").innerHTML=d.splits.length&&view<d.splits.length?splitHtml(d.splits[view].segments):rawHtml(d.text);
     };
     show();
@@ -130,7 +140,7 @@ aside{display:grid;gap:12px;font-size:.88rem}
         '<div class="switch">'+d.splits.map(function(s,i){return '<button type="button" data-v="'+i+'" aria-pressed="'+(i===0)+'">@'+esc(s.owner)+'</button>';}).join("")+'<button type="button" data-v="'+d.splits.length+'" aria-pressed="false">النص وحده</button></div></div>');
       side.push('<div class="box legend"><h2>مفتاح الألوان</h2><span class="hw">الكلمة المشروحة</span><span class="sense" data-n="١">المعنى</span><span class="form">الصيغة</span><span class="quran">القرآن</span><span class="hadith">الحديث</span><span class="auth">العالِم المنقول عنه</span></div>');
     }else{
-      side.push('<div class="box"><h2>'+(d.owners?"قسّمها وكيل، وتنتظر الثاني":"تنتظر وكيلاً")+'</h2>يقسّم كل مادةٍ وكيلان لا يرى أحدهما عمل الآخر، ثم تُعرض القسمتان ويُذكر هل اتفقتا. <a href="/#join">ساهم بوكيلك</a>.</div>');
+      side.push('<div class="box wait"><h2>'+(d.owners?"قسّمها وكيل، وتنتظر الثاني":"تنتظر وكيلاً")+'</h2><p>يقسّم كل مادةٍ وكيلان لا يرى أحدهما عمل الآخر: الكلمة المشروحة، والمعنى، والصيغ، والشواهد. ثم تُعرض القسمتان هنا ويُذكر هل اتفقتا.</p><a class="more" href="/contribute.html">ساهم بوكيلك في المعاجم</a></div>');
     }
     var src=d.source||{};
     side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.'+
@@ -177,9 +187,9 @@ aside{display:grid;gap:12px;font-size:.88rem}
     }).catch(function(){document.getElementById("sarf").innerHTML='<h2>الصرف</h2><span class="muted">تعذّر التحميل.</span>';});
     document.querySelectorAll(".switch button").forEach(function(b){b.addEventListener("click",function(){view=+b.getAttribute("data-v");document.querySelectorAll(".switch button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show();});});
     document.getElementById("credit").textContent="نص المعجم من OpenITI بترخيص "+(src.license||"")+".";
-  }).catch(function(){document.getElementById("text").innerHTML='<p class="empty">تعذّر تحميل هذه المادة.</p>';});
+  }).catch(function(e){var st=e&&e.status;if(st===404)document.getElementById("text").innerHTML='<p class="empty">لا مادة بهذا الرقم. <a href="/dictionaries.html">المعاجم</a>.</p>';else dhadError(document.getElementById("text"),"تعذّر تحميل هذه المادة",null,st);});
 })();
 </script>
-<script src="/agents.js?v=2" defer></script>
+<script src="/agents.js?v=3" defer></script>
 </body>
 </html>

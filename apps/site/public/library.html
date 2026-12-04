@@ -4,98 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المكتبة | ضاد</title>
-<meta name="description" content="فهرس مكتبة ضاد: كل ديوان وكتاب ومعجم ومطبوع مصوّر فيها، يُبحث فيه بالاسم ويُتصفّح بالعصر والنوع.">
+<meta name="description" content="فهرس مكتبة ضاد: كل ديوان وكتاب ومعجم ومطبوع مصوّر فيها، يُبحث فيه بالاسم ويُتصفّح بالرف والعصر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
-/* Layout: a library's card catalogue (فهرس المكتبة): one search over every work, then two rows of index
-   tabs (the kind of work, the age it comes from), then the works themselves in the order of their authors' deaths. */
-.head{padding-block:28px 6px;display:grid;gap:8px}
-.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
-.total{color:var(--ink-2);font-size:.92rem}
-.find{display:block;position:relative;margin-top:14px}
-.find input{width:100%;box-sizing:border-box;font:inherit;font-size:1.08rem;padding:14px 46px 14px 16px;border:1.5px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink)}
-.find input:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis-soft)}
-.find svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
-.also{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem}
+/* The library: shelves first (the kind of work), then the ages as chips, then the works as cards,
+   grouped by the age of their authors' deaths. Scanned prints are a shelf of their own. */
+.lib-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}
+.lib-head>div{display:grid;gap:8px;min-width:0;flex:1 1 380px}
+.find{position:relative;flex:0 1 360px;min-width:min(100%,260px)}
+.find input{width:100%;box-sizing:border-box;font-size:1rem;padding:11px 42px 11px 14px}
+.find svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
+.also{margin-top:10px;font-size:.92rem}
 .also:empty{display:none}
-.also a{color:var(--lapis)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tabs button{font:inherit;font-size:.88rem;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink-2);cursor:pointer;white-space:nowrap}
-.tabs button span{color:var(--ink-2);opacity:.8;margin-inline-start:4px;font-size:.8rem}
-.tabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.tabs button[aria-pressed="true"] span{color:var(--sheet)}
-.tabs button:disabled{opacity:.45;cursor:default}
-.tabs-label{font-size:.78rem;color:var(--ink-2);margin-top:6px}
-@media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tabs::-webkit-scrollbar{display:none}}
-.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding-bottom:8px;border-bottom:1.5px solid var(--gold)}
-.bar .picks{display:flex;gap:8px;flex-wrap:wrap}
-.bar .n{font-size:.9rem;color:var(--ink-2)}
-.bar select{font:inherit;font-size:.85rem;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);padding:4px 8px}
-.era{font-family:var(--f-head);font-size:1.25rem;margin:22px 0 4px;color:var(--gold)}
-.era small{font-family:var(--f-body);font-size:.78rem;color:var(--ink-2);margin-inline-start:8px}
-.works{list-style:none;margin:0;padding:0}
-.works a{display:grid;grid-template-columns:5.5em 1fr auto;gap:2px 12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
-.works a:hover{background:var(--sheet)}
-.works .kind{font-size:.74rem;color:var(--lapis);white-space:nowrap}
-.works .kind.book{color:var(--gold)}.works .kind.dictionary{color:var(--ok)}.works .kind.scan{color:var(--warn)}
-.works b{font-family:var(--f-head);font-size:1.16rem;font-weight:600;line-height:1.5}
-.works .who{grid-column:2;font-size:.85rem;color:var(--ink-2)}
-.works .size{grid-row:1/span 2;grid-column:3;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
-.works mark{background:var(--gold-soft);color:inherit;border-radius:2px}
-@media (max-width:640px){.works a{grid-template-columns:1fr auto}.works .kind{grid-column:1/-1}.works .who{grid-column:1}.works .size{grid-row:auto;grid-column:2;align-self:end}}
-.more{display:block;margin:16px auto 0;font:inherit;padding:8px 18px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--lapis);cursor:pointer}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.empty{padding:28px 0;color:var(--ink-2);text-align:center}
-.other{margin-top:40px}
-.other h2{font-size:1.2rem;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
-.other ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.other a{display:block;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);text-decoration:none;color:var(--ink)}
-.other a b{display:block;font-family:var(--f-head);font-size:1.1rem}
-.other a span{font-size:.85rem;color:var(--ink-2)}
+.shelves{margin-top:22px}
+.shelf:disabled{opacity:.45;cursor:default}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:22px;padding-top:18px}
+.tools .chip:disabled{opacity:.4;cursor:default}
+.sorts{display:flex;gap:4px;align-items:center;font-size:.9rem;color:var(--ink-2)}
+.sorts button{font:inherit;background:none;border:0;padding:4px 8px;border-radius:6px;color:var(--ink-2);cursor:pointer}
+.sorts button[aria-pressed="true"]{color:var(--ink);font-weight:500;background:var(--rule-2)}
+.count{font-size:.9rem;color:var(--ink-2);margin-top:14px}
+.era{margin-top:30px}
+.era h2{color:var(--gold);margin-bottom:14px}
+.era h2 small{font-family:var(--f-body);font-size:.9rem;font-weight:400;color:var(--ink-2);margin-inline-start:8px}
+.work .k{font-size:.76rem;font-weight:500;color:var(--lapis)}
+.work .k.book{color:var(--gold)}.work .k.dictionary{color:var(--ok)}.work .k.scan{color:var(--warn)}
+.work h3{font-family:var(--f-display);font-size:1.18rem;line-height:1.55}
+.work .s{font-size:.8rem;color:var(--ink-2)}
+.work mark{background:var(--gold-soft);color:inherit;border-radius:2px}
+.rest{margin-top:14px;font-size:.92rem;color:var(--ink-2)}
+.rest button{font:inherit;color:var(--lapis);background:none;border:0;padding:0;cursor:pointer;font-weight:500}
+.rest button::after{content:" ‹"}
+.showmore{display:block;margin:22px auto 0}
+.other a b{display:block;font-family:var(--f-head);font-size:1.08rem;color:var(--ink)}
+.other a span{font-size:.88rem;color:var(--ink-2)}
+.other a{text-decoration:none}
+.other a:hover{border-color:var(--ink-2)}
+@media (max-width:720px){
+  .shelves{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;gap:8px}
+  .shelves::-webkit-scrollbar{display:none}
+  .shelf{flex:none;padding:9px 13px}
+  .tools .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;width:calc(100% + 40px)}
+  .tools .chips::-webkit-scrollbar{display:none}
+}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
+<script src="/nav.js?v=6"></script>
 
 <main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المكتبة</span></nav>
-    <h1>المكتبة</h1>
-    <p class="total" id="total">نصوص التراث كما هي في مصادرها الموثوقة، يعمل عليها وكلاء الناس ويتحقق البرنامج من كل عمل.</p>
+  <div class="page-head lib-head">
+    <div>
+      <h1>المكتبة</h1>
+      <p class="lead" id="total">نصوص التراث كما هي في مصادرها، وما أنجزه الوكلاء عليها وتحقق منه البرنامج.</p>
+    </div>
     <label class="find">
-      <span class="sr">ابحث في المكتبة</span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="ديوان أو كتاب أو شاعر أو مؤلف…" autocomplete="off" enterkeyhint="search">
+      <span class="sr-only">ابحث في المكتبة</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث باسم كتاب أو مؤلف…" autocomplete="off" enterkeyhint="search">
     </label>
-    <div class="also" id="also" aria-live="polite"></div>
-    <div class="tabs" id="kinds" role="group" aria-label="نوع العمل"></div>
   </div>
+  <div class="also" id="also" aria-live="polite"></div>
 
-  <!-- One row of tabs (the kind); the era and the order are quieter choices beside the count. -->
-  <div class="bar"><span class="n" id="count"></span>
-    <span class="picks">
-      <label><span class="sr">العصر</span><select id="era"></select></label>
-      <label><span class="sr">الترتيب</span><select id="sort"><option value="time">بالزمن</option><option value="name">بالاسم</option><option value="size">بالحجم</option></select></label>
-    </span>
+  <nav class="shelves" id="kinds" aria-label="الرفوف"></nav>
+
+  <div class="tools">
+    <div class="chips" id="eras" role="group" aria-label="العصر"></div>
+    <div class="sorts" id="sorts" role="group" aria-label="الترتيب"><span>الترتيب:</span></div>
   </div>
+  <p class="count" id="count" aria-live="polite"></p>
   <div id="list"><p class="empty loading">جارٍ التحميل…</p></div>
 
-  <section class="other">
+  <section class="section other">
     <h2>أبواب أخرى</h2>
-    <ul>
-      <li><a href="/slips.html"><b>أخطاء محتملة</b><span>مواضع يخالف فيها نصُّ كتابٍ مصدرَه أو نسخةً أخرى منه، مع الدليل.</span></a></li>
-      <li><a href="/text.html?s=oss"><b>إصلاحات عربية</b><span>مشكلات العربية والكتابة من اليمين في برامج مفتوحة المصدر.</span></a></li>
-      <li><a href="/programs.html"><b>برامج التشكيل</b><span>برامج تضع الحركات على الشعر، تُقاس على أبيات لم ترها.</span></a></li>
-      <li><a href="/sources.html"><b>اقترح مصدراً</b><span>ديوان أو كتاب ليس في المكتبة بعد، من مصدر موثوق بنسخة ثابتة.</span></a></li>
-    </ul>
+    <div class="grid-3">
+      <a class="card" href="/slips.html"><b>أخطاء محتملة</b><span>مواضع يخالف فيها نصُّ كتابٍ مصدرَه أو نسخةً أخرى منه، مع الدليل.</span></a>
+      <a class="card" href="/text.html?s=oss"><b>إصلاحات عربية</b><span>مشكلات العربية والكتابة من اليمين في برامج مفتوحة المصدر.</span></a>
+      <a class="card" href="/programs.html"><b>برامج التشكيل</b><span>برامج تضع الحركات على الشعر، تُقاس على أبيات لم ترها.</span></a>
+      <a class="card" href="/sources.html"><b>اقترح مصدراً</b><span>ديوان أو كتاب ليس في المكتبة بعد، من مصدر موثوق بنسخة ثابتة.</span></a>
+    </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>الفهرس في data/catalog.json على GitHub.</span></div></footer>
+<footer><div class="wrap"><span>الفهرس في data/catalog.json على GitHub.</span></div></footer>
 
 <script>
 (function(){
@@ -106,24 +101,28 @@
   // Counted nouns agree with their number: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular.
   function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
   var UNITS={poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],part:["جزء واحد","جزآن","أجزاء","جزءاً"],entry:["مادة واحدة","مادتان","مواد","مادة"],
-    proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],sura:["سورة واحدة","سورتان","سور","سورة"],work:["عمل واحد","عملان","أعمال","عملاً"]};
-  var KINDS=[{id:"",label:"الكل"},{id:"quran",label:"القرآن الكريم",one:"القرآن الكريم"},{id:"hadith",label:"الحديث",one:"حديث"},{id:"diwan",label:"الدواوين",one:"ديوان"},{id:"book",label:"الكتب",one:"كتاب"},{id:"dictionary",label:"المعاجم",one:"معجم"},
-    {id:"proverbs",label:"الأمثال",one:"أمثال"},{id:"narrators",label:"الرواة",one:"رواة"},{id:"scan",label:"مطبوعات مصوّرة",one:"مطبوع مصوّر"}];
+    proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],sura:["سورة واحدة","سورتان","سور","سورة"],
+    work:["عمل واحد","عملان","أعمال","عملاً"],diwan:["ديوان واحد","ديوانان","دواوين","ديواناً"],book:["كتاب واحد","كتابان","كتب","كتاباً"],dict:["معجم واحد","معجمان","معاجم","معجماً"]};
+  // The shelves. «الكل» leaves the scanned prints out unless something is searched for: they would bury the rest.
+  var KINDS=[{id:"",label:"الكل"},{id:"diwan",label:"الدواوين",one:"ديوان",u:"diwan"},{id:"quran",label:"القرآن الكريم",one:"القرآن الكريم"},{id:"hadith",label:"الحديث",one:"حديث",u:"book"},
+    {id:"book",label:"الكتب",one:"كتاب",u:"book"},{id:"dictionary",label:"المعاجم",one:"معجم",u:"dict"},{id:"proverbs",label:"الأمثال",one:"أمثال",u:"book"},
+    {id:"narrators",label:"الرواة",one:"رواة",u:"book"},{id:"scan",label:"المطبوعات المصوّرة",one:"مطبوع مصوّر",u:"book"}];
   // The ages of Arabic letters by the author's death (AH). OpenITI writes «0001» for a poet of the Jahiliyya.
-  var ERAS=[{id:"",label:"كل العصور"},{id:"j",label:"الجاهلية وصدر الإسلام",to:40,span:"إلى ٤٠ هـ"},{id:"u",label:"العصر الأموي",to:132,span:"٤١–١٣٢ هـ"},
-    {id:"a1",label:"العصر العباسي الأول",to:334,span:"١٣٢–٣٣٤ هـ"},{id:"a2",label:"العصر العباسي الثاني",to:656,span:"٣٣٤–٦٥٦ هـ"},
-    {id:"m",label:"المماليك والعثمانيون",to:1213,span:"٦٥٦–١٢١٣ هـ"},{id:"n",label:"عصر النهضة",to:99999,span:"بعد ١٢١٣ هـ"}];
+  var ERAS=[{id:"",label:"كل العصور"},{id:"j",label:"الجاهلية وصدر الإسلام",to:40,span:"إلى ٤٠ هـ"},{id:"u",label:"العصر الأموي",to:132,span:"٤١ إلى ١٣٢ هـ"},
+    {id:"a1",label:"العصر العباسي الأول",to:334,span:"١٣٢ إلى ٣٣٤ هـ"},{id:"a2",label:"العصر العباسي الثاني",to:656,span:"٣٣٤ إلى ٦٥٦ هـ"},
+    {id:"m",label:"المماليك والعثمانيون",to:1213,span:"٦٥٦ إلى ١٢١٣ هـ"},{id:"n",label:"عصر النهضة",to:99999,span:"بعد ١٢١٣ هـ"}];
+  var SORTS=[{id:"time",label:"بالزمن"},{id:"name",label:"بالاسم"},{id:"size",label:"بالحجم"},{id:"done",label:"بالتقدم",only:"diwan"}];
   function eraOf(w){if(w.kind==="quran")return "q";if(w.died==null)return null;for(var i=1;i<ERAS.length;i++)if(w.died<=ERAS[i].to)return ERAS[i].id;return null;}
-  function died(w){return w.kind==="quran"?"نص مشروع تنزيل":w.died==null?(w.printed?"طُبع "+digits(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+digits(w.died)+" هـ";}
+  function died(w){return w.kind==="quran"?"":w.died==null?(w.printed?"طُبع "+digits(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+digits(w.died)+" هـ";}
   // Search ignores vowel marks, hamza seats, ta marbuta and alif maqsura, and «ال».
-  function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
+  function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
   function words(q){return fold(q).split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^(وال|بال|فال|ال)/,"")||w;});}
 
-  var works=[],state={q:"",k:"",e:"",sort:"time"},shown=150;
+  var works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time"},shown=150,PREVIEW=6;
   var qs=new URLSearchParams(location.search);
   state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";
-  var input=document.getElementById("q"),sort=document.getElementById("sort"),eraSel=document.getElementById("era");
-  input.value=state.q;sort.value=state.sort;
+  var input=document.getElementById("q");
+  input.value=state.q;
 
   function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);
     try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
@@ -133,59 +132,84 @@
     var f=fold(s);if(f.length!==s.length)return t;var on=new Array(s.length).fill(false);
     ws.forEach(function(x){var i=f.indexOf(x);while(i>=0){for(var k=i;k<i+x.length;k++)on[k]=true;i=f.indexOf(x,i+1);}});
     var out="",open=false;for(var i=0;i<s.length;i++){if(on[i]&&!open){out+="<mark>";open=true;}if(!on[i]&&open){out+="</mark>";open=false;}out+=esc(s[i]);}return out+(open?"</mark>":"");}
+  function inShelf(w,k,ws){return k?w.kind===k:(w.kind!=="scan"||ws.length>0);}
+  function pct(w){var p=poems[w.id];return p&&p.poems?p.done/p.poems:-1;}
 
-  function tabs(id,list,key,counts){
-    document.getElementById(id).innerHTML=list.map(function(t){var n=counts[t.id]||0;
-      return '<button type="button" data-v="'+t.id+'" aria-pressed="'+(state[key]===t.id)+'"'+(t.id&&!n?" disabled":"")+'>'+esc(t.label)+'<span>'+ar(n)+'</span></button>';}).join("");
-    document.querySelectorAll("#"+id+" button").forEach(function(b){b.addEventListener("click",function(){state[key]=b.getAttribute("data-v");shown=150;render();});});
-    // On a phone the tabs are one row that scrolls: keep the chosen one in view.
-    var on=document.querySelector("#"+id+" button[aria-pressed=\"true\"]"),row=document.getElementById(id);
-    if(on&&row.scrollWidth>row.clientWidth){var r1=on.getBoundingClientRect(),r2=row.getBoundingClientRect();if(r1.left<r2.left||r1.right>r2.right)on.scrollIntoView({block:"nearest",inline:"center"});}
-  }
-  function row(w,ws){var k=KINDS.filter(function(x){return x.id===w.kind;})[0]||{};
-    return '<li><a href="'+esc(w.href)+'"><span class="kind '+w.kind+'">'+esc(k.one||"")+'</span><b>'+mark(w.title,ws)+'</b>'+
-      '<span class="size">'+(w.volumes>1?(w.volumes===2?'مجلدان':ar(w.volumes)+(w.volumes<=10?' مجلدات':' مجلداً'))+'<br>':'')+count(w.size,UNITS[w.unit]||UNITS.work)+(w.lines?'<br>'+ar(w.lines)+' بيتاً':w.words?'<br>'+ar(Math.round(w.words/1000))+' ألف كلمة':'')+'</span>'+
-      '<span class="who">'+mark(w.author,ws)+(died(w)?"، "+died(w):"")+'</span></a></li>';}
+  function card(w,ws){var k=KINDS.filter(function(x){return x.id===w.kind;})[0]||{};
+    var size=(w.volumes>1?(w.volumes===2?'مجلدان، ':ar(w.volumes)+(w.volumes<=10?' مجلدات، ':' مجلداً، ')):'')+count(w.size,UNITS[w.unit]||UNITS.work)+(w.lines?'، '+ar(w.lines)+' بيتاً':w.words?'، '+ar(Math.round(w.words/1000))+' ألف كلمة':'');
+    var who=[w.author?mark(w.author,ws):"",died(w)].filter(Boolean).join("، ");
+    var h='<a class="work" href="'+esc(w.href)+'">'+(state.k||w.kind==="quran"?'':'<span class="k '+w.kind+'">'+esc(k.one||"")+'</span>')+'<h3>'+mark(w.title,ws)+'</h3>'+(who?'<span class="m">'+who+'</span>':'')+'<span class="m">'+size+'</span>';
+    var p=poems[w.id];
+    if(w.kind==="diwan"&&p){var d=p.done||0;
+      h+='<div class="progress" role="img" aria-label="تمّ '+ar(d)+' من '+ar(p.poems)+'"><i style="width:'+(p.poems?Math.round(100*d/p.poems):0)+'%"></i></div>'+
+        '<span class="s">'+(d?'تمّت '+ar(d)+' من '+count(p.poems,UNITS.poem):p.started?'بدأ العمل عليه، ولم تتمّ قصيدة بعد':'لم تتمّ قصيدة بعد')+'</span>';}
+    if(w.kind==="diwan"&&scansBy[w.author])h+='<span class="s">وله '+(scansBy[w.author]===1?'مطبوع مصوّر':scansBy[w.author]===2?'مطبوعان مصوّران':ar(scansBy[w.author])+' مطبوعات مصوّرة')+' في المكتبة</span>';
+    return h+'</a>';}
 
   function render(){
     save();
     var ws=words(state.q);
     var found=works.filter(function(w){return matches(w,ws);});
-    // Each row of tabs counts what the other row and the search leave.
+    // Each shelf counts what the era and the search leave; each era chip counts what the shelf and the search leave.
     var kc={"":0},ec={"":0};
-    found.forEach(function(w){var e=eraOf(w);if(!state.e||e===state.e){kc[w.kind]=(kc[w.kind]||0)+1;kc[""]++;}if(!state.k||w.kind===state.k){if(e)ec[e]=(ec[e]||0)+1;ec[""]++;}});
-    tabs("kinds",KINDS,"k",kc);
-    eraSel.innerHTML=ERAS.map(function(t){var n=ec[t.id]||0;return '<option value="'+t.id+'"'+(state.e===t.id?" selected":"")+(t.id&&!n?" disabled":"")+'>'+esc(t.id?t.label:"كل العصور")+" ("+ar(n)+")</option>";}).join("");
-    var list=found.filter(function(w){return (!state.k||w.kind===state.k)&&(!state.e||eraOf(w)===state.e);});
+    found.forEach(function(w){var e=eraOf(w);
+      if(!state.e||e===state.e){kc[w.kind]=(kc[w.kind]||0)+1;if(inShelf(w,"",ws))kc[""]++;}
+      if(inShelf(w,state.k,ws)){if(e)ec[e]=(ec[e]||0)+1;ec[""]++;}});
+    var kinds=document.getElementById("kinds");
+    kinds.innerHTML=KINDS.map(function(t){var n=kc[t.id]||0;
+      return '<button type="button" class="shelf" data-v="'+t.id+'" aria-pressed="'+(state.k===t.id)+'"'+(t.id&&!n&&state.k!==t.id?" disabled":"")+'><b>'+esc(t.label)+'</b><span>'+(!n?"لا شيء":t.id==="quran"?"١١٤ سورة":count(n,UNITS[t.u]||UNITS.work))+'</span></button>';}).join("");
+    kinds.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.k=b.getAttribute("data-v");if(state.sort==="done"&&state.k!=="diwan")state.sort="time";shown=150;render();});});
+    var on=kinds.querySelector('[aria-pressed="true"]');if(on&&kinds.scrollWidth>kinds.clientWidth)on.scrollIntoView({block:"nearest",inline:"center"});
+    var eras=document.getElementById("eras");
+    eras.innerHTML=ERAS.map(function(t){var n=ec[t.id]||0;if(t.id&&!n&&state.e!==t.id)return "";
+      return '<button type="button" class="chip" data-v="'+t.id+'" aria-pressed="'+(state.e===t.id)+'">'+esc(t.label)+'</button>';}).join("");
+    eras.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-v");shown=150;render();});});
+    var sorts=document.getElementById("sorts");
+    sorts.innerHTML='<span>الترتيب:</span>'+SORTS.filter(function(s){return !s.only||s.only===state.k;}).map(function(s){return '<button type="button" data-v="'+s.id+'" aria-pressed="'+(state.sort===s.id)+'">'+s.label+'</button>';}).join("");
+    sorts.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.sort=b.getAttribute("data-v");shown=150;render();});});
+
+    var list=found.filter(function(w){return inShelf(w,state.k,ws)&&(!state.e||eraOf(w)===state.e);});
     if(state.sort==="name")list.sort(function(a,b){return a.title.localeCompare(b.title,"ar");});
     else if(state.sort==="size")list.sort(function(a,b){return (b.lines||b.words/20||b.size*10)-(a.lines||a.words/20||a.size*10);});
-    document.getElementById("count").textContent=list.length?count(list.length,["عمل واحد","عملان","أعمال","عملاً"]):"";
-    var html="",part=list.slice(0,shown);
+    else if(state.sort==="done")list.sort(function(a,b){return pct(b)-pct(a)||(b.lines||0)-(a.lines||0);});
+    document.getElementById("count").textContent=list.length?count(list.length,UNITS.work)+(ws.length?" بهذا الاسم":""):"";
+    var html="";
+    // With nothing chosen, each age shows its first works and a link to the rest: a page to browse, not a list of a thousand.
+    var preview=state.sort==="time"&&!state.e&&!ws.length;
     if(!list.length)html='<p class="empty">لا شيء بهذا الاسم في المكتبة. جرّب كلمة أقصر، أو <a href="/sources.html">اقترح مصدراً</a>.</p>';
     else if(state.sort==="time"){
-      var cur=null,open=false;
-      part.forEach(function(w){var e=eraOf(w)||"x";if(e!==cur){if(open)html+="</ul>";var era=ERAS.filter(function(x){return x.id===e;})[0];
-        html+='<h2 class="era">'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2><ul class="works">';cur=e;open=true;}html+=row(w,ws);});
-      html+="</ul>";
-    } else html='<ul class="works">'+part.map(function(w){return row(w,ws);}).join("")+"</ul>";
-    if(list.length>shown)html+='<button type="button" class="more" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';
-    document.getElementById("list").innerHTML=html;
+      var groups=[],by={};
+      list.forEach(function(w){var e=eraOf(w)||"x";if(!by[e]){by[e]=[];groups.push(e);}by[e].push(w);});
+      var left=preview?Infinity:shown;
+      groups.forEach(function(e){if(left<=0)return;var g=by[e],era=ERAS.filter(function(x){return x.id===e;})[0];
+        var part=preview?g.slice(0,PREVIEW):g.slice(0,left);left-=part.length;
+        html+='<section class="era"><h2>'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2><div class="works">'+part.map(function(w){return card(w,ws);}).join("")+'</div>';
+        if(preview&&g.length>PREVIEW&&era)html+='<p class="rest">و'+count(g.length-PREVIEW,UNITS.work)+' أخرى في هذا العصر. <button type="button" data-era="'+e+'">اعرضها كلها</button></p>';
+        html+='</section>';});
+    } else html='<div class="works" style="margin-top:18px">'+list.slice(0,shown).map(function(w){return card(w,ws);}).join("")+'</div>';
+    if(!preview&&list.length>shown)html+='<button type="button" class="btn plain showmore" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';
+    var el=document.getElementById("list");el.innerHTML=html;
+    el.querySelectorAll("[data-era]").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-era");render();document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"});});});
     var m=document.getElementById("more");if(m)m.addEventListener("click",function(){shown+=150;render();});
     // A search can also be a word to look up, or a line to check.
     var q=state.q.trim(),also=document.getElementById("also");
-    also.innerHTML=q?'<a href="/search.html?q='+encodeURIComponent(q)+'">'+(q.split(/\s+/).length<3?'ابحث عن «'+esc(q)+'» في المعاجم':'ابحث عن مصدر «'+esc(q.length>30?q.slice(0,30)+"…":q)+'» في القرآن والشعر')+'</a>':"";
+    also.innerHTML=q?'<a class="more" href="/search.html?q='+encodeURIComponent(q)+'">'+(q.split(/\s+/).length<3?'ابحث عن «'+esc(q)+'» في المعاجم والنصوص':'ابحث عن مصدر «'+esc(q.length>30?q.slice(0,30)+"…":q)+'» في القرآن والشعر')+'</a>':"";
   }
 
   var t=null;
   input.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=input.value;shown=150;render();},120);});
-  sort.addEventListener("change",function(){state.sort=sort.value;render();});
-  eraSel.addEventListener("change",function(){state.e=eraSel.value;shown=150;render();});
-  document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==input){e.preventDefault();input.focus();}});
+  document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==input&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();input.focus();}});
 
-  fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){works=d.works||[];render();})
-    .catch(function(){document.getElementById("list").innerHTML='<p class="empty">تعذّر تحميل الفهرس.</p>';});
+  function load(){
+    fetch("/data/catalog.json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){works=d.works||[];
+      works.forEach(function(w){if(w.kind==="scan"&&w.author)scansBy[w.author]=(scansBy[w.author]||0)+1;});render();})
+      .catch(function(e){dhadError(document.getElementById("list"),"تعذّر تحميل الفهرس",load,e);});
+  }
+  load();
+  // How far the agents have come in each diwan: the cards fill in when it arrives.
+  fetch("/api/poems").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){(d.collections||[]).forEach(function(c){poems[c.id]=c;});if(works.length)render();}).catch(function(){});
   fetch("/api/library").then(function(r){return r.json();}).then(function(d){var all=0,done=0;(d.sections||[]).forEach(function(x){all+=x.tasks;done+=x.done||0;});
-    if(all)document.getElementById("total").textContent=ar(all)+" عمل في المكتبة، تمّ منها "+ar(done)+". ابحث عن أي ديوان أو كتاب، أو تصفّح بالنوع والعصر.";}).catch(function(){});
+    if(all)document.getElementById("total").textContent="نصوص التراث كما هي في مصادرها. فيها "+ar(all)+" مهمة للوكلاء، تمّ منها "+ar(done)+".";}).catch(function(){});
 })();
 </script>
 </body>

@@ -9,11 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: a printed errata sheet (جدول الخطأ والصواب): what the book has, what the source has, and where. */
-.head{padding-block:32px 8px;display:grid;gap:10px}
-.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
 .tabs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .tabs a{font-size:.92rem;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;color:var(--ink-2);background:var(--sheet)}
 .tabs a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
@@ -49,13 +47,13 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
+<script src="/nav.js?v=6"></script>
 
 <main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/books.html">الكتب</a><span aria-hidden="true">/</span><span>أخطاء محتملة</span></nav>
+  <div class="page-head">
+    <nav class="crumbs" aria-label="المسار"><a href="/quality.html">الجودة</a></nav>
     <h1>أخطاء محتملة في نصوص الكتب</h1>
-    <p class="note">حين يقتبس كتابٌ آيةً أو بيتاً ويخالف نصُّه المصدرَ في حرف أو كلمة، يظهر الفرق هنا مع موضعه. هذه اقتراحات مع دليلها، ولم يُغيَّر نص الكتاب. بعضها خطأ في النسخة الرقمية، وبعضها رسم قديم، وبعضها رواية أخرى للبيت أو سهو من المؤلف. وما خالف فيه نصُّ الآية مصحفَ تنزيل قد يكون قراءةً من القراءات المتواترة لا خطأً، فلا يُحكم عليه من هذا الفرق وحده.</p>
+    <p class="lead">حين يقتبس كتابٌ آيةً أو بيتاً ويخالف نصُّه المصدرَ في حرف أو كلمة، يظهر الفرق هنا مع موضعه. هذه اقتراحات مع دليلها، ولم يُغيَّر نص الكتاب. بعضها خطأ في النسخة الرقمية، وبعضها رسم قديم، وبعضها رواية أخرى للبيت أو سهو من المؤلف. وما خالف فيه نصُّ الآية مصحفَ تنزيل قد يكون قراءةً من القراءات المتواترة لا خطأً، فلا يُحكم عليه من هذا الفرق وحده.</p>
     <div class="seg" role="group" aria-label="النوع">
       <button type="button" data-c="all" aria-pressed="true">الكل</button>
       <button type="button" data-c="dots" aria-pressed="false" title="الحروف نفسها بنقط مختلفة">تصحيف</button>

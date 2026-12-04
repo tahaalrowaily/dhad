@@ -9,27 +9,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: the thumb index of a lexicon (أبواب المعجم): choose the dictionary, then the letter, then the root. */
-.head{padding-block:32px 8px;display:grid;gap:10px}
-.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
-.tabs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.tabs a{font-size:.92rem;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;color:var(--ink-2);background:var(--sheet)}
-.tabs a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px;margin-top:14px}
-.shelf button{font:inherit;text-align:start;display:grid;gap:3px;padding:12px 14px;border:1px solid var(--rule);border-inline-start:4px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);cursor:pointer}
-.shelf button[aria-pressed="true"]{border-color:var(--lapis);border-inline-start-color:var(--lapis);background:var(--lapis-soft)}
-.shelf b{font-family:var(--f-display);font-size:1.3rem}
-.shelf small{font-size:.78rem;color:var(--ink-2)}
+.look{display:flex;gap:8px;max-width:520px;margin-top:6px}
+.look input{flex:1;min-width:0}
+.dicts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:10px}
+.dicts button{font:inherit;text-align:start;display:grid;gap:2px;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);color:var(--ink);cursor:pointer}
+.dicts button:hover{border-color:var(--ink-2)}
+.dicts button[aria-pressed="true"]{border:1.5px solid var(--lapis);background:var(--lapis-soft)}
+.dicts button[aria-pressed="true"] b{color:var(--lapis)}
+.dicts b{font-family:var(--f-display);font-size:1.25rem;line-height:1.5}
+.dicts small{font-size:.78rem;color:var(--ink-2)}
+.dicts .progress{display:block;margin-top:4px}
+@media (max-width:640px){.dicts{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.dicts::-webkit-scrollbar{display:none}.dicts button{flex:none;width:170px}}
 .letters{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h));background:var(--paper);padding-block:10px;border-bottom:1px solid var(--rule);z-index:2}
-.letters button{font-family:var(--f-display);font-size:1.25rem;min-width:2em;border:1px solid transparent;border-radius:5px;background:none;color:var(--lapis);cursor:pointer;padding:0 4px}
+.letters button{font-family:var(--f-display);font-size:1.2rem;min-width:1.9em;border:1px solid transparent;border-radius:6px;background:none;color:var(--lapis);cursor:pointer;padding:0 4px}
 .letters button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
 .letters button[disabled]{color:var(--rule);cursor:default}
 .count{margin-top:14px;font-size:.9rem;color:var(--ink-2)}
 /* Every tile the same size: the root on one line, and under it how many parts a long entry has. */
 .roots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:64px;gap:6px;margin-top:10px}
-.roots a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.25rem;line-height:1.5;min-width:0;overflow:hidden}
+.roots a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.25rem;line-height:1.5;min-width:0;overflow:hidden}
 .roots .rt{white-space:nowrap;letter-spacing:.04em}
 .roots .rt.long{font-size:.95rem;letter-spacing:0}
 @media (max-width:640px){
@@ -39,30 +40,34 @@
   .letters button{flex:none}
 }
 .roots a:hover{border-color:var(--lapis)}
-.roots a.done{border-color:var(--ok);background:var(--ok-soft)}
-.roots a.partial{background:var(--gold-soft)}
+.roots a.done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.roots a.partial{border-color:transparent;background:var(--lapis-soft)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--rule);background:var(--sheet);vertical-align:-2px;margin-inline-end:5px}
+.legend .partial{background:var(--lapis-soft);border-color:transparent}.legend .done{background:var(--ok-soft);border-color:transparent}
+.countrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:14px}
+.countrow .count{margin:0}
 .roots small{font-family:var(--f-body);font-size:.68rem;line-height:1.2;color:var(--ink-2);white-space:nowrap}
-.empty{padding:30px 0;text-align:center;color:var(--ink-2)}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
+<script src="/nav.js?v=6"></script>
 
 <main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>المعاجم</span></nav>
+  <div class="page-head">
     <h1>المعاجم</h1>
-    <p class="muted">كل مادة تُعرض كما في المعجم. ويقسّمها وكيلان كلٌّ على حدة إلى أجزائها: الكلمة المشروحة، والمعنى، والصيغ، والشاهد من الشعر أو القرآن، والمنقول عن العلماء. لا يُغيَّر حرف، ويفحص البرنامج أن الأجزاء تعيد المادة كما هي.</p>
-    <div class="shelf" id="shelf"></div>
+    <p class="lead">كل مادة تُعرض كما في المعجم. ويقسّمها وكيلان كلٌّ على حدة إلى أجزائها: الكلمة المشروحة، والمعنى، والصيغ، والشاهد، والمنقول عن العلماء. لا يُغيَّر حرف، ويفحص البرنامج أن الأجزاء تعيد المادة كما هي.</p>
+    <form class="look" action="/search.html" role="search"><input name="q" type="search" placeholder="ابحث عن كلمة في كل المعاجم…" aria-label="ابحث عن كلمة في المعاجم" enterkeyhint="search"><button class="btn" type="submit">ابحث</button></form>
   </div>
+  <div class="dicts" id="shelf" role="group" aria-label="المعاجم"></div>
   <p class="note" id="order" hidden style="margin-top:14px"></p>
   <div class="letters" id="letters" aria-label="الحروف"></div>
-  <div class="count" id="count"></div>
+  <div class="countrow"><div class="count" id="count"></div><div class="legend"><span><i></i>تنتظر وكيلاً</span><span><i class="partial"></i>قسّمها وكيل</span><span><i class="done"></i>تمّت باتفاق وكيلين</span></div></div>
   <div class="roots" id="roots"><p class="empty loading">جارٍ التحميل…</p></div>
 </main>
 
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص المعاجم من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
+<footer><div class="wrap"><span>نصوص المعاجم من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
 
 <script>
 (function(){
@@ -81,7 +86,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   function shelf(){
     document.getElementById("shelf").innerHTML=dicts.map(function(d){
       var entries=d.letters.reduce(function(a,l){return a+l.n;},0);
-      return '<button type="button" data-d="'+esc(d.id)+'" aria-pressed="'+(d===cur)+'"><b>'+esc(d.title)+'</b><small>'+esc(d.author)+'، '+died(d.id)+'</small><small>'+mawad(entries)+'، اكتمل منها '+ar(d.done)+'</small></button>';
+      return '<button type="button" data-d="'+esc(d.id)+'" aria-pressed="'+(d===cur)+'"><b>'+esc(d.title)+'</b><small>'+esc(d.author)+'، '+died(d.id)+'</small><small>'+mawad(entries)+(d.done?'، تمّ منها '+ar(d.done):'')+'</small><span class="progress"><i style="width:'+(entries?Math.round(100*d.done/entries):0)+'%"></i></span></button>';
     }).join("");
     document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){cur=dicts.filter(function(d){return d.id===b.getAttribute("data-d");})[0];shelf();pick(firstLetter());});});
   }
@@ -100,20 +105,20 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
     document.getElementById("letters").innerHTML=ORDER.split("").map(function(c){return '<button type="button" data-l="'+c+'"'+(has[c]?'':' disabled')+' aria-pressed="'+(c===l)+'">'+c+'</button>';}).join("");
     document.querySelectorAll("#letters button:not([disabled])").forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-l"));});});
     document.getElementById("roots").innerHTML='<p class="empty loading">جارٍ التحميل…</p>';
-    fetch("/api/dict/"+encodeURIComponent(cur.id)+"/letter/"+encodeURIComponent(l)).then(function(r){return r.json();}).then(function(d){
+    fetch("/api/dict/"+encodeURIComponent(cur.id)+"/letter/"+encodeURIComponent(l)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
       document.getElementById("count").textContent="باب "+l+": "+mawad(d.roots.length);
       document.getElementById("roots").innerHTML=d.roots.map(function(r){
         var st=r.status==="done"?"done":r.owners?"partial":"";
         return '<a class="'+st+'" href="/entry.html?id='+encodeURIComponent(r.id)+'" title="'+(st==="done"?"قسّمها وكيلان":st?"قسّمها وكيل واحد":"تنتظر وكيلاً")+'">'+'<span class="rt'+(r.root.length>=5?' long':'')+'">'+esc(r.root.split("").join(" "))+'</span>'+(r.parts?'<small>'+ajza(r.parts)+'</small>':'')+'</a>';
       }).join("")||'<p class="empty">لا مواد.</p>';
-    });
+    }).catch(function(e){dhadError(document.getElementById("roots"),"تعذّر تحميل باب "+l,function(){pick(l);},e);});
   }
   dhadGet("/api/dictionaries",function(d){
     dicts=(d.dictionaries||[]).sort(function(a,b){return a.id.localeCompare(b.id);});
     if(!dicts.length){document.getElementById("roots").innerHTML='<p class="empty">لا معاجم بعد.</p>';return;}
     cur=dicts.filter(function(x){return x.id===qs.get("d");})[0]||dicts[0];
     shelf();pick(qs.get("l")||firstLetter());
-  },function(){document.getElementById("roots").innerHTML='<p class="empty">تعذّر التحميل. أعد تحميل الصفحة بعد قليل.</p>';},{once:true});
+  },function(e){dhadError(document.getElementById("roots"),"تعذّر تحميل المعاجم",null,e);},{once:true});
 })();
 </script>
 </body>

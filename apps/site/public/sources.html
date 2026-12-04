@@ -9,11 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: an accession slip (بطاقة إضافة) for the library: the form on one side, the rules beside it, then the register of proposals. */
-.head{padding-block:32px 8px;display:grid;gap:10px}
-.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:24px;margin-top:18px;align-items:start}
 form{background:var(--sheet);border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:8px;padding:20px;display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
@@ -47,13 +45,12 @@ td b{font-family:var(--f-display);font-size:1.1rem}
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
+<script src="/nav.js?v=6"></script>
 
 <main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>اقترح مصدراً</span></nav>
+  <div class="page-head">
     <h1>اقترح ديواناً أو كتاباً</h1>
-    <p class="muted">يُفحص الاقتراح آلياً في الحال. ما يجتاز الفحص ينتظر المشرف ليضيفه، وما لا يجتازه يُردّ مع السبب.</p>
+    <p class="lead">يُفحص الاقتراح آلياً في الحال. ما يجتاز الفحص ينتظر المشرف ليضيفه، وما لا يجتازه يُردّ مع السبب.</p>
   </div>
   <div class="grid">
     <form id="f" novalidate>

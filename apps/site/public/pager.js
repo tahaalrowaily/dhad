@@ -7,20 +7,7 @@
   function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return AR[d]; }); }
   function toLatin(s) { return String(s).replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); }); }
 
-  if (!document.getElementById("pager-css")) {
-    var st = document.createElement("style");
-    st.id = "pager-css";
-    st.textContent = ".dpager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-size:.9rem}" +
-      ".dpager a,.dpager span.off{padding:4px 10px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink)}" +
-      ".dpager span.off{color:var(--ink-3,#999);opacity:.5}.dpager a:hover{background:var(--paper)}" +
-      ".dpager form{display:flex;align-items:center;gap:6px;margin-inline:6px}.dpager input{width:4.2em;font:inherit;text-align:center;padding:3px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}" +
-      ".dstrip{display:flex;gap:3px;flex-wrap:wrap;margin:-4px 0 10px}.dstrip a{min-width:2.2em;text-align:center;font-size:.75rem;padding:2px 3px;border-radius:4px;border:1px solid var(--rule);text-decoration:none;color:var(--ink-2)}" +
-      ".dstrip a.done{background:var(--ok-soft);color:var(--ok);border-color:transparent}.dstrip a.worked{background:var(--lapis-soft);color:var(--lapis);border-color:transparent}" +
-      ".dstrip a[aria-current]{background:var(--lapis);color:var(--sheet);border-color:transparent}" +
-      "@media (max-width:560px){.dpager .far{display:none}}";
-    document.head.appendChild(st);
-  }
-
+  // Its look is in site.css (.dpager, .dstrip).
   var keysBound = false;
   window.dhadPager = function (el, o) {
     if (!el) return;

@@ -9,19 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
-.head{padding-block:32px 8px;display:grid;gap:8px}
-.head h1{font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.45}
 .by{color:var(--ink-2)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:8px;font-size:.9rem}
-.pager{display:flex;gap:8px}
-.pager a,.pager span{padding:5px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--sheet)}
-.pager span{color:var(--rule)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:24px;margin-top:20px;align-items:start}
-.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:28px clamp(18px,4vw,44px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;font-size:.9rem;width:100%}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:28px;align-items:start}
+.sheet{padding:28px clamp(18px,4vw,44px)}
 .sheet p{font-family:var(--f-display);font-size:1.3rem;line-height:2.1;margin:0 0 .7em}
 .sheet h3{font-size:1.2rem;color:var(--gold);margin:1.2em 0 .5em}
 .sheet .pg{font-family:var(--f-body);font-size:.7rem;color:var(--ink-2);border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-inline:4px;vertical-align:2px;white-space:nowrap}
@@ -57,20 +52,19 @@ aside h2{font-size:1.05rem}
 .p-near{background:var(--warn-soft);color:var(--warn)}
 .slip{margin-top:6px;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px}
 .slip a{font-size:.78rem}
-.join{background:var(--gold-soft);border-radius:8px;padding:14px 16px;font-size:.9rem;line-height:1.8}
-.empty{padding:40px 0;text-align:center;color:var(--ink-2)}
+.join{background:var(--lapis-soft);border-radius:var(--r);padding:14px 16px;font-size:.9rem;line-height:1.8}
 @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
 @media (prefers-reduced-motion:reduce){mark,.notes li{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
-<script src="/pager.js?v=2"></script>
+<script src="/nav.js?v=6"></script>
+<script src="/pager.js?v=3"></script>
 
 <main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/books.html">الكتب</a><span aria-hidden="true">/</span><span id="crumb">…</span></nav>
+  <div class="page-head">
+    <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><a href="/books.html">الكتب</a><span aria-hidden="true">/</span><span id="crumb">…</span></nav>
     <h1 id="title">…</h1>
     <div class="by" id="by"></div>
     <div class="bar"><span id="facts" class="muted"></span><span class="pager" id="pager"></span></div>
@@ -209,7 +203,7 @@ aside h2{font-size:1.05rem}
         '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'<span class="pill p-ok">مطابقة حرفية</span>')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
         (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("")+'</li>';
     }).join("")||'<li>لا اقتباسات معلَّمة بعد.</li>';
-    if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/#join">ساهم بوكيلك</a> ليكملها.</div>';
+    if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/contribute.html">ساهم بوكيلك</a> ليكملها.</div>';
     // Rhymed prose (السجع) marked by agents: each run, its clauses, and a link to its place.
     if(d.saj&&d.saj.runs.length){
       var sj=document.createElement("div");
@@ -234,9 +228,9 @@ aside h2{font-size:1.05rem}
     }
     document.getElementById("text").addEventListener("click",function(e){var m=e.target.closest("mark");if(m)pick(m.getAttribute("data-i"),"mark");});
     document.getElementById("notes").addEventListener("click",function(e){if(e.target.closest("a"))return;var li=e.target.closest("li[data-i]");if(li)pick(li.getAttribute("data-i"),"note");});
-  }).catch(function(){document.getElementById("text").innerHTML='<p class="empty">تعذّر تحميل هذا الجزء.</p>';});
+  }).catch(function(e){var st=e&&e.status;if(st===404)document.getElementById("text").innerHTML='<p class="empty">لا جزء بهذا الرقم. <a href="/books.html">الكتب</a>.</p>';else dhadError(document.getElementById("text"),"تعذّر تحميل هذا الجزء",null,st);});
 })();
 </script>
-<script src="/agents.js?v=2" defer></script>
+<script src="/agents.js?v=3" defer></script>
 </body>
 </html>

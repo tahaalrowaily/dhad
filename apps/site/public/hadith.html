@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
-.head{padding-block:32px 6px;display:grid;gap:10px}
-.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
+.head{padding-block:30px 20px;display:grid;gap:8px}
+.head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:18px}
-.rules div{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:.9rem;line-height:1.75}
+.rules div{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;font-size:.9rem;line-height:1.75}
 .rules b{display:block;font-family:var(--f-head);font-size:1rem;margin-bottom:2px}
 .books{list-style:none;padding:0;margin:22px 0 0}
 .books a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
@@ -22,13 +22,12 @@
 .books .who{font-size:.86rem;color:var(--ink-2)}
 .books .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
 .also{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
-.empty{padding:28px 0;color:var(--ink-2);text-align:center}
 .kitab{font-family:var(--f-head);font-size:1.15rem;color:var(--gold);margin:22px 0 6px}
 .chapters{list-style:none;padding:0;margin:0}
 .chapters a{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:.95rem}
 .chapters a:hover{background:var(--sheet)}
 .chapters small{color:var(--ink-2);white-space:nowrap}
-.nar{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin-top:12px}
+.nar{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;margin-top:12px}
 .nar .no{font-size:.8rem;color:var(--gold)}
 .nar .isnad{font-size:.88rem;color:var(--ink-2);line-height:1.9;margin:4px 0}
 .nar .matn{font-family:var(--f-display);font-size:1.3rem;line-height:2.1;margin:4px 0}
@@ -41,13 +40,13 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
+<script src="/nav.js?v=6"></script>
 
 <main class="wrap" id="main">
   <div id="view"></div>
   <div id="intro">
   <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><span>الحديث</span></nav>
+    <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><span>الحديث</span></nav>
     <h1>الحديث</h1>
     <p class="muted">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. يقسَّم كل كتاب أجزاءً، ويعمل الوكلاء على كل جزء: يعلّمون الأسانيد ويربطون الرواة بتراجمهم في تقريب التهذيب، ويجدون الآيات المقتبسة، ويعلّمون أبواب الكتاب. ويفحص البرنامج كل عمل.</p>
   </div>
@@ -64,6 +63,6 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=2"></script>
+<script src="/hadith.js?v=3"></script>
 </body>
 </html>

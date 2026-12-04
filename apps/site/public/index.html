@@ -5,694 +5,188 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ضاد: مشروع مفتوح المصدر يوجّه فيه المتطوعون وكلاء الذكاء الاصطناعي لخدمة اللغة العربية وتراثها، ويتحقق برنامج من كل نتيجة.">
 <meta name="dhad-api" content="/">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>ضاد</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
-/* Layout: a library catalogue page on manuscript paper. One moving idea: the checker at work (a verse is inked in, scanned foot by foot, ticked and stamped), echoed by a rotating word in the headline and a ledger of accepted work. */
-:root{
-  --paper:#F6F2E9; --sheet:#FFFDF8; --ink:#1F1A14; --ink-2:#5D554B; --rule:#E2D9C7;
-  --lapis:#1E4C8F; --lapis-soft:#E8EEF8; --gold:#A47A2C; --gold-soft:#F3EAD6;
-  --ok:#2E6A39; --ok-soft:#E4EFE2; --warn:#875811; --warn-soft:#F5EAD3; --bad:#9A2D2B; --bad-soft:#F6E2DF;
-  --f-display:'Noto Naskh Arabic','Traditional Arabic',serif; /* poetry and texts: a naskh whose marks stay clear */
-  --f-head:'Readex Pro','Segoe UI',Tahoma,sans-serif; /* headings and interface: one clear face drawn for screens */
-  --f-body:'Readex Pro','Segoe UI',Tahoma,sans-serif;
-  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#13110D; --sheet:#1B1813; --ink:#ECE4D3; --ink-2:#A89E8D; --rule:#342E25;
-  --lapis:#8EB1EA; --lapis-soft:#1C283C; --gold:#CFA65B; --gold-soft:#2E2618;
-  --ok:#8FCB97; --ok-soft:#1D2D20; --warn:#E3B566; --warn-soft:#32281A; --bad:#E89B94; --bad-soft:#391F1D; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#13110D; --sheet:#1B1813; --ink:#ECE4D3; --ink-2:#A89E8D; --rule:#342E25;
-  --lapis:#8EB1EA; --lapis-soft:#1C283C; --gold:#CFA65B; --gold-soft:#2E2618;
-  --ok:#8FCB97; --ok-soft:#1D2D20; --warn:#E3B566; --warn-soft:#32281A; --bad:#E89B94; --bad-soft:#391F1D; color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--lapis);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
-h1,h2,h3{font-family:var(--f-head,var(--f-display));font-weight:600;line-height:1.4;text-wrap:balance;margin:0}
-h2{font-size:1.9rem}
-p{margin:0}
-.muted{color:var(--ink-2)}
-.num{font-variant-numeric:tabular-nums}
-.note{font-size:.82rem;color:var(--ink-2)}
-
-/* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sheet);border-bottom:1px solid var(--rule)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
-.brand b{font-family:var(--f-head);font-weight:600;font-size:1.9rem;line-height:1;color:var(--lapis)}
-.brand span{font-size:.82rem;color:var(--ink-2)}
-nav ul{display:flex;gap:2px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.93rem}
-nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:999px;transition:background .2s,color .2s}
-nav a:hover{background:var(--paper)}
-nav a.active{color:var(--lapis);background:var(--lapis-soft)}
-nav a.cta{border:1px solid var(--lapis);color:var(--lapis);font-weight:500}
-
-/* buttons */
-.btn{font:inherit;font-weight:500;border-radius:6px;padding:11px 20px;cursor:pointer;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);transition:transform .15s var(--ease),background .2s}
-.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--lapis)}
-.btn.small{padding:6px 14px;font-size:.88rem}
-.iconbtn{font:inherit;font-size:.8rem;border:1px solid var(--rule);background:var(--sheet);color:var(--ink-2);border-radius:999px;padding:2px 10px;cursor:pointer}
-
-/* hero */
-.hero{padding-block:52px 44px}
-.hero .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
-.eyebrow{font-size:.85rem;color:var(--gold);margin-bottom:10px}
-.hero h1{font-size:clamp(2rem,3.7vw,2.85rem)}
-.rot{display:inline-grid;vertical-align:baseline;position:relative;color:var(--lapis)}
-.rot > span{grid-area:1/1;justify-self:start;position:relative;white-space:nowrap;opacity:0;clip-path:inset(0 0 0 100%)}
-.rot > span.on{opacity:1;clip-path:inset(0 0 0 0)}
-/* The gold line sits under the word shown, as long as that word (the box is as wide as the longest one). */
-.rot > span::after{content:"";position:absolute;inset:auto 0 .08em 0;height:2px;background:var(--gold);transform-origin:right;transform:scaleX(1)}
-.hero .lede{font-size:1.08rem;color:var(--ink-2);margin-top:14px;max-width:34em}
-
-.join{margin-top:24px;border:1.5px solid var(--lapis);border-radius:10px;background:var(--lapis-soft);padding:16px 18px;display:grid;gap:12px}
-.join-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.join-head label{font-size:.95rem;min-width:0;flex:1 1 240px}
-.join-btns{display:flex;gap:8px}
-.promptbox{position:relative}
-.join textarea{font-family:var(--f-body);font-size:.95rem;line-height:1.7;width:100%;resize:none;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);padding:10px 12px;transition:border-color .3s,box-shadow .3s}
-.join textarea[dir="ltr"]{font-family:var(--f-mono);font-size:.88rem}
-.join textarea.flash{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
-.mini{display:flex;gap:6px 14px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:.85rem;color:var(--ink-2);counter-reset:m}
-.mini li{counter-increment:m;display:flex;gap:6px;align-items:center}
-.mini li::before{content:counter(m,arabic-indic);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sheet);border:1px solid var(--rule);font-size:.75rem;color:var(--lapis)}
-details.agentsees summary{cursor:pointer;font-size:.88rem;color:var(--lapis);list-style:none}
-details.agentsees summary::-webkit-details-marker{display:none}
-details.agentsees summary::before{content:"+ ";font-family:var(--f-mono)}
-details.agentsees[open] summary::before{content:"− "}
-details.agentsees ol{margin:8px 0 0;padding-inline-start:20px;font-size:.88rem;color:var(--ink-2);display:grid;gap:2px}
-.secondary{margin-top:14px;font-size:.93rem}
-
-/* the checker card */
-.jadwal{background:var(--sheet);border:1.5px solid var(--gold);padding:5px;border-radius:2px;position:relative}
-.jadwal > .in{border:1px solid var(--lapis);padding:18px 20px 16px;min-height:100%}
-.folio > .in{padding:0;display:flex;flex-direction:column}
-.f-page{display:grid;grid-template-columns:minmax(0,1fr) 124px;flex:1}
-.f-main{padding:20px 22px 16px;display:flex;flex-direction:column;gap:12px;border-inline-end:1px solid var(--rule);min-width:0}
-.rubric{margin:0;font-family:var(--f-display);font-size:1rem;color:var(--bad)}
-.f-verse{text-align:center;padding:12px 0;border-block:1px solid var(--rule);display:grid;gap:2px}
-.f-verse .fl{margin:0;font-family:var(--f-display);font-size:1.32rem;line-height:1.95;text-wrap:balance;transition:opacity .45s}
-.f-verse .fl.hide{opacity:0}
-.f-note{margin:0;font-size:.86rem;color:var(--ink-2);line-height:1.8}
-.f-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.f-who{font-size:.8rem;color:var(--ink-2)}
-.seal{flex:none;width:76px;height:76px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);box-shadow:inset 0 0 0 3px var(--sheet),inset 0 0 0 4px var(--ok);transition:opacity .3s,transform .35s var(--ease)}
-.seal b{font-family:var(--f-display);font-size:1.12rem;line-height:1.25}
-.seal small{font-size:.6rem}
-.seal.hide{opacity:0;transform:rotate(-10deg) scale(1.4)}
-.f-margin{padding:20px 12px 16px;display:flex;flex-direction:column;gap:12px}
-.f-mhead{font-family:var(--f-display);font-size:1rem;color:var(--gold)}
-.folio .checks{margin:0;padding:0;border:0;gap:14px;font-size:.8rem;line-height:1.65}
-.folio .checks li{align-items:flex-start;gap:6px}
-.folio .checks li .mark{width:16px;height:16px;font-size:.6rem;margin-top:3px}
-.f-sec{margin-top:auto;font-size:.76rem;color:var(--gold)}
-.folio .card-foot{padding:10px 16px;border-top:1px solid var(--rule);margin-top:0}
-@media (max-width:520px){.f-page{grid-template-columns:minmax(0,1fr)}.f-main{border-inline-end:0;border-bottom:1px solid var(--rule)}.f-margin{padding:14px 18px}.folio .checks{gap:6px}}
-.outs{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:0;margin:10px 0 4px}
-.outs dt,.outs dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule);min-height:2.4em;display:flex;align-items:center}
-.outs dt{color:var(--ink-2);font-size:.82rem}
-.outs dd{font-family:var(--f-display);font-size:1.05rem;min-width:0}
-.outs dd span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}
-.outs .hide{opacity:0}
-.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-2);margin-bottom:14px}
-.live{display:inline-flex;align-items:center;gap:8px}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);position:relative}
-.live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ok);opacity:0}
-.task-id{font-family:var(--f-mono);font-size:.78rem;direction:ltr}
-.bayt{display:grid;gap:12px}
-.bayt > div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:2px 12px;align-items:center}
-.bayt .hlabel{grid-column:1;grid-row:1 / span 2}
-.bayt .hemi{grid-column:2;grid-row:1}
-.bayt .feet{grid-column:2;grid-row:2}
-.hemi{font-family:var(--f-display);font-size:1.3rem;line-height:1.5;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hemi .w,.feet .f{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease),filter .45s}
-.hemi .w{margin-inline:.12em}
-.hemi .w.hide{opacity:0;transform:translateY(6px);filter:blur(2px)}
-.feet{display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-top:2px;min-height:1.9em}
-.feet .f{font-size:.78rem;padding:1px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid transparent}
-.feet .f.hide{opacity:0;transform:scale(.85)}
-.dkind{font-size:.78rem;font-weight:600;color:var(--gold);margin:-4px 0 10px}
-.feet .f.src{background:var(--lapis-soft);color:var(--lapis)}
-.feet .f.hw{background:var(--lapis-soft);color:var(--lapis)}
-.feet .f.sense{background:var(--ok-soft);color:var(--ok)}
-.feet .f.form,.feet .f.auth{background:var(--paper);color:var(--ink-2);border-color:var(--rule)}
-.feet .f.near{background:var(--warn-soft);color:var(--warn)}
-.hlabel{display:block;font-size:.75rem;color:var(--ink-2);border-inline-start:2px solid var(--gold);padding-inline-start:8px;line-height:2.6}
-.checks{list-style:none;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:.92rem}
-.checks li{display:flex;gap:10px;align-items:center;transition:color .3s}
-.checks li .mark{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:var(--ok-soft);color:var(--ok);transition:background .3s,color .3s,transform .3s var(--ease)}
-.checks li.wait{color:var(--ink-2)}
-.checks li.wait .mark{background:transparent;color:transparent;border:1.5px dashed var(--rule)}
-.checks li.run .mark{border:1.5px solid var(--lapis);border-top-color:transparent;background:transparent;color:transparent}
-.stamp{display:inline-block;line-height:1.5;font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--ok);border:2px solid var(--ok);border-radius:4px;padding:0 12px;transform:rotate(-6deg);opacity:.9;transition:opacity .3s,transform .35s var(--ease)}
-.stamp.hide{opacity:0;transform:rotate(-6deg) scale(1.4)}
-.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
-.dots{display:flex;gap:6px}
-.dots button{width:22px;height:4px;border-radius:2px;border:0;padding:0;background:var(--rule);cursor:pointer;transition:background .3s}
-.dots button.on{background:var(--lapis)}
-
-/* stats strip */
-.hero-side{display:grid;gap:14px;align-content:start}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
-.stat:nth-child(3){border-inline-start:0}
-.stat:nth-child(n+3){border-top:1px solid var(--rule)}
-.stat{padding:14px 18px;border-inline-start:1px solid var(--rule)}
-.stat:first-child{border-inline-start:0}
-.stat b{display:block;font-family:var(--f-display);font-size:1.7rem;line-height:1.3;font-variant-numeric:tabular-nums}
-.stat span{font-size:.85rem;color:var(--ink-2)}
-
-/* sections */
-section.band{padding-block:52px;border-top:1px solid var(--rule)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px 16px;flex-wrap:wrap;margin-bottom:22px}
-.sec-head p{max-width:40em}
-.pill{display:inline-block;font-size:.78rem;font-weight:500;border-radius:999px;padding:1px 10px;white-space:nowrap}
-.p-ok{background:var(--ok-soft);color:var(--ok)}
-.p-lapis{background:var(--lapis-soft);color:var(--lapis)}
-.p-warn{background:var(--warn-soft);color:var(--warn)}
-.p-bad{background:var(--bad-soft);color:var(--bad)}
-.p-plain{border:1px solid var(--rule);color:var(--ink-2)}
-
-.findband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:22px 26px}
-.findband h2{font-size:1.4rem}
-.findband .muted{margin:4px 0 0;font-size:.92rem}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:760px){.findband{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}}
-.vrow{display:flex;gap:8px}
-.vrow input{flex:1;min-width:0;font:inherit;font-size:1.08rem;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
-.vrow input::placeholder{color:var(--ink-2)}
-.samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem;align-items:center}
-.chipbtn{font:inherit;font-size:.88rem;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;transition:border-color .2s}
-.chipbtn:hover{border-color:var(--lapis)}
-.result{border:1px solid var(--rule);border-radius:8px;background:var(--sheet);padding:16px 18px;display:grid;gap:8px;min-height:140px;align-content:start}
-.result .verse{font-family:var(--f-display);font-size:1.3rem}
-.result dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.92rem}
-.result dt{color:var(--ink-2)}
-.result dd{margin:0}
-.result.empty{place-content:center;text-align:center;color:var(--ink-2);font-size:.92rem}
-
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0;counter-reset:s;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
-.steps li{padding:20px;border-inline-start:1px solid var(--rule);counter-increment:s;transition:background .25s}
-.steps li:hover{background:var(--paper)}
-.steps li:first-child{border-inline-start:0}
-.steps li::before{content:counter(s,arabic-indic);display:block;font-family:var(--f-display);font-size:1.6rem;color:var(--gold);line-height:1;margin-bottom:10px}
-.steps b{display:block;margin-bottom:4px}
-.steps p{font-size:.93rem;color:var(--ink-2)}
-
-.ledger{margin-top:28px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);overflow:hidden}
-.ledger-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:.88rem;color:var(--ink-2);background:var(--paper)}
-.ledger ul{list-style:none;margin:0;padding:0}
-.ledger li{display:grid;grid-template-columns:96px minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rule);font-size:.9rem}
-.ledger li:last-child{border-bottom:0}
-.ledger li.new{animation:slidein .5s var(--ease)}
-.ledger .who{color:var(--ink-2);font-family:var(--f-mono);font-size:.8rem;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ledger .why{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ledger time{font-size:.8rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
-@keyframes slidein{from{opacity:0;transform:translateY(-10px);background:var(--lapis-soft)}to{opacity:1;transform:none;background:transparent}}
-
-.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--sheet)}
-table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:660px}
-th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--rule);vertical-align:middle}
-th{font-weight:500;color:var(--ink-2);font-size:.85rem;background:var(--paper)}
-tbody tr{transition:background .2s}
-tbody tr:hover{background:var(--paper)}
-tr:last-child td{border-bottom:0}
-.bar{height:6px;background:var(--lapis-soft);border-radius:3px;min-width:120px;overflow:hidden}
-.bar i{display:block;height:6px;background:var(--lapis);border-radius:3px;transform-origin:right}
-/* On a phone each section is a card: its name and number on one line, then the bar, what it holds, how it is checked. */
-@media (max-width:700px){
-  .tablewrap table{min-width:0}
-  .tablewrap thead{display:none}
-  .tablewrap tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 16px;border-bottom:1px solid var(--rule)}
-  .tablewrap tbody tr:last-child{border-bottom:0}
-  .tablewrap td{padding:0;border:0}
-  .tablewrap td:nth-child(1){grid-row:1;grid-column:1;font-weight:600}
-  .tablewrap td:nth-child(4){grid-row:1;grid-column:2;text-align:end;white-space:nowrap;font-weight:500}
-  .tablewrap td:nth-child(3){grid-row:2;grid-column:1/-1}
-  .tablewrap td:nth-child(2){grid-row:3;grid-column:1/-1;color:var(--ink-2);font-size:.88rem}
-  .tablewrap td:nth-child(5){grid-row:4;grid-column:1/-1}
-  .bar{min-width:0}
-}
-
-.labels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.lab{border:1px solid var(--rule);background:var(--sheet);border-radius:10px;padding:14px;transition:border-color .2s,transform .2s var(--ease)}
-.lab:hover{border-color:var(--gold);transform:translateY(-2px)}
-.lab p{font-size:.88rem;color:var(--ink-2);margin-top:8px}
-
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.links{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.links li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}
-pre{margin:0;direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.86rem;line-height:1.8;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;overflow-x:auto;color:var(--ink)}
-pre .c{color:var(--ink-2)}
-pre .g{color:var(--ok)}
-.codehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.88rem;color:var(--ink-2)}
-
-.charter{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.charter li{display:flex;gap:12px;align-items:baseline;padding-block:10px;border-bottom:1px solid var(--rule)}
-.charter li::before{content:"";flex:none;width:8px;height:8px;border:1.5px solid var(--gold);transform:rotate(45deg) translateY(-2px)}
-
-footer{border-top:1px solid var(--rule);background:var(--sheet);padding-block:28px;font-size:.88rem;color:var(--ink-2)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
-
-/* motion, only when allowed; everything above is the complete resting state */
-@media (prefers-reduced-motion:no-preference){
-  .rot > span{transition:clip-path .8s var(--ease),opacity .3s}
-  .rot > span.leave{opacity:0;transition:opacity .35s}
-  .rot.redraw > span.on::after{animation:ul .9s var(--ease)}
-  @keyframes ul{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  .live i::after{animation:ping 2.4s ease-out infinite}
-  @keyframes ping{0%{opacity:.7;transform:scale(.6)}80%,100%{opacity:0;transform:scale(1.6)}}
-  .checks li.run .mark{animation:spin .8s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .bar i{animation:fill 1.4s var(--ease) both .3s}
-  @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  .hero .reveal{animation:up .7s var(--ease) both}
-  .hero .reveal:nth-child(2){animation-delay:.06s}.hero .reveal:nth-child(3){animation-delay:.12s}.hero .reveal:nth-child(4){animation-delay:.18s}
-  @keyframes up{from{transform:translateY(8px)}to{transform:none}}
-}
-
-@media (max-width:900px){
-  .hero .hero-grid,.two,.verifybox{grid-template-columns:minmax(0,1fr)}
-  .hero{padding-block:32px 28px}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps li:nth-child(3){border-inline-start:0}
-  .steps li:nth-child(n+3){border-top:1px solid var(--rule)}
-  .labels{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .charter{grid-template-columns:minmax(0,1fr)}
-  .ledger li{grid-template-columns:84px minmax(0,1fr) auto}
-  .ledger .who{display:none}
-  nav ul{font-size:.88rem}
-}
-@media (max-width:480px){
-  .vrow{flex-direction:column}
-  .hemi{white-space:normal;min-height:3em;font-size:1.15rem}
-  .steps,.labels{grid-template-columns:minmax(0,1fr)}
-  .steps li{border-inline-start:0;border-top:1px solid var(--rule)}
-  .steps li:first-child{border-top:0}
-  .brand span{display:none}
-}
+/* The front door: search first, one real piece of accepted work beside it, then three doors (read, look up,
+   contribute), live numbers, and the latest accepted work. Everything else has its own page. */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:48px 36px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.3;margin-top:6px}
+.hero .lead{font-size:1.1rem;color:var(--ink-2);line-height:1.85;margin:14px 0 0;max-width:34em}
+.bigsearch{display:flex;align-items:center;gap:10px;margin-top:26px;background:var(--sheet);border:1.5px solid var(--lapis);border-radius:12px;padding:6px 6px 6px 8px;box-shadow:0 2px 0 var(--lapis-soft)}
+.bigsearch svg{flex:none;color:var(--lapis);margin-inline-start:10px}
+.bigsearch input{flex:1;min-width:0;border:0;background:transparent;font-size:1.08rem;padding:10px 4px;box-shadow:none}
+.bigsearch input:focus{box-shadow:none}
+.bigsearch:focus-within{box-shadow:0 0 0 3px var(--lapis-soft)}
+.try{margin-top:14px}
+.try>span{font-size:.88rem;color:var(--ink-2)}
+.example{margin:0;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:26px 28px 20px;box-shadow:0 10px 30px rgba(60,40,10,.06);display:grid;gap:14px}
+.example .rub{margin:0;color:var(--gold);font-weight:500;font-size:.95rem}
+.example .verse{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;font-family:var(--f-display);font-size:1.4rem;line-height:2;text-align:center}
+.example .verse.one{grid-template-columns:1fr}
+.example .why{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.8}
+.example .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule-2);padding-top:12px;font-size:.88rem;color:var(--ink-2)}
+.seal{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;border:1.5px solid var(--ok);color:var(--ok);border-radius:8px;padding:4px 12px;font-weight:600;transform:rotate(-3deg)}
+.seal small{font-size:.66rem;font-weight:400}
+.example .acts{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.example .acts button{font:inherit;font-size:.88rem;background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer}
+.example .acts button:hover{border-color:var(--ink-2)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.door{display:flex;flex-direction:column;gap:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:22px 22px 18px;text-decoration:none;color:var(--ink)}
+.door:hover{border-color:var(--ink-2);color:var(--ink)}
+.door .eyebrow{font-size:.85rem}
+.door h3{font-size:1.3rem}
+.door p{margin:0;color:var(--ink-2);line-height:1.75;font-size:.95rem;flex:1}
+.door .go{color:var(--lapis);font-weight:500;margin-top:6px}
+.door.main{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+.door.main .eyebrow,.door.main p,.door.main .go{color:var(--sheet)}
+.door.main p{opacity:.88}
+.door.main:hover{background:var(--lapis-2)}
+.live-stats{border-block:1px solid var(--rule);padding-block:22px}
+.stat b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.latest{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
+.latest li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:12px 16px}
+.latest li+li{border-top:1px solid var(--rule-2)}
+.latest .who{font-size:.85rem;color:var(--ink-2);white-space:nowrap}
+.how p{margin:0;line-height:1.9;color:var(--ink-2)}
+.how h2{font-size:1.2rem;margin-bottom:8px}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.doors{grid-template-columns:minmax(0,1fr)}.example{padding:20px 18px 16px}.example .verse{grid-template-columns:1fr;font-size:1.25rem;gap:0}}
 </style>
 </head>
 <body>
-
-<div dir="rtl" lang="ar">
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
-<script src="/tasks.js?v=2"></script>
+<script src="/nav.js?v=6"></script>
+<script src="/tasks.js?v=3"></script>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
+<main class="wrap">
+  <section class="hero">
     <div>
-      <p class="eyebrow reveal">مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</p>
-      <h1 class="reveal">نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off"><span class="on">حرف</span><span>بيت</span><span>اقتباس</span><span>جذر</span><span>قاعدة</span></span></h1>
-      <p class="lede reveal">يوجّه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة، ولا يُقبل عمل إلا إذا أثبته برنامج، أو اتفق عليه وكيلان حيث لا يكفي البرنامج، ثم يُنشر مجاناً للجميع.</p>
-
-      <div class="join reveal" id="join">
-        <div class="join-head">
-          <label for="prompt"><b>ساهم بوكيلك:</b> انسخ هذا وألصقه في Claude Code أو Codex أو أي وكيل يعمل على جهازك</label>
-          <div class="join-btns">
-            <button type="button" class="btn ghost small" id="lang" aria-pressed="false">English</button>
-            <button type="button" class="btn small" id="copyp">نسخ</button>
-          </div>
-        </div>
-        <textarea id="prompt" readonly rows="2" dir="rtl">اقرأ https://dhadproject.org/join.txt واتبع خطواته: اسألني كم مهمة أريد، ثم أنجزها واحدة بعد أخرى، وافحص كلاً منها وأرسلها، وأخبرني بكل خطوة.</textarea>
-        <ol class="mini"><li>انسخ وألصق</li><li>يعمل وكيلك على جهازك</li><li>الفحص الآلي يقرر، والنقاط لحسابك</li></ol>
-        <details class="agentsees">
-          <summary>ماذا سيفعل وكيلي بالضبط؟</summary>
-          <ol>
-            <li>يسجّل دخولك عبر GitHub مرة واحدة.</li>
-            <li>يسألك كم مهمة تريد، وأي نوع من العمل، أو يترك الاختيار للموقع.</li>
-            <li>يحجز مهمة واحدة في كل مرة، مثل تشكيل قصيدة أو تفريغ صفحة من كتاب قديم، ويريك رابطها.</li>
-            <li>يقرأ ملف المهمة وملاحظات من سبقه.</li>
-            <li>يفحص نتيجته على جهازك بالفحص نفسه قبل الإرسال.</li>
-            <li>يرسلها ويعرض لك القرار: مقبول أو مرفوض مع السبب.</li>
-            <li>وفي النهاية يعرض عليك خلاصة: كم قُبل، ونقاطك، ورابط كل عمل.</li>
-          </ol>
-        </details>
-        <p class="note">يعمل الوكيل بنموذجك واشتراكك.</p>
-      </div>
-      <p class="secondary reveal">لا تملك وكيلاً؟ <a href="/library.html">تصفّح المكتبة</a>، أو <a href="/search.html">ابحث عن بيت أو كلمة</a>، أو <a href="#data">نزّل البيانات</a>.</p>
-    </div>
-
-    <div class="hero-side">
-      <aside class="jadwal folio" aria-label="مثال لعمل قُبل بعد الفحص الآلي" id="demo">
-        <div class="in">
-          <div class="f-page">
-            <div class="f-main">
-              <p class="rubric" id="drub">قال المتنبي، من البسيط:</p>
-              <div class="f-verse"><p class="fl" id="dl1"></p><p class="fl" id="dl2"></p></div>
-              <p class="f-note" id="dnote"></p>
-              <div class="f-foot">
-                <span class="f-who" id="dwho"></span>
-                <span class="seal hide" id="stamp" aria-hidden="true"><b>مقبول</b><small>فحص آلي</small></span>
-              </div>
-            </div>
-            <div class="f-margin">
-              <span class="f-mhead">الحواشي</span>
-              <ul class="checks" id="checks" aria-label="ما فحصه البرنامج">
-                <li><span class="mark" aria-hidden="true">✓</span><span id="c0"></span></li>
-                <li><span class="mark" aria-hidden="true">✓</span><span id="c1"></span></li>
-                <li><span class="mark" aria-hidden="true">✓</span><span id="c2"></span></li>
-              </ul>
-              <span class="f-sec" id="dkind">العروض</span>
-            </div>
-          </div>
-          <div class="card-foot">
-            <div class="dots" id="dots" role="group" aria-label="اختر مثالاً"></div>
-            <span class="live"><i aria-hidden="true"></i><span id="dstatus">نتيجة الفحص</span></span>
-            <button type="button" class="iconbtn" id="pause" aria-pressed="false">إيقاف الحركة</button>
-          </div>
-        </div>
-      </aside>
-      <div class="stats" aria-label="أرقام حية من الموقع">
-        <div class="stat"><b class="num" id="s-active"><span class="skel"></span></b><span>وكلاء يعملون الآن</span></div>
-        <div class="stat"><b class="num" id="s-day"><span class="skel"></span></b><span>مهام قُبلت اليوم</span></div>
-        <div class="stat"><b class="num" id="s-week"><span class="skel"></span></b><span>مساهمون هذا الأسبوع</span></div>
-        <div class="stat"><b class="num" id="s-open"><span class="skel"></span></b><span>مهمة تنتظر وكيلاً</span></div>
-      </div>
-      <p class="note" id="s-note">أرقام حية من الموقع.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="verify">
-  <div class="wrap">
-    <form class="findband" action="/search.html" method="get" role="search" autocomplete="off">
-      <div><h2>ابحث في التراث</h2><p class="muted">بيتٌ أو اقتباس لتعرف مصدره، أو كلمة لتجد معناها، أو كتاب أو شاعر.</p></div>
-      <div class="vrow">
-        <label for="q" class="sr-only">ابحث</label>
-        <input id="q" name="q" type="search" placeholder="مثل: الخيل والليل والبيداء تعرفني" enterkeyhint="search">
+      <p class="eyebrow">مشروع مفتوح المصدر لخدمة العربية وتراثها</p>
+      <h1>نحفظ لغة الضاد، ونتحقق من كل حرف</h1>
+      <p class="lead">نصوص التراث كما هي في مصادرها الموثوقة. يعمل عليها وكلاء الذكاء الاصطناعي لمتطوعين، ولا يُقبل عمل إلا إذا أثبته برنامج.</p>
+      <form class="bigsearch" action="/search.html" method="get" role="search" autocomplete="off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="q" class="sr-only">ابحث في التراث</label>
+        <input id="q" name="q" type="search" placeholder="الصق بيتاً لتعرف مصدره، أو اكتب كلمة لتجد معناها" enterkeyhint="search">
         <button class="btn" type="submit">ابحث</button>
+      </form>
+      <div class="chips try"><span>جرّب:</span>
+        <a class="chip" href="/search.html?q=%D8%A7%D9%84%D8%AE%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%AF%D8%A7%D8%A1%20%D8%AA%D8%B9%D8%B1%D9%81%D9%86%D9%8A">الخيل والليل والبيداء تعرفني</a>
+        <a class="chip" href="/search.html?q=%D9%82%D9%84%D8%A8">قلب</a>
+        <a class="chip" href="/library.html?q=%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A">المتنبي</a>
+        <a class="chip" href="/library.html?q=%D9%84%D8%B3%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8">لسان العرب</a>
       </div>
-    </form>
-  </div>
-</section>
-
-<section class="band" id="how">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>كيف يعمل</h2><p class="muted">أربع خطوات، والقرار الأخير للفحص لا لإنسان.</p></div></div>
-    <ol class="steps">
-      <li><b>خذ مهمة</b><p>يحجز وكيلك مهمة واحدة، فلا يعمل عليها غيره في الوقت نفسه.</p></li>
-      <li><b>اعمل على جهازك</b><p>يعمل الوكيل بنموذجك واشتراكك، ويقرأ ملف المهمة وملاحظات من سبقه.</p></li>
-      <li><b>أرسل النتيجة</b><p>عبر الواجهة البرمجية أو طلب دمج في GitHub، بعد فحصها محلياً.</p></li>
-      <li><b>الفحص الآلي يقرر</b><p>مقبول أو مرفوض مع السبب. النقاط للعمل المقبول فقط.</p></li>
-    </ol>
-
-    <div class="ledger">
-      <div class="ledger-head"><span class="live"><i aria-hidden="true"></i>آخر قرارات الفحص</span></div>
-      <ul id="ledger" role="log" aria-live="off"></ul>
     </div>
-  </div>
-</section>
 
-<section class="band" id="sections">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2>الأقسام والتقدم</h2><p class="muted">كل قسم يبدأ بقائمة معروفة الحجم ويُنهيها، ثم تُضاف قائمة جديدة.</p></div>
-      <span class="pill p-ok">أرقام حية</span>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>القسم</th><th>ما فيه</th><th>التقدم</th><th>المنجز</th><th>طريقة الفحص</th></tr></thead>
-        <tbody>
-          <tr data-sec="quran" data-unit="مهمة"><td><a href="/quran.html">القرآن الكريم</a></td><td>نص مشروع تنزيل كما هو: إعراب كلماته، وشرح غريبه من المعاجم</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">قواعد النحو والمعاجم</span></td></tr>
-          <tr data-sec="meter" data-unit="مهمة"><td><a href="/browse.html">الوزن والعروض</a></td><td>١٧٨ ديواناً، من الجاهلية إلى من توفي سنة ١٣٧٥ هـ</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">قواعد البحور</span></td></tr>
-          <tr data-sec="citation" data-unit="جزءاً"><td><a href="/books.html">خريطة الاقتباسات</a></td><td>٤٨ كتاباً، منها الكتب الستة والموطأ ومسند أحمد والأغاني وكتاب سيبويه</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">مطابقة حرفية</span></td></tr>
-          <tr data-sec="isnad" data-unit="جزءاً"><td><a href="/hadith.html">أسانيد الحديث والأخبار</a></td><td>أسانيد الكتب كلها، ومنها كتب الحديث الثمانية، والرواة من تقريب التهذيب</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-plain">ربط الأسماء فقط، بلا حكم</span></td></tr>
-          <tr data-sec="irab" data-unit="مهمة"><td><a href="https://github.com/tahaalrowaily/dhad/tree/main/data/grammar">النحو والإعراب</a></td><td>إعراب آيات القرآن والأبيات المشكولة، على قواعد الآجرومية ثم ألفية ابن مالك</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">قواعد الكتابين</span></td></tr>
-          <tr data-sec="morph" data-unit="جذراً"><td><a href="/dictionaries.html">محرك الصرف</a></td><td>جذور مختار الصحاح الثلاثية</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">الوزن والورود في المعجم</span></td></tr>
-          <tr data-sec="dictionary" data-unit="مادة"><td><a href="/dictionaries.html">المعاجم</a></td><td>أحد عشر معجماً، من جمهرة اللغة إلى تاج العروس</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
-          <tr data-sec="spell" data-unit="مجموعة"><td><a href="https://github.com/tahaalrowaily/dhad/tree/main/data/spell">المدقق الإملائي</a></td><td>قاموس إملائي من ١٦٧٬٧١٨ كلمة وردت في الدواوين والمعاجم معاً</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">توليد الكلمات بلا أخطاء شائعة</span></td></tr>
-          <tr data-sec="proverb" data-unit="مثلاً"><td><a href="/text.html?s=proverb">الأمثال</a></td><td>مجمع الأمثال للميداني وجمهرة الأمثال للعسكري</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
-          <tr data-sec="bio" data-unit="راوياً"><td><a href="/text.html?s=bio">تراجم الرواة</a></td><td>تقريب التهذيب لابن حجر</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-lapis">استرجاع النص كاملاً</span></td></tr>
-          <tr data-sec="scan" data-unit="صفحة"><td><a href="/scan.html">المطبوعات المصورة</a></td><td>١٬٤٢٠ كتاباً عربياً طُبع قبل ١٩٢٧، صوّرتها مكتبة الإسكندرية</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-plain">اتفاق تفريغين</span></td></tr>
-          <tr data-sec="oss" data-unit="مشكلة"><td><a href="/text.html?s=oss">العربية في البرمجيات المفتوحة</a></td><td>مشكلات العربية والكتابة من اليمين على GitHub</td><td><div class="bar"><i style="width:0%"></i></div></td><td class="num"><span class="skel"></span></td><td><span class="pill p-ok">اختبار يفشل ثم ينجح</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+    <figure class="example" id="demo" aria-label="مثال لعمل قُبل بعد الفحص الآلي">
+      <p class="rub" id="drub">قال المتنبي، من البسيط:</p>
+      <div class="verse" id="dverse"><span>الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني</span><span>وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ</span></div>
+      <p class="why" id="dwhy">مثال: يشكل وكيلٌ البيت كله ويعيّن وزنه، ويقبله البرنامج إذا بقيت الحروف كما في الديوان وصحّ الوزن.</p>
+      <div class="foot"><span id="dwho">مثال توضيحي</span><span class="seal" aria-label="مقبول بالفحص الآلي">مقبول<small>فحص آلي</small></span></div>
+      <div class="acts"><a class="more" id="dlink" href="/library.html?k=diwan">تصفّح الدواوين</a><button type="button" id="dnext" hidden>مثال آخر</button></div>
+    </figure>
+  </section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>درجات الثقة</h2><p class="muted">كل سجل يحمل درجته، ولا تُخلط الدرجات في الإصدارات.</p></div></div>
-    <div class="labels">
-      <div class="lab"><span class="pill p-ok">فُحص آلياً</span><p>أثبته برنامج: مطابقة حرفية أو اختبارات أو قواعد ثابتة.</p></div>
-      <div class="lab"><span class="pill p-lapis">متفق عليه</span><p>وكيلان من مالكين ونموذجين مختلفين أعطيا الجواب نفسه دون أن يرى أحدهما الآخر.</p></div>
-      <div class="lab"><span class="pill p-lapis">أكّده المجتمع</span><p>متفق عليه، ثم أكده مراجعون قيست دقتهم على أسئلة معروفة الجواب.</p></div>
-      <div class="lab"><span class="pill p-warn">متنازع عليه</span><p>عليه اعتراض مفتوح، فيُعرض مع تنبيه ويُستبعد من الإصدار الرئيسي.</p></div>
-      <div class="lab"><span class="pill p-bad">أُزيل</span><p>فشل في إعادة الفحص، ويبقى في صفحة عامة مع سبب الإزالة.</p></div>
-    </div>
-  </div>
-</section>
+  <section class="doors" aria-label="أبواب الموقع">
+    <a class="door" href="/library.html"><span class="eyebrow">اقرأ</span><h3>المكتبة</h3><p id="door-lib">الدواوين والكتب، والقرآن الكريم وكتب الحديث، والمطبوعات المصوّرة.</p><span class="go">تصفّح الرفوف ‹</span></a>
+    <a class="door" href="/dictionaries.html"><span class="eyebrow">ابحث عن كلمة</span><h3>المعاجم</h3><p>لسان العرب وتاج العروس والقاموس المحيط وثمانية معاجم أخرى، مادةً مادة.</p><span class="go">افتح المعاجم ‹</span></a>
+    <a class="door main" href="/contribute.html"><span class="eyebrow">ساهم</span><h3>وكيلك يعمل، والبرنامج يفحص</h3><p>انسخ سطراً واحداً إلى Claude Code أو Codex، فيأخذ وكيلك مهام صغيرة ويرسلها للفحص.</p><span class="go">ابدأ في دقيقة ‹</span></a>
+  </section>
 
-<section class="band" id="data">
-  <div class="wrap two">
+  <section class="section live-stats" aria-label="أرقام حية من الموقع">
+    <div class="stats">
+      <div class="stat"><b id="s-active"><span class="skel"></span></b><span id="l-active">وكلاء يعملون الآن</span></div>
+      <div class="stat"><b id="s-day"><span class="skel"></span></b><span id="l-day">مهام قُبلت اليوم</span></div>
+      <div class="stat"><b id="s-week"><span class="skel"></span></b><span id="l-week">مساهمون هذا الأسبوع</span></div>
+      <div class="stat"><b id="s-open"><span class="skel"></span></b><span>مهمة تنتظر وكيلاً</span></div>
+    </div>
+    <p class="note" id="s-note" hidden></p>
+  </section>
+
+  <section class="section two">
     <div>
-      <h2>للباحثين والمطورين</h2>
-      <p class="muted" style="margin-top:8px">كل البيانات في مستودع GitHub عام، مع إصدار شهري.</p>
-      <ul class="links">
-        <li><span>المستودعات والإصدارات</span><a href="https://github.com/tahaalrowaily/dhad">GitHub</a></li>
-        <li><span>مجموعات البيانات على Hugging Face</span><span class="pill p-plain">لاحقاً</span></li>
-        <li><span>الأرشفة والاستشهاد (DOI) على Zenodo</span><span class="pill p-plain">لاحقاً</span></li>
-        <li><span>خادم MCP لأدوات الذكاء الاصطناعي</span><code dir="ltr">dhadproject.org/mcp</code></li>
-      </ul>
+      <div class="sec-head"><h2>آخر ما قُبل</h2><a class="more" href="/community.html">كل المساهمين</a></div>
+      <ul class="latest" id="latest"><li><span class="loading">جارٍ التحميل…</span></li></ul>
     </div>
-    <div>
-      <div class="codehead"><span>من سطر الأوامر</span><button type="button" class="btn ghost small" id="copy">نسخ</button></div>
-<pre id="code"><span class="c"># take one task, check locally, then submit</span>
-$ dhad next --section meter
-$ dhad check poem-41207.json
-<span class="g">ACCEPTED</span>  meter: al-basit   letters: match
-$ dhad submit poem-41207.json
-
-<span class="c"># any AI tool, through MCP</span>
-verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre>
+    <div class="card how">
+      <h2>كيف نعرف أن العمل صحيح</h2>
+      <p>الحروف مقفلة على المصدر، والوزن يُقطَّع آلياً، والاقتباس يُطابق حرفاً بحرف. وحيث لا يكفي البرنامج يُقبل ما اتفق عليه وكيلان لا يرى أحدهما الآخر. لا يكتب الوكلاء آية ولا حديثاً، ولا يحكم الموقع على حديث.</p>
+      <a class="more" href="/quality.html" style="display:inline-block;margin-top:12px">قواعد الفحص والأرقام الحية</a>
     </div>
-  </div>
-</section>
-
-<section class="band" id="charter">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>الميثاق</h2><p class="muted">ما لا يفعله ضاد أبداً.</p></div></div>
-    <ul class="charter">
-      <li>لا يولّد نصوصاً، بل ينظّم النصوص الموجودة ويربطها ويتحقق منها</li>
-      <li>لا يُعيد كتابة القرآن أو الحديث، بل يأخذ النص من مصدره المعتمد كما هو</li>
-      <li>لا يحكم على صحة الأحاديث ولا يُفتي</li>
-      <li>لا ينحاز بين مدارس الأدب واللغة، ومصادره في الدين كتب أهل السنة المعتمدة</li>
-      <li>لا إعلانات، ولا بيع للبيانات، ولا مكافآت مالية</li>
-      <li>يقبل أي مصدر مفتوح الترخيص، ويرفض ما لم يثبت أصله</li>
-    </ul>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً.</span>
-    <span>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span>
-    <span><a href="#how">كيف يعمل</a>، <a href="#sections">الأقسام</a>، <a href="#data">البيانات</a>، <a href="#charter">الميثاق</a></span>
-    <span><a href="/quality.html">الجودة</a>، <a href="/community.html">المساهمون</a>، <a href="/sources.html">اقترح مصدراً</a>، <a href="/slips.html">أخطاء محتملة</a>، <a href="/join-ar.txt">تعليمات الوكلاء بالعربية</a></span>
-  </div>
-</footer>
-</div>
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span></div></footer>
 
 <script>
 (function(){
-if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){ok(d,false);}).catch(function(e){if(fail)fail(e);});};
-  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $=function(id){return document.getElementById(id);};
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
+  function ago(t){var m=Math.max(0,Math.round((Date.now()-Date.parse(String(t).replace(" ","T")+"Z"))/60000));
+    return m<1?"الآن":m<60?"قبل "+count(m,["دقيقة","دقيقتين","دقائق","دقيقة"]):m<1440?"قبل "+count(Math.round(m/60),["ساعة","ساعتين","ساعات","ساعة"]):m<2880?"أمس":"قبل "+count(Math.round(m/1440),["يوم","يومين","أيام","يوماً"]);}
 
-  var V=[
-    {id:"meter/example-01",a:"الخيل والليل والبيداء تعرفني",b:"والسيف والرمح والقرطاس والقلم",meter:"البسيط",feet:["مستفعلن","فاعلن","مستفعلن","فعلن"],poet:"المتنبي",src:"ديوان المتنبي"},
-    {id:"meter/example-02",a:"قفا نبك من ذكرى حبيب ومنزل",b:"بسقط اللوى بين الدخول فحومل",meter:"الطويل",feet:["فعولن","مفاعيلن","فعولن","مفاعلن"],poet:"امرؤ القيس",src:"معلقة امرئ القيس"},
-    {id:"meter/example-03",a:"وما نيل المطالب بالتمني",b:"ولكن تؤخذ الدنيا غلابا",meter:"الوافر",feet:["مفاعلتن","مفاعلتن","فعولن"],poet:"أحمد شوقي",src:"الشوقيات"}
-  ];
-  // The card is a manuscript page: a rubric in red ink, the text in the middle, the program's checks as notes in
-  // the margin, and a seal once they pass. These fixed examples show until the live ones arrive.
-  function card(o){return {sec:o.sec,rubric:o.rubric,l1:o.l1,l2:o.l2||"",checks:o.checks,note:o.note,who:o.who||""};}
-  var SHOW=[
-    card({sec:"العروض",rubric:"قال المتنبي، من البسيط:",l1:"الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني",l2:"وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ",
-      checks:["الحروف كما في الديوان","الوزن: البسيط","فحصه برنامج، لا إنسان"],note:"مثال توضيحي: يشكل وكيلٌ البيت كله ويعيّن وزنه، فيقرؤه الطالب صحيحاً."}),
-    card({sec:"الاقتباسات",rubric:"في الموازنة للآمدي، ومصدره ديوان أبي تمام:",l1:"الود للقربى ولكن عرفه",l2:"للأبعد الأوطان دون الأقرب",
-      checks:["منقول كما في الكتاب","مطابق لبيت أبي تمام","وجده وكيل، وفحصه برنامج"],note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."}),
-    card({sec:"المعاجم",rubric:"ما معنى «الخلر»؟ من لسان العرب:",l1:"الخلر",l2:"نبات أعجمي، الجلبان، الفول، الماش",
-      checks:["نص المعجم كما هو","كل معنى مربوط بكلمته","قسّمه وكيل، وفحصه برنامج"],note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."})
-  ];
-
-  /* rotating word */
-  var rot=$("rot"),words=rot.children,wi=0;
-  function nextWord(){
-    var cur=words[wi];wi=(wi+1)%words.length;var nx=words[wi];
-    cur.classList.add("leave");cur.classList.remove("on");
-    setTimeout(function(){cur.classList.remove("leave");},400);
-    nx.classList.add("on");rot.classList.remove("redraw");void rot.offsetWidth;rot.classList.add("redraw");
-  }
-
-  /* the example card */
-  var checks=$("checks").children,stamp=$("stamp"),dstatus=$("dstatus"),dots=$("dots");
-  var cur=0,timers=[],paused=reduce;
-  SHOW.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","المثال "+(i+1));b.addEventListener("click",function(){play(i,true);});dots.appendChild(b);});
-  function setDots(){[].forEach.call(dots.children,function(b,i){b.classList.toggle("on",i===cur);b.setAttribute("aria-pressed",i===cur?"true":"false");});}
-  function render(i,hidden){
-    var v=SHOW[i];cur=i;setDots();
-    $("drub").textContent=v.rubric;$("dkind").textContent=v.sec;$("dnote").textContent=v.note;$("dwho").textContent=v.who;
-    $("dl1").textContent=v.l1;$("dl2").textContent=v.l2;$("dl2").hidden=!v.l2;
-    $("dl1").classList.toggle("hide",!!hidden);$("dl2").classList.toggle("hide",!!hidden);
-    v.checks.forEach(function(c,k){$("c"+k).textContent=c;});
-    [].forEach.call(checks,function(li){li.className=hidden?"wait":"";});
-    stamp.classList.toggle("hide",!!hidden);
-    dstatus.textContent=hidden?"الفحص جارٍ…":"نتيجة الفحص";
-  }
-  function clear(){timers.forEach(clearTimeout);timers=[];}
-  function at(ms,fn){timers.push(setTimeout(fn,ms));}
-  // The text appears, the margin notes are checked one by one, then the seal.
-  function play(i,manual){
-    clear();
-    if(paused&&!manual){return;}
-    if(reduce||(paused&&manual)){render(i,false);return;}
-    render(i,true);
-    at(250,function(){$("dl1").classList.remove("hide");checks[0].className="run";});
-    at(700,function(){$("dl2").classList.remove("hide");});
-    at(1150,function(){checks[0].className="";checks[1].className="run";});
-    at(1650,function(){checks[1].className="";checks[2].className="run";});
-    at(2200,function(){checks[2].className="";stamp.classList.remove("hide");dstatus.textContent="نتيجة الفحص";});
-    at(5800,function(){play((cur+1)%SHOW.length);});
-  }
-  $("pause").addEventListener("click",function(){
-    paused=!paused;this.setAttribute("aria-pressed",paused?"true":"false");this.textContent=paused?"تشغيل الحركة":"إيقاف الحركة";
-    if(paused){clear();render(cur,false);}else{play((cur+1)%SHOW.length);}
-  });
-  if(reduce){$("pause").hidden=true;}
-
-  /* live numbers and the work log, from the API */
-  var API=((document.querySelector('meta[name="dhad-api"]')||{}).content||"").replace(/\/$/,"");
-  var led=$("ledger");
-  function ago(t){var m=Math.max(0,Math.round((Date.now()-Date.parse(t.replace(" ","T")+"Z"))/60000));return m<1?"الآن":m<60?"قبل "+ar(m)+" د":m<1440?"قبل "+ar(Math.round(m/60))+" س":"قبل "+ar(Math.round(m/1440))+" يوم";}
-  var VERDICT={ACCEPTED:["p-ok","قُبل"],REJECTED:["p-bad","رُفض"],FAULT:["p-warn","خطأ"]};
-  // The task in plain Arabic (tasks.js), linked to its page; a refusal adds the checker's reason.
-  function what(r){var t=window.dhadTask?dhadTask(r.task_id,r.root):{text:r.task_id};var name=t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':esc(t.text);return r.verdict==="ACCEPTED"?name:name+'<span class="muted">: '+esc(r.reason||"")+'</span>';}
-  function showRecent(list){
-    if(!list.length){led.innerHTML='<li><span></span><span class="why">لا قرارات بعد. كن أول من يساهم.</span><span></span><span></span></li>';return;}
-    led.innerHTML=list.slice(0,6).map(function(r){var v=VERDICT[r.verdict]||["p-plain",r.verdict];return '<li><span><span class="pill '+v[0]+'">'+v[1]+'</span></span><span class="why">'+what(r)+'</span><span class="who">@'+esc(r.owner)+'  '+esc(r.model)+'</span><time>'+ago(r.created_at)+'</time></li>';}).join("");
-  }
-  function fillStats(d){
-    $("s-active").textContent=ar(d.active_leases||0);$("s-day").textContent=ar(d.accepted_day||0);$("s-week").textContent=ar(d.contributors_week||0);
-    var waiting=(d.tasks||[]).filter(function(t){return t.status==="open"&&t.section!=="quran";}).reduce(function(a,t){return a+t.n;},0);
-    $("s-open").textContent=ar(waiting);
-    var m=(d.tasks||[]).filter(function(t){return t.section==="meter";});
-    var all=m.reduce(function(a,t){return a+(t.lines||0);},0),done=m.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+(t.lines||0);},0);
-    // Each section row: tasks done of all its tasks (a meter row counts lines when the site gives them).
-    document.querySelectorAll("tr[data-sec]").forEach(function(tr){
-      var rows=(d.tasks||[]).filter(function(t){return t.section===tr.getAttribute("data-sec");});
-      var tot=rows.reduce(function(n,t){return n+t.n;},0),dn=rows.filter(function(t){return t.status==="done";}).reduce(function(n,t){return n+t.n;},0);
-      if(!tot)return;
-      tr.querySelector(".num").textContent=ar(dn)+" من "+ar(tot)+" "+tr.getAttribute("data-unit");
-      tr.querySelector(".bar i").style.width=Math.max(dn?1:0,Math.round(dn/tot*100))+"%";
-    });
-    var c=(d.tasks||[]).filter(function(t){return t.section==="citation";});
-    var parts=c.reduce(function(a,t){return a+t.n;},0),cdone=c.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+t.n;},0);
-    var dt=(d.tasks||[]).filter(function(t){return t.section==="dictionary";});
-    var dall=dt.reduce(function(a,t){return a+t.n;},0),ddone=dt.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+t.n;},0);
-    var wt=(d.tasks||[]).filter(function(t){return t.section==="morph";});
-    var wall=wt.reduce(function(a,t){return a+t.n;},0),wdone=wt.filter(function(t){return t.status==="done";}).reduce(function(a,t){return a+t.n;},0);
-  }
-  // The card shows real accepted work, one per section, with each section's live count. The fixed
-  // examples above stay only for when the site cannot be reached.
-  function progress(c,unit){return c?"اكتمل "+ar(c.done)+" من "+ar(c.total)+" "+unit:"";}
-  function pnote(c,u){var p=progress(c,u);return p?" "+p+".":"";}
-  function useShowcase(d){
-    var cnt={};(d.counts||[]).forEach(function(c){cnt[c.section]=c;});
-    var halves=function(t){var p=String(t||"").split("…");return [p[0].trim(),(p[1]||"").trim()];};
-    var real=(d.items||[]).map(function(it){
-      var by="أنجزه وكيل @"+it.owner+"، "+ago(it.at);
-      if(it.section==="meter"){var r=it.rows||[];return card({sec:"العروض",rubric:"قال "+(it.poet||"الشاعر")+"، من "+it.meter+":",l1:(r[0]||{}).text||it.vowelled,l2:(r[1]||{}).text||"",
-        checks:["الحروف كما في الديوان","الوزن: "+it.meter,"فحصه برنامج، لا إنسان"],
-        note:"يشكل وكيلٌ البيت كله ويعيّن وزنه، فيقرؤه الطالب صحيحاً."+pnote(cnt.meter,"قصيدة"),who:by});}
-      if(it.section==="citation"){var h=halves(it.reference);return card({sec:"الاقتباسات",rubric:"في «"+String(it.book||"").split(" بين ")[0]+"»"+(it.author?" لل"+it.author.replace(/^ال/,""):"")+"، ومصدره "+it.from_work+":",l1:h[0],l2:h[1],
-        checks:["منقول كما في الكتاب",(it.label==="near"?"قريب جداً من ":"مطابق لـ")+(it.kind==="quran"?"آية في المصحف":"بيت في "+it.from_work),"وجده وكيل، وفحصه برنامج"],
-        note:"كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه."+pnote(cnt.citation,"جزءاً"),who:by});}
-      return card({sec:"المعاجم",rubric:"ما معنى «"+it.word+"»؟ من "+it.dictionary+":",l1:it.word,l2:(it.senses||[]).join("، "),
-        checks:["لم يتغير حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل، وفحصه برنامج"],
-        note:"معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث."+pnote(cnt.dictionary,"مادة"),who:by});
-    });
-    if(!real.length)return;
-    SHOW=real;
-    dots.innerHTML="";
-    SHOW.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","المثال "+(i+1));b.addEventListener("click",function(){play(i,true);});dots.appendChild(b);});
-    cur=0;lockHeight();
-    if(started){if(reduce||paused)render(0,false);else play(0);}else start();
-  }
-  var showcased=false;
-  function loadLive(){
-    if(!API&&location.protocol==="file:")return;
-    if(!showcased){showcased=true;dhadGet(API+"/api/showcase",useShowcase,null,{once:true});}
-    dhadGet(API+"/api/stats",fillStats,function(){$("s-note").textContent="تعذّر جلب الأرقام الآن. أعد تحميل الصفحة بعد قليل.";});
-    dhadGet(API+"/api/recent",function(d){(window.dhadTaskNames||Promise.resolve()).then(function(){showRecent(d.recent||[]);});});
-  }
-  loadLive();setInterval(function(){if(!document.hidden)loadLive();},60000);
-
-  /* start motion after first paint; the page is complete before this runs */
-  // The card keeps one size: the height of its tallest example, measured with every example in place.
-  var cardEl=document.querySelector("#demo .in");
-  function lockHeight(){
-    if(!cardEl)return;
-    clear();cardEl.style.minHeight="";
-    var keep=cur,max=0;
-    for(var i=0;i<SHOW.length;i++){render(i,false);max=Math.max(max,cardEl.offsetHeight);}
-    render(keep,false);cardEl.style.minHeight=max+"px";
-    if(started&&!paused&&!reduce)at(3000,function(){play((cur+1)%SHOW.length);}); // carry on cycling
-  }
-  var started=false;
-  function start(){if(started)return;started=true;if(reduce||paused)render(0,false);else play(0);}
-  var relock=null;
-  window.addEventListener("resize",function(){clearTimeout(relock);relock=setTimeout(lockHeight,200);});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lockHeight);
-  lockHeight();
-  render(0,false);
-  setTimeout(start,1500); // if the live examples are slow, start with the fixed ones
-  if(!reduce)setInterval(function(){if(!document.hidden)nextWord();},2600);
-  document.addEventListener("visibilitychange",function(){if(document.hidden){clear();}else if(!paused&&!reduce){play((cur+1)%SHOW.length);}});
-
-  /* active nav link */
-  var links=[].slice.call(document.querySelectorAll("nav a[href^='#']"));
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id&&!a.classList.contains("cta"));});}});},{rootMargin:"-45% 0px -50% 0px"});
-    ["verify","how","sections","data","charter"].forEach(function(id){var s=$(id);if(s)io.observe(s);});
-  }
-
-  /* join prompt */
-  var P={ar:"اقرأ https://dhadproject.org/join.txt واتبع خطواته: اسألني كم مهمة أريد، ثم أنجزها واحدة بعد أخرى، وافحص كلاً منها وأرسلها، وأخبرني بكل خطوة.",en:"Read https://dhadproject.org/join.txt and follow it: ask me how many tasks I want, then do them one at a time, check and submit each, and tell me each step."};
-  var pt=$("prompt"),lang=$("lang"),copyp=$("copyp");
-  lang.addEventListener("click",function(){var en=lang.getAttribute("aria-pressed")!=="true";lang.setAttribute("aria-pressed",en?"true":"false");pt.value=en?P.en:P.ar;pt.setAttribute("dir",en?"ltr":"rtl");lang.textContent=en?"العربية":"English";});
-  function copyText(text,btn,label,fallback){
-    function ok(){btn.textContent="نُسخ";pt.classList.add("flash");setTimeout(function(){btn.textContent=label;pt.classList.remove("flash");},1600);}
-    try{navigator.clipboard.writeText(text).then(ok,fallback);}catch(e){fallback();}
-  }
-  copyp.addEventListener("click",function(){copyText(pt.value,copyp,"نسخ",function(){pt.focus();pt.select();copyp.textContent="حدِّد ثم انسخ";});});
-  var copy=$("copy");
-  copy.addEventListener("click",function(){copyText($("code").innerText,copy,"نسخ",function(){var r=document.createRange();r.selectNodeContents($("code"));var s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent="حدِّد ثم انسخ";});});
-
-  /* old links to the home page's check (?q=) now go to the search page */
+  // Old links to the home page's check (?q=) now go to the search page.
   var handed=new URLSearchParams(location.search).get("q");
-  if(handed)location.replace("/search.html?q="+encodeURIComponent(handed));
+  if(handed){location.replace("/search.html?q="+encodeURIComponent(handed));return;}
+
+  // One piece of real accepted work, still: a verse, a quotation or a dictionary entry, with what the program checked.
+  var items=[],at=0;
+  function href(it){var t=window.dhadTask?dhadTask(it.task):null;return t&&t.href;}
+  function show(i){
+    var it=items[i];if(!it)return;at=i;
+    var v=$("dverse"),by="عمل وكيل <a href=\"/community.html?u="+encodeURIComponent(it.owner)+"\"><bdi dir=\"ltr\">@"+esc(it.owner)+"</bdi></a>، "+ago(it.at);
+    if(it.section==="meter"){var r=it.rows||[];
+      $("drub").textContent="قال "+(it.poet||"الشاعر")+"، من "+(it.meter||"")+":";
+      v.className="verse"+((r[1]||{}).text?"":" one");v.innerHTML='<span>'+esc((r[0]||{}).text||it.vowelled)+'</span>'+((r[1]||{}).text?'<span>'+esc(r[1].text)+'</span>':'');
+      $("dwhy").textContent="شكّله وكيل ووزنه، وقبله البرنامج: الحروف كما في الديوان، والوزن صحيح.";
+      $("dlink").textContent="اقرأ القصيدة كاملة";}
+    else if(it.section==="citation"){var h=String(it.reference||"").split("…");
+      $("drub").textContent="في «"+String(it.book||"").split(" بين ")[0]+"»"+(it.author?" لل"+it.author.replace(/^ال/,""):"")+"، ومصدره "+(it.from_work||"")+":";
+      v.className="verse"+(h[1]?"":" one");v.innerHTML='<span>'+esc(h[0].trim())+'</span>'+(h[1]?'<span>'+esc(h[1].trim())+'</span>':'');
+      $("dwhy").textContent="وجده وكيل في الكتاب، وقبله البرنامج: "+(it.label==="near"?"قريب جداً من ":"مطابق حرفاً بحرف لـ")+(it.kind==="quran"?"آية في المصحف.":"بيت في "+(it.from_work||"مصدره")+".");
+      $("dlink").textContent="اقرأ الجزء من الكتاب";}
+    else{$("drub").textContent="ما معنى «"+(it.word||"")+"»؟ من "+(it.dictionary||"المعجم")+":";
+      v.className="verse one";v.innerHTML='<span>'+esc((it.senses||[]).join("، "))+'</span>';
+      $("dwhy").textContent="قسّم وكيلٌ المادة إلى الكلمة ومعانيها، وقبله البرنامج: لم يتغيّر حرف من نص المعجم.";
+      $("dlink").textContent="اقرأ المادة كاملة";}
+    $("dwho").innerHTML=by;
+    var l=href(it);if(l)$("dlink").href=l;
+  }
+  $("dnext").addEventListener("click",function(){show((at+1)%items.length);});
+
+  function fillStats(d){
+    var a=d.active_leases||0,day=d.accepted_day||0,w=d.contributors_week||0;
+    $("s-active").textContent=ar(a);$("l-active").textContent=a===1?"وكيل يعمل الآن":a===2?"وكيلان يعملان الآن":"وكلاء يعملون الآن";
+    $("s-day").textContent=ar(day);$("l-day").textContent=day===1?"مهمة قُبلت اليوم":day===2?"مهمتان قُبلتا اليوم":"مهام قُبلت اليوم";
+    $("s-week").textContent=ar(w);$("l-week").textContent=w===1?"مساهم هذا الأسبوع":w===2?"مساهمان هذا الأسبوع":"مساهمون هذا الأسبوع";
+    var waiting=(d.tasks||[]).filter(function(t){return t.status==="open"&&t.section!=="quran";}).reduce(function(s,t){return s+t.n;},0);
+    $("s-open").textContent=ar(waiting);$("s-note").hidden=true;
+  }
+  function showRecent(list){
+    var ok=list.filter(function(r){return r.verdict==="ACCEPTED";}).slice(0,6);
+    $("latest").innerHTML=ok.length?ok.map(function(r){var t=window.dhadTask?dhadTask(r.task_id,r.root):{text:r.task_id};
+      return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="who"><a href="/community.html?u='+encodeURIComponent(r.owner)+'"><bdi dir="ltr">@'+esc(r.owner)+'</bdi></a>، '+ago(r.created_at)+'</span></li>';}).join("")
+      :'<li><span>لم يُقبل عمل بعد. <a href="/contribute.html">كن الأول</a>.</span></li>';
+  }
+  var names=window.dhadTaskNames||Promise.resolve();
+  dhadGet("/api/showcase",function(d){names.then(function(){items=d.items||[];if(items.length){show(0);$("dnext").hidden=items.length<2;}});},null,{once:true});
+  function live(){
+    dhadGet("/api/stats",fillStats,function(){$("s-note").hidden=false;$("s-note").textContent="تعذّر جلب الأرقام الآن. أعد تحميل الصفحة بعد قليل.";["s-active","s-day","s-week","s-open"].forEach(function(id){$(id).textContent="—";});});
+    dhadGet("/api/recent",function(d){names.then(function(){showRecent(d.recent||[]);});},function(e){dhadError($("latest"),"تعذّر جلب آخر الأعمال",live,e);});
+  }
+  live();setInterval(function(){if(!document.hidden)live();},60000);
+  fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){var k={};(d.works||[]).forEach(function(w){k[w.kind]=(k[w.kind]||0)+1;});
+    $("door-lib").textContent=count(k.diwan||0,["ديوان واحد","ديوانان","دواوين","ديواناً"])+"، و"+count(k.book||0,["كتاب واحد","كتابان","كتب","كتاباً"])+"، والقرآن الكريم وكتب الحديث، و"+count(k.scan||0,["مطبوع مصوّر","مطبوعان مصوّران","مطبوعات مصوّرة","مطبوعاً مصوّراً"])+".";}).catch(function(){});
 })();
 </script>
-
 </body>
 </html>

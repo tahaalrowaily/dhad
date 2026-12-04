@@ -25,10 +25,10 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   var qs = new URLSearchParams(location.search), view = document.getElementById("view"), intro = document.getElementById("intro");
   var col = qs.get("c"), ch = Number(qs.get("ch")) || 0, hid = qs.get("h"), page = Math.max(0, Number(qs.get("p")) || 0);
   var crumbs = function (items) {
-    return '<nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span>' +
+    return '<nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span>' +
       items.map(function (x, i) { return (i ? '<span aria-hidden="true">/</span>' : "") + (x[1] ? '<a href="' + x[1] + '">' + esc(x[0]) + "</a>" : "<span>" + esc(x[0]) + "</span>"); }).join("") + "</nav>";
   };
-  var fail = function () { view.innerHTML = '<p class="empty">تعذّر التحميل. حاول مرة أخرى.</p>'; };
+  var fail = function (e) { if (window.dhadError) dhadError(view, 'تعذّر التحميل', null, e); else view.innerHTML = '<p class="empty">تعذّر التحميل.</p>'; };
   var nar = function (h, c) {
     return '<article class="nar"><span class="no">' + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + "</span>" +
       '<p class="isnad">' + show(h.isnad) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +

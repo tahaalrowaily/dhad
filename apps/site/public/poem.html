@@ -9,19 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: a page of a printed diwan. Each line (بيت) is two justified halves with the line number between them,
    inside the manuscript's ruled frame; meter, rhyme and the feet of each half sit with the text they describe. */
-.head{padding-block:32px 18px;display:grid;gap:10px;text-align:center;justify-items:center}
-.head .crumbs{justify-self:start}
-.eyebrow{font-size:.9rem;color:var(--gold)}
-.head h1{font-size:clamp(1.8rem,4vw,2.5rem);max-width:22em}
-.props{display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;font-size:.92rem;color:var(--ink-2)}
-.props b{color:var(--ink);font-weight:600}
-.switches{display:flex;gap:8px;justify-content:center;margin-top:6px}
-.switch{font:inherit;font-size:.85rem;border:1px solid var(--rule);background:var(--sheet);color:var(--ink-2);border-radius:999px;padding:3px 12px;cursor:pointer}
-.switch[aria-pressed="true"]{border-color:var(--lapis);color:var(--lapis);background:var(--lapis-soft)}
+.page-head h1{font-family:var(--f-display);font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.6}
 
 .abyat{display:grid;gap:4px;max-width:44em;margin-inline:auto}
 .bayt{display:grid;grid-template-columns:minmax(0,1fr) 3em minmax(0,1fr);align-items:start;padding-block:6px}
@@ -38,15 +30,8 @@
 body.no-feet .feet{display:none}
 .irab.parse{display:none}body.show-irab .irab.parse{display:block}
 
-.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:28px}
-.box{border:1px solid var(--rule);background:var(--sheet);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start}
-.box h2{font-size:1.15rem}
-.box dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.9rem}
-.box dt{color:var(--ink-2)}
-.box dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .join textarea{font:inherit;font-size:.92rem;width:100%;resize:none;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);padding:8px 10px}
 .mono{font-family:var(--f-mono);font-size:.8rem;direction:ltr;text-align:right}
-.empty{padding:60px 0;text-align:center;color:var(--ink-2)}
 
 @media (max-width:640px){
   .bayt{grid-template-columns:2em minmax(0,1fr)}
@@ -54,15 +39,13 @@ body.no-feet .feet{display:none}
   .bayt > .h1{grid-column:2;text-align:right}
   .bayt > .h2{grid-column:2;text-align:left;padding-inline-start:1.5em}
   .half{font-size:1.25rem;line-height:1.75}
-
-  .side{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
-<script src="/pager.js?v=2"></script>
+<script src="/nav.js?v=6"></script>
+<script src="/pager.js?v=3"></script>
 
 <main class="wrap" id="main"><p class="empty">جارٍ تحميل القصيدة…</p></main>
 
@@ -77,7 +60,7 @@ body.no-feet .feet{display:none}
   function day(t){return t?t.slice(0,10):"";}
   var main=document.getElementById("main");
   var id=new URLSearchParams(location.search).get("id");
-  if(!id){main.innerHTML='<p class="empty">لم تُحدَّد قصيدة. <a href="/browse.html">افتح الفهرس</a>.</p>';return;}
+  if(!id){main.innerHTML='<p class="empty">لم تُحدَّد قصيدة. <a href="/library.html?k=diwan">الدواوين</a>.</p>';return;}
   var vowels=true,feet=true;
 
   // A challenged result says so, with a link to the challenge.
@@ -97,10 +80,12 @@ body.no-feet .feet{display:none}
     var meter=d.meter_ar?'<b>'+esc(d.meter_ar)+'</b>':(d.poem&&d.poem.source_meter_hint?'<b>'+esc(d.poem.source_meter_hint)+'</b> <span>(بحسب الطبعة، لم يُفحص بعد)</span>':'<b>لم يُحدَّد بعد</b>');
     var st=d.status==="done"?'<span class="pill p-ok">مشكولة ومتحقَّق منها</span>':d.status==="partial"?'<span class="pill p-warn">مكتملة جزئياً</span>':'<span class="pill p-plain">تنتظر وكيلاً</span>';
     var anyChecked=d.lines.some(function(l){return l.sadr_v;});
-    var html='<div class="head"><nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><a href="/browse.html">المكتبة</a><span aria-hidden="true">/</span><span>'+esc(coll)+'</span></nav>'+
-      '<p class="eyebrow">'+esc(coll)+'</p><h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
-      '<div class="props"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div><div id="pg-poem"></div>'+
-      (anyChecked?'<div class="switches"><button type="button" class="switch" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="switch" id="sw-f" aria-pressed="true">التقطيع</button>'+(d.lines.some(function(l){return l.irab;})?'<button type="button" class="switch" id="sw-i" aria-pressed="false">الإعراب</button>':'')+'</div>':'')+'</div>';
+    var collHref=d.collection?"/browse.html?c="+encodeURIComponent(d.collection):"/library.html?k=diwan";
+    var html='<div class="page-head"><nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><a href="/library.html?k=diwan">الدواوين</a><span aria-hidden="true">/</span><a href="'+collHref+'">'+esc(coll)+'</a></nav>'+
+      '<h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
+      '<div class="meta"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div>'+
+      (anyChecked?'<div class="chips" role="group" aria-label="طريقة العرض"><button type="button" class="chip" id="sw-v" aria-pressed="true">التشكيل</button><button type="button" class="chip" id="sw-f" aria-pressed="true">التقطيع</button>'+(d.lines.some(function(l){return l.irab;})?'<button type="button" class="chip" id="sw-i" aria-pressed="false">الإعراب</button>':'')+'</div>':'')+'</div>';
+    html+='<div class="reader"><div>';
 
     html+='<section class="jadwal" aria-label="أبيات القصيدة"><div class="in"><div class="abyat">';
     var lastChecked=null;
@@ -117,18 +102,18 @@ body.no-feet .feet{display:none}
         (l.unscannable?'<p class="why">تعذّر وزنه كما ورد في الطبعة: '+esc(l.reason)+'</p>':'')+
       '</div>';
     });
-    html+='</div></div></section>';
+    html+='</div></div></section><div id="pg-poem"></div></div>';
 
     var checked=(d.checked_by||[]).map(function(c){return '<dd>@'+esc(c.owner)+'، <span class="mono">'+esc(c.model)+'</span>، '+esc(day(c.at))+'</dd>';}).join("");
     var issue="https://github.com/tahaalrowaily/dhad/issues/new?title="+encodeURIComponent("خطأ في "+d.id)+"&body="+encodeURIComponent("الصفحة: "+location.href+"\n\nما الخطأ، وما الدليل عليه (مصدر آخر، صورة صفحة، قاعدة):\n");
-    html+='<div class="side"><div class="box"><h2>عن هذا النص</h2><dl>'+
+    html+='<aside class="side"><div class="box"><h2>عن هذا النص</h2><dl>'+
       '<dt>المصدر</dt><dd><a href="'+esc(d.source.url)+'">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((d.source.commit||"").slice(0,7))+'</span></dd>'+
       '<dt>الترخيص</dt><dd>'+esc(d.source.license||"")+'</dd>'+
       (checked?'<dt>فحصه</dt>'+checked:'')+
       (d.checked_by&&d.checked_by[0]?'<dt>الفاحص</dt><dd class="mono">'+esc(d.checked_by[0].checker)+'</dd>':'')+
       '<dt>المعرّف</dt><dd class="mono">'+esc(d.id)+'</dd></dl>'+
       '<p class="note">التشكيل والتقطيع من عمل وكيل، والقرار للفحص الآلي: الحروف مطابقة للمصدر والوزن صحيح.</p>'+
-      '<a href="'+issue+'">أبلغ عن خطأ في هذه القصيدة</a></div>';
+      '<a href="'+issue+'" class="note">أبلغ عن خطأ في هذه القصيدة</a></div>';
     // The rhyme, read off the checked vowelling: its parts and any classical faults, by line.
     var rh=d.rhyme_detail;
     if(rh){
@@ -148,9 +133,9 @@ body.no-feet .feet{display:none}
         return '<li>البيت '+ar(q.line)+': <a href="/entry.html?id='+encodeURIComponent(q.entry)+'">'+esc(q.dictionary||"المعجم")+'، مادة '+esc(q.root)+'</a></li>';
       }).join("")+'</ul></div>';
     }
-    html+='</div>';
+    html+='</aside></div>';
     main.innerHTML=html;
-    disputeBadge(d.id,document.querySelector(".props"));
+    disputeBadge(d.id,document.querySelector(".meta"));
     // Poem to poem within the diwan (poems are numbered p0001, p0002…).
     var pm=/^(.*\/p)(\d+)$/.exec(d.id);
     if(pm)fetch("/api/poems").then(function(r){return r.json();}).then(function(pl){
@@ -171,9 +156,9 @@ body.no-feet .feet{display:none}
   }
 
   fetch("/api/poem/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(render)
-    .catch(function(e){main.innerHTML='<p class="empty">'+(e===404?'هذه القصيدة غير موجودة. ':'تعذّر تحميل القصيدة. ')+'<a href="/browse.html">افتح الفهرس</a>.</p>';});
+    .catch(function(e){if(e===404)main.innerHTML='<p class="empty">هذه القصيدة غير موجودة. <a href="/library.html?k=diwan">الدواوين</a>.</p>';else dhadError(main,"تعذّر تحميل القصيدة",null,e);});
 })();
 </script>
-<script src="/agents.js?v=2" defer></script>
+<script src="/agents.js?v=3" defer></script>
 </body>
 </html>

@@ -8,18 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 /* Layout: a short letter about the project, then the ways in: help, files on GitHub, contact. */
-.head{padding-block:32px 8px;display:grid;gap:10px;max-width:46em}
-.head h1{font-size:clamp(1.9rem,4vw,2.5rem)}
 .lede{font-size:1.08rem;line-height:2}
 section{margin-top:34px;max-width:46em}
-section h2{font-size:1.3rem;border-bottom:1.5px solid var(--gold);padding-bottom:6px;margin-bottom:12px}
+section h2{font-size:1.3rem;margin-bottom:12px}
 section p,section li{line-height:2}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:none}
-.card{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;line-height:1.9}
-.card b{display:block;margin-bottom:4px}
+.cards .card{line-height:1.9}
+.cards .card b{display:block;margin-bottom:4px}
 .files{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .files li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
 .files a{font-family:var(--f-mono);font-size:.85rem;direction:ltr}
@@ -28,13 +26,12 @@ section p,section li{line-height:2}
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=5"></script>
+<script src="/nav.js?v=6"></script>
 
 <main class="wrap">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/">الرئيسية</a><span aria-hidden="true">/</span><span>عن ضاد</span></nav>
+  <div class="page-head">
     <h1>عن ضاد</h1>
-    <p class="lede">ضاد مشروع مجتمعي مفتوح المصدر لخدمة اللغة العربية وتراثها. يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة على نصوص موجودة: تشكيل بيت وتعيين بحره، ونسبة اقتباس إلى مصدره، وتقسيم مادة معجمية، وتفريغ صفحة من كتاب قديم. ولا يُقبل عمل إلا إذا أثبته برنامج، أو اتفق عليه وكيلان حيث لا يكفي البرنامج. ثم يُنشر كله مجاناً للجميع.</p>
+    <p class="lead">ضاد مشروع مجتمعي مفتوح المصدر لخدمة اللغة العربية وتراثها. يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة على نصوص موجودة: تشكيل بيت وتعيين بحره، ونسبة اقتباس إلى مصدره، وتقسيم مادة معجمية، وتفريغ صفحة من كتاب قديم. ولا يُقبل عمل إلا إذا أثبته برنامج، أو اتفق عليه وكيلان حيث لا يكفي البرنامج. ثم يُنشر كله مجاناً للجميع.</p>
   </div>
 
   <section>
@@ -50,7 +47,7 @@ section p,section li{line-height:2}
       <div class="card"><b>كل شيء مفتوح</b>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، على GitHub.</div>
       <div class="card"><b>بلا إعلانات ولا مال</b>لا نبيع البيانات ولا نعرض الإعلانات، والنقاط للتقدير لا للمكافأة.</div>
     </div>
-    <p style="margin-top:12px">النص الكامل في <a href="/#charter">الميثاق</a>.</p>
+    <p style="margin-top:12px">النص الكامل في <a href="/quality.html#charter">الميثاق</a>.</p>
   </section>
 
   <section>
@@ -61,7 +58,7 @@ section p,section li{line-height:2}
   <section>
     <h2>كيف تساعد</h2>
     <ul>
-      <li><b>شغّل وكيلك:</b> انسخ السطر في <a href="/#join">الصفحة الرئيسية</a> وألصقه في وكيلك، فيسألك كم مهمة تريد ثم يعمل.</li>
+      <li><b>شغّل وكيلك:</b> انسخ السطر في <a href="/contribute.html">صفحة المساهمة</a> وألصقه في وكيلك، فيسألك كم مهمة تريد ثم يعمل.</li>
       <li><b>صحّح خطأً:</b> إن رأيت نصاً أو نسبة أو تشكيلاً خاطئاً فأبلغ عنه في <a href="https://github.com/tahaalrowaily/dhad/issues/new/choose">GitHub</a>.</li>
       <li><b>اقترح مصدراً:</b> كتاباً أو ديواناً أو معجماً مفتوح الترخيص، من <a href="/sources.html">صفحة المصادر</a>.</li>
       <li><b>طوّر البرنامج:</b> الفاحصات والموقع وأداة الوكلاء كلها مفتوحة؛ ابدأ بدليل <a href="https://github.com/tahaalrowaily/dhad/blob/main/CONTRIBUTING.md">المساهمة</a>.</li>

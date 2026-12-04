@@ -16,86 +16,87 @@ window.dhadGet = function (url, onData, onFail, opts) {
     }).catch(function (e) { if (!shown && onFail) onFail(e); });
   })();
 };
-// The site's one header. Every page has an empty <header class="top"> and loads this file right after it,
-// so the menu and the search box are the same everywhere. Library pages show where they are with their own
-// path line («الرئيسية / المكتبة / الدواوين»); the library page itself lists every kind of work.
+// A part that could not load says why and offers to try again: dhadError(el, "تعذّر تحميل الفهرس", retry).
+// A busy server (503) gets its own words, since it usually passes in seconds.
+window.dhadError = function (el, what, retry, status) {
+  if (!el) return;
+  el.innerHTML = '<p class="state-error" role="alert">' + (status === 503 ? "الخادم مشغول الآن. " : "") + (what || "تعذّر التحميل") + '. <button type="button">أعد المحاولة</button></p>';
+  el.querySelector("button").addEventListener("click", function () { if (retry) retry(); else location.reload(); });
+};
+
+// The site's one header, phone bar and footer. Every page has an empty <header class="top"> and loads this file
+// right after it, so the menu and the search box are the same everywhere. Their look is in site.css.
 (function () {
   var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-  var LIB = { "/library": 1, "/browse": 1, "/poem": 1, "/books": 1, "/part": 1, "/dictionaries": 1, "/entry": 1, "/slips": 1, "/sources": 1, "/scan": 1, "/text": 1, "/quran": 1, "/hadith": 1 };
-  var main = LIB[path] ? "library" : path === "/search" ? "search" : path === "/community" ? "community" : path === "/quality" ? "quality" : path === "/programs" ? "programs" : path === "/" || path === "/index" ? "home" : "";
-  var home = main === "home";
-
+  var home = path === "/" || path === "/index";
+  // Old home-page anchors moved to pages of their own.
+  if (home) {
+    var MOVED = { "#join": "/contribute.html", "#sections": "/contribute.html#sections", "#data": "/data.html", "#how": "/quality.html#how", "#charter": "/quality.html#charter", "#verify": "/search.html" };
+    if (MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
+  }
+  var GROUP = {
+    "/library": "library", "/browse": "library", "/poem": "library", "/books": "library", "/part": "library", "/scan": "library", "/text": "library", "/quran": "library", "/hadith": "library",
+    "/dictionaries": "dict", "/entry": "dict",
+    "/quality": "quality", "/slips": "quality",
+    "/data": "data", "/programs": "data",
+    "/contribute": "join", "/community": "join", "/sources": "join",
+    "/search": "search",
+  };
+  var main = GROUP[path] || (home ? "home" : "");
   var MAIN = [
     { id: "library", href: "/library.html", label: "المكتبة" },
-    { id: "search", href: "/search.html", label: "ابحث", phone: true },
-    { id: "community", href: "/community.html", label: "المساهمون" },
+    { id: "dict", href: "/dictionaries.html", label: "المعاجم" },
     { id: "quality", href: "/quality.html", label: "الجودة" },
-    { id: "programs", href: "/programs.html", label: "برامج التشكيل" },
-    { id: "join", href: home ? "#join" : "/#join", label: "ساهم بوكيلك", cta: true },
+    { id: "data", href: "/data.html", label: "البيانات" },
   ];
-  var a = function (it, on) {
-    var cls = [it.cta ? "cta" : "", it.phone ? "phone" : ""].filter(Boolean).join(" ");
-    return '<a href="' + it.href + '"' + (cls ? ' class="' + cls + '"' : "") + (on ? ' aria-current="page"' : "") + ">" + it.label + "</a>";
+  var cur = function (id) { return id === main ? ' aria-current="page"' : ""; };
+  var svg = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+  var ICON = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    library: '<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 2.2 15.5-3.8.9z"/>',
+    dict: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    join: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   };
-
-  // The header's own styles, so it looks the same whatever stylesheets a page loads.
-  if (!document.getElementById("nav-css")) {
-    var st = document.createElement("style");
-    st.id = "nav-css";
-    st.textContent = [
-      ":root{--head-h:58px}",
-      "header.top .bar1{display:flex;align-items:center;gap:18px;flex-wrap:nowrap;padding-block:10px}",
-      "header.top .bar1.with-search .brand span{display:none}",
-      "header.top .wrap{max-width:1100px;margin-inline:auto;padding-inline:16px;box-sizing:border-box}",
-      ".mainnav{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline-start:auto}",
-      ".mainnav::-webkit-scrollbar{display:none}",
-      ".mainnav a{flex:none;color:var(--ink);text-decoration:none;padding:5px 11px;border-radius:999px;font-size:.93rem;font-weight:500;white-space:nowrap}",
-      ".mainnav a:hover{background:var(--paper)}",
-      ".mainnav a[aria-current]{color:var(--lapis);background:var(--lapis-soft)}",
-      ".mainnav a.cta{border:1px solid var(--lapis);color:var(--lapis);margin-inline-start:6px}",
-      ".mainnav a.phone{display:none}",
-      // The search box and its quick results.
-      ".hsearch{position:relative;flex:1 1 240px;max-width:340px;min-width:170px}",
-      ".hsearch input{width:100%;box-sizing:border-box;font:inherit;font-size:.92rem;padding:7px 36px 7px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink)}",
-      ".hsearch input:focus{outline:none;border-color:var(--lapis);background:var(--sheet);box-shadow:0 0 0 3px var(--lapis-soft)}",
-      ".hsearch svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}",
-      ".hs-list{position:absolute;top:calc(100% + 6px);inset-inline:0;min-width:340px;z-index:20;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;box-shadow:0 14px 32px rgba(40,30,15,.16);padding:6px 0;max-height:70vh;overflow-y:auto}",
-      ".hs-list[hidden]{display:none}",
-      ".hs-list .grp{font-size:.74rem;font-weight:500;color:var(--gold);padding:8px 14px 2px}",
-      ".hs-list .grp+.grp,.hs-list a+.grp{border-top:1px solid var(--rule);margin-top:4px}",
-      ".hs-list a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 14px;color:var(--ink);text-decoration:none;font-size:.9rem;line-height:1.6}",
-      ".hs-list a b{font-weight:500}",
-      ".hs-list a .v{font-family:var(--f-display);font-size:1.05rem}",
-      ".hs-list a small{color:var(--ink-2);font-size:.76rem;white-space:nowrap}",
-      ".hs-list a[aria-selected=\"true\"],.hs-list a:hover{background:var(--lapis-soft)}",
-      ".hs-list .all{color:var(--lapis);font-size:.84rem}",
-      ".hs-list mark{background:var(--gold-soft);color:inherit;border-radius:2px}",
-      "@media (max-width:720px){",
-      "  .hsearch{display:none}",
-      "  .mainnav a.phone{display:inline-block}",
-      "  header.top .bar1{flex-wrap:wrap;gap:6px}",
-      "  .mainnav{width:100%;margin-inline:-6px}",
-      "  .mainnav a{padding:5px 9px;font-size:.88rem}",
-      "}",
-      "@media (max-width:400px){.mainnav a{padding:4px 7px;font-size:.84rem}}",
-    ].join("\n");
-    document.head.appendChild(st);
-  }
 
   var header = document.querySelector("header.top");
   if (!header) return;
-  var glass = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var glass = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + ICON.search + "</svg>";
   header.innerHTML =
-    '<div class="wrap bar1' + (main === "search" ? "" : " with-search") + '">' +
+    '<div class="wrap bar1">' +
       '<a class="brand" href="' + (home ? "#top" : "/") + '"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>' +
-      (main === "search" ? "" :
+      (main === "search" ? '<span style="flex:1"></span>' :
         '<form class="hsearch" role="search" action="/search.html" method="get" autocomplete="off">' +
-          '<label class="sr-only" for="hs-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ابحث في ضاد</label>' +
-          '<input id="hs-q" name="q" type="search" placeholder="بيت، أو كلمة، أو كتاب، أو شاعر…" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list" enterkeyhint="search">' + glass +
+          '<label class="sr-only" for="hs-q">ابحث في ضاد</label>' +
+          '<input id="hs-q" name="q" type="search" placeholder="ابحث عن بيت أو كلمة أو كتاب…" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list" enterkeyhint="search">' + glass +
           '<div class="hs-list" id="hs-list" role="listbox" aria-label="نتائج سريعة" hidden></div>' +
         "</form>") +
-      '<nav class="mainnav" aria-label="القائمة الرئيسية">' + MAIN.map(function (it) { return a(it, it.id === main); }).join("") + "</nav>" +
+      '<nav class="mainnav" aria-label="القائمة الرئيسية">' + MAIN.map(function (it) { return '<a href="' + it.href + '"' + cur(it.id) + ">" + it.label + "</a>"; }).join("") + "</nav>" +
+      '<a class="cta-btn" href="/contribute.html"' + cur("join") + ">ساهم بوكيلك</a>" +
+      '<a class="hicon" href="/search.html" aria-label="ابحث">' + svg(ICON.search) + "</a>" +
     "</div>";
+
+  // The phone's bottom bar: the four doors and a sheet with the rest.
+  var bar = document.createElement("nav");
+  bar.className = "tabbar";
+  bar.setAttribute("aria-label", "القائمة");
+  bar.innerHTML =
+    '<a href="/library.html"' + cur("library") + ">" + svg(ICON.library) + "المكتبة</a>" +
+    '<a href="/dictionaries.html"' + cur("dict") + ">" + svg(ICON.dict) + "المعاجم</a>" +
+    '<a href="/search.html"' + cur("search") + ">" + svg(ICON.search) + "ابحث</a>" +
+    '<a href="/contribute.html"' + cur("join") + ">" + svg(ICON.join) + "ساهم</a>" +
+    '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (main === "quality" || main === "data" || main === "home" ? ' aria-current="page"' : "") + ">" + svg(ICON.more) + "المزيد</button>";
+  var sheet = document.createElement("div");
+  sheet.className = "more-sheet";
+  sheet.id = "more-sheet";
+  sheet.hidden = true;
+  sheet.innerHTML = '<a href="/">الرئيسية</a><a href="/quality.html">الجودة</a><a href="/data.html">البيانات</a><a href="/community.html">المساهمون</a>' +
+    '<a href="/slips.html">أخطاء محتملة</a><a href="/sources.html">اقترح مصدراً</a><a href="/programs.html">برامج التشكيل</a><a href="/about.html">عن ضاد</a>';
+  header.after(sheet);
+  document.body.appendChild(bar);
+  var moreBtn = bar.querySelector("button");
+  moreBtn.addEventListener("click", function () { var open = sheet.hidden; sheet.hidden = !open; moreBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) { sheet.hidden = true; moreBtn.setAttribute("aria-expanded", "false"); } });
 
   // Sticky parts of a page sit below the header, whatever its height.
   var set = function () { document.documentElement.style.setProperty("--head-h", header.offsetHeight + "px"); };
@@ -176,28 +177,28 @@ window.dhadGet = function (url, onData, onFail, opts) {
   document.addEventListener("click", function (e) { if (!form.contains(e.target)) close(); });
 })();
 
-// The site's one footer, the same on every page (the home page's). What a page says about its own sources
-// (OpenITI's licence, Tanzil for the Quran) is kept, moved into a line of its own under it.
+// The site's one footer, the same on every page. What a page says about its own sources (OpenITI's licence,
+// Tanzil for the Quran) is kept, in a line of its own under it.
 (function () {
   function build() {
-    // The page's own footer, wherever it sits (the home page wraps it in a div), but not a footer inside a card,
-    // an article or a quotation.
+    // The page's own footer, wherever it sits, but not a footer inside a card, an article or a quotation.
     var old = Array.prototype.filter.call(document.querySelectorAll("footer"), function (f) { return !f.closest("article, aside, blockquote, figure, .folio, .card"); }).pop() || null, credit = [];
     if (old) {
       // Only a page's own credits stay: not the lines the shared footer already says, and not a line of bare
-      // links (the menu and the shared footer have them). A span with an id stays: the page fills it in later.
+      // links. A span with an id stays: the page fills it in later.
       old.querySelectorAll(".wrap > span").forEach(function (s) {
         var t = s.textContent, bare = s.querySelector("a") && !Array.prototype.reduce.call(s.querySelectorAll("a"), function (r, a) { return r.replace(a.textContent, ""); }, t).replace(/[\s،.]/g, "");
         if (s.id || !(/^\s*(ضاد مشروع|الشيفرة بترخيص)/.test(t) || bare)) credit.push(s);
       });
     }
     var f = document.createElement("footer");
-    f.innerHTML = '<div class="wrap">' +
-      '<span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً.</span>' +
-      '<span>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span>' +
-      '<span><a href="/#how">كيف يعمل</a>، <a href="/#sections">الأقسام</a>، <a href="/#data">البيانات</a>، <a href="/#charter">الميثاق</a></span>' +
-      '<span><a href="/about.html">عن ضاد</a>، <a href="/quality.html">الجودة</a>، <a href="/community.html">المساهمون</a>، <a href="/sources.html">اقترح مصدراً</a>، <a href="/slips.html">أخطاء محتملة</a>، <a href="/join-ar.txt">تعليمات الوكلاء بالعربية</a></span>' +
-      '</div>';
+    f.className = "site";
+    f.innerHTML = '<div class="wrap cols">' +
+      '<div><span class="logo">ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p></div>' +
+      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/dictionaries.html">المعاجم</a><a href="/search.html">ابحث</a></div>' +
+      '<div><b>ساهم</b><a href="/contribute.html">ساهم بوكيلك</a><a href="/community.html">المساهمون</a><a href="/sources.html">اقترح مصدراً</a><a href="/join-ar.txt">تعليمات الوكلاء</a></div>' +
+      '<div><b>المشروع</b><a href="/quality.html">الجودة</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات</a><a href="/about.html">عن ضاد</a></div>' +
+      "</div>";
     if (credit.length) {
       var c = document.createElement("div");
       c.className = "wrap credit";

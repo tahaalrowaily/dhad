@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pairRun, quranic, readHalves, readNumbered, readSeparated, reshift, rhymeLetter, type ShiftReport } from "../verse-layouts.ts";
+import { applyRepairs, pairRun, quranic, readHalves, readNumbered, readSeparated, reshift, rhymeLetter, type ShiftReport } from "../verse-layouts.ts";
 import { parsePoems, makeTasks } from "../openiti-meter-tasks.ts";
 
 const POEM = [
@@ -129,4 +129,26 @@ test("a re-paired verse the diwan already gives correctly, or a splice where a c
   assert.deepEqual(shifted.lines.map((l) => l.sadr), [E[0]]);
   assert.ok(rep.left.some((x) => x.why === "repeated" && x.sadr === A[0]));
   assert.ok(rep.left.some((x) => x.why === "seam"));
+});
+
+test("a hand repair pairs garbled rows again, keeps the rows where they were, and refuses a changed letter", () => {
+  // Halves written in order, two to a line or one alone, with the next poem's meter glued on at the end.
+  const text = [
+    "#META#Header#End#", "# البحر : مجتث", "# % تنبهوا يا رقود % إلى متى ذا الجمود % 2", "# % فهذه الدار جمع % % 3",
+    "# % تفنى ومابها يبيد % الخير فيها قليل % 4", "# % و الشر فيها عتيد % % 5", "# % و العمرينقص فيها % % وسيئاتيتزيد % 6 البحر : - 1",
+    `# % ${POEM[0]} % % ${POEM[1]} % 2`,
+  ].join("\n");
+  const verses: [string, string][] = [["تنبهوا يا رقود", "إلى متى ذا الجمود"], ["فهذه الدار جمع", "تفنى ومابها يبيد"], ["الخير فيها قليل", "و الشر فيها عتيد"], ["و العمرينقص فيها", "وسيئاتي تزيد"]];
+  const fixed = applyRepairs(text, [{ rows: [3, 7], verses, why: "test" }]);
+  assert.equal(fixed.split("\n").length, text.split("\n").length);
+  assert.equal(fixed.split("\n")[7], text.split("\n")[7]);
+  const poems = parsePoems(fixed);
+  assert.deepEqual(poems[0].lines.map((l) => [l.sadr, l.ajuz]), verses);
+  assert.equal(poems[0].meterHint, "مجتث");
+  assert.equal(poems[1].lines[0].sadr, POEM[0]);
+  // A letter changed, or one left out, is refused.
+  assert.throws(() => applyRepairs(text, [{ rows: [3, 7], verses: [...verses.slice(0, 3), ["و العمرينقص فيها", "وسيئاتي تزيذ"]], why: "test" }]));
+  assert.throws(() => applyRepairs(text, [{ rows: [3, 7], verses: verses.slice(0, 3), why: "test" }]));
+  // Text left out is named, and counts as kept.
+  assert.doesNotThrow(() => applyRepairs(text, [{ rows: [3, 7], verses: [...verses.slice(0, 3), "و العمرينقص فيها وسيئاتيتزيد"], why: "test" }]));
 });

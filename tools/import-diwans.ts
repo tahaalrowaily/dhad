@@ -7,7 +7,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 // reshift: the edition shifts its verse halves by one in stretches (data/openiti/sources.json says which diwans).
-const list = JSON.parse(readFileSync(process.argv[2], "utf8")) as { repo: string; path: string; layout?: "halves" | "sep" | "numbered"; reshift?: boolean }[];
+// repairs: rows the edition garbled, paired again by hand (tools/verse-layouts.ts applyRepairs).
+const list = JSON.parse(readFileSync(process.argv[2], "utf8")) as { repo: string; path: string; layout?: "halves" | "sep" | "numbered"; reshift?: boolean; repairs?: unknown[] }[];
 const heads = new Map<string, string>();
 const head = (repo: string) => heads.get(repo) ?? (heads.set(repo, execFileSync("gh", ["api", `repos/OpenITI/${repo}/commits/HEAD`, "--jq", ".sha"], { encoding: "utf8" }).trim()), heads.get(repo)!);
 mkdirSync("data/cache/diwans", { recursive: true });
@@ -35,7 +36,7 @@ for (const it of list) {
     const author = base.split(".")[0];
     const poet = POETS[author] ?? ((aka && aka !== "NODATA" ? aka : name.split(" ").slice(0, 4).join(" ")) || author);
     const t = meta("BookTITLE"), title = CORRECTIONS[base]?.title ?? (POETS[author] || !t || t === "NODATA" || /[A-Za-z]/.test(t) ? `ديوان ${poet.replace(/^أبو /, "أبي ")}` : t); // «ديوان أبي نواس»: the name follows in the genitive
-    const json = execFileSync(process.execPath, ["tools/openiti-meter-tasks.ts", local, "--repo", `OpenITI/${it.repo}`, "--commit", sha, "--path", it.path, "--poet", poet, "--title", title, "--license", "CC BY-NC-SA 4.0", ...(it.layout ? ["--layout", it.layout] : []), ...(it.reshift ? ["--reshift"] : [])], { encoding: "utf8", maxBuffer: 500e6 });
+    const json = execFileSync(process.execPath, ["tools/openiti-meter-tasks.ts", local, "--repo", `OpenITI/${it.repo}`, "--commit", sha, "--path", it.path, "--poet", poet, "--title", title, "--license", "CC BY-NC-SA 4.0", ...(it.layout ? ["--layout", it.layout] : []), ...(it.reshift ? ["--reshift"] : []), ...(it.repairs ? ["--repairs", JSON.stringify(it.repairs)] : [])], { encoding: "utf8", maxBuffer: 500e6 });
     const n = JSON.parse(json).tasks.length;
     if (!n) { console.error("no tasks", file); continue; }
     writeFileSync(out, json);

@@ -197,6 +197,40 @@ export function readNumbered(text: string): string {
   return "#META#Header#End#\n" + out.join("\n") + "\n";
 }
 
+/**
+ * A stretch of rows an edition garbled, paired again by hand (data/openiti/sources.json "repairs"): rows a to b of
+ * the file (1-based, as grep -n counts them) and, in order, the verses they hold, with any text left out between
+ * them as a plain string (a copy's spliced start, given elsewhere in the poem). Only the half boundaries and the
+ * space inside a word the edition glued into a whole half may differ: every letter of the rows, in order, must be
+ * in the verses and the text left out, or the repair is refused.
+ */
+export interface Repair { rows: [number, number]; verses: ([string, string] | string)[]; why: string }
+
+export function applyRepairs(text: string, repairs: Repair[]): string {
+  const rows = text.split(/\r?\n/);
+  const key = (xs: string[]) => xs.map(cleanHalf).join("").replace(/\s+/g, "");
+  for (const r of repairs) {
+    const [a, b] = r.rows, src = rows.slice(a - 1, b);
+    let meter: string | null = null; // a heading the next poem's page glued on after the last verse
+    const halves = src.flatMap((row, k) => {
+      let t = row.replace(/^(# |~~)/, "");
+      const at = t.indexOf("البحر");
+      if (at >= 0) {
+        if (k !== src.length - 1) throw new Error(`repair ${a}-${b}: a meter heading inside the rows`);
+        meter = t.slice(at); t = t.slice(0, at);
+      }
+      return t.split("%").map(cleanHalf).filter(Boolean);
+    });
+    if (key(halves) !== key(r.verses.flat())) throw new Error(`repair ${a}-${b}: its letters differ from the rows'`);
+    const out = r.verses.filter((v): v is [string, string] => Array.isArray(v)).map(([s, z]) => `# % ${s} % % ${z} %`);
+    if (meter) out.push(`# ${meter}`);
+    if (out.length > src.length) throw new Error(`repair ${a}-${b}: more verses than rows`);
+    // Rows stay where they were (empty rows are skipped), so row numbers elsewhere keep meaning the file's.
+    rows.splice(a - 1, src.length, ...out, ...new Array(src.length - out.length).fill(""));
+  }
+  return rows.join("\n");
+}
+
 export function toStandard(text: string, layout: string): string {
   return layout === "halves" ? readHalves(text) : layout === "sep" ? readSeparated(text) : layout === "numbered" ? readNumbered(text) : text;
 }

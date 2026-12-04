@@ -10,7 +10,7 @@
 
 import { readFileSync } from "node:fs";
 import { matchKey } from "../packages/core/src/index.ts";
-import { toStandard, reshift } from "./verse-layouts.ts";
+import { toStandard, reshift, applyRepairs } from "./verse-layouts.ts";
 
 export interface Line { n: number; sadr: string; ajuz: string }
 export interface Options { repo: string; commit: string; path: string; poet: string; title: string; license: string; chunk: number; reshift?: boolean }
@@ -144,8 +144,10 @@ if (import.meta.main) {
   const a = (n: string, d?: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
   const file = process.argv[2];
   const need = (n: string) => a(n) ?? (console.error(`missing ${n}`), process.exit(1));
-  if (!file) { console.error("usage: node tools/openiti-meter-tasks.ts <file> --repo --commit --path --poet --title --license [--chunk 10] [--layout halves|sep] [--reshift]"); process.exit(1); }
-  const out = makeTasks(toStandard(readFileSync(file, "utf8"), a("--layout", "standard")!), {
+  if (!file) { console.error("usage: node tools/openiti-meter-tasks.ts <file> --repo --commit --path --poet --title --license [--chunk 10] [--layout halves|sep] [--reshift] [--repairs <json>]"); process.exit(1); }
+  // --repairs: rows the edition garbled, paired again by hand (tools/verse-layouts.ts applyRepairs).
+  const raw = readFileSync(file, "utf8"), repairs = a("--repairs");
+  const out = makeTasks(toStandard(repairs ? applyRepairs(raw, JSON.parse(repairs)) : raw, a("--layout", "standard")!), {
     repo: need("--repo"), commit: need("--commit"), path: need("--path"), poet: need("--poet"),
     title: need("--title"), license: need("--license"), chunk: Number(a("--chunk", "10")),
     reshift: process.argv.includes("--reshift"),

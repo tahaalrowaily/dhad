@@ -17,6 +17,7 @@
 
 .abyat{display:grid;gap:4px;max-width:44em;margin-inline:auto}
 .bayt{display:grid;grid-template-columns:minmax(0,1fr) 3em minmax(0,1fr);align-items:start;padding-block:6px}
+.bayt.here{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
 .half{font-family:var(--f-display);font-size:1.45rem;line-height:1.85}
 /* both halves lean toward the line number in the middle; words keep their natural spacing */
 .bayt > .h1{text-align:left}
@@ -93,7 +94,7 @@ body.no-feet .feet{display:none}
       if(lastChecked!==null&&lastChecked!==l.checked)html+='<p class="part-note">'+(l.checked?'الأبيات التالية مشكولة ومتحقَّق منها':'الأبيات التالية لم تُشكَّل بعد')+'</p>';
       lastChecked=l.checked;
       var v=!!l.sadr_v;
-      html+='<div class="bayt'+(v?'':' pending')+'" data-v="'+(v?1:0)+'">'+
+      html+='<div class="bayt'+(v?'':' pending')+'" id="b'+l.n+'" data-v="'+(v?1:0)+'">'+
         '<div class="half h1"><span class="t" data-plain="'+esc(l.sadr)+'" data-v="'+esc(l.sadr_v||"")+'">'+esc(v?l.sadr_v:l.sadr)+'</span>'+(l.sadr_feet?'<span class="feet">'+esc(l.sadr_feet)+'</span>':'')+'</div>'+
         '<div class="n">'+ar(l.n)+'</div>'+
         '<div class="half h2"><span class="t" data-plain="'+esc(l.ajuz)+'" data-v="'+esc(l.ajuz_v||"")+'">'+esc(v?l.ajuz_v:l.ajuz)+'</span>'+(l.ajuz_feet?'<span class="feet">'+esc(l.ajuz_feet)+'</span>':'')+'</div>'+
@@ -135,6 +136,9 @@ body.no-feet .feet{display:none}
     }
     html+='</aside></div>';
     main.innerHTML=html;
+    // A link to one verse (#b<n>, e.g. from the slips page) opens at that verse and marks it.
+    var at=/^#b\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
+    if(at){at.classList.add("here");at.scrollIntoView({block:"center"});}
     disputeBadge(d.id,document.querySelector(".meta"));
     // Poem to poem within the diwan (poems are numbered p0001, p0002…).
     var pm=/^(.*\/p)(\d+)$/.exec(d.id);

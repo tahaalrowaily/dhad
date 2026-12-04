@@ -18,6 +18,8 @@
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--sheet);margin-top:14px}
 .seg button{font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--ink-2);padding:6px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
+.seg button .n{font-size:.78em;opacity:.75}
+.seg button.none{opacity:.5}
 .book{margin-top:28px}
 .book h2{font-size:1.3rem;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
 .book h2 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);font-weight:400;margin-inline-start:8px}
@@ -80,7 +82,8 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
   function where(s){
     if(s.kind==="quran"){var sv=s.ref.slice(6).split(":");return 'القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1]);}
     if(s.kind==="edition")return 'نسخة أخرى من الكتاب في OpenITI';
-    return '<a href="/poem.html?id='+encodeURIComponent(s.ref.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">بيت من ديوان</a>';
+    var v=(s.ref.match(/#(\d+)$/)||[])[1];
+    return '<a href="/poem.html?id='+encodeURIComponent(s.ref.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+(v?'#b'+v:'')+'">'+(v?'البيت '+ar(v)+' من قصيدة في الدواوين':'بيت من ديوان')+'</a>';
   }
   // Strike the book's word only when the evidence is against it: a quoted source, or a form found
   // nowhere else while the other is common. Otherwise the two readings stand side by side.
@@ -106,10 +109,24 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
     }).join("");
   }
   document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){cls=b.getAttribute("data-c");document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw();});});
-  Promise.all([fetch("/api/books").then(function(r){return r.json();}),fetch("/api/slips").then(function(r){return r.json();})]).then(function(res){
+  // The API gives 500 slips a page; read them all.
+  function slips(after,got){
+    return fetch("/api/slips"+(after?"?after="+after:"")).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+      got=got.concat(d.slips||[]);return d.next?slips(d.next,got):got;
+    });
+  }
+  // Each filter shows how many it holds; an empty one stays visible but dimmed.
+  function counts(){
+    document.querySelectorAll(".seg button").forEach(function(b){
+      var c=b.getAttribute("data-c"),n=all.filter(function(s){return c==="all"||(c==="edition"?s.kind==="edition":s.class===c&&s.kind!=="edition");}).length;
+      var sp=b.querySelector(".n")||b.appendChild(document.createElement("span"));sp.className="n";sp.textContent=" "+ar(n);
+      b.classList.toggle("none",!n);
+    });
+  }
+  Promise.all([fetch("/api/books").then(function(r){return r.json();}),slips(0,[])]).then(function(res){
     (res[0].books||[]).forEach(function(b){titles[b.id]={title:b.title,author:b.author};});
-    all=(res[1].slips||[]).sort(function(a,b){return a.task_id.localeCompare(b.task_id)||a.start-b.start;});
-    draw();
+    all=res[1].sort(function(a,b){return a.task_id.localeCompare(b.task_id)||a.start-b.start;});
+    counts();draw();
   }).catch(function(){document.getElementById("list").innerHTML='<p class="empty">تعذّر التحميل. حاول مرة أخرى.</p>';});
 })();
 </script>

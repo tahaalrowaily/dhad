@@ -1,5 +1,5 @@
 {
- "about": "Every diwan on the site: its OpenITI file pinned to a commit, and the reader used when the file has no verse marks (tools/verse-layouts.ts). tools/import-diwans.ts takes a list of {repo, path, layout, reshift}. \"reshift\": the edition shifts its verse halves by one in stretches, which the import pairs again (reshift in tools/verse-layouts.ts).",
+ "about": "Every diwan on the site: its OpenITI file pinned to a commit, and the reader used when the file has no verse marks (tools/verse-layouts.ts). tools/import-diwans.ts takes a list of {repo, path, layout, reshift}. \"reshift\": the edition shifts its verse halves by one in stretches, which the import pairs again (reshift in tools/verse-layouts.ts). Every percent-layout diwan was tried on 2026-12-04: only Ibn al-Rumi and al-Sari al-Raffa shift; the other runs it reports are muwashshahs and strophic poems («دور»), whose alternating rhymes it must not re-pair.",
  "diwans": [
   {
    "diwan": "0001AbuTalibCabdManaf.Diwan.JK007501",
@@ -740,7 +740,8 @@
    "repo": "OpenITI/0375AH",
    "commit": "16ef2958043f734f4296c596e254846e4a33c3e1",
    "path": "data/0362SariRaffa/0362SariRaffa.Diwan/0362SariRaffa.Diwan.JK007606-ara1",
-   "license": "CC BY-NC-SA 4.0"
+   "license": "CC BY-NC-SA 4.0",
+   "reshift": true
   },
   {
    "diwan": "0380Khalidiyyan.Diwan.ShamAY0037826",

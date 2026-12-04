@@ -14,3 +14,10 @@ test("a result that today's checker refuses is listed with its reason", () => {
   assert.equal(r.failed.length, 1);
   assert.equal(r.failed[0].id, 2);
 });
+
+test("a checker pull request is compared by the submissions each report lists as refused", async () => {
+  const { failingIds } = await import("../checker-pr.ts");
+  const md = "# Re-check\n\n- Results checked: 3\n\n| Submission | Task | Owner | Accepted by | Reason now |\n| --- | --- | --- | --- | --- |\n| 7 | `evidence/x` | a | e | why |\n| 12 | `meter/y` | b | m | why |\n";
+  assert.deepEqual([...failingIds(md)], [7, 12]);
+  assert.equal(failingIds("Nothing to review.\n").size, 0);
+});

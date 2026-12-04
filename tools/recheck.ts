@@ -47,15 +47,10 @@ export function loadTasks(root = "data"): Map<string, any> {
   return tasks;
 }
 
-export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, string>, roots: Set<string> = new Set()): { checked: number; missing: string[]; failed: Finding[] } {
-  const failed: Finding[] = [], missing: string[] = [];
-  let checked = 0;
-  const bios = new Map([...tasks.values()].filter((x) => x.section === "bio").map((x) => [x.id, x.text] as [string, string]));
-  for (const r of rows) {
-    const t = tasks.get(r.task_id);
-    if (!t) { missing.push(r.task_id); continue; }
-    checked++;
-    const v = t.section === "meter" ? checkMeterSubmission(t, r.result)
+/** One result through today's checker for its task's section. */
+export function checkOne(t: any, result: any, tasks: Map<string, any>, refs: Map<string, string>, roots: Set<string>, bios: Map<string, string>): { verdict: string; reason?: string; checker: string } {
+  const r = { result };
+  return t.section === "meter" ? checkMeterSubmission(t, r.result)
       : t.section === "citation" ? checkCitationSubmission(t.id, t.text, r.result, refs)
       : t.section === "dictionary" ? checkEntrySubmission(t, r.result, refs)
       : t.section === "morph" ? checkMorphSubmission(t, r.result)
@@ -69,14 +64,26 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
       : t.section === "saj" ? checkSajSubmission(t, r.result)
       : t.section === "gloss" ? checkGlossSubmission(t, r.result, new Map([...tasks.values()].filter((d) => d.section === "dictionary" && (r.result?.glosses ?? []).some((g: any) => g.entry === d.id)).map((d) => [d.id, { root: d.root, text: d.text }])))
       : { verdict: "FAULT", reason: `no checker for ${t.section}`, checker: "recheck" };
+}
+
+export const biosOf = (tasks: Map<string, any>) => new Map([...tasks.values()].filter((x) => x.section === "bio").map((x) => [x.id, x.text] as [string, string]));
+
+export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, string>, roots: Set<string> = new Set()): { checked: number; missing: string[]; failed: Finding[] } {
+  const failed: Finding[] = [], missing: string[] = [];
+  let checked = 0;
+  const bios = biosOf(tasks);
+  for (const r of rows) {
+    const t = tasks.get(r.task_id);
+    if (!t) { missing.push(r.task_id); continue; }
+    checked++;
+    const v = checkOne(t, r.result, tasks, refs, roots, bios);
     if (v.verdict !== "ACCEPTED") failed.push({ id: r.id, task: r.task_id, owner: r.owner, was: r.checker, now: v.checker, reason: v.reason ?? v.verdict });
   }
   return { checked, missing, failed };
 }
 
-async function main() {
-  const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-  const api = arg("--api", "https://dhadproject.org").replace(/\/$/, ""), out = arg("--out", "data/results/RECHECK.md");
+/** Every accepted result on the site, the tasks they answer (from the repository) and the references. */
+export async function gather(api: string) {
   const rows: Row[] = [];
   for (let after = 0; ; ) {
     const res = await fetch(`${api}/api/export?after=${after}`);
@@ -97,6 +104,13 @@ async function main() {
     const it = mv.verdict === "ACCEPTED" ? irabTaskFrom(r.task_id, mt.poem, r.result, mv.output) : null;
     if (it && !tasks.has(it.id)) tasks.set(it.id, it);
   }
+  return { rows, tasks, refs, roots };
+}
+
+async function main() {
+  const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
+  const api = arg("--api", "https://dhadproject.org").replace(/\/$/, ""), out = arg("--out", "data/results/RECHECK.md");
+  const { rows, tasks, refs, roots } = await gather(api);
   const { checked, missing, failed } = recheck(rows, tasks, refs, roots);
   writeFileSync(out, [
     "# Re-check of accepted results", "",

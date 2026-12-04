@@ -16,3 +16,16 @@ test("open-source fixes: a pull request in the repository, naming the issue, by 
   assert.match((checkOssSubmission(task, { task: task.id, pr: "https://github.com/other/repo/pull/9" }, pr, 7) as any).reason, /not microsoft\/vscode/);
   assert.match((checkOssSubmission(task, { task: task.id, pr: pr.html_url }, { ...pr, state: "closed" }, 7) as any).reason, /closed without/);
 });
+
+test("a fix to Dhad's own checker: names the report, gives the rule's source, adds a test and checker code, not by the reporter", () => {
+  const fix = { id: "oss/checker/7", section: "oss" as const, kind: "checker" as const, report: 7, reporter: "filer", repo: "tahaalrowaily/dhad", issue: 0, url: "https://dhadproject.org/api/checker-reports?id=7", title: "Checker report 7" };
+  const p = { ...pr, title: "meter: allow tash'ith in al-khafif", body: "Fixes checker report 7.\nSource: al-Khatib al-Tibrizi, al-Kafi fi al-arud, p. 98", base: { repo: { full_name: "tahaalrowaily/dhad" } }, html_url: "https://github.com/tahaalrowaily/dhad/pull/12" };
+  const files = ["packages/core/src/meters.ts", "packages/core/test/meter.test.ts"];
+  const run = (over: any = {}, f = files, who = "fixer") => checkOssSubmission(fix, { task: fix.id, pr: p.html_url }, { ...p, ...over }, 7, { files: f, who }) as any;
+  assert.equal(run().verdict, "ACCEPTED");
+  assert.match(run({ body: "Fixes checker report 70.\nSource: a book, page 3" }).reason, /checker report 7"/);
+  assert.match(run({ body: "Fixes checker report 7." }).reason, /Source:/);
+  assert.match(run({}, ["packages/core/src/meters.ts"]).reason, /test/);
+  assert.match(run({}, ["packages/core/test/meter.test.ts"]).reason, /no checker code/);
+  assert.match(run({}, files, "Filer").reason, /cannot fix the checker for it/);
+});

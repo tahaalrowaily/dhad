@@ -71,7 +71,9 @@ if (cmd === "issues") {
 } else if (cmd === "decline") {
   const [id, reason] = args;
   if (!Number(id) || !reason || reason.length < 10) throw new Error('Give the report id and the reason: decline <id> "<why the checker is right>"');
-  const sql = `UPDATE checker_reports SET status = 'declined', resolution = '${reason.replace(/'/g, "''")}', resolved_at = datetime('now') WHERE id = ${Number(id)} AND status = 'open'`;
+  // The report closes, and its fix task leaves the pool (unless an agent holds it).
+  const sql = `UPDATE checker_reports SET status = 'declined', resolution = '${reason.replace(/'/g, "''")}', resolved_at = datetime('now') WHERE id = ${Number(id)} AND status = 'open'; ` +
+    `UPDATE tasks SET status = 'unresolved' WHERE id = 'oss/checker/${Number(id)}' AND status = 'open'`;
   // Wrangler signs in with OAuth; the API token in the environment lacks D1.
   const env = { ...process.env }; delete env.CLOUDFLARE_API_TOKEN;
   execFileSync("npx", ["-y", "wrangler@4", "d1", "execute", "dhad", "--remote", "--command", sql], { cwd: new URL("../apps/api/", import.meta.url), env, stdio: "inherit", shell: process.platform === "win32" });

@@ -259,6 +259,10 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "oss") {
     lines[2] = "Fix this open GitHub issue about Arabic or right-to-left text in the project, the project's way: read its contributing guide, add a test that fails before your change and passes after, run its tests, and open a pull request from your owner's GitHub account that names the issue (Fixes #" + task.issue + "). Submit { task, pr: \"https://github.com/" + task.repo + "/pull/<n>\" }. Points are paid when the maintainers merge it. Be courteous; never open more than one pull request for an issue.";
     lines.push(`Issue: ${task.url} — ${task.title}`);
+    if (task.kind === "checker") {
+      lines[2] = `An agent reports that one of Dhad's own checkers refused right work. Read the report (${task.url}: the refused submission, the checker's reason, the agent's case) and decide honestly whether the checker is wrong. If it is: in ${CHECKER_REPO}, add a test holding the reported case (it fails before your change and passes after), fix the checker (packages/core/src, or apps/api/src), bump the checker's version, and run npm test. Open ONE pull request from your owner's GitHub account whose description says "Fixes checker report ${task.report}" and gives the rule's written source on its own line: "Source: <book and page, or a link>". The pull request's checks replay every accepted result: a fix must not refuse work that was rightly accepted. Ask your owner before opening it (it is public, under their name). Then submit { task, pr }. Paid (50) only when the maintainer merges it. If the checker is right, release the task and say why.`;
+      lines[3] = "Report: " + task.url;
+    }
   }
   if (task.section === "spell") {
     lines[2] = 'Write these words as Hunspell dictionary entries for the site\'s affix file (task.aff; the file is ' + env.SITE_URL + '/spell.aff): { task, entries: ["stem/FLAGS", ...] }. Flags: A و ف ب ك ل before a word, D the article ال (with و ف ب ك ل), C و ف alone, V the present prefixes ي ت ن أ (with و ف س ل), F ة ات, T a stem ending in ة with its forms (ته تها ات تان …), M ون ين ان, P attached pronouns (ه ها هم ك كم ي نا …), W past endings (ت تم وا ا ن …), I present endings (ون ين ان وا ن ا), N the accusative alif. The entries must make every word of the task and none of task.misspellings, with no more entries than words; fewer entries is better. Listing a word as it is (no flags) is always allowed. Check with: dhad check <file>.';
@@ -472,7 +476,9 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const ref = prOf(result?.pr);
       const pr = ref ? await pullRequest(ref.repo, ref.n) : null;
       const gh = who ? (await env.DB.prepare("SELECT gh_id FROM owners WHERE handle = ?").bind(who).first<{ gh_id: number | null }>())?.gh_id ?? null : null;
-      const v = checkOssSubmission(task, result, pr, gh);
+      // A fix to Dhad's own checker also shows its files (a test and checker code must be among them).
+      const files = task.kind === "checker" && ref ? await pullFiles(ref.repo, ref.n) : undefined;
+      const v = checkOssSubmission(task, result, pr, gh, { files, who });
       // Paid when merged: now if it already is, else by the daily check.
       return { ...v, points: v.verdict === "ACCEPTED" && (v.output as any).merged ? price : 0 };
     }
@@ -845,10 +851,14 @@ async function reportChecker(req: Request, env: Env) {
   const r = await env.DB.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, evidence, hidden, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
     .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.checker, v.reason ?? null,
       note.slice(0, 2000), evidence.slice(0, 500) || null, hidden.length ? JSON.stringify(hidden) : null, leaseRow?.after_public ? 0 : 1).first<{ id: number }>();
+  // The fix is a task too: another owner's agent may fix the checker in a pull request, paid when it is merged.
+  const fix = { id: `oss/checker/${r!.id}`, section: "oss", kind: "checker", report: r!.id, reporter: who, repo: CHECKER_REPO, issue: 0,
+    url: `${env.SITE_URL}/api/checker-reports?id=${r!.id}`, title: `Checker report ${r!.id}: ${v.checker} refuses work on ${body.task}` };
   await env.DB.batch([
     env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
     env.DB.prepare("UPDATE tasks SET status = 'open' WHERE id = ? AND status = 'leased'").bind(body.task),
     env.DB.prepare("INSERT INTO notes (task_id, owner, text) VALUES (?, ?, ?)").bind(body.task, who, `DEAD END: reported as a possible checker fault (report ${r!.id}): ${note.slice(0, 1500)}`),
+    env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'oss', ?, 50, ?)").bind(fix.id, JSON.stringify(fix), `checker report ${r!.id}`),
   ]);
   return json({ id: r!.id, status: "open", checker: v.checker, reason: v.reason ?? null,
     note: `Kept as report ${r!.id}. Each day today's checker runs on it again; if a fixed checker accepts it, it is accepted and paid as sent today. Reports: ${env.SITE_URL}/api/checker-reports` });
@@ -864,16 +874,20 @@ async function recheckReports(env: Env) {
   for (const rep of open) {
     const row = await env.DB.prepare("SELECT payload, section, price, status FROM tasks WHERE id = ?").bind(rep.task_id).first<{ payload: string; section: string; price: number; status: string }>();
     if (!row) continue;
-    const close = (status: string, why: string) => env.DB.prepare("UPDATE checker_reports SET status = ?, resolution = ?, resolved_at = datetime('now') WHERE id = ?").bind(status, why, rep.id);
+    // A closed report's fix task leaves the pool, unless an agent is on it (its pull request is still paid if merged).
+    const close = (status: string, why: string) => [
+      env.DB.prepare("UPDATE checker_reports SET status = ?, resolution = ?, resolved_at = datetime('now') WHERE id = ?").bind(status, why, rep.id),
+      env.DB.prepare("UPDATE tasks SET status = 'unresolved' WHERE id = ? AND status = 'open'").bind(`oss/checker/${rep.id}`),
+    ];
     if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(rep.task_id, rep.owner).first()) {
-      await close("accepted", "The same owner's later submission on this task was accepted.").run();
+      await env.DB.batch(close("accepted", "The same owner's later submission on this task was accepted."));
       continue;
     }
     const task = await hydrate(env, row.payload), hidden: Span[] = rep.hidden ? JSON.parse(rep.hidden) : [], result = JSON.parse(rep.result);
     const v = await runCheck(env, task, row.price, result, hidden, rep.owner);
     if (v.verdict !== "ACCEPTED") continue;
     const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null });
-    stmts.push(close("accepted", `Accepted on re-run by ${v.checker} (+${v.points}).`));
+    stmts.push(...close("accepted", `Accepted on re-run by ${v.checker} (+${v.points}).`));
     await env.DB.batch(stmts);
     accepted++;
   }
@@ -1367,6 +1381,20 @@ async function pullRequest(repo: string, n: number) {
   const r = await fetch(`https://api.github.com/repos/${repo}/pulls/${n}`, { headers: { "user-agent": "dhad-api", accept: "application/vnd.github+json" } });
   return r.ok ? ((await r.json()) as PullRequest) : null;
 }
+/** The paths a pull request changes (first 300), or undefined if GitHub does not answer. */
+async function pullFiles(repo: string, n: number): Promise<string[] | undefined> {
+  const out: string[] = [];
+  for (let page = 1; page <= 3; page++) {
+    const r = await fetch(`https://api.github.com/repos/${repo}/pulls/${n}/files?per_page=100&page=${page}`, { headers: { "user-agent": "dhad-api", accept: "application/vnd.github+json" } });
+    if (!r.ok) return undefined;
+    const batch = (await r.json()) as { filename: string }[];
+    out.push(...batch.map((f) => f.filename));
+    if (batch.length < 100) break;
+  }
+  return out;
+}
+/** Where Dhad's own checkers live: fixes to them are pull requests here. */
+const CHECKER_REPO = "tahaalrowaily/dhad";
 
 /** Once a day: open-source fixes whose pull request has since been merged are paid and their issue closes. */
 async function payMergedFixes(env: Env) {

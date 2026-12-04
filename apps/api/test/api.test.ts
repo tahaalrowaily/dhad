@@ -572,6 +572,9 @@ test("a checker report: refused while the checker accepts, kept while it refuses
   const t = db.prepare("SELECT status FROM tasks WHERE id = 'meter/report-01'").get() as any;
   assert.equal(t.status, "open");
   assert.ok((db.prepare("SELECT text FROM notes WHERE task_id = 'meter/report-01'").get() as any).text.includes(`report ${kept.id}`));
+  // The fix is a task of its own, in the open-source section, with a brief that names the report.
+  const fixTask = await (await call(`/api/tasks/${encodeURIComponent(`oss/checker/${kept.id}`)}`)).json() as any;
+  assert.deepEqual([fixTask.task.kind, fixTask.task.report, fixTask.task.reporter, fixTask.task.repo], ["checker", kept.id, "other", "tahaalrowaily/dhad"]);
 
   // Nothing passes yet: the re-run leaves it open.
   const rerun = async () => { const ps: Promise<unknown>[] = []; await worker.scheduled({ cron: "17 3 * * *" }, env, { waitUntil: (p: Promise<unknown>) => ps.push(p) }); await Promise.allSettled(ps); };
@@ -588,6 +591,8 @@ test("a checker report: refused while the checker accepts, kept while it refuses
   assert.deepEqual({ ...sub }, { verdict: "ACCEPTED", points: 10 });
   assert.equal((db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any).points, before + 10);
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'meter/report-01'").get() as any).status, "done");
+  // With the report answered, its fix task leaves the pool.
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(`oss/checker/${kept.id}`) as any).status, "unresolved");
   const list = await (await call("/api/checker-reports")).json() as any;
   assert.equal(list.reports[0].id, kept.id);
   assert.equal(list.reports[0].status, "accepted");

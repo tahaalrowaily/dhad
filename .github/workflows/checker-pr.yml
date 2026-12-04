@@ -1,0 +1,40 @@
+name: checker-pr
+
+# On a pull request that changes checker code: the tests, then every accepted result and every open checker
+# report through the pull request's checkers and through main's. The run's summary lists results the change
+# would refuse (the check fails if there are any) and the reports it would accept. Nothing merges by itself.
+on:
+  pull_request:
+    paths: ["packages/core/**", "apps/api/src/**", "tools/recheck.ts", "tools/checker-pr.ts"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checker-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          sparse-checkout: |
+            packages/core
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download the task files (they live in releases, listed in data/files.json)
+        run: node tools/data-files.ts fetch
+      - name: Tests
+        run: npm test
+      - name: Accepted results through main's checkers
+        run: node base/tools/recheck.ts --api https://dhadproject.org --out base-recheck.md
+      - name: Accepted results and open reports through this change's checkers
+        run: node tools/checker-pr.ts --base base-recheck.md --api https://dhadproject.org --out "$GITHUB_STEP_SUMMARY"

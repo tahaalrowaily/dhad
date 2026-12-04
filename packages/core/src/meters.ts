@@ -13,7 +13,7 @@ export const FEET: Record<string, Foot> = Object.fromEntries([
   F("mustafilun", "مستفعلن", "1010110"), F("mutafilun", "متفعلن", "110110"), F("mustailun", "مستعلن", "101110"), F("mutailun", "متعلن", "11110"),
   F("mufaalatun", "مفاعلَتن", "1101110"), F("mufaaltun", "مفاعلْتن", "1101010"),
   F("mutafailun", "متَفاعلن", "1110110"), F("mutfailun", "متْفاعلن", "1010110"), F("mutafail", "متَفاعلْ", "111010"), F("mutfail", "متْفاعلْ", "101010"),
-  F("failatun", "فاعلاتن", "1011010"), F("failatun_k", "فعِلاتن", "111010"), F("failatu", "فاعلاتُ", "101101"), F("failatu_s", "فعِلاتُ", "11101"),
+  F("failatun", "فاعلاتن", "1011010"), F("failatun_k", "فعِلاتن", "111010"), F("failatun_t", "فالاتن", "101010"), F("failatu", "فاعلاتُ", "101101"), F("failatu_s", "فعِلاتُ", "11101"),
   F("mafulatu", "مفعولاتُ", "1010101"), F("muftailun", "مفتعلن", "101110"),
 ].map((f) => [f.key, f]));
 
@@ -52,10 +52,10 @@ export const METERS: Meter[] = [
     same("majzu", [failat, ["failatun", "failatun_k", "failun", "failun_k"]]) ] },
   { key: "sari", ar: "السريع", forms: [same("tam", [mustaf, mustaf, ["failun", "failun_k", "falun"]])] },
   { key: "munsarih", ar: "المنسرح", forms: [same("tam", [mustaf, ["mafulatu", "failatu"], ["mustafilun", "muftailun", "mutafilun"]])] },
-  { key: "khafif", ar: "الخفيف", forms: [same("tam", [failat, ["mustafilun", "mutafilun"], ["failatun", "failatun_k", "failun", "failun_k"]])] },
+  { key: "khafif", ar: "الخفيف", forms: [same("tam", [failat, ["mustafilun", "mutafilun"], ["failatun", "failatun_k", "failatun_t", "failun", "failun_k"]])] },
   { key: "mudari", ar: "المضارع", forms: [same("majzu", [["mafailu", "mafailun"], ["failatun"]])] },
   { key: "muqtadab", ar: "المقتضب", forms: [same("majzu", [["failatu", "mafulatu"], ["muftailun"]])] },
-  { key: "mujtathth", ar: "المجتث", forms: [same("majzu", [["mustafilun", "mutafilun"], ["failatun", "failatun_k"]])] },
+  { key: "mujtathth", ar: "المجتث", forms: [same("majzu", [["mustafilun", "mutafilun"], ["failatun", "failatun_k", "failatun_t"]])] },
   { key: "mutaqarib", ar: "المتقارب", forms: [same("tam", [faulun, faulun, faulun, ["faulun", "faulu", "fau"]])] },
   { key: "mutadarik", ar: "المتدارك", forms: [same("tam", [["failun", "failun_k", "falun"], ["failun", "failun_k", "falun"], ["failun", "failun_k", "falun"], ["failun", "failun_k", "falun"]])] },
 ];

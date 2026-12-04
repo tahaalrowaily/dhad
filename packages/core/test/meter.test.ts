@@ -40,6 +40,16 @@ test("Shawqi scans as al-wafir", () => {
   assert.equal(matchLine(s.units, a.units, "tawil"), null);
 });
 
+test("al-khafif takes tash'ith (فالاتن) in its last foot: Ibn al-Rumi", () => {
+  const s = scanHemistich("أَوْ فَرَغْمًا لَهُۥ هُنَاكَ وَدَغْمًا"), a = scanHemistich("أَلْحَمَ اللَّٰهُ أَنْفَهُ الْبَوْغَاءَ");
+  assert.deepEqual([s.errors, a.errors], [[], []]);
+  assert.equal(a.units, "1011010110110101010");
+  const m = matchLine(s.units, a.units, "khafif");
+  assert.ok(m);
+  assert.equal(feetArabic(m.ajuzFeet), "فاعلاتن متفعلن فالاتن");
+  assert.equal(matchLine(s.units, a.units, "madid"), null);
+});
+
 test("findMeters names the right meter", () => {
   const s = scanHemistich(IMRU.sadr).units, a = scanHemistich(IMRU.ajuz).units;
   assert.deepEqual(findMeters(s, a).map((m) => m.meter), ["tawil"]);

@@ -220,11 +220,15 @@ async function packSlice(env: Env, id: number, start: number, length: number): P
   return (await packBytes(env, id)).subarray(start, start + length);
 }
 
-/** Return tasks whose leases ran out to the open pool. */
+/**
+ * Return tasks whose leases ran out to the open pool. Only tasks that had a lease are looked at (the leases
+ * table is small): asking "which leased tasks have no active lease" of the whole tasks table read all of its
+ * million rows on every lease, and made D1 busy.
+ */
 async function expireLeases(env: Env) {
   await env.DB.batch([
     env.DB.prepare("UPDATE leases SET active = 0 WHERE active = 1 AND expires_at < datetime('now')"),
-    env.DB.prepare("UPDATE tasks SET status = 'open' WHERE status = 'leased' AND id NOT IN (SELECT task_id FROM leases WHERE active = 1)"),
+    env.DB.prepare("UPDATE tasks SET status = 'open' WHERE id IN (SELECT task_id FROM leases WHERE active = 0) AND status = 'leased' AND id NOT IN (SELECT task_id FROM leases WHERE active = 1)"),
   ]);
 }
 
@@ -331,6 +335,8 @@ async function deskNext(req: Request, env: Env, url: URL) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status FROM tasks WHERE id = ?").bind(want).first<any>();
     if (!row) return bad("Unknown task.", 404);
+    // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
+    if (row.status === "unresolved") return bad("This item is set aside until a fault in its text is fixed (for example, verse halves out of order in the edition). Choose another.", 409);
     if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(want, who).first()) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
   } else {

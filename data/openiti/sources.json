@@ -1,5 +1,5 @@
 {
- "about": "Every diwan on the site: its OpenITI file pinned to a commit, and the reader used when the file has no verse marks (tools/verse-layouts.ts). tools/import-diwans.ts takes a list of {repo, path, layout}.",
+ "about": "Every diwan on the site: its OpenITI file pinned to a commit, and the reader used when the file has no verse marks (tools/verse-layouts.ts). tools/import-diwans.ts takes a list of {repo, path, layout, reshift}. \"reshift\": the edition shifts its verse halves by one in stretches, which the import pairs again (reshift in tools/verse-layouts.ts).",
  "diwans": [
   {
    "diwan": "0001AbuTalibCabdManaf.Diwan.JK007501",
@@ -667,7 +667,8 @@
    "repo": "OpenITI/0300AH",
    "commit": "01a1544130e0236850ef2698923ad01575c5bd7c",
    "path": "data/0283IbnRumi/0283IbnRumi.Diwan/0283IbnRumi.Diwan.JK007589-ara1",
-   "license": "CC BY-NC-SA 4.0"
+   "license": "CC BY-NC-SA 4.0",
+   "reshift": true
   },
   {
    "diwan": "0284Buhturi.Diwan.JK007601",

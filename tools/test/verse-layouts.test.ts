@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pairRun, quranic, readHalves, readNumbered, readSeparated, rhymeLetter } from "../verse-layouts.ts";
-import { parsePoems } from "../openiti-meter-tasks.ts";
+import { pairRun, quranic, readHalves, readNumbered, readSeparated, reshift, rhymeLetter, type ShiftReport } from "../verse-layouts.ts";
+import { parsePoems, makeTasks } from "../openiti-meter-tasks.ts";
 
 const POEM = [
   "صلة الخيال على البعاد لقاء", "لو كان يملك عيني الإغفاء",
@@ -70,4 +70,63 @@ test("a half-line that is only a Quran phrase is not taken as verse", () => {
   const lines = parsePoems(readHalves(text)).flatMap((p) => p.lines);
   assert.equal(lines.length, 4);
   assert.ok(lines.every((l) => !quranic(l.sadr) && !quranic(l.ajuz)));
+});
+
+// Ibn al-Rumi's edition (OpenITI JK007589) shifts its halves by one in long stretches: each line holds the second
+// half of one verse and the first half of the next, and a page mark on a line of its own cuts the poem.
+const KHAFIF = [
+  ["قمر نجتليه ملء عيون", "وصدور براعة وضياء"],
+  ["لم يزل يجعل المساء صباحا", "كلما بدل الصباح مساء"],
+  ["وارتضاه الأمير حين رآه", "وارتأى فيه رؤية وارتياء"],
+  ["قال رأس الرؤوس لما رآه", "وصف البدر نفسه لاخفاء"],
+  ["كل شيء أراه منك بشير", "صدق الله هذه البشراء"],
+];
+const NARCISSUS = `# البحر : - 1
+# % يا حبذا النرجس ريحانة % % لأنف مغبوق ومصبوح % 2
+# % كأنه من طيب أرواحه % % ركب من روح ومن روح % 3
+# % يا حسنه العين يا حسنه % % من لامح للشرب ملموح % 4
+# % كأنما الطل على نوره % % ماء عيون غير مطروح %
+`;
+const [A, B, C, D, E] = KHAFIF;
+const SHIFTED = `# البحر : - 1
+# % أيها القاسم القسيم رواء % % ${A[0]} % 2
+# % ${A[1]} % % ${B[0]} % 3
+# % ${B[1]} % % ${C[0]} % %
+~~PageV01P157 4
+# % ${C[1]} % % ${D[0]} % 5
+# % ${D[1]} % % ${E[0]} % 6
+# % ${E[1]} % % فاظلموا جهدكم فلن تستطيعوا % 7
+`;
+
+test("a shifted run is paired again (second half of a line, first half of the next), across the page that cut it", () => {
+  const rep = {} as ShiftReport;
+  const poems = reshift(`#META#Header#End#\n${NARCISSUS}${SHIFTED}`, rep);
+  // The narcissus poem rhymes in ح; its first halves only end alike (a pronoun ه): it is left as it is, number 1.
+  assert.equal(poems[0].no, 1);
+  assert.deepEqual(poems[0].lines.map((l) => l.ajuz), ["لأنف مغبوق ومصبوح", "ركب من روح ومن روح", "من لامح للشرب ملموح", "ماء عيون غير مطروح"]);
+  // The shifted poem: one poem again under its first piece's number; its stray halves at either end are left out.
+  assert.equal(poems.length, 2);
+  assert.equal(poems[1].no, 2);
+  assert.deepEqual(poems[1].lines.map((l) => [l.sadr, l.ajuz]), KHAFIF);
+  assert.deepEqual(poems[1].lines.map((l) => l.n), [1, 2, 3, 4, 5]);
+  assert.deepEqual(rep.joined, [[2, 3]]);
+  assert.deepEqual(rep.gone, [3]);
+  // Task ids follow the numbers: the untouched poem keeps p0001, the repaired one is p0002, p0003 is no more.
+  const o = { repo: "OpenITI/0300AH", commit: "0".repeat(40), path: "data/x/0283IbnRumi.Diwan.JK007589-ara1", poet: "ابن الرومي", title: "ديوان ابن الرومي", license: "CC BY-NC-SA 4.0", chunk: 10, reshift: true };
+  assert.deepEqual(makeTasks(`#META#Header#End#\n${NARCISSUS}${SHIFTED}`, o).tasks.map((t: any) => t.id), ["meter/0283IbnRumi.Diwan.JK007589/p0001", "meter/0283IbnRumi.Diwan.JK007589/p0002"]);
+  assert.equal(makeTasks(`#META#Header#End#\n${NARCISSUS}${SHIFTED}`, { ...o, reshift: false }).tasks.length, 3);
+});
+
+test("a re-paired verse the diwan already gives correctly, or a splice where a copy starts again, is left out", () => {
+  const copy = `# البحر : - 1\n${KHAFIF.slice(0, 3).map(([s, a], i) => `# % ${s} % % ${a} % ${i + 2}`).join("\n")}\n`;
+  // The shifted copy's line 3 splices B's first half onto a half the copy gives with another partner.
+  const spliced = SHIFTED.replace(`# % ${B[1]} % % ${C[0]} % %`, `# % ${B[1]} % % ${C[0]} % %\n# % ${D[1]} % % ${A[0]} % %`);
+  const rep = {} as ShiftReport;
+  const poems = reshift(`#META#Header#End#\n${copy}${spliced}`, rep);
+  const shifted = poems.find((p) => p.no === 2)!;
+  // D's second half now stands once with its own first half and once with C's: a tie, so neither pairing is
+  // taken; A and B are in the copy already; E stands.
+  assert.deepEqual(shifted.lines.map((l) => l.sadr), [E[0]]);
+  assert.ok(rep.left.some((x) => x.why === "repeated" && x.sadr === A[0]));
+  assert.ok(rep.left.some((x) => x.why === "seam"));
 });

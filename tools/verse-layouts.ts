@@ -9,7 +9,7 @@
 // the rhyme: in a poem every second half ends in the same letter. A run whose pairing the rhyme does not
 // confirm is left out rather than guessed.
 import { readFileSync } from "node:fs";
-import { cleanHalf } from "./openiti-meter-tasks.ts";
+import { cleanHalf, parsePoems, type Poem, type PoemTrace } from "./openiti-meter-tasks.ts";
 import { loadQuran } from "./citation-tasks.ts";
 import { matchKey } from "../packages/core/src/index.ts";
 
@@ -199,4 +199,158 @@ export function readNumbered(text: string): string {
 
 export function toStandard(text: string, layout: string): string {
   return layout === "halves" ? readHalves(text) : layout === "sep" ? readSeparated(text) : layout === "numbered" ? readNumbered(text) : text;
+}
+
+/**
+ * Re-pairs the runs where an edition shifted its verse halves by one: each line holds the second half of one
+ * verse and the first half of the next («% …يد بي % % ومن الجور… %», words split across lines: هيها|ت).
+ * Such a run shows in the rhyme: its first halves share the poem's rhyme and its second halves do not. The verse
+ * is then (second half of line k, first half of line k+1); every letter stays as the edition gives it.
+ *
+ * Opt-in per diwan (data/openiti/sources.json "reshift"), since it changes the poems of the diwans it is run on.
+ * - Poems are read as before. A poem with a run is repaired whole: the pieces the parser cut it into at a bare
+ *   page paragraph ("~~PageV01P157 11", where the edition's verse numbers run on) are one poem again, under the
+ *   number of its first piece. Every poem without a run keeps its number and its lines, so its tasks stay as
+ *   they were.
+ * - A re-paired verse is left out when the rhyme does not confirm it (its second half off the rhyme), when a half
+ *   is out of proportion (two halves glued into one), when the diwan pairs one of its halves otherwise at least
+ *   as often (the splice where the edition starts a copy again), or when the verse is already in the diwan (the
+ *   shifted stretches of Ibn al-Rumi's edition are mostly repeated copies of poems it also gives correctly).
+ *   The first half of a run's first line and the second half of its last line have no partner and are left out,
+ *   and so is a line beside a run with a half of the other side glued on. A repaired poem gives each verse once.
+ */
+export interface ShiftRun { from: number; to: number; lines: number; rows: [number, number]; kept: number; left: Record<string, number> }
+export interface ShiftReport { runs: ShiftRun[]; joined: number[][]; changed: number[]; gone: number[]; left: { why: string; sadr: string; ajuz: string }[] }
+export type NumberedPoem = Poem & { no: number };
+
+const halfKey = (h: string) => matchKey(h).replace(/\s+/g, "");
+const verseKey = (s: string, a: string) => halfKey(s + " " + a);
+const letters = (h: string) => h.replace(/[\sً-ٰٟ]/g, "").length;
+
+export function reshift(text: string, report?: ShiftReport): NumberedPoem[] {
+  const trace: PoemTrace[] = [];
+  const poems = parsePoems(text, trace);
+  // The edition's poems: pieces the parser cut at a bare page paragraph ("~~PageV01P157 11") belong together
+  // when the edition's verse numbers run on across it (…10, 11 on the page paragraph, 12 on the next line).
+  const groups: number[][] = [];
+  const runsOn = (a: PoemTrace, b: PoemTrace) => {
+    const next = b.nums[0], last = a.nums.at(-1);
+    return a.end === "page" && next != null && (a.mark != null ? next === a.mark + 1 : last != null && next === last + 1);
+  };
+  poems.forEach((_, i) => (i && runsOn(trace[i - 1], trace[i]) ? groups.at(-1)!.push(i) : groups.push([i])));
+  type L = { sadr: string; ajuz: string; pi: number; row: number };
+  type Cand = { sadr: string; ajuz: string; why?: string };
+  const runs: { g: number; a: number; b: number; lines: L[]; cands: Cand[]; head: string; tail: string }[] = [];
+  const flat = groups.map((g) => g.flatMap((pi) => poems[pi].lines.map((l, k) => ({ sadr: l.sadr, ajuz: l.ajuz, pi, row: trace[pi].rows[k] }))));
+  const shiftedRow = new Set<number>(), glued = new Set<number>();
+  // How long a half usually is in this diwan, in letters: a half far longer is two halves glued together.
+  const all = flat.flat(), median = all.flatMap((l) => [letters(l.sadr), letters(l.ajuz)]).sort((x, y) => x - y)[all.length] ?? 0;
+  flat.forEach((ls, g) => {
+    const n = ls.length;
+    if (n < 3) return;
+    // The rhyme near each line: the letter most halves around it end in (in either reading). A first half
+    // counts a little less, so where first halves happen to share a letter as often as the second halves share
+    // theirs, the poem is read as the edition pairs it.
+    const near = ls.map((_, i) => {
+      const c = new Map<string, number>();
+      for (const l of ls.slice(Math.max(0, i - 8), i + 9)) for (const [h, w] of [[l.sadr, 0.9], [l.ajuz, 1]] as const) for (const k of new Set([rhymeLetter(h), rhymeLetter(h, true)])) c.set(k, (c.get(k) ?? 0) + w);
+      return [...c].sort((x, y) => y[1] - x[1])[0][0];
+    });
+    const on = (h: string, i: number) => rhymeLetter(h) === near[i] || rhymeLetter(h, true) === near[i];
+    // Each line is "normal" (its second half rhymes) or "shifted" (its first half does); the likeliest sequence
+    // of the two, where changing costs as much as 2.5 lines of evidence (a lone line off the rhyme is not a run).
+    const ev = ls.map((l, i) => { const s = on(l.sadr, i), a = on(l.ajuz, i); return s && !a ? 1 : a && !s ? -1 : 0; });
+    const SWITCH = 2.5, back: number[][] = [[0, 1]];
+    let cur = [-ev[0], ev[0] - 0.5];
+    for (let i = 1; i < n; i++) {
+      back.push([cur[0] >= cur[1] - SWITCH ? 0 : 1, cur[1] >= cur[0] - SWITCH ? 1 : 0]);
+      cur = [Math.max(cur[0], cur[1] - SWITCH) - ev[i], Math.max(cur[1], cur[0] - SWITCH) + ev[i]];
+    }
+    const st = new Array<number>(n);
+    st[n - 1] = cur[1] > cur[0] ? 1 : 0;
+    for (let i = n - 1; i > 0; i--) st[i - 1] = back[i][st[i]];
+    for (let i = 0; i < n; ) {
+      if (!st[i]) { i++; continue; }
+      let j = i;
+      while (j + 1 < n && st[j + 1]) j++;
+      let sS = 0, sA = 0;
+      for (let k = i; k <= j; k++) { sS += +on(ls[k].sadr, k); sA += +on(ls[k].ajuz, k); }
+      sS /= j - i + 1; sA /= j - i + 1;
+      // A run stands when its first halves clearly keep the rhyme and its second halves clearly do not, and the
+      // second halves do not share a letter of their own: then they are the rhyme, and the first halves only
+      // happen to end alike (in «ة» or a pronoun «ـه»). A pronoun «ـه» is all the second halves may share.
+      const own = new Map<string, number>();
+      for (let k = i; k <= j; k++) for (const c of new Set([rhymeLetter(ls[k].ajuz), rhymeLetter(ls[k].ajuz, true)])) own.set(c, (own.get(c) ?? 0) + 1);
+      const theirs = [...own].filter(([c]) => c !== "ه").reduce((m, [, x]) => Math.max(m, x), 0) / (j - i + 1);
+      if (j - i + 1 >= 3 && sS >= 0.7 && sA <= 0.4 && theirs <= 0.5) {
+        // Where the edition shifts back, the line after the run still opens with the second half of the run's
+        // last verse: it belongs to the run (its own second half then has no partner).
+        if (j + 1 < n && on(ls[j + 1].sadr, j + 1)) j++;
+        const run = ls.slice(i, j + 1);
+        const cands = run.slice(0, -1).map((l, k) => ({ sadr: l.ajuz, ajuz: run[k + 1].sadr, why: on(run[k + 1].sadr, i + k + 1) ? undefined : "rhyme" }));
+        runs.push({ g, a: i, b: j, lines: run, cands, head: run[0].sadr, tail: run.at(-1)!.ajuz });
+        for (const l of run) shiftedRow.add(l.row);
+        // The lines on either side of a run often carry a half of the other side glued on without a space
+        // («…الغياهبدع اللوم…»): such a line, with a half out of proportion, is left out.
+        for (const k of [i - 1, j + 1]) if (k >= 0 && k < n && Math.max(letters(ls[k].sadr), letters(ls[k].ajuz)) > 1.6 * median) glued.add(ls[k].row);
+      }
+      i = j + 1;
+    }
+  });
+  // What the whole diwan says of each half: how often it stands with each partner, in the lines outside the
+  // runs and in the re-paired ones (a poem the edition repeats gives the same pairing again). Where a copy starts
+  // again the edition splices two verses; that pairing stands once, against the true one that every copy repeats.
+  const partners = new Map<string, Map<string, number>>(), have = new Set<string>();
+  const count = (h: string, p: string) => { const m = partners.get(h) ?? partners.set(h, new Map()).get(h)!; m.set(p, (m.get(p) ?? 0) + 1); };
+  const pair = (s: string, a: string) => { const ks = "s:" + halfKey(s), ka = "a:" + halfKey(a); count(ks, ka); count(ka, ks); };
+  /** Whether this pairing is the one the diwan gives most often for the half, and no other pairing ties with it. */
+  const surest = (h: string, p: string) => { const m = partners.get(h)!, n = m.get(p)!; return [...m].every(([q, c]) => q === p || c < n); };
+  for (const ls of flat) for (const l of ls) if (!shiftedRow.has(l.row)) { have.add(verseKey(l.sadr, l.ajuz)); pair(l.sadr, l.ajuz); }
+  for (const r of runs) for (const c of r.cands) if (!c.why) pair(c.sadr, c.ajuz);
+  for (const r of runs) for (const c of r.cands) {
+    if (c.why) continue;
+    const k = verseKey(c.sadr, c.ajuz), ks = "s:" + halfKey(c.sadr), ka = "a:" + halfKey(c.ajuz);
+    if (words(c.sadr) < 2 || words(c.ajuz) < 2 || !balanced(c.sadr, c.ajuz) || Math.max(letters(c.sadr), letters(c.ajuz)) > 1.6 * median) c.why = "length";
+    else if (!surest(ks, ka) || !surest(ka, ks)) c.why = "seam";
+    else if (have.has(k)) c.why = "repeated";
+    else have.add(k);
+  }
+  // The poems again: pieces a run crosses are joined; the run's lines are replaced by the verses kept.
+  const out: NumberedPoem[] = [];
+  const rep: ShiftReport = { runs: [], joined: [], changed: [], gone: [], left: [] };
+  flat.forEach((ls, g) => {
+    const gr = runs.filter((r) => r.g === g), pieces = groups[g];
+    if (!gr.length) { for (const pi of pieces) out.push({ ...poems[pi], no: pi + 1 }); return; }
+    // A poem with a run is repaired whole: its pieces are one poem again, under the first piece's number.
+    const byLine = new Map<number, Cand[]>(); // a run's first line → its kept verses
+    const inRun = new Set<number>();
+    for (const r of gr) {
+      byLine.set(r.a, r.cands.filter((c) => !c.why));
+      for (let k = r.a; k <= r.b; k++) inRun.add(k);
+      const left: Record<string, number> = { unpaired: 2 };
+      for (const c of r.cands) if (c.why) { left[c.why] = (left[c.why] ?? 0) + 1; rep.left.push({ why: c.why, sadr: c.sadr, ajuz: c.ajuz }); }
+      rep.runs.push({ from: ls[r.a].pi + 1, to: ls[r.b].pi + 1, lines: r.b - r.a + 1, rows: [ls[r.a].row + 1, ls[r.b].row + 1], kept: byLine.get(r.a)!.length, left });
+    }
+    const poem: NumberedPoem = { lines: [], meterHint: poems[pieces[0]].meterHint, no: pieces[0] + 1 };
+    // The pieces may give a verse twice (the edition repeats stretches of a poem): it is kept once.
+    const given = new Set<string>();
+    const add = (s: string, a: string) => {
+      const k = verseKey(s, a);
+      if (given.has(k)) rep.left.push({ why: "repeated", sadr: s, ajuz: a });
+      else { given.add(k); poem.lines.push({ n: 0, sadr: s, ajuz: a }); }
+    };
+    ls.forEach((l, k) => {
+      if (inRun.has(k)) { for (const c of byLine.get(k) ?? []) add(c.sadr, c.ajuz); }
+      else if (glued.has(l.row)) rep.left.push({ why: "glued", sadr: l.sadr, ajuz: l.ajuz });
+      else add(l.sadr, l.ajuz);
+    });
+    poem.lines.forEach((l, k) => (l.n = k + 1));
+    if (pieces.length > 1) rep.joined.push(pieces.map((p) => p + 1));
+    (poem.lines.length ? rep.changed : rep.gone).push(poem.no);
+    if (poem.lines.length) out.push(poem);
+    for (const p of pieces.slice(1)) rep.gone.push(p + 1);
+  });
+  out.sort((x, y) => x.no - y.no);
+  if (report) Object.assign(report, rep);
+  return out;
 }

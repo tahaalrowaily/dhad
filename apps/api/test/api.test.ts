@@ -266,6 +266,8 @@ test("a contributor's profile and the quality numbers", async () => {
   assert.equal(me.tier, "new");
   assert.ok(me.sections.some((s: any) => s.section === "meter"));
   assert.ok(me.recent.length >= 1);
+  assert.ok(me.sent_back.length >= 1, "work the checker refused is listed");
+  assert.ok(me.sent_back.every((s: any) => s.verdict !== "ACCEPTED" && "reason" in s));
   assert.equal((await call("/api/owner/nobody-here")).status, 404);
   const q = await (await call("/api/quality")).json() as any;
   assert.ok(q.bySection.some((r: any) => r.section === "meter" && r.verdict === "REJECTED"));

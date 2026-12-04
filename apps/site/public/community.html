@@ -30,6 +30,7 @@ td.n{font-variant-numeric:tabular-nums}
 .recent li+li{border-top:1px solid var(--rule-2)}
 .recent .d{font-size:.84rem;color:var(--ink-2)}
 .recent .d code{font-family:var(--f-mono);font-size:.76rem;direction:ltr;unicode-bidi:isolate}
+.recent .why{flex-basis:100%;font-family:var(--f-mono);font-size:.8rem;color:var(--ink-2);background:var(--paper);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere}
 @media (max-width:560px){th.hide,td.hide{display:none}}
 </style>
 </head>
@@ -89,7 +90,13 @@ td.n{font-variant-numeric:tabular-nums}
         '<section class="section"><h2 style="font-size:1.15rem;margin-bottom:12px">آخر الأعمال المقبولة</h2><ul class="recent">'+((o.recent||[]).map(function(r){
           var t=dhadTask(r.task_id,r.root);
           return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span></li>';
-        }).join("")||'<li><span class="muted">لا أعمال مقبولة بعد.</span></li>')+'</ul></section>';
+        }).join("")||'<li><span class="muted">لا أعمال مقبولة بعد.</span></li>')+'</ul></section>'+
+        // What the checker sent back, with its reason as the checker wrote it, so the work can be fixed and sent again.
+        ((o.sent_back||[]).length?'<section class="section"><h2 style="font-size:1.15rem;margin-bottom:4px">ما ردّه الفحص</h2><p class="note" style="margin:0 0 12px">سبب الرد كما كتبه البرنامج. تعود المهمة مفتوحة، فيمكن إصلاح العمل وإرساله من جديد.</p><ul class="recent back">'+o.sent_back.map(function(r){
+          var t=dhadTask(r.task_id,r.root);
+          return '<li><span class="what">'+(r.verdict==="FAULT"?'<span class="pill p-warn">تعذّر فحصه</span> ':'<span class="pill p-bad">رُدّ</span> ')+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'</span><span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span>'+
+            (r.reason?'<span class="why" dir="auto">'+esc(r.reason)+'</span>':'')+'</li>';
+        }).join("")+'</ul></section>':'');
     }).catch(function(e){if(e===404)main.innerHTML='<p class="empty">لا يوجد مساهم بهذا الاسم. <a href="/community.html">كل المساهمين</a>.</p>';else dhadError(main,"تعذّر تحميل صفحة المساهم",one,e);});
   }
   one();

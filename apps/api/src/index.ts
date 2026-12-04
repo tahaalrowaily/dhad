@@ -764,8 +764,10 @@ async function ownerProfile(env: Env, handle: string) {
   const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
   const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
   const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
+  // Work the checker sent back (refused, or could not check), with its reason, so the contributor sees what to fix.
+  const sentBack = (await env.DB.prepare("SELECT s.task_id, s.verdict, substr(s.reason, 1, 300) AS reason, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict != 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
-  return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, slips: slips?.n ?? 0 };
+  return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, sent_back: sentBack, slips: slips?.n ?? 0 };
 }
 
 /** The numbers behind the claim that the data is checked. */

@@ -1,0 +1,33 @@
+name: checker-reports
+
+# Daily, after the Worker re-runs the open reports (03:17 UTC): one issue per report that a checker refused
+# right work, labelled "checker" and assigned to the maintainer (GitHub sends an email); an issue closes with
+# the outcome once its report is accepted (a fixed checker passed it) or declined (the checker was right).
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: checker-reports
+  cancel-in-progress: false
+
+jobs:
+  issues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Open or close the report issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/checker-reports.ts issues

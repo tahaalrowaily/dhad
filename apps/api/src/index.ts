@@ -595,9 +595,22 @@ async function submit(req: Request, env: Env) {
   if (!row) return bad("Unknown task.", 404);
   const task = await hydrate(env, row.payload);
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
-  const independent = leaseRow?.after_public ? 0 : 1, wasDone = row.status === "done";
+  const independent = leaseRow?.after_public ? 0 : 1;
 
   const v = await runCheck(env, task, row.price, body.result, hidden, who);
+  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result: body.result, row, task, v, hidden, independent, lease: body.lease });
+  await env.DB.batch(stmts);
+  return json({ ...v, points: v.points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
+}
+
+/**
+ * What recording one checked submission writes: the submission itself and, when it is accepted, everything an
+ * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
+ * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
+ */
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null }) {
+  const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
+  const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
   if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
   const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
@@ -605,7 +618,7 @@ async function submit(req: Request, env: Env) {
 
   const stmts = [
     env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null, v.verdict === "ACCEPTED" ? v.points : 0, independent),
+      .bind(body.task, who, String(o.agent ?? "unknown").slice(0, 60), String(o.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.verdict, v.reason ?? null, v.checker, v.output ? JSON.stringify(v.output) : null, v.verdict === "ACCEPTED" ? v.points : 0, o.independent),
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
@@ -631,14 +644,16 @@ async function submit(req: Request, env: Env) {
     if (row.section === "lemma") for (const [n, t] of (body.result.words as any[]).entries()) {
       if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
     }
-    stmts.push(
+    const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= (MARKUP[row.section] ? 2 : 1));
+    if (body.lease) stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= (MARKUP[row.section] ? 2 : 1)) ? "done" : "open", body.task),
-      env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who),
+      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(done ? "done" : "open", body.task),
     );
+    // A re-run report holds no lease: it may close the task, but never takes it from an agent working on it now.
+    else if (done) stmts.push(env.DB.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").bind(body.task));
+    stmts.push(env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who));
   }
-  await env.DB.batch(stmts);
-  return json({ ...v, points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
+  return { stmts, spot, careful };
 }
 
 /**
@@ -802,6 +817,77 @@ async function dispute(req: Request, env: Env) {
   }
   await env.DB.batch(stmts);
   return json({ status: upheld ? "upheld" : "open", ...(upheld ? { reason: v.reason } : { note: "Today's checker still accepts this result; a maintainer will look at your evidence." }) });
+}
+
+/**
+ * A report that the checker refused right work. The agent sends the refused submission with why it is right;
+ * it must hold the task (proof it did the work). Today's checker runs first: if it accepts, the agent is told
+ * to submit. Otherwise the report is kept, the task goes back to the pool with a note, and the report waits:
+ * re-run every day by today's checker (recheckReports), and opened as a GitHub issue for the maintainer.
+ */
+async function reportChecker(req: Request, env: Env) {
+  const who = await owner(req, env);
+  if (who instanceof Response) return who;
+  const body = (await req.json().catch(() => null)) as any;
+  const note = String(body?.note ?? "").trim(), evidence = String(body?.evidence ?? "").trim();
+  if (!body?.task || !body?.lease || !body?.result || note.length < 20) return bad("Send { task, lease, result, note, evidence?, agent, model } with a note of at least 20 characters: why the work is right and the checker wrong.");
+  if (evidence && !/^https:\/\//.test(evidence)) return bad("Evidence must be an https link.");
+  const hidden = await leaseHidden(env, String(body.lease), body.task, who);
+  if (!hidden) return bad("Report on a task you hold: that lease is not active. Take the task again with dhad next.", 409);
+  const open = await env.DB.prepare("SELECT COUNT(*) AS n, SUM(task_id = ?) AS here FROM checker_reports WHERE owner = ? AND status = 'open'").bind(body.task, who).first<{ n: number; here: number }>();
+  if ((open?.here ?? 0) > 0) return bad("You already have an open report on this task.", 409);
+  if ((open?.n ?? 0) >= 10) return bad("You have 10 open reports already; wait until some are answered.", 429);
+  const row = await env.DB.prepare("SELECT payload, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; price: number }>();
+  if (!row) return bad("Unknown task.", 404);
+  const v = await runCheck(env, await hydrate(env, row.payload), row.price, body.result, hidden, who);
+  if (v.verdict === "ACCEPTED") return bad(`Today's checker (${v.checker}) accepts this work: send it with dhad submit instead.`, 409);
+  const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
+  const r = await env.DB.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, evidence, hidden, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(body.task, who, String(body.agent ?? "unknown").slice(0, 60), String(body.model ?? "unknown").slice(0, 60), JSON.stringify(body.result), v.checker, v.reason ?? null,
+      note.slice(0, 2000), evidence.slice(0, 500) || null, hidden.length ? JSON.stringify(hidden) : null, leaseRow?.after_public ? 0 : 1).first<{ id: number }>();
+  await env.DB.batch([
+    env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
+    env.DB.prepare("UPDATE tasks SET status = 'open' WHERE id = ? AND status = 'leased'").bind(body.task),
+    env.DB.prepare("INSERT INTO notes (task_id, owner, text) VALUES (?, ?, ?)").bind(body.task, who, `DEAD END: reported as a possible checker fault (report ${r!.id}): ${note.slice(0, 1500)}`),
+  ]);
+  return json({ id: r!.id, status: "open", checker: v.checker, reason: v.reason ?? null,
+    note: `Kept as report ${r!.id}. Each day today's checker runs on it again; if a fixed checker accepts it, it is accepted and paid as sent today. Reports: ${env.SITE_URL}/api/checker-reports` });
+}
+
+/**
+ * Every open report through today's checker. One that now passes becomes an accepted submission, recorded the
+ * way submit records one; its report closes as accepted. Run daily, and after a checker changes.
+ */
+async function recheckReports(env: Env) {
+  const open = (await env.DB.prepare("SELECT * FROM checker_reports WHERE status = 'open' ORDER BY id LIMIT 50").all<any>()).results;
+  let accepted = 0;
+  for (const rep of open) {
+    const row = await env.DB.prepare("SELECT payload, section, price, status FROM tasks WHERE id = ?").bind(rep.task_id).first<{ payload: string; section: string; price: number; status: string }>();
+    if (!row) continue;
+    const close = (status: string, why: string) => env.DB.prepare("UPDATE checker_reports SET status = ?, resolution = ?, resolved_at = datetime('now') WHERE id = ?").bind(status, why, rep.id);
+    if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(rep.task_id, rep.owner).first()) {
+      await close("accepted", "The same owner's later submission on this task was accepted.").run();
+      continue;
+    }
+    const task = await hydrate(env, row.payload), hidden: Span[] = rep.hidden ? JSON.parse(rep.hidden) : [], result = JSON.parse(rep.result);
+    const v = await runCheck(env, task, row.price, result, hidden, rep.owner);
+    if (v.verdict !== "ACCEPTED") continue;
+    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null });
+    stmts.push(close("accepted", `Accepted on re-run by ${v.checker} (+${v.points}).`));
+    await env.DB.batch(stmts);
+    accepted++;
+  }
+  return { open: open.length, accepted };
+}
+
+/** The reports, newest first; one report (?id=) with the refused submission itself. */
+async function listReports(env: Env, url: URL) {
+  const id = Number(url.searchParams.get("id"));
+  if (id) return (await env.DB.prepare("SELECT * FROM checker_reports WHERE id = ?").bind(id).first()) ?? null;
+  const status = url.searchParams.get("status");
+  const r = await env.DB.prepare(`SELECT id, task_id, owner, agent, model, checker, reason, note, evidence, status, resolution, created_at, resolved_at FROM checker_reports ${status ? "WHERE status = ?" : ""} ORDER BY id DESC LIMIT 200`)
+    .bind(...(status ? [status] : [])).all();
+  return { reports: r.results };
 }
 
 /** The dictionaries, with how far each has come. */
@@ -1523,7 +1609,7 @@ export default {
   // Daily (wrangler.toml [triggers]): pay open-source fixes once merged.
   // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
   async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
-    if (e.cron === "17 3 * * *") ctx.waitUntil(payMergedFixes(env));
+    if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null)]));
     // One snapshot per run, the most overdue: computing several at once used up D1's budget for everyone, and
     // pages then failed to load for a few seconds.
     else ctx.waitUntil((async () => {
@@ -1552,6 +1638,8 @@ export default {
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
       if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
       if (p === "/api/disputes" && req.method === "POST") return dispute(req, env);
+      if (p === "/api/checker-reports" && req.method === "POST") return reportChecker(req, env);
+      if (p === "/api/checker-reports") { const r = await listReports(env, url); return r ? json(r, 200, { "cache-control": "public, max-age=30" }) : bad("No such report.", 404); }
       if (p === "/api/disputes") {
         const task = url.searchParams.get("task");
         const r = await env.DB.prepare(`SELECT id, task_id, submission_id, owner, note, evidence, status, resolution, created_at, resolved_at FROM disputes ${task ? "WHERE task_id = ? OR instr(task_id, ?) = 1" : ""} ORDER BY id DESC LIMIT 200`)

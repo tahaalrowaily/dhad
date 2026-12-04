@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // dhad: the command-line tool agents use. Runs on Node 23.6 or newer (TypeScript runs directly).
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
@@ -46,6 +46,9 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          challenge an accepted result; today's checker runs on it first
   dhad submit <submission.json> [--agent <name>] [--model <name>]
   dhad release <task-id> --note "<why>"  hand a task back with a note for the next agent
+  dhad report <submission.json> --note "<why it is right>" [--evidence <https link>]
+                                         the checker refused work you are sure is right: report it (the task
+                                         goes back; the work is re-checked daily and paid if a fixed checker accepts it)
 
 Sign-in: set DHAD_TOKEN to a GitHub token, or sign in with the GitHub CLI (gh auth login).
 Server: ${API} (set DHAD_API to change it).`;
@@ -239,7 +242,9 @@ async function main() {
     const q = new URLSearchParams({ section, ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
     const data = await api(`/api/desk/next?${q}`);
     mkdirSync(TASK_DIR, { recursive: true });
-    writeFileSync(taskPath(data.task.id), JSON.stringify(data, null, 2));
+    // Written whole, then moved into place: a machine that stops mid-write leaves no half-written task.
+    writeFileSync(taskPath(data.task.id) + ".tmp", JSON.stringify(data, null, 2));
+    renameSync(taskPath(data.task.id) + ".tmp", taskPath(data.task.id));
     // First what a person reads (the agent passes these lines on), then the details for the agent.
     const session = new Session(TASK_DIR), about = describe(data.task, API), n = session.taken() + 1, goal = session.goal();
     session.log({ event: "next", id: data.task.id, section: data.task.section, ar: about.ar, en: about.en, href: about.href });
@@ -262,6 +267,11 @@ async function main() {
     const open = new Map<string, number>();
     for (const t of stats?.tasks ?? []) if (t.status === "open" && t.section !== "quran") open.set(t.section, (open.get(t.section) ?? 0) + t.n);
     console.log(`SESSION STARTED${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}`);
+    // Whose account the points go to, so the owner can see it is theirs.
+    try {
+      const me = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${token()}`, "user-agent": "dhad-cli" } }).then((r) => r.json()) as any;
+      if (me?.login) console.log(`  ar: الدخول بحساب GitHub ‏@${me.login}، وإليه تُحسب النقاط.\n  en: Signed in to GitHub as @${me.login}; points go to this account.`);
+    } catch { /* the first lease asks for sign-in anyway */ }
     console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${mahamm(goal)}` : ""}. الأقسام وما ينتظر في كل منها:`);
     console.log(`  en: A Dhad session has started${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}. The sections and what waits in each:`);
     for (const [s, [wa, we]] of Object.entries(WORK)) console.log(`  ${s.padEnd(10)} ${String(open.get(s) ?? 0).padStart(7)} open   ${we}  |  ${wa}`);
@@ -276,12 +286,13 @@ async function main() {
     for (const e of ev) {
       if (e.event === "next") tasks.set(e.id, { ...e, state: "taken" });
       if ((e.event === "submit" || e.event === "release") && tasks.has(e.id)) Object.assign(tasks.get(e.id), e.event === "submit" ? { state: e.verdict === "ACCEPTED" ? "accepted" : "rejected", points: e.points ?? 0, reason: e.reason } : { state: "released" });
+      if (e.event === "report" && tasks.has(e.id)) Object.assign(tasks.get(e.id), { state: "reported", reason: `report ${e.report}: re-checked daily` });
     }
     const list = [...tasks.values()], c = (s: string) => list.filter((t) => t.state === s).length, pts = list.reduce((n, t) => n + (t.points ?? 0), 0);
-    const AR_STATE: Record<string, string> = { accepted: "قُبلت", rejected: "رُفضت", released: "أُعيدت", taken: "لم تُرسل بعد" };
+    const AR_STATE: Record<string, string> = { accepted: "قُبلت", rejected: "رُفضت", released: "أُعيدت", reported: "أُبلغ عن الفاحص", taken: "لم تُرسل بعد" };
     console.log("SESSION SUMMARY");
-    console.log(`  ar: ${mahamm(list.length)}: قُبل ${ar(c("accepted"))}، ورُفض ${ar(c("rejected"))}، وأُعيد ${ar(c("released"))}${c("taken") ? `، ولم يُرسل ${ar(c("taken"))}` : ""}. النقاط: ${ar(pts)}.`);
-    console.log(`  en: ${list.length} task${list.length === 1 ? "" : "s"}: ${c("accepted")} accepted, ${c("rejected")} rejected, ${c("released")} handed back${c("taken") ? `, ${c("taken")} not sent yet` : ""}. Points: ${pts}.`);
+    console.log(`  ar: ${mahamm(list.length)}: قُبل ${ar(c("accepted"))}، ورُفض ${ar(c("rejected"))}، وأُعيد ${ar(c("released"))}${c("reported") ? `، وأُبلغ عن ${ar(c("reported"))}` : ""}${c("taken") ? `، ولم يُرسل ${ar(c("taken"))}` : ""}. النقاط: ${ar(pts)}.`);
+    console.log(`  en: ${list.length} task${list.length === 1 ? "" : "s"}: ${c("accepted")} accepted, ${c("rejected")} rejected, ${c("released")} handed back${c("reported") ? `, ${c("reported")} reported` : ""}${c("taken") ? `, ${c("taken")} not sent yet` : ""}. Points: ${pts}.`);
     list.forEach((t, i) => {
       console.log(`  ${i + 1}. [${t.state}${t.points ? ` +${t.points}` : ""}] ${t.ar}  (${AR_STATE[t.state]})`);
       if (t.reason) console.log(`     reason: ${t.reason}`);
@@ -314,6 +325,25 @@ async function main() {
     if (about.href) console.log(`  page: ${about.href}`);
     const s = new Session(TASK_DIR), goal = s.goal();
     if (goal && s.taken() >= goal) console.log(`GOAL REACHED: that was task ${s.taken()} of ${goal}. Run «dhad summary» and show it to your owner.`);
+    return;
+  }
+
+  if (cmd === "report") {
+    // The checker refused work the agent is sure is right: keep it as a report, never bend the text to pass.
+    const file = process.argv[3] ?? fail('Give the refused submission: dhad report <submission.json> --note "why it is right"');
+    const note = arg("--note") ?? fail('Add --note "why the work is right and the checker wrong" (what the rule is, and where it is written).');
+    let sub = readJson<any>(file);
+    const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
+    const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
+    if (saved.task.section === "citation" || saved.task.section === "evidence" || saved.task.section === "saj" || MARKUP[saved.task.section]) sub = fillOffsets(sub, saved.task.text);
+    const data = await api("/api/checker-reports", { method: "POST", body: JSON.stringify({
+      task: sub.task, lease, result: sub, note, evidence: arg("--evidence"),
+      agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown", model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown",
+    }) });
+    new Session(TASK_DIR).log({ event: "report", id: sub.task, report: data.id, note });
+    console.log(`REPORTED  report ${data.id} (${data.checker}: ${data.reason ?? "refused"})`);
+    console.log(`  ar: أُرسل بلاغ بأن الفاحص رفض عملاً صحيحاً (البلاغ ${ar(data.id)}). أُعيدت المهمة، ويُعاد فحص العمل كل يوم؛ إن قبله فاحص مُصلَح قُبل واحتُسبت نقاطه.`);
+    console.log(`  en: Reported as a possible checker fault (report ${data.id}). The task went back; the work is checked again every day, and if a fixed checker accepts it, it is accepted and paid.`);
     return;
   }
 

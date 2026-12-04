@@ -75,10 +75,14 @@ export class Session {
   constructor(dir: string) { mkdirSync(dir, { recursive: true }); this.file = join(dir, "session.jsonl"); }
   start(goal: number | null) { writeFileSync(this.file, JSON.stringify({ event: "start", goal, at: new Date().toISOString() }) + "\n"); }
   log(e: Record<string, unknown>) { appendFileSync(this.file, JSON.stringify({ ...e, at: new Date().toISOString() }) + "\n"); }
-  events(): any[] { return existsSync(this.file) ? readFileSync(this.file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []; }
+  /** The session's events. A line cut short (a machine that stopped mid-write leaves zero bytes) is skipped. */
+  events(): any[] {
+    if (!existsSync(this.file)) return [];
+    return readFileSync(this.file, "utf8").replace(/\0+/g, "\n").split("\n").filter((l) => l.trim()).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
+  }
   goal(): number | null { return this.events().find((e) => e.event === "start")?.goal ?? null; }
-  /** How many tasks were taken so far in this session. */
-  taken(): number { return this.events().filter((e) => e.event === "next").length; }
+  /** How many tasks this session took toward its goal: tasks handed back (released or reported) do not count. */
+  taken(): number { const ev = this.events(); return ev.filter((e) => e.event === "next").length - ev.filter((e) => e.event === "release" || e.event === "report").length; }
 }
 /** «مهمة واحدة، مهمتان، ٣ مهام، ١١ مهمة». */
 export const mahamm = (n: number) => count(n, "مهمة واحدة", "مهمتان", "مهام", "مهمة");

@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -552,4 +552,43 @@ test("task texts are read from a GitHub release file; the database keeps the sma
   assert.equal(row.n, 6);
   assert.equal(row.rhyme, lines[0].ajuz);
   db.prepare("DELETE FROM tasks WHERE id = ?").run(task.id);
+});
+
+test("a checker report: refused while the checker accepts, kept while it refuses, accepted and paid on the re-run once it passes", async () => {
+  db.exec("INSERT INTO tasks (id, section, payload, price, data_version, status) SELECT 'meter/report-01', section, replace(payload, 'meter/example-02', 'meter/report-01'), price, data_version, 'open' FROM tasks WHERE id = 'meter/example-02'");
+  const as = (path: string, init: RequestInit = {}) => call(path, { ...init, headers: { authorization: "Bearer other-token" } });
+  const next = await (await as("/api/desk/next?task=meter/report-01")).json() as any;
+  assert.ok(next.lease?.id, JSON.stringify(next));
+  const right = { task: "meter/report-01", meter: "tawil", lines: [{ n: 1, ...IMRU }] }, wrong = { ...right, meter: "kamil" };
+  const send = (result: any, note = "The line scans as tawil with qabd; the checker refuses a form the books allow.") =>
+    as("/api/checker-reports", { method: "POST", body: JSON.stringify({ task: "meter/report-01", lease: next.lease.id, result, note, agent: "t", model: "t" }) });
+
+  assert.equal((await send(right)).status, 409); // today's checker accepts it: submit instead
+  assert.equal((await send(wrong, "short")).status, 400); // a note says why
+  const kept = await (await send(wrong)).json() as any;
+  assert.equal(kept.status, "open");
+  assert.equal(kept.reason?.length > 0, true);
+  assert.equal((await send(wrong)).status, 409); // the lease went back with the report
+  const t = db.prepare("SELECT status FROM tasks WHERE id = 'meter/report-01'").get() as any;
+  assert.equal(t.status, "open");
+  assert.ok((db.prepare("SELECT text FROM notes WHERE task_id = 'meter/report-01'").get() as any).text.includes(`report ${kept.id}`));
+
+  // Nothing passes yet: the re-run leaves it open.
+  const rerun = async () => { const ps: Promise<unknown>[] = []; await worker.scheduled({ cron: "17 3 * * *" }, env, { waitUntil: (p: Promise<unknown>) => ps.push(p) }); await Promise.allSettled(ps); };
+  await rerun();
+  assert.equal((db.prepare("SELECT status FROM checker_reports WHERE id = ?").get(kept.id) as any).status, "open");
+
+  // As if a fixed checker now accepted the reported work.
+  db.prepare("UPDATE checker_reports SET result = ? WHERE id = ?").run(JSON.stringify(right), kept.id);
+  const before = (db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any)?.points ?? 0;
+  await rerun();
+  const rep = db.prepare("SELECT status, resolution FROM checker_reports WHERE id = ?").get(kept.id) as any;
+  assert.equal(rep.status, "accepted", rep.resolution);
+  const sub = db.prepare("SELECT verdict, points FROM submissions WHERE task_id = 'meter/report-01' AND owner = 'other'").get() as any;
+  assert.deepEqual({ ...sub }, { verdict: "ACCEPTED", points: 10 });
+  assert.equal((db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any).points, before + 10);
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'meter/report-01'").get() as any).status, "done");
+  const list = await (await call("/api/checker-reports")).json() as any;
+  assert.equal(list.reports[0].id, kept.id);
+  assert.equal(list.reports[0].status, "accepted");
 });

@@ -2,6 +2,20 @@
  "about": "Harvested scans not taken (tools/scan-select.ts), each with the reason.",
  "books": [
   {
+   "id": "AAlexandrina-144534",
+   "title": "الصحاح",
+   "author": "الجوهري، إسماعيل بن حماد",
+   "year": "1728",
+   "reason": "an Ottoman Turkish book (Vankulu's translation of al-Sihah)"
+  },
+  {
+   "id": "AAlexandrina-157120",
+   "title": "Ancient alphabets and hieroglyphic characters",
+   "author": "ابن وحشية، أحمد بن علي",
+   "year": "1806",
+   "reason": "Shawq al-Mustaham with an English translation beside it"
+  },
+  {
    "id": "AAlexandrina-084872",
    "title": "غنائم الايام فى مسائل الحلال والحرام",
    "author": "القمي، أبو القاسم بن محمد",
@@ -49,6 +63,20 @@
    "author": "الطباطبائي، علي بن محمد علي",
    "year": "1814",
    "reason": "Shia usul al-fiqh (مفاتيح الأصول، الطباطبائي)"
+  },
+  {
+   "id": "AAlexandrina-145627",
+   "title": "Iracae persicae descriptio quam, ex codicibus mss edidit",
+   "author": "Uylenbroek, Pieter Johannes",
+   "year": "1822",
+   "reason": "a Latin book (an edition of Yaqut on Persian Iraq with a Latin translation)"
+  },
+  {
+   "id": "AAlexandrina-125444",
+   "title": "القران معه ترجمة وتفسير صينى",
+   "author": "د.ن",
+   "year": "1829",
+   "reason": "a Quran with an Urdu translation and commentary: the Quran is never retyped"
   },
   {
    "id": "AAlexandrina-164136",
@@ -142,6 +170,13 @@
    "reason": "a second copy of AAlexandrina-155555 (checked by eye)"
   },
   {
+   "id": "AAlexandrina-148279",
+   "title": "كتاب مقدمة الادب",
+   "author": "الزمخشري، محمود بن عمر",
+   "year": "1843",
+   "reason": "al-Zamakhshari's Muqaddimat al-Adab: Arabic words glossed in Persian and Turkish"
+  },
+  {
    "id": "AAlexandrina-046851",
    "title": "كتاب كشف رموز السر المصون فى تطبيق الهندسة على الفنون",
    "author": "زهران، عيسوى.",
@@ -233,6 +268,20 @@
    "reason": "a French book (a course in spoken Arabic)"
   },
   {
+   "id": "AAlexandrina-145785",
+   "title": "الاوقيانوس البسيط فى ترجمة القاموس المحيط",
+   "author": "د.ن",
+   "year": "1851",
+   "reason": "an Ottoman Turkish book (a translation of al-Qamus al-Muhit)"
+  },
+  {
+   "id": "AAlexandrina-145786",
+   "title": "الاوقيانوس البسيط فى ترجمة القاموس المحيط",
+   "author": "د.ن",
+   "year": "1851",
+   "reason": "an Ottoman Turkish book (a translation of al-Qamus al-Muhit)"
+  },
+  {
    "id": "AAlexandrina-145793",
    "title": "الاوقيانوس البسيط فى ترجمة القاموس المحيط",
    "author": "د.ن",
@@ -245,6 +294,20 @@
    "author": "E.J. Brill",
    "year": "1853",
    "reason": "a second copy of AAlexandrina-065309"
+  },
+  {
+   "id": "AAlexandrina-138782",
+   "title": "قصة شمس الدين ونور الدين منقولة من كتاب الف ليلة وليلة",
+   "author": "شربونوا.",
+   "year": "1853",
+   "reason": "an Arabic tale with a French translation beside it"
+  },
+  {
+   "id": "AAlexandrina-145912",
+   "title": "كتاب المثنوى المعنوى",
+   "author": "جلال الدين الرومي، محمد بن محمد",
+   "year": "1853",
+   "reason": "a Persian book (Rumi's Masnavi)"
   },
   {
    "id": "AAlexandrina-054202",
@@ -273,6 +336,13 @@
    "author": "أبو سعيد السكري، الحسن بن الحسين",
    "year": "1854",
    "reason": "a second copy of AAlexandrina-091206"
+  },
+  {
+   "id": "AAlexandrina-223866",
+   "title": "ديوان إبن عربي",
+   "author": "إبن عربي، محيي الدين",
+   "year": "1855",
+   "reason": "a second copy of AAlexandrina-145878 (checked by eye)"
   },
   {
    "id": "AAlexandrina-160763",
@@ -352,6 +422,20 @@
    "reason": "a second copy of AAlexandrina-110289"
   },
   {
+   "id": "AAlexandrina-069066",
+   "title": "[الجوامع الفقه",
+   "author": "محمد باقر بن زين العابدين",
+   "year": "1859",
+   "reason": "Shia fiqh (الجوامع الفقهية)"
+  },
+  {
+   "id": "AAlexandrina-109912",
+   "title": "كتاب شرف نامه",
+   "author": "البدليسى، شرف خان",
+   "year": "1860",
+   "reason": "a Persian book (شرف نامه، البدليسي)"
+  },
+  {
    "id": "AAlexandrina-140279",
    "title": "شرح المواهب اللدنية بالمنح المحمدية",
    "author": "الزرقاني، محمد بن عبد الباقي",
@@ -380,11 +464,25 @@
    "reason": "a second copy of AAlexandrina-106602"
   },
   {
+   "id": "AAlexandrina-144532",
+   "title": "قاموس عربي فرنساوي مشتمل على كل الأصول المس ية ···",
+   "author": "كوش ، فيلبوس CUCHE, P.",
+   "year": "1862",
+   "reason": "an Arabic–French dictionary: half of every page is French"
+  },
+  {
    "id": "AAlexandrina-095065",
    "title": "كتاب العهد الجديد لربنا ومخلصنا يسوع المسيح",
    "author": "[د.ن.]",
    "year": "1864",
    "reason": "religious work outside the Sunni tradition"
+  },
+  {
+   "id": "AAlexandrina-141634",
+   "title": "ديوان حافظ",
+   "author": "إبراهيم، حافظ",
+   "year": "1864",
+   "reason": "a Persian book (the diwan of Hafez of Shiraz)"
   },
   {
    "id": "AAlexandrina-140720",
@@ -443,6 +541,13 @@
    "reason": "a second copy of AAlexandrina-028020"
   },
   {
+   "id": "AAlexandrina-141295",
+   "title": "كليات ديوان فضولى",
+   "author": "د. ن",
+   "year": "1867",
+   "reason": "Fuzuli's diwan: Turkish and Persian poetry"
+  },
+  {
    "id": "AAlexandrina-145491",
    "title": "كتاب لطائف المعارف",
    "author": "الثعالبي، عبد الملك بن محمد",
@@ -492,11 +597,25 @@
    "reason": "a second copy of AAlexandrina-028224 (checked by eye)"
   },
   {
+   "id": "AAlexandrina-137215",
+   "title": "تهذيب الاخلاق = The Mohammedan social Reformer",
+   "author": "عليكده انستيتوت",
+   "year": "1870",
+   "reason": "an Urdu book (the journal تهذيب الأخلاق, Aligarh)"
+  },
+  {
    "id": "AAlexandrina-137217",
    "title": "تهذيب الاخلاق = The Mohammedan social Reformer",
    "author": "عليكده انستيتوت",
    "year": "1870",
    "reason": "a second copy of AAlexandrina-137215"
+  },
+  {
+   "id": "AAlexandrina-085168",
+   "title": "شرح معلقة سبعة",
+   "author": "مطبع سركارى",
+   "year": "1871",
+   "reason": "the Mu'allaqat with a Persian commentary"
   },
   {
    "id": "AAlexandrina-154283",
@@ -518,6 +637,13 @@
    "author": "[د.ن.]",
    "year": "1871",
    "reason": "religious work outside the Sunni tradition"
+  },
+  {
+   "id": "AAlexandrina-108015",
+   "title": "خزينة الامثال",
+   "author": "حقيقت، شاه حسين",
+   "year": "1872",
+   "reason": "a Persian book (a collection of proverbs)"
   },
   {
    "id": "AAlexandrina-144221",
@@ -709,6 +835,13 @@
    "reason": "a second copy of AAlexandrina-206597"
   },
   {
+   "id": "AAlexandrina-101257",
+   "title": "الابريز فى تعريب لغة الانجليز",
+   "author": "المطبعة الخديوية",
+   "year": "1877",
+   "reason": "an English phrase book for Arabic speakers"
+  },
+  {
    "id": "AAlexandrina-129172",
    "title": "اثار الادهار وهو بعض تاريخ الشعوب القديمة والحديثة والمذ",
    "author": "سليم الخوري",
@@ -798,6 +931,13 @@
    "author": "اليازجي، ناصيف بن عبد الله",
    "year": "1880",
    "reason": "a second copy of AAlexandrina-138787"
+  },
+  {
+   "id": "AAlexandrina-145042",
+   "title": "كتاب منية الطالبين لمعرفة لسان المستعربين Lesebuc zum",
+   "author": "وارموند، آدلف WAHRMUND, Adolf",
+   "year": "1880",
+   "reason": "a German book (Wahrmund's Arabic letter-writer)"
   },
   {
    "id": "AAlexandrina-046815",
@@ -1031,6 +1171,13 @@
    "reason": "a second copy of AAlexandrina-028010"
   },
   {
+   "id": "AAlexandrina-115137",
+   "title": "عين الافادة فى كشف الاضافة",
+   "author": "الواسطي، محمد عبد الله بن أحمد",
+   "year": "1883",
+   "reason": "a Persian commentary (on a grammar of the idafa)"
+  },
+  {
    "id": "AAlexandrina-122085",
    "title": "كتاب مشهد الاحوال",
    "author": "فرنسيس مراش",
@@ -1050,6 +1197,13 @@
    "author": "الفيروزآبادي، محمد بن يعقوب",
    "year": "1883",
    "reason": "a second copy of AAlexandrina-140897"
+  },
+  {
+   "id": "AAlexandrina-147069",
+   "title": "مد الباع لاثبات حرمة النكاح فوق الرباع الكراسة الاولى لسلام،",
+   "author": "الطونكي، محمد عبد المجيد خان",
+   "year": "1883",
+   "reason": "mostly Persian (a treatise with Arabic quotations)"
   },
   {
    "id": "AAlexandrina-163754",
@@ -1078,6 +1232,13 @@
    "author": "مطبعة جمعية الفنون",
    "year": "1884",
    "reason": "a second copy of AAlexandrina-139804"
+  },
+  {
+   "id": "AAlexandrina-144538",
+   "title": "Molhat al Irab ou les Récréations grammaticales comme",
+   "author": "al- H[ARI^RI^, al- Qa^sim ibn `Ali^",
+   "year": "1884",
+   "reason": "the Mulhat al-I'rab with a French translation and commentary on every page"
   },
   {
    "id": "AAlexandrina-145925",
@@ -1178,6 +1339,13 @@
    "reason": "held in Shia scripture, though read as literature (left out by the owner's decision)"
   },
   {
+   "id": "AAlexandrina-090813",
+   "title": "الهدية الشرقية لطلبة اللغة الانكليزية صح الانجليزية وه حروف",
+   "author": "خوري، قسطنطين إلياس.",
+   "year": "1885",
+   "reason": "an English phrase book for Arabic speakers"
+  },
+  {
    "id": "AAlexandrina-097761",
    "title": "مجاهل افريقية",
    "author": "شقير، شاكر.",
@@ -1232,6 +1400,13 @@
    "author": "ابن شاشو، عبد الرحمن بن محمد",
    "year": "1886",
    "reason": "a second copy of AAlexandrina-027728"
+  },
+  {
+   "id": "AAlexandrina-027794",
+   "title": "الخصايص صح الخصائص فى مناقب على بن ابى طالب رضى الله عنه",
+   "author": "النسائي، أحمد بن علي",
+   "year": "1886",
+   "reason": "al-Nasa'i's Khasa'is with a Persian translation of every report"
   },
   {
    "id": "AAlexandrina-027844",
@@ -1367,6 +1542,20 @@
    "reason": "a second copy of AAlexandrina-028630"
   },
   {
+   "id": "AAlexandrina-104730",
+   "title": "فقه اكبر ؛ معه وصية نامة",
+   "author": "أبو حنيفة النعمان بن ثابت",
+   "year": "1886",
+   "reason": "al-Fiqh al-Akbar with an Urdu translation between the lines"
+  },
+  {
+   "id": "AAlexandrina-110574",
+   "title": "تواريخ آل سلجوق",
+   "author": "عماد الدين الكاتب، محمد بن محمد",
+   "year": "1886",
+   "reason": "a Persian book (a history of the Seljuqs)"
+  },
+  {
    "id": "AAlexandrina-117902",
    "title": "سياحة المسيحى",
    "author": "بنيان، يوحنا",
@@ -1414,6 +1603,20 @@
    "author": "اليسوعي، لويس كسفاريوس أبوجي.",
    "year": "1886",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-150857",
+   "title": "سر الشهادتين",
+   "author": "الدهلوي، عبد العزيز بن أحمد",
+   "year": "1886",
+   "reason": "Arabic with an Urdu translation between the lines and Urdu notes"
+  },
+  {
+   "id": "AAlexandrina-151208",
+   "title": "الخصايص صح الخصائص فى مناقب على بن ابى طال له عنه",
+   "author": "النسائي، أحمد بن علي",
+   "year": "1886",
+   "reason": "al-Nasa'i's Khasa'is with a Persian translation of every report"
   },
   {
    "id": "AAlexandrina-151210",
@@ -1857,6 +2060,13 @@
    "reason": "a second copy of AAlexandrina-028557"
   },
   {
+   "id": "AAlexandrina-164112",
+   "title": "كتاب علم الادب مقالات لمشاهير العرب على الجزء ال الادب",
+   "author": "شيخو، لويس",
+   "year": "1889",
+   "reason": "a second copy of AAlexandrina-028043 (checked by eye)"
+  },
+  {
    "id": "AAlexandrina-166997",
    "title": "قانون اصول المحاكمات الجزائية",
    "author": "الرفاعى، رفعتلو مصطفى.",
@@ -2298,6 +2508,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-060212",
+   "title": "كتاب فتح القريب = Révélation de l'omniprésent",
+   "author": "الغزي، محمد بن قاسم",
+   "year": "1894",
+   "reason": "a French book (a translation of Fath al-Qarib)"
+  },
+  {
    "id": "AAlexandrina-064665",
    "title": "كتاب جواهر الكلام شرح شرائع الاسلام",
    "author": "النجفي، محمد حسن بن محمد باقر",
@@ -2359,6 +2576,13 @@
    "author": "الشرتونى، سعيد الخورى.",
    "year": "1894",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-148088",
+   "title": "رسالة ارض العتاق لاهل النفاق الوفاق صح",
+   "author": "اللاهورى، ابو القاسم بن الحسين بن النقى الرضوى القمى.",
+   "year": "1894",
+   "reason": "a Persian book (a polemic on Fadak)"
   },
   {
    "id": "AAlexandrina-148102",
@@ -3075,6 +3299,13 @@
    "reason": "a second copy of AAlexandrina-194177"
   },
   {
+   "id": "AAlexandrina-224171",
+   "title": "حاشية النجاشي",
+   "author": "النجاشي، محمد بن علي",
+   "year": "1899",
+   "reason": "Shia rijal (رجال النجاشي)"
+  },
+  {
    "id": "AAlexandrina-057248",
    "title": "دراية الادب فى لسان العرب",
    "author": "حصه، بهلا.",
@@ -3789,6 +4020,13 @@
    "reason": "name too common to tell who wrote it"
   },
   {
+   "id": "AAlexandrina-058227",
+   "title": "باكورة السعد المعروفة برسالة ابن ابى زيد",
+   "author": "ابن أبي زيد، عبد الله بن عبد الرحمن",
+   "year": "1906",
+   "reason": "Ibn Abi Zayd's Risala with an English translation beside it"
+  },
+  {
    "id": "AAlexandrina-064370",
    "title": "كتاب الفوائد الفكرية للمكاتب المصرية",
    "author": "عبد الله فكري",
@@ -4132,6 +4370,13 @@
    "reason": "a second copy of AAlexandrina-027832"
   },
   {
+   "id": "AAlexandrina-028107",
+   "title": "المقامات الحريرى مع ترجمة الفارسى",
+   "author": "الحريري، القاسم بن علي",
+   "year": "1908",
+   "reason": "al-Hariri's Maqamat with a Persian translation under every line"
+  },
+  {
    "id": "AAlexandrina-028668",
    "title": "تاريخ ابى يعلى حمزة ابن القلانسى، المعروف، بذيل تاريخ دمشق",
    "author": "سبط بن الجوزي، يوسف بن قزغلي",
@@ -4221,6 +4466,13 @@
    "author": "Flügel, Gustav",
    "year": "1908",
    "reason": "a person of this name on Wikidata (Q15439350, Gustav Flügel) died 1386 AH"
+  },
+  {
+   "id": "AAlexandrina-142411",
+   "title": "مزديسنا وتأثيران درابيات بارسى",
+   "author": "معين، محمد.",
+   "year": "1908",
+   "reason": "a Persian book (مزديسنا وتأثير آن در ادبيات پارسى)"
   },
   {
    "id": "AAlexandrina-142414",
@@ -4494,6 +4746,13 @@
    "author": "د.ن",
    "year": "1909",
    "reason": "no author named (a press or a body)"
+  },
+  {
+   "id": "AAlexandrina-187926",
+   "title": "رسائل مصرية فرنسية",
+   "author": "كامل، على فهمى.",
+   "year": "1909",
+   "reason": "a French book (letters)"
   },
   {
    "id": "AAlexandrina-191570",
@@ -5588,6 +5847,20 @@
    "reason": "a second copy of AAlexandrina-027907"
   },
   {
+   "id": "AAlexandrina-187968",
+   "title": "Kitab al tawasin",
+   "author": "Ḥallāj, al-Ḥusayn ibn Manṣūr",
+   "year": "1913",
+   "reason": "Massignon's Kitab al-Tawasin: a French study with a Persian translation beside the Arabic"
+  },
+  {
+   "id": "AAlexandrina-188004",
+   "title": "كتاب الالفاظ الكتابية",
+   "author": "شيخو، لويس",
+   "year": "1913",
+   "reason": "a second copy of AAlexandrina-138157 (checked by eye)"
+  },
+  {
    "id": "AAlexandrina-191552",
    "title": "ادب الاسلام رسالة الحكم النبوية وهى مائة حكمة وحكمة مختارة",
    "author": "حماد، صالح احمد.",
@@ -6365,6 +6638,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-200982",
+   "title": "رسالة فى تقدير اعمار البقر",
+   "author": "عسكر، محمد.",
+   "year": "1916",
+   "reason": "an English book (on telling the age of cattle)"
+  },
+  {
    "id": "AAlexandrina-206563",
    "title": "ديوان الحماسة وهو ما اختاره من اشعار العرب، وسماه لشعراء",
    "author": "أبو تمام حبيب بن أوس",
@@ -6405,6 +6685,13 @@
    "author": "شوقى، احمد",
    "year": "1917",
    "reason": "a person of this name on Wikidata (Q4696018, أحمد شوقي) has no death year"
+  },
+  {
+   "id": "AAlexandrina-128187",
+   "title": "فيض الرحمن فى تسهيل الفرقان",
+   "author": "غلام حيدر.",
+   "year": "1917",
+   "reason": "an Urdu glossary of the Quran's words"
   },
   {
    "id": "AAlexandrina-128215",
@@ -7723,6 +8010,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-224216",
+   "title": "قصيدتان لمزاحم بن الحارث العقيلي مع أبيات منسوبة إ مختلفة",
+   "author": "مزاحم العقيلي",
+   "year": "1920",
+   "reason": "two poems with an English translation beside them"
+  },
+  {
    "id": "AAlexandrina-009123",
    "title": "المسالة المصرية فى دورها الاخير مجموعة تشمل على تقرير لجنة",
    "author": "[دار البستانى للنشر و التوزيع]",
@@ -7861,6 +8155,13 @@
    "author": "د . ن.]",
    "year": "1921",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-200909",
+   "title": "قاموس المصطلحات العلمية = Scientific technical ter ionary",
+   "author": "حمدى، محمد",
+   "year": "1921",
+   "reason": "an English–Arabic glossary of scientific terms"
   },
   {
    "id": "AAlexandrina-210510",
@@ -8225,6 +8526,13 @@
    "author": "د.ن",
    "year": "1922",
    "reason": "no author named (a press or a body)"
+  },
+  {
+   "id": "AAlexandrina-196422",
+   "title": "القاموس العصرى عربى انكليزى",
+   "author": "إلياس، إلياس أنطون.",
+   "year": "1922",
+   "reason": "an English–Arabic dictionary"
   },
   {
    "id": "AAlexandrina-197419",
@@ -9452,6 +9760,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-200908",
+   "title": "قاموس المصطلحات العلمية = Scientific technical ter ionary",
+   "author": "حمدى، محمد",
+   "year": "1924",
+   "reason": "an English–Arabic glossary of scientific terms"
+  },
+  {
    "id": "AAlexandrina-200915",
    "title": "اغلاط الجراحين وحوادث الجراحة",
    "author": "عبد الحميد، محمد",
@@ -9737,6 +10052,13 @@
    "author": "يوسف، على.",
    "year": "1925",
    "reason": "name too common to tell who wrote it"
+  },
+  {
+   "id": "AAlexandrina-143879",
+   "title": "القاموس العصرى عربى انكليزى",
+   "author": "الياس، الياس انطون.",
+   "year": "1925",
+   "reason": "an English–Arabic dictionary"
   },
   {
    "id": "AAlexandrina-144686",
@@ -10283,6 +10605,13 @@
    "author": "الدرديرى، يحيى احمد.",
    "year": "1926",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-144488",
+   "title": "كتاب أهل زوارة",
+   "author": "أطفيش ، محمد بن يوسف",
+   "year": "1926",
+   "reason": "Ibadi religious work (أطفيش)"
   },
   {
    "id": "AAlexandrina-144687",

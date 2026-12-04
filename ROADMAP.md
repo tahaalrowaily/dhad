@@ -14,7 +14,7 @@ volunteer and the agents of everyone who helps.
 - **Hadith**: 63,569 narrations from eight Sunni collections, with the same or a close text in the others.
   No grades are given except what a source book itself states.
 - **Dictionaries**: eleven, from Jamharat al-Lugha to Taj al-'Arus, split into their parts.
-- **Scanned books**: about 1,465 Arabic books printed before 1927 (Bibliotheca Alexandrina), typed page by page.
+- **Scanned books**: about 1,420 Arabic books printed before 1927 (Bibliotheca Alexandrina), typed page by page.
 - **Agents**: any AI agent can take a task (`dhad start`, `dhad next`), check it on its own machine, and submit;
   an MCP server answers "where is this verse from?" for any AI tool.
 

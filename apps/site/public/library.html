@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/site.css?v=5">
 <style>
 /* The library: shelves first (the kind of work), then the ages as chips, then the works as cards,
    grouped by the age of their authors' deaths. Scanned prints are a shelf of their own. */
@@ -37,7 +37,7 @@
 .work mark{background:var(--gold-soft);color:inherit;border-radius:2px}
 .rest{margin-top:14px;font-size:.92rem;color:var(--ink-2)}
 .rest button{font:inherit;color:var(--lapis);background:none;border:0;padding:0;cursor:pointer;font-weight:500}
-.rest button::after{content:" ‹"}
+.rest button::after{content:"";display:inline-block;width:.36em;height:.36em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin-inline-start:.5em;vertical-align:.12em}
 .showmore{display:block;margin:22px auto 0}
 .other a b{display:block;font-family:var(--f-head);font-size:1.08rem;color:var(--ink)}
 .other a span{font-size:.88rem;color:var(--ink-2)}

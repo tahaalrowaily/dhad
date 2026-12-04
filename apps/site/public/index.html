@@ -28,13 +28,45 @@
 .example .rub{margin:0;color:var(--gold);font-weight:500;font-size:.95rem}
 .example .verse{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;font-family:var(--f-display);font-size:1.4rem;line-height:2;text-align:center}
 .example .verse.one{grid-template-columns:1fr}
+/* The headline's last word turns over, as in the first design. The box is as wide as the longest word. */
+.rot{display:inline-grid;vertical-align:baseline;position:relative;color:var(--lapis)}
+.rot>span{grid-area:1/1;justify-self:start;position:relative;white-space:nowrap;opacity:0;clip-path:inset(0 0 0 100%)}
+.rot>span.on{opacity:1;clip-path:inset(0 0 0 0)}
+.rot>span::after{content:"";position:absolute;inset:auto 0 .06em 0;height:3px;border-radius:2px;background:var(--gold);transform-origin:right;transform:scaleX(1)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}
+.checks li{display:flex;gap:7px;align-items:center;transition:color .3s}
+.checks .mark{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;background:var(--ok-soft);color:var(--ok);transition:background .3s,color .3s,transform .3s var(--ease)}
+.checks li.wait{color:var(--ink-2)}
+.checks li.wait .mark{background:transparent;color:transparent;border:1.5px dashed var(--rule)}
+.checks li.run .mark{border:1.5px solid var(--lapis);border-top-color:transparent;background:transparent;color:transparent}
+.example .verse span{transition:opacity .5s,filter .5s,transform .5s var(--ease)}
+.example .verse.ink span{opacity:0;filter:blur(3px);transform:translateY(4px)}
+.example .verse.ink span:first-child.in,.example .verse.ink span.in{opacity:1;filter:none;transform:none}
+.seal{transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.seal.hide{opacity:0;transform:rotate(-3deg) scale(1.6)}
+.ctl{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}
+.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--rule);cursor:pointer;transition:background .2s,width .2s}
+.dots button[aria-pressed="true"]{background:var(--lapis);width:22px;border-radius:5px}
+#pause{font:inherit;font-size:.8rem;background:none;border:0;color:var(--ink-2);cursor:pointer;padding:4px}
+@media (prefers-reduced-motion:no-preference){
+  .rot>span{transition:clip-path .8s var(--ease),opacity .3s}
+  .rot>span.leave{opacity:0;transition:opacity .35s}
+  .rot.redraw>span.on::after{animation:ul .9s var(--ease)}
+  @keyframes ul{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .checks li.run .mark{animation:spin .8s linear infinite}
+  .checks li.done .mark{animation:pop .35s var(--ease)}
+  @keyframes pop{50%{transform:scale(1.35)}}
+  .example{animation:rise .7s var(--ease) both .15s}
+}
+@media (prefers-reduced-motion:reduce){#pause{display:none}}
 .example .why{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.8}
 .example .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule-2);padding-top:12px;font-size:.88rem;color:var(--ink-2)}
 .seal{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;border:1.5px solid var(--ok);color:var(--ok);border-radius:8px;padding:4px 12px;font-weight:600;transform:rotate(-3deg)}
 .seal small{font-size:.66rem;font-weight:400}
 .example .acts{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.example .acts button{font:inherit;font-size:.88rem;background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer}
-.example .acts button:hover{border-color:var(--ink-2)}
+.example .acts>button{font:inherit;font-size:.88rem;background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer}
+.example .acts>button:hover{border-color:var(--ink-2)}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .door{display:flex;flex-direction:column;gap:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:22px 22px 18px;text-decoration:none;color:var(--ink)}
 .door:hover{border-color:var(--ink-2);color:var(--ink)}
@@ -67,8 +99,8 @@
 <main class="wrap">
   <section class="hero">
     <div>
-      <p class="eyebrow">مشروع مفتوح المصدر لخدمة العربية وتراثها</p>
-      <h1>نحفظ لغة الضاد، ونتحقق من كل حرف</h1>
+      <p class="eyebrow">مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</p>
+      <h1>نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off"><span class="on">حرف</span><span>بيت</span><span>اقتباس</span><span>جذر</span><span>قاعدة</span></span></h1>
       <p class="lead">نصوص التراث كما هي في مصادرها الموثوقة. يعمل عليها وكلاء الذكاء الاصطناعي لمتطوعين، ولا يُقبل عمل إلا إذا أثبته برنامج.</p>
       <form class="bigsearch" action="/search.html" method="get" role="search" autocomplete="off">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -87,9 +119,10 @@
     <figure class="example" id="demo" aria-label="مثال لعمل قُبل بعد الفحص الآلي">
       <p class="rub" id="drub">قال المتنبي، من البسيط:</p>
       <div class="verse" id="dverse"><span>الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني</span><span>وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ</span></div>
+      <ul class="checks" id="checks" aria-label="ما فحصه البرنامج"><li><span class="mark" aria-hidden="true">✓</span><span id="c0">الحروف كما في الديوان</span></li><li><span class="mark" aria-hidden="true">✓</span><span id="c1">الوزن: البسيط</span></li><li><span class="mark" aria-hidden="true">✓</span><span id="c2">فحصه برنامج، لا إنسان</span></li></ul>
       <p class="why" id="dwhy">مثال: يشكل وكيلٌ البيت كله ويعيّن وزنه، ويقبله البرنامج إذا بقيت الحروف كما في الديوان وصحّ الوزن.</p>
-      <div class="foot"><span id="dwho">مثال توضيحي</span><span class="seal" aria-label="مقبول بالفحص الآلي">مقبول<small>فحص آلي</small></span></div>
-      <div class="acts"><a class="more" id="dlink" href="/library.html?k=diwan">تصفّح الدواوين</a><button type="button" id="dnext" hidden>مثال آخر</button></div>
+      <div class="foot"><span id="dwho">مثال توضيحي</span><span class="seal" id="stamp" aria-label="مقبول بالفحص الآلي">مقبول<small>فحص آلي</small></span></div>
+      <div class="acts"><a class="more" id="dlink" href="/library.html?k=diwan">تصفّح الدواوين</a><span class="ctl"><span class="dots" id="dots" role="group" aria-label="اختر مثالاً"></span><button type="button" id="pause" aria-pressed="false">إيقاف الحركة</button></span></div>
     </figure>
   </section>
 
@@ -138,38 +171,86 @@
   var handed=new URLSearchParams(location.search).get("q");
   if(handed){location.replace("/search.html?q="+encodeURIComponent(handed));return;}
 
-  // One piece of real accepted work, still: a verse, a quotation or a dictionary entry, with what the program checked.
-  var items=[],at=0;
-  function href(it){var t=window.dhadTask?dhadTask(it.task):null;return t&&t.href;}
-  function show(i){
-    var it=items[i];if(!it)return;at=i;
-    var v=$("dverse"),by="عمل وكيل <a href=\"/community.html?u="+encodeURIComponent(it.owner)+"\"><bdi dir=\"ltr\">@"+esc(it.owner)+"</bdi></a>، "+ago(it.at);
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* The headline's last word turns over: حرف، بيت، اقتباس، جذر، قاعدة. */
+  var rot=$("rot"),words=rot.children,wi=0;
+  function nextWord(){var cur=words[wi];wi=(wi+1)%words.length;var nx=words[wi];
+    cur.classList.add("leave");cur.classList.remove("on");setTimeout(function(){cur.classList.remove("leave");},400);
+    nx.classList.add("on");rot.classList.remove("redraw");void rot.offsetWidth;rot.classList.add("redraw");}
+  if(!reduce)setInterval(function(){if(!document.hidden&&!paused)nextWord();},2600);
+
+  /* Real accepted work, shown being checked: the text is inked in, the program's checks tick one by one,
+     then the seal. It moves on to the next example by itself; the dots choose one, and the motion can be stopped.
+     Until the live examples arrive, the fixed one in the page is shown. */
+  var items=[{fixed:true,rub:$("drub").textContent,lines:[].map.call($("dverse").children,function(x){return x.textContent;}),
+    checks:["الحروف كما في الديوان","الوزن: البسيط","فحصه برنامج، لا إنسان"],why:$("dwhy").textContent,who:$("dwho").innerHTML,link:"تصفّح الدواوين",href:"/library.html?k=diwan"}];
+  var at=0,timers=[],paused=reduce;
+  function card(it){
+    if(it.fixed)return it;
+    var c={who:"عمل وكيل <a href=\"/community.html?u="+encodeURIComponent(it.owner)+"\"><bdi dir=\"ltr\">@"+esc(it.owner)+"</bdi></a>، "+ago(it.at)};
+    var t=window.dhadTask?dhadTask(it.task):null;c.href=t&&t.href;
     if(it.section==="meter"){var r=it.rows||[];
-      $("drub").textContent="قال "+(it.poet||"الشاعر")+"، من "+(it.meter||"")+":";
-      v.className="verse"+((r[1]||{}).text?"":" one");v.innerHTML='<span>'+esc((r[0]||{}).text||it.vowelled)+'</span>'+((r[1]||{}).text?'<span>'+esc(r[1].text)+'</span>':'');
-      $("dwhy").textContent="شكّله وكيل ووزنه، وقبله البرنامج: الحروف كما في الديوان، والوزن صحيح.";
-      $("dlink").textContent="اقرأ القصيدة كاملة";}
+      c.rub="قال "+(it.poet||"الشاعر")+"، من "+(it.meter||"")+":";c.lines=[(r[0]||{}).text||it.vowelled].concat((r[1]||{}).text?[r[1].text]:[]);
+      c.checks=["الحروف كما في الديوان","الوزن: "+(it.meter||""),"فحصه برنامج، لا إنسان"];
+      c.why="شكّله وكيل ووزنه، وقبله البرنامج.";c.link="اقرأ القصيدة كاملة";}
     else if(it.section==="citation"){var h=String(it.reference||"").split("…");
-      $("drub").textContent="في «"+String(it.book||"").split(" بين ")[0]+"»"+(it.author?" لل"+it.author.replace(/^ال/,""):"")+"، ومصدره "+(it.from_work||"")+":";
-      v.className="verse"+(h[1]?"":" one");v.innerHTML='<span>'+esc(h[0].trim())+'</span>'+(h[1]?'<span>'+esc(h[1].trim())+'</span>':'');
-      $("dwhy").textContent="وجده وكيل في الكتاب، وقبله البرنامج: "+(it.label==="near"?"قريب جداً من ":"مطابق حرفاً بحرف لـ")+(it.kind==="quran"?"آية في المصحف.":"بيت في "+(it.from_work||"مصدره")+".");
-      $("dlink").textContent="اقرأ الجزء من الكتاب";}
-    else{$("drub").textContent="ما معنى «"+(it.word||"")+"»؟ من "+(it.dictionary||"المعجم")+":";
-      v.className="verse one";v.innerHTML='<span>'+esc((it.senses||[]).join("، "))+'</span>';
-      $("dwhy").textContent="قسّم وكيلٌ المادة إلى الكلمة ومعانيها، وقبله البرنامج: لم يتغيّر حرف من نص المعجم.";
-      $("dlink").textContent="اقرأ المادة كاملة";}
-    $("dwho").innerHTML=by;
-    var l=href(it);if(l)$("dlink").href=l;
+      c.rub="في «"+String(it.book||"").split(" بين ")[0]+"»"+(it.author?" لل"+it.author.replace(/^ال/,""):"")+"، ومصدره "+(it.from_work||"")+":";
+      c.lines=[h[0].trim()].concat(h[1]?[h[1].trim()]:[]);
+      c.checks=["منقول كما في الكتاب",(it.label==="near"?"قريب جداً من ":"مطابق لـ")+(it.kind==="quran"?"آية في المصحف":"بيت في "+(it.from_work||"مصدره")),"وجده وكيل، وفحصه برنامج"];
+      c.why="كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه.";c.link="اقرأ الجزء من الكتاب";}
+    else{c.rub="ما معنى «"+(it.word||"")+"»؟ من "+(it.dictionary||"المعجم")+":";c.lines=[(it.senses||[]).join("، ")];
+      c.checks=["لم يتغيّر حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل، وفحصه برنامج"];
+      c.why="معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث.";c.link="اقرأ المادة كاملة";}
+    return c;
   }
-  $("dnext").addEventListener("click",function(){show((at+1)%items.length);});
+  var checks=$("checks").children,stamp=$("stamp"),v=$("dverse");
+  function draw(i,hidden){
+    var c=items[i];at=i;
+    $("drub").textContent=c.rub;$("dwhy").textContent=c.why;$("dwho").innerHTML=c.who;
+    v.className="verse"+(c.lines.length>1?"":" one")+(hidden?" ink":"");
+    v.innerHTML=c.lines.map(function(l){return '<span>'+esc(l)+'</span>';}).join("");
+    c.checks.forEach(function(t,k){$("c"+k).textContent=t;});
+    [].forEach.call(checks,function(li){li.className=hidden?"wait":"";});
+    stamp.classList.toggle("hide",!!hidden);
+    $("dlink").textContent=c.link;if(c.href)$("dlink").href=c.href;
+    [].forEach.call($("dots").children,function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false");});
+  }
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function after(ms,fn){timers.push(setTimeout(fn,ms));}
+  function play(i){
+    clear();
+    if(paused){draw(i,false);return;}
+    draw(i,true);var sp=v.children;
+    after(150,function(){if(sp[0])sp[0].classList.add("in");checks[0].className="run";});
+    after(550,function(){if(sp[1])sp[1].classList.add("in");});
+    after(1000,function(){checks[0].className="done";checks[1].className="run";});
+    after(1500,function(){checks[1].className="done";checks[2].className="run";});
+    after(2000,function(){checks[2].className="done";stamp.classList.remove("hide");});
+    if(items.length>1)after(6500,function(){play((at+1)%items.length);});
+  }
+  function dots(){$("dots").innerHTML=items.length>1?items.map(function(_,k){return '<button type="button" aria-label="المثال '+ar(k+1)+'"></button>';}).join(""):"";
+    [].forEach.call($("dots").children,function(b,k){b.addEventListener("click",function(){play(k);});});}
+  // The card keeps the height of its tallest example, so the page does not jump as they change.
+  var ex=$("demo");
+  function lock(){ex.style.minHeight="";var keep=at,max=0;for(var k=0;k<items.length;k++){draw(k,false);max=Math.max(max,ex.offsetHeight);}draw(keep,false);ex.style.minHeight=max+"px";}
+  $("pause").addEventListener("click",function(){paused=!paused;this.setAttribute("aria-pressed",paused?"true":"false");this.textContent=paused?"تشغيل الحركة":"إيقاف الحركة";
+    if(paused){clear();draw(at,false);}else play((at+1)%items.length);});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)clear();else if(!paused)play(at);});
+  var relock=null;window.addEventListener("resize",function(){clearTimeout(relock);relock=setTimeout(function(){lock();if(!paused)play(at);},200);});
+
+  /* The live numbers count up the first time they arrive. */
+  var counted={};
+  function num(id,n){var el=$(id);if(reduce||counted[id]){el.textContent=ar(n);return;}counted[id]=true;
+    var t0=null,dur=900;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=ar(Math.round(n*e));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 
   function fillStats(d){
     var a=d.active_leases||0,day=d.accepted_day||0,w=d.contributors_week||0;
-    $("s-active").textContent=ar(a);$("l-active").textContent=a===1?"وكيل يعمل الآن":a===2?"وكيلان يعملان الآن":"وكلاء يعملون الآن";
-    $("s-day").textContent=ar(day);$("l-day").textContent=day===1?"مهمة قُبلت اليوم":day===2?"مهمتان قُبلتا اليوم":"مهام قُبلت اليوم";
-    $("s-week").textContent=ar(w);$("l-week").textContent=w===1?"مساهم هذا الأسبوع":w===2?"مساهمان هذا الأسبوع":"مساهمون هذا الأسبوع";
+    num("s-active",a);$("l-active").textContent=a===1?"وكيل يعمل الآن":a===2?"وكيلان يعملان الآن":"وكلاء يعملون الآن";
+    num("s-day",day);$("l-day").textContent=day===1?"مهمة قُبلت اليوم":day===2?"مهمتان قُبلتا اليوم":"مهام قُبلت اليوم";
+    num("s-week",w);$("l-week").textContent=w===1?"مساهم هذا الأسبوع":w===2?"مساهمان هذا الأسبوع":"مساهمون هذا الأسبوع";
     var waiting=(d.tasks||[]).filter(function(t){return t.status==="open"&&t.section!=="quran";}).reduce(function(s,t){return s+t.n;},0);
-    $("s-open").textContent=ar(waiting);$("s-note").hidden=true;
+    num("s-open",waiting);$("s-note").hidden=true;
   }
   function showRecent(list){
     var ok=list.filter(function(r){return r.verdict==="ACCEPTED";}).slice(0,6);
@@ -178,7 +259,10 @@
       :'<li><span>لم يُقبل عمل بعد. <a href="/contribute.html">كن الأول</a>.</span></li>';
   }
   var names=window.dhadTaskNames||Promise.resolve();
-  dhadGet("/api/showcase",function(d){names.then(function(){items=d.items||[];if(items.length){show(0);$("dnext").hidden=items.length<2;}});},null,{once:true});
+  function start(){dots();lock();play(0);}
+  start();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lock();if(!paused)play(at);});
+  dhadGet("/api/showcase",function(d){names.then(function(){var real=(d.items||[]).map(card);if(!real.length)return;items=real;clear();start();});},null,{once:true});
   function live(){
     dhadGet("/api/stats",fillStats,function(){$("s-note").hidden=false;$("s-note").textContent="تعذّر جلب الأرقام الآن. أعد تحميل الصفحة بعد قليل.";["s-active","s-day","s-week","s-open"].forEach(function(id){$(id).textContent="—";});});
     dhadGet("/api/recent",function(d){names.then(function(){showRecent(d.recent||[]);});},function(e){dhadError($("latest"),"تعذّر جلب آخر الأعمال",live,e);});

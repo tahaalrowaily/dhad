@@ -15,9 +15,9 @@
       return n < o.first || n > o.last || n === o.n ? '<span class="off' + (cls ? " " + cls : "") + '">' + label + "</span>" : '<a class="' + (cls || "") + '" href="' + o.url(n) + '">' + label + "</a>";
     };
     var html = '<nav class="dpager" aria-label="التنقل بين الصفحات">' +
-      link(o.first, "الأولى", "far") + link(o.n - 1, "‹ السابقة") +
+      link(o.first, "الأولى", "far") + link(o.n - 1, "› السابقة") +
       '<form><label>' + (o.noun || "صفحة") + ' <input inputmode="numeric" aria-label="رقم ' + (o.noun || "الصفحة") + '" value="' + ar(o.n) + '"></label><span class="muted">من ' + ar(o.last) + "</span></form>" +
-      link(o.n + 1, "التالية ›") + link(o.last, "الأخيرة", "far") + "</nav>";
+      link(o.n + 1, "التالية ‹") + link(o.last, "الأخيرة", "far") + "</nav>";
     if (o.statuses) {
       var from = Math.max(o.first, o.n - 8), to = Math.min(o.last, o.n + 8), strip = "";
       for (var k = from; k <= to; k++) strip += '<a href="' + o.url(k) + '"' + (k === o.n ? ' aria-current="page"' : "") + ' class="' + (o.statuses[k] || "") + '">' + ar(k) + "</a>";

@@ -118,7 +118,7 @@
   function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
   function words(q){return fold(q).split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^(وال|بال|فال|ال)/,"")||w;});}
 
-  var works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time"},shown=150,PREVIEW=6;
+  var quiet=false,works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time"},shown=150,PREVIEW=6;
   var qs=new URLSearchParams(location.search);
   state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";
   var input=document.getElementById("q");
@@ -188,7 +188,8 @@
         html+='</section>';});
     } else html='<div class="works" style="margin-top:18px">'+list.slice(0,shown).map(function(w){return card(w,ws);}).join("")+'</div>';
     if(!preview&&list.length>shown)html+='<button type="button" class="btn plain showmore" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';
-    var el=document.getElementById("list");el.innerHTML=html;
+    // Cards rise in when a shelf or an age is chosen, not on every key typed or when the progress arrives.
+    var el=document.getElementById("list");el.innerHTML=html;el.classList.toggle("calm",quiet);kinds.classList.toggle("calm",quiet);quiet=false;
     el.querySelectorAll("[data-era]").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-era");render();document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"});});});
     var m=document.getElementById("more");if(m)m.addEventListener("click",function(){shown+=150;render();});
     // A search can also be a word to look up, or a line to check.
@@ -197,7 +198,7 @@
   }
 
   var t=null;
-  input.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=input.value;shown=150;render();},120);});
+  input.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=input.value;shown=150;quiet=true;render();},120);});
   document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==input&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();input.focus();}});
 
   function load(){
@@ -207,7 +208,7 @@
   }
   load();
   // How far the agents have come in each diwan: the cards fill in when it arrives.
-  fetch("/api/poems").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){(d.collections||[]).forEach(function(c){poems[c.id]=c;});if(works.length)render();}).catch(function(){});
+  fetch("/api/poems").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){(d.collections||[]).forEach(function(c){poems[c.id]=c;});if(works.length){quiet=true;render();}}).catch(function(){});
   fetch("/api/library").then(function(r){return r.json();}).then(function(d){var all=0,done=0;(d.sections||[]).forEach(function(x){all+=x.tasks;done+=x.done||0;});
     if(all)document.getElementById("total").textContent="نصوص التراث كما هي في مصادرها. فيها "+ar(all)+" مهمة للوكلاء، تمّ منها "+ar(done)+".";}).catch(function(){});
 })();

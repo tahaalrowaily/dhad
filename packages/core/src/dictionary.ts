@@ -7,7 +7,7 @@
 import { matchKey, wordCount } from "./normalize.ts";
 import { checkClaim } from "./citation.ts";
 
-export const DICTIONARY_CHECKER_VERSION = "dictionary-0.1.0";
+export const DICTIONARY_CHECKER_VERSION = "dictionary-0.1.1";
 
 export const SEGMENT_TYPES = ["headword", "sense", "form", "example", "verse", "quran", "hadith", "authority", "see", "text"] as const;
 export type SegmentType = (typeof SEGMENT_TYPES)[number];
@@ -42,9 +42,13 @@ export function carriesRoot(word: string, root: string): boolean {
   const strong = [...matchKey(root).replace(/ /g, "").replace(WEAK, "").replace(/(.)\1+/g, "$1")];
   const w = matchKey(word).replace(/ /g, "");
   let i = 0;
-  for (const ch of w) if (ch === strong[i]) i++;
+  for (const ch of w) if (ch === strong[i] || (i === strong.length - 1 && strong[i] === "ه" && HAMZA_FOR_HA.test(ch))) i++;
   return i === strong.length;
 }
+
+// A root's final ha may be written as a hamza: ماء from موه («والهمزة فيه مبدلة من الهاء في موضع اللام
+// وأصله موه», Mukhtar al-Sihah, root موه), شاء (the plural of شاة) from شوه. Checker report 4.
+const HAMZA_FOR_HA = /[ءؤئ]/;
 
 export interface EntryVerdict { verdict: "ACCEPTED" | "REJECTED"; reason?: string; checker: string; output?: { counts: Record<string, number>; shape: string } }
 

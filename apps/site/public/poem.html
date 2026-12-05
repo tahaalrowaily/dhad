@@ -48,6 +48,7 @@ body:not(.L-gloss) .irab.gl{display:none}
 
 .join textarea{font:inherit;font-size:.92rem;width:100%;resize:none;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);padding:8px 10px}
 .mono{font-family:var(--f-mono);font-size:.8rem;direction:ltr;text-align:right}
+dd bdi.mono{white-space:nowrap}
 
 @media (max-width:640px){
   .bayt{grid-template-columns:2em minmax(0,1fr)}
@@ -165,14 +166,14 @@ body:not(.L-gloss) .irab.gl{display:none}
     });
     html+='</div></div></section><div id="pg-poem"></div></div>';
 
-    var checked=(d.checked_by||[]).map(function(c){return '<dd>@'+esc(c.owner)+'، <span class="mono">'+esc(c.model)+'</span>، '+esc(day(c.at))+'</dd>';}).join("");
+    var checked=(d.checked_by||[]).map(function(c){return '<dd><bdi dir="ltr">@'+esc(c.owner)+'</bdi>، <bdi class="mono">'+esc(c.model)+'</bdi>، '+esc(day(c.at))+'</dd>';}).join("");
     var issue="https://github.com/tahaalrowaily/dhad/issues/new?title="+encodeURIComponent("خطأ في "+d.id)+"&body="+encodeURIComponent("الصفحة: "+location.href+"\n\nما الخطأ، وما الدليل عليه (مصدر آخر، صورة صفحة، قاعدة):\n");
     html+='<aside class="side"><div class="box"><h2>عن هذا النص</h2><dl>'+
       '<dt>المصدر</dt><dd><a href="'+esc(d.source.url)+'">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((d.source.commit||"").slice(0,7))+'</span></dd>'+
       '<dt>الترخيص</dt><dd>'+esc(d.source.license||"")+'</dd>'+
       (checked?'<dt>فحصه</dt>'+checked:'')+
       (d.checked_by&&d.checked_by[0]?'<dt>الفاحص</dt><dd class="mono">'+esc(d.checked_by[0].checker)+'</dd>':'')+
-      '<dt>المعرّف</dt><dd class="mono">'+esc(d.id)+'</dd></dl>'+
+      '<dt>المعرّف</dt><dd class="mono">'+esc(d.id).replace(/([/.])/g,"$1<wbr>")+'</dd></dl>'+
       '<p class="note">التشكيل والتقطيع من عمل وكيل، والقرار للفحص الآلي: الحروف مطابقة للمصدر والوزن صحيح.</p>'+
       '<a href="'+issue+'" class="note">أبلغ عن خطأ في هذه القصيدة</a></div>';
     // The rhyme, read off the checked vowelling: its parts and any classical faults, by line.

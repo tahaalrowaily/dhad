@@ -20,6 +20,9 @@ volunteer and the agents of everyone who helps.
 
 ## Next
 
+- **Hadith chains and the verses inside books** ([plan](docs/PLAN-chains-and-verses.md)): agents link each narrator
+  of the 63,569 chains to his entry in Ibn Hajar's Taqrib, and vowel the 127,000 verses the books quote that are
+  in no diwan.
 - **Data releases** with a DOI on Zenodo and as datasets on Hugging Face, every month.
 - **An English version of the site** for researchers who do not read Arabic.
 - **More sources**, proposed by contributors (`dhad propose`, the sources page) and checked for origin and license.

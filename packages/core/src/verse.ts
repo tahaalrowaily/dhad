@@ -48,7 +48,7 @@ export function versePoints(output: { lines: unknown[]; unscannable: unknown[] }
 /**
  * The verses of a book part, as runs of lines: a verse is a paragraph («# …», with its «~~» continuations) that
  * holds exactly one separator between two halves («%~%», or « ... » / « … »), each half of 2 to 14 words once page
- * and manuscript marks, brackets and footnote numbers are taken out. Paragraphs that hold only a page mark or a
+ * and manuscript marks, brackets, footnote and verse numbers are taken out. Paragraphs that hold only a page mark or a
  * meter's name («(الطويل)») do not break a run; anything else does. Runs are cut at 12 lines. A paragraph inside
  * one of the `skip` ranges (a quotation already tied to a diwan poem) is left out.
  */
@@ -56,7 +56,7 @@ export const METER_NAMES = ["الطويل", "المديد", "البسيط", "ا�
 export function verseRuns(text: string, skip: { start: number; end: number }[] = []) {
   const runs: { lines: { sadr: string; ajuz: string; at: [number, number] }[]; meter_hint?: string }[] = [];
   let cur: (typeof runs)[number] | null = null, hint: string | undefined;
-  const clean = (s: string) => s.replace(/PageV\d+P\d+|\bms\d+\b/g, " ").replace(/«\d+»/g, " ").replace(/[()]/g, " ").replace(/~~/g, " ").replace(/\s+/g, " ").trim();
+  const clean = (s: string) => s.replace(/PageV\d+P\d+|\bms\d+\b/g, " ").replace(/«\d+»/g, " ").replace(/[0-9٠-٩]+/g, " ").replace(/[()]/g, " ").replace(/~~/g, " ").replace(/\s+/g, " ").trim();
   const count = (s: string) => (s.match(/[ء-ي]+/g) ?? []).length;
   const close = () => { if (cur?.lines.length) runs.push(cur); cur = null; };
   // Paragraphs: from a line start «# » to the next «\n#» (a «~~» line continues the paragraph).

@@ -365,6 +365,9 @@ test("a word is looked up in the dictionaries by its root", async () => {
   }
   const none = await (await call("/api/lookup?word=" + encodeURIComponent("كتاب"))).json() as any;
   assert.deepEqual(none.entries, []);
+  // join.txt said ?q= until 2026-12-05; agents that read it then still send it.
+  const q = await (await call("/api/lookup?q=" + encodeURIComponent("الأبد"))).json() as any;
+  assert.equal(q.entries[0]?.root, "أبد");
 });
 
 test("word engine: forms found in the entry, only new finds score, the root's page builds paradigms", async () => {

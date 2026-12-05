@@ -31,16 +31,39 @@ export function bioTasks(raw: string) {
   return out;
 }
 
+/**
+ * The edition marks its proverbs two ways. Up to «أشهر ممن قاد الجمل» each proverb is a «# | » line and its
+ * explanation follows on «# » lines. From «أشجى من حمامة» on (the rest of the book) it is the other way round:
+ * the proverb is a plain «# » line and the «# | » line after it opens the explanation. Reading the second half
+ * the first way cut every entry one proverb late (proverb/maydani/4640 opened with the explanation of «وقعوا في
+ * وادي جدبات» and ended with «وقعوا في تحوط»). A chapter heading («الباب …», «فيما أوله …») ends an entry.
+ */
+const HEADING = /^(?:PageV\d+P\d+\s+)?(الباب|باب|فيما أوله|ما أوله)/;
 export function proverbTasks(raw: string) {
   const body = raw.slice(raw.indexOf("#META#Header#End#")), src = SOURCES.proverb, out: any[] = [];
-  const re = /^# \| (.+)$/gm, starts: { head: string; at: number }[] = [];
-  for (let m; (m = re.exec(body)); ) if (!/^(الباب|باب|فيما أوله|ما أوله)/.test(m[1].trim())) starts.push({ head: clean(m[1]), at: m.index });
+  const later = body.search(/^# أشجى من حمامة\s*$/m);
+  if (later < 0) throw new Error("proverbTasks: the line where the edition changes its layout («# أشجى من حمامة») is missing");
+  // Chapter 30 is no list of proverbs but sayings of the Prophet ﷺ and the Companions under headings («ومن كلام …»):
+  // the proverb entries end at its heading.
+  const last = body.indexOf("الباب الثلاثون");
+  if (last < 0) throw new Error("proverbTasks: the heading of chapter 30 is missing");
+  const starts: { head: string; at: number }[] = [], stops: number[] = [];
+  for (const m of body.matchAll(/^# (\| )?(.+)$/gm)) {
+    const at = m.index!, line = m[2].trim();
+    if (at >= last) break;
+    // The first half is read exactly as before, so its entries (and their ids) stay what they were.
+    if (at < later) { if (m[1] && !/^(الباب|باب|فيما أوله|ما أوله)/.test(line)) starts.push({ head: clean(m[2]), at }); continue; }
+    if (HEADING.test(line)) { stops.push(at); continue; }
+    if (!m[1] && !line.startsWith("%")) starts.push({ head: clean(line), at });
+  }
   let k = 0;
   starts.forEach((s, i) => {
-    let end = i + 1 < starts.length ? starts[i + 1].at : body.length;
+    let end = i + 1 < starts.length ? starts[i + 1].at : last;
     const next = body.slice(s.at + 1).search(/^### /m);
     if (next >= 0) end = Math.min(end, s.at + 1 + next);
-    const text = clean(body.slice(s.at, end));
+    if (s.at >= later) { const stop = stops.find((x) => x > s.at); if (stop !== undefined) end = Math.min(end, stop); }
+    // Once a chapter heading shares the explanation's line («… على السبك PageV02P130 الباب الثاني والعشرون»).
+    const slice = body.slice(s.at, end), text = clean(s.at >= later ? slice.replace(/ PageV\d+P\d+ الباب [^\n]*/g, " ") : slice);
     if (text.length < 8 || text.length > 9000 || text.trim() === s.head.trim() || s.head === src.title) return;
     k++;
     out.push({ id: `proverb/maydani/${String(k).padStart(4, "0")}`, section: "proverb", price: 4, proverb: s.head, text, book: { title: src.title, author: src.author }, source: { repo: src.repo, commit: src.commit, path: src.path, license: LICENSE } });

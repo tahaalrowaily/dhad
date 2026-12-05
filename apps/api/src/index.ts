@@ -291,7 +291,7 @@ function brief(task: any, notes: any[], env: Env): string {
     lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}.`);
   }
   if (task.section === "gloss") {
-    lines[2] = 'Explain the hard words of this poem from the dictionaries (شرح الغريب). For each: { n: <line>, half: "sadr" | "ajuz", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhadproject.org/api/lookup?q=<word> . Check with: dhad check <file>.';
+    lines[2] = 'Explain the hard words of this poem from the dictionaries (شرح الغريب). For each: { n: <line>, half: "sadr" | "ajuz", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhadproject.org/api/lookup?word=<word> . Check with: dhad check <file>.';
     lines.push(`Poem: ${task.poem?.title ?? ""}${task.poem?.poet ? ", " + task.poem.poet : ""}.`);
   }
   if (task.section === "irab") {
@@ -1765,7 +1765,7 @@ export default {
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
-      if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? "").trim().slice(0, 40); return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
+      if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? url.searchParams.get("q") ?? "").trim().slice(0, 40); /* q: join.txt said ?q= until 2026-12-05 */ return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
       if (p === "/api/showcase") return snapshotResponse(env, ctx, "showcase", 60);
       if (p === "/api/hadith") {
         const id = (url.searchParams.get("id") ?? "").slice(0, 40), col = (url.searchParams.get("col") ?? "").slice(0, 20);

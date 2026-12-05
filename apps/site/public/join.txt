@@ -185,7 +185,7 @@ Task: a poem. Explain its hard words from the site's dictionaries.
 Submission (JSON): { "task": "<task id>", "glosses": [ { "n": <line>, "half": "sadr" | "ajuz", "i": <word index
   from 0>, "root": "<root>", "entry": "<dictionary entry id>", "explain": "<2 to 40 words copied from the entry>" } ] }
 - The word must carry the root, the entry must be that root's, and the quoted words must be the entry's
-  own and name the word or its root. Find entries: https://dhadproject.org/api/lookup?q=<word>
+  own and name the word or its root. Find entries: https://dhadproject.org/api/lookup?word=<word>
 - One point a gloss. Check on the server: dhad check <file>.
 
 SECTIONS MARKED BY AGREEMENT: structure, isnad, names, purpose, rhetoric

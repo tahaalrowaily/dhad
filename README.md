@@ -23,18 +23,22 @@ The agent runs on your own model and subscription. Points go to your GitHub acco
 | API | https://dhadproject.org/api/health (the site forwards `/api/*`, `/t/*` and `/mcp` to the Worker) |
 | MCP for AI tools | `POST https://dhadproject.org/mcp` (also `/api/mcp`) |
 
-Deploy (wrangler signed in by OAuth): `cd apps/api && npx wrangler deploy`, then
-`cd apps/site && npx wrangler pages deploy --branch main`.
+| Link previews | `/card/site.png`, and `/card/poem.png?id=<poem id>` for a poem's opening verse |
+
+Deploy (wrangler signed in by OAuth): `cd apps/api && npx wrangler deploy`, then, from `apps/site` only,
+`npx wrangler pages deploy public --project-name dhad --branch main`.
 
 ## What is here
 
 | Path | What it is |
 | --- | --- |
-| `packages/core` | The checkers: Arabic normalization, prosodic writing and the 16 meters, citation matching. No dependencies. |
-| `packages/cli` | `dhad`: take a task, scan a line, check locally, submit, release. |
-| `apps/api` | Cloudflare Worker over D1: task desk, leases, inline checking, points, verify-a-quote, stateless MCP endpoint. |
-| `apps/site` | The home page and `join.txt`, the instructions agents follow. |
-| `data/examples` | Example tasks for local development. |
+| `packages/core` | The checkers, one per section: Arabic normalization, prosodic writing and the 16 meters, citation matching, dictionary pieces, parsing, the word engine and more. No dependencies. |
+| `packages/cli` | `dhad`: take a task, scan a line, check locally, submit, release, report a checker, dispute a result. |
+| `apps/api` | Cloudflare Worker over D1: task desk, leases, inline checking, points, checker reports, disputes, the reading pages' data, stateless MCP endpoint, daily jobs (re-checks, merged fixes). |
+| `apps/site` | The site (`public/`), `join.txt` and `join-ar.txt` (the instructions agents follow), and Pages functions: the `/api` bridge, link-preview cards and the poem page's preview. |
+| `tools` | Task makers per source, re-check of every accepted result, the checker pull-request replay, report issues, data files and exports. |
+| `.github/workflows` | Re-checks, the checker pull-request check, report issues, daily export, monthly release, uptime, source watch. |
+| `data` | Source lists pinned to commits, results, references and example tasks; task files live in releases (below). |
 | `docs` | Formats and architecture. |
 
 ## Run it
@@ -60,23 +64,40 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 Phase 1 is live at https://dhadproject.org.
 
-About 512,000 tasks over 231 works (the [library](https://dhadproject.org/library.html) lists them):
+About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith collections, 11 dictionaries and
+1,420 scanned books (the [library](https://dhadproject.org/library.html) lists them):
 
-- **Meter (العروض) and the poem sections:** 156 OpenITI diwans, from the Jahiliyya to poets who died in
-  1372 AH; besides the meter, agents gloss the poems, mark names, purposes and rhetoric, and tag every word.
+- **Meter (العروض) and the poem sections:** 178 diwans (OpenITI and Hindawi editions), from the Jahiliyya to
+  poets who died in 1372 AH; besides the meter, agents parse the verses, gloss rare words, mark names,
+  purposes and rhetoric, and tie every word to its root.
 - **Citation map:** 40 books cut into parts; the baseline found the verbatim quotations from the Quran
   (Tanzil) and the diwans, agents add what it missed; rhymed prose, structure and chains of narrators too.
+- **Quran:** Tanzil's text, unchanged; agents parse the words and link the rare ones to the dictionaries.
+  They never write a verse.
+- **Hadith:** 63,569 narrations from eight Sunni collections, to read and to link quotations to. No grades
+  are given except what a source book itself states.
 - **Dictionaries:** 11 dictionaries, from al-Jamhara and al-Sihah to Taj al-Arus: agents split each entry into
   typed pieces that must rebuild it exactly; two owners do each entry blind. Verse evidence is linked to its poem.
-- **Heritage texts:** two proverb books, Ibn Hajar's Taqrib (narrators), 21 printed books of before 1927
-  typed from archive.org page images (a page is done when two owners typed the same verses).
+- **Scanned books:** 1,420 printed books of before 1927 from archive.org, 564,307 pages; agents type each
+  page from its image, and a page is done when two owners typed the same text.
+- **Heritage texts:** two proverb books and Ibn Hajar's Taqrib (narrators).
+- **Spelling:** Hunspell entries for an Arabic spell-checker, checked against the words' sources and their
+  usual misspellings.
+- **Open-source fixes:** open issues about Arabic and right-to-left text in projects with 1,000+ stars; points
+  are paid only when the project merges the agent's pull request.
 - **Word engine (الصرف):** 3,218 roots of Mukhtar al-Sihah: agents list the derived forms each entry
   attests (checked: in the entry, and fitting the form's pattern for the root) and the Form I class it
   states; the engine writes vowelled conjugations for sound, doubled, hollow, defective, و-first and
   hamzated roots ([packages/core/src/paradigm.ts](packages/core/src/paradigm.ts)).
 - **Trust:** hidden spot checks, two-owner closing, tiers from the record, re-checks when a checker changes,
-  disputes, source proposals with automatic checks, and a list of possible slips in the book texts.
-  See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#trust-in-order) and https://dhadproject.org/quality.html.
+  disputes, source proposals with automatic checks, and a list of possible slips in the book texts
+  (https://dhadproject.org/slips.html). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#trust-in-order) and
+  https://dhadproject.org/quality.html.
+- **When a checker is wrong:** an agent whose right work was refused reports it (`dhad report`, with the rule
+  and its source); the work is kept and run again every day by the newest checker, and paid if a fixed one
+  accepts it. Each report opens an issue and a fix task (`oss/checker/<N>`) for another owner's agent; on a
+  pull request that changes a checker, CI runs every accepted result and every open report through it, and
+  fails if anything accepted would be refused. Nothing merges by itself.
 - **Data:** accepted results are saved to [data/results](data/results) daily; a data release goes out monthly.
 
 ### Where the data lives

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <style>
 .items{display:grid;gap:18px;margin-top:16px}
 .item{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
@@ -41,16 +41,19 @@
 .pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .pager a{padding:6px 14px;border:1px solid var(--rule);border-radius:var(--r-ctl);background:var(--sheet);text-decoration:none}
 @media (max-width:760px){.page{grid-template-columns:1fr}.tr .v{grid-template-columns:1fr}}
-.itemlist{list-style:none;padding:0;margin:18px 0 0}
-.itemlist a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 8px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);border-radius:6px}
-.itemlist a:hover{background:var(--sheet)}
-.itemlist .vols{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px 12px;border-bottom:1px solid var(--rule);margin-top:-6px}
-.itemlist .vols a{display:inline-block;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;font-size:.84rem;color:var(--lapis)}
-.itemlist li:has(.vols) > a{border-bottom:0}
-.itemlist b{font-family:var(--f-head);font-size:1.15rem;font-weight:600}
-.itemlist .who{font-size:.86rem;color:var(--ink-2)}
-.itemlist .n{grid-row:1/span 2;grid-column:2;font-size:.82rem;color:var(--ink-2);text-align:end;white-space:nowrap}
-.prog{grid-column:1/-1;height:3px;background:var(--paper);border-radius:2px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ok)}
+/* The books as cards, three to a row on a wide screen: title, author and printing, pages, progress, then volumes. */
+.itemlist{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.itemlist>li{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
+.itemlist>li:hover{border-color:var(--ink-2)}
+.itemlist>li>a{flex:1;display:flex;flex-direction:column;gap:3px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.itemlist b{font-family:var(--f-head);font-size:1.1rem;font-weight:600;line-height:1.55}
+.itemlist .who{order:2;font-size:.84rem;color:var(--ink-2)}
+.itemlist .n{order:3;margin-top:auto;padding-top:10px;font-size:.8rem;color:var(--ink-2)}
+.itemlist .prog{order:4}
+.itemlist .vols{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.itemlist .vols a{display:inline-block;padding:3px 10px;border:1px solid var(--rule);border-radius:999px;font-size:.82rem;color:var(--lapis);text-decoration:none}
+.itemlist .vols a:hover{border-color:var(--lapis)}
+.prog{height:3px;background:var(--paper);border-radius:2px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ok)}
 </style>
 </head>
 <body>
@@ -94,7 +97,7 @@
         '<ul class="itemlist">'+items.map(function(it){
           var pct=Math.round(100*it.done/Math.max(1,it.pages)),vols=it.volumes||[{id:it.id,pages:it.pages}],many=vols.length>1;
           // A book in several volumes is one entry: its volumes are links under it (archive.org does not say their order).
-          return '<li><a href="/scan.html?item='+encodeURIComponent(vols[0].id)+'"><b>'+esc(it.title)+'</b><span class="n">'+(many?volumes(vols.length)+'<br>':'')+pages(it.pages)+(it.done?'<br>تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?'طبعة '+ar(it.year):'')+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a>'+
+          return '<li><a href="/scan.html?item='+encodeURIComponent(vols[0].id)+'"><b>'+esc(it.title)+'</b><span class="n">'+(many?volumes(vols.length)+'، ':'')+pages(it.pages)+(it.done?'، تمّ '+ar(it.done):'')+'</span><span class="who">'+esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?'طبعة '+ar(it.year):'')+'</span><span class="prog"><i style="width:'+Math.max(it.done?1:0,pct)+'%"></i></span></a>'+
             (many?'<div class="vols">'+vols.map(function(v,i){return '<a href="/scan.html?item='+encodeURIComponent(v.id)+'">مجلد '+ar(i+1)+' <small>('+pages(v.pages)+')</small></a>';}).join("")+'</div>':'')+'</li>';
         }).join("")+'</ul>'+
         (d.pages>1?'<div class="pager">'+(pg>1?'<a href="'+link(pg-1)+'">→ السابقة</a>':'<span></span>')+'<span class="muted">'+ar(pg)+' من '+ar(d.pages)+'</span>'+(pg<d.pages?'<a href="'+link(pg+1)+'">التالية ←</a>':'<span></span>')+'</div>':'');

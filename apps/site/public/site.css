@@ -50,6 +50,8 @@ img{max-width:100%}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
 main{min-height:50vh}
+/* Pages with the agents panel: it follows the content directly, with no stretch of empty page before it. */
+main:has(+ .agents){min-height:0}
 
 /* ---------- header (nav.js) ---------- */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--sheet);border-bottom:1px solid var(--rule)}

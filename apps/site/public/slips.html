@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <style>
 /* Layout: a printed errata sheet (جدول الخطأ والصواب): what the book has, what the source has, and where. */
 .tabs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
@@ -41,7 +41,8 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 .lk{display:block;font-family:var(--f-body);font-size:.7rem;font-weight:500;color:var(--ink-2)}
 .ctx .lk{display:inline;margin-inline-start:4px;color:var(--ok)}
 .fix{font-family:var(--f-display);font-size:1.2rem;color:var(--ok);font-weight:700;white-space:nowrap}
-.src{font-size:.8rem;color:var(--ink-2)}
+.src{font-size:.8rem;color:var(--ink-2);line-height:1.7}
+@media (min-width:701px){td.src{width:15em}}
 .cls{font-size:.74rem;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .c-letters,.c-dots{background:var(--bad-soft);color:var(--bad)}.c-missing,.c-added{background:var(--gold-soft);color:var(--warn)}
 .c-spelling{background:var(--lapis-soft);color:var(--lapis)}
@@ -113,7 +114,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
       return '<section class="book"><h2>'+esc(t.title||b)+'<small>'+esc(t.author||"")+'، '+ar(groups[b].length)+'</small></h2><table><thead><tr><th>في هذه النسخة</th><th>في المصدر أو النسخة الأخرى</th><th>النوع</th><th>المصدر والموضع</th></tr></thead><tbody>'+
         groups[b].map(function(s){
           var part=+(s.task_id.match(/part(\d+)$/)||[0,0])[1];
-          return '<tr><td class="ctx">…'+esc(s.before)+' '+bookWord(s)+' '+esc(s.after)+'…</td><td class="fix">'+otherWord(s)+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'&at='+s.start+'-'+s.end+'">اذهب إلى الموضع في الجزء '+ar(part)+'</a></td></tr>';
+          return '<tr><td class="ctx">…'+esc(s.before)+' '+bookWord(s)+' '+esc(s.after)+'…</td><td class="fix">'+otherWord(s)+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'&at='+s.start+'-'+s.end+'">الموضع في الجزء '+ar(part)+'</a></td></tr>';
         }).join("")+'</tbody></table></section>';
     }).join("");
   }

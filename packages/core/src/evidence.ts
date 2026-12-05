@@ -10,7 +10,7 @@ import { matchLine, segment, METER_BY_KEY } from "./meters.ts";
 import { checkClaim } from "./citation.ts";
 import { words } from "./baseline.ts";
 
-export const EVIDENCE_CHECKER_VERSION = "evidence-0.1.0";
+export const EVIDENCE_CHECKER_VERSION = "evidence-0.2.0"; // 0.2.0: "fragment", a quote shorter than a hemistich
 
 export interface EvidenceTask {
   id: string;
@@ -28,6 +28,7 @@ export interface EvidenceVerse {
   ajuz?: string;
   meter?: string;
   unscannable?: boolean; reason?: string; // an honest answer when the verse as quoted fits no meter
+  fragment?: boolean;                    // the entry quotes only a few words of a hemistich: nothing to scan, nothing wrong
   refs?: string[];                       // diwan lines this verse is, e.g. ["poem/0354Mutanabbi.Diwan.JK007610/p0031#2"]
 }
 export interface EvidenceSubmission { task: string; verses: EvidenceVerse[]; notVerse?: { start: number; reason: string }[] }
@@ -83,7 +84,13 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
     }
 
     let scan: any = null;
-    if (v.unscannable) {
+    if (v.fragment) {
+      // A few words of a hemistich (the dictionary quotes only what it needs) are no verse to scan, and no text problem.
+      if (v.ajuz || v.unscannable) return reject(`${at}: a fragment is a few words of one hemistich: give "sadr" only, without "unscannable"`);
+      if (words(span).length > 6) return reject(`${at}: a fragment has at most six words; a longer quote is a hemistich to scan`);
+      if (!v.reason || v.reason.trim().length < 5) return reject(`${at}: say in a few words why it is a fragment`);
+      scan = { fragment: true };
+    } else if (v.unscannable) {
       if (!v.reason || v.reason.trim().length < 5) return reject(`${at}: an unscannable verse needs a short reason`);
     } else {
       if (!v.meter || !METER_BY_KEY[v.meter]) return reject(`${at}: name the meter (one of ${Object.keys(METER_BY_KEY).join(", ")})`);
@@ -108,7 +115,7 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
       if (!c.ok) return reject(`${at}: ${c.reason}`);
       label = c.label!;
     }
-    out.push({ start: v.start, end: v.end, poet: v.poet ? task.text.slice(poet!.start, poet!.end) : null, meter: v.unscannable ? null : v.meter, ...(scan ?? { unscannable: true }), refs: v.refs ?? [], label });
+    out.push({ start: v.start, end: v.end, poet: v.poet ? task.text.slice(poet!.start, poet!.end) : null, meter: v.unscannable || v.fragment ? null : v.meter, ...(scan ?? { unscannable: true }), refs: v.refs ?? [], label });
   }
   // Every diwan line the plain search already found in this entry must be among the verses.
   // (A find that is not a quoted verse, only words a poem happens to share, may be set aside with a reason.)
@@ -126,5 +133,5 @@ export function evidencePoints(output: any, task: EvidenceTask, price: number): 
   const vs = output?.verses ?? [];
   const known = (task.found ?? []).filter((f) => f.kind === "poem");
   const links = vs.filter((v: any) => v.refs.length && !known.some((k) => k.start === v.start && k.end === v.end)).length;
-  return Math.min(price, vs.filter((v: any) => !v.unscannable).length + links);
+  return Math.min(price, vs.filter((v: any) => !v.unscannable && !v.fragment).length + links);
 }

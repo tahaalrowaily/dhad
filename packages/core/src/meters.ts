@@ -13,6 +13,8 @@ export const FEET: Record<string, Foot> = Object.fromEntries([
   F("mustafilun", "مستفعلن", "1010110"), F("mutafilun", "متفعلن", "110110"), F("mustailun", "مستعلن", "101110"), F("mutailun", "متعلن", "11110"),
   F("mufaalatun", "مفاعلَتن", "1101110"), F("mufaaltun", "مفاعلْتن", "1101010"),
   F("mutafailun", "متَفاعلن", "1110110"), F("mutfailun", "متْفاعلن", "1010110"), F("mutafail", "متَفاعلْ", "111010"), F("mutfail", "متْفاعلْ", "101010"),
+  // الترفيل and التذييل, the endings of مجزوء الكامل: a light syllable, or a still letter, added to its last foot.
+  F("mutafailatun", "متَفاعلاتن", "111011010"), F("mutfailatun", "متْفاعلاتن", "101011010"), F("mutafailan", "متَفاعلانْ", "11101100"), F("mutfailan", "متْفاعلانْ", "10101100"),
   F("failatun", "فاعلاتن", "1011010"), F("failatun_k", "فعِلاتن", "111010"), F("failatun_t", "فالاتن", "101010"), F("failatu", "فاعلاتُ", "101101"), F("failatu_s", "فعِلاتُ", "11101"),
   F("mafulatu", "مفعولاتُ", "1010101"), F("muftailun", "مفتعلن", "101110"),
 ].map((f) => [f.key, f]));
@@ -31,6 +33,7 @@ const mufaal = ["mufaalatun", "mufaaltun"];
 const mutaf = ["mutafailun", "mutfailun"];
 const failat = ["failatun", "failatun_k", "failatu", "failatu_s"];
 const kamilEnd = ["mutafailun", "mutfailun", "mutafail", "mutfail"];
+const kamilMajzuEnd = [...kamilEnd, "mutafailatun", "mutfailatun", "mutafailan", "mutfailan"];
 
 const same = (form: FormName, slots: Slot[]): MeterForm => ({ form, sadr: slots, ajuz: slots });
 
@@ -44,7 +47,7 @@ export const METERS: Meter[] = [
     same("majzu", [mustaf, failun, mustaf]),
     same("mukhalla", [mustaf, failun, ["faulun"]]) ] },
   { key: "wafir", ar: "الوافر", forms: [same("tam", [mufaal, mufaal, ["faulun"]]), same("majzu", [mufaal, mufaal])] },
-  { key: "kamil", ar: "الكامل", forms: [same("tam", [mutaf, mutaf, kamilEnd]), same("majzu", [mutaf, kamilEnd]), same("ahadh", [mutaf, mutaf, ["failun_k", "falun"]])] },
+  { key: "kamil", ar: "الكامل", forms: [same("tam", [mutaf, mutaf, kamilEnd]), { form: "majzu", sadr: [mutaf, kamilEnd], ajuz: [mutaf, kamilMajzuEnd] }, same("ahadh", [mutaf, mutaf, ["failun_k", "falun"]])] },
   { key: "hazaj", ar: "الهزج", forms: [same("majzu", [["mafailun", "mafailu"], ["mafailun", "mafailu"]])] },
   { key: "rajaz", ar: "الرجز", forms: [same("tam", [mustaf, mustaf, mustaf]), same("majzu", [mustaf, mustaf])] },
   { key: "ramal", ar: "الرمل", forms: [

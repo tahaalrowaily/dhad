@@ -110,7 +110,7 @@ if (cmd === "issues") {
   for (const t of tasks) { console.log(`${t.task}\t${t.page}`); for (const p of t.places) console.log(`\t[${p.kind}] ${p.where}: ${p.text ?? ""}\n\t   ${p.what}${p.reading ? ` → ${p.reading}` : ""}`); }
 } else if (cmd === "reopen") {
   const [task] = args;
-  if (!/^(meter|verse)\//.test(task ?? "")) throw new Error("Give a meter/… or verse/… task id.");
+  if (!/^(meter|verse|evidence)\//.test(task ?? "")) throw new Error("Give a meter/…, verse/… or evidence/… task id.");
   d1(`UPDATE tasks SET status = 'open' WHERE id = ${sq(task)} AND status = 'done'`);
   console.log(`${task} is open again.`);
 } else if (cmd === "settle") {

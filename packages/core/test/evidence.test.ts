@@ -38,3 +38,13 @@ test("evidence: a diwan link must match the line", () => {
   assert.equal(checkEvidenceSubmission(task, { task: task.id, verses: [{ ...good, refs: ["poem/y#1"] }] }, refs).verdict, "REJECTED");
   assert.ok(poetBefore(text, "ابن غنمة", vStart));
 });
+
+test("evidence: a few words of a hemistich are a fragment: accepted without a meter, no point, no text problem", () => {
+  const s = text.indexOf("سيف"), e = text.indexOf("صقيل") + 4;
+  const frag = { start: s, end: e, sadr: "سَيْفٌ صَقِيلُ", fragment: true, reason: "only two words of the hemistich are quoted" };
+  const v = checkEvidenceSubmission(task, { task: task.id, verses: [frag] }, new Map()) as any;
+  assert.equal(v.verdict, "ACCEPTED", v.reason);
+  assert.equal(evidencePoints(v.output, task, 10), 0);
+  assert.equal(v.output.verses[0].unscannable, undefined);
+  assert.match((checkEvidenceSubmission(task, { task: task.id, verses: [{ ...good, ajuz: undefined, sadr: good.sadr + " " + good.ajuz, fragment: true, reason: "too long for one" }] }, new Map()) as any).reason, /at most six words/);
+});

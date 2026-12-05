@@ -107,3 +107,17 @@ test("a small waw after a pronoun ha marks صلة, and keeps the letters unchang
   assert.equal(scanHemistich("أُجَرِّبُهُۥ لَكَ فِي ذَا ٱلْفَتَى").units, "1101110111010110");
   assert.equal(scanHemistich("أُجَرِّبُهُ لَكَ فِي ذَا ٱلْفَتَى").units, "110111111010110");
 });
+
+test("checker report 2/3: the article after لِ drops its alif and its lam assimilates into a sun letter", () => {
+  // al-Mutanabbi, diwan poem 2 line 17 and poem 61 line 2 (JK007610).
+  assert.equal(scanHemistich("لِلشَّاكِرِينَ عَلَى الْإِلَٰهِ ثَنَاءُ").units, "10101101110110111010");
+  assert.equal(scanHemistich("لِلْشَّاكِرِينَ عَلَى الْإِلَٰهِ ثَنَاءُ").units, "10101101110110111010");
+  assert.equal(scanHemistich("يَزِيدُ فِي السَّبْكِ لِلدِّينَارِ دِينَارَا").units, "1101101011010101101010");
+  assert.equal(scanHemistich("وَلِلدَّارِ").units, scanHemistich("وَلِدْدَارِ").units);
+  assert.deepEqual(scanHemistich("لِلشَّاكِرِينَ عَلَى الْإِلَٰهِ ثَنَاءُ").errors, []);
+  // a moon letter keeps its lam: unmarked is still refused, a sukun counts it
+  assert.ok(scanHemistich("لِلقَوْلِ").errors.length > 0);
+  assert.equal(scanHemistich("لِلْقَوْلِ").units, "101010");
+  // لِلَّهِ: the second lam carries its own shadda and vowel, unchanged
+  assert.deepEqual(scanHemistich("لِلَّٰهِ").errors, []);
+});

@@ -107,6 +107,15 @@ export function scanHemistich(text: string): ScanResult {
       if (bare || c.marks.includes(SUKUN)) { push("0", "c"); continue; }
     }
 
+    // The article after the preposition لِ, whose alif is dropped in writing (لِلشَّاكِرِينَ، وَلِلدَّارِ):
+    // before a sun letter its lam is assimilated just as after a wasl, and is not counted.
+    if (c.ch === LAM && !c.wordStart && prev?.ch === LAM && prev.marks.includes(KASRA)
+        && (prev.wordStart || (i >= 2 && cs[i - 2].wordStart && "وف".includes(cs[i - 2].ch)))
+        && (bare || c.marks === SUKUN)
+        && next && next.marks.includes(SHADDA) && vowelOf(next) !== null) {
+      continue;
+    }
+
     if (c.ch === ALIF_MADDA) { push("1", "v"); push("0", "l"); continue; }
 
     // Unmarked alif or alif maqsura: a long vowel after fatha, silent otherwise

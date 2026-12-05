@@ -175,6 +175,8 @@ Task: a dictionary entry that quotes poetry as evidence for its words. Find ever
 Submission (JSON): { "task": "<task id>", "verses": [ … in the entry's order … ] }
 - Vowel the entry's words exactly as written; the meter rules are the METER section's. A verse that fits no
   meter as the entry quotes it: { "text": …, "sadr": "<the words>", "unscannable": true, "reason": "…" }.
+  A quote of only a few words of a hemistich (at most six; the dictionary cut the line): { "text": …,
+  "sadr": "<the words>", "fragment": true, "reason": "…" }. It earns no point and is no text problem.
 - "found" lists diwan lines and Quran verses the plain search already matched. Every diwan line in it
   must be among your verses; if one is only words a poem shares, set it aside:
   "notVerse": [{ "start": <its start>, "reason": "<why it is not a quoted verse>" }].

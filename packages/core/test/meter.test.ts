@@ -121,3 +121,10 @@ test("checker report 2/3: the article after لِ drops its alif and its lam assi
   // لِلَّهِ: the second lam carries its own shadda and vowel, unchanged
   assert.deepEqual(scanHemistich("لِلَّٰهِ").errors, []);
 });
+
+test("meter 0.6.0: مجزوء الكامل المرفّل (al-Nabulsi), and a final ة rhymes with ه (Abu al-Aswad)", () => {
+  const sadr = scanHemistich("وَإِذَا حَصَلْتَ عَلَى ٱلَّذِي").units, ajuz = scanHemistich("تَحْوِي فَيَوْمُكَ فَوْقَ أَمْسِكْ").units;
+  assert.deepEqual(matchLine(sadr, ajuz, "kamil")?.ajuzFeet, ["mutfailun", "mutafailatun"]);
+  assert.equal(matchLine(sadr, ajuz + "10", "kamil"), null);
+  assert.equal(rawiy("فشديد عادة منتزعة"), rawiy("وشريف بخله قد وضعه"));
+});

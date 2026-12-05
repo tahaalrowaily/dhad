@@ -65,7 +65,7 @@ window.dhadError = function (el, what, retry, status) {
   header.innerHTML =
     '<div class="wrap bar1">' +
       '<a class="brand" href="' + (home ? "#top" : "/") + '"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>' +
-      (main === "search" ? '<span style="flex:1"></span>' :
+      (main === "search" || main === "home" ? '<span style="flex:1"></span>' :
         '<form class="hsearch" role="search" action="/search.html" method="get" autocomplete="off">' +
           '<label class="sr-only" for="hs-q">ابحث في ضاد</label>' +
           '<input id="hs-q" name="q" type="search" placeholder="ابحث عن بيت أو كلمة أو كتاب…" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list" enterkeyhint="search">' + glass +
@@ -73,7 +73,7 @@ window.dhadError = function (el, what, retry, status) {
         "</form>") +
       '<nav class="mainnav" aria-label="القائمة الرئيسية">' + MAIN.map(function (it) { return '<a href="' + it.href + '"' + cur(it.id) + ">" + it.label + "</a>"; }).join("") + "</nav>" +
       '<a class="cta-btn" href="/contribute.html"' + cur("join") + ">ساهم بوكيلك</a>" +
-      '<a class="hicon" href="/search.html" aria-label="ابحث">' + svg(ICON.search) + "</a>" +
+      (main === "search" || main === "home" ? "" : '<a class="hicon" href="/search.html" aria-label="ابحث">' + svg(ICON.search) + "</a>") +
     "</div>";
 
   // The phone's bottom bar: the four doors and a sheet with the rest.

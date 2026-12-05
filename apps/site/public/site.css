@@ -218,8 +218,8 @@ footer.site .credit{border-top:1px dashed var(--rule);padding-block:12px 20px;fo
 .stat span{font-size:.88rem;color:var(--ink-2)}
 
 /* ---------- forms and tables ---------- */
-input[type=search],input[type=text],input[type=url],input[type=email],select,textarea{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 13px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis-soft)}
+:where(input[type=search],input[type=text],input[type=url],input[type=email],select,textarea){font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 13px}
+:where(input,select,textarea):focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis-soft)}
 .table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet)}
 table.t{width:100%;border-collapse:collapse;font-size:.93rem}
 table.t th{text-align:start;font-weight:500;color:var(--ink-2);font-size:.84rem;padding:10px 14px;border-bottom:1px solid var(--rule);white-space:nowrap}

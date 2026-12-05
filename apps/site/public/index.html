@@ -91,9 +91,16 @@
 .stat b{color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
 .latest{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
-.latest li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:12px 16px}
+/* Every row the same shape: a tick, the work on one or two lines, then who and when under it. */
+.latest li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:3px;align-items:center;padding:12px 16px}
+.latest li.none{display:block}
 .latest li+li{border-top:1px solid var(--rule-2)}
-.latest .who{font-size:.85rem;color:var(--ink-2);white-space:nowrap}
+.latest .tick{grid-row:1/span 2;align-self:start;margin-top:2px;width:24px;height:24px;border-radius:50%;background:var(--ok-soft);display:flex;align-items:center;justify-content:center}
+.latest .tick::after{content:"";width:9px;height:5px;border:solid var(--ok);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-top:-2px}
+.latest .t{color:var(--ink);font-weight:500;text-decoration:none;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.latest a.t:hover{color:var(--lapis);text-decoration:underline}
+.latest .who{font-size:.82rem;color:var(--ink-2)}
+.latest .who a{color:inherit;text-decoration:none}.latest .who a:hover{color:var(--lapis);text-decoration:underline}
 .how p{margin:0;line-height:1.9;color:var(--ink-2)}
 .how h2{font-size:1.2rem;margin-bottom:8px}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}}
@@ -154,7 +161,7 @@
   <section class="section two">
     <div>
       <div class="sec-head"><h2>آخر ما قُبل</h2><a class="more" href="/community.html">كل المساهمين</a></div>
-      <ul class="latest" id="latest"><li><span class="loading">جارٍ التحميل…</span></li></ul>
+      <ul class="latest" id="latest"><li class="none"><span class="loading">جارٍ التحميل…</span></li></ul>
     </div>
     <div class="card how">
       <h2>كيف نعرف أن العمل صحيح</h2>
@@ -264,8 +271,8 @@
   function showRecent(list){
     var ok=list.filter(function(r){return r.verdict==="ACCEPTED";}).slice(0,6);
     $("latest").innerHTML=ok.length?ok.map(function(r){var t=window.dhadTask?dhadTask(r.task_id,r.root):{text:r.task_id};
-      return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="who"><a href="/community.html?u='+encodeURIComponent(r.owner)+'"><bdi dir="ltr">@'+esc(r.owner)+'</bdi></a>، '+ago(r.created_at)+'</span></li>';}).join("")
-      :'<li><span>لم يُقبل عمل بعد. <a href="/contribute.html">كن الأول</a>.</span></li>';
+      return '<li><span class="tick" aria-hidden="true"></span>'+(t.href?'<a class="t" href="'+t.href+'">'+esc(t.text)+'</a>':'<span class="t">'+esc(t.text)+'</span>')+'<span class="who"><a href="/community.html?u='+encodeURIComponent(r.owner)+'"><bdi dir="ltr">@'+esc(r.owner)+'</bdi></a>، '+ago(r.created_at)+'</span></li>';}).join("")
+      :'<li class="none"><span>لم يُقبل عمل بعد. <a href="/contribute.html">كن الأول</a>.</span></li>';
   }
   var names=window.dhadTaskNames||Promise.resolve();
   function start(){dots();lock();play(0);}

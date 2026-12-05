@@ -31,3 +31,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/checker-reports.ts issues
+      # Lines agents could not scan as the edition has them (most are slips of the edition): one issue per task,
+      # labelled "text", closed once no line of the task is left unscannable (tools/text-issues.ts).
+      - name: Open or close the text issues
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/text-issues.ts issues

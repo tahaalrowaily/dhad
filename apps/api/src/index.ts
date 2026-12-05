@@ -6,6 +6,10 @@ import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
+import { withReadings, type Reading } from "../../../packages/core/src/index.ts";
+// Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
+import READINGS_JSON from "../../../data/openiti/readings.json" with { type: "json" };
+const READINGS = READINGS_JSON as unknown as Record<string, Reading[]>;
 
 interface Env {
   DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string;
@@ -189,7 +193,8 @@ async function edgeCached(key: string, seconds: number, fn: () => Promise<unknow
 }
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
-  return fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
+  const task = await fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
+  return task?.section === "meter" ? withReadings(task, READINGS) : task;
 }
 
 /**
@@ -241,7 +246,7 @@ function brief(task: any, notes: any[], env: Env): string {
     `Task ${task.id} (section: ${task.section})`,
     `Rules: ${env.SITE_URL}/join.txt`,
     task.section === "meter"
-      ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. If no meter fits the text as it stands, mark the line unscannable with a reason; that is accepted too."
+      ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. A line with \"readings\" may follow the edition's letters or an approved reading's. A word the edition cuts between the halves (التدوير) is fine: vowel each half as cut, the checker scans the line whole. If no meter fits the text as it stands, mark the line unscannable with a reason that names the word that looks wrong and what it likely should read: that is accepted too, and the site opens a GitHub issue for it so the reading can be fixed."
       : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
   if (task.section === "lemma") {
@@ -905,6 +910,34 @@ async function recheckReports(env: Env) {
 }
 
 /** The reports, newest first; one report (?id=) with the refused submission itself. */
+/**
+ * The lines agents could not scan as the edition has them, from the latest accepted work on each poem part and
+ * each run of book verses: most are typing slips of the edition (a letter dropped or changed, a word cut
+ * between the halves). The daily job opens a GitHub issue per task (tools/text-issues.ts) so a reading can be
+ * found and approved (data/openiti/readings.json); a task's issue closes once no line is left unscannable.
+ */
+async function textIssues(env: Env) {
+  const rows = (await env.DB.prepare(`SELECT s.task_id, s.owner, s.model, s.created_at, s.output FROM submissions s
+    WHERE s.verdict = 'ACCEPTED' AND (s.task_id LIKE 'meter/%' OR s.task_id LIKE 'verse/%') AND s.output LIKE '%"unscannable":[{%'
+    AND s.id = (SELECT MAX(id) FROM submissions WHERE task_id = s.task_id AND verdict = 'ACCEPTED') ORDER BY s.task_id`).all<any>()).results;
+  const out: any[] = [];
+  for (const r of rows) {
+    const un: { n: number; reason: string }[] = JSON.parse(r.output).unscannable ?? [];
+    if (!un.length) continue;
+    const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(r.task_id).first<{ payload: string }>();
+    if (!row) continue;
+    const task = await hydrate(env, row.payload);
+    const byN = new Map((task.lines ?? []).map((l: any) => [l.n, l]));
+    const page = r.task_id.startsWith("meter/") ? `${env.SITE_URL}/poem.html?id=${encodeURIComponent(r.task_id.replace(/-c\d+$/, ""))}`
+      : `${env.SITE_URL}/part.html?id=${encodeURIComponent("citation/" + r.task_id.slice("verse/".length).replace(/\/r\d+$/, ""))}`;
+    out.push({
+      task: r.task_id, page, poem: task.poem ?? null, book: task.book ?? null, owner: r.owner, model: r.model, at: r.created_at,
+      lines: un.map((u) => { const l: any = byN.get(u.n) ?? {}; return { n: u.n, sadr: l.sadr, ajuz: l.ajuz, reason: u.reason, ...(l.readings ? { readings: l.readings } : {}) }; }),
+    });
+  }
+  return { issues: out };
+}
+
 async function listReports(env: Env, url: URL) {
   const id = Number(url.searchParams.get("id"));
   if (id) return (await env.DB.prepare("SELECT * FROM checker_reports WHERE id = ?").bind(id).first()) ?? null;
@@ -1706,6 +1739,9 @@ async function poemDetail(env: Env, id: string) {
       lines.push({
         n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc,
         ...(un.has(l.n) ? { unscannable: true, reason: un.get(l.n) } : {}),
+        // An approved reading of the line (the edition's slip and the evidence), and whether the vowelling follows it.
+        ...(l.readings ? { readings: l.readings.map((x: any) => ({ sadr: x.sadr, ajuz: x.ajuz, edition: x.edition, why: x.why, issue: x.issue })) } : {}),
+        ...(f?.reading ? { read: true } : {}), ...(f?.mudawwar ? { mudawwar: true } : {}),
         ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
         ...(glossed.length ? { glosses: glossed.filter((g: any) => g.n === l.n) } : {}),
         ...(parsed.has(l.n) ? { irab: [...parsed.get(l.n).sadr, ...parsed.get(l.n).ajuz].map(said) } : {}),
@@ -1801,6 +1837,7 @@ export default {
       if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
       if (p === "/api/disputes" && req.method === "POST") return dispute(req, env);
       if (p === "/api/checker-reports" && req.method === "POST") return reportChecker(req, env);
+      if (p === "/api/text-issues") return json(await textIssues(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/checker-reports") { const r = await listReports(env, url); return r ? json(r, 200, { "cache-control": "public, max-age=30" }) : bad("No such report.", 404); }
       if (p === "/api/disputes") {
         const task = url.searchParams.get("task");

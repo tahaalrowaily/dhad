@@ -7,7 +7,7 @@
 import { carriesRoot } from "./dictionary.ts";
 import { morphFold, fitsSlot, FORMS, SLOTS, type Form, type Slot } from "./morph.ts";
 
-export const LEMMA_CHECKER_VERSION = "lemma-0.1.1";
+export const LEMMA_CHECKER_VERSION = "lemma-0.1.2";
 export const LEMMA_KINDS = ["verb", "noun", "function", "name"] as const;
 export type LemmaKind = (typeof LEMMA_KINDS)[number];
 

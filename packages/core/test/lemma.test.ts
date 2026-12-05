@@ -36,3 +36,15 @@ test("function words with the letters attached before them; agreement between tw
   assert.equal(lemmaAgreement(["خيل", null, "عرف"], ["خيل", null, "عرف"]), 1);
   assert.equal(lemmaAgreement(["خيل", null, "عرف"], ["خيل", null, "عرض"]), 2 / 3);
 });
+
+test("checker report 4: a root's final ha written as a hamza (ماء from موه)", async () => {
+  const { carriesRoot } = await import("../src/index.ts");
+  assert.ok(carriesRoot("ماء", "موه"));
+  assert.ok(carriesRoot("أمواه", "موه"));
+  assert.ok(carriesRoot("مياه", "موه"));
+  assert.ok(!carriesRoot("ماء", "مول"));
+  assert.ok(!carriesRoot("ءمر", "همر")); // only the final root letter
+  const t = { id: "lemma/r4", words: ["ماء"] };
+  const v = checkLemmaSubmission(t, { task: t.id, words: [{ w: "ماء", kind: "noun", root: "موه" }] }, (r) => r === "موه");
+  assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
+});

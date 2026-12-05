@@ -13,7 +13,7 @@ import { words } from "./baseline.ts";
 import { carriesRoot } from "./dictionary.ts";
 
 export const SAJ_CHECKER_VERSION = "saj-0.1.0";
-export const GLOSS_CHECKER_VERSION = "gloss-0.1.0";
+export const GLOSS_CHECKER_VERSION = "gloss-0.1.1";
 
 const reject = (checker: string) => (reason: string) => ({ verdict: "REJECTED" as const, reason, checker });
 

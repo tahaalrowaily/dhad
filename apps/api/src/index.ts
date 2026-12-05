@@ -1414,7 +1414,7 @@ async function scanPage(env: Env, id: string) {
 
 /** Narrators (bio) and proverbs: a page of the list, optionally filtered by words. */
 async function textList(env: Env, section: string, page: number, q: string) {
-  if (section !== "bio" && section !== "proverb" && section !== "oss") return { items: [], total: 0 };
+  if (section !== "bio" && section !== "proverb" && section !== "oss" && section !== "spell") return { items: [], total: 0 };
   const per = 50, filter = q ? " AND instr(payload, ?) > 0" : "";
   const args = q ? [section, q] : [section];
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE section = ?${filter}`).bind(...args).first<{ n: number }>())?.n ?? 0;
@@ -1422,13 +1422,13 @@ async function textList(env: Env, section: string, page: number, q: string) {
   const rows = (await env.DB.prepare(`SELECT t.id, t.status, t.payload, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.section = ?${filter} ORDER BY t.id LIMIT ? OFFSET ?`).bind(...args, per, (page - 1) * per).all<{ id: string; status: string; payload: string; worked: number }>()).results;
   return { total, page, pages: Math.max(1, Math.ceil(total / per)), items: rows.map((r) => {
     const t = JSON.parse(r.payload);
-    return { id: r.id, status: r.status, worked: r.status !== "done" && !!r.worked, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : (t.text ?? t._head ?? "").split(" ").slice(0, 8).join(" ") };
+    return { id: r.id, status: r.status, worked: r.status !== "done" && !!r.worked, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : section === "spell" ? (t.words ?? []).slice(0, 8).join("، ") : (t.text ?? t._head ?? "").split(" ").slice(0, 8).join(" ") };
   }) };
 }
 
 /** One narrator or proverb: its text, the program's own reading (narrators), and each owner's latest accepted data. */
 async function textItem(env: Env, id: string) {
-  const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb', 'oss')").bind(id).first<{ section: string; status: string; payload: string }>();
+  const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb', 'oss', 'spell')").bind(id).first<{ section: string; status: string; payload: string }>();
   if (!row) return null;
   const task = await hydrate(env, row.payload);
   const subs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;

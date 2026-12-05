@@ -30,6 +30,8 @@ test("wrong order, unknown roots, letters missing, false function words and wron
 
 test("function words with the letters attached before them; agreement between two taggings", () => {
   for (const w of ["في", "وفي", "فلم", "بها", "إلى", "على", "لكن", "الذي"]) assert.ok(isFunctionWord(w), w);
+  // checker report 1 (al-Mutanabbi, poem 95): joined particles, nun al-wiqaya, the relative الأُلى
+  for (const w of ["عما", "عمّا", "مما", "فيما", "أنني", "أنّني", "الألى", "الأُلى"]) assert.ok(isFunctionWord(w), w);
   assert.ok(!isFunctionWord("كتاب"));
   assert.equal(lemmaAgreement(["خيل", null, "عرف"], ["خيل", null, "عرف"]), 1);
   assert.equal(lemmaAgreement(["خيل", null, "عرف"], ["خيل", null, "عرض"]), 2 / 3);

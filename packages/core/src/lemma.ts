@@ -7,7 +7,7 @@
 import { carriesRoot } from "./dictionary.ts";
 import { morphFold, fitsSlot, FORMS, SLOTS, type Form, type Slot } from "./morph.ts";
 
-export const LEMMA_CHECKER_VERSION = "lemma-0.1.0";
+export const LEMMA_CHECKER_VERSION = "lemma-0.1.1";
 export const LEMMA_KINDS = ["verb", "noun", "function", "name"] as const;
 export type LemmaKind = (typeof LEMMA_KINDS)[number];
 
@@ -23,6 +23,8 @@ export const FUNCTION_WORDS = new Set([
   "ليس", "لست", "اذن", "كذا", "كذلك", "هكذا", "بين", "فوق", "تحت", "امام", "وراء", "خلف", "دون", "حيث", "لدن", "قبل", "بعد", "عسي", "حبذا", "نعم", "بئس", "كل", "بعض", "اي",
   "له", "لها", "لهم", "لك", "لي", "لنا", "به", "بها", "بهم", "بك", "بي", "منه", "منها", "منهم", "منك", "مني", "عنه", "عنها", "عنك", "عني", "فيه", "فيها", "فيهم", "فيك", "في",
   "عليه", "عليها", "عليهم", "عليك", "علي", "اليه", "اليها", "اليك", "الي", "انه", "انها", "انهم", "انك", "اني", "انا", "لانه", "كانه", "كانها", "كانك", "كاني", "ليته", "لعله",
+  // من، عن، في joined to ما or من (عمّا، ممّن، فيما); أنّ and its sisters with nun al-wiqaya (أنّني); the plural relative الأُلى (= الذين).
+  "عما", "مما", "عمن", "ممن", "فيما", "فيمن", "انني", "لكنني", "كانني", "ليتني", "لعلني", "الالي",
 ]);
 const fold = (s: string) => morphFold(s).replace(/ء/g, "ا").replace(/ي$/, "ي");
 

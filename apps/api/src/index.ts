@@ -6,7 +6,7 @@ import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
-import { withReadings, type Reading } from "../../../packages/core/src/index.ts";
+import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
 import READINGS_JSON from "../../../data/openiti/readings.json" with { type: "json" };
 const READINGS = READINGS_JSON as unknown as Record<string, Reading[]>;
@@ -34,7 +34,7 @@ async function sha256(s: string): Promise<string> {
 
 /** The GitHub handle behind a bearer token, cached for a day as a hash. */
 /** Every table that names an owner, so a renamed account carries its whole record with it. */
-const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"]];
+const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"]];
 
 /**
  * The record for a GitHub account: found by its numeric id (the login can change). A renamed account
@@ -600,7 +600,9 @@ async function dryCheck(req: Request, env: Env) {
     if (!h) return bad("A citation check runs on a task you hold: take it with dhad next, then check.", 409);
     hidden = h;
   }
-  return json(await runCheck(env, await hydrate(env, row.payload), row.price, body.result, hidden));
+  const noteProblem = sourceIssuesProblem(body.task, body.result?.source_issues);
+  if (noteProblem) return bad(noteProblem);
+  return json(await runCheck(env, await hydrate(env, row.payload), row.price, splitSourceIssues(body.result).result, hidden));
 }
 
 async function submit(req: Request, env: Env) {
@@ -616,8 +618,12 @@ async function submit(req: Request, env: Env) {
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
   const independent = leaseRow?.after_public ? 0 : 1;
 
-  const v = await runCheck(env, task, row.price, body.result, hidden, who);
-  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result: body.result, row, task, v, hidden, independent, lease: body.lease });
+  // Source problems the agent noticed (any section): checked for form, kept apart from the answer, stored if it is accepted.
+  const noteProblem = sourceIssuesProblem(body.task, body.result?.source_issues);
+  if (noteProblem) return bad(noteProblem);
+  const { result, notes } = splitSourceIssues(body.result);
+  const v = await runCheck(env, task, row.price, result, hidden, who);
+  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, independent, lease: body.lease, notes });
   await env.DB.batch(stmts);
   return json({ ...v, points: v.points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
@@ -627,7 +633,7 @@ async function submit(req: Request, env: Env) {
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
  * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
  */
-async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null }) {
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null; notes?: SourceIssue[] }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
@@ -653,6 +659,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
       : 1;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
+    for (const n of o.notes ?? []) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO source_issues (task_id, owner, where_at, what, reading) VALUES (?, ?, ?, ?, ?)").bind(body.task, who, n.where, n.what, n.reading ?? null));
     // A poem whose vowelling is accepted can now be parsed: its parsing task opens.
     if (row.section === "meter") {
       const it = irabTaskFrom(body.task, task.poem, body.result, v.output);
@@ -898,10 +905,11 @@ async function recheckReports(env: Env) {
       await env.DB.batch(close("accepted", "The same owner's later submission on this task was accepted."));
       continue;
     }
-    const task = await hydrate(env, row.payload), hidden: Span[] = rep.hidden ? JSON.parse(rep.hidden) : [], result = JSON.parse(rep.result);
+    const task = await hydrate(env, row.payload), hidden: Span[] = rep.hidden ? JSON.parse(rep.hidden) : [];
+    const { result, notes } = splitSourceIssues(JSON.parse(rep.result));
     const v = await runCheck(env, task, row.price, result, hidden, rep.owner);
     if (v.verdict !== "ACCEPTED") continue;
-    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null });
+    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null, notes: sourceIssuesProblem(rep.task_id, notes) ? [] : notes });
     stmts.push(...close("accepted", `Accepted on re-run by ${v.checker} (+${v.points}).`));
     await env.DB.batch(stmts);
     accepted++;
@@ -910,30 +918,77 @@ async function recheckReports(env: Env) {
 }
 
 /** The reports, newest first; one report (?id=) with the refused submission itself. */
+/** The page where a task's text is read, for a GitHub issue (the same places tasks.js links to). */
+function pageOf(env: Env, id: string): string {
+  const [kind, base = "", item = ""] = id.split("/"), q = (x: string, p: string) => `${env.SITE_URL}/${p}.html?id=${encodeURIComponent(x)}`;
+  if (kind === "verse") return q(`citation/${base}/${item}`, "part");
+  if (kind === "citation") return q(id, "part");
+  if (kind === "dict") return q(id, "entry");
+  if (kind === "evidence" || kind === "morph") return q(`dict/${base}/${item}`, "entry");
+  if (kind === "scan") return q(id, "scan");
+  if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
+  if (/^p\d/.test(item)) return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
+  if (/^part\d/.test(item)) return q(`citation/${base}/${item}`, "part");
+  if (/^e\d/.test(item)) return q(`dict/${base}/${item}`, "entry");
+  return `${env.SITE_URL}/api/tasks/${encodeURIComponent(id)}`;
+}
+
 /**
- * The lines agents could not scan as the edition has them, from the latest accepted work on each poem part and
- * each run of book verses: most are typing slips of the edition (a letter dropped or changed, a word cut
- * between the halves). The daily job opens a GitHub issue per task (tools/text-issues.ts) so a reading can be
- * found and approved (data/openiti/readings.json); a task's issue closes once no line is left unscannable.
+ * Places where a source text may be wrong, one entry per task, for the daily GitHub issues (tools/text-issues.ts):
+ * - lines agents could not scan as the edition has them (poems, verses quoted in books, verses in dictionary
+ *   entries), from the latest accepted work on each task;
+ * - letters a book has where its source (or another edition) has others, found while matching quotations;
+ * - the source problems agents noted with any accepted answer, in any section.
+ * An issue closes once nothing is left on its task: a reading approved (data/openiti/readings.json), the checker
+ * fixed, or the notes settled (source_issues.status).
  */
 async function textIssues(env: Env) {
-  const rows = (await env.DB.prepare(`SELECT s.task_id, s.owner, s.model, s.created_at, s.output FROM submissions s
-    WHERE s.verdict = 'ACCEPTED' AND (s.task_id LIKE 'meter/%' OR s.task_id LIKE 'verse/%') AND s.output LIKE '%"unscannable":[{%'
+  const by = new Map<string, { task: string; owners: Set<string>; at: string; places: any[] }>();
+  const add = (task: string, owner: string, at: string, place: any) => {
+    const e = by.get(task) ?? { task, owners: new Set<string>(), at, places: [] };
+    e.owners.add(owner); if (at > e.at) e.at = at; e.places.push(place); by.set(task, e);
+  };
+  const tasks = new Map<string, any>();
+  const taskOf = async (id: string) => {
+    if (!tasks.has(id)) { const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>(); tasks.set(id, row ? await hydrate(env, row.payload) : null); }
+    return tasks.get(id);
+  };
+  // Unscannable lines and verses.
+  const un = (await env.DB.prepare(`SELECT s.task_id, s.owner, s.created_at, s.result, s.output FROM submissions s
+    WHERE s.verdict = 'ACCEPTED' AND (s.task_id LIKE 'meter/%' OR s.task_id LIKE 'verse/%' OR s.task_id LIKE 'evidence/%') AND s.output LIKE '%unscannable%'
     AND s.id = (SELECT MAX(id) FROM submissions WHERE task_id = s.task_id AND verdict = 'ACCEPTED') ORDER BY s.task_id`).all<any>()).results;
-  const out: any[] = [];
-  for (const r of rows) {
-    const un: { n: number; reason: string }[] = JSON.parse(r.output).unscannable ?? [];
-    if (!un.length) continue;
-    const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(r.task_id).first<{ payload: string }>();
-    if (!row) continue;
-    const task = await hydrate(env, row.payload);
+  for (const r of un) {
+    const task = await taskOf(r.task_id);
+    if (!task) continue;
+    if (r.task_id.startsWith("evidence/")) {
+      for (const v of (JSON.parse(r.result).verses ?? []) as any[]) if (v.unscannable)
+        add(r.task_id, r.owner, r.created_at, { kind: "verse", where: `${v.start ?? ""}`, text: v.text ?? (v.start != null ? task.text?.slice(v.start, v.end) : ""), what: `no meter fits it as the entry quotes it: ${v.reason ?? ""}` });
+      continue;
+    }
     const byN = new Map((task.lines ?? []).map((l: any) => [l.n, l]));
-    const page = r.task_id.startsWith("meter/") ? `${env.SITE_URL}/poem.html?id=${encodeURIComponent(r.task_id.replace(/-c\d+$/, ""))}`
-      : `${env.SITE_URL}/part.html?id=${encodeURIComponent("citation/" + r.task_id.slice("verse/".length).replace(/\/r\d+$/, ""))}`;
-    out.push({
-      task: r.task_id, page, poem: task.poem ?? null, book: task.book ?? null, owner: r.owner, model: r.model, at: r.created_at,
-      lines: un.map((u) => { const l: any = byN.get(u.n) ?? {}; return { n: u.n, sadr: l.sadr, ajuz: l.ajuz, reason: u.reason, ...(l.readings ? { readings: l.readings } : {}) }; }),
-    });
+    for (const u of (JSON.parse(r.output).unscannable ?? []) as { n: number; reason: string }[]) {
+      const l: any = byN.get(u.n) ?? {};
+      add(r.task_id, r.owner, r.created_at, { kind: "line", n: u.n, where: `line ${u.n}`, text: `${l.sadr ?? ""} / ${l.ajuz ?? ""}`, what: u.reason, ...(l.readings ? { readings: l.readings } : {}) });
+    }
+  }
+  // Letters a book has where its source or another edition has others (not mere spelling: hamza seats, alif forms).
+  const slips = (await env.DB.prepare("SELECT task_id, owner, ref, kind, start, book_words, ref_words, class, before, after, created_at FROM slips WHERE class != 'spelling' AND settled IS NULL ORDER BY task_id, start").all<any>()).results;
+  for (const s of slips) add(s.task_id, s.owner, s.created_at, {
+    kind: "slip", where: `offset ${s.start}`, text: `…${s.before} «${s.book_words}» ${s.after}…`,
+    what: `the book has «${s.book_words}», ${s.kind === "edition" ? "another edition" : `the ${s.kind === "quran" ? "Quran" : "source"} (${s.ref})`} has «${s.ref_words}»`,
+  });
+  // Notes agents sent with accepted answers.
+  const notes = (await env.DB.prepare("SELECT task_id, owner, where_at, what, reading, created_at FROM source_issues WHERE status = 'open' ORDER BY task_id, id").all<any>()).results;
+  for (const n of notes) add(n.task_id, n.owner, n.created_at, { kind: "note", where: n.where_at, what: n.what, ...(n.reading ? { reading: n.reading } : {}) });
+
+  const out: any[] = [];
+  for (const e of [...by.values()].sort((a, b) => a.task.localeCompare(b.task))) {
+    const task = await taskOf(e.task);
+    out.push({ task: e.task, section: e.task.split("/")[0], page: pageOf(env, e.task), sacred: sacredTask(e.task),
+      title: task?.poem?.title ?? task?.book?.title ?? task?.dictionary?.title ?? null, poet: task?.poem?.poet ?? task?.book?.author ?? null,
+      owners: [...e.owners], at: e.at, places: e.places,
+      // Kept for the poem page and older readers: the unscannable lines alone.
+      lines: e.places.filter((p) => p.kind === "line").map((p) => ({ n: p.n, reason: p.what, ...(p.readings ? { readings: p.readings } : {}) })) });
   }
   return { issues: out };
 }

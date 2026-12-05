@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
   scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkVerseSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, checkBioSubmission, morphFold, words, matchKey, checkSpellSubmission,
-  type MeterTask, type MeterSubmission,
+  type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 import { describe, Session, WORK, ar, mahamm } from "./friendly.ts";
@@ -150,7 +150,11 @@ async function main() {
 
   if (cmd === "check") {
     const file = process.argv[3] ?? fail("Give the submission file: dhad check <submission.json>");
-    const sub = readJson<any>(file);
+    // Source problems noticed on the way ("source_issues") are checked for form and kept apart from the answer.
+    const sent = readJson<any>(file), noteProblem = sourceIssuesProblem(sent?.task ?? "", sent?.source_issues);
+    if (noteProblem) fail(noteProblem);
+    const { result: sub, notes } = splitSourceIssues(sent);
+    if (notes.length) console.log(`source notes: ${notes.length}, kept with the answer if it is accepted (each opens a GitHub issue)`);
     const tfile = arg("--task") ?? (existsSync(taskPath(sub.task)) ? taskPath(sub.task) : undefined);
     if (!tfile) fail(`No task file for ${sub.task}. Run dhad next first, or pass --task <task.json>.`);
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);

@@ -83,7 +83,7 @@
 
   // Rank 0 to 3: nobody yet, one agent, two agree, trusted (three or more agree).
   var LEVEL = { none: [0, "لم يُعمل عليه بعد"], single: [1, "وكيل واحد"], confirmed: [2, "أكّده وكيلان"], trusted: [3, "موثوق"] };
-  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات",
+  var SECTION = { meter: "تقطيع الأبيات وتشكيلها", citation: "خريطة الاقتباسات", dictionary: "تقسيم المادة", evidence: "شواهد المادة من الشعر", irab: "الإعراب", verse: "أبيات الكتب", saj: "السجع", gloss: "شرح الغريب", morph: "الصرف", lemma: "جذور الكلمات",
     scan: "تفريغ الصفحة", bio: "الترجمة بيانات", oss: "إصلاح في البرنامج", proverb: "تقسيم المثل", structure: "بنية النص", isnad: "الأسانيد", names: "الأعلام", purpose: "غرض القصيدة", rhetoric: "البلاغة" };
   // The labels of the marked sections, as a reader says them.
   var MARK = { heading: "عنوان", verse: "شعر", chain: "سند", narrator: "راوٍ", person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب",

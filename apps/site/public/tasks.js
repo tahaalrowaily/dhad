@@ -48,7 +48,7 @@
     }
     // Every other kind of work is named by what it does and linked by what it works on: a poem (…/p0031),
     // a book part (…/part008), a dictionary entry (…/e02771) or a scanned page (scan/…/n0014).
-    var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد" };
+    var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد", verse: "أبيات" };
     var label = WORK[kind] || kind;
     if (kind === "oss") return { text: "إصلاح عربي في " + base.replace("__", "/") + " (المشكلة " + ar(item) + ")", href: "/text.html?id=" + encodeURIComponent(id) };
     if (base === "quran") {
@@ -78,6 +78,7 @@
 // (one, two, three to ten, eleven up). Used by the contribute page and contributor profiles.
 window.dhadSections = {
   meter: { name: "تشكيل القصائد وتقطيعها", what: "يشكل الوكيل القصيدة ويعيّن وزنها، والبرنامج يقطّعها.", unit: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"] },
+  verse: { name: "أبيات الكتب", what: "يشكل الوكيل الأبيات التي يقتبسها كتاب نثر ويعيّن بحورها، كما رواها الكتاب.", unit: ["مهمة واحدة", "مهمتان", "مهام", "مهمة"] },
   scan: { name: "تفريغ المطبوعات المصوّرة", what: "يكتب الوكيل الصفحة كما طُبعت، وتُقبل إذا اتفقت قراءتان.", unit: ["صفحة واحدة", "صفحتان", "صفحات", "صفحة"] },
   dictionary: { name: "تقسيم مواد المعاجم", what: "يقسّم الوكيل المادة إلى الكلمة والمعنى والصيغ والشاهد، دون تغيير حرف.", unit: ["مادة واحدة", "مادتان", "مواد", "مادة"] },
   gloss: { name: "شرح الغريب", what: "يربط الوكيل الكلمة الغريبة في البيت بمعناها من المعاجم.", unit: ["مهمة واحدة", "مهمتان", "مهام", "مهمة"] },

@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -1007,7 +1007,25 @@ async function quranSura(env: Env, sura: number) {
     for (const l of t.lines ?? []) verses.push({ n: l.n, text: l.sadr });
     groups.push({ first: t.lines?.[0]?.n, last: t.lines?.[t.lines.length - 1]?.n, irab: { id: r.id, status: r.status }, gloss: { id: "gloss/" + key, status: gloss.get(key) ?? null } });
   }
-  return { sura, verses, groups, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };
+  // The accepted parsing and glosses, verse by verse. Each word is shown as Tanzil writes it, taken from the
+  // verse by its place, never as the agent wrote it: the agent's work is the parsing and the gloss only.
+  const { work } = await layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id]));
+  const latest = (id: string) => [...(work.get(id)?.values() ?? [])].reduce((a: any, b) => (!a || b.at > a.at ? b : a), null);
+  const byN = new Map(verses.map((v) => [v.n, { ...v, words: v.text.split(/\s+/).filter(Boolean) } as any]));
+  const role = (t: any) => `${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`;
+  for (const g of groups) {
+    const ir = latest(g.irab.id), gl = latest(g.gloss.id);
+    g.irab.owners = work.get(g.irab.id)?.size ?? 0; g.gloss.owners = work.get(g.gloss.id)?.size ?? 0;
+    for (const l of ir?.result?.lines ?? []) {
+      const v = byN.get(l.n);
+      if (v) v.irab = [...(l.sadr ?? []), ...(l.ajuz ?? [])].map((w: any, i: number) => `${v.words[i] ?? ""}: ${(w.parts?.length ? w.parts : [w]).map(role).join(" + ")}`);
+    }
+    for (const x of gl?.result?.glosses ?? []) {
+      const v = byN.get(x.n);
+      if (v) (v.glosses ??= []).push({ word: v.words[x.i] ?? "", root: x.root, entry: x.entry, explain: x.explain });
+    }
+  }
+  return { sura, verses: verses.map((v) => { const { words, ...rest } = byN.get(v.n); return rest; }), groups, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };
 }
 
 /** A collection's books and chapters, in the edition's order, each with the hadith numbers it holds. */
@@ -1544,17 +1562,104 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
   // The rhymed prose agents marked in this part (the latest accepted work), and how many owners marked it.
   const sajRows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind("saj/" + id.slice("citation/".length)).all<{ owner: string; output: string }>()).results;
   const saj = sajRows.length ? { owners: new Set(sajRows.map((r) => r.owner)).size, runs: JSON.parse(sajRows[sajRows.length - 1].output).runs } : null;
-  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj };
+  // Headings and verses inside the prose, and the chains of narrators: each mark with how many owners gave it.
+  const rest = id.slice("citation/".length), lids = ["structure", "isnad", "saj"].map((s) => `${s}/${rest}`);
+  const { tasks, work } = await layerWork(env, lids);
+  const layers: Record<string, any> = {};
+  for (const lid of lids) {
+    const s = lid.split("/")[0], t = tasks.get(lid);
+    const subs = [...(work.get(lid)?.entries() ?? [])].map(([owner, w]) => ({ owner, ...w }));
+    layers[s] = { task: t ? lid : null, status: t?.status ?? null, owners: subs.length,
+      ...(s === "saj" ? {} : { marks: gatherMarks(task.text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, owners: m.owners })) }) };
+  }
+  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj, layers };
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */
+/** The tasks among ids that exist, and each one's accepted work, the latest per owner. */
+async function layerWork(env: Env, ids: string[]) {
+  const tasks = new Map<string, { section: string; status: string }>(), work = new Map<string, Map<string, { output: any; result: any; at: number }>>();
+  for (let i = 0; i < ids.length; i += 90) {
+    const chunk = ids.slice(i, i + 90), qs = chunk.map(() => "?").join(",");
+    for (const t of (await env.DB.prepare(`SELECT id, section, status FROM tasks WHERE id IN (${qs})`).bind(...chunk).all<any>()).results) tasks.set(t.id, { section: t.section, status: t.status });
+    for (const s of (await env.DB.prepare(`SELECT id, task_id, owner, output, result FROM submissions WHERE verdict = 'ACCEPTED' AND task_id IN (${qs}) ORDER BY id`).bind(...chunk).all<any>()).results) {
+      if (!work.has(s.task_id)) work.set(s.task_id, new Map());
+      work.get(s.task_id)!.set(s.owner, { output: JSON.parse(s.output ?? "null"), result: JSON.parse(s.result ?? "null"), at: s.id });
+    }
+  }
+  return { tasks, work };
+}
+
+/**
+ * Everything agents added to a poem besides the meter, as layers the reading page turns on and off: per line,
+ * the marked names and figures of speech (each with how many owners marked it; trusted at three) and the root
+ * of each word; for the poem, its purposes. Each layer also says which tasks it has, for "give it to your agent".
+ */
+async function poemLayers(env: Env, parts: { key: string; lines: any[]; first: number }[], lines: any[], meterIds: string[]) {
+  const SECTIONS = ["irab", "gloss", "names", "rhetoric", "purpose", "lemma"];
+  const { tasks, work } = await layerWork(env, parts.flatMap((p) => SECTIONS.map((s) => `${s}/${p.key}`)));
+  const layers: Record<string, { tasks: string[]; open: string[]; owners: number; n: number; labels?: { label: string; owners: number }[] }> = {
+    meter: { tasks: meterIds, open: [], owners: 0, n: 0 },
+  };
+  const purposes = new Map<string, number>();
+  for (const s of SECTIONS) layers[s] = { tasks: [], open: [], owners: 0, n: 0 };
+  for (const p of parts) {
+    const at = new Map(p.lines.map((l: any, i: number) => [l.n, lines[p.first - 1 + i]]));
+    for (const s of SECTIONS) {
+      const id = `${s}/${p.key}`, t = tasks.get(id);
+      if (!t) continue;
+      const L = layers[s], subs = [...(work.get(id)?.entries() ?? [])].map(([owner, w]) => ({ owner, ...w }));
+      L.tasks.push(id); if (t.status !== "done") L.open.push(id);
+      L.owners = Math.max(L.owners, subs.length);
+      if (!subs.length) continue;
+      if (s === "names" || s === "rhetoric") {
+        for (const m of gatherMarks(poemText(p.lines), subs)) {
+          if (m.start === undefined) continue;
+          L.n++;
+          const put = (a: number, b: number, pair: boolean) => {
+            for (const w of poemSpan(p.lines, a, b)) {
+              const line = at.get(w.n);
+              if (line) (line.marks ??= []).push({ layer: s, label: m.label, half: w.half, from: w.from, to: w.to, owners: m.owners, ...(pair ? { pair: true } : {}) });
+            }
+          };
+          put(m.start, m.end!, false);
+          if (m.at) put(m.at[0], m.at[1], true);
+        }
+      } else if (s === "purpose") {
+        for (const m of gatherMarks("", subs)) purposes.set(m.label, Math.max(purposes.get(m.label) ?? 0, m.owners));
+      } else if (s === "lemma") {
+        // Each word's root as the latest tagging gives it, and how many owners gave the same root.
+        const latest = subs.reduce((a, b) => (b.at > a.at ? b : a));
+        const all = subs.map((x) => (x.result?.words ?? []) as any[]);
+        let k = 0;
+        for (const l of p.lines) {
+          const line = at.get(l.n);
+          const tag = (half: string) => l[half].split(/\s+/).filter(Boolean).map(() => {
+            const w = latest.result?.words?.[k], i = k++;
+            if (!w?.root) return null;
+            L.n++;
+            return { r: w.root, k: w.kind, owners: all.filter((ws) => ws[i]?.root === w.root).length };
+          });
+          const roots = { sadr: tag("sadr"), ajuz: tag("ajuz") };
+          if (line) line.roots = roots;
+        }
+      } else if (s === "irab") L.n += p.lines.filter((l: any) => at.get(l.n)?.irab).length;
+      else if (s === "gloss") L.n += p.lines.reduce((a: number, l: any) => a + (at.get(l.n)?.glosses?.length ?? 0), 0);
+    }
+  }
+  layers.meter.n = lines.filter((l) => l.sadr_v).length;
+  layers.purpose.n = purposes.size;
+  layers.purpose.labels = [...purposes].map(([label, owners]) => ({ label, owners })).sort((a, b) => b.owners - a.owners);
+  return layers;
+}
+
 async function poemDetail(env: Env, id: string) {
   const rows = await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE (id = ?1 OR id >= ?2 AND id < ?3) AND +section = 'meter' ORDER BY id")
     .bind(id, id + "-c", upTo(id + "-c")).all<{ id: string; status: string; payload: string }>();
   if (!rows.results.length) return null;
   const lines: any[] = [];
   let poem: any = null, source: any = null, meter: string | null = null, rhyme: string | null = null;
-  const checkedBy: any[] = [];
+  const checkedBy: any[] = [], parts: { key: string; lines: any[]; first: number }[] = [];
   for (const row of rows.results) {
     const task = await hydrate(env, row.payload);
     poem ??= task.poem; source ??= task.source;
@@ -1571,6 +1676,7 @@ async function poemDetail(env: Env, id: string) {
     const gl = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("gloss/" + row.id.slice("meter/".length)).first<{ result: string }>();
     const glossed = gl ? (JSON.parse(gl.result).glosses as any[]).map((g) => ({ n: g.n, word: (task.lines.find((x: any) => x.n === g.n)?.[g.half] ?? "").split(" ").filter(Boolean)[g.i], root: g.root, entry: g.entry, explain: g.explain })) : [];
     const said = (w: any) => (w.parts?.length ? w.parts : [w]).map((t: any) => `${t.t ?? t.w}: ${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`).join("؛ ");
+    parts.push({ key: row.id.slice("meter/".length), lines: task.lines, first: lines.length + 1 });
     for (const l of task.lines) {
       const v: any = vowelled.get(l.n), f: any = feet.get(l.n);
       lines.push({
@@ -1583,11 +1689,12 @@ async function poemDetail(env: Env, id: string) {
     }
   }
   const done = rows.results.filter((r) => r.status === "done").length;
+  const layers = await poemLayers(env, parts, lines, rows.results.map((r) => r.id));
   return {
     id, collection: collectionOf(id), status: done === rows.results.length ? "done" : done ? "partial" : "open",
     parts: rows.results.map((r) => ({ task: r.id, status: r.status === "done" ? "done" : "open" })),
     poem, meter, meter_ar: meter ? METER_AR[meter] ?? meter : null, rhyme: rhyme ?? rawiy(lines[0]?.ajuz ?? ""),
-    lines, checked_by: checkedBy,
+    lines, checked_by: checkedBy, layers,
     // The rhyme and its faults, read off the proven vowelling (nothing submitted for it).
     rhyme_detail: poemRhyme(lines.filter((l) => l.ajuz_v).map((l) => ({ n: l.n, ajuz: l.ajuz_v }))),
     // Dictionary entries that quote lines of this poem as evidence.

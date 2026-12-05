@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkMarkup, markupFrom, poemText, gatherMarks } from "../src/index.ts";
+import { checkMarkup, markupFrom, poemText, gatherMarks, poemSpan } from "../src/index.ts";
 
 const sp = (text: string, s: string, from = 0) => ({ start: text.indexOf(s, from), end: text.indexOf(s, from) + s.length });
 
@@ -29,4 +29,14 @@ test("marked sections: a chain of narrators and the structure of a book part", (
   const st = markupFrom("structure", { id: "citation/b/part001", section: "citation", text, found: [] });
   assert.equal(checkMarkup("structure", st, { task: st.id, marks: [{ label: "verse", ...sp(text, "قفا نبك ... من ذكرى حبيب ومنزل") }] }).verdict, "ACCEPTED");
   assert.match((checkMarkup("structure", st, { task: st.id, marks: [{ label: "verse", ...sp(text, "حدثنا أبو حاتم") }] }) as any).reason, /two halves/);
+});
+
+test("a marked span of a poem falls on the words of its halves, also across a line break", () => {
+  const lines = [{ n: 1, sadr: "وليل كموج البحر أرخى سدوله", ajuz: "علي بأنواع الهموم ليبتلي" }, { n: 2, sadr: "فقلت له لما تمطى بصلبه", ajuz: "وأردف أعجازا وناء بكلكل" }];
+  const t = poemText(lines), at = (w: string) => { const s = t.indexOf(w); return poemSpan(lines, s, s + w.length); };
+  assert.deepEqual(at("كموج البحر"), [{ n: 1, half: "sadr", from: 1, to: 2 }]);
+  assert.deepEqual(at("ليبتلي\nفقلت له"), [{ n: 1, half: "ajuz", from: 3, to: 3 }, { n: 2, half: "sadr", from: 0, to: 1 }]);
+  assert.deepEqual(at("بكلكل"), [{ n: 2, half: "ajuz", from: 3, to: 3 }]);
+  const g = gatherMarks(t, [{ owner: "a", output: { marks: [{ label: "antithesis", start: 0, end: 4, pair: [5, 9] }] } }]);
+  assert.deepEqual([g[0].start, g[0].end, g[0].at], [0, 4, [5, 9]]);
 });

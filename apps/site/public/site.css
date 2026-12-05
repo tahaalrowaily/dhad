@@ -108,6 +108,7 @@ footer.site .cols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px;
 footer.site .cols b{display:block;color:var(--ink);font-weight:600}
 footer.site .cols a{display:block;color:var(--ink-2);text-decoration:none}
 footer.site .cols a:hover{color:var(--lapis);text-decoration:underline}
+footer.site .mail{margin-top:6px}footer.site .cols .mail a{display:inline;color:var(--lapis)}
 footer.site .logo{font-size:1.6rem;color:var(--lapis);font-weight:600;line-height:1.2}
 footer.site .credit{border-top:1px dashed var(--rule);padding-block:12px 20px;font-size:.82rem;display:flex;flex-wrap:wrap;gap:4px 16px}
 @media (max-width:720px){footer.site .cols{grid-template-columns:1fr 1fr}footer.site .cols>div:first-child{grid-column:1/-1}}

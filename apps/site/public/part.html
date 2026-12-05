@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
@@ -64,12 +64,19 @@ aside h2{font-size:1.05rem}
 .join{background:var(--lapis-soft);border-radius:var(--r);padding:14px 16px;font-size:.9rem;line-height:1.8}
 @media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
 @media (prefers-reduced-motion:reduce){mark,.notes li{transition:none}}
+/* The layers (layers.js): each shows in the text only while it is on. */
+body:not(.L-quotes) mark{border-bottom-color:transparent;cursor:auto}body:not(.L-quotes) mark sup{display:none}
+body.L-slips .lr.slip{text-decoration:underline wavy var(--bad);text-underline-offset:.4em;text-decoration-skip-ink:none}
+body.L-editions .lr.ed{background:var(--warn-soft);border-radius:2px}
+body.L-saj .lr.saj{background:var(--gold-soft);border-radius:2px}
+body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=6"></script>
 <script src="/pager.js?v=6"></script>
+<script src="/layers.js?v=1"></script>
 
 <main class="wrap">
   <div class="page-head">
@@ -78,6 +85,7 @@ aside h2{font-size:1.05rem}
     <div class="by" id="by"></div>
     <div class="bar"><span id="facts" class="muted"></span><span class="pager" id="pager"></span></div>
     <div class="eds" id="eds"></div>
+    <div id="layers"></div>
   </div>
   <div class="layout">
     <article class="sheet" id="text"><p class="empty">جارٍ تحميل النص…</p></article>
@@ -100,16 +108,21 @@ aside h2{font-size:1.05rem}
 
   // The part is OpenITI mARkdown: "# " opens a paragraph, "~~" continues one, "### |" is a heading,
   // PageV01P004 marks a printed page, ms007 a milestone. Quotations are offsets into this exact text.
-  function render(text,found){
+  function render(text,found,extra){
+    var RG=HL.concat(extra||[]);
     var marks=found.slice().sort(function(a,b){return a.start-b.start;}),mi=0,cur=null,out=[];
     function open(){out.push('<mark data-i="'+cur+'" class="'+marks[cur].kind+(marks[cur].label==="near"?" near":"")+'">');}
+    // A stretch of plain text, cut wherever a highlighted range (?at=, another edition's word, a layer) starts
+    // or ends; ranges may overlap (a narrator inside a chain), so each piece is wrapped in every range over it.
     function put(a,e){
-      for(var k=0;k<HL.length&&a<e;k++){
-        var h=HL[k];if(h.e<=a||h.s>=e)continue;
-        var x=Math.max(a,h.s),y=Math.min(e,h.e);
-        out.push(esc(text.slice(a,x))+'<span class="'+h.cls+'"'+(h.title?' title="'+esc(h.title)+'"':'')+'>'+esc(text.slice(x,y))+'</span>');a=y;
+      var rs=RG.filter(function(r){return r.s<e&&r.e>a;});
+      if(!rs.length){out.push(esc(text.slice(a,e)));return;}
+      var pts=[a,e];rs.forEach(function(r){if(r.s>a&&r.s<e)pts.push(r.s);if(r.e>a&&r.e<e)pts.push(r.e);});
+      pts=pts.sort(function(x,y){return x-y;}).filter(function(x,i,l){return !i||x!==l[i-1];});
+      for(var k=0;k<pts.length-1;k++){
+        var x=pts[k],y=pts[k+1],cov=rs.filter(function(r){return r.s<=x&&r.e>=y;});
+        out.push(cov.map(function(h){return '<span class="'+h.cls+'"'+(h.style?' style="'+h.style+'"':'')+(h.title?' title="'+esc(h.title)+'"':'')+'>';}).join("")+esc(text.slice(x,y))+cov.map(function(){return "</span>";}).join(""));
       }
-      out.push(esc(text.slice(a,e)));
     }
     function plain(a,b){
       while(a<b){
@@ -199,7 +212,28 @@ aside h2{font-size:1.05rem}
     document.getElementById("facts").textContent="الكلمات: "+ar(b.words)+"، الاقتباسات المعلَّمة: "+ar(found.length);
     var base=id.replace(/part\d+$/,""),pad=function(n){return ("00"+n).slice(-3);};
     dhadPager(document.getElementById("pager"),{n:b.part,first:1,last:b.parts,noun:"الجزء",url:function(n){return "/part.html?id="+encodeURIComponent(base+"part"+pad(n));}});
-    document.getElementById("text").innerHTML=render(d.text,found);
+    // The layers over this text: quotations, possible slips, other editions, rhymed prose, and what agents
+    // marked (headings and verses inside the prose, chains of narrators), solid once three owners agree.
+    var LY=d.layers||{},slips=(d.slips||[]).filter(function(s){return s.kind!=="edition";}),edSlips=(d.slips||[]).filter(function(s){return s.kind==="edition";});
+    var ST={heading:["عنوان",1],verse:["شعر",5]},IS={chain:["سند",2],narrator:["راوٍ",4]};
+    function own(n){return n===1?"علّمه مالك واحد":n===2?"علّمه مالكان":"علّمه "+ar(n)+(n<=10?" ملّاك":" مالكاً");}
+    function marked(layer,M){return ((LY[layer]||{}).marks||[]).filter(function(m){return M[m.label];}).map(function(m){return {s:m.start,e:m.end,cls:"mk "+layer+(m.owners<3?" pend":""),style:"--c:var(--k"+M[m.label][1]+")",title:M[m.label][0]+"، "+own(m.owners)};});}
+    var extra=[].concat(
+      slips.map(function(s){return {s:s.start,e:s.end,cls:"lr slip",title:"في المصدر «"+(s.ref_words||"—")+"»"};}),
+      edSlips.map(function(s){return {s:s.start,e:s.end,cls:"lr ed",title:"في نسخة أخرى «"+(s.ref_words||"—")+"»"};}),
+      [].concat.apply([],((d.saj||{}).runs||[]).map(function(r){return r.clauses.map(function(c){return {s:c[0],e:c[1],cls:"lr saj",title:"سجع على حرف «"+r.letter+"»"};});})),
+      marked("structure",ST),marked("isnad",IS));
+    document.getElementById("text").innerHTML=render(d.text,found,extra);
+    function todo(x){return x&&x.task&&x.status!=="done"?[x.task]:[];}
+    function keyOf(layer,M){var seen={};((LY[layer]||{}).marks||[]).forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
+    dhadLayers(document.getElementById("layers"),[
+      {k:"quotes",name:"الاقتباسات",n:found.length,on:true,tasks:d.status!=="done"?[id]:[]},
+      {k:"slips",name:"أخطاء محتملة",n:slips.length,on:true,tasks:[]},
+      {k:"editions",name:"اختلاف النسخ",n:edSlips.length,on:true,tasks:[]},
+      {k:"saj",name:"السجع",n:((d.saj||{}).runs||[]).length,on:true,tasks:todo(LY.saj)},
+      {k:"structure",name:"العناوين والشعر",n:((LY.structure||{}).marks||[]).length,on:false,agree:true,tasks:todo(LY.structure),key:keyOf("structure",ST)},
+      {k:"isnad",name:"الأسانيد",n:((LY.isnad||{}).marks||[]).length,on:false,agree:true,tasks:todo(LY.isnad),key:keyOf("isnad",IS)}
+    ]);
     var fx=document.querySelector(".focus");
     if(fx){
       // Jump once the Arabic fonts have loaded, so the layout no longer moves under the scroll.
@@ -215,7 +249,7 @@ aside h2{font-size:1.05rem}
     if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/contribute.html">ساهم بوكيلك</a> ليكملها.</div>';
     // Rhymed prose (السجع) marked by agents: each run, its clauses, and a link to its place.
     if(d.saj&&d.saj.runs.length){
-      var sj=document.createElement("div");
+      var sj=document.createElement("div");sj.id="sajbox";
       sj.innerHTML='<h2 style="margin-top:14px">السجع في هذا الجزء</h2><ul class="notes">'+d.saj.runs.map(function(r){
         var a=r.clauses[0][0],b=r.clauses[r.clauses.length-1][1];
         return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+a+'-'+b+'">اذهب إلى الموضع</a><div class="ref">'+r.clauses.map(function(c){return esc(d.text.slice(c[0],c[1]).split("~~").join("").replace(/\s+/g," "));}).join(' <span class="muted">/</span> ')+'</div><div class="src">على حرف «'+esc(r.letter)+'»</div></li>';
@@ -240,6 +274,6 @@ aside h2{font-size:1.05rem}
   }).catch(function(e){var st=e&&e.status;if(st===404)document.getElementById("text").innerHTML='<p class="empty">لا جزء بهذا الرقم. <a href="/books.html">الكتب</a>.</p>';else dhadError(document.getElementById("text"),"تعذّر تحميل هذا الجزء",null,st);});
 })();
 </script>
-<script src="/agents.js?v=3" defer></script>
+<script src="/agents.js?v=4" defer></script>
 </body>
 </html>

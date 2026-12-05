@@ -110,12 +110,40 @@ export function markupFrom(section: string, t: any) {
 
 /** What owners marked, gathered: each mark with how many different owners gave it. */
 export function gatherMarks(text: string, results: { owner: string; output: any }[]) {
-  const by = new Map<string, { label: string; text: string; pair?: string; owners: Set<string> }>();
+  const by = new Map<string, { label: string; text: string; pair?: string; start?: number; end?: number; at?: number[]; owners: Set<string> }>();
   for (const r of results) for (const m of r.output?.marks ?? []) {
     const key = `${m.label}:${m.start ?? ""}-${m.end ?? ""}:${m.pair ?? ""}`;
-    const e = by.get(key) ?? { label: m.label, text: m.start !== undefined ? text.slice(m.start, m.end) : "", ...(m.pair ? { pair: text.slice(m.pair[0], m.pair[1]) } : {}), owners: new Set<string>() };
+    const e = by.get(key) ?? {
+      label: m.label, text: m.start !== undefined ? text.slice(m.start, m.end) : "", ...(m.start !== undefined ? { start: m.start, end: m.end } : {}),
+      ...(m.pair ? { pair: text.slice(m.pair[0], m.pair[1]), at: m.pair } : {}), owners: new Set<string>(),
+    };
     e.owners.add(r.owner);
     by.set(key, e);
   }
   return [...by.values()].map((e) => ({ ...e, owners: e.owners.size })).sort((a, b) => b.owners - a.owners);
+}
+
+/**
+ * Where a span of a poem task's text (poemText) falls: for each half it touches, the line, the half and its
+ * first and last word, counting words as the halves split on spaces (as the reading page shows them).
+ */
+export function poemSpan(lines: { n: number; sadr: string; ajuz: string }[], start: number, end: number) {
+  const out: { n: number; half: "sadr" | "ajuz"; from: number; to: number }[] = [];
+  let o = 0;
+  for (const l of lines) {
+    for (const half of ["sadr", "ajuz"] as const) {
+      const s = l[half], a = o, b = o + s.length;
+      if (start < b && end > a) {
+        let from = -1, to = -1, i = 0;
+        for (const m of s.matchAll(/\S+/g)) {
+          const ws = a + m.index!, we = ws + m[0].length;
+          if (ws < end && we > start) { if (from < 0) from = i; to = i; }
+          i++;
+        }
+        if (from >= 0) out.push({ n: l.n, half, from, to });
+      }
+      o = b + (half === "sadr" ? 3 : 1); // " … " between the halves, a new line between lines
+    }
+  }
+  return out;
 }

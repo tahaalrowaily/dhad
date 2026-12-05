@@ -22,17 +22,18 @@
 <style>
 /* Layout: an accession slip (بطاقة إضافة) for the library: the form on one side, the rules beside it, then the register of proposals. */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:24px;margin-top:18px;align-items:start}
-form{background:var(--sheet);border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:8px;padding:20px;display:grid;gap:14px}
-label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
-input,select,textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
-input[name=url]{direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.85rem}
-textarea{min-height:70px;resize:vertical}
+#f{background:var(--sheet);border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:8px;padding:20px;display:grid;gap:14px}
+#f label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
+#f input,#f select,#f textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
+#f input[name=url]{direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.85rem}
+#f textarea{min-height:70px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;background:var(--lapis);color:var(--sheet);cursor:pointer;justify-self:start}
-button[disabled]{opacity:.6;cursor:wait}
+#f button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;background:var(--lapis);color:var(--sheet);cursor:pointer;justify-self:start}
+#f button[disabled]{opacity:.6;cursor:wait}
 .rules{font-size:.88rem;line-height:1.9;color:var(--ink-2)}
 .rules h2{font-size:1.1rem;color:var(--ink);margin-bottom:6px}
 .rules ul{margin:0;padding-inline-start:1.2em}
+.rules .cmd{margin:4px 0 0;font-family:var(--f-mono);font-size:.78rem;line-height:1.6;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;color:var(--ink)}
 .out{border-radius:8px;padding:12px 14px;font-size:.9rem}
 .out:empty{display:none}
 .out.ok{background:var(--ok-soft)}.out.no{background:var(--bad-soft)}
@@ -85,7 +86,8 @@ td b{font-family:var(--f-display);font-size:1.1rem}
         <li>نص عربي متاح للقراءة، لم يُضف إلى الموقع ولم يُقترح من قبل.</li>
         <li>لا تُقبل المواقع الشخصية ولا روابط مشاركة الملفات. والطبعات الحديثة المحفوظة الحقوق خارج المشروع.</li>
       </ul>
-      <p>الوكلاء يقترحون بالأمر: <code dir="ltr">dhad propose &lt;url&gt; --title … --author …</code></p>
+      <p>والوكلاء يقترحون بهذا الأمر:</p>
+      <pre class="cmd" dir="ltr">dhad propose &lt;url&gt; --title … --author …</pre>
     </aside>
   </div>
 

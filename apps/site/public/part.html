@@ -46,7 +46,7 @@ mark.on,mark:hover{background:var(--lapis-soft)}
 @keyframes pulse{0%{box-shadow:0 0 0 2px var(--warn)}50%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 2px var(--warn)}}
 @media (prefers-reduced-motion:reduce){.focus.pulse{animation:none}}
 mark.quran.on,mark.quran:hover{background:var(--ok-soft)}
-aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h) + 12px);max-height:calc(100vh - var(--head-h) - 24px);overflow:auto;display:grid;gap:10px}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h) + 12px);max-height:calc(100vh - var(--head-h) - 24px);overflow-y:auto;overflow-x:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-inline-end:4px;scrollbar-width:thin}
 aside h2{font-size:1.05rem}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .notes li{background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--lapis);border-radius:6px;padding:10px 12px;font-size:.86rem;cursor:pointer;scroll-margin-top:10px;transition:border-color .2s}
@@ -56,7 +56,9 @@ aside h2{font-size:1.05rem}
 .notes li.on{border-color:var(--lapis)}
 .notes .n{font-family:var(--f-mono);color:var(--ink-2);font-size:.75rem}
 .notes .ref{font-family:var(--f-display);font-size:1.05rem;line-height:1.8;margin:4px 0}
+.notes li{min-width:0;overflow-wrap:anywhere}
 .notes .src{color:var(--ink-2)}
+.notes .lic{display:block;font-size:.72rem;color:var(--ink-2);opacity:.8;margin-top:2px}
 .notes .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .p-near{background:var(--warn-soft);color:var(--warn)}
 .slip{margin-top:6px;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px}
@@ -175,7 +177,8 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
     var r=refs[ref]||{};
     if(ref.indexOf("quran/")===0){var sa=ref.slice(6),sv=sa.split(":");return '<div class="ref">﴿'+esc(r.display)+'﴾</div><div class="src">القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1])+'، <a href="https://tanzil.net/#'+esc(sa)+'" rel="noopener">في تنزيل</a></div>';}
     var pid=ref.replace(/^poem\//,"meter/").replace(/#\d+$/,"");
-    return '<div class="ref">'+esc(r.display)+'</div><div class="src">'+esc(r.source)+'، <a href="/poem.html?id='+encodeURIComponent(pid)+'">القصيدة</a></div>';
+    var m=/^(.*?)\s*\(([^()]*)\)\s*$/.exec(r.source||""),name=m?m[1]:r.source,lic=m?m[2]:"";
+    return '<div class="ref">'+esc(r.display)+'</div><div class="src">'+esc(name)+'، <a href="/poem.html?id='+encodeURIComponent(pid)+'">القصيدة</a>'+(lic?'<span class="lic">'+esc(lic)+'</span>':'')+'</div>';
   }
 
   fetch("/api/part/"+encodeURIComponent(id)+(ed?"?edition="+encodeURIComponent(ed):"")).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){

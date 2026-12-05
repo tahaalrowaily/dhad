@@ -79,3 +79,7 @@ test("baseline: the chain is cut into its men, «و» splits two men, «عبد �
   assert.ok(six.includes("يونس") && six.includes("معمر") && six.includes("عبيد الله بن عبد الله"));
   assert.equal(findNarrators(index, "ابن عباس", { collection: "bukhari" })[0].id, "bio/taqrib/3409");
 });
+
+test("index: the death year takes its century from the generation the chain rules read", () => {
+  assert.equal(narratorOf("bio/taqrib/6296", entries.get("bio/taqrib/6296")!).death, 125);
+});

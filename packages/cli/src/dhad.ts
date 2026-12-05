@@ -40,6 +40,8 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          run the site's checker; nothing is recorded
                                          (meter and dictionary: on your machine; citation: on the server)
   dhad refs "<words>"                    search the reference texts (Quran, poetry) for ids
+  dhad narrator "<name>" [--book bukhari] [--student <id>] [--teacher <id>]
+                                         the Taqrib entries a name in a chain may be, ranked (for "who" in isnad marks)
   dhad propose <url> --title "<title>" --author "<author>" [--kind diwan|book|reference] [--note "<why>"]
                                          propose a source; it is checked at once, then a maintainer decides
   dhad dispute <task-id> --note "<what is wrong and how you know>" [--evidence <https link>]
@@ -222,6 +224,19 @@ async function main() {
     console.log(d.status === "waiting" ? `Passed the checks; proposal #${d.id} waits for a maintainer.` : "Refused:");
     for (const c of d.checks ?? []) console.log(`  ${c.ok ? "ok " : "NO "} ${c.name}${c.note ? ": " + c.note : ""}`);
     if (d.status !== "waiting") process.exitCode = 1;
+    return;
+  }
+
+  if (cmd === "narrator") {
+    const flags = new Set(["--book", "--student", "--teacher"]), rest = process.argv.slice(3);
+    const q = rest.filter((a, i) => !a.startsWith("--") && !flags.has(rest[i - 1])).join(" ");
+    if (!q) fail('Give a name as the chain has it: dhad narrator "ابن عباس" --book bukhari');
+    const ps = new URLSearchParams({ q });
+    for (const f of flags) { const v = arg(f); if (v) ps.set(f.slice(2), /^\d+$/.test(v) ? `bio/taqrib/${v.padStart(4, "0")}` : v); }
+    const d = await api(`/api/narrators?${ps}`);
+    if (d.error) fail(d.error);
+    if (!d.narrators.length) { console.log("No entry has these words (in this book's codes)."); return; }
+    for (const n of d.narrators) console.log(`${n.id}  [${n.tabaqa ?? "?"}${n.death ? `, d. ${n.death}` : ""}] ${n.codes}\n  ${n.name}`);
     return;
   }
 

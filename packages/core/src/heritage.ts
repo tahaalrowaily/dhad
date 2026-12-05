@@ -47,7 +47,8 @@ export function readTaqrib(text: string) {
   let tabaqa: number | null = null;
   for (const [w, n] of TABAQAT) if (k.includes("من " + matchKey(w))) { tabaqa = n; break; }
   let death: number | null = null;
-  const m = /مات سنه ((?:\S+ ?){1,5})/.exec(k);
+  // «ماتت سنة» in the book of women (no entry of the men has it, so no accepted answer changes).
+  const m = /ماتت? سنه ((?:\S+ ?){1,5})/.exec(k);
   if (m) {
     const nw = numberWords(m[1]);
     if (nw) death = nw.hundreds || tabaqa === null ? nw.n : nw.n + (tabaqa <= 2 ? 0 : tabaqa <= 8 ? 100 : 200);

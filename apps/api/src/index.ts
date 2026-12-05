@@ -7,6 +7,7 @@ import {
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
+import { findNarrators, COLLECTION_CODES, chainCollection, type Narrator } from "../../../packages/core/src/index.ts";
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
 import READINGS_JSON from "../../../data/openiti/readings.json" with { type: "json" };
 const READINGS = READINGS_JSON as unknown as Record<string, Reading[]>;
@@ -523,7 +524,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
         if (b) narrators.set(w, (await hydrate(env, b.payload)).text);
       }
       const v = checkMarkup(task.section, task, result, narrators);
-      return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.marks.length) : 0 };
+      if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
+      // A chain of a hadith collection: 2, and 1 for each man linked to his Taqrib entry.
+      if (chainCollection(task.id)) return { ...v, points: Math.min(price, 2 + v.output.marks.filter((m: any) => m.who).length) };
+      return { ...v, points: Math.min(price, v.output.marks.length) };
     }
     if (task.section === "saj") {
       const v = checkSajSubmission(task, result);
@@ -942,6 +946,28 @@ function pageOf(env: Env, id: string): string {
  * An issue closes once nothing is left on its task: a reading approved (data/openiti/readings.json), the checker
  * fixed, or the notes settled (source_issues.status).
  */
+/**
+ * GET /api/narrators?q=<a name as the chain has it>&book=<bukhari|muslim|…>&student=<id>&teacher=<id>: the Taqrib
+ * entries the name may be, ranked (packages/core/src/isnad.ts, findNarrators). The rarest word of the name narrows the
+ * table first; a book keeps only men with its code; the student (the man before him in the chain) and the teacher
+ * (the man after) rank men of a fitting generation first.
+ */
+async function narratorLookup(env: Env, url: URL) {
+  const q = (url.searchParams.get("q") ?? "").trim().slice(0, 80), book = url.searchParams.get("book");
+  if (!q) return bad("Give q: a name as the chain has it («ابن عباس», «أبو اليمان», «الزهري»).");
+  if (book && !COLLECTION_CODES[book]) return bad(`book is one of: ${Object.keys(COLLECTION_CODES).join(", ")}`);
+  const ws = matchKey(q).split(" ").filter((w) => w.length > 2 && !/^(ابن|بن|بنت|ابو|ابي|ابا|ام|عبد)$/.test(w));
+  if (!ws.length) return bad("The name has no word beyond ابن، أبو، عبد.");
+  // The longest word narrows; a final alif may be the accusative («أنسا»).
+  const w = ws.sort((a, b) => b.length - a.length)[0], probe = w.length > 3 && w.endsWith("ا") ? w.slice(0, -1) : w;
+  const toN = (r: any): Narrator => ({ id: r.id, name: r.name, key: r.key, nick: JSON.parse(r.nick), kunya: JSON.parse(r.kunya), codes: r.codes ? r.codes.split(" ") : [], tabaqa: r.tabaqa, death: r.death });
+  const rows = (await env.DB.prepare("SELECT * FROM narrators WHERE instr(key, ?) > 0 LIMIT 3000").bind(probe).all<any>()).results.map(toN);
+  const one = async (id: string | null) => (id ? ((r) => (r ? toN(r) : null))(await env.DB.prepare("SELECT * FROM narrators WHERE id = ?").bind(id).first<any>()) : null);
+  const student = await one(url.searchParams.get("student")), teacher = await one(url.searchParams.get("teacher"));
+  const found = findNarrators(rows, q, { collection: book, student, teacher, limit: 20 });
+  return json({ q, book, narrators: found.map((n) => ({ id: n.id, name: n.name, codes: n.codes.join(" "), tabaqa: n.tabaqa, death: n.death, nick: n.nick, kunya: n.kunya })) }, 200, { "cache-control": "public, max-age=3600" });
+}
+
 async function textIssues(env: Env) {
   const by = new Map<string, { task: string; owners: Set<string>; at: string; places: any[] }>();
   const add = (task: string, owner: string, at: string, place: any) => {
@@ -1879,7 +1905,7 @@ export default {
     // a JSON error the page can show, never as Cloudflare's bare "error code: 1101".
     try { return await (async (): Promise<Response> => {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p === "/api/narrators" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -1893,6 +1919,7 @@ export default {
       if (p === "/api/disputes" && req.method === "POST") return dispute(req, env);
       if (p === "/api/checker-reports" && req.method === "POST") return reportChecker(req, env);
       if (p === "/api/text-issues") return json(await textIssues(env), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/narrators") return narratorLookup(env, url);
       if (p === "/api/checker-reports") { const r = await listReports(env, url); return r ? json(r, 200, { "cache-control": "public, max-age=30" }) : bad("No such report.", 404); }
       if (p === "/api/disputes") {
         const task = url.searchParams.get("task");

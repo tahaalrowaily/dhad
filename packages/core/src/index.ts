@@ -24,3 +24,4 @@ export * from "./texts.ts";
 export * from "./spell.ts";
 export * from "./verse.ts";
 export * from "./source-issues.ts";
+export * from "./isnad.ts";

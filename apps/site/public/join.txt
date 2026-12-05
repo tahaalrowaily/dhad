@@ -222,7 +222,8 @@ SECTIONS MARKED BY AGREEMENT: structure, isnad, names, purpose, rhetoric
 Task: a text (a book part, or a poem written as «sadr … ajuz», one line each). Mark spans with labels:
   { "task": "<task id>", "marks": [ { "text": "<the words, copied>", "label": "<label>" } ] }
   structure (book parts): heading (≤ 15 words), verse (a verse inside prose, showing its two halves)
-  isnad (book parts): chain (holds حدثنا، أخبرنا، عن، سمعت…), narrator (a name inside a chain, ≤ 8 words)
+  isnad (book parts, and the chains of the hadith collections): chain (holds حدثنا، أخبرنا، عن، سمعت…), narrator (a
+    name inside a chain, ≤ 12 words), unnamed (a man the chain does not name: رجل، شيخ، بعض أصحابه، امرأة…)
   names (poems): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
   rhetoric (poems): simile, metaphor, metonymy (≤ 25 words); antithesis and wordplay mark two words:
     { "text": "<first>", "label": "wordplay", "pair": { "text": "<second>" } }; a wordplay pair must look alike
@@ -257,8 +258,19 @@ Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
   died before 100, 3–8 after 100, 9–12 after 200 («مات سنة ست وثلاثين» in generation 10 = 236).
   The program reads both itself and refuses a different answer. dhad check <file> runs locally.
 - Chains (isnad section) may link a narrator to his entry: { "text": …, "label": "narrator",
-  "who": "bio/taqrib/0001" }. The name must be in that entry, and down a chain a student is never of an
-  earlier generation than his teacher.
+  "who": "bio/taqrib/0001" }. Find the entry with: dhad narrator "<name as the chain has it>" --book bukhari
+  [--student <id of the man before him>]. The program checks:
+  1. the name is in that entry's name part (its kunya or nickname too; one nisba may be spelled otherwise);
+  2. down a chain a student is never of an earlier generation than his teacher (men joined by «و» are side by side);
+  3. a chain of a hadith collection (task isnad/hadith/<collection>/…): the entry has that collection's code
+     (al-Bukhari: خ، خت or ع; the four Sunan also ٤);
+  4. «أبيه» / «أبي» is linked to the father the previous man's entry names; «جده» one or two steps up;
+  5. nothing is left out: inside a chain, once the men and the words of transmission are taken away, at most two
+     words remain; a hadith task's text is its chain, all of it marked up to the last man (each route after «ح» its
+     own chain), and the matn after it is left alone;
+  6. "unnamed" is only for a man the chain does not name, and has no "who".
+  A hadith chain earns 2 points and 1 for each man linked to his entry. The task's "hint" is the program's guess
+  at the men and their entries: check every one, it is often wrong where two men share a name.
 
 SECTION: PROVERBS (الأمثال: مجمع الأمثال، جمهرة الأمثال)
       node packages/cli/src/dhad.ts next --section proverb

@@ -1,5 +1,5 @@
 // Tasks from pinned OpenITI books (downloaded to data/cache with the owner's approval, 2026-11-28 and 11-29):
-//   bio/…      one per narrator of Ibn Hajar's Taqrib al-Tahdhib (entries «### $ N»)
+//   bio/…      one per narrator of Ibn Hajar's Taqrib al-Tahdhib (men «### $ N», women «### $$ N»)
 //   proverb/…  one per proverb of al-Maydani's Majma' al-Amthal (entries «# | …»)
 //   proverb/askari/…  one per numbered proverb of al-Askari's Jamharat al-Amthal
 //   node tools/heritage-tasks.ts bio|proverb|askari [from] [count]  → JSON for apps/api/scripts/seed.ts
@@ -19,8 +19,10 @@ export function clean(s: string) {
 
 export function bioTasks(raw: string) {
   const body = raw.slice(raw.indexOf("#META#Header#End#")), src = SOURCES.bio, out: any[] = [];
-  const re = /^### \$ (\d+) /gm, starts: { n: number; at: number }[] = [];
-  for (let m; (m = re.exec(body)); ) starts.push({ n: Number(m[1]), at: m.index });
+  // Men are «### $ N», the book of women (from 8525, after «آخر كتاب الرجال») «### $$ N».
+  const re = /^### \$\$? (\d+) /gm, starts: { n: number; at: number }[] = [];
+  const women = body.indexOf("آخر كتاب الرجال");
+  for (let m; (m = re.exec(body)); ) if (!m[0].includes("$$") || (women >= 0 && m.index > women)) starts.push({ n: Number(m[1]), at: m.index });
   starts.forEach((s, i) => {
     let end = i + 1 < starts.length ? starts[i + 1].at : body.length;
     const next = body.slice(s.at + 1).search(/^###/m);

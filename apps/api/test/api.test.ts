@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -601,4 +601,22 @@ test("a checker report: refused while the checker accepts, kept while it refuses
   const list = await (await call("/api/checker-reports")).json() as any;
   assert.equal(list.reports[0].id, kept.id);
   assert.equal(list.reports[0].status, "accepted");
+});
+
+test("narrators: the lookup ranks Taqrib entries for a name in a chain; a hadith chain earns 2 and 1 for each linked man", async () => {
+  const { narratorSql } = await import("../../../tools/narrator-index.ts");
+  const fx = JSON.parse(readFileSync(here("../../../packages/core/test/fixtures/bukhari-chains.json"), "utf8"));
+  const tasks = Object.entries<string>(fx.entries).map(([id, text]) => ({ id, text }));
+  db.exec(narratorSql(tasks));
+  for (const t of tasks) db.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'bio', ?, 4, 'test')").run(t.id, JSON.stringify({ ...t, section: "bio" }));
+  const ibn = await (await call(`/api/narrators?q=${encodeURIComponent("بن عباس")}&book=bukhari`)).json() as any;
+  assert.equal(ibn.narrators[0].id, "bio/taqrib/3409");
+  assert.equal((await call(`/api/narrators?q=${encodeURIComponent("أنسا")}&book=bukhari`).then((r) => r.json()) as any).narrators[0].id, "bio/taqrib/0565");
+  assert.equal((await call(`/api/narrators?q=x&book=nope`)).status, 400);
+  const c = fx.chains.find((x: any) => x.id === "bukhari/5"), id = "isnad/hadith/bukhari/5";
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'isnad', ?, 12, 'test')").run(id, JSON.stringify({ id, section: "isnad", price: 12, text: c.text }));
+  const marks = c.marks.map(({ span, ...m }: any) => m);
+  const ok = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: id, result: { task: id, marks } }) })).json() as any;
+  assert.equal(ok.verdict, "ACCEPTED", ok.reason);
+  assert.equal(ok.points, 2 + 5);
 });

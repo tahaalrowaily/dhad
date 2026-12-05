@@ -22,3 +22,4 @@ export * from "./oss.ts";
 export * from "./vowels.ts";
 export * from "./texts.ts";
 export * from "./spell.ts";
+export * from "./verse.ts";

@@ -114,6 +114,12 @@ export function summaryOf(section: string, result: any, output: any): string {
       const meter = METERS.find((m) => m.key === result?.meter)?.ar ?? result?.meter ?? "—";
       return `البحر ${meter}، وشكّل ${counted(ok, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${un ? `، و${counted(un, "بيت واحد", "بيتان", "أبيات", "بيتاً")} خارج الوزن` : ""}`;
     }
+    case "verse": {
+      const ok = output?.lines?.length ?? 0, un = output?.unscannable?.length ?? 0, nv = output?.not_verse?.length ?? 0;
+      const ms = [...new Set((output?.lines ?? []).map((l: any) => METERS.find((m) => m.key === l.meter)?.ar ?? l.meter))];
+      return (ok ? `شكّل ${counted(ok, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}، ${ms.length > 1 ? "البحور" : "البحر"} ${ms.join(" و")}` : "لم يشكّل بيتاً")
+        + (un ? `، و${counted(un, "بيت واحد", "بيتان", "أبيات", "بيتاً")} لا يقوم وزنه كما في الكتاب` : "") + (nv ? `، و${counted(nv, "سطر واحد", "سطران", "أسطر", "سطراً")} نثر لا شعر` : "");
+    }
     case "citation": {
       const out = Array.isArray(output) ? output : [], n = out.filter((c: any) => c.novelty !== "known").length;
       return (n ? `اقتباسات جديدة أو أطول مما عُرف: ${arNum(n)}` : "لا اقتباس جديداً، كلها معروفة") + (out.some((c: any) => c.label === "near") ? "، وفيها مطابقات قريبة" : "");

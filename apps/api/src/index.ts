@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 
@@ -286,6 +286,10 @@ function brief(task: any, notes: any[], env: Env): string {
       ? `Read the poem and say what it is for: { task, labels: [one to three of ${sc.whole.join("، ")}] }. Three owners who agree make it trusted. Check with: dhad check <file>.`
       : `Mark the text: { task, marks: [{ text: "<the words, copied>", label${sc.pairs ? ', pair?: { text }' : ""} }] } with label one of ${Object.entries(sc.labels).map(([k, v]) => k + " (" + v + ")").join(", ")}. Every span must be the text's own words; three owners who agree make a mark trusted. See join.txt. Check with: dhad check <file>.`;
   }
+  if (task.section === "verse") {
+    lines[2] = 'Vowel each verse this book quotes, exactly as the book writes it (not as a diwan has it), and name its meter: { task, meter?, lines: [{ n, sadr, ajuz, meter? }] }. A line may name its own meter: a run can join two poems. A line where «...» is prose, not a verse: { n, not_verse: true, reason }. A verse no meter fits as the book writes it: { n, unscannable: true, reason }. Check with: dhad check <file>.';
+    lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Lines: ${task.lines?.length}.${task.meter_hint ? " The book names the meter: " + task.meter_hint + "." : ""}`);
+  }
   if (task.section === "saj") {
     lines[2] = 'Mark the rhymed prose (السجع) in this part of a prose book: runs of clauses that follow one another and end on the same letter, read at a pause. Give { task, runs: [{ clauses: [{ text: "<the clause, copied>" }, ...] }] } (the CLI fills start and end from "text"). A clause has 2 to 30 words; a run 2 to 20 clauses. Check with: dhad check <file>. Another owner marks the same part blind.';
     lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}.`);
@@ -349,7 +353,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   }
   // Was the item's work already public? Then this work is a confirmation, counted apart from independent work.
   const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
-  const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
+  const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "verse" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
   let task = await hydrate(env, row.payload), hidden: Span[] = [];
   if (task.section === "morph") {
@@ -462,6 +466,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     if (task.section === "meter") {
       const v = checkMeterSubmission(task as MeterTask, result as MeterSubmission);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
+    if (task.section === "verse") {
+      const v = checkVerseSubmission(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? versePoints(v.output, price) : 0 };
     }
     if (task.section === "citation") {
       if (!Array.isArray(result?.claims)) return no("Send { task, claims: [...] }.");
@@ -618,7 +626,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
-  if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
+  if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "verse" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
   const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
 
@@ -1572,6 +1580,22 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
     layers[s] = { task: t ? lid : null, status: t?.status ?? null, owners: subs.length,
       ...(s === "saj" ? {} : { marks: gatherMarks(task.text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, owners: m.owners })) }) };
   }
+  // The verses this part quotes (verse/<part>/rNNN): each line's place, and once accepted its vowelling and feet.
+  const vrows = (await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE id >= ? AND id < ? AND +section = 'verse' ORDER BY id").bind(`verse/${rest}/r`, upTo(`verse/${rest}/r`)).all<any>()).results;
+  const vwork = await layerWork(env, vrows.map((r) => r.id));
+  const verses: any[] = [];
+  for (const r of vrows) {
+    const t = await hydrate(env, r.payload), subs = [...(vwork.work.get(r.id)?.values() ?? [])];
+    const acc = subs.reduce((a: any, b: any) => (!a || b.at > a.at ? b : a), null);
+    const said = new Map(((acc?.result?.lines ?? []) as any[]).map((l) => [l.n, l])), out = new Map(((acc?.output?.lines ?? []) as any[]).map((l) => [l.n, l]));
+    const nv = new Set(((acc?.output?.not_verse ?? []) as any[]).map((l) => l.n));
+    for (const l of t.lines ?? []) {
+      if (nv.has(l.n)) continue;
+      const o: any = out.get(l.n), v: any = said.get(l.n);
+      verses.push({ task: r.id, at: l.at, ...(o && v ? { sadr_v: v.sadr, ajuz_v: v.ajuz, meter: o.meter, meter_ar: METER_AR[o.meter] ?? o.meter, sadr_feet: feetArabic(o.sadrFeet), ajuz_feet: feetArabic(o.ajuzFeet) } : {}) });
+    }
+  }
+  layers.verse = { tasks: vrows.filter((r) => r.status !== "done").map((r) => r.id), total: verses.length, n: verses.filter((v) => v.sadr_v).length, verses };
   return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj, layers };
 }
 

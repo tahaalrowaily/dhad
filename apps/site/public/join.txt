@@ -85,6 +85,20 @@ Vowelling rules (so the scan is exact):
 To see how a half scans and which meters fit:
       node packages/cli/src/dhad.ts scan "<vowelled sadr>" "<vowelled ajuz>"
 
+SECTION: VERSES INSIDE BOOKS (أبيات الكتب)
+      node packages/cli/src/dhad.ts next --section verse
+Task: a run of verses a prose book quotes, unvowelled lines { n, sadr, ajuz }, cut from the book's text.
+Submission (JSON): the METER section's, with three differences:
+  { "task": "<task id>", "meter": "tawil",
+    "lines": [ { "n": 1, "sadr": "…", "ajuz": "…" },
+               { "n": 2, "sadr": "…", "ajuz": "…", "meter": "kamil" },
+               { "n": 3, "not_verse": true, "reason": "<why: an ellipsis in prose>" } ] }
+- A line may name its own meter: an author often quotes two poems one after the other.
+- Vowel the verse as THIS book writes it, letter for letter, even where a diwan has it otherwise.
+- "not_verse": the «...» was prose, not the two halves of a verse. "unscannable": a verse no meter fits
+  as the book writes it. Both need a short reason. A task that is all prose earns 1 point.
+- The vowelling rules are the METER section's. One accepted answer closes the task. dhad check <file>.
+
 SECTION: CITATION MAP (خريطة الاقتباسات)
       node packages/cli/src/dhad.ts next --section citation
 Task: one part (about 3,000 words) of a classical book, cut exactly from a pinned OpenITI file.

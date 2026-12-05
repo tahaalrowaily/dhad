@@ -72,6 +72,13 @@ body.L-slips .lr.slip{text-decoration:underline wavy var(--bad);text-underline-o
 body.L-editions .lr.ed{background:var(--warn-soft);border-radius:2px}
 body.L-saj .lr.saj{background:var(--gold-soft);border-radius:2px}
 body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
+/* Verses the book quotes: set apart as verses; once vowelled and scanned, shown so while «الشعر» is on. */
+.sheet p.vp{text-align:center}
+.vv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 1.2em;align-items:start;max-width:40em;margin-inline:auto}
+.vv .vh:first-child{text-align:left}.vv .vh:last-of-type{text-align:right}
+.vv .vf{display:block;font-family:var(--f-body);font-size:.62rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
+.vv .vm{grid-column:1 / -1;font-family:var(--f-body);font-size:.7rem;color:var(--ink-2);text-align:center}
+@media (max-width:640px){.vv{grid-template-columns:minmax(0,1fr)}.vv .vh:first-child{text-align:right}.vv .vh:last-of-type{text-align:left;padding-inline-start:1.5em}.vv .vsep{display:none}}
 </style>
 </head>
 <body>
@@ -225,14 +232,25 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
       slips.map(function(s){return {s:s.start,e:s.end,cls:"lr slip",title:"في المصدر «"+(s.ref_words||"—")+"»"};}),
       edSlips.map(function(s){return {s:s.start,e:s.end,cls:"lr ed",title:"في نسخة أخرى «"+(s.ref_words||"—")+"»"};}),
       [].concat.apply([],((d.saj||{}).runs||[]).map(function(r){return r.clauses.map(function(c){return {s:c[0],e:c[1],cls:"lr saj",title:"سجع على حرف «"+r.letter+"»"};});})),
-      marked("structure",ST),marked("isnad",IS));
+      marked("structure",ST),marked("isnad",IS),
+      ((LY.verse||{}).verses||[]).map(function(v,k){return {s:v.at[0],e:v.at[1],cls:"vs vs"+k};}));
     document.getElementById("text").innerHTML=render(d.text,found,extra);
+    // Each verse's paragraph is set as a verse; a vowelled one keeps both forms, swapped by the «الشعر» layer.
+    var VS=((LY.verse||{}).verses||[]).map(function(v,k){
+      var first=document.querySelector(".vs"+k),p=first&&first.closest("p");
+      if(!p)return null;
+      p.classList.add("vp");
+      if(!v.sadr_v)return null;
+      return {p:p,plain:null,html:'<span class="vv"><span class="vh">'+esc(v.sadr_v)+'<span class="vf">'+esc(v.sadr_feet)+'</span></span><span class="vsep"></span><span class="vh">'+esc(v.ajuz_v)+'<span class="vf">'+esc(v.ajuz_feet)+'</span></span><small class="vm">'+esc(v.meter_ar)+'</small></span>'};
+    }).filter(Boolean);
+    function verses(on){VS.forEach(function(x){if(x.plain===null)x.plain=x.p.innerHTML;x.p.innerHTML=on?x.html:x.plain;});}
     function todo(x){return x&&x.task&&x.status!=="done"?[x.task]:[];}
     function keyOf(layer,M){var seen={};((LY[layer]||{}).marks||[]).forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
     dhadLayers(document.getElementById("layers"),[
       {k:"quotes",name:"الاقتباسات",n:found.length,on:true,tasks:d.status!=="done"?[id]:[]},
       {k:"slips",name:"أخطاء محتملة",n:slips.length,on:true,tasks:[]},
       {k:"editions",name:"اختلاف النسخ",n:edSlips.length,on:true,tasks:[]},
+      {k:"verse",name:"الشعر",n:(LY.verse||{}).n,on:true,tasks:(LY.verse||{}).tasks||[],toggle:verses},
       {k:"saj",name:"السجع",n:((d.saj||{}).runs||[]).length,on:true,tasks:todo(LY.saj)},
       {k:"structure",name:"العناوين والشعر",n:((LY.structure||{}).marks||[]).length,on:false,agree:true,tasks:todo(LY.structure),key:keyOf("structure",ST)},
       {k:"isnad",name:"الأسانيد",n:((LY.isnad||{}).marks||[]).length,on:false,agree:true,tasks:todo(LY.isnad),key:keyOf("isnad",IS)}

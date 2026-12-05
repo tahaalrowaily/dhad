@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from "
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, checkBioSubmission, morphFold, words, matchKey, checkSpellSubmission,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkVerseSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, checkBioSubmission, morphFold, words, matchKey, checkSpellSubmission,
   type MeterTask, type MeterSubmission,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -155,6 +155,7 @@ async function main() {
     if (!tfile) fail(`No task file for ${sub.task}. Run dhad next first, or pass --task <task.json>.`);
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);
     if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
+    if (task.section === "verse") return printVerdict(checkVerseSubmission(task, sub));
     if (task.section === "citation" || task.section === "evidence" || task.section === "gloss" || task.section === "proverb" || task.section === "oss") {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
@@ -235,7 +236,7 @@ async function main() {
       // The site chooses: one of the sections a newcomer can do well, among those with open tasks.
       const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
       const open = new Set<string>((stats?.tasks ?? []).filter((t: any) => t.status === "open" && t.n > 0).map((t: any) => t.section));
-      const easy = ["meter", "scan", "purpose", "names", "gloss", "proverb", "bio"].filter((s) => open.has(s));
+      const easy = ["meter", "verse", "scan", "purpose", "names", "gloss", "proverb", "bio"].filter((s) => open.has(s));
       section = easy.length ? easy[Math.floor(Math.random() * easy.length)] : "meter";
     }
     // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.

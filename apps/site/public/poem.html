@@ -35,6 +35,9 @@
 .feet{display:block;font-family:var(--f-body);font-size:.74rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
 .bayt.pending .half{color:var(--ink-2)}
 .why{grid-column:1 / -1;text-align:center;font-size:.8rem;color:var(--warn)}
+.why a{color:inherit}
+.why .said{display:block;opacity:.75;font-size:.72rem;overflow-wrap:anywhere}
+.why.ok{color:var(--ok)}
 .irab.gl p{margin:2px 0}.irab{grid-column:1 / -1;font-size:.82rem;color:var(--ink-2);margin-top:4px}.irab summary{cursor:pointer;color:var(--lapis);text-align:center}.irab ul{margin:6px 0 0;padding-inline-start:1.2em;columns:2 16em}
 .part-note{text-align:center;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px;margin:10px 0}
 body:not(.L-feet) .feet{display:none}
@@ -149,7 +152,15 @@ body:not(.L-gloss) .irab.gl{display:none}
         '<div class="half h2">'+words(l,"ajuz")+(l.ajuz_feet?'<span class="feet">'+esc(l.ajuz_feet)+'</span>':'')+'</div>'+
         (l.glosses&&l.glosses.length?'<div class="irab gl">'+l.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+
         (l.irab?'<div class="irab parse"><ul>'+l.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>':'')+
-        (l.unscannable?'<p class="why">تعذّر وزنه كما ورد في الطبعة: '+esc(l.reason)+'</p>':'')+
+        // A line no meter fits as the edition has it: most often a slip of the edition. Its GitHub issue, where a
+        // reading can be proposed; the agent's own words below, in the language it wrote them.
+        (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. '+
+          '<a href="https://github.com/tahaalrowaily/dhad/issues?q='+encodeURIComponent('is:issue label:text "'+d.id+'"')+'">المسألة على GitHub</a>'+
+          '<bdi class="said" dir="auto">'+esc(l.reason)+'</bdi></p>':'')+
+        // An approved reading of the line: the edition's word, and why the reading replaces it.
+        (l.readings?l.readings.map(function(x){return '<p class="why ok">في الطبعة «'+esc(x.edition||"")+'»، والقراءة المعتمدة: «'+esc(x.ajuz||x.sadr||"")+'»'+(l.read?'، وعليها التشكيل':'، ولم يُشكَّل عليها بعد')+'.'+
+          '<span class="said">'+esc(x.why)+'</span></p>';}).join(""):'')+
+        (l.mudawwar?'<p class="why ok">بيت مدوَّر: تمتد كلمة من الشطر الأول إلى الثاني، فوُزن البيت كله.</p>':'')+
       '</div>';
     });
     html+='</div></div></section><div id="pg-poem"></div></div>';

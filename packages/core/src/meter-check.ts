@@ -4,7 +4,7 @@ import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, METER_BY_KEY } from "./meters.ts";
 
-export const METER_CHECKER_VERSION = "meter-0.4.3"; // 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ)
+export const METER_CHECKER_VERSION = "meter-0.5.0"; // 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
 
 /** A meter task: one poem, its unvowelled lines cut from the pinned source. */
 export interface MeterTask {
@@ -12,7 +12,37 @@ export interface MeterTask {
   section: "meter";
   poem: { title?: string; poet?: string };
   source: { repo: string; commit: string; path: string };
-  lines: { n: number; sadr: string; ajuz: string }[];
+  lines: { n: number; sadr: string; ajuz: string; readings?: Reading[] }[];
+}
+
+/**
+ * An approved reading of a line where the edition has a typing slip, with the evidence for it (another
+ * edition, the meter and the sense): a vowelled line may follow the edition's letters or the reading's.
+ */
+export interface Reading { n: number; sadr?: string; ajuz?: string; edition?: string; why: string; issue?: number }
+
+/** The task with each line's approved readings attached (readings: task id → its readings). */
+export function withReadings<T extends { id: string; lines: { n: number }[] }>(task: T, readings: Record<string, Reading[]>): T {
+  const rs = readings[task.id];
+  if (!rs?.length) return task;
+  return { ...task, lines: task.lines.map((l) => { const mine = rs.filter((r) => r.n === l.n); return mine.length ? { ...l, readings: mine } : l; }) };
+}
+
+/**
+ * The scan of a line whose halves do not stand alone (التدوير: a word runs from the first half into the
+ * second, and the edition cuts it there): the line is scanned whole, and the cut between the halves may fall
+ * wherever the meter allows it.
+ */
+function matchWhole(sadr: string, ajuz: string, meter: string) {
+  for (const sep of [" ", ""]) {
+    const w = scanHemistich(sadr.trimEnd() + sep + ajuz.trimStart());
+    if (w.errors.length) continue;
+    for (let k = 1; k < w.units.length; k++) {
+      const m = matchLine(w.units.slice(0, k), w.units.slice(k), meter);
+      if (m) return m;
+    }
+  }
+  return null;
 }
 
 export interface MeterLineResult {
@@ -58,7 +88,7 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
   if (!Array.isArray(sub.lines) || !sub.lines.length)
     return reject('Send { task, meter, lines: [{ n, sadr, ajuz }] }: every line vowelled, or { n, unscannable: true, reason } for a line no meter fits.');
   const byN = new Map(sub.lines.map((l) => [l.n, l]));
-  const scanned: { n: number; sadrFeet: string[]; ajuzFeet: string[]; form: string; musarra: boolean }[] = [];
+  const scanned: { n: number; sadrFeet: string[]; ajuzFeet: string[]; form: string; musarra: boolean; mudawwar?: boolean; reading?: number }[] = [];
   const unscannable: { n: number; reason: string }[] = [];
   const rhymes = new Map<string, number[]>();
 
@@ -74,15 +104,21 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
     }
     if (!sub.meter) return reject("the submission names no meter");
     if (!r.sadr || !r.ajuz) return reject(`line ${line.n}: both halves are needed`);
-    if (lettersKey(r.sadr) !== lettersKey(line.sadr)) return reject(`line ${line.n}: the letters of the first half differ from the source`);
-    if (lettersKey(r.ajuz) !== lettersKey(line.ajuz)) return reject(`line ${line.n}: the letters of the second half differ from the source`);
+    // The edition's letters, or those of an approved reading of the line.
+    const texts = [line, ...(line.readings ?? []).map((x) => ({ sadr: x.sadr ?? line.sadr, ajuz: x.ajuz ?? line.ajuz }))];
+    const reading = texts.findIndex((t) => lettersKey(r.sadr!) === lettersKey(t.sadr) && lettersKey(r.ajuz!) === lettersKey(t.ajuz));
+    if (reading < 0) {
+      if (!texts.some((t) => lettersKey(r.sadr!) === lettersKey(t.sadr))) return reject(`line ${line.n}: the letters of the first half differ from the source`);
+      return reject(`line ${line.n}: the letters of the second half differ from the source`);
+    }
     const s = scanHemistich(r.sadr);
     const a = scanHemistich(r.ajuz);
     const e = s.errors[0] ?? a.errors[0];
-    if (e) return reject(`line ${line.n}: ${e.message} (letter «${e.letter}» at ${e.pos})`);
-    const m = matchLine(s.units, a.units, sub.meter);
+    let m = e ? null : matchLine(s.units, a.units, sub.meter), mudawwar = false;
+    if (!m && (m = matchWhole(r.sadr, r.ajuz, sub.meter))) mudawwar = true;
+    if (!m && e) return reject(`line ${line.n}: ${e.message} (letter «${e.letter}» at ${e.pos})`);
     if (!m) return reject(`line ${line.n} does not fit ${METER_BY_KEY[sub.meter].ar} (${s.units} / ${a.units})`);
-    scanned.push({ n: line.n, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet, form: m.form, musarra: m.musarra });
+    scanned.push({ n: line.n, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet, form: m.form, musarra: m.musarra, ...(mudawwar ? { mudawwar } : {}), ...(reading ? { reading } : {}) });
     const rv = rawiy(r.ajuz);
     rhymes.set(rv, [...(rhymes.get(rv) ?? []), line.n]);
   }

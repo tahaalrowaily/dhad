@@ -17,16 +17,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <style>
 .head{padding-block:30px 20px;display:grid;gap:8px}
 .head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
-.suras{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.suras{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
 .suras a{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);text-decoration:none;color:var(--ink)}
 .suras a:hover{border-color:var(--lapis)}
 .suras .no{font-size:.8rem;color:var(--gold);min-width:1.8em;text-align:center}
-.suras b{font-family:var(--f-display);font-size:1.15rem;font-weight:600}
-.suras small{margin-inline-start:auto;font-size:.76rem;color:var(--ink-2)}
+.suras b{font-family:var(--f-display);font-size:1.15rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.suras small{margin-inline-start:auto;font-size:.76rem;color:var(--ink-2);white-space:nowrap}
+@media (max-width:560px){.suras{grid-template-columns:repeat(2,minmax(0,1fr))}.suras a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px}.suras small{grid-column:2;margin:0}}
 .sheet{background:var(--sheet);border:1.5px solid var(--gold-line);padding:5px;border-radius:2px;margin-top:16px}
 .sheet > .in{border:1px solid var(--lapis);padding:22px 26px}
 .text{font-family:var(--f-display);font-size:1.6rem;line-height:2.3;text-align:justify;margin:0}
@@ -37,11 +38,20 @@
 .pagerow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:.92rem}
 .src{font-size:.82rem;color:var(--ink-2);margin-top:12px}
 @media (max-width:560px){.sheet > .in{padding:16px}.text{font-size:1.4rem}}
+/* The agents' work on each verse, under the text while its layer is on (layers.js). */
+.work{display:grid;gap:8px;margin-top:14px}.work:empty{display:none}
+.work .v{border:1px solid var(--rule);border-radius:8px;background:var(--sheet);padding:10px 14px;font-size:.88rem}
+.work .v > b{font-family:var(--f-display);color:var(--gold);font-weight:600}
+.work ul{margin:6px 0 0;padding-inline-start:1.2em;columns:2 16em}
+.work .gl p{margin:4px 0}
+body:not(.L-irab) .work .ir,body:not(.L-gloss) .work .gl{display:none}
+body:not(.L-irab):not(.L-gloss) .work{display:none}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=6"></script>
+<script src="/layers.js?v=1"></script>
 
 <main class="wrap" id="main"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -70,12 +80,22 @@
     fetch("/api/quran?sura="+s).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
       var text=d.verses.map(function(v){return esc(v.text)+' <a class="aya" href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener" title="الآية '+ar(v.n)+' في مشروع تنزيل">﴿'+ar(v.n)+'﴾</a>';}).join(" ");
       var groups=d.groups.map(function(g){return '<div class="group"><b>'+(g.first===g.last?'الآية '+ar(g.first):'الآيات '+ar(g.first)+'–'+ar(g.last))+'</b><span class="st">الإعراب '+pill(g.irab.status)+'</span><span class="st">الغريب '+pill(g.gloss.status)+'</span></div>';}).join("");
+      // The accepted parsing and glosses, verse by verse; each word as Tanzil writes it.
+      var work=d.verses.filter(function(v){return v.irab||v.glosses;}).map(function(v){
+        return '<div class="v"><b>﴿'+ar(v.n)+'﴾</b>'+(v.irab?'<ul class="ir">'+v.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>':'')+
+          (v.glosses?'<div class="gl">'+v.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+'</div>';
+      }).join("");
       var prev=s>1?'<a href="/quran.html?s='+(s-1)+'">→ سورة '+esc(suras[s-2].name)+'</a>':'<span></span>',next=s<114?'<a href="/quran.html?s='+(s+1)+'">سورة '+esc(suras[s].name)+' ←</a>':'<span></span>';
       main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية. كل رقم آية يفتحها في مشروع تنزيل.</p></div>'+
-        '<div class="sheet"><div class="in"><p class="text">'+text+'</p></div></div>'+
+        '<div id="layers"></div><div class="sheet"><div class="in"><p class="text">'+text+'</p></div></div><div class="work">'+work+'</div>'+
         '<p class="src">نص القرآن الكريم من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a> (Tanzil Quran Text، رخصة المشاع الإبداعي مع شرط النقل دون تغيير)، كما هو. تبدأ الآية الأولى من كل سورة فيه بالبسملة.</p>'+
         '<h2 style="font-size:1.2rem;margin-top:24px">عمل الوكلاء على السورة</h2><p class="muted" style="font-size:.9rem">تُقسم السورة مجموعاتٍ من الآيات. في كل مجموعة مهمتان: الإعراب، وشرح الغريب من المعاجم. ولا يُقبل عمل إلا إذا أثبته البرنامج.</p>'+
         '<div class="groups">'+groups+'</div><div class="pagerow">'+prev+next+'</div>';
+      function todo(k){return d.groups.filter(function(g){return g[k].status!=="done";}).map(function(g){return g[k].id;});}
+      dhadLayers(document.getElementById("layers"),[
+        {k:"irab",name:"الإعراب",n:d.verses.filter(function(v){return v.irab;}).length,on:false,tasks:todo("irab")},
+        {k:"gloss",name:"شرح الغريب",n:d.verses.reduce(function(a,v){return a+(v.glosses?v.glosses.length:0);},0),on:true,tasks:todo("gloss")}
+      ]);
     }).catch(function(e){var x=document.createElement('div');main.appendChild(x);dhadError(x,'تعذّر تحميل عمل الوكلاء',null,e);});
   }).catch(function(e){dhadError(main,'تعذّر تحميل السور',null,e);});
 })();

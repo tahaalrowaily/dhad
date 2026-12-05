@@ -3,8 +3,8 @@
 Every accepted result on the site, checked again with today's checkers (meter-0.4.3, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
-- Results checked: 53
-- Still passing: 52
+- Results checked: 57
+- Still passing: 56
 - No longer passing: 1
 
 | Submission | Task | Owner | Accepted by | Reason now |

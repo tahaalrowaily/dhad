@@ -146,7 +146,11 @@ export function narratorOf(id: string, entry: string): Narrator {
     if (/^(الملقب|لقبه|يلقب|ويلقب|ويقال|المعروف|يعرف|ويعرف)$/.test(ws[i]) && ws[i + 1]) nick.push(ws[i + 1] === "له" || ws[i + 1] === "ب" ? ws[i + 2] ?? "" : ws[i + 1]);
     if (/^(ابو|ام)$/.test(ws[i]) && ws[i + 1] && i > 0) kunya.push(ws[i] + " " + ws[i + 1]);
   }
-  return { id, name: entry.trim().split(/\s+/).slice(0, 12).join(" "), key: ws.join(" "), nick: nick.filter(Boolean), kunya, codes: r.books, tabaqa: generationOf(entry), death: r.death };
+  // Where readTaqrib found no generation it left the year as written («مات سنة خمس وعشرين»); Ibn Hajar's rule by
+  // the generation read here gives the century (الزهري, «من رءوس الطبقة الرابعة»: 125).
+  const tabaqa = generationOf(entry);
+  const death = r.death !== null && r.tabaqa === null && tabaqa !== null && r.death < 100 ? r.death + (tabaqa <= 2 ? 0 : tabaqa <= 8 ? 100 : 200) : r.death;
+  return { id, name: entry.trim().split(/\s+/).slice(0, 12).join(" "), key: ws.join(" "), nick: nick.filter(Boolean), kunya, codes: r.books, tabaqa, death };
 }
 
 /** A name's «بن» chain as first names: «يحيى بن سعيد الأنصاري» → [يحيي، سعيد]. A first part of more than three words
@@ -168,7 +172,7 @@ const KNOWN_AS: Record<string, string> = {
   "ابن المنكدر": "6327", "بن المنكدر": "6327", "ابن عون": "3519", "بن عون": "3519", الاعرج: "4033", "ابو الزناد": "3302", "ابي الزناد": "3302",
   "ابو الزبير": "6291", "ابي الزبير": "6291", "ابو سعيد الخدري": "2253", "ابي سعيد الخدري": "2253", "ابو سعيد": "2253", "ابي سعيد": "2253",
   "ابو اسحاق": "5065", "ابي اسحاق": "5065", "ابو بكر": "3467", "ابي بكر": "3467", "ابو بكر الصديق": "3467", الشعبي: "3092",
-  مالك: "6425", نافع: "7086", انس: "0565", انسا: "0565", ايوب: "0605", معمر: "6809", "ابو هريره": "8426", "ابي هريره": "8426", "ابن عليه": "0416", "بن عليه": "0416", "ابن المسيب": "2396", "بن المسيب": "2396", قتاده: "5518", مجاهد: "6481", "ابو عوانه": "7407", "ابي عوانه": "7407",
+  مالك: "6425", نافع: "7086", عائشه: "8633", انس: "0565", انسا: "0565", ايوب: "0605", معمر: "6809", "ابو هريره": "8426", "ابي هريره": "8426", "ابن عليه": "0416", "بن عليه": "0416", "ابن المسيب": "2396", "بن المسيب": "2396", قتاده: "5518", مجاهد: "6481", "ابو عوانه": "7407", "ابي عوانه": "7407",
 };
 const FIRSTS = new WeakMap<Narrator[], Set<string>>();
 /** The first words of the index's names (one word each: يونس، معمر، إسماعيل), for splitting «و»-joined men. */

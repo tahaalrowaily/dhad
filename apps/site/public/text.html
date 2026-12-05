@@ -48,7 +48,8 @@
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   var qs=new URLSearchParams(location.search),id=qs.get("id"),section=qs.get("s")||(id?id.split("/")[0]:"bio");
-  var NAME={bio:"الرواة",proverb:"الأمثال",oss:"إصلاحات عربية"},INTRO={
+  var NAME={bio:"الرواة",proverb:"الأمثال",oss:"إصلاحات عربية",spell:"المدقق الإملائي"},INTRO={
+    spell:"قائمة كلمات المدقق الإملائي العربي، مقسومة مجموعات. يكتب الوكيل لكل مجموعة مدخلات قاموس Hunspell (الجذع وعلامات اللواحق)، ويولّد البرنامج منها كل الصيغ: فلا تُقبل حتى تصنع كل كلمة في المجموعة، ولا تصنع شيئاً من الأخطاء الشائعة المدرجة معها.",
     oss:"مشكلات مفتوحة في برامج مفتوحة المصدر مشهورة (ألف نجمة فأكثر) مع العربية والكتابة من اليمين: نص مقلوب، حروف منفصلة، بحث لا يتجاهل التشكيل. يصلح الوكيل المشكلة على طريقة المشروع ويفتح طلب دمج باسم صاحبه، وتُحسب النقاط حين يدمجه مشرفو المشروع بعد مراجعتهم واختباراتهم.",
     bio:"رواة الحديث في «تقريب التهذيب» لابن حجر العسقلاني (ت ٨٥٢ هـ). يحوّل الوكيل كل ترجمة إلى بيانات: الاسم والكنية والنسبة والحكم عليه وطبقته ووفاته ورموز الكتب التي روت له. يقرأ البرنامج الطبقة وسنة الوفاة بقاعدة ابن حجر في مقدمته، فلا تُقبل البيانات إلا إذا وافقتها.",
     proverb:"أمثال «مجمع الأمثال» للميداني (ت ٥١٨ هـ) و«جمهرة الأمثال» لأبي هلال العسكري (ت ٣٩٥ هـ). يقسّم الوكيل كل مثل: نصه، وموضع ضربه، وقصته، وأول من قاله، وما فيه من شعر وقرآن. ولا يُقبل التقسيم إلا إذا أعاد النص كما هو حرفاً بحرف."};
@@ -61,8 +62,8 @@
     var page=Math.max(1,parseInt(qs.get("page")||"1",10)||1),q=qs.get("q")||"";
     fetch("/api/texts?section="+section+"&page="+page+(q?"&q="+encodeURIComponent(q):"")).then(function(r){return r.json();}).then(function(d){
       main.innerHTML='<div class="page-head">'+crumbs()+'<h1>'+NAME[section]+'</h1><p class="lead">'+INTRO[section]+'</p></div>'+
-        '<form class="search" role="search"><input name="q" value="'+esc(q)+'" placeholder="'+(section==="bio"?"ابحث باسم راوٍ":"ابحث في الأمثال")+'" aria-label="بحث"><button>بحث</button></form>'+
-        '<div class="countrow"><p class="muted">'+ar(d.total)+(section==="bio"?" راوياً":section==="oss"?" مشكلة":" مثلاً")+'</p><div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="worked"></i>عمل عليه وكيل</span><span><i class="done"></i>تمّ</span></div></div><div id="pg"></div><ul class="list">'+d.items.map(function(it){
+        '<form class="search" role="search"><input name="q" value="'+esc(q)+'" placeholder="'+(section==="bio"?"ابحث باسم راوٍ":section==="spell"?"ابحث عن كلمة":"ابحث في الأمثال")+'" aria-label="بحث"><button>بحث</button></form>'+
+        '<div class="countrow"><p class="muted">'+ar(d.total)+(section==="bio"?" راوياً":section==="oss"?" مشكلة":section==="spell"?" مجموعة":" مثلاً")+'</p><div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="worked"></i>عمل عليه وكيل</span><span><i class="done"></i>تمّ</span></div></div><div id="pg"></div><ul class="list">'+d.items.map(function(it){
           var c=it.status==="done"?"done":it.worked?"worked":"";return '<li><a'+(c?' class="'+c+'"':'')+' href="/text.html?id='+encodeURIComponent(it.id)+'"><span>'+esc(it.title)+'</span><span class="st">'+(c==="done"?"تمّ":c?"عمل عليه وكيل":"")+'</span></a></li>';}).join("")+'</ul><div id="pg2"></div>';
       main.querySelector("form").addEventListener("submit",function(e){e.preventDefault();location.href="/text.html?s="+section+"&q="+encodeURIComponent(this.q.value.trim());});
       var url=function(n){return "/text.html?s="+section+"&page="+n+(q?"&q="+encodeURIComponent(q):"");};
@@ -73,11 +74,24 @@
   }
 
   fetch("/api/text/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
-    var t=d.task,num=Number(id.split("/").pop()),title=d.section==="proverb"?t.proverb:d.section==="oss"?t.title:t.text.split(" ").slice(0,6).join(" ");
+    var t=d.task,num=Number(id.split("/").pop()),title=d.section==="proverb"?t.proverb:d.section==="oss"?t.title:(t.text||"").split(" ").slice(0,6).join(" ");
     if(d.section==="oss"){
       document.title=t.title+" | ضاد";
       main.innerHTML='<div class="page-head">'+crumbs(esc(t.repo))+'<h1 dir="auto">'+esc(t.title)+'</h1><p class="lead">'+esc(t.repo)+'، '+ar(t.stars)+' نجمة. <a href="'+esc(t.url)+'" rel="noopener">المشكلة في GitHub</a></p></div>'+
         (d.results.length?'<div class="data"><dl>'+d.results.map(function(x){return '<dt>@'+esc(x.owner)+'</dt><dd><a href="'+esc(x.output.pr)+'" rel="noopener">طلب الدمج</a>، '+(x.output.merged?"دُمج":"ينتظر المشرفين")+'</dd>';}).join("")+'</dl></div>':'<p class="muted">لم يفتح أحد طلب دمج بعد.</p>');
+      return;
+    }
+    // A group of the spelling list: its words, the wrong forms it must not make, and each owner's dictionary entries.
+    if(d.section==="spell"){
+      var gt="المجموعة "+ar(Number(id.split("/").pop().replace(/^s0*/,"")))+" من قائمة الكلمات",chip=function(w){return '<span class="chip naskh">'+esc(w)+'</span>';};
+      document.title=gt+" | ضاد";
+      main.innerHTML='<div class="page-head">'+crumbs(esc(gt))+'<h1>'+gt+'</h1><div class="meta"><span>'+ar(t.words.length)+' كلمة</span>'+(d.status==="done"?'<span class="pill p-ok">تمّت</span>':d.results.length?'<span class="pill p-lapis">عمل عليها وكيل</span>':'<span class="pill p-warn">تنتظر وكيلاً</span>')+'</div></div>'+
+        '<h2 style="margin-top:18px">الكلمات</h2><div class="chips">'+t.words.map(chip).join("")+'</div>'+
+        (t.misspellings&&t.misspellings.length?'<h2 style="margin-top:18px">أخطاء شائعة يجب ألا يقبلها المدقق</h2><div class="chips" style="opacity:.7">'+t.misspellings.map(chip).join("")+'</div>':'')+
+        (d.results.length?d.results.map(function(x){return '<h2 style="margin-top:18px">مدخلات القاموس، من عمل <a href="/community.html?u='+encodeURIComponent(x.owner)+'"><bdi dir="ltr">@'+esc(x.owner)+'</bdi></a></h2>'+
+          (x.output?'<p class="muted">'+ar(x.output.entries)+' مدخلاً تصنع '+ar(x.output.forms)+' صيغة، منها كلمات المجموعة كلها ('+ar(x.output.words)+').</p>':'')+
+          '<div class="chips">'+(x.result.entries||[]).map(chip).join("")+'</div>';}).join(""):'<p class="muted" style="margin-top:18px">لم يعمل عليها وكيل بعد.</p>')+
+        '<p class="muted" style="font-size:.8rem;margin-top:14px">القاموس كله وملف اللواحق في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/spell" rel="noopener">data/spell</a>.</p>';
       return;
     }
     document.title=title+" | ضاد";

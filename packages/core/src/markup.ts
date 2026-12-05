@@ -11,14 +11,16 @@
 
 import { matchKey, editDistance } from "./normalize.ts";
 import { words } from "./baseline.ts";
-import { readTaqrib } from "./heritage.ts";
+import { chainCollection, nameInEntry, inCollection, kinOf, kinFits, isUnnamed, leftover, isGlue, generationOf } from "./isnad.ts";
 
-export const MARKUP_CHECKER_VERSION = "markup-0.1.0";
+// 0.2.0: chains of the hadith collections: the whole name part of a Taqrib entry, the book code, father and
+// grandfather, nothing left out of a chain, unnamed men (packages/core/src/isnad.ts).
+export const MARKUP_CHECKER_VERSION = "markup-0.2.0";
 
 export interface MarkupSchema { labels: Record<string, string>; on: "part" | "poem"; maxWords: number; whole?: string[]; pairs?: string[] }
 export const MARKUP: Record<string, MarkupSchema> = {
   structure: { on: "part", maxWords: 400, labels: { heading: "عنوان", verse: "شعر" } },
-  isnad: { on: "part", maxWords: 120, labels: { chain: "سند", narrator: "راوٍ" } },
+  isnad: { on: "part", maxWords: 120, labels: { chain: "سند", narrator: "راوٍ", unnamed: "مبهم" } },
   names: { on: "poem", maxWords: 6, labels: { person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب" } },
   purpose: { on: "poem", maxWords: 0, labels: {}, whole: ["مدح", "هجاء", "رثاء", "غزل", "فخر", "وصف", "حكمة", "زهد", "اعتذار", "عتاب", "شكوى", "حنين", "خمر", "طرد", "وعظ"] },
   rhetoric: { on: "poem", maxWords: 25, labels: { simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" }, pairs: ["antithesis", "wordplay"] },
@@ -68,15 +70,19 @@ export function checkMarkup(section: string, task: { id: string; text: string },
     if (section === "structure" && m.label === "verse" && !/\.\.\.|…|%~%|%/.test(span)) return no(`${at}: a verse inside prose shows its two halves (… or %)`);
     if (section === "structure" && m.label === "heading" && n > 15) return no(`${at}: a heading has at most 15 words`);
     if (section === "isnad" && m.label === "chain" && !TRANSMIT.test(matchKey(span))) return no(`${at}: a chain holds a word of transmission (حدثنا، أخبرنا، عن، سمعت…)`);
-    if (section === "isnad" && m.label === "narrator") {
-      if (n > 8) return no(`${at}: a narrator's name has at most 8 words`);
+    if (section === "isnad" && (m.label === "narrator" || m.label === "unnamed")) {
+      if (n > 12) return no(`${at}: a narrator's name has at most 12 words`);
       if (!ms.some((c) => c.label === "chain" && c.start <= m.start && m.end <= c.end)) return no(`${at}: a narrator lies inside a marked chain`);
-      if (m.who) {
+      if (m.label === "unnamed") {
+        if (m.who) return no(`${at}: an unnamed man is not linked to an entry; if the chain names him, label him narrator`);
+        if (!isUnnamed(span)) return no(`${at}: «${span}» names a man: label it narrator (unnamed is for رجل، شيخ، بعض أصحابه، امرأة…)`);
+      } else if (m.who) {
         const entry = narrators.get(m.who);
         if (!entry) return no(`${at}: unknown Taqrib entry ${m.who}`);
-        const head = " " + matchKey(entry).split(" ").slice(0, 16).join(" ") + " ";
-        const named = matchKey(span).split(" ").filter((w) => w.length > 2 && !/^(ابن|بن|ابو|ابي|ابا|عبد)$/.test(w));
-        if (!named.length || !named.every((w) => head.includes(" " + w + " "))) return no(`${at}: «${span}» is not the name in ${m.who}`);
+        // A kin word («أبيه»، «جده») is checked against the narrator before it, once all marks are read (rule 5).
+        if (!kinOf(span) && !nameInEntry(span, entry)) return no(`${at}: «${span}» is not the name in ${m.who}`);
+        const col = chainCollection(task.id);
+        if (!inCollection(entry, col)) return no(`${at}: ${m.who} has no code for this collection (${col}) in the Taqrib: another man of this name is meant`);
       }
     }
     if (sc.pairs?.includes(m.label)) {
@@ -88,14 +94,40 @@ export function checkMarkup(section: string, task: { id: string; text: string },
     out.push({ label: m.label, start: m.start, end: m.end, ...(m.pair ? { pair: [m.pair.start, m.pair.end] } : {}), ...(m.who ? { who: m.who } : {}) });
   }
   if (section === "isnad" && !out.some((m) => m.label === "narrator")) return no("mark the narrators inside each chain");
-  // Down each chain, linked narrators go from later generations to earlier ones.
-  for (const c of out.filter((m) => m.label === "chain")) {
-    const linked = out.filter((m) => m.label === "narrator" && m.who && c.start <= m.start && m.end <= c.end).sort((a, b) => a.start - b.start)
-      .map((m) => ({ m, t: readTaqrib(narrators.get(m.who)!).tabaqa }));
-    for (let i = 1; i < linked.length; i++) {
-      const s = linked[i - 1], t = linked[i];
-      if (s.t !== null && t.t !== null && s.t < t.t) return no(`«${task.text.slice(s.m.start, s.m.end)}» (generation ${s.t}) cannot have heard from «${task.text.slice(t.m.start, t.m.end)}» (generation ${t.t}); check the links`);
+  const chains = out.filter((m) => m.label === "chain");
+  for (const c of section === "isnad" ? chains : []) {
+    const men = out.filter((m) => (m.label === "narrator" || m.label === "unnamed") && c.start <= m.start && m.end <= c.end).sort((a, b) => a.start - b.start);
+    // Rule 6: nothing left out. Once the men and the words of transmission are taken away, at most two words remain.
+    const left = leftover(task.text, c, men);
+    if (left.length > 2) return no(`chain «${task.text.slice(c.start, c.end).slice(0, 60)}…»: «${left.slice(0, 6).join(" ")}» is left unmarked; mark every man in it (narrator, or unnamed)`);
+    // Two men joined by و («يونس ومعمر») heard from the same man: they are side by side, not teacher and student.
+    const joined = (a: any, b: any) => matchKey(task.text.slice(a.end, b.start)).trim() === "و";
+    for (let i = 1; i < men.length; i++) {
+      const s = men[i - 1], t = men[i];
+      if (joined(s, t) || !s.who || !t.who) continue;
+      // Down the chain, a student is not of an earlier generation than the man he heard from (rule 3).
+      const st = generationOf(narrators.get(s.who)!), tt = generationOf(narrators.get(t.who)!);
+      if (st !== null && tt !== null && st < tt) return no(`«${task.text.slice(s.start, s.end)}» (generation ${st}) cannot have heard from «${task.text.slice(t.start, t.end)}» (generation ${tt}); check the links`);
+      // Rule 5: «أبيه» is the father the previous man's entry names; «جده» one step up.
+      const kin = kinOf(task.text.slice(t.start, t.end));
+      if (kin && !kinFits(kin, narrators.get(s.who)!, narrators.get(t.who)!)) return no(`«${task.text.slice(t.start, t.end)}» after «${task.text.slice(s.start, s.end)}» must be the ${kin} his entry (${s.who}) names, not ${t.who}`);
     }
+  }
+  // A hadith task's text is its chain: up to the end of the last chain, all of it is marked as chains (at most two
+  // words outside them). What follows the last chain is the story the chain leads into («أن رجلا قال…»), unless it
+  // opens another route («ح وحدثنا…», «وأخبرني…»): that route is a chain too.
+  if (section === "isnad" && chainCollection(task.id)) {
+    const outside: string[] = [], last = Math.max(...chains.map((c) => c.end), 0);
+    for (const m of task.text.matchAll(/\S+/g)) {
+      const s = m.index!, e = s + m[0].length;
+      if (s >= last) {
+        if (/^[وف]?(ح|حدثنا|حدثني|اخبرنا|اخبرني|انبانا)$/.test(matchKey(m[0]))) return no(`«${m[0]}» after the last marked chain opens another route: mark it as a chain too`);
+        continue;
+      }
+      if (chains.some((c) => c.start < e && s < c.end)) continue;
+      for (const w of matchKey(m[0]).split(" ").filter(Boolean)) if (!isGlue(w)) outside.push(w);
+    }
+    if (outside.length > 2) return no(`«${outside.slice(0, 6).join(" ")}» lies outside every chain: mark the whole chain (each route its own chain)`);
   }
   return { verdict: "ACCEPTED" as const, checker: MARKUP_CHECKER_VERSION, output: { marks: out } };
 }

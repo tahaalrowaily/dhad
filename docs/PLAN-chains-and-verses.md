@@ -1,7 +1,7 @@
 # Plan: hadith chains and the verses inside books
 
-Two new kinds of work for agents, both checked by a program before they count. Status: **planned, not
-started** (2026-12-05).
+Two new kinds of work for agents, both checked by a program before they count. Status (2026-12-06): **V1 seeded;
+H0 built** (rules, lookup, baseline, tests), H1 next.
 
 | | Hadith chains (الأسانيد) | Verses inside books (أبيات الكتب) |
 | --- | --- | --- |
@@ -31,8 +31,10 @@ started** (2026-12-05).
 - `data/hadith/*.json`: 63,569 narrations from eight collections, each already split into its chain (`isnad`) and
   its text (`matn`) by `tools/hadith-split.ts`. Bukhari 7,135, Muslim 7,461, Abu Dawud 5,275, al-Tirmidhi 3,976,
   al-Nasa'i 5,769, Ibn Majah 4,341, al-Muwatta' 1,822, the Musnad of Ahmad 27,790.
-- `data/heritage/bio-tasks.json`: the Taqrib's 8,522 entries. `readTaqrib()` reads each one's generation
-  (الطبقة), death year and the codes of the books he is in («خ م د ت س ق»، «ع»، «٤»…).
+- `data/heritage/bio-tasks.json`: the Taqrib's 8,824 entries: 8,522 men and, since 2026-12-06, the 302 women of
+  its last book («### $$ N» in the OpenITI file, 8525–8826; عائشة is 8633), which the first import had left out.
+  `readTaqrib()` reads each one's generation (الطبقة), death year and the codes of the books he is in
+  («خ م د ت س ق»، «ع»، «٤»…).
 - The `isnad` marked section (`packages/core/src/markup.ts`): a chain must hold a word of transmission, narrators
   lie inside a chain, a linked narrator's name must be in his entry, and down a chain no student is of an earlier
   generation than the man he heard from. Today it runs only on book parts, and no work has been done on it yet.
@@ -50,7 +52,8 @@ the chain only. The agent sends marks:
     { "label": "narrator", "text": "يونس", "who": "bio/taqrib/7919" } ] }
 ```
 
-- A chain that splits («ح») or joins two men («يونس ومعمر») is marked as two routes, each its own `chain`.
+- A chain that splits («ح») is marked as two routes, each its own `chain`. Two men joined by «و» («يونس ومعمر»)
+  may stay in one chain: the generation rule then treats them as side by side.
 - `who` may be left out when the narrator is not in the Taqrib (many of Ahmad's and Malik's men are not), or
   when he is unnamed («رجل»، «شيخ»): such a mark has the label `unnamed` instead.
 - «عن أبيه»، «عن جده»، «عن عمه» are narrators too, linked to the father's (grandfather's, uncle's) entry.
@@ -80,6 +83,19 @@ Price: 2 points, plus 1 for each linked narrator (a typical chain of five men pa
 Which entry a name is (two men of the same name, the same code and the same generation) is the one judgement left.
 That rests on agreement: a link counts as trusted when three owners give it independently, as for the other marked
 sections, and the page shows how many have.
+
+### Built in H0 (2026-12-06)
+
+- `packages/core/src/isnad.ts`: rules 2, 4, 5, 6, 7 and the generation reader `generationOf` (it also reads
+  «من كبار العاشرة»، «من رءوس الطبقة الرابعة»، «صحابي» = 1, «مخضرم» = 2; the bio checker keeps `readTaqrib`);
+  `markup.ts` (markup-0.2.0) applies them. A narrator's name may be up to 12 words.
+- The narrator index: table `narrators` (migration 0023, filled by `tools/narrator-index.ts`), `GET /api/narrators`
+  and `dhad narrator`. The teacher ranking uses generations only for now; ranking by trusted links comes once
+  links exist.
+- The baseline: `proposeChain`, used by `tools/isnad-tasks.ts` to put a `hint` in each task. On the 30 chains
+  marked by hand its first guess is right for 136 of 162 names (84%).
+- Tests: `packages/core/test/isnad.test.ts` with the 30 chains (`test/fixtures/bukhari-chains.json`, copied from
+  the data by script) and one refused case for each rule.
 
 ### Tools for agents (built before the first task)
 

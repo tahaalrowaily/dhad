@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <style>
 /* The books: each a card with how far its parts have come; one book shows its parts as numbered tiles, coloured by progress. */
 .find{margin:0 0 6px;max-width:520px}
@@ -31,13 +31,10 @@
 .parts a{display:grid;place-items:center;gap:0;padding:6px 2px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:1rem;line-height:1.35;font-variant-numeric:tabular-nums}
 .parts a small{font-size:.66rem;color:var(--ink-2)}
 .parts a:hover{border-color:var(--lapis)}
-.parts a.partial{background:var(--lapis-soft);border-color:transparent}
-.parts a.done{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--rule);background:var(--paper);vertical-align:-2px;margin-inline-end:5px}
-.legend .partial{background:var(--lapis-soft);border-color:transparent}.legend .done{background:var(--ok-soft);border-color:transparent}
+.parts a.partial{background:var(--lapis-soft);border-color:color-mix(in srgb,var(--lapis) 55%,transparent);color:var(--lapis)}
+.parts a.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok)}
 .jump{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--ink-2)}
-.jump input{width:6em;padding:5px 8px}
+.jump input{width:6em;padding:5px 8px;font:inherit;border:1.5px solid var(--rule);border-radius:var(--r-ctl);background:var(--sheet);color:var(--ink)}
 </style>
 </head>
 <body>

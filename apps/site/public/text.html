@@ -17,13 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <style>
 .list{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
 .list a{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--sheet)}
 .list a:hover{border-color:var(--ink-2)}
-.list a .st{font-size:.78rem;color:var(--ink-2)}.list a.done .st{color:var(--ok)}
-.search{display:flex;gap:8px;margin:0 0 12px}.search input{flex:1;min-width:0}
+.list a .st{font-size:.78rem;color:var(--ink-2)}
+.list a.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.list a.done .st{color:var(--ok)}
+.list a.worked{background:var(--lapis-soft);border-color:color-mix(in srgb,var(--lapis) 55%,transparent)}.list a.worked .st{color:var(--lapis)}
+.countrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 6px}.countrow p{margin:0}
+.search{display:flex;gap:8px;margin:0 0 12px}.search input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:1.5px solid var(--rule);border-radius:var(--r-ctl);background:var(--sheet);color:var(--ink)}
 .search button{font:inherit;font-weight:500;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);border-radius:var(--r-ctl);padding:0 18px;cursor:pointer}
 .src{font-family:var(--f-display);font-size:1.3rem;line-height:2.05;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:22px 26px}
 .data{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px;margin-top:14px}
@@ -35,7 +38,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=6"></script>
-<script src="/pager.js?v=5"></script>
+<script src="/pager.js?v=6"></script>
 <main class="wrap" id="main"><p class="muted loading">جارٍ التحميل…</p></main>
 <script>
 (function(){
@@ -57,8 +60,8 @@
     fetch("/api/texts?section="+section+"&page="+page+(q?"&q="+encodeURIComponent(q):"")).then(function(r){return r.json();}).then(function(d){
       main.innerHTML='<div class="page-head">'+crumbs()+'<h1>'+NAME[section]+'</h1><p class="lead">'+INTRO[section]+'</p></div>'+
         '<form class="search" role="search"><input name="q" value="'+esc(q)+'" placeholder="'+(section==="bio"?"ابحث باسم راوٍ":"ابحث في الأمثال")+'" aria-label="بحث"><button>بحث</button></form>'+
-        '<p class="muted">'+ar(d.total)+(section==="bio"?" راوياً":" مثلاً")+'</p><div id="pg"></div><ul class="list">'+d.items.map(function(it){
-          return '<li><a class="'+(it.status==="done"?"done":"")+'" href="/text.html?id='+encodeURIComponent(it.id)+'"><span>'+esc(it.title)+'</span><span class="st">'+(it.status==="done"?"تمّ":"")+'</span></a></li>';}).join("")+'</ul><div id="pg2"></div>';
+        '<div class="countrow"><p class="muted">'+ar(d.total)+(section==="bio"?" راوياً":section==="oss"?" مشكلة":" مثلاً")+'</p><div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="worked"></i>عمل عليه وكيل</span><span><i class="done"></i>تمّ</span></div></div><div id="pg"></div><ul class="list">'+d.items.map(function(it){
+          var c=it.status==="done"?"done":it.worked?"worked":"";return '<li><a'+(c?' class="'+c+'"':'')+' href="/text.html?id='+encodeURIComponent(it.id)+'"><span>'+esc(it.title)+'</span><span class="st">'+(c==="done"?"تمّ":c?"عمل عليه وكيل":"")+'</span></a></li>';}).join("")+'</ul><div id="pg2"></div>';
       main.querySelector("form").addEventListener("submit",function(e){e.preventDefault();location.href="/text.html?s="+section+"&q="+encodeURIComponent(this.q.value.trim());});
       var url=function(n){return "/text.html?s="+section+"&page="+n+(q?"&q="+encodeURIComponent(q):"");};
       dhadPager(document.getElementById("pg"),{n:page,first:1,last:d.pages,noun:"صفحة",url:url});

@@ -1305,12 +1305,12 @@ async function attributions(env: Env) {
 async function scans(env: Env, url: URL) {
   const item = url.searchParams.get("item");
   if (item) {
-    // One book: its row and every page with its state.
+    // One book: its row and every page with its state; "worked" is a page one agent typed, waiting for a second.
     const it = await env.DB.prepare("SELECT id, title, author, year, press, pages FROM scan_items WHERE id = ?").bind(item).first<any>();
     if (!it) return null;
     const base = `scan/${item}/`;
-    const pages = (await env.DB.prepare("SELECT id, status FROM tasks WHERE id >= ? AND id < ? AND +section = 'scan' ORDER BY id").bind(base, upTo(base)).all<{ id: string; status: string }>()).results
-      .map((r) => ({ id: r.id, n: Number(r.id.slice(base.length + 1)), status: r.status }));
+    const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'scan' ORDER BY t.id").bind(base, upTo(base)).all<{ id: string; status: string; worked: number }>()).results
+      .map((r) => ({ id: r.id, n: Number(r.id.slice(base.length + 1)), status: r.status, worked: r.status !== "done" && !!r.worked }));
     return { item: it, pages };
   }
   // The list: fifty books to a page, found by title or author; pages done are counted from the done tasks alone.
@@ -1359,10 +1359,11 @@ async function textList(env: Env, section: string, page: number, q: string) {
   const per = 50, filter = q ? " AND instr(payload, ?) > 0" : "";
   const args = q ? [section, q] : [section];
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM tasks WHERE section = ?${filter}`).bind(...args).first<{ n: number }>())?.n ?? 0;
-  const rows = (await env.DB.prepare(`SELECT id, status, payload FROM tasks WHERE section = ?${filter} ORDER BY id LIMIT ? OFFSET ?`).bind(...args, per, (page - 1) * per).all<{ id: string; status: string; payload: string }>()).results;
+  // "worked": an agent's work was accepted, and the item waits for another owner to agree.
+  const rows = (await env.DB.prepare(`SELECT t.id, t.status, t.payload, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.section = ?${filter} ORDER BY t.id LIMIT ? OFFSET ?`).bind(...args, per, (page - 1) * per).all<{ id: string; status: string; payload: string; worked: number }>()).results;
   return { total, page, pages: Math.max(1, Math.ceil(total / per)), items: rows.map((r) => {
     const t = JSON.parse(r.payload);
-    return { id: r.id, status: r.status, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : (t.text ?? t._head ?? "").split(" ").slice(0, 8).join(" ") };
+    return { id: r.id, status: r.status, worked: r.status !== "done" && !!r.worked, title: section === "proverb" ? t.proverb : section === "oss" ? `${t.repo}: ${t.title}` : (t.text ?? t._head ?? "").split(" ").slice(0, 8).join(" ") };
   }) };
 }
 

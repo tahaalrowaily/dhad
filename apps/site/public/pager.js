@@ -1,7 +1,7 @@
 // A page navigator for anything read in pages (a scanned book, a book's parts, a diwan's poems):
 // first, previous, "page [n] of N" with a box to jump, next, last; a strip of nearby pages coloured by
 // status when known; and the arrow keys (in Arabic, the left arrow turns to the next page).
-//   dhadPager(el, { n, first, last, url(n), noun: "صفحة", statuses: { n: "done" | "worked" } })
+//   dhadPager(el, { n, first, last, url(n), noun: "صفحة", statuses: { n: "done" | "worked" }, legend: [waiting, worked, done] })
 (function () {
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return AR[d]; }); }
@@ -22,6 +22,7 @@
       var from = Math.max(o.first, o.n - 8), to = Math.min(o.last, o.n + 8), strip = "";
       for (var k = from; k <= to; k++) strip += '<a href="' + o.url(k) + '"' + (k === o.n ? ' aria-current="page"' : "") + ' class="' + (o.statuses[k] || "") + '">' + ar(k) + "</a>";
       html += '<div class="dstrip" aria-label="الصفحات القريبة">' + strip + "</div>";
+      if (o.legend) html += '<div class="legend" style="margin:-4px 0 12px"><span><i class="here"></i>هذه الصفحة</span><span><i></i>' + o.legend[0] + '</span><span><i class="worked"></i>' + o.legend[1] + '</span><span><i class="done"></i>' + o.legend[2] + "</span></div>";
     }
     el.innerHTML = html;
     el.querySelectorAll("form").forEach(function (f) {

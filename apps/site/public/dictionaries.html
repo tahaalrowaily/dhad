@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <style>
 /* Layout: the thumb index of a lexicon (أبواب المعجم): choose the dictionary, then the letter, then the root. */
 .look{display:flex;gap:8px;max-width:520px;margin-top:6px}
@@ -49,11 +49,8 @@
   .letters button{flex:none}
 }
 .roots a:hover{border-color:var(--lapis)}
-.roots a.done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
-.roots a.partial{border-color:transparent;background:var(--lapis-soft)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--rule);background:var(--sheet);vertical-align:-2px;margin-inline-end:5px}
-.legend .partial{background:var(--lapis-soft);border-color:transparent}.legend .done{background:var(--ok-soft);border-color:transparent}
+.roots a.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:var(--ok-soft);color:var(--ok)}
+.roots a.partial{border-color:color-mix(in srgb,var(--lapis) 55%,transparent);background:var(--lapis-soft);color:var(--lapis)}
 .countrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:14px}
 .countrow .count{margin:0}
 .roots small{font-family:var(--f-body);font-size:.68rem;line-height:1.2;color:var(--ink-2);white-space:nowrap}

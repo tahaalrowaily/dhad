@@ -13,7 +13,10 @@
 
 import { matchKey, lettersKey, wordCount } from "./normalize.ts";
 
-export const BIO_CHECKER_VERSION = "bio-0.1.0";
+// 0.2.0: the generation also from «من كبار/صغار/رءوس الطبقة …», a Companion (صحابي، له صحبة) the first, a man of both
+// eras (مخضرم) the second; the death year also where words stand between «مات» and «سنة» («مات في رجب سنة…»,
+// «مات بحمص سنة…»), but not a year he died near («بعد سنة»، «قبل سنة»، «نحو سنة»، «وقيل سنة»).
+export const BIO_CHECKER_VERSION = "bio-0.2.0";
 export const PROVERB_CHECKER_VERSION = "proverb-0.1.0";
 const reject = (checker: string) => (reason: string) => ({ verdict: "REJECTED" as const, reason, checker });
 
@@ -41,17 +44,28 @@ export function numberWords(s: string): { n: number; hundreds: boolean } | null 
   return any ? { n, hundreds } : null;
 }
 
+const ORDINAL: Record<string, number> = { "الاولي": 1, "الثانيه": 2, "الثالثه": 3, "الرابعه": 4, "الخامسه": 5, "السادسه": 6, "السابعه": 7, "الثامنه": 8, "التاسعه": 9, "العاشره": 10, "الحاديه عشره": 11, "الثانيه عشره": 12 };
+/** The generation an entry states: «من الثالثة», «من كبار العاشرة», «من رءوس الطبقة الرابعة»; a Companion is of the first, a man of both eras of the second. */
+function tabaqaOf(k: string): number | null {
+  for (const [w, n] of TABAQAT) if (k.includes("من " + matchKey(w))) return n;
+  const m = /(?:من|راس|اول|اواخر) (?:(?:الطبقه|كبار|صغار|اوساط|اواسط|رءوس|رووس|رؤوس) )*(الحاديه عشره|الثانيه عشره|الاولي|الثانيه|الثالثه|الرابعه|الخامسه|السادسه|السابعه|الثامنه|التاسعه|العاشره)/.exec(k);
+  if (m) return ORDINAL[m[1]];
+  if (/له صحبه|صحابي|صحابيه|لها صحبه/.test(k) && !/(مختلف|اختلف) في صحبته|لا تصح صحبته|ليست له صحبه/.test(k)) return 1;
+  if (/مخضرم/.test(k)) return 2;
+  return null;
+}
+
 /** What the program reads in a Taqrib entry: the generation, the death year in full, the book codes. */
 export function readTaqrib(text: string) {
   const k = matchKey(text);
-  let tabaqa: number | null = null;
-  for (const [w, n] of TABAQAT) if (k.includes("من " + matchKey(w))) { tabaqa = n; break; }
+  const tabaqa = tabaqaOf(k);
   let death: number | null = null;
-  // «ماتت سنة» in the book of women (no entry of the men has it, so no accepted answer changes).
-  const m = /ماتت? سنه ((?:\S+ ?){1,5})/.exec(k);
-  if (m) {
-    const nw = numberWords(m[1]);
-    if (nw) death = nw.hundreds || tabaqa === null ? nw.n : nw.n + (tabaqa <= 2 ? 0 : tabaqa <= 8 ? 100 : 200);
+  // «مات سنة …», «ماتت سنة …» (the book of women), «مات في رجب سنة …», «مات بحمص سنة …»: the first that states a year
+  // he died in, not one he died near.
+  for (const m of k.matchAll(/ماتت?((?: (?!سنه )\S+){0,3}) سنه ((?:\S+ ?){1,5})/g)) {
+    if (/ (بعد|قبل|نحو|قريبا|حدود|بضع|وقيل|قيل|او|سوي)( |$)/.test(m[1] + " ")) continue;
+    const nw = numberWords(m[2]);
+    if (nw) { death = nw.hundreds || tabaqa === null ? nw.n : nw.n + (tabaqa <= 2 ? 0 : tabaqa <= 8 ? 100 : 200); break; }
   }
   const tail = text.trim().split(/\s+/).reverse(), books: string[] = [];
   for (const w of tail) { if (TAQRIB_CODES.includes(w)) books.unshift(w); else break; }

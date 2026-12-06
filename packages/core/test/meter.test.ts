@@ -128,3 +128,45 @@ test("meter 0.6.0: مجزوء الكامل المرفّل (al-Nabulsi), and a fi
   assert.equal(matchLine(sadr, ajuz + "10", "kamil"), null);
   assert.equal(rawiy("فشديد عادة منتزعة"), rawiy("وشريف بخله قد وضعه"));
 });
+
+test("meter 0.7.0: a vowelled final ة rhymes with ت, and the plural و (…بُوا) is not the rhyme letter (Abu Talib, reports 5 and 6)", () => {
+  const ta: MeterTask = {
+    id: "meter/abutalib-p0014", section: "meter", poem: { poet: "أبو طالب" },
+    source: { repo: "example/poetry", commit: "0000000", path: "abutalib.txt" },
+    lines: [
+      { n: 1, sadr: "أسبلت عبرة على الوجنات", ajuz: "قد مرتها عظيمة الحسرات" },
+      { n: 5, sadr: "من بني هاشم وعبد مناف", ajuz: "وقصي أرباب أهل الحياة" },
+    ],
+  };
+  const v = checkMeterSubmission(ta, { task: ta.id, meter: "khafif", lines: [
+    { n: 1, sadr: "أَسْبَلَتْ عَبْرَةً عَلَى الْوَجَنَاتِ", ajuz: "قَدْ مَرَتْهَا عَظِيمَةُ الْحَسَرَاتِ" },
+    { n: 5, sadr: "مِنْ بَنِي هَاشِمٍ وَعَبْدِ مَنَافٍ", ajuz: "وَقُصَيٍّ أَرْبَابِ أَهْلِ الْحَيَاةِ" },
+  ] });
+  assert.equal(v.verdict, "ACCEPTED", v.reason);
+  assert.equal((v.output as any).rawiy, "ت");
+  // In pause (ة with sukun) it is ه, which does not rhyme with ت.
+  const w = checkMeterSubmission(ta, { task: ta.id, meter: "khafif", lines: [
+    { n: 1, sadr: "أَسْبَلَتْ عَبْرَةً عَلَى الْوَجَنَاتِ", ajuz: "قَدْ مَرَتْهَا عَظِيمَةُ الْحَسَرَاتِ" },
+    { n: 5, sadr: "مِنْ بَنِي هَاشِمٍ وَعَبْدِ مَنَافٍ", ajuz: "وَقُصَيٍّ أَرْبَابِ أَهْلِ الْحَيَاةْ" },
+  ] });
+  assert.equal(w.verdict, "REJECTED");
+
+  assert.equal(rawiy("أَقَامُوا جَمِيعًا ثُمَّ صَاحُوا وَأَجْلَبُوا"), "ب");
+  assert.equal(rawiy("أقاموا جميعا ثم صاحوا وأجلبوا"), "ب");
+  // A rhyme on و itself keeps it: «لَهْوَا» (و with a vowel).
+  assert.equal(rawiy("وَمَا كَانَ ذَاكَ الْعَيْشُ إِلَّا لَهْوَا"), "و");
+  const ba: MeterTask = {
+    id: "meter/abutalib-p0009", section: "meter", poem: { poet: "أبو طالب" },
+    source: { repo: "example/poetry", commit: "0000000", path: "abutalib.txt" },
+    lines: [
+      { n: 1, sadr: "ألا من لهم آخر الليل منصب", ajuz: "وشعب العصا من قومك المتشعب" },
+      { n: 3, sadr: "إذا قائم في القوم قام بخطة", ajuz: "أقاموا جميعا ثم صاحوا وأجلبوا" },
+    ],
+  };
+  const b = checkMeterSubmission(ba, { task: ba.id, meter: "tawil", lines: [
+    { n: 1, sadr: "أَلَا مَنْ لِهَمٍّ آخِرَ اللَّيْلِ مُنْصِبُ", ajuz: "وَشَعْبِ الْعَصَا مِنْ قَوْمِكَ الْمُتَشَعِّبُ" },
+    { n: 3, sadr: "إِذَا قَائِمٌ فِي الْقَوْمِ قَامَ بِخُطَّةٍ", ajuz: "أَقَامُوا جَمِيعًا ثُمَّ صَاحُوا وَأَجْلَبُوا" },
+  ] });
+  assert.equal(b.verdict, "ACCEPTED", b.reason);
+  assert.equal((b.output as any).rawiy, "ب");
+});

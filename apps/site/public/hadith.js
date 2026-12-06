@@ -105,12 +105,45 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   // One page for a narration and its chapter: the chapter's narrations as cards, and the one asked for opened in
   // its place with everything about it (the explanation, the chain's men, the same text in the other collections).
   // A chapter's own address opens its first narration, so a narration never has two different pages.
+  // What agents did on the opened narration's text, as on a poem's page: names and figures of speech tinted and
+  // underlined in their label's colour (solid once three owners agree), hard words dotted with their explanation.
+  var NM = { person: ["علم", 1], place: ["مكان", 2], tribe: ["قبيلة", 3], book: ["كتاب", 4], group: ["جماعة", 5], day: ["يوم من أيام العرب", 6] };
+  var RH = { simile: ["تشبيه", 1], metaphor: ["استعارة", 2], metonymy: ["كناية", 3], antithesis: ["طباق", 4], contrast: ["مقابلة", 5], wordplay: ["جناس", 6] };
+  var owned = function (n) { return n === 1 ? "علّمه مالك واحد" : n === 2 ? "علّمه مالكان" : "علّمه " + ar(n) + (n <= 10 ? " ملّاك" : " مالكاً"); };
+  var marksOf = function (w) {
+    var out = [];
+    ["names", "rhetoric"].forEach(function (L) {
+      ((w[L] || {}).marks || []).forEach(function (m) {
+        out.push({ L: L, label: m.label, start: m.start, end: m.end, owners: m.owners });
+        if (m.at) out.push({ L: L, label: m.label, start: m.at[0], end: m.at[1], owners: m.owners });
+      });
+    });
+    return out;
+  };
+  var markedText = function (w) {
+    var marks = marksOf(w), gl = {}, gi = 0, out = [], re = /\S+/g, m;
+    ((w.gloss || {}).list || []).forEach(function (g) { gl[g.i] = g; });
+    var best = function (list, L) { return list.filter(function (k) { return k.L === L; }).sort(function (a, b) { return b.owners - a.owners; })[0]; };
+    while ((m = re.exec(w.text))) {
+      var s0 = m.index, e0 = s0 + m[0].length, cov = marks.filter(function (k) { return k.start < e0 && k.end > s0; });
+      var nm = best(cov, "names"), rh = best(cov, "rhetoric"), g = /[ء-يٱ]/.test(m[0]) ? gl[gi++] : null, cls = ["w"], st = [], a = "", tt = [];
+      if (nm && NM[nm.label]) { a += ' data-nm="' + nm.label + '"'; st.push("--cn:var(--k" + NM[nm.label][1] + ")"); if (nm.owners < 3) cls.push("np"); tt.push(NM[nm.label][0] + "، " + owned(nm.owners)); }
+      if (rh && RH[rh.label]) { a += ' data-rh="' + rh.label + '"'; st.push("--cr:var(--k" + RH[rh.label][1] + ")"); if (rh.owners < 3) cls.push("rp"); tt.push(RH[rh.label][0] + "، " + owned(rh.owners)); }
+      if (g) { a += " data-gl"; tt.push(g.explain); }
+      out.push("<span" + ' class="' + cls.join(" ") + '"' + a + (st.length ? ' style="' + st.join(";") + '"' : "") + (tt.length ? ' title="' + esc(tt.join(" | ")) + '"' : "") + ">" + esc(m[0]) + "</span>");
+    }
+    return out.join(" ");
+  };
+  var glossList = function (w) {
+    var list = (w.gloss || {}).list || [];
+    return list.length ? '<div class="gl-list">' + list.map(function (g) { return "<p><b>" + esc(g.word) + "</b>: " + esc(g.explain) + ' <a href="/entry.html?id=' + encodeURIComponent(g.entry) + '">(مادة ' + esc(g.root) + ")</a></p>"; }).join("") + "</div>" : "";
+  };
   var nar = function (h, open) {
     var href = "/hadith.html?h=" + encodeURIComponent(h.id);
     return '<article class="nar' + (open ? " open" : "") + '" id="h-' + esc(String(h.id).split("/")[1]) + '">' +
       '<div class="top">' + (open ? '<span class="no">رقم ' + ar(h.n) + "</span>" : '<a class="no" href="' + href + '">رقم ' + ar(h.n) + "</a>") +
       (open ? "" : '<span class="marks">' + (h.explained ? '<span class="tag ex">شرح</span>' : "") + (h.links ? '<span class="tag">في الكتب الأخرى ' + ar(h.links) + "</span>" : "") + "</span>") + "</div>" +
-      '<p class="isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +
+      '<p class="isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</p>" + '<p class="matn">' + (open && h.work && h.work.text ? markedText(h.work) : show(h.matn)) + "</p>" + (open && h.work ? glossList(h.work) : "") +
       (h.comment ? '<p class="comment">' + show(h.comment) + "</p>" : "") +
       (open ? "" : '<a class="more" href="' + href + '">افتح الرواية: سندها ورواتها' + (h.explained ? " وشرحها" : "") + " وما يوافقها في الكتب الأخرى</a>") + "</article>";
   };
@@ -140,7 +173,21 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   };
   var opened = function (h) {
     var c = byKey[h.col] || { title: h.col };
-    return '<div class="opened" data-h="' + esc(h.id) + '">' + edsHtml(h, c) + nar(h, true) + '<p class="ednote" hidden></p>' + explainHtml(h.explained) + (h.chain ? menHtml(h.chain) : "") + "</div>";
+    return '<div class="opened" data-h="' + esc(h.id) + '">' + edsHtml(h, c) + '<div class="hl-layers"></div>' + nar(h, true) + '<p class="ednote" hidden></p>' + explainHtml(h.explained) + (h.chain ? menHtml(h.chain) : "") + "</div>";
+  };
+  /** The layers bar of the opened narration: each kind of agents' work on it, on and off, the ones not done yet dimmed. */
+  var wireLayers = function (box, h) {
+    var w = h.work, el = box.querySelector(".hl-layers");
+    if (!el || !window.dhadLayers) return;
+    var open = function (L) { return L && L.task && L.status !== "done" ? [L.task] : []; };
+    var present = function (L, M) { var seen = {}; marksOf(w).forEach(function (m) { if (m.L === L) seen[m.label] = 1; }); return Object.keys(M).filter(function (k) { return seen[k]; }).map(function (k) { return { name: M[k][0], c: M[k][1] }; }); };
+    var men = h.chain ? (h.chain.men || []).filter(function (m) { return m.links && m.links.length; }).length : 0;
+    dhadLayers(el, [
+      { k: "isnad", name: "الأسانيد", n: men, on: true, tasks: h.chain && h.chain.status !== "done" ? ["isnad/hadith/" + h.id] : [] },
+      { k: "names", name: "الأعلام", n: w ? ((w.names || {}).marks || []).length : 0, on: true, agree: true, tasks: w ? open(w.names) : [], key: w ? present("names", NM) : [] },
+      { k: "rhetoric", name: "البلاغة", n: w ? ((w.rhetoric || {}).marks || []).length : 0, on: true, agree: true, tasks: w ? open(w.rhetoric) : [], key: w ? present("rhetoric", RH) : [] },
+      { k: "gloss", name: "شرح الغريب", n: w ? ((w.gloss || {}).list || []).length : 0, on: true, tasks: w ? open(w.gloss) : [] }
+    ]);
   };
   /** The pills: put another collection's narration in the card, or this one back. */
   var wireEds = function (box, h) {
@@ -211,10 +258,10 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
           '<div class="pagerow">' + prev + next + "</div>";
         foldExplain(view);
         var box = view.querySelector(".opened");
-        if (box) wireEds(box, h);
+        if (box) { wireEds(box, h); wireLayers(box, h); }
         if (box && list[0] && list[0].id !== h.id) box.scrollIntoView({ block: "start" });
         // The agents' panel is for the opened narration's chain; agents.js draws it itself when the address had ?h=.
-        if (own) { var go = function () { if (window.dhadAgents) dhadAgents({ url: "/api/history?ids=" + encodeURIComponent("isnad/hadith/" + h.id) }); }; if (window.dhadAgents) go(); else document.addEventListener("DOMContentLoaded", go); }
+        if (own) { var go = function () { if (window.dhadAgents) dhadAgents({ url: "/api/history?ids=" + encodeURIComponent(["isnad", "names", "rhetoric", "gloss"].map(function (k) { return k + "/hadith/" + h.id; }).join(",")) }); }; if (window.dhadAgents) go(); else document.addEventListener("DOMContentLoaded", go); }
       }
     });
   };
@@ -225,7 +272,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       var c = byKey[h.col] || { title: h.col };
       return getJson("/api/hadith?col=" + h.col).then(function (d) {
         var chs = d.chapters || [], x = chs.filter(function (y) { return y.ch === h.ch; })[0];
-        if (!x) { view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col]]) + "</div>" + opened(h); foldExplain(view); wireEds(view.querySelector(".opened"), h); return; }
+        if (!x) { view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col]]) + "</div>" + opened(h); foldExplain(view); wireEds(view.querySelector(".opened"), h); wireLayers(view.querySelector(".opened"), h); return; }
         return chapter(c, h.col, chs, x, Math.max(0, Math.floor((h.pos - x.first) / 100)), h);
       });
     }).catch(function (e) { if (e === 404 || e === 400) view.innerHTML = '<p class="empty">لا حديث بهذا الرقم.</p>'; else fail(e); });

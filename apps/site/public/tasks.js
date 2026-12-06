@@ -50,11 +50,11 @@
     // a book part (…/part008), a dictionary entry (…/e02771) or a scanned page (scan/…/n0014).
     var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد", verse: "أبيات" };
     var label = WORK[kind] || kind;
-    // The chain of one narration of a hadith collection: isnad/hadith/bukhari/1 (or …/muslim/105-2).
-    if (kind === "isnad" && base === "hadith") {
+    // Work on one narration of a hadith collection: isnad/hadith/bukhari/1 (or …/muslim/105-2), names/hadith/…, rhetoric/hadith/…, gloss/hadith/….
+    if (base === "hadith" && (kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss")) {
       var COLS = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "الموطأ", ahmad: "مسند أحمد" };
       var hn = (p[3] || "").split("-");
-      return { text: "رواة السند: " + (COLS[item] || item) + "، رقم " + ar(hn[0]) + (hn[1] ? " (" + ar(hn[1]) + ")" : ""), href: "/hadith.html?h=" + encodeURIComponent(item + "/" + (p[3] || "")) };
+      return { text: (kind === "isnad" ? "رواة السند" : kind === "names" ? "أعلام الحديث" : kind === "rhetoric" ? "بلاغة الحديث" : "غريب الحديث") + ": " + (COLS[item] || item) + "، رقم " + ar(hn[0]) + (hn[1] ? " (" + ar(hn[1]) + ")" : ""), href: "/hadith.html?h=" + encodeURIComponent(item + "/" + (p[3] || "")) };
     }
     if (kind === "oss") return { text: "إصلاح عربي في " + base.replace("__", "/") + " (المشكلة " + ar(item) + ")", href: "/text.html?id=" + encodeURIComponent(id) };
     if (base === "quran") {

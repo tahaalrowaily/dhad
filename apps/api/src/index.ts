@@ -195,6 +195,8 @@ async function edgeCached(key: string, seconds: number, fn: () => Promise<unknow
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
   const task = await fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
+  // A narration's rare words (gloss/hadith/…) are worked on its text as one line, as the gloss checker reads lines.
+  if (task?.section === "gloss" && task.hadith && !task.lines && typeof task.text === "string") task.lines = [{ n: 1, sadr: task.text, ajuz: "" }];
   return task?.section === "meter" ? withReadings(task, READINGS) : task;
 }
 
@@ -293,9 +295,11 @@ function brief(task: any, notes: any[], env: Env): string {
       : `Mark the text: { task, marks: [{ text: "<the words, copied>", label${sc.pairs ? ', pair?: { text }' : ""} }] } with label one of ${Object.entries(sc.labels).map(([k, v]) => k + " (" + v + ")").join(", ")}. Every span must be the text's own words; three owners who agree make a mark trusted. See join.txt. Check with: dhad check <file>.`;
     if (chainCollection(task.id)) {
       lines[2] = 'Mark the chain of this narration: { task, marks: [{ text, label: "chain" }, { text: "<the name as the chain has it>", label: "narrator", who: "bio/taqrib/NNNN" }, { text, label: "unnamed" }] }. The whole chain up to the Prophet ﷺ (or the last man) is one chain mark; a second route («ح وحدثنا…») is a chain of its own. Every man inside is a narrator or unnamed (رجل، شيخ…); link a narrator to his entry in Ibn Hajar\'s Taqrib only when you are sure: the whole name the chain gives is in the entry, the entry has the code of this book, he is not of an earlier generation than the man he heard from, «أبيه» and «جده» are the father and grandfather the entry before names. "hint" is the program\'s guess (often right, sometimes wrong): check every candidate. Find others with: dhad narrator "<name>" --book ' + chainCollection(task.id) + ' [--student <id of the man before>]. Check with: dhad check <file> (it asks the server, which holds the entries). Rules: join.txt, under «Chains (isnad section)».';
+      if (!COLLECTION_CODES[chainCollection(task.id) ?? ""]) lines[2] = lines[2].replace(" the entry has the code of this book,", "");
       lines.push(`Narration: ${task.hadith}. Men the program found: ${(task.hint ?? []).filter((h: any) => h.candidates?.length || h.kin).length}.`);
     }
   }
+  if (MARKUP[task.section] && task.hadith && !chainCollection(task.id)) lines.push(`Narration: ${task.hadith} (its text, as the collection gives it; a Quran quotation stands between ﴿ ﴾).`);
   if (task.section === "verse") {
     lines[2] = 'Vowel each verse this book quotes, exactly as the book writes it (not as a diwan has it), and name its meter: { task, meter?, lines: [{ n, sadr, ajuz, meter? }] }. A line may name its own meter: a run can join two poems. A line where «...» is prose, not a verse: { n, not_verse: true, reason }. A verse no meter fits as the book writes it: { n, unscannable: true, reason }. Check with: dhad check <file>.';
     lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Lines: ${task.lines?.length}.${task.meter_hint ? " The book names the meter: " + task.meter_hint + "." : ""}`);
@@ -307,6 +311,10 @@ function brief(task: any, notes: any[], env: Env): string {
   if (task.section === "gloss") {
     lines[2] = 'Explain the hard words of this poem from the dictionaries (شرح الغريب). For each: { n: <line>, half: "sadr" | "ajuz", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhadproject.org/api/lookup?word=<word> . Check with: dhad check <file>.';
     lines.push(`Poem: ${task.poem?.title ?? ""}${task.poem?.poet ? ", " + task.poem.poet : ""}.`);
+    if (task.hadith) {
+      lines[2] = 'Explain the hard words of this narration from the dictionaries (شرح الغريب). Its text is one line: for each word { n: 1, half: "sadr", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhadproject.org/api/lookup?word=<word> . Check with: dhad check <file>.';
+      lines[lines.length - 1] = `Narration: ${task.hadith}.`;
+    }
   }
   if (task.section === "irab") {
     lines[2] = 'Parse (أعرب) every word of these vowelled lines. For each half give one entry per word, in order: { w: "<the word exactly as vowelled>", role, case, sign, of? } or, for a word with attached particles or pronouns, { w, parts: [{ t, role, case, sign, of? }, ...] } whose t values spell w. Roles, cases and signs follow al-Ajurrumiyya (see join.txt); "of" is the index (from 0, counting every part across the poem) of the word this one depends on. Your signs must match the vowels on the page. Check with: dhad check <file>. Another owner parses the same lines blind.';
@@ -941,7 +949,7 @@ function pageOf(env: Env, id: string): string {
   if (kind === "scan") return q(id, "scan");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
   // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
-  if (kind === "isnad" && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.slice("isnad/hadith/".length))}`;
+  if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
   if ((kind === "irab" || kind === "gloss") && base === "quran" && /^s\d{3}/.test(item)) return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
   if (/^p\d/.test(item)) return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (/^part\d/.test(item)) return q(`citation/${base}/${item}`, "part");
@@ -1190,13 +1198,40 @@ async function hadithOne(env: Env, id: string) {
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
   const links = [];
   for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, isnad: lt.isnad, matn: lt.matn, score: l.score, label: l.label }); }
-  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id) };
+  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id), work: await hadithWork(env, id) };
 }
 
 /**
  * Explanations of this narration from partners' encyclopedias (HadeethEnc.com), as the source gives them, with its
  * name and a link to its page. A grade is not among them: Dhad gives none.
  */
+/**
+ * What agents did on a narration besides its chain, as layers its page turns on and off, like a poem's: the names and
+ * the figures of speech marked in its text (each with how many owners marked it; trusted at three) and its hard words
+ * explained from the dictionaries. Each layer says its task and status, for the agents' panel. text is the text the
+ * marks count in (the narration's, page marks dropped, a Quran quotation between ﴿ ﴾).
+ */
+async function hadithWork(env: Env, hadith: string) {
+  const ids = ["names", "rhetoric", "gloss"].map((s) => `${s}/hadith/${hadith}`);
+  const { tasks, work } = await layerWork(env, ids);
+  if (!tasks.size) return null;
+  const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id IN (?, ?, ?) LIMIT 1").bind(...ids).first<{ payload: string }>();
+  const text: string = row ? String((await hydrate(env, row.payload)).text ?? "") : "";
+  const out: Record<string, any> = { text };
+  for (const id of ids) {
+    const s = id.split("/")[0], t = tasks.get(id), subs = [...(work.get(id)?.entries() ?? [])].map(([owner, w]) => ({ owner, ...w }));
+    const L: any = { task: t ? id : null, status: t?.status ?? null, owners: subs.length };
+    if (s === "gloss") {
+      // The latest owner's glosses, each with how many owners explained the same word from the same root.
+      const words = text.split(/\s+/).filter((w) => /[ء-يٱ]/.test(w));
+      const latest = subs.reduce((a: any, b: any) => (!a || b.at > a.at ? b : a), null);
+      L.list = ((latest?.result?.glosses ?? []) as any[]).map((g) => ({ i: g.i, word: words[g.i] ?? "", root: g.root, entry: g.entry, explain: g.explain,
+        owners: subs.filter((x: any) => (x.result?.glosses ?? []).some((y: any) => y.i === g.i && y.root === g.root)).length }));
+    } else L.marks = gatherMarks(text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, ...(m.at ? { at: m.at } : {}), owners: m.owners }));
+    out[s] = L;
+  }
+  return out;
+}
 async function hadithExplained(env: Env, id: string) {
   const rows = (await env.DB.prepare("SELECT source, ext_id, score, payload, fetched FROM hadith_explanations WHERE hadith = ? ORDER BY score DESC LIMIT 3").bind(id).all<any>()).results;
   return rows.map((r) => {

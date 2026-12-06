@@ -20,6 +20,8 @@
   // A book part's rhymed prose; a poem's glosses (its parts' ids are joined by the server).
   if (id && path === "/part") ["saj", "structure", "isnad"].forEach(function (s) { ids.push(s + "/" + id.slice("citation/".length)); });
   if (id && path === "/poem") ["gloss", "purpose", "names", "rhetoric"].forEach(function (s) { ids.push(s + "/" + id.slice("meter/".length)); });
+  // A narration: its chain, and the names, figures of speech and hard words of its text.
+  if (id && path === "/hadith") ["names", "rhetoric", "gloss"].forEach(function (s) { ids.push(s + "/hadith/" + qs.get("h")); });
   if (id && path === "/entry") ids.push(id.replace(/^dict\//, "evidence/"), id.replace(/^dict\//, "morph/").replace(/-p\d+$/, ""));
 
   var css = document.createElement("style");

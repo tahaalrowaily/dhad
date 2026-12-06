@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { narratorOf, proposeChain, COLLECTION_CODES, type Narrator } from "../packages/core/src/index.ts";
 
 export function isnadTasks(collection: string, hadiths: { id: string; isnad?: string }[], index: Narrator[]) {
-  if (!COLLECTION_CODES[collection]) throw new Error(`no book codes for ${collection}`);
+  // The Muwatta and the Musnad have no code of their own in the Taqrib: their men are not filtered by book.
   const out: any[] = [];
   for (const h of hadiths) {
     const text = (h.isnad ?? "").trim();

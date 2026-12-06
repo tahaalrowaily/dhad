@@ -234,6 +234,26 @@ test("a narration says its chapter and place, so an old link to a book part open
   const h = await (await call("/api/hadith?id=malik%2F9115")).json() as any;
   assert.equal(h.ch, 3);
   assert.equal(h.pos, 9115);
+  assert.equal(h.work, null);
+});
+
+test("a narration has every kind of work a poem has: names, figures of speech and hard words, shown on its page", async () => {
+  // Placeholder words stand for the narration: the test types no hadith.
+  const text = "قال زيد في مكة كلاما";
+  db.prepare("INSERT INTO hadiths (id, col, n, k, pos, ch, payload) VALUES ('malik/9120', 'malik', 9120, 1, 9120, 3, '{}')").run();
+  for (const [s, p] of [["names", 3], ["rhetoric", 3], ["gloss", 3]] as const)
+    db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, ?, ?, ?, 'test')").run(`${s}/hadith/malik/9120`, s, JSON.stringify({ id: `${s}/hadith/malik/9120`, section: s, price: p, hadith: "malik/9120", text }), p);
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES ('names/hadith/malik/9120', 'o1', 'a', 'm', '{}', 'ACCEPTED', 'markup-0.2.0', ?)")
+    .run(JSON.stringify({ marks: [{ label: "person", start: 4, end: 7 }, { label: "place", start: 11, end: 14 }] }));
+  const h = await (await call("/api/hadith?id=malik%2F9120")).json() as any;
+  assert.equal(h.work.text, text);
+  assert.deepEqual(h.work.names.marks.map((m: any) => [m.label, text.slice(m.start, m.end), m.owners]), [["person", "زيد", 1], ["place", "مكة", 1]]);
+  assert.equal(h.work.rhetoric.task, "rhetoric/hadith/malik/9120");
+  assert.deepEqual(h.work.gloss.list, []);
+  // The rare-words task reaches an agent with the text as one line, and each task links to the narration's page.
+  const lease = await (await call("/api/desk/next?section=gloss&task=" + encodeURIComponent("gloss/hadith/malik/9120"))).json() as any;
+  assert.equal(lease.task.id, "gloss/hadith/malik/9120");
+  assert.deepEqual(lease.task.lines, [{ n: 1, sadr: text, ajuz: "" }]);
 });
 
 test("a part lists its other editions and serves one with the differing words", async () => {

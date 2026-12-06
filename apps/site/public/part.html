@@ -249,7 +249,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
     if(H&&H.list&&H.list.length){
       var nx=H.list.filter(function(h){return h.explained;}).length;
       document.getElementById("hbox").innerHTML='<section class="hlink" aria-label="روايات هذا الجزء"><div><b>روايات هذا الجزء، كلٌّ في صفحته</b><p>في قسم الحديث صفحة لكل رواية: سندها ورواته، وما يوافقها في الكتب الأخرى، وشرحها إن كان في موسوعة الأحاديث النبوية. '+
-        (nx?'لـ'+ar(nx)+' من روايات هذا الجزء شرحٌ فيها، وهي المعلَّمة.':'وليس لروايات هذا الجزء شرحٌ في الموسوعة بعد.')+'</p></div><ol class="hl">'+
+        (nx?(nx===1?'لرواية واحدة منها':nx===2?'لروايتين منها':'لـ'+ar(nx)+' منها')+' شرحٌ في الموسوعة، وهي المعلَّمة.':'وليس لروايات هذا الجزء شرحٌ في الموسوعة بعد.')+'</p></div><ol class="hl">'+
         H.list.map(function(h){return '<li><a'+(h.explained?' class="ex"':'')+' href="/hadith.html?h='+encodeURIComponent(h.id)+'">'+ar(h.n)+(h.k>1?' ('+ar(h.k)+')':'')+'</a></li>';}).join("")+'</ol></section>';
     }
     // Each verse's paragraph is set as a verse; a vowelled one keeps both forms, swapped by the «الشعر» layer.

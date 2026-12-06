@@ -1179,7 +1179,20 @@ async function hadithOne(env: Env, id: string) {
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
   const links = [];
   for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, matn: lt.matn, score: l.score, label: l.label }); }
-  return { id: r.id, col: r.col, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id) };
+  return { id: r.id, col: r.col, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id) };
+}
+
+/**
+ * Explanations of this narration from partners' encyclopedias (HadeethEnc.com), as the source gives them, with its
+ * name and a link to its page. A grade is not among them: Dhad gives none.
+ */
+async function hadithExplained(env: Env, id: string) {
+  const rows = (await env.DB.prepare("SELECT source, ext_id, score, payload, fetched FROM hadith_explanations WHERE hadith = ? ORDER BY score DESC LIMIT 3").bind(id).all<any>()).results;
+  return rows.map((r) => {
+    const p = JSON.parse(r.payload);
+    return { source: r.source, source_name: "موسوعة الأحاديث النبوية (HadeethEnc.com)", url: `https://hadeethenc.com/ar/browse/hadith/${r.ext_id}`, fetched: r.fetched, score: r.score,
+      title: p.title, hadeeth: p.hadeeth, attribution: p.attribution, explanation: p.explanation, hints: p.hints ?? [], words_meanings: p.words_meanings ?? [], reference: p.reference };
+  });
 }
 
 /** The Taqrib entries of these ids, for showing: name, generation, death. */

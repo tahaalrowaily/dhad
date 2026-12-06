@@ -14,6 +14,15 @@ markup is taken out (page and manuscript marks, end numbers), and a Quran quotat
   «the same» when 85% or more of the shorter text's weighted word pairs are found in the other, «close» from 60%.
   52,646 links. No grade is given and none is inferred: a link says only that the words match.
 
+- `hadeethenc.json`: the Arabic hadiths of HadeethEnc.com (موسوعة الأحاديث النبوية, by the Islamic Content Service
+  Association, the team of IslamHouse.com, a partner of the project), every field exactly as their API gives it,
+  each with the narrations of these collections it explains (`hadiths`: the collections its reference names, by
+  the words of the Prophet's saying, «…», 60% or more found; a collection's repeats of the same text too).
+  The site shows the explanation, the meanings of words and the benefits on those narrations' pages, with the
+  source named and linked; never the grade. Republished under their usage policy (DATA-LICENSE.md).
+  `node tools/hadeethenc.ts fetch`, then `match`, then `sql` (table hadith_explanations). `hadeethenc-raw.json` is
+  the fetch's cache.
+
 Build: `node tools/hadith-split.ts`, then `node tools/hadith-links.ts`; load into the database with
 `node tools/hadith-seed.ts --release texts-N --out <dir>`. The JSON files are kept in GitHub releases
 (`data/files.json`); `node tools/data-files.ts fetch` brings them back.

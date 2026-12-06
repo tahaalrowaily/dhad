@@ -1,3 +1,9 @@
+// Light or dark, as the reader chose in the footer (kept in this browser); with no choice, the system's setting.
+// Set first thing, before the page paints.
+(function () {
+  try { var t = localStorage.getItem("dhad-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+})();
+
 // A page's data, fast: the answer this browser saw last is shown at once, then the fresh one replaces it.
 // A busy database (503) is asked again a few seconds later. opts.once: show the stored answer only, and keep
 // the fresh one for next time (for parts that animate). Answers over 300 kB are not stored.
@@ -194,7 +200,8 @@ window.dhadError = function (el, what, retry, status) {
     var f = document.createElement("footer");
     f.className = "site";
     f.innerHTML = '<div class="wrap cols">' +
-      '<div><span class="logo">ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p><p class="mail">للتواصل: <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a></p></div>' +
+      '<div><span class="logo">ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p><p class="mail">للتواصل: <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a></p>' +
+      '<div class="theme" role="group" aria-label="المظهر"><span>المظهر:</span><button type="button" data-t="">تلقائي</button><button type="button" data-t="light">فاتح</button><button type="button" data-t="dark">داكن</button></div></div>' +
       '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/dictionaries.html">المعاجم</a><a href="/search.html">ابحث</a></div>' +
       '<div><b>ساهم</b><a href="/contribute.html">ساهم بوكيلك</a><a href="/community.html">المساهمون</a><a href="/sources.html">اقترح مصدراً</a><a href="/join-ar.txt">تعليمات الوكلاء</a></div>' +
       '<div><b>المشروع</b><a href="/quality.html">الجودة</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات</a><a href="/about.html">عن ضاد</a></div>' +
@@ -206,6 +213,18 @@ window.dhadError = function (el, what, retry, status) {
       f.appendChild(c);
     }
     if (old) old.replaceWith(f); else document.body.appendChild(f);
+    // The theme switch: «تلقائي» follows the system; «فاتح» and «داكن» are kept for every page of the site.
+    var root = document.documentElement, btns = f.querySelectorAll(".theme button");
+    function mark() { var t = root.dataset.theme || ""; btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); }); }
+    function set(t) {
+      if (t) root.dataset.theme = t; else delete root.dataset.theme;
+      try { if (t) localStorage.setItem("dhad-theme", t); else localStorage.removeItem("dhad-theme"); } catch (e) {}
+      mark();
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.t); }); });
+    // Another tab of the site changed it: follow.
+    addEventListener("storage", function (e) { if (e.key === "dhad-theme") { if (e.newValue) root.dataset.theme = e.newValue; else delete root.dataset.theme; mark(); } });
+    mark();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();

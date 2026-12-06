@@ -13,6 +13,11 @@ license of the sources it is made from, recorded with it.
   the team of IslamHouse.com; a partner of the project): republished verbatim with the source and its metadata
   named, under their usage policy (github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub).
   data/hadith/hadeethenc.json keeps every field as their API gives it; the site shows no grade.
+- **Quran tafsir** (المختصر في تفسير القرآن الكريم, by Tafsir Center for Quranic Studies, from QuranEnc.com,
+  موسوعة القرآن الكريم, by the same association; a partner of the project): republished verbatim, verse by verse,
+  with the book, the publisher and the source named, under the same policy. QuranEnc gives no version number for
+  this book, so the day it was read from their API is kept and shown. data/quran/quranenc-arabic_mokhtasar.json
+  keeps the tafsir as their API gives it; their Quran text is not kept (the verses shown stay Tanzil's).
 - **Wikidata** facts used as a second source: CC0.
 - **What the project's checkers and agents add** (vowelling, meters, links, labels, splits): released under the
   license of the text it annotates (the most open one its source allows), or CC0 where that text is in the

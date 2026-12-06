@@ -2030,6 +2030,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a1e2c8905729-1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json.gz"
   },
   {
+   "path": "data/quran/quranenc-arabic_mokhtasar.json",
+   "bytes": 2202775,
+   "sha256": "07560ce1368fc201c1c292fc076ed5845d19cc87b3585ac1efc5d6fb328984e9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/07560ce1368f-quranenc-arabic_mokhtasar.json.gz"
+  },
+  {
    "path": "data/quran/tasks-01.json",
    "bytes": 4759851,
    "sha256": "87bfd0db60f773bdea3d1078a0aa7aae04b08cb5e1b9339cc23ddf7b4ab7272e",

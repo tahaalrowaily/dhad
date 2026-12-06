@@ -1156,8 +1156,16 @@ async function quranSura(env: Env, sura: number) {
       if (v) (v.glosses ??= []).push({ word: v.words[x.i] ?? "", root: x.root, entry: x.entry, explain: x.explain });
     }
   }
-  return { sura, verses: verses.map((v) => { const { words, ...rest } = byN.get(v.n); return rest; }), groups, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };
+  // A partner's tafsir of each verse (QuranEnc.com), as the source gives it; the verse itself stays Tanzil's.
+  const tf = (await env.DB.prepare("SELECT source, aya, text, footnotes, fetched FROM quran_tafsir WHERE sura = ? ORDER BY source, aya").bind(sura).all<any>()).results;
+  for (const r of tf) { const v = byN.get(r.aya); if (v) (v.tafsir ??= []).push({ source: r.source, text: r.text, footnotes: r.footnotes ?? null }); }
+  const tafsirs = [...new Set(tf.map((r) => r.source))].map((k) => ({ key: k, ...TAFSIR_SOURCES[k], url: `https://quranenc.com/ar/browse/${k}/${sura}`, fetched: tf.find((r) => r.source === k)?.fetched ?? null }));
+  return { sura, verses: verses.map((v) => { const { words, ...rest } = byN.get(v.n); return rest; }), groups, tafsirs, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };
 }
+/** The partners' tafsirs shown on the Quran pages (tools/quranenc.ts), named as their source names them. */
+const TAFSIR_SOURCES: Record<string, { name: string; by: string; site: string }> = {
+  arabic_mokhtasar: { name: "المختصر في تفسير القرآن الكريم", by: "مركز تفسير للدراسات القرآنية", site: "موسوعة القرآن الكريم (QuranEnc.com)" },
+};
 
 /** A collection's books and chapters, in the edition's order, each with the hadith numbers it holds. */
 async function hadithChapters(env: Env, col: string) {
@@ -2106,7 +2114,7 @@ export default {
       if (p === "/api/quran") {
         const sura = Math.trunc(Number(url.searchParams.get("sura")));
         if (!(sura >= 1 && sura <= 114)) return bad("Give ?sura=1..114.", 400);
-        return edgeCached("quran/" + sura, 300, () => quranSura(env, sura));
+        return edgeCached("quran2/" + sura, 300, () => quranSura(env, sura));
       }
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.

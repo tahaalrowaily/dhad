@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <style>
 /* The front door: search first, one real piece of accepted work beside it, then three doors (read, look up,
    contribute), live numbers, and the latest accepted work. Everything else has its own page. */
@@ -102,12 +102,21 @@
 .latest .who{font-size:.82rem;color:var(--ink-2)}
 .latest .who a{color:inherit;text-decoration:none}.latest .who a:hover{color:var(--lapis);text-decoration:underline}
 .how p{margin:0;line-height:1.9;color:var(--ink-2)}
-/* Partners: one card each, side by side as they grow. */
-.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.plist li{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+/* Partners: their logos, then who they are and what they give. */
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plist li{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;align-items:center}
+.plist .txt{display:flex;flex-direction:column;gap:6px}
 .plist b{font-family:var(--f-head);font-size:1.08rem;font-weight:600}.plist b a{color:var(--ink);text-decoration:none}.plist b a:hover{color:var(--lapis)}
-.plist .sites{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;direction:ltr;justify-content:flex-end}
 .plist .what{font-size:.9rem;line-height:1.8;color:var(--ink-2)}
+@media (max-width:720px){.plist li{grid-template-columns:minmax(0,1fr)}}
+.plate{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.plate img{display:block;width:auto}.plate .org img{height:56px}
+.plate .sites{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px}
+.plate .ih{height:22px}.plate .he{height:40px}.plate .qe{height:34px}
+/* In the dark theme: the partners' own light logos (the association's, QuranEnc's white one); HadeethEnc's in white like it. */
+.plate .dk{display:none}
+:root[data-theme="dark"] .plate{background:transparent}:root[data-theme="dark"] .plate .lt{display:none}:root[data-theme="dark"] .plate .dk{display:block}:root[data-theme="dark"] .plate .he{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plate{background:transparent}:root:not([data-theme="light"]) .plate .lt{display:none}:root:not([data-theme="light"]) .plate .dk{display:block}:root:not([data-theme="light"]) .plate .he{filter:brightness(0) invert(1)}}
 .how h2{font-size:1.2rem;margin-bottom:8px}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.doors{grid-template-columns:minmax(0,1fr)}.example{padding:20px 18px 16px}.example .verse{grid-template-columns:1fr;font-size:1.25rem;gap:0}}
@@ -115,7 +124,7 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=6"></script>
+<script src="/nav.js?v=7"></script>
 <script src="/tasks.js?v=4"></script>
 
 <main class="wrap">
@@ -179,9 +188,12 @@
   <section class="section partners" aria-labelledby="partners-h">
     <div class="sec-head"><h2 id="partners-h">شركاؤنا</h2><a class="more" href="/data.html">المصادر وتراخيصها</a></div>
     <ul class="plist">
-      <li><b><a href="https://islamiccontent.org" rel="noopener">جمعية خدمة المحتوى الإسلامي باللغات</a></b>
-        <span class="sites"><a href="https://islamhouse.com" rel="noopener">IslamHouse.com</a><a href="https://hadeethenc.com" rel="noopener">HadeethEnc.com</a><a href="https://quranenc.com" rel="noopener">QuranEnc.com</a></span>
-        <span class="what">شروح الأحاديث ومعاني كلماتها وفوائدها من «موسوعة الأحاديث النبوية»، في صفحات الحديث بنصها ومع ذكر مصدرها.</span></li>
+      <li><div class="plate">
+          <a class="org" href="https://islamiccontent.org" rel="noopener"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></a>
+          <span class="sites"><a href="https://islamhouse.com" rel="noopener"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></a><a href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com: موسوعة الأحاديث النبوية"></a><a href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"></a></span>
+        </div>
+        <div class="txt"><b><a href="https://islamiccontent.org" rel="noopener">جمعية خدمة المحتوى الإسلامي باللغات</a></b>
+        <span class="what">فريق IslamHouse.com وموسوعة الأحاديث النبوية وموسوعة القرآن الكريم. تُعرض شروح الأحاديث ومعاني كلماتها وفوائدها من «موسوعة الأحاديث النبوية» في صفحات الحديث، وتفسير كل آية من «المختصر في تفسير القرآن الكريم» من «موسوعة القرآن الكريم» في صفحات السور، بنصهما ومع ذكر مصدرهما.</span></div></li>
     </ul>
   </section>
 </main>

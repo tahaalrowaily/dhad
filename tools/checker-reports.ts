@@ -6,7 +6,7 @@
 //   node tools/checker-reports.ts decline <id> "<reason>"    the checker was right: close the report with the reason
 // A report the checker should have accepted needs no command: fix the checker, add a test, deploy, and the daily
 // re-run (Worker cron 17 3 * * *) accepts and pays it.
-import { execFileSync } from "node:child_process";
+import { d1 } from "./d1.ts";
 
 const SITE = process.env.SITE_URL ?? "https://dhadproject.org";
 const REPO = process.env.GITHUB_REPOSITORY ?? "tahaalrowaily/dhad";
@@ -74,9 +74,7 @@ if (cmd === "issues") {
   // The report closes, and its fix task leaves the pool (unless an agent holds it).
   const sql = `UPDATE checker_reports SET status = 'declined', resolution = '${reason.replace(/'/g, "''")}', resolved_at = datetime('now') WHERE id = ${Number(id)} AND status = 'open'; ` +
     `UPDATE tasks SET status = 'unresolved' WHERE id = 'oss/checker/${Number(id)}' AND status = 'open'`;
-  // Wrangler signs in with OAuth; the API token in the environment lacks D1.
-  const env = { ...process.env }; delete env.CLOUDFLARE_API_TOKEN;
-  execFileSync("npx", ["-y", "wrangler@4", "d1", "execute", "dhad", "--remote", "--command", sql], { cwd: new URL("../apps/api/", import.meta.url), env, stdio: "inherit", shell: process.platform === "win32" });
+  d1(sql);
   console.log(`Report ${id} declined. Its issue closes at the next daily run (or: node tools/checker-reports.ts issues).`);
 } else {
   console.log("Use: issues | list | decline <id> \"<reason>\"");

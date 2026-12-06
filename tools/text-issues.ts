@@ -10,7 +10,7 @@
 //   node tools/text-issues.ts settle <task> fixed|declined "<why>"
 //                                             the notes and slips of a task are decided: the book was wrong and the
 //                                             reading is known (fixed), or the text was right (declined)
-import { execFileSync } from "node:child_process";
+import { d1 } from "./d1.ts";
 
 const SITE = process.env.SITE_URL ?? "https://dhadproject.org";
 const REPO = process.env.GITHUB_REPOSITORY ?? "tahaalrowaily/dhad";
@@ -23,11 +23,6 @@ const gh = async (path: string, init: RequestInit = {}) => {
   const r = await fetch("https://api.github.com" + path, { ...init, headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "dhad-tools", ...(init.headers ?? {}) } });
   if (!r.ok) throw new Error(`GitHub ${path}: ${r.status} ${await r.text()}`);
   return r.json() as Promise<any>;
-};
-// Wrangler signs in with OAuth; the API token in the environment lacks D1.
-const d1 = (sql: string) => {
-  const env = { ...process.env }; delete env.CLOUDFLARE_API_TOKEN;
-  execFileSync("npx", ["-y", "wrangler@4", "d1", "execute", "dhad", "--remote", "--command", sql], { cwd: new URL("../apps/api/", import.meta.url), env, stdio: "inherit", shell: process.platform === "win32" });
 };
 const sq = (s: string) => `'${s.replace(/'/g, "''")}'`;
 

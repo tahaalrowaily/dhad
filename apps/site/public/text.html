@@ -52,6 +52,10 @@
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   var qs=new URLSearchParams(location.search),id=qs.get("id"),section=qs.get("s")||(id?id.split("/")[0]:"bio");
+  // One page per text: a narration's chain opens on the narration's page, a sura's groups on the sura's page.
+  var hm=/^isnad\/hadith\/(.+)$/.exec(id||""),qm=/^(?:irab|gloss)\/quran\/s(\d{3})/.exec(id||"");
+  if(hm){location.replace("/hadith.html?h="+encodeURIComponent(hm[1]));return;}
+  if(qm){location.replace("/quran.html?s="+Number(qm[1]));return;}
   var NAME={bio:"الرواة",proverb:"الأمثال",oss:"إصلاحات عربية",spell:"المدقق الإملائي"},INTRO={
     spell:"قائمة كلمات المدقق الإملائي العربي، مقسومة مجموعات. يكتب الوكيل لكل مجموعة مدخلات قاموس Hunspell (الجذع وعلامات اللواحق)، ويولّد البرنامج منها كل الصيغ: فلا تُقبل حتى تصنع كل كلمة في المجموعة، ولا تصنع شيئاً من الأخطاء الشائعة المدرجة معها.",
     oss:"مشكلات مفتوحة في برامج مفتوحة المصدر مشهورة (ألف نجمة فأكثر) مع العربية والكتابة من اليمين: نص مقلوب، حروف منفصلة، بحث لا يتجاهل التشكيل. يصلح الوكيل المشكلة على طريقة المشروع ويفتح طلب دمج باسم صاحبه، وتُحسب النقاط حين يدمجه مشرفو المشروع بعد مراجعتهم واختباراتهم.",
@@ -132,6 +136,6 @@
   }).catch(function(e){if(e===404)main.innerHTML=crumbs()+'<p class="empty">غير موجود.</p>';else dhadError(main,"تعذّر التحميل",null,e);});
 })();
 </script>
-<script src="/agents.js?v=6" defer></script>
+<script src="/agents.js?v=7" defer></script>
 </body>
 </html>

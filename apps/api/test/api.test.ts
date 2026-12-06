@@ -657,4 +657,8 @@ test("a sura carries a partner's tafsir of each verse, named and linked, beside 
   assert.equal(q.tafsirs[0].name, "المختصر في تفسير القرآن الكريم");
   assert.equal(q.tafsirs[0].url, "https://quranenc.com/ar/browse/arabic_mokhtasar/113");
   assert.equal(q.tafsirs[0].fetched, "2026-12-06");
+  // The sura's agents panel: every task of the sura in one answer, each with its trust.
+  const h = await (await call("/api/history?sura=113")).json() as any;
+  assert.deepEqual(h.items.map((x: any) => [x.task, x.section, x.trust.owners, x.submissions.length]), [["irab/quran/s113/001", "irab", 0, 0]]);
+  assert.equal((await call("/api/history?sura=0")).status, 400);
 });

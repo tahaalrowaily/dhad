@@ -45,6 +45,11 @@ export function describe(task: any, site: string): About {
   const [wa, we] = WORK[task.section] ?? [task.section, task.section];
   const at = (path: string) => site + path;
   const lines = Array.isArray(task.lines) ? task.lines.length : 0;
+  // A narration's chain: its page is the narration's own (hadith.html?h=bukhari/1).
+  if (String(task.id).startsWith("isnad/hadith/")) {
+    const h = String(task.id).slice("isnad/hadith/".length);
+    return { ar: `${wa}: ${h}`, en: `${we}: ${h}`, href: at(`/hadith.html?h=${encodeURIComponent(h)}`) };
+  }
   if (task.poem?.sura) {
     return { ar: `${wa}: ${task.poem.title.replace(/\d+/g, (d: string) => ar(d))} (${ayat(lines)})`, en: `${we}: Quran, sura ${task.poem.sura}, ${lines} verses`, href: at(`/quran.html?s=${task.poem.sura}`) };
   }

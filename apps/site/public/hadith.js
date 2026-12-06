@@ -102,12 +102,70 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       }).join("") + "</ol>" +
       '<footer class="cmt-foot">ربط كل راوٍ بترجمته من عمل الوكلاء، ويصير موثوقاً إذا اتفق عليه ثلاثة. وما لم يثبت بعد يظهر خطه في السند منقّطاً.</footer></section>';
   };
-  var nar = function (h, c) {
-    return '<article class="nar"' + (h.id ? ' id="h-' + esc(String(h.id).split("/")[1]) + '"' : "") + '><span class="no">' + (h.id ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">' : "") + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + (h.id ? "</a>" : "") + "</span>" +
+  // One page for a narration and its chapter: the chapter's narrations as cards, and the one asked for opened in
+  // its place with everything about it (the explanation, the chain's men, the same text in the other collections).
+  // A chapter's own address opens its first narration, so a narration never has two different pages.
+  var nar = function (h, open) {
+    var href = "/hadith.html?h=" + encodeURIComponent(h.id);
+    return '<article class="nar' + (open ? " open" : "") + '" id="h-' + esc(String(h.id).split("/")[1]) + '">' +
+      '<div class="top">' + (open ? '<span class="no">رقم ' + ar(h.n) + "</span>" : '<a class="no" href="' + href + '">رقم ' + ar(h.n) + "</a>") +
+      (open ? "" : '<span class="marks">' + (h.explained ? '<span class="tag ex">شرح</span>' : "") + (h.links ? '<span class="tag">في الكتب الأخرى ' + ar(h.links) + "</span>" : "") + "</span>") + "</div>" +
       '<p class="isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +
       (h.comment ? '<p class="comment">' + show(h.comment) + "</p>" : "") +
-      '<div class="meta"><span></span>' + (h.links ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">النص في كتب أخرى (' + ar(h.links) + ")</a>" : "") + "</div></article>";
+      (open ? "" : '<a class="more" href="' + href + '">افتح الرواية: سندها ورواتها' + (h.explained ? " وشرحها" : "") + " وما يوافقها في الكتب الأخرى</a>") + "</article>";
   };
+  // The same text in the other collections, shown the way a book part shows its other editions: a row of pills over
+  // the text («النص في:»), this collection's first; a pill puts that collection's narration in the card, with the
+  // words this one lacks marked. Many places: the first few, and the rest a click away.
+  var fold = function (w) { return String(w).replace(/[ً-ْٰـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه"); };
+  /** The other text with the words not in this one marked (a word-level common subsequence; long texts unmarked). */
+  var differ = function (mine, other) {
+    var a = String(mine || "").split(/\s+/).filter(Boolean), b = String(other || "").split(/\s+/).filter(Boolean);
+    if (!a.length || !b.length || a.length * b.length > 250000) return show(other);
+    var fa = a.map(fold), fb = b.map(fold), n = a.length, m = b.length, L = [];
+    for (var i = 0; i <= n; i++) { L.push(new Uint16Array(m + 1)); }
+    for (i = n - 1; i >= 0; i--) for (var j = m - 1; j >= 0; j--) L[i][j] = fa[i] === fb[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var keep = {}, x = 0, y = 0;
+    while (x < n && y < m) { if (fa[x] === fb[y]) { keep[y] = 1; x++; y++; } else if (L[x + 1][y] >= L[x][y + 1]) x++; else y++; }
+    return b.map(function (w, k) { return keep[k] ? show(w) : '<span class="dif" title="ليست في رواية هذه الصفحة">' + show(w) + "</span>"; }).join(" ");
+  };
+  var SHOWN = 6;
+  var edsHtml = function (h, c) {
+    if (!h.links.length) return '<div class="eds"><span class="muted">النص في:</span><a href="#" aria-current="true" data-i="-1">' + esc(c.title) + " <small>" + ar(h.n) + '</small></a><span class="muted">ولم يجده البرنامج في الكتب الأخرى.</span></div>';
+    return '<div class="eds" role="group" aria-label="النص في الكتب الأخرى"><span class="muted">النص في:</span><a href="#" aria-current="true" data-i="-1">' + esc(c.title) + " <small>" + ar(h.n) + "</small></a>" +
+      h.links.map(function (l, i) {
+        var lc = byKey[l.col] || { title: l.col };
+        return '<a href="/hadith.html?h=' + encodeURIComponent(l.id) + '" data-i="' + i + '"' + (h.links.length > SHOWN + 2 && i >= SHOWN ? " hidden" : "") + ' title="' + (l.label === "same" ? "النص نفسه تقريباً" : "نص قريب") + '">' + esc(lc.title) + " <small>" + ar(l.n) + "، " + ar(Math.round(l.score * 100)) + "٪</small></a>";
+      }).join("") + (h.links.length > SHOWN + 2 ? '<button type="button" class="eds-more">' + (function (r) { return "و" + ar(r) + (r <= 10 ? " مواضع أخرى" : " موضعاً آخر"); })(h.links.length - SHOWN) + "</button>" : "") + "</div>";
+  };
+  var opened = function (h) {
+    var c = byKey[h.col] || { title: h.col };
+    return '<div class="opened" data-h="' + esc(h.id) + '">' + edsHtml(h, c) + nar(h, true) + '<p class="ednote" hidden></p>' + explainHtml(h.explained) + (h.chain ? menHtml(h.chain) : "") + "</div>";
+  };
+  /** The pills: put another collection's narration in the card, or this one back. */
+  var wireEds = function (box, h) {
+    var card = box.querySelector(".nar.open"), note = box.querySelector(".ednote"), own = { isnad: card.querySelector(".isnad").innerHTML, matn: card.querySelector(".matn").innerHTML, no: card.querySelector(".no").innerHTML };
+    box.querySelector(".eds").addEventListener("click", function (e) {
+      var more = e.target.closest(".eds-more");
+      if (more) { box.querySelectorAll(".eds a[hidden]").forEach(function (a) { a.hidden = false; }); more.remove(); return; }
+      var a = e.target.closest("a[data-i]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      box.querySelectorAll(".eds a").forEach(function (x) { x.removeAttribute("aria-current"); });
+      a.setAttribute("aria-current", "true");
+      var i = Number(a.getAttribute("data-i"));
+      if (i < 0) { card.querySelector(".isnad").innerHTML = own.isnad; card.querySelector(".matn").innerHTML = own.matn; card.querySelector(".no").innerHTML = own.no; note.hidden = true; card.classList.remove("other"); return; }
+      var l = h.links[i], lc = byKey[l.col] || { title: l.col };
+      card.querySelector(".no").innerHTML = esc(lc.title) + "، رقم " + ar(l.n);
+      card.querySelector(".isnad").innerHTML = show(l.isnad || "");
+      card.querySelector(".matn").innerHTML = differ(h.matn, l.matn);
+      card.classList.add("other");
+      note.hidden = false;
+      note.innerHTML = "هذا نص " + esc(lc.title) + "، رقم " + ar(l.n) + (l.chapter || l.book ? " (" + show(l.chapter || l.book) + ")" : "") + "، " + (l.label === "same" ? "وهو النص نفسه تقريباً" : "وهو نص قريب") + " بنسبة " + ar(Math.round(l.score * 100)) + "٪. " +
+        "المظلَّل كلمات ليست في رواية هذه الصفحة. يقارن البرنامج كلمات النص وحدها، وليس في هذا حكم على الحديث. " + '<a href="/hadith.html?h=' + encodeURIComponent(l.id) + '">افتح الرواية في بابها ←</a>';
+    });
+  };
+  var getJson = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
 
   if (!col && !hid) {
     // The list: the collections, each opening its chapters.
@@ -125,35 +183,59 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
     return;
   }
   intro.hidden = true;
+  // ?c=malik&n=115 (an old book part's link): narration 115 of the Muwatta.
+  if (col && at && !hid) { location.replace("/hadith.html?h=" + encodeURIComponent(col + "/" + at)); return; }
+
+  /** A chapter's page of narrations (a hundred to a page), with `focus` (the narration in full) opened in place. */
+  var chapter = function (c, k, chs, x, pg, focus) {
+    var from = x.first + pg * 100, to = Math.min(x.last, from + 99), i = chs.indexOf(x);
+    return getJson("/api/hadith?col=" + k + "&from=" + from + "&to=" + to).then(function (r) {
+      var list = r.hadiths || [];
+      if (!focus) {
+        // The chapter's own address: its first narration opens, and the address becomes that narration's.
+        if (!list.length) { view.innerHTML = '<p class="empty">لا روايات في هذا الباب.</p>'; return; }
+        return getJson("/api/hadith?id=" + encodeURIComponent(list[0].id)).then(function (h) {
+          history.replaceState(null, "", "/hadith.html?h=" + encodeURIComponent(h.id));
+          draw(h, true);
+        });
+      }
+      draw(focus, false);
+      function draw(h, own) {
+        var prev = pg > 0 ? '<a href="/hadith.html?c=' + k + "&ch=" + x.ch + "&p=" + (pg - 1) + '">→ ما قبله من الباب</a>' : i > 0 ? '<a href="/hadith.html?c=' + k + "&ch=" + chs[i - 1].ch + '">→ الباب السابق</a>' : "<span></span>";
+        var next = to < x.last ? '<a href="/hadith.html?c=' + k + "&ch=" + x.ch + "&p=" + (pg + 1) + '">تتمة الباب ←</a>' : i < chs.length - 1 ? '<a href="/hadith.html?c=' + k + "&ch=" + chs[i + 1].ch + '">الباب التالي ←</a>' : "<span></span>";
+        document.title = c.title + "، رقم " + h.n + " | ضاد";
+        view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + k], ["رقم " + ar(h.n), ""]]) +
+          (x.chapter && x.book ? '<p class="kitab" style="margin:0">' + show(x.book) + "</p>" : "") + '<h1 style="font-size:1.5rem">' + show(x.chapter || x.book || c.title) + "</h1>" +
+          '<p class="muted" style="font-size:.9rem">' + esc(c.title) + (x.count > 1 ? "، في هذا الباب " + ar(x.count) + " رواية" : "") + "</p></div>" +
+          list.map(function (y) { return y.id === h.id ? opened(h) : nar(y); }).join("") + (list.some(function (y) { return y.id === h.id; }) ? "" : opened(h)) +
+          '<div class="pagerow">' + prev + next + "</div>";
+        foldExplain(view);
+        var box = view.querySelector(".opened");
+        if (box) wireEds(box, h);
+        if (box && list[0] && list[0].id !== h.id) box.scrollIntoView({ block: "start" });
+        // The agents' panel is for the opened narration's chain; agents.js draws it itself when the address had ?h=.
+        if (own) { var go = function () { if (window.dhadAgents) dhadAgents({ url: "/api/history?ids=" + encodeURIComponent("isnad/hadith/" + h.id) }); }; if (window.dhadAgents) go(); else document.addEventListener("DOMContentLoaded", go); }
+      }
+    });
+  };
 
   if (hid) {
-    // One narration, and the same or a close text in the other collections.
-    fetch("/api/hadith?id=" + encodeURIComponent(hid)).then(function (r) { return r.json(); }).then(function (h) {
+    getJson("/api/hadith?id=" + encodeURIComponent(hid)).then(function (h) {
       if (h.error) { view.innerHTML = '<p class="empty">لا حديث بهذا الرقم.</p>'; return; }
       var c = byKey[h.col] || { title: h.col };
-      document.title = c.title + " " + h.n + " | ضاد";
-      view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col], ["رقم " + ar(h.n), ""]]) +
-        "<h1>" + esc(c.title) + "، رقم " + ar(h.n) + '</h1><p class="muted">' + show(h.book) + (h.book && h.chapter ? "، " : "") + show(h.chapter) + "</p></div>" +
-        nar({ n: h.n, isnad: h.isnad, matn: h.matn, comment: h.comment, chain: h.chain }) + explainHtml(h.explained) + (h.chain ? menHtml(h.chain) : "") +
-        '<h2 style="font-size:1.2rem;margin-top:26px">النص في الكتب الأخرى</h2>' +
-        '<p class="muted" style="font-size:.88rem">يقارن البرنامج كلمات النص وحدها: «النص نفسه تقريباً» إذا وُجد ٨٥٪ فأكثر من كلمات الأقصر في الآخر، و«نص قريب» إذا وُجد ٦٠٪ فأكثر. وليس في هذا حكم على الحديث.</p>' +
-        (h.links.length ? h.links.map(function (l) {
-          var lc = byKey[l.col] || { title: l.col };
-          return '<article class="nar"><div class="meta" style="margin:0"><a href="/hadith.html?h=' + encodeURIComponent(l.id) + '">' + esc(lc.title) + "، رقم " + ar(l.n) + "</a>" +
-            '<span class="score">' + (l.label === "same" ? "النص نفسه تقريباً" : "نص قريب") + "، " + ar(Math.round(l.score * 100)) + "٪</span></div>" +
-            '<p class="matn">' + show(l.matn) + '</p><p class="isnad" style="margin:0">' + show(l.book) + (l.book && l.chapter ? "، " : "") + show(l.chapter) + "</p></article>";
-        }).join("") : '<p class="empty">لم يجد البرنامج هذا النص في الكتب الأخرى.</p>');
-      foldExplain(view);
-    }).catch(fail);
+      return getJson("/api/hadith?col=" + h.col).then(function (d) {
+        var chs = d.chapters || [], x = chs.filter(function (y) { return y.ch === h.ch; })[0];
+        if (!x) { view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col]]) + "</div>" + opened(h); foldExplain(view); wireEds(view.querySelector(".opened"), h); return; }
+        return chapter(c, h.col, chs, x, Math.max(0, Math.floor((h.pos - x.first) / 100)), h);
+      });
+    }).catch(function (e) { if (e === 404 || e === 400) view.innerHTML = '<p class="empty">لا حديث بهذا الرقم.</p>'; else fail(e); });
     return;
   }
 
   var c = byKey[col];
   if (!c) { view.innerHTML = '<p class="empty">لا كتاب بهذا الاسم. <a href="/hadith.html">كتب الحديث</a></p>'; return; }
   document.title = c.title + " | ضاد";
-  // ?c=malik&n=115 opens the chapter that holds narration 115, at its page, with the narration marked.
-  var go = function (pos) {
-  fetch("/api/hadith?col=" + col).then(function (r) { return r.json(); }).then(function (d) {
+  getJson("/api/hadith?col=" + col).then(function (d) {
     var chs = d.chapters || [];
     if (!ch) {
       // The books and chapters, in the edition's order.
@@ -165,24 +247,8 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, ""]]) + "<h1>" + esc(c.title) + '</h1><p class="muted">' + esc(c.author) + "، ت " + ar(c.died) + " هـ. " + ar(chs.length) + " باباً، وعدد الروايات بجانب كل باب.</p></div>" + html + (book !== null ? "</ul>" : "");
       return;
     }
-    // One chapter: its narrations, a hundred to a page.
     var x = chs.filter(function (y) { return y.ch === ch; })[0];
     if (!x) { view.innerHTML = '<p class="empty">لا باب بهذا الرقم.</p>'; return; }
-    if (pos != null) page = Math.max(0, Math.floor((pos - x.first) / 100));
-    var from = x.first + page * 100, to = Math.min(x.last, from + 99), i = chs.indexOf(x);
-    fetch("/api/hadith?col=" + col + "&from=" + from + "&to=" + to).then(function (r) { return r.json(); }).then(function (r) {
-      var prev = i > 0 ? '<a href="/hadith.html?c=' + col + "&ch=" + chs[i - 1].ch + '">→ الباب السابق</a>' : "<span></span>";
-      var next = to < x.last ? '<a href="/hadith.html?c=' + col + "&ch=" + ch + "&p=" + (page + 1) + '">تتمة الباب ←</a>' : i < chs.length - 1 ? '<a href="/hadith.html?c=' + col + "&ch=" + chs[i + 1].ch + '">الباب التالي ←</a>' : "<span></span>";
-      view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + col], [x.chapter ? "باب" : "الكتاب", ""]]) +
-        '<p class="kitab" style="margin:0">' + show(x.book) + "</p><h1 style=\"font-size:1.5rem\">" + show(x.chapter || x.book) + "</h1></div>" +
-        r.hadiths.map(function (h) { return nar(h); }).join("") + '<div class="pagerow">' + prev + next + "</div>";
-      var here = at && document.getElementById("h-" + at);
-      if (here) { here.classList.add("here"); here.scrollIntoView({ block: "start" }); }
-    }).catch(fail);
+    return chapter(c, col, chs, x, page, null);
   }).catch(fail);
-  };
-  if (at && !ch) fetch("/api/hadith?id=" + encodeURIComponent(col + "/" + at)).then(function (r) { return r.json(); }).then(function (h) {
-    if (h.ch) { ch = h.ch; go(h.pos); } else go(null);
-  }).catch(function () { go(null); });
-  else go(null);
 })();

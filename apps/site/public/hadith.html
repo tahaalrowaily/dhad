@@ -41,7 +41,28 @@
 .chapters a:hover{background:var(--sheet)}
 .chapters small{color:var(--ink-2);white-space:nowrap}
 .nar{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;margin-top:12px}
-.nar.here{border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft);scroll-margin-top:calc(var(--head-h,64px) + 16px)}
+/* One page for a chapter and its narrations: cards, and the narration asked for opened in its place. */
+.nar .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.nar a.no{text-decoration:none}.nar a.no:hover{text-decoration:underline}
+.nar .marks{display:flex;gap:6px;flex-wrap:wrap}
+.nar .tag{font-size:.72rem;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--ink-2);background:var(--paper)}
+.nar .tag.ex{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold)}
+.nar .more{display:inline-block;margin-top:6px;font-size:.84rem}
+.opened{margin-top:16px;padding:2px 16px 18px;border:1px solid var(--gold-line);border-inline-start:3px solid var(--gold);border-radius:calc(var(--r) + 4px);background:linear-gradient(var(--gold-soft),transparent 220px);scroll-margin-top:calc(var(--head-h,64px) + 12px)}
+.opened>.nar.open{margin-top:14px;box-shadow:0 1px 0 var(--rule)}.opened>.nar.open .no{font-size:.9rem;font-weight:600}
+/* The same text in other collections: pills over the text, as a book part shows its editions (part.html .eds). */
+.eds{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.88rem;margin-top:14px}
+.eds a{white-space:nowrap;padding:4px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink-2);background:var(--sheet)}
+.eds a small{font-family:var(--f-mono);font-size:.7rem;opacity:.75}
+.eds a:hover{border-color:var(--lapis);color:var(--lapis)}
+.eds a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+.eds>span{flex:none}
+@media (max-width:640px){.opened .eds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.opened .eds::-webkit-scrollbar{display:none}.opened .eds a,.opened .eds button{flex:none}}
+.eds .eds-more{white-space:nowrap;font:inherit;font-size:.82rem;border:0;background:none;color:var(--lapis);cursor:pointer;padding:4px 6px}
+.dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px;cursor:help}
+.opened>.eds+.nar.open{margin-top:10px}.nar.open.other{border-color:var(--lapis);box-shadow:inset -3px 0 0 var(--lapis)}
+.ednote{font-size:.86rem;color:var(--ink-2);background:var(--sheet);border:1px dashed var(--rule-2,var(--rule));border-radius:var(--r);padding:8px 12px;margin:8px 0 0;line-height:1.8}
+@media (max-width:640px){.opened{padding:2px 8px 14px}}
 .nar .no{font-size:.8rem;color:var(--gold)}
 .nar .isnad{font-size:.88rem;color:var(--ink-2);line-height:1.9;margin:4px 0}
 .nar .matn{font-family:var(--f-display);font-size:1.3rem;line-height:2.1;margin:4px 0}
@@ -136,7 +157,7 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=10"></script>
+<script src="/hadith.js?v=13"></script>
 <script src="/agents.js?v=7" defer></script>
 </body>
 </html>

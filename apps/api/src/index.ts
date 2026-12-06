@@ -1177,9 +1177,9 @@ async function hadithChapters(env: Env, col: string) {
 }
 /** The narrations in places from..to of the book (a chapter), with their chains and texts, and how many other collections carry each. */
 async function hadithRange(env: Env, col: string, from: number, to: number) {
-  const rows = (await env.DB.prepare("SELECT h.id, h.n, h.k, h.book, h.chapter, h.payload, (SELECT COUNT(*) FROM hadith_links l WHERE l.a = h.id) AS links FROM hadiths h WHERE h.col = ? AND h.pos BETWEEN ? AND ? ORDER BY h.pos").bind(col, from, to).all<any>()).results;
+  const rows = (await env.DB.prepare("SELECT h.id, h.n, h.k, h.book, h.chapter, h.payload, (SELECT COUNT(*) FROM hadith_links l WHERE l.a = h.id) AS links, EXISTS (SELECT 1 FROM hadith_explanations e WHERE e.hadith = h.id) AS explained FROM hadiths h WHERE h.col = ? AND h.pos BETWEEN ? AND ? ORDER BY h.pos").bind(col, from, to).all<any>()).results;
   const out = [];
-  for (const r of rows) { const t = await hydrate(env, r.payload); out.push({ id: r.id, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links: r.links }); }
+  for (const r of rows) { const t = await hydrate(env, r.payload); out.push({ id: r.id, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links: r.links, explained: !!r.explained }); }
   return { col, from, to, hadiths: out };
 }
 /** One narration, and the narrations of other collections with the same or a close text (tools/hadith-links.ts). */
@@ -1189,7 +1189,7 @@ async function hadithOne(env: Env, id: string) {
   const t = await hydrate(env, r.payload);
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
   const links = [];
-  for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, matn: lt.matn, score: l.score, label: l.label }); }
+  for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, isnad: lt.isnad, matn: lt.matn, score: l.score, label: l.label }); }
   return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id) };
 }
 

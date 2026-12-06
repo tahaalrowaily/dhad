@@ -10,7 +10,9 @@
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
   function ago(t) { var m = Math.max(0, Math.round((Date.now() - Date.parse(String(t).replace(" ", "T") + "Z")) / 60000)); return m < 1 ? "الآن" : m < 60 ? "قبل " + ar(m) + " د" : m < 1440 ? "قبل " + ar(Math.round(m / 60)) + " س" : "قبل " + ar(Math.round(m / 1440)) + " يوم"; }
 
-  var qs = new URLSearchParams(location.search), id = qs.get("id"), path = location.pathname.replace(/\.html$/, "");
+  var qs = new URLSearchParams(location.search), path = location.pathname.replace(/\.html$/, "");
+  // A narration's page (hadith.html?h=bukhari/5): the work on it is its chain task.
+  var id = qs.get("id") || (path === "/hadith" && qs.get("h") ? "isnad/hadith/" + qs.get("h") : null);
   if (!id) return;
   var ids = [id];
   // An entry also has the verses it quotes, and its root's word-engine task (when there is one).

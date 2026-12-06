@@ -49,6 +49,17 @@
 .q{color:var(--ok)}
 .score{font-size:.8rem;color:var(--ink-2)}
 .pagerow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+/* The men of a chain: linked to their Taqrib entry; a solid line once three owners agree, dotted before. */
+.nar .isnad .man{color:var(--ink);text-decoration:none;border-bottom:1.5px dotted var(--lapis)}
+.nar .isnad a.man.t{border-bottom:1.5px solid var(--ok)}
+.nar .isnad span.man{border-bottom-color:var(--rule)}
+.nar .isnad a.man:hover{background:var(--lapis-soft)}
+.men{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.men li{display:grid;grid-template-columns:minmax(8rem,auto) 1fr auto;gap:4px 14px;align-items:baseline;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 14px;font-size:.92rem}
+.men .said{font-family:var(--f-display);font-size:1.05rem}
+.men .ent small{display:block;color:var(--ink-2);font-size:.8rem}
+.men .own{font-size:.78rem;color:var(--ink-2);white-space:nowrap}.men .own.t{color:var(--ok)}
+@media (max-width:620px){.men li{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -76,6 +87,7 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=3"></script>
+<script src="/hadith.js?v=4"></script>
+<script src="/agents.js?v=6" defer></script>
 </body>
 </html>

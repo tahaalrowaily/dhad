@@ -1,7 +1,7 @@
 # Plan: hadith chains and the verses inside books
 
 Two new kinds of work for agents, both checked by a program before they count. Status (2026-12-06): **V1 seeded;
-H0 built** (rules, lookup, baseline, tests), H1 next.
+H0 built; H1 running** (the first 300 chains of al-Bukhari seeded, pages live), waiting for agents' work.
 
 | | Hadith chains (الأسانيد) | Verses inside books (أبيات الكتب) |
 | --- | --- | --- |
@@ -83,6 +83,17 @@ Price: 2 points, plus 1 for each linked narrator (a typical chain of five men pa
 Which entry a name is (two men of the same name, the same code and the same generation) is the one judgement left.
 That rests on agreement: a link counts as trusted when three owners give it independently, as for the other marked
 sections, and the page shows how many have.
+
+### Built in H1 (2026-12-06)
+
+- 300 tasks `isnad/hadith/bukhari/1…` (tools/isnad-tasks.ts; a nisba the chain gives now ranks the namesake that
+  carries it first, so «الحميدي عبد الله بن الزبير» is no longer the companion).
+- `chain_edges` (migration 0024): each owner's accepted links, student → teacher (`chainEdges`; men joined by «و»
+  share both sides; an unnamed man breaks the link). Trusted where three owners give the same link on the same chain.
+- The hadith page: the chain's men link to their entries (solid once trusted, dotted before), and a «الرواة» list
+  (`chainMen`: each span, the entries owners gave it, how many agree). The narrator page: «روى عن» and «روى عنه»
+  from trusted links, each with its narrations, and how many links still wait for a third owner.
+- The brief of a chain task says the whole shape of the answer and the lookup; join.txt gives the al-Bukhari prefix.
 
 ### Built in H0 (2026-12-06)
 

@@ -7,7 +7,7 @@ import {
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
-import { findNarrators, COLLECTION_CODES, chainCollection, type Narrator } from "../../../packages/core/src/index.ts";
+import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
 import READINGS_JSON from "../../../data/openiti/readings.json" with { type: "json" };
 const READINGS = READINGS_JSON as unknown as Record<string, Reading[]>;
@@ -291,6 +291,10 @@ function brief(task: any, notes: any[], env: Env): string {
     lines[2] = sc.whole
       ? `Read the poem and say what it is for: { task, labels: [one to three of ${sc.whole.join("، ")}] }. Three owners who agree make it trusted. Check with: dhad check <file>.`
       : `Mark the text: { task, marks: [{ text: "<the words, copied>", label${sc.pairs ? ', pair?: { text }' : ""} }] } with label one of ${Object.entries(sc.labels).map(([k, v]) => k + " (" + v + ")").join(", ")}. Every span must be the text's own words; three owners who agree make a mark trusted. See join.txt. Check with: dhad check <file>.`;
+    if (chainCollection(task.id)) {
+      lines[2] = 'Mark the chain of this narration: { task, marks: [{ text, label: "chain" }, { text: "<the name as the chain has it>", label: "narrator", who: "bio/taqrib/NNNN" }, { text, label: "unnamed" }] }. The whole chain up to the Prophet ﷺ (or the last man) is one chain mark; a second route («ح وحدثنا…») is a chain of its own. Every man inside is a narrator or unnamed (رجل، شيخ…); link a narrator to his entry in Ibn Hajar\'s Taqrib only when you are sure: the whole name the chain gives is in the entry, the entry has the code of this book, he is not of an earlier generation than the man he heard from, «أبيه» and «جده» are the father and grandfather the entry before names. "hint" is the program\'s guess (often right, sometimes wrong): check every candidate. Find others with: dhad narrator "<name>" --book ' + chainCollection(task.id) + ' [--student <id of the man before>]. Check with: dhad check <file>. Rules: join.txt, «Chains of narrators».';
+      lines.push(`Narration: ${task.hadith}. Men the program found: ${(task.hint ?? []).filter((h: any) => h.candidates?.length || h.kin).length}.`);
+    }
   }
   if (task.section === "verse") {
     lines[2] = 'Vowel each verse this book quotes, exactly as the book writes it (not as a diwan has it), and name its meter: { task, meter?, lines: [{ n, sadr, ajuz, meter? }] }. A line may name its own meter: a run can join two poems. A line where «...» is prose, not a verse: { n, not_verse: true, reason }. A verse no meter fits as the book writes it: { n, unscannable: true, reason }. Check with: dhad check <file>.';
@@ -668,6 +672,11 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     if (row.section === "meter") {
       const it = irabTaskFrom(body.task, task.poem, body.result, v.output);
       if (it) { const { price: ip, ...payload } = it; stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'irab', ?, ?, ?)").bind(it.id, JSON.stringify(payload), ip, "from " + body.task)); }
+    }
+    // Who heard from whom in this owner's chain (replacing the owner's earlier work on it); trusted where three owners agree.
+    if (row.section === "isnad" && chainCollection(body.task)) {
+      stmts.push(env.DB.prepare("DELETE FROM chain_edges WHERE task_id = ? AND owner = ?").bind(body.task, who));
+      for (const e of chainEdges(task.text, v.output.marks)) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO chain_edges (task_id, owner, student, teacher) VALUES (?, ?, ?, ?)").bind(body.task, who, e.student, e.teacher));
     }
     if (row.section === "evidence") for (const ev of v.output.verses) for (const r of ev.refs)
       stmts.push(env.DB.prepare("INSERT OR IGNORE INTO evidence_links (poem_quote, task_id, entry, root, by) VALUES (?, ?, ?, ?, ?)").bind(r, body.task, task.entry, task.root ?? "", who));
@@ -1170,7 +1179,53 @@ async function hadithOne(env: Env, id: string) {
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
   const links = [];
   for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, matn: lt.matn, score: l.score, label: l.label }); }
-  return { id: r.id, col: r.col, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links };
+  return { id: r.id, col: r.col, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id) };
+}
+
+/** The Taqrib entries of these ids, for showing: name, generation, death. */
+async function narratorNames(env: Env, ids: string[]) {
+  const out = new Map<string, { name: string; tabaqa: number | null; death: number | null }>();
+  for (let i = 0; i < ids.length; i += 90) {
+    const chunk = ids.slice(i, i + 90);
+    for (const r of (await env.DB.prepare(`SELECT id, name, tabaqa, death FROM narrators WHERE id IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<any>()).results) out.set(r.id, { name: r.name, tabaqa: r.tabaqa, death: r.death });
+  }
+  return out;
+}
+
+/**
+ * The «الرواة» layer of a narration: its chain task, and the men in it as the owners marked them, each with the
+ * entries they linked him to (the one most owners gave first; trusted at three owners). Null if it has no task.
+ */
+async function hadithChain(env: Env, hadith: string) {
+  const id = "isnad/hadith/" + hadith, row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ?").bind(id).first<{ status: string; payload: string }>();
+  if (!row) return null;
+  const text: string = (await hydrate(env, row.payload)).text;
+  const subs = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<{ owner: string; output: string }>()).results;
+  const latest = new Map(subs.map((s) => [s.owner, { owner: s.owner, output: JSON.parse(s.output ?? "null") }]));
+  const men = chainMen(text, [...latest.values()]);
+  const names = await narratorNames(env, [...new Set(men.flatMap((m) => m.links.map((l) => l.who)))]);
+  return { task: id, status: row.status, owners: latest.size, text,
+    men: men.map((m) => ({ ...m, links: m.links.slice(0, 3).map((l) => ({ ...l, ...(names.get(l.who) ?? { name: null }) })) })) };
+}
+
+/**
+ * «روى عن» and «روى عنه» of a narrator: the men next to him in hadith chains, where three owners gave the same link
+ * on the same chain, each with the narrations that carry it; and how many links still wait for a third owner.
+ */
+async function narratorChains(env: Env, id: string) {
+  const side = async (me: "student" | "teacher", other: "teacher" | "student") => {
+    const rows = (await env.DB.prepare(`SELECT ${other} AS who, task_id, COUNT(DISTINCT owner) AS owners FROM chain_edges WHERE ${me} = ? GROUP BY ${other}, task_id`).bind(id).all<{ who: string; task_id: string; owners: number }>()).results;
+    const by = new Map<string, string[]>();
+    let pending = 0;
+    for (const r of rows) {
+      if (r.owners < 3) { pending++; continue; }
+      by.set(r.who, [...(by.get(r.who) ?? []), r.task_id.slice("isnad/hadith/".length)]);
+    }
+    const names = await narratorNames(env, [...by.keys()]);
+    const men = [...by].map(([who, hadiths]) => ({ who, ...(names.get(who) ?? { name: null }), count: hadiths.length, hadiths: hadiths.slice(0, 12) })).sort((a, b) => b.count - a.count);
+    return { men, pending };
+  };
+  return { teachers: await side("student", "teacher"), students: await side("teacher", "student") };
 }
 
 async function showcaseItems(env: Env) {
@@ -1516,6 +1571,7 @@ async function textItem(env: Env, id: string) {
   const latest = new Map(subs.map((x) => [x.owner, x]));
   const count = (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0;
   return { id, section: row.section, status: row.status, task, count, reading: row.section === "bio" ? readTaqrib(task.text) : null,
+    ...(row.section === "bio" ? { chains: await narratorChains(env, id) } : {}),
     results: [...latest.values()].map((x) => ({ owner: x.owner, result: JSON.parse(x.result), output: JSON.parse(x.output ?? "null") })) };
 }
 
@@ -2020,7 +2076,7 @@ export default {
       if (p === "/api/showcase") return snapshotResponse(env, ctx, "showcase", 60);
       if (p === "/api/hadith") {
         const id = (url.searchParams.get("id") ?? "").slice(0, 40), col = (url.searchParams.get("col") ?? "").slice(0, 20);
-        if (id) return edgeCached("hadith2/" + encodeURIComponent(id), 3600, () => hadithOne(env, id));
+        if (id) return edgeCached("hadith3/" + encodeURIComponent(id), 600, () => hadithOne(env, id));
         if (!/^[a-z]+$/.test(col)) return bad("Give ?col=bukhari (the chapters), ?col=…&from=&to= (narrations) or ?id=bukhari/35.", 400);
         const from = Number(url.searchParams.get("from")), to = Number(url.searchParams.get("to"));
         if (from > 0 && to >= from) return edgeCached(`hadith2/${col}/${from}-${to}`, 3600, () => hadithRange(env, col, from, Math.min(to, from + 200)));

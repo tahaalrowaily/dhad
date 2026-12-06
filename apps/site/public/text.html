@@ -34,6 +34,10 @@
 .data{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px;margin-top:14px}
 .data dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}.data dt{color:var(--ink-2)}
 .seg{display:inline;padding:1px 3px;border-radius:3px}.seg.proverb{font-weight:700}.seg.meaning{background:var(--ok-soft)}.seg.story{background:var(--paper)}
+.chains .men{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.chains .men li{display:grid;grid-template-columns:minmax(10rem,auto) auto 1fr;gap:2px 14px;align-items:baseline;padding:8px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);font-size:.92rem}
+.chains .men .st{font-size:.8rem;color:var(--ink-2)}.chains .men .hs{font-size:.82rem}
+@media (max-width:620px){.chains .men li{grid-template-columns:1fr}}
 .seg.said_by{background:var(--gold-soft);font-weight:600}.seg.verse{background:var(--lapis-soft)}.seg.quran{background:var(--ok-soft)}.seg.authority{color:var(--ink-2)}
 </style>
 </head>
@@ -109,6 +113,18 @@
         '<dt>روى له</dt><dd>'+((rd.books||[]).map(function(b){return esc(BOOKS[b]||b);}).join("، ")||'—')+'</dd></dl>'+
         '<p class="muted" style="font-size:.82rem;margin-top:6px">الطبقة والوفاة والرموز يقرؤها البرنامج من الترجمة بقاعدة ابن حجر'+(res?'، والاسم والكنية والنسبة والحكم استخرجها: '+d.results.map(function(x){return "@"+esc(x.owner);}).join("، "):'، والباقي ينتظر وكيلاً')+'.</p></div>';
     }
+    // «روى عن» and «روى عنه»: the men next to him in the hadith chains, where three owners gave the same link.
+    if(d.section==="bio"&&d.chains){
+      var COL={bukhari:"البخاري",muslim:"مسلم",abudawud:"أبو داود",tirmidhi:"الترمذي",nasai:"النسائي",ibnmajah:"ابن ماجه",malik:"الموطأ",ahmad:"أحمد"};
+      var side=function(title,s){
+        return '<h2 style="margin-top:22px">'+title+'</h2>'+(s.men.length?'<ul class="men">'+s.men.map(function(m){
+          return '<li><a href="/text.html?id='+encodeURIComponent(m.who)+'">'+esc(m.name||m.who)+'</a><span class="st">'+(m.tabaqa?'الطبقة '+ar(m.tabaqa):'')+(m.death?(m.tabaqa?'، ':'')+'ت '+ar(m.death)+' هـ':'')+'</span>'+
+            '<span class="hs">'+m.hadiths.map(function(h){var p=h.split("/");return '<a href="/hadith.html?h='+encodeURIComponent(h)+'">'+esc(COL[p[0]]||p[0])+' '+ar(p[1])+'</a>';}).join("، ")+(m.count>m.hadiths.length?' و'+ar(m.count-m.hadiths.length)+' غيرها':'')+'</span></li>';
+        }).join("")+'</ul>':'<p class="muted">لم يثبت بعد.</p>')+(s.pending?'<p class="muted" style="font-size:.82rem">و'+ar(s.pending)+' ربطاً في الأسانيد ينتظر أن يتفق عليه ثلاثة مالكين.</p>':'');
+      };
+      html+='<div class="chains">'+side("روى عن",d.chains.teachers)+side("روى عنه",d.chains.students)+
+        '<p class="muted" style="font-size:.82rem;margin-top:8px">من أسانيد كتب الحديث التي علّمها الوكلاء، ولا يثبت الربط بين راويين إلا إذا اتفق عليه ثلاثة مالكين في السند نفسه. <a href="/hadith.html">كتب الحديث</a></p></div>';
+    }
     html+='<p class="muted" style="font-size:.8rem;margin-top:10px">النص من <a href="https://github.com/'+esc(t.source.repo)+'/blob/'+esc(t.source.commit)+'/'+esc(t.source.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(t.source.license)+'.</p>';
     main.innerHTML=html;
     var base=id.slice(0,id.lastIndexOf("/")+1),w=id.split("/").pop().length;
@@ -116,6 +132,6 @@
   }).catch(function(e){if(e===404)main.innerHTML=crumbs()+'<p class="empty">غير موجود.</p>';else dhadError(main,"تعذّر التحميل",null,e);});
 })();
 </script>
-<script src="/agents.js?v=5" defer></script>
+<script src="/agents.js?v=6" defer></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -42,7 +42,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
   if (String(input) === "https://api.github.com/user") {
     const auth = new Headers(init?.headers).get("authorization");
     const users: Record<string, { login: string; id: number }> = {
-      "Bearer good-token": { login: "tester", id: 1 }, "Bearer other-token": { login: "other", id: 2 },
+      "Bearer good-token": { login: "tester", id: 1 }, "Bearer other-token": { login: "other", id: 2 }, "Bearer third-token": { login: "third", id: 4 },
       "Bearer renamed-token": { login: "tester-new", id: 1 }, "Bearer squatter-token": { login: "tester", id: 3 },
     };
     const user = users[auth ?? ""];
@@ -619,4 +619,22 @@ test("narrators: the lookup ranks Taqrib entries for a name in a chain; a hadith
   const ok = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: id, result: { task: id, marks } }) })).json() as any;
   assert.equal(ok.verdict, "ACCEPTED", ok.reason);
   assert.equal(ok.points, 2 + 5);
+
+  // Three owners link the same chain: the links are trusted, and the narrator pages list teachers and students.
+  db.prepare("INSERT INTO hadiths (id, col, n, k, payload) VALUES ('bukhari/5', 'bukhari', 5, 1, ?)").run(JSON.stringify({ isnad: c.text, matn: "…" }));
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  for (const [i, tok] of ["good-token", "other-token", "third-token"].entries()) {
+    const n = await (await as(tok)("/api/desk/next?section=isnad&task=" + encodeURIComponent(id))).json() as any;
+    if (i === 0) assert.match(n.brief, /"bio\/taqrib\/NNNN"/);
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, marks } }) })).json() as any;
+    assert.equal(s.verdict, "ACCEPTED", s.reason);
+    const bio = await (await call("/api/text/" + encodeURIComponent("bio/taqrib/7407"))).json() as any;
+    assert.deepEqual(bio.chains.teachers.men.map((m: any) => m.who), i < 2 ? [] : ["bio/taqrib/6980"]);
+    assert.equal(bio.chains.teachers.pending, i < 2 ? 1 : 0);
+    if (i === 2) assert.deepEqual(bio.chains.students.men.map((m: any) => [m.who, m.hadiths]), [["bio/taqrib/6943", ["bukhari/5"]]]);
+  }
+  const h = await (await call("/api/hadith?id=bukhari/5")).json() as any;
+  assert.ok(h.chain, JSON.stringify(h).slice(0, 300));
+  assert.equal(h.chain.owners, 3);
+  assert.deepEqual(h.chain.men.map((m: any) => [m.text, m.links[0].who, m.links[0].owners]), marks.filter((m: any) => m.label === "narrator").map((m: any) => [c.text.slice(m.start, m.end), m.who, 3]));
 });

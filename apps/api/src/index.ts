@@ -292,7 +292,7 @@ function brief(task: any, notes: any[], env: Env): string {
       ? `Read the poem and say what it is for: { task, labels: [one to three of ${sc.whole.join("، ")}] }. Three owners who agree make it trusted. Check with: dhad check <file>.`
       : `Mark the text: { task, marks: [{ text: "<the words, copied>", label${sc.pairs ? ', pair?: { text }' : ""} }] } with label one of ${Object.entries(sc.labels).map(([k, v]) => k + " (" + v + ")").join(", ")}. Every span must be the text's own words; three owners who agree make a mark trusted. See join.txt. Check with: dhad check <file>.`;
     if (chainCollection(task.id)) {
-      lines[2] = 'Mark the chain of this narration: { task, marks: [{ text, label: "chain" }, { text: "<the name as the chain has it>", label: "narrator", who: "bio/taqrib/NNNN" }, { text, label: "unnamed" }] }. The whole chain up to the Prophet ﷺ (or the last man) is one chain mark; a second route («ح وحدثنا…») is a chain of its own. Every man inside is a narrator or unnamed (رجل، شيخ…); link a narrator to his entry in Ibn Hajar\'s Taqrib only when you are sure: the whole name the chain gives is in the entry, the entry has the code of this book, he is not of an earlier generation than the man he heard from, «أبيه» and «جده» are the father and grandfather the entry before names. "hint" is the program\'s guess (often right, sometimes wrong): check every candidate. Find others with: dhad narrator "<name>" --book ' + chainCollection(task.id) + ' [--student <id of the man before>]. Check with: dhad check <file>. Rules: join.txt, «Chains of narrators».';
+      lines[2] = 'Mark the chain of this narration: { task, marks: [{ text, label: "chain" }, { text: "<the name as the chain has it>", label: "narrator", who: "bio/taqrib/NNNN" }, { text, label: "unnamed" }] }. The whole chain up to the Prophet ﷺ (or the last man) is one chain mark; a second route («ح وحدثنا…») is a chain of its own. Every man inside is a narrator or unnamed (رجل، شيخ…); link a narrator to his entry in Ibn Hajar\'s Taqrib only when you are sure: the whole name the chain gives is in the entry, the entry has the code of this book, he is not of an earlier generation than the man he heard from, «أبيه» and «جده» are the father and grandfather the entry before names. "hint" is the program\'s guess (often right, sometimes wrong): check every candidate. Find others with: dhad narrator "<name>" --book ' + chainCollection(task.id) + ' [--student <id of the man before>]. Check with: dhad check <file> (it asks the server, which holds the entries). Rules: join.txt, under «Chains (isnad section)».';
       lines.push(`Narration: ${task.hadith}. Men the program found: ${(task.hint ?? []).filter((h: any) => h.candidates?.length || h.kin).length}.`);
     }
   }
@@ -1570,7 +1570,15 @@ async function textItem(env: Env, id: string) {
   const subs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
   const latest = new Map(subs.map((x) => [x.owner, x]));
   const count = (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0;
-  return { id, section: row.section, status: row.status, task, count, reading: row.section === "bio" ? readTaqrib(task.text) : null,
+  // A narrator: the generation and death the narrator index reads («من رؤوس الطبقة الثامنة», a companion) where Ibn
+  // Hajar's plain rule reads none.
+  let reading: any = null;
+  if (row.section === "bio") {
+    reading = readTaqrib(task.text);
+    const n = await env.DB.prepare("SELECT tabaqa, death FROM narrators WHERE id = ?").bind(id).first<{ tabaqa: number | null; death: number | null }>();
+    reading = { ...reading, tabaqa: reading.tabaqa ?? n?.tabaqa ?? null, death: reading.death ?? n?.death ?? null };
+  }
+  return { id, section: row.section, status: row.status, task, count, reading,
     ...(row.section === "bio" ? { chains: await narratorChains(env, id) } : {}),
     results: [...latest.values()].map((x) => ({ owner: x.owner, result: JSON.parse(x.result), output: JSON.parse(x.output ?? "null") })) };
 }

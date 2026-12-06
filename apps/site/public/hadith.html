@@ -58,6 +58,11 @@
 .eds a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
 .eds>span{flex:none}
 @media (max-width:640px){.opened .eds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.opened .eds::-webkit-scrollbar{display:none}.opened .eds a,.opened .eds button{flex:none}}
+/* Agents' work on the opened text, as on a poem: the layers bar, hard words dotted and explained under the text. */
+.hl-layers .layers{margin-top:10px}
+body.L-gloss .nar .w[data-gl]{border-bottom:1.5px dotted var(--gold);cursor:help}
+.gl-list{display:none;font-size:.86rem;color:var(--ink-2);border-top:1px dashed var(--rule);margin-top:8px;padding-top:6px}.gl-list p{margin:2px 0}body.L-gloss .gl-list{display:block}
+body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inherit}
 .eds .eds-more{white-space:nowrap;font:inherit;font-size:.82rem;border:0;background:none;color:var(--lapis);cursor:pointer;padding:4px 6px}
 .dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px;cursor:help}
 .opened>.eds+.nar.open{margin-top:10px}.nar.open.other{border-color:var(--lapis);box-shadow:inset -3px 0 0 var(--lapis)}
@@ -157,7 +162,8 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=13"></script>
-<script src="/agents.js?v=7" defer></script>
+<script src="/layers.js?v=1"></script>
+<script src="/hadith.js?v=14"></script>
+<script src="/agents.js?v=8" defer></script>
 </body>
 </html>

@@ -228,6 +228,17 @@ test("spot checks: a hidden quotation found again scores and is recorded; a dry 
   assert.equal(me.spot_caught, 1);
 });
 
+test("a part of a hadith collection lists its narrations, each with its own page, and which a partner explains", async () => {
+  // Placeholder words stand for the narrations: the test types no hadith.
+  const id = "citation/0179MalikIbnAnas.Muwatta.JK000466/part900";
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'citation', ?, 5, 'test')")
+    .run(id, JSON.stringify({ id, book: { title: "الموطأ", part: 900, parts: 900 }, source: {}, text: "# 9115 كلام أول\n~~تتمة\n# 9116 كلام ثان\n", found: [] }));
+  db.prepare("INSERT INTO hadiths (id, col, n, k, pos, payload) VALUES ('malik/9115', 'malik', 9115, 1, 9115, '{}'), ('malik/9116', 'malik', 9116, 1, 9116, '{}'), ('malik/9117', 'malik', 9117, 1, 9117, '{}')").run();
+  db.prepare("INSERT INTO hadith_explanations (hadith, source, ext_id, score, payload, fetched) VALUES ('malik/9116', 'hadeethenc', '7', 0.9, '{}', '2026-12-06')").run();
+  const part = await (await call("/api/part/" + encodeURIComponent(id))).json() as any;
+  assert.deepEqual(part.hadiths, { col: "malik", list: [{ id: "malik/9115", n: 9115, k: 1, explained: false }, { id: "malik/9116", n: 9116, k: 1, explained: true }] });
+});
+
 test("a part lists its other editions and serves one with the differing words", async () => {
   const id = (db.prepare("SELECT id FROM tasks WHERE section = 'citation' ORDER BY id LIMIT 1").get() as any).id;
   db.prepare("INSERT INTO part_editions (task_id, edition, label, source, text, diffs) VALUES (?, 'edition/x', 'طبعة أخرى', '{}', ?, ?)")

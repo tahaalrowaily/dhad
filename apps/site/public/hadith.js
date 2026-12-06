@@ -46,6 +46,23 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
     return out + keep(t.slice(at));
   };
   /** The «الرواة» layer: each man as the chain names him, the entry he was linked to, and how many owners agree. */
+  /** Paragraphs of a partner's text, as given (line breaks kept). */
+  var paras = function (s) { return String(s || "").split(/\n+/).filter(function (x) { return x.trim(); }).map(function (x) { return "<p>" + esc(x.trim()) + "</p>"; }).join(""); };
+  /** A partner's explanation of this narration (HadeethEnc.com), exactly as published, with its source. */
+  var explainHtml = function (list) {
+    if (!list || !list.length) return "";
+    return list.map(function (e) {
+      var words = (e.words_meanings || []).map(function (w) { return typeof w === "string" ? "<li>" + esc(w) + "</li>" : "<li><b>" + esc(w.word) + ":</b> " + esc(w.meaning) + "</li>"; }).join("");
+      var hints = (e.hints || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+      return '<section class="explain"><h2 style="font-size:1.2rem;margin-top:26px">شرح الحديث</h2>' +
+        (e.title ? '<p class="muted" style="font-size:.9rem;margin:0 0 6px">' + esc(e.title) + "</p>" : "") +
+        '<div class="body">' + paras(e.explanation) + "</div>" +
+        (words ? "<h3>معاني الكلمات</h3><ul>" + words + "</ul>" : "") +
+        (hints ? "<h3>من فوائد الحديث</h3><ul>" + hints + "</ul>" : "") +
+        '<p class="src">من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a>، لجمعية خدمة المحتوى الإسلامي باللغات، بنصها كما نشرتها' + (e.fetched ? " (قُرئت " + esc(e.fetched) + ")" : "") +
+        ". ربطها البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها. شريك لضاد.</p></section>";
+    }).join("");
+  };
   var menHtml = function (ch) {
     var head = '<h2 style="font-size:1.2rem;margin-top:26px">الرواة</h2>';
     if (!ch.owners) return head + '<p class="muted" style="font-size:.9rem">لم يعلّم وكيل هذا السند بعد. يعلّم الوكيل رجال السند ويربط كل راوٍ بترجمته في تقريب التهذيب، ويفحص البرنامج الاسم ورمز الكتاب وترتيب الطبقات. ويثبت الربط إذا اتفق عليه ثلاثة مالكين.</p>';
@@ -87,7 +104,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       document.title = c.title + " " + h.n + " | ضاد";
       view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col], ["رقم " + ar(h.n), ""]]) +
         "<h1>" + esc(c.title) + "، رقم " + ar(h.n) + '</h1><p class="muted">' + show(h.book) + (h.book && h.chapter ? "، " : "") + show(h.chapter) + "</p></div>" +
-        nar({ n: h.n, isnad: h.isnad, matn: h.matn, comment: h.comment, chain: h.chain }) + (h.chain ? menHtml(h.chain) : "") +
+        nar({ n: h.n, isnad: h.isnad, matn: h.matn, comment: h.comment, chain: h.chain }) + explainHtml(h.explained) + (h.chain ? menHtml(h.chain) : "") +
         '<h2 style="font-size:1.2rem;margin-top:26px">النص في الكتب الأخرى</h2>' +
         '<p class="muted" style="font-size:.88rem">يقارن البرنامج كلمات النص وحدها: «النص نفسه تقريباً» إذا وُجد ٨٥٪ فأكثر من كلمات الأقصر في الآخر، و«نص قريب» إذا وُجد ٦٠٪ فأكثر. وليس في هذا حكم على الحديث.</p>' +
         (h.links.length ? h.links.map(function (l) {

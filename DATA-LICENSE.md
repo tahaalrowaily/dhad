@@ -9,6 +9,10 @@ license of the sources it is made from, recorded with it.
   Tanzil and link to tanzil.net. The project never changes it.
 - **Scanned books** (Bibliotheca Alexandrina, on archive.org): printed before 1927; the page images stay on
   archive.org. These books are in the public domain, so the typed text is released under CC0.
+- **Hadith explanations** (HadeethEnc.com, موسوعة الأحاديث النبوية, by the Islamic Content Service Association,
+  the team of IslamHouse.com; a partner of the project): republished verbatim with the source and its metadata
+  named, under their usage policy (github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub).
+  data/hadith/hadeethenc.json keeps every field as their API gives it; the site shows no grade.
 - **Wikidata** facts used as a second source: CC0.
 - **What the project's checkers and agents add** (vowelling, meters, links, labels, splits): released under the
   license of the text it annotates (the most open one its source allows), or CC0 where that text is in the

@@ -170,3 +170,10 @@ test("meter 0.7.0: a vowelled final ة rhymes with ت, and the plural و (…ب�
   assert.equal(b.verdict, "ACCEPTED", b.reason);
   assert.equal((b.output as any).rawiy, "ب");
 });
+
+test("meter 0.7.1: «بن» between two names, its alif dropped in writing, reads like «ٱبْن» (Abu Talib, #45)", () => {
+  const sadr = scanHemistich("وَخَالِي ٱلْوَلِيدُ ٱلْعَدْلُ عَالٍ مَكَانُهُۥ"), ajuz = scanHemistich("وَخَالُ أَبِي سُفْيَانَ عَمْرُو بْنُ مَرْثَدِ");
+  assert.deepEqual(ajuz.errors, []);
+  assert.equal(ajuz.units, scanHemistich("وَخَالُ أَبِي سُفْيَانَ عَمْرُو ٱبْنُ مَرْثَدِ").units);
+  assert.deepEqual(findMeters(sadr.units, ajuz.units).map((m) => m.meter), ["tawil"]);
+});

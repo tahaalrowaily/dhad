@@ -152,7 +152,12 @@ export function scanHemistich(text: string): ScanResult {
       else if (c.marks.includes("ۥ") || c.marks.includes("ۦ")) push("0", "l");
     } else if (c.marks.includes(SUKUN)) {
       if (shadda) err(c, "shadda needs a vowel");
-      else push("0", "c");
+      else {
+        // A word opening on a still letter has lost its wasl in writing: «بن» between two names
+        // (عَمْرُو بْنُ مَرْثَدِ), read like «ٱبْن», so a long vowel before it is shortened.
+        if (c.wordStart && units.length) afterWasl = true;
+        push("0", "c");
+      }
     } else if (shadda) {
       err(c, "shadda needs a vowel");
     } else if (i === cs.length - 1) {

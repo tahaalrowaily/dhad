@@ -54,10 +54,48 @@
 .nar .isnad a.man.t{border-bottom:1.5px solid var(--ok)}
 .nar .isnad span.man{border-bottom-color:var(--rule)}
 .nar .isnad a.man:hover{background:var(--lapis-soft)}
-.explain .body p{font-family:var(--f-display);font-size:1.08rem;line-height:2;margin:0 0 8px}
-.explain h3{font-size:1rem;margin:14px 0 4px;color:var(--gold)}
-.explain ul{margin:0;padding-inline-start:22px;line-height:1.9;font-size:.95rem}
-.explain .src{font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:8px;margin-top:12px}
+/* A partner's commentary on the narration: a card with a gold margin rule like a sharh's hashiya, the source at
+   its head, the explanation at a reading measure, the glossary beside it on a wide screen. */
+.cmt{position:relative;margin-top:28px;background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--gold-line);border-radius:var(--r);overflow:hidden}
+.cmt-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 22px;border-bottom:1px solid var(--rule-2);background:linear-gradient(to left,var(--gold-soft),transparent 70%)}
+.cmt-h h2{font-size:1.2rem}.cmt-h h2 small{font-size:.78rem;font-weight:400;color:var(--ink-2);margin-inline-start:6px}
+.cmt-src{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:3px 12px 3px 10px;background:var(--sheet)}
+.cmt-src:hover{border-color:var(--lapis);color:var(--lapis)}
+.cmt-src img{height:22px;width:auto;display:block}.cmt-src i{font-style:normal;font-size:.8em}
+:root[data-theme="dark"] .cmt-src img{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmt-src img{filter:brightness(0) invert(1)}}
+.cmt-grid{display:grid;gap:0}
+.cmt.has-gl .cmt-grid{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
+.cmt-main{padding:18px 22px 20px;min-width:0}
+.cmt-body{max-width:68ch;position:relative}
+.cmt-body p{font-family:var(--f-display);font-size:1.1rem;line-height:2.05;margin:0 0 10px}
+.cmt-body p:first-child{font-size:1.18rem}
+.cmt-body.folded{max-height:430px;overflow:hidden}
+.cmt-body.folded::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(to bottom,transparent,var(--sheet))}
+.cmt-more{font:inherit;font-size:.88rem;margin-top:4px;border:1px solid var(--lapis);background:var(--sheet);color:var(--lapis);border-radius:999px;padding:4px 16px;cursor:pointer}
+.cmt-more:hover{background:var(--lapis-soft)}
+.cmt-k{font-size:1rem;color:var(--gold);margin:20px 0 8px}
+.cmt-fw{list-style:none;margin:0;padding:0;counter-reset:fw;display:grid;gap:8px;max-width:68ch}
+.cmt-fw li{counter-increment:fw;display:grid;grid-template-columns:1.9em 1fr;gap:10px;align-items:baseline;line-height:1.9;font-size:.96rem}
+.cmt-fw li::before{content:counter(fw,arabic-indic);display:grid;place-items:center;width:1.7em;height:1.7em;border:1px solid var(--gold-line);border-radius:50%;color:var(--gold);font-size:.8rem;line-height:1}
+.cmt-gl{border-inline-start:1px solid var(--rule-2);background:color-mix(in srgb,var(--paper) 55%,var(--sheet));padding:14px 18px;min-width:0}
+.cmt-gl summary{font-family:var(--f-head);font-weight:600;font-size:.98rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.cmt-gl summary::-webkit-details-marker{display:none}
+.cmt-gl summary::after{content:"";margin-inline-start:auto;width:.5em;height:.5em;border:solid var(--ink-2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s var(--ease)}
+.cmt-gl[open] summary::after{transform:rotate(-135deg)}
+.cmt-gl summary span{font-size:.74rem;font-weight:400;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:0 8px}
+.cmt-gl dl{margin:10px 0 0;display:grid;gap:10px}
+.cmt.has-gl .cmt-gl[open] dl{max-height:min(70vh,620px);overflow:auto;padding-inline-end:4px}
+.cmt-gl dl div{border-bottom:1px dashed var(--rule);padding-bottom:8px}.cmt-gl dl div:last-child{border:0}
+.cmt-gl dt{font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--ink)}
+.cmt-gl dd{margin:0;font-size:.88rem;line-height:1.8;color:var(--ink-2)}
+.cmt-foot{font-size:.8rem;color:var(--ink-2);border-top:1px solid var(--rule-2);padding:10px 22px;line-height:1.8}
+@media (max-width:899px){
+  .cmt.has-gl .cmt-grid{grid-template-columns:minmax(0,1fr)}
+  .cmt-gl{order:-1;border-inline-start:0;border-bottom:1px solid var(--rule-2)}
+  .cmt.has-gl .cmt-gl[open] dl{max-height:none}
+}
+@media (max-width:560px){.cmt-h,.cmt-main,.cmt-foot{padding-inline:16px}.cmt-gl{padding-inline:16px}.cmt-body p{font-size:1.04rem}.cmt-body p:first-child{font-size:1.1rem}}
 .men{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .men li{display:grid;grid-template-columns:minmax(8rem,auto) 1fr auto;gap:4px 14px;align-items:baseline;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 14px;font-size:.92rem}
 .men .said{font-family:var(--f-display);font-size:1.05rem}
@@ -91,7 +129,7 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=7"></script>
+<script src="/hadith.js?v=8"></script>
 <script src="/agents.js?v=6" defer></script>
 </body>
 </html>

@@ -49,20 +49,39 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   /** Paragraphs of a partner's text, as given (line breaks kept). */
   var paras = function (s) { return String(s || "").split(/\n+/).filter(function (x) { return x.trim(); }).map(function (x) { return "<p>" + esc(x.trim()) + "</p>"; }).join(""); };
   /** A partner's explanation of this narration (HadeethEnc.com), exactly as published, with its source. */
+  // A commentary card: the source named at its head, the explanation at a reading measure (folded when long),
+  // the meanings of words as a glossary beside it (a fold of its own on a phone), the benefits numbered under it,
+  // and the credit at its foot.
   var explainHtml = function (list) {
     if (!list || !list.length) return "";
-    return list.map(function (e) {
-      var words = (e.words_meanings || []).map(function (w) { return typeof w === "string" ? "<li>" + esc(w) + "</li>" : "<li><b>" + esc(w.word) + ":</b> " + esc(w.meaning) + "</li>"; }).join("");
+    var wide = window.matchMedia && matchMedia("(min-width: 900px)").matches;
+    return list.map(function (e, i) {
+      var words = (e.words_meanings || []).map(function (w) {
+        return typeof w === "string" ? "<div><dd>" + esc(w) + "</dd></div>" : "<div><dt>" + esc(w.word) + "</dt><dd>" + esc(String(w.meaning || "").trim()) + "</dd></div>";
+      }).join("");
       var hints = (e.hints || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
-      return '<section class="explain"><h2 style="font-size:1.2rem;margin-top:26px">شرح الحديث</h2>' +
-        (e.title ? '<p class="muted" style="font-size:.9rem;margin:0 0 6px">' + esc(e.title) + "</p>" : "") +
-        '<div class="body">' + paras(e.explanation) + "</div>" +
-        (words ? "<h3>معاني الكلمات</h3><ul>" + words + "</ul>" : "") +
-        (hints ? "<h3>من فوائد الحديث</h3><ul>" + hints + "</ul>" : "") +
-        '<p class="src">الشرح من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a> لجمعية خدمة المحتوى الإسلامي باللغات، شريك ضاد، نقلناه بنصه' +
+      var n = (e.words_meanings || []).length;
+      return '<section class="cmt' + (words ? " has-gl" : "") + '" aria-label="شرح الحديث">' +
+        '<header class="cmt-h"><h2>شرح الحديث' + (list.length > 1 ? ' <small>' + ar(i + 1) + " من " + ar(list.length) + "</small>" : "") + "</h2>" +
+        '<a class="cmt-src" href="' + esc(e.url) + '" rel="noopener" title="اقرأه في موسوعة الأحاديث النبوية"><img src="/partners/hadeethenc.webp" alt="" width="476" height="160"><span>موسوعة الأحاديث النبوية</span><i aria-hidden="true">↗</i></a></header>' +
+        '<div class="cmt-grid"><div class="cmt-main"><div class="cmt-body">' + paras(e.explanation) + "</div>" +
+        '<button type="button" class="cmt-more" hidden>اقرأ الشرح كاملاً</button>' +
+        (hints ? '<h3 class="cmt-k">من فوائد الحديث</h3><ol class="cmt-fw">' + hints + "</ol>" : "") + "</div>" +
+        (words ? '<details class="cmt-gl"' + (wide ? " open" : "") + '><summary>معاني الكلمات <span>' + ar(n) + "</span></summary><dl>" + words + "</dl></details>" : "") + "</div>" +
+        '<footer class="cmt-foot">من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a> لجمعية خدمة المحتوى الإسلامي باللغات، شريك ضاد، نقلناه بنصه' +
         (e.fetched ? " في " + new Date(e.fetched + "T12:00:00Z").toLocaleDateString("ar-u-ca-gregory-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "م" : "") +
-        ". ربطه البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها.</p></section>";
+        ". ربطه البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها.</footer></section>";
     }).join("");
+  };
+  /** A long explanation is folded to a few paragraphs, with a button that opens it in place. */
+  var foldExplain = function (root) {
+    root.querySelectorAll(".cmt").forEach(function (c) {
+      var body = c.querySelector(".cmt-body"), btn = c.querySelector(".cmt-more");
+      if (!body || body.scrollHeight < 620) return;
+      body.classList.add("folded");
+      btn.hidden = false;
+      btn.addEventListener("click", function () { body.classList.remove("folded"); btn.hidden = true; });
+    });
   };
   var menHtml = function (ch) {
     var head = '<h2 style="font-size:1.2rem;margin-top:26px">الرواة</h2>';
@@ -114,6 +133,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
             '<span class="score">' + (l.label === "same" ? "النص نفسه تقريباً" : "نص قريب") + "، " + ar(Math.round(l.score * 100)) + "٪</span></div>" +
             '<p class="matn">' + show(l.matn) + '</p><p class="isnad" style="margin:0">' + show(l.book) + (l.book && l.chapter ? "، " : "") + show(l.chapter) + "</p></article>";
         }).join("") : '<p class="empty">لم يجد البرنامج هذا النص في الكتب الأخرى.</p>');
+      foldExplain(view);
     }).catch(fail);
     return;
   }

@@ -114,7 +114,7 @@
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   // Counted nouns agree with their number: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular.
   function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
-  var UNITS={poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],part:["جزء واحد","جزآن","أجزاء","جزءاً"],entry:["مادة واحدة","مادتان","مواد","مادة"],
+  var UNITS={poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],narration:["رواية واحدة","روايتان","روايات","رواية"],part:["جزء واحد","جزآن","أجزاء","جزءاً"],entry:["مادة واحدة","مادتان","مواد","مادة"],
     proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],sura:["سورة واحدة","سورتان","سور","سورة"],
     work:["عمل واحد","عملان","أعمال","عملاً"],diwan:["ديوان واحد","ديوانان","دواوين","ديواناً"],book:["كتاب واحد","كتابان","كتب","كتاباً"],dict:["معجم واحد","معجمان","معاجم","معجماً"]};
   // The shelves. «الكل» leaves the scanned prints out unless something is searched for: they would bury the rest.

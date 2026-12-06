@@ -25,13 +25,20 @@ export function catalog(root = "."): Work[] {
     out.push({ id: base, kind: "diwan", title: String(tasks[0].poem.title).split("، القصيدة")[0], author: tasks[0].poem.poet, died: fixes[base]?.died ?? diedOf(base),
       size: poems, unit: "poem", lines: tasks.reduce((n, t) => n + t.lines.length, 0), href: `/browse.html?c=${encodeURIComponent(base)}` });
   }
+  // The hadith collections (flagged in data/citation/books.json) live in the hadith section only, one narration a
+  // page (data/hadith/<collection>.json, tools/hadith-split.ts): they are listed by their narrations, not as books.
+  const COLS = new Map<string, { col: string; size: number }>();
+  for (const f of dir("data/hadith").filter((f) => /^[a-z]+\.json$/.test(f) && f !== "links.json" && !f.startsWith("hadeethenc"))) {
+    const h = read(join(root, "data/hadith", f));
+    if (h.collection && h.source?.path) COLS.set(baseOf(h.source.path), { col: h.collection, size: h.hadiths.length });
+  }
   for (const f of dir("data/citation").filter((f) => f.endsWith(".citation-tasks.json"))) {
     const tasks = read(join(root, "data/citation", f)).tasks as any[];
     if (!tasks.length) continue;
-    const id = tasks[0].id.replace(/\/part\d+$/, ""), b = tasks[0].book;
-    // The hadith collections (flagged in data/citation/books.json) are their own kind, with their own page.
-    const hadith = HADITH.has(id.split("/")[1] ?? "");
-    out.push({ id, kind: hadith ? "hadith" : "book", title: b.title, author: b.author, died: diedOf(id.split("/")[1] ?? ""), size: tasks.length, unit: "part",
+    const id = tasks[0].id.replace(/\/part\d+$/, ""), b = tasks[0].book, base = id.split("/")[1] ?? "";
+    const c = HADITH.has(base) ? COLS.get(base) : undefined;
+    if (c) out.push({ id, kind: "hadith", title: b.title, author: b.author, died: diedOf(base), size: c.size, unit: "narration", href: `/hadith.html?c=${c.col}` });
+    else if (!HADITH.has(base)) out.push({ id, kind: "book", title: b.title, author: b.author, died: diedOf(base), size: tasks.length, unit: "part",
       words: tasks.reduce((n, t) => n + (t.book?.words ?? 0), 0), href: `/books.html?b=${encodeURIComponent(id)}` });
   }
   for (const d of dir("data/dictionaries").filter((d) => existsSync(join(root, "data/dictionaries", d, "tasks-01.json")))) {
@@ -75,9 +82,25 @@ export function catalog(root = "."): Work[] {
   return out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
 }
 
+/** Old links to a part of a hadith collection read as a book (part.html, books.html) go to the hadith section:
+ *  for each collection, its key and the first narration number of each part, by the edition's «# 115» numbers. */
+export function hadithParts(root = "."): Record<string, { c: string; n: (number | null)[] }> {
+  const out: Record<string, { c: string; n: (number | null)[] }> = {};
+  const books = existsSync(join(root, "data/citation/books.json")) ? (read(join(root, "data/citation/books.json")) as any[]).filter((b) => b.hadith) : [];
+  for (const f of readdirSync(join(root, "data/hadith")).filter((f) => /^[a-z]+\.json$/.test(f) && f !== "links.json")) {
+    const h = read(join(root, "data/hadith", f)), base = h.source?.path ? baseOf(h.source.path) : "";
+    const file = join(root, "data/citation", base + ".citation-tasks.json");
+    if (!h.collection || !books.some((b) => baseOf(b.path) === base) || !existsSync(file)) continue;
+    const firsts = (read(file).tasks as any[]).map((t) => { const m = /(?:^|\n)#+\s*(?:\|{3}\s*)?(\d+)(?=\s|$)/.exec(String(t.text ?? "")); return m ? Number(m[1]) : null; });
+    out[base] = { c: h.collection, n: firsts };
+  }
+  return out;
+}
+
 if (import.meta.main) {
   const works = catalog();
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
+  writeFileSync("apps/site/public/data/hadith-parts.json", JSON.stringify(hadithParts()) + "\n");
   const by: Record<string, number> = {};
   for (const w of works) by[w.kind] = (by[w.kind] ?? 0) + 1;
   console.log(`${works.length} works`, by);

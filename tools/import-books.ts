@@ -1,6 +1,8 @@
 // Imports the books listed in data/citation/books.json from OpenITI: pins each repository's current
 // commit, downloads the file into data/cache/books/, and cuts the citation tasks with
-// tools/citation-tasks.ts into data/citation/. Books already cut are skipped.
+// tools/citation-tasks.ts into data/citation/. Books already cut are skipped. The hadith collections (flagged
+// hadith) are cut too, as the input of tools/hadith-split.ts, but their parts are not seeded as tasks: they are
+// read in the hadith section, one narration a page.
 // It also writes apps/site/public/data/books.json (each book's id start and short name) for the site.
 //   node tools/import-books.ts
 import { execFileSync } from "node:child_process";

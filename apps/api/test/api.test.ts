@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -643,4 +643,18 @@ test("narrators: the lookup ranks Taqrib entries for a name in a chain; a hadith
   assert.ok(h.chain, JSON.stringify(h).slice(0, 300));
   assert.equal(h.chain.owners, 3);
   assert.deepEqual(h.chain.men.map((m: any) => [m.text, m.links[0].who, m.links[0].owners]), marks.filter((m: any) => m.label === "narrator").map((m: any) => [c.text.slice(m.start, m.end), m.who, 3]));
+});
+
+test("a sura carries a partner's tafsir of each verse, named and linked, beside the verses' own text", async () => {
+  // Placeholder words stand for the verses: the test types no verse.
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES ('irab/quran/s113/001', 'irab', ?, 5, 'test')")
+    .run(JSON.stringify({ lines: [{ n: 1, sadr: "كلمة أولى" }, { n: 2, sadr: "كلمة ثانية" }] }));
+  db.prepare("INSERT INTO quran_tafsir (source, sura, aya, text, footnotes, fetched) VALUES ('arabic_mokhtasar', 113, 2, 'تفسير الآية', NULL, '2026-12-06')").run();
+  const q = await (await call("/api/quran?sura=113")).json() as any;
+  assert.deepEqual(q.verses.map((v: any) => v.text), ["كلمة أولى", "كلمة ثانية"]);
+  assert.equal(q.verses[0].tafsir, undefined);
+  assert.deepEqual(q.verses[1].tafsir, [{ source: "arabic_mokhtasar", text: "تفسير الآية", footnotes: null }]);
+  assert.equal(q.tafsirs[0].name, "المختصر في تفسير القرآن الكريم");
+  assert.equal(q.tafsirs[0].url, "https://quranenc.com/ar/browse/arabic_mokhtasar/113");
+  assert.equal(q.tafsirs[0].fetched, "2026-12-06");
 });

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <style>
 /* Layout: what Dhad promises, in one row of four; then the story (why, who, how to help) beside a column of
    ways to reach the project (contact, the reference files). One column on a phone. */
@@ -39,11 +39,19 @@
 .files a{font-family:var(--f-mono);font-size:.78rem;direction:ltr;white-space:nowrap}
 @media (max-width:980px){.promises{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media (max-width:520px){.promises{grid-template-columns:minmax(0,1fr)}}
+.plate{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.plate img{display:block;width:auto}.plate .org img{height:56px}
+.plate .sites{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px}
+.plate .ih{height:22px}.plate .he{height:40px}.plate .qe{height:34px}
+/* In the dark theme: the partners' own light logos (the association's, QuranEnc's white one); HadeethEnc's in white like it. */
+.plate .dk{display:none}
+:root[data-theme="dark"] .plate{background:transparent}:root[data-theme="dark"] .plate .lt{display:none}:root[data-theme="dark"] .plate .dk{display:block}:root[data-theme="dark"] .plate .he{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plate{background:transparent}:root:not([data-theme="light"]) .plate .lt{display:none}:root:not([data-theme="light"]) .plate .dk{display:block}:root:not([data-theme="light"]) .plate .he{filter:brightness(0) invert(1)}}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=6"></script>
+<script src="/nav.js?v=7"></script>
 
 <main class="wrap">
   <div class="page-head">
@@ -90,7 +98,11 @@
       </div>
       <div class="card">
         <h2>شركاؤنا</h2>
-        <p><a href="https://islamiccontent.org" rel="noopener">جمعية خدمة المحتوى الإسلامي باللغات</a>، فريق <a href="https://islamhouse.com" rel="noopener">IslamHouse.com</a> و<a href="https://hadeethenc.com" rel="noopener">HadeethEnc.com</a> و<a href="https://quranenc.com" rel="noopener">QuranEnc.com</a>: تُعرض شروح الأحاديث من موسوعة الأحاديث النبوية في صفحات الحديث، بنصها ومع ذكر مصدرها.</p>
+        <div class="plate">
+          <a class="org" href="https://islamiccontent.org" rel="noopener"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></a>
+          <span class="sites"><a href="https://islamhouse.com" rel="noopener"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></a><a href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com: موسوعة الأحاديث النبوية"></a><a href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"></a></span>
+        </div>
+        <p style="margin-top:10px"><a href="https://islamiccontent.org" rel="noopener">جمعية خدمة المحتوى الإسلامي باللغات</a>، فريق <a href="https://islamhouse.com" rel="noopener">IslamHouse.com</a> و<a href="https://hadeethenc.com" rel="noopener">HadeethEnc.com</a> و<a href="https://quranenc.com" rel="noopener">QuranEnc.com</a>: تُعرض شروح الأحاديث من موسوعة الأحاديث النبوية في صفحات الحديث، وتفسير كل آية من «المختصر في تفسير القرآن الكريم» من موسوعة القرآن الكريم في صفحات السور، بنصهما ومع ذكر مصدرهما.</p>
       </div>
       <div class="card">
         <h2>الملفات المرجعية</h2>

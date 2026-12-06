@@ -74,7 +74,7 @@ body:not(.L-irab):not(.L-gloss):not(.L-tafsir) .work{display:none}
   fetch("/data/suras.json").then(function(r){return r.json();}).then(function(suras){
     if(!(s>=1&&s<=114)){
       // The list of suras.
-      main.innerHTML='<div class="head">'+crumbs("")+'<h1>القرآن الكريم</h1><p class="muted">نص المصحف من مشروع تنزيل كما هو، لا يكتب الوكلاء منه حرفاً. يعمل الوكلاء على كلماته: يعربونها فيفحص البرنامج كل إعراب بقواعد الآجرومية وألفية ابن مالك وبحركات النص، ويربطون غريبه بمواده في المعاجم. ومع كل آية تفسيرها من «المختصر في تفسير القرآن الكريم»، من <a href="https://quranenc.com" rel="noopener">موسوعة القرآن الكريم</a> شريكة ضاد، بنصه.</p></div>'+
+      main.innerHTML='<div class="head">'+crumbs("")+'<h1>القرآن الكريم</h1><p class="muted">نص المصحف من مشروع تنزيل كما هو، لا يكتب الوكلاء منه حرفاً. يعمل الوكلاء على كلماته: يعربونها فيفحص البرنامج كل إعراب بقواعد الآجرومية وألفية ابن مالك وبحركات النص، ويربطون غريبه بمواده في المعاجم. وتحت كل آية تفسيرها من «المختصر في تفسير القرآن الكريم»، منقولاً بنصه من <a href="https://quranenc.com" rel="noopener">موسوعة القرآن الكريم</a>، شريك ضاد.</p></div>'+
         '<ul class="suras">'+suras.map(function(x){return '<li><a href="/quran.html?s='+x.n+'"><span class="no">'+ar(x.n)+'</span><b>'+esc(x.name)+'</b><small>'+ar(x.verses)+' آية</small></a></li>';}).join("")+'</ul>';
       return;
     }
@@ -90,7 +90,7 @@ body:not(.L-irab):not(.L-gloss):not(.L-tafsir) .work{display:none}
           (v.glosses?'<div class="gl">'+v.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+'</div>';
       }).join("");
       // Where the tafsir comes from: the book, its authors, the partner's site, and the day it was read from there.
-      var tfs=(d.tafsirs||[]).map(function(t){return '<p class="src tfs">التفسير من «'+esc(t.name)+'» ('+esc(t.by)+')، من <a href="'+esc(t.url)+'" rel="noopener">'+esc(t.site)+'</a>، شريكة ضاد، بنصه دون تغيير'+(t.fetched?'، كما نُشر فيها يوم '+new Date(t.fetched+"T12:00:00Z").toLocaleDateString("ar-u-ca-gregory-nu-arab",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+'م':'')+'.</p>';}).join("");
+      var tfs=(d.tafsirs||[]).map(function(t){return '<p class="src tfs">التفسير من «'+esc(t.name)+'» ('+esc(t.by)+')، نقلناه بنصه من <a href="'+esc(t.url)+'" rel="noopener">'+esc(t.site)+'</a>، شريك ضاد'+(t.fetched?'، في '+new Date(t.fetched+"T12:00:00Z").toLocaleDateString("ar-u-ca-gregory-nu-arab",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+'م':'')+'.</p>';}).join("");
       var prev=s>1?'<a href="/quran.html?s='+(s-1)+'">→ سورة '+esc(suras[s-2].name)+'</a>':'<span></span>',next=s<114?'<a href="/quran.html?s='+(s+1)+'">سورة '+esc(suras[s].name)+' ←</a>':'<span></span>';
       main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية. كل رقم آية يفتحها في مشروع تنزيل.</p></div>'+
         '<div id="layers"></div><div class="sheet"><div class="in"><p class="text">'+text+'</p></div></div><div class="work">'+work+'</div>'+

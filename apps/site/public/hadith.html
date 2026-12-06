@@ -96,12 +96,18 @@
   .cmt.has-gl .cmt-gl[open] dl{max-height:none}
 }
 @media (max-width:560px){.cmt-h,.cmt-main,.cmt-foot{padding-inline:16px}.cmt-gl{padding-inline:16px}.cmt-body p{font-size:1.04rem}.cmt-body p:first-child{font-size:1.1rem}}
-.men{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
-.men li{display:grid;grid-template-columns:minmax(8rem,auto) 1fr auto;gap:4px 14px;align-items:baseline;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:9px 14px;font-size:.92rem}
-.men .said{font-family:var(--f-display);font-size:1.05rem}
+/* The men of the chain: the commentary's card, a ruled row per man, in the chain's order, with the trust pill of
+   the agents panel. */
+.men-card{border-inline-start-color:var(--lapis)}
+.men-card .cmt-h{background:linear-gradient(to left,var(--lapis-soft),transparent 70%)}
+.men{list-style:none;padding:0;margin:0;counter-reset:man}
+.men li{counter-increment:man;display:grid;grid-template-columns:2rem minmax(7rem,12rem) minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:11px 22px;border-top:1px solid var(--rule-2);font-size:.92rem}
+.men li:first-child{border-top:0}
+.men li::before{content:counter(man,arabic-indic);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;border:1px solid var(--rule);color:var(--ink-2);font-size:.78rem;line-height:1}
+.men .said{font-family:var(--f-display);font-size:1.08rem}
 .men .ent small{display:block;color:var(--ink-2);font-size:.8rem}
-.men .own{font-size:.78rem;color:var(--ink-2);white-space:nowrap}.men .own.t{color:var(--ok)}
-@media (max-width:620px){.men li{grid-template-columns:1fr}}
+.men-empty{margin:0;padding:16px 22px;font-size:.92rem;color:var(--ink-2);line-height:1.9}
+@media (max-width:620px){.men li{grid-template-columns:2rem minmax(0,1fr) auto;padding-inline:16px}.men .ent{grid-column:2/4}.men li .lvl{grid-row:1;grid-column:3}.men-empty{padding-inline:16px}}
 </style>
 </head>
 <body>
@@ -129,7 +135,7 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=8"></script>
-<script src="/agents.js?v=6" defer></script>
+<script src="/hadith.js?v=9"></script>
+<script src="/agents.js?v=7" defer></script>
 </body>
 </html>

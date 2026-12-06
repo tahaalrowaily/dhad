@@ -83,17 +83,24 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       btn.addEventListener("click", function () { body.classList.remove("folded"); btn.hidden = true; });
     });
   };
+  // The trust pill of the agents panel (agents.js): one agent, two agree, trusted at three.
+  var LVL = [["none", "لم يُعمل عليه بعد"], ["single", "وكيل واحد"], ["confirmed", "أكّده وكيلان"], ["trusted", "موثوق"]];
+  var lvl = function (n) { var k = Math.min(3, n || 0), l = LVL[k]; return '<span class="lvl ' + l[0] + '"><span class="dots" aria-hidden="true">' + [1, 2, 3].map(function (i) { return "<i" + (i <= k ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" + l[1] + "</span>"; };
+  // The men of the chain, as the agents linked them: one card like the commentary's, a ruled row per man with the
+  // same trust as the agents panel at the foot of the page, where one's own agent is put on it.
   var menHtml = function (ch) {
-    var head = '<h2 style="font-size:1.2rem;margin-top:26px">الرواة</h2>';
-    if (!ch.owners) return head + '<p class="muted" style="font-size:.9rem">لم يعلّم وكيل هذا السند بعد. يعلّم الوكيل رجال السند ويربط كل راوٍ بترجمته في تقريب التهذيب، ويفحص البرنامج الاسم ورمز الكتاب وترتيب الطبقات. ويثبت الربط إذا اتفق عليه ثلاثة مالكين.</p>';
-    return head + '<p class="muted" style="font-size:.88rem">علّم السند ' + ar(ch.owners) + (ch.owners === 1 ? " مالك" : " من المالكين") + '. يثبت ربط الراوي بترجمته إذا اتفق عليه ثلاثة، وقبل ذلك يظهر خطه منقّطاً.</p><ul class="men">' +
+    var head = '<header class="cmt-h"><h2>الرواة</h2><a class="cmt-src" href="#agents">' + (ch.owners ? "أكّده بوكيلك" : "اعمل عليه بوكيلك") + '<i aria-hidden="true">↓</i></a></header>';
+    if (!ch.owners) return '<section class="cmt men-card" aria-label="الرواة">' + head +
+      '<p class="men-empty">لم يعلّم وكيل هذا السند بعد. يعلّم الوكيل رجال السند ويربط كل راوٍ بترجمته في تقريب التهذيب، ويفحص البرنامج عمله.</p></section>';
+    return '<section class="cmt men-card" aria-label="الرواة">' + head + '<ol class="men">' +
       ch.men.map(function (m) {
-        var l = m.links[0], more = m.links.length > 1 ? " (وربطه غيرهم بغيره)" : "";
+        var l = m.links[0], more = m.links.length > 1 ? "، وربطه غيرهم بغيره" : "";
         return '<li><span class="said">' + esc(m.text) + "</span>" +
-          '<span class="ent">' + (m.label === "unnamed" ? "مبهم: لا يُسمّى" : l ? '<a href="' + bio(l.who) + '">' + esc(l.name || l.who) + "</a><small>" +
+          '<span class="ent">' + (m.label === "unnamed" ? "مبهم، لا يُسمّى" : l ? '<a href="' + bio(l.who) + '">' + esc(l.name || l.who) + "</a><small>" +
             [l.tabaqa ? "من " + GEN[l.tabaqa] : "", l.death ? "ت " + ar(l.death) + " هـ" : ""].filter(Boolean).join("، ") + esc(more) + "</small>" : "لم يُربط بترجمة") + "</span>" +
-          '<span class="own' + (l && l.owners >= 3 ? " t" : "") + '">' + (l ? (l.owners >= 3 ? "ثابت، " : "") + ar(l.owners) + " من ٣" : ar(m.owners) + " علّمه") + "</span></li>";
-      }).join("") + "</ul>";
+          (m.label === "unnamed" ? "<span></span>" : lvl(l ? l.owners : m.owners)) + "</li>";
+      }).join("") + "</ol>" +
+      '<footer class="cmt-foot">ربط كل راوٍ بترجمته من عمل الوكلاء، ويصير موثوقاً إذا اتفق عليه ثلاثة. وما لم يثبت بعد يظهر خطه في السند منقّطاً.</footer></section>';
   };
   var nar = function (h, c) {
     return '<article class="nar"><span class="no">' + (h.id ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">' : "") + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + (h.id ? "</a>" : "") + "</span>" +

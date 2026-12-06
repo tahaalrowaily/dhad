@@ -940,6 +940,9 @@ function pageOf(env: Env, id: string): string {
   if (kind === "evidence" || kind === "morph") return q(`dict/${base}/${item}`, "entry");
   if (kind === "scan") return q(id, "scan");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
+  // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
+  if (kind === "isnad" && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.slice("isnad/hadith/".length))}`;
+  if ((kind === "irab" || kind === "gloss") && base === "quran" && /^s\d{3}/.test(item)) return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
   if (/^p\d/.test(item)) return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (/^part\d/.test(item)) return q(`citation/${base}/${item}`, "part");
   if (/^e\d/.test(item)) return q(`dict/${base}/${item}`, "entry");
@@ -1466,27 +1469,43 @@ async function history(env: Env, ids: string[]) {
       .bind(id, id + "-c", lem, lem + "-c", irb, irb + "-c", upTo(id + "-c"), upTo(lem + "-c"), upTo(irb + "-c")).all<{ id: string; section: string; status: string }>()).results;
     for (const t of tasks) {
       const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
-      const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
-      const c = consensus(accepted);
-      // Marked sections show what was marked and by how many owners (trusted at three).
-      let marks: any[] | undefined;
-      if (MARKUP[t.section]) {
-        const tp = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(t.id).first<{ payload: string }>();
-        const latest = new Map(accepted.map((a) => [a.owner, a]));
-        marks = gatherMarks((tp ? (await hydrate(env, tp.payload)).text : "") ?? "", [...latest.values()]).slice(0, 60);
-      }
-      items.push({
-        task: t.id, section: t.section, status: t.status, ...(marks ? { marks } : {}),
-        trust: { owners: c.owners, independent: c.independent, level: c.level, groups: c.groups.map((g) => g.owners),
-          parts: { total: c.parts.length, confirmed: c.parts.filter((p) => p.owners >= 2).length, trusted: c.parts.filter((p) => p.owners >= 3).length },
-          weakest: c.parts.filter((p) => p.owners < c.owners).slice(-5).map((p) => ({ label: partLabel(t.section, p.key), owners: p.owners })) },
-        submissions: subs.map((s) => ({
-          id: s.id, owner: s.owner, agent: s.agent, model: s.model, verdict: s.verdict, at: s.created_at, points: s.points, independent: !!s.independent,
-          ...(s.verdict === "ACCEPTED" ? { summary: summaryOf(t.section, JSON.parse(s.result), JSON.parse(s.output ?? "null")) } : { reason: s.reason }),
-        })),
-      });
+      items.push(await historyItem(env, t, subs));
     }
   }
+  return { items };
+}
+/** One task's history for the agents panel: its submissions, accepted or refused and why, and how far its result is trusted. */
+async function historyItem(env: Env, t: { id: string; section: string; status: string }, subs: any[]) {
+  const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
+  const c = consensus(accepted);
+  // Marked sections show what was marked and by how many owners (trusted at three).
+  let marks: any[] | undefined;
+  if (MARKUP[t.section]) {
+    const tp = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(t.id).first<{ payload: string }>();
+    const latest = new Map(accepted.map((a) => [a.owner, a]));
+    marks = gatherMarks((tp ? (await hydrate(env, tp.payload)).text : "") ?? "", [...latest.values()]).slice(0, 60);
+  }
+  return {
+    task: t.id, section: t.section, status: t.status, ...(marks ? { marks } : {}),
+    trust: { owners: c.owners, independent: c.independent, level: c.level, groups: c.groups.map((g) => g.owners),
+      parts: { total: c.parts.length, confirmed: c.parts.filter((p) => p.owners >= 2).length, trusted: c.parts.filter((p) => p.owners >= 3).length },
+      weakest: c.parts.filter((p) => p.owners < c.owners).slice(-5).map((p) => ({ label: partLabel(t.section, p.key), owners: p.owners })) },
+    submissions: subs.map((s) => ({
+      id: s.id, owner: s.owner, agent: s.agent, model: s.model, verdict: s.verdict, at: s.created_at, points: s.points, independent: !!s.independent,
+      ...(s.verdict === "ACCEPTED" ? { summary: summaryOf(t.section, JSON.parse(s.result), JSON.parse(s.output ?? "null")) } : { reason: s.reason }),
+    })),
+  };
+}
+/** The history of every task on one sura (its parsing and rare-words groups), read in two queries, for the sura page's agents panel. */
+async function quranHistory(env: Env, sura: number) {
+  const s = `s${String(sura).padStart(3, "0")}`, next = `s${String(sura + 1).padStart(3, "0")}`;
+  const [a, b, c2, d] = [`irab/quran/${s}`, `irab/quran/${next}`, `gloss/quran/${s}`, `gloss/quran/${next}`];
+  const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE (id >= ?1 AND id < ?2) OR (id >= ?3 AND id < ?4) ORDER BY id").bind(a, b, c2, d).all<{ id: string; section: string; status: string }>()).results;
+  const subs = (await env.DB.prepare("SELECT task_id, id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE (task_id >= ?1 AND task_id < ?2) OR (task_id >= ?3 AND task_id < ?4) ORDER BY id").bind(a, b, c2, d).all<any>()).results;
+  const byTask = new Map<string, any[]>();
+  for (const x of subs) { const l = byTask.get(x.task_id); if (l) l.push(x); else byTask.set(x.task_id, [x]); }
+  const items = [];
+  for (const t of tasks) items.push(await historyItem(env, t, byTask.get(t.id) ?? []));
   return { items };
 }
 
@@ -2100,6 +2119,11 @@ export default {
       if (p === "/api/scans") { const s = await scans(env, url); return s ? json(s, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown book.", 404); }
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/history" && url.searchParams.has("sura")) {
+        const sura = Math.trunc(Number(url.searchParams.get("sura")));
+        if (!(sura >= 1 && sura <= 114)) return bad("Give ?sura=1..114.", 400);
+        return json(await quranHistory(env, sura), 200, { "cache-control": "public, max-age=30" });
+      }
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });
       if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? url.searchParams.get("q") ?? "").trim().slice(0, 40); /* q: join.txt said ?q= until 2026-12-05 */ return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
       if (p === "/api/showcase") return snapshotResponse(env, ctx, "showcase", 60);

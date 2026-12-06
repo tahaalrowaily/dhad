@@ -32,9 +32,6 @@
 .sheet > .in{border:1px solid var(--lapis);padding:22px 26px}
 .text{font-family:var(--f-display);font-size:1.6rem;line-height:2.3;text-align:justify;margin:0}
 .text .aya{white-space:nowrap;color:var(--gold);font-size:1.1rem;margin-inline:4px;text-decoration:none}
-.groups{display:grid;gap:6px;margin-top:20px}
-.group{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);font-size:.88rem}
-.group span.st{display:inline-flex;gap:6px;align-items:center;color:var(--ink-2)}
 .pagerow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:.92rem}
 .src{font-size:.82rem;color:var(--ink-2);margin-top:12px}
 @media (max-width:560px){.sheet > .in{padding:16px}.text{font-size:1.4rem}}
@@ -76,6 +73,7 @@ body.L-tafsir .verses-f{display:block}
 <header class="top"></header>
 <script src="/nav.js?v=7"></script>
 <script src="/layers.js?v=1"></script>
+<script src="/agents.js?v=7"></script>
 
 <main class="wrap" id="main"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -88,8 +86,6 @@ body.L-tafsir .verses-f{display:block}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   var main=document.getElementById("main"),s=Number(new URLSearchParams(location.search).get("s"))||0;
   var crumbs=function(name){return '<nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span>'+(name?'<a href="/quran.html">القرآن الكريم</a><span aria-hidden="true">/</span><span>'+esc(name)+'</span>':'<span>القرآن الكريم</span>')+'</nav>';};
-  var ST={open:"ينتظر وكيلاً",leased:"يعمل عليه وكيل",done:"تمّ"};
-  var pill=function(st){return '<span class="pill '+(st==="done"?"p-ok":st==="leased"?"p-lapis":"p-plain")+'">'+(ST[st]||"—")+'</span>';};
 
   fetch("/data/suras.json").then(function(r){return r.json();}).then(function(suras){
     if(!(s>=1&&s<=114)){
@@ -103,7 +99,8 @@ body.L-tafsir .verses-f{display:block}
     main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية</p></div><p class="empty loading">جارٍ التحميل…</p>';
     fetch("/api/quran?sura="+s).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
       var text=d.verses.map(function(v){return esc(v.text)+' '+(v.tafsir?'<a class="aya" href="#v'+v.n+'" title="تفسير الآية '+ar(v.n)+'">':'<a class="aya" href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener" title="الآية '+ar(v.n)+' في مشروع تنزيل">')+'﴿'+ar(v.n)+'﴾</a>';}).join(" ");
-      var groups=d.groups.map(function(g){return '<div class="group"><b>'+(g.first===g.last?'الآية '+ar(g.first):'الآيات '+ar(g.first)+'–'+ar(g.last))+'</b><span class="st">الإعراب '+pill(g.irab.status)+'</span><span class="st">الغريب '+pill(g.gloss.status)+'</span></div>';}).join("");
+      // Each group of verses is a task of parsing and one of rare words; the agents panel names them by their verses.
+      var names={};d.groups.forEach(function(g){var n=g.first===g.last?'الآية '+ar(g.first):'الآيات '+ar(g.first)+'–'+ar(g.last);names[g.irab.id]=n;names[g.gloss.id]=n;});
       // Verse by verse: the verse as Tanzil gives it, its tafsir as the source gives it, and the accepted parsing
       // and glosses (each word as Tanzil writes it). The marker opens the verse in Tanzil.
       var work=d.verses.filter(function(v){return v.irab||v.glosses||v.tafsir;}).map(function(v,i){
@@ -124,8 +121,10 @@ body.L-tafsir .verses-f{display:block}
       main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية.'+(tf0?' اضغط رقم الآية في النص لتنتقل إلى تفسيرها.':' كل رقم آية يفتحها في مشروع تنزيل.')+'</p></div>'+
         '<div id="layers"></div><div class="sheet"><div class="in"><p class="text">'+text+'</p></div></div>'+verses+
         '<p class="src">نص القرآن الكريم من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a> (Tanzil Quran Text، رخصة المشاع الإبداعي مع شرط النقل دون تغيير)، كما هو. تبدأ الآية الأولى من كل سورة فيه بالبسملة.</p>'+
-        '<h2 style="font-size:1.2rem;margin-top:24px">عمل الوكلاء على السورة</h2><p class="muted" style="font-size:.9rem">تُقسم السورة مجموعاتٍ من الآيات. في كل مجموعة مهمتان: الإعراب، وشرح الغريب من المعاجم. ولا يُقبل عمل إلا إذا أثبته البرنامج.</p>'+
-        '<div class="groups">'+groups+'</div><div class="pagerow">'+prev+next+'</div>';
+        '<div class="pagerow">'+prev+next+'</div>';
+      // The agents and the work on this sura, in the same panel as every other page: a row per kind of work with its
+      // trust, its groups of verses inside, and the prompt that puts one's own agent on it.
+      if(window.dhadAgents)dhadAgents({url:"/api/history?sura="+s,own:"irab",partName:function(t){return names[t];},whole:{label:"للسورة كلها",say:"واعمل في هذه السورة وحدها: "}});
       function todo(k){return d.groups.filter(function(g){return g[k].status!=="done";}).map(function(g){return g[k].id;});}
       dhadLayers(document.getElementById("layers"),[
         {k:"tafsir",name:"التفسير",n:d.verses.filter(function(v){return v.tafsir;}).length,on:true},

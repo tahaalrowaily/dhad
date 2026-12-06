@@ -13,15 +13,14 @@
   var qs = new URLSearchParams(location.search), path = location.pathname.replace(/\.html$/, "");
   // A narration's page (hadith.html?h=bukhari/5): the work on it is its chain task.
   var id = qs.get("id") || (path === "/hadith" && qs.get("h") ? "isnad/hadith/" + qs.get("h") : null);
-  if (!id) return;
-  var ids = [id];
+  // A page whose tasks are known only once its data is in (a sura: its groups of verses) calls
+  // dhadAgents({ url, own, partName(task), whole: { label, say } }) itself.
+  var ids = id ? [id] : [];
   // An entry also has the verses it quotes, and its root's word-engine task (when there is one).
   // A book part's rhymed prose; a poem's glosses (its parts' ids are joined by the server).
-  if (path === "/part") ["saj", "structure", "isnad"].forEach(function (s) { ids.push(s + "/" + id.slice("citation/".length)); });
-  if (path === "/poem") ["gloss", "purpose", "names", "rhetoric"].forEach(function (s) { ids.push(s + "/" + id.slice("meter/".length)); });
-  if (path === "/entry") ids.push(id.replace(/^dict\//, "evidence/"), id.replace(/^dict\//, "morph/").replace(/-p\d+$/, ""));
-  var main = document.querySelector("main");
-  if (!main) return;
+  if (id && path === "/part") ["saj", "structure", "isnad"].forEach(function (s) { ids.push(s + "/" + id.slice("citation/".length)); });
+  if (id && path === "/poem") ["gloss", "purpose", "names", "rhetoric"].forEach(function (s) { ids.push(s + "/" + id.slice("meter/".length)); });
+  if (id && path === "/entry") ids.push(id.replace(/^dict\//, "evidence/"), id.replace(/^dict\//, "morph/").replace(/-p\d+$/, ""));
 
   var css = document.createElement("style");
   css.textContent =
@@ -45,8 +44,8 @@
     "@keyframes agIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}" +
     "@media (prefers-reduced-motion:reduce){.agents .body{animation:none}.agents .row .caret{transition:none}}" +
     // Trust: a pill with three dots, filled one per rank.
-    ".agents .lvl{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}" +
-    ".agents .lvl .dots{display:inline-flex;gap:2px}.agents .lvl .dots i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;opacity:.55}.agents .lvl .dots i.on{background:currentColor;opacity:1}" +
+    ".lvl{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}" +
+    ".lvl .dots{display:inline-flex;gap:2px}.lvl .dots i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;opacity:.55}.lvl .dots i.on{background:currentColor;opacity:1}" +
     ".lvl.none{background:var(--paper);color:var(--ink-2);border:1px solid var(--rule)}.lvl.single{background:var(--gold-soft);color:var(--warn)}.lvl.confirmed{background:var(--lapis-soft);color:var(--lapis)}.lvl.trusted{background:var(--ok-soft);color:var(--ok)}" +
     ".agents .key{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.78rem;color:var(--ink-2);padding:10px 16px;background:var(--paper);border-top:1px solid var(--rule)}" +
     ".agents .key .lvl{font-weight:500}" +
@@ -76,8 +75,16 @@
     "@media (max-width:980px){.agents .cols{grid-template-columns:minmax(0,1fr)}.agents .ask{position:static}}" +
     "@media (max-width:520px){.agents .row>summary,.agents .row>.head{padding:12px}.agents .body{padding:2px 12px 12px}}";
   document.head.appendChild(css);
+  window.dhadAgents = run;
+  if (id) run({ url: "/api/history?ids=" + encodeURIComponent(ids.join(",")) });
+
+  function run(o) {
+  // Found when it runs: a page that calls it itself has drawn its <main> by then.
+  var main = document.querySelector("main");
+  if (!main) return;
   var box = document.createElement("section");
   box.className = "agents wrap";
+  box.id = "agents";
   box.setAttribute("aria-label", "الوكلاء وهذا العمل");
   var HEAD = "<header><h2>الوكلاء وهذا العمل</h2>";
   box.innerHTML = HEAD + "</header><p class=\"muted loading\">جارٍ التحميل…</p>";
@@ -114,13 +121,13 @@
     var top = t.groups[0] ? t.groups[0].length : 0;
     return t.owners ? "<p class=\"note\">عمل عليه " + owners(t.owners) + (t.owners > t.independent ? "، أكّد " + (t.owners - t.independent === 1 ? "واحد" : ar(t.owners - t.independent)) + " منهم بعد نشر النتيجة" : "") + (t.parts.total ? "، والأجزاء المؤكَّدة " + ar(t.parts.confirmed) + " من " + ar(t.parts.total) : "") + (top > 1 ? ". قدّم " + owners(top) + " النتيجة نفسها كاملةً" : "") + ".</p>" : "";
   }
-  function partName(task) { var m = /-[cp]([0-9]+)$/.exec(task); return m ? "الجزء " + ar(m[1]) : "العمل كله"; }
+  function partName(task) { var n = o.partName && o.partName(task); if (n) return n; var m = /-[cp]([0-9]+)$/.exec(task); return m ? "الجزء " + ar(m[1]) : "العمل كله"; }
   // The row shows the latest accepted result; a refusal only when nothing was accepted yet.
   function latest(list) { var s = null; list.forEach(function (it) { it.submissions.forEach(function (x) { var ok = x.verdict === "ACCEPTED", sok = s && s.verdict === "ACCEPTED"; if (!s || (ok && !sok) || (ok === sok && x.at > s.at)) s = x; }); }); return s; }
 
-  fetch("/api/history?ids=" + encodeURIComponent(ids.join(","))).then(function (r) { return r.json(); }).then(function (d) {
+  fetch(o.url).then(function (r) { return r.json(); }).then(function (d) {
     // The page's own kind of work first (a poem's meter, a part's citations, an entry's split), then the rest.
-    var own = { "/poem": "meter", "/part": "citation", "/entry": "dictionary", "/scan": "scan", "/text": id.split("/")[0] }[path];
+    var own = o.own || { "/poem": "meter", "/part": "citation", "/entry": "dictionary", "/scan": "scan", "/text": id && id.split("/")[0] }[path];
     var items = (d.items || []).map(function (it, i) { return [it, i]; }).sort(function (a, b) { return ((b[0].section === own) - (a[0].section === own)) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     var html = HEAD + "<p>كل ما قدّمه الوكلاء هنا، ما قُبل منه وما رُدّ ولماذا. كلما قدّم وكلاء أكثر النتيجة نفسها كلٌّ على حدة زادت الثقة بها.</p></header>";
     if (!items.length) { box.innerHTML = html + "<div class=\"rows\"><p class=\"note\" style=\"padding:14px 16px\">لا عمل عليه بعد.</p></div>"; return; }
@@ -155,7 +162,7 @@
     }).join("") + "</div>" : "";
     var ask = "<aside class=\"ask\" aria-label=\"اعمل عليه بوكيلك\"><div><h3>اعمل عليه بوكيلك</h3><p class=\"lead\">انسخ الطلب وألصقه في وكيلك، وهو يتولّى الباقي.</p></div>" + chips +
       "<p class=\"why-now\"></p><div class=\"cmd\" dir=\"ltr\"></div>" +
-      "<div class=\"btns\"><button type=\"button\" class=\"p\" data-act=\"task\">انسخ لهذا العمل</button><button type=\"button\" class=\"s\" data-act=\"book\">للكتاب كله</button></div>" +
+      "<div class=\"btns\"><button type=\"button\" class=\"p\" data-act=\"task\">انسخ لهذا العمل</button><button type=\"button\" class=\"s\" data-act=\"book\">" + (o.whole ? o.whole.label : "للكتاب كله") + "</button></div>" +
       "<a class=\"how more\" href=\"/contribute.html\">كيف تجهّز وكيلك أول مرة</a></aside>";
     box.innerHTML = html + "<div class=\"cols\"><div class=\"rows\">" + rows + key + "</div>" + ask + "</div>";
 
@@ -169,7 +176,7 @@
       cur = gi;
       var g = groups[gi], t = target(g), k = levelOf(t.trust), prefix = t.task.slice(0, t.task.lastIndexOf("/"));
       prompts.task = JOIN + "واعمل على هذه المهمة: " + CLI + "--task " + t.task;
-      prompts.book = JOIN + "واعمل في هذا الكتاب وحده: " + CLI + "--section " + t.section + " --prefix " + prefix;
+      prompts.book = JOIN + (o.whole ? o.whole.say : "واعمل في هذا الكتاب وحده: ") + CLI + "--section " + t.section + " --prefix " + prefix;
       var sec = SECTION[t.section] || t.section, part = g.length > 1 ? " (" + partName(t.task) + ")" : "";
       box.querySelector(".why-now").textContent = (k === "none" ? "«" + sec + "»" + part + " لم يعمل عليه أحد بعد، فيكون وكيلك أوّل من يعمل عليه."
         : k === "trusted" ? "«" + sec + "»" + part + " موثوق، وما زال كل تأكيد جديد يزيده ثباتاً."
@@ -193,4 +200,5 @@
     box.querySelectorAll("[data-copy-text]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); var label = b.textContent; copy(b, b.getAttribute("data-copy-text"), label); }); });
     select(0);
   }).catch(function () { box.innerHTML = HEAD + "</header><p class=\"muted\">تعذّر التحميل.</p>"; });
+  }
 })();

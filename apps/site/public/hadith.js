@@ -59,8 +59,9 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
         '<div class="body">' + paras(e.explanation) + "</div>" +
         (words ? "<h3>معاني الكلمات</h3><ul>" + words + "</ul>" : "") +
         (hints ? "<h3>من فوائد الحديث</h3><ul>" + hints + "</ul>" : "") +
-        '<p class="src">من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a>، لجمعية خدمة المحتوى الإسلامي باللغات، بنصها كما نشرتها' + (e.fetched ? " (قُرئت " + esc(e.fetched) + ")" : "") +
-        ". ربطها البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها. شريك لضاد.</p></section>";
+        '<p class="src">الشرح من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a> لجمعية خدمة المحتوى الإسلامي باللغات، شريك ضاد، نقلناه بنصه' +
+        (e.fetched ? "، في " + new Date(e.fetched + "T12:00:00Z").toLocaleDateString("ar-u-ca-gregory-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "م" : "") +
+        ". ربطه البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها.</p></section>";
     }).join("");
   };
   var menHtml = function (ch) {

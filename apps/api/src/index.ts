@@ -275,7 +275,7 @@ function brief(task: any, notes: any[], env: Env): string {
     lines.push(`Words: ${task.words?.length}. Known misspellings to avoid: ${task.misspellings?.length}.`);
   }
   if (task.section === "bio") {
-    lines[2] ='Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200; or null); books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
+    lines[2] ='Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, من رؤوس الطبقة الثامنة = 8, a Companion 1, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200), the first year he is said to have died in («مات في رجب سنة…» counts, «مات بعد سنة…» does not), or null; books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
     lines.push(`Entry ${task.n} of ${task.book?.title}.`);
   }
   if (task.section === "proverb") {

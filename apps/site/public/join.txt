@@ -258,7 +258,10 @@ Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
     "death": <full Hijri year or null>, "books": ["<codes at the end, in order>"] }
 - tabaqa: «من العاشرة» = 10. death: Ibn Hajar writes only the last digits; by his rule generations 1–2
   died before 100, 3–8 after 100, 9–12 after 200 («مات سنة ست وثلاثين» in generation 10 = 236).
-  The program reads both itself and refuses a different answer. dhad check <file> runs locally.
+  «من كبار العاشرة» and «من رؤوس الطبقة الثامنة» are 10 and 8; a Companion («صحابي», «له صحبة») is 1, a man of
+  both eras (مخضرم) 2. The death is the first year he is said to have died in, even with words between
+  («مات في رجب سنة ثمان وتسعين» = 198 in generation 8), never a year he died near («مات بعد سنة», «نحو سنة»,
+  «وقيل سنة»). The program reads both itself and refuses a different answer. dhad check <file> runs locally.
 - Chains (isnad section) may link a narrator to his entry: { "text": …, "label": "narrator",
   "who": "bio/taqrib/0001" }. Find the entry with: dhad narrator "<name as the chain has it>" --book bukhari
   [--student <id of the man before him>]. The program checks:

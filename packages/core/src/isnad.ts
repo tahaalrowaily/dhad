@@ -85,22 +85,11 @@ export function kinFits(kind: "father" | "grandfather" | "other", prevEntry: str
   return wanted.some((w) => !!w && (same(w, own) || (/^(ابي|ابو|ابا) /.test(w) && kinHead.includes(" ابو " + w.split(" ")[1] + " "))));
 }
 
-const ORD: Record<string, number> = { الاولي: 1, الثانيه: 2, الثالثه: 3, الرابعه: 4, الخامسه: 5, السادسه: 6, السابعه: 7, الثامنه: 8, التاسعه: 9, العاشره: 10 };
 /**
- * The generation for the chain rules: what the bio checker reads («من الثالثة»), and also «من كبار العاشرة», «رأس
- * الطبقة العاشرة», «من صغار …»; a Companion («له صحبة»، «صحابي») is of the first, a man of both eras (مخضرم) of the
- * second. The bio checker keeps readTaqrib as it is (accepted answers rest on it).
+ * The generation for the chain rules, as the bio checker reads it (readTaqrib, bio-0.2.0): «من الثالثة», «من كبار
+ * العاشرة», «رأس الطبقة العاشرة»; a Companion («له صحبة»، «صحابي») is of the first, a man of both eras (مخضرم) of the second.
  */
-export function generationOf(entry: string): number | null {
-  const t = readTaqrib(entry).tabaqa;
-  if (t !== null) return t;
-  const k = matchKey(entry);
-  const m = /(?:من|راس|اول|اواخر) (?:(?:الطبقه|كبار|صغار|اوساط|اواسط|رءوس|رووس|رؤوس) )*(الحاديه عشره|الاولي|الثانيه|الثالثه|الرابعه|الخامسه|السادسه|السابعه|الثامنه|التاسعه|العاشره)/.exec(k);
-  if (m) return m[1] === "الحاديه عشره" ? 11 : ORD[m[1]];
-  if (/له صحبه|صحابي|صحابيه|لها صحبه/.test(k) && !/(مختلف|اختلف) في صحبته|لا تصح صحبته|ليست له صحبه/.test(k)) return 1;
-  if (/مخضرم/.test(k)) return 2;
-  return null;
-}
+export const generationOf = (entry: string): number | null => readTaqrib(entry).tabaqa;
 
 /** Rule 4: the entry's codes place him in the collection (no rule where the Taqrib has no code for it). */
 export function inCollection(entry: string, collection: string | null): boolean {

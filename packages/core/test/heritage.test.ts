@@ -12,6 +12,18 @@ test("Taqrib: the program reads generation, full death year and book codes by Ib
   assert.deepEqual(numberWords("إحدى عشرة ومائة"), { n: 111, hundreds: true });
 });
 
+test("Taqrib bio-0.2.0: «رؤوس الطبقة», Companions, and words between «مات» and «سنة»", () => {
+  // Sufyan ibn ʿUyayna (2451): «من رؤوس الطبقة الثامنة مات في رجب سنة ثمان وتسعين».
+  const sufyan = "سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد الكوفي ثم المكي ثقة حافظ فقيه إمام حجة إلا أنه تغير حفظه بأخرة وكان ربما دلس لكن عن الثقات من رؤوس الطبقة الثامنة وكان أثبت الناس في عمرو بن دينار مات في رجب سنة ثمان وتسعين وله إحدى وتسعون سنة ع";
+  assert.deepEqual(readTaqrib(sufyan), { tabaqa: 8, death: 198, books: ["ع"] });
+  assert.deepEqual(readTaqrib("فلان صحابي مات بالشام سنة ثمان عشرة ع"), { tabaqa: 1, death: 18, books: ["ع"] });
+  assert.equal(readTaqrib("فلان ثقة من كبار العاشرة مات بحمص سنة عشرين").death, 220);
+  // A year he died near is no year he died in.
+  assert.equal(readTaqrib("فلان ثقة من السادسة مات بعد سنة أربعين").death, null);
+  assert.equal(readTaqrib("فلان ثقة من السادسة مات نحو سنة أربعين").death, null);
+  assert.equal(readTaqrib("فلان صحابي مات في أيام الجمل وقيل سنة أربعين").death, null);
+});
+
 test("Taqrib: an entry as data is accepted; a wrong year, a name not in the entry are refused", () => {
   const good = { task: t1.id, name: "أحمد بن إبراهيم بن خالد الموصلي", kunya: "أبو علي", nisbas: ["الموصلي"], grade: "صدوق", tabaqa: 10, death: 236, books: ["د", "فق"] };
   assert.equal(checkBioSubmission(t1, good).verdict, "ACCEPTED");

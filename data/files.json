@@ -872,6 +872,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/046664aa4026-bukhari.json.gz"
   },
   {
+   "path": "data/hadith/hadeethenc-raw.json",
+   "bytes": 13806930,
+   "sha256": "63c7c5b20ce7114a95e75fd051ba183f9e6bfe8603d3aea4ba5af584eecc948c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/63c7c5b20ce7-hadeethenc-raw.json.gz"
+  },
+  {
+   "path": "data/hadith/hadeethenc.json",
+   "bytes": 13998606,
+   "sha256": "ac15054dfb9e4adf27287193189519a3dc3522edb50c7fc8afa6cf652d4b6779",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ac15054dfb9e-hadeethenc.json.gz"
+  },
+  {
    "path": "data/hadith/ibnmajah.json",
    "bytes": 2834807,
    "sha256": "b2ee924a8dad2a31f31de19259eaa4f0a1c0fa4850290e4229a6058cc51143d1",

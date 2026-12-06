@@ -1184,13 +1184,13 @@ async function hadithRange(env: Env, col: string, from: number, to: number) {
 }
 /** One narration, and the narrations of other collections with the same or a close text (tools/hadith-links.ts). */
 async function hadithOne(env: Env, id: string) {
-  const r = await env.DB.prepare("SELECT id, col, n, k, book, chapter, payload FROM hadiths WHERE id = ?").bind(id).first<any>();
+  const r = await env.DB.prepare("SELECT id, col, n, k, ch, pos, book, chapter, payload FROM hadiths WHERE id = ?").bind(id).first<any>();
   if (!r) return { error: "Unknown hadith." };
   const t = await hydrate(env, r.payload);
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
   const links = [];
   for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, matn: lt.matn, score: l.score, label: l.label }); }
-  return { id: r.id, col: r.col, n: r.n, k: r.k, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id) };
+  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id) };
 }
 
 /**
@@ -1814,32 +1814,7 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
     }
   }
   layers.verse = { tasks: vrows.filter((r) => r.status !== "done").map((r) => r.id), total: verses.length, n: verses.filter((v) => v.sadr_v).length, verses };
-  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj, layers, hadiths: await partHadiths(env, rest, String(task.text ?? "")) };
-}
-
-/** The eight hadith collections among the library's books, by the author part of their OpenITI name (tools/hadith-split.ts). */
-const HADITH_BOOKS: Record<string, string> = {
-  "0256Bukhari": "bukhari", "0261Muslim": "muslim", "0275AbuDawudSijistani": "abudawud", "0279Tirmidhi": "tirmidhi",
-  "0303Nasai": "nasai", "0273IbnMaja": "ibnmajah", "0179MalikIbnAnas": "malik", "0241IbnHanbal": "ahmad",
-};
-/**
- * A part of a hadith collection, read as running text, holds narrations that also have pages of their own (one each,
- * with the chain's men and any partner's explanation). They are found by the edition's own numbers in the part
- * («# 115 …», al-Tirmidhi's «### ||| 28»), the numbers the hadith pages use.
- */
-async function partHadiths(env: Env, rest: string, text: string) {
-  const col = HADITH_BOOKS[rest.split(".")[0]];
-  if (!col) return null;
-  const ns = [...new Set([...text.matchAll(/(?:^|\n)#+\s*(?:\|{3}\s*)?(\d+)(?=\s|$)/g)].map((m) => Number(m[1])))];
-  if (!ns.length) return { col, list: [] };
-  const lo = Math.min(...ns), hi = Math.max(...ns), want = new Set(ns);
-  const rows = (await env.DB.prepare("SELECT id, n, k FROM hadiths WHERE col = ? AND n BETWEEN ? AND ? ORDER BY pos").bind(col, lo, hi).all<{ id: string; n: number; k: number }>()).results.filter((r) => want.has(r.n));
-  const explained = new Set<string>();
-  for (let i = 0; i < rows.length; i += 90) {
-    const chunk = rows.slice(i, i + 90).map((r) => r.id);
-    for (const r of (await env.DB.prepare(`SELECT DISTINCT hadith FROM hadith_explanations WHERE hadith IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<{ hadith: string }>()).results) explained.add(r.hadith);
-  }
-  return { col, list: rows.map((r) => ({ id: r.id, n: r.n, k: r.k, explained: explained.has(r.id) })) };
+  return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj, layers };
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */

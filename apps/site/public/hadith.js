@@ -23,7 +23,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   ];
   var byKey = {}; COLS.forEach(function (c) { byKey[c.key] = c; });
   var qs = new URLSearchParams(location.search), view = document.getElementById("view"), intro = document.getElementById("intro");
-  var col = qs.get("c"), ch = Number(qs.get("ch")) || 0, hid = qs.get("h"), page = Math.max(0, Number(qs.get("p")) || 0);
+  var col = qs.get("c"), ch = Number(qs.get("ch")) || 0, hid = qs.get("h"), page = Math.max(0, Number(qs.get("p")) || 0), at = Number(qs.get("n")) || 0;
   var crumbs = function (items) {
     return '<nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span>' +
       items.map(function (x, i) { return (i ? '<span aria-hidden="true">/</span>' : "") + (x[1] ? '<a href="' + x[1] + '">' + esc(x[0]) + "</a>" : "<span>" + esc(x[0]) + "</span>"); }).join("") + "</nav>";
@@ -103,7 +103,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       '<footer class="cmt-foot">ربط كل راوٍ بترجمته من عمل الوكلاء، ويصير موثوقاً إذا اتفق عليه ثلاثة. وما لم يثبت بعد يظهر خطه في السند منقّطاً.</footer></section>';
   };
   var nar = function (h, c) {
-    return '<article class="nar"><span class="no">' + (h.id ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">' : "") + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + (h.id ? "</a>" : "") + "</span>" +
+    return '<article class="nar"' + (h.id ? ' id="h-' + esc(String(h.id).split("/")[1]) + '"' : "") + '><span class="no">' + (h.id ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">' : "") + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + (h.id ? "</a>" : "") + "</span>" +
       '<p class="isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +
       (h.comment ? '<p class="comment">' + show(h.comment) + "</p>" : "") +
       '<div class="meta"><span></span>' + (h.links ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">النص في كتب أخرى (' + ar(h.links) + ")</a>" : "") + "</div></article>";
@@ -112,13 +112,16 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   if (!col && !hid) {
     // The list: the collections, each opening its chapters.
     view.hidden = true;
-    dhadGet("/api/books?summary", function (d) {
+    // Each collection with its number of narrations (the library's catalog, data/catalog.json).
+    var list = function (works) {
       document.getElementById("books").innerHTML = COLS.map(function (c) {
-        var b = (d.books || []).filter(function (x) { return x.id.indexOf("/" + c.who) > 0; })[0];
-        return '<li><a href="/hadith.html?c=' + c.key + '"><b>' + esc(c.title) + '</b><span class="n">' + (b ? ar(b.parts) + " جزءاً للوكلاء" : "") + "</span>" +
+        var w = works.filter(function (x) { return x.href === "/hadith.html?c=" + c.key; })[0];
+        return '<li><a href="/hadith.html?c=' + c.key + '"><b>' + esc(c.title) + '</b><span class="n">' + (w ? ar(w.size) + " رواية" : "") + "</span>" +
           '<span class="who">' + esc(c.author) + "، ت " + ar(c.died) + " هـ</span></a></li>";
       }).join("");
-    });
+    };
+    list([]);
+    dhadGet("/data/catalog.json", function (d) { list(d.works || []); });
     return;
   }
   intro.hidden = true;
@@ -148,6 +151,8 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   var c = byKey[col];
   if (!c) { view.innerHTML = '<p class="empty">لا كتاب بهذا الاسم. <a href="/hadith.html">كتب الحديث</a></p>'; return; }
   document.title = c.title + " | ضاد";
+  // ?c=malik&n=115 opens the chapter that holds narration 115, at its page, with the narration marked.
+  var go = function (pos) {
   fetch("/api/hadith?col=" + col).then(function (r) { return r.json(); }).then(function (d) {
     var chs = d.chapters || [];
     if (!ch) {
@@ -163,6 +168,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
     // One chapter: its narrations, a hundred to a page.
     var x = chs.filter(function (y) { return y.ch === ch; })[0];
     if (!x) { view.innerHTML = '<p class="empty">لا باب بهذا الرقم.</p>'; return; }
+    if (pos != null) page = Math.max(0, Math.floor((pos - x.first) / 100));
     var from = x.first + page * 100, to = Math.min(x.last, from + 99), i = chs.indexOf(x);
     fetch("/api/hadith?col=" + col + "&from=" + from + "&to=" + to).then(function (r) { return r.json(); }).then(function (r) {
       var prev = i > 0 ? '<a href="/hadith.html?c=' + col + "&ch=" + chs[i - 1].ch + '">→ الباب السابق</a>' : "<span></span>";
@@ -170,6 +176,13 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + col], [x.chapter ? "باب" : "الكتاب", ""]]) +
         '<p class="kitab" style="margin:0">' + show(x.book) + "</p><h1 style=\"font-size:1.5rem\">" + show(x.chapter || x.book) + "</h1></div>" +
         r.hadiths.map(function (h) { return nar(h); }).join("") + '<div class="pagerow">' + prev + next + "</div>";
+      var here = at && document.getElementById("h-" + at);
+      if (here) { here.classList.add("here"); here.scrollIntoView({ block: "start" }); }
     }).catch(fail);
   }).catch(fail);
+  };
+  if (at && !ch) fetch("/api/hadith?id=" + encodeURIComponent(col + "/" + at)).then(function (r) { return r.json(); }).then(function (h) {
+    if (h.ch) { ch = h.ch; go(h.pos); } else go(null);
+  }).catch(function () { go(null); });
+  else go(null);
 })();

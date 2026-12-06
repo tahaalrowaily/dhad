@@ -57,6 +57,9 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   function fold(s){return String(s||"").replace(/[ً-ٰٟ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");}
   var ST={open:"ينتظر وكيلاً",partial:"عمل عليه وكيل",done:"تمّ"};
   var main=document.getElementById("main"),book=new URLSearchParams(location.search).get("b");
+  // The hadith collections live in the hadith section only (one page a narration): an old link goes there.
+  var hb=/^citation\/(\d{4}(?:Bukhari|Muslim|AbuDawudSijistani|Tirmidhi|Nasai|IbnMaja|MalikIbnAnas|IbnHanbal)\.[^/]+)$/.exec(book||"");
+  if(hb){fetch("/data/hadith-parts.json").then(function(r){return r.json();}).then(function(m){location.replace(m[hb[1]]?"/hadith.html?c="+m[hb[1]].c:"/hadith.html");}).catch(function(){location.replace("/hadith.html");});return;}
   var crumbs=function(extra){return '<nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/library.html?k=book">الكتب</a></nav>';};
   var legend='<div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="partial"></i>عمل عليه وكيل</span><span><i class="done"></i>تمّ باتفاق وكيلين</span></div>';
 

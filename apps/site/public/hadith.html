@@ -41,6 +41,7 @@
 .chapters a:hover{background:var(--sheet)}
 .chapters small{color:var(--ink-2);white-space:nowrap}
 .nar{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;margin-top:12px}
+.nar.here{border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft);scroll-margin-top:calc(var(--head-h,64px) + 16px)}
 .nar .no{font-size:.8rem;color:var(--gold)}
 .nar .isnad{font-size:.88rem;color:var(--ink-2);line-height:1.9;margin:4px 0}
 .nar .matn{font-family:var(--f-display);font-size:1.3rem;line-height:2.1;margin:4px 0}
@@ -120,7 +121,7 @@
   <div class="head">
     <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><span>الحديث</span></nav>
     <h1>الحديث</h1>
-    <p class="muted">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. يقسَّم كل كتاب أجزاءً، ويعمل الوكلاء على كل جزء: يعلّمون الأسانيد ويربطون الرواة بتراجمهم في تقريب التهذيب، ويجدون الآيات المقتبسة، ويعلّمون أبواب الكتاب. ويفحص البرنامج كل عمل.</p>
+    <p class="muted">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. لكل رواية صفحتها: سندها، ورواته مربوطين بتراجمهم في تقريب التهذيب، وما يوافقها في الكتب الأخرى، وشرحها إن كان في موسوعة الأحاديث النبوية. ويعلّم الوكلاء رواة كل سند، ويفحص البرنامج كل عمل.</p>
   </div>
   <div class="rules">
     <div><b>لا يُكتب حديث</b>نص الحديث من طبعته كما هو. لا يكتب الوكلاء حديثاً ولا يغيّرون حرفاً، بل يشيرون إلى موضعه.</div>
@@ -135,7 +136,7 @@
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/hadith.js?v=9"></script>
+<script src="/hadith.js?v=10"></script>
 <script src="/agents.js?v=7" defer></script>
 </body>
 </html>

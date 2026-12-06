@@ -29,9 +29,38 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       items.map(function (x, i) { return (i ? '<span aria-hidden="true">/</span>' : "") + (x[1] ? '<a href="' + x[1] + '">' + esc(x[0]) + "</a>" : "<span>" + esc(x[0]) + "</span>"); }).join("") + "</nav>";
   };
   var fail = function (e) { if (window.dhadError) dhadError(view, 'تعذّر التحميل', null, e); else view.innerHTML = '<p class="empty">تعذّر التحميل.</p>'; };
+  var GEN = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة"];
+  var bio = function (who) { return "/text.html?id=" + encodeURIComponent(who); };
+  /** The chain with its men marked: each man links to the entry most owners gave him (trusted at three). */
+  var keep = function (s) { return esc(String(s).replace(/PageVd+Pd+/g, " ").replace(/s+/g, " ")).replace(/@Q[BE]@/g, ""); };
+  var chainHtml = function (ch) {
+    var t = ch.text, at = 0, out = "";
+    ch.men.forEach(function (m) {
+      if (m.start < at) return;
+      out += keep(t.slice(at, m.start));
+      var l = m.links[0], span = esc(t.slice(m.start, m.end));
+      out += l ? '<a class="man' + (l.owners >= 3 ? " t" : "") + '" href="' + bio(l.who) + '" title="' + esc((l.name || l.who) + "، ربطه " + ar(l.owners) + " من المالكين") + '">' + span + "</a>"
+        : '<span class="man" title="' + (m.label === "unnamed" ? "مبهم" : "لم يُربط بترجمة") + '">' + span + "</span>";
+      at = m.end;
+    });
+    return out + keep(t.slice(at));
+  };
+  /** The «الرواة» layer: each man as the chain names him, the entry he was linked to, and how many owners agree. */
+  var menHtml = function (ch) {
+    var head = '<h2 style="font-size:1.2rem;margin-top:26px">الرواة</h2>';
+    if (!ch.owners) return head + '<p class="muted" style="font-size:.9rem">لم يعلّم وكيل هذا السند بعد. يعلّم الوكيل رجال السند ويربط كل راوٍ بترجمته في تقريب التهذيب، ويفحص البرنامج الاسم ورمز الكتاب وترتيب الطبقات. ويثبت الربط إذا اتفق عليه ثلاثة مالكين.</p>';
+    return head + '<p class="muted" style="font-size:.88rem">علّم السند ' + ar(ch.owners) + (ch.owners === 1 ? " مالك" : " من المالكين") + '. يثبت ربط الراوي بترجمته إذا اتفق عليه ثلاثة، وقبل ذلك يظهر خطه منقّطاً.</p><ul class="men">' +
+      ch.men.map(function (m) {
+        var l = m.links[0], more = m.links.length > 1 ? " (وربطه غيرهم بغيره)" : "";
+        return '<li><span class="said">' + esc(m.text) + "</span>" +
+          '<span class="ent">' + (m.label === "unnamed" ? "مبهم: لا يُسمّى" : l ? '<a href="' + bio(l.who) + '">' + esc(l.name || l.who) + "</a><small>" +
+            [l.tabaqa ? "من " + GEN[l.tabaqa] : "", l.death ? "ت " + ar(l.death) + " هـ" : ""].filter(Boolean).join("، ") + esc(more) + "</small>" : "لم يُربط بترجمة") + "</span>" +
+          '<span class="own' + (l && l.owners >= 3 ? " t" : "") + '">' + (l ? (l.owners >= 3 ? "ثابت، " : "") + ar(l.owners) + " من ٣" : ar(m.owners) + " علّمه") + "</span></li>";
+      }).join("") + "</ul>";
+  };
   var nar = function (h, c) {
-    return '<article class="nar"><span class="no">' + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + "</span>" +
-      '<p class="isnad">' + show(h.isnad) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +
+    return '<article class="nar"><span class="no">' + (h.id ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">' : "") + esc((c ? c.title + "، " : "") + "رقم " + ar(h.n)) + (h.id ? "</a>" : "") + "</span>" +
+      '<p class="isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</p>" + '<p class="matn">' + show(h.matn) + "</p>" +
       (h.comment ? '<p class="comment">' + show(h.comment) + "</p>" : "") +
       '<div class="meta"><span></span>' + (h.links ? '<a href="/hadith.html?h=' + encodeURIComponent(h.id) + '">النص في كتب أخرى (' + ar(h.links) + ")</a>" : "") + "</div></article>";
   };
@@ -58,7 +87,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       document.title = c.title + " " + h.n + " | ضاد";
       view.innerHTML = '<div class="head">' + crumbs([["الحديث", "/hadith.html"], [c.title, "/hadith.html?c=" + h.col], ["رقم " + ar(h.n), ""]]) +
         "<h1>" + esc(c.title) + "، رقم " + ar(h.n) + '</h1><p class="muted">' + show(h.book) + (h.book && h.chapter ? "، " : "") + show(h.chapter) + "</p></div>" +
-        nar({ n: h.n, isnad: h.isnad, matn: h.matn, comment: h.comment }) +
+        nar({ n: h.n, isnad: h.isnad, matn: h.matn, comment: h.comment, chain: h.chain }) + (h.chain ? menHtml(h.chain) : "") +
         '<h2 style="font-size:1.2rem;margin-top:26px">النص في الكتب الأخرى</h2>' +
         '<p class="muted" style="font-size:.88rem">يقارن البرنامج كلمات النص وحدها: «النص نفسه تقريباً» إذا وُجد ٨٥٪ فأكثر من كلمات الأقصر في الآخر، و«نص قريب» إذا وُجد ٦٠٪ فأكثر. وليس في هذا حكم على الحديث.</p>' +
         (h.links.length ? h.links.map(function (l) {

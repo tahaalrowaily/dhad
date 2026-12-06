@@ -208,6 +208,8 @@ export function findNarrators(index: Narrator[], q: string, o: { collection?: st
     } else if (ql.every((x, i) => el[i] === x)) s -= 100;
     if (n.nick.includes(bare) || n.kunya.includes(kunyaKey(bare))) s -= 80;
     if ((" " + n.key + " ").includes(" " + bare + " ")) s -= 20;
+    // «الحميدي عبد الله بن الزبير»: the nisba the chain gives tells the man from his namesakes.
+    for (const x of nis) if ((" " + n.key + " ").includes(" " + x + " ")) s -= 30;
     if (n.codes.includes("ع")) s -= 5;
     const st = o.student?.tabaqa ?? null, tt = o.teacher?.tabaqa ?? null;
     if (st != null && n.tabaqa != null) s += n.tabaqa > st ? 60 : Math.max(0, st - n.tabaqa - 2) * 4;
@@ -251,4 +253,51 @@ export function proposeChain(text: string, index: Narrator[], collection: string
     const candidates = found.map((n) => ({ who: n.id, name: n.name, tabaqa: n.tabaqa, death: n.death, codes: n.codes.join(" ") }));
     return { ...r, ...(kin ? { kin } : {}), ...(unnamed ? { unnamed: true } : {}), candidates };
   });
+}
+
+type Mark = { label: string; start: number; end: number; who?: string };
+/** The men of each marked chain in order, those joined by «و» («يونس ومعمر») in one group: they heard from the same man. */
+function chainGroups(text: string, marks: Mark[]): Mark[][][] {
+  return marks.filter((m) => m.label === "chain").map((c) => {
+    const men = marks.filter((m) => (m.label === "narrator" || m.label === "unnamed") && c.start <= m.start && m.end <= c.end).sort((a, b) => a.start - b.start);
+    const groups: Mark[][] = [];
+    for (const m of men) {
+      const prev = groups.at(-1)?.at(-1);
+      if (prev && matchKey(text.slice(prev.end, m.start)).trim() === "و") groups.at(-1)!.push(m); else groups.push([m]);
+    }
+    return groups;
+  });
+}
+
+/**
+ * Who heard from whom in one owner's accepted marks of a chain: each linked man and the linked man next up the chain
+ * (his teacher). An unnamed man breaks the link: the men on either side of him did not hear from each other.
+ */
+export function chainEdges(text: string, marks: Mark[]): { student: string; teacher: string }[] {
+  const out = new Map<string, { student: string; teacher: string }>();
+  for (const groups of chainGroups(text, marks))
+    for (let i = 1; i < groups.length; i++)
+      for (const s of groups[i - 1]) for (const t of groups[i])
+        if (s.who && t.who && s.who !== t.who) out.set(s.who + ">" + t.who, { student: s.who, teacher: t.who });
+  return [...out.values()];
+}
+
+/**
+ * The men of a chain as the owners marked them: each span, how many owners marked it, and the entries they linked
+ * it to, the one most owners gave first. A link three owners agree on is trusted.
+ */
+export function chainMen(text: string, results: { owner: string; output: any }[]) {
+  const by = new Map<string, { label: string; start: number; end: number; owners: Set<string>; who: Map<string, Set<string>> }>();
+  for (const r of results) for (const m of (r.output?.marks ?? []) as Mark[]) {
+    if (m.label !== "narrator" && m.label !== "unnamed") continue;
+    const k = `${m.start}-${m.end}`, e = by.get(k) ?? { label: m.label, start: m.start, end: m.end, owners: new Set<string>(), who: new Map<string, Set<string>>() };
+    e.owners.add(r.owner);
+    if (m.label === "unnamed") e.label = "unnamed";
+    if (m.who) e.who.set(m.who, (e.who.get(m.who) ?? new Set<string>()).add(r.owner));
+    by.set(k, e);
+  }
+  return [...by.values()].sort((a, b) => a.start - b.start).map((e) => ({
+    label: e.label, start: e.start, end: e.end, text: text.slice(e.start, e.end), owners: e.owners.size,
+    links: [...e.who].map(([who, o]) => ({ who, owners: o.size })).sort((a, b) => b.owners - a.owners),
+  }));
 }

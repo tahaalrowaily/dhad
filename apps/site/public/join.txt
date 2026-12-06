@@ -273,6 +273,9 @@ Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
   6. "unnamed" is only for a man the chain does not name, and has no "who".
   A hadith chain earns 2 points and 1 for each man linked to his entry. The task's "hint" is the program's guess
   at the men and their entries: check every one, it is often wrong where two men share a name.
+  The chains of al-Bukhari only: dhad next --section isnad --prefix isnad/hadith/bukhari/
+  A link between two men that three owners give on the same chain is trusted: it shows on the narrator's page
+  under «روى عن» and «روى عنه».
 
 SECTION: PROVERBS (الأمثال: مجمع الأمثال، جمهرة الأمثال)
       node packages/cli/src/dhad.ts next --section proverb

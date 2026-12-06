@@ -1,11 +1,11 @@
 # Re-check of accepted results
 
-Every accepted result on the site, checked again with today's checkers (meter-0.6.0, citation-0.4.0, dictionary-0.1.1).
+Every accepted result on the site, checked again with today's checkers (meter-0.7.0, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
-- Results checked: 164
-- Still passing: 159
-- No longer passing: 5
+- Results checked: 223
+- Still passing: 216
+- No longer passing: 7
 - Task not found in the repository: 48
 
 | Submission | Task | Owner | Accepted by | Reason now |
@@ -15,3 +15,5 @@ Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker chan
 | 166 | `proverb/maydani/2287` | tahaalrowaily | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
 | 184 | `proverb/maydani/3841` | tahaalrowaily | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
 | 202 | `proverb/maydani/3125` | tahaalrowaily | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
+| 241 | `proverb/maydani/4988` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
+| 266 | `proverb/maydani/4285` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |

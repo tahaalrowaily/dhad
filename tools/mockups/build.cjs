@@ -352,7 +352,7 @@ const out = [];
   const ai = ALF.text.indexOf("كلامنا لفظ مفيد"), alf = ALF.text.slice(ai, ALF.text.indexOf("\n", ai)).replace(/\(\d+\)/g, "").split(" ... ").map((s) => s.trim());
   const typed = (H495.isnad + " " + H495.matn).split(" "); const tl = []; for (let i = 0; i < 30; i += 6) tl.push(typed.slice(i, i + 6).join(" "));
   const others = Object.keys(DICT_ROOT);
-  const scene = (label, word, kind, inner, note) => `<div class="scene" data-label="${label}"><div class="kind">${kind}</div>${inner}<div class="note">${note}</div></div>`;
+  const scene = (label, word, kind, inner, note) => `<div class="scene" data-label="${label}"><div class="kind">${kind}</div><div class="mid">${inner}</div><div class="note">${note}</div></div>`;
   const scenes = [
     scene("صفحة مطبوعة تُكتب", "حرف", `${I("scan")} صحيح البخاري، الطبعة السلطانية، ج١ ص١٠٦<span class="sealwrap"><span class="tag lapis">وكيلان يكتبان</span></span>`,
       `<div class="typing"><div class="pg"><img src="img/sultaniyya-1-106.jpg" alt=""><i></i></div><div class="lines">${tl.map((l, i) => `<span style="animation-delay:${0.3 + i * 0.9}s">${esc(l)}</span>`).join("")}</div></div>`,

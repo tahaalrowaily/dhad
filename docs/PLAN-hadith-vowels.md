@@ -92,8 +92,10 @@ says so.
 2. If only some collections have a usable vowelled edition, should they go first (likely al-Bukhari and Muslim),
    with the rest waiting?
 3. Should HadeethEnc's partial vowels be shown now, credited, on the 3,574 narrations they cover, before any parsing?
-4. **Bukhari first, from the Sultaniyya?** Swap Bukhari's letters to the Sultaniyya text (OpenITI Shamela0001681,
-   al-Nasir's copy of it). Type its vowels from the scans, about 2,500 pages, as scan tasks. Then show the
-   narrations with the print's own vowels. Parsing would then check only the words whose case the print shows.
+4. **Decided (owner, 2026-12-07): Bukhari first, from the Sultaniyya, as a second edition.** Nothing is replaced:
+   the Sultaniyya (`data/hadith/editions/bukhari-sultaniyya.json`, built by `tools/bukhari-sultaniyya.ts`: 7,390
+   narrations, 7,053 linked to the JK edition's) is shown beside al-Bugha's, and its vowels are copied from the
+   print. Its pages are the facsimile's and OpenITI's (PageV marks), so each narration's task links its page images:
+   the public-domain original on Arabic Wikisource and the sharp colour facsimile on archive.org. See `PLAN-sources.md`.
 5. **Ask Islam Ware for permission?** It's the only full vowelling of all eight. If the owner wants full parsing
    everywhere, this is the one source, with its vowels shown as «تشكيل موسوعة Islam Ware», not as an edition's.

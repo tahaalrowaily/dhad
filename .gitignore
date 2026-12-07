@@ -18,3 +18,5 @@ data/morph/**/*tasks*.json
 data/spell/tasks-*.json
 data/quran/*.json
 data/hadith/*.json
+
+data/hadith/editions/

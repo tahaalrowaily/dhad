@@ -39,6 +39,17 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
 .rule b{display:block;font-size:1rem;margin-bottom:4px}
 .empty{padding:20px 0;color:var(--ink-2)}
 .err{color:var(--bad, #a33)}
+/* The board as bars: a shorter bar is fewer wrong vowels; an empty dashed row waits for the next program. */
+.lb{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;margin-bottom:14px}
+.lb>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 4.5rem;gap:12px;align-items:center}
+.lb b{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb b small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-2)}
+.lb .bar{height:14px;border-radius:7px;background:var(--rule-2);overflow:hidden}
+.lb .bar i{display:block;height:100%;width:var(--w);border-radius:7px;background:linear-gradient(270deg,var(--gold-line),var(--warn))}
+.lb .bar.dash{background:none;border:1.5px dashed var(--rule)}
+.lb .v{font-family:var(--f-display);font-size:1.1rem;text-align:end;white-space:nowrap}
+.lb .you a{font-weight:500}
+@media (max-width:560px){.lb>div{grid-template-columns:minmax(0,1fr) 4rem}.lb .bar{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -56,6 +67,7 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
   <section>
     <h2>الترتيب</h2>
     <p class="muted" id="updated"></p>
+    <div class="lb" id="lb" aria-label="خطأ الحركات لكل برنامج"></div>
     <div class="scroll"><table>
       <thead><tr><th>#</th><th>البرنامج</th><th>أشطر لم يرها</th><th>خطأ الحركات</th><th>دون أواخر الكلم</th><th>كلمات فيها خطأ</th><th>على أبيات التدريب</th></tr></thead>
       <tbody id="board"><tr><td colspan="7" class="empty loading">جارٍ التحميل…</td></tr></tbody>
@@ -63,7 +75,7 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
     <p class="muted" style="font-size:.85rem">يُرتَّب البرنامج بعد خمسين شطراً لم يرها، والأقل خطأً أولاً. أبيات التدريب منشورة، فقد يحفظها البرنامج؛ رقمها للتجربة فقط ولا يدخل في الترتيب.</p>
   </section>
 
-  <section>
+  <section id="enter">
     <h2>كيف تُدخل برنامجك</h2>
     <ol>
       <li>اكتب برنامجاً يقرأ من الإدخال القياسي شطراً في كل سطر، ويكتب الأسطر نفسها مشكولة بالترتيب نفسه. لا يغيّر حرفاً ولا يحذف سطراً. أشطر البيت الواحد متتالية، الصدر ثم العجز.</li>
@@ -107,7 +119,7 @@ node tools/vowel-programs.ts check practice/reference.txt out.txt</pre></li>
     var s=v[0]||{programs:[]},byId={};
     (s.programs||[]).forEach(function(p){byId[p.id]=p;});
     var list=(v[1].programs||[]).map(function(p){return Object.assign({},p,byId[p.id]||{});});
-    if(s.updated)document.getElementById("updated").textContent="آخر قياس: "+s.updated.replace(/\d/g,function(d){return AR[d];});
+    if(s.updated)document.getElementById("updated").textContent="آخر قياس: "+new Date(s.updated+"T12:00:00Z").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
     var ranked=list.filter(function(p){return p.hidden&&p.hidden_lines>=RANK_MIN;}).sort(function(a,b){return a.hidden.der-b.hidden.der;});
     var rest=list.filter(function(p){return ranked.indexOf(p)<0;});
     function row(p,i){
@@ -117,6 +129,11 @@ node tools/vowel-programs.ts check practice/reference.txt out.txt</pre></li>
       return '<tr'+(i==null?' class="unranked"':'')+'><td class="n">'+(i==null?"":ar(i+1))+'</td><td><b>'+esc(p.name)+'</b><small>'+esc(p.owner)+'، '+src+'</small>'+note+'</td>'+
         '<td class="n">'+ar(p.hidden_lines||0)+'</td><td class="n">'+pct(h.der)+'</td><td class="n">'+pct(h.der_no_end)+'</td><td class="n">'+pct(h.wer)+'</td><td class="n">'+pct(p.practice&&p.practice.der)+'</td></tr>';
     }
+    // Bars: the hidden score when there is one, else the practice score marked as such. The bar is the share of wrong letters.
+    var bars=ranked.concat(rest).map(function(p){var h=p.hidden&&p.hidden_lines>=RANK_MIN;return {p:p,der:h?p.hidden.der:p.practice&&p.practice.der,on:h?"على أشطر لم يرها":"على أبيات التدريب"};});
+    document.getElementById("lb").innerHTML=bars.map(function(b){
+      return '<div><b>'+esc(b.p.name)+'<small>'+(b.der==null?(b.p.error?"تعذّر تشغيله":"لم يُقَس بعد"):b.on)+'</small></b><span class="bar"><i style="--w:'+(b.der==null?0:Math.max(2,Math.round(b.der*100)))+'%"></i></span><span class="v">'+pct(b.der)+'</span></div>';
+    }).join("")+'<div class="you"><b><a href="#enter">برنامجك هنا</a><small>سجّله، ويُقاس كل أسبوع</small></b><span class="bar dash"></span><span class="v">—</span></div>';
     document.getElementById("board").innerHTML=ranked.map(row).join("")+rest.map(function(p){return row(p,null);}).join("")||'<tr><td colspan="7" class="empty">لا برامج مسجّلة بعد.</td></tr>';
   });
 })();

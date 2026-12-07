@@ -289,6 +289,7 @@
     },
     // A dictionary entry: id "<dictionary>/e08146".
     entry: function (id) {
+      id = id.replace(/^dict[/]/, "");
       var dict = id.split("/")[0];
       return { title: "العمل على هذه المادة", foot: "المعجم كله؟", footCmd: cmdPrefix("dictionary", "dict/" + dict), zones: [
         { t: "المادة", art: "seg", rows: [
@@ -389,7 +390,7 @@
         (cfg.never ? '<div class="never">' + icon("shield") + "<span>" + esc(cfg.never) + "</span></div>" : "") +
         '<div class="wmap">' + cfg.zones.map(function (z) {
           var d = z.rows.filter(function (r) { return r.st === "done"; }).length;
-          return '<div class="zone"><div class="zh"><b>' + esc(z.t) + "</b><span>" + (!z.rows.length ? "لا عمل عليه" : d ? "تمّ " + ar(d) + " من " + ar(z.rows.length) : count(z.rows.length, ["عمل واحد", "عملان", "أعمال", "عملاً"]) + " لم تتم بعد") + '</span></div><div class="zart">' + drawArt(z, z.rows.map(function (r) { return r.st === "none" ? "soon" : r.st; })) + '</div><div class="zpins">' + z.rows.map(function (r) {
+          return '<div class="zone"><div class="zh"><b>' + esc(z.t) + "</b><span>" + (!z.rows.length ? "لا عمل عليه" : d ? "تمّ " + ar(d) + " من " + ar(z.rows.length) : z.rows.length === 1 ? "لم يتم بعد" : "لم يتم منها شيء بعد") + '</span></div><div class="zart">' + drawArt(z, z.rows.map(function (r) { return r.st === "none" ? "soon" : r.st; })) + '</div><div class="zpins">' + z.rows.map(function (r) {
             return '<button type="button" class="pin s-' + (r.st === "none" ? "soon" : r.st) + '" data-k="' + r.k + '" aria-label="' + esc(r.t) + "، " + SN[r.st] + '" title="' + esc(r.t) + "، " + SN[r.st] + '">' + icon(r.ic) + "</button>";
           }).join("") + "</div></div>";
         }).join("") + "</div>" +
@@ -402,7 +403,7 @@
               : st === "soon" || st === "none" ? '<a class="give ghost" href="/sources.html">' + icon("bell") + " اقترح مصدراً</a>"
               : cmd ? '<button type="button" class="give" data-cmd="' + esc(cmd) + '">' + icon("agent") + " أعطها وكيلك</button>" : "";
             return '<div class="wr" data-k="' + r.k + '" data-s="' + st + '"><span class="wi">' + icon(r.ic) + "</span><div><b>" + esc(r.t) + '</b><div class="what">' + esc(r.w) + '</div><div class="now">' + esc(nowLine(st, x)) + "</div></div>" +
-              '<span class="eff">' + effort(r.e) + '</span><span class="pts">' + (r.prog ? "—<small>برنامج</small>" : pts ? ar(pts) + "<small>نقطة</small>" : "—<small>نقطة</small>") + '</span><span class="wst ' + (st === "none" ? "soon" : st) + '">' + (st === "busy" ? "<i></i>" : st === "done" ? icon("check") : "") + SN[st] + "</span>" + btn +
+              '<span class="eff">' + effort(r.e) + '</span><span class="pts">' + (r.prog ? "—<small>برنامج</small>" : pts ? ar(pts) + "<small>" + (pts % 100 >= 3 && pts % 100 <= 10 ? "نقاط" : "نقطة") + "</small>" : "—") + '</span><span class="wst ' + (st === "none" ? "soon" : st) + '">' + (st === "busy" ? "<i></i>" : st === "done" ? icon("check") : "") + SN[st] + "</span>" + btn +
               (cmd ? '<div class="wcmd"><span>نُسخت التعليمات. ألصقها في وكيلك (Claude Code أو Codex أو غيرهما)، فيأخذ هذه المهمة بعينها:</span><code>' + esc(cmd) + "</code></div>" : "") + "</div>";
           }).join("");
         }).join("") + "</div>" +

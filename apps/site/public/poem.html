@@ -46,7 +46,7 @@ button.n .dots{display:flex;gap:2px}button.n .dots i{width:4px;height:4px;border
 .irab.gl p{margin:2px 0}.irab{grid-column:1 / -1;font-size:.82rem;color:var(--ink-2);margin-top:4px}.irab summary{cursor:pointer;color:var(--lapis);text-align:center}.irab ul{margin:6px 0 0;padding-inline-start:1.2em;columns:2 16em}
 .part-note{text-align:center;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px;margin:10px 0}
 body:not(.L-feet) .feet{display:none}
-.irab.parse{display:none}body.L-irab .irab.parse{display:block}
+.irab.parse{display:none;margin:6px 0 4px}body.L-irab .irab.parse{display:block}.irab.parse .ilin{gap:5px}.irab.parse .ilin .wd{padding:3px 8px 4px;min-width:3.4rem}.irab.parse .ilin .wd b{font-size:1rem}.irab.parse .ilin-key{display:none}
 body:not(.L-gloss) .irab.gl{display:none}
 .purp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.84rem;color:var(--ink-2)}body:not(.L-purpose) .purp{display:none}
 .purp .tag{border:1.5px solid var(--gold-line);color:var(--gold);border-radius:999px;padding:0 10px}.purp .tag.pend{border-style:dashed}
@@ -192,7 +192,7 @@ dd bdi.mono{white-space:nowrap}
         '<button type="button" class="n" data-an="'+l.n+'" title="تحليل البيت" aria-label="تحليل البيت '+ar(l.n)+'">'+ar(l.n)+anDots(l)+'</button>'+
         '<div class="half h2">'+words(l,"ajuz")+(l.ajuz_feet?'<span class="feet">'+esc(l.ajuz_feet)+'</span>':'')+'</div>'+
         (l.glosses&&l.glosses.length?'<div class="irab gl">'+l.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+
-        (l.irab?'<div class="irab parse"><ul>'+l.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>':'')+
+        (l.irab?'<div class="irab parse">'+dhadIrab(l.irab)+'</div>':'')+
         // A line no meter fits as the edition has it: most often a slip of the edition. Its GitHub issue, where a
         // reading can be proposed; the agent's own words below, in the language it wrote them.
         (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. '+

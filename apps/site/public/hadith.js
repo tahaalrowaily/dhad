@@ -178,6 +178,8 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   /** The layers bar of the opened narration: each kind of agents' work on it, on and off, the ones not done yet dimmed. */
   var wireLayers = function (box, h) {
     var w = h.work, el = box.querySelector(".hl-layers");
+    // The work on this narration, at the end of its card.
+    if (window.dhadWork && !box.querySelector(".wpanel")) { var wk = document.createElement("section"); wk.id = "work"; box.appendChild(wk); dhadWork(wk, "hadith", h.id); }
     if (!el || !window.dhadLayers) return;
     var open = function (L) { return L && L.task && L.status !== "done" ? [L.task] : []; };
     var present = function (L, M) { var seen = {}; marksOf(w).forEach(function (m) { if (m.L === L) seen[m.label] = 1; }); return Object.keys(M).filter(function (k) { return seen[k]; }).map(function (k) { return { name: M[k][0], c: M[k][1] }; }); };

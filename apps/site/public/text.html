@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/ui.css?v=1">
 <style>
 .list{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
 /* On a wide screen the list reads down two columns, in order, instead of rows stretched across the page. */
@@ -44,6 +45,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=7"></script>
+<script src="/ui.js?v=1"></script>
 <script src="/pager.js?v=6"></script>
 <main class="wrap" id="main"><p class="muted loading">جارٍ التحميل…</p></main>
 <script>
@@ -131,6 +133,7 @@
     }
     html+='<p class="muted" style="font-size:.8rem;margin-top:10px">النص من <a href="https://github.com/'+esc(t.source.repo)+'/blob/'+esc(t.source.commit)+'/'+esc(t.source.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(t.source.license)+'.</p>';
     main.innerHTML=html;
+    if(/^(bio|proverb)[/]/.test(id)){var wk=document.createElement("section");wk.id="work";document.querySelector("main").appendChild(wk);dhadWork(wk,"text",id);}
     var base=id.slice(0,id.lastIndexOf("/")+1),w=id.split("/").pop().length;
     dhadPager(document.getElementById("pg"),{n:num,first:1,last:Math.max(num,d.count),noun:d.section==="bio"?"الترجمة":"المثل",url:function(n){return "/text.html?id="+encodeURIComponent(base+String(n).padStart(w,"0"));}});
   }).catch(function(e){if(e===404)main.innerHTML=crumbs()+'<p class="empty">غير موجود.</p>';else dhadError(main,"تعذّر التحميل",null,e);});

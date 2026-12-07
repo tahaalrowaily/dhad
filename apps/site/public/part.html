@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/ui.css?v=1">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
@@ -84,6 +85,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=7"></script>
+<script src="/ui.js?v=1"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/layers.js?v=1"></script>
 
@@ -250,6 +252,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
     function verses(on){VS.forEach(function(x){if(x.plain===null)x.plain=x.p.innerHTML;x.p.innerHTML=on?x.html:x.plain;});}
     function todo(x){return x&&x.task&&x.status!=="done"?[x.task]:[];}
     function keyOf(layer,M){var seen={};((LY[layer]||{}).marks||[]).forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
+    if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";document.querySelector("main").appendChild(wk);dhadWork(wk,"part",id);}
     dhadLayers(document.getElementById("layers"),[
       {k:"quotes",name:"الاقتباسات",n:found.length,on:true,tasks:d.status!=="done"?[id]:[]},
       {k:"slips",name:"أخطاء محتملة",n:slips.length,on:true,tasks:[]},

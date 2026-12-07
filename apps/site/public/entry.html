@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/ui.css?v=1">
 <style>
 /* Layout: a lexicon entry (مادة): the root as the running head, the text below; once split, each piece
    takes the look a printed dictionary gives it: headwords bold, senses numbered, witnesses set apart. */
@@ -57,6 +58,7 @@ aside .box{font-size:.9rem;line-height:1.9}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=7"></script>
+<script src="/ui.js?v=1"></script>
 <script src="/pager.js?v=6"></script>
 
 <main class="wrap" id="main">
@@ -126,6 +128,7 @@ aside .box{font-size:.9rem;line-height:1.9}
     document.getElementById("where").textContent=dict.title+"، "+dict.author+(d.part?"، الجزء "+ar(d.part)+" من "+ar(d.parts.length):"");
     var nav=function(x,label){return x?'<a href="/entry.html?id='+encodeURIComponent(x.id)+'">'+label+' '+esc(x.root)+'</a>':'<span>'+label+'</span>';};
     document.getElementById("pager").innerHTML=nav(d.prev,"→ السابقة")+nav(d.next,"التالية ←");
+    if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";document.querySelector("main").appendChild(wk);dhadWork(wk,"entry",id);}
     // The same root in the other dictionaries.
     fetch("/api/lookup?word="+encodeURIComponent(d.root)).then(function(r){return r.json();}).then(function(l){
       var seen={},es=(l.entries||[]).filter(function(e){if(e.root!==d.root||seen[e.dictionary])return false;seen[e.dictionary]=1;return true;});

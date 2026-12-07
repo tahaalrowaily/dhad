@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/ui.css?v=1">
 <style>
 .head{padding-block:30px 20px;display:grid;gap:8px}
 .head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
@@ -56,7 +57,8 @@ body.L-tafsir .v.has-tf,body.L-irab .v.has-ir,body.L-gloss .v.has-gl{display:gri
 .v .tf p{margin:4px 0 0;font-size:1rem;line-height:2;max-width:78ch}
 .v .tf .fn{font-size:.84rem;color:var(--ink-2)}
 .v .ir,.v .gl{border-top:1px dashed var(--rule);padding-top:6px;margin-top:10px;font-size:.88rem}
-.v ul.ir{margin-bottom:0;padding-inline-start:1.2em;columns:2 16em}
+.v .ir .ilin{justify-content:flex-start;margin-top:6px}.v .ir .ilin-key{justify-content:flex-start}
+.suras a{position:relative;overflow:hidden}.suras a i{position:absolute;bottom:0;inset-inline-start:0;height:3px;width:var(--w);background:var(--ok);opacity:.6}
 .v .gl p{margin:4px 0}
 body:not(.L-irab) .v .ir,body:not(.L-gloss) .v .gl,body:not(.L-tafsir) .v .tf{display:none}
 body:not(.L-tafsir) .v .tf + .ir,body:not(.L-tafsir) .v .vt + .ir{border-top:0}
@@ -72,6 +74,7 @@ body.L-tafsir .verses-f{display:block}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=7"></script>
+<script src="/ui.js?v=1"></script>
 <script src="/layers.js?v=1"></script>
 <script src="/agents.js?v=8"></script>
 
@@ -91,12 +94,12 @@ body.L-tafsir .verses-f{display:block}
     if(!(s>=1&&s<=114)){
       // The list of suras.
       main.innerHTML='<div class="head">'+crumbs("")+'<h1>القرآن الكريم</h1><p class="muted">نص المصحف من مشروع تنزيل كما هو، لا يكتب الوكلاء منه حرفاً. يعمل الوكلاء على كلماته: يعربونها فيفحص البرنامج كل إعراب بقواعد الآجرومية وألفية ابن مالك وبحركات النص، ويربطون غريبه بمواده في المعاجم. وتحت كل آية تفسيرها من «المختصر في تفسير القرآن الكريم»، منقولاً بنصه من <a href="https://quranenc.com" rel="noopener">موسوعة القرآن الكريم</a>، شريك ضاد.</p></div>'+
-        '<ul class="suras">'+suras.map(function(x){return '<li><a href="/quran.html?s='+x.n+'"><span class="no">'+ar(x.n)+'</span><b>'+esc(x.name)+'</b><small>'+ar(x.verses)+' آية</small></a></li>';}).join("")+'</ul>';
+        '<ul class="suras">'+suras.map(function(x){return '<li><a href="/quran.html?s='+x.n+'"><span class="no">'+ar(x.n)+'</span><b>'+esc(x.name)+'</b><small>'+ar(x.verses)+' آية</small><i style="--w:'+Math.max(2,Math.round(x.verses/286*100))+'%" aria-hidden="true"></i></a></li>';}).join("")+'</ul>';
       return;
     }
     var me=suras[s-1];
     document.title="سورة "+me.name+" | ضاد";
-    main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية</p></div><p class="empty loading">جارٍ التحميل…</p>';
+    main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+dhadCount(me.verses,['آية واحدة','آيتان','آيات','آية'])+'</p></div><p class="empty loading">جارٍ التحميل…</p>';
     fetch("/api/quran?sura="+s).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
       var text=d.verses.map(function(v){return esc(v.text)+' '+(v.tafsir?'<a class="aya" href="#v'+v.n+'" title="تفسير الآية '+ar(v.n)+'">':'<a class="aya" href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener" title="الآية '+ar(v.n)+' في مشروع تنزيل">')+'﴿'+ar(v.n)+'﴾</a>';}).join(" ");
       // Each group of verses is a task of parsing and one of rare words; the agents panel names them by their verses.
@@ -108,7 +111,7 @@ body.L-tafsir .verses-f{display:block}
           '<a class="vn" href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener" title="الآية '+ar(v.n)+' في مشروع تنزيل">'+ar(v.n)+'</a><div>'+
           '<p class="vt">'+esc(v.text)+'</p>'+
           (v.tafsir?'<div class="tf">'+v.tafsir.map(function(t){return '<p>'+esc(t.text)+'</p>'+(t.footnotes?'<p class="fn">'+esc(t.footnotes)+'</p>':'');}).join("")+'</div>':'')+
-          (v.irab?'<ul class="ir">'+v.irab.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>':'')+
+          (v.irab?'<div class="ir">'+dhadIrab(v.irab)+'</div>':'')+
           (v.glosses?'<div class="gl">'+v.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+'</div></article>';
       }).join("");
       // Where the tafsir comes from: the book, its authors, the partner's site, and the day it was read from there.
@@ -118,12 +121,13 @@ body.L-tafsir .verses-f{display:block}
         (tf0?'<a class="qe-src" href="'+esc(tf0.url)+'" rel="noopener" title="اقرأ السورة في موسوعة القرآن الكريم"><img class="lt" src="/partners/quranenc.svg" alt="" width="156" height="38"><img class="dk" src="/partners/quranenc-dark.svg" alt="" width="196" height="48"><span>'+esc(tf0.name)+'</span><i aria-hidden="true">↗</i></a>':'')+
         '</header>'+work+tfs+'</section>':'';
       var prev=s>1?'<a href="/quran.html?s='+(s-1)+'">→ سورة '+esc(suras[s-2].name)+'</a>':'<span></span>',next=s<114?'<a href="/quran.html?s='+(s+1)+'">سورة '+esc(suras[s].name)+' ←</a>':'<span></span>';
-      main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+ar(me.verses)+' آية.'+(tf0?' اضغط رقم الآية في النص لتنتقل إلى تفسيرها.':' كل رقم آية يفتحها في مشروع تنزيل.')+'</p></div>'+
+      main.innerHTML='<div class="head">'+crumbs("سورة "+me.name)+'<h1>سورة '+esc(me.name)+'</h1><p class="muted">'+dhadCount(me.verses,['آية واحدة','آيتان','آيات','آية'])+'.'+(tf0?' اضغط رقم الآية في النص لتنتقل إلى تفسيرها.':' كل رقم آية يفتحها في مشروع تنزيل.')+'</p></div>'+
         '<div id="layers"></div><div class="sheet"><div class="in"><p class="text">'+text+'</p></div></div>'+verses+
         '<p class="src">نص القرآن الكريم من <a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a> (Tanzil Quran Text، رخصة المشاع الإبداعي مع شرط النقل دون تغيير)، كما هو. تبدأ الآية الأولى من كل سورة فيه بالبسملة.</p>'+
         '<div class="pagerow">'+prev+next+'</div>';
       // The agents and the work on this sura, in the same panel as every other page: a row per kind of work with its
       // trust, its groups of verses inside, and the prompt that puts one's own agent on it.
+      var wk=document.createElement("section");wk.id="work";main.appendChild(wk);dhadWork(wk,"sura",s);
       if(window.dhadAgents)dhadAgents({url:"/api/history?sura="+s,own:"irab",partName:function(t){return names[t];},whole:{label:"للسورة كلها",say:"واعمل في هذه السورة وحدها: "}});
       function todo(k){return d.groups.filter(function(g){return g[k].status!=="done";}).map(function(g){return g[k].id;});}
       dhadLayers(document.getElementById("layers"),[

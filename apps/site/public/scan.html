@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/ui.css?v=1">
 <style>
 .items{display:grid;gap:18px;margin-top:16px}
 .item{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
@@ -26,7 +27,7 @@
 .pages a.done{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
 .pages a.worked{background:var(--lapis-soft);color:var(--lapis);border-color:color-mix(in srgb,var(--lapis) 55%,transparent)}
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:8px;align-items:start}
-.page img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border:1px solid var(--rule);border-radius:4px;background:var(--rule-2)}
+.page{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .tr{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.6}
@@ -59,6 +60,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=7"></script>
+<script src="/ui.js?v=1"></script>
 <script src="/pager.js?v=6"></script>
 <main class="wrap" id="main"><p class="muted loading">جارٍ التحميل…</p></main>
 <script>
@@ -129,7 +131,7 @@
       '<div class="meta"><span>'+(t.book.author?esc(t.book.author)+'، ':'')+(t.book.year?'طبعة '+ar(t.book.year)+'، ':'')+'<b>صفحة '+ar(t.page)+'</b></span>'+
       (done?'<span class="pill p-ok">تمّت: اتفق تفريغان</span>':one?'<span class="pill p-lapis">فرّغها وكيل، وتنتظر الثاني</span>':'<span class="pill p-warn">تنتظر وكيلاً</span>')+'</div></div>'+
       '<div id="pg-top"></div>'+
-      '<div class="page"><figure style="margin:0"><a href="'+esc(t.viewer)+'" rel="noopener"><img src="'+esc(t.image.replace("_w1200","_w800"))+'" alt="صورة الصفحة '+ar(t.page)+'" decoding="async"></a><figcaption class="note">الصورة من archive.org (مكتبة الإسكندرية). <a href="'+esc(t.viewer)+'" rel="noopener">افتح الأصل</a>.</figcaption></figure>'+
+      '<div class="page"><figure style="margin:0"><div id="pv"></div><figcaption class="note">الصورة من archive.org (مكتبة الإسكندرية). <a href="'+esc(t.viewer)+'" rel="noopener">افتح الأصل</a>.</figcaption></figure>'+
       '<div>'+(done?trs:(trs?trs+how:how+'<div class="waittext"><p>يظهر نص الصفحة هنا حين تتفق قراءتان.</p><p class="note">وبعدها يمكن نسخه والبحث فيه.</p></div>'))+'</div></div>'+
       '<div id="pg-bottom"></div>';
     // Page navigation above and below: jump to a page, nearby pages by state, arrow keys; the next image loads ahead.
@@ -137,6 +139,9 @@
     var last=Math.max(t.page,(d.pages||[]).length-1);
     dhadPager(document.getElementById("pg-top"),{n:t.page,first:0,last:last,url:urlOf,noun:"صفحة",statuses:states,legend:["تنتظر وكيلاً","كتبها وكيل","تمّت"],prefetch:function(n){return t.image.replace("/n"+t.page+"_","/n"+n+"_");}});
     dhadPager(document.getElementById("pg-bottom"),{n:t.page,first:0,last:last,url:urlOf,noun:"صفحة"});
+    // The page image: zoom with the wheel, a pinch or the buttons; drag to move; full screen.
+    dhadViewer(document.getElementById("pv"),{src:t.image,alt:"صورة الصفحة "+ar(t.page),label:"صفحة "+ar(t.page),prev:t.page>0?urlOf(t.page-1):"",next:t.page<last?urlOf(t.page+1):""});
+    var wk=document.createElement("section");wk.id="work";main.appendChild(wk);dhadWork(wk,"scan",id);
   }).catch(function(e){if(e===404)main.innerHTML=head+'<p class="empty">هذه الصفحة غير موجودة.</p>';else dhadError(main,"تعذّر تحميل الصفحة",null,e);});
 })();
 </script>

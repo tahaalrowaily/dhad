@@ -199,3 +199,11 @@ test("meter 0.8.0: tanween before a dropped wasl, the waw of «عمرو», ال�
   assert.equal(q.verdict, "ACCEPTED", q.reason);
   assert.equal((q.output as any).lines[0].licence, "naql");
 });
+test("meter 0.8.1: a final ya after fatha is the alif maqsura printed with its dots (Abu Talib p0009: «الثأي»)", () => {
+  const a = scanHemistich("وَرَأْبِ ٱلثَّأَي فِي يَوْمِ لَاحِينَ مَشْعَبِ");
+  assert.deepEqual(a.errors, []);
+  assert.equal(a.units, scanHemistich("وَرَأْبِ ٱلثَّأَى فِي يَوْمِ لَاحِينَ مَشْعَبِ").units);
+  assert.ok(findMeters(scanHemistich("وَمَا ظُلْمُ مَنْ يَدْعُو إِلَى ٱلْبِرِّ وَٱلتُّقَى").units, a.units).some((m) => m.meter === "tawil"));
+  // a ya after fatha inside a word still needs its sukun
+  assert.notDeepEqual(scanHemistich("عَلَيهِ").errors, []);
+});

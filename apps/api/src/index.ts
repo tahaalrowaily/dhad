@@ -203,18 +203,19 @@ function workRanges(k: string): [string, string][] {
 async function workOn(env: Env, k: string) {
   const R = workRanges(k), w = (c: string) => "(" + R.map(() => `(${c} >= ? AND ${c} < ?)`).join(" OR ") + ")", b = R.flat();
   const [st, worked, lease, who, first] = await Promise.all([
-    env.DB.prepare(`SELECT status, COUNT(*) AS n FROM tasks WHERE ${w("id")} GROUP BY status`).bind(...b).all(),
+    env.DB.prepare(`SELECT status, COUNT(*) AS n, MAX(price) AS price FROM tasks WHERE ${w("id")} GROUP BY status`).bind(...b).all(),
     env.DB.prepare(`SELECT COUNT(DISTINCT s.task_id) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE ${w("s.task_id")} AND s.verdict = 'ACCEPTED' AND t.status != 'done'`).bind(...b).all(),
     env.DB.prepare(`SELECT COUNT(*) AS n, MAX(created_at) AS at FROM leases WHERE ${w("task_id")} AND active = 1 AND expires_at > datetime('now')`).bind(...b).all(),
     env.DB.prepare(`SELECT owner, COUNT(*) AS n FROM submissions WHERE ${w("task_id")} AND verdict = 'ACCEPTED' GROUP BY owner ORDER BY n DESC LIMIT 6`).bind(...b).all(),
     env.DB.prepare(`SELECT id FROM tasks WHERE ${w("id")} AND status = 'open' AND id NOT IN (SELECT task_id FROM leases WHERE ${w("task_id")} AND active = 1 AND expires_at > datetime('now')) ORDER BY id LIMIT 1`).bind(...b, ...b).all(),
   ]);
   const by: Record<string, number> = {};
-  for (const r of st.results as { status: string; n: number }[]) by[r.status] = r.n;
+  let price = 0;
+  for (const r of st.results as { status: string; n: number; price: number | null }[]) { by[r.status] = r.n; if (r.status === "open") price = r.price ?? 0; }
   const total = Object.values(by).reduce((s, n) => s + n, 0), l = lease.results[0] as { n: number; at: string | null };
   return {
     total, done: by.done ?? 0, open: by.open ?? 0, unresolved: by.unresolved ?? 0,
-    worked: (worked.results[0] as { n: number }).n, held: l.n, held_at: l.at,
+    worked: (worked.results[0] as { n: number }).n, held: l.n, held_at: l.at, price,
     owners: (who.results as { owner: string; n: number }[]).map((r) => r.owner),
     next: (first.results[0] as { id: string } | undefined)?.id ?? null,
   };

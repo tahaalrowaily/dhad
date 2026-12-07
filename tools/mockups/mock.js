@@ -51,6 +51,18 @@
     heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" />',
     sprout: '<path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-3.5 2.5-6 7-6 0 4-2.5 6-7 6z"/>'
+    ,lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>',
+    full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    zin: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6M8 10.5h5M10.5 8v5"/>',
+    zout: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6M8 10.5h5"/>',
+    fit: '<rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M9 9l-2-2M15 9l2-2M9 15l-2 2M15 15l2 2"/>',
+    chev: '<path d="M7 10l5 5 5-5"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>',
+    pin: '<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    layers: '<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',
+    tag: '<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>'
   };
   (function sprite() {
     var s = '<svg xmlns="' + NS + '" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">' +
@@ -276,3 +288,104 @@
   window.toast = toast;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+// ---- Work on this item, the page viewer, and the home showcase.
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var still = document.documentElement.classList.contains("still");
+  var toast = function (m) { if (window.toast) window.toast(m); };
+
+  // Work panel: pins point at their task, filters, and «أعطها وكيلك» copies the exact command.
+  $$(".work").forEach(function (w) {
+    var hd = $(".wh", w);
+    hd.addEventListener("click", function () { w.classList.toggle("closed"); });
+    var row = function (k) { return $('.wr[data-k="' + k + '"]', w); };
+    $$(".pin", w).forEach(function (p) {
+      p.addEventListener("mouseenter", function () { var r = row(p.dataset.k); if (r) r.classList.add("hl"); });
+      p.addEventListener("mouseleave", function () { var r = row(p.dataset.k); if (r) r.classList.remove("hl"); });
+      p.addEventListener("click", function () { var r = row(p.dataset.k); if (!r) return; $$(".wr", w).forEach(function (x) { x.classList.remove("hide"); }); r.scrollIntoView({ behavior: "smooth", block: "center" }); r.classList.add("hl"); setTimeout(function () { r.classList.remove("hl"); }, 1600); });
+    });
+    $$(".wr", w).forEach(function (r) {
+      r.addEventListener("mouseenter", function () { var p = $('.pin[data-k="' + r.dataset.k + '"]', w); if (p) p.classList.add("hl"); });
+      r.addEventListener("mouseleave", function () { var p = $('.pin[data-k="' + r.dataset.k + '"]', w); if (p) p.classList.remove("hl"); });
+    });
+    $$("[data-wf] .chip", w).forEach(function (c) {
+      c.addEventListener("click", function (e) {
+        e.preventDefault(); $$("[data-wf] .chip", w).forEach(function (x) { x.classList.toggle("on", x === c); });
+        var f = c.dataset.f; $$(".wr", w).forEach(function (r) { r.classList.toggle("hide", f !== "all" && f.split(" ").indexOf(r.dataset.s) < 0); });
+        $$(".wzt", w).forEach(function (z) { var n = z.nextElementSibling, any = false; while (n && n.classList.contains("wr")) { if (!n.classList.contains("hide")) any = true; n = n.nextElementSibling; } z.style.display = any ? "" : "none"; });
+      });
+    });
+    $$(".give[data-cmd]", w).forEach(function (b) {
+      b.addEventListener("click", function (e) { e.stopPropagation(); try { navigator.clipboard.writeText(b.dataset.cmd); } catch (x) {} var r = b.closest(".wr"); $$(".wr.cmd", w).forEach(function (x) { if (x !== r) x.classList.remove("cmd"); }); r.classList.toggle("cmd"); toast("نُسخ الأمر: مهمة واحدة بعينها لوكيلك"); });
+    });
+  });
+
+  // Page viewer: buttons, wheel, double-click, drag, pinch; full screen; a small map when zoomed.
+  $$("[data-viewer]").forEach(function (pv) {
+    var st = $(".pv-stage", pv), img = $("img", st), z = $(".pv-z", pv), mini = $(".pv-mini i", pv), hint = $(".pv-hint", pv);
+    var s = 1, tx = 0, ty = 0;
+    var clamp = function () {
+      var W = st.clientWidth, H = st.clientHeight, w = img.offsetWidth * s, h = img.offsetHeight * s;
+      var mx = Math.max(0, (w - W) / 2), my = Math.max(0, (h - H) / 2);
+      tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty));
+    };
+    var apply = function () {
+      clamp(); img.style.setProperty("--s", s); img.style.setProperty("--tx", tx + "px"); img.style.setProperty("--ty", ty + "px");
+      z.textContent = AR(Math.round(s * 100)) + "٪"; pv.classList.toggle("zoomed", s > 1.01);
+      if (mini) { var vw = Math.min(1, st.clientWidth / (img.offsetWidth * s)), vh = Math.min(1, st.clientHeight / (img.offsetHeight * s)); mini.style.width = vw * 100 + "%"; mini.style.height = vh * 100 + "%"; mini.style.left = (0.5 - vw / 2 - tx / (img.offsetWidth * s)) * 100 + "%"; mini.style.top = (0.5 - vh / 2 - ty / (img.offsetHeight * s)) * 100 + "%"; }
+    };
+    var zoomAt = function (ns, cx, cy) {
+      ns = Math.max(1, Math.min(6, ns)); var r = st.getBoundingClientRect();
+      var px = (cx === undefined ? 0 : cx - r.left - r.width / 2), py = (cy === undefined ? 0 : cy - r.top - r.height / 2);
+      tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns; apply();
+      if (hint) hint.style.opacity = 0;
+    };
+    $$("[data-z]", pv).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var a = b.dataset.z;
+        if (a === "in") zoomAt(s * 1.4); if (a === "out") zoomAt(s / 1.4); if (a === "fit") { s = 1; tx = ty = 0; apply(); }
+        if (a === "100") zoomAt(img.naturalWidth / img.offsetWidth);
+        if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (pv.requestFullscreen) pv.requestFullscreen().catch(function () { pv.classList.toggle("full"); }); else pv.classList.toggle("full"); setTimeout(apply, 200); }
+        if (a === "prev" || a === "next") toast(a === "next" ? "الصفحة ١٠٧" : "الصفحة ١٠٥");
+      });
+    });
+    st.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(s * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
+    st.addEventListener("dblclick", function (e) { zoomAt(s > 1.5 ? 1 : 2.5, e.clientX, e.clientY); });
+    var pts = {}, last = null, pinch = null;
+    st.addEventListener("pointerdown", function (e) { st.setPointerCapture(e.pointerId); pts[e.pointerId] = e; last = e; pv.classList.add("drag"); });
+    st.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return; pts[e.pointerId] = e; var ids = Object.keys(pts);
+      if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); if (pinch) zoomAt(s * d / pinch, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2); pinch = d; return; }
+      if (last && s > 1) { tx += e.clientX - last.clientX; ty += e.clientY - last.clientY; apply(); } last = e;
+    });
+    var up = function (e) { delete pts[e.pointerId]; pinch = null; last = null; pv.classList.remove("drag"); };
+    st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+    pv.addEventListener("keydown", function (e) { if (e.key === "+" || e.key === "=") zoomAt(s * 1.4); if (e.key === "-") zoomAt(s / 1.4); if (e.key === "0") { s = 1; tx = ty = 0; apply(); } if (e.key === "Escape") pv.classList.remove("full"); });
+    document.addEventListener("fullscreenchange", function () { setTimeout(apply, 100); });
+    if (img.complete) apply(); else img.addEventListener("load", apply);
+  });
+
+  // Home: the rotating word and the showcase move together; each word shows its kind of text.
+  var rot = $("#rot"), show = $(".show");
+  if (rot || show) {
+    var words = rot ? $$("span", rot) : [], scenes = show ? $$(".scene", show) : [], dots = show ? $$(".dots button", show) : [];
+    var i = 0, paused = false, timer = show && $(".timer", show), tl = show && $(".tl", show);
+    var go = function (n) {
+      var prev = i; i = (n + scenes.length) % scenes.length;
+      if (words.length) { words[prev % words.length].classList.remove("on"); words[prev % words.length].classList.add("leave"); var w = words[i % words.length]; w.classList.remove("leave"); w.classList.add("on"); rot.classList.remove("redraw"); void rot.offsetWidth; rot.classList.add("redraw"); }
+      scenes.forEach(function (s, k) { s.classList.toggle("on", k === i); }); dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      if (tl) tl.textContent = scenes[i].dataset.label;
+      if (timer) { timer.classList.remove("run"); void timer.offsetWidth; if (!paused) timer.classList.add("run"); }
+    };
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+    var pp = show && $(".pp", show);
+    if (pp) pp.addEventListener("click", function () { paused = !paused; pp.textContent = paused ? "▶ تابع" : "❚❚ أوقف"; if (timer) timer.classList.toggle("run", !paused); });
+    if (show) { show.addEventListener("mouseenter", function () { if (timer) timer.style.animationPlayState = "paused"; show.dataset.hover = 1; }); show.addEventListener("mouseleave", function () { if (timer) timer.style.animationPlayState = "running"; delete show.dataset.hover; }); }
+    go(0);
+    if (!still && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () { if (!paused && !document.hidden && !(show && show.dataset.hover)) go(i + 1); }, 6000);
+  }
+})();
+// The rail beside a reading page: a task name jumps to its row in the work panel.
+document.addEventListener("click", function (e) { var a = e.target.closest("[data-goto]"); if (!a) return; e.preventDefault(); var p = document.querySelector('.work .pin[data-k="' + a.dataset.goto + '"]'); if (p) p.click(); });

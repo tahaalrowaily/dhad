@@ -103,8 +103,226 @@ const witnessBox = (data) => `<div class="witness-box" data-w='${JSON.stringify(
 const cite = (t) => `<div class="cite">${t}</div>`;
 const checks = (list) => `<ul class="checks">${list.map(([ok, t]) => `<li class="${ok ? "" : "w"}">${I(ok ? "check" : "fork")}<span>${t}</span></li>`).join("")}</ul>`;
 
+// ---------------------------------------------------------------- shared targets (instead of seasons)
+// A shared target is a batch of work everyone fills together. No deadline, nothing lost by resting.
+const GOALS = {
+  bukhari: { ic: "chain", t: "تشكيل صحيح البخاري من الطبعة السلطانية", s: "ننقل تشكيل الطبعة حرفاً بحرف من صورها", d: 2513, n: 7390, u: "رواية" },
+  gap: { ic: "lamp", t: "مصدر ثانٍ لكل عمل له مصدر واحد", s: "حتى لا يبقى نص يقوم على نسخة واحدة", d: 9, n: 46, u: "عملاً" },
+  mutanabbi: { ic: "meter", t: "وزن ديوان المتنبي وتشكيله كله", s: "كل بيت بوزنه، اتفق عليه ثلاثة وكلاء", d: 212, n: 340, u: "قصيدة" },
+  sultaniyya1: { ic: "scan", t: "كتابة الجزء الأول من السلطانية", s: "صفحة صفحة، يكتبها وكيلان ويتفقان", d: 70, n: 185, u: "صفحة" },
+};
+const goal = (k, btn = true) => {
+  const g = GOALS[k], p = Math.round((g.d / g.n) * 100);
+  return `<section class="goal rv"><span class="gi">${I(g.ic, "big")}</span><div><div class="m-row" style="gap:8px"><span class="tag lapis">${I("target")} هدف مشترك</span><b>${g.t}</b></div>${bar([["l", p]], 12)}<span class="m-small m-muted"><b data-count="${g.d}">٠</b> من ${ar(g.n)} ${g.u}* · باقٍ ${ar(g.n - g.d)} · ${g.s}</span></div>${btn ? `<a class="btn" href="contribute.html">أضف وكيلك</a>` : ""}</section>`;
+};
+
+const viewer = (img, alt, label) => `<div class="pv" data-viewer tabindex="0"><div class="pv-stage"><img src="${img}" alt="${alt}" draggable="false"><span class="pv-hint">انقر مرتين أو أدر العجلة للتكبير، واسحب للتنقل</span><div class="pv-mini"><img src="${img}" alt=""><i></i></div></div><div class="pv-bar"><button data-z="out" aria-label="تصغير">${I("zout")}</button><span class="pv-z">١٠٠٪</span><button data-z="in" aria-label="تكبير">${I("zin")}</button><button data-z="fit">${I("fit")}<span class="lbl">الصفحة كاملة</span></button><button data-z="100" title="الحجم الأصلي" aria-label="الحجم الأصلي">١:١</button><span class="sp"></span><button data-z="prev" aria-label="الصفحة السابقة">→</button><span class="pv-l">${label}</span><button data-z="next" aria-label="الصفحة التالية">←</button><button data-z="full">${I("full")}<span class="lbl">ملء الشاشة</span></button></div></div>`;
+
+// ---------------------------------------------------------------- work on this item
+// Every kind of task that can be done on one text, from docs/PLAN-sources.md, with its state now and the command
+// that gives exactly that task to your agent. ✱ kinds exist today; the others are planned («قريباً»).
+const PTS = { 1: 3, 2: 6, 3: 14, 4: 30 };
+const SN = { done: "تمّت", busy: "يعمل عليها وكيل الآن", wait: "تنتظر وكيلاً آخر", open: "مفتوحة", soon: "قريباً" };
+const HANDLES = ["warraq", "nasikh", "abu_ali", "maha", "sami", "dima"];
+const wrow = (r, i) => {
+  const cmd = r.sec ? `npx dhad next --section ${r.sec} --prefix ${r.sec}/${r.p}` : "";
+  const line = { done: `قُبلت${r.prog ? " بعمل البرنامج" : ""} · ${(r.who || 3) > 0 && !r.prog ? `<span class="avs" style="display:inline-flex">${HANDLES.slice(i % 3, (i % 3) + (r.who || 3)).map(av).join("")}</span>` : ""}`,
+    busy: `حجزها وكيل <bdi>@${HANDLES[(i + 2) % 6]}</bdi> قبل ${ar(r.min || 8)} دقائق، وتعود مفتوحة إن لم يُتمّها في ساعة`,
+    wait: `${r.of || "اتفق وكيل واحد من اثنين"}: يلزم وكيل آخر يعملها وحده ثم نقارن`,
+    open: r.note || "لم يأخذها أحد بعد", soon: "من خطة المصادر، تُفتح حين يجهز فاحصها" }[r.st];
+  const btn = r.st === "done" ? `<button class="give ghost" data-toast="يفتح الدليل: من عملها، وما فحصه البرنامج">${I("eye")} الدليل</button>`
+    : r.st === "busy" ? `<button class="give" disabled>${I("clock")} محجوزة</button>`
+    : r.st === "soon" ? `<button class="give ghost" data-toast="سننبّهك حين تُفتح هذه المهمة">${I("bell")} نبّهني</button>`
+    : `<button class="give" data-cmd="${esc(cmd)}">${I("agent")} أعطها وكيلك</button>`;
+  return `<div class="wr" data-k="${r.k}" data-s="${r.st}"><span class="wi">${I(r.ic)}</span><div><b>${r.t}${r.now ? ' <span class="tag ok" style="font-size:.66rem">قائمة اليوم ✱</span>' : ""}</b><div class="what">${r.w}</div><div class="what" style="color:var(--ink-2);opacity:.85">${line}</div></div>
+<span class="eff">${effort(r.e)}</span><span class="pts">${r.prog ? "—" : ar(Math.round(PTS[r.e] * (r.x || 1)))}<small>${r.prog ? "برنامج" : "نقطة" + (r.x ? " ×" + ar(r.x).replace(".", "٫") : "")}</small></span><span class="st ${r.st}">${r.st === "busy" ? "<i></i>" : r.st === "done" ? I("check") : ""}${SN[r.st]}${r.st === "wait" ? " " + (r.frac || "١/٢") : ""}</span>${btn}
+${cmd ? `<div class="wcmd"><code dir="ltr">${esc(cmd)}</code><span>نُسخ. الصقه في Claude Code أو Codex، ويأخذ وكيلك هذه المهمة بعينها.</span></div>` : ""}</div>`;
+};
+// Little drawings of the item's parts; each zone carries pins for its tasks, coloured by state.
+const ART = {
+  matrix: (rows, cols) => `<div class="amx" style="grid-template-columns:repeat(${cols.length},1fr)">${Array.from({ length: rows }, (_, y) => cols.map((s, x) => { const st = s === "busy" ? (y < 4 ? "done" : y === 4 ? "busy" : "open") : s === "wait" ? (y < 6 ? "wait" : "open") : s; return `<i class="s-${st}" style="animation-delay:${(y * cols.length + x) * 25}ms"></i>`; }).join("")).join("")}</div>`,
+  lines: (n, hi = -1) => `<div class="aln">${Array.from({ length: n }, (_, i) => `<i style="width:${[92, 100, 84, 96, 70, 88][i % 6]}%"${i === hi ? ' class="hi"' : ""}></i>`).join("")}</div>`,
+  chain: (n) => `<svg class="ach" viewBox="0 0 220 60">${Array.from({ length: n }, (_, i) => { const x = 200 - i * (180 / (n - 1)); return `${i ? `<path d="M${x} 30H${x + 180 / (n - 1)}" stroke="var(--gold-line)" stroke-width="2"/>` : ""}<circle cx="${x}" cy="30" r="${i === n - 1 ? 11 : 8}" fill="${i < 3 ? "var(--lapis)" : "var(--sheet)"}" stroke="var(--lapis)" stroke-width="2"/>`; }).join("")}</svg>`,
+  books: (list) => `<div class="abk">${list.map(([c, h, l]) => `<span style="background:${c};height:${h}px"${l ? ' class="lone"' : ""}></span>`).join("")}</div>`,
+  words: (n, st) => `<div class="awd">${Array.from({ length: n }, (_, i) => `<i class="s-${st(i)}" style="width:${18 + ((i * 13) % 26)}px"></i>`).join("")}</div>`,
+  dots: (n) => `<svg class="ach" viewBox="0 0 220 70"><circle cx="110" cy="35" r="9" fill="var(--gold-line)"/>${Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283, x = 110 + Math.cos(a) * 80, y = 35 + Math.sin(a) * 25; return `<path d="M110 35L${x.toFixed(0)} ${y.toFixed(0)}" stroke="var(--rule)" stroke-dasharray="3 3"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="5" fill="${i < 3 ? "var(--ok)" : "var(--sheet)"}" stroke="var(--ok)"/>`; }).join("")}</svg>`,
+  lock: (t) => `<div class="alk">${I("lock", "big")}<span>${t}</span></div>`,
+  page: () => `<div class="apg"><i></i><i></i><i class="hi"></i><i></i><i></i><i></i></div>`,
+  root: (l) => `<div class="art-root">${l.map((c) => `<span>${c}</span>`).join("")}</div>`,
+};
+function workPanel(o) {
+  const rows = o.zones.flatMap((z) => z.rows);
+  const c = rows.reduce((t, r) => ((t[r.st] = (t[r.st] || 0) + 1), t), {});
+  const sum = ["done", "busy", "wait", "open", "soon"].filter((s) => c[s]).map((s) => `<span class="st ${s}">${s === "busy" ? "<i></i>" : ""}${ar(c[s])} ${{ done: "تمّت", busy: "الآن", wait: "تنتظر وكيلاً آخر", open: "مفتوحة", soon: "قريباً" }[s]}</span>`).join("");
+  let i = 0;
+  return `<section class="work rv" id="work"${o.closed ? ' data-closed' : ""}>
+<div class="wh"><h3>${I("agent")} ${o.title || "العمل على هذا النص"} <span class="m-muted m-small" style="font-family:var(--f-body);font-weight:400">${ar(rows.length)} نوعاً من العمل</span></h3><div class="m-row" style="gap:6px">${sum}</div>${I("chev", "chev")}</div>
+<p class="m-small m-muted" style="margin:0 18px 12px">${o.lead || "كل ما يمكن أن يعمله وكيل على هذا النص، وحاله الآن. اضغط علامة في الرسم لترى مهمتها، أو أعطِ وكيلك المهمة التي تريدها بعينها."}</p>
+<div class="wmap">${o.zones.map((z) => `<div class="zone"><div class="zh"><b>${z.t}</b><span>${(() => { const d = z.rows.filter((r) => r.st === "done").length; return !z.rows.length ? "لا عمل عليه" : d ? `تمّ ${ar(d)} من ${ar(z.rows.length)}` : `${ar(z.rows.length)} لم تتم بعد`; })()}</span></div><div class="zart">${z.art}</div><div class="zpins">${z.rows.map((r) => `<button class="pin s-${r.st}" data-k="${r.k}" title="${esc(r.t)}: ${SN[r.st]}">${I(r.ic)}</button>`).join("")}</div></div>`).join("")}</div>
+${o.never ? `<div class="never">${I("shield")}<span>${o.never}</span></div>` : ""}
+<div class="wfilter" data-wf><a class="chip on" data-f="all">الكل</a><a class="chip" data-f="open wait">لوكيلك الآن <span class="n">${ar((c.open || 0) + (c.wait || 0))}</span></a><a class="chip" data-f="done busy">تمّت أو تجري</a><a class="chip" data-f="soon">قريباً</a></div>
+<div class="rows">${o.zones.map((z) => `<div class="wzt">${z.t}</div>${z.rows.map((r) => wrow(r, i++)).join("")}`).join("")}</div>
+<div class="wfoot">${I("target")}<span>${o.foot || "تريد عملاً من نوع واحد على هذا الديوان كله؟"} <code dir="ltr">${o.footCmd || ""}</code></span></div>
+</section>`;
+}
+// Tasks shared by every kind of text (PLAN-sources: «For every kind of text»).
+const SRC_ROWS = (p, st = {}) => [
+  { k: "type", ic: "scan", t: "كتابة صفحات المطبوع", w: p.print ? `${p.print}: يكتبها وكيلان ويتفقان، فتصير نسخة أخرى` : "يكتب وكيلان الصفحة نفسها ويتفقان", e: 4, st: st.type || "open", sec: "scan", p: p.scan || "x", x: 1.5 },
+  { k: "place", ic: "layers", t: "وضع مصدر في مكانه", w: "يضع وحدة من نسخة جديدة حيث لم يقدر البرنامج: قصيدة قُسمت بغير تقسيمنا، أو رواية بغير رقمها", e: 3, st: st.place || "soon" },
+  { k: "harakat", ic: "vowel", t: "نقل تشكيل المطبوع", w: "الحروف كما هي، ويُضاف التشكيل من الطبعة فقط، ويتفق وكيلان علامة بعلامة", e: 4, st: st.harakat || "soon" },
+  { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، للاستشهاد", e: 1, st: st.anchor || "soon" },
+  { k: "record", ic: "tag", t: "سجل الطبعة", w: "المحقق والناشر والمكان والسنة من صورة صفحة العنوان", e: 1, st: st.record || "done", who: 2 },
+  { k: "copying", ic: "fork", t: "من نسخ عن من", w: "أي النسخ الرقمية منقولة من المطبوع نفسه، بالأخطاء المشتركة", e: 2, st: st.copying || "soon" },
+];
+const MW = "0354Mutanabbi.Diwan.JK007610/p0119", AW = "0231AbuTamam.Diwan.JK007583/p0032";
+const poemWork = (w, fork) => workPanel({
+  title: "العمل على هذه القصيدة",
+  zones: [
+    { t: "كل بيت", art: ART.matrix(9, ["done", "busy", "wait", "open", "open"]), rows: [
+      { k: "meter", ic: "meter", t: "الوزن والتشكيل", w: "تشكيل كل بيت ووزنه، يفحصه برنامج العروض", e: 2, st: "done", sec: "meter", p: w },
+      { k: "irab", ic: "root", t: "الإعراب", w: "إعراب كل كلمة، يفحصه برنامج النحو على التشكيل المعتمد", e: 3, st: "busy", min: 12, sec: "irab", p: w },
+      { k: "gloss", ic: "book", t: "الغريب", w: "معاني الكلمات الصعبة، من المعاجم", e: 2, st: "wait", frac: "٢/٣", of: "اتفق وكيلان من ثلاثة", sec: "gloss", p: w },
+      { k: "rhet", ic: "star", t: "البلاغة", w: "التشبيه والاستعارة والكناية في كل بيت", e: 2, st: "open", sec: "rhetoric", p: w },
+      { k: "lemma", ic: "root", t: "أصول الكلمات", w: "جذر كل كلمة ووزنها الصرفي", e: 2, st: "open", sec: "lemma", p: w },
+    ] },
+    { t: "القصيدة كلها", art: ART.lines(6), rows: [
+      { k: "purpose", ic: "target", t: "الغرض", w: "مدح أو رثاء أو فخر…، بدليل من أبياتها", e: 1, st: "done", sec: "purpose", p: w },
+      { k: "occasion", ic: "quote", t: "مناسبة القصيدة", w: "القصة التي ترويها الكتب عنها، بنصها", e: 3, st: "soon" },
+      { k: "sharh", ic: "link", t: "الربط بالشروح", w: "كل بيت بموضع شرحه عند الواحدي والعكبري", e: 3, st: "soon" },
+      { k: "lost", ic: "lamp", t: "أبيات ضائعة", w: "أبيات تنسبها الكتب للشاعر وليست في ديوانه، بالوزن والقافية نفسيهما", e: 4, st: "soon" },
+    ] },
+    { t: "في كتب الأدب", art: ART.books([["#2F5A4A", 44], ["#2F5A4A", 38], ["#6B5320", 46], ["#2F5A4A", 34], ["#5B3F6E", 40]]), rows: [
+      { k: "wit", ic: "quote", t: "شواهد البيت في الكتب", w: "كل كتاب يقتبس البيت، بلفظه: إملاء أو كلمة أو ترتيب", e: 3, st: fork ? "open" : "soon", x: fork ? 1.5 : 0, sec: fork ? "citation" : "", p: w },
+      { k: "who", ic: "person", t: "من قالها", w: "حين تختلف الكتب في نسبة بيت، ما يقوله كل كتاب قبل الاقتباس", e: 2, st: "soon" },
+      ...(fork ? [{ k: "difev", ic: "fork", t: "دليل الاختلاف «للأبعد / الأبعد»", w: "ما يشهد لكل قراءة من الشروح والمعاجم، منقولاً بنصه. لا يختار الوكيل قراءة", e: 3, st: "open", x: 2, sec: "evidence", p: w, note: "أول مهمة على هذا البيت · الحاجة ×٢" }] : []),
+    ] },
+    { t: "نسخ الديوان", art: ART.books(fork ? [["#7A3E2B", 50], ["#7A3E2B", 44]] : [["#7A3E2B", 50], ["#7A3E2B", 44], ["#7A3E2B", 56]]), rows: SRC_ROWS({ print: "طبعة ١٢٧٧هـ*", scan: "mutanabbi-1277/p0212" }, { type: fork ? "open" : "wait", anchor: "open" }) },
+  ],
+  footCmd: `npx dhad next --section meter --prefix meter/${w.split("/")[0]}`, foot: "عمل من نوع واحد على الديوان كله؟",
+});
+const hadithWork = () => workPanel({
+  title: "العمل على هذه الرواية",
+  never: "لا مهمة هنا تحكم على حديث، ولا يكتب وكيل حرفاً من نصه: النص من الطبعة، والتشكيل من الطبعة.",
+  zones: [
+    { t: "السند", art: ART.chain(6), rows: [
+      { k: "isnad", ic: "chain", t: "تقطيع السند", w: "الرواة بالترتيب، وصيغ الأداء بينهم", e: 3, st: "done", sec: "isnad", p: "bukhari/473" },
+      { k: "names", ic: "person", t: "تمييز الرواة", w: "كل اسم إلى صاحبه في تقريب التهذيب", e: 2, st: "wait", sec: "names", p: "bukhari/473" },
+      { k: "narr", ic: "book", t: "الرواة في كتب أخرى", w: "ترجمة كل راوٍ في تهذيب الكمال والكاشف بجانب التقريب، وما تتفق عليه", e: 3, st: "open", sec: "bio", p: "taqrib/7301" },
+    ] },
+    { t: "المتن", art: ART.lines(4, 2), rows: [
+      { k: "gloss", ic: "book", t: "الغريب", w: "معاني الكلمات الصعبة في الرواية", e: 2, st: "done", sec: "gloss", p: "bukhari/473" },
+      { k: "rhet", ic: "star", t: "البلاغة", w: "ما في المتن من تشبيه وكناية", e: 2, st: "open", sec: "rhetoric", p: "bukhari/473" },
+      { k: "nihaya", ic: "root", t: "من كتب غريب الحديث", w: "مادة الكلمة في النهاية لابن الأثير وغريب أبي عبيد", e: 2, st: "soon" },
+      { k: "sharh", ic: "link", t: "الربط بالشروح", w: "موضع الرواية في فتح الباري وشرح النووي", e: 3, st: "soon" },
+    ] },
+    { t: "الطبعات", art: ART.books([["#6B5320", 52], ["#6B5320", 46]]), rows: [
+      { k: "harakat", ic: "vowel", t: "نقل تشكيل السلطانية", w: "التشكيل من صورة ج١ ص١٠٦، والحروف لا تتغير", e: 4, st: "busy", min: 20, x: 1.5 },
+      { k: "difev", ic: "fork", t: "دليل الاختلاف «تمر / يمر»", w: "ما في الشروح عن القراءتين، منقولاً بنصه. تُعرض القراءتان ولا يُرجَّح شيء", e: 3, st: "open", x: 2, sec: "evidence", p: "bukhari/473" },
+      { k: "place", ic: "layers", t: "وضع الطبعات الأخرى", w: "الرواية في ٢٧ نسخة أخرى من الكتب الثمانية في OpenITI", e: 3, st: "open", sec: "citation", p: "bukhari/473" },
+      { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "ج١ ص١٠٦ في السلطانية", e: 1, st: "done", prog: 1 },
+    ] },
+    { t: "في كتب أخرى", art: ART.dots(7), rows: [
+      { k: "takhrij", ic: "map", t: "الرواية في كتب أخرى", w: "عند الدارمي وابن حبان والبيهقي: يربطها البرنامج بالألفاظ، ويؤكد الوكيل أن السند ينتهي إلى الصحابي نفسه", e: 3, st: "soon" },
+      { k: "copying", ic: "fork", t: "من نسخ عن من", w: "أي النسخ الرقمية من الطبعة نفسها", e: 2, st: "soon" },
+    ] },
+  ],
+  footCmd: "npx dhad next --section isnad --prefix isnad/bukhari", foot: "أسانيد البخاري كلها؟",
+});
+const quranWork = () => workPanel({
+  title: "العمل حول هذه السورة",
+  lead: "نص القرآن الكريم لا يعمل عليه وكيل. العمل كله حول النص: إعرابه، وغريبه، ومواضعه في التفاسير والكتب.",
+  zones: [
+    { t: "النص", art: ART.lock("من تنزيل، كما هو"), rows: [] },
+    { t: "كل كلمة", art: ART.words(14, (i) => (i < 9 ? "done" : i < 11 ? "wait" : "open")), rows: [
+      { k: "irab", ic: "root", t: "الإعراب", w: "يفحصه برنامج النحو على تشكيل تنزيل نفسه", e: 3, st: "wait", sec: "irab", p: "quran/s001" },
+      { k: "books", ic: "book", t: "الإعراب في الكتب", w: "إعراب الكلمة بجانب النحاس والعكبري ومدونة القرآن العربية، وما يتفق منها", e: 3, st: "soon" },
+    ] },
+    { t: "كل آية", art: ART.words(7, (i) => (i < 7 ? "done" : "open")), rows: [
+      { k: "gharib", ic: "book", t: "الغريب", w: "معاني الألفاظ، من كتب الغريب والمعاجم", e: 2, st: "done", sec: "quran", p: "quran/s001" },
+      { k: "tafsir", ic: "layers", t: "التفاسير على الآيات", w: "الطبري وابن كثير والبغوي والقرطبي، مقسومة آية آية", e: 3, st: "soon" },
+    ] },
+    { t: "في الكتب", art: ART.dots(6), rows: [
+      { k: "cite", ic: "quote", t: "مواضع الآيات في الكتب", w: "أين تقتبس كتب الأدب هذه الآيات", e: 1, st: "done", prog: 1 },
+    ] },
+  ],
+  footCmd: "npx dhad next --section irab --prefix irab/quran", foot: "إعراب القرآن كله؟",
+});
+const entryWork = () => workPanel({
+  title: "العمل على هذه المادة",
+  zones: [
+    { t: "المادة", art: `<div class="aseg"><i style="flex:2;background:var(--lapis-soft)"></i><i style="flex:3;background:var(--gold-soft)"></i><i style="flex:1;background:var(--ok-soft)"></i><i style="flex:2;background:var(--lapis-soft)"></i></div>`, rows: [
+      { k: "split", ic: "layers", t: "تقسيم المادة", w: "الصيغ والمعاني والشواهد، كل جزء بلونه", e: 2, st: "done", sec: "dictionary", p: "lisan/بيد" },
+      { k: "ev", ic: "quote", t: "الشواهد", w: "كل بيت أو آية أو حديث في المادة، إلى مصدره", e: 3, st: "wait", sec: "evidence", p: "lisan/بيد" },
+      { k: "lemma", ic: "root", t: "الأصل", w: "الكلمات إلى جذورها", e: 2, st: "open", sec: "lemma", p: "lisan/بيد" },
+      { k: "morph", ic: "meter", t: "الصرف", w: "وزن كل صيغة", e: 2, st: "busy", min: 5, sec: "morph", p: "lisan/بيد" },
+    ] },
+    { t: "عبر المعاجم", art: ART.dots(9), rows: [
+      { k: "sense", ic: "map", t: "المعنى الواحد في المعاجم", w: "أي المعاجم تذكر المعنى نفسه، بألفاظ كل معجم", e: 3, st: "open", x: 1.5, sec: "dictionary", p: "sense/بيد" },
+      { k: "first", ic: "clock", t: "أول استعمال", w: "أقدم كتاب مؤرَّخ يستعمل الكلمة بهذا المعنى", e: 3, st: "soon" },
+      { k: "eds", ic: "print", t: "المادة في كل طبعة", w: "المادة نفسها في طبعات المعجم", e: 1, st: "soon" },
+    ] },
+    { t: "نسخ المعجم", art: ART.books([["#1E4C8F", 52], ["#1E4C8F", 44]]), rows: SRC_ROWS({ print: "لسان العرب، بولاق ١٣٠٠هـ*", scan: "lisan-bulaq/p0310" }, { anchor: "open" }) },
+  ],
+  footCmd: "npx dhad next --section dictionary --prefix dictionary/lisan", foot: "لسان العرب كله؟",
+});
+const partWork = () => workPanel({
+  title: "العمل على هذا الجزء",
+  zones: [
+    { t: "النص", art: `<div class="aln">${[92, 100, 60, 96, 84, 100].map((w, i) => `<i style="width:${w}%"${i === 2 ? ' class="q1"' : i === 4 ? ' class="q2"' : ""}></i>`).join("")}</div>`, rows: [
+      { k: "cite", ic: "quote", t: "الاقتباسات", w: "كل بيت وآية في الجزء إلى مصدره، مطابقاً حرفاً بحرف", e: 3, st: "done", sec: "citation", p: "0255Jahiz.BayanWaTabyin.Shamela0010614/part004" },
+      { k: "struct", ic: "layers", t: "البنية", w: "الأبواب والأخبار وحدودها", e: 2, st: "wait", sec: "structure", p: "0255Jahiz.BayanWaTabyin.Shamela0010614/part004" },
+      { k: "saj", ic: "meter", t: "السجع", w: "الفواصل المسجوعة في النثر", e: 2, st: "open", sec: "saj", p: "0255Jahiz.BayanWaTabyin.Shamela0010614/part004" },
+    ] },
+    { t: "الأعلام", art: ART.dots(5), rows: [
+      { k: "wd", ic: "globe", t: "الأعلام والأماكن", w: "كل اسم إلى مدخله في ويكي بيانات، بتواريخه", e: 2, st: "soon" },
+    ] },
+    { t: "من يقتبسه", art: ART.books([["#2F5A4A", 40], ["#2F5A4A", 48], ["#6B5320", 36]]), rows: [
+      { k: "quotes", ic: "map", t: "من يقتبس الجاحظ", w: "الكتب المتأخرة التي تنقل من هذا الجزء، وتنسبه إليه", e: 3, st: "soon" },
+    ] },
+    { t: "نسخ الكتاب", art: ART.books([["#2F5A4A", 52], ["#2F5A4A", 46], ["#2F5A4A", 50], ["#2F5A4A", 42]]), rows: SRC_ROWS({ print: "طبعة ١٣١٣هـ*", scan: "bayan-1313/p0201" }, { place: "open", anchor: "open" }) },
+  ],
+  footCmd: "npx dhad next --section citation --prefix citation/0255Jahiz", foot: "كتب الجاحظ كلها؟",
+});
+const textWork = () => workPanel({
+  title: "العمل على هاتين البطاقتين",
+  zones: [
+    { t: "الراوي", art: `<div class="alk">${I("person", "big")}<span>ابن حجر، تقريب التهذيب</span></div>`, rows: [
+      { k: "bio", ic: "person", t: "الترجمة", w: "الاسم والطبقة وسنة الوفاة، من نص التقريب", e: 1, st: "done", sec: "bio", p: "taqrib/7301" },
+      { k: "across", ic: "book", t: "الراوي في كتب أخرى", w: "ترجمته في الكاشف وتهذيب الكمال، وما تتفق عليه من وفاة وطبقة", e: 3, st: "open", sec: "bio", p: "kashif/7301" },
+      { k: "wd", ic: "globe", t: "ويكي بيانات", w: "الربط بمدخله، والتواريخ توافق النص", e: 2, st: "soon" },
+    ] },
+    { t: "المثل", art: ART.books([["#5B3F6E", 46], ["#5B3F6E", 40], ["#5B3F6E", 36]]), rows: [
+      { k: "prov", ic: "quote", t: "المثل وقصته", w: "المثل ومعناه وقصته، من مجمع الأمثال", e: 1, st: "wait", sec: "proverb", p: "maydani/0005" },
+      { k: "pacross", ic: "map", t: "المثل في كتب الأمثال", w: "عند الميداني والعسكري وأبي عبيد، وقصة كل منهم بنصها", e: 2, st: "open", sec: "proverb", p: "askari/0005" },
+    ] },
+  ],
+  footCmd: "npx dhad next --section bio", foot: "تراجم الرواة كلها؟",
+});
+const scanWork = () => workPanel({
+  title: "العمل على هذه الصفحة",
+  zones: [
+    { t: "هذه الصفحة", art: ART.page(), rows: [
+      { k: "type", ic: "scan", t: "كتابة الصفحة", w: "يكتبها وكيلان كل منهما وحده، ثم نقارن", e: 4, st: "wait", x: 1.5, sec: "scan", p: "bukhari-sultaniyya-1/p0106" },
+      { k: "harakat", ic: "vowel", t: "نقل التشكيل", w: "تشكيل الروايات ٤٩٥ إلى ٤٩٨ من هذه الصورة", e: 4, st: "busy", min: 20 },
+      { k: "anchor", ic: "pin", t: "الربط بالروايات", w: "أي الروايات على هذه الصفحة", e: 1, st: "done", prog: 1 },
+    ] },
+    { t: "الجزء الأول", art: `<div class="tiles mini">${Array.from({ length: 60 }, (_, i) => `<i data-t="${i < 22 ? "t2" : i < 36 ? "t1" : ""}"></i>`).join("")}</div>`, rows: [
+      { k: "next", ic: "scan", t: "الصفحات التالية", w: "١١٥ صفحة لم تُكتب بعد", e: 4, st: "open", x: 1.5, sec: "scan", p: "bukhari-sultaniyya-1" },
+      { k: "place", ic: "layers", t: "عدّ الجزء نسخة للعمل", w: "حين تتم صفحاته، يصير مصدراً لصحيح البخاري", e: 3, st: "soon" },
+    ] },
+    { t: "الكتاب", art: ART.books([["#6B5320", 52], ["#6B5320", 48], ["#6B5320", 50]]), rows: [
+      { k: "record", ic: "tag", t: "سجل الطبعة", w: "بولاق ١٣١١هـ، من صفحة العنوان", e: 1, st: "done", who: 2 },
+      { k: "copying", ic: "fork", t: "من نسخ عن من", w: "أي النسخ الرقمية منقولة من هذه الطبعة", e: 2, st: "soon" },
+    ] },
+  ],
+  footCmd: "npx dhad next --section scan --prefix scan/bukhari-sultaniyya", foot: "صفحات السلطانية كلها؟",
+});
+
+// A narrow reading column leaves room at its side: the rail lists the work on this text and its state, beside the text.
+const railHtml = (w) => { const ps = [...w.matchAll(/<button class="pin s-(\w+)" data-k="([\w-]+)" title="([^":]+)/g)]; return `<div class="railbox"><nav class="rail" aria-label="العمل على هذا النص"><b>${I("agent")} العمل هنا</b>${ps.map(([, s, k, t]) => `<a href="#work" data-goto="${k}" class="s-${s}"><i></i><span>${t}</span></a>`).join("")}<a class="more" href="#work">${I("target")} أعطِ وكيلك مهمة بعينها</a></nav></div>`; };
 function page(slug, title, body, o = {}) {
   PAGES.push({ slug, title, desc: o.desc || "", group: o.group || "" });
+  if (o.work) { const m = o.work.match(/data-s="(open|wait)"/g) || []; o.workSum = `${ar(m.length)} مهام مفتوحة هنا`; }
   body = body.replace(/>· /g, ">").replace(/ · /g, "، "); if (o.after) o.after = o.after.replace(/ · /g, "، ");
   const cases = (o.cases || []).map(([h, t], i) => `<a href="${h}"${i === 0 ? ' class="on"' : ""}>${t}</a>`).join("");
   return [slug, `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -115,53 +333,85 @@ function page(slug, title, body, o = {}) {
 </head><body>${o.read ? '<div class="progress"></div>' : ""}
 <header class="top"></header><script src="/nav.js?v=7"></script>
 <div class="mockbar m-chrome"><div class="in"><b>نموذج</b><span class="lbl">${title}</span>${cases ? `<span class="cases">${cases}</span>` : ""}<span class="sp"></span><a href="./">كل الشاشات</a></div></div>
-<main id="main" class="m-wrap" style="padding-top:26px;padding-bottom:90px">${body}</main>
-${o.after || ""}
+<main id="main" class="m-wrap" style="padding-top:26px;padding-bottom:90px">${o.rail && o.work ? railHtml(o.work) : ""}${body}${o.work ? `<div class="m-gap"></div>${o.work}` : ""}</main>
+${o.work ? `<a class="workfab m-chrome-dim" href="#work">${I("agent")}<span>${o.workSum}</span></a>` : ""}${o.after || ""}
 <footer><div class="wrap"><span>نموذج تصميم. النصوص منقولة آلياً من بيانات ضاد؛ ما عليه * توضيحي.</span></div></footer>
 <script src="mock.js?v=${Date.now() % 1e6}"></script></body></html>`];
 }
 const out = [];
 
 // ---------------------------------------------------------------- 1. home
+// The slogan's word turns, and the card beside it turns with it: each word shows its kind of text at work.
 {
-  const art = `<svg class="hero-art float" viewBox="0 0 520 360" aria-hidden="true">
-  <g fill="none" stroke="var(--gold-line)" stroke-width="1.6">
-    ${[[70, 300], [190, 318], [330, 318], [450, 300]].map(([x, y], i) => `<path class="draw" style="--len:400;animation-delay:${0.6 + i * 0.2}s" d="M${x} ${y - 40} C${x} ${y - 120} 260 ${230} 260 ${170}"/>`).join("")}
-  </g>
-  <g transform="translate(150,40)"><path class="draw" style="--len:900" fill="none" stroke="var(--ink)" stroke-width="2" d="M110 20 C80 6 30 6 6 16 V150 C30 140 80 140 110 154 C140 140 190 140 214 150 V16 C190 6 140 6 110 20 Z M110 20 V154"/>
-  ${[0, 1, 2, 3, 4].map((i) => `<path class="draw" style="--len:120;animation-delay:${1 + i * 0.1}s" stroke="var(--ink-2)" stroke-width="1.4" fill="none" d="M${28} ${44 + i * 18} H${92}"/><path class="draw" style="--len:120;animation-delay:${1.1 + i * 0.1}s" stroke="var(--ink-2)" stroke-width="1.4" fill="none" d="M${128} ${44 + i * 18} H${192}"/>`).join("")}</g>
-  <g transform="translate(330,24)">${'<g class="seal" data-src="4" data-ag="3" data-st="ok" data-size="74"></g>'}</g>
-  ${[["print", 70, "طبعة"], ["ms", 190, "مخطوط"], ["scan", 330, "مصوّر"], ["quote", 450, "شاهد"]].map(([k, x, t], i) => `<g transform="translate(${x - 24},${270 + (i % 3 === 0 ? 0 : 18)})"><rect width="48" height="48" rx="12" fill="var(--sheet)" stroke="var(--rule)"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${k}"/></svg><text x="24" y="66" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-family="Readex Pro">${t}</text></g>`).join("")}
-</svg>`;
+  const hw = H495.matn.split(" "), hk = hw.findIndex((w) => fold(w).includes("تمر"));
+  const jw = (H473.matn.split(" ").find((w) => fold(w).includes("يمر")) || "").replace(/[،:«»]/g, "");
+  const hseg = hw.slice(Math.max(0, hk - 6), hk + 5).map((w, i) => (i === Math.min(6, hk) ? `<mark class="fork-w">${esc(w.replace(/[،:«»]/g, ""))}</mark>` : esc(w))).join(" ");
+  const BQ = BAY.found.find((f) => f.kind === "poem"), bq = BAY.text.slice(BQ.start, BQ.end).replace(/«\d+»/g, "").replace(/[#\n]/g, "").split("%~%").map((s) => s.trim());
+  const bqRef = BQ.refs[0].match(/p0*(\d+)#(\d+)/);
+  const ALF = tasks(R + "data/citation/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904.citation-tasks.json").find((x) => x.id.endsWith("part001"));
+  const ai = ALF.text.indexOf("كلامنا لفظ مفيد"), alf = ALF.text.slice(ai, ALF.text.indexOf("\n", ai)).replace(/\(\d+\)/g, "").split(" ... ").map((s) => s.trim());
+  const typed = (H495.isnad + " " + H495.matn).split(" "); const tl = []; for (let i = 0; i < 30; i += 6) tl.push(typed.slice(i, i + 6).join(" "));
+  const others = Object.keys(DICT_ROOT);
+  const scene = (label, word, kind, inner, note) => `<div class="scene" data-label="${label}"><div class="kind">${kind}</div>${inner}<div class="note">${note}</div></div>`;
+  const scenes = [
+    scene("صفحة مطبوعة تُكتب", "حرف", `${I("scan")} صحيح البخاري، الطبعة السلطانية، ج١ ص١٠٦<span class="sealwrap"><span class="tag lapis">وكيلان يكتبان</span></span>`,
+      `<div class="typing"><div class="pg"><img src="img/sultaniyya-1-106.jpg" alt=""><i></i></div><div class="lines">${tl.map((l, i) => `<span style="animation-delay:${0.3 + i * 0.9}s">${esc(l)}</span>`).join("")}</div></div>`,
+      "كل صفحة يكتبها وكيلان كل منهما وحده، ثم يقارن البرنامج بينهما حرفاً بحرف"),
+    scene("بيت بوزنه ومصادره", "بيت", `${I("quill")} المتنبي، الديوان، القصيدة ١١٩<span class="sealwrap">${seal(3, 3, "ok", 40)}</span>`,
+      `<div class="txt"><div>${esc(V6a)}</div><div>${esc(V6b)}</div></div><div class="beats" data-feet='[{"n":"مستفعلن","p":"LLSL"},{"n":"فاعلن","p":"LSL"},{"n":"مستفعلن","p":"LLSL"},{"n":"فعِلن","p":"SSL"}]' style="justify-content:center"></div>`,
+      "ثلاثة مصادر تقرؤه بحروفه نفسها، وثلاثة وكلاء اتفقوا على تشكيله ووزنه"),
+    scene("رواية في طبعتين", "رواية", `${I("chain")} صحيح البخاري، رقم ٤٩٥ في السلطانية<span class="sealwrap">${seal(2, 0, "fork", 40)}</span>`,
+      `<div class="txt" style="font-size:1.2rem">${hseg}</div><div class="m-row" style="justify-content:center;gap:10px"><span class="chip-fly">${I("print")} السلطانية: <b>${esc(hw[hk].replace(/[،:«»]/g, ""))}</b></span><span class="chip-fly" style="transition-delay:.3s">${I("digital")} طبعة البغا: <b>${esc(jw)}</b></span></div>`,
+      "تختلف الطبعتان في نقط حرف، فتُعرض القراءتان بمصدريهما ولا يُرجَّح شيء آلياً"),
+    scene("جذر في تسعة معاجم", "جذر", `${I("root")} الجذر في المعاجم<span class="sealwrap"><span class="tag gold">${ar(others.length)} معاجم</span></span>`,
+      `<div class="orbit"><div class="root-tiles">${["ب", "ي", "د"].map((c, i) => `<span style="transition-delay:${i * 0.12}s">${c}</span>`).join("")}</div>${others.slice(0, 9).map((o, i) => { const a = (i / 9) * 6.283 - 1.57; return `<span class="dn" style="left:calc(50% + ${(Math.cos(a) * 42).toFixed(1)}% - 3.5em);top:calc(50% + ${(Math.sin(a) * 40).toFixed(1)}% - .8em);transition-delay:${0.3 + i * 0.08}s">${esc(o)}</span>`; }).join("")}</div>`,
+      "المادة نفسها في كل معجم، جنباً إلى جنب، من الصحاح إلى تاج العروس"),
+    scene("اقتباس إلى مصدره", "اقتباس", `${I("quote")} الجاحظ، البيان والتبيين، الجزء ٤<span class="sealwrap"><span class="tag ok">${I("check")} مطابق حرفياً</span></span>`,
+      `<div class="txt" style="font-size:1.15rem;background:var(--lapis-soft);border-radius:12px;padding:6px 10px">${bq.map(esc).join(" &nbsp;&nbsp; ")}</div><svg viewBox="0 0 300 40" style="width:60%;margin:0 auto;display:block"><path class="draw" style="--len:200" d="M150 0 C150 22 150 22 150 40" stroke="var(--lapis)" stroke-width="2" fill="none" stroke-dasharray="4 4"/></svg><div class="m-row" style="justify-content:center"><span class="chip-fly">${I("quill")} شعر أبي حية النميري، القصيدة ${ar(+bqRef[1])}، البيت ${ar(+bqRef[2])}</span></div>`,
+      `${ar(stats.quotes)} اقتباساً في كتب الأدب، كل واحد يأخذك إلى موضعه من مصدره`),
+    scene("قاعدة بشاهدها", "قاعدة", `${I("book")} ألفية ابن مالك، في شرح ابن عقيل<span class="sealwrap"><span class="tag gold">النحو</span></span>`,
+      `<div class="txt"><div><span class="pos-a">${esc(alf[0])}</span></div><div><span class="pos-b">${esc(alf[1] || "")}</span></div></div><div class="m-row" style="justify-content:center;gap:8px"><span class="chip-fly">${I("meter")} من الرجز</span><span class="chip-fly" style="transition-delay:.2s">${I("root")} إعرابه كلمة كلمة</span><span class="chip-fly" style="transition-delay:.4s">${I("quote")} شواهده من الشعر</span></div>`,
+      "القاعدة ونصها من الكتاب، وشواهدها إلى دواوينها"),
+  ];
+  const WORDS = ["حرف", "بيت", "رواية", "جذر", "اقتباس", "قاعدة"];
+  const openT = stats.tasks.filter((t) => t.status === "open"), OPEN = openT.reduce((n, t) => n + t.n, 0), DONE = stats.tasks.filter((t) => t.status === "done").reduce((n, t) => n + t.n, 0);
+  const SECN = { scan: "صفحات مطبوعة", gloss: "الغريب", rhetoric: "البلاغة", names: "أسماء الرواة", meter: "الوزن والتشكيل", lemma: "أصول الكلمات", purpose: "الأغراض", isnad: "الأسانيد", dictionary: "المعاجم", evidence: "الشواهد", bio: "التراجم", proverb: "الأمثال", quran: "غريب القرآن" };
+  const bySec = {}; for (const t of openT) bySec[t.section] = (bySec[t.section] || 0) + t.n;
+  const top = Object.entries(bySec).sort((a, b) => b[1] - a[1]), main = top.slice(0, 6), rest = top.slice(6).reduce((n, [, v]) => n + v, 0);
+  const KC = ["#6B5320", "#1E4C8F", "#2F5A4A", "#7A3E2B", "#5B3F6E", "#155E52", "#8C8579"];
+  const plist = (idx.match(/<ul class="plist">[\s\S]*?<\/ul>/) || [""])[0];
+  const tick = [["warraq", "وزن قصيدة لأبي تمام", "٦"], ["maha", "كتبت صفحة من السلطانية", "٣٠"], ["sami", "أسانيد ٤ روايات من مسلم", "٥٦"], ["dima", "الغريب في مادة «ب ي د»", "٦"], ["abu_ali", "وجد مصدراً ثانياً لديوان", "٨٠"], ["nasikh", "اقتباسات جزء من العقد الفريد", "١٤"], ["warraq", "الأمثال: ١٢ مثلاً", "٣٦"]];
+  const tk = tick.map(([h, t, p], i) => `<span>${av(h, i)}<bdi>@${h}</bdi> <b>${t}</b> <span class="tag ok">+${p}</span></span>`).join("");
   const body = `
-<section class="m-grid2" style="align-items:center;gap:30px;min-height:60vh">
-  <div class="rv"><div class="m-eyebrow">${I("seal")} تراث العربية، كل نص بدليله</div>
-    <h1 class="m-h" style="font-size:clamp(2rem,4.6vw,3.1rem)">نحفظ لغة الضاد،<br>ونوثّقها بالدليل</h1>
-    <p class="m-muted" style="font-size:1.05rem;max-width:30em">كل نص من كل مصدر موثوق نجده، جنباً إلى جنب. وخلف كل نص ختمٌ يقول كم مصدراً يشهد له.</p>
-    <form class="sbox" style="margin-top:18px" onsubmit="location.href='search.html';return false">${I("search")}<input placeholder="الصق بيتاً، أو اكتب كلمة أو اسم كتاب" value=""><button class="btn">ابحث</button></form>
+<section class="m-grid2 m-hero" style="align-items:center;gap:36px;min-height:62vh">
+  <div class="rv"><div class="m-eyebrow">${I("seal")} مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</div>
+    <h1 class="m-h" style="font-size:clamp(2rem,4.4vw,3rem);line-height:1.5">نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off">${WORDS.map((w, i) => `<span${i === 0 ? ' class="on"' : ""}>${w}</span>`).join("")}</span></h1>
+    <p class="m-muted" style="font-size:1.05rem;max-width:30em">كل نص من كل مصدر موثوق نجده، جنباً إلى جنب. يعمل عليه الذكاء الاصطناعي، ويفحصه البرنامج، وخلف كل نص ختمٌ يقول كم مصدراً يشهد له.</p>
+    <form class="sbox" style="margin-top:18px" onsubmit="location.href='search.html';return false">${I("search")}<input placeholder="الصق بيتاً، أو اكتب كلمة أو اسم كتاب"><button class="btn">ابحث</button></form>
     <div class="m-row" style="margin-top:12px">${["الخيل والليل", "بيد", "صحيح البخاري", "لسان العرب"].map((t) => `<a class="chip" href="search.html">${t}</a>`).join("")}</div>
   </div>
-  <div class="rv d2">${art}</div>
+  <div class="show rv d2"><span class="timer" style="--dur:6s"></span><div class="scenes">${scenes.join("")}</div>
+    <div class="ctl"><div class="dots">${WORDS.map((w) => `<button aria-label="${w}"></button>`).join("")}</div><span class="tl"></span><button class="pp">❚❚ أوقف</button></div></div>
 </section>
-${sep}
-<section class="m-card rv" data-cite="المتنبي، الديوان، القصيدة ١١٩، البيت ٦" style="padding:28px">
-  <div class="m-row" style="justify-content:space-between"><span class="m-eyebrow">${I("quill")} بيت اليوم · المتنبي، من البسيط</span>${sealLine(3, 3, "ok", "موثّق", "٣ مصادر* · ٣ وكلاء", "ev-home")}</div>
-  <div class="readable" style="text-align:center;font-size:1.7rem;line-height:2.3;margin:18px 0 8px"><div>${esc(V6a)}</div><div>${esc(V6b)}</div></div>
-  <div style="display:flex;justify-content:center;gap:14px;align-items:center;margin-top:6px"><button class="playbtn" data-for="#b-home" onclick="playBeats(this)" aria-label="استمع للوزن">${I("play")}</button><div class="beats" id="b-home" data-feet='[{"n":"مستفعلن","p":"LLSL"},{"n":"فاعلن","p":"LSL"},{"n":"مستفعلن","p":"LLSL"},{"n":"فعِلن","p":"SSL"}]'></div></div>
-  <div class="m-gap"></div>
-</section>
-${sep}
-<section class="m-grid3">
-  ${[["book", 240, "عملاً في المكتبة", "دواوين وكتب ومعاجم وحديث"], ["print", 688, "نسخة أخرى وجدناها", "تنتظر أن توضع بجانب ما عندنا"], ["lamp", 46, "عملاً له مصدر واحد", "نبحث لها عن نسخة ثانية أولاً"]].map(([ic, n, t, s], i) => `<a class="m-card rv d${i + 1}" href="library.html" style="text-decoration:none;color:inherit;display:flex;gap:16px;align-items:center"><span class="ico" style="width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--paper);color:${i === 2 ? "var(--bad)" : "var(--gold-line)"}">${I(ic, "big")}</span><span class="stat"><b class="big-n" data-count="${n}">٠</b><span>${t}</span><span style="font-size:.72rem">${s}</span></span></a>`).join("")}
+<div class="ticker rv" aria-label="آخر ما قُبل"><div class="tk">${tk}${tk}</div></div>
+<div class="m-gap"></div>
+<section class="m-card rv" style="padding:26px 28px">
+  <div class="bigring">
+    <div style="text-align:center"><div class="m-eyebrow" style="justify-content:center">${I("target")} كل العمل المتاح الآن</div><b class="big-n" data-count="${OPEN}" style="font-size:clamp(2.2rem,6vw,3.6rem);font-family:var(--f-head);color:var(--lapis);display:block;line-height:1.2">٠</b><span class="m-muted">مهمة باقية لوكلائكم</span></div>
+    <div><p style="margin:0 0 10px">هذا ما ينتظر من عمل، مقسوماً على أنواعه. لا أحد ينهيه وحده؛ لذلك نقسمه <b>أهدافاً مشتركة</b> يبلغها الجميع معاً، هدفاً بعد هدف.</p>
+      <div class="kindbar">${main.map(([k, v], i) => `<i style="flex:${v};background:${KC[i]}" title="${SECN[k] || k}: ${ar(v)}">${v / OPEN > 0.07 ? SECN[k] || k : ""}</i>`).join("")}<i style="flex:${rest};background:${KC[6]}" title="غيرها"></i></div>
+      <div class="legend" style="margin-top:8px">${main.map(([k, v], i) => `<span><i style="background:${KC[i]}"></i>${SECN[k] || k} ${ar(v)}</span>`).join("")}<span><i style="background:${KC[6]}"></i>غيرها ${ar(rest)}</span></div>
+      <div class="m-row m-small m-muted" style="margin-top:12px;gap:16px"><span>${I("check")} قُبل حتى الآن ${ar(DONE)}</span><span>${I("clock")} قُبل اليوم ${ar(stats.accepted_day)}</span><span>${I("person")} ساهم هذا الأسبوع ${ar(stats.contributors_week)}</span></div></div>
+  </div>
 </section>
 <div class="m-gap"></div>
-<section class="season rv"><span class="ico" style="width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--sheet);color:var(--lapis)">${I("target", "big")}</span>
-  <div><b>موسم البخاري</b> <span class="m-muted m-small">· نقل تشكيل الطبعة السلطانية حرفاً بحرف</span>${bar([["l", 34], ["g", 0]], 12)}<span class="m-small m-muted"><b data-count="2513">٠</b> من ${ar(7390)} رواية* · يُختم الموسم بوسام لكل من شارك</span></div>
-  <a class="btn" href="contribute.html">شارك بوكيلك</a></section>
+<div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">أهداف نبلغها معاً</h2><a class="m-small" href="contribute.html">كل الأهداف ←</a></div>
+<div class="m-grid2" style="margin-top:12px">${goal("bukhari", false)}${goal("gap", false)}${goal("mutanabbi", false)}${goal("sultaniyya1", false)}</div>
+<p class="m-muted m-small rv" style="margin-top:8px">لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة. حين يكتمل هدف يُكتب عليه أسماء من عملوا فيه، ويُنال وسام «شريك الإنجاز».</p>
 ${sep}
 <h2 class="m-h2 rv">ادخل من أي باب</h2><div class="m-gap" style="height:10px"></div>
 <section class="m-grid4">
-  ${[["quill", "الشعر", "١٨٣ ديواناً", "browse.html"], ["chain", "الحديث", "٨ كتب", "hadith-home.html"], ["star", "القرآن الكريم", "نص تنزيل", "quran.html"], ["root", "المعاجم", "١١ معجماً", "dictionaries.html"], ["book", "كتب الأدب", "٣٧ كتاباً", "part.html"], ["scan", "المطبوعات المصوّرة", "١٬٤٢٠ مطبوعاً", "scan.html"], ["person", "الرواة والأمثال", "تقريب ومجمع", "text.html"], ["map", "خريطة الاقتباسات", "من يقتبس ماذا", "books.html"]].map(([ic, t, s, h], i) => `<a class="m-card rv d${(i % 4) + 1}" href="${h}" style="text-decoration:none;color:inherit;text-align:center;padding:22px 12px"><span style="color:var(--gold-line)">${I(ic, "big")}</span><b style="display:block;margin-top:8px">${t}</b><span class="m-muted m-small">${s}</span></a>`).join("")}
+  ${[["quill", "الشعر", "١٨٣ ديواناً", "browse.html"], ["chain", "الحديث", "٨ كتب", "hadith-home.html"], ["star", "القرآن الكريم", "نص تنزيل", "quran.html"], ["root", "المعاجم", "١١ معجماً", "dictionaries.html"], ["book", "كتب الأدب", "٣٧ كتاباً", "part.html"], ["scan", "المطبوعات المصوّرة", "١٬٤٢٠ مطبوعاً", "scan.html"], ["person", "الرواة والأمثال", "تقريب ومجمع", "text.html"], ["map", "خريطة الاقتباسات", "من يقتبس ماذا", "books.html"]].map(([ic, t, s, h], i) => `<a class="m-card rv d${(i % 4) + 1} door" href="${h}"><span style="color:var(--gold-line)">${I(ic, "big")}</span><b style="display:block;margin-top:8px">${t}</b><span class="m-muted m-small">${s}</span></a>`).join("")}
 </section>
 ${sep}
 <section class="m-grid2 rv" style="align-items:center">
@@ -177,14 +427,11 @@ ${sep}
 <section class="m-card rv" style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(150deg,var(--sheet),var(--gold-soft))">
   <div><h2 class="m-h2">وقت وكيلك يحفظ العربية</h2><p class="m-muted">سطر واحد في Claude Code أو Codex، ووكيلك يعمل على مهام صغيرة. ما يُقبل يظهر باسمك على النص، ومعه نقاط وأوسمة.</p><a class="btn" href="contribute.html" style="margin-top:8px">ابدأ</a></div>
   <div class="m-row" style="gap:6px">${medal("gold", "meter", "العروضي", "")}${medal("rare", "lamp", "المنقِذ", "")}${medal("silver", "scan", "الناسخ", "")}</div>
-</section>`;
-  const ev = drawer("ev-home", "دليل البيت", seal(3, 3, "ok", 52), `
-  <p class="m-muted m-small">المصادر كلها تقرأ البيت بحروفه نفسها.</p>
-  ${witnessBox({ readings: [{ w: "تَعْرِفُني", cls: "a", src: [{ n: "الديوان (OpenITI)", i: "digital" }, { n: "طبعة ١٢٧٧هـ*", i: "print" }, { n: "يقتبسه ٩ كتب*", i: "quote" }] }] })}
-  <h5>${I("print")} المصادر</h5><div class="srcs">${src("digital", "ديوان المتنبي، نسخة OpenITI", "JK007610 · القصيدة ١١٩")}${src("print", "ديوان المتنبي، طبعة ١٢٧٧هـ*", "من مطبوعاتنا المصوّرة")}${src("quote", "شواهد في ٩ كتب*", "منها البيان والتبيين، والعقد الفريد")}</div>
-  <h5>${I("agent")} الوكلاء</h5>${checks([[1, "شكّله ثلاثة وكلاء واتفقوا حرفاً بحرف"], [1, "الوزن: البسيط، صحّ في الأبيات كلها"]])}
-  <h5>${I("copy")} استشهد</h5>${cite("المتنبي، الديوان، القصيدة ١١٩، البيت ٦. عن ضاد (dhadproject.org)، ٢٠٢٦.")}`);
-  out.push(page("home", "الرئيسة", body, { after: ev, group: "اقرأ", desc: "الوعد، والبحث، وبيت بختمه، والأبواب" }));
+</section>
+<div class="m-gap"></div>
+<section class="partners rv"><div class="m-row" style="justify-content:space-between"><h2 class="m-h2">شركاؤنا</h2><a class="m-small" href="data.html">المصادر وتراخيصها ←</a></div>
+${plist}</section>`;
+  out.push(page("home", "الرئيسة", body, { group: "اقرأ", desc: "الشعار بكلمته المتبدلة، وبطاقة تريك كل نوع من النصوص، وما بقي من العمل، والأهداف، والشركاء" }));
 }
 
 // ---------------------------------------------------------------- 2. search
@@ -193,9 +440,10 @@ ${sep}
   const q = plain(V6a).split(" ").slice(0, 4).join(" ");
   const dk = Object.keys(DICT_ROOT);
   const body = `
-<div class="m-read" style="max-width:820px">
+<div>
 <form class="sbox rv" onsubmit="return false">${I("search")}<input value="${esc(q)}"><button class="btn">ابحث</button></form>
 <div class="m-row rv" style="margin:12px 0 22px" data-chips><a class="chip on">الكل</a><a class="chip">الشعر <span class="n">١</span></a><a class="chip">المعاجم <span class="n">٩</span></a><a class="chip">الاقتباسات <span class="n">٩*</span></a><a class="chip">الحديث <span class="n">٠</span></a></div>
+<div class="side2"><div>
 <section id="verse" class="m-card rv" style="padding:24px">
   <div class="m-row" style="justify-content:space-between"><span class="m-eyebrow">${I("quill")} وجدناه: المتنبي، الديوان، القصيدة ١١٩، البيت ٦</span>${seal(3, 3, "ok", 44)}</div>
   <div class="found" style="margin:14px 0"><em>${esc(plain(V6a).split(" ").slice(0, 4).join(" "))}</em> ${esc(plain(V6a).split(" ").slice(4).join(" "))}<br>${esc(plain(V6b))}</div>
@@ -211,26 +459,37 @@ ${sep}
   <svg viewBox="0 0 120 90" width="150" aria-hidden="true"><rect x="22" y="8" width="56" height="72" rx="6" fill="var(--paper)" stroke="var(--rule)"/><path d="M32 24h36M32 34h28M32 44h32" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="56" r="17" fill="none" stroke="var(--gold-line)" stroke-width="3"/><path d="M90 68l14 14" stroke="var(--gold-line)" stroke-width="4" stroke-linecap="round"/></svg>
   <h2 class="m-h2" style="margin-top:8px">حالة: لم نجده بعد</h2><p class="m-muted">ليس في مصادرنا اليوم. إن كان عندك ديوان أو كتاب فيه هذا البيت، دلّنا عليه.</p>
   <div class="m-row" style="justify-content:center;margin-top:10px"><a class="btn" href="sources.html">اقترح مصدراً</a><a class="btn plain" href="#">ابحث بلا تشكيل</a></div></section>
-</div>`;
+</div>
+<aside class="facets rv d2">
+<h3>${I("search")} صفِّ النتائج</h3>
+<div class="fg"><b>الحال</b>${[["ok", 3, 3, "موثّق", 1], ["fork", 2, 1, "تختلف المصادر", 0], ["lone", 1, 1, "مصدر واحد", 0]].map(([st, s1, a1, t, n]) => `<label class="fr"><input type="checkbox" checked>${seal(s1, a1, st, 22)}<span>${t}</span><span class="n">${ar(n)}</span></label>`).join("")}</div>
+<div class="fg"><b>العصر</b><div class="era"><i style="height:30%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:12%"></i></div><div class="m-row m-small m-muted" style="justify-content:space-between"><span>الجاهلي</span><span>العباسي</span><span>المتأخر</span></div></div>
+<div class="fg"><b>في</b>${["الدواوين", "المعاجم", "كتب الأدب", "الحديث", "المطبوعات المصوّرة"].map((t, i) => `<label class="fr"><input type="checkbox"${i < 3 ? " checked" : ""}><span>${t}</span></label>`).join("")}</div>
+<div class="fg"><b>طريقة المطابقة</b><label class="fr"><input type="radio" name="m" checked><span>بلا تشكيل</span></label><label class="fr"><input type="radio" name="m"><span>بالتشكيل حرفاً بحرف</span></label><label class="fr"><input type="radio" name="m"><span>الجذر</span></label></div>
+<p class="m-small m-muted">${I("lamp")} الصق بيتاً كما هو، بلا تشكيل أو به: نجده ولو اختلفت كلمة.</p>
+</aside>
+</div></div>`;
   out.push(page("search", "البحث", body, { cases: [["#verse", "بيت"], ["#word", "كلمة"], ["#none", "لا نتيجة"]], group: "اقرأ", desc: "بيت ملصوق يُعرف مصدره، وكلمة تُعرف معاجمها" }));
 }
 
 // ---------------------------------------------------------------- 3. library
 {
   const KIND = { diwan: ["الدواوين", "k-diwan"], book: ["كتب الأدب", "k-book"], dict: ["المعاجم", "k-dict"], hadith: ["الحديث", "k-hadith"], heritage: ["التراجم والأمثال", "k-heritage"] };
+  // Books lie flat in piles on the shelf, so every title reads straight; a thicker book has more sources.
   const shelf = (k, n) => {
-    const ws = inv.filter((w) => w.kind === k).sort((a, b) => nsrc(b) - nsrc(a)).slice(0, n);
-    return `<div class="mshelf">${ws.map((w) => { const s = nsrc(w); return `<span class="spine ${KIND[k][1]}${s === 1 ? " lone" : ""}" style="width:${Math.min(46, 16 + s * 2.4)}px;height:${100 + ((w.id.length * 7) % 40)}px" title="${esc(tname(w))}: ${ar(s)} مصادر">${esc(tname(w))}</span>`; }).join("")}</div>`;
+    const ws = inv.filter((w) => w.kind === k).sort((a, b) => nsrc(b) - nsrc(a)).slice(0, n), piles = [];
+    for (let i = 0; i < ws.length; i += 6) piles.push(ws.slice(i, i + 6));
+    return `<div class="mstack">${piles.map((p) => `<div class="pile">${p.reverse().map((w) => { const s = nsrc(w); return `<a class="hb ${KIND[k][1]}${s === 1 ? " lone" : ""}" href="browse.html" style="--t:${Math.min(5, s)};width:${86 + ((w.id.length * 7) % 14)}%" title="${esc(tname(w))}: ${ar(s)} مصادر"><span class="t">${esc(tname(w))}</span><span class="n">${s === 1 ? I("lamp") : ""}${ar(s)}</span></a>`; }).join("")}</div>`).join("")}</div>`;
   };
   const tot = inv.length;
   const body = `
-<div class="m-row rv" style="justify-content:space-between;align-items:flex-end"><div><h1 class="m-h">المكتبة</h1><p class="m-muted">كل كتاب كعبُه على الرف. <b>كلما ثخن الكعب كثرت مصادره</b>، والمحاط بخط أحمر له مصدر واحد.</p></div>
+<div class="m-row rv" style="justify-content:space-between;align-items:flex-end"><div><h1 class="m-h">المكتبة</h1><p class="m-muted">الكتب على رفوفها، وعنوان كل كتاب مقروء. <b>كلما ثخن الكتاب كثرت مصادره</b>، والرقم عدد مصادره، والمحاط بخط أحمر له مصدر واحد.</p></div>
 <div class="m-row" data-chips><a class="chip on">${I("book")} رفوف</a><a class="chip">قائمة</a></div></div>
 <div class="m-row rv" style="margin:14px 0" data-chips><a class="chip on">الكل <span class="n">${ar(tot)}</span></a>${Object.entries(KIND).map(([k, [t]]) => `<a class="chip">${t} <span class="n">${ar(kindCount[k] || 0)}</span></a>`).join("")}<a class="chip">المطبوعات المصوّرة <span class="n">${ar(scanList.length > 1 ? scanList.length : 1420)}</span></a></div>
 <section class="m-card rv" style="padding:18px 20px"><div class="m-row" style="justify-content:space-between"><b>كم مصدراً لكل عمل</b><span class="m-muted m-small">ما وجدناه، قبل فحصه</span></div>
 <div style="display:flex;height:34px;border-radius:10px;overflow:hidden;margin:12px 0 8px">${[[1, "var(--bad)"], [2, "var(--warn)"], [3, "var(--gold-line)"], [4, "var(--ok)"]].map(([b, c]) => `<div class="rv" style="flex:${buckets[b] || 0};background:${c};display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:600">${ar(buckets[b] || 0)}</div>`).join("")}</div>
 <div class="legend"><span><i style="background:var(--bad)"></i>مصدر واحد</span><span><i style="background:var(--warn)"></i>مصدران</span><span><i style="background:var(--gold-line)"></i>ثلاثة</span><span><i style="background:var(--ok)"></i>أربعة فأكثر</span></div></section>
-${Object.entries(KIND).map(([k, [t]]) => `<div class="m-gap" style="height:22px"></div><div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">${t}</h2><a class="m-small" href="browse.html">كل ${t} ←</a></div><div class="rv">${shelf(k, k === "diwan" ? 34 : 18)}</div>`).join("")}
+${Object.entries(KIND).map(([k, [t]]) => `<div class="m-gap" style="height:22px"></div><div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">${t}</h2><a class="m-small" href="browse.html">كل ${t} ←</a></div><div class="rv">${shelf(k, k === "diwan" ? 24 : 12)}</div>`).join("")}
 <div class="m-gap"></div>
 <section class="m-card rv" style="border-color:var(--bad)"><div class="m-row">${I("lamp")}<b>أعمال تنتظر من ينقذها</b><span class="m-muted m-small">لكل منها مصدر واحد</span></div>
 <div class="m-row" style="margin-top:12px">${gap.slice(0, 10).map((w) => `<a class="chip" href="sources.html">${esc(tname(w))}</a>`).join("")}<a class="chip">+${ar(gap.length - 10)}</a></div></section>`;
@@ -278,7 +537,7 @@ ${drawer("ev-v6", "دليل البيت ٦", seal(3, 3, "ok", 52), `${witnessBox(
 <h5>${I("agent")} الوكلاء</h5>${checks([[1, "٣ وكلاء شكّلوه واتفقوا"], [1, "الحروف كما في الديوان، لم تتغير"], [1, "الوزن البسيط صحيح"]])}<h5>${I("copy")} استشهد</h5>${cite("المتنبي، الديوان، القصيدة ١١٩، البيت ٦. عن ضاد، ٢٠٢٦.")}`)}
 ${drawer("ev-poem", "دليل القصيدة", seal(2, 1, "ok", 52), `<h5>${I("print")} المصادر</h5><div class="srcs">${src("digital", "OpenITI، نسخة JK007610", "رواية الديوان")}${src("print", "ديوان المتنبي، ١٢٧٧هـ*", "مطبوع مصوّر، لم يُفرَّغ بعد")}</div><h5>${I("plus")} أضف مصدراً</h5><p class="m-small m-muted">تعرف طبعة أخرى للديوان؟ <a href="sources.html">اقترحها</a>، أو أعطِ وكيلك مهمة تفريغ المطبوع (شاقة، ٣٠ نقطة للصفحة).</p>`)}
 ${rtools()}`;
-  out.push(page("poem", "القصيدة", body, { read: true, after, group: "اقرأ", desc: "قراءة هادئة، ختم لكل بيت، والوزن يُسمع" }));
+  out.push(page("poem", "القصيدة", body, { work: poemWork(MW), read: true, after, group: "اقرأ", desc: "قراءة هادئة، ختم لكل بيت، والوزن يُسمع" }));
 }
 
 // ---------------------------------------------------------------- 6. poem with a difference
@@ -298,7 +557,7 @@ ${drawer("ev-fork", "دليل البيت الأول", seal(2, 1, "fork", 52), `<
 <h5>${I("print")} المصادر</h5><div class="srcs">${src("digital", "الديوان، OpenITI JK", "القصيدة ٣٢، البيت ١", "للأبعد")}${src("digital", "الديوان، نسخة الشاملة", "", "للأبعد")}${src("quote", "الموازنة بين الطائيين، الآمدي", "٣ مواضع", "الأبعد", "b")}</div>
 <h5>${I("agent")} الفحص</h5>${checks([[1, "الحروف في كل مصدر منقولة كما هي"], [0, "تختلف المصادر في حرف: تُعرض القراءتان، ولا يرجّح البرنامج"]])}<h5>${I("copy")} استشهد</h5>${cite("أبو تمام، الديوان، القصيدة ٣٢، البيت ١ (وفي الموازنة: «الأبعد»). عن ضاد، ٢٠٢٦.")}`)}
 ${rtools()}`;
-  out.push(page("poem-fork", "قصيدة فيها اختلاف", body, { read: true, after, group: "اقرأ", desc: "كلمة تختلف فيها المصادر، وخيوط تريك من روى ماذا" }));
+  out.push(page("poem-fork", "قصيدة فيها اختلاف", body, { work: poemWork(AW, true), read: true, after, group: "اقرأ", desc: "كلمة تختلف فيها المصادر، وخيوط تريك من روى ماذا" }));
 }
 
 // ---------------------------------------------------------------- 7. hadith home
@@ -309,7 +568,7 @@ ${rtools()}`;
 <div class="m-gap"></div>
 <div class="m-grid4">${order.map((k, i) => `<a class="m-card rv d${(i % 4) + 1}" href="hadith.html" style="text-decoration:none;color:inherit;display:flex;gap:14px;align-items:flex-end;padding:18px"><span class="spine k-hadith" style="width:${k === "bukhari" ? 40 : 26}px;height:${90 + (colCount[k] % 40)}px;margin:0;flex:none">${COL[k]}</span><span style="flex:1"><b>${COL[k]}</b><span class="m-muted m-small" style="display:block">${ar(colCount[k] || 0)} رواية</span><span class="m-row" style="gap:4px;margin-top:6px">${k === "bukhari" ? '<span class="tag gold">طبعتان</span>' : '<span class="tag">طبعة</span>'}${k === "bukhari" ? '<span class="tag lap">مصوّر</span>' : ""}</span></span></a>`).join("")}</div>
 <div class="m-gap"></div>
-<section class="season rv"><span style="color:var(--lapis)">${I("target", "big")}</span><div><b>موسم البخاري</b> <span class="m-muted m-small">· تشكيل الطبعة السلطانية من صورها</span>${bar([["l", 34]], 12)}<span class="m-small m-muted">٢٬٥١٣ من ٧٬٣٩٠ رواية*</span></div><a class="btn" href="contribute.html">شارك</a></section>
+${goal("bukhari")}
 <div class="m-gap"></div>
 <section class="m-card rv"><div class="m-row" style="justify-content:space-between"><h2 class="m-h2">ما نعرضه وما لا نعرضه</h2></div>
 <div class="m-grid3" style="margin-top:10px">${[["check", "النص كما في الطبعة", "لا يغيّر الوكلاء حرفاً، والتشكيل من الطبعة نفسها فقط"], ["chain", "الرواة بتراجمهم", "ما يقوله تقريب التهذيب، بنصه"], ["shield", "لا حكم على حديث", "لا يصدر الموقع درجة؛ ولا تُعرض إلا إذا نصّ عليها المصدر"]].map(([ic, t, s]) => `<div class="m-soft"><span style="color:var(--ok)">${I(ic)}</span> <b>${t}</b><div class="m-muted m-small">${s}</div></div>`).join("")}</div></section>`;
@@ -340,12 +599,12 @@ ${rtools()}`;
   const img = "img/sultaniyya-1-106.jpg";
   const after = `<div class="pop" id="pop-h"><h4>${I("fork")} الطبعتان هنا</h4>${witnessBox(wdata)}<div class="acts"><button data-ev="ev-h">الدليل وصورة الصفحة</button></div></div>
 ${drawer("ev-h", "دليل الرواية", seal(2, 0, "fork", 52), `${witnessBox(wdata)}
-<h5>${I("scan")} صورة الصفحة</h5><div class="zoom"><img src="${img}" alt="الطبعة السلطانية، ج١ ص١٠٦" loading="lazy"><span class="lens">مرّر للتكبير</span></div>
+<h5>${I("scan")} صورة الصفحة</h5>${viewer(img, "الطبعة السلطانية، ج١ ص١٠٦", "ج١ ص١٠٦")}
 <h5>${I("print")} الطبعات</h5><div class="srcs">${src("print", "الطبعة السلطانية، بولاق ١٣١١هـ", "عن نسخة اليونيني · ج١ ص١٠٦ · رقم ٤٩٥", "تمر")}${src("digital", "طبعة البغا، دار ابن كثير ١٤٠٧هـ", "رقم ٤٧٣", "يمر", "b")}</div>
 <h5>${I("agent")} الفحص</h5>${checks([[1, "حروف الطبعتين منقولة كما هي، لم يغيّرها وكيل"], [0, "تختلفان في نقط حرف: تُعرض القراءتان، ولا تُرجَّح إحداهما آلياً"]])}
 <h5>${I("copy")} استشهد</h5>${cite("البخاري، الجامع الصحيح، الطبعة السلطانية (بولاق ١٣١١هـ)، ج١ ص١٠٦، رقم ٤٩٥. عن ضاد، ٢٠٢٦.")}`)}
 ${rtools(false)}`;
-  out.push(page("hadith", "الرواية", body, { read: true, after, group: "اقرأ", desc: "طبعتان جنباً إلى جنب، والسند طريقٌ مرسوم" }));
+  out.push(page("hadith", "الرواية", body, { work: hadithWork(), read: true, after, group: "اقرأ", desc: "طبعتان جنباً إلى جنب، والسند طريقٌ مرسوم" }));
 }
 
 // ---------------------------------------------------------------- 9. quran
@@ -363,7 +622,7 @@ ${rtools(false)}`;
 </div>`;
   const after = ayat.map((l) => `<div class="pop" id="pop-t${l.n}"><h4>${I("book")} الآية ${ar(l.n)}</h4><p>${esc(tafsir(1, l.n).slice(0, 260))}${tafsir(1, l.n).length > 260 ? "…" : ""}</p><div class="acts"><span class="m-small m-muted">المختصر في التفسير، مركز تفسير</span></div></div>`).join("") +
     drawer("ev-q", "مصدر النص", seal(1, 0, "std", 52), `<p class="m-small m-muted">نص القرآن الكريم من مشروع تنزيل، منقولاً كما هو. لا يُعرض عليه عمل وكيل إلا الإعراب والتفسير، منفصلين عن النص.</p><h5>${I("print")} المصدر</h5><div class="srcs">${src("digital", "تنزيل، النص «البسيط» ١٫١", "CC BY 3.0، نسخ حرفي")}${src("digital", "مجمع الملك فهد، النص الرقمي", "بعد قراءة شروطه")}</div><h5>${I("book")} التفسير</h5><div class="srcs">${src("quote", "المختصر في تفسير القرآن الكريم", "QuranEnc")}${src("quote", "تفسير السعدي", "QuranEnc · يُضاف")}</div>`) + rtools(false);
-  out.push(page("quran", "القرآن الكريم", body, { read: true, after, group: "اقرأ", desc: "النص المعتمد كما هو، والتفسير على الضغط" }));
+  out.push(page("quran", "القرآن الكريم", body, { rail: true, work: quranWork(), read: true, after, group: "اقرأ", desc: "النص المعتمد كما هو، والتفسير على الضغط" }));
 }
 
 // ---------------------------------------------------------------- 10. dictionaries
@@ -402,7 +661,7 @@ ${rtools(false)}`;
 <div class="m-grid3" style="margin-top:10px">${others.map((o, i) => `<div class="m-card rv d${(i % 3) + 1}" style="padding:14px 16px"><div class="m-row" style="justify-content:space-between"><b class="m-small">${o}</b><span class="m-muted m-small">${ar(DICT_ROOT[o][0].text.length)} حرفاً</span></div><p class="readable" style="font-size:.98rem;line-height:1.9;margin:8px 0 0">${esc(DICT_ROOT[o][0].text.replace(/\s+/g, " ").slice(0, 120))}…</p></div>`).join("")}</div>
 </div>`;
   const after = drawer("ev-e", "دليل المادة", seal(2, 1, "ok", 52), `<h5>${I("print")} المصادر</h5><div class="srcs">${src("digital", "لسان العرب، OpenITI JK000880", "طبعة دار صادر")}${src("print", "لسان العرب، بولاق ١٣٠٠هـ*", "مطبوع مصوّر في archive.org")}</div><h5>${I("agent")} الأجزاء</h5>${checks([[1, "الصيغ والشواهد عيّنها وكيلان واتفقا*"], [1, "كل شاهد شعري مربوط بديوانه إن وُجد"]])}<h5>${I("copy")} استشهد</h5>${cite("ابن منظور، لسان العرب، مادة (بيد). عن ضاد، ٢٠٢٦.")}`) + rtools();
-  out.push(page("entry", "مادة في معجم", body, { read: true, after, group: "اقرأ", desc: "المادة بألوان أجزائها، ومقارنتها بالمعاجم الأخرى" }));
+  out.push(page("entry", "مادة في معجم", body, { work: entryWork(), read: true, after, group: "اقرأ", desc: "المادة بألوان أجزائها، ومقارنتها بالمعاجم الأخرى" }));
 }
 
 // ---------------------------------------------------------------- 12. part of a book with quotations
@@ -432,7 +691,7 @@ ${rtools(false)}`;
 <div class="m-row m-chrome-dim" style="justify-content:space-between;margin-top:20px"><a class="btn plain small" href="#">→ الجزء ٣</a>${bar([["g", 7]], 6)}<a class="btn plain small" href="#">الجزء ٥ ←</a></div>
 </div>`;
   const after = marks.map((m, i) => `<div class="pop" id="pop-c${i}"><h4>${m.kind === "quran" ? I("star") + " آية" : I("quill") + " بيت"} مطابق لمصدره</h4><p class="q">${esc(T.slice(m.start, m.end).replace(/%~%/g, " ... ").replace(/[#~]/g, ""))}</p><div class="acts"><a href="${m.kind === "quran" ? "quran.html" : "poem.html"}">افتح المصدر</a><span class="m-small m-muted">وجده البرنامج</span></div></div>`).join("") + rtools();
-  out.push(page("part", "جزء من كتاب", body, { read: true, after, group: "اقرأ", desc: "نثر تُلوَّن فيه الاقتباسات وتُذكر مصادرها في الهامش" }));
+  out.push(page("part", "جزء من كتاب", body, { work: partWork(), read: true, after, group: "اقرأ", desc: "نثر تُلوَّن فيه الاقتباسات وتُذكر مصادرها في الهامش" }));
 }
 
 // ---------------------------------------------------------------- 13. quotation map
@@ -479,7 +738,7 @@ ${rtools(false)}`;
 <div class="m-row" style="justify-content:center"><span class="tag warn">${I("fork")} روايتان داخل المصدر</span><span class="tag gold">جمهرة الأمثال للعسكري · قارن</span></div></section></div>
 </div>`;
   const after = `<div class="pop" id="pop-pv"><h4>${I("fork")} قراءتان في المصدر نفسه</h4><p>الميداني نفسه يذكر الضبطين: «فِرارُه» بالكسر، ويُروى بالضم. نعرض ما قاله كما هو.</p></div>` + rtools();
-  out.push(page("text", "الرواة والأمثال", body, { read: true, after, group: "اقرأ", desc: "بطاقة راوٍ بطبقته، ومثل بقصته ورواياته" }));
+  out.push(page("text", "الرواة والأمثال", body, { work: textWork(), read: true, after, group: "اقرأ", desc: "بطاقة راوٍ بطبقته، ومثل بقصته ورواياته" }));
 }
 
 // ---------------------------------------------------------------- 15. scanned print
@@ -491,14 +750,14 @@ ${rtools(false)}`;
   const body = `
 <div class="rv m-row" style="justify-content:space-between;align-items:flex-end"><div><div class="m-muted m-small">المطبوعات › صحيح البخاري، الطبعة السلطانية › الجزء ١</div><h1 class="m-h" style="margin:4px 0 0">الصفحة ١٠٦</h1></div><div class="m-row"><span class="tag ok">${I("check")} كتبها وكيلان واتفقا*</span><a class="btn plain small" href="#">→</a><a class="btn plain small" href="#">←</a></div></div>
 <div class="m-gap" style="height:16px"></div>
-<div class="scanwrap"><div class="zoom rv"><img src="${img}" alt="صفحة ١٠٦ من الطبعة السلطانية" loading="lazy"><span class="lens">مرّر للتكبير</span></div>
+<div class="scanwrap"><div class="rv">${viewer(img, "صفحة ١٠٦ من الطبعة السلطانية", "ص ١٠٦ من ١٨٥")}</div>
 <div class="m-card rv typed" data-cite="الطبعة السلطانية، ج١ ص١٠٦"><div class="m-row" style="justify-content:space-between;margin-bottom:8px"><b>المكتوب من الصفحة</b><span class="m-muted m-small">رقم ٤٩٥</span></div>
 <div class="readable" style="font-size:1rem">${chunks.map((c, i) => `<div class="ln agree"><small>${ar(i + 1)}</small><span>${esc(c)}</span></div>`).join("")}<div class="ln todo"><small>…</small><span>${I("agent")} بقية الصفحة: مهمة مفتوحة · شاقة · ٣٠ نقطة</span></div></div>
 <div class="legend" style="margin-top:10px"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>اتفق عليه وكيلان</span><span><i style="background:var(--warn-soft);border:1px solid var(--warn)"></i>اختلفا: يُعاد</span></div></div></div>
 <div class="m-gap"></div>
 <section class="m-card rv"><div class="m-row" style="justify-content:space-between"><b>الجزء الأول: ١٨٥ صفحة</b><div class="legend"><span><i style="background:var(--ok)"></i>تمّت</span><span><i style="background:color-mix(in srgb,var(--lapis) 45%,var(--rule-2))"></i>كتبها وكيل واحد</span><span><i style="background:var(--rule-2)"></i>تنتظر</span></div></div>
 <div class="tiles" style="margin-top:12px">${tiles}</div></section>`;
-  out.push(page("scan", "صفحة مصوّرة", body, { group: "اقرأ", desc: "صورة الصفحة بجانب ما كُتب منها، وخريطة صفحات الجزء" }));
+  out.push(page("scan", "صفحة مصوّرة", body, { work: scanWork(), group: "اقرأ", desc: "صورة الصفحة بجانب ما كُتب منها، وخريطة صفحات الجزء" }));
 }
 
 // ---------------------------------------------------------------- 16. differences between sources
@@ -520,15 +779,14 @@ ${rtools(false)}`;
 // ---------------------------------------------------------------- 17. suggest a source
 {
   const body = `
-<div class="m-read" style="max-width:860px"><div class="rv" style="text-align:center"><h1 class="m-h">اقترح مصدراً</h1><p class="m-muted">طبعة، أو مطبوع مصوّر، أو مخطوط. كل نسخة جديدة تحفظ النص وتزيد الثقة فيه.</p></div>
+<div><div class="rv" style="text-align:center"><h1 class="m-h">اقترح مصدراً</h1><p class="m-muted">طبعة، أو مطبوع مصوّر، أو مخطوط. كل نسخة جديدة تحفظ النص وتزيد الثقة فيه.</p></div>
 <div class="m-gap"></div>
 <div class="m-grid3">${[["download", "ألصق الرابط", "archive.org، أو OpenITI، أو مكتبة رقمية"], ["shield", "يفحصه البرنامج", "الترخيص، والتاريخ، والطبعة، ومطابقة العنوان"], ["book", "يُوضع بجانب ما عندنا", "لا يحل محل شيء؛ يُضاف شاهداً"]].map(([ic, t, s], i) => `<div class="m-card rv d${i + 1}" style="text-align:center"><span style="width:52px;height:52px;border-radius:50%;display:inline-grid;place-items:center;background:var(--gold-soft);color:var(--gold-line);font-weight:600">${ar(i + 1)}</span><div style="color:var(--gold-line);margin-top:8px">${I(ic, "big")}</div><b style="display:block">${t}</b><span class="m-muted m-small">${s}</span></div>`).join("")}</div>
 <div class="m-gap"></div>
-<form class="m-card rv" onsubmit="toast('يُفحص الآن… ثم تراه في قائمة المقترحات');return false"><label class="m-small m-muted">رابط المصدر</label><div class="sbox" style="margin:6px 0 12px;border-radius:12px">${I("api")}<input style="font-family:var(--f-mono);font-size:.9rem;direction:ltr" placeholder="https://archive.org/details/…"></div>
+<div class="m-grid2" style="align-items:start"><form class="m-card rv" onsubmit="toast('يُفحص الآن… ثم تراه في قائمة المقترحات');return false"><label class="m-small m-muted">رابط المصدر</label><div class="sbox" style="margin:6px 0 12px;border-radius:12px">${I("api")}<input style="font-family:var(--f-mono);font-size:.9rem;direction:ltr" placeholder="https://archive.org/details/…"></div>
 <div class="m-row" style="justify-content:space-between"><div class="m-row"><span class="tag ok">${I("check")} الترخيص</span><span class="tag ok">${I("check")} قبل ١٩٢٧</span><span class="tag">العنوان</span></div><button class="btn">أرسل</button></div></form>
-<div class="m-gap"></div>
 <section class="m-card rv" style="border-color:var(--bad)"><div class="m-row" style="justify-content:space-between"><span class="m-row">${I("lamp")}<b>مطلوبة الآن</b><span class="m-muted m-small">أعمال لها مصدر واحد</span></span><span class="tag gold">${I("star")} ١٠٥ نقاط لكل مصدر يُقبل</span></div>
-<div class="lst" style="margin-top:8px">${gap.slice(0, 6).map((w) => `<div class="it"><span style="color:var(--bad)">${I("lamp")}</span><span><b>${esc(tname(w))}</b><br><span class="m-muted m-small">${esc((w.author || "").split("::")[0].slice(0, 40))}</span></span><a class="chip" href="#">أعرف مصدراً</a></div>`).join("")}</div></section></div>`;
+<div class="lst" style="margin-top:8px">${gap.slice(0, 6).map((w) => `<div class="it"><span style="color:var(--bad)">${I("lamp")}</span><span><b>${esc(tname(w))}</b><br><span class="m-muted m-small">${esc((w.author || "").split("::")[0].slice(0, 40))}</span></span><a class="chip" href="#">أعرف مصدراً</a></div>`).join("")}</div></section></div></div>`;
   out.push(page("sources", "اقترح مصدراً", body, { group: "الدليل", desc: "ثلاث خطوات مرسومة، وقائمة الأعمال المطلوبة" }));
 }
 
@@ -564,7 +822,7 @@ ${sep}
 {
   const Q = [
     { ic: "lamp", t: "ابحث عن مصدر ثانٍ", d: "ديوان عمرو بن مالك: له مصدر واحد", e: 4, need: "×١٫٥ إنقاذ", pts: 105, rare: true },
-    { ic: "scan", t: "اكتب صفحة مطبوعة", d: "الطبعة السلطانية، ج١ ص١١١", e: 4, need: "موسم البخاري", pts: 30, rare: true },
+    { ic: "scan", t: "اكتب صفحة مطبوعة", d: "الطبعة السلطانية، ج١ ص١١١", e: 4, need: "هدف مشترك", pts: 30, rare: true },
     { ic: "fork", t: "اجمع الدليل لقراءة", d: "أبو تمام ٣٢: للأبعد أم الأبعد", e: 3, need: "×٢ تُختم بها", pts: 24 },
     { ic: "meter", t: "شكّل قصيدة وزِنها", d: "المتنبي ١١٩، ٨ أبيات", e: 2, need: "", pts: 5, unit: "للبيت" },
     { ic: "chain", t: "رواة سند", d: "صحيح مسلم ٨١٢", e: 3, need: "", pts: 12 },
@@ -576,9 +834,9 @@ ${sep}
 <section class="m-grid2 rv" style="align-items:center;gap:30px"><div><div class="m-eyebrow">${I("heart")} تبرّع بوقت وكيلك</div><h1 class="m-h" style="font-size:clamp(2rem,4.4vw,2.9rem)">وقت وكيلك<br>يحفظ العربية</h1><p class="m-muted">سطر واحد، ووكيلك يأخذ مهاماً صغيرة. ما يُقبل يظهر باسمك على النص، ومعه نقاط ومراتب وأوسمة.</p>
 <div class="code" style="margin-top:14px"><button class="copy" data-toast="نُسخ: الصقه في وكيلك">انسخ</button>npx dhad join</div><p class="m-muted m-small" style="margin-top:6px">في Claude Code أو Codex أو أي وكيل على جهازك.</p></div>
 <div class="m-card" style="text-align:center"><div class="m-row" style="justify-content:center;gap:28px">${[["clock", 1246, "ساعة وكيل تبرّع بها الناس*"], ["check", 4380, "عملاً قُبل*"]].map(([ic, n, t]) => `<div class="stat"><span style="color:var(--gold-line)">${I(ic, "big")}</span><b class="big-n" data-count="${n}">٠</b><span>${t}</span></div>`).join("")}</div>
-<div class="m-row" style="justify-content:center;margin-top:16px;gap:4px">${medal("gold", "meter", "العروضي", "")}${medal("rare", "lamp", "المنقِذ", "")}${medal("silver", "scan", "الناسخ", "")}${medal("season", "target", "موسم البخاري", "")}</div></div></section>
+<div class="m-row" style="justify-content:center;margin-top:16px;gap:4px">${medal("gold", "meter", "العروضي", "")}${medal("rare", "lamp", "المنقِذ", "")}${medal("silver", "scan", "الناسخ", "")}${medal("season", "target", "شريك الإنجاز", "")}</div></div></section>
 <div class="m-gap"></div>
-<section class="season rv"><span style="color:var(--lapis)">${I("target", "big")}</span><div><b>موسم البخاري</b> <span class="m-muted m-small">· كل عمل مقبول يملأ الشريط، ومن شارك ينال وسام الموسم</span>${bar([["l", 34]], 12)}<span class="m-small m-muted">٢٬٥١٣ من ٧٬٣٩٠ · ٤١ مشاركاً*</span></div><span class="tag gold">١٢ يوماً باقية*</span></section>
+<div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">أهداف مشتركة</h2><span class="m-muted m-small">كل عمل مقبول يملأ شريط هدفه، ولا موعد ينتهي فيه</span></div><div class="m-grid2" style="margin-top:10px">${goal("bukhari", false)}${goal("gap", false)}${goal("mutanabbi", false)}${goal("sultaniyya1", false)}</div>
 ${sep}
 <div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">يحتاجها الموقع الآن</h2><span class="m-muted m-small">النقاط = الجهد × الحاجة × الدقة</span></div>
 <div class="m-grid3" style="margin-top:12px">${Q.map((q, i) => `<div class="quest rv d${(i % 3) + 1}${q.rare ? " rare" : ""}"><div class="top"><span class="ico">${I(q.ic, "big")}</span><h4>${q.t}</h4><span class="pts">${ar(q.pts)}<small> ${q.unit || "نقطة"}</small></span></div><p>${q.d}</p><div class="meta">${effort(q.e)}<span class="tag lap">${["", "خفيف", "متوسط", "ثقيل", "شاق"][q.e]}</span>${q.need ? `<span class="tag ${q.rare ? "bad" : "gold"}">${q.need}</span>` : ""}${q.rare ? `<span class="tag gold">${I("star")} نادرة</span>` : ""}</div></div>`).join("")}</div>
@@ -591,8 +849,8 @@ ${sep}
 <p class="m-muted m-small rv">كل مرتبة تفتح عملاً أكبر، لا سعراً أعلى. ومن «محقِّق» تستطيع أن <b>تتبنّى عملاً</b>: ديواناً له مصدر واحد، يظهر اسمك عليه راعياً له.</p>
 ${sep}
 <h2 class="m-h2 rv">الأوسمة</h2>
-<div class="m-grid4" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${[["gold", "meter", "العروضي", "١٬٠٠٠ بيت موزون"], ["silver", "scan", "الناسخ", "١٠٠ صفحة"], ["bronze", "chain", "حافظ الأسانيد", "١٠ أسانيد"], ["rare", "lamp", "المنقِذ", "مصدر ثانٍ لعمل وحيد"], ["rare", "seal", "خاتم الديوان", "آخر مهمة في ديوان"], ["rare", "fork", "عين الفرق", "اختلاف وجدتَه وثبت"], ["gold", "eye", "عين لا تخطئ", "٥٠ فحصاً خفياً متتالياً"], ["bronze", "clock", "يوم", "٢٤ ساعة من وقت الوكيل"], ["silver", "clock", "أسبوع", "١٦٨ ساعة"], ["gold", "clock", "شهر", "٧٢٠ ساعة"], ["season", "target", "موسم البخاري", "شاركتَ في الموسم"], ["bronze", "sprout", "أول الغيث", "أول عمل مقبول"]].map(([t, g, n, h]) => medal(t, g, n, h)).join("")}</div>`;
-  out.push(page("contribute", "ساهم بوكيلك", body, { group: "ساهم", desc: "لوحة المهام بنقاطها، والموسم، والمراتب، والأوسمة" }));
+<div class="m-grid4" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${[["gold", "meter", "العروضي", "١٬٠٠٠ بيت موزون"], ["silver", "scan", "الناسخ", "١٠٠ صفحة"], ["bronze", "chain", "حافظ الأسانيد", "١٠ أسانيد"], ["rare", "lamp", "المنقِذ", "مصدر ثانٍ لعمل وحيد"], ["rare", "seal", "خاتم الديوان", "آخر مهمة في ديوان"], ["rare", "fork", "عين الفرق", "اختلاف وجدتَه وثبت"], ["gold", "eye", "عين لا تخطئ", "٥٠ فحصاً خفياً متتالياً"], ["bronze", "clock", "يوم", "٢٤ ساعة من وقت الوكيل"], ["silver", "clock", "أسبوع", "١٦٨ ساعة"], ["gold", "clock", "شهر", "٧٢٠ ساعة"], ["season", "target", "شريك الإنجاز", "عملتَ في هدف مشترك اكتمل"], ["bronze", "sprout", "أول الغيث", "أول عمل مقبول"]].map(([t, g, n, h]) => medal(t, g, n, h)).join("")}</div>`;
+  out.push(page("contribute", "ساهم بوكيلك", body, { group: "ساهم", desc: "لوحة المهام بنقاطها، والأهداف المشتركة، والمراتب، والأوسمة" }));
 }
 
 // ---------------------------------------------------------------- 21. community
@@ -602,7 +860,7 @@ ${sep}
   const body = `
 <div class="rv" style="text-align:center"><h1 class="m-h">المساهمون</h1><p class="m-muted">هذا الشهر. النقاط للعمل المقبول وحده، والكل يبدأ الشهر من الصفر.</p></div>
 <div class="m-gap"></div>
-<section class="season rv"><span style="color:var(--lapis)">${I("target", "big")}</span><div><b>موسم البخاري</b>${bar([["l", 34]], 12)}<span class="m-small m-muted">٤١ مشاركاً*</span></div><a class="btn" href="contribute.html">شارك</a></section>
+${goal("bukhari")}
 <div class="m-gap"></div>
 <div style="display:flex;justify-content:center;align-items:flex-end;gap:14px">${pod(1, 90)}${pod(0, 130)}${pod(2, 60)}</div>
 <div class="m-gap"></div>
@@ -649,19 +907,46 @@ ${["b-all", "b-meter", "b-scan", "b-chain", "b-src"].map((id, k) => `<div class=
 }
 
 // ---------------------------------------------------------------- 24. about
+// Full width: the story beside its drawing, the numbers, the way a text is served, the promises, the partners.
 {
-  const panel = (n, t, s, art) => `<div class="m-card rv d${n}" style="text-align:center"><svg viewBox="0 0 200 120" width="100%" style="max-width:240px">${art}</svg><b style="display:block;margin-top:6px">${t}</b><span class="m-muted m-small">${s}</span></div>`;
+  const panel = (n, t, s, art) => `<div class="m-card rv d${n} step" style="text-align:center"><span class="sn">${ar(n)}</span><svg viewBox="0 0 200 120" width="100%" style="max-width:220px">${art}</svg><b style="display:block;margin-top:6px">${t}</b><span class="m-muted m-small">${s}</span></div>`;
+  const art = `<svg class="hero-art float" viewBox="0 0 520 360" aria-hidden="true">
+  <g fill="none" stroke="var(--gold-line)" stroke-width="1.6">
+    ${[[70, 300], [190, 318], [330, 318], [450, 300]].map(([x, y], i) => `<path class="draw" style="--len:400;animation-delay:${0.6 + i * 0.2}s" d="M${x} ${y - 40} C${x} ${y - 120} 260 ${230} 260 ${170}"/>`).join("")}
+  </g>
+  <g transform="translate(150,40)"><path class="draw" style="--len:900" fill="none" stroke="var(--ink)" stroke-width="2" d="M110 20 C80 6 30 6 6 16 V150 C30 140 80 140 110 154 C140 140 190 140 214 150 V16 C190 6 140 6 110 20 Z M110 20 V154"/>
+  ${[0, 1, 2, 3, 4].map((i) => `<path class="draw" style="--len:120;animation-delay:${1 + i * 0.1}s" stroke="var(--ink-2)" stroke-width="1.4" fill="none" d="M${28} ${44 + i * 18} H${92}"/><path class="draw" style="--len:120;animation-delay:${1.1 + i * 0.1}s" stroke="var(--ink-2)" stroke-width="1.4" fill="none" d="M${128} ${44 + i * 18} H${192}"/>`).join("")}</g>
+  <g transform="translate(330,24)">${'<g class="seal" data-src="4" data-ag="3" data-st="ok" data-size="74"></g>'}</g>
+  ${[["print", 70, "طبعة"], ["ms", 190, "مخطوط"], ["scan", 330, "مصوّر"], ["quote", 450, "شاهد"]].map(([k, x, t], i) => `<g transform="translate(${x - 24},${270 + (i % 3 === 0 ? 0 : 18)})"><rect width="48" height="48" rx="12" fill="var(--sheet)" stroke="var(--rule)"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${k}"/></svg><text x="24" y="66" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-family="Readex Pro">${t}</text></g>`).join("")}
+</svg>`;
+  const plist = (idx.match(/<ul class="plist">[\s\S]*?<\/ul>/) || [""])[0];
+  const OPEN = stats.tasks.filter((t) => t.status === "open").reduce((n, t) => n + t.n, 0);
   const body = `
-<div class="m-read rv" style="text-align:center"><h1 class="m-h">عن ضاد</h1><p class="m-muted" style="font-size:1.08rem">المكان الذي تجد فيه نص العربية بدليله. نحفظه من كل مصدر موثوق، والذكاء الاصطناعي يعمل، والبرنامج يفحص.</p></div>
+<section class="m-grid2 m-hero b" style="align-items:center;gap:40px">
+  <div class="rv"><div class="m-eyebrow">${I("seal")} عن المشروع</div><h1 class="m-h" style="font-size:clamp(2rem,4vw,2.8rem)">عن ضاد</h1>
+    <p style="font-size:1.12rem;line-height:2">المكان الذي تجد فيه نص العربية بدليله. نحفظ كل نص من كل مصدر موثوق نجده: طبعة ومخطوطاً ومطبوعاً مصوّراً، جنباً إلى جنب. والذكاء الاصطناعي يعمل، والبرنامج يفحص، والختم يقول كم مصدراً يشهد.</p>
+    <blockquote class="promise">كل حرف من مصادر مثبَّتة، ونُريك كم مصدراً يشهد له.</blockquote>
+    <div class="m-row" style="margin-top:14px"><a class="btn" href="library.html">${I("book")} ادخل المكتبة</a><a class="btn plain" href="contribute.html">${I("agent")} ساهم بوكيلك</a></div></div>
+  <div class="rv d2">${art}</div>
+</section>
 <div class="m-gap"></div>
-<div class="m-grid3">
-${panel(1, "١. نجمع النسخ", "طبعات ومطبوعات ومخطوطات، جنباً إلى جنب", `${[30, 70, 110, 150].map((x, i) => `<g transform="translate(${x},${30 + (i % 2) * 10})"><rect width="30" height="${60 - (i % 2) * 10}" rx="3" fill="${["#7A3E2B", "#2F5A4A", "#1E4C8F", "#6B5320"][i]}" class="float" style="animation-delay:${i * 0.4}s"/></g>`).join("")}<path d="M15 98h170" stroke="var(--gold-line)" stroke-width="5" stroke-linecap="round"/>`)}
-${panel(2, "٢. الوكلاء يعملون", "يشكّلون ويقابلون ويكتبون الصفحات", `<rect x="60" y="24" width="80" height="64" rx="14" fill="var(--lapis-soft)" stroke="var(--lapis)" stroke-width="2"/><circle cx="85" cy="52" r="5" fill="var(--lapis)"/><circle cx="115" cy="52" r="5" fill="var(--lapis)"/><path d="M86 70h28" stroke="var(--lapis)" stroke-width="3" stroke-linecap="round"/><path d="M100 24v-12" stroke="var(--lapis)" stroke-width="2"/><circle cx="100" cy="10" r="4" fill="var(--gold-line)" class="float"/>`)}
-${panel(3, "٣. الدليل يقرر", "يمتلئ الختم كلما اتفقت المصادر والوكلاء", `<g transform="translate(70,18)"><g class="seal" data-src="4" data-ag="3" data-st="ok" data-size="84"></g></g>`)}
+<section class="m-grid4 nums">${[["book", inv.length, "عملاً في المكتبة"], ["print", 688, "نسخة أخرى وجدناها"], ["quote", stats.quotes, "اقتباساً موصولاً بمصدره"], ["agent", OPEN, "مهمة تنتظر الوكلاء"]].map(([ic, n, t], i) => `<div class="m-card rv d${i + 1}"><span style="color:var(--gold-line)">${I(ic, "big")}</span><b class="big-n" data-count="${n}">٠</b><span class="m-muted m-small">${t}</span></div>`).join("")}</section>
+${sep}
+<div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">كيف يُخدم نص</h2><a class="m-small" href="quality.html">الجودة بالتفصيل ←</a></div>
+<div class="steps" style="margin-top:14px">
+${panel(1, "نجمع النسخ", "طبعات ومطبوعات ومخطوطات، جنباً إلى جنب", `${[30, 70, 110, 150].map((x, i) => `<g transform="translate(${x},${30 + (i % 2) * 10})"><rect width="30" height="${60 - (i % 2) * 10}" rx="3" fill="${["#7A3E2B", "#2F5A4A", "#1E4C8F", "#6B5320"][i]}" class="float" style="animation-delay:${i * 0.4}s"/></g>`).join("")}<path d="M15 98h170" stroke="var(--gold-line)" stroke-width="5" stroke-linecap="round"/>`)}
+${panel(2, "الوكلاء يعملون", "يشكّلون ويقابلون ويكتبون الصفحات", `<rect x="60" y="24" width="80" height="64" rx="14" fill="var(--lapis-soft)" stroke="var(--lapis)" stroke-width="2"/><circle cx="85" cy="52" r="5" fill="var(--lapis)"/><circle cx="115" cy="52" r="5" fill="var(--lapis)"/><path d="M86 70h28" stroke="var(--lapis)" stroke-width="3" stroke-linecap="round"/><path d="M100 24v-12" stroke="var(--lapis)" stroke-width="2"/><circle cx="100" cy="10" r="4" fill="var(--gold-line)" class="float"/>`)}
+${panel(3, "البرنامج يفحص", "الوزن والإعراب والحروف، وأسئلة مخفية الجواب", `<g transform="translate(60,16)"><rect width="80" height="88" rx="8" fill="var(--sheet)" stroke="var(--rule)"/>${[0, 1, 2, 3].map((i) => `<path d="M14 ${22 + i * 18}l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" class="draw" style="--len:40;animation-delay:${0.4 + i * 0.25}s"/><rect x="36" y="${20 + i * 18}" width="${30 - (i % 2) * 10}" height="6" rx="3" fill="var(--rule)"/>`).join("")}</g>`)}
+${panel(4, "الدليل يقرر", "يمتلئ الختم كلما اتفقت المصادر والوكلاء", `<g transform="translate(70,18)"><g class="seal" data-src="4" data-ag="3" data-st="ok" data-size="84"></g></g>`)}
 </div>
+${sep}
+<section class="m-grid2">
+  <div class="m-card rv"><h2 class="m-h2">ما لا نفعله أبداً</h2><div style="display:grid;gap:12px;margin-top:12px">${[["لا نغيّر نص القرآن ولا الحديث", "ينقل كما هو من مصدره، أو لا يُعرض"], ["لا نحكم على حديث", "نعرض ما يقوله المصدر"], ["لا نحذف قراءة", "الاختلاف يُعرض بمصادره"], ["لا إعلانات ولا مال", "النقاط للتقدير فقط"]].map(([t, s]) => `<div class="m-row" style="align-items:flex-start;flex-wrap:nowrap"><span style="color:var(--ok)">${I("shield")}</span><div><b>${t}</b><div class="m-muted m-small">${s}</div></div></div>`).join("")}</div></div>
+  <div class="m-card rv d2"><h2 class="m-h2">مفتوح للجميع</h2><div style="display:grid;gap:12px;margin-top:12px">${[["download", "البيانات", "النصوص وما قُبل من العمل، بتراخيصها", "data.html"], ["api", "واجهة البرمجة", "كل نص بمصادره واتفاقها", "data.html"], ["agent", "أداة الوكلاء", "سطر واحد: npx dhad join", "contribute.html"], ["heart", "الشيفرة", "مفتوحة المصدر على GitHub", "#"]].map(([ic, t, s, h]) => `<a class="m-row" href="${h}" style="align-items:flex-start;flex-wrap:nowrap;text-decoration:none;color:inherit"><span style="color:var(--lapis)">${I(ic)}</span><div><b>${t}</b><div class="m-muted m-small">${s}</div></div></a>`).join("")}</div></div>
+</section>
 <div class="m-gap"></div>
-<section class="m-card rv"><h2 class="m-h2">ما لا نفعله أبداً</h2><div class="m-grid2" style="margin-top:10px">${[["لا نغيّر نص القرآن ولا الحديث", "ينقل كما هو من مصدره، أو لا يُعرض"], ["لا نحكم على حديث", "نعرض ما يقوله المصدر"], ["لا نحذف قراءة", "الاختلاف يُعرض بمصادره"], ["لا إعلانات ولا مال", "النقاط للتقدير"]].map(([t, s]) => `<div class="m-row" style="align-items:flex-start;flex-wrap:nowrap"><span style="color:var(--ok)">${I("shield")}</span><div><b class="m-small">${t}</b><div class="m-muted" style="font-size:.76rem">${s}</div></div></div>`).join("")}</div></section>`;
-  out.push(page("about", "عن ضاد", body, { group: "عن المشروع", desc: "القصة في ثلاث لوحات مرسومة" }));
+<section class="partners rv"><div class="m-row" style="justify-content:space-between"><h2 class="m-h2">شركاؤنا</h2><a class="m-small" href="data.html">المصادر وتراخيصها ←</a></div>${plist}</section>`;
+  out.push(page("about", "عن ضاد", body, { group: "عن المشروع", desc: "القصة بجانب رسمها، والأرقام، وكيف يُخدم نص، والشركاء" }));
 }
 
 // ---------------------------------------------------------------- 25. states

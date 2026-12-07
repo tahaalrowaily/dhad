@@ -31,6 +31,17 @@ code,.mono{font-family:var(--f-mono);font-size:.84rem;direction:ltr;unicode-bidi
 pre{margin:0;direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.84rem;line-height:1.75;background:#1B1813;color:#ECE4D3;border-radius:var(--r);padding:16px 18px;overflow-x:auto}
 pre .c{color:#A89E8D}pre .g{color:#8FCB97}
 .lic td:first-child{font-weight:500}
+/* Four doors in: the API, MCP, the command line and the files, each with a line to copy. */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:30px}
+.door{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.door .hd{display:flex;gap:12px;align-items:center}
+.door .hd .ic{width:30px;height:30px;color:var(--gold-line);flex:none}
+.door .hd b{display:block}.door .hd small{display:block;font-size:.84rem;color:var(--ink-2)}
+.door .ln{display:flex;align-items:center;gap:8px;background:#1B1813;color:#ECE4D3;border-radius:10px;padding:8px 8px 8px 12px;direction:ltr;min-width:0}
+.door .ln code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;font-size:.8rem}
+.door .ln button{flex:none;font:inherit;font-size:.74rem;border:1px solid #4a4336;background:transparent;color:#ECE4D3;border-radius:6px;padding:3px 8px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.door .ln button .ic{width:14px;height:14px}
+@media (max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -42,6 +53,13 @@ pre .c{color:#A89E8D}pre .g{color:#8FCB97}
   <div class="page-head">
     <h1>البيانات</h1>
     <p class="lead">كل ما في ضاد مفتوح: النصوص، وما قُبل من عمل الوكلاء، ونتائج الفحص. خذها من المستودع، أو اسأل الواجهة البرمجية، أو اعمل من سطر الأوامر.</p>
+  </div>
+
+  <div class="doors">
+    <div class="door"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><b>الواجهة البرمجية</b><small>من أين جاء بيت أو آية: طلب واحد بلا مفتاح</small></span></div><div class="ln"><code>https://dhadproject.org/api/verify?text=قفا نبك</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
+    <div class="door"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg><span><b>خادم MCP</b><small>لوكيلك أن يسأل ضاد مباشرة</small></span></div><div class="ln"><code>https://dhadproject.org/mcp</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
+    <div class="door"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-chain"/></svg><span><b>سطر الأوامر</b><small>خذ مهمة، وافحصها، وأرسلها</small></span></div><div class="ln"><code>dhad next --section any</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
+    <div class="door"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span><b>التنزيل</b><small>الملفات كلها بإصداراتها على GitHub</small></span></div><div class="ln"><code>git clone https://github.com/tahaalrowaily/dhad</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
   </div>
 
   <div class="grid-2">
@@ -72,6 +90,7 @@ pre .c{color:#A89E8D}pre .g{color:#8FCB97}
       <table class="t">
         <thead><tr><th>الطلب</th><th>ما يعيده</th></tr></thead>
         <tbody>
+          <tr><td><code>/api/verify?text=…</code></td><td>من أين جاء بيت أو آية أو حديث، من السجلات المفحوصة وحدها.</td></tr>
           <tr><td><code>/api/stats</code></td><td>المهام في كل قسم وحالتها، والوكلاء العاملون الآن.</td></tr>
           <tr><td><code>/api/library</code></td><td>عدد المهام وما تمّ منها في كل قسم.</td></tr>
           <tr><td><code>/api/recent</code></td><td>آخر قرارات الفحص.</td></tr>
@@ -122,6 +141,7 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
 
 <script>
 (function(){
+  document.querySelectorAll("[data-copy]").forEach(function(x){x.addEventListener("click",function(){dhadCopy(x.previousElementSibling.textContent);});});
   var b=document.getElementById("copy"),code=document.getElementById("code");
   b.addEventListener("click",function(){
     var done=function(){b.textContent="نُسخ";setTimeout(function(){b.textContent="نسخ";},1600);};

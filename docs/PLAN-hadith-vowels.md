@@ -1,6 +1,6 @@
 # Plan: vowelled hadith texts, then parsing (إعراب) for every narration
 
-Status (2026-12-07): **planned, nothing built.** The owner asked that every narration have all the work agents can do.
+Status (2026-12-07): **V0 done (research), nothing built.** Findings: `SOURCES-REVIEW.md`. The owner asked that every narration have all the work agents can do.
 Chains, names, figures of speech and rare words are seeded (248,536 tasks, `tools/hadith-tasks.ts`). Parsing is
 the one kind missing, because its checker reads each word's case from its vowels, and the hadith texts have none.
 
@@ -41,6 +41,18 @@ vowelled it, the licence, the format and its coverage. Candidates to check:
   as theirs, with credit, on the narrations they cover, but it isn't enough for parsing.
 
 **Done when:** a short table of sources with licence and coverage per collection, and the owner picks which to use.
+
+**Found (2026-12-07, details in `SOURCES-REVIEW.md`):**
+
+- No OpenITI version of the eight works carries vowels (30 Sunni versions measured).
+- The most trusted vowelled source is the **Sultaniyya al-Bukhari** (Bulaq 1311–1313 AH, from al-Yunini's
+  manuscript). It's public domain, and its scans are on archive.org (two volumes already in our scans). Its
+  vowelling is **selective**: hard words and names carry vowels, and most words carry none. Agents would type it
+  from the page images like any scanned book, two owners agreeing, so every vowel is the print's.
+- The only **full** vowelling of all eight is Islam Ware's «9 books» database. It's copyrighted by Islam Ware: the
+  open licences on the GitHub copies weren't given by them. It names no printed edition for its vowels.
+- Everything else is out: copied from sites that don't allow reuse (fawazahmed0/hadith-api), vowelled by
+  volunteers with no edition (Tashkeela), or unvowelled with no edition (Wikisource).
 **Owner decision:** which sources. If no usable source exists for a collection, it gets no parsing, and its page
 says so.
 
@@ -80,3 +92,8 @@ says so.
 2. If only some collections have a usable vowelled edition, should they go first (likely al-Bukhari and Muslim),
    with the rest waiting?
 3. Should HadeethEnc's partial vowels be shown now, credited, on the 3,574 narrations they cover, before any parsing?
+4. **Bukhari first, from the Sultaniyya?** Swap Bukhari's letters to the Sultaniyya text (OpenITI Shamela0001681,
+   al-Nasir's copy of it). Type its vowels from the scans, about 2,500 pages, as scan tasks. Then show the
+   narrations with the print's own vowels. Parsing would then check only the words whose case the print shows.
+5. **Ask Islam Ware for permission?** It's the only full vowelling of all eight. If the owner wants full parsing
+   everywhere, this is the one source, with its vowels shown as «تشكيل موسوعة Islam Ware», not as an edition's.

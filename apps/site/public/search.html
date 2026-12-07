@@ -48,7 +48,41 @@
 .wait{color:var(--ink-2);font-size:.92rem}
 mark{background:var(--gold-soft);color:inherit;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:560px){.sform{flex-direction:column}.sform button{padding:10px}}
+/* What was found, by kind; a chip shows one kind only. */
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.rtabs:empty{display:none}
+.rtabs button{font:inherit;font-size:.88rem;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.rtabs button .n{font-size:.76rem;color:var(--ink-2)}
+.rtabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+.rtabs button[aria-pressed="true"] .n{color:var(--sheet);opacity:.85}
+.block[hidden]{display:none}
+/* A verse or a verse of the Quran, found in its source. */
+.src{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;display:grid;gap:12px}
+.src+.src{margin-top:10px}
+.src .eb{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--ink-2)}
+.src .eb .k{display:inline-flex;gap:6px;align-items:center;color:var(--gold);font-weight:500}
+.src .eb .ic{width:18px;height:18px}
+.src .txt{font-family:var(--f-display);font-size:1.4rem;line-height:2;text-align:center;overflow-wrap:anywhere}
+.src .txt .h{display:block}
+.src .txt em{font-style:normal;background:var(--gold-soft);border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 var(--gold-line)}
+.src .txt.q{text-align:start;font-size:1.3rem}
+.src .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.src .acts .muted{font-size:.84rem}
+.src .acts .chip{font-size:.82rem}
+/* A word: its root's letters as tiles, then each dictionary's entry. */
+.wordhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tiles{display:flex;gap:8px;direction:rtl}
+.tiles span{width:52px;height:52px;display:grid;place-items:center;font-family:var(--f-display);font-size:1.8rem;background:var(--sheet);border:1px solid var(--gold-line);border-radius:12px;box-shadow:0 5px 0 var(--gold-soft)}
+.wordhead p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.8;flex:1;min-width:200px}
+.dicts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hit .v{overflow-wrap:anywhere}
+/* Nothing found. */
+.empty-s{text-align:center;padding:28px 18px;background:var(--sheet);border:1px dashed var(--rule);border-radius:var(--r)}
+.empty-s svg{display:block;margin:0 auto 6px}
+.empty-s h3{font-size:1.1rem;margin:0 0 6px}
+.empty-s p{margin:0 auto;max-width:34em;color:var(--ink-2);font-size:.92rem;line-height:1.85}
+.empty-s .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media (max-width:560px){.sform{flex-direction:column}.sform button{padding:10px}.src{padding:16px}.src .txt{font-size:1.2rem}.tiles span{width:44px;height:44px;font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -73,6 +107,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
       <a href="?q=لسان العرب">كتاب: لسان العرب</a>
     </div>
   </div>
+  <div class="rtabs" id="tabs" role="group" aria-label="نوع النتيجة"></div>
   <div class="results" id="out" aria-live="polite"></div>
   <p class="note" style="margin-top:28px">يبحث في القرآن الكريم (نص مشروع تنزيل كما هو)، وأبيات دواوين المكتبة، ومعاجمها، وفهرس كتبها. لا تولّد الصفحة أي نص: تعرض المحفوظ ومصدره فقط. وإن لم يُعثر على نص فهذا لا يعني أنه غير موجود، بل أنه ليس في المصادر المدرجة حتى الآن.</p>
 </main>
@@ -93,10 +128,27 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
   var UNIT={poem:"قصيدة",part:"جزءاً",entry:"مادة",proverb:"مثلاً",narrator:"راوياً",page:"صفحة"};
   function died(w){return w.died==null?(w.printed?"طُبع "+ar(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+ar(w.died)+" هـ";}
 
-  function block(id,title,inner){var el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="block";el.id=id;out.appendChild(el);}el.innerHTML='<h2>'+title+'</h2>'+inner;}
+  var NAMES={"b-src":"مصدر النص","b-dict":"المعاجم","b-lib":"المكتبة"},counts={},only="";
+  function block(id,title,inner,n){var el=document.getElementById(id);if(!el){el=document.createElement("section");el.className="block";el.id=id;out.appendChild(el);}el.innerHTML='<h2>'+title+'</h2>'+inner;
+    if(n!==undefined){counts[id]=n;tabs();}el.hidden=!!only&&only!==id;}
+  // The chips over the results: all, or one kind, each with how many it found.
+  function tabs(){var ids=Object.keys(counts).filter(function(k){return counts[k]>0;}),t=document.getElementById("tabs");
+    if(ids.length<2){t.innerHTML="";only="";[].forEach.call(out.children,function(b){b.hidden=false;});return;}
+    t.innerHTML='<button type="button" data-t="" aria-pressed="'+(!only)+'">الكل</button>'+ids.map(function(k){return '<button type="button" data-t="'+k+'" aria-pressed="'+(only===k)+'">'+NAMES[k]+' <span class="n">'+ar(counts[k])+'</span></button>';}).join("");
+    t.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){only=b.getAttribute("data-t");[].forEach.call(out.children,function(x){x.hidden=!!only&&x.id!==only;});tabs();});});}
+  // The searched words lit up where they run together in what was found, compared without vowels; the halves of a
+  // verse are lit as one line. Returns one string per half.
+  function lit(text,q){var want=fold(q).replace(/[^ء-ي\s]/g," ").split(/\s+/).filter(Boolean),halves=String(text).split(" … ");
+    var toks=halves.map(function(h){return h.split(/(\s+)/);}),words=[];
+    toks.forEach(function(t,hi){t.forEach(function(w,i){if(/\S/.test(w))words.push({h:hi,i:i,k:fold(w).replace(/[^ء-ي]/g,"")});});});
+    var on={};for(var i=0;i+want.length<=words.length&&want.length;i++){var ok=true;for(var k=0;k<want.length;k++)if(words[i+k].k!==want[k]){ok=false;break;}
+      if(ok){for(k=0;k<want.length;k++)on[words[i+k].h+":"+words[i+k].i]=1;break;}}
+    return toks.map(function(t,hi){return t.map(function(w,i){return on[hi+":"+i]?'<em>'+esc(w)+'</em>':esc(w);}).join("").replace(/<\/em>(\s+)<em>/g,"$1");});}
+  var SURAS=null;function suras(){if(!SURAS)SURAS=fetch("/data/suras.json").then(function(r){return r.json();}).catch(function(){return [];});return SURAS;}
+  var NONE='<svg viewBox="0 0 120 90" width="132" aria-hidden="true"><rect x="22" y="8" width="56" height="72" rx="6" fill="var(--paper)" stroke="var(--rule)"/><path d="M32 24h36M32 34h28M32 44h32" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="56" r="17" fill="none" stroke="var(--gold-line)" stroke-width="3"/><path d="M90 68l14 14" stroke="var(--gold-line)" stroke-width="4" stroke-linecap="round"/></svg>';
 
   function run(q){
-    q=q.trim();out.innerHTML="";
+    q=q.trim();out.innerHTML="";counts={};only="";tabs();
     if(!q)return;
     document.title="«"+q+"» | ابحث في ضاد";
     var n=fold(q).replace(/[^ء-ي\s]/g," ").trim().split(/\s+/).filter(Boolean).length;
@@ -107,24 +159,36 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
 
     works().then(function(all){
       var ws=words(q),hits=ws.length?all.filter(function(w){var h=fold(w.title+" "+w.author);return ws.every(function(x){return h.indexOf(x)>=0;});}):[];
-      block("b-lib","في المكتبة <small>"+(hits.length?ar(hits.length)+" عملاً":"")+"</small>",hits.length?'<ul class="wlist">'+hits.slice(0,12).map(function(w){
-        return '<li><a href="'+esc(w.href)+'"><span><b>'+esc(w.title)+'</b> <small>'+esc(w.author)+(died(w)?"، "+died(w):"")+'</small></span><small>'+ar(w.size)+" "+(UNIT[w.unit]||"")+'</small></a></li>';}).join("")+'</ul>'+(hits.length>12?'<p class="note" style="margin-top:8px"><a href="/library.html?q='+encodeURIComponent(q)+'">كل الأعمال في المكتبة</a></p>':""):'<p class="none">لا كتاب ولا ديوان بهذا الاسم في المكتبة.</p>');
+      block("b-lib","في المكتبة <small>"+(hits.length?dhadCount(hits.length,["عمل واحد","عملان","أعمال","عملاً"]):"")+"</small>",hits.length?'<ul class="wlist">'+hits.slice(0,12).map(function(w){
+        return '<li><a href="'+esc(w.href)+'"><span><b>'+esc(w.title)+'</b> <small>'+esc(w.author)+(died(w)?"، "+died(w):"")+'</small></span><small>'+ar(w.size)+" "+(UNIT[w.unit]||"")+'</small></a></li>';}).join("")+'</ul>'+(hits.length>12?'<p class="note" style="margin-top:8px"><a href="/library.html?q='+encodeURIComponent(q)+'">كل الأعمال في المكتبة</a></p>':""):'<p class="none">لا كتاب ولا ديوان بهذا الاسم في المكتبة.</p>',hits.length);
     });
 
     if(n>=3){
-      fetch("/api/verify?text="+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){
-        if(!d.found){block("b-src","مصدر النص",'<p class="none">لم يُعثر عليه في أي مصدر مدرج. هذا لا يعني أنه غير موجود، بل أنه ليس في المصادر التي جرى التحقق منها حتى الآن. <a href="/sources.html">اقترح مصدراً</a></p>');return;}
-        block("b-src","مصدر النص <small>"+ar(d.matches.length)+"</small>",'<div class="found">'+d.matches.map(function(m){
+      Promise.all([fetch("/api/verify?text="+encodeURIComponent(q)).then(function(r){return r.json();}),suras()]).then(function(res){var d=res[0],su=res[1];
+        if(!d.found){block("b-src","مصدر النص",'<div class="empty-s">'+NONE+'<h3>لم نجده في مصادرنا بعد</h3><p>ليس في المصادر المدرجة اليوم، وهذا لا يعني أنه غير موجود. إن كان عندك ديوان أو كتاب فيه هذا النص، دلّنا عليه.</p><div class="row"><a class="btn" href="/sources.html">اقترح مصدراً</a>'+(q.split(/\s+/).length>4?'<a class="btn plain" href="?q='+encodeURIComponent(q.split(/\s+/).slice(0,4).join(" "))+'">ابحث بأول أربع كلمات</a>':'')+'</div></div>',0);return;}
+        var firstPoem=null;
+        block("b-src","مصدر النص <small>"+dhadCount(d.matches.length,["موضع واحد","موضعان","مواضع","موضعاً"])+"</small>",d.matches.map(function(m,i){
           var quran=m.kind==="quran";
-          var link=quran?'<a href="https://tanzil.net/#'+esc(m.id.slice(6))+'" rel="noopener">الآية في مشروع تنزيل</a>':'<a href="/poem.html?id='+encodeURIComponent(m.id.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+'">القصيدة كاملة</a>';
-          return '<div class="in"><span class="ok">✓ '+(quran?"في القرآن الكريم":"في مصدر موثّق")+'</span><div class="v" style="font-family:var(--f-display);font-size:1.4rem;line-height:1.9">'+(quran?"﴿"+esc(m.display)+"﴾":esc(m.display))+'</div><div class="meta" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2)"><span>'+esc(quran?"القرآن الكريم، نص تنزيل":m.source.split("(")[0].trim())+'</span>'+link+'</div></div>';}).join("")+'</div>');
+          if(quran){var sv=m.id.slice(6).split(":"),sn=+sv[0],an=+sv[1],sura=(su||[]).filter(function(x){return x.n===sn;})[0];
+            return '<article class="src"><div class="eb"><span class="k">'+dhadIcon("star")+' القرآن الكريم، سورة '+esc(sura?sura.name:ar(sn))+'، الآية '+ar(an)+'</span><span class="u-tag ok">'+dhadIcon("lock")+' نص تنزيل كما هو</span></div>'+
+              '<div class="txt q">﴿'+lit(m.display,q).join(" … ")+'﴾</div><div class="acts"><a class="btn small" href="/quran.html?s='+sn+'#v'+an+'">افتح السورة عند الآية</a><span class="muted">والتفسير والإعراب بجانبها</span></div></article>';}
+          var mm=/^poem\/(.+?)\/(p\d+)(?:#(\d+))?$/.exec(m.id)||[],pid="meter/"+mm[1]+"/"+mm[2],line=+mm[3]||0,src=m.source.split("(")[0].trim();
+          if(!firstPoem)firstPoem={id:pid,i:i};
+          return '<article class="src" id="m'+i+'"><div class="eb"><span class="k">'+dhadIcon("meter")+' '+esc(src)+'، القصيدة '+ar(+String(mm[2]||"").slice(1))+(line?'، البيت '+ar(line):'')+'</span><span class="u-tag ok">'+dhadIcon("check")+' في مصدر موثّق</span></div>'+
+            '<div class="txt">'+lit(m.display,q).map(function(h){return '<span class="h">'+h+'</span>';}).join("")+'</div>'+
+            '<div class="acts"><a class="btn small" href="/poem.html?id='+encodeURIComponent(pid)+(line?'#b'+line:'')+'">افتح القصيدة</a><span class="more-'+i+'"></span></div></article>';}).join(""),d.matches.length);
+        // The poem's meter, and the dictionaries that quote it, for the first verse found.
+        if(firstPoem)fetch("/api/poem/"+encodeURIComponent(firstPoem.id)).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;var el=out.querySelector(".more-"+firstPoem.i);if(!el)return;
+          el.innerHTML=(p.meter_ar?'<span class="u-tag gold">'+dhadIcon("meter")+' '+esc(p.meter_ar)+'</span> ':'')+(p.quoted_in||[]).slice(0,4).map(function(x){return '<a class="chip" href="/entry.html?id='+encodeURIComponent(x.entry)+'">'+dhadIcon("quote")+' '+esc(x.dictionary||"معجم")+'، مادة '+esc(x.root)+'</a>';}).join(" ");}).catch(function(){});
       }).catch(function(){block("b-src","مصدر النص",'<p class="none">تعذّر الوصول إلى الخادم. حاول مرة أخرى بعد قليل.</p>');});
     } else if(n){
       fetch("/api/lookup?word="+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){
-        if(!d.entries||!d.entries.length){block("b-dict","في المعاجم",'<p class="none">لم نجد «'+esc(q)+'» في المعاجم. جرّب الكلمة بلا زوائد، أو اكتب ثلاث كلمات فأكثر من بيت لنبحث عن مصدره.</p>');return;}
-        block("b-dict","في المعاجم <small>«"+esc(q)+"»</small>",d.entries.map(function(e){
+        if(!d.entries||!d.entries.length){block("b-dict","في المعاجم",'<div class="empty-s">'+NONE+'<h3>لم نجد «'+esc(q)+'» في المعاجم</h3><p>جرّب الكلمة بلا زوائد، أو اكتب ثلاث كلمات فأكثر من بيت لنبحث عن مصدره.</p></div>',0);return;}
+        var roots={};d.entries.forEach(function(e){roots[e.root]=(roots[e.root]||0)+1;});var root=Object.keys(roots).sort(function(a,b){return roots[b]-roots[a];})[0]||"";
+        var dn={};d.entries.forEach(function(e){dn[e.dictionary]=1;});var nd=Object.keys(dn).length;
+        block("b-dict","في المعاجم <small>«"+esc(q)+"»</small>",'<div class="wordhead"><div class="tiles" aria-label="الجذر '+esc(root)+'">'+[].slice.call(root).map(function(c){return '<span>'+esc(c)+'</span>';}).join("")+'</div><p>«'+esc(q)+'» من الجذر «'+esc(root)+'»، في '+dhadCount(nd,["معجم واحد","معجمين","معاجم","معجماً"])+'. هذا أول كل مادة، والمادة كاملة في صفحتها. <a href="/indexes.html#dict">أين يقع الجذر في أبواب المعاجم</a></p></div>'+d.entries.map(function(e){
           return '<div class="hit"><div class="meta"><span>'+esc(e.dictionary)+'، مادة «'+esc(e.root)+'»</span><a href="/entry.html?id='+encodeURIComponent(e.id)+'">المادة كاملة</a></div><div class="v" style="font-size:1.1rem">'+esc(clean(e.text))+'…</div></div>';}).join("")+
-          ((d.occurrences||[]).length?'<p class="note" style="margin-top:12px"><b>ورد في الدواوين:</b> '+d.occurrences.map(function(o){return '«'+esc(o.word)+'» في <a href="/poem.html?id='+encodeURIComponent(o.poem)+'">'+esc(o.opening||"قصيدة")+'</a>'+(o.poet?"، "+esc(o.poet):"");}).join("؛ ")+'</p>':""));
+          ((d.occurrences||[]).length?'<p class="note" style="margin-top:12px"><b>ورد في الدواوين:</b> '+d.occurrences.map(function(o){return '«'+esc(o.word)+'» في <a href="/poem.html?id='+encodeURIComponent(o.poem)+'">'+esc(o.opening||"قصيدة")+'</a>'+(o.poet?"، "+esc(o.poet):"");}).join("؛ ")+'</p>':""),d.entries.length);
       }).catch(function(){block("b-dict","في المعاجم",'<p class="none">تعذّر الوصول إلى الخادم. حاول مرة أخرى بعد قليل.</p>');});
     }
   }

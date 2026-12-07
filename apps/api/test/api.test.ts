@@ -716,3 +716,15 @@ test("an owner may redo its own item only where its answer left a line unscannab
   assert.ok(!((await (await call("/api/text-issues")).json()) as any).issues.some((i: any) => i.task === id));
   assert.equal((await as("/api/desk/next?task=" + encodeURIComponent(id))).status, 409);
 });
+
+test("the work on one text, and the shared targets", async () => {
+  const r = await call("/api/work?k=meter/x/*");
+  assert.equal(r.status, 200);
+  const d: any = await r.json();
+  assert.ok(d.work["meter/x/*"]);
+  assert.equal(typeof d.work["meter/x/*"].total, "number");
+  const t = await call("/api/targets");
+  assert.equal(t.status, 200);
+  assert.ok(Array.isArray(((await t.json()) as any).targets));
+  assert.equal((await call("/api/work?k=")).status, 400);
+});

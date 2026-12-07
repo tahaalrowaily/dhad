@@ -505,11 +505,19 @@ ${PARTNERS}`;
   const body = `
 <div class="m-row rv" style="justify-content:space-between;align-items:flex-end"><div><h1 class="m-h">المكتبة</h1><p class="m-muted">الكتب على رفوفها، وعنوان كل كتاب مقروء. <b>كلما ثخن الكتاب كثرت مصادره</b>، والرقم عدد مصادره، والمحاط بخط أحمر له مصدر واحد.</p></div>
 <div class="m-row" data-chips><a class="chip on">${I("book")} رفوف</a><a class="chip">قائمة</a></div></div>
-<div class="m-row rv" style="margin:14px 0" data-chips><a class="chip on">الكل <span class="n">${ar(tot)}</span></a>${Object.entries(KIND).map(([k, [t]]) => `<a class="chip">${t} <span class="n">${ar(kindCount[k] || 0)}</span></a>`).join("")}<a class="chip">المطبوعات المصوّرة <span class="n">${ar(scanList.length > 1 ? scanList.length : 1420)}</span></a></div>
+<div class="m-row rv" style="margin:14px 0" data-chips><a class="chip on">الكل <span class="n">${ar(tot)}</span></a><a class="chip" href="indexes.html#quran">القرآن الكريم</a>${Object.entries(KIND).map(([k, [t]]) => `<a class="chip">${t} <span class="n">${ar(kindCount[k] || 0)}</span></a>`).join("")}<a class="chip">المطبوعات المصوّرة <span class="n">${ar(scanList.length > 1 ? scanList.length : 1420)}</span></a></div>
+<section class="mushaf rv">
+  <div class="mtxt"><div class="m-eyebrow">${I("star")} كتاب الله</div><h2 class="m-h" style="margin:2px 0 6px">القرآن الكريم</h2>
+    <div class="m-row">${sealLine(1, 0, "std", "النص المعتمد", "من تنزيل، منقول كما هو حرفاً بحرف", "")}</div>
+    <p class="m-muted m-small" style="margin:10px 0">لا يعمل وكيل على حرف منه، ولا يُقارن بغيره. بجانب النص: تفسير كل آية من «المختصر»، والإعراب كلمة كلمة.</p>
+    <div class="m-row"><span class="tag ok">${ar(114)} سورة</span><span class="tag ok">${ar(TAFS.verses.length)} آية</span><a class="btn" href="quran.html">${I("book")} افتح المصحف</a></div></div>
+  <div class="mshape"><b class="m-small">السور بطولها</b><div class="sbars">${(() => { const c = {}; for (const v of TAFS.verses) c[v.sura] = (c[v.sura] || 0) + 1; const mx = Math.max(...Object.values(c)); return Object.keys(c).map((s) => `<a href="quran.html" style="--h:${(Math.sqrt(c[s] / mx) * 100).toFixed(0)}%" title="السورة ${ar(s)}: ${ar(c[s])} آية"></a>`).join(""); })()}</div><span class="m-small m-muted">من الفاتحة إلى الناس، كل خط سورة</span></div>
+</section>
+<div class="m-gap" style="height:16px"></div>
 <section class="m-card rv" style="padding:18px 20px"><div class="m-row" style="justify-content:space-between"><b>كم مصدراً لكل عمل</b><span class="m-muted m-small">ما وجدناه، قبل فحصه</span></div>
 <div style="display:flex;height:34px;border-radius:10px;overflow:hidden;margin:12px 0 8px">${[[1, "var(--bad)"], [2, "var(--warn)"], [3, "var(--gold-line)"], [4, "var(--ok)"]].map(([b, c]) => `<div class="rv" style="flex:${buckets[b] || 0};background:${c};display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:600">${ar(buckets[b] || 0)}</div>`).join("")}</div>
 <div class="legend"><span><i style="background:var(--bad)"></i>مصدر واحد</span><span><i style="background:var(--warn)"></i>مصدران</span><span><i style="background:var(--gold-line)"></i>ثلاثة</span><span><i style="background:var(--ok)"></i>أربعة فأكثر</span></div></section>
-${Object.entries(KIND).map(([k, [t]]) => `<div class="m-gap" style="height:22px"></div><div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">${t}</h2><a class="m-small" href="browse.html">كل ${t} ←</a></div><div class="rv">${shelf(k, k === "diwan" ? 24 : 12)}</div>`).join("")}
+${Object.entries(KIND).map(([k, [t]]) => `<div class="m-gap" style="height:22px"></div><div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">${t}</h2><a class="m-small" href="indexes.html">فهرس ${t} ←</a></div><div class="rv">${shelf(k, k === "diwan" ? 24 : 12)}</div>`).join("")}
 <div class="m-gap"></div>
 <section class="m-card rv" style="border-color:var(--bad)"><div class="m-row">${I("lamp")}<b>أعمال تنتظر من ينقذها</b><span class="m-muted m-small">لكل منها مصدر واحد</span></div>
 <div class="m-row" style="margin-top:12px">${gap.slice(0, 10).map((w) => `<a class="chip" href="sources.html">${esc(tname(w))}</a>`).join("")}<a class="chip">+${ar(gap.length - 10)}</a></div></section>`;
@@ -967,6 +975,59 @@ ${sep}
 <div class="m-gap"></div>
 ${PARTNERS}`;
   out.push(page("about", "عن ضاد", body, { group: "عن المشروع", desc: "القصة بجانب رسمها، والأرقام، وكيف يُخدم نص، والشركاء" }));
+}
+
+// ---------------------------------------------------------------- 26. indexes, one per kind of text
+// Each kind of text keeps the order its own books use, so each index is drawn differently.
+{
+  const AB = "أبتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
+  const nl = (c) => (/[ءأإآئؤ]/.test(c) ? "أ" : c === "ى" ? "ي" : c === "ة" ? "ه" : c);
+  const head = (id, ic, t, how, more) => `<div class="ix-h rv" id="${id}"><span class="obj">${I(ic, "big")}</span><div><h2 class="m-h2" style="margin:0">${t}</h2><p class="m-muted m-small" style="margin:2px 0 0">${how}</p></div>${more || ""}</div>`;
+  // Quran: the 114 suras in order, each tile with its length
+  const SUR = require(R + "apps/site/public/data/suras.json"), smax = Math.max(...SUR.map((s) => s.verses));
+  const quran = `${head("quran", "star", "فهرس السور", "على ترتيب المصحف، من الفاتحة إلى الناس. الخط تحت كل سورة طولها بالآيات.", `<div class="m-row" data-chips style="margin-inline-start:auto"><a class="chip on">ترتيب المصحف</a><a class="chip">الأطول أولاً</a></div>`)}
+<div class="suras rv">${SUR.map((s) => `<a href="quran.html" class="sura"><span class="sn">${ar(s.n)}</span><b>${esc(s.name)}</b><span class="sv">${ar(s.verses)} آية</span><i style="--w:${Math.max(4, (s.verses / smax) * 100).toFixed(0)}%"></i></a>`).join("")}</div>`;
+  // Hadith: Sahih al-Bukhari's books, as in the Sultaniyya print, each sized by its narrations
+  const kb = [], km = new Map();
+  for (const h of SUL) { if (!h.book) continue; if (!km.has(h.book)) { const o = { b: h.book, n: 0, chs: new Set(), p: h.page }; km.set(h.book, o); kb.push(o); } const o = km.get(h.book); o.n++; o.chs.add(h.chapter); }
+  const hadith = `${head("hadith", "chain", "كتب صحيح البخاري", `على ترتيب البخاري نفسه: ${ar(kb.length)} كتاباً، في كل كتاب أبوابه. حجم المربع عدد رواياته، ولونه ما نُقل تشكيله من الطبعة السلطانية*.`)}
+<div class="kutub rv">${kb.map((k, i) => { const done = i < 9 ? 1 : i < 14 ? 0.5 : 0; return `<a href="hadith.html" class="kt" style="flex-grow:${k.n};--d:${done}" title="${esc(k.b)}: ${ar(k.n)} رواية، ${ar(k.chs.size)} باباً، يبدأ ج${ar(k.p ? k.p.v : 1)} ص${ar(k.p ? k.p.p : 1)}"><b>${esc(k.b.replace(/^كتاب /, ""))}</b><span>${ar(k.n)}</span></a>`; }).join("")}</div>
+<div class="legend rv" style="margin-top:8px"><span><i style="background:var(--ok)"></i>تشكيله منقول من الطبعة</span><span><i style="background:color-mix(in srgb,var(--ok) 45%,var(--sheet))"></i>بعضه</span><span><i style="background:var(--sheet);border:1px solid var(--rule)"></i>لم يبدأ</span></div>`;
+  // Dictionary: Lisan al-Arab orders roots by their LAST letter (the bab), then the first (the fasl)
+  const L = {}; for (const f of fs.readdirSync(R + "data/dictionaries/lisan")) { if (!f.endsWith(".json")) continue; for (const e of tasks(R + "data/dictionaries/lisan/" + f)) { const r = [...fold(e.root)].map(nl); if (r.length < 2) continue; const k = r[r.length - 1] + r[0]; L[k] = (L[k] || 0) + 1; } }
+  const lmax = Math.max(...Object.values(L)), nroots = Object.values(L).reduce((a, b) => a + b, 0);
+  const dict = `${head("dict", "root", "لسان العرب: الأبواب والفصول", `ابن منظور يرتب الجذور على <b>آخر حرف</b> فيها (الباب) ثم <b>أولها</b> (الفصل)، كالقافية. كل خلية جذور باب وفصل، وكلما غمق لونها كثرت. ${ar(nroots)} جذراً.`, `<span class="tag gold" style="margin-inline-start:auto">ولكل معجم ترتيبه: مقاييس اللغة على أول الحرف</span>`)}
+<div class="lmx rv"><span></span>${AB.map((c) => `<b class="cl">${c}</b>`).join("")}${AB.map((bab) => `<b class="rl">${bab}</b>${AB.map((fasl) => { const n = L[bab + fasl] || 0; return `<a href="${n ? "entry.html" : "#"}" style="--a:${n ? (0.12 + 0.88 * Math.sqrt(n / lmax)).toFixed(2) : 0}" title="باب ${bab}، فصل ${fasl}: ${ar(n)} جذراً"></a>`; }).join("")}`).join("")}</div>
+<p class="m-small m-muted rv">الصف: الباب (آخر الجذر). العمود: الفصل (أوله). مثال: «بيد» في باب الدال، فصل الباء.</p>`;
+  // Book: al-Bayan's 54 parts, each column its quotations by kind
+  const BP = tasks(R + "data/citation/0255Jahiz.BayanWaTabyin.Shamela0010614.citation-tasks.json");
+  const bc = BP.map((p) => { const c = { poem: 0, quran: 0, other: 0 }; for (const x of p.found || []) c[x.kind === "poem" ? "poem" : x.kind === "quran" ? "quran" : "other"]++; return c; });
+  const bmax = Math.max(...bc.map((c) => c.poem + c.quran + c.other));
+  const book = `${head("book", "book", "البيان والتبيين: الأجزاء", `على أجزاء الكتاب كما في نسخته، ${ar(BP.length)} جزءاً. كل عمود جزء، وطوله ما فيه من اقتباسات: شعر وآيات.`)}
+<div class="skyline rv">${bc.map((c, i) => `<a href="part.html" title="الجزء ${ar(i + 1)}: ${ar(c.poem)} بيتاً، ${ar(c.quran)} آية"><i class="q" style="height:${((c.quran / bmax) * 100).toFixed(1)}%"></i><i class="p" style="height:${((c.poem / bmax) * 100).toFixed(1)}%"></i><span>${(i + 1) % 5 === 0 ? ar(i + 1) : ""}</span></a>`).join("")}</div>
+<div class="legend rv" style="margin-top:30px"><span><i style="background:var(--lapis)"></i>أبيات</span><span><i style="background:var(--ok)"></i>آيات</span><span>الجزء الرابع هو المعروض في النموذج</span></div>`;
+  // Narrators: Taqrib's twelve generations (tabaqat)
+  const TB = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة", "الثانية عشرة"];
+  const tc = Array(12).fill(0); for (const b of BIO) { if (!b.id.startsWith("bio/taqrib")) continue; const m = b.text.match(/من (الحادية عشرة|الثانية عشرة|الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة)/); if (m) tc[TB.indexOf(m[1])]++; else if (/صحابي|صحابية|له صحبة/.test(b.text)) tc[0]++; }
+  const tmax = Math.max(...tc), TN = ["الصحابة", "كبار التابعين", "الوسطى من التابعين", "تلي الوسطى", "الصغرى من التابعين", "عاصروا الخامسة", "كبار أتباع التابعين", "الوسطى منهم", "الصغرى منهم", "كبار الآخذين عنهم", "الوسطى منهم", "صغارهم"];
+  const narr = `${head("narr", "person", "تقريب التهذيب: الطبقات", "ابن حجر يقسم الرواة اثنتي عشرة طبقة، من الصحابة إلى شيوخ أصحاب الكتب. كل عمود طبقة، وطوله عدد رواتها.", `<div class="m-row" data-chips style="margin-inline-start:auto"><a class="chip on">بالطبقة</a><a class="chip">على الحروف</a></div>`)}
+<div class="tabaqat rv">${tc.map((n, i) => `<a href="text.html" title="${TN[i]}: ${ar(n)} راوياً"><span class="n">${ar(n)}</span><i style="height:${((n / tmax) * 100).toFixed(0)}%"></i><b>${ar(i + 1)}</b><small>${TN[i]}</small></a>`).join("")}</div>`;
+  // Proverbs: al-Maydani's chapters, one per letter
+  const PV = tasks(R + "data/heritage/proverb-tasks.json"), pc = {}; for (const p of PV) { const c = nl([...fold(p.proverb || "")][0] || ""); if (c) pc[c] = (pc[c] || 0) + 1; }
+  const pmax = Math.max(...Object.values(pc));
+  const prov = `${head("prov", "quote", "مجمع الأمثال: الأبواب", `الميداني يجعل الأمثال أبواباً على أول حرف فيها، ${ar(PV.length)} مثلاً. حجم الحرف عدد أمثال بابه.`)}
+<div class="pletters rv">${AB.filter((c) => pc[c]).map((c) => `<a href="text.html" style="--s:${(0.55 + 0.9 * Math.sqrt(pc[c] / pmax)).toFixed(2)}" title="باب ${c}: ${ar(pc[c])} مثلاً"><b>${c}</b><span>${ar(pc[c])}</span></a>`).join("")}</div>`;
+  // Printed books: on a timeline of their printing years
+  const SC = Object.values(items)[0] || [];
+  const yrs = SC.map((s) => +String(s.year || "").slice(0, 4)).filter((y) => y > 1800 && y < 1930), y0 = 1820, y1 = 1930;
+  const bins = {}; for (const y of yrs) { const b = Math.floor(y / 5) * 5; bins[b] = (bins[b] || 0) + 1; } const ymax = Math.max(...Object.values(bins));
+  const prints = `${head("prints", "scan", "المطبوعات المصوّرة: على سنة الطبع", `${ar(SC.length)} مطبوعاً قبل ١٩٢٧، كل عمود خمس سنوات. اضغط فترة لترى مطبوعاتها، واضغط مطبوعاً لترى صفحاته.`)}
+<div class="years rv">${Array.from({ length: (y1 - y0) / 5 }, (_, i) => { const b = y0 + i * 5, n = bins[b] || 0; return `<a href="scan.html" title="${ar(b)} إلى ${ar(b + 4)}: ${ar(n)} مطبوعاً"><i style="height:${((n / ymax) * 100).toFixed(0)}%"></i><span>${b % 20 === 0 ? ar(b) : ""}</span></a>`; }).join("")}</div>`;
+  const diwan = `${head("diwan", "quill", "الدواوين", "كل ديوان على حرف الروي، كما ترتبه الدواوين نفسها.", `<a class="btn small" href="browse.html" style="margin-inline-start:auto">فهرس ديوان أبي تمام ←</a>`)}`;
+  const body = `<div class="rv"><h1 class="m-h">الفهارس</h1><p class="m-muted">لكل نوع من النصوص ترتيبه في كتبه، فلكل نوع فهرسه: السور على ترتيب المصحف، والحديث على كتب البخاري، والمعجم على أبوابه وفصوله، والدواوين على حرف الروي.</p></div>
+<nav class="ixnav rv">${[["quran", "star", "السور"], ["hadith", "chain", "الحديث"], ["diwan", "quill", "الدواوين"], ["dict", "root", "المعاجم"], ["book", "book", "كتب الأدب"], ["narr", "person", "الرواة"], ["prov", "quote", "الأمثال"], ["prints", "scan", "المطبوعات"]].map(([h, ic, t]) => `<a href="#${h}">${I(ic)}${t}</a>`).join("")}</nav>
+${[quran, hadith, diwan, dict, book, narr, prov, prints].map((s) => `<section class="ix m-card">${s}</section>`).join('<div class="m-gap" style="height:18px"></div>')}`;
+  out.push(page("indexes", "الفهارس", body, { group: "اقرأ", desc: "فهرس لكل نوع بترتيب كتبه: السور، كتب البخاري، أبواب المعجم، أجزاء الكتاب، الطبقات، الأمثال، المطبوعات", cases: [["#quran", "السور"], ["#hadith", "الحديث"], ["#dict", "المعجم"], ["#book", "كتاب"], ["#narr", "الرواة"], ["#prov", "الأمثال"], ["#prints", "المطبوعات"]] }));
 }
 
 // ---------------------------------------------------------------- 25. states

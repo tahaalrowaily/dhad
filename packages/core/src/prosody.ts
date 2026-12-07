@@ -26,10 +26,15 @@ export interface Cluster {
   pos: number;         // index of the letter in the input, for error messages
 }
 
-type Kind = "v" | "c" | "l"; // moving letter, still consonant, long vowel
+type Kind = "v" | "c" | "l" | "n"; // moving letter, still consonant, long vowel, the still nun of tanween
 
 export interface ScanError { pos: number; letter: string; message: string }
 export interface ScanResult { units: string; errors: ScanError[] }
+/** Licences the scan may apply (tried by the checker only when the plain scan fits no meter). */
+export interface ScanOptions {
+  /** نقل حركة الهمزة: the word-opening hamzas (in order) whose vowel moves to the still letter before them. */
+  naql?: (k: number) => boolean;
+}
 
 export function clusters(text: string): Cluster[] {
   const out: Cluster[] = [];
@@ -63,7 +68,7 @@ function hasTanween(c: Cluster): boolean {
 }
 
 /** Scan one hemistich (صدر or عجز). */
-export function scanHemistich(text: string): ScanResult {
+export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult {
   const cs = clusters(text);
   const units: string[] = [];
   const kinds: Kind[] = [];
@@ -77,10 +82,15 @@ export function scanHemistich(text: string): ScanResult {
     if (afterWasl && u === "0" && units.length && units[units.length - 1] === "0" && kinds[kinds.length - 1] === "l") {
       units.pop(); kinds.pop();
     }
+    // The nun of tanween before a dropped wasl takes a kasra: «عَلِيًّا ٱبْنِي» is read «عَلِيًّنِ ٱبْنِي».
+    else if (afterWasl && u === "0" && units.length && units[units.length - 1] === "0" && kinds[kinds.length - 1] === "n") {
+      units[units.length - 1] = "1"; kinds[kinds.length - 1] = "v";
+    }
     afterWasl = false;
     units.push(u); kinds.push(kind);
   };
   const err = (c: Cluster, message: string) => errors.push({ pos: c.pos, letter: c.ch, message });
+  let hamzas = 0; // word-opening hamzas after a still letter, counted for opts.naql
 
   for (let i = 0; i < cs.length; i++) {
     const c = cs[i];
@@ -127,6 +137,9 @@ export function scanHemistich(text: string): ScanResult {
       continue;
     }
 
+    // The silent waw of «عمرو», after its tanween: «لِعَمْرٍو».
+    if (c.ch === WAW && bare && c.wordEnd && !c.wordStart && prev && hasTanween(prev)) continue;
+
     // Unmarked waw or ya: a long vowel after the matching short vowel.
     if ((c.ch === WAW || c.ch === YA) && bare) {
       const v = vowelOf(prev);
@@ -139,6 +152,13 @@ export function scanHemistich(text: string): ScanResult {
       continue;
     }
 
+    // نقل حركة الهمزة: a word-opening hamza after a still letter may drop, giving its vowel to that letter
+    // («نَفْيًا أَوْ» read «نَفْيَنَوْ»), as the Alfiyya is recited.
+    if ((c.ch === "أ" || c.ch === "إ") && c.wordStart && vowelOf(c) !== null && !c.marks.includes(SHADDA) && !hasTanween(c)
+        && units.length && units[units.length - 1] === "0" && (kinds[kinds.length - 1] === "c" || kinds[kinds.length - 1] === "n")) {
+      if (opts.naql?.(hamzas++)) { units[units.length - 1] = "1"; kinds[kinds.length - 1] = "v"; continue; }
+    }
+
     // Any other consonant.
     const shadda = c.marks.includes(SHADDA);
     const vowel = vowelOf(c) !== null;
@@ -146,7 +166,7 @@ export function scanHemistich(text: string): ScanResult {
     if (shadda) push("0", "c"); // the first, still half of a doubled letter
     if (vowel || tanween) {
       push("1", "v");
-      if (tanween) push("0", "c"); // tanween is a still nun
+      if (tanween) push("0", "n"); // tanween is a still nun
       if (c.marks.includes(DAGGER_ALIF)) push("0", "l");
       // صلة: a small waw or small ya after a pronoun ha (هُۥ هِۦ) marks it sung long.
       else if (c.marks.includes("ۥ") || c.marks.includes("ۦ")) push("0", "l");

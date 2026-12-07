@@ -177,3 +177,25 @@ test("meter 0.7.1: «بن» between two names, its alif dropped in writing, read
   assert.equal(ajuz.units, scanHemistich("وَخَالُ أَبِي سُفْيَانَ عَمْرُو ٱبْنُ مَرْثَدِ").units);
   assert.deepEqual(findMeters(sadr.units, ajuz.units).map((m) => m.meter), ["tawil"]);
 });
+
+test("meter 0.8.0: tanween before a dropped wasl, the waw of «عمرو», الخرم and نقل الحركة (Abu Talib; checker report 7)", () => {
+  // «عَلِيًّا ٱبْنِي» is read «عَلِيًّنِ ٱبْنِي»: the nun of tanween takes a kasra.
+  assert.equal(scanHemistich("عَلِيًّا ٱبْنِي").units, "11011010");
+  assert.deepEqual(findMeters(scanHemistich("أُوصِي بِنَصْرِ ٱلنَّبِيِّ ٱلْخَيْرِ مَشْهَدُهُ").units, scanHemistich("عَلِيًّا ٱبْنِي وَعَمَّ ٱلْخَيْرِ عَبَّاسَا").units).map((m) => m.meter), ["basit"]);
+  // The silent waw after the tanween of «عمرو».
+  assert.equal(scanHemistich("لِعَمْرٍو أَنْتَ").units, scanHemistich("لِعَمْرٍ أَنْتَ").units);
+  // الخرم: «صبرًا أبا يعلى…» opens الطويل one letter short; the checker takes it only where nothing else fits.
+  const kh: MeterTask = { id: "meter/kharm", section: "meter", poem: {}, source: { repo: "x", commit: "0", path: "x" },
+    lines: [{ n: 1, sadr: "صبرا أبا يعلى على دين أحمد", ajuz: "وكن مظهرا للدين وفقت صابرا" }] };
+  const k = checkMeterSubmission(kh, { task: kh.id, meter: "tawil", lines: [{ n: 1, sadr: "صَبْرًا أَبَا يَعْلَى عَلَى دِينِ أَحْمَدٍ", ajuz: "وَكُنْ مُظْهِرًا لِلدِّينِ وُفِّقْتَ صَابِرَا" }] });
+  assert.equal(k.verdict, "ACCEPTED", k.reason);
+  assert.equal((k.output as any).lines[0].licence, "kharm");
+  assert.equal(checkMeterSubmission(kh, { task: kh.id, meter: "kamil", lines: [{ n: 1, sadr: "صَبْرًا أَبَا يَعْلَى عَلَى دِينِ أَحْمَدٍ", ajuz: "وَكُنْ مُظْهِرًا لِلدِّينِ وُفِّقْتَ صَابِرَا" }] }).verdict, "REJECTED");
+  // نقل حركة الهمزة, as the Alfiyya is recited: «نَفْيًا أَوْ» read «نَفْيَنَوْ».
+  assert.equal(scanHemistich("نَفْيًا أَوْ", { naql: () => true }).units, "10110");
+  const al: MeterTask = { id: "meter/naql", section: "meter", poem: {}, source: { repo: "x", commit: "0", path: "x" },
+    lines: [{ n: 1, sadr: "وأول لكن نفيا أو نهيا ولا", ajuz: "نداء أو أمرا أو إثباتا تلا" }] };
+  const q = checkMeterSubmission(al, { task: al.id, meter: "rajaz", lines: [{ n: 1, sadr: "وَأَوْلِ لَٰكِنْ نَفْيًا أَوْ نَهْيًا وَلَا", ajuz: "نِدَاءً أَوْ أَمْرًا أَوْ إِثْبَاتًا تَلَا" }] });
+  assert.equal(q.verdict, "ACCEPTED", q.reason);
+  assert.equal((q.output as any).lines[0].licence, "naql");
+});

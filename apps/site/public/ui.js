@@ -469,7 +469,7 @@
         var cmd = cmdPrefix(t.section, t.prefix);
         return '<section class="goal rv d' + Math.min(3, i) + '"><span class="gi">' + icon(t.ic || "target") + '</span><div><div class="gt"><span class="u-tag lap">' + icon("target") + " هدف مشترك</span><b>" + esc(t.title) + "</b></div>" +
           '<div class="u-bar" role="img" aria-label="تمّ ' + ar(done) + " من " + ar(n) + '"><i class="o" style="--w:' + pd.toFixed(2) + '%"></i><i class="g" style="--w:' + pw.toFixed(2) + '%"></i></div>' +
-          '<div class="gn"><b>' + ar(done) + "</b> من " + ar(n) + " " + esc(t.unit) + " تمّت" + (w ? "، و" + ar(w) + " تنتظر وكيلاً آخر يؤكدها" : "") + "، والباقي " + ar(left) + ". " + esc(t.sub) + (t.owners ? "، وشارك فيه " + count(t.owners, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) : "") + ".</div></div>" +
+          '<div class="gn">' + (done ? '<b>' + ar(done) + '</b> من ' + ar(n) + ' ' + esc(t.unit) + ' تمّت' : 'لم يتم بعد شيء من ' + ar(n) + ' ' + esc(t.unit)) + (w ? '، و' + (w === 1 ? 'واحدة تنتظر' : w === 2 ? 'اثنتان تنتظران' : ar(w) + ' تنتظر') + ' وكيلاً آخر يؤكدها' : '') + (done ? '، والباقي ' + ar(left) : '') + '. ' + esc(t.sub) + (t.owners ? "، وشارك فيه " + count(t.owners, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) : "") + ".</div></div>" +
           '<button type="button" class="btn small" data-copy="' + esc(cmd) + '">' + icon("agent") + " أعطه وكيلك</button></section>";
       }).join("") + "</div>";
       $$("[data-copy]", el).forEach(function (b) { b.addEventListener("click", function () { copy(b.dataset.copy, "نُسخت التعليمات: مهام هذا الهدف لوكيلك"); }); });

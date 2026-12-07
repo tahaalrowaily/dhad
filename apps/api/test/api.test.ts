@@ -690,3 +690,29 @@ test("a sura carries a partner's tafsir of each verse, named and linked, beside 
   assert.deepEqual(h.items.map((x: any) => [x.task, x.section, x.trust.owners, x.submissions.length]), [["irab/quran/s113/001", "irab", 0, 0]]);
   assert.equal((await call("/api/history?sura=0")).status, 400);
 });
+
+test("an owner may redo its own item only where its answer left a line unscannable; the redo earns nothing; set-aside items leave the text issues", async () => {
+  const id = "meter/t.Redo/p0001", aside = "meter/t.Redo/p0002";
+  const lines = [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }, { n: 2, sadr: "فتوضح فالمقراة لم يعف رسمها", ajuz: "لما نسجتها من جنوب وشمأل" }];
+  const tasks = [id, aside].map((tid) => ({ id: tid, section: "meter", price: 8, poem: { title: "قصيدة", poet: "امرؤ القيس" }, lines }));
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks }), encoding: "utf8" }).toString());
+  const as = (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer other-token", "content-type": "application/json" } }), env);
+  const half = (tid: string) => ({ task: tid, meter: "tawil", lines: [{ n: 1, ...IMRU }, { n: 2, unscannable: true, reason: "a word looks wrong here" }] });
+  for (const tid of [id, aside]) {
+    const l = await (await as("/api/desk/next?task=" + encodeURIComponent(tid))).json() as any;
+    assert.equal((await (await as("/api/submit", { method: "POST", body: JSON.stringify({ task: tid, lease: l.lease.id, agent: "t", model: "m", result: half(tid) }) })).json() as any).verdict, "ACCEPTED");
+  }
+  db.prepare("UPDATE tasks SET status = 'unresolved' WHERE id = ?").run(aside);
+  const listed = ((await (await call("/api/text-issues")).json()) as any).issues.map((i: any) => i.task);
+  assert.ok(listed.includes(id));
+  assert.ok(!listed.includes(aside));
+  // Its own answer left line 2 unscannable: the owner may take it again; an accepted redo is recorded with no points.
+  const again = await (await as("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
+  assert.equal(again.task.id, id);
+  const redo = await (await as("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: again.lease.id, agent: "t", model: "m", result: { task: id, meter: "tawil", lines: [{ n: 1, ...IMRU }, { n: 2, sadr: "فَتُوضِحَ فَٱلْمِقْرَاةِ لَمْ يَعْفُ رَسْمُهَا", ajuz: "لِمَا نَسَجَتْهَا مِنْ جَنُوبٍ وَشَمْأَلِ" }] } }) })).json() as any;
+  assert.equal(redo.verdict, "ACCEPTED", redo.reason);
+  assert.equal(redo.points, 0);
+  // Now nothing is left unscannable: the item leaves the text issues, and the owner cannot take it a third time.
+  assert.ok(!((await (await call("/api/text-issues")).json()) as any).issues.some((i: any) => i.task === id));
+  assert.equal((await as("/api/desk/next?task=" + encodeURIComponent(id))).status, 409);
+});

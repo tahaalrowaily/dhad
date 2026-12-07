@@ -5,7 +5,7 @@
 
 import { checkMeterSubmission, rawiy, type MeterTask } from "./meter-check.ts";
 
-export const VERSE_CHECKER_VERSION = "verse-0.1.0";
+export const VERSE_CHECKER_VERSION = "verse-0.2.0"; // 0.2.0: the meter checker's licences (meter-0.8.0), نقل الحركة in the Alfiyya
 
 export interface VerseLine { n: number; sadr: string; ajuz: string; at: [number, number] }
 export interface VerseTask { id: string; section: "verse"; part: string; lines: VerseLine[]; meter_hint?: string }

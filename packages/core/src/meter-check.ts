@@ -4,7 +4,7 @@ import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, METER_BY_KEY } from "./meters.ts";
 
-export const METER_CHECKER_VERSION = "meter-0.7.1"; // 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
+export const METER_CHECKER_VERSION = "meter-0.8.0"; // 0.8.0: the nun of tanween before a dropped wasl takes a kasra (عَلِيًّا ٱبْنِي); the silent waw of «عمرو»; الخرم at the opening of الطويل والوافر والهزج والمتقارب والمضارع and نقل حركة الهمزة, only where nothing else fits; 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
 
 /** A meter task: one poem, its unvowelled lines cut from the pinned source. */
 export interface MeterTask {
@@ -42,6 +42,24 @@ function matchWhole(sadr: string, ajuz: string, meter: string) {
       if (m) return m;
     }
   }
+  return null;
+}
+
+/** Meters whose line may lose its first letter (الخرم: the first moving letter of the opening watad). */
+const KHARM = new Set(["tawil", "wafir", "hazaj", "mutaqarib", "mudari"]);
+
+/**
+ * The scan with نقل حركة الهمزة at some of the word-opening hamzas that follow a still letter (tried only when the
+ * plain scan fits no meter): every choice of those hamzas, a few at most.
+ */
+function matchNaql(sadr: string, ajuz: string, meter: string) {
+  const count = (t: string) => { let k = 0; scanHemistich(t, { naql: (i) => { k = Math.max(k, i + 1); return false; } }); return k; };
+  const ks = count(sadr), ka = count(ajuz);
+  if (ks + ka === 0 || ks + ka > 8) return null;
+  const variants = (t: string, k: number) => Array.from({ length: 1 << k }, (_, mask) => scanHemistich(t, { naql: (i) => ((mask >> i) & 1) === 1 }))
+    .filter((x) => !x.errors.length).map((x) => x.units);
+  const vs = variants(sadr, ks), va = variants(ajuz, ka);
+  for (const x of vs) for (const y of va) { const m = matchLine(x, y, meter); if (m) return m; }
   return null;
 }
 
@@ -110,7 +128,7 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
   if (!Array.isArray(sub.lines) || !sub.lines.length)
     return reject('Send { task, meter, lines: [{ n, sadr, ajuz }] }: every line vowelled, or { n, unscannable: true, reason } for a line no meter fits.');
   const byN = new Map(sub.lines.map((l) => [l.n, l]));
-  const scanned: { n: number; sadrFeet: string[]; ajuzFeet: string[]; form: string; musarra: boolean; mudawwar?: boolean; reading?: number }[] = [];
+  const scanned: { n: number; sadrFeet: string[]; ajuzFeet: string[]; form: string; musarra: boolean; mudawwar?: boolean; reading?: number; licence?: "kharm" | "naql" }[] = [];
   const unscannable: { n: number; reason: string }[] = [];
   const rhymes = new Map<string, number[]>();
   const voiced: number[] = []; // lines ending in a ة with a vowel on it
@@ -139,9 +157,13 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
     const e = s.errors[0] ?? a.errors[0];
     let m = e ? null : matchLine(s.units, a.units, sub.meter), mudawwar = false;
     if (!m && (m = matchWhole(r.sadr, r.ajuz, sub.meter))) mudawwar = true;
+    // The old licences, only where nothing else fits: الخرم (the line opens one letter short) and نقل الحركة.
+    let licence: "kharm" | "naql" | undefined;
+    if (!m && !e && KHARM.has(sub.meter) && (m = matchLine("1" + s.units, a.units, sub.meter))) licence = "kharm";
+    if (!m && !e && (m = matchNaql(r.sadr, r.ajuz, sub.meter))) licence = "naql";
     if (!m && e) return reject(`line ${line.n}: ${e.message} (letter «${e.letter}» at ${e.pos})`);
     if (!m) return reject(`line ${line.n} does not fit ${METER_BY_KEY[sub.meter].ar} (${s.units} / ${a.units})`);
-    scanned.push({ n: line.n, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet, form: m.form, musarra: m.musarra, ...(mudawwar ? { mudawwar } : {}), ...(reading ? { reading } : {}) });
+    scanned.push({ n: line.n, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet, form: m.form, musarra: m.musarra, ...(mudawwar ? { mudawwar } : {}), ...(reading ? { reading } : {}), ...(licence ? { licence } : {}) });
     const rv = rawiy(r.ajuz);
     rhymes.set(rv, [...(rhymes.get(rv) ?? []), line.n]);
     if (voicedTa(r.ajuz)) voiced.push(line.n);

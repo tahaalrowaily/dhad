@@ -363,7 +363,10 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (!row) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (row.status === "unresolved") return bad("This item is set aside until a fault in its text is fixed (for example, verse halves out of order in the edition). Choose another.", 409);
-    if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(want, who).first()) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
+    // An owner may redo its own item only where its last accepted answer left a line no meter fit (a reading or a
+    // checker fix may since have made it scan); the redo earns nothing (submit).
+    const mine = await env.DB.prepare("SELECT output, result FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(want, who).first<{ output: string | null; result: string }>();
+    if (mine && !leftUnscannable(mine)) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
   } else {
     row = prefix ? await randomOpenIn(env, section, prefix, who) : await randomOpen(env, section, who);
@@ -621,6 +624,12 @@ async function dryCheck(req: Request, env: Env) {
   return json(await runCheck(env, await hydrate(env, row.payload), row.price, splitSourceIssues(body.result).result, hidden));
 }
 
+/** Did an accepted answer leave a line or a quoted verse that no meter fit? */
+function leftUnscannable(s: { output: string | null; result: string }) {
+  const out = JSON.parse(s.output ?? "null"), res = JSON.parse(s.result ?? "null");
+  return (Array.isArray(out?.unscannable) && out.unscannable.length > 0) || (Array.isArray(res?.verses) && res.verses.some((x: any) => x?.unscannable));
+}
+
 async function submit(req: Request, env: Env) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -639,7 +648,9 @@ async function submit(req: Request, env: Env) {
   if (noteProblem) return bad(noteProblem);
   const { result, notes } = splitSourceIssues(body.result);
   const v = await runCheck(env, task, row.price, result, hidden, who);
-  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, independent, lease: body.lease, notes });
+  // A redo of the owner's own item (allowed where its last answer left a line unscannable) earns nothing.
+  const redo = !!(await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(body.task, who).first());
+  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, independent, lease: body.lease, notes, redo });
   await env.DB.batch(stmts);
   return json({ ...v, points: v.points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
@@ -649,11 +660,13 @@ async function submit(req: Request, env: Env) {
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
  * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
  */
-async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null; notes?: SourceIssue[] }) {
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
   if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "verse" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
+  // The owner redoing its own item (its answer had left a line unscannable) earns nothing.
+  if (o.redo) v.points = 0;
   const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
 
@@ -994,9 +1007,13 @@ async function textIssues(env: Env) {
     const e = by.get(task) ?? { task, owners: new Set<string>(), at, places: [] };
     e.owners.add(owner); if (at > e.at) e.at = at; e.places.push(place); by.set(task, e);
   };
-  const tasks = new Map<string, any>();
+  const tasks = new Map<string, any>(), setAside = new Set<string>();
   const taskOf = async (id: string) => {
-    if (!tasks.has(id)) { const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>(); tasks.set(id, row ? await hydrate(env, row.payload) : null); }
+    if (!tasks.has(id)) {
+      const row = await env.DB.prepare("SELECT payload, status FROM tasks WHERE id = ?").bind(id).first<{ payload: string; status: string }>();
+      tasks.set(id, row ? await hydrate(env, row.payload) : null);
+      if (row?.status === "unresolved") setAside.add(id);
+    }
     return tasks.get(id);
   };
   // Unscannable lines and verses.
@@ -1030,6 +1047,8 @@ async function textIssues(env: Env) {
   const out: any[] = [];
   for (const e of [...by.values()].sort((a, b) => a.task.localeCompare(b.task))) {
     const task = await taskOf(e.task);
+    // Set aside by the maintainer (data/openiti/set-aside.json): no edition gives a text that scans; its issue is closed.
+    if (setAside.has(e.task)) continue;
     out.push({ task: e.task, section: e.task.split("/")[0], page: pageOf(env, e.task), sacred: sacredTask(e.task),
       title: task?.poem?.title ?? task?.book?.title ?? task?.dictionary?.title ?? null, poet: task?.poem?.poet ?? task?.book?.author ?? null,
       owners: [...e.owners], at: e.at, places: e.places,

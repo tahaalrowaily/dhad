@@ -1,0 +1,6621 @@
+[
+ {
+  "id": "0001AbuTalibCabdManaf.Diwan.JK007501",
+  "kind": "diwan",
+  "title": "ديوان أبو طالب",
+  "author": "أبو طالب",
+  "openiti": [
+   {
+    "v": "0001AbuTalibCabdManaf.Diwan.ShamAY0037822-ara1",
+    "ed": "",
+    "tok": 5740
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 8,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-133259",
+     "title": "133259_شيخ_الابطح،_او،_ابو_طالب_كتاب_تاريخى_فلسفى_علمى",
+     "year": 1349
+    }
+   ]
+  }
+ },
+ {
+  "id": "0001AwsIbnHajar.Diwan.JK007502",
+  "kind": "diwan",
+  "title": "ديوان أوس بن حجر",
+  "author": "أوس بن حجر",
+  "openiti": [
+   {
+    "v": "0001AwsIbnHajar.Diwan.ShamAY0037914-ara1",
+    "ed": "",
+    "tok": 5212
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001CalqamaFahl.Diwan.JK007522",
+  "kind": "diwan",
+  "title": "ديوان علقمة الفحل",
+  "author": "علقمة الفحل",
+  "openiti": [
+   {
+    "v": "0001CalqamaFahl.Diwan.ShamAY0037936-ara1",
+    "ed": "",
+    "tok": 2089
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-142534",
+    "title": "ديوان علقمة الفحل",
+    "year": ""
+   }
+  ],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001CamrIbnKulthum.Diwan.JK007524",
+  "kind": "diwan",
+  "title": "ديوان عمرو بن كلثوم",
+  "author": "عمرو بن كلثوم",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-071790",
+    "title": "ديوان عمرو بن كلثوم وديوان الحارث بن حلزة",
+    "year": "1922"
+   }
+  ],
+  "archive": {
+   "hits": 17,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-071790",
+     "title": "071790_ديوان_شعر_عمرو_بن_كلثوم_التغلبى_ما_خلا_معلقته_المشهو_ن_حلزة",
+     "year": 1922
+    },
+    {
+     "id": "diwan-amr-ibn-kulthum-al-harith",
+     "title": "ديوان عمرو بن كلثوم والحارث بن حلزة",
+     "year": 1922
+    }
+   ]
+  }
+ },
+ {
+  "id": "0001CamrIbnMalik.Diwan.JK007525",
+  "kind": "diwan",
+  "title": "ديوان عمرو بن مالك",
+  "author": "عمرو بن مالك",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001CamrIbnQumaya.Diwan.JK007523",
+  "kind": "diwan",
+  "title": "ديوان عمرو بن قميئة",
+  "author": "عمرو بن قميئة",
+  "openiti": [
+   {
+    "v": "0001CamrIbnQumaya.Diwan.ShamAY0037903-ara1",
+    "ed": "",
+    "tok": 2218
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001CantaraIbnShaddad.Diwan.JK007526",
+  "kind": "diwan",
+  "title": "ديوان عنترة بن شداد",
+  "author": "عنترة بن شداد",
+  "openiti": [
+   {
+    "v": "0001CantaraIbnShaddad.Diwan.LAL2018100901-ara2",
+    "ed": "https://www.worldcat.org/nl/title/1088803462 :: جيمس مونتغنري :: James E. Montgomery :: New York University Press",
+    "tok": 5673
+   },
+   {
+    "v": "0001CantaraIbnShaddad.Diwan.ShamAY0037906-ara1",
+    "ed": "",
+    "tok": 29322
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-027929",
+    "title": "ديوان عنترة بن شداد",
+    "year": "1893"
+   }
+  ],
+  "archive": {
+   "hits": 2,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-027929",
+     "title": "027929_ديوان_عنتر_هو_عنتره_بن_شداد_بن_معاوية_بن_قراد_العبسى_الشاعر",
+     "year": 1893
+    }
+   ]
+  }
+ },
+ {
+  "id": "0001CurwaIbnWard.Diwan.JK007521",
+  "kind": "diwan",
+  "title": "ديوان عروة بن الورد",
+  "author": "عروة بن الورد",
+  "openiti": [
+   {
+    "v": "0001CurwaIbnWard.Diwan.ShamAY0037959-ara1",
+    "ed": "",
+    "tok": 2390
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-144692",
+    "title": "شرح ديوان عروة بن الورد العبسي",
+    "year": "1926"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001HajibIbnMudallil.Diwan.JK007515",
+  "kind": "diwan",
+  "title": "ديوان حاجب بن حبيب",
+  "author": "حاجب بن حبيب",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001HarithIbnHilliza.Diwan.JK007505",
+  "kind": "diwan",
+  "title": "ديوان الحارث بن حلزة",
+  "author": "الحارث بن حلزة",
+  "openiti": [
+   {
+    "v": "0001HarithIbnHilliza.Diwan.ShamAY0037848-ara1",
+    "ed": "",
+    "tok": 1590
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-071790",
+    "title": "ديوان عمرو بن كلثوم وديوان الحارث بن حلزة",
+    "year": "1922"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001HatimTai.Diwan.JK007514",
+  "kind": "diwan",
+  "title": "ديوان حاتم الطائي",
+  "author": "حاتم الطائي",
+  "openiti": [
+   {
+    "v": "0001HatimTai.Diwan.ShamAY0037913-ara1",
+    "ed": "",
+    "tok": 3789
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 27,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001ImruQaysIbnHujr.Diwan.JK007512",
+  "kind": "diwan",
+  "title": "ديوان امرؤ القيس",
+  "author": "امرؤ القيس",
+  "openiti": [
+   {
+    "v": "0001ImruQaysIbnHujr.Diwan.Shamela0027112-ara1",
+    "ed": "دار المعرفة - بيروت",
+    "tok": 21169
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 25,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001LaqitIbnYacmur.Diwan.JK007528",
+  "kind": "diwan",
+  "title": "ديوان لقيط بن يعمر الإيادي",
+  "author": "لقيط بن يعمر الإيادي",
+  "openiti": [
+   {
+    "v": "0001LaqitIbnYacmur.Diwan.ShamAY0037835-ara1",
+    "ed": "",
+    "tok": 629
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001MuhalhilIbnRabica.Diwan.JK007529",
+  "kind": "diwan",
+  "title": "ديوان مهلهل بن ربيعة",
+  "author": "مهلهل بن ربيعة",
+  "openiti": [
+   {
+    "v": "0001MuhalhilIbnRabica.Diwan.ShamAY0037862-ara1",
+    "ed": "",
+    "tok": 3392
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001MuthaqqibCabdi.Diwan.JK007510",
+  "kind": "diwan",
+  "title": "ديوان المثقب العبدي",
+  "author": "المثقب العبدي",
+  "openiti": [
+   {
+    "v": "0001MuthaqqibCabdi.Diwan.ShamAY0037895-ara1",
+    "ed": "",
+    "tok": 1467
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001NabighaDhubyani.Diwan.JK007511",
+  "kind": "diwan",
+  "title": "ديوان النابغة الذبياني",
+  "author": "النابغة الذبياني",
+  "openiti": [
+   {
+    "v": "0001NabighaDhubyani.Diwan.ShamAY0037896-ara1",
+    "ed": "",
+    "tok": 6791
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-133756",
+    "title": "ديوان النابغة الذبياني",
+    "year": "1911"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001QaysIbnKhatim.Diwan.JK007527",
+  "kind": "diwan",
+  "title": "ديوان قيس بن الخطيم",
+  "author": "قيس بن الخطيم",
+  "openiti": [
+   {
+    "v": "0001QaysIbnKhatim.Diwan.ShamAY0037907-ara1",
+    "ed": "",
+    "tok": 3088
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001SalamaIbnJandal.Diwan.JK007517",
+  "kind": "diwan",
+  "title": "ديوان سلامة بن جندل",
+  "author": "سلامة بن جندل",
+  "openiti": [
+   {
+    "v": "0001SalamaIbnJandal.Diwan.ShamAY0037950-ara1",
+    "ed": "",
+    "tok": 2047
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001SamawalIbnCadiya.Diwan.JK007508",
+  "kind": "diwan",
+  "title": "ديوان السموأل",
+  "author": "السموأل",
+  "openiti": [
+   {
+    "v": "0001SamawalIbnCadiya.Diwan.ShamAY0037887-ara1",
+    "ed": "",
+    "tok": 984
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001Shanfara.Diwan.JK007509",
+  "kind": "diwan",
+  "title": "ديوان الشنفرى",
+  "author": "الشنفرى",
+  "openiti": [
+   {
+    "v": "0001Shanfara.Diwan.ShamAY0037893-ara1",
+    "ed": "",
+    "tok": 2164
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 7,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001SulaykIbnSulaka.Diwan.JK007507",
+  "kind": "diwan",
+  "title": "ديوان السليك بن عمرو",
+  "author": "السليك بن عمرو",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001TaabbataSharran.Diwan.JK007513",
+  "kind": "diwan",
+  "title": "ديوان ثابت بن جابر",
+  "author": "ثابت بن جابر",
+  "openiti": [
+   {
+    "v": "0001TaabbataSharran.Diwan.ShamAY0037943-ara1",
+    "ed": "",
+    "tok": 3145
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001TarafaIbnCabd.Diwan.JK007518",
+  "kind": "diwan",
+  "title": "ديوان طرفة بن العبد",
+  "author": "طرفة بن العبد",
+  "openiti": [
+   {
+    "v": "0001TarafaIbnCabd.Diwan.Shamela0036422-ara1",
+    "ed": "مهدي محمد ناصر الدين :: دار الكتب العلمية",
+    "tok": 5567
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-171830",
+    "title": "ديوان طرفة بن العبد البكري، مع شرح يوسف الأعلم",
+    "year": "1900"
+   },
+   {
+    "id": "AAlexandrina-144691",
+    "title": "ديوان طرفة بن العبد البكري",
+    "year": "1901"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001TufaylGhanawi.Diwan.JK007519",
+  "kind": "diwan",
+  "title": "ديوان طفيل الغنوي",
+  "author": "طفيل الغنوي",
+  "openiti": [
+   {
+    "v": "0001TufaylGhanawi.Diwan.ShamAY0037934-ara1",
+    "ed": "",
+    "tok": 3884
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0001ZuhayrIbnAbiSulma.Diwan.JK007516",
+  "kind": "diwan",
+  "title": "ديوان زهير بن أبي سلمى",
+  "author": "زهير بن أبي سلمى",
+  "openiti": [
+   {
+    "v": "0001ZuhayrIbnAbiSulma.Diwan.ShamAY0037933-ara1",
+    "ed": "",
+    "tok": 4431
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0005Hadira.Diwan.JK007504",
+  "kind": "diwan",
+  "title": "ديوان الحادرة",
+  "author": "الحادرة",
+  "openiti": [
+   {
+    "v": "0005Hadira.Diwan.ShamAY0037847-ara1",
+    "ed": "",
+    "tok": 864
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0007MaymunIbnQaysAcsha.Diwan.JK007503",
+  "kind": "diwan",
+  "title": "ديوان الأعشى",
+  "author": "الأعشى",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-192954",
+    "title": "كتاب صبح الاعشى",
+    "year": "1912"
+   },
+   {
+    "id": "AAlexandrina-192956",
+    "title": "كتاب صبح الاعشى",
+    "year": "1912"
+   },
+   {
+    "id": "AAlexandrina-192962",
+    "title": "كتاب صبح الاعشى",
+    "year": "1912"
+   },
+   {
+    "id": "AAlexandrina-192964",
+    "title": "كتاب صبح الاعشى",
+    "year": "1912"
+   },
+   {
+    "id": "AAlexandrina-192968",
+    "title": "كتاب صبح الاعشى",
+    "year": "1912"
+   },
+   {
+    "id": "AAlexandrina-142861",
+    "title": "كتاب صبح الاعشى",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-144107",
+    "title": "كتاب صبح الاعشى",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-157006",
+    "title": "كتاب صبح الاعشى",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-138808",
+    "title": "كتاب صبح الاعشى",
+    "year": "1914"
+   },
+   {
+    "id": "AAlexandrina-142859",
+    "title": "كتاب صبح الاعشى",
+    "year": "1915"
+   },
+   {
+    "id": "AAlexandrina-149809",
+    "title": "كتاب صبح الاعشى",
+    "year": "1915"
+   },
+   {
+    "id": "AAlexandrina-231686",
+    "title": "كتاب صبح الاعشى",
+    "year": "1915"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0011CamirIbnTufayl.Diwan.JK007520",
+  "kind": "diwan",
+  "title": "ديوان عامر بن الطفيل",
+  "author": "عامر بن الطفيل",
+  "openiti": [
+   {
+    "v": "0011CamirIbnTufayl.Diwan.Sham19Y0149871-ara1",
+    "ed": "1399 ه - 1979 م :: دار صادر - بيروت",
+    "tok": 4283
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 7,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0021CamrZubaydi.Diwan.JK007536",
+  "kind": "diwan",
+  "title": "ديوان عمرو بن معدي كرب",
+  "author": "عمرو بن معدي كرب",
+  "openiti": [
+   {
+    "v": "0021CamrZubaydi.Diwan.ShamAY0037905-ara1",
+    "ed": "",
+    "tok": 890
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0022ShammakhIbnDirar.Diwan.JK007533",
+  "kind": "diwan",
+  "title": "ديوان الشماخ بن ضرار",
+  "author": "الشماخ بن ضرار",
+  "openiti": [
+   {
+    "v": "0022ShammakhIbnDirar.Diwan.ShamAY0037892-ara1",
+    "ed": "",
+    "tok": 5414
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 9,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-055799",
+     "title": "055799_ديوان_الشماخ_بن_ضرار_الصحابى_الغطفانى",
+     "year": 1327
+    },
+    {
+     "id": "AAlexandrina-020969",
+     "title": "020969_ديوان_الشماخ_بن_ضرار_الصحابى_الغطفانى",
+     "year": 1327
+    },
+    {
+     "id": "AAlexandrina-161953",
+     "title": "161953_ديوان_الشماخ_بن_ضرار_الصحابى_الغطفانى",
+     "year": 1327
+    }
+   ]
+  }
+ },
+ {
+  "id": "0024TumadirBinCamrKhansa.Diwan.JK007532",
+  "kind": "diwan",
+  "title": "ديوان الخنساء",
+  "author": "الخنساء",
+  "openiti": [
+   {
+    "v": "0024TumadirBinCamrKhansa.Diwan.ShamAY0037828-ara1",
+    "ed": "",
+    "tok": 8368
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-149802",
+    "title": "أنيس الجلساء في ديوان الخنساء",
+    "year": "1889"
+   }
+  ],
+  "archive": {
+   "hits": 40,
+   "printedByDate": [
+    {
+     "id": "20240715_20240715_0701",
+     "title": "أنيس الجلساء في شرح ديوان الخنساء",
+     "year": 1895
+    },
+    {
+     "id": "AAlexandrina-149802",
+     "title": "149802_انيس_الجلساء_فى_ديوان_الخنساء",
+     "year": 1889
+    },
+    {
+     "id": "explaining-al-khansa-in-delightful-stanzas_202408",
+     "title": "أنيس الجلساء في شرح ديوان الخنساء",
+     "year": 1895
+    }
+   ]
+  }
+ },
+ {
+  "id": "0026KacbIbnZuhayr.Diwan.JK007537",
+  "kind": "diwan",
+  "title": "ديوان كعب بن زهير",
+  "author": "كعب بن زهير",
+  "openiti": [
+   {
+    "v": "0026KacbIbnZuhayr.Diwan.ShamAY0037833-ara1",
+    "ed": "",
+    "tok": 6211
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 23,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0030CurwaIbnHizam.Diwan.JK007555",
+  "kind": "diwan",
+  "title": "ديوان عروة بن حزام",
+  "author": "عروة بن حزام",
+  "openiti": [
+   {
+    "v": "0030CurwaIbnHizam.Diwan.ShamAY0037960-ara1",
+    "ed": "",
+    "tok": 1738
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0037IbnMuqbil.Diwan.JK007530",
+  "kind": "diwan",
+  "title": "ديوان ابن مقبل",
+  "author": "ابن مقبل",
+  "openiti": [
+   {
+    "v": "0037IbnMuqbil.Diwan.ShamAY0037879-ara1",
+    "ed": "",
+    "tok": 12817
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0040CaliIbnAbiTalib.Diwan.JK007540",
+  "kind": "diwan",
+  "title": "ديوان علي بن أبي طالب",
+  "author": "علي بن أبي طالب",
+  "openiti": [
+   {
+    "v": "0040CaliIbnAbiTalib.Diwan.ShamAY0037911-ara1",
+    "ed": "",
+    "tok": 7821
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-206580",
+    "title": "الحواشى الجليلة على المقدمة المسماة بالمطالب الح الب ال",
+    "year": "1886"
+   },
+   {
+    "id": "AAlexandrina-238798",
+    "title": "الحاشية الكبرى، المسماة، فيض الرحمن على المطال لمطالب",
+    "year": "1886"
+   },
+   {
+    "id": "AAlexandrina-191584",
+    "title": "الرد على مطالب الاقباط وهى رسالة تشتمل على ا لمسلمي",
+    "year": "1911"
+   },
+   {
+    "id": "AAlexandrina-193510",
+    "title": "هداية الطالبين لاحكام الدين على مذهب الامام مالك رض له عنا",
+    "year": "1912"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0041LabidIbnRabica.Diwan.JK007538",
+  "kind": "diwan",
+  "title": "ديوان لبيد بن ربيعة العامري",
+  "author": "لبيد بن ربيعة العامري",
+  "openiti": [
+   {
+    "v": "0041LabidIbnRabica.Diwan.Shamela0035077-ara1",
+    "ed": "دار المعرفة",
+    "tok": 13535
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0045JarwalIbnAwsHutaya.Diwan.JK007531",
+  "kind": "diwan",
+  "title": "ديوان الحطيئة",
+  "author": "الحطيئة",
+  "openiti": [
+   {
+    "v": "0045JarwalIbnAwsHutaya.Diwan.ShamAY0037850-ara1",
+    "ed": "",
+    "tok": 9052
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0050KhirniqBintBadr.Diwan.JK007506",
+  "kind": "diwan",
+  "title": "ديوان الخرنق بنت بدر",
+  "author": "الخرنق بنت بدر",
+  "openiti": [
+   {
+    "v": "0050KhirniqBintBadr.Diwan.ShamAY0037827-ara1",
+    "ed": "",
+    "tok": 551
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0054HassanIbnThabit.Diwan.JK007534",
+  "kind": "diwan",
+  "title": "ديوان حسان بن ثابت",
+  "author": "حسان بن ثابت",
+  "openiti": [
+   {
+    "v": "0054HassanIbnThabit.Diwan.ShamAY0037912-ara1",
+    "ed": "",
+    "tok": 20489
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-136357",
+    "title": "ديوان حسان بن ثابت الأنصاري",
+    "year": "1913"
+   }
+  ],
+  "archive": {
+   "hits": 45,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-063586",
+     "title": "063586 - ديوان سيدنا حسان بن ثابت",
+     "year": 1281
+    },
+    {
+     "id": "AAlexandrina-136357",
+     "title": "136357_ديوان_حسان_بن_ثابت_الانصارى_الخزرجى",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-137847",
+     "title": "137847 - ديوان سيدنا حسان بن ثابت",
+     "year": 1281
+    },
+    {
+     "id": "AAlexandrina-028173",
+     "title": "028173 - ديوان سيدنا حسان بن ثابت",
+     "year": 1281
+    }
+   ]
+  }
+ },
+ {
+  "id": "0060MucawiyaIbnAbiSufyan.Diwan.JK007541",
+  "kind": "diwan",
+  "title": "ديوان معاوية بن أبي سفيان",
+  "author": "معاوية بن أبي سفيان",
+  "openiti": [
+   {
+    "v": "0060MucawiyaIbnAbiSufyan.Diwan.Sham19Y0149482-ara1",
+    "ed": "الأولى، 1996 م :: دار صادر - بيروت",
+    "tok": 2961
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0060SuwaydIbnAbiKahil.Diwan.Sham19Y0149485",
+  "kind": "diwan",
+  "title": "ديوان سويد بن أبي كاهل اليشكري",
+  "author": "ابن أبي كاهل",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0063AbuDihbilJumahi.Diwan.Sham19Y0149016",
+  "kind": "diwan",
+  "title": "ديوان أبي دهبل الجمحي (رواية أبي عمرو الشيباني) :: ديوان أبي دهبل الجمحي",
+  "author": "أبو دهبل الجمحي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0068QaysIbnDharihLubna.Diwan.JK007557",
+  "kind": "diwan",
+  "title": "ديوان قيس لبنى",
+  "author": "قيس لبنى",
+  "openiti": [
+   {
+    "v": "0068QaysIbnDharihLubna.Diwan.ShamAY0037908-ara1",
+    "ed": "",
+    "tok": 4009
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0068QaysMajnunLayla.Diwan.JK007560",
+  "kind": "diwan",
+  "title": "ديوان مجنون ليلى",
+  "author": "مجنون ليلى",
+  "openiti": [
+   {
+    "v": "0068QaysMajnunLayla.Diwan.ShamAY0037853-ara1",
+    "ed": "",
+    "tok": 7919
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0080LaylaAkhyaliyya.Diwan.JK007559",
+  "kind": "diwan",
+  "title": "ديوان ليلى الأخيلية",
+  "author": "ليلى الأخيلية",
+  "openiti": [
+   {
+    "v": "0080LaylaAkhyaliyya.Diwan.Sham19Y0149874-ara1",
+    "ed": "وزارة الثقافة والإرشاد - مديرية الثقافة العامة، العراق",
+    "tok": 3579
+   },
+   {
+    "v": "0080LaylaAkhyaliyya.Diwan.ShamAY0037836-ara1",
+    "ed": "",
+    "tok": 2803
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0080UqayshirAsadi.Diwan.JK007539",
+  "kind": "diwan",
+  "title": "ديوان الأقيشر السعدي",
+  "author": "الأقيشر السعدي",
+  "openiti": [
+   {
+    "v": "0080UqayshirAsadi.Diwan.ShamAY0037940-ara1",
+    "ed": "",
+    "tok": 1937
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0082JamilButhayna.Diwan.JK007550",
+  "kind": "diwan",
+  "title": "ديوان جميل بثينة",
+  "author": "جميل بثينة",
+  "openiti": [
+   {
+    "v": "0082JamilButhayna.Diwan.ShamAY0037931-ara1",
+    "ed": "",
+    "tok": 7590
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0090AkhtalShacir.Diwan.JK007544",
+  "kind": "diwan",
+  "title": "ديوان الأخطل",
+  "author": "الأخطل",
+  "openiti": [
+   {
+    "v": "0090AkhtalShacir.Diwan.ShamAY0037927-ara1",
+    "ed": "",
+    "tok": 21976
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028775",
+    "title": "شعر الاخطل",
+    "year": "1891"
+   },
+   {
+    "id": "AAlexandrina-133063",
+    "title": "شعر الاخطل",
+    "year": "1891"
+   },
+   {
+    "id": "AAlexandrina-136595",
+    "title": "شعر الاخطل",
+    "year": "1891"
+   }
+  ],
+  "archive": {
+   "hits": 15,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-133063",
+     "title": "133063 - شعر الاخطل",
+     "year": 1891
+    },
+    {
+     "id": "AAlexandrina-028775",
+     "title": "028775 - شعر الاخطل",
+     "year": 1891
+    },
+    {
+     "id": "AAlexandrina-132766",
+     "title": "132766 - شعر الاخطل",
+     "year": 1891
+    },
+    {
+     "id": "AAlexandrina-101780",
+     "title": "101780_الاخطل_فى_سيرته_ونفسيته_وشعره",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-136595",
+     "title": "136595 - شعر الاخطل",
+     "year": 1891
+    }
+   ]
+  }
+ },
+ {
+  "id": "0090RaciNumayriShacir.Diwan.JK007545",
+  "kind": "diwan",
+  "title": "ديوان الراعي النميري",
+  "author": "الراعي النميري",
+  "openiti": [
+   {
+    "v": "0090RaciNumayriShacir.Diwan.ShamAY0037882-ara1",
+    "ed": "",
+    "tok": 13524
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 8,
+   "printedByDate": [
+    {
+     "id": "hm2273",
+     "title": "شعر الراعي النميري، دراسة وتحقيق",
+     "year": 1400
+    }
+   ]
+  }
+ },
+ {
+  "id": "0090WaddahYaman.Diwan.JK007562",
+  "kind": "diwan",
+  "title": "ديوان وضاح اليمن",
+  "author": "وضاح اليمن",
+  "openiti": [
+   {
+    "v": "0090WaddahYaman.Diwan.ShamAY0037963-ara1",
+    "ed": "",
+    "tok": 2571
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0093IbnAbiRabica.Diwan.JK007556",
+  "kind": "diwan",
+  "title": "ديوان عمر ابن أبي ربيعة",
+  "author": "عمر ابن أبي ربيعة",
+  "openiti": [
+   {
+    "v": "0093IbnAbiRabica.Diwan.ShamAY0037902-ara1",
+    "ed": "",
+    "tok": 37097
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0095CadiIbnRiqac.Diwan.JK007553",
+  "kind": "diwan",
+  "title": "ديوان عدي بن الرقاع",
+  "author": "عدي بن الرقاع",
+  "openiti": [
+   {
+    "v": "0095CadiIbnRiqac.Diwan.ShamAY0037957-ara1",
+    "ed": "",
+    "tok": 3183
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 6,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0105AhwasAnsari.Diwan.JK007543",
+  "kind": "diwan",
+  "title": "ديوان الأحوص",
+  "author": "الأحوص",
+  "openiti": [
+   {
+    "v": "0105AhwasAnsari.Diwan.ShamAY0037939-ara1",
+    "ed": "",
+    "tok": 8470
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0105KuthayyirCazza.Diwan.JK007558",
+  "kind": "diwan",
+  "title": "ديوان كثير عزة",
+  "author": "كثير عزة",
+  "openiti": [
+   {
+    "v": "0105KuthayyirCazza.Diwan.ShamAY0037909-ara1",
+    "ed": "",
+    "tok": 17912
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0110Farazdaq.Diwan.JK007547",
+  "kind": "diwan",
+  "title": "ديوان الفرزدق",
+  "author": "الفرزدق",
+  "openiti": [
+   {
+    "v": "0110Farazdaq.Diwan.ShamAY0037829-ara1",
+    "ed": "",
+    "tok": 6400
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 20,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0110JarirShacir.Diwan.JK007549",
+  "kind": "diwan",
+  "title": "ديوان جرير",
+  "author": "جرير",
+  "openiti": [
+   {
+    "v": "0110JarirShacir.Diwan.Sham19Y0133412-ara1",
+    "ed": "د. نعمان محمد أمين طه :: الثالثة :: دار المعارف، القاهرة - مصر",
+    "tok": 114879
+   },
+   {
+    "v": "0110JarirShacir.Diwan.ShamAY0037926-ara1",
+    "ed": "",
+    "tok": 51257
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-059069",
+    "title": "تاريخ ابى جعفر محمد بن جرير الطبرى",
+    "year": "1881"
+   },
+   {
+    "id": "AAlexandrina-106598",
+    "title": "تاريخ ابى جعفر محمد بن جرير الطبرى",
+    "year": "1881"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-146341",
+     "title": "146341 - شرح ديوان جرير",
+     "year": 1353
+    },
+    {
+     "id": "AAlexandrina-100968",
+     "title": "100968 - نقائض جرير والأخطل",
+     "year": 1922
+    },
+    {
+     "id": "AAlexandrina-046286",
+     "title": "046286_الجزء_الاول_الثانى_من_ديوان_جرير_بن_عطية_الخطفى_التميمى",
+     "year": 1313
+    }
+   ]
+  }
+ },
+ {
+  "id": "0117DhuRumma.Diwan.JK007551",
+  "kind": "diwan",
+  "title": "ديوان ذو الرمة",
+  "author": "ذو الرمة",
+  "openiti": [
+   {
+    "v": "0117DhuRumma.Diwan.ShamAY0037932-ara1",
+    "ed": "",
+    "tok": 26827
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-149959",
+    "title": "ديوان شعر ذي الرمة غيلان بن عقبة العدوي",
+    "year": "1919"
+   },
+   {
+    "id": "AAlexandrina-080217",
+    "title": "ديوان شعر ذى الرمة وهو غيلان بن عقبة العدوى",
+    "year": "1919"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0125NabighaShaybani.Diwan.JK007548",
+  "kind": "diwan",
+  "title": "ديوان النابغة الشيباني",
+  "author": "النابغة الشيباني",
+  "openiti": [
+   {
+    "v": "0125NabighaShaybani.Diwan.ShamAY0037897-ara1",
+    "ed": "",
+    "tok": 10933
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0125Tirimmah.Diwan.JK007546",
+  "kind": "diwan",
+  "title": "ديوان الطرماح",
+  "author": "الطرماح",
+  "openiti": [
+   {
+    "v": "0125Tirimmah.Diwan.ShamAY0037894-ara1",
+    "ed": "",
+    "tok": 12526
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 4,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0130CurwaIbnUdhayna.Diwan.JK007554",
+  "kind": "diwan",
+  "title": "ديوان عروة بن أذينة",
+  "author": "عروة بن أذينة",
+  "openiti": [
+   {
+    "v": "0130CurwaIbnUdhayna.Diwan.ShamAY0037958-ara1",
+    "ed": "",
+    "tok": 6828
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0130IbnBashirKhariji.Diwan.JK007627",
+  "kind": "diwan",
+  "title": "ديوان محمد بن بشير الخارجي",
+  "author": "محمد بن بشير الخارجي",
+  "openiti": [
+   {
+    "v": "0130IbnBashirKhariji.Diwan.ShamAY0037855-ara1",
+    "ed": "",
+    "tok": 2977
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0167BashsharIbnBurdShacir.Diwan.JK007613",
+  "kind": "diwan",
+  "title": "ديوان بشار بن برد",
+  "author": "بشار بن برد",
+  "openiti": [
+   {
+    "v": "0167BashsharIbnBurdShacir.Diwan.ShamAY0037930-ara1",
+    "ed": "",
+    "tok": 67810
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 17,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0173SayyidHimyari.Diwan.ShamAY0037888",
+  "kind": "diwan",
+  "title": "ديوان السيد الحميري :: ديوان السيد الحميري ",
+  "author": "إسماعيل بن محمد بن يزيد بن ربيعة بن مفرع الحميري. لقبه \" السيد \" وكنيته \" أبو هاشم \" وجده \" يزيد بن ربيعة \" :: السيد الحميري",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0180AbuShamaqmaq.Diwan.JK007542",
+  "kind": "diwan",
+  "title": "ديوان أبو الشمقمق",
+  "author": "أبو الشمقمق",
+  "openiti": [
+   {
+    "v": "0180AbuShamaqmaq.Diwan.ShamAY0037964-ara1",
+    "ed": "",
+    "tok": 2152
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0181IbnMubarak.Diwan.JK007552",
+  "kind": "diwan",
+  "title": "ديوان عبد الله بن المبارك",
+  "author": "ابن مبارك",
+  "openiti": [
+   {
+    "v": "0181IbnMubarak.Diwan.ShamAY0037918-ara1",
+    "ed": "",
+    "tok": 1128
+   },
+   {
+    "v": "0181IbnMubarak.Diwan.ShamAY0037919-ara1",
+    "ed": "سعد كريم الفقي",
+    "tok": 7748
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 37,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0182MarwanIbnAbiHafsa.Diwan.JK007561",
+  "kind": "diwan",
+  "title": "ديوان مروان ابن أبي حفصة",
+  "author": "مروان ابن أبي حفصة",
+  "openiti": [
+   {
+    "v": "0182MarwanIbnAbiHafsa.Diwan.ShamAY0037859-ara1",
+    "ed": "",
+    "tok": 5735
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0183AbuHayyaNumayri.Shicr.Sham19Y0148540",
+  "kind": "diwan",
+  "title": "شعر أبي حية النميري",
+  "author": "أبو حية النميري",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0192IbnAhnaf.Diwan.JK007582",
+  "kind": "diwan",
+  "title": "ديوان أبو الفضل بن الأحنف",
+  "author": "أبو الفضل بن الأحنف",
+  "openiti": [
+   {
+    "v": "0192IbnAhnaf.Diwan.ShamAY0037818-ara1",
+    "ed": "",
+    "tok": 15439
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0198AbuNuwasShacir.Diwan.JK007586",
+  "kind": "diwan",
+  "title": "ديوان أبو نواس",
+  "author": "أبو نواس",
+  "openiti": [
+   {
+    "v": "0198AbuNuwasShacir.Diwan.JK007604-ara1",
+    "ed": "",
+    "tok": 62707
+   },
+   {
+    "v": "0198AbuNuwasShacir.Diwan.ShamAY0037825-ara1",
+    "ed": "",
+    "tok": 8727
+   },
+   {
+    "v": "0198AbuNuwasShacir.Diwan.ShamAY0037852-ara1",
+    "ed": "",
+    "tok": 56076
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-204243",
+    "title": "نوادر ابو نواس بالتمام و الكمال",
+    "year": "1882"
+   }
+  ],
+  "archive": {
+   "hits": 7,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-204243",
+     "title": "204243_نوادر_ابو_نواس_بالتمام_و_الكمال",
+     "year": 1882
+    },
+    {
+     "id": "AAlexandrina-140149",
+     "title": "140149 - ابو نواس - قصة حياته وشعره",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0198RabicaRaqqi.Diwan.JK007617",
+  "kind": "diwan",
+  "title": "ديوان ربيعة الرقي",
+  "author": "ربيعة الرقي",
+  "openiti": [
+   {
+    "v": "0198RabicaRaqqi.Diwan.ShamAY0037920-ara1",
+    "ed": "",
+    "tok": 2504
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0200AbuShis.Diwan.JK007578",
+  "kind": "diwan",
+  "title": "ديوان أبو الشيص محمد",
+  "author": "أبو الشيص محمد",
+  "openiti": [
+   {
+    "v": "0200AbuShis.Diwan.ShamAY0037814-ara1",
+    "ed": "",
+    "tok": 3878
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0204Shafici.Diwan.JK007599",
+  "kind": "diwan",
+  "title": "ديوان الإمام الشافعي",
+  "author": "الإمام الشافعي",
+  "openiti": [
+   {
+    "v": "0204Shafici.Diwan.ShamAY0037916-ara1",
+    "ed": "",
+    "tok": 4343
+   },
+   {
+    "v": "0204Shafici.Diwan.ShamAY0037917-ara1",
+    "ed": "",
+    "tok": 4438
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-112191",
+    "title": "كتاب التنبيه فى الفقه على مذهب الامام الشافعى",
+    "year": "1879"
+   },
+   {
+    "id": "AAlexandrina-128016",
+    "title": "كتاب التنبيه فى الفقه على مذهب الامام الشافعى",
+    "year": "1879"
+   },
+   {
+    "id": "AAlexandrina-200247",
+    "title": "سعادة المبتدئين فى علم الدين على مذهب الامام الشافعى",
+    "year": "1911"
+   },
+   {
+    "id": "AAlexandrina-019276",
+    "title": "كتاب متن المنهج فى مذهب الامام الشافعى",
+    "year": "1924"
+   }
+  ],
+  "archive": {
+   "hits": 37,
+   "printedByDate": [
+    {
+     "id": "dfsesh",
+     "title": "فهم السنة وضوابطه عند الامام الشافعي د. نادر وادي",
+     "year": 1441
+    }
+   ]
+  }
+ },
+ {
+  "id": "0210CulayyaBintMahdi.Diwan.JK007624",
+  "kind": "diwan",
+  "title": "ديوان علية بنت المهدي",
+  "author": "علية بنت المهدي",
+  "openiti": [
+   {
+    "v": "0210CulayyaBintMahdi.Diwan.ShamAY0037900-ara1",
+    "ed": "",
+    "tok": 2602
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0211AbuCatahiya.Diwan.JK007579",
+  "kind": "diwan",
+  "title": "ديوان أبو العتاهية",
+  "author": "أبو العتاهي",
+  "openiti": [
+   {
+    "v": "0211AbuCatahiya.Diwan.ShamAY0037815-ara1",
+    "ed": "",
+    "tok": 12200
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0213IbnJabalaShacir.Diwan.JK007622",
+  "kind": "diwan",
+  "title": "ديوان علي بن جبلة",
+  "author": "علي بن جبلة",
+  "openiti": [
+   {
+    "v": "0213IbnJabalaShacir.Diwan.ShamAY0037898-ara1",
+    "ed": "",
+    "tok": 692
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0215IbnHazimBahili.Diwan.JK007628",
+  "kind": "diwan",
+  "title": "ديوان محمد بن حازم الباهلي",
+  "author": "محمد بن حازم الباهلي",
+  "openiti": [
+   {
+    "v": "0215IbnHazimBahili.Diwan.ShamAY0037856-ara1",
+    "ed": "",
+    "tok": 3695
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0231AbuTamam.Diwan.JK007583",
+  "kind": "diwan",
+  "title": "ديوان أبو تمام",
+  "author": "أبو تمام",
+  "openiti": [
+   {
+    "v": "0231AbuTamam.Diwan.ShamAY0037821-ara1",
+    "ed": "",
+    "tok": 67218
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-204243",
+    "title": "نوادر ابو نواس بالتمام و الكمال",
+    "year": "1882"
+   }
+  ],
+  "archive": {
+   "hits": 7,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-135931",
+     "title": "135931_ديوان_الحماسة_وهو_ما_اختاره_ابو_تمام_حبيب_بن_اوس_رح_يحل",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-164351",
+     "title": "164351_ديوان_الحماسة_وهو_ما_اختاره_ابو_تمام_حبيب_بن_اوس_رح_يحل",
+     "year": 1322
+    },
+    {
+     "id": "AAlexandrina-028628",
+     "title": "028628_ديوان_الحماسة_وهو_ما_اختاره_ابو_تمام_حبيب_بن_اوس_الطائى_من",
+     "year": 1322
+    },
+    {
+     "id": "AAlexandrina-093177",
+     "title": "093177_الجزء_الثانى_من_ديوان_الحماسة_وهو_ما_اختاره_ابو_تمام_حب_العرب",
+     "year": 1927
+    }
+   ]
+  }
+ },
+ {
+  "id": "0235DikJinn.Diwan.JK007616",
+  "kind": "diwan",
+  "title": "ديوان ديك الجن",
+  "author": "ديك الجن",
+  "openiti": [
+   {
+    "v": "0235DikJinn.Diwan.ShamAY0037948-ara1",
+    "ed": "",
+    "tok": 7527
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 9,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0239CumaraIbnCaqil.Diwan.Sham19Y0149872",
+  "kind": "diwan",
+  "title": "ديوان عمارة بن عقيل :: ديوان عمارة بن عقيل (المتوفي: 239 ه)",
+  "author": "عمارة بن عقيل",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0240CabdSamadIbnMucadhdhal.Diwan.JK007619",
+  "kind": "diwan",
+  "title": "ديوان عبد الصمد بن المعذل",
+  "author": "عبد الصمد بن المعذل",
+  "openiti": [
+   {
+    "v": "0240CabdSamadIbnMucadhdhal.Diwan.ShamAY0037953-ara1",
+    "ed": "",
+    "tok": 6584
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0246DicbilKhuzaci.Diwan.JK007615",
+  "kind": "diwan",
+  "title": "ديوان دعبل بن علي",
+  "author": "دعبل بن علي",
+  "openiti": [
+   {
+    "v": "0246DicbilKhuzaci.Diwan.ShamAY0037947-ara1",
+    "ed": "",
+    "tok": 10813
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539",
+  "kind": "diwan",
+  "title": "ديوان أبي الأسود الدؤلي",
+  "author": "أبو سعيد السكري",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0283IbnRumi.Diwan.JK007589",
+  "kind": "diwan",
+  "title": "ديوان ابن الرومي",
+  "author": "ابن الرومي",
+  "openiti": [
+   {
+    "v": "0283IbnRumi.Diwan.ShamAY0037838-ara1",
+    "ed": "",
+    "tok": 360117
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-161468",
+    "title": "ديوان ابن الرومي",
+    "year": "1917"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0284Buhturi.Diwan.JK007601",
+  "kind": "diwan",
+  "title": "ديوان البحتري",
+  "author": "البحتري",
+  "openiti": [
+   {
+    "v": "0284Buhturi.Diwan.ShamAY0037844-ara1",
+    "ed": "",
+    "tok": 12441
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-209458",
+    "title": "ديوان البحترى",
+    "year": "1882"
+   },
+   {
+    "id": "AAlexandrina-033460",
+    "title": "الجزء الاول من ديوان البحترى",
+    "year": "1911"
+   },
+   {
+    "id": "AAlexandrina-209456",
+    "title": "ديوان البحترى",
+    "year": "1911"
+   }
+  ],
+  "archive": {
+   "hits": 42,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0296IbnMuctazz.Diwan.JK007592",
+  "kind": "diwan",
+  "title": "ديوان ابن المعتز",
+  "author": "ابن المعتز",
+  "openiti": [
+   {
+    "v": "0296IbnMuctazz.Diwan.ShamAY0037841-ara1",
+    "ed": "",
+    "tok": 44174
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-206566",
+    "title": "ديوان عبد الله بن المعتز",
+    "year": "1912"
+   }
+  ],
+  "archive": {
+   "hits": 55,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-149166",
+     "title": "149166_ارجوزة_امير_المؤمنين_عبد_الله_بن_المعتز_العباسى_المتوف_المؤمن",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-149172",
+     "title": "149172 - ديوان عبد الله بن المعتز",
+     "year": 1332
+    },
+    {
+     "id": "AAlexandrina-206566",
+     "title": "206566 - ديوان عبد الله بن المعتز",
+     "year": 1912
+    },
+    {
+     "id": "OrgozotAbdAllAhAmoatazAlAbbasy",
+     "title": "أرجوزة عبد الله بن المعتز العباسي في تاريخ المعتضد بالله",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-027793",
+     "title": "027793_ارجوزة_امير_المؤمنين_عبد_الله_بن_المعتز_العباسى_المتوفى_قتيلا",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-027911",
+     "title": "027911 - ديوان عبد الله بن المعتز",
+     "year": 1332
+    }
+   ]
+  }
+ },
+ {
+  "id": "0321IbnDuraydAzdi.Diwan.JK007595",
+  "kind": "diwan",
+  "title": "ديوان ابن دريد",
+  "author": "ابن دريد الأزدي",
+  "openiti": [
+   {
+    "v": "0321IbnDuraydAzdi.Diwan.ShamAY0037867-ara1",
+    "ed": "",
+    "tok": 8572
+   },
+   {
+    "v": "0321IbnDuraydAzdi.Diwan.ShamIbadiyya0000652-ara1",
+    "ed": "",
+    "tok": 9264
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "20220320_20220320_1651",
+     "title": "تخميس مقصورة ابن دريد",
+     "year": 1925
+    }
+   ]
+  }
+ },
+ {
+  "id": "0328IbnCabdRabbih.Diwan.JK007571",
+  "kind": "diwan",
+  "title": "ديوان ابن عبد ربه",
+  "author": "ابن عبد ربه :: أبو عمر محمد بن محمد بن عبد ربه",
+  "openiti": [
+   {
+    "v": "0328IbnCabdRabbih.Diwan.ShamAY0037874-ara1",
+    "ed": "",
+    "tok": 17285
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0354Mutanabbi.Diwan.JK007610",
+  "kind": "diwan",
+  "title": "ديوان المتنبي",
+  "author": "المتنبي",
+  "openiti": [
+   {
+    "v": "0354Mutanabbi.Diwan.ShamAY0037830-ara1",
+    "ed": "",
+    "tok": 8483
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-053475",
+    "title": "ديوان المتنبى وشرحه",
+    "year": "1860"
+   },
+   {
+    "id": "AAlexandrina-224000",
+    "title": "ديوان أبي الطيب المتنبي",
+    "year": "1861"
+   },
+   {
+    "id": "AAlexandrina-140558",
+    "title": "ديوان ابى الطيب المتنبى",
+    "year": "1891"
+   },
+   {
+    "id": "AAlexandrina-071458",
+    "title": "ديوان ابى الطيب احمد بن الحسين الشهير بالمتنبى",
+    "year": "1898"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "MS.ARA.1938",
+     "title": "ديوان المتنبي Diwān al-Mutanabbī",
+     "year": 1622
+    }
+   ]
+  }
+ },
+ {
+  "id": "0357AbuFirasHamdani.Diwan.JK007584",
+  "kind": "diwan",
+  "title": "ديوان أبو فراس الحمداني",
+  "author": "أبو فراس الحمداني",
+  "openiti": [
+   {
+    "v": "0357AbuFirasHamdani.Diwan.ShamAY0037823-ara1",
+    "ed": "",
+    "tok": 23552
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0360KushajimShacir.Diwan.JK007626",
+  "kind": "diwan",
+  "title": "ديوان كشاجم",
+  "author": "كشاجم الشاعر",
+  "openiti": [
+   {
+    "v": "0360KushajimShacir.Diwan.ShamAY0037962-ara1",
+    "ed": "",
+    "tok": 26252
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 7,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0362IbnHaniAndalusi.Diwan.JK007572",
+  "kind": "diwan",
+  "title": "ديوان ابن هانئ الأندلسي",
+  "author": "ابن هانئ الأندلسي",
+  "openiti": [
+   {
+    "v": "0362IbnHaniAndalusi.Diwan.ShamAY0037881-ara1",
+    "ed": "",
+    "tok": 33946
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0362SariRaffa.Diwan.JK007606",
+  "kind": "diwan",
+  "title": "ديوان السري الرفاء",
+  "author": "السري الرفاء",
+  "openiti": [
+   {
+    "v": "0362SariRaffa.Diwan.ShamAY0037885-ara1",
+    "ed": "",
+    "tok": 62889
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0380Khalidiyyan.Diwan.ShamAY0037826",
+  "kind": "diwan",
+  "title": "ديوان الخالديان",
+  "author": "الخالديان :: الخالديان أبو بكر محمد بن هاشم الخالدي، ( المتوفى: نحو 380ه)، و أبو عثمان سعيد بن هاشم الخالدي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0385WaWaDimashqi.Diwan.JK007611",
+  "kind": "diwan",
+  "title": "ديوان الواواء الدمشقي",
+  "author": "الواواء الدمشقي",
+  "openiti": [
+   {
+    "v": "0385WaWaDimashqi.Diwan.ShamAY0037832-ara1",
+    "ed": "",
+    "tok": 15728
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0398BadicZamanHamadhani.Diwan.JK007612",
+  "kind": "diwan",
+  "title": "ديوان بديع الزمان الهمذاني",
+  "author": "بديع الزمان الهمذاني",
+  "openiti": [
+   {
+    "v": "0398BadicZamanHamadhani.Diwan.ShamAY0037929-ara1",
+    "ed": "",
+    "tok": 13290
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-136601",
+    "title": "مقامات ابى الفضل بديع الزمان الهمذانى",
+    "year": "1889"
+   },
+   {
+    "id": "AAlexandrina-161994",
+    "title": "رسايل ابى الفضل بديع الزمان الهمذانى وبهامشها مقاماته",
+    "year": "1898"
+   },
+   {
+    "id": "AAlexandrina-144702",
+    "title": "مقامات أبي الفضل بديع الزمان الهمذاني",
+    "year": "1908"
+   },
+   {
+    "id": "AAlexandrina-028189",
+    "title": "مقامات ابى الفضل بديع الزمان الهمذانى",
+    "year": "1923"
+   }
+  ],
+  "archive": {
+   "hits": 34,
+   "printedByDate": [
+    {
+     "id": "njp.32101073505842",
+     "title": "مقامات ابي الفضل بديع الزمان الهمذاني",
+     "year": 1889
+    },
+    {
+     "id": "AAlexandrina-144702",
+     "title": "144702_مقامات_أبي_الفضل_بديع_الزمان_الهمذاني",
+     "year": 1908
+    }
+   ]
+  }
+ },
+ {
+  "id": "0406SharifRadi.Diwan.JK007608",
+  "kind": "diwan",
+  "title": "ديوان الشريف الرضي",
+  "author": "الشريف الرضي :: أبو الحسن محمد بن الحسين بن موسى",
+  "openiti": [
+   {
+    "v": "0406SharifRadi.Diwan.Masaha003399Vols-ara1",
+    "ed": "دار الجيل",
+    "tok": 199500
+   },
+   {
+    "v": "0406SharifRadi.Diwan.ShamAY0037890-ara1",
+    "ed": "",
+    "tok": 147288
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 24,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0416CaliIbnMuhammadTihami.Diwan.JK007623",
+  "kind": "diwan",
+  "title": "ديوان علي بن محمد التهامي",
+  "author": "علي بن محمد التهامي",
+  "openiti": [
+   {
+    "v": "0416CaliIbnMuhammadTihami.Diwan.ShamAY0037899-ara1",
+    "ed": "",
+    "tok": 27223
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0421IbnDarrajQastali.Diwan.JK007566",
+  "kind": "diwan",
+  "title": "ديوان ابن دارج القسطلي",
+  "author": "ابن دارج القسطلي",
+  "openiti": [
+   {
+    "v": "0421IbnDarrajQastali.Diwan.ShamAY0037866-ara1",
+    "ed": "",
+    "tok": 58785
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0426IbnShuhaydAshjaci.Diwan.JK007570",
+  "kind": "diwan",
+  "title": "ديوان ابن شهيد",
+  "author": "ابن شهيد",
+  "openiti": [
+   {
+    "v": "0426IbnShuhaydAshjaci.Diwan.ShamAY0037873-ara1",
+    "ed": "",
+    "tok": 8024
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0428MihyarDaylami.Diwan.JK007630",
+  "kind": "diwan",
+  "title": "ديوان مهيار الديلمي",
+  "author": "مهيار الديلمي",
+  "openiti": [
+   {
+    "v": "0428MihyarDaylami.Diwan.ShamAY0037863-ara1",
+    "ed": "",
+    "tok": 204833
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028579",
+    "title": "ديوان مهيار الديلمي",
+    "year": "1925"
+   }
+  ],
+  "archive": {
+   "hits": 14,
+   "printedByDate": [
+    {
+     "id": "mihyar-al-daylami-2",
+     "title": "مهيار الديلمي 2",
+     "year": 1925
+    },
+    {
+     "id": "mihyar-al-daylami",
+     "title": "مهيار الديلمي",
+     "year": 1925
+    }
+   ]
+  }
+ },
+ {
+  "id": "0429AbuMansurThacalibi.Diwan.JK007585",
+  "kind": "diwan",
+  "title": "ديوان أبو منصور الثعالبي",
+  "author": "الثعالبي :: أبو منصور عبد الملك بن محمد بن اسماعيل الثعالبي",
+  "openiti": [
+   {
+    "v": "0429AbuMansurThacalibi.Diwan.ShamAY0037824-ara1",
+    "ed": "",
+    "tok": 4137
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0436AbuFadlMikali.Diwan.JK007581",
+  "kind": "diwan",
+  "title": "ديوان أبو الفضل الميكالي",
+  "author": "أبو الفضل الميكالي",
+  "openiti": [
+   {
+    "v": "0436AbuFadlMikali.Diwan.ShamAY0037817-ara1",
+    "ed": "",
+    "tok": 5730
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0436SharifMurtada.Diwan.ShamAY0037891",
+  "kind": "diwan",
+  "title": "ديوان الشريف المرتضى :: ديوان الشريف المرتضى ",
+  "author": "الشريف المرتضى",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0449AbuCalaMacarri.Diwan.JK007580",
+  "kind": "diwan",
+  "title": "ديوان أبو العلاء المعري",
+  "author": "أبو العلاء المعري",
+  "openiti": [
+   {
+    "v": "0449AbuCalaMacarri.Diwan.ShamAY0037816-ara1",
+    "ed": "",
+    "tok": 108772
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-156931",
+    "title": "رسالة الغفران الرسالة التى كتبها ابو العلاء المعرى الى الاريب",
+    "year": "1903"
+   }
+  ],
+  "archive": {
+   "hits": 20,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0457IbnAbiHasina.Diwan.Sham19Y0148536",
+  "kind": "diwan",
+  "title": "ديوان ابن أبي حصينة",
+  "author": "ابن أبي حصينة :: الأمير أبو الفتح الحسن بن عبد الله المشهور بابن أبي حصينة السلمي المعري",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0460AbuIshaqIlbiri.Diwan.JK000032",
+  "kind": "diwan",
+  "title": "ديوان أبي إسحاق الإلبيري",
+  "author": "أبو اسحاق الالبيري",
+  "openiti": [
+   {
+    "v": "0460AbuIshaqIlbiri.Diwan.JK007563-ara1",
+    "ed": "",
+    "tok": 7810
+   },
+   {
+    "v": "0460AbuIshaqIlbiri.Diwan.Shamela0006869-ara1",
+    "ed": "د. محمد رضوان الداية :: دار قتيبة - دمشق",
+    "tok": 7505
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0463IbnRashiqQayrawani.Diwan.JK007596",
+  "kind": "diwan",
+  "title": "ديوان ابن رشيق القيرواني الأزدي",
+  "author": "ابن رشيق القيرواني الأزدي",
+  "openiti": [
+   {
+    "v": "0463IbnRashiqQayrawani.Diwan.ShamAY0037868-ara1",
+    "ed": "",
+    "tok": 4969
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0463IbnZaydun.Diwan.JK007568",
+  "kind": "diwan",
+  "title": "ديوان ابن زيدون",
+  "author": "ابن زيدون",
+  "openiti": [
+   {
+    "v": "0463IbnZaydun.Diwan.ShamAY0037870-ara1",
+    "ed": "",
+    "tok": 22255
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-143040",
+    "title": "كتاب سرح العيون شرح رسالة ابن زيدون",
+    "year": "1903"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-096559",
+     "title": "096559_الدر_المخزون_فى_شرح_رسالة_ابن_زيدون_وهى_الرسالة_ال_من_ملو",
+     "year": 1926
+    },
+    {
+     "id": "AAlexandrina-143040",
+     "title": "143040_كتاب_سرح_العيون_شرح_رسالة_ابن_زيدون",
+     "year": 1903
+    },
+    {
+     "id": "AAlexandrina-109929",
+     "title": "109929 - ديوان ابن زيدون",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0466IbnSinanKhafaji.Diwan.JK007620",
+  "kind": "diwan",
+  "title": "ديوان عبد الله الخفاجي",
+  "author": "عبد الله الخفاجي",
+  "openiti": [
+   {
+    "v": "0466IbnSinanKhafaji.Diwan.ShamAY0037956-ara1",
+    "ed": "",
+    "tok": 23455
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0467IbnHasanBakharzi.Diwan.JK007600",
+  "kind": "diwan",
+  "title": "ديوان الباخرزي",
+  "author": "الباخرزي",
+  "openiti": [
+   {
+    "v": "0467IbnHasanBakharzi.Diwan.ShamAY0037843-ara1",
+    "ed": "",
+    "tok": 11186
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0473IbnHayyus.Diwan.JK007594",
+  "kind": "diwan",
+  "title": "ديوان ابن حيوس",
+  "author": "ابن حيوس",
+  "openiti": [
+   {
+    "v": "0473IbnHayyus.Diwan.ShamAY0037864-ara1",
+    "ed": "",
+    "tok": 68721
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 7,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0480IbnHaddadQaysi.Diwan.JK007573",
+  "kind": "diwan",
+  "title": "ديوان الحداد القيسي",
+  "author": "الحداد القيسي",
+  "openiti": [
+   {
+    "v": "0480IbnHaddadQaysi.Diwan.ShamAY0037849-ara1",
+    "ed": "",
+    "tok": 5829
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0507AbiwardiShacir.Diwan.JK007598",
+  "kind": "diwan",
+  "title": "ديوان الأبيوردي",
+  "author": "الأبيوردي",
+  "openiti": [
+   {
+    "v": "0507AbiwardiShacir.Diwan.ShamAY0037938-ara1",
+    "ed": "",
+    "tok": 59916
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0517IbnKhayyatShacir.Diwan.JK007588",
+  "kind": "diwan",
+  "title": "ديوان ابن الخياط",
+  "author": "ابن الخياط",
+  "openiti": [
+   {
+    "v": "0517IbnKhayyatShacir.Diwan.Sham19Y0148537-ara1",
+    "ed": "1377 هـ - 1958 هـ :: المجمع العلمي العربي بدمشق",
+    "tok": 32416
+   },
+   {
+    "v": "0517IbnKhayyatShacir.Diwan.ShamAY0037837-ara1",
+    "ed": "",
+    "tok": 29960
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-203030",
+    "title": "ديوان ابن الخياط",
+    "year": "1924"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-203030",
+     "title": "203030 - ديوان ابن الخياط",
+     "year": 1924
+    }
+   ]
+  }
+ },
+ {
+  "id": "0527IbnHamdis.Diwan.JK007576",
+  "kind": "diwan",
+  "title": "ديوان عبد الجبار بن حمديس",
+  "author": "عبد الجبار بن حمديس",
+  "openiti": [
+   {
+    "v": "0527IbnHamdis.Diwan.ShamAY0037952-ara1",
+    "ed": "",
+    "tok": 58381
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0528HakamIbnAbiSalt.Diwan.ShamAY0037851",
+  "kind": "diwan",
+  "title": "ديوان الحكم بن أبي الصلت :: ديوان الحكم بن أبي الصلت ",
+  "author": "الحكم بن أبي الصلت :: أمية بن عبد العزيز الأندلسي أبو الصلت (1068 1134م)",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0528IbnZaqqaqBalansi.Diwan.JK007564",
+  "kind": "diwan",
+  "title": "ديوان ابن الزقاق البلنسي",
+  "author": "ابن الزقاق البلنسي",
+  "openiti": [
+   {
+    "v": "0528IbnZaqqaqBalansi.Diwan.ShamAY0037839-ara1",
+    "ed": "",
+    "tok": 8897
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 4,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0533IbnKhafajaShacir.Diwan.JK007565",
+  "kind": "diwan",
+  "title": "ديوان ابن خفاجة",
+  "author": "ابن خفاجة",
+  "openiti": [
+   {
+    "v": "0533IbnKhafajaShacir.Diwan.ShamAY0037865-ara1",
+    "ed": "",
+    "tok": 7191
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0548IbnQaysaraniShacir.Diwan.JK007591",
+  "kind": "diwan",
+  "title": "ديوان ابن القيسراني",
+  "author": "ابن القيسراني",
+  "openiti": [
+   {
+    "v": "0548IbnQaysaraniShacir.Diwan.ShamAY0037840-ara1",
+    "ed": "",
+    "tok": 20498
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 36,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0567CarqalaKalbi.Diwan.JK007621",
+  "kind": "diwan",
+  "title": "ديوان عرقلة الكلبي",
+  "author": "عرقلة الكلبي",
+  "openiti": [
+   {
+    "v": "0567CarqalaKalbi.Diwan.ShamAY0037935-ara1",
+    "ed": "",
+    "tok": 8913
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0572RusafiBalansi.Diwan.JK007575",
+  "kind": "diwan",
+  "title": "ديوان الرصافي البلنسي",
+  "author": "الرصافي البلنسي",
+  "openiti": [
+   {
+    "v": "0572RusafiBalansi.Diwan.ShamAY0037883-ara1",
+    "ed": "",
+    "tok": 5351
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 4,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0583SibtIbnTacawidhiShacir.Diwan.JK007618",
+  "kind": "diwan",
+  "title": "ديوان سبط ابن التعاويذي",
+  "author": "سبط ابن التعاويذي",
+  "openiti": [
+   {
+    "v": "0583SibtIbnTacawidhiShacir.Diwan.ShamAY0037949-ara1",
+    "ed": "",
+    "tok": 34877
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028036",
+    "title": "ديوان سبط ابن التعاويذي",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-072743",
+    "title": "ديوان ابى الفتح محمد بن عبيد الله المعروف بسبط ابن التعاويذى",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-206557",
+    "title": "ديوان سبط بن التعاويذى",
+    "year": "1903"
+   }
+  ],
+  "archive": {
+   "hits": 2,
+   "printedByDate": [
+    {
+     "id": "hm2257",
+     "title": "سبط ابن التعاويذي (من شعراء العراق الفحول في القرن السادس للهجرة)",
+     "year": 1378
+    }
+   ]
+  }
+ },
+ {
+  "id": "0584IbnMunqidhShayzari.Diwan.JK007587",
+  "kind": "diwan",
+  "title": "ديوان أسامة بن منقذ",
+  "author": "أسامة بن منقذ :: مؤيد الدولة مجد الدين أبو المظفر أسامة بن مرشد بن علي بن مقلد بن نصر بن منقذ الكناني الكلبي الشيزري",
+  "openiti": [
+   {
+    "v": "0584IbnMunqidhShayzari.Diwan.ShamAY0037915-ara1",
+    "ed": "",
+    "tok": 36680
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0597CimadDinKatibIsfahani.Diwan.JK007625",
+  "kind": "diwan",
+  "title": "ديوان عماد الدين الأصبهاني",
+  "author": "عماد الدين الكاتب الاصفهاني :: عماد الدين أبو عبد الله بن صفي الدين أبو لفرج بن نفيس ال دين أبو الرجاء محمد بن محمد بن حامد بن محمد بن عبد الله بن علي بن محمود بن هبت الله الاصفهاني",
+  "openiti": [
+   {
+    "v": "0597CimadDinKatibIsfahani.Diwan.ShamAY0037901-ara1",
+    "ed": "",
+    "tok": 33870
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0619IbnNabih.Diwan.JK007593",
+  "kind": "diwan",
+  "title": "ديوان ابن النبيه",
+  "author": "ابن النبيه",
+  "openiti": [
+   {
+    "v": "0619IbnNabih.Diwan.ShamAY0037842-ara1",
+    "ed": "",
+    "tok": 16885
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 28,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0630IbnCunayn.Diwan.JK007597",
+  "kind": "diwan",
+  "title": "ديوان",
+  "author": "ابن عنين :: شرف الدين، أبو المحاسن محمد بن نصر بن علي بن محمد بن غالب الأنصاري الدمشقي",
+  "openiti": [
+   {
+    "v": "0630IbnCunayn.Diwan.ShamAY0037875-ara1",
+    "ed": "",
+    "tok": 17971
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0632SharafDinIbnFarid.Diwan.JK007590",
+  "kind": "diwan",
+  "title": "ديوان ابن الفارض",
+  "author": "ابن الفارض",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-148435",
+    "title": "شرح ديوان الفارض",
+    "year": "1853"
+   },
+   {
+    "id": "AAlexandrina-028612",
+    "title": "دبوان ابن الفارض",
+    "year": "1861"
+   },
+   {
+    "id": "AAlexandrina-187876",
+    "title": "كتاب شرح ديوان سلطان العاشقين عمر ابن الفارض",
+    "year": "1862"
+   },
+   {
+    "id": "AAlexandrina-141150",
+    "title": "شرح ديوان ابن الفارض",
+    "year": "1872"
+   },
+   {
+    "id": "AAlexandrina-152026",
+    "title": "جلاء الغامض فى شرح ديوان الفارض",
+    "year": "1888"
+   },
+   {
+    "id": "AAlexandrina-147778",
+    "title": "ديوان الامام العارف بالله الشيخ ابى حفص شرف الدين ع الفارض",
+    "year": "1891"
+   },
+   {
+    "id": "AAlexandrina-223874",
+    "title": "ديوان عمر بن الفارض",
+    "year": "1913"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-161487",
+     "title": "161487 - ديوان ابن الفارض",
+     "year": 1390
+    },
+    {
+     "id": "AAlexandrina-138158",
+     "title": "138158_الجزء_الاول_الثانى_من_شرح_ديوان_ابن_الفارض_الشريف_المناقب",
+     "year": 1306
+    },
+    {
+     "id": "AAlexandrina-147778",
+     "title": "147778_ديوان_الامام_العارف_بالله_الشيخ_ابى_حفص_شرف_الدين_ع_الفارض",
+     "year": 1891
+    },
+    {
+     "id": "AAlexandrina-187955",
+     "title": "187955 - ديوان ابن الفارض",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-109877",
+     "title": "109877 - ديوان ابن الفارض",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-156590",
+     "title": "156590 - ديوان ابن الفارض",
+     "year": 1900
+    },
+    {
+     "id": "baha-2026-06",
+     "title": "شرح الإمام سعيد الدين الفرغاني على تائية ابن الفارض",
+     "year": 1876
+    },
+    {
+     "id": "AAlexandrina-110528",
+     "title": "110528_الجزء_الاول_الثانى_من_شرح_ديوان_ابن_الفارض",
+     "year": 1289
+    },
+    {
+     "id": "AAlexandrina-187876",
+     "title": "187876_كتاب_شرح_ديوان_سلطان_العاشقين_عمر_ابن_الفارض",
+     "year": 1862
+    },
+    {
+     "id": "AAlexandrina-141241",
+     "title": "141241_الجزء_الاول_الثانى_من_شرح_ديوان_ابن_الفارض",
+     "year": 1289
+    },
+    {
+     "id": "AAlexandrina-028612",
+     "title": "028612 - دبوان ابن الفارض",
+     "year": 1861
+    },
+    {
+     "id": "AAlexandrina-141150",
+     "title": "141150 - شرح ديوان ابن الفارض",
+     "year": 1872
+    }
+   ]
+  }
+ },
+ {
+  "id": "0638IbnCarabi.Diwan.JK007629",
+  "kind": "diwan",
+  "title": "ديوان محيي الدين بن عربي",
+  "author": "ابن عربي الشيخ الأكبر :: محي الدين أبو عبد الله محمد بن علي بن محمد بن عربي الحاتمي الطائي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 52,
+   "printedByDate": [
+    {
+     "id": "20250824_20250824_1850",
+     "title": "ماهية القلب كتاب محيي الدين ابن عربي مكتبة كل الكتب",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0649IbnSahlAndalusi.Diwan.JK007569",
+  "kind": "diwan",
+  "title": "ديوان ابن سهل الأندلسي",
+  "author": "ابن سهل الأندلسي",
+  "openiti": [
+   {
+    "v": "0649IbnSahlAndalusi.Diwan.ShamAY0037871-ara1",
+    "ed": "",
+    "tok": 20985
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-027859",
+    "title": "ديوان ابراهيم بن سهل الاندلسى",
+    "year": "1885"
+   }
+  ],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0656BahaDinZuhayr.Diwan.ShamAY0037942",
+  "kind": "diwan",
+  "title": "ديوان بهاء الدين  :: ديوان بهاء الدين",
+  "author": "بهاء الدين زهير :: أبو الفضل بهاء الدين زهير بن محمد بن على بن يحى 581 - 656ه",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-027993",
+    "title": "ديوان الوزير بهاء الدين زهير",
+    "year": "1875"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-086144",
+     "title": "086144_ديوان_ابى_الفضل_بهاء_الدين_زهير_مصدرا_بترجمة_حياته_ترجم_المراد",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-161955",
+     "title": "161955_ديوان_الوزير_بهاء_الدين_زهير",
+     "year": 1875
+    }
+   ]
+  }
+ },
+ {
+  "id": "0688ShabZarif.Diwan.JK007607",
+  "kind": "diwan",
+  "title": "ديوان الشاب الظريف",
+  "author": "الشاب الظريف",
+  "openiti": [
+   {
+    "v": "0688ShabZarif.Diwan.ShamAY0037889-ara1",
+    "ed": "",
+    "tok": 24595
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 8,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-149871",
+     "title": "149871 - ديوان الشاب الظريف",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0692IbnCabdZahir.Diwan.GVDB20221231",
+  "kind": "diwan",
+  "title": "0692IbnCabdZahir.Diwan.GVDB20221231",
+  "author": "محيي الدين ابن عبد الظاهر :: محيي الدين أبو الفضل عبدالله بن رشيد الدين بن عبد الظاهر بن نشوان بن عبد الظاهر بن نجدة السعدي، الروحي، الجذامي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0696SharafDinBusiri.Diwan.JK007603",
+  "kind": "diwan",
+  "title": "ديوان البوصيري",
+  "author": "البوصيري",
+  "openiti": [
+   {
+    "v": "0696SharafDinBusiri.Diwan.ShamAY0037846-ara1",
+    "ed": "",
+    "tok": 26646
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 56,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904",
+  "kind": "diwan",
+  "title": "ديوان الهذليين",
+  "author": "الشعراء الهذليون :: مجموعة من المؤلفين",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-091206",
+    "title": "كتاب شرح اشعار الهذليين",
+    "year": "1854"
+   }
+  ],
+  "archive": {
+   "hits": 29,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-091206",
+     "title": "091206 - كتاب شرح اشعار الهذليين",
+     "year": 1854
+    },
+    {
+     "id": "AAlexandrina-168492",
+     "title": "168492 - كتاب شرح اشعار الهذليين",
+     "year": 1854
+    }
+   ]
+  }
+ },
+ {
+  "id": "0750SafiDinHilli.Diwan.JK007639",
+  "kind": "diwan",
+  "title": "ديوان صفي الدين الحلي",
+  "author": "صفي الدين الحلي",
+  "openiti": [
+   {
+    "v": "0750SafiDinHilli.Diwan.ShamAY0037951-ara1",
+    "ed": "",
+    "tok": 83318
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 14,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0768IbnNubataShacir.Diwan.JK007636",
+  "kind": "diwan",
+  "title": "ديوان ابن نباتة المصري",
+  "author": "ابن نباتة المصري",
+  "openiti": [
+   {
+    "v": "0768IbnNubataShacir.Diwan.Sham19Y0148538-ara1",
+    "ed": "بدون :: دار إحياء التراث العربي، بيروت - لبنان",
+    "tok": 134620
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0776LisanDinIbnKhatib.Diwan.JK007577",
+  "kind": "diwan",
+  "title": "ديوان لسان الدين الخطيب",
+  "author": "لسان الدين الخطيب",
+  "openiti": [
+   {
+    "v": "0776LisanDinIbnKhatib.Diwan.ShamAY0037834-ara1",
+    "ed": "",
+    "tok": 46970
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0795IbnZumruq.Diwan.JK007567",
+  "kind": "diwan",
+  "title": "ديوان ابن زمرك",
+  "author": "ابن زمرك",
+  "openiti": [
+   {
+    "v": "0795IbnZumruq.Diwan.ShamAY0037869-ara1",
+    "ed": "",
+    "tok": 29456
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0830BuraciYamaniShacir.Diwan.JK007602",
+  "kind": "diwan",
+  "title": "ديوان البرعي",
+  "author": "البرعي",
+  "openiti": [
+   {
+    "v": "0830BuraciYamaniShacir.Diwan.ShamAY0037845-ara1",
+    "ed": "",
+    "tok": 34825
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-210535",
+    "title": "ديوان عبد الرحيم بن احمد البرعى فى القصائد الربانية و ا لنبوية",
+    "year": "1894"
+   }
+  ],
+  "archive": {
+   "hits": 18,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1079HabalShacir.Diwan.JK007637",
+  "kind": "diwan",
+  "title": "ديوان الهبل",
+  "author": "الهبل",
+  "openiti": [
+   {
+    "v": "1079HabalShacir.Diwan.ShamAY0037831-ara1",
+    "ed": "",
+    "tok": 34911
+   },
+   {
+    "v": "1079HabalShacir.Diwan.Zaydiyya0000249-ara1",
+    "ed": "",
+    "tok": 37537
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1087IbnMactuqShacir.Diwan.JK007634",
+  "kind": "diwan",
+  "title": "ديوان ابن معتوق",
+  "author": "ابن معتوق",
+  "openiti": [
+   {
+    "v": "1087IbnMactuqShacir.Diwan.ShamAY0037877-ara1",
+    "ed": "",
+    "tok": 34161
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-163827",
+    "title": "ديوان طراز البلغاء وخاتمة الفصحاء شهاب الدين الموس معتوق",
+    "year": "1885"
+   }
+  ],
+  "archive": {
+   "hits": 30,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-163827",
+     "title": "163827_ديوان_طراز_البلغاء_وخاتمة_الفصحاء_شهاب_الدين_الموس_معتوق",
+     "year": 1885
+    }
+   ]
+  }
+ },
+ {
+  "id": "1119IbnMacsum.Diwan.JK007635",
+  "kind": "diwan",
+  "title": "ديوان ابن معصوم المدني",
+  "author": "ابن معصوم المدني",
+  "openiti": [
+   {
+    "v": "1119IbnMacsum.Diwan.ShamAY0037878-ara1",
+    "ed": "",
+    "tok": 39198
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 4,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1143CabdGhaniNabulusi.Diwan.JK007641",
+  "kind": "diwan",
+  "title": "ديوان عبد الغني النابلسي",
+  "author": "عبد الغني بن اسماعيل النابلسي",
+  "openiti": [
+   {
+    "v": "1143CabdGhaniNabulusi.Diwan.ShamAY0037955-ara1",
+    "ed": "",
+    "tok": 118522
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 41,
+   "printedByDate": [
+    {
+     "id": "rabalifadat",
+     "title": "رَبع الإفادات في رُبع العبادات - الشيخ عبد الغني النابلسي",
+     "year": 1718
+    }
+   ]
+  }
+ },
+ {
+  "id": "1211KazimUzri.DiwanUzri.Shia004045",
+  "kind": "diwan",
+  "title": "ديوان الأزري الكبير",
+  "author": "الشيخ كاظم الأزري التميمي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654",
+  "kind": "diwan",
+  "title": "ديوان التنوفي لعلي النبهاني",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1285IbnMushrifShacir.Diwan.JK007633",
+  "kind": "diwan",
+  "title": "ديوان ابن مشرف",
+  "author": "ابن مشرف",
+  "openiti": [
+   {
+    "v": "1285IbnMushrifShacir.Diwan.ShamAY0037876-ara1",
+    "ed": "",
+    "tok": 33905
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-224173",
+    "title": "الرسالة المستطرفة لبيان مشهور كتب السنة المشرفة",
+    "year": "1913"
+   }
+  ],
+  "archive": {
+   "hits": 41,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-153407",
+     "title": "153407_ديوان_ابن_مشرف_عقائد_توحيد_فقه_حديث_تاريخ_ويلي_الله_ب",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "1290CabdGhaffarAkhras.Diwan.JK007640",
+  "kind": "diwan",
+  "title": "ديوان عبد الغفار الأخرس",
+  "author": "عبد الغفار الأخرس",
+  "openiti": [
+   {
+    "v": "1290CabdGhaffarAkhras.Diwan.ShamAY0037954-ara1",
+    "ed": "",
+    "tok": 108383
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1304HaydarIbnSulaymanHilli.Diwan.JK007638",
+  "kind": "diwan",
+  "title": "ديوان حيدر بن سليمان الحلي",
+  "author": "حيدر بن سليمان الحلي",
+  "openiti": [
+   {
+    "v": "1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1",
+    "ed": "",
+    "tok": 73562
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1305MuhsinAbuHubb.Diwan.Rafed0001633",
+  "kind": "diwan",
+  "title": "1305MuhsinAbuHubb.Diwan.Rafed0001633",
+  "author": "الشيخ محسن أبو الحبّ",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937",
+  "kind": "diwan",
+  "title": "ديوان إبراهيم اليازجي  :: ديوان إبراهيم اليازجي",
+  "author": "إبراهيم بن ناصف بن عبد الله بن ناصف بن عبد الله بن ناصف بن جنبلاط بن سعد اليازجي الحمصي نصراني الديانة :: اليازجي، إبراهيم :: إبراهيم اليازجي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1328AbuHudaSayyadi.Diwan.JK007631",
+  "kind": "diwan",
+  "title": "ديوان أبو الهدى الصيادي",
+  "author": "أبو الهدى الصيادي",
+  "openiti": [
+   {
+    "v": "1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1",
+    "ed": "",
+    "tok": 30761
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1332MahmudSamiBarudi.Diwan.Hindawi041969168",
+  "kind": "diwan",
+  "title": "ديوان محمود سامي البارودي",
+  "author": "محمود سامي البارودي",
+  "openiti": [
+   {
+    "v": "1332MahmudSamiBarudi.Diwan.ShamAY0037857-ara1",
+    "ed": "",
+    "tok": 48101
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 10,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653",
+  "kind": "diwan",
+  "title": "ديوان أبي مسلم ناصر بن سالم الرواحي",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1339MuhammadTaymur.Diwan.Hindawi064273975",
+  "kind": "diwan",
+  "title": "ديوان تيمور",
+  "author": "محمد تيمور",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-054610",
+    "title": "كتاب عجائب المقدور فى اخبار تيمور",
+    "year": "1842"
+   },
+   {
+    "id": "AAlexandrina-150643",
+    "title": "عجائب المقدور فى اخبار تيمور، المعروف بتاريخ تيمورى",
+    "year": "1868"
+   },
+   {
+    "id": "AAlexandrina-033432",
+    "title": "عجائب المقدور فى اخبار تيمور",
+    "year": "1882"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "ibadinet2-b02909",
+     "title": "سلطان مسقط: السيد سعيد تيمور فيصل تركي",
+     "year": 1363
+    },
+    {
+     "id": "AAlexandrina-097217",
+     "title": "097217_عجائب_المقدور_فى_اخبار_تيمور",
+     "year": 1800
+    },
+    {
+     "id": "AAlexandrina-145495",
+     "title": "145495_عجائب_المقدور_فى_اخبار_تيمور",
+     "year": 1882
+    },
+    {
+     "id": "AAlexandrina-150643",
+     "title": "150643_عجائب_المقدور_فى_اخبار_تيمور،_المعروف_بتاريخ_تيمورى",
+     "year": 1868
+    },
+    {
+     "id": "AAlexandrina-162624",
+     "title": "162624_كتاب_عجائب_المقدور_فى_اخبار_تيمور",
+     "year": 1233
+    }
+   ]
+  }
+ },
+ {
+  "id": "1341AbuBakrIbnShihab.Diwan.ShamAY0037872",
+  "kind": "diwan",
+  "title": "ديوان ابن شهاب",
+  "author": "ابن شهاب :: أبو بكر بن شهاب الحميني الحضرمي",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-163827",
+    "title": "ديوان طراز البلغاء وخاتمة الفصحاء شهاب الدين الموس معتوق",
+    "year": "1885"
+   },
+   {
+    "id": "AAlexandrina-146417",
+    "title": "الشهاب الراصد بحث تحليلى انتقادى ورد على تاريخ لجاهلى",
+    "year": "1926"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1341IsmacilSabri.Diwan.Hindawi083084604",
+  "kind": "diwan",
+  "title": "ديوان إسماعيل صبري",
+  "author": "إسماعيل صبري",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585",
+  "kind": "diwan",
+  "title": "ديوان فوزي المعلوف",
+  "author": "فوزي المعلوف",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 5,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1349JibranKhalilJibran.Diwan.ShamAY0037946",
+  "kind": "diwan",
+  "title": "ديوان خليل جبران :: ديوان جبران خليل جبران  :: ديوان جبران خليل جبران",
+  "author": "جبران بن خليل جبران بن ميخائيل بن سعد، من أحفاد يوسف جبران الماروني شاعر لبناني (1300 - 1349 هـ / 1883 - 1931 م) :: جبران خليل جبران",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362",
+  "kind": "diwan",
+  "title": "المُؤلَّفات الكاملة",
+  "author": "محمد حافظ إبراهيم",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1356MuhammadTawfiqCali.Diwan.Hindawi075941839",
+  "kind": "diwan",
+  "title": "ديوان توفيق",
+  "author": "محمد توفيق علي",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-193531",
+    "title": "كتاب عنوان التوفيق فى قصة يوسف الصديق",
+    "year": "1884"
+   },
+   {
+    "id": "AAlexandrina-200912",
+    "title": "اطلس وجداول كتاب الدرر التوفيقية فى تقريب علم الفل وديزية",
+    "year": "1889"
+   },
+   {
+    "id": "AAlexandrina-027733",
+    "title": "القول الحقيق فى رثاء وتاريخ الخديوى محمد باشا توفيق",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-223836",
+    "title": "كتاب التوفيقات الإلهامية في مقارنة التواريخ الهجرية بال لقبطية",
+    "year": "1893"
+   },
+   {
+    "id": "AAlexandrina-140982",
+    "title": "كتاب شرح العلامة ابى عبد الله محمد بن يوسف ابن عم لتوفيق",
+    "year": "1898"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1359AhmadShawqi.Shawqiyyat.Hindawi070706142",
+  "kind": "diwan",
+  "title": "الشوقيات",
+  "author": "أحمد شوقي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 45,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535",
+  "kind": "diwan",
+  "title": "الأعمال الشعرية الكاملة",
+  "author": "إبراهيم طوقان",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802",
+  "kind": "diwan",
+  "title": "ديوان مجد الإسلام",
+  "author": "أحمد محرم",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1364MacrufRusafi.Diwan.JK007642",
+  "kind": "diwan",
+  "title": "ديوان معروف الرصافي",
+  "author": "معروف الرصافي",
+  "openiti": [
+   {
+    "v": "1364MacrufRusafi.Diwan.Hindawi051703160-ara1",
+    "ed": "مصطفى الغلاييني",
+    "tok": 86644
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 26,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IliyasAbuShabaka.Qithara.Hindawi039474130",
+  "kind": "diwan",
+  "title": "القيثارة",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IlyasAbuShabaka.AfaciFirdaws.Hindawi086370791",
+  "kind": "diwan",
+  "title": "أفاعي الفردوس",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IlyasAbuShabaka.Alhan.Hindawi029186172",
+  "kind": "diwan",
+  "title": "الألحان: ومقتطفات من غلواء",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IlyasAbuShabaka.Ghulwa.Hindawi035369249",
+  "kind": "diwan",
+  "title": "غلواء",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IlyasAbuShabaka.MaridSamit.Hindawi036314957",
+  "kind": "diwan",
+  "title": "المريض الصامت",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IlyasAbuShabaka.MinSacidAliha.Hindawi050275740",
+  "kind": "diwan",
+  "title": "من صعيد الآلهة",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1366IlyasAbuShabaka.NidaQalb.Hindawi024742939",
+  "kind": "diwan",
+  "title": "نداء القلب",
+  "author": "إلياس أبو شبكة",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1368CaliJarim.DiwanCaliJarim.Hindawi048252913",
+  "kind": "diwan",
+  "title": "ديوان علي الجارم",
+  "author": "علي الجارم",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 51,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963",
+  "kind": "diwan",
+  "title": "ديوان علي محمود طه",
+  "author": "علي محمود طه",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026",
+  "kind": "diwan",
+  "title": "ديوان المازني",
+  "author": "إبراهيم عبد القادر المازني",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1368ShakibArslan.Diwan.Hindawi086427138",
+  "kind": "diwan",
+  "title": "ديوان الأمير شكيب أرسلان",
+  "author": "شكيب أرسلان",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 3,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1370CabdCazizFahmi.Diwan.Hindawi017957071",
+  "kind": "diwan",
+  "title": "ديوان عزيز",
+  "author": "عزيز فهمي :: طه حسين #تقديم#",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-144974",
+    "title": "كتاب سر مملكة تاريخ حياة عبد العزيز وقتله ، ولاية مراد وأعوا",
+    "year": "1895"
+   },
+   {
+    "id": "AAlexandrina-156968",
+    "title": "مناقب عمر بن عبد العزيز",
+    "year": "1899"
+   },
+   {
+    "id": "AAlexandrina-210578",
+    "title": "كتاب درة التنزيل وغرة التاويل فى بيان الايات المتشابهات العزيز",
+    "year": "1909"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1370NabawiyyaMusa.Diwan.Hindawi059424964",
+  "kind": "diwan",
+  "title": "ديوان السيدة نبوية موسى",
+  "author": "نبوية موسى",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752",
+  "kind": "diwan",
+  "title": "شعر إبراهيم ناجي",
+  "author": "إبراهيم ناجي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "corrections.json",
+  "kind": "diwan",
+  "title": "corrections.json",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "poets.json",
+  "kind": "diwan",
+  "title": "poets.json",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "readings.json",
+  "kind": "diwan",
+  "title": "readings.json",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "set-aside.json",
+  "kind": "diwan",
+  "title": "set-aside.json",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "sources.json",
+  "kind": "diwan",
+  "title": "sources.json",
+  "author": "",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0255Jahiz.BayanWaTabyin.Shamela0010614",
+  "kind": "book",
+  "title": "البيان والتبيين",
+  "author": "الجاحظ :: أبو عثمان عمرو بن بحر الفقامي البصري",
+  "openiti": [
+   {
+    "v": "0255Jahiz.BayanWaTabyin.JK001009-ara1",
+    "ed": "فوزي عطوي :: بيروت :: دار صعب",
+    "tok": 158447
+   },
+   {
+    "v": "0255Jahiz.BayanWaTabyin.Masaha003365Vols-ara1",
+    "ed": "دار ومكتبة الهلال",
+    "tok": 180288
+   },
+   {
+    "v": "0255Jahiz.BayanWaTabyin.ShamAY0033779-ara1",
+    "ed": "المحامي فوزي عطوي :: دار صعب - بيروت",
+    "tok": 157628
+   },
+   {
+    "v": "0255Jahiz.BayanWaTabyin.ShamAY0033801-ara1",
+    "ed": "القاهرة :: السابعة :: 1418ه، 1988م :: مكتبة الخانجي",
+    "tok": 156531
+   },
+   {
+    "v": "0255Jahiz.BayanWaTabyin.Zaydiyya0000478-ara1",
+    "ed": "القاهرة :: 1418ه ، 1988م :: السابعة :: مكتبة الخانجي",
+    "tok": 156531
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-196367",
+    "title": "البيان والتبيين",
+    "year": "1913"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-151944",
+     "title": "151944 - كتاب البيان والتبيين",
+     "year": 1311
+    },
+    {
+     "id": "AAlexandrina-197466",
+     "title": "197466 - البيان والتبيين",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-196367",
+     "title": "196367 - البيان والتبيين",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-174514",
+     "title": "174514 - البيان والتبيين",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505",
+  "kind": "book",
+  "title": "الكامل في للغة والأدب :: الكامل في للغة والأدب",
+  "author": "ابن يزيد المبرد :: أبو لعباس محمد بن يزيد بن عبد الأكبر بن عمير بن حسان بن سليم بن سعد بن عبدالله بن زيد بن مالك بن الحارث بن عامر بن عبدالله بن بلال بن عوف بن أسلم بن كعب بن الحارث بن كعب بن عبدالله بن مالك بن النضر بن الأزد بن الغوث الأزدي الثمالي المبرد",
+  "openiti": [
+   {
+    "v": "0285IbnYazidMubarrad.KamilFiLugha.ShamIbadiyya0000642-ara1",
+    "ed": "",
+    "tok": 188757
+   },
+   {
+    "v": "0285IbnYazidMubarrad.KamilFiLugha.Zaydiyya0000578-ara1",
+    "ed": "محمد أبو الفضل إبراهيم :: الطبعة الثالثة 1417 ه - 1997 م :: دار الفكر العربي - القاهرة",
+    "tok": 216840
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-145756",
+    "title": "كتاب الكامل فى اللغة والادب",
+    "year": "1905"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790",
+  "kind": "book",
+  "title": "عيون الأخبار",
+  "author": "ابن قتيبة، الدينوري :: أبو محمد عبد الله بن مسلم بن قتيبة الدينوري، الكوفي، المروزي",
+  "openiti": [
+   {
+    "v": "0276IbnQutaybaDinawari.CuyunAkhbar.JK010342-ara1",
+    "ed": "",
+    "tok": 231072
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-057350",
+    "title": "كتاب عيون الاخبار",
+    "year": "1899"
+   },
+   {
+    "id": "AAlexandrina-204257",
+    "title": "كتاب عيون الاخبار",
+    "year": "1906"
+   },
+   {
+    "id": "AAlexandrina-140706",
+    "title": "كتاب عيون الاخبار",
+    "year": "1925"
+   },
+   {
+    "id": "AAlexandrina-140707",
+    "title": "كتاب عيون الاخبار",
+    "year": "1925"
+   },
+   {
+    "id": "AAlexandrina-224215",
+    "title": "كتاب عيون الأخبار",
+    "year": "1925"
+   }
+  ],
+  "archive": {
+   "hits": 21,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-204257",
+     "title": "204257 - كتاب عيون الاخبار",
+     "year": 1906
+    },
+    {
+     "id": "AAlexandrina-140707",
+     "title": "140707 - كتاب عيون الاخبار",
+     "year": 1925
+    },
+    {
+     "id": "AAlexandrina-057350",
+     "title": "057350 - كتاب عيون الاخبار",
+     "year": 1899
+    },
+    {
+     "id": "AAlexandrina-107915",
+     "title": "107915_موائد_العوائد_من_عيون_الاخبار_والفوائد",
+     "year": 1298
+    },
+    {
+     "id": "AAlexandrina-140706",
+     "title": "140706 - كتاب عيون الاخبار",
+     "year": 1925
+    }
+   ]
+  }
+ },
+ {
+  "id": "0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785",
+  "kind": "book",
+  "title": "الشعر و الشعراء",
+  "author": "ابن قتيبة، الدينوري :: أبو محمد عبد الله بن مسلم بن قتيبة الدينوري، الكوفي، المروزي",
+  "openiti": [
+   {
+    "v": "0276IbnQutaybaDinawari.ShicrWaShucara.JK010554-ara2",
+    "ed": "",
+    "tok": 87624
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028054",
+    "title": "كتاب العقد الثمين فى دواوين الشعراء الجاهليين",
+    "year": "1869"
+   },
+   {
+    "id": "AAlexandrina-028666",
+    "title": "هذا الجزء الاول من كتاب الشعر والشعراء",
+    "year": "1875"
+   },
+   {
+    "id": "AAlexandrina-050563",
+    "title": "هذا الجزء الاول من كتاب الشعر والشعراء",
+    "year": "1875"
+   },
+   {
+    "id": "AAlexandrina-028630",
+    "title": "العقد الثمين فى دواوين الشعراء الثلاثة الجاهليين",
+    "year": "1886"
+   },
+   {
+    "id": "AAlexandrina-128022",
+    "title": "محاضرات الادباء ومحاورات الشعراء والبلغاء",
+    "year": "1902"
+   },
+   {
+    "id": "AAlexandrina-204283",
+    "title": "كتاب الشعر والشعراء، وقيل، طبقات الشعراء",
+    "year": "1902"
+   },
+   {
+    "id": "AAlexandrina-187881",
+    "title": "محاضرات الادباء ومحاورات الشعراء والبلغاء",
+    "year": "1908"
+   },
+   {
+    "id": "AAlexandrina-090809",
+    "title": "الموازنة بين الشعراء ابحاث فى اصول النقد واسرار البيان",
+    "year": "1926"
+   },
+   {
+    "id": "AAlexandrina-172183",
+    "title": "الموازنة بين الشعراء ابحاث فى اصول النقد واسرار البيان",
+    "year": "1926"
+   }
+  ],
+  "archive": {
+   "hits": 32,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-204283",
+     "title": "204283_كتاب_الشعر_والشعراء،_وقيل،_طبقات_الشعراء",
+     "year": 1902
+    }
+   ]
+  }
+ },
+ {
+  "id": "0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296",
+  "kind": "book",
+  "title": "طبقات فحول الشعراء",
+  "author": "ابن سلام الجمحي :: محمد بن سلام الجمحي",
+  "openiti": [
+   {
+    "v": "0231IbnSallamJumahi.TabaqatFuhulShucara.Shamela0006738-ara1",
+    "ed": "محمود محمد شاكر :: دار المدني - جدة",
+    "tok": 53964
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 26,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0328IbnCabdRabbih.CiqdFarid.Shamela0023789",
+  "kind": "book",
+  "title": "العقد الفريد",
+  "author": "ابن عبد ربه :: أبو عمر محمد بن محمد بن عبد ربه",
+  "openiti": [
+   {
+    "v": "0328IbnCabdRabbih.CiqdFarid.JK009200-ara1",
+    "ed": "بيروت /لبنان :: 1420هـ - 1999م :: دار إحياء التراث العربي",
+    "tok": 539401
+   },
+   {
+    "v": "0328IbnCabdRabbih.CiqdFarid.Masaha002985Vols-ara1",
+    "ed": "دار الكتب العلمية",
+    "tok": 627731
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-203032",
+    "title": "العقد الفريد",
+    "year": "1887"
+   },
+   {
+    "id": "AAlexandrina-203033",
+    "title": "العقد الفريد",
+    "year": "1887"
+   },
+   {
+    "id": "AAlexandrina-144471",
+    "title": "كتاب العقد الفريد للملك السعيد",
+    "year": "1888"
+   },
+   {
+    "id": "AAlexandrina-203015",
+    "title": "العقد الفريد",
+    "year": "1898"
+   },
+   {
+    "id": "AAlexandrina-203017",
+    "title": "العقد الفريد",
+    "year": "1898"
+   },
+   {
+    "id": "AAlexandrina-203057",
+    "title": "العقد الفريد",
+    "year": "1898"
+   },
+   {
+    "id": "AAlexandrina-203070",
+    "title": "العقد الفريد",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-203071",
+    "title": "العقد الفريد",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-203072",
+    "title": "العقد الفريد",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-141614",
+    "title": "العقد الفريد",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-145068",
+    "title": "العقد الفريد مجلد- 1",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-145069",
+    "title": "العقد الفريد مجلد- 2",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-145070",
+    "title": "العقد الفريد مجلد- 3",
+    "year": "1913"
+   },
+   {
+    "id": "AAlexandrina-191553",
+    "title": "العقد الفريد فى فن التجويد",
+    "year": "1914"
+   },
+   {
+    "id": "AAlexandrina-203037",
+    "title": "مختار العقد الفريد",
+    "year": "1925"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-186190",
+     "title": "186190 - العقد الفريد",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-203057",
+     "title": "203057 - العقد الفريد",
+     "year": 1898
+    },
+    {
+     "id": "AAlexandrina-144471",
+     "title": "144471_كتاب_العقد_الفريد_للملك_السعيد",
+     "year": 1888
+    },
+    {
+     "id": "AAlexandrina-151936",
+     "title": "151936_كتاب_العقد_الفريد_للملك_السعيد",
+     "year": 1311
+    },
+    {
+     "id": "AAlexandrina-145947",
+     "title": "145947_الجزء_الاول_الثالث_من_العقد_الفريد",
+     "year": 1302
+    },
+    {
+     "id": "AAlexandrina-191553",
+     "title": "191553 - العقد الفريد فى فن التجويد",
+     "year": 1914
+    },
+    {
+     "id": "AAlexandrina-065941",
+     "title": "065941_الجزء_الاول_الثالث_من_العقد_الفريد",
+     "year": 1302
+    },
+    {
+     "id": "AAlexandrina-203072",
+     "title": "203072 - العقد الفريد",
+     "year": 1903
+    },
+    {
+     "id": "1867_20210309",
+     "title": "العقد الفريد للملك السعيد - أبو سالم النصيبي - طبعة نادرة و قديمة و ملونة",
+     "year": 1867
+    },
+    {
+     "id": "AAlexandrina-203037",
+     "title": "203037 - مختار العقد الفريد",
+     "year": 1925
+    },
+    {
+     "id": "AAlexandrina-186189",
+     "title": "186189 - العقد الفريد",
+     "year": 1900
+    },
+    {
+     "id": "MS.ARA.66",
+     "title": "کتاب العقد الفريد Kitāb al-ʿiqd al-farīd",
+     "year": 1561
+    },
+    {
+     "id": "AAlexandrina-163741",
+     "title": "163741_الجزء_الاول_الثالث_من_العقد_الفريد",
+     "year": 1302
+    },
+    {
+     "id": "AAlexandrina-028229",
+     "title": "028229_الجزء_الاول_الثالث_من_العقد_الفريد",
+     "year": 1302
+    },
+    {
+     "id": "AAlexandrina-145068",
+     "title": "145068 - العقد الفريد مجلد- 1",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-145069",
+     "title": "145069 - العقد الفريد مجلد- 2",
+     "year": 1913
+    },
+    {
+     "id": "AAlexandrina-203071",
+     "title": "203071 - العقد الفريد",
+     "year": 1903
+    }
+   ]
+  }
+ },
+ {
+  "id": "0337QudamaIbnJacfar.NaqdShicr.Shamela0028181",
+  "kind": "book",
+  "title": "نقد الشعر",
+  "author": "قدامة بن جعفر :: أبو الفرج قدامة بن جعفر الكاتب البغدادي",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-111874",
+    "title": "الجزء الاول من كتاب العمدة فى صناعة الشعر ونقده",
+    "year": "1907"
+   },
+   {
+    "id": "AAlexandrina-144710",
+    "title": "العمدة في صناعة الشعر ونقده",
+    "year": "1907"
+   },
+   {
+    "id": "AAlexandrina-090809",
+    "title": "الموازنة بين الشعراء ابحاث فى اصول النقد واسرار البيان",
+    "year": "1926"
+   },
+   {
+    "id": "AAlexandrina-154478",
+    "title": "نقد كتاب الشعر الجاهلى",
+    "year": "1926"
+   },
+   {
+    "id": "AAlexandrina-172183",
+    "title": "الموازنة بين الشعراء ابحاث فى اصول النقد واسرار البيان",
+    "year": "1926"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-154478",
+     "title": "154478 - نقد كتاب الشعر الجاهلى",
+     "year": 1926
+    }
+   ]
+  }
+ },
+ {
+  "id": "0322IbnTabataba.CiyarShicr.Shamela0006911",
+  "kind": "book",
+  "title": "عيار الشعر",
+  "author": "محمد بن أحمد بن محمد بن أحمد بن إبراهيم طباطبا، الحسني العلوي، أبو الحسن (المتوفى: 322هـ)",
+  "openiti": [
+   {
+    "v": "0322IbnTabataba.CiyarShicr.JK007023-ara1",
+    "ed": "عبد العزيز بن ناصر المانع :: القاهرة :: مكتبة الخانجي",
+    "tok": 17823
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 18,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0356AbuCaliQali.AmaliFiLugha.Shamela0009160",
+  "kind": "book",
+  "title": "كتاب الأمالي في لغة العرب",
+  "author": "أبو علي القالي :: أبو علي اسماعيل بن القاسم القالي",
+  "openiti": [
+   {
+    "v": "0356AbuCaliQali.AmaliFiLugha.JK000919BK1-ara1",
+    "ed": "بيروت :: 1398هـ 1978م :: دار الكتب العلمية",
+    "tok": 149361
+   },
+   {
+    "v": "0356AbuCaliQali.AmaliFiLugha.Kraken22021606120800BK1-ara1",
+    "ed": "http://www.worldcat.org/oclc/1148790590",
+    "tok": 171819
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0362AbuFarajIsbahani.Aghani.JK000927",
+  "kind": "book",
+  "title": "الأغاني",
+  "author": "أبو الفرج الاصبهاني",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-095806",
+    "title": "كتاب رنات المثالث والمثانى فى روايات الاغانى",
+    "year": "1888"
+   },
+   {
+    "id": "AAlexandrina-117885",
+    "title": "كتاب رنات المثالث والمثانى فى روايات الاغانى",
+    "year": "1888"
+   },
+   {
+    "id": "AAlexandrina-223908",
+    "title": "فهرست الأغاني",
+    "year": "1905"
+   },
+   {
+    "id": "AAlexandrina-144679",
+    "title": "رنات المثالث والمثاني في روايات الأغاني",
+    "year": "1908"
+   }
+  ],
+  "archive": {
+   "hits": 18,
+   "printedByDate": [
+    {
+     "id": "KitabNozhatAlAsheqAlWalhan",
+     "title": "كتاب نزهة العاشق الولهان في الاغاني والاناشيد والالحان",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-144678",
+     "title": "144678_Tables_alphabétiques_du_كتاب_الاغاني_الكبير_تشتمل_على_اربعة",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0384IbnCimranMarzubani.Muwashshah.Shamela0009427",
+  "kind": "book",
+  "title": "الموشح في مآخذ العلماء على الشعراء",
+  "author": "أبو عبيد الله بن محمد بن عمران بن موسى المرزباني (المتوفى: 384هـ)",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-028058",
+     "title": "028058_الموشح_فى_ماخذ_العلماء_على_الشعراء",
+     "year": 1343
+    }
+   ]
+  }
+ },
+ {
+  "id": "0384IbnCimranMarzubani.MucjamShucara.Shamela0026552",
+  "kind": "book",
+  "title": "معجم الشعراء",
+  "author": "للإمام أبي عبيد الله محمد بن عمران المرزباني (المتوفى: 384 هـ)",
+  "openiti": [
+   {
+    "v": "0384IbnCimranMarzubani.MucjamShucara.JK010275-ara1",
+    "ed": "",
+    "tok": 85327
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 51,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-066526",
+     "title": "066526 - معجم الشعراء",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0395AbuHilalCaskari.Sinacatayn.Shamela0023787",
+  "kind": "book",
+  "title": "الصناعتين",
+  "author": "أبو هلال الحسن بن عبد الله بن سهل بن سعيد بن يحيى بن مهران العسكري (المتوفى: نحو 395هـ)",
+  "openiti": [
+   {
+    "v": "0395AbuHilalCaskari.Sinacatayn.JK006910-ara1",
+    "ed": "علي محمد البجاوي ومحمد أبو الفضل إبراهيم :: بيروت :: 1406هـ- 1986م :: المكتبة العصرية",
+    "tok": 76756
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 22,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-142844",
+     "title": "142844_كتاب_الصناعتين_الكتابة_والشعر",
+     "year": 1320
+    },
+    {
+     "id": "AAlexandrina-145489",
+     "title": "145489_كتاب_الصناعتين_الكتابة_والشعر",
+     "year": 1320
+    }
+   ]
+  }
+ },
+ {
+  "id": "0395AbuHilalCaskari.DiwanMacani.Shamela0006909",
+  "kind": "book",
+  "title": "ديوان المعاني",
+  "author": "أبو هلال الحسن بن عبد الله بن سهل بن سعيد بن يحيى بن مهران العسكري (المتوفى: نحو 395هـ)",
+  "openiti": [
+   {
+    "v": "0395AbuHilalCaskari.DiwanMacani.JK006921-ara1",
+    "ed": "بيروت :: دار الجيل",
+    "tok": 126631
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028122",
+    "title": "روح المعانى فى تفسير القرآن العظيم والسبع المثانى",
+    "year": "1845"
+   },
+   {
+    "id": "AAlexandrina-140496",
+    "title": "كتاب غنية الطالب ومنية الراغب فى النحو والصرف وحروف المعانى",
+    "year": "1871"
+   },
+   {
+    "id": "AAlexandrina-028627",
+    "title": "كشف المعانى والبيان عن رسائل بديع الزمان",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-161333",
+    "title": "كشف المعانى والبيان عن رسائل بديع الزمان",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-142432",
+    "title": "شرح فوائد الغياثية من علم المعانى والبيان",
+    "year": "1894"
+   },
+   {
+    "id": "AAlexandrina-195122",
+    "title": "كتاب زهر الربيع فى المعانى والبيان والبديع",
+    "year": "1905"
+   },
+   {
+    "id": "AAlexandrina-146389",
+    "title": "كشف المعانى والبيان عن رسائل بديع الزمان",
+    "year": "1921"
+   },
+   {
+    "id": "AAlexandrina-195101",
+    "title": "كتاب المصباح فى علم المعانى والبيان والبديع",
+    "year": "1922"
+   },
+   {
+    "id": "AAlexandrina-191615",
+    "title": "روح المعانى فى تفسير القران العظيم والسبع المثانى",
+    "year": "1926"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "MS.ARA.1995",
+     "title": "كنز المعاني في شرح حرز الأماني ووجه التهاني Kanz al-maʿānī fī šarḥ ḥirz al-amānī",
+     "year": 1753
+    },
+    {
+     "id": "hm2253",
+     "title": "المعين في البلاغة (البيان، البديع، المعاني)",
+     "year": 1420
+    },
+    {
+     "id": "MS.ARA.1994",
+     "title": "كنز المعاني في شرح حرز الأماني ووجه التهاني Kanz al-maʿānī fī šarḥ ḥirz al-amānī",
+     "year": 1753
+    }
+   ]
+  }
+ },
+ {
+  "id": "0429AbuMansurThacalibi.YatimatDahr.Shamela0006743",
+  "kind": "book",
+  "title": "يتيمة الدهر في محاسن أهل العصر",
+  "author": "الثعالبي :: أبو منصور عبد الملك بن محمد بن اسماعيل الثعالبي",
+  "openiti": [
+   {
+    "v": "0429AbuMansurThacalibi.YatimatDahr.JK001317-ara1",
+    "ed": "د. مفيد محمد قمحية :: بيروت/لبنان :: 1403هـ1983م :: دار الكتب العلمية",
+    "tok": 358932
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909",
+  "kind": "book",
+  "title": "العمدة في محاسن الشعر وآدابه",
+  "author": "أبو على الحسن بن رشيق القيرواني الأزدي (المتوفى: 463 هـ)",
+  "openiti": [
+   {
+    "v": "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.JK010637-ara1",
+    "ed": "",
+    "tok": 123779
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0471CabdQahirJurjani.DalailIcjaz.Shamela0012055",
+  "kind": "book",
+  "title": "دلائل الإعجاز في علم المعاني",
+  "author": "أبو بكر عبد القاهر بن عبد الرحمن بن محمد الفارسي الأصل، الجرجاني الدار (المتوفى: 471هـ)",
+  "openiti": [
+   {
+    "v": "0471CabdQahirJurjani.DalailIcjaz.JK001019-ara1",
+    "ed": "د . التنجي :: بيروت :: 1415هـ 1995م :: دار الكتاب العربي",
+    "tok": 94721
+   },
+   {
+    "v": "0471CabdQahirJurjani.DalailIcjaz.Rafed0002081-ara1",
+    "ed": "الدكتور عبد الحميد الهنداوي :: 1 :: دار الكتب العلميّة",
+    "tok": 118470
+   },
+   {
+    "v": "0471CabdQahirJurjani.DalailIcjaz.ShamAY0034098-ara1",
+    "ed": "د. محمد التنجي :: دار الكتاب العربي - بيروت",
+    "tok": 94695
+   },
+   {
+    "v": "0471CabdQahirJurjani.DalailIcjaz.Shamela0022664-ara1",
+    "ed": "ياسين الأيوبي :: المكتبة العصرية- الدار النموذجية",
+    "tok": 102815
+   },
+   {
+    "v": "0471CabdQahirJurjani.DalailIcjaz.Shamela0037697-ara1",
+    "ed": "د. عبد الحميد هنداوي :: دار الكتب العلمية - بيروت",
+    "tok": 97150
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 2,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0471CabdQahirJurjani.AsrarBalagha.Shamela0008187",
+  "kind": "book",
+  "title": "أسرار البلاغة",
+  "author": "أبو بكر عبد القاهر بن عبد الرحمن بن محمد الفارسي الأصل، الجرجاني الدار (المتوفى: 471هـ)",
+  "openiti": [
+   {
+    "v": "0471CabdQahirJurjani.AsrarBalagha.JK006906-ara1",
+    "ed": "",
+    "tok": 72190
+   },
+   {
+    "v": "0471CabdQahirJurjani.AsrarBalagha.Sham19Y0017387-ara1",
+    "ed": "عبد الحميد هنداوي :: الأولى، 1422 ه - 2001 م :: دار الكتب العلمية، بيروت",
+    "tok": 92772
+   },
+   {
+    "v": "0471CabdQahirJurjani.AsrarBalagha.ShamAY0032338-ara1",
+    "ed": "عبد الحميد هنداوي :: الأولى، 1422 هـ - 2001 م :: دار الكتب العلمية، بيروت",
+    "tok": 92503
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-192960",
+    "title": "كتاب المخلاة كتاب اسرار البلاغة",
+    "year": "1899"
+   },
+   {
+    "id": "AAlexandrina-028011",
+    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
+    "year": "1914"
+   },
+   {
+    "id": "AAlexandrina-028012",
+    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
+    "year": "1914"
+   },
+   {
+    "id": "AAlexandrina-028014",
+    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
+    "year": "1914"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0637IbnAthirDiyaDin.MathalSair.Shamela0010551",
+  "kind": "book",
+  "title": "المثل السائر في أدب الكاتب و الشاعر",
+  "author": "ضياء الدين ابن الأثير :: ضياء الدين أبو الفتح نصر الله بن محمد بن الأثير",
+  "openiti": [
+   {
+    "v": "0637IbnAthirDiyaDin.MathalSair.JK000980-ara2",
+    "ed": "محمد محي الدين عبد الحميد :: بيروت :: 1995م :: المكتبة العصرية للطباعة والنشر",
+    "tok": 169529
+   },
+   {
+    "v": "0637IbnAthirDiyaDin.MathalSair.Shamela0023794-ara2",
+    "ed": "محمد محي الدين عبد الحميد :: 1420 هـ :: المكتبة العصرية للطباعة والنشر - بيروت",
+    "tok": 171031
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-196396",
+    "title": "المثل السائر فى ادب الكاتب والشاعر",
+    "year": "1894"
+   }
+  ],
+  "archive": {
+   "hits": 11,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-145186",
+     "title": "145186_المثل_السائر_فى_ادب_الكاتب_والشاعر",
+     "year": 1282
+    },
+    {
+     "id": "AAlexandrina-196396",
+     "title": "196396_المثل_السائر_فى_ادب_الكاتب_والشاعر",
+     "year": 1894
+    },
+    {
+     "id": "AAlexandrina-119132",
+     "title": "119132_المثل_السائر_فى_ادب_الكاتب_والشاعر",
+     "year": 1282
+    },
+    {
+     "id": "AAlexandrina-152013",
+     "title": "152013_المثل_السائر_فى_ادب_الكاتب_والشاعر",
+     "year": 1282
+    },
+    {
+     "id": "AAlexandrina-145559",
+     "title": "145559_المثل_السائر_فى_ادب_الكاتب_والشاعر",
+     "year": 1282
+    }
+   ]
+  }
+ },
+ {
+  "id": "0180Sibawayhi.KitabSibawayhi.Shamela0023018",
+  "kind": "book",
+  "title": "كتاب سيبويه",
+  "author": "سيبويه :: أبو بشر عمرو بن عثمان بن قنبر",
+  "openiti": [
+   {
+    "v": "0180Sibawayhi.KitabSibawayhi.JK006989-ara1",
+    "ed": "عبد السلام محمد هارون :: بيروت :: دار الجيل",
+    "tok": 278488
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-006012",
+    "title": "كتاب سيبويه",
+    "year": "1896"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "BBib-Alex-03537",
+     "title": "كتاب_سيبويه_الجزء_01_03537_أبي_بشر_عمرو_سيبويه",
+     "year": 1316
+    }
+   ]
+  }
+ },
+ {
+  "id": "0255Jahiz.Hayawan.Shamela0023775",
+  "kind": "book",
+  "title": "الحيوان",
+  "author": "الجاحظ :: أبو عثمان عمرو بن بحر الفقامي البصري",
+  "openiti": [
+   {
+    "v": "0255Jahiz.Hayawan.JK007068-ara1",
+    "ed": "عبد السلام محمد هارون :: لبنان/ بيروت :: 1416هـ - 1996م :: دار الجيل",
+    "tok": 324825
+   },
+   {
+    "v": "0255Jahiz.Hayawan.Masaha002972Vols-ara1",
+    "ed": "دار الكتب العلمية",
+    "tok": 506056
+   },
+   {
+    "v": "0255Jahiz.Hayawan.ShamAY0033772-ara1",
+    "ed": "عبد السلام محمد هارون :: دار الجيل",
+    "tok": 325934
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-140464",
+    "title": "كتاب حياة الحيوان الكبرى",
+    "year": "1857"
+   },
+   {
+    "id": "AAlexandrina-140512",
+    "title": "كتاب حياة الحيوان الكبرى",
+    "year": "1857"
+   },
+   {
+    "id": "AAlexandrina-140734",
+    "title": "كتاب حياة الحيوان الكبرى",
+    "year": "1861"
+   },
+   {
+    "id": "AAlexandrina-140735",
+    "title": "كتاب حياة الحيوان الكبرى",
+    "year": "1861"
+   },
+   {
+    "id": "AAlexandrina-200907",
+    "title": "قلائد الحسان المصرية فى علم الحيوان والنبات والطبقات الارضية",
+    "year": "1892"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-140512",
+     "title": "140512 - كتاب حياة الحيوان الكبرى",
+     "year": 1857
+    },
+    {
+     "id": "AAlexandrina-197499",
+     "title": "197499_الحيوان_والانسان_وهى_خاتمة_وزبدة_رسائل_اخوان_الصفا",
+     "year": 1913
+    }
+   ]
+  }
+ },
+ {
+  "id": "0255Jahiz.Bukhala.Shamela0010501",
+  "kind": "book",
+  "title": "البخلاء",
+  "author": "الجاحظ :: أبو عثمان عمرو بن بحر الفقامي البصري",
+  "openiti": [
+   {
+    "v": "0255Jahiz.Bukhala.JK007061-ara1",
+    "ed": "أحمد العوامري بك - علي الجارم بك :: لبنان/ بيروت :: 1422هـ - 2001م :: دار الكتب العلمية",
+    "tok": 48594
+   },
+   {
+    "v": "0255Jahiz.Bukhala.JK009201-ara1",
+    "ed": "أحمد العوامري بك - علي الجارم بك :: لبنان/ بيروت :: 1422هـ - 2001م :: دار الكتب العلمية",
+    "tok": 49598
+   },
+   {
+    "v": "0255Jahiz.Bukhala.Masaha002332-ara1",
+    "ed": "",
+    "tok": 65460
+   },
+   {
+    "v": "0255Jahiz.Bukhala.ShamAY0033775-ara1",
+    "ed": "أحمد العوامري بك - علي الجارم بك :: دار الكتب العلمية - لبنان / بيروت - 1422 ه - 2001 م",
+    "tok": 49790
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-119743",
+    "title": "كتاب البخلاء",
+    "year": "1907"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-152769",
+     "title": "152769 - البخلاء",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-119743",
+     "title": "119743 - كتاب البخلاء",
+     "year": 1907
+    }
+   ]
+  }
+ },
+ {
+  "id": "0296IbnMuctazz.Badic.Shamela0011661",
+  "kind": "book",
+  "title": "البديع في البديع",
+  "author": "أبو العباس، عبد الله بن محمد المعتز بالله ابن المتوكل ابن المعتصم ابن الرشيد العباسي (المتوفى: 296هـ)",
+  "openiti": [
+   {
+    "v": "0296IbnMuctazz.Badic.JK010077-ara1",
+    "ed": "",
+    "tok": 10254
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-144606",
+    "title": "كتاب العروس البديعة في علم الطبيعة",
+    "year": "1873"
+   },
+   {
+    "id": "AAlexandrina-149186",
+    "title": "كتاب العقد البديع فى فن البديع",
+    "year": "1881"
+   },
+   {
+    "id": "AAlexandrina-173452",
+    "title": "كتاب الروضة البديعة فى تاريخ الطبيعة وعليه مدار الط فى عقل",
+    "year": "1881"
+   },
+   {
+    "id": "AAlexandrina-141378",
+    "title": "الفصول البديعة فى اصول الشريعة",
+    "year": "1905"
+   },
+   {
+    "id": "AAlexandrina-195122",
+    "title": "كتاب زهر الربيع فى المعانى والبيان والبديع",
+    "year": "1905"
+   },
+   {
+    "id": "AAlexandrina-195101",
+    "title": "كتاب المصباح فى علم المعانى والبيان والبديع",
+    "year": "1922"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-073015",
+     "title": "073015_كتاب_جنان_الجناس_فى_علم_البديع",
+     "year": 1299
+    },
+    {
+     "id": "AAlexandrina-151956",
+     "title": "151956_هذا_كتاب_انوار_الربيع_فى_انواع_البديع",
+     "year": 1304
+    }
+   ]
+  }
+ },
+ {
+  "id": "0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365",
+  "kind": "book",
+  "title": "الأصول في النحو",
+  "author": "أبو بكر محمد بن السري بن سهل النحوي المعروف بابن السراج (المتوفى: 316هـ)",
+  "openiti": [
+   {
+    "v": "0316IbnSarrajNahwi.UsulFiNahw.JK001130-ara1",
+    "ed": "",
+    "tok": 103300
+   },
+   {
+    "v": "0316IbnSarrajNahwi.UsulFiNahw.JK001327-ara1",
+    "ed": "د . عبد الحسين الفتلي :: بيروت :: 1408هـ 1988م :: مؤسسة الرسالة",
+    "tok": 219370
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-147913",
+    "title": "الاجوبة الجلية في الاصول النحوية",
+    "year": "1841"
+   },
+   {
+    "id": "AAlexandrina-050189",
+    "title": "كتاب التمرنة فى الاصول النحوية وهو مختصر فى اهم ابوا ماخذها",
+    "year": "1869"
+   }
+  ],
+  "archive": {
+   "hits": 7,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-007228",
+     "title": "007228_كتاب_الاصول_الوافية_الموسومة_بانوار_الربيع_فى_الصرف_و_النحو",
+     "year": 1904
+    }
+   ]
+  }
+ },
+ {
+  "id": "0414AbuHayyanTawhidi.Imtac.Shamela0010521",
+  "kind": "book",
+  "title": "الامتاع و المؤانسة",
+  "author": "التوحيدي :: أبو حيان علي بن محمد بن عباس",
+  "openiti": [
+   {
+    "v": "0414AbuHayyanTawhidi.Imtac.JK009314-ara2",
+    "ed": "محمد حسن محمد حسن إسماعيل :: بيروت/لبنان :: 1424هـ2003م :: دار الكتب العلمية",
+    "tok": 114076
+   },
+   {
+    "v": "0414AbuHayyanTawhidi.Imtac.ShamAY0033777-ara2",
+    "ed": "محمد حسن محمد حسن إسماعيل :: الأولى :: دار الكتب العلمية - بيروت / لبنان - 1424 ه 2003 م",
+    "tok": 115684
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0458IbnSidaMursi.Mukhassas.Shamela0003590",
+  "kind": "book",
+  "title": "المخصص",
+  "author": "أبو الحسن علي بن إسماعيل بن سيده المرسي (المتوفى: 458هـ)",
+  "openiti": [
+   {
+    "v": "0458IbnSidaMursi.Mukhassas.JK000849-ara1",
+    "ed": "خليل إبراهم جفال :: بيروت :: 1417هـ 1996م :: دار إحياء التراث العربي",
+    "tok": 901801
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-128210",
+     "title": "128210_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-071217",
+     "title": "071217_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-026307",
+     "title": "026307 - المخصص",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-160131",
+     "title": "160131_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-160762",
+     "title": "160762_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-140354",
+     "title": "140354 - كتاب المخصص",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-046928",
+     "title": "046928_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-055519",
+     "title": "055519_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-164228",
+     "title": "164228_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-150203",
+     "title": "150203_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-026301",
+     "title": "026301 - المخصص",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-160340",
+     "title": "160340_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-139991",
+     "title": "139991 - كتاب المخصص",
+     "year": 1896
+    },
+    {
+     "id": "AAlexandrina-127734",
+     "title": "127734_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-026300",
+     "title": "026300 - المخصص",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-152012",
+     "title": "152012_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-143674",
+     "title": "143674 - كتاب المخصص",
+     "year": 1896
+    },
+    {
+     "id": "AAlexandrina-160719",
+     "title": "160719_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-026305",
+     "title": "026305 - المخصص",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-139989",
+     "title": "139989 - كتاب المخصص",
+     "year": 1896
+    },
+    {
+     "id": "AAlexandrina-160750",
+     "title": "160750_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-165096",
+     "title": "165096_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-160836",
+     "title": "160836_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-148125",
+     "title": "148125_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-145868",
+     "title": "145868 - كتاب المخصص",
+     "year": 1896
+    },
+    {
+     "id": "AAlexandrina-064217",
+     "title": "064217_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-028101",
+     "title": "028101_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-094800",
+     "title": "094800_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-028185",
+     "title": "028185_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-054674",
+     "title": "054674_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-139992",
+     "title": "139992 - كتاب المخصص",
+     "year": 1896
+    },
+    {
+     "id": "AAlexandrina-148122",
+     "title": "148122_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-028105",
+     "title": "028105_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-028102",
+     "title": "028102_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    },
+    {
+     "id": "AAlexandrina-151180",
+     "title": "151180_السفر_الاول_السابع_عشر_من_كتاب_المخصص",
+     "year": 1316
+    }
+   ]
+  }
+ },
+ {
+  "id": "0463IbnCabdBarr.BahjatMajalis.Shamela0000558",
+  "kind": "book",
+  "title": "بهجة المجالس وأنس المجالس",
+  "author": "ابن عبد البر :: أبو عمر يوسف بن عبد الله بن محمد بن عبد البر القرطبي النمري",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0466IbnSinanKhafaji.SirrFasaha.Shamela0011239",
+  "kind": "book",
+  "title": "سر الفصاحة",
+  "author": "أبو محمد عبد الله بن محمد بن سعيد بن سنان الخفاجي الحلبي (المتوفى: 466هـ)",
+  "openiti": [
+   {
+    "v": "0466IbnSinanKhafaji.SirrFasaha.JK001090-ara1",
+    "ed": "بيروت :: 1402هـ 1982م :: دار الكتب العلمية",
+    "tok": 55590
+   },
+   {
+    "v": "0466IbnSinanKhafaji.SirrFasaha.Rafed0002077-ara1",
+    "ed": "داود غطاشة الشّوابكة :: 1 :: دار الفكر ناشرون وموزعون",
+    "tok": 70045
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0626YaqutHamawi.MucjamBuldan.Shamela0023735",
+  "kind": "book",
+  "title": "معجم البلدان",
+  "author": "ياقوت الحلبي :: شهاب الدين أبو عبد الله ياقوت بن عبد الله الرومي، الحلبي",
+  "openiti": [
+   {
+    "v": "0626YaqutHamawi.MucjamBuldan.JK000129-ara1",
+    "ed": "بيروت :: دار الفكر",
+    "tok": 984132
+   },
+   {
+    "v": "0626YaqutHamawi.MucjamBuldan.Masaha002942Vols-ara1",
+    "ed": "دار صادر بيروت",
+    "tok": 1163288
+   },
+   {
+    "v": "0626YaqutHamawi.MucjamBuldan.Rafed0002619Vols-ara1",
+    "ed": "0 :: دار صادر",
+    "tok": 1230768
+   },
+   {
+    "v": "0626YaqutHamawi.MucjamBuldan.ShamAY0033803-ara1",
+    "ed": "دار الفكر - بيروت",
+    "tok": 982512
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028151",
+    "title": "الجزء الاول من كتاب منجم العمران فى المستدرك على معجم البلدان",
+    "year": "1907"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-028591",
+     "title": "028591 - كتاب معجم البلدان",
+     "year": 1868
+    },
+    {
+     "id": "AAlexandrina-027904",
+     "title": "027904 - كتاب معجم البلدان",
+     "year": 1323
+    },
+    {
+     "id": "AAlexandrina-145585",
+     "title": "145585 - كتاب معجم البلدان",
+     "year": 1868
+    },
+    {
+     "id": "AAlexandrina-033455",
+     "title": "033455 - كتاب معجم البلدان",
+     "year": 1323
+    },
+    {
+     "id": "7-8-1907",
+     "title": "معجم البلدان؛ 1907 - ياقوت الحموي - طبعة نادرة و قديمة و ملونة",
+     "year": 1907
+    },
+    {
+     "id": "AAlexandrina-027879",
+     "title": "027879 - كتاب معجم البلدان",
+     "year": 1323
+    }
+   ]
+  }
+ },
+ {
+  "id": "0681IbnKhallikan.WafayatAcyan.Shamela0001000",
+  "kind": "book",
+  "title": "وفيات الأعيان و أنباء أبناء الزمان",
+  "author": "ابن خلكان :: شمس الدين أبو العباس أحمد بن محمد بن ابراهيم بن أبي بكر بن خلكان البرمكي الاربيلي الشافعي",
+  "openiti": [
+   {
+    "v": "0681IbnKhallikan.WafayatAcyan.JK001318-ara2",
+    "ed": "احسان عباس :: لبنان :: دار الثقافة",
+    "tok": 622074
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-224013",
+    "title": "وفيات الأعيان وأنباء أبناء الزمان",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-224014",
+    "title": "وفيات الأعيان وأنباء أبناء الزمان",
+    "year": "1892"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904",
+  "kind": "book",
+  "title": "شرح ابن عقيل على ألفية ابن مالك",
+  "author": "ابن عقيل، عبد الله بن عبد الرحمن العقيلي الهمداني المصري (المتوفى: 769هـ)",
+  "openiti": [
+   {
+    "v": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.JK001328-ara1",
+    "ed": "محمد محيي الدين عبد الحميد :: سوريا :: 1405هـ 1985م :: دار الفكر",
+    "tok": 99474
+   },
+   {
+    "v": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.ShamAY0034699-ara1",
+    "ed": "",
+    "tok": 232117
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0779IbnBattuta.Rihla.Shamela0011769",
+  "kind": "book",
+  "title": "رحلة ابن بطوطة (تحفة النظار في غرائب الأمصار وعجائب الأسفار)",
+  "author": "محمد بن عبد الله بن محمد بن إبراهيم اللواتي الطنجي، أبو عبد الله، ابن بطوطة (المتوفى: 779هـ)",
+  "openiti": [
+   {
+    "v": "0779IbnBattuta.Rihla.JK000409-ara1",
+    "ed": "د. علي المنتصر الكتاني :: بيروت :: 1405 :: مؤسسة الرسالة",
+    "tok": 166975
+   },
+   {
+    "v": "0779IbnBattuta.Rihla.Rafed0002357Vols-ara1",
+    "ed": "عبد الهادي التازي :: 0 :: أكاديمية المملكة المغربية",
+    "tok": 388982
+   },
+   {
+    "v": "0779IbnBattuta.Rihla.Shamela0012009-ara1",
+    "ed": "دار الشرق العربي",
+    "tok": 170778
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0808IbnKhaldun.Tarikh.Shamela0012320",
+  "kind": "book",
+  "title": "تاريخ :: ديوان المبتدا والخبر في تاريخ العرب والبربر و من عاصرهم من ذوي الشأن الأكبر",
+  "author": "ابن خلدون :: والي الدين أبو زيد عبد الرحمان بن محمد بن محمد بن أبي بكر محمد بن الحسن بن خلدون الحضرمي الاشبيلي",
+  "openiti": [
+   {
+    "v": "0808IbnKhaldun.Tarikh.JK000420-ara2",
+    "ed": "بيروت :: 1984 :: دار القلم",
+    "tok": 187561
+   },
+   {
+    "v": "0808IbnKhaldun.Tarikh.JK005600-ara2",
+    "ed": "بيروت :: 1984 :: دار القلم",
+    "tok": 1162778
+   },
+   {
+    "v": "0808IbnKhaldun.Tarikh.ShamAY0033819-ara1",
+    "ed": "دار إحياء التراث العربي بيروت - لبنان",
+    "tok": 1316917
+   },
+   {
+    "v": "0808IbnKhaldun.Tarikh.Zaydiyya0000152-ara2",
+    "ed": "",
+    "tok": 186221
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-051865",
+    "title": "التاريخ الكبير، المسمى، كتاب العبر وديوان المبتدأ والخبر",
+    "year": "1851"
+   }
+  ],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0911Suyuti.MuzhirFiCulumLugha.Shamela0006936",
+  "kind": "book",
+  "title": "المزهر في علوم اللغة وأنواعها",
+  "author": "جلال الدين السيوطي :: جلال الدين، أبو الفضل عبد الرحمان بن أبي بكر بن محمد جلال الدين الخضيري الأسيوطي",
+  "openiti": [
+   {
+    "v": "0911Suyuti.MuzhirFiCulumLugha.JK001460-ara1",
+    "ed": "فؤاد علي منصور :: بيروت :: 1418هـ 1998م :: دار الكتب العلمية",
+    "tok": 193295
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 1,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0911Suyuti.SharhShawahidMughni.Sham19Y0017724",
+  "kind": "book",
+  "title": "شرح شواهد المغني",
+  "author": "جلال الدين السيوطي :: جلال الدين، أبو الفضل عبد الرحمان بن أبي بكر بن محمد جلال الدين الخضيري الأسيوطي",
+  "openiti": [],
+  "scans": [
+   {
+    "id": "AAlexandrina-142842",
+    "title": "شرح شواهد المغنى",
+    "year": "1904"
+   }
+  ],
+  "archive": {
+   "hits": 11,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732",
+  "kind": "book",
+  "title": "خزانة الأدب ولب لباب لسان العرب",
+  "author": "عبد القادر بن عمر البغدادي",
+  "openiti": [
+   {
+    "v": "1093CabdQadirBaghdadi.KhizanatAdab.JK007143-ara1",
+    "ed": "محمد نبيل طريفي/اميل بديع اليعقوب :: بيروت :: 1998م :: دار الكتب العلمية",
+    "tok": 975913
+   },
+   {
+    "v": "1093CabdQadirBaghdadi.KhizanatAdab.ShamAY0033782-ara1",
+    "ed": "محمد نبيل طريفي/اميل بديع اليعقوب :: بيروت :: 1998م :: دار الكتب العلمية",
+    "tok": 973775
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966",
+  "kind": "book",
+  "title": "شرح أبيات مغني اللبيب",
+  "author": "عبد القادر بن عمر البغدادي",
+  "openiti": [],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0256Bukhari.Sahih.JK000110",
+  "kind": "hadith",
+  "title": "صحيح البخاري :: الجامع الصحيح المختصر",
+  "author": "البخاري :: أبو عبد الله محمد بن اسماعيل بن ابراهيم بن المغيرة الجعفي البخاري",
+  "openiti": [
+   {
+    "v": "0256Bukhari.Sahih.Shamela0001681-ara1",
+    "ed": "محمد زهير بن ناصر الناصر :: دار طوق النجاة (مصورة عن السلطانية بإضافة ترقيم ترقيم محمد فؤاد عبد الباقي)",
+    "tok": 611147
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 27,
+   "printedByDate": [
+    {
+     "id": "salafiyah-aljama-almsnd-alshyh-almkhtsr-mn-amw-b3",
+     "title": "الجامع المسند الصحيح المختصر من أمور رسول الله صلى الله عليه وسلم وسننه وأيامه (",
+     "year": 1439
+    }
+   ]
+  }
+ },
+ {
+  "id": "0261Muslim.Sahih.JK000109",
+  "kind": "hadith",
+  "title": "صحيح",
+  "author": "مسلم :: أبو الحسين مسلم بن الحجاج بن مسلم القشيري النيسابوري",
+  "openiti": [
+   {
+    "v": "0261Muslim.Sahih.ShamAY0033938-ara2",
+    "ed": "مجموعة من المحققين :: مصورة من الطبعة التركية المطبوعة في استانبول سنة 1334 ه :: دار الجيل - بيروت",
+    "tok": 510969
+   },
+   {
+    "v": "0261Muslim.Sahih.Shamela0001727-ara1",
+    "ed": "http://www.worldcat.org/oclc/1158880746",
+    "tok": 505827
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-223605",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-223606",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-223607",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-223610",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-223612",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-223613",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-223615",
+    "title": "عمدة القارى في شرح صحيح البخاري",
+    "year": "1890"
+   },
+   {
+    "id": "AAlexandrina-194245",
+    "title": "شرح محمد الزرقانى على صحيح الموطأ لمالك بن انس",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-194247",
+    "title": "شرح محمد الزرقانى على صحيح الموطأ لمالك بن انس",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-194248",
+    "title": "شرح محمد الزرقانى على صحيح الموطأ لمالك بن انس",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-199760",
+    "title": "صحيح البخارى",
+    "year": "1894"
+   },
+   {
+    "id": "AAlexandrina-143018",
+    "title": "صحيح البخارى",
+    "year": "1896"
+   },
+   {
+    "id": "AAlexandrina-157009",
+    "title": "صحيح البخارى",
+    "year": "1896"
+   },
+   {
+    "id": "AAlexandrina-140907",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140909",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140911",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140915",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140917",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140919",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140953",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140966",
+    "title": "فتح البارى بشرح صحيح البخارى",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-194186",
+    "title": "كتاب التجريد الصريح لاحاديث الجامع الصحيح",
+    "year": "1904"
+   },
+   {
+    "id": "AAlexandrina-151199",
+    "title": "الجزء الثالث من الجواب الصحيح لمن بدل دين المسيح",
+    "year": "1905"
+   },
+   {
+    "id": "AAlexandrina-156557",
+    "title": "الجزء الثالث من الجواب الصحيح لمن بدل دين المسيح",
+    "year": "1905"
+   },
+   {
+    "id": "AAlexandrina-140737",
+    "title": "الجامع الصحيح",
+    "year": "1911"
+   },
+   {
+    "id": "AAlexandrina-140738",
+    "title": "الجامع الصحيح",
+    "year": "1911"
+   },
+   {
+    "id": "AAlexandrina-140864",
+    "title": "الجامع الصحيح",
+    "year": "1911"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "salafiyah-aljama-almsnd-alshyh-almkhtsr-mn-amw-b3",
+     "title": "الجامع المسند الصحيح المختصر من أمور رسول الله صلى الله عليه وسلم وسننه وأيامه (",
+     "year": 1439
+    }
+   ]
+  }
+ },
+ {
+  "id": "0275AbuDawudSijistani.Sunan.JK000142",
+  "kind": "hadith",
+  "title": "سنن أبي داود",
+  "author": "سليمان بن الأشعث أبو داود السجستاني الأزدي :: أبو داود السجستاني",
+  "openiti": [
+   {
+    "v": "0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1",
+    "ed": "دار الكتاب العربي بيروت",
+    "tok": 363568
+   },
+   {
+    "v": "0275AbuDawudSijistani.Sunan.Shamela0001726-ara1",
+    "ed": "محمد محيي الدين عبد الحميد :: المكتبة العصرية، صيدا - بيروت",
+    "tok": 349904
+   },
+   {
+    "v": "0275AbuDawudSijistani.Sunan.Shamela0117359-ara1",
+    "ed": "شعيب الأرنؤوط - محمد كامل قره بللي :: دار الرسالة العالمية",
+    "tok": 379464
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0279Tirmidhi.Sunan.JK000140",
+  "kind": "hadith",
+  "title": "سنن :: الجامع الصحيح",
+  "author": "محمد بن عيسى أبو عيسى الترمذي السلمي :: الترمذي",
+  "openiti": [
+   {
+    "v": "0279Tirmidhi.Sunan.Shamela0001435-ara1",
+    "ed": "",
+    "tok": 377401
+   },
+   {
+    "v": "0279Tirmidhi.Sunan.Shamela0007895-ara2",
+    "ed": "",
+    "tok": 384064
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 6,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0303Nasai.SunanSughra.JK000130",
+  "kind": "hadith",
+  "title": "سنن",
+  "author": "النسائي :: القاضي أبو عبد الرحمان أحمد بن شعيب بن علي بن سنان بن بحر بن دينار",
+  "openiti": [
+   {
+    "v": "0303Nasai.SunanSughra.ShamAY0033998-ara1",
+    "ed": "مركز البحوث وتقنية المعلومات بدار التأصيل :: الأولى، 1433 ه - 2012 م :: دار التأصيل - القاهرة",
+    "tok": 369562
+   },
+   {
+    "v": "0303Nasai.SunanSughra.Shamela0000829-ara1",
+    "ed": "http://www.worldcat.org/oclc/957290738 :: عبد الفتاح أبو غدة :: مكتب المطبوعات الإسلامية - حلب",
+    "tok": 361144
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0273IbnMaja.Sunan.JK000141",
+  "kind": "hadith",
+  "title": "سنن ابن ماجه",
+  "author": "محمد بن يزيد أبو عبدالله القزويني :: ابن ماجه",
+  "openiti": [
+   {
+    "v": "0273IbnMaja.Sunan.ShamAY0033959-ara1",
+    "ed": "مكتبة أبي المعاطي",
+    "tok": 257665
+   },
+   {
+    "v": "0273IbnMaja.Sunan.Shamela0001198-ara1",
+    "ed": "محمد فؤاد عبد الباقي :: دار إحياء الكتب العربية - فيصل عيسى البابي الحلبي",
+    "tok": 264420
+   },
+   {
+    "v": "0273IbnMaja.Sunan.Shamela0098138-ara1",
+    "ed": "شعيب الأرنؤوط - عادل مرشد - محمد كامل قره بللي - عبد اللطيف حرز الله :: دار الرسالة العالمية",
+    "tok": 275081
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0179MalikIbnAnas.Muwatta.JK000466",
+  "kind": "hadith",
+  "title": "موطأ مالك :: موطأ الإمام مالك",
+  "author": "مالك بن أنس",
+  "openiti": [
+   {
+    "v": "0179MalikIbnAnas.Muwatta.ShamAY0033921-ara1",
+    "ed": "السيد محمد بن علوي بن عباس المالكي :: الأولى 1425 ه - 2004 م :: منشورات المجمع الثقافي، أبو ظبي - الإمارات",
+    "tok": 33757
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.ShamAY0033922-ara1",
+    "ed": "الشيخ محمد الشاذلي النيفر :: الرابعة 1982 :: دار الغرب الإسلامي",
+    "tok": 5878
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.ShamAY0033923-ara1",
+    "ed": "عبد المجيد تركي :: الأولى 1994 :: دار الغرب الإسلامي",
+    "tok": 87723
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.ShamAY0033991-ara1",
+    "ed": "ميكلوش موراني :: الأولى، 1433 ه - 2012 م :: دار البشائر الإسلامية - بيروت",
+    "tok": 13607
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.Shamela0001699-ara1",
+    "ed": "http://www.worldcat.org/oclc/1103834751 :: 1406 هـ - 1985 م :: دار إحياء التراث العربي، بيروت - لبنان",
+    "tok": 148370
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.Shamela0008140-ara1",
+    "ed": "http://www.worldcat.org/oclc/235998709 :: بشار عواد معروف - محمود خليل :: 1412 هـ :: مؤسسة الرسالة",
+    "tok": 158481
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.Shamela0016050-ara1",
+    "ed": "http://www.worldcat.org/oclc/4771133648 :: عبد الوهاب عبد اللطيف :: المكتبة العلمية",
+    "tok": 64449
+   },
+   {
+    "v": "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1",
+    "ed": "http://www.worldcat.org/oclc/1006303916 :: محمد مصطفى الأعظمي :: مؤسسة زايد بن سلطان آل نهيان للأعمال الخيرية والإنسانية",
+    "tok": 245646
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-194245",
+    "title": "شرح محمد الزرقانى على صحيح الموطأ لمالك بن انس",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-194247",
+    "title": "شرح محمد الزرقانى على صحيح الموطأ لمالك بن انس",
+    "year": "1892"
+   },
+   {
+    "id": "AAlexandrina-194248",
+    "title": "شرح محمد الزرقانى على صحيح الموطأ لمالك بن انس",
+    "year": "1892"
+   }
+  ],
+  "archive": {
+   "hits": 7,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0241IbnHanbal.Musnad.JK000145",
+  "kind": "hadith",
+  "title": "مسند",
+  "author": "أحمد بن حنبل :: أبو عبد الله أحمد بن محمد بن حنبل الشيباني",
+  "openiti": [
+   {
+    "v": "0241IbnHanbal.Musnad.ShamAY0033936-ara4",
+    "ed": "مكتب البحوث بجمعية المكنز :: الأولى، 1431 هجرية، 2010 م. :: جمعية المكنز الإسلامي.",
+    "tok": 1741879
+   },
+   {
+    "v": "0241IbnHanbal.Musnad.ShamAY0033963-ara5",
+    "ed": "السيد أبو المعاطي النوري :: الأولى، 1419 ه 1998 م :: عالم الكتب - بيروت",
+    "tok": 1593058
+   },
+   {
+    "v": "0241IbnHanbal.Musnad.ShamAY0033964-ara2",
+    "ed": "مؤسسة قرطبة - القاهرة",
+    "tok": 2048626
+   },
+   {
+    "v": "0241IbnHanbal.Musnad.Shamela0013157-ara1",
+    "ed": "شعيب الأرنؤوط - عادل مرشد، وآخرون :: مؤسسة الرسالة",
+    "tok": 1624587
+   },
+   {
+    "v": "0241IbnHanbal.Musnad.Shamela0025794-ara1",
+    "ed": "http://www.worldcat.org/oclc/264939610 :: شعيب الأرنؤوط - عادل مرشد، وآخرون :: مؤسسة الرسالة",
+    "tok": 1615923
+   },
+   {
+    "v": "0241IbnHanbal.Musnad.Shamela0098139-ara3",
+    "ed": "أحمد محمد شاكر :: دار الحديث - القاهرة",
+    "tok": 540275
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "ibadinet-b02835",
+     "title": "الجامع الصحيح: مسند الإمام الربيع بن حبيب الفراهيدي",
+     "year": 1432
+    },
+    {
+     "id": "AAlexandrina-059678",
+     "title": "059678 - مسند الامام الاعظم",
+     "year": 1300
+    }
+   ]
+  }
+ },
+ {
+  "id": "0711IbnManzurIfriqi.LisanCarab.JK000880",
+  "kind": "dict",
+  "title": "لسان العرب",
+  "author": "ابن منظور :: جمال الدين أبو الفضل محمد بن مكرم بن علي بن أحمد الأنصاري الافريقي المصري",
+  "openiti": [
+   {
+    "v": "0711IbnManzurIfriqi.LisanCarab.ShamAY0034695-ara2",
+    "ed": "عبد الله علي الكبير + محمد أحمد حسب الله + هاشم محمد الشاذلي :: القاهرة :: دار المعارف",
+    "tok": 3068434
+   },
+   {
+    "v": "0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1",
+    "ed": "http://www.worldcat.org/oclc/173667495 :: دار صادر - بيروت",
+    "tok": 3009681
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-138001",
+     "title": "138001 - لسان العرب",
+     "year": 1800
+    },
+    {
+     "id": "AAlexandrina-138003",
+     "title": "138003 - لسان العرب",
+     "year": 1800
+    },
+    {
+     "id": "AAlexandrina-140549",
+     "title": "140549 - لسان العرب",
+     "year": 1882
+    },
+    {
+     "id": "AAlexandrina-097623",
+     "title": "097623 - تصحيح لسان العرب",
+     "year": 1334
+    },
+    {
+     "id": "AhsanAlNokhabFeyMarefatLisanAlArab",
+     "title": "أحسن النخب في معرفة لسان العرب",
+     "year": 1869
+    },
+    {
+     "id": "AAlexandrina-137940",
+     "title": "137940 - لسان العرب",
+     "year": 1800
+    },
+    {
+     "id": "AAlexandrina-057248",
+     "title": "057248 - دراية الادب فى لسان العرب",
+     "year": 1901
+    },
+    {
+     "id": "AAlexandrina-069077",
+     "title": "069077 - لسان العرب",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-085862",
+     "title": "085862 - لسان العرب",
+     "year": 1882
+    }
+   ]
+  }
+ },
+ {
+  "id": "0395IbnFarisQazwini.MucjamMaqayis.JK008008",
+  "kind": "dict",
+  "title": "مقاييس اللغة :: معجم مقاييس اللغة",
+  "author": "أبي الحسين أحمد بن فارس بن زكريا :: ابن فارس",
+  "openiti": [
+   {
+    "v": "0395IbnFarisQazwini.MucjamMaqayis.Masaha003703Vols-ara1",
+    "ed": "عبد السلام محمد هارون :: منشورات مكتب التبليغ الإسلامي التابع للحوزة العلمية في قم",
+    "tok": 513747
+   },
+   {
+    "v": "0395IbnFarisQazwini.MucjamMaqayis.Shamela0021710-ara1",
+    "ed": "عبد السلام محمد هارون :: 1399هـ - 1979م. :: دار الفكر",
+    "tok": 362992
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0817MajdDinFiruzabadi.QamusMuhit.JK001437",
+  "kind": "dict",
+  "title": "القاموس المحيط",
+  "author": "مجد الدين الفيروزابادي :: مجد الدين محمد بن يعقوب الفيروزابادي",
+  "openiti": [
+   {
+    "v": "0817MajdDinFiruzabadi.QamusMuhit.Shamela0007283-ara1",
+    "ed": "مكتب تحقيق التراث في مؤسسة الرسالة :: مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
+    "tok": 566862
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-145794",
+    "title": "القاموس المحيط",
+    "year": "1856"
+   },
+   {
+    "id": "AAlexandrina-140896",
+    "title": "القاموس المحيط",
+    "year": "1883"
+   },
+   {
+    "id": "AAlexandrina-140897",
+    "title": "القاموس المحيط",
+    "year": "1883"
+   },
+   {
+    "id": "AAlexandrina-140505",
+    "title": "كتاب القاموس المحيط والقابوس الوسيط فى اللغة",
+    "year": "1901"
+   },
+   {
+    "id": "AAlexandrina-140506",
+    "title": "كتاب القاموس المحيط والقابوس الوسيط فى اللغة",
+    "year": "1901"
+   }
+  ],
+  "archive": {
+   "hits": 60,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-145794",
+     "title": "145794 - القاموس المحيط",
+     "year": 1856
+    },
+    {
+     "id": "AAlexandrina-067514",
+     "title": "067514 - القاموس المحيط",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-068984",
+     "title": "068984 - القاموس المحيط",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-068941",
+     "title": "068941 - القاموس المحيط",
+     "year": 1900
+    },
+    {
+     "id": "ABD1911ARAR",
+     "title": "القاموس المحيط",
+     "year": 1911
+    },
+    {
+     "id": "AAlexandrina-140505",
+     "title": "140505_كتاب_القاموس_المحيط_والقابوس_الوسيط_فى_اللغة",
+     "year": 1901
+    },
+    {
+     "id": "AAlexandrina-140897",
+     "title": "140897 - القاموس المحيط",
+     "year": 1883
+    },
+    {
+     "id": "AAlexandrina-145550",
+     "title": "145550 - تصحيح القاموس المحيط",
+     "year": 1343
+    },
+    {
+     "id": "AAlexandrina-140896",
+     "title": "140896 - القاموس المحيط",
+     "year": 1883
+    },
+    {
+     "id": "AAlexandrina-124642",
+     "title": "124642 - القاموس المحيط",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-145793",
+     "title": "145793_الاوقيانوس_البسيط_فى_ترجمة_القاموس_المحيط",
+     "year": 1851
+    },
+    {
+     "id": "ABD1872ARAR",
+     "title": "القاموس المحيط",
+     "year": 1872
+    },
+    {
+     "id": "AAlexandrina-140506",
+     "title": "140506_كتاب_القاموس_المحيط_والقابوس_الوسيط_فى_اللغة",
+     "year": 1901
+    },
+    {
+     "id": "ABD1902ARAR",
+     "title": "القاموس المحيط",
+     "year": 1902
+    },
+    {
+     "id": "AAlexandrina-155214",
+     "title": "155214 - القاموس المحيط",
+     "year": 1900
+    }
+   ]
+  }
+ },
+ {
+  "id": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107",
+  "kind": "dict",
+  "title": "مختار الصحاح",
+  "author": "الرازي :: محمد بن أبي بكر بن عبدالقادر الرازي",
+  "openiti": [
+   {
+    "v": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.ShamAY0034681-ara1",
+    "ed": "محمود خاطر :: مكتبة لبنان ناشرون - بيروت",
+    "tok": 164585
+   },
+   {
+    "v": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.Shamela0023193-ara1",
+    "ed": "يوسف الشيخ محمد :: المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
+    "tok": 174245
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-196401",
+    "title": "مختار الصحاح",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-196421",
+    "title": "مختار الصحاح",
+    "year": "1918"
+   },
+   {
+    "id": "AAlexandrina-196420",
+    "title": "مختار الصحاح",
+    "year": "1919"
+   },
+   {
+    "id": "AAlexandrina-196404",
+    "title": "مختار الصحاح",
+    "year": "1920"
+   },
+   {
+    "id": "AAlexandrina-144535",
+    "title": "قاموس اللغة العربية مختار الصحاح",
+    "year": "1925"
+   },
+   {
+    "id": "AAlexandrina-196405",
+    "title": "مختار الصحاح",
+    "year": "1926"
+   }
+  ],
+  "archive": {
+   "hits": 50,
+   "printedByDate": [
+    {
+     "id": "RZY1926AR",
+     "title": "مختار الصحاح",
+     "year": 1926
+    },
+    {
+     "id": "AAlexandrina-068528",
+     "title": "068528 - مختار الصحاح",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-068942",
+     "title": "068942 - مختار الصحاح",
+     "year": 1900
+    },
+    {
+     "id": "AAlexandrina-196404",
+     "title": "196404 - مختار الصحاح",
+     "year": 1920
+    },
+    {
+     "id": "AAlexandrina-144535",
+     "title": "144535_قاموس_اللغة_العربية_مختار_الصحاح",
+     "year": 1925
+    },
+    {
+     "id": "AAlexandrina-196405",
+     "title": "196405 - مختار الصحاح",
+     "year": 1926
+    },
+    {
+     "id": "AAlexandrina-084257",
+     "title": "084257 - مختار الصحاح",
+     "year": 1301
+    },
+    {
+     "id": "AAlexandrina-196420",
+     "title": "196420 - مختار الصحاح",
+     "year": 1919
+    },
+    {
+     "id": "RZY1911AR",
+     "title": "مختار الصحاح",
+     "year": 1911
+    },
+    {
+     "id": "elshandawily10313",
+     "title": "قاموس اللغة العربية مختار الصحاح أبى بكر محمد بن زكريا الرازى",
+     "year": 1925
+    },
+    {
+     "id": "AAlexandrina-150676",
+     "title": "150676 - [مختار الصحاح",
+     "year": 1308
+    },
+    {
+     "id": "AAlexandrina-121272",
+     "title": "121272 - [مختار الصحاح",
+     "year": 1302
+    },
+    {
+     "id": "RZY1916AR",
+     "title": "مختار الصحاح",
+     "year": 1916
+    },
+    {
+     "id": "AAlexandrina-196401",
+     "title": "196401 - مختار الصحاح",
+     "year": 1903
+    },
+    {
+     "id": "AAlexandrina-196421",
+     "title": "196421 - مختار الصحاح",
+     "year": 1918
+    },
+    {
+     "id": "elshandawily10262",
+     "title": "قاموس اللغة العربية مختار الصحاح أبى بكر محمد بن زكريا الرازى",
+     "year": 1925
+    },
+    {
+     "id": "RZY1918AR",
+     "title": "مختار الصحاح",
+     "year": 1918
+    },
+    {
+     "id": "RZY1920AR",
+     "title": "مختار الصحاح",
+     "year": 1920
+    },
+    {
+     "id": "RZY1919AR",
+     "title": "مختار الصحاح",
+     "year": 1919
+    },
+    {
+     "id": "RZY1925AR",
+     "title": "مختار الصحاح",
+     "year": 1925
+    }
+   ]
+  }
+ },
+ {
+  "id": "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235",
+  "kind": "dict",
+  "title": "الصحاح تاج اللغة وصحاح العربية",
+  "author": "أبو نصر إسماعيل بن حماد الجوهري الفارابي (المتوفى: 393هـ)",
+  "openiti": [
+   {
+    "v": "0393IbnHammadJawhari.SihahTajLugha.Masaha000955Vols-ara1",
+    "ed": "دار العلم للملايين",
+    "tok": 510108
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0538JarAllahZamakhshari.AsasBalagha.Shamela0021568",
+  "kind": "dict",
+  "title": "أساس البلاغة",
+  "author": "جار الله الزمخشري",
+  "openiti": [
+   {
+    "v": "0538JarAllahZamakhshari.AsasBalagha.JK007032-ara1",
+    "ed": "1399هـ 1979م :: دار الفكر",
+    "tok": 293416
+   },
+   {
+    "v": "0538JarAllahZamakhshari.AsasBalagha.ShamAY0034676-ara1",
+    "ed": "",
+    "tok": 308219
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-028640",
+    "title": "كتاب اساس البلاغة",
+    "year": "1882"
+   },
+   {
+    "id": "AAlexandrina-145649",
+    "title": "كتاب اساس البلاغة",
+    "year": "1882"
+   },
+   {
+    "id": "AAlexandrina-196393",
+    "title": "كتاب أساس البلاغة",
+    "year": "1909"
+   }
+  ],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145",
+  "kind": "dict",
+  "title": "المصباح المنير في غريب الشرح الكبير",
+  "author": "ابن محمد الفيومي الحموي",
+  "openiti": [
+   {
+    "v": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.JK001451-ara1",
+    "ed": "بيروت :: المكتبة العلمية",
+    "tok": 232084
+   },
+   {
+    "v": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Masaha003514-ara1",
+    "ed": "منشورات دار الرضي‌",
+    "tok": 223160
+   },
+   {
+    "v": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.ShamAY0034679-ara1",
+    "ed": "المكتبة العصرية",
+    "tok": 222624
+   }
+  ],
+  "scans": [
+   {
+    "id": "AAlexandrina-145685",
+    "title": "المصباح المنير فى غريب الشرح الكبير للرافعى",
+    "year": "1894"
+   },
+   {
+    "id": "AAlexandrina-196403",
+    "title": "كتاب المصباح المنير فى غريب الشرح الكبير للرافعى",
+    "year": "1903"
+   },
+   {
+    "id": "AAlexandrina-142401",
+    "title": "كتاب المصباح المنير فى غريب الشرح الكبير للرافعى",
+    "year": "1909"
+   },
+   {
+    "id": "AAlexandrina-196419",
+    "title": "كتاب المصباح المنير فى غريب الشرح الكبير للرافعى",
+    "year": "1922"
+   },
+   {
+    "id": "AAlexandrina-210527",
+    "title": "كتاب المصباح المنير فى غريب الشرح الكبير للرافعى",
+    "year": "1925"
+   }
+  ],
+  "archive": {
+   "hits": 19,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-196419",
+     "title": "196419_كتاب_المصباح_المنير_فى_غريب_الشرح_الكبير_للرافعى",
+     "year": 1922
+    },
+    {
+     "id": "AAlexandrina-210527",
+     "title": "210527_كتاب_المصباح_المنير_فى_غريب_الشرح_الكبير_للرافعى",
+     "year": 1925
+    },
+    {
+     "id": "AAlexandrina-196403",
+     "title": "196403_كتاب_المصباح_المنير_فى_غريب_الشرح_الكبير_للرافعى",
+     "year": 1903
+    },
+    {
+     "id": "AAlexandrina-142401",
+     "title": "142401_كتاب_المصباح_المنير_فى_غريب_الشرح_الكبير_للرافعى",
+     "year": 1909
+    },
+    {
+     "id": "AAlexandrina-145685",
+     "title": "145685_المصباح_المنير_فى_غريب_الشرح_الكبير_للرافعى",
+     "year": 1894
+    }
+   ]
+  }
+ },
+ {
+  "id": "1205MurtadaZabidi.TajCarus.Shamela0007030",
+  "kind": "dict",
+  "title": "تاج العروس من جواهر القاموس",
+  "author": "محمد بن محمد بن عبد الرزاق الحسيني، أبو الفيض، الملقب بمرتضى، الزبيدي (المتوفى: 1205هـ)",
+  "openiti": [
+   {
+    "v": "1205MurtadaZabidi.TajCarus.JK007140-ara1",
+    "ed": "مجموعة من المحققين :: دار الهداية",
+    "tok": 3882381
+   },
+   {
+    "v": "1205MurtadaZabidi.TajCarus.ShamAY0034693-ara1",
+    "ed": "الأولى /1414 ه :: دار الفكر - بيروت",
+    "tok": 4353628
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 26,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0321IbnDuraydAzdi.JamharatLugha.Shamela0007032",
+  "kind": "dict",
+  "title": "جمهرة اللغة",
+  "author": "ابن دريد الأزدي",
+  "openiti": [
+   {
+    "v": "0321IbnDuraydAzdi.JamharatLugha.JK007100-ara1",
+    "ed": "رمزي منير بعلبكي :: بيروت :: 1987م :: دار العلم للملايين",
+    "tok": 394391
+   },
+   {
+    "v": "0321IbnDuraydAzdi.JamharatLugha.ShamIbadiyya0000223-ara1",
+    "ed": "",
+    "tok": 395178
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0395AbuHilalCaskari.JamharatAmthal.Shamela0006897",
+  "kind": "heritage",
+  "title": "جمهرة الأمثال",
+  "author": "أبو هلال الحسن بن عبد الله بن سهل بن سعيد بن يحيى بن مهران العسكري (المتوفى: نحو 395هـ)",
+  "openiti": [
+   {
+    "v": "0395AbuHilalCaskari.JamharatAmthal.JK000972-ara1",
+    "ed": "بيروت :: 1408هـ - 1988م. :: دار الفكر",
+    "tok": 129286
+   },
+   {
+    "v": "0395AbuHilalCaskari.JamharatAmthal.JK010560-ara1",
+    "ed": "",
+    "tok": 126076
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 0,
+   "printedByDate": []
+  }
+ },
+ {
+  "id": "0852IbnHajarCasqalani.TaqribTahdhib.JK000121",
+  "kind": "heritage",
+  "title": "تقريب التهذيب",
+  "author": "ابن حجر العسقلاني :: شهاب الدين أبو الفضل أحمد بن علي بن محمد بن حجر العسقلاني، الشافعي",
+  "openiti": [
+   {
+    "v": "0852IbnHajarCasqalani.TaqribTahdhib.ShamAY0034607-ara1",
+    "ed": "أبو الأشبال صغير أحمد شاغف الباكستاني :: دار العاصمة",
+    "tok": 204055
+   },
+   {
+    "v": "0852IbnHajarCasqalani.TaqribTahdhib.Shamela0008609-ara1",
+    "ed": "محمد عوامة :: دار الرشيد - سوريا",
+    "tok": 202100
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 45,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-164742",
+     "title": "164742_تقريب_التهذيب_المحشى_بالمغنى",
+     "year": 1290
+    },
+    {
+     "id": "AAlexandrina-088456",
+     "title": "088456_تقريب_التهذيب_؛_وبهامشه_تهذيب_التهذيب",
+     "year": 1308
+    },
+    {
+     "id": "AAlexandrina-137618",
+     "title": "137618_هذا_الكتاب_فى_اسماء_الرجال،_المسمى،_تقريب_التهذيب",
+     "year": 1271
+    }
+   ]
+  }
+ },
+ {
+  "id": "0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.JK000882",
+  "kind": "heritage",
+  "title": "مجمع الأمثال",
+  "author": "ابن محمد الميداني النيسابوري",
+  "openiti": [
+   {
+    "v": "0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.Shamela0012929-ara1",
+    "ed": "محمد محيى الدين عبد الحميد :: دار المعرفة - بيروت، لبنان",
+    "tok": 239501
+   }
+  ],
+  "scans": [],
+  "archive": {
+   "hits": 16,
+   "printedByDate": [
+    {
+     "id": "AAlexandrina-141529",
+     "title": "141529 - فرائد اللآل فى مجمع الامثال",
+     "year": 1312
+    },
+    {
+     "id": "AAlexandrina-058168",
+     "title": "058168 - مجمع الامثال",
+     "year": 1310
+    },
+    {
+     "id": "AAlexandrina-138784",
+     "title": "138784 - فرائد اللآل فى مجمع الامثال",
+     "year": 1312
+    },
+    {
+     "id": "AAlexandrina-069571",
+     "title": "069571 - مجمع الامثال",
+     "year": 1310
+    },
+    {
+     "id": "AAlexandrina-146808",
+     "title": "146808 - فرائد اللآل فى مجمع الامثال",
+     "year": 1312
+    },
+    {
+     "id": "AAlexandrina-028199",
+     "title": "028199 - فرائد اللآل فى مجمع الامثال",
+     "year": 1312
+    },
+    {
+     "id": "AAlexandrina-164071",
+     "title": "164071 - الجزء الاول من مجمع الامثال",
+     "year": 1800
+    }
+   ]
+  }
+ }
+]

@@ -30,6 +30,8 @@
 .seg button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
 .seg button .n{font-size:.78em;opacity:.75}
 .seg button.none{opacity:.5}
+/* On a phone the filters are one row that scrolls sideways, not a box of uneven rows. */
+@media (max-width:700px){.seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;background:none;gap:6px;max-width:100%;border-radius:0}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);white-space:nowrap}}
 .book{margin-top:28px}
 .book h2{font-size:1.3rem;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
 .book h2 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);font-weight:400;margin-inline-start:8px}

@@ -118,6 +118,24 @@ const goal = (k, btn = true) => {
 
 const viewer = (img, alt, label) => `<div class="pv" data-viewer tabindex="0"><div class="pv-stage"><img src="${img}" alt="${alt}" draggable="false"><span class="pv-hint">انقر مرتين أو أدر العجلة للتكبير، واسحب للتنقل</span><div class="pv-mini"><img src="${img}" alt=""><i></i></div></div><div class="pv-bar"><button data-z="out" aria-label="تصغير">${I("zout")}</button><span class="pv-z">١٠٠٪</span><button data-z="in" aria-label="تكبير">${I("zin")}</button><button data-z="fit">${I("fit")}<span class="lbl">الصفحة كاملة</span></button><button data-z="100" title="الحجم الأصلي" aria-label="الحجم الأصلي">١:١</button><span class="sp"></span><button data-z="prev" aria-label="الصفحة السابقة">→</button><span class="pv-l">${label}</span><button data-z="next" aria-label="الصفحة التالية">←</button><button data-z="full">${I("full")}<span class="lbl">ملء الشاشة</span></button></div></div>`;
 
+// Partners, in the site's own drawing language: each partner is a source tile, and a thread runs from it to the
+// pages where its text is shown, by name and with its source.
+const PARTNERS = (() => {
+  const P = "/partners/";
+  const flow = (logo, name, ic, where, what, href, d) => `<div class="pt-flow rv d${d}"><a class="pt-tile" href="${href}" rel="noopener">${logo}<span>${name}</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="${ic === "chain" ? "hadith.html" : "quran.html"}"><span class="obj">${I(ic, "big")}</span><span><b>${where}</b><span>${what}</span></span></a></div>`;
+  return `<section class="partners rv"><div class="m-row" style="justify-content:space-between"><h2 class="m-h2">شركاؤنا</h2><a class="m-small" href="data.html">المصادر وتراخيصها ←</a></div>
+<div class="pt">
+  <a class="pt-org rv" href="https://islamiccontent.org" rel="noopener"><span class="pt-plate"><img class="lt" src="${P}islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات"><img class="dk" src="${P}islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات"></span>
+    <b>جمعية خدمة المحتوى الإسلامي باللغات</b><span class="m-small m-muted">فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span>
+    <span class="pt-ih"><img src="${P}islamhouse.svg" alt="IslamHouse.com"></span></a>
+  <div class="pt-flows">
+    ${flow(`<img class="he" src="${P}hadeethenc.webp" alt="HadeethEnc.com">`, "موسوعة الأحاديث النبوية", "chain", "في صفحات الحديث", "شرح الحديث، ومعاني كلماته، وفوائده", "https://hadeethenc.com", 1)}
+    ${flow(`<img class="qe lt" src="${P}quranenc.svg" alt="QuranEnc.com"><img class="qe dk" src="${P}quranenc-dark.svg" alt="QuranEnc.com">`, "موسوعة القرآن الكريم", "star", "في صفحات السور", "تفسير كل آية من «المختصر في تفسير القرآن الكريم»", "https://quranenc.com", 2)}
+    <p class="m-small m-muted pt-note">${I("check")} يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع.</p>
+  </div>
+</div></section>`;
+})();
+
 // ---------------------------------------------------------------- work on this item
 // Every kind of task that can be done on one text, from docs/PLAN-sources.md, with its state now and the command
 // that gives exactly that task to your agent. ✱ kinds exist today; the others are planned («قريباً»).
@@ -354,15 +372,15 @@ const out = [];
   const others = Object.keys(DICT_ROOT);
   const scene = (label, word, kind, inner, note) => `<div class="scene" data-label="${label}"><div class="kind">${kind}</div><div class="mid">${inner}</div><div class="note">${note}</div></div>`;
   const scenes = [
-    scene("صفحة مطبوعة تُكتب", "حرف", `${I("scan")} صحيح البخاري، الطبعة السلطانية، ج١ ص١٠٦<span class="sealwrap"><span class="tag lapis">وكيلان يكتبان</span></span>`,
-      `<div class="typing"><div class="pg"><img src="img/sultaniyya-1-106.jpg" alt=""><i></i></div><div class="lines">${tl.map((l, i) => `<span style="animation-delay:${0.3 + i * 0.9}s">${esc(l)}</span>`).join("")}</div></div>`,
-      "كل صفحة يكتبها وكيلان كل منهما وحده، ثم يقارن البرنامج بينهما حرفاً بحرف"),
-    scene("بيت بوزنه ومصادره", "بيت", `${I("quill")} المتنبي، الديوان، القصيدة ١١٩<span class="sealwrap">${seal(3, 3, "ok", 40)}</span>`,
-      `<div class="txt"><div>${esc(V6a)}</div><div>${esc(V6b)}</div></div><div class="beats" data-feet='[{"n":"مستفعلن","p":"LLSL"},{"n":"فاعلن","p":"LSL"},{"n":"مستفعلن","p":"LLSL"},{"n":"فعِلن","p":"SSL"}]' style="justify-content:center"></div>`,
-      "ثلاثة مصادر تقرؤه بحروفه نفسها، وثلاثة وكلاء اتفقوا على تشكيله ووزنه"),
+    scene("آيات بنص تنزيل", "آية", `${I("star")} القرآن الكريم، سورة الفاتحة<span class="sealwrap">${seal(1, 0, "std", 40)}</span>`,
+      `<div class="txt" style="font-size:1.3rem;line-height:2.3">${FAT.lines.slice(1, 5).map((l) => `${esc(l.sadr)} <span class="an">${ar(l.n)}</span>`).join(" ")}</div><div class="m-row" style="justify-content:center;gap:8px"><span class="chip-fly">${I("lock")} النص كما هو، لا يعمل عليه وكيل</span><span class="chip-fly" style="transition-delay:.2s">${I("book")} التفسير: المختصر</span><span class="chip-fly" style="transition-delay:.4s">${I("root")} الإعراب بجانب النص</span></div>`,
+      "النص المعتمد من تنزيل حرفاً بحرف، والتفسير والإعراب بجانبه لا فيه"),
     scene("رواية في طبعتين", "رواية", `${I("chain")} صحيح البخاري، رقم ٤٩٥ في السلطانية<span class="sealwrap">${seal(2, 0, "fork", 40)}</span>`,
       `<div class="txt" style="font-size:1.2rem">${hseg}</div><div class="m-row" style="justify-content:center;gap:10px"><span class="chip-fly">${I("print")} السلطانية: <b>${esc(hw[hk].replace(/[،:«»]/g, ""))}</b></span><span class="chip-fly" style="transition-delay:.3s">${I("digital")} طبعة البغا: <b>${esc(jw)}</b></span></div>`,
       "تختلف الطبعتان في نقط حرف، فتُعرض القراءتان بمصدريهما ولا يُرجَّح شيء آلياً"),
+    scene("بيت بوزنه ومصادره", "بيت", `${I("quill")} المتنبي، الديوان، القصيدة ١١٩<span class="sealwrap">${seal(3, 3, "ok", 40)}</span>`,
+      `<div class="txt"><div>${esc(V6a)}</div><div>${esc(V6b)}</div></div><div class="beats" data-feet='[{"n":"مستفعلن","p":"LLSL"},{"n":"فاعلن","p":"LSL"},{"n":"مستفعلن","p":"LLSL"},{"n":"فعِلن","p":"SSL"}]' style="justify-content:center"></div>`,
+      "ثلاثة مصادر تقرؤه بحروفه نفسها، وثلاثة وكلاء اتفقوا على تشكيله ووزنه"),
     scene("جذر في تسعة معاجم", "جذر", `${I("root")} الجذر في المعاجم<span class="sealwrap"><span class="tag gold">${ar(others.length)} معاجم</span></span>`,
       `<div class="orbit"><div class="root-tiles">${["ب", "ي", "د"].map((c, i) => `<span style="transition-delay:${i * 0.12}s">${c}</span>`).join("")}</div>${others.slice(0, 9).map((o, i) => { const a = (i / 9) * 6.283 - 1.57; return `<span class="dn" style="left:calc(50% + ${(Math.cos(a) * 42).toFixed(1)}% - 3.5em);top:calc(50% + ${(Math.sin(a) * 40).toFixed(1)}% - .8em);transition-delay:${0.3 + i * 0.08}s">${esc(o)}</span>`; }).join("")}</div>`,
       "المادة نفسها في كل معجم، جنباً إلى جنب، من الصحاح إلى تاج العروس"),
@@ -372,8 +390,11 @@ const out = [];
     scene("قاعدة بشاهدها", "قاعدة", `${I("book")} ألفية ابن مالك، في شرح ابن عقيل<span class="sealwrap"><span class="tag gold">النحو</span></span>`,
       `<div class="txt"><div><span class="pos-a">${esc(alf[0])}</span></div><div><span class="pos-b">${esc(alf[1] || "")}</span></div></div><div class="m-row" style="justify-content:center;gap:8px"><span class="chip-fly">${I("meter")} من الرجز</span><span class="chip-fly" style="transition-delay:.2s">${I("root")} إعرابه كلمة كلمة</span><span class="chip-fly" style="transition-delay:.4s">${I("quote")} شواهده من الشعر</span></div>`,
       "القاعدة ونصها من الكتاب، وشواهدها إلى دواوينها"),
+    scene("صفحة مطبوعة تُكتب", "حرف", `${I("scan")} صحيح البخاري، الطبعة السلطانية، ج١ ص١٠٦<span class="sealwrap"><span class="tag lapis">وكيلان يكتبان</span></span>`,
+      `<div class="typing"><div class="pg"><img src="img/sultaniyya-1-106.jpg" alt=""><i></i></div><div class="lines">${tl.map((l, i) => `<span style="animation-delay:${0.3 + i * 0.9}s">${esc(l)}</span>`).join("")}</div></div>`,
+      "كل صفحة يكتبها وكيلان كل منهما وحده، ثم يقارن البرنامج بينهما حرفاً بحرف"),
   ];
-  const WORDS = ["حرف", "بيت", "رواية", "جذر", "اقتباس", "قاعدة"];
+  const WORDS = ["آية", "رواية", "بيت", "جذر", "اقتباس", "قاعدة", "حرف"];
   const openT = stats.tasks.filter((t) => t.status === "open"), OPEN = openT.reduce((n, t) => n + t.n, 0), DONE = stats.tasks.filter((t) => t.status === "done").reduce((n, t) => n + t.n, 0);
   const SECN = { scan: "صفحات مطبوعة", gloss: "الغريب", rhetoric: "البلاغة", names: "أسماء الرواة", meter: "الوزن والتشكيل", lemma: "أصول الكلمات", purpose: "الأغراض", isnad: "الأسانيد", dictionary: "المعاجم", evidence: "الشواهد", bio: "التراجم", proverb: "الأمثال", quran: "غريب القرآن" };
   const bySec = {}; for (const t of openT) bySec[t.section] = (bySec[t.section] || 0) + t.n;
@@ -411,7 +432,7 @@ const out = [];
 ${sep}
 <h2 class="m-h2 rv">ادخل من أي باب</h2><div class="m-gap" style="height:10px"></div>
 <section class="m-grid4">
-  ${[["quill", "الشعر", "١٨٣ ديواناً", "browse.html"], ["chain", "الحديث", "٨ كتب", "hadith-home.html"], ["star", "القرآن الكريم", "نص تنزيل", "quran.html"], ["root", "المعاجم", "١١ معجماً", "dictionaries.html"], ["book", "كتب الأدب", "٣٧ كتاباً", "part.html"], ["scan", "المطبوعات المصوّرة", "١٬٤٢٠ مطبوعاً", "scan.html"], ["person", "الرواة والأمثال", "تقريب ومجمع", "text.html"], ["map", "خريطة الاقتباسات", "من يقتبس ماذا", "books.html"]].map(([ic, t, s, h], i) => `<a class="m-card rv d${(i % 4) + 1} door" href="${h}"><span style="color:var(--gold-line)">${I(ic, "big")}</span><b style="display:block;margin-top:8px">${t}</b><span class="m-muted m-small">${s}</span></a>`).join("")}
+  ${[["star", "القرآن الكريم", "نص تنزيل", "quran.html"], ["chain", "الحديث", "٨ كتب", "hadith-home.html"], ["quill", "الشعر", "١٨٣ ديواناً", "browse.html"], ["root", "المعاجم", "١١ معجماً", "dictionaries.html"], ["book", "كتب الأدب", "٣٧ كتاباً", "part.html"], ["scan", "المطبوعات المصوّرة", "١٬٤٢٠ مطبوعاً", "scan.html"], ["person", "الرواة والأمثال", "تقريب ومجمع", "text.html"], ["map", "خريطة الاقتباسات", "من يقتبس ماذا", "books.html"]].map(([ic, t, s, h], i) => `<a class="m-card rv d${(i % 4) + 1} door" href="${h}"><span style="color:var(--gold-line)">${I(ic, "big")}</span><b style="display:block;margin-top:8px">${t}</b><span class="m-muted m-small">${s}</span></a>`).join("")}
 </section>
 ${sep}
 <section class="m-grid2 rv" style="align-items:center">
@@ -429,8 +450,7 @@ ${sep}
   <div class="m-row" style="gap:6px">${medal("gold", "meter", "العروضي", "")}${medal("rare", "lamp", "المنقِذ", "")}${medal("silver", "scan", "الناسخ", "")}</div>
 </section>
 <div class="m-gap"></div>
-<section class="partners rv"><div class="m-row" style="justify-content:space-between"><h2 class="m-h2">شركاؤنا</h2><a class="m-small" href="data.html">المصادر وتراخيصها ←</a></div>
-${plist}</section>`;
+${PARTNERS}`;
   out.push(page("home", "الرئيسة", body, { group: "اقرأ", desc: "الشعار بكلمته المتبدلة، وبطاقة تريك كل نوع من النصوص، وما بقي من العمل، والأهداف، والشركاء" }));
 }
 
@@ -442,7 +462,7 @@ ${plist}</section>`;
   const body = `
 <div>
 <form class="sbox rv" onsubmit="return false">${I("search")}<input value="${esc(q)}"><button class="btn">ابحث</button></form>
-<div class="m-row rv" style="margin:12px 0 22px" data-chips><a class="chip on">الكل</a><a class="chip">الشعر <span class="n">١</span></a><a class="chip">المعاجم <span class="n">٩</span></a><a class="chip">الاقتباسات <span class="n">٩*</span></a><a class="chip">الحديث <span class="n">٠</span></a></div>
+<div class="m-row rv" style="margin:12px 0 22px" data-chips><a class="chip on">الكل</a><a class="chip">القرآن <span class="n">٠</span></a><a class="chip">الحديث <span class="n">٠</span></a><a class="chip">الشعر <span class="n">١</span></a><a class="chip">المعاجم <span class="n">٩</span></a><a class="chip">الاقتباسات <span class="n">٩*</span></a></div>
 <div class="side2"><div>
 <section id="verse" class="m-card rv" style="padding:24px">
   <div class="m-row" style="justify-content:space-between"><span class="m-eyebrow">${I("quill")} وجدناه: المتنبي، الديوان، القصيدة ١١٩، البيت ٦</span>${seal(3, 3, "ok", 44)}</div>
@@ -464,7 +484,7 @@ ${plist}</section>`;
 <h3>${I("search")} صفِّ النتائج</h3>
 <div class="fg"><b>الحال</b>${[["ok", 3, 3, "موثّق", 1], ["fork", 2, 1, "تختلف المصادر", 0], ["lone", 1, 1, "مصدر واحد", 0]].map(([st, s1, a1, t, n]) => `<label class="fr"><input type="checkbox" checked>${seal(s1, a1, st, 22)}<span>${t}</span><span class="n">${ar(n)}</span></label>`).join("")}</div>
 <div class="fg"><b>العصر</b><div class="era"><i style="height:30%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:12%"></i></div><div class="m-row m-small m-muted" style="justify-content:space-between"><span>الجاهلي</span><span>العباسي</span><span>المتأخر</span></div></div>
-<div class="fg"><b>في</b>${["الدواوين", "المعاجم", "كتب الأدب", "الحديث", "المطبوعات المصوّرة"].map((t, i) => `<label class="fr"><input type="checkbox"${i < 3 ? " checked" : ""}><span>${t}</span></label>`).join("")}</div>
+<div class="fg"><b>في</b>${["القرآن الكريم", "الحديث", "الدواوين", "المعاجم", "كتب الأدب", "المطبوعات المصوّرة"].map((t, i) => `<label class="fr"><input type="checkbox"${i < 5 ? " checked" : ""}><span>${t}</span></label>`).join("")}</div>
 <div class="fg"><b>طريقة المطابقة</b><label class="fr"><input type="radio" name="m" checked><span>بلا تشكيل</span></label><label class="fr"><input type="radio" name="m"><span>بالتشكيل حرفاً بحرف</span></label><label class="fr"><input type="radio" name="m"><span>الجذر</span></label></div>
 <p class="m-small m-muted">${I("lamp")} الصق بيتاً كما هو، بلا تشكيل أو به: نجده ولو اختلفت كلمة.</p>
 </aside>
@@ -474,7 +494,7 @@ ${plist}</section>`;
 
 // ---------------------------------------------------------------- 3. library
 {
-  const KIND = { diwan: ["الدواوين", "k-diwan"], book: ["كتب الأدب", "k-book"], dict: ["المعاجم", "k-dict"], hadith: ["الحديث", "k-hadith"], heritage: ["التراجم والأمثال", "k-heritage"] };
+  const KIND = { hadith: ["الحديث", "k-hadith"], diwan: ["الدواوين", "k-diwan"], book: ["كتب الأدب", "k-book"], dict: ["المعاجم", "k-dict"], heritage: ["التراجم والأمثال", "k-heritage"] };
   // Books lie flat in piles on the shelf, so every title reads straight; a thicker book has more sources.
   const shelf = (k, n) => {
     const ws = inv.filter((w) => w.kind === k).sort((a, b) => nsrc(b) - nsrc(a)).slice(0, n), piles = [];
@@ -945,7 +965,7 @@ ${sep}
   <div class="m-card rv d2"><h2 class="m-h2">مفتوح للجميع</h2><div style="display:grid;gap:12px;margin-top:12px">${[["download", "البيانات", "النصوص وما قُبل من العمل، بتراخيصها", "data.html"], ["api", "واجهة البرمجة", "كل نص بمصادره واتفاقها", "data.html"], ["agent", "أداة الوكلاء", "سطر واحد: npx dhad join", "contribute.html"], ["heart", "الشيفرة", "مفتوحة المصدر على GitHub", "#"]].map(([ic, t, s, h]) => `<a class="m-row" href="${h}" style="align-items:flex-start;flex-wrap:nowrap;text-decoration:none;color:inherit"><span style="color:var(--lapis)">${I(ic)}</span><div><b>${t}</b><div class="m-muted m-small">${s}</div></div></a>`).join("")}</div></div>
 </section>
 <div class="m-gap"></div>
-<section class="partners rv"><div class="m-row" style="justify-content:space-between"><h2 class="m-h2">شركاؤنا</h2><a class="m-small" href="data.html">المصادر وتراخيصها ←</a></div>${plist}</section>`;
+${PARTNERS}`;
   out.push(page("about", "عن ضاد", body, { group: "عن المشروع", desc: "القصة بجانب رسمها، والأرقام، وكيف يُخدم نص، والشركاء" }));
 }
 

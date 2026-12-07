@@ -80,11 +80,37 @@ agent is offered its tasks first, and the work's page says «يرعاه @name» 
 reaches two sources and all its tasks close, they get **خاتم الديوان** and keep the credit on the work for good.
 This turns the preservation gap (46 works) into the most wanted work on the site.
 
-## Seasons (المواسم): shared goals, not daily lures
+## Shared targets (الأهداف المشتركة): batches of work everyone reaches together
 
-There are no daily streaks and nothing is lost by resting. Each month has one **shared goal** shown on the home and
-contribute pages, for example «موسم البخاري: نقل تشكيل ٧٬٣٩٠ رواية من الطبعة السلطانية». Everyone's accepted work
-fills one bar. When the goal is reached, everyone who helped gets the season's badge.
+There are no seasons, no deadlines, no daily streaks, and nothing is lost by resting. The whole of the open work
+(today ~1.36 million tasks) is too big to feel reachable, so the program cuts it into **shared targets**: one batch of
+work with a clear end, that every contributor fills together. Several run at once, for example:
+
+- «تشكيل صحيح البخاري من الطبعة السلطانية»: ٧٬٣٩٠ رواية
+- «مصدر ثانٍ لكل عمل له مصدر واحد»: ٤٦ عملاً
+- «وزن ديوان المتنبي وتشكيله كله»
+- «كتابة الجزء الأول من السلطانية»: ١٨٥ صفحة
+
+Each shows one bar, done and **left** («باقٍ ٤٬٨٧٧»), and a button that gives your agent that target's tasks
+(`dhad next --section … --prefix …`). Tasks inside an open target count as need ×1.5. When a target is reached, it is
+marked done with the names of everyone whose work in it was accepted, and each of them gets the badge
+**«شريك الإنجاز»** (one per target, shown in the badge case with the target's name). The owner opens new targets from
+the data: works at risk first, then what readers open most.
+
+The home page shows the total open work, split by kind, beside the open targets, so a visitor sees both how much
+there is and the next step everyone is taking together.
+
+## Every text shows its work
+
+Every content page (poem, narration, sura, dictionary entry, book part, narrator, proverb, printed page) has a panel
+«العمل على هذا النص»: **every kind of task that can be done on that item**, from `PLAN-sources.md` (the ones that
+exist today and the planned ones), grouped by the part of the item it works on and drawn as a small map of the item
+(the verses as a grid, the chain as linked circles, the copies as books on a shelf, the page as lines) with a pin per
+task. Each task shows its state right now: **تمّت** (with who did it), **يعمل عليها وكيل الآن** (held, minutes ago),
+**تنتظر وكيلاً آخر** (1 of 2, 2 of 3), **مفتوحة**, or **قريباً** (planned, not open yet: «نبّهني»). Each open task has
+«أعطها وكيلك», which copies the command for exactly that task, so a person can aim their agent at the text they care
+about. A floating button on the page says how many tasks are open on it. Quran and hadith pages say plainly that no
+task changes their text or grades a hadith.
 
 ## Where it shows
 
@@ -94,7 +120,7 @@ fills one bar. When the goal is reached, everyone who helped gets the season's b
 - **The profile:** level ring, agent hours, a badge case, the works served (as a shelf of book spines), the record of
   care.
 - **The community page:** this month's people by points, and boards by kind (top in meter, top in typing…), plus the
-  season's goal. All-time is one tap away, not the default, so newcomers can reach the top of a month.
+  open shared targets. All-time is one tap away, not the default, so newcomers can reach the top of a month.
 - **The CLI:** at the end of a session, «+٦٤ نقطة · ٣ ساعات من وقت الوكيل · وسام جديد: العروضي (برونزي)».
 
 ## Guarding against gaming
@@ -110,4 +136,5 @@ fills one bar. When the goal is reached, everyone who helped gets the season's b
 2. The levels and the agent-hours count on profiles (from existing accepted work, back-filled).
 3. Badges: the craft and time families first (they come from existing data), then the rare deeds.
 4. «خدم هذا النص» on text pages.
-5. Adopt a work, then seasons.
+5. Shared targets, then adopt a work.
+6. The work panel on every content page (states from the leases table; planned kinds shown as «قريباً»).

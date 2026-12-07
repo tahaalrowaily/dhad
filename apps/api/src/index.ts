@@ -192,6 +192,59 @@ async function edgeCached(key: string, seconds: number, fn: () => Promise<unknow
   if (cache) await cache.put(req, res.clone());
   return res;
 }
+/**
+ * The id range a work key stands for. "meter/x/p0119" is that task and its parts (p0119-c1…, or …/1 below it);
+ * "meter/x/*" is every task whose id starts with "meter/x/". Each part is an index range on the primary key.
+ */
+function workRanges(k: string): [string, string][] {
+  if (k.endsWith("*")) { const b = k.slice(0, -1); return [[b, b + "￿"]]; }
+  return [[k, k + "\u0001"], [k + "-", k + "."], [k + "/", k + "0"]];
+}
+async function workOn(env: Env, k: string) {
+  const R = workRanges(k), w = (c: string) => "(" + R.map(() => `(${c} >= ? AND ${c} < ?)`).join(" OR ") + ")", b = R.flat();
+  const [st, worked, lease, who, first] = await Promise.all([
+    env.DB.prepare(`SELECT status, COUNT(*) AS n FROM tasks WHERE ${w("id")} GROUP BY status`).bind(...b).all(),
+    env.DB.prepare(`SELECT COUNT(DISTINCT s.task_id) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE ${w("s.task_id")} AND s.verdict = 'ACCEPTED' AND t.status != 'done'`).bind(...b).all(),
+    env.DB.prepare(`SELECT COUNT(*) AS n, MAX(created_at) AS at FROM leases WHERE ${w("task_id")} AND active = 1 AND expires_at > datetime('now')`).bind(...b).all(),
+    env.DB.prepare(`SELECT owner, COUNT(*) AS n FROM submissions WHERE ${w("task_id")} AND verdict = 'ACCEPTED' GROUP BY owner ORDER BY n DESC LIMIT 6`).bind(...b).all(),
+    env.DB.prepare(`SELECT id FROM tasks WHERE ${w("id")} AND status = 'open' AND id NOT IN (SELECT task_id FROM leases WHERE ${w("task_id")} AND active = 1 AND expires_at > datetime('now')) ORDER BY id LIMIT 1`).bind(...b, ...b).all(),
+  ]);
+  const by: Record<string, number> = {};
+  for (const r of st.results as { status: string; n: number }[]) by[r.status] = r.n;
+  const total = Object.values(by).reduce((s, n) => s + n, 0), l = lease.results[0] as { n: number; at: string | null };
+  return {
+    total, done: by.done ?? 0, open: by.open ?? 0, unresolved: by.unresolved ?? 0,
+    worked: (worked.results[0] as { n: number }).n, held: l.n, held_at: l.at,
+    owners: (who.results as { owner: string; n: number }[]).map((r) => r.owner),
+    next: (first.results[0] as { id: string } | undefined)?.id ?? null,
+  };
+}
+/**
+ * Shared targets: batches of work everyone fills together, each with a clear end. "done" counts tasks closed, and
+ * "worked" the ones with accepted work still waiting for another owner to agree.
+ */
+const TARGETS = [
+  { id: "abutalib", ic: "meter", title: "وزن ديوان أبي طالب وتشكيله", sub: "أقرب ديوان إلى أن يكتمل", unit: "مهمة", section: "meter", prefix: "meter/0001AbuTalibCabdManaf.Diwan.JK007501/" },
+  { id: "mutanabbi", ic: "meter", title: "وزن ديوان المتنبي وتشكيله", sub: "كل بيت بوزنه وتشكيله، يفحصه برنامج العروض", unit: "مهمة", section: "meter", prefix: "meter/0354Mutanabbi.Diwan.JK007610/" },
+  { id: "bukhari-isnad", ic: "chain", title: "تقطيع أسانيد صحيح البخاري", sub: "الرواة بترتيبهم وصيغ الأداء بينهم، دون حكم على حديث", unit: "رواية", section: "isnad", prefix: "isnad/hadith/bukhari/" },
+  { id: "quran-irab", ic: "root", title: "إعراب القرآن الكريم", sub: "إعراب كل كلمة على تشكيل المصحف، ولا يمسّ النص", unit: "مهمة", section: "irab", prefix: "irab/quran/" },
+];
+async function sharedTargets(env: Env) {
+  const res = await Promise.all(TARGETS.flatMap((t) => {
+    const hi = t.prefix + "￿";
+    return [
+      env.DB.prepare("SELECT COUNT(*) AS n, SUM(status = 'done') AS d FROM tasks WHERE id >= ? AND id < ?").bind(t.prefix, hi).all(),
+      env.DB.prepare("SELECT COUNT(DISTINCT s.task_id) AS w FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.task_id >= ? AND s.task_id < ? AND s.verdict = 'ACCEPTED' AND t.status != 'done'").bind(t.prefix, hi).all(),
+      env.DB.prepare("SELECT COUNT(DISTINCT owner) AS o FROM submissions WHERE task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED'").bind(t.prefix, hi).all(),
+    ];
+  }));
+  return {
+    targets: TARGETS.map((t, i) => {
+      const a = res[i * 3].results[0] as { n: number; d: number | null }, w = res[i * 3 + 1].results[0] as { w: number }, o = res[i * 3 + 2].results[0] as { o: number };
+      return { ...t, total: a.n, done: a.d ?? 0, worked: w.w, owners: o.o };
+    }).filter((t) => t.total > 0),
+  };
+}
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
   const task = await fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
@@ -2121,6 +2174,14 @@ export default {
       if (p === "/api/notes" && req.method === "POST") return addNote(req, env);
       if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
       if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
+      if (p === "/api/work") {
+        // The work on one text, for its page's work panel: for each task key (a task id, or "<prefix>*" for every
+        // task under it), how many tasks there are by state, who holds one now, and whose work was accepted.
+        const keys = [...new Set((url.searchParams.get("k") ?? "").split(",").map((k) => k.trim()).filter((k) => /^[a-z]+\/[^\s]{1,160}$/.test(k)))].slice(0, 24);
+        if (!keys.length) return bad("Give ?k=<task id or prefix*>,…", 400);
+        return edgeCached("work/" + encodeURIComponent(keys.join(",")), 45, async () => ({ work: Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await workOn(env, k)]))) }));
+      }
+      if (p === "/api/targets") return edgeCached("targets1", 600, () => sharedTargets(env));
       if (p === "/api/stats") {
         // The per-section totals read every task row, so they are kept ten minutes; the live counts are cheap.
         // The whole answer is shared through the edge cache for a minute.

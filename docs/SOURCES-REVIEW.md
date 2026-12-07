@@ -9,6 +9,41 @@ What "trusted" means here: a **named printed edition** (an editor and a publishe
 republish it**, and ideally **page images** that a line can be checked against. A text with no named edition, or
 one copied from a site that doesn't allow reuse, is the weakest.
 
+## Decided: add, never replace (owner, 2026-12-07)
+
+Every source below is to be **added beside** what the site has, never swapped in. The more sources a text has,
+the better it is preserved and the more it can be trusted («the more the better»). Wherever this review says
+«swap», read «add as another source». The plan for how the site shows them is `PLAN-sources.md`.
+
+## Every work, and what we could add (inventory)
+
+`docs/SOURCES-INVENTORY.md` lists all 240 works the site reads (`tools/sources-inventory.mjs`, then
+`tools/sources-render.mjs`):
+
+- **194 of 240 works have at least one more source**: 253 other OpenITI versions, 208 copies among our scans
+  that match by title, and 227 archive.org copies dated up to 1927. The scan and archive.org matches are found
+  by title words and are **candidates**: each is checked before it's added.
+- **46 works have no other source found**, nearly all small diwans (عمرو بن مالك، السليك، سويد بن أبي كاهل،
+  أبو دهبل، عمارة بن عقيل، أبو الأسود الدؤلي، ابن أبي حصينة…). They are the preservation gap: the first
+  place to look for prints and manuscripts.
+
+## Beyond OpenITI
+
+| Kind | Source | Licence | Use |
+| --- | --- | --- | --- |
+| Quran | Tanzil (in use) | CC BY 3.0, verbatim | base text |
+| Quran | King Fahd Complex digital text (dm.qurancomplex.gov.sa) | offered to developers; terms to read | a second verified text, after reading the terms |
+| Quran parsing | Quranic Arabic Corpus | GPL, research and non-commercial use, cite | a reference for the parsing tasks |
+| Tafsir | QuranEnc: «المختصر» (in use), **al-Sa'di** (`arabic_saadi`) | partner's terms | a second tafsir now |
+| Tafsir | classical tafsirs in OpenITI (al-Tabari, Ibn Kathir, al-Baghawi, al-Qurtubi) | CC BY-NC-SA | where they can be placed by aya |
+| Hadith | Sultaniyya (built), 27 OpenITI versions, HadeethEnc (in use) | public domain / CC BY-NC-SA / partner | add |
+| Hadith | Islam Ware nine books, sunnah.com | permission needed | ask |
+| Dictionaries | 17 other OpenITI versions; Lisan and Taj prints on archive.org | CC BY-NC-SA / public domain | add |
+| Dictionaries | Lane's Lexicon (SOAS digital copy) | CC BY-NC-ND | link only: no derivatives |
+| Poetry | 141 other OpenITI versions; printed diwans in our scans | CC BY-NC-SA / public domain | add |
+| Poetry | Ashaar dataset (Hugging Face) | research only, scraped from sites | out |
+| Narrators | Taqrib (in use), its 2 other versions; Tahdhib al-Kamal, al-Kashif in OpenITI | CC BY-NC-SA | add as references |
+
 ## Summary
 
 | Content | Today | Trust today | Better source found | Next step |

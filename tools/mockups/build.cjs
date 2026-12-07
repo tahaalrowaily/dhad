@@ -507,7 +507,7 @@ ${PARTNERS}`;
 <div class="m-row" data-chips><a class="chip on">${I("book")} رفوف</a><a class="chip">قائمة</a></div></div>
 <div class="m-row rv" style="margin:14px 0" data-chips><a class="chip on">الكل <span class="n">${ar(tot)}</span></a><a class="chip" href="indexes.html#quran">القرآن الكريم</a>${Object.entries(KIND).map(([k, [t]]) => `<a class="chip">${t} <span class="n">${ar(kindCount[k] || 0)}</span></a>`).join("")}<a class="chip">المطبوعات المصوّرة <span class="n">${ar(scanList.length > 1 ? scanList.length : 1420)}</span></a></div>
 <section class="mushaf rv">
-  <div class="mtxt"><div class="m-eyebrow">${I("star")} كتاب الله</div><h2 class="m-h" style="margin:2px 0 6px">القرآن الكريم</h2>
+  <div class="mtxt"><h2 class="m-h" style="margin:2px 0 6px">القرآن الكريم</h2>
     <div class="m-row">${sealLine(1, 0, "std", "النص المعتمد", "من تنزيل، منقول كما هو حرفاً بحرف", "")}</div>
     <p class="m-muted m-small" style="margin:10px 0">لا يعمل وكيل على حرف منه، ولا يُقارن بغيره. بجانب النص: تفسير كل آية من «المختصر»، والإعراب كلمة كلمة.</p>
     <div class="m-row"><span class="tag ok">${ar(114)} سورة</span><span class="tag ok">${ar(TAFS.verses.length)} آية</span><a class="btn" href="quran.html">${I("book")} افتح المصحف</a></div></div>

@@ -74,53 +74,54 @@
 .example .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule-2);padding-top:12px;font-size:.88rem;color:var(--ink-2)}
 .seal{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2;border:1.5px solid var(--ok);color:var(--ok);border-radius:8px;padding:4px 12px;font-weight:600;transform:rotate(-3deg)}
 .seal small{font-size:.66rem;font-weight:400}
-.example .acts{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.example .acts{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.example .acts .more,#pause{white-space:nowrap}
 .example .acts>button{font:inherit;font-size:.88rem;background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 14px;color:var(--ink);cursor:pointer}
 .example .acts>button:hover{border-color:var(--ink-2)}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.door{display:flex;flex-direction:column;gap:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:22px 22px 18px;text-decoration:none;color:var(--ink)}
-.door:hover{border-color:var(--ink-2);color:var(--ink)}
-.door .eyebrow{font-size:.85rem}
-.door h3{font-size:1.3rem}
-.door p{margin:0;color:var(--ink-2);line-height:1.75;font-size:.95rem;flex:1}
-.door .go{color:var(--lapis);font-weight:500;margin-top:6px}
-.door.main{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.door.main .eyebrow,.door.main p,.door.main .go{color:var(--sheet)}
-.door.main p{opacity:.88}
-.door.main:hover{background:var(--lapis-2)}
-.live-stats{border-block:1px solid var(--rule);padding-block:22px}
-.stat b{color:var(--ink)}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
-.latest{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
-/* Every row the same shape: a tick, the work on one or two lines, then who and when under it. */
-.latest li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:3px;align-items:center;padding:12px 16px}
-.latest li.none{display:block}
-.latest li+li{border-top:1px solid var(--rule-2)}
-.latest .tick{grid-row:1/span 2;align-self:start;margin-top:2px;width:24px;height:24px;border-radius:50%;background:var(--ok-soft);display:flex;align-items:center;justify-content:center}
-.latest .tick::after{content:"";width:9px;height:5px;border:solid var(--ok);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-top:-2px}
-.latest .t{color:var(--ink);font-weight:500;text-decoration:none;line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.latest a.t:hover{color:var(--lapis);text-decoration:underline}
-.latest .who{font-size:.82rem;color:var(--ink-2)}
-.latest .who a{color:inherit;text-decoration:none}.latest .who a:hover{color:var(--lapis);text-decoration:underline}
-.how p{margin:0;line-height:1.9;color:var(--ink-2)}
-/* Partners: their logos, then who they are and what they give. */
-.plist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.plist li{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;align-items:center}
-.plist .txt{display:flex;flex-direction:column;gap:6px}
-.plist b{font-family:var(--f-head);font-size:1.08rem;font-weight:600}.plist b a{color:var(--ink);text-decoration:none}.plist b a:hover{color:var(--lapis)}
-.plist .what{font-size:.9rem;line-height:1.8;color:var(--ink-2)}
-@media (max-width:720px){.plist li{grid-template-columns:minmax(0,1fr)}}
-.plate{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.plate img{display:block;width:auto}.plate .org img{height:56px}
-.plate .sites{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px}
-.plate .ih{height:22px}.plate .he{height:40px}.plate .qe{height:34px}
-/* In the dark theme: the partners' own light logos (the association's, QuranEnc's white one); HadeethEnc's in white like it. */
-.plate .dk{display:none}
-:root[data-theme="dark"] .plate{background:transparent}:root[data-theme="dark"] .plate .lt{display:none}:root[data-theme="dark"] .plate .dk{display:block}:root[data-theme="dark"] .plate .he{filter:brightness(0) invert(1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plate{background:transparent}:root:not([data-theme="light"]) .plate .lt{display:none}:root:not([data-theme="light"]) .plate .dk{display:block}:root:not([data-theme="light"]) .plate .he{filter:brightness(0) invert(1)}}
+/* The live work: one big number, the bar by kind, the live counts. */
+.allwork{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 36px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:26px 28px}
+.aw-n{text-align:center;display:flex;flex-direction:column;align-items:center}
+.aw-n b{font-family:var(--f-head);font-size:clamp(2.2rem,6vw,3.4rem);color:var(--lapis);line-height:1.25;font-weight:600}
+.aw-n .muted{font-size:.9rem}
+.aw-body>p{margin:0 0 12px;line-height:1.85}
+.kindbar{display:flex;height:30px;border-radius:9px;overflow:hidden;gap:2px;background:var(--rule-2)}
+.kindbar i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-style:normal;white-space:nowrap;overflow:hidden;min-width:3px;padding:0 4px}
+.kindbar i.hide-l{color:transparent}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2);margin-top:10px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.aw-live{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-2);font-size:.88rem;color:var(--ink-2)}
+.aw-live b{color:var(--ink);font-family:var(--f-head);font-weight:600}
+@media (max-width:760px){.allwork{grid-template-columns:minmax(0,1fr);padding:20px 18px}}
+/* The latest accepted work, passing by. */
+.ticker{overflow:hidden;border-block:1px solid var(--rule-2);padding:10px 0;margin-top:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker .tk{display:flex;width:max-content}
+.ticker .it{display:inline-flex;gap:8px;align-items:center;font-size:.86rem;color:var(--ink-2);white-space:nowrap;margin-inline-end:40px;text-decoration:none}
+.ticker .it b{color:var(--ink);font-weight:500;max-width:26em;overflow:hidden;text-overflow:ellipsis}
+.ticker a.it:hover b{color:var(--lapis)}
+.ticker .ok{width:18px;height:18px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;flex:none}
+.ticker .ok svg{width:12px;height:12px}
+@media (prefers-reduced-motion:no-preference){html:not(.still) .ticker.run .tk{animation:tick var(--dur,60s) linear infinite}.ticker:hover .tk,.ticker:focus-within .tk{animation-play-state:paused}@keyframes tick{to{transform:translateX(50%)}}}
+.ticker:not(.run){overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+/* Eight doors. */
+.doors8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.door{display:flex;flex-direction:column;gap:4px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s,border-color .2s}
+.door:hover{border-color:var(--ink-2);color:var(--ink);transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,26,20,.08)}
+.door .ic-w{color:var(--gold-line);margin-bottom:4px}.door .ic-w svg{width:30px;height:30px}
+.door b{font-family:var(--f-head);font-weight:600;font-size:1.05rem}
+.door>span:last-child{font-size:.86rem;color:var(--ink-2);line-height:1.6}
+@media (max-width:900px){.doors8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.doors8{gap:10px}.door{padding:14px 14px 12px}.door b{font-size:1rem}}
+@media (max-width:320px){.doors8{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.how p,.cta p{margin:0;line-height:1.9;color:var(--ink-2)}
+.cta{background:linear-gradient(150deg,var(--sheet),var(--gold-soft))}
+.cta .btn{margin-top:14px}
+.pt-dest .obj svg,.door .ic-w svg{display:block}
+.pt-note span svg{width:16px;height:16px;color:var(--ok)}
 .how h2{font-size:1.2rem;margin-bottom:8px}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:720px){.doors{grid-template-columns:minmax(0,1fr)}.example{padding:20px 18px 16px}.example .verse{grid-template-columns:1fr;font-size:1.25rem;gap:0}}
+@media (max-width:720px){.example{padding:20px 18px 16px}.example .verse{grid-template-columns:1fr;font-size:1.25rem;gap:0}}
 </style>
 </head>
 <body>
@@ -133,7 +134,7 @@
   <section class="hero">
     <div>
       <p class="eyebrow">مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</p>
-      <h1>نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off"><span class="on">حرف</span><span>بيت</span><span>اقتباس</span><span>جذر</span><span>قاعدة</span></span></h1>
+      <h1>نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off"><span class="on">آية</span><span>رواية</span><span>بيت</span><span>جذر</span><span>اقتباس</span><span>قاعدة</span><span>حرف</span></span></h1>
       <p class="lead">نصوص التراث كما وردت في مصادرها الموثوقة، يخدمها متطوعون بوكلاء الذكاء الاصطناعي، ولا يُقبل من عملهم إلا ما اجتاز الفحص الآلي.</p>
       <form class="bigsearch" action="/search.html" method="get" role="search" autocomplete="off">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -159,44 +160,68 @@
     </figure>
   </section>
 
-  <section class="doors" aria-label="أبواب الموقع">
-    <a class="door" href="/library.html"><span class="eyebrow">اقرأ</span><h3>المكتبة</h3><p id="door-lib">الدواوين والكتب، والقرآن الكريم وكتب الحديث، والمطبوعات المصوّرة.</p><span class="go chev">تصفّح الرفوف</span></a>
-    <a class="door" href="/dictionaries.html"><span class="eyebrow">ابحث عن كلمة</span><h3>المعاجم</h3><p>لسان العرب وتاج العروس والقاموس المحيط وثمانية معاجم أخرى، مادةً مادة.</p><span class="go chev">افتح المعاجم</span></a>
-    <a class="door main" href="/contribute.html"><span class="eyebrow">ساهم</span><h3>وكيلك يعمل، والبرنامج يفحص</h3><p>انسخ سطراً واحداً إلى Claude Code أو Codex، فيأخذ وكيلك مهام صغيرة ويرسلها للفحص.</p><span class="go chev">ابدأ في دقيقة</span></a>
+  <div class="ticker" id="ticker" aria-label="آخر ما قُبل" hidden><div class="tk" id="tk"></div></div>
+
+  <section class="section allwork" aria-labelledby="aw-h">
+    <div class="aw-n"><p class="eyebrow" id="aw-h">كل العمل المتاح الآن</p><b id="s-open"><span class="skel"></span></b><span class="muted">مهمة تنتظر وكلاءكم</span></div>
+    <div class="aw-body">
+      <p>هذا ما ينتظر من عمل، مقسوماً على أنواعه. لا أحد ينهيه وحده، لذلك نقسمه <b>أهدافاً مشتركة</b> يبلغها الجميع معاً، هدفاً بعد هدف.</p>
+      <div class="kindbar" id="kindbar" role="img" aria-label="العمل المتاح مقسوماً على أنواعه"></div>
+      <div class="legend" id="legend"></div>
+      <div class="aw-live" id="aw-live">
+        <span><b id="s-active"><span class="skel"></span></b> <span id="l-active">وكلاء يعملون الآن</span></span>
+        <span><b id="s-day"><span class="skel"></span></b> <span id="l-day">مهام قُبلت اليوم</span></span>
+        <span><b id="s-week"><span class="skel"></span></b> <span id="l-week">مساهمون هذا الأسبوع</span></span>
+      </div>
+      <p class="note" id="s-note" hidden></p>
+    </div>
   </section>
 
-  <section class="section live-stats" aria-label="أرقام حية من الموقع">
-    <div class="stats">
-      <div class="stat"><b id="s-active"><span class="skel"></span></b><span id="l-active">وكلاء يعملون الآن</span></div>
-      <div class="stat"><b id="s-day"><span class="skel"></span></b><span id="l-day">مهام قُبلت اليوم</span></div>
-      <div class="stat"><b id="s-week"><span class="skel"></span></b><span id="l-week">مساهمون هذا الأسبوع</span></div>
-      <div class="stat"><b id="s-open"><span class="skel"></span></b><span>مهمة تنتظر وكيلاً</span></div>
+  <section class="section" aria-labelledby="goals-h">
+    <div class="sec-head"><h2 id="goals-h">أهداف نبلغها معاً</h2><a class="more" href="/contribute.html#goals">كل الأهداف</a></div>
+    <div id="goals"><p class="loading">جارٍ التحميل…</p></div>
+    <p class="note" style="margin-top:10px">لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة. حين يكتمل هدف تُكتب عليه أسماء من عملوا فيه.</p>
+  </section>
+
+  <section class="section" aria-labelledby="doors-h">
+    <h2 id="doors-h">ادخل من أي باب</h2>
+    <div class="doors8">
+      <a class="door" href="/quran.html"><span class="ic-w" data-ic="star"></span><b>القرآن الكريم</b><span>نص تنزيل، والتفسير بجانبه</span></a>
+      <a class="door" href="/library.html?k=hadith"><span class="ic-w" data-ic="chain"></span><b>الحديث</b><span id="d-hadith">كتب الحديث بطبعاتها</span></a>
+      <a class="door" href="/library.html?k=diwan"><span class="ic-w" data-ic="meter"></span><b>الشعر</b><span id="d-diwan">الدواوين</span></a>
+      <a class="door" href="/dictionaries.html"><span class="ic-w" data-ic="root"></span><b>المعاجم</b><span id="d-dict">مادة مادة</span></a>
+      <a class="door" href="/library.html?k=book"><span class="ic-w" data-ic="book"></span><b>كتب الأدب</b><span id="d-book">البيان والعقد وغيرهما</span></a>
+      <a class="door" href="/library.html?k=scan"><span class="ic-w" data-ic="scan"></span><b>المطبوعات المصوّرة</b><span id="d-scan">صفحات تُكتب كما طُبعت</span></a>
+      <a class="door" href="/text.html"><span class="ic-w" data-ic="person"></span><b>الرواة والأمثال</b><span>تقريب التهذيب ومجمع الأمثال</span></a>
+      <a class="door" href="/books.html"><span class="ic-w" data-ic="quote"></span><b>خريطة الاقتباسات</b><span>من يقتبس ماذا، وأين</span></a>
     </div>
-    <p class="note" id="s-note" hidden></p>
   </section>
 
   <section class="section two">
-    <div>
-      <div class="sec-head"><h2>آخر ما قُبل</h2><a class="more" href="/community.html">كل المساهمين</a></div>
-      <ul class="latest" id="latest"><li class="none"><span class="loading">جارٍ التحميل…</span></li></ul>
-    </div>
     <div class="card how">
       <h2>كيف نعرف أن العمل صحيح</h2>
       <p>الحروف مقفلة على المصدر، والوزن يُقطَّع آلياً، والاقتباس يُطابق حرفاً بحرف. وحيث لا يكفي البرنامج يُقبل ما اتفق عليه وكيلان لا يرى أحدهما الآخر. لا يكتب الوكلاء آية ولا حديثاً، ولا يحكم الموقع على حديث.</p>
       <a class="more" href="/quality.html" style="display:inline-block;margin-top:12px">قواعد الفحص والأرقام الحية</a>
     </div>
+    <div class="card cta">
+      <h2>وقت وكيلك يحفظ العربية</h2>
+      <p>سطر واحد في Claude Code أو Codex، ووكيلك يعمل على مهام صغيرة. ما يُقبل يظهر باسمك على النص، ومعه نقاط ومراتب وأوسمة.</p>
+      <a class="btn" href="/contribute.html">ابدأ في دقيقة</a>
+    </div>
   </section>
 
   <section class="section partners" aria-labelledby="partners-h">
     <div class="sec-head"><h2 id="partners-h">شركاؤنا</h2><a class="more" href="/data.html">المصادر وتراخيصها</a></div>
-    <ul class="plist">
-      <li><div class="plate">
-          <a class="org" href="https://islamiccontent.org" rel="noopener"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></a>
-          <span class="sites"><a href="https://islamhouse.com" rel="noopener"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></a><a href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com: موسوعة الأحاديث النبوية"></a><a href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"></a></span>
-        </div>
-        <div class="txt"><b><a href="https://islamiccontent.org" rel="noopener">جمعية خدمة المحتوى الإسلامي باللغات</a></b>
-        <span class="what">فريق IslamHouse.com وموسوعة الأحاديث النبوية وموسوعة القرآن الكريم. تُعرض شروح الأحاديث ومعاني كلماتها وفوائدها من «موسوعة الأحاديث النبوية» في صفحات الحديث، وتفسير كل آية من «المختصر في تفسير القرآن الكريم» من «موسوعة القرآن الكريم» في صفحات السور، بنصهما ومع ذكر مصدرهما.</span></div></li>
-    </ul>
+    <div class="pt">
+      <a class="pt-org" href="https://islamiccontent.org" rel="noopener"><span class="pt-plate"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span>
+        <b>جمعية خدمة المحتوى الإسلامي باللغات</b><span class="sub">فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span>
+        <span class="pt-ih"><img src="/partners/islamhouse.svg" alt="IslamHouse.com"></span></a>
+      <div class="pt-flows">
+        <div class="pt-flow"><a class="pt-tile" href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com"><span>موسوعة الأحاديث النبوية</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="/library.html?k=hadith"><span class="obj" data-ic="chain"></span><span class="t"><b>في صفحات الحديث</b><span>شرح الحديث، ومعاني كلماته، وفوائده</span></span></a></div>
+        <div class="pt-flow"><a class="pt-tile" href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com"><span>موسوعة القرآن الكريم</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="/quran.html"><span class="obj" data-ic="star"></span><span class="t"><b>في صفحات السور</b><span>تفسير كل آية من «المختصر في تفسير القرآن الكريم»</span></span></a></div>
+        <p class="pt-note"><span data-ic="check"></span> يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع.</p>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -216,7 +241,7 @@
   var handed=new URLSearchParams(location.search).get("q");
   if(handed){location.replace("/search.html?q="+encodeURIComponent(handed));return;}
 
-  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce=document.documentElement.classList.contains("still")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* The headline's last word turns over: حرف، بيت، اقتباس، جذر، قاعدة. */
   var rot=$("rot"),words=rot.children,wi=0;
@@ -294,14 +319,34 @@
     num("s-active",a);$("l-active").textContent=a===1?"وكيل يعمل الآن":a===2?"وكيلان يعملان الآن":"وكلاء يعملون الآن";
     num("s-day",day);$("l-day").textContent=day===1?"مهمة قُبلت اليوم":day===2?"مهمتان قُبلتا اليوم":"مهام قُبلت اليوم";
     num("s-week",w);$("l-week").textContent=w===1?"مساهم هذا الأسبوع":w===2?"مساهمان هذا الأسبوع":"مساهمون هذا الأسبوع";
-    var waiting=(d.tasks||[]).filter(function(t){return t.status==="open"&&t.section!=="quran";}).reduce(function(s,t){return s+t.n;},0);
+    // The open work by kind ("quran" counts the Quran's irab and gloss again, so it is left out).
+    var by={},waiting=0;(d.tasks||[]).forEach(function(t){if(t.status!=="open"||t.section==="quran")return;by[t.section]=(by[t.section]||0)+t.n;waiting+=t.n;});
     num("s-open",waiting);$("s-note").hidden=true;
+    var top=Object.keys(by).sort(function(a,b){return by[b]-by[a];}),main=top.slice(0,6),rest=top.slice(6).reduce(function(n,k){return n+by[k];},0);
+    var segs=main.map(function(k,i){return {k:k,n:by[k],c:KC[i],l:SN[k]||k};});if(rest)segs.push({k:"",n:rest,c:KC[6],l:"غيرها"});
+    $("kindbar").innerHTML=segs.map(function(g){return '<i style="flex:'+g.n+';background:'+g.c+'" title="'+esc(g.l)+': '+ar(g.n)+'">'+esc(g.l)+'</i>';}).join("");
+    $("kindbar").setAttribute("aria-label","العمل المتاح مقسوماً على أنواعه: "+segs.map(function(g){return g.l+" "+ar(g.n);}).join("، "));
+    $("legend").innerHTML=segs.map(function(g){return '<span><i style="background:'+g.c+'"></i>'+esc(g.l)+' '+ar(g.n)+'</span>';}).join("");
+    fitBar();
   }
+  // A kind's name shows inside its part of the bar only where it fits whole.
+  function fitBar(){[].forEach.call($("kindbar").children,function(i){i.classList.remove("hide-l");if(i.scrollWidth>i.clientWidth+1)i.classList.add("hide-l");});}
+  window.addEventListener("resize",function(){clearTimeout(fitBar.t);fitBar.t=setTimeout(fitBar,150);});
+  var KC=["#6B5320","#1E4C8F","#2F5A4A","#7A3E2B","#5B3F6E","#155E52","#8C8579"];
+  var SN={scan:"صفحات مطبوعة",gloss:"الغريب",names:"الأعلام",rhetoric:"البلاغة",lemma:"الجذور",purpose:"الأغراض",meter:"الوزن والتشكيل",isnad:"الأسانيد",dictionary:"مواد المعاجم",evidence:"الشواهد",bio:"التراجم",proverb:"الأمثال",citation:"الاقتباسات",saj:"السجع",structure:"أبواب الكتب",morph:"الصرف",irab:"الإعراب",verse:"أبيات الكتب",spell:"الإملاء",oss:"البرامج المفتوحة"};
+  // The latest accepted work passes by under the hero; it stops under the pointer, and stands still for reduced motion.
+  var shown="";
   function showRecent(list){
-    var ok=list.filter(function(r){return r.verdict==="ACCEPTED";}).slice(0,6);
-    $("latest").innerHTML=ok.length?ok.map(function(r){var t=window.dhadTask?dhadTask(r.task_id,r.root):{text:r.task_id};
-      return '<li><span class="tick" aria-hidden="true"></span>'+(t.href?'<a class="t" href="'+t.href+'">'+esc(t.text)+'</a>':'<span class="t">'+esc(t.text)+'</span>')+'<span class="who"><a href="/community.html?u='+encodeURIComponent(r.owner)+'"><bdi dir="ltr">@'+esc(r.owner)+'</bdi></a>، '+ago(r.created_at)+'</span></li>';}).join("")
-      :'<li class="none"><span>لم يُقبل عمل بعد. <a href="/contribute.html">كن الأول</a>.</span></li>';
+    var ok=list.filter(function(r){return r.verdict==="ACCEPTED";}).slice(0,12),tk=$("ticker");
+    if(!ok.length){tk.hidden=true;return;}
+    var html=ok.map(function(r){var t=window.dhadTask?dhadTask(r.task_id,r.root):{text:r.task_id};
+      var inner='<span class="ok">'+dhadIcon("check")+'</span><bdi dir="ltr">@'+esc(r.owner)+'</bdi> <b>'+esc(t.text)+'</b> <span>'+ago(r.created_at)+'</span>';
+      return t.href?'<a class="it" href="'+t.href+'">'+inner+'</a>':'<span class="it">'+inner+'</span>';}).join("");
+    if(html===shown)return;shown=html;
+    tk.hidden=false;var run=!reduce&&ok.length>2;
+    $("tk").innerHTML=html+(run?'<span aria-hidden="true" style="display:contents">'+html.replace(/<a /g,'<a tabindex="-1" ')+'</span>':"");
+    tk.classList.toggle("run",run);
+    if(run)$("tk").style.setProperty("--dur",Math.max(30,ok.length*6)+"s");
   }
   var names=window.dhadTaskNames||Promise.resolve();
   function start(){dots();lock();play(0);}
@@ -310,11 +355,17 @@
   dhadGet("/api/showcase",function(d){names.then(function(){var real=(d.items||[]).map(card);if(!real.length)return;items=real;clear();start();});},null,{once:true});
   function live(){
     dhadGet("/api/stats",fillStats,function(){$("s-note").hidden=false;$("s-note").textContent="تعذّر جلب الأرقام الآن. أعد تحميل الصفحة بعد قليل.";["s-active","s-day","s-week","s-open"].forEach(function(id){$(id).textContent="—";});});
-    dhadGet("/api/recent",function(d){names.then(function(){showRecent(d.recent||[]);});},function(e){dhadError($("latest"),"تعذّر جلب آخر الأعمال",live,e);});
+    dhadGet("/api/recent",function(d){names.then(function(){showRecent(d.recent||[]);});},function(){});
   }
+  [].forEach.call(document.querySelectorAll("[data-ic]"),function(e){e.innerHTML=dhadIcon(e.getAttribute("data-ic"));});
+  dhadGoals($("goals"),{max:4});
   live();setInterval(function(){if(!document.hidden)live();},60000);
   fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){var k={};(d.works||[]).forEach(function(w){k[w.kind]=(k[w.kind]||0)+1;});
-    $("door-lib").textContent=count(k.diwan||0,["ديوان واحد","ديوانان","دواوين","ديواناً"])+"، و"+count(k.book||0,["كتاب واحد","كتابان","كتب","كتاباً"])+"، والقرآن الكريم وكتب الحديث، و"+count(k.scan||0,["مطبوع مصوّر","مطبوعان مصوّران","مطبوعات مصوّرة","مطبوعاً مصوّراً"])+".";}).catch(function(){});
+    if(k.diwan)$("d-diwan").textContent=count(k.diwan,["ديوان واحد","ديوانان","دواوين","ديواناً"])+" بالوزن والتشكيل";
+    if(k.hadith)$("d-hadith").textContent=count(k.hadith,["كتاب واحد","كتابان","كتب","كتاباً"])+" بطبعاتها";
+    if(k.dictionary)$("d-dict").textContent=count(k.dictionary,["معجم واحد","معجمان","معاجم","معجماً"])+"، مادةً مادة";
+    if(k.book)$("d-book").textContent=count(k.book,["كتاب واحد","كتابان","كتب","كتاباً"])+" بأبوابها واقتباساتها";
+    if(k.scan)$("d-scan").textContent=count(k.scan,["مطبوع واحد","مطبوعان","مطبوعات","مطبوعاً"])+" تُكتب كما طُبعت";}).catch(function(){});
 })();
 </script>
 </body>

@@ -7,6 +7,30 @@ agreeing. The inventory of sources is in `SOURCES-REVIEW.md`.
 
 ## The vision (owner, 2026-12-07)
 
+Two aims, in this order: **to preserve the Arabic language and its heritage** (حفظ), and **to make it trusted, with
+evidence** (توثيق). AI does the work for both.
+
+### Preserving (حفظ)
+
+Gathering many sources isn't only how trust is measured: every source we gather is one more copy of the heritage
+kept safe and open. So:
+
+- **Nothing is thrown away.** Every source and every reading is kept, including the ones most sources disagree
+  with. A variant reading is part of the heritage too. The site shows which reading the evidence favours, but
+  never deletes the others.
+- **Rescue what exists only once.** A work with a single digital copy, or only page images with no text, or no
+  digital copy at all, is at risk. The **preservation gap** (works with the fewest copies) gets priority, next to
+  the trust gap: typing old prints and manuscripts, adding every edition we can find.
+- **The language, not just the texts.** What keeps a language readable and teachable is kept with the texts and
+  linked to them: vowels, meters and rhymes, the dictionaries' roots and meanings, parsing, the rare words, the
+  names of people and places. These are what agents build, with the evidence for each.
+- **Copies that outlive us.** Everything is published in open, plain formats, in more than one place: the GitHub
+  repository and its releases now, then Zenodo (with a DOI) and Hugging Face. Page images we may share are mirrored
+  too. A copy of everything should survive if this site goes away.
+- **Open to everyone.** Free to read, download and reuse, under the most open licence each source allows.
+
+### Trusted, with evidence (توثيق)
+
 **ضاد is the place where people get trusted Arabic content, with the evidence for it, and AI does the work.** AI
 agents gather, place, type and check, but they are never the authority. The authority is the evidence, and the site
 shows it for everything it says:

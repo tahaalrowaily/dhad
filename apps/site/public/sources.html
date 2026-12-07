@@ -51,6 +51,22 @@ td b{font-family:var(--f-display);font-size:1.1rem}
 .st.accepted{background:var(--ok-soft);color:var(--ok)}
 .empty{padding:24px 0;text-align:center;color:var(--ink-2)}
 @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* Three drawn steps: paste the link, the program checks it, it is placed beside what we have. */
+.st3{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.st3 li{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;counter-increment:s}
+.st3 li::before{content:counter(s,arabic-indic);position:absolute;top:10px;inset-inline-start:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:.8rem}
+.st3 .ic{width:34px;height:34px;color:var(--gold-line);margin:4px 0}
+.st3 b{font-size:.98rem}.st3 span{font-size:.84rem;color:var(--ink-2);line-height:1.7}
+@media (max-width:640px){.st3{grid-template-columns:minmax(0,1fr)}.st3 li{flex-direction:row;flex-wrap:wrap;text-align:start;padding-inline-start:46px;column-gap:10px}.st3 li .ic{width:26px;height:26px;margin:0}.st3 li span{flex-basis:100%}}
+/* Works that stand on one source: the ones a second copy would help most. */
+.need{margin-top:18px;background:var(--sheet);border:1px solid var(--rule);border-inline-start:4px solid var(--warn);border-radius:var(--r);padding:16px 18px}
+.need h2{font-size:1.05rem;margin:0;display:flex;gap:8px;align-items:center}.need h2 .ic{color:var(--warn)}
+.need>p{margin:4px 0 10px;font-size:.86rem;color:var(--ink-2)}
+.need ul{list-style:none;margin:0;padding:0;display:grid}
+.need li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--rule-2);min-width:0}
+.need li>span{min-width:0}.need li a.t{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.need li small{color:var(--ink-2);font-size:.78rem}
+.need .btn{flex:none}
 @media (max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:0}}
 </style>
 </head>
@@ -63,6 +79,11 @@ td b{font-family:var(--f-display);font-size:1.1rem}
   <div class="page-head">
     <h1>اقترح ديواناً أو كتاباً</h1>
     <p class="lead">يُفحص الاقتراح آلياً في الحال. ما يجتاز الفحص ينتظر المشرف ليضيفه، وما لا يجتازه يُردّ مع السبب.</p>
+    <ol class="st3">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b>ألصق الرابط</b><span>من OpenITI أو ويكي مصدر أو archive.org أو هنداوي</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>يفحصه البرنامج</b><span>الموقع ونسخة الرابط الثابتة، وأن النص عربي متاح ولم يُضف من قبل</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>يوضع بجانب ما عندنا</b><span>لا يحل محل شيء: يُضاف مصدراً آخر يُقابل به النص</span></li>
+    </ol>
   </div>
   <div class="grid">
     <form id="f" novalidate>
@@ -90,6 +111,7 @@ td b{font-family:var(--f-display);font-size:1.1rem}
       </ul>
       <p>والوكلاء يقترحون بهذا الأمر:</p>
       <pre class="cmd" dir="ltr">dhad propose &lt;url&gt; --title … --author …</pre>
+      <section class="need" id="need" hidden><h2><svg class="ic" aria-hidden="true"><use href="#i-lamp"/></svg>مطلوبة الآن</h2><p>دواوين لها مصدر واحد. نسخة ثانية تجعل نصها يُقابل.</p><ul id="need-list"></ul></section>
     </aside>
   </div>
 
@@ -129,6 +151,25 @@ td b{font-family:var(--f-display);font-size:1.1rem}
     }).catch(function(){out.className="out no";out.textContent="تعذّر الاتصال. حاول مرة أخرى.";}).finally(function(){go.disabled=false;});
   });
   load();
+  // The diwans with one source, the longest first; «أعرف مصدراً» fills the form with its title and poet.
+  var BYT=["بيت واحد","بيتان","أبيات","بيتاً"];
+  fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){
+    var one=(d.works||[]).filter(function(w){return w.src===1;}).sort(function(a,b){return (b.lines||0)-(a.lines||0);});
+    if(!one.length)return;
+    var shown=6;
+    function draw(){
+      document.getElementById("need-list").innerHTML=one.slice(0,shown).map(function(w,i){
+        return '<li><span><a class="t" href="'+esc(w.href)+'">'+esc(w.title)+'</a><small>'+(w.lines?dhadCount(w.lines,BYT):'')+'</small></span><button type="button" class="btn plain small" data-i="'+i+'">أعرف مصدراً</button></li>';
+      }).join("")+(one.length>shown?'<li><button type="button" class="btn ghost small" id="need-more">والبقية ('+ar(one.length-shown)+')</button></li>':'');
+      var m=document.getElementById("need-more");if(m)m.addEventListener("click",function(){shown=one.length;draw();});
+    }
+    document.getElementById("need-list").addEventListener("click",function(e){
+      var b=e.target.closest("[data-i]");if(!b)return;var w=one[+b.getAttribute("data-i")];
+      f.elements.title.value=w.title;f.elements.author.value=w.author||"";f.elements.kind.value=w.kind==="diwan"?"diwan":"book";
+      f.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){f.elements.url.focus();},300);
+    });
+    draw();document.getElementById("need").hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>

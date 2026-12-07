@@ -54,9 +54,7 @@
 .other a b{display:block;font-family:var(--f-head);font-size:1.08rem;color:var(--ink)}
 .other a span{font-size:.88rem;color:var(--ink-2)}
 .other a{text-decoration:none}
-.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media (max-width:980px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.grid-4{grid-template-columns:minmax(0,1fr)}}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
 .other a:hover{border-color:var(--ink-2)}
 /* The Quran: its text from Tanzil, and its suras as a strip of bars by length. */
 .mushaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 30px;align-items:center;margin-top:20px;background:linear-gradient(150deg,var(--ok-soft),var(--sheet) 62%);border:1px solid color-mix(in srgb,var(--ok) 35%,var(--rule));border-radius:var(--r);padding:20px 24px}
@@ -158,6 +156,7 @@
   <section class="section other">
     <h2>أبواب أخرى</h2>
     <div class="grid-4">
+      <a class="card" href="/indexes.html"><b>الفهارس</b><span>كل نوع بترتيب كتبه: السور، وكتب الحديث، وأبواب المعاجم، وطبقات الرواة.</span></a>
       <a class="card" href="/slips.html"><b>أخطاء محتملة</b><span>مواضع يخالف فيها نصُّ كتابٍ مصدرَه أو نسخةً أخرى منه، مع الدليل.</span></a>
       <a class="card" href="/text.html?s=oss"><b>إصلاحات عربية</b><span>مشكلات العربية والكتابة من اليمين في برامج مفتوحة المصدر.</span></a>
       <a class="card" href="/programs.html"><b>برامج التشكيل</b><span>برامج تضع الحركات على الشعر، تُقاس على أبيات لم ترها.</span></a>
@@ -175,7 +174,7 @@
   function ar(n){return digits(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   // Counted nouns agree with their number: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular.
-  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
+  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+(n>=100&&n%100<3?f[3].replace(/اً$|ً$/,""):f[3]);}
   var UNITS={poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],narration:["رواية واحدة","روايتان","روايات","رواية"],part:["جزء واحد","جزآن","أجزاء","جزءاً"],entry:["مادة واحدة","مادتان","مواد","مادة"],
     proverb:["مثل واحد","مثلان","أمثال","مثلاً"],narrator:["ترجمة واحدة","ترجمتان","تراجم","ترجمة"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],sura:["سورة واحدة","سورتان","سور","سورة"],
     work:["عمل واحد","عملان","أعمال","عملاً"],diwan:["ديوان واحد","ديوانان","دواوين","ديواناً"],book:["كتاب واحد","كتابان","كتب","كتاباً"],dict:["معجم واحد","معجمان","معاجم","معجماً"]};

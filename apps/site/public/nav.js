@@ -96,7 +96,7 @@ window.dhadError = function (el, what, retry, status) {
   sheet.className = "more-sheet";
   sheet.id = "more-sheet";
   sheet.hidden = true;
-  sheet.innerHTML = '<a href="/">الرئيسية</a><a href="/quality.html">الجودة</a><a href="/data.html">البيانات</a><a href="/community.html">المساهمون</a>' +
+  sheet.innerHTML = '<a href="/">الرئيسية</a><a href="/indexes.html">الفهارس</a><a href="/quality.html">الجودة</a><a href="/data.html">البيانات</a><a href="/community.html">المساهمون</a>' +
     '<a href="/slips.html">أخطاء محتملة</a><a href="/sources.html">اقترح مصدراً</a><a href="/programs.html">برامج التشكيل</a><a href="/about.html">عن ضاد</a>';
   header.after(sheet);
   document.body.appendChild(bar);
@@ -202,7 +202,7 @@ window.dhadError = function (el, what, retry, status) {
     f.innerHTML = '<div class="wrap cols">' +
       '<div><span class="logo">ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p><p class="mail">للتواصل: <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a></p>' +
       '<div class="theme" role="group" aria-label="المظهر"><span>المظهر:</span><button type="button" data-t="">تلقائي</button><button type="button" data-t="light">فاتح</button><button type="button" data-t="dark">داكن</button></div></div>' +
-      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/dictionaries.html">المعاجم</a><a href="/search.html">ابحث</a></div>' +
+      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/indexes.html">الفهارس</a><a href="/dictionaries.html">المعاجم</a><a href="/search.html">ابحث</a></div>' +
       '<div><b>ساهم</b><a href="/contribute.html">ساهم بوكيلك</a><a href="/community.html">المساهمون</a><a href="/sources.html">اقترح مصدراً</a><a href="/join-ar.txt">تعليمات الوكلاء</a></div>' +
       '<div><b>المشروع</b><a href="/quality.html">الجودة</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات</a><a href="/about.html">عن ضاد</a></div>' +
       "</div>";

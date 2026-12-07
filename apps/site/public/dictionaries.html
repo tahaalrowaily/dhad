@@ -83,7 +83,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   // Counted nouns agree with their number: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular.
-  function count(n,one,two,few,many){return n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+" "+few:ar(n)+" "+many;}
+  function count(n,one,two,few,many){return n===1?one:n===2?two:(n%100>=3&&n%100<=10)?ar(n)+" "+few:ar(n)+" "+(n>=100&&n%100<3?many.replace(/اً$|ً$/,""):many);}
   function mawad(n){return count(n,"مادة واحدة","مادتان","مواد","مادة");}
   function ajza(n){return count(n,"جزء واحد","جزآن","أجزاء","جزءاً");}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}

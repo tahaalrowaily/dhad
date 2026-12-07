@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>الفهارس | ضاد</title>
+<meta name="description" content="فهرس لكل نوع من النصوص بترتيب كتبه: السور، وكتب الحديث وأبوابها، وأبواب المعاجم وفصولها، وأجزاء الكتب، وطبقات الرواة، والمطبوعات على سنة طبعها.">
+<meta property="og:site_name" content="ضاد">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الفهارس">
+<meta property="og:description" content="فهرس لكل نوع من النصوص بترتيب كتبه: السور، وكتب الحديث وأبوابها، وأبواب المعاجم وفصولها، وأجزاء الكتب، وطبقات الرواة، والمطبوعات على سنة طبعها.">
+<meta property="og:image" content="https://dhadproject.org/card/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/ui.css?v=1">
+<style>
+/* Each kind of text keeps the order its own books use, so each index is drawn its own way: the suras as tiles in
+   the mushaf's order, a hadith book's kutub sized by their narrations, a dictionary's babs and fasls as a grid, a
+   book's parts as a skyline of its quotations, the narrators' generations as columns, the prints on a timeline. */
+.ixnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0 10px;position:sticky;top:var(--head-h,60px);z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:8px 0}
+.ixnav::-webkit-scrollbar{display:none}
+.ixnav a{flex:none;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:6px 14px;font-size:.86rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.ixnav a:hover,.ixnav a.on{border-color:var(--gold-line);color:var(--ink)}
+.ixnav a.on{background:var(--gold-soft)}
+.ixnav .ic{width:16px;height:16px;color:var(--gold-line)}
+.ix{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:22px 24px;margin-top:18px;scroll-margin-top:calc(var(--head-h,60px) + 64px)}
+.ix-h{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.ix-h .obj{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--paper);color:var(--gold-line);flex:none}
+.ix-h .obj .ic{width:24px;height:24px}
+.ix-h>div{flex:1 1 280px;min-width:0}
+.ix-h h2{margin:0;font-size:1.25rem}
+.ix-h p{margin:3px 0 0;font-size:.88rem;color:var(--ink-2);line-height:1.8}
+.ix-h .ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ix-h select{font:inherit;font-size:.88rem;padding:6px 10px;border:1px solid var(--rule);border-radius:var(--r-ctl,8px);background:var(--sheet);color:var(--ink);max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px}
+.seg button{font:inherit;font-size:.84rem;background:none;border:0;border-radius:999px;padding:3px 12px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
+.ix .legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2);margin-top:10px}
+.ix .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px;border:0}
+/* Suras */
+.suras{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.sura{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 10px 10px;border:1px solid var(--rule-2);border-radius:10px;text-decoration:none;color:var(--ink);position:relative;overflow:hidden}
+.sura:hover{border-color:var(--ok);color:var(--ink)}
+.sura .sn{grid-row:1/3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);font-size:.74rem;font-weight:600}
+.sura b{font-family:var(--f-display);font-weight:600;font-size:1.02rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sura .sv{font-size:.74rem;color:var(--ink-2)}
+.sura i{position:absolute;inset-inline-start:0;bottom:0;height:3px;width:var(--w);background:var(--ok);opacity:.65}
+/* Hadith kutub */
+.kutub{display:flex;flex-wrap:wrap;gap:4px}
+.kt{flex-basis:96px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-height:58px;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--gold-line) calc(var(--a) * 55%),var(--sheet));border:1px solid var(--rule-2);min-width:0}
+.kt:hover{border-color:var(--gold-line);color:var(--ink)}
+.kt b{font-weight:500;font-size:.84rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.kt span{font-size:.72rem;color:var(--ink-2)}
+/* Diwans */
+.dws{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px}
+.dws a{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid var(--rule-2);text-decoration:none;color:var(--ink);min-width:0}
+.dws a:hover{color:var(--lapis)}
+.dws a b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dws a span{flex:none;font-size:.78rem;color:var(--ink-2)}
+.dws h3{grid-column:1/-1;margin:14px 0 2px;font-size:.92rem;color:var(--gold)}
+.dws h3:first-child{margin-top:0}
+/* Dictionary grid */
+.lmx{display:grid;grid-template-columns:24px repeat(28,minmax(0,1fr));gap:2px;max-width:860px;margin:0 auto}
+.lmx b{font-size:.7rem;text-align:center;color:var(--ink-2);font-weight:500;line-height:1.7}
+.lmx b.on{color:var(--lapis);font-weight:700}
+.lmx a,.lmx span.e{aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--lapis) calc(var(--a) * 100%),var(--paper));transition:transform .15s}
+.lmx span.e{background:transparent}
+.lmx a:hover,.lmx a:focus-visible{transform:scale(1.7);z-index:2;outline:1px solid var(--gold-line);position:relative}
+.lmx-out{min-height:1.8em;text-align:center;font-size:.88rem;color:var(--ink-2);margin:10px 0 0}
+.lmx-out b{color:var(--ink)}
+/* Book skyline */
+.skyline{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:2px solid var(--rule);margin-bottom:24px}
+.skyline a{flex:1;min-width:2px;height:100%;display:flex;flex-direction:column-reverse;position:relative;text-decoration:none}
+.skyline a i{display:block;width:100%;min-height:1px}.skyline .p{background:var(--lapis);border-radius:2px 2px 0 0}.skyline .q{background:var(--ok)}
+.skyline a span{position:absolute;bottom:-20px;inset-inline-start:50%;transform:translateX(50%);font-size:.64rem;color:var(--ink-2);white-space:nowrap}
+.skyline a:hover i,.skyline a:focus-visible i{filter:brightness(1.25)}
+/* Narrators' generations */
+.tabaqat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:240px}
+.tabaqat a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;text-decoration:none;color:var(--ink);gap:3px;min-width:0}
+.tabaqat i{display:block;width:100%;background:linear-gradient(180deg,var(--gold-line),color-mix(in srgb,var(--gold-line) 45%,var(--sheet)));border-radius:6px 6px 0 0;min-height:2px}
+.tabaqat .n{font-size:.68rem;color:var(--ink-2)}.tabaqat b{font-size:.88rem}
+.tabaqat small{font-size:.64rem;color:var(--ink-2);text-align:center;line-height:1.35;min-height:2.7em}
+.tabaqat a:hover i,.tabaqat a:focus-visible i{background:var(--lapis)}
+/* Proverbs */
+.pvform{display:flex;gap:8px;max-width:520px}
+.pvform input{flex:1;min-width:0}
+/* Prints on a timeline */
+.years{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid var(--rule);margin-bottom:26px}
+.years button{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:none;border:0;padding:0;cursor:pointer}
+.years i{display:block;background:#6B5320;border-radius:3px 3px 0 0;min-height:2px;width:100%}
+.years button:hover i,.years button[aria-pressed="true"] i{background:var(--lapis)}
+.years span{position:absolute;bottom:-20px;inset-inline-start:50%;transform:translateX(50%);font-size:.64rem;color:var(--ink-2);white-space:nowrap}
+.ylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 18px}
+.ylist a{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid var(--rule-2);text-decoration:none;color:var(--ink);min-width:0}
+.ylist a b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ylist a span{flex:none;font-size:.78rem;color:var(--ink-2)}
+.ylist-h{font-size:.9rem;margin:0 0 8px}
+@media (max-width:760px){
+  .ix{padding:18px 16px}
+  .tabaqat{grid-template-columns:repeat(6,minmax(0,1fr));height:auto;row-gap:16px}.tabaqat a{height:140px}
+  .lmx{grid-template-columns:14px repeat(28,minmax(0,1fr));gap:1px}.lmx b{font-size:.5rem}
+  .suras{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .kt{flex-basis:84px}
+}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js?v=7"></script>
+<script src="/ui.js?v=1"></script>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>الفهارس</h1>
+    <p class="lead">لكل نوع من النصوص ترتيبه في كتبه، فلكل نوع فهرسه: السور على ترتيب المصحف، والحديث على كتب المصنّف وأبوابه، والمعجم على أبوابه وفصوله، والكتاب على أجزائه، والرواة على طبقاتهم.</p>
+  </div>
+  <nav class="ixnav" id="ixnav" aria-label="الفهارس">
+    <a href="#quran"><span data-ic="star"></span>السور</a>
+    <a href="#hadith"><span data-ic="chain"></span>الحديث</a>
+    <a href="#diwan"><span data-ic="meter"></span>الدواوين</a>
+    <a href="#dict"><span data-ic="root"></span>المعاجم</a>
+    <a href="#book"><span data-ic="book"></span>كتب الأدب</a>
+    <a href="#narr"><span data-ic="person"></span>الرواة</a>
+    <a href="#prov"><span data-ic="quote"></span>الأمثال</a>
+    <a href="#prints"><span data-ic="scan"></span>المطبوعات</a>
+  </nav>
+
+  <section class="ix" id="quran" aria-labelledby="quran-h">
+    <div class="ix-h"><span class="obj" data-ic="star"></span><div><h2 id="quran-h">فهرس السور</h2><p>على ترتيب المصحف، من الفاتحة إلى الناس. الخط تحت كل سورة طولها بالآيات.</p></div>
+      <div class="ctl"><span class="seg" role="group" aria-label="الترتيب"><button type="button" data-so="m" aria-pressed="true">ترتيب المصحف</button><button type="button" data-so="l" aria-pressed="false">الأطول أولاً</button></span></div></div>
+    <div class="suras" id="suras"><p class="loading">جارٍ التحميل…</p></div>
+  </section>
+
+  <section class="ix" id="hadith" aria-labelledby="hadith-h">
+    <div class="ix-h"><span class="obj" data-ic="chain"></span><div><h2 id="hadith-h">كتب الحديث وأبوابها</h2><p id="hadith-p">على ترتيب المصنّف نفسه في طبعته. كل مربع كتاب من كتبه، يتسع ويغمق بعدد رواياته، ويفتح على أول أبوابه.</p></div>
+      <div class="ctl"><label class="sr-only" for="hcol">الكتاب</label><select id="hcol"></select></div></div>
+    <div class="kutub" id="kutub"><p class="loading">جارٍ التحميل…</p></div>
+    <p class="note" style="margin-top:10px">النص كما في الطبعة، ولا يحكم الموقع على حديث.</p>
+  </section>
+
+  <section class="ix" id="diwan" aria-labelledby="diwan-h">
+    <div class="ix-h"><span class="obj" data-ic="meter"></span><div><h2 id="diwan-h">الدواوين</h2><p>على عصور أصحابها. وفي صفحة كل ديوان فهرسه على حرف الروي، كما ترتبه الدواوين نفسها.</p></div></div>
+    <div class="dws" id="dws"><p class="loading">جارٍ التحميل…</p></div>
+  </section>
+
+  <section class="ix" id="dict" aria-labelledby="dict-h">
+    <div class="ix-h"><span class="obj" data-ic="root"></span><div><h2 id="dict-h">المعاجم: الأبواب والفصول</h2><p id="dict-p">ترتّب هذه المعاجم الجذور على <b>آخر حرف</b> فيها (الباب) ثم <b>أولها</b> (الفصل)، كالقافية. كل خلية جذور باب وفصل، وكلما غمق لونها كثرت، وتفتح على أول مادة فيها.</p></div>
+      <div class="ctl"><label class="sr-only" for="dsel">المعجم</label><select id="dsel"></select></div></div>
+    <div class="lmx" id="lmx" role="group" aria-label="الأبواب والفصول"></div>
+    <p class="lmx-out" id="lmx-out" aria-live="polite">الصف: الباب (آخر الجذر). العمود: الفصل (أوله). مثال: «بيد» في باب الدال، فصل الباء.</p>
+    <p class="note" style="margin-top:6px">ومقاييس اللغة وغيره على أول الحرف: <a href="/dictionaries.html">المعاجم كلها</a>.</p>
+  </section>
+
+  <section class="ix" id="book" aria-labelledby="book-h">
+    <div class="ix-h"><span class="obj" data-ic="book"></span><div><h2 id="book-h">كتب الأدب: الأجزاء</h2><p id="book-p">على أجزاء الكتاب كما في نسخته. كل عمود جزء، وطوله ما وجد فيه البرنامج من اقتباسات: شعر وآيات.</p></div>
+      <div class="ctl"><label class="sr-only" for="bsel">الكتاب</label><select id="bsel"></select></div></div>
+    <div class="skyline" id="sky" role="group" aria-label="أجزاء الكتاب"></div>
+    <div class="legend"><span><i style="background:var(--lapis)"></i>أبيات</span><span><i style="background:var(--ok)"></i>آيات</span><span id="sky-sum"></span></div>
+  </section>
+
+  <section class="ix" id="narr" aria-labelledby="narr-h">
+    <div class="ix-h"><span class="obj" data-ic="person"></span><div><h2 id="narr-h">تقريب التهذيب: الطبقات</h2><p>يقسم ابن حجر الرواة اثنتي عشرة طبقة، من الصحابة إلى شيوخ أصحاب الكتب. كل عمود طبقة، وطوله عدد رواتها كما يذكرها في الترجمة.</p></div>
+      <div class="ctl"><a class="btn small plain" href="/text.html?s=bio">على الترتيب في الكتاب</a></div></div>
+    <div class="tabaqat" id="tab"></div>
+  </section>
+
+  <section class="ix" id="prov" aria-labelledby="prov-h">
+    <div class="ix-h"><span class="obj" data-ic="quote"></span><div><h2 id="prov-h">مجمع الأمثال</h2><p>أمثال الميداني على ترتيبه في كتابه، ومعنى كل مثل وقصته وقائله حين يقسّمه الوكلاء.</p></div></div>
+    <form class="pvform" action="/text.html" method="get" role="search"><input type="hidden" name="s" value="proverb"><label class="sr-only" for="pvq">ابحث في الأمثال</label><input id="pvq" name="q" type="search" placeholder="ابحث في الأمثال، مثل: أبلغ من قس"><button class="btn" type="submit">ابحث</button></form>
+    <p style="margin:12px 0 0"><a class="more" href="/text.html?s=proverb">تصفّح الأمثال على ترتيب الكتاب</a></p>
+  </section>
+
+  <section class="ix" id="prints" aria-labelledby="prints-h">
+    <div class="ix-h"><span class="obj" data-ic="scan"></span><div><h2 id="prints-h">المطبوعات المصوّرة: على سنة الطبع</h2><p id="prints-p">كل عمود خمس سنوات. اضغط فترة لترى مطبوعاتها، واضغط مطبوعاً لترى صفحاته.</p></div></div>
+    <div class="years" id="years" role="group" aria-label="سنوات الطبع"></div>
+    <div id="ylist"></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>الفهارس محسوبة من ملفات البيانات في المستودع: <code dir="ltr">tools/indexes.ts</code>.</span></div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var ar=dhadAr,esc=dhadEsc,count=dhadCount;
+  var AB="أبتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
+  var W={work:["عمل واحد","عملان","أعمال","عملاً"],nar:["رواية واحدة","روايتان","روايات","رواية"],ch:["باب واحد","بابان","أبواب","باباً"],root:["جذر واحد","جذران","جذور","جذراً"],
+    verse:["آية واحدة","آيتان","آيات","آية"],line:["بيت واحد","بيتان","أبيات","بيتاً"],poem:["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],man:["راوٍ واحد","راويان","رواة","راوياً"],
+    print:["مطبوع واحد","مطبوعان","مطبوعات","مطبوعاً"],page:["صفحة واحدة","صفحتان","صفحات","صفحة"],part:["جزء واحد","جزآن","أجزاء","جزءاً"]};
+  [].forEach.call(document.querySelectorAll("[data-ic]"),function(e){e.innerHTML=dhadIcon(e.getAttribute("data-ic"));});
+  function clean(s){return String(s||"").replace(/@Q[BE]@/g,"").replace(/PageV\d+P\d+/g," ").replace(/\s+/g," ").trim();}
+  function fail(el,what,retry){return function(e){dhadError(el,"تعذّر تحميل "+what,retry,e);};}
+
+  // The section in view lights its link in the bar.
+  if("IntersectionObserver" in window){var links={};[].forEach.call($("ixnav").children,function(a){links[a.getAttribute("href").slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.toggle("on",k===e.target.id);var a=links[e.target.id];if(a&&a.scrollIntoView&&$("ixnav").scrollWidth>$("ixnav").clientWidth)$("ixnav").scrollLeft=a.offsetLeft-40;}});},{rootMargin:"-30% 0px -60% 0px"});
+    [].forEach.call(document.querySelectorAll(".ix"),function(s){io.observe(s);});}
+
+  // Suras.
+  var SU=[],so="m";
+  function suras(){var mx=Math.max.apply(null,SU.map(function(x){return x.verses;}));
+    var l=SU.slice();if(so==="l")l.sort(function(a,b){return b.verses-a.verses||a.n-b.n;});
+    $("suras").innerHTML=l.map(function(x){return '<a class="sura" href="/quran.html?s='+x.n+'"><span class="sn">'+ar(x.n)+'</span><b>'+esc(x.name)+'</b><span class="sv">'+count(x.verses,W.verse)+'</span><i style="--w:'+Math.max(4,x.verses/mx*100).toFixed(0)+'%"></i></a>';}).join("");}
+  document.querySelectorAll("[data-so]").forEach(function(b){b.addEventListener("click",function(){so=b.getAttribute("data-so");document.querySelectorAll("[data-so]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});suras();});});
+  function loadSuras(){fetch("/data/suras.json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){SU=d;suras();}).catch(fail($("suras"),"السور",loadSuras));}
+  loadSuras();
+
+  // Hadith: the collection's kutub, from its chapters.
+  var COLS=[["bukhari","صحيح البخاري"],["muslim","صحيح مسلم"],["abudawud","سنن أبي داود"],["tirmidhi","سنن الترمذي"],["nasai","سنن النسائي"],["ibnmajah","سنن ابن ماجه"],["malik","الموطأ"],["ahmad","مسند أحمد"]];
+  $("hcol").innerHTML=COLS.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>';}).join("");
+  function kutub(){var col=$("hcol").value;$("kutub").innerHTML='<p class="loading">جارٍ التحميل…</p>';
+    dhadGet("/api/hadith?col="+col,function(d){var chs=d.chapters||[],ks=[],by={};
+      chs.forEach(function(x){var k=clean(x.book)||clean(x.chapter).replace(/^باب /,"");if(!by[k]){by[k]={t:k,n:0,c:0,ch:x.ch};ks.push(by[k]);}by[k].n+=x.count||0;by[k].c++;});
+      var mx=Math.max.apply(null,ks.map(function(k){return k.n;}))||1,all=ks.reduce(function(s,k){return s+k.n;},0);
+      $("hadith-p").textContent="على ترتيب المصنّف نفسه في طبعته: "+count(ks.length,["كتاب واحد","كتابان","كتب","كتاباً"])+"، و"+count(all,W.nar)+". كل مربع كتاب من كتبه، يتسع ويغمق بعدد رواياته، ويفتح على أول أبوابه.";
+      $("kutub").innerHTML=ks.map(function(k){return '<a class="kt" href="/hadith.html?c='+col+'&ch='+k.ch+'" style="flex-grow:'+Math.max(1,Math.round(Math.sqrt(k.n)))+';--a:'+(0.08+0.92*Math.sqrt(k.n/mx)).toFixed(2)+'" title="'+esc(k.t)+': '+count(k.n,W.nar)+'، '+count(k.c,W.ch)+'"><b>'+esc(k.t.replace(/^-?\s*كتاب /,""))+'</b><span>'+ar(k.n)+'</span></a>';}).join("");
+    },fail($("kutub"),"الكتب",kutub));}
+  $("hcol").addEventListener("change",kutub);kutub();
+
+  // Diwans and prints, from the library's catalog.
+  function loadCatalog(){fetch("/data/catalog.json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){var ws=d.works||[];diwans(ws);prints(ws.filter(function(w){return w.kind==="scan"&&w.printed;}));})
+    .catch(function(e){fail($("dws"),"الدواوين",loadCatalog)(e);});}
+  var ERAS=[[40,"الجاهلية وصدر الإسلام"],[132,"العصر الأموي"],[334,"العصر العباسي الأول"],[656,"العصر العباسي الثاني"],[1213,"المماليك والعثمانيون"],[99999,"عصر النهضة"]];
+  function diwans(ws){var h="",era=-1;
+    ws.filter(function(w){return w.kind==="diwan";}).forEach(function(w){var e=0;while(e<ERAS.length-1&&(w.died||9999)>ERAS[e][0])e++;
+      if(e!==era){era=e;h+='<h3>'+ERAS[e][1]+'</h3>';}
+      h+='<a href="'+esc(w.href)+'"><b>'+esc(w.title.replace(/^ديوان /,""))+'</b><span>'+count(w.size,W.poem)+'</span></a>';});
+    $("dws").innerHTML=h;}
+  function prints(ps){
+    var y0=1820,y1=1930,bins={},mx=1;ps.forEach(function(w){if(w.printed<y0||w.printed>=y1)return;var b=Math.floor(w.printed/5)*5;(bins[b]=bins[b]||[]).push(w);mx=Math.max(mx,bins[b].length);});
+    var inRange=ps.filter(function(w){return w.printed>=y0&&w.printed<y1;}).length;
+    $("prints-p").textContent=count(inRange,W.print)+" طُبعت بين "+ar(y0)+" و"+ar(y1)+" م. كل عمود خمس سنوات. اضغط فترة لترى مطبوعاتها، واضغط مطبوعاً لترى صفحاته.";
+    var h="";for(var b=y0;b<y1;b+=5){var n=(bins[b]||[]).length;h+='<button type="button" data-y="'+b+'" aria-pressed="false" title="'+ar(b)+' إلى '+ar(b+4)+': '+count(n,W.print)+'" aria-label="'+ar(b)+' إلى '+ar(b+4)+': '+count(n,W.print)+'"'+(n?"":" disabled")+'><i style="height:'+(n/mx*100).toFixed(0)+'%"></i><span>'+(b%20===0?ar(b):"")+'</span></button>';}
+    $("years").innerHTML=h;
+    $("years").querySelectorAll("[data-y]").forEach(function(btn){btn.addEventListener("click",function(){var b=+btn.getAttribute("data-y"),l=(bins[b]||[]).slice().sort(function(x,y){return x.printed-y.printed;});
+      $("years").querySelectorAll("[data-y]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false");});
+      $("ylist").innerHTML='<p class="ylist-h"><b>'+ar(b)+' إلى '+ar(b+4)+' م</b>: '+count(l.length,W.print)+'</p><div class="ylist">'+l.map(function(w){return '<a href="'+esc(w.href)+'" title="'+esc(w.title+(w.author?"، "+w.author:""))+'"><b>'+esc(w.title)+'</b><span>'+ar(w.printed)+'</span></a>';}).join("")+'</div>';});});
+    var best=Object.keys(bins).sort(function(a,b){return bins[b].length-bins[a].length;})[0];if(best)$("years").querySelector('[data-y="'+best+'"]').click();}
+  loadCatalog();
+
+  // Dictionaries, books and the narrators' generations, from data/indexes.json.
+  var IX=null;
+  function dict(){var d=IX.dictionaries.filter(function(x){return x.dir===$("dsel").value;})[0];if(!d)return;
+    var mx=1;for(var k in d.cells)mx=Math.max(mx,d.cells[k][0]);
+    var h='<span></span>'+AB.map(function(c){return '<b data-c="'+c+'">'+c+'</b>';}).join("");
+    AB.forEach(function(bab){h+='<b data-r="'+bab+'">'+bab+'</b>';AB.forEach(function(fasl){var x=d.cells[bab+fasl];
+      h+=x?'<a href="/entry.html?id='+encodeURIComponent("dict/"+d.id+"/e"+String(x[1]).padStart(5,"0"))+'" style="--a:'+(0.12+0.88*Math.sqrt(x[0]/mx)).toFixed(2)+'" data-b="'+bab+'" data-f="'+fasl+'" data-n="'+x[0]+'" aria-label="باب '+bab+'، فصل '+fasl+': '+count(x[0],W.root)+'"></a>':'<span class="e"></span>';});});
+    $("lmx").innerHTML=h;
+    $("dict-p").innerHTML="يرتّب «"+esc(d.title)+"» "+ar(d.roots)+" جذراً على <b>آخر حرف</b> فيها (الباب) ثم <b>أولها</b> (الفصل)، كالقافية. كل خلية جذور باب وفصل، وكلما غمق لونها كثرت، وتفتح على أول مادة فيها.";}
+  function hover(e){var a=e.target.closest&&e.target.closest("#lmx a");[].forEach.call($("lmx").querySelectorAll("b.on"),function(b){b.classList.remove("on");});
+    if(!a)return;var b=a.getAttribute("data-b"),f=a.getAttribute("data-f");
+    var rb=$("lmx").querySelector('[data-r="'+b+'"]'),cb=$("lmx").querySelector('[data-c="'+f+'"]');if(rb)rb.classList.add("on");if(cb)cb.classList.add("on");
+    $("lmx-out").innerHTML='باب <b>'+b+'</b>، فصل <b>'+f+'</b>: '+count(+a.getAttribute("data-n"),W.root)+'. اضغط لتفتح أول مادة فيها.';}
+  $("lmx").addEventListener("mouseover",hover);$("lmx").addEventListener("focusin",hover);
+  function book(){var b=IX.books.filter(function(x){return x.id===$("bsel").value;})[0];if(!b)return;
+    var mx=1,P=0,Q=0;b.parts.forEach(function(p){mx=Math.max(mx,p[0]+p[1]);P+=p[0];Q+=p[1];});var every=b.parts.length>60?10:5;
+    $("sky").innerHTML=b.parts.map(function(p,i){var n=i+1;return '<a href="/part.html?id='+encodeURIComponent(b.id+"/part"+String(n).padStart(3,"0"))+'" aria-label="الجزء '+ar(n)+': '+count(p[0],W.line)+'، '+count(p[1],W.verse)+'" title="الجزء '+ar(n)+': '+count(p[0],W.line)+'، '+count(p[1],W.verse)+'"><i class="q" style="height:'+(p[1]/mx*100).toFixed(1)+'%"></i><i class="p" style="height:'+(p[0]/mx*100).toFixed(1)+'%"></i><span>'+(n%every===0?ar(n):"")+'</span></a>';}).join("");
+    $("book-p").textContent="«"+b.title+"» لل"+b.author.replace(/^ال/,"")+"، على أجزائه كما في نسخته: "+count(b.parts.length,W.part)+". كل عمود جزء، وطوله ما وجد فيه البرنامج من اقتباسات.";
+    $("sky-sum").textContent="في الكتاب كله: "+count(P,W.line)+"، و"+count(Q,W.verse)+".";}
+  var TB=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة"];
+  var TN=["الصحابة","كبار التابعين","الوسطى من التابعين","تلي الوسطى","الصغرى من التابعين","عاصروا الخامسة","كبار أتباع التابعين","الوسطى منهم","الصغرى منهم","كبار الآخذين عنهم","الوسطى منهم","صغارهم"];
+  function tab(){var mx=Math.max.apply(null,IX.tabaqat);
+    $("tab").innerHTML=IX.tabaqat.map(function(n,i){var q=i===0?"صحابي":"من "+TB[i];return '<a href="/text.html?s=bio&amp;q='+encodeURIComponent(q)+'" title="الطبقة '+TB[i]+'، '+TN[i]+': '+count(n,W.man)+'" aria-label="الطبقة '+TB[i]+'، '+TN[i]+': '+count(n,W.man)+'"><span class="n">'+ar(n)+'</span><i style="height:'+(n/mx*100).toFixed(0)+'%"></i><b>'+ar(i+1)+'</b><small>'+TN[i]+'</small></a>';}).join("");}
+  function loadIx(){fetch("/data/indexes.json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){IX=d;
+      $("dsel").innerHTML=d.dictionaries.map(function(x){return '<option value="'+x.dir+'">'+esc(x.title)+'</option>';}).join("");
+      $("bsel").innerHTML=d.books.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.title)+'، '+esc(x.author)+'</option>';}).join("");
+      var bayan=d.books.filter(function(x){return /BayanWaTabyin/.test(x.id);})[0];if(bayan)$("bsel").value=bayan.id;
+      dict();book();tab();})
+    .catch(function(e){[["lmx","المعاجم"],["sky","الكتب"],["tab","الطبقات"]].forEach(function(x){dhadError($(x[0]),"تعذّر تحميل "+x[1],loadIx,e);});});}
+  $("dsel").addEventListener("change",dict);$("bsel").addEventListener("change",book);
+  loadIx();
+})();
+</script>
+</body>
+</html>

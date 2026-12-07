@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "programs": [
   {
    "id": 1,
@@ -10,17 +10,17 @@
    "dir": "programs/baseline",
    "image": "node",
    "registered_at": "2026-11-29 03:35:23",
-   "scored_at": "2026-11-30 16:08:58",
+   "scored_at": "2026-12-07 16:13:06",
    "hidden_lines": 0,
    "hidden": null,
    "practice": {
-    "lines": 8,
-    "letters": 148,
-    "words": 36,
+    "lines": 36,
+    "letters": 669,
+    "words": 164,
     "mismatched": 0,
-    "der": 0.3649,
-    "der_no_end": 0.3571,
-    "wer": 0.5278
+    "der": 0.5934,
+    "der_no_end": 0.5921,
+    "wer": 0.8537
    },
    "seconds": 0,
    "error": null

@@ -386,7 +386,7 @@ const out = [];
 <section class="m-grid2 m-hero" style="align-items:center;gap:36px;min-height:62vh">
   <div class="rv"><div class="m-eyebrow">${I("seal")} مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</div>
     <h1 class="m-h" style="font-size:clamp(2rem,4.4vw,3rem);line-height:1.5">نحفظ لغة الضاد، ونتحقق من كل <span class="rot" id="rot" aria-live="off">${WORDS.map((w, i) => `<span${i === 0 ? ' class="on"' : ""}>${w}</span>`).join("")}</span></h1>
-    <p class="m-muted" style="font-size:1.05rem;max-width:30em">كل نص من كل مصدر موثوق نجده، جنباً إلى جنب. يعمل عليه الذكاء الاصطناعي، ويفحصه البرنامج، وخلف كل نص ختمٌ يقول كم مصدراً يشهد له.</p>
+    <p class="m-muted" style="font-size:1.05rem;max-width:30em">نصوص التراث كما وردت في مصادرها الموثوقة، جنباً إلى جنب. يخدمها متطوعون بوكلاء الذكاء الاصطناعي، ويفحص البرنامج كل عمل، وخلف كل نص ختمٌ يقول كم مصدراً يشهد له.</p>
     <form class="sbox" style="margin-top:18px" onsubmit="location.href='search.html';return false">${I("search")}<input placeholder="الصق بيتاً، أو اكتب كلمة أو اسم كتاب"><button class="btn">ابحث</button></form>
     <div class="m-row" style="margin-top:12px">${["الخيل والليل", "بيد", "صحيح البخاري", "لسان العرب"].map((t) => `<a class="chip" href="search.html">${t}</a>`).join("")}</div>
   </div>

@@ -58,6 +58,52 @@
 @media (max-width:980px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.grid-4{grid-template-columns:minmax(0,1fr)}}
 .other a:hover{border-color:var(--ink-2)}
+/* The Quran: its text from Tanzil, and its suras as a strip of bars by length. */
+.mushaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 30px;align-items:center;margin-top:20px;background:linear-gradient(150deg,var(--ok-soft),var(--sheet) 62%);border:1px solid color-mix(in srgb,var(--ok) 35%,var(--rule));border-radius:var(--r);padding:20px 24px}
+.mushaf h2{margin:0 0 6px}
+.mushaf p{margin:0 0 12px;color:var(--ink-2);font-size:.92rem;line-height:1.85}
+.mushaf .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sbars{display:flex;align-items:flex-end;gap:1px;height:84px}
+.sbars a{flex:1;height:var(--h);min-height:3px;background:var(--ok);opacity:.7;border-radius:1px 1px 0 0;transition:opacity .2s,background .2s}
+.sbars a:hover,.sbars a:focus-visible{opacity:1;background:var(--gold-line)}
+.sbar-l{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-2);margin-top:6px}
+@media (max-width:760px){.mushaf{grid-template-columns:minmax(0,1fr);padding:18px}}
+/* How many sources were found for each work, and the works with one. */
+.srcs{margin-top:16px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px}
+.srcs .hd{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
+.srcs .hd span{font-size:.82rem;color:var(--ink-2)}
+.sbar{display:flex;height:30px;border-radius:9px;overflow:hidden;gap:2px;margin:10px 0 8px}
+.sbar button{font:inherit;border:0;cursor:pointer;color:#fff;font-size:.8rem;font-weight:600;min-width:28px;padding:0 4px;transition:filter .2s}
+.sbar button:hover,.sbar button[aria-pressed="true"]{filter:brightness(1.12)}
+.sbar button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.lone{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.lone p{margin:0 0 8px;font-size:.9rem}
+.lone .chips{gap:6px}
+.srcs .s1{background:var(--bad)}.srcs .s2{background:var(--warn)}.srcs .s3{background:var(--gold-line)}.srcs .s4{background:var(--ok)}.srcs .legend i{border:0}
+/* A work's sources on its card. */
+.work .src{font-size:.76rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.work .src.one{color:var(--bad)}
+.work .src .ic{width:13px;height:13px}
+/* The shelf view: books lying in piles so every title reads straight; a thicker book has more sources. */
+#sorts{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.views{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px;margin-inline-start:6px}
+.views button{font:inherit;font-size:.86rem;background:none;border:0;border-radius:999px;padding:3px 12px;color:var(--ink-2);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
+.mstack{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 22px;padding:10px 8px 0;align-items:end;margin-bottom:22px}
+.mstack::after{content:"";position:absolute;inset-inline:0;bottom:-10px;height:10px;background:linear-gradient(180deg,var(--gold-line),color-mix(in srgb,var(--gold-line) 60%,#000));border-radius:3px}
+.pile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
+.hb{display:flex;align-items:center;gap:8px;justify-content:space-between;width:var(--w,92%);max-width:100%;box-sizing:border-box;height:calc(22px + var(--t,1) * 5px);padding:0 12px;border-radius:3px 6px 6px 3px;color:#fff;text-decoration:none;font-size:.84rem;box-shadow:inset -6px 0 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.18);transition:transform .25s var(--ease);position:relative;background:#6d6458}
+.hb:nth-child(odd){transform:translateX(5px)}.hb:nth-child(3n){transform:translateX(-4px)}
+.hb:hover,.hb:focus-visible{transform:translateX(0) scale(1.03);z-index:2;color:#fff}
+.hb .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hb .n{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:.72rem;background:rgba(255,255,255,.2);border-radius:999px;padding:0 7px}
+.hb .n .ic{width:12px;height:12px}
+.hb.one{outline:2px dashed var(--bad);outline-offset:1px}
+.hb.diwan{background:#7A3E2B}.hb.book{background:#2F5A4A}.hb.dictionary{background:#1E4C8F}.hb.hadith{background:#6B5320}.hb.proverbs,.hb.narrators{background:#5B3F6E}.hb.quran{background:#155E52}.hb.scan{background:#5f5a52}
+.shelf-key{font-size:.82rem;color:var(--ink-2);margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){.hb{transition:none}}
 @media (max-width:720px){
   .shelves{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;gap:8px}
   .shelves::-webkit-scrollbar{display:none}
@@ -88,9 +134,23 @@
 
   <nav class="shelves" id="kinds" aria-label="الرفوف"></nav>
 
+  <section class="mushaf" id="mushaf" hidden aria-labelledby="mushaf-h">
+    <div><h2 id="mushaf-h">القرآن الكريم</h2>
+      <p>النص المعتمد من تنزيل، منقول كما هو حرفاً بحرف. لا يعمل وكيل على حرف منه، ولا يُقارن بغيره. بجانب النص: تفسير كل آية من «المختصر»، والإعراب كلمة كلمة.</p>
+      <div class="row"><span class="u-tag ok">١١٤ سورة</span><span class="u-tag ok" id="mushaf-v">٦٬٢٣٦ آية</span><a class="btn small" href="/quran.html">افتح المصحف</a></div></div>
+    <div><div class="sbars" id="sbars" aria-label="السور بطولها"></div><div class="sbar-l"><span>الفاتحة</span><span>كل خط سورة، بطول آياتها</span><span>الناس</span></div></div>
+  </section>
+
+  <section class="srcs" id="srcs" hidden aria-labelledby="srcs-h">
+    <div class="hd"><b id="srcs-h">كم مصدراً لكل عمل</b><span>ما وجدناه من نسخ ومطبوعات، قبل فحصه. اضغط جزءاً لترى أعماله.</span></div>
+    <div class="sbar" id="sbar"></div>
+    <div class="legend"><span><i class="s1"></i>مصدر واحد</span><span><i class="s2"></i>مصدران</span><span><i class="s3"></i>ثلاثة</span><span><i class="s4"></i>أربعة فأكثر</span></div>
+    <div class="lone" id="lone"></div>
+  </section>
+
   <div class="tools">
     <div class="chips" id="eras" role="group" aria-label="العصر"></div>
-    <div class="sorts" id="sorts" role="group" aria-label="الترتيب"><span>الترتيب:</span></div>
+    <div class="sorts"><span id="sorts" role="group" aria-label="الترتيب"></span><span class="views" role="group" aria-label="العرض"><button type="button" data-view="cards" aria-pressed="true">بطاقات</button><button type="button" data-view="shelf" aria-pressed="false">رفوف</button></span></div>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div id="list"><p class="empty loading">جارٍ التحميل…</p></div>
@@ -127,20 +187,22 @@
   var ERAS=[{id:"",label:"كل العصور"},{id:"j",label:"الجاهلية وصدر الإسلام",to:40,span:"إلى ٤٠ هـ"},{id:"u",label:"العصر الأموي",to:132,span:"٤١ إلى ١٣٢ هـ"},
     {id:"a1",label:"العصر العباسي الأول",to:334,span:"١٣٢ إلى ٣٣٤ هـ"},{id:"a2",label:"العصر العباسي الثاني",to:656,span:"٣٣٤ إلى ٦٥٦ هـ"},
     {id:"m",label:"المماليك والعثمانيون",to:1213,span:"٦٥٦ إلى ١٢١٣ هـ"},{id:"n",label:"عصر النهضة",to:99999,span:"بعد ١٢١٣ هـ"}];
-  var SORTS=[{id:"time",label:"بالزمن"},{id:"name",label:"بالاسم"},{id:"size",label:"بالحجم"},{id:"done",label:"بالتقدم",only:"diwan"}];
+  var SORTS=[{id:"time",label:"بالزمن"},{id:"name",label:"بالاسم"},{id:"size",label:"بالحجم"},{id:"src",label:"بالمصادر"},{id:"done",label:"بالتقدم",only:"diwan"}];
+  var SRC=["مصدر واحد","مصدران","مصادر","مصدراً"];
+  function bucket(w){return w.src?Math.min(4,w.src):0;}
   function eraOf(w){if(w.kind==="quran")return "q";if(w.died==null)return null;for(var i=1;i<ERAS.length;i++)if(w.died<=ERAS[i].to)return ERAS[i].id;return null;}
   function died(w){return w.kind==="quran"?"":w.died==null?(w.printed?"طُبع "+digits(w.printed)+" م":""):w.died<=1?"جاهلي":"ت "+digits(w.died)+" هـ";}
   // Search ignores vowel marks, hamza seats, ta marbuta and alif maqsura, and «ال».
   function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
   function words(q){return fold(q).split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^(وال|بال|فال|ال)/,"")||w;});}
 
-  var quiet=false,works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time"},shown=150,PREVIEW=6;
+  var quiet=false,works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time",view:"cards",s:0},shown=150,PREVIEW=6;
   var qs=new URLSearchParams(location.search);
-  state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";
+  state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";state.view=qs.get("v")==="shelf"?"shelf":"cards";state.s=+qs.get("s")||0;
   var input=document.getElementById("q");
   input.value=state.q;
 
-  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);
+  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="cards")p.set("v",state.view);if(state.s)p.set("s",state.s);
     try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
   function matches(w,ws){if(!ws.length)return true;var hay=fold(w.title+" "+w.author);return ws.every(function(x){return hay.indexOf(x)>=0;});}
   function mark(s,ws){var t=esc(s);if(!ws.length)return t;
@@ -148,7 +210,7 @@
     var f=fold(s);if(f.length!==s.length)return t;var on=new Array(s.length).fill(false);
     ws.forEach(function(x){var i=f.indexOf(x);while(i>=0){for(var k=i;k<i+x.length;k++)on[k]=true;i=f.indexOf(x,i+1);}});
     var out="",open=false;for(var i=0;i<s.length;i++){if(on[i]&&!open){out+="<mark>";open=true;}if(!on[i]&&open){out+="</mark>";open=false;}out+=esc(s[i]);}return out+(open?"</mark>":"");}
-  function inShelf(w,k,ws){return k?w.kind===k:(w.kind!=="scan"||ws.length>0);}
+  function inShelf(w,k,ws){return (k?w.kind===k:(w.kind!=="scan"||ws.length>0))&&(!state.s||bucket(w)===state.s);}
   function pct(w){var p=poems[w.id];return p&&p.poems?p.done/p.poems:-1;}
 
   function card(w,ws){var k=KINDS.filter(function(x){return x.id===w.kind;})[0]||{};
@@ -159,6 +221,7 @@
     if(w.kind==="diwan"&&p){var d=p.done||0;
       h+='<div class="progress" role="img" aria-label="تمّ '+ar(d)+' من '+ar(p.poems)+'"><i style="width:'+(p.poems?Math.round(100*d/p.poems):0)+'%"></i></div>'+
         '<span class="s">'+(d?'تمّت '+ar(d)+' من '+count(p.poems,UNITS.poem):p.started?'بدأ العمل عليه، ولم تتمّ قصيدة بعد':'لم تتمّ قصيدة بعد')+'</span>';}
+    if(w.src)h+='<span class="src'+(w.src===1?' one':'')+'">'+(w.src===1?dhadIcon("lamp")+'له مصدر واحد، ينتظر من يجد له ثانياً':count(w.src,SRC)+(w.src===2?' وجدناهما له':' وجدناها له'))+'</span>';
     if(w.kind==="diwan"&&scansBy[w.author])h+='<span class="s">وله '+(scansBy[w.author]===1?'مطبوع مصوّر':scansBy[w.author]===2?'مطبوعان مصوّران':ar(scansBy[w.author])+' مطبوعات مصوّرة')+' في المكتبة</span>';
     return h+'</a>';}
 
@@ -187,22 +250,26 @@
     var list=found.filter(function(w){return inShelf(w,state.k,ws)&&(!state.e||eraOf(w)===state.e);});
     if(state.sort==="name")list.sort(function(a,b){return a.title.localeCompare(b.title,"ar");});
     else if(state.sort==="size")list.sort(function(a,b){return (b.lines||b.words/20||b.size*10)-(a.lines||a.words/20||a.size*10);});
+    else if(state.sort==="src")list.sort(function(a,b){return (a.src||99)-(b.src||99)||(a.died||9999)-(b.died||9999);});
     else if(state.sort==="done")list.sort(function(a,b){return pct(b)-pct(a)||(b.lines||0)-(a.lines||0);});
     document.getElementById("count").textContent=list.length?count(list.length,UNITS.work)+(ws.length?" بهذا الاسم":""):"";
     var html="";
     // With nothing chosen, each age shows its first works and a link to the rest: a page to browse, not a list of a thousand.
-    var preview=state.sort==="time"&&!state.e&&!ws.length;
+    var preview=state.sort==="time"&&!state.e&&!ws.length&&!state.s;
+    document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-view")===state.view?"true":"false");});
+    extras(ws);
     if(!list.length)html='<p class="empty">لا شيء بهذا الاسم في المكتبة. جرّب كلمة أقصر، أو <a href="/sources.html">اقترح مصدراً</a>.</p>';
     else if(state.sort==="time"){
       var groups=[],by={};
       list.forEach(function(w){var e=eraOf(w)||"x";if(!by[e]){by[e]=[];groups.push(e);}by[e].push(w);});
       var left=preview?Infinity:shown;
       groups.forEach(function(e){if(left<=0)return;var g=by[e],era=ERAS.filter(function(x){return x.id===e;})[0];
-        var part=preview?g.slice(0,PREVIEW):g.slice(0,left);left-=part.length;
-        html+='<section class="era"><h2>'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2><div class="works">'+part.map(function(w){return card(w,ws);}).join("")+'</div>';
-        if(preview&&g.length>PREVIEW&&era)html+='<p class="rest">و'+count(g.length-PREVIEW,UNITS.work)+' أخرى في هذا العصر. <button type="button" data-era="'+e+'">اعرضها كلها</button></p>';
+        var PV=state.view==="shelf"?24:PREVIEW,part=preview?g.slice(0,PV):g.slice(0,left);left-=part.length;
+        html+='<section class="era"><h2>'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2>'+block(part,ws);
+        if(preview&&g.length>PV&&era)html+='<p class="rest">و'+count(g.length-PV,UNITS.work)+' أخرى في هذا العصر. <button type="button" data-era="'+e+'">اعرضها كلها</button></p>';
         html+='</section>';});
-    } else html='<div class="works" style="margin-top:18px">'+list.slice(0,shown).map(function(w){return card(w,ws);}).join("")+'</div>';
+    } else html='<div style="margin-top:18px">'+block(list.slice(0,shown),ws)+'</div>';
+    if(state.view==="shelf"&&list.length)html='<p class="shelf-key">كلما ثخن الكتاب كثرت مصادره، والرقم عدد مصادره، والمحاط بخط متقطع له مصدر واحد.</p>'+html;
     if(!preview&&list.length>shown)html+='<button type="button" class="btn plain showmore" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';
     // Cards rise in when a shelf or an age is chosen, not on every key typed or when the progress arrives.
     var el=document.getElementById("list");el.innerHTML=html;el.classList.toggle("calm",quiet);kinds.classList.toggle("calm",quiet);quiet=false;
@@ -212,6 +279,36 @@
     var q=state.q.trim(),also=document.getElementById("also");
     also.innerHTML=q?'<a class="more" href="/search.html?q='+encodeURIComponent(q)+'">'+(q.split(/\s+/).length<3?'ابحث عن «'+esc(q)+'» في المعاجم والنصوص':'ابحث عن مصدر «'+esc(q.length>30?q.slice(0,30)+"…":q)+'» في القرآن والشعر')+'</a>':"";
   }
+
+  // A run of works as cards, or as books lying in piles of six.
+  function block(ws0,ws){
+    if(state.view!=="shelf")return '<div class="works">'+ws0.map(function(w){return card(w,ws);}).join("")+'</div>';
+    var piles=[];for(var i=0;i<ws0.length;i+=6)piles.push(ws0.slice(i,i+6));
+    return '<div class="mstack">'+piles.map(function(p){return '<div class="pile">'+p.map(function(w){var n=w.src||0;
+      return '<a class="hb '+w.kind+(n===1?' one':'')+'" href="'+esc(w.href)+'" style="--t:'+Math.min(5,n||1)+';--w:'+(84+(w.id.length*7)%15)+'%" title="'+esc(w.title+(w.author?"، "+w.author:"")+(n?"، "+count(n,SRC):""))+'"><span class="t">'+mark(w.title,ws)+'</span>'+(n?'<span class="n">'+(n===1?dhadIcon("lamp"):'')+ar(n)+'</span>':'')+'</a>';}).join("")+'</div>';}).join("")+'</div>';
+  }
+  // Above the list, with nothing searched: the Quran's strip, and the works by how many sources were found.
+  var surasDone=false;
+  function extras(ws){
+    var plain=!ws.length&&!state.e;
+    document.getElementById("mushaf").hidden=!(plain&&(state.k===""||state.k==="quran"));
+    if(!surasDone&&!document.getElementById("mushaf").hidden){surasDone=true;
+      fetch("/data/suras.json").then(function(r){return r.json();}).then(function(su){var mx=Math.max.apply(null,su.map(function(x){return x.verses;})),all=0;
+        document.getElementById("sbars").innerHTML=su.map(function(x){all+=x.verses;return '<a href="/quran.html?s='+x.n+'" style="--h:'+(Math.sqrt(x.verses/mx)*100).toFixed(0)+'%" title="سورة '+esc(x.name)+': '+count(x.verses,["آية واحدة","آيتان","آيات","آية"])+'" aria-label="سورة '+esc(x.name)+'"></a>';}).join("");
+        document.getElementById("mushaf-v").textContent=ar(all)+" آية";}).catch(function(){});}
+    var withSrc=works.filter(function(w){return w.src&&(!state.k||w.kind===state.k);}),box=document.getElementById("srcs");
+    box.hidden=!(plain||state.s)||!withSrc.length||state.k==="quran"||state.k==="scan";
+    if(box.hidden)return;
+    var b={1:0,2:0,3:0,4:0};withSrc.forEach(function(w){b[bucket(w)]++;});
+    var NAMES={1:"مصدر واحد",2:"مصدران",3:"ثلاثة مصادر",4:"أربعة مصادر فأكثر"};
+    document.getElementById("sbar").innerHTML=[1,2,3,4].filter(function(k){return b[k];}).map(function(k){return '<button type="button" class="s'+k+'" style="flex:'+b[k]+'" data-s="'+k+'" aria-pressed="'+(state.s===k)+'" title="'+NAMES[k]+': '+count(b[k],UNITS.work)+'">'+ar(b[k])+'</button>';}).join("");
+    document.getElementById("sbar").querySelectorAll("[data-s]").forEach(function(x){x.addEventListener("click",function(){var k=+x.getAttribute("data-s");state.s=state.s===k?0:k;shown=150;render();});});
+    var one=withSrc.filter(function(w){return w.src===1;});
+    document.getElementById("lone").innerHTML=one.length?'<p><b>'+count(one.length,UNITS.work)+' '+(one.length===1?'ينتظر':'تنتظر')+' من يجد لها مصدراً ثانياً.</b> '+(state.s===1?'<button type="button" class="btn plain small" data-s0>اعرض الكل</button>':'<a class="more" href="/sources.html">كيف تقترح مصدراً</a>')+'</p><div class="chips">'+one.slice(0,12).map(function(w){return '<a class="chip" href="'+esc(w.href)+'">'+esc(w.title)+'</a>';}).join("")+(one.length>12&&state.s!==1?'<button type="button" class="chip" data-s1>و'+count(one.length-12,UNITS.work)+' أخرى</button>':'')+'</div>':'';
+    var s0=document.querySelector("[data-s0]");if(s0)s0.addEventListener("click",function(){state.s=0;render();});
+    var s1=document.querySelector("[data-s1]");if(s1)s1.addEventListener("click",function(){state.s=1;state.sort="time";render();document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"});});
+  }
+  document.querySelectorAll("[data-view]").forEach(function(b){b.addEventListener("click",function(){state.view=b.getAttribute("data-view");render();});});
 
   var t=null;
   input.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){state.q=input.value;shown=150;quiet=true;render();},120);});

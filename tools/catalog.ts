@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string }
+export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; src?: number; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string }
 
 const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 /** OpenITI names start with the author's death year (AH): «0354Mutanabbi…». */
@@ -78,6 +78,14 @@ export function catalog(root = "."): Work[] {
     const byWork = new Map<string, string>();
     for (const a of read(wdFile).authors as any[]) if (a.agrees && a.qid) for (const id of a.works) byWork.set(id, a.qid);
     for (const w of out) { const q = byWork.get(w.id); if (q) w.wikidata = q; }
+  }
+  // How many sources were found for each work (data/sources/inventory.json, tools/sources-inventory.mjs): the copy
+  // shown, other OpenITI versions, printed scans in the library and dated prints found on archive.org, before checking.
+  const invFile = join(root, "data/sources/inventory.json");
+  if (existsSync(invFile)) {
+    const n = new Map<string, number>();
+    for (const w of read(invFile) as any[]) n.set(w.id, 1 + (w.openiti?.length ?? 0) + (w.scans?.length ?? 0) + (w.archive?.printedByDate?.length ?? 0));
+    for (const w of out) { const k = n.get(w.id); if (k) w.src = k; }
   }
   return out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
 }

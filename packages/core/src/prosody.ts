@@ -147,6 +147,8 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
         push("0", "l");
         continue;
       }
+      // A final ya after fatha is the alif maqsura printed with its dots, as many editions print it («الثأي» for «الثأى»).
+      if (c.ch === YA && prev && !c.wordStart && c.wordEnd && v === "a" && !hasTanween(prev)) { push("0", "l"); continue; }
       if (c.wordEnd && i === cs.length - 1) { push("0", "c"); continue; }
       err(c, "unmarked letter: add a vowel or a sukun");
       continue;

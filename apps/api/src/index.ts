@@ -2268,6 +2268,19 @@ export default {
         return json({ programs: r.results }, 200, { "cache-control": "public, max-age=60" });
       }
       if (p === "/api/leaderboard") {
+        // A board of one kind of work, or of this month: people by their accepted works there (points are kept per
+        // person, not per work, so these boards count works). ?section=meter, ?month=1, or both.
+        const sec = url.searchParams.get("section") ?? "", month = url.searchParams.get("month") === "1";
+        if (sec || month) {
+          if (sec && !/^[a-z]{2,20}$/.test(sec)) return bad("Give ?section=meter (a section's name).", 400);
+          return edgeCached(`board/${sec}/${month ? "m" : "all"}`, 120, async () => {
+            const where = ["s.verdict = 'ACCEPTED'"], args: string[] = [];
+            if (sec) { where.push("t.section = ?"); args.push(sec); }
+            if (month) where.push("s.created_at >= datetime('now', 'start of month')");
+            const r = await env.DB.prepare(`SELECT s.owner AS handle, COUNT(*) AS accepted FROM submissions s ${sec ? "JOIN tasks t ON t.id = s.task_id " : ""}WHERE ${where.join(" AND ")} GROUP BY s.owner ORDER BY accepted DESC, MIN(s.id) LIMIT 50`).bind(...args).all<any>();
+            return { board: { section: sec || null, month }, owners: r.results };
+          });
+        }
         const r = await env.DB.prepare(
           "SELECT o.handle, o.points, o.accepted, COALESCE(SUM(a.hidden), 0) AS spot_hidden, COALESCE(SUM(a.caught), 0) AS spot_caught FROM owners o LEFT JOIN audits a ON a.owner = o.handle GROUP BY o.handle ORDER BY o.points DESC LIMIT 100",
         ).all<any>();

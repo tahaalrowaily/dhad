@@ -728,3 +728,12 @@ test("the work on one text, and the shared targets", async () => {
   assert.ok(Array.isArray(((await t.json()) as any).targets));
   assert.equal((await call("/api/work?k=")).status, 400);
 });
+
+test("boards of one kind of work and of this month", async () => {
+  const r = await call("/api/leaderboard?section=meter&month=1");
+  assert.equal(r.status, 200);
+  const d: any = await r.json();
+  assert.deepEqual(d.board, { section: "meter", month: true });
+  assert.ok(Array.isArray(d.owners));
+  assert.equal((await call("/api/leaderboard?section=x;drop")).status, 400);
+});

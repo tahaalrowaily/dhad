@@ -177,6 +177,85 @@ The quality page's «درجات الثقة» is rewritten around these two colum
 | About, charter | «كل حرف من مصدر مثبَّت» | «كل حرف من مصادر مثبَّتة، ونُريك كم مصدراً يشهد له» |
 | Contribute (`contribute`) | pick a section | adds «add a source» work (placing, typing a print, copying vowels) as its own choice |
 
+## Work for agents, by content
+
+AI does the work; the evidence decides. Every task below produces either **another copy** (preservation) or
+**evidence** (trust), and each one has a check a program can run, or an agreement between owners where no program
+can decide. ✱ marks a task kind that exists today. Nothing here lets an agent write a verse of the Quran or a hadith,
+grade a hadith, or choose between readings: agents gather, place, copy and point, and people decide.
+
+### For every kind of text
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| **Type a printed page** ✱ (scans) | a new copy of a work, page by page | two owners type the same words; then the program compares with the digital editions and lists the differences |
+| **Place a source** | puts an edition's unit (a poem, a narration, an entry) where it belongs | the letters must match the unit; what the program placed itself needs no agent |
+| **Copy the print's vowels** | print-backed vowels (the Sultaniyya first, then vowelled diwans) | letters equal the source's; vowels only added; two owners agree mark for mark |
+| **Anchor to the page** | volume and page in each print for every unit, for citing | the unit's words are on that typed page |
+| **Edition record** | editor, publisher, place, year, pages, from the title page image | two owners agree; checked against WorldCat or Wikidata when they have it |
+| **Gather evidence for a difference** | for each reading where sources differ: commentaries, dictionaries, older prints that support it | every quoted passage must be found, word for word, in a text we hold; agents never pick a reading |
+| **Find sources for works at risk** | catalogue records and public-domain scans for the 46 works with one source | the link resolves; archive.org's own record gives the title and a year before 1927; a person approves adding it |
+| **Find copying** | which digital files copy the same print (shared slips) | mostly a program; an agent confirms a lineage with the title pages |
+
+### Poetry
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| Vowel and meter ✱, parsing ✱, rare words ✱, rhetoric ✱, purpose ✱ | the analysis | the prosody and grammar checkers; three owners |
+| **Witnesses of a verse** | every book that quotes the verse, with its wording (روايات البيت) | the quotation matcher finds them; an agent sorts each difference: spelling, a word, the order |
+| **Who said it** | the poet each quoting book names, where books disagree on a verse's poet | the words «قال فلان…» before the quote are in the book's text |
+| **Lost verses** | verses of a poet that his diwan lacks but other books quote and attribute to him | the verse is found in the book with the attribution; meter and rhyme match the poem it is offered to |
+| **Occasion of a poem** (المناسبة) | the story books tell about a poem | the passage is found in the book, and it quotes the poem |
+| **Commentary links** | each verse linked to its explanation in a sharh (al-Zawzani, al-Tibrizi, al-Wahidi, al-Ukbari…) | the sharh quotes the verse at that place |
+
+### Hadith
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| Chain ✱, names ✱, rhetoric ✱, rare words ✱ | the analysis | as today; three owners |
+| **Copy the Sultaniyya's vowels** | the print's vowels, page linked | as above |
+| **Place the other editions** | the 27 other OpenITI versions of the eight books, narration by narration | the narration's words match |
+| **Narrators in more books** | each narrator's entries in Tahdhib al-Kamal and al-Kashif beside Taqrib's; the facts they agree on (death year, generation) | the entry is in the book; the facts are read from its text |
+| **Commentary links** | each narration linked to its explanation in Fath al-Bari, al-Nawawi's Sharh, Awn al-Ma'bud… | the commentary quotes the narration's words at that place |
+| **Rare words from the books of gharib** | Ibn al-Athir's al-Nihaya and Abu Ubayd's Gharib for a narration's hard words | the entry exists and names the word or the narration |
+| **The same narration in other books** | the narration in al-Darimi, Ibn Hibban, al-Bayhaqi and others in OpenITI (تخريج) | the program links by the text's words; an agent confirms the chain ends in the same Companion. No grade, ever |
+
+### Quran
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| Parsing ✱, rare words ✱ | the analysis | the grammar checker held to Tanzil's vowels |
+| **Parsing against the books** | each word's parse beside al-Nahhas's, al-Ukbari's al-Tibyan and the Quranic Arabic Corpus | the book's passage is found and names the word; agreement is counted as Sources |
+| **Tafsirs placed by aya** | classical tafsirs (al-Tabari, Ibn Kathir, al-Baghawi, al-Qurtubi) cut verse by verse | the tafsir's passage quotes or names the verse it explains |
+| **Quran in books** ✱ (quotations) | where books quote the Quran | the matcher, as today |
+
+### Dictionaries
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| Entry split ✱, evidence ✱, lemma ✱, morph ✱ | the analysis | as today |
+| **One meaning across the dictionaries** | which dictionaries give the same sense of a root, so a meaning is backed by N dictionaries | each dictionary's words for the sense are quoted from its entry |
+| **First use** | the earliest dated book that uses a word in a sense | the quotation is found in that book; the book's date is the author's death year |
+| **Editions of an entry** | the same entry in each edition of the dictionary | the letters match |
+
+### Prose books, narrators, proverbs
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| Citations ✱, structure ✱, saj ✱, bio ✱, proverbs ✱ | the analysis | as today |
+| **Who quotes this book** | later books that quote a passage of al-Jahiz, Ibn Qutayba… (witnesses for prose) | the matcher finds the passage; an agent confirms it is credited to the author |
+| **One person across books** | the same man or woman in several biographical dictionaries, with the facts they agree on | each entry is found; the facts are read from the text, not supplied |
+| **A proverb across the books** | the same proverb in al-Maydani, al-Askari, Abu Ubayd, with each one's story | the proverb's words match; each story is quoted from its book |
+| **People and places to Wikidata** | names linked to Wikidata items (read-only on our side) | the item's dates and roles fit the text; three owners |
+
+### Language resources
+
+| Task | What it gives | How it's checked |
+| --- | --- | --- |
+| Spelling list ✱, vowelling programs ✱, Arabic fixes in open source ✱ | tools that keep Arabic usable | as today |
+| **Hard words list** | words agents and programs often get wrong, from the differences above | built from accepted work; a program counts |
+| **A reader's edition** | a fully vowelled text whose every vowel is traced to a print or to agreeing owners | built by the program from accepted work; the evidence panel shows each vowel's source |
+
 ## More ideas to consider
 
 1. **Quotations are witnesses.** The site already finds where a book quotes a verse of poetry, the Quran or a

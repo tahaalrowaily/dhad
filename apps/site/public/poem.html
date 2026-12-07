@@ -80,7 +80,7 @@ dd bdi.mono{white-space:nowrap}
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+" بيتاً";}
+  function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+(n>=100&&n%100<3?" بيت":" بيتاً");}
   function day(t){return t?t.slice(0,10):"";}
   var main=document.getElementById("main");
   var id=new URLSearchParams(location.search).get("id");

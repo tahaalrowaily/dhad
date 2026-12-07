@@ -52,7 +52,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   function digits(s){return String(s).replace(/[0-9]/g,function(d){return AR[d];});}
   function ar(n){return digits(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
+  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+(n>=100&&n%100<3?f[3].replace(/اً$|ً$/,""):f[3]);}
   var PARTS=["جزء واحد","جزآن","أجزاء","جزءاً"];
   function died(id){var m=/\/0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+digits(m[1])+" هـ":"";}
   function year(id){var m=/\/(\d{4})[A-Z]/.exec(id||"");return m?+m[1]:9999;}

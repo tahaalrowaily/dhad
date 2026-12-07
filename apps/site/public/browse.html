@@ -110,7 +110,7 @@ ol.poems a:hover{background:var(--paper)}
 (function(){
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+" بيتاً";}
+  function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+(n>=100&&n%100<3?" بيت":" بيتاً");}
   function qasaid(n){return n===1?"قصيدة واحدة":n===2?"قصيدتان":(n%100>=3&&n%100<=10)?ar(n)+" قصائد":ar(n)+" قصيدة";}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
   function norm(s){return (s||"").replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();}

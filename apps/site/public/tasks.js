@@ -108,7 +108,7 @@ window.dhadSections = {
 // A counted noun: «قصيدتان»، «٣ قصائد»، «١٢ قصيدة».
 window.dhadCount = function (n, f) {
   var a = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬").replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
-  return n === 1 ? f[0] : n === 2 ? f[1] : (n % 100 >= 3 && n % 100 <= 10) ? a + " " + f[2] : a + " " + f[3];
+  return n === 1 ? f[0] : n === 2 ? f[1] : (n % 100 >= 3 && n % 100 <= 10) ? a + " " + f[2] : a + " " + (n >= 100 && n % 100 < 3 ? f[3].replace(/اً$|ً$/, "") : f[3]);
 };
 // A date in Arabic words and digits, whatever the browser's locale: «٢٨ نوفمبر ٢٠٢٦».
 window.dhadDay = function (s) {

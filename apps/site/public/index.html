@@ -233,7 +233,7 @@
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+f[3];}
+  function count(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?ar(n)+" "+f[2]:ar(n)+" "+(n>=100&&n%100<3?f[3].replace(/اً$|ً$/,""):f[3]);}
   function ago(t){var m=Math.max(0,Math.round((Date.now()-Date.parse(String(t).replace(" ","T")+"Z"))/60000));
     return m<1?"الآن":m<60?"قبل "+count(m,["دقيقة","دقيقتين","دقائق","دقيقة"]):m<1440?"قبل "+count(Math.round(m/60),["ساعة","ساعتين","ساعات","ساعة"]):m<2880?"أمس":"قبل "+count(Math.round(m/1440),["يوم","يومين","أيام","يوماً"]);}
 

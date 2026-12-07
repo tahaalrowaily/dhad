@@ -72,7 +72,7 @@
   var head='<nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><a href="/scan.html">المطبوعات المصوّرة</a></nav>';
 
   function pages(n){return n===1?"صفحة واحدة":n===2?"صفحتان":(n%100>=3&&n%100<=10)?ar(n)+" صفحات":ar(n)+" صفحة";}
-  function volumes(n){return n===2?"مجلدان":(n%100>=3&&n%100<=10)?ar(n)+" مجلدات":ar(n)+" مجلداً";}
+  function volumes(n){return n===2?"مجلدان":(n%100>=3&&n%100<=10)?ar(n)+" مجلدات":ar(n)+(n>=100&&n%100<3?" مجلد":" مجلداً");}
   var item=new URLSearchParams(location.search).get("item");
   function sep(n){return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
   if(!id&&item){

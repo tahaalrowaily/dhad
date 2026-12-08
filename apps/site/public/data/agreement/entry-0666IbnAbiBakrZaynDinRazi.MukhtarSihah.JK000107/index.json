@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107",
+ "work": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0675AH",
+   "commit": "36a31aa05aa92262563409bb324528f78c0cc952",
+   "path": "data/0666IbnAbiBakrZaynDinRazi/0666IbnAbiBakrZaynDinRazi.MukhtarSihah/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    2057,
+    2409
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0034681",
+   "label": "محمود خاطر، مكتبة لبنان ناشرون - بيروت",
+   "lineage": "محمود خاطر مكتبة لبنان ناشرون بيروت",
+   "counts": {
+    "agree": 98,
+    "differs": 3338,
+    "absent": 1
+   },
+   "source": {
+    "repo": "OpenITI/0675AH",
+    "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+    "path": "data/0666IbnAbiBakrZaynDinRazi/0666IbnAbiBakrZaynDinRazi.MukhtarSihah/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.ShamAY0034681-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0023193",
+   "label": "يوسف الشيخ محمد، المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
+   "lineage": "يوسف الشيخ محمد المكتبة العصرية الدار النموذجية بيروت صيدا",
+   "counts": {
+    "agree": 2269,
+    "differs": 1167,
+    "absent": 1
+   },
+   "source": {
+    "repo": "OpenITI/0675AH",
+    "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+    "path": "data/0666IbnAbiBakrZaynDinRazi/0666IbnAbiBakrZaynDinRazi.MukhtarSihah/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.Shamela0023193-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 3437,
+  "agree": 2294,
+  "differs": 3363,
+  "absent": 1,
+  "all": 73
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

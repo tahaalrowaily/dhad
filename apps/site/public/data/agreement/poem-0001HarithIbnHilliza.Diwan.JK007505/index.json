@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0001HarithIbnHilliza.Diwan.JK007505",
+ "work": "0001HarithIbnHilliza.Diwan.JK007505",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001HarithIbnHilliza/0001HarithIbnHilliza.Diwan/0001HarithIbnHilliza.Diwan.JK007505-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037848",
+   "label": "نسخة الشاملة (ShamAY0037848)",
+   "lineage": "ShamAY0037848",
+   "counts": {
+    "agree": 17,
+    "differs": 4,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001HarithIbnHilliza/0001HarithIbnHilliza.Diwan/0001HarithIbnHilliza.Diwan.ShamAY0037848-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 21,
+  "agree": 17,
+  "differs": 4,
+  "absent": 0,
+  "all": 17
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

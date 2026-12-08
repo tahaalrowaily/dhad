@@ -1,12 +1,18 @@
 # Plan: many sources for every text, and trust from agreement between sources
 
-Status (2026-12-08): **the agreement program runs on al-Bukhari.** `tools/agreement.ts` (alignment in
-`packages/core/src/agreement.ts`) lines the Sultaniyya edition (`tools/bukhari-sultaniyya.ts`) up with the site's text
-word by word (by words, never by numbers: the two cut and number narrations differently) and writes
-`apps/site/public/data/agreement/hadith-bukhari/` (an index and 30 shards). Of 7,135 narrations, 4,688 agree letter
-for letter, 2,417 differ in listed places, 30 were not found. The hadith page shows «النص في الطبعات» on each
-narration and on the collection. The results sit as static files, not the D1 tables below, until a second kind of
-text needs the API. Next: the book editions in `part_editions`, then the other OpenITI versions.
+Status (2026-12-08): **every text with another OpenITI version is read against it.**
+`tools/sources-fetch.ts` pins and downloads the other versions listed in `data/sources/inventory.json` (253 files,
+`data/sources/versions.json` holds repo, commit and path; the files sit in the ignored `data/cache/versions/`).
+`tools/agreement.ts all` (alignment in `packages/core/src/agreement.ts`) lines each base text up with every other
+version word by word, never by numbers, for five kinds: hadith (a narration with its compiler's remark), poem, part,
+dictionary entry, and text (Taqrib, al-Maydani, al-Askari). It writes `apps/site/public/data/agreement/<kind>-<key>/`
+(index with per-source counts, shards of 250) and `works.json`. Before comparing it folds what prints write either
+way and is not the text: chain abbreviations (ثنا، نا، أنا) and the «قال» before them, old spellings (مائة، شئ،
+إسحق، ههنا), editors' marks («[البقرة: 222]»، «(1)»), library lines in diwans (البحر، عنوان القصيدة) and page
+marks. Prints with no page numbers (PageV00) give no place. Two files of one print count once (lineage).
+The reading pages show «النص في المصادر» (`apps/site/public/versions.js`): poem, part, entry, text and hadith, and
+each hadith collection shows every source with its share of agreeing narrations. The results stay static files, not
+the D1 tables below. Next: the Quran's second source and tafsir, reference works, and the scans as sources.
 
 The owner's direction: every text on the site should come from as many trusted
 sources as we can find, shown side by side. Trust should come from **sources agreeing**, not only from three agents
@@ -311,7 +317,7 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
 6. **References for agents' work**: classical works that give the same analysis, so agents' answers can be held to
    them, counted as Sources: parsing (al-Nahhas, al-Ukbari's al-Tibyan, the Quranic Arabic Corpus for the Quran),
    rare words (Abu Ubayd's and Ibn al-Athir's books on rare words in hadith), narrators (Tahdhib al-Kamal, al-Kashif).
-7. **The site**: `sources.js`, the trust line, and per-line counts, page by page (hadith, poem, part, dictionary,
+7. **The site** (box done 2026-12-08 as `versions.js`): the trust line, and per-line counts, page by page (hadith, poem, part, dictionary,
    Quran).
 
 Every step is open data only, named and credited. A source that needs permission is listed in `SOURCES-REVIEW.md`

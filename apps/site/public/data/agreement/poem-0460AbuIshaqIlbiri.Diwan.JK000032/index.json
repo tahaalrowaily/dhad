@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0460AbuIshaqIlbiri.Diwan.JK000032",
+ "work": "0460AbuIshaqIlbiri.Diwan.JK000032",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0475AH",
+   "commit": "cc9beb0d9645e8cdce892556423b9926a127054f",
+   "path": "data/0460AbuIshaqIlbiri/0460AbuIshaqIlbiri.Diwan/0460AbuIshaqIlbiri.Diwan.JK000032-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007563",
+   "label": "نسخة جامع الكتب الإسلامية (JK007563)",
+   "lineage": "JK007563",
+   "counts": {
+    "agree": 30,
+    "differs": 19,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0460AbuIshaqIlbiri/0460AbuIshaqIlbiri.Diwan/0460AbuIshaqIlbiri.Diwan.JK007563-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Shamela0006869",
+   "label": "د. محمد رضوان الداية، دار قتيبة - دمشق",
+   "lineage": "د محمد رضوان الداية دار قتيبة دمشق",
+   "counts": {
+    "agree": 2,
+    "differs": 47,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0460AbuIshaqIlbiri/0460AbuIshaqIlbiri.Diwan/0460AbuIshaqIlbiri.Diwan.Shamela0006869-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 49,
+  "agree": 30,
+  "differs": 47,
+  "absent": 0,
+  "all": 2
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

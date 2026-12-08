@@ -1,0 +1,94 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0626YaqutHamawi.MucjamBuldan.Shamela0023735",
+ "work": "0626YaqutHamawi.MucjamBuldan.Shamela0023735",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0650AH",
+   "commit": "15542bc9cc4373c7d7132735050ca1335060fd26",
+   "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Shamela0023735-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1230,
+    19068
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000129",
+   "label": "دار الفكر",
+   "lineage": "دار الفكر",
+   "counts": {
+    "agree": 0,
+    "differs": 324,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0650AH",
+    "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+    "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.JK000129-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Masaha002942Vols",
+   "label": "دار صادر بيروت",
+   "lineage": "دار صادر بيروت",
+   "counts": {
+    "agree": 5,
+    "differs": 323,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0650AH",
+    "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+    "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Masaha002942Vols-ara1",
+    "library": "المساحة"
+   }
+  },
+  {
+   "id": "Rafed0002619Vols",
+   "label": "دار صادر",
+   "lineage": "دار صادر",
+   "counts": {
+    "agree": 220,
+    "differs": 108,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0650AH",
+    "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+    "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Rafed0002619Vols-ara1",
+    "library": "OpenITI"
+   }
+  },
+  {
+   "id": "ShamAY0033803",
+   "label": "دار الفكر - بيروت",
+   "lineage": "دار الفكر بيروت",
+   "counts": {
+    "agree": 0,
+    "differs": 324,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0650AH",
+    "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+    "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.ShamAY0033803-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 328,
+  "agree": 221,
+  "differs": 325,
+  "absent": 4,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

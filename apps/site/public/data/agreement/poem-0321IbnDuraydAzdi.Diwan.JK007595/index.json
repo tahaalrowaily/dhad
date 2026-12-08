@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0321IbnDuraydAzdi.Diwan.JK007595",
+ "work": "0321IbnDuraydAzdi.Diwan.JK007595",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0325AH",
+   "commit": "089e665b4958e0f145a46941987fb81cf3dda1b8",
+   "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.Diwan/0321IbnDuraydAzdi.Diwan.JK007595-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037867",
+   "label": "نسخة الشاملة (ShamAY0037867)",
+   "lineage": "ShamAY0037867",
+   "counts": {
+    "agree": 111,
+    "differs": 4,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.Diwan/0321IbnDuraydAzdi.Diwan.ShamAY0037867-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamIbadiyya0000652",
+   "label": "نسخة مكتبة إباضية (ShamIbadiyya0000652)",
+   "lineage": "ShamIbadiyya0000652",
+   "counts": {
+    "agree": 29,
+    "differs": 2,
+    "absent": 84
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.Diwan/0321IbnDuraydAzdi.Diwan.ShamIbadiyya0000652-ara1",
+    "library": "مكتبة إباضية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 115,
+  "agree": 112,
+  "differs": 4,
+  "absent": 84,
+  "all": 28
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

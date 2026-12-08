@@ -1,0 +1,78 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0255Jahiz.Hayawan.Shamela0023775",
+ "work": "0255Jahiz.Hayawan.Shamela0023775",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0275AH",
+   "commit": "44e1c36738a2bf5c14dafa232a6ae1891e6171cd",
+   "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.Shamela0023775-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1226,
+    19377
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007068",
+   "label": "عبد السلام محمد هارون، دار الجيل",
+   "lineage": "عبد السلام محمد هارون دار الجيل",
+   "counts": {
+    "agree": 0,
+    "differs": 113,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.JK007068-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Masaha002972Vols",
+   "label": "دار الكتب العلمية",
+   "lineage": "دار الكتب العلمية",
+   "counts": {
+    "agree": 0,
+    "differs": 113,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.Masaha002972Vols-ara1",
+    "library": "المساحة"
+   }
+  },
+  {
+   "id": "ShamAY0033772",
+   "label": "عبد السلام محمد هارون، دار الجيل",
+   "lineage": "عبد السلام محمد هارون دار الجيل",
+   "counts": {
+    "agree": 0,
+    "differs": 113,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.ShamAY0033772-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 113,
+  "agree": 0,
+  "differs": 113,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "text",
+ "key": "maydani",
+ "work": "0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.JK000882",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0525AH",
+   "commit": "6290621b58e063ed1aa47ffd0a6fc1630191e7cb",
+   "path": "data/0518IbnMuhammadMaydaniNaysaburi/0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal/0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.JK000882-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Shamela0012929",
+   "label": "محمد محيى الدين عبد الحميد، دار المعرفة - بيروت، لبنان",
+   "lineage": "محمد محيى الدين عبد الحميد دار المعرفة بيروت لبنان",
+   "counts": {
+    "agree": 3422,
+    "differs": 1716,
+    "absent": 172
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0518IbnMuhammadMaydaniNaysaburi/0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal/0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.Shamela0012929-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5310,
+  "agree": 3422,
+  "differs": 1716,
+  "absent": 172,
+  "all": 3422
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

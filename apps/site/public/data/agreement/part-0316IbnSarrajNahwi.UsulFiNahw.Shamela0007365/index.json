@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365",
+ "work": "0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0325AH",
+   "commit": "089e665b4958e0f145a46941987fb81cf3dda1b8",
+   "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1207,
+    19358
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001130",
+   "label": "نسخة جامع الكتب الإسلامية (JK001130)",
+   "lineage": "JK001130",
+   "counts": {
+    "agree": 11,
+    "differs": 0,
+    "absent": 64
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.JK001130-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "JK001327",
+   "label": "د . عبد الحسين الفتلي، مؤسسة الرسالة",
+   "lineage": "د عبد الحسين الفتلي مؤسسة الرسالة",
+   "counts": {
+    "agree": 0,
+    "differs": 71,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.JK001327-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 75,
+  "agree": 11,
+  "differs": 71,
+  "absent": 64,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "1304HaydarIbnSulaymanHilli.Diwan.JK007638",
+ "work": "1304HaydarIbnSulaymanHilli.Diwan.JK007638",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1325AH",
+   "commit": "27121bbd8fd95b1c755758d0a5b2eecd418d8ba2",
+   "path": "data/1304HaydarIbnSulaymanHilli/1304HaydarIbnSulaymanHilli.Diwan/1304HaydarIbnSulaymanHilli.Diwan.JK007638-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037945",
+   "label": "نسخة الشاملة (ShamAY0037945)",
+   "lineage": "ShamAY0037945",
+   "counts": {
+    "agree": 673,
+    "differs": 124,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/1325AH",
+    "commit": "27121bbd8fd95b1c755758d0a5b2eecd418d8ba2",
+    "path": "data/1304HaydarIbnSulaymanHilli/1304HaydarIbnSulaymanHilli.Diwan/1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 797,
+  "agree": 673,
+  "differs": 124,
+  "absent": 0,
+  "all": 673
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

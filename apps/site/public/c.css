@@ -478,3 +478,26 @@ footer.site .wrap.credit{display:flex;background:none;border-radius:0;color:inhe
 }
 @media print{.cw{display:none}}
 .quest .pts small{font-size:.74rem}
+/* Cards some pages still drew with the old thin line: the new design's 2px rule. */
+.prompt,ul.secs,section.ix.m-card,section.mushaf,section.srcs.m-card,.rules .rule,details.pick{border-width:2px;border-color:var(--rule)}
+/* «النص في المصادر» (versions.js): a text against its other prints. */
+.vsrc{margin-top:14px}
+.vsrc .ha{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;line-height:1.75}
+.vsrc .ha svg{flex:none;width:18px;height:18px;margin-top:5px}
+.vsrc .ha.ok svg{color:var(--ok)}
+.vsrc .ha.no{color:var(--ink-2)}
+.vsrc .ha.dif{flex-wrap:wrap}
+.vsrc .ha.dif svg{color:var(--gold)}
+.vsrc .ha.dif>span{flex:1 1 0;min-width:0}
+.vsrc .hd{list-style:none;margin:6px 26px 0 0;padding:0;display:grid;gap:6px;flex-basis:100%}
+.vsrc .hd li{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--f-display);font-size:1.05rem;padding:6px 10px;border-inline-start:3px solid var(--gold-line);background:var(--gold-soft)}
+.vsrc .hd .hy{color:var(--lapis)}
+.vsrc .hd .h0{color:var(--ink-2)}
+.vsrc .vs-lead{margin:8px 0 4px}
+.vsrc .vs-src{margin-top:12px}
+.vsrc .vs-name{margin-bottom:5px}
+.vsrc .vs-n{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:5px;color:var(--ink-2)}
+.vsrc .vs-note{margin:12px 0 0;font-size:.86rem;color:var(--ink-2)}
+.vsrc .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.vsrc .dot.o{background:var(--ok)}.vsrc .dot.g{background:var(--gold-line)}.vsrc .dot.r{background:var(--bad)}
+@media print{.vsrc .vs-note{display:none}}

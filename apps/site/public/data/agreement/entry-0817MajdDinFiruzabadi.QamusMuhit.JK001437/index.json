@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0817MajdDinFiruzabadi.QamusMuhit.JK001437",
+ "work": "0817MajdDinFiruzabadi.QamusMuhit.JK001437",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0825AH",
+   "commit": "2630748a4754b509908048087e569ccc8dd251ce",
+   "path": "data/0817MajdDinFiruzabadi/0817MajdDinFiruzabadi.QamusMuhit/0817MajdDinFiruzabadi.QamusMuhit.JK001437-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    11754,
+    11893
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "Shamela0007283",
+   "label": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان، مكتب تحقيق التراث في مؤسسة الرسالة",
+   "lineage": "مؤسسة الرسالة للطباعة والنشر والتوزيع بيروت لبنان مكتب تحقيق التراث في مؤسسة الرسالة",
+   "counts": {
+    "agree": 6833,
+    "differs": 1606,
+    "absent": 931
+   },
+   "source": {
+    "repo": "OpenITI/0825AH",
+    "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+    "path": "data/0817MajdDinFiruzabadi/0817MajdDinFiruzabadi.QamusMuhit/0817MajdDinFiruzabadi.QamusMuhit.Shamela0007283-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 9370,
+  "agree": 6833,
+  "differs": 1606,
+  "absent": 931,
+  "all": 6833
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

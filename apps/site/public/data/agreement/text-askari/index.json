@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "text",
+ "key": "askari",
+ "work": "0395AbuHilalCaskari.JamharatAmthal.Shamela0006897",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.JamharatAmthal/0395AbuHilalCaskari.JamharatAmthal.Shamela0006897-ara1.completed",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000972",
+   "label": "دار الفكر",
+   "lineage": "دار الفكر",
+   "counts": {
+    "agree": 633,
+    "differs": 1151,
+    "absent": 31
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.JamharatAmthal/0395AbuHilalCaskari.JamharatAmthal.JK000972-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "JK010560",
+   "label": "نسخة جامع الكتب الإسلامية (JK010560)",
+   "lineage": "JK010560",
+   "counts": {
+    "agree": 1049,
+    "differs": 733,
+    "absent": 33
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.JamharatAmthal/0395AbuHilalCaskari.JamharatAmthal.JK010560-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 1815,
+  "agree": 1181,
+  "differs": 1283,
+  "absent": 33,
+  "all": 501
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

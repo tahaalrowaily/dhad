@@ -1,0 +1,110 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0471CabdQahirJurjani.DalailIcjaz.Shamela0012055",
+ "work": "0471CabdQahirJurjani.DalailIcjaz.Shamela0012055",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0475AH",
+   "commit": "cc9beb0d9645e8cdce892556423b9926a127054f",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0012055-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1269,
+    19512
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001019",
+   "label": "د . التنجي، دار الكتاب العربي",
+   "lineage": "د التنجي دار الكتاب العربي",
+   "counts": {
+    "agree": 1,
+    "differs": 32,
+    "absent": 7
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.JK001019-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Rafed0002081",
+   "label": "الدكتور عبد الحميد الهنداوي، دار الكتب العلميّة",
+   "lineage": "الدكتور عبد الحميد الهنداوي دار الكتب العلمية",
+   "counts": {
+    "agree": 1,
+    "differs": 32,
+    "absent": 7
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Rafed0002081-ara1",
+    "library": "OpenITI"
+   }
+  },
+  {
+   "id": "ShamAY0034098",
+   "label": "د. محمد التنجي، دار الكتاب العربي - بيروت",
+   "lineage": "د محمد التنجي دار الكتاب العربي بيروت",
+   "counts": {
+    "agree": 1,
+    "differs": 32,
+    "absent": 7
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.ShamAY0034098-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0022664",
+   "label": "ياسين الأيوبي، المكتبة العصرية- الدار النموذجية",
+   "lineage": "ياسين الأيوبي المكتبة العصرية الدار النموذجية",
+   "counts": {
+    "agree": 0,
+    "differs": 31,
+    "absent": 9
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0022664-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0037697",
+   "label": "د. عبد الحميد هنداوي، دار الكتب العلمية - بيروت",
+   "lineage": "د عبد الحميد هنداوي دار الكتب العلمية بيروت",
+   "counts": {
+    "agree": 0,
+    "differs": 32,
+    "absent": 8
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0037697-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 40,
+  "agree": 2,
+  "differs": 32,
+  "absent": 9,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

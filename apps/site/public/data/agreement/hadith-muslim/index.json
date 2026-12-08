@@ -1,0 +1,56 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "hadith",
+ "key": "muslim",
+ "work": "0261Muslim.Sahih.JK000109",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0275AH",
+   "path": "data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.JK000109-ara1"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0033938",
+   "label": "مجموعة من المحققين، دار الجيل - بيروت",
+   "lineage": "مجموعة من المحققين دار الجيل بيروت",
+   "counts": {
+    "agree": 6873,
+    "differs": 588,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.ShamAY0033938-ara2",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0001727",
+   "label": "نسخة المكتبة الشاملة رقم 1727",
+   "lineage": "Shamela0001727",
+   "counts": {
+    "agree": 6947,
+    "differs": 512,
+    "absent": 2
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.Shamela0001727-ara1.mARkdown",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 7461,
+  "agree": 7012,
+  "differs": 651,
+  "absent": 2,
+  "all": 6808
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

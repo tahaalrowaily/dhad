@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0414AbuHayyanTawhidi.Imtac.Shamela0010521",
+ "work": "0414AbuHayyanTawhidi.Imtac.Shamela0010521",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0425AH",
+   "commit": "3a3c829e55a1e4fb614aa857e0d85f51d6a9f0ee",
+   "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.Shamela0010521-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1200,
+    19011
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK009314",
+   "label": "محمد حسن محمد حسن إسماعيل، دار الكتب العلمية",
+   "lineage": "محمد حسن محمد حسن إسماعيل دار الكتب العلمية",
+   "counts": {
+    "agree": 0,
+    "differs": 38,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0425AH",
+    "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+    "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.JK009314-ara2",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0033777",
+   "label": "محمد حسن محمد حسن إسماعيل، دار الكتب العلمية - بيروت / لبنان - 1424 ه 2003 م",
+   "lineage": "محمد حسن محمد حسن إسماعيل دار الكتب العلمية بيروت لبنان ه م",
+   "counts": {
+    "agree": 0,
+    "differs": 38,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0425AH",
+    "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+    "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.ShamAY0033777-ara2",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 38,
+  "agree": 0,
+  "differs": 38,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

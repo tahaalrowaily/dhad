@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0080LaylaAkhyaliyya.Diwan.JK007559",
+ "work": "0080LaylaAkhyaliyya.Diwan.JK007559",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.JK007559-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Sham19Y0149874",
+   "label": "وزارة الثقافة والإرشاد - مديرية الثقافة العامة، العراق",
+   "lineage": "وزارة الثقافة والإرشاد مديرية الثقافة العامة العراق",
+   "counts": {
+    "agree": 7,
+    "differs": 17,
+    "absent": 30
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.Sham19Y0149874-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0037836",
+   "label": "نسخة الشاملة (ShamAY0037836)",
+   "lineage": "ShamAY0037836",
+   "counts": {
+    "agree": 52,
+    "differs": 2,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0100AH",
+    "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+    "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.ShamAY0037836-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 54,
+  "agree": 52,
+  "differs": 18,
+  "absent": 30,
+  "all": 7
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,94 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0808IbnKhaldun.Tarikh.Shamela0012320",
+ "work": "0808IbnKhaldun.Tarikh.Shamela0012320",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0825AH",
+   "commit": "2630748a4754b509908048087e569ccc8dd251ce",
+   "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.Shamela0012320-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1298,
+    20316
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000420",
+   "label": "دار القلم",
+   "lineage": "دار القلم",
+   "counts": {
+    "agree": 0,
+    "differs": 59,
+    "absent": 389
+   },
+   "source": {
+    "repo": "OpenITI/0825AH",
+    "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+    "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.JK000420-ara2",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "JK005600",
+   "label": "دار القلم",
+   "lineage": "دار القلم",
+   "counts": {
+    "agree": 0,
+    "differs": 380,
+    "absent": 68
+   },
+   "source": {
+    "repo": "OpenITI/0825AH",
+    "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+    "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.JK005600-ara2",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0033819",
+   "label": "دار إحياء التراث العربي بيروت - لبنان",
+   "lineage": "دار إحياء التراث العربي بيروت لبنان",
+   "counts": {
+    "agree": 0,
+    "differs": 426,
+    "absent": 22
+   },
+   "source": {
+    "repo": "OpenITI/0825AH",
+    "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+    "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.ShamAY0033819-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Zaydiyya0000152",
+   "label": "نسخة مكتبة زيدية (Zaydiyya0000152)",
+   "lineage": "Zaydiyya0000152",
+   "counts": {
+    "agree": 0,
+    "differs": 59,
+    "absent": 389
+   },
+   "source": {
+    "repo": "OpenITI/0825AH",
+    "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+    "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.Zaydiyya0000152-ara2",
+    "library": "مكتبة زيدية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 448,
+  "agree": 0,
+  "differs": 439,
+  "absent": 448,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

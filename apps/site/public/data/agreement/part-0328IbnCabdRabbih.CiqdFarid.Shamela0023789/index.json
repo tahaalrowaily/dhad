@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0328IbnCabdRabbih.CiqdFarid.Shamela0023789",
+ "work": "0328IbnCabdRabbih.CiqdFarid.Shamela0023789",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0350AH",
+   "commit": "3f52b87dc367365000b32f815a3d0077451c46f4",
+   "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.Shamela0023789-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1247,
+    19190
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK009200",
+   "label": "دار إحياء التراث العربي",
+   "lineage": "دار إحياء التراث العربي",
+   "counts": {
+    "agree": 0,
+    "differs": 183,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0350AH",
+    "commit": "cb02146e194af22c78031b7cf90abfabaf02d1a9",
+    "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.JK009200-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Masaha002985Vols",
+   "label": "دار الكتب العلمية",
+   "lineage": "دار الكتب العلمية",
+   "counts": {
+    "agree": 17,
+    "differs": 166,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0350AH",
+    "commit": "cb02146e194af22c78031b7cf90abfabaf02d1a9",
+    "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.Masaha002985Vols-ara1",
+    "library": "المساحة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 183,
+  "agree": 17,
+  "differs": 183,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0538JarAllahZamakhshari.AsasBalagha.Shamela0021568",
+ "work": "0538JarAllahZamakhshari.AsasBalagha.Shamela0021568",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0550AH",
+   "commit": "6c414b1e23f2646d30e4f7f08f4b07be9832367c",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.AsasBalagha/0538JarAllahZamakhshari.AsasBalagha.Shamela0021568-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    4805,
+    5153
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007032",
+   "label": "دار الفكر",
+   "lineage": "دار الفكر",
+   "counts": {
+    "agree": 112,
+    "differs": 3542,
+    "absent": 154
+   },
+   "source": {
+    "repo": "OpenITI/0550AH",
+    "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+    "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.AsasBalagha/0538JarAllahZamakhshari.AsasBalagha.JK007032-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0034676",
+   "label": "نسخة الشاملة (ShamAY0034676)",
+   "lineage": "ShamAY0034676",
+   "counts": {
+    "agree": 111,
+    "differs": 3543,
+    "absent": 154
+   },
+   "source": {
+    "repo": "OpenITI/0550AH",
+    "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+    "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.AsasBalagha/0538JarAllahZamakhshari.AsasBalagha.ShamAY0034676-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 3808,
+  "agree": 116,
+  "differs": 3547,
+  "absent": 154,
+  "all": 107
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

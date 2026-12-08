@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0321IbnDuraydAzdi.JamharatLugha.Shamela0007032",
+ "work": "0321IbnDuraydAzdi.JamharatLugha.Shamela0007032",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0325AH",
+   "commit": "089e665b4958e0f145a46941987fb81cf3dda1b8",
+   "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.JamharatLugha/0321IbnDuraydAzdi.JamharatLugha.Shamela0007032-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    23884,
+    24766
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007100",
+   "label": "رمزي منير بعلبكي، دار العلم للملايين",
+   "lineage": "رمزي منير بعلبكي دار العلم للملايين",
+   "counts": {
+    "agree": 255,
+    "differs": 2531,
+    "absent": 477
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.JamharatLugha/0321IbnDuraydAzdi.JamharatLugha.JK007100-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamIbadiyya0000223",
+   "label": "نسخة مكتبة إباضية (ShamIbadiyya0000223)",
+   "lineage": "ShamIbadiyya0000223",
+   "counts": {
+    "agree": 167,
+    "differs": 2618,
+    "absent": 478
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.JamharatLugha/0321IbnDuraydAzdi.JamharatLugha.ShamIbadiyya0000223-ara1",
+    "library": "مكتبة إباضية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 3263,
+  "agree": 262,
+  "differs": 2626,
+  "absent": 478,
+  "all": 160
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0421IbnDarrajQastali.Diwan.JK007566",
+ "work": "0421IbnDarrajQastali.Diwan.JK007566",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0425AH",
+   "commit": "3a3c829e55a1e4fb614aa857e0d85f51d6a9f0ee",
+   "path": "data/0421IbnDarrajQastali/0421IbnDarrajQastali.Diwan/0421IbnDarrajQastali.Diwan.JK007566-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037866",
+   "label": "نسخة الشاملة (ShamAY0037866)",
+   "lineage": "ShamAY0037866",
+   "counts": {
+    "agree": 712,
+    "differs": 15,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0425AH",
+    "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+    "path": "data/0421IbnDarrajQastali/0421IbnDarrajQastali.Diwan/0421IbnDarrajQastali.Diwan.ShamAY0037866-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 727,
+  "agree": 712,
+  "differs": 15,
+  "absent": 0,
+  "all": 712
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

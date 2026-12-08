@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0911Suyuti.MuzhirFiCulumLugha.Shamela0006936",
+ "work": "0911Suyuti.MuzhirFiCulumLugha.Shamela0006936",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0925AH",
+   "commit": "4f0f4562d1e13083c593e3a0ca6a19a3eb33805e",
+   "path": "data/0911Suyuti/0911Suyuti.MuzhirFiCulumLugha/0911Suyuti.MuzhirFiCulumLugha.Shamela0006936-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1212,
+    18680
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001460",
+   "label": "فؤاد علي منصور، دار الكتب العلمية",
+   "lineage": "فؤاد علي منصور دار الكتب العلمية",
+   "counts": {
+    "agree": 62,
+    "differs": 2,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0925AH",
+    "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+    "path": "data/0911Suyuti/0911Suyuti.MuzhirFiCulumLugha/0911Suyuti.MuzhirFiCulumLugha.JK001460-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 64,
+  "agree": 62,
+  "differs": 2,
+  "absent": 0,
+  "all": 62
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

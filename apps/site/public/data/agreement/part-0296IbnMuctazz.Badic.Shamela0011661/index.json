@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0296IbnMuctazz.Badic.Shamela0011661",
+ "work": "0296IbnMuctazz.Badic.Shamela0011661",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0300AH",
+   "commit": "01a1544130e0236850ef2698923ad01575c5bd7c",
+   "path": "data/0296IbnMuctazz/0296IbnMuctazz.Badic/0296IbnMuctazz.Badic.Shamela0011661-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1258,
+    19158
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK010077",
+   "label": "نسخة جامع الكتب الإسلامية (JK010077)",
+   "lineage": "JK010077",
+   "counts": {
+    "agree": 0,
+    "differs": 4,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0300AH",
+    "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+    "path": "data/0296IbnMuctazz/0296IbnMuctazz.Badic/0296IbnMuctazz.Badic.JK010077-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 4,
+  "agree": 0,
+  "differs": 4,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

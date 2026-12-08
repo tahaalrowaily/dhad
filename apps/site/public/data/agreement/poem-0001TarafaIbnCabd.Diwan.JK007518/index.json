@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0001TarafaIbnCabd.Diwan.JK007518",
+ "work": "0001TarafaIbnCabd.Diwan.JK007518",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001TarafaIbnCabd/0001TarafaIbnCabd.Diwan/0001TarafaIbnCabd.Diwan.JK007518-ara2",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Shamela0036422",
+   "label": "مهدي محمد ناصر الدين، دار الكتب العلمية",
+   "lineage": "مهدي محمد ناصر الدين دار الكتب العلمية",
+   "counts": {
+    "agree": 19,
+    "differs": 27,
+    "absent": 10
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001TarafaIbnCabd/0001TarafaIbnCabd.Diwan/0001TarafaIbnCabd.Diwan.Shamela0036422-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 56,
+  "agree": 19,
+  "differs": 27,
+  "absent": 10,
+  "all": 19
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

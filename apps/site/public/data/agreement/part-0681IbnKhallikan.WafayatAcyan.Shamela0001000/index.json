@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0681IbnKhallikan.WafayatAcyan.Shamela0001000",
+ "work": "0681IbnKhallikan.WafayatAcyan.Shamela0001000",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0700AH",
+   "commit": "be0d457b3830bdef87b286d7e619726a36ac5fc9",
+   "path": "data/0681IbnKhallikan/0681IbnKhallikan.WafayatAcyan/0681IbnKhallikan.WafayatAcyan.Shamela0001000-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1412,
+    19242
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001318",
+   "label": "احسان عباس، دار الثقافة",
+   "lineage": "احسان عباس دار الثقافة",
+   "counts": {
+    "agree": 0,
+    "differs": 204,
+    "absent": 6
+   },
+   "source": {
+    "repo": "OpenITI/0700AH",
+    "commit": "392e5507e87835ec4ecde5bb7845010074dea245",
+    "path": "data/0681IbnKhallikan/0681IbnKhallikan.WafayatAcyan/0681IbnKhallikan.WafayatAcyan.JK001318-ara2",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 210,
+  "agree": 0,
+  "differs": 204,
+  "absent": 6,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "1205MurtadaZabidi.TajCarus.Shamela0007030",
+ "work": "1205MurtadaZabidi.TajCarus.Shamela0007030",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1225AH",
+   "commit": "4ec30fc763750fc1233d3774c4416b28c5c8b886",
+   "path": "data/1205MurtadaZabidi/1205MurtadaZabidi.TajCarus/1205MurtadaZabidi.TajCarus.Shamela0007030-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    180468,
+    181958
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007140",
+   "label": "مجموعة من المحققين، دار الهداية",
+   "lineage": "مجموعة من المحققين دار الهداية",
+   "counts": {
+    "agree": 1521,
+    "differs": 10824,
+    "absent": 86
+   },
+   "source": {
+    "repo": "OpenITI/1225AH",
+    "commit": "4ec30fc763750fc1233d3774c4416b28c5c8b886",
+    "path": "data/1205MurtadaZabidi/1205MurtadaZabidi.TajCarus/1205MurtadaZabidi.TajCarus.JK007140-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0034693",
+   "label": "دار الفكر - بيروت",
+   "lineage": "دار الفكر بيروت",
+   "counts": {
+    "agree": 521,
+    "differs": 11820,
+    "absent": 90
+   },
+   "source": {
+    "repo": "OpenITI/1225AH",
+    "commit": "4ec30fc763750fc1233d3774c4416b28c5c8b886",
+    "path": "data/1205MurtadaZabidi/1205MurtadaZabidi.TajCarus/1205MurtadaZabidi.TajCarus.ShamAY0034693-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 12431,
+  "agree": 1694,
+  "differs": 11997,
+  "absent": 92,
+  "all": 348
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

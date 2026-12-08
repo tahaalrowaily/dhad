@@ -1,0 +1,56 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "hadith",
+ "key": "nasai",
+ "work": "0303Nasai.SunanSughra.JK000130",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0325AH",
+   "path": "data/0303Nasai/0303Nasai.SunanSughra/0303Nasai.SunanSughra.JK000130-ara1.mARkdown"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0033998",
+   "label": "دار التأصيل - القاهرة، مركز البحوث وتقنية المعلومات بدار التأصيل",
+   "lineage": "دار التأصيل القاهرة مركز البحوث وتقنية المعلومات بدار التأصيل",
+   "counts": {
+    "agree": 2578,
+    "differs": 3177,
+    "absent": 14
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0303Nasai/0303Nasai.SunanSughra/0303Nasai.SunanSughra.ShamAY0033998-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0000829",
+   "label": "عبد الفتاح أبو غدة",
+   "lineage": "عبد الفتاح أبو غدة",
+   "counts": {
+    "agree": 3663,
+    "differs": 2100,
+    "absent": 6
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0303Nasai/0303Nasai.SunanSughra/0303Nasai.SunanSughra.Shamela0000829-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5769,
+  "agree": 4419,
+  "differs": 3933,
+  "absent": 16,
+  "all": 1822
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

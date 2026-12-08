@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0429AbuMansurThacalibi.YatimatDahr.Shamela0006743",
+ "work": "0429AbuMansurThacalibi.YatimatDahr.Shamela0006743",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0450AH",
+   "commit": "e344cfe20a206c9ded3edfa15d45b4f821a97b8a",
+   "path": "data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.YatimatDahr/0429AbuMansurThacalibi.YatimatDahr.Shamela0006743-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1263,
+    19090
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001317",
+   "label": "د. مفيد محمد قمحية، دار الكتب العلمية",
+   "lineage": "د مفيد محمد قمحية دار الكتب العلمية",
+   "counts": {
+    "agree": 113,
+    "differs": 6,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0450AH",
+    "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+    "path": "data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.YatimatDahr/0429AbuMansurThacalibi.YatimatDahr.JK001317-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 119,
+  "agree": 113,
+  "differs": 6,
+  "absent": 0,
+  "all": 113
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

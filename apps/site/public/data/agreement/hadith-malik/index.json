@@ -1,0 +1,152 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "hadith",
+ "key": "malik",
+ "work": "0179MalikIbnAnas.Muwatta.JK000466",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0200AH",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.JK000466-ara1"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0033921",
+   "label": "السيد محمد بن علوي بن عباس المالكي، منشورات المجمع الثقافي، أبو ظبي - الإمارات",
+   "lineage": "السيد محمد بن علوي بن عباس المالكي منشورات المجمع الثقافي أبو ظبي الإمارات",
+   "counts": {
+    "agree": 49,
+    "differs": 53,
+    "absent": 1720
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033921-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0033922",
+   "label": "الشيخ محمد الشاذلي النيفر، دار الغرب الإسلامي",
+   "lineage": "الشيخ محمد الشاذلي النيفر دار الغرب الإسلامي",
+   "counts": {
+    "agree": 4,
+    "differs": 16,
+    "absent": 1802
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033922-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0033923",
+   "label": "عبد المجيد تركي، دار الغرب الإسلامي",
+   "lineage": "عبد المجيد تركي دار الغرب الإسلامي",
+   "counts": {
+    "agree": 85,
+    "differs": 608,
+    "absent": 1129
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033923-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0033991",
+   "label": "ميكلوش موراني، دار البشائر الإسلامية - بيروت",
+   "lineage": "ميكلوش موراني دار البشائر الإسلامية بيروت",
+   "counts": {
+    "agree": 6,
+    "differs": 93,
+    "absent": 1723
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033991-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0001699",
+   "label": "دار إحياء التراث العربي، بيروت - لبنان",
+   "lineage": "دار إحياء التراث العربي بيروت لبنان",
+   "counts": {
+    "agree": 1635,
+    "differs": 186,
+    "absent": 1
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0001699-ara1.completed",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0008140",
+   "label": "بشار عواد معروف - محمود خليل، مؤسسة الرسالة",
+   "lineage": "بشار عواد معروف محمود خليل مؤسسة الرسالة",
+   "counts": {
+    "agree": 89,
+    "differs": 885,
+    "absent": 848
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0008140-ara1.completed",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0016050",
+   "label": "عبد الوهاب عبد اللطيف، المكتبة العلمية",
+   "lineage": "عبد الوهاب عبد اللطيف المكتبة العلمية",
+   "counts": {
+    "agree": 111,
+    "differs": 158,
+    "absent": 1553
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0016050-ara1.completed",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0028107",
+   "label": "محمد مصطفى الأعظمي، مؤسسة زايد بن سلطان آل نهيان للأعمال الخيرية والإنسانية",
+   "lineage": "محمد مصطفى الأعظمي مؤسسة زايد بن سلطان آل نهيان للأعمال الخيرية والإنسانية",
+   "counts": {
+    "agree": 34,
+    "differs": 1785,
+    "absent": 3
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 1822,
+  "agree": 1664,
+  "differs": 1804,
+  "absent": 1822,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

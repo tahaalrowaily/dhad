@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0322IbnTabataba.CiyarShicr.Shamela0006911",
+ "work": "0322IbnTabataba.CiyarShicr.Shamela0006911",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0325AH",
+   "commit": "089e665b4958e0f145a46941987fb81cf3dda1b8",
+   "path": "data/0322IbnTabataba/0322IbnTabataba.CiyarShicr/0322IbnTabataba.CiyarShicr.Shamela0006911-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1224,
+    19654
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007023",
+   "label": "عبد العزيز بن ناصر المانع، مكتبة الخانجي",
+   "lineage": "عبد العزيز بن ناصر المانع مكتبة الخانجي",
+   "counts": {
+    "agree": 6,
+    "differs": 0,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0325AH",
+    "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+    "path": "data/0322IbnTabataba/0322IbnTabataba.CiyarShicr/0322IbnTabataba.CiyarShicr.JK007023-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 6,
+  "agree": 6,
+  "differs": 0,
+  "absent": 0,
+  "all": 6
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

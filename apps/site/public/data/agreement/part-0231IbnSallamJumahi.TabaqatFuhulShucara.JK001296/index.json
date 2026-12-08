@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296",
+ "work": "0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0250AH",
+   "commit": "0cc00c0646c81988c75a3815fe6d9a5fa65ce592",
+   "path": "data/0231IbnSallamJumahi/0231IbnSallamJumahi.TabaqatFuhulShucara/0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1154,
+    18101
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "Shamela0006738",
+   "label": "محمود محمد شاكر، دار المدني - جدة",
+   "lineage": "محمود محمد شاكر دار المدني جدة",
+   "counts": {
+    "agree": 15,
+    "differs": 3,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0231IbnSallamJumahi/0231IbnSallamJumahi.TabaqatFuhulShucara/0231IbnSallamJumahi.TabaqatFuhulShucara.Shamela0006738-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 18,
+  "agree": 15,
+  "differs": 3,
+  "absent": 0,
+  "all": 15
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

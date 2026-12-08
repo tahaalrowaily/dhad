@@ -19,17 +19,24 @@ export function foldedWords(text: string): { w: string[]; tok: number[]; tokens:
 
 /** Word pairs that line up: runs of K words found once in each text, kept in order (longest increasing run). */
 export function anchorPairs(a: string[], b: string[], K = 5): [number, number][] {
-  const grams = new Map<string, { ca: number; pa: number; cb: number; pb: number }>();
-  const add = (w: string[], side: "a" | "b") => {
+  // Words become numbers and each run of K words a 53-bit hash, so a whole dictionary (millions of words) fits in
+  // memory; a run's position is kept only while it is found once on its side (-1 once it repeats).
+  const ids = new Map<string, number>();
+  const num = (w: string[]) => Int32Array.from(w, (x) => { let v = ids.get(x); if (v === undefined) { v = ids.size; ids.set(x, v); } return v; });
+  const runs = (w: Int32Array) => {
+    const m = new Map<number, number>();
     for (let i = 0; i + K <= w.length; i++) {
-      const g = w.slice(i, i + K).join(" ");
-      const e = grams.get(g) ?? { ca: 0, pa: -1, cb: 0, pb: -1 };
-      if (side === "a") { e.ca++; e.pa = i; } else { e.cb++; e.pb = i; }
-      grams.set(g, e);
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let k = 0; k < K; k++) { h1 = Math.imul(h1 ^ w[i + k], 0x01000193); h2 = Math.imul(h2 ^ w[i + k], 0x85ebca6b) ^ (h2 >>> 13); }
+      const g = (h1 >>> 0) * 2097152 + ((h2 >>> 0) & 0x1fffff);
+      m.set(g, m.has(g) ? -1 : i);
     }
+    return m;
   };
-  add(a, "a"); add(b, "b");
-  const pairs = [...grams.values()].filter((e) => e.ca === 1 && e.cb === 1).map((e) => [e.pa, e.pb] as [number, number]).sort((x, y) => x[0] - y[0]);
+  const ma = runs(num(a)), mb = runs(num(b));
+  const pairs: [number, number][] = [];
+  for (const [g, pa] of ma) { if (pa < 0) continue; const pb = mb.get(g); if (pb !== undefined && pb >= 0) pairs.push([pa, pb]); }
+  pairs.sort((x, y) => x[0] - y[0]);
   // Longest increasing subsequence on the B positions.
   const tails: number[] = [], prev = new Array(pairs.length).fill(-1);
   pairs.forEach(([, pb], i) => {

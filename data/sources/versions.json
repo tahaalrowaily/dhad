@@ -1,0 +1,2639 @@
+{
+ "0395AbuHilalCaskari.JamharatAmthal.Shamela0006897": [
+  {
+   "version": "0395AbuHilalCaskari.JamharatAmthal.JK000972",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.JamharatAmthal/0395AbuHilalCaskari.JamharatAmthal.JK000972-ara1",
+   "file": "0395AbuHilalCaskari.JamharatAmthal.JK000972-ara1",
+   "edition": "بيروت :: 1408هـ - 1988م. :: دار الفكر",
+   "words": 129286
+  },
+  {
+   "version": "0395AbuHilalCaskari.JamharatAmthal.JK010560",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.JamharatAmthal/0395AbuHilalCaskari.JamharatAmthal.JK010560-ara1",
+   "file": "0395AbuHilalCaskari.JamharatAmthal.JK010560-ara1",
+   "edition": "",
+   "words": 126076
+  }
+ ],
+ "0852IbnHajarCasqalani.TaqribTahdhib.JK000121": [
+  {
+   "version": "0852IbnHajarCasqalani.TaqribTahdhib.ShamAY0034607",
+   "repo": "OpenITI/0875AH",
+   "commit": "84bcccb29e25e83b29d8a662c20a088d0d278a43",
+   "path": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/0852IbnHajarCasqalani.TaqribTahdhib.ShamAY0034607-ara1",
+   "file": "0852IbnHajarCasqalani.TaqribTahdhib.ShamAY0034607-ara1",
+   "edition": "أبو الأشبال صغير أحمد شاغف الباكستاني :: دار العاصمة",
+   "words": 204055
+  },
+  {
+   "version": "0852IbnHajarCasqalani.TaqribTahdhib.Shamela0008609",
+   "repo": "OpenITI/0875AH",
+   "commit": "84bcccb29e25e83b29d8a662c20a088d0d278a43",
+   "path": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/0852IbnHajarCasqalani.TaqribTahdhib.Shamela0008609-ara1",
+   "file": "0852IbnHajarCasqalani.TaqribTahdhib.Shamela0008609-ara1",
+   "edition": "محمد عوامة :: دار الرشيد - سوريا",
+   "words": 202100
+  }
+ ],
+ "0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.JK000882": [
+  {
+   "version": "0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.Shamela0012929",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0518IbnMuhammadMaydaniNaysaburi/0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal/0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.Shamela0012929-ara1",
+   "file": "0518IbnMuhammadMaydaniNaysaburi.MajmacAmthal.Shamela0012929-ara1",
+   "edition": "محمد محيى الدين عبد الحميد :: دار المعرفة - بيروت، لبنان",
+   "words": 239501
+  }
+ ],
+ "0001AbuTalibCabdManaf.Diwan.JK007501": [
+  {
+   "version": "0001AbuTalibCabdManaf.Diwan.ShamAY0037822",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001AbuTalibCabdManaf/0001AbuTalibCabdManaf.Diwan/0001AbuTalibCabdManaf.Diwan.ShamAY0037822-ara1",
+   "file": "0001AbuTalibCabdManaf.Diwan.ShamAY0037822-ara1",
+   "edition": "",
+   "words": 5740
+  }
+ ],
+ "0001AwsIbnHajar.Diwan.JK007502": [
+  {
+   "version": "0001AwsIbnHajar.Diwan.ShamAY0037914",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001AwsIbnHajar/0001AwsIbnHajar.Diwan/0001AwsIbnHajar.Diwan.ShamAY0037914-ara1",
+   "file": "0001AwsIbnHajar.Diwan.ShamAY0037914-ara1",
+   "edition": "",
+   "words": 5212
+  }
+ ],
+ "0001CalqamaFahl.Diwan.JK007522": [
+  {
+   "version": "0001CalqamaFahl.Diwan.ShamAY0037936",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001CalqamaFahl/0001CalqamaFahl.Diwan/0001CalqamaFahl.Diwan.ShamAY0037936-ara1",
+   "file": "0001CalqamaFahl.Diwan.ShamAY0037936-ara1",
+   "edition": "",
+   "words": 2089
+  }
+ ],
+ "0001CamrIbnQumaya.Diwan.JK007523": [
+  {
+   "version": "0001CamrIbnQumaya.Diwan.ShamAY0037903",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001CamrIbnQumaya/0001CamrIbnQumaya.Diwan/0001CamrIbnQumaya.Diwan.ShamAY0037903-ara1",
+   "file": "0001CamrIbnQumaya.Diwan.ShamAY0037903-ara1",
+   "edition": "",
+   "words": 2218
+  }
+ ],
+ "0001CantaraIbnShaddad.Diwan.JK007526": [
+  {
+   "version": "0001CantaraIbnShaddad.Diwan.LAL2018100901",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.LAL2018100901-ara2",
+   "file": "0001CantaraIbnShaddad.Diwan.LAL2018100901-ara2",
+   "edition": "https://www.worldcat.org/nl/title/1088803462 :: جيمس مونتغنري :: James E. Montgomery :: New York University Press",
+   "words": 5673
+  },
+  {
+   "version": "0001CantaraIbnShaddad.Diwan.ShamAY0037906",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.ShamAY0037906-ara1",
+   "file": "0001CantaraIbnShaddad.Diwan.ShamAY0037906-ara1",
+   "edition": "",
+   "words": 29322
+  }
+ ],
+ "0001CurwaIbnWard.Diwan.JK007521": [
+  {
+   "version": "0001CurwaIbnWard.Diwan.ShamAY0037959",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001CurwaIbnWard/0001CurwaIbnWard.Diwan/0001CurwaIbnWard.Diwan.ShamAY0037959-ara1",
+   "file": "0001CurwaIbnWard.Diwan.ShamAY0037959-ara1",
+   "edition": "",
+   "words": 2390
+  }
+ ],
+ "0001HarithIbnHilliza.Diwan.JK007505": [
+  {
+   "version": "0001HarithIbnHilliza.Diwan.ShamAY0037848",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001HarithIbnHilliza/0001HarithIbnHilliza.Diwan/0001HarithIbnHilliza.Diwan.ShamAY0037848-ara1",
+   "file": "0001HarithIbnHilliza.Diwan.ShamAY0037848-ara1",
+   "edition": "",
+   "words": 1590
+  }
+ ],
+ "0001HatimTai.Diwan.JK007514": [
+  {
+   "version": "0001HatimTai.Diwan.ShamAY0037913",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001HatimTai/0001HatimTai.Diwan/0001HatimTai.Diwan.ShamAY0037913-ara1",
+   "file": "0001HatimTai.Diwan.ShamAY0037913-ara1",
+   "edition": "",
+   "words": 3789
+  }
+ ],
+ "0001ImruQaysIbnHujr.Diwan.JK007512": [
+  {
+   "version": "0001ImruQaysIbnHujr.Diwan.Shamela0027112",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001ImruQaysIbnHujr/0001ImruQaysIbnHujr.Diwan/0001ImruQaysIbnHujr.Diwan.Shamela0027112-ara1",
+   "file": "0001ImruQaysIbnHujr.Diwan.Shamela0027112-ara1",
+   "edition": "دار المعرفة - بيروت",
+   "words": 21169
+  }
+ ],
+ "0001LaqitIbnYacmur.Diwan.JK007528": [
+  {
+   "version": "0001LaqitIbnYacmur.Diwan.ShamAY0037835",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001LaqitIbnYacmur/0001LaqitIbnYacmur.Diwan/0001LaqitIbnYacmur.Diwan.ShamAY0037835-ara1",
+   "file": "0001LaqitIbnYacmur.Diwan.ShamAY0037835-ara1",
+   "edition": "",
+   "words": 629
+  }
+ ],
+ "0001MuhalhilIbnRabica.Diwan.JK007529": [
+  {
+   "version": "0001MuhalhilIbnRabica.Diwan.ShamAY0037862",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001MuhalhilIbnRabica/0001MuhalhilIbnRabica.Diwan/0001MuhalhilIbnRabica.Diwan.ShamAY0037862-ara1",
+   "file": "0001MuhalhilIbnRabica.Diwan.ShamAY0037862-ara1",
+   "edition": "",
+   "words": 3392
+  }
+ ],
+ "0001MuthaqqibCabdi.Diwan.JK007510": [
+  {
+   "version": "0001MuthaqqibCabdi.Diwan.ShamAY0037895",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001MuthaqqibCabdi/0001MuthaqqibCabdi.Diwan/0001MuthaqqibCabdi.Diwan.ShamAY0037895-ara1",
+   "file": "0001MuthaqqibCabdi.Diwan.ShamAY0037895-ara1",
+   "edition": "",
+   "words": 1467
+  }
+ ],
+ "0001NabighaDhubyani.Diwan.JK007511": [
+  {
+   "version": "0001NabighaDhubyani.Diwan.ShamAY0037896",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001NabighaDhubyani/0001NabighaDhubyani.Diwan/0001NabighaDhubyani.Diwan.ShamAY0037896-ara1",
+   "file": "0001NabighaDhubyani.Diwan.ShamAY0037896-ara1",
+   "edition": "",
+   "words": 6791
+  }
+ ],
+ "0001QaysIbnKhatim.Diwan.JK007527": [
+  {
+   "version": "0001QaysIbnKhatim.Diwan.ShamAY0037907",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001QaysIbnKhatim/0001QaysIbnKhatim.Diwan/0001QaysIbnKhatim.Diwan.ShamAY0037907-ara1",
+   "file": "0001QaysIbnKhatim.Diwan.ShamAY0037907-ara1",
+   "edition": "",
+   "words": 3088
+  }
+ ],
+ "0001SalamaIbnJandal.Diwan.JK007517": [
+  {
+   "version": "0001SalamaIbnJandal.Diwan.ShamAY0037950",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001SalamaIbnJandal/0001SalamaIbnJandal.Diwan/0001SalamaIbnJandal.Diwan.ShamAY0037950-ara1",
+   "file": "0001SalamaIbnJandal.Diwan.ShamAY0037950-ara1",
+   "edition": "",
+   "words": 2047
+  }
+ ],
+ "0001SamawalIbnCadiya.Diwan.JK007508": [
+  {
+   "version": "0001SamawalIbnCadiya.Diwan.ShamAY0037887",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001SamawalIbnCadiya/0001SamawalIbnCadiya.Diwan/0001SamawalIbnCadiya.Diwan.ShamAY0037887-ara1",
+   "file": "0001SamawalIbnCadiya.Diwan.ShamAY0037887-ara1",
+   "edition": "",
+   "words": 984
+  }
+ ],
+ "0001Shanfara.Diwan.JK007509": [
+  {
+   "version": "0001Shanfara.Diwan.ShamAY0037893",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001Shanfara/0001Shanfara.Diwan/0001Shanfara.Diwan.ShamAY0037893-ara1",
+   "file": "0001Shanfara.Diwan.ShamAY0037893-ara1",
+   "edition": "",
+   "words": 2164
+  }
+ ],
+ "0001TaabbataSharran.Diwan.JK007513": [
+  {
+   "version": "0001TaabbataSharran.Diwan.ShamAY0037943",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001TaabbataSharran/0001TaabbataSharran.Diwan/0001TaabbataSharran.Diwan.ShamAY0037943-ara1",
+   "file": "0001TaabbataSharran.Diwan.ShamAY0037943-ara1",
+   "edition": "",
+   "words": 3145
+  }
+ ],
+ "0001TarafaIbnCabd.Diwan.JK007518": [
+  {
+   "version": "0001TarafaIbnCabd.Diwan.Shamela0036422",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001TarafaIbnCabd/0001TarafaIbnCabd.Diwan/0001TarafaIbnCabd.Diwan.Shamela0036422-ara1",
+   "file": "0001TarafaIbnCabd.Diwan.Shamela0036422-ara1",
+   "edition": "مهدي محمد ناصر الدين :: دار الكتب العلمية",
+   "words": 5567
+  }
+ ],
+ "0001TufaylGhanawi.Diwan.JK007519": [
+  {
+   "version": "0001TufaylGhanawi.Diwan.ShamAY0037934",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001TufaylGhanawi/0001TufaylGhanawi.Diwan/0001TufaylGhanawi.Diwan.ShamAY0037934-ara1",
+   "file": "0001TufaylGhanawi.Diwan.ShamAY0037934-ara1",
+   "edition": "",
+   "words": 3884
+  }
+ ],
+ "0001ZuhayrIbnAbiSulma.Diwan.JK007516": [
+  {
+   "version": "0001ZuhayrIbnAbiSulma.Diwan.ShamAY0037933",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001ZuhayrIbnAbiSulma/0001ZuhayrIbnAbiSulma.Diwan/0001ZuhayrIbnAbiSulma.Diwan.ShamAY0037933-ara1",
+   "file": "0001ZuhayrIbnAbiSulma.Diwan.ShamAY0037933-ara1",
+   "edition": "",
+   "words": 4431
+  }
+ ],
+ "0005Hadira.Diwan.JK007504": [
+  {
+   "version": "0005Hadira.Diwan.ShamAY0037847",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0005Hadira/0005Hadira.Diwan/0005Hadira.Diwan.ShamAY0037847-ara1",
+   "file": "0005Hadira.Diwan.ShamAY0037847-ara1",
+   "edition": "",
+   "words": 864
+  }
+ ],
+ "0011CamirIbnTufayl.Diwan.JK007520": [
+  {
+   "version": "0011CamirIbnTufayl.Diwan.Sham19Y0149871",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.Sham19Y0149871-ara1",
+   "file": "0011CamirIbnTufayl.Diwan.Sham19Y0149871-ara1",
+   "edition": "1399 ه - 1979 م :: دار صادر - بيروت",
+   "words": 4283
+  }
+ ],
+ "0021CamrZubaydi.Diwan.JK007536": [
+  {
+   "version": "0021CamrZubaydi.Diwan.ShamAY0037905",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0021CamrZubaydi/0021CamrZubaydi.Diwan/0021CamrZubaydi.Diwan.ShamAY0037905-ara1",
+   "file": "0021CamrZubaydi.Diwan.ShamAY0037905-ara1",
+   "edition": "",
+   "words": 890
+  }
+ ],
+ "0022ShammakhIbnDirar.Diwan.JK007533": [
+  {
+   "version": "0022ShammakhIbnDirar.Diwan.ShamAY0037892",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0022ShammakhIbnDirar/0022ShammakhIbnDirar.Diwan/0022ShammakhIbnDirar.Diwan.ShamAY0037892-ara1",
+   "file": "0022ShammakhIbnDirar.Diwan.ShamAY0037892-ara1",
+   "edition": "",
+   "words": 5414
+  }
+ ],
+ "0024TumadirBinCamrKhansa.Diwan.JK007532": [
+  {
+   "version": "0024TumadirBinCamrKhansa.Diwan.ShamAY0037828",
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0024TumadirBinCamrKhansa/0024TumadirBinCamrKhansa.Diwan/0024TumadirBinCamrKhansa.Diwan.ShamAY0037828-ara1",
+   "file": "0024TumadirBinCamrKhansa.Diwan.ShamAY0037828-ara1",
+   "edition": "",
+   "words": 8368
+  }
+ ],
+ "0026KacbIbnZuhayr.Diwan.JK007537": [
+  {
+   "version": "0026KacbIbnZuhayr.Diwan.ShamAY0037833",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0026KacbIbnZuhayr/0026KacbIbnZuhayr.Diwan/0026KacbIbnZuhayr.Diwan.ShamAY0037833-ara1",
+   "file": "0026KacbIbnZuhayr.Diwan.ShamAY0037833-ara1",
+   "edition": "",
+   "words": 6211
+  }
+ ],
+ "0030CurwaIbnHizam.Diwan.JK007555": [
+  {
+   "version": "0030CurwaIbnHizam.Diwan.ShamAY0037960",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0030CurwaIbnHizam/0030CurwaIbnHizam.Diwan/0030CurwaIbnHizam.Diwan.ShamAY0037960-ara1",
+   "file": "0030CurwaIbnHizam.Diwan.ShamAY0037960-ara1",
+   "edition": "",
+   "words": 1738
+  }
+ ],
+ "0037IbnMuqbil.Diwan.JK007530": [
+  {
+   "version": "0037IbnMuqbil.Diwan.ShamAY0037879",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0037IbnMuqbil/0037IbnMuqbil.Diwan/0037IbnMuqbil.Diwan.ShamAY0037879-ara1",
+   "file": "0037IbnMuqbil.Diwan.ShamAY0037879-ara1",
+   "edition": "",
+   "words": 12817
+  }
+ ],
+ "0040CaliIbnAbiTalib.Diwan.JK007540": [
+  {
+   "version": "0040CaliIbnAbiTalib.Diwan.ShamAY0037911",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0040CaliIbnAbiTalib/0040CaliIbnAbiTalib.Diwan/0040CaliIbnAbiTalib.Diwan.ShamAY0037911-ara1",
+   "file": "0040CaliIbnAbiTalib.Diwan.ShamAY0037911-ara1",
+   "edition": "",
+   "words": 7821
+  }
+ ],
+ "0041LabidIbnRabica.Diwan.JK007538": [
+  {
+   "version": "0041LabidIbnRabica.Diwan.Shamela0035077",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0041LabidIbnRabica/0041LabidIbnRabica.Diwan/0041LabidIbnRabica.Diwan.Shamela0035077-ara1",
+   "file": "0041LabidIbnRabica.Diwan.Shamela0035077-ara1",
+   "edition": "دار المعرفة",
+   "words": 13535
+  }
+ ],
+ "0045JarwalIbnAwsHutaya.Diwan.JK007531": [
+  {
+   "version": "0045JarwalIbnAwsHutaya.Diwan.ShamAY0037850",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0045JarwalIbnAwsHutaya/0045JarwalIbnAwsHutaya.Diwan/0045JarwalIbnAwsHutaya.Diwan.ShamAY0037850-ara1",
+   "file": "0045JarwalIbnAwsHutaya.Diwan.ShamAY0037850-ara1",
+   "edition": "",
+   "words": 9052
+  }
+ ],
+ "0050KhirniqBintBadr.Diwan.JK007506": [
+  {
+   "version": "0050KhirniqBintBadr.Diwan.ShamAY0037827",
+   "repo": "OpenITI/0050AH",
+   "commit": "13b275a97471b71cd8e2d5396599e995cc49064b",
+   "path": "data/0050KhirniqBintBadr/0050KhirniqBintBadr.Diwan/0050KhirniqBintBadr.Diwan.ShamAY0037827-ara1",
+   "file": "0050KhirniqBintBadr.Diwan.ShamAY0037827-ara1",
+   "edition": "",
+   "words": 551
+  }
+ ],
+ "0054HassanIbnThabit.Diwan.JK007534": [
+  {
+   "version": "0054HassanIbnThabit.Diwan.ShamAY0037912",
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0054HassanIbnThabit/0054HassanIbnThabit.Diwan/0054HassanIbnThabit.Diwan.ShamAY0037912-ara1",
+   "file": "0054HassanIbnThabit.Diwan.ShamAY0037912-ara1",
+   "edition": "",
+   "words": 20489
+  }
+ ],
+ "0060MucawiyaIbnAbiSufyan.Diwan.JK007541": [
+  {
+   "version": "0060MucawiyaIbnAbiSufyan.Diwan.Sham19Y0149482",
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0060MucawiyaIbnAbiSufyan/0060MucawiyaIbnAbiSufyan.Diwan/0060MucawiyaIbnAbiSufyan.Diwan.Sham19Y0149482-ara1",
+   "file": "0060MucawiyaIbnAbiSufyan.Diwan.Sham19Y0149482-ara1",
+   "edition": "الأولى، 1996 م :: دار صادر - بيروت",
+   "words": 2961
+  }
+ ],
+ "0068QaysIbnDharihLubna.Diwan.JK007557": [
+  {
+   "version": "0068QaysIbnDharihLubna.Diwan.ShamAY0037908",
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0068QaysIbnDharihLubna/0068QaysIbnDharihLubna.Diwan/0068QaysIbnDharihLubna.Diwan.ShamAY0037908-ara1",
+   "file": "0068QaysIbnDharihLubna.Diwan.ShamAY0037908-ara1",
+   "edition": "",
+   "words": 4009
+  }
+ ],
+ "0068QaysMajnunLayla.Diwan.JK007560": [
+  {
+   "version": "0068QaysMajnunLayla.Diwan.ShamAY0037853",
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0068QaysMajnunLayla/0068QaysMajnunLayla.Diwan/0068QaysMajnunLayla.Diwan.ShamAY0037853-ara1",
+   "file": "0068QaysMajnunLayla.Diwan.ShamAY0037853-ara1",
+   "edition": "",
+   "words": 7919
+  }
+ ],
+ "0080LaylaAkhyaliyya.Diwan.JK007559": [
+  {
+   "version": "0080LaylaAkhyaliyya.Diwan.Sham19Y0149874",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.Sham19Y0149874-ara1",
+   "file": "0080LaylaAkhyaliyya.Diwan.Sham19Y0149874-ara1",
+   "edition": "وزارة الثقافة والإرشاد - مديرية الثقافة العامة، العراق",
+   "words": 3579
+  },
+  {
+   "version": "0080LaylaAkhyaliyya.Diwan.ShamAY0037836",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0080LaylaAkhyaliyya/0080LaylaAkhyaliyya.Diwan/0080LaylaAkhyaliyya.Diwan.ShamAY0037836-ara1",
+   "file": "0080LaylaAkhyaliyya.Diwan.ShamAY0037836-ara1",
+   "edition": "",
+   "words": 2803
+  }
+ ],
+ "0080UqayshirAsadi.Diwan.JK007539": [
+  {
+   "version": "0080UqayshirAsadi.Diwan.ShamAY0037940",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0080UqayshirAsadi/0080UqayshirAsadi.Diwan/0080UqayshirAsadi.Diwan.ShamAY0037940-ara1",
+   "file": "0080UqayshirAsadi.Diwan.ShamAY0037940-ara1",
+   "edition": "",
+   "words": 1937
+  }
+ ],
+ "0082JamilButhayna.Diwan.JK007550": [
+  {
+   "version": "0082JamilButhayna.Diwan.ShamAY0037931",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0082JamilButhayna/0082JamilButhayna.Diwan/0082JamilButhayna.Diwan.ShamAY0037931-ara1",
+   "file": "0082JamilButhayna.Diwan.ShamAY0037931-ara1",
+   "edition": "",
+   "words": 7590
+  }
+ ],
+ "0090AkhtalShacir.Diwan.JK007544": [
+  {
+   "version": "0090AkhtalShacir.Diwan.ShamAY0037927",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0090AkhtalShacir/0090AkhtalShacir.Diwan/0090AkhtalShacir.Diwan.ShamAY0037927-ara1",
+   "file": "0090AkhtalShacir.Diwan.ShamAY0037927-ara1",
+   "edition": "",
+   "words": 21976
+  }
+ ],
+ "0090RaciNumayriShacir.Diwan.JK007545": [
+  {
+   "version": "0090RaciNumayriShacir.Diwan.ShamAY0037882",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0090RaciNumayriShacir/0090RaciNumayriShacir.Diwan/0090RaciNumayriShacir.Diwan.ShamAY0037882-ara1",
+   "file": "0090RaciNumayriShacir.Diwan.ShamAY0037882-ara1",
+   "edition": "",
+   "words": 13524
+  }
+ ],
+ "0090WaddahYaman.Diwan.JK007562": [
+  {
+   "version": "0090WaddahYaman.Diwan.ShamAY0037963",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0090WaddahYaman/0090WaddahYaman.Diwan/0090WaddahYaman.Diwan.ShamAY0037963-ara1",
+   "file": "0090WaddahYaman.Diwan.ShamAY0037963-ara1",
+   "edition": "",
+   "words": 2571
+  }
+ ],
+ "0093IbnAbiRabica.Diwan.JK007556": [
+  {
+   "version": "0093IbnAbiRabica.Diwan.ShamAY0037902",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0093IbnAbiRabica/0093IbnAbiRabica.Diwan/0093IbnAbiRabica.Diwan.ShamAY0037902-ara1",
+   "file": "0093IbnAbiRabica.Diwan.ShamAY0037902-ara1",
+   "edition": "",
+   "words": 37097
+  }
+ ],
+ "0095CadiIbnRiqac.Diwan.JK007553": [
+  {
+   "version": "0095CadiIbnRiqac.Diwan.ShamAY0037957",
+   "repo": "OpenITI/0100AH",
+   "commit": "f4686f48aca8e2a0c7f6cda46d165726f8f033a7",
+   "path": "data/0095CadiIbnRiqac/0095CadiIbnRiqac.Diwan/0095CadiIbnRiqac.Diwan.ShamAY0037957-ara1",
+   "file": "0095CadiIbnRiqac.Diwan.ShamAY0037957-ara1",
+   "edition": "",
+   "words": 3183
+  }
+ ],
+ "0105AhwasAnsari.Diwan.JK007543": [
+  {
+   "version": "0105AhwasAnsari.Diwan.ShamAY0037939",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0105AhwasAnsari/0105AhwasAnsari.Diwan/0105AhwasAnsari.Diwan.ShamAY0037939-ara1",
+   "file": "0105AhwasAnsari.Diwan.ShamAY0037939-ara1",
+   "edition": "",
+   "words": 8470
+  }
+ ],
+ "0105KuthayyirCazza.Diwan.JK007558": [
+  {
+   "version": "0105KuthayyirCazza.Diwan.ShamAY0037909",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0105KuthayyirCazza/0105KuthayyirCazza.Diwan/0105KuthayyirCazza.Diwan.ShamAY0037909-ara1",
+   "file": "0105KuthayyirCazza.Diwan.ShamAY0037909-ara1",
+   "edition": "",
+   "words": 17912
+  }
+ ],
+ "0110Farazdaq.Diwan.JK007547": [
+  {
+   "version": "0110Farazdaq.Diwan.ShamAY0037829",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0110Farazdaq/0110Farazdaq.Diwan/0110Farazdaq.Diwan.ShamAY0037829-ara1",
+   "file": "0110Farazdaq.Diwan.ShamAY0037829-ara1",
+   "edition": "",
+   "words": 6400
+  }
+ ],
+ "0110JarirShacir.Diwan.JK007549": [
+  {
+   "version": "0110JarirShacir.Diwan.Sham19Y0133412",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.Sham19Y0133412-ara1",
+   "file": "0110JarirShacir.Diwan.Sham19Y0133412-ara1",
+   "edition": "د. نعمان محمد أمين طه :: الثالثة :: دار المعارف، القاهرة - مصر",
+   "words": 114879
+  },
+  {
+   "version": "0110JarirShacir.Diwan.ShamAY0037926",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.ShamAY0037926-ara1",
+   "file": "0110JarirShacir.Diwan.ShamAY0037926-ara1",
+   "edition": "",
+   "words": 51257
+  }
+ ],
+ "0117DhuRumma.Diwan.JK007551": [
+  {
+   "version": "0117DhuRumma.Diwan.ShamAY0037932",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0117DhuRumma/0117DhuRumma.Diwan/0117DhuRumma.Diwan.ShamAY0037932-ara1",
+   "file": "0117DhuRumma.Diwan.ShamAY0037932-ara1",
+   "edition": "",
+   "words": 26827
+  }
+ ],
+ "0125NabighaShaybani.Diwan.JK007548": [
+  {
+   "version": "0125NabighaShaybani.Diwan.ShamAY0037897",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0125NabighaShaybani/0125NabighaShaybani.Diwan/0125NabighaShaybani.Diwan.ShamAY0037897-ara1",
+   "file": "0125NabighaShaybani.Diwan.ShamAY0037897-ara1",
+   "edition": "",
+   "words": 10933
+  }
+ ],
+ "0125Tirimmah.Diwan.JK007546": [
+  {
+   "version": "0125Tirimmah.Diwan.ShamAY0037894",
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0125Tirimmah/0125Tirimmah.Diwan/0125Tirimmah.Diwan.ShamAY0037894-ara1",
+   "file": "0125Tirimmah.Diwan.ShamAY0037894-ara1",
+   "edition": "",
+   "words": 12526
+  }
+ ],
+ "0130CurwaIbnUdhayna.Diwan.JK007554": [
+  {
+   "version": "0130CurwaIbnUdhayna.Diwan.ShamAY0037958",
+   "repo": "OpenITI/0150AH",
+   "commit": "f9a52b5bbc3a65673fc73fb32331e7f33811c480",
+   "path": "data/0130CurwaIbnUdhayna/0130CurwaIbnUdhayna.Diwan/0130CurwaIbnUdhayna.Diwan.ShamAY0037958-ara1",
+   "file": "0130CurwaIbnUdhayna.Diwan.ShamAY0037958-ara1",
+   "edition": "",
+   "words": 6828
+  }
+ ],
+ "0130IbnBashirKhariji.Diwan.JK007627": [
+  {
+   "version": "0130IbnBashirKhariji.Diwan.ShamAY0037855",
+   "repo": "OpenITI/0150AH",
+   "commit": "f9a52b5bbc3a65673fc73fb32331e7f33811c480",
+   "path": "data/0130IbnBashirKhariji/0130IbnBashirKhariji.Diwan/0130IbnBashirKhariji.Diwan.ShamAY0037855-ara1",
+   "file": "0130IbnBashirKhariji.Diwan.ShamAY0037855-ara1",
+   "edition": "",
+   "words": 2977
+  }
+ ],
+ "0167BashsharIbnBurdShacir.Diwan.JK007613": [
+  {
+   "version": "0167BashsharIbnBurdShacir.Diwan.ShamAY0037930",
+   "repo": "OpenITI/0175AH",
+   "commit": "05dc25c7100ec8f34099c1e6d21bb2c382b8bfcd",
+   "path": "data/0167BashsharIbnBurdShacir/0167BashsharIbnBurdShacir.Diwan/0167BashsharIbnBurdShacir.Diwan.ShamAY0037930-ara1",
+   "file": "0167BashsharIbnBurdShacir.Diwan.ShamAY0037930-ara1",
+   "edition": "",
+   "words": 67810
+  }
+ ],
+ "0180AbuShamaqmaq.Diwan.JK007542": [
+  {
+   "version": "0180AbuShamaqmaq.Diwan.ShamAY0037964",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0180AbuShamaqmaq/0180AbuShamaqmaq.Diwan/0180AbuShamaqmaq.Diwan.ShamAY0037964-ara1",
+   "file": "0180AbuShamaqmaq.Diwan.ShamAY0037964-ara1",
+   "edition": "",
+   "words": 2152
+  }
+ ],
+ "0181IbnMubarak.Diwan.JK007552": [
+  {
+   "version": "0181IbnMubarak.Diwan.ShamAY0037918",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.ShamAY0037918-ara1",
+   "file": "0181IbnMubarak.Diwan.ShamAY0037918-ara1",
+   "edition": "",
+   "words": 1128
+  },
+  {
+   "version": "0181IbnMubarak.Diwan.ShamAY0037919",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.ShamAY0037919-ara1",
+   "file": "0181IbnMubarak.Diwan.ShamAY0037919-ara1",
+   "edition": "سعد كريم الفقي",
+   "words": 7748
+  }
+ ],
+ "0182MarwanIbnAbiHafsa.Diwan.JK007561": [
+  {
+   "version": "0182MarwanIbnAbiHafsa.Diwan.ShamAY0037859",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0182MarwanIbnAbiHafsa/0182MarwanIbnAbiHafsa.Diwan/0182MarwanIbnAbiHafsa.Diwan.ShamAY0037859-ara1",
+   "file": "0182MarwanIbnAbiHafsa.Diwan.ShamAY0037859-ara1",
+   "edition": "",
+   "words": 5735
+  }
+ ],
+ "0192IbnAhnaf.Diwan.JK007582": [
+  {
+   "version": "0192IbnAhnaf.Diwan.ShamAY0037818",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0192IbnAhnaf/0192IbnAhnaf.Diwan/0192IbnAhnaf.Diwan.ShamAY0037818-ara1",
+   "file": "0192IbnAhnaf.Diwan.ShamAY0037818-ara1",
+   "edition": "",
+   "words": 15439
+  }
+ ],
+ "0198AbuNuwasShacir.Diwan.JK007586": [
+  {
+   "version": "0198AbuNuwasShacir.Diwan.JK007604",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.JK007604-ara1",
+   "file": "0198AbuNuwasShacir.Diwan.JK007604-ara1",
+   "edition": "",
+   "words": 62707
+  },
+  {
+   "version": "0198AbuNuwasShacir.Diwan.ShamAY0037825",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.ShamAY0037825-ara1",
+   "file": "0198AbuNuwasShacir.Diwan.ShamAY0037825-ara1",
+   "edition": "",
+   "words": 8727
+  },
+  {
+   "version": "0198AbuNuwasShacir.Diwan.ShamAY0037852",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.ShamAY0037852-ara1",
+   "file": "0198AbuNuwasShacir.Diwan.ShamAY0037852-ara1",
+   "edition": "",
+   "words": 56076
+  }
+ ],
+ "0198RabicaRaqqi.Diwan.JK007617": [
+  {
+   "version": "0198RabicaRaqqi.Diwan.ShamAY0037920",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0198RabicaRaqqi/0198RabicaRaqqi.Diwan/0198RabicaRaqqi.Diwan.ShamAY0037920-ara1",
+   "file": "0198RabicaRaqqi.Diwan.ShamAY0037920-ara1",
+   "edition": "",
+   "words": 2504
+  }
+ ],
+ "0200AbuShis.Diwan.JK007578": [
+  {
+   "version": "0200AbuShis.Diwan.ShamAY0037814",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0200AbuShis/0200AbuShis.Diwan/0200AbuShis.Diwan.ShamAY0037814-ara1",
+   "file": "0200AbuShis.Diwan.ShamAY0037814-ara1",
+   "edition": "",
+   "words": 3878
+  }
+ ],
+ "0204Shafici.Diwan.JK007599": [
+  {
+   "version": "0204Shafici.Diwan.ShamAY0037916",
+   "repo": "OpenITI/0225AH",
+   "commit": "07def6018dda1882bb0029a256d624d5eff97be3",
+   "path": "data/0204Shafici/0204Shafici.Diwan/0204Shafici.Diwan.ShamAY0037916-ara1",
+   "file": "0204Shafici.Diwan.ShamAY0037916-ara1",
+   "edition": "",
+   "words": 4343
+  },
+  {
+   "version": "0204Shafici.Diwan.ShamAY0037917",
+   "repo": "OpenITI/0225AH",
+   "commit": "07def6018dda1882bb0029a256d624d5eff97be3",
+   "path": "data/0204Shafici/0204Shafici.Diwan/0204Shafici.Diwan.ShamAY0037917-ara1",
+   "file": "0204Shafici.Diwan.ShamAY0037917-ara1",
+   "edition": "",
+   "words": 4438
+  }
+ ],
+ "0210CulayyaBintMahdi.Diwan.JK007624": [
+  {
+   "version": "0210CulayyaBintMahdi.Diwan.ShamAY0037900",
+   "repo": "OpenITI/0225AH",
+   "commit": "07def6018dda1882bb0029a256d624d5eff97be3",
+   "path": "data/0210CulayyaBintMahdi/0210CulayyaBintMahdi.Diwan/0210CulayyaBintMahdi.Diwan.ShamAY0037900-ara1",
+   "file": "0210CulayyaBintMahdi.Diwan.ShamAY0037900-ara1",
+   "edition": "",
+   "words": 2602
+  }
+ ],
+ "0211AbuCatahiya.Diwan.JK007579": [
+  {
+   "version": "0211AbuCatahiya.Diwan.ShamAY0037815",
+   "repo": "OpenITI/0225AH",
+   "commit": "07def6018dda1882bb0029a256d624d5eff97be3",
+   "path": "data/0211AbuCatahiya/0211AbuCatahiya.Diwan/0211AbuCatahiya.Diwan.ShamAY0037815-ara1",
+   "file": "0211AbuCatahiya.Diwan.ShamAY0037815-ara1",
+   "edition": "",
+   "words": 12200
+  }
+ ],
+ "0213IbnJabalaShacir.Diwan.JK007622": [
+  {
+   "version": "0213IbnJabalaShacir.Diwan.ShamAY0037898",
+   "repo": "OpenITI/0225AH",
+   "commit": "07def6018dda1882bb0029a256d624d5eff97be3",
+   "path": "data/0213IbnJabalaShacir/0213IbnJabalaShacir.Diwan/0213IbnJabalaShacir.Diwan.ShamAY0037898-ara1",
+   "file": "0213IbnJabalaShacir.Diwan.ShamAY0037898-ara1",
+   "edition": "",
+   "words": 692
+  }
+ ],
+ "0215IbnHazimBahili.Diwan.JK007628": [
+  {
+   "version": "0215IbnHazimBahili.Diwan.ShamAY0037856",
+   "repo": "OpenITI/0225AH",
+   "commit": "07def6018dda1882bb0029a256d624d5eff97be3",
+   "path": "data/0215IbnHazimBahili/0215IbnHazimBahili.Diwan/0215IbnHazimBahili.Diwan.ShamAY0037856-ara1",
+   "file": "0215IbnHazimBahili.Diwan.ShamAY0037856-ara1",
+   "edition": "",
+   "words": 3695
+  }
+ ],
+ "0231AbuTamam.Diwan.JK007583": [
+  {
+   "version": "0231AbuTamam.Diwan.ShamAY0037821",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0231AbuTamam/0231AbuTamam.Diwan/0231AbuTamam.Diwan.ShamAY0037821-ara1",
+   "file": "0231AbuTamam.Diwan.ShamAY0037821-ara1",
+   "edition": "",
+   "words": 67218
+  }
+ ],
+ "0235DikJinn.Diwan.JK007616": [
+  {
+   "version": "0235DikJinn.Diwan.ShamAY0037948",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0235DikJinn/0235DikJinn.Diwan/0235DikJinn.Diwan.ShamAY0037948-ara1",
+   "file": "0235DikJinn.Diwan.ShamAY0037948-ara1",
+   "edition": "",
+   "words": 7527
+  }
+ ],
+ "0240CabdSamadIbnMucadhdhal.Diwan.JK007619": [
+  {
+   "version": "0240CabdSamadIbnMucadhdhal.Diwan.ShamAY0037953",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0240CabdSamadIbnMucadhdhal/0240CabdSamadIbnMucadhdhal.Diwan/0240CabdSamadIbnMucadhdhal.Diwan.ShamAY0037953-ara1",
+   "file": "0240CabdSamadIbnMucadhdhal.Diwan.ShamAY0037953-ara1",
+   "edition": "",
+   "words": 6584
+  }
+ ],
+ "0246DicbilKhuzaci.Diwan.JK007615": [
+  {
+   "version": "0246DicbilKhuzaci.Diwan.ShamAY0037947",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0246DicbilKhuzaci/0246DicbilKhuzaci.Diwan/0246DicbilKhuzaci.Diwan.ShamAY0037947-ara1",
+   "file": "0246DicbilKhuzaci.Diwan.ShamAY0037947-ara1",
+   "edition": "",
+   "words": 10813
+  }
+ ],
+ "0283IbnRumi.Diwan.JK007589": [
+  {
+   "version": "0283IbnRumi.Diwan.ShamAY0037838",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0283IbnRumi/0283IbnRumi.Diwan/0283IbnRumi.Diwan.ShamAY0037838-ara1",
+   "file": "0283IbnRumi.Diwan.ShamAY0037838-ara1",
+   "edition": "",
+   "words": 360117
+  }
+ ],
+ "0284Buhturi.Diwan.JK007601": [
+  {
+   "version": "0284Buhturi.Diwan.ShamAY0037844",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0284Buhturi/0284Buhturi.Diwan/0284Buhturi.Diwan.ShamAY0037844-ara1",
+   "file": "0284Buhturi.Diwan.ShamAY0037844-ara1",
+   "edition": "",
+   "words": 12441
+  }
+ ],
+ "0296IbnMuctazz.Diwan.JK007592": [
+  {
+   "version": "0296IbnMuctazz.Diwan.ShamAY0037841",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0296IbnMuctazz/0296IbnMuctazz.Diwan/0296IbnMuctazz.Diwan.ShamAY0037841-ara1",
+   "file": "0296IbnMuctazz.Diwan.ShamAY0037841-ara1",
+   "edition": "",
+   "words": 44174
+  }
+ ],
+ "0321IbnDuraydAzdi.Diwan.JK007595": [
+  {
+   "version": "0321IbnDuraydAzdi.Diwan.ShamAY0037867",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.Diwan/0321IbnDuraydAzdi.Diwan.ShamAY0037867-ara1",
+   "file": "0321IbnDuraydAzdi.Diwan.ShamAY0037867-ara1",
+   "edition": "",
+   "words": 8572
+  },
+  {
+   "version": "0321IbnDuraydAzdi.Diwan.ShamIbadiyya0000652",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.Diwan/0321IbnDuraydAzdi.Diwan.ShamIbadiyya0000652-ara1",
+   "file": "0321IbnDuraydAzdi.Diwan.ShamIbadiyya0000652-ara1",
+   "edition": "",
+   "words": 9264
+  }
+ ],
+ "0328IbnCabdRabbih.Diwan.JK007571": [
+  {
+   "version": "0328IbnCabdRabbih.Diwan.ShamAY0037874",
+   "repo": "OpenITI/0350AH",
+   "commit": "cb02146e194af22c78031b7cf90abfabaf02d1a9",
+   "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.Diwan/0328IbnCabdRabbih.Diwan.ShamAY0037874-ara1",
+   "file": "0328IbnCabdRabbih.Diwan.ShamAY0037874-ara1",
+   "edition": "",
+   "words": 17285
+  }
+ ],
+ "0354Mutanabbi.Diwan.JK007610": [
+  {
+   "version": "0354Mutanabbi.Diwan.ShamAY0037830",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0354Mutanabbi/0354Mutanabbi.Diwan/0354Mutanabbi.Diwan.ShamAY0037830-ara1",
+   "file": "0354Mutanabbi.Diwan.ShamAY0037830-ara1",
+   "edition": "",
+   "words": 8483
+  }
+ ],
+ "0357AbuFirasHamdani.Diwan.JK007584": [
+  {
+   "version": "0357AbuFirasHamdani.Diwan.ShamAY0037823",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0357AbuFirasHamdani/0357AbuFirasHamdani.Diwan/0357AbuFirasHamdani.Diwan.ShamAY0037823-ara1",
+   "file": "0357AbuFirasHamdani.Diwan.ShamAY0037823-ara1",
+   "edition": "",
+   "words": 23552
+  }
+ ],
+ "0360KushajimShacir.Diwan.JK007626": [
+  {
+   "version": "0360KushajimShacir.Diwan.ShamAY0037962",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0360KushajimShacir/0360KushajimShacir.Diwan/0360KushajimShacir.Diwan.ShamAY0037962-ara1",
+   "file": "0360KushajimShacir.Diwan.ShamAY0037962-ara1",
+   "edition": "",
+   "words": 26252
+  }
+ ],
+ "0362IbnHaniAndalusi.Diwan.JK007572": [
+  {
+   "version": "0362IbnHaniAndalusi.Diwan.ShamAY0037881",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0362IbnHaniAndalusi/0362IbnHaniAndalusi.Diwan/0362IbnHaniAndalusi.Diwan.ShamAY0037881-ara1",
+   "file": "0362IbnHaniAndalusi.Diwan.ShamAY0037881-ara1",
+   "edition": "",
+   "words": 33946
+  }
+ ],
+ "0362SariRaffa.Diwan.JK007606": [
+  {
+   "version": "0362SariRaffa.Diwan.ShamAY0037885",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0362SariRaffa/0362SariRaffa.Diwan/0362SariRaffa.Diwan.ShamAY0037885-ara1",
+   "file": "0362SariRaffa.Diwan.ShamAY0037885-ara1",
+   "edition": "",
+   "words": 62889
+  }
+ ],
+ "0385WaWaDimashqi.Diwan.JK007611": [
+  {
+   "version": "0385WaWaDimashqi.Diwan.ShamAY0037832",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0385WaWaDimashqi/0385WaWaDimashqi.Diwan/0385WaWaDimashqi.Diwan.ShamAY0037832-ara1",
+   "file": "0385WaWaDimashqi.Diwan.ShamAY0037832-ara1",
+   "edition": "",
+   "words": 15728
+  }
+ ],
+ "0398BadicZamanHamadhani.Diwan.JK007612": [
+  {
+   "version": "0398BadicZamanHamadhani.Diwan.ShamAY0037929",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0398BadicZamanHamadhani/0398BadicZamanHamadhani.Diwan/0398BadicZamanHamadhani.Diwan.ShamAY0037929-ara1",
+   "file": "0398BadicZamanHamadhani.Diwan.ShamAY0037929-ara1",
+   "edition": "",
+   "words": 13290
+  }
+ ],
+ "0406SharifRadi.Diwan.JK007608": [
+  {
+   "version": "0406SharifRadi.Diwan.Masaha003399Vols",
+   "repo": "OpenITI/0425AH",
+   "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+   "path": "data/0406SharifRadi/0406SharifRadi.Diwan/0406SharifRadi.Diwan.Masaha003399Vols-ara1",
+   "file": "0406SharifRadi.Diwan.Masaha003399Vols-ara1",
+   "edition": "دار الجيل",
+   "words": 199500
+  },
+  {
+   "version": "0406SharifRadi.Diwan.ShamAY0037890",
+   "repo": "OpenITI/0425AH",
+   "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+   "path": "data/0406SharifRadi/0406SharifRadi.Diwan/0406SharifRadi.Diwan.ShamAY0037890-ara1",
+   "file": "0406SharifRadi.Diwan.ShamAY0037890-ara1",
+   "edition": "",
+   "words": 147288
+  }
+ ],
+ "0416CaliIbnMuhammadTihami.Diwan.JK007623": [
+  {
+   "version": "0416CaliIbnMuhammadTihami.Diwan.ShamAY0037899",
+   "repo": "OpenITI/0425AH",
+   "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+   "path": "data/0416CaliIbnMuhammadTihami/0416CaliIbnMuhammadTihami.Diwan/0416CaliIbnMuhammadTihami.Diwan.ShamAY0037899-ara1",
+   "file": "0416CaliIbnMuhammadTihami.Diwan.ShamAY0037899-ara1",
+   "edition": "",
+   "words": 27223
+  }
+ ],
+ "0421IbnDarrajQastali.Diwan.JK007566": [
+  {
+   "version": "0421IbnDarrajQastali.Diwan.ShamAY0037866",
+   "repo": "OpenITI/0425AH",
+   "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+   "path": "data/0421IbnDarrajQastali/0421IbnDarrajQastali.Diwan/0421IbnDarrajQastali.Diwan.ShamAY0037866-ara1",
+   "file": "0421IbnDarrajQastali.Diwan.ShamAY0037866-ara1",
+   "edition": "",
+   "words": 58785
+  }
+ ],
+ "0426IbnShuhaydAshjaci.Diwan.JK007570": [
+  {
+   "version": "0426IbnShuhaydAshjaci.Diwan.ShamAY0037873",
+   "repo": "OpenITI/0450AH",
+   "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+   "path": "data/0426IbnShuhaydAshjaci/0426IbnShuhaydAshjaci.Diwan/0426IbnShuhaydAshjaci.Diwan.ShamAY0037873-ara1",
+   "file": "0426IbnShuhaydAshjaci.Diwan.ShamAY0037873-ara1",
+   "edition": "",
+   "words": 8024
+  }
+ ],
+ "0428MihyarDaylami.Diwan.JK007630": [
+  {
+   "version": "0428MihyarDaylami.Diwan.ShamAY0037863",
+   "repo": "OpenITI/0450AH",
+   "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+   "path": "data/0428MihyarDaylami/0428MihyarDaylami.Diwan/0428MihyarDaylami.Diwan.ShamAY0037863-ara1",
+   "file": "0428MihyarDaylami.Diwan.ShamAY0037863-ara1",
+   "edition": "",
+   "words": 204833
+  }
+ ],
+ "0429AbuMansurThacalibi.Diwan.JK007585": [
+  {
+   "version": "0429AbuMansurThacalibi.Diwan.ShamAY0037824",
+   "repo": "OpenITI/0450AH",
+   "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+   "path": "data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.Diwan/0429AbuMansurThacalibi.Diwan.ShamAY0037824-ara1",
+   "file": "0429AbuMansurThacalibi.Diwan.ShamAY0037824-ara1",
+   "edition": "",
+   "words": 4137
+  }
+ ],
+ "0436AbuFadlMikali.Diwan.JK007581": [
+  {
+   "version": "0436AbuFadlMikali.Diwan.ShamAY0037817",
+   "repo": "OpenITI/0450AH",
+   "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+   "path": "data/0436AbuFadlMikali/0436AbuFadlMikali.Diwan/0436AbuFadlMikali.Diwan.ShamAY0037817-ara1",
+   "file": "0436AbuFadlMikali.Diwan.ShamAY0037817-ara1",
+   "edition": "",
+   "words": 5730
+  }
+ ],
+ "0449AbuCalaMacarri.Diwan.JK007580": [
+  {
+   "version": "0449AbuCalaMacarri.Diwan.ShamAY0037816",
+   "repo": "OpenITI/0450AH",
+   "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+   "path": "data/0449AbuCalaMacarri/0449AbuCalaMacarri.Diwan/0449AbuCalaMacarri.Diwan.ShamAY0037816-ara1",
+   "file": "0449AbuCalaMacarri.Diwan.ShamAY0037816-ara1",
+   "edition": "",
+   "words": 108772
+  }
+ ],
+ "0460AbuIshaqIlbiri.Diwan.JK000032": [
+  {
+   "version": "0460AbuIshaqIlbiri.Diwan.JK007563",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0460AbuIshaqIlbiri/0460AbuIshaqIlbiri.Diwan/0460AbuIshaqIlbiri.Diwan.JK007563-ara1",
+   "file": "0460AbuIshaqIlbiri.Diwan.JK007563-ara1",
+   "edition": "",
+   "words": 7810
+  },
+  {
+   "version": "0460AbuIshaqIlbiri.Diwan.Shamela0006869",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0460AbuIshaqIlbiri/0460AbuIshaqIlbiri.Diwan/0460AbuIshaqIlbiri.Diwan.Shamela0006869-ara1",
+   "file": "0460AbuIshaqIlbiri.Diwan.Shamela0006869-ara1",
+   "edition": "د. محمد رضوان الداية :: دار قتيبة - دمشق",
+   "words": 7505
+  }
+ ],
+ "0463IbnRashiqQayrawani.Diwan.JK007596": [
+  {
+   "version": "0463IbnRashiqQayrawani.Diwan.ShamAY0037868",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0463IbnRashiqQayrawani/0463IbnRashiqQayrawani.Diwan/0463IbnRashiqQayrawani.Diwan.ShamAY0037868-ara1",
+   "file": "0463IbnRashiqQayrawani.Diwan.ShamAY0037868-ara1",
+   "edition": "",
+   "words": 4969
+  }
+ ],
+ "0463IbnZaydun.Diwan.JK007568": [
+  {
+   "version": "0463IbnZaydun.Diwan.ShamAY0037870",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0463IbnZaydun/0463IbnZaydun.Diwan/0463IbnZaydun.Diwan.ShamAY0037870-ara1",
+   "file": "0463IbnZaydun.Diwan.ShamAY0037870-ara1",
+   "edition": "",
+   "words": 22255
+  }
+ ],
+ "0466IbnSinanKhafaji.Diwan.JK007620": [
+  {
+   "version": "0466IbnSinanKhafaji.Diwan.ShamAY0037956",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.Diwan/0466IbnSinanKhafaji.Diwan.ShamAY0037956-ara1",
+   "file": "0466IbnSinanKhafaji.Diwan.ShamAY0037956-ara1",
+   "edition": "",
+   "words": 23455
+  }
+ ],
+ "0467IbnHasanBakharzi.Diwan.JK007600": [
+  {
+   "version": "0467IbnHasanBakharzi.Diwan.ShamAY0037843",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0467IbnHasanBakharzi/0467IbnHasanBakharzi.Diwan/0467IbnHasanBakharzi.Diwan.ShamAY0037843-ara1",
+   "file": "0467IbnHasanBakharzi.Diwan.ShamAY0037843-ara1",
+   "edition": "",
+   "words": 11186
+  }
+ ],
+ "0473IbnHayyus.Diwan.JK007594": [
+  {
+   "version": "0473IbnHayyus.Diwan.ShamAY0037864",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0473IbnHayyus/0473IbnHayyus.Diwan/0473IbnHayyus.Diwan.ShamAY0037864-ara1",
+   "file": "0473IbnHayyus.Diwan.ShamAY0037864-ara1",
+   "edition": "",
+   "words": 68721
+  }
+ ],
+ "0480IbnHaddadQaysi.Diwan.JK007573": [
+  {
+   "version": "0480IbnHaddadQaysi.Diwan.ShamAY0037849",
+   "repo": "OpenITI/0500AH",
+   "commit": "c79a6985c2f9fca4fe062106470509bf7f8d31c9",
+   "path": "data/0480IbnHaddadQaysi/0480IbnHaddadQaysi.Diwan/0480IbnHaddadQaysi.Diwan.ShamAY0037849-ara1",
+   "file": "0480IbnHaddadQaysi.Diwan.ShamAY0037849-ara1",
+   "edition": "",
+   "words": 5829
+  }
+ ],
+ "0507AbiwardiShacir.Diwan.JK007598": [
+  {
+   "version": "0507AbiwardiShacir.Diwan.ShamAY0037938",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0507AbiwardiShacir/0507AbiwardiShacir.Diwan/0507AbiwardiShacir.Diwan.ShamAY0037938-ara1",
+   "file": "0507AbiwardiShacir.Diwan.ShamAY0037938-ara1",
+   "edition": "",
+   "words": 59916
+  }
+ ],
+ "0517IbnKhayyatShacir.Diwan.JK007588": [
+  {
+   "version": "0517IbnKhayyatShacir.Diwan.Sham19Y0148537",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0517IbnKhayyatShacir/0517IbnKhayyatShacir.Diwan/0517IbnKhayyatShacir.Diwan.Sham19Y0148537-ara1",
+   "file": "0517IbnKhayyatShacir.Diwan.Sham19Y0148537-ara1",
+   "edition": "1377 هـ - 1958 هـ :: المجمع العلمي العربي بدمشق",
+   "words": 32416
+  },
+  {
+   "version": "0517IbnKhayyatShacir.Diwan.ShamAY0037837",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0517IbnKhayyatShacir/0517IbnKhayyatShacir.Diwan/0517IbnKhayyatShacir.Diwan.ShamAY0037837-ara1",
+   "file": "0517IbnKhayyatShacir.Diwan.ShamAY0037837-ara1",
+   "edition": "",
+   "words": 29960
+  }
+ ],
+ "0527IbnHamdis.Diwan.JK007576": [
+  {
+   "version": "0527IbnHamdis.Diwan.ShamAY0037952",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0527IbnHamdis/0527IbnHamdis.Diwan/0527IbnHamdis.Diwan.ShamAY0037952-ara1",
+   "file": "0527IbnHamdis.Diwan.ShamAY0037952-ara1",
+   "edition": "",
+   "words": 58381
+  }
+ ],
+ "0528IbnZaqqaqBalansi.Diwan.JK007564": [
+  {
+   "version": "0528IbnZaqqaqBalansi.Diwan.ShamAY0037839",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0528IbnZaqqaqBalansi/0528IbnZaqqaqBalansi.Diwan/0528IbnZaqqaqBalansi.Diwan.ShamAY0037839-ara1",
+   "file": "0528IbnZaqqaqBalansi.Diwan.ShamAY0037839-ara1",
+   "edition": "",
+   "words": 8897
+  }
+ ],
+ "0533IbnKhafajaShacir.Diwan.JK007565": [
+  {
+   "version": "0533IbnKhafajaShacir.Diwan.ShamAY0037865",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0533IbnKhafajaShacir/0533IbnKhafajaShacir.Diwan/0533IbnKhafajaShacir.Diwan.ShamAY0037865-ara1",
+   "file": "0533IbnKhafajaShacir.Diwan.ShamAY0037865-ara1",
+   "edition": "",
+   "words": 7191
+  }
+ ],
+ "0548IbnQaysaraniShacir.Diwan.JK007591": [
+  {
+   "version": "0548IbnQaysaraniShacir.Diwan.ShamAY0037840",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0548IbnQaysaraniShacir/0548IbnQaysaraniShacir.Diwan/0548IbnQaysaraniShacir.Diwan.ShamAY0037840-ara1",
+   "file": "0548IbnQaysaraniShacir.Diwan.ShamAY0037840-ara1",
+   "edition": "",
+   "words": 20498
+  }
+ ],
+ "0567CarqalaKalbi.Diwan.JK007621": [
+  {
+   "version": "0567CarqalaKalbi.Diwan.ShamAY0037935",
+   "repo": "OpenITI/0575AH",
+   "commit": "298735a175459386cc899ce0b8c3154d81dd9530",
+   "path": "data/0567CarqalaKalbi/0567CarqalaKalbi.Diwan/0567CarqalaKalbi.Diwan.ShamAY0037935-ara1",
+   "file": "0567CarqalaKalbi.Diwan.ShamAY0037935-ara1",
+   "edition": "",
+   "words": 8913
+  }
+ ],
+ "0572RusafiBalansi.Diwan.JK007575": [
+  {
+   "version": "0572RusafiBalansi.Diwan.ShamAY0037883",
+   "repo": "OpenITI/0575AH",
+   "commit": "298735a175459386cc899ce0b8c3154d81dd9530",
+   "path": "data/0572RusafiBalansi/0572RusafiBalansi.Diwan/0572RusafiBalansi.Diwan.ShamAY0037883-ara1",
+   "file": "0572RusafiBalansi.Diwan.ShamAY0037883-ara1",
+   "edition": "",
+   "words": 5351
+  }
+ ],
+ "0583SibtIbnTacawidhiShacir.Diwan.JK007618": [
+  {
+   "version": "0583SibtIbnTacawidhiShacir.Diwan.ShamAY0037949",
+   "repo": "OpenITI/0600AH",
+   "commit": "b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f",
+   "path": "data/0583SibtIbnTacawidhiShacir/0583SibtIbnTacawidhiShacir.Diwan/0583SibtIbnTacawidhiShacir.Diwan.ShamAY0037949-ara1",
+   "file": "0583SibtIbnTacawidhiShacir.Diwan.ShamAY0037949-ara1",
+   "edition": "",
+   "words": 34877
+  }
+ ],
+ "0584IbnMunqidhShayzari.Diwan.JK007587": [
+  {
+   "version": "0584IbnMunqidhShayzari.Diwan.ShamAY0037915",
+   "repo": "OpenITI/0600AH",
+   "commit": "b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f",
+   "path": "data/0584IbnMunqidhShayzari/0584IbnMunqidhShayzari.Diwan/0584IbnMunqidhShayzari.Diwan.ShamAY0037915-ara1",
+   "file": "0584IbnMunqidhShayzari.Diwan.ShamAY0037915-ara1",
+   "edition": "",
+   "words": 36680
+  }
+ ],
+ "0597CimadDinKatibIsfahani.Diwan.JK007625": [
+  {
+   "version": "0597CimadDinKatibIsfahani.Diwan.ShamAY0037901",
+   "repo": "OpenITI/0600AH",
+   "commit": "b9d1ba7f5ebe8250b4a3df6f4e54d51eb2806b1f",
+   "path": "data/0597CimadDinKatibIsfahani/0597CimadDinKatibIsfahani.Diwan/0597CimadDinKatibIsfahani.Diwan.ShamAY0037901-ara1",
+   "file": "0597CimadDinKatibIsfahani.Diwan.ShamAY0037901-ara1",
+   "edition": "",
+   "words": 33870
+  }
+ ],
+ "0619IbnNabih.Diwan.JK007593": [
+  {
+   "version": "0619IbnNabih.Diwan.ShamAY0037842",
+   "repo": "OpenITI/0625AH",
+   "commit": "b342ddefaa277e3b0e21c1f4cb82be8733d65cf1",
+   "path": "data/0619IbnNabih/0619IbnNabih.Diwan/0619IbnNabih.Diwan.ShamAY0037842-ara1",
+   "file": "0619IbnNabih.Diwan.ShamAY0037842-ara1",
+   "edition": "",
+   "words": 16885
+  }
+ ],
+ "0630IbnCunayn.Diwan.JK007597": [
+  {
+   "version": "0630IbnCunayn.Diwan.ShamAY0037875",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0630IbnCunayn/0630IbnCunayn.Diwan/0630IbnCunayn.Diwan.ShamAY0037875-ara1",
+   "file": "0630IbnCunayn.Diwan.ShamAY0037875-ara1",
+   "edition": "",
+   "words": 17971
+  }
+ ],
+ "0649IbnSahlAndalusi.Diwan.JK007569": [
+  {
+   "version": "0649IbnSahlAndalusi.Diwan.ShamAY0037871",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0649IbnSahlAndalusi/0649IbnSahlAndalusi.Diwan/0649IbnSahlAndalusi.Diwan.ShamAY0037871-ara1",
+   "file": "0649IbnSahlAndalusi.Diwan.ShamAY0037871-ara1",
+   "edition": "",
+   "words": 20985
+  }
+ ],
+ "0688ShabZarif.Diwan.JK007607": [
+  {
+   "version": "0688ShabZarif.Diwan.ShamAY0037889",
+   "repo": "OpenITI/0700AH",
+   "commit": "392e5507e87835ec4ecde5bb7845010074dea245",
+   "path": "data/0688ShabZarif/0688ShabZarif.Diwan/0688ShabZarif.Diwan.ShamAY0037889-ara1",
+   "file": "0688ShabZarif.Diwan.ShamAY0037889-ara1",
+   "edition": "",
+   "words": 24595
+  }
+ ],
+ "0696SharafDinBusiri.Diwan.JK007603": [
+  {
+   "version": "0696SharafDinBusiri.Diwan.ShamAY0037846",
+   "repo": "OpenITI/0700AH",
+   "commit": "392e5507e87835ec4ecde5bb7845010074dea245",
+   "path": "data/0696SharafDinBusiri/0696SharafDinBusiri.Diwan/0696SharafDinBusiri.Diwan.ShamAY0037846-ara1",
+   "file": "0696SharafDinBusiri.Diwan.ShamAY0037846-ara1",
+   "edition": "",
+   "words": 26646
+  }
+ ],
+ "0750SafiDinHilli.Diwan.JK007639": [
+  {
+   "version": "0750SafiDinHilli.Diwan.ShamAY0037951",
+   "repo": "OpenITI/0750AH",
+   "commit": "ba5be3fa48bd0787c636982937df1a3da102b5af",
+   "path": "data/0750SafiDinHilli/0750SafiDinHilli.Diwan/0750SafiDinHilli.Diwan.ShamAY0037951-ara1",
+   "file": "0750SafiDinHilli.Diwan.ShamAY0037951-ara1",
+   "edition": "",
+   "words": 83318
+  }
+ ],
+ "0768IbnNubataShacir.Diwan.JK007636": [
+  {
+   "version": "0768IbnNubataShacir.Diwan.Sham19Y0148538",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0768IbnNubataShacir/0768IbnNubataShacir.Diwan/0768IbnNubataShacir.Diwan.Sham19Y0148538-ara1",
+   "file": "0768IbnNubataShacir.Diwan.Sham19Y0148538-ara1",
+   "edition": "بدون :: دار إحياء التراث العربي، بيروت - لبنان",
+   "words": 134620
+  }
+ ],
+ "0776LisanDinIbnKhatib.Diwan.JK007577": [
+  {
+   "version": "0776LisanDinIbnKhatib.Diwan.ShamAY0037834",
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0776LisanDinIbnKhatib/0776LisanDinIbnKhatib.Diwan/0776LisanDinIbnKhatib.Diwan.ShamAY0037834-ara1",
+   "file": "0776LisanDinIbnKhatib.Diwan.ShamAY0037834-ara1",
+   "edition": "",
+   "words": 46970
+  }
+ ],
+ "0795IbnZumruq.Diwan.JK007567": [
+  {
+   "version": "0795IbnZumruq.Diwan.ShamAY0037869",
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0795IbnZumruq/0795IbnZumruq.Diwan/0795IbnZumruq.Diwan.ShamAY0037869-ara1",
+   "file": "0795IbnZumruq.Diwan.ShamAY0037869-ara1",
+   "edition": "",
+   "words": 29456
+  }
+ ],
+ "0830BuraciYamaniShacir.Diwan.JK007602": [
+  {
+   "version": "0830BuraciYamaniShacir.Diwan.ShamAY0037845",
+   "repo": "OpenITI/0850AH",
+   "commit": "c0fc55c9525a8eaf48adac0257c9c465181fa509",
+   "path": "data/0830BuraciYamaniShacir/0830BuraciYamaniShacir.Diwan/0830BuraciYamaniShacir.Diwan.ShamAY0037845-ara1",
+   "file": "0830BuraciYamaniShacir.Diwan.ShamAY0037845-ara1",
+   "edition": "",
+   "words": 34825
+  }
+ ],
+ "1079HabalShacir.Diwan.JK007637": [
+  {
+   "version": "1079HabalShacir.Diwan.ShamAY0037831",
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1079HabalShacir/1079HabalShacir.Diwan/1079HabalShacir.Diwan.ShamAY0037831-ara1",
+   "file": "1079HabalShacir.Diwan.ShamAY0037831-ara1",
+   "edition": "",
+   "words": 34911
+  },
+  {
+   "version": "1079HabalShacir.Diwan.Zaydiyya0000249",
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1079HabalShacir/1079HabalShacir.Diwan/1079HabalShacir.Diwan.Zaydiyya0000249-ara1",
+   "file": "1079HabalShacir.Diwan.Zaydiyya0000249-ara1",
+   "edition": "",
+   "words": 37537
+  }
+ ],
+ "1087IbnMactuqShacir.Diwan.JK007634": [
+  {
+   "version": "1087IbnMactuqShacir.Diwan.ShamAY0037877",
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1087IbnMactuqShacir/1087IbnMactuqShacir.Diwan/1087IbnMactuqShacir.Diwan.ShamAY0037877-ara1",
+   "file": "1087IbnMactuqShacir.Diwan.ShamAY0037877-ara1",
+   "edition": "",
+   "words": 34161
+  }
+ ],
+ "1119IbnMacsum.Diwan.JK007635": [
+  {
+   "version": "1119IbnMacsum.Diwan.ShamAY0037878",
+   "repo": "OpenITI/1125AH",
+   "commit": "fd85c92138663f09924b9a0323f674614394e4c1",
+   "path": "data/1119IbnMacsum/1119IbnMacsum.Diwan/1119IbnMacsum.Diwan.ShamAY0037878-ara1",
+   "file": "1119IbnMacsum.Diwan.ShamAY0037878-ara1",
+   "edition": "",
+   "words": 39198
+  }
+ ],
+ "1143CabdGhaniNabulusi.Diwan.JK007641": [
+  {
+   "version": "1143CabdGhaniNabulusi.Diwan.ShamAY0037955",
+   "repo": "OpenITI/1150AH",
+   "commit": "5405cc44f3e6d6abc352f1cf195d43fc2121bf71",
+   "path": "data/1143CabdGhaniNabulusi/1143CabdGhaniNabulusi.Diwan/1143CabdGhaniNabulusi.Diwan.ShamAY0037955-ara1",
+   "file": "1143CabdGhaniNabulusi.Diwan.ShamAY0037955-ara1",
+   "edition": "",
+   "words": 118522
+  }
+ ],
+ "1285IbnMushrifShacir.Diwan.JK007633": [
+  {
+   "version": "1285IbnMushrifShacir.Diwan.ShamAY0037876",
+   "repo": "OpenITI/1300AH",
+   "commit": "56531a03bedb2603f5fec0eae1651a112d051620",
+   "path": "data/1285IbnMushrifShacir/1285IbnMushrifShacir.Diwan/1285IbnMushrifShacir.Diwan.ShamAY0037876-ara1",
+   "file": "1285IbnMushrifShacir.Diwan.ShamAY0037876-ara1",
+   "edition": "",
+   "words": 33905
+  }
+ ],
+ "1290CabdGhaffarAkhras.Diwan.JK007640": [
+  {
+   "version": "1290CabdGhaffarAkhras.Diwan.ShamAY0037954",
+   "repo": "OpenITI/1300AH",
+   "commit": "56531a03bedb2603f5fec0eae1651a112d051620",
+   "path": "data/1290CabdGhaffarAkhras/1290CabdGhaffarAkhras.Diwan/1290CabdGhaffarAkhras.Diwan.ShamAY0037954-ara1",
+   "file": "1290CabdGhaffarAkhras.Diwan.ShamAY0037954-ara1",
+   "edition": "",
+   "words": 108383
+  }
+ ],
+ "1304HaydarIbnSulaymanHilli.Diwan.JK007638": [
+  {
+   "version": "1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945",
+   "repo": "OpenITI/1325AH",
+   "commit": "27121bbd8fd95b1c755758d0a5b2eecd418d8ba2",
+   "path": "data/1304HaydarIbnSulaymanHilli/1304HaydarIbnSulaymanHilli.Diwan/1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1",
+   "file": "1304HaydarIbnSulaymanHilli.Diwan.ShamAY0037945-ara1",
+   "edition": "",
+   "words": 73562
+  }
+ ],
+ "1328AbuHudaSayyadi.Diwan.JK007631": [
+  {
+   "version": "1328AbuHudaSayyadi.Diwan.ShamAY0037820",
+   "repo": "OpenITI/1350AH",
+   "commit": "fd015b10610f2dfc0c4d8faf14d0a17e54f1f972",
+   "path": "data/1328AbuHudaSayyadi/1328AbuHudaSayyadi.Diwan/1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1",
+   "file": "1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1",
+   "edition": "",
+   "words": 30761
+  }
+ ],
+ "1332MahmudSamiBarudi.Diwan.Hindawi041969168": [
+  {
+   "version": "1332MahmudSamiBarudi.Diwan.ShamAY0037857",
+   "repo": "OpenITI/1350AH",
+   "commit": "fd015b10610f2dfc0c4d8faf14d0a17e54f1f972",
+   "path": "data/1332MahmudSamiBarudi/1332MahmudSamiBarudi.Diwan/1332MahmudSamiBarudi.Diwan.ShamAY0037857-ara1",
+   "file": "1332MahmudSamiBarudi.Diwan.ShamAY0037857-ara1",
+   "edition": "",
+   "words": 48101
+  }
+ ],
+ "1364MacrufRusafi.Diwan.JK007642": [
+  {
+   "version": "1364MacrufRusafi.Diwan.Hindawi051703160",
+   "repo": "OpenITI/1375AH",
+   "commit": "e31bfbd7eb7f1e4b8c7e7279719b2ce4fa19ede8",
+   "path": "data/1364MacrufRusafi/1364MacrufRusafi.Diwan/1364MacrufRusafi.Diwan.Hindawi051703160-ara1",
+   "file": "1364MacrufRusafi.Diwan.Hindawi051703160-ara1",
+   "edition": "مصطفى الغلاييني",
+   "words": 86644
+  }
+ ],
+ "0255Jahiz.BayanWaTabyin.Shamela0010614": [
+  {
+   "version": "0255Jahiz.BayanWaTabyin.JK001009",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.JK001009-ara1",
+   "file": "0255Jahiz.BayanWaTabyin.JK001009-ara1",
+   "edition": "فوزي عطوي :: بيروت :: دار صعب",
+   "words": 158447
+  },
+  {
+   "version": "0255Jahiz.BayanWaTabyin.Masaha003365Vols",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Masaha003365Vols-ara1",
+   "file": "0255Jahiz.BayanWaTabyin.Masaha003365Vols-ara1",
+   "edition": "دار ومكتبة الهلال",
+   "words": 180288
+  },
+  {
+   "version": "0255Jahiz.BayanWaTabyin.ShamAY0033779",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.ShamAY0033779-ara1",
+   "file": "0255Jahiz.BayanWaTabyin.ShamAY0033779-ara1",
+   "edition": "المحامي فوزي عطوي :: دار صعب - بيروت",
+   "words": 157628
+  },
+  {
+   "version": "0255Jahiz.BayanWaTabyin.ShamAY0033801",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.ShamAY0033801-ara1",
+   "file": "0255Jahiz.BayanWaTabyin.ShamAY0033801-ara1",
+   "edition": "القاهرة :: السابعة :: 1418ه، 1988م :: مكتبة الخانجي",
+   "words": 156531
+  },
+  {
+   "version": "0255Jahiz.BayanWaTabyin.Zaydiyya0000478",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Zaydiyya0000478-ara1",
+   "file": "0255Jahiz.BayanWaTabyin.Zaydiyya0000478-ara1",
+   "edition": "القاهرة :: 1418ه ، 1988م :: السابعة :: مكتبة الخانجي",
+   "words": 156531
+  }
+ ],
+ "0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505": [
+  {
+   "version": "0285IbnYazidMubarrad.KamilFiLugha.ShamIbadiyya0000642",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.ShamIbadiyya0000642-ara1",
+   "file": "0285IbnYazidMubarrad.KamilFiLugha.ShamIbadiyya0000642-ara1",
+   "edition": "",
+   "words": 188757
+  },
+  {
+   "version": "0285IbnYazidMubarrad.KamilFiLugha.Zaydiyya0000578",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.Zaydiyya0000578-ara1",
+   "file": "0285IbnYazidMubarrad.KamilFiLugha.Zaydiyya0000578-ara1",
+   "edition": "محمد أبو الفضل إبراهيم :: الطبعة الثالثة 1417 ه - 1997 م :: دار الفكر العربي - القاهرة",
+   "words": 216840
+  }
+ ],
+ "0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790": [
+  {
+   "version": "0276IbnQutaybaDinawari.CuyunAkhbar.JK010342",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.CuyunAkhbar/0276IbnQutaybaDinawari.CuyunAkhbar.JK010342-ara1",
+   "file": "0276IbnQutaybaDinawari.CuyunAkhbar.JK010342-ara1",
+   "edition": "",
+   "words": 231072
+  }
+ ],
+ "0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785": [
+  {
+   "version": "0276IbnQutaybaDinawari.ShicrWaShucara.JK010554",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.ShicrWaShucara/0276IbnQutaybaDinawari.ShicrWaShucara.JK010554-ara2",
+   "file": "0276IbnQutaybaDinawari.ShicrWaShucara.JK010554-ara2",
+   "edition": "",
+   "words": 87624
+  }
+ ],
+ "0231IbnSallamJumahi.TabaqatFuhulShucara.JK001296": [
+  {
+   "version": "0231IbnSallamJumahi.TabaqatFuhulShucara.Shamela0006738",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0231IbnSallamJumahi/0231IbnSallamJumahi.TabaqatFuhulShucara/0231IbnSallamJumahi.TabaqatFuhulShucara.Shamela0006738-ara1",
+   "file": "0231IbnSallamJumahi.TabaqatFuhulShucara.Shamela0006738-ara1",
+   "edition": "محمود محمد شاكر :: دار المدني - جدة",
+   "words": 53964
+  }
+ ],
+ "0328IbnCabdRabbih.CiqdFarid.Shamela0023789": [
+  {
+   "version": "0328IbnCabdRabbih.CiqdFarid.JK009200",
+   "repo": "OpenITI/0350AH",
+   "commit": "cb02146e194af22c78031b7cf90abfabaf02d1a9",
+   "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.JK009200-ara1",
+   "file": "0328IbnCabdRabbih.CiqdFarid.JK009200-ara1",
+   "edition": "بيروت /لبنان :: 1420هـ - 1999م :: دار إحياء التراث العربي",
+   "words": 539401
+  },
+  {
+   "version": "0328IbnCabdRabbih.CiqdFarid.Masaha002985Vols",
+   "repo": "OpenITI/0350AH",
+   "commit": "cb02146e194af22c78031b7cf90abfabaf02d1a9",
+   "path": "data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.Masaha002985Vols-ara1",
+   "file": "0328IbnCabdRabbih.CiqdFarid.Masaha002985Vols-ara1",
+   "edition": "دار الكتب العلمية",
+   "words": 627731
+  }
+ ],
+ "0322IbnTabataba.CiyarShicr.Shamela0006911": [
+  {
+   "version": "0322IbnTabataba.CiyarShicr.JK007023",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0322IbnTabataba/0322IbnTabataba.CiyarShicr/0322IbnTabataba.CiyarShicr.JK007023-ara1",
+   "file": "0322IbnTabataba.CiyarShicr.JK007023-ara1",
+   "edition": "عبد العزيز بن ناصر المانع :: القاهرة :: مكتبة الخانجي",
+   "words": 17823
+  }
+ ],
+ "0356AbuCaliQali.AmaliFiLugha.Shamela0009160": [
+  {
+   "version": "0356AbuCaliQali.AmaliFiLugha.JK000919BK1",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.JK000919BK1-ara1",
+   "file": "0356AbuCaliQali.AmaliFiLugha.JK000919BK1-ara1",
+   "edition": "بيروت :: 1398هـ 1978م :: دار الكتب العلمية",
+   "words": 149361
+  },
+  {
+   "version": "0356AbuCaliQali.AmaliFiLugha.Kraken22021606120800BK1",
+   "repo": "OpenITI/0375AH",
+   "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+   "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.Kraken22021606120800BK1-ara1",
+   "file": "0356AbuCaliQali.AmaliFiLugha.Kraken22021606120800BK1-ara1",
+   "edition": "http://www.worldcat.org/oclc/1148790590",
+   "words": 171819
+  }
+ ],
+ "0384IbnCimranMarzubani.MucjamShucara.Shamela0026552": [
+  {
+   "version": "0384IbnCimranMarzubani.MucjamShucara.JK010275",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.MucjamShucara/0384IbnCimranMarzubani.MucjamShucara.JK010275-ara1",
+   "file": "0384IbnCimranMarzubani.MucjamShucara.JK010275-ara1",
+   "edition": "",
+   "words": 85327
+  }
+ ],
+ "0395AbuHilalCaskari.Sinacatayn.Shamela0023787": [
+  {
+   "version": "0395AbuHilalCaskari.Sinacatayn.JK006910",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.Sinacatayn/0395AbuHilalCaskari.Sinacatayn.JK006910-ara1",
+   "file": "0395AbuHilalCaskari.Sinacatayn.JK006910-ara1",
+   "edition": "علي محمد البجاوي ومحمد أبو الفضل إبراهيم :: بيروت :: 1406هـ- 1986م :: المكتبة العصرية",
+   "words": 76756
+  }
+ ],
+ "0395AbuHilalCaskari.DiwanMacani.Shamela0006909": [
+  {
+   "version": "0395AbuHilalCaskari.DiwanMacani.JK006921",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.JK006921-ara1",
+   "file": "0395AbuHilalCaskari.DiwanMacani.JK006921-ara1",
+   "edition": "بيروت :: دار الجيل",
+   "words": 126631
+  }
+ ],
+ "0429AbuMansurThacalibi.YatimatDahr.Shamela0006743": [
+  {
+   "version": "0429AbuMansurThacalibi.YatimatDahr.JK001317",
+   "repo": "OpenITI/0450AH",
+   "commit": "00b7d8db5f29520b8041900c25daa218cd48b8bd",
+   "path": "data/0429AbuMansurThacalibi/0429AbuMansurThacalibi.YatimatDahr/0429AbuMansurThacalibi.YatimatDahr.JK001317-ara1",
+   "file": "0429AbuMansurThacalibi.YatimatDahr.JK001317-ara1",
+   "edition": "د. مفيد محمد قمحية :: بيروت/لبنان :: 1403هـ1983م :: دار الكتب العلمية",
+   "words": 358932
+  }
+ ],
+ "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909": [
+  {
+   "version": "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.JK010637",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0463IbnRashiqQayrawani/0463IbnRashiqQayrawani.CumdaFiMahasinShicr/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.JK010637-ara1",
+   "file": "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.JK010637-ara1",
+   "edition": "",
+   "words": 123779
+  }
+ ],
+ "0471CabdQahirJurjani.DalailIcjaz.Shamela0012055": [
+  {
+   "version": "0471CabdQahirJurjani.DalailIcjaz.JK001019",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.JK001019-ara1",
+   "file": "0471CabdQahirJurjani.DalailIcjaz.JK001019-ara1",
+   "edition": "د . التنجي :: بيروت :: 1415هـ 1995م :: دار الكتاب العربي",
+   "words": 94721
+  },
+  {
+   "version": "0471CabdQahirJurjani.DalailIcjaz.Rafed0002081",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Rafed0002081-ara1",
+   "file": "0471CabdQahirJurjani.DalailIcjaz.Rafed0002081-ara1",
+   "edition": "الدكتور عبد الحميد الهنداوي :: 1 :: دار الكتب العلميّة",
+   "words": 118470
+  },
+  {
+   "version": "0471CabdQahirJurjani.DalailIcjaz.ShamAY0034098",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.ShamAY0034098-ara1",
+   "file": "0471CabdQahirJurjani.DalailIcjaz.ShamAY0034098-ara1",
+   "edition": "د. محمد التنجي :: دار الكتاب العربي - بيروت",
+   "words": 94695
+  },
+  {
+   "version": "0471CabdQahirJurjani.DalailIcjaz.Shamela0022664",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0022664-ara1",
+   "file": "0471CabdQahirJurjani.DalailIcjaz.Shamela0022664-ara1",
+   "edition": "ياسين الأيوبي :: المكتبة العصرية- الدار النموذجية",
+   "words": 102815
+  },
+  {
+   "version": "0471CabdQahirJurjani.DalailIcjaz.Shamela0037697",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.DalailIcjaz/0471CabdQahirJurjani.DalailIcjaz.Shamela0037697-ara1",
+   "file": "0471CabdQahirJurjani.DalailIcjaz.Shamela0037697-ara1",
+   "edition": "د. عبد الحميد هنداوي :: دار الكتب العلمية - بيروت",
+   "words": 97150
+  }
+ ],
+ "0471CabdQahirJurjani.AsrarBalagha.Shamela0008187": [
+  {
+   "version": "0471CabdQahirJurjani.AsrarBalagha.JK006906",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.AsrarBalagha/0471CabdQahirJurjani.AsrarBalagha.JK006906-ara1",
+   "file": "0471CabdQahirJurjani.AsrarBalagha.JK006906-ara1",
+   "edition": "",
+   "words": 72190
+  },
+  {
+   "version": "0471CabdQahirJurjani.AsrarBalagha.Sham19Y0017387",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.AsrarBalagha/0471CabdQahirJurjani.AsrarBalagha.Sham19Y0017387-ara1",
+   "file": "0471CabdQahirJurjani.AsrarBalagha.Sham19Y0017387-ara1",
+   "edition": "عبد الحميد هنداوي :: الأولى، 1422 ه - 2001 م :: دار الكتب العلمية، بيروت",
+   "words": 92772
+  },
+  {
+   "version": "0471CabdQahirJurjani.AsrarBalagha.ShamAY0032338",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0471CabdQahirJurjani/0471CabdQahirJurjani.AsrarBalagha/0471CabdQahirJurjani.AsrarBalagha.ShamAY0032338-ara1",
+   "file": "0471CabdQahirJurjani.AsrarBalagha.ShamAY0032338-ara1",
+   "edition": "عبد الحميد هنداوي :: الأولى، 1422 هـ - 2001 م :: دار الكتب العلمية، بيروت",
+   "words": 92503
+  }
+ ],
+ "0637IbnAthirDiyaDin.MathalSair.Shamela0010551": [
+  {
+   "version": "0637IbnAthirDiyaDin.MathalSair.JK000980",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.JK000980-ara2",
+   "file": "0637IbnAthirDiyaDin.MathalSair.JK000980-ara2",
+   "edition": "محمد محي الدين عبد الحميد :: بيروت :: 1995م :: المكتبة العصرية للطباعة والنشر",
+   "words": 169529
+  },
+  {
+   "version": "0637IbnAthirDiyaDin.MathalSair.Shamela0023794",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.Shamela0023794-ara2",
+   "file": "0637IbnAthirDiyaDin.MathalSair.Shamela0023794-ara2",
+   "edition": "محمد محي الدين عبد الحميد :: 1420 هـ :: المكتبة العصرية للطباعة والنشر - بيروت",
+   "words": 171031
+  }
+ ],
+ "0180Sibawayhi.KitabSibawayhi.Shamela0023018": [
+  {
+   "version": "0180Sibawayhi.KitabSibawayhi.JK006989",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0180Sibawayhi/0180Sibawayhi.KitabSibawayhi/0180Sibawayhi.KitabSibawayhi.JK006989-ara1",
+   "file": "0180Sibawayhi.KitabSibawayhi.JK006989-ara1",
+   "edition": "عبد السلام محمد هارون :: بيروت :: دار الجيل",
+   "words": 278488
+  }
+ ],
+ "0255Jahiz.Hayawan.Shamela0023775": [
+  {
+   "version": "0255Jahiz.Hayawan.JK007068",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.JK007068-ara1",
+   "file": "0255Jahiz.Hayawan.JK007068-ara1",
+   "edition": "عبد السلام محمد هارون :: لبنان/ بيروت :: 1416هـ - 1996م :: دار الجيل",
+   "words": 324825
+  },
+  {
+   "version": "0255Jahiz.Hayawan.Masaha002972Vols",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.Masaha002972Vols-ara1",
+   "file": "0255Jahiz.Hayawan.Masaha002972Vols-ara1",
+   "edition": "دار الكتب العلمية",
+   "words": 506056
+  },
+  {
+   "version": "0255Jahiz.Hayawan.ShamAY0033772",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Hayawan/0255Jahiz.Hayawan.ShamAY0033772-ara1",
+   "file": "0255Jahiz.Hayawan.ShamAY0033772-ara1",
+   "edition": "عبد السلام محمد هارون :: دار الجيل",
+   "words": 325934
+  }
+ ],
+ "0255Jahiz.Bukhala.Shamela0010501": [
+  {
+   "version": "0255Jahiz.Bukhala.JK007061",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.JK007061-ara1",
+   "file": "0255Jahiz.Bukhala.JK007061-ara1",
+   "edition": "أحمد العوامري بك - علي الجارم بك :: لبنان/ بيروت :: 1422هـ - 2001م :: دار الكتب العلمية",
+   "words": 48594
+  },
+  {
+   "version": "0255Jahiz.Bukhala.JK009201",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.JK009201-ara1",
+   "file": "0255Jahiz.Bukhala.JK009201-ara1",
+   "edition": "أحمد العوامري بك - علي الجارم بك :: لبنان/ بيروت :: 1422هـ - 2001م :: دار الكتب العلمية",
+   "words": 49598
+  },
+  {
+   "version": "0255Jahiz.Bukhala.Masaha002332",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.Masaha002332-ara1",
+   "file": "0255Jahiz.Bukhala.Masaha002332-ara1",
+   "edition": "",
+   "words": 65460
+  },
+  {
+   "version": "0255Jahiz.Bukhala.ShamAY0033775",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.ShamAY0033775-ara1",
+   "file": "0255Jahiz.Bukhala.ShamAY0033775-ara1",
+   "edition": "أحمد العوامري بك - علي الجارم بك :: دار الكتب العلمية - لبنان / بيروت - 1422 ه - 2001 م",
+   "words": 49790
+  }
+ ],
+ "0296IbnMuctazz.Badic.Shamela0011661": [
+  {
+   "version": "0296IbnMuctazz.Badic.JK010077",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0296IbnMuctazz/0296IbnMuctazz.Badic/0296IbnMuctazz.Badic.JK010077-ara1",
+   "file": "0296IbnMuctazz.Badic.JK010077-ara1",
+   "edition": "",
+   "words": 10254
+  }
+ ],
+ "0316IbnSarrajNahwi.UsulFiNahw.Shamela0007365": [
+  {
+   "version": "0316IbnSarrajNahwi.UsulFiNahw.JK001130",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.JK001130-ara1",
+   "file": "0316IbnSarrajNahwi.UsulFiNahw.JK001130-ara1",
+   "edition": "",
+   "words": 103300
+  },
+  {
+   "version": "0316IbnSarrajNahwi.UsulFiNahw.JK001327",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0316IbnSarrajNahwi/0316IbnSarrajNahwi.UsulFiNahw/0316IbnSarrajNahwi.UsulFiNahw.JK001327-ara1",
+   "file": "0316IbnSarrajNahwi.UsulFiNahw.JK001327-ara1",
+   "edition": "د . عبد الحسين الفتلي :: بيروت :: 1408هـ 1988م :: مؤسسة الرسالة",
+   "words": 219370
+  }
+ ],
+ "0414AbuHayyanTawhidi.Imtac.Shamela0010521": [
+  {
+   "version": "0414AbuHayyanTawhidi.Imtac.JK009314",
+   "repo": "OpenITI/0425AH",
+   "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+   "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.JK009314-ara2",
+   "file": "0414AbuHayyanTawhidi.Imtac.JK009314-ara2",
+   "edition": "محمد حسن محمد حسن إسماعيل :: بيروت/لبنان :: 1424هـ2003م :: دار الكتب العلمية",
+   "words": 114076
+  },
+  {
+   "version": "0414AbuHayyanTawhidi.Imtac.ShamAY0033777",
+   "repo": "OpenITI/0425AH",
+   "commit": "07f0bec316a5af4797c7f275335b4ad72465dd71",
+   "path": "data/0414AbuHayyanTawhidi/0414AbuHayyanTawhidi.Imtac/0414AbuHayyanTawhidi.Imtac.ShamAY0033777-ara2",
+   "file": "0414AbuHayyanTawhidi.Imtac.ShamAY0033777-ara2",
+   "edition": "محمد حسن محمد حسن إسماعيل :: الأولى :: دار الكتب العلمية - بيروت / لبنان - 1424 ه 2003 م",
+   "words": 115684
+  }
+ ],
+ "0458IbnSidaMursi.Mukhassas.Shamela0003590": [
+  {
+   "version": "0458IbnSidaMursi.Mukhassas.JK000849",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0458IbnSidaMursi/0458IbnSidaMursi.Mukhassas/0458IbnSidaMursi.Mukhassas.JK000849-ara1",
+   "file": "0458IbnSidaMursi.Mukhassas.JK000849-ara1",
+   "edition": "خليل إبراهم جفال :: بيروت :: 1417هـ 1996م :: دار إحياء التراث العربي",
+   "words": 901801
+  }
+ ],
+ "0466IbnSinanKhafaji.SirrFasaha.Shamela0011239": [
+  {
+   "version": "0466IbnSinanKhafaji.SirrFasaha.JK001090",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.JK001090-ara1",
+   "file": "0466IbnSinanKhafaji.SirrFasaha.JK001090-ara1",
+   "edition": "بيروت :: 1402هـ 1982م :: دار الكتب العلمية",
+   "words": 55590
+  },
+  {
+   "version": "0466IbnSinanKhafaji.SirrFasaha.Rafed0002077",
+   "repo": "OpenITI/0475AH",
+   "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+   "path": "data/0466IbnSinanKhafaji/0466IbnSinanKhafaji.SirrFasaha/0466IbnSinanKhafaji.SirrFasaha.Rafed0002077-ara1",
+   "file": "0466IbnSinanKhafaji.SirrFasaha.Rafed0002077-ara1",
+   "edition": "داود غطاشة الشّوابكة :: 1 :: دار الفكر ناشرون وموزعون",
+   "words": 70045
+  }
+ ],
+ "0626YaqutHamawi.MucjamBuldan.Shamela0023735": [
+  {
+   "version": "0626YaqutHamawi.MucjamBuldan.JK000129",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.JK000129-ara1",
+   "file": "0626YaqutHamawi.MucjamBuldan.JK000129-ara1",
+   "edition": "بيروت :: دار الفكر",
+   "words": 984132
+  },
+  {
+   "version": "0626YaqutHamawi.MucjamBuldan.Masaha002942Vols",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Masaha002942Vols-ara1",
+   "file": "0626YaqutHamawi.MucjamBuldan.Masaha002942Vols-ara1",
+   "edition": "دار صادر بيروت",
+   "words": 1163288
+  },
+  {
+   "version": "0626YaqutHamawi.MucjamBuldan.Rafed0002619Vols",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.Rafed0002619Vols-ara1",
+   "file": "0626YaqutHamawi.MucjamBuldan.Rafed0002619Vols-ara1",
+   "edition": "0 :: دار صادر",
+   "words": 1230768
+  },
+  {
+   "version": "0626YaqutHamawi.MucjamBuldan.ShamAY0033803",
+   "repo": "OpenITI/0650AH",
+   "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+   "path": "data/0626YaqutHamawi/0626YaqutHamawi.MucjamBuldan/0626YaqutHamawi.MucjamBuldan.ShamAY0033803-ara1",
+   "file": "0626YaqutHamawi.MucjamBuldan.ShamAY0033803-ara1",
+   "edition": "دار الفكر - بيروت",
+   "words": 982512
+  }
+ ],
+ "0681IbnKhallikan.WafayatAcyan.Shamela0001000": [
+  {
+   "version": "0681IbnKhallikan.WafayatAcyan.JK001318",
+   "repo": "OpenITI/0700AH",
+   "commit": "392e5507e87835ec4ecde5bb7845010074dea245",
+   "path": "data/0681IbnKhallikan/0681IbnKhallikan.WafayatAcyan/0681IbnKhallikan.WafayatAcyan.JK001318-ara2",
+   "file": "0681IbnKhallikan.WafayatAcyan.JK001318-ara2",
+   "edition": "احسان عباس :: لبنان :: دار الثقافة",
+   "words": 622074
+  }
+ ],
+ "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904": [
+  {
+   "version": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.JK001328",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.JK001328-ara1",
+   "file": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.JK001328-ara1",
+   "edition": "محمد محيي الدين عبد الحميد :: سوريا :: 1405هـ 1985م :: دار الفكر",
+   "words": 99474
+  },
+  {
+   "version": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.ShamAY0034699",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.ShamAY0034699-ara1",
+   "file": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.ShamAY0034699-ara1",
+   "edition": "",
+   "words": 232117
+  }
+ ],
+ "0779IbnBattuta.Rihla.Shamela0011769": [
+  {
+   "version": "0779IbnBattuta.Rihla.JK000409",
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.JK000409-ara1",
+   "file": "0779IbnBattuta.Rihla.JK000409-ara1",
+   "edition": "د. علي المنتصر الكتاني :: بيروت :: 1405 :: مؤسسة الرسالة",
+   "words": 166975
+  },
+  {
+   "version": "0779IbnBattuta.Rihla.Rafed0002357Vols",
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Rafed0002357Vols-ara1",
+   "file": "0779IbnBattuta.Rihla.Rafed0002357Vols-ara1",
+   "edition": "عبد الهادي التازي :: 0 :: أكاديمية المملكة المغربية",
+   "words": 388982
+  },
+  {
+   "version": "0779IbnBattuta.Rihla.Shamela0012009",
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Shamela0012009-ara1",
+   "file": "0779IbnBattuta.Rihla.Shamela0012009-ara1",
+   "edition": "دار الشرق العربي",
+   "words": 170778
+  }
+ ],
+ "0808IbnKhaldun.Tarikh.Shamela0012320": [
+  {
+   "version": "0808IbnKhaldun.Tarikh.JK000420",
+   "repo": "OpenITI/0825AH",
+   "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+   "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.JK000420-ara2",
+   "file": "0808IbnKhaldun.Tarikh.JK000420-ara2",
+   "edition": "بيروت :: 1984 :: دار القلم",
+   "words": 187561
+  },
+  {
+   "version": "0808IbnKhaldun.Tarikh.JK005600",
+   "repo": "OpenITI/0825AH",
+   "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+   "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.JK005600-ara2",
+   "file": "0808IbnKhaldun.Tarikh.JK005600-ara2",
+   "edition": "بيروت :: 1984 :: دار القلم",
+   "words": 1162778
+  },
+  {
+   "version": "0808IbnKhaldun.Tarikh.ShamAY0033819",
+   "repo": "OpenITI/0825AH",
+   "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+   "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.ShamAY0033819-ara1",
+   "file": "0808IbnKhaldun.Tarikh.ShamAY0033819-ara1",
+   "edition": "دار إحياء التراث العربي بيروت - لبنان",
+   "words": 1316917
+  },
+  {
+   "version": "0808IbnKhaldun.Tarikh.Zaydiyya0000152",
+   "repo": "OpenITI/0825AH",
+   "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+   "path": "data/0808IbnKhaldun/0808IbnKhaldun.Tarikh/0808IbnKhaldun.Tarikh.Zaydiyya0000152-ara2",
+   "file": "0808IbnKhaldun.Tarikh.Zaydiyya0000152-ara2",
+   "edition": "",
+   "words": 186221
+  }
+ ],
+ "0911Suyuti.MuzhirFiCulumLugha.Shamela0006936": [
+  {
+   "version": "0911Suyuti.MuzhirFiCulumLugha.JK001460",
+   "repo": "OpenITI/0925AH",
+   "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+   "path": "data/0911Suyuti/0911Suyuti.MuzhirFiCulumLugha/0911Suyuti.MuzhirFiCulumLugha.JK001460-ara1",
+   "file": "0911Suyuti.MuzhirFiCulumLugha.JK001460-ara1",
+   "edition": "فؤاد علي منصور :: بيروت :: 1418هـ 1998م :: دار الكتب العلمية",
+   "words": 193295
+  }
+ ],
+ "1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732": [
+  {
+   "version": "1093CabdQadirBaghdadi.KhizanatAdab.JK007143",
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.JK007143-ara1",
+   "file": "1093CabdQadirBaghdadi.KhizanatAdab.JK007143-ara1",
+   "edition": "محمد نبيل طريفي/اميل بديع اليعقوب :: بيروت :: 1998م :: دار الكتب العلمية",
+   "words": 975913
+  },
+  {
+   "version": "1093CabdQadirBaghdadi.KhizanatAdab.ShamAY0033782",
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.ShamAY0033782-ara1",
+   "file": "1093CabdQadirBaghdadi.KhizanatAdab.ShamAY0033782-ara1",
+   "edition": "محمد نبيل طريفي/اميل بديع اليعقوب :: بيروت :: 1998م :: دار الكتب العلمية",
+   "words": 973775
+  }
+ ],
+ "0256Bukhari.Sahih.JK000110": [
+  {
+   "version": "0256Bukhari.Sahih.Shamela0001681",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0256Bukhari/0256Bukhari.Sahih/0256Bukhari.Sahih.Shamela0001681-ara1",
+   "file": "0256Bukhari.Sahih.Shamela0001681-ara1",
+   "edition": "محمد زهير بن ناصر الناصر :: دار طوق النجاة (مصورة عن السلطانية بإضافة ترقيم ترقيم محمد فؤاد عبد الباقي)",
+   "words": 611147
+  }
+ ],
+ "0261Muslim.Sahih.JK000109": [
+  {
+   "version": "0261Muslim.Sahih.ShamAY0033938",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.ShamAY0033938-ara2",
+   "file": "0261Muslim.Sahih.ShamAY0033938-ara2",
+   "edition": "مجموعة من المحققين :: مصورة من الطبعة التركية المطبوعة في استانبول سنة 1334 ه :: دار الجيل - بيروت",
+   "words": 510969
+  },
+  {
+   "version": "0261Muslim.Sahih.Shamela0001727",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0261Muslim/0261Muslim.Sahih/0261Muslim.Sahih.Shamela0001727-ara1.mARkdown",
+   "file": "0261Muslim.Sahih.Shamela0001727-ara1.mARkdown",
+   "edition": "http://www.worldcat.org/oclc/1158880746",
+   "words": 505827
+  }
+ ],
+ "0275AbuDawudSijistani.Sunan.JK000142": [
+  {
+   "version": "0275AbuDawudSijistani.Sunan.ShamAY0033960",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1",
+   "file": "0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1",
+   "edition": "دار الكتاب العربي بيروت",
+   "words": 363568
+  },
+  {
+   "version": "0275AbuDawudSijistani.Sunan.Shamela0001726",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.Shamela0001726-ara1",
+   "file": "0275AbuDawudSijistani.Sunan.Shamela0001726-ara1",
+   "edition": "محمد محيي الدين عبد الحميد :: المكتبة العصرية، صيدا - بيروت",
+   "words": 349904
+  },
+  {
+   "version": "0275AbuDawudSijistani.Sunan.Shamela0117359",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.Shamela0117359-ara1",
+   "file": "0275AbuDawudSijistani.Sunan.Shamela0117359-ara1",
+   "edition": "شعيب الأرنؤوط - محمد كامل قره بللي :: دار الرسالة العالمية",
+   "words": 379464
+  }
+ ],
+ "0279Tirmidhi.Sunan.JK000140": [
+  {
+   "version": "0279Tirmidhi.Sunan.Shamela0001435",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0279Tirmidhi/0279Tirmidhi.Sunan/0279Tirmidhi.Sunan.Shamela0001435-ara1",
+   "file": "0279Tirmidhi.Sunan.Shamela0001435-ara1",
+   "edition": "",
+   "words": 377401
+  },
+  {
+   "version": "0279Tirmidhi.Sunan.Shamela0007895",
+   "repo": "OpenITI/0300AH",
+   "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+   "path": "data/0279Tirmidhi/0279Tirmidhi.Sunan/0279Tirmidhi.Sunan.Shamela0007895-ara2",
+   "file": "0279Tirmidhi.Sunan.Shamela0007895-ara2",
+   "edition": "",
+   "words": 384064
+  }
+ ],
+ "0303Nasai.SunanSughra.JK000130": [
+  {
+   "version": "0303Nasai.SunanSughra.ShamAY0033998",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0303Nasai/0303Nasai.SunanSughra/0303Nasai.SunanSughra.ShamAY0033998-ara1",
+   "file": "0303Nasai.SunanSughra.ShamAY0033998-ara1",
+   "edition": "مركز البحوث وتقنية المعلومات بدار التأصيل :: الأولى، 1433 ه - 2012 م :: دار التأصيل - القاهرة",
+   "words": 369562
+  },
+  {
+   "version": "0303Nasai.SunanSughra.Shamela0000829",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0303Nasai/0303Nasai.SunanSughra/0303Nasai.SunanSughra.Shamela0000829-ara1",
+   "file": "0303Nasai.SunanSughra.Shamela0000829-ara1",
+   "edition": "http://www.worldcat.org/oclc/957290738 :: عبد الفتاح أبو غدة :: مكتب المطبوعات الإسلامية - حلب",
+   "words": 361144
+  }
+ ],
+ "0273IbnMaja.Sunan.JK000141": [
+  {
+   "version": "0273IbnMaja.Sunan.ShamAY0033959",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0273IbnMaja/0273IbnMaja.Sunan/0273IbnMaja.Sunan.ShamAY0033959-ara1",
+   "file": "0273IbnMaja.Sunan.ShamAY0033959-ara1",
+   "edition": "مكتبة أبي المعاطي",
+   "words": 257665
+  },
+  {
+   "version": "0273IbnMaja.Sunan.Shamela0001198",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0273IbnMaja/0273IbnMaja.Sunan/0273IbnMaja.Sunan.Shamela0001198-ara1",
+   "file": "0273IbnMaja.Sunan.Shamela0001198-ara1",
+   "edition": "محمد فؤاد عبد الباقي :: دار إحياء الكتب العربية - فيصل عيسى البابي الحلبي",
+   "words": 264420
+  },
+  {
+   "version": "0273IbnMaja.Sunan.Shamela0098138",
+   "repo": "OpenITI/0275AH",
+   "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+   "path": "data/0273IbnMaja/0273IbnMaja.Sunan/0273IbnMaja.Sunan.Shamela0098138-ara1",
+   "file": "0273IbnMaja.Sunan.Shamela0098138-ara1",
+   "edition": "شعيب الأرنؤوط - عادل مرشد - محمد كامل قره بللي - عبد اللطيف حرز الله :: دار الرسالة العالمية",
+   "words": 275081
+  }
+ ],
+ "0179MalikIbnAnas.Muwatta.JK000466": [
+  {
+   "version": "0179MalikIbnAnas.Muwatta.ShamAY0033921",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033921-ara1",
+   "file": "0179MalikIbnAnas.Muwatta.ShamAY0033921-ara1",
+   "edition": "السيد محمد بن علوي بن عباس المالكي :: الأولى 1425 ه - 2004 م :: منشورات المجمع الثقافي، أبو ظبي - الإمارات",
+   "words": 33757
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.ShamAY0033922",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033922-ara1",
+   "file": "0179MalikIbnAnas.Muwatta.ShamAY0033922-ara1",
+   "edition": "الشيخ محمد الشاذلي النيفر :: الرابعة 1982 :: دار الغرب الإسلامي",
+   "words": 5878
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.ShamAY0033923",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033923-ara1",
+   "file": "0179MalikIbnAnas.Muwatta.ShamAY0033923-ara1",
+   "edition": "عبد المجيد تركي :: الأولى 1994 :: دار الغرب الإسلامي",
+   "words": 87723
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.ShamAY0033991",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.ShamAY0033991-ara1",
+   "file": "0179MalikIbnAnas.Muwatta.ShamAY0033991-ara1",
+   "edition": "ميكلوش موراني :: الأولى، 1433 ه - 2012 م :: دار البشائر الإسلامية - بيروت",
+   "words": 13607
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.Shamela0001699",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0001699-ara1.completed",
+   "file": "0179MalikIbnAnas.Muwatta.Shamela0001699-ara1.completed",
+   "edition": "http://www.worldcat.org/oclc/1103834751 :: 1406 هـ - 1985 م :: دار إحياء التراث العربي، بيروت - لبنان",
+   "words": 148370
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.Shamela0008140",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0008140-ara1.completed",
+   "file": "0179MalikIbnAnas.Muwatta.Shamela0008140-ara1.completed",
+   "edition": "http://www.worldcat.org/oclc/235998709 :: بشار عواد معروف - محمود خليل :: 1412 هـ :: مؤسسة الرسالة",
+   "words": 158481
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.Shamela0016050",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0016050-ara1.completed",
+   "file": "0179MalikIbnAnas.Muwatta.Shamela0016050-ara1.completed",
+   "edition": "http://www.worldcat.org/oclc/4771133648 :: عبد الوهاب عبد اللطيف :: المكتبة العلمية",
+   "words": 64449
+  },
+  {
+   "version": "0179MalikIbnAnas.Muwatta.Shamela0028107",
+   "repo": "OpenITI/0200AH",
+   "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+   "path": "data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed",
+   "file": "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed",
+   "edition": "http://www.worldcat.org/oclc/1006303916 :: محمد مصطفى الأعظمي :: مؤسسة زايد بن سلطان آل نهيان للأعمال الخيرية والإنسانية",
+   "words": 245646
+  }
+ ],
+ "0241IbnHanbal.Musnad.JK000145": [
+  {
+   "version": "0241IbnHanbal.Musnad.ShamAY0033936",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.ShamAY0033936-ara4",
+   "file": "0241IbnHanbal.Musnad.ShamAY0033936-ara4",
+   "edition": "مكتب البحوث بجمعية المكنز :: الأولى، 1431 هجرية، 2010 م. :: جمعية المكنز الإسلامي.",
+   "words": 1741879
+  },
+  {
+   "version": "0241IbnHanbal.Musnad.ShamAY0033963",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.ShamAY0033963-ara5",
+   "file": "0241IbnHanbal.Musnad.ShamAY0033963-ara5",
+   "edition": "السيد أبو المعاطي النوري :: الأولى، 1419 ه 1998 م :: عالم الكتب - بيروت",
+   "words": 1593058
+  },
+  {
+   "version": "0241IbnHanbal.Musnad.ShamAY0033964",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.ShamAY0033964-ara2",
+   "file": "0241IbnHanbal.Musnad.ShamAY0033964-ara2",
+   "edition": "مؤسسة قرطبة - القاهرة",
+   "words": 2048626
+  },
+  {
+   "version": "0241IbnHanbal.Musnad.Shamela0013157",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.Shamela0013157-ara1",
+   "file": "0241IbnHanbal.Musnad.Shamela0013157-ara1",
+   "edition": "شعيب الأرنؤوط - عادل مرشد، وآخرون :: مؤسسة الرسالة",
+   "words": 1624587
+  },
+  {
+   "version": "0241IbnHanbal.Musnad.Shamela0025794",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.Shamela0025794-ara1.mARkdown",
+   "file": "0241IbnHanbal.Musnad.Shamela0025794-ara1.mARkdown",
+   "edition": "http://www.worldcat.org/oclc/264939610 :: شعيب الأرنؤوط - عادل مرشد، وآخرون :: مؤسسة الرسالة",
+   "words": 1615923
+  },
+  {
+   "version": "0241IbnHanbal.Musnad.Shamela0098139",
+   "repo": "OpenITI/0250AH",
+   "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.Shamela0098139-ara3",
+   "file": "0241IbnHanbal.Musnad.Shamela0098139-ara3",
+   "edition": "أحمد محمد شاكر :: دار الحديث - القاهرة",
+   "words": 540275
+  }
+ ],
+ "0711IbnManzurIfriqi.LisanCarab.JK000880": [
+  {
+   "version": "0711IbnManzurIfriqi.LisanCarab.ShamAY0034695",
+   "repo": "OpenITI/0725AH",
+   "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+   "path": "data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab/0711IbnManzurIfriqi.LisanCarab.ShamAY0034695-ara2",
+   "file": "0711IbnManzurIfriqi.LisanCarab.ShamAY0034695-ara2",
+   "edition": "عبد الله علي الكبير + محمد أحمد حسب الله + هاشم محمد الشاذلي :: القاهرة :: دار المعارف",
+   "words": 3068434
+  },
+  {
+   "version": "0711IbnManzurIfriqi.LisanCarab.Shamela0001687",
+   "repo": "OpenITI/0725AH",
+   "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+   "path": "data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab/0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1.mARkdown",
+   "file": "0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1.mARkdown",
+   "edition": "http://www.worldcat.org/oclc/173667495 :: دار صادر - بيروت",
+   "words": 3009681
+  }
+ ],
+ "0395IbnFarisQazwini.MucjamMaqayis.JK008008": [
+  {
+   "version": "0395IbnFarisQazwini.MucjamMaqayis.Masaha003703Vols",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0395IbnFarisQazwini/0395IbnFarisQazwini.MucjamMaqayis/0395IbnFarisQazwini.MucjamMaqayis.Masaha003703Vols-ara1",
+   "file": "0395IbnFarisQazwini.MucjamMaqayis.Masaha003703Vols-ara1",
+   "edition": "عبد السلام محمد هارون :: منشورات مكتب التبليغ الإسلامي التابع للحوزة العلمية في قم",
+   "words": 513747
+  },
+  {
+   "version": "0395IbnFarisQazwini.MucjamMaqayis.Shamela0021710",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0395IbnFarisQazwini/0395IbnFarisQazwini.MucjamMaqayis/0395IbnFarisQazwini.MucjamMaqayis.Shamela0021710-ara1",
+   "file": "0395IbnFarisQazwini.MucjamMaqayis.Shamela0021710-ara1",
+   "edition": "عبد السلام محمد هارون :: 1399هـ - 1979م. :: دار الفكر",
+   "words": 362992
+  }
+ ],
+ "0817MajdDinFiruzabadi.QamusMuhit.JK001437": [
+  {
+   "version": "0817MajdDinFiruzabadi.QamusMuhit.Shamela0007283",
+   "repo": "OpenITI/0825AH",
+   "commit": "aec2e528f9cd87b5c712009125d34c0b7bf12cfa",
+   "path": "data/0817MajdDinFiruzabadi/0817MajdDinFiruzabadi.QamusMuhit/0817MajdDinFiruzabadi.QamusMuhit.Shamela0007283-ara1",
+   "file": "0817MajdDinFiruzabadi.QamusMuhit.Shamela0007283-ara1",
+   "edition": "مكتب تحقيق التراث في مؤسسة الرسالة :: مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
+   "words": 566862
+  }
+ ],
+ "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107": [
+  {
+   "version": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.ShamAY0034681",
+   "repo": "OpenITI/0675AH",
+   "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+   "path": "data/0666IbnAbiBakrZaynDinRazi/0666IbnAbiBakrZaynDinRazi.MukhtarSihah/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.ShamAY0034681-ara1",
+   "file": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.ShamAY0034681-ara1",
+   "edition": "محمود خاطر :: مكتبة لبنان ناشرون - بيروت",
+   "words": 164585
+  },
+  {
+   "version": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.Shamela0023193",
+   "repo": "OpenITI/0675AH",
+   "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+   "path": "data/0666IbnAbiBakrZaynDinRazi/0666IbnAbiBakrZaynDinRazi.MukhtarSihah/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.Shamela0023193-ara1",
+   "file": "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.Shamela0023193-ara1",
+   "edition": "يوسف الشيخ محمد :: المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
+   "words": 174245
+  }
+ ],
+ "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235": [
+  {
+   "version": "0393IbnHammadJawhari.SihahTajLugha.Masaha000955Vols",
+   "repo": "OpenITI/0400AH",
+   "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+   "path": "data/0393IbnHammadJawhari/0393IbnHammadJawhari.SihahTajLugha/0393IbnHammadJawhari.SihahTajLugha.Masaha000955Vols-ara1",
+   "file": "0393IbnHammadJawhari.SihahTajLugha.Masaha000955Vols-ara1",
+   "edition": "دار العلم للملايين",
+   "words": 510108
+  }
+ ],
+ "0538JarAllahZamakhshari.AsasBalagha.Shamela0021568": [
+  {
+   "version": "0538JarAllahZamakhshari.AsasBalagha.JK007032",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.AsasBalagha/0538JarAllahZamakhshari.AsasBalagha.JK007032-ara1",
+   "file": "0538JarAllahZamakhshari.AsasBalagha.JK007032-ara1",
+   "edition": "1399هـ 1979م :: دار الفكر",
+   "words": 293416
+  },
+  {
+   "version": "0538JarAllahZamakhshari.AsasBalagha.ShamAY0034676",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.AsasBalagha/0538JarAllahZamakhshari.AsasBalagha.ShamAY0034676-ara1",
+   "file": "0538JarAllahZamakhshari.AsasBalagha.ShamAY0034676-ara1",
+   "edition": "",
+   "words": 308219
+  }
+ ],
+ "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145": [
+  {
+   "version": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.JK001451",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.JK001451-ara1",
+   "file": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.JK001451-ara1",
+   "edition": "بيروت :: المكتبة العلمية",
+   "words": 232084
+  },
+  {
+   "version": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Masaha003514",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Masaha003514-ara1",
+   "file": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Masaha003514-ara1",
+   "edition": "منشورات دار الرضي‌",
+   "words": 223160
+  },
+  {
+   "version": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.ShamAY0034679",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.ShamAY0034679-ara1",
+   "file": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.ShamAY0034679-ara1",
+   "edition": "المكتبة العصرية",
+   "words": 222624
+  }
+ ],
+ "1205MurtadaZabidi.TajCarus.Shamela0007030": [
+  {
+   "version": "1205MurtadaZabidi.TajCarus.JK007140",
+   "repo": "OpenITI/1225AH",
+   "commit": "4ec30fc763750fc1233d3774c4416b28c5c8b886",
+   "path": "data/1205MurtadaZabidi/1205MurtadaZabidi.TajCarus/1205MurtadaZabidi.TajCarus.JK007140-ara1",
+   "file": "1205MurtadaZabidi.TajCarus.JK007140-ara1",
+   "edition": "مجموعة من المحققين :: دار الهداية",
+   "words": 3882381
+  },
+  {
+   "version": "1205MurtadaZabidi.TajCarus.ShamAY0034693",
+   "repo": "OpenITI/1225AH",
+   "commit": "4ec30fc763750fc1233d3774c4416b28c5c8b886",
+   "path": "data/1205MurtadaZabidi/1205MurtadaZabidi.TajCarus/1205MurtadaZabidi.TajCarus.ShamAY0034693-ara1",
+   "file": "1205MurtadaZabidi.TajCarus.ShamAY0034693-ara1",
+   "edition": "الأولى /1414 ه :: دار الفكر - بيروت",
+   "words": 4353628
+  }
+ ],
+ "0321IbnDuraydAzdi.JamharatLugha.Shamela0007032": [
+  {
+   "version": "0321IbnDuraydAzdi.JamharatLugha.JK007100",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.JamharatLugha/0321IbnDuraydAzdi.JamharatLugha.JK007100-ara1",
+   "file": "0321IbnDuraydAzdi.JamharatLugha.JK007100-ara1",
+   "edition": "رمزي منير بعلبكي :: بيروت :: 1987م :: دار العلم للملايين",
+   "words": 394391
+  },
+  {
+   "version": "0321IbnDuraydAzdi.JamharatLugha.ShamIbadiyya0000223",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0321IbnDuraydAzdi/0321IbnDuraydAzdi.JamharatLugha/0321IbnDuraydAzdi.JamharatLugha.ShamIbadiyya0000223-ara1",
+   "file": "0321IbnDuraydAzdi.JamharatLugha.ShamIbadiyya0000223-ara1",
+   "edition": "",
+   "words": 395178
+  }
+ ]
+}

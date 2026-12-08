@@ -737,3 +737,20 @@ test("boards of one kind of work and of this month", async () => {
   assert.ok(Array.isArray(d.owners));
   assert.equal((await call("/api/leaderboard?section=x;drop")).status, 400);
 });
+
+test("rewards: the task comes with what it is worth, and the last tasks of a work earn double", async () => {
+  const ids = [1, 2, 3, 4, 5].map((n) => `meter/t.Rewards/p000${n}`);
+  const tasks = ids.map((id) => ({ id, section: "meter", price: 6, poem: { title: "قصيدة", poet: "امرؤ القيس" }, lines: [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }] }));
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks }), encoding: "utf8" }).toString());
+  db.exec("UPDATE tasks SET status = 'done' WHERE id IN ('meter/t.Rewards/p0001', 'meter/t.Rewards/p0002', 'meter/t.Rewards/p0003', 'meter/t.Rewards/p0004')");
+  const as = (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer third-token", "content-type": "application/json" } }), env);
+  const l = await (await as("/api/desk/next?task=" + encodeURIComponent(ids[4]))).json() as any;
+  assert.equal(l.reward.effort, "medium");
+  assert.equal(l.reward.need, 2);
+  assert.deepEqual(l.reward.need_why, ["last"]);
+  assert.equal(l.reward.up_to, 12);
+  const s = await (await as("/api/submit", { method: "POST", body: JSON.stringify({ task: ids[4], lease: l.lease.id, agent: "t", model: "t", result: { task: ids[4], meter: "tawil", lines: [{ n: 1, ...IMRU }] } }) })).json() as any;
+  assert.equal(s.verdict, "ACCEPTED", s.reason);
+  assert.equal(s.points, 12);
+  assert.equal((db.prepare("SELECT points FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").get(ids[4]) as any).points, 12);
+});

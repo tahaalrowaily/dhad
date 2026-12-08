@@ -122,6 +122,8 @@ if (import.meta.main) {
     }
     writeFileSync("apps/site/public/data/sources.json", JSON.stringify(src) + "\n");
   }
+  // The works that stand on one source, for the server's need multiplier (packages/core/src/rewards.ts).
+  writeFileSync("data/one-source.json", JSON.stringify(works.filter((w) => w.src === 1).map((w) => w.id)) + "\n");
   const by: Record<string, number> = {};
   for (const w of works) by[w.kind] = (by[w.kind] ?? 0) + 1;
   console.log(`${works.length} works`, by);

@@ -162,7 +162,10 @@
   // ---- Constellation: data-c='{"hub":"...","nodes":[{"t":"...","w":2,"href":"..."}]}'
   function drawConst(el) {
     if (el.dataset.drawn) return; el.dataset.drawn = 1;
-    var d = JSON.parse(el.dataset.c), W = 360, H = 230, cx = W / 2, cy = H / 2, h = "", n = d.nodes.length;
+    // Only a constellation's JSON: other pages use data-c for their own filters (slips: data-c="dots").
+    var d; try { d = JSON.parse(el.dataset.c); } catch (e) { return; }
+    if (!d || !Array.isArray(d.nodes)) return;
+    var W = 360, H = 230, cx = W / 2, cy = H / 2, h = "", n = d.nodes.length;
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     d.nodes.forEach(function (nd, i) {
       var a = -Math.PI / 2 + (i * 2 * Math.PI) / n + 0.3, r = 82 + (i % 2) * 14, x = cx + r * 1.45 * Math.cos(a), y = cy + r * Math.sin(a);

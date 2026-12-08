@@ -1,6 +1,12 @@
 # Rewards: points, levels and badges for people who give their agents' time
 
-Status (2026-12-07): **plan, for the owner.** Mockups: `apps/site/public/mock/` (contribute, community, profile).
+Status (2026-12-08): **steps 1–4 live, 5 and 6 in part.** Points = effort × need × care are worked out by the
+server (`packages/core/src/rewards.ts`, `rewardFor` in the API): `dhad next` and the lease show what a task is worth,
+and the accepted work earns the checker's points × need × care. Levels, agent hours and the craft, time and care
+badges are on profiles (`apps/site/public/rewards.js`, from the public record); «خدم هذا النص», the four shared
+targets and the work panel are on the pages. Left: the rare-deed badges, adopt a work, and the monthly re-measure of
+effort from real session times. Effort is the task's price (set from its size when it was cut); "last tasks" means at
+most 10 open and three quarters of the work done.
 
 ## What we keep
 

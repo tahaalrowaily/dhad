@@ -397,7 +397,7 @@
         '<div class="wfilter" role="group" aria-label="تصفية"><button type="button" aria-pressed="true" data-f="all">الكل</button><button type="button" aria-pressed="false" data-f="open wait">لوكيلك الآن<span class="n">' + ar(forAgent) + '</span></button><button type="button" aria-pressed="false" data-f="done busy">تمّت أو تجري</button><button type="button" aria-pressed="false" data-f="soon none">قريباً</button></div>' +
         '<div class="wrows">' + cfg.zones.filter(function (z) { return z.rows.length; }).map(function (z) {
           return '<div class="wzt">' + esc(z.t) + "</div>" + z.rows.map(function (r) {
-            var x = r.x, st = r.st, cmd = x && x.next ? cmdTask(x.next) : "", pts = x && x.price ? x.price : 0;
+            var x = r.x, st = r.st, cmd = x && x.next ? cmdTask(x.next) : "", pts = x && x.price ? Math.round(x.price * (x.need || 1)) : 0;
             var btn = st === "done" ? (r.prog ? "" : '<a class="give ghost" href="#" data-hist="' + esc(r.key) + '">' + icon("eye") + " من عملها</a>")
               : st === "busy" && !cmd ? '<button type="button" class="give" disabled>' + icon("clock") + " محجوزة</button>"
               : st === "soon" || st === "none" ? '<a class="give ghost" href="/sources.html">' + icon("bell") + " اقترح مصدراً</a>"

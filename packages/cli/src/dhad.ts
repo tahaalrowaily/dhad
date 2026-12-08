@@ -274,6 +274,14 @@ async function main() {
     console.log(`  en: Task ${n}${goal ? ` of ${goal}` : ""}: ${about.en}`);
     if (about.href) console.log(`  page: ${about.href}`);
     console.log("");
+    // What the task is worth: effort (its price) × need × care, worked out by the site (docs/PLAN-rewards.md).
+    if (data.reward) {
+      const r = data.reward, WHY: Record<string, [string, string]> = { "one-source": ["عمل له مصدر واحد", "a work with one source"], target: ["في هدف مشترك", "in a shared target"], last: ["من آخر مهام العمل", "one of the work's last tasks"], waited: ["انتظرت أسابيع", "it has waited weeks"], trusted: ["درجتك «موثوق»", "you are trusted"], "low-checks": ["فحوصك الخفية دون ٧٠٪", "your hidden checks are under 70%"] };
+      const why = [...r.need_why, ...(r.care_why ? [r.care_why] : [])].filter((w: string) => WHY[w]);
+      console.log(`  ar: تساوي حتى ${ar(r.up_to)} نقطة: جهد ${r.effort_ar} (${ar(r.price)}) × حاجة ${ar(r.need).replace(".", "٫")} × دقة ${ar(r.care).replace(".", "٫")}${why.length ? "، لأنها " + why.map((w: string) => WHY[w][0]).join("، ") : ""}.`);
+      console.log(`  en: Worth up to ${r.up_to} points: ${r.effort} effort (${r.price}) × need ${r.need} × care ${r.care}${why.length ? " (" + why.map((w: string) => WHY[w][1]).join(", ") + ")" : ""}.`);
+      console.log("");
+    }
     console.log(`Leased ${data.task.id} until ${data.lease.expires_at}`);
     console.log(`Saved to ${taskPath(data.task.id)}`);
     if (data.brief) console.log("\n" + data.brief);

@@ -8,6 +8,10 @@ import {
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
 import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
+import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
+// The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
+import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
+const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
 import READINGS_JSON from "../../../data/openiti/readings.json" with { type: "json" };
 const READINGS = READINGS_JSON as unknown as Record<string, Reading[]>;
@@ -216,6 +220,8 @@ async function workOn(env: Env, k: string) {
   return {
     total, done: by.done ?? 0, open: by.open ?? 0, unresolved: by.unresolved ?? 0,
     worked: (worked.results[0] as { n: number }).n, held: l.n, held_at: l.at, price,
+    // Need for the work as a whole (one source, a shared target); the server adds the rest when a task is taken.
+    need: needOf({ oneSource: ONE_SOURCE.has(workOf(k).key), inTarget: TARGETS.some((t) => k.startsWith(t.prefix)), openLeft: null, createdAt: null }).x,
     owners: (who.results as { owner: string; n: number }[]).map((r) => r.owner),
     next: (first.results[0] as { id: string } | undefined)?.id ?? null,
   };
@@ -246,6 +252,31 @@ async function sharedTargets(env: Env) {
     }).filter((t) => t.total > 0),
   };
 }
+/**
+ * What a task is worth (docs/PLAN-rewards.md): effort (its price, set from its size) × need (one-source work, open
+ * shared target, last tasks of its kind in a work, weeks waited) × care (the owner's hidden-check record). Shown with
+ * the task when it is taken, and applied again when the work is accepted.
+ */
+async function rewardFor(env: Env, row: { id: string; price: number; created_at?: string | null }, who: string) {
+  const w = workOf(row.id);
+  const [left, o, spot] = await Promise.all([
+    env.DB.prepare(`SELECT (SELECT COUNT(*) FROM (SELECT 1 FROM tasks WHERE id >= ?1 AND id < ?2 AND +status != 'done' LIMIT ${LAST + 2})) AS n, (SELECT COUNT(*) FROM (SELECT 1 FROM tasks WHERE id >= ?1 AND id < ?2 LIMIT ${4 * (LAST + 2)})) AS total`).bind(w.prefix, upTo(w.prefix)).first<{ n: number; total: number }>(),
+    env.DB.prepare("SELECT accepted FROM owners WHERE handle = ?").bind(who).first<{ accepted: number }>(),
+    env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(who).first<{ hidden: number; caught: number }>(),
+  ]);
+  // The task itself is not done yet, so it is one of those left.
+  const need = needOf({ oneSource: ONE_SOURCE.has(w.key), inTarget: TARGETS.some((t) => row.id.startsWith(t.prefix)), openLeft: left?.n ?? null, total: left?.total ?? null, createdAt: row.created_at ?? null });
+  const care = careOf(tierOf(o?.accepted ?? 0, spot?.hidden ?? 0, spot?.caught ?? 0), spot?.hidden ?? 0, spot?.caught ?? 0);
+  const effort = effortOf(row.price);
+  return { price: row.price, effort: effort.name, effort_ar: effort.ar, need: need.x, need_why: need.why, care: care.x, care_why: care.why, up_to: earned(row.price, need.x, care.x) };
+}
+/** Light work of one kind beyond the first LIGHT_DAILY accepted today earns half. */
+async function lightOverCap(env: Env, section: string, price: number, who: string) {
+  if (effortOf(price).band !== 1) return false;
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE owner = ? AND created_at >= date('now') AND verdict = 'ACCEPTED' AND task_id >= ? AND task_id < ?").bind(who, section + "/", section + "0").first<{ n: number }>();
+  return (n?.n ?? 0) >= LIGHT_DAILY;
+}
+
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
   const task = await fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
@@ -384,7 +415,7 @@ function brief(task: any, notes: any[], env: Env): string {
   return lines.join("\n");
 }
 
-type TaskRow = { id: string; section: string; payload: string; price: number; status: string };
+type TaskRow = { id: string; section: string; payload: string; price: number; status: string; created_at: string | null };
 const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = tasks.id AND s.owner = ?)";
 /** An open task of the section the owner has not worked, picked at random without reading the whole section:
  *  every task carries a random key (rnd, migration 0018), so the first open task at or after a random point is a
@@ -392,14 +423,14 @@ const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = task
 async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
   const at = Math.random();
   const pick = (cmp: string, dir: string) => env.DB.prepare(
-    `SELECT id, section, payload, price, status FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
+    `SELECT id, section, payload, price, status, created_at FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
   ).bind(section, at, who).first<TaskRow>();
   return (await pick(">=", "ASC")) ?? (await pick("<", "DESC"));
 }
 /** The same within one item (a diwan, a book, a scanned book): its ids are a range of the primary key. */
 async function randomOpenIn(env: Env, section: string, prefix: string, who: string): Promise<TaskRow | null> {
   return env.DB.prepare(
-    `SELECT id, section, payload, price, status FROM tasks WHERE id >= ? AND id < ? AND +section = ? AND +status = 'open' AND ${NOT_MINE} ORDER BY RANDOM() LIMIT 1`,
+    `SELECT id, section, payload, price, status, created_at FROM tasks WHERE id >= ? AND id < ? AND +section = ? AND +status = 'open' AND ${NOT_MINE} ORDER BY RANDOM() LIMIT 1`,
   ).bind(prefix, upTo(prefix), section, who).first<TaskRow>();
 }
 
@@ -410,10 +441,10 @@ async function deskNext(req: Request, env: Env, url: URL) {
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
-  let row: { id: string; section: string; payload: string; price: number; status: string } | null;
+  let row: TaskRow | null;
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
-    row = await env.DB.prepare("SELECT id, section, payload, price, status FROM tasks WHERE id = ?").bind(want).first<any>();
+    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>();
     if (!row) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (row.status === "unresolved") return bad("This item is set aside until a fault in its text is fixed (for example, verse halves out of order in the edition). Choose another.", 409);
@@ -445,8 +476,8 @@ async function deskNext(req: Request, env: Env, url: URL) {
     // A done item stays done while others confirm it.
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
   ]);
-  const notes = await notesFor(env, row.id);
-  return json({ task, price: row.price, lease, notes, brief: brief(task, notes, env) });
+  const [notes, reward] = await Promise.all([notesFor(env, row.id), rewardFor(env, row, who)]);
+  return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) });
 }
 
 /** Reference texts for a citation check: the claimed refs plus any others the spans match. */
@@ -691,7 +722,7 @@ async function submit(req: Request, env: Env) {
   if (!body?.task || !body?.lease || !body?.result) return bad("Send { task, lease, agent, model, result }.");
   const hidden = await leaseHidden(env, String(body.lease), body.task, who);
   if (!hidden) return bad("That lease is not active. Take the task again with dhad next.", 409);
-  const row = await env.DB.prepare("SELECT payload, section, price, status FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number; status: string }>();
+  const row = await env.DB.prepare("SELECT payload, section, price, status, created_at FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number; status: string; created_at: string | null }>();
   if (!row) return bad("Unknown task.", 404);
   const task = await hydrate(env, row.payload);
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
@@ -704,9 +735,13 @@ async function submit(req: Request, env: Env) {
   const v = await runCheck(env, task, row.price, result, hidden, who);
   // A redo of the owner's own item (allowed where its last answer left a line unscannable) earns nothing.
   const redo = !!(await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(body.task, who).first());
-  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, independent, lease: body.lease, notes, redo });
+  // Need and care, read again now: the checker's points are multiplied by them (docs/PLAN-rewards.md).
+  const reward = v.verdict === "ACCEPTED" && !redo ? await rewardFor(env, { id: body.task, price: row.price, created_at: row.created_at }, who) : null;
+  const cut = reward ? await lightOverCap(env, row.section, row.price, who) : false;
+  const factor = reward ? { need: reward.need, care: reward.care, cut } : undefined;
+  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, independent, lease: body.lease, notes, redo, factor });
   await env.DB.batch(stmts);
-  return json({ ...v, points: v.points, ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
+  return json({ ...v, points: v.points, ...(reward ? { reward: { ...reward, light_over_cap: cut } } : {}), ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
 
 /**
@@ -714,13 +749,15 @@ async function submit(req: Request, env: Env) {
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
  * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
  */
-async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean }) {
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
   if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "verse" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
   // The owner redoing its own item (its answer had left a line unscannable) earns nothing.
   if (o.redo) v.points = 0;
+  // Need × care (and half for light work past the daily count), on what the checker gave.
+  if (o.factor && v.verdict === "ACCEPTED") v.points = earned(v.points, o.factor.need, o.factor.care, o.factor.cut);
   const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
 

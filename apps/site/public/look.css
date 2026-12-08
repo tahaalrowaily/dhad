@@ -450,7 +450,7 @@ html.still *,html.still *::before,html.still *::after{transition:none!important;
 .plate .ih{height:22px}.plate .he{height:40px}.plate .qe{height:34px}
 .plate .dk{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plate{background:transparent}:root:not([data-theme="light"]) .plate .lt{display:none}:root:not([data-theme="light"]) .plate .dk{display:block}:root:not([data-theme="light"]) .plate .he{filter:brightness(0) invert(1)}}
-:root[data-theme="dark"] .plate{background:transparent}:root[data-theme="dark"] .plate .lt{display:none}:root[data-theme="dark"] .plate .dk{display:block}:root[data-theme="dark"] .plate .he{filter:brightness(0) invert(1)}
+:root[data-mode="dark"] .plate{background:transparent}:root[data-mode="dark"] .plate .lt{display:none}:root[data-mode="dark"] .plate .dk{display:block}:root[data-mode="dark"] .plate .he{filter:brightness(0) invert(1)}
 html.still .scene.on .typing .lines span{width:100%}
 html.still .scene.on .typing .pg i{top:55%}
 /* work map: the item drawn in its parts, with a pin per task */
@@ -574,7 +574,7 @@ html.still .pt-thread i{animation:none;inset-inline-start:50%}
 .pt-dest b{display:block;font-size:.92rem}.pt-dest span span{font-size:.8rem;color:var(--ink-2);line-height:1.7}
 .pt-note{display:flex;gap:6px;align-items:center;margin:0}
 .pt .dk{display:none}
-:root[data-theme="dark"] .pt-plate{background:transparent;border-color:transparent}:root[data-theme="dark"] .pt .lt{display:none}:root[data-theme="dark"] .pt .dk{display:block}:root[data-theme="dark"] .pt .he{filter:brightness(0) invert(1)}:root[data-theme="dark"] .pt-ih img{filter:brightness(0) invert(1)}
+:root[data-mode="dark"] .pt-plate{background:transparent;border-color:transparent}:root[data-mode="dark"] .pt .lt{display:none}:root[data-mode="dark"] .pt .dk{display:block}:root[data-mode="dark"] .pt .he{filter:brightness(0) invert(1)}:root[data-mode="dark"] .pt-ih img{filter:brightness(0) invert(1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt-plate{background:transparent;border-color:transparent}:root:not([data-theme="light"]) .pt .lt{display:none}:root:not([data-theme="light"]) .pt .dk{display:block}:root:not([data-theme="light"]) .pt .he,:root:not([data-theme="light"]) .pt-ih img{filter:brightness(0) invert(1)}}
 @media (max-width:860px){.pt{grid-template-columns:1fr}}
 @media (max-width:560px){.pt-flow{grid-template-columns:1fr;gap:0}.pt-thread{height:26px;width:0;border-top:0;border-inline-start:2px dashed var(--gold-line);margin:0 auto}.pt-thread::after{display:none}.pt-thread i{animation:none;top:9px;inset-inline-start:-5px}}

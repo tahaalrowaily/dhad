@@ -16,15 +16,26 @@
   function kc(k) { return KIND[k] || "L-meter"; }
 
   // The layer bar. layers: [{ k, name, n }] (n: how many lines have it). on: the keys shown at first.
+  // A kind no line has yet: one line under the bar says so, instead of an empty row under every line.
+  function zero(k) {
+    if (document.getElementById("z-" + k)) return;
+    var st = document.createElement("style"); st.id = "z-" + k;
+    st.textContent = '[data-layers]:has(.lay .zero[data-l="' + k + '"]) .cv-l.none.l-' + k + "{display:none}" +
+      ".show-" + k + " .lay-note{display:block}.show-" + k + ' .lay-note [data-for="' + k + '"]{display:inline-flex}';
+    document.head.appendChild(st);
+  }
   function bar(layers, on) {
     on = on || [];
-    return '<div class="lay" role="group" aria-label="أجزاء العمل تحت كل سطر"><b>أظهر تحت كل سطر:</b>' +
+    var notes = "";
+    var html = '<div class="lay" role="group" aria-label="أجزاء العمل تحت كل سطر"><b>أظهر تحت كل سطر:</b>' +
       layers.map(function (l) {
-        var o = on.indexOf(l.k) >= 0;
-        return '<button type="button" class="' + kc(l.k) + (o ? " on" : "") + '" data-l="' + l.k + '" aria-pressed="' + o + '"><i></i>' + esc(l.name) +
+        var o = on.indexOf(l.k) >= 0, z = l.n === 0;
+        if (z) { zero(l.k); notes += '<span class="' + kc(l.k) + '" data-for="' + l.k + '"><i></i>' + esc(l.name) + "</span>"; }
+        return '<button type="button" class="' + kc(l.k) + (o ? " on" : "") + (z ? " zero" : "") + '" data-l="' + l.k + '" aria-pressed="' + o + '"><i></i>' + esc(l.name) +
           (l.n != null ? ' <span class="n">' + (l.n ? ar(l.n) : "لم يبدأ") + "</span>" : "") + "</button>";
       }).join("") +
       '<button type="button" data-l="all" aria-pressed="false">كل الأجزاء</button></div>';
+    return html + (notes ? '<p class="lay-note">لم يعمل عليها وكيل بعد في هذا النص: ' + notes + "</p>" : "");
   }
   // One part under one line. html empty: the part is still open on this line.
   function under(k, name, html, give) {

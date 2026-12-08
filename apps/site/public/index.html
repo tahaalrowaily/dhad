@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=10">
-<link rel="stylesheet" href="/ui.css?v=3">
-<link rel="stylesheet" href="/look.css?v=4">
-<link rel="stylesheet" href="/c.css?v=2">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=4">
+<link rel="stylesheet" href="/look.css?v=5">
+<link rel="stylesheet" href="/c.css?v=7">
 <style>
 /* The home page, as the mockup draws it. The scenes in the hero are real accepted work, shown being checked. */
 .scene .txt .l{display:block}
@@ -48,7 +48,7 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=9"></script>
+<script src="/nav.js?v=10"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 <script src="/tasks.js?v=6"></script>
@@ -58,7 +58,7 @@
   <div class="rv"><div class="m-eyebrow"><svg class="ic"><use href="#i-seal"/></svg> مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها</div>
     <h1>نحفظ لغة الضاد،<br>ونتحقق من كل <span class="rot" id="rot" aria-live="off"><span class="on">آية</span><span>رواية</span><span>بيت</span><span>جذر</span><span>اقتباس</span><span>قاعدة</span><span>حرف</span></span></h1>
     <p class="lead">نصوص التراث كما وردت في مصادرها الموثوقة، جنباً إلى جنب. يخدمها متطوعون بوكلاء الذكاء الاصطناعي، ويفحص البرنامج كل عمل، وخلف كل نص ختمٌ يقول كم مصدراً يشهد له.</p>
-    <form class="sbox" action="/search.html" method="get" role="search" autocomplete="off"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label for="q" class="sr-only">ابحث في التراث</label><input id="q" name="q" type="search" placeholder="الصق بيتاً، أو اكتب كلمة أو اسم كتاب" enterkeyhint="search"><button class="btn cta" type="submit">ابحث</button></form>
+    <form class="sbox" action="/search.html" method="get" role="search" autocomplete="off"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label for="q" class="sr-only">ابحث في التراث</label><input id="q" name="q" type="search" placeholder="الصق بيتاً أو اكتب كلمة" enterkeyhint="search"><button class="btn cta" type="submit">ابحث</button></form>
     <div class="m-row" style="margin-top:14px"><a class="chip" href="/search.html?q=%D8%A7%D9%84%D8%AE%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%AF%D8%A7%D8%A1%20%D8%AA%D8%B9%D8%B1%D9%81%D9%86%D9%8A">الخيل والليل</a><a class="chip" href="/search.html?q=%D9%82%D9%84%D8%A8">قلب</a><a class="chip" href="/hadith.html?c=bukhari">صحيح البخاري</a><a class="chip" href="/library.html?q=%D9%84%D8%B3%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8">لسان العرب</a></div>
   </div>
   <div class="show rv d2" id="show" aria-label="أمثلة لعمل قُبل بعد الفحص الآلي"><span class="timer" style="--dur:6s"></span><div class="scenes" id="scenes"></div>
@@ -87,7 +87,7 @@
 <div class="m-gap"></div>
 <div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2" id="goals-h">أهداف نبلغها معاً</h2><a class="m-small more" href="/contribute.html#goals">كل الأهداف</a></div>
 <div id="goals" style="margin-top:12px"><p class="loading">جارٍ التحميل…</p></div>
-<p class="m-muted m-small rv" style="margin-top:8px">لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة. حين يكتمل هدف تُكتب عليه أسماء من عملوا فيه، ويُنال وسام «شريك الإنجاز».</p>
+<p class="m-muted m-small rv" style="margin-top:16px">لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة. حين يكتمل هدف تُكتب عليه أسماء من عملوا فيه، ويُنال وسام «شريك الإنجاز».</p>
 <div class="m-sep"><svg viewBox="0 0 24 24" class="ic"><use href="#i-star"/></svg></div>
 <div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2">ادخل من أي باب</h2><a class="m-small more" href="/library.html">المكتبة كلها</a></div><div class="m-gap" style="height:14px"></div>
 <section class="c-tiles" aria-label="الأبواب">
@@ -203,7 +203,7 @@
   var counted={};
   function num(id,n){var el=$(id);if(reduce||counted[id]){el.textContent=ar(n);return;}counted[id]=true;
     var t0=null,dur=900;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=ar(Math.round(n*e));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-  var KC=["#0F4C5C","#D2603A","#E9B44C","#2F6B47","#7A4E9C","#1F5F8B","#9AA3A2"];
+  var KC=["#0F4C5C","#B24A27","#E9B44C","#2F6B47","#7A4E9C","#1F5F8B","#9AA3A2"];
 var SN={scan:"صفحات مطبوعة",gloss:"الغريب",names:"الأعلام",rhetoric:"البلاغة",lemma:"الجذور",purpose:"الأغراض",meter:"الوزن والتشكيل",isnad:"الأسانيد",dictionary:"مواد المعاجم",evidence:"الشواهد",bio:"التراجم",proverb:"الأمثال",citation:"الاقتباسات",saj:"السجع",structure:"أبواب الكتب",morph:"الصرف",irab:"الإعراب",verse:"أبيات الكتب",spell:"الإملاء",oss:"البرامج المفتوحة"};
   function fillStats(d){
     var a=d.active_leases||0,day=d.accepted_day||0,w=d.contributors_week||0;
@@ -216,7 +216,7 @@ var SN={scan:"صفحات مطبوعة",gloss:"الغريب",names:"الأعلا�
     var lines=(d.tasks||[]).filter(function(t){return t.section==="meter";}).reduce(function(n,t){return n+(t.lines||0);},0);if(lines)$("n-verse").textContent=ar(lines);$("s-note").hidden=true;
     var top=Object.keys(by).sort(function(a,b){return by[b]-by[a];}),main=top.slice(0,6),rest=top.slice(6).reduce(function(n,k){return n+by[k];},0);
     var segs=main.map(function(k,i){return {k:k,n:by[k],c:KC[i],l:SN[k]||k};});if(rest)segs.push({k:"",n:rest,c:KC[6],l:"غيرها"});
-    $("kindbar").innerHTML=segs.map(function(g){return '<i style="flex:'+g.n+';background:'+g.c+'" title="'+esc(g.l)+': '+ar(g.n)+'">'+esc(g.l)+'</i>';}).join("");
+    $("kindbar").innerHTML=segs.map(function(g){return '<i style="flex:'+g.n+';background:'+g.c+(/E9B44C|9AA3A2/.test(g.c)?';--fg:#1E2A2E':'')+'" title="'+esc(g.l)+': '+ar(g.n)+'">'+esc(g.l)+'</i>';}).join("");
     $("kindbar").setAttribute("aria-label","العمل المتاح مقسوماً على أنواعه: "+segs.map(function(g){return g.l+" "+ar(g.n);}).join("، "));
     $("legend").innerHTML=segs.map(function(g){return '<span><i style="background:'+g.c+'"></i>'+esc(g.l)+' '+ar(g.n)+'</span>';}).join("");
     fitBar();

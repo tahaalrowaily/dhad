@@ -501,3 +501,41 @@ footer.site .wrap.credit{display:flex;background:none;border-radius:0;color:inhe
 .vsrc .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 .vsrc .dot.o{background:var(--ok)}.vsrc .dot.g{background:var(--gold-line)}.vsrc .dot.r{background:var(--bad)}
 @media print{.vsrc .vs-note{display:none}}
+
+/* ---------- Readability pass (2026-12-08): decoration never sits under words ---------- */
+/* The girih ground: quieter, fading out on the side where lines of text start (the right, in Arabic), and every
+   line of text on it keeps a soft halo of the block's own colour, so no pattern line crosses a letter. */
+.girih{--halo:var(--block)}
+.c-hero.girih{--halo:var(--teal)}
+.c-band.girih{--halo:var(--fill-terra)}
+.girih::before,:is(main .page-head,main>.rv:first-child:has(>h1.m-h),.m-read>.rv:first-child:has(>h1.m-h))::before{opacity:.3;
+  -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 42%,#000 100%);mask-image:linear-gradient(to left,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 42%,#000 100%)}
+.girih :where(h1,h2,h3,h4,p,li,dt,dd,small,label,.crumbs,.crumbs a,.m-muted,.lede,.sub,.meta,bdi):not(.btn):not(.chip){text-shadow:0 0 3px var(--halo),0 0 8px var(--halo),0 0 14px var(--halo)}
+:is(main .page-head,main>.rv:first-child:has(>h1.m-h),.m-read>.rv:first-child:has(>h1.m-h)) :where(h1,p,li,small,.crumbs,.crumbs a,.m-muted){text-shadow:0 0 3px var(--block),0 0 8px var(--block),0 0 14px var(--block)}
+/* The footer is all text: its pattern is a faint texture only. */
+footer.site.girih::before{opacity:.13;-webkit-mask-image:none;mask-image:none}
+/* Links on the teal and terra blocks: a lighter gold that reads at small sizes. */
+.girih p a:not(.btn):not(.chip),.girih li a:not(.btn):not(.chip),footer.site .cols .mail a,footer.site bdi,footer.site .credit a,
+:is(main .page-head,main>.rv:first-child:has(>h1.m-h)) p a{color:#F6D58E}
+/* The home tiles' star sits in the empty top corner, away from the words. */
+.c-tile svg.st,.c-tile.big svg.st{inset-inline-start:auto!important;inset-inline-end:-38px!important;top:-38px!important;bottom:auto!important;opacity:.12}
+.c-tile.big svg.st{width:240px;height:240px;inset-inline-end:-60px!important;top:-90px!important;bottom:auto!important;opacity:.16}
+.c-tile>*:not(svg){position:relative}
+/* Contrast that fell short: the header button in dark mode, avatars' initials, the ticker's times, licence lines. */
+:root[data-mode="dark"] .cta-btn{color:#FFF8EE!important}
+.ticker .av{color:#fff!important}
+.ticker .when{opacity:1}
+.lic,span.lic{opacity:1;color:color-mix(in srgb,var(--ink) 45%,var(--ink-2))}
+/* Partners: two columns only where the flows have room; a destination never shrinks to a word a line. */
+@media (max-width:1100px){.pt{grid-template-columns:1fr}}
+.pt-flow{grid-template-columns:minmax(150px,200px) minmax(32px,.5fr) minmax(220px,1.5fr)}
+@media (max-width:560px){.pt-flow{grid-template-columns:1fr}}
+/* The floating work button on a phone: the icon and the count only, small, so it covers no line of text. */
+.workfab .fs{display:none}
+@media (max-width:640px){
+  .workfab{padding:0;width:46px;height:46px;justify-content:center;gap:0;border-radius:50%}
+  .workfab .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .workfab .fs{display:grid;place-items:center;position:absolute;top:-4px;inset-inline-start:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--saffron);color:#1E1410;font-size:.72rem;font-weight:800;border:2px solid var(--paper)}
+  /* the layer row scrolls sideways: its cut edge fades, so it reads as more to come */
+  .lay{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 36px);mask-image:linear-gradient(to left,transparent 0,#000 36px)}
+}

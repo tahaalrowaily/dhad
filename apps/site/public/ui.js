@@ -438,7 +438,8 @@
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { fab._in = e.isIntersecting; fab.classList.toggle("gone", fab._in || !fab._n); }); }).observe(panel);
     }
     fab._n = n;
-    fab.innerHTML = icon("agent") + " " + (n ? count(n, ["مهمة واحدة مفتوحة هنا", "مهمتان مفتوحتان هنا", "مهام مفتوحة هنا", "مهمة مفتوحة هنا"]) : "العمل على هذا النص");
+    // On a phone only the icon and the number show (the words stay for screen readers), so it covers no text.
+    fab.innerHTML = icon("agent") + ' <span class="fl">' + (n ? count(n, ["مهمة واحدة مفتوحة هنا", "مهمتان مفتوحتان هنا", "مهام مفتوحة هنا", "مهمة مفتوحة هنا"]) : "العمل على هذا النص") + "</span>" + (n ? '<span class="fs" aria-hidden="true">' + ar(n) + "</span>" : "");
     fab.classList.toggle("gone", !n || !!fab._in);
   }
 

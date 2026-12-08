@@ -3,10 +3,10 @@
 Every accepted result on the site, checked again with today's checkers (meter-0.8.1, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
-- Results checked: 253
+- Results checked: 256
 - Still passing: 236
-- No longer passing: 17
-- Task not found in the repository: 49
+- No longer passing: 20
+- Task not found in the repository: 50
 
 | Submission | Task | Owner | Accepted by | Reason now |
 | --- | --- | --- | --- | --- |
@@ -27,3 +27,6 @@ Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker chan
 | 301 | `meter/0768IbnNubataShacir.Diwan.JK007636/p0356` | tahaalrowaily | meter-0.8.0 | line 7: the letters of the second half differ from the source |
 | 305 | `meter/0354Mutanabbi.Diwan.JK007610/p0004` | tahaalrowaily | meter-0.8.0 | line 2: the letters of the second half differ from the source |
 | 306 | `meter/1290CabdGhaffarAkhras.Diwan.JK007640/p0091` | tahaalrowaily | meter-0.8.0 | line 6: the letters of the second half differ from the source |
+| 308 | `meter/0001AbuTalibCabdManaf.Diwan.JK007501/p0009` | tahaalrowaily | meter-0.8.1 | line 2: the letters of the second half differ from the source |
+| 309 | `meter/0068QaysMajnunLayla.Diwan.JK007560/p0048` | tahaalrowaily | meter-0.8.1 | line 8: the letters of the second half differ from the source |
+| 310 | `evidence/0395IbnFarisQazwini.MucjamMaqayis.JK008008/e02736` | tahaalrowaily | evidence-0.2.0 | verse 1: the span also matches poem/0001NabighaDhubyani.Diwan.JK007511/p0002#9; list every place it matches |

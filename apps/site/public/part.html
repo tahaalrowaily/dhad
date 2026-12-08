@@ -17,10 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
-<link rel="stylesheet" href="/ui.css?v=2">
-<link rel="stylesheet" href="/look.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/look.css?v=4">
+<link rel="stylesheet" href="/c.css?v=2">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
@@ -82,11 +83,18 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 .vv .vf{display:block;font-family:var(--f-body);font-size:.62rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
 .vv .vm{grid-column:1 / -1;font-family:var(--f-body);font-size:.7rem;color:var(--ink-2);text-align:center}
 @media (max-width:640px){.vv{grid-template-columns:minmax(0,1fr)}.vv .vh:first-child{text-align:right}.vv .vh:last-of-type{text-align:left;padding-inline-start:1.5em}.vv .vsep{display:none}}
+.c-phead h1.naskh{font-family:var(--f-display);font-weight:700}
+.c-phead #by{margin:4px 0 0}
+.c-phead .legend{color:color-mix(in srgb,#F6F1E7 85%,transparent)}
+.ptools{margin-top:6px}
+.ptext{background:var(--sheet);border:2px solid var(--rule);border-radius:28px;padding:24px clamp(16px,3vw,34px)}
+.notescard{border-radius:28px}
+.notescard h2{color:var(--teal)}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=8"></script>
+<script src="/nav.js?v=9"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/layers.js?v=1"></script>
@@ -94,10 +102,12 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
 <div class="pcol" id="read">
-  <div class="rv">
-    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/books.html">خريطة الاقتباسات</a><span aria-hidden="true"></span><a id="crumb" href="/books.html">…</a></nav>
-    <div class="m-row" style="justify-content:space-between;margin-top:6px;align-items:flex-start"><div><h1 class="m-h naskh" id="title" style="margin:0">…</h1><div class="m-muted" id="by" style="margin-top:4px"></div></div><div id="sealbox"></div></div>
+  <header class="c-phead girih rv">
+    <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/books.html">خريطة الاقتباسات</a><span aria-hidden="true"></span><a id="crumb" href="/books.html">…</a></nav>
+    <div class="row"><div><h1 class="naskh" id="title">…</h1><p class="by" id="by"></p></div><div id="sealbox"></div></div>
     <div class="m-row m-chrome-dim" style="justify-content:space-between;margin-top:10px"><div class="legend" id="legend"><span><i style="background:var(--lapis-soft);border:1px solid var(--lapis)"></i>بيت مقتبس</span><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>آية</span><span>كل اقتباس مطابق لمصدره حرفاً بحرف</span></div><span class="m-small m-muted" id="facts"></span></div>
+  </header>
+  <div class="ptools">
     <div class="m-chrome-dim" style="margin-top:10px"><span class="pager" id="pager"></span></div>
     <div class="eds" id="eds"></div>
     <div id="layers"></div>

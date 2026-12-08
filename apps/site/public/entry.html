@@ -17,10 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
-<link rel="stylesheet" href="/ui.css?v=2">
-<link rel="stylesheet" href="/look.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/look.css?v=4">
+<link rel="stylesheet" href="/c.css?v=2">
 <style>
 /* Layout: a lexicon entry (مادة): the root as the running head, the text below; once split, each piece
    takes the look a printed dictionary gives it: headwords bold, senses numbered, witnesses set apart. */
@@ -64,31 +65,40 @@ aside .box{font-size:.9rem;line-height:1.9}
 .switch{margin-top:8px}
 .ebox h3{font-size:1rem;margin:0 0 8px;display:flex;gap:8px;align-items:center}
 .ebox{font-size:.92rem;line-height:1.9}
+.c-phead h1.root{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);letter-spacing:.08em;margin:8px 0 2px}
+.c-phead #where{margin:0}
+.parts-h{margin:30px 0 12px}
+.eparts>*{background:var(--sheet);border:2px solid var(--rule);border-radius:24px;padding:18px 20px;position:relative;overflow:hidden}
+.eparts>*::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:var(--teal)}
+.eparts>*:nth-child(2)::before{background:var(--terra)}.eparts>*:nth-child(3)::before{background:var(--saffron)}.eparts>*:nth-child(4)::before{background:var(--ok)}
+.eparts h3{font-family:var(--f-head);color:var(--teal);font-size:1.1rem;display:flex;gap:8px;align-items:center;margin:4px 0 10px}
+#legend{background:var(--sheet);border:2px solid var(--rule);border-radius:999px;padding:8px 16px;width:max-content;max-width:100%}
+#text.m-card{border-radius:28px;padding:24px clamp(16px,3vw,34px)}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=8"></script>
+<script src="/nav.js?v=9"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 <script src="/pager.js?v=6"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-<div class="m-read" style="max-width:860px" id="read">
-  <div class="m-row rv m-chrome-dim" style="justify-content:space-between;align-items:flex-end">
-    <div><nav class="m-muted m-small" aria-label="المسار"><a href="/dictionaries.html" style="color:inherit">المعاجم</a> › <a href="/dictionaries.html" id="dlink" style="color:inherit"><span id="crumb">…</span></a> › <span>مادة</span></nav>
-      <h1 class="m-h root" id="root">…</h1><div class="m-muted m-small" id="where"></div></div>
-    <div id="sealbox"></div>
-  </div>
-  <div class="m-row m-chrome-dim" id="same" style="margin:12px 0 0" hidden></div>
-  <div class="m-row m-chrome-dim" id="splitrow" style="margin-top:10px" hidden></div>
+<div id="read">
+  <header class="c-phead girih rv">
+    <nav class="crumbs" aria-label="المسار"><a href="/dictionaries.html">المعاجم</a><span aria-hidden="true"></span><a href="/dictionaries.html" id="dlink"><span id="crumb">…</span></a><span aria-hidden="true"></span><span>مادة</span></nav>
+    <div class="row"><div><h1 class="root" id="root">…</h1><p class="by" id="where"></p></div><div id="sealbox"></div></div>
+    <div class="m-row" id="same" style="margin:12px 0 0" hidden></div>
+    <div class="m-row" id="splitrow" style="margin-top:10px" hidden></div>
+  </header>
   <div class="legend rv m-chrome-dim" id="legend" style="margin-top:10px" hidden><span class="hw">الكلمة المشروحة</span><span class="sense" data-n="١">المعنى</span><span class="form">الصيغة</span><span class="quran">القرآن</span><span class="hadith">الحديث</span><span class="auth">العالِم المنقول عنه</span></div>
   <div class="m-gap" style="height:14px"></div>
   <article class="readable m-card rv" id="text"><p class="empty loading">جارٍ التحميل…</p></article>
   <div class="eprev m-chrome-dim" id="pager"></div>
   <div id="others"></div>
   <div class="m-gap"></div>
-  <div class="m-grid2" id="side"></div>
+  <h2 class="m-h2 parts-h">كل ما عُمل على هذه المادة</h2>
+  <div class="m-grid2 eparts" id="side"></div>
 </div>
 <div class="m-gap"></div><section id="work"></section>
 </main>

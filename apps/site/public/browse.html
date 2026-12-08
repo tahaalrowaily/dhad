@@ -17,10 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
-<link rel="stylesheet" href="/ui.css?v=2">
-<link rel="stylesheet" href="/look.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/look.css?v=4">
+<link rel="stylesheet" href="/c.css?v=2">
 <style>
 /* One diwan, as the mockup draws it: its spine and evidence seal, the rhyme letters as tall chips sized by how many
    poems end on them, then the poems as rows named by their opening half-line. Other diwans are one tap away. */
@@ -36,7 +37,7 @@
 .pick summary::-webkit-details-marker{display:none}
 .pick summary::after{content:"";display:inline-block;width:.38em;height:.38em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin-inline-start:.6em;vertical-align:.12em;transition:transform .15s}
 .pick[open] summary::after{transform:rotate(-45deg);vertical-align:.25em}
-.pick-in{padding:0 16px 16px;display:grid;gap:12px}
+.pick-in{padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .pick-in input{font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink)}
 .dlist{max-height:min(46vh,420px);overflow-y:auto;padding:2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .dlist button{font:inherit;text-align:start;display:grid;gap:1px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
@@ -59,16 +60,20 @@
 .lst .it .matla{font-family:var(--f-display);font-size:1.12rem;line-height:1.7}
 .lst .it .tg{gap:8px;flex-wrap:nowrap}
 @media (max-width:640px){.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.letters::-webkit-scrollbar{display:none}.letters .chip{flex:none;width:48px}.lst .it{grid-template-columns:auto 1fr}.lst .it .tg{grid-column:2}.dhead .spine{width:34px!important;height:96px!important}}
+.bhead .dhead{margin-top:10px}
+.bhead h1.m-h{color:#F6F1E7}
+.bhead .spine{box-shadow:0 0 0 3px rgba(246,241,231,.25)}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=8"></script>
+<script src="/nav.js?v=9"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <nav class="m-muted m-small rv" aria-label="المسار"><a href="/library.html" style="color:inherit">المكتبة</a> › <a href="/library.html?k=diwan" style="color:inherit">الدواوين</a></nav>
-  <div class="dhead rv" style="margin-top:8px">
+  <header class="c-phead girih rv bhead">
+  <nav class="crumbs" aria-label="المسار"><a href="/library.html" style="color:inherit">المكتبة</a> › <a href="/library.html?k=diwan" style="color:inherit">الدواوين</a></nav>
+  <div class="dhead" style="margin-top:8px">
     <span class="spine k-diwan" id="spine" style="width:46px;height:120px" aria-hidden="true"></span>
     <div style="flex:1;min-width:0">
       <div class="m-eyebrow" id="eyebrow">الدواوين</div>
@@ -76,6 +81,7 @@
       <div class="m-row" id="coll-meta"></div>
     </div>
   </div>
+  </header>
   <div class="facts rv" id="facts" hidden><span><b id="f-poems">—</b>قصيدة</span><span><b id="f-lines">—</b>بيت</span><span><b id="f-done">—</b>تمّت</span><div class="bar" id="f-bar" style="height:8px"><i class="o" style="--w:0%"></i></div></div>
   <details class="pick" id="pick">
     <summary>اختر ديواناً آخر</summary>

@@ -17,10 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
-<link rel="stylesheet" href="/ui.css?v=2">
-<link rel="stylesheet" href="/look.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/look.css?v=4">
+<link rel="stylesheet" href="/c.css?v=2">
 <style>
 /* Layout: the thumb index of a lexicon (أبواب المعجم): choose the dictionary, then the letter, then the root. */
 .look{display:flex;gap:8px;width:100%;max-width:520px;margin-top:6px}
@@ -76,19 +77,20 @@
 .tline g.d{cursor:pointer}
 .tline g.d:hover circle,.tline g.d.on circle{fill:var(--lapis)}
 .tline g.d.on text{fill:var(--lapis);font-weight:600}
+.dhero h1.m-h{color:#F6F1E7}
 </style>
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=8"></script>
+<script src="/nav.js?v=9"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="m-read" style="max-width:760px;text-align:center">
-    <h1 class="m-h rv">المعاجم</h1>
-    <p class="m-muted rv" id="lead" style="line-height:1.9">كل مادة تُعرض كما في المعجم، وتبحث في المعاجم كلها بكلمة واحدة.</p>
-    <form class="sbox rv" id="lf" style="margin-top:14px" action="/dictionaries.html" role="search" autocomplete="off"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="lq">ابحث عن كلمة في كل المعاجم</label><input id="lq" name="q" type="search" placeholder="اكتب كلمة، مثل: قلب" enterkeyhint="search"><button class="btn" type="submit">ابحث</button></form>
+  <div class="c-phead girih rv dhero" style="text-align:center">
+    <h1 class="m-h">المعاجم</h1>
+    <p class="m-muted" id="lead" style="line-height:1.9">كل مادة تُعرض كما في المعجم، وتبحث في المعاجم كلها بكلمة واحدة.</p>
+    <form class="sbox" id="lf" style="margin-top:14px;max-width:640px;margin-inline:auto" action="/dictionaries.html" role="search" autocomplete="off"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="lq">ابحث عن كلمة في كل المعاجم</label><input id="lq" name="q" type="search" placeholder="اكتب كلمة، مثل: قلب" enterkeyhint="search"><button class="btn" type="submit">ابحث</button></form>
   </div>
   <section class="m-card rv" id="found" style="text-align:center;margin-top:22px" hidden aria-live="polite"></section>
   <div class="m-gap"></div>

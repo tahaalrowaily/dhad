@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0395IbnFarisQazwini.MucjamMaqayis.JK008008",
+ "work": "0395IbnFarisQazwini.MucjamMaqayis.JK008008",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0395IbnFarisQazwini/0395IbnFarisQazwini.MucjamMaqayis/0395IbnFarisQazwini.MucjamMaqayis.JK008008-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1212,
+    2670
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "Masaha003703Vols",
+   "label": "عبد السلام محمد هارون، منشورات مكتب التبليغ الإسلامي التابع للحوزة العلمية في قم",
+   "lineage": "عبد السلام محمد هارون منشورات مكتب التبليغ الإسلامي التابع للحوزة العلمية في قم",
+   "counts": {
+    "agree": 2572,
+    "differs": 1869,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0395IbnFarisQazwini/0395IbnFarisQazwini.MucjamMaqayis/0395IbnFarisQazwini.MucjamMaqayis.Masaha003703Vols-ara1",
+    "library": "المساحة"
+   }
+  },
+  {
+   "id": "Shamela0021710",
+   "label": "عبد السلام محمد هارون، دار الفكر",
+   "lineage": "عبد السلام محمد هارون دار الفكر",
+   "counts": {
+    "agree": 3331,
+    "differs": 1110,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0395IbnFarisQazwini/0395IbnFarisQazwini.MucjamMaqayis/0395IbnFarisQazwini.MucjamMaqayis.Shamela0021710-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 4445,
+  "agree": 3484,
+  "differs": 2022,
+  "absent": 4,
+  "all": 2419
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0711IbnManzurIfriqi.LisanCarab.JK000880",
+ "work": "0711IbnManzurIfriqi.LisanCarab.JK000880",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0725AH",
+   "commit": "056df249d6619b428a78f1d69a8ab2851b97b0a6",
+   "path": "data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab/0711IbnManzurIfriqi.LisanCarab.JK000880-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1161,
+    1486
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0034695",
+   "label": "عبد الله علي الكبير + محمد أحمد حسب الله + هاشم محمد الشاذلي، دار المعارف",
+   "lineage": "عبد الله علي الكبير محمد أحمد حسب الله هاشم محمد الشاذلي دار المعارف",
+   "counts": {
+    "agree": 182,
+    "differs": 505,
+    "absent": 8885
+   },
+   "source": {
+    "repo": "OpenITI/0725AH",
+    "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+    "path": "data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab/0711IbnManzurIfriqi.LisanCarab.ShamAY0034695-ara2",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0001687",
+   "label": "دار صادر - بيروت",
+   "lineage": "دار صادر بيروت",
+   "counts": {
+    "agree": 384,
+    "differs": 9016,
+    "absent": 172
+   },
+   "source": {
+    "repo": "OpenITI/0725AH",
+    "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+    "path": "data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab/0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1.mARkdown",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 9572,
+  "agree": 556,
+  "differs": 9020,
+  "absent": 8888,
+  "all": 10
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

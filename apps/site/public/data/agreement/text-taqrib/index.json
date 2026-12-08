@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "text",
+ "key": "taqrib",
+ "work": "0852IbnHajarCasqalani.TaqribTahdhib.JK000121",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0875AH",
+   "commit": "60c4742b5d77bee2058148bf0f22125727a338a6",
+   "path": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/0852IbnHajarCasqalani.TaqribTahdhib.JK000121-ara1.completed",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0034607",
+   "label": "أبو الأشبال صغير أحمد شاغف الباكستاني، دار العاصمة",
+   "lineage": "أبو الأشبال صغير أحمد شاغف الباكستاني دار العاصمة",
+   "counts": {
+    "agree": 7052,
+    "differs": 1763,
+    "absent": 5
+   },
+   "source": {
+    "repo": "OpenITI/0875AH",
+    "commit": "84bcccb29e25e83b29d8a662c20a088d0d278a43",
+    "path": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/0852IbnHajarCasqalani.TaqribTahdhib.ShamAY0034607-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0008609",
+   "label": "محمد عوامة، دار الرشيد - سوريا",
+   "lineage": "محمد عوامة دار الرشيد سوريا",
+   "counts": {
+    "agree": 6605,
+    "differs": 2211,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0875AH",
+    "commit": "84bcccb29e25e83b29d8a662c20a088d0d278a43",
+    "path": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.TaqribTahdhib/0852IbnHajarCasqalani.TaqribTahdhib.Shamela0008609-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 8824,
+  "agree": 7662,
+  "differs": 2821,
+  "absent": 5,
+  "all": 5995
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

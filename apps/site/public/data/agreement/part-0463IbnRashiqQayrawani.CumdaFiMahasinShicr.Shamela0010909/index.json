@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909",
+ "work": "0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0475AH",
+   "commit": "cc9beb0d9645e8cdce892556423b9926a127054f",
+   "path": "data/0463IbnRashiqQayrawani/0463IbnRashiqQayrawani.CumdaFiMahasinShicr/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.Shamela0010909-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1222,
+    18206
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK010637",
+   "label": "نسخة جامع الكتب الإسلامية (JK010637)",
+   "lineage": "JK010637",
+   "counts": {
+    "agree": 41,
+    "differs": 0,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0475AH",
+    "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6",
+    "path": "data/0463IbnRashiqQayrawani/0463IbnRashiqQayrawani.CumdaFiMahasinShicr/0463IbnRashiqQayrawani.CumdaFiMahasinShicr.JK010637-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 41,
+  "agree": 41,
+  "differs": 0,
+  "absent": 0,
+  "all": 41
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

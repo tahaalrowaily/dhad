@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0395AbuHilalCaskari.DiwanMacani.Shamela0006909",
+ "work": "0395AbuHilalCaskari.DiwanMacani.Shamela0006909",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.Shamela0006909-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1220,
+    18138
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK006921",
+   "label": "دار الجيل",
+   "lineage": "دار الجيل",
+   "counts": {
+    "agree": 40,
+    "differs": 2,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.DiwanMacani/0395AbuHilalCaskari.DiwanMacani.JK006921-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 42,
+  "agree": 40,
+  "differs": 2,
+  "absent": 0,
+  "all": 40
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

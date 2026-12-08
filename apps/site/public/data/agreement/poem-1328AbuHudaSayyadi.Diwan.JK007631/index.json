@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "1328AbuHudaSayyadi.Diwan.JK007631",
+ "work": "1328AbuHudaSayyadi.Diwan.JK007631",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1350AH",
+   "commit": "6d0c197e84a46a3cadbd36a045d09cb2bc9aa71e",
+   "path": "data/1328AbuHudaSayyadi/1328AbuHudaSayyadi.Diwan/1328AbuHudaSayyadi.Diwan.JK007631-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037820",
+   "label": "نسخة الشاملة (ShamAY0037820)",
+   "lineage": "ShamAY0037820",
+   "counts": {
+    "agree": 292,
+    "differs": 64,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/1350AH",
+    "commit": "fd015b10610f2dfc0c4d8faf14d0a17e54f1f972",
+    "path": "data/1328AbuHudaSayyadi/1328AbuHudaSayyadi.Diwan/1328AbuHudaSayyadi.Diwan.ShamAY0037820-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 356,
+  "agree": 292,
+  "differs": 64,
+  "absent": 0,
+  "all": 292
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

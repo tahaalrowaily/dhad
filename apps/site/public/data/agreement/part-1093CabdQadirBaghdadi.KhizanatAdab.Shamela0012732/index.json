@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732",
+ "work": "1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1241,
+    18635
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007143",
+   "label": "محمد نبيل طريفي/اميل بديع اليعقوب، دار الكتب العلمية",
+   "lineage": "محمد نبيل طريفياميل بديع اليعقوب دار الكتب العلمية",
+   "counts": {
+    "agree": 275,
+    "differs": 46,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/1100AH",
+    "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+    "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.JK007143-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0033782",
+   "label": "محمد نبيل طريفي/اميل بديع اليعقوب، دار الكتب العلمية",
+   "lineage": "محمد نبيل طريفياميل بديع اليعقوب دار الكتب العلمية",
+   "counts": {
+    "agree": 274,
+    "differs": 47,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/1100AH",
+    "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+    "path": "data/1093CabdQadirBaghdadi/1093CabdQadirBaghdadi.KhizanatAdab/1093CabdQadirBaghdadi.KhizanatAdab.ShamAY0033782-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 321,
+  "agree": 279,
+  "differs": 51,
+  "absent": 0,
+  "all": 270
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

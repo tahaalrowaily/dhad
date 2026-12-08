@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0395AbuHilalCaskari.Sinacatayn.Shamela0023787",
+ "work": "0395AbuHilalCaskari.Sinacatayn.Shamela0023787",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.Sinacatayn/0395AbuHilalCaskari.Sinacatayn.Shamela0023787-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1245,
+    19132
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK006910",
+   "label": "علي محمد البجاوي ومحمد أبو الفضل إبراهيم، المكتبة العصرية",
+   "lineage": "علي محمد البجاوي ومحمد أبو الفضل إبراهيم المكتبة العصرية",
+   "counts": {
+    "agree": 0,
+    "differs": 26,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0395AbuHilalCaskari/0395AbuHilalCaskari.Sinacatayn/0395AbuHilalCaskari.Sinacatayn.JK006910-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 26,
+  "agree": 0,
+  "differs": 26,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

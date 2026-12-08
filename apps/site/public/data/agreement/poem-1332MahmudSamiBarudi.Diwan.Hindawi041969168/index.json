@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "1332MahmudSamiBarudi.Diwan.Hindawi041969168",
+ "work": "1332MahmudSamiBarudi.Diwan.Hindawi041969168",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1350AH",
+   "commit": "6d0c197e84a46a3cadbd36a045d09cb2bc9aa71e",
+   "path": "data/1332MahmudSamiBarudi/1332MahmudSamiBarudi.Diwan/1332MahmudSamiBarudi.Diwan.Hindawi041969168-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037857",
+   "label": "نسخة الشاملة (ShamAY0037857)",
+   "lineage": "ShamAY0037857",
+   "counts": {
+    "agree": 80,
+    "differs": 82,
+    "absent": 170
+   },
+   "source": {
+    "repo": "OpenITI/1350AH",
+    "commit": "fd015b10610f2dfc0c4d8faf14d0a17e54f1f972",
+    "path": "data/1332MahmudSamiBarudi/1332MahmudSamiBarudi.Diwan/1332MahmudSamiBarudi.Diwan.ShamAY0037857-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 332,
+  "agree": 80,
+  "differs": 82,
+  "absent": 170,
+  "all": 80
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

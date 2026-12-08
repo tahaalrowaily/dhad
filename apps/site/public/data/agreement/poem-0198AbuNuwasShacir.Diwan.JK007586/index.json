@@ -1,0 +1,74 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0198AbuNuwasShacir.Diwan.JK007586",
+ "work": "0198AbuNuwasShacir.Diwan.JK007586",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0200AH",
+   "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+   "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.JK007586-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007604",
+   "label": "نسخة جامع الكتب الإسلامية (JK007604)",
+   "lineage": "JK007604",
+   "counts": {
+    "agree": 2,
+    "differs": 0,
+    "absent": 171
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.JK007604-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0037825",
+   "label": "نسخة الشاملة (ShamAY0037825)",
+   "lineage": "ShamAY0037825",
+   "counts": {
+    "agree": 165,
+    "differs": 8,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.ShamAY0037825-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0037852",
+   "label": "نسخة الشاملة (ShamAY0037852)",
+   "lineage": "ShamAY0037852",
+   "counts": {
+    "agree": 2,
+    "differs": 0,
+    "absent": 171
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0198AbuNuwasShacir/0198AbuNuwasShacir.Diwan/0198AbuNuwasShacir.Diwan.ShamAY0037852-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 173,
+  "agree": 165,
+  "differs": 8,
+  "absent": 171,
+  "all": 2
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,78 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145",
+ "work": "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0775AH",
+   "commit": "61b0c7891699554aeff8dffdb8b1a2a59d2d22ab",
+   "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    3690,
+    4142
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001451",
+   "label": "المكتبة العلمية",
+   "lineage": "المكتبة العلمية",
+   "counts": {
+    "agree": 2029,
+    "differs": 720,
+    "absent": 47
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.JK001451-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Masaha003514",
+   "label": "منشورات دار الرضي‌",
+   "lineage": "منشورات دار الرضي",
+   "counts": {
+    "agree": 358,
+    "differs": 2415,
+    "absent": 23
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.Masaha003514-ara1",
+    "library": "المساحة"
+   }
+  },
+  {
+   "id": "ShamAY0034679",
+   "label": "المكتبة العصرية",
+   "lineage": "المكتبة العصرية",
+   "counts": {
+    "agree": 406,
+    "differs": 2367,
+    "absent": 23
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0770IbnMuhammadFayyumiHamawi/0770IbnMuhammadFayyumiHamawi.MisbahMunir/0770IbnMuhammadFayyumiHamawi.MisbahMunir.ShamAY0034679-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 2796,
+  "agree": 2094,
+  "differs": 2488,
+  "absent": 47,
+  "all": 280
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

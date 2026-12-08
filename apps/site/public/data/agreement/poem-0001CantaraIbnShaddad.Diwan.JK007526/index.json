@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0001CantaraIbnShaddad.Diwan.JK007526",
+ "work": "0001CantaraIbnShaddad.Diwan.JK007526",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.JK007526-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "LAL2018100901",
+   "label": "جيمس مونتغنري",
+   "lineage": "جيمس مونتغنري",
+   "counts": {
+    "agree": 6,
+    "differs": 13,
+    "absent": 201
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.LAL2018100901-ara2",
+    "library": "OpenITI"
+   }
+  },
+  {
+   "id": "ShamAY0037906",
+   "label": "نسخة الشاملة (ShamAY0037906)",
+   "lineage": "ShamAY0037906",
+   "counts": {
+    "agree": 94,
+    "differs": 14,
+    "absent": 112
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001CantaraIbnShaddad/0001CantaraIbnShaddad.Diwan/0001CantaraIbnShaddad.Diwan.ShamAY0037906-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 220,
+  "agree": 98,
+  "differs": 26,
+  "absent": 215,
+  "all": 2
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

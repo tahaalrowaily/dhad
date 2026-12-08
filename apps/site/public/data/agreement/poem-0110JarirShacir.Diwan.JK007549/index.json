@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0110JarirShacir.Diwan.JK007549",
+ "work": "0110JarirShacir.Diwan.JK007549",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0125AH",
+   "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+   "path": "data/0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.JK007549-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Sham19Y0133412",
+   "label": "د. نعمان محمد أمين طه، دار المعارف، القاهرة - مصر",
+   "lineage": "د نعمان محمد أمين طه دار المعارف القاهرة مصر",
+   "counts": {
+    "agree": 17,
+    "differs": 153,
+    "absent": 457
+   },
+   "source": {
+    "repo": "OpenITI/0125AH",
+    "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+    "path": "data/0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.Sham19Y0133412-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0037926",
+   "label": "نسخة الشاملة (ShamAY0037926)",
+   "lineage": "ShamAY0037926",
+   "counts": {
+    "agree": 563,
+    "differs": 64,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0125AH",
+    "commit": "c8e0444fe90c9bfcc8bd9245b6a255d05d125210",
+    "path": "data/0110JarirShacir/0110JarirShacir.Diwan/0110JarirShacir.Diwan.ShamAY0037926-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 627,
+  "agree": 564,
+  "differs": 190,
+  "absent": 457,
+  "all": 16
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

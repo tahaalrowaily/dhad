@@ -1,0 +1,78 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0779IbnBattuta.Rihla.Shamela0011769",
+ "work": "0779IbnBattuta.Rihla.Shamela0011769",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Shamela0011769-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1311,
+    20127
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000409",
+   "label": "د. علي المنتصر الكتاني، مؤسسة الرسالة",
+   "lineage": "د علي المنتصر الكتاني مؤسسة الرسالة",
+   "counts": {
+    "agree": 0,
+    "differs": 56,
+    "absent": 6
+   },
+   "source": {
+    "repo": "OpenITI/0800AH",
+    "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+    "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.JK000409-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Rafed0002357Vols",
+   "label": "عبد الهادي التازي",
+   "lineage": "عبد الهادي التازي",
+   "counts": {
+    "agree": 3,
+    "differs": 59,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0800AH",
+    "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+    "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Rafed0002357Vols-ara1",
+    "library": "OpenITI"
+   }
+  },
+  {
+   "id": "Shamela0012009",
+   "label": "دار الشرق العربي",
+   "lineage": "دار الشرق العربي",
+   "counts": {
+    "agree": 0,
+    "differs": 58,
+    "absent": 4
+   },
+   "source": {
+    "repo": "OpenITI/0800AH",
+    "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+    "path": "data/0779IbnBattuta/0779IbnBattuta.Rihla/0779IbnBattuta.Rihla.Shamela0012009-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 62,
+  "agree": 3,
+  "differs": 61,
+  "absent": 6,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

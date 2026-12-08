@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "1364MacrufRusafi.Diwan.JK007642",
+ "work": "1364MacrufRusafi.Diwan.JK007642",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1375AH",
+   "commit": "ea967f36a0e26af2c839bc5f529e5898d1e476af",
+   "path": "data/1364MacrufRusafi/1364MacrufRusafi.Diwan/1364MacrufRusafi.Diwan.JK007642-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Hindawi051703160",
+   "label": "مصطفى الغلاييني",
+   "lineage": "مصطفى الغلاييني",
+   "counts": {
+    "agree": 45,
+    "differs": 165,
+    "absent": 102
+   },
+   "source": {
+    "repo": "OpenITI/1375AH",
+    "commit": "e31bfbd7eb7f1e4b8c7e7279719b2ce4fa19ede8",
+    "path": "data/1364MacrufRusafi/1364MacrufRusafi.Diwan/1364MacrufRusafi.Diwan.Hindawi051703160-ara1",
+    "library": "هنداوي"
+   }
+  }
+ ],
+ "counts": {
+  "units": 312,
+  "agree": 45,
+  "differs": 165,
+  "absent": 102,
+  "all": 45
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

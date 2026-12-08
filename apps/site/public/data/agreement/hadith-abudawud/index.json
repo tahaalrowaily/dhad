@@ -1,0 +1,72 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "hadith",
+ "key": "abudawud",
+ "work": "0275AbuDawudSijistani.Sunan.JK000142",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0275AH",
+   "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.JK000142-ara1"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0033960",
+   "label": "دار الكتاب العربي بيروت",
+   "lineage": "دار الكتاب العربي بيروت",
+   "counts": {
+    "agree": 4359,
+    "differs": 888,
+    "absent": 28
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0001726",
+   "label": "محمد محيي الدين عبد الحميد، المكتبة العصرية، صيدا - بيروت",
+   "lineage": "محمد محيي الدين عبد الحميد المكتبة العصرية صيدا بيروت",
+   "counts": {
+    "agree": 4048,
+    "differs": 1226,
+    "absent": 1
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.Shamela0001726-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0117359",
+   "label": "شعيب الأرنؤوط - محمد كامل قره بللي، دار الرسالة العالمية",
+   "lineage": "شعيب الأرنؤوط محمد كامل قره بللي دار الرسالة العالمية",
+   "counts": {
+    "agree": 2291,
+    "differs": 2982,
+    "absent": 2
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0275AbuDawudSijistani/0275AbuDawudSijistani.Sunan/0275AbuDawudSijistani.Sunan.Shamela0117359-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5275,
+  "agree": 4688,
+  "differs": 3230,
+  "absent": 29,
+  "all": 2037
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

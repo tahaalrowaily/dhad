@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505",
+ "work": "0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0300AH",
+   "commit": "01a1544130e0236850ef2698923ad01575c5bd7c",
+   "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.Shamela0008505-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1249,
+    18929
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamIbadiyya0000642",
+   "label": "نسخة مكتبة إباضية (ShamIbadiyya0000642)",
+   "lineage": "ShamIbadiyya0000642",
+   "counts": {
+    "agree": 0,
+    "differs": 62,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0300AH",
+    "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+    "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.ShamIbadiyya0000642-ara1",
+    "library": "مكتبة إباضية"
+   }
+  },
+  {
+   "id": "Zaydiyya0000578",
+   "label": "محمد أبو الفضل إبراهيم، دار الفكر العربي - القاهرة",
+   "lineage": "محمد أبو الفضل إبراهيم دار الفكر العربي القاهرة",
+   "counts": {
+    "agree": 33,
+    "differs": 27,
+    "absent": 2
+   },
+   "source": {
+    "repo": "OpenITI/0300AH",
+    "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+    "path": "data/0285IbnYazidMubarrad/0285IbnYazidMubarrad.KamilFiLugha/0285IbnYazidMubarrad.KamilFiLugha.Zaydiyya0000578-ara1",
+    "library": "مكتبة زيدية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 62,
+  "agree": 33,
+  "differs": 62,
+  "absent": 2,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

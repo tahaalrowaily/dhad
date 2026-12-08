@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790",
+ "work": "0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0300AH",
+   "commit": "01a1544130e0236850ef2698923ad01575c5bd7c",
+   "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.CuyunAkhbar/0276IbnQutaybaDinawari.CuyunAkhbar.Shamela0023790-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1212,
+    19109
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK010342",
+   "label": "نسخة جامع الكتب الإسلامية (JK010342)",
+   "lineage": "JK010342",
+   "counts": {
+    "agree": 0,
+    "differs": 72,
+    "absent": 1
+   },
+   "source": {
+    "repo": "OpenITI/0300AH",
+    "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+    "path": "data/0276IbnQutaybaDinawari/0276IbnQutaybaDinawari.CuyunAkhbar/0276IbnQutaybaDinawari.CuyunAkhbar.JK010342-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 73,
+  "agree": 0,
+  "differs": 72,
+  "absent": 1,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

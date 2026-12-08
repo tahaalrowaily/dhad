@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0180Sibawayhi.KitabSibawayhi.Shamela0023018",
+ "work": "0180Sibawayhi.KitabSibawayhi.Shamela0023018",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0200AH",
+   "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+   "path": "data/0180Sibawayhi/0180Sibawayhi.KitabSibawayhi/0180Sibawayhi.KitabSibawayhi.Shamela0023018-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1245,
+    18224
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK006989",
+   "label": "عبد السلام محمد هارون، دار الجيل",
+   "lineage": "عبد السلام محمد هارون دار الجيل",
+   "counts": {
+    "agree": 0,
+    "differs": 92,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0180Sibawayhi/0180Sibawayhi.KitabSibawayhi/0180Sibawayhi.KitabSibawayhi.JK006989-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 92,
+  "agree": 0,
+  "differs": 92,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

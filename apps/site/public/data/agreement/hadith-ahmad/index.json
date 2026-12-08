@@ -1,0 +1,120 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "hadith",
+ "key": "ahmad",
+ "work": "0241IbnHanbal.Musnad.JK000145",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0250AH",
+   "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.JK000145-ara2"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0033936",
+   "label": "جمعية المكنز الإسلامي.، مكتب البحوث بجمعية المكنز",
+   "lineage": "جمعية المكنز الإسلامي مكتب البحوث بجمعية المكنز",
+   "counts": {
+    "agree": 13011,
+    "differs": 14736,
+    "absent": 43
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.ShamAY0033936-ara4",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0033963",
+   "label": "السيد أبو المعاطي النوري",
+   "lineage": "السيد أبو المعاطي النوري",
+   "counts": {
+    "agree": 728,
+    "differs": 26977,
+    "absent": 85
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.ShamAY0033963-ara5",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0033964",
+   "label": "مؤسسة قرطبة - القاهرة",
+   "lineage": "مؤسسة قرطبة القاهرة",
+   "counts": {
+    "agree": 505,
+    "differs": 27265,
+    "absent": 20
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.ShamAY0033964-ara2",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0013157",
+   "label": "شعيب الأرنؤوط - عادل مرشد، وآخرون، مؤسسة الرسالة",
+   "lineage": "شعيب الأرنؤوط عادل مرشد وآخرون مؤسسة الرسالة",
+   "counts": {
+    "agree": 745,
+    "differs": 26956,
+    "absent": 89
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.Shamela0013157-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0025794",
+   "label": "شعيب الأرنؤوط - عادل مرشد، وآخرون، مؤسسة الرسالة",
+   "lineage": "شعيب الأرنؤوط عادل مرشد وآخرون مؤسسة الرسالة",
+   "counts": {
+    "agree": 735,
+    "differs": 26966,
+    "absent": 89
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.Shamela0025794-ara1.mARkdown",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0098139",
+   "label": "أحمد محمد شاكر، دار الحديث - القاهرة",
+   "lineage": "أحمد محمد شاكر دار الحديث القاهرة",
+   "counts": {
+    "agree": 212,
+    "differs": 8590,
+    "absent": 18988
+   },
+   "source": {
+    "repo": "OpenITI/0250AH",
+    "commit": "f696aad3d7ebc3c4fcaf0ef9f8fd6d17df736797",
+    "path": "data/0241IbnHanbal/0241IbnHanbal.Musnad/0241IbnHanbal.Musnad.Shamela0098139-ara3",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 27790,
+  "agree": 13490,
+  "differs": 27728,
+  "absent": 19003,
+  "all": 11
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

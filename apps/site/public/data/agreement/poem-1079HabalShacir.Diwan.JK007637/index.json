@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "1079HabalShacir.Diwan.JK007637",
+ "work": "1079HabalShacir.Diwan.JK007637",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/1100AH",
+   "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+   "path": "data/1079HabalShacir/1079HabalShacir.Diwan/1079HabalShacir.Diwan.JK007637-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037831",
+   "label": "نسخة الشاملة (ShamAY0037831)",
+   "lineage": "ShamAY0037831",
+   "counts": {
+    "agree": 500,
+    "differs": 79,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/1100AH",
+    "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+    "path": "data/1079HabalShacir/1079HabalShacir.Diwan/1079HabalShacir.Diwan.ShamAY0037831-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Zaydiyya0000249",
+   "label": "نسخة مكتبة زيدية (Zaydiyya0000249)",
+   "lineage": "Zaydiyya0000249",
+   "counts": {
+    "agree": 199,
+    "differs": 327,
+    "absent": 53
+   },
+   "source": {
+    "repo": "OpenITI/1100AH",
+    "commit": "aef851961abf65f7cc4986a0fb420179d60f81c4",
+    "path": "data/1079HabalShacir/1079HabalShacir.Diwan/1079HabalShacir.Diwan.Zaydiyya0000249-ara1",
+    "library": "مكتبة زيدية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 579,
+  "agree": 500,
+  "differs": 350,
+  "absent": 53,
+  "all": 199
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

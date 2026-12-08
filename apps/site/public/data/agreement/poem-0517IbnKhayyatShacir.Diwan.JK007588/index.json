@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0517IbnKhayyatShacir.Diwan.JK007588",
+ "work": "0517IbnKhayyatShacir.Diwan.JK007588",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0525AH",
+   "commit": "6290621b58e063ed1aa47ffd0a6fc1630191e7cb",
+   "path": "data/0517IbnKhayyatShacir/0517IbnKhayyatShacir.Diwan/0517IbnKhayyatShacir.Diwan.JK007588-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Sham19Y0148537",
+   "label": "المجمع العلمي العربي بدمشق",
+   "lineage": "المجمع العلمي العربي بدمشق",
+   "counts": {
+    "agree": 57,
+    "differs": 246,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0517IbnKhayyatShacir/0517IbnKhayyatShacir.Diwan/0517IbnKhayyatShacir.Diwan.Sham19Y0148537-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0037837",
+   "label": "نسخة الشاملة (ShamAY0037837)",
+   "lineage": "ShamAY0037837",
+   "counts": {
+    "agree": 293,
+    "differs": 10,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0517IbnKhayyatShacir/0517IbnKhayyatShacir.Diwan/0517IbnKhayyatShacir.Diwan.ShamAY0037837-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 303,
+  "agree": 294,
+  "differs": 247,
+  "absent": 0,
+  "all": 56
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

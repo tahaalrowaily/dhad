@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0011CamirIbnTufayl.Diwan.JK007520",
+ "work": "0011CamirIbnTufayl.Diwan.JK007520",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.JK007520-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Sham19Y0149871",
+   "label": "دار صادر - بيروت",
+   "lineage": "دار صادر بيروت",
+   "counts": {
+    "agree": 4,
+    "differs": 56,
+    "absent": 2
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0011CamirIbnTufayl/0011CamirIbnTufayl.Diwan/0011CamirIbnTufayl.Diwan.Sham19Y0149871-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 62,
+  "agree": 4,
+  "differs": 56,
+  "absent": 2,
+  "all": 4
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

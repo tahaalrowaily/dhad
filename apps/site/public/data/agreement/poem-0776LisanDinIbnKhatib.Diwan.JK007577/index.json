@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0776LisanDinIbnKhatib.Diwan.JK007577",
+ "work": "0776LisanDinIbnKhatib.Diwan.JK007577",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0800AH",
+   "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+   "path": "data/0776LisanDinIbnKhatib/0776LisanDinIbnKhatib.Diwan/0776LisanDinIbnKhatib.Diwan.JK007577-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037834",
+   "label": "نسخة الشاملة (ShamAY0037834)",
+   "lineage": "ShamAY0037834",
+   "counts": {
+    "agree": 746,
+    "differs": 9,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0800AH",
+    "commit": "5510794124fa4810c19e67582b38260e98b6baea",
+    "path": "data/0776LisanDinIbnKhatib/0776LisanDinIbnKhatib.Diwan/0776LisanDinIbnKhatib.Diwan.ShamAY0037834-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 755,
+  "agree": 746,
+  "differs": 9,
+  "absent": 0,
+  "all": 746
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

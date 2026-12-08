@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0637IbnAthirDiyaDin.MathalSair.Shamela0010551",
+ "work": "0637IbnAthirDiyaDin.MathalSair.Shamela0010551",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0650AH",
+   "commit": "15542bc9cc4373c7d7132735050ca1335060fd26",
+   "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.Shamela0010551-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1272,
+    18568
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000980",
+   "label": "محمد محي الدين عبد الحميد، المكتبة العصرية للطباعة والنشر",
+   "lineage": "محمد محي الدين عبد الحميد المكتبة العصرية للطباعة والنشر",
+   "counts": {
+    "agree": 0,
+    "differs": 56,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0650AH",
+    "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+    "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.JK000980-ara2",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Shamela0023794",
+   "label": "محمد محي الدين عبد الحميد، المكتبة العصرية للطباعة والنشر - بيروت",
+   "lineage": "محمد محي الدين عبد الحميد المكتبة العصرية للطباعة والنشر بيروت",
+   "counts": {
+    "agree": 0,
+    "differs": 56,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0650AH",
+    "commit": "5bb0f1f2827da43da64a2b8d6b05180bf722fca0",
+    "path": "data/0637IbnAthirDiyaDin/0637IbnAthirDiyaDin.MathalSair/0637IbnAthirDiyaDin.MathalSair.Shamela0023794-ara2",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 56,
+  "agree": 0,
+  "differs": 56,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

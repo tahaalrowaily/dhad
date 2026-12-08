@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0060MucawiyaIbnAbiSufyan.Diwan.JK007541",
+ "work": "0060MucawiyaIbnAbiSufyan.Diwan.JK007541",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0075AH",
+   "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+   "path": "data/0060MucawiyaIbnAbiSufyan/0060MucawiyaIbnAbiSufyan.Diwan/0060MucawiyaIbnAbiSufyan.Diwan.JK007541-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Sham19Y0149482",
+   "label": "دار صادر - بيروت",
+   "lineage": "دار صادر بيروت",
+   "counts": {
+    "agree": 5,
+    "differs": 61,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0075AH",
+    "commit": "ba810c555e6ff6fe44ebaa5534e72379eaf9bc40",
+    "path": "data/0060MucawiyaIbnAbiSufyan/0060MucawiyaIbnAbiSufyan.Diwan/0060MucawiyaIbnAbiSufyan.Diwan.Sham19Y0149482-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 66,
+  "agree": 5,
+  "differs": 61,
+  "absent": 0,
+  "all": 5
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

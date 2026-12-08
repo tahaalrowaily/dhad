@@ -1,0 +1,58 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0181IbnMubarak.Diwan.JK007552",
+ "work": "0181IbnMubarak.Diwan.JK007552",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0200AH",
+   "commit": "599f22fe249871f602efe2e0ddc801d3742960a3",
+   "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.JK007552-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "ShamAY0037918",
+   "label": "نسخة الشاملة (ShamAY0037918)",
+   "lineage": "ShamAY0037918",
+   "counts": {
+    "agree": 36,
+    "differs": 3,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.ShamAY0037918-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0037919",
+   "label": "سعد كريم الفقي",
+   "lineage": "سعد كريم الفقي",
+   "counts": {
+    "agree": 9,
+    "differs": 11,
+    "absent": 19
+   },
+   "source": {
+    "repo": "OpenITI/0200AH",
+    "commit": "2ed08acc15faa3f8211023528b4d9732b4483db3",
+    "path": "data/0181IbnMubarak/0181IbnMubarak.Diwan/0181IbnMubarak.Diwan.ShamAY0037919-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 39,
+  "agree": 37,
+  "differs": 13,
+  "absent": 19,
+  "all": 8
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

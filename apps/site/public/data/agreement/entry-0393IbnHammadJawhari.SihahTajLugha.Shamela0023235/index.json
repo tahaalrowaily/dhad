@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "entry",
+ "key": "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235",
+ "work": "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0393IbnHammadJawhari/0393IbnHammadJawhari.SihahTajLugha/0393IbnHammadJawhari.SihahTajLugha.Shamela0023235-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    73317,
+    73618
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "Masaha000955Vols",
+   "label": "دار العلم للملايين",
+   "lineage": "دار العلم للملايين",
+   "counts": {
+    "agree": 569,
+    "differs": 4998,
+    "absent": 148
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0393IbnHammadJawhari/0393IbnHammadJawhari.SihahTajLugha/0393IbnHammadJawhari.SihahTajLugha.Masaha000955Vols-ara1",
+    "library": "المساحة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5715,
+  "agree": 569,
+  "differs": 4998,
+  "absent": 148,
+  "all": 569
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

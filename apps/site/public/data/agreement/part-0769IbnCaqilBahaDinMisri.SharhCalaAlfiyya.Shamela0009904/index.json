@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904",
+ "work": "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0775AH",
+   "commit": "61b0c7891699554aeff8dffdb8b1a2a59d2d22ab",
+   "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1285,
+    19089
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001328",
+   "label": "محمد محيي الدين عبد الحميد، دار الفكر",
+   "lineage": "محمد محيي الدين عبد الحميد دار الفكر",
+   "counts": {
+    "agree": 0,
+    "differs": 34,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.JK001328-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0034699",
+   "label": "نسخة الشاملة (ShamAY0034699)",
+   "lineage": "ShamAY0034699",
+   "counts": {
+    "agree": 0,
+    "differs": 34,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0769IbnCaqilBahaDinMisri/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.ShamAY0034699-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 34,
+  "agree": 0,
+  "differs": 34,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

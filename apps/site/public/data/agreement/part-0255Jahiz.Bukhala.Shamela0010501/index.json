@@ -1,0 +1,94 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0255Jahiz.Bukhala.Shamela0010501",
+ "work": "0255Jahiz.Bukhala.Shamela0010501",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0275AH",
+   "commit": "44e1c36738a2bf5c14dafa232a6ae1891e6171cd",
+   "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.Shamela0010501-ara1.mARkdown",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1227,
+    19413
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK007061",
+   "label": "أحمد العوامري بك - علي الجارم بك، دار الكتب العلمية",
+   "lineage": "أحمد العوامري بك علي الجارم بك دار الكتب العلمية",
+   "counts": {
+    "agree": 0,
+    "differs": 17,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.JK007061-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "JK009201",
+   "label": "أحمد العوامري بك - علي الجارم بك، دار الكتب العلمية",
+   "lineage": "أحمد العوامري بك علي الجارم بك دار الكتب العلمية",
+   "counts": {
+    "agree": 0,
+    "differs": 17,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.JK009201-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Masaha002332",
+   "label": "نسخة المساحة (Masaha002332)",
+   "lineage": "Masaha002332",
+   "counts": {
+    "agree": 0,
+    "differs": 17,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.Masaha002332-ara1",
+    "library": "المساحة"
+   }
+  },
+  {
+   "id": "ShamAY0033775",
+   "label": "أحمد العوامري بك - علي الجارم بك، دار الكتب العلمية - لبنان / بيروت - 1422 ه - 2001 م",
+   "lineage": "أحمد العوامري بك علي الجارم بك دار الكتب العلمية لبنان بيروت ه م",
+   "counts": {
+    "agree": 0,
+    "differs": 17,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.Bukhala/0255Jahiz.Bukhala.ShamAY0033775-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 17,
+  "agree": 0,
+  "differs": 17,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

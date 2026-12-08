@@ -1,0 +1,62 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0356AbuCaliQali.AmaliFiLugha.Shamela0009160",
+ "work": "0356AbuCaliQali.AmaliFiLugha.Shamela0009160",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0375AH",
+   "commit": "16ef2958043f734f4296c596e254846e4a33c3e1",
+   "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.Shamela0009160-ara1",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1292,
+    18757
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000919BK1",
+   "label": "دار الكتب العلمية",
+   "lineage": "دار الكتب العلمية",
+   "counts": {
+    "agree": 0,
+    "differs": 50,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0375AH",
+    "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+    "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.JK000919BK1-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Kraken22021606120800BK1",
+   "label": "نسخة OpenITI (Kraken22021606120800BK1)",
+   "lineage": "Kraken22021606120800BK1",
+   "counts": {
+    "agree": 0,
+    "differs": 50,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0375AH",
+    "commit": "d78ed8794e933aa6a8fec8cbaf3954ae70673165",
+    "path": "data/0356AbuCaliQali/0356AbuCaliQali.AmaliFiLugha/0356AbuCaliQali.AmaliFiLugha.Kraken22021606120800BK1-ara1",
+    "library": "OpenITI"
+   }
+  }
+ ],
+ "counts": {
+  "units": 50,
+  "agree": 0,
+  "differs": 50,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

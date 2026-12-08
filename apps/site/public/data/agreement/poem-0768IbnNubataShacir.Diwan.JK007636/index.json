@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0768IbnNubataShacir.Diwan.JK007636",
+ "work": "0768IbnNubataShacir.Diwan.JK007636",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0775AH",
+   "commit": "61b0c7891699554aeff8dffdb8b1a2a59d2d22ab",
+   "path": "data/0768IbnNubataShacir/0768IbnNubataShacir.Diwan/0768IbnNubataShacir.Diwan.JK007636-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Sham19Y0148538",
+   "label": "دار إحياء التراث العربي، بيروت - لبنان",
+   "lineage": "دار إحياء التراث العربي بيروت لبنان",
+   "counts": {
+    "agree": 503,
+    "differs": 1828,
+    "absent": 165
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0768IbnNubataShacir/0768IbnNubataShacir.Diwan/0768IbnNubataShacir.Diwan.Sham19Y0148538-ara1",
+    "library": "الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 2496,
+  "agree": 503,
+  "differs": 1828,
+  "absent": 165,
+  "all": 503
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

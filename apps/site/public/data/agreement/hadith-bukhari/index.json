@@ -1,7 +1,8 @@
 {
- "program": "agreement-0.1.0",
+ "program": "agreement-0.2.0",
  "kind": "hadith",
- "collection": "bukhari",
+ "key": "bukhari",
+ "work": "0256Bukhari.Sahih.JK000110",
  "base": {
   "label": "النص المعتمد في الموقع",
   "source": {
@@ -14,6 +15,11 @@
    "id": "sultaniyya",
    "label": "الطبعة السلطانية",
    "lineage": "بولاق، ١٣١١–١٣١٣ هـ، عن نسخة اليونيني",
+   "counts": {
+    "agree": 4671,
+    "differs": 2434,
+    "absent": 30
+   },
    "source": {
     "repo": "OpenITI/0275AH",
     "commit": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
@@ -25,9 +31,10 @@
  ],
  "counts": {
   "units": 7135,
-  "agree": 4688,
-  "differs": 2417,
-  "absent": 30
+  "agree": 4671,
+  "differs": 2434,
+  "absent": 30,
+  "all": 4671
  },
  "shard": 250,
  "made": "2026-12-08"

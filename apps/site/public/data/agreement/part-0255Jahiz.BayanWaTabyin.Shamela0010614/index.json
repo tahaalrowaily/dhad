@@ -1,0 +1,110 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0255Jahiz.BayanWaTabyin.Shamela0010614",
+ "work": "0255Jahiz.BayanWaTabyin.Shamela0010614",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0275AH",
+   "commit": "44e1c36738a2bf5c14dafa232a6ae1891e6171cd",
+   "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Shamela0010614-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1232,
+    18956
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK001009",
+   "label": "فوزي عطوي، دار صعب",
+   "lineage": "فوزي عطوي دار صعب",
+   "counts": {
+    "agree": 0,
+    "differs": 54,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.JK001009-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Masaha003365Vols",
+   "label": "دار ومكتبة الهلال",
+   "lineage": "دار ومكتبة الهلال",
+   "counts": {
+    "agree": 6,
+    "differs": 48,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Masaha003365Vols-ara1",
+    "library": "المساحة"
+   }
+  },
+  {
+   "id": "ShamAY0033779",
+   "label": "المحامي فوزي عطوي، دار صعب - بيروت",
+   "lineage": "المحامي فوزي عطوي دار صعب بيروت",
+   "counts": {
+    "agree": 0,
+    "differs": 54,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.ShamAY0033779-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0033801",
+   "label": "مكتبة الخانجي",
+   "lineage": "مكتبة الخانجي",
+   "counts": {
+    "agree": 0,
+    "differs": 54,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.ShamAY0033801-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Zaydiyya0000478",
+   "label": "مكتبة الخانجي",
+   "lineage": "مكتبة الخانجي",
+   "counts": {
+    "agree": 0,
+    "differs": 54,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+    "path": "data/0255Jahiz/0255Jahiz.BayanWaTabyin/0255Jahiz.BayanWaTabyin.Zaydiyya0000478-ara1",
+    "library": "مكتبة زيدية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 54,
+  "agree": 6,
+  "differs": 54,
+  "absent": 0,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

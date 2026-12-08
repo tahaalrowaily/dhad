@@ -1,0 +1,56 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "hadith",
+ "key": "tirmidhi",
+ "work": "0279Tirmidhi.Sunan.JK000140",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0300AH",
+   "path": "data/0279Tirmidhi/0279Tirmidhi.Sunan/0279Tirmidhi.Sunan.JK000140-ara1.completed"
+  }
+ },
+ "sources": [
+  {
+   "id": "Shamela0001435",
+   "label": "نسخة المكتبة الشاملة رقم 1435",
+   "lineage": "Shamela0001435",
+   "counts": {
+    "agree": 1545,
+    "differs": 2416,
+    "absent": 15
+   },
+   "source": {
+    "repo": "OpenITI/0300AH",
+    "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+    "path": "data/0279Tirmidhi/0279Tirmidhi.Sunan/0279Tirmidhi.Sunan.Shamela0001435-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0007895",
+   "label": "نسخة المكتبة الشاملة رقم 7895",
+   "lineage": "Shamela0007895",
+   "counts": {
+    "agree": 1432,
+    "differs": 2534,
+    "absent": 10
+   },
+   "source": {
+    "repo": "OpenITI/0300AH",
+    "commit": "fd63638f690c1989966d9cc7612145fca19d878b",
+    "path": "data/0279Tirmidhi/0279Tirmidhi.Sunan/0279Tirmidhi.Sunan.Shamela0007895-ara2",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 3976,
+  "agree": 1614,
+  "differs": 2598,
+  "absent": 22,
+  "all": 1363
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

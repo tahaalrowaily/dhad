@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "poem",
+ "key": "0001ImruQaysIbnHujr.Diwan.JK007512",
+ "work": "0001ImruQaysIbnHujr.Diwan.JK007512",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0025AH",
+   "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+   "path": "data/0001ImruQaysIbnHujr/0001ImruQaysIbnHujr.Diwan/0001ImruQaysIbnHujr.Diwan.JK007512-ara1",
+   "license": "CC BY-NC-SA 4.0"
+  }
+ },
+ "sources": [
+  {
+   "id": "Shamela0027112",
+   "label": "دار المعرفة - بيروت",
+   "lineage": "دار المعرفة بيروت",
+   "counts": {
+    "agree": 1,
+    "differs": 22,
+    "absent": 31
+   },
+   "source": {
+    "repo": "OpenITI/0025AH",
+    "commit": "05bfb1cad632ff98d62c925c6a28c0e3b4e67a64",
+    "path": "data/0001ImruQaysIbnHujr/0001ImruQaysIbnHujr.Diwan/0001ImruQaysIbnHujr.Diwan.Shamela0027112-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  }
+ ],
+ "counts": {
+  "units": 54,
+  "agree": 1,
+  "differs": 22,
+  "absent": 31,
+  "all": 1
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

@@ -1,0 +1,46 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "part",
+ "key": "0384IbnCimranMarzubani.MucjamShucara.Shamela0026552",
+ "work": "0384IbnCimranMarzubani.MucjamShucara.Shamela0026552",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0400AH",
+   "commit": "5bb6966d8df2ed22b1bff5cdbe29bb9c24f3ca29",
+   "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.MucjamShucara/0384IbnCimranMarzubani.MucjamShucara.Shamela0026552-ara1.completed",
+   "license": "CC BY-NC-SA 4.0",
+   "range": [
+    1263,
+    17835
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "JK010275",
+   "label": "نسخة جامع الكتب الإسلامية (JK010275)",
+   "lineage": "JK010275",
+   "counts": {
+    "agree": 27,
+    "differs": 2,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/0400AH",
+    "commit": "dd614f4faa317f66cec1d29ccba85c3ba3024726",
+    "path": "data/0384IbnCimranMarzubani/0384IbnCimranMarzubani.MucjamShucara/0384IbnCimranMarzubani.MucjamShucara.JK010275-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  }
+ ],
+ "counts": {
+  "units": 29,
+  "agree": 27,
+  "differs": 2,
+  "absent": 0,
+  "all": 27
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

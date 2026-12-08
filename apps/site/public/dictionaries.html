@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=10">
-<link rel="stylesheet" href="/ui.css?v=3">
-<link rel="stylesheet" href="/look.css?v=4">
-<link rel="stylesheet" href="/c.css?v=2">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=4">
+<link rel="stylesheet" href="/look.css?v=5">
+<link rel="stylesheet" href="/c.css?v=7">
 <style>
 /* Layout: the thumb index of a lexicon (أبواب المعجم): choose the dictionary, then the letter, then the root. */
 .look{display:flex;gap:8px;width:100%;max-width:520px;margin-top:6px}
@@ -82,7 +82,7 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=9"></script>
+<script src="/nav.js?v=10"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 
@@ -161,13 +161,13 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
     // does not run into another.
     var lo=Math.floor((year(ds[0].id)-20)/100)*100,hi=Math.ceil((year(ds[ds.length-1].id)+20)/100)*100,W=900,AX=100,x=function(y){return W-30-(W-60)*(y-lo)/(hi-lo);},h="";
     h+='<line x1="20" y1="'+AX+'" x2="'+(W-20)+'" y2="'+AX+'" stroke="var(--rule)" stroke-width="2"/>';
-    for(var y=lo;y<=hi;y+=100)h+='<text x="'+x(y).toFixed(1)+'" y="196" text-anchor="middle" font-size="12" fill="var(--ink-2)">'+ar(y)+'هـ</text>';
+    for(var y=lo;y<=hi;y+=100)h+='<text x="'+x(y).toFixed(1)+'" y="206" text-anchor="middle" font-size="12" fill="var(--ink-2)">'+ar(y)+'هـ</text>';
     var ROWS=[-24,24,-46,46,-68,68],used=ROWS.map(function(){return [];});
-    ds.forEach(function(d,i){var cx=x(year(d.id)),t=d.title.length>16?d.title.slice(0,15)+"…":d.title,w=t.length*7+10,r=0;
+    ds.forEach(function(d,i){var cx=x(year(d.id)),t=d.title.length>16?d.title.slice(0,15)+"…":d.title,w=t.length*9+16,r=0;
       for(;r<ROWS.length;r++){if(!used[r].some(function(u){return Math.abs(u-cx)<(w+(u.w||0))/2;}))break;}
       if(r===ROWS.length)r=ROWS.length-1;var o=ROWS[r],ly=AX+o+(o<0?-6:14),u=new Number(cx);u.w=w;used[r].push(u);
       h+='<g class="d rv d'+((i%4)+1)+(d===cur?' on':'')+'" data-d="'+esc(d.id)+'" tabindex="0" role="button" aria-label="'+esc(d.title)+'، '+died(d.id)+'"><title>'+esc(d.title)+'، '+esc(d.author)+'، '+died(d.id)+'</title><line x1="'+cx.toFixed(1)+'" y1="'+AX+'" x2="'+cx.toFixed(1)+'" y2="'+(AX+o)+'" stroke="var(--gold-line)"/><circle cx="'+cx.toFixed(1)+'" cy="'+AX+'" r="6" fill="var(--sheet)" stroke="var(--lapis)" stroke-width="2"/><text x="'+cx.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="13" fill="var(--ink)">'+esc(t)+'</text></g>';});
-    var el=document.getElementById("tline");el.innerHTML='<svg class="tline" viewBox="0 0 '+W+' 206" role="group" aria-label="المعاجم عبر القرون">'+h+'</svg>';
+    var el=document.getElementById("tline");el.innerHTML='<svg class="tline" viewBox="0 0 '+W+' 214" role="group" aria-label="المعاجم عبر القرون">'+h+'</svg>';
     var open=function(g){cur=dicts.filter(function(d){return d.id===g.getAttribute("data-d");})[0];shelf();pick(firstLetter());tlOn();document.getElementById("browse-h").scrollIntoView({behavior:"smooth",block:"start"});};
     el.querySelectorAll("g.d").forEach(function(g){g.addEventListener("click",function(){open(g);});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(g);}});});
     if(window.dhadLook)dhadLook(el);

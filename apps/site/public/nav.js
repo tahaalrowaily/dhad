@@ -2,6 +2,11 @@
 // Set first thing, before the page paints.
 (function () {
   try { var t = localStorage.getItem("dhad-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  // data-mode is the theme in effect (the choice, or the system's), for the rules that differ in the dark.
+  var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  window.dhadMode = function () { var r = document.documentElement; r.dataset.mode = r.dataset.theme || (mq && mq.matches ? "dark" : "light"); };
+  dhadMode();
+  if (mq) { if (mq.addEventListener) mq.addEventListener("change", dhadMode); else if (mq.addListener) mq.addListener(dhadMode); }
 })();
 
 // A page's data, fast: the answer this browser saw last is shown at once, then the fresh one replaces it.
@@ -225,12 +230,13 @@ window.dhadError = function (el, what, retry, status) {
     function mark() { var t = root.dataset.theme || ""; btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); }); }
     function set(t) {
       if (t) root.dataset.theme = t; else delete root.dataset.theme;
+      dhadMode();
       try { if (t) localStorage.setItem("dhad-theme", t); else localStorage.removeItem("dhad-theme"); } catch (e) {}
       mark();
     }
     btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.t); }); });
     // Another tab of the site changed it: follow.
-    addEventListener("storage", function (e) { if (e.key === "dhad-theme") { if (e.newValue) root.dataset.theme = e.newValue; else delete root.dataset.theme; mark(); } });
+    addEventListener("storage", function (e) { if (e.key === "dhad-theme") { if (e.newValue) root.dataset.theme = e.newValue; else delete root.dataset.theme; dhadMode(); mark(); } });
     mark();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();

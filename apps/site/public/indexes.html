@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=10">
-<link rel="stylesheet" href="/ui.css?v=3">
-<link rel="stylesheet" href="/look.css?v=4">
-<link rel="stylesheet" href="/c.css?v=2">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=4">
+<link rel="stylesheet" href="/look.css?v=5">
+<link rel="stylesheet" href="/c.css?v=7">
 <style>
 /* Each kind of text keeps the order its own books use, so each index is drawn its own way: the suras as tiles in
    the mushaf's order, a hadith book's kutub sized by their narrations, a dictionary's babs and fasls as a grid, a
@@ -59,12 +59,12 @@
 .kt{flex-basis:96px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-height:58px;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--gold-line) calc(var(--a) * 55%),var(--sheet));border:1px solid var(--rule-2);min-width:0}
 .kt:hover{border-color:var(--gold-line);color:var(--ink)}
 .kt b{font-weight:500;font-size:.84rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.kt span{font-size:.72rem;color:var(--ink-2)}
+.kt span{font-size:.74rem;color:var(--ink)}
 /* Diwans */
 .dws{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px}
 .dws a{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid var(--rule-2);text-decoration:none;color:var(--ink);min-width:0}
 .dws a:hover{color:var(--lapis)}
-.dws a b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dws a b{font-weight:500;min-width:0;line-height:1.45}
 .dws a span{flex:none;font-size:.78rem;color:var(--ink-2)}
 .dws h3{grid-column:1/-1;margin:14px 0 2px;font-size:.92rem;color:var(--gold)}
 .dws h3:first-child{margin-top:0}
@@ -81,14 +81,14 @@
 .skyline{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:2px solid var(--rule);margin-bottom:24px}
 .skyline a{flex:1;min-width:2px;height:100%;display:flex;flex-direction:column-reverse;position:relative;text-decoration:none}
 .skyline a i{display:block;width:100%;min-height:1px}.skyline .p{background:var(--lapis);border-radius:2px 2px 0 0}.skyline .q{background:var(--ok)}
-.skyline a span{position:absolute;bottom:-20px;inset-inline-start:50%;transform:translateX(50%);font-size:.64rem;color:var(--ink-2);white-space:nowrap}
+.skyline a span{position:absolute;bottom:-20px;inset-inline-start:50%;transform:translateX(50%);font-size:.72rem;color:var(--ink-2);white-space:nowrap}
 .skyline a:hover i,.skyline a:focus-visible i{filter:brightness(1.25)}
 /* Narrators' generations */
 .tabaqat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:240px}
 .tabaqat a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;text-decoration:none;color:var(--ink);gap:3px;min-width:0}
 .tabaqat i{display:block;width:100%;background:linear-gradient(180deg,var(--gold-line),color-mix(in srgb,var(--gold-line) 45%,var(--sheet)));border-radius:6px 6px 0 0;min-height:2px}
-.tabaqat .n{font-size:.68rem;color:var(--ink-2)}.tabaqat b{font-size:.88rem}
-.tabaqat small{font-size:.64rem;color:var(--ink-2);text-align:center;line-height:1.35;min-height:2.7em}
+.tabaqat .n{font-size:.74rem;color:var(--ink-2)}.tabaqat b{font-size:.88rem}
+.tabaqat small{font-size:.72rem;color:var(--ink-2);text-align:center;line-height:1.35;min-height:2.7em}
 .tabaqat a:hover i,.tabaqat a:focus-visible i{background:var(--lapis)}
 /* Proverbs */
 .pvform{display:flex;gap:8px;max-width:520px}
@@ -98,16 +98,16 @@
 .years button{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:none;border:0;padding:0;cursor:pointer}
 .years i{display:block;background:#6B5320;border-radius:3px 3px 0 0;min-height:2px;width:100%}
 .years button:hover i,.years button[aria-pressed="true"] i{background:var(--lapis)}
-.years span{position:absolute;bottom:-20px;inset-inline-start:50%;transform:translateX(50%);font-size:.64rem;color:var(--ink-2);white-space:nowrap}
+.years span{position:absolute;bottom:-20px;inset-inline-start:50%;transform:translateX(50%);font-size:.72rem;color:var(--ink-2);white-space:nowrap}
 .ylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 18px}
 .ylist a{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid var(--rule-2);text-decoration:none;color:var(--ink);min-width:0}
-.ylist a b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ylist a b{font-weight:500;min-width:0;line-height:1.45}
 .ylist a span{flex:none;font-size:.78rem;color:var(--ink-2)}
 .ylist-h{font-size:.9rem;margin:0 0 8px}
 @media (max-width:760px){
   .ix{padding:18px 16px}
   .tabaqat{grid-template-columns:repeat(6,minmax(0,1fr));height:auto;row-gap:16px}.tabaqat a{height:140px}
-  .lmx{grid-template-columns:14px repeat(28,minmax(0,1fr));gap:1px}.lmx b{font-size:.5rem}
+  .lmx{grid-template-columns:14px repeat(28,minmax(0,1fr));gap:1px}.lmx b{font-size:.6rem}
   .suras{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
   .kt{flex-basis:84px}
 }
@@ -115,7 +115,7 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=9"></script>
+<script src="/nav.js?v=10"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 

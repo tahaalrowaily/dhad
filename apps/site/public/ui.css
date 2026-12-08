@@ -243,7 +243,7 @@ header.top{z-index:30}
 .pt-dest b{display:block;font-size:.92rem}.pt-dest .t span{font-size:.8rem;color:var(--ink-2);line-height:1.7}
 .pt-note{display:flex;gap:6px;align-items:center;margin:0;font-size:.82rem;color:var(--ink-2)}
 .pt .dk{display:none}
-:root[data-theme="dark"] .pt-plate{background:transparent;border-color:transparent}:root[data-theme="dark"] .pt .lt{display:none}:root[data-theme="dark"] .pt .dk{display:block}:root[data-theme="dark"] .pt .he,:root[data-theme="dark"] .pt-ih img{filter:brightness(0) invert(1)}
+:root[data-mode="dark"] .pt-plate{background:transparent;border-color:transparent}:root[data-mode="dark"] .pt .lt{display:none}:root[data-mode="dark"] .pt .dk{display:block}:root[data-mode="dark"] .pt .he,:root[data-mode="dark"] .pt-ih img{filter:brightness(0) invert(1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt-plate{background:transparent;border-color:transparent}:root:not([data-theme="light"]) .pt .lt{display:none}:root:not([data-theme="light"]) .pt .dk{display:block}:root:not([data-theme="light"]) .pt .he,:root:not([data-theme="light"]) .pt-ih img{filter:brightness(0) invert(1)}}
 @media (max-width:860px){.pt{grid-template-columns:1fr}}
 @media (max-width:560px){.pt-flow{grid-template-columns:1fr;gap:0}.pt-thread{height:26px;width:0;border-top:0;border-inline-start:2px dashed var(--gold-line);margin:0 auto}.pt-thread::after{display:none}.pt-thread i{animation:none;top:9px;inset-inline-start:-5px}}

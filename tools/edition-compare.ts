@@ -8,42 +8,10 @@
 // The first edition must be the file the tasks were cut from (same pinned commit).
 
 import { readFileSync } from "node:fs";
-import { words, editDistance, classify, type Word } from "../packages/core/src/index.ts";
+import { words, editDistance, classify, anchorPairs, type Word } from "../packages/core/src/index.ts";
 
-const K = 5; // anchor length in words
-
-/** Word pairs that line up: runs of K words found once in each text, kept in order (longest increasing run). */
-export function anchorPairs(a: string[], b: string[]): [number, number][] {
-  const grams = new Map<string, { ca: number; pa: number; cb: number; pb: number }>();
-  const add = (w: string[], side: "a" | "b") => {
-    for (let i = 0; i + K <= w.length; i++) {
-      const g = w.slice(i, i + K).join(" ");
-      const e = grams.get(g) ?? { ca: 0, pa: -1, cb: 0, pb: -1 };
-      if (side === "a") { e.ca++; e.pa = i; } else { e.cb++; e.pb = i; }
-      grams.set(g, e);
-    }
-  };
-  add(a, "a"); add(b, "b");
-  const pairs = [...grams.values()].filter((e) => e.ca === 1 && e.cb === 1).map((e) => [e.pa, e.pb] as [number, number]).sort((x, y) => x[0] - y[0]);
-  // Longest increasing subsequence on the B positions.
-  const tails: number[] = [], prev = new Array(pairs.length).fill(-1), idx: number[] = [];
-  pairs.forEach(([, pb], i) => {
-    let lo = 0, hi = tails.length;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (pairs[tails[mid]][1] < pb) lo = mid + 1; else hi = mid; }
-    if (lo > 0) prev[i] = tails[lo - 1];
-    tails[lo] = i; idx[lo] = i;
-  });
-  const chain: [number, number][] = [];
-  for (let i = tails.length ? tails[tails.length - 1] : -1; i >= 0; i = prev[i]) chain.push(pairs[i]);
-  chain.reverse();
-  // Every word of every anchor is a matched pair.
-  const out: [number, number][] = [];
-  let la = -1, lb = -1;
-  for (const [pa, pb] of chain) for (let k = 0; k < K; k++) {
-    if (pa + k > la && pb + k > lb) { out.push([pa + k, pb + k]); la = pa + k; lb = pb + k; }
-  }
-  return out;
-}
+// The word alignment is shared with the agreement program (packages/core/src/agreement.ts).
+export { anchorPairs };
 
 export interface EditionDiff { a: number; b: number; aKey: string; bKey: string }
 

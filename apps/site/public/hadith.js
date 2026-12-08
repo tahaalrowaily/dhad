@@ -221,6 +221,44 @@
       "<h5>" + I("copy") + " استشهد</h5>" + L.cite(cite));
   };
 
+  /**
+   * What other sources say about this narration's text (tools/agreement.ts, data/agreement/hadith-<col>/): each
+   * edition lined up with ours word by word. Agreement is shown with the sources' names; a difference lists the
+   * words each source has, and nothing is settled.
+   */
+  var AGREE = {};
+  var agreement = function (root, h) {
+    var box = root.querySelector(".hagree"), k = Math.floor(Number(String(h.id).split("/").pop()) / 250);
+    if (!box) return;
+    var base = "/data/agreement/hadith-" + h.col + "/";
+    var idx = AGREE[h.col] || (AGREE[h.col] = getJson(base + "index.json").catch(function () { return null; }));
+    idx.then(function (I0) {
+      if (!I0 || !I0.sources || !I0.sources.length) return;
+      return getJson(base + k + ".json").then(function (part) {
+        var u = part[h.id];
+        if (!u) return;
+        var rows = I0.sources.map(function (s) {
+          var st = u.s[s.id], at = u.at && u.at[s.id], where = at && at.v ? " (الجزء " + ar(at.v) + "، الصفحة " + ar(at.p) + ")" : "";
+          // Words at the start or end that the edition cuts elsewhere (often a chapter heading) were not compared.
+          var e = u.e && u.e[s.id], edge = e ? " وفي طرف الرواية هنا " + count(e, ["كلمة واحدة", "كلمتان", "كلمات", "كلمة"]) + " لم يجدها البرنامج في روايتها هناك، ولعلها من ترجمة الباب، فلم تُقابَل." : "";
+          if (st === "a") return '<p class="ha ok">' + I("check") + "<span>يتفق نصّها حرفاً بحرف مع <b>" + esc(s.label) + "</b>" + where + "." + edge + "</span></p>";
+          if (st === "x") return '<p class="ha no">' + I("search") + "<span>لم يجدها البرنامج في <b>" + esc(s.label) + "</b>، وقد تكون فيها في موضع قطعه آخر.</span></p>";
+          var d = (u.d && u.d[s.id]) || [];
+          return '<div class="ha dif">' + I("fork") + "<span>في <b>" + esc(s.label) + "</b>" + where + " النص نفسه، ويختلفان في " + count(d.length, ["موضع واحد", "موضعين", "مواضع", "موضعاً"]) + "." + edge + '</span><ul class="hd">' +
+            d.map(function (x) {
+              return "<li>" + (x[1] === null ? '<span class="h0">«' + esc(x[0]) + "» هنا، وليست فيها</span>"
+                : !x[0] ? '<span class="h0">فيها زيادة: «' + esc(x[1]) + "»</span>"
+                : '<span class="hh">هنا «' + esc(x[0]) + '»</span><span class="hy">وفيها «' + esc(x[1]) + "»</span>") + "</li>";
+            }).join("") + "</ul></div>";
+        });
+        box.innerHTML = '<div class="m-eyebrow">' + I("print") + " النص في الطبعات</div>" + rows.join("") +
+          '<p class="m-muted m-small" style="margin:6px 0 0">قابل البرنامج الكلمات وحدها بعد توحيد ما تختلف فيه المطابع (الهمزات، ابن وبن، الألف في السماوات). الاختلاف يُعرض كما هو ولا يُرجَّح فيه.</p>';
+        box.hidden = false;
+        if (window.dhadLook) dhadLook(box);
+      });
+    }).catch(function () {});
+  };
+
   /** One narration in full, in the mockup's reading layout, with its chapter's other narrations under it. */
   var drawNarration = function (h, x, list, nav) {
     var c = byKey[h.col] || { title: h.col, short: h.col, work: "" }, n = nSources(c);
@@ -250,6 +288,7 @@
       '<span class="hn-matn">' + (h.work && h.work.text ? markedText(h.work) : show(h.matn)) + "</span>" +
       (h.comment ? '<p class="hn-cmt m-muted" style="font-size:.82em;margin:10px 0 0">' + show(h.comment) + "</p>" : "") + "</article>" +
       '<p class="ednote" hidden></p>' +
+      '<section class="hagree m-card rv" hidden></section>' +
       '<div class="m-row m-chrome-dim" style="justify-content:space-between;margin-top:6px"><span class="m-muted m-small">' + (meta || esc(c.author) + "، ت " + ar(c.died) + " هـ") + '</span><span class="m-muted m-small">رقم ' + ar(h.n) + "</span></div>" +
       '<div class="m-gap"></div><div class="m-grid2">' + chainCard(h) + constCard(h, c) + "</div>" +
       explainHtml(h.explained) + chList +
@@ -257,6 +296,7 @@
       '</div><div class="m-gap"></div><section id="work"></section>';
     foldExplain(view);
     wireEds(view, h);
+    agreement(view, h);
     wordPop();
     drawer(h, c, cite);
     view.addEventListener("click", function (e) { var b = e.target.closest(".hn-give[data-cmd]"); if (b && window.dhadCopy) dhadCopy(b.getAttribute("data-cmd"), "نُسخت التعليمات لوكيلك"); });
@@ -346,7 +386,21 @@
         '<div class="m-row" style="justify-content:space-between;margin-top:6px"><h1 class="m-h" style="margin:0">' + esc(c.title) + "</h1>" +
         L.sealLine(Math.min(5, n), 0, n > 1 ? "new" : "lone", n > 1 ? "في المكتبة " + count(n, ["نسخة واحدة", "نسختان", "نسخ", "نسخة"]) : "نسخة واحدة في المكتبة", "النص كما في طبعته", "ev-c") + "</div>" +
         '<div class="m-row" style="margin-top:10px"><span class="tag gold">' + esc(c.author) + "، ت " + ar(c.died) + ' هـ</span><span class="tag lap">' + count(chs.length, ["باب واحد", "بابان", "أبواب", "باباً"]) + "</span>" + (total ? '<span class="tag">' + ar(total) + " رواية</span>" : "") + "</div></div>" +
+        '<section class="hagree m-card rv" hidden></section>' +
         '<div class="m-gap"></div><section class="m-card rv kitabs">' + html + (book !== null ? "</div>" : "") + "</section>";
+      // The collection read against its other editions (tools/agreement.ts): how many narrations agree letter for letter.
+      (AGREE[c.key] || (AGREE[c.key] = getJson("/data/agreement/hadith-" + c.key + "/index.json").catch(function () { return null; }))).then(function (A) {
+        var box = view.querySelector(".hagree");
+        if (!A || !A.sources || !box) return;
+        var t = A.counts, all = t.units || 1, pc = function (v) { return Math.round(v / all * 1000) / 10; };
+        var RW = ["رواية واحدة", "روايتان", "روايات", "رواية"];
+        box.innerHTML = '<div class="m-eyebrow">' + I("print") + " النص في الطبعات</div>" +
+          '<p style="margin:8px 0">قابل البرنامج نص الكتاب كله ب' + A.sources.map(function (s) { return "<b>" + esc(s.label) + "</b> (" + esc(s.lineage) + ")"; }).join(" و") + "، كلمة بكلمة:</p>" +
+          L.bar([["o", pc(t.agree)], ["g", pc(t.differs)], ["r", pc(t.absent)]], 10) +
+          '<div class="m-row m-small" style="gap:6px 18px;margin-top:8px;flex-wrap:wrap"><span><i class="dot o"></i>تتفق ' + count(t.agree, RW) + " حرفاً بحرف</span><span><i class=\"dot g\"></i>" + count(t.differs, RW) + " فيها اختلاف تراه في صفحتها</span>" + (t.absent ? '<span><i class="dot r"></i>' + count(t.absent, RW) + " لم يجدها البرنامج</span>" : "") + "</div>";
+        box.hidden = false;
+        if (window.dhadLook) dhadLook(box);
+      });
       if (window.dhadLook) dhadLook(view);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: "start" }); }
       return;

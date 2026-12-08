@@ -26,3 +26,4 @@ export * from "./verse.ts";
 export * from "./source-issues.ts";
 export * from "./isnad.ts";
 export * from "./rewards.ts";
+export * from "./agreement.ts";

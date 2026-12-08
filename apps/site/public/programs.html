@@ -20,10 +20,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Layout: a results sheet (جدول النتائج): the ranking first, then how a program is entered and measured. */
-section{margin-top:30px}
-section h2{font-size:1.3rem;margin-bottom:12px}
+section{margin-top:22px}
+section h2{margin:0 0 12px}
+.m-card .lb{background:none;border:0;padding:0}
+pre{background:var(--paper)}
+.rule{background:var(--paper)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
 th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:bottom}
@@ -56,16 +60,17 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap">
-  <div class="page-head">
-    <nav class="crumbs" aria-label="المسار"><a href="/data.html">البيانات</a></nav>
-    <h1>برامج التشكيل</h1>
-    <p class="lead">برامج مفتوحة المصدر تضع الحركات على الشعر. يأخذ البرنامج أشطراً بلا حركات ويعيدها مشكولة، ثم يُقارَن تشكيله حرفاً حرفاً بتشكيل قَبِله فاحص العروض. ولا يُحسب له إلا شطر قُبل تشكيله بعد تسجيل البرنامج، فلا يمكن أن يكون قد رآه.</p>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv">
+    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/data.html">البيانات</a></nav>
+    <h1 class="m-h">برامج التشكيل</h1>
+    <p class="lead m-muted">برامج مفتوحة المصدر تضع الحركات على الشعر. يأخذ البرنامج أشطراً بلا حركات ويعيدها مشكولة، ثم يُقارَن تشكيله حرفاً حرفاً بتشكيل قَبِله فاحص العروض. ولا يُحسب له إلا شطر قُبل تشكيله بعد تسجيل البرنامج، فلا يمكن أن يكون قد رآه.</p>
   </div>
 
-  <section>
-    <h2>الترتيب</h2>
+  <section class="m-card rv">
+    <h2 class="m-h2">الترتيب</h2>
     <p class="muted" id="updated"></p>
     <div class="lb" id="lb" aria-label="خطأ الحركات لكل برنامج"></div>
     <div class="scroll"><table>
@@ -75,8 +80,8 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
     <p class="muted" style="font-size:.85rem">يُرتَّب البرنامج بعد خمسين شطراً لم يرها، والأقل خطأً أولاً. أبيات التدريب منشورة، فقد يحفظها البرنامج؛ رقمها للتجربة فقط ولا يدخل في الترتيب.</p>
   </section>
 
-  <section id="enter">
-    <h2>كيف تُدخل برنامجك</h2>
+  <section class="m-card rv" id="enter">
+    <h2 class="m-h2">كيف تُدخل برنامجك</h2>
     <ol>
       <li>اكتب برنامجاً يقرأ من الإدخال القياسي شطراً في كل سطر، ويكتب الأسطر نفسها مشكولة بالترتيب نفسه. لا يغيّر حرفاً ولا يحذف سطراً. أشطر البيت الواحد متتالية، الصدر ثم العجز.</li>
       <li>ضعه في مستودع عام على GitHub. يعمل في <code>python</code> (بايثون ٣٫١٢) أو <code>node</code> (نود ٢٤). مكتباته في <code>requirements.txt</code> أو <code>package.json</code>، بالأسماء والإصدارات فقط.</li>
@@ -92,8 +97,8 @@ node tools/vowel-programs.ts check practice/reference.txt out.txt</pre></li>
     <p class="muted">يُشغَّل كل برنامج مرة في الأسبوع. لكل مالك ثلاثة برامج على الأكثر، ويسحب برنامجه بـ <code>POST /api/programs/withdraw {"id":…}</code>. نسخة جديدة من برنامجك تُسجَّل برنامجاً جديداً.</p>
   </section>
 
-  <section>
-    <h2>القواعد</h2>
+  <section class="m-card rv">
+    <h2 class="m-h2">القواعد</h2>
     <div class="rules">
       <div class="rule"><b>ما لم يره</b>يُقاس البرنامج على الأشطر التي قُبل تشكيلها بعد تسجيله. وما شكّله صاحب البرنامج بنفسه لا يُحسب له.</div>
       <div class="rule"><b>بلا شبكة</b>يعمل البرنامج في GitHub Actions داخل حاوية بلا شبكة ولا رموز ولا أسرار، وله ٣٠ دقيقة و٨ غيغابايت من الذاكرة. ولا يزيد المستودع على غيغابايت واحد.</div>
@@ -138,5 +143,6 @@ node tools/vowel-programs.ts check practice/reference.txt out.txt</pre></li>
   });
 })();
 </script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
 </body>
 </html>

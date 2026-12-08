@@ -462,7 +462,7 @@
     if (!el) return;
     opts = opts || {};
     function draw(d) {
-      var ts = (d.targets || []).slice(0, opts.max || 4);
+      var ts = (d.targets || []).filter(opts.filter || function () { return true; }).slice(0, opts.max || 4);
       if (!ts.length) { el.innerHTML = '<p class="muted">لا هدف مشترك مفتوح الآن.</p>'; return; }
       el.innerHTML = '<div class="goals">' + ts.map(function (t, i) {
         var done = t.done, w = t.worked, n = t.total, left = Math.max(0, n - done), pd = n ? (done / n) * 100 : 0, pw = n ? (w / n) * 100 : 0;

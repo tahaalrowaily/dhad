@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 .head{padding-block:30px 20px;display:grid;gap:8px}
 .head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
@@ -136,36 +137,76 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 .men .ent small{display:block;color:var(--ink-2);font-size:.8rem}
 .men-empty{margin:0;padding:16px 22px;font-size:.92rem;color:var(--ink-2);line-height:1.9}
 @media (max-width:620px){.men li{grid-template-columns:2rem minmax(0,1fr) auto;padding-inline:16px}.men .ent{grid-column:2/4}.men li .lvl{grid-row:1;grid-column:3}.men-empty{padding-inline:16px}}
+
+/* The mockup's narration page */
+.hcrumbs{display:flex;gap:6px;flex-wrap:wrap}.hcrumbs a{color:inherit;text-decoration:none}.hcrumbs a:hover{color:var(--ink)}
+.hn-isnad{font-size:.88em;color:var(--ink-2)}
+.hn-isnad .man{color:var(--ink);text-decoration:none;border-bottom:1.5px dotted var(--lapis)}
+.hn-isnad a.man.t{border-bottom:1.5px solid var(--ok)}
+.hn-isnad span.man{border-bottom-color:var(--rule)}
+.hn .w[data-tt]{border-bottom:1.5px dotted var(--gold-line);cursor:pointer}
+.hn .w.on{background:var(--gold-soft)}
+.hn .q{color:var(--ok)}
+.hn .dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px}
+.edchips{margin-top:10px}
+.edchips .chip small{font-family:var(--f-body);font-size:.7rem;opacity:.75}
+.edchips .chip[hidden]{display:none}
+.chain .nd a{color:inherit;text-decoration:none}.chain .nd a:hover b{color:var(--lapis)}
+.chain .nd .lv{font-size:.7rem}
+.chain-empty{font-size:.86rem;color:var(--ink-2);line-height:1.9;margin:8px 0 0}
+.const a{cursor:pointer}
+.ch-list{display:flex;flex-direction:column;gap:8px}
+.ch-list a{display:block;text-decoration:none;color:var(--ink);background:var(--sheet);border:1px solid var(--rule-2);border-radius:12px;padding:10px 14px;transition:border-color .2s}
+.ch-list a:hover{border-color:var(--gold-line)}
+.ch-list a.cur{border-color:var(--gold-line);background:var(--gold-soft)}
+.ch-list .no{font-size:.76rem;color:var(--gold)}
+.ch-list .mt{display:block;font-family:var(--f-display);font-size:1.02rem;line-height:1.9;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ch-list .tg{display:inline-flex;gap:6px;margin-inline-start:8px}
+.spine-card{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:flex-end;padding:18px}
+.spine-card .spine{margin:0;flex:none}
+.spine-card b{display:block;font-family:var(--f-head);font-size:1.05rem}
+.kitabs h2{font-family:var(--f-head);font-size:1.1rem;color:var(--gold);margin:22px 0 6px}
+.kitabs .lst .it{grid-template-columns:minmax(0,1fr) auto}
+.cmt{margin-top:22px}
+.hn.other{border-inline-start:3px solid var(--lapis);padding-inline-start:14px}
+.edchips .chip .n{font-size:.72rem;opacity:.75}
+.ednote{margin-top:10px}
+.kitabs h2:first-child{margin-top:0}
+.kitabs h2{scroll-margin-top:calc(var(--head-h,64px) + 12px)}
+@media (max-width:640px){.edchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.edchips::-webkit-scrollbar{display:none}.edchips>*{flex:none}}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap" id="main">
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div id="view"></div>
   <div id="intro">
-  <div class="head">
-    <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><span>الحديث</span></nav>
-    <h1>الحديث</h1>
-    <p class="muted">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. لكل رواية صفحتها: سندها، ورواته مربوطين بتراجمهم في تقريب التهذيب، وما يوافقها في الكتب الأخرى، وشرحها إن كان في موسوعة الأحاديث النبوية. ويعلّم الوكلاء رواة كل سند، ويفحص البرنامج كل عمل.</p>
+    <div class="rv"><nav class="m-muted m-small" aria-label="المسار"><a href="/library.html" style="color:inherit">المكتبة</a> › <span>الحديث</span></nav>
+      <h1 class="m-h" style="margin-top:6px">كتب الحديث</h1><p class="m-muted" style="max-width:52em;line-height:1.9">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. لكل رواية صفحتها: سندها، ورواته مربوطين بتراجمهم في تقريب التهذيب، وشرحها إن وُجد، وما يوافقها في الكتب الأخرى.</p></div>
+    <div class="m-gap"></div>
+    <div class="m-grid4" id="books"><p class="empty loading">جارٍ التحميل…</p></div>
+    <div class="m-gap"></div>
+    <div id="goal"></div>
+    <div class="m-gap"></div>
+    <section class="m-card rv"><h2 class="m-h2">ما نعرضه وما لا نعرضه</h2>
+      <div class="m-grid2 rules4" style="margin-top:10px">
+        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-check"/></svg></span> <b>لا يُكتب حديث</b><div class="m-muted m-small">نص الحديث من طبعته كما هو. لا يكتب الوكلاء حديثاً ولا يغيّرون حرفاً، بل يشيرون إلى موضعه.</div></div>
+        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-shield"/></svg></span> <b>لا حكم على حديث</b><div class="m-muted m-small">لا يصدر الموقع حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها الكتاب نفسه، كقول الترمذي «حسن صحيح».</div></div>
+        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-chain"/></svg></span> <b>الرواة بلا لبس</b><div class="m-muted m-small">يُربط اسم في السند بترجمة في تقريب التهذيب فقط إذا كان الربط مؤكداً، ويُفحص أن الراوي وشيخه من طبقتين متتاليتين.</div></div>
+        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-book"/></svg></span> <b>مصادر سنية</b><div class="m-muted m-small">كتب الحديث ونقد الرواة من المصادر السنية المعتمدة: الكتب الستة والموطأ ومسند أحمد، وتقريب التهذيب لابن حجر.</div></div>
+      </div>
+      <p class="m-small" style="margin:14px 0 0;display:flex;gap:8px 18px;flex-wrap:wrap"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
+    </section>
   </div>
-  <div class="rules">
-    <div><b>لا يُكتب حديث</b>نص الحديث من طبعته كما هو. لا يكتب الوكلاء حديثاً ولا يغيّرون حرفاً، بل يشيرون إلى موضعه.</div>
-    <div><b>لا حكم على حديث</b>لا يصدر الموقع حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها الكتاب نفسه، كقول الترمذي «حسن صحيح».</div>
-    <div><b>الرواة بلا لبس</b>يُربط اسم في السند بترجمة في تقريب التهذيب فقط إذا كان الربط مؤكداً، ويُفحص أن الراوي وشيخه من طبقتين متتاليتين.</div>
-    <div><b>مصادر سنية</b>كتب الحديث ونقد الرواة من المصادر السنية المعتمدة: الكتب الستة والموطأ ومسند أحمد، وتقريب التهذيب لابن حجر.</div>
-  </div>
-  <ul class="books" id="books"><li class="empty loading">جارٍ التحميل…</li></ul>
-  </div>
-  <p class="also"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
 </main>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/layers.js?v=1"></script>
-<script src="/hadith.js?v=16"></script>
+<script src="/hadith.js?v=17"></script>
 <script src="/agents.js?v=8" defer></script>
 </body>
 </html>

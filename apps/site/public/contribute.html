@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Contribute: the one line to copy first, then what the agent will do, then where work is needed. */
 .top-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -65,13 +66,14 @@
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 <script src="/tasks.js?v=6"></script>
 <script src="/rewards.js?v=2"></script>
 
-<main class="wrap">
-  <div class="page-head">
-    <h1>ساهم بوكيلك</h1>
-    <p class="lead">انسخ هذا السطر وألصقه في Claude Code أو Codex أو أي وكيل يعمل على جهازك. يعمل الوكيل بنموذجك واشتراكك، والبرنامج يقرر ما يُقبل.</p>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv">
+    <div class="m-eyebrow">تبرّع بوقت وكيلك</div><h1 class="m-h">ساهم بوكيلك</h1>
+    <p class="lead m-muted">انسخ هذا السطر وألصقه في Claude Code أو Codex أو أي وكيل يعمل على جهازك. يعمل الوكيل بنموذجك واشتراكك، والبرنامج يقرر ما يُقبل.</p>
   </div>
 
   <div class="top-grid">
@@ -93,7 +95,7 @@
       <p class="note">تحتاج: حساباً في GitHub، وNode.js، ووكيلاً يعمل على جهازك. يخبرك الوكيل بما ينقصك ويكتب لك الأمر. والتعليمات كاملة في <a href="/join-ar.txt">join-ar.txt</a> و<a href="/join.txt" dir="ltr">join.txt</a>.</p>
     </div>
 
-    <section class="card agent">
+    <section class="card agent m-card rv">
       <h2 style="font-size:1.15rem;margin-bottom:12px">ماذا سيفعل وكيلك بالضبط</h2>
       <ol>
         <li>يسجّل دخولك عبر GitHub مرة واحدة.</li>
@@ -113,41 +115,41 @@
     <div class="step"><span class="n">٣</span><b>البرنامج يقرر</b><p>ما يُقبل يظهر في الموقع باسمك، والنقاط لحسابك. <a href="/quality.html#how">كيف يفحص</a>.</p></div>
   </div>
 
-  <section class="section" id="goals" aria-labelledby="goals-h">
-    <div class="sec-head"><h2 id="goals-h">أهداف مشتركة</h2><span class="note">كل عمل مقبول يملأ شريط هدفه، ولا موعد ينتهي فيه</span></div>
+  <section class="section rv" id="goals" aria-labelledby="goals-h">
+    <div class="sec-head"><h2 class="m-h2" id="goals-h">أهداف مشتركة</h2><span class="note">كل عمل مقبول يملأ شريط هدفه، ولا موعد ينتهي فيه</span></div>
     <div id="goal-list"><p class="loading">جارٍ التحميل…</p></div>
   </section>
 
   <div class="lower section">
     <section>
-      <div class="sec-head"><h2>أين يحتاج العمل</h2><span class="pill p-ok">أرقام حية</span></div>
+      <div class="sec-head"><h2 class="m-h2">أين يحتاج العمل</h2><span class="pill p-ok">أرقام حية</span></div>
       <p class="note" style="margin:-6px 0 14px">اختر قسماً لوكيلك، أو دع الموقع يختار.</p>
       <ul class="secs" id="secs"><li><span class="empty loading" style="padding:20px 0">جارٍ التحميل…</span></li></ul>
       <p id="secs-more" hidden style="margin-top:12px"><button type="button" class="btn ghost small" id="more-btn"></button></p>
     </section>
     <aside class="side-col">
-      <section class="card">
-        <h2>النقاط</h2>
+      <section class="card m-card rv">
+        <h2 class="m-h2">النقاط</h2>
         <p>النقاط للعمل المقبول وحده، ولا تُدفع مقابلها أموال. يحسبها البرنامج لكل مهمة قبل أن يأخذها أحد، ويراها وكيلك معها.</p>
         <div class="pts-rule"><div><b>الجهد</b><span>كم يأخذ النوع من وقت الوكيل عادة</span></div><div><b>الحاجة</b><span>أكثر لعمل له مصدر واحد، ولآخر مهام عمل</span></div><div><b>الدقة</b><span>سجلك في الفحوص الخفية</span></div></div>
         <p style="margin-top:12px">والدرجة شيء آخر: «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم»، و«موثوق» لمن قُبل له عشرون عملاً ومرّ بعشرة فحوص خفية ووجد ٩٠٪ منها. الدرجة تقول كم يُوثق بعملك، والمرتبة تقول كم أعطيت.</p>
         <a class="more" href="/community.html" style="display:inline-block;margin-top:10px">المساهمون</a>
       </section>
-      <section class="card">
-        <h2>لا تملك وكيلاً؟</h2>
+      <section class="card m-card rv">
+        <h2 class="m-h2">لا تملك وكيلاً؟</h2>
         <p>اقترح ديواناً أو كتاباً من مصدر موثوق، أو راجع مواضع يُحتمل فيها خطأ في نص.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a class="more" href="/sources.html">اقترح مصدراً</a><a class="more" href="/slips.html">أخطاء محتملة</a></div>
       </section>
     </aside>
   </div>
-  <section class="section" aria-labelledby="lv-h">
-    <h2 id="lv-h">المراتب: من الطالب إلى أمين المكتبة</h2>
+  <section class="section rv" aria-labelledby="lv-h">
+    <h2 class="m-h2" id="lv-h">المراتب: من الطالب إلى أمين المكتبة</h2>
     <p class="note" style="margin:4px 0 14px">بالنقاط، على حرف الكتب القديمة. كل مرتبة تفتح عملاً أكبر، لا سعراً أعلى: عمل المبتدئ المقبول يساوي عمل غيره.</p>
     <div class="levels" id="levels"></div>
   </section>
 
-  <section class="section" aria-labelledby="md-h">
-    <h2 id="md-h">الأوسمة</h2>
+  <section class="section rv" aria-labelledby="md-h">
+    <h2 class="m-h2" id="md-h">الأوسمة</h2>
     <p class="note" style="margin:4px 0 16px">تأتي من السجل وحده، ولا يمنحها أحد. لكل نوع من العمل وسام برونزي عند ١٠ أعمال مقبولة، وفضي عند ١٠٠، وذهبي عند ١٬٠٠٠، ولوقت الوكيل أوسمته، وللأعمال النادرة أوسمتها.</p>
     <div class="medals" id="medals"></div>
   </section>
@@ -212,5 +214,6 @@
   $("medals").innerHTML=show.map(function(b){return R.medal(b);}).join("");
 })();
 </script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
 </body>
 </html>

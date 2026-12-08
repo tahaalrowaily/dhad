@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Each kind of text keeps the order its own books use, so each index is drawn its own way: the suras as tiles in
    the mushaf's order, a hadith book's kutub sized by their narrations, a dictionary's babs and fasls as a grid, a
@@ -115,11 +116,12 @@
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap">
-  <div class="page-head">
-    <h1>الفهارس</h1>
-    <p class="lead">لكل نوع من النصوص ترتيبه في كتبه، فلكل نوع فهرسه: السور على ترتيب المصحف، والحديث على كتب المصنّف وأبوابه، والمعجم على أبوابه وفصوله، والكتاب على أجزائه، والرواة على طبقاتهم.</p>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv">
+    <h1 class="m-h">الفهارس</h1>
+    <p class="lead m-muted">لكل نوع من النصوص ترتيبه في كتبه، فلكل نوع فهرسه: السور على ترتيب المصحف، والحديث على كتب المصنّف وأبوابه، والمعجم على أبوابه وفصوله، والكتاب على أجزائه، والرواة على طبقاتهم.</p>
   </div>
   <nav class="ixnav" id="ixnav" aria-label="الفهارس">
     <a href="#quran"><span data-ic="star"></span>السور</a>
@@ -132,25 +134,25 @@
     <a href="#prints"><span data-ic="scan"></span>المطبوعات</a>
   </nav>
 
-  <section class="ix" id="quran" aria-labelledby="quran-h">
+  <section class="ix m-card rv" id="quran" aria-labelledby="quran-h">
     <div class="ix-h"><span class="obj" data-ic="star"></span><div><h2 id="quran-h">فهرس السور</h2><p>على ترتيب المصحف، من الفاتحة إلى الناس. الخط تحت كل سورة طولها بالآيات.</p></div>
       <div class="ctl"><span class="seg" role="group" aria-label="الترتيب"><button type="button" data-so="m" aria-pressed="true">ترتيب المصحف</button><button type="button" data-so="l" aria-pressed="false">الأطول أولاً</button></span></div></div>
     <div class="suras" id="suras"><p class="loading">جارٍ التحميل…</p></div>
   </section>
 
-  <section class="ix" id="hadith" aria-labelledby="hadith-h">
+  <section class="ix m-card rv" id="hadith" aria-labelledby="hadith-h">
     <div class="ix-h"><span class="obj" data-ic="chain"></span><div><h2 id="hadith-h">كتب الحديث وأبوابها</h2><p id="hadith-p">على ترتيب المصنّف نفسه في طبعته. كل مربع كتاب من كتبه، يتسع ويغمق بعدد رواياته، ويفتح على أول أبوابه.</p></div>
       <div class="ctl"><label class="sr-only" for="hcol">الكتاب</label><select id="hcol"></select></div></div>
     <div class="kutub" id="kutub"><p class="loading">جارٍ التحميل…</p></div>
     <p class="note" style="margin-top:10px">النص كما في الطبعة، ولا يحكم الموقع على حديث.</p>
   </section>
 
-  <section class="ix" id="diwan" aria-labelledby="diwan-h">
+  <section class="ix m-card rv" id="diwan" aria-labelledby="diwan-h">
     <div class="ix-h"><span class="obj" data-ic="meter"></span><div><h2 id="diwan-h">الدواوين</h2><p>على عصور أصحابها. وفي صفحة كل ديوان فهرسه على حرف الروي، كما ترتبه الدواوين نفسها.</p></div></div>
     <div class="dws" id="dws"><p class="loading">جارٍ التحميل…</p></div>
   </section>
 
-  <section class="ix" id="dict" aria-labelledby="dict-h">
+  <section class="ix m-card rv" id="dict" aria-labelledby="dict-h">
     <div class="ix-h"><span class="obj" data-ic="root"></span><div><h2 id="dict-h">المعاجم: الأبواب والفصول</h2><p id="dict-p">ترتّب هذه المعاجم الجذور على <b>آخر حرف</b> فيها (الباب) ثم <b>أولها</b> (الفصل)، كالقافية. كل خلية جذور باب وفصل، وكلما غمق لونها كثرت، وتفتح على أول مادة فيها.</p></div>
       <div class="ctl"><label class="sr-only" for="dsel">المعجم</label><select id="dsel"></select></div></div>
     <div class="lmx" id="lmx" role="group" aria-label="الأبواب والفصول"></div>
@@ -158,26 +160,26 @@
     <p class="note" style="margin-top:6px">ومقاييس اللغة وغيره على أول الحرف: <a href="/dictionaries.html">المعاجم كلها</a>.</p>
   </section>
 
-  <section class="ix" id="book" aria-labelledby="book-h">
+  <section class="ix m-card rv" id="book" aria-labelledby="book-h">
     <div class="ix-h"><span class="obj" data-ic="book"></span><div><h2 id="book-h">كتب الأدب: الأجزاء</h2><p id="book-p">على أجزاء الكتاب كما في نسخته. كل عمود جزء، وطوله ما وجد فيه البرنامج من اقتباسات: شعر وآيات.</p></div>
       <div class="ctl"><label class="sr-only" for="bsel">الكتاب</label><select id="bsel"></select></div></div>
     <div class="skyline" id="sky" role="group" aria-label="أجزاء الكتاب"></div>
     <div class="legend"><span><i style="background:var(--lapis)"></i>أبيات</span><span><i style="background:var(--ok)"></i>آيات</span><span id="sky-sum"></span></div>
   </section>
 
-  <section class="ix" id="narr" aria-labelledby="narr-h">
+  <section class="ix m-card rv" id="narr" aria-labelledby="narr-h">
     <div class="ix-h"><span class="obj" data-ic="person"></span><div><h2 id="narr-h">تقريب التهذيب: الطبقات</h2><p>يقسم ابن حجر الرواة اثنتي عشرة طبقة، من الصحابة إلى شيوخ أصحاب الكتب. كل عمود طبقة، وطوله عدد رواتها كما يذكرها في الترجمة.</p></div>
       <div class="ctl"><a class="btn small plain" href="/text.html?s=bio">على الترتيب في الكتاب</a></div></div>
     <div class="tabaqat" id="tab"></div>
   </section>
 
-  <section class="ix" id="prov" aria-labelledby="prov-h">
+  <section class="ix m-card rv" id="prov" aria-labelledby="prov-h">
     <div class="ix-h"><span class="obj" data-ic="quote"></span><div><h2 id="prov-h">مجمع الأمثال</h2><p>أمثال الميداني على ترتيبه في كتابه، ومعنى كل مثل وقصته وقائله حين يقسّمه الوكلاء.</p></div></div>
     <form class="pvform" action="/text.html" method="get" role="search"><input type="hidden" name="s" value="proverb"><label class="sr-only" for="pvq">ابحث في الأمثال</label><input id="pvq" name="q" type="search" placeholder="ابحث في الأمثال، مثل: أبلغ من قس"><button class="btn" type="submit">ابحث</button></form>
     <p style="margin:12px 0 0"><a class="more" href="/text.html?s=proverb">تصفّح الأمثال على ترتيب الكتاب</a></p>
   </section>
 
-  <section class="ix" id="prints" aria-labelledby="prints-h">
+  <section class="ix m-card rv" id="prints" aria-labelledby="prints-h">
     <div class="ix-h"><span class="obj" data-ic="scan"></span><div><h2 id="prints-h">المطبوعات المصوّرة: على سنة الطبع</h2><p id="prints-p">كل عمود خمس سنوات. اضغط فترة لترى مطبوعاتها، واضغط مطبوعاً لترى صفحاته.</p></div></div>
     <div class="years" id="years" role="group" aria-label="سنوات الطبع"></div>
     <div id="ylist"></div>
@@ -278,5 +280,6 @@
   loadIx();
 })();
 </script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
 </body>
 </html>

@@ -41,3 +41,15 @@ const names: Record<string, string> = {
 };
 for (const b of list) names[baseOf(b.path).split(".").slice(0, 2).join(".")] = b.short;
 writeFileSync("apps/site/public/data/books.json", JSON.stringify(names, null, 1) + "\n");
+
+// The citation map (books.html) draws each book's quotations by kind: [Quran verses, lines of poetry] found by
+// the baseline. The counts never change after a book is cut, so they ship as a file.
+const cites: Record<string, [number, number]> = {};
+for (const b of list) {
+  const f = join("data/citation", `${baseOf(b.path)}.citation-tasks.json`);
+  if (!existsSync(f)) continue;
+  let q = 0, p = 0;
+  for (const t of JSON.parse(readFileSync(f, "utf8")).tasks) for (const x of t.found) x.kind === "quran" ? q++ : p++;
+  cites[`citation/${baseOf(b.path)}`] = [q, p];
+}
+writeFileSync("apps/site/public/data/cites.json", JSON.stringify(cites) + "\n");

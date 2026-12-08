@@ -20,67 +20,63 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
-/* One diwan: its name and how far the agents have come, then its index ordered by rhyme letter
-   as in printed diwans, each poem named by its opening half-line. Other diwans are one tap away. */
-.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}
-.dhead>div:first-child{display:grid;gap:8px;min-width:0}
-.dhead h1{font-family:var(--f-display);font-size:clamp(2rem,4.4vw,2.8rem);line-height:1.35}
-.facts{display:flex;gap:8px 26px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2);flex:0 1 300px;min-width:240px}
-.facts b{display:block;font-size:1.45rem;font-weight:600;color:var(--ink);line-height:1.3;font-variant-numeric:tabular-nums}
-.facts .progress{flex:1 0 100%;margin-top:2px}
-.pick{margin-top:6px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet)}
+/* One diwan, as the mockup draws it: its spine and evidence seal, the rhyme letters as tall chips sized by how many
+   poems end on them, then the poems as rows named by their opening half-line. Other diwans are one tap away. */
+.dhead{display:flex;gap:18px;align-items:flex-end}
+.dhead .spine{margin:0;cursor:default}
+.dhead .spine:hover{transform:none}
+.dhead h1{font-family:var(--f-display)}
+.facts{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:.84rem;color:var(--ink-2);margin-top:12px;align-items:center}
+.facts b{font-size:1.1rem;color:var(--ink);font-variant-numeric:tabular-nums;margin-inline-end:4px}
+.facts .bar{flex:1 1 160px;max-width:260px}
+.pick{margin-top:14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet)}
 .pick summary{cursor:pointer;padding:11px 16px;font-weight:500;color:var(--lapis);list-style:none}
 .pick summary::-webkit-details-marker{display:none}
 .pick summary::after{content:"";display:inline-block;width:.38em;height:.38em;border:solid currentColor;border-width:0 0 1.6px 1.6px;transform:rotate(45deg);margin-inline-start:.6em;vertical-align:.12em;transition:transform .15s}
 .pick[open] summary::after{transform:rotate(-45deg);vertical-align:.25em}
 .pick-in{padding:0 16px 16px;display:grid;gap:12px}
+.pick-in input{font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink)}
 .dlist{max-height:min(46vh,420px);overflow-y:auto;padding:2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.dlist button{font:inherit;text-align:start;display:grid;gap:1px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
-.dlist button:hover{border-color:var(--ink-2)}
+.dlist button{font:inherit;text-align:start;display:grid;gap:1px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.dlist button:hover{border-color:var(--gold-line)}
 .dlist button[aria-pressed="true"]{border:1.5px solid var(--lapis);background:var(--lapis-soft)}
 .dlist b{font-family:var(--f-display);font-size:1.08rem;font-weight:600;line-height:1.4}
 .dlist small{font-size:.76rem;color:var(--ink-2)}
-.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h));z-index:3;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--rule);display:grid;gap:10px;margin-top:22px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row input{flex:1 1 240px;min-width:0}
-.letters{display:flex;flex-wrap:wrap;gap:2px}
-.letters a,.letters span{font-family:var(--f-display);font-size:1.12rem;min-width:1.9em;text-align:center;border-radius:5px;padding:0 3px;text-decoration:none}
-.letters a{color:var(--lapis)}
-.letters a:hover{background:var(--lapis-soft)}
-.letters span{color:var(--rule)}
-.group{margin-top:30px;scroll-margin-top:200px}
-.group h2{font-size:1.25rem;color:var(--gold);display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.group h2 small{font-family:var(--f-body);font-size:.82rem;color:var(--ink-2);font-weight:400}
-ol.poems{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
-ol.poems li+li{border-top:1px solid var(--rule-2)}
-ol.poems a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:11px 16px;text-decoration:none;color:var(--ink)}
-ol.poems a:hover{background:var(--paper)}
-.matla{font-family:var(--f-display);font-size:1.22rem;line-height:1.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pm{display:flex;gap:12px;align-items:center;font-size:.82rem;color:var(--ink-2);white-space:nowrap}
-@media (max-width:640px){.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.letters::-webkit-scrollbar{display:none}.tools .switcher{flex:1 1 100%}.tools .switcher button{flex:1}ol.poems a{grid-template-columns:minmax(0,1fr);padding:11px 12px}.matla{white-space:normal}.pm{flex-wrap:wrap;gap:4px 10px}}
+.letters{gap:8px;margin:10px 0 18px}
+.letters .chip{flex-direction:column;gap:0;padding:8px 0;width:54px;justify-content:center;border-radius:14px}
+.letters .chip b{font-family:var(--f-display);font-size:1.3rem;line-height:1.3}
+.letters .chip .lb{display:block;width:70%;height:3px;border-radius:2px;background:var(--gold-line)}
+.letters .chip.on .lb{background:var(--sheet)}
+.letters .chip.all b{font-family:var(--f-body);font-size:.9rem;line-height:2.1}
+.ptools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ptools input{flex:1 1 240px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);color:var(--ink)}
+.group+.group{margin-top:22px}
+.group h3{font-size:1.05rem;color:var(--gold);display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.group h3 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);font-weight:400}
+.lst .it .no{width:2.2rem;text-align:center}
+.lst .it .matla{font-family:var(--f-display);font-size:1.12rem;line-height:1.7}
+.lst .it .tg{gap:8px;flex-wrap:nowrap}
+@media (max-width:640px){.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.letters::-webkit-scrollbar{display:none}.letters .chip{flex:none;width:48px}.lst .it{grid-template-columns:auto 1fr}.lst .it .tg{grid-column:2}.dhead .spine{width:34px!important;height:96px!important}}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
-
-<main class="wrap">
-  <div class="page-head">
-    <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/library.html?k=diwan">الدواوين</a></nav>
-    <div class="dhead">
-      <div>
-        <h1 id="coll-name">فهرس القصائد</h1>
-        <div class="meta" id="coll-meta"></div>
-      </div>
-      <div class="facts" id="facts" hidden>
-        <span><b id="f-poems">—</b>قصيدة</span><span><b id="f-lines">—</b>بيت</span><span><b id="f-done">—</b>تمّت</span>
-        <div class="progress" id="f-bar"><i style="width:0"></i></div>
-      </div>
+<script src="/look.js?v=3"></script>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <nav class="m-muted m-small rv" aria-label="المسار"><a href="/library.html" style="color:inherit">المكتبة</a> › <a href="/library.html?k=diwan" style="color:inherit">الدواوين</a></nav>
+  <div class="dhead rv" style="margin-top:8px">
+    <span class="spine k-diwan" id="spine" style="width:46px;height:120px" aria-hidden="true"></span>
+    <div style="flex:1;min-width:0">
+      <div class="m-eyebrow" id="eyebrow">الدواوين</div>
+      <h1 class="m-h" id="coll-name" style="margin:2px 0 8px">فهرس القصائد</h1>
+      <div class="m-row" id="coll-meta"></div>
     </div>
-    <p class="lead">مرتّبة على حروف القافية كما في فهارس الدواوين. القصيدة التي تمّت تُعرض مشكولة ومقطّعة، والباقية تنتظر وكيلاً.</p>
   </div>
+  <div class="facts rv" id="facts" hidden><span><b id="f-poems">—</b>قصيدة</span><span><b id="f-lines">—</b>بيت</span><span><b id="f-done">—</b>تمّت</span><div class="bar" id="f-bar" style="height:8px"><i class="o" style="--w:0%"></i></div></div>
   <details class="pick" id="pick">
     <summary>اختر ديواناً آخر</summary>
     <div class="pick-in">
@@ -88,24 +84,22 @@ ol.poems a:hover{background:var(--paper)}
       <div class="dlist" id="shelf" role="group" aria-label="الدواوين"></div>
     </div>
   </details>
-
-  <div class="tools">
-    <div class="row">
-      <input id="q" type="search" placeholder="ابحث في مطالع القصائد" autocomplete="off" aria-label="ابحث في مطالع القصائد">
-      <div class="switcher" role="group" aria-label="الحالة">
-        <button type="button" data-s="all" aria-pressed="true">الكل</button>
-        <button type="button" data-s="done" aria-pressed="false">تمّت</button>
-        <button type="button" data-s="open" aria-pressed="false">تنتظر وكيلاً</button>
-      </div>
+  <div class="m-gap"></div>
+  <h2 class="m-h2 rv">على حرف الروي</h2>
+  <div class="m-row letters" id="letters" role="group" aria-label="حروف القافية"></div>
+  <div class="ptools">
+    <input id="q" type="search" placeholder="ابحث في مطالع القصائد" autocomplete="off" aria-label="ابحث في مطالع القصائد">
+    <div class="m-row" id="sw" role="group" aria-label="الحالة" style="gap:6px">
+      <button type="button" class="chip on" data-s="all" aria-pressed="true">الكل</button>
+      <button type="button" class="chip" data-s="done" aria-pressed="false">مشكولة</button>
+      <button type="button" class="chip" data-s="open" aria-pressed="false">تنتظر وكيلاً</button>
     </div>
-    <div class="letters" id="letters" aria-label="حروف القافية"></div>
   </div>
-
-  <div id="list"><p class="empty loading">جارٍ تحميل الفهرس…</p></div>
+  <section class="m-card" id="list"><p class="empty loading">جارٍ تحميل الفهرس…</p></section>
+  <p class="m-muted m-small" style="margin-top:10px">القصيدة المشكولة تُعرض مشكولة ومقطّعة بعد أن يقبلها البرنامج، والباقية تنتظر وكيلاً.</p>
 </main>
 
 <footer><div class="wrap"><span>نصوص الدواوين من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
-
 <script>
 (function(){
   var AR="٠١٢٣٤٥٦٧٨٩";
@@ -117,25 +111,33 @@ ol.poems a:hover{background:var(--paper)}
   var ORDER="ءابتثجحخدذرزسشصضطظعغفقكلمنهوي";
   var NAME={"ء":"الهمزة","ا":"الألف","ب":"الباء","ت":"التاء","ث":"الثاء","ج":"الجيم","ح":"الحاء","خ":"الخاء","د":"الدال","ذ":"الذال","ر":"الراء","ز":"الزاي","س":"السين","ش":"الشين","ص":"الصاد","ض":"الضاد","ط":"الطاء","ظ":"الظاء","ع":"العين","غ":"الغين","ف":"الفاء","ق":"القاف","ك":"الكاف","ل":"اللام","م":"الميم","ن":"النون","ه":"الهاء","و":"الواو","ي":"الياء"};
   function letterOf(r){r=r||"";if("أإآؤئ".indexOf(r)>=0)return "ء";if(r==="ة")return "ه";if(r==="ى")return "ي";return ORDER.indexOf(r)>=0?r:"ا";}
-  var all=[],status="all";
+  var all=[],status="all",letter="",cat={};
+  var L=window.dhadL;
   var list=document.getElementById("list"),q=document.getElementById("q");
 
   function draw(){
     var k=norm(q.value);
-    var shown=all.filter(function(p){return (status==="all"||(status==="done"?p.status==="done":p.status!=="done"))&&(!k||norm(p.opening).indexOf(k)>=0);});
-    var groups={};shown.forEach(function(p){var l=letterOf(p.rhyme);(groups[l]=groups[l]||[]).push(p);});
-    document.getElementById("letters").innerHTML=ORDER.split("").map(function(l){return groups[l]?'<a href="#q-'+l+'" title="قافية '+NAME[l]+'">'+l+'</a>':'<span aria-hidden="true">'+l+'</span>';}).join("");
-    if(!shown.length){list.innerHTML='<p class="empty">لا قصائد بهذا البحث.</p>';return;}
-    list.innerHTML=ORDER.split("").filter(function(l){return groups[l];}).map(function(l){
-      return '<section class="group" id="q-'+l+'"><h2>قافية '+NAME[l]+' <small>'+qasaid(groups[l].length)+'</small></h2><ol class="poems">'+
-        groups[l].map(function(p){
-          var meter=p.meter_ar?p.meter_ar:(p.hint?esc(p.hint)+'<span class="muted"> (الطبعة)</span>':'—');
-          var st=p.status==="done"?'<span class="pill p-ok">تمّت</span>':p.status==="partial"?'<span class="pill p-lapis">تمّ بعضها</span>':'<span class="pill p-plain">تنتظر وكيلاً</span>';
-          return '<li><a href="/poem.html?id='+encodeURIComponent(p.id)+'"><span class="matla">'+esc(p.opening)+'</span><span class="pm"><span>'+meter+'</span><span>'+abyat(p.lines)+'</span>'+st+'</span></a></li>';
-        }).join("")+'</ol></section>';
+    var base=all.filter(function(p){return (status==="all"||(status==="done"?p.status==="done":p.status!=="done"))&&(!k||norm(p.opening).indexOf(k)>=0);});
+    var groups={};base.forEach(function(p){var l=letterOf(p.rhyme);(groups[l]=groups[l]||[]).push(p);});
+    if(letter&&!groups[letter])letter="";
+    var max=Math.max.apply(null,Object.keys(groups).map(function(l){return groups[l].length;}).concat([1]));
+    // The letters, most poems first as in the mockup; each chip's bar is its share of the largest.
+    var ls=ORDER.split("").filter(function(l){return groups[l];}).sort(function(a,b){return groups[b].length-groups[a].length;});
+    document.getElementById("letters").innerHTML='<button type="button" class="chip all'+(letter?'':' on')+'" data-l="" aria-pressed="'+!letter+'"><b>الكل</b><span class="n">'+ar(base.length)+'</span></button>'+
+      ls.map(function(l){var n=groups[l].length;return '<button type="button" class="chip'+(letter===l?' on':'')+'" data-l="'+l+'" aria-pressed="'+(letter===l)+'" title="قافية '+NAME[l]+'"><b>'+l+'</b><span class="n">'+ar(n)+'</span><span class="lb" style="opacity:'+(0.35+0.65*n/max).toFixed(2)+'"></span></button>';}).join("");
+    if(!base.length){list.innerHTML='<p class="empty">لا قصائد بهذا البحث.</p>';return;}
+    var shown=ORDER.split("").filter(function(l){return groups[l]&&(!letter||l===letter);}),n0=0;
+    list.innerHTML=shown.map(function(l){
+      return '<div class="group" id="q-'+l+'"><h3>قافية '+NAME[l]+' <small>'+qasaid(groups[l].length)+'</small></h3><div class="lst">'+
+        groups[l].map(function(p){n0++;
+          var meter=p.meter_ar?p.meter_ar:(p.hint?esc(p.hint)+' (الطبعة)':'');
+          var st=p.status==="done"?'<span class="tag ok">'+dhadIcon("check")+' مشكولة</span>':p.status==="partial"?'<span class="tag lap">تمّ بعضها</span>':'<span class="tag">تنتظر وكيلاً</span>';
+          return '<a class="it" href="/poem.html?id='+encodeURIComponent(p.id)+'"><span class="m-muted m-small no">'+ar(n0)+'</span><span style="min-width:0"><span class="matla">'+esc(p.opening)+'</span><br><span class="m-muted m-small">'+abyat(p.lines)+(meter?'، '+meter:'')+'</span></span><span class="m-row tg">'+st+'</span></a>';
+        }).join("")+'</div></div>';
     }).join("");
   }
-  document.querySelectorAll(".switcher button").forEach(function(b){b.addEventListener("click",function(){status=b.getAttribute("data-s");document.querySelectorAll(".switcher button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw();});});
+  document.getElementById("letters").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;letter=b.getAttribute("data-l");draw();});
+  document.querySelectorAll("#sw button").forEach(function(b){b.addEventListener("click",function(){status=b.getAttribute("data-s");document.querySelectorAll("#sw button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");x.classList.toggle("on",x===b);});draw();});});
   q.addEventListener("input",draw);
 
   // OpenITI names a collection by the author's death year (AH) and name: 0231AbuTamam.Diwan…
@@ -160,18 +162,25 @@ ol.poems a:hover{background:var(--paper)}
       if(c){
         document.getElementById("facts").hidden=false;
         document.getElementById("f-poems").textContent=ar(c.poems);document.getElementById("f-lines").textContent=ar(c.lines);document.getElementById("f-done").textContent=ar(c.done);
-        document.querySelector("#f-bar i").style.width=(c.poems?Math.round(100*c.done/c.poems):0)+"%";
+        document.querySelector("#f-bar i").style.setProperty("--w",(c.poems?Math.round(100*c.done/c.poems):0)+"%");
         var title=c.title||("ديوان "+c.poet);
         document.getElementById("coll-name").textContent=title;document.title=title+" | ضاد";
-        document.getElementById("coll-meta").innerHTML='<span>'+esc(c.poet)+(died(c.id)?"، "+died(c.id):"")+'</span>'+(c.done?'':'<span class="pill p-warn">'+(c.started?'بدأ العمل عليه':'ينتظر الوكلاء')+'</span>');
+        var w=cat[c.id]||{},n=w.src||1;
+        var sp=document.getElementById("spine");sp.textContent=title;sp.style.width=Math.min(60,26+n*5)+"px";sp.classList.toggle("lone",n===1);
+        document.getElementById("eyebrow").textContent="الدواوين، "+esc(c.poet)+(died(c.id)?"، "+died(c.id):"");
+        var st=!c.done?"new":n>1?"ok":"lone";
+        document.getElementById("coll-meta").innerHTML=L.sealLine(Math.min(5,n),c.done?1:0,st,n===1?"مصدر واحد":L.count(n,"مصدر واحد","مصدران","مصادر","مصدراً"),c.done?"تمّ "+ar(c.done)+" من "+qasaid(c.poems):"لم تتمّ قصيدة بعد","")+
+          (c.done?'':'<span class="tag warn">'+(c.started?'بدأ العمل عليه':'ينتظر الوكلاء')+'</span>')+(w.wikidata?'<a class="tag lap" href="https://www.wikidata.org/wiki/'+esc(w.wikidata)+'" rel="noopener">ويكي بيانات</a>':'');
+        if(window.dhadLook)dhadLook(document.querySelector(".dhead"));
         try{history.replaceState(null,"","?c="+encodeURIComponent(c.id));}catch(e){}
       }
       draw();
     }).catch(function(e){dhadError(list,"تعذّر تحميل فهرس الديوان",function(){load(want);},e);});
   }
+  var catP=fetch("/data/catalog.json").then(function(r){return r.ok?r.json():{works:[]};}).then(function(d){(d.works||[]).forEach(function(w){if(w.kind==="diwan")cat[w.id]=w;});}).catch(function(){});
   var start=new URLSearchParams(location.search).get("c");
   if(!start)document.getElementById("pick").open=true;
-  load(start);
+  catP.then(function(){load(start);});
 })();
 </script>
 </body>

@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Layout: what Dhad promises, in one row of four; then the story (why, who, how to help) beside a column of
    ways to reach the project (contact, the reference files). One column on a phone. */
@@ -49,12 +50,12 @@
 @media (prefers-reduced-motion:reduce){.ab-art .dr{animation:none;stroke-dashoffset:0}}
 .ab-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
-.nums>div{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.nums>div{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .nums .ic{width:26px;height:26px;color:var(--gold-line)}
 .nums b{font-family:var(--f-head);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;line-height:1.2;color:var(--ink)}
 .nums span{font-size:.86rem;color:var(--ink-2);line-height:1.6}
 .steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;counter-reset:st}
-.steps4>div{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.steps4>div{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:14px 16px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .steps4 .sn{position:absolute;top:10px;inset-inline-start:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:.85rem}
 .steps4 svg{width:100%;max-width:170px;height:auto}
 .steps4 b{font-size:1rem}
@@ -76,12 +77,13 @@
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap">
-  <section class="ab-hero">
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <section class="ab-hero rv">
   <div class="page-head">
-    <h1>عن ضاد</h1>
-    <p class="lead">ضاد مشروع مجتمعي مفتوح المصدر لخدمة اللغة العربية وتراثها. يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة على نصوص موجودة: تشكيل بيت وتعيين بحره، ونسبة اقتباس إلى مصدره، وتقسيم مادة معجمية، وتفريغ صفحة من كتاب قديم. ولا يُقبل عمل إلا إذا اجتاز الفحص الآلي، أو اتفق عليه وكيلان فيما لا يُفحص آلياً. ثم يُنشر كله مجاناً للجميع.</p>
+    <div class="m-eyebrow">عن المشروع</div><h1 class="m-h" style="font-size:clamp(2rem,4vw,2.8rem)">عن ضاد</h1>
+    <p class="lead m-muted">ضاد مشروع مجتمعي مفتوح المصدر لخدمة اللغة العربية وتراثها. يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة على نصوص موجودة: تشكيل بيت وتعيين بحره، ونسبة اقتباس إلى مصدره، وتقسيم مادة معجمية، وتفريغ صفحة من كتاب قديم. ولا يُقبل عمل إلا إذا اجتاز الفحص الآلي، أو اتفق عليه وكيلان فيما لا يُفحص آلياً. ثم يُنشر كله مجاناً للجميع.</p>
     <div class="ab-cta"><a class="btn" href="/library.html">ادخل المكتبة</a><a class="btn ghost" href="/contribute.html">ساهم بوكيلك</a></div>
   </div>
   <svg class="ab-art" viewBox="0 0 520 370" role="img" aria-label="كتاب تصل إليه خيوط من أربعة مصادر: طبعة، ومطبوع مصوّر، وديوان، وشاهد">
@@ -93,19 +95,19 @@
   </section>
 
   <div class="nums" id="nums" aria-live="polite">
-    <div><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b id="n-works">—</b><span>عملاً في المكتبة</span></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><b id="n-src">—</b><span>مصدراً نقابل بينها</span></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b id="n-quotes">—</b><span>اقتباساً موصولاً بمصدره</span></div>
-    <div><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg><b id="n-open">—</b><span>مهمة تنتظر الوكلاء</span></div>
+    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b id="n-works">—</b><span>عملاً في المكتبة</span></div>
+    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><b id="n-src">—</b><span>مصدراً نقابل بينها</span></div>
+    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b id="n-quotes">—</b><span>اقتباساً موصولاً بمصدره</span></div>
+    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg><b id="n-open">—</b><span>مهمة تنتظر الوكلاء</span></div>
   </div>
 
   <section class="section">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:1.3rem;margin:0">كيف يُخدم نص</h2><a href="/quality.html">الجودة بالتفصيل</a></div>
     <div class="steps4">
-      <div><span class="sn">١</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="24" width="30" height="62" rx="3" fill="#7A3E2B"/><rect x="70" y="34" width="30" height="52" rx="3" fill="#2F5A4A"/><rect x="110" y="24" width="30" height="62" rx="3" fill="#1E4C8F"/><rect x="150" y="34" width="30" height="52" rx="3" fill="#6B5320"/><path d="M15 90h170" stroke="var(--gold-line)" stroke-width="5" stroke-linecap="round"/></svg><b>نجمع النسخ</b><span>طبعات ومطبوعات مصوّرة وشواهد، جنباً إلى جنب</span></div>
-      <div><span class="sn">٢</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="28" width="80" height="62" rx="14" fill="var(--lapis-soft)" stroke="var(--lapis)" stroke-width="2"/><circle cx="85" cy="55" r="5" fill="var(--lapis)"/><circle cx="115" cy="55" r="5" fill="var(--lapis)"/><path d="M86 73h28" stroke="var(--lapis)" stroke-width="3" stroke-linecap="round"/><path d="M100 28v-12" stroke="var(--lapis)" stroke-width="2"/><circle cx="100" cy="13" r="4" fill="var(--gold-line)"/></svg><b>الوكلاء يعملون</b><span>يشكّلون ويقابلون ويكتبون الصفحات</span></div>
-      <div><span class="sn">٣</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="12" width="80" height="88" rx="8" fill="var(--sheet)" stroke="var(--rule)"/><path d="M74 34l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="32" width="30" height="6" rx="3" fill="var(--rule)"/><path d="M74 52l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="50" width="20" height="6" rx="3" fill="var(--rule)"/><path d="M74 70l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="68" width="30" height="6" rx="3" fill="var(--rule)"/><path d="M74 88l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="86" width="20" height="6" rx="3" fill="var(--rule)"/></svg><b>البرنامج يفحص</b><span>الحروف والوزن والصيغة، وفحوص خفية نعرف جوابها</span></div>
-      <div><span class="sn">٤</span><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="55" r="40" fill="none" stroke="var(--rule)" stroke-width="8"/><circle cx="100" cy="55" r="40" fill="none" stroke="var(--ok)" stroke-width="8" stroke-dasharray="188 252" transform="rotate(-90 100 55)" stroke-linecap="round"/><path d="M84 56l11 11 21-23" stroke="var(--ok)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>يُقبل باسم صاحبه</b><span>ما اجتاز الفحص يُعرض مع مصادره ومن عمل عليه</span></div>
+      <div class="rv"><span class="sn">١</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="24" width="30" height="62" rx="3" fill="#7A3E2B"/><rect x="70" y="34" width="30" height="52" rx="3" fill="#2F5A4A"/><rect x="110" y="24" width="30" height="62" rx="3" fill="#1E4C8F"/><rect x="150" y="34" width="30" height="52" rx="3" fill="#6B5320"/><path d="M15 90h170" stroke="var(--gold-line)" stroke-width="5" stroke-linecap="round"/></svg><b>نجمع النسخ</b><span>طبعات ومطبوعات مصوّرة وشواهد، جنباً إلى جنب</span></div>
+      <div class="rv"><span class="sn">٢</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="28" width="80" height="62" rx="14" fill="var(--lapis-soft)" stroke="var(--lapis)" stroke-width="2"/><circle cx="85" cy="55" r="5" fill="var(--lapis)"/><circle cx="115" cy="55" r="5" fill="var(--lapis)"/><path d="M86 73h28" stroke="var(--lapis)" stroke-width="3" stroke-linecap="round"/><path d="M100 28v-12" stroke="var(--lapis)" stroke-width="2"/><circle cx="100" cy="13" r="4" fill="var(--gold-line)"/></svg><b>الوكلاء يعملون</b><span>يشكّلون ويقابلون ويكتبون الصفحات</span></div>
+      <div class="rv"><span class="sn">٣</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="12" width="80" height="88" rx="8" fill="var(--sheet)" stroke="var(--rule)"/><path d="M74 34l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="32" width="30" height="6" rx="3" fill="var(--rule)"/><path d="M74 52l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="50" width="20" height="6" rx="3" fill="var(--rule)"/><path d="M74 70l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="68" width="30" height="6" rx="3" fill="var(--rule)"/><path d="M74 88l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="86" width="20" height="6" rx="3" fill="var(--rule)"/></svg><b>البرنامج يفحص</b><span>الحروف والوزن والصيغة، وفحوص خفية نعرف جوابها</span></div>
+      <div class="rv"><span class="sn">٤</span><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="55" r="40" fill="none" stroke="var(--rule)" stroke-width="8"/><circle cx="100" cy="55" r="40" fill="none" stroke="var(--ok)" stroke-width="8" stroke-dasharray="188 252" transform="rotate(-90 100 55)" stroke-linecap="round"/><path d="M84 56l11 11 21-23" stroke="var(--ok)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>يُقبل باسم صاحبه</b><span>ما اجتاز الفحص يُعرض مع مصادره ومن عمل عليه</span></div>
     </div>
   </section>
 
@@ -113,10 +115,10 @@
   <section class="section">
     <h2 style="font-size:1.3rem;margin-bottom:10px">ما نلتزم به</h2>
     <div class="promises">
-      <div class="card"><b>لا نولّد نصاً</b>ننظّم النصوص الموجودة ونربطها ونتحقق منها، وكل حرف من مصدر مثبَّت.</div>
-      <div class="card"><b>القرآن والحديث كما هما</b>نص القرآن من مشروع تنزيل دون تغيير، ونصوص الحديث من طبعاتها، ولا نحكم على حديث ولا نفتي.</div>
-      <div class="card"><b>كل شيء مفتوح</b>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، على GitHub.</div>
-      <div class="card"><b>بلا إعلانات ولا مال</b>لا نبيع البيانات ولا نعرض الإعلانات، والنقاط للتقدير لا للمكافأة.</div>
+      <div class="card m-card rv"><b>لا نولّد نصاً</b>ننظّم النصوص الموجودة ونربطها ونتحقق منها، وكل حرف من مصدر مثبَّت.</div>
+      <div class="card m-card rv"><b>القرآن والحديث كما هما</b>نص القرآن من مشروع تنزيل دون تغيير، ونصوص الحديث من طبعاتها، ولا نحكم على حديث ولا نفتي.</div>
+      <div class="card m-card rv"><b>كل شيء مفتوح</b>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، على GitHub.</div>
+      <div class="card m-card rv"><b>بلا إعلانات ولا مال</b>لا نبيع البيانات ولا نعرض الإعلانات، والنقاط للتقدير لا للمكافأة.</div>
     </div>
     <a class="more" href="/quality.html#charter">الميثاق كاملاً</a>
   </section>
@@ -124,15 +126,15 @@
   <div class="about">
     <div class="story">
       <section>
-        <h2>لماذا</h2>
+        <h2 class="m-h2">لماذا</h2>
         <p>نصوص العربية الكبرى، من الدواوين والمعاجم وكتب الحديث والأدب، موجودة رقمياً، لكنها في الغالب نص خام: بلا تشكيل يُوثق به، وبلا ربط بين الاقتباس ومصدره، وبلا بيانات يستطيع باحث أو برنامج أن يعتمد عليها. والذكاء الاصطناعي يستطيع أن يساعد في هذا العمل الكبير، لكنه يخطئ. فبنينا ضاد على قاعدة واحدة: لا يدخل البيانات إلا ما فحصه برنامج، بقواعد معلنة ومختبرة.</p>
       </section>
       <section>
-        <h2>من نحن</h2>
+        <h2 class="m-h2">من نحن</h2>
         <p>يدير ضاد الآن متطوع واحد، ويعمل فيه كل من يشغّل وكيله على مهامه. ومع نمو المجتمع سيُدعى المساهمون الدائمون ليشرفوا على أقسامه. ترى المساهمين وأعمالهم في <a href="/community.html">صفحة المساهمين</a>، وطريقة اتخاذ القرار في <a href="https://github.com/tahaalrowaily/dhad/blob/main/GOVERNANCE.md">ملف الإدارة</a>.</p>
       </section>
       <section>
-        <h2>كيف تساعد</h2>
+        <h2 class="m-h2">كيف تساعد</h2>
         <ul>
       <li><b>شغّل وكيلك:</b> انسخ السطر في <a href="/contribute.html">صفحة المساهمة</a> وألصقه في وكيلك، فيسألك كم مهمة تريد ثم يعمل.</li>
       <li><b>صحّح خطأً:</b> إن رأيت نصاً أو نسبة أو تشكيلاً خاطئاً فأبلغ عنه في <a href="https://github.com/tahaalrowaily/dhad/issues/new/choose">GitHub</a>.</li>
@@ -142,21 +144,13 @@
       </section>
     </div>
     <aside class="side">
-      <div class="card">
-        <h2>تواصل معنا</h2>
+      <div class="card m-card rv">
+        <h2 class="m-h2">تواصل معنا</h2>
         <p>للأسئلة والاقتراحات والتعاون:<br><a class="mail" href="mailto:hello@dhadproject.org">hello@dhadproject.org</a></p>
     <p class="muted" style="font-size:.9rem">للأخطاء في المحتوى أو البرنامج، البلاغ في GitHub أسرع، ويراه كل من يساعد.</p>
       </div>
-      <div class="card">
-        <h2>شركاؤنا</h2>
-        <div class="plate">
-          <a class="org" href="https://islamiccontent.org" rel="noopener"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></a>
-          <span class="sites"><a href="https://islamhouse.com" rel="noopener"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></a><a href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com: موسوعة الأحاديث النبوية"></a><a href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com: موسوعة القرآن الكريم"></a></span>
-        </div>
-        <p style="margin-top:10px"><a href="https://islamiccontent.org" rel="noopener">جمعية خدمة المحتوى الإسلامي باللغات</a>، فريق <a href="https://islamhouse.com" rel="noopener">IslamHouse.com</a> و<a href="https://hadeethenc.com" rel="noopener">HadeethEnc.com</a> و<a href="https://quranenc.com" rel="noopener">QuranEnc.com</a>: تُعرض شروح الأحاديث من موسوعة الأحاديث النبوية في صفحات الحديث، وتفسير كل آية من «المختصر في تفسير القرآن الكريم» من موسوعة القرآن الكريم في صفحات السور، بنصهما ومع ذكر مصدرهما.</p>
-      </div>
-      <div class="card">
-        <h2>الملفات المرجعية</h2>
+      <div class="card m-card rv">
+        <h2 class="m-h2">الملفات المرجعية</h2>
         <ul class="files">
       <li><span>الخطة: ما أُنجز وما يأتي</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/ROADMAP.md">ROADMAP.md</a></li>
       <li><span>مدونة السلوك</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a></li>
@@ -168,6 +162,22 @@
       </div>
     </aside>
   </div>
+
+  <div class="m-gap"></div>
+  <section class="partners rv" aria-labelledby="partners-h">
+    <div class="m-row" style="justify-content:space-between"><h2 class="m-h2" id="partners-h">شركاؤنا</h2><a class="m-small" href="/data.html">المصادر وتراخيصها ←</a></div>
+    <div class="pt">
+      <a class="pt-org" href="https://islamiccontent.org" rel="noopener"><span class="pt-plate"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span>
+        <b>جمعية خدمة المحتوى الإسلامي باللغات</b><span class="m-small m-muted">فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span>
+        <span class="pt-ih"><img src="/partners/islamhouse.svg" alt="IslamHouse.com"></span></a>
+      <div class="pt-flows">
+        <div class="pt-flow"><a class="pt-tile" href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com"><span>موسوعة الأحاديث النبوية</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="/hadith.html"><span class="obj" data-ic="chain"></span><span class="t"><b>في صفحات الحديث</b><span>شرح الحديث، ومعاني كلماته، وفوائده</span></span></a></div>
+        <div class="pt-flow"><a class="pt-tile" href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com"><span>موسوعة القرآن الكريم</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="/quran.html"><span class="obj" data-ic="star"></span><span class="t"><b>في صفحات السور</b><span>تفسير كل آية من «المختصر في تفسير القرآن الكريم»</span></span></a></div>
+        <p class="m-small m-muted pt-note"><span data-ic="check"></span> يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -187,5 +197,6 @@
 })();
 </script>
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span></div></footer>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=10">
+<link rel="stylesheet" href="/c.css?v=11">
 <style>
 /* Layout: the thumb index of a lexicon (أبواب المعجم): choose the dictionary, then the letter, then the root. */
 .look{display:flex;gap:8px;width:100%;max-width:520px;margin-top:6px}
@@ -83,7 +83,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=10"></script>
-<script src="/ui.js?v=4"></script>
+<script src="/ui.js?v=5"></script>
 <script src="/look.js?v=5"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
@@ -159,15 +159,36 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
     if(!ds.length){document.getElementById("tline").innerHTML="";return;}
     // Earliest on the right, as Arabic reads. A label takes the first row, above or below the line, where it
     // does not run into another.
-    var lo=Math.floor((year(ds[0].id)-20)/100)*100,hi=Math.ceil((year(ds[ds.length-1].id)+20)/100)*100,W=900,AX=100,x=function(y){return W-30-(W-60)*(y-lo)/(hi-lo);},h="";
+    var lo=Math.floor((year(ds[0].id)-20)/100)*100,hi=Math.ceil((year(ds[ds.length-1].id)+20)/100)*100,W=900,AX=118,x=function(y){return W-30-(W-60)*(y-lo)/(hi-lo);},h="";
     h+='<line x1="20" y1="'+AX+'" x2="'+(W-20)+'" y2="'+AX+'" stroke="var(--rule)" stroke-width="2"/>';
-    for(var y=lo;y<=hi;y+=100)h+='<text x="'+x(y).toFixed(1)+'" y="206" text-anchor="middle" font-size="12" fill="var(--ink-2)">'+ar(y)+'هـ</text>';
-    var ROWS=[-24,24,-46,46,-68,68],used=ROWS.map(function(){return [];});
-    ds.forEach(function(d,i){var cx=x(year(d.id)),t=d.title.length>16?d.title.slice(0,15)+"…":d.title,w=t.length*9+16,r=0;
-      for(;r<ROWS.length;r++){if(!used[r].some(function(u){return Math.abs(u-cx)<(w+(u.w||0))/2;}))break;}
-      if(r===ROWS.length)r=ROWS.length-1;var o=ROWS[r],ly=AX+o+(o<0?-6:14),u=new Number(cx);u.w=w;used[r].push(u);
-      h+='<g class="d rv d'+((i%4)+1)+(d===cur?' on':'')+'" data-d="'+esc(d.id)+'" tabindex="0" role="button" aria-label="'+esc(d.title)+'، '+died(d.id)+'"><title>'+esc(d.title)+'، '+esc(d.author)+'، '+died(d.id)+'</title><line x1="'+cx.toFixed(1)+'" y1="'+AX+'" x2="'+cx.toFixed(1)+'" y2="'+(AX+o)+'" stroke="var(--gold-line)"/><circle cx="'+cx.toFixed(1)+'" cy="'+AX+'" r="6" fill="var(--sheet)" stroke="var(--lapis)" stroke-width="2"/><text x="'+cx.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="13" fill="var(--ink)">'+esc(t)+'</text></g>';});
-    var el=document.getElementById("tline");el.innerHTML='<svg class="tline" viewBox="0 0 '+W+' 214" role="group" aria-label="المعاجم عبر القرون">'+h+'</svg>';
+    // A year is written as a year: no thousands mark, the era after it.
+    var yr=function(y){return String(y).replace(/\d/g,function(c){return AR[c];});};
+    // A label's true width in the drawing's units: drawn once, out of sight, in the same font.
+    var probe=document.createElementNS("http://www.w3.org/2000/svg","svg");probe.setAttribute("viewBox","0 0 "+W+" 50");probe.setAttribute("aria-hidden","true");
+    probe.style.cssText="position:absolute;visibility:hidden;width:"+(document.getElementById("tline").clientWidth||W)+"px;height:50px";
+    probe.setAttribute("class","tline");document.getElementById("tline").appendChild(probe);
+    var measure=function(t){var e=document.createElementNS("http://www.w3.org/2000/svg","text");e.setAttribute("font-size","13");e.textContent=t;probe.appendChild(e);var n=e.getComputedTextLength();probe.removeChild(e);return n||t.length*8;};
+    for(var y=lo;y<=hi;y+=100)h+='<text x="'+x(y).toFixed(1)+'" y="'+(AX+128)+'" text-anchor="middle" font-size="12" fill="var(--ink-2)" direction="rtl">'+yr(y)+' هـ</text>';
+    // Each label takes the nearest row, centred on its dot or else beside it (an elbow leader), where it overlaps no
+    // other label, no other leader runs through it, and its own leader runs through no label nearer the line.
+    var ROWS=[-24,24,-46,46,-68,68,-90,90],items=ds.map(function(d){var t=d.title.length>22?d.title.slice(0,21)+"…":d.title;return {d:d,cx:x(year(d.id)),t:t,w:measure(t)+10,r:-1,lx:0};});
+    var span=function(j){return [j.lx-j.w/2-5,j.lx+j.w/2+5];},inside=function(v,s){return v>s[0]&&v<s[1];};
+    var fits=function(it,r,lx){var o=ROWS[r],me={lx:lx,w:it.w},S=span(me);
+      if(S[0]<0||S[1]>W)return false;
+      return items.every(function(j){
+        if(j===it||j.r<0)return true;var oj=ROWS[j.r],J=span(j);
+        if(j.r===r)return S[1]<=J[0]||J[1]<=S[0];
+        if((oj<0)!==(o<0))return true;
+        // the deeper one's leader (its dot's line, then its elbow) must miss the nearer one's label
+        if(Math.abs(oj)>Math.abs(o))return !inside(j.cx,S);
+        return !inside(it.cx,J);});};
+    items.forEach(function(it){
+      for(var r=0;r<ROWS.length;r++){var c=[it.cx,it.cx-it.w/2-12,it.cx+it.w/2+12];
+        for(var k=0;k<c.length;k++)if(fits(it,r,c[k])){it.r=r;it.lx=c[k];return;}}
+      it.r=ROWS.length-1;it.lx=it.cx;});
+    items.forEach(function(it,i){var d=it.d,cx=it.cx,lx=it.lx,o=ROWS[it.r],ly=AX+o+(o<0?-6:14),ex=lx===cx?cx:lx<cx?lx+it.w/2:lx-it.w/2;
+      h+='<g class="d rv d'+((i%4)+1)+(d===cur?' on':'')+'" data-d="'+esc(d.id)+'" tabindex="0" role="button" aria-label="'+esc(d.title)+'، '+died(d.id)+'"><title>'+esc(d.title)+'، '+esc(d.author)+'، '+died(d.id)+'</title><polyline points="'+cx.toFixed(1)+','+AX+' '+cx.toFixed(1)+','+(AX+o)+' '+ex.toFixed(1)+','+(AX+o)+'" fill="none" stroke="var(--gold-line)"/><circle cx="'+cx.toFixed(1)+'" cy="'+AX+'" r="6" fill="var(--sheet)" stroke="var(--lapis)" stroke-width="2"/><text x="'+lx.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="13" fill="var(--ink)">'+esc(it.t)+'</text></g>';});
+    var el=document.getElementById("tline");el.innerHTML='<svg class="tline" viewBox="0 0 '+W+' '+(AX+136)+'" role="group" aria-label="المعاجم عبر القرون">'+h+'</svg>';
     var open=function(g){cur=dicts.filter(function(d){return d.id===g.getAttribute("data-d");})[0];shelf();pick(firstLetter());tlOn();document.getElementById("browse-h").scrollIntoView({behavior:"smooth",block:"start"});};
     el.querySelectorAll("g.d").forEach(function(g){g.addEventListener("click",function(){open(g);});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(g);}});});
     if(window.dhadLook)dhadLook(el);

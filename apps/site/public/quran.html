@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
-<link rel="stylesheet" href="/ui.css?v=4">
-<link rel="stylesheet" href="/look.css?v=5">
-<link rel="stylesheet" href="/c.css?v=7">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=6">
+<link rel="stylesheet" href="/c.css?v=8">
 <style>
 /* The Quran: the approved text alone in the middle, as Tanzil gives it; the tafsir and the work around it a tap away. */
 .cart{display:block;margin:0 auto;width:100%;max-width:420px}
@@ -57,10 +57,9 @@
 <div class="progress"></div>
 <header class="top"></header>
 <script src="/nav.js?v=10"></script>
-<script src="/ui.js?v=3"></script>
-<script src="/look.js?v=4"></script>
+<script src="/ui.js?v=4"></script>
+<script src="/look.js?v=5"></script>
 <script src="/parts.js?v=3"></script>
-<script src="/agents.js?v=8"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -118,7 +117,8 @@
       main.innerHTML=h;
       P.restore(document.getElementById("vbox"));
       var wk=document.createElement("section");wk.id="work";wk.style.marginTop="28px";main.appendChild(wk);
-      dhadWork(wk,"sura",s,{onData:function(W,rows){L.rail(main,rows);}});
+      var names={};g.forEach(function(x){var n=x.first===x.last?"الآية "+ar(x.first):"الآيات "+ar(x.first)+"–"+ar(x.last);names[x.irab.id]=n;names[x.gloss.id]=n;});
+      dhadWork(wk,"sura",s,{history:"/api/history?sura="+s,partName:function(t){return names[t];}});
       document.body.insertAdjacentHTML("beforeend",L.rtools(false));
 
       // A verse: its tafsir as the partner gives it, in a popover; the whole of what is known about it, in a drawer.
@@ -143,8 +143,6 @@
       document.addEventListener("click",function(e){var x=e.target.closest(".ev [data-cmd]");if(x)dhadCopy(x.getAttribute("data-cmd"),"نُسخت التعليمات لوكيلك");});
       srcDrawer(tf0);
       if(/^#v\d+$/.test(location.hash)){var t=main.querySelector('[data-a="'+location.hash.slice(2)+'"]');if(t){t.scrollIntoView({block:"center"});t.classList.add("on");}}
-      var names={};g.forEach(function(x){var n=x.first===x.last?'الآية '+ar(x.first):'الآيات '+ar(x.first)+'–'+ar(x.last);names[x.irab.id]=n;names[x.gloss.id]=n;});
-      if(window.dhadAgents)dhadAgents({url:"/api/history?sura="+s,own:"irab",partName:function(t){return names[t];},whole:{label:"للسورة كلها",say:"واعمل في هذه السورة وحدها: "}});
       dhadLook(main);
     }).catch(function(e){var x=document.createElement('div');main.appendChild(x);dhadError(x,'تعذّر تحميل السورة',null,e);});
   }).catch(function(e){dhadError(main,'تعذّر تحميل السور',null,e);});

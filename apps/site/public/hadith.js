@@ -323,11 +323,9 @@
     drawer(h, c, cite);
     view.addEventListener("click", function (e) { var b = e.target.closest(".hn-give[data-cmd]"); if (b && window.dhadCopy) dhadCopy(b.getAttribute("data-cmd"), "نُسخت التعليمات لوكيلك"); });
     if (window.dhadLook) dhadLook(view);
-    if (window.dhadWork) dhadWork(document.getElementById("work"), "hadith", h.id, { onData: function (W, rows) { L.rail(document.getElementById("main"), rows); } });
+    if (window.dhadWork) dhadWork(document.getElementById("work"), "hadith", h.id);
     if (!document.querySelector(".rtools")) document.body.insertAdjacentHTML("beforeend", L.rtools(false));
     if (window.dhadLook) dhadLook(document.body.lastElementChild);
-    var go = function () { if (window.dhadAgents) dhadAgents({ url: "/api/history?ids=" + encodeURIComponent(["isnad", "names", "rhetoric", "gloss"].map(function (k) { return k + "/hadith/" + h.id; }).join(",")) }); };
-    if (window.dhadAgents) go(); else document.addEventListener("DOMContentLoaded", go);
   };
   var getJson = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
   var srcP = L.loadSources();

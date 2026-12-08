@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
-<link rel="stylesheet" href="/ui.css?v=4">
-<link rel="stylesheet" href="/look.css?v=5">
-<link rel="stylesheet" href="/c.css?v=7">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=6">
+<link rel="stylesheet" href="/c.css?v=8">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
@@ -95,10 +95,10 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=10"></script>
-<script src="/ui.js?v=3"></script>
+<script src="/ui.js?v=4"></script>
 <script src="/pager.js?v=6"></script>
-<script src="/layers.js?v=1"></script>
-<script src="/look.js?v=4"></script>
+<script src="/layers.js?v=2"></script>
+<script src="/look.js?v=5"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
 <div class="pcol" id="read">
@@ -285,7 +285,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
     function verses(on){VS.forEach(function(x){if(x.plain===null)x.plain=x.p.innerHTML;x.p.innerHTML=on?x.html:x.plain;});}
     function todo(x){return x&&x.task&&x.status!=="done"?[x.task]:[];}
     function keyOf(layer,M){var seen={};((LY[layer]||{}).marks||[]).forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
-    if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";document.querySelector("main").appendChild(wk);dhadWork(wk,"part",id,{onData:function(W,rows){L.rail(document.getElementById("main"),rows);}});}
+    if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";document.querySelector("main").appendChild(wk);dhadWork(wk,"part",id);}
     dhadLayers(document.getElementById("layers"),[
       {k:"quotes",name:"الاقتباسات",n:found.length,on:true,tasks:d.status!=="done"?[id]:[]},
       {k:"slips",name:"أخطاء محتملة",n:slips.length,on:true,tasks:[]},
@@ -345,6 +345,5 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
   }).catch(function(e){var st=e&&e.status;if(st===404)document.getElementById("text").innerHTML='<p class="empty">لا جزء بهذا الرقم. <a href="/books.html">الكتب</a>.</p>';else dhadError(document.getElementById("text"),"تعذّر تحميل هذا الجزء",null,st);});
 })();
 </script>
-<script src="/agents.js?v=8" defer></script>
 </body>
 </html>

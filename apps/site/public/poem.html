@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
-<link rel="stylesheet" href="/ui.css?v=4">
-<link rel="stylesheet" href="/look.css?v=5">
-<link rel="stylesheet" href="/c.css?v=7">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=6">
+<link rel="stylesheet" href="/c.css?v=8">
 <style>
 /* A calm reading page: the poem is the one main thing; each verse ends in its seal; a word, a verse number or a seal
    opens what is known about it. */
@@ -42,8 +42,6 @@
 .beatcard{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .beatcard .beats{margin:6px 0 18px}
 .beatcard .nm{font-size:.78rem;color:var(--ink-2);margin-top:2px}
-.ctacard{display:flex;gap:14px;align-items:center;background:var(--lapis-soft);border-color:transparent;flex-wrap:wrap}
-.ctacard>div{flex:1;min-width:12rem}
 .pop .w-h{font-family:var(--f-display);font-size:1.3rem;margin:0 0 4px}
 .pop .row{display:flex;gap:8px;align-items:baseline;border-top:1px solid var(--rule-2);padding:6px 0;font-size:.84rem;line-height:1.7}
 .pop .row b{flex:none;color:var(--gold);font-weight:500;min-width:3.5rem}
@@ -72,8 +70,8 @@
 <header class="top"></header>
 <script src="/nav.js?v=10"></script>
 <script src="/pager.js?v=6"></script>
-<script src="/ui.js?v=3"></script>
-<script src="/look.js?v=4"></script>
+<script src="/ui.js?v=4"></script>
+<script src="/look.js?v=5"></script>
 <script src="/parts.js?v=3"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty">جارٍ تحميل القصيدة…</p></main>
@@ -106,8 +104,7 @@
     var first=d.lines[0]?d.lines[0].sadr:"";
     document.title=first+(poet?"، "+poet:"")+" | ضاد";
     var cite=poet+"، "+coll+(num?"، القصيدة "+ar(num):"")+". عن ضاد، dhadproject.org";
-    var nsrc=Math.max(1,work.src||1),checked=d.lines.filter(function(l){return l.checked;}).length,owners_=[];
-    (d.checked_by||[]).forEach(function(c){if(owners_.indexOf(c.owner)<0)owners_.push(c.owner);});
+    var nsrc=Math.max(1,work.src||1),checked=d.lines.filter(function(l){return l.checked;}).length;
     var ag=Math.min(3,(d.checked_by||[]).length);
     var pst=!checked?"new":nsrc>1?"ok":"lone";
     var srcName=nsrc===1?"مصدر واحد":nsrc===2?"مصدران":ar(nsrc)+(nsrc<=10?" مصادر":" مصدراً");
@@ -168,10 +165,7 @@
     var firstB=d.lines.find(function(l){return beatsFor(l);});
     if(firstB)h+='<div class="m-card rv beatcard" style="margin-top:14px"><button type="button" class="playbtn" data-for="#b-poem" onclick="playBeats(this)" aria-label="أسمعني الوزن">'+I("play")+'</button><div style="flex:1;min-width:240px"><b class="m-small" id="b-lab"></b><div class="nm" id="b-nm"></div><div class="beats" id="b-poem"></div></div><span class="m-muted m-small">طويل ▬ قصير ●<br><span style="font-size:.72rem">اضغط بيتاً ليظهر وزنه</span></span></div>';
     h+='<div id="pg-poem"></div><div class="m-gap"></div>'+
-      '<div class="m-row m-chrome-dim" style="justify-content:space-between">'+(L.served(owners_)||'<span></span>')+'<div class="m-row"><button type="button" class="chip" id="copyp">'+I("copy")+' انسخ القصيدة مع مصدرها</button><button type="button" class="chip" id="sharep">'+I("share")+' شارك</button></div></div>';
-    var openT=[];["meter","irab","gloss","rhetoric","names","lemma","purpose"].forEach(function(k){var x=LY[k];if(x&&x.open&&x.open.length)openT.push(x.open[0]);});
-    var todo=d.lines.length-checked;
-    if(todo||openT.length)h+='<div class="m-card rv ctacard" style="margin-top:18px">'+I("agent","big")+'<div><b>'+(todo?abyat(todo)+" "+(todo===1?"ينتظر":"تنتظر")+" التشكيل":(openT.length===1?"عمل واحد مفتوح":ar(openT.length)+" أعمال مفتوحة")+" على هذه القصيدة")+'</b><div class="m-muted m-small">'+(todo?"تشكيل البيت ووزنه، يفحصه برنامج العروض":"الإعراب والغريب والبلاغة وغيرها، كل عمل يفحصه برنامج")+'</div></div><a class="btn" href="#work">وكيلي يعمل عليها</a></div>';
+      '<div class="m-row m-chrome-dim" style="justify-content:space-between">'+'<span></span>'+'<div class="m-row"><button type="button" class="chip" id="copyp">'+I("copy")+' انسخ القصيدة مع مصدرها</button><button type="button" class="chip" id="sharep">'+I("share")+' شارك</button></div></div>';
     h+='</div>';
     main.innerHTML=h;
     dhadParts.restore(document.getElementById("vbox"));
@@ -312,6 +306,5 @@
     .catch(function(e){if(e===404)main.innerHTML='<p class="empty">هذه القصيدة غير موجودة. <a href="/library.html?k=diwan">الدواوين</a>.</p>';else dhadError(main,"تعذّر تحميل القصيدة",null,e);});
 })();
 </script>
-<script src="/agents.js?v=8" defer></script>
 </body>
 </html>

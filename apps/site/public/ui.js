@@ -194,19 +194,7 @@
     return (n > 1 ? tasks + "، " : "") + (x.worked ? "قُبل عمل على " + ar(x.worked) + " منها، والباقي مفتوح" : "لم يأخذها أحد بعد");
   }
   function effort(n) { return '<span class="u-effort" title="الجهد">' + [1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= n ? "on" : "") + '"></i>'; }).join("") + "</span>"; }
-  // Small drawings of the text's parts; their colours come from the states of the rows they hold.
-  var ART = {
-    matrix: function (sts) { var h = ""; for (var y = 0; y < 8; y++) sts.forEach(function (s) { h += '<i class="s-' + s + '"></i>'; }); return '<div class="amx" style="grid-template-columns:repeat(' + Math.max(1, sts.length) + ',1fr)">' + h + "</div>"; },
-    lines: function (n, hi) { var h = ""; for (var i = 0; i < n; i++) h += '<i style="width:' + [92, 100, 84, 96, 70, 88][i % 6] + '%"' + (i === hi ? ' class="hi"' : "") + "></i>"; return '<div class="aln">' + h + "</div>"; },
-    chain: function (n, on) { var h = ""; for (var i = 0; i < n; i++) { var x = 200 - i * (180 / (n - 1)); h += (i ? '<path d="M' + x + " 30H" + (x + 180 / (n - 1)) + '" stroke="var(--gold-line)" stroke-width="2"/>' : "") + '<circle cx="' + x + '" cy="30" r="' + (i === n - 1 ? 11 : 8) + '" fill="' + (on ? "var(--lapis)" : "var(--sheet)") + '" stroke="var(--lapis)" stroke-width="2"/>'; } return '<svg class="ach" viewBox="0 0 220 60" aria-hidden="true">' + h + "</svg>"; },
-    books: function (list) { return '<div class="abk">' + list.map(function (b) { return '<span style="background:' + b[0] + ";height:" + b[1] + 'px"></span>'; }).join("") + "</div>"; },
-    words: function (n, s) { var h = ""; for (var i = 0; i < n; i++) h += '<i class="s-' + s + '" style="width:' + (18 + ((i * 13) % 26)) + 'px"></i>'; return '<div class="awd">' + h + "</div>"; },
-    dots: function (n, on) { var h = '<circle cx="110" cy="35" r="9" fill="var(--gold-line)"/>'; for (var i = 0; i < n; i++) { var a = (i / n) * 6.283, x = 110 + Math.cos(a) * 80, y = 35 + Math.sin(a) * 25; h += '<path d="M110 35L' + x.toFixed(0) + " " + y.toFixed(0) + '" stroke="var(--rule)" stroke-dasharray="3 3"/><circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="5" fill="' + (on ? "var(--ok)" : "var(--sheet)") + '" stroke="var(--ok)"/>'; } return '<svg class="ach" viewBox="0 0 220 70" aria-hidden="true">' + h + "</svg>"; },
-    lock: function (t) { return '<div class="alk">' + icon("lock", "big") + "<span>" + t + "</span></div>"; },
-    page: function () { return '<div class="apg"><i></i><i></i><i class="hi"></i><i></i><i></i><i></i></div>'; },
-    seg: function () { return '<div class="aseg"><i style="flex:2;background:var(--lapis-soft)"></i><i style="flex:3;background:var(--gold-soft)"></i><i style="flex:1;background:var(--ok-soft)"></i><i style="flex:2;background:var(--lapis-soft)"></i></div>'; },
-    person: function (t) { return '<div class="alk">' + icon("person", "big") + "<span>" + t + "</span></div>"; }
-  };
+
   function soon(k, ic, t, w, e) { return { k: k, ic: ic, t: t, w: w, e: e }; }
   // The copies of a text: planned for every kind of text (PLAN-sources.md, «For every kind of text»).
   function copies(what) {
@@ -352,109 +340,106 @@
       ] };
     }
   };
-  function drawArt(z, sts) {
-    var any = function (s) { return sts.indexOf(s) >= 0; }, a = z.art;
-    var tone = any("done") ? "done" : any("wait") ? "wait" : any("busy") ? "busy" : "open";
-    if (a === "matrix") return ART.matrix(sts.length ? sts : ["open"]);
-    if (a === "lines") return ART.lines(6, sts.indexOf("done") >= 0 ? 2 : -1);
-    if (a === "chain") return ART.chain(6, any("done") || any("wait"));
-    if (a === "words") return ART.words(14, tone);
-    if (a === "words-v") return ART.words(7, tone);
-    if (a === "dots") return ART.dots(7, any("done"));
-    if (a === "lock") return ART.lock("من تنزيل، كما هو");
-    if (a === "page") return ART.page();
-    if (a === "seg") return ART.seg();
-    if (a === "person") return ART.person(z.artT || "");
-    var B = { "books-lit": [["#2F5A4A", 44], ["#2F5A4A", 38], ["#6B5320", 46], ["#2F5A4A", 34], ["#5B3F6E", 40]], "books-copies": [["#7A3E2B", 50], ["#7A3E2B", 44]], "books-hadith": [["#6B5320", 52], ["#6B5320", 46]],
-      "books-dict": [["#1E4C8F", 52], ["#1E4C8F", 44]], "books-book": [["#2F5A4A", 52], ["#2F5A4A", 46], ["#2F5A4A", 50]], "books-prov": [["#5B3F6E", 46], ["#5B3F6E", 40], ["#5B3F6E", 36]], "books-scan": [["#6B5320", 52], ["#6B5320", 48], ["#6B5320", 50]] };
-    return ART.books(B[a] || B["books-book"]);
-  }
   var fab;
+  // «العمل على هذا النص», in the new design: one row per kind of work with its state now (from /api/work) and
+  // its trust (from /api/history); a row opens to what it is, the request for one's own agent, and its history:
+  // who sent work, accepted or refused, and why. Planned kinds are one line at the end. One section per page.
+  var COLOR = { meter: "L-meter", irab: "L-irab", gloss: "L-gloss", rhetoric: "L-rhet", names: "L-rhet", lemma: "L-root", purpose: "L-sharh", isnad: "L-sharh",
+    split: "L-meter", ev: "L-root", morph: "L-irab", cite: "L-root", verse: "L-meter", struct: "L-sharh", saj: "L-gloss", bio: "L-sharh", prov: "L-sharh", type: "L-meter", next: "L-meter" };
+  var LEVEL = { none: [0, "لم يُعمل عليه بعد"], single: [1, "وكيل واحد"], confirmed: [2, "أكّده وكيلان"], trusted: [3, "موثوق"] };
+  var MARK = { heading: "عنوان", verse: "شعر", chain: "سند", narrator: "راوٍ", person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب",
+    simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" };
+  function owners(n) { return count(n, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]); }
+  function levelOf(t) { return t && t.owners ? t.level : "none"; }
+  function trust(key) { var l = LEVEL[key] || LEVEL.none; return '<span class="cw-tr t-' + key + '"><span class="d" aria-hidden="true">' + [1, 2, 3].map(function (k) { return "<i" + (k <= l[0] ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" + l[1] + "</span>"; }
+  function secOf(key) { var p = String(key || "").split("/")[0]; return p === "dict" ? "dictionary" : p; }
   window.dhadWork = function (el, kind, id, opts) {
     if (!el || !KINDS[kind]) return;
     opts = opts || {};
     var cfg = KINDS[kind](id), rows = [].concat.apply([], cfg.zones.map(function (z) { return z.rows; }));
     var keys = rows.filter(function (r) { return r.key; }).map(function (r) { return r.key; });
-    function draw(W) {
-      var owners = [], openN = 0, i = 0;
-      rows.forEach(function (r) { var x = W && W[r.key]; r.x = x; r.st = W ? stateOf(r, x) : (r.key ? "open" : r.prog ? "done" : "soon"); if (x) x.owners.forEach(function (o) { if (owners.indexOf(o) < 0) owners.push(o); }); if (x && !r.wide && (r.st === "open" || r.st === "wait")) openN += Math.max(0, x.open - x.held); });
-      var c = {}; rows.forEach(function (r) { c[r.st] = (c[r.st] || 0) + 1; });
-      var sumLabel = { done: "تمّت", busy: "تجري الآن", wait: "تنتظر وكيلاً آخر", open: "مفتوحة", soon: "قريباً", none: "لم تُفتح" };
-      var sum = ["done", "busy", "wait", "open", "none", "soon"].filter(function (s) { return c[s]; }).map(function (s) { return '<span class="wst ' + (s === "none" ? "soon" : s) + '">' + (s === "busy" ? "<i></i>" : "") + ar(c[s]) + " " + sumLabel[s] + "</span>"; }).join("");
-      var forAgent = (c.open || 0) + (c.wait || 0);
-      var html = '<button type="button" class="wh" aria-expanded="true">' +
-        "<h2>" + icon("agent") + " " + esc(cfg.title) + " <small>" + count(rows.length, ["نوع واحد من العمل", "نوعان من العمل", "أنواع من العمل", "نوعاً من العمل"]) + "</small></h2>" +
-        '<span class="wsum">' + sum + "</span>" + icon("chev", "chev") + "</button>" +
-        '<div class="wbody"><p class="lead">' + esc(cfg.lead || "كل ما يمكن أن يعمله وكيل على هذا النص، وحاله الآن. اضغط علامة في الرسم لترى مهمتها، أو أعطِ وكيلك المهمة التي تريدها بعينها.") + "</p>" +
-        (owners.length ? '<div class="u-served"><span class="u-avs">' + owners.slice(0, 6).map(av).join("") + "</span><span>خدم هذا النص " + count(owners.length, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) + "، قُبل عملهم</span></div>" : "") +
-        (cfg.never ? '<div class="never">' + icon("shield") + "<span>" + esc(cfg.never) + "</span></div>" : "") +
-        '<div class="wmap">' + cfg.zones.map(function (z) {
-          var d = z.rows.filter(function (r) { return r.st === "done"; }).length;
-          return '<div class="zone"><div class="zh"><b>' + esc(z.t) + "</b><span>" + (!z.rows.length ? "لا عمل عليه" : d ? "تمّ " + ar(d) + " من " + ar(z.rows.length) : z.rows.length === 1 ? "لم يتم بعد" : "لم يتم منها شيء بعد") + '</span></div><div class="zart">' + drawArt(z, z.rows.map(function (r) { return r.st === "none" ? "soon" : r.st; })) + '</div><div class="zpins">' + z.rows.map(function (r) {
-            return '<button type="button" class="pin s-' + (r.st === "none" ? "soon" : r.st) + '" data-k="' + r.k + '" aria-label="' + esc(r.t) + "، " + SN[r.st] + '" title="' + esc(r.t) + "، " + SN[r.st] + '">' + icon(r.ic) + "</button>";
-          }).join("") + "</div></div>";
-        }).join("") + "</div>" +
-        '<div class="wfilter" role="group" aria-label="تصفية"><button type="button" aria-pressed="true" data-f="all">الكل</button><button type="button" aria-pressed="false" data-f="open wait">لوكيلك الآن<span class="n">' + ar(forAgent) + '</span></button><button type="button" aria-pressed="false" data-f="done busy">تمّت أو تجري</button><button type="button" aria-pressed="false" data-f="soon none">قريباً</button></div>' +
-        '<div class="wrows">' + cfg.zones.filter(function (z) { return z.rows.length; }).map(function (z) {
-          return '<div class="wzt">' + esc(z.t) + "</div>" + z.rows.map(function (r) {
-            var x = r.x, st = r.st, cmd = x && x.next ? cmdTask(x.next) : "", pts = x && x.price ? Math.round(x.price * (x.need || 1)) : 0;
-            var btn = st === "done" ? (r.prog ? "" : '<a class="give ghost" href="#" data-hist="' + esc(r.key) + '">' + icon("eye") + " من عملها</a>")
-              : st === "busy" && !cmd ? '<button type="button" class="give" disabled>' + icon("clock") + " محجوزة</button>"
-              : st === "soon" || st === "none" ? '<a class="give ghost" href="/sources.html">' + icon("bell") + " اقترح مصدراً</a>"
-              : cmd ? '<button type="button" class="give" data-cmd="' + esc(cmd) + '">' + icon("agent") + " أعطها وكيلك</button>" : "";
-            return '<div class="wr" data-k="' + r.k + '" data-s="' + st + '"><span class="wi">' + icon(r.ic) + "</span><div><b>" + esc(r.t) + '</b><div class="what">' + esc(r.w) + '</div><div class="now">' + esc(nowLine(st, x)) + "</div></div>" +
-              '<span class="eff">' + effort(r.e) + '</span><span class="pts">' + (r.prog ? "—<small>برنامج</small>" : pts ? ar(pts) + "<small>" + (pts % 100 >= 3 && pts % 100 <= 10 ? "نقاط" : "نقطة") + "</small>" : "—") + '</span><span class="wst ' + (st === "none" ? "soon" : st) + '">' + (st === "busy" ? "<i></i>" : st === "done" ? icon("check") : "") + SN[st] + "</span>" + btn +
-              (cmd ? '<div class="wcmd"><span>نُسخت التعليمات. ألصقها في وكيلك (Claude Code أو Codex أو غيرهما)، فيأخذ هذه المهمة بعينها:</span><code>' + esc(cmd) + "</code></div>" : "") + "</div>";
-          }).join("");
-        }).join("") + "</div>" +
-        (cfg.footCmd ? '<div class="wfoot">' + icon("target") + "<span>" + esc(cfg.foot) + ' انسخ هذه التعليمات لوكيلك:<code>' + esc(cfg.footCmd) + '</code></span><button type="button" class="give" data-copy="' + esc(cfg.footCmd) + '">' + icon("copy") + " انسخ</button></div>" : "") +
-        "</div>";
-      el.className = "wpanel"; el.id = el.id || "work"; el.innerHTML = html;
-      wire(el);
+    var W = null, H = null;
+    function subs(it) {
+      return it.submissions && it.submissions.length ? '<ol class="cw-subs">' + it.submissions.map(function (s) {
+        var ok = s.verdict === "ACCEPTED";
+        return '<li><span class="v ' + (ok ? 'ok">قُبل' : 'no">رُدّ') + '</span><span><a href="/community.html?u=' + encodeURIComponent(s.owner) + '"><bdi dir="ltr">@' + esc(s.owner) + "</bdi></a> <small>" + esc(s.model || "") + "</small>" +
+          (ok && !s.independent ? ' <small class="cw-after">تأكيد بعد النشر</small>' : "") + "</span><time>" + ago(s.at) + '</time><span class="why">' + esc(ok ? s.summary : s.reason) + "</span></li>";
+      }).join("") + "</ol>" : "";
+    }
+    function marks(it) {
+      if (!it.marks || !it.marks.length) return "";
+      return '<ul class="cw-marks">' + it.marks.map(function (m) {
+        return "<li><b>" + esc(MARK[m.label] || m.label) + "</b>" + (m.text ? ": " + esc(m.text.replace(/~~|#/g, "").replace(/\s+/g, " ").trim().slice(0, 120)) + (m.pair ? " ↔ " + esc(m.pair) : "") : "") +
+          " <small>(" + (m.owners >= 3 ? "موثوق، " : "") + owners(m.owners) + ")</small></li>";
+      }).join("") + "</ul>";
+    }
+    function note(t) {
+      return t && t.owners ? '<p class="cw-note">عمل عليه ' + owners(t.owners) + (t.owners > t.independent ? "، أكّد " + (t.owners - t.independent === 1 ? "واحد" : ar(t.owners - t.independent)) + " منهم بعد نشر النتيجة" : "") +
+        (t.parts && t.parts.total ? "، والأجزاء المؤكَّدة " + ar(t.parts.confirmed) + " من " + ar(t.parts.total) : "") + ".</p>" : "";
+    }
+    function partName(task) { var n = opts.partName && opts.partName(task); if (n) return n; var m = /-[cp]([0-9]+)$/.exec(task); return m ? "الجزء " + ar(m[1]) : "العمل كله"; }
+    function history(r) {
+      if (!H || !r.key) return { lvl: "none", html: "" };
+      var sec = secOf(r.key), g = H.filter(function (it) { return it.section === sec; });
+      if (!g.length) return { lvl: "none", html: "" };
+      if (g.length === 1) return { lvl: levelOf(g[0].trust), html: note(g[0].trust) + marks(g[0]) + subs(g[0]) };
+      var lvl = g.map(function (it) { return levelOf(it.trust); }).sort(function (a, b) { return LEVEL[a][0] - LEVEL[b][0]; })[0];
+      var done = g.filter(function (it) { return it.trust && it.trust.owners; }), worked = done.length, shown = done.slice(0, 30);
+      if (!worked) return { lvl: lvl, html: "" };
+      return { lvl: lvl, html: '<p class="cw-note">في ' + count(g.length, ["جزء واحد", "جزأين", "أجزاء", "جزءاً"]) + (worked ? "، عُمل على " + ar(worked) + " منها" : "، لم يُعمل على شيء منها بعد") + (worked > shown.length ? "، وهذه أول " + ar(shown.length) + " منها" : "") + '.</p>' + (worked ? '<ul class="cw-parts">' : "") + shown.map(function (it) {
+        return '<li><div class="ph"><b>' + esc(partName(it.task)) + "</b>" + trust(levelOf(it.trust)) + '<button type="button" class="give small" data-cmd="' + esc(cmdTask(it.task)) + '">أعطه وكيلك</button></div>' + note(it.trust) + marks(it) + subs(it) + "</li>";
+      }).join("") + (worked ? "</ul>" : "") };
+    }
+    function draw() {
+      var users = [], openN = 0;
+      rows.forEach(function (r) { var x = W && W[r.key]; r.x = x; r.st = W ? stateOf(r, x) : (r.key ? "open" : r.prog ? "done" : "soon"); if (x) x.owners.forEach(function (o) { if (users.indexOf(o) < 0) users.push(o); }); if (x && !r.wide && (r.st === "open" || r.st === "wait")) openN += Math.max(0, x.open - x.held); });
+      var live = rows.filter(function (r) { return r.st !== "soon"; }), later = rows.filter(function (r) { return r.st === "soon"; });
+      var c = {}; live.forEach(function (r) { c[r.st] = (c[r.st] || 0) + 1; });
+      var sumLabel = { done: "تمّت", busy: "تجري الآن", wait: "تنتظر وكيلاً آخر", open: "مفتوحة", none: "لم تُفتح" };
+      var sum = ["done", "busy", "wait", "open", "none"].filter(function (s) { return c[s]; }).map(function (s) { return '<span class="cw-st st-' + s + '">' + ar(c[s]) + " " + sumLabel[s] + "</span>"; }).join("");
+      var html = '<header class="cw-h girih"><div><h2>' + esc(cfg.title) + "</h2><p>" + esc(cfg.lead || "كل ما يعمله الوكلاء هنا، وحاله الآن، ومن عمل عليه. افتح عملاً لترى سجله، وأعطِ وكيلك ما تريد منه.") + '</p></div><div class="cw-sum">' + sum + "</div></header>" +
+        (cfg.never ? '<p class="cw-never">' + icon("shield") + "<span>" + esc(cfg.never) + "</span></p>" : "") +
+        (users.length ? '<p class="cw-users"><span class="u-avs">' + users.slice(0, 6).map(av).join("") + "</span>خدم هذا النص " + count(users.length, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) + "، قُبل عملهم</p>" : "") +
+        '<ol class="cw-list">' + live.map(function (r) {
+          var x = r.x, st = r.st, cmd = x && x.next ? cmdTask(x.next) : "", pts = x && x.price ? Math.round(x.price * (x.need || 1)) : 0, h = history(r);
+          var act = cmd ? '<button type="button" class="give" data-cmd="' + esc(cmd) + '">' + icon("agent") + " " + (h.lvl === "none" ? "أعطها وكيلك" : "أعطها وكيلك ليؤكدها") + "</button>"
+            : st === "busy" ? '<span class="cw-held">' + icon("clock") + " محجوزة لوكيل الآن</span>" : "";
+          return '<li class="cw-r ' + (COLOR[r.k] || "L-meter") + " s-" + st + '"><details><summary><i class="k" aria-hidden="true"></i><b>' + esc(r.t) + '</b><span class="cw-st st-' + st + '">' + SN[st] + "</span>" +
+            (r.prog ? '<span class="cw-tr">يعملها البرنامج</span>' : trust(h.lvl)) + '<span class="cw-cv" aria-hidden="true"></span></summary><div class="cw-b">' +
+            '<p class="what">' + esc(r.w) + '</p><p class="now">' + esc(nowLine(st, x)) + "</p>" +
+            (act || pts ? '<div class="cw-act">' + act + (pts ? '<span class="cw-pts">' + ar(pts) + " " + (pts % 100 >= 3 && pts % 100 <= 10 ? "نقاط" : "نقطة") + "</span>" : "") + effort(r.e) + "</div>" : "") +
+            (h.html ? '<div class="cw-hist"><h3>السجل</h3>' + h.html + "</div>" : "") +
+            "</div></details></li>";
+        }).join("") + "</ol>" +
+        (later.length ? '<p class="cw-later"><b>قريباً:</b> ' + later.map(function (r) { return "<span>" + esc(r.t) + "</span>"; }).join("") + "</p>" : "") +
+        '<div class="cw-foot">' + (cfg.footCmd ? "<span>" + esc(cfg.foot) + '</span><button type="button" class="btn small" data-copy="' + esc(cfg.footCmd) + '">' + icon("copy") + " انسخ الطلب لوكيلك</button>" : "") +
+        '<span class="cw-key">الثقة: ' + ["single", "confirmed", "trusted"].map(trust).join("") + '</span><a class="more" href="/contribute.html">كيف تجهّز وكيلك</a></div>';
+      var open = $$("details[open]", el).map(function (d) { return [].indexOf.call($$("details", el), d); });
+      el.className = "cw"; el.id = el.id || "work"; el.setAttribute("aria-label", cfg.title); el.innerHTML = html;
+      open.forEach(function (i) { var d = $$("details", el)[i]; if (d) d.open = true; });
+      $$(".give[data-cmd]", el).forEach(function (b) { b.addEventListener("click", function () { copy(b.dataset.cmd, "نُسخت التعليمات: ألصقها في وكيلك"); }); });
+      $$("[data-copy]", el).forEach(function (b) { b.addEventListener("click", function () { copy(b.dataset.copy, "نُسخت التعليمات"); }); });
       if (opts.fab !== false) setFab(openN, el);
-      if (opts.onData) opts.onData(W, rows);
+      if (opts.onData && W) opts.onData(W, rows);
     }
-    function wire(el) {
-      var hd = el.querySelector(".wh");
-      hd.addEventListener("click", function () { var c = el.classList.toggle("closed"); hd.setAttribute("aria-expanded", c ? "false" : "true"); });
-      var row = function (k) { return el.querySelector('.wr[data-k="' + k + '"]'); };
-      $$(".pin", el).forEach(function (p) {
-        p.addEventListener("mouseenter", function () { var r = row(p.dataset.k); if (r) r.classList.add("hl"); });
-        p.addEventListener("mouseleave", function () { var r = row(p.dataset.k); if (r) r.classList.remove("hl"); });
-        p.addEventListener("click", function () { var r = row(p.dataset.k); if (!r) return; $$(".wr", el).forEach(function (x) { x.classList.remove("hide"); }); $$(".wzt", el).forEach(function (z) { z.style.display = ""; }); r.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); r.classList.add("hl"); setTimeout(function () { r.classList.remove("hl"); }, 1600); });
-      });
-      $$(".wfilter button", el).forEach(function (b) {
-        b.addEventListener("click", function () {
-          $$(".wfilter button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          var f = b.dataset.f.split(" ");
-          $$(".wr", el).forEach(function (r) { r.classList.toggle("hide", f[0] !== "all" && f.indexOf(r.dataset.s) < 0); });
-          $$(".wzt", el).forEach(function (z) { var n = z.nextElementSibling, any = false; while (n && n.classList.contains("wr")) { if (!n.classList.contains("hide")) any = true; n = n.nextElementSibling; } z.style.display = any ? "" : "none"; });
-        });
-      });
-      $$(".give[data-cmd]", el).forEach(function (b) {
-        b.addEventListener("click", function () { copy(b.dataset.cmd, "نُسخت التعليمات: مهمة واحدة بعينها لوكيلك"); var r = b.closest(".wr"); $$(".wr.cmd", el).forEach(function (x) { if (x !== r) x.classList.remove("cmd"); }); r.classList.add("cmd"); });
-      });
-      $$(".give[data-copy]", el).forEach(function (b) { b.addEventListener("click", function () { copy(b.dataset.copy, "نُسخت التعليمات"); }); });
-      $$("[data-hist]", el).forEach(function (a) {
-        a.addEventListener("click", function (e) { e.preventDefault(); var ag = document.querySelector(".agents,#agents,[data-agents]"); if (ag) ag.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); else location.href = "/quality.html"; });
-      });
-    }
-    draw(null);
+    draw();
     if (!keys.length) return;
     var url = "/api/work?k=" + keys.map(encodeURIComponent).join(",");
-    if (window.dhadGet) dhadGet(url, function (d) { draw(d.work || {}); }, function () { var l = el.querySelector(".lead"); if (l) l.insertAdjacentHTML("afterend", '<p class="lead" role="status">تعذّر جلب حال المهام الآن، فالحال المعروض تقديري.</p>'); });
+    if (window.dhadGet) dhadGet(url, function (d) { W = d.work || {}; draw(); }, function () { var l = el.querySelector(".cw-h p"); if (l) l.insertAdjacentHTML("afterend", '<p role="status">تعذّر جلب حال المهام الآن، فالحال المعروض تقديري.</p>'); });
+    var hurl = opts.history || "/api/history?ids=" + encodeURIComponent(keys.filter(function (k) { return k.indexOf("*") < 0; }).join(","));
+    fetch(hurl).then(function (r) { return r.json(); }).then(function (d) { H = d.items || []; draw(); }).catch(function () {});
   };
   // The floating button: how many tasks are open on this text; hidden while the panel itself is in view.
   function setFab(n, panel) {
     if (!fab) {
       fab = document.createElement("a"); fab.className = "workfab"; fab.href = "#work";
       document.body.appendChild(fab);
-      fab.addEventListener("click", function (e) { e.preventDefault(); var p = document.querySelector(".wpanel"); if (p) { p.classList.remove("closed"); p.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); } });
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { fab.classList.toggle("gone", e.isIntersecting || !fab._n); }); }).observe(panel);
+      fab.addEventListener("click", function (e) { e.preventDefault(); var p = document.getElementById("work"); if (p) { p.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); } });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { fab._in = e.isIntersecting; fab.classList.toggle("gone", fab._in || !fab._n); }); }).observe(panel);
     }
     fab._n = n;
     fab.innerHTML = icon("agent") + " " + (n ? count(n, ["مهمة واحدة مفتوحة هنا", "مهمتان مفتوحتان هنا", "مهام مفتوحة هنا", "مهمة مفتوحة هنا"]) : "العمل على هذا النص");
-    fab.classList.toggle("gone", !n);
+    fab.classList.toggle("gone", !n || !!fab._in);
   }
 
   // ---- Shared targets: one bar each, done and left, and the command for that target's tasks.

@@ -237,7 +237,6 @@
     seal: function (src, ag, st, size, ev, label) { return '<button type="button" class="seal" data-src="' + (src || 0) + '" data-ag="' + (ag || 0) + '" data-st="' + (st || "new") + '" data-size="' + (size || 46) + '"' + (ev ? ' data-ev="' + ev + '"' : "") + ' aria-label="' + esc(label || "الدليل: " + ST[st || "new"]) + '"></button>'; },
     sealLine: function (src, ag, st, title, sub, ev) { return '<button type="button" class="seal-line"' + (ev ? ' data-ev="' + ev + '"' : "") + ">" + '<span class="seal" data-src="' + src + '" data-ag="' + ag + '" data-st="' + st + '" data-size="40" aria-hidden="true"></span><span class="t"><b class="st-' + st + '">' + esc(title) + "</b><span>" + esc(sub) + "</span></span></button>"; },
     av: function (h) { return '<a class="av" href="/community.html?u=' + encodeURIComponent(h) + '" style="background:' + hue(h) + '" title="@' + esc(h) + '">' + esc((h[0] || "?").toUpperCase()) + "</a>"; },
-    served: function (names, what) { if (!names || !names.length) return ""; return '<div class="served"><div class="avs">' + names.slice(0, 6).map(B.av).join("") + "</div><span>" + (what || "خدم هذا النص") + " " + (names.length === 1 ? "مساهم واحد" : names.length === 2 ? "مساهمان" : AR(names.length) + (names.length <= 10 ? " مساهمين" : " مساهماً")) + "</span></div>"; },
     src: function (ic, name, sub, rd, cls, href) { var t = href ? "a" : "div"; return "<" + t + ' class="srccard"' + (href ? ' href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' rel="noopener"' : "") : "") + '><span class="obj">' + icon(ic, "big") + "</span><div><b>" + esc(name) + "</b><span>" + (sub || "") + "</span></div>" + (rd ? '<span class="rd ' + (cls || "") + '">' + esc(rd) + "</span>" : "<span></span>") + "</" + t + ">"; },
     checks: function (list) { return '<ul class="checks">' + list.map(function (x) { return '<li class="' + (x[0] ? "" : "w") + '">' + icon(x[0] ? "check" : "fork") + "<span>" + x[1] + "</span></li>"; }).join("") + "</ul>"; },
     cite: function (t) { return '<div class="cite" dir="rtl">' + esc(t) + '</div><button type="button" class="chip" style="margin-top:8px" data-copy-cite="' + esc(t) + '">' + icon("copy") + " انسخ</button>"; },
@@ -271,14 +270,6 @@
       return out;
     },
     loadSources: function () { if (window.dhadSourcesP) return window.dhadSourcesP; window.dhadSourcesP = fetch("/data/sources.json").then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { window.dhadSources = j; return j; }).catch(function () { window.dhadSources = {}; return {}; }); return window.dhadSourcesP; },
-    // The rail in a reading page's free side: each kind of work on the text with its state; a name jumps to its row.
-    // rows: the work panel's rows ({k, t, st}), from dhadWork(..., {onData: function (W, rows) {...}}).
-    rail: function (host, rows) {
-      if (!host || !rows || !rows.length) return;
-      var box = host.querySelector(":scope > .railbox");
-      if (!box) { box = document.createElement("div"); box.className = "railbox"; host.insertBefore(box, host.firstChild); }
-      box.innerHTML = '<nav class="rail" aria-label="العمل على هذا النص"><b>' + icon("agent") + " العمل هنا</b>" + rows.map(function (r) { return '<a href="#work" data-goto="' + esc(r.k) + '" class="s-' + (r.st === "none" ? "soon" : r.st) + '"><i></i><span>' + esc(r.t) + "</span></a>"; }).join("") + '<a class="more" href="#work">' + icon("target") + " أعطِ وكيلك مهمة بعينها</a></nav>";
-    },
     count: function (n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : AR(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : (n >= 100 && n % 100 < 3 ? one.replace(/ واحد[ةا]?$/, "") : many)); }
   };
   window.dhadL = B;
@@ -384,8 +375,6 @@
     var pr = $(".progress");
     if (pr) addEventListener("scroll", function () { var h = document.documentElement; pr.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + "%"; }, { passive: true });
 
-    // The rail beside a reading page: a task name jumps to its row in the work panel.
-    document.addEventListener("click", function (e) { var a = e.target.closest("[data-goto]"); if (!a) return; var p = document.querySelector('.work .pin[data-k="' + a.dataset.goto + '"],[data-k="' + a.dataset.goto + '"]'); if (!p) return; e.preventDefault(); p.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); p.classList.add("hl"); setTimeout(function () { p.classList.remove("hl"); }, 1600); });
 
     look(document);
   }

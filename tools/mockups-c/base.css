@@ -1,0 +1,105 @@
+/* Dhad, direction C «الهندسة»: cream ground, deep teal, terracotta and saffron in bold blocks, a Kufic display face,
+   an eight-point star as the one ornament. Verse and narration stay in Naskh; everything around them is Kufi. */
+:root{
+  --paper:#F6F1E7; --sheet:#FFFBF3; --ink:#1E2A2E; --ink-2:#4F5A5C; --rule:#E2D6BE; --rule-2:#ECE3D0;
+  --teal:#0F4C5C; --teal-2:#0A3743; --teal-soft:#E0ECEA;
+  --terra:#D2603A; --terra-2:#B24A27; --terra-soft:#FBE7DC;
+  --saffron:#E9B44C; --saffron-soft:#FBF0D6;
+  /* names the shared widgets use */
+  --lapis:var(--teal); --lapis-2:var(--teal-2); --lapis-soft:var(--teal-soft);
+  --gold:#A8461F; --gold-line:var(--terra); --gold-soft:var(--terra-soft);
+  --ok:#2F6B47; --ok-soft:#E2EFE4; --warn:#9A5B00; --warn-soft:#FBEBCB; --bad:#A3362A; --bad-soft:#F8E0DB;
+  --f-display:'Noto Naskh Arabic',serif;
+  --f-head:'Kufam','Noto Kufi Arabic',sans-serif;
+  --f-body:'Noto Kufi Arabic',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --w:1240px; --w-read:820px; --r:20px; --r-ctl:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --head-h:76px; --bar-h:0px;
+  --fs:1.36rem; --lh:2.1; --gold-glow:rgba(210,96,58,.18); --lap-glow:rgba(15,76,92,.16);
+}
+:root[data-theme="dark"]{
+  --paper:#0E1B1F; --sheet:#152529; --ink:#F1EADB; --ink-2:#AFB8B4; --rule:#2A3D41; --rule-2:#203236;
+  --teal:#7FC4C9; --teal-2:#A6DADD; --teal-soft:#183338; --terra:#EE8A63; --terra-2:#F4A585; --terra-soft:#3A2219;
+  --saffron:#F0C46A; --saffron-soft:#352B14; --gold:#F09A74;
+  --ok:#8ED0A2; --ok-soft:#173226; --warn:#F1C06A; --warn-soft:#33270F; --bad:#F0A097; --bad-soft:#3A1E1A; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--terra-2)}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
+main,header,footer{position:relative;z-index:1}
+.wrap,.m-wrap{max-width:var(--w);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.m-read{max-width:var(--w-read);margin:0 auto}
+.m-muted{color:var(--ink-2)}
+.m-small{font-size:.86rem}
+.m-gap{height:36px}
+.m-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.m-grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.m-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.m-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.m-grid2,.m-grid3{grid-template-columns:1fr}.m-grid4{grid-template-columns:1fr 1fr}}
+h1.m-h{font-family:var(--f-head);font-weight:800;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.3;margin:0 0 10px;color:var(--teal)}
+h2.m-h2{font-family:var(--f-head);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.4;margin:0 0 8px;color:var(--teal)}
+.m-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--teal);background:var(--saffron);border-radius:999px;padding:3px 12px;width:max-content;max-width:100%}
+.m-card{background:var(--sheet);border:2px solid var(--rule);border-radius:var(--r);padding:22px 24px;position:relative}
+.m-soft{background:var(--sheet);border:2px dashed var(--rule);border-radius:16px;padding:16px 18px}
+.m-sep{display:flex;align-items:center;gap:14px;color:var(--saffron);margin:44px 0 26px}
+.m-sep::before,.m-sep::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--rule) 0 10px,transparent 10px 16px)}
+.m-sep svg{width:22px;height:22px;fill:var(--saffron);stroke:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:.98rem;line-height:1.4;border-radius:999px;padding:11px 24px;min-height:48px;cursor:pointer;border:2px solid var(--terra);background:var(--terra);color:#FFF8EE;text-decoration:none;transition:transform .15s,background .2s}
+.btn:hover{background:var(--terra-2);border-color:var(--terra-2);color:#FFF8EE}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--teal);border-color:var(--teal)}
+.btn.ghost:hover{background:var(--teal-soft);color:var(--teal)}
+.btn.teal{background:var(--teal);border-color:var(--teal)}
+.btn.teal:hover{background:var(--teal-2)}
+
+/* ---------------------------------------------------------------- the eight-point star and girih ground */
+.c-girih{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c-star{fill:currentColor}
+
+/* ---------------------------------------------------------------- header */
+.c-top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--rule-2)}
+.c-top .in{max-width:var(--w);margin:0 auto;padding:0 24px;min-height:var(--head-h);display:flex;align-items:center;gap:22px}
+.c-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.c-logo svg{width:38px;height:38px;color:var(--terra);transition:transform .6s var(--ease)}
+.c-logo:hover svg{transform:rotate(45deg)}
+.c-logo b{font-family:var(--f-head);font-weight:800;font-size:1.9rem;color:var(--teal);line-height:1}
+.c-nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.c-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 14px;border-radius:999px;transition:background .2s}
+.c-nav a:hover{background:var(--rule-2);color:var(--ink)}
+.c-nav a.on{background:var(--teal);color:var(--paper)}
+.c-top .tools{display:flex;gap:8px;align-items:center}
+.c-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--rule);background:var(--sheet);color:var(--teal);cursor:pointer}
+.c-icon:hover{border-color:var(--teal)}
+.c-menu{display:none}
+@media (max-width:1060px){.c-nav{display:none}.c-menu{display:grid}.c-top .in{justify-content:space-between}}
+.c-drawer{display:none;flex-direction:column;gap:4px;padding:8px 24px 18px;border-top:2px solid var(--rule-2)}
+.c-top.open .c-drawer{display:flex}
+.c-drawer a{padding:10px 14px;border-radius:14px;text-decoration:none;color:var(--ink);font-weight:500}
+.c-drawer a:hover{background:var(--rule-2)}
+
+/* The mockup's own bar: which screen and its cases. */
+.mockbar{position:sticky;top:var(--head-h);z-index:20;background:var(--teal);color:var(--paper)}
+.mockbar .in{max-width:var(--w);margin:0 auto;padding:7px 24px;display:flex;gap:10px;align-items:center;font-size:.8rem}
+.mockbar b{background:var(--saffron);color:var(--teal);border-radius:999px;padding:1px 10px}
+.mockbar a{color:var(--paper);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--paper) 40%,transparent);border-radius:999px;padding:2px 12px}
+.mockbar a:hover{background:color-mix(in srgb,var(--paper) 14%,transparent);color:var(--paper)}
+.mockbar .sp{flex:1}
+.mockbar .cases{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mockbar .cases a.on{background:var(--paper);color:var(--teal)}
+@media (max-width:700px){.mockbar .lbl{display:none}}
+
+/* ---------------------------------------------------------------- footer */
+.c-foot{position:relative;overflow:hidden;background:var(--teal);color:var(--paper);margin-top:80px}
+.c-foot .in{position:relative;max-width:var(--w);margin:0 auto;padding:44px 24px 26px;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:28px}
+.c-foot b{display:block;font-family:var(--f-head);color:var(--saffron);margin-bottom:6px}
+.c-foot a{display:block;color:var(--paper);text-decoration:none;opacity:.9;line-height:2}
+.c-foot a:hover{opacity:1;color:var(--saffron)}
+.c-foot .logo{font-family:var(--f-head);font-weight:800;font-size:2rem;color:var(--paper);display:flex;gap:10px;align-items:center}
+.c-foot .logo svg{width:34px;height:34px;color:var(--saffron)}
+.c-foot .note{position:relative;max-width:var(--w);margin:0 auto;padding:14px 24px 26px;font-size:.8rem;opacity:.8;border-top:1.5px dashed color-mix(in srgb,var(--paper) 30%,transparent)}
+@media (max-width:760px){.c-foot .in{grid-template-columns:1fr 1fr}.c-foot .in>div:first-child{grid-column:1/-1}}

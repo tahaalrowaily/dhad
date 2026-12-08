@@ -12,7 +12,7 @@ way and is not the text: chain abbreviations (ثنا، نا، أنا) and the «
 marks. Prints with no page numbers (PageV00) give no place. Two files of one print count once (lineage).
 The reading pages show «النص في المصادر» (`apps/site/public/versions.js`): poem, part, entry, text and hadith, and
 each hadith collection shows every source with its share of agreeing narrations. The results stay static files, not
-the D1 tables below. The Quran is read against QuranEnc's Uthmani text and has five tafsirs to choose from (step 5). Next: reference works, and the scans as sources.
+the D1 tables below. The Quran is read against two other copies (QuranEnc's and Quranpedia's Uthmani text) and has 17 tafsirs to choose from, 12 of them placed verse by verse by the program from Quranpedia's dumps (step 5). Next: reference works, and the scans as sources.
 
 The owner's direction: every text on the site should come from as many trusted
 sources as we can find, shown side by side. Trust should come from **sources agreeing**, not only from three agents
@@ -316,8 +316,11 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
    (`tools/quran-agreement.ts`: 6,234 of 6,236 verses agree, 609 of them in the Uthmani spelling, 2 words written
    otherwise), shown per sura, per verse and on the Quran index. Four more QuranEnc tafsirs as static files
    (الميسر، النفحات المكية، بيان المعاني، معاني الكلمات) with a chooser on the sura page; al-Sa'di is not in their
-   API. Left: the classical tafsirs from OpenITI where they can be placed by aya, and the King Fahd Complex text
-   once its terms are read.
+   API. Then (2026-12-08): Quranpedia's «مصحف حفص» as a third copy (6,235 agree; all three agree on 6,234), and 12
+   tafsirs from Quranpedia's dumps (`tools/tafsir-classical.ts`, pinned in `data/sources/quranpedia.json`), each cut
+   where the book quotes a verse, never by Quranpedia's page filing; coverage per book in `data/quran/README.md`.
+   Held: the King Fahd Complex text (its new site offers no text download or terms yet) and the Quran Foundation's QPC
+   text (no redistribution), and Ibn Juzayy's tafsir (its print marks no verses: 7% provable). Left: each classical tafsir read against its OpenITI print (`النص في المصادر` for tafsir).
 6. **References for agents' work**: classical works that give the same analysis, so agents' answers can be held to
    them, counted as Sources: parsing (al-Nahhas, al-Ukbari's al-Tibyan, the Quranic Arabic Corpus for the Quran),
    rare words (Abu Ubayd's and Ibn al-Athir's books on rare words in hadith), narrators (Tahdhib al-Kamal, al-Kashif).

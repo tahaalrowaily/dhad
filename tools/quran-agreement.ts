@@ -55,6 +55,22 @@ function parts(a: string[], b: string[]): { at: number; n: number }[] {
   return out;
 }
 
+/** The texts read against Tanzil's: each kept outside the repository (or ignored there) and never shown. */
+const SOURCES = [
+  {
+    id: "quranenc", file: "data/quran/quranenc-quran.json",
+    label: "نص المصحف في موسوعة القرآن الكريم (QuranEnc.com)", lineage: "QuranEnc", script: "الرسم العثماني",
+    read: (d: any) => new Map<string, string>(d.verses.map((v: any) => [`${v.sura}:${v.aya}`, v.text])),
+    about: (d: any) => ({ site: "https://quranenc.com", field: "arabic_text", via: d.via, fetched: d.fetched }),
+  },
+  {
+    id: "quranpedia", file: "data/cache/quranpedia/mushafs-1.json",
+    label: "مصحف حفص في الموسوعة القرآنية (Quranpedia.net)", lineage: "Quranpedia", script: "الرسم العثماني، موافقاً لطبعة مجمع الملك فهد",
+    read: (d: any) => { const m = new Map<string, string>(); for (const su of d.data.surahs) for (const y of su.ayahs) m.set(`${su.id}:${y.number}`, y.text); return m; },
+    about: (d: any) => ({ site: "https://quranpedia.net", dump: "https://quranpedia.net/dumps/mushafs-1.json.gz", mushaf: d.data.name, description: d.data.description, version: d.license?.version ?? null, license: "https://quranpedia.net/dumps/LICENSE.md" }),
+  },
+];
+
 if (import.meta.main) {
   const tanzil = new Map<string, string>();
   for (const line of readFileSync("data/references/quran-simple.txt", "utf8").split(/\r?\n/)) {
@@ -63,52 +79,59 @@ if (import.meta.main) {
   }
   // The basmala as Tanzil writes it: its own first verse of al-Fatiha.
   const BASMALA = fold(tanzil.get("1:1")!);
-  const qe = JSON.parse(readFileSync("data/quran/quranenc-quran.json", "utf8"));
-  const theirs = new Map<string, string>(qe.verses.map((v: any) => [`${v.sura}:${v.aya}`, v.text]));
+  const srcs = SOURCES.filter((x) => existsSync(x.file)).map((x) => { const d = JSON.parse(readFileSync(x.file, "utf8")); return { ...x, text: x.read(d), about: x.about(d) }; });
+  if (!srcs.length) throw new Error("no second text: run tools/quranenc.ts fetch, or fetch the Quranpedia dump");
   const suras = JSON.parse(readFileSync("apps/site/public/data/suras.json", "utf8")) as { n: number; verses: number }[];
   rmSync(DIR, { recursive: true, force: true }); mkdirSync(DIR, { recursive: true });
-  const SRC = "quranenc";
-  const total = { units: 0, agree: 0, differs: 0, absent: 0, all: 0, spelling: 0 }, bySura: Record<number, { units: number; agree: number; differs: number; absent: number; spelling: number }> = {};
+  type C = { agree: number; differs: number; absent: number; spelling: number };
+  const zero = (): C => ({ agree: 0, differs: 0, absent: 0, spelling: 0 });
+  const total = { units: 0, all: 0, some: 0 }, per: Record<string, C> = Object.fromEntries(srcs.map((x) => [x.id, zero()]));
+  const bySura: Record<number, { units: number; all: number; per: Record<string, C> }> = {};
   const differs: string[] = [];
   for (const s of suras) {
-    const out: Record<string, any> = {}, c = { units: 0, agree: 0, differs: 0, absent: 0, spelling: 0 };
+    const out: Record<string, any> = {}, c = { units: 0, all: 0, per: Object.fromEntries(srcs.map((x) => [x.id, zero()])) as Record<string, C> };
     for (let a = 1; a <= s.verses; a++) {
-      const id = `quran/${s.n}/${a}`, t = tanzil.get(`${s.n}:${a}`), o = theirs.get(`${s.n}:${a}`);
+      const id = `quran/${s.n}/${a}`, t = tanzil.get(`${s.n}:${a}`);
       if (!t) throw new Error(`Tanzil has no ${s.n}:${a}`);
       c.units++;
-      if (!o) { out[id] = { s: { [SRC]: "x" } }; c.absent++; continue; }
       // Tanzil's words, without its pause signs (they fold to nothing).
       const tw = t.split(/\s+/).filter((w) => fold(w));
-      let ft = fold(t), e = 0;
-      const fo = fold(o);
-      // The basmala Tanzil puts at the head of a sura's first verse, which QuranEnc gives apart.
-      if (a === 1 && s.n !== 1 && ft.startsWith(BASMALA + " ") && !fo.startsWith(BASMALA)) { ft = ft.slice(BASMALA.length + 1); e = 4; }
       const u: any = { s: {} };
-      if (e) u.e = { [SRC]: e };
-      if (ft.replace(/ /g, "") === fo.replace(/ /g, "")) { u.s[SRC] = "a"; c.agree++; }
-      else if (skeleton(ft) === skeleton(fo)) { u.s[SRC] = "a"; u.r = { [SRC]: 1 }; c.agree++; c.spelling++; }
-      else {
-        u.s[SRC] = "d"; c.differs++;
-        const words = tw.slice(e), at = parts(ft.split(" "), fo.split(" "));
-        // Tanzil's words only: where the stretch is empty on Tanzil's side, the word before it marks the place.
-        u.d = { [SRC]: at.map((p) => [words.slice(p.at, p.at + Math.max(p.n, 1)).join(" ") || words[words.length - 1], p.n ? "" : "+"]) };
-        differs.push(`${s.n}:${a}  ${u.d[SRC].map((x: string[]) => x[0] + (x[1] ? " (+)" : "")).join(" | ")}`);
+      for (const src of srcs) {
+        const o = src.text.get(`${s.n}:${a}`), k = c.per[src.id];
+        if (!o) { u.s[src.id] = "x"; k.absent++; continue; }
+        let ft = fold(t), e = 0;
+        const fo = fold(o);
+        // The basmala Tanzil puts at the head of a sura's first verse, which the others give apart.
+        if (a === 1 && s.n !== 1 && ft.startsWith(BASMALA + " ") && !fo.startsWith(BASMALA)) { ft = ft.slice(BASMALA.length + 1); e = 4; }
+        if (e) (u.e ??= {})[src.id] = e;
+        if (ft.replace(/ /g, "") === fo.replace(/ /g, "")) { u.s[src.id] = "a"; k.agree++; }
+        else if (skeleton(ft) === skeleton(fo)) { u.s[src.id] = "a"; (u.r ??= {})[src.id] = 1; k.agree++; k.spelling++; }
+        else {
+          u.s[src.id] = "d"; k.differs++;
+          const words = tw.slice(e), at = parts(ft.split(" "), fo.split(" "));
+          // Tanzil's words only: where the stretch is empty on Tanzil's side, the word before it marks the place.
+          (u.d ??= {})[src.id] = at.map((p) => [words.slice(p.at, p.at + Math.max(p.n, 1)).join(" ") || words[words.length - 1], p.n ? "" : "+"]);
+          differs.push(`${src.id} ${s.n}:${a}  ${u.d[src.id].map((x: string[]) => x[0] + (x[1] ? " (+)" : "")).join(" | ")}`);
+        }
       }
+      if (srcs.every((x) => u.s[x.id] === "a")) c.all++;
       out[id] = u;
     }
     writeFileSync(`${DIR}/${s.n}.json`, JSON.stringify(out) + "\n");
     bySura[s.n] = c;
-    for (const k of ["units", "agree", "differs", "absent", "spelling"] as const) total[k] += c[k];
+    total.units += c.units; total.all += c.all;
+    for (const x of srcs) for (const k of ["agree", "differs", "absent", "spelling"] as const) per[x.id][k] += c.per[x.id][k];
   }
-  total.all = total.agree;
-  const source = { id: SRC, label: "نص المصحف في موسوعة القرآن الكريم (QuranEnc.com)", lineage: "QuranEnc", script: "الرسم العثماني", counts: { agree: total.agree, differs: total.differs, absent: total.absent }, source: { site: "https://quranenc.com", field: "arabic_text", via: qe.via, fetched: qe.fetched } };
-  const index = { program: PROGRAM, kind: "quran", key: "all", work: "Tanzil Quran Text (Simple)", base: { label: "نص مشروع تنزيل «Simple» كما يعرضه الموقع", source: "data/references/quran-simple.txt" }, sources: [source], counts: total, suras: bySura, shard: "sura", made: new Date().toISOString().slice(0, 10) };
+  const sources = srcs.map((x) => ({ id: x.id, label: x.label, lineage: x.lineage, script: x.script, counts: per[x.id], source: x.about }));
+  const counts = { units: total.units, all: total.all, agree: total.all, differs: total.units - total.all - 0, absent: 0 };
+  const index = { program: PROGRAM, kind: "quran", key: "all", work: "Tanzil Quran Text (Simple)", base: { label: "نص مشروع تنزيل «Simple» كما يعرضه الموقع", source: "data/references/quran-simple.txt" }, sources, counts, suras: bySura, shard: "sura", made: new Date().toISOString().slice(0, 10) };
   writeFileSync(`${DIR}/index.json`, JSON.stringify(index, null, 1) + "\n");
   const wf = "apps/site/public/data/agreement/works.json";
   if (existsSync(wf)) {
     const all = JSON.parse(readFileSync(wf, "utf8")).filter((x: any) => !(x.kind === "quran" && x.key === "all"));
-    writeFileSync(wf, JSON.stringify([...all, { kind: "quran", key: "all", work: index.work, sources: [source.label], counts: total }]) + "\n");
+    writeFileSync(wf, JSON.stringify([...all, { kind: "quran", key: "all", work: index.work, sources: sources.map((x) => x.label), counts }]) + "\n");
   }
   writeFileSync("data/quran/agreement-differs.txt", differs.join("\n") + "\n");
-  console.log(DIR, JSON.stringify(total), differs.length, "verses differ (data/quran/agreement-differs.txt)");
+  console.log(DIR, JSON.stringify(counts), JSON.stringify(per));
 }

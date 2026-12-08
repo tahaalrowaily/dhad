@@ -18,6 +18,13 @@ license of the sources it is made from, recorded with it.
   with the book, the publisher and the source named, under the same policy. QuranEnc gives no version number for
   this book, so the day it was read from their API is kept and shown. data/quran/quranenc-arabic_mokhtasar.json
   keeps the tafsir as their API gives it; their Quran text is not kept (the verses shown stay Tanzil's).
+- **Classical tafsirs** (al-Tabari, Ibn Kathir, al-Baghawi, al-Qurtubi, Ibn Atiyya, al-Zamakhshari,
+  al-Nasafi, al-Jalalayn, Abu al-Su'ud, al-Shawkani, al-Sa'di, al-Shinqiti) and a second Uthmani Quran text, from
+  the data dumps of Quranpedia.net (الموسوعة القرآنية): free to use; republished here verbatim, verse by verse,
+  crediting Quranpedia.net (https://quranpedia.net) and naming the dump version, as their license
+  (quranpedia.net/dumps/LICENSE.md) asks of a republished dataset. Each file is pinned by its sha256 in
+  data/sources/quranpedia.json; the print (editor, publisher, year) is credited with every passage. The Quran text
+  from Quranpedia is only compared with Tanzil's, never shown or republished. Books Quranpedia withdraws are deleted.
 - **Wikidata** facts used as a second source: CC0.
 - **What the project's checkers and agents add** (vowelling, meters, links, labels, splits): released under the
   license of the text it annotates (the most open one its source allows), or CC0 where that text is in the

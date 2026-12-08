@@ -147,9 +147,9 @@ async function statsTotals(env: Env) {
         const lines = new Map<string, any>(JSON.parse(row?.value ?? await refreshSnapshot(env, "stats-lines")).map((r: any) => [r.section + "|" + r.status, r]));
         return counts.map((c: any) => { const l = lines.get(c.section + "|" + c.status); return l ? { ...c, lines: l.lines, found: l.found } : c; });
       })(),
-      // The Quran's tasks belong to the parsing and rare-words sections; counted apart for its own row.
-      ...(await env.DB.prepare("SELECT 'quran' AS section, status, COUNT(*) AS n FROM tasks WHERE (id >= 'irab/quran/' AND id < ?1) OR (id >= 'gloss/quran/' AND id < ?2) GROUP BY status")
-        .bind(upTo("irab/quran/"), upTo("gloss/quran/")).all()).results,
+      // The Quran's tasks belong to the parsing, rare-words, roots and names sections; counted apart for its own row.
+      ...(await env.DB.prepare("SELECT 'quran' AS section, status, COUNT(*) AS n FROM tasks WHERE (id >= 'irab/quran/' AND id < ?1) OR (id >= 'gloss/quran/' AND id < ?2) OR (id >= 'lemma/quran/' AND id < ?3) OR (id >= 'names/quran/' AND id < ?4) GROUP BY status")
+        .bind(upTo("irab/quran/"), upTo("gloss/quran/"), upTo("lemma/quran/"), upTo("names/quran/")).all()).results,
     ],
     quotes: (await env.DB.prepare("SELECT COUNT(*) AS n FROM quotes").first<{ n: number }>())?.n ?? 0,
   };
@@ -1054,7 +1054,7 @@ function pageOf(env: Env, id: string): string {
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
   // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
   if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
-  if ((kind === "irab" || kind === "gloss") && base === "quran" && /^s\d{3}/.test(item)) return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
+  if ((kind === "irab" || kind === "gloss" || kind === "lemma" || kind === "names") && base === "quran" && /^s\d{3}/.test(item)) return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
   if (/^p\d/.test(item)) return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (/^part\d/.test(item)) return q(`citation/${base}/${item}`, "part");
   if (/^e\d/.test(item)) return q(`dict/${base}/${item}`, "entry");
@@ -1252,16 +1252,21 @@ async function quranSura(env: Env, sura: number) {
   const s = `s${String(sura).padStart(3, "0")}`, next = `s${String(sura + 1).padStart(3, "0")}`;
   const rows = (await env.DB.prepare("SELECT id, section, status, payload FROM tasks WHERE (id >= ? AND id < ?) OR (id >= ? AND id < ?) ORDER BY id")
     .bind(`irab/quran/${s}`, `irab/quran/${next}`, `gloss/quran/${s}`, `gloss/quran/${next}`).all<{ id: string; section: string; status: string; payload: string }>()).results;
+  // The roots and names tasks of the same groups (their status only: the verses come from the parsing tasks).
+  const more = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE (id >= ? AND id < ?) OR (id >= ? AND id < ?)")
+    .bind(`lemma/quran/${s}`, `lemma/quran/${next}`, `names/quran/${s}`, `names/quran/${next}`).all<{ id: string; section: string; status: string }>()).results;
+  const stOf = new Map(more.map((r) => [r.id, r.status]));
   const gloss = new Map(rows.filter((r) => r.section === "gloss").map((r) => [r.id.replace(/^gloss\//, ""), r.status]));
   const groups: any[] = [], verses: { n: number; text: string }[] = [];
   for (const r of rows.filter((r) => r.section === "irab")) {
     const t = await hydrate(env, r.payload), key = r.id.replace(/^irab\//, "");
     for (const l of t.lines ?? []) verses.push({ n: l.n, text: l.sadr });
-    groups.push({ first: t.lines?.[0]?.n, last: t.lines?.[t.lines.length - 1]?.n, irab: { id: r.id, status: r.status }, gloss: { id: "gloss/" + key, status: gloss.get(key) ?? null } });
+    groups.push({ first: t.lines?.[0]?.n, last: t.lines?.[t.lines.length - 1]?.n, irab: { id: r.id, status: r.status }, gloss: { id: "gloss/" + key, status: gloss.get(key) ?? null },
+      lemma: { id: "lemma/" + key, status: stOf.get("lemma/" + key) ?? null }, names: { id: "names/" + key, status: stOf.get("names/" + key) ?? null }, lines: (t.lines ?? []).map((l: any) => l.n) });
   }
   // The accepted parsing and glosses, verse by verse. Each word is shown as Tanzil writes it, taken from the
   // verse by its place, never as the agent wrote it: the agent's work is the parsing and the gloss only.
-  const { work } = await layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id]));
+  const { work } = await layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id, g.lemma.id, g.names.id]));
   const latest = (id: string) => [...(work.get(id)?.values() ?? [])].reduce((a: any, b) => (!a || b.at > a.at ? b : a), null);
   const byN = new Map(verses.map((v) => [v.n, { ...v, words: v.text.split(/\s+/).filter(Boolean) } as any]));
   const role = (t: any) => `${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`;
@@ -1276,6 +1281,34 @@ async function quranSura(env: Env, sura: number) {
       const v = byN.get(x.n);
       if (v) (v.glosses ??= []).push({ word: v.words[x.i] ?? "", root: x.root, entry: x.entry, explain: x.explain });
     }
+    // The root of each word: the owners' tags in the verses' order, each word with the root most owners gave it and
+    // how many gave it. The word itself is Tanzil's, taken by its place.
+    g.lemma.owners = work.get(g.lemma.id)?.size ?? 0; g.names.owners = work.get(g.names.id)?.size ?? 0;
+    const tags = [...(work.get(g.lemma.id)?.values() ?? [])].map((x: any) => x.result?.words ?? []);
+    if (tags.length) {
+      let k = 0;
+      for (const n of g.lines) {
+        const v = byN.get(n); if (!v) continue;
+        v.roots = v.words.map(() => {
+          const votes = new Map<string, number>();
+          for (const t of tags) { const w = t[k], r = w?.root && (w.kind === "verb" || w.kind === "noun") ? morphFold(w.root) : ""; if (r) votes.set(r, (votes.get(r) ?? 0) + 1); }
+          k++;
+          const best = [...votes].sort((a, b) => b[1] - a[1])[0];
+          return best ? { r: best[0], owners: best[1] } : null;
+        });
+      }
+    }
+    // The names marked in the verses, each with how many owners marked it (trusted at three).
+    const nm = [...(work.get(g.names.id)?.entries() ?? [])].map(([owner, x]: any) => ({ owner, output: x.output }));
+    if (nm.length) {
+      const text = g.lines.map((n: number) => `${byN.get(n)?.text ?? ""} … `).join("\n"), starts: number[] = [];
+      let at = 0; for (const n of g.lines) { starts.push(at); at += (byN.get(n)?.text ?? "").length + 4; }
+      for (const m of gatherMarks(text, nm)) {
+        let li = 0; while (li + 1 < starts.length && starts[li + 1] <= (m.start ?? 0)) li++;
+        const v = byN.get(g.lines[li]); if (v) (v.names ??= []).push({ text: m.text, label: m.label, owners: m.owners });
+      }
+    }
+    delete g.lines;
   }
   // A partner's tafsir of each verse (QuranEnc.com), as the source gives it; the verse itself stays Tanzil's.
   const tf = (await env.DB.prepare("SELECT source, aya, text, footnotes, fetched FROM quran_tafsir WHERE sura = ? ORDER BY source, aya").bind(sura).all<any>()).results;
@@ -1641,12 +1674,13 @@ async function historyItem(env: Env, t: { id: string; section: string; status: s
     })),
   };
 }
-/** The history of every task on one sura (its parsing and rare-words groups), read in two queries, for the sura page's agents panel. */
+/** The history of every task on one sura (its parsing, rare-words, roots and names groups), read in two queries, for the sura page's agents panel. */
 async function quranHistory(env: Env, sura: number) {
   const s = `s${String(sura).padStart(3, "0")}`, next = `s${String(sura + 1).padStart(3, "0")}`;
-  const [a, b, c2, d] = [`irab/quran/${s}`, `irab/quran/${next}`, `gloss/quran/${s}`, `gloss/quran/${next}`];
-  const tasks = (await env.DB.prepare("SELECT id, section, status FROM tasks WHERE (id >= ?1 AND id < ?2) OR (id >= ?3 AND id < ?4) ORDER BY id").bind(a, b, c2, d).all<{ id: string; section: string; status: string }>()).results;
-  const subs = (await env.DB.prepare("SELECT task_id, id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE (task_id >= ?1 AND task_id < ?2) OR (task_id >= ?3 AND task_id < ?4) ORDER BY id").bind(a, b, c2, d).all<any>()).results;
+  const [a, b, c2, d, e, f, g, h] = [`irab/quran/${s}`, `irab/quran/${next}`, `gloss/quran/${s}`, `gloss/quran/${next}`, `lemma/quran/${s}`, `lemma/quran/${next}`, `names/quran/${s}`, `names/quran/${next}`];
+  const W = "(id >= ?1 AND id < ?2) OR (id >= ?3 AND id < ?4) OR (id >= ?5 AND id < ?6) OR (id >= ?7 AND id < ?8)";
+  const tasks = (await env.DB.prepare(`SELECT id, section, status FROM tasks WHERE ${W} ORDER BY id`).bind(a, b, c2, d, e, f, g, h).all<{ id: string; section: string; status: string }>()).results;
+  const subs = (await env.DB.prepare(`SELECT task_id, id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE ${W.replace(/\bid\b/g, "task_id")} ORDER BY id`).bind(a, b, c2, d, e, f, g, h).all<any>()).results;
   const byTask = new Map<string, any[]>();
   for (const x of subs) { const l = byTask.get(x.task_id); if (l) l.push(x); else byTask.set(x.task_id, [x]); }
   const items = [];

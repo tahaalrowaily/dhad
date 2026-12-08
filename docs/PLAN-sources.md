@@ -238,6 +238,7 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
 | Task | What it gives | How it's checked |
 | --- | --- | --- |
 | Parsing ✱, rare words ✱ | the analysis | the grammar checker held to Tanzil's vowels |
+| Roots of words ✱, names ✱ (2026-12-08) | every word tied to its root in the dictionaries, so each word of a verse leads to its meanings; prophets, peoples, places and books marked | the lemma checker (the word carries the root, the root is in the dictionaries); names as for poems, trusted at three. No rhetoric on the Quran: whether it holds مجاز is disputed, and agents do not settle it |
 | **Parsing against the books** | each word's parse beside al-Nahhas's, al-Ukbari's al-Tibyan and the Quranic Arabic Corpus | the book's passage is found and names the word; agreement is counted as Sources |
 | **Tafsirs placed by aya** | classical tafsirs (al-Tabari, Ibn Kathir, al-Baghawi, al-Qurtubi) cut verse by verse | the tafsir's passage quotes or names the verse it explains |
 | **Quran in books** ✱ (quotations) | where books quote the Quran | the matcher, as today |

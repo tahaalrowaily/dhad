@@ -691,6 +691,27 @@ test("a sura carries a partner's tafsir of each verse, named and linked, beside 
   assert.equal((await call("/api/history?sura=0")).status, 400);
 });
 
+test("a sura's roots and names: each word with the root its owners gave, each name in its verse, and both in the sura's history", async () => {
+  // Placeholder words stand for the verses: the test types no verse.
+  const lines = [{ n: 1, sadr: "كتب علم" }, { n: 2, sadr: "مكة كتب" }];
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES ('irab/quran/s112a0001', 'irab', ?, 5, 'test')").run(JSON.stringify({ lines }));
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES ('lemma/quran/s112a0001', 'lemma', ?, 5, 'test')").run(JSON.stringify({ lines, words: ["كتب", "علم", "مكة", "كتب"] }));
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES ('names/quran/s112a0001', 'names', ?, 6, 'test')").run(JSON.stringify({ lines, text: "كتب علم … \nمكة كتب … " }));
+  const words = [{ w: "كتب", kind: "verb", root: "كتب" }, { w: "علم", kind: "noun", root: "علم" }, { w: "مكة", kind: "name" }, { w: "كتب", kind: "noun", root: "كتب" }];
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES ('lemma/quran/s112a0001', 'o1', 'a', 'm', ?, 'ACCEPTED', 'lemma', '{}')").run(JSON.stringify({ words }));
+  const at = "كتب علم … \n".length;
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES ('names/quran/s112a0001', 'o1', 'a', 'm', '{}', 'ACCEPTED', 'markup-0.2.0', ?)")
+    .run(JSON.stringify({ marks: [{ label: "place", text: "مكة", start: at, end: at + 3 }] }));
+  const q = await (await call("/api/quran?sura=112")).json() as any;
+  assert.deepEqual(q.verses[0].roots.map((r: any) => r && r.r), ["كتب", "علم"]);
+  assert.deepEqual(q.verses[1].roots.map((r: any) => r && r.r), [null, "كتب"]);
+  assert.deepEqual(q.verses[1].names.map((m: any) => [m.text, m.label, m.owners]), [["مكة", "place", 1]]);
+  assert.equal(q.verses[0].names, undefined);
+  assert.deepEqual([q.groups[0].lemma.owners, q.groups[0].names.owners, q.groups[0].lemma.status], [1, 1, "open"]);
+  const hist = await (await call("/api/history?sura=112")).json() as any;
+  assert.deepEqual(hist.items.map((x: any) => x.section).sort(), ["irab", "lemma", "names"]);
+});
+
 test("an owner may redo its own item only where its answer left a line unscannable; the redo earns nothing; set-aside items leave the text issues", async () => {
   const id = "meter/t.Redo/p0001", aside = "meter/t.Redo/p0002";
   const lines = [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }, { n: 2, sadr: "فتوضح فالمقراة لم يعف رسمها", ajuz: "لما نسجتها من جنوب وشمأل" }];

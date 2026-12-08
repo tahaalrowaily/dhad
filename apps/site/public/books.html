@@ -17,10 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=9">
-<link rel="stylesheet" href="/ui.css?v=2">
-<link rel="stylesheet" href="/look.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/ui.css?v=3">
+<link rel="stylesheet" href="/look.css?v=4">
+<link rel="stylesheet" href="/c.css?v=2">
 <style>
 /* The citation map: the top books' quotations flow from the Quran and the diwans; then every book as a card
    with its quotations by kind; one book shows its parts as numbered tiles, coloured by progress. */
@@ -53,7 +54,7 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=8"></script>
+<script src="/nav.js?v=9"></script>
 <script src="/ui.js?v=3"></script>
 <script src="/look.js?v=4"></script>
 
@@ -100,9 +101,9 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       paths.push('<path data-b="'+i+'" d="M610 '+(y+19)+' C420 '+(y+19)+' 330 '+(cp+wp/2)+' 172 '+(cp+wp/2)+'" stroke="var(--lapis)" stroke-opacity=".4" stroke-width="'+wp.toFixed(1)+'" fill="none"/>');
       cq+=wq;cp+=wp;
       var bw=Math.max(14,250*b.baseline/top[0].baseline);
-      rows.push('<a href="/books.html?b='+u+'"><g class="bk" data-b="'+i+'" tabindex="-1"><rect class="lb" x="612" y="'+y+'" width="262" height="28" rx="6" fill="var(--sheet)" stroke="var(--rule)"/><rect x="'+(872-bw).toFixed(1)+'" y="'+(y+23)+'" width="'+bw.toFixed(1)+'" height="3" rx="1.5" fill="var(--gold-line)"/><text x="862" y="'+(y+19)+'" font-size="13" font-family="Readex Pro" fill="var(--ink)" style="direction:rtl">'+esc(short(b.title))+'، '+ar(b.baseline)+'</text></g></a>');
+      rows.push('<a href="/books.html?b='+u+'"><g class="bk" data-b="'+i+'" tabindex="-1"><rect class="lb" x="612" y="'+y+'" width="262" height="28" rx="6" fill="var(--sheet)" stroke="var(--rule)"/><rect x="'+(872-bw).toFixed(1)+'" y="'+(y+23)+'" width="'+bw.toFixed(1)+'" height="3" rx="1.5" fill="var(--gold-line)"/><text x="862" y="'+(y+19)+'" font-size="13" font-family="Noto Kufi Arabic" fill="var(--ink)" style="direction:rtl">'+esc(short(b.title))+'، '+ar(b.baseline)+'</text></g></a>');
     });
-    var box=function(y,h,fill,line,name,n){return '<rect x="62" y="'+y+'" width="110" height="'+h+'" rx="12" fill="var('+fill+')" stroke="var('+line+')"/><text x="117" y="'+(y+h/2-2)+'" text-anchor="middle" font-family="Noto Naskh Arabic" font-size="17" fill="var(--ink)">'+name+'</text><text x="117" y="'+(y+h/2+18)+'" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-family="Readex Pro">'+ar(n)+'</text>';};
+    var box=function(y,h,fill,line,name,n){return '<rect x="62" y="'+y+'" width="110" height="'+h+'" rx="12" fill="var('+fill+')" stroke="var('+line+')"/><text x="117" y="'+(y+h/2-2)+'" text-anchor="middle" font-family="Noto Naskh Arabic" font-size="17" fill="var(--ink)">'+name+'</text><text x="117" y="'+(y+h/2+18)+'" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-family="Noto Kufi Arabic">'+ar(n)+'</text>';};
     return '<section class="m-card rv flow" id="flow"><svg viewBox="0 0 900 '+Math.ceil(H)+'" width="100%" role="img" aria-label="أكثر الكتب اقتباساً من القرآن الكريم والدواوين">'+paths.join("")+rows.join("")+
       box(yQ,boxQ,"--ok-soft","--ok","القرآن",tq)+box(yP,boxP,"--lapis-soft","--lapis","الدواوين",tp)+'</svg>'+
       '<div class="m-row" style="justify-content:space-between;margin-top:10px"><div class="legend"><span><i style="background:var(--ok)"></i>آيات من القرآن الكريم</span><span><i style="background:var(--lapis)"></i>أبيات من الدواوين</span><span><i style="background:var(--gold-line)"></i>كل اقتباسات الكتاب</span></div><span class="m-small m-muted">أكثر '+count(top.length,["كتاب واحد","كتابان","كتب","كتاباً"])+' اقتباساً، وعدد كل مصدر في الكتب كلها</span></div></section>';

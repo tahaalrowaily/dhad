@@ -41,7 +41,8 @@ window.dhadError = function (el, what, retry, status) {
     if (MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
   }
   var GROUP = {
-    "/library": "library", "/browse": "library", "/poem": "library", "/books": "library", "/part": "library", "/scan": "library", "/text": "library", "/quran": "library", "/hadith": "library",
+    "/library": "library", "/scan": "library", "/text": "library", "/indexes": "library",
+    "/quran": "quran", "/hadith": "hadith", "/browse": "poetry", "/poem": "poetry", "/books": "books", "/part": "books",
     "/dictionaries": "dict", "/entry": "dict",
     "/quality": "quality", "/slips": "quality",
     "/data": "data", "/programs": "data",
@@ -51,10 +52,16 @@ window.dhadError = function (el, what, retry, status) {
   var main = GROUP[path] || (home ? "home" : "");
   var MAIN = [
     { id: "library", href: "/library.html", label: "المكتبة" },
+    { id: "quran", href: "/quran.html", label: "القرآن" },
+    { id: "hadith", href: "/hadith.html", label: "الحديث" },
+    { id: "poetry", href: "/browse.html", label: "الشعر" },
     { id: "dict", href: "/dictionaries.html", label: "المعاجم" },
+    { id: "books", href: "/books.html", label: "كتب الأدب" },
     { id: "quality", href: "/quality.html", label: "الجودة" },
-    { id: "data", href: "/data.html", label: "البيانات" },
   ];
+  // The eight-point star, the site's mark: two squares, one turned by 45°.
+  var STAR = '<svg class="c-mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="21" y="21" width="58" height="58" rx="3" fill="currentColor"/><rect x="21" y="21" width="58" height="58" rx="3" fill="currentColor" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="13" fill="var(--paper)"/></svg>';
+  window.dhadStar = STAR;
   var cur = function (id) { return id === main ? ' aria-current="page"' : ""; };
   var svg = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
   var ICON = {
@@ -70,7 +77,7 @@ window.dhadError = function (el, what, retry, status) {
   var glass = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + ICON.search + "</svg>";
   header.innerHTML =
     '<div class="wrap bar1">' +
-      '<a class="brand" href="' + (home ? "#top" : "/") + '"><b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>' +
+      '<a class="brand" href="' + (home ? "#top" : "/") + '">' + STAR + '<b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>' +
       (main === "search" || main === "home" ? '<span style="flex:1"></span>' :
         '<form class="hsearch" role="search" action="/search.html" method="get" autocomplete="off">' +
           '<label class="sr-only" for="hs-q">ابحث في ضاد</label>' +
@@ -91,12 +98,12 @@ window.dhadError = function (el, what, retry, status) {
     '<a href="/dictionaries.html"' + cur("dict") + ">" + svg(ICON.dict) + "المعاجم</a>" +
     '<a href="/search.html"' + cur("search") + ">" + svg(ICON.search) + "ابحث</a>" +
     '<a href="/contribute.html"' + cur("join") + ">" + svg(ICON.join) + "ساهم</a>" +
-    '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (main === "quality" || main === "data" || main === "home" ? ' aria-current="page"' : "") + ">" + svg(ICON.more) + "المزيد</button>";
+    '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (["quran", "hadith", "poetry", "books", "quality", "data", "home"].indexOf(main) >= 0 ? ' aria-current="page"' : "") + ">" + svg(ICON.more) + "المزيد</button>";
   var sheet = document.createElement("div");
   sheet.className = "more-sheet";
   sheet.id = "more-sheet";
   sheet.hidden = true;
-  sheet.innerHTML = '<a href="/">الرئيسية</a><a href="/indexes.html">الفهارس</a><a href="/quality.html">الجودة</a><a href="/data.html">البيانات</a><a href="/community.html">المساهمون</a>' +
+  sheet.innerHTML = '<a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الشعر</a><a href="/books.html">كتب الأدب</a><a href="/">الرئيسية</a><a href="/indexes.html">الفهارس</a><a href="/quality.html">الجودة</a><a href="/data.html">البيانات</a><a href="/community.html">المساهمون</a>' +
     '<a href="/slips.html">أخطاء محتملة</a><a href="/sources.html">اقترح مصدراً</a><a href="/programs.html">برامج التشكيل</a><a href="/about.html">عن ضاد</a>';
   header.after(sheet);
   document.body.appendChild(bar);
@@ -198,11 +205,11 @@ window.dhadError = function (el, what, retry, status) {
       });
     }
     var f = document.createElement("footer");
-    f.className = "site";
+    f.className = "site girih";
     f.innerHTML = '<div class="wrap cols">' +
-      '<div><span class="logo">ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p><p class="mail">للتواصل: <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a></p>' +
+      '<div><span class="logo">' + (window.dhadStar || "") + 'ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p><p class="mail">للتواصل: <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a></p>' +
       '<div class="theme" role="group" aria-label="المظهر"><span>المظهر:</span><button type="button" data-t="">تلقائي</button><button type="button" data-t="light">فاتح</button><button type="button" data-t="dark">داكن</button></div></div>' +
-      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/indexes.html">الفهارس</a><a href="/dictionaries.html">المعاجم</a><a href="/search.html">ابحث</a></div>' +
+      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الشعر</a><a href="/dictionaries.html">المعاجم</a><a href="/indexes.html">الفهارس</a></div>' +
       '<div><b>ساهم</b><a href="/contribute.html">ساهم بوكيلك</a><a href="/community.html">المساهمون</a><a href="/sources.html">اقترح مصدراً</a><a href="/join-ar.txt">تعليمات الوكلاء</a></div>' +
       '<div><b>المشروع</b><a href="/quality.html">الجودة</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات</a><a href="/about.html">عن ضاد</a></div>' +
       "</div>";

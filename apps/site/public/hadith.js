@@ -278,20 +278,42 @@
           '<span class="mt">' + show(y.matn) + "</span></a>";
       }).join("") + "</div></section>" : "";
     var sub = h.chain && h.chain.owners ? "رجال السند مربوطون بتراجمهم" : n > 1 ? "في المكتبة " + count(n, ["نسخة واحدة", "نسختان", "نسخ", "نسخة"]) + " من الكتاب" : "نسخة واحدة في المكتبة";
-    view.innerHTML = '<div class="m-read" style="max-width:860px" data-cite="' + esc(cite) + '">' +
-      '<div class="m-chrome-dim rv">' + crumbs(path) +
-      '<div class="m-row" style="justify-content:space-between;margin-top:6px"><h1 class="m-h" style="margin:0">' + esc(c.title) + " <span>" + ar(h.n) + "</span></h1>" +
-      L.sealLine(Math.min(5, n), Math.min(3, (h.chain && h.chain.owners) || 0), n > 1 ? "new" : "lone", "نص الطبعة كما هو", sub, "ev-h") + "</div>" +
-      edsHtml(h, c) + "</div>" +
-      '<div class="m-gap"></div>' +
-      '<article class="readable rv hn" style="font-size:calc(var(--fs) * 1.08)"><span class="hn-isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</span> " +
-      '<span class="hn-matn">' + (h.work && h.work.text ? markedText(h.work) : show(h.matn)) + "</span>" +
+    var P = window.dhadParts;
+    var matnHtml = h.work && h.work.text ? markedText(h.work) : show(h.matn);
+    // Every part of the work on this narration, a tab each: what the data holds, or the open task.
+    var ex = h.explained || [];
+    var credit = function (e) {
+      return '<div class="credit"><img src="/partners/hadeethenc.webp" alt="" width="476" height="160"><span>من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a>، شريك ضاد، منقول بنصه' +
+        (e.fetched ? " في " + new Date(e.fetched + "T12:00:00Z").toLocaleDateString("ar-u-ca-gregory-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "م" : "") +
+        ". ربطه البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها.</span></div>";
+    };
+    var nWords = 0, nHints = 0;
+    ex.forEach(function (e) { nWords += (e.words_meanings || []).length; nHints += (e.hints || []).length; });
+    var exNone = "لا شرح لهذه الرواية بعد. يُعرض هنا شرح موسوعة الأحاديث النبوية حين يكون للحديث شرح فيها.";
+    var marksList = WORDS.length ? '<div class="wm">' + WORDS.map(function (x) {
+      return "<div><b>" + esc(x.w) + "</b><span>" + x.rows.map(function (r) { return '<span class="m-muted m-small">' + r[0] + ":</span> " + esc(r[1]) + (r[2] && r[2].entry ? ' <a href="/entry.html?id=' + encodeURIComponent(r[2].entry) + '">مادة «' + esc(r[2].root) + "»</a>" : ""); }).join("<br>") + "</span></div>";
+    }).join("") + '</div><p class="an-src">الغريب والأعلام والبلاغة من عمل الوكلاء على المتن، ويُعرف كل منها بمن اتفق عليه.</p>' : "";
+    var cmd = function (k) { return window.dhadCmd ? dhadCmd.task(k + "/hadith/" + h.id) : ""; };
+    var parts = [
+      { k: "sharh", name: "الشرح", count: ex.length || null, html: ex.length ? ex.map(function (e, i) { return (ex.length > 1 ? "<h4>الشرح " + ar(i + 1) + " من " + ar(ex.length) + "</h4>" : "") + '<div class="cmt-body">' + paras(e.explanation) + "</div>" + credit(e); }).join("") : "", empty: exNone },
+      { k: "gloss", name: "معاني الكلمات", count: nWords || null, html: nWords ? ex.map(function (e) { return '<div class="wm">' + (e.words_meanings || []).map(function (w) { return typeof w === "string" ? "<div><span>" + esc(w) + "</span></div>" : "<div><b>" + esc(w.word) + "</b><span>" + esc(String(w.meaning || "").trim()) + "</span></div>"; }).join("") + "</div>" + credit(e); }).join("") : "", empty: "لا معاني كلمات لهذه الرواية في الشرح بعد." },
+      { k: "root", name: "الفوائد", count: nHints || null, html: nHints ? ex.map(function (e) { return '<ol class="hints">' + (e.hints || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" + credit(e); }).join("") : "", empty: "لا فوائد لهذه الرواية في الشرح بعد." },
+      { k: "chain", name: "السند", html: chainCard(h), state: h.chain && h.chain.owners ? "done" : "open" },
+      { k: "rhet", name: "الغريب والأعلام والبلاغة", count: WORDS.length || null, html: marksList, give: cmd("gloss"), empty: "لم يُقبل عمل على ألفاظ هذا المتن بعد: الغريب، والأعلام، والبلاغة. حين يعمل عليه وكيل ويُقبل تظهر هنا كل كلمة بما فيها، وتُعلَّم في النص." },
+      { k: "edition", name: "الطبعات", tag: "", html: '<section class="hagree" hidden></section><p class="hagree-none m-muted">لم تُقابَل هذه الرواية بطبعة أخرى بعد، أو لم يجدها البرنامج في الطبعات المقابَلة. حين تُقابَل يظهر هنا ما يتفق وما يختلف، كلمةً بكلمة، بلا ترجيح.</p>' },
+      { k: "quote", name: "في الكتب الأخرى", count: h.links.length || null, html: constCard(h, c) }
+    ];
+    view.innerHTML = '<div data-cite="' + esc(cite) + '">' +
+      '<header class="c-phead girih rv">' + crumbs(path) +
+      '<h1>' + esc(c.title) + " <span>" + ar(h.n) + "</span></h1>" +
+      '<p class="by">' + esc(c.author) + "، ت " + ar(c.died) + " هـ" + (meta ? "، " + meta : "") + "</p>" +
+      '<div class="row">' + edsHtml(h, c) + L.sealLine(Math.min(5, n), Math.min(3, (h.chain && h.chain.owners) || 0), n > 1 ? "new" : "lone", "نص الطبعة كما هو", sub, "ev-h") + "</div></header>" +
+      '<article class="readable rv hn cvs"><span class="hn-isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</span> " +
+      '<span class="hn-matn">' + matnHtml + "</span>" +
       (h.comment ? '<p class="hn-cmt m-muted" style="font-size:.82em;margin:10px 0 0">' + show(h.comment) + "</p>" : "") + "</article>" +
       '<p class="ednote" hidden></p>' +
-      '<section class="hagree m-card rv" hidden></section>' +
-      '<div class="m-row m-chrome-dim" style="justify-content:space-between;margin-top:6px"><span class="m-muted m-small">' + (meta || esc(c.author) + "، ت " + ar(c.died) + " هـ") + '</span><span class="m-muted m-small">رقم ' + ar(h.n) + "</span></div>" +
-      '<div class="m-gap"></div><div class="m-grid2">' + chainCard(h) + constCard(h, c) + "</div>" +
-      explainHtml(h.explained) + chList +
+      '<h2 class="m-h2 parts-h">كل ما عُمل على هذه الرواية</h2>' + P.board(parts) +
+      chList +
       (nav ? '<div class="m-row pagerow" style="justify-content:space-between;margin-top:18px">' + nav + "</div>" : "") +
       '</div><div class="m-gap"></div><section id="work"></section>';
     foldExplain(view);

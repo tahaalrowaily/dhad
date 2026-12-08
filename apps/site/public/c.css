@@ -575,3 +575,8 @@ footer.site.girih::before{opacity:.13;-webkit-mask-image:none;mask-image:none}
 :root[data-mode="dark"] .w.mw.k-rhet,:root[data-mode="dark"] .wkey .wk.k-rhet::before{text-decoration-color:#C9A6E6;border-top-color:#C9A6E6}
 :root[data-mode="dark"] .w.mw.k-gloss{text-decoration-color:#8FB8E8}
 :root[data-mode="dark"] .wkey .wk::before{border-top-color:#8FB8E8}
+/* text-wrap is inherited: every block on the site avoids a lone last word; short labels break into even lines;
+   a chip is one phrase and never breaks (rows of chips wrap or scroll as wholes). */
+body{text-wrap:pretty}
+:is(small,dt,.tag,.pill,figcaption,.k){text-wrap:balance}
+.chip{white-space:nowrap}

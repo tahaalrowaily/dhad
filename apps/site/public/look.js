@@ -306,18 +306,34 @@
     var cur = null;
     function hidePop() { if (cur) { cur.classList.remove("on"); cur = null; } $$(".readable .on,[data-pop].on").forEach(function (x) { x.classList.remove("on"); }); }
     window.dhadPopHide = hidePop;
+    // A marked word also opens its card on hover (a mouse), and the card stays while the pointer is on it.
+    var hov = null, hovT = 0, HOVER = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (HOVER) {
+      document.addEventListener("mouseover", function (e) {
+        var t = e.target.closest(".readable .w[data-pop],.w.mw[data-pop]");
+        if (t) { clearTimeout(hovT); if (hov !== t) { hovT = setTimeout(function () { hov = t; openPop(t); }, 160); } return; }
+        if (e.target.closest(".pop")) { clearTimeout(hovT); return; }
+        if (hov) { clearTimeout(hovT); hovT = setTimeout(function () { if (hov) { hov = null; hidePop(); } }, 260); }
+      });
+    }
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-pop]");
       if (!t) { if (!e.target.closest(".pop")) hidePop(); return; }
+      e.preventDefault();
+      if (hov === t && cur) { hov = null; return; }
+      hov = null; openPop(t);
+    });
+    document.addEventListener("keydown", function (e) { var t = e.target.closest && e.target.closest(".w.mw[data-pop]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPop(t); } });
+    function openPop(t) {
       var p = document.getElementById(t.dataset.pop); if (!p) return;
-      e.preventDefault(); if (cur === p) { hidePop(); return; }
+      if (cur === p && t.classList.contains("on")) { hidePop(); return; }
       hidePop(); cur = p; t.classList.add("on");
       if (p.parentNode !== document.body) document.body.appendChild(p);
       if (p._fill) p._fill(t);
       var r = t.getBoundingClientRect(), w = Math.min(340, innerWidth - 30), left = Math.max(15, Math.min(innerWidth - w - 15, r.left + r.width / 2 - w / 2));
       p.style.left = left + scrollX + "px"; p.style.top = r.bottom + scrollY + 10 + "px"; p.classList.add("on");
       $$(".seal", p).forEach(function (s) { drawSeal(s); fillSeal(s); }); $$("[data-w]", p).forEach(function (w) { drawWitness(w); setTimeout(function () { $$(".witness", w).forEach(function (x) { x.classList.add("in"); }); }, 50); });
-    });
+    }
 
     // Reading tools: size, vowels, focus, line guide. Size and vowels are kept between visits.
     var root = document.documentElement, store = new WeakMap(), fs = +localStorage.getItem("dhad-fs") || 1.32, vowels = localStorage.getItem("dhad-vowels") !== "0";

@@ -164,5 +164,47 @@
     });
   }
 
-  window.dhadParts = { bar: bar, under: under, sheet: sheet, board: board, ghost: ghost, give: giveBtn, irab: irab, irabWords: irabWords, caseOf: caseOf, restore: restore, kc: kc, ar: ar, esc: esc };
+  // Words explained where they stand: markHtml wraps each listed word or phrase (its first place in the text) in a
+  // span that opens a small card on hover or tap. items: [{ p: the word as the work gives it, k: kind for colour
+  // ("gloss", "names", "rhet"), h: its card's HTML }]. Only text between tags is touched; the text is not changed.
+  var MW = [];
+  function fold(s) { return String(s || "").replace(/[ً-ٰٟـۖ-ۭ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^ء-ي0-9]/g, ""); }
+  function markHtml(html, items) {
+    var P = (items || []).map(function (it) { return { it: it, f: String(it.p || "").split(/\s+/).map(fold).filter(Boolean) }; })
+      .filter(function (x) { return x.f.length && x.f.length <= 6; }).sort(function (a, b) { return b.f.length - a.f.length; });
+    if (!P.length) return html;
+    var done = {}, segs = String(html).split(/(<[^>]*>)/), depth = 0;
+    var same = function (tok, f, first) { var t = fold(tok); return t === f || (first && t.length === f.length + 1 && /^[وفبلك]/.test(t) && t.slice(1) === f) || (first && t === "ال" + f) || (t.length > 3 && (t === "و" + "ال" + f || t === "ف" + "ال" + f || t === "ب" + "ال" + f)); };
+    return segs.map(function (seg, si) {
+      if (si % 2) { if (/^<span\b[^>]*class="[^"]*\bw\b/.test(seg)) depth++; else if (depth && /^<\/span>/.test(seg)) depth--; return seg; }
+      if (depth || !seg.trim()) return seg;
+      var tk = seg.split(/(\s+)/), out = [];
+      for (var i = 0; i < tk.length; i += 2) {
+        var hit = null;
+        for (var q = 0; q < P.length && !hit; q++) {
+          var x = P[q], key = x.f.join(" ");
+          if (done[key] || i + 2 * (x.f.length - 1) >= tk.length) continue;
+          var ok = true;
+          for (var j = 0; j < x.f.length && ok; j++) ok = same(tk[i + 2 * j], x.f[j], j === 0) || (j > 0 && fold(tk[i + 2 * j]) === x.f[j]);
+          if (ok) { hit = x; done[key] = 1; }
+        }
+        if (hit) {
+          MW.push(hit.it);
+          out.push('<span class="w mw k-' + (hit.it.k || "gloss") + '" data-pop="pop-mw" data-mi="' + (MW.length - 1) + '" tabindex="0">' + tk.slice(i, i + 2 * hit.f.length - 1).join("") + "</span>");
+          if (i + 2 * hit.f.length - 1 < tk.length) out.push(tk[i + 2 * hit.f.length - 1]);
+          i += 2 * (hit.f.length - 1);
+        } else { out.push(tk[i]); if (i + 1 < tk.length) out.push(tk[i + 1]); }
+      }
+      return out.join("");
+    }).join("");
+  }
+  function mwPop() {
+    if (!window.dhadL) return;
+    var p = window.dhadL.pop("pop-mw");
+    p._fill = function (t) { var x = MW[+t.dataset.mi]; if (x) p.innerHTML = '<p class="w-h">' + esc(x.p) + "</p>" + x.h; };
+  }
+  document.addEventListener("DOMContentLoaded", mwPop);
+  if (document.readyState !== "loading") setTimeout(mwPop, 0);
+
+  window.dhadParts = { bar: bar, under: under, sheet: sheet, board: board, ghost: ghost, give: giveBtn, irab: irab, irabWords: irabWords, caseOf: caseOf, restore: restore, kc: kc, ar: ar, esc: esc, fold: fold, markHtml: markHtml };
 })();

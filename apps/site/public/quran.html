@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=11">
+<link rel="stylesheet" href="/c.css?v=12">
 <style>
 /* The Quran: the approved text alone in the middle, as Tanzil gives it; the tafsir and the work around it a tap away. */
 .cart{display:block;margin:0 auto;width:100%;max-width:420px}
@@ -76,10 +76,10 @@
 <body>
 <div class="progress"></div>
 <header class="top"></header>
-<script src="/nav.js?v=10"></script>
+<script src="/nav.js?v=11"></script>
 <script src="/ui.js?v=5"></script>
-<script src="/look.js?v=5"></script>
-<script src="/parts.js?v=3"></script>
+<script src="/look.js?v=6"></script>
+<script src="/parts.js?v=4"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -153,6 +153,9 @@
         return t.map(function(x){return '<p style="margin:0 0 6px">'+esc(x.text)+'</p>'+(full&&x.footnotes?'<p class="fn">'+esc(x.footnotes)+'</p>':'');}).join("")+'<div class="credit">'+QE+'<span>«'+esc(m.name)+'»'+(m.by?'، '+esc(m.by):'')+'، منقولاً بنصه من موسوعة القرآن الكريم'+(full&&m.url?'، <a href="'+esc(m.url)+'" rel="noopener">'+esc(m.site)+'</a>':'')+'</span></div>';
       }
       function glossHtml(v,full){return v.glosses?(full?'<div class="wm">'+v.glosses.map(function(x){return '<div><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':'<div class="gl">'+v.glosses.map(function(x){return '<span><b>'+esc(x.word)+'</b>: '+esc(x.explain)+'</span>';}).join("")+'</div>'):"";}
+      // The hard words of a verse are marked on the verse itself: a card on hover or tap gives the meaning and the
+      // dictionary entry the agents linked it to.
+      function glossItems(v){return (v.glosses||[]).map(function(x){return {p:x.word,k:"gloss",h:'<div class="row"><b>المعنى</b><span>'+esc(x.explain)+'</span></div>'+(x.entry?'<div class="acts"><a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'» في المعاجم</a></div>':'')};});}
       var tfPill=function(){return esc(TFS.filter(function(t){return t.key===cur;})[0].short)+": "+ar(nT)+" من "+ar(me.verses);};
       var nI=d.verses.filter(function(v){return v.irab;}).length,nG=d.verses.filter(function(v){return v.glosses;}).length;
       var LAY=[{k:"tafsir",name:"التفسير",n:nT},{k:"irab",name:"الإعراب",n:nI},{k:"gloss",name:"الغريب",n:nG}];
@@ -167,7 +170,7 @@
             {k:"gloss",name:"الغريب",html:glossHtml(v,true),give:cmdOf(v.n,"gloss"),empty:"لم يُقبل غريب هذه الآية بعد. يربط الوكيل كل كلمة غريبة بمادتها في المعاجم."},
             {k:"src",name:"المصدر",html:'<p style="margin:0">نص الآية من مشروع تنزيل، منقول كما هو، ولا يعمل عليه وكيل.</p><p style="margin:8px 0 0"><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">الآية في تنزيل</a>'+(tf0?' · <a href="'+esc(tf0.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</p><h4 style="margin-top:14px">استشهد</h4>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)")}];
           return '<div class="cv q" id="v'+v.n+'" data-n="'+v.n+'"><button type="button" class="cv-n" data-sheet="sh'+v.n+'" aria-expanded="false" aria-label="الآية '+ar(v.n)+': كل ما عُمل عليها">'+ar(v.n)+'</button>'+
-            '<div class="qt">'+esc(v.text)+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
+            '<div class="qt">'+P.markHtml(esc(v.text),glossItems(v))+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
             P.under("tafsir","التفسير",tafsirHtml(v,false),"")+P.under("irab","الإعراب",v.irab?P.irab(v.irab,{short:true}):"",cmdOf(v.n,"irab"))+P.under("gloss","الغريب",glossHtml(v,false),cmdOf(v.n,"gloss"))+
             P.sheet("sh"+v.n,"سورة "+esc(me.name)+"، الآية "+ar(v.n),parts)+'</div>';
         }).join("")+'</div></div>'+

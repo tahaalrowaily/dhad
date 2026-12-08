@@ -1,0 +1,34 @@
+{
+ "program": "agreement-0.1.0",
+ "kind": "hadith",
+ "collection": "bukhari",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "OpenITI/0275AH",
+   "path": "data/0256Bukhari/0256Bukhari.Sahih/0256Bukhari.Sahih.JK000110-ara1.completed"
+  }
+ },
+ "sources": [
+  {
+   "id": "sultaniyya",
+   "label": "الطبعة السلطانية",
+   "lineage": "بولاق، ١٣١١–١٣١٣ هـ، عن نسخة اليونيني",
+   "source": {
+    "repo": "OpenITI/0275AH",
+    "commit": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "path": "data/0256Bukhari/0256Bukhari.Sahih/0256Bukhari.Sahih.Shamela0001681-ara1",
+    "edition": "الطبعة السلطانية (بولاق، المطبعة الكبرى الأميرية، ١٣١١–١٣١٣ هـ)، عن نسخة اليونيني",
+    "copy": "دار طوق النجاة، ١٤٢٢ هـ، مصورة عن السلطانية بترقيم محمد فؤاد عبد الباقي، تحقيق محمد زهير بن ناصر الناصر"
+   }
+  }
+ ],
+ "counts": {
+  "units": 7135,
+  "agree": 4688,
+  "differs": 2417,
+  "absent": 30
+ },
+ "shard": 250,
+ "made": "2026-12-08"
+}

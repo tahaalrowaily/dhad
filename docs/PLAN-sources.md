@@ -1,7 +1,14 @@
 # Plan: many sources for every text, and trust from agreement between sources
 
-Status (2026-12-07): **planned; the first source is built** (the Sultaniyya edition of al-Bukhari,
-`tools/bukhari-sultaniyya.ts`). The owner's direction: every text on the site should come from as many trusted
+Status (2026-12-08): **the agreement program runs on al-Bukhari.** `tools/agreement.ts` (alignment in
+`packages/core/src/agreement.ts`) lines the Sultaniyya edition (`tools/bukhari-sultaniyya.ts`) up with the site's text
+word by word (by words, never by numbers: the two cut and number narrations differently) and writes
+`apps/site/public/data/agreement/hadith-bukhari/` (an index and 30 shards). Of 7,135 narrations, 4,688 agree letter
+for letter, 2,417 differ in listed places, 30 were not found. The hadith page shows «النص في الطبعات» on each
+narration and on the collection. The results sit as static files, not the D1 tables below, until a second kind of
+text needs the API. Next: the book editions in `part_editions`, then the other OpenITI versions.
+
+The owner's direction: every text on the site should come from as many trusted
 sources as we can find, shown side by side. Trust should come from **sources agreeing**, not only from three agents
 agreeing. The inventory of sources is in `SOURCES-REVIEW.md`.
 

@@ -82,7 +82,7 @@ window.dhadError = function (el, what, retry, status) {
   var glass = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + ICON.search + "</svg>";
   header.innerHTML =
     '<div class="wrap bar1">' +
-      '<a class="brand" href="' + (home ? "#top" : "/") + '">' + STAR + '<b>ضاد</b><span>تراث عربي موثّق، مفتوح للجميع</span></a>' +
+      '<a class="brand" href="' + (home ? "#top" : "/") + '">' + STAR + '<b>ضاد</b><span>تراث عربي موثّق،<br>مفتوح للجميع</span></a>' +
       (main === "search" || main === "home" ? '<span style="flex:1"></span>' :
         '<form class="hsearch" role="search" action="/search.html" method="get" autocomplete="off">' +
           '<label class="sr-only" for="hs-q">ابحث في ضاد</label>' +

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=11">
+<link rel="stylesheet" href="/c.css?v=12">
 <style>
 .head{padding-block:30px 20px;display:grid;gap:8px}
 .head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
@@ -92,6 +92,17 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 .pboard .credit img{height:22px;width:auto}
 .hagree:not([hidden])+.hagree-none{display:none}
 .parts-h{margin:30px 0 12px}
+/* Under the explanation: the chain and the other books side by side, then what is still open. */
+#view .hagree{margin-top:18px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px;align-items:start}
+.hgrid>.m-card{margin:0}
+.openw{margin-top:18px}
+.openw ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
+.openw li{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--rule-2)}
+.openw li:first-child{border-top:0}
+.openw li b{font-family:var(--f-head);font-size:.95rem}
+.openw li span{font-size:.88rem;color:var(--ink-2);line-height:1.8}
+@media (max-width:620px){.openw li{grid-template-columns:minmax(0,1fr)}.openw li .give{justify-self:start}}
 .hn.cvs{padding:22px clamp(16px,3vw,32px);margin-top:22px;line-height:2.15}
 .c-phead .edchips .m-muted{color:color-mix(in srgb,#F6F1E7 80%,transparent)}
 .c-phead h1 span{color:#E9B44C}
@@ -152,6 +163,18 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 /* The mockup's narration page */
 .hcrumbs{display:flex;gap:6px;flex-wrap:wrap}.hcrumbs a{color:inherit;text-decoration:none}.hcrumbs a:hover{color:var(--ink)}
 .hn-isnad{font-size:.88em;color:var(--ink-2)}
+/* The narration as a printed hadith book sets it: the chain small, its words of transmission in gold between the
+   men; the matn in the reading face, a little heavier; the prayer after the Prophet's name on one line, in teal;
+   the narration's number closing it, as a verse's number closes a verse. */
+.hn{font-family:var(--f-display)}
+.hn-isnad .tw{color:color-mix(in srgb,var(--gold) 70%,var(--ink-2));font-size:.92em}
+.hn-matn{font-weight:500;color:var(--ink)}
+.hn .slm{white-space:nowrap;color:var(--teal);font-weight:400;font-size:.92em}
+.hn .q{color:var(--ok);white-space:normal}
+.hno{display:inline-grid;place-items:center;min-width:2.1em;height:2.1em;padding:0 .35em;margin-inline-start:4px;vertical-align:middle;font-family:var(--f-body);font-size:.55em;font-weight:700;line-height:1;color:var(--teal);border:1.5px solid var(--saffron);border-radius:.6em;transform:rotate(0)}
+.hn.other .hno{display:none}
+:root[data-mode="dark"] .hn .slm{color:#9FD3D6}
+:root[data-mode="dark"] .hno{color:#F6F1E7}
 .hn-isnad .man{color:var(--ink);text-decoration:none;border-bottom:1.5px dotted var(--lapis)}
 .hn-isnad a.man.t{border-bottom:1.5px solid var(--ok)}
 .hn-isnad span.man{border-bottom-color:var(--rule)}
@@ -189,9 +212,9 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=10"></script>
+<script src="/nav.js?v=11"></script>
 <script src="/ui.js?v=5"></script>
-<script src="/look.js?v=5"></script>
+<script src="/look.js?v=6"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div id="view"></div>
@@ -217,8 +240,8 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
 
-<script src="/parts.js?v=3"></script>
+<script src="/parts.js?v=4"></script>
 <script src="/versions.js?v=1"></script>
-<script src="/hadith.js?v=21"></script>
+<script src="/hadith.js?v=22"></script>
 </body>
 </html>

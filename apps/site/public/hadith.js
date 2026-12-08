@@ -13,6 +13,22 @@
     return esc(String(s || "").replace(/PageV\d+P\d+/g, " ").replace(/\bms\d+\b/g, " ").replace(/\s+/g, " ").trim())
       .replace(/@QB@\s*([\s\S]*?)\s*@QE@/g, '<span class="q">﴿$1﴾</span>').replace(/@Q[BE]@/g, "");
   }
+  // The narration set as a printed hadith book sets it: the chain smaller, its words of transmission (حدثنا، عن…)
+  // in gold so the men stand out between them; the matn in the reading face; the prayer on the Prophet after his
+  // name kept on one line. Only marks are added: every letter stays as the edition has it.
+  var TW = {}; "حدثنا حدثني حدثه حدثهم حدثناه اخبرنا اخبرني اخبره انبانا انباني ثنا نا انا سمعت سمعنا عن ان قال قالا قالوا يقول يحدث".split(" ").forEach(function (w) { TW[w] = 1; });
+  var SLM = (function () {
+    var hk = "[\\u064B-\\u0652\\u0670]*", word = function (w) { return w.split("").map(function (ch) { return (ch === "ى" ? "[ىي]" : ch) + hk; }).join(""); };
+    return new RegExp(["صلى", "الله", "عليه", "وسلم"].map(word).join("\\s+"), "g");
+  })();
+  var fmtText = function (html, isn) {
+    var F = window.dhadParts ? dhadParts.fold : function (x) { return x; };
+    return String(html || "").split(/(<[^>]*>)/).map(function (seg, i) {
+      if (i % 2) return seg;
+      if (isn) seg = seg.replace(/[^\s<>]+/g, function (t) { return TW[F(t)] ? '<span class="tw">' + t + "</span>" : t; });
+      return seg.replace(SLM, '<span class="slm">$&</span>');
+    }).join("");
+  };
   var plain = function (s) { return String(s || "").replace(/PageV\d+P\d+/g, " ").replace(/\bms\d+\b/g, " ").replace(/@Q[BE]@/g, "").replace(/\s+/g, " ").trim(); };
   var COLS = [
     { key: "bukhari", work: "0256Bukhari.Sahih.JK000110", title: "صحيح البخاري", short: "البخاري", author: "البخاري", died: 256 },
@@ -203,8 +219,8 @@
       var i = Number(a.getAttribute("data-i"));
       if (i < 0) { isn.innerHTML = own.isnad; mt.innerHTML = own.matn; note.hidden = true; art.classList.remove("other"); return; }
       var l = h.links[i], lc = byKey[l.col] || { title: l.col };
-      isn.innerHTML = show(l.isnad || "");
-      mt.innerHTML = differ(h.matn, l.matn);
+      isn.innerHTML = fmtText(show(l.isnad || ""), true);
+      mt.innerHTML = fmtText(differ(h.matn, l.matn));
       art.classList.add("other");
       note.hidden = false;
       note.innerHTML = "هذا نص " + esc(lc.title) + "، رقم " + ar(l.n) + (l.chapter || l.book ? " (" + show(l.chapter || l.book) + ")" : "") + "، " + (l.label === "same" ? "وهو النص نفسه تقريباً" : "وهو نص قريب") + " بنسبة " + ar(Math.round(l.score * 100)) + "٪. " +
@@ -251,39 +267,42 @@
     var sub = h.chain && h.chain.owners ? "رجال السند مربوطون بتراجمهم" : n > 1 ? "في المكتبة " + count(n, ["نسخة واحدة", "نسختان", "نسخ", "نسخة"]) + " من الكتاب" : "نسخة واحدة في المكتبة";
     var P = window.dhadParts;
     var matnHtml = h.work && h.work.text ? markedText(h.work) : show(h.matn);
-    // Every part of the work on this narration, a tab each: what the data holds, or the open task.
-    var ex = h.explained || [];
-    var credit = function (e) {
-      return '<div class="credit"><img src="/partners/hadeethenc.webp" alt="" width="476" height="160"><span>من <a href="' + esc(e.url) + '" rel="noopener">موسوعة الأحاديث النبوية (HadeethEnc.com)</a>، شريك ضاد، منقول بنصه' +
-        (e.fetched ? " في " + new Date(e.fetched + "T12:00:00Z").toLocaleDateString("ar-u-ca-gregory-nu-arab", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "م" : "") +
-        ". ربطه البرنامج بهذه الرواية لأن " + ar(Math.round(e.score * 100)) + "٪ من لفظ الحديث فيها.</span></div>";
-    };
-    var nWords = 0, nHints = 0;
-    ex.forEach(function (e) { nWords += (e.words_meanings || []).length; nHints += (e.hints || []).length; });
-    var exNone = "لا شرح لهذه الرواية بعد. يُعرض هنا شرح موسوعة الأحاديث النبوية حين يكون للحديث شرح فيها.";
-    var marksList = WORDS.length ? '<div class="wm">' + WORDS.map(function (x) {
-      return "<div><b>" + esc(x.w) + "</b><span>" + x.rows.map(function (r) { return '<span class="m-muted m-small">' + r[0] + ":</span> " + esc(r[1]) + (r[2] && r[2].entry ? ' <a href="/entry.html?id=' + encodeURIComponent(r[2].entry) + '">مادة «' + esc(r[2].root) + "»</a>" : ""); }).join("<br>") + "</span></div>";
-    }).join("") + '</div><p class="an-src">الغريب والأعلام والبلاغة من عمل الوكلاء على المتن، ويُعرف كل منها بمن اتفق عليه.</p>' : "";
+    // Each kind of work in the form that suits it: word meanings, names and figures on their words in the text (a
+    // card on hover or tap), the editions read against each other under the text, the explanation as a reading
+    // page with its benefits numbered, the chain as a line of men, the other books as a map; what is still open last.
+    var ex = h.explained || [], items = [];
     var cmd = function (k) { return window.dhadCmd ? dhadCmd.task(k + "/hadith/" + h.id) : ""; };
-    var parts = [
-      { k: "sharh", name: "الشرح", count: ex.length || null, html: ex.length ? ex.map(function (e, i) { return (ex.length > 1 ? "<h4>الشرح " + ar(i + 1) + " من " + ar(ex.length) + "</h4>" : "") + '<div class="cmt-body">' + paras(e.explanation) + "</div>" + credit(e); }).join("") : "", empty: exNone },
-      { k: "gloss", name: "معاني الكلمات", count: nWords || null, html: nWords ? ex.map(function (e) { return '<div class="wm">' + (e.words_meanings || []).map(function (w) { return typeof w === "string" ? "<div><span>" + esc(w) + "</span></div>" : "<div><b>" + esc(w.word) + "</b><span>" + esc(String(w.meaning || "").trim()) + "</span></div>"; }).join("") + "</div>" + credit(e); }).join("") : "", empty: "لا معاني كلمات لهذه الرواية في الشرح بعد." },
-      { k: "root", name: "الفوائد", count: nHints || null, html: nHints ? ex.map(function (e) { return '<ol class="hints">' + (e.hints || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" + credit(e); }).join("") : "", empty: "لا فوائد لهذه الرواية في الشرح بعد." },
-      { k: "chain", name: "السند", html: chainCard(h), state: h.chain && h.chain.owners ? "done" : "open" },
-      { k: "rhet", name: "الغريب والأعلام والبلاغة", count: WORDS.length || null, html: marksList, give: cmd("gloss"), empty: "لم يُقبل عمل على ألفاظ هذا المتن بعد: الغريب، والأعلام، والبلاغة. حين يعمل عليه وكيل ويُقبل تظهر هنا كل كلمة بما فيها، وتُعلَّم في النص." },
-      { k: "edition", name: "الطبعات", tag: "", html: '<section class="hagree vsrc" hidden></section><p class="hagree-none m-muted">لم تُقابَل هذه الرواية بطبعة أخرى بعد، أو لم يجدها البرنامج في الطبعات المقابَلة. حين تُقابَل يظهر هنا ما يتفق وما يختلف، كلمةً بكلمة، بلا ترجيح.</p>' },
-      { k: "quote", name: "في الكتب الأخرى", count: h.links.length || null, html: constCard(h, c) }
-    ];
+    ex.forEach(function (e) {
+      (e.words_meanings || []).forEach(function (w) {
+        if (!w || typeof w !== "object" || !w.word || !w.meaning) return;
+        var m = String(w.meaning).trim(), f = P.fold(w.word), hit = WORDS.filter(function (x) { return P.fold(x.w) === f; })[0];
+        if (hit) hit.rows.unshift(["في الشرح", m]);
+        else items.push({ p: w.word, k: "gloss", h: '<div class="row"><b>المعنى</b><span>' + esc(m) + '</span></div><p class="w-src">من شرح موسوعة الأحاديث النبوية</p>' });
+      });
+    });
+    matnHtml = P.markHtml(matnHtml, items);
+    var kinds = { gloss: items.length > 0 };
+    WORDS.forEach(function (x) { x.rows.forEach(function (r) { kinds[r[0] === "العلَم" ? "names" : r[0] === "البلاغة" ? "rhet" : "gloss"] = true; }); });
+    var KN = [["gloss", "معنى"], ["names", "علَم"], ["rhet", "بلاغة"]].filter(function (k) { return kinds[k[0]]; });
+    var wkey = KN.length ? '<p class="wkey">' + I("eye") + " <span>مرّر المؤشر على كلمة معلَّمة أو المسها لترى ما فيها:</span> " + KN.map(function (k) { return '<span class="wk k-' + k[0] + '">' + k[1] + "</span>"; }).join("") + "</p>" : "";
+    var open = [];
+    if (!WORDS.length) open.push(["الغريب والأعلام والبلاغة", "يعلّم الوكيل الكلمات الغريبة بموادها في المعاجم، والأعلام، وصور البلاغة، فتظهر على كلماتها في النص.", cmd("gloss")]);
+    if (!ex.length) open.push(["الشرح", "لا شرح لهذه الرواية في موسوعة الأحاديث النبوية بعد. يُعرض هنا حين يكون للحديث شرح فيها.", ""]);
+    var openHtml = open.length ? '<section class="m-card rv openw"><div class="m-eyebrow">' + I("agent") + " ما بقي مفتوحاً</div><ul>" + open.map(function (o) {
+      return "<li><b>" + o[0] + "</b><span>" + o[1] + "</span>" + (o[2] ? P.give(o[2]) : "") + "</li>";
+    }).join("") + "</ul></section>" : "";
     view.innerHTML = '<div data-cite="' + esc(cite) + '">' +
       '<header class="c-phead girih rv">' + crumbs(path) +
       '<h1>' + esc(c.title) + " <span>" + ar(h.n) + "</span></h1>" +
       '<p class="by">' + esc(c.author) + "، ت " + ar(c.died) + " هـ" + (meta ? "، " + meta : "") + "</p>" +
       '<div class="row">' + edsHtml(h, c) + L.sealLine(Math.min(5, n), Math.min(3, (h.chain && h.chain.owners) || 0), n > 1 ? "new" : "lone", "نص الطبعة كما هو", sub, "ev-h") + "</div></header>" +
-      '<article class="readable rv hn cvs"><span class="hn-isnad">' + (h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad)) + "</span> " +
-      '<span class="hn-matn">' + matnHtml + "</span>" +
+      '<article class="readable rv hn cvs"><span class="hn-isnad">' + fmtText(h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad), true) + "</span> " +
+      '<span class="hn-matn">' + fmtText(matnHtml) + "</span>" + ' <span class="hno" title="رقم الرواية في ' + esc(c.title) + '">' + ar(h.n) + "</span>" +
       (h.comment ? '<p class="hn-cmt m-muted" style="font-size:.82em;margin:10px 0 0">' + show(h.comment) + "</p>" : "") + "</article>" +
-      '<p class="ednote" hidden></p>' +
-      '<h2 class="m-h2 parts-h">كل ما عُمل على هذه الرواية</h2>' + P.board(parts) +
+      '<p class="ednote" hidden></p>' + wkey +
+      '<section class="hagree vsrc" hidden></section>' +
+      explainHtml(ex) +
+      '<div class="hgrid">' + chainCard(h) + constCard(h, c) + "</div>" + openHtml +
       chList +
       (nav ? '<div class="m-row pagerow" style="justify-content:space-between;margin-top:18px">' + nav + "</div>" : "") +
       '</div><div class="m-gap"></div><section id="work"></section>';

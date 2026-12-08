@@ -539,3 +539,39 @@ footer.site.girih::before{opacity:.13;-webkit-mask-image:none;mask-image:none}
   /* the layer row scrolls sideways: its cut edge fades, so it reads as more to come */
   .lay{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 36px);mask-image:linear-gradient(to left,transparent 0,#000 36px)}
 }
+
+/* Line breaks and small marks (2026-12-08b). Headings and short captions break into even lines; paragraphs keep
+   their last words together; .nw holds a phrase on one line. Initials sit in the middle of their circle wherever
+   a parent sets spans to flex (the home ticker did, which pushed the letter to one side). */
+.nw{white-space:nowrap}
+:is(p,li,dd,figcaption,.s,.lead,.m-muted,.m-small){text-wrap:pretty}
+:is(.c-tile .s,.c-stat span,.m-eyebrow,.chip,.c-band p,.c-phead p,.page-head p,label,.btn,th){text-wrap:balance}
+.c-hero h1{font-size:clamp(1.75rem,1.1rem + 2.9vw,3.5rem);line-height:1.28}
+@media (max-width:520px){.c-hero h1{font-size:clamp(1.55rem,6.8vw,2rem)}.c-hero h1 .nw{white-space:normal}}
+.av,.ticker .av{display:inline-grid!important;place-items:center;justify-content:center;flex:none;margin:0;padding:0;line-height:1;
+  font-family:var(--f-body);font-weight:700;text-align:center;letter-spacing:0;color:#fff!important;border:0}
+.avs .av{margin-inline-start:-6px;border:2px solid var(--sheet)}
+.avs .av:first-child{margin-inline-start:0}
+.ticker .av{width:24px;height:24px;font-size:.72rem}
+.brand span{max-width:none;white-space:nowrap}
+
+/* Words explained where they stand (parts.js markHtml, hadith and Quran): a dotted line under the word in its
+   kind's colour, below the letters' descenders, and a card on hover or tap. */
+.w.mw,.hn .w[data-tt]{cursor:pointer;border-radius:4px;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.42em;text-decoration-skip-ink:auto;border-bottom:0}
+.w.mw.k-gloss{text-decoration-color:var(--lapis)}
+.w.mw.k-names,.hn .w[data-tt]{text-decoration-color:var(--gold-line)}
+.w.mw.k-rhet{text-decoration-color:#7B4FA0}
+.w.mw:is(:hover,.on,:focus-visible),.hn .w[data-tt]:is(:hover,.on){background:var(--gold-soft);outline:0}
+.pop .w-h{font-family:var(--f-display);font-size:1.15rem;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.pop .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;margin:4px 0}
+.pop .row b{font-size:.76rem;color:var(--gold);white-space:nowrap}
+.pop .w-src{margin:8px 0 0;font-size:.74rem;color:var(--ink-2)}
+.wkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 4px 0;font-size:.84rem;color:var(--ink-2)}
+.wkey .ic{width:16px;height:16px}
+.wkey .wk{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.wkey .wk::before{content:"";width:18px;border-top:2px dotted var(--lapis)}
+.wkey .wk.k-names::before{border-top-color:var(--gold-line)}
+.wkey .wk.k-rhet::before{border-top-color:#7B4FA0}
+:root[data-mode="dark"] .w.mw.k-rhet,:root[data-mode="dark"] .wkey .wk.k-rhet::before{text-decoration-color:#C9A6E6;border-top-color:#C9A6E6}
+:root[data-mode="dark"] .w.mw.k-gloss{text-decoration-color:#8FB8E8}
+:root[data-mode="dark"] .wkey .wk::before{border-top-color:#8FB8E8}

@@ -12,7 +12,7 @@ way and is not the text: chain abbreviations (ثنا، نا، أنا) and the «
 marks. Prints with no page numbers (PageV00) give no place. Two files of one print count once (lineage).
 The reading pages show «النص في المصادر» (`apps/site/public/versions.js`): poem, part, entry, text and hadith, and
 each hadith collection shows every source with its share of agreeing narrations. The results stay static files, not
-the D1 tables below. Next: the Quran's second source and tafsir, reference works, and the scans as sources.
+the D1 tables below. The Quran is read against QuranEnc's Uthmani text and has five tafsirs to choose from (step 5). Next: reference works, and the scans as sources.
 
 The owner's direction: every text on the site should come from as many trusted
 sources as we can find, shown side by side. Trust should come from **sources agreeing**, not only from three agents
@@ -311,9 +311,12 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
    the Sultaniyya pages for vowels (`PLAN-hadith-vowels.md`), and HadeethEnc's texts for the narrations they cover.
 3. **Diwans**: 141 other OpenITI versions for 129 diwans, then the printed diwans in our scans as they get typed.
 4. **Dictionaries, prose books, biographies**: their 85 other versions.
-5. **Quran and tafsir**: the Quran text from a second verified source beside Tanzil (letters agree by
-   construction, but the agreement is worth showing). A second tafsir: al-Sa'di from QuranEnc (partner), then
-   classical tafsirs from OpenITI where they can be placed by aya.
+5. **Quran and tafsir** (done 2026-12-08, `data/quran/README.md`): Tanzil read against QuranEnc's Uthmani text
+   (`tools/quran-agreement.ts`: 6,234 of 6,236 verses agree, 609 of them in the Uthmani spelling, 2 words written
+   otherwise), shown per sura, per verse and on the Quran index. Four more QuranEnc tafsirs as static files
+   (الميسر، النفحات المكية، بيان المعاني، معاني الكلمات) with a chooser on the sura page; al-Sa'di is not in their
+   API. Left: the classical tafsirs from OpenITI where they can be placed by aya, and the King Fahd Complex text
+   once its terms are read.
 6. **References for agents' work**: classical works that give the same analysis, so agents' answers can be held to
    them, counted as Sources: parsing (al-Nahhas, al-Ukbari's al-Tibyan, the Quranic Arabic Corpus for the Quran),
    rare words (Abu Ubayd's and Ibn al-Athir's books on rare words in hadith), narrators (Tahdhib al-Kamal, al-Kashif).

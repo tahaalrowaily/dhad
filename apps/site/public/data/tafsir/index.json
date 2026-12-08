@@ -1,0 +1,47 @@
+[
+ {
+  "key": "arabic_mokhtasar",
+  "name": "المختصر في تفسير القرآن الكريم",
+  "by": "مركز تفسير للدراسات القرآنية",
+  "site": "موسوعة القرآن الكريم (QuranEnc.com)",
+  "url": "https://quranenc.com/ar/browse/arabic_mokhtasar",
+  "fetched": "2026-12-06",
+  "db": true
+ },
+ {
+  "key": "arabic_moyassar",
+  "name": "التفسير الميسر",
+  "by": null,
+  "site": "موسوعة القرآن الكريم (QuranEnc.com)",
+  "url": "https://quranenc.com/ar/browse/arabic_moyassar",
+  "fetched": "2026-12-08",
+  "db": false
+ },
+ {
+  "key": "arabic_nafahat",
+  "name": "النفحات المكية",
+  "by": "محمد بن صالح الشاوي",
+  "site": "موسوعة القرآن الكريم (QuranEnc.com)",
+  "url": "https://quranenc.com/ar/browse/arabic_nafahat",
+  "fetched": "2026-12-08",
+  "db": false
+ },
+ {
+  "key": "arabic_yaseer",
+  "name": "بيان معاني القرآن الكريم باللغة العربية",
+  "by": null,
+  "site": "موسوعة القرآن الكريم (QuranEnc.com)",
+  "url": "https://quranenc.com/ar/browse/arabic_yaseer",
+  "fetched": "2026-12-08",
+  "db": false
+ },
+ {
+  "key": "arabic_seraj",
+  "name": "معاني الكلمات",
+  "by": null,
+  "site": "موسوعة القرآن الكريم (QuranEnc.com)",
+  "url": "https://quranenc.com/ar/browse/arabic_seraj",
+  "fetched": "2026-12-08",
+  "db": false
+ }
+]

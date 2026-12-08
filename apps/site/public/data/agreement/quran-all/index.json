@@ -16,7 +16,8 @@
    "counts": {
     "agree": 6234,
     "differs": 2,
-    "absent": 0
+    "absent": 0,
+    "spelling": 609
    },
    "source": {
     "site": "https://quranenc.com",
@@ -24,814 +25,2087 @@
     "via": "arabic_moyassar",
     "fetched": "2026-12-08"
    }
+  },
+  {
+   "id": "quranpedia",
+   "label": "مصحف حفص في الموسوعة القرآنية (Quranpedia.net)",
+   "lineage": "Quranpedia",
+   "script": "الرسم العثماني، موافقاً لطبعة مجمع الملك فهد",
+   "counts": {
+    "agree": 6235,
+    "differs": 1,
+    "absent": 0,
+    "spelling": 609
+   },
+   "source": {
+    "site": "https://quranpedia.net",
+    "dump": "https://quranpedia.net/dumps/mushafs-1.json.gz",
+    "mushaf": "مصحف حفص",
+    "description": "القرآن الكريم برواية حفص عن عاصم، موافق لطبعة مجمع الملك فهد لطباعة المصحف الشريف",
+    "version": "2026-12-06",
+    "license": "https://quranpedia.net/dumps/LICENSE.md"
+   }
   }
  ],
  "counts": {
   "units": 6236,
+  "all": 6234,
   "agree": 6234,
   "differs": 2,
-  "absent": 0,
-  "all": 6234,
-  "spelling": 609
+  "absent": 0
  },
  "suras": {
   "1": {
    "units": 7,
-   "agree": 7,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 7,
+   "per": {
+    "quranenc": {
+     "agree": 7,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 7,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "2": {
    "units": 286,
-   "agree": 286,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 46
+   "all": 286,
+   "per": {
+    "quranenc": {
+     "agree": 286,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 46
+    },
+    "quranpedia": {
+     "agree": 286,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 46
+    }
+   }
   },
   "3": {
    "units": 200,
-   "agree": 200,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 26
+   "all": 200,
+   "per": {
+    "quranenc": {
+     "agree": 200,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 26
+    },
+    "quranpedia": {
+     "agree": 200,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 26
+    }
+   }
   },
   "4": {
    "units": 176,
-   "agree": 176,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 23
+   "all": 176,
+   "per": {
+    "quranenc": {
+     "agree": 176,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 23
+    },
+    "quranpedia": {
+     "agree": 176,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 23
+    }
+   }
   },
   "5": {
    "units": 120,
-   "agree": 120,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 11
+   "all": 120,
+   "per": {
+    "quranenc": {
+     "agree": 120,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    },
+    "quranpedia": {
+     "agree": 120,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    }
+   }
   },
   "6": {
    "units": 165,
-   "agree": 165,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 26
+   "all": 165,
+   "per": {
+    "quranenc": {
+     "agree": 165,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 26
+    },
+    "quranpedia": {
+     "agree": 165,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 26
+    }
+   }
   },
   "7": {
    "units": 206,
-   "agree": 206,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 19
+   "all": 206,
+   "per": {
+    "quranenc": {
+     "agree": 206,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 19
+    },
+    "quranpedia": {
+     "agree": 206,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 19
+    }
+   }
   },
   "8": {
    "units": 75,
-   "agree": 75,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 75,
+   "per": {
+    "quranenc": {
+     "agree": 75,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 75,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "9": {
    "units": 129,
-   "agree": 129,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 14
+   "all": 129,
+   "per": {
+    "quranenc": {
+     "agree": 129,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 14
+    },
+    "quranpedia": {
+     "agree": 129,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 14
+    }
+   }
   },
   "10": {
    "units": 109,
-   "agree": 109,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 21
+   "all": 109,
+   "per": {
+    "quranenc": {
+     "agree": 109,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 21
+    },
+    "quranpedia": {
+     "agree": 109,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 21
+    }
+   }
   },
   "11": {
    "units": 123,
-   "agree": 123,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 11
+   "all": 123,
+   "per": {
+    "quranenc": {
+     "agree": 123,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    },
+    "quranpedia": {
+     "agree": 123,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    }
+   }
   },
   "12": {
    "units": 111,
-   "agree": 111,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 21
+   "all": 111,
+   "per": {
+    "quranenc": {
+     "agree": 111,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 21
+    },
+    "quranpedia": {
+     "agree": 111,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 21
+    }
+   }
   },
   "13": {
    "units": 43,
-   "agree": 43,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 12
+   "all": 43,
+   "per": {
+    "quranenc": {
+     "agree": 43,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 12
+    },
+    "quranpedia": {
+     "agree": 43,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 12
+    }
+   }
   },
   "14": {
    "units": 52,
-   "agree": 52,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 7
+   "all": 52,
+   "per": {
+    "quranenc": {
+     "agree": 52,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 7
+    },
+    "quranpedia": {
+     "agree": 52,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 7
+    }
+   }
   },
   "15": {
    "units": 99,
-   "agree": 99,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 5
+   "all": 99,
+   "per": {
+    "quranenc": {
+     "agree": 99,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    },
+    "quranpedia": {
+     "agree": 99,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    }
+   }
   },
   "16": {
    "units": 128,
-   "agree": 128,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 20
+   "all": 128,
+   "per": {
+    "quranenc": {
+     "agree": 128,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 20
+    },
+    "quranpedia": {
+     "agree": 128,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 20
+    }
+   }
   },
   "17": {
    "units": 111,
-   "agree": 111,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 17
+   "all": 111,
+   "per": {
+    "quranenc": {
+     "agree": 111,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 17
+    },
+    "quranpedia": {
+     "agree": 111,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 17
+    }
+   }
   },
   "18": {
    "units": 110,
-   "agree": 110,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 9
+   "all": 110,
+   "per": {
+    "quranenc": {
+     "agree": 110,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    },
+    "quranpedia": {
+     "agree": 110,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    }
+   }
   },
   "19": {
    "units": 98,
-   "agree": 98,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 98,
+   "per": {
+    "quranenc": {
+     "agree": 98,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 98,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "20": {
    "units": 135,
-   "agree": 135,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 8
+   "all": 135,
+   "per": {
+    "quranenc": {
+     "agree": 135,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 8
+    },
+    "quranpedia": {
+     "agree": 135,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 8
+    }
+   }
   },
   "21": {
    "units": 112,
-   "agree": 112,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 10
+   "all": 112,
+   "per": {
+    "quranenc": {
+     "agree": 112,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 10
+    },
+    "quranpedia": {
+     "agree": 112,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 10
+    }
+   }
   },
   "22": {
    "units": 78,
-   "agree": 78,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 6
+   "all": 78,
+   "per": {
+    "quranenc": {
+     "agree": 78,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 6
+    },
+    "quranpedia": {
+     "agree": 78,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 6
+    }
+   }
   },
   "23": {
    "units": 118,
-   "agree": 118,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 8
+   "all": 118,
+   "per": {
+    "quranenc": {
+     "agree": 118,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 8
+    },
+    "quranpedia": {
+     "agree": 118,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 8
+    }
+   }
   },
   "24": {
    "units": 64,
-   "agree": 64,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 14
+   "all": 64,
+   "per": {
+    "quranenc": {
+     "agree": 64,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 14
+    },
+    "quranpedia": {
+     "agree": 64,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 14
+    }
+   }
   },
   "25": {
    "units": 77,
-   "agree": 77,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 7
+   "all": 77,
+   "per": {
+    "quranenc": {
+     "agree": 77,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 7
+    },
+    "quranpedia": {
+     "agree": 77,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 7
+    }
+   }
   },
   "26": {
    "units": 227,
-   "agree": 227,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 18
+   "all": 227,
+   "per": {
+    "quranenc": {
+     "agree": 227,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 18
+    },
+    "quranpedia": {
+     "agree": 227,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 18
+    }
+   }
   },
   "27": {
    "units": 93,
-   "agree": 93,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 17
+   "all": 93,
+   "per": {
+    "quranenc": {
+     "agree": 93,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 17
+    },
+    "quranpedia": {
+     "agree": 93,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 17
+    }
+   }
   },
   "28": {
    "units": 88,
-   "agree": 88,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 14
+   "all": 88,
+   "per": {
+    "quranenc": {
+     "agree": 88,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 14
+    },
+    "quranpedia": {
+     "agree": 88,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 14
+    }
+   }
   },
   "29": {
    "units": 69,
-   "agree": 69,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 11
+   "all": 69,
+   "per": {
+    "quranenc": {
+     "agree": 69,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    },
+    "quranpedia": {
+     "agree": 69,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    }
+   }
   },
   "30": {
    "units": 60,
-   "agree": 60,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 15
+   "all": 60,
+   "per": {
+    "quranenc": {
+     "agree": 60,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 15
+    },
+    "quranpedia": {
+     "agree": 60,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 15
+    }
+   }
   },
   "31": {
    "units": 34,
-   "agree": 34,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 34,
+   "per": {
+    "quranenc": {
+     "agree": 34,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 34,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "32": {
    "units": 30,
-   "agree": 30,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 4
+   "all": 30,
+   "per": {
+    "quranenc": {
+     "agree": 30,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    },
+    "quranpedia": {
+     "agree": 30,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    }
+   }
   },
   "33": {
    "units": 73,
-   "agree": 73,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 11
+   "all": 73,
+   "per": {
+    "quranenc": {
+     "agree": 73,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    },
+    "quranpedia": {
+     "agree": 73,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 11
+    }
+   }
   },
   "34": {
    "units": 54,
-   "agree": 54,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 9
+   "all": 54,
+   "per": {
+    "quranenc": {
+     "agree": 54,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    },
+    "quranpedia": {
+     "agree": 54,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    }
+   }
   },
   "35": {
    "units": 45,
-   "agree": 45,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 4
+   "all": 45,
+   "per": {
+    "quranenc": {
+     "agree": 45,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    },
+    "quranpedia": {
+     "agree": 45,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    }
+   }
   },
   "36": {
    "units": 83,
-   "agree": 83,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 5
+   "all": 83,
+   "per": {
+    "quranenc": {
+     "agree": 83,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    },
+    "quranpedia": {
+     "agree": 83,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    }
+   }
   },
   "37": {
    "units": 182,
-   "agree": 182,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 12
+   "all": 182,
+   "per": {
+    "quranenc": {
+     "agree": 182,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 12
+    },
+    "quranpedia": {
+     "agree": 182,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 12
+    }
+   }
   },
   "38": {
    "units": 88,
-   "agree": 88,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 12
+   "all": 88,
+   "per": {
+    "quranenc": {
+     "agree": 88,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 12
+    },
+    "quranpedia": {
+     "agree": 88,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 12
+    }
+   }
   },
   "39": {
    "units": 75,
-   "agree": 75,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 9
+   "all": 75,
+   "per": {
+    "quranenc": {
+     "agree": 75,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    },
+    "quranpedia": {
+     "agree": 75,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    }
+   }
   },
   "40": {
    "units": 85,
-   "agree": 85,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 9
+   "all": 85,
+   "per": {
+    "quranenc": {
+     "agree": 85,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    },
+    "quranpedia": {
+     "agree": 85,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    }
+   }
   },
   "41": {
    "units": 54,
-   "agree": 54,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 9
+   "all": 54,
+   "per": {
+    "quranenc": {
+     "agree": 54,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    },
+    "quranpedia": {
+     "agree": 54,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 9
+    }
+   }
   },
   "42": {
    "units": 53,
-   "agree": 53,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 8
+   "all": 53,
+   "per": {
+    "quranenc": {
+     "agree": 53,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 8
+    },
+    "quranpedia": {
+     "agree": 53,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 8
+    }
+   }
   },
   "43": {
    "units": 89,
-   "agree": 89,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 6
+   "all": 89,
+   "per": {
+    "quranenc": {
+     "agree": 89,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 6
+    },
+    "quranpedia": {
+     "agree": 89,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 6
+    }
+   }
   },
   "44": {
    "units": 59,
-   "agree": 59,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 59,
+   "per": {
+    "quranenc": {
+     "agree": 59,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 59,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "45": {
    "units": 37,
-   "agree": 37,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 37,
+   "per": {
+    "quranenc": {
+     "agree": 37,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 37,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "46": {
    "units": 35,
-   "agree": 35,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 35,
+   "per": {
+    "quranenc": {
+     "agree": 35,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 35,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "47": {
    "units": 38,
-   "agree": 38,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 38,
+   "per": {
+    "quranenc": {
+     "agree": 38,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 38,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "48": {
    "units": 29,
-   "agree": 29,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 29,
+   "per": {
+    "quranenc": {
+     "agree": 29,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 29,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "49": {
    "units": 18,
-   "agree": 18,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 18,
+   "per": {
+    "quranenc": {
+     "agree": 18,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 18,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "50": {
    "units": 45,
-   "agree": 45,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 45,
+   "per": {
+    "quranenc": {
+     "agree": 45,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 45,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "51": {
    "units": 60,
-   "agree": 60,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 60,
+   "per": {
+    "quranenc": {
+     "agree": 60,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 60,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "52": {
    "units": 49,
-   "agree": 48,
-   "differs": 1,
-   "absent": 0,
-   "spelling": 2
+   "all": 48,
+   "per": {
+    "quranenc": {
+     "agree": 48,
+     "differs": 1,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 49,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "53": {
    "units": 62,
-   "agree": 62,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 4
+   "all": 62,
+   "per": {
+    "quranenc": {
+     "agree": 62,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    },
+    "quranpedia": {
+     "agree": 62,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    }
+   }
   },
   "54": {
    "units": 55,
-   "agree": 55,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 55,
+   "per": {
+    "quranenc": {
+     "agree": 55,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 55,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "55": {
    "units": 78,
-   "agree": 78,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 78,
+   "per": {
+    "quranenc": {
+     "agree": 78,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 78,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "56": {
    "units": 96,
-   "agree": 96,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 5
+   "all": 96,
+   "per": {
+    "quranenc": {
+     "agree": 96,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    },
+    "quranpedia": {
+     "agree": 96,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    }
+   }
   },
   "57": {
    "units": 29,
-   "agree": 29,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 5
+   "all": 29,
+   "per": {
+    "quranenc": {
+     "agree": 29,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    },
+    "quranpedia": {
+     "agree": 29,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 5
+    }
+   }
   },
   "58": {
    "units": 22,
-   "agree": 22,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 22,
+   "per": {
+    "quranenc": {
+     "agree": 22,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 22,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "59": {
    "units": 24,
-   "agree": 24,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 4
+   "all": 24,
+   "per": {
+    "quranenc": {
+     "agree": 24,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    },
+    "quranpedia": {
+     "agree": 24,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    }
+   }
   },
   "60": {
    "units": 13,
-   "agree": 13,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 4
+   "all": 13,
+   "per": {
+    "quranenc": {
+     "agree": 13,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    },
+    "quranpedia": {
+     "agree": 13,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    }
+   }
   },
   "61": {
    "units": 14,
-   "agree": 14,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 14,
+   "per": {
+    "quranenc": {
+     "agree": 14,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 14,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "62": {
    "units": 11,
-   "agree": 11,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 11,
+   "per": {
+    "quranenc": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "63": {
    "units": 11,
-   "agree": 11,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 11,
+   "per": {
+    "quranenc": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "64": {
    "units": 18,
-   "agree": 18,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 18,
+   "per": {
+    "quranenc": {
+     "agree": 18,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 18,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "65": {
    "units": 12,
-   "agree": 12,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 12,
+   "per": {
+    "quranenc": {
+     "agree": 12,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 12,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "66": {
    "units": 12,
-   "agree": 12,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 12,
+   "per": {
+    "quranenc": {
+     "agree": 12,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 12,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "67": {
    "units": 30,
-   "agree": 30,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 30,
+   "per": {
+    "quranenc": {
+     "agree": 30,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 30,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "68": {
    "units": 52,
-   "agree": 52,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 52,
+   "per": {
+    "quranenc": {
+     "agree": 52,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 52,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "69": {
    "units": 52,
-   "agree": 52,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 52,
+   "per": {
+    "quranenc": {
+     "agree": 52,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 52,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "70": {
    "units": 44,
-   "agree": 44,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 44,
+   "per": {
+    "quranenc": {
+     "agree": 44,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 44,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "71": {
    "units": 28,
-   "agree": 28,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 28,
+   "per": {
+    "quranenc": {
+     "agree": 28,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 28,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "72": {
    "units": 28,
-   "agree": 27,
-   "differs": 1,
-   "absent": 0,
-   "spelling": 2
+   "all": 27,
+   "per": {
+    "quranenc": {
+     "agree": 27,
+     "differs": 1,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 27,
+     "differs": 1,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "73": {
    "units": 20,
-   "agree": 20,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 20,
+   "per": {
+    "quranenc": {
+     "agree": 20,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 20,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "74": {
    "units": 56,
-   "agree": 56,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 4
+   "all": 56,
+   "per": {
+    "quranenc": {
+     "agree": 56,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    },
+    "quranpedia": {
+     "agree": 56,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 4
+    }
+   }
   },
   "75": {
    "units": 40,
-   "agree": 40,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 40,
+   "per": {
+    "quranenc": {
+     "agree": 40,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 40,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "76": {
    "units": 31,
-   "agree": 31,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 3
+   "all": 31,
+   "per": {
+    "quranenc": {
+     "agree": 31,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    },
+    "quranpedia": {
+     "agree": 31,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 3
+    }
+   }
   },
   "77": {
    "units": 50,
-   "agree": 50,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 50,
+   "per": {
+    "quranenc": {
+     "agree": 50,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 50,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "78": {
    "units": 40,
-   "agree": 40,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 40,
+   "per": {
+    "quranenc": {
+     "agree": 40,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 40,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "79": {
    "units": 46,
-   "agree": 46,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 46,
+   "per": {
+    "quranenc": {
+     "agree": 46,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 46,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "80": {
    "units": 42,
-   "agree": 42,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 42,
+   "per": {
+    "quranenc": {
+     "agree": 42,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 42,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "81": {
    "units": 29,
-   "agree": 29,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 29,
+   "per": {
+    "quranenc": {
+     "agree": 29,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 29,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "82": {
    "units": 19,
-   "agree": 19,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 19,
+   "per": {
+    "quranenc": {
+     "agree": 19,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 19,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "83": {
    "units": 36,
-   "agree": 36,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 36,
+   "per": {
+    "quranenc": {
+     "agree": 36,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 36,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "84": {
    "units": 25,
-   "agree": 25,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 25,
+   "per": {
+    "quranenc": {
+     "agree": 25,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 25,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "85": {
    "units": 22,
-   "agree": 22,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 22,
+   "per": {
+    "quranenc": {
+     "agree": 22,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 22,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "86": {
    "units": 17,
-   "agree": 17,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 17,
+   "per": {
+    "quranenc": {
+     "agree": 17,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 17,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "87": {
    "units": 19,
-   "agree": 19,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 19,
+   "per": {
+    "quranenc": {
+     "agree": 19,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 19,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "88": {
    "units": 26,
-   "agree": 26,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 26,
+   "per": {
+    "quranenc": {
+     "agree": 26,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 26,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "89": {
    "units": 30,
-   "agree": 30,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 30,
+   "per": {
+    "quranenc": {
+     "agree": 30,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 30,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "90": {
    "units": 20,
-   "agree": 20,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 20,
+   "per": {
+    "quranenc": {
+     "agree": 20,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 20,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "91": {
    "units": 15,
-   "agree": 15,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 15,
+   "per": {
+    "quranenc": {
+     "agree": 15,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 15,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "92": {
    "units": 21,
-   "agree": 21,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 21,
+   "per": {
+    "quranenc": {
+     "agree": 21,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 21,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "93": {
    "units": 11,
-   "agree": 11,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 2
+   "all": 11,
+   "per": {
+    "quranenc": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    },
+    "quranpedia": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 2
+    }
+   }
   },
   "94": {
    "units": 8,
-   "agree": 8,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 8,
+   "per": {
+    "quranenc": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "95": {
    "units": 8,
-   "agree": 8,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 8,
+   "per": {
+    "quranenc": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "96": {
    "units": 19,
-   "agree": 19,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 19,
+   "per": {
+    "quranenc": {
+     "agree": 19,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 19,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "97": {
    "units": 5,
-   "agree": 5,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 5,
+   "per": {
+    "quranenc": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "98": {
    "units": 8,
-   "agree": 8,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 8,
+   "per": {
+    "quranenc": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "99": {
    "units": 8,
-   "agree": 8,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 8,
+   "per": {
+    "quranenc": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "100": {
    "units": 11,
-   "agree": 11,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 11,
+   "per": {
+    "quranenc": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "101": {
    "units": 11,
-   "agree": 11,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 11,
+   "per": {
+    "quranenc": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 11,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "102": {
    "units": 8,
-   "agree": 8,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 8,
+   "per": {
+    "quranenc": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 8,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "103": {
    "units": 3,
-   "agree": 3,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 3,
+   "per": {
+    "quranenc": {
+     "agree": 3,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 3,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "104": {
    "units": 9,
-   "agree": 9,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 9,
+   "per": {
+    "quranenc": {
+     "agree": 9,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 9,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "105": {
    "units": 5,
-   "agree": 5,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 5,
+   "per": {
+    "quranenc": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "106": {
    "units": 4,
-   "agree": 4,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 1
+   "all": 4,
+   "per": {
+    "quranenc": {
+     "agree": 4,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    },
+    "quranpedia": {
+     "agree": 4,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 1
+    }
+   }
   },
   "107": {
    "units": 7,
-   "agree": 7,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 7,
+   "per": {
+    "quranenc": {
+     "agree": 7,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 7,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "108": {
    "units": 3,
-   "agree": 3,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 3,
+   "per": {
+    "quranenc": {
+     "agree": 3,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 3,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "109": {
    "units": 6,
-   "agree": 6,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 6,
+   "per": {
+    "quranenc": {
+     "agree": 6,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 6,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "110": {
    "units": 3,
-   "agree": 3,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 3,
+   "per": {
+    "quranenc": {
+     "agree": 3,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 3,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "111": {
    "units": 5,
-   "agree": 5,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 5,
+   "per": {
+    "quranenc": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "112": {
    "units": 4,
-   "agree": 4,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 4,
+   "per": {
+    "quranenc": {
+     "agree": 4,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 4,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "113": {
    "units": 5,
-   "agree": 5,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 5,
+   "per": {
+    "quranenc": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 5,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   },
   "114": {
    "units": 6,
-   "agree": 6,
-   "differs": 0,
-   "absent": 0,
-   "spelling": 0
+   "all": 6,
+   "per": {
+    "quranenc": {
+     "agree": 6,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    },
+    "quranpedia": {
+     "agree": 6,
+     "differs": 0,
+     "absent": 0,
+     "spelling": 0
+    }
+   }
   }
  },
  "shard": "sura",

@@ -37,3 +37,51 @@ alef, alef written as waw or yaa, the small waw, yaa and seen, the hamza's seat,
 same words); in 2 a word is written otherwise (52:37 with a small seen over the saad, 72:16 «وأن لو» written joined),
 listed in `agreement-differs.txt`. Tanzil's basmala at the head of a sura's first verse is noted and not counted.
 Only Tanzil's words are ever written out.
+
+**A third copy:** Quranpedia.net's «مصحف حفص» (the Madina print's text, Uthmani script), from its data dump
+`mushafs-1.json.gz` (dumps of 2026-12-01, the file's license block 2026-12-06; sha256 in
+`data/sources/quranpedia.json`), kept in `data/cache/quranpedia/` and never shown. `tools/quran-agreement.ts` reads
+it against Tanzil the same way: 6,235 of 6,236 verses agree (609 in Uthmani spelling); 72:16 «وأن لو» is written
+apart there too. All three copies agree on 6,234 verses. Its lineage is its own (Quranpedia's digitisation of the
+Madina print), not a copy of Tanzil's file.
+
+**Held:** the King Fahd Complex's digital text (dm.qurancomplex.gov.sa now leads to the trial launch of
+qurancomplex.gov.sa, which offers only the fonts, with no text download or terms to read) and the Quran Foundation's
+QPC text (its terms forbid redistributing the data). See docs/SOURCES-REVIEW.md.
+
+**Classical tafsirs:** `node tools/tafsir-classical.ts` reads 13 books (12 published, Ibn Juzayy held) from Quranpedia's dumps (pinned in
+`data/sources/quranpedia.json`, read from `data/cache/quranpedia/`) and writes `apps/site/public/data/tafsir/<key>/`.
+Quranpedia files each book by printed page under the verses it treats; the program does not take that as proof. It
+reads the book in order and cuts it only where the book quotes a verse (marked quotes first: ﴿…﴾, {…}, (…) after
+«قوله تعالى»; the verse's words matched against Tanzil after folding), so each piece starts at its verse's quote
+and runs to the next quoted verse. A verse the book does not quote gets nothing. The text is the book's own; only
+tags are read (lines, verse rows).
+
+Proof, strongest first: a heading quote (﴿…﴾ or Quranpedia's verse mark opening its line, or after «قوله تعالى»);
+another marked quote that opens with the verse's first word (a book quoting a few words at a time, like al-Jalalayn,
+is followed quote by quote); the whole verse in running text followed by its own number «(١٠)»; six opening words at
+the start of a line. A quote followed by a citation («[المجادلة: ١٤]») is never proof, a verse of one or two words
+(«الم») only when quoted alone, and a sura's first verse may be quoted after the basmala. Verses quoted together share
+one piece (`aya`–`to`). Where a dump holds a second, page-less copy beside the paged print (al-Shawkani, Ibn
+Kathir, al-Qurtubi), only the print is read. Coverage (verses placed of 6,236; proved by heading / quote / number /
+words), dumps of 2026-12-01, run 2026-12-09:
+
+| key | work | editor; publisher | placed | proof |
+| --- | --- | --- | --- | --- |
+| tabari | جامع البيان عن تأويل آي القرآن (الطبري) | أحمد شاكر; مؤسسة الرسالة | 5,999 (96.2%) | 3993 / 2003 / 1 / 2 |
+| ibnkathir | تفسير القرآن العظيم (ابن كثير) | سامي سلامة; دار طيبة للنشر والتوزيع | 5,981 (95.9%) | 4046 / 1928 / 7 / 0 |
+| baghawi | معالم التنزيل (البغوي) | محمد عبد الله النمر; دار طيبة للنشر والتوزيع | 6,128 (98.3%) | 3884 / 2243 / 1 / 0 |
+| qurtubi | الجامع لأحكام القرآن (القرطبي) | أحمد البردوني; دار الكتب المصرية - القاهرة | 4,797 (76.9%) | 0 / 2760 / 2030 / 7 |
+| ibnatiyya | المحرر الوجيز في تفسير الكتاب العزيز (ابن عطية) | عبد السلام عبد الشافي محمد; دار الكتب العلمية - بيروت | 6,213 (99.6%) | 0 / 0 / 6203 / 10 |
+| zamakhshari | الكشاف عن حقائق غوامض التنزيل (الزمخشري) | —; دار الكتاب العربي - بيروت | 6,139 (98.4%) | 0 / 82 / 6050 / 7 |
+| nasafi | مدارك التنزيل وحقائق التأويل (النسفي) | —; دار الكلم الطيب، بيروت | 6,225 (99.8%) | 5825 / 366 / 34 / 0 |
+| jalalayn | تفسير الجلالين (جلال الدين المحلي وجلال الدين السيوطي) | —; دار الحديث - القاهرة | 6,146 (98.6%) | 35 / 6110 / 0 / 1 |
+| abussuud | إرشاد العقل السليم إلى مزايا الكتاب الكريم (أبو السعود) | —; دار إحياء التراث العربي - بيروت | 5,351 (85.8%) | 281 / 5046 / 0 / 24 |
+| shawkani | فتح القدير (الشوكاني) | —; دار ابن كثير، دار الكلم الطيب - دمشق، بيروت | 6,195 (99.3%) | 0 / 0 / 6193 / 2 |
+| saadi | تيسير الكريم الرحمن في تفسير كلام المنان (عبد الرحمن بن ناصر السعدي) | عبد الرحمن بن معلا اللويحق; مؤسسة الرسالة | 5,802 (93.0%) | 2421 / 3381 / 0 / 0 |
+| shinqiti | أضواء البيان في إيضاح القرآن بالقرآن (محمد الأمين الشنقيطي) | —; — | 2,834 (45.4%) | 1990 / 842 / 0 / 2 |
+
+**Held:** Ibn Juzayy's «التسهيل» (its print quotes the verses inline, without marks or numbers: 452 verses, 7%, can be
+proved). Al-Shinqiti's «أضواء البيان» treats only some verses by design. al-Sa'di and al-Shinqiti are listed with the
+contemporary tafsirs on the page. Long pieces sit in part files (`<sura>-<n>.json`, about 1 MB) that the page loads
+only when a reader opens the piece; the sura file has the first words.

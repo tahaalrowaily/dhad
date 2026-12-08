@@ -93,6 +93,10 @@ if (cmd === "fetch") {
     console.error(`${k}: ${by.size} suras`);
   }
   mkdirSync(base, { recursive: true });
+  // Keep the other tafsirs' lines (the classical works, written by tools/tafsir-classical.ts) after QuranEnc's.
+  const old = existsSync(`${base}/index.json`) ? JSON.parse(readFileSync(`${base}/index.json`, "utf8")) : [];
+  for (const e of index) e.group = "modern";
+  for (const e of old) if (!(e.key in TAFSIRS)) index.push(e);
   writeFileSync(`${base}/index.json`, JSON.stringify(index, null, 1) + "\n");
 } else if (import.meta.main) {
   console.log("Use: fetch [key] | sql [key] | site [key|all]");

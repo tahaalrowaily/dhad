@@ -32,10 +32,15 @@ the better it is preserved and the more it can be trusted («the more the better
 | Kind | Source | Licence | Use |
 | --- | --- | --- | --- |
 | Quran | Tanzil (in use) | CC BY 3.0, verbatim | base text |
-| Quran | King Fahd Complex digital text (dm.qurancomplex.gov.sa) | offered to developers; terms to read | a second verified text, after reading the terms |
+| Quran | QuranEnc's Uthmani text (in use, 2026-12-08) | partner's terms | compared with Tanzil, never shown |
+| Quran | Quranpedia «مصحف حفص», Madina print (in use, 2026-12-08; dumps of 2026-12-01) | free use; a republished dataset credits Quranpedia.net and its version | compared with Tanzil, never shown |
+| Quran | King Fahd Complex digital text (dm.qurancomplex.gov.sa) | **waiting**: on 2026-12-08 the address leads to the new qurancomplex.gov.sa, a trial launch ("some services soon") that offers only the fonts: no text download and no terms to read | ask the Complex, or read again when the developer services are back |
+| Quran | Quran Foundation (QPC text via api.quran.foundation) | **held**: its developer terms forbid redistributing the content or raw data, and every call needs a client id and token | not usable for open data |
 | Quran parsing | Quranic Arabic Corpus | GPL, research and non-commercial use, cite | a reference for the parsing tasks |
-| Tafsir | QuranEnc: «المختصر» (in use), **al-Sa'di** (`arabic_saadi`) | partner's terms | a second tafsir now |
-| Tafsir | classical tafsirs in OpenITI (al-Tabari, Ibn Kathir, al-Baghawi, al-Qurtubi) | CC BY-NC-SA | where they can be placed by aya |
+| Tafsir | QuranEnc: «المختصر», «الميسر», «النفحات المكية», «بيان المعاني», «معاني الكلمات» (in use); al-Sa'di is not in its API (now from Quranpedia) | partner's terms | in use |
+| Tafsir | 12 books from Quranpedia's dumps (in use, 2026-12-09): al-Tabari, Ibn Kathir, al-Baghawi, al-Qurtubi, Ibn Atiyya, al-Zamakhshari, al-Nasafi, al-Jalalayn, Abu al-Su'ud, al-Shawkani, al-Sa'di, al-Shinqiti | free use; credit Quranpedia.net and the dump version | placed verse by verse where the book quotes the verse (tools/tafsir-classical.ts); coverage in data/quran/README.md |
+| Tafsir | Ibn Juzayy's «التسهيل» (Quranpedia) | same | **held**: quotes verses inline without marks or numbers, 7% provable |
+| Tafsir | the same works in OpenITI | CC BY-NC-SA | a second print of each to read against Quranpedia's |
 | Hadith | Sultaniyya (built), 27 OpenITI versions, HadeethEnc (in use) | public domain / CC BY-NC-SA / partner | add |
 | Hadith | Islam Ware nine books, sunnah.com | permission needed | ask |
 | Dictionaries | 17 other OpenITI versions; Lisan and Taj prints on archive.org | CC BY-NC-SA / public domain | add |

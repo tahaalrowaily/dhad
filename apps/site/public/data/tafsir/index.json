@@ -6,7 +6,8 @@
   "site": "موسوعة القرآن الكريم (QuranEnc.com)",
   "url": "https://quranenc.com/ar/browse/arabic_mokhtasar",
   "fetched": "2026-12-06",
-  "db": true
+  "db": true,
+  "group": "modern"
  },
  {
   "key": "arabic_moyassar",
@@ -15,7 +16,8 @@
   "site": "موسوعة القرآن الكريم (QuranEnc.com)",
   "url": "https://quranenc.com/ar/browse/arabic_moyassar",
   "fetched": "2026-12-08",
-  "db": false
+  "db": false,
+  "group": "modern"
  },
  {
   "key": "arabic_nafahat",
@@ -24,7 +26,8 @@
   "site": "موسوعة القرآن الكريم (QuranEnc.com)",
   "url": "https://quranenc.com/ar/browse/arabic_nafahat",
   "fetched": "2026-12-08",
-  "db": false
+  "db": false,
+  "group": "modern"
  },
  {
   "key": "arabic_yaseer",
@@ -33,7 +36,8 @@
   "site": "موسوعة القرآن الكريم (QuranEnc.com)",
   "url": "https://quranenc.com/ar/browse/arabic_yaseer",
   "fetched": "2026-12-08",
-  "db": false
+  "db": false,
+  "group": "modern"
  },
  {
   "key": "arabic_seraj",
@@ -42,6 +46,428 @@
   "site": "موسوعة القرآن الكريم (QuranEnc.com)",
   "url": "https://quranenc.com/ar/browse/arabic_seraj",
   "fetched": "2026-12-08",
-  "db": false
+  "db": false,
+  "group": "modern"
+ },
+ {
+  "key": "tabari",
+  "name": "جامع البيان عن تأويل آي القرآن",
+  "by": "الطبري",
+  "died": "٣١٠",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": "أحمد شاكر",
+   "publisher": "مؤسسة الرسالة",
+   "year": null,
+   "edition": "الأولى، 1420 ه - 2000 م",
+   "vols": 24
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-4.json.gz",
+   "sha256": "ea7132febfe16c40247388ca37716aee05e1d320f6c470f70f784c2f2051b966",
+   "built": "2026-08-10T20:29:02+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 5999,
+  "units": 6236,
+  "proof": {
+   "heading": 3993,
+   "quote": 2003,
+   "numbered": 1,
+   "words": 2
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "ibnkathir",
+  "name": "تفسير القرآن العظيم",
+  "by": "ابن كثير",
+  "died": "٧٧٤",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": "سامي سلامة",
+   "publisher": "دار طيبة للنشر والتوزيع",
+   "year": "1420",
+   "edition": "الثانية",
+   "vols": 8
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-136.json.gz",
+   "sha256": "26749df050617a92fb12e871395dcf1228a475e008d29035d71e61f75ed4f230",
+   "built": "2026-08-10T20:28:56+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 5981,
+  "units": 6236,
+  "proof": {
+   "heading": 4046,
+   "quote": 1928,
+   "numbered": 7,
+   "words": 0
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "baghawi",
+  "name": "معالم التنزيل",
+  "by": "البغوي",
+  "died": "٥١٦",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": "محمد عبد الله النمر",
+   "publisher": "دار طيبة للنشر والتوزيع",
+   "year": "1417",
+   "edition": "الرابعة",
+   "vols": 8
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-2.json.gz",
+   "sha256": "cdf2680094d6f11a80388e6b5bd44053644c2c95f3e739662e1ddda6dc0a511c",
+   "built": "2026-08-10T20:28:27+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 6128,
+  "units": 6236,
+  "proof": {
+   "heading": 3884,
+   "quote": 2243,
+   "numbered": 1,
+   "words": 0
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "qurtubi",
+  "name": "الجامع لأحكام القرآن",
+  "by": "القرطبي",
+  "died": "٦٧١",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": "أحمد البردوني",
+   "publisher": "دار الكتب المصرية - القاهرة",
+   "year": "1384",
+   "edition": "الثانية",
+   "vols": 20
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-366.json.gz",
+   "sha256": "46b315b242c6255df66b4fcab7be015800b49e86f9afe57ed5584addef913014",
+   "built": "2026-11-28T01:01:56+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-11-28"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 4797,
+  "units": 6236,
+  "proof": {
+   "heading": 0,
+   "quote": 2760,
+   "numbered": 2030,
+   "words": 7
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "ibnatiyya",
+  "name": "المحرر الوجيز في تفسير الكتاب العزيز",
+  "by": "ابن عطية",
+  "died": "٥٤٢",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": "عبد السلام عبد الشافي محمد",
+   "publisher": "دار الكتب العلمية - بيروت",
+   "year": "1422 - 2001",
+   "edition": "الأولى",
+   "vols": 5
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-350.json.gz",
+   "sha256": "bf2bbd367bccd25fef0fb984c3ffc485024e15f1a188995e5527c0ad034e2a94",
+   "built": "2026-08-10T20:35:37+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 6213,
+  "units": 6236,
+  "proof": {
+   "heading": 0,
+   "quote": 0,
+   "numbered": 6203,
+   "words": 10
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "zamakhshari",
+  "name": "الكشاف عن حقائق غوامض التنزيل",
+  "by": "الزمخشري",
+  "died": "٥٣٨",
+  "note": "الزمخشري معتزلي، وفي تفسيره أقوال على مذهب المعتزلة يخالفه فيها أهل السنة.",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": null,
+   "publisher": "دار الكتاب العربي - بيروت",
+   "year": null,
+   "edition": "الثالثة - 1407 ه",
+   "vols": 4
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-346.json.gz",
+   "sha256": "d349a8bd871399e83affe58cbb36157741ce639c0a625633b357164bc81f5199",
+   "built": "2026-08-10T20:35:08+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 6139,
+  "units": 6236,
+  "proof": {
+   "heading": 0,
+   "quote": 82,
+   "numbered": 6050,
+   "words": 7
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "nasafi",
+  "name": "مدارك التنزيل وحقائق التأويل",
+  "by": "النسفي",
+  "died": "٧١٠",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": null,
+   "publisher": "دار الكلم الطيب، بيروت",
+   "year": "1419 - 1998",
+   "edition": "الأولى",
+   "vols": 3
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-26.json.gz",
+   "sha256": "c5be6f96b42cf6b68810cd88a7eb5d68c65612f04d5ef2a77d1a7ef89023e30b",
+   "built": "2026-08-10T20:28:48+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 6225,
+  "units": 6236,
+  "proof": {
+   "heading": 5825,
+   "quote": 366,
+   "numbered": 34,
+   "words": 0
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "jalalayn",
+  "name": "تفسير الجلالين",
+  "by": "جلال الدين المحلي وجلال الدين السيوطي",
+  "died": "٨٦٤ و٩١١",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": null,
+   "publisher": "دار الحديث - القاهرة",
+   "year": "1422 - 2001",
+   "edition": "الأولى",
+   "vols": 1
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-272.json.gz",
+   "sha256": "20be5cc194f0a53d3d7f48d51a21541a6fe68b36b299936876183f4f017af3e4",
+   "built": "2026-08-10T20:33:08+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 6146,
+  "units": 6236,
+  "proof": {
+   "heading": 35,
+   "quote": 6110,
+   "numbered": 0,
+   "words": 1
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "abussuud",
+  "name": "إرشاد العقل السليم إلى مزايا الكتاب الكريم",
+  "by": "أبو السعود",
+  "died": "٩٨٢",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": null,
+   "publisher": "دار إحياء التراث العربي - بيروت",
+   "year": null,
+   "edition": null,
+   "vols": 9
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-37.json.gz",
+   "sha256": "104a95ba927acb5d7103c3348a89373c66a251725ec98cb13da359544b602716",
+   "built": "2026-08-10T20:28:24+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 5351,
+  "units": 6236,
+  "proof": {
+   "heading": 281,
+   "quote": 5046,
+   "numbered": 0,
+   "words": 24
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "shawkani",
+  "name": "فتح القدير",
+  "by": "الشوكاني",
+  "died": "١٢٥٠",
+  "group": "classic",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": null,
+   "publisher": "دار ابن كثير، دار الكلم الطيب - دمشق، بيروت",
+   "year": "1414",
+   "edition": "الأولى",
+   "vols": 5
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-343.json.gz",
+   "sha256": "72a792c914db409b747af86ca2ea47c038b63bd14d71e80c7ce726c96c2008ba",
+   "built": "2026-08-10T20:36:18+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 6195,
+  "units": 6236,
+  "proof": {
+   "heading": 0,
+   "quote": 0,
+   "numbered": 6193,
+   "words": 2
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "saadi",
+  "name": "تيسير الكريم الرحمن في تفسير كلام المنان",
+  "by": "عبد الرحمن بن ناصر السعدي",
+  "died": "١٣٧٦",
+  "group": "modern",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": "عبد الرحمن بن معلا اللويحق",
+   "publisher": "مؤسسة الرسالة",
+   "year": null,
+   "edition": "الأولى 1420ه -2000 م",
+   "vols": 1
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-3.json.gz",
+   "sha256": "2d76f729e3b0671aa9c11c25fb3880942941c4af70ab331dac16766591428c34",
+   "built": "2026-08-10T20:28:26+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 5802,
+  "units": 6236,
+  "proof": {
+   "heading": 2421,
+   "quote": 3381,
+   "numbered": 0,
+   "words": 0
+  },
+  "read": "the paged print"
+ },
+ {
+  "key": "shinqiti",
+  "name": "أضواء البيان في إيضاح القرآن بالقرآن",
+  "by": "محمد الأمين الشنقيطي",
+  "died": "١٣٩٣",
+  "group": "modern",
+  "lineage": "Quranpedia",
+  "site": "الموسوعة القرآنية (Quranpedia.net)",
+  "url": "https://quranpedia.net",
+  "print": {
+   "editor": null,
+   "publisher": null,
+   "year": null,
+   "edition": null,
+   "vols": 1
+  },
+  "dump": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-27796.json.gz",
+   "sha256": "26253ed97c1963d88d204a3171ebcc860cdf12ba847ce0c7f242035864521545",
+   "built": "2026-08-10T20:37:45+00:00",
+   "manifest": "2026-12-01",
+   "license": "https://quranpedia.net/dumps/LICENSE.md",
+   "licenseVersion": "2026-08-10"
+  },
+  "program": "tafsir-classical-0.1.0",
+  "placed": 2834,
+  "units": 6236,
+  "proof": {
+   "heading": 1990,
+   "quote": 842,
+   "numbered": 0,
+   "words": 2
+  },
+  "read": "the dump as it is"
  }
 ]

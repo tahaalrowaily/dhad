@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>القرآن الكريم | ضاد</title>
-<meta name="description" content="القرآن الكريم في ضاد: نص المصحف من مشروع تنزيل كما هو، مقابَلاً بنص ثانٍ، وتفسير كل آية من خمسة كتب: المختصر والميسر والنفحات المكية وبيان المعاني ومعاني الكلمات.">
+<meta name="description" content="القرآن الكريم في ضاد: نص المصحف من مشروع تنزيل كما هو، مقابَلاً بنسختين أخريين، وتفسير كل آية من كتب التفسير المعاصرة والمتقدمة: الطبري وابن كثير والبغوي والقرطبي والسعدي والمختصر والميسر وغيرها.">
 <meta property="og:site_name" content="ضاد">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="القرآن الكريم">
-<meta property="og:description" content="نص المصحف من مشروع تنزيل كما هو، مقابَلاً بنص ثانٍ، وتفسير كل آية من خمسة كتب.">
+<meta property="og:description" content="نص المصحف من مشروع تنزيل كما هو، مقابَلاً بنسختين أخريين، وتفسير كل آية من كتب التفسير المعاصرة والمتقدمة.">
 <meta property="og:image" content="https://dhadproject.org/card/site.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,8 +52,15 @@
 .c-phead .row h1{margin:0}
 .suras-h{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 /* Which tafsir: one at a time, chosen once for every sura (kept in the browser). */
-.tfpick{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
-.tfpick>b{font-size:.86rem;color:var(--ink-2);font-weight:700;margin-inline-end:4px}
+.tfpick{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
+.tfg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tfg>b{font-size:.86rem;color:var(--ink-2);font-weight:700;margin-inline-end:4px}
+.tfx p,.tfc p{margin:0 0 8px}
+.tfpo{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px}
+.tfr{font-size:.82rem;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+.tfnote{font-size:.82rem;color:var(--ink-2);border-inline-start:3px solid var(--saffron);padding-inline-start:10px;margin:8px 0 0}
+.tfmore{font:inherit;font-size:.84rem;font-weight:600;background:none;border:0;padding:6px 0;min-height:36px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tfmore:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 .tfpick button{font:inherit;font-size:.86rem;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
 .tfpick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
 .tfpick button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
@@ -61,7 +68,7 @@
 #vbox:not(.show-tafsir)>.tfpick{display:none}
 .ev .tfpick,.ppane .tfpick{margin:0 0 10px}
 .ev .tfpick button,.ppane .tfpick button{font-size:.8rem;min-height:36px;padding:4px 12px}
-@media (max-width:640px){#vbox>.tfpick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}#vbox>.tfpick button{flex:none}}
+@media (max-width:640px){#vbox>.tfpick .tfg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}#vbox>.tfpick button,#vbox>.tfpick .tfg>b{flex:none}}
 .tfnone{margin:0;color:var(--ink-2);font-size:.9rem}
 /* The sura against a second copy of the mushaf's text (tools/quran-agreement.ts). */
 .qsrc .qs-l{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;line-height:1.8}
@@ -97,12 +104,13 @@
     if(!(s>=1&&s<=114)){
       // The list of suras: each a tile with its number, name and length.
       main.innerHTML='<header class="c-phead girih rv"><nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><span>القرآن الكريم</span></nav><div class="row"><h1>القرآن الكريم</h1>'+L.sealLine(1,0,"std","النص المعتمد","تنزيل، كما هو حرفاً بحرف","ev-q")+'</div>'+
-        '<p class="lead" style="max-width:52em;line-height:1.9">نص المصحف من مشروع تنزيل كما هو، لا يكتب الوكلاء منه حرفاً. يعمل الوكلاء حول النص: يعربون كلماته فيفحص البرنامج كل إعراب، ويربطون غريبه بالمعاجم. وتفسير كل آية من خمسة كتب تختار بينها، منقولة بنصها من موسوعة القرآن الكريم، شريك ضاد. وقوبل النص كله بنص المصحف في الموسوعة حرفاً بحرف.</p><p class="qall" hidden></p></header>'+
+        '<p class="lead" style="max-width:52em;line-height:1.9">نص المصحف من مشروع تنزيل كما هو، لا يكتب الوكلاء منه حرفاً. يعمل الوكلاء حول النص: يعربون كلماته فيفحص البرنامج كل إعراب، ويربطون غريبه بالمعاجم. وتفسير كل آية من كتب تختار بينها، منقولة بنصها: التفاسير المعاصرة من موسوعة القرآن الكريم، شريك ضاد، وتفاسير المتقدمين كالطبري وابن كثير والقرطبي من الموسوعة القرآنية، لا يوضع منها نص تحت آية إلا حيث يقتبس الكتاب كلماتها.</p><p class="qall" hidden></p></header>'+
         '<div class="m-gap"></div><div class="suras rv">'+suras.map(function(x){return '<a class="sura" href="/quran.html?s='+x.n+'"><span class="sn">'+ar(x.n)+'</span><b>'+esc(x.name)+'</b><span class="sv">'+dhadCount(x.verses,['آية واحدة','آيتان','آيات','آية'])+'</span><i style="--w:'+Math.max(2,Math.round(x.verses/286*100))+'%" aria-hidden="true"></i></a>';}).join("")+'</div>';
       // The whole text against the second copy, in one line.
       fetch("/data/agreement/quran-all/index.json").then(function(r){return r.ok?r.json():null;}).then(function(A){
-        var p=main.querySelector(".qall");if(!A||!p)return;var c=A.counts,AY=["آية واحدة","آيتان","آيات","آية"];
-        p.innerHTML=I("check")+" تتفق "+dhadCount(c.agree,AY)+" من "+ar(c.units)+" مع نص المصحف في موسوعة القرآن الكريم"+(c.spelling?"، منها "+dhadCount(c.spelling,AY)+" بالكلمات نفسها مكتوبةً بالرسم العثماني":"")+(c.differs?"، و"+dhadCount(c.differs,AY)+" تختلف فيها كتابة كلمة، تراها في سورتها":"")+".";
+        var p=main.querySelector(".qall");if(!A||!p||!A.sources)return;var c=A.counts,AY=["آية واحدة","آيتان","آيات","آية"];
+        var n=A.sources.length,many=n===2?"نسختين أخريين":ar(n)+" نسخ أخرى";
+        p.innerHTML=I("check")+" قابل البرنامج نص تنزيل ب"+many+" من نص المصحف: "+A.sources.map(function(x){return esc(x.label);}).join("، و")+". اتفقت كلها في "+dhadCount(c.all,AY)+" من "+ar(c.units)+(c.units-c.all?"، وتختلف كتابة كلمة في الباقي ("+dhadCount(c.units-c.all,AY)+")، تراه في سورته":"")+".";
         p.hidden=false;
       }).catch(function(){});
       srcDrawer(null);dhadLook(main);return;
@@ -117,7 +125,8 @@
     var loadTf=function(k){
       if(TF[k])return TF[k];
       return TF[k]=fetch("/data/tafsir/"+k+"/"+s+".json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(f){
-        var by={};f.verses.forEach(function(x){if(x.text&&x.text.trim())by[x.aya]=[{text:x.text,footnotes:x.footnotes||null}];});
+        // A classical book's piece may treat several verses together (aya to to): it is shown under each of them.
+        var by={};f.verses.forEach(function(x){if(!((x.text||"").trim()||x.head))return;var e={text:x.text||null,head:x.head||null,p:x.p||0,footnotes:x.footnotes||null,pg:x.pg||null,from:x.aya,to:x.to||x.aya};for(var a=e.from;a<=e.to;a++)(by[a]=by[a]||[]).push(e);});
         return {meta:f,by:by};
       });
     };
@@ -133,14 +142,21 @@
       var ld=main.querySelector(".empty.loading");if(ld)ld.remove();
       var tf0=(d.tafsirs||[])[0],V={};d.verses.forEach(function(v){V[v.n]=v;});
       // The tafsirs offered: the database's first (served with the verses), then the static ones in the index's order.
-      var TFS=[{key:"arabic_mokhtasar",name:tf0?tf0.name:"المختصر في تفسير القرآن الكريم",short:"المختصر"}].concat(TFI.filter(function(t){return !t.db;}).map(function(t){return {key:t.key,name:t.name,short:{arabic_moyassar:"الميسر",arabic_nafahat:"النفحات المكية",arabic_yaseer:"بيان المعاني",arabic_seraj:"معاني الكلمات"}[t.key]||t.name};}));
+      var SHORT={arabic_moyassar:"الميسر",arabic_nafahat:"النفحات المكية",arabic_yaseer:"بيان المعاني",arabic_seraj:"معاني الكلمات",tabari:"الطبري",ibnkathir:"ابن كثير",baghawi:"البغوي",qurtubi:"القرطبي",ibnatiyya:"ابن عطية",zamakhshari:"الزمخشري",ibnjuzayy:"ابن جزي",nasafi:"النسفي",jalalayn:"الجلالين",abussuud:"أبو السعود",shawkani:"الشوكاني",saadi:"السعدي",shinqiti:"الشنقيطي"};
+      var TFS=[{key:"arabic_mokhtasar",name:tf0?tf0.name:"المختصر في تفسير القرآن الكريم",short:"المختصر",group:"modern"}].concat(TFI.filter(function(t){return !t.db;}).map(function(t){return {key:t.key,name:t.name,short:SHORT[t.key]||t.name,group:t.group==="classic"?"classic":"modern"};}));
+      // The index line of the chosen tafsir; a Quranpedia book (placed by the program) is shown and credited its own way.
+      var line=function(){return TFI.filter(function(t){return t.key===cur;})[0]||{};};
+      var isQP=function(){return line().lineage==="Quranpedia";};
       var meta=function(){
         if(cur==="arabic_mokhtasar")return tf0?{name:tf0.name,by:tf0.by,site:tf0.site,url:tf0.url,fetched:tf0.fetched}:{name:"المختصر في تفسير القرآن الكريم",by:"",site:"موسوعة القرآن الكريم (QuranEnc.com)",url:"https://quranenc.com/ar/browse/arabic_mokhtasar/"+s,fetched:null};
-        var x=TF[cur]&&TF[cur].meta;return x||{name:"",by:"",site:"",url:"",fetched:null};
+        var x=TF[cur]&&TF[cur].meta;return x?Object.assign({},line(),x,{name:line().name||x.name}):{name:"",by:"",site:"",url:"",fetched:null};
       };
       var tfOf=function(v){return cur==="arabic_mokhtasar"?v.tafsir||null:(TF[cur]&&TF[cur].by?TF[cur].by[v.n]||null:null);};
       var nT=d.verses.filter(function(v){return tfOf(v);}).length;
-      var picker=function(){return '<div class="tfpick" role="group" aria-label="اختر التفسير"><b>التفسير:</b>'+TFS.map(function(t){return '<button type="button" data-tf="'+t.key+'" aria-pressed="'+(t.key===cur)+'" title="'+esc(t.name)+'">'+esc(t.short)+'</button>';}).join("")+'</div>';};
+      var picker=function(){
+        var row=function(gk,label){var l=TFS.filter(function(t){return t.group===gk;});return l.length?'<div class="tfg" role="group" aria-label="'+label+'"><b>'+label+':</b>'+l.map(function(t){return '<button type="button" data-tf="'+t.key+'" aria-pressed="'+(t.key===cur)+'" title="'+esc(t.name)+'">'+esc(t.short)+'</button>';}).join("")+'</div>':"";};
+        return '<div class="tfpick" role="group" aria-label="اختر التفسير">'+row("modern","تفاسير معاصرة")+row("classic","تفاسير المتقدمين")+'</div>';
+      };
       var g=d.groups||[],irabDone=g.filter(function(x){return x.irab.status==="done";}).length,glossDone=g.filter(function(x){return x.gloss.status==="done";}).length;
       var cite="القرآن الكريم، سورة "+me.name+" (نص مشروع تنزيل)";
       var P=dhadParts;
@@ -149,8 +165,24 @@
       // The chosen tafsir of a verse exactly as the partner gives it, with its book's name and where it comes from.
       function tafsirHtml(v,full){
         var t=tfOf(v),m=meta();
-        if(!t)return '<p class="tfnone">'+(cur==="arabic_seraj"?"لا كلمات مشروحة في هذه الآية في «"+esc(m.name)+"».":"لا تفسير لهذه الآية في «"+esc(m.name)+"».")+'</p>';
+        if(!t)return '<p class="tfnone">'+(cur==="arabic_seraj"?"لا كلمات مشروحة في هذه الآية في «"+esc(m.name)+"».":isQP()?"لم يجد البرنامج في «"+esc(m.name)+"» موضعاً يقتبس فيه هذه الآية، فلا يوضع منه شيء تحتها.":"لا تفسير لهذه الآية في «"+esc(m.name)+"».")+'</p>';
+        if(isQP())return t.map(function(x){return qpText(x,full,v.n);}).join("")+qpCredit(m,full,t[0]);
         return t.map(function(x){return '<p style="margin:0 0 6px">'+esc(x.text)+'</p>'+(full&&x.footnotes?'<p class="fn">'+esc(x.footnotes)+'</p>':'');}).join("")+'<div class="credit">'+QE+'<span>«'+esc(m.name)+'»'+(m.by?'، '+esc(m.by):'')+'، منقولاً بنصه من موسوعة القرآن الكريم'+(full&&m.url?'، <a href="'+esc(m.url)+'" rel="noopener">'+esc(m.site)+'</a>':'')+'</span></div>';
+      }
+      // A classical book's piece: its lines as the book has them (a verse of poetry as its two halves); under the line,
+      // its first words only, with a button to the whole piece.
+      function qpText(x,full,n){
+        var r=x.from!==x.to?'<p class="tfr">تفسير الآيات '+ar(x.from)+'–'+ar(x.to)+'</p>':"";
+        // A long piece comes whole from its part file, fetched when the reader opens it (needFull).
+        if(!x.text||(!full&&x.text.length>420))return r+'<p style="margin:0 0 2px">'+esc(qpHead(x))+'…</p>'+(full?'<p class="tfnone">جارٍ تحميل التفسير كاملاً…</p>':'<button type="button" class="tfmore" data-sheet="sh'+n+'">أكمل التفسير</button>');
+        return r+'<div class="tfc">'+x.text.split("\n").map(function(l){return l.indexOf("\t")>=0?'<p class="tfpo">'+l.split("\t").map(function(z){return '<span>'+esc(z)+'</span>';}).join("")+'</p>':'<p>'+esc(l)+'</p>';}).join("")+'</div>';
+      }
+      function qpHead(x){if(!x.text)return x.head||"";var f=x.text.replace(/[\n\t]+/g," "),c=f.lastIndexOf(" ",400);return f.slice(0,c>200?c:400);}
+      function qpCredit(m,full,x){
+        var p=m.print||{},pg=x&&x.pg?x.pg.split("/"):null;
+        return '<div class="credit"><span>«'+esc(m.name)+'»، '+esc(m.by)+(m.died?' (ت '+esc(m.died)+'هـ)':'')+
+          (full?(p.editor?'، تحقيق '+esc(p.editor):'')+(p.publisher?'، '+esc(p.publisher):'')+(p.edition?'، الطبعة '+esc(p.edition):'')+(p.year?'، '+esc(p.year):'')+(pg?'، '+(pg[0]&&(p.vols>1||pg[0]!=="1")?'الجزء '+ar(+pg[0])+' ':'')+'الصفحة '+ar(+pg[1]):''):'')+
+          '، من <a href="https://quranpedia.net" rel="noopener">الموسوعة القرآنية</a></span></div>'+(m.note?'<p class="tfnote">'+esc(m.note)+'</p>':'');
       }
       function glossHtml(v,full){return v.glosses?(full?'<div class="wm">'+v.glosses.map(function(x){return '<div><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':'<div class="gl">'+v.glosses.map(function(x){return '<span><b>'+esc(x.word)+'</b>: '+esc(x.explain)+'</span>';}).join("")+'</div>'):"";}
       // The hard words of a verse are marked on the verse itself: a card on hover or tap gives the meaning and the
@@ -204,39 +236,54 @@
       var qbox=document.createElement("section");qbox.className="m-card vsrc qsrc rv";qbox.hidden=true;qbox.setAttribute("aria-label","النص في المصادر");main.insertBefore(qbox,wk);
       var AY=['آية واحدة','آيتان','آيات','آية'];
       Promise.all([fetch("/data/agreement/quran-all/index.json").then(function(r){if(!r.ok)throw r.status;return r.json();}),fetch("/data/agreement/quran-all/"+s+".json").then(function(r){if(!r.ok)throw r.status;return r.json();})]).then(function(R){
-        QI=R[0];Q=R[1];var src=QI.sources[0],c=QI.suras[s];if(!c)return;
-        var dif=[],edge=false;
-        Object.keys(Q).forEach(function(id){var u=Q[id],n=+id.split("/")[2];if(u.e&&u.e[src.id])edge=true;if(u.s[src.id]==="d")dif.push([n,(u.d&&u.d[src.id])||[]]);});
-        var same=c.agree-(c.spelling||0);
+        QI=R[0];Q=R[1];var c=QI.suras[s];if(!c||!c.per)return;
+        var edge=false,dif=[];
+        Object.keys(Q).forEach(function(id){var u=Q[id],n=+id.split("/")[2];QI.sources.forEach(function(src){if(u.e&&u.e[src.id])edge=true;if(u.s[src.id]==="d")dif.push([n,src,(u.d&&u.d[src.id])||[]]);});});
+        dif.sort(function(a,b){return a[0]-b[0];});
+        // The same words differing in both copies make one line, not two.
+        var g=[];dif.forEach(function(x){var k=x[0]+"|"+x[2].map(function(w){return w[0];}).join(" "),o=g.filter(function(y){return y.k===k;})[0];if(o)o.src.push(x[1]);else g.push({k:k,n:x[0],w:x[2],src:[x[1]]});});
+        dif=g.map(function(y){return [y.n,y.src.length===QI.sources.length&&QI.sources.length>1?{label:QI.sources.length===2?"النسختين الأخريين":"النسخ الأخرى كلها"}:{label:y.src.map(function(x){return x.label;}).join(" و")},y.w];});
+        // One line for each copy: its name, then how much of the sura it gives letter for letter.
+        var lines=QI.sources.map(function(src){
+          var p=c.per[src.id]||{agree:0,absent:c.units,spelling:0},same=p.agree-(p.spelling||0);
+          return '<p class="qs-l '+(p.agree===c.units?"ok":"dif")+'">'+I(p.agree===c.units?"check":"fork")+'<span><b>'+esc(src.label)+'</b>: '+
+            (p.agree===c.units?"تتفق آيات السورة كلها":"تتفق "+dhadCount(p.agree,AY)+" من "+ar(c.units))+
+            (p.spelling?"، "+(same?dhadCount(same,AY)+" حرفاً بحرف، و":"")+dhadCount(p.spelling,AY)+" بالكلمات نفسها مكتوبةً بالرسم العثماني":" حرفاً بحرف")+
+            (p.absent?"، ولم يجد البرنامج فيه "+dhadCount(p.absent,AY):"")+'.</span></p>';
+        });
         qbox.innerHTML='<div class="m-eyebrow">'+I("print")+' النص في المصادر</div>'+
-          '<p style="margin:8px 0 0">قابل البرنامج نص السورة بنص المصحف في <b>موسوعة القرآن الكريم (QuranEnc.com)</b>، وهو بالرسم العثماني، آيةً آية.</p>'+
-          (c.agree?'<p class="qs-l ok">'+I("check")+'<span>'+(c.agree===c.units?"تتفق آيات السورة كلها":"تتفق "+dhadCount(c.agree,AY)+" من "+ar(c.units))+(c.spelling?": "+(same?dhadCount(same,AY)+" حرفاً بحرف، و":"")+dhadCount(c.spelling,AY)+" بالكلمات نفسها مكتوبةً بالرسم العثماني":" حرفاً بحرف")+'.</span></p>':'')+
-          dif.map(function(x){return '<p class="qs-l dif">'+I("fork")+'<span>الآية '+ar(x[0])+': تختلف كتابة '+x[1].map(function(w){return '<span class="qs-w">«'+esc(w[0])+'»</span>';}).join(" و")+' في المصدر الآخر عن كتابتها في تنزيل.</span></p>';}).join("")+
-          (c.absent?'<p class="qs-l no">'+I("search")+'<span>'+dhadCount(c.absent,AY)+' لم يجدها البرنامج في المصدر الآخر.</span></p>':'')+
-          (edge?'<p class="qs-note">تبدأ الآية الأولى عند تنزيل بالبسملة، والمصدر الآخر يضعها قبل السورة، فلم تُقابَل.</p>':'')+
+          '<p style="margin:8px 0 0">قابل البرنامج نص السورة في تنزيل بنسختين أخريين من نص المصحف بالرسم العثماني، آيةً آية'+(c.all===c.units?'، فاتفقت الثلاث في آيات السورة كلها':'')+'.</p>'+
+          lines.join("")+
+          dif.map(function(x){return '<p class="qs-l dif">'+I("fork")+'<span>الآية '+ar(x[0])+': تختلف كتابة '+x[2].map(function(w){return '<span class="qs-w">«'+esc(w[0])+'»</span>';}).join(" و")+' في '+esc(x[1].label)+' عن كتابتها في تنزيل.</span></p>';}).join("")+
+          (edge?'<p class="qs-note">تبدأ الآية الأولى عند تنزيل بالبسملة، والنسختان الأخريان تضعانها قبل السورة، فلم تُقابَل.</p>':'')+
           '<p class="qs-note">قابل البرنامج الحروف وحدها بعد حذف الحركات وعلامات الوقف، وعدّ الألف الصغيرة والواو والياء الصغيرتين والهمزة على كراسيها رسماً لا اختلافاً. لا يُعرض هنا إلا نص تنزيل.</p>';
         qbox.hidden=false;dhadLook(qbox);
       }).catch(function(){qbox.remove();});
       var qline=function(n){
-        var u=Q["quran/"+s+"/"+n],src=QI&&QI.sources[0];if(!u||!src)return "";
-        var st=u.s[src.id],r=u.r&&u.r[src.id];
-        return '<h5>'+I("print")+' النص في المصادر</h5><p class="m-small" style="margin:0">'+(st==="a"?(r?"الكلمات نفسها في نص المصحف في موسوعة القرآن الكريم، مكتوبةً بالرسم العثماني.":"يتفق حرفاً بحرف مع نص المصحف في موسوعة القرآن الكريم."):st==="d"?"تختلف كتابة "+((u.d&&u.d[src.id])||[]).map(function(w){return "«"+esc(w[0])+"»";}).join(" و")+" في نص المصحف في موسوعة القرآن الكريم عن كتابتها في تنزيل.":"لم يجدها البرنامج في نص المصحف في موسوعة القرآن الكريم.")+'</p>';
+        var u=Q["quran/"+s+"/"+n];if(!u||!QI)return "";
+        // One sentence per result; copies with the same result share it.
+        var by=[];QI.sources.forEach(function(src){
+          var st=u.s[src.id],r=u.r&&u.r[src.id];
+          var t=st==="a"?(r?"الكلمات نفسها في @، مكتوبةً بالرسم العثماني.":"يتفق حرفاً بحرف مع @."):st==="d"?"تختلف كتابة "+((u.d&&u.d[src.id])||[]).map(function(w){return "«"+esc(w[0])+"»";}).join(" و")+" في @ عن كتابتها في تنزيل.":"لم يجدها البرنامج في @.";
+          var o=by.filter(function(x){return x.t===t;})[0];if(o)o.n.push(esc(src.label));else by.push({t:t,n:[esc(src.label)]});
+        });
+        return '<h5>'+I("print")+' النص في المصادر</h5>'+by.map(function(x){return '<p class="m-small" style="margin:0 0 4px">'+x.t.replace("@",x.n.join(" و"))+'</p>';}).join("");
       };
 
       // A verse: the chosen tafsir as the partner gives it, in a popover; the whole of what is known about it, in a drawer.
       var pop=L.pop("pop-a");pop.classList.add("tf");
       pop._fill=function(t){
         var v=V[+t.dataset.a];if(!v)return;
-        var tf=tfOf(v),m=meta(),tx=tf?tf.map(function(x){return esc(x.text);}).join("<br><br>"):"";
+        var tf=tfOf(v),m=meta(),tx=tf?tf.map(function(x){return x.text&&(!isQP()||x.text.length<=420)?esc(x.text).replace(/\n/g,"<br>"):esc(qpHead(x))+"…";}).join("<br><br>"):"";
         pop.innerHTML='<h4>'+I("book")+' الآية '+ar(v.n)+'</h4>'+(tx?'<p class="tx">'+tx+'</p><p class="by">'+esc(m.name+(m.by?"، "+m.by:""))+'</p>':'<p class="m-muted m-small">لا تفسير لهذه الآية في «'+esc(m.name)+'».</p>')+
-          '<div class="acts"><button type="button" data-ev="ev-a" data-v="'+v.n+'">'+(v.irab||v.glosses?"إعرابها وغريبها":"كل ما عن الآية")+'</button><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">في تنزيل</a>'+(m.url?'<a href="'+esc(m.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</div>';
+          '<div class="acts"><button type="button" data-ev="ev-a" data-v="'+v.n+'">'+(v.irab||v.glosses?"إعرابها وغريبها":"كل ما عن الآية")+'</button><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">في تنزيل</a>'+(m.url?'<a href="'+esc(m.url)+'" rel="noopener">'+(isQP()?"في الموسوعة القرآنية":"في موسوعة القرآن الكريم")+'</a>':'')+'</div>';
       };
       var openV=function(v){
         var grp=g.find(function(x){return x.first<=v.n&&v.n<=x.last;});
         var none=function(what,k){var t=grp&&grp[k]&&grp[k].status!=="done"?grp[k].id:null;return '<p class="none">لم يُقبل '+what+' لهذه الآية بعد.'+(t?'<br><button type="button" class="give" data-cmd="'+esc(dhadCmd.task(t))+'">'+I("agent")+' أعطها وكيلك</button>':'')+'</p>';};
-        var tf=tfOf(v),m=meta();
+        var tf=tfOf(v),m=meta();needFull(v.n);
         var body='<p class="vt">'+esc(v.text)+' <span class="ayn">'+ar(v.n)+'</span></p>'+
-          '<h5>'+I("book")+' التفسير</h5>'+picker()+(tf?'<div class="tfx">'+tf.map(function(x){return '<p>'+esc(x.text)+'</p>'+(x.footnotes?'<p class="fn">'+esc(x.footnotes)+'</p>':'');}).join("")+'</div><p class="m-small m-muted">من «'+esc(m.name)+'»'+(m.by?' ('+esc(m.by)+')':'')+'، منقولاً بنصه من <a href="'+esc(m.url||"https://quranenc.com")+'" rel="noopener">'+esc(m.site||"موسوعة القرآن الكريم")+'</a>، شريك ضاد.</p>':'<p class="m-muted m-small">لا تفسير لهذه الآية في «'+esc(m.name)+'».</p>')+
+          '<h5>'+I("book")+' التفسير</h5>'+picker()+(tf&&isQP()?tf.map(function(x){return qpText(x,true,v.n);}).join("")+qpCredit(m,true,tf[0]):tf?'<div class="tfx">'+tf.map(function(x){return '<p>'+esc(x.text)+'</p>'+(x.footnotes?'<p class="fn">'+esc(x.footnotes)+'</p>':'');}).join("")+'</div><p class="m-small m-muted">من «'+esc(m.name)+'»'+(m.by?' ('+esc(m.by)+')':'')+'، منقولاً بنصه من <a href="'+esc(m.url||"https://quranenc.com")+'" rel="noopener">'+esc(m.site||"موسوعة القرآن الكريم")+'</a>، شريك ضاد.</p>':'<p class="m-muted m-small">لا تفسير لهذه الآية في «'+esc(m.name)+'».</p>')+
           '<h5>'+I("root")+' الإعراب</h5>'+(v.irab?dhadIrab(v.irab)+'<p class="m-small m-muted">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':none("إعراب","irab"))+
           '<h5>'+I("book")+' الغريب</h5>'+(v.glosses?'<div class="glist">'+v.glosses.map(function(x){return '<div class="g"><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':none("غريب","gloss"))+
           qline(v.n)+
@@ -245,6 +292,26 @@
         L.drawer("ev-a","سورة "+me.name+"، الآية "+ar(v.n),L.seal(1,0,"std",52),body);
       };
       var openN=0;
+      // The whole of a long classical piece: its part file, once, when its verse's sheet or drawer opens.
+      var PARTS={};
+      var loadPart=function(k,p){
+        var id=k+"/"+s+"-"+p;if(PARTS[id])return PARTS[id];
+        return PARTS[id]=fetch("/data/tafsir/"+id+".json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(f){
+          var by=TF[k]&&TF[k].by;if(!by)return;
+          f.verses.forEach(function(x){(by[x.aya]||[]).forEach(function(e){if(e.from===x.aya&&!e.text)e.text=x.text;});});
+        },function(e){delete PARTS[id];throw e;});
+      };
+      var needFull=function(n){
+        var v=V[n],t=v&&isQP()?tfOf(v):null;if(!t)return;
+        var miss=t.filter(function(e){return !e.text&&e.p;});if(!miss.length)return;
+        var k=cur;
+        Promise.all(miss.map(function(e){return loadPart(k,e.p);})).then(function(){
+          if(k!==cur)return;
+          var row=document.getElementById("v"+n),pn=row&&row.querySelector('.ppane[data-p="tafsir"]');if(pn)pn.innerHTML=picker()+tafsirHtml(v,true);
+          if(openN===n)openV(v);
+        }).catch(function(){window.dhadToast&&dhadToast("تعذّر تحميل التفسير كاملاً، حاول مرة أخرى");});
+      };
+      document.addEventListener("click",function(e){var b=e.target.closest("[data-sheet]"),cv=b&&b.closest(".cv");if(cv&&cv.dataset.n)needFull(+cv.dataset.n);});
       document.addEventListener("click",function(e){
         var b=e.target.closest('[data-ev="ev-a"][data-v]');if(!b)return;var v=V[+b.dataset.v];if(!v)return;openV(v);
       },true);
@@ -259,6 +326,7 @@
           var l=row.querySelector(".cv-l.l-tafsir");if(l)l.outerHTML=P.under("tafsir","التفسير",tafsirHtml(v,false),"");
           var pn=row.querySelector('.ppane[data-p="tafsir"]');if(pn)pn.innerHTML=picker()+tafsirHtml(v,true);
         });
+        var op=main.querySelector(".cv.open");if(op&&op.dataset.n)needFull(+op.dataset.n);
         // The drawer is only filled here; it opens on its own button, so a closed one stays closed.
         if(openN&&V[openN])openV(V[openN]);
       };
@@ -283,10 +351,12 @@
     L.drawer("ev-q","مصدر النص",L.seal(1,0,"std",52),
       '<p class="m-small m-muted">نص القرآن الكريم من مشروع تنزيل، منقولاً كما هو. لا يعمل عليه وكيل، ويُعرض حوله منفصلاً عنه: التفسير، والإعراب، والغريب.</p>'+
       '<h5>'+I("print")+' المصدر</h5><div class="srcs">'+L.src("digital","مشروع تنزيل","Tanzil Quran Text، رخصة المشاع الإبداعي مع شرط النقل دون تغيير. تبدأ الآية الأولى من كل سورة فيه بالبسملة.","","","https://tanzil.net")+
-        L.src("digital","نص المصحف في موسوعة القرآن الكريم","بالرسم العثماني، كما تعطيه موسوعة القرآن الكريم مع كل تفسير. يُقابَل به نص تنزيل ولا يُعرض.","","","https://quranenc.com")+'</div>'+
-      '<h5>'+I("book")+' التفسير</h5><div class="srcs">'+tfs.map(function(t){return L.src("quote",t.name,(t.by?esc(t.by)+"، ":"")+"من "+esc(t.site||"موسوعة القرآن الكريم (QuranEnc.com)")+day(t.fetched),"","",t.url||"https://quranenc.com");}).join("")+'</div>'+
+        L.src("digital","نص المصحف في موسوعة القرآن الكريم","بالرسم العثماني، كما تعطيه موسوعة القرآن الكريم مع كل تفسير. يُقابَل به نص تنزيل ولا يُعرض.","","","https://quranenc.com")+
+        L.src("digital","مصحف حفص في الموسوعة القرآنية","بالرسم العثماني، موافقاً لطبعة مجمع الملك فهد، من ملفات بيانات الموسوعة القرآنية. يُقابَل به نص تنزيل ولا يُعرض.","","","https://quranpedia.net")+'</div>'+
+      '<h5>'+I("book")+' التفسير</h5><div class="srcs">'+tfs.filter(function(t){return t.lineage!=="Quranpedia";}).map(function(t){return L.src("quote",t.name,(t.by?esc(t.by)+"، ":"")+"من "+esc(t.site||"موسوعة القرآن الكريم (QuranEnc.com)")+day(t.fetched),"","",t.url||"https://quranenc.com");}).join("")+'</div>'+
+      (tfs.some(function(t){return t.lineage==="Quranpedia";})?'<h5>'+I("book")+' كتب التفسير من الموسوعة القرآنية</h5><p class="m-small m-muted">من ملفات بيانات الموسوعة القرآنية (Quranpedia.net). يقرأ البرنامج الكتاب كله بترتيبه، ولا يضع نصاً تحت آية إلا حيث يقتبس الكتاب كلماتها، مقابَلةً بنص تنزيل؛ وما لم يقتبسه الكتاب لا يوضع.</p><div class="srcs">'+tfs.filter(function(t){return t.lineage==="Quranpedia";}).map(function(t){var p=t.print||{};return L.src("quote",t.name,esc(t.by)+(t.died?" (ت "+esc(t.died)+"هـ)":"")+(p.editor?"، تحقيق "+esc(p.editor):"")+(p.publisher?"، "+esc(p.publisher):"")+(p.edition?"، الطبعة "+esc(p.edition):"")+(p.year?"، "+esc(p.year):"")+". وُضع على "+ar(t.placed)+" آية من "+ar(t.units)+(t.dump&&t.dump.manifest?"، من نسخة البيانات "+esc(t.dump.manifest):""),"","","https://quranpedia.net");}).join("")+'</div>':'')+
       '<p style="margin-top:12px">'+QE+'</p>'+
-      '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,"النص كما في المصدر، لا يغيّره وكيل ولا برنامج"],[1,"قوبل النص بنص المصحف في موسوعة القرآن الكريم حرفاً بحرف"],[1,"الإعراب يفحصه برنامج النحو على حركات النص نفسه"],[1,"كل تفسير منقول بنصه، ومعه اسم كتابه ومصدره"]]));
+      '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,"النص كما في المصدر، لا يغيّره وكيل ولا برنامج"],[1,"قوبل النص بنسختين أخريين من نص المصحف حرفاً بحرف"],[1,"الإعراب يفحصه برنامج النحو على حركات النص نفسه"],[1,"كل تفسير منقول بنصه، ومعه اسم كتابه ومصدره"],[1,"لا يوضع نص من كتب المتقدمين تحت آية إلا حيث يقتبس الكتاب كلماتها"]]));
   }
 })();
 </script>

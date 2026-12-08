@@ -1,0 +1,135 @@
+{
+ "source": "Quranpedia.net (الموسوعة القرآنية), OsoulCenter",
+ "site": "https://quranpedia.net",
+ "manifest": {
+  "url": "https://quranpedia.net/dumps/manifest.json",
+  "version": "2026-12-01",
+  "generated": "2026-12-01T03:32:02+00:00"
+ },
+ "license": {
+  "url": "https://quranpedia.net/dumps/LICENSE.md",
+  "read": "2026-12-08",
+  "terms": "Free use in apps and sites. Republishing the data, in full or in part, as a downloadable dataset requires crediting Quranpedia.net with a link to https://quranpedia.net (and naming the dump version). Use the dumps, not the API, for bulk data. Books Quranpedia withdraws (removed_books in the manifest) must be deleted and no longer distributed."
+ },
+ "removedChecked": {
+  "at": "2026-12-08",
+  "note": "none of the books below is in the manifest's removed_books list"
+ },
+ "downloaded": "2026-12-08",
+ "used": {
+  "mushafs-1": {
+   "file": "https://quranpedia.net/dumps/mushafs-1.json.gz",
+   "title": "مصحف حفص",
+   "sha256": "6c41b289add39f52fe005bf17c40c5a920f492b86e233d64e91fdf006c12849d",
+   "bytes": 414978,
+   "built": "2026-12-01T03:31:18+00:00",
+   "use": "Quran text compared with Tanzil's (tools/quran-agreement.ts); kept in data/cache, never shown",
+   "manifestSha256": "bb655e2ebbc10e44a73274477caa88e64195aec82319bf6bfb1aabb23208f80c",
+   "note": "The file served on 2026-12-08 (its license block dated 2026-12-06) is newer than the manifest of 2026-12-01: same size, other hash. sha256 is the file used; manifestSha256 is what the manifest lists."
+  },
+  "tafsir-book-4": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-4.json.gz",
+   "title": "جامع البيان في تأويل آي القرآن",
+   "sha256": "ea7132febfe16c40247388ca37716aee05e1d320f6c470f70f784c2f2051b966",
+   "bytes": 10025398,
+   "built": "2026-08-10T20:29:02+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-136": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-136.json.gz",
+   "title": "تفسير القرآن العظيم",
+   "sha256": "26749df050617a92fb12e871395dcf1228a475e008d29035d71e61f75ed4f230",
+   "bytes": 8335420,
+   "built": "2026-08-10T20:28:56+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-2": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-2.json.gz",
+   "title": "معالم التنزيل",
+   "sha256": "cdf2680094d6f11a80388e6b5bd44053644c2c95f3e739662e1ddda6dc0a511c",
+   "bytes": 4558115,
+   "built": "2026-08-10T20:28:27+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-366": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-366.json.gz",
+   "title": "الجامع لأحكام القرآن",
+   "sha256": "46b315b242c6255df66b4fcab7be015800b49e86f9afe57ed5584addef913014",
+   "bytes": 12862403,
+   "built": "2026-11-28T01:01:56+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-350": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-350.json.gz",
+   "title": "المحرر الوجيز فى تفسير الكتاب العزيز",
+   "sha256": "bf2bbd367bccd25fef0fb984c3ffc485024e15f1a188995e5527c0ad034e2a94",
+   "bytes": 5202105,
+   "built": "2026-08-10T20:35:37+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-346": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-346.json.gz",
+   "title": "الكشاف عن حقائق التنزيل وعيون الأقاويل في وجوه التأويل",
+   "sha256": "d349a8bd871399e83affe58cbb36157741ce639c0a625633b357164bc81f5199",
+   "bytes": 4040927,
+   "built": "2026-08-10T20:35:08+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-345": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-345.json.gz",
+   "title": "التسهيل لعلوم التنزيل",
+   "sha256": "8142c361f0f324e51f107ecb72fd825c2e9647caf83756522ec61d41a36873a8",
+   "bytes": 1692155,
+   "built": "2026-08-10T20:34:55+00:00",
+   "use": "measured by tools/tafsir-classical.ts, not shown: held (its print quotes the verses inline, without marks or verse numbers; 452 of 6,236 verses can be proved, 2026-12-09)"
+  },
+  "tafsir-book-26": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-26.json.gz",
+   "title": "مدارك التنزيل وحقائق التأويل",
+   "sha256": "c5be6f96b42cf6b68810cd88a7eb5d68c65612f04d5ef2a77d1a7ef89023e30b",
+   "bytes": 1934575,
+   "built": "2026-08-10T20:28:48+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-272": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-272.json.gz",
+   "title": "تفسير الجلالين",
+   "sha256": "20be5cc194f0a53d3d7f48d51a21541a6fe68b36b299936876183f4f017af3e4",
+   "bytes": 857648,
+   "built": "2026-08-10T20:33:08+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-37": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-37.json.gz",
+   "title": "إرشاد العقل السليم إلى مزايا الكتاب الكريم",
+   "sha256": "104a95ba927acb5d7103c3348a89373c66a251725ec98cb13da359544b602716",
+   "bytes": 3482345,
+   "built": "2026-08-10T20:28:24+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-343": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-343.json.gz",
+   "title": "فتح القدير الجامع بين فني الرواية والدراية من علم التفسير",
+   "sha256": "72a792c914db409b747af86ca2ea47c038b63bd14d71e80c7ce726c96c2008ba",
+   "bytes": 9422355,
+   "built": "2026-08-10T20:36:18+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-3": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-3.json.gz",
+   "title": "تيسير الكريم الرحمن",
+   "sha256": "2d76f729e3b0671aa9c11c25fb3880942941c4af70ab331dac16766591428c34",
+   "bytes": 4053629,
+   "built": "2026-08-10T20:28:26+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  },
+  "tafsir-book-27796": {
+   "file": "https://quranpedia.net/dumps/tafsir-book-27796.json.gz",
+   "title": "أضواء البيان في إيضاح القرآن بالقرآن",
+   "sha256": "26253ed97c1963d88d204a3171ebcc860cdf12ba847ce0c7f242035864521545",
+   "bytes": 2310380,
+   "built": "2026-08-10T20:37:45+00:00",
+   "use": "placed verse by verse by tools/tafsir-classical.ts; shown in apps/site/public/data/tafsir/"
+  }
+ }
+}

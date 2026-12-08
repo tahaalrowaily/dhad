@@ -35,7 +35,28 @@ export function quranTasks(text: string, size = 40) {
   return out;
 }
 
-if (import.meta.main) {
+/**
+ * More work on the same verse groups, with checkers the site already runs: the root of every word (section
+ * lemma: each word tied to its root in the dictionaries, so a reader can go from any word of a verse to its
+ * meanings), and the names in a verse (section names: prophets, peoples, places, books). No rhetoric: whether the
+ * Quran holds مجاز is a question scholars dispute, and the site does not settle it through agents.
+ */
+export function quranMoreTasks(text: string, size = 40) {
+  const out: any[] = [];
+  for (const t of quranTasks(text, size).filter((t) => t.section === "irab")) {
+    const key = t.id.replace(/^irab\/quran\//, "");
+    const words = t.lines.flatMap((l: any) => l.sadr.split(/\s+/).filter(Boolean));
+    out.push({ id: `lemma/quran/${key}`, section: "lemma", poem: t.poem, source: t.source, lines: t.lines, words, price: Math.min(20, 2 + Math.ceil(words.length / 10)) });
+    out.push({ id: `names/quran/${key}`, section: "names", poem: t.poem, source: t.source, lines: t.lines, text: t.lines.map((l: any) => `${l.sadr} … `).join("\n"), price: 6 });
+  }
+  return out;
+}
+
+if (import.meta.main && process.argv.includes("--more")) {
+  const tasks = quranMoreTasks(readFileSync("data/references/quran-simple.txt", "utf8"));
+  writeFileSync("data/quran/tasks-02.json", JSON.stringify({ data_version: "tanzil-simple-1.1", tasks }) + "\n");
+  console.error(`${tasks.length} tasks (roots of words and names) → data/quran/tasks-02.json`);
+} else if (import.meta.main) {
   const text = readFileSync("data/references/quran-simple.txt", "utf8");
   const tasks = quranTasks(text);
   mkdirSync("data/quran", { recursive: true });

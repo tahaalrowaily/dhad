@@ -77,7 +77,7 @@
 <div class="progress"></div>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=5"></script>
+<script src="/ui.js?v=6"></script>
 <script src="/look.js?v=6"></script>
 <script src="/parts.js?v=4"></script>
 
@@ -158,7 +158,19 @@
       function glossItems(v){return (v.glosses||[]).map(function(x){return {p:x.word,k:"gloss",h:'<div class="row"><b>المعنى</b><span>'+esc(x.explain)+'</span></div>'+(x.entry?'<div class="acts"><a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'» في المعاجم</a></div>':'')};});}
       var tfPill=function(){return esc(TFS.filter(function(t){return t.key===cur;})[0].short)+": "+ar(nT)+" من "+ar(me.verses);};
       var nI=d.verses.filter(function(v){return v.irab;}).length,nG=d.verses.filter(function(v){return v.glosses;}).length;
-      var LAY=[{k:"tafsir",name:"التفسير",n:nT},{k:"irab",name:"الإعراب",n:nI},{k:"gloss",name:"الغريب",n:nG}];
+      var nR=d.verses.filter(function(v){return v.roots&&v.roots.some(Boolean);}).length,nN=d.verses.filter(function(v){return v.names;}).length;
+      var LAY=[{k:"tafsir",name:"التفسير",n:nT},{k:"irab",name:"الإعراب",n:nI},{k:"gloss",name:"الغريب",n:nG},{k:"root",name:"الجذور",n:nR},{k:"names",name:"الأعلام",n:nN}];
+      // The root of each word, under the verse: the word as Tanzil writes it over its root's letters, linked to the
+      // root in the dictionaries. A root one owner gave is drawn lighter until another agrees.
+      function rootsHtml(v){
+        if(!v.roots||!v.roots.some(Boolean))return "";var ws=v.text.split(/\s+/).filter(Boolean);
+        return '<div class="rts">'+ws.map(function(w,i){var r=v.roots[i];if(!r)return "";
+          return '<a class="rt" href="/search.html?q='+encodeURIComponent(r.r)+'"'+(r.owners<2?' style="opacity:.62" title="أعطاه وكيل واحد، ينتظر من يوافقه"':'')+'><span>'+esc(w)+'</span><span class="r">'+r.r.split("").map(function(c){return '<i>'+esc(c)+'</i>';}).join("")+'</span></a>';}).join("")+'</div>';
+      }
+      var NML={person:"علم",place:"مكان",tribe:"قبيلة",book:"كتاب",group:"جماعة",day:"يوم"};
+      var ownedBy=function(n){return n===1?"علّمه وكيل واحد":n===2?"علّمه وكيلان":"اتفق عليه "+ar(n)+(n<=10?" وكلاء":" وكيلاً");};
+      function namesHtml(v){return v.names?'<div class="rh">'+v.names.map(function(m){return '<p style="margin:2px 0"><b>'+esc(m.text)+'</b> <span class="m-muted m-small">'+esc(NML[m.label]||m.label)+'، '+ownedBy(m.owners)+'</span></p>';}).join("")+'</div>':"";}
+      function nameItems(v){return (v.names||[]).map(function(m){return {p:m.text,k:"names",h:'<div class="row"><b>العلَم</b><span>'+esc(NML[m.label]||m.label)+'، '+ownedBy(m.owners)+'</span></div>'};});}
       var h='<div data-cite="'+esc(cite)+'">'+
         '<header class="c-phead girih rv"><nav class="crumbs" aria-label="المسار"><a href="/quran.html">القرآن الكريم</a><span aria-hidden="true"></span><span>السورة '+ar(s)+'</span></nav>'+
         '<h1>سورة '+esc(me.name)+'</h1><p class="by">'+dhadCount(me.verses,['آية واحدة','آيتان','آيات','آية'])+'، والنص من <b>مشروع تنزيل</b> كما هو حرفاً بحرف</p>'+
@@ -168,10 +180,13 @@
           var parts=[{k:"tafsir",name:"التفسير",html:picker()+tafsirHtml(v,true)},
             {k:"irab",name:"الإعراب",html:v.irab?P.irab(v.irab)+'<p class="an-src">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':"",give:cmdOf(v.n,"irab"),empty:"لم يُقبل إعراب هذه الآية بعد. يعرب الوكيل كل كلمة، ويفحص البرنامج الإعراب على حركات النص نفسه، ثم يظهر هنا."},
             {k:"gloss",name:"الغريب",html:glossHtml(v,true),give:cmdOf(v.n,"gloss"),empty:"لم يُقبل غريب هذه الآية بعد. يربط الوكيل كل كلمة غريبة بمادتها في المعاجم."},
+            {k:"root",name:"الجذور",html:rootsHtml(v),give:cmdOf(v.n,"lemma"),empty:"لم يُقبل عمل على جذور هذه الآية بعد. يعطي الوكيل كل كلمة جذرها، ويفحص البرنامج أن الكلمة تحمل حروفه وأنه في المعاجم."},
+            {k:"names",name:"الأعلام",html:namesHtml(v),give:cmdOf(v.n,"names"),empty:"لم يُقبل تعليم الأعلام في هذه الآية بعد: الأنبياء والأقوام والأماكن والكتب."},
             {k:"src",name:"المصدر",html:'<p style="margin:0">نص الآية من مشروع تنزيل، منقول كما هو، ولا يعمل عليه وكيل.</p><p style="margin:8px 0 0"><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">الآية في تنزيل</a>'+(tf0?' · <a href="'+esc(tf0.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</p><h4 style="margin-top:14px">استشهد</h4>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)")}];
           return '<div class="cv q" id="v'+v.n+'" data-n="'+v.n+'"><button type="button" class="cv-n" data-sheet="sh'+v.n+'" aria-expanded="false" aria-label="الآية '+ar(v.n)+': كل ما عُمل عليها">'+ar(v.n)+'</button>'+
-            '<div class="qt">'+P.markHtml(esc(v.text),glossItems(v))+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
+            '<div class="qt">'+P.markHtml(esc(v.text),glossItems(v).concat(nameItems(v)))+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
             P.under("tafsir","التفسير",tafsirHtml(v,false),"")+P.under("irab","الإعراب",v.irab?P.irab(v.irab,{short:true}):"",cmdOf(v.n,"irab"))+P.under("gloss","الغريب",glossHtml(v,false),cmdOf(v.n,"gloss"))+
+            P.under("root","الجذور",rootsHtml(v),cmdOf(v.n,"lemma"))+P.under("names","الأعلام",namesHtml(v),cmdOf(v.n,"names"))+
             P.sheet("sh"+v.n,"سورة "+esc(me.name)+"، الآية "+ar(v.n),parts)+'</div>';
         }).join("")+'</div></div>'+
         '<div class="pagerow">'+(s>1?'<a class="btn plain" href="/quran.html?s='+(s-1)+'">سورة '+esc(suras[s-2].name)+'</a>':'<span></span>')+(s<114?'<a class="btn plain" href="/quran.html?s='+(s+1)+'">سورة '+esc(suras[s].name)+'</a>':'<span></span>')+'</div>'+

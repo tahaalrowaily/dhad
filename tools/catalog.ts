@@ -109,6 +109,19 @@ if (import.meta.main) {
   const works = catalog();
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
   writeFileSync("apps/site/public/data/hadith-parts.json", JSON.stringify(hadithParts()) + "\n");
+  // The sources of each work by name, for a page's evidence drawer: other OpenITI versions (o), printed copies among
+  // our scans (s: [item, title, year]) and dated prints found on archive.org, not yet checked (a: [id, title, year]).
+  if (existsSync("data/sources/inventory.json")) {
+    const src: Record<string, { o?: string[]; s?: [string, string, string | number][]; a?: [string, string, number][] }> = {};
+    for (const w of read("data/sources/inventory.json") as any[]) {
+      const e: any = {};
+      if (w.openiti?.length) e.o = w.openiti.map((v: any) => String(v.v).split(".")[2]?.replace(/-ara\d.*/, "") ?? v.v);
+      if (w.scans?.length) e.s = w.scans.map((x: any) => [x.id, String(x.title).replace(/_/g, " ").trim(), x.year || ""]);
+      if (w.archive?.printedByDate?.length) e.a = w.archive.printedByDate.map((x: any) => [x.id, String(x.title).replace(/^\d+_/, "").replace(/_/g, " ").trim(), x.year]);
+      if (Object.keys(e).length) src[w.id] = e;
+    }
+    writeFileSync("apps/site/public/data/sources.json", JSON.stringify(src) + "\n");
+  }
   const by: Record<string, number> = {};
   for (const w of works) by[w.kind] = (by[w.kind] ?? 0) + 1;
   console.log(`${works.length} works`, by);

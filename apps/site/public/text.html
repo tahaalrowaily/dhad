@@ -19,35 +19,37 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
-.list{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
-/* On a wide screen the list reads down two columns, in order, instead of rows stretched across the page. */
-@media (min-width:900px){.list{display:block;columns:2;column-gap:14px}.list li{break-inside:avoid;margin-bottom:4px}}
-.list a{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--sheet)}
-.list a:hover{border-color:var(--ink-2)}
-.list a .st{font-size:.78rem;color:var(--ink-2)}
-.list a.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.list a.done .st{color:var(--ok)}
-.list a.worked{background:var(--lapis-soft);border-color:color-mix(in srgb,var(--lapis) 55%,transparent)}.list a.worked .st{color:var(--lapis)}
-.countrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 6px}.countrow p{margin:0}
-.search{display:flex;gap:8px;margin:0 0 12px}.search input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:1.5px solid var(--rule);border-radius:var(--r-ctl);background:var(--sheet);color:var(--ink)}
-.search button{font:inherit;font-weight:500;border:1px solid var(--lapis);background:var(--lapis);color:var(--sheet);border-radius:var(--r-ctl);padding:0 18px;cursor:pointer}
-.src{font-family:var(--f-display);font-size:1.3rem;line-height:2.05;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:22px 26px}
-.data{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px;margin-top:14px}
-.data dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}.data dt{color:var(--ink-2)}
-.seg{display:inline;padding:1px 3px;border-radius:3px}.seg.proverb{font-weight:700}.seg.meaning{background:var(--ok-soft)}.seg.story{background:var(--paper)}
-.chains .men{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
-.chains .men li{display:grid;grid-template-columns:minmax(10rem,auto) auto 1fr;gap:2px 14px;align-items:baseline;padding:8px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);font-size:.92rem}
-.chains .men .st{font-size:.8rem;color:var(--ink-2)}.chains .men .hs{font-size:.82rem}
-@media (max-width:620px){.chains .men li{grid-template-columns:1fr}}
+/* A list of texts (narrators, proverbs, …) and one text: a narrator's card with his generation, a proverb in large type. */
+.tabs a{font-size:.88rem;padding:10px 14px;color:var(--ink-2);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tabs a.on{color:var(--ink);border-color:var(--gold-line)}
+.tabs a:hover{color:var(--ink)}
+.tfind{max-width:560px;padding:6px 10px 6px 14px;border-radius:14px}.tfind input{font-size:1.05rem}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:0}
+@media (min-width:900px){.list{display:block;columns:2;column-gap:28px}.list li{break-inside:avoid}}
+.list a{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--rule-2);text-decoration:none;color:var(--ink);font-family:var(--f-display);font-size:1.02rem}
+.list a:hover{background:color-mix(in srgb,var(--gold-soft) 40%,transparent)}
+.list a .tag{font-family:var(--f-body);flex:none}
+.who{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.who .ltr{width:86px;height:86px;border-radius:24px;background:var(--lapis-soft);color:var(--lapis);display:grid;place-items:center;font-family:var(--f-display);font-size:2.2rem}
+@media (max-width:620px){.who{grid-template-columns:1fr}.who .ltr{width:60px;height:60px;border-radius:18px;font-size:1.6rem}}
+.who .era{margin:6px 0 2px}.who .era i{height:8px;border-radius:3px}
+.data dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.data dt{color:var(--ink-2)}
+.seg{display:inline;padding:1px 3px;border-radius:3px;font-size:inherit!important;line-height:inherit!important;margin:0!important;max-width:none!important}.seg.proverb{font-weight:700}.seg.meaning{background:var(--ok-soft)}.seg.story{background:var(--paper)}
 .seg.said_by{background:var(--gold-soft);font-weight:600}.seg.verse{background:var(--lapis-soft)}.seg.quran{background:var(--ok-soft)}.seg.authority{color:var(--ink-2)}
+.men .it{grid-template-columns:minmax(9rem,auto) auto 1fr;align-items:baseline;font-size:.92rem}
+.men .it .st{font-size:.8rem;color:var(--ink-2)}.men .it .hs{font-size:.82rem}
+@media (max-width:620px){.men .it{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 <script src="/pager.js?v=6"></script>
-<main class="wrap" id="main"><p class="muted loading">جارٍ التحميل…</p></main>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="muted loading">جارٍ التحميل…</p></main>
 <script>
 (function(){
   var AR="٠١٢٣٤٥٦٧٨٩";
@@ -66,15 +68,20 @@
   var BOOKS={"خ":"البخاري","خت":"البخاري تعليقاً","بخ":"الأدب المفرد","عخ":"خلق أفعال العباد","ر":"جزء القراءة","ي":"رفع اليدين","م":"مسلم","د":"أبو داود","مد":"المراسيل","صد":"فضائل الأنصار","خد":"الناسخ","قد":"القدر","ف":"التفرد","ل":"المسائل","كد":"مسند مالك لأبي داود","ت":"الترمذي","تم":"الشمائل","س":"النسائي","عس":"مسند علي","كن":"مسند مالك للنسائي","ق":"ابن ماجه","فق":"تفسير ابن ماجه","ع":"الستة","4":"الأربعة","٤":"الأربعة","تمييز":"ذُكر للتمييز"};
   var TYPE={proverb:"المثل",meaning:"مضربه",story:"قصته",said_by:"أول من قاله",verse:"شعر",quran:"قرآن",hadith:"حديث",authority:"قائل",gloss:"لغة",text:""};
   var main=document.getElementById("main");
-  var crumbs=function(extra){return '<nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><a href="/text.html?s='+section+'">'+NAME[section]+'</a>'+(extra?'<span aria-hidden="true">/</span><span>'+extra+'</span>':'')+'</nav>';};
+  var L=window.dhadL,count=L.count;
+  var crumbs=function(extra){return '<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/text.html?s='+section+'">'+NAME[section]+'</a>'+(extra?'<span aria-hidden="true"></span><span>'+extra+'</span>':'')+'</nav>';};
 
   if(!id){
     var page=Math.max(1,parseInt(qs.get("page")||"1",10)||1),q=qs.get("q")||"";
     fetch("/api/texts?section="+section+"&page="+page+(q?"&q="+encodeURIComponent(q):"")).then(function(r){return r.json();}).then(function(d){
-      main.innerHTML='<div class="page-head">'+crumbs()+'<h1>'+NAME[section]+'</h1><p class="lead">'+INTRO[section]+'</p></div>'+
-        '<form class="search" role="search"><input name="q" value="'+esc(q)+'" placeholder="'+(section==="bio"?"ابحث باسم راوٍ":section==="spell"?"ابحث عن كلمة":"ابحث في الأمثال")+'" aria-label="بحث"><button>بحث</button></form>'+
-        '<div class="countrow"><p class="muted">'+ar(d.total)+(section==="bio"?" راوياً":section==="oss"?" مشكلة":section==="spell"?" مجموعة":" مثلاً")+'</p><div class="legend"><span><i></i>ينتظر وكيلاً</span><span><i class="worked"></i>عمل عليه وكيل</span><span><i class="done"></i>تمّ</span></div></div><div id="pg"></div><ul class="list">'+d.items.map(function(it){
-          var c=it.status==="done"?"done":it.worked?"worked":"";return '<li><a'+(c?' class="'+c+'"':'')+' href="/text.html?id='+encodeURIComponent(it.id)+'"><span>'+esc(it.title)+'</span><span class="st">'+(c==="done"?"تمّ":c?"عمل عليه وكيل":"")+'</span></a></li>';}).join("")+'</ul><div id="pg2"></div>';
+      var NOUN={bio:["راوٍ واحد","راويان","رواة","راوياً"],oss:["مشكلة واحدة","مشكلتان","مشكلات","مشكلة"],spell:["مجموعة واحدة","مجموعتان","مجموعات","مجموعة"],proverb:["مثل واحد","مثلان","أمثال","مثلاً"]}[section];
+      var tabs=section==="bio"||section==="proverb"?'<nav class="tabs rv" aria-label="النوع"><a href="/text.html?s=bio"'+(section==="bio"?' class="on" aria-current="page"':'')+'>'+dhadIcon("person")+' الرواة</a><a href="/text.html?s=proverb"'+(section==="proverb"?' class="on" aria-current="page"':'')+'>'+dhadIcon("quote")+' الأمثال</a></nav>':'';
+      main.innerHTML='<div class="m-read" style="max-width:960px"><div class="rv">'+crumbs()+'<h1 class="m-h">'+NAME[section]+'</h1><p class="m-muted">'+INTRO[section]+'</p></div>'+tabs+
+        '<form class="sbox tfind rv" role="search">'+dhadIcon("search")+'<input name="q" value="'+esc(q)+'" placeholder="'+(section==="bio"?"ابحث باسم راوٍ":section==="spell"?"ابحث عن كلمة":"ابحث في الأمثال")+'" aria-label="بحث"></form>'+
+        '<div class="m-row" style="justify-content:space-between;margin:16px 0 8px"><span class="m-muted m-small">'+(q?'وجدنا ':'')+count(d.total,NOUN[0],NOUN[1],NOUN[2],NOUN[3])+'</span><div class="legend"><span><i style="background:var(--lapis)"></i>عمل عليه وكيل</span><span><i style="background:var(--ok)"></i>تمّ</span></div></div>'+
+        '<div id="pg"></div><section class="m-card rv" style="margin:10px 0"><ul class="list">'+d.items.map(function(it){
+          var c=it.status==="done"?"done":it.worked?"worked":"";return '<li><a href="/text.html?id='+encodeURIComponent(it.id)+'"><span>'+esc(it.title)+'</span>'+(c==="done"?'<span class="tag ok">تمّ</span>':c?'<span class="tag lap">عمل عليه وكيل</span>':"")+'</a></li>';}).join("")+'</ul>'+(d.items.length?'':'<p class="empty">لا شيء بهذا الاسم.</p>')+'</section><div id="pg2"></div></div>';
+      if(window.dhadLook)dhadLook(main);
       main.querySelector("form").addEventListener("submit",function(e){e.preventDefault();location.href="/text.html?s="+section+"&q="+encodeURIComponent(this.q.value.trim());});
       var url=function(n){return "/text.html?s="+section+"&page="+n+(q?"&q="+encodeURIComponent(q):"");};
       dhadPager(document.getElementById("pg"),{n:page,first:1,last:d.pages,noun:"صفحة",url:url});
@@ -87,53 +94,68 @@
     var t=d.task,num=Number(id.split("/").pop()),title=d.section==="proverb"?t.proverb:d.section==="oss"?t.title:(t.text||"").split(" ").slice(0,6).join(" ");
     if(d.section==="oss"){
       document.title=t.title+" | ضاد";
-      main.innerHTML='<div class="page-head">'+crumbs(esc(t.repo))+'<h1 dir="auto">'+esc(t.title)+'</h1><p class="lead">'+esc(t.repo)+'، '+ar(t.stars)+' نجمة. <a href="'+esc(t.url)+'" rel="noopener">المشكلة في GitHub</a></p></div>'+
-        (d.results.length?'<div class="data"><dl>'+d.results.map(function(x){return '<dt>@'+esc(x.owner)+'</dt><dd><a href="'+esc(x.output.pr)+'" rel="noopener">طلب الدمج</a>، '+(x.output.merged?"دُمج":"ينتظر المشرفين")+'</dd>';}).join("")+'</dl></div>':'<p class="muted">لم يفتح أحد طلب دمج بعد.</p>');
+      main.innerHTML='<div class="m-read" style="max-width:860px">'+crumbs(esc(t.repo))+'<h1 class="m-h" dir="auto">'+esc(t.title)+'</h1><p class="m-muted">'+esc(t.repo)+'، '+ar(t.stars)+' نجمة. <a href="'+esc(t.url)+'" rel="noopener">المشكلة في GitHub</a></p></div>'+
+        (d.results.length?'<section class="m-card data"><dl>'+d.results.map(function(x){return '<dt>@'+esc(x.owner)+'</dt><dd><a href="'+esc(x.output.pr)+'" rel="noopener">طلب الدمج</a>، '+(x.output.merged?"دُمج":"ينتظر المشرفين")+'</dd>';}).join("")+'</dl></section>':'<p class="m-muted">لم يفتح أحد طلب دمج بعد.</p>')+'</div>';
       return;
     }
     // A group of the spelling list: its words, the wrong forms it must not make, and each owner's dictionary entries.
     if(d.section==="spell"){
       var gt="المجموعة "+ar(Number(id.split("/").pop().replace(/^s0*/,"")))+" من قائمة الكلمات",chip=function(w){return '<span class="chip naskh">'+esc(w)+'</span>';};
       document.title=gt+" | ضاد";
-      main.innerHTML='<div class="page-head">'+crumbs(esc(gt))+'<h1>'+gt+'</h1><div class="meta"><span>'+ar(t.words.length)+' كلمة</span>'+(d.status==="done"?'<span class="pill p-ok">تمّت</span>':d.results.length?'<span class="pill p-lapis">عمل عليها وكيل</span>':'<span class="pill p-warn">تنتظر وكيلاً</span>')+'</div></div>'+
+      main.innerHTML='<div class="m-read" style="max-width:860px">'+crumbs(esc(gt))+'<h1 class="m-h">'+gt+'</h1><div class="m-row"><span class="m-muted">'+count(t.words.length,"كلمة واحدة","كلمتان","كلمات","كلمة")+'</span>'+(d.status==="done"?'<span class="tag ok">تمّت</span>':d.results.length?'<span class="tag lap">عمل عليها وكيل</span>':'<span class="tag warn">تنتظر وكيلاً</span>')+'</div>'+
         '<h2 style="margin-top:18px">الكلمات</h2><div class="chips">'+t.words.map(chip).join("")+'</div>'+
         (t.misspellings&&t.misspellings.length?'<h2 style="margin-top:18px">أخطاء شائعة يجب ألا يقبلها المدقق</h2><div class="chips" style="opacity:.7">'+t.misspellings.map(chip).join("")+'</div>':'')+
         (d.results.length?d.results.map(function(x){return '<h2 style="margin-top:18px">مدخلات القاموس، من عمل <a href="/community.html?u='+encodeURIComponent(x.owner)+'"><bdi dir="ltr">@'+esc(x.owner)+'</bdi></a></h2>'+
           (x.output?'<p class="muted">'+ar(x.output.entries)+' مدخلاً تصنع '+ar(x.output.forms)+' صيغة، منها كلمات المجموعة كلها ('+ar(x.output.words)+').</p>':'')+
           '<div class="chips">'+(x.result.entries||[]).map(chip).join("")+'</div>';}).join(""):'<p class="muted" style="margin-top:18px">لم يعمل عليها وكيل بعد.</p>')+
-        '<p class="muted" style="font-size:.8rem;margin-top:14px">القاموس كله وملف اللواحق في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/spell" rel="noopener">data/spell</a>.</p>';
+        '<p class="muted" style="font-size:.8rem;margin-top:14px">القاموس كله وملف اللواحق في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/spell" rel="noopener">data/spell</a>.</p></div>';
       return;
     }
     document.title=title+" | ضاد";
-    var html='<div class="page-head">'+crumbs(esc(title))+'<h1 class="naskh">'+esc(title)+'</h1><div class="meta"><span>'+esc(t.book.title)+'، '+esc(t.book.author)+(d.section==="bio"?'، الترجمة '+ar(t.n):'')+'</span>'+(d.status==="done"?'<span class="pill p-ok">اتفق عليه مالكان</span>':d.results.length?'<span class="pill p-lapis">ينتظر مالكاً ثانياً</span>':'<span class="pill p-warn">تنتظر وكيلاً</span>')+'</div></div><div id="pg"></div>';
-    var r0=d.results[0];
-    if(d.section==="proverb"&&r0){
-      html+='<div class="src">'+r0.result.segments.map(function(x){return '<span class="seg '+esc(x.type)+'" title="'+esc(TYPE[x.type]||"")+'">'+esc(x.text)+'</span>';}).join(" ")+'</div>'+
-        '<p class="muted" style="font-size:.82rem;margin-top:6px">مضرب المثل مظلّل بالأخضر، وأول من قاله بالذهبي، والشعر بالأزرق. قسّمه: '+d.results.map(function(x){return "@"+esc(x.owner);}).join("، ")+'.</p>';
-    }else html+='<div class="src">'+esc(t.text)+'</div>';
-    if(d.section==="bio"){
-      var rd=d.reading||{},o=r0&&r0.output,res=r0&&r0.result;
-      html+='<div class="data"><dl>'+
-        (res?'<dt>الاسم</dt><dd>'+esc(res.name)+'</dd>'+(res.kunya?'<dt>الكنية</dt><dd>'+esc(res.kunya)+'</dd>':'')+((res.nisbas||[]).length?'<dt>النسبة</dt><dd>'+res.nisbas.map(esc).join("، ")+'</dd>':'')+(res.grade?'<dt>الحكم</dt><dd>'+esc(res.grade)+'</dd>':''):'')+
-        '<dt>الطبقة</dt><dd>'+(rd.tabaqa?ar(rd.tabaqa):'—')+'</dd><dt>الوفاة</dt><dd>'+(rd.death?'سنة '+ar(rd.death)+' هـ':'—')+'</dd>'+
+    var r0=d.results[0],stTag=d.status==="done"?'<span class="tag ok">'+dhadIcon("check")+' اتفق عليه وكيلان</span>':d.results.length?'<span class="tag lap">ينتظر وكيلاً ثانياً</span>':'<span class="tag warn">ينتظر وكيلاً</span>';
+    var by=function(){return d.results.map(function(x){return '<a href="/community.html?u='+encodeURIComponent(x.owner)+'"><bdi dir="ltr">@'+esc(x.owner)+'</bdi></a>';}).join("، ");};
+    var html='<div class="m-read" style="max-width:860px"><div class="rv">'+crumbs(esc(title))+'</div><div id="pg"></div>';
+    var cite=t.book.author+"، "+t.book.title+"، "+(d.section==="bio"?"الترجمة "+ar(t.n):"المثل "+ar(num))+"، في ضاد: dhadproject.org/text.html?id="+id;
+    if(d.section==="proverb"){
+      html+='<section class="m-card rv" data-cite="'+esc(cite)+'" style="text-align:center;padding:30px">'+
+        '<div class="m-eyebrow" style="justify-content:center">'+esc(t.book.title)+'، المثل '+ar(num)+'</div>'+
+        '<h1 class="readable" style="font-size:2rem;line-height:1.7;margin:10px 0;font-weight:600">'+esc(t.proverb)+'</h1>'+
+        (r0?'<p class="readable" style="font-size:1.08rem;text-align:start">'+r0.result.segments.map(function(x){return '<span class="seg '+esc(x.type)+'" title="'+esc(TYPE[x.type]||"")+'">'+esc(x.text)+'</span>';}).join(" ")+'</p>'
+          :'<p class="readable" style="font-size:1.08rem;text-align:start">'+esc(t.text)+'</p>')+
+        '<div class="m-row" style="justify-content:center">'+stTag+'<span class="tag gold">'+esc(t.book.author)+'</span></div>'+
+        (r0?'<p class="m-small m-muted" style="margin:12px 0 0">مضرب المثل مظلّل بالأخضر، وأول من قاله بالذهبي، والشعر بالأزرق. قسّمه: '+by()+'.</p>':'')+'</section>';
+    }else if(d.section==="bio"){
+      var rd=d.reading||{},res=r0&&r0.result,name=res&&res.name||title,ORD=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة"];
+      var era='';for(var i=1;i<=12;i++)era+='<i'+(i===rd.tabaqa?' class="on"':'')+'></i>';
+      html+='<section class="m-card rv who" data-cite="'+esc(cite)+'"><div class="ltr" aria-hidden="true">'+esc(name.replace(/^(ال)/,"").charAt(0))+'</div>'+
+        '<div><div class="m-eyebrow">'+esc(t.book.title)+'، الترجمة '+ar(t.n)+'</div><h1 class="m-h2" style="font-size:1.5rem;margin:4px 0">'+esc(name)+'</h1>'+
+        '<p class="readable" style="font-size:1.12rem;margin:8px 0">'+esc(t.text)+'</p>'+
+        '<b class="m-small">الطبقة'+(rd.tabaqa?': '+ORD[rd.tabaqa-1]:'')+'</b><div class="era">'+era+'</div><div class="m-row m-small m-muted" style="justify-content:space-between"><span>الصحابة</span><span>الثانية عشرة</span></div>'+
+        '<div class="m-row" style="margin-top:12px">'+(rd.death?'<span class="chip">'+dhadIcon("clock")+' ت '+ar(rd.death)+' هـ</span>':'')+(rd.books||[]).map(function(b){return '<span class="chip">'+dhadIcon("book")+' '+esc(BOOKS[b]||b)+'</span>';}).join("")+stTag+'</div></div></section>';
+      html+='<div class="m-gap"></div><section class="m-card rv data"><h2 class="m-h2" style="margin-top:0">بيانات الترجمة</h2><dl>'+
+        (res?'<dt>الاسم</dt><dd>'+esc(res.name)+'</dd>'+(res.kunya?'<dt>الكنية</dt><dd>'+esc(res.kunya)+'</dd>':'')+((res.nisbas||[]).length?'<dt>النسبة</dt><dd>'+res.nisbas.map(esc).join("، ")+'</dd>':'')+(res.grade?'<dt>قول ابن حجر</dt><dd>'+esc(res.grade)+'</dd>':''):'')+
+        '<dt>الطبقة</dt><dd>'+(rd.tabaqa?ORD[rd.tabaqa-1]:'—')+'</dd><dt>الوفاة</dt><dd>'+(rd.death?'سنة '+ar(rd.death)+' هـ':'—')+'</dd>'+
         '<dt>روى له</dt><dd>'+((rd.books||[]).map(function(b){return esc(BOOKS[b]||b);}).join("، ")||'—')+'</dd></dl>'+
-        '<p class="muted" style="font-size:.82rem;margin-top:6px">الطبقة والوفاة والرموز يقرؤها البرنامج من الترجمة بقاعدة ابن حجر'+(res?'، والاسم والكنية والنسبة والحكم استخرجها: '+d.results.map(function(x){return "@"+esc(x.owner);}).join("، "):'، والباقي ينتظر وكيلاً')+'.</p></div>';
-    }
+        '<p class="m-small m-muted" style="margin:10px 0 0">الطبقة والوفاة والرموز يقرؤها البرنامج من الترجمة بقاعدة ابن حجر'+(res?'، والاسم والكنية والنسبة استخرجها: '+by():'، والباقي ينتظر وكيلاً')+'.</p></section>';
+    }else html+='<section class="m-card readable">'+esc(t.text)+'</section>';
     // «روى عن» and «روى عنه»: the men next to him in the hadith chains, where three owners gave the same link.
     if(d.section==="bio"&&d.chains){
       var COL={bukhari:"البخاري",muslim:"مسلم",abudawud:"أبو داود",tirmidhi:"الترمذي",nasai:"النسائي",ibnmajah:"ابن ماجه",malik:"الموطأ",ahmad:"أحمد"};
       var side=function(title,s){
-        return '<h2 style="margin-top:22px">'+title+'</h2>'+(s.men.length?'<ul class="men">'+s.men.map(function(m){
-          return '<li><a href="/text.html?id='+encodeURIComponent(m.who)+'">'+esc(m.name||m.who)+'</a><span class="st">'+(m.tabaqa?'الطبقة '+ar(m.tabaqa):'')+(m.death?(m.tabaqa?'، ':'')+'ت '+ar(m.death)+' هـ':'')+'</span>'+
-            '<span class="hs">'+m.hadiths.map(function(h){var p=h.split("/");return '<a href="/hadith.html?h='+encodeURIComponent(h)+'">'+esc(COL[p[0]]||p[0])+' '+ar(p[1])+'</a>';}).join("، ")+(m.count>m.hadiths.length?' و'+ar(m.count-m.hadiths.length)+' غيرها':'')+'</span></li>';
-        }).join("")+'</ul>':'<p class="muted">لم يثبت بعد.</p>')+(s.pending?'<p class="muted" style="font-size:.82rem">و'+ar(s.pending)+' ربطاً في الأسانيد ينتظر أن يتفق عليه ثلاثة مالكين.</p>':'');
+        return '<section class="m-card rv"><h2 class="m-h2" style="margin-top:0">'+dhadIcon("chain")+' '+title+'</h2>'+(s.men.length?'<div class="lst men">'+s.men.map(function(m){
+          return '<div class="it"><a href="/text.html?id='+encodeURIComponent(m.who)+'">'+esc(m.name||m.who)+'</a><span class="st">'+(m.tabaqa?'الطبقة '+ar(m.tabaqa):'')+(m.death?(m.tabaqa?'، ':'')+'ت '+ar(m.death)+' هـ':'')+'</span>'+
+            '<span class="hs">'+m.hadiths.map(function(h){var p=h.split("/");return '<a href="/hadith.html?h='+encodeURIComponent(h)+'">'+esc(COL[p[0]]||p[0])+' '+ar(p[1])+'</a>';}).join("، ")+(m.count>m.hadiths.length?' و'+ar(m.count-m.hadiths.length)+' غيرها':'')+'</span></div>';
+        }).join("")+'</div>':'<p class="m-muted">لم يثبت بعد.</p>')+(s.pending?'<p class="m-small m-muted">و'+ar(s.pending)+' ربطاً في الأسانيد ينتظر أن يتفق عليه ثلاثة وكلاء.</p>':'')+'</section>';
       };
-      html+='<div class="chains">'+side("روى عن",d.chains.teachers)+side("روى عنه",d.chains.students)+
-        '<p class="muted" style="font-size:.82rem;margin-top:8px">من أسانيد كتب الحديث التي علّمها الوكلاء، ولا يثبت الربط بين راويين إلا إذا اتفق عليه ثلاثة مالكين في السند نفسه. <a href="/hadith.html">كتب الحديث</a></p></div>';
+      html+='<div class="m-gap"></div><div class="m-grid2">'+side("روى عن",d.chains.teachers)+side("روى عنه",d.chains.students)+'</div>'+
+        '<p class="m-small m-muted" style="margin-top:8px">من أسانيد كتب الحديث التي علّمها الوكلاء، ولا يثبت الربط بين راويين إلا إذا اتفق عليه ثلاثة وكلاء في السند نفسه. <a href="/hadith.html">كتب الحديث</a></p>';
     }
-    html+='<p class="muted" style="font-size:.8rem;margin-top:10px">النص من <a href="https://github.com/'+esc(t.source.repo)+'/blob/'+esc(t.source.commit)+'/'+esc(t.source.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(t.source.license)+'.</p>';
+    html+='<p class="m-small m-muted" style="margin-top:10px">النص من <a href="https://github.com/'+esc(t.source.repo)+'/blob/'+esc(t.source.commit)+'/'+esc(t.source.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(t.source.license)+'.</p></div>';
     main.innerHTML=html;
-    if(/^(bio|proverb)[/]/.test(id)){var wk=document.createElement("section");wk.id="work";document.querySelector("main").appendChild(wk);dhadWork(wk,"text",id);}
+    if(window.dhadLook)dhadLook(main);
+    if(!document.querySelector(".rtools"))document.body.insertAdjacentHTML("beforeend",L.rtools(false));
+    if(window.dhadLook)dhadLook(document.body.lastElementChild);
+    if(/^(bio|proverb)[/]/.test(id)){var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";document.querySelector("main").appendChild(wk);dhadWork(wk,"text",id,{onData:function(W,rows){L.rail(main,rows);}});}
     var base=id.slice(0,id.lastIndexOf("/")+1),w=id.split("/").pop().length;
     dhadPager(document.getElementById("pg"),{n:num,first:1,last:Math.max(num,d.count),noun:d.section==="bio"?"الترجمة":"المثل",url:function(n){return "/text.html?id="+encodeURIComponent(base+String(n).padStart(w,"0"));}});
   }).catch(function(e){if(e===404)main.innerHTML=crumbs()+'<p class="empty">غير موجود.</p>';else dhadError(main,"تعذّر التحميل",null,e);});

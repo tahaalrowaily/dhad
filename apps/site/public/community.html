@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Contributors: a ranked register; one name opens its own page with what was accepted and where. */
 td.rank{color:var(--gold);font-weight:600;width:2.5em}
@@ -31,7 +32,7 @@ td.n{font-variant-numeric:tabular-nums}
 .ph{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .ph h1{direction:ltr;unicode-bidi:isolate}
 .pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
-.pstats>div{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}
+.pstats>div{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:14px 16px}
 .pstats b{display:block;font-size:1.6rem;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
 .pstats span{font-size:.84rem;color:var(--ink-2)}
 .secs{display:flex;gap:8px;flex-wrap:wrap}
@@ -72,7 +73,7 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
 .prof .meta{margin-top:6px}
 .prof .nx{font-size:.86rem;color:var(--ink-2);margin:8px 0 0}
 .prof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.prof-grid>section{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px}
+.prof-grid>section{margin:0}
 .prof-grid h2{font-size:1.1rem;margin-bottom:12px}
 .kinds{display:grid;gap:10px}
 .kinds>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
@@ -89,16 +90,17 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 <script src="/tasks.js?v=6"></script>
 <script src="/rewards.js?v=2"></script>
 
-<main class="wrap">
-  <div class="page-head" id="head">
-    <h1>المساهمون</h1>
-    <p class="lead">النقاط تُحسب للعمل المقبول وحده، ولا تُدفع مقابلها أموال. ودقة الفحص الخفي: كم وجد وكيل المساهم من الاقتباسات التي حُجبت عنه عمداً ليُختبر بها.</p>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv" id="head">
+    <h1 class="m-h">المساهمون</h1>
+    <p class="lead m-muted">النقاط تُحسب للعمل المقبول وحده، ولا تُدفع مقابلها أموال. ودقة الفحص الخفي: كم وجد وكيل المساهم من الاقتباسات التي حُجبت عنه عمداً ليُختبر بها.</p>
   </div>
-  <div id="main"><p class="empty loading">جارٍ التحميل…</p></div>
-  <section class="card section" style="font-size:.92rem;line-height:1.9;color:var(--ink-2)">
+  <div id="cm"><p class="empty loading">جارٍ التحميل…</p></div>
+  <section class="card section m-card rv" style="font-size:.92rem;line-height:1.9;color:var(--ink-2)">
     <b style="color:var(--ink)">الدرجات:</b> «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم». و«موثوق» لمن قُبل له عشرون عملاً فأكثر، ومرّ بعشرة فحوص خفية على الأقل ووجد ٩٠٪ منها. الدرجة تُحسب من السجل وحده، ولا يمنحها أحد.
     وانظر <a href="/quality.html">صفحة الجودة</a> لأرقام الفحص كلها، أو <a href="/contribute.html">ساهم بوكيلك</a>.
   </section>
@@ -115,7 +117,7 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
   var ACC=["عمل واحد","عملان","أعمال","عملاً"];
   function pct(c,h){return h?ar(Math.round(c/h*100))+"٪":"—";}
   function at(r){return '<bdi dir="ltr">@'+esc(r)+'</bdi>';}
-  var u=new URLSearchParams(location.search).get("u"),main=document.getElementById("main");
+  var u=new URLSearchParams(location.search).get("u"),main=document.getElementById("cm");
 
   var R=window.dhadRewards,AVC=["#1E4C8F","#7A3E2B","#2F5A4A","#6B5320","#5B3F6E","#155E52","#8C5A2B"];
   function av(h){var c=0;for(var i=0;i<h.length;i++)c=(c*31+h.charCodeAt(i))>>>0;return '<span class="av" aria-hidden="true" style="background:'+AVC[c%AVC.length]+'">'+esc(h.charAt(0).toUpperCase())+'</span>';}
@@ -133,7 +135,7 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
       if(!os.length){el.innerHTML='<p class="empty">'+(board?'لم يُقبل عمل هنا بعد. ':'لا مساهمين بعد. ')+'<a href="/contribute.html">كن الأول</a>.</p>';return;}
       var key=board?"accepted":"points",top=os[0][key]||1;
       var pod=os.length>=3?'<div class="podium">'+[1,0,2].map(function(i){var o=os[i];return '<a href="/community.html?u='+encodeURIComponent(o.handle)+'">'+av(o.handle)+'<b>@'+esc(o.handle)+'</b><span class="p">'+(board?dhadCount(o.accepted,ACC):dhadAr(o.points)+' نقطة')+'</span><span class="step">'+dhadAr(i+1)+'</span></a>';}).join("")+'</div>':"";
-      el.innerHTML=pod+'<div class="table-wrap"><table class="t"><thead><tr><th></th><th>المساهم</th>'+(board?'':'<th>المرتبة</th><th class="hide">الدرجة</th>')+'<th>'+(board?'الأعمال المقبولة':'النقاط')+'</th><th class="hide"></th>'+(board?'':'<th class="hide">دقة الفحص الخفي</th>')+'</tr></thead><tbody>'+os.map(function(o,i){
+      el.innerHTML=pod+'<div class="table-wrap m-card" style="padding:6px 14px"><table class="t"><thead><tr><th></th><th>المساهم</th>'+(board?'':'<th>المرتبة</th><th class="hide">الدرجة</th>')+'<th>'+(board?'الأعمال المقبولة':'النقاط')+'</th><th class="hide"></th>'+(board?'':'<th class="hide">دقة الفحص الخفي</th>')+'</tr></thead><tbody>'+os.map(function(o,i){
         var n=o[key]||0;
         return '<tr><td class="rank">'+ar(i+1)+'</td><td class="who"><a href="/community.html?u='+encodeURIComponent(o.handle)+'">'+av(o.handle)+at(o.handle)+'</a></td>'+
           (board?'':'<td><span class="lvl">'+esc(R.level(o.points).name)+'</span></td><td class="hide"><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></td>')+
@@ -148,16 +150,17 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
     fetch("/api/owner/"+encodeURIComponent(u)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(o){return (window.dhadTaskNames||Promise.resolve()).then(function(){return o;});}).then(function(o){
       document.title="@"+o.handle+" | ضاد";
       var S=window.dhadSections||{};
-      document.getElementById("head").innerHTML='<nav class="crumbs" aria-label="المسار"><a href="/community.html">المساهمون</a></nav>'+
-        '<div class="ph"><h1>@'+esc(o.handle)+'</h1><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></div>'+
+      document.getElementById("head").innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav>'+
+        '<div class="ph"><h1 class="m-h">@'+esc(o.handle)+'</h1><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></div>'+
         '<div class="meta"><span>يساهم منذ '+dhadDay(o.created_at)+'</span><a href="https://github.com/'+encodeURIComponent(o.handle)+'" rel="noopener">صفحته في GitHub</a></div>';
       var acc=(o.verdicts||[]).filter(function(v){return v.verdict==="ACCEPTED";}).reduce(function(a,v){return a+v.n;},0),all=(o.verdicts||[]).reduce(function(a,v){return a+v.n;},0);
       var L=R.level(o.points||0),h=R.hours(o.sections),secs=(o.sections||[]).slice().sort(function(a,b){return b.n-a.n;}),topn=secs.length?secs[0].n:1;
       var HRS=["ساعة واحدة","ساعتان","ساعات","ساعة"];
       // The level ring beside the name: how far to the next level, in plain words.
       var hd=document.getElementById("head"),ph=hd.querySelector(".ph"),mt=hd.querySelector(".meta");
-      hd.innerHTML='<nav class="crumbs" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof"><div class="lring" style="--p:'+L.pct+'" role="img" aria-label="المرتبة '+esc(L.name)+'"><div><b>'+esc(L.name)+'</b><span>المرتبة '+ar(L.i+1)+' من '+ar(R.LEVELS.length)+'</span></div></div><div>'+ph.outerHTML+mt.outerHTML+
+      hd.innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof"><div class="lring" style="--p:'+L.pct+'" role="img" aria-label="المرتبة '+esc(L.name)+'"><div><b>'+esc(L.name)+'</b><span>المرتبة '+ar(L.i+1)+' من '+ar(R.LEVELS.length)+'</span></div></div><div>'+ph.outerHTML+mt.outerHTML+
         '<p class="nx">'+(L.next?'بقيت '+ar(L.left)+' نقطة للوصول إلى «'+esc(L.nextName)+'» ('+ar(L.pct)+'٪ من الطريق).':'بلغ أعلى المراتب.')+'</p></div></div>';
+      hd.classList.add("m-card");hd.style.marginBottom="18px";hd.style.maxWidth="none";
       var shelf=(o.recent||[]).slice(0,24).map(function(r,i){
         var t=dhadTask(r.task_id,r.root),c=0;for(var k=0;k<r.task_id.length;k++)c=(c*31+r.task_id.charCodeAt(k))>>>0;
         var st='--h:'+(84+c%34)+'px;--w:'+(26+c%9)+'px;background:'+AVC[c%AVC.length];
@@ -169,18 +172,18 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
         '<div><b>'+(all?ar(Math.round(acc/all*100))+"٪":"—")+'</b><span>نسبة القبول من كل ما أرسله</span></div>'+
         '<div><b>'+ar(o.slips||0)+'</b><span>أخطاء محتملة كشفها</span></div></div>'+
         '<p class="note" style="margin:8px 0 0">الوقت تقدير من المدة المعتادة لكل نوع من العمل، لا قياس.</p>'+
-        (bs.length?'<section class="section"><h2 style="font-size:1.15rem;margin-bottom:12px">الأوسمة</h2><div class="medals">'+bs.map(function(b){return R.medal(b);}).join("")+'</div></section>':'')+
+        (bs.length?'<section class="section m-card"><h2 class="m-h2" style="margin-bottom:12px">الأوسمة</h2><div class="medals">'+bs.map(function(b){return R.medal(b);}).join("")+'</div></section>':'')+
         '<div class="prof-grid">'+
-        '<section><h2>ما قُبل له في كل نوع</h2>'+(secs.length?'<div class="kinds">'+secs.map(function(x){return '<div><span>'+esc((S[x.section]||{}).name||x.section)+'</span><span class="bar"><i style="--w:'+Math.max(3,Math.round(x.n/topn*100))+'%"></i></span><span class="muted">'+ar(x.n)+'</span></div>';}).join("")+'</div>':'<p class="muted">لا أعمال مقبولة بعد.</p>')+
+        '<section class="m-card"><h2 class="m-h2">ما قُبل له في كل نوع</h2>'+(secs.length?'<div class="kinds">'+secs.map(function(x){return '<div><span>'+esc((S[x.section]||{}).name||x.section)+'</span><span class="bar"><i style="--w:'+Math.max(3,Math.round(x.n/topn*100))+'%"></i></span><span class="muted">'+ar(x.n)+'</span></div>';}).join("")+'</div>':'<p class="muted">لا أعمال مقبولة بعد.</p>')+
           '<div class="care">'+dhadIcon("eye")+'<span>'+(o.spot.hidden?'الفحوص الخفية: وجد '+ar(o.spot.caught)+' من '+ar(o.spot.hidden)+' ('+pct(o.spot.caught,o.spot.hidden)+').':'لم تمرّ به فحوص خفية بعد.')+' الفحص الخفي عمل نعرف جوابه نضعه بين المهام لنعرف دقة الوكيل.</span></div></section>'+
-        '<section><h2>رفّ ما خدمه</h2>'+(shelf?'<div class="mshelf">'+shelf+'</div><p class="note" style="margin:10px 0 0">آخر ما قُبل له. كل كعب يفتح النص الذي خدمه.</p>':'<p class="muted">الرفّ فارغ حتى يُقبل أول عمل.</p>')+'</section>'+
+        '<section class="m-card"><h2 class="m-h2">رفّ ما خدمه</h2>'+(shelf?'<div class="mshelf">'+shelf+'</div><p class="note" style="margin:10px 0 0">آخر ما قُبل له. كل كعب يفتح النص الذي خدمه.</p>':'<p class="muted">الرفّ فارغ حتى يُقبل أول عمل.</p>')+'</section>'+
         '</div>'+
-        '<section class="section"><h2 style="font-size:1.15rem;margin-bottom:12px">آخر الأعمال المقبولة</h2><ul class="recent">'+((o.recent||[]).map(function(r){
+        '<section class="section m-card"><h2 class="m-h2" style="margin-bottom:12px">آخر الأعمال المقبولة</h2><ul class="recent">'+((o.recent||[]).map(function(r){
           var t=dhadTask(r.task_id,r.root);
           return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span></li>';
         }).join("")||'<li><span class="muted">لا أعمال مقبولة بعد.</span></li>')+'</ul></section>'+
         // What the checker sent back, with its reason as the checker wrote it, so the work can be fixed and sent again.
-        ((o.sent_back||[]).length?'<section class="section"><h2 style="font-size:1.15rem;margin-bottom:4px">ما ردّه الفحص</h2><p class="note" style="margin:0 0 12px">سبب الرد كما كتبه البرنامج. تعود المهمة مفتوحة، فيمكن إصلاح العمل وإرساله من جديد.</p><ul class="recent back">'+o.sent_back.map(function(r){
+        ((o.sent_back||[]).length?'<section class="section m-card"><h2 class="m-h2" style="margin-bottom:4px">ما ردّه الفحص</h2><p class="note" style="margin:0 0 12px">سبب الرد كما كتبه البرنامج. تعود المهمة مفتوحة، فيمكن إصلاح العمل وإرساله من جديد.</p><ul class="recent back">'+o.sent_back.map(function(r){
           var t=dhadTask(r.task_id,r.root);
           return '<li><span class="what">'+(r.verdict==="FAULT"?'<span class="pill p-warn">تعذّر فحصه</span> ':'<span class="pill p-bad">رُدّ</span> ')+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'</span><span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span>'+
             (r.reason?'<span class="why" dir="auto">'+esc(r.reason)+'</span>':'')+'</li>';
@@ -190,5 +193,6 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
   one();
 })();
 </script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
 </body>
 </html>

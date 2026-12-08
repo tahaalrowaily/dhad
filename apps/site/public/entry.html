@@ -20,14 +20,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Layout: a lexicon entry (مادة): the root as the running head, the text below; once split, each piece
    takes the look a printed dictionary gives it: headwords bold, senses numbered, witnesses set apart. */
 .root{font-family:var(--f-display);font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.25;letter-spacing:.18em;color:var(--lapis);font-weight:600}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;font-size:.92rem;width:100%}
-.pager{display:flex;gap:8px}
-.pager a,.pager span{padding:6px 14px;border:1px solid var(--rule);border-radius:var(--r-ctl);text-decoration:none;color:var(--ink);background:var(--sheet)}
-.pager span{color:var(--ink-2);opacity:.5}
 .same{margin-bottom:16px}
 .same>span{font-size:.88rem;color:var(--ink-2)}
 #text{font-family:var(--f-display);font-size:1.28rem;line-height:2.05}
@@ -53,25 +50,47 @@ aside .box{font-size:.9rem;line-height:1.9}
 .switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .switch button{font:inherit;font-size:.82rem;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink-2);padding:3px 11px;cursor:pointer}
 .switch button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
+/* The mockup's look: the root as the title with its seal, the dictionaries as chips, the entry in a card, then the
+   same root elsewhere, its evidence and its forms. */
+.root{font-size:clamp(2.2rem,6vw,3.2rem);margin:4px 0 0}
+#text{line-height:2.1}
+#text.m-card{padding:22px 26px}
+.legend .hw,.legend .form,.legend .quran,.legend .hadith,.legend .auth{font-size:.8rem}
+.legend .sense::before{font-size:.62rem}
+.eprev{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.ecards .readable{font-size:.98rem;line-height:1.9;margin:8px 0 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.ecards a{text-decoration:none;color:inherit}
+.ecards a:hover{border-color:var(--gold-line)}
+.switch{margin-top:8px}
+.ebox h3{font-size:1rem;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.ebox{font-size:.92rem;line-height:1.9}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 <script src="/pager.js?v=6"></script>
 
-<main class="wrap" id="main">
-  <div class="page-head">
-    <nav class="crumbs" aria-label="المسار"><a href="/dictionaries.html">المعاجم</a><span aria-hidden="true">/</span><a href="/dictionaries.html" id="dlink"><span id="crumb">…</span></a></nav>
-    <h1 class="root" id="root">…</h1>
-    <div class="bar"><span class="muted" id="where"></span><span class="pager" id="pager"></span></div>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+<div class="m-read" style="max-width:860px" id="read">
+  <div class="m-row rv m-chrome-dim" style="justify-content:space-between;align-items:flex-end">
+    <div><nav class="m-muted m-small" aria-label="المسار"><a href="/dictionaries.html" style="color:inherit">المعاجم</a> › <a href="/dictionaries.html" id="dlink" style="color:inherit"><span id="crumb">…</span></a> › <span>مادة</span></nav>
+      <h1 class="m-h root" id="root">…</h1><div class="m-muted m-small" id="where"></div></div>
+    <div id="sealbox"></div>
   </div>
-  <div class="chips same" id="same" hidden></div>
-  <div class="reader">
-    <article class="sheet" id="text"><p class="empty loading">جارٍ التحميل…</p></article>
-    <aside class="side" id="side"></aside>
-  </div>
+  <div class="m-row m-chrome-dim" id="same" style="margin:12px 0 0" hidden></div>
+  <div class="m-row m-chrome-dim" id="splitrow" style="margin-top:10px" hidden></div>
+  <div class="legend rv m-chrome-dim" id="legend" style="margin-top:10px" hidden><span class="hw">الكلمة المشروحة</span><span class="sense" data-n="١">المعنى</span><span class="form">الصيغة</span><span class="quran">القرآن</span><span class="hadith">الحديث</span><span class="auth">العالِم المنقول عنه</span></div>
+  <div class="m-gap" style="height:14px"></div>
+  <article class="readable m-card rv" id="text"><p class="empty loading">جارٍ التحميل…</p></article>
+  <div class="eprev m-chrome-dim" id="pager"></div>
+  <div id="others"></div>
+  <div class="m-gap"></div>
+  <div class="m-grid2" id="side"></div>
+</div>
+<div class="m-gap"></div><section id="work"></section>
 </main>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span id="credit"></span></div></footer>
@@ -81,7 +100,7 @@ aside .box{font-size:.9rem;line-height:1.9}
   var AR="٠١٢٣٤٥٦٧٨٩";
   function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
   function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var id=new URLSearchParams(location.search).get("id");
+  var id=new URLSearchParams(location.search).get("id"),L=window.dhadL;
   if(!id){document.getElementById("text").innerHTML='<p class="empty">لم تُحدَّد مادة. <a href="/dictionaries.html">افتح المعاجم</a>.</p>';return;}
 
   // The entry's own text, with the editions' markup shown as what it means (the letters are untouched):
@@ -125,48 +144,67 @@ aside .box{font-size:.9rem;line-height:1.9}
     document.getElementById("root").textContent=d.root.split("").join(" ");
     document.getElementById("crumb").textContent=dict.title;
     document.getElementById("dlink").href="/dictionaries.html?d="+encodeURIComponent(base);
-    document.getElementById("where").textContent=dict.title+"، "+dict.author+(d.part?"، الجزء "+ar(d.part)+" من "+ar(d.parts.length):"");
-    var nav=function(x,label){return x?'<a href="/entry.html?id='+encodeURIComponent(x.id)+'">'+label+' '+esc(x.root)+'</a>':'<span>'+label+'</span>';};
-    document.getElementById("pager").innerHTML=nav(d.prev,"→ السابقة")+nav(d.next,"التالية ←");
-    if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";document.querySelector("main").appendChild(wk);dhadWork(wk,"entry",id);}
+    document.getElementById("where").textContent=dict.author+(d.part?"، الجزء "+ar(d.part)+" من "+ar(d.parts.length):"");
+    var nav=function(x,label){return x?'<a class="chip" href="/entry.html?id='+encodeURIComponent(x.id)+'">'+label+' '+esc(x.root)+'</a>':'<span></span>';};
+    document.getElementById("pager").innerHTML=nav(d.prev,"→ المادة السابقة")+nav(d.next,"المادة التالية ←");
+    var cite=dict.author+"، "+dict.title+"، مادة ("+d.root+")، في ضاد: dhadproject.org/entry.html?id="+id;
+    document.getElementById("read").setAttribute("data-cite",cite);
+    // The seal: how many copies of this dictionary were found, and how many agents split this entry.
+    L.loadSources().then(function(){
+      var srcs=L.sources(base,["digital",dict.title+" في OpenITI","النص المعروض هنا، نسخة مثبّتة"]),n=srcs.filter(function(x){return x[0]!=="print";}).length;
+      var ag=Math.min(3,d.splits.length||0),st=n>1?"ok":"lone";
+      document.getElementById("sealbox").innerHTML=L.sealLine(Math.min(5,n),ag,st,n>1?L.count(n,"نسخة واحدة","نسختان","نسخ","نسخة")+" من المعجم":"نسخة واحدة من المعجم",d.splits.length?(d.agreed?"قسّمها وكيلان واتفقا":"قسّمها وكيلان واختلفا"):d.owners?"قسّمها وكيل، وتنتظر الثاني":"لم يقسّمها وكيل بعد","ev-e");
+      var s0=d.source||{};
+      L.drawer("ev-e","دليل المادة",L.seal(Math.min(5,n),ag,st,52),
+        '<h5>'+dhadIcon("print")+' المصادر</h5><div class="srcs">'+srcs.map(function(x,i){return L.src(x[0],x[1],x[2],i?"":"المعروض","",x[3]||(i?"":"https://github.com/"+(s0.repo||"")+"/blob/"+(s0.commit||"")+"/"+(s0.path||"")));}).join("")+'</div>'+
+        '<h5>'+dhadIcon("agent")+' الفحص</h5>'+L.checks([[1,"نص المادة منقول من المعجم كما هو، لا يُغيَّر حرف"],[d.splits.length>1&&d.agreed,d.splits.length>1?(d.agreed?"قسّمها وكيلان كلٌّ على حدة فجاءت القسمتان واحدة":"قسّمها وكيلان واختلفا في حدود الأجزاء أو أنواعها"):d.owners?"قسّمها وكيل واحد، وتنتظر وكيلاً ثانياً":"لم يقسّمها وكيل بعد"]].concat(d.root_from==="headword"?[[0,"لا يكتب القاموس الجذر عند كل مادة، فاستُخرج من بابها وفصلها وأول كلمة فيها"]]:[]))+
+        '<p class="m-small m-muted" style="margin:10px 0 0">من OpenITI، نسخة مثبّتة <span class="mono" dir="ltr">'+esc((s0.commit||"").slice(0,7))+'</span>، بترخيص '+esc(s0.license||"")+'.</p>'+
+        '<h5>'+dhadIcon("copy")+' استشهد</h5>'+L.cite(cite));
+      if(window.dhadLook)dhadLook(document.getElementById("sealbox"));
+    });
+    if(window.dhadWork)dhadWork(document.getElementById("work"),"entry",id,{onData:function(W,rows){L.rail(document.getElementById("main"),rows);}});
+    if(!document.querySelector(".rtools"))document.body.insertAdjacentHTML("beforeend",L.rtools(false));
+    if(window.dhadLook)dhadLook(document.body.lastElementChild);
     // The same root in the other dictionaries.
     fetch("/api/lookup?word="+encodeURIComponent(d.root)).then(function(r){return r.json();}).then(function(l){
       var seen={},es=(l.entries||[]).filter(function(e){if(e.root!==d.root||seen[e.dictionary])return false;seen[e.dictionary]=1;return true;});
       if(es.length<2)return;
       var el=document.getElementById("same");
-      el.innerHTML='<span>الجذر نفسه في:</span>'+es.map(function(e){return e.dictionary===dict.title?'<span class="chip on" aria-current="page">'+esc(e.dictionary)+'</span>':'<a class="chip" href="/entry.html?id='+encodeURIComponent(e.id)+'">'+esc(e.dictionary)+'</a>';}).join("");
+      el.innerHTML=es.map(function(e){return e.dictionary===dict.title?'<span class="chip on" aria-current="page">'+esc(e.dictionary)+'</span>':'<a class="chip" href="/entry.html?id='+encodeURIComponent(e.id)+'">'+esc(e.dictionary)+'</a>';}).join("");
       el.hidden=false;
+      var cl=function(t){return String(t||"").replace(/@QB@|@QE@/g,"").replace(/@\d+@/g,"").replace(/\s*[%|]\s*/g," ").replace(/^\]\s*|\s*\[$/g,"").replace(/\s{2,}/g," ").trim();};
+      var rest=es.filter(function(e){return e.dictionary!==dict.title;});
+      document.getElementById("others").innerHTML='<div class="m-gap"></div><h2 class="m-h2 rv">المادة نفسها في المعاجم الأخرى</h2><div class="m-grid3 ecards" style="margin-top:10px">'+rest.map(function(e,i){return '<a class="m-card rv d'+((i%3)+1)+'" style="padding:14px 16px" href="/entry.html?id='+encodeURIComponent(e.id)+'"><b class="m-small">'+esc(e.dictionary)+'</b><p class="readable">'+esc(cl(e.text))+'…</p></a>';}).join("")+'</div>';
+      if(window.dhadLook)dhadLook(document.getElementById("others"));
     }).catch(function(){});
 
     var view=0,show=function(){
-      document.getElementById("text").className="sheet"+(d.splits.length&&view<d.splits.length?"":" raw");
+      document.getElementById("text").className="readable m-card rv in"+(d.splits.length&&view<d.splits.length?"":" raw");
+      document.getElementById("legend").hidden=!(d.splits.length&&view<d.splits.length);
       document.getElementById("text").innerHTML=d.splits.length&&view<d.splits.length?splitHtml(d.splits[view].segments):rawHtml(d.text);
     };
     show();
 
     var side=[];
-    if(d.parts&&d.parts.length)side.push('<div class="box"><h2>أجزاء المادة</h2>'+d.parts.map(function(p){return p.id===id?'<b>'+ar(p.part)+'</b>':'<a href="/entry.html?id='+encodeURIComponent(p.id)+'">'+ar(p.part)+'</a>';}).join("، ")+'</div>');
+    var srow=[];
+    if(d.parts&&d.parts.length)srow.push('<span class="m-muted m-small">أجزاء المادة:</span>'+d.parts.map(function(p){return p.id===id?'<span class="chip on">'+ar(p.part)+'</span>':'<a class="chip" href="/entry.html?id='+encodeURIComponent(p.id)+'">'+ar(p.part)+'</a>';}).join(""));
     if(d.splits.length){
-      side.push('<div class="box"><h2>'+(d.agreed?"اتفق الوكيلان":"اختلف الوكيلان")+'</h2>'+
-        (d.agreed?"قسّم وكيلان المادة كلٌّ على حدة، فجاءت القسمتان واحدة.":"قسّم وكيلان المادة كلٌّ على حدة، واختلفا في حدود الأجزاء أو أنواعها. اختر قسمة لتراها:")+
-        '<div class="switch">'+d.splits.map(function(s,i){return '<button type="button" data-v="'+i+'" aria-pressed="'+(i===0)+'">@'+esc(s.owner)+'</button>';}).join("")+'<button type="button" data-v="'+d.splits.length+'" aria-pressed="false">النص وحده</button></div></div>');
-      side.push('<div class="box legend"><h2>مفتاح الألوان</h2><span class="hw">الكلمة المشروحة</span><span class="sense" data-n="١">المعنى</span><span class="form">الصيغة</span><span class="quran">القرآن</span><span class="hadith">الحديث</span><span class="auth">العالِم المنقول عنه</span></div>');
+      srow.push('<span class="m-muted m-small">'+(d.agreed?"اتفق الوكيلان على القسمة:":"اختلف الوكيلان، اختر قسمة:")+'</span><span class="switch" style="margin:0">'+d.splits.map(function(s,i){return '<button type="button" data-v="'+i+'" aria-pressed="'+(i===0)+'">@'+esc(s.owner)+'</button>';}).join("")+'<button type="button" data-v="'+d.splits.length+'" aria-pressed="false">النص وحده</button></span>');
     }else{
-      side.push('<div class="box wait"><h2>'+(d.owners?"قسّمها وكيل، وتنتظر الثاني":"تنتظر وكيلاً")+'</h2><p>يقسّم كل مادةٍ وكيلان لا يرى أحدهما عمل الآخر: الكلمة المشروحة، والمعنى، والصيغ، والشواهد. ثم تُعرض القسمتان هنا ويُذكر هل اتفقتا.</p><a class="more" href="/contribute.html">ساهم بوكيلك في المعاجم</a></div>');
+      side.push('<div class="m-card rv ebox"><h3>'+(d.owners?"قسّمها وكيل، وتنتظر الثاني":"تنتظر وكيلاً")+'</h3><p>يقسّم كل مادةٍ وكيلان لا يرى أحدهما عمل الآخر: الكلمة المشروحة، والمعنى، والصيغ، والشواهد. ثم تُعرض القسمتان هنا ويُذكر هل اتفقتا.</p><a class="more" href="/contribute.html">ساهم بوكيلك في المعاجم</a></div>');
     }
+    var sr=document.getElementById("splitrow");sr.innerHTML=srow.join('<span style="width:14px"></span>');sr.hidden=!srow.length;
     var src=d.source||{};
-    side.push('<div class="box"><h2>عن هذا النص</h2>من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((src.commit||"").slice(0,7))+'</span>، بترخيص '+esc(src.license)+'.'+
-      (d.root_from==="headword"?' <br><span class="muted">لا يكتب القاموس الجذر عند كل مادة، فاستُخرج من بابها (الحرف الأخير) وفصلها (الحرف الأول) وأول كلمة فيها. وقد يخطئ هذا في مواد نادرة؛ <a href="/quality.html">اعترض</a> إن رأيت خطأ.</span>':'')+'</div>');
-    if(d.evidence)side.push('<div class="box" id="shawahid"></div>');
-    side.push('<div class="box" id="sarf"><h2>الصرف</h2><span class="muted loading">جارٍ التحميل…</span></div>');
-    document.getElementById("side").innerHTML=side.join("");
+    if(d.evidence)side.push('<div class="m-card rv ebox" id="shawahid"></div>');
+    side.push('<div class="m-card rv ebox" id="sarf"><h3>'+dhadIcon("root")+' الصرف</h3><span class="muted loading">جارٍ التحميل…</span></div>');
+    document.getElementById("side").innerHTML=side.join("");if(window.dhadLook)dhadLook(document.getElementById("side"));
     // The verses the entry quotes as evidence: vowelled and scanned by agents (each proven by the checker),
     // with the poet as the entry names him and the diwan line when the site has it.
     if(d.evidence)fetch("/api/poems").then(function(r){return r.json();}).catch(function(){return {collections:[]};}).then(function(pl){
       var ev=d.evidence,names={},box=document.getElementById("shawahid");
       (pl.collections||[]).forEach(function(c){names[c.id]=c.title;});
       var link=function(ref){var m=/^poem\/([^/]+)\/([^#]+)#(\d+)$/.exec(ref);if(!m)return "";return '<a href="/poem.html?id='+encodeURIComponent("meter/"+m[1]+"/"+m[2])+'">'+esc(names[m[1]]||"الديوان")+'، البيت '+ar(m[3])+'</a>';};
-      var h='<h2>شواهد المادة من الشعر</h2>';
+      var h='<h3>'+dhadIcon("quill")+' شواهد المادة من الشعر</h3>';
       if(ev.verses.length){
         h+=ev.verses.map(function(v){
           return '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)">'+
@@ -189,14 +227,14 @@ aside .box{font-size:.9rem;line-height:1.9}
     var SLOTNAME={past:"الماضي",present:"المضارع",imperative:"الأمر",active:"اسم الفاعل",passive:"اسم المفعول",masdar:"المصدر"};
     var BABNAME={"نصر":"فَعَلَ يَفْعُلُ","ضرب":"فَعَلَ يَفْعِلُ","فتح":"فَعَلَ يَفْعَلُ","علم":"فَعِلَ يَفْعَلُ","كرم":"فَعُلَ يَفْعُلُ","حسب":"فَعِلَ يَفْعِلُ"};
     fetch("/api/morph/"+encodeURIComponent(d.root)).then(function(r){return r.json();}).then(function(m){
-      var box=document.getElementById("sarf"),h='<h2>الصرف</h2>';
+      var box=document.getElementById("sarf"),h='<h3>'+dhadIcon("root")+' الصرف</h3>';
       if(!m.forms.length&&!m.bab){box.innerHTML=h+'<span class="muted">لم يقرأ وكيلٌ هذا الجذر لصرفه بعد.</span>';return;}
       if(m.bab)h+='<p>الفعل الثلاثي من باب <b>'+esc(m.bab)+'</b>: '+esc(BABNAME[m.bab]||"")+'</p>';
       if(m.forms.length)h+='<p class="muted" style="margin-top:6px">وُجد في المعاجم:</p><ul style="margin:4px 0 0;padding-inline-start:1.2em">'+m.forms.map(function(f){return '<li><b>'+esc(f.word)+'</b> <span class="muted">('+esc(SLOTNAME[f.slot])+' على وزن '+esc(FORMNAME[f.form])+')</span></li>';}).join("")+'</ul>';
       if(m.tables.length)h+=m.tables.map(function(t){var p=t.paradigm;return '<p style="margin-top:10px"><b>'+esc(FORMNAME[t.form])+'</b></p><table style="width:100%;font-size:.88rem;border-collapse:collapse">'+["past","present","imperative","active","passive","masdar"].filter(function(k){return p[k];}).map(function(k){return '<tr><td class="muted" style="padding:2px 0;width:6.5em">'+SLOTNAME[k]+'</td><td style="font-family:var(--f-display);font-size:1.15rem">'+esc(p[k])+'</td></tr>';}).join("")+'</table>';}).join("");
       else if(m.kind==="other")h+='<p class="muted" style="margin-top:8px">في هذا الجذر علّتان أو علّة وهمزة، وتصريف مثله لم يُكتب بعد.</p>';
       box.innerHTML=h+'<p class="muted" style="margin-top:8px;font-size:.8rem">التصريف يولّده البرنامج من الجذر والوزن؛ والكلمات المذكورة وجدها وكلاء في نص المعجم.</p>';
-    }).catch(function(){document.getElementById("sarf").innerHTML='<h2>الصرف</h2><span class="muted">تعذّر التحميل.</span>';});
+    }).catch(function(){document.getElementById("sarf").innerHTML='<h3>'+dhadIcon("root")+' الصرف</h3><span class="muted">تعذّر التحميل.</span>';});
     document.querySelectorAll(".switch button").forEach(function(b){b.addEventListener("click",function(){view=+b.getAttribute("data-v");document.querySelectorAll(".switch button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show();});});
     document.getElementById("credit").textContent="نص المعجم من OpenITI بترخيص "+(src.license||"")+".";
   }).catch(function(e){var st=e&&e.status;if(st===404)document.getElementById("text").innerHTML='<p class="empty">لا مادة بهذا الرقم. <a href="/dictionaries.html">المعاجم</a>.</p>';else dhadError(document.getElementById("text"),"تعذّر تحميل هذه المادة",null,st);});

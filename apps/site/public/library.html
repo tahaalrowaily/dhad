@@ -19,9 +19,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* The library: shelves first (the kind of work), then the ages as chips, then the works as cards,
    grouped by the age of their authors' deaths. Scanned prints are a shelf of their own. */
+.shelves.m-row{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.shelves .chip:disabled{opacity:.4;cursor:default}
+.mushaf p{margin:10px 0;line-height:1.85}
+.kindh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:26px}
+.kindh h2{margin:0}
 .lib-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap}
 .lib-head>div{display:grid;gap:8px;min-width:0;flex:1 1 380px}
 .find{position:relative;flex:0 1 360px;min-width:min(100%,260px)}
@@ -57,15 +63,8 @@
 .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
 .other a:hover{border-color:var(--ink-2)}
 /* The Quran: its text from Tanzil, and its suras as a strip of bars by length. */
-.mushaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 30px;align-items:center;margin-top:20px;background:linear-gradient(150deg,var(--ok-soft),var(--sheet) 62%);border:1px solid color-mix(in srgb,var(--ok) 35%,var(--rule));border-radius:var(--r);padding:20px 24px}
-.mushaf h2{margin:0 0 6px}
-.mushaf p{margin:0 0 12px;color:var(--ink-2);font-size:.92rem;line-height:1.85}
-.mushaf .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.sbars{display:flex;align-items:flex-end;gap:1px;height:84px}
-.sbars a{flex:1;height:var(--h);min-height:3px;background:var(--ok);opacity:.7;border-radius:1px 1px 0 0;transition:opacity .2s,background .2s}
 .sbars a:hover,.sbars a:focus-visible{opacity:1;background:var(--gold-line)}
 .sbar-l{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-2);margin-top:6px}
-@media (max-width:760px){.mushaf{grid-template-columns:minmax(0,1fr);padding:18px}}
 /* How many sources were found for each work, and the works with one. */
 .srcs{margin-top:16px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px}
 .srcs .hd{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:baseline}
@@ -115,12 +114,14 @@
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap">
-  <div class="page-head lib-head">
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="lib-head rv">
     <div>
-      <h1>المكتبة</h1>
-      <p class="lead" id="total">نصوص التراث كما هي في مصادرها، وما أنجزه الوكلاء عليها وتحقق منه البرنامج.</p>
+      <h1 class="m-h" style="margin:0">المكتبة</h1>
+      <p class="m-muted" id="total" style="margin:0;line-height:1.9">نصوص التراث كما هي في مصادرها، وما أنجزه الوكلاء عليها وتحقق منه البرنامج.</p>
+      <p class="m-muted m-small" style="margin:0">الكتب على رفوفها، وعنوان كل كتاب مقروء. <b>كلما ثخن الكتاب كثرت مصادره</b>، والرقم عدد مصادره، والمحاط بخط أحمر له مصدر واحد.</p>
     </div>
     <label class="find">
       <span class="sr-only">ابحث في المكتبة</span>
@@ -130,16 +131,18 @@
   </div>
   <div class="also" id="also" aria-live="polite"></div>
 
-  <nav class="shelves" id="kinds" aria-label="الرفوف"></nav>
+  <nav class="shelves m-row rv" id="kinds" aria-label="الرفوف"></nav>
 
-  <section class="mushaf" id="mushaf" hidden aria-labelledby="mushaf-h">
-    <div><h2 id="mushaf-h">القرآن الكريم</h2>
-      <p>النص المعتمد من تنزيل، منقول كما هو حرفاً بحرف. لا يعمل وكيل على حرف منه، ولا يُقارن بغيره. بجانب النص: تفسير كل آية من «المختصر»، والإعراب كلمة كلمة.</p>
-      <div class="row"><span class="u-tag ok">١١٤ سورة</span><span class="u-tag ok" id="mushaf-v">٦٬٢٣٦ آية</span><a class="btn small" href="/quran.html">افتح المصحف</a></div></div>
-    <div><div class="sbars" id="sbars" aria-label="السور بطولها"></div><div class="sbar-l"><span>الفاتحة</span><span>كل خط سورة، بطول آياتها</span><span>الناس</span></div></div>
+  <section class="mushaf rv" id="mushaf" hidden aria-labelledby="mushaf-h">
+    <div class="mtxt"><h2 class="m-h" id="mushaf-h" style="margin:2px 0 6px">القرآن الكريم</h2>
+      <div class="m-row"><a class="seal-line" href="/quran.html"><span class="seal" data-src="1" data-ag="0" data-st="std" data-size="40" aria-hidden="true"></span><span class="t"><b class="st-std">النص المعتمد</b><span>من تنزيل، منقول كما هو حرفاً بحرف</span></span></a></div>
+      <p class="m-muted m-small">لا يعمل وكيل على حرف منه، ولا يُقارن بغيره. بجانب النص: تفسير كل آية من «المختصر»، والإعراب كلمة كلمة.</p>
+      <div class="m-row"><span class="tag ok">١١٤ سورة</span><span class="tag ok" id="mushaf-v">٦٬٢٣٦ آية</span><a class="btn" href="/quran.html"><svg class="ic"><use href="#i-book"/></svg> افتح المصحف</a></div></div>
+    <div class="mshape"><b class="m-small">السور بطولها</b><div class="sbars" id="sbars" aria-label="السور بطولها"></div><span class="m-small m-muted">من الفاتحة إلى الناس، كل خط سورة</span></div>
   </section>
+  <div class="m-gap" style="height:16px"></div>
 
-  <section class="srcs" id="srcs" hidden aria-labelledby="srcs-h">
+  <section class="srcs m-card rv" id="srcs" hidden aria-labelledby="srcs-h">
     <div class="hd"><b id="srcs-h">كم مصدراً لكل عمل</b><span>ما وجدناه من نسخ ومطبوعات، قبل فحصه. اضغط جزءاً لترى أعماله.</span></div>
     <div class="sbar" id="sbar"></div>
     <div class="legend"><span><i class="s1"></i>مصدر واحد</span><span><i class="s2"></i>مصدران</span><span><i class="s3"></i>ثلاثة</span><span><i class="s4"></i>أربعة فأكثر</span></div>
@@ -148,7 +151,7 @@
 
   <div class="tools">
     <div class="chips" id="eras" role="group" aria-label="العصر"></div>
-    <div class="sorts"><span id="sorts" role="group" aria-label="الترتيب"></span><span class="views" role="group" aria-label="العرض"><button type="button" data-view="cards" aria-pressed="true">بطاقات</button><button type="button" data-view="shelf" aria-pressed="false">رفوف</button></span></div>
+    <div class="sorts"><span id="sorts" role="group" aria-label="الترتيب"></span><span class="views" role="group" aria-label="العرض"><button type="button" data-view="shelf" aria-pressed="true">رفوف</button><button type="button" data-view="cards" aria-pressed="false">بطاقات</button></span></div>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <div id="list"><p class="empty loading">جارٍ التحميل…</p></div>
@@ -197,11 +200,11 @@
 
   var quiet=false,works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time",view:"cards",s:0},shown=150,PREVIEW=6;
   var qs=new URLSearchParams(location.search);
-  state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";state.view=qs.get("v")==="shelf"?"shelf":"cards";state.s=+qs.get("s")||0;
+  state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";state.view=qs.get("v")==="cards"?"cards":"shelf";state.s=+qs.get("s")||0;
   var input=document.getElementById("q");
   input.value=state.q;
 
-  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="cards")p.set("v",state.view);if(state.s)p.set("s",state.s);
+  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="shelf")p.set("v",state.view);if(state.s)p.set("s",state.s);
     try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
   function matches(w,ws){if(!ws.length)return true;var hay=fold(w.title+" "+w.author);return ws.every(function(x){return hay.indexOf(x)>=0;});}
   function mark(s,ws){var t=esc(s);if(!ws.length)return t;
@@ -235,7 +238,7 @@
       if(inShelf(w,state.k,ws)){if(e)ec[e]=(ec[e]||0)+1;ec[""]++;}});
     var kinds=document.getElementById("kinds");
     kinds.innerHTML=KINDS.map(function(t){var n=kc[t.id]||0;
-      return '<button type="button" class="shelf" data-v="'+t.id+'" aria-pressed="'+(state.k===t.id)+'"'+(t.id&&!n&&state.k!==t.id?" disabled":"")+'><b>'+esc(t.label)+'</b><span>'+(!n?"لا شيء":t.id==="quran"?"١١٤ سورة":count(n,UNITS[t.u]||UNITS.work))+'</span></button>';}).join("");
+      return '<button type="button" class="chip'+(state.k===t.id?' on':'')+'" data-v="'+t.id+'" aria-pressed="'+(state.k===t.id)+'"'+(t.id&&!n&&state.k!==t.id?" disabled":"")+'>'+esc(t.label)+' <span class="n">'+(t.id==="quran"?"١١٤":ar(n))+'</span></button>';}).join("");
     kinds.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.k=b.getAttribute("data-v");if(state.sort==="done"&&state.k!=="diwan")state.sort="time";shown=150;render();});});
     var on=kinds.querySelector('[aria-pressed="true"]');if(on&&kinds.scrollWidth>kinds.clientWidth)on.scrollIntoView({block:"nearest",inline:"center"});
     var eras=document.getElementById("eras");
@@ -258,20 +261,27 @@
     document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-view")===state.view?"true":"false");});
     extras(ws);
     if(!list.length)html='<p class="empty">لا شيء بهذا الاسم في المكتبة. جرّب كلمة أقصر، أو <a href="/sources.html">اقترح مصدراً</a>.</p>';
+    else if(state.sort==="time"&&state.view==="shelf"&&preview&&!state.k){
+      var KH={hadith:"الحديث",diwan:"الدواوين",book:"كتب الأدب",dictionary:"المعاجم",proverbs:"الأمثال",narrators:"الرواة"};
+      ["hadith","diwan","book","dictionary","proverbs","narrators"].forEach(function(k){var g=list.filter(function(w){return w.kind===k;});if(!g.length)return;
+        g.sort(function(a,b){return (b.src||0)-(a.src||0)||(a.died||9999)-(b.died||9999);});
+        html+='<section class="kind rv"><div class="kindh"><h2 class="m-h2">'+KH[k]+' <span class="m-muted m-small" style="font-weight:400">'+ar(g.length)+'</span></h2><button type="button" class="m-small chip" data-kind="'+k+'">'+(g.length>24?'كلها':'افتح الرف')+' ←</button></div>'+block(g.slice(0,24),ws)+'</section>';});
+    }
     else if(state.sort==="time"){
       var groups=[],by={};
       list.forEach(function(w){var e=eraOf(w)||"x";if(!by[e]){by[e]=[];groups.push(e);}by[e].push(w);});
       var left=preview?Infinity:shown;
       groups.forEach(function(e){if(left<=0)return;var g=by[e],era=ERAS.filter(function(x){return x.id===e;})[0];
         var PV=state.view==="shelf"?24:PREVIEW,part=preview?g.slice(0,PV):g.slice(0,left);left-=part.length;
-        html+='<section class="era"><h2>'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2>'+block(part,ws);
+        html+='<section class="era"><h2 class="m-h2">'+(e==="q"?"القرآن الكريم":era?esc(era.label)+'<small>'+era.span+'</small>':"مطبوعات بلا تاريخ")+'</h2>'+block(part,ws);
         if(preview&&g.length>PV&&era)html+='<p class="rest">و'+count(g.length-PV,UNITS.work)+' أخرى في هذا العصر. <button type="button" data-era="'+e+'">اعرضها كلها</button></p>';
         html+='</section>';});
     } else html='<div style="margin-top:18px">'+block(list.slice(0,shown),ws)+'</div>';
-    if(state.view==="shelf"&&list.length)html='<p class="shelf-key">كلما ثخن الكتاب كثرت مصادره، والرقم عدد مصادره، والمحاط بخط متقطع له مصدر واحد.</p>'+html;
     if(!preview&&list.length>shown)html+='<button type="button" class="btn plain showmore" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';
     // Cards rise in when a shelf or an age is chosen, not on every key typed or when the progress arrives.
     var el=document.getElementById("list");el.innerHTML=html;el.classList.toggle("calm",quiet);kinds.classList.toggle("calm",quiet);quiet=false;
+    el.querySelectorAll("[data-kind]").forEach(function(b){b.addEventListener("click",function(){state.k=b.getAttribute("data-kind");render();document.getElementById("kinds").scrollIntoView({behavior:"smooth",block:"start"});});});
+    if(window.dhadLook)dhadLook(el);
     el.querySelectorAll("[data-era]").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-era");render();document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"});});});
     var m=document.getElementById("more");if(m)m.addEventListener("click",function(){shown+=150;render();});
     // A search can also be a word to look up, or a line to check.
@@ -314,7 +324,9 @@
   document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==input&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();input.focus();}});
 
   function load(){
-    fetch("/data/catalog.json").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){works=d.works||[];
+    Promise.all([fetch("/data/catalog.json").then(function(r){if(!r.ok)throw r.status;return r.json();}),fetch("/data/sources.json").then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})]).then(function(res){var d=res[0],sj=res[1];works=d.works||[];
+      // Works the catalog gives no count of sources for (the hadith collections): the copy shown and the others found.
+      works.forEach(function(w){if(w.src||w.kind==="scan"||w.kind==="quran")return;var e=sj[String(w.id).replace("citation/","")];if(e)w.src=1+(e.o||[]).length+(e.s||[]).length;});
       works.forEach(function(w){if(w.kind==="scan"&&w.author)scansBy[w.author]=(scansBy[w.author]||0)+1;});render();})
       .catch(function(e){dhadError(document.getElementById("list"),"تعذّر تحميل الفهرس",load,e);});
   }

@@ -20,259 +20,255 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
-/* Layout: a page of a printed diwan. Each line (بيت) is two justified halves with the line number between them,
-   inside the manuscript's ruled frame; meter, rhyme and the feet of each half sit with the text they describe. */
-.page-head h1{font-family:var(--f-display);font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.6}
-
-.abyat{display:grid;gap:4px;max-width:44em;margin-inline:auto}
-.bayt{display:grid;grid-template-columns:minmax(0,1fr) 3em minmax(0,1fr);align-items:start;padding-block:6px}
-.bayt.here{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
-.half{font-family:var(--f-display);font-size:1.45rem;line-height:1.85}
-/* both halves lean toward the line number in the middle; words keep their natural spacing */
-.bayt > .h1{text-align:left}
-.bayt > .h2{text-align:right}
-.n{font-family:var(--f-display);font-size:.95rem;color:var(--gold);text-align:center;padding-top:.45em}
-button.n{font:inherit;font-family:var(--f-display);font-size:.95rem;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;padding:.45em 0 4px;color:var(--gold)}
-button.n:hover,button.n:focus-visible{background:var(--gold-soft)}
-button.n .dots{display:flex;gap:2px}button.n .dots i{width:4px;height:4px;border-radius:50%;background:var(--gold-line);opacity:.8}
-.antip{font-size:.8rem;color:var(--ink-2);margin:8px 0 0;display:flex;gap:6px;align-items:center}
-.feet{display:block;font-family:var(--f-body);font-size:.74rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
-.bayt.pending .half{color:var(--ink-2)}
-.why{grid-column:1 / -1;text-align:center;font-size:.8rem;color:var(--warn)}
-.why a{color:inherit}
-.why .said{display:block;opacity:.75;font-size:.72rem;overflow-wrap:anywhere}
-.why.ok{color:var(--ok)}
-.irab.gl p{margin:2px 0}.irab{grid-column:1 / -1;font-size:.82rem;color:var(--ink-2);margin-top:4px}.irab summary{cursor:pointer;color:var(--lapis);text-align:center}.irab ul{margin:6px 0 0;padding-inline-start:1.2em;columns:2 16em}
-.part-note{text-align:center;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px;margin:10px 0}
-body:not(.L-feet) .feet{display:none}
-.irab.parse{display:none;margin:6px 0 4px}body.L-irab .irab.parse{display:block}.irab.parse .ilin{gap:5px}.irab.parse .ilin .wd{padding:3px 8px 4px;min-width:3.4rem}.irab.parse .ilin .wd b{font-size:1rem}.irab.parse .ilin-key{display:none}
-body:not(.L-gloss) .irab.gl{display:none}
-.purp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:.84rem;color:var(--ink-2)}body:not(.L-purpose) .purp{display:none}
-.purp .tag{border:1.5px solid var(--gold-line);color:var(--gold);border-radius:999px;padding:0 10px}.purp .tag.pend{border-style:dashed}
-
-.join textarea{font:inherit;font-size:.92rem;width:100%;resize:none;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);padding:8px 10px}
-.mono{font-family:var(--f-mono);font-size:.8rem;direction:ltr;text-align:right}
-dd bdi.mono{white-space:nowrap}
-
-@media (max-width:640px){
-  .bayt{grid-template-columns:2em minmax(0,1fr)}
-  .bayt .n{grid-row:1 / span 2;padding-top:.3em}
-  .bayt > .h1{grid-column:2;text-align:right}
-  .bayt > .h2{grid-column:2;text-align:left;padding-inline-start:1.5em}
-  .half{font-size:1.25rem;line-height:1.75}
-}
+/* A calm reading page: the poem is the one main thing; each verse ends in its seal; a word, a verse number or a seal
+   opens what is known about it. */
+.phead h1{font-family:var(--f-display);font-weight:600}
+.crumbs-m{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumbs-m a{color:var(--ink-2);text-decoration:none}.crumbs-m a:hover{color:var(--ink)}
+.readable .verse{cursor:default}
+.verse .n{border:0;background:none;font:inherit;font-family:var(--f-body);font-size:.75rem;color:var(--ink-2);cursor:pointer;border-radius:8px;padding:6px 0;line-height:1.2}
+.verse .n:hover,.verse .n:focus-visible{background:var(--gold-soft);color:var(--ink)}
+.verse .n i{display:block;width:4px;height:4px;border-radius:50%;background:var(--gold-line);margin:3px auto 0}
+.verse.pending .h{color:var(--ink-2)}
+.readable .w.g{text-decoration:underline dotted var(--gold-line);text-underline-offset:.35em;text-decoration-thickness:1.5px}
+.readable .w.on{background:var(--gold-soft)}
+.verse .why{grid-column:1/-1;text-align:center;font-family:var(--f-body);font-size:.78rem;line-height:1.7;color:var(--warn);margin:0}
+.verse .why.ok{color:var(--ok)}
+.verse .why .said{display:block;opacity:.75;font-size:.72rem;overflow-wrap:anywhere}
+.part-note{text-align:center;font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);border-block:1px dashed var(--rule);padding:6px;margin:10px 0}
+.beatcard{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.beatcard .beats{margin:6px 0 18px}
+.beatcard .nm{font-size:.78rem;color:var(--ink-2);margin-top:2px}
+.ctacard{display:flex;gap:14px;align-items:center;background:var(--lapis-soft);border-color:transparent;flex-wrap:wrap}
+.ctacard>div{flex:1;min-width:12rem}
+.pop .w-h{font-family:var(--f-display);font-size:1.3rem;margin:0 0 4px}
+.pop .row{display:flex;gap:8px;align-items:baseline;border-top:1px solid var(--rule-2);padding:6px 0;font-size:.84rem;line-height:1.7}
+.pop .row b{flex:none;color:var(--gold);font-weight:500;min-width:3.5rem}
+.pop .row .wd{display:inline}
+.ev .quote{font-family:var(--f-display);font-size:1.25rem;line-height:2;text-align:center;margin:4px 0 10px}
+.ev .quote span{display:block}
+.ev .an-src{font-size:.76rem;color:var(--ink-2)}
+.ev dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.86rem}
+.ev dt{color:var(--ink-2)}.ev dd{margin:0}
+.mono{font-family:var(--f-mono);font-size:.78rem;direction:ltr;unicode-bidi:isolate}
+#pg-poem{margin-top:18px}
+@media (max-width:700px){.verse .why{grid-column:1/-1}}
 </style>
 </head>
 <body>
+<div class="progress"></div>
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/pager.js?v=6"></script>
-<script src="/layers.js?v=1"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap" id="main"><p class="empty">جارٍ تحميل القصيدة…</p></main>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty">جارٍ تحميل القصيدة…</p></main>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الدواوين من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
 
 <script>
 (function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var L=dhadL,ar=dhadAr,esc=dhadEsc,I=dhadIcon;
   function abyat(n){return n===1?"بيت واحد":n===2?"بيتان":(n%100>=3&&n%100<=10)?ar(n)+" أبيات":ar(n)+(n>=100&&n%100<3?" بيت":" بيتاً");}
   function day(t){return t?t.slice(0,10):"";}
   var main=document.getElementById("main");
   var id=new URLSearchParams(location.search).get("id");
   if(!id){main.innerHTML='<p class="empty">لم تُحدَّد قصيدة. <a href="/library.html?k=diwan">الدواوين</a>.</p>';return;}
-  var vowels=true;
-  // Labels of the marked layers, with their colour (var(--k1)…var(--k6), from layers.js).
   var NM={person:["علم",1],place:["مكان",2],tribe:["قبيلة",3],book:["كتاب",4],group:["جماعة",5],day:["يوم من أيام العرب",6]};
   var RH={simile:["تشبيه",1],metaphor:["استعارة",2],metonymy:["كناية",3],antithesis:["طباق",4],contrast:["مقابلة",5],wordplay:["جناس",6]};
   function owners(n){return n===1?"علّمه مالك واحد":n===2?"علّمه مالكان":"علّمه "+ar(n)+(n<=10?" ملّاك":" مالكاً");}
-  function best(list,layer){return list.filter(function(m){return m.layer===layer;}).sort(function(a,b){return b.owners-a.owners;})[0];}
-  // The attributes of a word (or of the space between two words of one mark): the name and figure of speech
-  // it is part of, and its root; the page's CSS shows each only while its layer is on.
-  function wattrs(list,r){
-    var nm=best(list,"names"),rh=best(list,"rhetoric"),cls=["w"],st=[],a="",tt=[];
-    if(nm&&NM[nm.label]){a+=' data-nm="'+nm.label+'"';st.push("--cn:var(--k"+NM[nm.label][1]+")");if(nm.owners<3)cls.push("np");tt.push(NM[nm.label][0]+"، "+owners(nm.owners));}
-    if(rh&&RH[rh.label]){a+=' data-rh="'+rh.label+'"';st.push("--cr:var(--k"+RH[rh.label][1]+")");if(rh.owners<3)cls.push("rp");tt.push(RH[rh.label][0]+"، "+owners(rh.owners));}
-    if(r){a+=' data-root="'+esc(r.r)+'"';if(r.owners<2)cls.push("lp");tt.push("الجذر: "+r.r);}
-    return ' class="'+cls.join(" ")+'"'+a+(st.length?' style="'+st.join(";")+'"':"")+(tt.length?' title="'+esc(tt.join(" | "))+'"':"");
-  }
-  // One half of a line, word by word. When the vowelled half has as many words as the plain one, each word
-  // carries both forms; otherwise the half switches as a whole (and shows its marks only unvowelled).
-  function words(l,half){
-    var p=l[half].split(/\s+/).filter(Boolean),vt=l[half+"_v"],vs=vt?vt.split(/\s+/).filter(Boolean):null,same=!vs||vs.length===p.length;
-    var ms=(l.marks||[]).filter(function(m){return m.half===half;}),rs=(l.roots&&l.roots[half])||[];
-    function at(i){return ms.filter(function(m){return m.from<=i&&i<=m.to;});}
-    var html=p.map(function(w,i){
-      var here=at(i),gap="";
-      if(i<p.length-1){var nx=at(i+1),common=here.filter(function(m){return nx.indexOf(m)>=0;});gap=common.length?'<span'+wattrs(common,null)+'> </span>':" ";}
-      return '<span'+wattrs(here,rs[i])+(vs&&same?' data-p="'+esc(w)+'" data-v="'+esc(vs[i])+'"':"")+'>'+esc(w)+'</span>'+gap;
-    }).join("");
-    return '<span class="t"'+(vs&&!same?' data-whole="'+esc(vt)+'"':"")+'>'+html+'</span>';
-  }
-  // Under each verse number, a dot for each kind of analysis the verse has (parsing, glosses, figures, names, roots).
-  function anDots(l){var n=(l.irab?1:0)+(l.glosses&&l.glosses.length?1:0)+((l.marks||[]).some(function(m){return m.layer==="rhetoric";})?1:0)+((l.marks||[]).some(function(m){return m.layer==="names";})?1:0)+(l.roots?1:0);
-    return n?'<span class="dots" aria-hidden="true">'+new Array(n+1).join("<i></i>")+'</span>':"";}
-  // The analysis of one verse, in a sheet: its meter and feet, its parsing word by word, its hard words, its
-  // figures of speech and names, its roots, and the dictionaries that quote it. A kind nobody has done yet says
-  // so, with the instructions that give it to one's own agent.
-  function analysis(d,l){
-    var LY=d.layers||{},q=function(h){return l[h+"_v"]||l[h];};
-    function open1(x){return x?((x.open&&x.open.length?x.open:x.tasks)||[])[0]:null;}
-    function none(what,layer){var t=open1(LY[layer]);return '<p class="none">لم يعمل وكيل على '+what+' في هذا البيت بعد.'+(t?'<br><button type="button" class="give" data-cmd="'+esc(dhadCmd.task(t))+'">'+dhadIcon("agent")+' أعطها وكيلك</button>':'')+'</p>';}
-    function agree(n,need){return n>=need?'<span class="u-tag ok">'+dhadIcon("check")+' اتفق عليه '+ar(n)+' ملّاك</span>':'<span class="u-tag gold">'+owners(n)+'، وينتظر غيره</span>';}
-    function sec(ic,t,tag,body){return '<section class="an"><h3>'+dhadIcon(ic)+' '+t+(tag||"")+'</h3>'+body+'</section>';}
-    function span(m){var w=(l[m.half]||"").split(/\s+/).filter(Boolean);return w.slice(m.from,m.to+1).join(" ");}
-    var h='<div class="quote"><span>'+esc(q("sadr"))+'</span><span>'+esc(q("ajuz"))+'</span></div>';
-    // Meter
-    h+=sec("meter","الوزن",d.meter_ar?' <span class="u-tag lap">'+esc(d.meter_ar)+'</span>':'',
-      l.sadr_feet||l.ajuz_feet?['sadr','ajuz'].map(function(k,i){var f=(l[k+"_feet"]||"").split(/\s+/).filter(Boolean);return f.length?'<div class="feetrow"><small>'+(i?"العجز":"الصدر")+'</small>'+f.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>':"";}).join("")+'<p class="src">التقطيع من عمل وكيل، وفحصه برنامج العروض.</p>':none("وزنه","meter"));
-    // Parsing
-    h+=sec("root","الإعراب",LY.irab&&LY.irab.owners?' '+agree(LY.irab.owners,2):'',l.irab?dhadIrab(l.irab)+'<p class="src">كل كلمة بإعرابها تحتها، ولون الخط حالها الإعرابية. فحصه برنامج النحو على التشكيل المعتمد.</p>':none("إعرابه","irab"));
-    // Hard words
-    h+=sec("book","الغريب","",l.glosses&&l.glosses.length?'<div class="glist">'+l.glosses.map(function(g){return '<div class="g"><b>'+esc(g.word)+'</b><span>'+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a></span></div>';}).join("")+'</div>':((LY.gloss||{}).n?'<p class="none">لا غريب في هذا البيت بحسب ما قُبل من العمل.</p>':none("غريبه","gloss")));
-    // Figures of speech and names
-    ["rhetoric","names"].forEach(function(L){
-      var M=L==="rhetoric"?RH:NM,ms=(l.marks||[]).filter(function(m){return m.layer===L&&M[m.label];});
-      h+=sec(L==="rhetoric"?"star":"person",L==="rhetoric"?"البلاغة":"الأعلام","",ms.length?'<div class="mlist">'+ms.map(function(m){return '<span class="m'+(m.owners<3?" pend":"")+'" style="--c:var(--k'+M[m.label][1]+')"><b>'+esc(span(m))+'</b><span>'+esc(M[m.label][0])+'، '+esc(owners(m.owners))+'</span></span>';}).join("")+'</div><p class="src">الخط المتصل: اتفق عليه ثلاثة ملّاك أو أكثر، والمتقطع: ينتظر أن يؤكده غيرهم.</p>':((LY[L]||{}).n?'<p class="none">لم يُعلَّم في هذا البيت شيء من '+(L==="rhetoric"?"البلاغة":"الأعلام")+'.</p>':none(L==="rhetoric"?"بلاغته":"أعلامه",L)));
-    });
-    // Roots
-    var rr=[];["sadr","ajuz"].forEach(function(k){var w=(l[k+"_v"]||l[k]||"").split(/\s+/).filter(Boolean),r=(l.roots&&l.roots[k])||[];r.forEach(function(x,i){if(x&&x.r)rr.push({w:w[i]||"",r:x.r,o:x.owners});});});
-    h+=sec("root","الجذور","",rr.length?'<div class="rootrow">'+rr.map(function(x){return '<a href="/search.html?q='+encodeURIComponent(x.r)+'"'+(x.o<2?' class="pend"':'')+'><b>'+esc(x.w)+'</b><span>'+esc(x.r.split("").join(" "))+'</span></a>';}).join("")+'</div><p class="src">جذر كل كلمة من عمل وكيل، والباهت لم يتفق عليه اثنان بعد.</p>':none("جذوره","lemma"));
-    // Quoted in the dictionaries
-    var qs=(d.quoted_in||[]).filter(function(x){return x.line===l.n;});
-    if(qs.length)h+=sec("quote","استشهدت به المعاجم","",'<ul style="margin:0;padding-inline-start:1.2em">'+qs.map(function(x){return '<li><a href="/entry.html?id='+encodeURIComponent(x.entry)+'">'+esc(x.dictionary||"المعجم")+'، مادة '+esc(x.root)+'</a></li>';}).join("")+'</ul>');
-    return h;
-  }
-  function showVowels(){
-    document.querySelectorAll(".w[data-v]").forEach(function(w){w.textContent=w.getAttribute(vowels?"data-v":"data-p");});
-    document.querySelectorAll(".t[data-whole]").forEach(function(t){if(vowels){t._p=t._p||t.innerHTML;t.textContent=t.getAttribute("data-whole");}else if(t._p)t.innerHTML=t._p;});
-  }
-  // The poem's purposes (أغراض), as tags under its title: solid once three owners agree.
-  function purposes(P){
-    if(!P||!P.labels||!P.labels.length)return "";
-    return '<div class="purp"><span>الغرض:</span>'+P.labels.map(function(x){return '<span class="tag'+(x.owners<3?" pend":"")+'" title="'+esc(owners(x.owners))+'">'+esc(x.label)+'</span>';}).join("")+'</div>';
-  }
+  // Long (L) and short (S) syllables of each foot, for the drawn beats. A foot not in this list shows its name only.
+  var FEET={"فعولن":"SLL","فعول":"SLS","فعولُ":"SLS","فعو":"SL","مفاعيلن":"SLLL","مفاعيلُ":"SLLS","مفاعيل":"SLLS","مفاعلن":"SLSL","مفاعي":"SLL",
+    "فاعلن":"LSL","فعِلن":"SSL","فعلن":"SSL","فعْلن":"LL","فعْ":"L","فع":"L","فعل":"SL","مستفعلن":"LLSL","مستعلن":"LSSL","متفعلن":"SLSL","مفتعلن":"LSSL","مفعولن":"LLL",
+    "متفاعلن":"SSLSL","متْفاعلن":"LLSL","مستفعلان":"LLSLL","مفاعلتن":"SLSSL","مفاعلْتن":"SLLL","فاعلاتن":"LSLL","فعلاتن":"SSLL","فاعلاتُ":"LSLS","فاعلات":"LSLS",
+    "مفعولات":"LLLS","مفعولاتُ":"LLLS","فاعلاتان":"LSLLL","فاعلان":"LSLL","فعولان":"SLLL","مفاعلان":"SLSLL","فعلاتُ":"SSLS","مستفعلْ":"LLL","فاعلْ":"LL","فعولْ":"SLL","متفاعلْ":"SSLL"};
+  function feetData(s){return (s||"").split(/\s+/).filter(Boolean).map(function(f){var k=f.replace(/[ًٌٍَّ]/g,"");return {n:f,p:FEET[k]||FEET[k.replace(/[ُِْ]/g,"")]||""};});}
+  function beatsFor(l){var f=feetData(l.sadr_feet).concat(feetData(l.ajuz_feet));return f.length&&f.every(function(x){return x.p;})?f:null;}
 
-  // A challenged result says so, with a link to the challenge.
-  function disputeBadge(taskPrefix,el){
-    if(!el)return;
-    fetch("/api/disputes?task="+encodeURIComponent(taskPrefix)).then(function(r){return r.json();}).then(function(d){
-      var open=d.disputes.filter(function(x){return x.status==="open";}).length,up=d.disputes.filter(function(x){return x.status==="upheld";}).length;
-      if(!open&&!up)return;
-      var b=document.createElement("a");b.href="/quality.html#disputes";b.className="pill "+(open?"p-warn":"p-plain");
-      b.textContent=open?"معترض عليه":"سُحبت نتيجة سابقة بعد اعتراض";el.appendChild(b);
-    }).catch(function(){});
-  }
-
-  function render(d){
-    var coll=d.poem&&d.poem.poet?"ديوان "+d.poem.poet:"ديوان";
-    document.title=(d.lines[0]?d.lines[0].sadr:"قصيدة")+" | ضاد";
-    var meter=d.meter_ar?'<b>'+esc(d.meter_ar)+'</b>':(d.poem&&d.poem.source_meter_hint?'<b>'+esc(d.poem.source_meter_hint)+'</b> <span>(بحسب الطبعة، لم يُفحص بعد)</span>':'<b>لم يُحدَّد بعد</b>');
-    var st=d.status==="done"?'<span class="pill p-ok">مشكولة ومتحقَّق منها</span>':d.status==="partial"?'<span class="pill p-warn">مكتملة جزئياً</span>':'<span class="pill p-plain">تنتظر وكيلاً</span>';
-    var LY=d.layers||{};
+  function render(d,cat){
+    var LY=d.layers||{},work=(cat.works||[]).find(function(w){return w.id===d.collection;})||{};
+    var poet=d.poem&&d.poem.poet||work.author||"",coll=work.title||(poet?"ديوان "+poet:"ديوان");
+    var pm=/^(.*\/p)(\d+)$/.exec(d.id),num=pm?Number(pm[2]):null;
+    var first=d.lines[0]?d.lines[0].sadr:"";
+    document.title=first+(poet?"، "+poet:"")+" | ضاد";
+    var cite=poet+"، "+coll+(num?"، القصيدة "+ar(num):"")+". عن ضاد، dhadproject.org";
+    var nsrc=Math.max(1,work.src||1),checked=d.lines.filter(function(l){return l.checked;}).length,owners_=[];
+    (d.checked_by||[]).forEach(function(c){if(owners_.indexOf(c.owner)<0)owners_.push(c.owner);});
+    var ag=Math.min(3,(d.checked_by||[]).length);
+    var pst=!checked?"new":nsrc>1?"ok":"lone";
+    var srcName=nsrc===1?"مصدر واحد":nsrc===2?"مصدران":ar(nsrc)+(nsrc<=10?" مصادر":" مصدراً");
+    var sub=!checked?"لم يُشكَّل بيت منها بعد":checked===d.lines.length?(d.lines.length===1?"البيت مشكول ومتحقَّق منه":"أبياتها كلها مشكولة ومتحقَّق منها"):abyat(checked)+" من "+ar(d.lines.length)+" مشكولة، والباقي ينتظر";
+    var meter=d.meter_ar||(d.poem&&d.poem.source_meter_hint?d.poem.source_meter_hint:"");
+    var rh=d.rhyme_detail;
+    var tags='<span class="tag gold">'+I("meter")+' '+(meter?esc(meter)+(d.meter_ar?"":"، بحسب الطبعة"):"البحر لم يُحدَّد بعد")+'</span>'+
+      (rh&&(rh.name||rh.rawi)?'<span class="tag lap">'+esc(rh.name||"روي "+rh.rawi)+'</span>':d.rhyme?'<span class="tag lap">'+esc(d.rhyme)+'</span>':'')+
+      '<span class="tag">'+abyat(d.lines.length)+'</span>'+
+      (LY.purpose&&LY.purpose.labels?LY.purpose.labels.map(function(x){return '<span class="tag'+(x.owners<3?"":" ok")+'" title="الغرض، '+esc(owners(x.owners))+'">'+esc(x.label)+'</span>';}).join(""):"");
     var collHref=d.collection?"/browse.html?c="+encodeURIComponent(d.collection):"/library.html?k=diwan";
-    var html='<div class="page-head"><nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true">/</span><a href="/library.html?k=diwan">الدواوين</a><span aria-hidden="true">/</span><a href="'+collHref+'">'+esc(coll)+'</a></nav>'+
-      '<h1>'+esc(d.lines[0]?d.lines[0].sadr:"")+'</h1>'+
-      '<div class="meta"><span>البحر: '+meter+'</span><span>القافية: <b>'+esc(d.rhyme_detail?d.rhyme_detail.name:(d.rhyme||"—"))+'</b></span><span><b>'+abyat(d.lines.length)+'</b></span>'+st+'</div>'+
-      purposes(LY.purpose)+'<div id="layers"></div></div>';
-    html+='<div class="reader"><div>';
 
-    html+='<section class="jadwal" aria-label="أبيات القصيدة"><div class="in"><div class="abyat">';
-    var lastChecked=null;
+    var h='<div class="m-read" style="max-width:900px" data-cite="'+esc(cite)+'">'+
+      '<div class="m-chrome-dim rv phead"><nav class="m-muted m-small crumbs-m" aria-label="المسار"><a href="/library.html?k=diwan">الدواوين</a><span aria-hidden="true">›</span><a href="'+collHref+'">'+esc(coll)+'</a>'+(num?'<span aria-hidden="true">›</span><span>القصيدة '+ar(num)+'</span>':'')+'</nav>'+
+      '<div class="m-row" style="justify-content:space-between;margin-top:6px"><h1 class="m-h" style="margin:0">'+esc(first)+'</h1>'+L.sealLine(Math.min(5,nsrc),ag,pst,srcName,sub,"ev-poem")+'</div>'+
+      '<div class="m-row" id="tags" style="margin-top:8px">'+tags+'</div></div>'+
+      '<div class="m-gap"></div><div class="readable rv" id="verses">';
+    var last=null;
     d.lines.forEach(function(l){
-      if(lastChecked!==null&&lastChecked!==l.checked)html+='<p class="part-note">'+(l.checked?'الأبيات التالية مشكولة ومتحقَّق منها':'الأبيات التالية لم تُشكَّل بعد')+'</p>';
-      lastChecked=l.checked;
-      var v=!!l.sadr_v;
-      html+='<div class="bayt'+(v?'':' pending')+'" id="b'+l.n+'" data-v="'+(v?1:0)+'">'+
-        '<div class="half h1">'+words(l,"sadr")+(l.sadr_feet?'<span class="feet">'+esc(l.sadr_feet)+'</span>':'')+'</div>'+
-        '<button type="button" class="n" data-an="'+l.n+'" title="تحليل البيت" aria-label="تحليل البيت '+ar(l.n)+'">'+ar(l.n)+anDots(l)+'</button>'+
-        '<div class="half h2">'+words(l,"ajuz")+(l.ajuz_feet?'<span class="feet">'+esc(l.ajuz_feet)+'</span>':'')+'</div>'+
-        (l.glosses&&l.glosses.length?'<div class="irab gl">'+l.glosses.map(function(g){return '<p><b>'+esc(g.word)+'</b>: '+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">(مادة '+esc(g.root)+')</a></p>';}).join("")+'</div>':'')+
-        (l.irab?'<div class="irab parse">'+dhadIrab(l.irab)+'</div>':'')+
-        // A line no meter fits as the edition has it: most often a slip of the edition. Its GitHub issue, where a
-        // reading can be proposed; the agent's own words below, in the language it wrote them.
-        (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. '+
-          '<a href="https://github.com/tahaalrowaily/dhad/issues?q='+encodeURIComponent('is:issue label:text "'+d.id+'"')+'">المسألة على GitHub</a>'+
-          '<bdi class="said" dir="auto">'+esc(l.reason)+'</bdi></p>':'')+
-        // An approved reading of the line: the edition's word, and why the reading replaces it.
-        (l.readings?l.readings.map(function(x){return '<p class="why ok">في الطبعة «'+esc(x.edition||"")+'»، والقراءة المعتمدة: «'+esc(x.ajuz||x.sadr||"")+'»'+(l.read?'، وعليها التشكيل':'، ولم يُشكَّل عليها بعد')+'.'+
-          '<span class="said">'+esc(x.why)+'</span></p>';}).join(""):'')+
+      if(last!==null&&last!==l.checked)h+='<p class="part-note">'+(l.checked?'الأبيات التالية مشكولة ومتحقَّق منها':'الأبيات التالية لم تُشكَّل بعد')+'</p>';
+      last=l.checked;
+      var st=!l.checked?"new":(l.readings||l.unscannable)?"fork":nsrc>1?"ok":"lone";
+      var info=(l.irab?1:0)+(l.glosses&&l.glosses.length?1:0)+((l.marks||[]).length?1:0)+(l.roots?1:0);
+      h+='<div class="verse'+(l.checked?'':' pending')+'" id="b'+l.n+'" data-n="'+l.n+'">'+
+        '<button type="button" class="n" data-ev="ev-v" data-v="'+l.n+'" aria-label="البيت '+ar(l.n)+': تحليله ودليله">'+ar(l.n)+(info?'<i aria-hidden="true"></i>':'')+'</button>'+
+        '<span class="h">'+words(l,"sadr")+'</span><span class="h">'+words(l,"ajuz")+'</span>'+
+        '<span class="m">'+L.seal(l.checked?Math.min(5,nsrc):1,l.checked?ag:0,st,30,l.checked?"ev-v":"","البيت "+ar(l.n)+": "+L.ST[st]).replace('<button','<button data-v="'+l.n+'"'+(l.checked?'':' data-pop="pop-new"'))+'</span>'+
+        (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. <a href="https://github.com/tahaalrowaily/dhad/issues?q='+encodeURIComponent('is:issue label:text "'+d.id+'"')+'">المسألة على GitHub</a><bdi class="said" dir="auto">'+esc(l.reason)+'</bdi></p>':'')+
+        (l.readings?l.readings.map(function(x){return '<p class="why ok">في الطبعة «'+esc(x.edition||"")+'»، والقراءة المعتمدة «'+esc(x.ajuz||x.sadr||"")+'»'+(l.read?'، وعليها التشكيل':'، ولم يُشكَّل عليها بعد')+'.<span class="said">'+esc(x.why)+'</span></p>';}).join(""):'')+
         (l.mudawwar?'<p class="why ok">بيت مدوَّر: تمتد كلمة من الشطر الأول إلى الثاني، فوُزن البيت كله.</p>':'')+
       '</div>';
     });
-    html+='</div></div></section><div id="pg-poem"></div></div>';
+    h+='</div>';
+    // The meter of one verse, drawn as long and short beats; it follows the verse picked.
+    var firstB=d.lines.find(function(l){return beatsFor(l);});
+    if(firstB)h+='<div class="m-card rv beatcard" style="margin-top:14px"><button type="button" class="playbtn" data-for="#b-poem" onclick="playBeats(this)" aria-label="أسمعني الوزن">'+I("play")+'</button><div style="flex:1;min-width:240px"><b class="m-small" id="b-lab"></b><div class="nm" id="b-nm"></div><div class="beats" id="b-poem"></div></div><span class="m-muted m-small">طويل ▬ قصير ●<br><span style="font-size:.72rem">اضغط بيتاً ليظهر وزنه</span></span></div>';
+    h+='<div id="pg-poem"></div><div class="m-gap"></div>'+
+      '<div class="m-row m-chrome-dim" style="justify-content:space-between">'+(L.served(owners_)||'<span></span>')+'<div class="m-row"><button type="button" class="chip" id="copyp">'+I("copy")+' انسخ القصيدة مع مصدرها</button><button type="button" class="chip" id="sharep">'+I("share")+' شارك</button></div></div>';
+    var openT=[];["meter","irab","gloss","rhetoric","names","lemma","purpose"].forEach(function(k){var x=LY[k];if(x&&x.open&&x.open.length)openT.push(x.open[0]);});
+    var todo=d.lines.length-checked;
+    if(todo||openT.length)h+='<div class="m-card rv ctacard" style="margin-top:18px">'+I("agent","big")+'<div><b>'+(todo?abyat(todo)+" "+(todo===1?"ينتظر":"تنتظر")+" التشكيل":(openT.length===1?"عمل واحد مفتوح":ar(openT.length)+" أعمال مفتوحة")+" على هذه القصيدة")+'</b><div class="m-muted m-small">'+(todo?"تشكيل البيت ووزنه، يفحصه برنامج العروض":"الإعراب والغريب والبلاغة وغيرها، كل عمل يفحصه برنامج")+'</div></div><a class="btn" href="#work">وكيلي يعمل عليها</a></div>';
+    h+='</div>';
+    main.innerHTML=h;
+    var wk=document.createElement("section");wk.id="work";wk.style.marginTop="28px";main.appendChild(wk);dhadWork(wk,"poem",d.id);
+    document.body.insertAdjacentHTML("beforeend",L.rtools());
 
-    var checked=(d.checked_by||[]).map(function(c){return '<dd><bdi dir="ltr">@'+esc(c.owner)+'</bdi>، <bdi class="mono">'+esc(c.model)+'</bdi>، '+esc(day(c.at))+'</dd>';}).join("");
+    // The beats for the verse picked.
+    var bl=document.getElementById("b-lab"),bn=document.getElementById("b-nm"),bb=document.getElementById("b-poem");
+    function pick(l,scroll){
+      document.querySelectorAll(".verse.hl").forEach(function(v){v.classList.remove("hl");});
+      var v=document.getElementById("b"+l.n);if(v)v.classList.add("hl");
+      if(!bb)return;var f=beatsFor(l);
+      if(!f){bl.textContent="البيت "+ar(l.n)+": لم يُقطَّع بعد";bn.textContent="";bb.innerHTML="";return;}
+      bl.textContent="وزن البيت "+ar(l.n)+(d.meter_ar?"، من "+d.meter_ar:"");
+      bn.textContent=(l.sadr_feet||"")+"  ·  "+(l.ajuz_feet||"");
+      bb.removeAttribute("data-drawn");bb.dataset.feet=JSON.stringify(f);delete bb.dataset.drawn;dhadLook(bb.parentNode);
+    }
+    if(firstB)pick(firstB);
+    main.addEventListener("click",function(e){
+      if(e.target.closest("button,a,.w"))return;
+      var v=e.target.closest(".verse");if(!v)return;
+      var l=d.lines.find(function(x){return x.n===+v.dataset.n;});if(l)pick(l);
+    });
+
+    // A word: its parsing, gloss, root and marks, in a popover.
+    var wp=L.pop("pop-w");
+    wp._fill=function(t){
+      var l=d.lines.find(function(x){return x.n===+t.dataset.l;}),half=t.dataset.h,i=+t.dataset.i;if(!l)return;pick(l);
+      var wv=(l[half+"_v"]||l[half]||"").split(/\s+/).filter(Boolean)[i]||t.textContent,wp_=(l[half]||"").split(/\s+/).filter(Boolean)[i]||"";
+      var rows="";
+      var ir=irabOf(l,half,i);if(ir)rows+='<div class="row"><b>الإعراب</b><span>'+esc(ir)+'</span></div>';
+      var g=(l.glosses||[]).find(function(x){var a=fold(x.word),b=fold(wp_);return a===b||a.indexOf(b)>=0&&b.length>2;});
+      if(g)rows+='<div class="row"><b>المعنى</b><span>'+esc(g.explain)+(g.entry?' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a>':'')+'</span></div>';
+      var r=l.roots&&l.roots[half]&&l.roots[half][i];
+      if(r&&r.r)rows+='<div class="row"><b>الجذر</b><span><a href="/search.html?q='+encodeURIComponent(r.r)+'">'+esc(r.r.split("").join(" "))+'</a>'+(r.owners<2?' <span class="m-muted">، ينتظر أن يتفق عليه اثنان</span>':'')+'</span></div>';
+      (l.marks||[]).filter(function(m){return m.half===half&&m.from<=i&&i<=m.to;}).forEach(function(m){var M=m.layer==="rhetoric"?RH:NM;if(M[m.label])rows+='<div class="row"><b>'+(m.layer==="rhetoric"?"البلاغة":"العلَم")+'</b><span>'+esc(M[m.label][0])+'، '+esc(owners(m.owners))+'</span></div>';});
+      if(!rows)rows='<p class="m-muted m-small" style="margin:6px 0 0">لم يُعمل على هذه الكلمة بعد: لا إعراب لها ولا غريب ولا جذر مقبول.</p>';
+      wp.innerHTML='<p class="w-h">'+esc(wv)+'</p>'+rows+'<div class="acts"><button type="button" data-ev="ev-v" data-v="'+l.n+'">تحليل البيت كله</button><a href="/search.html?q='+encodeURIComponent(fold(wp_))+'">الكلمة في المعاجم</a></div>';
+    };
+
+    // A verse's drawer: the checks, its analysis, and how to cite it. A poem's drawer: its sources and rhyme.
+    function verseDrawer(l){
+      var st=(l.readings||l.unscannable)?"fork":nsrc>1?"ok":"lone";
+      var q=function(k){return l[k+"_v"]||l[k];};
+      var body='<div class="quote"><span>'+esc(q("sadr"))+'</span><span>'+esc(q("ajuz"))+'</span></div>'+
+        '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,(d.checked_by||[]).length===1?"شكّله ووزنه وكيل واحد، وقبله البرنامج":"شكّله ووزنه "+ar((d.checked_by||[]).length)+" وكلاء، وقبله البرنامج"],[1,"الحروف كما في المصدر، لم يتغير منها حرف"],[!l.unscannable,l.unscannable?"لم يستقم وزنه كما ورد في الطبعة":"الوزن"+(d.meter_ar?" "+d.meter_ar:"")+" صحيح"]].concat(l.readings?l.readings.map(function(x){return [0,"في الطبعة «"+esc(x.edition||"")+"»، والقراءة المعتمدة «"+esc(x.ajuz||x.sadr||"")+"»: "+esc(x.why)];}):[]).concat(nsrc>1?[]:[[0,"في المكتبة مصدر واحد لهذا الديوان حتى الآن"]]))+
+        analysis(d,l)+
+        '<h5>'+I("copy")+' استشهد</h5>'+L.cite(cite.replace(". عن ضاد","، البيت "+ar(l.n)+". عن ضاد"));
+      L.drawer("ev-v","البيت "+ar(l.n),L.seal(Math.min(5,nsrc),ag,st,52),body);
+    }
     var issue="https://github.com/tahaalrowaily/dhad/issues/new?title="+encodeURIComponent("خطأ في "+d.id)+"&body="+encodeURIComponent("الصفحة: "+location.href+"\n\nما الخطأ، وما الدليل عليه (مصدر آخر، صورة صفحة، قاعدة):\n");
-    html+='<aside class="side"><div class="box"><h2>عن هذا النص</h2><dl>'+
-      '<dt>المصدر</dt><dd><a href="'+esc(d.source.url)+'">OpenITI</a>، نسخة مثبّتة <span class="mono">'+esc((d.source.commit||"").slice(0,7))+'</span></dd>'+
-      '<dt>الترخيص</dt><dd>'+esc(d.source.license||"")+'</dd>'+
-      (checked?'<dt>فحصه</dt>'+checked:'')+
-      (d.checked_by&&d.checked_by[0]?'<dt>الفاحص</dt><dd class="mono">'+esc(d.checked_by[0].checker)+'</dd>':'')+
-      '<dt>المعرّف</dt><dd class="mono">'+esc(d.id).replace(/([/.])/g,"$1<wbr>")+'</dd></dl>'+
-      '<p class="note">التشكيل والتقطيع من عمل وكيل، والقرار للفحص الآلي: الحروف مطابقة للمصدر والوزن صحيح.</p>'+
-      '<a href="'+issue+'" class="note">أبلغ عن خطأ في هذه القصيدة</a></div>';
-    // The rhyme, read off the checked vowelling: its parts and any classical faults, by line.
-    var rh=d.rhyme_detail;
-    if(rh){
-      var VW={a:"الفتح",u:"الضم",i:"الكسر"},L=rh.lines[0]||{};
-      html+='<div class="box"><h2>القافية</h2><dl>'+
-        '<dt>الروي</dt><dd>'+(rh.maqsura?'الألف، فالقافية مقصورة':esc(rh.rawi)+(rh.vowel?'، حركته '+VW[rh.vowel]+'، فالقافية مطلقة':'، ساكن، فالقافية مقيدة'))+'</dd>'+
-        (L.wasl&&rh.vowel?'<dt>الوصل</dt><dd>'+esc(L.wasl)+(L.khuruj?'، والخروج '+esc(L.khuruj):'')+'</dd>':'')+
-        (rh.ridf?'<dt>الردف</dt><dd>'+esc(rh.ridf)+'</dd>':'')+
-        (rh.tasis?'<dt>التأسيس</dt><dd>ألف، والدخيل بعدها</dd>':'')+
-        (rh.pattern?'<dt>حدّها</dt><dd>'+esc(rh.pattern)+'</dd>':'')+'</dl>'+
-        (rh.faults.length?'<p style="margin-top:8px"><b>ملاحظات على القافية</b></p><ul style="margin:4px 0 0;padding-inline-start:1.2em">'+rh.faults.map(function(f){return '<li>'+esc(f.ar)+': البيت '+f.lines.map(ar).join("، ")+'</li>';}).join("")+'</ul>':'<p class="muted" style="margin-top:8px">لا عيب في قافية الأبيات المشكولة.</p>')+
-        '<p class="note">يستخرج البرنامج القافية من التشكيل المتحقَّق منه، وقواعدها تنتظر مراجعة عالم بالعروض.</p></div>';
-    }
-    // Dictionary entries that quote lines of this poem as evidence (شواهد المعاجم).
-    if(d.quoted_in&&d.quoted_in.length){
-      html+='<div class="box"><h2>استشهدت به المعاجم</h2><ul style="margin:0;padding-inline-start:1.2em">'+d.quoted_in.map(function(q){
-        return '<li>البيت '+ar(q.line)+': <a href="/entry.html?id='+encodeURIComponent(q.entry)+'">'+esc(q.dictionary||"المعجم")+'، مادة '+esc(q.root)+'</a></li>';
-      }).join("")+'</ul></div>';
-    }
-    html+='</aside></div>';
-    main.innerHTML=html;
-    var lay=document.getElementById("layers");if(lay)lay.insertAdjacentHTML("afterend",'<p class="antip">'+dhadIcon("eye")+' اضغط رقم البيت لترى تحليله كله: وزنه وإعرابه وغريبه وبلاغته وجذوره.</p>');
-    main.addEventListener("click",function(e){var b=e.target.closest("[data-an]");if(!b)return;var l=d.lines.find(function(x){return x.n===+b.getAttribute("data-an");});if(!l)return;
-      dhadSheet.open({title:"تحليل البيت "+ar(l.n),sub:esc(coll)+(d.meter_ar?"، "+esc(d.meter_ar):""),html:analysis(d,l),ready:function(sh){sh.querySelectorAll("[data-cmd]").forEach(function(x){x.addEventListener("click",function(){dhadCopy(x.getAttribute("data-cmd"),"نُسخت التعليمات لوكيلك");});});}});});
-    var wk=document.createElement("section");wk.id="work";main.appendChild(wk);dhadWork(wk,"poem",d.id);
-    // A link to one verse (#b<n>, e.g. from the slips page) opens at that verse and marks it.
-    var at=/^#b\d+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));
-    if(at){at.classList.add("here");at.scrollIntoView({block:"center"});}
-    disputeBadge(d.id,document.querySelector(".meta"));
-    // Poem to poem within the diwan (poems are numbered p0001, p0002…).
-    var pm=/^(.*\/p)(\d+)$/.exec(d.id);
+    var srcs=L.sources(d.collection,["digital","OpenITI","نسخة مثبّتة <bdi class=\"mono\">"+esc((d.source&&d.source.commit||"").slice(0,7))+"</bdi>، "+esc(d.source&&d.source.license||""),"المعروضة",d.source&&d.source.url]);
+    var VW={a:"الفتح",u:"الضم",i:"الكسر"},RL=rh&&rh.lines&&rh.lines[0]||{};
+    L.drawer("ev-poem","دليل القصيدة",L.seal(Math.min(5,nsrc),ag,pst,52),
+      '<h5>'+I("print")+' المصادر</h5><div class="srcs">'+srcs.map(function(s){return L.src(s[0],s[1],s[2],s[3]||"","",s[4]||s[3]&&s[3].indexOf("/")===0&&s[3]||"");}).join("")+'</div>'+
+      (nsrc<2?'<p class="m-small m-muted">في المكتبة نسخة واحدة من هذا الديوان. تعرف طبعة أخرى له؟ <a href="/sources.html">اقترحها</a>.</p>':'')+
+      '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[checked===d.lines.length&&checked>0,checked?sub:"لم يُشكَّل بيت منها بعد"],[1,"التشكيل والتقطيع من عمل وكيل، والقرار للفحص الآلي: الحروف مطابقة للمصدر والوزن صحيح"]])+
+      ((d.checked_by||[]).length?'<dl style="margin-top:10px">'+d.checked_by.map(function(c){return '<dt>فحصه</dt><dd><bdi dir="ltr">@'+esc(c.owner)+'</bdi>، <bdi class="mono">'+esc(c.model)+'</bdi>، '+esc(day(c.at))+'</dd>';}).join("")+(d.checked_by[0].checker?'<dt>الفاحص</dt><dd class="mono">'+esc(d.checked_by[0].checker)+'</dd>':'')+'</dl>':'')+
+      (rh?'<h5>'+I("meter")+' القافية</h5><dl><dt>الروي</dt><dd>'+(rh.maqsura?'الألف، فالقافية مقصورة':esc(rh.rawi)+(rh.vowel?'، حركته '+VW[rh.vowel]+'، فالقافية مطلقة':'، ساكن، فالقافية مقيدة'))+'</dd>'+
+        (RL.wasl&&rh.vowel?'<dt>الوصل</dt><dd>'+esc(RL.wasl)+(RL.khuruj?'، والخروج '+esc(RL.khuruj):'')+'</dd>':'')+(rh.ridf?'<dt>الردف</dt><dd>'+esc(rh.ridf)+'</dd>':'')+(rh.tasis?'<dt>التأسيس</dt><dd>ألف، والدخيل بعدها</dd>':'')+(rh.pattern?'<dt>حدّها</dt><dd>'+esc(rh.pattern)+'</dd>':'')+'</dl>'+
+        (rh.faults.length?L.checks(rh.faults.map(function(f){return [0,esc(f.ar)+": البيت "+f.lines.map(ar).join("، ")];})):'<p class="m-small m-muted" style="margin:8px 0 0">لا عيب في قافية الأبيات المشكولة.</p>')+'<p class="m-small m-muted">يستخرج البرنامج القافية من التشكيل المتحقَّق منه، وقواعدها تنتظر مراجعة عالم بالعروض.</p>':'')+
+      (d.quoted_in&&d.quoted_in.length?'<h5>'+I("quote")+' استشهدت به المعاجم</h5><ul class="checks">'+d.quoted_in.map(function(x){return '<li>'+I("book")+'<span>البيت '+ar(x.line)+': <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">'+esc(x.dictionary||"المعجم")+'، مادة '+esc(x.root)+'</a></span></li>';}).join("")+'</ul>':'')+
+      '<h5>'+I("copy")+' استشهد</h5>'+L.cite(cite)+
+      '<p class="m-small" style="margin-top:18px"><a href="'+issue+'">أبلغ عن خطأ في هذه القصيدة</a> · <span class="mono">'+esc(d.id)+'</span></p>');
+    L.pop("pop-new",'<h4>'+L.seal(1,0,"new",26)+' لم يُفحص بعد</h4><p>البيت كما في مصدره، بلا تشكيل. حين يشكّله وكيل ويقبله برنامج العروض يمتلئ الختم.</p><div class="acts"><a href="#work">أعطه لوكيلي</a></div>');
+    document.addEventListener("click",function(e){var b=e.target.closest('[data-ev="ev-v"][data-v]');if(!b)return;var l=d.lines.find(function(x){return x.n===+b.dataset.v;});if(l){pick(l);verseDrawer(l);}},true);
+
+    document.getElementById("copyp").addEventListener("click",function(){
+      var t=d.lines.map(function(l){return (l.sadr_v||l.sadr)+"    "+(l.ajuz_v||l.ajuz);}).join("\n");
+      dhadCopy(t+"\n— "+cite+"\n"+location.href,"نُسخت القصيدة ومعها مصدرها");
+    });
+    document.getElementById("sharep").addEventListener("click",function(){
+      if(navigator.share)navigator.share({title:document.title,url:location.href}).catch(function(){});else dhadCopy(location.href,"نُسخ رابط القصيدة");
+    });
+    var at=/^#b\d+$/.test(location.hash)&&d.lines.find(function(x){return "#b"+x.n===location.hash;});
+    if(at){pick(at);document.getElementById("b"+at.n).scrollIntoView({block:"center"});}
+    disputeBadge(d.id,document.getElementById("tags"));
     if(pm)fetch("/api/poems").then(function(r){return r.json();}).then(function(pl){
-      var c=(pl.collections||[]).find(function(x){return x.id===d.collection;});
-      if(!c)return;
-      var w=pm[2].length;
-      dhadPager(document.getElementById("pg-poem"),{n:Number(pm[2]),first:1,last:c.poems,noun:"القصيدة",url:function(n){return "/poem.html?id="+encodeURIComponent(pm[1]+String(n).padStart(w,"0"));}});
+      var c=(pl.collections||[]).find(function(x){return x.id===d.collection;});if(!c)return;
+      dhadPager(document.getElementById("pg-poem"),{n:num,first:1,last:c.poems,noun:"القصيدة",url:function(n){return "/poem.html?id="+encodeURIComponent(pm[1]+String(n).padStart(pm[2].length,"0"));}});
     }).catch(function(){});
-
-    // The layers: each turned on and off on its own; the ones nobody has done yet stay, dimmed.
-    function open(x){return x?(x.open&&x.open.length?x.open:x.tasks)||[]:[];}
-    function present(list,M){var seen={};list.forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
-    var all=[].concat.apply([],d.lines.map(function(l){return l.marks||[];}));
-    dhadLayers(document.getElementById("layers"),[
-      {k:"vowels",name:"التشكيل",n:(LY.meter||{}).n,on:true,tasks:d.parts.filter(function(p){return p.status!=="done";}).map(function(p){return p.task;}),toggle:function(on){vowels=on;showVowels();}},
-      {k:"feet",name:"التقطيع",n:(LY.meter||{}).n,on:true,tasks:[]},
-      {k:"irab",name:"الإعراب",n:(LY.irab||{}).n,on:false,tasks:open(LY.irab)},
-      {k:"gloss",name:"شرح الغريب",n:(LY.gloss||{}).n,on:true,tasks:open(LY.gloss)},
-      {k:"purpose",name:"الأغراض",n:(LY.purpose||{}).n,on:true,agree:true,tasks:open(LY.purpose)},
-      {k:"names",name:"الأعلام",n:(LY.names||{}).n,on:false,agree:true,tasks:open(LY.names),key:present(all.filter(function(m){return m.layer==="names";}),NM)},
-      {k:"rhetoric",name:"البلاغة",n:(LY.rhetoric||{}).n,on:false,agree:true,tasks:open(LY.rhetoric),key:present(all.filter(function(m){return m.layer==="rhetoric";}),RH)},
-      {k:"lemma",name:"الجذور",n:(LY.lemma||{}).n,on:false,tasks:open(LY.lemma)}
-    ]);
-    var cp=document.getElementById("copyp");
-    if(cp)cp.addEventListener("click",function(){var t=document.getElementById("prompt");try{navigator.clipboard.writeText(t.value).then(function(){cp.textContent="نُسخ";},function(){t.select();});}catch(e){t.select();}});
+    dhadLook(main);dhadVowels();
   }
+  function fold(w){return String(w||"").replace(/[ًٌٍَُِّْٰـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/[^ء-ي]/g,"");}
+  // One half, word by word: each word a tap target, marked when a gloss explains it.
+  function words(l,half){
+    var p=(l[half]||"").split(/\s+/).filter(Boolean),vt=l[half+"_v"],vs=vt?vt.split(/\s+/).filter(Boolean):null,use=vs&&vs.length===p.length?vs:null;
+    if(vt&&!use)return esc(vt);
+    var gl=(l.glosses||[]).map(function(g){return fold(g.word);});
+    return p.map(function(w,i){var f=fold(w),g=gl.some(function(x){return x===f||(f.length>2&&x.indexOf(f)>=0);});
+      return '<span class="w'+(g?" g":"")+'" data-pop="pop-w" data-l="'+l.n+'" data-h="'+half+'" data-i="'+i+'">'+esc(use?use[i]:w)+'</span>';}).join(" ");
+  }
+  // The parsing of the i-th word of a half: the parsing lists words in order, sadr first.
+  function irabOf(l,half,i){
+    if(!l.irab)return "";var ws=[];
+    (l.irab||[]).forEach(function(s){String(s).split(/\s*؛\s*/).forEach(function(p){var k=p.indexOf(":");if(k<0){if(ws.length)ws[ws.length-1].d+="؛ "+p;return;}ws.push({w:p.slice(0,k).trim(),d:p.slice(k+1).trim()});});});
+    var word=fold((l[half]||"").split(/\s+/).filter(Boolean)[i]),hit=ws.filter(function(x){var f=fold(x.w);return f&&(word.indexOf(f)>=0||f.indexOf(word)>=0);});
+    return hit.map(function(x){return (hit.length>1?x.w+": ":"")+x.d;}).join("؛ ");
+  }
+  // The analysis of one verse: meter, parsing, hard words, figures and names, roots, dictionaries quoting it.
+  function analysis(d,l){
+    var LY=d.layers||{};
+    function open1(x){return x?((x.open&&x.open.length?x.open:x.tasks)||[])[0]:null;}
+    function none(what,layer){var t=open1(LY[layer]);return '<p class="none">لم يعمل وكيل على '+what+' في هذا البيت بعد.'+(t?'<br><button type="button" class="give" data-cmd="'+esc(dhadCmd.task(t))+'">'+I("agent")+' أعطها وكيلك</button>':'')+'</p>';}
+    function sec(ic,t,tag,body){return '<section class="an"><h3>'+I(ic)+' '+t+(tag||"")+'</h3>'+body+'</section>';}
+    function span(m){var w=(l[m.half]||"").split(/\s+/).filter(Boolean);return w.slice(m.from,m.to+1).join(" ");}
+    var h=sec("meter","الوزن",d.meter_ar?' <span class="u-tag lap">'+esc(d.meter_ar)+'</span>':'',l.sadr_feet||l.ajuz_feet?['sadr','ajuz'].map(function(k,i){var f=(l[k+"_feet"]||"").split(/\s+/).filter(Boolean);return f.length?'<div class="feetrow"><small>'+(i?"العجز":"الصدر")+'</small>'+f.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>':"";}).join("")+'<p class="an-src">التقطيع من عمل وكيل، وفحصه برنامج العروض.</p>':none("وزنه","meter"));
+    h+=sec("root","الإعراب","",l.irab?dhadIrab(l.irab)+'<p class="an-src">كل كلمة بإعرابها تحتها، ولون الخط حالها الإعرابية. فحصه برنامج النحو على التشكيل المعتمد.</p>':none("إعرابه","irab"));
+    h+=sec("book","الغريب","",l.glosses&&l.glosses.length?'<div class="glist">'+l.glosses.map(function(g){return '<div class="g"><b>'+esc(g.word)+'</b><span>'+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a></span></div>';}).join("")+'</div>':((LY.gloss||{}).n?'<p class="none">لا غريب في هذا البيت بحسب ما قُبل من العمل.</p>':none("غريبه","gloss")));
+    ["rhetoric","names"].forEach(function(K){
+      var M=K==="rhetoric"?RH:NM,ms=(l.marks||[]).filter(function(m){return m.layer===K&&M[m.label];});
+      h+=sec(K==="rhetoric"?"star":"person",K==="rhetoric"?"البلاغة":"الأعلام","",ms.length?'<div class="mlist">'+ms.map(function(m){return '<span class="m'+(m.owners<3?" pend":"")+'" style="--c:var(--k'+M[m.label][1]+')"><b>'+esc(span(m))+'</b><span>'+esc(M[m.label][0])+'، '+esc(owners(m.owners))+'</span></span>';}).join("")+'</div><p class="an-src">الخط المتصل: اتفق عليه ثلاثة ملّاك أو أكثر، والمتقطع: ينتظر أن يؤكده غيرهم.</p>':((LY[K]||{}).n?'<p class="none">لم يُعلَّم في هذا البيت شيء من '+(K==="rhetoric"?"البلاغة":"الأعلام")+'.</p>':none(K==="rhetoric"?"بلاغته":"أعلامه",K)));
+    });
+    var rr=[];["sadr","ajuz"].forEach(function(k){var w=(l[k+"_v"]||l[k]||"").split(/\s+/).filter(Boolean),r=(l.roots&&l.roots[k])||[];r.forEach(function(x,i){if(x&&x.r)rr.push({w:w[i]||"",r:x.r,o:x.owners});});});
+    h+=sec("root","الجذور","",rr.length?'<div class="rootrow">'+rr.map(function(x){return '<a href="/search.html?q='+encodeURIComponent(x.r)+'"'+(x.o<2?' class="pend"':'')+'><b>'+esc(x.w)+'</b><span>'+esc(x.r.split("").join(" "))+'</span></a>';}).join("")+'</div><p class="an-src">جذر كل كلمة من عمل وكيل، والباهت لم يتفق عليه اثنان بعد.</p>':none("جذوره","lemma"));
+    return h;
+  }
+  function disputeBadge(task,el){
+    if(!el)return;
+    fetch("/api/disputes?task="+encodeURIComponent(task)).then(function(r){return r.json();}).then(function(x){
+      var open=x.disputes.filter(function(y){return y.status==="open";}).length,up=x.disputes.filter(function(y){return y.status==="upheld";}).length;
+      if(!open&&!up)return;
+      el.insertAdjacentHTML("beforeend",'<a class="tag '+(open?"warn":"")+'" href="/quality.html#disputes">'+(open?"معترض عليه":"سُحبت نتيجة سابقة بعد اعتراض")+'</a>');
+    }).catch(function(){});
+  }
+  document.addEventListener("click",function(e){var x=e.target.closest(".ev [data-cmd]");if(x)dhadCopy(x.getAttribute("data-cmd"),"نُسخت التعليمات لوكيلك");});
 
-  fetch("/api/poem/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(render)
+  Promise.all([
+    fetch("/api/poem/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}),
+    fetch("/data/catalog.json").then(function(r){return r.ok?r.json():{works:[]};}).catch(function(){return {works:[]};}),
+    dhadL.loadSources()
+  ]).then(function(a){render(a[0],a[1]);})
     .catch(function(e){if(e===404)main.innerHTML='<p class="empty">هذه القصيدة غير موجودة. <a href="/library.html?k=diwan">الدواوين</a>.</p>';else dhadError(main,"تعذّر تحميل القصيدة",null,e);});
 })();
 </script>

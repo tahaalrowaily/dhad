@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/ui.css?v=2">
+<link rel="stylesheet" href="/look.css?v=3">
 <style>
 /* Layout: the thumb index of a lexicon (أبواب المعجم): choose the dictionary, then the letter, then the root. */
 .look{display:flex;gap:8px;width:100%;max-width:520px;margin-top:6px}
@@ -55,21 +56,49 @@
 .countrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:14px}
 .countrow .count{margin:0}
 .roots small{font-family:var(--f-body);font-size:.68rem;line-height:1.2;color:var(--ink-2);white-space:nowrap}
+/* The mockup's look: a centered search, the root's letters as tiles over its entries, the dictionaries on a line of
+   centuries, then the thumb index. */
+.dicts button{border-radius:16px;padding:14px 16px}
+.dicts button[aria-pressed="true"]{box-shadow:0 8px 24px var(--lap-glow,rgba(30,76,143,.12))}
+.letters{border-bottom:0;gap:6px}
+.letters button{border:1px solid var(--rule);background:var(--sheet);border-radius:10px;min-width:2.2em;line-height:1.7}
+.letters button[disabled]{border-color:transparent;background:none}
+.roots a{border-radius:12px}
+.hits{display:flex;flex-direction:column;gap:8px;max-width:680px;margin:14px auto 0;text-align:start}
+.hits a{display:grid;grid-template-columns:9rem minmax(0,1fr) auto;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);padding:8px 12px;border:1px solid var(--rule-2);border-radius:12px;background:var(--paper)}
+.hits a:hover{border-color:var(--gold-line)}
+.hits b{font-weight:500;font-size:.9rem}
+.hits .sn{font-family:var(--f-display);font-size:1rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hits .rt{font-size:.78rem;color:var(--gold)}
+@media (max-width:560px){.hits a{grid-template-columns:minmax(0,1fr) auto}.hits .sn{grid-column:1/-1;grid-row:2}}
+.tline{width:100%;height:auto;display:block}
+.tline text{font-family:var(--f-body)}
+.tline g.d{cursor:pointer}
+.tline g.d:hover circle,.tline g.d.on circle{fill:var(--lapis)}
+.tline g.d.on text{fill:var(--lapis);font-weight:600}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=8"></script>
 <script src="/ui.js?v=2"></script>
+<script src="/look.js?v=3"></script>
 
-<main class="wrap">
-  <div class="page-head">
-    <h1>المعاجم</h1>
-    <p class="lead">كل مادة تُعرض كما في المعجم. ويقسّمها وكيلان كلٌّ على حدة إلى أجزائها: الكلمة المشروحة، والمعنى، والصيغ، والشاهد، والمنقول عن العلماء. لا يُغيَّر حرف، ويفحص البرنامج أن الأجزاء تعيد المادة كما هي.</p>
-    <form class="look" action="/search.html" role="search"><input name="q" type="search" placeholder="ابحث عن كلمة في كل المعاجم…" aria-label="ابحث عن كلمة في المعاجم" enterkeyhint="search"><button class="btn" type="submit">ابحث</button></form>
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="m-read" style="max-width:760px;text-align:center">
+    <h1 class="m-h rv">المعاجم</h1>
+    <p class="m-muted rv" id="lead" style="line-height:1.9">كل مادة تُعرض كما في المعجم، وتبحث في المعاجم كلها بكلمة واحدة.</p>
+    <form class="sbox rv" id="lf" style="margin-top:14px" action="/dictionaries.html" role="search" autocomplete="off"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="lq">ابحث عن كلمة في كل المعاجم</label><input id="lq" name="q" type="search" placeholder="اكتب كلمة، مثل: قلب" enterkeyhint="search"><button class="btn" type="submit">ابحث</button></form>
   </div>
+  <section class="m-card rv" id="found" style="text-align:center;margin-top:22px" hidden aria-live="polite"></section>
+  <div class="m-gap"></div>
+  <h2 class="m-h2 rv">المعاجم عبر القرون</h2>
+  <div class="m-card rv" style="margin-top:10px"><div id="tline"><p class="empty loading">جارٍ التحميل…</p></div><p class="m-muted m-small" style="margin:4px 0 0">كل معجم بسنة وفاة مؤلفه. اضغط معجماً لتتصفح أبوابه.</p></div>
+  <div class="m-gap"></div>
+  <h2 class="m-h2 rv" id="browse-h">تصفّح معجماً</h2>
+  <p class="m-muted m-small rv" style="margin:4px 0 12px;line-height:1.9">يقسّم وكيلان كلٌّ على حدة كل مادة إلى أجزائها: الكلمة المشروحة، والمعنى، والصيغ، والشاهد، والمنقول عن العلماء. لا يُغيَّر حرف، ويُقبل ما اتفقا عليه.</p>
   <div class="dicts" id="shelf" role="group" aria-label="المعاجم"></div>
-  <p class="note" id="order" hidden style="margin-top:14px"></p>
+  <p class="m-muted m-small" id="order" hidden style="margin-top:14px;line-height:1.9"></p>
   <div class="letters" id="letters" aria-label="الحروف"></div>
   <div class="countrow"><div class="count" id="count"></div><div class="legend"><span><i></i>تنتظر وكيلاً</span><span><i class="partial"></i>قسّمها وكيل</span><span><i class="done"></i>تمّت باتفاق وكيلين</span></div></div>
   <div class="roots" id="roots"><p class="empty loading">جارٍ التحميل…</p></div>
@@ -90,13 +119,13 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   var ORDER="ءبتثجحخدذرزسشصضطظعغفقكلمنهوي";
   function died(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?"ت "+m[1].replace(/\d/g,function(d){return AR[d];})+" هـ":"";} // a year, never grouped («١٢٠٥»)
   var qs=new URLSearchParams(location.search),dicts=[],cur=null,letter=null;
-  function save(){try{history.replaceState(null,"","?d="+encodeURIComponent(cur.id)+"&l="+encodeURIComponent(letter));}catch(e){}}
+  function save(){try{var q=(document.getElementById("lq")||{}).value;history.replaceState(null,"","?d="+encodeURIComponent(cur.id)+"&l="+encodeURIComponent(letter)+(q&&q.trim()?"&q="+encodeURIComponent(q.trim()):""));}catch(e){}}
   function shelf(){
     document.getElementById("shelf").innerHTML=dicts.map(function(d){
       var entries=d.letters.reduce(function(a,l){return a+l.n;},0);
       return '<button type="button" data-d="'+esc(d.id)+'" aria-pressed="'+(d===cur)+'"><b>'+esc(d.title)+'</b><small>'+esc(d.author)+'، '+died(d.id)+'</small><small>'+mawad(entries)+(d.done?'، تمّ منها '+ar(d.done):'')+'</small><span class="progress"><i style="width:'+(entries?Math.round(100*d.done/entries):0)+'%"></i></span></button>';
     }).join("");
-    document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){cur=dicts.filter(function(d){return d.id===b.getAttribute("data-d");})[0];shelf();pick(firstLetter());});});
+    document.querySelectorAll("#shelf button").forEach(function(b){b.addEventListener("click",function(){cur=dicts.filter(function(d){return d.id===b.getAttribute("data-d");})[0];shelf();pick(firstLetter());tlOn();});});
   }
   function firstLetter(){var has={};cur.letters.forEach(function(l){has[l.letter]=1;});return ORDER.split("").filter(function(l){return has[l];})[0]||"ء";}
   // Three dictionaries keep a root together with its other letter orders (تقليبات) under one heading, so a root
@@ -121,11 +150,52 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       }).join("")||'<p class="empty">لا مواد.</p>';
     }).catch(function(e){dhadError(document.getElementById("roots"),"تعذّر تحميل باب "+l,function(){pick(l);},e);});
   }
+  // The dictionaries on a line of centuries, by their authors' death; a click opens that dictionary below.
+  function year(id){var m=/^0*(\d{1,4})[A-Z]/.exec(id||"");return m?+m[1]:0;}
+  function tline(){
+    var ds=dicts.filter(function(d){return year(d.id);}).slice().sort(function(a,b){return year(a.id)-year(b.id);});
+    if(!ds.length){document.getElementById("tline").innerHTML="";return;}
+    // Earliest on the right, as Arabic reads. A label takes the first row, above or below the line, where it
+    // does not run into another.
+    var lo=Math.floor((year(ds[0].id)-20)/100)*100,hi=Math.ceil((year(ds[ds.length-1].id)+20)/100)*100,W=900,AX=100,x=function(y){return W-30-(W-60)*(y-lo)/(hi-lo);},h="";
+    h+='<line x1="20" y1="'+AX+'" x2="'+(W-20)+'" y2="'+AX+'" stroke="var(--rule)" stroke-width="2"/>';
+    for(var y=lo;y<=hi;y+=100)h+='<text x="'+x(y).toFixed(1)+'" y="196" text-anchor="middle" font-size="12" fill="var(--ink-2)">'+ar(y)+'هـ</text>';
+    var ROWS=[-24,24,-46,46,-68,68],used=ROWS.map(function(){return [];});
+    ds.forEach(function(d,i){var cx=x(year(d.id)),t=d.title.length>16?d.title.slice(0,15)+"…":d.title,w=t.length*7+10,r=0;
+      for(;r<ROWS.length;r++){if(!used[r].some(function(u){return Math.abs(u-cx)<(w+(u.w||0))/2;}))break;}
+      if(r===ROWS.length)r=ROWS.length-1;var o=ROWS[r],ly=AX+o+(o<0?-6:14),u=new Number(cx);u.w=w;used[r].push(u);
+      h+='<g class="d rv d'+((i%4)+1)+(d===cur?' on':'')+'" data-d="'+esc(d.id)+'" tabindex="0" role="button" aria-label="'+esc(d.title)+'، '+died(d.id)+'"><title>'+esc(d.title)+'، '+esc(d.author)+'، '+died(d.id)+'</title><line x1="'+cx.toFixed(1)+'" y1="'+AX+'" x2="'+cx.toFixed(1)+'" y2="'+(AX+o)+'" stroke="var(--gold-line)"/><circle cx="'+cx.toFixed(1)+'" cy="'+AX+'" r="6" fill="var(--sheet)" stroke="var(--lapis)" stroke-width="2"/><text x="'+cx.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="13" fill="var(--ink)">'+esc(t)+'</text></g>';});
+    var el=document.getElementById("tline");el.innerHTML='<svg class="tline" viewBox="0 0 '+W+' 206" role="group" aria-label="المعاجم عبر القرون">'+h+'</svg>';
+    var open=function(g){cur=dicts.filter(function(d){return d.id===g.getAttribute("data-d");})[0];shelf();pick(firstLetter());tlOn();document.getElementById("browse-h").scrollIntoView({behavior:"smooth",block:"start"});};
+    el.querySelectorAll("g.d").forEach(function(g){g.addEventListener("click",function(){open(g);});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(g);}});});
+    if(window.dhadLook)dhadLook(el);
+  }
+  function tlOn(){document.querySelectorAll("#tline g.d").forEach(function(g){g.classList.toggle("on",cur&&g.getAttribute("data-d")===cur.id);});}
+  // A word looked up in every dictionary: its root's letters, then each dictionary's entry with its first words.
+  function clean(t){return String(t||"").replace(/@QB@|@QE@/g,"").replace(/@\d+@/g,"").replace(/\s*[%|]\s*/g," ").replace(/^\]\s*|\s*\[$/g,"").replace(/\s{2,}/g," ").trim();}
+  function lookup(q){
+    var box=document.getElementById("found");q=q.trim();if(!q){box.hidden=true;return;}
+    box.hidden=false;box.innerHTML='<p class="empty loading">جارٍ البحث في المعاجم…</p>';
+    fetch("/api/lookup?word="+encodeURIComponent(q)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+      var es=d.entries||[];
+      if(!es.length){box.innerHTML='<p class="m-muted" style="margin:6px 0">لم نجد «'+esc(q)+'» في المعاجم. جرّب الكلمة بلا زوائد.</p>';return;}
+      var roots={};es.forEach(function(e){roots[e.root]=(roots[e.root]||0)+1;});var root=Object.keys(roots).sort(function(a,b){return roots[b]-roots[a];})[0]||"";
+      var dn={};es.forEach(function(e){dn[e.dictionary]=1;});
+      box.innerHTML='<div class="root-tiles" aria-label="الجذر '+esc(root)+'">'+[].slice.call(root.replace(/\s/g,"")).map(function(c){return '<span>'+esc(c)+'</span>';}).join("")+'</div>'+
+        '<p class="m-muted m-small" style="margin:12px 0 0">«'+esc(q)+'» من الجذر «'+esc(root)+'»، في '+count(Object.keys(dn).length,"معجم واحد","معجمين","معاجم","معجماً")+'</p>'+
+        '<div class="hits">'+es.slice(0,14).map(function(e){return '<a href="/entry.html?id='+encodeURIComponent(e.id)+'"><b>'+esc(e.dictionary)+'</b><span class="sn">'+esc(clean(e.text))+'</span><span class="rt">'+esc(e.root)+'</span></a>';}).join("")+'</div>'+
+        '<p class="m-small" style="margin:12px 0 0"><a href="/search.html?q='+encodeURIComponent(q)+'">ابحث عنها في النصوص أيضاً ←</a></p>';
+    }).catch(function(e){if(window.dhadError)dhadError(box,"تعذّر البحث في المعاجم",function(){lookup(q);},e);});
+  }
+  var lq=document.getElementById("lq");lq.value=qs.get("q")||"";
+  document.getElementById("lf").addEventListener("submit",function(e){e.preventDefault();var p=new URLSearchParams(location.search);if(lq.value.trim())p.set("q",lq.value.trim());else p.delete("q");try{history.replaceState(null,"","?"+p);}catch(_){}lookup(lq.value);});
+  if(lq.value)lookup(lq.value);
   dhadGet("/api/dictionaries",function(d){
     dicts=(d.dictionaries||[]).sort(function(a,b){return a.id.localeCompare(b.id);});
     if(!dicts.length){document.getElementById("roots").innerHTML='<p class="empty">لا معاجم بعد.</p>';return;}
     cur=dicts.filter(function(x){return x.id===qs.get("d");})[0]||dicts[0];
-    shelf();pick(qs.get("l")||firstLetter());
+    shelf();pick(qs.get("l")||firstLetter());tline();
+    document.getElementById("lead").textContent=(dicts.length===11?"أحد عشر معجماً":count(dicts.length,"معجم واحد","معجمان","معاجم","معجماً"))+"، كل مادة فيها كما في المعجم، وتبحث فيها كلها بكلمة واحدة.";
   },function(e){dhadError(document.getElementById("roots"),"تعذّر تحميل المعاجم",null,e);},{once:true});
 })();
 </script>

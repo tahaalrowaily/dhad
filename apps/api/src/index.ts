@@ -1609,14 +1609,14 @@ async function showcaseItems(env: Env) {
   for (const r of (await latest("bio")).results) {
     const res = JSON.parse(r.result ?? "{}"), task = await hydrate(env, r.payload);
     if (!task.text) continue;
-    items.push({ section: "bio", ...who(r), book: task.book?.title, n: task.n, text: task.text, name: res.name, tabaqa: res.tabaqa ?? null, death: res.death ?? null });
+    items.push({ section: "bio", ...who(r), book: task.book?.title, n: task.n, text: task.text, name: res.name, kunya: res.kunya ?? null, nisbas: res.nisbas ?? [], books: res.books ?? [], tabaqa: res.tabaqa ?? null, death: res.death ?? null });
     break;
   }
   for (const r of (await latest("proverb")).results) {
     const res = JSON.parse(r.result ?? "{}"), task = await hydrate(env, r.payload), segs = res.segments ?? [];
     const meaning = segs.find((s: any) => s.type === "meaning")?.text;
     if (!task.proverb || !meaning) continue;
-    items.push({ section: "proverb", ...who(r), book: task.book?.title, author: task.book?.author, proverb: task.proverb, meaning, pieces: segs.length });
+    items.push({ section: "proverb", ...who(r), book: task.book?.title, author: task.book?.author, proverb: task.proverb, meaning, gloss: segs.find((s: any) => s.type === "gloss")?.text ?? null, pieces: segs.length });
     break;
   }
   // A typed scanned page (one two owners typed alike first, if any), its first verse or its first words.
@@ -1625,7 +1625,7 @@ async function showcaseItems(env: Env) {
     const verse = res.verses?.find((v: any) => v.sadr && v.ajuz), text = (res.prose ?? []).join(" ");
     if (!verse && text.split(/\s+/).length < 12) continue;
     const owners = (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(r.task_id).first<{ n: number }>())?.n ?? 1;
-    items.push({ section: "scan", ...who(r), book: task.book?.title, year: Number(task.book?.year) || null, page: task.page, verse: verse ? { sadr: verse.sadr, ajuz: verse.ajuz } : null, text, owners });
+    items.push({ section: "scan", ...who(r), book: task.book?.title, year: Number(task.book?.year) || null, page: task.page, image: task.image ?? null, verse: verse ? { sadr: verse.sadr, ajuz: verse.ajuz } : null, text, owners });
     break;
   }
   // A narration's chain cut into its narrators (the chain's text exactly as the collection has it).

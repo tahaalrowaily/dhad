@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=20">
+<link rel="stylesheet" href="/c.css?v=21">
 <style>
 /* The home page, as the mockup draws it. The scenes in the hero are real accepted work, shown being checked. */
 .scene .txt .l{display:block}
@@ -66,7 +66,7 @@
 <script src="/ui.js?v=14"></script>
 <script src="/look.js?v=8"></script>
 <script src="/tasks.js?v=6"></script>
-<script src="/hashiya.js?v=1"></script>
+<script src="/hashiya.js?v=2"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
 <section class="c-hero girih">
@@ -174,14 +174,13 @@
     if(k.book)$("d-book").textContent=count(k.book,["كتاب واحد","كتابان","كتب","كتاباً"]);
     if(k.scan)$("d-scan").textContent=count(k.scan,["مطبوع واحد","مطبوعان","مطبوعات","مطبوعاً"]);}).catch(function(){});
 
-  /* The hero's scenes: real accepted work as «الحاشية» (hashiya.js), the text framed and what was checked written in
-     its margins. The headline's last word follows the scene shown. Until the live examples arrive, one fixed example. */
-  var FIXED={word:"بيت",label:"مثال توضيحي",ic:"quill",poem:true,lines:["الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني","وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ"],
-    top:"قال أبو الطيب المتنبي",right:{b:"مثال",s:"للتوضيح"},left:{b:"من البسيط",s:"يصحّ وزنه"},bottom:"يشكّل وكيلٌ البيت ويزنه، ويقبله البرنامج إذا بقيت الحروف كما في الديوان",who:"",src:2,ag:1,st:"ok"};
+  /* The hero's scenes: real accepted work (hashiya.js), each kind of content in a layout of its own.
+     The headline's last word follows the scene shown. Until the live examples arrive, one fixed example. */
+  var FIXED={section:"meter",example:true,poet:"أبو الطيب المتنبي",meter:"البسيط",rows:[{text:"الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني",chips:["مستفعلن","فاعلن","مستفعلن","فعلن"]},{text:"وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ",chips:["مستفعلن","فاعلن","مستفعلن","فعلن"]}]};
   var built=false;
   function build(list){
     if(built)return;built=true;
-    var sc=list.filter(Boolean);if(!sc.length)sc=[FIXED];
+    var sc=list.filter(Boolean);if(!sc.length)sc=[dhadHashiya.scene(FIXED)];
     $("scenes").innerHTML=sc.map(dhadHashiya.html).join("");
     $("dots").innerHTML=sc.length>1?sc.map(function(c,k){return '<button type="button" aria-label="'+esc(c.label)+'، المثال '+ar(k+1)+'"></button>';}).join(""):"";
     $("rot").innerHTML=sc.map(function(c,k){return '<span'+(k?'':' class="on"')+'>'+esc(c.word)+'</span>';}).join("");

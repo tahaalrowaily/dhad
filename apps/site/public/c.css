@@ -648,43 +648,126 @@ footer.site{margin-top:64px}
 .lks .lk+.lk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.lk-h{margin:0}.lks blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.06rem;line-height:1.95}.lk-more{margin-top:12px}.lk-more>summary{cursor:pointer;color:var(--lapis);font-weight:500}.lk-more>.lk:first-of-type{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .wdn{list-style:none;margin:0;padding:0}.wdn li{padding:8px 0;line-height:1.8}.wdn li+li{border-top:1px solid var(--line)}.wdn a{color:var(--lapis)}
 .lk-fold>summary{cursor:pointer;margin:0}.lk-fold[open]>summary{margin-bottom:10px}
-/* «الحاشية» (hashiya.js): the home card as a manuscript page. The text in a double gold frame; the notes in its
-   margins write themselves in, right to left, one after another (top, right, left, bottom). */
-.scene.hashiya{gap:8px}
-.hs-page{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:12px 10px;min-height:0;margin:4px 0}
-.hs-body{grid-column:2;grid-row:2;align-self:center;border:1.5px solid var(--gold-line);border-radius:4px;outline:1px solid var(--gold-line);outline-offset:4px;padding:16px 14px;min-width:0}
-.hs-v{font-family:var(--f-display);font-size:1.1rem;line-height:1.95;text-align:start;color:var(--ink)}
-.hs-v.poem{font-size:1.22rem;line-height:2.15;text-align:center}.hs-v.poem .l{display:block}
-.hs-v.big{font-size:1.5rem;text-align:center}
-.hs-chain{margin:0;font-family:var(--f-display);font-size:.95rem;line-height:1.9;color:var(--ink)}
-.hs-chain .nr{background:none;color:var(--lapis);font-weight:600;border-bottom:1.5px solid color-mix(in srgb,var(--lapis) 45%,transparent)}
-.hs-n{font-family:var(--f-display);font-size:.9rem;line-height:1.65;color:var(--gold);text-align:center;clip-path:inset(0 0 0 100%);transition:clip-path .9s var(--ease)}
-.hs-n small{display:block;font-family:var(--f-body);font-size:.72rem;line-height:1.5;color:var(--ink-2);margin-top:2px}
-.hs-n.t{grid-column:1/-1;grid-row:1;font-size:1.02rem}
-.hs-n.r{grid-column:1;grid-row:2;align-self:center;transform:rotate(-10deg)}
-.hs-n.l{grid-column:3;grid-row:2;align-self:center;transform:rotate(10deg)}
-.hs-n.b{grid-column:1/-1;grid-row:3;font-size:.86rem}
-.scene.on .hs-n{clip-path:inset(0 0 0 0)}
-.scene.on .hs-n.t{transition-delay:.3s}.scene.on .hs-n.r{transition-delay:1s}.scene.on .hs-n.l{transition-delay:1.7s}.scene.on .hs-n.b{transition-delay:2.4s}
-.scene:not(.on) .hs-n{transition:none}
-.hs-go{text-align:center;font-size:.8rem}
-html.still .hs-n{clip-path:none;transition:none}
-@media (prefers-reduced-motion:reduce){.hs-n{clip-path:none;transition:none}}
-:root[data-mode="dark"] .hs-chain .nr{color:var(--teal)}
-/* A narrow card (the home hero): the side notes go up into the top corners, beside the source, so the text has the
-   whole width and a verse half stays on one line. Narrower still (a phone): they stand level under the text. */
+/* The home card (hashiya.js): each kind of content in a layout of its own. Shared: the kind line and seal on top,
+   the body in the middle, what was checked and who did it below. Pieces marked with --i come in one after another. */
+.scene.hc{gap:10px}
+.hc-b{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.hc-f{text-align:center}
+.hc-f p{margin:0;font-size:.82rem;line-height:1.7;color:var(--ink-2)}
+.hc-f p .ic{width:14px;height:14px;color:var(--ok);vertical-align:-2px}
+.hc-f small{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-2);margin-top:2px}
+.scene.hc [style*="--i:"]{opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i) * var(--s,90ms) + var(--d0,.3s))}
+.scene.hc.on [style*="--i:"]{opacity:1;transform:none}
+.scene.hc:not(.on) *{transition:none!important;animation:none!important}
+
+/* Poem: the poet and the meter, then each half with its feet under it. */
+.pm{text-align:center}
+.pm-h{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pm-h b{font-family:var(--f-head);font-size:1.05rem;color:var(--ink)}
+.pm-m{font-size:.76rem;color:var(--gold);border:1px solid var(--gold-line);border-radius:99px;padding:1px 10px}
+.pm-l{margin:0;font-family:var(--f-display);font-size:1.3rem;line-height:1.9;color:var(--ink)}
+.pm-ft{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 14px;--d0:.6s}
+.pm-ft:last-child{margin-bottom:0}
+.pm-ft span{font-size:.74rem;line-height:1.7;color:var(--lapis);background:var(--lapis-soft);border-radius:6px;padding:0 8px}
+
+/* Quotation: the book's sentence, a thread down to its source, and the word that differs. */
+.qt{display:flex;flex-direction:column}
+.qt-a,.qt-b{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.qt-a small,.qt-b small{display:block;font-size:.72rem;color:var(--gold);margin-bottom:2px}
+.qt-a p{margin:0;font-size:.95rem;line-height:1.9;color:var(--ink-2)}
+.qt-q{color:var(--ink);font-weight:600}
+.qt-b p{margin:0;font-family:var(--f-display);font-size:1.1rem;line-height:1.9;text-align:center;color:var(--ink)}
+.qt-b p span{display:block}
+.qt-th{height:28px;display:flex;justify-content:center}
+.qt-th i{width:2px;background:var(--gold-line);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease) .5s}
+.qt-b{opacity:0;transition:opacity .5s 1s}
+.qt-d{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;opacity:0;transition:opacity .4s 1.6s}
+.scene.on .qt-th i{transform:none}.scene.on .qt-b,.scene.on .qt-d{opacity:1}
+.qt-d span{text-align:center}
+.qt-d small{display:block;font-size:.7rem;color:var(--ink-2)}
+.qt-d b{font-family:var(--f-display);font-size:1.1rem;color:var(--terra)}
+.qt-d em{font-style:normal;font-size:1.1rem;color:var(--ink-2)}
+
+/* Dictionary: the root's letters as tiles, the headword in red ink, the entry's words with its meanings lit. */
+.dc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.dc-r{display:flex;flex-direction:column;gap:6px;--s:160ms}
+.dc-r span{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--lapis);color:var(--sheet);font-family:var(--f-display);font-size:1.4rem;line-height:1}
+.dc-w{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.5;color:var(--terra)}
+.dc-m p{margin:2px 0 10px;font-family:var(--f-display);font-size:1.05rem;line-height:1.95;color:var(--ink-2)}
+.dc-s{color:var(--ink);font-weight:700}
+.dc-mn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;--d0:.9s}
+.dc-mn small{font-size:.74rem;color:var(--gold)}
+.dc-mn span{font-size:.86rem;line-height:1.8;background:var(--ok-soft);color:var(--ink);border-radius:99px;padding:0 12px}
+.dc-m>small{font-size:.74rem;color:var(--ink-2)}
+
+/* Narrator: name, kunya and nisbas; a line of years with his death on it; his generation and the books. */
+.nr{display:flex;flex-direction:column;gap:14px}
+.nr-n b{display:block;font-family:var(--f-head);font-size:1.2rem;line-height:1.6;color:var(--ink)}
+.nr-n p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.nr-n p span{font-size:.8rem;line-height:1.8;border:1px solid var(--rule);border-radius:99px;padding:0 10px;color:var(--ink-2)}
+.nr-t{padding:26px 10px 0}
+.nr-t .ax{position:relative;height:4px;border-radius:2px;background:var(--rule)}
+.nr-t .mk{font-style:normal;position:absolute;top:-6px;inset-inline-start:0;width:16px;height:16px;margin-inline-start:-8px;border-radius:50%;background:var(--terra);border:3px solid var(--sheet);box-sizing:border-box;transition:inset-inline-start 1.3s var(--ease) .5s}
+.scene.on .nr-t .mk{inset-inline-start:var(--at)}
+.nr-t .mk b{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--terra)}
+.nr-t .yr{position:relative;height:18px;margin-top:6px}
+.nr-t .yr span{position:absolute;top:0;transform:translateX(50%);font-size:.68rem;color:var(--ink-2)}
+.nr-f{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.86rem;color:var(--ink-2)}
+.nr-f .tb{color:var(--lapis);font-weight:600}
+.nr-f .bk{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;--d0:1.2s}
+.nr-f .bk i{font-style:normal;font-size:.8rem;line-height:1.8;border:1px solid var(--gold-line);border-radius:99px;padding:0 10px;color:var(--gold)}
+.nr-s{font-size:.74rem;color:var(--ink-2)}
+
+/* Proverb: the saying large, word by word; then its gloss and when it is said. */
+.pvb{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.pv-s{margin:0;font-family:var(--f-display);font-size:2.3rem;line-height:1.6;color:var(--ink);--s:260ms}
+.pv-s span{display:inline-block}
+.pv-s::before{content:"«";color:var(--gold)}.pv-s::after{content:"»";color:var(--gold)}
+.pv-g,.pv-m{margin:0;max-width:30em;opacity:0;transition:opacity .5s 1.2s}
+.pv-g{font-size:.92rem;color:var(--ink-2)}
+.pv-m{font-size:1rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:10px;transition-delay:1.6s}
+.scene.on .pv-g,.scene.on .pv-m{opacity:1}
+.pvb>small{font-size:.74rem;color:var(--ink-2)}
+
+/* Scanned page: the page's picture, a light passing down it, and the typed words coming out beside it. */
+.sc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:center}
+.sc-i{position:relative;margin:0;height:280px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);box-shadow:0 8px 18px rgba(31,26,20,.12)}
+.sc-i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.sc-i i{position:absolute;inset-inline:0;top:0;height:3px;background:var(--terra);box-shadow:0 0 14px var(--terra);opacity:0}
+.scene.on .sc-i i{animation:scbar 2.6s var(--ease) .3s forwards}
+@keyframes scbar{0%{top:0;opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+.sc-t small{display:block;font-size:.74rem;line-height:1.6;color:var(--gold);margin-bottom:6px}
+.sc-t p{margin:0;font-family:var(--f-display);font-size:1rem;line-height:1.95;color:var(--ink);clip-path:inset(0 0 100% 0);transition:clip-path 2.6s linear .3s}
+.scene.on .sc-t p{clip-path:inset(0)}
+.sc-v span{display:block;text-align:center}
+
+/* Chain: narrator after narrator down a line, the joining words small, the end in gold. */
+.ch-h{display:block;text-align:center;font-size:.8rem;color:var(--gold);margin-bottom:8px}
+.ch ol{list-style:none;margin:0 auto;padding:0;max-width:27em;--s:200ms}
+.ch li{position:relative;padding:3px 0;padding-inline-start:24px;font-size:.92rem;line-height:1.65}
+.ch li::before{content:"";position:absolute;inset-inline-start:2px;top:calc(3px + .45em);width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--lapis);box-sizing:border-box}
+.ch li::after{content:"";position:absolute;inset-inline-start:7px;top:calc(3px + .45em + 12px);bottom:calc(-3px - .45em);width:2px;background:color-mix(in srgb,var(--lapis) 35%,transparent)}
+.ch li:last-child::after{display:none}
+.ch li b{font-family:var(--f-display);font-weight:600;color:var(--ink)}
+.ch li small{font-size:.76rem;color:var(--ink-2)}
+.ch li.end::before{background:var(--gold-line);border-color:var(--gold-line)}
+.ch li.end b{color:var(--gold)}
+
+/* Still: everything at once, in place. */
+html.still .scene.hc *{transition:none!important;animation:none!important}
+html.still .scene.hc [style*="--i:"],html.still .qt-b,html.still .qt-d,html.still .pv-g,html.still .pv-m{opacity:1;transform:none}
+html.still .qt-th i{transform:none}html.still .sc-t p{clip-path:none}html.still .nr-t .mk{inset-inline-start:var(--at)}
+@media (prefers-reduced-motion:reduce){
+  .scene.hc *{transition:none!important;animation:none!important}
+  .scene.hc [style*="--i:"],.qt-b,.qt-d,.pv-g,.pv-m{opacity:1;transform:none}
+  .qt-th i{transform:none}.sc-t p{clip-path:none}.nr-t .mk{inset-inline-start:var(--at)}
+}
+/* A narrow card (a phone): the tiles in a row, the page's picture above its words, smaller big type. */
 .show .scenes{container-type:inline-size}
-@container (max-width:620px){
-  .hs-page{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px 10px}
-  .hs-n.t{grid-column:2;grid-row:1;align-self:center}.hs-n.r{grid-column:1;grid-row:1}.hs-n.l{grid-column:3;grid-row:1}
-  .hs-body{grid-column:1/-1;grid-row:2;margin:0 6px}
-}
 @container (max-width:420px){
-  .hs-page{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
-  .hs-n.t{grid-column:1/-1;grid-row:1}.hs-body{grid-column:1/-1;grid-row:2;margin:0}
-  .hs-n.r{grid-column:1;grid-row:3;transform:none}.hs-n.l{grid-column:2;grid-row:3;transform:none}.hs-n.b{grid-row:4}
-  .hs-v.poem{font-size:1.08rem}.hs-v.big{font-size:1.3rem}
+  .dc{grid-template-columns:minmax(0,1fr);gap:12px}.dc-r{flex-direction:row;justify-content:center}.dc-w{font-size:1.7rem}
+  .sc{grid-template-columns:minmax(0,1fr);gap:10px}.sc-i{height:130px}.sc-t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+  .pm-l{font-size:1.12rem}.pv-s{font-size:1.8rem}.ch li{font-size:.86rem}
 }
-/* The hashiya needs room for its four notes around the text (a narration's whole chain is the tallest). */
 .c-hero .show{min-height:480px}
 @media (max-width:520px){.c-hero .show{min-height:640px}}

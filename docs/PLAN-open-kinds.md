@@ -44,13 +44,13 @@ proverb books. Each import is one data file and one pack, as `tools/import-books
 | `type` كتابة صفحات المطبوع | page | as the scan kind today (two owners, same words) |
 | `harakat` نقل التشكيل | unit | the letters equal the source's; vowels only added; two owners agree mark for mark |
 | `place` وضع نسخة في مكانها | unit | the edition's unit has the same letters as ours |
-| `anchor` الربط بالصفحة | unit | the unit's words are on that typed page |
+| `anchor` الربط بالصفحة | unit | the unit's words are on that typed page. **Built 2026-12-09 as a program**: the agreement program records each copy's volume and page for every unit it places («النص في المصادر» shows them) |
 
 ## Family C: records two owners agree on
 
 | Kind | Unit | Check |
 | --- | --- | --- |
-| `record` سجل الطبعة | edition | editor, publisher, place, year from the title page image; two owners agree; WorldCat or Wikidata when they have it. **Built 2026-12-09** from each copy's catalogue lines and first page, not the image (188 tasks) |
+| `record` سجل الطبعة | edition | editor, publisher, place, year from the title page image; two owners agree; WorldCat or Wikidata when they have it. **Built 2026-12-09** from each copy's catalogue lines and first page, not the image (188 tasks); for the scanned prints, `titlepage` (1,595 tasks): the title page copied from the images, matched by the program to the digital copies naming the same publisher and year |
 | `copying` من نسخ عن من | edition | shared slips the program found; the agent confirms with the title pages. **Built 2026-12-09 as a program** (tools/copying.ts → data/agreement/copying.json; shown in «النص في المصادر») |
 | `wd` الأعلام والأماكن، ويكي بيانات | name | the QID exists, its label matches, its dates fit the text (checked against Wikidata) |
 

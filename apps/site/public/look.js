@@ -409,14 +409,18 @@
       if (tl) tl.textContent = scenes[i].dataset.label || "";
       if (timer) { timer.classList.remove("run"); void timer.offsetWidth; if (!paused) timer.classList.add("run"); }
       look(scenes[i]); $$(".seal", scenes[i]).forEach(fillSeal);
+      scenes[i].dispatchEvent(new Event("sceneon"));
+      // Each scene gets its full time, also after a dot is pressed.
+      clearTimeout(tick); if (!reduce) tick = setTimeout(next, dur);
     };
+    var dur = +(show && show.dataset.dur) || 6000, tick = 0;
+    var next = function () { if (!paused && !document.hidden && !(show && show.dataset.hover)) go(i + 1); else tick = setTimeout(next, 1000); };
     dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
     var pp = show && $(".pp", show);
     if (pp) pp.addEventListener("click", function () { paused = !paused; pp.textContent = paused ? "▶ تابع" : "❚❚ أوقف"; if (timer) timer.classList.toggle("run", !paused); });
     if (show) { show.addEventListener("mouseenter", function () { if (timer) timer.style.animationPlayState = "paused"; show.dataset.hover = 1; }); show.addEventListener("mouseleave", function () { if (timer) timer.style.animationPlayState = "running"; delete show.dataset.hover; }); }
     go(0);
-    if (!reduce) setInterval(function () { if (!paused && !document.hidden && !(show && show.dataset.hover)) go(i + 1); }, 6000);
-    else if (pp) { paused = true; pp.textContent = "▶ تابع"; }
+    if (reduce && pp) { paused = true; pp.textContent = "▶ تابع"; }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", once); else once();

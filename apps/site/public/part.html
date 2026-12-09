@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
-<link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=15">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=16">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
@@ -98,7 +98,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 <script src="/ui.js?v=7"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/layers.js?v=2"></script>
-<script src="/look.js?v=7"></script>
+<script src="/look.js?v=8"></script>
 <script src="/versions.js?v=1"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
@@ -118,7 +118,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
   <div class="m-row pnav m-chrome-dim" id="pnav"></div>
 </div>
 <div class="m-gap"></div>
-<section class="m-card notescard rv" aria-label="مصادر الاقتباسات"><h2 id="notesh">الحواشي</h2><div id="join"></div><ol class="notes" id="notes"></ol><div id="editions"></div></section>
+<section class="m-card notescard rv" aria-label="مصادر الاقتباسات"><h2 id="notesh">الحواشي</h2><p class="m-small m-muted" style="margin:-4px 0 10px">كل حاشية تطابق مصدرها حرفاً بحرف، إلا ما عُلّم «مطابقة قريبة».</p><div id="join"></div><ol class="notes" id="notes"></ol><div id="editions"></div></section>
 </main>
 
 <footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span id="credit">نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
@@ -235,7 +235,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
       document.getElementById("notes").innerHTML='<li class="ed">هذا نص الجزء كما في '+esc(view.label)+'. الاقتباسات معلَّمة على <a href="'+link()+'">النسخة المعتمدة</a>، والكلمات المظلَّلة هنا تختلف عنها.</li>'+
         view.diffs.map(function(x){return '<li class="ed"><div class="src">هنا «'+esc(text0(view.text,x))+'»، وفي المعتمدة «'+esc(x.other)+'»</div></li>';}).join("");
       var vs=view.source||{};
-      document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(vs.repo)+'/blob/'+esc(vs.commit)+'/'+esc(vs.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(vs.license)+'.';
+      document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(vs.repo)+'/blob/'+esc(vs.commit)+'/'+esc(vs.path)+'" rel="noopener">OpenITI</a> بترخيص <bdi dir="ltr" class="nolb">'+esc(vs.license)+'</bdi>.';
       return;
     }
     document.title="الجزء "+ar(b.part)+" من "+b.title+" | ضاد";
@@ -307,7 +307,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
     }
     document.getElementById("notes").innerHTML=found.map(function(c,i){
       return '<li id="n'+i+'" data-i="'+i+'" class="'+c.kind+'"><span class="n">'+ar(i+1)+'</span>'+c.refs.map(function(r){return refLine(r,d.refs||{});}).join("")+
-        '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'<span class="pill p-ok">مطابقة حرفية</span>')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
+        '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
         (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("")+'</li>';
     }).join("")||'<li>لا اقتباسات معلَّمة بعد.</li>';
     // Each quotation: its source in the margin beside it (wide screens), and a pop with the source text on a click.
@@ -334,7 +334,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
       return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+s.start+'-'+s.end+'">اذهب إلى الموضع</a><div class="ref">…'+esc(s.before.slice(-30))+' <b>'+esc(s.book_words)+'</b> '+esc(s.after.slice(0,30))+'…</div><div class="src">في نسخة أخرى «'+esc(s.ref_words)+'»'+(s.likely==="ref"?'، وهو الأرجح':s.likely==="book"?'، وما هنا هو الأرجح':'')+'</div></li>';
     }).join("")+'</ul><p class="muted" style="font-size:.8rem"><a href="/slips.html">كل الأخطاء المحتملة</a></p>';
     var src=d.source||{};
-    document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a> بترخيص '+esc(src.license)+'، ونص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.';
+    document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a> بترخيص <bdi dir="ltr" class="nolb">'+esc(src.license)+'</bdi>، ونص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.';
     function pick(i,from){
       document.querySelectorAll("mark.on,.notes li.on").forEach(function(x){x.classList.remove("on");});
       var mk=document.querySelectorAll('mark[data-i="'+i+'"]'),nt=document.getElementById("n"+i);

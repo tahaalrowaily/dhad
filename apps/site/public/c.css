@@ -545,7 +545,7 @@ footer.site.girih::before{opacity:.13;-webkit-mask-image:none;mask-image:none}
    a parent sets spans to flex (the home ticker did, which pushed the letter to one side). */
 .nw{white-space:nowrap}
 :is(p,li,dd,figcaption,.s,.lead,.m-muted,.m-small){text-wrap:pretty}
-:is(.c-tile .s,.c-stat span,.m-eyebrow,.chip,.c-band p,.c-phead p,.page-head p,label,.btn,th){text-wrap:balance}
+:is(.c-tile .s,.c-stat span,.m-eyebrow,.c-band p,.c-phead p,.page-head p,label,.btn,th){text-wrap:balance}
 .c-hero h1{font-size:clamp(1.75rem,1.1rem + 2.9vw,3.5rem);line-height:1.28}
 @media (max-width:520px){.c-hero h1{font-size:clamp(1.55rem,6.8vw,2rem)}.c-hero h1 .nw{white-space:normal}}
 .av,.ticker .av{display:inline-grid!important;place-items:center;justify-content:center;flex:none;margin:0;padding:0;line-height:1;

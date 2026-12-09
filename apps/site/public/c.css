@@ -832,3 +832,6 @@ mark.quran.vrow>.vh>.vt{background:linear-gradient(transparent 55%,var(--ok-soft
 .rd-prose h3{font-family:var(--f-display);font-weight:700;font-size:1.08em;text-align:center;margin:1.1em 0 .5em;color:var(--lapis)}
 :root[data-mode="dark"] .rd-prose h3{color:#9FC3E8}
 @media (max-width:640px){.rd-sheet{border-radius:20px;border-width:1px}.rd-prose p{text-align:start}}
+
+/* Kashida (ui.js stretch): the tatweel is drawn, never typed into the text. */
+i.kd{font-style:normal}i.kd::before{content:attr(data-k)}

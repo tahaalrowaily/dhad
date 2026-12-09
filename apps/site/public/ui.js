@@ -669,23 +669,85 @@
     }
     return null;
   }
+  // Kashida: a half shorter than its column is drawn out with tatweel, as a printed diwan sets it, so both its edges
+  // meet the column and the words keep their normal spaces. The tatweel is drawn by CSS (i.kd::before), so it is never
+  // part of the text that is copied, searched or read aloud. One stretch per word, at the joint a printer would choose.
+  var BASE = /[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]/, MARK = /[\u064B-\u065F\u0670\u06D6-\u06ED]/,
+    NOJOIN = "\u0621\u0622\u0623\u0624\u0625\u0627\u0629\u062F\u0630\u0631\u0632\u0648\u0649\u0671",
+    ALEF = "\u0622\u0623\u0625\u0627\u0671", GOOD = "\u0633\u0634\u0635\u0636\u0637\u0638\u0643\u0641\u0642";
+  function unstretch(h) { [].forEach.call(h.querySelectorAll("i.kd"), function (k) { var p = k.parentNode; p.removeChild(k); p.normalize(); }); }
+  function joints(h) {
+    var out = [], walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) {
+      var t = n.data, re = /\S+/g, m;
+      while ((m = re.exec(t))) {
+        var L = [], best = null;
+        for (var i = m.index; i < m.index + m[0].length; i++) if (BASE.test(t[i])) L.push(i);
+        for (var k = 0; k + 1 < L.length; k++) {
+          var c = t[L[k]], d = t[L[k + 1]], ok = NOJOIN.indexOf(c) < 0 && d !== "\u0621" && !(c === "\u0644" && ALEF.indexOf(d) >= 0);
+          for (var z = L[k] + 1; ok && z < L[k + 1]; z++) if (!MARK.test(t[z])) ok = false;
+          if (!ok) continue;
+          var sc = (GOOD.indexOf(c) >= 0 ? 3 : 0) + (k + 2 === L.length ? 2 : 0) + 1;
+          if (!best || sc >= best.score) best = { node: n, pos: L[k + 1], score: sc };
+        }
+        if (best) out.push(best);
+      }
+    }
+    return out;
+  }
+  function stretch(h, deficit) {
+    var probe = document.createElement("i"); probe.className = "kd"; probe.setAttribute("data-k", Array(11).join("\u0640"));
+    h.appendChild(probe); var tw = probe.getBoundingClientRect().width / 10; h.removeChild(probe);
+    if (!(tw > 1) || deficit < tw) return;
+    var js = joints(h), left = Math.floor(deficit / tw), cnt = js.map(function () { return 0; });
+    var order = js.map(function (j, i) { return i; }).sort(function (x, y) { return js[y].score - js[x].score || x - y; });
+    for (var more = true; left > 0 && more;) { more = false; for (var q = 0; q < order.length && left > 0; q++) if (cnt[order[q]] < 5) { cnt[order[q]]++; left--; more = true; } }
+    for (var i = js.length - 1; i >= 0; i--) {
+      if (!cnt[i]) continue;
+      var rest = js[i].node.splitText(js[i].pos), k = document.createElement("i");
+      k.className = "kd"; k.setAttribute("aria-hidden", "true"); k.setAttribute("data-k", Array(cnt[i] + 1).join("\u0640"));
+      rest.parentNode.insertBefore(k, rest);
+    }
+  }
+  function natural(rows) {
+    rows.forEach(function (r) { r.classList.add("vmeasure"); });
+    var ws = rows.map(function (r) { return [].map.call(r.querySelectorAll(":scope>.vh"), function (h) { var g = document.createRange(); g.selectNodeContents(h); return g.getBoundingClientRect().width; }); });
+    rows.forEach(function (r) { r.classList.remove("vmeasure"); });
+    return ws;
+  }
   // The rows of one group share the width of its longest half; adjacent rows form a group.
   function fitGroup(rows) {
     if (!rows.length) return;
     // Rows whose columns the page sets (the poem page shares them through a subgrid) are only measured; prose rows
     // get their columns here.
     var own = !rows[0].matches(".cv-t"), cs = getComputedStyle(rows[0]);
+    rows.forEach(function (r) { [].forEach.call(r.querySelectorAll(":scope>.vh"), unstretch); });
     var avail = own ? rows[0].clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) : 0;
-    rows.forEach(function (r) { r.classList.add("vmeasure"); });
-    var ws = rows.map(function (r) { return [].map.call(r.querySelectorAll(":scope>.vh"), function (h) { var g = document.createRange(); g.selectNodeContents(h); return g.getBoundingClientRect().width; }); });
+    var ws = natural(rows);
     var hw = Math.ceil(Math.max.apply(null, [].concat.apply([1], ws))) + 2, gap = 1.8 * (parseFloat(cs.fontSize) || 16);
-    rows.forEach(function (r) { r.classList.remove("vmeasure"); });
     var stack = own && 2 * hw + gap > avail;
-    rows.forEach(function (r, k) {
+    var cols = rows.map(function (r) {
       if (own) { r.classList.toggle("vstack", stack); r.style.setProperty("--hw", Math.min(hw, avail) + "px"); }
+      return [].map.call(r.querySelectorAll(":scope>.vh"), function (h) { return own ? Math.min(hw, avail) : h.clientWidth; });
+    });
+    // Stretch only where the halves stand as two columns (or as the prose's staggered pair), not on a phone's stacked poem.
+    rows.forEach(function (r, k) {
+      var hs = r.querySelectorAll(":scope>.vh");
+      var two = own || (hs.length === 2 && Math.abs(hs[0].getBoundingClientRect().top - hs[1].getBoundingClientRect().top) < 4);
+      if (two) [].forEach.call(hs, function (h, i) { var w = ws[k][i] || 0; if (w <= cols[k][i]) stretch(h, cols[k][i] - w - 1); });
+    });
+    // A stretch that came out longer than its column (a broken ligature is wider) gives back tatweel until it fits.
+    var ws2 = natural(rows);
+    rows.forEach(function (r, k) {
       [].forEach.call(r.querySelectorAll(":scope>.vh"), function (h, i) {
-        var col = own ? Math.min(hw, avail) : h.clientWidth;
-        h.classList.toggle("j", (ws[k][i] || 0) / (col || 1) > (own ? 0.93 : 0.86) && (ws[k][i] || 0) <= col);
+        for (var guard = 0; ws2[k][i] > cols[k][i] && guard < 40; guard++) {
+          var ks = [].slice.call(h.querySelectorAll("i.kd")); if (!ks.length) break;
+          var big = ks.sort(function (x, y) { return y.getAttribute("data-k").length - x.getAttribute("data-k").length; })[0], kk = big.getAttribute("data-k");
+          if (kk.length > 1) big.setAttribute("data-k", kk.slice(1)); else { var p = big.parentNode; p.removeChild(big); p.normalize(); }
+          ws2[k][i] = natural([r])[0][i];
+        }
+        var col = cols[k][i], w = ws2[k][i] || 0;
+        h.classList.toggle("j", w / (col || 1) > (own ? 0.93 : 0.86) && w <= col);
       });
     });
   }

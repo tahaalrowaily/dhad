@@ -8,6 +8,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/edb197afceec-difev-tasks.json.gz"
   },
   {
+   "path": "data/across/first-tasks.json",
+   "bytes": 5055432,
+   "sha256": "3ad67a5b9f0df253e7c21b9a582e0108b1199945c4849335c7b9aaa263300c8b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3ad67a5b9f0d-first-tasks.json.gz"
+  },
+  {
+   "path": "data/across/lost-tasks.json",
+   "bytes": 2157967,
+   "sha256": "20b7c7a60b01d44aadd302876496da1f536f553f9a67d9d44bae7629d02f0ab8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/20b7c7a60b01-lost-tasks.json.gz"
+  },
+  {
    "path": "data/across/occasion-tasks.json",
    "bytes": 6409451,
    "sha256": "2857858b39567b89a48fd85085692883c13f8d5883f6f2aa247b3ef6bf02c37c",
@@ -36,6 +48,18 @@
    "bytes": 1216433,
    "sha256": "1069364fd2d78d2ceca445ee021797d04c2ce5d82dba7eedd0e24a31fd75c654",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1069364fd2d7-record-tasks.json.gz"
+  },
+  {
+   "path": "data/across/sense-tasks.json",
+   "bytes": 10689987,
+   "sha256": "3db638cc7f6e01a0bd1336e4d60c7ce19c2407ef89c7173f6a35e2d8931e5982",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3db638cc7f6e-sense-tasks.json.gz"
+  },
+  {
+   "path": "data/across/takhrij-tasks.json",
+   "bytes": 20560607,
+   "sha256": "b43b0c004e9bab86781c63ccfdcd468763db4d042d2280bcf226636c019a4e42",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b43b0c004e9b-takhrij-tasks.json.gz"
   },
   {
    "path": "data/across/wit-tasks.json",

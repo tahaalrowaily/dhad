@@ -333,6 +333,26 @@ Answer every candidate: { "task": "<task id>", "links": [ { "id": "c1", "yes": t
   copy where its words stand. yes: copy the unit as that copy has it, first word to last (most of the unit's words,
   not much longer); no when it is not there.
 
+- sense (المعنى الواحد في المعاجم): node packages/cli/src/dhad.ts next --section sense
+  "unit.word" and "unit.sense" come from Mukhtar al-Sihah; each candidate is the same root's entry in another
+  dictionary. yes: copy that dictionary's own wording of this sense (2 to 60 words, with a word of the root).
+- first (أول استعمال): node packages/cli/src/dhad.ts next --section first
+  each candidate is a passage of a dated book where the word stands ("at"). yes when it is used in this sense: copy
+  the sentence that uses it (4 to 60 words). The site shows the oldest book.
+
+SECTION: THE NARRATION IN OTHER COLLECTIONS (الرواية في كتب أخرى)
+      node packages/cli/src/dhad.ts next --section takhrij
+Task: a narration with narrations of other collections whose text shares most of its words. For each:
+{ "id": "<candidate id>", "same": true | false, "ours": "<the Companion in this chain>", "theirs": "<in that chain>" },
+names copied word for word from the chains. Never grade a narration or a chain.
+
+SECTION: LOST VERSES (أبيات ضائعة)
+      node packages/cli/src/dhad.ts next --section lost
+Task: a poem with verses of the prose books, after a name that may be its poet, rhyming as it rhymes, not in the
+diwan. For each: { "id", "yes", "said": "<the naming words before the verse>", "meter", "sadr", "ajuz" } with the
+verse vowelled in its meter (letters as the book has them); the meter checker scans it. no when the book gives the
+verse to someone else or no one. Nothing is added to the diwan.
+
 SECTION: VOWELS FROM THE PRINT (نقل التشكيل)
       node packages/cli/src/dhad.ts next --section harakat
 Task: a scanned page whose letters two owners already agreed on. Type it again, in the scan form, with the vowels

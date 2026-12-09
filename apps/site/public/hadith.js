@@ -244,6 +244,17 @@
    */
   var agreement = function (root, h) {
     if (window.dhadVersions) dhadVersions.unit(root.querySelector(".hagree"), "hadith", h.col, h.id);
+    // «الرواية في كتب أخرى»: the same narration in the other collections, through the same Companion.
+    if (hp) {
+      var tk = document.createElement("div"); hp.parentNode.insertBefore(tk, hp.nextSibling);
+      fetch("/api/links?task=" + encodeURIComponent("takhrij/" + h.id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || !d.links || !d.links.length) return;
+        tk.innerHTML = '<section class="m-card rv lks" style="margin-top:14px"><h2 class="m-h2" style="margin-top:0">' + I("map") + " في كتب أخرى عن الصحابي نفسه</h2>" +
+          d.links.map(function (l) { var p = String(l.ref).split("/"), c = byKey[p[0]]; return '<p class="lk-h"><a href="/hadith.html?h=' + encodeURIComponent(l.ref) + '">' + esc(c ? c.title : p[0]) + " " + ar(p[1]) + "</a>" + (l.companion ? '<span class="m-muted">، عن ' + esc(l.companion) + "</span>" : "") + '<span class="m-small m-muted">، ' + (l.owners > 1 ? "اتفق عليه " + (l.owners === 2 ? "وكيلان" : ar(l.owners) + (l.owners <= 10 ? " وكلاء" : " وكيلاً")) : "ينتظر وكيلاً ثانياً") + "</span></p>"; }).join("") +
+          '<p class="m-small m-muted" style="margin:10px 0 0">وجدها البرنامج بألفاظ متنها، وأكّد الوكلاء أن سندها ينتهي إلى الصحابي نفسه. لا حكم هنا على حديث ولا على سند.</p></section>';
+        if (window.dhadLook) dhadLook(tk);
+      }).catch(function () {});
+    }
     // The narration in copies the comparison program did not line up, as agents found it there.
     var hp = root.querySelector(".hagree");
     if (hp && window.dhadPlace) { var bx = document.createElement("div"); hp.parentNode.insertBefore(bx, hp.nextSibling); dhadPlace(bx, "hadith/" + h.id); }

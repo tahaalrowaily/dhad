@@ -26,16 +26,18 @@ and quote. Two owners who quote the same passage agree; three make it trusted.
 | `narr` / `across` الراوي في كتب أخرى | narrator | the entry is in al-Kashif or Tahdhib al-Kamal; death year and generation read from it |
 | `nihaya` من كتب غريب الحديث | hadith word | the entry exists in al-Nihaya or Abu Ubayd and names the word |
 | `sharh` الربط بالشروح (hadith) | narration | the commentary quotes the narration's words at that place |
-| `takhrij` الرواية في كتب أخرى | narration | the program links by words; the chain ends in the same Companion. No grade, ever |
+| `takhrij` الرواية في كتب أخرى | narration | the program links by words; the chain ends in the same Companion. No grade, ever. **Built 2026-12-09** across the eight collections we hold (11,853 tasks; the Companion's name copied from both chains) |
 | `books` الإعراب في كتب الإعراب | Quran word | the book's passage names the word (al-Nahhas, al-Ukbari) |
-| `tafsir` التفاسير على الآيات | verse | the tafsir passage is cut at the verse's place (already partly done by the Quran session) |
-| `sense` المعنى الواحد في المعاجم | root sense | each dictionary's wording is quoted from its entry for that root |
-| `first` أول استعمال | word sense | the quote is in a dated book, earlier than any other given |
+| `tafsir` التفاسير على الآيات | verse | the tafsir passage is cut at the verse's place (already partly done by the Quran session). **Done by program**: sixteen tafsirs are split verse by verse from their sources and shown with each verse |
+| `sense` المعنى الواحد في المعاجم | root sense | each dictionary's wording is quoted from its entry for that root. **Built 2026-12-09** from Mukhtar al-Sihah's defining clauses against five dictionaries (1,259 tasks) |
+| `first` أول استعمال | word sense | the quote is in a dated book, earlier than any other given. **Built 2026-12-09**: the oldest dated books we hold that use the word form, outside quoted verses (1,135 tasks) |
 
 Books needed and not yet held are imported from OpenITI (pinned downloads, already approved): al-Kashif, Tahdhib
 al-Kamal, al-Nihaya, Gharib Abi Ubayd, Fath al-Bari, al-Nawawi's Sharh Muslim, Awn al-Ma'bud, the diwan sharhs
 (al-Zawzani, al-Tibrizi, al-Wahidi, al-Ukbari), I'rab al-Quran (al-Nahhas), al-Tibyan (al-Ukbari), and the other
 proverb books. Each import is one data file and one pack, as `tools/import-books.ts` does today.
+
+Also built 2026-12-09 on books we hold: `lost` أبيات ضائعة (1,060 poems, 2,131 verses: unmatched verses after the poet's name, on the poem's rhyme; the agent vowels each in its meter).
 
 ## Family B: copy from an image or a source, letters fixed
 

@@ -5,7 +5,7 @@
 // and the kind's own condition. Agents find and quote; they never judge, rank or grade.
 //
 // Kinds (LINK_KINDS): occasion (مناسبة القصيدة), quotedby (من ينقل عن الكتاب), difev (دليل الاختلاف), record
-// (سجل الطبعة), place (وضع نسخة في مكانها); more join by adding a rule.
+// (سجل الطبعة), place (وضع نسخة في مكانها), sense (المعنى الواحد في المعاجم), first (أول استعمال); more join by adding a rule.
 
 import { matchKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
@@ -21,11 +21,12 @@ export interface LinkCandidate {
   at?: [number, number];        // what the program found in the passage (the verse, the shared run…)
   readings?: Record<string, string>; // difev: each reading's words, e.g. { a: "…", b: "…" }
   labels?: Record<string, string>;   // difev: which print reads each way
+  year?: number;                     // first: the book's author's death year (AH)
 }
 export interface LinkTask {
   id: string;
   section: string;
-  unit: { id: string; title: string; text?: string };
+  unit: { id: string; title: string; text?: string; root?: string; word?: string; sense?: string };
   candidates: LinkCandidate[];
 }
 export interface LinkAnswer { id: string; yes: boolean; quote?: string; reading?: string; field?: string }
@@ -38,6 +39,7 @@ export interface LinkRule {
   place?: { on: true } | { outside: true; within: number } | { before: number };
   reading?: boolean;            // difev: the answer names the reading the quote holds
   fields?: string[];            // record: each yes names one field (editor, publisher…)
+  root?: boolean;               // sense: the quote holds a word of the unit's root (its letters in order)
   like?: number;                // place: the quote holds at least this share of the unit's own words, and is not much longer
   price: number;
   what: string;                 // the brief's task line
@@ -59,6 +61,14 @@ export const LINK_KINDS: Record<string, LinkRule> = {
   place: {
     min: 5, max: 600, like: 0.6, price: 3,
     what: "This unit of ours (\"unit.text\") was not found by the program in another copy of the work. Each candidate is the pages of that copy where it should stand (between the units found before and after it). Say yes when the unit is there, and copy it as that copy has it, word for word, from its first word to its last (spelling and wording may differ from ours). Say no when it is not on those pages.",
+  },
+  sense: {
+    min: 2, max: 60, root: true, price: 3,
+    what: "Our dictionary gives this word (\"unit.word\") the sense in \"unit.sense\". Each candidate is the same root's entry in another dictionary. Say yes when it gives the same sense, and copy its own wording of it, word for word (2 to 60 words, with the word of the root it explains). Say no when it does not give this sense. Do not judge which dictionary is right.",
+  },
+  first: {
+    min: 4, max: 60, place: { on: true }, price: 3,
+    what: "Our dictionary gives this word (\"unit.word\") the sense in \"unit.sense\". Each candidate is a passage of a dated book where the word stands (\"at\"). Say yes when the word is used there in this sense, and copy the sentence that uses it, word for word (4 to 60 words, with the word). Say no when it is used in another sense or is another word. The site shows the oldest book that uses it so.",
   },
   record: {
     min: 1, max: 20, fields: ["editor", "publisher", "place", "year", "title"], price: 2,
@@ -102,6 +112,13 @@ export function checkLinks(task: LinkTask, sub: LinkSubmission) {
       }
       if ("before" in rule.place && (q.end > s || s - q.end > rule.place.before)) return reject(`${c.id}: the naming words must stand just before the shared words (within ${rule.place.before} characters)`);
     }
+    if (rule.root && task.unit.root) {
+      // The weak letters and hamza come and go in a root's words (وعد → عِدة، قول → قال): the others must stand.
+      const all = matchKey(task.unit.root).replace(/ /g, "").split(""), strong = all.filter((ch) => !/[اويء]/.test(ch));
+      const r = strong.length >= 2 ? strong : all;
+      const has = keyWords(quote).some((w) => { let i = 0; for (const ch of w) if (ch === r[i]) i++; return i >= r.length; });
+      if (!has) return reject(`${c.id}: the quote must hold a word of the root «${task.unit.root}»`);
+    }
     if (rule.like && task.unit.text) {
       // The copy is this unit: most of its words, about its length.
       const mine = keyWords(task.unit.text), theirs = new Set(keyWords(quote));
@@ -119,7 +136,7 @@ export function checkLinks(task: LinkTask, sub: LinkSubmission) {
     }
     // A name before shared words: the words it names come too, for showing (at most 400 characters).
     const found = rule.place && "before" in rule.place && c.at ? c.text.slice(c.at[0], Math.min(c.at[1], c.at[0] + 400)) : undefined;
-    out.push({ id: c.id, yes: true, quote: { start: q.start, end: q.end, text: c.text.slice(q.start, q.end) }, source: c.source, ...(found ? { found } : {}), ...(reading ? { reading, ...(c.labels?.[reading] ? { label: c.labels[reading] } : {}) } : {}), ...(rule.fields ? { field: a.field } : {}) });
+    out.push({ id: c.id, yes: true, quote: { start: q.start, end: q.end, text: c.text.slice(q.start, q.end) }, source: c.source, ...(found ? { found } : {}), ...(c.year != null ? { year: c.year } : {}), ...(reading ? { reading, ...(c.labels?.[reading] ? { label: c.labels[reading] } : {}) } : {}), ...(rule.fields ? { field: a.field } : {}) });
   }
   const missing = [...byId.keys()].filter((id) => !seen.has(id));
   if (rule.fields && !out.length) return reject("give at least one field the text holds");

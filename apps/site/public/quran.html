@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=25">
+<link rel="stylesheet" href="/c.css?v=26">
 <style>
 /* The Quran: the approved text alone in the middle, as Tanzil gives it; the tafsir and the work around it a tap away. */
 .cart{display:block;margin:0 auto;width:100%;max-width:420px}
@@ -81,7 +81,7 @@
 /* The sura as a page of a mushaf: its name in a framed band, the tafsir's credit once under it, each verse's tafsir
    a quiet commentary under it (no box, no repeated label or credit), verses parted by space and a hairline. */
 #vbox{--rd-w:50rem}
-#vbox>.lay,#vbox>.lay+.znote{max-width:calc(50rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
+.qtools{justify-content:flex-start}.qtools .qview{margin-inline-start:auto}.qtools .lay-note{flex-basis:100%;margin:0}
 .qtools{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .qtools .qview{margin:0}
 .tfdd{position:relative}
@@ -121,7 +121,7 @@
 #vbox.flow .cv.q .qt:hover{background:color-mix(in srgb,var(--gold-soft) 60%,transparent)}
 #vbox.flow .cv.q+.cv.q::before{content:" "}
 #vbox.flow .basm{display:block;margin-bottom:10px}
-#vbox.flow>.lay,#vbox.flow .tfdd,#vbox.flow>.lay+.znote,#vbox.flow .tfcredit{display:none}
+#vbox.flow .lay-dd,#vbox.flow .lay-note,#vbox.flow .tfdd,#vbox.flow .tfcredit{display:none}
 :root[data-mode="dark"] .ayn{color:#9FD3D6}
 @media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .ayn{color:#9FD3D6}}
 .cv.q.hl{background:var(--gold-soft);border-radius:14px;transition:background .6s}
@@ -133,7 +133,7 @@
 <script src="/nav.js?v=11"></script>
 <script src="/ui.js?v=16"></script>
 <script src="/look.js?v=9"></script>
-<script src="/parts.js?v=4"></script>
+<script src="/parts.js?v=5"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -266,7 +266,7 @@
         '<header class="c-phead girih rv"><nav class="crumbs" aria-label="المسار"><a href="/quran.html">القرآن الكريم</a><span aria-hidden="true"></span><span>السورة '+ar(s)+'</span></nav>'+
         '<h1>سورة '+esc(me.name)+'</h1><p class="by">'+dhadCount(me.verses,['آية واحدة','آيتان','آيات','آية'])+'، والنص من <b>مشروع تنزيل</b> كما هو حرفاً بحرف</p>'+
         '<div class="row"><div class="pills"><span class="pill s" id="tfpill">'+tfPill()+'</span><span class="pill">الإعراب '+ar(irabDone)+' من '+ar(g.length)+' '+(g.length===1?"مهمة":"مهام")+'</span><span class="pill">الغريب '+ar(glossDone)+' من '+ar(g.length)+'</span></div>'+L.sealLine(1,0,"std","النص المعتمد","تنزيل، كما هو حرفاً بحرف","ev-q")+'</div></header>'+
-        '<div data-layers id="vbox" class="show-tafsir">'+P.bar(LAY,["tafsir"])+'<div class="rd-tools qtools"><details class="tfdd"><summary>التفسير تحت الآيات: <b id="tfname">'+esc(tfShort())+'</b></summary>'+picker()+'</details>'+
+        '<div data-layers id="vbox" class="show-tafsir"><div class="rd-tools qtools">'+P.bar(LAY,["tafsir"])+'<details class="tfdd fold"><summary>التفسير تحت الآيات: <b id="tfname">'+esc(tfShort())+'</b></summary>'+picker()+'</details>'+
         viewSwitch()+'</div><div class="cvs readable rv rd-sheet" id="verses"><header class="sura-frame"><span>سورة '+esc(me.name)+'</span></header><p class="tfcredit" id="tfcredit"></p>'+basmalaHtml()+d.verses.map(function(v){
           var parts=[{k:"tafsir",name:"التفسير",html:picker()+tafsirHtml(v,true)},
             {k:"irab",name:"الإعراب",html:v.irab?P.irab(v.irab)+'<p class="an-src">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':"",give:cmdOf(v.n,"irab"),empty:"لم يُقبل إعراب هذه الآية بعد. يعرب الوكيل كل كلمة، ويفحص البرنامج الإعراب على حركات النص نفسه، ثم يظهر هنا."},

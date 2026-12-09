@@ -27,15 +27,26 @@
   function bar(layers, on) {
     on = on || [];
     var notes = "";
-    var html = '<div class="lay" role="group" aria-label="أجزاء العمل تحت كل سطر"><b>أظهر تحت كل سطر:</b>' +
+    var html = '<details class="lay-dd fold"><summary><span class="lay-t">تحت كل سطر:</span><span class="lay-on">' + onList(layers.filter(function (l) { return on.indexOf(l.k) >= 0; })) + "</span></summary>" +
+      '<div class="lay" role="group" aria-label="أجزاء العمل تحت كل سطر"><b>أظهر تحت كل سطر:</b>' +
       layers.map(function (l) {
         var o = on.indexOf(l.k) >= 0, z = l.n === 0;
         if (z) { zero(l.k); notes += '<span class="' + kc(l.k) + '" data-for="' + l.k + '"><i></i>' + esc(l.name) + "</span>"; }
-        return '<button type="button" class="' + kc(l.k) + (o ? " on" : "") + (z ? " zero" : "") + '" data-l="' + l.k + '" aria-pressed="' + o + '"><i></i>' + esc(l.name) +
+        return '<button type="button" class="' + kc(l.k) + (o ? " on" : "") + (z ? " zero" : "") + '" data-l="' + l.k + '" data-name="' + esc(l.name) + '" aria-pressed="' + o + '"><i></i>' + esc(l.name) +
           (l.n != null ? ' <span class="n">' + (l.n ? ar(l.n) : "لم يبدأ") + "</span>" : "") + "</button>";
       }).join("") +
-      '<button type="button" data-l="all" aria-pressed="false">كل الأجزاء</button></div>';
+      '<button type="button" data-l="all" aria-pressed="false">كل الأجزاء</button></div></details>';
     return html + (notes ? '<p class="lay-note">لم يعمل عليها وكيل بعد في هذا النص: ' + notes + "</p>" : "");
+  }
+  // The folded bar's button names what is shown: each layer with its colour, or «النص وحده».
+  function onList(ls) {
+    return ls.length ? ls.map(function (l) { return '<span class="' + kc(l.k) + '"><i></i>' + esc(l.name) + "</span>"; }).join("") : '<span class="none">النص وحده</span>';
+  }
+  function syncBar(box) {
+    $$(".lay-dd", box).forEach(function (d) {
+      var s = d.querySelector(".lay-on"); if (!s) return;
+      s.innerHTML = onList($$(".lay [data-l].on", d).filter(function (c) { return c.dataset.l !== "all"; }).map(function (c) { return { k: c.dataset.l, name: c.getAttribute("data-name") || c.textContent }; }));
+    });
   }
   // One part under one line. html empty: the part is still open on this line.
   function under(k, name, html, give) {
@@ -112,6 +123,8 @@
 
   // Behaviour: layer switches, sheets, part tabs, and the give buttons.
   document.addEventListener("click", function (e) {
+    // A folded menu (the layers, the tafsir chooser) closes when one clicks elsewhere.
+    $$("details.fold[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
     var b = e.target.closest(".lay [data-l]");
     if (b) {
       var box = b.closest("[data-layers]") || document.body, l = b.dataset.l;
@@ -123,6 +136,7 @@
         b.classList.toggle("on", now); b.setAttribute("aria-pressed", now); box.classList.toggle("show-" + l, now);
       }
       try { var keep = $$(".lay [data-l].on", box).map(function (c) { return c.dataset.l; }).filter(function (k) { return k !== "all"; }); localStorage.setItem("dhad-layers", JSON.stringify(keep)); } catch (x) {}
+      syncBar(box);
       return;
     }
     b = e.target.closest("[data-sheet]");
@@ -162,6 +176,7 @@
     $$(".lay [data-l]", box).forEach(function (c) {
       if (keep.indexOf(c.dataset.l) >= 0) { c.classList.add("on"); c.setAttribute("aria-pressed", "true"); box.classList.add("show-" + c.dataset.l); }
     });
+    syncBar(box);
   }
 
   // Words explained where they stand: markHtml wraps each listed word or phrase (its first place in the text) in a

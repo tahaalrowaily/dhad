@@ -835,3 +835,17 @@ mark.quran.vrow>.vh>.vt{background:linear-gradient(transparent 55%,var(--ok-soft
 
 /* Kashida (ui.js stretch): the tatweel is drawn, never typed into the text. */
 i.kd{font-style:normal}i.kd::before{content:attr(data-k)}
+
+/* The layer bar folded (2026-12-09): one button naming the layers shown; the switches open in a panel under it. */
+.lay-dd{position:relative;display:inline-block}
+.lay-dd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--ink-2);padding:7px 16px;min-height:40px;border:1.5px solid var(--rule);border-radius:999px;background:var(--sheet)}
+.lay-dd>summary::-webkit-details-marker{display:none}
+.lay-dd>summary::after{content:"";width:7px;height:7px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-inline-start:2px}
+.lay-dd[open]>summary::after{transform:rotate(225deg)}
+.lay-on{display:inline-flex;gap:10px;flex-wrap:wrap}
+.lay-on span{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ink)}
+.lay-on span i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--c,var(--teal))}
+.lay-on .none{font-weight:500;color:var(--ink-2)}
+.lay-dd>.lay{position:absolute;z-index:25;inset-inline-start:0;top:calc(100% + 8px);width:min(640px,calc(100vw - 32px));flex-wrap:wrap;overflow:visible;margin:0;padding:14px;background:var(--sheet);border:1.5px solid var(--rule);border-radius:18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35);backdrop-filter:none;-webkit-mask-image:none;mask-image:none}
+.lay-dd>.lay>b{display:none}
+@media (max-width:640px){.lay-dd>.lay{flex-wrap:wrap;margin:0;padding:12px;width:calc(100vw - 32px)}.lay-dd>.lay button{flex:none}}

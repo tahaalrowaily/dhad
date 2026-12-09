@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=25">
+<link rel="stylesheet" href="/c.css?v=26">
 <style>
 .wits .wit+.wit{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.wit-h{margin:0}.wit-more{margin-top:12px}.wit-more>summary{cursor:pointer;color:var(--lapis);font-weight:500}.wit-more>.wit:first-of-type{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.wits blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.08rem;line-height:1.9}
 /* A calm reading page: the poem is the one main thing; each verse ends in its seal; a word, a verse number or a seal
@@ -47,7 +47,7 @@
 .cvs>.cv:not(.q) .why{grid-column:2/5;justify-self:stretch;max-width:none;margin:2px 0 10px;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold-soft) 55%,transparent);color:color-mix(in srgb,var(--warn) 80%,var(--ink));text-align:start;font-size:.76rem;line-height:1.85}
 .cvs>.cv:not(.q) .why.ok{background:color-mix(in srgb,var(--ok-soft) 70%,transparent);color:color-mix(in srgb,var(--ok) 85%,var(--ink))}
 @media (max-width:640px){.cvs>.cv:not(.q) .why{grid-column:1/-1}}
-#vbox{--rd-w:52rem}#vbox>.lay,#vbox>.znote{max-width:calc(52rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
+#vbox{--rd-w:52rem}#vbox>.znote{max-width:calc(52rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}.ptools{margin-bottom:14px}.ptools .lay-note{margin:10px 0 0}
 .part-note{text-align:center;font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);border-block:1px dashed var(--rule);padding:6px;margin:10px 0}
 .beatcard{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .beatcard .beats{margin:6px 0 18px}
@@ -91,7 +91,7 @@
 <script src="/ui.js?v=16"></script>
 <script src="/look.js?v=9"></script>
 <script src="/versions.js?v=2"></script>
-<script src="/parts.js?v=4"></script>
+<script src="/parts.js?v=5"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty">جارٍ تحميل القصيدة…</p></main>
 
@@ -164,7 +164,7 @@
     // A layer the poem has worked on, but with nothing for this verse, says so instead of asking for work.
     function nothing(k){var K={meter:"meter",irab:"irab",gloss:"gloss",rhet:"rhetoric",names:"names",root:"lemma"}[k];return (LY[K]||{}).n&&k!=="meter"&&k!=="irab"&&k!=="root";}
     var cnt={};PARTS.forEach(function(p){cnt[p[0]]=d.lines.filter(function(l){return partHtml(l,p[0],false);}).length;});
-    h+='<div data-layers id="vbox">'+P.bar(PARTS.map(function(p){return {k:p[0],name:p[1],n:cnt[p[0]]};}))+
+    h+='<div data-layers id="vbox"><div class="rd-tools ptools">'+P.bar(PARTS.map(function(p){return {k:p[0],name:p[1],n:cnt[p[0]]};}))+'</div>'+
       '<div class="cvs readable rv rd-sheet" id="verses"><div class="rd-orn" aria-hidden="true"><i></i></div>';
     var last=null;
     d.lines.forEach(function(l){

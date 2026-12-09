@@ -22,7 +22,7 @@ and quote. Two owners who quote the same passage agree; three make it trusted.
 | `who` من قالها | verse | the words «قال فلان…» stand before the quote in the book |
 | `difev` دليل الاختلاف | reading | each passage is found in a commentary, dictionary or older print and names the reading |
 | `quotedby` من ينقل عن الكتاب | book part | the later book's passage matches this part's text and names its author |
-| `pacross` المثل في كتب الأمثال | proverb | the proverb is in the other book's text, with its story as that book tells it |
+| `pacross` المثل في كتب الأمثال | proverb | the proverb is in the other book's text, with its story as that book tells it. **Built 2026-12-09** (772 tasks) |
 | `narr` / `across` الراوي في كتب أخرى | narrator | the entry is in al-Kashif or Tahdhib al-Kamal; death year and generation read from it |
 | `nihaya` من كتب غريب الحديث | hadith word | the entry exists in al-Nihaya or Abu Ubayd and names the word |
 | `sharh` الربط بالشروح (hadith) | narration | the commentary quotes the narration's words at that place |

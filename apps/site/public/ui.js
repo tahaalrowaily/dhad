@@ -330,7 +330,7 @@
       return { title: "العمل على هذا المثل", foot: "أمثال الكتاب كلها؟", footCmd: cmdPrefix("proverb", id.split("/").slice(0, 2).join("/") + "/"), zones: [
         { t: "المثل", art: "books-prov", rows: [
           { k: "prov", ic: "quote", t: "المثل وقصته", w: "المثل ومعناه ومضربه وقصته، من نص الكتاب", e: 1, key: id },
-          soon("pacross", "map", "المثل في كتب الأمثال", "عند غير مؤلفه من أصحاب كتب الأمثال، وقصة كل منهم بنصها", 2)
+          { k: "pacross", ic: "map", t: "المثل في كتب الأمثال", w: "هل هو في جمهرة العسكري، وقصته فيها بنصها", e: 2, key: "pacross/" + id.split("/").slice(1).join("/") }
         ] }
       ] };
     },

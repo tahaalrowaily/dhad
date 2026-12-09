@@ -775,3 +775,29 @@ test("rewards: the task comes with what it is worth, and the last tasks of a wor
   assert.equal(s.points, 12);
   assert.equal((db.prepare("SELECT points FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").get(ids[4]) as any).points, 12);
 });
+
+test("the proverb in the other proverb books: two owners say it is the same, and both proverbs' pages show it with the story", async () => {
+  const src = { repo: "OpenITI/x", commit: "c", path: "p", license: "CC BY-NC-SA 4.0" };
+  const mine = { id: "proverb/maydani/0006", section: "proverb", proverb: "إن الشقي وافد البراجم", text: "إن الشقي وافد البراجم قاله عمرو بن هند", book: { title: "مجمع الأمثال", author: "الميداني" }, source: src };
+  const askari = { id: "proverb/askari/0100", section: "proverb", proverb: "وقولهم إن الشقي وافد البراجم", text: "وقولهم إن الشقي وافد البراجم يضرب لمن يوقع نفسه في الهلكة طمعا", book: { title: "جمهرة الأمثال", author: "أبو هلال العسكري" }, source: src };
+  for (const t of [mine, askari]) db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'proverb', ?, 4, 'test')").run(t.id, JSON.stringify(t));
+  const id = "pacross/maydani/0006";
+  const task = { id, section: "pacross", from: mine.id, proverb: mine.proverb, book: mine.book, text: mine.text, candidates: [{ id: askari.id, proverb: askari.proverb, book: askari.book, text: askari.text }] };
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'pacross', ?, 3, 'test')").run(id, JSON.stringify(task));
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const story = "يضرب لمن يوقع نفسه في الهلكة طمعا";
+  const bad = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: id, result: { task: id, matches: [{ id: askari.id, same: false }] } }) })).json() as any;
+  assert.equal(bad.verdict, "REJECTED");
+  for (const [i, tok] of ["good-token", "other-token"].entries()) {
+    const n = await (await as(tok)("/api/desk/next?section=pacross&task=" + encodeURIComponent(id))).json() as any;
+    if (i === 0) assert.match(n.brief, /same proverb/);
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, matches: [{ id: askari.id, same: true, story }] } }) })).json() as any;
+    assert.equal(s.verdict, "ACCEPTED", s.reason);
+    assert.equal(s.points, 3);
+  }
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "done");
+  const a = await (await call("/api/text/" + encodeURIComponent(mine.id))).json() as any;
+  assert.deepEqual(a.across.map((x: any) => [x.id, x.owners, x.story]), [[askari.id, 2, story]]);
+  const b = await (await call("/api/text/" + encodeURIComponent(askari.id))).json() as any;
+  assert.deepEqual(b.across.map((x: any) => [x.id, x.proverb, x.owners]), [[mine.id, mine.proverb, 2]]);
+});

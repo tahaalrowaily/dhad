@@ -4,7 +4,7 @@
 // file with its address and SHA-256, so the repository holds only that list and the small source lists.
 //
 //   node tools/data-files.ts fetch [prefix…]   download what is missing or changed (all, or under a prefix)
-//   node tools/data-files.ts publish           upload new or changed files, then update data/files.json
+//   node tools/data-files.ts publish [prefix…] upload new or changed files (all, or under a prefix), then update data/files.json
 //   node tools/data-files.ts check             say which local files differ from the list
 //
 // A file's release name starts with its hash («3f9a…-tasks-01.json.gz»), so a changed file is a new upload
@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 export const REPO = "tahaalrowaily/dhad";
 export const MANIFEST = "data/files.json";
 /** Folders whose task files live in releases, and which of their files those are. */
-export const MOVED = ["data/openiti", "data/citation", "data/dictionaries", "data/evidence", "data/heritage", "data/morph", "data/spell", "data/quran", "data/hadith"];
+export const MOVED = ["data/openiti", "data/across", "data/citation", "data/dictionaries", "data/evidence", "data/heritage", "data/morph", "data/spell", "data/quran", "data/hadith"];
 export const isMoved = (path: string) => MOVED.some((d) => path.startsWith(d + "/")) && (/tasks[^/]*\.json$/.test(path) || /^data\/(hadith|quran)\/[^/]+\.json$/.test(path));
 const PER_RELEASE = 900; // GitHub allows 1,000 files in a release
 
@@ -62,10 +62,10 @@ export async function fetchFiles(prefixes: string[], root = ".") {
   console.error(`${want.length} files listed, ${got} downloaded`);
 }
 
-function publish() {
+function publish(prefixes: string[] = []) {
   const old = new Map(readManifest().map((e) => [e.path, e]));
   const changed: Entry[] = [];
-  for (const p of localFiles()) {
+  for (const p of localFiles().filter((p) => !prefixes.length || prefixes.some((x) => p.startsWith(x)))) {
     const b = readFileSync(p), h = sha(b);
     if (old.get(p)?.sha256 !== h) changed.push({ path: p, bytes: b.length, sha256: h, url: "" });
   }
@@ -112,7 +112,7 @@ function check() {
 if (import.meta.main) {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === "fetch") await fetchFiles(rest);
-  else if (cmd === "publish") publish();
+  else if (cmd === "publish") publish(process.argv.slice(3));
   else if (cmd === "check") process.exitCode = check() ? 1 : 0;
-  else { console.error("usage: node tools/data-files.ts fetch [prefix…] | publish | check"); process.exitCode = 1; }
+  else { console.error("usage: node tools/data-files.ts fetch [prefix…] | publish [prefix…] | check"); process.exitCode = 1; }
 }

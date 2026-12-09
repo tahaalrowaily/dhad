@@ -2,6 +2,12 @@
  "about": "Task files kept in GitHub releases; node tools/data-files.ts fetch downloads them.",
  "files": [
   {
+   "path": "data/across/pacross-tasks.json",
+   "bytes": 1479977,
+   "sha256": "e28f6715fe099e66a95aebe0aa89fa5f2e1b9cd6a976392deb893f824241f097",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e28f6715fe09-pacross-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0179MalikIbnAnas.Muwatta.JK000466.citation-tasks.json",
    "bytes": 1417918,
    "sha256": "0c34ec1fa35cb5f7e881181b1494cd4c9ee52a4ee98964c50e6f94f4fe802f33",

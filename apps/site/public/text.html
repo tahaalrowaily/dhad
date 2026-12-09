@@ -37,7 +37,7 @@
 @media (max-width:620px){.who{grid-template-columns:1fr}.who .ltr{width:60px;height:60px;border-radius:18px;font-size:1.6rem}}
 .who .era{margin:6px 0 2px}.who .era i{height:8px;border-radius:3px}
 .data dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.data dt{color:var(--ink-2)}
-.seg{display:inline;padding:1px 3px;border-radius:3px;font-size:inherit!important;line-height:inherit!important;margin:0!important;max-width:none!important}.seg.proverb{font-weight:700}.seg.meaning{background:var(--ok-soft)}.seg.story{background:var(--paper)}
+.seg{display:inline;padding:1px 3px;border-radius:3px;font-size:inherit!important;line-height:inherit!important;margin:0!important;max-width:none!important}.pa-it+.pa-it{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.pa-h{margin:0;font-size:1.1rem}.pa blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.05rem;line-height:1.9}.seg.proverb{font-weight:700}.seg.meaning{background:var(--ok-soft)}.seg.story{background:var(--paper)}
 .seg.said_by{background:var(--gold-soft);font-weight:600}.seg.verse{background:var(--lapis-soft)}.seg.quran{background:var(--ok-soft)}.seg.authority{color:var(--ink-2)}
 .men .it{grid-template-columns:minmax(9rem,auto) auto 1fr;align-items:baseline;font-size:.92rem}
 .men .it .st{font-size:.8rem;color:var(--ink-2)}.men .it .hs{font-size:.82rem}
@@ -49,7 +49,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=7"></script>
+<script src="/ui.js?v=8"></script>
 <script src="/look.js?v=8"></script>
 <script src="/versions.js?v=1"></script>
 <script src="/pager.js?v=6"></script>
@@ -126,6 +126,14 @@
         (r0?'<p class="readable" style="font-size:1.08rem;text-align:start">'+r0.result.segments.map(function(x){return '<span class="seg '+esc(x.type)+'" title="'+esc(TYPE[x.type]||"")+'">'+esc(x.text)+'</span>';}).join(" ")+'</p>'
           :'<p class="readable" style="font-size:1.08rem;text-align:start">'+esc(t.text)+'</p>')+
         (r0?'<p class="m-small m-muted" style="margin:12px 0 0">مضرب المثل مظلّل بالأخضر، وأول من قاله بالذهبي، والشعر بالأزرق. قسّمه: '+by()+'.</p>':'')+'</section>';
+      // The same proverb in the other proverb books, as agents found it; the story is quoted from that book.
+      if(d.across&&d.across.length){
+        html+='<div class="m-gap"></div><section class="m-card rv pa"><h2 class="m-h2" style="margin-top:0">'+dhadIcon("map")+' في كتب الأمثال الأخرى</h2>'+d.across.map(function(x){
+          return '<div class="pa-it"><p class="pa-h"><a class="naskh" href="/text.html?id='+encodeURIComponent(x.id)+'">'+esc(x.proverb.replace(/^و?قولهم\s+/,""))+'</a>'+(x.book?'<span class="m-muted">، '+esc(x.book.title)+(x.book.author?'، '+esc(x.book.author):'')+'</span>':'')+'</p>'+
+            (x.story?'<blockquote class="naskh">'+esc(x.story)+'</blockquote>':'')+
+            '<p class="m-small m-muted">'+(x.owners>1?'اتفق على أنه المثل نفسه '+dhadCount(x.owners,["وكيل واحد","وكيلان","وكلاء","وكيلاً"]):'قال وكيل إنه المثل نفسه، وينتظر وكيلاً ثانياً')+'</p></div>';
+        }).join("")+'</section>';
+      }
     }else if(d.section==="bio"){
       var rd=d.reading||{},res=r0&&r0.result,name=res&&res.name||title,ORD=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة"];
       var era='';for(var i=1;i<=12;i++)era+='<i'+(i===rd.tabaqa?' class="on"':'')+'></i>';

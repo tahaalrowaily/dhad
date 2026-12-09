@@ -63,8 +63,8 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=17"></script>
-<script src="/look.js?v=9"></script>
+<script src="/ui.js?v=18"></script>
+<script src="/look.js?v=10"></script>
 <script src="/tasks.js?v=7"></script>
 <script src="/hashiya.js?v=2"></script>
 
@@ -193,7 +193,9 @@
 
   /* The live numbers count up the first time they arrive. */
   var counted={};
+  // The final number's width is kept from the start, so the count never resizes the layout around it.
   function num(id,n){var el=$(id);if(reduce||counted[id]){el.textContent=ar(n);return;}counted[id]=true;
+    el.textContent=ar(n);el.style.fontVariantNumeric="tabular-nums";el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+"px";
     var t0=null,dur=900;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=ar(Math.round(n*e));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
   var KC=["#0F4C5C","#B24A27","#E9B44C","#2F6B47","#7A4E9C","#1F5F8B","#9AA3A2"];
 var SN={scan:"صفحات مطبوعة",gloss:"الغريب",names:"الأعلام",rhetoric:"البلاغة",lemma:"الجذور",purpose:"الأغراض",meter:"الوزن والتشكيل",isnad:"الأسانيد",dictionary:"مواد المعاجم",evidence:"الشواهد",bio:"التراجم",proverb:"الأمثال",citation:"الاقتباسات",saj:"السجع",structure:"أبواب الكتب",morph:"الصرف",irab:"الإعراب",verse:"أبيات الكتب",spell:"الإملاء",oss:"البرامج المفتوحة"};

@@ -84,6 +84,10 @@
   // ---- Reveal on scroll, and numbers that count up once.
   function countUp(el) {
     if (el._c) return; el._c = 1; var to = +el.dataset.count, t0 = performance.now(), dur = still ? 1 : 1200;
+    // Hold the final number's width from the start: a count that widens moves everything beside it.
+    el.textContent = ar(to); el.style.fontVariantNumeric = "tabular-nums";
+    if (getComputedStyle(el).display === "inline") el.style.display = "inline-block";
+    el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + "px";
     (function f(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = ar(Math.round(to * e)); if (k < 1) requestAnimationFrame(f); })(t0);
   }
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {

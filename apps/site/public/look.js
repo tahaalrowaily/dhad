@@ -186,6 +186,10 @@
   // ---- Reveal: animate things the first time they come into view.
   function countUp(el) {
     if (el._c) return; el._c = 1; var to = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 1300;
+    // Hold the final number's width from the start: a count that widens moves everything beside it.
+    el.textContent = AR(to) + (el.dataset.suf || ""); el.style.fontVariantNumeric = "tabular-nums";
+    if (getComputedStyle(el).display === "inline") el.style.display = "inline-block";
+    el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + "px";
     (function f(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = AR(Math.round(to * e)) + (el.dataset.suf || ""); if (k < 1) requestAnimationFrame(f); })(t0);
   }
   function reveal(el) {

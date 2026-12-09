@@ -826,8 +826,7 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0139.jsonl",
   "bytes": 903276,
   "sha256": "ae3fba5ebcbe5e2ccf9ef915581f4e8e18e2ceb3237e58b2dee7245eb127f3b5"
- }
-,
+ },
  {
   "id": 140,
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-20/texts-0140.jsonl",
@@ -863,8 +862,7 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-20/texts-0145.jsonl",
   "bytes": 3932169,
   "sha256": "913851b8047a339bd0a3d6cf42ef892e041434222c6e15a8ae39269f44f9e21c"
- }
-,
+ },
  {
   "id": 146,
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-21/texts-0146.jsonl",
@@ -882,8 +880,7 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-21/texts-0148.jsonl",
   "bytes": 1202545,
   "sha256": "2f87129455717a6b9451c465b24e096a2f790ace59ea6dff26e3b8455b248da2"
- }
-,
+ },
  {
   "id": 149,
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0149.jsonl",
@@ -931,8 +928,7 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0156.jsonl",
   "bytes": 3696337,
   "sha256": "48ac9e99392fe8943b8aa0d35a35e91cf5d6a399545f6cb5108e2aacdb7686e1"
- }
-,
+ },
  {
   "id": 157,
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-23/texts-0157.jsonl",
@@ -1040,5 +1036,23 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-23/texts-0174.jsonl",
   "bytes": 3568374,
   "sha256": "850fd2699399f861e0d439bd22dfb281619d7a703fd69ed4d7fbc228deb207cb"
+ },
+ {
+  "id": 175,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-24/texts-0175.jsonl",
+  "bytes": 3999710,
+  "sha256": "6b0111d7a92d9d2de7f245d06b2e579edd1636ba7aa45ba388079a416724de1d"
+ },
+ {
+  "id": 176,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-24/texts-0176.jsonl",
+  "bytes": 3999563,
+  "sha256": "e66286c093a4c176b7b29145fad5cde27f3938522716ed16ca3c6ddc24472133"
+ },
+ {
+  "id": 177,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-24/texts-0177.jsonl",
+  "bytes": 3950527,
+  "sha256": "24bc669a88f3ecb86629b8214a26efad5843862c8cef540c483b06fed3c0f99f"
  }
 ]

@@ -92,6 +92,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b43b0c004e9b-takhrij-tasks.json.gz"
   },
   {
+   "path": "data/across/wd-parts-tasks.json",
+   "bytes": 16520277,
+   "sha256": "0854b6a9cae4c2daad30895c746da1172c57c67c122a7ae7788cf5870367964e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0854b6a9cae4-wd-parts-tasks.json.gz"
+  },
+  {
    "path": "data/across/wd-tasks.json",
    "bytes": 1229638,
    "sha256": "61092eded5f3fe75c8fcb897dd34ac33023c5d51899e44e9ee22966dd2be6153",

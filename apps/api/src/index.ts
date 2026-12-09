@@ -1360,7 +1360,11 @@ async function quranSura(env: Env, sura: number) {
     g.irab.owners = work.get(g.irab.id)?.size ?? 0; g.gloss.owners = work.get(g.gloss.id)?.size ?? 0;
     for (const l of ir?.result?.lines ?? []) {
       const v = byN.get(l.n);
-      if (v) v.irab = [...(l.sadr ?? []), ...(l.ajuz ?? [])].map((w: any, i: number) => `${v.words[i] ?? ""}: ${(w.parts?.length ? w.parts : [w]).map(role).join(" + ")}`);
+      if (!v) continue;
+      const ws = [...(l.sadr ?? []), ...(l.ajuz ?? [])];
+      v.irab = ws.map((w: any, i: number) => `${v.words[i] ?? ""}: ${(w.parts?.length ? w.parts : [w]).map(role).join(" + ")}`);
+      // The case or mood each word was given (its first part that has one), for the page to set beside the Quranic Arabic Corpus.
+      v.cases = ws.map((w: any) => (w.parts?.length ? w.parts : [w]).map((p: any) => p.case).find((c: string) => c === "رفع" || c === "نصب" || c === "خفض" || c === "جزم") ?? "");
     }
     for (const x of gl?.result?.glosses ?? []) {
       const v = byN.get(x.n);

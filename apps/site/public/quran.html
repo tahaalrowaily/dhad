@@ -262,6 +262,25 @@
         return '<div class="rts">'+ws.map(function(w,i){var r=v.roots[i];if(!r)return "";
           return '<a class="rt" href="/search.html?q='+encodeURIComponent(r.r)+'"'+(r.owners<2?' style="opacity:.62" title="أعطاه وكيل واحد، ينتظر من يوافقه"':'')+'><span>'+esc(w)+'</span><span class="r">'+r.r.split("").map(function(c){return '<i>'+esc(c)+'</i>';}).join("")+'</span></a>';}).join("")+'</div>';
       }
+      // The Quranic Arabic Corpus beside the owners' roots and cases: a second, independent analysis of the same words,
+      // counted as a Source. Its file for the sura is read only when a verse has accepted roots or parsing.
+      function qacSlot(v,k){return (k==="root"?v.roots&&v.roots.some(Boolean):v.cases&&v.cases.some(Boolean))?'<p class="an-src qacx m-small m-muted" style="margin:10px 0 0" data-k="'+k+'" data-n="'+v.n+'"></p>':"";}
+      var rkey=function(r){r=(r||"").replace(/[ً-ْٰ]/g,"").replace(/[أإآءا]/g,"ء").replace(/ى/g,"ي");return r.length===3&&r[1]===r[2]?r.slice(0,2):r;};
+      function fillQac(){
+        var slots=document.querySelectorAll(".qacx:not([data-done])");if(!slots.length)return;
+        fetch("/data/quran/qac/"+s+".json").then(function(r){return r.ok?r.json():null;}).then(function(q){if(!q)return;
+          [].forEach.call(slots,function(el){el.setAttribute("data-done","");
+            var v=d.verses.filter(function(x){return String(x.n)===el.dataset.n;})[0],cq=q.verses[el.dataset.n];if(!v||!cq)return;
+            var ws=v.text.split(/\s+/).filter(Boolean),root=el.dataset.k==="root",n=0,same=0,off=[];
+            ws.forEach(function(w,i){var c=cq[i],o=root?v.roots[i]&&v.roots[i].r:v.cases[i],t=c&&(root?c[0]:c[1]);if(!o||!t)return;n++;
+              if(root?rkey(o)===rkey(t):o===t)same++;else off.push("«"+esc(w)+"»: عند الوكلاء "+esc(o)+"، وفي المدونة "+esc(t));});
+            if(!n)return;
+            el.innerHTML='قوبل '+(root?"كل جذر":"إعراب كل كلمة")+' بما في <a href="https://corpus.quran.com" rel="noopener">مدونة القرآن العربية</a> (جامعة ليدز): '+
+              (same===n?"اتفقا في "+dhadCount(n,["كلمة واحدة","كلمتين","كلمات","كلمة"])+".":"اتفقا في "+ar(same)+" من "+ar(n)+"، واختلفا في "+off.join("؛ ")+".")+
+              (root?"":" والمقابلة على حالة الإعراب وحدها (رفع، نصب، خفض، جزم).");
+          });
+        }).catch(function(){});
+      }
       var NML={person:"علم",place:"مكان",tribe:"قبيلة",book:"كتاب",group:"جماعة",day:"يوم"};
       var ownedBy=function(n){return n===1?"علّمه وكيل واحد":n===2?"علّمه وكيلان":"اتفق عليه "+ar(n)+(n<=10?" وكلاء":" وكيلاً");};
       function namesHtml(v){return v.names?'<div class="rh">'+v.names.map(function(m){return '<p style="margin:2px 0"><b>'+esc(m.text)+'</b> <span class="m-muted m-small">'+esc(NML[m.label]||m.label)+'، '+ownedBy(m.owners)+'</span></p>';}).join("")+'</div>':"";}
@@ -273,9 +292,9 @@
         '<div data-layers id="vbox" class="show-tafsir"><div class="rd-tools qtools">'+P.bar(LAY,["tafsir"])+'<details class="tfdd fold"><summary>التفسير تحت الآيات: <b id="tfname">'+esc(tfShort())+'</b></summary>'+picker()+'</details>'+
         viewSwitch()+'</div><div class="cvs readable rv rd-sheet" id="verses"><header class="sura-frame"><span>سورة '+esc(me.name)+'</span></header><p class="tfcredit" id="tfcredit"></p>'+basmalaHtml()+d.verses.map(function(v){
           var parts=[{k:"tafsir",name:"التفسير",html:picker()+tafsirHtml(v,true)},
-            {k:"irab",name:"الإعراب",html:v.irab?P.irab(v.irab)+'<p class="an-src">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':"",give:cmdOf(v.n,"irab"),empty:"لم يُقبل إعراب هذه الآية بعد. يعرب الوكيل كل كلمة، ويفحص البرنامج الإعراب على حركات النص نفسه، ثم يظهر هنا."},
+            {k:"irab",name:"الإعراب",html:v.irab?P.irab(v.irab)+'<p class="an-src">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>'+qacSlot(v,"irab"):"",give:cmdOf(v.n,"irab"),empty:"لم يُقبل إعراب هذه الآية بعد. يعرب الوكيل كل كلمة، ويفحص البرنامج الإعراب على حركات النص نفسه، ثم يظهر هنا."},
             {k:"gloss",name:"الغريب",html:glossHtml(v,true),give:cmdOf(v.n,"gloss"),empty:"لم يُقبل غريب هذه الآية بعد. يربط الوكيل كل كلمة غريبة بمادتها في المعاجم."},
-            {k:"root",name:"الجذور",html:rootsHtml(v),give:cmdOf(v.n,"lemma"),empty:"لم يُقبل عمل على جذور هذه الآية بعد. يعطي الوكيل كل كلمة جذرها، ويفحص البرنامج أن الكلمة تحمل حروفه وأنه في المعاجم."},
+            {k:"root",name:"الجذور",html:rootsHtml(v)&&rootsHtml(v)+qacSlot(v,"root"),give:cmdOf(v.n,"lemma"),empty:"لم يُقبل عمل على جذور هذه الآية بعد. يعطي الوكيل كل كلمة جذرها، ويفحص البرنامج أن الكلمة تحمل حروفه وأنه في المعاجم."},
             {k:"names",name:"الأعلام",html:namesHtml(v),give:cmdOf(v.n,"names"),empty:"لم يُقبل تعليم الأعلام في هذه الآية بعد: الأنبياء والأقوام والأماكن والكتب."},
             {k:"src",name:"المصدر",html:'<p style="margin:0">نص الآية من مشروع تنزيل، منقول كما هو، ولا يعمل عليه وكيل.</p><p style="margin:8px 0 0"><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">الآية في تنزيل</a>'+(tf0?' · <a href="'+esc(tf0.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</p><h4 style="margin-top:14px">استشهد</h4>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)")}];
           return '<div class="cv q" id="v'+v.n+'" data-n="'+v.n+'"><button type="button" class="cv-n" data-sheet="sh'+v.n+'" aria-expanded="false" aria-label="الآية '+ar(v.n)+': كل ما عُمل عليها">'+ar(v.n)+'</button>'+
@@ -287,6 +306,7 @@
         '<div class="pagerow">'+(s>1?'<a class="btn plain" href="/quran.html?s='+(s-1)+'">سورة '+esc(suras[s-2].name)+'</a>':'<span></span>')+(s<114?'<a class="btn plain" href="/quran.html?s='+(s+1)+'">سورة '+esc(suras[s].name)+'</a>':'<span></span>')+'</div>'+
         '</div>';
       main.innerHTML=h;
+      fillQac();
       P.restore(document.getElementById("vbox"));
       syncCredit();
       (function(){
@@ -358,13 +378,14 @@
         var tf=tfOf(v),m=meta();needFull(v.n);
         var body='<p class="vt">'+esc(v.text)+' <span class="ayn">'+ar(v.n)+'</span></p>'+
           '<h5>'+I("book")+' التفسير</h5>'+picker()+(tf&&isQP()?tf.map(function(x){return qpText(x,true,v.n);}).join("")+qpCredit(m,true,tf[0]):tf?'<div class="tfx">'+tf.map(function(x){return '<p>'+esc(x.text)+'</p>'+(x.footnotes?'<p class="fn">'+esc(x.footnotes)+'</p>':'');}).join("")+'</div><p class="m-small m-muted">من «'+esc(m.name)+'»'+(m.by?' ('+esc(m.by)+')':'')+'، منقولاً بنصه من <a href="'+esc(m.url||"https://quranenc.com")+'" rel="noopener">'+esc(m.site||"موسوعة القرآن الكريم")+'</a>، شريك ضاد.</p>':'<p class="m-muted m-small">لا تفسير لهذه الآية في «'+esc(m.name)+'».</p>')+
-          '<h5>'+I("root")+' الإعراب</h5>'+(v.irab?dhadIrab(v.irab)+'<p class="m-small m-muted">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':none("إعراب","irab"))+
+          '<h5>'+I("root")+' الإعراب</h5>'+(v.irab?dhadIrab(v.irab)+'<p class="m-small m-muted">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>'+qacSlot(v,"irab"):none("إعراب","irab"))+
           '<h5>'+I("book")+' الغريب</h5>'+(v.glosses?'<div class="glist">'+v.glosses.map(function(x){return '<div class="g"><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':none("غريب","gloss"))+
           qline(v.n)+
           '<h5>'+I("copy")+' استشهد</h5>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)");
         openN=v.n;
         L.drawer("ev-a","سورة "+me.name+"، الآية "+ar(v.n),L.seal(1,0,"std",52),body);
         fillSrc(document.getElementById("ev-a"));
+        fillQac();
         // What the books of i'rab say of this verse (agents' quotations), under the drawer's own i'rab.
         var dw=document.querySelector("#ev-a .bd");if(dw&&window.dhadRef){var ib=document.createElement("div");dw.appendChild(ib);dhadRef(ib,"books","quran/s"+String(s).padStart(3,"0")+"/v"+String(v.n).padStart(3,"0"));}
       };

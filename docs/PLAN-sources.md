@@ -330,6 +330,12 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
 6. **References for agents' work**: classical works that give the same analysis, so agents' answers can be held to
    them, counted as Sources: parsing (al-Nahhas, al-Ukbari's al-Tibyan, the Quranic Arabic Corpus for the Quran),
    rare words (Abu Ubayd's and Ibn al-Athir's books on rare words in hadith), narrators (Tahdhib al-Kamal, al-Kashif).
+   **Done 2026-12-09.** The books are held and read by tools/ref-books.ts and tools/ref-tasks.ts (docs/PLAN-open-kinds.md).
+   The Quranic Arabic Corpus (morphology 0.4, pinned by sha256 in data/sources/qac.json, read from two byte-identical
+   mirrors since the corpus's own download asks for an e-mail) is set on Tanzil's words by `node tools/qac.ts` (every
+   one of its 77,429 words placed, including the words Tanzil writes as two, «يا أيها»، «بعد ما»): each word's root and
+   its case or mood, in `apps/site/public/data/quran/qac/<sura>.json` with the corpus's notice. The sura page sets the
+   owners' accepted roots and cases beside it in each verse's sheet, credited and linked as the corpus's terms ask.
 7. **The site** (box done 2026-12-08 as `versions.js`): the trust line, and per-line counts, page by page (hadith, poem, part, dictionary,
    Quran).
 

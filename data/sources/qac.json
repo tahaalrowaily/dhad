@@ -1,0 +1,14 @@
+{
+ "name": "Quranic Arabic Corpus, morphology",
+ "version": "0.4",
+ "site": "https://corpus.quran.com",
+ "download": "https://corpus.quran.com/download/",
+ "license": "GNU GPL, with the corpus's terms: verbatim copies only, its source named and linked to corpus.quran.com, its notice kept",
+ "file": "quranic-corpus-morphology-0.4.txt",
+ "sha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46",
+ "mirrors": [
+  "https://raw.githubusercontent.com/alstat/QuranTree.jl/master/data/quranic-corpus-morphology-0.4.txt",
+  "https://raw.githubusercontent.com/bnjasim/quranic-corpus/master/quranic-corpus-morphology-0.4.txt"
+ ],
+ "checked": "2026-12-09: the two mirrors are byte for byte the same and open with the corpus's copyright block; the corpus's own download asks for an e-mail address"
+}

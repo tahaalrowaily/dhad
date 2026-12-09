@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
-<link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=15">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=16">
 <style>
 /* A calm reading page: the poem is the one main thing; each verse ends in its seal; a word, a verse number or a seal
    opens what is known about it. */
@@ -57,6 +57,14 @@
 .cv.pending .cv-t{color:var(--ink-2)}
 .c-phead .by{margin:0}
 .c-phead .pills .tag{font-size:.82rem;padding:3px 12px}
+/* The meter under a verse: a scansion line, each half's feet under that half, spread like the half above. */
+.cv-l.l-meter .scan{display:grid;grid-template-columns:minmax(0,1fr) 2.4em minmax(0,1fr)}
+.scan .sh{display:flex;justify-content:space-between;gap:6px;min-width:0}
+.scan .sh:last-child{grid-column:3}
+.scan .ft{display:flex;flex-direction:column;align-items:center;line-height:1.3;font-family:var(--f-display)}
+.scan .ft>span{font-size:.86rem;color:var(--ink-2)}
+.scan .mk{font-style:normal;font-family:var(--f-body);font-size:.72rem;letter-spacing:.06em;color:var(--gold-line);direction:rtl}
+@media (max-width:640px){.cv-l.l-meter:not(.none){background:none;border:0;padding:0 0 4px;margin:0}.cv-l.l-meter .lh{display:none}.cv-l.l-meter .scan{grid-template-columns:1fr;gap:2px}.cv-l.l-meter .scan .sh{justify-content:flex-start;gap:7px;flex-wrap:nowrap}.cv-l.l-meter .scan .ft>span{font-size:.76rem}.cv-l.l-meter .scan .mk{font-size:.64rem;letter-spacing:0}.cv-l.l-meter .scan .sh:last-child{grid-column:auto;justify-content:flex-end}}
 .feetrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0}
 .feetrow small{min-width:3em;color:var(--ink-2)}
 .feetrow span{font-family:var(--f-display);background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:0 10px;font-size:1rem}
@@ -71,13 +79,13 @@
 <script src="/nav.js?v=11"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/ui.js?v=7"></script>
-<script src="/look.js?v=7"></script>
+<script src="/look.js?v=8"></script>
 <script src="/versions.js?v=1"></script>
 <script src="/parts.js?v=4"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty">جارٍ تحميل القصيدة…</p></main>
 
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الدواوين من OpenITI بترخيص CC BY-NC-SA 4.0.</span></div></footer>
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الدواوين من OpenITI بترخيص <bdi dir="ltr" class="nolb">CC BY-NC-SA 4.0</bdi>.</span></div></footer>
 
 <script>
 (function(){
@@ -128,6 +136,11 @@
     // The parts of the work on one verse: what the data holds, or the open task.
     var PARTS=[["meter","الوزن","meter"],["irab","الإعراب","irab"],["gloss","الغريب","gloss"],["rhet","البلاغة","rhetoric"],["names","الأعلام","names"],["root","الأصول","lemma"]];
     function partHtml(l,k,full){
+      // Under the verse: each half's feet under that half, with the prosodists' marks above each foot
+      // («/» a voweled letter, «٥» a silent one). In the sheet: the feet by half, with where they come from.
+      if(k==="meter"&&!full){var hs=['sadr','ajuz'].map(function(x){var fd=feetData(l[x+"_feet"]);return fd.length?'<div class="sh">'+fd.map(function(y){
+          return '<span class="ft">'+(y.p?'<i class="mk" aria-hidden="true">'+y.p.split("").map(function(c){return c==="L"?"/٥":"/";}).join("")+'</i>':'')+'<span>'+esc(y.n)+'</span></span>';}).join("")+'</div>':'<div class="sh"></div>';});
+        return (l.sadr_feet||l.ajuz_feet)?'<div class="scan">'+hs.join("")+'</div>':"";}
       if(k==="meter"){var rows=['sadr','ajuz'].map(function(x,i){var f=(l[x+"_feet"]||"").split(/\s+/).filter(Boolean);return f.length?'<div class="feetrow"><small>'+(i?"العجز":"الصدر")+'</small>'+f.map(function(y){return '<span>'+esc(y)+'</span>';}).join("")+'</div>':"";}).join("");
         return rows?rows+(full?'<p class="an-src">التقطيع من عمل وكيل، وفحصه برنامج العروض'+(d.meter_ar?'، والبحر '+esc(d.meter_ar):'')+'.</p>':''):"";}
       if(k==="irab")return l.irab?P.irab(l.irab,{short:!full})+(full?'<p class="an-src">فحصه برنامج النحو على التشكيل المعتمد.</p>':''):"";

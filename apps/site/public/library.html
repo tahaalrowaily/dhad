@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
-<link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=15">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=16">
 <style>
 /* The library: shelves first (the kind of work), then the ages as chips, then the works as cards,
    grouped by the age of their authors' deaths. Scanned prints are a shelf of their own. */
@@ -152,7 +152,7 @@ section.era{display:block}
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
 <script src="/ui.js?v=7"></script>
-<script src="/look.js?v=7"></script>
+<script src="/look.js?v=8"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div class="lib-head c-phead girih rv">
@@ -260,7 +260,7 @@ section.era{display:block}
     var p=poems[w.id];
     if(w.kind==="diwan"&&p){var d=p.done||0;
       h+='<div class="progress" role="img" aria-label="تمّ '+ar(d)+' من '+ar(p.poems)+'"><i style="width:'+(p.poems?Math.round(100*d/p.poems):0)+'%"></i></div>'+
-        '<span class="s">'+(d?'تمّت '+ar(d)+' من '+count(p.poems,UNITS.poem):p.started?'بدأ العمل عليه، ولم تتمّ قصيدة بعد':'لم تتمّ قصيدة بعد')+'</span>';}
+        (d||p.started?'<span class="s">'+(d?'تمّت '+ar(d)+' من '+count(p.poems,UNITS.poem):'بدأ العمل عليه، ولم تتمّ قصيدة بعد')+'</span>':'');}
     if(w.src)h+='<span class="src'+(w.src===1?' one':'')+'">'+(w.src===1?dhadIcon("lamp")+'له مصدر واحد، ينتظر من يجد له ثانياً':count(w.src,SRC)+(w.src===2?' وجدناهما له':' وجدناها له'))+'</span>';
     if(w.kind==="diwan"&&scansBy[w.author])h+='<span class="s">وله '+(scansBy[w.author]===1?'مطبوع مصوّر':scansBy[w.author]===2?'مطبوعان مصوّران':ar(scansBy[w.author])+' مطبوعات مصوّرة')+' في المكتبة</span>';
     return h+'</a>';}

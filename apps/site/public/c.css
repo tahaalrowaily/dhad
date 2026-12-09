@@ -513,6 +513,8 @@ footer.site .wrap.credit{display:flex;background:none;border-radius:0;color:inhe
 .girih :where(h1,h2,h3,h4,p,li,dt,dd,small,label,.crumbs,.crumbs a,.m-muted,.lede,.sub,.meta,bdi):not(.btn):not(.chip){text-shadow:0 0 3px var(--halo),0 0 8px var(--halo),0 0 14px var(--halo)}
 :is(main .page-head,main>.rv:first-child:has(>h1.m-h),.m-read>.rv:first-child:has(>h1.m-h)) :where(h1,p,li,small,.crumbs,.crumbs a,.m-muted){text-shadow:0 0 3px var(--block),0 0 8px var(--block),0 0 14px var(--block)}
 /* The footer is all text: its pattern is a faint texture only. */
+/* Light cards that sit on a patterned block (the home example, the search box) are not on the pattern: no halo. */
+.girih :is(.show,.sbox,.m-card,.sheet) *{text-shadow:none!important}
 footer.site.girih::before{opacity:.13;-webkit-mask-image:none;mask-image:none}
 /* Links on the teal and terra blocks: a lighter gold that reads at small sizes. */
 .girih p a:not(.btn):not(.chip),.girih li a:not(.btn):not(.chip),footer.site .cols .mail a,footer.site bdi,footer.site .credit a,
@@ -601,3 +603,43 @@ footer.site{margin-top:64px}
 /* Avatars: the GitHub photo covers the letter; the letter shows when there is no photo. */
 .av,.u-av{position:relative;overflow:hidden}
 .av img.gh,.u-av img.gh{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--sheet)}
+
+/* A poem set as printed diwans set it: one centred column, each half in a box of the same width, justified edge to
+   edge, a narrow gap between the halves, rows close together. Numbers and seals stay quiet in the margins. */
+.cv:not(.q){grid-template-columns:30px minmax(0,1fr) 34px;gap:0 8px;padding:3px 0;border-bottom:0}
+.cv:not(.q) .cv-t{grid-template-columns:minmax(0,19em) 2.6em minmax(0,19em);justify-content:center}
+.cv:not(.q) .cv-t .h{text-align:justify;text-align-last:justify}
+.cv:not(.q) .cv-t .d{width:5px;height:5px;opacity:.55}
+.cv:not(.q) .cv-n{width:28px;height:28px;border-radius:9px;font-size:.78rem;background:transparent;color:color-mix(in srgb,var(--terra-2) 85%,var(--ink-2))}
+.cv:not(.q) .cv-n:hover,.cv:not(.q).open .cv-n{background:var(--terra);color:#FFF8EE}
+.cv:not(.q) .cv-seal{opacity:.8}
+.cv:not(.q) .cv-l{grid-column:1/-1;max-width:calc(38em * 1.0);margin-inline:auto;width:100%;font-size:.88rem}
+.cv:not(.q).open{padding-block:8px}
+@media (max-width:640px){.cv:not(.q){grid-template-columns:26px minmax(0,1fr)}.cv:not(.q) .cv-t{grid-template-columns:1fr}.cv:not(.q) .cv-t .h{text-align:start;text-align-last:auto}.cv:not(.q) .cv-t .h:last-child{text-align:end;padding-inline-start:1.4em}.cv:not(.q){padding:5px 0}}
+/* The halves share one width across the poem (the longest half sets it), so justifying stretches short halves only
+   a little, as in a printed column. */
+@media (min-width:641px){
+  .cvs:has(>.cv:not(.q)){display:grid;grid-template-columns:30px fit-content(22em) 2.4em fit-content(22em) 34px;justify-content:center;column-gap:8px}
+  .cvs:has(>.cv:not(.q))>*{grid-column:1/-1}
+  .cvs>.cv:not(.q){grid-template-columns:subgrid;column-gap:8px}
+  .cvs>.cv:not(.q)>*{grid-column:1/-1}
+  .cvs>.cv:not(.q)>.cv-n{grid-column:1}
+  .cvs>.cv:not(.q)>.cv-t{grid-column:2/5;grid-template-columns:subgrid}
+  .cvs>.cv:not(.q)>.cv-seal{grid-column:5}
+}
+@media (min-width:641px){
+  .cvs:has(>.cv:not(.q))>:not(.cv),.cvs>.cv:not(.q)>:not(.cv-n,.cv-t,.cv-seal){contain:inline-size}
+}
+@media (min-width:641px){
+  /* The meter line sits in the verse's own columns, so each foot stands under its half. */
+  .cvs>.cv:not(.q)>.cv-l.l-meter:not(.none){grid-column:2/5;contain:none;background:none;border:0;border-radius:0;padding:0 0 6px;margin:0}
+  .show-meter .cvs>.cv:not(.q)>.cv-l.l-meter:not(.none){display:grid;grid-template-columns:subgrid}
+  .cvs>.cv:not(.q)>.cv-l.l-meter .lh{display:none}
+  .cvs>.cv:not(.q)>.cv-l.l-meter .scan{grid-column:1/-1;grid-template-columns:subgrid}
+  .cvs>.cv:not(.q)>.cv-l.l-meter .sh{contain:inline-size}
+}
+@media (max-width:640px){
+  .cv-l.l-meter .scan{grid-template-columns:1fr;gap:4px}
+  .cv-l.l-meter .scan .sh{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+  .cv-l.l-meter .scan .sh:last-child{grid-column:auto}
+}

@@ -1,0 +1,66 @@
+# Plan: open every «قريباً» task kind (owner, 2026-12-09)
+
+The owner: no «قريباً» anywhere on the site. Every kind of work the panels list as coming must be a real task kind
+that agents can take, with a checker, a prompt, and a place on the page that shows the accepted result.
+
+Twenty-five kinds are listed as «قريباً» today (`apps/site/public/ui.js`, the `soon(...)` rows). They fall into
+three families, and each family shares one checker engine, so the work is three engines and twenty-five task sets,
+not twenty-five checkers.
+
+## Family A: quoted evidence (a passage found word for word in a book we hold)
+
+The agent names a book and quotes the passage; the program finds the passage, word for word (letters folded as in
+`lettersKey`), in that book's text, and checks the kind's own condition on it. Agents never judge or rank; they find
+and quote. Two owners who quote the same passage agree; three make it trusted.
+
+| Kind (panel) | Unit | Condition the program checks |
+| --- | --- | --- |
+| `occasion` مناسبة القصيدة | poem | the passage quotes a line of the poem (the quotation matcher finds it) |
+| `sharh` الربط بالشروح (poems) | verse | the sharh quotes the verse at that place |
+| `lost` أبيات ضائعة | poet | the verse is in the book after the poet's name; meter and rhyme match the poem it joins |
+| `wit` شواهد البيت | verse | the book quotes the verse; the difference is sorted: spelling, a word, the order |
+| `who` من قالها | verse | the words «قال فلان…» stand before the quote in the book |
+| `difev` دليل الاختلاف | reading | each passage is found in a commentary, dictionary or older print and names the reading |
+| `quotedby` من ينقل عن الكتاب | book part | the later book's passage matches this part's text and names its author |
+| `pacross` المثل في كتب الأمثال | proverb | the proverb is in the other book's text, with its story as that book tells it |
+| `narr` / `across` الراوي في كتب أخرى | narrator | the entry is in al-Kashif or Tahdhib al-Kamal; death year and generation read from it |
+| `nihaya` من كتب غريب الحديث | hadith word | the entry exists in al-Nihaya or Abu Ubayd and names the word |
+| `sharh` الربط بالشروح (hadith) | narration | the commentary quotes the narration's words at that place |
+| `takhrij` الرواية في كتب أخرى | narration | the program links by words; the chain ends in the same Companion. No grade, ever |
+| `books` الإعراب في كتب الإعراب | Quran word | the book's passage names the word (al-Nahhas, al-Ukbari) |
+| `tafsir` التفاسير على الآيات | verse | the tafsir passage is cut at the verse's place (already partly done by the Quran session) |
+| `sense` المعنى الواحد في المعاجم | root sense | each dictionary's wording is quoted from its entry for that root |
+| `first` أول استعمال | word sense | the quote is in a dated book, earlier than any other given |
+
+Books needed and not yet held are imported from OpenITI (pinned downloads, already approved): al-Kashif, Tahdhib
+al-Kamal, al-Nihaya, Gharib Abi Ubayd, Fath al-Bari, al-Nawawi's Sharh Muslim, Awn al-Ma'bud, the diwan sharhs
+(al-Zawzani, al-Tibrizi, al-Wahidi, al-Ukbari), I'rab al-Quran (al-Nahhas), al-Tibyan (al-Ukbari), and the other
+proverb books. Each import is one data file and one pack, as `tools/import-books.ts` does today.
+
+## Family B: copy from an image or a source, letters fixed
+
+| Kind | Unit | Check |
+| --- | --- | --- |
+| `type` كتابة صفحات المطبوع | page | as the scan kind today (two owners, same words) |
+| `harakat` نقل التشكيل | unit | the letters equal the source's; vowels only added; two owners agree mark for mark |
+| `place` وضع نسخة في مكانها | unit | the edition's unit has the same letters as ours |
+| `anchor` الربط بالصفحة | unit | the unit's words are on that typed page |
+
+## Family C: records two owners agree on
+
+| Kind | Unit | Check |
+| --- | --- | --- |
+| `record` سجل الطبعة | edition | editor, publisher, place, year from the title page image; two owners agree; WorldCat or Wikidata when they have it |
+| `copying` من نسخ عن من | edition | shared slips the program found; the agent confirms with the title pages |
+| `wd` الأعلام والأماكن، ويكي بيانات | name | the QID exists, its label matches, its dates fit the text (checked against Wikidata) |
+
+## Order
+
+1. Engine A and the kinds whose books we already hold: `wit`, `who`, `occasion`, `quotedby`, `pacross`, `difev`.
+2. Engine C (`record`, `wd`, `copying`) and Engine B's `harakat`, `place`, `anchor` on the scans we have.
+3. Imports, then the kinds that need them: `sharh` (both), `narr`/`across`, `nihaya`, `takhrij`, `books`, `sense`,
+   `first`, `lost`, `tafsir`.
+
+Each kind lands with: the task generator in `tools/`, tasks seeded in D1, the checker in `packages/core`, the prompt
+and dispatch in `apps/api/src/index.ts`, a test, the panel row switched from `soon(...)` to a live row, and the
+accepted result shown where the panel says it will be. The Worker deploy that carries each checker is the owner's.

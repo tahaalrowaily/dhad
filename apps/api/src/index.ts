@@ -1605,6 +1605,38 @@ async function showcaseItems(env: Env) {
     break;
   }
 
+  // For the home card «الحاشية»: a narrator's entry, a proverb, a scanned page, a narration's chain, as accepted.
+  for (const r of (await latest("bio")).results) {
+    const res = JSON.parse(r.result ?? "{}"), task = await hydrate(env, r.payload);
+    if (!task.text) continue;
+    items.push({ section: "bio", ...who(r), book: task.book?.title, n: task.n, text: task.text, name: res.name, tabaqa: res.tabaqa ?? null, death: res.death ?? null });
+    break;
+  }
+  for (const r of (await latest("proverb")).results) {
+    const res = JSON.parse(r.result ?? "{}"), task = await hydrate(env, r.payload), segs = res.segments ?? [];
+    const meaning = segs.find((s: any) => s.type === "meaning")?.text;
+    if (!task.proverb || !meaning) continue;
+    items.push({ section: "proverb", ...who(r), book: task.book?.title, author: task.book?.author, proverb: task.proverb, meaning, pieces: segs.length });
+    break;
+  }
+  // A typed scanned page (one two owners typed alike first, if any), its first verse or its first words.
+  for (const r of (await latest("scan", "AND t.status = 'done'")).results.concat((await latest("scan")).results)) {
+    const res = JSON.parse(r.result ?? "{}"), task = await hydrate(env, r.payload);
+    const verse = res.verses?.find((v: any) => v.sadr && v.ajuz), text = (res.prose ?? []).join(" ");
+    if (!verse && text.split(/\s+/).length < 12) continue;
+    const owners = (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(r.task_id).first<{ n: number }>())?.n ?? 1;
+    items.push({ section: "scan", ...who(r), book: task.book?.title, year: Number(task.book?.year) || null, page: task.page, verse: verse ? { sadr: verse.sadr, ajuz: verse.ajuz } : null, text, owners });
+    break;
+  }
+  // A narration's chain cut into its narrators (the chain's text exactly as the collection has it).
+  for (const r of (await latest("isnad", "AND t.id >= 'isnad/hadith/' AND t.id < 'isnad/hadith0'")).results) {
+    const out = JSON.parse(r.output ?? "{}"), task = await hydrate(env, r.payload);
+    const names = (out.marks ?? []).filter((m: any) => m.label === "narrator").map((m: any) => ({ start: m.start, end: m.end }));
+    if (!task.text || !names.length) continue;
+    items.push({ section: "isnad", ...who(r), hadith: task.hadith, chain: task.text, names });
+    break;
+  }
+
   const counts = (await env.DB.prepare(
     "SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done, (SELECT COUNT(*) FROM submissions s JOIN tasks t2 ON t2.id = s.task_id WHERE t2.section = t.section AND s.verdict = 'ACCEPTED') AS accepted FROM tasks t GROUP BY section",
   ).all<any>()).results;

@@ -648,3 +648,43 @@ footer.site{margin-top:64px}
 .lks .lk+.lk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.lk-h{margin:0}.lks blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.06rem;line-height:1.95}.lk-more{margin-top:12px}.lk-more>summary{cursor:pointer;color:var(--lapis);font-weight:500}.lk-more>.lk:first-of-type{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .wdn{list-style:none;margin:0;padding:0}.wdn li{padding:8px 0;line-height:1.8}.wdn li+li{border-top:1px solid var(--line)}.wdn a{color:var(--lapis)}
 .lk-fold>summary{cursor:pointer;margin:0}.lk-fold[open]>summary{margin-bottom:10px}
+/* «الحاشية» (hashiya.js): the home card as a manuscript page. The text in a double gold frame; the notes in its
+   margins write themselves in, right to left, one after another (top, right, left, bottom). */
+.scene.hashiya{gap:8px}
+.hs-page{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:12px 10px;min-height:0;margin:4px 0}
+.hs-body{grid-column:2;grid-row:2;align-self:center;border:1.5px solid var(--gold-line);border-radius:4px;outline:1px solid var(--gold-line);outline-offset:4px;padding:16px 14px;min-width:0}
+.hs-v{font-family:var(--f-display);font-size:1.1rem;line-height:1.95;text-align:start;color:var(--ink)}
+.hs-v.poem{font-size:1.22rem;line-height:2.15;text-align:center}.hs-v.poem .l{display:block}
+.hs-v.big{font-size:1.5rem;text-align:center}
+.hs-chain{margin:0;font-family:var(--f-display);font-size:.95rem;line-height:1.9;color:var(--ink)}
+.hs-chain .nr{background:none;color:var(--lapis);font-weight:600;border-bottom:1.5px solid color-mix(in srgb,var(--lapis) 45%,transparent)}
+.hs-n{font-family:var(--f-display);font-size:.9rem;line-height:1.65;color:var(--gold);text-align:center;clip-path:inset(0 0 0 100%);transition:clip-path .9s var(--ease)}
+.hs-n small{display:block;font-family:var(--f-body);font-size:.72rem;line-height:1.5;color:var(--ink-2);margin-top:2px}
+.hs-n.t{grid-column:1/-1;grid-row:1;font-size:1.02rem}
+.hs-n.r{grid-column:1;grid-row:2;align-self:center;transform:rotate(-10deg)}
+.hs-n.l{grid-column:3;grid-row:2;align-self:center;transform:rotate(10deg)}
+.hs-n.b{grid-column:1/-1;grid-row:3;font-size:.86rem}
+.scene.on .hs-n{clip-path:inset(0 0 0 0)}
+.scene.on .hs-n.t{transition-delay:.3s}.scene.on .hs-n.r{transition-delay:1s}.scene.on .hs-n.l{transition-delay:1.7s}.scene.on .hs-n.b{transition-delay:2.4s}
+.scene:not(.on) .hs-n{transition:none}
+.hs-go{text-align:center;font-size:.8rem}
+html.still .hs-n{clip-path:none;transition:none}
+@media (prefers-reduced-motion:reduce){.hs-n{clip-path:none;transition:none}}
+:root[data-mode="dark"] .hs-chain .nr{color:var(--teal)}
+/* A narrow card (the home hero): the side notes go up into the top corners, beside the source, so the text has the
+   whole width and a verse half stays on one line. Narrower still (a phone): they stand level under the text. */
+.show .scenes{container-type:inline-size}
+@container (max-width:620px){
+  .hs-page{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px 10px}
+  .hs-n.t{grid-column:2;grid-row:1;align-self:center}.hs-n.r{grid-column:1;grid-row:1}.hs-n.l{grid-column:3;grid-row:1}
+  .hs-body{grid-column:1/-1;grid-row:2;margin:0 6px}
+}
+@container (max-width:420px){
+  .hs-page{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
+  .hs-n.t{grid-column:1/-1;grid-row:1}.hs-body{grid-column:1/-1;grid-row:2;margin:0}
+  .hs-n.r{grid-column:1;grid-row:3;transform:none}.hs-n.l{grid-column:2;grid-row:3;transform:none}.hs-n.b{grid-row:4}
+  .hs-v.poem{font-size:1.08rem}.hs-v.big{font-size:1.3rem}
+}
+/* The hashiya needs room for its four notes around the text (a narration's whole chain is the tallest). */
+.c-hero .show{min-height:480px}
+@media (max-width:520px){.c-hero .show{min-height:640px}}

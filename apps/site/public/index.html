@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=18">
+<link rel="stylesheet" href="/c.css?v=20">
 <style>
 /* The home page, as the mockup draws it. The scenes in the hero are real accepted work, shown being checked. */
 .scene .txt .l{display:block}
@@ -42,36 +42,6 @@
 .c-band .m-h2{color:#FFF8EE}
 .c-band .medal b{color:#FFF8EE}
 .c-hero .show .scene .txt{color:var(--ink)}
-/* The seal closes. Stage: the rosette and its three checks. Open: the text, out of the rosette's centre. */
-
-.scene.sealed .mid{position:relative}
-.scene .open{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;clip-path:circle(0 at 50% 50%);transition:clip-path .8s var(--ease)}
-.scene.opened .open{clip-path:circle(80% at 50% 50%)}
-.scene .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:26px;transition:opacity .3s}
-.scene.opened .stage{opacity:0;visibility:hidden}
-.scene.stamping .rings{opacity:0;transition:opacity .25s}
-.ros{width:min(176px,42vw);height:auto;flex:none;overflow:visible}
-.ros .tr{fill:none;stroke:var(--rule);stroke-width:1.4;stroke-dasharray:2 6}
-.ros .rg{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease)}
-.ros .kn{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .35s var(--ease)}
-.ros .star{fill:var(--sheet);stroke:var(--gold-line);stroke-width:2;stroke-linejoin:round;transition:fill .5s 2.2s}
-.ros .core{fill:var(--sheet);stroke:var(--gold-line);stroke-width:2}
-.ros .ck{fill:none;stroke:var(--ok);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s 2.2s}
-.scene.on .ros .rg,.scene.on .ros .ck{stroke-dashoffset:0}
-.scene.on .ros .kn{opacity:1;transform:none}
-.scene.on .ros .star{fill:color-mix(in srgb,var(--gold-line) 26%,var(--sheet))}
-.scene:not(.on) .ros *,.scene:not(.on) .rings *{transition:none!important}
-.rings{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;min-width:0}
-.rings li{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--ink-2);transition:color .3s var(--d)}
-.rings li i{flex:none;width:26px;height:26px;border-radius:50%;border:2px dashed var(--rule);display:grid;place-items:center;transition:background .3s var(--d),border-color .3s var(--d)}
-.rings li .ic{width:14px;height:14px;color:var(--sheet);opacity:0;transform:scale(.4);transition:opacity .2s var(--d),transform .3s var(--d) var(--ease)}
-.scene.on .rings li{color:var(--ink);font-weight:500}
-.scene.on .rings li i{background:var(--c);border:2px solid var(--c)}
-.scene.on .rings li .ic{opacity:1;transform:none}
-.scene.sealed .sealwrap .seal{opacity:0;transform:scale(.5);transition:opacity .15s,transform .45s cubic-bezier(.3,1.7,.5,1)}
-.scene.sealed.opened .sealwrap .seal{opacity:1;transform:none}
-.scene.sealed:not(.opened) .chip-fly{opacity:0;transform:translateY(8px)}
-@media (max-width:520px){.scene .stage{flex-direction:column;gap:18px}.ros{width:150px}.rings{gap:10px}.rings li{font-size:.86rem}}
 .c-tile b{color:inherit}
 .pt-dest .obj .ic{width:26px;height:26px}
 .pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
@@ -96,6 +66,7 @@
 <script src="/ui.js?v=14"></script>
 <script src="/look.js?v=8"></script>
 <script src="/tasks.js?v=6"></script>
+<script src="/hashiya.js?v=1"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
 <section class="c-hero girih">
@@ -203,74 +174,23 @@
     if(k.book)$("d-book").textContent=count(k.book,["كتاب واحد","كتابان","كتب","كتاباً"]);
     if(k.scan)$("d-scan").textContent=count(k.scan,["مطبوع واحد","مطبوعان","مطبوعات","مطبوعاً"]);}).catch(function(){});
 
-  /* The hero's scenes: real accepted work, each with what the program checked and its seal. The headline's last
-     word follows the scene shown. Until the live examples arrive, one fixed example (a verse of al-Mutanabbi). */
-  var FIXED={word:"بيت",label:"مثال توضيحي",ic:"quill",rub:"قال المتنبي، من البسيط",lines:["الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني","وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ"],
-    checks:["الحروف كما في الديوان","الوزن: البسيط","فحصه برنامج، لا إنسان"],why:"مثال: يشكل وكيلٌ البيت كله ويعيّن وزنه، ويقبله البرنامج إذا بقيت الحروف كما في الديوان وصحّ الوزن.",who:"",src:2,ag:1,st:"ok"};
-  function scene(it){
-    var t=window.dhadTask?dhadTask(it.task):null,c={who:'عمل وكيل <a href="/community.html?u='+encodeURIComponent(it.owner)+'"><bdi dir="ltr">@'+esc(it.owner)+'</bdi></a>، '+ago(it.at),href:t&&t.href,ag:1};
-    if(it.section==="meter"){var r=it.rows||[],col=String(it.task||"").split("/")[1],w=CAT[col]||{};
-      c.word="بيت";c.label="بيت بوزنه وتشكيله";c.ic="quill";c.rub="قال "+(it.poet||"الشاعر")+(it.meter?"، من "+it.meter:"");
-      c.lines=[(r[0]||{}).text||it.vowelled].concat((r[1]||{}).text?[r[1].text]:[]);
-      c.checks=["الحروف كما في الديوان","الوزن: "+(it.meter||""),"فحصه برنامج، لا إنسان"];c.why="شكّله وكيل ووزنه، وقبله البرنامج.";
-      c.src=w.src||1;c.st=c.src>1?"ok":"lone";}
-    else if(it.section==="citation"){var h=String(it.reference||"").split("…");
-      c.word="اقتباس";c.label="اقتباس بمصدره";c.ic="quote";c.rub="في «"+String(it.book||"").split(" بين ")[0]+"»"+(it.author?" لل"+it.author.replace(/^ال/,""):"")+"، ومصدره "+(it.from_work||"");
-      c.lines=[h[0].trim()].concat(h[1]?[h[1].trim()]:[]);
-      c.checks=["منقول كما في الكتاب",(it.label==="near"?"قريب جداً من ":"مطابق لـ")+(it.kind==="quran"?"آية في المصحف":"بيت في "+(it.from_work||"مصدره")),"وجده وكيل، وفحصه برنامج"];
-      c.why="كل بيت وآية في كتب التراث يُربط بمصدره، فيُعرف قائله وموضعه.";c.src=2;c.st="ok";}
-    else{c.word="جذر";c.label="معنى من معجم";c.ic="root";c.rub="ما معنى «"+(it.word||"")+"»؟ من "+(it.dictionary||"المعجم");c.lines=[(it.senses||[]).join("، ")];c.one=true;
-      c.checks=["لم يتغيّر حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيل، وفحصه برنامج"];c.why="معاني الكلمات من المعاجم الكبرى، مرتبة وسهلة البحث.";c.src=1;c.st="lone";}
-    return c;
-  }
-  /* The seal closes: each check is a ring of the rosette, drawn closed as it passes. When the last ring closes the
-     rosette is stamped into the corner and the text opens out of its centre. */
-  var RC=["var(--ok)","var(--gold-line)","var(--lapis)"],RR=[54,71,88],RW=[7,6,5],RD=[0.3,0.95,1.6];
-  function rosette(){
-    var h='<path class="star" d="M0-40L40 0 0 40-40 0Z M28.3-28.3 28.3 28.3-28.3 28.3-28.3-28.3Z"/><circle class="core" r="17"/><path class="ck" pathLength="1" d="M-8 0l5.5 5.5L9-6"/>';
-    RR.forEach(function(r,k){
-      h+='<circle class="tr" r="'+r+'"/><circle class="rg" r="'+r+'" transform="rotate(-90)" stroke="'+RC[k]+'" stroke-width="'+RW[k]+'" pathLength="1" style="transition-delay:'+RD[k]+'s"/>';
-      for(var j=0;j<8;j++){var a=(j*45+(k%2?22.5:0))*Math.PI/180,x=(r*Math.cos(a)).toFixed(1),y=(r*Math.sin(a)).toFixed(1);
-        h+='<rect class="kn" x="'+(x-3.5)+'" y="'+(y-3.5)+'" width="7" height="7" transform="rotate(45 '+x+' '+y+')" fill="'+RC[k]+'" style="transition-delay:'+(RD[k]+0.6+j*0.03).toFixed(2)+'s"/>';}
-    });
-    return '<svg class="ros" viewBox="-100 -100 200 200" aria-hidden="true">'+h+'</svg>';
-  }
-  function sceneHtml(c){
-    return '<div class="scene sealed" data-label="'+esc(c.label)+'"><div class="kind">'+dhadIcon(c.ic)+' '+esc(c.rub)+'<span class="sealwrap"><span class="seal" data-src="'+Math.min(5,c.src)+'" data-ag="'+c.ag+'" data-st="'+c.st+'" data-size="40" role="img" aria-label="'+esc(L.ST[c.st])+'"></span></span></div>'+
-      '<div class="mid"><div class="stage" aria-hidden="true">'+rosette()+'<ol class="rings">'+c.checks.map(function(x,k){return '<li style="--c:'+RC[k]+';--d:'+(RD[k]+0.55)+'s"><i>'+dhadIcon("check")+'</i><span>'+esc(x)+'</span></li>';}).join("")+'</ol></div>'+
-      '<div class="open"><div class="txt'+(c.one?' one':'')+'">'+c.lines.map(function(l){return '<span class="l">'+esc(l)+'</span>';}).join("")+'</div>'+
-      '<div class="m-row" style="justify-content:center;gap:8px">'+c.checks.map(function(x,k){return '<span class="chip-fly" style="transition-delay:'+(0.35+k*0.18)+'s">'+dhadIcon("check")+' '+esc(x)+'</span>';}).join("")+'</div></div></div>'+
-      '<div class="note">'+esc(c.why)+(c.href?' <a href="'+c.href+'">افتحه</a>':'')+'</div>'+(c.who?'<div class="who">'+c.who+'</div>':'')+'</div>';
-  }
-  // One scene's timeline: the rings close (CSS), then the stamp, then the text opens. Leaving a scene resets it.
-  function unseal(s){clearTimeout(s._t);s.classList.remove("stamping","opened");var r=s.querySelector(".ros");if(r&&r.getAnimations)r.getAnimations().forEach(function(a){a.cancel();});}
-  function seal(s){
-    [].forEach.call(document.querySelectorAll("#scenes .scene"),unseal);
-    if(reduce){s.classList.add("opened");return;}
-    s._t=setTimeout(function(){
-      var r=s.querySelector(".ros"),to=s.querySelector(".sealwrap .seal");
-      if(!r||!to||!r.animate){s.classList.add("opened");return;}
-      var a=r.getBoundingClientRect(),b=to.getBoundingClientRect(),k=b.width/a.width,
-          dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
-      s.classList.add("stamping");
-      var an=r.animate([{transform:"none"},{transform:"translate("+dx+"px,"+dy+"px) scale("+k+")",opacity:1,offset:.88},{transform:"translate("+dx+"px,"+dy+"px) scale("+k+")",opacity:0}],{duration:620,easing:"cubic-bezier(.55,0,.25,1)",fill:"forwards"});
-      an.onfinish=function(){if(s.classList.contains("stamping"))s.classList.add("opened");};
-    },2550);
-  }
+  /* The hero's scenes: real accepted work as «الحاشية» (hashiya.js), the text framed and what was checked written in
+     its margins. The headline's last word follows the scene shown. Until the live examples arrive, one fixed example. */
+  var FIXED={word:"بيت",label:"مثال توضيحي",ic:"quill",poem:true,lines:["الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني","وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ"],
+    top:"قال أبو الطيب المتنبي",right:{b:"مثال",s:"للتوضيح"},left:{b:"من البسيط",s:"يصحّ وزنه"},bottom:"يشكّل وكيلٌ البيت ويزنه، ويقبله البرنامج إذا بقيت الحروف كما في الديوان",who:"",src:2,ag:1,st:"ok"};
   var built=false;
   function build(list){
     if(built)return;built=true;
-    var sc=list.length?list:[FIXED];
-    $("scenes").innerHTML=sc.map(sceneHtml).join("");
+    var sc=list.filter(Boolean);if(!sc.length)sc=[FIXED];
+    $("scenes").innerHTML=sc.map(dhadHashiya.html).join("");
     $("dots").innerHTML=sc.length>1?sc.map(function(c,k){return '<button type="button" aria-label="'+esc(c.label)+'، المثال '+ar(k+1)+'"></button>';}).join(""):"";
     $("rot").innerHTML=sc.map(function(c,k){return '<span'+(k?'':' class="on"')+'>'+esc(c.word)+'</span>';}).join("");
     if(sc.length<2)document.querySelector("#show .ctl").hidden=true;
-    [].forEach.call(document.querySelectorAll("#scenes .scene"),function(s){s.addEventListener("sceneon",function(){seal(s);});});
     window.dhadShow();
   }
   var names=window.dhadTaskNames||Promise.resolve();
   var fallback=setTimeout(function(){build([]);},2500);
-  dhadGet("/api/showcase",function(d){Promise.all([names,catP]).then(function(){clearTimeout(fallback);build((d.items||[]).map(scene));});},function(){clearTimeout(fallback);build([]);},{once:true});
+  dhadGet("/api/showcase",function(d){Promise.all([names,catP]).then(function(){clearTimeout(fallback);build((d.items||[]).map(function(it){return dhadHashiya.scene(it,{cat:CAT,ago:ago});}));});},function(){clearTimeout(fallback);build([]);},{once:true});
 
   /* The live numbers count up the first time they arrive. */
   var counted={};

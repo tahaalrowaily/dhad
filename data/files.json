@@ -8,6 +8,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e28f6715fe09-pacross-tasks.json.gz"
   },
   {
+   "path": "data/across/wit-tasks.json",
+   "bytes": 42240706,
+   "sha256": "54bac5a095ea289a02e716169506194e505e4610dcf0ddbd8724b0b62cde7192",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/54bac5a095ea-wit-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0179MalikIbnAnas.Muwatta.JK000466.citation-tasks.json",
    "bytes": 1417918,
    "sha256": "0c34ec1fa35cb5f7e881181b1494cd4c9ee52a4ee98964c50e6f94f4fe802f33",

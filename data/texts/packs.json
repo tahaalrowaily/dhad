@@ -772,5 +772,59 @@
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-18/texts-0130.jsonl",
   "bytes": 665636,
   "sha256": "29cd022aa683aada3e32cb25bef134881baa21098cfb1c86f632752ea041d41f"
+ },
+ {
+  "id": 131,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0131.jsonl",
+  "bytes": 3997498,
+  "sha256": "a7b4460ee14a1d56927a070417d3160634397b907b6bd9535e99b2d60c2f7646"
+ },
+ {
+  "id": 132,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0132.jsonl",
+  "bytes": 3995294,
+  "sha256": "610c905100192c4daf824f8fc6a99bdcaff471ef575cf3183f39ae10b715db77"
+ },
+ {
+  "id": 133,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0133.jsonl",
+  "bytes": 3993248,
+  "sha256": "62f565e8e79313b120b842ba35935d2d24e848b62d2aa3bd8cf6c7b2002ef77a"
+ },
+ {
+  "id": 134,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0134.jsonl",
+  "bytes": 3999199,
+  "sha256": "137319a1db08c6c67564ad1fd4bdf0540a51454e9a43d9d33fa63eecea1c31b4"
+ },
+ {
+  "id": 135,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0135.jsonl",
+  "bytes": 3996138,
+  "sha256": "1e2259264d0a6240315c9394a8c7e45792da4175211fddd0bc3fb2cea71aec3b"
+ },
+ {
+  "id": 136,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0136.jsonl",
+  "bytes": 3999879,
+  "sha256": "9d0cfac021cbb2b10a36e0ee1da6391be2aeef00c47c891e18f2f1d328df945f"
+ },
+ {
+  "id": 137,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0137.jsonl",
+  "bytes": 3999871,
+  "sha256": "505a1cd39d0ceb256de874fe5bb8125648bb1ff0f5c5a2e6d9c03efdb80adee4"
+ },
+ {
+  "id": 138,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0138.jsonl",
+  "bytes": 3999003,
+  "sha256": "7fa58ed76c347d06d2f2022b798e0b6456188087c81a9a63734ce136f713c9b2"
+ },
+ {
+  "id": 139,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-19/texts-0139.jsonl",
+  "bytes": 903276,
+  "sha256": "ae3fba5ebcbe5e2ccf9ef915581f4e8e18e2ceb3237e58b2dee7245eb127f3b5"
  }
 ]

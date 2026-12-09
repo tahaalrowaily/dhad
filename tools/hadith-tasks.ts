@@ -10,10 +10,13 @@
 //   npx wrangler d1 execute dhad --remote --json --command "SELECT id, payload FROM hadiths WHERE col = '<collection>'"
 // Then: node tools/hadith-tasks.ts <collection> [--sections isnad,names,rhetoric,gloss] | node apps/api/scripts/seed.ts - > x.sql
 import { readFileSync } from "node:fs";
-import { narratorOf } from "../packages/core/src/index.ts";
+import { narratorOf, saidOpen } from "../packages/core/src/index.ts";
 import { isnadTasks } from "./isnad-tasks.ts";
 
-export const HADITH_SECTIONS = ["isnad", "names", "rhetoric", "gloss"] as const;
+//   said/hadith/<id>      the Prophet's own words ﷺ in the text (كلام النبي), only where the program cannot tell them
+//                         by itself; the task carries the chain's last words (lead), which the checker reads before
+//                         a span that opens the text
+export const HADITH_SECTIONS = ["isnad", "names", "rhetoric", "gloss", "said"] as const;
 const wordsOf = (t: string) => t.split(/\s+/).filter((w) => /[ء-ي]/.test(w)).length;
 
 /** The text of a narration as agents mark it: page marks dropped, a Quran quotation between ﴿ ﴾, spaces single. */
@@ -38,6 +41,8 @@ export function hadithTasks(collection: string, hadiths: any[], refs: Map<string
     const body = ref(h.id, "matn", raw, text);
     if (sections.includes("names")) out.push({ id: `names/hadith/${h.id}`, section: "names", price: Math.min(6, 2 + Math.ceil(n / 40)), hadith: h.id, ...body });
     if (sections.includes("rhetoric")) out.push({ id: `rhetoric/hadith/${h.id}`, section: "rhetoric", price: Math.min(6, 2 + Math.ceil(n / 40)), hadith: h.id, ...body });
+    if (sections.includes("said") && saidOpen(String(h.isnad ?? ""), raw))
+      out.push({ id: `said/hadith/${h.id}`, section: "said", price: Math.min(6, 2 + Math.ceil(n / 60)), hadith: h.id, lead: markText(String(h.isnad ?? "")).split(" ").slice(-30).join(" "), ...body });
     if (sections.includes("gloss")) out.push({ id: `gloss/hadith/${h.id}`, section: "gloss", price: Math.min(10, 2 + Math.ceil(n / 20)), hadith: h.id, ...body });
   }
   return out;

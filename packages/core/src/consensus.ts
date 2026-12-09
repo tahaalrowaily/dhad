@@ -44,7 +44,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return String(output?.shape ?? "").split(",").filter(Boolean);
     case "scan":
       return output?.lines ?? (output?.blank ? ["blank"] : []);
-    case "structure": case "isnad": case "names": case "purpose": case "rhetoric":
+    case "structure": case "isnad": case "names": case "purpose": case "rhetoric": case "said":
       return (output?.marks ?? []).map((m: any) => `${m.label}:${m.start ?? ""}-${m.end ?? ""}:${m.pair ?? ""}`);
     case "saj":
       return (output?.runs ?? []).flatMap((r: any) => r.clauses.map((c: number[]) => `${c[0]}-${c[1]}`));
@@ -153,7 +153,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;
     case "scan": return output?.blank ? "قال إنها صفحة بلا نص" : `فرّغ ${counted(output?.verses ?? 0, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${output?.notes ? ` و${counted(output.notes, "حاشية واحدة", "حاشيتين", "حواشٍ", "حاشية")}` : ""}`;
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
-    case "structure": case "isnad": case "names": case "rhetoric": return `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
+    case "structure": case "isnad": case "names": case "rhetoric": case "said": return `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
     case "saj": { const rs = output?.runs ?? [], cl = rs.reduce((n: number, r: any) => n + r.clauses.length, 0); return `علّم ${counted(rs.length, "فقرة مسجوعة واحدة", "فقرتين مسجوعتين", "فقرات مسجوعة", "فقرة مسجوعة")} فيها ${counted(cl, "سجعة واحدة", "سجعتان", "سجعات", "سجعة")}`; }
     case "gloss": return `شرح ${counted(output?.glosses?.length ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")} من المعاجم`;
     case "irab": return `أعرب ${counted(output?.tokens ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")}`;

@@ -151,10 +151,13 @@
     });
     return out;
   };
-  var WORDS = [];
+  var WORDS = [], SAID_MARKED = false;
   var markedText = function (w) {
     var marks = marksOf(w), gl = {}, gi = 0, out = [], re = /\S+/g, m;
     WORDS = [];
+    // «كلام النبي ﷺ»: the spans two or more owners marked the same, set apart as his words (the rest stays as it is).
+    var said = ((w.said || {}).marks || []).filter(function (k) { return k.owners >= 2; }), inSaid = false;
+    SAID_MARKED = said.length > 0;
     ((w.gloss || {}).list || []).forEach(function (g) { gl[g.i] = g; });
     var best = function (list, K) { return list.filter(function (k) { return k.L === K; }).sort(function (a, b) { return b.owners - a.owners; })[0]; };
     while ((m = re.exec(w.text))) {
@@ -163,11 +166,16 @@
       if (nm && NM[nm.label]) rows.push(["العلَم", NM[nm.label][0] + "، " + owned(nm.owners)]);
       if (rh && RH[rh.label]) rows.push(["البلاغة", RH[rh.label][0] + "، " + owned(rh.owners)]);
       if (g) rows.push(["المعنى", g.explain, g]);
+      var sk = said.filter(function (k) { return k.start < e0 && k.end > s0; })[0];
+      if (!sk && inSaid) { out[out.length - 1] += "</span>"; inSaid = false; }
+      var pre = sk && !inSaid ? '<span class="hn-said" title="كلام النبي ﷺ، ' + owned(sk.owners) + '">' : "";
+      if (sk) inSaid = true;
       if (rows.length) {
         WORDS.push({ w: m[0], rows: rows });
-        out.push('<span class="w" data-tt data-pop="pop-hw" data-wi="' + (WORDS.length - 1) + '">' + show(m[0]) + "</span>");
-      } else out.push(show(m[0]));
+        out.push(pre + '<span class="w" data-tt data-pop="pop-hw" data-wi="' + (WORDS.length - 1) + '">' + show(m[0]) + "</span>");
+      } else out.push(pre + show(m[0]));
     }
+    if (inSaid && out.length) out[out.length - 1] += "</span>";
     return out.join(" ");
   };
   var wordPop = function () {
@@ -287,6 +295,9 @@
     var SAID_END = /(?:رسول الله|النبي|نبي الله)\s*صلى الله عليه وسلم\s*(?:أنه\s*)?(?:قال|يقول|فقال|وقال|كان يقول)\s*:?\s*$/;
     var NARRATOR = /(^|\s)(قال|قالت|فقال|فقالت|قلت|فقلت|قالوا|فقالوا|قلنا|سألت|فسألت|يا رسول الله|ثم قال|وقال|يعني|تعني|تابعه|حدثنا|حدثني|أخبرنا|أخبرني)(?=\s|$|[،.:])/;
     var quoted = !!(h.isnad && h.isnad.trim()), said = quoted && SAID_END.test(h.isnad.trim()) && !NARRATOR.test(h.matn || "");
+    // The panel of work says the program needs no agent for this narration's «كلام النبي ﷺ».
+    window.dhadSaidByProgram = said;
+    if (SAID_MARKED && h.work && h.work.text) said = false;
     // Each kind of work in the form that suits it: word meanings, names and figures on their words in the text (a
     // card on hover or tap), the editions read against each other under the text, the explanation as a reading
     // page with its benefits numbered, the chain as a line of men, the other books as a map; what is still open last.

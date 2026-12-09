@@ -415,6 +415,10 @@ function brief(task: any, notes: any[], env: Env): string {
       if (!COLLECTION_CODES[chainCollection(task.id) ?? ""]) lines[2] = lines[2].replace(" the entry has the code of this book,", "");
       lines.push(`Narration: ${task.hadith}. Men the program found: ${(task.hint ?? []).filter((h: any) => h.candidates?.length || h.kin).length}.`);
     }
+    if (task.section === "said") {
+      lines[2] = 'Mark the Prophet\'s own words ﷺ in this narration\'s text: { task, marks: [{ text: "<his words, copied exactly>", label: "said" }] }, one mark for each passage he speaks. A passage begins right after the words that give it to him («قال رسول الله ﷺ»، «سمعت النبي ﷺ يقول»، «فقال»… once he is the one speaking) and ends where his words end: leave out the narrator\'s words («قال»، «قلت»، «فقال رجل»…), a Companion\'s words, a question put to him, and any note added after. Never change a letter. The checker refuses a mark unless a word of saying stands just before it and the Prophet is named a little before that; it is shown on the narration\'s page only where two owners mark the same words. Check with: dhad check <file>. Rules: join.txt, under «His words (said section)».';
+      lines.push(`The chain ends: «${task.lead ?? ""}» (the words before the text).`);
+    }
   }
   if (MARKUP[task.section] && task.hadith && !chainCollection(task.id)) lines.push(`Narration: ${task.hadith} (its text, as the collection gives it; a Quran quotation stands between ﴿ ﴾).`);
   if (task.section === "verse") {
@@ -1134,7 +1138,7 @@ function pageOf(env: Env, id: string): string {
   if (kind === "wit") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
   // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
-  if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
+  if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss" || kind === "said") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
   if ((kind === "irab" || kind === "gloss" || kind === "lemma" || kind === "names") && base === "quran" && /^s\d{3}/.test(item)) return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
   if (/^p\d/.test(item)) return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (/^part\d/.test(item)) return q(`citation/${base}/${item}`, "part");
@@ -1436,10 +1440,10 @@ async function hadithOne(env: Env, id: string) {
  * marks count in (the narration's, page marks dropped, a Quran quotation between ﴿ ﴾).
  */
 async function hadithWork(env: Env, hadith: string) {
-  const ids = ["names", "rhetoric", "gloss"].map((s) => `${s}/hadith/${hadith}`);
+  const ids = ["names", "rhetoric", "gloss", "said"].map((s) => `${s}/hadith/${hadith}`);
   const { tasks, work } = await layerWork(env, ids);
   if (!tasks.size) return null;
-  const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id IN (?, ?, ?) LIMIT 1").bind(...ids).first<{ payload: string }>();
+  const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id IN (?, ?, ?) AND section <> 'said' LIMIT 1").bind(...ids.slice(0, 3)).first<{ payload: string }>();
   const text: string = row ? String((await hydrate(env, row.payload)).text ?? "") : "";
   const out: Record<string, any> = { text };
   for (const id of ids) {

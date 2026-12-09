@@ -4,6 +4,8 @@
 //
 //   structure  book parts   headings and verses inside prose (a verse must hold a hemistich break «...»)
 //   isnad      book parts   chains of narrators: the chain holds a word of transmission, its names lie inside
+//   said       narrations   the Prophet's own words ﷺ in the text: each span follows «قال/يقول» with him named
+//                           just before; shown on the page only where two owners mark the same span
 //   names      poems        people, places, tribes, books, groups
 //   purpose    poems        what the poem is for (مدح، هجاء، رثاء…), one to three, no spans
 //   rhetoric   poems        simile, metaphor, metonymy, antithesis, contrast, wordplay; a wordplay pair must
@@ -21,10 +23,27 @@ export interface MarkupSchema { labels: Record<string, string>; on: "part" | "po
 export const MARKUP: Record<string, MarkupSchema> = {
   structure: { on: "part", maxWords: 400, labels: { heading: "عنوان", verse: "شعر" } },
   isnad: { on: "part", maxWords: 120, labels: { chain: "سند", narrator: "راوٍ", unnamed: "مبهم" } },
+  said: { on: "part", maxWords: 600, labels: { said: "كلام النبي ﷺ" } },
   names: { on: "poem", maxWords: 6, labels: { person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب" } },
   purpose: { on: "poem", maxWords: 0, labels: {}, whole: ["مدح", "هجاء", "رثاء", "غزل", "فخر", "وصف", "حكمة", "زهد", "اعتذار", "عتاب", "شكوى", "حنين", "خمر", "طرد", "وعظ"] },
   rhetoric: { on: "poem", maxWords: 25, labels: { simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" }, pairs: ["antithesis", "wordplay"] },
 };
+
+/**
+ * «كلام النبي ﷺ» by program, where no agent is needed: the chain ends «قال رسول الله ﷺ» (or يقول) and the text holds no
+ * narrator's words (no قال، قلت، تابعه، حدثنا… inside it): the whole text is his words. The site uses the same rule.
+ */
+const SAID_END = /(رسول الله|النبي|نبي الله) صلي الله عليه وسلم (انه )?(قال|يقول|فقال|وقال|كان يقول)$/;
+const NARRATOR = /(^| )(قال|قالت|فقال|فقالت|قلت|فقلت|قالوا|فقالوا|قلنا|سالت|فسالت|يا رسول الله|ثم قال|وقال|يعني|تعني|تابعه|حدثنا|حدثني|اخبرنا|اخبرني)( |$)/;
+export function saidCertain(isnad: string, matn: string): boolean {
+  return SAID_END.test(matchKey(isnad)) && !NARRATOR.test(matchKey(matn));
+}
+/** A narration that may hold his words and needs agents to mark them: he is named and someone speaks. */
+export function saidOpen(isnad: string, matn: string): boolean {
+  if (saidCertain(isnad, matn)) return false;
+  const tail = matchKey(isnad).split(" ").slice(-12).join(" "), m = matchKey(matn);
+  return PROPHET.test(`${tail} ${m}`) && SAYS.test(`${tail} ${m}`);
+}
 
 /** The text a poem task is marked on: each line as «sadr … ajuz», one per line. */
 export function poemText(lines: { sadr: string; ajuz: string }[]): string {
@@ -36,13 +55,17 @@ export interface Mark extends Span { label: string; pair?: Span; who?: string } 
 export interface MarkupSubmission { task: string; marks?: Mark[]; labels?: string[] }
 
 const TRANSMIT = /(^| )(حدثنا|حدثني|اخبرنا|اخبرني|انبانا|انباني|سمعت|عن|قال|روي|رواه)( |$)/;
+// «كلام النبي ﷺ» (said): a span is the Prophet's words only where the text says so just before it: a word of saying
+// in the last eight words, and the Prophet named in the last forty (the chain's end counts when the span opens the text).
+const SAYS = /(^| )(قال|فقال|وقال|ثم قال|يقول|فيقول|ويقول|وهو يقول|قالها|يقولها|يقال)( |$)/;
+const PROPHET = /(^| )(رسول الله|النبي|نبي الله|صلي الله عليه وسلم)( |$)/;
 
 /**
  * narrators: Taqrib entries (bio/taqrib/… → text) for the narrators a chain links. A linked narrator's name
  * must be in his entry, and down a chain («حدثنا A عن B عن C») each narrator's generation is the same as or
  * later than his teacher's: a student cannot be of an earlier generation than the man he heard from.
  */
-export function checkMarkup(section: string, task: { id: string; text: string }, sub: MarkupSubmission, narrators: Map<string, string> = new Map()) {
+export function checkMarkup(section: string, task: { id: string; text: string; lead?: string }, sub: MarkupSubmission, narrators: Map<string, string> = new Map()) {
   const no = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: MARKUP_CHECKER_VERSION });
   const sc = MARKUP[section];
   if (!sc) return no(`no marked section ${section}`);
@@ -69,6 +92,12 @@ export function checkMarkup(section: string, task: { id: string; text: string },
     if (n > sc.maxWords) return no(`${at}: at most ${sc.maxWords} words`);
     if (section === "structure" && m.label === "verse" && !/\.\.\.|…|%~%|%/.test(span)) return no(`${at}: a verse inside prose shows its two halves (… or %)`);
     if (section === "structure" && m.label === "heading" && n > 15) return no(`${at}: a heading has at most 15 words`);
+    if (section === "said") {
+      const before = matchKey(`${task.lead ?? ""} ${task.text.slice(0, m.start)}`).split(" ").filter(Boolean);
+      if (!SAYS.test(before.slice(-8).join(" "))) return no(`${at}: the words just before «${span.slice(0, 40)}…» do not say that someone speaks (قال، يقول…): mark only what the text gives as said`);
+      if (!PROPHET.test(before.slice(-40).join(" "))) return no(`${at}: the Prophet ﷺ is not named just before «${span.slice(0, 40)}…»: mark only the words the text gives to him, not a narrator's or a Companion's`);
+      if (ms.some((o, j) => j !== i && o.start < m.end && m.start < o.end)) return no(`${at}: two marks overlap; each passage of his words is one mark`);
+    }
     if (section === "isnad" && m.label === "chain" && !TRANSMIT.test(matchKey(span))) return no(`${at}: a chain holds a word of transmission (حدثنا، أخبرنا، عن، سمعت…)`);
     if (section === "isnad" && (m.label === "narrator" || m.label === "unnamed")) {
       if (n > 12) return no(`${at}: a narrator's name has at most 12 words`);

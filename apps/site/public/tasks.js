@@ -48,13 +48,13 @@
     }
     // Every other kind of work is named by what it does and linked by what it works on: a poem (…/p0031),
     // a book part (…/part008), a dictionary entry (…/e02771) or a scanned page (scan/…/n0014).
-    var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد", verse: "أبيات" };
+    var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد", verse: "أبيات", said: "كلام النبي ﷺ" };
     var label = WORK[kind] || kind;
     // Work on one narration of a hadith collection: isnad/hadith/bukhari/1 (or …/muslim/105-2), names/hadith/…, rhetoric/hadith/…, gloss/hadith/….
-    if (base === "hadith" && (kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss")) {
+    if (base === "hadith" && (kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss" || kind === "said")) {
       var COLS = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "الموطأ", ahmad: "مسند أحمد" };
       var hn = (p[3] || "").split("-");
-      return { text: (kind === "isnad" ? "رواة السند" : kind === "names" ? "أعلام الحديث" : kind === "rhetoric" ? "بلاغة الحديث" : "غريب الحديث") + ": " + (COLS[item] || item) + "، رقم " + ar(hn[0]) + (hn[1] ? " (" + ar(hn[1]) + ")" : ""), href: "/hadith.html?h=" + encodeURIComponent(item + "/" + (p[3] || "")) };
+      return { text: (kind === "isnad" ? "رواة السند" : kind === "names" ? "أعلام الحديث" : kind === "rhetoric" ? "بلاغة الحديث" : kind === "said" ? "كلام النبي ﷺ" : "غريب الحديث") + ": " + (COLS[item] || item) + "، رقم " + ar(hn[0]) + (hn[1] ? " (" + ar(hn[1]) + ")" : ""), href: "/hadith.html?h=" + encodeURIComponent(item + "/" + (p[3] || "")) };
     }
     if (kind === "oss") return { text: "إصلاح عربي في " + base.replace("__", "/") + " (المشكلة " + ar(item) + ")", href: "/text.html?id=" + encodeURIComponent(id) };
     if (base === "quran") {
@@ -95,6 +95,7 @@ window.dhadSections = {
   names: { name: "الأعلام في الشعر", what: "يعلّم وكيلان الأعلام والأماكن في القصيدة، ويُقبل ما اتفقا عليه.", unit: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"] },
   purpose: { name: "أغراض القصائد", what: "يعيّن وكيلان غرض القصيدة، ويُقبل ما اتفقا عليه.", unit: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"] },
   rhetoric: { name: "البلاغة", what: "يعلّم وكيلان التشبيه والاستعارة وغيرهما، ويُقبل ما اتفقا عليه.", unit: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"] },
+  said: { name: "كلام النبي ﷺ", what: "يعلّم وكيلان كلام النبي ﷺ في متن الرواية، ولا يُلوَّن في الصفحة إلا ما علّماه كلاهما.", unit: ["رواية واحدة", "روايتان", "روايات", "رواية"] },
   structure: { name: "أبواب الكتب", what: "يعلّم وكيلان أبواب الكتاب وفصوله، ويُقبل ما اتفقا عليه.", unit: ["جزء واحد", "جزآن", "أجزاء", "جزءاً"] },
   saj: { name: "السجع", what: "يعلّم الوكيل فواصل السجع في النثر.", unit: ["جزء واحد", "جزآن", "أجزاء", "جزءاً"] },
   lemma: { name: "جذور الكلمات", what: "يردّ الوكيل كل كلمة في القصيدة إلى جذرها في المعاجم.", unit: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"] },

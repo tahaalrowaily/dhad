@@ -40,6 +40,8 @@ tools/ref-tasks.ts (across, nihaya, sharh, books, difev-hadith); task texts in r
 
 Also built 2026-12-09 on books we hold: `lost` أبيات ضائعة (1,060 poems, 2,131 verses: unmatched verses after the poet's name, on the poem's rhyme; the agent vowels each in its meter).
 
+Also built 2026-12-09 (owner: «the actual hadith words»): `said` كلام النبي ﷺ, a marked section on the hadith texts (packages/core/src/markup.ts). The program colours the whole text where the chain ends «قال رسول الله ﷺ» and no narrator speaks in it (`saidCertain`); every other narration that names him with a word of saying is a task (44,398 across the eight collections, tools/hadith-tasks.ts --sections said). A mark must follow «قال/يقول» with him named just before; the page colours only spans two owners mark the same.
+
 ## Family B: copy from an image or a source, letters fixed
 
 | Kind | Unit | Check |

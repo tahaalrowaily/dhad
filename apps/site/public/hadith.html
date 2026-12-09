@@ -225,8 +225,8 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 .hn-q::before{content:"«";margin-inline-end:.12em}
 .hn-q::after{content:"»";margin-inline-start:.12em}
 /* Where the text is certainly the Prophet's own words: set in green with a bolder cut, as many printed books do. */
-.hn-matn.said{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
-:root[data-mode="dark"] .hn-matn.said{color:#9ED3AE}
+.hn-matn.said,.hn-said{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
+:root[data-mode="dark"] .hn-matn.said,:root[data-mode="dark"] .hn-said{color:#9ED3AE}
 @media (max-width:640px){.hn-isnad,.hn-matn{text-align:start}.hn-matn{font-size:1.16em;line-height:2}}
 /* What follows the narration (its sources, its explanation, the work on it) keeps the page's width. */
 .hn.rd-sheet~*{max-width:calc(46rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
@@ -236,7 +236,7 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=16"></script>
+<script src="/ui.js?v=17"></script>
 <script src="/look.js?v=9"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
@@ -265,6 +265,6 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 
 <script src="/parts.js?v=5"></script>
 <script src="/versions.js?v=2"></script>
-<script src="/hadith.js?v=29"></script>
+<script src="/hadith.js?v=30"></script>
 </body>
 </html>

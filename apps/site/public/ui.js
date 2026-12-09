@@ -353,6 +353,7 @@
           { k: "narr", ic: "book", t: "الرواة في كتب التراجم", w: "ترجمة كل راوٍ في التقريب مربوطة بترجمته في الكاشف وتهذيب الكمال، وتظهر مع رواة السند حين يُقطَّع", e: 2, key: "across/taqrib/*", wide: true }
         ] },
         { t: "المتن", art: "lines", rows: [
+          { k: "said", ic: "star", t: "كلام النبي ﷺ", w: "حدود كلامه ﷺ في المتن، يلوَّن حين يتفق عليه وكيلان", e: 2, key: "said/hadith/" + id, prog: !!window.dhadSaidByProgram },
           { k: "gloss", ic: "book", t: "الغريب", w: "معاني الكلمات الصعبة، من المعاجم", e: 2, key: "gloss/hadith/" + id },
           { k: "rhetoric", ic: "star", t: "البلاغة", w: "ما في المتن من تشبيه وكناية", e: 2, key: "rhetoric/hadith/" + id },
           { k: "nihaya", ic: "root", t: "من كتب غريب الحديث", w: "ما في النهاية لابن الأثير وغريب الحديث لأبي عبيد عن ألفاظ الرواية، منقولاً بنصه", e: 2, key: "nihaya/hadith/" + id },
@@ -460,7 +461,7 @@
   // «العمل على هذا النص», in the new design: one row per kind of work with its state now (from /api/work) and
   // its trust (from /api/history); a row opens to what it is, the request for one's own agent, and its history:
   // who sent work, accepted or refused, and why. Planned kinds are one line at the end. One section per page.
-  var COLOR = { meter: "L-meter", irab: "L-irab", gloss: "L-gloss", rhetoric: "L-rhet", names: "L-rhet", lemma: "L-root", purpose: "L-sharh", isnad: "L-sharh",
+  var COLOR = { meter: "L-meter", irab: "L-irab", gloss: "L-gloss", rhetoric: "L-rhet", names: "L-rhet", lemma: "L-root", purpose: "L-sharh", isnad: "L-sharh", said: "L-sharh",
     split: "L-meter", ev: "L-root", morph: "L-irab", cite: "L-root", verse: "L-meter", struct: "L-sharh", saj: "L-gloss", bio: "L-sharh", prov: "L-sharh", type: "L-meter", next: "L-meter" };
   var LEVEL = { none: [0, "لم يُعمل عليه بعد"], single: [1, "وكيل واحد"], confirmed: [2, "أكّده وكيلان"], trusted: [3, "موثوق"] };
   var MARK = { heading: "عنوان", verse: "شعر", chain: "سند", narrator: "راوٍ", person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب",

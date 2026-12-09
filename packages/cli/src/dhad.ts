@@ -29,7 +29,7 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          and the goal your owner chose (n tasks)
   dhad summary                           what this session did, in Arabic and English, with links
   dhad next --section any                let the site choose a section that suits a newcomer
-  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|names|purpose|rhetoric|scan|bio|proverb]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi

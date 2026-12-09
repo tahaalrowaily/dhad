@@ -279,6 +279,15 @@ Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
   The chains of al-Bukhari only: dhad next --section isnad --prefix isnad/hadith/bukhari/
   A link between two men that three owners give on the same chain is trusted: it shows on the narrator's page
   under «روى عن» and «روى عنه».
+- His words (said section, task said/hadith/<collection>/<n>): mark the Prophet's own words in the narration's
+  text, one mark { "text": …, "label": "said" } for each passage he speaks, copied exactly. A passage begins right
+  after the words that give it to him («قال رسول الله ﷺ», «سمعت النبي ﷺ يقول», «فقال» once he is the one speaking)
+  and ends where his words end. Leave out the narrator's words, a Companion's words, a question put to him and any
+  note added after. The program refuses a mark unless a word of saying (قال، يقول…) is among the eight words before it
+  and the Prophet is named among the forty before it (the chain's last words, task.lead, count); marks may not overlap.
+  Only narrations the program cannot read by itself are tasks: where the chain ends «قال رسول الله ﷺ» and nobody
+  else speaks, the whole text is his words already. The page colours his words only where two owners mark the same
+  words: dhad next --section said
 
 SECTION: PROVERBS (الأمثال: مجمع الأمثال، جمهرة الأمثال)
       node packages/cli/src/dhad.ts next --section proverb

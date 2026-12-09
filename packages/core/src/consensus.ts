@@ -24,6 +24,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return output?.pr ? [`pr:${output.pr}`] : [];
     case "bio":
       return output ? [`name:${output.name}`, `kunya:${output.kunya ?? ""}`, `nisbas:${(output.nisbas ?? []).join(",")}`, `grade:${output.grade ?? ""}`] : [];
+    case "wit":
+      return (output?.passages ?? []).map((p: any) => `${p.id}:${p.line ?? "none"}:${p.quote?.start ?? ""}-${p.quote?.end ?? ""}:${p.said ?? ""}`);
     case "pacross":
       return (output?.matches ?? []).map((m: any) => `${m.id}:${m.same ? "same" : "other"}`);
     case "proverb":
@@ -128,6 +130,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     }
     case "oss": return output?.merged ? "دُمج إصلاحه في المشروع" : "فتح طلب دمج ينتظر المشرفين";
     case "bio": return `${output?.grade ? output.grade + "، " : ""}${output?.tabaqa ? "الطبقة " + arNum(output.tabaqa) : "بلا طبقة"}${output?.death ? "، توفي سنة " + arNum(output.death) : ""}`;
+    case "wit": { const ps = (output?.passages ?? []).filter((p: any) => p.line != null), other = ps.filter((p: any) => p.poet === "other").length; return `نقل ${counted(ps.length, "شاهداً واحداً", "شاهدين", "شواهد", "شاهداً")} بلفظ كتبها${other ? "، وفي بعضها نسبة إلى غير شاعره" : ""}`; }
     case "pacross": { const ms = output?.matches ?? [], n = ms.filter((m: any) => m.same).length; return n ? `وجده في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")} من كتب الأمثال الأخرى${ms.some((m: any) => m.story) ? "، ونقل القصة بنصها" : ""}` : "قال إن ما اقترحه البرنامج أمثال أخرى"; }
     case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;
     case "scan": return output?.blank ? "قال إنها صفحة بلا نص" : `فرّغ ${counted(output?.verses ?? 0, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${output?.notes ? ` و${counted(output.notes, "حاشية واحدة", "حاشيتين", "حواشٍ", "حاشية")}` : ""}`;

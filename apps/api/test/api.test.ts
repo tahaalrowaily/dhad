@@ -801,3 +801,26 @@ test("the proverb in the other proverb books: two owners say it is the same, and
   const b = await (await call("/api/text/" + encodeURIComponent(askari.id))).json() as any;
   assert.deepEqual(b.across.map((x: any) => [x.id, x.proverb, x.owners]), [[mine.id, mine.proverb, 2]]);
 });
+
+test("a verse in the books: two owners copy its wording and the name the book gives; the poem page lists it", async () => {
+  const text = "ومن أحسن الابتداء قول امرئ القيس : # قفا نبك من ذكرى حبيب ومنزل %~% بسقط اللوى بين الدخول فحومل # وهو أول شعره";
+  const at = [text.indexOf("قفا"), text.indexOf("فحومل") + 5];
+  const id = "wit/example-02";
+  const task = { id, section: "wit", poem: { id: "meter/example-02", title: "المعلقة", poet: "امرؤ القيس" },
+    lines: [{ n: 1, sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" }],
+    passages: [{ id: "q1", part: "citation/x/part001", book: { title: "العمدة", author: "ابن رشيق" }, ref: 1, text, at }] };
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'wit', ?, 4, 'test')").run(id, JSON.stringify(task));
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const answer = { id: "q1", line: 1, quote: "قفا نبك من ذكرى حبيب ومنزل بسقط اللوى بين الدخول فحومل", said: "امرئ القيس" };
+  const bad = await (await call("/api/check", { method: "POST", body: JSON.stringify({ task: id, result: { task: id, passages: [{ ...answer, said: "النابغة" }] } }) })).json() as any;
+  assert.equal(bad.verdict, "REJECTED");
+  for (const [i, tok] of ["good-token", "other-token"].entries()) {
+    const n = await (await as(tok)("/api/desk/next?section=wit&task=" + encodeURIComponent(id))).json() as any;
+    if (i === 0) assert.match(n.brief, /exactly as the book writes it/);
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, passages: [answer] } }) })).json() as any;
+    assert.equal(s.verdict, "ACCEPTED", s.reason);
+  }
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "done");
+  const p = await (await call("/api/poem/" + encodeURIComponent("meter/example-02"))).json() as any;
+  assert.deepEqual(p.witnesses.map((w: any) => [w.line, w.book, w.diff, w.poet, w.owners]), [[1, "العمدة", ["same"], "same", 2]]);
+});

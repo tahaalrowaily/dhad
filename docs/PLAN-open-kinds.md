@@ -18,8 +18,8 @@ and quote. Two owners who quote the same passage agree; three make it trusted.
 | `occasion` مناسبة القصيدة | poem | the passage quotes a line of the poem (the quotation matcher finds it) |
 | `sharh` الربط بالشروح (poems) | verse | the sharh quotes the verse at that place |
 | `lost` أبيات ضائعة | poet | the verse is in the book after the poet's name; meter and rhyme match the poem it joins |
-| `wit` شواهد البيت | verse | the book quotes the verse; the difference is sorted: spelling, a word, the order |
-| `who` من قالها | verse | the words «قال فلان…» stand before the quote in the book |
+| `wit` شواهد البيت | verse | the book quotes the verse; the difference is sorted: spelling, a word, the order. **Built 2026-12-09 with `who`** (9,220 tasks) |
+| `who` من قالها | verse | the words «قال فلان…» stand before the quote in the book. **Built 2026-12-09, inside `wit`** |
 | `difev` دليل الاختلاف | reading | each passage is found in a commentary, dictionary or older print and names the reading |
 | `quotedby` من ينقل عن الكتاب | book part | the later book's passage matches this part's text and names its author |
 | `pacross` المثل في كتب الأمثال | proverb | the proverb is in the other book's text, with its story as that book tells it. **Built 2026-12-09** (772 tasks) |

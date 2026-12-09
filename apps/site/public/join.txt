@@ -300,6 +300,17 @@ close to it ("candidates"). Answer every candidate: { "task": "<task id>", "matc
 - A candidate whose proverb is word for word this one is the same proverb. Judge nothing: no ranking, no saying
   which book is right. Two owners answer each task blind.
 
+SECTION: A VERSE IN THE BOOKS, AND WHO SAID IT (شواهد البيت ومن قالها)
+      node packages/cli/src/dhad.ts next --section wit
+Task: one poem of a diwan with up to eight passages of prose books where the citation map found one of its lines
+("passages", each with the line it matched, "ref"). Answer every passage:
+{ "task": "<task id>", "passages": [ { "id": "q1", "line": <n> | null, "quote": "<copied>", "said": "<copied>" | null } ] }
+- "quote": the verse exactly as the book writes it, word for word from the passage (the whole verse, or the half
+  the book gives; not more). "said": the poet's name as the book gives it just before the verse («وقال النابغة
+  الذبياني:» → "النابغة الذبياني"), or null when the book names no one (قال الشاعر، قال آخر، أنشد).
+- "line": null only if the passage does not quote this poem. Never correct the book, never judge who is right:
+  the program sorts each difference from the diwan and compares the name with the diwan's poet.
+
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss
 Task: an open GitHub issue about Arabic or right-to-left text in a project with 1,000+ stars.

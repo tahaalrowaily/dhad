@@ -580,3 +580,24 @@ footer.site.girih::before{opacity:.13;-webkit-mask-image:none;mask-image:none}
 body{text-wrap:pretty}
 :is(small,dt,.tag,.pill,figcaption,.k){text-wrap:balance}
 .chip{white-space:nowrap}
+
+/* Partner logos keep their own shape: the width follows the height. */
+.pt-plate img{width:auto;max-width:100%;height:64px;object-fit:contain}
+
+/* One calm gap above the footer on every page: the body already keeps room for the phone tab bar. */
+main#main{padding-bottom:0!important}
+footer.site{margin-top:64px}
+
+/* Medals: every bar on one line at the foot of its medal, on a track you can see in both modes. */
+.medals{align-items:stretch}
+.medal{height:100%}
+.medal figcaption{flex:1}
+.medal .mp{margin:auto 12% 0;height:6px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.medal .ml{margin-top:3px}
+
+/* A goal's bar shows its track even at zero, so an empty goal reads as empty, not as a stray dot. */
+.goal .u-bar{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+
+/* Avatars: the GitHub photo covers the letter; the letter shows when there is no photo. */
+.av,.u-av{position:relative;overflow:hidden}
+.av img.gh,.u-av img.gh{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--sheet)}

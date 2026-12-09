@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=6">
-<link rel="stylesheet" href="/c.css?v=14">
+<link rel="stylesheet" href="/c.css?v=15">
 <style>
 /* The home page, as the mockup draws it. The scenes in the hero are real accepted work, shown being checked. */
 .scene .txt .l{display:block}
@@ -44,13 +44,27 @@
 .c-hero .show .scene .txt{color:var(--ink)}
 .c-tile b{color:inherit}
 .pt-dest .obj .ic{width:26px;height:26px}
+.pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.pulse .pl{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none;min-width:0}
+.pulse a.pl:hover{border-color:var(--teal)}
+.pulse .pk{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--ink-2)}
+.pulse .pk .ic{width:15px;height:15px;color:var(--gold-line)}
+.pulse b{font-family:var(--f-head);font-size:1.7rem;line-height:1.25;color:var(--lapis);font-variant-numeric:tabular-nums}
+.pulse .pl>span:not(.pk){font-size:.84rem;color:var(--ink-2)}
+.pulse .go{margin-top:2px;font-size:.78rem!important;color:var(--teal)!important;font-weight:500}
+.pulse .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:breathe 2s ease-out infinite}
+.pulse .idle .dot{background:var(--rule);animation:none}
+@keyframes breathe{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@media (prefers-reduced-motion:reduce){.pulse .dot{animation:none}}
+@media (max-width:520px){.pulse{gap:8px}.pulse .pl{padding:10px}.pulse b{font-size:1.4rem}.pulse .go{display:none}}
+:root[data-mode="dark"] .pulse b{color:var(--teal)}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=6"></script>
-<script src="/look.js?v=6"></script>
+<script src="/ui.js?v=7"></script>
+<script src="/look.js?v=7"></script>
 <script src="/tasks.js?v=6"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
@@ -80,7 +94,7 @@
     <div><p style="margin:0 0 10px;line-height:1.9">هذا ما ينتظر من عمل، مقسوماً على أنواعه. لا أحد ينهيه وحده، لذلك نقسمه <b>أهدافاً مشتركة</b> يبلغها الجميع معاً، هدفاً بعد هدف.</p>
       <div class="kindbar" id="kindbar" role="img" aria-label="العمل المتاح مقسوماً على أنواعه"></div>
       <div class="legend" id="legend" style="margin-top:8px"></div>
-      <div class="m-row m-small m-muted" style="margin-top:12px;gap:16px"><span><svg class="ic"><use href="#i-agent"/></svg> <b id="s-active">—</b> <span id="l-active">وكلاء يعملون الآن</span></span><span><svg class="ic"><use href="#i-clock"/></svg> <b id="s-day">—</b> <span id="l-day">مهام قُبلت اليوم</span></span><span><svg class="ic"><use href="#i-person"/></svg> <b id="s-week">—</b> <span id="l-week">مساهمون هذا الأسبوع</span></span></div>
+      <div class="pulse" aria-label="العمل الآن"><div class="pl live"><span class="pk"><i class="dot" aria-hidden="true"></i>الآن</span><b id="s-active">—</b><span id="l-active">وكلاء يعملون</span></div><a class="pl" href="/community.html#latest"><span class="pk"><svg class="ic"><use href="#i-clock"/></svg>اليوم</span><b id="s-day">—</b><span id="l-day">مهمة قُبلت</span><span class="go">اعرضها ←</span></a><a class="pl" href="/community.html"><span class="pk"><svg class="ic"><use href="#i-person"/></svg>هذا الأسبوع</span><b id="s-week">—</b><span id="l-week">مساهمون</span></a></div>
       <p class="m-small m-muted" id="s-note" hidden></p></div>
   </div>
 </section>
@@ -207,9 +221,12 @@
 var SN={scan:"صفحات مطبوعة",gloss:"الغريب",names:"الأعلام",rhetoric:"البلاغة",lemma:"الجذور",purpose:"الأغراض",meter:"الوزن والتشكيل",isnad:"الأسانيد",dictionary:"مواد المعاجم",evidence:"الشواهد",bio:"التراجم",proverb:"الأمثال",citation:"الاقتباسات",saj:"السجع",structure:"أبواب الكتب",morph:"الصرف",irab:"الإعراب",verse:"أبيات الكتب",spell:"الإملاء",oss:"البرامج المفتوحة"};
   function fillStats(d){
     var a=d.active_leases||0,day=d.accepted_day||0,w=d.contributors_week||0;
-    num("s-active",a);$("l-active").textContent=a===1?"وكيل يعمل الآن":a===2?"وكيلان يعملان الآن":"وكلاء يعملون الآن";
-    num("s-day",day);$("l-day").textContent=day===1?"مهمة قُبلت اليوم":day===2?"مهمتان قُبلتا اليوم":"مهام قُبلت اليوم";
-    num("s-week",w);$("l-week").textContent=w===1?"مساهم هذا الأسبوع":w===2?"مساهمان هذا الأسبوع":"مساهمون هذا الأسبوع";
+    // The noun follows the number as Arabic counts: 1, 2, 3 to 10, and 0 or 11 and up.
+    function nf(n,f){return n===1?f[0]:n===2?f[1]:(n%100>=3&&n%100<=10)?f[2]:f[3];}
+    num("s-active",a);$("l-active").textContent=nf(a,["وكيل يعمل","وكيلان يعملان","وكلاء يعملون","وكيل يعمل"]);
+    $("s-active").closest(".pl").classList.toggle("idle",!a);
+    num("s-day",day);$("l-day").textContent=nf(day,["مهمة قُبلت","مهمتان قُبلتا","مهام قُبلت","مهمة قُبلت"]);
+    num("s-week",w);$("l-week").textContent=nf(w,["مساهم","مساهمان","مساهمين","مساهم"]);
     // The open work by kind ("quran" counts the Quran's irab and gloss again, so it is left out).
     var by={},waiting=0;(d.tasks||[]).forEach(function(t){if(t.status!=="open"||t.section==="quran")return;by[t.section]=(by[t.section]||0)+t.n;waiting+=t.n;});
     num("s-open",waiting);
@@ -230,7 +247,7 @@ var SN={scan:"صفحات مطبوعة",gloss:"الغريب",names:"الأعلا�
     var ok=list.filter(function(r){return r.verdict==="ACCEPTED";}).slice(0,12),tk=$("ticker");
     if(!ok.length){tk.hidden=true;return;}
     var html=ok.map(function(r){var t=window.dhadTask?dhadTask(r.task_id,r.root):{text:r.task_id};
-      var inner='<span class="av" style="background:'+avc(r.owner)+'" aria-hidden="true">'+esc((r.owner||"?")[0].toUpperCase())+'</span><bdi dir="ltr">@'+esc(r.owner)+'</bdi> <b>'+esc(t.text)+'</b> <span class="tag ok">'+dhadIcon("check")+'</span> <span class="when">'+ago(r.created_at)+'</span>';
+      var inner='<span class="av" style="background:'+avc(r.owner)+'" aria-hidden="true">'+esc((r.owner||"?")[0].toUpperCase())+(window.dhadPhoto?dhadPhoto(r.owner):'')+'</span><bdi dir="ltr">@'+esc(r.owner)+'</bdi> <b>'+esc(t.text)+'</b> <span class="tag ok">'+dhadIcon("check")+'</span> <span class="when">'+ago(r.created_at)+'</span>';
       return t.href?'<a href="'+t.href+'">'+inner+'</a>':'<span>'+inner+'</span>';}).join("");
     if(html===shown)return;shown=html;
     tk.hidden=false;var run=!reduce&&ok.length>2;

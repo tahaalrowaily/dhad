@@ -2329,7 +2329,9 @@ export default {
       }
       if (p === "/api/recent") {
         // Recent decisions for the public work log; the result data itself stays out of it.
-        const r = await env.DB.prepare("SELECT s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) ORDER BY s.id DESC LIMIT 8").all();
+        // ?n= up to 100, ?before=<id> for the next page, ?ok=1 for accepted work only (the site's list of latest work).
+        const n = Math.min(100, Math.max(1, Number(url.searchParams.get("n")) || 8)), before = Number(url.searchParams.get("before")) || 0, okOnly = url.searchParams.get("ok") === "1";
+        const r = await env.DB.prepare("SELECT s.id, s.task_id, s.owner, s.model, s.verdict, s.reason, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE (? = 0 OR s.id < ?) AND (? = 0 OR s.verdict = 'ACCEPTED') ORDER BY s.id DESC LIMIT ?").bind(before, before, okOnly ? 1 : 0, n).all();
         return json({ recent: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       if (p === "/api/programs" && req.method === "POST") return registerProgram(req, env);

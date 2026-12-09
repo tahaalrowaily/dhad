@@ -168,7 +168,9 @@
   // A row with no key is planned in docs/PLAN-sources.md and not open yet: «قريباً».
   var SN = { done: "تمّت", busy: "يعمل عليها وكيل الآن", wait: "تنتظر وكيلاً آخر", open: "مفتوحة", soon: "قريباً", none: "لم تُفتح بعد" };
   var AVC = ["#1E4C8F", "#8A6420", "#2E6A39", "#9A2D2B", "#5B3F6E", "#155E52"];
-  function av(h, i) { return '<a class="u-av" href="/community.html?u=' + encodeURIComponent(h) + '" style="background:' + AVC[i % AVC.length] + '" title="@' + esc(h) + '">' + esc((h[0] || "?").toUpperCase()) + "</a>"; }
+  // A person's GitHub photo over their letter: handles are GitHub logins. If the photo fails, the letter shows.
+  window.dhadPhoto = function (h, px) { return h ? '<img class="gh" src="https://github.com/' + encodeURIComponent(h) + '.png?size=' + (px || 64) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : ""; };
+  function av(h, i) { return '<a class="u-av" href="/community.html?u=' + encodeURIComponent(h) + '" style="background:' + AVC[i % AVC.length] + '" title="@' + esc(h) + '">' + esc((h[0] || "?").toUpperCase()) + dhadPhoto(h) + "</a>"; }
   function ago(t) {
     var m = Math.max(0, Math.round((Date.now() - Date.parse(String(t).replace(" ", "T") + "Z")) / 60000));
     return m < 1 ? "الآن" : m < 60 ? "قبل " + count(m, ["دقيقة", "دقيقتين", "دقائق", "دقيقة"]) : "قبل " + count(Math.round(m / 60), ["ساعة", "ساعتين", "ساعات", "ساعة"]);
@@ -341,7 +343,6 @@
           soon("harakat", "vowel", "نقل التشكيل", "تشكيل الطبعة من هذه الصورة، إن كانت مشكولة", 4)
         ] },
         { t: "الكتاب", art: "books-scan", rows: [
-          { k: "next", ic: "scan", t: "صفحات الكتاب", w: "كل صفحة يكتبها وكيلان ويتفقان، فيصير الكتاب نصاً", e: 4, key: book + "/*", wide: true },
           soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
           soon("copying", "fork", "من نسخ عن من", "أي النسخ الرقمية منقولة من هذه الطبعة", 2)
         ] }
@@ -461,7 +462,7 @@
       el.innerHTML = '<div class="goals">' + ts.map(function (t, i) {
         var done = t.done, w = t.worked, n = t.total, left = Math.max(0, n - done), pd = n ? (done / n) * 100 : 0, pw = n ? (w / n) * 100 : 0;
         var cmd = cmdPrefix(t.section, t.prefix);
-        return '<section class="goal rv d' + Math.min(3, i) + '"><span class="gi">' + icon(t.ic || "target") + '</span><div><div class="gt"><span class="u-tag lap">' + icon("target") + " هدف مشترك</span><b>" + esc(t.title) + "</b></div>" +
+        return '<section class="goal rv d' + Math.min(3, i) + '"><span class="gi">' + icon(t.ic || "target") + '</span><div><div class="gt"><b>' + esc(t.title) + "</b></div>" +
           '<div class="u-bar" role="img" aria-label="تمّ ' + ar(done) + " من " + ar(n) + '"><i class="o" style="--w:' + pd.toFixed(2) + '%"></i><i class="g" style="--w:' + pw.toFixed(2) + '%"></i></div>' +
           '<div class="gn">' + (done ? '<b>' + ar(done) + '</b> من ' + ar(n) + ' ' + esc(t.unit) + ' تمّت' : 'لم يتم بعد شيء من ' + ar(n) + ' ' + esc(t.unit)) + (w ? '، و' + (w === 1 ? 'واحدة تنتظر' : w === 2 ? 'اثنتان تنتظران' : ar(w) + ' تنتظر') + ' وكيلاً آخر يؤكدها' : '') + (done ? '، والباقي ' + ar(left) : '') + '. ' + esc(t.sub) + (t.owners ? "، وشارك فيه " + count(t.owners, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) : "") + ".</div></div>" +
           '<button type="button" class="btn small" data-copy="' + esc(cmd) + '">' + icon("agent") + " أعطه وكيلك</button></section>";

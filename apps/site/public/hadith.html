@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=23">
+<link rel="stylesheet" href="/c.css?v=24">
 <style>
 .head{padding-block:30px 20px;display:grid;gap:8px}
 .head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
@@ -210,9 +210,19 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 @media (max-width:640px){.edchips{flex-wrap:wrap;gap:6px}}
 /* The narration as a printed hadith book sets it: the chain on its own lines, smaller and quieter; the text (the
    Prophet's words and the report around them) on a line of its own, larger, set off by a gold rule at its start. */
-.hn-isnad{display:block;font-size:.84em;line-height:1.95;margin-bottom:.55em}
-.hn-matn{display:block;font-size:1.12em;line-height:2.05;font-weight:600;padding-inline-start:.9em;border-inline-start:3px solid var(--gold-line)}
-.hn.cvs{line-height:2}
+/* The narration as a page of a hadith book: the chapter heading, an ornament; the chain quiet and smaller, its names
+   linked without a line under them (it shows on hover); the text larger, justified, in the reading face. */
+.hn.rd-sheet{--rd-w:46rem;margin-top:22px;line-height:2}
+.hn-bab{font-family:var(--f-display);font-weight:700;font-size:.98em;line-height:1.9;text-align:center;color:var(--lapis);margin:0 auto 4px;max-width:34em}
+:root[data-mode="dark"] .hn-bab{color:#9FC3E8}
+.hn-isnad{display:block;font-size:.8em;line-height:2;color:var(--ink-2);margin-bottom:.8em;text-align:justify}
+.hn-isnad .man,.hn-isnad a.man.t,.hn-isnad span.man{color:color-mix(in srgb,var(--ink) 82%,var(--ink-2));border-bottom:0;text-decoration:none}
+.hn-isnad a.man:hover{color:var(--lapis);text-decoration:underline;text-decoration-color:var(--gold-line);text-underline-offset:.5em}
+.hn-isnad .tw{color:color-mix(in srgb,var(--gold) 55%,var(--ink-2))}
+.hn-matn{display:block;font-size:1.16em;line-height:2.1;font-weight:600;text-align:justify;text-wrap:pretty;color:var(--ink)}
+@media (max-width:640px){.hn-isnad,.hn-matn{text-align:start}}
+/* What follows the narration (its sources, its explanation, the work on it) keeps the page's width. */
+.hn.rd-sheet~*{max-width:calc(46rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
 .hno{font-weight:700}
 </style>
 </head>
@@ -248,6 +258,6 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 
 <script src="/parts.js?v=4"></script>
 <script src="/versions.js?v=2"></script>
-<script src="/hadith.js?v=27"></script>
+<script src="/hadith.js?v=28"></script>
 </body>
 </html>

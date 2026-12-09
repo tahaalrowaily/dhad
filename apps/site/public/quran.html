@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=23">
+<link rel="stylesheet" href="/c.css?v=24">
 <style>
 /* The Quran: the approved text alone in the middle, as Tanzil gives it; the tafsir and the work around it a tap away. */
 .cart{display:block;margin:0 auto;width:100%;max-width:420px}
@@ -65,7 +65,7 @@
 .tfpick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
 .tfpick button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 .tfpick button[aria-busy="true"]{opacity:.6}
-#vbox:not(.show-tafsir)>.tfpick{display:none}
+#vbox:not(.show-tafsir) .tfdd{display:none}
 .ev .tfpick,.ppane .tfpick{margin:0 0 10px}
 .ev .tfpick button,.ppane .tfpick button{font-size:.8rem;min-height:36px;padding:4px 12px}
 @media (max-width:640px){#vbox>.tfpick .tfg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}#vbox>.tfpick button,#vbox>.tfpick .tfg>b{flex:none}}
@@ -78,8 +78,33 @@
 .qsrc .qs-note{margin:12px 0 0;font-size:.86rem;color:var(--ink-2)}
 .qall{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;max-width:52em;line-height:1.8;font-size:.92rem}
 .qall svg{flex:none;width:18px;height:18px;margin-top:4px}
+/* The sura as a page of a mushaf: its name in a framed band, the tafsir's credit once under it, each verse's tafsir
+   a quiet commentary under it (no box, no repeated label or credit), verses parted by space and a hairline. */
+#vbox{--rd-w:50rem}
+#vbox>.lay,#vbox>.lay+.znote{max-width:calc(50rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
+.qtools{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.qtools .qview{margin:0}
+.tfdd{position:relative}
+.tfdd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink-2);padding:7px 16px;border:1.5px solid var(--rule);border-radius:999px;background:var(--sheet)}
+.tfdd>summary::-webkit-details-marker{display:none}
+.tfdd>summary b{color:var(--ink)}
+.tfdd>summary::after{content:"";width:7px;height:7px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-inline-start:2px}
+.tfdd[open]>summary::after{transform:rotate(225deg)}
+.tfdd>.tfpick{position:absolute;z-index:20;inset-inline-start:0;top:calc(100% + 8px);width:min(640px,calc(100vw - 32px));background:var(--sheet);border:1.5px solid var(--rule);border-radius:18px;padding:14px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35);margin:0}
+.sura-frame{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 6px;padding:.45em 1.4em;max-width:30rem;border-block:4px double var(--gold-line);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold-soft) 70%,transparent) 18%,color-mix(in srgb,var(--gold-soft) 70%,transparent) 82%,transparent)}
+.sura-frame::before,.sura-frame::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--gold-line);flex:none}
+.sura-frame span{font-family:"Amiri Quran",var(--f-display);font-size:calc(var(--fs) * 1.25);line-height:1.9;color:var(--ink)}
+.tfcredit{text-align:center;font-size:.74rem;color:var(--ink-2);margin:4px 0 14px}
+.tfcredit:empty{display:none}
+.tfcredit img{height:16px;width:auto;vertical-align:middle;margin-inline-end:6px}
+.cv.q .cv-l.l-tafsir{background:none;border:0;border-inline-start:2px solid color-mix(in srgb,var(--gold-line) 70%,transparent);border-radius:0;padding:0 14px;margin:2px 0 4px;font-family:var(--f-display);font-size:.9rem;line-height:2;color:var(--ink-2)}
+[dir="rtl"] .cv.q .cv-l.l-tafsir{border-radius:0}
+.cv.q .cv-l.l-tafsir .lh,.cv.q .cv-l.l-tafsir .credit{display:none}
+.cv.q{border-bottom:1px solid color-mix(in srgb,var(--rule) 55%,transparent);padding:10px 0 12px}
+.cv.q:last-of-type{border-bottom:0}
+#vbox.flow #verses{text-align:justify}
 /* The verse text in a mushaf typeface; the end-of-verse marker a ringed number that never leaves its verse. */
-.cv.q .qt{display:block;font-family:"Amiri Quran",var(--f-display);font-size:calc(var(--fs) * 1.22);line-height:2.45;text-align:start;color:var(--ink)}
+.cv.q .qt{display:block;font-family:"Amiri Quran",var(--f-display);font-size:calc(var(--fs) * 1.3);line-height:2.4;text-align:start;color:var(--ink)}
 .ayn{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;padding:0 .2em;margin-inline-start:.15em;vertical-align:.12em;font-family:var(--f-body);font-size:.5em;font-weight:700;line-height:1;color:var(--teal);border:1.5px solid var(--gold-line);border-radius:50%;box-shadow:0 0 0 2px var(--sheet),0 0 0 3.5px color-mix(in srgb,var(--gold-line) 60%,transparent)}
 .cv.q .cv-n{width:30px;height:30px;border-radius:9px;font-size:.78rem;background:transparent;color:color-mix(in srgb,var(--terra-2) 85%,var(--ink-2))}
 .cv.q .cv-n:hover,.cv.q.open .cv-n{background:var(--terra);color:#FFF8EE}
@@ -89,14 +114,14 @@
 .qview button{font:inherit;font-size:.86rem;font-weight:700;border:0;border-radius:999px;padding:6px 14px;background:transparent;color:var(--ink-2);cursor:pointer}
 .qview button[aria-pressed="true"]{background:var(--lapis);color:#F6F1E7}
 /* The mushaf view: the verses run on as one justified text; nothing under the lines; a verse opens on a click. */
-#vbox.flow .cvs{text-align:justify;text-align-last:center;padding:26px clamp(18px,4vw,48px);line-height:2.5}
+#vbox.flow .cvs{text-align:justify;text-align-last:center;line-height:2.5}
 #vbox.flow .cvs>.cv.q{display:inline;padding:0;border:0}
 #vbox.flow .cv.q>:not(.qt){display:none!important}
 #vbox.flow .cv.q .qt{display:inline;text-align:inherit;cursor:pointer;border-radius:8px;transition:background .2s}
 #vbox.flow .cv.q .qt:hover{background:color-mix(in srgb,var(--gold-soft) 60%,transparent)}
 #vbox.flow .cv.q+.cv.q::before{content:" "}
 #vbox.flow .basm{display:block;margin-bottom:10px}
-#vbox.flow>.lay,#vbox.flow>.tfpick,#vbox.flow>.lay+.znote{display:none}
+#vbox.flow>.lay,#vbox.flow .tfdd,#vbox.flow>.lay+.znote,#vbox.flow .tfcredit{display:none}
 :root[data-mode="dark"] .ayn{color:#9FD3D6}
 @media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .ayn{color:#9FD3D6}}
 .cv.q.hl{background:var(--gold-soft);border-radius:14px;transition:background .6s}
@@ -184,6 +209,9 @@
       var basmalaHtml=function(){return basm?'<p class="basm">'+esc(basm.head)+'</p>':"";};
       // Two ways to read: verse by verse (with what is shown under each line), or straight on as in a mushaf.
       var viewSwitch=function(){var f=localStorage.getItem("dhad-qview")==="flow";return '<div class="qview" role="group" aria-label="طريقة العرض"><button type="button" data-qv="rows" aria-pressed="'+!f+'">آية آية</button><button type="button" data-qv="flow" aria-pressed="'+f+'">متصل كالمصحف</button></div>';};
+      var tfShort=function(){var t=TFS.filter(function(x){return x.key===cur;})[0];return t?t.short:"";};
+      // The tafsir's credit once, at the head of the sura, instead of under every verse.
+      var syncCredit=function(){var c=main.querySelector("#verses .l-tafsir .credit"),o=document.getElementById("tfcredit");if(o)o.innerHTML=c?c.innerHTML:"";var n=document.getElementById("tfname");if(n)n.textContent=tfShort();};
       var picker=function(){
         var row=function(gk,label){var l=TFS.filter(function(t){return t.group===gk;});return l.length?'<div class="tfg" role="group" aria-label="'+label+'"><b>'+label+':</b>'+l.map(function(t){return '<button type="button" data-tf="'+t.key+'" aria-pressed="'+(t.key===cur)+'" title="'+esc(t.name)+'">'+esc(t.short)+'</button>';}).join("")+'</div>':"";};
         return '<div class="tfpick" role="group" aria-label="اختر التفسير">'+row("modern","تفاسير معاصرة")+row("classic","تفاسير المتقدمين")+'</div>';
@@ -238,8 +266,8 @@
         '<header class="c-phead girih rv"><nav class="crumbs" aria-label="المسار"><a href="/quran.html">القرآن الكريم</a><span aria-hidden="true"></span><span>السورة '+ar(s)+'</span></nav>'+
         '<h1>سورة '+esc(me.name)+'</h1><p class="by">'+dhadCount(me.verses,['آية واحدة','آيتان','آيات','آية'])+'، والنص من <b>مشروع تنزيل</b> كما هو حرفاً بحرف</p>'+
         '<div class="row"><div class="pills"><span class="pill s" id="tfpill">'+tfPill()+'</span><span class="pill">الإعراب '+ar(irabDone)+' من '+ar(g.length)+' '+(g.length===1?"مهمة":"مهام")+'</span><span class="pill">الغريب '+ar(glossDone)+' من '+ar(g.length)+'</span></div>'+L.sealLine(1,0,"std","النص المعتمد","تنزيل، كما هو حرفاً بحرف","ev-q")+'</div></header>'+
-        '<div data-layers id="vbox" class="show-tafsir">'+P.bar(LAY,["tafsir"])+picker()+
-        viewSwitch()+'<div class="cvs readable rv" id="verses">'+basmalaHtml()+d.verses.map(function(v){
+        '<div data-layers id="vbox" class="show-tafsir">'+P.bar(LAY,["tafsir"])+'<div class="rd-tools qtools"><details class="tfdd"><summary>التفسير تحت الآيات: <b id="tfname">'+esc(tfShort())+'</b></summary>'+picker()+'</details>'+
+        viewSwitch()+'</div><div class="cvs readable rv rd-sheet" id="verses"><header class="sura-frame"><span>سورة '+esc(me.name)+'</span></header><p class="tfcredit" id="tfcredit"></p>'+basmalaHtml()+d.verses.map(function(v){
           var parts=[{k:"tafsir",name:"التفسير",html:picker()+tafsirHtml(v,true)},
             {k:"irab",name:"الإعراب",html:v.irab?P.irab(v.irab)+'<p class="an-src">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':"",give:cmdOf(v.n,"irab"),empty:"لم يُقبل إعراب هذه الآية بعد. يعرب الوكيل كل كلمة، ويفحص البرنامج الإعراب على حركات النص نفسه، ثم يظهر هنا."},
             {k:"gloss",name:"الغريب",html:glossHtml(v,true),give:cmdOf(v.n,"gloss"),empty:"لم يُقبل غريب هذه الآية بعد. يربط الوكيل كل كلمة غريبة بمادتها في المعاجم."},
@@ -256,6 +284,7 @@
         '</div>';
       main.innerHTML=h;
       P.restore(document.getElementById("vbox"));
+      syncCredit();
       (function(){
         var box=document.getElementById("vbox"),set=function(f){box.classList.toggle("flow",f);[].forEach.call(box.querySelectorAll("[data-qv]"),function(b){b.setAttribute("aria-pressed",String((b.dataset.qv==="flow")===f));});localStorage.setItem("dhad-qview",f?"flow":"rows");};
         set(localStorage.getItem("dhad-qview")==="flow");
@@ -372,6 +401,7 @@
         var op=main.querySelector(".cv.open");if(op&&op.dataset.n)needFull(+op.dataset.n);
         // The drawer is only filled here; it opens on its own button, so a closed one stays closed.
         if(openN&&V[openN])openV(V[openN]);
+        syncCredit();var dd=main.querySelector(".tfdd");if(dd)dd.open=false;
       };
       document.addEventListener("click",function(e){
         var b=e.target.closest(".tfpick [data-tf]");if(!b)return;var k=b.dataset.tf;if(k===cur)return;

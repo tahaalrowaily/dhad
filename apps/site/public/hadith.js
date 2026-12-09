@@ -310,7 +310,7 @@
       '<h1>' + esc(c.title) + " <span>" + ar(h.n) + "</span></h1>" +
       '<p class="by">' + esc(c.author) + "، ت " + ar(c.died) + " هـ" + (meta ? "، " + meta : "") + "</p>" +
       '<div class="row">' + edsHtml(h, c) + L.sealLine(Math.min(5, n), Math.min(3, (h.chain && h.chain.owners) || 0), n > 1 ? "new" : "lone", "نص الطبعة كما هو", sub, "ev-h") + "</div></header>" +
-      '<article class="readable rv hn cvs"><span class="hn-isnad">' + fmtText(h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad), true) + "</span> " +
+      '<article class="readable rv hn cvs rd-sheet">' + (bab && x && x.chapter ? '<p class="hn-bab">' + show(x.chapter) + "</p>" + '<div class="rd-orn" aria-hidden="true"><i></i></div>' : "") + '<span class="hn-isnad">' + fmtText(h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad), true) + "</span> " +
       '<span class="hn-matn">' + fmtText(matnHtml) + ' <span class="hno" title="رقم الرواية في ' + esc(c.title) + '">' + ar(h.n) + "</span></span>" +
       (h.comment ? '<p class="hn-cmt m-muted" style="font-size:.82em;margin:10px 0 0">' + show(h.comment) + "</p>" : "") + "</article>" +
       '<p class="ednote" hidden></p>' + wkey +

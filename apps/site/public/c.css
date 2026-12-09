@@ -813,3 +813,22 @@ mark.vrow{background:none!important;padding:0;border-radius:0}
 mark.vrow>.vh>.vt{background:linear-gradient(transparent 55%,var(--lapis-soft) 55%);border-radius:6px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 mark.quran.vrow>.vh>.vt{background:linear-gradient(transparent 55%,var(--ok-soft) 55%)}
 .readable .vrow,.ptext .vrow{column-gap:1.4em}
+
+/* ── The reading page (2026-12-09): every text on one centred page, as a printed book sets it: a measure the eye can
+   follow, wide margins, calm spacing; the tools above it at the same width; print ornaments between parts. ── */
+.rd-sheet{--rd-pad:clamp(18px,5.2vw,64px);max-width:calc(var(--rd-w,50rem) + 2 * var(--rd-pad));margin-inline:auto;background:var(--sheet);border:1.5px solid var(--rule);border-radius:26px;padding:clamp(24px,4.2vw,54px) var(--rd-pad);box-shadow:0 34px 70px -52px rgba(46,32,8,.45)}
+.rd-sheet.rd-prose{--rd-w:40rem}
+.rd-tools{max-width:calc(var(--rd-w,50rem) + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
+/* An ornament between parts: two rules and a small lozenge in gold, never under any letter. */
+.rd-orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold-line);margin:4px auto 16px}
+.rd-orn::before,.rd-orn::after{content:"";height:1.5px;width:min(110px,24%);background:linear-gradient(to var(--dir-end,left),transparent,currentColor)}
+.rd-orn::after{background:linear-gradient(to var(--dir-start,right),transparent,currentColor)}
+.rd-orn i{width:8px;height:8px;transform:rotate(45deg);border:1.5px solid currentColor;box-shadow:0 0 0 3px var(--sheet),0 0 0 4.5px color-mix(in srgb,currentColor 45%,transparent)}
+.rd-orn.end{margin:18px auto 2px}
+/* Prose as a book page: justified, a comfortable leading, paragraphs close. */
+.rd-prose{font-family:var(--f-display);font-size:var(--fs,1.32rem);line-height:2.05;color:var(--ink)}
+.rd-prose p{margin:0 0 .7em;text-align:justify;text-wrap:pretty}
+.rd-prose p.vrow{text-align:start}
+.rd-prose h3{font-family:var(--f-display);font-weight:700;font-size:1.08em;text-align:center;margin:1.1em 0 .5em;color:var(--lapis)}
+:root[data-mode="dark"] .rd-prose h3{color:#9FC3E8}
+@media (max-width:640px){.rd-sheet{border-radius:20px;border-width:1px}.rd-prose p{text-align:start}}

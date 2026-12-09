@@ -629,6 +629,90 @@
     return pv;
   };
 
+
+  /* Verses set as a printed diwan sets them: the two halves side by side, each column as wide as the longest half
+     of the group, a small gap between them, the outer edges straight. A half close to that width is justified
+     (spaces only, never a letter or a kashida added); a short one keeps to its outer edge. Where two columns do
+     not fit, the halves stack: the first to the right, the second to the left.
+     dhadVerses(root) also finds verses quoted in prose: a block whose whole text is «صدر ... عجز» (or …) and whose
+     separator sits in a plain text node of that block; the separator stays in the page, hidden, so copying keeps it. */
+  var SEP = /\s+(?:\.\.\.|…)\s+/;
+  function splitVerse(el) {
+    if (el.closest(".vrow") || el.querySelector(".vrow,p,div,h3,li,table,img")) return null;
+    var txt = el.textContent.replace(/\s+/g, " ").trim(), parts = txt.split(SEP);
+    if (parts.length !== 2) return null;
+    var a = parts[0].split(" ").length, b = parts[1].split(" ").length;
+    if (a < 2 || b < 2 || a > 12 || b > 12 || Math.max(a, b) / Math.min(a, b) > 2) return null;
+    // The separator may sit inside a mark that wraps (nearly) the whole verse: the verse is laid out in that mark.
+    var host = el;
+    for (;;) {
+      var direct = [].some.call(host.childNodes, function (x) { return x.nodeType === 3 && SEP.test(x.data); });
+      if (direct) break;
+      var inner = [].filter.call(host.children, function (x) { return SEP.test(x.textContent); })[0];
+      if (!inner || inner.textContent.replace(/\s+/g, " ").trim().length < 0.9 * txt.length) return null;
+      host = inner;
+    }
+    el = host;
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 3) continue;
+      var m = SEP.exec(n.data); if (!m) continue;
+      var after = n.splitText(m.index), rest = after.splitText(m[0].length);
+      var h1 = document.createElement("span"), h2 = document.createElement("span"), sp = document.createElement("span");
+      h1.className = "vh"; h2.className = "vh"; sp.className = "vsep"; sp.textContent = after.data;
+      while (el.firstChild !== after) h1.appendChild(el.firstChild);
+      el.removeChild(after);
+      while (el.firstChild) h2.appendChild(el.firstChild);
+      // Each half's words sit in an inline span, so a mark's highlight stays behind the words, not the whole column.
+      [h1, h2].forEach(function (h) { var t = document.createElement("span"); t.className = "vt"; while (h.firstChild) t.appendChild(h.firstChild); h.appendChild(t); });
+      el.appendChild(h1); el.appendChild(sp); el.appendChild(h2); el.classList.add("vrow");
+      return el;
+    }
+    return null;
+  }
+  // The rows of one group share the width of its longest half; adjacent rows form a group.
+  function fitGroup(rows) {
+    if (!rows.length) return;
+    // Rows whose columns the page sets (the poem page shares them through a subgrid) are only measured; prose rows
+    // get their columns here.
+    var own = !rows[0].matches(".cv-t"), cs = getComputedStyle(rows[0]);
+    var avail = own ? rows[0].clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0) : 0;
+    rows.forEach(function (r) { r.classList.add("vmeasure"); });
+    var ws = rows.map(function (r) { return [].map.call(r.querySelectorAll(":scope>.vh"), function (h) { var g = document.createRange(); g.selectNodeContents(h); return g.getBoundingClientRect().width; }); });
+    var hw = Math.ceil(Math.max.apply(null, [].concat.apply([1], ws))) + 2, gap = 1.8 * (parseFloat(cs.fontSize) || 16);
+    rows.forEach(function (r) { r.classList.remove("vmeasure"); });
+    var stack = own && 2 * hw + gap > avail;
+    rows.forEach(function (r, k) {
+      if (own) { r.classList.toggle("vstack", stack); r.style.setProperty("--hw", Math.min(hw, avail) + "px"); }
+      [].forEach.call(r.querySelectorAll(":scope>.vh"), function (h, i) {
+        var col = own ? Math.min(hw, avail) : h.clientWidth;
+        h.classList.toggle("j", (ws[k][i] || 0) / (col || 1) > (own ? 0.93 : 0.86) && (ws[k][i] || 0) <= col);
+      });
+    });
+  }
+  function groups(root) {
+    var out = [], cur = [];
+    [].forEach.call(root.querySelectorAll(".vrow"), function (r) {
+      var prev = cur[cur.length - 1], sib = r.previousElementSibling;
+      while (sib && sib.matches(".vgap,.pg,.why,.part-note") ) sib = sib.previousElementSibling;
+      if (prev && (sib === prev || r.dataset.vg && r.dataset.vg === prev.dataset.vg)) cur.push(r); else { if (cur.length) out.push(cur); cur = [r]; }
+    });
+    if (cur.length) out.push(cur);
+    return out;
+  }
+  var fitting = new WeakMap();
+  window.dhadVerses = function (root, opts) {
+    if (!root) return;
+    if (!(opts && opts.noFind)) [].forEach.call(root.querySelectorAll("p,.verse,div.ln"), splitVerse);
+    var run = function () { groups(root).forEach(fitGroup); };
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    if (!fitting.has(root) && window.ResizeObserver) {
+      var w = root.clientWidth, t = 0, ro = new ResizeObserver(function () { if (Math.abs(root.clientWidth - w) < 2) return; w = root.clientWidth; clearTimeout(t); t = setTimeout(run, 80); });
+      ro.observe(root); fitting.set(root, ro);
+      document.addEventListener("dhad:refit", function () { requestAnimationFrame(run); });
+    }
+  };
+
   function init() { sprite(); reveal(document); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

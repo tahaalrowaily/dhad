@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=22">
+<link rel="stylesheet" href="/c.css?v=23">
 <style>
 /* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
    underlined in the text and numbered, and its source stands in the margin beside it. */
@@ -95,10 +95,10 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=14"></script>
+<script src="/ui.js?v=15"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/layers.js?v=2"></script>
-<script src="/look.js?v=8"></script>
+<script src="/look.js?v=9"></script>
 <script src="/versions.js?v=2"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
@@ -231,6 +231,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
       var base0=id.replace(/part\d+$/,""),pad0=function(n){return ("00"+n).slice(-3);},edq="&ed="+encodeURIComponent(view.edition);
       dhadPager(document.getElementById("pager"),{n:b.part,first:1,last:b.parts,noun:"الجزء",url:function(n){return "/part.html?id="+encodeURIComponent(base0+"part"+pad0(n))+edq;}});
       document.getElementById("text").innerHTML=render(view.text,[]);
+      if(window.dhadVerses)dhadVerses(document.getElementById("text"));
       document.getElementById("notesh").textContent="بين النسختين";document.getElementById("legend").innerHTML='<span><i style="background:var(--warn-soft);border:1px solid var(--warn)"></i>كلمة تختلف عن النسخة المعتمدة</span>';
       document.getElementById("notes").innerHTML='<li class="ed">هذا نص الجزء كما في '+esc(view.label)+'. الاقتباسات معلَّمة على <a href="'+link()+'">النسخة المعتمدة</a>، والكلمات المظلَّلة هنا تختلف عنها.</li>'+
         view.diffs.map(function(x){return '<li class="ed"><div class="src">هنا «'+esc(text0(view.text,x))+'»، وفي المعتمدة «'+esc(x.other)+'»</div></li>';}).join("");
@@ -274,6 +275,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
       marked("structure",ST),marked("isnad",IS),
       ((LY.verse||{}).verses||[]).map(function(v,k){return {s:v.at[0],e:v.at[1],cls:"vs vs"+k};}));
     document.getElementById("text").innerHTML=render(d.text,found,extra);
+    if(window.dhadVerses)dhadVerses(document.getElementById("text"));
     // Each verse's paragraph is set as a verse; a vowelled one keeps both forms, swapped by the «الشعر» layer.
     document.querySelectorAll("#text p").forEach(function(p){if(p.querySelector(".gapv"))p.classList.add("vp");});
     var VS=((LY.verse||{}).verses||[]).map(function(v,k){

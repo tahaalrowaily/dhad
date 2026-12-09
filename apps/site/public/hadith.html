@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=22">
+<link rel="stylesheet" href="/c.css?v=23">
 <style>
 .head{padding-block:30px 20px;display:grid;gap:8px}
 .head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
@@ -208,13 +208,19 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 .kitabs h2:first-child{margin-top:0}
 .kitabs h2{scroll-margin-top:calc(var(--head-h,64px) + 12px)}
 @media (max-width:640px){.edchips{flex-wrap:wrap;gap:6px}}
+/* The narration as a printed hadith book sets it: the chain on its own lines, smaller and quieter; the text (the
+   Prophet's words and the report around them) on a line of its own, larger, set off by a gold rule at its start. */
+.hn-isnad{display:block;font-size:.84em;line-height:1.95;margin-bottom:.55em}
+.hn-matn{display:block;font-size:1.12em;line-height:2.05;font-weight:600;padding-inline-start:.9em;border-inline-start:3px solid var(--gold-line)}
+.hn.cvs{line-height:2}
+.hno{font-weight:700}
 </style>
 </head>
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=14"></script>
-<script src="/look.js?v=8"></script>
+<script src="/ui.js?v=15"></script>
+<script src="/look.js?v=9"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div id="view"></div>
@@ -242,6 +248,6 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 
 <script src="/parts.js?v=4"></script>
 <script src="/versions.js?v=2"></script>
-<script src="/hadith.js?v=26"></script>
+<script src="/hadith.js?v=27"></script>
 </body>
 </html>

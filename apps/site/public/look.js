@@ -352,6 +352,7 @@
       if (a === "vowels") { vowels = !vowels; localStorage.setItem("dhad-vowels", vowels ? "1" : "0"); b.classList.toggle("on", !vowels); b.setAttribute("aria-pressed", !vowels); strip(); toast(vowels ? "التشكيل ظاهر" : "التشكيل مخفي، والنص كما هو"); }
       if (a === "focus") { document.body.classList.toggle("focus"); b.classList.toggle("on"); toast(document.body.classList.contains("focus") ? "وضع القراءة: النص وحده" : "عادت الصفحة"); }
       if (a === "guide") { document.body.classList.toggle("guide-on"); b.classList.toggle("on"); }
+      document.dispatchEvent(new Event("dhad:refit")); // verses set in columns measure their halves again
     });
     $$(".rtools [data-act='vowels']").forEach(function (b) { b.classList.toggle("on", !vowels); });
     var guide = document.createElement("div"); guide.className = "guide"; document.body.appendChild(guide);

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=22">
+<link rel="stylesheet" href="/c.css?v=23">
 <style>
 .wits .wit+.wit{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.wit-h{margin:0}.wit-more{margin-top:12px}.wit-more>summary{cursor:pointer;color:var(--lapis);font-weight:500}.wit-more>.wit:first-of-type{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.wits blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.08rem;line-height:1.9}
 /* A calm reading page: the poem is the one main thing; each verse ends in its seal; a word, a verse number or a seal
@@ -79,8 +79,8 @@
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
 <script src="/pager.js?v=6"></script>
-<script src="/ui.js?v=14"></script>
-<script src="/look.js?v=8"></script>
+<script src="/ui.js?v=15"></script>
+<script src="/look.js?v=9"></script>
 <script src="/versions.js?v=2"></script>
 <script src="/parts.js?v=4"></script>
 
@@ -166,7 +166,7 @@
       parts.push({k:"src",name:"الفحص والمصدر",html:checksHtml(l),state:"done"});
       h+='<div class="cv'+(l.checked?'':' pending')+'" id="b'+l.n+'" data-n="'+l.n+'">'+
         '<button type="button" class="cv-n" data-sheet="sh'+l.n+'" aria-expanded="false" aria-label="البيت '+ar(l.n)+': كل أجزاء العمل عليه">'+ar(l.n)+'</button>'+
-        '<div class="cv-t"><span class="h">'+words(l,"sadr")+'</span><i class="d" aria-hidden="true"></i><span class="h">'+words(l,"ajuz")+'</span></div>'+
+        '<div class="cv-t vrow" data-vg="poem"><span class="h vh">'+words(l,"sadr")+'</span><span class="vsep"> ... </span><span class="h vh">'+words(l,"ajuz")+'</span></div>'+
         '<span class="cv-seal">'+L.seal(l.checked?Math.min(5,nsrc):1,l.checked?ag:0,st,30,l.checked?"ev-v":"","البيت "+ar(l.n)+": "+L.ST[st]).replace('<button','<button data-v="'+l.n+'"'+(l.checked?'':' data-pop="pop-new"'))+'</span>'+
         (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. <a href="https://github.com/tahaalrowaily/dhad/issues?q='+encodeURIComponent('is:issue label:text "'+d.id+'"')+'">المسألة على GitHub</a><bdi class="said" dir="auto">'+esc(l.reason)+'</bdi></p>':'')+
         (l.readings?l.readings.map(function(x){return '<p class="why ok">في الطبعة «'+esc(x.edition||"")+'»، والقراءة المعتمدة «'+esc(x.ajuz||x.sadr||"")+'»'+(l.read?'، وعليها التشكيل':'، ولم يُشكَّل عليها بعد')+'.<span class="said">'+esc(x.why)+'</span></p>';}).join(""):'')+
@@ -195,6 +195,7 @@
       '<div class="m-row m-chrome-dim" style="justify-content:space-between">'+'<span></span>'+'<div class="m-row"><button type="button" class="chip" id="copyp">'+I("copy")+' انسخ القصيدة مع مصدرها</button><button type="button" class="chip" id="sharep">'+I("share")+' شارك</button></div></div>';
     h+='</div>';
     main.innerHTML=h;
+    if(window.dhadVerses)dhadVerses(document.getElementById("verses"),{noFind:true});
     dhadParts.restore(document.getElementById("vbox"));
     // Accepted link work on this poem: the story books tell of it («مناسبة القصيدة»).
     var lkBox=document.createElement("div");main.appendChild(lkBox);

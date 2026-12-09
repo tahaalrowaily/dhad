@@ -661,97 +661,97 @@ footer.site{margin-top:64px}
 .scene.hc:not(.on) *{transition:none!important;animation:none!important}
 
 /* Poem: the poet and the meter, then each half with its feet under it. */
-.pm{text-align:center}
-.pm-h{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.pm-h b{font-family:var(--f-head);font-size:1.05rem;color:var(--ink)}
-.pm-m{font-size:.76rem;color:var(--gold);border:1px solid var(--gold-line);border-radius:99px;padding:1px 10px}
-.pm-l{margin:0;font-family:var(--f-display);font-size:1.3rem;line-height:1.9;color:var(--ink)}
-.pm-ft{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 14px;--d0:.6s}
-.pm-ft:last-child{margin-bottom:0}
-.pm-ft span{font-size:.74rem;line-height:1.7;color:var(--lapis);background:var(--lapis-soft);border-radius:6px;padding:0 8px}
+.hc .pm{text-align:center}
+.hc .pm-h{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hc .pm-h b{font-family:var(--f-head);font-size:1.05rem;color:var(--ink)}
+.hc .pm-m{font-size:.76rem;color:var(--gold);border:1px solid var(--gold-line);border-radius:99px;padding:1px 10px}
+.hc .pm-l{margin:0;font-family:var(--f-display);font-size:1.3rem;line-height:1.9;color:var(--ink)}
+.hc .pm-ft{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 14px;--d0:.6s}
+.hc .pm-ft:last-child{margin-bottom:0}
+.hc .pm-ft span{font-size:.74rem;line-height:1.7;color:var(--lapis);background:var(--lapis-soft);border-radius:6px;padding:0 8px}
 
 /* Quotation: the book's sentence, a thread down to its source, and the word that differs. */
-.qt{display:flex;flex-direction:column}
-.qt-a,.qt-b{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:var(--paper)}
-.qt-a small,.qt-b small{display:block;font-size:.72rem;color:var(--gold);margin-bottom:2px}
-.qt-a p{margin:0;font-size:.95rem;line-height:1.9;color:var(--ink-2)}
-.qt-q{color:var(--ink);font-weight:600}
-.qt-b p{margin:0;font-family:var(--f-display);font-size:1.1rem;line-height:1.9;text-align:center;color:var(--ink)}
-.qt-b p span{display:block}
-.qt-th{height:28px;display:flex;justify-content:center}
-.qt-th i{width:2px;background:var(--gold-line);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease) .5s}
-.qt-b{opacity:0;transition:opacity .5s 1s}
-.qt-d{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;opacity:0;transition:opacity .4s 1.6s}
+.hc .qt{display:flex;flex-direction:column}
+.hc .qt-a,.hc .qt-b{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.hc .qt-a small,.hc .qt-b small{display:block;font-size:.72rem;color:var(--gold);margin-bottom:2px}
+.hc .qt-a p{margin:0;font-size:.95rem;line-height:1.9;color:var(--ink-2)}
+.hc .qt-q{color:var(--ink);font-weight:600}
+.hc .qt-b p{margin:0;font-family:var(--f-display);font-size:1.1rem;line-height:1.9;text-align:center;color:var(--ink)}
+.hc .qt-b p span{display:block}
+.hc .qt-th{height:28px;display:flex;justify-content:center}
+.hc .qt-th i{width:2px;background:var(--gold-line);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease) .5s}
+.hc .qt-b{opacity:0;transition:opacity .5s 1s}
+.hc .qt-d{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;opacity:0;transition:opacity .4s 1.6s}
 .scene.on .qt-th i{transform:none}.scene.on .qt-b,.scene.on .qt-d{opacity:1}
-.qt-d span{text-align:center}
-.qt-d small{display:block;font-size:.7rem;color:var(--ink-2)}
-.qt-d b{font-family:var(--f-display);font-size:1.1rem;color:var(--terra)}
-.qt-d em{font-style:normal;font-size:1.1rem;color:var(--ink-2)}
+.hc .qt-d span{text-align:center}
+.hc .qt-d small{display:block;font-size:.7rem;color:var(--ink-2)}
+.hc .qt-d b{font-family:var(--f-display);font-size:1.1rem;color:var(--terra)}
+.hc .qt-d em{font-style:normal;font-size:1.1rem;color:var(--ink-2)}
 
 /* Dictionary: the root's letters as tiles, the headword in red ink, the entry's words with its meanings lit. */
-.dc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-.dc-r{display:flex;flex-direction:column;gap:6px;--s:160ms}
-.dc-r span{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--lapis);color:var(--sheet);font-family:var(--f-display);font-size:1.4rem;line-height:1}
-.dc-w{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.5;color:var(--terra)}
-.dc-m p{margin:2px 0 10px;font-family:var(--f-display);font-size:1.05rem;line-height:1.95;color:var(--ink-2)}
-.dc-s{color:var(--ink);font-weight:700}
-.dc-mn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;--d0:.9s}
-.dc-mn small{font-size:.74rem;color:var(--gold)}
-.dc-mn span{font-size:.86rem;line-height:1.8;background:var(--ok-soft);color:var(--ink);border-radius:99px;padding:0 12px}
-.dc-m>small{font-size:.74rem;color:var(--ink-2)}
+.hc .dc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.hc .dc-r{display:flex;flex-direction:column;gap:6px;--s:160ms}
+.hc .dc-r span{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--lapis);color:var(--sheet);font-family:var(--f-display);font-size:1.4rem;line-height:1}
+.hc .dc-w{display:block;font-family:var(--f-display);font-size:2rem;line-height:1.5;color:var(--terra)}
+.hc .dc-m p{margin:2px 0 10px;font-family:var(--f-display);font-size:1.05rem;line-height:1.95;color:var(--ink-2)}
+.hc .dc-s{color:var(--ink);font-weight:700}
+.hc .dc-mn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;--d0:.9s}
+.hc .dc-mn small{font-size:.74rem;color:var(--gold)}
+.hc .dc-mn span{font-size:.86rem;line-height:1.8;background:var(--ok-soft);color:var(--ink);border-radius:99px;padding:0 12px}
+.hc .dc-m>small{font-size:.74rem;color:var(--ink-2)}
 
 /* Narrator: name, kunya and nisbas; a line of years with his death on it; his generation and the books. */
-.nr{display:flex;flex-direction:column;gap:14px}
-.nr-n b{display:block;font-family:var(--f-head);font-size:1.2rem;line-height:1.6;color:var(--ink)}
-.nr-n p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.nr-n p span{font-size:.8rem;line-height:1.8;border:1px solid var(--rule);border-radius:99px;padding:0 10px;color:var(--ink-2)}
-.nr-t{padding:26px 10px 0}
-.nr-t .ax{position:relative;height:4px;border-radius:2px;background:var(--rule)}
-.nr-t .mk{font-style:normal;position:absolute;top:-6px;inset-inline-start:0;width:16px;height:16px;margin-inline-start:-8px;border-radius:50%;background:var(--terra);border:3px solid var(--sheet);box-sizing:border-box;transition:inset-inline-start 1.3s var(--ease) .5s}
+.hc .nr{display:flex;flex-direction:column;gap:14px}
+.hc .nr-n b{display:block;font-family:var(--f-head);font-size:1.2rem;line-height:1.6;color:var(--ink)}
+.hc .nr-n p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.hc .nr-n p span{font-size:.8rem;line-height:1.8;border:1px solid var(--rule);border-radius:99px;padding:0 10px;color:var(--ink-2)}
+.hc .nr-t{padding:26px 10px 0}
+.hc .nr-t .ax{position:relative;height:4px;border-radius:2px;background:var(--rule)}
+.hc .nr-t .mk{font-style:normal;position:absolute;top:-6px;inset-inline-start:0;width:16px;height:16px;margin-inline-start:-8px;border-radius:50%;background:var(--terra);border:3px solid var(--sheet);box-sizing:border-box;transition:inset-inline-start 1.3s var(--ease) .5s}
 .scene.on .nr-t .mk{inset-inline-start:var(--at)}
-.nr-t .mk b{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--terra)}
-.nr-t .yr{position:relative;height:18px;margin-top:6px}
-.nr-t .yr span{position:absolute;top:0;transform:translateX(50%);font-size:.68rem;color:var(--ink-2)}
-.nr-f{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.86rem;color:var(--ink-2)}
-.nr-f .tb{color:var(--lapis);font-weight:600}
-.nr-f .bk{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;--d0:1.2s}
-.nr-f .bk i{font-style:normal;font-size:.8rem;line-height:1.8;border:1px solid var(--gold-line);border-radius:99px;padding:0 10px;color:var(--gold)}
-.nr-s{font-size:.74rem;color:var(--ink-2)}
+.hc .nr-t .mk b{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--terra)}
+.hc .nr-t .yr{position:relative;height:18px;margin-top:6px}
+.hc .nr-t .yr span{position:absolute;top:0;transform:translateX(50%);font-size:.68rem;color:var(--ink-2)}
+.hc .nr-f{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.86rem;color:var(--ink-2)}
+.hc .nr-f .tb{color:var(--lapis);font-weight:600}
+.hc .nr-f .bk{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;--d0:1.2s}
+.hc .nr-f .bk i{font-style:normal;font-size:.8rem;line-height:1.8;border:1px solid var(--gold-line);border-radius:99px;padding:0 10px;color:var(--gold)}
+.hc .nr-s{font-size:.74rem;color:var(--ink-2)}
 
 /* Proverb: the saying large, word by word; then its gloss and when it is said. */
-.pvb{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.pv-s{margin:0;font-family:var(--f-display);font-size:2.3rem;line-height:1.6;color:var(--ink);--s:260ms}
-.pv-s span{display:inline-block}
-.pv-s::before{content:"«";color:var(--gold)}.pv-s::after{content:"»";color:var(--gold)}
-.pv-g,.pv-m{margin:0;max-width:30em;opacity:0;transition:opacity .5s 1.2s}
-.pv-g{font-size:.92rem;color:var(--ink-2)}
-.pv-m{font-size:1rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:10px;transition-delay:1.6s}
+.hc .pvb{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hc .pv-s{margin:0;font-family:var(--f-display);font-size:2.3rem;line-height:1.6;color:var(--ink);--s:260ms}
+.hc .pv-s span{display:inline-block}
+.hc .pv-s::before{content:"«";color:var(--gold)}.pv-s::after{content:"»";color:var(--gold)}
+.hc .pv-g,.hc .pv-m{margin:0;max-width:30em;opacity:0;transition:opacity .5s 1.2s}
+.hc .pv-g{font-size:.92rem;color:var(--ink-2)}
+.hc .pv-m{font-size:1rem;color:var(--ink);border-top:1px solid var(--rule);padding-top:10px;transition-delay:1.6s}
 .scene.on .pv-g,.scene.on .pv-m{opacity:1}
-.pvb>small{font-size:.74rem;color:var(--ink-2)}
+.hc .pvb>small{font-size:.74rem;color:var(--ink-2)}
 
 /* Scanned page: the page's picture, a light passing down it, and the typed words coming out beside it. */
-.sc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:center}
-.sc-i{position:relative;margin:0;height:280px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);box-shadow:0 8px 18px rgba(31,26,20,.12)}
-.sc-i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.sc-i i{position:absolute;inset-inline:0;top:0;height:3px;background:var(--terra);box-shadow:0 0 14px var(--terra);opacity:0}
+.hc .sc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:center}
+.hc .sc-i{position:relative;margin:0;height:280px;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);box-shadow:0 8px 18px rgba(31,26,20,.12)}
+.hc .sc-i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.hc .sc-i i{position:absolute;inset-inline:0;top:0;height:3px;background:var(--terra);box-shadow:0 0 14px var(--terra);opacity:0}
 .scene.on .sc-i i{animation:scbar 2.6s var(--ease) .3s forwards}
 @keyframes scbar{0%{top:0;opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
-.sc-t small{display:block;font-size:.74rem;line-height:1.6;color:var(--gold);margin-bottom:6px}
-.sc-t p{margin:0;font-family:var(--f-display);font-size:1rem;line-height:1.95;color:var(--ink);clip-path:inset(0 0 100% 0);transition:clip-path 2.6s linear .3s}
+.hc .sc-t small{display:block;font-size:.74rem;line-height:1.6;color:var(--gold);margin-bottom:6px}
+.hc .sc-t p{margin:0;font-family:var(--f-display);font-size:1rem;line-height:1.95;color:var(--ink);clip-path:inset(0 0 100% 0);transition:clip-path 2.6s linear .3s}
 .scene.on .sc-t p{clip-path:inset(0)}
-.sc-v span{display:block;text-align:center}
+.hc .sc-v span{display:block;text-align:center}
 
 /* Chain: narrator after narrator down a line, the joining words small, the end in gold. */
-.ch-h{display:block;text-align:center;font-size:.8rem;color:var(--gold);margin-bottom:8px}
-.ch ol{list-style:none;margin:0 auto;padding:0;max-width:27em;--s:200ms}
-.ch li{position:relative;padding:3px 0;padding-inline-start:24px;font-size:.92rem;line-height:1.65}
-.ch li::before{content:"";position:absolute;inset-inline-start:2px;top:calc(3px + .45em);width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--lapis);box-sizing:border-box}
-.ch li::after{content:"";position:absolute;inset-inline-start:7px;top:calc(3px + .45em + 12px);bottom:calc(-3px - .45em);width:2px;background:color-mix(in srgb,var(--lapis) 35%,transparent)}
-.ch li:last-child::after{display:none}
-.ch li b{font-family:var(--f-display);font-weight:600;color:var(--ink)}
-.ch li small{font-size:.76rem;color:var(--ink-2)}
-.ch li.end::before{background:var(--gold-line);border-color:var(--gold-line)}
-.ch li.end b{color:var(--gold)}
+.hc .ch-h{display:block;text-align:center;font-size:.8rem;color:var(--gold);margin-bottom:8px}
+.hc .ch ol{list-style:none;margin:0 auto;padding:0;max-width:27em;--s:200ms}
+.hc .ch li{position:relative;padding:3px 0;padding-inline-start:24px;font-size:.92rem;line-height:1.65}
+.hc .ch li::before{content:"";position:absolute;inset-inline-start:2px;top:calc(3px + .45em);width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--lapis);box-sizing:border-box}
+.hc .ch li::after{content:"";position:absolute;inset-inline-start:7px;top:calc(3px + .45em + 12px);bottom:calc(-3px - .45em);width:2px;background:color-mix(in srgb,var(--lapis) 35%,transparent)}
+.hc .ch li:last-child::after{display:none}
+.hc .ch li b{font-family:var(--f-display);font-weight:600;color:var(--ink)}
+.hc .ch li small{font-size:.76rem;color:var(--ink-2)}
+.hc .ch li.end::before{background:var(--gold-line);border-color:var(--gold-line)}
+.hc .ch li.end b{color:var(--gold)}
 
 /* Still: everything at once, in place. */
 html.still .scene.hc *{transition:none!important;animation:none!important}
@@ -759,15 +759,15 @@ html.still .scene.hc [style*="--i:"],html.still .qt-b,html.still .qt-d,html.stil
 html.still .qt-th i{transform:none}html.still .sc-t p{clip-path:none}html.still .nr-t .mk{inset-inline-start:var(--at)}
 @media (prefers-reduced-motion:reduce){
   .scene.hc *{transition:none!important;animation:none!important}
-  .scene.hc [style*="--i:"],.qt-b,.qt-d,.pv-g,.pv-m{opacity:1;transform:none}
-  .qt-th i{transform:none}.sc-t p{clip-path:none}.nr-t .mk{inset-inline-start:var(--at)}
+  .scene.hc [style*="--i:"],.hc .qt-b,.hc .qt-d,.hc .pv-g,.hc .pv-m{opacity:1;transform:none}
+  .hc .qt-th i{transform:none}.hc .sc-t p{clip-path:none}.hc .nr-t .mk{inset-inline-start:var(--at)}
 }
 /* A narrow card (a phone): the tiles in a row, the page's picture above its words, smaller big type. */
 .show .scenes{container-type:inline-size}
 @container (max-width:420px){
-  .dc{grid-template-columns:minmax(0,1fr);gap:12px}.dc-r{flex-direction:row;justify-content:center}.dc-w{font-size:1.7rem}
-  .sc{grid-template-columns:minmax(0,1fr);gap:10px}.sc-i{height:130px}.sc-t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
-  .pm-l{font-size:1.12rem}.pv-s{font-size:1.8rem}.ch li{font-size:.86rem}
+  .hc .dc{grid-template-columns:minmax(0,1fr);gap:12px}.hc .dc-r{flex-direction:row;justify-content:center}.hc .dc-w{font-size:1.7rem}
+  .hc .sc{grid-template-columns:minmax(0,1fr);gap:10px}.hc .sc-i{height:130px}.hc .sc-t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+  .hc .pm-l{font-size:1.12rem}.hc .pv-s{font-size:1.8rem}.hc .ch li{font-size:.86rem}
 }
 .c-hero .show{min-height:480px}
 @media (max-width:520px){.c-hero .show{min-height:640px}}
@@ -777,3 +777,39 @@ html.still .qt-th i{transform:none}html.still .sc-t p{clip-path:none}html.still 
 .c-hero h1{font-size:min(clamp(1.75rem,1.1rem + 2.9vw,3.5rem),8.6cqi)}
 @media (max-width:520px){.c-hero h1{font-size:min(clamp(1.55rem,6.8vw,2rem),8.6cqi)}}
 .c-hero h1 .l2{white-space:nowrap}
+/* ── Verses as a printed diwan sets them (ui.js dhadVerses): two columns as wide as the longest half of the group,
+   a small gap, straight outer edges; a short half keeps to its outer edge; stacked when two columns do not fit. ── */
+.vrow{position:relative;display:grid;grid-template-columns:var(--hw,max-content) var(--hw,max-content);column-gap:1.8em;justify-content:center;align-items:baseline;text-align:start;text-indent:0}
+.vrow>.vh{display:block;min-width:0;text-align:start;text-align-last:auto}
+.vrow>.vh:last-child{text-align:end}
+.vrow>.vh.j{text-align:justify;text-align-last:justify}
+.vrow>.vsep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vrow.vmeasure{grid-template-columns:max-content max-content}.vrow.vmeasure>.vh{white-space:nowrap;text-align:start;text-align-last:auto}
+.vrow.vstack{grid-template-columns:minmax(0,1fr);justify-content:stretch;row-gap:0}
+.vrow.vstack>.vh{width:min(var(--hw),100%)}
+.vrow.vstack>.vh:last-child{justify-self:end}
+/* Verses quoted in prose (dictionaries, books): set apart in the reading face, close together like print. */
+.readable p.vrow,.readable .verse.vrow,.ptext p.vrow{font-family:var(--f-display);margin:.2em 0;padding:0;border:0;color:var(--ink)}
+.readable p.vrow+p.vrow,.ptext p.vrow+p.vrow{margin-top:0}
+.readable p:not(.vrow)+p.vrow,.ptext p:not(.vrow)+p.vrow{margin-top:.6em}
+.readable p.vrow+p:not(.vrow),.ptext p.vrow+p:not(.vrow){margin-top:.6em}
+/* The poem page: verses close together, no rule between them; the halves keep the poem's shared columns (subgrid
+   above), with a small gap, and only a half near the column's width is justified (dhadVerses sets .j). */
+.cvs:has(>.cv:not(.q)){column-gap:6px}
+@media (min-width:641px){.cvs:has(>.cv:not(.q)){grid-template-columns:30px fit-content(22em) 1.4em fit-content(22em) 34px}.cvs>.cv:not(.q)>.cv-t.vrow>.h:last-child{grid-column:3}}
+.cv:not(.q) .cv-t.vrow>.h{text-align:start;text-align-last:auto}
+.cv:not(.q) .cv-t.vrow>.h:last-child{text-align:end}
+.cv:not(.q) .cv-t.vrow>.h.j{text-align:justify;text-align-last:justify}
+.cv:not(.q) .cv-t.vrow.vmeasure>.h{white-space:nowrap;text-align:start;text-align-last:auto}
+.cv:not(.q){border-bottom:0;padding:1px 0}
+.cv:not(.q):hover{background:color-mix(in srgb,var(--gold-soft) 45%,transparent);border-radius:12px}
+@media (max-width:640px){.cv:not(.q){padding:4px 0}.cv:not(.q) .cv-t.vrow>.h:last-child{padding-inline-start:0}}
+/* Stacked (phones): the two halves of a verse close together, the space between verses larger, so each verse reads
+   as one pair. */
+@media (max-width:640px){.cv:not(.q) .cv-t.vrow{line-height:1.75}.cv:not(.q){padding:9px 0}}
+.vrow.vstack{line-height:1.75;margin-block:.5em}
+/* A highlighted verse (a mark laid out as a verse row): the highlight goes behind each half's words. */
+mark.vrow{background:none!important;padding:0;border-radius:0}
+mark.vrow>.vh>.vt{background:linear-gradient(transparent 55%,var(--lapis-soft) 55%);border-radius:6px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.quran.vrow>.vh>.vt{background:linear-gradient(transparent 55%,var(--ok-soft) 55%)}
+.readable .vrow,.ptext .vrow{column-gap:1.4em}

@@ -15,11 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
-<link rel="stylesheet" href="/c.css?v=22">
+<link rel="stylesheet" href="/c.css?v=23">
 <style>
 /* The Quran: the approved text alone in the middle, as Tanzil gives it; the tafsir and the work around it a tap away. */
 .cart{display:block;margin:0 auto;width:100%;max-width:420px}
@@ -78,14 +78,36 @@
 .qsrc .qs-note{margin:12px 0 0;font-size:.86rem;color:var(--ink-2)}
 .qall{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;max-width:52em;line-height:1.8;font-size:.92rem}
 .qall svg{flex:none;width:18px;height:18px;margin-top:4px}
+/* The verse text in a mushaf typeface; the end-of-verse marker a ringed number that never leaves its verse. */
+.cv.q .qt{display:block;font-family:"Amiri Quran",var(--f-display);font-size:calc(var(--fs) * 1.22);line-height:2.45;text-align:start;color:var(--ink)}
+.ayn{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;padding:0 .2em;margin-inline-start:.15em;vertical-align:.12em;font-family:var(--f-body);font-size:.5em;font-weight:700;line-height:1;color:var(--teal);border:1.5px solid var(--gold-line);border-radius:50%;box-shadow:0 0 0 2px var(--sheet),0 0 0 3.5px color-mix(in srgb,var(--gold-line) 60%,transparent)}
+.cv.q .cv-n{width:30px;height:30px;border-radius:9px;font-size:.78rem;background:transparent;color:color-mix(in srgb,var(--terra-2) 85%,var(--ink-2))}
+.cv.q .cv-n:hover,.cv.q.open .cv-n{background:var(--terra);color:#FFF8EE}
+.cv.q{padding:8px 0}
+.basm{font-family:"Amiri Quran",var(--f-display);font-size:calc(var(--fs) * 1.3);line-height:2.2;text-align:center;margin:0 0 6px;color:var(--ink)}
+.qview{display:inline-flex;gap:2px;padding:3px;margin:4px 0 12px;border:1.5px solid var(--rule);border-radius:999px;background:var(--sheet)}
+.qview button{font:inherit;font-size:.86rem;font-weight:700;border:0;border-radius:999px;padding:6px 14px;background:transparent;color:var(--ink-2);cursor:pointer}
+.qview button[aria-pressed="true"]{background:var(--lapis);color:#F6F1E7}
+/* The mushaf view: the verses run on as one justified text; nothing under the lines; a verse opens on a click. */
+#vbox.flow .cvs{text-align:justify;text-align-last:center;padding:26px clamp(18px,4vw,48px);line-height:2.5}
+#vbox.flow .cvs>.cv.q{display:inline;padding:0;border:0}
+#vbox.flow .cv.q>:not(.qt){display:none!important}
+#vbox.flow .cv.q .qt{display:inline;text-align:inherit;cursor:pointer;border-radius:8px;transition:background .2s}
+#vbox.flow .cv.q .qt:hover{background:color-mix(in srgb,var(--gold-soft) 60%,transparent)}
+#vbox.flow .cv.q+.cv.q::before{content:" "}
+#vbox.flow .basm{display:block;margin-bottom:10px}
+#vbox.flow>.lay,#vbox.flow>.tfpick,#vbox.flow>.lay+.znote{display:none}
+:root[data-mode="dark"] .ayn{color:#9FD3D6}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .ayn{color:#9FD3D6}}
+.cv.q.hl{background:var(--gold-soft);border-radius:14px;transition:background .6s}
 </style>
 </head>
 <body>
 <div class="progress"></div>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=14"></script>
-<script src="/look.js?v=8"></script>
+<script src="/ui.js?v=15"></script>
+<script src="/look.js?v=9"></script>
 <script src="/parts.js?v=4"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty loading">جارٍ التحميل…</p></main>
@@ -153,6 +175,15 @@
       };
       var tfOf=function(v){return cur==="arabic_mokhtasar"?v.tafsir||null:(TF[cur]&&TF[cur].by?TF[cur].by[v.n]||null:null);};
       var nT=d.verses.filter(function(v){return tfOf(v);}).length;
+      // A printed mushaf sets the basmala on a line of its own above the sura: when verse 1 opens with it (every sura
+      // but al-Fatiha, where it is the verse, and al-Tawba, which has none), its words are shown there, the same
+      // letters, and the verse goes on from the next word. Nothing is retyped.
+      var BASM="بسم الله الرحمن الرحيم",bare=function(w){return w.replace(/[ً-ٰٟـ]/g,"");};
+      var basm=(function(){var v=d.verses[0];if(!v||s===1)return null;var w=String(v.text).split(" ");return w.length>4&&bare(w.slice(0,4).join(" "))===BASM?{head:w.slice(0,4).join(" "),rest:w.slice(4).join(" ")}:null;})();
+      var shown=function(v){return v.n===1&&basm?basm.rest:v.text;};
+      var basmalaHtml=function(){return basm?'<p class="basm">'+esc(basm.head)+'</p>':"";};
+      // Two ways to read: verse by verse (with what is shown under each line), or straight on as in a mushaf.
+      var viewSwitch=function(){var f=localStorage.getItem("dhad-qview")==="flow";return '<div class="qview" role="group" aria-label="طريقة العرض"><button type="button" data-qv="rows" aria-pressed="'+!f+'">آية آية</button><button type="button" data-qv="flow" aria-pressed="'+f+'">متصل كالمصحف</button></div>';};
       var picker=function(){
         var row=function(gk,label){var l=TFS.filter(function(t){return t.group===gk;});return l.length?'<div class="tfg" role="group" aria-label="'+label+'"><b>'+label+':</b>'+l.map(function(t){return '<button type="button" data-tf="'+t.key+'" aria-pressed="'+(t.key===cur)+'" title="'+esc(t.name)+'">'+esc(t.short)+'</button>';}).join("")+'</div>':"";};
         return '<div class="tfpick" role="group" aria-label="اختر التفسير">'+row("modern","تفاسير معاصرة")+row("classic","تفاسير المتقدمين")+'</div>';
@@ -208,7 +239,7 @@
         '<h1>سورة '+esc(me.name)+'</h1><p class="by">'+dhadCount(me.verses,['آية واحدة','آيتان','آيات','آية'])+'، والنص من <b>مشروع تنزيل</b> كما هو حرفاً بحرف</p>'+
         '<div class="row"><div class="pills"><span class="pill s" id="tfpill">'+tfPill()+'</span><span class="pill">الإعراب '+ar(irabDone)+' من '+ar(g.length)+' '+(g.length===1?"مهمة":"مهام")+'</span><span class="pill">الغريب '+ar(glossDone)+' من '+ar(g.length)+'</span></div>'+L.sealLine(1,0,"std","النص المعتمد","تنزيل، كما هو حرفاً بحرف","ev-q")+'</div></header>'+
         '<div data-layers id="vbox" class="show-tafsir">'+P.bar(LAY,["tafsir"])+picker()+
-        '<div class="cvs readable rv" id="verses">'+d.verses.map(function(v){
+        viewSwitch()+'<div class="cvs readable rv" id="verses">'+basmalaHtml()+d.verses.map(function(v){
           var parts=[{k:"tafsir",name:"التفسير",html:picker()+tafsirHtml(v,true)},
             {k:"irab",name:"الإعراب",html:v.irab?P.irab(v.irab)+'<p class="an-src">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>':"",give:cmdOf(v.n,"irab"),empty:"لم يُقبل إعراب هذه الآية بعد. يعرب الوكيل كل كلمة، ويفحص البرنامج الإعراب على حركات النص نفسه، ثم يظهر هنا."},
             {k:"gloss",name:"الغريب",html:glossHtml(v,true),give:cmdOf(v.n,"gloss"),empty:"لم يُقبل غريب هذه الآية بعد. يربط الوكيل كل كلمة غريبة بمادتها في المعاجم."},
@@ -216,7 +247,7 @@
             {k:"names",name:"الأعلام",html:namesHtml(v),give:cmdOf(v.n,"names"),empty:"لم يُقبل تعليم الأعلام في هذه الآية بعد: الأنبياء والأقوام والأماكن والكتب."},
             {k:"src",name:"المصدر",html:'<p style="margin:0">نص الآية من مشروع تنزيل، منقول كما هو، ولا يعمل عليه وكيل.</p><p style="margin:8px 0 0"><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">الآية في تنزيل</a>'+(tf0?' · <a href="'+esc(tf0.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</p><h4 style="margin-top:14px">استشهد</h4>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)")}];
           return '<div class="cv q" id="v'+v.n+'" data-n="'+v.n+'"><button type="button" class="cv-n" data-sheet="sh'+v.n+'" aria-expanded="false" aria-label="الآية '+ar(v.n)+': كل ما عُمل عليها">'+ar(v.n)+'</button>'+
-            '<div class="qt">'+P.markHtml(esc(v.text),glossItems(v).concat(nameItems(v)))+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
+            '<div class="qt">'+P.markHtml(esc(shown(v)),glossItems(v).concat(nameItems(v)))+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
             P.under("tafsir","التفسير",tafsirHtml(v,false),"")+P.under("irab","الإعراب",v.irab?P.irab(v.irab,{short:true}):"",cmdOf(v.n,"irab"))+P.under("gloss","الغريب",glossHtml(v,false),cmdOf(v.n,"gloss"))+
             P.under("root","الجذور",rootsHtml(v),cmdOf(v.n,"lemma"))+P.under("names","الأعلام",namesHtml(v),cmdOf(v.n,"names"))+
             P.sheet("sh"+v.n,"سورة "+esc(me.name)+"، الآية "+ar(v.n),parts)+'</div>';
@@ -225,6 +256,16 @@
         '</div>';
       main.innerHTML=h;
       P.restore(document.getElementById("vbox"));
+      (function(){
+        var box=document.getElementById("vbox"),set=function(f){box.classList.toggle("flow",f);[].forEach.call(box.querySelectorAll("[data-qv]"),function(b){b.setAttribute("aria-pressed",String((b.dataset.qv==="flow")===f));});localStorage.setItem("dhad-qview",f?"flow":"rows");};
+        set(localStorage.getItem("dhad-qview")==="flow");
+        box.addEventListener("click",function(e){
+          var b=e.target.closest("[data-qv]");if(b){set(b.dataset.qv==="flow");return;}
+          // In the mushaf view a verse opens where it stands in the verse-by-verse view.
+          var v=box.classList.contains("flow")&&e.target.closest(".cv.q");if(!v||e.target.closest("a,button"))return;
+          set(false);v.scrollIntoView({block:"center"});v.classList.add("hl");setTimeout(function(){v.classList.remove("hl");},1600);
+        });
+      })();
       var wk=document.createElement("section");wk.id="work";wk.style.marginTop="28px";main.appendChild(wk);
       var names={};g.forEach(function(x){var n=x.first===x.last?"الآية "+ar(x.first):"الآيات "+ar(x.first)+"–"+ar(x.last);names[x.irab.id]=n;names[x.gloss.id]=n;});
       dhadWork(wk,"sura",s,{history:"/api/history?sura="+s,partName:function(t){return names[t];}});

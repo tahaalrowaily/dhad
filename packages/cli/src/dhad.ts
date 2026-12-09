@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from "
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
-  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkVerseSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, morphFold, words, matchKey, checkSpellSubmission,
+  scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkVerseSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, morphFold, words, matchKey, checkSpellSubmission,
   type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
@@ -175,6 +175,7 @@ async function main() {
     if (task.section === "pacross") return printVerdict(checkProverbAcross(task, sub));
     if (task.section === "wit") return printVerdict(checkWit(task, sub));
     if (LINK_KINDS[task.section]) return printVerdict(checkLinks(task, sub));
+    if (task.section === "titlepage") return printVerdict(checkTitlePage(task, sub));
     if (task.section === "spell") return printVerdict(checkSpellSubmission(task, sub));
     if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text)));
     if (task.section === "lemma") {

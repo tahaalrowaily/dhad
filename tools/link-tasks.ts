@@ -246,6 +246,16 @@ export function recordTasks() {
   return tasks;
 }
 
+// ---- titlepage («سجل الطبعة» of a scanned print): small tasks, straight to SQL (no packs).
+export async function titlePageSql() {
+  const { titlePageTask } = await import("../packages/core/src/titlepage.ts");
+  const { items } = JSON.parse(readFileSync(ROOT + "/scans/items.json", "utf8"));
+  const q = (v: string) => "'" + v.replace(/'/g, "''") + "'";
+  const lines = (items as any[]).map((it) => { const { price, ...t } = titlePageTask(it); return `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, 'titlepage', ${q(JSON.stringify(t))}, ${price}, 'archive.org page images');`; });
+  writeFileSync(ROOT + "/cache/titlepage-tasks.sql", lines.join("\n") + "\n");
+  console.log("titlepage:", lines.length, "tasks → data/cache/titlepage-tasks.sql");
+}
+
 function write(name: string, tasks: any[], version: string) {
   mkdirSync(ROOT + "/across", { recursive: true });
   writeFileSync(`${ROOT}/across/${name}-tasks.json`, JSON.stringify({ data_version: version, tasks }, null, 1));
@@ -259,5 +269,6 @@ if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, "/").split("/").pop(
   else if (what === "quotedby") write("quotedby", quotedbyTasks(), "quotedby-1");
   else if (what === "difev") write("difev", await difevTasks(), "difev-1");
   else if (what === "record") write("record", recordTasks(), "record-1");
+  else if (what === "titlepage") await titlePageSql();
   else { console.error("usage: node tools/link-tasks.ts occasion | quotedby | difev | record"); process.exit(1); }
 }

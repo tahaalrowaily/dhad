@@ -172,7 +172,14 @@
       after: "حيث تختلف طبعتان في كلمة: ما تنقله كتب ومعاجم أخرى بنصه، وأيَّ القراءتين يوافق. لا يُرجَّح شيء." });
   };
   // What the copies of a work say of themselves («سجل الطبعة»): editor, publisher, place, year, as each copy gives them.
-  var FIELD = { editor: "المحقق", publisher: "الناشر", place: "المكان", year: "السنة", title: "العنوان" };
+  var FIELD = { editor: "المحقق", publisher: "الناشر", place: "المكان", year: "السنة", title: "العنوان", author: "المؤلف" };
+  // A scanned print's title page, copied by agents; with the digital copies whose record names the same print.
+  window.dhadTitlePage = function (el, item) {
+    dhadLinks(el, { task: "titlepage/" + item, title: "صفحة العنوان", icon: "tag",
+      label: function (l) { return FIELD[l.field] ? "<b>" + FIELD[l.field] + "</b>" : ""; },
+      foot: function (d) { return d.same && d.same.length ? '<p class="m-small" style="margin:10px 0 0">' + icon("fork") + " نسخ رقمية تسمّي الطبعة نفسها (الناشر والسنة): " + d.same.map(function (c) { return "<b>" + esc(c.copy) + "</b>"; }).join("، ") + ".</p>" : ""; },
+      after: "منقول بنصه من صورة صفحة العنوان، ولا يُستنتج شيء." });
+  };
   window.dhadRecord = function (el, work) {
     dhadLinks(el, { task: "record/" + work, title: "سجل الطبعات", icon: "tag", fold: true,
       label: function (l) { return FIELD[l.field] ? "<b>" + FIELD[l.field] + "</b>" : ""; },
@@ -183,7 +190,7 @@
       if (!d || !d.links || !d.links.length) return;
       var row = function (l) {
         var ref = l.source && l.source.ref, title = esc((l.source && l.source.title) || "كتاب");
-        var src = ref && /^citation\//.test(ref) ? '<a href="/part.html?id=' + encodeURIComponent(ref) + '">' + title + "</a>" : title;
+        var src = ref && /^citation\//.test(ref) ? '<a href="/part.html?id=' + encodeURIComponent(ref) + '">' + title + "</a>" : ref && /^scan\//.test(ref) ? '<a href="/scan.html?id=' + encodeURIComponent(ref) + '">' + title + "</a>" : title;
         var extra = opts.label ? opts.label(l) : "";
         return '<div class="lk"><p class="lk-h"><b>' + src + "</b>" + (l.source && l.source.author ? '<span class="m-muted">، ' + esc(l.source.author) + "</span>" : "") + (extra ? "، " + extra : "") + "</p>" +
           '<blockquote class="naskh">' + esc(String(l.quote || "") + (l.found ? " " + l.found + (l.found.length >= 400 ? "…" : "") : "").replace(/%~%|~~|#|PageV\d+P\d+|ms\d+/g, " ").replace(/\s+/g, " ").trim()) + "</blockquote>" +
@@ -200,7 +207,7 @@
       }
       card.innerHTML = '<h2 class="m-h2" style="margin-top:0">' + head + "</h2>" + L.slice(0, 6).map(row).join("") +
         (more > 0 ? '<details class="lk-more"><summary>' + (more === 1 ? "وموضع آخر" : more === 2 ? "وموضعان آخران" : "و" + ar(more) + (more <= 10 ? " مواضع أخرى" : " موضعاً آخر")) + "</summary>" + L.slice(6).map(row).join("") + "</details>" : "") +
-        (opts.after ? '<p class="m-small m-muted" style="margin:10px 0 0">' + opts.after + "</p>" : "");
+        (opts.foot ? opts.foot(d) : "") + (opts.after ? '<p class="m-small m-muted" style="margin:10px 0 0">' + opts.after + "</p>" : "");
       el.appendChild(card);
       if (window.dhadLook) dhadLook(card);
     }).catch(function () {});
@@ -250,13 +257,16 @@
       soon("type", "scan", "كتابة صفحات المطبوع", "يكتب وكيلان الصفحة نفسها من صورة " + what + " ويتفقان، فتصير نسخة أخرى", 4),
       soon("place", "layers", "وضع نسخة في مكانها", "يضع وحدة من نسخة جديدة حيث لم يقدر البرنامج", 3),
       soon("harakat", "vowel", "نقل تشكيل المطبوع", "التشكيل من صورة " + what + " المشكولة، والحروف لا تتغير، ويتفق عليه وكيلان", 4),
-      soon("anchor", "pin", "الربط بالصفحة", "الجزء والصفحة في كل طبعة، للاستشهاد", 1),
+      { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، للاستشهاد، يجدها البرنامج حين يقابل النسخ", e: 1, prog: true },
       rec || soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
       keys.difev ? { k: "difev", ic: "fork", t: "دليل الاختلاف بين النسخ", w: "ما في الكتب والمعاجم الأخرى من كل قراءة، منقولاً بنصه، ولا يُرجَّح شيء", e: 2, key: keys.difev }
         : soon("difev", "fork", "دليل الاختلاف بين النسخ", "ما في الشروح والمعاجم والطبعات الأقدم عن كل قراءة، منقولاً بنصه، ولا يُرجَّح شيء", 3),
       { k: "copying", ic: "fork", t: "من نسخ عن من", w: "نسختان تخالفان النص بالكلمات نفسها منقولتان من طبعة واحدة، يجدها البرنامج", e: 1, prog: true }
     ];
   }
+  // Each hadith collection's text on the site (its OpenITI work), for the kinds keyed by work.
+  var HWORK = { bukhari: "0256Bukhari.Sahih.JK000110", muslim: "0261Muslim.Sahih.JK000109", abudawud: "0275AbuDawudSijistani.Sunan.JK000142", tirmidhi: "0279Tirmidhi.Sunan.JK000140", nasai: "0303Nasai.SunanSughra.JK000130", ibnmajah: "0273IbnMaja.Sunan.JK000141", malik: "0179MalikIbnAnas.Muwatta.JK000466", ahmad: "0241IbnHanbal.Musnad.JK000145" };
+  window.dhadHadithWork = function (c) { return HWORK[c]; };
   var KINDS = {
     // A poem: id is the meter task id, "meter/<diwan>/p0001".
     poem: function (id) {
@@ -299,10 +309,10 @@
         ] },
         { t: "الطبعات", art: "books-hadith", rows: [
           soon("place", "layers", "وضع النسخ الأخرى", "الرواية في النسخ الرقمية الأخرى للكتاب، رواية رواية، حيث لم يقدر البرنامج", 3),
-          soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
+          { k: "record", ic: "tag", t: "سجل الطبعة", w: "المحقق والناشر والمكان والسنة، منقولة من أول كل نسخة", e: 1, key: "record/" + (HWORK[id.split("/")[0]] || id.split("/")[0]) + "*" },
           soon("harakat", "vowel", "نقل تشكيل الطبعة", "التشكيل من صورة الطبعة، والحروف لا تتغير", 4),
           soon("difev", "fork", "دليل الاختلاف بين الطبعات", "ما في الشروح عن القراءتين، منقولاً بنصه، ولا يُرجَّح شيء", 3),
-          soon("anchor", "pin", "الربط بالصفحة", "الجزء والصفحة في كل طبعة", 1)
+          { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، يجدها البرنامج حين يقابل النسخ", e: 1, prog: true }
         ] },
         { t: "في كتب أخرى", art: "dots", rows: [
           soon("takhrij", "map", "الرواية في كتب أخرى", "يربطها البرنامج بالألفاظ، ويؤكد الوكيل أن السند ينتهي إلى الصحابي نفسه", 3)
@@ -389,8 +399,8 @@
           soon("harakat", "vowel", "نقل التشكيل", "تشكيل الطبعة من هذه الصورة، إن كانت مشكولة", 4)
         ] },
         { t: "الكتاب", art: "books-scan", rows: [
-          soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
-          soon("copying", "fork", "من نسخ عن من", "أي النسخ الرقمية منقولة من هذه الطبعة", 2)
+          { k: "record", ic: "tag", t: "سجل الطبعة", w: "العنوان والمحقق والناشر والمكان والسنة، منقولة من صورة صفحة العنوان", e: 1, key: "titlepage/" + id.split("/")[1] },
+          { k: "copying", ic: "fork", t: "من نسخ عن من", w: "النسخ الرقمية التي يسمّي سجلها الناشر والسنة نفسيهما، يجدها البرنامج", e: 1, prog: true }
         ] }
       ] };
     }

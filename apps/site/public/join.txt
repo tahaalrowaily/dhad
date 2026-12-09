@@ -329,6 +329,15 @@ Answer every candidate: { "task": "<task id>", "links": [ { "id": "c1", "yes": t
   each candidate is a copy's opening; one answer per field the text gives, with "field": editor, publisher, place,
   year or title, and its words (1 to 20). Leave out a field the text does not give; copy, never infer.
 
+SECTION: THE TITLE PAGE OF A SCANNED PRINT (سجل الطبعة)
+      node packages/cli/src/dhad.ts next --section titlepage
+Task: one scanned book with its first eight page images ("images"). Find the title page and copy what it prints:
+{ "task": "<task id>", "page": <image number, from 0>, "title": "…", "author"?, "editor"?, "publisher"?, "place"?, "year"? }
+- Each field is the page's own words as printed (editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; publisher: the press or
+  bookseller). Leave out what the page does not print; never guess, translate or fill in from elsewhere.
+- Two owners who copy the same words agree. The site then names the digital copies whose record gives the same
+  publisher and year.
+
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss
 Task: an open GitHub issue about Arabic or right-to-left text in a project with 1,000+ stars.

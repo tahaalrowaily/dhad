@@ -396,10 +396,12 @@
         '<div class="m-row" style="justify-content:space-between;margin-top:6px"><h1 class="m-h" style="margin:0">' + esc(c.title) + "</h1>" +
         L.sealLine(Math.min(5, n), 0, n > 1 ? "new" : "lone", n > 1 ? "في المكتبة " + count(n, ["نسخة واحدة", "نسختان", "نسخ", "نسخة"]) : "نسخة واحدة في المكتبة", "النص كما في طبعته", "ev-c") + "</div>" +
         '<div class="m-row" style="margin-top:10px"><span class="tag gold">' + esc(c.author) + "، ت " + ar(c.died) + ' هـ</span><span class="tag lap">' + count(chs.length, ["باب واحد", "بابان", "أبواب", "باباً"]) + "</span>" + (total ? '<span class="tag">' + ar(total) + " رواية</span>" : "") + "</div></div>" +
-        '<section class="hagree vsrc m-card rv" hidden></section>' +
+        '<section class="hagree vsrc m-card rv" hidden></section><div class="hrec"></div>' +
         '<div class="m-gap"></div><section class="m-card rv kitabs">' + html + (book !== null ? "</div>" : "") + "</section>";
       // The collection read against its other editions (tools/agreement.ts): how many narrations agree letter for letter.
       if (window.dhadVersions) dhadVersions.work(view.querySelector(".hagree"), "hadith", c.key);
+      // What each copy of the collection says of its print («سجل الطبعة»), from accepted work.
+      if (window.dhadRecord && window.dhadHadithWork && dhadHadithWork(c.key)) dhadRecord(view.querySelector(".hrec"), dhadHadithWork(c.key));
       if (window.dhadLook) dhadLook(view);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: "start" }); }
       return;

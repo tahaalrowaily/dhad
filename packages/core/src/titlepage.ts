@@ -1,0 +1,47 @@
+// «سجل الطبعة» for a scanned print: the agent opens the first page images, finds the title page and copies what it
+// says (title, author, editor, publisher, place, year) as printed. Nothing to check against but the page itself, so
+// the program checks the form (Arabic words, a year that can be a print year) and two owners must give the same
+// words, field for field, to agree. The output has the link engine's shape, so /api/links serves it.
+
+import { matchKey } from "./normalize.ts";
+
+export const TITLEPAGE_CHECKER_VERSION = "titlepage-0.1.0";
+export const TITLE_FIELDS = ["title", "author", "editor", "publisher", "place", "year"] as const;
+export const TITLE_PAGES = 8; // the title page is among the first eight images
+const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: TITLEPAGE_CHECKER_VERSION });
+
+export function titlePageTask(item: { id: string; title: string; poet?: string; author?: string; pages: number }) {
+  const n = Math.min(TITLE_PAGES, item.pages);
+  return {
+    id: `titlepage/${item.id}`, section: "titlepage" as const, price: 3, item: item.id,
+    book: { title: item.title },
+    images: Array.from({ length: n }, (_, p) => `https://archive.org/download/${item.id}/page/n${p}_w1200.jpg`),
+    viewer: `https://archive.org/details/${item.id}/page/n0/mode/1up`,
+  };
+}
+
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const westernDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String(ARABIC_DIGITS.indexOf(d)));
+
+export function checkTitlePage(task: ReturnType<typeof titlePageTask>, sub: any) {
+  if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
+  const page = Number(sub.page);
+  if (!Number.isInteger(page) || page < 0 || page >= task.images.length) return reject(`"page" is the number of the image with the title page, 0 to ${task.images.length - 1}`);
+  const links: any[] = [];
+  for (const f of TITLE_FIELDS) {
+    const v = sub[f];
+    if (v == null || v === "") { if (f === "title") return reject('"title" is required: the book\'s title as the page prints it'); continue; }
+    if (typeof v !== "string") return reject(`"${f}" is text copied from the page`);
+    const words = matchKey(v).split(" ").filter(Boolean);
+    if (f === "year") {
+      const ns = (westernDigits(v).match(/\d{3,4}/g) ?? []).map(Number);
+      if (!ns.length) return reject('"year" must hold the printed year\'s number');
+      if (!ns.some((y) => (y >= 1100 && y <= 1345) || (y >= 1700 && y <= 1926))) return reject(`"year" ${v} cannot be this print's year (a Hijri year up to 1345, or 1700 to 1926)`);
+    } else {
+      if (!words.length) return reject(`"${f}" must be copied in Arabic letters, as printed`);
+      if (words.length > (f === "title" ? 40 : 25)) return reject(`"${f}" is too long: copy only that field`);
+    }
+    links.push({ id: "p" + page + "/" + f, yes: true, field: f, quote: { start: 0, end: v.length, text: v.trim() }, source: { title: "صورة صفحة العنوان", ref: `scan/${task.item}/n${String(page).padStart(4, "0")}` } });
+  }
+  return { verdict: "ACCEPTED" as const, checker: TITLEPAGE_CHECKER_VERSION, output: { unit: "scan/" + task.item, page, links } };
+}

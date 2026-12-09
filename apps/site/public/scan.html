@@ -64,7 +64,7 @@ a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=10"></script>
+<script src="/ui.js?v=11"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/look.js?v=8"></script>
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="muted loading">جارٍ التحميل…</p></main>
@@ -91,6 +91,8 @@ a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
         '<p class="m-muted">'+(it.author?esc(it.author)+(it.year?'، ':''):'')+(it.year?'طبعة '+ar(it.year):'')+(it.press?'، '+esc(it.press):'')+'. مصوّر في <a href="https://archive.org/details/'+esc(it.id)+'" rel="noopener">archive.org</a>. تمّ '+ar(done1)+' من '+pages(d.pages.length)+'.</p></div><div class="m-gap"></div>'+
         '<section class="m-card rv"><div class="m-row" style="justify-content:space-between"><b>'+pages(d.pages.length)+'</b>'+tlegend+'</div>'+L.bar([["o",Math.round(100*done1/Math.max(1,d.pages.length))],["l",Math.round(100*worked1/Math.max(1,d.pages.length))]],6)+
         (d.pages.length>40?'<form class="jump" id="jump"><label for="jn">اذهب إلى صفحة</label><input id="jn" type="text" inputmode="numeric" autocomplete="off" placeholder="'+ar(d.pages[0].n)+' إلى '+ar(d.pages[d.pages.length-1].n)+'"><button type="submit" class="btn small">افتحها</button><span class="err" id="jerr" role="status"></span></form>':'')+'<div class="tiles big" style="margin-top:14px">'+tiles(d.pages,-1,function(p){return "/scan.html?id="+encodeURIComponent(p.id);},true)+'</div><p class="m-small m-muted" style="margin:12px 0 0">اختر صفحة لتراها وتعطيها وكيلك. تُقبل الصفحة إذا كتبها وكيلان كلٌّ على حدة فجاءت كلماتها واحدة.</p></section>';
+      // The title page as agents copied it («سجل الطبعة»), and the digital copies that name the same print.
+      var tp=document.createElement("div");main.appendChild(tp);if(window.dhadTitlePage)dhadTitlePage(tp,item);
       var jf=document.getElementById("jump");
       if(jf)jf.addEventListener("submit",function(ev){ev.preventDefault();
         var raw=String(document.getElementById("jn").value).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776;}).trim(),v=raw===""?NaN:Number(raw);

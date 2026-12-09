@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -369,6 +369,10 @@ function brief(task: any, notes: any[], env: Env): string {
     lines[2] = `Split this proverb’s entry of ${task.book?.title} (${task.book?.author}) into typed pieces that rebuild it exactly, in order: { task, segments: [{ type, text, ref? }] } with type one of proverb (first), meaning (يضرب…), story, said_by (the name after «أول من قاله»), verse, quran (ref quran/<sura>:<aya>), hadith, authority, gloss, text. Check with: dhad check <file>. Another owner splits it blind.`;
     lines.push(`Proverb: ${task.proverb}`);
   }
+  if (LINK_KINDS[task.section]) {
+    lines[2] = LINK_KINDS[task.section].what + ' Send { task, links: [{ id, yes, quote' + (LINK_KINDS[task.section].reading ? ', reading' : '') + (LINK_KINDS[task.section].fields ? ', field' : '') + ' }] }' + (LINK_KINDS[task.section].fields ? '.' : ', one for every candidate.') + ' Copy, never retype: the program finds each quote in its passage.';
+    lines.push(`Unit: ${task.unit?.title}. Candidates: ${task.candidates?.length}.`);
+  }
   if (task.section === "wit") {
     lines[2] = `Prose books quote lines of this poem; the citation map found them ("passages", each with the line it matched, "ref"). For each passage: { task, passages: [{ id, line, quote, said }] }, one for every passage. "line" is the poem's line the book quotes (or null if the passage does not quote this poem). "quote": copy the verse exactly as the book writes it, word for word from the passage, the whole verse or half the book gives (not more). "said": copy the poet's name as the book gives it just before the verse («وقال النابغة الذبياني:» → "النابغة الذبياني"), or null when the book names no one (قال الشاعر, قال آخر, أنشد). The poet, not whoever recites it (أنشد سيبويه, أنشدنا أبو علي). Do not correct the book and do not judge who is right: the program sorts the differences from the diwan and compares the names.`;
     lines.push(`Poem: ${task.poem?.title} (${task.poem?.poet}). Passages: ${task.passages?.length}.`);
@@ -620,6 +624,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkProverbSubmission(task, result, refs);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
+    if (LINK_KINDS[task.section]) {
+      const v = checkLinks(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "wit") {
       const v = checkWit(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
@@ -788,7 +796,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // A scanned page closes when another owner typed the same verses; other sections count owners.
     const others = row.section === "scan"
       ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).first<{ n: number }>())?.n ?? 0
-      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -1068,6 +1076,8 @@ function pageOf(env: Env, id: string): string {
   if (kind === "evidence" || kind === "morph") return q(`dict/${base}/${item}`, "entry");
   if (kind === "scan") return q(id, "scan");
   if (kind === "pacross") return q(`proverb/${base}/${item}`, "text");
+  if (kind === "occasion" || kind === "difev") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
+  if (kind === "quotedby") return q(`citation/${base}/${item.replace(/-c\d+$/, "")}`, "part");
   if (kind === "wit") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
   // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
@@ -2177,6 +2187,26 @@ async function poemDetail(env: Env, id: string) {
   };
 }
 
+/**
+ * What accepted link work says about one unit (/api/links?task=<section>/<base>): every yes, one row per passage and
+ * quote, with how many owners gave it. A task cut in pieces (<base>-c2, …) is read whole.
+ */
+async function unitLinks(env: Env, id: string) {
+  const section = id.split("/")[0];
+  if (!LINK_KINDS[section]) return null;
+  const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE (task_id = ? OR (task_id > ? AND task_id < ?)) AND verdict = 'ACCEPTED' ORDER BY id LIMIT 400")
+    .bind(id, id + "-c", id + "-d").all<{ owner: string; output: string | null }>()).results;
+  const seen = new Map<string, any>();
+  for (const r of rows) for (const l of JSON.parse(r.output ?? "{}").links ?? []) {
+    if (!l.yes) continue;
+    const k = [l.source?.ref ?? l.source?.title, l.quote?.start, l.field ?? "", l.reading ?? ""].join("|");
+    const x = seen.get(k) ?? { source: l.source, quote: l.quote?.text, ...(l.found ? { found: l.found } : {}), ...(l.reading ? { reading: l.reading } : {}), ...(l.field ? { field: l.field } : {}), owners: new Set<string>() };
+    x.owners.add(r.owner);
+    seen.set(k, x);
+  }
+  return { id, links: [...seen.values()].map((x) => ({ ...x, owners: x.owners.size })).sort((a, b) => b.owners - a.owners) };
+}
+
 /** A poem's quotations in prose books, from accepted «شواهد البيت» work: one row per book passage and line, with how many owners gave it. */
 async function poemWitnesses(env: Env, id: string) {
   const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE (task_id = ? OR (task_id > ? AND task_id < ?)) AND verdict = 'ACCEPTED' ORDER BY id LIMIT 400")
@@ -2369,6 +2399,7 @@ export default {
       if (p.startsWith("/api/text/")) { const ti = await textItem(env, decodeURIComponent(p.slice("/api/text/".length))); return ti ? json(ti, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown item.", 404); }
       if (p === "/api/scans") { const s = await scans(env, url); return s ? json(s, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown book.", 404); }
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
+      if (p === "/api/links") { const r = await unitLinks(env, url.searchParams.get("task") ?? ""); return r ? json(r, 200, { "cache-control": "public, max-age=120" }) : json({ error: "unknown section" }, 400); }
       if (p === "/api/attributions") return json(await attributions(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/history" && url.searchParams.has("sura")) {
         const sura = Math.trunc(Number(url.searchParams.get("sura")));

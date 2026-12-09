@@ -2,10 +2,34 @@
  "about": "Task files kept in GitHub releases; node tools/data-files.ts fetch downloads them.",
  "files": [
   {
+   "path": "data/across/difev-tasks.json",
+   "bytes": 18554045,
+   "sha256": "edb197afceecd5a0019b3135a666d4cf310d7577fa649dcded0eff3f7b65a33a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/edb197afceec-difev-tasks.json.gz"
+  },
+  {
+   "path": "data/across/occasion-tasks.json",
+   "bytes": 6409451,
+   "sha256": "2857858b39567b89a48fd85085692883c13f8d5883f6f2aa247b3ef6bf02c37c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2857858b3956-occasion-tasks.json.gz"
+  },
+  {
    "path": "data/across/pacross-tasks.json",
    "bytes": 1479977,
    "sha256": "e28f6715fe099e66a95aebe0aa89fa5f2e1b9cd6a976392deb893f824241f097",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e28f6715fe09-pacross-tasks.json.gz"
+  },
+  {
+   "path": "data/across/quotedby-tasks.json",
+   "bytes": 3163134,
+   "sha256": "84960b87220f812f33b15e533b0a5338b635fe5f798b722f2a46223a9d98a102",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/84960b87220f-quotedby-tasks.json.gz"
+  },
+  {
+   "path": "data/across/record-tasks.json",
+   "bytes": 1216433,
+   "sha256": "1069364fd2d78d2ceca445ee021797d04c2ce5d82dba7eedd0e24a31fd75c654",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1069364fd2d7-record-tasks.json.gz"
   },
   {
    "path": "data/across/wit-tasks.json",

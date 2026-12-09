@@ -1,0 +1,116 @@
+// The link engine: one checker for every kind whose answer is "this passage of a book we hold says X about this
+// unit", quoted word for word. A task is a unit (a poem, a book part, a narration, a word, an edition) with the
+// passages the program found for it ("candidates"). For each candidate the agent says yes or no and, for yes,
+// copies the words that show it. The program checks the copy is in the passage, where the kind says it must stand,
+// and the kind's own condition. Agents find and quote; they never judge, rank or grade.
+//
+// Kinds (LINK_KINDS): occasion (مناسبة القصيدة), quotedby (من ينقل عن الكتاب), difev (دليل الاختلاف), record
+// (سجل الطبعة); more join by adding a rule.
+
+import { matchKey } from "./normalize.ts";
+import { findQuote } from "./across.ts";
+
+export const LINK_CHECKER_VERSION = "links-0.1.0";
+const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: LINK_CHECKER_VERSION });
+const keyWords = (s: string) => matchKey(s).split(" ").filter(Boolean);
+
+export interface LinkCandidate {
+  id: string;
+  source: { title: string; author?: string; ref?: string };  // ref: the site's id of the passage (a book part…)
+  text: string;
+  at?: [number, number];        // what the program found in the passage (the verse, the shared run…)
+  readings?: Record<string, string>; // difev: each reading's words, e.g. { a: "…", b: "…" }
+  labels?: Record<string, string>;   // difev: which print reads each way
+}
+export interface LinkTask {
+  id: string;
+  section: string;
+  unit: { id: string; title: string };
+  candidates: LinkCandidate[];
+}
+export interface LinkAnswer { id: string; yes: boolean; quote?: string; reading?: string; field?: string }
+export interface LinkSubmission { task: string; links: LinkAnswer[] }
+
+export interface LinkRule {
+  min: number;                  // words in the quote
+  max: number;
+  /** where the quote stands against `at`: on it, outside it (a story is not the verse), or before it (within n chars) */
+  place?: { on: true } | { outside: true; within: number } | { before: number };
+  reading?: boolean;            // difev: the answer names the reading the quote holds
+  fields?: string[];            // record: each yes names one field (editor, publisher…)
+  price: number;
+  what: string;                 // the brief's task line
+}
+
+export const LINK_KINDS: Record<string, LinkRule> = {
+  occasion: {
+    min: 8, max: 160, place: { outside: true, within: 900 }, price: 4,
+    what: "Books quote this poem; each candidate is a passage around a quotation of it. Say yes when the passage tells why or when the poem was said (its occasion: who it was for, what happened). For yes, copy the story's words that tell it, word for word from the passage, not the verse itself (8 to 160 words). Say no when the passage only quotes the verse, explains it or judges it.",
+  },
+  quotedby: {
+    min: 2, max: 20, place: { before: 400 }, price: 3,
+    what: "A later book has a passage that shares a long run of words with this part (\"at\" in each candidate). Say yes when the later book says it takes the words from this book or its author (قال الجاحظ، ذكر صاحب البيان، في كتاب البيان…). For yes, copy those naming words, word for word, as they stand before the shared run (2 to 20 words). Say no when it names someone else or no one.",
+  },
+  difev: {
+    min: 3, max: 60, place: { on: true }, reading: true, price: 3,
+    what: "Two prints differ in a word here; \"readings\" gives each print's words. Each candidate is a passage of another book that quotes the same text. Say yes when it quotes it, give \"reading\" (the key of the reading its words agree with), and copy the quoted words, word for word (3 to 60). Say no when it is another text. Never say which reading is right.",
+  },
+  record: {
+    min: 1, max: 20, fields: ["editor", "publisher", "place", "year", "title"], price: 2,
+    what: "Each candidate is the opening of a digital copy of the book, with its catalogue line and title page as the file has them. For each field the text gives, answer yes with \"field\" (editor, publisher, place, year or title) and copy its words exactly. One answer per field per candidate; leave out what the text does not give. Copy, never infer.",
+  },
+};
+
+/** The words of a reading stand in the quote (letters folded; vowels ignored). */
+const holds = (quote: string, words: string) => {
+  const q = " " + keyWords(quote).join(" ") + " ", w = keyWords(words).join(" ");
+  return !!w && q.includes(" " + w + " ");
+};
+
+export function checkLinks(task: LinkTask, sub: LinkSubmission) {
+  const rule = LINK_KINDS[task.section];
+  if (!rule) return reject(`no link rule for section ${task.section}`);
+  if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
+  if (!Array.isArray(sub.links)) return reject("Send { task, links: [{ id, yes, quote? }] }, one for each candidate.");
+  const byId = new Map(task.candidates.map((c) => [c.id, c]));
+  const seen = new Set<string>(), out: any[] = [];
+  for (const a of sub.links) {
+    const c = byId.get(String(a?.id));
+    if (!c) return reject(`«${a?.id}» is not one of this task's candidates`);
+    const tag = rule.fields ? `${c.id}/${a.field}` : c.id;
+    if (seen.has(tag)) return reject(`${tag} is answered twice`);
+    seen.add(tag); seen.add(c.id);
+    if (typeof a.yes !== "boolean") return reject(`${c.id}: say "yes": true or false`);
+    if (!a.yes) { if (rule.fields) return reject(`${c.id}: leave out a field the text does not give, instead of "yes": false`); out.push({ id: c.id, yes: false }); continue; }
+    if (rule.fields && !rule.fields.includes(String(a.field))) return reject(`${c.id}: "field" must be one of ${rule.fields.join(", ")}`);
+    const quote = String(a.quote ?? "");
+    const n = keyWords(quote).length;
+    if (n < rule.min || n > rule.max) return reject(`${c.id}: "quote" must be ${rule.min} to ${rule.max} words, copied from the passage (it has ${n})`);
+    const q = findQuote(c.text, quote, c.at?.[0]);
+    if (!q) return reject(`${c.id}: "quote" is not word for word in the passage; copy it from the passage`);
+    if (rule.place && c.at) {
+      const [s, e] = c.at;
+      if ("on" in rule.place && (q.end <= s || q.start >= e)) return reject(`${c.id}: the quote must be the text the program found there (around «${c.text.slice(s, e).slice(0, 40)}»)`);
+      if ("outside" in rule.place) {
+        if (q.start < e && q.end > s) return reject(`${c.id}: quote the story, not the verse`);
+        if (q.end < s - rule.place.within || q.start > e + rule.place.within) return reject(`${c.id}: the story must stand by the verse`);
+      }
+      if ("before" in rule.place && (q.end > s || s - q.end > rule.place.before)) return reject(`${c.id}: the naming words must stand just before the shared words (within ${rule.place.before} characters)`);
+    }
+    let reading: string | undefined;
+    if (rule.reading) {
+      const rs = c.readings ?? {};
+      reading = String(a.reading ?? "");
+      if (!(reading in rs)) return reject(`${c.id}: "reading" must be one of ${Object.keys(rs).join(", ")}`);
+      if (!holds(quote, rs[reading])) return reject(`${c.id}: the quote does not hold reading ${reading}'s words («${rs[reading]}»)`);
+      for (const [k, w] of Object.entries(rs)) if (k !== reading && holds(quote, w) && !holds(w, rs[reading])) return reject(`${c.id}: the quote holds reading ${k}'s words, not ${reading}'s`);
+    }
+    // A name before shared words: the words it names come too, for showing (at most 400 characters).
+    const found = rule.place && "before" in rule.place && c.at ? c.text.slice(c.at[0], Math.min(c.at[1], c.at[0] + 400)) : undefined;
+    out.push({ id: c.id, yes: true, quote: { start: q.start, end: q.end, text: c.text.slice(q.start, q.end) }, source: c.source, ...(found ? { found } : {}), ...(reading ? { reading, ...(c.labels?.[reading] ? { label: c.labels[reading] } : {}) } : {}), ...(rule.fields ? { field: a.field } : {}) });
+  }
+  const missing = [...byId.keys()].filter((id) => !seen.has(id));
+  if (rule.fields && !out.length) return reject("give at least one field the text holds");
+  if (missing.length && !rule.fields) return reject(`answer every candidate; missing: ${missing.join(", ")}`);
+  return { verdict: "ACCEPTED" as const, checker: LINK_CHECKER_VERSION, output: { unit: task.unit.id, links: out } };
+}

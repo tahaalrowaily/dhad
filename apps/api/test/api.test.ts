@@ -824,3 +824,24 @@ test("a verse in the books: two owners copy its wording and the name the book gi
   const p = await (await call("/api/poem/" + encodeURIComponent("meter/example-02"))).json() as any;
   assert.deepEqual(p.witnesses.map((w: any) => [w.line, w.book, w.diff, w.poet, w.owners]), [[1, "العمدة", ["same"], "same", 2]]);
 });
+
+test("link engine: the occasion of a poem, quoted by two owners, is listed for the poem", async () => {
+  const story = "وكان سبب هذه القصيدة أن النعمان بن المنذر غضب عليه فهرب إلى ملوك غسان ثم اعتذر إليه فقال";
+  const text = story + " : # قفا نبك من ذكرى حبيب ومنزل %~% بسقط اللوى بين الدخول فحومل # وهذا حسن";
+  const id = "occasion/example-02";
+  const task = { id, section: "occasion", unit: { id: "meter/example-02", title: "المعلقة" },
+    candidates: [{ id: "c1", source: { title: "الأغاني", ref: "citation/aghani/part010" }, text, at: [text.indexOf("قفا"), text.indexOf("فحومل") + 5] }] };
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'occasion', ?, 4, 'test')").run(id, JSON.stringify(task));
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const quote = "أن النعمان بن المنذر غضب عليه فهرب إلى ملوك غسان";
+  for (const [i, tok] of ["good-token", "other-token"].entries()) {
+    const n = await (await as(tok)("/api/desk/next?section=occasion&task=" + encodeURIComponent(id))).json() as any;
+    if (i === 0) assert.match(n.brief, /occasion/);
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, links: [{ id: "c1", yes: true, quote }] } }) })).json() as any;
+    assert.equal(s.verdict, "ACCEPTED", s.reason);
+  }
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "done");
+  const l = await (await call("/api/links?task=" + encodeURIComponent(id))).json() as any;
+  assert.deepEqual(l.links.map((x: any) => [x.source.title, x.quote, x.owners]), [["الأغاني", quote, 2]]);
+  assert.equal((await call("/api/links?task=nope/x")).status, 400);
+});

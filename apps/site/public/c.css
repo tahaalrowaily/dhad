@@ -643,3 +643,7 @@ footer.site{margin-top:64px}
   .cv-l.l-meter .scan .sh{justify-content:flex-start;gap:12px;flex-wrap:wrap}
   .cv-l.l-meter .scan .sh:last-child{grid-column:auto}
 }
+
+/* Quoted passages from other books (dhadLinks): book, quote, agreement. No rule or pattern under the text. */
+.lks .lk+.lk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.lk-h{margin:0}.lks blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.06rem;line-height:1.95}.lk-more{margin-top:12px}.lk-more>summary{cursor:pointer;color:var(--lapis);font-weight:500}.lk-more>.lk:first-of-type{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.lk-fold>summary{cursor:pointer;margin:0}.lk-fold[open]>summary{margin-bottom:10px}

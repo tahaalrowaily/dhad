@@ -101,8 +101,14 @@
   var others = function (n) { return n === 1 ? "بمصدر آخر" : n === 2 ? "بمصدرين آخرين" : n <= 10 ? "ب" + ar(n) + " مصادر أخرى" : "ب" + ar(n) + " مصدراً آخر"; };
   var work = function (box, kind, key) {
     if (!box) return Promise.resolve(false);
-    return get(dir(kind, key) + "index.json").then(function (A) {
+    return Promise.all([get(dir(kind, key) + "index.json"), get("/data/agreement/copying.json")]).then(function (both) {
+      var A = both[0], C = (both[1] || {})[kind + "-" + key] || [];
       if (!A || !A.sources || !A.sources.length) return false;
+      // «من نسخ عن من» (tools/copying.ts): two copies that differ from our text in the same words, the same way.
+      var lin = {}; A.sources.forEach(function (s) { lin[s.id] = s.lineage || s.id; });
+      var copied = C.filter(function (p) { return lin[p.a] !== lin[p.b]; }).map(function (p) {
+        return '<p class="vs-note">' + I("fork") + " <b>" + esc(label(p.la)) + "</b> و<b>" + esc(label(p.lb)) + "</b> تخالفان النص المعتمد في المواضع نفسها وبالكلمات نفسها (" + ar(p.same) + " من أصل " + ar(p.of) + ")، فهما على الأرجح من طبعة واحدة.</p>";
+      }).join("");
       var t = A.counts, all = t.units || 1, N = NOUN[kind] || NOUN.text, L = window.dhadL;
       var pc = function (v) { return Math.round(v / all * 1000) / 10; };
       var rows = groups(A.sources).map(function (g) {
@@ -114,7 +120,7 @@
       }).join("");
       box.innerHTML = head() +
         '<p class="vs-lead">قابل البرنامج ' + count(t.units, N) + " " + others(groups(A.sources).length) + "، كلمة بكلمة" +
-        (A.sources.length > 1 && t.all ? "؛ يتفق نص " + count(t.all, N) + " مع كل المصادر حرفاً بحرف" : "") + ".</p>" + rows +
+        (A.sources.length > 1 && t.all ? "؛ يتفق نص " + count(t.all, N) + " مع كل المصادر حرفاً بحرف" : "") + ".</p>" + rows + copied +
         '<p class="vs-note">كل اختلاف تراه في صفحة موضعه. ' + NOTE.replace(/^<p class="vs-note">|<\/p>$/g, "") + "</p>";
       box.hidden = false;
       if (window.dhadLook) dhadLook(box);

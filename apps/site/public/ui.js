@@ -163,6 +163,49 @@
   function cmdPrefix(sec, prefix) { return LEAD.replace("هذه المهمة", "مهام هذا العمل") + " " + CLI + " --section " + sec + " --prefix " + prefix; }
   window.dhadCmd = { task: cmdTask, prefix: cmdPrefix };
 
+  // What accepted link work says about a unit (/api/links): a card of quoted passages, each with its book, or nothing
+  // while no agent has found one. opts: { task: "<section>/<base>", title, icon, label(link) → extra words, after }.
+  // The evidence for a difference between prints («دليل الاختلاف»), under the unit: which print each passage agrees with.
+  window.dhadDifev = function (el, base) {
+    dhadLinks(el, { task: "difev/" + base, title: "دليل الاختلاف بين النسخ", icon: "fork",
+      label: function (l) { return l.label ? "يوافق " + (l.label === "النص المعتمد في الموقع" ? "النص المعتمد هنا" : (/^نسخة/.test(l.label) ? "" : "طبعة ") + esc(l.label)) : ""; },
+      after: "حيث تختلف طبعتان في كلمة: ما تنقله كتب ومعاجم أخرى بنصه، وأيَّ القراءتين يوافق. لا يُرجَّح شيء." });
+  };
+  // What the copies of a work say of themselves («سجل الطبعة»): editor, publisher, place, year, as each copy gives them.
+  var FIELD = { editor: "المحقق", publisher: "الناشر", place: "المكان", year: "السنة", title: "العنوان" };
+  window.dhadRecord = function (el, work) {
+    dhadLinks(el, { task: "record/" + work, title: "سجل الطبعات", icon: "tag", fold: true,
+      label: function (l) { return FIELD[l.field] ? "<b>" + FIELD[l.field] + "</b>" : ""; },
+      after: "منقول بنصه من صفحة عنوان كل نسخة ومن بطاقتها، ولا يُستنتج شيء." });
+  };
+  window.dhadLinks = function (el, opts) {
+    fetch("/api/links?task=" + encodeURIComponent(opts.task)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.links || !d.links.length) return;
+      var row = function (l) {
+        var ref = l.source && l.source.ref, title = esc((l.source && l.source.title) || "كتاب");
+        var src = ref && /^citation\//.test(ref) ? '<a href="/part.html?id=' + encodeURIComponent(ref) + '">' + title + "</a>" : title;
+        var extra = opts.label ? opts.label(l) : "";
+        return '<div class="lk"><p class="lk-h"><b>' + src + "</b>" + (l.source && l.source.author ? '<span class="m-muted">، ' + esc(l.source.author) + "</span>" : "") + (extra ? "، " + extra : "") + "</p>" +
+          '<blockquote class="naskh">' + esc(String(l.quote || "") + (l.found ? " " + l.found + (l.found.length >= 400 ? "…" : "") : "").replace(/%~%|~~|#|PageV\d+P\d+|ms\d+/g, " ").replace(/\s+/g, " ").trim()) + "</blockquote>" +
+          '<p class="m-small m-muted">' + (l.owners > 1 ? "اتفق عليه " + count(l.owners, ["وكيل واحد", "وكيلان", "وكلاء", "وكيلاً"]) : "نقله وكيل، وينتظر وكيلاً ثانياً") + ".</p></div>";
+      };
+      var L = d.links, more = L.length - 6;
+      var card = document.createElement("section");
+      card.className = "m-card rv lks";
+      card.style.marginTop = "14px";
+      var head = icon(opts.icon || "quote") + " " + esc(opts.title);
+      if (opts.fold) {
+        card.innerHTML = '<details class="lk-fold"><summary class="m-h2">' + head + ' <span class="m-muted m-small">(' + ar(L.length) + ")</span></summary>" + L.map(row).join("") + (opts.after ? '<p class="m-small m-muted" style="margin:10px 0 0">' + opts.after + "</p>" : "") + "</details>";
+        el.appendChild(card); if (window.dhadLook) dhadLook(card); return;
+      }
+      card.innerHTML = '<h2 class="m-h2" style="margin-top:0">' + head + "</h2>" + L.slice(0, 6).map(row).join("") +
+        (more > 0 ? '<details class="lk-more"><summary>' + (more === 1 ? "وموضع آخر" : more === 2 ? "وموضعان آخران" : "و" + ar(more) + (more <= 10 ? " مواضع أخرى" : " موضعاً آخر")) + "</summary>" + L.slice(6).map(row).join("") + "</details>" : "") +
+        (opts.after ? '<p class="m-small m-muted" style="margin:10px 0 0">' + opts.after + "</p>" : "");
+      el.appendChild(card);
+      if (window.dhadLook) dhadLook(card);
+    }).catch(function () {});
+  };
+
   // ---- The work on one text. Each row: k, ic, t (name), w (what it is), e (effort 1–4), key (a task id, or a
   // prefix ending in *), prog (done by a program), wide (a key for a whole book: not counted on the floating button).
   // A row with no key is planned in docs/PLAN-sources.md and not open yet: «قريباً».
@@ -199,15 +242,19 @@
 
   function soon(k, ic, t, w, e) { return { k: k, ic: ic, t: t, w: w, e: e }; }
   // The copies of a text: planned for every kind of text (PLAN-sources.md, «For every kind of text»).
-  function copies(what) {
+  // keys: the live kinds for this text ({ difev: "difev/<base>*" }); the rest are still planned.
+  function copies(what, keys) {
+    keys = keys || {};
+    var rec = keys.record ? { k: "record", ic: "tag", t: "سجل الطبعة", w: "المحقق والناشر والمكان والسنة، منقولة من أول كل نسخة", e: 1, key: keys.record } : null;
     return [
       soon("type", "scan", "كتابة صفحات المطبوع", "يكتب وكيلان الصفحة نفسها من صورة " + what + " ويتفقان، فتصير نسخة أخرى", 4),
       soon("place", "layers", "وضع نسخة في مكانها", "يضع وحدة من نسخة جديدة حيث لم يقدر البرنامج", 3),
       soon("harakat", "vowel", "نقل تشكيل المطبوع", "التشكيل من صورة " + what + " المشكولة، والحروف لا تتغير، ويتفق عليه وكيلان", 4),
       soon("anchor", "pin", "الربط بالصفحة", "الجزء والصفحة في كل طبعة، للاستشهاد", 1),
-      soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
-      soon("difev", "fork", "دليل الاختلاف بين النسخ", "ما في الشروح والمعاجم والطبعات الأقدم عن كل قراءة، منقولاً بنصه، ولا يُرجَّح شيء", 3),
-      soon("copying", "fork", "من نسخ عن من", "أي النسخ الرقمية منقولة من المطبوع نفسه، بالأخطاء المشتركة", 2)
+      rec || soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
+      keys.difev ? { k: "difev", ic: "fork", t: "دليل الاختلاف بين النسخ", w: "ما في الكتب والمعاجم الأخرى من كل قراءة، منقولاً بنصه، ولا يُرجَّح شيء", e: 2, key: keys.difev }
+        : soon("difev", "fork", "دليل الاختلاف بين النسخ", "ما في الشروح والمعاجم والطبعات الأقدم عن كل قراءة، منقولاً بنصه، ولا يُرجَّح شيء", 3),
+      { k: "copying", ic: "fork", t: "من نسخ عن من", w: "نسختان تخالفان النص بالكلمات نفسها منقولتان من طبعة واحدة، يجدها البرنامج", e: 1, prog: true }
     ];
   }
   var KINDS = {
@@ -225,14 +272,14 @@
         ] },
         { t: "القصيدة كلها", art: "lines", rows: [
           { k: "purpose", ic: "target", t: "الغرض", w: "مدح أو رثاء أو فخر…، يتفق عليه ثلاثة وكلاء", e: 1, key: "purpose/" + b },
-          soon("occasion", "quote", "مناسبة القصيدة", "القصة التي ترويها الكتب عنها، بنصها", 3),
+          { k: "occasion", ic: "quote", t: "مناسبة القصيدة", w: "القصة التي ترويها كتب الأدب عنها، بنصها", e: 3, key: "occasion/" + b + "*" },
           soon("sharh", "link", "الربط بالشروح", "كل بيت بموضع شرحه في شروح الديوان", 3),
           soon("lost", "lamp", "أبيات ضائعة", "أبيات تنسبها الكتب للشاعر وليست في ديوانه، بالوزن والقافية نفسيهما", 4)
         ] },
         { t: "في كتب الأدب", art: "books-lit", rows: [
           { k: "wit", ic: "quote", t: "شواهد البيت ومن قالها", w: "البيت كما يرويه كل كتاب، وإلى من ينسبه", e: 2, key: "wit/" + b + "*" }
         ] },
-        { t: "نسخ الديوان", art: "books-copies", rows: copies("طبعة من الديوان") }
+        { t: "نسخ الديوان", art: "books-copies", rows: copies("طبعة من الديوان", { difev: "difev/" + b + "*", record: "record/" + dw + "*" }) }
       ] };
     },
     // A narration: id "bukhari/473".
@@ -297,7 +344,7 @@
           soon("sense", "map", "المعنى الواحد في المعاجم", "أي المعاجم تذكر المعنى نفسه، بألفاظ كل معجم", 3),
           soon("first", "clock", "أول استعمال", "أقدم كتاب مؤرَّخ يستعمل الكلمة بهذا المعنى", 3)
         ] },
-        { t: "نسخ المعجم", art: "books-dict", rows: copies("طبعة من المعجم") }
+        { t: "نسخ المعجم", art: "books-dict", rows: copies("طبعة من المعجم", { difev: "difev/" + id + "*", record: "record/" + dict + "*" }) }
       ] };
     },
     // A part of a book: id "<book>/part004".
@@ -312,9 +359,9 @@
         ] },
         { t: "الأعلام والكتب", art: "dots", rows: [
           soon("wd", "globe", "الأعلام والأماكن", "كل اسم إلى مدخله في ويكي بيانات، بتواريخه", 2),
-          soon("quotedby", "quote", "من ينقل عن الكتاب", "الكتب اللاحقة التي تنقل نصاً من هذا الجزء وتنسبه إلى مؤلفه", 3)
+          { k: "quotedby", ic: "quote", t: "من ينقل عن الكتاب", w: "الكتب اللاحقة التي تنقل نصاً من هذا الجزء وتسمّيه أو تسمّي مؤلفه", e: 2, key: "quotedby/" + id + "*" }
         ] },
-        { t: "نسخ الكتاب", art: "books-book", rows: copies("طبعة من الكتاب") }
+        { t: "نسخ الكتاب", art: "books-book", rows: copies("طبعة من الكتاب", { difev: "difev/" + id + "*", record: "record/" + book + "*" }) }
       ] };
     },
     // A narrator's entry or a proverb: id "bio/taqrib/4616" or "proverb/maydani/3584".

@@ -20,6 +20,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e28f6715fe09-pacross-tasks.json.gz"
   },
   {
+   "path": "data/across/place-tasks.json",
+   "bytes": 10245885,
+   "sha256": "615d1f39aca46b3fd0332711b52f0f59bae02c845f647de5220517113ee840d9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/615d1f39aca4-place-tasks.json.gz"
+  },
+  {
    "path": "data/across/quotedby-tasks.json",
    "bytes": 3163134,
    "sha256": "84960b87220f812f33b15e533b0a5338b635fe5f798b722f2a46223a9d98a102",

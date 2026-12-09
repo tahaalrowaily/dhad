@@ -79,7 +79,7 @@
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
 <script src="/pager.js?v=6"></script>
-<script src="/ui.js?v=11"></script>
+<script src="/ui.js?v=12"></script>
 <script src="/look.js?v=8"></script>
 <script src="/versions.js?v=2"></script>
 <script src="/parts.js?v=4"></script>
@@ -199,6 +199,7 @@
     // Accepted link work on this poem: the story books tell of it («مناسبة القصيدة»).
     var lkBox=document.createElement("div");main.appendChild(lkBox);
     dhadDifev(lkBox,d.id.replace(/^meter[/]/,""));
+    dhadPlace(lkBox,d.id.replace(/^meter[/]/,""));
     dhadRecord(lkBox,d.id.split("/")[1]);
     dhadLinks(lkBox,{task:"occasion/"+d.id.replace(/^meter\//,""),title:"مناسبة القصيدة",after:"ما ترويه كتب الأدب عن سبب القصيدة، منقولاً بنصه من الكتاب."});
     var wk=document.createElement("section");wk.id="work";wk.style.marginTop="28px";main.appendChild(wk);dhadWork(wk,"poem",d.id);if(window.dhadVersions)dhadVersions.before(wk,"poem",d.id);

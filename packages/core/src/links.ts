@@ -5,7 +5,7 @@
 // and the kind's own condition. Agents find and quote; they never judge, rank or grade.
 //
 // Kinds (LINK_KINDS): occasion (مناسبة القصيدة), quotedby (من ينقل عن الكتاب), difev (دليل الاختلاف), record
-// (سجل الطبعة); more join by adding a rule.
+// (سجل الطبعة), place (وضع نسخة في مكانها); more join by adding a rule.
 
 import { matchKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
@@ -25,7 +25,7 @@ export interface LinkCandidate {
 export interface LinkTask {
   id: string;
   section: string;
-  unit: { id: string; title: string };
+  unit: { id: string; title: string; text?: string };
   candidates: LinkCandidate[];
 }
 export interface LinkAnswer { id: string; yes: boolean; quote?: string; reading?: string; field?: string }
@@ -38,6 +38,7 @@ export interface LinkRule {
   place?: { on: true } | { outside: true; within: number } | { before: number };
   reading?: boolean;            // difev: the answer names the reading the quote holds
   fields?: string[];            // record: each yes names one field (editor, publisher…)
+  like?: number;                // place: the quote holds at least this share of the unit's own words, and is not much longer
   price: number;
   what: string;                 // the brief's task line
 }
@@ -54,6 +55,10 @@ export const LINK_KINDS: Record<string, LinkRule> = {
   difev: {
     min: 3, max: 60, place: { on: true }, reading: true, price: 3,
     what: "Two prints differ in a word here; \"readings\" gives each print's words. Each candidate is a passage of another book that quotes the same text. Say yes when it quotes it, give \"reading\" (the key of the reading its words agree with), and copy the quoted words, word for word (3 to 60). Say no when it is another text. Never say which reading is right.",
+  },
+  place: {
+    min: 5, max: 600, like: 0.6, price: 3,
+    what: "This unit of ours (\"unit.text\") was not found by the program in another copy of the work. Each candidate is the pages of that copy where it should stand (between the units found before and after it). Say yes when the unit is there, and copy it as that copy has it, word for word, from its first word to its last (spelling and wording may differ from ours). Say no when it is not on those pages.",
   },
   record: {
     min: 1, max: 20, fields: ["editor", "publisher", "place", "year", "title"], price: 2,
@@ -96,6 +101,13 @@ export function checkLinks(task: LinkTask, sub: LinkSubmission) {
         if (q.end < s - rule.place.within || q.start > e + rule.place.within) return reject(`${c.id}: the story must stand by the verse`);
       }
       if ("before" in rule.place && (q.end > s || s - q.end > rule.place.before)) return reject(`${c.id}: the naming words must stand just before the shared words (within ${rule.place.before} characters)`);
+    }
+    if (rule.like && task.unit.text) {
+      // The copy is this unit: most of its words, about its length.
+      const mine = keyWords(task.unit.text), theirs = new Set(keyWords(quote));
+      const share = mine.filter((w) => theirs.has(w)).length / Math.max(1, mine.length);
+      if (share < rule.like) return reject(`${c.id}: the quote has ${Math.round(share * 100)}% of the unit's words; it must be the unit itself (at least ${Math.round(rule.like * 100)}%)`);
+      if (n > mine.length * 1.6 + 5) return reject(`${c.id}: the quote runs on past the unit (${n} words for ${mine.length}); copy the unit only`);
     }
     let reading: string | undefined;
     if (rule.reading) {

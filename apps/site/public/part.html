@@ -95,7 +95,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=11"></script>
+<script src="/ui.js?v=12"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/layers.js?v=2"></script>
 <script src="/look.js?v=8"></script>
@@ -287,7 +287,7 @@ body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
     function todo(x){return x&&x.task&&x.status!=="done"?[x.task]:[];}
     function keyOf(layer,M){var seen={};((LY[layer]||{}).marks||[]).forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
     // Later books that take words from this part and name it («من ينقل عن الكتاب»), from accepted link work.
-    if(!document.getElementById("qby")){var qb=document.createElement("div");qb.id="qby";document.querySelector("main").appendChild(qb);dhadDifev(qb,id.replace(/^citation[/]/,""));dhadRecord(qb,id.replace(/^citation[/]/,"").split("/")[0]);dhadLinks(qb,{task:"quotedby/"+id.replace(/^citation[/]/,""),title:"من ينقل عن هذا الجزء",icon:"book",after:"كتب لاحقة تنقل كلاماً من هذا الجزء وتسمّيه أو تسمّي مؤلفه، والمنقول هنا ما قبل النص من تسميتها."});}
+    if(!document.getElementById("qby")){var qb=document.createElement("div");qb.id="qby";document.querySelector("main").appendChild(qb);dhadDifev(qb,id.replace(/^citation[/]/,""));dhadPlace(qb,id.replace(/^citation[/]/,""));dhadRecord(qb,id.replace(/^citation[/]/,"").split("/")[0]);dhadLinks(qb,{task:"quotedby/"+id.replace(/^citation[/]/,""),title:"من ينقل عن هذا الجزء",icon:"book",after:"كتب لاحقة تنقل كلاماً من هذا الجزء وتسمّيه أو تسمّي مؤلفه، والمنقول هنا ما قبل النص من تسميتها."});}
     if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";document.querySelector("main").appendChild(wk);dhadWork(wk,"part",id);if(window.dhadVersions)dhadVersions.before(wk,"part",id);}
     dhadLayers(document.getElementById("layers"),[
       {k:"quotes",name:"الاقتباسات",n:found.length,on:true,tasks:d.status!=="done"?[id]:[]},

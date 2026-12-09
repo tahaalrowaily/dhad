@@ -49,7 +49,7 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=11"></script>
+<script src="/ui.js?v=12"></script>
 <script src="/look.js?v=8"></script>
 <script src="/versions.js?v=2"></script>
 <script src="/pager.js?v=6"></script>
@@ -148,6 +148,11 @@
         '<dt>روى له</dt><dd>'+((rd.books||[]).map(function(b){return esc(BOOKS[b]||b);}).join("، ")||'—')+'</dd></dl>'+
         '<p class="m-small m-muted" style="margin:10px 0 0">الطبقة والوفاة والرموز يقرؤها البرنامج من الترجمة بقاعدة ابن حجر'+(res?'، والاسم والكنية والنسبة استخرجها: '+by():'، والباقي ينتظر وكيلاً')+'.</p></section>';
     }else html+='<section class="m-card readable">'+esc(t.text)+'</section>';
+    // «ويكي بيانات»: the Wikidata item owners linked him to, with its dates.
+    if(d.section==="bio"&&d.wikidata&&d.wikidata.length){
+      var w=d.wikidata[0];
+      html+='<p class="m-small" style="margin-top:10px">'+dhadIcon("globe")+' في ويكي بيانات: <a href="https://www.wikidata.org/wiki/'+encodeURIComponent(w.item)+'" rel="noopener">'+esc(w.label||w.item)+'</a>'+(w.died_ah!=null?' (ت نحو '+ar(w.died_ah)+' هـ)':'')+'، '+(w.owners>1?'اتفق عليه '+(w.owners===2?'وكيلان':ar(w.owners)+(w.owners<=10?' وكلاء':' وكيلاً')):'ربطه وكيل وينتظر ثانياً')+'.</p>';
+    }
     // «روى عن» and «روى عنه»: the men next to him in the hadith chains, where three owners gave the same link.
     if(d.section==="bio"&&d.chains){
       var COL={bukhari:"البخاري",muslim:"مسلم",abudawud:"أبو داود",tirmidhi:"الترمذي",nasai:"النسائي",ibnmajah:"ابن ماجه",malik:"الموطأ",ahmad:"أحمد"};
@@ -165,7 +170,7 @@
     if(window.dhadLook)dhadLook(main);
     if(!document.querySelector(".rtools"))document.body.insertAdjacentHTML("beforeend",L.rtools(false));
     if(window.dhadLook)dhadLook(document.body.lastElementChild);
-    if(/^proverb[/]/.test(id)){var dv=document.createElement("div");document.querySelector("main").appendChild(dv);dhadDifev(dv,id.replace(/^proverb[/]/,""));}
+    if(/^proverb[/]/.test(id)){var dv=document.createElement("div");document.querySelector("main").appendChild(dv);dhadDifev(dv,id.replace(/^proverb[/]/,""));dhadPlace(dv,id.replace(/^proverb[/]/,""));}
     if(/^(bio|proverb)[/]/.test(id)){var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";document.querySelector("main").appendChild(wk);dhadWork(wk,"text",id);if(window.dhadVersions)dhadVersions.before(wk,"text",id);}
     var base=id.slice(0,id.lastIndexOf("/")+1),w=id.split("/").pop().length;
     dhadPager(document.getElementById("pg"),{n:num,first:1,last:Math.max(num,d.count),noun:d.section==="bio"?"الترجمة":"المثل",url:function(n){return "/text.html?id="+encodeURIComponent(base+String(n).padStart(w,"0"));}});

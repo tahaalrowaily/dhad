@@ -328,6 +328,22 @@ Answer every candidate: { "task": "<task id>", "links": [ { "id": "c1", "yes": t
 - record (سجل الطبعة): node packages/cli/src/dhad.ts next --section record
   each candidate is a copy's opening; one answer per field the text gives, with "field": editor, publisher, place,
   year or title, and its words (1 to 20). Leave out a field the text does not give; copy, never infer.
+- place (وضع نسخة في مكانها): node packages/cli/src/dhad.ts next --section place
+  "unit.text" is a unit the comparison program did not find in another copy; each candidate is the stretch of that
+  copy where its words stand. yes: copy the unit as that copy has it, first word to last (most of the unit's words,
+  not much longer); no when it is not there.
+
+SECTION: VOWELS FROM THE PRINT (نقل التشكيل)
+      node packages/cli/src/dhad.ts next --section harakat
+Task: a scanned page whose letters two owners already agreed on. Type it again, in the scan form, with the vowels
+the print shows: { "task": "<task id>", "verses": […], "prose": […], "notes": […] }; every letter and word stays as
+agreed, only marks are added. A page printed without vowels: { "task": "<task id>", "plain": true }.
+
+SECTION: A NARRATOR ON WIKIDATA (ويكي بيانات)
+      node packages/cli/src/dhad.ts next --section wd
+Task: a Taqrib entry with the Wikidata people whose Arabic name fits ("candidates", with dates). Send
+{ "task": "<task id>", "item": "Q…" } for the one the entry is about, or "item": null for none. Judge by the whole
+entry; the checker holds the entry's death year and Wikidata's to three years apart.
 
 SECTION: THE TITLE PAGE OF A SCANNED PRINT (سجل الطبعة)
       node packages/cli/src/dhad.ts next --section titlepage

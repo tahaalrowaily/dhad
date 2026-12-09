@@ -30,3 +30,5 @@ export * from "./agreement.ts";
 export * from "./across.ts";
 export * from "./links.ts";
 export * from "./titlepage.ts";
+export * from "./wikidata.ts";
+export * from "./harakat.ts";

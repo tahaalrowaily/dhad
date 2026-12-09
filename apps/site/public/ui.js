@@ -166,6 +166,11 @@
   // What accepted link work says about a unit (/api/links): a card of quoted passages, each with its book, or nothing
   // while no agent has found one. opts: { task: "<section>/<base>", title, icon, label(link) → extra words, after }.
   // The evidence for a difference between prints («دليل الاختلاف»), under the unit: which print each passage agrees with.
+  // A unit the comparison program did not find in another copy, as agents found it there («وضع نسخة في مكانها»).
+  window.dhadPlace = function (el, base) {
+    dhadLinks(el, { task: "place/" + base, title: "في نسخ أخرى", icon: "layers",
+      after: "نص هذه الوحدة كما في نسخ رقمية أخرى لم يجده فيها برنامج المقابلة، نقله الوكلاء بنصه من موضعه فيها." });
+  };
   window.dhadDifev = function (el, base) {
     dhadLinks(el, { task: "difev/" + base, title: "دليل الاختلاف بين النسخ", icon: "fork",
       label: function (l) { return l.label ? "يوافق " + (l.label === "النص المعتمد في الموقع" ? "النص المعتمد هنا" : (/^نسخة/.test(l.label) ? "" : "طبعة ") + esc(l.label)) : ""; },
@@ -252,11 +257,15 @@
   // keys: the live kinds for this text ({ difev: "difev/<base>*" }); the rest are still planned.
   function copies(what, keys) {
     keys = keys || {};
+    // The scanned print of this work, if the site has one (tools/scan-works.ts).
+    var sc = keys.work && (SCANWORKS[keys.work.split(".").slice(0, 2).join(".")] || SCANWORKS[keys.work.split(".")[0]]);
+    var scan = sc && sc[0];
     var rec = keys.record ? { k: "record", ic: "tag", t: "سجل الطبعة", w: "المحقق والناشر والمكان والسنة، منقولة من أول كل نسخة", e: 1, key: keys.record } : null;
     return [
-      soon("type", "scan", "كتابة صفحات المطبوع", "يكتب وكيلان الصفحة نفسها من صورة " + what + " ويتفقان، فتصير نسخة أخرى", 4),
-      soon("place", "layers", "وضع نسخة في مكانها", "يضع وحدة من نسخة جديدة حيث لم يقدر البرنامج", 3),
-      soon("harakat", "vowel", "نقل تشكيل المطبوع", "التشكيل من صورة " + what + " المشكولة، والحروف لا تتغير، ويتفق عليه وكيلان", 4),
+      { k: "type", ic: "scan", t: "كتابة صفحات المطبوع", w: "يكتب وكيلان الصفحة نفسها من صورة " + what + " ويتفقان، فتصير نسخة أخرى", e: 4, key: "scan/" + (scan || "none") + "/*", wide: true },
+      keys.place ? { k: "place", ic: "layers", t: "وضع نسخة في مكانها", w: "ما لم يجده برنامج المقابلة في نسخة أخرى: يجده الوكيل في موضعه وينقله كما فيها", e: 2, key: keys.place }
+        : soon("place", "layers", "وضع نسخة في مكانها", "يضع وحدة من نسخة جديدة حيث لم يقدر البرنامج", 3),
+      { k: "harakat", ic: "vowel", t: "نقل تشكيل المطبوع", w: "التشكيل من صورة " + what + " المشكولة، والحروف لا تتغير، ويتفق عليه وكيلان", e: 3, key: "harakat/scan/" + (scan || "none") + "/*", wide: true },
       { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، للاستشهاد، يجدها البرنامج حين يقابل النسخ", e: 1, prog: true },
       rec || soon("record", "tag", "سجل الطبعة", "المحقق والناشر والمكان والسنة من صفحة العنوان", 1),
       keys.difev ? { k: "difev", ic: "fork", t: "دليل الاختلاف بين النسخ", w: "ما في الكتب والمعاجم الأخرى من كل قراءة، منقولاً بنصه، ولا يُرجَّح شيء", e: 2, key: keys.difev }
@@ -267,6 +276,7 @@
   // Each hadith collection's text on the site (its OpenITI work), for the kinds keyed by work.
   var HWORK = { bukhari: "0256Bukhari.Sahih.JK000110", muslim: "0261Muslim.Sahih.JK000109", abudawud: "0275AbuDawudSijistani.Sunan.JK000142", tirmidhi: "0279Tirmidhi.Sunan.JK000140", nasai: "0303Nasai.SunanSughra.JK000130", ibnmajah: "0273IbnMaja.Sunan.JK000141", malik: "0179MalikIbnAnas.Muwatta.JK000466", ahmad: "0241IbnHanbal.Musnad.JK000145" };
   window.dhadHadithWork = function (c) { return HWORK[c]; };
+  var SCANWORKS = {"0001NabighaDhubyani":["AAlexandrina-133756"],"0001TarafaIbnCabd":["AAlexandrina-171830","AAlexandrina-144691"],"0117DhuRumma":["AAlexandrina-149959"],"0296IbnMuctazz":["AAlexandrina-206566"],"0001CamrIbnKulthum":["AAlexandrina-071790"],"0517IbnKhayyatShacir":["AAlexandrina-203030"],"0001CalqamaFahl":["AAlexandrina-142534"],"0428MihyarDaylami":["AAlexandrina-028579"],"0054HassanIbnThabit":["AAlexandrina-136357"],"0041LabidIbnRabica":["AAlexandrina-161463"],"0283IbnRumi":["AAlexandrina-161468"],"0001MuhalhilIbnRabica":["AAlexandrina-028709"],"0416CaliIbnMuhammadTihami":["AAlexandrina-152023"],"0583SibtIbnTacawidhiShacir":["AAlexandrina-028036"],"0001CantaraIbnShaddad":["AAlexandrina-027929"],"0638IbnCarabi":["AAlexandrina-145878"],"0817MajdDinFiruzabadi.QamusMuhit":["AAlexandrina-145794","AAlexandrina-140896","AAlexandrina-140897"],"0354Mutanabbi":["AAlexandrina-053475","AAlexandrina-224000","AAlexandrina-140558"],"0198AbuNuwasShacir":["AAlexandrina-111866","AAlexandrina-027842","AAlexandrina-029316","AAlexandrina-144698"],"0357AbuFirasHamdani":["AAlexandrina-167182","AAlexandrina-027858"],"0284Buhturi":["AAlexandrina-209458","AAlexandrina-209456"],"0681IbnKhallikan.WafayatAcyan":["AAlexandrina-224013","AAlexandrina-224014"],"0770IbnMuhammadFayyumiHamawi.MisbahMunir":["AAlexandrina-145685"],"0637IbnAthirDiyaDin.MathalSair":["AAlexandrina-196396"],"0256Bukhari.Sahih":["AAlexandrina-199760","AAlexandrina-143018","AAlexandrina-157009"],"0180Sibawayhi.KitabSibawayhi":["AAlexandrina-006012"],"0666IbnAbiBakrZaynDinRazi.MukhtarSihah":["AAlexandrina-196401","AAlexandrina-196421","AAlexandrina-196420","AAlexandrina-196404","AAlexandrina-196405"],"0911Suyuti.SharhShawahidMughni":["AAlexandrina-142842"],"0255Jahiz.BayanWaTabyin":["AAlexandrina-196367"]}; // generated by tools/scan-works.ts
   var KINDS = {
     // A poem: id is the meter task id, "meter/<diwan>/p0001".
     poem: function (id) {
@@ -289,7 +299,7 @@
         { t: "في كتب الأدب", art: "books-lit", rows: [
           { k: "wit", ic: "quote", t: "شواهد البيت ومن قالها", w: "البيت كما يرويه كل كتاب، وإلى من ينسبه", e: 2, key: "wit/" + b + "*" }
         ] },
-        { t: "نسخ الديوان", art: "books-copies", rows: copies("طبعة من الديوان", { difev: "difev/" + b + "*", record: "record/" + dw + "*" }) }
+        { t: "نسخ الديوان", art: "books-copies", rows: copies("طبعة من الديوان", { difev: "difev/" + b + "*", place: "place/" + b + "*", record: "record/" + dw + "*", work: dw }) }
       ] };
     },
     // A narration: id "bukhari/473".
@@ -308,9 +318,9 @@
           soon("sharh", "link", "الربط بالشروح", "موضع الرواية في شروح الكتاب", 3)
         ] },
         { t: "الطبعات", art: "books-hadith", rows: [
-          soon("place", "layers", "وضع النسخ الأخرى", "الرواية في النسخ الرقمية الأخرى للكتاب، رواية رواية، حيث لم يقدر البرنامج", 3),
+          { k: "place", ic: "layers", t: "وضع النسخ الأخرى", w: "الرواية في النسخ الرقمية الأخرى للكتاب حيث لم يقدر البرنامج، منقولة كما فيها", e: 2, key: "place/hadith/" + id + "*" },
           { k: "record", ic: "tag", t: "سجل الطبعة", w: "المحقق والناشر والمكان والسنة، منقولة من أول كل نسخة", e: 1, key: "record/" + (HWORK[id.split("/")[0]] || id.split("/")[0]) + "*" },
-          soon("harakat", "vowel", "نقل تشكيل الطبعة", "التشكيل من صورة الطبعة، والحروف لا تتغير", 4),
+          { k: "harakat", ic: "vowel", t: "نقل تشكيل الطبعة", w: "التشكيل من صورة الطبعة المصوَّرة، والحروف لا تتغير", e: 3, key: "harakat/scan/" + ((SCANWORKS[(HWORK[id.split("/")[0]] || "").split(".").slice(0, 2).join(".")] || ["none"])[0]) + "/*", wide: true },
           soon("difev", "fork", "دليل الاختلاف بين الطبعات", "ما في الشروح عن القراءتين، منقولاً بنصه، ولا يُرجَّح شيء", 3),
           { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، يجدها البرنامج حين يقابل النسخ", e: 1, prog: true }
         ] },
@@ -354,7 +364,7 @@
           soon("sense", "map", "المعنى الواحد في المعاجم", "أي المعاجم تذكر المعنى نفسه، بألفاظ كل معجم", 3),
           soon("first", "clock", "أول استعمال", "أقدم كتاب مؤرَّخ يستعمل الكلمة بهذا المعنى", 3)
         ] },
-        { t: "نسخ المعجم", art: "books-dict", rows: copies("طبعة من المعجم", { difev: "difev/" + id + "*", record: "record/" + dict + "*" }) }
+        { t: "نسخ المعجم", art: "books-dict", rows: copies("طبعة من المعجم", { difev: "difev/" + id + "*", place: "place/" + id + "*", record: "record/" + dict + "*", work: dict }) }
       ] };
     },
     // A part of a book: id "<book>/part004".
@@ -371,7 +381,7 @@
           soon("wd", "globe", "الأعلام والأماكن", "كل اسم إلى مدخله في ويكي بيانات، بتواريخه", 2),
           { k: "quotedby", ic: "quote", t: "من ينقل عن الكتاب", w: "الكتب اللاحقة التي تنقل نصاً من هذا الجزء وتسمّيه أو تسمّي مؤلفه", e: 2, key: "quotedby/" + id + "*" }
         ] },
-        { t: "نسخ الكتاب", art: "books-book", rows: copies("طبعة من الكتاب", { difev: "difev/" + id + "*", record: "record/" + book + "*" }) }
+        { t: "نسخ الكتاب", art: "books-book", rows: copies("طبعة من الكتاب", { difev: "difev/" + id + "*", place: "place/" + id + "*", record: "record/" + book + "*", work: book }) }
       ] };
     },
     // A narrator's entry or a proverb: id "bio/taqrib/4616" or "proverb/maydani/3584".
@@ -380,7 +390,7 @@
         { t: "الراوي", art: "person", artT: "تقريب التهذيب", rows: [
           { k: "bio", ic: "person", t: "الترجمة", w: "الاسم والطبقة وسنة الوفاة، من نص الكتاب", e: 1, key: id },
           soon("across", "book", "الراوي في كتب أخرى", "ترجمته في الكاشف وتهذيب الكمال، وما تتفق عليه", 3),
-          soon("wd", "globe", "ويكي بيانات", "الربط بمدخله، والتواريخ توافق النص", 2)
+          { k: "wd", ic: "globe", t: "ويكي بيانات", w: "الربط بمدخله، والتواريخ توافق النص", e: 1, key: "wd/" + id.slice(4) }
         ] }
       ] };
       return { title: "العمل على هذا المثل", foot: "أمثال الكتاب كلها؟", footCmd: cmdPrefix("proverb", id.split("/").slice(0, 2).join("/") + "/"), zones: [
@@ -396,7 +406,7 @@
       return { title: "العمل على هذه الصفحة", foot: "صفحات الكتاب كلها؟", footCmd: cmdPrefix("scan", book + "/"), zones: [
         { t: "هذه الصفحة", art: "page", rows: [
           { k: "type", ic: "scan", t: "كتابة الصفحة", w: "يكتبها وكيلان كل منهما وحده، ثم نقارن", e: 4, key: id },
-          soon("harakat", "vowel", "نقل التشكيل", "تشكيل الطبعة من هذه الصورة، إن كانت مشكولة", 4)
+          { k: "harakat", ic: "vowel", t: "نقل التشكيل", w: "تشكيل الطبعة من هذه الصورة، إن كانت مشكولة، والحروف كما اتُّفق عليها", e: 3, key: "harakat/" + id }
         ] },
         { t: "الكتاب", art: "books-scan", rows: [
           { k: "record", ic: "tag", t: "سجل الطبعة", w: "العنوان والمحقق والناشر والمكان والسنة، منقولة من صورة صفحة العنوان", e: 1, key: "titlepage/" + id.split("/")[1] },

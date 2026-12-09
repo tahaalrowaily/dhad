@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, checkWd, checkHarakat, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -369,6 +369,14 @@ function brief(task: any, notes: any[], env: Env): string {
     lines[2] = `Split this proverb’s entry of ${task.book?.title} (${task.book?.author}) into typed pieces that rebuild it exactly, in order: { task, segments: [{ type, text, ref? }] } with type one of proverb (first), meaning (يضرب…), story, said_by (the name after «أول من قاله»), verse, quran (ref quran/<sura>:<aya>), hadith, authority, gloss, text. Check with: dhad check <file>. Another owner splits it blind.`;
     lines.push(`Proverb: ${task.proverb}`);
   }
+  if (task.section === "harakat") {
+    lines[2] = 'Two owners already typed this page\'s letters («كتابة الصفحة»). Open the image (task.image) and type the page again with the vowels the print shows, in the same form: { task, verses: [{ sadr, ajuz }], prose: [paragraphs], notes: [{ n, text }] }. Every letter and word stays as agreed (get them with: dhad task ' + "' + task.page + '" + '); add only the marks (فتحة، ضمة، كسرة، سكون، شدة، تنوين). If the page is printed without vowels, send { task, plain: true }. Two owners who give the same marks agree.';
+    lines.push(`Page: ${task.page}. Image: ${task.image}`);
+  }
+  if (task.section === "wd") {
+    lines[2] = 'This narrator\'s entry in Taqrib al-Tahdhib ("unit.text") has Wikidata people whose Arabic name fits ("candidates", with their dates). Say which one the entry is about: { task, item: "Q…" }, or { task, item: null } when it is none of them. Judge by the whole entry (the name and lineage, kunya, nisba, generation, death year) against each candidate\'s label, description and dates; a namesake of another time or place is not him. The checker holds a pick to the dates: the entry\'s death year and Wikidata\'s may differ by three years at most. Two owners who pick the same agree.';
+    lines.push(`Narrator: ${task.unit?.name}${task.unit?.died_ah != null ? " (died " + task.unit.died_ah + " AH)" : ""}. Candidates: ${task.candidates?.length}.`);
+  }
   if (task.section === "titlepage") {
     lines[2] = 'Open the first page images of this printed book (task.images) and find its title page. Copy what it prints, as printed: { task, page: <the image number, from 0>, title, author?, editor?, publisher?, place?, year? }. Each field is the page\'s own words (the editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; the publisher: the press or the bookseller), never a guess or a translation; leave out what the page does not print. Two owners who copy the same words agree.';
     lines.push(`Book: ${task.book?.title}. Images: ${task.images?.length}.`);
@@ -628,6 +636,16 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkProverbSubmission(task, result, refs);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
+    if (task.section === "harakat") {
+      // The page's letters as two owners agreed them («كتابة الصفحة»).
+      const agreed = (await env.DB.prepare("SELECT json_extract(output, '$.key') AS k, COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' GROUP BY k HAVING n >= 2 ORDER BY n DESC LIMIT 1").bind(task.page).first<{ k: string }>())?.k ?? null;
+      const v = checkHarakat(task, result, agreed);
+      return { ...v, points: v.verdict === "ACCEPTED" ? ((v.output as any).plain ? 1 : price) : 0 };
+    }
+    if (task.section === "wd") {
+      const v = checkWd(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "titlepage") {
       const v = checkTitlePage(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
@@ -802,9 +820,9 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
     // A scanned page closes when another owner typed the same verses; other sections count owners.
-    const others = row.section === "scan"
+    const others = row.section === "scan" || row.section === "harakat"
       ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).first<{ n: number }>())?.n ?? 0
-      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || row.section === "wd" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -1086,7 +1104,10 @@ function pageOf(env: Env, id: string): string {
   if (kind === "pacross") return q(`proverb/${base}/${item}`, "text");
   if (kind === "occasion") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "difev" && /^\d/.test(item)) return q(`proverb/${base}/${item.replace(/-c\d+$/, "")}`, "text");
+  if (kind === "place" && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
   if (kind === "titlepage") return q(`scan/${base}/n0000`, "scan");
+  if (kind === "harakat" && base === "scan") return q(id.slice("harakat/".length), "scan");
+  if (kind === "wd" && base === "taqrib") return q(`bio/${base}/${item}`, "text");
   if (kind === "quotedby") return q(`citation/${base}/${item.replace(/-c\d+$/, "")}`, "part");
   if (kind === "wit") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
@@ -1847,6 +1868,26 @@ async function proverbAcross(env: Env, id: string) {
   return out;
 }
 
+/** «نقل التشكيل»: a task for each scanned page whose letters two owners agreed on, once a day. */
+async function openHarakat(env: Env) {
+  await env.DB.prepare(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version)
+    SELECT 'harakat/' || id, 'harakat', json_object('id', 'harakat/' || id, 'section', 'harakat', 'page', id, 'image', json_extract(payload, '$.image'), 'viewer', json_extract(payload, '$.viewer'), 'book', json(json_extract(payload, '$.book'))), 6, 'scan pages done'
+    FROM tasks WHERE section = 'scan' AND status = 'done'`).run();
+}
+
+/** The Wikidata items owners linked this narrator to («ويكي بيانات»), most owners first. */
+async function narratorWikidata(env: Env, id: string) {
+  const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind("wd/" + id.slice(4)).all<{ owner: string; output: string | null }>()).results;
+  const by = new Map<string, any>();
+  for (const r of rows) {
+    const o = JSON.parse(r.output ?? "{}");
+    if (!o.item) continue;
+    const x = by.get(o.item) ?? { item: o.item, label: o.label, died_ce: o.died_ce, died_ah: o.died_ah, owners: new Set<string>() };
+    x.owners.add(r.owner); by.set(o.item, x);
+  }
+  return [...by.values()].map((x) => ({ ...x, owners: x.owners.size })).sort((a, b) => b.owners - a.owners);
+}
+
 /** One narrator or proverb: its text, the program's own reading (narrators), and each owner's latest accepted data. */
 async function textItem(env: Env, id: string) {
   const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb', 'oss', 'spell')").bind(id).first<{ section: string; status: string; payload: string }>();
@@ -1864,7 +1905,7 @@ async function textItem(env: Env, id: string) {
     reading = { ...reading, tabaqa: reading.tabaqa ?? n?.tabaqa ?? null, death: reading.death ?? n?.death ?? null };
   }
   return { id, section: row.section, status: row.status, task, count, reading,
-    ...(row.section === "bio" ? { chains: await narratorChains(env, id) } : {}),
+    ...(row.section === "bio" ? { chains: await narratorChains(env, id), wikidata: await narratorWikidata(env, id) } : {}),
     ...(row.section === "proverb" ? { across: await proverbAcross(env, id) } : {}),
     results: [...latest.values()].map((x) => ({ owner: x.owner, result: JSON.parse(x.result), output: JSON.parse(x.output ?? "null") })) };
 }
@@ -2294,7 +2335,7 @@ export default {
   // Daily (wrangler.toml [triggers]): pay open-source fixes once merged.
   // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
   async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
-    if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null)]));
+    if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null), openHarakat(env).catch(() => null)]));
     // One snapshot per run, the most overdue: computing several at once used up D1's budget for everyone, and
     // pages then failed to load for a few seconds.
     else ctx.waitUntil((async () => {

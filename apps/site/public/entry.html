@@ -79,7 +79,7 @@ aside .box{font-size:.9rem;line-height:1.9}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=12"></script>
+<script src="/ui.js?v=13"></script>
 <script src="/look.js?v=8"></script>
 <script src="/versions.js?v=2"></script>
 <script src="/pager.js?v=6"></script>
@@ -174,7 +174,7 @@ aside .box{font-size:.9rem;line-height:1.9}
       if(window.dhadLook)dhadLook(document.getElementById("sealbox"));
     });
     // Evidence for the differences between prints of this entry, from other dictionaries and books.
-    (function(){var w=document.getElementById("work"),bx=document.createElement("div");w.parentNode.insertBefore(bx,w);dhadDifev(bx,id.replace(/^dict[/]/,""));dhadPlace(bx,id.replace(/^dict[/]/,""));dhadRecord(bx,id.replace(/^dict[/]/,"").split("/")[0]);})();
+    (function(){var w=document.getElementById("work"),bx=document.createElement("div");w.parentNode.insertBefore(bx,w);dhadDifev(bx,id.replace(/^dict[/]/,""));dhadPlace(bx,id.replace(/^dict[/]/,""));dhadSense(bx,id.replace(/^dict[/]/,""));dhadRecord(bx,id.replace(/^dict[/]/,"").split("/")[0]);})();
     if(window.dhadWork)dhadWork(document.getElementById("work"),"entry",id);
     if(window.dhadVersions)dhadVersions.before(document.getElementById("work"),"entry",id);
     if(!document.querySelector(".rtools"))document.body.insertAdjacentHTML("beforeend",L.rtools(false));

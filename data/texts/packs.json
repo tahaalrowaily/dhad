@@ -883,4 +883,53 @@
   "bytes": 1202545,
   "sha256": "2f87129455717a6b9451c465b24e096a2f790ace59ea6dff26e3b8455b248da2"
  }
+,
+ {
+  "id": 149,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0149.jsonl",
+  "bytes": 3999281,
+  "sha256": "14d74cd046bfca47b336597820e0a053d6a194b1f83c50a160b79553659d3d33"
+ },
+ {
+  "id": 150,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0150.jsonl",
+  "bytes": 3999405,
+  "sha256": "8b5ff3361f2f6943338c505ef8825e87af15984c98778250044dca4f48793616"
+ },
+ {
+  "id": 151,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0151.jsonl",
+  "bytes": 3999128,
+  "sha256": "3c33c0ddbc29e2cb3a85715c877424026f83b2bf0019b45c34e1a15466b2b603"
+ },
+ {
+  "id": 152,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0152.jsonl",
+  "bytes": 3999128,
+  "sha256": "0eed51c18ecb64cbc6396963d5f94e97e012b1d6c263e6488909c081fd4ecedc"
+ },
+ {
+  "id": 153,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0153.jsonl",
+  "bytes": 3997503,
+  "sha256": "33f6930d136221ab09de6967e5fdb8ce6e2b75bf6403f926c7bf3b07fc4c5d75"
+ },
+ {
+  "id": 154,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0154.jsonl",
+  "bytes": 3995655,
+  "sha256": "2118b42b82ff5ad83fab0a84a9278185a5aceaeb6e72476ab48e6d48cde4fb39"
+ },
+ {
+  "id": 155,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0155.jsonl",
+  "bytes": 3998721,
+  "sha256": "151e2b7b4ed834f9f1aed5f3880055ce73a4f019aefd60ca0aea76507ce6e1ed"
+ },
+ {
+  "id": 156,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-22/texts-0156.jsonl",
+  "bytes": 3696337,
+  "sha256": "48ac9e99392fe8943b8aa0d35a35e91cf5d6a399545f6cb5108e2aacdb7686e1"
+ }
 ]

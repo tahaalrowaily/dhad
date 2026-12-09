@@ -24,13 +24,17 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return output?.pr ? [`pr:${output.pr}`] : [];
     case "bio":
       return output ? [`name:${output.name}`, `kunya:${output.kunya ?? ""}`, `nisbas:${(output.nisbas ?? []).join(",")}`, `grade:${output.grade ?? ""}`] : [];
+    case "lost":
+      return (output?.links ?? []).map((l: any) => `${l.id}:${l.yes ? "yes:" + l.meter : "no"}`);
+    case "takhrij":
+      return (output?.links ?? []).map((l: any) => `${l.id}:${l.same ? "same" : "other"}`);
     case "harakat":
       return output?.plain ? ["plain"] : output?.lines ?? [];
     case "wd":
       return [`item:${output?.item ?? "none"}`];
     case "titlepage": // the page's words, field for field, letters folded
       return (output?.links ?? []).map((l: any) => `${l.field}:${String(l.quote?.text ?? "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim()}`);
-    case "occasion": case "quotedby": case "difev": case "record": case "place":
+    case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first":
       return (output?.links ?? []).map((l: any) => `${l.id}:${l.yes ? "yes" : "no"}:${l.field ?? ""}:${l.reading ?? ""}:${l.quote?.start ?? ""}-${l.quote?.end ?? ""}`);
     case "wit":
       return (output?.passages ?? []).map((p: any) => `${p.id}:${p.line ?? "none"}:${p.quote?.start ?? ""}-${p.quote?.end ?? ""}:${p.said ?? ""}`);
@@ -138,10 +142,12 @@ export function summaryOf(section: string, result: any, output: any): string {
     }
     case "oss": return output?.merged ? "دُمج إصلاحه في المشروع" : "فتح طلب دمج ينتظر المشرفين";
     case "bio": return `${output?.grade ? output.grade + "، " : ""}${output?.tabaqa ? "الطبقة " + arNum(output.tabaqa) : "بلا طبقة"}${output?.death ? "، توفي سنة " + arNum(output.death) : ""}`;
+    case "lost": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `وجد ${counted(n, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")} تنسبها الكتب إليه` : "قال إن الكتب تنسبها إلى غيره"; }
+    case "takhrij": { const n = (output?.links ?? []).filter((l: any) => l.same).length; return n ? `وجدها عن الصحابي نفسه في ${counted(n, "كتاب واحد", "كتابين", "كتب", "كتاباً")}` : "قال إن ما وجده البرنامج عن صحابي آخر"; }
     case "harakat": return output?.plain ? "قال إن الصفحة مطبوعة بلا تشكيل" : `شكّل الصفحة (${counted(output?.marks ?? 0, "حركة واحدة", "حركتين", "حركات", "حركة")})`;
     case "wd": return output?.item ? `ربطه بمدخل ${output.label ?? output.item} في ويكي بيانات` : "قال إنه ليس أحداً ممن وجدهم البرنامج";
     case "titlepage": return `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
-    case "occasion": case "quotedby": case "difev": case "record": case "place": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
+    case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
     case "wit": { const ps = (output?.passages ?? []).filter((p: any) => p.line != null), other = ps.filter((p: any) => p.poet === "other").length; return `نقل ${counted(ps.length, "شاهداً واحداً", "شاهدين", "شواهد", "شاهداً")} بلفظ كتبها${other ? "، وفي بعضها نسبة إلى غير شاعره" : ""}`; }
     case "pacross": { const ms = output?.matches ?? [], n = ms.filter((m: any) => m.same).length; return n ? `وجده في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")} من كتب الأمثال الأخرى${ms.some((m: any) => m.story) ? "، ونقل القصة بنصها" : ""}` : "قال إن ما اقترحه البرنامج أمثال أخرى"; }
     case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;

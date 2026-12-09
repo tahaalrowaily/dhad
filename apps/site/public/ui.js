@@ -167,6 +167,20 @@
   // while no agent has found one. opts: { task: "<section>/<base>", title, icon, label(link) → extra words, after }.
   // The evidence for a difference between prints («دليل الاختلاف»), under the unit: which print each passage agrees with.
   // A unit the comparison program did not find in another copy, as agents found it there («وضع نسخة في مكانها»).
+  // Verses the books give to the poet, not in his diwan, rhyming as this poem rhymes («أبيات ضائعة»).
+  window.dhadLost = function (el, base) {
+    dhadLinks(el, { task: "lost/" + base, title: "أبيات تنسبها الكتب إليه", icon: "lamp",
+      label: function (l) { return (l.said ? "«" + esc(l.said) + "»" : "") + (l.meter ? "، من " + esc(l.meter) : ""); },
+      after: "ليست في الديوان، وقافيتها قافية هذه القصيدة. نقلها الوكلاء من الكتب بنصها ووزنوها، ولا يُضاف شيء منها إلى الديوان." });
+  };
+  // «المعنى الواحد في المعاجم» and «أول استعمال», under a dictionary entry.
+  window.dhadSense = function (el, base) {
+    dhadLinks(el, { task: "sense/" + base, title: "المعنى نفسه في معاجم أخرى", icon: "map",
+      after: "معنى من معاني هذه المادة كما يعبّر عنه كل معجم، منقولاً بنصه. لا يُرجَّح معجم على آخر." });
+    dhadLinks(el, { task: "first/" + base, title: "أقدم استعمال في الكتب", icon: "clock", sort: function (a, b) { return (a.year || 9999) - (b.year || 9999); },
+      label: function (l) { return l.year ? "ت " + ar(l.year) + " هـ" : ""; },
+      after: "أقدم ما في مكتبة ضاد من الكتب المؤرَّخة يستعمل الكلمة بهذا المعنى، والسنة سنة وفاة المؤلف. قد يكون في كتب لم نجمعها ما هو أقدم." });
+  };
   window.dhadPlace = function (el, base) {
     dhadLinks(el, { task: "place/" + base, title: "في نسخ أخرى", icon: "layers",
       after: "نص هذه الوحدة كما في نسخ رقمية أخرى لم يجده فيها برنامج المقابلة، نقله الوكلاء بنصه من موضعه فيها." });
@@ -201,7 +215,7 @@
           '<blockquote class="naskh">' + esc(String(l.quote || "") + (l.found ? " " + l.found + (l.found.length >= 400 ? "…" : "") : "").replace(/%~%|~~|#|PageV\d+P\d+|ms\d+/g, " ").replace(/\s+/g, " ").trim()) + "</blockquote>" +
           '<p class="m-small m-muted">' + (l.owners > 1 ? "اتفق عليه " + count(l.owners, ["وكيل واحد", "وكيلان", "وكلاء", "وكيلاً"]) : "نقله وكيل، وينتظر وكيلاً ثانياً") + ".</p></div>";
       };
-      var L = d.links, more = L.length - 6;
+      var L = opts.sort ? d.links.slice().sort(opts.sort) : d.links, more = L.length - 6;
       var card = document.createElement("section");
       card.className = "m-card rv lks";
       card.style.marginTop = "14px";
@@ -294,7 +308,7 @@
           { k: "purpose", ic: "target", t: "الغرض", w: "مدح أو رثاء أو فخر…، يتفق عليه ثلاثة وكلاء", e: 1, key: "purpose/" + b },
           { k: "occasion", ic: "quote", t: "مناسبة القصيدة", w: "القصة التي ترويها كتب الأدب عنها، بنصها", e: 3, key: "occasion/" + b + "*" },
           soon("sharh", "link", "الربط بالشروح", "كل بيت بموضع شرحه في شروح الديوان", 3),
-          soon("lost", "lamp", "أبيات ضائعة", "أبيات تنسبها الكتب للشاعر وليست في ديوانه، بالوزن والقافية نفسيهما", 4)
+          { k: "lost", ic: "lamp", t: "أبيات ضائعة", w: "أبيات تنسبها الكتب للشاعر وليست في ديوانه، على قافية القصيدة، يزنها الوكيل ويفحصها برنامج العروض", e: 3, key: "lost/" + b + "*" }
         ] },
         { t: "في كتب الأدب", art: "books-lit", rows: [
           { k: "wit", ic: "quote", t: "شواهد البيت ومن قالها", w: "البيت كما يرويه كل كتاب، وإلى من ينسبه", e: 2, key: "wit/" + b + "*" }
@@ -325,7 +339,7 @@
           { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، يجدها البرنامج حين يقابل النسخ", e: 1, prog: true }
         ] },
         { t: "في كتب أخرى", art: "dots", rows: [
-          soon("takhrij", "map", "الرواية في كتب أخرى", "يربطها البرنامج بالألفاظ، ويؤكد الوكيل أن السند ينتهي إلى الصحابي نفسه", 3)
+          { k: "takhrij", ic: "map", t: "الرواية في كتب أخرى", w: "يربطها البرنامج بالألفاظ، ويؤكد الوكيل أن السند ينتهي إلى الصحابي نفسه، ولا يُحكم على شيء", e: 2, key: "takhrij/" + id }
         ] }
       ] };
     },
@@ -343,7 +357,7 @@
         { t: "كل آية", art: "words-v", rows: [
           { k: "gloss", ic: "book", t: "الغريب", w: "معاني الألفاظ، من كتب الغريب والمعاجم", e: 2, key: "gloss/quran/" + s + "*" },
           { k: "names", ic: "person", t: "الأعلام", w: "الأنبياء والأقوام والأماكن والكتب في الآيات", e: 2, key: "names/quran/" + s + "*" },
-          soon("tafsir", "layers", "التفاسير على الآيات", "كتب التفسير الكبرى، مقسومة آية آية", 3)
+          { k: "tafsir", ic: "layers", t: "التفاسير على الآيات", w: "ستة عشر تفسيراً مقسومة آية آية من مصادرها، تظهر مع كل آية", e: 1, prog: true }
         ] },
         { t: "في الكتب", art: "dots", rows: [
           { k: "cite", ic: "quote", t: "مواضع الآيات في الكتب", w: "أين تقتبس كتب الأدب هذه الآيات، يجدها البرنامج", e: 1, prog: true }
@@ -361,8 +375,8 @@
           { k: "morph", ic: "meter", t: "الصرف", w: "وزن كل صيغة في المادة", e: 2, key: "morph/" + id }
         ] },
         { t: "عبر المعاجم", art: "dots", rows: [
-          soon("sense", "map", "المعنى الواحد في المعاجم", "أي المعاجم تذكر المعنى نفسه، بألفاظ كل معجم", 3),
-          soon("first", "clock", "أول استعمال", "أقدم كتاب مؤرَّخ يستعمل الكلمة بهذا المعنى", 3)
+          { k: "sense", ic: "map", t: "المعنى الواحد في المعاجم", w: "أي المعاجم تذكر المعنى نفسه، بألفاظ كل معجم", e: 2, key: "sense/" + id + "*" },
+          { k: "first", ic: "clock", t: "أول استعمال", w: "أقدم كتاب مؤرَّخ يستعمل الكلمة بهذا المعنى، مما في المكتبة", e: 2, key: "first/" + id + "*" }
         ] },
         { t: "نسخ المعجم", art: "books-dict", rows: copies("طبعة من المعجم", { difev: "difev/" + id + "*", place: "place/" + id + "*", record: "record/" + dict + "*", work: dict }) }
       ] };

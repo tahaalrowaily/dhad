@@ -311,6 +311,24 @@ Task: one poem of a diwan with up to eight passages of prose books where the cit
 - "line": null only if the passage does not quote this poem. Never correct the book, never judge who is right:
   the program sorts each difference from the diwan and compares the name with the diwan's poet.
 
+SECTION: PASSAGES ABOUT A TEXT (occasion, quotedby, difev, record)
+Four kinds share one answer. A task is one unit (a poem, a book part, a word's entry, a work) with passages of books we
+hold that the program found for it ("candidates", each with its "text" and, where it matters, "at": what was found).
+Answer every candidate: { "task": "<task id>", "links": [ { "id": "c1", "yes": true | false, "quote": "<copied>" } ] }
+- "quote" is copied word for word from the candidate's "text"; never retyped, corrected or summarised. "no" needs no
+  quote. Judge nothing: no ranking, no saying which book or print is right. Two owners answer each task blind.
+- occasion (مناسبة القصيدة): node packages/cli/src/dhad.ts next --section occasion
+  yes when the passage tells why or when the poem was said; quote the story's words (8 to 160), not the verse.
+- quotedby (من ينقل عن الكتاب): node packages/cli/src/dhad.ts next --section quotedby
+  yes when the later book says it takes the shared words ("at") from this book or its author; quote the naming words
+  just before them (2 to 20: «قال الجاحظ»، «وفي البيان للجاحظ»). no when it names someone else or no one.
+- difev (دليل الاختلاف بين النسخ): node packages/cli/src/dhad.ts next --section difev
+  "readings" gives each print's words; yes when the passage quotes this text, with "reading": the key of the reading
+  its words agree with, and the quoted words (3 to 60).
+- record (سجل الطبعة): node packages/cli/src/dhad.ts next --section record
+  each candidate is a copy's opening; one answer per field the text gives, with "field": editor, publisher, place,
+  year or title, and its words (1 to 20). Leave out a field the text does not give; copy, never infer.
+
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss
 Task: an open GitHub issue about Arabic or right-to-left text in a project with 1,000+ stars.

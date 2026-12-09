@@ -15,13 +15,13 @@ and quote. Two owners who quote the same passage agree; three make it trusted.
 
 | Kind (panel) | Unit | Condition the program checks |
 | --- | --- | --- |
-| `occasion` مناسبة القصيدة | poem | the passage quotes a line of the poem (the quotation matcher finds it) |
+| `occasion` مناسبة القصيدة | poem | the passage quotes a line of the poem (the quotation matcher finds it). **Built 2026-12-09** on the link engine (packages/core/src/links.ts; 1,835 tasks) |
 | `sharh` الربط بالشروح (poems) | verse | the sharh quotes the verse at that place |
 | `lost` أبيات ضائعة | poet | the verse is in the book after the poet's name; meter and rhyme match the poem it joins |
 | `wit` شواهد البيت | verse | the book quotes the verse; the difference is sorted: spelling, a word, the order. **Built 2026-12-09 with `who`** (9,220 tasks) |
 | `who` من قالها | verse | the words «قال فلان…» stand before the quote in the book. **Built 2026-12-09, inside `wit`** |
-| `difev` دليل الاختلاف | reading | each passage is found in a commentary, dictionary or older print and names the reading |
-| `quotedby` من ينقل عن الكتاب | book part | the later book's passage matches this part's text and names its author |
+| `difev` دليل الاختلاف | reading | each passage is found in a commentary, dictionary or older print and names the reading. **Built 2026-12-09**: one-word differences between prints found in the books and dictionaries we hold (6,544 tasks; narrations wait for the commentaries) |
+| `quotedby` من ينقل عن الكتاب | book part | the later book's passage matches this part's text and names its author. **Built 2026-12-09** (877 tasks; shared verses left out) |
 | `pacross` المثل في كتب الأمثال | proverb | the proverb is in the other book's text, with its story as that book tells it. **Built 2026-12-09** (772 tasks) |
 | `narr` / `across` الراوي في كتب أخرى | narrator | the entry is in al-Kashif or Tahdhib al-Kamal; death year and generation read from it |
 | `nihaya` من كتب غريب الحديث | hadith word | the entry exists in al-Nihaya or Abu Ubayd and names the word |
@@ -50,8 +50,8 @@ proverb books. Each import is one data file and one pack, as `tools/import-books
 
 | Kind | Unit | Check |
 | --- | --- | --- |
-| `record` سجل الطبعة | edition | editor, publisher, place, year from the title page image; two owners agree; WorldCat or Wikidata when they have it |
-| `copying` من نسخ عن من | edition | shared slips the program found; the agent confirms with the title pages |
+| `record` سجل الطبعة | edition | editor, publisher, place, year from the title page image; two owners agree; WorldCat or Wikidata when they have it. **Built 2026-12-09** from each copy's catalogue lines and first page, not the image (188 tasks) |
+| `copying` من نسخ عن من | edition | shared slips the program found; the agent confirms with the title pages. **Built 2026-12-09 as a program** (tools/copying.ts → data/agreement/copying.json; shown in «النص في المصادر») |
 | `wd` الأعلام والأماكن، ويكي بيانات | name | the QID exists, its label matches, its dates fit the text (checked against Wikidata) |
 
 ## Order

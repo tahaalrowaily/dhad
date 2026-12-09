@@ -257,7 +257,7 @@
     }
     // The narration in copies the comparison program did not line up, as agents found it there.
     var hp = root.querySelector(".hagree");
-    if (hp && window.dhadPlace) { var bx = document.createElement("div"); hp.parentNode.insertBefore(bx, hp.nextSibling); dhadPlace(bx, "hadith/" + h.id); }
+    if (hp && window.dhadPlace) { var bx = document.createElement("div"); hp.parentNode.insertBefore(bx, hp.nextSibling); dhadPlace(bx, "hadith/" + h.id); dhadDifev(bx, "hadith/" + h.id); dhadRef(bx, "sharh", "hadith/" + h.id); dhadRef(bx, "nihaya", "hadith/" + h.id); }
   };
 
   /** One narration in full, in the mockup's reading layout, with its chapter's other narrations under it. */

@@ -353,6 +353,26 @@ diwan. For each: { "id", "yes", "said": "<the naming words before the verse>", "
 verse vowelled in its meter (letters as the book has them); the meter checker scans it. no when the book gives the
 verse to someone else or no one. Nothing is added to the diwan.
 
+SECTION: THE REFERENCE BOOKS (الكاشف، تهذيب الكمال، النهاية، الشروح، كتب الإعراب)
+These are link tasks like the others: { "task", "links": [{ "id", "yes", "quote" }] }, one answer per candidate, the
+quote word for word from the candidate's text.
+- across (الراوي في كتب أخرى): node packages/cli/src/dhad.ts next --section across
+  a Taqrib narrator with the entries of al-Kashif and Tahdhib al-Kamal whose name begins as his. yes when it is the
+  same man: copy the entry's words that name him and, where given, his death year and what it says of him (3 to 80).
+- nihaya (من كتب غريب الحديث): node packages/cli/src/dhad.ts next --section nihaya
+  passages of al-Nihaya and Abu Ubayd's Gharib that quote words like the narration's. yes when it is this narration:
+  copy the book's explanation (3 to 80 words), not the quoted words.
+- sharh (الربط بالشروح): node packages/cli/src/dhad.ts next --section sharh
+  a narration in its collection's commentary (Fath al-Bari, al-Nawawi, Awn al-Ma'bud, Tuhfat al-Ahwadhi), or a poem's
+  verses in their sharh (al-Wahidi on al-Mutanabbi, al-Tibrizi on the ten qasidas). yes: copy the first words of the
+  explanation there (4 to 80), not the quoted text.
+- books (الإعراب في كتب الإعراب): node packages/cli/src/dhad.ts next --section books
+  a Quran verse's place in al-Nahhas's I'rab al-Quran and al-Ukbari's al-Tibyan. yes: copy the i'rab given there
+  (3 to 80 words). Never write any of the Quran's words yourself: copy only what the book prints.
+- difev also covers narrations now: the commentary's quotation of words two prints read differently.
+- wd also covers book parts: a full name in a part ("unit.name", around "unit.at" in "unit.text") with the Wikidata
+  people of that name. Same answer as for narrators: "item": "Q…" or null.
+
 SECTION: VOWELS FROM THE PRINT (نقل التشكيل)
       node packages/cli/src/dhad.ts next --section harakat
 Task: a scanned page whose letters two owners already agreed on. Type it again, in the scan form, with the vowels

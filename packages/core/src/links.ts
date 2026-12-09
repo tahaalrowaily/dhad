@@ -5,7 +5,8 @@
 // and the kind's own condition. Agents find and quote; they never judge, rank or grade.
 //
 // Kinds (LINK_KINDS): occasion (مناسبة القصيدة), quotedby (من ينقل عن الكتاب), difev (دليل الاختلاف), record
-// (سجل الطبعة), place (وضع نسخة في مكانها), sense (المعنى الواحد في المعاجم), first (أول استعمال); more join by adding a rule.
+// (سجل الطبعة), place (وضع نسخة في مكانها), sense (المعنى الواحد في المعاجم), first (أول استعمال), across (الراوي في
+// كتب أخرى), nihaya (من كتب غريب الحديث), sharh (الربط بالشروح), books (الإعراب في كتب الإعراب); more join by adding a rule.
 
 import { matchKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
@@ -70,6 +71,22 @@ export const LINK_KINDS: Record<string, LinkRule> = {
     min: 4, max: 60, place: { on: true }, price: 3,
     what: "Our dictionary gives this word (\"unit.word\") the sense in \"unit.sense\". Each candidate is a passage of a dated book where the word stands (\"at\"). Say yes when the word is used there in this sense, and copy the sentence that uses it, word for word (4 to 60 words, with the word). Say no when it is used in another sense or is another word. The site shows the oldest book that uses it so.",
   },
+  across: {
+    min: 3, max: 80, price: 3,
+    what: "This narrator is an entry of Ibn Hajar's Taqrib (\"unit.text\"). Each candidate is an entry of al-Kashif (al-Dhahabi) or Tahdhib al-Kamal (al-Mizzi) whose name begins as his. Say yes when it is the same man (his name, teachers, generation and the codes of the books that have him agree), and copy the entry's own words that name him and, where it gives them, his death year and what it says of him (3 to 80 words). Say no when it is another man of the same name. Copy the book; never judge a narrator yourself.",
+  },
+  nihaya: {
+    min: 3, max: 80, place: { outside: true, within: 700 }, price: 2,
+    what: "Each candidate is a passage of a book of hadith gharib (al-Nihaya of Ibn al-Athir, or Abu Ubayd's Gharib al-Hadith) that quotes words like this narration's text (\"at\", where given). Say yes when what it quotes is this narration, and copy the book's explanation of its word, word for word (3 to 80 words), not the quoted words themselves. Say no when it quotes another narration.",
+  },
+  sharh: {
+    min: 4, max: 80, place: { outside: true, within: 1200 }, price: 3,
+    what: "Each candidate is a stretch of a commentary (the collection's sharh, or the diwan's) where the program found this narration's words or this verse (\"at\", where given; \"line\" is the verse's number in the poem). Say yes when the commentary explains this narration or verse there, and copy the first words of its explanation, word for word (4 to 80 words), not the quoted text. Say no when it only mentions it or explains something else.",
+  },
+  books: {
+    min: 3, max: 80, price: 3,
+    what: "Each candidate is the place where a book of Quran i'rab (al-Nahhas's I'rab al-Quran, or al-Ukbari's al-Tibyan) treats this verse (\"unit.title\" is sura:verse). Say yes when it gives the i'rab of a word of this verse there, and copy that i'rab, word for word (3 to 80 words). Say no when the passage is about another verse. Copy the book; never write any of the Quran's words yourself.",
+  },
   record: {
     min: 1, max: 20, fields: ["editor", "publisher", "place", "year", "title"], price: 2,
     what: "Each candidate is the opening of a digital copy of the book, with its catalogue line and title page as the file has them. For each field the text gives, answer yes with \"field\" (editor, publisher, place, year or title) and copy its words exactly. One answer per field per candidate; leave out what the text does not give. Copy, never infer.",
@@ -107,8 +124,8 @@ export function checkLinks(task: LinkTask, sub: LinkSubmission) {
       const [s, e] = c.at;
       if ("on" in rule.place && (q.end <= s || q.start >= e)) return reject(`${c.id}: the quote must be the text the program found there (around «${c.text.slice(s, e).slice(0, 40)}»)`);
       if ("outside" in rule.place) {
-        if (q.start < e && q.end > s) return reject(`${c.id}: quote the story, not the verse`);
-        if (q.end < s - rule.place.within || q.start > e + rule.place.within) return reject(`${c.id}: the story must stand by the verse`);
+        if (q.start < e && q.end > s) return reject(`${c.id}: copy the book's own words around «${c.text.slice(s, e).slice(0, 40)}», not those words themselves`);
+        if (q.end < s - rule.place.within || q.start > e + rule.place.within) return reject(`${c.id}: the words you copy must stand by «${c.text.slice(s, e).slice(0, 40)}» (within ${rule.place.within} characters)`);
       }
       if ("before" in rule.place && (q.end > s || s - q.end > rule.place.before)) return reject(`${c.id}: the naming words must stand just before the shared words (within ${rule.place.before} characters)`);
     }

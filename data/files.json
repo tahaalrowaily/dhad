@@ -2,6 +2,24 @@
  "about": "Task files kept in GitHub releases; node tools/data-files.ts fetch downloads them.",
  "files": [
   {
+   "path": "data/across/across-tasks.json",
+   "bytes": 16494189,
+   "sha256": "5f9e4fbfd9e4dd5dc0e792a372c039010a35fff9e0a3b87af1abb41892fce8b9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5f9e4fbfd9e4-across-tasks.json.gz"
+  },
+  {
+   "path": "data/across/books-tasks.json",
+   "bytes": 20063091,
+   "sha256": "db033a3475905bb744de004e54c0dd5e0a6c0b3104e70a93d0ea8794485aa2a5",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/db033a347590-books-tasks.json.gz"
+  },
+  {
+   "path": "data/across/difev-hadith-tasks.json",
+   "bytes": 795927,
+   "sha256": "64779c0292a895b9505c3b727e8f612eb32f126a21792195220a7cf03e1bd818",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/64779c0292a8-difev-hadith-tasks.json.gz"
+  },
+  {
    "path": "data/across/difev-tasks.json",
    "bytes": 18554045,
    "sha256": "edb197afceecd5a0019b3135a666d4cf310d7577fa649dcded0eff3f7b65a33a",
@@ -18,6 +36,12 @@
    "bytes": 2157967,
    "sha256": "20b7c7a60b01d44aadd302876496da1f536f553f9a67d9d44bae7629d02f0ab8",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/20b7c7a60b01-lost-tasks.json.gz"
+  },
+  {
+   "path": "data/across/nihaya-tasks.json",
+   "bytes": 26660518,
+   "sha256": "33184fecb254dde2d56924b5816c7486dae6d3302bb802f538f1d7095f1e9fac",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/33184fecb254-nihaya-tasks.json.gz"
   },
   {
    "path": "data/across/occasion-tasks.json",
@@ -56,10 +80,22 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3db638cc7f6e-sense-tasks.json.gz"
   },
   {
+   "path": "data/across/sharh-tasks.json",
+   "bytes": 29211106,
+   "sha256": "c75960ea316951d1b51680e8b4d991d05871011c81ecc0d7a92b5d27c67e79e5",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c75960ea3169-sharh-tasks.json.gz"
+  },
+  {
    "path": "data/across/takhrij-tasks.json",
    "bytes": 20560607,
    "sha256": "b43b0c004e9bab86781c63ccfdcd468763db4d042d2280bcf226636c019a4e42",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b43b0c004e9b-takhrij-tasks.json.gz"
+  },
+  {
+   "path": "data/across/wd-tasks.json",
+   "bytes": 1229638,
+   "sha256": "61092eded5f3fe75c8fcb897dd34ac33023c5d51899e44e9ee22966dd2be6153",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/61092eded5f3-wd-tasks.json.gz"
   },
   {
    "path": "data/across/wit-tasks.json",

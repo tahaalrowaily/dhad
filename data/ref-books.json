@@ -1,0 +1,132 @@
+[
+ {
+  "key": "kashif",
+  "repo": "0750AH",
+  "path": "data/0748Dhahabi/0748Dhahabi.Kashif/0748Dhahabi.Kashif.Shamela0002171-ara1",
+  "title": "الكاشف",
+  "author": "الذهبي",
+  "died": 748,
+  "file": "0748Dhahabi.Kashif.Shamela0002171-ara1",
+  "commit": "ba5be3fa48bd0787c636982937df1a3da102b5af"
+ },
+ {
+  "key": "tahdhib",
+  "repo": "0750AH",
+  "path": "data/0742Mizzi/0742Mizzi.TahdhibKamal/0742Mizzi.TahdhibKamal.Shamela0003722-ara1.mARkdown",
+  "title": "تهذيب الكمال",
+  "author": "المزي",
+  "died": 742,
+  "file": "0742Mizzi.TahdhibKamal.Shamela0003722-ara1.mARkdown",
+  "commit": "ba5be3fa48bd0787c636982937df1a3da102b5af"
+ },
+ {
+  "key": "nihaya",
+  "repo": "0625AH",
+  "path": "data/0606IbnAthirMajdDin/0606IbnAthirMajdDin.NihayaFiGharib/0606IbnAthirMajdDin.NihayaFiGharib.Shamela0023691-ara1",
+  "title": "النهاية في غريب الحديث والأثر",
+  "author": "ابن الأثير",
+  "died": 606,
+  "file": "0606IbnAthirMajdDin.NihayaFiGharib.Shamela0023691-ara1",
+  "commit": "b342ddefaa277e3b0e21c1f4cb82be8733d65cf1"
+ },
+ {
+  "key": "gharib",
+  "repo": "0225AH",
+  "path": "data/0224QasimIbnSallam/0224QasimIbnSallam.GharibHadith/0224QasimIbnSallam.GharibHadith.Shamela0001309-ara1",
+  "title": "غريب الحديث",
+  "author": "أبو عبيد القاسم بن سلام",
+  "died": 224,
+  "file": "0224QasimIbnSallam.GharibHadith.Shamela0001309-ara1",
+  "commit": "07def6018dda1882bb0029a256d624d5eff97be3"
+ },
+ {
+  "key": "fath",
+  "repo": "0875AH",
+  "path": "data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.FathBari/0852IbnHajarCasqalani.FathBari.Shamela0001673-ara1",
+  "title": "فتح الباري",
+  "author": "ابن حجر العسقلاني",
+  "died": 852,
+  "file": "0852IbnHajarCasqalani.FathBari.Shamela0001673-ara1",
+  "commit": "84bcccb29e25e83b29d8a662c20a088d0d278a43"
+ },
+ {
+  "key": "minhaj",
+  "repo": "0700AH",
+  "path": "data/0676Nawawi/0676Nawawi.MinhajFiSharhMuslim/0676Nawawi.MinhajFiSharhMuslim.Shamela0001711-ara1",
+  "title": "المنهاج شرح صحيح مسلم",
+  "author": "النووي",
+  "died": 676,
+  "file": "0676Nawawi.MinhajFiSharhMuslim.Shamela0001711-ara1",
+  "commit": "392e5507e87835ec4ecde5bb7845010074dea245"
+ },
+ {
+  "key": "awn",
+  "repo": "1350AH",
+  "path": "data/1329MuhammadAshrafCazimabadi/1329MuhammadAshrafCazimabadi.CawnMacbud/1329MuhammadAshrafCazimabadi.CawnMacbud.Shamela0005760-ara1",
+  "title": "عون المعبود",
+  "author": "العظيم آبادي",
+  "died": 1329,
+  "file": "1329MuhammadAshrafCazimabadi.CawnMacbud.Shamela0005760-ara1",
+  "commit": "fd015b10610f2dfc0c4d8faf14d0a17e54f1f972"
+ },
+ {
+  "key": "tuhfa",
+  "repo": "1375AH",
+  "path": "data/1353IbnCabdRahimMubarakfuri/1353IbnCabdRahimMubarakfuri.TuhfatAhwadhi/1353IbnCabdRahimMubarakfuri.TuhfatAhwadhi.Shamela0021662-ara1",
+  "title": "تحفة الأحوذي",
+  "author": "المباركفوري",
+  "died": 1353,
+  "file": "1353IbnCabdRahimMubarakfuri.TuhfatAhwadhi.Shamela0021662-ara1",
+  "commit": "e31bfbd7eb7f1e4b8c7e7279719b2ce4fa19ede8"
+ },
+ {
+  "key": "wahidi",
+  "repo": "0475AH",
+  "path": "data/0468IbnAhmadWahidiNaysaburi/0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi/0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.Shamela0000754-ara1",
+  "title": "شرح ديوان المتنبي",
+  "author": "الواحدي",
+  "died": 468,
+  "file": "0468IbnAhmadWahidiNaysaburi.SharhDiwanMutanabbi.Shamela0000754-ara1",
+  "commit": "261c51d1e97ba6c02a35d6aeea88e91e9349f8c6"
+ },
+ {
+  "key": "ukbari",
+  "repo": "0625AH",
+  "path": "data/0616MuhibbDinCukbari/0616MuhibbDinCukbari.SharhDiwanMutanabbi/0616MuhibbDinCukbari.SharhDiwanMutanabbi.Shamela0006908-ara1",
+  "title": "شرح ديوان المتنبي",
+  "author": "العكبري",
+  "died": 616,
+  "file": "0616MuhibbDinCukbari.SharhDiwanMutanabbi.Shamela0006908-ara1",
+  "commit": "b342ddefaa277e3b0e21c1f4cb82be8733d65cf1"
+ },
+ {
+  "key": "tibrizi",
+  "repo": "0525AH",
+  "path": "data/0502IbnCaliTabriziShaybani/0502IbnCaliTabriziShaybani.SharhQasaid/0502IbnCaliTabriziShaybani.SharhQasaid.Shamela0037488-ara1",
+  "title": "شرح القصائد العشر",
+  "author": "الخطيب التبريزي",
+  "died": 502,
+  "file": "0502IbnCaliTabriziShaybani.SharhQasaid.Shamela0037488-ara1",
+  "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6"
+ },
+ {
+  "key": "nahhas",
+  "repo": "0350AH",
+  "path": "data/0338AbuJacfarNahhas/0338AbuJacfarNahhas.IcrabQuran/0338AbuJacfarNahhas.IcrabQuran.Shamela0023587-ara1",
+  "title": "إعراب القرآن",
+  "author": "أبو جعفر النحاس",
+  "died": 338,
+  "file": "0338AbuJacfarNahhas.IcrabQuran.Shamela0023587-ara1",
+  "commit": "cb02146e194af22c78031b7cf90abfabaf02d1a9"
+ },
+ {
+  "key": "tibyan",
+  "repo": "0625AH",
+  "path": "data/0616MuhibbDinCukbari/0616MuhibbDinCukbari.TibyanFiIcrabQuran/0616MuhibbDinCukbari.TibyanFiIcrabQuran.Shamela0022928-ara1",
+  "title": "التبيان في إعراب القرآن",
+  "author": "العكبري",
+  "died": 616,
+  "file": "0616MuhibbDinCukbari.TibyanFiIcrabQuran.Shamela0022928-ara1",
+  "commit": "b342ddefaa277e3b0e21c1f4cb82be8733d65cf1"
+ }
+]

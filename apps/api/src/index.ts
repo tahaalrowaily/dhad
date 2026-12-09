@@ -1121,11 +1121,15 @@ function pageOf(env: Env, id: string): string {
   if (kind === "lost") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "occasion") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "difev" && /^\d/.test(item)) return q(`proverb/${base}/${item.replace(/-c\d+$/, "")}`, "text");
+  if ((kind === "nihaya" || kind === "sharh" || kind === "difev") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/").replace(/-cd+$/, ""))}`;
+  if (kind === "across") return q(`bio/${base}/${item}`, "text");
+  if (kind === "books") return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
   if (kind === "takhrij") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(1).join("/"))}`;
   if (kind === "place" && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
   if (kind === "titlepage") return q(`scan/${base}/n0000`, "scan");
   if (kind === "harakat" && base === "scan") return q(id.slice("harakat/".length), "scan");
   if (kind === "wd" && base === "taqrib") return q(`bio/${base}/${item}`, "text");
+  if (kind === "wd") return q(`citation/${base}/${item.replace(/-c\d+$/, "")}`, "part");
   if (kind === "quotedby") return q(`citation/${base}/${item.replace(/-c\d+$/, "")}`, "part");
   if (kind === "wit") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
@@ -2262,10 +2266,16 @@ async function poemDetail(env: Env, id: string) {
  */
 async function unitLinks(env: Env, id: string) {
   const section = id.split("/")[0];
-  if (!LINK_KINDS[section] && section !== "titlepage" && section !== "takhrij" && section !== "lost") return null;
+  if (!LINK_KINDS[section] && section !== "titlepage" && section !== "takhrij" && section !== "lost" && section !== "wd") return null;
   const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE (task_id = ? OR (task_id > ? AND task_id < ?)) AND verdict = 'ACCEPTED' ORDER BY id LIMIT 400")
     .bind(id, id + "-c", id + "-d").all<{ owner: string; output: string | null }>()).results;
   if (section === "takhrij") return { id, links: await takhrijLinks(env, id.slice("takhrij/".length), rows) };
+  if (section === "wd") {
+    // The names of a book part linked to Wikidata, one per task (wd/<book>/partNNN-cK): the pick most owners agree on.
+    const by = new Map<string, any>();
+    for (const r of rows) { const o = JSON.parse(r.output ?? "{}"); if (!o.item) continue; const k = o.name + "|" + o.item; const x = by.get(k) ?? { name: o.name, item: o.item, label: o.label, died_ce: o.died_ce, owners: new Set<string>() }; x.owners.add(r.owner); by.set(k, x); }
+    return { id, links: [...by.values()].map((x) => ({ ...x, owners: x.owners.size })).sort((a, b) => b.owners - a.owners) };
+  }
   const seen = new Map<string, any>();
   for (const r of rows) for (const l of JSON.parse(r.output ?? "{}").links ?? []) {
     if (!l.yes) continue;

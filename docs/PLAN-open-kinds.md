@@ -16,18 +16,18 @@ and quote. Two owners who quote the same passage agree; three make it trusted.
 | Kind (panel) | Unit | Condition the program checks |
 | --- | --- | --- |
 | `occasion` مناسبة القصيدة | poem | the passage quotes a line of the poem (the quotation matcher finds it). **Built 2026-12-09** on the link engine (packages/core/src/links.ts; 1,835 tasks) |
-| `sharh` الربط بالشروح (poems) | verse | the sharh quotes the verse at that place |
+| `sharh` الربط بالشروح (poems) | verse | the sharh quotes the verse at that place. **Built 2026-12-09** from al-Wahidi on al-Mutanabbi (142 poem parts) and al-Tibrizi on the ten qasidas; al-Ukbari's OpenITI file holds the commentary without the verses, al-Zawzani is not in OpenITI |
 | `lost` أبيات ضائعة | poet | the verse is in the book after the poet's name; meter and rhyme match the poem it joins |
 | `wit` شواهد البيت | verse | the book quotes the verse; the difference is sorted: spelling, a word, the order. **Built 2026-12-09 with `who`** (9,220 tasks) |
 | `who` من قالها | verse | the words «قال فلان…» stand before the quote in the book. **Built 2026-12-09, inside `wit`** |
 | `difev` دليل الاختلاف | reading | each passage is found in a commentary, dictionary or older print and names the reading. **Built 2026-12-09**: one-word differences between prints found in the books and dictionaries we hold (6,544 tasks; narrations wait for the commentaries) |
 | `quotedby` من ينقل عن الكتاب | book part | the later book's passage matches this part's text and names its author. **Built 2026-12-09** (877 tasks; shared verses left out) |
 | `pacross` المثل في كتب الأمثال | proverb | the proverb is in the other book's text, with its story as that book tells it. **Built 2026-12-09** (772 tasks) |
-| `narr` / `across` الراوي في كتب أخرى | narrator | the entry is in al-Kashif or Tahdhib al-Kamal; death year and generation read from it |
-| `nihaya` من كتب غريب الحديث | hadith word | the entry exists in al-Nihaya or Abu Ubayd and names the word |
-| `sharh` الربط بالشروح (hadith) | narration | the commentary quotes the narration's words at that place |
+| `narr` / `across` الراوي في كتب أخرى | narrator | the entry is in al-Kashif or Tahdhib al-Kamal; death year and generation read from it. **Built 2026-12-09** (5,642 narrators); the narration's row points to the same tasks, shown when its chain is cut |
+| `nihaya` من كتب غريب الحديث | hadith word | the entry exists in al-Nihaya or Abu Ubayd and names the word. **Built 2026-12-09** (6,512 narrations, 8,247 passages) |
+| `sharh` الربط بالشروح (hadith) | narration | the commentary quotes the narration's words at that place. **Built 2026-12-09** in Fath al-Bari, al-Nawawi, Awn al-Ma'bud, Tuhfat al-Ahwadhi (7,765 narrations); difev for narrations from the same commentaries (401) |
 | `takhrij` الرواية في كتب أخرى | narration | the program links by words; the chain ends in the same Companion. No grade, ever. **Built 2026-12-09** across the eight collections we hold (11,853 tasks; the Companion's name copied from both chains) |
-| `books` الإعراب في كتب الإعراب | Quran word | the book's passage names the word (al-Nahhas, al-Ukbari) |
+| `books` الإعراب في كتب الإعراب | Quran word | the book's passage names the word (al-Nahhas, al-Ukbari). **Built 2026-12-09** per verse (4,898 verses; the place is checked by the verse number the book prints) |
 | `tafsir` التفاسير على الآيات | verse | the tafsir passage is cut at the verse's place (already partly done by the Quran session). **Done by program**: sixteen tafsirs are split verse by verse from their sources and shown with each verse |
 | `sense` المعنى الواحد في المعاجم | root sense | each dictionary's wording is quoted from its entry for that root. **Built 2026-12-09** from Mukhtar al-Sihah's defining clauses against five dictionaries (1,259 tasks) |
 | `first` أول استعمال | word sense | the quote is in a dated book, earlier than any other given. **Built 2026-12-09**: the oldest dated books we hold that use the word form, outside quoted verses (1,135 tasks) |
@@ -35,7 +35,8 @@ and quote. Two owners who quote the same passage agree; three make it trusted.
 Books needed and not yet held are imported from OpenITI (pinned downloads, already approved): al-Kashif, Tahdhib
 al-Kamal, al-Nihaya, Gharib Abi Ubayd, Fath al-Bari, al-Nawawi's Sharh Muslim, Awn al-Ma'bud, the diwan sharhs
 (al-Zawzani, al-Tibrizi, al-Wahidi, al-Ukbari), I'rab al-Quran (al-Nahhas), al-Tibyan (al-Ukbari), and the other
-proverb books. Each import is one data file and one pack, as `tools/import-books.ts` does today.
+proverb books. **Done 2026-12-09** by tools/ref-books.ts (pinned in data/ref-books.json, not cut into citation tasks) and
+tools/ref-tasks.ts (across, nihaya, sharh, books, difev-hadith); task texts in release texts-23.
 
 Also built 2026-12-09 on books we hold: `lost` أبيات ضائعة (1,060 poems, 2,131 verses: unmatched verses after the poet's name, on the poem's rhyme; the agent vowels each in its meter).
 

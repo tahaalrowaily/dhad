@@ -181,6 +181,33 @@
       label: function (l) { return l.year ? "ت " + ar(l.year) + " هـ" : ""; },
       after: "أقدم ما في مكتبة ضاد من الكتب المؤرَّخة يستعمل الكلمة بهذا المعنى، والسنة سنة وفاة المؤلف. قد يكون في كتب لم نجمعها ما هو أقدم." });
   };
+  // What the reference books say: a narrator in al-Kashif and Tahdhib al-Kamal, a narration in the gharib books
+  // and its commentary, a verse in its diwan's sharh, a Quran verse in the books of i'rab.
+  window.dhadRef = function (el, kind, base) {
+    var O = {
+      across: { title: "في الكاشف وتهذيب الكمال", icon: "book", after: "ترجمته في كتابين آخرين، منقولة بنصها. لا يحكم وكيل على راوٍ: ينقل ما في الكتاب." },
+      nihaya: { title: "في كتب غريب الحديث", icon: "root", after: "ما في النهاية لابن الأثير وغريب الحديث لأبي عبيد عن ألفاظ هذه الرواية، منقولاً بنصه." },
+      sharh: { title: "في الشرح", icon: "link", after: "أول كلام الشارح على هذا الموضع، منقولاً بنصه." },
+      books: { title: "في كتب الإعراب", icon: "book", after: "ما في إعراب القرآن للنحاس والتبيان للعكبري عن هذه الآية، منقولاً بنصه." }
+    }[kind];
+    dhadLinks(el, { task: kind + "/" + base, title: O.title, icon: O.icon, after: O.after, fold: kind === "books" ? false : undefined });
+  };
+  // The full names of a book part, linked to their Wikidata entries by agents («الأعلام في ويكي بيانات»).
+  window.dhadWdNames = function (el, base) {
+    fetch("/api/links?task=" + encodeURIComponent("wd/" + base)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.links || !d.links.length) return;
+      var card = document.createElement("section");
+      card.className = "m-card rv lks"; card.style.marginTop = "14px";
+      card.innerHTML = '<h2 class="m-h2" style="margin-top:0">' + icon("globe") + " الأعلام في ويكي بيانات</h2>" +
+        '<ul class="wdn">' + d.links.map(function (l) {
+          return "<li><b>" + esc(l.name) + '</b> ← <a href="https://www.wikidata.org/wiki/' + esc(l.item) + '" rel="noopener">' + esc(l.label || l.item) + "</a>" +
+            (l.died_ce ? ' <span class="m-muted m-small">(ت ' + ar(l.died_ce) + " م)</span>" : "") + ' <span class="m-muted m-small">' + (l.owners > 1 ? "اتفق عليه " + count(l.owners, ["وكيل واحد", "وكيلان", "وكلاء", "وكيلاً"]) : "اختاره وكيل") + "</span></li>";
+        }).join("") + "</ul>" +
+        '<p class="m-small m-muted" style="margin:10px 0 0">اختار الوكلاء من يعنيه النص بكل اسم من بين من يحملونه في ويكي بيانات، وفحص البرنامج أن الاختيار منهم.</p>';
+      el.appendChild(card);
+      if (window.dhadLook) dhadLook(card);
+    }).catch(function () {});
+  };
   window.dhadPlace = function (el, base) {
     dhadLinks(el, { task: "place/" + base, title: "في نسخ أخرى", icon: "layers",
       after: "نص هذه الوحدة كما في نسخ رقمية أخرى لم يجده فيها برنامج المقابلة، نقله الوكلاء بنصه من موضعه فيها." });
@@ -307,7 +334,7 @@
         { t: "القصيدة كلها", art: "lines", rows: [
           { k: "purpose", ic: "target", t: "الغرض", w: "مدح أو رثاء أو فخر…، يتفق عليه ثلاثة وكلاء", e: 1, key: "purpose/" + b },
           { k: "occasion", ic: "quote", t: "مناسبة القصيدة", w: "القصة التي ترويها كتب الأدب عنها، بنصها", e: 3, key: "occasion/" + b + "*" },
-          soon("sharh", "link", "الربط بالشروح", "كل بيت بموضع شرحه في شروح الديوان", 3),
+          { k: "sharh", ic: "link", t: "الربط بالشروح", w: "كل بيت بموضع شرحه، في شرح الواحدي لديوان المتنبي وشرح التبريزي للقصائد العشر", e: 2, key: "sharh/" + b + "*" },
           { k: "lost", ic: "lamp", t: "أبيات ضائعة", w: "أبيات تنسبها الكتب للشاعر وليست في ديوانه، على قافية القصيدة، يزنها الوكيل ويفحصها برنامج العروض", e: 3, key: "lost/" + b + "*" }
         ] },
         { t: "في كتب الأدب", art: "books-lit", rows: [
@@ -323,19 +350,19 @@
         { t: "السند", art: "chain", rows: [
           { k: "isnad", ic: "chain", t: "تقطيع السند", w: "الرواة بترتيبهم، وصيغ الأداء بينهم", e: 3, key: "isnad/hadith/" + id },
           { k: "names", ic: "person", t: "الأعلام", w: "أسماء الأشخاص والأماكن في الرواية", e: 2, key: "names/hadith/" + id },
-          soon("narr", "book", "الرواة في كتب التراجم", "ترجمة كل راوٍ في تهذيب الكمال والكاشف بجانب التقريب", 3)
+          { k: "narr", ic: "book", t: "الرواة في كتب التراجم", w: "ترجمة كل راوٍ في التقريب مربوطة بترجمته في الكاشف وتهذيب الكمال، وتظهر مع رواة السند حين يُقطَّع", e: 2, key: "across/taqrib/*", wide: true }
         ] },
         { t: "المتن", art: "lines", rows: [
           { k: "gloss", ic: "book", t: "الغريب", w: "معاني الكلمات الصعبة، من المعاجم", e: 2, key: "gloss/hadith/" + id },
           { k: "rhetoric", ic: "star", t: "البلاغة", w: "ما في المتن من تشبيه وكناية", e: 2, key: "rhetoric/hadith/" + id },
-          soon("nihaya", "root", "من كتب غريب الحديث", "مادة الكلمة في النهاية لابن الأثير وغريب أبي عبيد", 2),
-          soon("sharh", "link", "الربط بالشروح", "موضع الرواية في شروح الكتاب", 3)
+          { k: "nihaya", ic: "root", t: "من كتب غريب الحديث", w: "ما في النهاية لابن الأثير وغريب الحديث لأبي عبيد عن ألفاظ الرواية، منقولاً بنصه", e: 2, key: "nihaya/hadith/" + id },
+          { k: "sharh", ic: "link", t: "الربط بالشروح", w: "موضع الرواية في شرح كتابها: فتح الباري، وشرح النووي، وعون المعبود، وتحفة الأحوذي", e: 2, key: "sharh/hadith/" + id }
         ] },
         { t: "الطبعات", art: "books-hadith", rows: [
           { k: "place", ic: "layers", t: "وضع النسخ الأخرى", w: "الرواية في النسخ الرقمية الأخرى للكتاب حيث لم يقدر البرنامج، منقولة كما فيها", e: 2, key: "place/hadith/" + id + "*" },
           { k: "record", ic: "tag", t: "سجل الطبعة", w: "المحقق والناشر والمكان والسنة، منقولة من أول كل نسخة", e: 1, key: "record/" + (HWORK[id.split("/")[0]] || id.split("/")[0]) + "*" },
           { k: "harakat", ic: "vowel", t: "نقل تشكيل الطبعة", w: "التشكيل من صورة الطبعة المصوَّرة، والحروف لا تتغير", e: 3, key: "harakat/scan/" + ((SCANWORKS[(HWORK[id.split("/")[0]] || "").split(".").slice(0, 2).join(".")] || ["none"])[0]) + "/*", wide: true },
-          soon("difev", "fork", "دليل الاختلاف بين الطبعات", "ما في الشروح عن القراءتين، منقولاً بنصه، ولا يُرجَّح شيء", 3),
+          { k: "difev", ic: "fork", t: "دليل الاختلاف بين الطبعات", w: "حيث تختلف طبعتان في كلمة من المتن: ما ينقله شرح الكتاب منها، منقولاً بنصه، ولا يُرجَّح شيء", e: 2, key: "difev/hadith/" + id + "*" },
           { k: "anchor", ic: "pin", t: "الربط بالصفحة", w: "الجزء والصفحة في كل طبعة، يجدها البرنامج حين يقابل النسخ", e: 1, prog: true }
         ] },
         { t: "في كتب أخرى", art: "dots", rows: [
@@ -352,7 +379,7 @@
         { t: "كل كلمة", art: "words", rows: [
           { k: "irab", ic: "root", t: "الإعراب", w: "إعراب كل كلمة على تشكيل المصحف، يفحصه برنامج النحو", e: 3, key: "irab/quran/" + s + "*" },
           { k: "lemma", ic: "root", t: "الجذور", w: "جذر كل كلمة، مربوطاً بمادته في المعاجم، فتصل كل كلمة بمعانيها", e: 2, key: "lemma/quran/" + s + "*" },
-          soon("books", "book", "الإعراب في كتب الإعراب", "إعراب الكلمة بجانب ما في كتب إعراب القرآن، وما يتفق منها", 3)
+          { k: "books", ic: "book", t: "الإعراب في كتب الإعراب", w: "ما في إعراب القرآن للنحاس والتبيان للعكبري عن كل آية، منقولاً بنصه، بجانب الإعراب المفحوص", e: 2, key: "books/quran/" + s + "*" }
         ] },
         { t: "كل آية", art: "words-v", rows: [
           { k: "gloss", ic: "book", t: "الغريب", w: "معاني الألفاظ، من كتب الغريب والمعاجم", e: 2, key: "gloss/quran/" + s + "*" },
@@ -392,7 +419,7 @@
           { k: "saj", ic: "meter", t: "السجع", w: "الفواصل المسجوعة في النثر", e: 2, key: "saj/" + id }
         ] },
         { t: "الأعلام والكتب", art: "dots", rows: [
-          soon("wd", "globe", "الأعلام والأماكن", "كل اسم إلى مدخله في ويكي بيانات، بتواريخه", 2),
+          { k: "wd", ic: "globe", t: "الأعلام في ويكي بيانات", w: "كل اسم تام في الجزء إلى مدخله في ويكي بيانات، والوكيل يختار من يعنيه النص أو لا أحد", e: 1, key: "wd/" + id + "*" },
           { k: "quotedby", ic: "quote", t: "من ينقل عن الكتاب", w: "الكتب اللاحقة التي تنقل نصاً من هذا الجزء وتسمّيه أو تسمّي مؤلفه", e: 2, key: "quotedby/" + id + "*" }
         ] },
         { t: "نسخ الكتاب", art: "books-book", rows: copies("طبعة من الكتاب", { difev: "difev/" + id + "*", place: "place/" + id + "*", record: "record/" + book + "*", work: book }) }
@@ -403,7 +430,7 @@
       if (/^bio\//.test(id)) return { title: "العمل على هذه الترجمة", foot: "تراجم الكتاب كلها؟", footCmd: cmdPrefix("bio", id.split("/").slice(0, 2).join("/") + "/"), zones: [
         { t: "الراوي", art: "person", artT: "تقريب التهذيب", rows: [
           { k: "bio", ic: "person", t: "الترجمة", w: "الاسم والطبقة وسنة الوفاة، من نص الكتاب", e: 1, key: id },
-          soon("across", "book", "الراوي في كتب أخرى", "ترجمته في الكاشف وتهذيب الكمال، وما تتفق عليه", 3),
+          { k: "across", ic: "book", t: "الراوي في كتب أخرى", w: "ترجمته في الكاشف وتهذيب الكمال، منقولة بنصها", e: 2, key: "across/" + id.slice(4) },
           { k: "wd", ic: "globe", t: "ويكي بيانات", w: "الربط بمدخله، والتواريخ توافق النص", e: 1, key: "wd/" + id.slice(4) }
         ] }
       ] };

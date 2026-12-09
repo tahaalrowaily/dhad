@@ -244,6 +244,9 @@
    */
   var agreement = function (root, h) {
     if (window.dhadVersions) dhadVersions.unit(root.querySelector(".hagree"), "hadith", h.col, h.id);
+    // The narration in copies the comparison program did not line up, as agents found it there.
+    var hp = root.querySelector(".hagree");
+    if (hp && window.dhadPlace) { var bx = document.createElement("div"); hp.parentNode.insertBefore(bx, hp.nextSibling); dhadPlace(bx, "hadith/" + h.id); }
   };
 
   /** One narration in full, in the mockup's reading layout, with its chapter's other narrations under it. */

@@ -771,3 +771,9 @@ html.still .qt-th i{transform:none}html.still .sc-t p{clip-path:none}html.still 
 }
 .c-hero .show{min-height:480px}
 @media (max-width:520px){.c-hero .show{min-height:640px}}
+/* The headline's second line keeps «ونتحقق من كل» and its rotating word together, and the headline's size follows its
+   column so that line (with the longest word) always fits: it is about 11 em wide. */
+.c-hero>.rv:first-child{container-type:inline-size}
+.c-hero h1{font-size:min(clamp(1.75rem,1.1rem + 2.9vw,3.5rem),8.6cqi)}
+@media (max-width:520px){.c-hero h1{font-size:min(clamp(1.55rem,6.8vw,2rem),8.6cqi)}}
+.c-hero h1 .l2{white-space:nowrap}

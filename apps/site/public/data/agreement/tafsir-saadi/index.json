@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "saadi",
+ "work": "tafsir-saadi",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "saadi"
+  }
+ },
+ "sources": [
+  {
+   "id": "Tafsir10098",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 10098",
+   "lineage": "Tafsir10098",
+   "counts": {
+    "agree": 3522,
+    "differs": 1607,
+    "absent": 92
+   },
+   "source": {
+    "repo": "OpenITI/1400AH",
+    "commit": "f3f054e9907a8375fa1ca76094d2a2e4f9cc84be",
+    "path": "data/1376CabdRahmanSacdi/1376CabdRahmanSacdi.TaysirKarimRahman/1376CabdRahmanSacdi.TaysirKarimRahman.Tafsir10098-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5221,
+  "agree": 3522,
+  "differs": 1607,
+  "absent": 92,
+  "all": 3522
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

@@ -6617,5 +6617,308 @@
     }
    ]
   }
+ },
+ {
+  "id": "tafsir-tabari",
+  "kind": "tafsir",
+  "title": "جامع البيان عن تأويل آي القرآن",
+  "author": "الطبري",
+  "openiti": [
+   {
+    "v": "0310Tabari.JamicBayan.JK000164-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0310Tabari.JamicBayan.Shamela0000043-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0310Tabari.JamicBayan.Tafsir01001-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-ibnkathir",
+  "kind": "tafsir",
+  "title": "تفسير القرآن العظيم",
+  "author": "ابن كثير",
+  "openiti": [
+   {
+    "v": "0774IbnKathir.TafsirQuran.JK000161-ara2",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0774IbnKathir.TafsirQuran.ShamAY0034045-ara5",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0774IbnKathir.TafsirQuran.ShamAY0034063-ara3",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0774IbnKathir.TafsirQuran.Shamela0008473-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0774IbnKathir.TafsirQuran.Shamela0023604-ara4",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0774IbnKathir.TafsirQuran.Tafsir01007-ara7",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-baghawi",
+  "kind": "tafsir",
+  "title": "معالم التنزيل",
+  "author": "البغوي",
+  "openiti": [
+   {
+    "v": "0510IbnMascudBaghawi.Tafsir.JK000464-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0510IbnMascudBaghawi.Tafsir.Shamela0000041-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0510IbnMascudBaghawi.Tafsir.Shamela0012217-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0510IbnMascudBaghawi.Tafsir.Tafsir02013-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-qurtubi",
+  "kind": "tafsir",
+  "title": "الجامع لأحكام القرآن",
+  "author": "القرطبي",
+  "openiti": [
+   {
+    "v": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.JK000160-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Shamela0020855-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Tafsir01005-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-ibnatiyya",
+  "kind": "tafsir",
+  "title": "المحرر الوجيز",
+  "author": "ابن عطية",
+  "openiti": [
+   {
+    "v": "0541IbnCatiyyaAndalusi.MuharrarWajiz.JK001447-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0541IbnCatiyyaAndalusi.MuharrarWajiz.Shamela0023632-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0541IbnCatiyyaAndalusi.MuharrarWajiz.Tafsir02014-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-zamakhshari",
+  "kind": "tafsir",
+  "title": "الكشاف",
+  "author": "الزمخشري",
+  "openiti": [
+   {
+    "v": "0538JarAllahZamakhshari.Kashshaf.JK001496-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0538JarAllahZamakhshari.Kashshaf.ShamAY0034052-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0538JarAllahZamakhshari.Kashshaf.Shamela0023627-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0538JarAllahZamakhshari.Kashshaf.Tafsir01002-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-nasafi",
+  "kind": "tafsir",
+  "title": "مدارك التنزيل وحقائق التأويل",
+  "author": "النسفي",
+  "openiti": [
+   {
+    "v": "0710IbnAhmadHafizDinNasafi.Tafsir.JK000876-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0710IbnAhmadHafizDinNasafi.Tafsir.ShamAY0034061-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0710IbnAhmadHafizDinNasafi.Tafsir.Shamela0001394-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0710IbnAhmadHafizDinNasafi.Tafsir.Tafsir02017-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-jalalayn",
+  "kind": "tafsir",
+  "title": "تفسير الجلالين",
+  "author": "المحلي والسيوطي",
+  "openiti": [
+   {
+    "v": "0911Suyuti.TafsirJalalayn.JK000818-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0911Suyuti.TafsirJalalayn.Shamela0012876-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0911Suyuti.TafsirJalalayn.Tafsir01008-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-abussuud",
+  "kind": "tafsir",
+  "title": "إرشاد العقل السليم",
+  "author": "أبو السعود",
+  "openiti": [
+   {
+    "v": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.JK000458-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Shamela0001429-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Tafsir02028-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-shawkani",
+  "kind": "tafsir",
+  "title": "فتح القدير",
+  "author": "الشوكاني",
+  "openiti": [
+   {
+    "v": "1255Shawkani.FathQadir.JK000465-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "1255Shawkani.FathQadir.ShamAY0034054-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "1255Shawkani.FathQadir.Shamela0023623-ara1",
+    "ed": "",
+    "tok": 0
+   },
+   {
+    "v": "1255Shawkani.FathQadir.Tafsir01009-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-saadi",
+  "kind": "tafsir",
+  "title": "تيسير الكريم الرحمن",
+  "author": "السعدي",
+  "openiti": [
+   {
+    "v": "1376CabdRahmanSacdi.TaysirKarimRahman.Tafsir10098-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
+ },
+ {
+  "id": "tafsir-shinqiti",
+  "kind": "tafsir",
+  "title": "أضواء البيان",
+  "author": "الشنقيطي",
+  "openiti": [
+   {
+    "v": "1393MuhammadAminShanqiti.AdwaBayan.Tafsir07055-ara1",
+    "ed": "",
+    "tok": 0
+   }
+  ],
+  "scans": []
  }
 ]

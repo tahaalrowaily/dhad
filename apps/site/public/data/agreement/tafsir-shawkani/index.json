@@ -1,0 +1,90 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "shawkani",
+ "work": "tafsir-shawkani",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "shawkani"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000465",
+   "label": "نسخة جامع الكتب الإسلامية رقم 465",
+   "lineage": "JK000465",
+   "counts": {
+    "agree": 0,
+    "differs": 835,
+    "absent": 19
+   },
+   "source": {
+    "repo": "OpenITI/1275AH",
+    "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+    "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.JK000465-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0034054",
+   "label": "نسخة الشاملة رقم 34054",
+   "lineage": "ShamAY0034054",
+   "counts": {
+    "agree": 0,
+    "differs": 835,
+    "absent": 19
+   },
+   "source": {
+    "repo": "OpenITI/1275AH",
+    "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+    "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.ShamAY0034054-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0023623",
+   "label": "نسخة المكتبة الشاملة رقم 23623",
+   "lineage": "Shamela0023623",
+   "counts": {
+    "agree": 407,
+    "differs": 447,
+    "absent": 0
+   },
+   "source": {
+    "repo": "OpenITI/1275AH",
+    "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+    "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.Shamela0023623-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir01009",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 1009",
+   "lineage": "Tafsir01009",
+   "counts": {
+    "agree": 5,
+    "differs": 832,
+    "absent": 17
+   },
+   "source": {
+    "repo": "OpenITI/1275AH",
+    "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+    "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.Tafsir01009-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 854,
+  "agree": 407,
+  "differs": 837,
+  "absent": 19,
+  "all": 0
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

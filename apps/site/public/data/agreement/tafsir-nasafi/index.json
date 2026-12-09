@@ -1,0 +1,90 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "nasafi",
+ "work": "tafsir-nasafi",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "nasafi"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000876",
+   "label": "نسخة جامع الكتب الإسلامية رقم 876",
+   "lineage": "JK000876",
+   "counts": {
+    "agree": 751,
+    "differs": 5379,
+    "absent": 15
+   },
+   "source": {
+    "repo": "OpenITI/0725AH",
+    "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+    "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.JK000876-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0034061",
+   "label": "نسخة الشاملة رقم 34061",
+   "lineage": "ShamAY0034061",
+   "counts": {
+    "agree": 266,
+    "differs": 5850,
+    "absent": 29
+   },
+   "source": {
+    "repo": "OpenITI/0725AH",
+    "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+    "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.ShamAY0034061-ara1",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0001394",
+   "label": "نسخة المكتبة الشاملة رقم 1394",
+   "lineage": "Shamela0001394",
+   "counts": {
+    "agree": 6103,
+    "differs": 36,
+    "absent": 6
+   },
+   "source": {
+    "repo": "OpenITI/0725AH",
+    "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+    "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.Shamela0001394-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir02017",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 2017",
+   "lineage": "Tafsir02017",
+   "counts": {
+    "agree": 286,
+    "differs": 5829,
+    "absent": 30
+   },
+   "source": {
+    "repo": "OpenITI/0725AH",
+    "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+    "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.Tafsir02017-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 6145,
+  "agree": 6119,
+  "differs": 5997,
+  "absent": 44,
+  "all": 132
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

@@ -1,0 +1,42 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "shinqiti",
+ "work": "tafsir-shinqiti",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "shinqiti"
+  }
+ },
+ "sources": [
+  {
+   "id": "Tafsir07055",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 7055",
+   "lineage": "Tafsir07055",
+   "counts": {
+    "agree": 617,
+    "differs": 1708,
+    "absent": 220
+   },
+   "source": {
+    "repo": "OpenITI/1400AH",
+    "commit": "f3f054e9907a8375fa1ca76094d2a2e4f9cc84be",
+    "path": "data/1393MuhammadAminShanqiti/1393MuhammadAminShanqiti.AdwaBayan/1393MuhammadAminShanqiti.AdwaBayan.Tafsir07055-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 2545,
+  "agree": 617,
+  "differs": 1708,
+  "absent": 220,
+  "all": 617
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

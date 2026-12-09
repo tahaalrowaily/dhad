@@ -36,7 +36,7 @@ const HADITH_EDITIONS: Record<string, { id: string; file: string; label: string;
 };
 
 /** Words shown in a difference: the source's own letters and marks, without the punctuation around them. */
-export const bare = (s: string) => s.replace(/[«»"“”(){}\[\]،,؛;:.!؟?]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+export const bare = (s: string) => s.replace(/[«»"“”(){}\[\]﴿﴾،,؛;:.!؟?]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
 
 export interface UnitOut {
   /** per source: "a" agrees, "d" differs, "x" not found in it */
@@ -85,7 +85,94 @@ export function spellNorm(f: { w: string[]; tok: number[]; tokens: string[] }) {
   return { w, tok, tokens: f.tokens };
 }
 const EDITOR = /\[[^\]\n]{2,40}:\s*[\d٠-٩][\d٠-٩\s،,-]*\]|\(\s*[\d٠-٩]+\s*\)/g;
-const fw = (text: string) => { const f = spellNorm(foldedWords(text.replace(EDITOR, " "))); return NORM ? NORM(f) : f; };
+
+/**
+ * Tafsir: the verse words a print quotes in the mushaf's spelling (الصلوة، الزكوة، السموت، ابرهيم) and in the
+ * common spelling are the same text. Applied to the base and to every source alike.
+ */
+const RASM: Record<string, string> = { "السموت": "السماوات", "سموت": "سماوات", "ابرهيم": "ابراهيم", "ابرهم": "ابراهيم", "اسمعيل": "اسماعيل", "الربوا": "الربا", "الرحمان": "الرحمن", "اليل": "الليل", "واليل": "والليل", "باليل": "بالليل",
+  // the small alif of the mushaf written out in full (ذالك، هاذا، لاكن، أولائك)
+  "ذالك": "ذلك", "ذالكم": "ذلكم", "هاذا": "هذا", "هاذه": "هذه", "هاذان": "هذان", "لاكن": "لكن", "ولاكن": "ولكن", "اولائك": "اولئك" };
+export function tafsirNorm(f: { w: string[]; tok: number[]; tokens: string[] }) {
+  // and the hamza on the line before an alif (ءايات، القرءان) is the madda (آيات، القرآن)
+  const w: string[] = [], tok: number[] = [];
+  for (let i = 0; i < f.w.length; i++) {
+    // «ص» after the Prophet's name is the salutation written short
+    if (f.w[i] === "ص" && (w.at(-1) === "النبي" || w.at(-1) === "محمد" || (w.at(-1) === "الله" && w.at(-2) === "رسول"))) { for (const x of ["صلي", "الله", "عليه", "وسلم"]) { w.push(x); tok.push(f.tok[i]); } continue; }
+    const y = f.w[i].replace(/ءا/g, "ا");
+    w.push((RASM[y] ?? y.replace(/(صل|زك|حي|نج|مشك|من)و(ه|ت)/, "$1ا$2")).replace(/ء$/, "ي")); tok.push(f.tok[i]);
+  }
+  return { w, tok, tokens: f.tokens };
+}
+/** A word's letters without its long vowels: the Uthmani and the common spelling of a verse word meet there. */
+const skeleton = (x: string) => x.replace(/[اويء]/g, "");
+let VERSES: Map<number, Set<string>> | null = null;
+/**
+ * A tafsir print that sets each verse (and the sura's name) over its commentary has words at a piece's edge that
+ * ours keeps on the sura page above it: no difference in the commentary. Those words are the verse's own (this one
+ * or a neighbour), after at most two others (the sura's name).
+ */
+export function tafsirHeading(unitId: string, words: string[], edge: boolean) {
+  if (!SURAS) SURAS = (JSON.parse(readFileSync("apps/site/public/data/suras.json", "utf8")) as any[]).map((x) => tafsirNorm(spellNorm(foldedWords(x.name))).w);
+  const near = nearVerses(unitId), sura = SURAS[Math.floor(unitNo(unitId) / 1000) - 1] ?? [];
+  const inVerse = (x: string) => near.some((v) => v.has(skeleton(x)));
+  let ws = words;
+  if (ws.join(" ").startsWith("بسم الله الرحمن الرحيم")) { ws = ws.slice(4); edge = true; }
+  if (ws[0] === "سوره") ws = ws.slice(1);
+  if (!ws.length) return true;
+  // The sura's own name opens each of the print's verse lines: one may stand inside a piece that holds two verses.
+  if (sura.length && sura.every((x, i) => ws[i] === x)) return ws.slice(sura.length).every(inVerse);
+  return edge && ws.length > 0 && ws.every(inVerse);
+}
+let SURAS: string[][] | null = null;
+const nearVerses = (unitId: string) => {
+  if (!VERSES) {
+    VERSES = new Map();
+    for (const v of JSON.parse(readFileSync("data/quran/quranenc-quran.json", "utf8")).verses)
+      VERSES.set(v.sura * 1000 + v.aya, new Set(foldedWords(v.text).w.map(skeleton)));
+  }
+  const n = unitNo(unitId);
+  return [n - 1, n, n + 1].map((k) => VERSES!.get(k)).filter(Boolean) as Set<string>[]; };
+/**
+ * Tafsir: a verse word our copy writes in the common spelling and a print in the mushaf's (آمنوا ءامنوا، جنات جنت،
+ * يا قوم يقوم) is the same word. Judged after the lining up, and only for the words of the verse explained there,
+ * so a difference in the commentary's own words (قال، قل) is never read away.
+ */
+const EDITORIAL = new Set(["الايه", "الايات", "الايتين", "ايه", "سوره", "الطويل", "البسيط", "الوافر", "الكامل", "الرجز", "الرمل", "الخفيف", "السريع", "المتقارب", "المنسرح", "المجتث", "المديد", "الهزج", "المضارع", "المقتضب", "المتدارك"]);
+const EDITOR_HEADS = new Set(["الاثار الوارده في تفسير الايات", "الاثار الوارده في تفسير الايات وسبب النزول", "الاثار الوارده في تفسير الايه", "الاثار الوارده في تفسير الايه وسبب النزول"]);
+export function tafsirSpelling(unitId: string, ours: string[], theirs: string[]) {
+  // Words only one print has, all of them the editors' (a «الآية» after a quoted verse, a «سورة» or a poem's metre
+  // they set in brackets, a heading of theirs): no difference in the commentary.
+  if (!ours.length || !theirs.length) { const w = ours.length ? ours : theirs; return w.length > 0 && (w.every((x) => EDITORIAL.has(x)) || EDITOR_HEADS.has(w.join(" "))); }
+  // the mushaf's open ta (نعمت) is the common round one (نعمة)
+  const k = (ws: string[]) => skeleton(ws.map((x) => x.replace(/ت$/, "ه")).join("").replace(/[ئؤآ]/g, ""));
+  const near = nearVerses(unitId);
+  return k(ours) === k(theirs) && ours.every((x) => !skeleton(x) || near.some((s) => s.has(skeleton(x)) || s.has(skeleton(x).replace(/ه$/, "ت"))));
+}
+let HEADING: ((unitId: string, words: string[], edge: boolean) => boolean) | null = null;
+let SPELLING: ((unitId: string, ours: string[], theirs: string[]) => boolean) | null = null;
+let PRE: ((text: string) => string) | null = null;
+let REFS: RegExp | null = null;
+/**
+ * Tafsir, before the words are read: a verse reference however a print writes it (البقرة 196، [البقرة: 196]،
+ * the running head «البقرة (٣ _ ٤)» a print sets over its pages) and the «الآية» a print adds after a verse it
+ * quotes in part are the editors', not the commentary.
+ */
+export function tafsirPre(text: string) {
+  if (!REFS) {
+    const names = (JSON.parse(readFileSync("apps/site/public/data/suras.json", "utf8")) as any[]).map((x) => String(x.name).replace(/[أإآا]/g, "[أإآا]"));
+    // a reference's number, with the «الآية» (and so on) a print may put after it
+    const name = "(?:سورة\\s*)?(?:" + names.join("|") + ")", num = "[\\d٠-٩]+(?:\\s*[-–_،,/]\\s*[\\d٠-٩]+)*(?:\\s*ا" + H + "ل" + H + "[آا]" + H + "ي" + H + "(?:ة|ات|تين)" + H + "(?![ء-ي]))?";
+    // after the quoted verse (﴿…﴾ البقرة 196), with a colon (البقرة: 196), opening a line under a verse quoted on
+    // its own line (a print that lost the brackets), or a running head alone on its line
+    REFS = new RegExp("(?<=[﴾}]\\s*)" + name + "\\s*:?\\s*" + num + "|" + name + "\\s*:\\s*" + num + "|^[\\s#]*" + name + "\\s+" + num + "|^\\s*" + name + "\\s*\\(\\s*" + num + "\\s*\\)\\s*$", "gm");
+  }
+  return text.replace(REFS, " ").replace(AYA_AFTER, "$1 ");
+}
+const H = "[\\u064B-\\u0652\\u0670]*";
+const AYA_AFTER = new RegExp("([﴾}\\]])\\s*ا" + H + "ل" + H + "[آا]" + H + "ي" + H + "(?:ة|ات|تين)" + H + "(?![ء-ي])", "g");
+// «ﷺ» is the words it stands for: one print writes the sign, another the words.
+const fw = (text: string) => { const f = spellNorm(foldedWords((PRE ? PRE(text) : text).replace(EDITOR, " ").replace(/ﷺ/g, " صلى الله عليه وسلم "))); return NORM ? NORM(f) : f; };
 
 /** One source as a stream of folded words, with the token each came from and where it is. */
 export interface Stream { w: string[]; shown: string[]; place: (i: number) => { id?: string; v?: number; p?: number } | null }
@@ -105,7 +192,7 @@ export function openitiStream(raw: string): Stream {
       v = Number(m[1]); p = v ? Number(m[2]) + 1 : 0; continue;
     }
     // A diwan's library lines (the poem's metre and title as the digital library writes them) are not the poem.
-    const clean = seg.replace(/\bms\d+\b/g, " ").replace(/^#META#.*$/gm, " ").replace(/^[#\s|]*(AUTO\s*)?(البحر|عنوان القصيدة|القافية)\s*:.*$/gm, " ").replace(/^#+\s*\|*\s*/gm, " ").replace(/~~/g, " ")
+    const clean = seg.replace(/جزء\s*:\s*\d+\s*رقم الصفحة\s*:\s*\d+/g, " ").replace(/\bms\d+\b/g, " ").replace(/^#META#.*$/gm, " ").replace(/^[#\s|]*(AUTO\s*)?(البحر|عنوان القصيدة|القافية)\s*:.*$/gm, " ").replace(/^#+\s*\|*\s*/gm, " ").replace(/~~/g, " ")
       .replace(/%~%/g, " ").replace(/@[A-Z0-9]{2,4}@/g, " ").replace(/\[ص:\s*\d+\]/g, " ").replace(/[|$]/g, " ").replace(/_\S*/g, " ");
     const f = fw(clean);
     f.w.forEach((x, k) => { w.push(x); shown.push(f.tokens[f.tok[k]]); vols.push(v); pages.push(p); });
@@ -131,7 +218,9 @@ export function compare(baseUnits: { id: string; text: string }[], sources: Sour
         // Base words shown as the site writes them (the whitespace tokens they came from).
         const words = (from: number, to: number) => to > from ? bare(u.tokens.slice(u.tok[from], u.tok[to - 1] + 1).join(" ")) : "";
         // A heading the source has between units is no difference in the unit's text.
-        const real = x.diffs.filter((d) => !(d.other && /^(باب|كتاب|سوره|فصل)$/.test(d.other[0])));
+        const real = x.diffs.filter((d) => !(d.other && /^(باب|كتاب|سوره|فصل)$/.test(d.other[0]))
+          && !(HEADING && d.other && d.from === d.to && HEADING(u.id, d.other, d.from <= 3 || d.to === u.w.length))
+          && !(SPELLING && SPELLING(u.id, u.w.slice(d.from, d.to), d.other ?? [])));
         const theirs = (d: (typeof real)[number]) => bare(d.ofrom != null && d.oto != null ? st.shown.slice(d.ofrom, d.oto).join(" ") : d.other!.join(" "));
         if (real.length) {
           (o.d ??= {})[src.id] = real.slice(0, MAX_DIFFS).map((d) => [words(d.from, d.to), d.other ? theirs(d) : null]);
@@ -153,7 +242,7 @@ export function compare(baseUnits: { id: string; text: string }[], sources: Sour
 // ---------------------------------------------------------------- the other OpenITI versions
 
 const VERSIONS: Record<string, any[]> = existsSync("data/sources/versions.json") ? JSON.parse(readFileSync("data/sources/versions.json", "utf8")) : {};
-const LIB: Record<string, string> = { Shamela: "المكتبة الشاملة", ShamAY: "الشاملة", JK: "جامع الكتب الإسلامية", Masaha: "المساحة", Zaydiyya: "مكتبة زيدية", ShamIbadiyya: "مكتبة إباضية", Kraken: "OpenITI", Hindawi: "هنداوي", Sham19Y: "الشاملة", ShamAH: "الشاملة", GRAR: "OpenITI" };
+const LIB: Record<string, string> = { Tafsir: "موقع التفاسير (altafsir.com)", Shamela: "المكتبة الشاملة", ShamAY: "الشاملة", JK: "جامع الكتب الإسلامية", Masaha: "المساحة", Zaydiyya: "مكتبة زيدية", ShamIbadiyya: "مكتبة إباضية", Kraken: "OpenITI", Hindawi: "هنداوي", Sham19Y: "الشاملة", ShamAH: "الشاملة", GRAR: "OpenITI" };
 const libOf = (version: string) => { const code = version.split(".").pop()!; const k = Object.keys(LIB).find((x) => code.startsWith(x)); return k ? LIB[k] : "OpenITI"; };
 
 /** A version's name from its edition line: the editor and the publisher where the line gives them, or its library. */
@@ -253,6 +342,27 @@ export function textUnits(key: string) {
   return { work: t.work, base: ts[0]?.source, units: ts.filter((x) => x.id.split("/")[1] === key).map((x) => ({ id: x.id, text: x.text })), sources: versionSources(t.work) };
 }
 
+/**
+ * A classical tafsir as the sura pages show it (Quranpedia's dump cut at each verse, tools/tafsir-classical.ts →
+ * apps/site/public/data/tafsir/<key>/), one unit per verse: tafsir/<key>/<sura×1000+verse>. Its other sources are
+ * the book's OpenITI versions (data/sources/inventory.json, kind tafsir, id tafsir-<key>).
+ */
+export function tafsirUnits(key: string) {
+  const dir = `apps/site/public/data/tafsir/${key}`, units: { id: string; text: string }[] = [];
+  const parts = new Map<string, any>();
+  const part = (s: number, p: number) => { const f = `${dir}/${s}-${p}.json`; if (!parts.has(f)) parts.set(f, existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : { verses: [] }); return parts.get(f); };
+  for (let s = 1; s <= 114; s++) {
+    if (!existsSync(`${dir}/${s}.json`)) continue;
+    parts.clear();
+    for (const v of JSON.parse(readFileSync(`${dir}/${s}.json`, "utf8")).verses as any[]) {
+      const text = v.text ?? (v.p ? part(s, v.p).verses.find((x: any) => x.aya === v.aya)?.text : null);
+      if (text) units.push({ id: `tafsir/${key}/${s * 1000 + v.aya}`, text: String(text).replace(/\t/g, " ") });
+    }
+  }
+  const pin = JSON.parse(readFileSync("data/sources/quranpedia.json", "utf8"));
+  return { work: `tafsir-${key}`, base: { repo: "Quranpedia", site: pin.site, version: pin.manifest?.version, book: key }, units, sources: versionSources(`tafsir-${key}`) };
+}
+
 // ---------------------------------------------------------------- writing
 
 /** The number a unit's id ends with (its place in the work), for the shard it goes in. */
@@ -280,12 +390,16 @@ export function write(kind: string, key: string, r: ReturnType<typeof hadithUnit
 
 const COLLECTIONS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "ahmad"];
 export function run(kind: string, key: string) {
-  NORM = kind === "hadith" ? hadithNorm : null;
+  NORM = kind === "hadith" ? hadithNorm : kind === "tafsir" ? tafsirNorm : null;
+  HEADING = kind === "tafsir" ? tafsirHeading : null;
+  SPELLING = kind === "tafsir" ? tafsirSpelling : null;
+  PRE = kind === "tafsir" ? tafsirPre : null;
   if (kind === "hadith") return write("hadith", key, hadithUnits(key));
   if (kind === "poem") return write("poem", key, poemUnits(key));
   if (kind === "part") return write("part", key, partUnits(key));
   if (kind === "entry") return write("entry", key, entryUnits(key));
   if (kind === "text") return write("text", key, textUnits(key));
+  if (kind === "tafsir") return write("tafsir", key, tafsirUnits(key));
   throw new Error("unknown kind " + kind);
 }
 
@@ -306,7 +420,7 @@ if (import.meta.main) {
     writeFileSync("apps/site/public/data/agreement/works.json", JSON.stringify(done) + "\n");
     console.log(done.length, "works");
   } else if (!kind || !key) {
-    console.error("usage: node tools/agreement.ts <hadith|poem|part|entry|text> <key> | all"); process.exit(1);
+    console.error("usage: node tools/agreement.ts <hadith|poem|part|entry|text|tafsir> <key> | all"); process.exit(1);
   } else {
     // One work: its line in the summary is replaced, the others kept.
     const r = run(kind, key), file = "apps/site/public/data/agreement/works.json";

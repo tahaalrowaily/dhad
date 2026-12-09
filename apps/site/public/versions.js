@@ -80,7 +80,7 @@
       return get(base + shardOf(id) + ".json").then(function (part) {
         var u = part && part[id];
         if (!u || !Object.keys(u.s || {}).length) return false;
-        box.innerHTML = head() + unitHtml(I0, u) + NOTE;
+        box.innerHTML = head() + unitHtml(I0, u) + (kind === "tafsir" ? NOTE.replace("علامات المحققين)", "علامات المحققين، رسم المصحف في كلمات الآية، والآية التي تضعها بعض الطبعات فوق تفسيرها)") : NOTE);
         box.hidden = false;
         if (window.dhadLook) dhadLook(box);
         return true;
@@ -97,7 +97,7 @@
   };
 
   /** The whole work against each of its sources. */
-  var NOUN = { hadith: ["رواية واحدة", "روايتان", "روايات", "رواية"], poem: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"], part: ["جزء واحد", "جزءان", "أجزاء", "جزءاً"], entry: ["مادة واحدة", "مادتان", "مواد", "مادة"], text: ["نص واحد", "نصان", "نصوص", "نصاً"] };
+  var NOUN = { hadith: ["رواية واحدة", "روايتان", "روايات", "رواية"], poem: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"], part: ["جزء واحد", "جزءان", "أجزاء", "جزءاً"], entry: ["مادة واحدة", "مادتان", "مواد", "مادة"], text: ["نص واحد", "نصان", "نصوص", "نصاً"], tafsir: ["موضع واحد", "موضعين", "مواضع", "موضعاً"] };
   var others = function (n) { return n === 1 ? "بمصدر آخر" : n === 2 ? "بمصدرين آخرين" : n <= 10 ? "ب" + ar(n) + " مصادر أخرى" : "ب" + ar(n) + " مصدراً آخر"; };
   var work = function (box, kind, key) {
     if (!box) return Promise.resolve(false);
@@ -121,7 +121,7 @@
       box.innerHTML = head() +
         '<p class="vs-lead">قابل البرنامج ' + count(t.units, N) + " " + others(groups(A.sources).length) + "، كلمة بكلمة" +
         (A.sources.length > 1 && t.all ? "؛ يتفق نص " + count(t.all, N) + " مع كل المصادر حرفاً بحرف" : "") + ".</p>" + rows + copied +
-        '<p class="vs-note">كل اختلاف تراه في صفحة موضعه. ' + NOTE.replace(/^<p class="vs-note">|<\/p>$/g, "") + "</p>";
+        '<p class="vs-note">كل اختلاف تراه في صفحة موضعه. ' + (kind === "tafsir" ? NOTE.replace("علامات المحققين)", "علامات المحققين، رسم المصحف في كلمات الآية، والآية التي تضعها بعض الطبعات فوق تفسيرها)") : NOTE).replace(/^<p class="vs-note">|<\/p>$/g, "") + "</p>";
       box.hidden = false;
       if (window.dhadLook) dhadLook(box);
       return true;

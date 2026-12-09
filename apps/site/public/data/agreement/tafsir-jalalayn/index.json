@@ -1,0 +1,74 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "jalalayn",
+ "work": "tafsir-jalalayn",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "jalalayn"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000818",
+   "label": "نسخة جامع الكتب الإسلامية رقم 818",
+   "lineage": "JK000818",
+   "counts": {
+    "agree": 5699,
+    "differs": 278,
+    "absent": 151
+   },
+   "source": {
+    "repo": "OpenITI/0925AH",
+    "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+    "path": "data/0911Suyuti/0911Suyuti.TafsirJalalayn/0911Suyuti.TafsirJalalayn.JK000818-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Shamela0012876",
+   "label": "نسخة المكتبة الشاملة رقم 12876",
+   "lineage": "Shamela0012876",
+   "counts": {
+    "agree": 5955,
+    "differs": 22,
+    "absent": 151
+   },
+   "source": {
+    "repo": "OpenITI/0925AH",
+    "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+    "path": "data/0911Suyuti/0911Suyuti.TafsirJalalayn/0911Suyuti.TafsirJalalayn.Shamela0012876-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir01008",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 1008",
+   "lineage": "Tafsir01008",
+   "counts": {
+    "agree": 4351,
+    "differs": 1624,
+    "absent": 153
+   },
+   "source": {
+    "repo": "OpenITI/0925AH",
+    "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+    "path": "data/0911Suyuti/0911Suyuti.TafsirJalalayn/0911Suyuti.TafsirJalalayn.Tafsir01008-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 6128,
+  "agree": 5963,
+  "differs": 1800,
+  "absent": 153,
+  "all": 4177
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

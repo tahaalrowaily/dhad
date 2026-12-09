@@ -2635,5 +2635,380 @@
    "edition": "",
    "words": 395178
   }
+ ],
+ "tafsir-tabari": [
+  {
+   "version": "0310Tabari.JamicBayan.JK000164",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0310Tabari/0310Tabari.JamicBayan/0310Tabari.JamicBayan.JK000164-ara1",
+   "file": "0310Tabari.JamicBayan.JK000164-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0310Tabari.JamicBayan.Shamela0000043",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0310Tabari/0310Tabari.JamicBayan/0310Tabari.JamicBayan.Shamela0000043-ara1",
+   "file": "0310Tabari.JamicBayan.Shamela0000043-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0310Tabari.JamicBayan.Tafsir01001",
+   "repo": "OpenITI/0325AH",
+   "commit": "515c48147f3da852f6c2a0a8edc3f703a206a335",
+   "path": "data/0310Tabari/0310Tabari.JamicBayan/0310Tabari.JamicBayan.Tafsir01001-ara1",
+   "file": "0310Tabari.JamicBayan.Tafsir01001-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-ibnkathir": [
+  {
+   "version": "0774IbnKathir.TafsirQuran.JK000161",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.JK000161-ara2",
+   "file": "0774IbnKathir.TafsirQuran.JK000161-ara2",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0774IbnKathir.TafsirQuran.ShamAY0034045",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.ShamAY0034045-ara5",
+   "file": "0774IbnKathir.TafsirQuran.ShamAY0034045-ara5",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0774IbnKathir.TafsirQuran.ShamAY0034063",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.ShamAY0034063-ara3",
+   "file": "0774IbnKathir.TafsirQuran.ShamAY0034063-ara3",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0774IbnKathir.TafsirQuran.Shamela0008473",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.Shamela0008473-ara1.mARkdown",
+   "file": "0774IbnKathir.TafsirQuran.Shamela0008473-ara1.mARkdown",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0774IbnKathir.TafsirQuran.Shamela0023604",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.Shamela0023604-ara4",
+   "file": "0774IbnKathir.TafsirQuran.Shamela0023604-ara4",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0774IbnKathir.TafsirQuran.Tafsir01007",
+   "repo": "OpenITI/0775AH",
+   "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+   "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.Tafsir01007-ara7",
+   "file": "0774IbnKathir.TafsirQuran.Tafsir01007-ara7",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-baghawi": [
+  {
+   "version": "0510IbnMascudBaghawi.Tafsir.JK000464",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.JK000464-ara1",
+   "file": "0510IbnMascudBaghawi.Tafsir.JK000464-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0510IbnMascudBaghawi.Tafsir.Shamela0000041",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.Shamela0000041-ara1.completed",
+   "file": "0510IbnMascudBaghawi.Tafsir.Shamela0000041-ara1.completed",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0510IbnMascudBaghawi.Tafsir.Shamela0012217",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.Shamela0012217-ara1",
+   "file": "0510IbnMascudBaghawi.Tafsir.Shamela0012217-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0510IbnMascudBaghawi.Tafsir.Tafsir02013",
+   "repo": "OpenITI/0525AH",
+   "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+   "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.Tafsir02013-ara1",
+   "file": "0510IbnMascudBaghawi.Tafsir.Tafsir02013-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-qurtubi": [
+  {
+   "version": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.JK000160",
+   "repo": "OpenITI/0675AH",
+   "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+   "path": "data/0671AbuCabdAllahQurtubi/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.JK000160-ara1",
+   "file": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.JK000160-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Shamela0020855",
+   "repo": "OpenITI/0675AH",
+   "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+   "path": "data/0671AbuCabdAllahQurtubi/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Shamela0020855-ara1",
+   "file": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Shamela0020855-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Tafsir01005",
+   "repo": "OpenITI/0675AH",
+   "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+   "path": "data/0671AbuCabdAllahQurtubi/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Tafsir01005-ara1",
+   "file": "0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Tafsir01005-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-ibnatiyya": [
+  {
+   "version": "0541IbnCatiyyaAndalusi.MuharrarWajiz.JK001447",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0541IbnCatiyyaAndalusi/0541IbnCatiyyaAndalusi.MuharrarWajiz/0541IbnCatiyyaAndalusi.MuharrarWajiz.JK001447-ara1",
+   "file": "0541IbnCatiyyaAndalusi.MuharrarWajiz.JK001447-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0541IbnCatiyyaAndalusi.MuharrarWajiz.Shamela0023632",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0541IbnCatiyyaAndalusi/0541IbnCatiyyaAndalusi.MuharrarWajiz/0541IbnCatiyyaAndalusi.MuharrarWajiz.Shamela0023632-ara1.completed",
+   "file": "0541IbnCatiyyaAndalusi.MuharrarWajiz.Shamela0023632-ara1.completed",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0541IbnCatiyyaAndalusi.MuharrarWajiz.Tafsir02014",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0541IbnCatiyyaAndalusi/0541IbnCatiyyaAndalusi.MuharrarWajiz/0541IbnCatiyyaAndalusi.MuharrarWajiz.Tafsir02014-ara1",
+   "file": "0541IbnCatiyyaAndalusi.MuharrarWajiz.Tafsir02014-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-zamakhshari": [
+  {
+   "version": "0538JarAllahZamakhshari.Kashshaf.JK001496",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.Kashshaf/0538JarAllahZamakhshari.Kashshaf.JK001496-ara1",
+   "file": "0538JarAllahZamakhshari.Kashshaf.JK001496-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0538JarAllahZamakhshari.Kashshaf.ShamAY0034052",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.Kashshaf/0538JarAllahZamakhshari.Kashshaf.ShamAY0034052-ara1",
+   "file": "0538JarAllahZamakhshari.Kashshaf.ShamAY0034052-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0538JarAllahZamakhshari.Kashshaf.Shamela0023627",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.Kashshaf/0538JarAllahZamakhshari.Kashshaf.Shamela0023627-ara1",
+   "file": "0538JarAllahZamakhshari.Kashshaf.Shamela0023627-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0538JarAllahZamakhshari.Kashshaf.Tafsir01002",
+   "repo": "OpenITI/0550AH",
+   "commit": "f9d419f2d0ec90dd0270d23fb12665a8f064342e",
+   "path": "data/0538JarAllahZamakhshari/0538JarAllahZamakhshari.Kashshaf/0538JarAllahZamakhshari.Kashshaf.Tafsir01002-ara1",
+   "file": "0538JarAllahZamakhshari.Kashshaf.Tafsir01002-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-nasafi": [
+  {
+   "version": "0710IbnAhmadHafizDinNasafi.Tafsir.JK000876",
+   "repo": "OpenITI/0725AH",
+   "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+   "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.JK000876-ara1",
+   "file": "0710IbnAhmadHafizDinNasafi.Tafsir.JK000876-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0710IbnAhmadHafizDinNasafi.Tafsir.ShamAY0034061",
+   "repo": "OpenITI/0725AH",
+   "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+   "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.ShamAY0034061-ara1",
+   "file": "0710IbnAhmadHafizDinNasafi.Tafsir.ShamAY0034061-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0710IbnAhmadHafizDinNasafi.Tafsir.Shamela0001394",
+   "repo": "OpenITI/0725AH",
+   "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+   "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.Shamela0001394-ara1",
+   "file": "0710IbnAhmadHafizDinNasafi.Tafsir.Shamela0001394-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0710IbnAhmadHafizDinNasafi.Tafsir.Tafsir02017",
+   "repo": "OpenITI/0725AH",
+   "commit": "1776694f4dc0e984e66c5bb5f91b00833ba23f43",
+   "path": "data/0710IbnAhmadHafizDinNasafi/0710IbnAhmadHafizDinNasafi.Tafsir/0710IbnAhmadHafizDinNasafi.Tafsir.Tafsir02017-ara1",
+   "file": "0710IbnAhmadHafizDinNasafi.Tafsir.Tafsir02017-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-jalalayn": [
+  {
+   "version": "0911Suyuti.TafsirJalalayn.JK000818",
+   "repo": "OpenITI/0925AH",
+   "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+   "path": "data/0911Suyuti/0911Suyuti.TafsirJalalayn/0911Suyuti.TafsirJalalayn.JK000818-ara1",
+   "file": "0911Suyuti.TafsirJalalayn.JK000818-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0911Suyuti.TafsirJalalayn.Shamela0012876",
+   "repo": "OpenITI/0925AH",
+   "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+   "path": "data/0911Suyuti/0911Suyuti.TafsirJalalayn/0911Suyuti.TafsirJalalayn.Shamela0012876-ara1",
+   "file": "0911Suyuti.TafsirJalalayn.Shamela0012876-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0911Suyuti.TafsirJalalayn.Tafsir01008",
+   "repo": "OpenITI/0925AH",
+   "commit": "d09b86e88061df914c2ed4e0e5d733d339ce5381",
+   "path": "data/0911Suyuti/0911Suyuti.TafsirJalalayn/0911Suyuti.TafsirJalalayn.Tafsir01008-ara1",
+   "file": "0911Suyuti.TafsirJalalayn.Tafsir01008-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-abussuud": [
+  {
+   "version": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.JK000458",
+   "repo": "OpenITI/1000AH",
+   "commit": "b9da7c9f875b60385a8d6183dad283bc6c2b641c",
+   "path": "data/0982IbnMuhammadAbuSucud/0982IbnMuhammadAbuSucud.IrshadCaqlSalim/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.JK000458-ara1",
+   "file": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.JK000458-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Shamela0001429",
+   "repo": "OpenITI/1000AH",
+   "commit": "b9da7c9f875b60385a8d6183dad283bc6c2b641c",
+   "path": "data/0982IbnMuhammadAbuSucud/0982IbnMuhammadAbuSucud.IrshadCaqlSalim/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Shamela0001429-ara1",
+   "file": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Shamela0001429-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Tafsir02028",
+   "repo": "OpenITI/1000AH",
+   "commit": "b9da7c9f875b60385a8d6183dad283bc6c2b641c",
+   "path": "data/0982IbnMuhammadAbuSucud/0982IbnMuhammadAbuSucud.IrshadCaqlSalim/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Tafsir02028-ara1",
+   "file": "0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Tafsir02028-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-shawkani": [
+  {
+   "version": "1255Shawkani.FathQadir.JK000465",
+   "repo": "OpenITI/1275AH",
+   "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+   "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.JK000465-ara1",
+   "file": "1255Shawkani.FathQadir.JK000465-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "1255Shawkani.FathQadir.ShamAY0034054",
+   "repo": "OpenITI/1275AH",
+   "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+   "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.ShamAY0034054-ara1",
+   "file": "1255Shawkani.FathQadir.ShamAY0034054-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "1255Shawkani.FathQadir.Shamela0023623",
+   "repo": "OpenITI/1275AH",
+   "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+   "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.Shamela0023623-ara1",
+   "file": "1255Shawkani.FathQadir.Shamela0023623-ara1",
+   "edition": "",
+   "words": 0
+  },
+  {
+   "version": "1255Shawkani.FathQadir.Tafsir01009",
+   "repo": "OpenITI/1275AH",
+   "commit": "d6d3091d7477cc4d2f4cdcd71e5873e90f5d28e8",
+   "path": "data/1255Shawkani/1255Shawkani.FathQadir/1255Shawkani.FathQadir.Tafsir01009-ara1",
+   "file": "1255Shawkani.FathQadir.Tafsir01009-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-saadi": [
+  {
+   "version": "1376CabdRahmanSacdi.TaysirKarimRahman.Tafsir10098",
+   "repo": "OpenITI/1400AH",
+   "commit": "f3f054e9907a8375fa1ca76094d2a2e4f9cc84be",
+   "path": "data/1376CabdRahmanSacdi/1376CabdRahmanSacdi.TaysirKarimRahman/1376CabdRahmanSacdi.TaysirKarimRahman.Tafsir10098-ara1",
+   "file": "1376CabdRahmanSacdi.TaysirKarimRahman.Tafsir10098-ara1",
+   "edition": "",
+   "words": 0
+  }
+ ],
+ "tafsir-shinqiti": [
+  {
+   "version": "1393MuhammadAminShanqiti.AdwaBayan.Tafsir07055",
+   "repo": "OpenITI/1400AH",
+   "commit": "f3f054e9907a8375fa1ca76094d2a2e4f9cc84be",
+   "path": "data/1393MuhammadAminShanqiti/1393MuhammadAminShanqiti.AdwaBayan/1393MuhammadAminShanqiti.AdwaBayan.Tafsir07055-ara1",
+   "file": "1393MuhammadAminShanqiti.AdwaBayan.Tafsir07055-ara1",
+   "edition": "",
+   "words": 0
+  }
  ]
 }

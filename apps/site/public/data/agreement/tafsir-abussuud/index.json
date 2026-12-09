@@ -1,0 +1,74 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "abussuud",
+ "work": "tafsir-abussuud",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "abussuud"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000458",
+   "label": "نسخة جامع الكتب الإسلامية رقم 458",
+   "lineage": "JK000458",
+   "counts": {
+    "agree": 4799,
+    "differs": 482,
+    "absent": 41
+   },
+   "source": {
+    "repo": "OpenITI/1000AH",
+    "commit": "b9da7c9f875b60385a8d6183dad283bc6c2b641c",
+    "path": "data/0982IbnMuhammadAbuSucud/0982IbnMuhammadAbuSucud.IrshadCaqlSalim/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.JK000458-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Shamela0001429",
+   "label": "نسخة المكتبة الشاملة رقم 1429",
+   "lineage": "Shamela0001429",
+   "counts": {
+    "agree": 4684,
+    "differs": 597,
+    "absent": 41
+   },
+   "source": {
+    "repo": "OpenITI/1000AH",
+    "commit": "b9da7c9f875b60385a8d6183dad283bc6c2b641c",
+    "path": "data/0982IbnMuhammadAbuSucud/0982IbnMuhammadAbuSucud.IrshadCaqlSalim/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Shamela0001429-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir02028",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 2028",
+   "lineage": "Tafsir02028",
+   "counts": {
+    "agree": 1096,
+    "differs": 4182,
+    "absent": 44
+   },
+   "source": {
+    "repo": "OpenITI/1000AH",
+    "commit": "b9da7c9f875b60385a8d6183dad283bc6c2b641c",
+    "path": "data/0982IbnMuhammadAbuSucud/0982IbnMuhammadAbuSucud.IrshadCaqlSalim/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.Tafsir02028-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5322,
+  "agree": 5010,
+  "differs": 4206,
+  "absent": 44,
+  "all": 1072
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

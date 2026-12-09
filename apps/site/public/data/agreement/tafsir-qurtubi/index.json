@@ -1,0 +1,74 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "qurtubi",
+ "work": "tafsir-qurtubi",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "qurtubi"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000160",
+   "label": "نسخة جامع الكتب الإسلامية رقم 160",
+   "lineage": "JK000160",
+   "counts": {
+    "agree": 215,
+    "differs": 3667,
+    "absent": 114
+   },
+   "source": {
+    "repo": "OpenITI/0675AH",
+    "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+    "path": "data/0671AbuCabdAllahQurtubi/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.JK000160-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Shamela0020855",
+   "label": "نسخة المكتبة الشاملة رقم 20855",
+   "lineage": "Shamela0020855",
+   "counts": {
+    "agree": 1020,
+    "differs": 2893,
+    "absent": 83
+   },
+   "source": {
+    "repo": "OpenITI/0675AH",
+    "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+    "path": "data/0671AbuCabdAllahQurtubi/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Shamela0020855-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir01005",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 1005",
+   "lineage": "Tafsir01005",
+   "counts": {
+    "agree": 378,
+    "differs": 3539,
+    "absent": 79
+   },
+   "source": {
+    "repo": "OpenITI/0675AH",
+    "commit": "8224be4f76e930bc40b76365473366f5b20c4608",
+    "path": "data/0671AbuCabdAllahQurtubi/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran/0671AbuCabdAllahQurtubi.JamicLiAhkamQuran.Tafsir01005-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 3996,
+  "agree": 1129,
+  "differs": 3772,
+  "absent": 131,
+  "all": 154
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

@@ -1,0 +1,122 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "ibnkathir",
+ "work": "tafsir-ibnkathir",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "ibnkathir"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000161",
+   "label": "نسخة جامع الكتب الإسلامية رقم 161",
+   "lineage": "JK000161",
+   "counts": {
+    "agree": 454,
+    "differs": 4208,
+    "absent": 778
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.JK000161-ara2",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "ShamAY0034045",
+   "label": "نسخة الشاملة رقم 34045",
+   "lineage": "ShamAY0034045",
+   "counts": {
+    "agree": 318,
+    "differs": 3777,
+    "absent": 1345
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.ShamAY0034045-ara5",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "ShamAY0034063",
+   "label": "نسخة الشاملة رقم 34063",
+   "lineage": "ShamAY0034063",
+   "counts": {
+    "agree": 618,
+    "differs": 4309,
+    "absent": 513
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.ShamAY0034063-ara3",
+    "library": "الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0008473",
+   "label": "نسخة المكتبة الشاملة رقم 8473",
+   "lineage": "Shamela0008473",
+   "counts": {
+    "agree": 2917,
+    "differs": 2255,
+    "absent": 268
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.Shamela0008473-ara1.mARkdown",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0023604",
+   "label": "نسخة المكتبة الشاملة رقم 23604",
+   "lineage": "Shamela0023604",
+   "counts": {
+    "agree": 715,
+    "differs": 4429,
+    "absent": 296
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.Shamela0023604-ara4",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir01007",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 1007",
+   "lineage": "Tafsir01007",
+   "counts": {
+    "agree": 661,
+    "differs": 4378,
+    "absent": 401
+   },
+   "source": {
+    "repo": "OpenITI/0775AH",
+    "commit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "path": "data/0774IbnKathir/0774IbnKathir.TafsirQuran/0774IbnKathir.TafsirQuran.Tafsir01007-ara7",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5440,
+  "agree": 2988,
+  "differs": 4924,
+  "absent": 1716,
+  "all": 149
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

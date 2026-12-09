@@ -320,7 +320,13 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
    tafsirs from Quranpedia's dumps (`tools/tafsir-classical.ts`, pinned in `data/sources/quranpedia.json`), each cut
    where the book quotes a verse, never by Quranpedia's page filing; coverage per book in `data/quran/README.md`.
    Held: the King Fahd Complex text (its new site offers no text download or terms yet) and the Quran Foundation's QPC
-   text (no redistribution), and Ibn Juzayy's tafsir (its print marks no verses: 7% provable). Left: each classical tafsir read against its OpenITI print (`النص في المصادر` for tafsir).
+   text (no redistribution), and Ibn Juzayy's tafsir (its print marks no verses: 7% provable). Each classical tafsir is read against its OpenITI prints (done
+   2026-12-09: 39 versions, Shia-library copies left out; `node tools/agreement.ts tafsir <key>`, kind `tafsir`, a
+   unit per piece by its first verse). Read away as the editors', not the commentary: a verse reference however
+   written, a print's verse line and sura name set over each piece, a lone «الآية» after a quoted verse, a bracketed
+   metre, the mushaf's spelling of the verse's own words, «ص» for the salutation. Shown in each verse's sheet on the
+   sura page, and the whole book in «مصدر النص». Our copy's footnotes run into the text and the places Quranpedia
+   cuts differently from the print stay as differences.
 6. **References for agents' work**: classical works that give the same analysis, so agents' answers can be held to
    them, counted as Sources: parsing (al-Nahhas, al-Ukbari's al-Tibyan, the Quranic Arabic Corpus for the Quran),
    rare words (Abu Ubayd's and Ibn al-Athir's books on rare words in hadith), narrators (Tahdhib al-Kamal, al-Kashif).

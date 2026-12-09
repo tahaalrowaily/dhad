@@ -134,6 +134,7 @@
 <script src="/ui.js?v=17"></script>
 <script src="/look.js?v=9"></script>
 <script src="/parts.js?v=5"></script>
+<script src="/versions.js?v=3"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -241,8 +242,11 @@
         var p=m.print||{},pg=x&&x.pg?x.pg.split("/"):null;
         return '<div class="credit"><span>«'+esc(m.name)+'»، '+esc(m.by)+(m.died?' (ت '+esc(m.died)+'هـ)':'')+
           (full?(p.editor?'، تحقيق '+esc(p.editor):'')+(p.publisher?'، '+esc(p.publisher):'')+(p.edition?'، الطبعة '+esc(p.edition):'')+(p.year?'، '+esc(p.year):'')+(pg?'، '+(pg[0]&&(p.vols>1||pg[0]!=="1")?'الجزء '+ar(+pg[0])+' ':'')+'الصفحة '+ar(+pg[1]):''):'')+
-          '، من <a href="https://quranpedia.net" rel="noopener">الموسوعة القرآنية</a></span></div>'+(m.note?'<p class="tfnote">'+esc(m.note)+'</p>':'');
+          '، من <a href="https://quranpedia.net" rel="noopener">الموسوعة القرآنية</a></span></div>'+(m.note?'<p class="tfnote">'+esc(m.note)+'</p>':'')+
+          // The piece against the book's other prints (tools/agreement.ts, kind tafsir; a unit is a piece by its first verse), filled when shown.
+          (full&&x?'<section class="vsrc tfsrc" hidden data-u="tafsir/'+cur+'/'+(s*1000+x.from)+'"></section>':'');
       }
+      function fillSrc(root){var b=root&&root.querySelector(".tfsrc[data-u]:not([data-done])");if(b&&root.offsetParent!==null&&window.dhadVersions){b.dataset.done="1";dhadVersions.unit(b,"tafsir",cur,b.dataset.u);}}
       function glossHtml(v,full){return v.glosses?(full?'<div class="wm">'+v.glosses.map(function(x){return '<div><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':'<div class="gl">'+v.glosses.map(function(x){return '<span><b>'+esc(x.word)+'</b>: '+esc(x.explain)+'</span>';}).join("")+'</div>'):"";}
       // The hard words of a verse are marked on the verse itself: a card on hover or tap gives the meaning and the
       // dictionary entry the agents linked it to.
@@ -360,6 +364,7 @@
           '<h5>'+I("copy")+' استشهد</h5>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)");
         openN=v.n;
         L.drawer("ev-a","سورة "+me.name+"، الآية "+ar(v.n),L.seal(1,0,"std",52),body);
+        fillSrc(document.getElementById("ev-a"));
         // What the books of i'rab say of this verse (agents' quotations), under the drawer's own i'rab.
         var dw=document.querySelector("#ev-a .bd");if(dw&&window.dhadRef){var ib=document.createElement("div");dw.appendChild(ib);dhadRef(ib,"books","quran/s"+String(s).padStart(3,"0")+"/v"+String(v.n).padStart(3,"0"));}
       };
@@ -379,11 +384,11 @@
         var k=cur;
         Promise.all(miss.map(function(e){return loadPart(k,e.p);})).then(function(){
           if(k!==cur)return;
-          var row=document.getElementById("v"+n),pn=row&&row.querySelector('.ppane[data-p="tafsir"]');if(pn)pn.innerHTML=picker()+tafsirHtml(v,true);
+          var row=document.getElementById("v"+n),pn=row&&row.querySelector('.ppane[data-p="tafsir"]');if(pn){pn.innerHTML=picker()+tafsirHtml(v,true);fillSrc(pn);}
           if(openN===n)openV(v);
         }).catch(function(){window.dhadToast&&dhadToast("تعذّر تحميل التفسير كاملاً، حاول مرة أخرى");});
       };
-      document.addEventListener("click",function(e){var b=e.target.closest("[data-sheet]"),cv=b&&b.closest(".cv");if(cv&&cv.dataset.n)needFull(+cv.dataset.n);});
+      document.addEventListener("click",function(e){var b=e.target.closest("[data-sheet]"),cv=b&&b.closest(".cv");if(cv&&cv.dataset.n){needFull(+cv.dataset.n);setTimeout(function(){fillSrc(cv.querySelector('.ppane[data-p="tafsir"]'));},0);}});
       document.addEventListener("click",function(e){
         var b=e.target.closest('[data-ev="ev-a"][data-v]');if(!b)return;var v=V[+b.dataset.v];if(!v)return;openV(v);
       },true);
@@ -396,7 +401,7 @@
         d.verses.forEach(function(v){
           var row=document.getElementById("v"+v.n);if(!row)return;
           var l=row.querySelector(".cv-l.l-tafsir");if(l)l.outerHTML=P.under("tafsir","التفسير",tafsirHtml(v,false),"");
-          var pn=row.querySelector('.ppane[data-p="tafsir"]');if(pn)pn.innerHTML=picker()+tafsirHtml(v,true);
+          var pn=row.querySelector('.ppane[data-p="tafsir"]');if(pn){pn.innerHTML=picker()+tafsirHtml(v,true);fillSrc(pn);}
         });
         var op=main.querySelector(".cv.open");if(op&&op.dataset.n)needFull(+op.dataset.n);
         // The drawer is only filled here; it opens on its own button, so a closed one stays closed.
@@ -407,11 +412,13 @@
         var b=e.target.closest(".tfpick [data-tf]");if(!b)return;var k=b.dataset.tf;if(k===cur)return;
         b.setAttribute("aria-busy","true");
         (k==="arabic_mokhtasar"?Promise.resolve(null):loadTf(k).then(function(x){TF[k]=x;})).then(function(){
-          cur=k;try{localStorage.setItem("dhad-tafsir",k);}catch(e){}redraw();
+          cur=k;try{localStorage.setItem("dhad-tafsir",k);}catch(e){}redraw();tfWork();
         }).catch(function(){b.removeAttribute("aria-busy");window.dhadToast&&dhadToast("تعذّر تحميل هذا التفسير، حاول مرة أخرى");});
       });
       document.addEventListener("click",function(e){var x=e.target.closest(".ev [data-cmd]");if(x)dhadCopy(x.getAttribute("data-cmd"),"نُسخت التعليمات لوكيلك");});
+      var tfWork=function(){var b=document.getElementById("tfwork");if(!b)return;b.hidden=true;b.innerHTML="";if(isQP()&&window.dhadVersions)dhadVersions.work(b,"tafsir",cur);};
       srcDrawer(tf0,TFI.map(function(t){return t.db&&tf0?{key:t.key,name:tf0.name,by:tf0.by,site:tf0.site,url:tf0.url,fetched:tf0.fetched}:t;}));
+      tfWork();
       if(/^#v\d+$/.test(location.hash)){var t=main.querySelector('[data-a="'+location.hash.slice(2)+'"]');if(t){t.scrollIntoView({block:"center"});t.classList.add("on");}}
       dhadLook(main);
     }).catch(function(e){var x=document.createElement('div');main.appendChild(x);dhadError(x,'تعذّر تحميل السورة',null,e);});
@@ -428,6 +435,7 @@
         L.src("digital","مصحف حفص في الموسوعة القرآنية","بالرسم العثماني، موافقاً لطبعة مجمع الملك فهد، من ملفات بيانات الموسوعة القرآنية. يُقابَل به نص تنزيل ولا يُعرض.","","","https://quranpedia.net")+'</div>'+
       '<h5>'+I("book")+' التفسير</h5><div class="srcs">'+tfs.filter(function(t){return t.lineage!=="Quranpedia";}).map(function(t){return L.src("quote",t.name,(t.by?esc(t.by)+"، ":"")+"من "+esc(t.site||"موسوعة القرآن الكريم (QuranEnc.com)")+day(t.fetched),"","",t.url||"https://quranenc.com");}).join("")+'</div>'+
       (tfs.some(function(t){return t.lineage==="Quranpedia";})?'<h5>'+I("book")+' كتب التفسير من الموسوعة القرآنية</h5><p class="m-small m-muted">من ملفات بيانات الموسوعة القرآنية (Quranpedia.net). يقرأ البرنامج الكتاب كله بترتيبه، ولا يضع نصاً تحت آية إلا حيث يقتبس الكتاب كلماتها، مقابَلةً بنص تنزيل؛ وما لم يقتبسه الكتاب لا يوضع.</p><div class="srcs">'+tfs.filter(function(t){return t.lineage==="Quranpedia";}).map(function(t){var p=t.print||{};return L.src("quote",t.name,esc(t.by)+(t.died?" (ت "+esc(t.died)+"هـ)":"")+(p.editor?"، تحقيق "+esc(p.editor):"")+(p.publisher?"، "+esc(p.publisher):"")+(p.edition?"، الطبعة "+esc(p.edition):"")+(p.year?"، "+esc(p.year):"")+". وُضع على "+ar(t.placed)+" آية من "+ar(t.units)+(t.dump&&t.dump.manifest?"، من نسخة البيانات "+esc(t.dump.manifest):""),"","","https://quranpedia.net");}).join("")+'</div>':'')+
+      '<section class="vsrc" id="tfwork" hidden></section>'+
       '<p style="margin-top:12px">'+QE+'</p>'+
       '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,"النص كما في المصدر، لا يغيّره وكيل ولا برنامج"],[1,"قوبل النص بنسختين أخريين من نص المصحف حرفاً بحرف"],[1,"الإعراب يفحصه برنامج النحو على حركات النص نفسه"],[1,"كل تفسير منقول بنصه، ومعه اسم كتابه ومصدره"],[1,"لا يوضع نص من كتب المتقدمين تحت آية إلا حيث يقتبس الكتاب كلماتها"]]));
   }

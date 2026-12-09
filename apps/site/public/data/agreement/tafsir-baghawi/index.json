@@ -1,0 +1,90 @@
+{
+ "program": "agreement-0.2.0",
+ "kind": "tafsir",
+ "key": "baghawi",
+ "work": "tafsir-baghawi",
+ "base": {
+  "label": "النص المعتمد في الموقع",
+  "source": {
+   "repo": "Quranpedia",
+   "site": "https://quranpedia.net",
+   "version": "2026-12-01",
+   "book": "baghawi"
+  }
+ },
+ "sources": [
+  {
+   "id": "JK000464",
+   "label": "نسخة جامع الكتب الإسلامية رقم 464",
+   "lineage": "JK000464",
+   "counts": {
+    "agree": 923,
+    "differs": 3588,
+    "absent": 984
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.JK000464-ara1",
+    "library": "جامع الكتب الإسلامية"
+   }
+  },
+  {
+   "id": "Shamela0000041",
+   "label": "نسخة المكتبة الشاملة رقم 41",
+   "lineage": "Shamela0000041",
+   "counts": {
+    "agree": 3561,
+    "differs": 1432,
+    "absent": 502
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.Shamela0000041-ara1.completed",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Shamela0012217",
+   "label": "نسخة المكتبة الشاملة رقم 12217",
+   "lineage": "Shamela0012217",
+   "counts": {
+    "agree": 1232,
+    "differs": 3493,
+    "absent": 770
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.Shamela0012217-ara1",
+    "library": "المكتبة الشاملة"
+   }
+  },
+  {
+   "id": "Tafsir02013",
+   "label": "نسخة موقع التفاسير (altafsir.com) رقم 2013",
+   "lineage": "Tafsir02013",
+   "counts": {
+    "agree": 1874,
+    "differs": 2678,
+    "absent": 943
+   },
+   "source": {
+    "repo": "OpenITI/0525AH",
+    "commit": "54df944932a726b19c9fc93da4d68ce044a70bb6",
+    "path": "data/0510IbnMascudBaghawi/0510IbnMascudBaghawi.Tafsir/0510IbnMascudBaghawi.Tafsir.Tafsir02013-ara1",
+    "library": "موقع التفاسير (altafsir.com)"
+   }
+  }
+ ],
+ "counts": {
+  "units": 5495,
+  "agree": 3689,
+  "differs": 4077,
+  "absent": 1155,
+  "all": 662
+ },
+ "shard": 250,
+ "made": "2026-12-09"
+}

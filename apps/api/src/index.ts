@@ -1637,9 +1637,13 @@ async function showcaseItems(env: Env) {
     break;
   }
 
-  const counts = (await env.DB.prepare(
-    "SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done, (SELECT COUNT(*) FROM submissions s JOIN tasks t2 ON t2.id = s.task_id WHERE t2.section = t.section AND s.verdict = 'ACCEPTED') AS accepted FROM tasks t GROUP BY section",
-  ).all<any>()).results;
+  // Accepted work is counted from the submissions (a few hundred rows), never section by section through the
+  // tasks (1.4 million rows): that join grew past what D1 allows in one query.
+  const counts = (await env.DB.prepare("SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks GROUP BY section").all<any>()).results;
+  const accepted = new Map((await env.DB.prepare(
+    "SELECT t.section AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.verdict = 'ACCEPTED' GROUP BY t.section",
+  ).all<{ section: string; n: number }>()).results.map((r) => [r.section, r.n]));
+  for (const c of counts) c.accepted = accepted.get(c.section) ?? 0;
   return { items, counts };
 }
 

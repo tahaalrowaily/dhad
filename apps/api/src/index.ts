@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -369,6 +369,10 @@ function brief(task: any, notes: any[], env: Env): string {
     lines[2] = `Split this proverb’s entry of ${task.book?.title} (${task.book?.author}) into typed pieces that rebuild it exactly, in order: { task, segments: [{ type, text, ref? }] } with type one of proverb (first), meaning (يضرب…), story, said_by (the name after «أول من قاله»), verse, quran (ref quran/<sura>:<aya>), hadith, authority, gloss, text. Check with: dhad check <file>. Another owner splits it blind.`;
     lines.push(`Proverb: ${task.proverb}`);
   }
+  if (task.section === "pacross") {
+    lines[2] = `This proverb of ${task.book?.title} (${task.book?.author}) has entries of other proverb books that the program found close to it ("candidates"). For each candidate say whether it is the same proverb: { task, matches: [{ id, same: true | false, story? }] }, one for every candidate. A variant that changes a word or two is the same proverb. For the same proverb, copy in "story" the story or meaning that book tells, word for word from its "text" (at least five words, not the proverb itself); leave it out only when the entry is the proverb and nothing more. Judge nothing: no ranking, no saying which book is right.`;
+    lines.push(`Proverb: ${task.proverb}. Candidates: ${task.candidates?.length}.`);
+  }
   if (task.section === "scan") {
     lines[2] = 'Open the page image (task.image; task.viewer shows it on archive.org) and type the page as printed: { task, header?, verses: [{ sadr, ajuz, note? }], prose: [paragraphs], notes: [{ n, text }] }, or { task, blank: true } for a page with no text. A verse goes in verses as its two halves, running text in prose, footnotes in notes. Type letters as printed; add no vowels the print lacks; never correct the text. A page is done when two owners typed the same words. Check with: dhad check <file>.';
     lines.push(`Book: ${task.book?.title}${task.book?.author || task.book?.poet ? ", " + (task.book.author || task.book.poet) : ""} (${task.book?.year}), page ${task.page}. Image: ${task.image}`);
@@ -612,6 +616,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkProverbSubmission(task, result, refs);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
+    if (task.section === "pacross") {
+      const v = checkProverbAcross(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "scan") {
       const v = checkScanSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + Math.ceil(((v.output as any).words ?? 0) / 40) + 1) : 0 };
@@ -772,7 +780,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // A scanned page closes when another owner typed the same verses; other sections count owners.
     const others = row.section === "scan"
       ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).first<{ n: number }>())?.n ?? 0
-      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? (await env.DB.prepare(
           "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
@@ -1051,6 +1059,7 @@ function pageOf(env: Env, id: string): string {
   if (kind === "dict") return q(id, "entry");
   if (kind === "evidence" || kind === "morph") return q(`dict/${base}/${item}`, "entry");
   if (kind === "scan") return q(id, "scan");
+  if (kind === "pacross") return q(`proverb/${base}/${item}`, "text");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
   // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
   if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
@@ -1781,6 +1790,34 @@ async function textList(env: Env, section: string, page: number, q: string) {
   }) };
 }
 
+/**
+ * A proverb in the other proverb books: the entries accepted work called the same proverb, from either side (a
+ * proverb of al-Maydani names its candidates; one of al-Askari is named by them), with how many owners said so and
+ * the story as the other book tells it.
+ */
+async function proverbAcross(env: Env, id: string) {
+  const own = "pacross/" + id.slice("proverb/".length);
+  const rows = (await env.DB.prepare("SELECT task_id, owner, output FROM submissions WHERE task_id >= 'pacross/' AND task_id < 'pacross0' AND verdict = 'ACCEPTED' AND (task_id = ? OR instr(output, ?) > 0) LIMIT 60")
+    .bind(own, JSON.stringify({ id, same: true }).slice(1, -1)).all<{ task_id: string; owner: string; output: string | null }>()).results;
+  const links = new Map<string, { id: string; owners: Set<string>; story: string }>();
+  for (const r of rows) for (const m of JSON.parse(r.output ?? "{}").matches ?? []) {
+    if (!m.same) continue;
+    const other = r.task_id === own ? m.id : m.id === id ? "proverb/" + r.task_id.slice("pacross/".length) : null;
+    if (!other) continue;
+    const l = links.get(other) ?? { id: other, owners: new Set<string>(), story: "" };
+    l.owners.add(r.owner);
+    if (!l.story && r.task_id === own && m.story?.text) l.story = m.story.text; // the story told in the other book's entry
+    links.set(other, l);
+  }
+  const out: any[] = [];
+  for (const l of [...links.values()].slice(0, 6)) {
+    const t = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(l.id).first<{ payload: string }>();
+    const p = t ? JSON.parse(t.payload) : null;
+    out.push({ id: l.id, proverb: p?.proverb ?? "", book: p?.book ?? null, story: l.story, owners: l.owners.size });
+  }
+  return out;
+}
+
 /** One narrator or proverb: its text, the program's own reading (narrators), and each owner's latest accepted data. */
 async function textItem(env: Env, id: string) {
   const row = await env.DB.prepare("SELECT section, status, payload FROM tasks WHERE id = ? AND section IN ('bio', 'proverb', 'oss', 'spell')").bind(id).first<{ section: string; status: string; payload: string }>();
@@ -1799,6 +1836,7 @@ async function textItem(env: Env, id: string) {
   }
   return { id, section: row.section, status: row.status, task, count, reading,
     ...(row.section === "bio" ? { chains: await narratorChains(env, id) } : {}),
+    ...(row.section === "proverb" ? { across: await proverbAcross(env, id) } : {}),
     results: [...latest.values()].map((x) => ({ owner: x.owner, result: JSON.parse(x.result), output: JSON.parse(x.output ?? "null") })) };
 }
 

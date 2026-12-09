@@ -289,6 +289,17 @@ Types: proverb (always first), meaning (the «يضرب…» sentence), story, sa
 - Never retype or correct the text; a Quran piece must match its verse exactly. Two owners split each
   entry blind. Check on the server: dhad check <file>.
 
+SECTION: THE PROVERB IN THE OTHER PROVERB BOOKS (المثل في كتب الأمثال)
+      node packages/cli/src/dhad.ts next --section pacross
+Task: one proverb of al-Maydani with up to three entries of al-Askari's Jamharat al-Amthal that the program found
+close to it ("candidates"). Answer every candidate: { "task": "<task id>", "matches": [ { "id": "<candidate id>",
+"same": true | false, "story": "<copied, optional>" } ] }
+- "same": true when it is the same proverb (a variant that changes a word or two is the same). For the same proverb,
+  copy into "story" the story or meaning that book tells, word for word from the candidate's "text" (five words or
+  more, not the proverb itself); leave it out only when the entry is the proverb and nothing more.
+- A candidate whose proverb is word for word this one is the same proverb. Judge nothing: no ranking, no saying
+  which book is right. Two owners answer each task blind.
+
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss
 Task: an open GitHub issue about Arabic or right-to-left text in a project with 1,000+ stars.

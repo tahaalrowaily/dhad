@@ -281,6 +281,12 @@
     var sub = h.chain && h.chain.owners ? "رجال السند مربوطون بتراجمهم" : n > 1 ? "في المكتبة " + count(n, ["نسخة واحدة", "نسختان", "نسخ", "نسخة"]) + " من الكتاب" : "نسخة واحدة في المكتبة";
     var P = window.dhadParts;
     var matnHtml = h.work && h.work.text ? markedText(h.work) : show(h.matn);
+    // The text of the hadith set off as a printed hadith book sets it: in «» (drawn by CSS, so never part of the copied
+    // text) after its chain. It is coloured as the Prophet's own words only when that is certain: the chain ends with
+    // «قال رسول الله ﷺ» (or يقول) and the text carries no narrator's words (no قال، قلت، تابعه، حدثنا… inside it).
+    var SAID_END = /(?:رسول الله|النبي|نبي الله)\s*صلى الله عليه وسلم\s*(?:أنه\s*)?(?:قال|يقول|فقال|وقال|كان يقول)\s*:?\s*$/;
+    var NARRATOR = /(^|\s)(قال|قالت|فقال|فقالت|قلت|فقلت|قالوا|فقالوا|قلنا|سألت|فسألت|يا رسول الله|ثم قال|وقال|يعني|تعني|تابعه|حدثنا|حدثني|أخبرنا|أخبرني)(?=\s|$|[،.:])/;
+    var quoted = !!(h.isnad && h.isnad.trim()), said = quoted && SAID_END.test(h.isnad.trim()) && !NARRATOR.test(h.matn || "");
     // Each kind of work in the form that suits it: word meanings, names and figures on their words in the text (a
     // card on hover or tap), the editions read against each other under the text, the explanation as a reading
     // page with its benefits numbered, the chain as a line of men, the other books as a map; what is still open last.
@@ -311,7 +317,7 @@
       '<p class="by">' + esc(c.author) + "، ت " + ar(c.died) + " هـ" + (meta ? "، " + meta : "") + "</p>" +
       '<div class="row">' + edsHtml(h, c) + L.sealLine(Math.min(5, n), Math.min(3, (h.chain && h.chain.owners) || 0), n > 1 ? "new" : "lone", "نص الطبعة كما هو", sub, "ev-h") + "</div></header>" +
       '<article class="readable rv hn cvs rd-sheet">' + (bab && x && x.chapter ? '<p class="hn-bab">' + show(x.chapter) + "</p>" + '<div class="rd-orn" aria-hidden="true"><i></i></div>' : "") + '<span class="hn-isnad">' + fmtText(h.chain && h.chain.owners ? chainHtml(h.chain) : show(h.isnad), true) + "</span> " +
-      '<span class="hn-matn">' + fmtText(matnHtml) + ' <span class="hno" title="رقم الرواية في ' + esc(c.title) + '">' + ar(h.n) + "</span></span>" +
+      '<span class="hn-matn' + (said ? ' said" title="من كلام النبي ﷺ' : "") + '">' + (quoted ? '<span class="hn-q">' + fmtText(matnHtml) + "</span>" : fmtText(matnHtml)) + ' <span class="hno" title="رقم الرواية في ' + esc(c.title) + '">' + ar(h.n) + "</span></span>" +
       (h.comment ? '<p class="hn-cmt m-muted" style="font-size:.82em;margin:10px 0 0">' + show(h.comment) + "</p>" : "") + "</article>" +
       '<p class="ednote" hidden></p>' + wkey +
       '<section class="hagree vsrc" hidden></section>' +

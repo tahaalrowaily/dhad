@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=7">
@@ -219,8 +219,15 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 .hn-isnad .man,.hn-isnad a.man.t,.hn-isnad span.man{color:color-mix(in srgb,var(--ink) 82%,var(--ink-2));border-bottom:0;text-decoration:none}
 .hn-isnad a.man:hover{color:var(--lapis);text-decoration:underline;text-decoration-color:var(--gold-line);text-underline-offset:.5em}
 .hn-isnad .tw{color:color-mix(in srgb,var(--gold) 55%,var(--ink-2))}
-.hn-matn{display:block;font-size:1.16em;line-height:2.1;font-weight:600;text-align:justify;text-wrap:pretty;color:var(--ink)}
-@media (max-width:640px){.hn-isnad,.hn-matn{text-align:start}}
+.hn-matn{display:block;font-family:"Amiri",var(--f-display);font-size:1.34em;line-height:2.05;font-weight:400;text-align:justify;text-wrap:pretty;color:var(--ink)}
+/* The text in «» as printed hadith books set it; the marks are drawn, never part of the text. */
+.hn-q::before,.hn-q::after{font-family:"Amiri",var(--f-display);font-weight:700;color:var(--gold);font-size:1.05em}
+.hn-q::before{content:"«";margin-inline-end:.12em}
+.hn-q::after{content:"»";margin-inline-start:.12em}
+/* Where the text is certainly the Prophet's own words: set in green with a bolder cut, as many printed books do. */
+.hn-matn.said{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
+:root[data-mode="dark"] .hn-matn.said{color:#9ED3AE}
+@media (max-width:640px){.hn-isnad,.hn-matn{text-align:start}.hn-matn{font-size:1.16em;line-height:2}}
 /* What follows the narration (its sources, its explanation, the work on it) keeps the page's width. */
 .hn.rd-sheet~*{max-width:calc(46rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
 .hno{font-weight:700}
@@ -258,6 +265,6 @@ body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inheri
 
 <script src="/parts.js?v=4"></script>
 <script src="/versions.js?v=2"></script>
-<script src="/hadith.js?v=28"></script>
+<script src="/hadith.js?v=29"></script>
 </body>
 </html>

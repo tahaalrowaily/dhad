@@ -59,7 +59,7 @@ export function catalog(root = "."): Work[] {
   if (existsSync(join(root, "data/scans/items.json"))) for (const it of read(join(root, "data/scans/items.json")).items as any[]) {
     const key = [it.title, it.poet ?? it.author ?? "", it.year, it.press].join("|"), w = printings.get(key);
     if (w) { w.size += it.pages; w.volumes++; w.href = `/scan.html?q=${encodeURIComponent(it.title)}`; continue; }
-    const work = { id: it.id, kind: "scan", title: it.title, author: it.poet ?? it.author ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", volumes: 1, href: `/scan.html?item=${encodeURIComponent(it.id)}` };
+    const work = { id: it.id, kind: "scan", title: it.title, author: it.poet ?? it.author ?? "", died: Number(it.died) || null, printed: Number(it.year) || undefined, size: it.pages, unit: "page", volumes: 1, href: `/scan.html?item=${encodeURIComponent(it.id)}`, ...(it.genre ? { genre: it.genre } : {}) };
     printings.set(key, work);
     out.push(work);
   }
@@ -68,6 +68,18 @@ export function catalog(root = "."): Work[] {
   for (const w of out) if (w.kind === "scan" && w.died === null) {
     const same = out.find((x) => x.kind === "diwan" && fold(x.author) === fold(w.author));
     if (same) w.died = same.died;
+  }
+  // Works the site holds as text that have a scanned print in the library (data/scans/works.json, tools/scan-works.ts):
+  // the shelf's card says so. A diwan is keyed by its poet, a book or dictionary by its author and title.
+  const worksFile = join(root, "data/scans/works.json");
+  if (existsSync(worksFile)) {
+    const prints = read(worksFile).works as Record<string, string[]>;
+    for (const w of out) {
+      if (w.kind === "scan" || w.kind === "quran") continue;
+      const parts = String(w.id).replace(/^citation\//, "").split(".");
+      const ids = prints[parts.slice(0, 2).join(".")] ?? (w.kind === "diwan" ? prints[parts[0]] : undefined);
+      if (ids?.length) w.prints = ids.length;
+    }
   }
   // The Quran (data/references/quran-simple.txt, Tanzil): one entry, first in the list.
   if (existsSync(join(root, "apps/site/public/data/suras.json"))) out.push({ id: "quran", kind: "quran", title: "القرآن الكريم", author: "", died: null, size: 114, unit: "sura", href: "/quran.html" });

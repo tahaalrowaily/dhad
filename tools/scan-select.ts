@@ -14,6 +14,8 @@
 //   node tools/scan-select.ts
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { institution, type Candidate } from "./scan-authors.ts";
+import { headingDeath } from "./scan-harvest.ts";
+import { genreOf, genresByHand } from "./scan-genre.ts";
 
 const ceToAh = (ce: number) => Math.round((ce - 622) * (365.2425 / 354.367));
 const LAST_AH = 1375, NO_CHECK_BY = 1885;
@@ -77,9 +79,93 @@ export function authorRule(book: { author: string; year: string }, found: Candid
   return unsure ? { take: true, reason: "Wikidata (namesakes all died by 1375)" } : { take: true, reason: "Wikidata", died, qid };
 }
 
+// ---- The library scans (Toronto, McGill, Columbia, BULAC…): their catalogue records say more than the
+// Bibliotheca Alexandrina's, in Latin letters.
+
+/**
+ * Library subject headings (LC, BnF) of the scripture, liturgy, preaching and doctrine of other faiths and schools.
+ * Only works OF them: a Sunni refutation («Islam -- Relations -- Christianity», «Shiites -- Controversial
+ * literature») or a history (of the Druze, of Freemasonry) stays, like every history.
+ */
+const OTHER_RELIGION_SUBJECT = /^Bible\b|^Bibles\b|Church history|Christian heresies|^Christianity -- (Prayers|Doctrines)|^Christians -- Prayers|Prayer -- Christianity|^Maronites|^Melchites|Ahmadiyya|Liturg|Catholic Church|Maronite Church|Coptic Church|Orthodox Eastern Church|Eastern churches|Christian literature|Christian life|Christian saints|Hymns|Catechisms|^Sermons, (Arabic|Syriac)|^Sermons -- Catholic|Theology, Doctrinal|Jesus Christ|Psalters|Mass\b|Sh[iī][ʻʿ']?ah -- Doctrines|Shiites -- Doctrines|Imamites|Ismailites -- Doctrines|Ism[aā][ʻʿ']?[iī]l[iī]s -- Doctrines|Bahai Faith|Babism|Druzes? -- Doctrines|Talmud|Judaism -- (Liturgy|Doctrines)|Jewish (theology|philosophy|religious)|Samaritans -- Religion|Église catholique|Liturgie|Chiisme -- Doctrines/i;
+const PERSIAN_TURKISH = /-(?:i|yi|[ʼ'’]i) [a-zʻʿʼ'āīū]|\bül-|ü['’]r-|\bve\b|n[aā]m[ae]h\b|ı|[ۀپچگژ]/i;
+const EUROPEAN_TITLE = /(^|[\s(,;:])(the|of|and|met|van|uit|een|les|des|du|et|la|le|und|der|die|das|von|aus|mit|über|nach|traité|histoire|cum|ex|quae|sive|in|on|for|zur|zum|ein|eine|de)(?=$|[\s),;:.])/i;
+/** Latin catalogue titles that are scripture or liturgy of another faith. */
+const OTHER_RELIGION_LATIN = /^(Kit[aā]b )?(al-)?(Kit[aā]b al-muqaddas|Inj[iī]l|[ʻʿ']?ahd al-(jad[iī]d|qad[iī]m)|Maz[aā]m[iī]r|Asf[aā]r M[uū]s[aá])|psalter|catechism|\bbible\b|\bliturg|\bevangeli|christian (doctrine|prayer)|prayers for christians|[ʻʿ']?ahd al-jad[iī]d/i;
+const OTHER_SCHOOL_LATIN = /Kulayn|Majlis[iī],|[ḤH]ill[iī],|Ibn B[aā]bawayh|Fay[dḍ] al-K[aā]sh|al-Muf[iī]d|Murta[dḍ][aáā], al-Shar[iī]f|Shar[iī]f al-Murta|[ʻʿ']?[ĀA]mil[iī],|Khumayn|[ṬT]abris[iī]|[ṬT][uū]s[iī], Mu[hḥ]ammad ibn al-[ḤH]asan|Ibn Shahr[aā]sh|A[tṭ]+a?fayyish|Am[ae]d, Ghul[aā]m|A[tṭ]fiy[aā]sh|Ibn [ṬT]?[aā]?w[uū]s,|Ibn ws, Ra/i;
+// Many library scans carry no subject headings, so the Arabic title tells: a church, its clergy, saints, liturgy or
+// scripture (folded spelling: ه for ة, ي for ى, bare alif).
+const OTHER_RELIGION_TITLE = /الكنيسه|الكنائس|كنيسه|الكهنوت|القديس|قديسين|(^| )مار |الموارنه|المارونيه|الملكيين|الكاثوليك|الارثوذكس|اساقفه|الاسقف|البطريرك|بطريركي|الحبر الاعظم|الورديه|الليترجي|ليترجي|القداس|الانجيل|العهد الجديد|العهد القديم|المسيح|الحرب الروحيه|الرهبان|الرهبنه|اليسوعيين|التعليم المسيحي|التوراه|المزامير/;
+// Jewish and Christian authors of religious works, by their catalogue heading; and a Jesuit's sermons.
+const OTHER_RELIGION_AUTHOR = /Saadia|Sa[ʻʿ']?adyah|Caspi, Joseph|Japheth ben|Maimonides|Bar[- ]Hebraeus|اليسوعي|الباتري/;
+// A Muslim's reply to Christians or missionaries («الجواب الصحيح لمن بدل دين المسيح») is not their religious work.
+const REPLY_TO_OTHERS = /الرد علي|رد علي|تخجيل|بدل دين|المبشرين|اظهار الحق/;
+export function otherReligion(b: { title: string; catalog_title?: string; subjects?: string[]; creators?: string[]; author?: string; source?: string }): boolean {
+  const f = (s: string) => s.replace(/[ً-ْ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+  if ((b.subjects ?? []).some((s) => OTHER_RELIGION_SUBJECT.test(f(s))) || OTHER_RELIGION_LATIN.test(b.catalog_title ?? "") || (b.creators ?? []).some((c) => OTHER_SCHOOL_LATIN.test(c.normalize("NFC")))) return true;
+  // The title and author rules are for the library scans, many without subject headings (the Bibliotheca
+  // Alexandrina's have them, and its author field can be a press: «مطبعة الآباء اليسوعيين»).
+  if (!b.source || b.source === "bibalex" || REPLY_TO_OTHERS.test(f(b.title))) return false;
+  return OTHER_RELIGION_TITLE.test(f(b.title)) || [b.author ?? "", ...(b.creators ?? [])].some((c) => !/مطبع/.test(c) && OTHER_RELIGION_AUTHOR.test(c));
+}
+
+/** A manuscript (or a calligraphy sheet) among the library scans: the site takes printed books. */
+export const manuscript = (b: { id: string; title: string; catalog_title?: string; subjects?: string[]; collections?: string[] }) =>
+  /^MS\.|[_-]MS|calligraphy/i.test(b.id) || [...(b.subjects ?? []), ...(b.collections ?? []), b.catalog_title ?? "", b.title].some((s) => /manuscript|manuscrit|مخطوط|calligraph/i.test(s));
+
+const LANGS: Record<string, string> = { lat: "Latin", fre: "French", eng: "English", ger: "German", per: "Persian", tur: "Turkish", ota: "Ottoman Turkish", urd: "Urdu", syc: "Syriac", syr: "Syriac", heb: "Hebrew", ita: "Italian", spa: "Spanish", dut: "Dutch", dan: "Danish", rus: "Russian", gre: "Greek", grc: "Greek", swe: "Swedish", mal: "Malayalam", guj: "Gujarati", hin: "Hindi", ber: "Berber", mul: "several languages", und: "an undetermined language" };
+
+/**
+ * The people who may be an author (tools/scan-authors.ts): everyone Wikidata finds under the name, and for a single
+ * author the Library of Congress headings of that name, with their dates. All of them who could have written the
+ * book count. Wikidata's stricter `namesakes` are not used: a longer name can be the same man («صبرى، محمد» is
+ * «محمد صبري السوربوني», who died 1398 AH), so only more people may be added, never fewer.
+ */
+function whoBears(a: { candidates: Candidate[][]; namesakes?: Candidate[][]; lc?: Candidate[] } | undefined): Candidate[][] | undefined {
+  if (!a) return undefined;
+  const parts = a.candidates;
+  return a.lc?.length && parts.length === 1 ? [[...parts[0], ...a.lc]] : parts;
+}
+
+/** A creator that is a press, a government office or a body, in Latin letters. */
+const bodyLatin = (c: string) => /ma[tṭ]ba[ʻʿ']?a|\bpress\b|printing|society|ministry|government|\bEgypt\.|library|committee|jam[ʻʿ']?[iī]yah|wiz[aā]rat|ni[zẓ][aā]rat|universit|d[aā]r al-|\bcouncil\b|Imprimerie|Librairie/i.test(c);
+
+/**
+ * The author rule for a library scan. Its catalogue heading gives each person's dates as the library's authority
+ * record has them («Muṣṭafá Kāmil, 1874-1908»): every person named must have died by 1375 AH. A person the heading
+ * gives no death year for is looked up on Wikidata by the Arabic name the record gives (as for the Bibliotheca
+ * Alexandrina's books), or settled by hand in authors-checked.json; a book printed by 1885 needs no check.
+ */
+export function libraryAuthorRule(b: any, found: { candidates: Candidate[][]; namesakes?: Candidate[][]; lc?: Candidate[] } | undefined, checked: Record<string, { qid: string; died_ce: number }>): Verdict {
+  const y = Number(b.year);
+  if (checked[b.author]) return authorRule(b, undefined, checked);
+  // A heading in Arabic letters beside one in Latin letters is the same person's parallel form («فيروزابادي: محمد ابن يعقوب.»).
+  const latin = (b.creators ?? []).some((c: string) => /[A-Za-z]/.test(c));
+  const people = (b.creators ?? []).filter((c: string) => !bodyLatin(c) && !institution(c) && !/^(anonymous|unknown|anon\.?)$/i.test(c.trim()) && (!latin || /[A-Za-z]/.test(c)));
+  const deaths = people.map((c: string) => headingDeath(c));
+  const late = deaths.find((d: number | null) => d !== null && ceToAh(d) > LAST_AH);
+  if (late) return { take: false, reason: `author died ${ceToAh(late)} AH (catalogue heading)` };
+  const died = deaths[0] ? ceToAh(deaths[0]) : undefined;
+  if (y <= NO_CHECK_BY) return { take: true, reason: `printed ${y}`, ...(died ? { died } : {}) };
+  if (!people.length) return { take: false, reason: "no author named (a press or a body)" };
+  if (deaths.every((d: number | null) => d !== null)) return { take: true, reason: "catalogue heading", died };
+  if (people.length === 1 && /[؀-ۿ]/.test(b.author)) return authorRule(b, whoBears(found), checked);
+  return { take: false, reason: "author's death year not found" };
+}
+
+/** Keys that find one printing in two libraries: the Arabic title's first three words with the year, or the Latin catalogue title's. */
+function printKeys(b: { title: string; catalog_title?: string; year: string }): string[] {
+  const keys: string[] = [];
+  const ar = fold(b.title).replace(/[^ء-ي ]/g, " ").replace(/(^| )(ال)?(كتاب|الجزء|جزء|المجلد) /g, " ").split(/\s+/).filter(Boolean);
+  if (ar.length >= 2) keys.push("ar|" + ar.slice(0, 3).join(" ") + "|" + b.year);
+  const lat = String(b.catalog_title ?? "").normalize("NFD").replace(/[^a-z ]/gi, "").toLowerCase().split(/\s+/).filter((w) => w.length > 1 && !/^(kitab|al|wa|fi|ila|min)$/.test(w));
+  if (lat.length >= 2) keys.push("la|" + lat.slice(0, 4).join(" ") + "|" + b.year);
+  return keys;
+}
+
 if (import.meta.main) {
   const harvest = JSON.parse(readFileSync("data/scans/harvest.json", "utf8")).books as any[];
-  const found = JSON.parse(readFileSync("data/scans/authors.json", "utf8")).authors as Record<string, { candidates: Candidate[][] }>;
+  const found = JSON.parse(readFileSync("data/scans/authors.json", "utf8")).authors as Record<string, { candidates: Candidate[][]; namesakes?: Candidate[][]; lc?: Candidate[] }>;
   const checked = existsSync("data/scans/authors-checked.json") ? JSON.parse(readFileSync("data/scans/authors-checked.json", "utf8")).authors : {};
   const seen = existsSync("data/scans/copies.json") ? JSON.parse(readFileSync("data/scans/copies.json", "utf8")).copies as Record<string, { copy_of: string }> : {};
   const heldOut = existsSync("data/scans/held-out.json") ? JSON.parse(readFileSync("data/scans/held-out.json", "utf8")).books as Record<string, string> : {};
@@ -88,28 +174,74 @@ if (import.meta.main) {
   const have = new Set((current.items as any[]).map((x) => x.id));
   const left: { id: string; title: string; author: string; year: string; reason: string }[] = [];
   const out = (b: any, reason: string) => left.push({ id: b.id, title: b.title, author: b.author, year: b.year, reason });
-  const taken: any[] = [], copies = new Map<string, any[]>();
+  const lang = existsSync("data/scans/lang.json") ? JSON.parse(readFileSync("data/scans/lang.json", "utf8")).books as Record<string, { verdict: string } | null> : {};
+  const taken: any[] = [], copies = new Map<string, any[]>(), unsampled: string[] = [];
+  // One copy across libraries: the same title (its first three words), the same year and the same number of pages
+  // (within 4%) in two collections is one printing scanned twice. The books already taken come first.
+  const prints = new Map<string, any[]>();
+  const addPrint = (b: any) => { for (const k of printKeys(b)) prints.set(k, [...(prints.get(k) ?? []), b]); };
+  // The books already taken count as the first copy of their printing, so a rerun does not take a second copy.
+  const harvested = new Map(harvest.map((b) => [b.id, b]));
+  for (const it of current.items as any[]) addPrint({ ...harvested.get(it.id), ...it });
+  for (const it of current.items as any[]) {
+    const b = harvested.get(it.id);
+    if (!b) continue;
+    const k = [fold(b.title), fold(b.author), b.year, fold(b.press)].join("|");
+    copies.set(k, [...(copies.get(k) ?? []), b]);
+  }
   for (const b of harvest) {
     if (have.has(b.id)) continue;
-    if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author)) { out(b, "religious work outside the Sunni tradition"); continue; }
-    if (SHIA_SCRIPTURE.test(b.title)) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
+    const lib = b.source && b.source !== "bibalex";
+    if (lib && manuscript(b)) { out(b, "a manuscript, not a print"); continue; }
+    if (lib && b.languages?.some((l: string) => !/^(ara|arabic)$/.test(l))) { out(b, `catalogued as Arabic and ${b.languages.filter((l: string) => !/^(ara|arabic)$/.test(l)).map((l: string) => LANGS[l] ?? l).join(", ")}: not wholly Arabic`); continue; }
+    if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author) || otherReligion(b)) { out(b, "religious work outside the Sunni tradition"); continue; }
+    if (SHIA_SCRIPTURE.test(b.title) || /nahj al-bal[aā]gh/i.test(b.catalog_title ?? "")) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
+    const twinPrint = printKeys(b).flatMap((k) => prints.get(k) ?? []).find((x) => x.id !== b.id && Math.abs(x.pages - b.pages) <= Math.max(4, 0.04 * x.pages) && (x.source ?? "bibalex") !== (b.source ?? "bibalex"));
+    if (twinPrint) { out(b, `a second copy of ${twinPrint.id} (another library's scan of the same printing)`); continue; }
     const key = [fold(b.title), fold(b.author), b.year, fold(b.press)].join("|");
     // A copy checked by eye still counts as a copy of the book, so a further scan of it is found as one too.
     if (seen[b.id]) { out(b, `a second copy of ${seen[b.id].copy_of} (checked by eye)`); copies.set(key, [...(copies.get(key) ?? []), b]); continue; }
     if (heldOut[b.id]) { out(b, heldOut[b.id]); copies.set(key, [...(copies.get(key) ?? []), b]); continue; }
-    const twin = (copies.get(key) ?? []).find((x) => Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
+    // Within one library's own scans, books of one printing are its volumes (BULAC.RES.MON.8.181, …182): a library
+    // scans its copy once, unless the catalogue names the same volume twice (Toronto's Lisan al-Arab 15-16).
+    const twin = (copies.get(key) ?? []).find((x) => (!lib || (b.volume && x.volume === b.volume)) && Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
-    const v = authorRule(b, found[b.author]?.candidates, checked);
+    const v = lib ? libraryAuthorRule(b, found[b.author], checked) : authorRule(b, whoBears(found[b.author]), checked);
     if (!v.take) { out(b, v.reason); continue; }
+    // The site types Arabic: a book whose OCR reads Latin letters, or Persian, Ottoman Turkish or Urdu words, is
+    // left out (tools/scan-lang.ts samples the books that pass every other rule).
+    if (!(b.id in lang)) { unsampled.push(b.id); out(b, "waiting for the language sample (tools/scan-lang.ts)"); continue; }
+    if (lang[b.id] === null) { out(b, "no OCR text on archive.org to check its language"); continue; }
+    if (lang[b.id]?.verdict === "latin") { out(b, "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"); continue; }
+    if (lang[b.id]?.verdict === "persian") { out(b, "its OCR reads Persian, Ottoman Turkish or Urdu words, not Arabic"); continue; }
+    // archive.org read some library scans with Arabic OCR only, so a page in Latin letters or in Persian comes out as
+    // Arabic letters and passes the sample. Their catalogue titles tell: a Persian or Turkish title (izafet «-i»,
+    // «ül-», «-nāmah», «ۀ»), or a European one where the sample holds almost none of the commonest Arabic words
+    // (above 0.0105 the European editions of Arabic texts: Wright, Kratchkovsky, Gildemeister).
+    if (lib && PERSIAN_TURKISH.test((b.catalog_title ?? "").normalize("NFC") + " " + b.title)) { out(b, "a Persian or Ottoman Turkish book (its catalogue title), not Arabic"); continue; }
+    if (lib && !/[ء-ي]/.test(b.title) && EUROPEAN_TITLE.test(b.catalog_title ?? b.title) && (lang[b.id] as any)?.common <= 0.0105) { out(b, "a European-language book: its catalogue title is European and its OCR holds few Arabic words"); continue; }
     copies.set(key, [...(copies.get(key) ?? []), b]);
-    taken.push({ id: b.id, title: arabicTitle(b.id, b.title, names), ...(arabicTitle(b.id, b.title, names) !== b.title ? { catalog_title: b.title } : {}), author: b.author, year: b.year, press: b.press, pages: b.pages, ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}) });
+    addPrint(b);
+    const title = lib ? names[b.id] ?? b.title : arabicTitle(b.id, b.title, names);
+    taken.push({ id: b.id, title, ...(title !== (b.catalog_title ?? b.title) ? { catalog_title: b.catalog_title ?? b.title } : {}), author: b.author, year: b.year, press: b.press, pages: b.pages,
+      ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}), ...(lib ? { source: b.source } : {}), ...(b.volume ? { volume: b.volume } : {}) });
   }
+  writeFileSync("data/cache/scans/would-take.json", JSON.stringify(unsampled));
+  // An Arabic title given by hand later still reaches a book taken before (titles.json).
+  for (const it of current.items as any[]) if (names[it.id] && it.title !== names[it.id]) { it.catalog_title ??= it.title; it.title = names[it.id]; }
+  // Prints added by hand (data/scans/added.json): ones the harvest cannot list, such as a volume inside a larger
+  // archive.org item (`ia` the item, `sub` the volume's files), each checked against the same rules by hand.
+  const added = existsSync("data/scans/added.json") ? JSON.parse(readFileSync("data/scans/added.json", "utf8")).items as any[] : [];
+  for (const a of added) if (!have.has(a.id) && !taken.some((x) => x.id === a.id)) taken.push(a);
+  // Every book's shelf (tools/scan-genre.ts), the old ones too.
+  const byId = new Map(harvest.map((b) => [b.id, b])), hand = genresByHand();
+  for (const it of [...current.items, ...taken]) it.genre = genreOf({ ...byId.get(it.id), ...it }, hand);
   const { items: _, ...rest } = current;
   writeFileSync("data/scans/items.json", "{\n" + Object.entries(rest).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)},\n`).join("") +
     ' "items": [\n' + [...current.items, ...taken].map((x) => "  " + JSON.stringify(x)).join(",\n") + "\n ]\n}\n");
   writeFileSync("data/scans/left-out.json", JSON.stringify({ about: "Harvested scans not taken (tools/scan-select.ts), each with the reason.", books: left }, null, 1) + "\n");
   const why = new Map<string, number>();
-  for (const l of left) { const k = l.reason.replace(/\(Q\d+.*?\)/, "(…)").replace(/\d+ AH/, "N AH").replace(/of AAlexandrina-\d+/, "of …"); why.set(k, (why.get(k) ?? 0) + 1); }
+  for (const l of left) { const k = l.reason.replace(/\(Q\d+.*?\)/, "(…)").replace(/\d+ AH/, "N AH").replace(/of \S+/, "of …").replace(/Arabic and .*:/, "Arabic and another language:"); why.set(k, (why.get(k) ?? 0) + 1); }
   console.error(`${taken.length} books taken (${taken.reduce((n, b) => n + b.pages, 0)} pages); ${left.length} left out:`);
   for (const [k, n] of [...why].sort((a, b) => b[1] - a[1])) console.error(`  ${n}  ${k}`);
 }

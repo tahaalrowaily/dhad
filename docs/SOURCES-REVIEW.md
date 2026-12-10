@@ -62,7 +62,7 @@ the better it is preserved and the more it can be trusted («the more the better
 | Hadith vowels | none | — | see «Hadith vowels» | owner decides |
 | Diwans (183) | OpenITI, mostly «JK» | **weak: only 34 of 183 name an edition** | 14 have another version naming one; the scans hold 109 printed diwans/poetry books | check against print (below) |
 | Biographies, proverbs | OpenITI (Taqrib: Awwama; Maydani: Abd al-Hamid; Askari: Dar al-Fikr) | good | none needed | keep |
-| Scanned books | Bibliotheca Alexandrina scans on archive.org, typed by two owners | high (the page image is the proof) | — | keep |
+| Scanned books | 2,540 prints of before 1927 on archive.org: the Bibliotheca Alexandrina, Toronto, BULAC, McGill and other libraries' scans, typed by two owners | high (the page image is the proof) | — | keep |
 
 OpenITI's texts are CC BY-NC-SA 4.0 (named in each task's `source.license`).
 
@@ -115,6 +115,71 @@ without retyping a word:
    and Abu Firas (1873). Once agents have typed a diwan's pages, a program compares it with the OpenITI lines, verse
    by verse. Lines that match get a cited source, and lines that don't go to the slips list as differences
    between editions, the same way the editions pills work now.
+
+## Scanned prints: which collections (2026-12-10)
+
+The scanned prints («المطبوعات المصوّرة») were one collection, the Bibliotheca Alexandrina's scans on archive.org.
+The owner asked for many more, in every genre. Each source below was checked for two things: may its page images be
+used (public domain, or terms that allow reuse), and can an agent open them (the transcription tasks hand the agent
+an image URL). `tools/scan-harvest.ts` reads the taken ones; `tools/scan-select.ts` applies the same rules to all:
+printed by 1926, every author died by 1375 AH, Sunni-only religious works, one copy of each printing (across
+libraries too: same title, year and pages), Arabic text (`tools/scan-lang.ts` samples each book's OCR).
+
+| Source | Terms | Images open to agents | Decision |
+| --- | --- | --- | --- |
+| Bibliotheca Alexandrina scans on archive.org | public domain (printed before 1927) | yes (archive.org page images) | taken (since 2026-11) |
+| University of Toronto (Robarts) scans on archive.org | public domain; library catalogue (MARC) with the author's dates | yes | **taken** |
+| McGill, Columbia, Princeton, Ohio State, Duke, BYU, Illinois, UCLA, Library of Congress, Getty, California Digital Library and other American library scans on archive.org (`americana`) | public domain; MARC records | yes | **taken** (printed books only: manuscripts and calligraphy left out) |
+| BULAC (Paris) on archive.org | «Domaine public» (Public Domain Mark) | yes | **taken** (`BULAC.RES.*` prints; `MS.*` manuscripts left out) |
+| Wellcome Library, other European libraries on archive.org | public domain | yes | **taken** (mostly bilingual: most fall to the language rules) |
+| Beth Mardutho (Syriac Institute) on archive.org | public domain | yes | taken under the same rules (its Christian books fall to the religion rule) |
+| Digital Library of India (`digitallibraryindia`, `JaiGyan`) on archive.org | public domain in India for these dates | yes | **held**: ~4,000 «Arabic» items, but the dates and languages are unreliable (Persian and Urdu books catalogued as Arabic, transliterated titles only). Needs a title-page check per book first |
+| Newspapers (`periodicals`, `sim_microfilm`: Umm al-Qura, al-Qibla) | public domain by date | yes | not taken: many writers per issue, the author rule cannot be met |
+| Users' uploads (`booksbylanguage_arabic` outside the Bibliotheca Alexandrina, `fav-*`) | unknown | yes | not taken: no proof of the print or its date |
+| Gallica (BnF) | free for non-commercial reuse with credit | **no**: Cloudflare refuses automated clients (403) | not taken |
+| HathiTrust (full view) | public domain in the US; Google-digitized ones ask for non-commercial use | **no**: the image server refuses automated clients (403) | not taken |
+| Qatar Digital Library | open licence | yes (IIIF) | not taken now: mostly manuscripts and English records, few Arabic prints |
+
+Authors: the library records give each author's dates in the heading («Muṣṭafá Kāmil, 1874-1908»), which settles
+the 1375 AH rule without a name search. For names with no dates, Wikidata now counts only people who bear the name
+(not a longer name that begins with it), and the Library of Congress name authorities (id.loc.gov, searched with
+the Arabic heading the Bibliotheca Alexandrina also writes) add each namesake with dates.
+
+Also by hand (`data/scans/added.json`): **Taj al-Arus**, first edition (al-Matba'a al-Khayriyya, Cairo 1306 AH), the
+University of Toronto Library's copy as uploaded whole to archive.org (`ZUB1888ARAR`, CC0; its card is on the first
+image), ten volumes read from each volume's own page images; not the Wellcome reprint (Beirut, in copyright).
+**Lisan al-Arab** (Bulaq 1300-1307 AH) is Toronto's ten bound volumes, one scan each.
+
+The run of 2026-12-10 (`tools/scan-select.ts`):
+
+| | books | pages |
+| --- | --- | --- |
+| Before | 1,595 | 564,307 |
+| Harvested in all | 5,776 | 2,088,392 |
+| Taken now | **2,540** | **944,225** |
+| New | 945 | 379,918 |
+
+New books by library: Toronto 611 (Taj al-Arus included), BULAC 88, other American libraries (`americana`) 56,
+McGill 45, Wellcome 35, Ohio State 34, Columbia 22, Princeton Theological Seminary scans (`prscr`) 14,
+European libraries 8, the Bibliotheca Alexandrina 7 (won back: authors found under the stricter name rule), rbcgen 6,
+Beth Mardutho 5, BYU 5, Illinois 3, Getty 3, Duke 2, Princeton 1.
+
+Left out (3,250), the main reasons: author's death year not found 881; catalogued as Arabic and another language 717;
+no author named (a press or a body) 382; manuscripts 340; second copies 386 (321 same library, 22 another library's
+scan of the same printing, 43 checked by eye); a namesake on Wikidata died after 1375 AH 142, or has no death
+year 17; religious works outside the Sunni tradition 118 (church histories, liturgy, prayer books and scripture
+found by subject, Latin title, Arabic title or author: the library scans often carry no subject); name too common 105;
+OCR in Latin letters 31; Persian or Ottoman Turkish by the catalogue title 12, by the OCR 4; European-language books
+(few Arabic words in the OCR) 10; Shia scripture 13; no OCR to check 7.
+
+Shelves (`tools/scan-genre.ts`, all 2,540): history 431, poetry 270, language 262, adab 207, fiqh 195, creed 158,
+hadith 149, science 107, dictionary 97, quran 95, periodicals 79, philosophy 55, law 17, other 418. Library books whose
+catalogue gives only a romanized title (790 of the new ones) are shelved by the title's consonants («Dwn» is diwan);
+the «سجل الطبعة» tasks will give them their Arabic titles from the title page.
+
+Five older Bibliotheca Alexandrina items may break the rules and need a look: AAlexandrina-160724 and -160736 (Saadia
+Gaon, Jewish theology), -143292 (Shia doctrine), -224077 (Coptic canon law), -106057 (the Pentateuch), -141270 (a
+Shia rijal book?), and -142168, -142167 (Maronite church history).
 
 ## Prose books
 

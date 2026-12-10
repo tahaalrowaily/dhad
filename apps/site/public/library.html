@@ -42,6 +42,9 @@
 .shelf:disabled{opacity:.45;cursor:default}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:22px;padding-top:18px}
 .tools .chip:disabled{opacity:.4;cursor:default}
+#genres{flex-basis:100%}#genres .n{opacity:.7;font-size:.85em}
+.prints{margin-top:34px;border-top:1px solid var(--rule);padding-top:18px}
+.prints .chips{gap:6px;margin-top:12px}
 .sorts{display:flex;gap:4px;align-items:center;font-size:.9rem;color:var(--ink-2)}
 .sorts button{font:inherit;background:none;border:0;padding:4px 8px;border-radius:6px;color:var(--ink-2);cursor:pointer}
 .sorts button[aria-pressed="true"]{color:var(--ink);font-weight:500;background:var(--rule-2)}
@@ -188,6 +191,7 @@ section.era{display:block}
   </section>
 
   <div class="tools">
+    <div class="chips" id="genres" role="group" aria-label="الباب" hidden></div>
     <div class="chips" id="eras" role="group" aria-label="العصر"></div>
     <div class="sorts"><span id="sorts" role="group" aria-label="الترتيب"></span><span class="views" role="group" aria-label="العرض"><button type="button" data-view="shelf" aria-pressed="true">رفوف</button><button type="button" data-view="cards" aria-pressed="false">بطاقات</button></span></div>
   </div>
@@ -227,6 +231,12 @@ section.era{display:block}
   var ERAS=[{id:"",label:"كل العصور"},{id:"j",label:"الجاهلية وصدر الإسلام",to:40,span:"إلى ٤٠ هـ"},{id:"u",label:"العصر الأموي",to:132,span:"٤١ إلى ١٣٢ هـ"},
     {id:"a1",label:"العصر العباسي الأول",to:334,span:"١٣٢ إلى ٣٣٤ هـ"},{id:"a2",label:"العصر العباسي الثاني",to:656,span:"٣٣٤ إلى ٦٥٦ هـ"},
     {id:"m",label:"المماليك والعثمانيون",to:1213,span:"٦٥٦ إلى ١٢١٣ هـ"},{id:"n",label:"عصر النهضة",to:99999,span:"بعد ١٢١٣ هـ"}];
+  // The scanned prints' shelves (tools/scan-genre.ts). A print also shows, as a printed copy, under the text
+  // library's shelf of its kind: poetry under the diwans, tafsir under the Quran, and so on.
+  var GENRES=[{id:"poetry",label:"الشعر والدواوين",shelf:"diwan"},{id:"quran",label:"التفسير وعلوم القرآن",shelf:"quran"},{id:"hadith",label:"الحديث وعلومه",shelf:"hadith"},
+    {id:"fiqh",label:"الفقه وأصوله"},{id:"creed",label:"العقيدة والتصوف"},{id:"language",label:"اللغة والنحو والبلاغة",shelf:"book"},{id:"dictionary",label:"المعاجم",shelf:"dictionary"},
+    {id:"history",label:"التاريخ والتراجم والرحلات",shelf:"book"},{id:"adab",label:"الأدب والقصص",shelf:"book"},{id:"science",label:"العلوم والطب"},{id:"philosophy",label:"الفلسفة والمنطق"},{id:"law",label:"القانون والإدارة"},{id:"periodical",label:"المجلات"},{id:"other",label:"أخرى"}];
+  function shelfOf(g){for(var i=0;i<GENRES.length;i++)if(GENRES[i].id===g)return GENRES[i].shelf||"";return "";}
   var SORTS=[{id:"time",label:"بالزمن"},{id:"name",label:"بالاسم"},{id:"size",label:"بالحجم"},{id:"src",label:"بالمصادر"},{id:"done",label:"بالتقدم",only:"diwan"}];
   var SRC=["مصدر واحد","مصدران","مصادر","مصدراً"];
   function bucket(w){return w.src?Math.min(4,w.src):0;}
@@ -236,13 +246,13 @@ section.era{display:block}
   function fold(s){return String(s||"").replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").toLowerCase();}
   function words(q){return fold(q).split(/\s+/).filter(Boolean).map(function(w){return w.replace(/^(وال|بال|فال|ال)/,"")||w;});}
 
-  var quiet=false,works=[],poems={},scansBy={},state={q:"",k:"",e:"",sort:"time",view:"cards",s:0},shown=150,PREVIEW=6;
+  var quiet=false,works=[],poems={},scansBy={},state={q:"",k:"",e:"",g:"",sort:"time",view:"cards",s:0},shown=150,PREVIEW=6;
   var qs=new URLSearchParams(location.search);
-  state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.sort=qs.get("sort")||"time";state.view=qs.get("v")==="cards"?"cards":"shelf";state.s=+qs.get("s")||0;
+  state.q=qs.get("q")||"";state.k=qs.get("k")||"";state.e=qs.get("e")||"";state.g=qs.get("g")||"";state.sort=qs.get("sort")||"time";state.view=qs.get("v")==="cards"?"cards":"shelf";state.s=+qs.get("s")||0;
   var input=document.getElementById("q");
   input.value=state.q;
 
-  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="shelf")p.set("v",state.view);if(state.s)p.set("s",state.s);
+  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.g&&state.k==="scan")p.set("g",state.g);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="shelf")p.set("v",state.view);if(state.s)p.set("s",state.s);
     try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
   function matches(w,ws){if(!ws.length)return true;var hay=fold(w.title+" "+w.author);return ws.every(function(x){return hay.indexOf(x)>=0;});}
   function mark(s,ws){var t=esc(s);if(!ws.length)return t;
@@ -250,7 +260,7 @@ section.era{display:block}
     var f=fold(s);if(f.length!==s.length)return t;var on=new Array(s.length).fill(false);
     ws.forEach(function(x){var i=f.indexOf(x);while(i>=0){for(var k=i;k<i+x.length;k++)on[k]=true;i=f.indexOf(x,i+1);}});
     var out="",open=false;for(var i=0;i<s.length;i++){if(on[i]&&!open){out+="<mark>";open=true;}if(!on[i]&&open){out+="</mark>";open=false;}out+=esc(s[i]);}return out+(open?"</mark>":"");}
-  function inShelf(w,k,ws){return (k?w.kind===k:(w.kind!=="scan"||ws.length>0))&&(!state.s||bucket(w)===state.s);}
+  function inShelf(w,k,ws){return (k?w.kind===k:(w.kind!=="scan"||ws.length>0))&&(!state.s||bucket(w)===state.s)&&(k!=="scan"||!state.g||w.genre===state.g);}
   function pct(w){var p=poems[w.id];return p&&p.poems?p.done/p.poems:-1;}
 
   function card(w,ws){var k=KINDS.filter(function(x){return x.id===w.kind;})[0]||{};
@@ -262,7 +272,9 @@ section.era{display:block}
       h+='<div class="progress" role="img" aria-label="تمّ '+ar(d)+' من '+ar(p.poems)+'"><i style="width:'+(p.poems?Math.round(100*d/p.poems):0)+'%"></i></div>'+
         (d||p.started?'<span class="s">'+(d?'تمّت '+ar(d)+' من '+count(p.poems,UNITS.poem):'بدأ العمل عليه، ولم تتمّ قصيدة بعد')+'</span>':'');}
     if(w.src)h+='<span class="src'+(w.src===1?' one':'')+'">'+(w.src===1?dhadIcon("lamp")+'له مصدر واحد، ينتظر من يجد له ثانياً':count(w.src,SRC)+(w.src===2?' وجدناهما له':' وجدناها له'))+'</span>';
-    if(w.kind==="diwan"&&scansBy[w.author])h+='<span class="s">وله '+(scansBy[w.author]===1?'مطبوع مصوّر':scansBy[w.author]===2?'مطبوعان مصوّران':ar(scansBy[w.author])+' مطبوعات مصوّرة')+' في المكتبة</span>';
+    // A work the library holds as text that has a scanned print (tools/scan-works.ts); a diwan counts its poet's prints.
+    var np=Math.max(w.prints||0,w.kind==="diwan"?scansBy[w.author]||0:0);
+    if(np)h+='<span class="s">وله '+(np===1?'مطبوع مصوّر':np===2?'مطبوعان مصوّران':ar(np)+(np<=10?' مطبوعات مصوّرة':' مطبوعاً مصوّراً'))+' في المكتبة</span>';
     return h+'</a>';}
 
   function render(){
@@ -283,6 +295,13 @@ section.era{display:block}
     eras.innerHTML=ERAS.map(function(t){var n=ec[t.id]||0;if(t.id&&!n&&state.e!==t.id)return "";
       return '<button type="button" class="chip" data-v="'+t.id+'" aria-pressed="'+(state.e===t.id)+'">'+esc(t.label)+'</button>';}).join("");
     eras.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-v");shown=150;render();});});
+    // On the scanned prints' shelf, its own shelves: each counts what the era and the search leave.
+    var gEl=document.getElementById("genres");gEl.hidden=state.k!=="scan";
+    if(state.k==="scan"){var gc={"":0};
+      found.forEach(function(w){if(w.kind!=="scan"||(state.e&&eraOf(w)!==state.e))return;gc[""]++;gc[w.genre||"other"]=(gc[w.genre||"other"]||0)+1;});
+      gEl.innerHTML=[{id:"",label:"كل الأبواب"}].concat(GENRES).map(function(t){var n=gc[t.id]||0;if(t.id&&!n&&state.g!==t.id)return "";
+        return '<button type="button" class="chip" data-v="'+t.id+'" aria-pressed="'+(state.g===t.id)+'">'+esc(t.label)+' <span class="n">'+ar(n)+'</span></button>';}).join("");
+      gEl.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.g=b.getAttribute("data-v");shown=150;render();});});}
     var sorts=document.getElementById("sorts");
     sorts.innerHTML='<span>الترتيب:</span>'+SORTS.filter(function(s){return !s.only||s.only===state.k;}).map(function(s){return '<button type="button" data-v="'+s.id+'" aria-pressed="'+(state.sort===s.id)+'">'+s.label+'</button>';}).join("");
     sorts.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.sort=b.getAttribute("data-v");shown=150;render();});});
@@ -317,7 +336,9 @@ section.era{display:block}
     } else html='<div style="margin-top:18px">'+block(list.slice(0,shown),ws)+'</div>';
     if(!preview&&list.length>shown)html+='<button type="button" class="btn plain showmore" id="more">أظهر '+count(Math.min(150,list.length-shown),UNITS.work)+' أخرى</button>';
     // Cards rise in when a shelf or an age is chosen, not on every key typed or when the progress arrives.
-    var el=document.getElementById("list");el.innerHTML=html;el.classList.toggle("calm",quiet);kinds.classList.toggle("calm",quiet);quiet=false;
+    html+=printedCopies(found,ws);
+    var el=document.getElementById("list");el.innerHTML=html;
+    el.querySelectorAll("[data-g]").forEach(function(b){b.addEventListener("click",function(){state.k="scan";state.g=b.getAttribute("data-g");shown=150;render();document.getElementById("kinds").scrollIntoView({behavior:"smooth",block:"start"});});});el.classList.toggle("calm",quiet);kinds.classList.toggle("calm",quiet);quiet=false;
     el.querySelectorAll("[data-kind]").forEach(function(b){b.addEventListener("click",function(){state.k=b.getAttribute("data-kind");render();document.getElementById("kinds").scrollIntoView({behavior:"smooth",block:"start"});});});
     if(window.dhadLook)dhadLook(el);
     el.querySelectorAll("[data-era]").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-era");render();document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"});});});
@@ -327,6 +348,17 @@ section.era{display:block}
     also.innerHTML=q?'<a class="more" href="/search.html?q='+encodeURIComponent(q)+'">'+(q.split(/\s+/).length<3?'ابحث عن «'+esc(q)+'» في المعاجم والنصوص':'ابحث عن مصدر «'+esc(q.length>30?q.slice(0,30)+"…":q)+'» في القرآن والشعر')+'</a>':"";
   }
 
+  // Under a shelf of texts, the scanned prints of its kind, as printed copies, with a way to their own shelf.
+  function printedCopies(found,ws){
+    if(!state.k||state.k==="scan"||state.s)return "";
+    var g=found.filter(function(w){return w.kind==="scan"&&w.genre&&shelfOf(w.genre)===state.k&&(!state.e||eraOf(w)===state.e);});
+    if(!g.length)return "";
+    var chips=GENRES.filter(function(x){return x.shelf===state.k;}).map(function(x){var n=g.filter(function(w){return w.genre===x.id;}).length;
+      return n?'<button type="button" class="chip" data-g="'+x.id+'">'+esc(x.label)+' <span class="n">'+ar(n)+'</span> ←</button>':"";}).join("");
+    g.sort(function(a,b){return (a.died||9999)-(b.died||9999)||(a.printed||9999)-(b.printed||9999);});
+    return '<section class="prints rv"><div class="kindh"><h2 class="m-h2">مطبوعات مصوّرة من هذا الباب <span class="m-muted m-small" style="font-weight:400">'+ar(g.length)+'</span></h2></div>'+
+      '<p class="m-muted m-small">طبعات قديمة قبل ١٩٢٧، يكتبها الوكلاء صفحةً صفحة فتصير نسخاً أخرى من نصوص التراث.</p>'+block(g.slice(0,24),ws)+'<div class="chips">'+chips+'</div></section>';
+  }
   // Binding cloths and leathers of old Arabic printings: oxblood, brick, burgundy, bottle green, forest, navy,
   // slate, black-brown, tan calf, teal, olive, plum. All dark enough for gold stamping.
   var BIND=["#5B1E1B","#6E2B1F","#3F1B22","#1E3A2C","#2D4A34","#1B2B45","#24384C","#2B2320","#6A4A2A","#173F40","#3E4423","#4B2A3D"];

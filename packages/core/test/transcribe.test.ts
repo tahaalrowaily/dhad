@@ -30,3 +30,11 @@ test("transcription: prose pages agree only when their words agree, however the 
   assert.notEqual(one.output.key, other.output.key); // a different word is a different page
   assert.equal(one.output.words, 11);
 });
+
+test("transcription: a volume inside a larger archive.org item reads its own page images, numbered from 0000", () => {
+  const t = scanTask({ id: "ZUB1888ARAR~01", ia: "ZUB1888ARAR", sub: "1. تاج العروس", title: "تاج العروس من جواهر القاموس" }, 5);
+  assert.equal(t.id, "scan/ZUB1888ARAR~01/n0005");
+  const s = encodeURIComponent("1. تاج العروس");
+  assert.equal(t.image, `https://archive.org/download/ZUB1888ARAR/${s}_jp2.zip/${s}_jp2%2F${s}_0005.jp2&ext=jpg`);
+  assert.equal(t.viewer, `https://archive.org/details/ZUB1888ARAR/${s}/page/n5/mode/1up`);
+});

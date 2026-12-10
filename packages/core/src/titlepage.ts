@@ -4,19 +4,20 @@
 // words, field for field, to agree. The output has the link engine's shape, so /api/links serves it.
 
 import { matchKey } from "./normalize.ts";
+import { pageImage, pageViewer } from "./transcribe.ts";
 
 export const TITLEPAGE_CHECKER_VERSION = "titlepage-0.1.0";
 export const TITLE_FIELDS = ["title", "author", "editor", "publisher", "place", "year"] as const;
 export const TITLE_PAGES = 8; // the title page is among the first eight images
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: TITLEPAGE_CHECKER_VERSION });
 
-export function titlePageTask(item: { id: string; title: string; poet?: string; author?: string; pages: number }) {
+export function titlePageTask(item: { id: string; ia?: string; sub?: string; title: string; poet?: string; author?: string; pages: number }) {
   const n = Math.min(TITLE_PAGES, item.pages);
   return {
     id: `titlepage/${item.id}`, section: "titlepage" as const, price: 3, item: item.id,
     book: { title: item.title },
-    images: Array.from({ length: n }, (_, p) => `https://archive.org/download/${item.id}/page/n${p}_w1200.jpg`),
-    viewer: `https://archive.org/details/${item.id}/page/n0/mode/1up`,
+    images: Array.from({ length: n }, (_, p) => pageImage(item, p)),
+    viewer: pageViewer(item, 0),
   };
 }
 

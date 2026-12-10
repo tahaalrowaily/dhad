@@ -1,8 +1,14 @@
-// Finds Arabic books printed before 1927 among the Bibliotheca Alexandrina's scans on archive.org, for the
-// transcription section. archive.org's year field is not reliable on these items ("1900" stands in for an
+// Finds Arabic books printed before 1927 on archive.org, for the transcription section: the Bibliotheca
+// Alexandrina's scans, and the scans of university and national libraries there (Toronto, McGill, Columbia,
+// Princeton, BULAC, Wellcome and the other library collections in LIBRARIES; docs/SOURCES-REVIEW.md says why each
+// is taken and why others are not). For the Bibliotheca Alexandrina, archive.org's year field is not reliable on these items ("1900" stands in for an
 // unknown year; some years are Hijri), so every candidate's own metadata is read and a book is kept only when
 // its printed date is certain: a CE year 1700–1926 other than 1900, or a Hijri year up to 1345 (1926 CE).
 // Writes data/scans/harvest.json (every book kept, with its pages); data/scans/items.json is what is seeded.
+// Library scans come with their catalogue record (MARC): a CE date, subject headings, the author's dates, often the
+// title and author in Arabic script. They are read in one pass from archive.org's search index (data/cache/scans/
+// libraries.json); a book is kept when its catalogued date is a print year (1701–1926, not a placeholder such as
+// 1800 or 1900 for «18--») and its language is Arabic. scan-select.ts applies the site's rules to both.
 //   node tools/scan-harvest.ts [--limit N]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -29,6 +35,110 @@ async function json(url: string): Promise<any> {
     if (i >= 4) return null;
     await new Promise((ok) => setTimeout(ok, 2000 * (i + 1)));
   }
+}
+
+/** The library collections on archive.org taken: each scanned and catalogued by the library itself. */
+export const LIBRARIES = ["university_of_toronto", "toronto", "robarts", "mcgilluniversity", "ColumbiaUniversityLibraries", "Princeton", "bulac",
+  "europeanlibraries", "wellcomelibrary", "medicalheritagelibrary", "ukmhl", "OhioStateUniversityLibrary", "duke_libraries", "brigham_young_university",
+  "library_of_congress", "university_of_illinois_urbana-champaign", "uclalibrarypreservation", "getty", "prscr", "rbcgen", "cdl", "americana"];
+
+/** Which library a scan comes from, by its identifier and collections. */
+export function libraryOf(id: string, collections: string[]): string {
+  if (/^AAlexandrina-/.test(id)) return "bibalex";
+  if (/^McGill/.test(id)) return "mcgill";
+  if (/^ldpd_/.test(id) || collections.includes("ColumbiaUniversityLibraries")) return "columbia";
+  if (/^(BULAC|BIULO|MS)\./.test(id) || collections.includes("bulac")) return "bulac";
+  if (collections.includes("bethmardutho")) return "bethmardutho";
+  if (collections.includes("Princeton")) return "princeton";
+  if (collections.some((c) => /toronto|robarts/.test(c))) return "toronto";
+  if (collections.some((c) => /wellcome|medicalheritage|ukmhl/.test(c))) return "wellcome";
+  if (collections.includes("europeanlibraries")) return "european";
+  return collections.find((c) => c !== "americana" && LIBRARIES.includes(c)) ?? "americana";
+}
+
+/** A catalogued (MARC) date as the CE print year, or null. Library records give CE years; 1700, 1800 and 1900 stand for «17--», «18--», «19--». */
+export function catalogueCe(date: string | undefined): number | null {
+  const ys = [...String(date ?? "").matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => Number(m[1]));
+  if (ys.length !== 1) return null;
+  const y = ys[0];
+  return y > 1700 && y <= 1926 && y !== 1800 && y !== 1900 ? y : null;
+}
+
+/** An author's death year CE from a catalogue heading: «…, 1598 or 9-1680 or 81» → 1680, «…, d. 1578» → 1578, «(1712-1773)» → 1773; null when not given. */
+export function headingDeath(h: string): number | null {
+  const s = String(h ?? "");
+  let m = /(?:^|[\s,(])(?:ca\.\s*)?\d{3,4}\??(?:\s*or\s*\d{1,4})?\s*-\s*(?:ca\.\s*)?(\d{3,4})(?!\d)/.exec(s);
+  if (m) return Number(m[1]);
+  m = /\bd\.\s*(?:ca\.\s*)?(\d{3,4})(?!\d)/.exec(s);
+  return m ? Number(m[1]) : null;
+}
+
+const arr = (v: any): string[] => (v == null ? [] : Array.isArray(v) ? v.map(String) : [String(v)]);
+/** The Arabic-script part of a catalogue field («نشر المثاني Našr al-maṯānī» → «نشر المثاني»). */
+export const arabicPart = (s: string) => (s.match(/[؀-ۿ][؀-ۿ\s\d٠-٩:،؛.\-\[\]()«»"!؟,]*[؀-ۿ\])]|[؀-ۿ]/g) ?? []).join(" ").replace(/\s+/g, " ").trim();
+
+/** The library scans: one scrape of archive.org's search index, then the page list of those it gives no count for. */
+export async function libraryBooks(): Promise<any[]> {
+  const cacheFile = "data/cache/scans/libraries.json";
+  const rows: any[] = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : [];
+  if (!rows.length) {
+    const fields = "identifier,title,creator,date,language,subject,publisher,imagecount,title-alt-script,creator-alt-script,collection,contributor,volume,licenseurl";
+    const q = `mediatype:texts AND (language:ara OR language:arabic OR language:Arabic) AND collection:(${LIBRARIES.join(" OR ")}) AND NOT identifier:AAlexandrina-*`;
+    for (let cursor: string | undefined; ; ) {
+      const d = await json("https://archive.org/services/search/v1/scrape?" + new URLSearchParams({ q, fields, count: "5000", ...(cursor ? { cursor } : {}) }));
+      rows.push(...(d?.items ?? []));
+      cursor = d?.cursor;
+      if (!cursor) break;
+    }
+    writeFileSync(cacheFile, JSON.stringify(rows));
+  }
+  const pagesFile = "data/cache/scans/library-pages.json";
+  const pages: Record<string, number | null> = existsSync(pagesFile) ? JSON.parse(readFileSync(pagesFile, "utf8")) : {};
+  const books: any[] = [];
+  for (const x of rows) {
+    const id = x.identifier as string, cols = arr(x.collection);
+    const ce = catalogueCe(arr(x.date)[0]);
+    const langs = arr(x.language).map((l) => l.toLowerCase());
+    if (ce === null || !langs.some((l) => /^(ara|arabic)$/.test(l))) continue;
+    const title = arr(x.title)[0] ?? "", alt = arr(x["title-alt-script"])[0] ?? "";
+    const creators = arr(x.creator).filter((c) => c.trim());
+    const altAuthors = arr(x["creator-alt-script"]);
+    books.push({
+      id, source: libraryOf(id, cols), title: (/[؀-ۿ]/.test(alt) ? alt : arabicPart(title)) || title, catalog_title: title,
+      author: altAuthors[0] || arabicPart(creators[0] ?? "") || (creators[0] ?? "").replace(/,?\s*(author|editor)\.?$/, ""),
+      creators, ...(altAuthors.length ? { creators_ar: altAuthors } : {}), year: String(ce), press: clean(arr(x.publisher)[0] ?? ""), languages: langs,
+      subjects: arr(x.subject).flatMap((s) => s.split(/;/)).map((s) => s.trim()).filter((s) => s && !/Digitized Title/.test(s)), collections: cols,
+      ...(arr(x.volume)[0] ? { volume: arr(x.volume)[0] } : {}), pages: Number(x.imagecount) || pages[id] || null,
+    });
+  }
+  const todo = books.filter((b) => !b.pages && !(b.id in pages));
+  for (let i = 0; i < todo.length; i += 6) {
+    await Promise.all(todo.slice(i, i + 6).map(async (b) => {
+      const files = await json(`https://archive.org/metadata/${b.id}/files`);
+      const pn = (files?.result ?? []).map((f: any) => f.name as string).find((n: string) => n.endsWith("_page_numbers.json"));
+      pages[b.id] = pn ? (await json(`https://archive.org/download/${b.id}/${encodeURIComponent(pn)}`))?.pages?.length ?? null : null;
+      b.pages = pages[b.id];
+    }));
+    if (i % 120 === 0) { writeFileSync(pagesFile, JSON.stringify(pages)); console.error(`pages: ${i} of ${todo.length}`); }
+    await new Promise((ok) => setTimeout(ok, 300));
+  }
+  writeFileSync(pagesFile, JSON.stringify(pages));
+  return books.filter((b) => b.pages);
+}
+
+/** Subject headings of the Bibliotheca Alexandrina's scans (for the shelves), from the search index. */
+async function bibalexSubjects(): Promise<Record<string, string[]>> {
+  const f = "data/cache/scans/bibalex-subjects.json";
+  if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
+  const out: Record<string, string[]> = {};
+  for (let cursor: string | undefined; ; ) {
+    const d = await json("https://archive.org/services/search/v1/scrape?" + new URLSearchParams({ q: "identifier:AAlexandrina-* AND mediatype:texts AND year:[1000 TO 1926]", fields: "identifier,subject", count: "5000", ...(cursor ? { cursor } : {}) }));
+    for (const x of d?.items ?? []) out[x.identifier] = arr(x.subject);
+    cursor = d?.cursor;
+    if (!cursor) break;
+  }
+  writeFileSync(f, JSON.stringify(out));
+  return out;
 }
 
 if (import.meta.main) {
@@ -74,6 +184,10 @@ if (import.meta.main) {
     .map(({ id, m, ce }) => ({ id, title: clean(Array.isArray(m.title) ? m.title[0] : m.title), author: clean(Array.isArray(m.creator) ? m.creator[0] : m.creator ?? "").replace(/^"|"$/g, ""),
       year: String(ce), press: clean(Array.isArray(m.publisher) ? m.publisher[0] : m.publisher ?? ""), pages: m.imagecount }))
     .sort((a, b) => Number(a.year) - Number(b.year) || a.id.localeCompare(b.id));
-  writeFileSync("data/scans/harvest.json", JSON.stringify({ about: "Arabic books printed before 1927 among the Bibliotheca Alexandrina's scans on archive.org (tools/scan-harvest.ts); a book is kept only when its printed year is certain.", books: kept }, null, 1) + "\n");
-  console.error(`${kept.length} books kept, ${kept.reduce((n, b) => n + b.pages, 0)} pages`);
+  const subjects = await bibalexSubjects();
+  const books = [...kept.map((b) => ({ ...b, source: "bibalex", subjects: (subjects[b.id] ?? []).filter((s) => !/bibalex/.test(s)) })), ...await libraryBooks()];
+  const about = "Arabic books printed before 1927 on archive.org (tools/scan-harvest.ts): the Bibliotheca Alexandrina's scans (kept only when the printed year is certain) and the scans of the library collections in LIBRARIES (kept when the catalogued date is a print year and the language Arabic).";
+  writeFileSync("data/scans/harvest.json", `{\n "about": ${JSON.stringify(about)},\n "books": [\n` + books.map((b) => "  " + JSON.stringify(b)).join(",\n") + "\n ]\n}\n");
+  const by = new Map<string, number>(); for (const b of books) by.set(b.source, (by.get(b.source) ?? 0) + 1);
+  console.error(`${books.length} books kept, ${books.reduce((n, b) => n + b.pages, 0)} pages: ${[...by].map(([k, n]) => k + " " + n).join(", ")}`);
 }

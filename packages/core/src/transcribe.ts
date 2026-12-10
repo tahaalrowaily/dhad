@@ -60,12 +60,27 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
   } };
 }
 
+type ScanPlace = { id: string; ia?: string; sub?: string };
+/**
+ * A page image of a scanned item: archive.org's own page link. A volume inside a larger archive.org item (`ia` the
+ * item, `sub` the prefix of the volume's files, as Taj al-Arus's «1. تاج العروس») is read from the volume's own
+ * page images, numbered from 0000 as the site numbers pages.
+ */
+export function pageImage(item: ScanPlace, page: number): string {
+  if (!item.sub) return `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`;
+  const s = encodeURIComponent(item.sub);
+  return `https://archive.org/download/${item.ia}/${s}_jp2.zip/${s}_jp2%2F${s}_${String(page).padStart(4, "0")}.jp2&ext=jpg`;
+}
+export function pageViewer(item: ScanPlace, page: number): string {
+  return item.sub ? `https://archive.org/details/${item.ia}/${encodeURIComponent(item.sub)}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;
+}
+
 /** One page of a scanned item as a task. The image is archive.org's own page link. */
-export function scanTask(item: { id: string; title: string; poet?: string; author?: string; year?: string }, page: number) {
+export function scanTask(item: { id: string; ia?: string; sub?: string; title: string; poet?: string; author?: string; year?: string }, page: number) {
   return {
     id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
-    image: `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`,
-    viewer: `https://archive.org/details/${item.id}/page/n${page}/mode/1up`,
+    image: pageImage(item, page),
+    viewer: pageViewer(item, page),
     book: item.poet ? { title: item.title, poet: item.poet, year: item.year } : { title: item.title, author: item.author, year: item.year },
   };
 }

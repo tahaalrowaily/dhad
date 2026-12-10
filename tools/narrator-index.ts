@@ -1,7 +1,7 @@
 // The narrator index (table narrators, migration 0023) from the Taqrib's bio tasks: one row per entry, read by
 // packages/core/src/isnad.ts (narratorOf). GET /api/narrators and `dhad narrator` rank names against it.
 //   node tools/narrator-index.ts [data/heritage/bio-tasks.json] > narrators.sql
-//   env -u CLOUDFLARE_API_TOKEN npx wrangler d1 execute dhad --remote --file narrators.sql   (from apps/api)
+//   node tools/d1-import.ts narrators.sql
 import { readFileSync } from "node:fs";
 import { narratorOf } from "../packages/core/src/index.ts";
 

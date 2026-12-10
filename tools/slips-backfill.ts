@@ -2,7 +2,7 @@
 // were recorded (or after the slip rules change). Prints SQL; rows already there are left alone.
 //
 //   node tools/slips-backfill.ts [--api https://dhadproject.org] > slips.sql
-//   npx wrangler d1 execute dhad --remote --file slips.sql
+//   node tools/d1-import.ts slips.sql
 
 import { slipsIn } from "../packages/core/src/index.ts";
 

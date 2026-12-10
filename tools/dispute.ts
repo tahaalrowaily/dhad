@@ -3,7 +3,7 @@
 //
 //   node tools/dispute.ts <id> uphold "<why>"   > d.sql   take the result back: points, accepted count, task reopened
 //   node tools/dispute.ts <id> reject "<why>"   > d.sql   keep the result
-//   npx wrangler d1 execute dhad --remote --file d.sql
+//   node tools/d1-import.ts d.sql
 
 const [id, action, ...why] = process.argv.slice(2);
 const reason = why.join(" ").trim();

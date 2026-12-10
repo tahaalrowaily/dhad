@@ -7,7 +7,7 @@
 //
 //   node tools/trust-gap.ts            counts per kind and level
 //   node tools/trust-gap.ts sql        writes data/cache/trust-gap.sql (the whole gaps table), then:
-//   cd apps/api && env -u CLOUDFLARE_API_TOKEN npx wrangler d1 execute dhad --remote --file ../../data/cache/trust-gap.sql
+//   node tools/d1-import.ts data/cache/trust-gap.sql
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tally } from "./trust-history.ts";
 

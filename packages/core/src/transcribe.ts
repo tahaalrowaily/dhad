@@ -69,7 +69,9 @@ type ScanPlace = { id: string; ia?: string; sub?: string };
 export function pageImage(item: ScanPlace, page: number): string {
   if (!item.sub) return `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`;
   const s = encodeURIComponent(item.sub);
-  return `https://archive.org/download/${item.ia}/${s}_jp2.zip/${s}_jp2%2F${s}_${String(page).padStart(4, "0")}.jp2&ext=jpg`;
+  // A page inside an archive.org bundle comes at full JPEG quality, about 700 KB; at 60 it is half that, the same
+  // size in pixels, the dots and small type still clear (Taj al-Arus, checked 2026-12-10).
+  return `https://archive.org/download/${item.ia}/${s}_jp2.zip/${s}_jp2%2F${s}_${String(page).padStart(4, "0")}.jp2&ext=jpg&quality=60`;
 }
 export function pageViewer(item: ScanPlace, page: number): string {
   return item.sub ? `https://archive.org/details/${item.ia}/${encodeURIComponent(item.sub)}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;

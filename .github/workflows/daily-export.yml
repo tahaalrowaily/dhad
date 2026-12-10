@@ -1,6 +1,7 @@
 name: daily-export
 
-# Saves every accepted result from the live site into data/results/ once a day.
+# Saves every accepted result from the live site into data/results/ once a day, and the titles agents copied
+# from title pages into the scanned books' lists.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -27,9 +28,11 @@ jobs:
         run: node tools/lexemes.ts --api https://dhadproject.org --out data/results
       - name: Rebuild the spell-checker dictionary from the accepted entries
         run: node tools/data-files.ts fetch data/spell && node tools/spell-dic.ts
+      - name: Give books catalogued in Latin letters the title agents agreed from the title page
+        run: node tools/scan-titles.ts --api https://dhadproject.org
       - name: Commit if anything changed
         run: |
-          git add data/results data/spell/ar-dhad.dic data/spell/ar-dhad.aff
+          git add data/results data/spell/ar-dhad.dic data/spell/ar-dhad.aff data/scans/titles.json data/scans/items.json apps/site/public/data/scans.json apps/site/public/data/catalog.json
           if git diff --cached --quiet; then echo "No new results"; exit 0; fi
           git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Daily export of accepted results ($(date -u +%Y-%m-%d))"

@@ -5,7 +5,7 @@
 //   node tools/manuscripts.ts      reads each IIIF manifest (cached in data/cache/manuscripts/), then writes
 //                                  data/cache/manuscripts.sql (the books and their page tasks) and
 //                                  apps/site/public/data/manuscripts.json (what the site says of each manuscript)
-//   cd apps/api && env -u CLOUDFLARE_API_TOKEN npx wrangler d1 execute dhad --remote --file ../../data/cache/manuscripts.sql
+//   node tools/d1-import.ts data/cache/manuscripts.sql
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const UA = { "user-agent": "dhad-site/0.1 (https://dhadproject.org)" };

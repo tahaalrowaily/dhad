@@ -2,7 +2,7 @@
 // as archive.org numbers them), as SQL for D1 in files of 100,000 pages, and the books themselves (scan_items):
 //   node tools/scan-tasks.ts --out <dir> [--since <older items.json>]   → <dir>/scan-items.sql, <dir>/scans-NN.sql
 // Pages already on the site are left as they are (INSERT OR IGNORE); with --since, only the books not in the older
-// list get SQL. It also writes apps/site/public/data/scans.json (each item's title), which the site's task links
+// list get SQL (load it with tools/d1-import.ts, in chunks). It also writes apps/site/public/data/scans.json (each item's title), which the site's task links
 // read, and apps/site/public/data/scan-sources.json (the library that scanned each book not scanned by the
 // Bibliotheca Alexandrina), which the scan pages name.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

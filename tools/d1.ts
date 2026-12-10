@@ -8,8 +8,13 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 export function d1(sql: string) {
+  wrangler(["d1", "execute", "dhad", "--remote", "--command", sql]);
+}
+
+/** Runs one wrangler command from apps/api, signed in with OAuth. */
+export function wrangler(cmd: string[]) {
   const env = { ...process.env }; delete env.CLOUDFLARE_API_TOKEN;
-  const args = ["-y", "wrangler@4", "d1", "execute", "dhad", "--remote", "--command", sql];
+  const args = ["-y", "wrangler@4", ...cmd];
   const opts = { cwd: new URL("../apps/api/", import.meta.url), env, stdio: "inherit" as const };
   if (process.platform !== "win32") return void execFileSync("npx", args, opts);
   const npx = join(dirname(process.execPath), "node_modules", "npm", "bin", "npx-cli.js");

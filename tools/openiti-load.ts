@@ -5,7 +5,7 @@
 // goes on with the next batch; its working files are deleted once it is in.
 //   node tools/openiti-load.ts [--batches 0-7] [--first-release 25]
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const PER = 600, WORK = "C:/Dev/_deploy/openiti-seed", STATE = "data/cache/openiti-release/load-state.json";
@@ -34,7 +34,11 @@ for (let b = lo; b <= hi; b++) {
   const repo = "tahaalrowaily/dhad";
   try { execFileSync("gh", ["release", "view", tag, "-R", repo], { stdio: "ignore" }); }
   catch { run("gh", ["release", "create", tag, "-R", repo, "--title", `Task texts ${firstRelease + b}`, "--notes", `Task texts of ${tasks.toLocaleString("en")} tasks: OpenITI books (release 2025.1.9), batch ${b + 1}, in four sections (citation, saj, structure, isnad). Book texts from OpenITI (CC BY-NC-SA 4.0).`]); }
-  for (let i = 0; i < packs.length; i += 50) run("gh", ["release", "upload", tag, "-R", repo, "--clobber", ...packs.slice(i, i + 50).map((p) => join(packed, p))]);
+  // Only the packs the release lacks: after a dropped connection the rest are not sent again.
+  // (A pack counts as there only at its full size: an upload cut off halfway is sent again.)
+  const there = new Set(execFileSync("gh", ["release", "view", tag, "-R", repo, "--json", "assets", "--jq", '.assets[] | "\\(.name) \\(.size)"'], { encoding: "utf8" }).split(/\r?\n/).filter(Boolean));
+  const todo = packs.filter((p) => !there.has(`${p} ${statSync(join(packed, p)).size}`));
+  for (let i = 0; i < todo.length; i += 20) run("gh", ["release", "upload", tag, "-R", repo, "--clobber", ...todo.slice(i, i + 20).map((p) => join(packed, p))]);
   const up = Number(execFileSync("gh", ["release", "view", tag, "-R", repo, "--json", "assets", "--jq", ".assets|length"], { encoding: "utf8" }).trim());
   if (up !== packs.length) throw new Error(`${tag}: ${up} of ${packs.length} packs uploaded`);
   // The database: the packs first (a task points into them), then the tasks.

@@ -1433,7 +1433,11 @@ const agreementCache = new Map<string, Promise<any>>();
 function agreementFile(env: Env, path: string) {
   let p = agreementCache.get(path);
   if (!p) {
-    p = fetch(`${env.SITE_URL}/data/agreement/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } } as any).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    // Read from the repository, the same files the site deploys: a Worker's fetch of the site (its own domain, or
+    // dhad.pages.dev) ends in 522/523. A missing file is remembered; a failed fetch is tried again next time.
+    p = fetch(`https://raw.githubusercontent.com/tahaalrowaily/dhad/main/apps/site/public/data/agreement/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } } as any)
+      .then((r) => (r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status)))
+      .catch(() => { agreementCache.delete(path); return null; });
     agreementCache.set(path, p);
     if (agreementCache.size > 200) agreementCache.delete(agreementCache.keys().next().value!);
   }

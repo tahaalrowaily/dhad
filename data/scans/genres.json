@@ -1,5 +1,5 @@
 {
- "about": "Shelves given by hand where the catalogue misleads (tools/scan-genre.ts reads this): Toronto catalogues Lisan al-Arab under «Arabic language» alone.",
+ "about": "Shelves given by hand where the catalogue misleads (tools/scan-genre.ts reads this): Toronto catalogues Lisan al-Arab under «Arabic language» alone; a book of maqamat and a grammar book carry only the «Arabic essays» heading.",
  "genres": {
   "lisanalara15v16ibnm": "dictionary",
   "lisanalarab01ibnmuoft": "dictionary",
@@ -11,6 +11,8 @@
   "lisanalarab13ibnmuoft": "dictionary",
   "lisanalarab15ibnmuoft": "dictionary",
   "lisanalarab17ibnmuoft": "dictionary",
-  "lisanalarab19ibnmuoft": "dictionary"
+  "lisanalarab19ibnmuoft": "dictionary",
+  "AAlexandrina-149861": "adab",
+  "AAlexandrina-141645": "language"
  }
 }

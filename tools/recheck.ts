@@ -17,8 +17,12 @@ import { lemmaTask } from "./lemma-tasks.ts";
 export interface Row { id: number; task_id: string; owner: string; checker: string; created_at: string; result: any }
 export interface Finding { id: number; task: string; owner: string; was: string; now: string; reason: string }
 
-/** Every task payload kept in the repository, by id. */
-export function loadTasks(root = "data"): Map<string, any> {
+/**
+ * Every task payload kept in the repository, by id. `books`: only the book parts of these books (a task id's second
+ * part, «0255Jahiz.Bukhala.Shamela0010501»): the thousands of OpenITI books do not fit in memory at once, and a
+ * re-check needs only the books that have results.
+ */
+export function loadTasks(root = "data", books?: Set<string>): Map<string, any> {
   const tasks = new Map<string, any>();
   const dirs = ["openiti", "citation", "examples", "heritage"].map((d) => join(root, d));
   if (existsSync(join(root, "morph"))) for (const d of readdirSync(join(root, "morph"), { withFileTypes: true })) if (d.isDirectory()) dirs.push(join(root, "morph", d.name));
@@ -28,6 +32,7 @@ export function loadTasks(root = "data"): Map<string, any> {
     if (!existsSync(d)) continue;
     for (const f of readdirSync(d)) {
       if (!/tasks(-\d+)?\.json$/.test(f)) continue;
+      if (books && f.endsWith(".citation-tasks.json") && !books.has(f.replace(".citation-tasks.json", ""))) continue;
       for (const t of JSON.parse(readFileSync(join(d, f), "utf8")).tasks ?? []) tasks.set(t.id, t);
     }
   }
@@ -96,7 +101,7 @@ export async function gather(api: string) {
   const refs = new Map([...loadQuran("data/references/quran-simple-clean.txt"), ...loadPoems("data/openiti")].map((r) => [r.id, r.text]));
   const roots = new Set(readFileSync("data/dictionaries/roots.txt", "utf8").split(/\r?\n/).filter(Boolean));
   // Parsing tasks are made from accepted vowelling, so they are rebuilt here from the meter results.
-  const tasks = loadTasks();
+  const tasks = loadTasks("data", new Set(rows.map((r) => String(r.task_id).split("/")[1])));
   for (const r of rows) {
     const mt = tasks.get(r.task_id);
     if (mt?.section !== "meter") continue;

@@ -44,7 +44,12 @@ if (import.meta.main) {
       const f = join(dir, `chunk-${k}.sql`);
       writeFileSync(f, all[k - 1].join("\n") + "\n");
       console.error(`chunk ${k} of ${all.length}`);
-      wrangler(["d1", "execute", "dhad", "--remote", "--yes", "--file", f]);
+      // Wrangler's import sometimes fails on D1's side («Not currently importing anything», 2026-12-10): the chunk is
+      // safe to run again, so it is tried up to three more times, a minute apart.
+      for (let tries = 0; ; tries++) {
+        try { wrangler(["d1", "execute", "dhad", "--remote", "--yes", "--file", f]); break; }
+        catch (e) { if (tries >= 3) throw e; console.error(`chunk ${k} failed; trying again in a minute`); await new Promise((r) => setTimeout(r, 60_000)); }
+      }
       rmSync(f);
       if (k < all.length) await new Promise((r) => setTimeout(r, pause * 1000));
     }

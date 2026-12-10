@@ -235,7 +235,8 @@ section.era{display:block}
   // library's shelf of its kind: poetry under the diwans, tafsir under the Quran, and so on.
   var GENRES=[{id:"poetry",label:"الشعر والدواوين",shelf:"diwan"},{id:"quran",label:"التفسير وعلوم القرآن",shelf:"quran"},{id:"hadith",label:"الحديث وعلومه",shelf:"hadith"},
     {id:"fiqh",label:"الفقه وأصوله"},{id:"creed",label:"العقيدة والتصوف"},{id:"language",label:"اللغة والنحو والبلاغة",shelf:"book"},{id:"dictionary",label:"المعاجم",shelf:"dictionary"},
-    {id:"history",label:"التاريخ والتراجم والرحلات",shelf:"book"},{id:"adab",label:"الأدب والقصص",shelf:"book"},{id:"science",label:"العلوم والطب"},{id:"philosophy",label:"الفلسفة والمنطق"},{id:"law",label:"القانون والإدارة"},{id:"periodical",label:"المجلات"},{id:"other",label:"أخرى"}];
+    {id:"history",label:"التاريخ",shelf:"book"},{id:"biography",label:"السيرة والتراجم",shelf:"book"},{id:"travel",label:"الرحلات والجغرافيا",shelf:"book"},{id:"adab",label:"الأدب والقصص",shelf:"book"},{id:"encyclopedia",label:"الموسوعات والمقالات",shelf:"book"},
+    {id:"philosophy",label:"الفلسفة والمنطق"},{id:"society",label:"التربية والمجتمع والاقتصاد"},{id:"law",label:"القانون والإدارة"},{id:"medicine",label:"الطب والصيدلة"},{id:"math",label:"الرياضيات والفلك"},{id:"science",label:"العلوم والزراعة"},{id:"periodical",label:"المجلات"},{id:"other",label:"أخرى"}];
   function shelfOf(g){for(var i=0;i<GENRES.length;i++)if(GENRES[i].id===g)return GENRES[i].shelf||"";return "";}
   var SORTS=[{id:"time",label:"بالزمن"},{id:"name",label:"بالاسم"},{id:"size",label:"بالحجم"},{id:"src",label:"بالمصادر"},{id:"done",label:"بالتقدم",only:"diwan"}];
   var SRC=["مصدر واحد","مصدران","مصادر","مصدراً"];
@@ -252,7 +253,7 @@ section.era{display:block}
   var input=document.getElementById("q");
   input.value=state.q;
 
-  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.g&&state.k==="scan")p.set("g",state.g);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="shelf")p.set("v",state.view);if(state.s)p.set("s",state.s);
+  function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.g&&(state.k==="scan"||state.k==="book"))p.set("g",state.g);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="shelf")p.set("v",state.view);if(state.s)p.set("s",state.s);
     try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
   function matches(w,ws){if(!ws.length)return true;var hay=fold(w.title+" "+w.author+(w.catalog_title?" "+w.catalog_title:""));return ws.every(function(x){return hay.indexOf(x)>=0;});}
   function mark(s,ws){var t=esc(s);if(!ws.length)return t;
@@ -260,7 +261,7 @@ section.era{display:block}
     var f=fold(s);if(f.length!==s.length)return t;var on=new Array(s.length).fill(false);
     ws.forEach(function(x){var i=f.indexOf(x);while(i>=0){for(var k=i;k<i+x.length;k++)on[k]=true;i=f.indexOf(x,i+1);}});
     var out="",open=false;for(var i=0;i<s.length;i++){if(on[i]&&!open){out+="<mark>";open=true;}if(!on[i]&&open){out+="</mark>";open=false;}out+=esc(s[i]);}return out+(open?"</mark>":"");}
-  function inShelf(w,k,ws){return (k?w.kind===k:(w.kind!=="scan"||ws.length>0))&&(!state.s||bucket(w)===state.s)&&(k!=="scan"||!state.g||w.genre===state.g);}
+  function inShelf(w,k,ws){return (k?w.kind===k:true)&&(!state.s||bucket(w)===state.s)&&((k!=="scan"&&k!=="book")||!state.g||w.genre===state.g);}
   function pct(w){var p=poems[w.id];return p&&p.poems?p.done/p.poems:-1;}
 
   function card(w,ws){var k=KINDS.filter(function(x){return x.id===w.kind;})[0]||{};
@@ -296,9 +297,9 @@ section.era{display:block}
       return '<button type="button" class="chip" data-v="'+t.id+'" aria-pressed="'+(state.e===t.id)+'">'+esc(t.label)+'</button>';}).join("");
     eras.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-v");shown=150;render();});});
     // On the scanned prints' shelf, its own shelves: each counts what the era and the search leave.
-    var gEl=document.getElementById("genres");gEl.hidden=state.k!=="scan";
-    if(state.k==="scan"){var gc={"":0};
-      found.forEach(function(w){if(w.kind!=="scan"||(state.e&&eraOf(w)!==state.e))return;gc[""]++;gc[w.genre||"other"]=(gc[w.genre||"other"]||0)+1;});
+    var gEl=document.getElementById("genres");gEl.hidden=state.k!=="scan"&&state.k!=="book";
+    if(!gEl.hidden){var gc={"":0};
+      found.forEach(function(w){if(w.kind!==state.k||(state.e&&eraOf(w)!==state.e))return;gc[""]++;gc[w.genre||"other"]=(gc[w.genre||"other"]||0)+1;});
       gEl.innerHTML=[{id:"",label:"كل الأبواب"}].concat(GENRES).map(function(t){var n=gc[t.id]||0;if(t.id&&!n&&state.g!==t.id)return "";
         return '<button type="button" class="chip" data-v="'+t.id+'" aria-pressed="'+(state.g===t.id)+'">'+esc(t.label)+' <span class="n">'+ar(n)+'</span></button>';}).join("");
       gEl.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){state.g=b.getAttribute("data-v");shown=150;render();});});}
@@ -319,8 +320,8 @@ section.era{display:block}
     extras(ws);
     if(!list.length)html='<p class="empty">لا شيء بهذا الاسم في المكتبة. جرّب كلمة أقصر، أو <a href="/sources.html">اقترح مصدراً</a>.</p>';
     else if(state.sort==="time"&&state.view==="shelf"&&preview&&!state.k){
-      var KH={hadith:"الحديث",diwan:"الدواوين",book:"كتب الأدب",dictionary:"المعاجم",proverbs:"الأمثال",narrators:"الرواة"};
-      ["hadith","diwan","book","dictionary","proverbs","narrators"].forEach(function(k){var g=list.filter(function(w){return w.kind===k;});if(!g.length)return;
+      var KH={hadith:"الحديث",diwan:"الدواوين",book:"الكتب",dictionary:"المعاجم",proverbs:"الأمثال",narrators:"الرواة",scan:"المطبوعات المصوّرة"};
+      ["hadith","diwan","book","dictionary","proverbs","narrators","scan"].forEach(function(k){var g=list.filter(function(w){return w.kind===k;});if(!g.length)return;
         g.sort(function(a,b){return (b.src||0)-(a.src||0)||(a.died||9999)-(b.died||9999);});
         html+='<section class="kind rv"><div class="kindh"><h2 class="m-h2">'+KH[k]+' <span class="m-muted m-small" style="font-weight:400">'+ar(g.length)+'</span></h2><button type="button" class="m-small chip" data-kind="'+k+'">'+(g.length>24?'كلها':'افتح الرف')+' ←</button></div>'+block(g.slice(0,24),ws)+'</section>';});
     }
@@ -357,7 +358,7 @@ section.era{display:block}
       return n?'<button type="button" class="chip" data-g="'+x.id+'">'+esc(x.label)+' <span class="n">'+ar(n)+'</span> ←</button>':"";}).join("");
     g.sort(function(a,b){return (a.died||9999)-(b.died||9999)||(a.printed||9999)-(b.printed||9999);});
     return '<section class="prints rv"><div class="kindh"><h2 class="m-h2">مطبوعات مصوّرة من هذا الباب <span class="m-muted m-small" style="font-weight:400">'+ar(g.length)+'</span></h2></div>'+
-      '<p class="m-muted m-small">طبعات قديمة قبل ١٩٢٧، يكتبها الوكلاء صفحةً صفحة فتصير نسخاً أخرى من نصوص التراث.</p>'+block(g.slice(0,24),ws)+'<div class="chips">'+chips+'</div></section>';
+      '<p class="m-muted m-small">طبعات قديمة حتى ١٩٥٥، يكتبها الوكلاء صفحةً صفحة فتصير نسخاً أخرى من نصوص التراث.</p>'+block(g.slice(0,24),ws)+'<div class="chips">'+chips+'</div></section>';
   }
   // Binding cloths and leathers of old Arabic printings: oxblood, brick, burgundy, bottle green, forest, navy,
   // slate, black-brown, tan calf, teal, olive, plum. All dark enough for gold stamping.

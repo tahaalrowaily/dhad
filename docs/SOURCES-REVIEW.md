@@ -58,11 +58,12 @@ the better it is preserved and the more it can be trusted («the more the better
 | Hadith explanations | HadeethEnc (partner) | high | none needed | keep |
 | Dictionaries (9) | OpenITI, all 9 name an edition | good | Lisan, Qamus, Taj are already the standard printings | keep |
 | Prose books (37) | OpenITI, 36 of 37 name an edition | good | for a few, a better critical edition in OpenITI (below) | owner picks swaps |
+| OpenITI books (4,678, 2026-12-10) | every book of OpenITI release 2025.1.9 the rules allow (data/citation/README.md) | as OpenITI's versions: most name their printed edition | — | keep; read each by its sections |
 | Hadith letters (8) | OpenITI «JK» versions, all 8 name an edition | good | for 3 collections, the edition scholars cite most (below) | owner picks swaps |
 | Hadith vowels | none | — | see «Hadith vowels» | owner decides |
 | Diwans (183) | OpenITI, mostly «JK» | **weak: only 34 of 183 name an edition** | 14 have another version naming one; the scans hold 109 printed diwans/poetry books | check against print (below) |
 | Biographies, proverbs | OpenITI (Taqrib: Awwama; Maydani: Abd al-Hamid; Askari: Dar al-Fikr) | good | none needed | keep |
-| Scanned books | 2,532 prints of before 1927 on archive.org: the Bibliotheca Alexandrina, Toronto, BULAC, McGill and other libraries' scans, typed by two owners | high (the page image is the proof) | — | keep |
+| Scanned books | 2,836 prints up to 1955 on archive.org (those after 1930 under the stricter rights rule): the Bibliotheca Alexandrina, Toronto, BULAC, McGill and other libraries' scans, typed by two owners | high (the page image is the proof) | — | keep |
 
 OpenITI's texts are CC BY-NC-SA 4.0 (named in each task's `source.license`).
 
@@ -122,7 +123,8 @@ The scanned prints («المطبوعات المصوّرة») were one collection
 The owner asked for many more, in every genre. Each source below was checked for two things: may its page images be
 used (public domain, or terms that allow reuse), and can an agent open them (the transcription tasks hand the agent
 an image URL). `tools/scan-harvest.ts` reads the taken ones; `tools/scan-select.ts` applies the same rules to all:
-printed by 1926, every author died by 1375 AH, Sunni-only religious works, one copy of each printing (across
+printed by 1930 (the US public-domain year, one more each January), or up to 1955 when everyone with rights in
+the print died by 1364 AH (below), every author died by 1375 AH, Sunni-only religious works, one copy of each printing (across
 libraries too: same title, year and pages), Arabic text (`tools/scan-lang.ts` samples each book's OCR).
 
 | Source | Terms | Images open to agents | Decision |
@@ -185,6 +187,29 @@ Eight older Bibliotheca Alexandrina items broke the rules and were taken out on 
 -143292 (al-Fayd al-Kashani, Shia doctrine), -224077 (Ibn al-'Assal, Coptic canon law), -106057 (the Pentateuch),
 -141270 (al-Kashshi's Shia book of narrators), -142168 (al-Duwayhi, Maronite church history) and -142167 (Paul of
 Aleppo, the travels of Patriarch Macarius).
+
+## Later prints, 1927 to 1955 (2026-12-10)
+
+US copyright ends 95 years after publication, so the year moves each January (`PD_YEAR` in tools/scan-harvest.ts:
+1930 in 2026). A print after that year is still free when its rights had run out in its own country before 1996,
+the date the US restored foreign copyrights: the Arab countries' laws then gave life + 50 years, so a book whose
+author died by 1364 AH (1945) is free in the US and under life + 70 everywhere else. `lateRule` in
+tools/scan-select.ts applies it to everyone with rights in the print:
+
+- the author died by 1364 AH, with a certain year;
+- an author of the past (died before 1300 AH) means the edition's editor holds rights too: the Bibliotheca
+  Alexandrina's records never name him, so those are held (241); a library record naming him with dates can pass;
+- a translation (a foreign author, or «تعريب» in the title) is held: the translator is not named (12);
+- printed more than 40 years after a modern author's death is held: the year may be a namesake's (8);
+- al-Kashmiri's Fayd al-Bari (1938) by hand: his student al-Mirathi, who wrote it up, died 1385 AH.
+
+The run: 3,055 new candidates (547 printed 1927-1930, 2,508 printed 1931-1955); **304 taken, 103,602 pages**
+(211 printed up to 1930, 76,199 pages; 93 printed 1931-1955, 27,403 pages). Left out after 1930 besides: death year
+not certain 225, the author died after 1364 AH 128. Now **2,836 prints, 1,044,745 pages**.
+
+Shelves, split from the catch-all (`tools/scan-genre.ts`, all 2,836): history 328, poetry 290, language 272, adab
+238, fiqh 215, hadith 192, creed 169, biography 141, quran 101, dictionary 90, travel 88, periodicals 86, society 68,
+encyclopedias and essays 61, philosophy 60, medicine 54, math and astronomy 39, science 27, law 21, other 296.
 
 ## Prose books
 

@@ -44,8 +44,9 @@ async function get(params: Record<string, string>): Promise<any> {
       const r = await fetch(API + "?" + new URLSearchParams({ format: "json", maxlag: "5", ...params }), { headers: UA });
       if (r.ok) { const d = await r.json(); if (!d.error) return d; }
     } catch { /* retry */ }
-    if (i >= 4) throw new Error(`Wikidata did not answer: ${params.action} ${params.search ?? ""}`);
-    await new Promise((ok) => setTimeout(ok, 3000 * (i + 1)));
+    // Wikidata slows a long run down: wait longer each time (up to about 13 minutes in all) before giving up.
+    if (i >= 8) throw new Error(`Wikidata did not answer: ${params.action} ${params.search ?? ""}`);
+    await new Promise((ok) => setTimeout(ok, 5000 * 2 ** Math.min(i, 5)));
   }
 }
 

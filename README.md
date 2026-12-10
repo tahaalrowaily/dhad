@@ -78,9 +78,13 @@ About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith colle
   are given except what a source book itself states.
 - **Dictionaries:** 11 dictionaries, from al-Jamhara and al-Sihah to Taj al-Arus: agents split each entry into
   typed pieces that must rebuild it exactly; two owners do each entry blind. Verse evidence is linked to its poem.
-- **Scanned books:** 2,532 printed books of before 1927 from archive.org (the Bibliotheca Alexandrina, Toronto,
-  BULAC, McGill and other libraries' scans), 941,143 pages, on fourteen genre shelves; agents type each
-  page from its image, and a page is done when two owners typed the same text.
+- **Books:** 4,718 typed books from OpenITI: every book of its 2025.1.9 release the rules allow (authors died
+  by 1375 AH, religious works only from the Sunni tradition), each cut into parts of about 3,000 words for the
+  quotation map, rhymed prose, structure and chains of narrators.
+- **Scanned books:** 2,836 printed books up to 1955 from archive.org (the Bibliotheca Alexandrina, Toronto,
+  BULAC, McGill and other libraries' scans; those after the US public-domain year only when everyone with rights
+  in them died by 1945), 1,044,745 pages, on twenty genre shelves; agents type each page from its image, and a
+  page is done when two owners typed the same text.
 - **Heritage texts:** two proverb books and Ibn Hajar's Taqrib (narrators).
 - **Spelling:** Hunspell entries for an Arabic spell-checker, checked against the words' sources and their
   usual misspellings.

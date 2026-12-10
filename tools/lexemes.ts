@@ -52,7 +52,7 @@ async function main() {
     if (!page.next) break;
     after = page.next;
   }
-  const lex = lexemesFrom(rows, loadTasks());
+  const lex = lexemesFrom(rows, loadTasks("data", new Set()));
   mkdirSync(join(out, "lexemes"), { recursive: true });
   writeFileSync(join(out, "lexemes", "lexemes.json"), JSON.stringify(lex, null, 1) + "\n");
   writeFileSync(join(out, "lexemes", "README.md"), ["# Arabic verb lexemes, ready for Wikidata", "",

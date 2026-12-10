@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مطبوعات مصوّرة | ضاد</title>
-<meta name="description" content="كتب عربية قديمة مطبوعة قبل ١٩٢٧ مصوّرة في archive.org، يفرّغها وكلاء صفحةً صفحة، وتُقبل الصفحة إذا اتفق تفريغان.">
+<meta name="description" content="كتب عربية مطبوعة حتى ١٩٥٥ مصوّرة في archive.org، يفرّغها وكلاء صفحةً صفحة، وتُقبل الصفحة إذا اتفق تفريغان.">
 <meta property="og:site_name" content="ضاد">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="مطبوعات مصوّرة">
-<meta property="og:description" content="كتب عربية قديمة مطبوعة قبل ١٩٢٧ مصوّرة في archive.org، يفرّغها وكلاء صفحةً صفحة، وتُقبل الصفحة إذا اتفق تفريغان.">
+<meta property="og:description" content="كتب عربية مطبوعة حتى ١٩٥٥ مصوّرة في archive.org، يفرّغها وكلاء صفحةً صفحة، وتُقبل الصفحة إذا اتفق تفريغان.">
 <meta property="og:image" content="https://dhadproject.org/card/site.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -121,7 +121,7 @@ a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
     var link=function(p){return "/scan.html?"+new URLSearchParams(Object.assign(q?{q:q}:{},p>1?{p:p}:{})).toString();};
     fetch("/api/scans?"+new URLSearchParams({q:q,p:pg})).then(function(r){return r.json();}).then(function(d){
       var items=d.items||[];
-      main.innerHTML='<div class="rv">'+head+'<h1 class="m-h">المطبوعات المصوّرة</h1><p class="m-muted">كتب عربية طُبعت قبل ١٩٢٧ وصوّرتها مكتبة الإسكندرية ومكتبات جامعات تورنتو وماكغيل وكولومبيا وبرنستون ومكتبات أخرى في archive.org، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت كلماتها واحدة حرفاً بحرف. ولا يُؤخذ كتاب إلا ومؤلفه توفي قبل سنة ١٣٧٥ هـ، ولا من كتب الدين إلا ما كان من أهل السنة.</p>'+
+      main.innerHTML='<div class="rv">'+head+'<h1 class="m-h">المطبوعات المصوّرة</h1><p class="m-muted">كتب عربية طُبعت حتى ١٩٥٥ وصوّرتها مكتبة الإسكندرية ومكتبات جامعات تورنتو وماكغيل وكولومبيا وبرنستون ومكتبات أخرى في archive.org، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت كلماتها واحدة حرفاً بحرف. ولا يُؤخذ كتاب إلا ومؤلفه توفي قبل سنة ١٣٧٥ هـ، ولا من كتب الدين إلا ما كان من أهل السنة.</p>'+
         '</div><div class="m-gap" style="height:14px"></div><form class="find sbox scfind rv" role="search">'+dhadIcon("search")+'<input name="q" type="search" value="'+esc(q)+'" placeholder="عنوان أو مؤلف…" autocomplete="off" enterkeyhint="search" aria-label="ابحث في المطبوعات"></form>'+
         '<p class="m-muted m-small" style="margin:14px 0">'+(q?sep(d.total)+' كتاباً فيها «'+esc(q)+'»':sep(d.total)+' كتاباً، '+sep(d.all_pages)+' صفحة')+'.</p>'+
         '<div class="m-grid3">'+items.map(function(it,k){

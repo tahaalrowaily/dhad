@@ -14,11 +14,17 @@ export const GENRES = [
   { id: "creed", label: "العقيدة والتصوف", shelf: "" },
   { id: "language", label: "اللغة والنحو والبلاغة", shelf: "book" },
   { id: "dictionary", label: "المعاجم", shelf: "dictionary" },
-  { id: "history", label: "التاريخ والتراجم والرحلات", shelf: "book" },
+  { id: "history", label: "التاريخ", shelf: "book" },
+  { id: "biography", label: "السيرة والتراجم", shelf: "book" },
+  { id: "travel", label: "الرحلات والجغرافيا", shelf: "book" },
   { id: "adab", label: "الأدب والقصص", shelf: "book" },
-  { id: "science", label: "العلوم والطب", shelf: "" },
+  { id: "encyclopedia", label: "الموسوعات والمقالات", shelf: "book" },
   { id: "philosophy", label: "الفلسفة والمنطق", shelf: "" },
+  { id: "society", label: "التربية والمجتمع والاقتصاد", shelf: "" },
   { id: "law", label: "القانون والإدارة", shelf: "" },
+  { id: "medicine", label: "الطب والصيدلة", shelf: "" },
+  { id: "math", label: "الرياضيات والفلك", shelf: "" },
+  { id: "science", label: "العلوم والزراعة", shelf: "" },
   { id: "periodical", label: "المجلات", shelf: "" },
   { id: "other", label: "أخرى", shelf: "" },
 ] as const;
@@ -29,17 +35,25 @@ const f = (s: string) => String(s ?? "").replace(/[ًٌٍَُِّْـ]/g, "").re
 /** Subject headings, in order: the first that matches decides. */
 const BY_SUBJECT: [Genre, RegExp][] = [
   ["dictionary", /dictionar|glossar|vocabular|lexico|قاموس|قواميس|معاجم|معجم|مفردات|dictionnaire/i],
+  ["encyclopedia", /encyclop|دوائر المعارف|دائره المعارف/i],
   ["quran", /koran|qur.?[aā]n|tafs[iī]r|coran|القران|التفسير|تفسير|تجويد|القراءات|اعجاز/i],
   ["hadith", /hadith|ḥad[iī]th|sunnah|الحديث|السنه النبويه|مصطلح الحديث/i],
-  ["fiqh", /islamic law|droit musulman|droit islamique|fiqh|hanaf|shafi|ma[lḷ]ik|hanbal|inheritance \(islamic|الفقه|فقه|اصول الفقه|الفتاوي|فتاوي|المواريث|الفرائض|العبادات/i],
+  ["fiqh", /الاحكام السلطانيه|islamic law|droit musulman|droit islamique|fiqh|hanaf|shafi|ma[lḷ]ik|hanbal|inheritance \(islamic|الفقه|فقه|اصول الفقه|الفتاوي|فتاوي|المواريث|الفرائض|العبادات/i],
   ["creed", /sufi|sufism|soufi|mysticism|islam -- doctrines|islamic theology|theolog|kalam|creeds|العقائد|العقيده|التوحيد|علم الكلام|التصوف|الصوفيه|الاخلاق الاسلاميه|الدعوات|ادعيه|الاوراد|المواعظ|الوعظ/i],
   ["poetry", /poetry|poems|poésie|po[eé]sie|qasidas|muʻallaq|mu'allaq|الشعر|شعر|قصائد|دواوين|الموشحات|الزجل|المعلقات/i],
   ["language", /arabic language|grammar|rhetoric|prosody|langue arabe|grammaire|اللغه العربيه|النحو|الصرف|البلاغه|العروض|البيان|البديع|الاعراب|الخط العربي/i],
-  ["history", /history|histoire|biograph|travel|voyages|description and travel|geograph|genealog|chronolog|biographie|sira|caliph|التاريخ|تاريخ|تراجم|التراجم|السيره|سيره|الرحلات|رحلات|الجغرافيا|الانساب|طبقات|الخطط|الحروب/i],
+  ["biography", /biograph|biographie|genealog|^sira|s[iī]rah|Mu.?ammad, Prophet|companions of the prophet|تراجم|التراجم|السيره|سيره|الصحابه|التابعون|الانساب|طبقات|مناقب/i],
+  ["travel", /travel|voyages|description and travel|geograph|g[eé]ographie|الرحلات|رحلات|الجغرافيا|جغرافيه|البلدان|المسالك/i],
+  ["history", /history|histoire|chronolog|caliph|التاريخ|تاريخ|الخطط|الحروب|الحضاره الاسلاميه|الفتوحات|الغزوات/i],
   ["adab", /literature|fiction|tales|stories|proverbs|anecdotes|maqamat|drama|littérature|contes|proverbes|الادب|القصص|قصص|الروايات|الامثال|المقامات|المسرحيات|النوادر|الحكايات|الرسائل/i],
-  ["law", /\blaw\b|laws|legislation|القانون|القوانين|التشريع|الاداره/i],
-  ["philosophy", /philosophy|\blogic\b|philosophie|logique|الفلسفه|المنطق|علم الاجتماع/i],
-  ["science", /medicine|medical|médecine|mathemat|arithmetic|algebra|geometry|astronom|astrolog|chemist|physic|science|agricultur|botan|zoolog|veterin|pharmac|surgery|anatomy|natural history|engineering|الطب|طب|الرياضيات|الحساب|الهندسه|الجبر|الفلك|الكيمياء|الطبيعه|العلوم|الزراعه|النبات|الحيوان|البيطره|الصيدله/i],
+  ["law", /\blaw\b|laws|legislation|القانون|القوانين|قانون|التشريع|الاداره/i],
+  ["philosophy", /philosophy|\blogic\b|philosophie|logique|الفلسفه|المنطق/i],
+  ["society", /education|[eé]ducation|pedagog|women|femmes|sociolog|social|economi|politic|civiliz|ethics|التربيه|التعليم|المراه|النساء|الاجتماع|الاقتصاد|السياسه|الاخلاق|الحضاره/i],
+  ["medicine", /medicine|medical|médecine|materia medica|pharmac|surgery|anatomy|veterin|hygiene|الطب|طب|العلاج|الادويه|العقاقير|النباتات الطبيه|التشريح|جسم الانسان|الصحه|البيطره|الصيدله/i],
+  ["math", /mathemat|arithmetic|algebra|geometry|astronom|astrolog|calendar|الرياضيات|الحساب|الهندسه|الجبر|الفلك|التوقيت|الميقات|المساحه/i],
+  ["science", /chemist|physic|science|agricultur|botan|zoolog|natural history|engineering|الكيمياء|الطبيعه|الفيزياء|الضوء|العلوم|الزراعه|النبات|الحيوان/i],
+  // Collected essays: their shelf only when no other heading places the book.
+  ["encyclopedia", /المقالات العربيه|^essays|collected works/i],
 ];
 
 /** Title words (the title folded: no vowels, bare alif, ي for ى, ه for ة), when the subjects say nothing. */
@@ -50,12 +64,18 @@ const BY_TITLE: [Genre, RegExp][] = [
   ["fiqh", /(^| )(فقه|الفقه|الفتاوي|فتاوي|المدونه|مختصر خليل|حاشيه ابن عابدين|رد المحتار|الهدايه|المنهاج|الاحكام|المواريث|الفرائض|المناسك|الطهاره|الصلاه|الزكاه|اصول الفقه)( |$)/],
   ["creed", /(^| )(العقيده|عقيده|التوحيد|الكلام|التصوف|الحكم العطائيه|الاوراد|دلائل الخيرات|احياء علوم الدين|المولد|مولد|البرده|الطريقه|الطريق|السالكين|المريد)( |$)/],
   ["poetry", /(^| )(ديوان|الديوان|قصيده|القصيده|قصائد|المعلقات|ارجوزه|الموشحات|اللاميه|الشعر|شعر)( |$)/],
-  ["language", /(^| )(النحو|نحو|الصرف|صرف|الاجروميه|الالفيه|الفيه|شرح ابن عقيل|قطر الندي|شذور الذهب|مغني اللبيب|البلاغه|البيان|المعاني|البديع|العروض|الاعراب|الانشاء|الاملاء|اللغه|قواعد)( |$)/],
-  ["history", /(^| )(الصحابه|تمييز الصحابه|المغرب في ذكر|تاريخ|التاريخ|سيره|السيره|طبقات|وفيات|رحله|الرحله|الخطط|اخبار|تراجم|ترجمه|مناقب|فتوح|الدوله|ملوك|الخلفاء|انساب|جغرافيه|جغرافيا|تقويم البلدان)( |$)/],
-  ["adab", /(^| )(مقامات|المقامات|الف ليله|كليله ودمنه|الاغاني|العقد الفريد|قصه|القصه|روايه|حكايه|نوادر|النوادر|امثال|الامثال|الادب|ادب|رسائل|الرسائل|المستطرف|سمير|مسامره|فكاهه)( |$)/],
+  ["language", /(^| )(تلخيص المفتاح|مفتاح العلوم|المطول|مختصر المعاني|النحو|نحو|الصرف|صرف|الاجروميه|الالفيه|الفيه|شرح ابن عقيل|قطر الندي|شذور الذهب|مغني اللبيب|البلاغه|البيان|المعاني|البديع|العروض|الاعراب|الانشاء|الاملاء|اللغه|قواعد)( |$)/],
+  ["encyclopedia", /(^| )(دائره المعارف|دايره المعارف|المقالات|مقالات|صبح الاعشي|نهايه الارب|مفيد العلوم|مفتاح السعاده)( |$)/],
+  ["biography", /(^| )(الصحابه|تمييز الصحابه|الاستيعاب|اسد الغابه|الاصابه|سيره|السيره|السير|طبقات|وفيات|تراجم|ترجمه|مناقب|انساب|الانساب|حياه|الاعلام)( |$)/],
+  ["travel", /(^| )(رحله|الرحله|رحلات|الرحلات|جغرافيه|جغرافيا|الجغرافيا|تقويم البلدان|المسالك|الممالك|البلدان|وصف)( |$)/],
+  ["history", /(^| )(المغرب في ذكر|تاريخ|التاريخ|التواريخ|الخطط|اخبار|فتوح|الدوله|ملوك|الخلفاء|العبر|مقدمه ابن خلدون|المقدمه|نفح الطيب)( |$)/],
+  ["adab", /(^| )(مقامات|المقامات|الف ليله|ليله وليله|دمعه وابتسامه|كليله ودمنه|الاغاني|العقد الفريد|قصه|القصه|روايه|حكايه|نوادر|النوادر|امثال|الامثال|الادب|ادب|رسائل|الرسائل|المستطرف|سمير|مسامره|فكاهه)( |$)/],
+  ["medicine", /(^| )(القانون في الطب|طب|الطب|الطبيه|الاطباء|البول|التشريح|المشرحين|الصحه|الامراض|علاج|العلاج|معالجات|الادويه|الاغذيه|العقاقير)( |$)/],
   ["law", /(^| )(قانون|القانون|القوانين|لائحه|اللائحه|اللوائح|تقرير|المحاماه|المرافعات|العقوبات|الدستور)( |$)/],
-  ["philosophy", /(^| )(المنطق|منطق|الفلسفه|فلسفه|ايساغوجي|ايساغوجى|الحكمه|الحكيمين|الاجتماع|اخوان الصفا)( |$)/],
-  ["science", /(^| )(التفاضل|التكامل|البول|طب|الطب|الطبيه|حساب|الحساب|هندسه|الهندسه|الجبر|فلك|الفلك|الهيئه|زراعه|الزراعه|كيمياء|الكيمياء|الطبيعيات|التشريح|الصحه|الامراض|علاج|الادويه|المساحه|الجغرافيه الطبيعيه)( |$)/],
+  ["philosophy", /(^| )(المنطق|منطق|الفلسفه|فلسفه|ايساغوجي|ايساغوجى|الحكمه|الحكيمين|اخوان الصفا|اثولوجيا)( |$)/],
+  ["society", /(^| )(التربيه|تربيه|التعليم|المراه|النساء|النسائيات|المدنيه|الاجتماع|الاقتصاد|السياسه|الاخلاق|حقوق|الحضاره|نصيحه الملوك)( |$)/],
+  ["math", /(^| )(التفاضل|التكامل|حساب|الحساب|هندسه|الهندسه|الهندسيه|الجبر|فلك|الفلك|الفلكيه|الهيئه|المساحه|المثلثات|الميقات)( |$)/],
+  ["science", /(^| )(زراعه|الزراعه|كيمياء|الكيمياء|الطبيعيات|الطبيعه|الحيوان|النبات|المعادن|الكهرباء|النشوء والارتقاء|الجغرافيه الطبيعيه)( |$)/],
 ];
 
 export function genreOf(book: { id: string; title: string; catalog_title?: string; subjects?: string[]; poet?: string }, byHand: Record<string, Genre> = {}): Genre {
@@ -79,10 +99,16 @@ export function genreOf(book: { id: string; title: string; catalog_title?: strin
   if (has("tswwf", "tsawwf", "twhd", "aqdh", "qdh", "wrd", "mwld", "brdh")) return "creed";
   if (has("qms", "mjm", "lsn")) return "dictionary";
   if (has("nhw", "srf", "blghh", "blgh", "jrrmyh", "lfyh")) return "language";
-  if (has("trkh", "srh", "srt", "tbqt", "bqt", "rhlh", "rhlt", "khbr", "wfyt", "trjm", "mnqb", "ftwh", "nsb")) return "history";
-  if (has("mqmt", "db", "qsh", "qss", "hkyh", "mthl", "nwdr")) return "adab";
+  if (has("srh", "srt", "tbqt", "bqt", "wfyt", "trjm", "mnqb", "nsb", "styb", "sbh")) return "biography";
+  if (has("rhlh", "rhlt", "mslk", "mmlk", "bldn", "jghrfy", "jghrfyh")) return "travel";
+  if (has("trkh", "khbr", "ftwh") || /prol[eé]gom|annales|histoire|chronic|\bhistory\b/.test(String(book.catalog_title ?? "").toLowerCase())) return "history";
+  if (has("mqmt", "db", "qsh", "qss", "hkyh", "mthl", "nwdr") || /\bnacht\b|\bnights\b|mille et une/.test(String(book.catalog_title ?? "").toLowerCase())) return "adab";
+  if (has("mqlt", "mqlh")) return "encyclopedia";
   if (has("mntq", "flsfh", "hkmh")) return "philosophy";
-  if (has("tbb", "hsb", "hndsh", "zrh", "kmy", "tshrh", "dwyh")) return "science";
+  if (has("trbyh", "nsyt", "mdnyh", "qtsd", "sysh")) return "society";
+  if (has("tbb", "tbby", "tbbyh", "tshrh", "dwyh", "dwy", "ghdhyh")) return "medicine";
+  if (has("hsb", "hndsh", "jbr", "flk", "hyh")) return "math";
+  if (has("zrh", "kmy")) return "science";
   if (has("qnn")) return "law";
   return "other";
 }

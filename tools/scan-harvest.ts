@@ -1,18 +1,37 @@
-// Finds Arabic books printed before 1927 on archive.org, for the transcription section: the Bibliotheca
+// Finds Arabic books printed up to 1955 on archive.org (those after PD_YEAR, 1930 in 2026, under a stricter rule in scan-select), for the transcription section: the Bibliotheca
 // Alexandrina's scans, and the scans of university and national libraries there (Toronto, McGill, Columbia,
 // Princeton, BULAC, Wellcome and the other library collections in LIBRARIES; docs/SOURCES-REVIEW.md says why each
 // is taken and why others are not). For the Bibliotheca Alexandrina, archive.org's year field is not reliable on these items ("1900" stands in for an
 // unknown year; some years are Hijri), so every candidate's own metadata is read and a book is kept only when
-// its printed date is certain: a CE year 1700–1926 other than 1900, or a Hijri year up to 1345 (1926 CE).
+// its printed date is certain: a CE year 1700–1955 other than 1900, or a Hijri year up to 1375.
 // Writes data/scans/harvest.json (every book kept, with its pages); data/scans/items.json is what is seeded.
 // Library scans come with their catalogue record (MARC): a CE date, subject headings, the author's dates, often the
 // title and author in Arabic script. They are read in one pass from archive.org's search index (data/cache/scans/
-// libraries.json); a book is kept when its catalogued date is a print year (1701–1926, not a placeholder such as
+// libraries.json); a book is kept when its catalogued date is a print year (1701–1955, not a placeholder such as
 // 1800 or 1900 for «18--») and its language is Arabic. scan-select.ts applies the site's rules to both.
 //   node tools/scan-harvest.ts [--limit N]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const UA = { "user-agent": "dhad-site/0.1 (https://dhadproject.org)" };
+
+/**
+ * The last year whose prints are in the public domain in the US: a book is protected there for 95 years from the
+ * end of its year of printing, so on 1 January 2026 the prints of 1930 came out. It moves on each January.
+ */
+export const PD_YEAR = new Date().getUTCFullYear() - 96;
+/** Prints are harvested up to these years; one printed after PD_YEAR is taken only under scan-select's lateRule. */
+export const LAST_PRINT_CE = 1955, LAST_PRINT_AH = 1375;
+/** The CE year a Hijri year ends in: a print dated 1348 AH was out by the end of 1930. */
+export const ahEndCe = (ah: number) => (ah + 1) * 0.970224 + 621.5774;
+
+/** The printed year as Hijri when the date gives it so, else null («1320 هـ» → 1320). */
+export function printedAh(date: string | undefined): number | null {
+  if (!date) return null;
+  const s = String(date).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  const ys = [...s.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => Number(m[1]));
+  if (ys.length !== 1) return null;
+  return /هـ|ه\b|هجري|AH/.test(s) || (ys[0] >= 1200 && ys[0] <= 1500) ? ys[0] : null;
+}
 
 /** The printed year as CE when it is certain, else null. "1911." → 1911; "1320 هـ" → 1902; "1900" → null. */
 export function printedCe(date: string | undefined): number | null {
@@ -22,9 +41,9 @@ export function printedCe(date: string | undefined): number | null {
   if (ys.length !== 1) return null; // none, or a range: not certain
   const y = ys[0];
   const hijri = /هـ|ه\b|هجري|AH/.test(s) || (y >= 1200 && y <= 1500);
-  if (hijri) return y <= 1345 ? Math.round(y * 0.970224 + 621.5774) : null;
+  if (hijri) return y <= LAST_PRINT_AH ? Math.round(y * 0.970224 + 621.5774) : null;
   if (y === 1900) return null;
-  return y >= 1700 && y <= 1926 ? y : null;
+  return y >= 1700 && y <= LAST_PRINT_CE ? y : null;
 }
 
 const clean = (t: string) => String(t ?? "").replace(/^\d+\s*[-_]\s*/, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
@@ -61,7 +80,7 @@ export function catalogueCe(date: string | undefined): number | null {
   const ys = [...String(date ?? "").matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => Number(m[1]));
   if (ys.length !== 1) return null;
   const y = ys[0];
-  return y > 1700 && y <= 1926 && y !== 1800 && y !== 1900 ? y : null;
+  return y > 1700 && y <= LAST_PRINT_CE && y !== 1800 && y !== 1900 ? y : null;
 }
 
 /** An author's death year CE from a catalogue heading: «…, 1598 or 9-1680 or 81» → 1680, «…, d. 1578» → 1578, «(1712-1773)» → 1773; null when not given. */
@@ -126,13 +145,16 @@ export async function libraryBooks(): Promise<any[]> {
   return books.filter((b) => b.pages);
 }
 
+/** The Bibliotheca Alexandrina's scans searched: archive.org's year only narrows the search (a Hijri year such as 1350 is in the range too); each item's own date decides. */
+const BIBALEX_QUERY = `identifier:AAlexandrina-* AND mediatype:texts AND year:[1000 TO ${LAST_PRINT_CE + 1}]`;
+
 /** Subject headings of the Bibliotheca Alexandrina's scans (for the shelves), from the search index. */
 async function bibalexSubjects(): Promise<Record<string, string[]>> {
-  const f = "data/cache/scans/bibalex-subjects.json";
+  const f = `data/cache/scans/bibalex-subjects-${LAST_PRINT_CE}.json`;
   if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
   const out: Record<string, string[]> = {};
   for (let cursor: string | undefined; ; ) {
-    const d = await json("https://archive.org/services/search/v1/scrape?" + new URLSearchParams({ q: "identifier:AAlexandrina-* AND mediatype:texts AND year:[1000 TO 1926]", fields: "identifier,subject", count: "5000", ...(cursor ? { cursor } : {}) }));
+    const d = await json("https://archive.org/services/search/v1/scrape?" + new URLSearchParams({ q: BIBALEX_QUERY, fields: "identifier,subject", count: "5000", ...(cursor ? { cursor } : {}) }));
     for (const x of d?.items ?? []) out[x.identifier] = arr(x.subject);
     cursor = d?.cursor;
     if (!cursor) break;
@@ -148,7 +170,7 @@ if (import.meta.main) {
   const ids: string[] = [];
   // archive.org's scrape API pages with a cursor and has no 10,000-result cap.
   for (let cursor: string | undefined; ; ) {
-    const q = new URLSearchParams({ q: "identifier:AAlexandrina-* AND mediatype:texts AND year:[1000 TO 1926]", fields: "identifier", count: "5000", ...(cursor ? { cursor } : {}) });
+    const q = new URLSearchParams({ q: BIBALEX_QUERY, fields: "identifier", count: "5000", ...(cursor ? { cursor } : {}) });
     const d = await json("https://archive.org/services/search/v1/scrape?" + q);
     ids.push(...(d?.items ?? []).map((x: any) => x.identifier));
     cursor = d?.cursor;
@@ -159,7 +181,9 @@ if (import.meta.main) {
   const cacheFile = "data/cache/scans/metadata.json";
   const cache: Record<string, any> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
   let done = 0;
-  const todo = ids.filter((id) => !(id in cache)).slice(0, limit);
+  // Read again: a cached record with no page count whose date is now in range (its pages were not read then).
+  const stale = (m: any) => m && !m.imagecount && printedCe(Array.isArray(m.date) ? m.date[0] : m.date) !== null && /arab|ara/i.test(String(m.language ?? ""));
+  const todo = ids.filter((id) => !(id in cache) || stale(cache[id])).slice(0, limit);
   for (let i = 0; i < todo.length; i += 6) {
     await Promise.all(todo.slice(i, i + 6).map(async (id) => {
       // The whole record (its files too): these items give no imagecount, so the pages come from the scan's own
@@ -178,15 +202,17 @@ if (import.meta.main) {
     await new Promise((ok) => setTimeout(ok, 300));
   }
   writeFileSync(cacheFile, JSON.stringify(cache));
-  // 3. The books kept: Arabic, a certain printed year before 1927, pages known.
+  // 3. The books kept: Arabic, a certain printed year up to LAST_PRINT_CE, pages known. A Hijri date is kept beside
+  // its CE year (`ah`), so scan-select can tell a print of 1349 AH from one of 1930.
+  const dateOf = (m: any) => (Array.isArray(m.date) ? m.date[0] : m.date);
   const kept = ids.map((id) => [id, cache[id]] as const).filter(([, m]) => m && /arab|ara/i.test(String(m.language ?? "")) && m.imagecount)
-    .map(([id, m]) => ({ id, m, ce: printedCe(Array.isArray(m.date) ? m.date[0] : m.date) })).filter((x) => x.ce !== null)
-    .map(({ id, m, ce }) => ({ id, title: clean(Array.isArray(m.title) ? m.title[0] : m.title), author: clean(Array.isArray(m.creator) ? m.creator[0] : m.creator ?? "").replace(/^"|"$/g, ""),
-      year: String(ce), press: clean(Array.isArray(m.publisher) ? m.publisher[0] : m.publisher ?? ""), pages: m.imagecount }))
+    .map(([id, m]) => ({ id, m, ce: printedCe(dateOf(m)), ah: printedAh(dateOf(m)) })).filter((x) => x.ce !== null)
+    .map(({ id, m, ce, ah }) => ({ id, title: clean(Array.isArray(m.title) ? m.title[0] : m.title), author: clean(Array.isArray(m.creator) ? m.creator[0] : m.creator ?? "").replace(/^"|"$/g, ""),
+      year: String(ce), ...(ah ? { ah: String(ah) } : {}), press: clean(Array.isArray(m.publisher) ? m.publisher[0] : m.publisher ?? ""), pages: m.imagecount }))
     .sort((a, b) => Number(a.year) - Number(b.year) || a.id.localeCompare(b.id));
   const subjects = await bibalexSubjects();
   const books = [...kept.map((b) => ({ ...b, source: "bibalex", subjects: (subjects[b.id] ?? []).filter((s) => !/bibalex/.test(s)) })), ...await libraryBooks()];
-  const about = "Arabic books printed before 1927 on archive.org (tools/scan-harvest.ts): the Bibliotheca Alexandrina's scans (kept only when the printed year is certain) and the scans of the library collections in LIBRARIES (kept when the catalogued date is a print year and the language Arabic).";
+  const about = "Arabic books printed up to 1955 on archive.org (tools/scan-harvest.ts): the Bibliotheca Alexandrina's scans (kept only when the printed year is certain) and the scans of the library collections in LIBRARIES (kept when the catalogued date is a print year and the language Arabic).";
   writeFileSync("data/scans/harvest.json", `{\n "about": ${JSON.stringify(about)},\n "books": [\n` + books.map((b) => "  " + JSON.stringify(b)).join(",\n") + "\n ]\n}\n");
   const by = new Map<string, number>(); for (const b of books) by.set(b.source, (by.get(b.source) ?? 0) + 1);
   console.error(`${books.length} books kept, ${books.reduce((n, b) => n + b.pages, 0)} pages: ${[...by].map(([k, n]) => k + " " + n).join(", ")}`);

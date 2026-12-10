@@ -5,7 +5,7 @@ import { recheck, loadTasks } from "../recheck.ts";
 const IMRU = { sadr: "قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ", ajuz: "بِسِقْطِ ٱللِّوَى بَيْنَ ٱلدَّخُولِ فَحَوْمَلِ" };
 
 test("a result that today's checker refuses is listed with its reason", () => {
-  const tasks = loadTasks();
+  const tasks = loadTasks("data", new Set());
   const ok = { id: 1, task_id: "meter/example-02", owner: "a", checker: "meter-0.1.0", created_at: "", result: { task: "meter/example-02", meter: "tawil", lines: [{ n: 1, ...IMRU }] } };
   const bad = { ...ok, id: 2, result: { ...ok.result, meter: "kamil" } };
   const r = recheck([ok, bad, { ...ok, id: 3, task_id: "meter/gone" }], tasks, new Map());

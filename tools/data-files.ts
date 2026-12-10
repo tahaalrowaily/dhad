@@ -19,7 +19,20 @@ export const REPO = "tahaalrowaily/dhad";
 export const MANIFEST = "data/files.json";
 /** Folders whose task files live in releases, and which of their files those are. */
 export const MOVED = ["data/openiti", "data/across", "data/citation", "data/dictionaries", "data/evidence", "data/heritage", "data/morph", "data/spell", "data/quran", "data/hadith"];
-export const isMoved = (path: string) => MOVED.some((d) => path.startsWith(d + "/")) && (/tasks[^/]*\.json$/.test(path) || /^data\/(hadith|quran)\/[^/]+\.json$/.test(path));
+export const isMoved = (path: string) => MOVED.some((d) => path.startsWith(d + "/")) && (/tasks[^/]*\.json$/.test(path) || /^data\/(hadith|quran)\/[^/]+\.json$/.test(path)) && !openitiBook(path);
+
+/**
+ * The OpenITI books' part files (some 10 GB) are not published here: every workflow fetches these files, and the
+ * books are rebuilt exactly from the pinned OpenITI release by tools/import-openiti.ts (their texts are in the
+ * texts-25 and later releases anyway).
+ */
+let OPENITI_BOOKS: Set<string> | null = null;
+function openitiBook(path: string): boolean {
+  if (!path.startsWith("data/citation/")) return false;
+  OPENITI_BOOKS ??= new Set(existsSync("data/citation/openiti-select.json") ? (JSON.parse(readFileSync("data/citation/openiti-select.json", "utf8")).taken as { path: string }[])
+    .map((t) => `data/citation/${t.path.split("/").pop()!.replace(/\.(completed|mARkdown|inProgress)$/, "").replace(/-ara\d+$/, "")}.citation-tasks.json`) : []);
+  return OPENITI_BOOKS.has(path.replace(/\\/g, "/"));
+}
 const PER_RELEASE = 900; // GitHub allows 1,000 files in a release
 
 export interface Entry { path: string; bytes: number; sha256: string; url: string }

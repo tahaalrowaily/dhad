@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; src?: number; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string }
+export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; src?: number; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string; genre?: string; volumes?: number }
 
 const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 /** OpenITI names start with the author's death year (AH): «0354Mutanabbi…». */
@@ -32,6 +32,9 @@ export function catalog(root = "."): Work[] {
     const h = read(join(root, "data/hadith", f));
     if (h.collection && h.source?.path) COLS.set(baseOf(h.source.path), { col: h.collection, size: h.hadiths.length });
   }
+  // A book's shelf: the one tools/openiti-select.ts gave it from its source library's shelves.
+  const sel = existsSync(join(root, "data/citation/openiti-select.json")) ? read(join(root, "data/citation/openiti-select.json")) : { taken: [], left: [] };
+  const SHELF = new Map<string, string>([...sel.left, ...sel.taken].filter((x: any) => x.genre).map((x: any) => [x.book, x.genre]));
   for (const f of dir("data/citation").filter((f) => f.endsWith(".citation-tasks.json"))) {
     const tasks = read(join(root, "data/citation", f)).tasks as any[];
     if (!tasks.length) continue;
@@ -39,7 +42,7 @@ export function catalog(root = "."): Work[] {
     const c = HADITH.has(base) ? COLS.get(base) : undefined;
     if (c) out.push({ id, kind: "hadith", title: b.title, author: b.author, died: diedOf(base), size: c.size, unit: "narration", href: `/hadith.html?c=${c.col}` });
     else if (!HADITH.has(base)) out.push({ id, kind: "book", title: b.title, author: b.author, died: diedOf(base), size: tasks.length, unit: "part",
-      words: tasks.reduce((n, t) => n + (t.book?.words ?? 0), 0), href: `/books.html?b=${encodeURIComponent(id)}` });
+      words: tasks.reduce((n, t) => n + (t.book?.words ?? 0), 0), href: `/books.html?b=${encodeURIComponent(id)}`, ...(SHELF.get(base.split(".").slice(0, 2).join(".")) ? { genre: SHELF.get(base.split(".").slice(0, 2).join(".")) } : {}) });
   }
   for (const d of dir("data/dictionaries").filter((d) => existsSync(join(root, "data/dictionaries", d, "tasks-01.json")))) {
     const tasks = dir(join("data/dictionaries", d)).filter((f) => /^tasks-\d+\.json$/.test(f)).flatMap((f) => read(join(root, "data/dictionaries", d, f)).tasks as any[]);

@@ -9,22 +9,23 @@
 //      the book's own content shows is its author.
 //   3. One copy of a book: copies with the same title, author, year and press and the same number of pages
 //      (within 3%) are one book scanned twice; the first is kept.
+//   4. A print after PD_YEAR (1930 in 2026): everyone with rights in it died by 1364 AH (lateRule).
 // Writes data/scans/items.json (the books already there, then the new ones) and data/scans/left-out.json (each
 // book not taken, with the reason).
 //   node tools/scan-select.ts
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { institution, type Candidate } from "./scan-authors.ts";
-import { headingDeath } from "./scan-harvest.ts";
+import { headingDeath, PD_YEAR, ahEndCe } from "./scan-harvest.ts";
 import { genreOf, genresByHand } from "./scan-genre.ts";
 
 const ceToAh = (ce: number) => Math.round((ce - 622) * (365.2425 / 354.367));
-const LAST_AH = 1375, NO_CHECK_BY = 1885;
+const LAST_AH = 1375, NO_CHECK_BY = 1885, LATE_LAST_AH = 1364, CLASSICAL_BEFORE_AH = 1300;
 
 /** Scripture, liturgy, sermons and doctrine outside the Sunni tradition, and tracts that defame a people. */
-const OTHER_RELIGION = /العهد الجديد|العهد القديم|الكتاب المقدس|الانجيل المقدس|الإنجيل المقدس|إنجيل سيدنا|انجيل سيدنا|سفر المزامير|التوراة السامرية|ترجمة التوراة|القداس|تاريخ الكنيسة|رسالة لاهوتية|سياحة المسيحى|سياحة المسيحي|امجاد مريم|أمجاد مريم|المجامع المارونية|تاريخ الاصلاح على ما اخترعه|البهائية|وسائل الشيعة|العظات الذهبية|^مواعظ$|مقالة فى الاسلام|مقالة في الإسلام|الذبائح التلمودية|حكماء صهيون|الآداب الماسونية|الاداب الماسونية/;
-const OTHER_SCHOOL_AUTHOR = /ابن المطهر الحلي|الحر العاملي|الكليني|المجلسي|ابن بابويه/;
+export const OTHER_RELIGION = /العهد الجديد|العهد القديم|الكتاب المقدس|الانجيل المقدس|الإنجيل المقدس|إنجيل سيدنا|انجيل سيدنا|سفر المزامير|التوراة السامرية|ترجمة التوراة|القداس|تاريخ الكنيسة|رسالة لاهوتية|سياحة المسيحى|سياحة المسيحي|امجاد مريم|أمجاد مريم|المجامع المارونية|تاريخ الاصلاح على ما اخترعه|البهائية|وسائل الشيعة|العظات الذهبية|^مواعظ$|مقالة فى الاسلام|مقالة في الإسلام|الذبائح التلمودية|حكماء صهيون|الآداب الماسونية|الاداب الماسونية/;
+export const OTHER_SCHOOL_AUTHOR = /ابن المطهر الحلي|الحر العاملي|الكليني|المجلسي|ابن بابويه/;
 /** Works read as literature but held in Shia scripture: left out too (the owner's decision, 2026-11-30). */
-const SHIA_SCRIPTURE = /نهج البلاغة|امالى السيد المرتضى|أمالي السيد المرتضى|امالي السيد المرتضى/;
+export const SHIA_SCRIPTURE = /نهج البلاغة|امالى السيد المرتضى|أمالي السيد المرتضى|امالي السيد المرتضى/;
 
 const fold = (s: string) => String(s ?? "").replace(/[‎‏"«»\[\]().]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/^كتاب\s+/, "").replace(/\s+/g, " ").trim();
 
@@ -153,6 +154,40 @@ export function libraryAuthorRule(b: any, found: { candidates: Candidate[][]; na
   return { take: false, reason: "author's death year not found" };
 }
 
+/** A print after PD_YEAR (1930 in 2026): still under copyright in the US unless its rights ran out at home before 1996. */
+export function printedLate(b: { year: string; ah?: string }): boolean {
+  return b.ah ? ahEndCe(Number(b.ah)) > PD_YEAR + 1 : Number(b.year) > PD_YEAR;
+}
+
+/** Foreign authors whose books are Arabic translations (the translator is not named): Butler, Le Bon, Arnold, Crabitès, Mez, Zweig, Gorky, Ameer Ali, Nöldeke. */
+const TRANSLATED = /بتلر|لوبون|كرابيتيس|متز، آدم|زفايج|جوركى|غوركي|على، سيد امير|علي، سيد أمير|نولدكه|Arnold, Thomas|Butler, Alfred|Le Bon|Crabit|Mez, Adam|Zweig|Gorky|Gorkii|Ameer Ali|N[oö]ldeke/;
+/**
+ * The rule for a print after PD_YEAR, on top of the author rule: everyone who holds rights in it died by 1364 AH
+ * (1945). Such a book is free under life + 70 years everywhere, and in the US too: the Arab countries' laws gave
+ * life + 50, so its rights had run out at home before 1996 and the US did not restore them. The rights holders are
+ * the author and, for an author of the past (died before 1300 AH), the editor or translator of the edition: archive.org's
+ * Bibliotheca Alexandrina records never name them, so those books are held; a library record that names them with
+ * their dates can pass.
+ */
+export function lateRule(b: { source?: string; creators?: string[]; author?: string; title?: string; year?: string }, v: Verdict): Verdict {
+  if (!v.take) return v;
+  const after = `printed after ${PD_YEAR}`;
+  if (!v.died) return { take: false, reason: `${after}: the author's death year is not certain` };
+  if (v.died > LATE_LAST_AH) return { take: false, reason: `${after}, and the author died ${v.died} AH: such a print is taken only when everyone with rights in it died by ${LATE_LAST_AH} AH (1945)` };
+  const latin = (b.creators ?? []).some((c) => /[A-Za-z]/.test(c));
+  const others = (b.creators ?? []).slice(1).filter((c) => !bodyLatin(c) && !institution(c) && (!latin || /[A-Za-z]/.test(c)));
+  const deaths = others.map((c) => headingDeath(c));
+  if (deaths.some((d) => d === null || ceToAh(d) > LATE_LAST_AH)) return { take: false, reason: `${after}: an editor or translator named in the catalogue died after ${LATE_LAST_AH} AH or has no dates` };
+  if (v.died < CLASSICAL_BEFORE_AH && !others.length) return { take: false, reason: `${after}, of an author of the past: the edition's editor is not named, and may hold rights in it` };
+  // A work written in another language: its Arabic translator holds rights in the translation, and is not named.
+  if (TRANSLATED.test(`${b.author ?? ""} ${(b.creators ?? []).join(" ")}`) || /تعريب|ترجمة|ترجمه|نقله الى العربيه|نقله إلى العربية|للمستشرق/.test(b.title ?? ""))
+    return { take: false, reason: `${after}: a translation, whose translator is not named and may hold rights in it` };
+  // Printed more than 40 years after a modern author's death: the death year may be a namesake's (Ahmed Vefik, who
+  // died in 1891, did not write on the League of Nations in 1937), or an editor not named prepared the book.
+  if (v.died >= CLASSICAL_BEFORE_AH && Number(b.year) - ahEndCe(v.died) > 40) return { take: false, reason: `${after}, more than 40 years after the author's death (${v.died} AH): the death year may be a namesake's, or an editor not named prepared it` };
+  return { ...v, reason: v.reason + `; ${after}, everyone with rights in it died by ${LATE_LAST_AH} AH` };
+}
+
 /** Keys that find one printing in two libraries: the Arabic title's first three words with the year, or the Latin catalogue title's. */
 function printKeys(b: { title: string; catalog_title?: string; year: string }): string[] {
   const keys: string[] = [];
@@ -208,6 +243,7 @@ if (import.meta.main) {
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
     const v = lib ? libraryAuthorRule(b, found[b.author], checked) : authorRule(b, whoBears(found[b.author]), checked);
     if (!v.take) { out(b, v.reason); continue; }
+    if (printedLate(b)) { const w = lateRule(b, v); if (!w.take) { out(b, w.reason); continue; } }
     // The site types Arabic: a book whose OCR reads Latin letters, or Persian, Ottoman Turkish or Urdu words, is
     // left out (tools/scan-lang.ts samples the books that pass every other rule).
     if (!(b.id in lang)) { unsampled.push(b.id); out(b, "waiting for the language sample (tools/scan-lang.ts)"); continue; }

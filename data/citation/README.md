@@ -65,3 +65,29 @@ Sharh Abyat Mughni al-Labib: 2,343 parts, each also cut into rhymed-prose, struc
 tasks. Their texts are in the release `texts-3`.
 
 The task files of this folder are kept in GitHub releases (files-N), not in git: `node tools/data-files.ts fetch data/citation` downloads them; `data/files.json` lists each with its SHA-256.
+
+## The OpenITI books (2026-12-10)
+
+Every book of the OpenITI release 2025.1.9 that the site's rules allow, chosen by `node tools/openiti-select.ts`
+from the release's metadata file and listed with the reason for each one left out in
+[`openiti-select.json`](openiti-select.json):
+
+- Arabic, typed text (no uncorrected OCR), an author who died by 1375 AH; one version of each book (the
+  primary one, or the largest other when the primary is OCR or comes from a library of another school).
+- Religious works only from the Sunni tradition: no version typed by a Shia, Zaydi or Ibadi library (Shia,
+  Masaha, Rafed, EShia, KetabOnline, Zaydiyya, ShamIbadiyya); an author of another school (GAL's tags, his books'
+  shelves in those libraries, a hand list of Shia, Zaydi, Ismaili, Mu'tazili and Jewish authors) keeps only his
+  books of literature, language, history and science; Christian, Jewish, Mu'tazili, Ismaili and Zaydi theology
+  (the Tertullian, Bible, JMIHE, AQ, MA and JT collections, saints' sayings and church poems) is out, and so is
+  Nahj al-Balagha.
+- Held: Hindawi's modern editions (many are translations whose translator may hold rights) and magazines (their
+  many writers are not named).
+- Each book's shelf («الباب») comes from its source library's own shelves, then its title words
+  (`tools/scan-genre.ts`, the scanned books' shelves).
+
+`node tools/import-openiti.ts` downloads each from [OpenITI/RELEASE](https://github.com/OpenITI/RELEASE) pinned at
+`cfc4157a3c` and cuts it as above; `node tools/openiti-load.ts` makes the four sections' tasks
+(`tools/openiti-seed.ts`: citation, saj, structure, isnad), packs their texts into the releases `texts-25` and on,
+and loads them into the database in chunks.
+Their part files (some 10 GB) are not among the release files of `tools/data-files.ts`, which every workflow
+fetches: `node tools/import-openiti.ts` rebuilds them exactly from the pinned release.

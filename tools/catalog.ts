@@ -35,10 +35,13 @@ export function catalog(root = "."): Work[] {
   // A book's shelf: the one tools/openiti-select.ts gave it from its source library's shelves.
   const sel = existsSync(join(root, "data/citation/openiti-select.json")) ? read(join(root, "data/citation/openiti-select.json")) : { taken: [], left: [] };
   const SHELF = new Map<string, string>([...sel.left, ...sel.taken].filter((x: any) => x.genre).map((x: any) => [x.book, x.genre]));
+  // Its Arabic title and author as the selection gives them (by hand in data/citation/titles-ar.json where OpenITI has
+  // them only in Latin letters): the task files keep the names they were made with.
+  const NAMES = new Map<string, { title: string; author: string }>(sel.taken.filter((x: any) => x.title).map((x: any) => [x.book, { title: x.title, author: x.author }]));
   for (const f of dir("data/citation").filter((f) => f.endsWith(".citation-tasks.json"))) {
     const tasks = read(join(root, "data/citation", f)).tasks as any[];
     if (!tasks.length) continue;
-    const id = tasks[0].id.replace(/\/part\d+$/, ""), b = tasks[0].book, base = id.split("/")[1] ?? "";
+    const id = tasks[0].id.replace(/\/part\d+$/, ""), base = id.split("/")[1] ?? "", b = { ...tasks[0].book, ...NAMES.get(base.split(".").slice(0, 2).join(".")) };
     const c = HADITH.has(base) ? COLS.get(base) : undefined;
     if (c) out.push({ id, kind: "hadith", title: b.title, author: b.author, died: diedOf(base), size: c.size, unit: "narration", href: `/hadith.html?c=${c.col}` });
     else if (!HADITH.has(base)) out.push({ id, kind: "book", title: b.title, author: b.author, died: diedOf(base), size: tasks.length, unit: "part",

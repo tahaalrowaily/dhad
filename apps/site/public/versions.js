@@ -141,7 +141,7 @@
       var where = [r.vol ? "ج" + num(r.vol) : "", r.page ? "ص" + num(r.page) : ""].filter(Boolean).join("، ");
       var said = r.verdict === "same" ? "يطابق ما هنا حرفاً بحرف" : r.verdict === "differs" ? "فيها: «" + esc(r.wording) + "»" : "لم يجد الموضع فيها";
       return '<p class="ha' + (r.verdict === "same" ? " ok" : r.verdict === "differs" ? " dif" : "") + '">' + I("check") + '<span>راجعه <a href="/reviewers.html#r' + r.reviewer + '">' + esc(r.name) + "</a>، " + esc(r.title) +
-        (r.line ? "، في البيت " + ar(r.line) : "") + "، على <b>" + esc(r.print) + "</b>" + (where ? "، " + where : "") + ": " + said + "." + (r.note ? " " + esc(r.note) : "") +
+        (r.line ? "، في البيت " + ar(r.line) : "") + "، على <b>" + esc(r.print) + "</b>" + (where ? "، " + where : "") + ": " + said + "." + (r.note ? " " + esc(window.dhadArText ? window.dhadArText(r.note) : r.note) : "") +
         ' <span class="m-muted">(' + day(String(r.created_at).slice(0, 10)) + ")</span></span></p>";
     }).join("");
   };

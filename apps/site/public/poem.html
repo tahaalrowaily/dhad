@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
-<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/look.css?v=8">
 <link rel="stylesheet" href="/c.css?v=26">
 <style>
 .wits .wit+.wit{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.wit-h{margin:0}.wit-more{margin-top:12px}.wit-more>summary{cursor:pointer;color:var(--lapis);font-weight:500}.wit-more>.wit:first-of-type{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.wits blockquote{margin:8px 0 4px;padding:0 14px;border-inline-start:3px solid var(--gold-line);font-size:1.08rem;line-height:1.9}
@@ -88,7 +88,7 @@
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
 <script src="/pager.js?v=6"></script>
-<script src="/ui.js?v=18"></script>
+<script src="/ui.js?v=19"></script>
 <script src="/look.js?v=10"></script>
 <script src="/versions.js?v=6"></script>
 <script src="/parts.js?v=5"></script>
@@ -154,7 +154,7 @@
       if(k==="meter"){var rows=['sadr','ajuz'].map(function(x,i){var f=(l[x+"_feet"]||"").split(/\s+/).filter(Boolean);return f.length?'<div class="feetrow"><small>'+(i?"العجز":"الصدر")+'</small>'+f.map(function(y){return '<span>'+esc(y)+'</span>';}).join("")+'</div>':"";}).join("");
         return rows?rows+(full?'<p class="an-src">التقطيع من عمل وكيل، وفحصه برنامج العروض'+(d.meter_ar?'، والبحر '+esc(d.meter_ar):'')+'.</p>':''):"";}
       if(k==="irab")return l.irab?P.irab(l.irab,{short:!full})+(full?'<p class="an-src">فحصه برنامج النحو على التشكيل المعتمد.</p>':''):"";
-      if(k==="gloss")return l.glosses&&l.glosses.length?(full?'<div class="wm">'+l.glosses.map(function(g){return '<div><b>'+esc(g.word)+'</b><span>'+esc(g.explain)+(g.entry?' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a>':'')+'</span></div>';}).join("")+'</div>':'<div class="gl">'+l.glosses.map(function(g){return '<span><b>'+esc(g.word)+'</b>: '+esc(g.explain)+(g.root?' <cite>«'+esc(g.root)+'»</cite>':'')+'</span>';}).join("")+'</div>'):"";
+      if(k==="gloss")return l.glosses&&l.glosses.length?(full?'<div class="wm">'+l.glosses.map(function(g){return '<div><b>'+esc(g.word)+'</b><span>'+esc(dhadArText(g.explain))+(g.entry?' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a>':'')+'</span></div>';}).join("")+'</div>':'<div class="gl">'+l.glosses.map(function(g){return '<span><b>'+esc(g.word)+'</b>: '+esc(dhadArText(g.explain))+(g.root?' <cite>«'+esc(g.root)+'»</cite>':'')+'</span>';}).join("")+'</div>'):"";
       if(k==="rhet"||k==="names"){var K=k==="rhet"?"rhetoric":"names",M=k==="rhet"?RH:NM,ms=(l.marks||[]).filter(function(m){return m.layer===K&&M[m.label];});
         return ms.length?'<div class="rh">'+ms.map(function(m){return '<p style="margin:2px 0"><mark>'+esc(span(l,m))+'</mark> <b>'+esc(M[m.label][0])+'</b><span class="m-muted m-small">، '+esc(owners(m.owners))+(m.owners<3?'، ينتظر التأكيد':'')+'</span></p>';}).join("")+'</div>':"";}
       if(k==="root"){var rr=[];["sadr","ajuz"].forEach(function(x){var w=(l[x+"_v"]||l[x]||"").split(/\s+/).filter(Boolean),r=(l.roots&&l.roots[x])||[];r.forEach(function(y,i){if(y&&y.r)rr.push({w:w[i]||"",r:y.r,o:y.owners});});});
@@ -177,8 +177,8 @@
         '<button type="button" class="cv-n" data-sheet="sh'+l.n+'" aria-expanded="false" aria-label="البيت '+ar(l.n)+': كل أجزاء العمل عليه">'+ar(l.n)+'</button>'+
         '<div class="cv-t vrow" data-vg="poem"><span class="h vh">'+words(l,"sadr")+'</span><span class="vsep"> ... </span><span class="h vh">'+words(l,"ajuz")+'</span></div>'+
         '<span class="cv-seal">'+L.seal(l.checked?Math.min(5,nsrc):1,l.checked?ag:0,st,30,l.checked?"ev-v":"","البيت "+ar(l.n)+": "+L.ST[st]).replace('<button','<button data-v="'+l.n+'"'+(l.checked?'':' data-pop="pop-new"'))+'</span>'+
-        (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. <a href="https://github.com/tahaalrowaily/dhad/issues?q='+encodeURIComponent('is:issue label:text "'+d.id+'"')+'">المسألة على GitHub</a><bdi class="said" dir="auto">'+esc(l.reason)+'</bdi></p>':'')+
-        (l.readings?l.readings.map(function(x){return '<p class="why ok">في الطبعة «'+esc(x.edition||"")+'»، والقراءة المعتمدة «'+esc(x.ajuz||x.sadr||"")+'»'+(l.read?'، وعليها التشكيل':'، ولم يُشكَّل عليها بعد')+'.<span class="said">'+esc(x.why)+'</span></p>';}).join(""):'')+
+        (l.unscannable&&!l.readings?'<p class="why">لم يستقم وزنه كما ورد في الطبعة، ولعل فيه خطأً مطبعياً. <a href="https://github.com/tahaalrowaily/dhad/issues?q='+encodeURIComponent('is:issue label:text "'+d.id+'"')+'">المسألة على GitHub</a><bdi class="said" dir="auto">'+esc(dhadArText(l.reason))+'</bdi></p>':'')+
+        (l.readings?l.readings.map(function(x){return '<p class="why ok">في الطبعة «'+esc(x.edition||"")+'»، والقراءة المعتمدة «'+esc(x.ajuz||x.sadr||"")+'»'+(l.read?'، وعليها التشكيل':'، ولم يُشكَّل عليها بعد')+'.<span class="said">'+esc(dhadArText(x.why))+'</span></p>';}).join(""):'')+
         (l.mudawwar?'<p class="why ok">بيت مدوَّر: تمتد كلمة من الشطر الأول إلى الثاني، فوُزن البيت كله.</p>':'')+
         PARTS.map(function(p){return P.under(p[0],p[1],partHtml(l,p[0],false),cmdOf(p[2]));}).join("")+
         P.sheet("sh"+l.n,"البيت "+ar(l.n)+": كل أجزاء العمل عليه",parts)+
@@ -244,7 +244,7 @@
       var rows="";
       var ir=irabOf(l,half,i);if(ir)rows+='<div class="row"><b>الإعراب</b><span>'+esc(ir)+'</span></div>';
       var g=(l.glosses||[]).find(function(x){var a=fold(x.word),b=fold(wp_);return a===b||a.indexOf(b)>=0&&b.length>2;});
-      if(g)rows+='<div class="row"><b>المعنى</b><span>'+esc(g.explain)+(g.entry?' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a>':'')+'</span></div>';
+      if(g)rows+='<div class="row"><b>المعنى</b><span>'+esc(dhadArText(g.explain))+(g.entry?' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a>':'')+'</span></div>';
       var r=l.roots&&l.roots[half]&&l.roots[half][i];
       if(r&&r.r)rows+='<div class="row"><b>الجذر</b><span><a href="/search.html?q='+encodeURIComponent(r.r)+'">'+esc(r.r.split("").join(" "))+'</a>'+(r.owners<2?' <span class="m-muted">، ينتظر أن يتفق عليه اثنان</span>':'')+'</span></div>';
       (l.marks||[]).filter(function(m){return m.half===half&&m.from<=i&&i<=m.to;}).forEach(function(m){var M=m.layer==="rhetoric"?RH:NM;if(M[m.label])rows+='<div class="row"><b>'+(m.layer==="rhetoric"?"البلاغة":"العلَم")+'</b><span>'+esc(M[m.label][0])+'، '+esc(owners(m.owners))+'</span></div>';});
@@ -261,7 +261,7 @@
       var st=(l.readings||l.unscannable)?"fork":nsrc>1?"ok":"lone";
       var q=function(k){return l[k+"_v"]||l[k];};
       var body='<div class="quote"><span>'+esc(q("sadr"))+'</span><span>'+esc(q("ajuz"))+'</span></div>'+
-        '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,(d.checked_by||[]).length===1?"شكّله ووزنه وكيل واحد، وقبله البرنامج":"شكّله ووزنه "+ar((d.checked_by||[]).length)+" وكلاء، وقبله البرنامج"],[1,"الحروف كما في المصدر، لم يتغير منها حرف"],[!l.unscannable,l.unscannable?"لم يستقم وزنه كما ورد في الطبعة":"الوزن"+(d.meter_ar?" "+d.meter_ar:"")+" صحيح"]].concat(l.readings?l.readings.map(function(x){return [0,"في الطبعة «"+esc(x.edition||"")+"»، والقراءة المعتمدة «"+esc(x.ajuz||x.sadr||"")+"»: "+esc(x.why)];}):[]).concat(nsrc>1?[]:[[0,"في المكتبة مصدر واحد لهذا الديوان حتى الآن"]]))+
+        '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,(d.checked_by||[]).length===1?"شكّله ووزنه وكيل واحد، وقبله البرنامج":"شكّله ووزنه "+ar((d.checked_by||[]).length)+" وكلاء، وقبله البرنامج"],[1,"الحروف كما في المصدر، لم يتغير منها حرف"],[!l.unscannable,l.unscannable?"لم يستقم وزنه كما ورد في الطبعة":"الوزن"+(d.meter_ar?" "+d.meter_ar:"")+" صحيح"]].concat(l.readings?l.readings.map(function(x){return [0,"في الطبعة «"+esc(x.edition||"")+"»، والقراءة المعتمدة «"+esc(x.ajuz||x.sadr||"")+"»: "+esc(dhadArText(x.why))];}):[]).concat(nsrc>1?[]:[[0,"في المكتبة مصدر واحد لهذا الديوان حتى الآن"]]))+
         analysis(d,l)+
         '<h5>'+I("copy")+' استشهد</h5>'+L.cite(cite.replace(". عن ضاد","، البيت "+ar(l.n)+". عن ضاد"))+
         '<p class="m-small" style="margin-top:14px"><a href="/report.html?kind=poem&amp;id='+encodeURIComponent(d.id)+'&amp;n='+l.n+'">عندك طبعة تقرأ هذا البيت بغير هذا؟ أرسل صورة صفحتها</a></p>';
@@ -346,7 +346,7 @@
     function span(m){var w=(l[m.half]||"").split(/\s+/).filter(Boolean);return w.slice(m.from,m.to+1).join(" ");}
     var h=sec("meter","الوزن",d.meter_ar?' <span class="u-tag lap">'+esc(d.meter_ar)+'</span>':'',l.sadr_feet||l.ajuz_feet?['sadr','ajuz'].map(function(k,i){var f=(l[k+"_feet"]||"").split(/\s+/).filter(Boolean);return f.length?'<div class="feetrow"><small>'+(i?"العجز":"الصدر")+'</small>'+f.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>':"";}).join("")+'<p class="an-src">التقطيع من عمل وكيل، وفحصه برنامج العروض.</p>':none("وزنه","meter"));
     h+=sec("root","الإعراب","",l.irab?dhadIrab(l.irab)+'<p class="an-src">كل كلمة بإعرابها تحتها، ولون الخط حالها الإعرابية. فحصه برنامج النحو على التشكيل المعتمد.</p>':none("إعرابه","irab"));
-    h+=sec("book","الغريب","",l.glosses&&l.glosses.length?'<div class="glist">'+l.glosses.map(function(g){return '<div class="g"><b>'+esc(g.word)+'</b><span>'+esc(g.explain)+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a></span></div>';}).join("")+'</div>':((LY.gloss||{}).n?'<p class="none">لا غريب في هذا البيت بحسب ما قُبل من العمل.</p>':none("غريبه","gloss")));
+    h+=sec("book","الغريب","",l.glosses&&l.glosses.length?'<div class="glist">'+l.glosses.map(function(g){return '<div class="g"><b>'+esc(g.word)+'</b><span>'+esc(dhadArText(g.explain))+' <a href="/entry.html?id='+encodeURIComponent(g.entry)+'">مادة «'+esc(g.root)+'»</a></span></div>';}).join("")+'</div>':((LY.gloss||{}).n?'<p class="none">لا غريب في هذا البيت بحسب ما قُبل من العمل.</p>':none("غريبه","gloss")));
     // The line style is explained once, under whichever of the two comes first with marks.
     var lg=0;
     ["rhetoric","names"].forEach(function(K){

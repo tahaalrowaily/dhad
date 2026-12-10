@@ -81,7 +81,8 @@ const BY_TITLE: [Genre, RegExp][] = [
 export function genreOf(book: { id: string; title: string; catalog_title?: string; subjects?: string[]; poet?: string }, byHand: Record<string, Genre> = {}): Genre {
   if (byHand[book.id]) return byHand[book.id];
   if (book.poet) return "poetry";
-  const subj = (book.subjects ?? []).map(f);
+  // «العصر الحديث» in a heading is the modern age («مصر--تاريخ--العصر الحديث»), not hadith.
+  const subj = (book.subjects ?? []).map(f).map((s) => s.replace(/العصر الحديث/g, "العصر المعاصر"));
   // Magazines and newspapers (المقتطف، المقتبس، الجنان): a shelf of their own.
   if (/^(المقتطف|المقتبس|الجنان|مجله|مجلة|جريده|جريدة)(،|\s|$)/.test(String(book.title).trim()) || subj.some((s) => /periodicals|newspapers|magazines|الدوريات|المجلات|الصحف/i.test(s))) return "periodical";
   for (const [g, re] of BY_SUBJECT) if (subj.some((s) => re.test(s))) return g;

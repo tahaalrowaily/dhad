@@ -331,6 +331,13 @@
    "reason": "religious work outside the Sunni tradition"
   },
   {
+   "id": "AAlexandrina-105473",
+   "title": "منار الحق رسالة فى الادلة القرآنية على صحة الديانة النصرانية",
+   "author": "المطبعة المدرسية",
+   "year": "1854",
+   "reason": "religious work outside the Sunni tradition: Christian apologetic tract arguing the truth of Christianity from the Quran (missionary press)"
+  },
+  {
    "id": "AAlexandrina-138185",
    "title": "كتاب فتوح الشام",
    "author": "الأزدي، محمد بن عبد الله",
@@ -391,7 +398,7 @@
    "title": "مقدمة ابن خلدون = prolégomènes d'Ebn Kilaldoun texte arabe",
    "author": "ابن خلدون، عبد الرحمن بن محمد",
    "year": "1858",
-   "reason": "a second copy of AAlexandrina-028219"
+   "reason": "a second copy of p3prolgomnes01abda (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-062525",
@@ -405,21 +412,21 @@
    "title": "مقدمة ابن خلدون = prolégomènes d'Ebn Kilaldoun texte arabe",
    "author": "ابن خلدون، عبد الرحمن بن محمد",
    "year": "1858",
-   "reason": "a second copy of AAlexandrina-028220"
+   "reason": "a second copy of prolgomnesde01abda (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-084591",
    "title": "مقدمة ابن خلدون = prolégomènes d'Ebn Kilaldoun texte arabe",
    "author": "ابن خلدون، عبد الرحمن بن محمد",
    "year": "1858",
-   "reason": "a second copy of AAlexandrina-028219"
+   "reason": "a second copy of p3prolgomnes01abda (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-106596",
    "title": "مقدمة ابن خلدون = prolégomènes d'Ebn Kilaldoun texte arabe",
    "author": "ابن خلدون، عبد الرحمن بن محمد",
    "year": "1858",
-   "reason": "a second copy of AAlexandrina-028219"
+   "reason": "a second copy of p3prolgomnes01abda (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-146528",
@@ -499,6 +506,13 @@
    "reason": "a Persian book (the diwan of Hafez of Shiraz)"
   },
   {
+   "id": "AAlexandrina-146457",
+   "title": "الجزء الاول الثانى من الكشاف عن حقائق غوامض ال لتأويل",
+   "author": "الزمخشري، محمود بن عمر",
+   "year": "1864",
+   "reason": "al-Zamakhshari's al-Kashshaf, a Mu'tazili tafsir (the rule for authors of another school's religious works)"
+  },
+  {
    "id": "AAlexandrina-140720",
    "title": "كتاب احياء علوم الدين",
    "author": "الغزالي، أبو حامد محمد بن محمد",
@@ -576,6 +590,13 @@
    "reason": "a second copy of AAlexandrina-028224"
   },
   {
+   "id": "AAlexandrina-066559",
+   "title": "القرآن وهو الهدى والفرقان",
+   "author": "Sumtibus Ernesti Bredtii",
+   "year": "1869",
+   "reason": "Flügel's Quran: an orientalist's print with its own verse numbers; the site's Quran is the authoritative mushaf"
+  },
+  {
    "id": "AAlexandrina-070700",
    "title": "القرآن وهو الهدى والفرقان",
    "author": "Sumtibus Ernesti Bredtii",
@@ -588,6 +609,13 @@
    "author": "النابغة الذبياني، زياد بن معاوية",
    "year": "1869",
    "reason": "a second copy of AAlexandrina-028054"
+  },
+  {
+   "id": "AAlexandrina-144186",
+   "title": "الشواهد الربوبية",
+   "author": "الشيرازي، محمد بن إبراهيم",
+   "year": "1869",
+   "reason": "Mulla Sadra's al-Shawahid al-Rububiyya: Shia theology"
   },
   {
    "id": "AAlexandrina-145656",
@@ -685,7 +713,7 @@
    "title": "كتاب المسالك والممالك",
    "author": "ابن خرداذبه، عبيد الله بن عبد الله",
    "year": "1873",
-   "reason": "a second copy of AAlexandrina-138188"
+   "reason": "a second copy of viaeetregnadescr02ibnh (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-151941",
@@ -814,6 +842,13 @@
    "reason": "a second copy of AAlexandrina-140724"
   },
   {
+   "id": "AAlexandrina-140790",
+   "title": "كتاب سوسنة سليمان فى اصول العقائد والاديان",
+   "author": "الطرابلسي، نوفل بن نعمة الله",
+   "year": "1876",
+   "reason": "Sawsanat Sulayman: a Christian author's survey of religions"
+  },
+  {
    "id": "AAlexandrina-160810",
    "title": "الكوكب الوضاح فى تاريخ الاصلاح على ما اخترعه خد تستانت",
    "author": "فان هام اليسوعى.",
@@ -875,6 +910,13 @@
    "author": "جيزو، فرنسوا",
    "year": "1877",
    "reason": "a second copy of AAlexandrina-033466"
+  },
+  {
+   "id": "AAlexandrina-062365",
+   "title": "Akhtal - encomium Omayadarum",
+   "author": "Akhṭal, Ghiyāth ibn Ghawth al-Taghlibī",
+   "year": "1878",
+   "reason": "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"
   },
   {
    "id": "AAlexandrina-058167",
@@ -989,6 +1031,13 @@
    "reason": "a second copy of AAlexandrina-150356"
   },
   {
+   "id": "AAlexandrina-210566",
+   "title": "حاشية السجاعى على شرح القطر لمؤلفه ابن هشام",
+   "author": "الأنبابي، محمد بن محمد",
+   "year": "1881",
+   "reason": "no OCR text on archive.org to check its language"
+  },
+  {
    "id": "AAlexandrina-223529",
    "title": "Corani textus arabicus",
    "author": "Sumtibus Ernesti Bredtii",
@@ -996,11 +1045,18 @@
    "reason": "printed Quran text (Flügel): the Quran is never retyped"
   },
   {
+   "id": "AAlexandrina-010165",
+   "title": "مختصر كتاب البلدان",
+   "author": "ابن الفقيه، أحمد بن محمد",
+   "year": "1882",
+   "reason": "no OCR text on archive.org to check its language"
+  },
+  {
    "id": "AAlexandrina-027932",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-051678",
@@ -1021,28 +1077,28 @@
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-090862",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-028592"
+   "reason": "a second copy of alamaldin03almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-091037",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-028592"
+   "reason": "a second copy of alamaldin03almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-091275",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-101868",
@@ -1056,28 +1112,28 @@
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-116028",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027899"
+   "reason": "a second copy of alamaldin04almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-127743",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027899"
+   "reason": "a second copy of alamaldin04almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-139807",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-144574",
@@ -1098,21 +1154,21 @@
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027899 (checked by eye)"
+   "reason": "a second copy of alamaldin04almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-146005",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-028592"
+   "reason": "a second copy of alamaldin03almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-149291",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027899"
+   "reason": "a second copy of alamaldin04almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-150209",
@@ -1126,14 +1182,14 @@
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-153219",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-028592"
+   "reason": "a second copy of alamaldin03almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-160793",
@@ -1154,14 +1210,14 @@
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-163611",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027899"
+   "reason": "a second copy of alamaldin04almuuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-163750",
@@ -1171,11 +1227,18 @@
    "reason": "a second copy of AAlexandrina-155840"
   },
   {
+   "id": "AAlexandrina-164735",
+   "title": "تقويم",
+   "author": "صليبي، روفائيل.",
+   "year": "1882",
+   "reason": "Salibi's almanac: may be a church calendar"
+  },
+  {
    "id": "AAlexandrina-164884",
    "title": "علم الدين",
    "author": "مبارك، علي",
    "year": "1882",
-   "reason": "a second copy of AAlexandrina-027931"
+   "reason": "a second copy of alamaldin00alimuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-165332",
@@ -1409,6 +1472,13 @@
    "reason": "al-Fayd al-Kashani, 'Ilm al-Yaqin: Shia doctrine"
   },
   {
+   "id": "AAlexandrina-148399",
+   "title": "الاصول من الجامع الكافى",
+   "author": "الكلينى، محمد بن يعقوب",
+   "year": "1885",
+   "reason": "religious work outside the Sunni tradition"
+  },
+  {
    "id": "AAlexandrina-160773",
    "title": "كتاب وقايع تليماك",
    "author": "شاهين عطية",
@@ -1420,7 +1490,7 @@
    "title": "كتاب فقه اللغة",
    "author": "الثعالبي، عبد الملك بن محمد",
    "year": "1885",
-   "reason": "a second copy of AAlexandrina-121797"
+   "reason": "a second copy of fikhallughat00abda (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-163330",
@@ -2081,6 +2151,20 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-191607",
+   "title": "الكشاف عن حقائق غوامض التنزيل وعيون الاقاويل فى و لتأويل",
+   "author": "الزمخشري، محمود بن عمر",
+   "year": "1889",
+   "reason": "al-Zamakhshari's al-Kashshaf, a Mu'tazili tafsir"
+  },
+  {
+   "id": "AAlexandrina-191608",
+   "title": "الكشاف عن حقائق غوامض التنزيل وعيون الاقاويل فى و لتأويل",
+   "author": "الزمخشري، محمود بن عمر",
+   "year": "1889",
+   "reason": "al-Zamakhshari's al-Kashshaf, a Mu'tazili tafsir"
+  },
+  {
    "id": "AAlexandrina-192912",
    "title": "كتاب النقش فى الحجر",
    "author": "د. ن.]",
@@ -2358,7 +2442,7 @@
    "title": "كتاب كشف الظنون عن اسامى الكتب والفنون",
    "author": "الحاج خليفة، مصطفى بن عبد الله",
    "year": "1892",
-   "reason": "author's death year not found"
+   "reason": "a second copy of kashfalunn02hjkhuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-154480",
@@ -3005,6 +3089,27 @@
    "reason": "name too common to tell who wrote it"
   },
   {
+   "id": "AAlexandrina-005476",
+   "title": "حاوى الاقوال فى معرفة الرجال",
+   "author": "الجزائري، عبد النبي بن سعد",
+   "year": "1898",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia rijal: Abd al-Nabi al-Jaza'iri, Hawi al-aqwal (vol. 1)"
+  },
+  {
+   "id": "AAlexandrina-010958",
+   "title": "حاوى الاقوال فى معرفة الرجال",
+   "author": "الجزائري، عبد النبي بن سعد",
+   "year": "1898",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia rijal: Abd al-Nabi al-Jaza'iri, Hawi al-aqwal"
+  },
+  {
+   "id": "AAlexandrina-010959",
+   "title": "حاوى الاقوال فى معرفة الرجال",
+   "author": "الجزائري، عبد النبي بن سعد",
+   "year": "1898",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia rijal: Abd al-Nabi al-Jaza'iri, Hawi al-aqwal"
+  },
+  {
    "id": "AAlexandrina-028583",
    "title": "باب ذكر المعتزلة من كتاب المنية والامل فى شرح كتاب الملل",
    "author": "أرنولد، توماس",
@@ -3390,6 +3495,13 @@
    "reason": "a second copy of AAlexandrina-140907"
   },
   {
+   "id": "AAlexandrina-144478",
+   "title": "كتاب الغسول من أسماء الرسول",
+   "author": "أطفيش ، محمد بن يوسف",
+   "year": "1901",
+   "reason": "religious work outside the Sunni tradition: Ibadi religious work: Atfayyish (Qutb al-A'imma) on the names of the Prophet"
+  },
+  {
    "id": "AAlexandrina-144562",
    "title": "مرقاة المجاني",
    "author": "مطبعة الآباء اليسوعيين",
@@ -3649,6 +3761,13 @@
    "reason": "a second copy of AAlexandrina-124932"
   },
   {
+   "id": "AAlexandrina-140941",
+   "title": "الدليل فى موارد اعالى النيل",
+   "author": "جارستن، وليم",
+   "year": "1903",
+   "reason": "author's death year not found"
+  },
+  {
    "id": "AAlexandrina-142909",
    "title": "هذا كتاب النفحات الاحمدية والجواهر الصمدانية الانوار ال العلية",
    "author": "الخفاجى، عبده حسن راشد المشهدى.",
@@ -3808,6 +3927,13 @@
    "author": "رشدى، اسماعيل.",
    "year": "1904",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-164758",
+   "title": "الصحيفة الثانية السجادية",
+   "author": "زين العابدين علي بن الحسين",
+   "year": "1904",
+   "reason": "religious work outside the Sunni tradition: Shia devotional scripture: the second Sahifa Sajjadiyya (compiled by al-Hurr al-Amili)"
   },
   {
    "id": "AAlexandrina-192978",
@@ -4074,6 +4200,13 @@
    "author": "مطبعة السعادة",
    "year": "1906",
    "reason": "no author named (a press or a body)"
+  },
+  {
+   "id": "AAlexandrina-144497",
+   "title": "رسالة سلم العامة والمبتدئين إلى معرفة أئمة الدين",
+   "author": "الباروني، عبد الله بن يحيى",
+   "year": "1906",
+   "reason": "religious work outside the Sunni tradition: Ibadi religious work (al-Baruni, on the Ibadi imams of religion)"
   },
   {
    "id": "AAlexandrina-145232",
@@ -4871,7 +5004,7 @@
    "title": "ديوان ابى فراس الحمدانى",
    "author": "أبو فراس الحمداني، الحارث بن سعيد",
    "year": "1910",
-   "reason": "a second copy of AAlexandrina-027858"
+   "reason": "a second copy of diwanabifiras00abufuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-055898",
@@ -4892,7 +5025,7 @@
    "title": "ديوان ابى فراس الحمدانى",
    "author": "أبو فراس الحمداني، الحارث بن سعيد",
    "year": "1910",
-   "reason": "a second copy of AAlexandrina-027858"
+   "reason": "a second copy of diwanabifiras00abufuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-142420",
@@ -5264,6 +5397,13 @@
    "author": "مسلم بن الحجاج النيسابوري",
    "year": "1911",
    "reason": "a second copy of AAlexandrina-140738"
+  },
+  {
+   "id": "AAlexandrina-141492",
+   "title": "ترجمة مكبيث بالشعر العربى",
+   "author": "عفت، محمد.",
+   "year": "1911",
+   "reason": "author's death year not found"
   },
   {
    "id": "AAlexandrina-142132",
@@ -5805,6 +5945,13 @@
    "reason": "a second copy of AAlexandrina-027997"
   },
   {
+   "id": "AAlexandrina-067055",
+   "title": "ادب الاسلام",
+   "author": "شيشرون.",
+   "year": "1913",
+   "reason": "Adab al-Islam on the creed shelf: its author is not certain"
+  },
+  {
    "id": "AAlexandrina-095265",
    "title": "ملخص التاريخ القديم مقتطف من اصدق المصادر واصحها",
    "author": "مطبعة المعارف",
@@ -6075,14 +6222,14 @@
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028012"
+   "reason": "a second copy of kitbalirz01muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-056385",
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028012"
+   "reason": "a second copy of kitbalirz01muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-063491",
@@ -6096,7 +6243,7 @@
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028011"
+   "reason": "a second copy of kitbalirz03muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-085023",
@@ -6110,21 +6257,21 @@
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028014"
+   "reason": "a second copy of kitbalirz02muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-121348",
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028012"
+   "reason": "a second copy of kitbalirz01muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-121798",
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028014"
+   "reason": "a second copy of kitbalirz02muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-132846",
@@ -6180,7 +6327,7 @@
    "title": "كتاب الطراز المتضمن لاسرار البلاغة وعلوم حقائق الاعجاز",
    "author": "المؤيد، يحيى بن حمزة",
    "year": "1914",
-   "reason": "a second copy of AAlexandrina-028011"
+   "reason": "a second copy of kitbalirz03muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-161367",
@@ -8101,6 +8248,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-100553",
+   "title": "ابو الطيب المتنبى حياته وخلقه وشعره واسلوبه",
+   "author": "حلمى، محمد كمال.",
+   "year": "1921",
+   "reason": "author's death year not found"
+  },
+  {
    "id": "AAlexandrina-101959",
    "title": "نظام الاتينيين",
    "author": "حسين، طه",
@@ -9435,7 +9589,7 @@
    "title": "رحلة سمو الامير محمد على باشا فى جنوب افريقيا",
    "author": "مختار، احمد.",
    "year": "1924",
-   "reason": "a person of this name on Wikidata (Q60699, أحمد زوغو) died 1380 AH"
+   "reason": "a second copy of rilatsumwalamrmu0000muam (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-075868",
@@ -9548,6 +9702,13 @@
    "author": "رمزي، إبراهيم",
    "year": "1924",
    "reason": "a person of this name on Wikidata (Q28356603, إبراهيم بن محمد رمزي) has no death year"
+  },
+  {
+   "id": "AAlexandrina-141346",
+   "title": "كتاب تقوية الايمان برد تزكية ابن ابى سفيان كتاب فصل بين بن",
+   "author": "ابن عقيل، محمد",
+   "year": "1924",
+   "reason": "Ibn Aqil's Taqwiyat al-Iman: Shia polemic"
   },
   {
    "id": "AAlexandrina-142413",
@@ -9837,6 +9998,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-210544",
+   "title": "الكشاف عن حقائق غوامض التنزيل وعيون الاقاويل فى و لتأويل",
+   "author": "الزمخشري، محمود بن عمر",
+   "year": "1924",
+   "reason": "al-Zamakhshari's al-Kashshaf, a Mu'tazili tafsir"
+  },
+  {
    "id": "AAlexandrina-223841",
    "title": "أوراق البردى العربية بدار الكتب المصرية",
    "author": "جروهمان، أدولف",
@@ -9849,6 +10017,13 @@
    "author": "جروهمان، أدولف",
    "year": "1924",
    "reason": "a person of this name on Wikidata (Q361935, أدولف جروهمان) died 1397 AH"
+  },
+  {
+   "id": "AAlexandrina-223850",
+   "title": "المشرع - ألفه بولس سباط",
+   "author": "سباط، بولس",
+   "year": "1924",
+   "reason": "al-Mashra' (ed. Paul Sbath): Christian apologetics"
   },
   {
    "id": "AAlexandrina-223970",
@@ -9877,6 +10052,13 @@
    "author": "جروهمان، أدولف",
    "year": "1924",
    "reason": "a person of this name on Wikidata (Q361935, أدولف جروهمان) died 1397 AH"
+  },
+  {
+   "id": "AAlexandrina-224076",
+   "title": "كتاب المخطوطات العربية لكتبة النصرانية",
+   "author": "شيخو، لويس",
+   "year": "1924",
+   "reason": "Cheikho's catalogue of Christian authors' manuscripts"
   },
   {
    "id": "AAlexandrina-301658",
@@ -10313,6 +10495,13 @@
    "reason": "a person of this name on Wikidata (Q2001807, علي عبد الرازق) died 1385 AH"
   },
   {
+   "id": "AAlexandrina-199737",
+   "title": "كتاب الانتصار و الرد على ابن الروندى الملحد ما قصد ب عليهم",
+   "author": "ابن الخياط، عبد الرحيم بن محمد",
+   "year": "1925",
+   "reason": "religious work outside the Sunni tradition: Mu'tazili theology: al-Khayyat's al-Intisar (the repo already leaves Mu'tazili theology out of OpenITI)"
+  },
+  {
    "id": "AAlexandrina-200179",
    "title": "كتاب الجبر الابتدائى",
    "author": "هول، هـ. س.",
@@ -10621,6 +10810,13 @@
    "reason": "a person of this name on Wikidata (Q12228126, علي ظريف الأعظمي) died 1377 AH"
   },
   {
+   "id": "AAlexandrina-141372",
+   "title": "كتاب الغواص واللألى، او، ترجمة حياة حجة الاسلام الغزالى",
+   "author": "زويمر",
+   "year": "1926",
+   "reason": "religious work outside the Sunni tradition: Zwemer (missionary), printed by the Nile Christian Press: a missionary work on al-Ghazali"
+  },
+  {
    "id": "AAlexandrina-142946",
    "title": "مجموعة القوانين واللوائح المعمول بها فى مصر",
    "author": "فلدمان، ايزيدور.",
@@ -10905,7 +11101,7 @@
    "title": "الثورة الفرنسية",
    "author": "جلال، حسن.",
    "year": "1927",
-   "reason": "no OCR text on archive.org to check its language"
+   "reason": "a second copy of AAlexandrina-154269"
   },
   {
    "id": "AAlexandrina-028586",
@@ -10919,7 +11115,7 @@
    "title": "عصر المأمون",
    "author": "رفاعى، احمد فريد.",
    "year": "1927",
-   "reason": "no OCR text on archive.org to check its language"
+   "reason": "a second copy of AAlexandrina-096482"
   },
   {
    "id": "AAlexandrina-028632",
@@ -10940,7 +11136,7 @@
    "title": "اللؤلؤ فى الادب",
    "author": "البكرى، محمد توفيق.",
    "year": "1927",
-   "reason": "no OCR text on archive.org to check its language"
+   "reason": "a second copy of AAlexandrina-160788"
   },
   {
    "id": "AAlexandrina-037611",
@@ -11937,6 +12133,13 @@
    "reason": "no author named (a press or a body)"
   },
   {
+   "id": "AAlexandrina-210531",
+   "title": "النور الابهى فى مفواضات عبد البها ؛ محادثة على مائدة الغذاء",
+   "author": "عبد البهاء",
+   "year": "1928",
+   "reason": "religious work outside the Sunni tradition: Bahai scripture: Abd al-Baha's table talks (Some Answered Questions)"
+  },
+  {
    "id": "AAlexandrina-210582",
    "title": "القرآن كريم",
    "author": "المطبعة الاميرية",
@@ -12406,6 +12609,13 @@
    "reason": "a person of this name on Wikidata (Q12229934, فؤاد أفرام البستاني) died 1414 AH"
   },
   {
+   "id": "AAlexandrina-007278",
+   "title": "اعتراف تولستوى",
+   "author": "البستانى، يوسف توما",
+   "year": "1930",
+   "reason": "Tolstoy's Confession: a Christian religious work"
+  },
+  {
    "id": "AAlexandrina-017076",
    "title": "خطرات نفس",
    "author": "فهمى، منصور.",
@@ -12502,6 +12712,13 @@
    "author": "دابفنس، اندره.",
    "year": "1930",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-119728",
+   "title": "ثلاثة مفكرين فى الدين ودرو ولسون وهنرى فنديك ووليم برين",
+   "author": "البستانى، يوسف توما",
+   "year": "1930",
+   "reason": "religious work outside the Sunni tradition: Christian religious biography: three Protestant thinkers on religion (Wilson, Van Dyke, Bryan)"
   },
   {
    "id": "AAlexandrina-120716",
@@ -13583,6 +13800,13 @@
   },
   {
    "id": "AAlexandrina-199729",
+   "title": "الفتح الكبير فى ضم الزيادة الى الجامع الصغير",
+   "author": "السيوطي، عبد الرحمن بن أبي بكر",
+   "year": "1931",
+   "reason": "printed after 1930: the author's death year is not certain"
+  },
+  {
+   "id": "AAlexandrina-199730",
    "title": "الفتح الكبير فى ضم الزيادة الى الجامع الصغير",
    "author": "السيوطي، عبد الرحمن بن أبي بكر",
    "year": "1931",
@@ -15115,6 +15339,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-170893",
+   "title": "مجلة كلية الاداب",
+   "author": "الكلية",
+   "year": "1933",
+   "reason": "author's death year not found"
+  },
+  {
    "id": "AAlexandrina-170894",
    "title": "مجلة كلية الاداب",
    "author": "الكلية",
@@ -15186,6 +15417,13 @@
   },
   {
    "id": "AAlexandrina-170905",
+   "title": "مجلة كلية الاداب",
+   "author": "الكلية",
+   "year": "1933",
+   "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-177234",
    "title": "مجلة كلية الاداب",
    "author": "الكلية",
    "year": "1933",
@@ -15675,6 +15913,13 @@
    "reason": "printed after 1930: the author's death year is not certain"
   },
   {
+   "id": "AAlexandrina-054239",
+   "title": "مجموعة القواعد القانونية التى قررتها محكمة النقض والابرام",
+   "author": "فهمى، على.",
+   "year": "1934",
+   "reason": "printed after 1930: the author's death year is not certain"
+  },
+  {
    "id": "AAlexandrina-056334",
    "title": "يتيمة الدهر",
    "author": "الثعالبي، عبد الملك بن محمد",
@@ -15890,6 +16135,13 @@
    "author": "سعيد، امين.",
    "year": "1934",
    "reason": "a person of this name on Wikidata (Q12180691, أمين سعيد) died 1386 AH"
+  },
+  {
+   "id": "AAlexandrina-138172",
+   "title": "ما قل ودل",
+   "author": "محمد، أحمد الصاوي.",
+   "year": "1934",
+   "reason": "a person of this name on Wikidata (Q12178609, أحمد الصاوي محمد) died 1409 AH"
   },
   {
    "id": "AAlexandrina-138552",
@@ -17416,6 +17668,13 @@
    "author": "ابن الهبارية، محمد بن محمد",
    "year": "1936",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "AAlexandrina-073014",
+   "title": "جولة فى ربوع افريقية بين مصر وراس الرجاء الصالح من م ح مصرى",
+   "author": "ثابت، محمد",
+   "year": "1936",
+   "reason": "a person of this name on Wikidata (Q123423512, محمد ثابت الفندي) died 1413 AH"
   },
   {
    "id": "AAlexandrina-073873",
@@ -25335,6 +25594,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-168984",
+   "title": "صحيفة التربية",
+   "author": "رابطة خريجى معاهد و كليات التربية",
+   "year": "1948",
+   "reason": "author's death year not found"
+  },
+  {
    "id": "AAlexandrina-168985",
    "title": "صحيفة التربية",
    "author": "رابطة خريجى معاهد و كليات التربية",
@@ -28485,6 +28751,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-192337",
+   "title": "مجلة معهد المخطوطات العربية",
+   "author": "معهد المخطوطات العربية",
+   "year": "1955",
+   "reason": "author's death year not found"
+  },
+  {
    "id": "AAlexandrina-192338",
    "title": "مجلة معهد المخطوطات العربية",
    "author": "معهد المخطوطات العربية",
@@ -28748,6 +29021,34 @@
    "title": "القانون في صناعة الطب ابن سينا]",
    "author": "Avicenna, 980-1037.",
    "year": "1811",
+   "reason": "a manuscript, not a print"
+  },
+  {
+   "id": "9404673.nlm.nih.gov",
+   "title": "Sharḥ Dīwān al-shudhūr",
+   "author": "Abū al-Qāsim Muḥammad ibn ʻAbd Allāh al-Anṣārī",
+   "year": "1712",
+   "reason": "a manuscript, not a print"
+  },
+  {
+   "id": "9404705.nlm.nih.gov",
+   "title": "Fawāʻid fī ʻilm al-firāsah wa-aḥwāl al-nās",
+   "author": "",
+   "year": "1848",
+   "reason": "a manuscript, not a print"
+  },
+  {
+   "id": "9404788.nlm.nih.gov",
+   "title": "Kitāb al-raḥmah fī al-ṭibb wa-al-ḥikmah",
+   "author": "Ṣubunrī, Mahdī ibn ʻAlī, -approximately 1412 or 1413",
+   "year": "1811",
+   "reason": "a manuscript, not a print"
+  },
+  {
+   "id": "9409141.nlm.nih.gov",
+   "title": "Kitāb al-siyāsah fī ʻilm al-farāsah wa-ashāīr al-khayl wa-amāīrhum",
+   "author": "",
+   "year": "1830",
    "reason": "a manuscript, not a print"
   },
   {
@@ -31068,6 +31369,13 @@
    "reason": "a manuscript, not a print"
   },
   {
+   "id": "McGillLibrary-rbsc_isl_dawabit_al_usul_folio_KCLQ381854-2059",
+   "title": "[Ḍawābiṭ al-uṣūl]",
+   "author": "Qazwīnī, Ibrāhīm ibn Muḥammad Bāqir,-1846",
+   "year": "1854",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia usul al-fiqh: Ibrahim ibn Muhammad Baqir al-Qazwini, Dawabit al-usul"
+  },
+  {
    "id": "McGillLibrary-rbsc_isl_durar-i-nazid_PJ7700F3Z631873-20566",
    "title": "Durar-i naz̤īd : Sharḥ-i Qaṣīdah-ʼi Farazdaq-i Tamīmī dar madḥ-i Imām-i humām Ḥaz̤rat Zayn al-ʻĀbidīn",
    "author": "Bilgrāmī, Jamīl Aḥmad",
@@ -31108,6 +31416,13 @@
    "author": "فيومي، احمد بن محمد،",
    "year": "1850",
    "reason": "its OCR reads Persian, Ottoman Turkish or Urdu words, not Arabic"
+  },
+  {
+   "id": "McGillLibrary-rbsc_isl_hadha_B753T8T3421850z-16695",
+   "title": "هاذا الكتاب شوارق الالهام لمولى الكرام فخر الفضلاء المحققين مولانا عبد الرزاق اللاهيجي في شرح تجريد الكلام",
+   "author": "لاهيجي، عبد الرزاق،",
+   "year": "1850",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia kalam: Abd al-Razzaq Lahiji, Shawariq al-ilham (on Tusi's Tajrid)"
   },
   {
    "id": "McGillLibrary-rbsc_isl_hadhihi-al-risalah_BP1662K491895-16664",
@@ -31178,6 +31493,13 @@
    "author": "Havas, Muḥammad Taqī K̲h̲ān, 1766-1834",
    "year": "1932",
    "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "McGillLibrary-rbsc_isl_lith_al_hikmah_al_mutaaliyah_folio_B753M83H561865-2171",
+   "title": "al-Ḥikmah al-mutaʻāliyah fī al-masāʼil al-rubūbīyah, al-musammá bi-al-Asfār al-arbaʻah v.1/2",
+   "author": "Ṣadr al-Dīn Shīrāzī, Muḥammad ibn Ibrāhīm,-1641",
+   "year": "1865",
+   "reason": "Mulla Sadra's al-Asfar: Shia theosophy"
   },
   {
    "id": "McGillLibrary-rbsc_isl_lith_hadha_huwa_al_kitab_al_musamma_B753M83M31896-4215",
@@ -31283,6 +31605,20 @@
    "author": "ʻAzīzī, ʻAlī ibn Aḥmad, -1659 or 1660",
    "year": "1861",
    "reason": "its OCR reads Persian, Ottoman Turkish or Urdu words, not Arabic"
+  },
+  {
+   "id": "McGillLibrary-rbsc_isl_tarikh-al-islah_BR305M6121878-v1-15740",
+   "title": "تاريخ الاصلاح في القرن السادس عشر",
+   "author": "Merle d'Aubigné, J. H. (Jean Henri), 1794-1872",
+   "year": "1878",
+   "reason": "Merle d'Aubigné's History of the Reformation: Christian church history"
+  },
+  {
+   "id": "McGillLibrary-rbsc_isl_tarikh-al-islah_BR305M6121878-v2-15741",
+   "title": "تاريخ الاصلاح في القرن السادس عشر",
+   "author": "Merle d'Aubigné, J. H. (Jean Henri), 1794-1872",
+   "year": "1878",
+   "reason": "Merle d'Aubigné's History of the Reformation: Christian church history"
   },
   {
    "id": "McGillLibrary-rbsc_isl_urshalim-al-jadi-dah_BT301R381251904-17690",
@@ -31789,6 +32125,27 @@
    "reason": "catalogued as Arabic and English: not wholly Arabic"
   },
   {
+   "id": "albunynalmarminb00salm",
+   "title": "Al-Bunyn al-mar min bayn jz al-fiqh al-man",
+   "author": "Salm, 'Al asan Khn",
+   "year": "1881",
+   "reason": "its text is Urdu, not Arabic"
+  },
+  {
+   "id": "aldnwaalislm00lksh",
+   "title": "Al-Dn wa-al-Islm",
+   "author": "l Kshif al-Ghi', Muammad al-usayn, 1877-1954",
+   "year": "1911",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia theology: Kashif al-Ghita', al-Din wa-al-Islam"
+  },
+  {
+   "id": "aldnwaalislm01lksh",
+   "title": "Al-Dn wa-al-Islm",
+   "author": "l Kshif al-Ghi', Muammad al-usayn, 1877-1954",
+   "year": "1911",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia theology: Kashif al-Ghita', al-Din wa-al-Islam"
+  },
+  {
    "id": "aldurari00isqa",
    "title": "al-Durar",
    "author": "Isq, Adb, 1856-1885",
@@ -31964,11 +32321,25 @@
    "reason": "no author named (a press or a body)"
   },
   {
+   "id": "alhudildnalm01balguoft",
+   "title": "al-Hudá ilá dn al-Muafá",
+   "author": "Balgh, Muammad Jawd, d. 1933",
+   "year": "1912",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia religious polemic: Muhammad Jawad al-Balaghi, al-Huda ila din al-Mustafa (vol. 1)"
+  },
+  {
    "id": "alhudildnalm02aydm",
    "title": "al-Hudá ilá dn al-Muafá",
    "author": "",
    "year": "1912",
    "reason": "no author named (a press or a body)"
+  },
+  {
+   "id": "alhudildnalm02balguoft",
+   "title": "al-Hudá ilá dn al-Muafá",
+   "author": "Balgh, Muammad Jawd, d. 1933",
+   "year": "1912",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia religious polemic: al-Balaghi, al-Huda ila din al-Mustafa (vol. 2)"
   },
   {
    "id": "alibffiqhallugha00ibnf",
@@ -32286,6 +32657,20 @@
    "reason": "catalogued as Arabic and French: not wholly Arabic"
   },
   {
+   "id": "alquranmaatafsir01zamauoft",
+   "title": "Al-Qur'an ma'a tafsir al-kashshaf 'an haqa'iq al-tanzil",
+   "author": "Zamakhshar, Mamd ibn Umar, 1075-1144",
+   "year": "1856",
+   "reason": "al-Zamakhshari's al-Kashshaf, a Mu'tazili tafsir"
+  },
+  {
+   "id": "alquranmaatafsir02zamauoft",
+   "title": "Al-Qur'an ma'a tafsir al-kashshaf 'an haqa'iq al-tanzil",
+   "author": "Zamakhshar, Mamd ibn Umar, 1075-1144",
+   "year": "1856",
+   "reason": "al-Zamakhshari's al-Kashshaf, a Mu'tazili tafsir"
+  },
+  {
    "id": "alqurn00",
    "title": "al-Qurān",
    "author": "",
@@ -32328,6 +32713,13 @@
    "reason": "a manuscript, not a print"
   },
   {
+   "id": "alsulkaldhahabya00ibna",
+   "title": "Al-Sulk al-dhahabyah",
+   "author": "Ibn al-Mufaal, Muammad ibn Ibrhm, 1613-1674",
+   "year": "1715",
+   "reason": "a manuscript, not a print"
+  },
+  {
    "id": "altarabischedii00geyegoog",
    "title": "Altarabische Diiamben",
    "author": "Rudolf Geyer",
@@ -32347,6 +32739,13 @@
    "author": "Ab Ilys, Ilys Dwd Kusbr",
    "year": "1913",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "alukmallimmindwn00bayr",
+   "title": "al-ukm al-lim min dwn al-taftsh al-rim",
+   "author": "",
+   "year": "1874",
+   "reason": "a Christian (Protestant) history of the Inquisition: a religious work of another faith"
   },
   {
    "id": "aluqdalluluyah04khazuoft",
@@ -32508,6 +32907,13 @@
    "author": "Al ibn 'Abd Allh ibn Ab Zar', al-Fs",
    "year": "1843",
    "reason": "catalogued as Arabic and Latin: not wholly Arabic"
+  },
+  {
+   "id": "anodetonight00gibr",
+   "title": "[An ode to the night]",
+   "author": "Gibran, Kahlil, 1883-1931",
+   "year": "1913",
+   "reason": "a magazine issue: its many writers are not named"
   },
   {
    "id": "anonymearabische00ahlw",
@@ -32846,6 +33252,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "asraralawliy00badr",
+   "title": "Asrar al-awliya'",
+   "author": "Badr al-Din Ishaq",
+   "year": "1876",
+   "reason": "Persian, not Arabic"
+  },
+  {
    "id": "assemblies00kasiuoft",
    "title": "Assemblies",
    "author": "Kasim ibn 'Ali, called al-Hariri",
@@ -32984,6 +33397,13 @@
    "author": "Dieterici, Friedrich. n 85279511",
    "year": "1892",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "b24857099",
+   "title": "Hermes Trismegistus An die menschliche Seele : arabisch und deutsch",
+   "author": "Fleischner, H. L. (Heinrich Leberecht), 1801-1888",
+   "year": "1870",
+   "reason": "a Christian ascetic treatise (Hermes)"
   },
   {
    "id": "b24872635_0001",
@@ -33707,6 +34127,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "bkratalsulaimni00sula",
+   "title": "[Bkrat al-sulaimniyat]",
+   "author": "Sulaimn, al-Adan",
+   "year": "1864",
+   "reason": "a convert's attack on the Nusayri religion, printed as Christian apologetics"
+  },
+  {
    "id": "bookofhebrewroot00marwuoft",
    "title": "The Book of Hebrew roots;",
    "author": "Marwn ibn Janh, Abu al-Wald, called Rabbi Jonah",
@@ -33985,6 +34412,13 @@
    "author": "Cherbonneau, A. (Auguste), 1813-1882. trl",
    "year": "1853",
    "reason": "catalogued as Arabic and French: not wholly Arabic"
+  },
+  {
+   "id": "bub_gb_N2UOAAAAQAAJ",
+   "title": "Corani textus arabicus",
+   "author": "Gustav Flügel",
+   "year": "1841",
+   "reason": "Flügel's Quran: an orientalist's print with its own verse numbers; the site's Quran is the authoritative mushaf"
   },
   {
    "id": "bub_gb_N50_AAAAYAAJ",
@@ -34267,6 +34701,13 @@
    "reason": "catalogued as Arabic and Spanish: not wholly Arabic"
   },
   {
+   "id": "carmendedivinasa0000abul",
+   "title": "القصيدة الحكمية",
+   "author": "Abulpharagio Gregorio Filio Haronis Bar-Hebraeo",
+   "year": "1880",
+   "reason": "Bar Hebraeus's poem on divine wisdom: Christian religious work"
+  },
+  {
    "id": "catalogodecodici00asse",
    "title": "Catalogo de' codici manoscritti orientali della Biblioteca Naniana",
    "author": "Assemani, Simone, 1752-1821",
@@ -34405,6 +34846,13 @@
    "author": "Duensing, Hugo",
    "year": "1906",
    "reason": "catalogued as Arabic and German: not wholly Arabic"
+  },
+  {
+   "id": "chroniconorienta01butr",
+   "title": "... Chronicon orientale",
+   "author": "Butrus ibn al-Rhib, fl. 1259-1270",
+   "year": "1903",
+   "reason": "Ibn al-Rahib's Coptic chronicle of the patriarchs and church councils: a religious work of another faith"
   },
   {
    "id": "chroniconsamarit00josh",
@@ -34580,6 +35028,13 @@
    "author": "Martyn, Henry, 1781-1812",
    "year": "1824",
    "reason": "catalogued as Arabic and English, Persian: not wholly Arabic"
+  },
+  {
+   "id": "coranitextusar00fl",
+   "title": "Corani textus arabicus ad fidem librorum manu scriptorum et impressorum",
+   "author": "Flügel, Gustav, 1802-1870",
+   "year": "1858",
+   "reason": "Flügel's Quran: an orientalist's print with its own verse numbers; the site's Quran is the authoritative mushaf"
   },
   {
    "id": "corpusiurisabes00bachgoog",
@@ -35296,6 +35751,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "diwanfar00fartuoft",
+   "title": "Dwn",
+   "author": "Fart, Jarmns, Abp., 1670-1732",
+   "year": "1866",
+   "reason": "Germanos Farhat's diwan: Christian hymns"
+  },
+  {
    "id": "diwanibnalabdalb00arafuoft",
    "title": "Diwan ibn al-'Abd al-Bakri",
    "author": "arafah ibn al-Abd",
@@ -35448,6 +35910,13 @@
    "author": "ذو الرمة، غيلان بن عقبة",
    "year": "1919",
    "reason": "a second copy of AAlexandrina-080217 (another library's scan of the same printing)"
+  },
+  {
+   "id": "ecoledenisibeson0000adda",
+   "title": "مدرسة نصيبين الشهيرة: نبذة تاريخية في اصلها و قوانينها و في العلماء الذين اشتهروا فيها",
+   "author": "ادّي شير",
+   "year": "1905",
+   "reason": "religious work outside the Sunni tradition: Church history: Addai Scher (Chaldean archbishop) on the Nestorian theological School of Nisibis, its canons and churchmen"
   },
   {
    "id": "eintrkischarabi00houtgoog",
@@ -36304,6 +36773,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "hdhkitbaltaajjub00karj",
+   "title": "Hdh kitb al-taajjub",
+   "author": "Karjik, Muammad ibn Al, d. 1057",
+   "year": "1904",
+   "reason": "al-Karajaki's Kitab al-Ta'ajjub: Shia theology"
+  },
+  {
    "id": "hdhkitbmajmminmu00jazauoft",
    "title": "Hdh kitb majm min muhimmt al-mutn al-mustamalah min ghlib khaw al-funn",
    "author": "Jazamw, Ysuf li Muammad",
@@ -36554,6 +37030,13 @@
    "author": "سويريوس يعقوب توما",
    "year": "1953",
    "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+  },
+  {
+   "id": "hmltshak00shakuoft",
+   "title": "Hamlet",
+   "author": "Shakespeare, William, 1564-1616",
+   "year": "1908",
+   "reason": "Hamlet in Ottoman Turkish, not Arabic"
   },
   {
    "id": "hymnbookusedinch00beyr",
@@ -36899,6 +37382,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "kitabalahdaljadi00unse",
+   "title": "Kitāb al-ʻahd al-jadīd li-rabbinā wa-muḳhalliṣinā Yasūʻa al-Masīḥ",
+   "author": "",
+   "year": "1873",
+   "reason": "religious work outside the Sunni tradition: Christian scripture: the New Testament (American Bible Society, Beirut)"
+  },
+  {
    "id": "kitabalahdaljadi00unse_0",
    "title": "كتاب العهد الجديد : يعني انجيل المقدس لربنا يسوع المسيح",
    "author": "",
@@ -37109,6 +37599,13 @@
    "reason": "religious work outside the Sunni tradition"
   },
   {
+   "id": "kitbalamntwaali00landgoog",
+   "title": "Kitāb al-amānāt wa-al-iʻtiqādāt",
+   "author": "Saʻadia ben Joseph , Samuel Landauer",
+   "year": "1880",
+   "reason": "religious work outside the Sunni tradition: Jewish theology: Saadia Gaon, Kitab al-amanat wa-al-i'tiqadat"
+  },
+  {
    "id": "kitbalansbreprod00samnuoft",
    "title": "The Kitb al-Ansb; reproduced in facsimile from the manuscript in the British Museum Add. 23,355",
    "author": "Samn, Abd al-Karm ibn Muammad, 1113-1166",
@@ -37163,6 +37660,13 @@
    "author": "Ibn amzah, Ibrhm ibn Muammad",
    "year": "1911",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "kitbalfaryi00illa",
+   "title": "Kitb al-Faryi",
+   "author": "ill al-Muaqqiq al-Awwal, Jafar ibn al-asan, 1205 or 6-1277 or 8",
+   "year": "1821",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia fiqh: al-Muhaqqiq al-Hilli"
   },
   {
    "id": "kitbaliralghirrd00antn",
@@ -37781,6 +38285,13 @@
    "reason": "no author named (a press or a body)"
   },
   {
+   "id": "ldpd_19806783_000",
+   "title": "حكم النبي محمد للفيلسوف تولستوي : وشيء عن الاسلام واوربا",
+   "author": "Толстой, Лев",
+   "year": "1912",
+   "reason": "Tolstoy's selection of the Prophet's sayings: a religious book by a non-Muslim, with sayings taken without their chains"
+  },
+  {
    "id": "ldpd_19806784_000",
    "title": "مفاخر الأجيال في سير أعاظم الرجال : مجموعة تاريخية تقوي العواطف االوطنية والقومية وتحيي الشعور والوجدان وتعلم الحكمة والسداد في الرأي والمحافظة على المبدأ وتهدي الضال لأقوم طريق وتمثل التضحية في سبيل الجنس البشري والقدوة الصالحة وفصل الخطاب وهي المربية والمهذبة والطبيب الذي استكشف الداء فوصف الدواء!!",
    "author": "وليلي، إبراهيم مصطفى",
@@ -38145,6 +38656,13 @@
    "reason": "catalogued as Arabic and French: not wholly Arabic"
   },
   {
+   "id": "lesoeuvresarabes00theo",
+   "title": "[Les oeuvres arabes (texte arabe]",
+   "author": "Theodoros, Ab urrah, Bp. of Harrn, 740-820 ca",
+   "year": "1904",
+   "reason": "religious work outside the Sunni tradition: Christian theology: Theodore Abu Qurrah, Melkite bishop of Harran"
+  },
+  {
    "id": "lesprairiesdor01masduoft",
    "title": "Les prairies d'or",
    "author": "Masd, d. 956?",
@@ -38234,6 +38752,13 @@
    "author": "Langlois, Victor, 1829-1869",
    "year": "1863",
    "reason": "catalogued as Arabic and arm, French, Italian, Latin, Syriac: not wholly Arabic"
+  },
+  {
+   "id": "letterapastoral00abukgoog",
+   "title": "Lettera pastorale: nella quale confuta gli errori sparsi in una lettera che ...",
+   "author": "Pietro Abukaram",
+   "year": "1830",
+   "reason": "religious work outside the Sunni tradition: Christian pastoral letter by a bishop (Pietro Abukaram) refuting doctrinal errors"
   },
   {
    "id": "letterswrittenb00margoog",
@@ -38495,6 +39020,13 @@
    "reason": "a European-language book: its catalogue title is European and its OCR holds few Arabic words"
   },
   {
+   "id": "maftalul00abab",
+   "title": "Maft al-ul",
+   "author": "abab, Muammad ibn Al, fl. 1814",
+   "year": "1870",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia usul al-fiqh: Muhammad ibn Ali Tabataba'i, Mafatih al-usul"
+  },
+  {
    "id": "mahomedanlawrel00ysgoog",
    "title": "Mahomedan law relating to marriage, dower, divorce, legitimacy and guardianship of minors, according to the Soonnees",
    "author": "Muḥammad Yūsuf",
@@ -38691,6 +39223,13 @@
    "reason": "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"
   },
   {
+   "id": "mirf1288binikiy00pari",
+   "title": "Miṣr fī 1288 [bin ikiyüz seksen sekiz]",
+   "author": "",
+   "year": "1871",
+   "reason": "Ottoman Turkish, not Arabic"
+  },
+  {
    "id": "mirtazzamnah4900ysuf",
    "title": "Mir't az-Zamân (A.H. 495-654), a facsimile reproduction of manuscript No. 136 of the Landberg Collection of Arabic manuscripts belonging to Yale University;",
    "author": "Ysuf ibn iz-Ughli, called Sib bn al-Jauz, 1186-1257",
@@ -38850,6 +39389,13 @@
    "author": "مصر",
    "year": "1896",
    "reason": "no author named (a press or a body)"
+  },
+  {
+   "id": "munytalmurdfbdal00shah",
+   "title": "Munyt al-Murd f bd al-Mufd wa-al-Mustafd",
+   "author": "Shahd al-Thn, Zayn al-Dn ibn Al, 1506-1559",
+   "year": "1889",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia religious work: al-Shahid al-Thani, Munyat al-murid"
   },
   {
    "id": "muribalkfyah00zayn",
@@ -39538,6 +40084,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "rawtaljannt00khuw",
+   "title": "Rawt al-jannt",
+   "author": "Khuwansr, Muammad Bqir ibn Zayn al-bidn, 1811-1895",
+   "year": "1890",
+   "reason": "Khwansari's Rawdat al-Jannat: lives of Shia scholars"
+  },
+  {
    "id": "rbms_ms-54_koran_1893",
    "title": "[Qur'an] : manuscript, 1893.",
    "author": "",
@@ -39881,6 +40434,13 @@
    "reason": "a manuscript, not a print"
   },
   {
+   "id": "sharayaoolislam00goog",
+   "title": "The Sharaya ool Islam; a treatise \"on lawful and forbidden things,\"",
+   "author": "محقق الحلي، جعفر بن الحسن",
+   "year": "1839",
+   "reason": "religious work outside the Sunni tradition: Twelver Shia fiqh: al-Muhaqqiq al-Hilli, Shara'i al-Islam"
+  },
+  {
    "id": "sharfarisirjyah00jurjuoft",
    "title": "Shar Fari Sirjyah",
    "author": "Jurjn, Al ibn Muammad, al-Sayyid al-Sharf, 1340-1413",
@@ -40173,6 +40733,13 @@
    "author": "Ibn Khallikān, 1211-1282",
    "year": "1809",
    "reason": "catalogued as Arabic and Latin: not wholly Arabic"
+  },
+  {
+   "id": "specimentheolog00unkngoog",
+   "title": "Specimen theologicum: continens Geneseos libri capita triginta quatuor prior ...",
+   "author": "",
+   "year": "1851",
+   "reason": "religious work outside the Sunni tradition: Jewish/Christian scripture: Arabic text of Genesis"
   },
   {
    "id": "sprogligeoghisto00buhl",
@@ -40691,6 +41258,13 @@
    "author": "Fard, Muammad",
    "year": "1912",
    "reason": "author's death year not found"
+  },
+  {
+   "id": "trkhalfid00edwa",
+   "title": "Trkh al-fid",
+   "author": "Edwards, Jonathan, 1703-1758",
+   "year": "1868",
+   "reason": "Jonathan Edwards's History of Redemption: Christian theology"
   },
   {
    "id": "trkhalrmnyyn00rdnauoft",
@@ -41351,6 +41925,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "unset0000unse_e8y9",
+   "title": "كتاب القصارى والأمة السريانية",
+   "author": "اقليميس يوسف داود",
+   "year": "1887",
+   "reason": "a Syriac Catholic archbishop's history of the Syriac church"
+  },
+  {
    "id": "unset0000unse_f0u7",
    "title": "سيرة مار افرام السرياني ملفان الكنيسة الجامعة (٣٠٠ - ٣٧٣)",
    "author": "الخوري اسحق ارملة السرياني",
@@ -41498,11 +42079,25 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "unset0000unse_o2d3",
+   "title": "كتاب القصارى والأمة السريانية",
+   "author": "اقليميس يوسف داود",
+   "year": "1887",
+   "reason": "a Syriac Catholic archbishop's history of the Syriac church"
+  },
+  {
    "id": "unset0000unse_o3x1",
    "title": "كتاب الخطب الباهرة و المواعظ الزاجرة [المجلد الأول]",
    "author": "الباتري بولس سنيري اليسوعي",
    "year": "1881",
    "reason": "religious work outside the Sunni tradition"
+  },
+  {
+   "id": "unset0000unse_o5u5",
+   "title": "نبذة في ترجمة وتآليف غريغوريوس ابي الفرج المعروف بابن العبري",
+   "author": "الاب لويس شيخو",
+   "year": "1898",
+   "reason": "Cheikho's life of Bar Hebraeus, a churchman"
   },
   {
    "id": "unset0000unse_o6d4",
@@ -42044,6 +42639,13 @@
    "reason": "a European-language book: its catalogue title is European and its OCR holds few Arabic words"
   },
   {
+   "id": "ziydatalmn00muam",
+   "title": "Ziydat al-mn",
+   "author": "Muammad iddq asan, Nawab of Bhopal, 1832-1890",
+   "year": "1884",
+   "reason": "its text is Urdu, not Arabic"
+  },
+  {
    "id": "zoubdatkachfelm00algoog",
    "title": "Zoubdat kachf el-mamâlik: tableau politique et administratif de l'Égypte",
    "author": "Khalīl Ibn Shāhīn , Ghars al-Dīn Khalīl ibn Shāhīn al-Ẓāhirī",
@@ -42063,6 +42665,258 @@
    "author": "Maimn ibn ais, called al-A'sha, d. ca. 629",
    "year": "1905",
    "reason": "catalogued as Arabic and German: not wholly Arabic"
+  },
+  {
+   "id": "in.ernet.dli.2015.286390",
+   "title": "الاشارات والتنبيهات",
+   "author": "ابن سينا",
+   "year": "1952",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.322658",
+   "title": "نفح الطيب من غصن الأندلس الرطيب، وذكر وزيرها لسان الدين بن الخطيب",
+   "author": "المققري",
+   "year": "1884",
+   "reason": "a second copy of 101159023X1.nlm.nih.gov (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.322668",
+   "title": "نفح الطيب من غصن الأندلس الرطيب، وذكر وزيرها لسان الدين بن الخطيب",
+   "author": "المققري",
+   "year": "1884",
+   "reason": "a second copy of 101159023X3.nlm.nih.gov (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.322673",
+   "title": "نفح الطيب من غصن الأندلس الرطيب، وذكر وزيرها لسان الدين بن الخطيب",
+   "author": "المققري",
+   "year": "1884",
+   "reason": "a second copy of 101159023X3.nlm.nih.gov (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.322801",
+   "title": "الإعجاز والإيجاز",
+   "author": "الثعالبي",
+   "year": "1897",
+   "reason": "a second copy of AAlexandrina-161332 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.323311",
+   "title": "تاريخ التمدن الإسلامي (الجزء الأول)",
+   "author": "جُرجي زيدان",
+   "year": "1902",
+   "reason": "a second copy of AAlexandrina-140903 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.323450",
+   "title": "نزهة الأنام في محاسن الشام‏ - الجزء1",
+   "author": "عبد الله بن محمد البدري",
+   "year": "1922",
+   "reason": "a second copy of AAlexandrina-224214 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.324017",
+   "title": "الفصل في الملل والأهواء والنحل",
+   "author": "ابن حزم",
+   "year": "1899",
+   "reason": "a second copy of kitabalfaslfialm01ibnhuoft (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.361173",
+   "title": "ملحة الإعراب",
+   "author": "القاسم بن علي الحريري",
+   "year": "1907",
+   "reason": "a second copy of AAlexandrina-161374 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.361176",
+   "title": "معالم السنن، وهو شرح سنن أبي داود",
+   "author": "أبو سليمان حمد بن محمد بن إبراهيم بن الخطاب البستي المعروف بالخطابي",
+   "year": "1952",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.361211",
+   "title": "اختلاف أبي حنيفة و ابن أبي ليلى",
+   "author": "أبو يوسف",
+   "year": "1942",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.361336",
+   "title": "نفح الطيب من غصن الأندلس الرطيب، وذكر وزيرها لسان الدين بن الخطيب",
+   "author": "المققري",
+   "year": "1884",
+   "reason": "a second copy of 101159023X1.nlm.nih.gov (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.361337",
+   "title": "آثار البلاد وأخبار العباد",
+   "author": "زكريا بن محمد بن محمود القزويني",
+   "year": "1848",
+   "reason": "a second copy of AAlexandrina-160764 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.362187",
+   "title": "قلائد العقيان",
+   "author": "الفتح بن خاقان بن أحمد بن غرطوج",
+   "year": "1866",
+   "reason": "a second copy of AAlexandrina-146410 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.362242",
+   "title": "تفسير الطبري = جامع البيان عن تأويل آي القرآن",
+   "author": "الطبري",
+   "year": "1910",
+   "reason": "no OCR text on archive.org to check its language"
+  },
+  {
+   "id": "in.ernet.dli.2015.431269",
+   "title": "الجرح والتعديل",
+   "author": "ابن أبي حاتم الرازي",
+   "year": "1941",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.431779",
+   "title": "الإدارة الإسلامية في عز العرب",
+   "author": "محمد كرد علي",
+   "year": "1934",
+   "reason": "printed after 1930, and the author died 1372 AH: such a print is taken only when everyone with rights in it died by 1364 AH (1945)"
+  },
+  {
+   "id": "in.ernet.dli.2015.431981",
+   "title": "كنز العمال",
+   "author": "المتقي الهندي",
+   "year": "1945",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.432014",
+   "title": "كنز العمال",
+   "author": "المتقي الهندي",
+   "year": "1945",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.432190",
+   "title": "كنز العمال",
+   "author": "المتقي الهندي",
+   "year": "1945",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.432321",
+   "title": "القاموس المحيط",
+   "author": "مجد الدين الفيروزابادي",
+   "year": "1933",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.432351",
+   "title": "الإدارة الإسلامية في عز العرب",
+   "author": "محمد كرد علي",
+   "year": "1934",
+   "reason": "printed after 1930, and the author died 1372 AH: such a print is taken only when everyone with rights in it died by 1364 AH (1945)"
+  },
+  {
+   "id": "in.ernet.dli.2015.432353",
+   "title": "إعجاز القرآن",
+   "author": "الباقلاني",
+   "year": "1930",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.432410",
+   "title": "Mukhtasar",
+   "author": "أبو جعفر الطحاوي",
+   "year": "1951",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.432489",
+   "title": "كنز العمال",
+   "author": "المتقي الهندي",
+   "year": "1945",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.488510",
+   "title": "أبطال مصر",
+   "author": "محمد السباعي",
+   "year": "1922",
+   "reason": "a second copy of AAlexandrina-033448 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488574",
+   "title": "تاريخ التمدن الإسلامي (الجزء الأول)",
+   "author": "جُرجي زيدان",
+   "year": "1921",
+   "reason": "a second copy of AAlexandrina-145548 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488614",
+   "title": "تاريخ مصر الحديث: من الفتح الإسلامي إلى الآن مع فذلكة في تاريخ مصر القديم",
+   "author": "جُرجي زيدان",
+   "year": "1889",
+   "reason": "a second copy of AAlexandrina-028557 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488738",
+   "title": "الصحائف السود",
+   "author": "ولي الدين يكن",
+   "year": "1910",
+   "reason": "a second copy of AAlexandrina-027891 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488756",
+   "title": "رسائل الأحزان: في فلسفة الجمال والحب",
+   "author": "مصطفى صادق الرافعي",
+   "year": "1924",
+   "reason": "a second copy of AAlexandrina-028013 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488759",
+   "title": "طوق الحمامة في الألفة والألاف",
+   "author": "ابن حزم",
+   "year": "1930",
+   "reason": "a second copy of AAlexandrina-144708 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488772",
+   "title": "تاريخ سني ملوك الأرض والأنبياء عليهم الصلاة والسلام",
+   "author": "همزة الاصفهاني",
+   "year": "1951",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
+  },
+  {
+   "id": "in.ernet.dli.2015.488812",
+   "title": "عصر المأمون",
+   "author": "أحمد فريد رفاعي",
+   "year": "1927",
+   "reason": "a second copy of AAlexandrina-096482 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488870",
+   "title": "أحمد بن طولون",
+   "author": "جُرجي زيدان",
+   "year": "1931",
+   "reason": "a second copy of AAlexandrina-027933 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488906",
+   "title": "لعب العرب",
+   "author": "أحمد تيمور باشا",
+   "year": "1948",
+   "reason": "a second copy of AAlexandrina-028062 (another library's scan of the same printing)"
+  },
+  {
+   "id": "in.ernet.dli.2015.488933",
+   "title": "كتاب الأوراق",
+   "author": "الصولي",
+   "year": "1936",
+   "reason": "printed after 1930, of an author of the past: the edition's editor is not named, and may hold rights in it"
   }
  ]
 }

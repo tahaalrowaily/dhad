@@ -14,8 +14,8 @@ How a book gets here:
    the name, with birth and death years → `authors.json`.
 3. `node tools/scan-select.ts` applies the site's rules (CHARTER.md) → `items.json` (taken) and `left-out.json`
    (each book not taken, and why):
-   - religious works only from the Sunni tradition (scripture, liturgy and doctrine of other faiths and schools are
-     left out, and so are works held in Shia scripture even when read as literature, such as Nahj al-Balagha and
+   - religious works only from the Sunni tradition, by Muslims (scripture, liturgy, doctrine and church history of other
+     faiths and schools are left out, and so are works held in Shia scripture even when read as literature, such as Nahj al-Balagha and
      al-Murtada's Amali, by the owner's decision of 2026-11-30; literature, history, language and science stay);
    - every author died by 1375 AH: when any person of the author's name on Wikidata who could have written the book
      died later, or none has a known death year, the book is held. A book printed by 1885 needs no check.
@@ -26,6 +26,9 @@ How a book gets here:
      and in the US too, since the Arab countries' life + 50 had run out before 1996. For an author of the past
      (died before 1300 AH) that means the edition's editor or translator too: the Bibliotheca Alexandrina's
      records never name them, so those books are held; a library record that names them with dates can pass.
+   The Digital Library of India's scans (romanized records only) come in through `tools/scan-dli.ts`: a scan is taken
+   only as a print of exactly one OpenITI work the rules allow, which gives its Arabic title, author and death year.
+   `titles.json` gives the Arabic title (`titles`) and author (`authors`) of every scan catalogued in Latin letters.
 4. `node tools/scan-tasks.ts --out <dir>` writes the SQL: the books (`scan_items`) and one task per page. Load it with
    `node tools/d1-import.ts <dir>/scan-items.sql <dir>/scans-*.sql`, in chunks so the site keeps answering.
 5. `node tools/scan-titles.ts` (run daily by the daily-export workflow) writes the titles two owners copied from title

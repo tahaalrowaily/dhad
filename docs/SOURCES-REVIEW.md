@@ -211,6 +211,36 @@ Shelves, split from the catch-all (`tools/scan-genre.ts`, all 2,836): history 32
 238, fiqh 215, hadith 192, creed 169, biography 141, quran 101, dictionary 90, travel 88, periodicals 86, society 68,
 encyclopedias and essays 61, philosophy 60, medicine 54, math and astronomy 39, science 27, law 21, other 296.
 
+## The Digital Library of India, Arabic titles, and the religion check (2026-12-11)
+
+**Digital Library of India** (archive.org, `in.ernet.dli.2015.*`): its records give a romanized title and author
+only, often misspelt, so `tools/scan-dli.ts` takes a scan only when it is a print of exactly one OpenITI work the
+site's rules allow: title and author compared as consonant skeletons (titles such as «الشيخ» and common names left
+out, a short name needing the whole title, an English title meaning a translation or a book about the work). The work
+gives the Arabic title, the author's death year, the shelf and the religion rule. 203 matched; **167 taken, 62,986
+pages** (the rest second copies of prints already here, or later editions whose editor is not named).
+
+**Arabic titles:** every scan catalogued in Latin letters (742) got its Arabic title and author, from the
+romanization or, where that was unclear, from the title page itself (Toronto's scans often run back to front, so
+the title page is near the end); `data/scans/titles.json` holds both (`titles`, `authors`). Typed books whose
+OpenITI record has Latin letters only take theirs from `data/citation/titles-ar.json`. The site now shows no title
+or author in Latin letters.
+
+**Religion:** religious works only by Sunni Muslims; secular works by anyone stay. Read while finding the titles,
+and by the owner's decision of 2026-12-10 ("don't include non Muslim books for religion"), these left: Christian
+scripture, theology, hymns and church history (the New Testament, the Samaritan Genesis, Theodore Abu Qurra,
+Germanos Farhat's hymns, Ibn al-Rahib, Jonathan Edwards, Merle d'Aubigné's Reformation, a Protestant Inquisition
+history, a bishop's pastoral letter), Shia fiqh, legal theory and theology (al-Muhaqqiq al-Hilli, Mafatih and
+Dawabit al-Usul, Mulla Sadra's Asfar, al-Balaghi, Kashif al-Ghita, al-Karajaki, al-Shahid al-Thani, Rawdat al-Jannat),
+Tolstoy's selection of the Prophet's sayings (sayings without chains, chosen by a non-Muslim), and Flügel's Quran
+prints (an orientalist's edition with its own verse numbers; the site's Quran is the authoritative mushaf). Not
+Arabic or not a print: Ottoman Turkish (Hamlet, Misr fi sana 1288), Persian, Urdu-text prints from Bhopal and
+Agra, four manuscripts. 72 scans in all this week (`held-out.json` says why for each); 44 typed books.
+
+Now **2,931 prints, 1,084,876 pages**: history 405, poetry 292, language 282, adab 266, fiqh 229, hadith 191, creed
+165, biography 145, quran 126, dictionary 100, travel 93, periodicals 87, society 71, philosophy 62, encyclopedias
+62, medicine 52, math and astronomy 38, science 23, law 22, other 220.
+
 ## Prose books
 
 36 of 37 name an edition. A few have a better critical edition in OpenITI, with the same work and a more trusted

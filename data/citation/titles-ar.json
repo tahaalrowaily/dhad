@@ -1,0 +1,223 @@
+{
+ "about": "By hand, for OpenITI books (tools/openiti-select.ts reads this): Arabic titles and authors where the catalogue has them only in Latin letters (from the book's own heading or header where it has one, else the work's usual Arabic name); a shelf where the tags mislead (genre); books left out after the religion check of 2026-12-10 (out).",
+ "books": {
+  "0204Shafici.Risala": {
+   "title": "الرسالة"
+  },
+  "0218HajjajIbnYusufIbnMatar.Majisti": {
+   "title": "المجسطي",
+   "author": "الحجاج بن يوسف بن مطر"
+  },
+  "0243YuhannaIbnMasawayh.NawadirTibbiyya": {
+   "title": "النوادر الطبية",
+   "author": "يوحنا بن ماسويه"
+  },
+  "0255Jahiz.MiatKalima": {
+   "title": "مائة كلمة من كلام أمير المؤمنين علي بن أبي طالب"
+  },
+  "0256IbnIshaqKindi.QuwaAdwiyaMurakkaba": {
+   "title": "رسالة في معرفة قوى الأدوية المركبة",
+   "author": "يعقوب بن إسحاق الكندي"
+  },
+  "0273AbuMacsharBalkhi.MilalWaDuwal": {
+   "title": "كتاب الملل والدول"
+  },
+  "0273AbuMacsharBalkhi.MudkhalKabir": {
+   "title": "كتاب المدخل الكبير إلى علم أحكام النجوم"
+  },
+  "0288ThabitIbnQurra.TashilMajisti": {
+   "title": "تسهيل المجسطي"
+  },
+  "0340IbnDaya.TafsirKitabThamara": {
+   "title": "تفسير كتاب الثمرة",
+   "author": "أحمد بن يوسف ابن الداية"
+  },
+  "0398MaslamaMajriti.FaslLaysaMinKitab": {
+   "title": "فصل ليس من الكتاب من كلام مسلمة بن أحمد"
+  },
+  "0398MaslamaMajriti.TacliqCalaBatlamiyusFiTastih": {
+   "title": "تعاليق مسلمة بن أحمد على كتاب بطلميوس في تسطيح بسيط الكرة"
+  },
+  "0400Anonymous.AlladhiFarisWaRajil": {
+   "title": "قطعة من تاريخ مجهول العنوان"
+  },
+  "0400Anonymous.SayadcufAlanManFihi": {
+   "title": "قطعة أخرى من تاريخ مجهول العنوان"
+  },
+  "0421Miskawayh.HawamilWaShawamil": {
+   "title": "الهوامل والشوامل"
+  },
+  "0428IbnSina.Najat": {
+   "title": "النجاة"
+  },
+  "0428IbnSina.ShifaMadkhal": {
+   "title": "الشفاء: المدخل"
+  },
+  "0454Qudaci.DusturMacalim": {
+   "title": "دستور معالم الحكم ومأثور مكارم الشيم"
+  },
+  "0454Qudaci.Shihab": {
+   "title": "كتاب الشهاب في الأمثال والمواعظ والآداب"
+  },
+  "0460IbnButlan.DacwatAtibba": {
+   "title": "دعوة الأطباء"
+  },
+  "0500Anonymous.KitabMajall": {
+   "title": "كتاب المجال"
+  },
+  "0629CabdLatifBaghdadi.IfadaWaIctibar": {
+   "title": "كتاب الإفادة والاعتبار في الأمور المشاهدة والحوادث المعاينة بأرض مصر",
+   "author": "عبد اللطيف البغدادي"
+  },
+  "0650JamalDinJawbari.MukhtarFiKashfAsrar": {
+   "title": "كتاب المختار في كشف الأسرار"
+  },
+  "0672NasirDinTusi.TahrirMajisti": {
+   "title": "تحرير المجسطي"
+  },
+  "0676Nawawi.TahdhibAsma": {
+   "title": "تهذيب الأسماء واللغات"
+  },
+  "0692IbnCabdZahir.AltafKhafiyya": {
+   "title": "الألطاف الخفية من السيرة الشريفة السلطانية الملكية الأشرفية"
+  },
+  "0725BaybarsMansuri.MawacizAbrar": {
+   "title": "مواعظ الأبرار"
+  },
+  "0732AbuFida.TibrMasbuk": {
+   "title": "التبر المسبوك في تواريخ الملوك",
+   "author": "أبو الفداء"
+  },
+  "0735DawudIbnMakhila.CuyunHaqaiq": {
+   "title": "عيون الحقائق"
+  },
+  "0749IbnAkfaniSinjari.WasayaMulukiyya": {
+   "title": "الوصايا الملوكية"
+  },
+  "0832TaqiFasi.Muqnic": {
+   "title": "المقنع من أخبار الملوك والخلفاء وولاة مكة الشرفاء"
+  },
+  "0832TaqiFasi.ZuhurMuqtatafa": {
+   "title": "الزهور المقتطفة من تاريخ مكة المشرفة"
+  },
+  "0833Shaybi.Sharaf": {
+   "title": "الشرف الأعلى في ذكر قبور المعلى",
+   "author": "جمال الدين الشيبي"
+  },
+  "0841IbnNahid.SiraShaykhiya": {
+   "title": "السيرة الشيخية",
+   "author": "ابن ناهض"
+  },
+  "0852IbnHajarCasqalani.Badhl": {
+   "title": "بذل الماعون في فضل الطاعون"
+  },
+  "0852IbnHajarCasqalani.DhaylDurar": {
+   "title": "ذيل الدرر الكامنة في أعيان المائة التاسعة"
+  },
+  "0852IbnHajarCasqalani.Diwan": {
+   "title": "ديوان ابن حجر العسقلاني"
+  },
+  "0855BadrDinCayni.SayfMuhannad": {
+   "title": "السيف المهند في سيرة الملك المؤيد"
+  },
+  "0855BadrDinCayni.RawdZahir": {
+   "title": "الروض الزاهر في سيرة الملك الظاهر"
+  },
+  "0872Zahiri.ZubdatKashf": {
+   "title": "زبدة كشف الممالك وبيان الطرق والمسالك",
+   "author": "خليل بن شاهين الظاهري"
+  },
+  "0875Husayni.RawdMugharras": {
+   "title": "الروض المغرس في فضائل البيت المقدس",
+   "author": "تاج الدين الحسيني"
+  },
+  "0885IbnFahd.DurrKamin": {
+   "title": "الدر الكمين بذيل العقد الثمين في تاريخ البلد الأمين"
+  },
+  "0885BurhanDinBiqaci.IzharCasr": {
+   "title": "إظهار العصر لأسرار أهل العصر"
+  },
+  "0885IbnFahd.MucjamShuyukh": {
+   "title": "معجم الشيوخ",
+   "author": "عمر بن فهد"
+  },
+  "0885BurhanDinBiqaci.CunwanZaman": {
+   "title": "عنوان الزمان في تراجم الشيوخ والأقران"
+  },
+  "1000Anonymous.MiatLaylaWaLayla": {
+   "title": "كتاب مائة ليلة وليلة"
+  },
+  "1100IbnMahfuzSanhuri.MudhikDhawiDhawq": {
+   "title": "مضحك ذوي الذوق"
+  },
+  "1111MuhammadAminMuhibbi.KhulasatAthar": {
+   "title": "خلاصة الأثر في أعيان القرن الحادي عشر",
+   "author": "محمد أمين المحبي"
+  },
+  "1200HannaDiyab.Siyaha": {
+   "title": "كتاب السياحة"
+  },
+  "1275SalahDinArai.TarjamaZahira": {
+   "title": "الترجمة الزاهرة لفرقة بهرة الباهرة",
+   "author": "مؤلف مجهول"
+  },
+  "1306YusufBeyKaram.ZajaliyyatDawudBasha": {
+   "title": "زجلية يوسف بك كرم وداود باشا",
+   "author": "يوسف بك كرم"
+  },
+  "1357IstifanThani.ZajaliyyatHarb": {
+   "title": "زجلية الحرب العالمية الأولى",
+   "author": "إسطفان الثاني"
+  },
+  "0325Anonymous.MaqalatAfrudisiFiAshyaCammiyya": {
+   "author": "الإسكندر الأفروديسي"
+  },
+  "0325Anonymous.MaqalatAfrudisiFiHiss": {
+   "author": "الإسكندر الأفروديسي"
+  },
+  "0325Anonymous.MaqalatAfrudisiFiNushu": {
+   "author": "الإسكندر الأفروديسي"
+  },
+  "0350Anonymous.AristutalisFiNafs": {
+   "author": "أرسطوطاليس"
+  },
+  "0350Anonymous.AristutalisFiRuya": {
+   "author": "أرسطوطاليس"
+  },
+  "1342MahmudShukriAlusi.MukhtasarTuhfaIthnaCashariyya": {
+   "author": "محمود شكري الآلوسي"
+  },
+  "1346LuisShikhuYasuci.ShucaraNasraniyya": {
+   "author": "لويس شيخو"
+  },
+  "1346LuisShikhuYasuci.Nasraniyya": {
+   "out": "religious work of another faith: Cheikho's history of Christianity among the pre-Islamic Arabs"
+  },
+  "0745MuayyadYahyaIbnHamzaCalawi.AtwaqHamama": {
+   "out": "religious work by an author of another school: a Zaydi imam's creed"
+  },
+  "0957MuhammadIbnYahyaBahranZaydi.KafilBiNaylSul": {
+   "out": "religious work by an author of another school: Zaydi legal theory"
+  },
+  "0840IbnCabdAllahJundariImamMurtada.TabaqatMuctazila": {
+   "out": "religious work by an author of another school: a Zaydi imam's lives of the Mu'tazila"
+  },
+  "0683IbnMansurIbnKammuna.JadidFiHikma": {
+   "genre": "philosophy"
+  },
+  "0200YahyaIbnBitriq.Thulujiya": {
+   "genre": "philosophy"
+  },
+  "0298IshaqIbnHunayn.TafsirNiqulawusFiNabat": {
+   "genre": "science"
+  },
+  "0870Jazuli.DalailKhayrat": {
+   "title": "دلائل الخيرات وشوارق الأنوار في ذكر الصلاة على النبي المختار",
+   "author": "الجزولي"
+  },
+  "0632AbuHafsSuhrawardi.CawarifMacarif": {
+   "title": "عوارف المعارف",
+   "author": "شهاب الدين عمر السهروردي"
+  }
+ }
+}

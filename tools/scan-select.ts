@@ -23,7 +23,7 @@ const LAST_AH = 1375, NO_CHECK_BY = 1885, LATE_LAST_AH = 1364, CLASSICAL_BEFORE_
 
 /** Scripture, liturgy, sermons and doctrine outside the Sunni tradition, and tracts that defame a people. */
 export const OTHER_RELIGION = /العهد الجديد|العهد القديم|الكتاب المقدس|الانجيل المقدس|الإنجيل المقدس|إنجيل سيدنا|انجيل سيدنا|سفر المزامير|التوراة السامرية|ترجمة التوراة|القداس|تاريخ الكنيسة|رسالة لاهوتية|سياحة المسيحى|سياحة المسيحي|امجاد مريم|أمجاد مريم|المجامع المارونية|تاريخ الاصلاح على ما اخترعه|البهائية|وسائل الشيعة|العظات الذهبية|^مواعظ$|مقالة فى الاسلام|مقالة في الإسلام|الذبائح التلمودية|حكماء صهيون|الآداب الماسونية|الاداب الماسونية/;
-export const OTHER_SCHOOL_AUTHOR = /ابن المطهر الحلي|الحر العاملي|الكليني|المجلسي|ابن بابويه/;
+export const OTHER_SCHOOL_AUTHOR = /ابن المطهر الحلي|المحقق الحلي|الحر العاملي|الكلين[يى]|المجلس[يى]|ابن بابويه|الشهيد الثاني|كاشف الغطاء|البلاغ[يى]، محمد جواد|الخوانسار[يى]/;
 /** Works read as literature but held in Shia scripture: left out too (the owner's decision, 2026-11-30). */
 export const SHIA_SCRIPTURE = /نهج البلاغة|امالى السيد المرتضى|أمالي السيد المرتضى|امالي السيد المرتضى/;
 
@@ -205,6 +205,8 @@ if (import.meta.main) {
   const seen = existsSync("data/scans/copies.json") ? JSON.parse(readFileSync("data/scans/copies.json", "utf8")).copies as Record<string, { copy_of: string }> : {};
   const heldOut = existsSync("data/scans/held-out.json") ? JSON.parse(readFileSync("data/scans/held-out.json", "utf8")).books as Record<string, string> : {};
   const names = existsSync("data/scans/titles.json") ? JSON.parse(readFileSync("data/scans/titles.json", "utf8")).titles as Record<string, string> : {};
+  // The author in Arabic where the catalogue writes it in Latin letters only (same file, read from the title page or the romanization).
+  const authorsAr = existsSync("data/scans/titles.json") ? (JSON.parse(readFileSync("data/scans/titles.json", "utf8")).authors ?? {}) as Record<string, string> : {};
   const current = JSON.parse(readFileSync("data/scans/items.json", "utf8"));
   const have = new Set((current.items as any[]).map((x) => x.id));
   const left: { id: string; title: string; author: string; year: string; reason: string }[] = [];
@@ -241,7 +243,10 @@ if (import.meta.main) {
     // scans its copy once, unless the catalogue names the same volume twice (Toronto's Lisan al-Arab 15-16).
     const twin = (copies.get(key) ?? []).find((x) => (!lib || (b.volume && x.volume === b.volume)) && Math.abs(x.pages - b.pages) <= Math.max(2, 0.03 * x.pages));
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
-    const v = lib ? libraryAuthorRule(b, found[b.author], checked) : authorRule(b, whoBears(found[b.author]), checked);
+    // A Digital Library of India scan is taken only as a print of one OpenITI work (tools/scan-dli.ts), whose
+    // catalogue gives the author's death year; the work has passed the author and religion rules there.
+    const v: Verdict = b.source === "dli" ? { take: true, reason: `a print of ${b.work} (OpenITI)`, died: b.died }
+      : lib ? libraryAuthorRule(b, found[b.author], checked) : authorRule(b, whoBears(found[b.author]), checked);
     if (!v.take) { out(b, v.reason); continue; }
     if (printedLate(b)) { const w = lateRule(b, v); if (!w.take) { out(b, w.reason); continue; } }
     // The site types Arabic: a book whose OCR reads Latin letters, or Persian, Ottoman Turkish or Urdu words, is
@@ -259,19 +264,20 @@ if (import.meta.main) {
     copies.set(key, [...(copies.get(key) ?? []), b]);
     addPrint(b);
     const title = lib ? names[b.id] ?? b.title : arabicTitle(b.id, b.title, names);
-    taken.push({ id: b.id, title, ...(title !== (b.catalog_title ?? b.title) ? { catalog_title: b.catalog_title ?? b.title } : {}), author: b.author, year: b.year, press: b.press, pages: b.pages,
+    taken.push({ id: b.id, title, ...(title !== (b.catalog_title ?? b.title) ? { catalog_title: b.catalog_title ?? b.title } : {}), author: authorsAr[b.id] ?? b.author, ...(authorsAr[b.id] && authorsAr[b.id] !== b.author ? { catalog_author: b.author } : {}), year: b.year, press: b.press, pages: b.pages,
       ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}), ...(lib ? { source: b.source } : {}), ...(b.volume ? { volume: b.volume } : {}) });
   }
   writeFileSync("data/cache/scans/would-take.json", JSON.stringify(unsampled));
   // An Arabic title given by hand later still reaches a book taken before (titles.json).
   for (const it of current.items as any[]) if (names[it.id] && it.title !== names[it.id]) { it.catalog_title ??= it.title; it.title = names[it.id]; }
+  for (const it of current.items as any[]) if (it.id in authorsAr && it.author !== authorsAr[it.id]) { it.catalog_author ??= it.author; it.author = authorsAr[it.id]; }
   // Prints added by hand (data/scans/added.json): ones the harvest cannot list, such as a volume inside a larger
   // archive.org item (`ia` the item, `sub` the volume's files), each checked against the same rules by hand.
   const added = existsSync("data/scans/added.json") ? JSON.parse(readFileSync("data/scans/added.json", "utf8")).items as any[] : [];
   for (const a of added) if (!have.has(a.id) && !taken.some((x) => x.id === a.id)) taken.push(a);
   // Every book's shelf (tools/scan-genre.ts), the old ones too.
   const byId = new Map(harvest.map((b) => [b.id, b])), hand = genresByHand();
-  for (const it of [...current.items, ...taken]) it.genre = genreOf({ ...byId.get(it.id), ...it }, hand);
+  for (const it of [...current.items, ...taken]) it.genre = hand[it.id] ?? byId.get(it.id)?.work_genre ?? genreOf({ ...byId.get(it.id), ...it }, hand);
   const { items: _, ...rest } = current;
   writeFileSync("data/scans/items.json", "{\n" + Object.entries(rest).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)},\n`).join("") +
     ' "items": [\n' + [...current.items, ...taken].map((x) => "  " + JSON.stringify(x)).join(",\n") + "\n ]\n}\n");

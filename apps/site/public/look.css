@@ -419,7 +419,7 @@ html.still *,html.still *::before,html.still *::after{transition:none!important;
 .ticker b{color:var(--ink);font-weight:500}
 @keyframes tick{to{transform:translateX(50%)}}
 .bigring{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-@media (max-width:760px){.bigring{grid-template-columns:1fr;justify-items:center}}
+@media (max-width:760px){.bigring{grid-template-columns:minmax(0,1fr);justify-items:center}.bigring>*{min-width:0;max-width:100%}}
 .kindbar{display:flex;height:30px;border-radius:9px;overflow:hidden;gap:2px}
 .kindbar i{display:grid;place-items:center;color:#fff;font-size:.68rem;font-style:normal;white-space:nowrap;overflow:hidden;min-width:0}
 .plate{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -526,6 +526,7 @@ html.still .rahl .mbook{animation:none}
 .ixnav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px;position:sticky;top:calc(var(--head-h) + 46px);z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(6px);padding:8px 0}
 .ixnav a{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:6px 14px;font-size:.84rem;color:var(--ink);text-decoration:none}
 .ixnav a:hover{border-color:var(--gold-line)}
+@media (max-width:760px){.ixnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;top:var(--head-h)}.ixnav::-webkit-scrollbar{display:none}.ixnav a{flex:none;white-space:nowrap}}
 .ix{padding:22px 24px;scroll-margin-top:calc(var(--head-h) + 110px)}
 .ix-h{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap;scroll-margin-top:calc(var(--head-h) + 110px)}
 .ix-h .obj{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--paper);color:var(--gold-line);flex:none}

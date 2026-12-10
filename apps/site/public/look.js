@@ -124,7 +124,7 @@
     rs.forEach(function (r, i) {
       var x = rx(i), w = Math.min(W / rs.length - 8, Math.max(70, r.w.length * 13 + 34));
       h += '<rect class="bub ' + r.cls + '" x="' + (x - w / 2) + '" y="22" width="' + w + '" height="40" rx="20"/><text x="' + x + '" y="49" text-anchor="middle" font-size="' + (r.w.length > 14 ? 15 : 20) + '">' + esc(r.w) + "</text>";
-      if (r.note) h += '<text class="lab" x="' + x + '" y="14" text-anchor="middle">' + esc(r.note) + "</text>";
+      if (r.note) h += '<text class="lab" x="' + x + '" y="14" text-anchor="middle">' + esc(window.dhadArText ? window.dhadArText(r.note) : r.note) + "</text>";
     });
     srcs.forEach(function (s, i) {
       var x = sx(i);

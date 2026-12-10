@@ -86,7 +86,7 @@ export function lcDates(label: string): { born: number | null; died: number | nu
 
 if (import.meta.main) {
   // A library book whose catalogue heading gives the author's death year needs no search (tools/scan-select.ts).
-  const books = (JSON.parse(readFileSync("data/scans/harvest.json", "utf8")).books as any[]).filter((b) => b.source === "bibalex" || /[؀-ۿ]/.test(b.author));
+  const books = (JSON.parse(readFileSync("data/scans/harvest.json", "utf8")).books as any[]).filter((b) => b.source !== "dli" && (b.source === "bibalex" || /[؀-ۿ]/.test(b.author)));
   const cacheFile = "data/cache/scans/wikidata.json";
   const cache: Record<string, Candidate[]> = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
   const creators = [...new Set(books.map((b) => b.author))].filter((c) => !institution(c));

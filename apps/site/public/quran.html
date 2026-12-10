@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
-<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/look.css?v=8">
 <link rel="stylesheet" href="/c.css?v=26">
 <style>
 /* The Quran: the approved text alone in the middle, as Tanzil gives it; the tafsir and the work around it a tap away. */
@@ -131,7 +131,7 @@
 <div class="progress"></div>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=18"></script>
+<script src="/ui.js?v=19"></script>
 <script src="/look.js?v=10"></script>
 <script src="/parts.js?v=5"></script>
 <script src="/versions.js?v=6"></script>
@@ -242,15 +242,15 @@
         var p=m.print||{},pg=x&&x.pg?x.pg.split("/"):null;
         return '<div class="credit"><span>«'+esc(m.name)+'»، '+esc(m.by)+(m.died?' (ت '+esc(m.died)+'هـ)':'')+
           (full?(p.editor?'، تحقيق '+esc(p.editor):'')+(p.publisher?'، '+esc(p.publisher):'')+(p.edition?'، الطبعة '+esc(p.edition):'')+(p.year?'، '+esc(p.year):'')+(pg?'، '+(pg[0]&&(p.vols>1||pg[0]!=="1")?'الجزء '+ar(+pg[0])+' ':'')+'الصفحة '+ar(+pg[1]):''):'')+
-          '، من <a href="https://quranpedia.net" rel="noopener">الموسوعة القرآنية</a></span></div>'+(m.note?'<p class="tfnote">'+esc(m.note)+'</p>':'')+
+          '، من <a href="https://quranpedia.net" rel="noopener">الموسوعة القرآنية</a></span></div>'+(m.note?'<p class="tfnote">'+esc(dhadArText(m.note))+'</p>':'')+
           // The piece against the book's other prints (tools/agreement.ts, kind tafsir; a unit is a piece by its first verse), filled when shown.
           (full&&x?'<section class="vsrc tfsrc" hidden data-u="tafsir/'+cur+'/'+(s*1000+x.from)+'"></section>':'');
       }
       function fillSrc(root){var b=root&&root.querySelector(".tfsrc[data-u]:not([data-done])");if(b&&root.offsetParent!==null&&window.dhadVersions){b.dataset.done="1";dhadVersions.unit(b,"tafsir",cur,b.dataset.u);}}
-      function glossHtml(v,full){return v.glosses?(full?'<div class="wm">'+v.glosses.map(function(x){return '<div><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':'<div class="gl">'+v.glosses.map(function(x){return '<span><b>'+esc(x.word)+'</b>: '+esc(x.explain)+'</span>';}).join("")+'</div>'):"";}
+      function glossHtml(v,full){return v.glosses?(full?'<div class="wm">'+v.glosses.map(function(x){return '<div><b>'+esc(x.word)+'</b><span>'+esc(dhadArText(x.explain))+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':'<div class="gl">'+v.glosses.map(function(x){return '<span><b>'+esc(x.word)+'</b>: '+esc(dhadArText(x.explain))+'</span>';}).join("")+'</div>'):"";}
       // The hard words of a verse are marked on the verse itself: a card on hover or tap gives the meaning and the
       // dictionary entry the agents linked it to.
-      function glossItems(v){return (v.glosses||[]).map(function(x){return {p:x.word,k:"gloss",h:'<div class="row"><b>المعنى</b><span>'+esc(x.explain)+'</span></div>'+(x.entry?'<div class="acts"><a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'» في المعاجم</a></div>':'')};});}
+      function glossItems(v){return (v.glosses||[]).map(function(x){return {p:x.word,k:"gloss",h:'<div class="row"><b>المعنى</b><span>'+esc(dhadArText(x.explain))+'</span></div>'+(x.entry?'<div class="acts"><a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'» في المعاجم</a></div>':'')};});}
       var tfPill=function(){return esc(TFS.filter(function(t){return t.key===cur;})[0].short)+": "+ar(nT)+" من "+ar(me.verses);};
       var nI=d.verses.filter(function(v){return v.irab;}).length,nG=d.verses.filter(function(v){return v.glosses;}).length;
       var nR=d.verses.filter(function(v){return v.roots&&v.roots.some(Boolean);}).length,nN=d.verses.filter(function(v){return v.names;}).length;
@@ -386,7 +386,7 @@
         var body='<p class="vt">'+esc(v.text)+' <span class="ayn">'+ar(v.n)+'</span></p>'+
           '<h5>'+I("book")+' التفسير</h5>'+picker()+(tf&&isQP()?tf.map(function(x){return qpText(x,true,v.n);}).join("")+qpCredit(m,true,tf[0]):tf?'<div class="tfx">'+tf.map(function(x){return '<p>'+esc(x.text)+'</p>'+(x.footnotes?'<p class="fn">'+esc(x.footnotes)+'</p>':'');}).join("")+'</div><p class="m-small m-muted">من «'+esc(m.name)+'»'+(m.by?' ('+esc(m.by)+')':'')+'، منقولاً بنصه من <a href="'+esc(m.url||"https://quranenc.com")+'" rel="noopener">'+esc(m.site||"موسوعة القرآن الكريم")+'</a>، شريك ضاد.</p>':'<p class="m-muted m-small">لا تفسير لهذه الآية في «'+esc(m.name)+'».</p>')+
           '<h5>'+I("root")+' الإعراب</h5>'+(v.irab?dhadIrab(v.irab)+'<p class="m-small m-muted">فحصه برنامج النحو على حركات نص تنزيل نفسه.</p>'+qacSlot(v,"irab"):none("إعراب","irab"))+
-          '<h5>'+I("book")+' الغريب</h5>'+(v.glosses?'<div class="glist">'+v.glosses.map(function(x){return '<div class="g"><b>'+esc(x.word)+'</b><span>'+esc(x.explain)+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':none("غريب","gloss"))+
+          '<h5>'+I("book")+' الغريب</h5>'+(v.glosses?'<div class="glist">'+v.glosses.map(function(x){return '<div class="g"><b>'+esc(x.word)+'</b><span>'+esc(dhadArText(x.explain))+' <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">مادة «'+esc(x.root)+'»</a></span></div>';}).join("")+'</div>':none("غريب","gloss"))+
           qline(v.n)+
           '<h5>'+I("copy")+' استشهد</h5>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)");
         openN=v.n;

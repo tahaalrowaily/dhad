@@ -15,7 +15,9 @@
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
   function count(n, f) { return n === 1 ? f[0] : n === 2 ? f[1] : (n % 100 >= 3 && n % 100 <= 10) ? ar(n) + " " + f[2] : ar(n) + " " + (n >= 100 && n % 100 < 3 ? f[3].replace(/اً$|ً$/, "") : f[3]); }
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  window.dhadAr = ar; window.dhadEsc = esc; window.dhadCount = count;
+  // An agent's note shown to readers only when it is written in Arabic: some agents explain in English, and the site speaks Arabic.
+  function arText(s) { s = s == null ? "" : String(s); var a = (s.match(/[؀-ۿ]/g) || []).length, l = (s.match(/[A-Za-z]/g) || []).length; return l > a ? "" : s; }
+  window.dhadAr = ar; window.dhadEsc = esc; window.dhadCount = count; window.dhadArText = arText;
   var still = document.documentElement.classList.contains("still") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // ---- Icons: one family, a 1.6 stroke on a 24 grid.

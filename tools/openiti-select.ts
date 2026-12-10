@@ -19,6 +19,8 @@ import { OTHER_SCHOOL_AUTHOR, SHIA_SCRIPTURE } from "./scan-select.ts";
 
 export const RELEASE = "2025.1.9";
 const LAST_AH = 1375;
+/** By hand (data/citation/titles-ar.json): Arabic titles and authors where the catalogue has them only in Latin letters, a shelf where the tags mislead, and books left out after the religion check (`out`, the reason). */
+const HAND: Record<string, { title?: string; author?: string; genre?: string; out?: string }> = existsSync("data/citation/titles-ar.json") ? JSON.parse(readFileSync("data/citation/titles-ar.json", "utf8")).books : {};
 /** Libraries run by another school: their versions are never taken. */
 const OTHER_SCHOOL_LIBRARY = /^(Shia|Masaha|Rafed|EShia|KetabOnline|Zaydiyya|ShamIbadiyya|Meshkat)/;
 /** Christian theology and scripture; Jewish and Mu'tazili theology (JMIHE); Ismaili and Zaydi doctrine (AQ, MA, JT). */
@@ -96,7 +98,11 @@ export function sciences(genre: string, title: string, lib: string): string {
 
 export interface Taken { book: string; version: string; path: string; title: string; author: string; died: number; words: number; genre: string; library: string }
 
-export function select(rows: Row[], have: Set<string>): { taken: Taken[]; left: { book: string; version: string; title: string; author: string; reason: string }[] } {
+/**
+ * `works`: judge the work, not a typed version (for printed scans of it, tools/scan-dli.ts): any version will do, and
+ * Hindawi's editions do not hold it back. The author and religion rules are the same.
+ */
+export function select(rows: Row[], have: Set<string>, works = false): { taken: Taken[]; left: { book: string; version: string; title: string; author: string; reason: string }[] } {
   const ara = rows.filter((r) => r.language === "ara");
   const other = otherSchoolAuthors(ara);
   const byBook = new Map<string, Row[]>();
@@ -107,27 +113,28 @@ export function select(rows: Row[], have: Set<string>): { taken: Taken[]; left: 
     const leave = (reason: string) => left.push({ book, version: pri.version_uri, title: firstName(pri.title_ar), author: firstName(pri.author_ar), reason });
     const died = Number(pri.date);
     if (have.has(book)) { left.push({ book, version: pri.version_uri, title: firstName(pri.title_ar), author: firstName(pri.author_ar), reason: "already on the site", genre: sciences(genreOf({ id: book, title: firstName(pri.title_ar) || pri.title_lat, subjects: [...new Set(versions.flatMap(shelves))] }), firstName(pri.title_ar), library(pri)) } as any); continue; }
+    if (HAND[book]?.out) { leave(HAND[book].out!); continue; }
     if (!died || died > LAST_AH) { leave(died ? `the author died after ${LAST_AH} AH` : "the author's death year is not known"); continue; }
     if (DOCUMENTS.test(library(pri)) || !firstName(pri.title_ar) && !pri.title_lat) { leave("a document, not a book"); continue; }
     if (versions.some((v) => OTHER_FAITH_LIBRARY.test(library(v)) || tagsOf(v).some((t) => /^(CHRISTIANITY|CHR)$|مسيحية/.test(t))) || CHRISTIAN_TITLE.test(firstName(pri.title_ar))) { leave("religious work of another faith or school (Christian, Jewish, Mu'tazili, Ismaili or Zaydi theology)"); continue; }
     if (SHIA_SCRIPTURE.test(versions.map((v) => v.title_ar).join(" ")) || /NahjBalagha/i.test(book)) { leave("held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
     // The version: the primary one unless it is OCR or from another school's library; then the largest other.
-    const usable = versions.filter((v) => v.uncorrected_OCR !== "True" && !OTHER_SCHOOL_LIBRARY.test(library(v)) && Number(v.tok_length) > 0);
+    const usable = works ? versions : versions.filter((v) => v.uncorrected_OCR !== "True" && !OTHER_SCHOOL_LIBRARY.test(library(v)) && Number(v.tok_length) > 0);
     if (!usable.length) {
       leave(versions.every((v) => v.uncorrected_OCR === "True") ? "only uncorrected OCR" : versions.some((v) => OTHER_SCHOOL_LIBRARY.test(library(v))) ? "typed only by a library of another school (Shia, Zaydi or Ibadi)" : "no text");
       continue;
     }
     const v = usable.includes(pri) ? pri : usable.sort((a, b) => Number(b.tok_length) - Number(a.tok_length))[0];
-    if (/^Hindawi/.test(library(v))) { leave("Hindawi's modern edition: the translator or editor may hold rights"); continue; }
+    if (!works && /^Hindawi/.test(library(v))) { leave("Hindawi's modern edition: the translator or editor may hold rights"); continue; }
     const subjects = [...new Set(versions.flatMap(shelves))];
     // «كتاب » before the title: the scans' rule that a title starting «المقتبس» or «المقتطف» is a magazine does not hold here (Ibn Hayyan's «المقتبس» is a history).
-    const genre = sciences(genreOf({ id: book, title: "كتاب " + (firstName(v.title_ar) || v.title_lat), subjects }), firstName(v.title_ar) + " " + v.title_lat, library(v));
+    const genre = HAND[book]?.genre ?? sciences(genreOf({ id: book, title: "كتاب " + (firstName(v.title_ar) || v.title_lat), subjects }), firstName(v.title_ar) + " " + v.title_lat, library(v));
     // A magazine has many writers, and OpenITI names only its editor: who else wrote in it, and when they died, is not checked.
     if (/^(مجلة|جريدة)\s/.test(firstName(v.title_ar))) { leave("a magazine: its many writers are not named, so their death years are not checked"); continue; }
     const author = book.split(".")[0];
     if (other.has(author) && !SECULAR.has(genre)) { leave(`a religious work (or one not shelved as literature, language, history or science) by an author of another school`); continue; }
     if (genre === "quran" && /^(Quran|Mushaf)/i.test(book.split(".")[1])) { leave("the Quran itself: the site has its own exact text"); continue; }
-    taken.push({ book, version: v.version_uri, path: v.local_path, title: firstName(v.title_ar) || v.title_lat, author: shortName(v.author_ar) || shortName(pri.author_ar) || v.author_lat, died, words: Number(v.tok_length), genre, library: library(v) });
+    taken.push({ book, version: v.version_uri, path: v.local_path, title: (HAND[book]?.title || firstName(v.title_ar) || v.title_lat).replace(/\s*¶\s*/g, " "), author: HAND[book]?.author || shortName(v.author_ar) || shortName(pri.author_ar) || v.author_lat, died, words: Number(v.tok_length), genre, library: library(v) });
   }
   taken.sort((a, b) => a.died - b.died || a.book.localeCompare(b.book));
   return { taken, left };

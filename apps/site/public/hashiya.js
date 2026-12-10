@@ -121,7 +121,7 @@
     return '<div class="scene hc k-' + c.kind + '" data-label="' + esc(c.label) + '">' +
       '<div class="kind">' + icon(c.ic) + " " + esc(c.label) + '<span class="sealwrap"><span class="seal" data-src="' + Math.min(5, c.src) + '" data-ag="' + c.ag + '" data-st="' + c.st + '" data-size="40" role="img" aria-label="ختم"></span></span></div>' +
       '<div class="hc-b">' + c.body + "</div>" +
-      '<div class="hc-f"><p>' + icon("check") + " " + esc(c.note) + "</p>" +
+      '<div class="hc-f"><p>' + icon("check") + " " + esc(window.dhadArText(c.note)) + "</p>" +
       (c.who || c.href ? "<small>" + (c.who ? "<bdi>" + esc(c.who) + "</bdi>" : "") + (c.href ? '<a href="' + c.href + '">افتحه في موضعه</a>' : "") + "</small>" : "") + "</div></div>";
   }
   window.dhadHashiya = { scene: scene, html: html };

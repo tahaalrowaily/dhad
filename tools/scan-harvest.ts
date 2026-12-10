@@ -11,6 +11,7 @@
 // 1800 or 1900 for «18--») and its language is Arabic. scan-select.ts applies the site's rules to both.
 //   node tools/scan-harvest.ts [--limit N]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dliBooks } from "./scan-dli.ts";
 
 const UA = { "user-agent": "dhad-site/0.1 (https://dhadproject.org)" };
 
@@ -211,8 +212,8 @@ if (import.meta.main) {
       year: String(ce), ...(ah ? { ah: String(ah) } : {}), press: clean(Array.isArray(m.publisher) ? m.publisher[0] : m.publisher ?? ""), pages: m.imagecount }))
     .sort((a, b) => Number(a.year) - Number(b.year) || a.id.localeCompare(b.id));
   const subjects = await bibalexSubjects();
-  const books = [...kept.map((b) => ({ ...b, source: "bibalex", subjects: (subjects[b.id] ?? []).filter((s) => !/bibalex/.test(s)) })), ...await libraryBooks()];
-  const about = "Arabic books printed up to 1955 on archive.org (tools/scan-harvest.ts): the Bibliotheca Alexandrina's scans (kept only when the printed year is certain) and the scans of the library collections in LIBRARIES (kept when the catalogued date is a print year and the language Arabic).";
+  const books = [...kept.map((b) => ({ ...b, source: "bibalex", subjects: (subjects[b.id] ?? []).filter((s) => !/bibalex/.test(s)) })), ...await libraryBooks(), ...await dliBooks()];
+  const about = "Arabic books printed up to 1955 on archive.org (tools/scan-harvest.ts): the Bibliotheca Alexandrina's scans (kept only when the printed year is certain) and the scans of the library collections in LIBRARIES (kept when the catalogued date is a print year and the language Arabic), and the Digital Library of India scans that match one OpenITI work by title and author (tools/scan-dli.ts).";
   writeFileSync("data/scans/harvest.json", `{\n "about": ${JSON.stringify(about)},\n "books": [\n` + books.map((b) => "  " + JSON.stringify(b)).join(",\n") + "\n ]\n}\n");
   const by = new Map<string, number>(); for (const b of books) by.set(b.source, (by.get(b.source) ?? 0) + 1);
   console.error(`${books.length} books kept, ${books.reduce((n, b) => n + b.pages, 0)} pages: ${[...by].map(([k, n]) => k + " " + n).join(", ")}`);

@@ -18,5 +18,185 @@
   "page": "https://search.digital-scriptorium.org/catalog/DS28427",
   "license": "No Known Copyright (rightsstatements.org NKC)",
   "pages": 320
+ },
+ "MS-Princeton-Garrett17H": {
+  "work": "0360KushajimShacir.Diwan.JK007626",
+  "title": "ديوان كشاجم",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 17H",
+  "copied": "514 هـ (1120 م)",
+  "page": "https://catalog.princeton.edu/catalog/9963567073506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 248
+ },
+ "MS-Princeton-Garrett3894Y": {
+  "work": "0768IbnNubataShacir.Diwan.JK007636",
+  "title": "ديوان ابن نباتة المصري، النصف الأول (الهمزة إلى الراء)",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 3894Y",
+  "copied": "القرن 8 هـ (14 م)",
+  "page": "https://catalog.princeton.edu/catalog/9962642923506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 401
+ },
+ "MS-Princeton-Garrett6L": {
+  "work": "0632SharafDinIbnFarid.Diwan.JK007590",
+  "title": "ديوان ابن الفارض",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 6L",
+  "copied": "1370 م",
+  "page": "https://catalog.princeton.edu/catalog/9954982143506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 206
+ },
+ "MS-Princeton-Garrett13H": {
+  "work": "0231AbuTamam.Diwan.JK007583",
+  "title": "ديوان أبي تمام",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 13H",
+  "copied": "قبل 1685 م",
+  "page": "https://catalog.princeton.edu/catalog/9963567033506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 286
+ },
+ "MS-Princeton-Garrett19H": {
+  "work": "0507AbiwardiShacir.Diwan.JK007598",
+  "title": "ديوان الأبيوردي",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 19H",
+  "copied": "قبل 1750 م",
+  "page": "https://catalog.princeton.edu/catalog/9963567173506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 148
+ },
+ "MS-Princeton-Garrett18H": {
+  "work": "0357AbuFirasHamdani.Diwan.JK007584",
+  "title": "ديوان أبي فراس الحمداني",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 18H",
+  "copied": "القرن 13 هـ (19 م)",
+  "page": "https://catalog.princeton.edu/catalog/9963567133506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 163
+ },
+ "MS-Princeton-Garrett79H": {
+  "work": "1087IbnMactuqShacir.Diwan.JK007634",
+  "title": "ديوان ابن معتوق",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 79H",
+  "copied": "1246 هـ (1831 م)",
+  "page": "https://catalog.princeton.edu/catalog/9963567923506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 164
+ },
+ "MS-Princeton-Garrett9L": {
+  "work": "0750SafiDinHilli.Diwan.JK007639",
+  "title": "ديوان صفي الدين الحلي",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 9L",
+  "copied": "1276 هـ (1860 م)",
+  "page": "https://catalog.princeton.edu/catalog/9963567623506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 442
+ },
+ "MS-Princeton-Garrett176Y": {
+  "work": "0463IbnZaydun.Diwan.JK007568",
+  "title": "ديوان ابن زيدون",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 176Y",
+  "copied": "1321 هـ (1903 م)",
+  "page": "https://catalog.princeton.edu/catalog/9962641133506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 200
+ },
+ "MS-Princeton-Garrett31H": {
+  "work": "0619IbnNabih.Diwan.JK007593",
+  "title": "ديوان ابن النبيه",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 31H",
+  "copied": "غير مؤرخ",
+  "page": "https://catalog.princeton.edu/catalog/9963567253506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 114
+ },
+ "MS-Princeton-Garrett14H-1": {
+  "work": "0283IbnRumi.Diwan.JK007589",
+  "title": "ديوان ابن الرومي، المجلد 1",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 14H, vol. 1",
+  "copied": "غير مؤرخ",
+  "page": "https://catalog.princeton.edu/catalog/9963567053506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 344
+ },
+ "MS-Princeton-Garrett14H-2": {
+  "work": "0283IbnRumi.Diwan.JK007589",
+  "title": "ديوان ابن الرومي، المجلد 2",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 14H, vol. 2",
+  "copied": "غير مؤرخ",
+  "page": "https://catalog.princeton.edu/catalog/9963567053506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 436
+ },
+ "MS-Princeton-Garrett14H-3": {
+  "work": "0283IbnRumi.Diwan.JK007589",
+  "title": "ديوان ابن الرومي، المجلد 3",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 14H, vol. 3",
+  "copied": "غير مؤرخ",
+  "page": "https://catalog.princeton.edu/catalog/9963567053506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 340
+ },
+ "MS-Princeton-Garrett14H-4": {
+  "work": "0283IbnRumi.Diwan.JK007589",
+  "title": "ديوان ابن الرومي، المجلد 4",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Islamic Manuscripts, Garrett no. 14H, vol. 4",
+  "copied": "غير مؤرخ",
+  "page": "https://catalog.princeton.edu/catalog/9963567053506421",
+  "license": "Copyright Not Evaluated (rightsstatements.org CNE); the site links the library images, never copies them",
+  "pages": 456
+ },
+ "MS-Leiden-Or633": {
+  "work": "0110JarirShacir.Diwan.JK007549",
+  "title": "ديوان جرير بشرح محمد بن حبيب",
+  "library": "مكتبات جامعة لايدن",
+  "shelfmark": "Or. 633",
+  "copied": "591 هـ (1195 م)",
+  "page": "https://hdl.handle.net/1887.1/item:2008279",
+  "license": "Public Domain Mark 1.0 (the library marks the images public domain)",
+  "pages": 246
+ },
+ "MS-Leiden-Or901": {
+  "work": "0001ImruQaysIbnHujr.Diwan.JK007512",
+  "title": "ديوان امرئ القيس، في مجموع",
+  "library": "مكتبات جامعة لايدن",
+  "shelfmark": "Or. 901",
+  "copied": "غير مؤرخ",
+  "page": "https://hdl.handle.net/1887.1/item:2010577",
+  "license": "Public Domain Mark 1.0 (the library marks the images public domain)",
+  "pages": 96
+ },
+ "MS-BSB-CodArab1328": {
+  "work": "0354Mutanabbi.Diwan.JK007610",
+  "title": "ديوان المتنبي",
+  "library": "مكتبة الدولة البافارية، ميونخ",
+  "shelfmark": "Cod.arab. 1328",
+  "copied": "1061 هـ (1650 م)، ثلا",
+  "page": "https://www.digitale-sammlungen.de/en/view/bsb00118385",
+  "license": "Public Domain Mark 1.0 (the library marks the images public domain)",
+  "pages": 439
+ },
+ "MS-BSB-CodArab1237": {
+  "work": "0428MihyarDaylami.Diwan.JK007630",
+  "title": "ديوان مهيار الديلمي، مختارات من المديح، ناقصة الأول والآخر",
+  "library": "مكتبة الدولة البافارية، ميونخ",
+  "shelfmark": "Cod.arab. 1237",
+  "copied": "نحو القرن 6 هـ",
+  "page": "https://www.digitale-sammlungen.de/en/view/bsb00118364",
+  "license": "Public Domain Mark 1.0 (the library marks the images public domain)",
+  "pages": 312
  }
 }

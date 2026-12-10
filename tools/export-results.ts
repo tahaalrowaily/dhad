@@ -4,7 +4,7 @@
 //   node tools/export-results.ts [--api https://dhadproject.org] [--out data/results]
 
 import { mkdirSync, writeFileSync, readdirSync, rmSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { feetArabic } from "../packages/core/src/index.ts";
 
 export interface Exported {
@@ -104,6 +104,8 @@ async function main() {
   for (const [section, cols] of bySection) {
     mkdirSync(join(out, section), { recursive: true });
     for (const [col, recs] of cols) {
+      // A collection named with a folder (gloss: hadith/ahmad) gets its folder.
+      mkdirSync(dirname(join(out, section, `${col}.jsonl`)), { recursive: true });
       writeFileSync(join(out, section, `${col}.jsonl`), recs.map((r) => JSON.stringify(r)).join("\n") + "\n");
       summary.push(`| ${section} | \`${col}\` | ${recs.length} | ${recs.reduce((a, r) => a + (r.lines ?? r.verses ?? r.claims ?? r.segments ?? r.forms ?? r.words ?? r.entries ?? []).length, 0)} |`);
     }

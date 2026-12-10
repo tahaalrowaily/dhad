@@ -298,6 +298,14 @@ sources (2, 3, 11), then people (7, 10). Each item says what was built.
    type handwriting; they are first in the scan queue; tools/typed-sources.ts makes them sources when typed.
    Gallica answers automated requests with a bot challenge, so none of its manuscripts is in yet (the partners
    letter asks).
+   Added the same day (20 manuscripts, 5,637 page tasks): Princeton Garrett 17H Kushajim (514 AH), 3894Y Ibn Nubata
+   (14th c., first half), 6L Ibn al-Farid (1370), 13H Abu Tammam, 19H al-Abiwardi, 18H Abu Firas, 79H Ibn Ma'tuq,
+   9L Safi al-Din al-Hilli, 176Y Ibn Zaydun, 31H Ibn al-Nabih, 14H Ibn al-Rumi (4 vols), images "Copyright Not
+   Evaluated"; Leiden Or. 633 Jarir with Ibn Habib's commentary (591 AH) and Or. 901 Imru' al-Qays, Public Domain
+   Mark; Munich Cod.arab. 1328 al-Mutanabbi (1061 AH, fully vowelled) and Cod.arab. 1237 Mihyar (selection, about
+   the 6th c. AH), Public Domain Mark. Found by the catalogues' own search (catalog.princeton.edu + figgy,
+   digitale-sammlungen.de/api/search). Manchester has no other Arabic diwan on IIIF; the Bodleian and Cambridge
+   refuse automated search, so theirs (Cambridge U. 2, al-Mutanabbi 692 AH) wait for a hand search.
 4. **Lineage detection.** Two digital files that share the same rare typing slips were copied from each other.
    A program can find that, so one copied file isn't counted as a second independent source.
    Built before 2026-12-10: tools/copying.ts finds files that share rare slips and counts them as one lineage.

@@ -11,7 +11,10 @@
   // pages wait for window.dhadTaskNames before naming tasks.
   var DIWANS = {}, BOOKS = {}, DICTS = {}, SCANS = {};
   var load = function (name, set) { return fetch("/data/" + name + ".json").then(function (r) { return r.json(); }).then(set).catch(function () {}); };
-  window.dhadTaskNames = Promise.all([load("diwans", function (d) { DIWANS = d; }), load("books", function (d) { BOOKS = d; }), load("dictionaries", function (d) { DICTS = d; }), load("scans", function (d) { SCANS = d; })]);
+  window.dhadTaskNames = Promise.all([load("diwans", function (d) { DIWANS = d; }), load("books", function (d) { BOOKS = d; }), load("dictionaries", function (d) { DICTS = d; }), load("scans", function (d) { SCANS = d; }).then(function () {
+    // Books catalogued in Latin letters: the title two agents copied from the title page, once there is one.
+    return fetch("/api/scan-titles").then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { for (var k in m) SCANS[k] = m[k]; }).catch(function () {});
+  })]);
   function find(map, base) { for (var k in map) if (base.indexOf(k) === 0) return map[k]; return null; }
 
   window.dhadTask = function (id, root) {

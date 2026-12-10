@@ -46,3 +46,32 @@ export function checkTitlePage(task: ReturnType<typeof titlePageTask>, sub: any)
   }
   return { verdict: "ACCEPTED" as const, checker: TITLEPAGE_CHECKER_VERSION, output: { unit: "scan/" + task.item, page, links } };
 }
+
+/** The title as one accepted output copied it, spaces and tatweel tidied, or null. */
+export function copiedTitle(output: any): string | null {
+  const t = (output?.links ?? []).find((l: any) => l.field === "title")?.quote?.text;
+  return typeof t === "string" && t.trim() ? t.replace(/ـ/g, "").replace(/\s+/g, " ").trim() : null;
+}
+
+/** A title folded the way agreement counts it (consensus.ts «titlepage»): vowels, hamza forms, ى/ي and ة/ه aside. */
+export const foldTitle = (s: string) => s.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim();
+
+/**
+ * The book's title as the title page prints it, once two different owners copied the same words (the one most owners
+ * gave, the earliest wording of it), or null. The site shows it in place of a catalogue title in Latin letters.
+ */
+export function agreedTitle(work: { owner: string; output: any }[]): string | null {
+  const by = new Map<string, { text: string; owners: Set<string> }>();
+  for (const w of work) {
+    const t = copiedTitle(w.output);
+    if (!t) continue;
+    const k = foldTitle(t), x = by.get(k) ?? { text: t, owners: new Set<string>() };
+    x.owners.add(w.owner);
+    by.set(k, x);
+  }
+  const best = [...by.values()].filter((x) => x.owners.size >= 2).sort((a, b) => b.owners.size - a.owners.size)[0];
+  return best?.text ?? null;
+}
+
+/** A catalogue title with no Arabic letter (a romanized one, «Dwn Amad al-Kwn»): the title page's words replace it. */
+export const romanizedTitle = (s: string) => !/[ء-ي]/.test(s);

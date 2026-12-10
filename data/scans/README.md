@@ -21,3 +21,5 @@ How a book gets here:
      `authors-checked.json` settles a name by hand, naming the Wikidata item the book shows is its author;
    - one copy of a book scanned twice.
 4. `node tools/scan-tasks.ts --out <dir>` writes the SQL: the books (`scan_items`) and one task per page.
+5. `node tools/scan-titles.ts` writes the titles two owners copied from title pages («سجل الطبعة») into `titles.json`, for
+   books catalogued in Latin letters; the site already shows them live (`/api/scan-titles`). Then rerun steps 3 and 4.

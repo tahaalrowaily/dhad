@@ -254,7 +254,7 @@ section.era{display:block}
 
   function save(){var p=new URLSearchParams();if(state.q)p.set("q",state.q);if(state.k)p.set("k",state.k);if(state.e)p.set("e",state.e);if(state.g&&state.k==="scan")p.set("g",state.g);if(state.sort!=="time")p.set("sort",state.sort);if(state.view!=="shelf")p.set("v",state.view);if(state.s)p.set("s",state.s);
     try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
-  function matches(w,ws){if(!ws.length)return true;var hay=fold(w.title+" "+w.author);return ws.every(function(x){return hay.indexOf(x)>=0;});}
+  function matches(w,ws){if(!ws.length)return true;var hay=fold(w.title+" "+w.author+(w.catalog_title?" "+w.catalog_title:""));return ws.every(function(x){return hay.indexOf(x)>=0;});}
   function mark(s,ws){var t=esc(s);if(!ws.length)return t;
     // Highlight on the folded text, mapped back letter by letter.
     var f=fold(s);if(f.length!==s.length)return t;var on=new Array(s.length).fill(false);
@@ -401,10 +401,14 @@ section.era{display:block}
     Promise.all([fetch("/data/catalog.json").then(function(r){if(!r.ok)throw r.status;return r.json();}),fetch("/data/sources.json").then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})]).then(function(res){var d=res[0],sj=res[1];works=d.works||[];
       // Works the catalog gives no count of sources for (the hadith collections): the copy shown and the others found.
       works.forEach(function(w){if(w.src||w.kind==="scan"||w.kind==="quran")return;var e=sj[String(w.id).replace("citation/","")];if(e)w.src=1+(e.o||[]).length+(e.s||[]).length;});
-      works.forEach(function(w){if(w.kind==="scan"&&w.author)scansBy[w.author]=(scansBy[w.author]||0)+1;});render();})
+      works.forEach(function(w){if(w.kind==="scan"&&w.author)scansBy[w.author]=(scansBy[w.author]||0)+1;});printedTitles();render();})
       .catch(function(e){dhadError(document.getElementById("list"),"تعذّر تحميل الفهرس",load,e);});
   }
   load();
+  // Books catalogued in Latin letters take the title two agents copied from the title page («سجل الطبعة»).
+  var printed=null;
+  function printedTitles(){if(!printed||!works.length)return false;var n=0;works.forEach(function(w){var t=w.kind==="scan"&&printed[w.id];if(t&&w.title!==t){w.catalog_title=w.title;w.title=t;n++;}});return n>0;}
+  fetch("/api/scan-titles").then(function(r){return r.ok?r.json():{};}).then(function(m){printed=m||{};if(printedTitles()){quiet=true;render();}}).catch(function(){});
   // How far the agents have come in each diwan: the cards fill in when it arrives.
   fetch("/api/poems").then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){(d.collections||[]).forEach(function(c){poems[c.id]=c;});if(works.length){quiet=true;render();}}).catch(function(){});
   fetch("/api/library").then(function(r){return r.json();}).then(function(d){var all=0,done=0;(d.sections||[]).forEach(function(x){all+=x.tasks;done+=x.done||0;});

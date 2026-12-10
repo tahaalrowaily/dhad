@@ -176,7 +176,9 @@ OCR in Latin letters 31; Persian or Ottoman Turkish by the catalogue title 12, b
 Shelves (`tools/scan-genre.ts`, all 2,532): history 429, poetry 270, language 262, adab 207, fiqh 195, creed 157,
 hadith 149, science 107, dictionary 97, quran 95, periodicals 79, philosophy 53, law 16, other 416. Library books whose
 catalogue gives only a romanized title (790 of the new ones) are shelved by the title's consonants («Dwn» is diwan);
-the «سجل الطبعة» tasks will give them their Arabic titles from the title page.
+the «سجل الطبعة» tasks give them their Arabic titles from the title page: once two owners copy the same title, the
+API sets scan_items.printed_title (migration 0030) and the site shows it everywhere (/api/scan-titles);
+`tools/scan-titles.ts` writes them into titles.json for the repository's own lists.
 
 Eight older Bibliotheca Alexandrina items broke the rules and were taken out on 2026-12-10 (held-out.json; their
 3,090 open tasks deleted, none had any work): AAlexandrina-160724 and -160736 (Saadia Gaon, Jewish theology),

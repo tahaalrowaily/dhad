@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, checkWd, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -901,6 +901,15 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     if (row.section === "isnad" && chainCollection(body.task)) {
       stmts.push(env.DB.prepare("DELETE FROM chain_edges WHERE task_id = ? AND owner = ?").bind(body.task, who));
       for (const e of chainEdges(task.text, v.output.marks)) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO chain_edges (task_id, owner, student, teacher) VALUES (?, ?, ?, ?)").bind(body.task, who, e.student, e.teacher));
+    }
+    // «سجل الطبعة»: once two owners copied the same title, a book catalogued in Latin letters takes it.
+    if (row.section === "titlepage" && task.item) {
+      const it = await env.DB.prepare("SELECT title FROM scan_items WHERE id = ?").bind(task.item).first<{ title: string }>();
+      if (it && romanizedTitle(it.title)) {
+        const before = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ?").bind(body.task, who).all<{ owner: string; output: string | null }>()).results;
+        const title = agreedTitle([...before.map((r) => ({ owner: r.owner, output: JSON.parse(r.output ?? "{}") })), { owner: who, output: v.output }]);
+        if (title) stmts.push(env.DB.prepare("UPDATE scan_items SET printed_title = ? WHERE id = ?").bind(title, task.item));
+      }
     }
     if (row.section === "evidence") for (const ev of v.output.verses) for (const r of ev.refs)
       stmts.push(env.DB.prepare("INSERT OR IGNORE INTO evidence_links (poem_quote, task_id, entry, root, by) VALUES (?, ?, ?, ?, ?)").bind(r, body.task, task.entry, task.root ?? "", who));
@@ -1929,8 +1938,10 @@ async function scans(env: Env, url: URL) {
   const item = url.searchParams.get("item");
   if (item) {
     // One book: its row and every page with its state; "worked" is a page one agent typed, waiting for a second.
-    const it = await env.DB.prepare("SELECT id, title, author, year, press, pages FROM scan_items WHERE id = ?").bind(item).first<any>();
-    if (!it) return null;
+    const row = await env.DB.prepare("SELECT id, title, author, year, press, pages, printed_title FROM scan_items WHERE id = ?").bind(item).first<any>();
+    if (!row) return null;
+    const { printed_title, ...it } = row;
+    if (printed_title) Object.assign(it, { title: printed_title, catalog_title: row.title });
     const base = `scan/${item}/`;
     const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'scan' ORDER BY t.id").bind(base, upTo(base)).all<{ id: string; status: string; worked: number }>()).results
       .map((r) => ({ id: r.id, n: Number(r.id.slice(base.length + 1)), status: r.status, worked: r.status !== "done" && !!r.worked }));
@@ -1941,15 +1952,17 @@ async function scans(env: Env, url: URL) {
   const done = await remember("scan-done", 300e3, async () => new Map((await env.DB.prepare(
     "SELECT substr(id, 6, length(id) - 11) AS item, COUNT(*) AS n FROM tasks WHERE section = 'scan' AND status = 'done' GROUP BY item",
   ).all<{ item: string; n: number }>()).results.map((r) => [r.item, r.n])));
-  const where = q ? "WHERE instr(title, ?1) > 0 OR instr(author, ?1) > 0" : "";
+  const where = q ? "WHERE instr(title, ?1) > 0 OR instr(author, ?1) > 0 OR instr(printed_title, ?1) > 0" : "";
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n, SUM(pages) AS pages FROM scan_items ${where}`).bind(...(q ? [q] : [])).first<{ n: number; pages: number }>()) ?? { n: 0, pages: 0 };
   // Volumes of one printing (same title, author, year and press) are one book in the list, with its volumes.
   // Books with typed pages first, then by printed year.
-  const rows = (await env.DB.prepare(`SELECT id, title, author, year, press, pages FROM scan_items ${where} ORDER BY year, id`).bind(...(q ? [q] : [])).all<any>()).results;
+  const rows = (await env.DB.prepare(`SELECT id, title, author, year, press, pages, printed_title FROM scan_items ${where} ORDER BY year, id`).bind(...(q ? [q] : [])).all<any>()).results;
   const books = new Map<string, any>();
   for (const r of rows) {
     const k = [r.title, r.author, r.year, r.press].join("|"), d = done.get(r.id) ?? 0;
     const b = books.get(k) ?? { id: r.id, title: r.title, author: r.author, year: r.year, press: r.press, pages: 0, done: 0, volumes: [] as any[] };
+    // A title page two owners copied names the book in place of a catalogue title in Latin letters.
+    if (r.printed_title && !b.catalog_title) Object.assign(b, { title: r.printed_title, catalog_title: r.title });
     b.pages += r.pages; b.done += d; b.volumes.push({ id: r.id, pages: r.pages, done: d });
     books.set(k, b);
   }
@@ -1973,7 +1986,11 @@ async function scanPage(env: Env, id: string) {
   const base = id.slice(0, id.lastIndexOf("/") + 1);
   const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'scan' ORDER BY t.id").bind(base, upTo(base)).all<{ id: string; status: string; worked: number }>()).results
     .map((p) => ({ n: Number(p.id.slice(base.length + 1)), state: p.status === "done" ? "done" : p.worked ? "worked" : "" }));
-  return { id, status: row.status, task: await hydrate(env, row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
+  const task = await hydrate(env, row.payload);
+  const item = id.slice("scan/".length, id.lastIndexOf("/"));
+  const printed = task?.book ? (await env.DB.prepare("SELECT printed_title FROM scan_items WHERE id = ?").bind(item).first<{ printed_title: string | null }>())?.printed_title : null;
+  if (printed) task.book = { ...task.book, title: printed, catalog_title: task.book.title };
+  return { id, status: row.status, task, pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
 /**
@@ -2746,6 +2763,8 @@ export default {
       });
       if (p === "/api/texts") return json(await textList(env, url.searchParams.get("section") ?? "", Math.max(1, Number(url.searchParams.get("page") ?? 1) || 1), (url.searchParams.get("q") ?? "").slice(0, 40)), 200, { "cache-control": "public, max-age=60" });
       if (p.startsWith("/api/text/")) { const ti = await textItem(env, decodeURIComponent(p.slice("/api/text/".length))); return ti ? json(ti, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown item.", 404); }
+      // The titles two owners copied from title pages, for books catalogued in Latin letters: { item: title }.
+      if (p === "/api/scan-titles") return json(await remember("scan-titles", 300e3, async () => Object.fromEntries((await env.DB.prepare("SELECT id, printed_title FROM scan_items WHERE printed_title IS NOT NULL").all<{ id: string; printed_title: string }>()).results.map((r) => [r.id, r.printed_title]))), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/scans") { const s = await scans(env, url); return s ? json(s, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown book.", 404); }
       if (p.startsWith("/api/scan/")) { const sp = await scanPage(env, decodeURIComponent(p.slice("/api/scan/".length))); return sp ? json(sp, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown page.", 404); }
       if (p === "/api/links") { const r = await unitLinks(env, url.searchParams.get("task") ?? ""); return r ? json(r, 200, { "cache-control": "public, max-age=120" }) : json({ error: "unknown section" }, 400); }

@@ -4,7 +4,7 @@ import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, METER_BY_KEY } from "./meters.ts";
 
-export const METER_CHECKER_VERSION = "meter-0.8.1"; // 0.8.1: a final ya after fatha is the alif maqsura printed with its dots (الثأي); 0.8.0: the nun of tanween before a dropped wasl takes a kasra (عَلِيًّا ٱبْنِي); the silent waw of «عمرو»; الخرم at the opening of الطويل والوافر والهزج والمتقارب والمضارع and نقل حركة الهمزة, only where nothing else fits; 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
+export const METER_CHECKER_VERSION = "meter-0.9.0"; // 0.9.0: «أنا» read short (أَنَ) where nothing else fits; a word-opening alif the edition prints bare may carry its hamza (اسخطت → أسخطت), and an edition's «ألناس» be written with the article's wasl; the munsarih may end in مفعولن (القطع); 0.8.1: a final ya after fatha is the alif maqsura printed with its dots (الثأي); 0.8.0: the nun of tanween before a dropped wasl takes a kasra (عَلِيًّا ٱبْنِي); the silent waw of «عمرو»; الخرم at the opening of الطويل والوافر والهزج والمتقارب والمضارع and نقل حركة الهمزة, only where nothing else fits; 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
 
 /** A meter task: one poem, its unvowelled lines cut from the pinned source. */
 export interface MeterTask {
@@ -43,6 +43,30 @@ function matchWhole(sadr: string, ajuz: string, meter: string) {
     }
   }
   return null;
+}
+
+/**
+ * The edition's letters, read as its print writes them: a word-opening alif it prints bare may carry the hamza the
+ * word has (اسخطت، ارضائه، اني: أسخطت، إرضائه، أني), and a hamza it prints on the article's alif (ألناس، ألصوم) may
+ * be written as the wasl it is. Every other letter stays as the edition has it.
+ */
+export function sameLetters(edition: string, line: string) {
+  const a = lettersKey(edition).split(" "), b = lettersKey(line).split(" ");
+  if (a.length !== b.length) return false;
+  return a.every((x, k) => {
+    const y = b[k];
+    if (x === y) return true;
+    if (x.length !== y.length) return false;
+    // The word may open with و or ف before the alif.
+    for (const at of [0, 1]) {
+      if (at === 1 && !"وف".includes(x[0])) break;
+      if (x.slice(0, at) !== y.slice(0, at) || x.slice(at + 1) !== y.slice(at + 1)) continue;
+      const e = x[at], w = y[at];
+      if (e === "ا" && (w === "أ" || w === "إ")) return true;
+      if ((e === "أ" || e === "إ") && w === "ا" && x[at + 1] === "ل") return true;
+    }
+    return false;
+  });
 }
 
 /** Meters whose line may lose its first letter (الخرم: the first moving letter of the opening watad). */
@@ -147,9 +171,9 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
     if (!r.sadr || !r.ajuz) return reject(`line ${line.n}: both halves are needed`);
     // The edition's letters, or those of an approved reading of the line.
     const texts = [line, ...(line.readings ?? []).map((x) => ({ sadr: x.sadr ?? line.sadr, ajuz: x.ajuz ?? line.ajuz }))];
-    const reading = texts.findIndex((t) => lettersKey(r.sadr!) === lettersKey(t.sadr) && lettersKey(r.ajuz!) === lettersKey(t.ajuz));
+    const reading = texts.findIndex((t) => sameLetters(t.sadr, r.sadr!) && sameLetters(t.ajuz, r.ajuz!));
     if (reading < 0) {
-      if (!texts.some((t) => lettersKey(r.sadr!) === lettersKey(t.sadr))) return reject(`line ${line.n}: the letters of the first half differ from the source`);
+      if (!texts.some((t) => sameLetters(t.sadr, r.sadr!))) return reject(`line ${line.n}: the letters of the first half differ from the source`);
       return reject(`line ${line.n}: the letters of the second half differ from the source`);
     }
     const s = scanHemistich(r.sadr);
@@ -158,9 +182,14 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
     let m = e ? null : matchLine(s.units, a.units, sub.meter), mudawwar = false;
     if (!m && (m = matchWhole(r.sadr, r.ajuz, sub.meter))) mudawwar = true;
     // The old licences, only where nothing else fits: الخرم (the line opens one letter short) and نقل الحركة.
-    let licence: "kharm" | "naql" | undefined;
+    let licence: "kharm" | "naql" | "ana" | undefined;
     if (!m && !e && KHARM.has(sub.meter) && (m = matchLine("1" + s.units, a.units, sub.meter))) licence = "kharm";
     if (!m && !e && (m = matchNaql(r.sadr, r.ajuz, sub.meter))) licence = "naql";
+    // «أنا» read short (أَنَ): its alif is only written, as the poets read it.
+    if (!m && !e) {
+      const s2 = scanHemistich(r.sadr, { ana: true }), a2 = scanHemistich(r.ajuz, { ana: true });
+      if (!s2.errors.length && !a2.errors.length && ((m = matchLine(s2.units, a2.units, sub.meter)) || (KHARM.has(sub.meter) && (m = matchLine("1" + s2.units, a2.units, sub.meter))))) licence = "ana";
+    }
     if (!m && e) return reject(`line ${line.n}: ${e.message} (letter «${e.letter}» at ${e.pos})`);
     if (!m) return reject(`line ${line.n} does not fit ${METER_BY_KEY[sub.meter].ar} (${s.units} / ${a.units})`);
     scanned.push({ n: line.n, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet, form: m.form, musarra: m.musarra, ...(mudawwar ? { mudawwar } : {}), ...(reading ? { reading } : {}), ...(licence ? { licence } : {}) });

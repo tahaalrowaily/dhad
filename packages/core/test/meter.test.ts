@@ -207,3 +207,30 @@ test("meter 0.8.1: a final ya after fatha is the alif maqsura printed with its d
   // a ya after fatha inside a word still needs its sukun
   assert.notDeepEqual(scanHemistich("عَلَيهِ").errors, []);
 });
+
+// meter-0.9.0, from the text issues of al-Mutanabbi's diwan (2026-12-10).
+const one = (sadr: string, ajuz: string, meter: string, vs: string, va: string) => checkMeterSubmission(
+  { id: "meter/t", section: "meter", poem: {}, source: { repo: "x", commit: "0", path: "x" }, lines: [{ n: 1, sadr, ajuz }] } as MeterTask,
+  { task: "meter/t", meter, lines: [{ n: 1, sadr: vs, ajuz: va }] });
+
+test("«أنا» may be read short (أَنَ) where nothing else fits", () => {
+  const r = one("أريك الرضى لو أخفت النفس خافيا", "وما أنا عن نفسي ولا عنك راضيا", "tawil",
+    "أُرِيكَ الرِّضَى لَوْ أَخْفَتِ النَّفْسُ خَافِيَا", "وَمَا أَنَا عَنْ نَفْسِي وَلَا عَنْكَ رَاضِيَا");
+  assert.equal(r.verdict, "ACCEPTED", r.reason);
+  assert.equal((r.output as any).lines[0].licence, "ana");
+});
+
+test("a word-opening alif the edition prints bare may carry its hamza; no other letter may change", () => {
+  const ed = ["وبمهجتي يا عاذلي الملك الذي", "اسخطت كل الناس في ارضائه"] as const;
+  const vs = "وَبِمُهْجَتِي يَا عَاذِلِي الْمَلِكُ الَّذِي";
+  assert.equal(one(ed[0], ed[1], "kamil", vs, "أَسْخَطْتُ كُلَّ النَّاسِ فِي إِرْضَائِهِ").verdict, "ACCEPTED");
+  // The edition's own hamza stays: إسخطت printed is not أسخطت.
+  assert.equal(one(ed[0], "إسخطت كل الناس في ارضائه", "kamil", vs, "أَسْخَطْتُ كُلَّ النَّاسِ فِي إِرْضَائِهِ").verdict, "REJECTED");
+});
+
+test("an edition's «ألناس» is the article; the munsarih may end in مفعولن", () => {
+  assert.equal(one("ألناس ما لم يروك أشباه", "والدهر لفظ وأنت معناه", "munsarih",
+    "ٱلنَّاسُ مَا لَمْ يَرَوْكَ أَشْبَاهُ", "وَالدَّهْرُ لَفْظٌ وَأَنْتَ مَعْنَاهُ").verdict, "ACCEPTED");
+  assert.equal(one("أوه بديل من قولتي واها", "لمن نأت والبديل ذكراها", "munsarih",
+    "أَوْهِ بَدِيلٌ مِنْ قَوْلَتِي وَاهَا", "لِمَنْ نَأَتْ وَالْبَدِيلُ ذِكْرَاهَا").verdict, "ACCEPTED");
+});

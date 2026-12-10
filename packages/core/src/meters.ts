@@ -17,6 +17,8 @@ export const FEET: Record<string, Foot> = Object.fromEntries([
   F("mutafailatun", "متَفاعلاتن", "111011010"), F("mutfailatun", "متْفاعلاتن", "101011010"), F("mutafailan", "متَفاعلانْ", "11101100"), F("mutfailan", "متْفاعلانْ", "10101100"),
   F("failatun", "فاعلاتن", "1011010"), F("failatun_k", "فعِلاتن", "111010"), F("failatun_t", "فالاتن", "101010"), F("failatu", "فاعلاتُ", "101101"), F("failatu_s", "فعِلاتُ", "11101"),
   F("mafulatu", "مفعولاتُ", "1010101"), F("muftailun", "مفتعلن", "101110"),
+  // القطع in the munsarih's last foot: مستفعلْ, said مفعولن.
+  F("mafulun", "مفعولن", "101010"),
 ].map((f) => [f.key, f]));
 
 type Slot = string[]; // allowed foot keys at one position
@@ -54,7 +56,7 @@ export const METERS: Meter[] = [
     { form: "tam", sadr: [failat, failat, ["failun", "failun_k"]], ajuz: [failat, failat, ["failun", "failun_k", "failatun", "failatun_k"]] },
     same("majzu", [failat, ["failatun", "failatun_k", "failun", "failun_k"]]) ] },
   { key: "sari", ar: "السريع", forms: [same("tam", [mustaf, mustaf, ["failun", "failun_k", "falun"]])] },
-  { key: "munsarih", ar: "المنسرح", forms: [same("tam", [mustaf, ["mafulatu", "failatu"], ["mustafilun", "muftailun", "mutafilun"]])] },
+  { key: "munsarih", ar: "المنسرح", forms: [same("tam", [mustaf, ["mafulatu", "failatu"], ["mustafilun", "muftailun", "mutafilun", "mafulun"]])] },
   { key: "khafif", ar: "الخفيف", forms: [same("tam", [failat, ["mustafilun", "mutafilun"], ["failatun", "failatun_k", "failatun_t", "failun", "failun_k"]])] },
   { key: "mudari", ar: "المضارع", forms: [same("majzu", [["mafailu", "mafailun"], ["failatun"]])] },
   { key: "muqtadab", ar: "المقتضب", forms: [same("majzu", [["failatu", "mafulatu"], ["muftailun"]])] },

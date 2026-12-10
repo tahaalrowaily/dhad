@@ -34,6 +34,15 @@ export interface ScanResult { units: string; errors: ScanError[] }
 export interface ScanOptions {
   /** نقل حركة الهمزة: the word-opening hamzas (in order) whose vowel moves to the still letter before them. */
   naql?: (k: number) => boolean;
+  /** «أنا» read short (أَنَ), its alif only written, as the poets use it before a moving letter. */
+  ana?: boolean;
+}
+
+/** The written-only alif of «أنا» (also «وأنا»، «فأنا»): the word's last letter, after أ ن. */
+function anaAlif(cs: Cluster[], i: number) {
+  const c = cs[i];
+  if (c.ch !== ALIF || !c.wordEnd || c.wordStart || i < 2 || cs[i - 1].ch !== "ن" || cs[i - 2].ch !== "أ") return false;
+  return cs[i - 2].wordStart || (i >= 3 && cs[i - 3].wordStart && !cs[i - 2].wordStart && "وف".includes(cs[i - 3].ch));
 }
 
 export function clusters(text: string): Cluster[] {
@@ -131,6 +140,7 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
     // Unmarked alif or alif maqsura: a long vowel after fatha, silent otherwise
     // (the alif after tanween fath or after the plural waw).
     if ((c.ch === ALIF || c.ch === ALIF_MAQSURA) && (bare || c.marks === SUKUN)) {
+      if (opts.ana && anaAlif(cs, i)) continue;
       if (prev && !c.wordStart && vowelOf(prev) === "a" && !hasTanween(prev) && !prev.marks.includes(SUKUN)) push("0", "l");
       else if (c.wordStart) err(c, "alif opening a word needs a hamza (أ إ) or a wasla (ٱ)");
       // else silent

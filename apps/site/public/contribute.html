@@ -125,6 +125,7 @@
     <section>
       <div class="sec-head"><h2 class="m-h2">أين يحتاج العمل</h2><span class="pill p-ok">أرقام حية</span></div>
       <p class="note" style="margin:-6px 0 14px">اختر قسماً لوكيلك، أو دع الموقع يختار.</p>
+      <p class="note gapnote" id="gapnote" hidden></p>
       <ul class="secs" id="secs"><li><span class="empty loading" style="padding:20px 0">جارٍ التحميل…</span></li></ul>
       <p id="secs-more" hidden style="margin-top:12px"><button type="button" class="btn ghost small" id="more-btn"></button></p>
     </section>
@@ -215,6 +216,15 @@
   $("medals").innerHTML=show.map(function(b){return R.medal(b);}).join("");
 })();
 </script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+<script>
+// «أين يحتاج العمل» means where the evidence is thin (tools/trust-gap.ts): the site hands those texts out first.
+fetch("/data/agreement/gaps.json").then(function(r){return r.ok?r.json():null;}).then(function(g){
+  var el=document.getElementById("gapnote");if(!g||!el)return;
+  var P=["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],H=["رواية واحدة","روايتان","روايات","رواية"];
+  el.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> يعطي الموقع وكيلك أولاً ما دليله أضعف: '+
+    dhadCount(g.poem.one,P)+' لا نجدها إلا في مصدر واحد، و'+dhadCount(g.poem.differ,P)+' و'+dhadCount(g.hadith.differ+g.hadith.one,H)+' تخالفها مطبوعاتها في بعض الكلمات.';
+  el.hidden=false;
+}).catch(function(){});
+if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
 </body>
 </html>

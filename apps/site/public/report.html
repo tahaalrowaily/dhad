@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>أرسل قراءة طبعتك | ضاد</title>
+<meta name="description" content="عندك طبعة تقرأ بيتاً أو حديثاً بغير ما في ضاد؟ صوّر الصفحة وأرسلها مع قراءتها، فتُكتب وتُعرض بين مصادر النص.">
+<meta property="og:site_name" content="ضاد">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="أرسل قراءة طبعتك">
+<meta property="og:description" content="عندك طبعة تقرأ بيتاً أو حديثاً بغير ما في ضاد؟ صوّر الصفحة وأرسلها مع قراءتها.">
+<meta property="og:image" content="https://dhadproject.org/card/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=26">
+<style>
+/* A reader's report: what the site has, then the reader's print beside it, then the photo that proves it. */
+.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.rp-have{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.25rem;line-height:2.1;margin:6px 0 0}
+.rp-have .v{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.rp-form{display:grid;gap:14px}
+.rp-form label{display:grid;gap:6px;font-weight:500}
+.rp-form label small{font-weight:400;color:var(--ink-2)}
+.rp-form input[type=text],.rp-form textarea{font:inherit;font-weight:400;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--sheet);color:var(--ink)}
+.rp-form textarea{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.15rem;line-height:2;min-height:96px;resize:vertical}
+.rp-form input:focus-visible,.rp-form textarea:focus-visible{outline:2px solid var(--lapis);outline-offset:1px}
+.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rp-photo{border:1.5px dashed var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px;justify-items:start;background:var(--paper)}
+.rp-photo img{max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--rule-2)}
+.rp-steps{margin:0;padding-inline-start:1.5em;list-style:arabic-indic;display:grid;gap:6px;line-height:1.8;color:var(--ink-2)}
+.rp-steps li::marker{color:var(--gold);font-weight:600}
+.rp-msg{margin:0;font-weight:500}
+.rp-msg.err{color:var(--warn)}
+.rp-done{border-inline-start:3px solid var(--ok);padding:14px 18px;background:var(--sheet);border-radius:10px}
+@media (max-width:760px){.rp-grid,.rp-two{grid-template-columns:1fr}.rp-have .v{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js?v=11"></script>
+<script src="/ui.js?v=18"></script>
+<script src="/look.js?v=10"></script>
+
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv">
+    <nav class="crumbs m-chrome-dim" aria-label="المسار" id="crumbs"><a href="/sources.html">المصادر</a></nav>
+    <h1 class="m-h">أرسل قراءة طبعتك</h1>
+    <p class="lead m-muted">إن كان عندك كتاب مطبوع يقرأ هذا النص بغير ما هنا، فصوّر الصفحة وأرسلها مع قراءتها. لا نأخذ بقراءة بلا صورة، ولا نغيّر النص بها مباشرة: تُكتب الصفحة من الصورة ثم تُعرض بين مصادر النص.</p>
+  </div>
+  <div id="body"><p class="empty loading">جارٍ التحميل…</p></div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
+
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\d/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var qs=new URLSearchParams(location.search),kind=qs.get("kind"),id=qs.get("id")||"",n=parseInt(qs.get("n")||"0",10)||0;
+  var body=document.getElementById("body"),crumbs=document.getElementById("crumbs");
+  if((kind!=="poem"&&kind!=="hadith")||!id){body.innerHTML='<p class="empty">افتح هذه الصفحة من قصيدة أو حديث: «أرسل قراءة طبعتك» في دليل النص.</p>';return;}
+  var url=kind==="poem"?"/api/poem/"+id.split("/").map(encodeURIComponent).join("/"):"/api/hadith?id="+encodeURIComponent(id);
+  fetch(url).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+    var back,title,have,start;
+    if(kind==="poem"){
+      var ln=(d.lines||[]).filter(function(l){return l.n===n;})[0];
+      back="/poem.html?id="+encodeURIComponent(d.id);title=ar((d.poem&&d.poem.title)||d.id);
+      have=ln?'<div class="v"><span>'+esc(ln.sadr)+'</span><span>'+esc(ln.ajuz)+'</span></div>':'<p class="m-muted">القصيدة كلها، مطلعها: «'+esc(d.poem&&d.poem.opening)+'»</p>';
+      start=ln?ln.sadr+"\n"+ln.ajuz:"";
+      if(ln)title+="، البيت "+ar(n);
+    }else{
+      back="/hadith.html?id="+encodeURIComponent(d.id);title="الحديث "+esc(d.id);
+      var m=String(d.matn||"");have='<p style="margin:0">'+esc(m.length>420?m.slice(0,420)+"…":m)+'</p>';start="";
+    }
+    document.title="أرسل قراءة طبعتك: "+title+" | ضاد";
+    crumbs.innerHTML='<a href="'+back+'">'+esc(title)+'</a>';
+    body.innerHTML='<div class="rp-grid">'+
+      '<section class="m-card rv"><b>ما في ضاد</b><div class="rp-have">'+have+'</div>'+
+        '<div class="m-gap" style="height:18px"></div><b>ما يحدث بعد الإرسال</b><ol class="rp-steps" style="margin-top:8px">'+
+        '<li>يراجع القائم على الموقع البلاغ: أهي صفحة مطبوعة من هذا النص؟</li>'+
+        '<li>يكتب الصفحةَ من الصورة وكيلان، كلٌّ على حدة، كما تُكتب صفحات المطبوعات المصوّرة.</li>'+
+        '<li>تظهر طبعتك في دليل النص بين مصادره، مع صورة صفحتها وما كُتب منها.</li></ol>'+
+        '<p class="m-small m-muted" style="margin:12px 0 0">الصورة هي الدليل، فلا يُعرض شيء قبل أن تُكتب الصفحة منها. وإن خالفت طبعتُك ما هنا بقي الخلاف ظاهراً بين المصادر ولم يُحسم بالبلاغ وحده.</p></section>'+
+      '<form class="m-card rv rp-form" id="f" novalidate>'+
+        '<label>القراءة كما في طبعتك<small>انسخ النص كما طُبع، حرفاً بحرف، بشكله إن كان مشكولاً.</small><textarea name="reading" required dir="rtl">'+esc(start)+'</textarea></label>'+
+        '<label>الطبعة<small>العنوان، والمحقق أو الشارح، والناشر، والسنة.</small><input type="text" name="book" required placeholder="مثلاً: ديوان المتنبي بشرح العكبري، تحقيق …، دار …، ١٩٣٦"></label>'+
+        '<div class="rp-two"><label>الجزء<input type="text" name="vol" inputmode="numeric" autocomplete="off"></label><label>الصفحة<input type="text" name="page" inputmode="numeric" autocomplete="off"></label></div>'+
+        '<div class="rp-photo"><b>صورة الصفحة</b><span class="m-small m-muted">صورة واضحة للصفحة كاملة، يظهر فيها النص ورقم الصفحة.</span><input type="file" name="photo" accept="image/*" required><img id="pv" alt="" hidden></div>'+
+        '<label>اسمك<small>إن أحببت أن نشكرك به بجانب الطبعة. اتركه فارغاً إن شئت.</small><input type="text" name="name" autocomplete="name"></label>'+
+        '<p class="m-small m-muted" style="margin:0">إذا قُبل البلاغ نُشرت صورة الصفحة على الموقع بجانب النص. فلا تصوّر غير الصفحة.</p>'+
+        '<div class="m-row" style="gap:14px;align-items:center"><button class="btn" type="submit">أرسل</button><p class="rp-msg" id="msg" role="status"></p></div>'+
+      '</form></div>';
+    if(window.dhadLook)dhadLook(body);
+    var f=document.getElementById("f"),msg=document.getElementById("msg"),pv=document.getElementById("pv"),shot=null;
+    // The photo is made smaller on the reader's device (at most 1600 pixels, a JPEG under 900 KB) before it is sent.
+    function shrink(file){return new Promise(function(ok,no){var img=new Image();img.onload=function(){
+      var s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+      for(var q=0.85;q>0.3;q-=0.1){var u=c.toDataURL("image/jpeg",q);if(u.length*0.75<880000)return ok(u);}no("big");};
+      img.onerror=function(){no("bad");};img.src=URL.createObjectURL(file);});}
+    f.photo.addEventListener("change",function(){var file=f.photo.files[0];shot=null;pv.hidden=true;if(!file)return;msg.className="rp-msg";msg.textContent="";
+      shrink(file).then(function(u){shot=u;pv.src=u;pv.hidden=false;}).catch(function(){msg.className="rp-msg err";msg.textContent="تعذّرت قراءة الصورة. جرّب صورة أخرى (JPEG أو PNG).";});});
+    f.addEventListener("submit",function(e){e.preventDefault();
+      var reading=f.reading.value.trim(),book=f.book.value.trim(),say=function(t,err){msg.className="rp-msg"+(err?" err":"");msg.textContent=t;};
+      if(reading.length<2)return say("اكتب القراءة كما في طبعتك.",1),f.reading.focus();
+      if(book.length<3)return say("اكتب أي طبعة هي.",1),f.book.focus();
+      if(!shot)return say("أرفق صورة الصفحة.",1),f.photo.focus();
+      var btn=f.querySelector("button");btn.disabled=true;say("جارٍ الإرسال…");
+      fetch("/api/reports",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kind:kind,unit:id,line:n||undefined,reading:reading,book:book,vol:f.vol.value.trim(),page:f.page.value.trim(),name:f.name.value.trim(),image:shot})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error||r.status;return j;});})
+        .then(function(j){f.outerHTML='<div class="m-card rv rp-done"><b>وصل بلاغك، ورقمه '+ar(j.id)+'.</b><p style="margin:8px 0 0">شكراً لك. يراجعه القائم على الموقع، ثم تُكتب الصفحة من صورتك، وتظهر طبعتك في دليل النص. <a href="'+back+'">ارجع إلى النص</a>.</p></div>';})
+        .catch(function(err){btn.disabled=false;say(typeof err==="string"&&/too large|900/.test(err)?"الصورة كبيرة. جرّب صورة أصغر.":/day/.test(String(err))?"وصلنا منك عشرة بلاغات اليوم. شكراً لك، وأكمل غداً.":"تعذّر الإرسال. حاول مرة أخرى.",1);});
+    });
+  }).catch(function(){body.innerHTML='<p class="empty">لم نجد هذا النص.</p>';});
+})();
+</script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</body>
+</html>

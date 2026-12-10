@@ -113,6 +113,31 @@
     }).join("؛ و") + ".</p>";
   };
 
+  // Prints readers brought (PLAN-sources idea 11): accepted reports, their page photo, and whether two agents typed it.
+  var reportList = null;
+  var reportsOf = function (kind, id) {
+    reportList = reportList || fetch("/api/reports").then(function (r) { return r.ok ? r.json() : { reports: [] }; }).then(function (j) { return j.reports || []; }).catch(function () { return []; });
+    return reportList.then(function (all) { return all.filter(function (r) { return r.kind === kind && r.unit === id; }); });
+  };
+  var reportsHtml = function (rs) {
+    if (!rs.length) return "";
+    return rs.map(function (r) {
+      var num = function (x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+      var where = [r.vol ? "ج" + num(r.vol) : "", r.page ? "ص" + num(r.page) : ""].filter(Boolean).join("، ");
+      return '<p class="ha">' + I("book") + "<span>طبعة أرسلها قارئ" + (r.name ? " (" + esc(r.name) + ")" : "") + ": <b>" + esc(r.book) + "</b>" + (where ? "، " + where : "") +
+        (r.line ? "، في البيت " + ar(r.line) : "") + '. <a href="/scan.html?id=' + encodeURIComponent(r.scan) + '">صورة الصفحة</a>، ' +
+        (r.typed ? "كتبها منها وكيلان واتفقا." : "تنتظر أن يكتبها منها وكيلان.") + "</span></p>";
+    }).join("");
+  };
+  var withReports = function (box, kind, id, filled, fill) {
+    return reportsOf(kind, id).then(function (rs) {
+      var h = reportsHtml(rs);
+      if (!h) return filled;
+      if (filled) { box.insertAdjacentHTML("beforeend", h); if (window.dhadLook) dhadLook(box); return true; }
+      return fill(h);
+    });
+  };
+
   /** What the sources say about one unit. Resolves true when the box was filled. opts.quoted: [{ name, href, same }]. */
   var unit = function (box, kind, key, id, opts) {
     if (!box) return Promise.resolve(false);
@@ -130,7 +155,7 @@
         if (!u || !Object.keys(u.s || {}).length) return q ? fill(q) : false;
         return fill(unitHtml(I0, u) + q + histHtml(two[1] && two[1][id]) + (kind === "tafsir" ? NOTE.replace("علامات المحققين)", "علامات المحققين، رسم المصحف في كلمات الآية، والآية التي تضعها بعض الطبعات فوق تفسيرها)") : NOTE));
       });
-    }).catch(function () { return q ? fill(q) : false; });
+    }).catch(function () { return q ? fill(q) : false; }).then(function (ok) { return withReports(box, kind, id, ok, fill); });
   };
 
   /**

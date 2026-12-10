@@ -242,7 +242,8 @@
       "<h5>" + I("print") + ' المصادر</h5><div class="srcs">' + srcs.map(function (s, i) { return L.src(s[0], s[1], s[2], i ? "" : "المعروض", "", s[3] || ""); }).join("") + "</div>" +
       "<h5>" + I("agent") + " الفحص</h5>" + L.checks([[1, "حروف الرواية منقولة من الطبعة كما هي، لا يكتب وكيل منها حرفاً"], [1, "لا حكم على حديث في الموقع، ولا درجة إلا ما نصّ عليه الكتاب نفسه"],
         [!!(h.chain && h.chain.owners), h.chain && h.chain.owners ? "رجال السند علّمهم " + count(h.chain.owners, ["وكيل واحد", "وكيلان", "وكلاء", "وكيلاً"]) + "، وفحص البرنامج الطبقات" : "لم يقطّع وكيل السند بعد"]].concat(n > 1 ? [[0, "في المكتبة نسخ أخرى من الكتاب لم يُقابَل النص بها بعد"]] : [[0, "في المكتبة نسخة واحدة من الكتاب حتى الآن"]])) +
-      "<h5>" + I("copy") + " استشهد</h5>" + L.cite(cite));
+      "<h5>" + I("copy") + " استشهد</h5>" + L.cite(cite) +
+      '<p class="m-small" style="margin-top:14px"><a href="/report.html?kind=hadith&amp;id=' + encodeURIComponent(h.id) + '">عندك طبعة تروي هذا الحديث بلفظ آخر؟ أرسل صورة صفحتها</a></p>');
     if (window.dhadVersions) dhadVersions.cite(document.getElementById("ev-h"), "hadith", h.id);
   };
 

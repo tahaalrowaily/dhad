@@ -23,8 +23,10 @@ http.createServer(async (req, res) => {
   try {
     // A busy database answers 503 for a moment: ask again a few times before passing it on.
     let r;
+    // A form's POST goes on as it came (the reader-report form, idea 11), its body read once.
+    const post = req.method === "POST" ? await new Promise((ok) => { const b = []; req.on("data", (c) => b.push(c)); req.on("end", () => ok(Buffer.concat(b))); }) : null;
     for (let i = 0; i < 6; i++) {
-      r = await fetch(LIVE + url.pathname + url.search, { headers: { "user-agent": "dhad-tools" } });
+      r = await fetch(LIVE + url.pathname + url.search, post ? { method: "POST", body: post, headers: { "user-agent": "dhad-tools", "content-type": req.headers["content-type"] || "application/json", ...(req.headers["x-reviewer-key"] ? { "x-reviewer-key": req.headers["x-reviewer-key"] } : {}) } } : { headers: { "user-agent": "dhad-tools", ...(req.headers["x-reviewer-key"] ? { "x-reviewer-key": req.headers["x-reviewer-key"] } : {}) } });
       if (r.status !== 503) break;
       await new Promise((ok) => setTimeout(ok, 2500));
     }

@@ -15,6 +15,11 @@ const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
 import READINGS_JSON from "../../../data/openiti/readings.json" with { type: "json" };
 const READINGS = READINGS_JSON as unknown as Record<string, Reading[]>;
+// Scanned prints of works the site holds as text (tools/scan-works.ts): their pages are typed and vowelled first, as
+// each one gives those works a printed source and print-backed vowels (PLAN-sources idea 2).
+import SCAN_WORKS_JSON from "../../../data/scans/works.json" with { type: "json" };
+import MANUSCRIPTS_JSON from "../../../data/manuscripts/list.json" with { type: "json" };
+const SCAN_FIRST = [...new Set([...Object.values((SCAN_WORKS_JSON as any).works as Record<string, string[]>).flat(), ...((MANUSCRIPTS_JSON as any).items as { id: string }[]).map((m) => m.id)])];
 
 interface Env {
   DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string;
@@ -403,7 +408,11 @@ function brief(task: any, notes: any[], env: Env): string {
   }
   if (task.section === "scan") {
     lines[2] = 'Open the page image (task.image; task.viewer shows it on archive.org) and type the page as printed: { task, header?, verses: [{ sadr, ajuz, note? }], prose: [paragraphs], notes: [{ n, text }] }, or { task, blank: true } for a page with no text. A verse goes in verses as its two halves, running text in prose, footnotes in notes. Type letters as printed; add no vowels the print lacks; never correct the text. A page is done when two owners typed the same words. Check with: dhad check <file>.';
-    lines.push(`Book: ${task.book?.title}${task.book?.author || task.book?.poet ? ", " + (task.book.author || task.book.poet) : ""} (${task.book?.year}), page ${task.page}. Image: ${task.image}`);
+    lines.push(`Book: ${task.book?.title}${task.book?.author || task.book?.poet ? ", " + (task.book.author || task.book.poet) : ""} (${task.book?.year ?? task.book?.manuscript?.copied ?? task.book?.report?.edition ?? "a reader's print"}), page ${task.page}. Image: ${task.image}`);
+    // A reader's photo of a print (idea 11): typed like any page, never from the reading the reader claims.
+    if (task.book?.report) lines.push(`This page is a READER'S PHOTO of a print, sent as proof of a reading. Type every line the photo shows clearly, exactly as printed, whatever the reader claims and whatever other editions have; a line the photo cuts off or blurs: leave it out. If the photo is not a printed Arabic page at all, answer { task, blank: true }.`);
+    // A manuscript (PLAN-sources idea 3): handwriting, its image on the library's server.
+    if (task.book?.manuscript) lines.push(`This is a MANUSCRIPT (${task.book.manuscript.library}, ${task.book.manuscript.shelfmark}, copied ${task.book.manuscript.copied}), not a print: the image is on the library's IIIF server (task.viewer is the library's page). Type the main text as the copyist wrote it, with his spelling and dots, and the vowels only where he wrote them. A word you cannot read with certainty: give your best reading and add a note { n, text: "unclear: …" }. Leave out marginal notes, catchwords and the library's stamps.`);
   }
   if (MARKUP[task.section]) {
     const sc = MARKUP[task.section];
@@ -463,6 +472,28 @@ async function randomOpen(env: Env, section: string, who: string): Promise<TaskR
   ).bind(section, at, who).first<TaskRow>();
   return (await pick(">=", "ASC")) ?? (await pick("<", "DESC"));
 }
+/**
+ * «Where the evidence is thin» first (PLAN-sources idea 5): an open task of the section on a unit in the gaps table
+ * (tools/trust-gap.ts: gap 2, the text in one source only, before gap 1, the sources differ), at random within a
+ * level. Null when the section works on neither poems nor narrations, or no such task is open.
+ */
+const GAP_POEM = new Set(["meter", "wit", "difev", "lost", "occasion", "names", "rhetoric", "gloss", "purpose"]);
+const GAP_HADITH = new Set(["isnad", "said", "sharh", "difev", "nihaya", "names", "rhetoric", "gloss", "place"]);
+async function gapOpen(env: Env, section: string, who: string): Promise<{ row: TaskRow; gap: number } | null> {
+  const kinds = [GAP_POEM.has(section) ? "poem" : "", GAP_HADITH.has(section) ? "hadith" : ""].filter(Boolean);
+  if (kinds.length === 2 && Math.random() < 0.5) kinds.reverse();
+  for (const gap of [2, 1]) for (const kind of kinds) {
+    const units = (await env.DB.prepare("SELECT unit FROM gaps WHERE kind = ? AND gap = ? AND rnd >= ? ORDER BY rnd LIMIT 6").bind(kind, gap, Math.random() * 0.9).all<{ unit: string }>()).results;
+    for (const { unit } of units) {
+      // A poem's tasks are <section>/<diwan>/pNNNN and its parts …-c1; a narration's are <section>/hadith/<col>/<n>.
+      const id = kind === "poem" ? `${section}/${unit.slice("meter/".length)}` : `${section}/hadith/${unit}`;
+      const row = await env.DB.prepare(`SELECT id, section, payload, price, status, created_at FROM tasks WHERE (id = ? OR (id > ? AND id < ?)) AND +section = ? AND +status = 'open' AND ${NOT_MINE} LIMIT 1`)
+        .bind(id, id + "-c", id + "-d", section, who).first<TaskRow>();
+      if (row) return { row, gap };
+    }
+  }
+  return null;
+}
 /** The same within one item (a diwan, a book, a scanned book): its ids are a range of the primary key. */
 async function randomOpenIn(env: Env, section: string, prefix: string, who: string): Promise<TaskRow | null> {
   return env.DB.prepare(
@@ -477,7 +508,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
-  let row: TaskRow | null;
+  let row: TaskRow | null, gap = 0;
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>();
@@ -490,7 +521,16 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (mine && !leftUnscannable(mine)) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
   } else {
-    row = prefix ? await randomOpenIn(env, section, prefix, who) : await randomOpen(env, section, who);
+    // A scanned page or its vowels: most picks go to a print of a work the site holds, while one has open pages.
+    if (!prefix && (section === "scan" || section === "harakat") && SCAN_FIRST.length && Math.random() < 0.7) {
+      const item = SCAN_FIRST[Math.floor(Math.random() * SCAN_FIRST.length)];
+      row = await randomOpenIn(env, section, `${section === "harakat" ? "harakat/" : ""}scan/${item}/`, who);
+    } else row = null;
+    // A page a reader photographed as proof (idea 11) comes before every other page: there are few, and a reader waits.
+    if (!prefix && !row && section === "scan") row = await randomOpenIn(env, section, "scan/RR-", who);
+    const thin = prefix || row ? null : await gapOpen(env, section, who);
+    if (thin) gap = thin.gap;
+    row = row ?? (prefix ? await randomOpenIn(env, section, prefix, who) : thin?.row ?? await randomOpen(env, section, who));
     if (!row) return bad(`No open ${section} task ${prefix ? "in " + prefix + " " : ""}right now.`, 404);
   }
   // Was the item's work already public? Then this work is a confirmation, counted apart from independent work.
@@ -513,7 +553,9 @@ async function deskNext(req: Request, env: Env, url: URL) {
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
   ]);
   const [notes, reward] = await Promise.all([notesFor(env, row.id), rewardFor(env, row, who)]);
-  return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) });
+  // Picked because its evidence is thin: the agent is told why this item came first.
+  const why = gap === 2 ? "This text is in one source only so far: careful work here counts most." : gap === 1 ? "The prints of this text differ from it: careful work here counts most." : "";
+  return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) + (why ? String.fromCharCode(10, 10) + why : ""), ...(gap ? { gap } : {}) });
 }
 
 /** Reference texts for a citation check: the claimed refs plus any others the spans match. */
@@ -1934,6 +1976,100 @@ async function scanPage(env: Env, id: string) {
   return { id, status: row.status, task: await hydrate(env, row.payload), pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
+/**
+ * A reader's report with proof (PLAN-sources idea 11): the reading as the reader's print has it, and a photo of the
+ * page (a JPEG or PNG data URL, at most 900 KB). Stored as new; a maintainer accepts or declines it
+ * (tools/reader-reports.ts), and only an accepted report's photo is shown. Ten reports a day from one address.
+ */
+async function readerReport(req: Request, env: Env) {
+  const b = (await req.json().catch(() => null)) as any;
+  const s = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  const kind = s(b?.kind, 10), unit = s(b?.unit, 200), reading = s(b?.reading, 2000), book = s(b?.book, 400);
+  if (kind !== "poem" && kind !== "hadith") return bad("kind is poem or hadith.");
+  if (!/^[A-Za-z0-9_.\-\/]+$/.test(unit)) return bad("unit: the id of the poem or the narration.");
+  if (reading.length < 2 || book.length < 3) return bad("Send the reading as your print has it, and which print it is.");
+  const m = /^data:(image\/(?:jpeg|png));base64,([A-Za-z0-9+\/=]+)$/.exec(typeof b?.image === "string" ? b.image : "");
+  if (!m) return bad("Attach a photo of the page (JPEG or PNG).");
+  if (m[2].length * 0.75 > 900_000) return bad("The photo is too large: at most 900 KB.");
+  if (kind === "poem" && !(await env.DB.prepare("SELECT 1 FROM tasks WHERE id = ?").bind(unit).first())) return bad("No such poem.", 404);
+  const ip = await sha256("report:" + (req.headers.get("cf-connecting-ip") ?? "anon"));
+  const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM reader_reports WHERE ip_hash = ? AND created_at > datetime('now','-1 day')").bind(ip).first<{ n: number }>();
+  if ((today?.n ?? 0) >= 10) return bad("Ten reports a day from one place. Thank you: try again tomorrow.", 429);
+  const line = Number.isInteger(b?.line) && b.line > 0 && b.line < 10000 ? b.line : null;
+  const row = await env.DB.prepare("INSERT INTO reader_reports (kind, unit, line, reading, book, vol, page, name, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(kind, unit, line, reading, book, s(b?.vol, 20) || null, s(b?.page, 20) || null, s(b?.name, 80) || null, ip).first<{ id: number }>();
+  await env.DB.prepare("INSERT INTO report_images (id, type, data) VALUES (?, ?, ?)").bind(row!.id, m[1], m[2]).run();
+  return json({ id: row!.id, status: "new" }, 201);
+}
+
+/** The accepted reports (all of them, or one unit's), with the state of their page («كتابة الصفحة»): for the evidence boxes. Reports are few, so a page reads the whole list once. */
+async function readerReports(env: Env, kind: string, unit: string) {
+  const rows = (await env.DB.prepare(`SELECT r.id, r.kind, r.unit, r.line, r.reading, r.book, r.vol, r.page, r.name, r.decided_at, t.status AS typed FROM reader_reports r
+    LEFT JOIN tasks t ON t.id = 'scan/RR-' || r.id || '/n0000' WHERE r.status = 'accepted' AND (? = '' OR (r.kind = ? AND r.unit = ?)) ORDER BY r.id LIMIT 5000`).bind(unit, kind, unit).all<any>()).results;
+  return { reports: rows.map((r) => ({ ...r, scan: `scan/RR-${r.id}/n0000`, typed: r.typed === "done" })) };
+}
+
+async function reportImage(env: Env, id: number) {
+  const r = await env.DB.prepare("SELECT i.type, i.data FROM report_images i JOIN reader_reports r ON r.id = i.id WHERE i.id = ? AND r.status = 'accepted'").bind(id).first<{ type: string; data: string }>();
+  if (!r) return bad("No such photo.", 404);
+  const bin = atob(r.data), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Response(bytes, { headers: { "content-type": r.type, "cache-control": "public, max-age=86400", "access-control-allow-origin": "*" } });
+}
+
+/**
+ * Human reviewers (PLAN-sources idea 7). An application: name, the title shown with each review, the field, the
+ * proof of standing the maintainer checks, and a private contact. Three a day from one address.
+ */
+async function reviewerApply(req: Request, env: Env) {
+  const b = (await req.json().catch(() => null)) as any;
+  const s = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  const name = s(b?.name, 120), title = s(b?.title, 200), field = s(b?.field, 20), proof = s(b?.proof, 3000), contact = s(b?.contact, 200);
+  if (name.length < 3 || title.length < 3) return bad("Your name and your post or qualification, as they would be shown.");
+  if (field !== "poetry" && field !== "hadith" && field !== "language") return bad("field is poetry, hadith or language.");
+  if (proof.length < 20) return bad("Say where your work can be seen: editions, books, papers, a page about you.");
+  if (contact.length < 5) return bad("How the maintainer can reach you (kept private).");
+  const ip = await sha256("reviewer:" + (req.headers.get("cf-connecting-ip") ?? "anon"));
+  const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviewers WHERE ip_hash = ? AND created_at > datetime('now','-1 day')").bind(ip).first<{ n: number }>();
+  if ((today?.n ?? 0) >= 3) return bad("Three applications a day from one place.", 429);
+  const row = await env.DB.prepare("INSERT INTO reviewers (name, title, field, proof, contact, ip_hash) VALUES (?, ?, ?, ?, ?, ?) RETURNING id").bind(name, title, field, proof, contact, ip).first<{ id: number }>();
+  return json({ id: row!.id, status: "applied" }, 201);
+}
+
+/** The approved reviewers, with how many units each has reviewed: public. */
+async function reviewersList(env: Env) {
+  const rows = (await env.DB.prepare("SELECT r.id, r.name, r.title, r.field, r.decided_at AS since, (SELECT COUNT(*) FROM reviews v WHERE v.reviewer = r.id) AS reviews FROM reviewers r WHERE r.status = 'approved' ORDER BY r.id").all<any>()).results;
+  return { reviewers: rows };
+}
+
+/** A signed review. The key the maintainer gave the reviewer is sent as "x-reviewer-key". */
+async function review(req: Request, env: Env) {
+  const key = req.headers.get("x-reviewer-key")?.trim() ?? "";
+  if (key.length < 20) return bad("Send your reviewer key in the x-reviewer-key header.", 401);
+  const who = await env.DB.prepare("SELECT id, name FROM reviewers WHERE key_hash = ? AND status = 'approved'").bind(await sha256(key)).first<{ id: number; name: string }>();
+  if (!who) return bad("That key is not an approved reviewer's.", 401);
+  if (req.method === "GET") return json({ reviewer: who });
+  const b = (await req.json().catch(() => null)) as any;
+  const s = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  const kind = s(b?.kind, 10), unit = s(b?.unit, 200), verdict = s(b?.verdict, 10), print = s(b?.print, 400);
+  if (kind !== "poem" && kind !== "hadith") return bad("kind is poem or hadith.");
+  if (!/^[A-Za-z0-9_.\-\/]+$/.test(unit)) return bad("unit: the id of the poem or the narration.");
+  if (verdict !== "same" && verdict !== "differs" && verdict !== "cannot") return bad("verdict is same, differs or cannot.");
+  if (print.length < 3) return bad("Name the print or manuscript you read it against.");
+  const wording = s(b?.wording, 2000);
+  if (verdict === "differs" && wording.length < 2) return bad("Give the print's wording where it differs.");
+  const line = Number.isInteger(b?.line) && b.line > 0 && b.line < 10000 ? b.line : null;
+  const row = await env.DB.prepare("INSERT INTO reviews (reviewer, kind, unit, line, verdict, print, vol, page, wording, note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(who.id, kind, unit, line, verdict, print, s(b?.vol, 20) || null, s(b?.page, 20) || null, wording || null, s(b?.note, 2000) || null).first<{ id: number }>();
+  return json({ id: row!.id, reviewer: who.name }, 201);
+}
+
+/** Every review, with its reviewer: few, so a page reads the whole list once (versions.js). */
+async function reviewsList(env: Env) {
+  const rows = (await env.DB.prepare("SELECT v.id, v.kind, v.unit, v.line, v.verdict, v.print, v.vol, v.page, v.wording, v.note, v.created_at, r.id AS reviewer, r.name, r.title FROM reviews v JOIN reviewers r ON r.id = v.reviewer WHERE r.status IN ('approved', 'withdrawn') ORDER BY v.id LIMIT 20000").all<any>()).results;
+  return { reviews: rows };
+}
+
 /** Narrators (bio) and proverbs: a page of the list, optionally filtered by words. */
 async function textList(env: Env, section: string, page: number, q: string) {
   if (section !== "bio" && section !== "proverb" && section !== "oss" && section !== "spell") return { items: [], total: 0 };
@@ -2483,12 +2619,12 @@ export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
-    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" } });
+    if (req.method === "OPTIONS") return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, x-reviewer-key", "access-control-allow-methods": "GET, POST" } });
     // Every route runs inside this awaited call, so a failure anywhere (D1 overloaded, a bad row) comes back as
     // a JSON error the page can show, never as Cloudflare's bare "error code: 1101".
     try { return await (async (): Promise<Response> => {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/lookup" || p === "/api/narrators" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/reports" || p === "/api/reviewers/apply" || p === "/api/reviews" || p === "/api/lookup" || p === "/api/narrators" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -2500,6 +2636,13 @@ export default {
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
       if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
       if (p === "/api/disputes" && req.method === "POST") return dispute(req, env);
+      if (p === "/api/reports" && req.method === "POST") return readerReport(req, env);
+      if (p === "/api/reviewers/apply" && req.method === "POST") return reviewerApply(req, env);
+      if (p === "/api/reviewers" && req.method === "GET") return json(await reviewersList(env), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/reviews" && req.method === "GET") return json(await reviewsList(env), 200, { "cache-control": "public, max-age=120" });
+      if ((p === "/api/reviews" && req.method === "POST") || (p === "/api/reviews/me" && req.method === "GET")) return review(req, env);
+      if (p === "/api/reports" && req.method === "GET") { const k = url.searchParams.get("kind") ?? "", u = url.searchParams.get("unit") ?? ""; return json(await readerReports(env, k, u), 200, { "cache-control": "public, max-age=120" }); }
+      { const ri = /^\/api\/reports\/(\d+)\/image$/.exec(p); if (ri && req.method === "GET") return reportImage(env, Number(ri[1])); }
       if (p === "/api/checker-reports" && req.method === "POST") return reportChecker(req, env);
       if (p === "/api/text-issues") return json(await textIssues(env), 200, { "cache-control": "public, max-age=300" });
       if (p === "/api/narrators") return narratorLookup(env, url);

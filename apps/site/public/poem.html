@@ -90,7 +90,7 @@
 <script src="/pager.js?v=6"></script>
 <script src="/ui.js?v=18"></script>
 <script src="/look.js?v=10"></script>
-<script src="/versions.js?v=4"></script>
+<script src="/versions.js?v=5"></script>
 <script src="/parts.js?v=5"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty">جارٍ تحميل القصيدة…</p></main>
@@ -263,8 +263,29 @@
       var body='<div class="quote"><span>'+esc(q("sadr"))+'</span><span>'+esc(q("ajuz"))+'</span></div>'+
         '<h5>'+I("agent")+' الفحص</h5>'+L.checks([[1,(d.checked_by||[]).length===1?"شكّله ووزنه وكيل واحد، وقبله البرنامج":"شكّله ووزنه "+ar((d.checked_by||[]).length)+" وكلاء، وقبله البرنامج"],[1,"الحروف كما في المصدر، لم يتغير منها حرف"],[!l.unscannable,l.unscannable?"لم يستقم وزنه كما ورد في الطبعة":"الوزن"+(d.meter_ar?" "+d.meter_ar:"")+" صحيح"]].concat(l.readings?l.readings.map(function(x){return [0,"في الطبعة «"+esc(x.edition||"")+"»، والقراءة المعتمدة «"+esc(x.ajuz||x.sadr||"")+"»: "+esc(x.why)];}):[]).concat(nsrc>1?[]:[[0,"في المكتبة مصدر واحد لهذا الديوان حتى الآن"]]))+
         analysis(d,l)+
-        '<h5>'+I("copy")+' استشهد</h5>'+L.cite(cite.replace(". عن ضاد","، البيت "+ar(l.n)+". عن ضاد"));
+        '<h5>'+I("copy")+' استشهد</h5>'+L.cite(cite.replace(". عن ضاد","، البيت "+ar(l.n)+". عن ضاد"))+
+        '<p class="m-small" style="margin-top:14px"><a href="/report.html?kind=poem&amp;id='+encodeURIComponent(d.id)+'&amp;n='+l.n+'">عندك طبعة تقرأ هذا البيت بغير هذا؟ أرسل صورة صفحتها</a></p>';
       L.drawer("ev-v","البيت "+ar(l.n),L.seal(Math.min(5,nsrc),ag,st,52),body);if(window.dhadVersions)dhadVersions.cite(document.getElementById("ev-v"),"poem",d.id);
+      printVowels(l);
+    }
+    // «تشكيل المطبوع» (tools/print-vowels.ts): the line as a vowelled printed diwan gives it, typed from the page by
+    // two owners who agree mark for mark, set beside the agents' vowelling. Nothing is settled between them.
+    var PV=null,work=d.id.split("/")[1];
+    function pvGet(){if(!PV)PV=fetch("/data/printvowels/index.json").then(function(r){return r.ok?r.json():{};}).then(function(ix){return ix[work]?fetch("/data/printvowels/"+work+".json").then(function(r){return r.ok?r.json():null;}):null;}).catch(function(){return null;});return PV;}
+    var marksOf=function(t){return String(t||"").normalize("NFC").replace(/[آأإٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^ء-يً-ْٰ\s]/g," ").replace(/\s+/g," ").trim();};
+    function printVowels(l){
+      pvGet().then(function(P){
+        var box=document.getElementById("ev-v"),hits=P&&P.lines[d.id+"#"+l.n];if(!box||!hits||!hits.length)return;
+        var bd=box.querySelector(".bd");if(!bd||bd.querySelector(".pvow"))return;
+        var mine=l.sadr_v?marksOf(l.sadr_v)+"|"+marksOf(l.ajuz_v):"";
+        var h='<div class="pvow"><h5>'+I("print")+' تشكيل المطبوع</h5>'+hits.map(function(x){
+          var same=mine&&marksOf(x.sadr)+"|"+marksOf(x.ajuz)===mine;
+          return '<div class="quote naskh"><span>'+esc(x.sadr)+'</span><span>'+esc(x.ajuz)+'</span></div><p class="m-small m-muted" style="margin:4px 0 10px">'+
+            esc(P.prints[x.item]||x.item)+'، <a href="/scan.html?id='+encodeURIComponent(x.page)+'">صورة الصفحة</a>. '+
+            (!mine?'لم يُشكَّل البيت هنا بعد.':same?'يتفق تشكيله وتشكيل الوكلاء حركةً بحركة.':'يخالف تشكيلُه تشكيلَ الوكلاء في بعض الحركات، ويُعرضان كما هما.')+'</p>';
+        }).join("")+'</div>';
+        var cite=bd.querySelector("h5:last-of-type");if(cite)cite.insertAdjacentHTML("beforebegin",h);else bd.insertAdjacentHTML("beforeend",h);
+      });
     }
     var issue="https://github.com/tahaalrowaily/dhad/issues/new?title="+encodeURIComponent("خطأ في "+d.id)+"&body="+encodeURIComponent("الصفحة: "+location.href+"\n\nما الخطأ، وما الدليل عليه (مصدر آخر، صورة صفحة، قاعدة):\n");
     var srcs=L.sources(d.collection,["digital","OpenITI","نسخة مثبّتة <bdi class=\"mono\">"+esc((d.source&&d.source.commit||"").slice(0,7))+"</bdi>، "+esc(d.source&&d.source.license||""),"المعروضة",d.source&&d.source.url]);
@@ -279,7 +300,8 @@
         (rh.faults.length?L.checks(rh.faults.map(function(f){return [0,esc(f.ar)+": البيت "+f.lines.map(ar).join("، ")];})):'<p class="m-small m-muted" style="margin:8px 0 0">لا عيب في قافية الأبيات المشكولة.</p>')+'<p class="m-small m-muted">يستخرج البرنامج القافية من التشكيل المتحقَّق منه، وقواعدها تنتظر مراجعة عالم بالعروض.</p>':'')+
       (d.quoted_in&&d.quoted_in.length?'<h5>'+I("quote")+' استشهدت به المعاجم</h5><ul class="checks">'+d.quoted_in.map(function(x){return '<li>'+I("book")+'<span>البيت '+ar(x.line)+': <a href="/entry.html?id='+encodeURIComponent(x.entry)+'">'+esc(x.dictionary||"المعجم")+'، مادة '+esc(x.root)+'</a></span></li>';}).join("")+'</ul>':'')+
       '<h5>'+I("copy")+' استشهد</h5>'+L.cite(cite)+
-      '<p class="m-small" style="margin-top:18px"><a href="'+issue+'">أبلغ عن خطأ في هذه القصيدة</a> · <span class="mono">'+esc(d.id)+'</span></p>');if(window.dhadVersions)dhadVersions.cite(document.getElementById("ev-poem"),"poem",d.id);
+      '<p class="m-small" style="margin-top:18px"><a href="/report.html?kind=poem&amp;id='+encodeURIComponent(d.id)+'">عندك طبعة تقرأ القصيدة بغير هذا؟ أرسل صورة صفحتها</a></p>'+
+      '<p class="m-small" style="margin-top:6px"><a href="'+issue+'">أبلغ عن خطأ في هذه القصيدة</a> · <span class="mono">'+esc(d.id)+'</span></p>');if(window.dhadVersions)dhadVersions.cite(document.getElementById("ev-poem"),"poem",d.id);
     L.pop("pop-new",'<h4>'+L.seal(1,0,"new",26)+' لم يُفحص بعد</h4><p>البيت كما في مصدره، بلا تشكيل. حين يشكّله وكيل ويقبله برنامج العروض يمتلئ الختم.</p><div class="acts"><a href="#work">أعطه لوكيلي</a></div>');
     document.addEventListener("click",function(e){var b=e.target.closest('[data-ev="ev-v"][data-v]');if(!b)return;var l=d.lines.find(function(x){return x.n===+b.dataset.v;});if(l){pick(l);verseDrawer(l);}},true);
 

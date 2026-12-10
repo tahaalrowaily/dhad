@@ -1,0 +1,22 @@
+{
+ "MS-Manchester-Arabic5": {
+  "work": "0354Mutanabbi.Diwan.JK007610",
+  "title": "ديوان المتنبي",
+  "library": "مكتبة جون رايلاندز، جامعة مانشستر",
+  "shelfmark": "Arabic MS 5",
+  "copied": "1047 هـ (1637 م)",
+  "page": "https://www.digitalcollections.manchester.ac.uk/view/MS-ARABIC-00005",
+  "license": "CC BY-NC 4.0 (the library's terms for its images)",
+  "pages": 276
+ },
+ "MS-Princeton-Garrett329Bq": {
+  "work": "0354Mutanabbi.Diwan.JK007610",
+  "title": "ديوان المتنبي",
+  "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+  "shelfmark": "Oversize Islamic Manuscripts, Garrett no. 329Bq",
+  "copied": "1653 م",
+  "page": "https://search.digital-scriptorium.org/catalog/DS28427",
+  "license": "No Known Copyright (rightsstatements.org NKC)",
+  "pages": 320
+ }
+}

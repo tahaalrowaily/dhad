@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { foldedWords, unitAgreement } from "../packages/core/src/index.ts";
 import { readDir, readHist, step, writeHist } from "./trust-history.ts";
+import { typedFor } from "./typed-sources.ts";
 
 export const PROGRAM = "agreement-0.2.0";
 /** Units per shard file. */
@@ -261,7 +262,7 @@ export function versionLabel(v: { version: string; edition: string }): { label: 
 
 /** The other versions of one work as sources. `skip`: versions read some other way (an edition of its own). */
 export function versionSources(work: string, skip: string[] = []): Source[] {
-  return (VERSIONS[work] ?? []).filter((v) => !skip.some((s) => v.version.endsWith(s)) && existsSync(`data/cache/versions/${v.file}`)).map((v) => {
+  const digital = (VERSIONS[work] ?? []).filter((v) => !skip.some((s) => v.version.endsWith(s)) && existsSync(`data/cache/versions/${v.file}`)).map((v) => {
     const { label, lineage } = versionLabel(v);
     return {
       id: v.version.split(".").pop()!.replace(/[^A-Za-z0-9]/g, ""), label, lineage,
@@ -269,6 +270,13 @@ export function versionSources(work: string, skip: string[] = []): Source[] {
       stream: () => openitiStream(readFileSync(`data/cache/versions/${v.file}`, "utf8")),
     };
   });
+  // Scanned prints and manuscripts the owners typed (tools/typed-sources.ts), once most of their pages are settled.
+  const typed = typedFor(work).map((t) => ({
+    id: t.item.replace(/[^A-Za-z0-9]/g, ""), label: t.label, lineage: t.lineage,
+    source: { typed: t.item, kind: t.kind, pages: t.pages, settled: t.settled, url: `https://dhadproject.org/scan.html?item=${t.item}` },
+    stream: () => openitiStream(readFileSync(t.file, "utf8")),
+  }));
+  return [...digital, ...typed];
 }
 
 // ---------------------------------------------------------------- the base text of each kind

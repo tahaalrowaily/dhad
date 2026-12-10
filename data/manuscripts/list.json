@@ -1,0 +1,29 @@
+{
+  "about": "Digitized manuscripts of works the site holds as text (PLAN-sources idea 3). Each is typed page by page like the scanned prints (section scan, item MS-…), from the library's own IIIF images, which the site links and never copies. Add one: its IIIF manifest, the library's page, the work it is a copy of, and the library's terms for the images. tools/manuscripts.ts makes the tasks.",
+  "items": [
+    {
+      "id": "MS-Manchester-Arabic5",
+      "work": "0354Mutanabbi.Diwan.JK007610",
+      "title": "ديوان المتنبي",
+      "poet": "المتنبي",
+      "library": "مكتبة جون رايلاندز، جامعة مانشستر",
+      "shelfmark": "Arabic MS 5",
+      "copied": "1047 هـ (1637 م)",
+      "manifest": "https://www.digitalcollections.manchester.ac.uk/iiif/MS-ARABIC-00005",
+      "page": "https://www.digitalcollections.manchester.ac.uk/view/MS-ARABIC-00005",
+      "license": "CC BY-NC 4.0 (the library's terms for its images)"
+    },
+    {
+      "id": "MS-Princeton-Garrett329Bq",
+      "work": "0354Mutanabbi.Diwan.JK007610",
+      "title": "ديوان المتنبي",
+      "poet": "المتنبي",
+      "library": "مكتبة جامعة برنستون، مجموعة غاريت",
+      "shelfmark": "Oversize Islamic Manuscripts, Garrett no. 329Bq",
+      "copied": "1653 م",
+      "manifest": "https://figgy.princeton.edu/concern/scanned_resources/6ff67eb9-9729-49be-8eef-8c0b00e6f748/manifest",
+      "page": "https://search.digital-scriptorium.org/catalog/DS28427",
+      "license": "No Known Copyright (rightsstatements.org NKC)"
+    }
+  ]
+}

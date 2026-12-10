@@ -243,6 +243,7 @@
       "<h5>" + I("agent") + " الفحص</h5>" + L.checks([[1, "حروف الرواية منقولة من الطبعة كما هي، لا يكتب وكيل منها حرفاً"], [1, "لا حكم على حديث في الموقع، ولا درجة إلا ما نصّ عليه الكتاب نفسه"],
         [!!(h.chain && h.chain.owners), h.chain && h.chain.owners ? "رجال السند علّمهم " + count(h.chain.owners, ["وكيل واحد", "وكيلان", "وكلاء", "وكيلاً"]) + "، وفحص البرنامج الطبقات" : "لم يقطّع وكيل السند بعد"]].concat(n > 1 ? [[0, "في المكتبة نسخ أخرى من الكتاب لم يُقابَل النص بها بعد"]] : [[0, "في المكتبة نسخة واحدة من الكتاب حتى الآن"]])) +
       "<h5>" + I("copy") + " استشهد</h5>" + L.cite(cite));
+    if (window.dhadVersions) dhadVersions.cite(document.getElementById("ev-h"), "hadith", h.id);
   };
 
   /**
@@ -251,7 +252,11 @@
    * words each source has, and nothing is settled.
    */
   var agreement = function (root, h) {
-    if (window.dhadVersions) dhadVersions.unit(root.querySelector(".hagree"), "hadith", h.col, h.id);
+    // The commentaries that quote the narration at its place (accepted «sharh» links) are witnesses to its wording.
+    if (window.dhadVersions) fetch("/api/links?task=" + encodeURIComponent("sharh/" + h.id)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+      var q = ((d && d.links) || []).map(function (l) { return { name: (l.source && (l.source.title || l.source.book)) || "شرح" }; });
+      dhadVersions.unit(root.querySelector(".hagree"), "hadith", h.col, h.id, { quoted: q });
+    });
     // «الرواية في كتب أخرى»: the same narration in the other collections, through the same Companion.
     if (hp) {
       var tk = document.createElement("div"); hp.parentNode.insertBefore(tk, hp.nextSibling);

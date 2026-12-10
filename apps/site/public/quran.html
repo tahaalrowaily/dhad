@@ -134,7 +134,7 @@
 <script src="/ui.js?v=18"></script>
 <script src="/look.js?v=10"></script>
 <script src="/parts.js?v=5"></script>
-<script src="/versions.js?v=3"></script>
+<script src="/versions.js?v=4"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="empty loading">جارٍ التحميل…</p></main>
 
@@ -352,6 +352,13 @@
           (edge?'<p class="qs-note">تبدأ الآية الأولى عند تنزيل بالبسملة، والنسختان الأخريان تضعانها قبل السورة، فلم تُقابَل.</p>':'')+
           '<p class="qs-note">قابل البرنامج الحروف وحدها بعد حذف الحركات وعلامات الوقف، وعدّ الألف الصغيرة والواو والياء الصغيرتين والهمزة على كراسيها رسماً لا اختلافاً. لا يُعرض هنا إلا نص تنزيل.</p>';
         qbox.hidden=false;dhadLook(qbox);
+        // «سجل الثقة» (tools/trust-history.ts): what the sura was read against before the last copy came.
+        fetch("/data/agreement/quran-all/h"+s+".json").then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(H){
+          if(!H)return;var last={};Object.keys(H).forEach(function(id){H[id].forEach(function(x){var k=x[0]+"|"+x[2];last[k]=(last[k]||0)+1;});});
+          var ks=Object.keys(last).sort();if(!ks.length)return;
+          var dg=function(d){return d.split("-").reverse().map(function(x){return ar(+x).replace(/[٬,]/g,"");}).join("/");};
+          qbox.insertAdjacentHTML("beforeend",'<p class="qs-note vs-hist">'+I("clock")+' سجل الثقة: '+ks.map(function(k){var p=k.split("|"),n=+p[1];return 'حتى '+dg(p[0])+' كانت '+(last[k]===c.units?'آيات السورة':dhadCount(last[k],AY)+' منها')+' تُقابَل '+(n===0?'بلا مصدر آخر':n===1?'بنسخة واحدة':n===2?'بنسختين':'بـ'+ar(n)+' نسخ');}).join("؛ و")+'، وتُقابَل الآن '+(QI.sources.length===2?'بنسختين':'بـ'+ar(QI.sources.length)+' نسخ')+'.</p>');
+        });
       }).catch(function(){qbox.remove();});
       var qline=function(n){
         var u=Q["quran/"+s+"/"+n];if(!u||!QI)return "";
@@ -383,7 +390,7 @@
           qline(v.n)+
           '<h5>'+I("copy")+' استشهد</h5>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)");
         openN=v.n;
-        L.drawer("ev-a","سورة "+me.name+"، الآية "+ar(v.n),L.seal(1,0,"std",52),body);
+        L.drawer("ev-a","سورة "+me.name+"، الآية "+ar(v.n),L.seal(1,0,"std",52),body);if(window.dhadVersions)dhadVersions.cite(document.getElementById("ev-a"),"quran","quran/"+s+"/"+v.n);
         fillSrc(document.getElementById("ev-a"));
         fillQac();
         // What the books of i'rab say of this verse (agents' quotations), under the drawer's own i'rab.

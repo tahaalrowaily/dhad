@@ -99,6 +99,8 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
 .facets .fr:disabled{opacity:.45;cursor:default}
 .facets .fr .ic{width:16px;height:16px;color:var(--gold)}
 .facets .how{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.84rem;color:var(--ink-2);line-height:1.7}
+.trust3{display:flex;gap:8px;align-items:center;cursor:pointer}.trust3 input{width:18px;height:18px;accent-color:var(--lapis,#1E4C8F)}
+.srcn{font-size:.82em;color:var(--ok);font-weight:600;margin-inline-start:6px}
 </style>
 </head>
 <body>
@@ -106,6 +108,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
 <script src="/nav.js?v=11"></script>
 <script src="/ui.js?v=18"></script>
 <script src="/look.js?v=10"></script>
+<script src="/versions.js?v=4"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div class="rv">
@@ -134,6 +137,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
     <aside class="facets rv d2" aria-label="صفِّ النتائج">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> صفِّ النتائج</h3>
       <div class="fg"><b>في</b><div id="fkinds"><p class="m-muted m-small" style="margin:0">اكتب ما تبحث عنه أولاً.</p></div></div>
+      <div class="fg"><b>الثقة</b><label class="trust3"><input type="checkbox" id="t3" aria-label="في ٣ مصادر فأكثر"> <span>في ٣ مصادر فأكثر</span></label><p class="m-muted m-small" style="margin:4px 0 0">النص المعتمد ومطبوعان أو نسختان تتفقان معه حرفاً بحرف.</p></div>
       <div class="fg"><b>كيف نبحث</b><ul class="how"><li>ثلاث كلمات فأكثر: مصدر النص في القرآن والدواوين، بلا تشكيل، ولو اختلفت كلمة.</li><li>كلمة أو كلمتان: موادها في المعاجم وجذرها.</li><li>اسم كتاب أو شاعر: فهرس المكتبة.</li></ul></div>
       <p class="m-small m-muted" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-lamp"/></svg> الصق بيتاً كما هو، بلا تشكيل أو به.</p>
     </aside>
@@ -184,6 +188,15 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
   var SURAS=null;function suras(){if(!SURAS)SURAS=fetch("/data/suras.json").then(function(r){return r.json();}).catch(function(){return [];});return SURAS;}
   var NONE='<svg viewBox="0 0 120 90" width="132" aria-hidden="true"><rect x="22" y="8" width="56" height="72" rx="6" fill="var(--paper)" stroke="var(--rule)"/><path d="M32 24h36M32 34h28M32 44h32" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="56" r="17" fill="none" stroke="var(--gold-line)" stroke-width="3"/><path d="M90 68l14 14" stroke="var(--gold-line)" stroke-width="4" stroke-linecap="round"/></svg>';
 
+  // «في ٣ مصادر فأكثر» (PLAN-sources idea 9): each result's text counted in the sources that hold it as ours.
+  var t3=document.getElementById("t3");
+  function trustFilter(){var on=t3&&t3.checked,shown=0,all=0;out.querySelectorAll("article.src[data-u]").forEach(function(a){all++;var ok=!on||Number(a.dataset.n||0)>=3;a.hidden=!ok;if(ok)shown++;});
+    var note=document.getElementById("t3note");if(on&&all){if(!note){note=document.createElement("p");note.id="t3note";note.className="note";var b=document.getElementById("b-src");if(b)b.insertBefore(note,b.children[1]||null);}if(note)note.textContent=shown?"يُعرض "+ar(shown)+" من "+ar(all)+": ما في ثلاثة مصادر فأكثر.":"لا نص هنا في ثلاثة مصادر فأكثر بعد.";}else if(note)note.remove();}
+  function trustTags(){if(!window.dhadVersions)return;out.querySelectorAll("article.src[data-u]").forEach(function(a){
+    dhadVersions.sources(a.dataset.kind,a.dataset.u).then(function(n){a.dataset.n=n;var eb=a.querySelector(".eb .k");
+      if(n>1&&eb&&!a.querySelector(".srcn"))eb.insertAdjacentHTML("beforeend",' <span class="srcn">في '+dhadCount(n,["مصدر واحد","مصدرين","مصادر","مصدراً"])+'</span>');trustFilter();});});}
+  if(t3)t3.addEventListener("change",function(){trustFilter();try{var u=new URL(location.href);if(t3.checked)u.searchParams.set("t","3");else u.searchParams.delete("t");history.replaceState(null,"",u);}catch(_){}});
+  if(t3&&new URLSearchParams(location.search).get("t")==="3")t3.checked=true;
   function run(q){
     q=q.trim();out.innerHTML="";counts={};only="";tabs();
     if(!q)return;
@@ -207,13 +220,14 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
         block("b-src","مصدر النص <small>"+dhadCount(d.matches.length,["موضع واحد","موضعان","مواضع","موضعاً"])+"</small>",d.matches.map(function(m,i){
           var quran=m.kind==="quran";
           if(quran){var sv=m.id.slice(6).split(":"),sn=+sv[0],an=+sv[1],sura=(su||[]).filter(function(x){return x.n===sn;})[0];
-            return '<article class="src"><div class="eb"><span class="k">'+dhadIcon("star")+' القرآن الكريم، سورة '+esc(sura?sura.name:ar(sn))+'، الآية '+ar(an)+'</span><span class="seal" data-src="1" data-ag="0" data-st="std" data-size="40" role="img" aria-label="النص المعتمد من تنزيل" title="النص المعتمد من تنزيل"></span></div>'+
+            return '<article class="src" data-kind="quran" data-u="quran/'+sn+'/'+an+'"><div class="eb"><span class="k">'+dhadIcon("star")+' القرآن الكريم، سورة '+esc(sura?sura.name:ar(sn))+'، الآية '+ar(an)+'</span><span class="seal" data-src="1" data-ag="0" data-st="std" data-size="40" role="img" aria-label="النص المعتمد من تنزيل" title="النص المعتمد من تنزيل"></span></div>'+
               '<div class="txt q">﴿'+lit(m.display,q).join(" … ")+'﴾</div><div class="acts"><a class="btn small" href="/quran.html?s='+sn+'#v'+an+'">افتح السورة عند الآية</a><span class="muted">والتفسير والإعراب بجانبها</span></div></article>';}
           var mm=/^poem\/(.+?)\/(p\d+)(?:#(\d+))?$/.exec(m.id)||[],pid="meter/"+mm[1]+"/"+mm[2],line=+mm[3]||0,src=m.source.split("(")[0].trim();
           if(!firstPoem)firstPoem={id:pid,i:i};
-          return '<article class="src" id="m'+i+'"><div class="eb"><span class="k">'+dhadIcon("meter")+' '+esc(src)+'، القصيدة '+ar(+String(mm[2]||"").slice(1))+(line?'، البيت '+ar(line):'')+'</span>'+sealOf(mm[1])+'</div>'+
+          return '<article class="src" id="m'+i+'" data-kind="poem" data-u="'+esc(pid)+'"><div class="eb"><span class="k">'+dhadIcon("meter")+' '+esc(src)+'، القصيدة '+ar(+String(mm[2]||"").slice(1))+(line?'، البيت '+ar(line):'')+'</span>'+sealOf(mm[1])+'</div>'+
             '<div class="txt">'+lit(m.display,q).map(function(h){return '<span class="h">'+h+'</span>';}).join("")+'</div>'+
             '<div class="acts"><a class="btn small" href="/poem.html?id='+encodeURIComponent(pid)+(line?'#b'+line:'')+'">افتح القصيدة</a><span class="more-'+i+'"></span></div></article>';}).join(""),d.matches.length);
+        trustTags();
         // The poem's meter, and the dictionaries that quote it, for the first verse found.
         if(firstPoem)fetch("/api/poem/"+encodeURIComponent(firstPoem.id)).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;var el=out.querySelector(".more-"+firstPoem.i);if(!el)return;
           el.innerHTML=(p.meter_ar?'<span class="u-tag gold">'+dhadIcon("meter")+' '+esc(p.meter_ar)+'</span> ':'')+(p.quoted_in||[]).slice(0,4).map(function(x){return '<a class="chip" href="/entry.html?id='+encodeURIComponent(x.entry)+'">'+dhadIcon("quote")+' '+esc(x.dictionary||"معجم")+'، مادة '+esc(x.root)+'</a>';}).join(" ");}).catch(function(){});
@@ -235,7 +249,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
   if(start)run(start);else input.focus();
   document.getElementById("f").addEventListener("submit",function(e){
     e.preventDefault();var q=input.value.trim();
-    try{history.replaceState(null,"","/search.html"+(q?"?q="+encodeURIComponent(q):""));}catch(_){}
+    try{history.replaceState(null,"","/search.html"+(q?"?q="+encodeURIComponent(q)+(t3&&t3.checked?"&t=3":""):""));}catch(_){}
     run(q);
   });
 })();

@@ -270,7 +270,10 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
 | **Hard words list** | words agents and programs often get wrong, from the differences above | built from accepted work; a program counts |
 | **A reader's edition** | a fully vowelled text whose every vowel is traced to a print or to agreeing owners | built by the program from accepted work; the evidence panel shows each vowel's source |
 
-## More ideas to consider
+## More ideas (approved by the owner 2026-12-10, all twelve)
+
+Built in this order: the quick ones on the site and the API (1, 9, 8, 12), the agents' queue and evidence (5, 6, 4), new
+sources (2, 3, 11), then people (7, 10). Each item says what was built.
 
 1. **Quotations are witnesses.** The site already finds where a book quotes a verse of poetry, the Quran or a
    hadith. Every quoting book is another witness to the wording, so the trust line can count them at no extra
@@ -338,6 +341,7 @@ grade a hadith, or choose between readings: agents gather, place, copy and point
    owners' accepted roots and cases beside it in each verse's sheet, credited and linked as the corpus's terms ask.
 7. **The site** (box done 2026-12-08 as `versions.js`): the trust line, and per-line counts, page by page (hadith, poem, part, dictionary,
    Quran).
+8. **The twelve ideas** (above, approved 2026-12-10), in the order given there.
 
 Every step is open data only, named and credited. A source that needs permission is listed in `SOURCES-REVIEW.md`
 and waits for it.

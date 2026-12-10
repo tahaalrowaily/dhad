@@ -18,6 +18,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { foldedWords, unitAgreement } from "../packages/core/src/index.ts";
+import { readDir, readHist, step, writeHist } from "./trust-history.ts";
 
 export const PROGRAM = "agreement-0.2.0";
 /** Units per shard file. */
@@ -373,6 +374,8 @@ export function write(kind: string, key: string, r: ReturnType<typeof hadithUnit
   if (!r.sources.length) { console.log(kind, key, "no other source"); return null; }
   if (!r.units.length) { console.log(kind, key, "no units here"); return null; }
   const { units, ...head } = compare(r.units, r.sources);
+  // «سجل الثقة» (tools/trust-history.ts): the folder as it stood, and its history, kept across the rewrite.
+  const prev = readDir(dir), past = readHist(dir);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   const shards = new Map<number, Record<string, UnitOut>>();
@@ -384,6 +387,8 @@ export function write(kind: string, key: string, r: ReturnType<typeof hadithUnit
   for (const [k, part] of shards) writeFileSync(`${dir}/${k}.json`, JSON.stringify(part) + "\n");
   const index = { program: PROGRAM, kind, key, work: r.work, base: { label: "النص المعتمد في الموقع", source: r.base }, ...head, shard: SHARD, made: new Date().toISOString().slice(0, 10) };
   writeFileSync(`${dir}/index.json`, JSON.stringify(index, null, 1) + "\n");
+  const h = step(prev, { index, shards: Object.fromEntries([...shards].map(([k, p]) => [String(k), p])) } as any, past.hist, past.work);
+  writeHist(dir, h.hist, h.work);
   console.log(dir, shards.size, "shards", head.sources.length, "sources", JSON.stringify(head.counts));
   return { kind, key, work: r.work, sources: head.sources.map((s) => s.label), counts: head.counts };
 }

@@ -1423,6 +1423,44 @@ async function hadithRange(env: Env, col: string, from: number, to: number) {
   return { col, from, to, hadiths: out };
 }
 /** One narration, and the narrations of other collections with the same or a close text (tools/hadith-links.ts). */
+/**
+ * A unit's evidence (PLAN-sources idea 9): what tools/agreement.ts found for it in the other prints, read from the
+ * static files the site serves (/data/agreement/<kind>-<key>/), so the API and the pages say the same. sources
+ * counts ours and every print (one per lineage) that has its text letter for letter; null when the work has no
+ * other print to read against.
+ */
+const agreementCache = new Map<string, Promise<any>>();
+function agreementFile(env: Env, path: string) {
+  let p = agreementCache.get(path);
+  if (!p) {
+    p = fetch(`${env.SITE_URL}/data/agreement/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } } as any).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    agreementCache.set(path, p);
+    if (agreementCache.size > 200) agreementCache.delete(agreementCache.keys().next().value!);
+  }
+  return p;
+}
+async function unitEvidence(env: Env, kind: "poem" | "hadith" | "quran", id: string) {
+  const parts = id.split("/");
+  const dir = kind === "quran" ? "quran-all" : kind === "hadith" ? `hadith-${parts[0]}` : `poem-${parts[1]}`;
+  const shard = kind === "quran" ? parts[1] : String(Math.floor(Number((/\d+/.exec(parts[parts.length - 1]) ?? ["0"])[0]) / 250));
+  const [index, part, hist] = await Promise.all([agreementFile(env, `${dir}/index.json`), agreementFile(env, `${dir}/${shard}.json`), agreementFile(env, `${dir}/h${shard}.json`)]);
+  if (!index?.sources?.length) return null;
+  const u = part?.[id];
+  const prints = new Map<string, { label: string; status: string[] }>();
+  for (const src of index.sources) {
+    const k = src.lineage || src.id, p = prints.get(k) ?? { label: src.label, status: [] };
+    p.status.push(u?.s?.[src.id] ?? "x");
+    prints.set(k, p);
+  }
+  const list = [...prints.values()].map((p) => ({ print: p.label, text: p.status.includes("a") ? "agrees" : p.status.includes("d") ? "differs" : "not found" }));
+  return {
+    sources: 1 + list.filter((p) => p.text === "agrees").length,
+    prints: list,
+    history: (hist?.[id] ?? []).map(([until, agree, held]: [string, number, number]) => ({ until, agreeing_prints: agree, prints_holding_it: held })),
+    detail: `${env.SITE_URL}/data/agreement/${dir}/${shard}.json`,
+  };
+}
+
 async function hadithOne(env: Env, id: string) {
   const r = await env.DB.prepare("SELECT id, col, n, k, ch, pos, book, chapter, payload FROM hadiths WHERE id = ?").bind(id).first<any>();
   if (!r) return { error: "Unknown hadith." };
@@ -1430,7 +1468,7 @@ async function hadithOne(env: Env, id: string) {
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
   const links = [];
   for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, isnad: lt.isnad, matn: lt.matn, score: l.score, label: l.label }); }
-  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id), work: await hadithWork(env, id) };
+  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id), work: await hadithWork(env, id), evidence: await unitEvidence(env, "hadith", id) };
 }
 
 /**
@@ -2040,7 +2078,12 @@ async function verifyQuote(env: Env, q: string) {
   if (wordCount(key) < 3) return { found: false, error: "Give at least three words, so a common phrase does not match." };
   const rows = await env.DB.prepare("SELECT id, kind, display, source, label FROM quotes WHERE instr(text_key, ?) > 0 LIMIT 10").bind(key).all();
   if (!rows.results.length) return { found: false, message: "Not found in any listed source. This does not mean it does not exist, only that it is not in the sources checked so far." };
-  return { found: true, matches: rows.results };
+  const matches = await Promise.all(rows.results.map(async (m: any) => {
+    const p = /^poem\/(.+?)\/(p\d+)/.exec(m.id), q = /^quran\/(\d+):(\d+)/.exec(m.id);
+    const ev = p ? await unitEvidence(env, "poem", `meter/${p[1]}/${p[2]}`) : q ? await unitEvidence(env, "quran", `quran/${q[1]}/${q[2]}`) : null;
+    return ev ? { ...m, sources: ev.sources, evidence: ev.detail } : m;
+  }));
+  return { found: true, matches };
 }
 
 // A poem is one task, or several tasks named <poem>-c1, -c2… when a long poem was cut into parts.
@@ -2297,6 +2340,8 @@ async function poemDetail(env: Env, id: string) {
     rhyme_detail: poemRhyme(lines.filter((l) => l.ajuz_v).map((l) => ({ n: l.n, ajuz: l.ajuz_v }))),
     // Prose books that quote lines of this poem, with their wording and the poet they name (accepted «شواهد البيت»).
     witnesses: await poemWitnesses(env, "wit/" + id.slice("meter/".length)),
+    // What the other prints of the diwan say about the poem (PLAN-sources idea 9).
+    evidence: await unitEvidence(env, "poem", id),
     // Dictionary entries that quote lines of this poem as evidence.
     quoted_in: (await env.DB.prepare("SELECT DISTINCT l.poem_quote, l.entry, l.root, t.payload FROM evidence_links l JOIN tasks t ON t.id = l.entry WHERE instr(l.poem_quote, ?) = 1 LIMIT 40")
       .bind("poem/" + id.slice("meter/".length) + "#").all<any>()).results.map((r) => ({ line: Number(r.poem_quote.split("#")[1]), entry: r.entry, root: r.root, dictionary: JSON.parse(r.payload).dictionary?.title })),

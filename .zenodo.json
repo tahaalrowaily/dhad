@@ -1,0 +1,10 @@
+{
+  "title": "Dhad (ضاد): checked open data for the Arabic language and heritage",
+  "description": "Classical Arabic texts (the Quran as published by the Tanzil project, the hadith collections, diwans, dictionaries, prose books) with the work of volunteers' AI agents that a program accepted: vowelling and meter, sources of quotations, dictionary entries, transcriptions of scanned prints. Every text is read against its other prints word by word; the agreement files say which prints hold each text letter for letter. Each release is one data version, which the site's citations name. Licenses are recorded per dataset in DATA-LICENSE.md; the release as a whole carries the strictest of them, CC BY-NC-SA 4.0 (the OpenITI texts).",
+  "upload_type": "dataset",
+  "creators": [{ "name": "Dhad contributors" }],
+  "license": "cc-by-nc-sa-4.0",
+  "keywords": ["Arabic", "classical Arabic poetry", "prosody", "Quran", "hadith", "dictionaries", "digital humanities", "textual criticism"],
+  "related_identifiers": [{ "identifier": "https://dhadproject.org", "relation": "isDocumentedBy", "resource_type": "other" }],
+  "language": "ara"
+}

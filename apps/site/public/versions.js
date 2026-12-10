@@ -6,6 +6,7 @@
  *   dhadVersions.unit(box, kind, key, id)  fills box with what the sources say about one unit (a poem, a narration…)
  *   dhadVersions.before(el, kind, id)      the same in a new card put before el (the page's work section)
  *   dhadVersions.work(box, kind, key)      the whole work: each source and how much of the text it agrees with
+ *   dhadVersions.sources(kind, id)         how many sources hold the unit as ours, ours included (search's filter)
  */
 (function () {
   var ar = function (n) { return window.dhadAr ? dhadAr(n) : String(n); };
@@ -71,29 +72,112 @@
   var NOTE = '<p class="vs-note">قابل البرنامج الكلمات وحدها بعد توحيد ما تختلف فيه المطابع (الهمزات، ابن وبن، مائة ومئة، علامات المحققين). الاختلاف يُعرض كما هو ولا يُرجَّح فيه.</p>';
   var head = function () { return '<div class="m-eyebrow">' + I("print") + " النص في المصادر</div>"; };
 
-  /** What the sources say about one unit. Resolves true when the box was filled. */
-  var unit = function (box, kind, key, id) {
-    if (!box) return Promise.resolve(false);
-    var base = dir(kind, key);
-    return get(base + "index.json").then(function (I0) {
-      if (!I0 || !I0.sources || !I0.sources.length) return false;
-      return get(base + shardOf(id) + ".json").then(function (part) {
-        var u = part && part[id];
-        if (!u || !Object.keys(u.s || {}).length) return false;
-        box.innerHTML = head() + unitHtml(I0, u) + (kind === "tafsir" ? NOTE.replace("علامات المحققين)", "علامات المحققين، رسم المصحف في كلمات الآية، والآية التي تضعها بعض الطبعات فوق تفسيرها)") : NOTE);
-        box.hidden = false;
-        if (window.dhadLook) dhadLook(box);
-        return true;
-      });
-    }).catch(function () { return false; });
+  var BOOK = ["كتاب واحد", "كتابان", "كتب", "كتاباً"], SRC = ["مصدر واحد", "مصدرين", "مصادر", "مصدراً"];
+
+  /** The prints that agree with one unit letter for letter, and the prints that hold it at all (one per lineage). */
+  var tally = function (I0, u) {
+    var agree = 0, held = 0;
+    groups(I0.sources).forEach(function (g) {
+      var st = g.list.map(function (s) { return u.s[s.id]; });
+      if (st.indexOf("a") >= 0) agree++;
+      if (st.indexOf("a") >= 0 || st.indexOf("d") >= 0) held++;
+    });
+    return { agree: agree, held: held };
   };
 
-  var before = function (el, kind, id) {
+  /**
+   * «ويشهد له»: books that quote the unit (prose books, dictionaries, commentaries). Each is one more witness to its
+   * wording, counted by book; a quotation in other words is a witness to that wording, not to ours.
+   */
+  var quotedHtml = function (q) {
+    if (!q || !q.length) return "";
+    var by = {}, names = [];
+    q.forEach(function (x) { var k = x.name || "كتاب"; if (!by[k]) { by[k] = x; names.push(k); } else if (x.same) by[k].same = true; });
+    var same = names.filter(function (k) { return by[k].same; }).length;
+    return '<p class="ha ok">' + I("quote") + "<span>ويشهد له " + count(names.length, BOOK) + " تنقله" +
+      (same && same < names.length ? "، " + (same === 1 ? "واحد منها" : ar(same) + " منها") + " بلفظه حرفاً بحرف" : same ? " بلفظه" : "") + ": " +
+      list(names.slice(0, 8).map(function (k) { var x = by[k]; return x.href ? '<a href="' + esc(x.href) + '">' + esc(k) + "</a>" : "<b>" + esc(k) + "</b>"; })) +
+      (names.length > 8 ? " وغيرها" : "") + ".</span></p>";
+  };
+
+  // «سجل الثقة»: what the count was before a source came (tools/trust-history.ts → h<shard>.json).
+  var day = function (d) { return String(d).split("-").reverse().map(function (x) { return digits(x); }).join("/"); };
+  var histHtml = function (h) {
+    if (!h || !h.length) return "";
+    return '<p class="vs-note vs-hist">' + I("clock") + " سجل الثقة: " + h.slice().reverse().map(function (x) {
+      var a = x[1], n = x[2], t = "حتى " + day(x[0]) + " ";
+      if (!n) return t + "لم يكن في مصدر آخر";
+      if (a === n) return t + "كان يتفق حرفاً بحرف مع " + count(n, SRC);
+      if (!a) return t + "كان في " + count(n, SRC) + " بخلاف في بعض كلماته";
+      return t + "كان يتفق حرفاً بحرف مع " + ar(a) + " من " + count(n, SRC);
+    }).join("؛ و") + ".</p>";
+  };
+
+  /** What the sources say about one unit. Resolves true when the box was filled. opts.quoted: [{ name, href, same }]. */
+  var unit = function (box, kind, key, id, opts) {
+    if (!box) return Promise.resolve(false);
+    var base = dir(kind, key), q = quotedHtml(opts && opts.quoted);
+    var fill = function (html) {
+      box.innerHTML = head() + html;
+      box.hidden = false;
+      if (window.dhadLook) dhadLook(box);
+      return true;
+    };
+    return get(base + "index.json").then(function (I0) {
+      if (!I0 || !I0.sources || !I0.sources.length) return q ? fill(q) : false;
+      return Promise.all([get(base + shardOf(id) + ".json"), get(base + "h" + shardOf(id) + ".json")]).then(function (two) {
+        var u = two[0] && two[0][id];
+        if (!u || !Object.keys(u.s || {}).length) return q ? fill(q) : false;
+        return fill(unitHtml(I0, u) + q + histHtml(two[1] && two[1][id]) + (kind === "tafsir" ? NOTE.replace("علامات المحققين)", "علامات المحققين، رسم المصحف في كلمات الآية، والآية التي تضعها بعض الطبعات فوق تفسيرها)") : NOTE));
+      });
+    }).catch(function () { return q ? fill(q) : false; });
+  };
+
+  /**
+   * How many sources hold the unit's text as ours, ours included («٣ مصادر فأكثر» in search): 1 + the prints that
+   * agree letter for letter. Resolves 0 when the work has no other print to read against.
+   */
+  var sources = function (kind, id) {
+    // The Quran is read as one work, a shard per sura (quran/<sura>/<verse>).
+    var quran = kind === "quran", base = quran ? "/data/agreement/quran-all/" : dir(kind, keyOf(kind, id));
+    return get(base + "index.json").then(function (I0) {
+      if (!I0 || !I0.sources) return 0;
+      return get(base + (quran ? String(id).split("/")[1] : shardOf(id)) + ".json").then(function (part) { var u = part && part[id]; return u ? 1 + tally(I0, u).agree : 1; });
+    }).catch(function () { return 0; });
+  };
+
+  /**
+   * «استشهد» made exact (PLAN-sources idea 8): the citation under root gets a print that has the same text with its
+   * volume and page, and the site's data version (/data/version.json), so it can be found again after sources change.
+   */
+  var cite = function (root, kind, id) {
+    if (!root) return;
+    var quran = kind === "quran", base = quran ? "/data/agreement/quran-all/" : dir(kind, keyOf(kind, id));
+    Promise.all([get("/data/version.json"), get(base + "index.json"), get(base + (quran ? String(id).split("/")[1] : shardOf(id)) + ".json")]).then(function (r) {
+      var V = r[0], I0 = r[1], u = r[2] && r[2][id], add = "";
+      if (I0 && I0.sources && u) {
+        var s = I0.sources.filter(function (x) { return u.s[x.id] === "a" && u.at && u.at[x.id] && u.at[x.id].p; })[0];
+        if (s) { var at = u.at[s.id]; add += "؛ وهو بنصه في " + label(s.label) + "، " + (at.v ? "ج" + ar(at.v) + " " : "") + "ص" + ar(at.p); }
+      }
+      if (V && V.version) add += "؛ نسخة بيانات ضاد " + V.version.split(".").join("/").replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+      if (!add) return;
+      root.querySelectorAll(".cite").forEach(function (c) {
+        if (c.dataset.exact) return;
+        c.dataset.exact = "1";
+        var t = c.textContent.replace(/\.?\s*$/, "") + add + ".";
+        c.textContent = t;
+        var b = c.nextElementSibling;
+        if (b && b.hasAttribute("data-copy-cite")) b.setAttribute("data-copy-cite", t);
+      });
+    });
+  };
+
+  var before = function (el, kind, id, opts) {
     if (!el || !el.parentNode || !id) return;
     var box = document.createElement("section");
     box.className = "m-card vsrc rv"; box.hidden = true; box.setAttribute("aria-label", "النص في المصادر");
     el.parentNode.insertBefore(box, el);
-    unit(box, kind, keyOf(kind, id), id).then(function (ok) { if (!ok) box.remove(); });
+    unit(box, kind, keyOf(kind, id), id, opts).then(function (ok) { if (!ok) box.remove(); });
   };
 
   /** The whole work against each of its sources. */
@@ -128,5 +212,5 @@
     }).catch(function () { return false; });
   };
 
-  window.dhadVersions = { unit: unit, before: before, work: work, keyOf: keyOf };
+  window.dhadVersions = { unit: unit, before: before, work: work, keyOf: keyOf, sources: sources, tally: tally, cite: cite };
 })();

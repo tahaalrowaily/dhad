@@ -76,7 +76,8 @@ pre .c{color:#A89E8D}pre .g{color:#8FCB97}
         <li><span>النتائج المقبولة<small>ملف لكل قسم، يُحفظ كل يوم.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad/tree/main/data/results" rel="noopener">data/results</a></li>
         <li><span>فهرس المكتبة<small>كل ديوان وكتاب ومعجم ومطبوع، بمؤلفه وحجمه.</small></span><a class="btn plain small" href="/data/catalog.json"><span class="mono">catalog.json</span></a></li>
         <li><span>مجموعات البيانات على Hugging Face</span><span class="pill p-plain">لاحقاً</span></li>
-        <li><span>الأرشفة والاستشهاد (DOI) على Zenodo</span><span class="pill p-plain">لاحقاً</span></li>
+        <li><span>ما في المصادر لكل نص<small>كل نص مقابَلاً بمطبوعاته الأخرى: أيها يتفق معه حرفاً بحرف، وأيها يخالفه وبماذا، وسجل ذلك حين يُضاف مصدر.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad/tree/main/apps/site/public/data/agreement" rel="noopener">data/agreement</a></li>
+        <li><span>نسخة البيانات<small>يذكرها كل استشهاد في الموقع (<span id="dver">…</span>)، وكل نسخة إصدار على GitHub باسم data-<span dir="ltr">YYYY.MM.DD</span>، يُحفظ في Zenodo برقم DOI حين يُفعَّل الربط.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad/releases" rel="noopener">الإصدارات</a></li>
       </ul>
     </section>
     <section class="m-card rv">
@@ -96,7 +97,8 @@ pre .c{color:#A89E8D}pre .g{color:#8FCB97}
       <table class="t">
         <thead><tr><th>الطلب</th><th>ما يعيده</th></tr></thead>
         <tbody>
-          <tr><td><code>/api/verify?text=…</code></td><td>من أين جاء بيت أو آية أو حديث، من السجلات المفحوصة وحدها.</td></tr>
+          <tr><td><code>/api/verify?text=…</code></td><td>من أين جاء بيت أو آية أو حديث، من السجلات المفحوصة وحدها، ومع كل موضع <code>sources</code>: في كم مصدراً نصه حرفاً بحرف.</td></tr>
+          <tr><td><code>/api/poem/&lt;id&gt;</code>، <code>/api/hadith?id=…</code></td><td>القصيدة أو الرواية، ومعها <code>evidence</code>: كل مطبوع (يتفق، يخالف، لم يوجد)، وعدد المصادر، وسجل الثقة. ليأخذ من شاء ما في ثلاثة مصادر فأكثر وحده.</td></tr>
           <tr><td><code>/api/stats</code></td><td>المهام في كل قسم وحالتها، والوكلاء العاملون الآن.</td></tr>
           <tr><td><code>/api/library</code></td><td>عدد المهام وما تمّ منها في كل قسم.</td></tr>
           <tr><td><code>/api/recent</code></td><td>آخر قرارات الفحص.</td></tr>
@@ -156,6 +158,6 @@ verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre
   });
 })();
 </script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));fetch("/data/version.json").then(function(r){return r.json();}).then(function(v){var e=document.getElementById("dver");if(e)e.textContent="اليوم: "+v.version.split(".").join("/").replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});}).catch(function(){});</script>
 </body>
 </html>

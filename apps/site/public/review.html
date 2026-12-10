@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>وقّع مراجعة | ضاد</title>
+<meta name="description" content="صفحة المراجعين المعتمدين في ضاد: قابل النص بطبعتك ووقّع مراجعتك.">
+<meta property="og:site_name" content="ضاد">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="وقّع مراجعة">
+<meta property="og:description" content="صفحة المراجعين المعتمدين في ضاد: قابل النص بطبعتك ووقّع مراجعتك.">
+<meta property="og:image" content="https://dhadproject.org/card/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=26">
+<style>
+/* A reader's report: what the site has, then the reader's print beside it, then the photo that proves it. */
+.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.rp-have{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.25rem;line-height:2.1;margin:6px 0 0}
+.rp-have .v{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.rp-form{display:grid;gap:14px}
+.rp-form label{display:grid;gap:6px;font-weight:500}
+.rp-form label small{font-weight:400;color:var(--ink-2)}
+.rp-form input[type=text],.rp-form textarea{font:inherit;font-weight:400;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--sheet);color:var(--ink)}
+.rp-form textarea{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.15rem;line-height:2;min-height:96px;resize:vertical}
+.rp-form input:focus-visible,.rp-form textarea:focus-visible{outline:2px solid var(--lapis);outline-offset:1px}
+.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rp-photo{border:1.5px dashed var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px;justify-items:start;background:var(--paper)}
+.rp-photo img{max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--rule-2)}
+.rp-steps{margin:0;padding-inline-start:1.5em;list-style:arabic-indic;display:grid;gap:6px;line-height:1.8;color:var(--ink-2)}
+.rp-steps li::marker{color:var(--gold);font-weight:600}
+.rp-msg{margin:0;font-weight:500}
+.rp-msg.err{color:var(--warn)}
+.rp-done{border-inline-start:3px solid var(--ok);padding:14px 18px;background:var(--sheet);border-radius:10px}
+@media (max-width:760px){.rp-grid,.rp-two{grid-template-columns:1fr}.rp-have .v{grid-template-columns:1fr}}
+</style><style>
+.rv-pick{display:grid;gap:8px}
+.rv-pick label{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:10px 12px;border:1px solid var(--rule-2);border-radius:10px;background:var(--sheet);cursor:pointer}
+.rv-pick label:has(input:checked){border-color:var(--lapis);background:var(--lapis-soft)}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js?v=11"></script>
+<script src="/ui.js?v=18"></script>
+<script src="/look.js?v=10"></script>
+
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv">
+    <nav class="crumbs m-chrome-dim" aria-label="المسار" id="crumbs"><a href="/reviewers.html">المراجعون</a></nav>
+    <h1 class="m-h">وقّع مراجعة</h1>
+    <p class="lead m-muted">هذه الصفحة للمراجعين المعتمدين. قابل النص بطبعة أو مخطوطة عندك، ثم وقّع: تظهر مراجعتك باسمك في دليل النص.</p>
+  </div>
+  <div id="body"><p class="empty loading">جارٍ التحميل…</p></div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
+<script>
+(function(){
+  var AR="٠١٢٣٤٥٦٧٨٩",KEY="dhad-reviewer-key";
+  function ar(n){return String(n).replace(/\d/g,function(d){return AR[d];});}
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
+  var qs=new URLSearchParams(location.search),kind=qs.get("kind"),id=qs.get("id")||"",n=parseInt(qs.get("n")||"0",10)||0;
+  var body=document.getElementById("body"),crumbs=document.getElementById("crumbs");
+  var me=function(k){return fetch("/api/reviews/me",{headers:{"x-reviewer-key":k}}).then(function(r){if(!r.ok)throw r.status;return r.json();});};
+  // The key the maintainer gave: pasted once, kept in this browser.
+  function askKey(err){
+    body.innerHTML='<form class="m-card rv rp-form" id="k" style="max-width:560px" novalidate><b>مفتاح المراجع</b>'+
+      '<label>الصق المفتاح الذي أعطاك إياه القائم على الموقع<small>يبقى في هذا المتصفح وحده. لا تشاركه.</small><input type="text" name="key" dir="ltr" autocomplete="off" spellcheck="false"></label>'+
+      '<div class="m-row" style="gap:14px;align-items:center"><button class="btn" type="submit">ادخل</button><p class="rp-msg'+(err?" err":"")+'" id="msg" role="status">'+(err?"هذا المفتاح غير معتمد.":"")+'</p></div>'+
+      '<p class="m-small m-muted" style="margin:0">ليس عندك مفتاح؟ <a href="/reviewers.html">تقدّم مراجعاً</a>.</p></form>';
+    var k=document.getElementById("k");
+    k.addEventListener("submit",function(e){e.preventDefault();var v=k.key.value.trim();me(v).then(function(j){localStorage.setItem(KEY,v);start(v,j.reviewer);}).catch(function(){askKey(1);});});
+  }
+  function start(key,who){
+    if((kind!=="poem"&&kind!=="hadith")||!id){body.innerHTML='<div class="m-card rv rp-done"><b>أهلاً بك، '+esc(who.name)+'.</b><p style="margin:8px 0 0">افتح قصيدة أو حديثاً، ثم «وقّع مراجعة هذا النص» من دليله.</p></div>';return;}
+    var url=kind==="poem"?"/api/poem/"+id.split("/").map(encodeURIComponent).join("/"):"/api/hadith?id="+encodeURIComponent(id);
+    fetch(url).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
+      var back,title,have;
+      if(kind==="poem"){
+        var ln=(d.lines||[]).filter(function(l){return l.n===n;})[0];
+        back="/poem.html?id="+encodeURIComponent(d.id);title=ar((d.poem&&d.poem.title)||d.id)+(ln?"، البيت "+ar(n):"");
+        have=ln?'<div class="v"><span>'+esc(ln.sadr)+'</span><span>'+esc(ln.ajuz)+'</span></div>':(d.lines||[]).map(function(l){return '<div class="v"><span>'+esc(l.sadr)+'</span><span>'+esc(l.ajuz)+'</span></div>';}).join("");
+      }else{back="/hadith.html?id="+encodeURIComponent(d.id);title="الحديث "+esc(d.id);have='<p style="margin:0">'+esc(d.matn)+'</p>';}
+      crumbs.innerHTML='<a href="/reviewers.html">المراجعون</a><span aria-hidden="true"></span><a href="'+back+'">'+esc(title)+'</a>';
+      body.innerHTML='<div class="rp-grid"><section class="m-card rv"><b>النص كما في ضاد</b><div class="rp-have">'+have+'</div></section>'+
+        '<form class="m-card rv rp-form" id="f" novalidate><b>مراجعة '+esc(who.name)+'</b>'+
+        '<div class="rv-pick" role="radiogroup" aria-label="النتيجة">'+
+          '<label><input type="radio" name="verdict" value="same" checked> <span>النص هنا يطابق طبعتي حرفاً بحرف</span></label>'+
+          '<label><input type="radio" name="verdict" value="differs"> <span>طبعتي تخالفه في بعض اللفظ</span></label>'+
+          '<label><input type="radio" name="verdict" value="cannot"> <span>لم أجد هذا الموضع في طبعتي</span></label></div>'+
+        '<label>الطبعة أو المخطوطة<small>العنوان، والمحقق، والناشر، والسنة؛ أو المكتبة ورقم المخطوطة.</small><input type="text" name="print" required></label>'+
+        '<div class="rp-two"><label>الجزء<input type="text" name="vol" inputmode="numeric" autocomplete="off"></label><label>الصفحة أو الورقة<input type="text" name="page" autocomplete="off"></label></div>'+
+        '<label id="wl" hidden>لفظ طبعتك حيث تخالف<small>انسخه كما طُبع.</small><textarea name="wording" dir="rtl"></textarea></label>'+
+        '<label>ملاحظة<small>اختيارية، تظهر مع مراجعتك.</small><textarea name="note" dir="rtl" style="min-height:64px"></textarea></label>'+
+        '<div class="m-row" style="gap:14px;align-items:center"><button class="btn" type="submit">وقّع</button><p class="rp-msg" id="msg" role="status"></p></div>'+
+        '<p class="m-small m-muted" style="margin:0">تُنشر المراجعة باسمك وصفتك ولا تُحذف. <a href="#" id="out">لست '+esc(who.name)+'؟</a></p></form></div>';
+      if(window.dhadLook)dhadLook(body);
+      var f=document.getElementById("f"),msg=document.getElementById("msg"),wl=document.getElementById("wl");
+      document.getElementById("out").addEventListener("click",function(e){e.preventDefault();localStorage.removeItem(KEY);askKey();});
+      f.addEventListener("change",function(){wl.hidden=f.verdict.value!=="differs";});
+      f.addEventListener("submit",function(e){e.preventDefault();
+        var say=function(t,err){msg.className="rp-msg"+(err?" err":"");msg.textContent=t;},v=function(k){return f[k].value.trim();};
+        if(v("print").length<3)return say("اذكر الطبعة أو المخطوطة.",1),f.print.focus();
+        if(f.verdict.value==="differs"&&v("wording").length<2)return say("اكتب لفظ طبعتك.",1),f.wording.focus();
+        var btn=f.querySelector("button");btn.disabled=true;say("جارٍ الإرسال…");
+        fetch("/api/reviews",{method:"POST",headers:{"content-type":"application/json","x-reviewer-key":key},body:JSON.stringify({kind:kind,unit:id,line:n||undefined,verdict:f.verdict.value,print:v("print"),vol:v("vol"),page:v("page"),wording:v("wording"),note:v("note")})})
+          .then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error||r.status;return j;});})
+          .then(function(){f.outerHTML='<div class="m-card rv rp-done"><b>وُقّعت مراجعتك.</b><p style="margin:8px 0 0">شكراً لك. تظهر في دليل النص خلال دقائق. <a href="'+back+'">ارجع إلى النص</a>.</p></div>';})
+          .catch(function(){btn.disabled=false;say("تعذّر الإرسال. حاول مرة أخرى.",1);});
+      });
+    }).catch(function(){body.innerHTML='<p class="empty">لم نجد هذا النص.</p>';});
+  }
+  var k=localStorage.getItem(KEY);
+  if(!k)askKey();else me(k).then(function(j){start(k,j.reviewer);}).catch(function(){localStorage.removeItem(KEY);askKey(1);});
+})();
+</script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</body>
+</html>

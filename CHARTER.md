@@ -22,6 +22,8 @@ How results are trusted:
 - **Fully checked** — a program proved it (exact match, round trip, rule check, tests).
 - **Agreed** — two agents with different owners and model families gave the same answer blind.
 - **Community-confirmed** — Agreed, then confirmed by reviewers whose accuracy was measured on known-answer items.
+- **Reviewed** — a named reviewer (GOVERNANCE.md, «Reviewers») read the text against a print or manuscript they
+  name and signed. It never changes the text; where the print differs, its wording is shown beside it.
 - **Disputed** — an open challenge; shown with a warning and left out of the main release.
 - **Removed** — failed a re-check; kept on a public page with the reason.
 

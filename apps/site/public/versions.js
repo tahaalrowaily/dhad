@@ -129,9 +129,27 @@
         (r.typed ? "كتبها منها وكيلان واتفقا." : "تنتظر أن يكتبها منها وكيلان.") + "</span></p>";
     }).join("");
   };
+  // Signed reviews (PLAN-sources idea 7): a named reviewer read the unit against a print they name.
+  var reviewList = null;
+  var reviewsOf = function (kind, id) {
+    reviewList = reviewList || fetch("/api/reviews").then(function (r) { return r.ok ? r.json() : { reviews: [] }; }).then(function (j) { return j.reviews || []; }).catch(function () { return []; });
+    return reviewList.then(function (all) { return all.filter(function (r) { return r.kind === kind && r.unit === id; }); });
+  };
+  var reviewsHtml = function (rs) {
+    return rs.map(function (r) {
+      var num = function (x) { return String(x).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+      var where = [r.vol ? "ج" + num(r.vol) : "", r.page ? "ص" + num(r.page) : ""].filter(Boolean).join("، ");
+      var said = r.verdict === "same" ? "يطابق ما هنا حرفاً بحرف" : r.verdict === "differs" ? "فيها: «" + esc(r.wording) + "»" : "لم يجد الموضع فيها";
+      return '<p class="ha' + (r.verdict === "same" ? " ok" : r.verdict === "differs" ? " dif" : "") + '">' + I("check") + '<span>راجعه <a href="/reviewers.html#r' + r.reviewer + '">' + esc(r.name) + "</a>، " + esc(r.title) +
+        (r.line ? "، في البيت " + ar(r.line) : "") + "، على <b>" + esc(r.print) + "</b>" + (where ? "، " + where : "") + ": " + said + "." + (r.note ? " " + esc(r.note) : "") +
+        ' <span class="m-muted">(' + day(String(r.created_at).slice(0, 10)) + ")</span></span></p>";
+    }).join("");
+  };
   var withReports = function (box, kind, id, filled, fill) {
-    return reportsOf(kind, id).then(function (rs) {
-      var h = reportsHtml(rs);
+    return Promise.all([reportsOf(kind, id), reviewsOf(kind, id)]).then(function (two) {
+      var mine = (kind === "poem" || kind === "hadith") && window.localStorage && localStorage.getItem("dhad-reviewer-key");
+      var h = reviewsHtml(two[1]) + reportsHtml(two[0]) +
+        (mine && (filled || two[0].length || two[1].length) ? '<p class="m-small"><a href="/review.html?kind=' + kind + "&amp;id=" + encodeURIComponent(id) + '">وقّع مراجعة هذا النص</a></p>' : "");
       if (!h) return filled;
       if (filled) { box.insertAdjacentHTML("beforeend", h); if (window.dhadLook) dhadLook(box); return true; }
       return fill(h);

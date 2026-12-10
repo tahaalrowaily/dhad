@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql", "0027_trust_gaps.sql", "0028_reader_reports.sql", "0029_reviewers.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -844,4 +844,47 @@ test("link engine: the occasion of a poem, quoted by two owners, is listed for t
   const l = await (await call("/api/links?task=" + encodeURIComponent(id))).json() as any;
   assert.deepEqual(l.links.map((x: any) => [x.source.title, x.quote, x.owners]), [["الأغاني", quote, 2]]);
   assert.equal((await call("/api/links?task=nope/x")).status, 400);
+});
+
+test("a reader's report: stored with its photo, shown only once accepted", async () => {
+  const unit = (db.prepare("SELECT id FROM tasks WHERE section = 'meter' LIMIT 1").get() as any).id;
+  const photo = "data:image/jpeg;base64," + Buffer.from("not really a jpeg").toString("base64");
+  assert.equal((await call("/api/reports", { method: "POST", body: JSON.stringify({ kind: "poem", unit, reading: "قراءة", book: "طبعة" }) })).status, 400);
+  assert.equal((await call("/api/reports", { method: "POST", body: JSON.stringify({ kind: "poem", unit: "meter/none/p0001", reading: "قراءة", book: "طبعة", image: photo }) })).status, 404);
+  const made = await call("/api/reports", { method: "POST", body: JSON.stringify({ kind: "poem", unit, line: 1, reading: "قراءة الطبعة", book: "ديوان، طبعة ١٩٣٠", page: "12", image: photo }) });
+  assert.equal(made.status, 201);
+  const { id } = await made.json() as any;
+  assert.deepEqual((await (await call("/api/reports")).json() as any).reports, []);
+  assert.equal((await call(`/api/reports/${id}/image`)).status, 404);
+  db.prepare("UPDATE reader_reports SET status = 'accepted' WHERE id = ?").run(id);
+  const shown = (await (await call(`/api/reports?kind=poem&unit=${encodeURIComponent(unit)}`)).json() as any).reports;
+  assert.equal(shown.length, 1);
+  assert.equal(shown[0].scan, `scan/RR-${id}/n0000`);
+  assert.equal(shown[0].typed, false);
+  const img = await call(`/api/reports/${id}/image`);
+  assert.equal(img.headers.get("content-type"), "image/jpeg");
+  assert.equal(Buffer.from(await img.arrayBuffer()).toString(), "not really a jpeg");
+});
+
+test("reviewers: apply, sign with the key once approved, reviews listed with the name", async () => {
+  const unit = (db.prepare("SELECT id FROM tasks WHERE section = 'meter' LIMIT 1").get() as any).id;
+  const app = await call("/api/reviewers/apply", { method: "POST", body: JSON.stringify({ name: "مراجع", title: "محقق ديوان", field: "poetry", proof: "حقق ديوان امرئ القيس، طبعة دار كذا", contact: "x@example.com" }) });
+  assert.equal(app.status, 201);
+  const { id } = await app.json() as any;
+  assert.deepEqual((await (await call("/api/reviewers")).json() as any).reviewers, []);
+  const key = "dhad-rv-test-key-0123456789";
+  const sign = (k: string, body: unknown) => call("/api/reviews", { method: "POST", headers: { "x-reviewer-key": k }, body: JSON.stringify(body) });
+  assert.equal((await sign(key, { kind: "poem", unit, verdict: "same", print: "طبعة" })).status, 401);
+  const { createHash } = await import("node:crypto");
+  db.prepare("UPDATE reviewers SET status = 'approved', key_hash = ?, decided_at = datetime('now') WHERE id = ?").run(createHash("sha256").update(key).digest("hex"), id);
+  assert.equal((await sign(key, { kind: "poem", unit, verdict: "differs", print: "طبعة" })).status, 400); // differs needs the wording
+  assert.equal((await sign(key, { kind: "poem", unit, line: 2, verdict: "same", print: "ديوان امرئ القيس", page: "8" })).status, 201);
+  const list = (await (await call("/api/reviewers")).json() as any).reviewers;
+  assert.deepEqual(list.map((r: any) => [r.name, r.reviews]), [["مراجع", 1]]);
+  const reviews = (await (await call("/api/reviews")).json() as any).reviews;
+  assert.deepEqual(reviews.map((r: any) => [r.unit, r.line, r.verdict, r.name, r.title]), [[unit, 2, "same", "مراجع", "محقق ديوان"]]);
+  // A withdrawn reviewer's reviews stay.
+  db.prepare("UPDATE reviewers SET status = 'withdrawn', key_hash = NULL WHERE id = ?").run(id);
+  assert.equal((await (await call("/api/reviews")).json() as any).reviews.length, 1);
+  assert.equal((await sign(key, { kind: "poem", unit, verdict: "same", print: "طبعة" })).status, 401);
 });

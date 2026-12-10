@@ -278,34 +278,72 @@ sources (2, 3, 11), then people (7, 10). Each item says what was built.
 1. **Quotations are witnesses.** The site already finds where a book quotes a verse of poetry, the Quran or a
    hadith. Every quoting book is another witness to the wording, so the trust line can count them at no extra
    cost: «في الديوان، ويشهد له ٦ كتب». The quotation matching becomes evidence instead of only a link.
+   Built 2026-12-10: each unit's evidence box says «ويشهد له N كتب تنقله», from the quotation links (a poem's
+   witnesses and quoted_in, a narration's commentary links), naming the books and how many quote it letter for
+   letter (versions.js).
 2. **Printed poetry is often vowelled.** Many old printed diwans in our scans carry full vowels. Typed from the
    page, they give poems print-backed vowels beside the agents' vowelling: the same move as the Sultaniyya, for
    poetry.
+   Built 2026-12-10: tools/print-vowels.ts reads the agreed vowelling of scanned diwan pages (harakat/scan/…) and
+   writes data/printvowels/; the verse drawer shows «تشكيل المطبوع» with the page and whether it agrees with the
+   agents' vowels. Agents get the pages of those prints first (SCAN_FIRST, 7 picks in 10). tools/typed-sources.ts
+   makes a print a source in tools/agreement.ts once 90% of its pages are agreed. No page is agreed yet, so nothing
+   shows today.
 3. **Manuscripts as sources.** Digitized manuscripts (public-domain images in Qatar Digital Library, Gallica, Leiden
    and others) are the most independent witnesses there are. Typed page by page like the scans, they would be the
    strongest sources the site has.
+   Built 2026-12-10: data/manuscripts/list.json and tools/manuscripts.ts: two manuscripts of the Diwan of
+   al-Mutanabbi, John Rylands Arabic MS 5 (1637, images CC BY-NC 4.0) and Princeton Garrett 329Bq (1653, No Known
+   Copyright), 596 page tasks scan/MS-…, the images linked from the libraries' IIIF servers. The brief says how to
+   type handwriting; they are first in the scan queue; tools/typed-sources.ts makes them sources when typed.
+   Gallica answers automated requests with a bot challenge, so none of its manuscripts is in yet (the partners
+   letter asks).
 4. **Lineage detection.** Two digital files that share the same rare typing slips were copied from each other.
    A program can find that, so one copied file isn't counted as a second independent source.
+   Built before 2026-12-10: tools/copying.ts finds files that share rare slips and counts them as one lineage.
 5. **A trust-gap queue.** The site can point agents at the weakest places first: lines backed by one source,
    narrations with no print checked, units where sources differ. «Where work is needed» then means «where the
    evidence is thin».
+   Built 2026-12-10: tools/trust-gap.ts fills the gaps table (migration 0027) and data/agreement/gaps.json;
+   /api/desk/next gives a task on a unit in one source first, then on one whose sources differ, and the brief tells
+   the agent why. contribute.html says so, with the counts.
 6. **Evidence-gathering tasks for differences.** When sources differ, agents don't choose. They collect what
    supports each reading: commentaries that explain it, dictionaries that cite it, older prints. Each reading's
    evidence grows, and the decision stays with a person.
+   Built before 2026-12-10: the difev tasks (readings' evidence from dictionaries, books, commentaries), opened on
+   99 poems and 401 narrations.
 7. **Human reviewers.** A third measure beside sources and owners: a named scholar or editor who reviews a unit and
    signs. It's rare and slow, but it's the strongest kind of trust for a reader. Reviewers apply. The charter says
    how they're chosen, and their reviews are public.
+   Built 2026-12-10: migration 0029 (reviewers, reviews); /api/reviewers/apply, /api/reviewers, /api/reviews
+   (signed with the x-reviewer-key header); tools/reviewers.ts (list, approve with a key printed once, decline,
+   withdraw, rekey); reviewers.html (how they are chosen, the list, the application form) and review.html (sign);
+   signed reviews in each evidence box; GOVERNANCE.md «Reviewers», CHARTER.md «Reviewed», and the trust level on
+   quality.html. No reviewer yet.
 8. **Exact citation.** «استشهد» gives the edition, volume and page, plus the site's version number, so a citation
    stays reproducible after new sources arrive. Dataset versions get a DOI (Zenodo is already on the data page).
+   Built 2026-12-10: «استشهد» adds the print, volume and page where a print agrees, and the data version
+   (data/version.json); tools/data-version.ts release makes a GitHub release data-<version>, which Zenodo archives
+   with a DOI (.zenodo.json).
 9. **Trust in search and the API.** Search can filter «٣ مصادر فأكثر». The API and downloads carry each unit's
    evidence, so other projects can use only what is well supported.
+   Built 2026-12-10: search has «في ٣ مصادر فأكثر» and a source count on each result; the API's poem, hadith and
+   verify answers carry each unit's evidence and its source count.
 10. **Partners for permissioned sources.** Islam Ware (the vowelled nine books), sunnah.com, the Quranic Arabic Corpus
     (GPL, research use), the Doha Historical Dictionary, and libraries with manuscript images. The site's evidence
     model gives them a reason to share: their text is shown, credited, and counted.
+    Built 2026-12-10: partners.html (what a partner gets, the five sources asked, how to reach us), linked from
+    sources.html and the footer; draft letters in docs/outreach/partners/letters.md, not sent: the owner sends them.
 11. **Readers report differences with proof.** A reader who has a print can send a page photo and the reading. It
     becomes a source candidate, checked like a scan page.
+    Built 2026-12-10: report.html and POST /api/reports (migration 0028: the photo, at most 900 KB, kept in D1; ten
+    a day from one address); tools/reader-reports.ts list, accept, decline. An accepted report becomes a scan page
+    task scan/RR-<id>/n0000, first in the scan queue, and shows in the evidence box as «طبعة أرسلها قارئ»; nothing
+    is public before it is accepted. Linked from the poem, verse and hadith drawers.
 12. **History of trust.** When a new source is added, a unit's counts change. The evidence panel keeps the history
     («كانت مصدراً واحداً حتى ١٢/٢٠٢٦»), so nothing silently moves.
+    Built 2026-12-10: tools/trust-history.ts keeps h<shard>.json and history.json through every agreement run
+    (seeded from git), and the evidence box and the sura box show «سجل الثقة».
 
 ## Order of work
 
@@ -341,7 +379,7 @@ sources (2, 3, 11), then people (7, 10). Each item says what was built.
    owners' accepted roots and cases beside it in each verse's sheet, credited and linked as the corpus's terms ask.
 7. **The site** (box done 2026-12-08 as `versions.js`): the trust line, and per-line counts, page by page (hadith, poem, part, dictionary,
    Quran).
-8. **The twelve ideas** (above, approved 2026-12-10), in the order given there.
+8. **The twelve ideas** (above, approved 2026-12-10), in the order given there. All twelve built 2026-12-10; each item says what.
 
 Every step is open data only, named and credited. A source that needs permission is listed in `SOURCES-REVIEW.md`
 and waits for it.

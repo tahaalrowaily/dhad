@@ -279,7 +279,7 @@
     var c = byKey[h.col] || { title: h.col, short: h.col, work: "" }, n = nSources(c);
     var bab = x ? plain(x.chapter || x.book || "") : "";
     var cite = c.title + "، " + (x && x.book ? plain(x.book) + "، " : "") + (x && x.chapter ? plain(x.chapter) + "، " : "") + "رقم " + ar(h.n) + "، نص OpenITI، في ضاد: dhadproject.org/hadith.html?h=" + h.id;
-    document.title = c.title + "، رقم " + h.n + " | ضاد";
+    document.title = c.title + "، الحديث " + String(h.n).replace(/[0-9]/g, function (d) { return AR[d]; }) + " | ضاد";
     var path = [["الحديث", "/hadith.html"], [esc(c.title), "/hadith.html?c=" + h.col]];
     if (x && x.book && x.chapter) path.push([show(x.book), "/hadith.html?c=" + h.col + "#k" + x.ch]);
     if (bab) path.push([show(x.chapter || x.book), ""]);

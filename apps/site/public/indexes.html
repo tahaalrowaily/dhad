@@ -107,7 +107,8 @@
 @media (max-width:760px){
   .ix{padding:18px 16px}
   .tabaqat{grid-template-columns:repeat(6,minmax(0,1fr));height:auto;row-gap:16px}.tabaqat a{height:140px}
-  .lmx{grid-template-columns:14px repeat(28,minmax(0,1fr));gap:1px}.lmx b{font-size:.6rem}
+  /* 28 cells do not fit a phone at a size a finger can hit: the matrix scrolls sideways instead (UX pass 2026-12-10) */
+  .lmx{grid-template-columns:16px repeat(28,20px);gap:2px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.lmx b{font-size:.66rem}
   .suras{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
   .kt{flex-basis:84px}
 }

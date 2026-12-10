@@ -269,7 +269,7 @@
       var out = [shown || ["digital", "النسخة المعروضة", ""]];
       var e = (window.dhadSources || {})[workId] || {};
       (e.o || []).forEach(function (v) { out.push(["digital", "نسخة رقمية أخرى في OpenITI", '<bdi dir="ltr">' + esc(v) + "</bdi>"]); });
-      (e.s || []).forEach(function (x) { out.push(["scan", B.tidy(x[1]) || "مطبوع مصوّر", "مصوّر في مكتبتنا" + (x[2] ? "، " + AR(x[2]) : ""), "/scan.html?item=" + encodeURIComponent(x[0])]); });
+      (e.s || []).forEach(function (x) { out.push(["scan", B.tidy(x[1]) || "مطبوع مصوّر", "مصوّر في مكتبتنا" + (x[2] ? "، طبعة " + String(x[2]).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }) : ""), "/scan.html?item=" + encodeURIComponent(x[0])]); });
       (e.a || []).forEach(function (x) { out.push(["print", B.tidy(x[1]) || "مطبوع", "على archive.org، " + AR(x[2]) + "، لم يُفحص بعد", "https://archive.org/details/" + encodeURIComponent(x[0])]); });
       return out;
     },

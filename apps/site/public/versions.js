@@ -181,12 +181,16 @@
    * agree letter for letter. Resolves 0 when the work has no other print to read against.
    */
   var sources = function (kind, id) {
+    return support(kind, id).then(function (t) { return t ? 1 + t.agree : 0; });
+  };
+  /** The prints that agree letter for letter (agree) and that hold the text at all (held). Null with nothing to read against. */
+  var support = function (kind, id) {
     // The Quran is read as one work, a shard per sura (quran/<sura>/<verse>).
     var quran = kind === "quran", base = quran ? "/data/agreement/quran-all/" : dir(kind, keyOf(kind, id));
     return get(base + "index.json").then(function (I0) {
-      if (!I0 || !I0.sources) return 0;
-      return get(base + (quran ? String(id).split("/")[1] : shardOf(id)) + ".json").then(function (part) { var u = part && part[id]; return u ? 1 + tally(I0, u).agree : 1; });
-    }).catch(function () { return 0; });
+      if (!I0 || !I0.sources) return null;
+      return get(base + (quran ? String(id).split("/")[1] : shardOf(id)) + ".json").then(function (part) { var u = part && part[id]; return u ? tally(I0, u) : { agree: 0, held: 0 }; });
+    }).catch(function () { return null; });
   };
 
   /**
@@ -255,5 +259,5 @@
     }).catch(function () { return false; });
   };
 
-  window.dhadVersions = { unit: unit, before: before, work: work, keyOf: keyOf, sources: sources, tally: tally, cite: cite };
+  window.dhadVersions = { unit: unit, before: before, work: work, keyOf: keyOf, sources: sources, support: support, tally: tally, cite: cite };
 })();

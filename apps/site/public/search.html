@@ -191,12 +191,18 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
   // «في ٣ مصادر فأكثر» (PLAN-sources idea 9): each result's text counted in the sources that hold it as ours.
   var t3=document.getElementById("t3");
   function trustFilter(){var on=t3&&t3.checked,shown=0,all=0;out.querySelectorAll("article.src[data-u]").forEach(function(a){all++;var ok=!on||Number(a.dataset.n||0)>=3;a.hidden=!ok;if(ok)shown++;});
+    // The trust filter shows only when there are texts (verses, hadith, ayas) to filter, or when it is on.
+    var fg=t3&&t3.closest(".fg");if(fg)fg.hidden=!all&&!on;
     var note=document.getElementById("t3note");if(on&&all){if(!note){note=document.createElement("p");note.id="t3note";note.className="note";var b=document.getElementById("b-src");if(b)b.insertBefore(note,b.children[1]||null);}if(note)note.textContent=shown?"يُعرض "+ar(shown)+" من "+ar(all)+": ما في ثلاثة مصادر فأكثر.":"لا نص هنا في ثلاثة مصادر فأكثر بعد.";}else if(note)note.remove();}
+  // Each text result says how far its prints back it: «في N مصادر» when prints agree letter for letter, and when none
+  // does but others hold it, «في N نسخ، بينها خلاف في بعض الكلمات» (UX pass 2026-12-10: no result is left without it).
   function trustTags(){if(!window.dhadVersions)return;out.querySelectorAll("article.src[data-u]").forEach(function(a){
-    dhadVersions.sources(a.dataset.kind,a.dataset.u).then(function(n){a.dataset.n=n;var eb=a.querySelector(".eb .k");
-      if(n>1&&eb&&!a.querySelector(".srcn"))eb.insertAdjacentHTML("beforeend",' <span class="srcn">في '+dhadCount(n,["مصدر واحد","مصدرين","مصادر","مصدراً"])+'</span>');trustFilter();});});}
+    dhadVersions.support(a.dataset.kind,a.dataset.u).then(function(t){var n=t?1+t.agree:0;a.dataset.n=n;var eb=a.querySelector(".eb .k");
+      var tag=n>1?"في "+dhadCount(n,["مصدر واحد","مصدرين","مصادر","مصدراً"]):t&&t.held?"في "+dhadCount(1+t.held,["نسخة واحدة","نسختين","نسخ","نسخة"])+"، بينها خلاف في بعض الكلمات":"";
+      if(tag&&eb&&!a.querySelector(".srcn"))eb.insertAdjacentHTML("beforeend",' <span class="srcn">'+tag+'</span>');trustFilter();});});}
   if(t3)t3.addEventListener("change",function(){trustFilter();try{var u=new URL(location.href);if(t3.checked)u.searchParams.set("t","3");else u.searchParams.delete("t");history.replaceState(null,"",u);}catch(_){}});
   if(t3&&new URLSearchParams(location.search).get("t")==="3")t3.checked=true;
+  trustFilter();
   function run(q){
     q=q.trim();out.innerHTML="";counts={};only="";tabs();
     if(!q)return;
@@ -227,7 +233,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:2px}
           return '<article class="src" id="m'+i+'" data-kind="poem" data-u="'+esc(pid)+'"><div class="eb"><span class="k">'+dhadIcon("meter")+' '+esc(src)+'، القصيدة '+ar(+String(mm[2]||"").slice(1))+(line?'، البيت '+ar(line):'')+'</span>'+sealOf(mm[1])+'</div>'+
             '<div class="txt">'+lit(m.display,q).map(function(h){return '<span class="h">'+h+'</span>';}).join("")+'</div>'+
             '<div class="acts"><a class="btn small" href="/poem.html?id='+encodeURIComponent(pid)+(line?'#b'+line:'')+'">افتح القصيدة</a><span class="more-'+i+'"></span></div></article>';}).join(""),d.matches.length);
-        trustTags();
+        trustFilter();trustTags();
         // The poem's meter, and the dictionaries that quote it, for the first verse found.
         if(firstPoem)fetch("/api/poem/"+encodeURIComponent(firstPoem.id)).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;var el=out.querySelector(".more-"+firstPoem.i);if(!el)return;
           el.innerHTML=(p.meter_ar?'<span class="u-tag gold">'+dhadIcon("meter")+' '+esc(p.meter_ar)+'</span> ':'')+(p.quoted_in||[]).slice(0,4).map(function(x){return '<a class="chip" href="/entry.html?id='+encodeURIComponent(x.entry)+'">'+dhadIcon("quote")+' '+esc(x.dictionary||"معجم")+'، مادة '+esc(x.root)+'</a>';}).join(" ");}).catch(function(){});

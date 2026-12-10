@@ -90,7 +90,7 @@
         var ln=(d.lines||[]).filter(function(l){return l.n===n;})[0];
         back="/poem.html?id="+encodeURIComponent(d.id);title=ar((d.poem&&d.poem.title)||d.id)+(ln?"، البيت "+ar(n):"");
         have=ln?'<div class="v"><span>'+esc(ln.sadr)+'</span><span>'+esc(ln.ajuz)+'</span></div>':(d.lines||[]).map(function(l){return '<div class="v"><span>'+esc(l.sadr)+'</span><span>'+esc(l.ajuz)+'</span></div>';}).join("");
-      }else{back="/hadith.html?id="+encodeURIComponent(d.id);title="الحديث "+esc(d.id);have='<p style="margin:0">'+esc(d.matn)+'</p>';}
+      }else{var COL={bukhari:"صحيح البخاري",muslim:"صحيح مسلم",abudawud:"سنن أبي داود",tirmidhi:"سنن الترمذي",nasai:"سنن النسائي",ibnmajah:"سنن ابن ماجه",malik:"الموطأ",ahmad:"مسند أحمد"};back="/hadith.html?h="+encodeURIComponent(d.id);title=(COL[d.col]||d.col)+"، الحديث "+ar(d.n||String(d.id).split("/").pop());have='<p style="margin:0">'+esc(d.matn)+'</p>';}
       crumbs.innerHTML='<a href="/reviewers.html">المراجعون</a><span aria-hidden="true"></span><a href="'+back+'">'+esc(title)+'</a>';
       body.innerHTML='<div class="rp-grid"><section class="m-card rv"><b>النص كما في ضاد</b><div class="rp-have">'+have+'</div></section>'+
         '<form class="m-card rv rp-form" id="f" novalidate><b>مراجعة '+esc(who.name)+'</b>'+

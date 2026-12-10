@@ -24,24 +24,29 @@
 <link rel="stylesheet" href="/c.css?v=26">
 <style>
 /* A reader's report: what the site has, then the reader's print beside it, then the photo that proves it. */
-.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a f" "s f";grid-template-rows:auto 1fr;gap:22px;align-items:start;margin-top:22px}
+.rp-a{grid-area:a}.rp-f{grid-area:f}.rp-s{grid-area:s}
 .rp-have{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.25rem;line-height:2.1;margin:6px 0 0}
 .rp-have .v{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
-.rp-form{display:grid;gap:14px}
+.rp-form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .rp-form label{display:grid;gap:6px;font-weight:500}
 .rp-form label small{font-weight:400;color:var(--ink-2)}
 .rp-form input[type=text],.rp-form textarea{font:inherit;font-weight:400;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--sheet);color:var(--ink)}
 .rp-form textarea{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.15rem;line-height:2;min-height:96px;resize:vertical}
 .rp-form input:focus-visible,.rp-form textarea:focus-visible{outline:2px solid var(--lapis);outline-offset:1px}
-.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rp-form label{min-width:0}
+.rp-form input[type=text],.rp-form textarea{width:100%;min-width:0;box-sizing:border-box}
 .rp-photo{border:1.5px dashed var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px;justify-items:start;background:var(--paper)}
+.rp-photo{grid-template-columns:minmax(0,1fr)}
+.rp-photo input[type=file]{font:inherit;font-size:.9rem;min-height:40px;width:100%;min-width:0}
 .rp-photo img{max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--rule-2)}
 .rp-steps{margin:0;padding-inline-start:1.5em;list-style:arabic-indic;display:grid;gap:6px;line-height:1.8;color:var(--ink-2)}
 .rp-steps li::marker{color:var(--gold);font-weight:600}
 .rp-msg{margin:0;font-weight:500}
 .rp-msg.err{color:var(--warn)}
 .rp-done{border-inline-start:3px solid var(--ok);padding:14px 18px;background:var(--sheet);border-radius:10px}
-@media (max-width:760px){.rp-grid,.rp-two{grid-template-columns:1fr}.rp-have .v{grid-template-columns:1fr}}
+@media (max-width:760px){.rp-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "s";grid-template-rows:auto}.rp-have .v{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -79,27 +84,28 @@
       start=ln?ln.sadr+"\n"+ln.ajuz:"";
       if(ln)title+="، البيت "+ar(n);
     }else{
-      back="/hadith.html?id="+encodeURIComponent(d.id);title="الحديث "+esc(d.id);
+      var COL={bukhari:"صحيح البخاري",muslim:"صحيح مسلم",abudawud:"سنن أبي داود",tirmidhi:"سنن الترمذي",nasai:"سنن النسائي",ibnmajah:"سنن ابن ماجه",malik:"الموطأ",ahmad:"مسند أحمد"};back="/hadith.html?h="+encodeURIComponent(d.id);title=(COL[d.col]||d.col)+"، الحديث "+ar(d.n||String(d.id).split("/").pop());
       var m=String(d.matn||"");have='<p style="margin:0">'+esc(m.length>420?m.slice(0,420)+"…":m)+'</p>';start="";
     }
     document.title="أرسل قراءة طبعتك: "+title+" | ضاد";
     crumbs.innerHTML='<a href="'+back+'">'+esc(title)+'</a>';
     body.innerHTML='<div class="rp-grid">'+
-      '<section class="m-card rv"><b>ما في ضاد</b><div class="rp-have">'+have+'</div>'+
-        '<div class="m-gap" style="height:18px"></div><b>ما يحدث بعد الإرسال</b><ol class="rp-steps" style="margin-top:8px">'+
-        '<li>يراجع القائم على الموقع البلاغ: أهي صفحة مطبوعة من هذا النص؟</li>'+
-        '<li>يكتب الصفحةَ من الصورة وكيلان، كلٌّ على حدة، كما تُكتب صفحات المطبوعات المصوّرة.</li>'+
-        '<li>تظهر طبعتك في دليل النص بين مصادره، مع صورة صفحتها وما كُتب منها.</li></ol>'+
-        '<p class="m-small m-muted" style="margin:12px 0 0">الصورة هي الدليل، فلا يُعرض شيء قبل أن تُكتب الصفحة منها. وإن خالفت طبعتُك ما هنا بقي الخلاف ظاهراً بين المصادر ولم يُحسم بالبلاغ وحده.</p></section>'+
-      '<form class="m-card rv rp-form" id="f" novalidate>'+
+      '<section class="m-card rv rp-a"><b>ما في ضاد</b><div class="rp-have">'+have+'</div>'+
+        '</section>'+
+      '<form class="m-card rv rp-form rp-f" id="f" novalidate>'+
         '<label>القراءة كما في طبعتك<small>انسخ النص كما طُبع، حرفاً بحرف، بشكله إن كان مشكولاً.</small><textarea name="reading" required dir="rtl">'+esc(start)+'</textarea></label>'+
         '<label>الطبعة<small>العنوان، والمحقق أو الشارح، والناشر، والسنة.</small><input type="text" name="book" required placeholder="مثلاً: ديوان المتنبي بشرح العكبري، تحقيق …، دار …، ١٩٣٦"></label>'+
         '<div class="rp-two"><label>الجزء<input type="text" name="vol" inputmode="numeric" autocomplete="off"></label><label>الصفحة<input type="text" name="page" inputmode="numeric" autocomplete="off"></label></div>'+
-        '<div class="rp-photo"><b>صورة الصفحة</b><span class="m-small m-muted">صورة واضحة للصفحة كاملة، يظهر فيها النص ورقم الصفحة.</span><input type="file" name="photo" accept="image/*" required><img id="pv" alt="" hidden></div>'+
+        '<div class="rp-photo"><b>صورة الصفحة</b><span class="m-small m-muted">صورة واضحة للصفحة كاملة، يظهر فيها النص ورقم الصفحة.</span><input type="file" name="photo" accept="image/*" required aria-label="صورة الصفحة"><img id="pv" alt="" hidden></div>'+
         '<label>اسمك<small>إن أحببت أن نشكرك به بجانب الطبعة. اتركه فارغاً إن شئت.</small><input type="text" name="name" autocomplete="name"></label>'+
         '<p class="m-small m-muted" style="margin:0">إذا قُبل البلاغ نُشرت صورة الصفحة على الموقع بجانب النص. فلا تصوّر غير الصفحة.</p>'+
         '<div class="m-row" style="gap:14px;align-items:center"><button class="btn" type="submit">أرسل</button><p class="rp-msg" id="msg" role="status"></p></div>'+
-      '</form></div>';
+      '</form>'+
+      '<section class="m-card rv rp-s"><b>ما يحدث بعد الإرسال</b><ol class="rp-steps" style="margin-top:8px">'+
+        '<li>يراجع القائم على الموقع البلاغ: أهي صفحة مطبوعة من هذا النص؟</li>'+
+        '<li>يكتب الصفحةَ من الصورة وكيلان، كلٌّ على حدة، كما تُكتب صفحات المطبوعات المصوّرة.</li>'+
+        '<li>تظهر طبعتك في دليل النص بين مصادره، مع صورة صفحتها وما كُتب منها.</li></ol>'+
+        '<p class="m-small m-muted" style="margin:12px 0 0">الصورة هي الدليل، فلا يُعرض شيء قبل أن تُكتب الصفحة منها. وإن خالفت طبعتُك ما هنا بقي الخلاف ظاهراً بين المصادر ولم يُحسم بالبلاغ وحده.</p></section></div>';
     if(window.dhadLook)dhadLook(body);
     var f=document.getElementById("f"),msg=document.getElementById("msg"),pv=document.getElementById("pv"),shot=null;
     // The photo is made smaller on the reader's device (at most 1600 pixels, a JPEG under 900 KB) before it is sent.

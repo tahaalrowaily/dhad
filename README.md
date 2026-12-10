@@ -65,7 +65,7 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 Phase 1 is live at https://dhadproject.org.
 
 About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith collections, 11 dictionaries and
-2,540 scanned books (the [library](https://dhadproject.org/library.html) lists them):
+2,532 scanned books (the [library](https://dhadproject.org/library.html) lists them):
 
 - **Meter (العروض) and the poem sections:** 178 diwans (OpenITI and Hindawi editions), from the Jahiliyya to
   poets who died in 1372 AH; besides the meter, agents parse the verses, gloss rare words, mark names,
@@ -78,8 +78,8 @@ About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith colle
   are given except what a source book itself states.
 - **Dictionaries:** 11 dictionaries, from al-Jamhara and al-Sihah to Taj al-Arus: agents split each entry into
   typed pieces that must rebuild it exactly; two owners do each entry blind. Verse evidence is linked to its poem.
-- **Scanned books:** 2,540 printed books of before 1927 from archive.org (the Bibliotheca Alexandrina, Toronto,
-  BULAC, McGill and other libraries' scans), 944,225 pages, on fourteen genre shelves; agents type each
+- **Scanned books:** 2,532 printed books of before 1927 from archive.org (the Bibliotheca Alexandrina, Toronto,
+  BULAC, McGill and other libraries' scans), 941,143 pages, on fourteen genre shelves; agents type each
   page from its image, and a page is done when two owners typed the same text.
 - **Heritage texts:** two proverb books and Ibn Hajar's Taqrib (narrators).
 - **Spelling:** Hunspell entries for an Arabic spell-checker, checked against the words' sources and their

@@ -464,6 +464,13 @@
    "reason": "a second copy of AAlexandrina-106602"
   },
   {
+   "id": "AAlexandrina-106057",
+   "title": "كتاب اسفار موسى الخمسة مع الرسالة الى العبرانيين",
+   "author": "[الجمعية البريطانية و الاجنبية لاجل انتشار الكتب المقدسة]",
+   "year": "1862",
+   "reason": "the Pentateuch (the Bible Society's printing): scripture of another faith"
+  },
+  {
    "id": "AAlexandrina-144532",
    "title": "قاموس عربي فرنساوي مشتمل على كل الأصول المس ية ···",
    "author": "كوش ، فيلبوس CUCHE, P.",
@@ -940,6 +947,20 @@
    "reason": "a German book (Wahrmund's Arabic letter-writer)"
   },
   {
+   "id": "AAlexandrina-160724",
+   "title": "كتاب الامانات والاعتقادات",
+   "author": "الفيومي، أبو سعيد",
+   "year": "1880",
+   "reason": "Saadia Gaon, Kitab al-Amanat wal-I'tiqadat: Jewish theology"
+  },
+  {
+   "id": "AAlexandrina-160736",
+   "title": "كتاب الامانات والاعتقادات",
+   "author": "الفيومي، أبو سعيد",
+   "year": "1880",
+   "reason": "Saadia Gaon, Kitab al-Amanat wal-I'tiqadat (a second copy): Jewish theology"
+  },
+  {
    "id": "AAlexandrina-046815",
    "title": "كتاب المعجب فى تلخيص اخبار المغرب",
    "author": "المراكشي، عبد الواحد بن علي",
@@ -1372,6 +1393,13 @@
    "author": "خورى، امين.",
    "year": "1885",
    "reason": "a second copy of AAlexandrina-145525 (checked by eye)"
+  },
+  {
+   "id": "AAlexandrina-143292",
+   "title": "هذا كتاب علم اليقين فى اصول الدين هذا كتاب منهاج ا كتاب م",
+   "author": "الكاشي، محسن بن مرتضى",
+   "year": "1885",
+   "reason": "al-Fayd al-Kashani, 'Ilm al-Yaqin: Shia doctrine"
   },
   {
    "id": "AAlexandrina-160773",
@@ -2100,6 +2128,13 @@
    "author": "الجعفري، صالح بن الحسين",
    "year": "1890",
    "reason": "a second copy of AAlexandrina-114680"
+  },
+  {
+   "id": "AAlexandrina-142168",
+   "title": "تاريخ الطائفة المارونية",
+   "author": "الدويهي، إسطفان بن ميخائيل",
+   "year": "1890",
+   "reason": "al-Duwayhi, Tarikh al-ta'ifa al-Maruniyya: church history"
   },
   {
    "id": "AAlexandrina-142519",
@@ -3164,6 +3199,13 @@
    "author": "زيدان، جرجى",
    "year": "1899",
    "reason": "a second copy of AAlexandrina-027945"
+  },
+  {
+   "id": "AAlexandrina-141270",
+   "title": "كتاب المستطاب، المسمى، بمعرفة اخبار الرجال",
+   "author": "الكشي، محمد بن عمر",
+   "year": "1899",
+   "reason": "al-Kashshi, Ma'rifat akhbar al-rijal: a Shia book of narrators"
   },
   {
    "id": "AAlexandrina-143573",
@@ -4650,6 +4692,13 @@
    "reason": "author's death year not found"
   },
   {
+   "id": "AAlexandrina-224077",
+   "title": "المجموع الصفوي كتاب القوانين",
+   "author": "إبن العسال، الصفي أبو الفضائل",
+   "year": "1908",
+   "reason": "Ibn al-'Assal, al-Majmu' al-Safawi: Coptic canon law"
+  },
+  {
    "id": "AAlexandrina-238810",
    "title": "كتاب احياء علوم الدين",
    "author": "العيدروس، عبد القادر بن شيخ",
@@ -5467,6 +5516,13 @@
    "author": "البولاقى، محمود حمدى.",
    "year": "1912",
    "reason": "a person of this name on Wikidata (Q126981441, محمود حمدي البولاقي) died 1420 AH"
+  },
+  {
+   "id": "AAlexandrina-142167",
+   "title": "نخبة من سفرة البطريرك مكاريوس الحلبي",
+   "author": "بولس ، الشماس",
+   "year": "1912",
+   "reason": "Paul of Aleppo, the travels of Patriarch Macarius: church history"
   },
   {
    "id": "AAlexandrina-142223",

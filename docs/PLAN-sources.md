@@ -360,7 +360,7 @@ sources (2, 3, 11), then people (7, 10). Each item says what was built.
 2. **Hadith**: the 27 other OpenITI versions of the eight collections, as editions (narrations aligned by text), plus
    the Sultaniyya pages for vowels (`PLAN-hadith-vowels.md`), and HadeethEnc's texts for the narrations they cover.
 3. **Diwans**: 141 other OpenITI versions for 129 diwans, then the printed diwans in our scans as they get typed
-   (270 prints on the poetry shelf of «المطبوعات المصوّرة» since 2026-12-10, from Toronto, BULAC and McGill too; 2,540 scans in all).
+   (270 prints on the poetry shelf of «المطبوعات المصوّرة» since 2026-12-10, from Toronto, BULAC and McGill too; 2,532 scans in all).
 4. **Dictionaries, prose books, biographies**: their 85 other versions.
 5. **Quran and tafsir** (done 2026-12-08, `data/quran/README.md`): Tanzil read against QuranEnc's Uthmani text
    (`tools/quran-agreement.ts`: 6,234 of 6,236 verses agree, 609 of them in the Uthmani spelling, 2 words written

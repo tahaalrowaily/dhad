@@ -62,7 +62,7 @@ the better it is preserved and the more it can be trusted («the more the better
 | Hadith vowels | none | — | see «Hadith vowels» | owner decides |
 | Diwans (183) | OpenITI, mostly «JK» | **weak: only 34 of 183 name an edition** | 14 have another version naming one; the scans hold 109 printed diwans/poetry books | check against print (below) |
 | Biographies, proverbs | OpenITI (Taqrib: Awwama; Maydani: Abd al-Hamid; Askari: Dar al-Fikr) | good | none needed | keep |
-| Scanned books | 2,540 prints of before 1927 on archive.org: the Bibliotheca Alexandrina, Toronto, BULAC, McGill and other libraries' scans, typed by two owners | high (the page image is the proof) | — | keep |
+| Scanned books | 2,532 prints of before 1927 on archive.org: the Bibliotheca Alexandrina, Toronto, BULAC, McGill and other libraries' scans, typed by two owners | high (the page image is the proof) | — | keep |
 
 OpenITI's texts are CC BY-NC-SA 4.0 (named in each task's `source.license`).
 
@@ -157,6 +157,7 @@ The run of 2026-12-10 (`tools/scan-select.ts`):
 | Before | 1,595 | 564,307 |
 | Harvested in all | 5,776 | 2,088,392 |
 | Taken now | **2,540** | **944,225** |
+| After the eight below were taken out | **2,532** | **941,143** |
 | New | 945 | 379,918 |
 
 New books by library: Toronto 611 (Taj al-Arus included), BULAC 88, other American libraries (`americana`) 56,
@@ -172,14 +173,16 @@ found by subject, Latin title, Arabic title or author: the library scans often c
 OCR in Latin letters 31; Persian or Ottoman Turkish by the catalogue title 12, by the OCR 4; European-language books
 (few Arabic words in the OCR) 10; Shia scripture 13; no OCR to check 7.
 
-Shelves (`tools/scan-genre.ts`, all 2,540): history 431, poetry 270, language 262, adab 207, fiqh 195, creed 158,
-hadith 149, science 107, dictionary 97, quran 95, periodicals 79, philosophy 55, law 17, other 418. Library books whose
+Shelves (`tools/scan-genre.ts`, all 2,532): history 429, poetry 270, language 262, adab 207, fiqh 195, creed 157,
+hadith 149, science 107, dictionary 97, quran 95, periodicals 79, philosophy 53, law 16, other 416. Library books whose
 catalogue gives only a romanized title (790 of the new ones) are shelved by the title's consonants («Dwn» is diwan);
 the «سجل الطبعة» tasks will give them their Arabic titles from the title page.
 
-Five older Bibliotheca Alexandrina items may break the rules and need a look: AAlexandrina-160724 and -160736 (Saadia
-Gaon, Jewish theology), -143292 (Shia doctrine), -224077 (Coptic canon law), -106057 (the Pentateuch), -141270 (a
-Shia rijal book?), and -142168, -142167 (Maronite church history).
+Eight older Bibliotheca Alexandrina items broke the rules and were taken out on 2026-12-10 (held-out.json; their
+3,090 open tasks deleted, none had any work): AAlexandrina-160724 and -160736 (Saadia Gaon, Jewish theology),
+-143292 (al-Fayd al-Kashani, Shia doctrine), -224077 (Ibn al-'Assal, Coptic canon law), -106057 (the Pentateuch),
+-141270 (al-Kashshi's Shia book of narrators), -142168 (al-Duwayhi, Maronite church history) and -142167 (Paul of
+Aleppo, the travels of Patriarch Macarius).
 
 ## Prose books
 

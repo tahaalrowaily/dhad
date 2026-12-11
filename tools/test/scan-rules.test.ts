@@ -13,6 +13,15 @@ test("print years: CE up to 1955, Hijri up to 1375, placeholders out", () => {
   assert.equal(printedCe("1376"), null);
   assert.equal(printedAh("1350 هـ"), 1350);
   assert.equal(printedAh("1911"), null);
+  // The Bibliotheca Alexandrina's form: the Hijri year with its CE year in brackets, which must agree.
+  assert.equal(printedAh("1323 [ 1905]"), 1323);
+  assert.equal(printedCe("1320 [1902 او 1903]"), 1902);
+  assert.equal(printedCe("1323 [1950]"), null);
+  // A run of volumes: the last year, when every volume was out by then.
+  assert.equal(printedAh("1313-1315 [1895-1898]"), 1315);
+  assert.equal(printedCe("1886-1888."), 1888);
+  assert.equal(printedCe("1954-1960."), null);
+  assert.equal(printedCe("1900-1950"), null);
   assert.equal(catalogueCe("1948"), 1948);
   assert.equal(catalogueCe("1900"), null);
 });

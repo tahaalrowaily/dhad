@@ -10,19 +10,19 @@ Status: **done** (taken), **doing**, **next** (the order to work in), **to check
 something), **no** (checked, not usable: the reason given).
 
 **Working order** (largest likely yield first): 5 ACO (done) → 13 Menadoc (held) → 6 and 51 the Bibliotheca
-Alexandrina's own repository → 7 Harvard → 8 Translatio → 9 East View newspapers → 47 AUC → 49 EAP119 → 12 Munich →
+Alexandrina's own repository (held) → 7 Harvard → 8 Translatio → 9 East View newspapers → 47 AUC → 49 EAP119 → 12 Munich →
 10 DLME (for leads) → 11 QNL → 16 and 54 Library of Congress → 52 Morocco → 36 Hindawi → the rest in table order.
 
 ## A. Scanned prints (typed page by page)
 
 | # | Source | What it holds | Status | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Bibliotheca Alexandrina scans on archive.org | ~1,600 prints before 1927 | done | since 2026-11 |
+| 1 | Bibliotheca Alexandrina scans on archive.org | ~1,600 prints before 1927 | done | since 2026-11; 2026-12-12: dates «AH [CE]» now read, +1,752 books |
 | 2 | Toronto, McGill, Columbia, Princeton, BULAC, Wellcome and other library scans on archive.org | ~1,000 prints | done | 2026-12-10 |
 | 3 | Digital Library of India on archive.org | 167 prints of OpenITI works | done | the rest held: unreliable records |
 | 4 | Hijaz newspapers (sim_microfilm on archive.org) | 1,193 issues | done | 2026-12-11; next year's issues each January |
 | 5 | **Arabic Collections Online** (NYU, AUB, AUC, Princeton, Columbia, Cornell, UAE Archives), aco.dlib.nyu.edu | 17,698 volumes; 10,826 printed by 1955 | **done** 2026-12-11 | public domain (NYU's statement); IIIF images; tools/scan-aco.ts: 1,949 volumes, 694,735 pages taken; 37 religious works held out by hand (SOURCES-REVIEW.md) |
-| 6 | Bibliotheca Alexandrina's own Digital Assets Repository (dar.bibalex.org) and its Bulaq Press archive | Bulaq prints and other public-domain books, likely more than its archive.org uploads | next | check terms, whether images open without login, overlap with #1 |
+| 6 | Bibliotheca Alexandrina's own Digital Assets Repository (dar.bibalex.org) and its Bulaq Press archive | same catalogue as #1; 8,968 dated Arabic prints up to 1955 | held | 2026-12-12: its dates showed #1's date bug (fixed, +1,752 books from archive.org); 5,282 dated prints match no archive.org title: images need DAR's viewer token |
 | 7 | Harvard Islamic Heritage Project (curiosity.lib.harvard.edu/islamic-heritage-project) | 275 printed books, 280 manuscripts | next | public domain only; IIIF likely; Arabic, Persian, Ottoman mixed |
 | 8 | Translatio, ULB Bonn (digitale-sammlungen.ulb.uni-bonn.de) | 31 Arabic periodicals 1860–1945, plus Ottoman and Persian | next | Public Domain Mark or "No known copyright" per item; JPEG and PDF; many writers per issue, as with the newspapers |
 | 9 | Middle Eastern and North African Newspapers, open access (East View / CRL, gpa.eastview.com/crl/mena) | 500,000+ pages, mostly Arabic, late 1800s to mid 1900s (al-Iqbal, al-Balagh…) | next | open access, but check East View's reuse terms and whether page images can be linked |
@@ -58,7 +58,7 @@ Alexandrina's own repository → 7 Harvard → 8 Translatio → 9 East View news
 | 48 | AUB Digital Collections (libraries.aub.edu.lb/digital-collections) | al-Adab (1953 on) and Nahda-era material | to check | only to 1955; overlaps ACO's AUB volumes |
 | 49 | British Library Endangered Archives, EAP119 al-Aqsa Mosque Library periodicals (eap.bl.uk) | 13 newspapers and 11 magazines, 1874–1955 (Filastin, al-Difa'…) | to check | EAP terms are usually non-commercial: check |
 | 50 | Columbia, al-Quds newspaper 1908–1914 (palestine.mei.columbia.edu) | 392 issues | to check | small |
-| 51 | Bibliotheca Alexandrina, Memory of Modern Egypt (modernegypt.bibalex.org) | books, documents, press of modern Egypt | to check | with #6 |
+| 51 | Bibliotheca Alexandrina, Memory of Modern Egypt (modernegypt.bibalex.org) | books, documents, press of modern Egypt | held | inside DAR as «MME - Eminent Figures» (~240) and «MME - Press Archive» (~2,000 press cuttings); with #6 |
 | 52 | Morocco's national library, BNRM digital library (bnrm.ma) | Moroccan lithographed books | to check | lithographs were Morocco's main print until the 20th century |
 | 53 | Michigan, Islamic Lithographs digital collection | lithographed books by language and place | to check | access terms unknown |
 | 54 | Library of Congress, Eltaher Collection | 2,000+ items, mostly Arabic, 1912–1974 | to check | mixed: papers and prints |

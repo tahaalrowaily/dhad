@@ -8,7 +8,8 @@ words (verses, running text and footnotes alike).
 How a book gets here:
 
 1. `node tools/scan-harvest.ts` reads every candidate's own archive.org record and keeps a book only when its
-   printed year is certain (a CE year 1700–1955 other than 1900, or a Hijri year up to 1375) and its pages are
+   printed year is certain (a CE year 1700–1955 other than 1900, or a Hijri year up to 1375, also in the Bibliotheca
+   Alexandrina's form «1323 [1905]» when the bracket agrees, and a run of volumes «1886-1888» as its last year) and its pages are
    known → `harvest.json`.
 2. `node tools/scan-authors.ts` looks up each author's name on Wikidata (read-only, CC0): every human found under
    the name, with birth and death years → `authors.json`.

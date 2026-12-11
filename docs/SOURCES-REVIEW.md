@@ -316,6 +316,30 @@ does not get around bot checks. Held until Halle lets the files through (a reque
 bitstreams, as it already exempts OAI-PMH); then the harvest is a short OAI run, with `xoai` records listing each
 page's image.
 
+## The Bibliotheca Alexandrina's own repository, and the dates it showed (2026-12-12)
+
+DAR (dar.bibalex.org, source #6) holds the library's scans of its own books. Its records come from the same catalogue
+as the 67,116 «AAlexandrina» scans on archive.org that the site already takes, and the archive.org copies serve
+their page images openly; DAR's images need a token from its viewer (`viewer2.bibalex.org`, free, no login). Of the
+Million Book Project collection's 37,580 books, 35,337 are Arabic and 8,968 carry a certain printed year up to 1955;
+matched by title, 1,815 were already taken and 1,871 were on archive.org but not taken.
+
+Those 1,871 showed the real gap: `printedCe` read a date with two years as uncertain, and the Bibliotheca
+Alexandrina catalogues a Hijri print as «1323 [1905]», the CE year in brackets («1320 [1902 او 1903]», or a run of
+volumes «1313-1315 [1895-1898]»). Now a bracket that agrees with the Hijri year (within a year) is read as certain,
+and a run of volumes as its last year. The harvest gained 3,941 Bibliotheca Alexandrina scans (3,467 printed by
+1930); after the language sample (443 read Persian, Ottoman Turkish or Urdu) and the same rules, **1,752 books,
+589,669 pages** were taken, all with archive.org's images. 40 religious works outside the Sunni tradition were held
+out by hand (`held-out.json`): Shia, Ibadi and Zaydi works the subject rules missed (al-Tusi, al-Amili's Miftah
+al-Karama, al-Shammakhi, al-Thamini, al-Siyaghi, al-Balaghi…), Cheikho on Christianity among the pre-Islamic Arabs,
+and two whose tradition cannot be told. Literature by Shia authors stays, as before (al-Kashkul, Safi al-Din
+al-Hilli, Haydar al-Hilli's diwan).
+
+DAR itself is not taken. 5,282 of its dated Arabic prints matched no archive.org title; many may be the same scans
+under another title form. Taking them would mean DAR's token images (the scan page fetching a token first), so they
+wait. Memory of Modern Egypt (#51) is inside DAR as the collections «MME - Eminent Figures» (~240) and «MME - Press
+Archive» (~2,000, press cuttings); not taken for now.
+
 ## Prose books
 
 36 of 37 name an edition. A few have a better critical edition in OpenITI, with the same work and a more trusted

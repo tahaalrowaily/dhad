@@ -26,26 +26,48 @@ export const LAST_PRINT_CE = 1955, LAST_PRINT_AH = 1375;
 /** The CE year a Hijri year ends in: a print dated 1348 AH was out by the end of 1930. */
 export const ahEndCe = (ah: number) => (ah + 1) * 0.970224 + 621.5774;
 
-/** The printed year as Hijri when the date gives it so, else null («1320 هـ» → 1320). */
-export function printedAh(date: string | undefined): number | null {
+/** A catalogue date read as one printed year, or null when it is not certain.
+ *  One year: «1911.», «1320 هـ», «[1323]».
+ *  A Hijri year with its CE year in brackets, as the Bibliotheca Alexandrina catalogues: «1323 [1905]»,
+ *  «1320 [1902 او 1903]»; the bracket must agree with the Hijri year (within a year), or the date is not certain.
+ *  A run of volumes, «1313-1315 [1895-1898]» or «1886-1888.»: the last year, when every volume was out by then. */
+function printedYear(date: string | undefined): { y: number; hijri: boolean } | null {
   if (!date) return null;
   const s = String(date).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-  const ys = [...s.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => Number(m[1]));
-  if (ys.length !== 1) return null;
-  return /هـ|ه\b|هجري|AH/.test(s) || (ys[0] >= 1200 && ys[0] <= 1500) ? ys[0] : null;
+  const years = (t: string) => [...t.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => Number(m[1]));
+  const isHijri = (y: number) => /هـ|ه\b|هجري|AH/.test(s) || (y >= 1200 && y <= 1500);
+  const all = years(s);
+  if (all.length === 1) return { y: all[0], hijri: isHijri(all[0]) };
+  // The bracket is the first one that holds a year; the main part is the rest.
+  const br = (s.match(/\[[^\]]*\d{4}[^\]]*\]/) ?? [""])[0];
+  const main = years(br ? s.replace(br, " ") : s), inBr = years(br);
+  const run = (ys: number[], t: string) => ys.length === 2 && ys[0] <= ys[1] && ys[1] - ys[0] <= 30 && /\d{4}\s*-\s*\d{4}/.test(t);
+  const mainText = br ? s.replace(br, " ") : s;
+  let y: number;
+  if (main.length === 1) y = main[0];
+  else if (run(main, mainText)) y = main[1];
+  else return null;
+  if (!br) return { y, hijri: isHijri(y) };
+  // A bracket beside a Hijri year: each CE year in it lies within a year of the Hijri year's.
+  if (!(y >= 1200 && y <= 1500)) return null;
+  const lo = main[0] * 0.970224 + 621.5774, hi = (y + 1) * 0.970224 + 621.5774;
+  return inBr.length && inBr.every((c) => c >= lo - 1 && c <= hi + 1) ? { y, hijri: true } : null;
 }
 
-/** The printed year as CE when it is certain, else null. "1911." → 1911; "1320 هـ" → 1902; "1900" → null. */
+/** The printed year as Hijri when the date gives it so, else null («1320 هـ» → 1320; «1323 [1905]» → 1323). */
+export function printedAh(date: string | undefined): number | null {
+  const p = printedYear(date);
+  return p && p.hijri ? p.y : null;
+}
+
+/** The printed year as CE when it is certain, else null. "1911." → 1911; "1320 هـ" → 1902; "1323 [1905]" → 1905;
+ *  "1900" → null (a placeholder). */
 export function printedCe(date: string | undefined): number | null {
-  if (!date) return null;
-  const s = String(date).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-  const ys = [...s.matchAll(/(?<!\d)(\d{4})(?!\d)/g)].map((m) => Number(m[1]));
-  if (ys.length !== 1) return null; // none, or a range: not certain
-  const y = ys[0];
-  const hijri = /هـ|ه\b|هجري|AH/.test(s) || (y >= 1200 && y <= 1500);
-  if (hijri) return y <= LAST_PRINT_AH ? Math.round(y * 0.970224 + 621.5774) : null;
-  if (y === 1900) return null;
-  return y >= 1700 && y <= LAST_PRINT_CE ? y : null;
+  const p = printedYear(date);
+  if (!p) return null;
+  if (p.hijri) return p.y <= LAST_PRINT_AH ? Math.round(p.y * 0.970224 + 621.5774) : null;
+  if (p.y === 1900) return null;
+  return p.y >= 1700 && p.y <= LAST_PRINT_CE ? p.y : null;
 }
 
 const clean = (t: string) => String(t ?? "").replace(/^\d+\s*[-_]\s*/, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();

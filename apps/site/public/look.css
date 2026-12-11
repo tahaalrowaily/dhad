@@ -387,7 +387,9 @@ html.still *,html.still *::before,html.still *::after{transition:none!important;
 .show .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--rule);cursor:pointer;transition:background .2s,width .3s}
 .show .dots button.on{background:var(--lapis);width:24px;border-radius:5px}
 .show .tl{font-size:.76rem;color:var(--ink-2)}
-.show .pp{font:inherit;font-size:.78rem;background:none;border:0;color:var(--ink-2);cursor:pointer}
+.show .pp{font:inherit;font-size:.78rem;background:none;border:0;color:var(--ink-2);cursor:pointer;white-space:nowrap;flex:none}
+/* phone: the slide names itself at its top, so the row keeps only the dots and the pause button (side by side they pushed the button off the card) */
+@media (max-width:560px){.show .tl{display:none}}
 .show .timer{position:absolute;top:0;inset-inline-start:0;height:3px;background:var(--gold-line);width:0}
 .show .timer.run{animation:tm var(--dur,6s) linear forwards}
 @keyframes tm{to{width:100%}}

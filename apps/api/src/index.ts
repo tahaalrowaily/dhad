@@ -2657,6 +2657,13 @@ export default {
       // The weekly email's own links: stop it, or start it again (weekly.ts).
       if (p === "/api/email/off" && (req.method === "GET" || req.method === "POST")) return emailSwitch(env, req, url, false);
       if (p === "/api/email/on" && req.method === "GET") return emailSwitch(env, req, url, true);
+      // A signed-in owner asks for their own week now, to their own address (a test; Friday's email is unchanged).
+      if (p === "/api/email/test" && req.method === "POST") {
+        const who = await owner(req, env);
+        if (who instanceof Response) return who;
+        await captureEmail(env, who, (req.headers.get("authorization") ?? "").slice(7).trim(), undefined, true).catch(() => null);
+        return json(await sendWeekly(env, TARGETS, who, true));
+      }
       if (p === "/api/desk/next" && req.method === "GET") return deskNext(req, env, url);
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);

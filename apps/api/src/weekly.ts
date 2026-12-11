@@ -183,11 +183,13 @@ const randomKey = () => [...crypto.getRandomValues(new Uint8Array(18))].map((b) 
  * The owner's address from GitHub, read at most once a week when their token is checked: the primary verified
  * address when the token may read the account's addresses, else the address on the public profile.
  */
-export async function captureEmail(env: WeeklyEnv, handle: string, tok: string, publicEmail: string | null | undefined) {
+export async function captureEmail(env: WeeklyEnv, handle: string, tok: string, publicEmail?: string | null, force = false) {
   const row = await env.DB.prepare("SELECT email_checked_at, email_key FROM owners WHERE handle = ?").bind(handle).first<{ email_checked_at: string | null; email_key: string | null }>();
-  if (!row || (row.email_checked_at && Date.parse(row.email_checked_at + "Z") > Date.now() - 7 * 864e5)) return;
+  if (!row || (!force && row.email_checked_at && Date.parse(row.email_checked_at + "Z") > Date.now() - 7 * 864e5)) return;
+  const gh = { authorization: `Bearer ${tok}`, "user-agent": "dhad-api", accept: "application/vnd.github+json" };
+  if (publicEmail === undefined) publicEmail = ((await (await fetch("https://api.github.com/user", { headers: gh })).json().catch(() => ({}))) as { email?: string | null }).email ?? null;
   let email = publicEmail || null;
-  const r = await fetch("https://api.github.com/user/emails", { headers: { authorization: `Bearer ${tok}`, "user-agent": "dhad-api", accept: "application/vnd.github+json" } }).catch(() => null);
+  const r = await fetch("https://api.github.com/user/emails", { headers: gh }).catch(() => null);
   if (r?.ok) {
     const list = (await r.json().catch(() => [])) as { email: string; primary: boolean; verified: boolean }[];
     const best = list.find((e) => e.primary && e.verified) ?? list.find((e) => e.verified);
@@ -197,14 +199,18 @@ export async function captureEmail(env: WeeklyEnv, handle: string, tok: string, 
   await env.DB.prepare("UPDATE owners SET email = COALESCE(?, email), email_checked_at = datetime('now'), email_key = COALESCE(email_key, ?) WHERE handle = ?").bind(email, randomKey(), handle).run();
 }
 
-/** Every owner with an address who did not stop the email, and had work this week: one email each, once a week. */
-export async function sendWeekly(env: WeeklyEnv, targets: Target[], only?: string) {
-  if (!env.RESEND_API_KEY) return { sent: 0, error: "RESEND_API_KEY is not set" };
-  const who = (await env.DB.prepare("SELECT handle, email, email_key FROM owners WHERE email IS NOT NULL AND email_off = 0 AND (weekly_sent_at IS NULL OR weekly_sent_at < datetime('now','-6 day'))" + (only ? " AND handle = ?" : "")).bind(...(only ? [only] : [])).all<{ handle: string; email: string; email_key: string }>()).results;
+/**
+ * Every owner with an address who did not stop the email, and had work this week: one email each, once a week.
+ * A test (one owner asking for their own) sends now and leaves Friday's email as it was.
+ */
+export async function sendWeekly(env: WeeklyEnv, targets: Target[], only?: string, test = false) {
+  if (!env.RESEND_API_KEY) return { sent: 0, errors: ["RESEND_API_KEY is not set"] };
+  const who = (await env.DB.prepare("SELECT handle, email, email_key FROM owners WHERE email IS NOT NULL AND email_off = 0" + (test ? "" : " AND (weekly_sent_at IS NULL OR weekly_sent_at < datetime('now','-6 day'))") + (only ? " AND handle = ?" : "")).bind(...(only ? [only] : [])).all<{ handle: string; email: string; email_key: string }>()).results;
+  if (test && !who.length) return { sent: 0, errors: ["No address on file: GitHub did not give one. Run: gh auth refresh -h github.com -s user:email, then try again."] };
   let sent = 0; const errors: string[] = [];
   for (const o of who) {
     const w = await weekOf(env, o.handle, targets);
-    if (!w) continue;
+    if (!w) { if (test) errors.push("No accepted work in the last seven days, so there is nothing to send."); continue; }
     const stop = `${env.SITE_URL}/api/email/off?k=${o.email_key}`;
     const m = render(w, { site: env.SITE_URL, stop });
     const r = await fetch("https://api.resend.com/emails", {
@@ -212,7 +218,8 @@ export async function sendWeekly(env: WeeklyEnv, targets: Target[], only?: strin
       body: JSON.stringify({ from: "ضاد <hello@dhadproject.org>", to: [env.WEEKLY_TEST_TO || o.email], reply_to: "hello@dhadproject.org", subject: m.subject, html: m.html, text: m.text,
         headers: { "List-Unsubscribe": `<${stop}>, <mailto:hello@dhadproject.org?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }),
     }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }) as any);
-    if (r.ok) { sent++; await env.DB.prepare("UPDATE owners SET weekly_sent_at = datetime('now') WHERE handle = ?").bind(o.handle).run(); }
+    if (r.ok && test) sent++;
+    else if (r.ok) { sent++; await env.DB.prepare("UPDATE owners SET weekly_sent_at = datetime('now') WHERE handle = ?").bind(o.handle).run(); }
     else errors.push(`${o.handle}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   }
   return { sent, errors };

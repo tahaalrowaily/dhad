@@ -307,8 +307,13 @@ async function main() {
     console.log(`SESSION STARTED${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}`);
     // Whose account the points go to, so the owner can see it is theirs.
     try {
-      const me = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${token()}`, "user-agent": "dhad-cli" } }).then((r) => r.json()) as any;
+      const res = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${token()}`, "user-agent": "dhad-cli" } });
+      const me = await res.json() as any;
       if (me?.login) console.log(`  ar: الدخول بحساب GitHub ‏@${me.login}، وإليه تُحسب النقاط.\n  en: Signed in to GitHub as @${me.login}; points go to this account.`);
+      // The weekly email needs the account's address: a gh sign-in reads it only with the user:email scope.
+      const scopes = res.headers.get("x-oauth-scopes");
+      if (me?.login && !me.email && scopes !== null && !/\buser(:email)?\b/.test(scopes) && !process.env.DHAD_TOKEN)
+        console.log("  ar: ليصلك ملخص أسبوعك بالبريد كل جمعة، اسمح بقراءة بريدك في GitHub مرة واحدة: gh auth refresh -h github.com -s user:email\n  en: For your weekly summary by email, let Dhad read your GitHub address once: gh auth refresh -h github.com -s user:email");
     } catch { /* the first lease asks for sign-in anyway */ }
     console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${mahamm(goal)}` : ""}. الأقسام وما ينتظر في كل منها:`);
     console.log(`  en: A Dhad session has started${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}. The sections and what waits in each:`);

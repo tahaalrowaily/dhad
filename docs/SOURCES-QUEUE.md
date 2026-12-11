@@ -9,7 +9,7 @@ and the numbers go in docs/SOURCES-REVIEW.md; this file keeps the order and the 
 Status: **done** (taken), **doing**, **next** (the order to work in), **to check**, **held** (checked, waiting on
 something), **no** (checked, not usable: the reason given).
 
-**Working order** (largest likely yield first): 5 ACO (done) → 13 Menadoc → 6 and 51 the Bibliotheca
+**Working order** (largest likely yield first): 5 ACO (done) → 13 Menadoc (held) → 6 and 51 the Bibliotheca
 Alexandrina's own repository → 7 Harvard → 8 Translatio → 9 East View newspapers → 47 AUC → 49 EAP119 → 12 Munich →
 10 DLME (for leads) → 11 QNL → 16 and 54 Library of Congress → 52 Morocco → 36 Hindawi → the rest in table order.
 
@@ -29,7 +29,7 @@ Alexandrina's own repository → 7 Harvard → 8 Translatio → 9 East View news
 | 10 | Digital Library of the Middle East (DLME, dlme.clir.org) | aggregator of many libraries' MENA items, IIIF | to check | may lead to collections not on this list |
 | 11 | Qatar National Library digital repository (repository.qnl.qa) | early Arabic printed materials, manuscripts | to check | separate from the Qatar Digital Library (#30) |
 | 12 | Munich, Bavarian State Library (MDZ, digitale-sammlungen.de) | Arabic prints, many Bulaq and Istanbul | to check | IIIF; search is JavaScript only: use the API or the browser. Mostly bilingual orientalist editions? |
-| 13 | Halle, Menadoc (menadoc.bibliothek.uni-halle.de, menalib.de) | 3,000+ digitized books, about 1,200 in Arabic, mostly 1850–1950 | next | server timed out on 2026-12-11: retry; likely the best yield after ACO |
+| 13 | Halle, Menadoc (now the MENAdoc community in Share_it, opendata.uni-halle.de; menalib.de) | 12,463 items; 1,691 in Arabic, 1,276 printed by 1930 (1,260 public domain) | held | 2026-12-11: records open over OAI-PMH, but every page image, PDF and METS file sits behind a bot check (Anubis), so neither a reader's browser nor an agent can open a page. Held until Halle lets the images through (ask them) |
 | 14 | Leiden University Digital Collections | Arabic prints (Brill editions) and manuscripts | to check | Leiden editions are often Latin + Arabic: language rule |
 | 15 | Berlin State Library (digital.staatsbibliothek-berlin.de) | Arabic prints scattered, no Arabic set in its OAI | to check | low yield expected |
 | 16 | Library of Congress (loc.gov) and the World Digital Library | some Arabic prints, Ottoman prints from Bulaq | to check | US public domain; IIIF |

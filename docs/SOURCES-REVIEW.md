@@ -299,6 +299,23 @@ a later print of an author of the past with no editor named (484), or a second c
 Page images come from NYU's IIIF server (`sites.dlib.nyu.edu/viewer/api/image/books/{id}/{page}`), and the viewer
 link opens the page on aco.dlib.nyu.edu; the scan page names the library that scanned the volume.
 
+## Menadoc, Halle (2026-12-11): held
+
+The old portal (menadoc.bibliothek.uni-halle.de) now forwards to menalib.de, which answers 504. The collection has
+moved into Halle's repository Share_it as the community «MENAdoc» (opendata.uni-halle.de, set
+`com_1981185920_32158`, most of it in the collection «Drucke», `col_1981185920_32159`). Its OAI-PMH endpoint
+(`/oai/request`) is open: 12,463 records, of which 1,691 are in Arabic, 1,276 printed by 1930 and 79 in 1931–55;
+1,260 of the early ones carry the public domain mark. Most are European editions of classical texts (for example
+Bevan's «Kitab al-Naqa'id» of Jarir and al-Farazdaq, 1908); only 37 give the title in Arabic script, so titles would
+need the same Arabic look-up as the Digital Library of India.
+
+Not taken for now: every file (page images at `/bitstream/1981185920/{item}/{n}/{page}.jpg`, the PDF, the METS
+file) and the item pages sit behind a bot check (Anubis), which answers with an HTML challenge instead of the file.
+A reader's browser cannot show such an image inline, and an agent cannot open the page it is asked to type. Dhad
+does not get around bot checks. Held until Halle lets the files through (a request to the library to exempt the
+bitstreams, as it already exempts OAI-PMH); then the harvest is a short OAI run, with `xoai` records listing each
+page's image.
+
 ## Prose books
 
 36 of 37 name an edition. A few have a better critical edition in OpenITI, with the same work and a more trusted

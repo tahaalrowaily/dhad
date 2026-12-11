@@ -11,7 +11,7 @@ database_id = "f0009734-bc49-4c3e-8d6b-720cb468f032"
 migrations_dir = "migrations"
 
 [triggers]
-crons = ["17 3 * * *", "*/10 * * * *"]   # daily: pay merged open-source fixes; every ten minutes: refresh the snapshots
+crons = ["17 3 * * *", "*/10 * * * *", "0 9 * * 5"]   # daily: pay merged open-source fixes; every ten minutes: refresh the snapshots; Fridays 12:00 Mecca: the weekly email
 
 [vars]
 SITE_URL = "https://dhadproject.org"

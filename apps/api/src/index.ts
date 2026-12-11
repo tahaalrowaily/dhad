@@ -10,6 +10,7 @@ import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sac
 import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
+import { captureEmail, sendWeekly, emailSwitch } from "./weekly.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
@@ -24,6 +25,7 @@ const SCAN_FIRST = [...new Set([...Object.values((SCAN_WORKS_JSON as any).works 
 interface Env {
   DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string;
   PUBLIC_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
+  RESEND_API_KEY?: string; WEEKLY_TEST_TO?: string;
 }
 
 // Minimal D1 types, so the file needs no extra packages to read.
@@ -68,7 +70,7 @@ async function ownerFor(env: Env, login: string, ghId: number): Promise<string> 
   if (to === from) return from;
   await env.DB.batch([
     env.DB.prepare("UPDATE owners SET gh_id = NULL WHERE handle = ?").bind(from),
-    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id) SELECT ?, created_at, points, accepted, tier, ? FROM owners WHERE handle = ?").bind(to, ghId, from),
+    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id, email, email_checked_at, email_key, email_off, weekly_sent_at) SELECT ?, created_at, points, accepted, tier, ?, email, email_checked_at, email_key, email_off, weekly_sent_at FROM owners WHERE handle = ?").bind(to, ghId, from),
     ...OWNER_COLUMNS.map(([t, c]) => env.DB.prepare(`UPDATE ${t} SET ${c} = ? WHERE ${c} = ?`).bind(to, from)),
     env.DB.prepare("DELETE FROM owners WHERE handle = ?").bind(from),
   ]);
@@ -84,8 +86,10 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
   if (cached) return cached.handle;
   const gh = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${tok}`, "user-agent": "dhad-api", accept: "application/vnd.github+json" } });
   if (!gh.ok) return bad("GitHub did not accept that token", 401);
-  const user = (await gh.json()) as { login: string; id: number };
+  const user = (await gh.json()) as { login: string; id: number; email?: string | null };
   const handle = await ownerFor(env, user.login, user.id);
+  // The address for the weekly email (weekly.ts), read at most once a week; a failure never blocks sign-in.
+  await captureEmail(env, handle, tok, user.email).catch(() => null);
   await env.DB.prepare("INSERT INTO tokens (hash, handle, checked_at) VALUES (?, ?, datetime('now')) ON CONFLICT(hash) DO UPDATE SET handle = excluded.handle, checked_at = excluded.checked_at").bind(hash, handle).run();
   return handle;
 }
@@ -2624,7 +2628,9 @@ export default {
   // Daily (wrangler.toml [triggers]): pay open-source fixes once merged.
   // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
   async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
-    if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null), openHarakat(env).catch(() => null)]));
+    // Fridays: each owner's week by email (weekly.ts).
+    if (e.cron === "0 9 * * 5") ctx.waitUntil(sendWeekly(env, TARGETS).then((r) => console.log("weekly email", JSON.stringify(r))));
+    else if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null), openHarakat(env).catch(() => null)]));
     // One snapshot per run, the most overdue: computing several at once used up D1's budget for everyone, and
     // pages then failed to load for a few seconds.
     else ctx.waitUntil((async () => {
@@ -2648,6 +2654,9 @@ export default {
         }
       }
       if (p === "/api/health") return json({ ok: true, version: VERSION });
+      // The weekly email's own links: stop it, or start it again (weekly.ts).
+      if (p === "/api/email/off" && (req.method === "GET" || req.method === "POST")) return emailSwitch(env, req, url, false);
+      if (p === "/api/email/on" && req.method === "GET") return emailSwitch(env, req, url, true);
       if (p === "/api/desk/next" && req.method === "GET") return deskNext(req, env, url);
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);

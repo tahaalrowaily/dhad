@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=9">
-<link rel="stylesheet" href="/c.css?v=26">
+<link rel="stylesheet" href="/c.css?v=27">
 <style>
 /* Layout: a results sheet (جدول النتائج): the ranking first, then how a program is entered and measured. */
 section{margin-top:22px}
@@ -47,7 +47,7 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
 /* The board as bars: a shorter bar is fewer wrong vowels; an empty dashed row waits for the next program. */
 .lb{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;margin-bottom:14px}
 .lb>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 4.5rem;gap:12px;align-items:center}
-.lb b{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb b{font-size:.92rem;overflow-wrap:break-word}  /* the whole name, wrapped: never cut with an ellipsis */
 .lb b small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-2)}
 .lb .bar{height:14px;border-radius:7px;background:var(--rule-2);overflow:hidden}
 .lb .bar i{display:block;height:100%;width:var(--w);border-radius:7px;background:linear-gradient(270deg,var(--gold-line),var(--warn))}
@@ -60,8 +60,8 @@ main ol,main ul{padding-inline-start:1.3em;line-height:2}
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=19"></script>
-<script src="/look.js?v=10"></script>
+<script src="/ui.js?v=20"></script>
+<script src="/look.js?v=11"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div class="page-head rv">

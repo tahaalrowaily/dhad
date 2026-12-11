@@ -377,9 +377,9 @@ footer.site .wrap.credit{display:flex;background:none;border-radius:0;color:inhe
 .lay button.zero:not(.on){border-style:dashed;color:var(--ink-2)}
 /* phone: the numbers two by two, smaller; the hero search keeps its words */
 @media (max-width:560px){
-  .c-stats{grid-template-columns:1fr 1fr;gap:10px;margin-inline:6px}
+  .c-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-inline:6px}  /* minmax(0): a long number must not widen its column past the screen (320px phones) */
   .c-stats>*:last-child:nth-child(odd){grid-column:1/-1}
-  .c-stats .n,.c-stats b{font-size:1.7rem}
+  .c-stats .n,.c-stats b{font-size:clamp(1.3rem,6.4vw,1.7rem)}
   .sbox{padding-inline-start:14px}
   .sbox>.ic,.sbox>svg{display:none}
   .sbox input{font-size:.95rem;min-width:0}

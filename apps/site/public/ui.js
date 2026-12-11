@@ -94,7 +94,7 @@
   }
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-  }, { threshold: 0.12 }) : null;
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" }) : null;  // its top 8% into the screen: a share of its height never comes for a block taller than the screen (a long table on a phone)
   function show(el) { el.classList.add("in"); if (el.dataset.count) countUp(el); $$("[data-count]", el).forEach(countUp); }
   function reveal(root) {
     $$(".rv,.u-bar,[data-count]", root).forEach(function (el) {

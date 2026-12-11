@@ -202,7 +202,7 @@
     $$(".witness", el).forEach(function (w) { w.classList.add("in"); });
     if (el.classList.contains("tiles")) $$("i[data-t]", el).forEach(function (t, i) { setTimeout(function () { t.className = t.dataset.t; }, i * 6); });
   }
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }); }, { threshold: 0.12 }) : null;
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }); }, { threshold: 0, rootMargin: "0px 0px -8% 0px" }) : null;  // by its top edge, not a share of its height: a block taller than the screen still shows
 
   function look(root) {
     root = root || document;

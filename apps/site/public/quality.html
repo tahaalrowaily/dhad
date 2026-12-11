@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=9">
-<link rel="stylesheet" href="/c.css?v=26">
+<link rel="stylesheet" href="/c.css?v=27">
 <style>
 /* Layout: an inspection report (تقرير الفحص): the rules first, then the live numbers that test them. */
 main>section{margin-top:22px;scroll-margin-top:calc(var(--head-h) + 16px)}
@@ -79,8 +79,8 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=19"></script>
-<script src="/look.js?v=10"></script>
+<script src="/ui.js?v=20"></script>
+<script src="/look.js?v=11"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div class="page-head rv">
@@ -223,8 +223,8 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
     document.getElementById("checkers").innerHTML='<div class="table-wrap"><table class="t"><thead><tr><th>البرنامج ونسخته</th><th>أعمال قبلها</th></tr></thead><tbody>'+q.checkers.map(function(c){return '<tr><td><code>'+esc(c.checker)+'</code></td><td class="n">'+ar(c.n)+'</td></tr>';}).join("")+'</tbody></table></div>';
     fetch("/api/disputes").then(function(r){return r.json();}).then(function(d){
       var ST={open:"قيد النظر",upheld:"قُبل الاعتراض",rejected:"رُدّ الاعتراض"};
-      document.getElementById("disputes").innerHTML=d.disputes.length?'<div class="table-wrap"><table class="t"><thead><tr><th>المهمة</th><th>الاعتراض</th><th>الحالة</th></tr></thead><tbody>'+d.disputes.map(function(x){
-        var link=x.task_id.indexOf("citation/")===0?"/part.html?id="+encodeURIComponent(x.task_id):"/poem.html?id="+encodeURIComponent(x.task_id.replace(/-cd+$/,""));
+      document.getElementById("disputes").innerHTML=d.disputes.length?'<div class="table-wrap"><table class="t stack"><thead><tr><th>المهمة</th><th>الاعتراض</th><th>الحالة</th></tr></thead><tbody>'+d.disputes.map(function(x){
+        var link=x.task_id.indexOf("citation/")===0?"/part.html?id="+encodeURIComponent(x.task_id):"/poem.html?id="+encodeURIComponent(x.task_id.replace(/-c\d+$/,""));
         return '<tr><td><a href="'+link+'"><code>'+esc(x.task_id)+'</code></a></td><td>'+esc(x.note)+(x.evidence?' <a href="'+esc(x.evidence)+'" rel="noopener nofollow">الدليل</a>':'')+(x.resolution?'<br><span class="muted">'+esc(x.resolution)+'</span>':'')+'</td><td>'+ST[x.status]+'</td></tr>';
       }).join("")+'</tbody></table></div>':"لا اعتراضات بعد.";
     });

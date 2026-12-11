@@ -285,6 +285,9 @@ footer.site .theme button[aria-pressed="true"]{background:#E9B44C;border-color:#
 table.t{width:100%;border-collapse:collapse;font-size:.93rem}
 table.t th{text-align:start;font-weight:700;color:var(--teal);font-size:.84rem;padding:12px 14px;border-bottom:2px solid var(--rule);white-space:nowrap}
 table.t td{padding:10px 14px;border-top:2px dashed var(--rule-2);vertical-align:top}
+table.t code{overflow-wrap:anywhere;word-break:break-all}  /* a task id or file name breaks anywhere: unbroken it widens its column past a phone's width */
+/* A table of long text (objections) stacks each row on a phone: side by side its columns are too narrow to read. */
+@media (max-width:560px){table.t.stack thead{display:none}table.t.stack tr{display:block;border-top:2px dashed var(--rule-2);padding:8px 0}table.t.stack tr:first-child{border-top:0}table.t.stack td{display:block;border:0;padding:3px 14px}}
 
 /* ---------- loading, empty, error ---------- */
 .empty{padding:56px 0;text-align:center;color:var(--ink-2)}

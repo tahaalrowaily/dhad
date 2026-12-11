@@ -17,17 +17,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/site.css?v=13">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=9">
-<link rel="stylesheet" href="/c.css?v=26">
+<link rel="stylesheet" href="/c.css?v=27">
 <style>
 /* Contribute: the one line to copy first, then what the agent will do, then where work is needed. */
 .top-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
 .prompt{border:1.5px solid var(--lapis);background:var(--sheet);border-radius:var(--r);padding:18px 20px;display:grid;gap:14px}
 .prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .prompt-head b{font-size:.95rem}
-.prompt p.text{margin:0;font-size:1.08rem;line-height:1.9;background:var(--paper);border-radius:8px;padding:14px 16px;user-select:all}
+.prompt{min-width:0}
+.prompt p.text{margin:0;font-size:1.08rem;line-height:1.9;background:var(--paper);border-radius:8px;padding:14px 16px;user-select:all;overflow-wrap:anywhere}
 .prompt p.text[dir=ltr]{font-family:var(--f-mono);font-size:.95rem;text-align:left}
 .prompt .flash{outline:2px solid var(--ok);outline-offset:2px}
 .copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -66,8 +67,8 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=11"></script>
-<script src="/ui.js?v=19"></script>
-<script src="/look.js?v=10"></script>
+<script src="/ui.js?v=20"></script>
+<script src="/look.js?v=11"></script>
 <script src="/tasks.js?v=7"></script>
 <script src="/rewards.js?v=2"></script>
 

@@ -25,3 +25,6 @@ data/hadith/editions/
 # Design mockups (built by tools/mockups/build.cjs; not deployed)
 apps/site/public/mock/
 apps/site/public/mock-c/
+
+# Outreach drafts, letters and posts stay local (not on GitHub)
+docs/outreach/

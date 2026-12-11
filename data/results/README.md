@@ -26,7 +26,7 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | gloss | `1356MuhammadTawfiqCali.Diwan.Hindawi075941839` | 1 | 0 |
 | gloss | `hadith/ahmad` | 1 | 0 |
 | irab | `0354Mutanabbi.Diwan.JK007610` | 2 | 9 |
-| isnad | `hadith/bukhari` | 1 | 0 |
+| isnad | `hadith/bukhari` | 22 | 0 |
 | lemma | `0001SalamaIbnJandal.Diwan.JK007517` | 1 | 10 |
 | lemma | `0093IbnAbiRabica.Diwan.JK007556` | 1 | 17 |
 | lemma | `0231AbuTamam.Diwan.JK007583` | 1 | 31 |
@@ -44,7 +44,7 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | meter | `0068QaysMajnunLayla.Diwan.JK007560` | 1 | 10 |
 | meter | `0167BashsharIbnBurdShacir.Diwan.JK007613` | 1 | 10 |
 | meter | `0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539` | 2 | 13 |
-| meter | `0354Mutanabbi.Diwan.JK007610` | 87 | 462 |
+| meter | `0354Mutanabbi.Diwan.JK007610` | 111 | 593 |
 | meter | `0360KushajimShacir.Diwan.JK007626` | 3 | 16 |
 | meter | `0362SariRaffa.Diwan.JK007606` | 1 | 5 |
 | meter | `0406SharifRadi.Diwan.JK007608` | 1 | 2 |

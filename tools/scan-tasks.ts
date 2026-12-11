@@ -6,7 +6,7 @@
 // read, and apps/site/public/data/scan-sources.json (the library that scanned each book not scanned by the
 // Bibliotheca Alexandrina), which the scan pages name.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { scanTask } from "../packages/core/src/index.ts";
+import { isAco, scanTask } from "../packages/core/src/index.ts";
 
 /** The libraries that scanned the prints, as the scan pages name them (tools/scan-harvest.ts libraryOf). */
 export const LIBRARY_NAMES: Record<string, string> = {
@@ -15,6 +15,9 @@ export const LIBRARY_NAMES: Record<string, string> = {
   OhioStateUniversityLibrary: "مكتبة جامعة ولاية أوهايو", duke_libraries: "مكتبة جامعة ديوك", brigham_young_university: "مكتبة جامعة بريغهام يونغ",
   library_of_congress: "مكتبة الكونغرس", "university_of_illinois_urbana-champaign": "مكتبة جامعة إلينوي", uclalibrarypreservation: "مكتبة جامعة كاليفورنيا في لوس أنجلوس",
   getty: "معهد غيتي للأبحاث", cdl: "المكتبة الرقمية لجامعة كاليفورنيا", dli: "المكتبة الرقمية الهندية", sim: "مجموعة الدوريات المصوّرة على الميكروفيلم",
+  // Arabic Collections Online (NYU): the library that scanned each volume.
+  aco_aub: "مكتبة الجامعة الأمريكية في بيروت", aco_columbia: "مكتبة جامعة كولومبيا", aco_princeton: "مكتبة جامعة برنستون", aco_auc: "مكتبة الجامعة الأمريكية بالقاهرة",
+  aco_nyu: "مكتبة جامعة نيويورك", aco_cornell: "مكتبة جامعة كورنيل", aco_uae: "الأرشيف الوطني الإماراتي", aco: "المجموعات العربية على الإنترنت",
 };
 
 export function scanTasks(file = "data/scans/items.json") {
@@ -41,7 +44,7 @@ if (import.meta.main) {
   const flush = () => { if (!lines.length) return; writeFileSync(`${out}/scans-${String(++file).padStart(2, "0")}.sql`, lines.join("\n") + "\n"); lines = []; };
   for (const it of items) for (let n = 0; n < it.pages; n++) {
     const { price, ...t } = scanTask(it, n);
-    lines.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, 'scan', ${q(JSON.stringify(t))}, ${price}, 'archive.org page lists');`);
+    lines.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, 'scan', ${q(JSON.stringify(t))}, ${price}, '${isAco(it.id) ? "ACO IIIF manifests" : "archive.org page lists"}');`);
     total++;
     if (lines.length >= PER) flush();
   }

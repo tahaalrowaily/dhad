@@ -38,3 +38,10 @@ test("transcription: a volume inside a larger archive.org item reads its own pag
   assert.equal(t.image, `https://archive.org/download/ZUB1888ARAR/${s}_jp2.zip/${s}_jp2%2F${s}_0005.jp2&ext=jpg&quality=60`);
   assert.equal(t.viewer, `https://archive.org/details/ZUB1888ARAR/${s}/page/n5/mode/1up`);
 });
+
+test("transcription: an Arabic Collections Online volume reads NYU's IIIF images, which count pages from 1", () => {
+  const t = scanTask({ id: "aub_aco000056", title: "كتاب" }, 0);
+  assert.equal(t.id, "scan/aub_aco000056/n0000");
+  assert.equal(t.image, "https://sites.dlib.nyu.edu/viewer/api/image/books/aub_aco000056/1/full/1200,/0/default.jpg");
+  assert.equal(t.viewer, "https://aco.dlib.nyu.edu/book/aub_aco000056/1");
+});

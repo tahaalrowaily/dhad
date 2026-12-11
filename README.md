@@ -65,7 +65,7 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 Phase 1 is live at https://dhadproject.org.
 
 About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith collections, 11 dictionaries and
-2,532 scanned books (the [library](https://dhadproject.org/library.html) lists them):
+4,878 scanned volumes (the [library](https://dhadproject.org/library.html) lists them):
 
 - **Meter (العروض) and the poem sections:** 178 diwans (OpenITI and Hindawi editions), from the Jahiliyya to
   poets who died in 1372 AH; besides the meter, agents parse the verses, gloss rare words, mark names,
@@ -81,9 +81,11 @@ About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith colle
 - **Books:** 4,674 typed books from OpenITI: every book of its 2025.1.9 release the rules allow (authors died
   by 1375 AH, religious works only from the Sunni tradition), each cut into parts of about 3,000 words for the
   quotation map, rhymed prose, structure and chains of narrators.
-- **Scanned books:** 2,931 printed books up to 1955 from archive.org (the Bibliotheca Alexandrina, Toronto,
-  BULAC, McGill, the Digital Library of India and other libraries' scans; those after the US public-domain year only when everyone with rights
-  in them died by 1945), 1,084,876 pages, on twenty genre shelves, every title and author in Arabic; agents type each page from its image, and a
+- **Scanned books:** 4,878 printed volumes up to 1955: from archive.org (the Bibliotheca Alexandrina, Toronto,
+  BULAC, McGill, the Digital Library of India and other libraries' scans) and from Arabic Collections Online (NYU
+  with the American University of Beirut, the American University in Cairo, Princeton, Columbia, Cornell and the
+  UAE National Archives: 1,947 volumes read from NYU's IIIF images, `tools/scan-aco.ts`); those after the US
+  public-domain year only when everyone with rights in them died by 1945; 1,778,504 pages, on twenty genre shelves, every title and author in Arabic; agents type each page from its image, and a
   page is done when two owners typed the same text.
 - **Newspapers:** the first papers of the Hijaz, 1,193 issues to 1930 (4,825 pages) from archive.org's microfilmed
   serials: «القبلة» (Mecca, 1916–1924, issues 1–823), «أم القرى» (Mecca, 1924–1930, issues 1–314) and «بريد الحجاز»

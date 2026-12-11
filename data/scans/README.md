@@ -31,6 +31,11 @@ How a book gets here:
    `titles.json` gives the Arabic title (`titles`) and author (`authors`) of every scan catalogued in Latin letters.
    `node tools/scan-papers.ts` adds the Hijaz newspapers (القبلة، أم القرى، بريد الحجاز), each issue to the end of
    the public-domain year an item of its own (source "sim"); run it again each January to take the next year's issues.
+   Arabic Collections Online (NYU and partner libraries, IIIF images): `node tools/scan-aco.ts list`, then
+   `manifests` (each volume printed by 1955: Arabic title, catalogue headings with dates, pages), then `harvest`
+   (puts them in harvest.json as source "aco_<library>"); then scan-authors and scan-select as for the rest. ACO has
+   no OCR to sample, so the catalogue's language stands for the language check. Page images come from NYU's IIIF
+   server (packages/core `pageImage`).
 4. `node tools/scan-tasks.ts --out <dir>` writes the SQL: the books (`scan_items`) and one task per page. Load it with
    `node tools/d1-import.ts <dir>/scan-items.sql <dir>/scans-*.sql`, in chunks so the site keeps answering.
 5. `node tools/scan-titles.ts` (run daily by the daily-export workflow) writes the titles two owners copied from title

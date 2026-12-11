@@ -261,6 +261,44 @@ entry per paper and span of years with the issues under it, the library one work
 of Seville's Arabic items (bibliotecauniversitariadesevilla) are manuscripts but for Silvestre de Sacy's 1816
 Calila et Dimna, catalogued as Arabic and French, which the language rule leaves out.
 
+## Arabic Collections Online (2026-12-11)
+
+Arabic Collections Online (aco.dlib.nyu.edu) is NYU's library of Arabic prints, scanned by NYU, the American
+University of Beirut, the American University in Cairo, Princeton, Columbia, Cornell and the UAE National Archives,
+and put in the public domain by NYU. It holds 17,698 volumes; 10,826 were printed by 1955. `tools/scan-aco.ts`
+reads the browse list (subjects included) and each volume's IIIF manifest, which gives the Arabic title, the
+author heading with its dates, the press, the year (Hijri and Gregorian) and the page count. The volumes then go
+through the same rules as the archive.org prints (tools/scan-select.ts), with these differences:
+
+- No OCR to sample: the catalogue's language (Arabic alone) and the Arabic title stand for it, with the Persian
+  and Ottoman Turkish title test. A volume with no Arabic title in the catalogue («N/A»: mostly European dialect
+  grammars and studies) is left out unless titles.json names it; eleven volumes of Arabic texts catalogued that way (al-Kindi's
+  epistles, al-Maqrizi's Khitat of 1911, Asas al-Balagha, Manahil al-Irfan, «قطوف», the Hashimiyyat) were named
+  by hand.
+- Authors with dates in their heading need no lookup; the rest (a single creator, printed after 1885) were looked
+  up on Wikidata and the Library of Congress like the others.
+- A print after 1930 of an author of the past is taken only when a modern editor is named and died by 1364 AH:
+  other authors of the past named beside the author (ACO's records of Majma' al-Zawa'id name Ibn Hajar and
+  al-'Iraqi) no longer count as the editor. Two such prints whose editors are known but not catalogued (A. R. Nykl's
+  Kitab al-Zahra, al-Athari's history of Iraq) are held out by hand.
+- Titles lose ACO's volume marks («v.2», «ج. 3», «juz2», «jild1», «nisf 2», «v.2 pt.1»), which go to the volume
+  field, so the volumes of one work group in the scan list; the presses lose «publisher not identified» and «s.n.»
+  and the dates run on into them; author headings lose «or» years and Latin forenames.
+
+The religion check read every religious volume taken (Quran, hadith, fiqh, creed, and the rest by title and
+author): 37 were held out in data/scans/held-out.json, each with its reason (beside the 334 the religion rules already left out): 22 Christian (theology, church
+history, hymns, catechism, sermons, mission-press devotion, Thomas Aquinas, Bossuet), 12 Shia (al-Nuri's
+Mustadrak, al-Najashi's Rijal, al-Irbili, al-Tabrisi, Hasan al-Sadr, usul works), one Mu'tazili (al-Khayyat's
+al-Intisar), one Jewish law book in Hebrew letters, and a masonic lodge's doctrine. Secular works by Christian
+authors (Jurji Zaydan, the Bustanis, Lebanese and Egyptian history and literature) stay.
+
+Taken: 1,947 volumes (about 1,410 works), 693,628 pages: AUB 558, Columbia 659, Princeton 340, AUC 155, NYU 155,
+Cornell 42, the UAE Archives 38; 1,716 printed by 1930 and 231 after. Left out 8,879, mostly for an author whose
+death year could not be found (4,127), a namesake or an author who died after 1375 AH (2,044), no author named (643),
+a later print of an author of the past with no editor named (484), or a second copy of a print already taken (483).
+Page images come from NYU's IIIF server (`sites.dlib.nyu.edu/viewer/api/image/books/{id}/{page}`), and the viewer
+link opens the page on aco.dlib.nyu.edu; the scan page names the library that scanned the volume.
+
 ## Prose books
 
 36 of 37 name an edition. A few have a better critical edition in OpenITI, with the same work and a more trusted

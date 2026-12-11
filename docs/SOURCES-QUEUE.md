@@ -9,7 +9,7 @@ and the numbers go in docs/SOURCES-REVIEW.md; this file keeps the order and the 
 Status: **done** (taken), **doing**, **next** (the order to work in), **to check**, **held** (checked, waiting on
 something), **no** (checked, not usable: the reason given).
 
-**Working order** (largest likely yield first): 5 ACO (finish) → 13 Menadoc → 6 and 51 the Bibliotheca
+**Working order** (largest likely yield first): 5 ACO (done) → 13 Menadoc → 6 and 51 the Bibliotheca
 Alexandrina's own repository → 7 Harvard → 8 Translatio → 9 East View newspapers → 47 AUC → 49 EAP119 → 12 Munich →
 10 DLME (for leads) → 11 QNL → 16 and 54 Library of Congress → 52 Morocco → 36 Hindawi → the rest in table order.
 
@@ -21,7 +21,7 @@ Alexandrina's own repository → 7 Harvard → 8 Translatio → 9 East View news
 | 2 | Toronto, McGill, Columbia, Princeton, BULAC, Wellcome and other library scans on archive.org | ~1,000 prints | done | 2026-12-10 |
 | 3 | Digital Library of India on archive.org | 167 prints of OpenITI works | done | the rest held: unreliable records |
 | 4 | Hijaz newspapers (sim_microfilm on archive.org) | 1,193 issues | done | 2026-12-11; next year's issues each January |
-| 5 | **Arabic Collections Online** (NYU, AUB, AUC, Princeton, Columbia, Cornell, UAE Archives), aco.dlib.nyu.edu | 17,698 volumes; 10,826 printed by 1955 | **doing** | public domain (NYU's statement); IIIF images; Arabic title + author headings with dates. tools/scan-aco.ts; records fetched, authors being looked up; dry run took ~700 of the first 3,800 |
+| 5 | **Arabic Collections Online** (NYU, AUB, AUC, Princeton, Columbia, Cornell, UAE Archives), aco.dlib.nyu.edu | 17,698 volumes; 10,826 printed by 1955 | **done** 2026-12-11 | public domain (NYU's statement); IIIF images; tools/scan-aco.ts: 1,947 volumes, 693,628 pages taken; 37 religious works held out by hand (SOURCES-REVIEW.md) |
 | 6 | Bibliotheca Alexandrina's own Digital Assets Repository (dar.bibalex.org) and its Bulaq Press archive | Bulaq prints and other public-domain books, likely more than its archive.org uploads | next | check terms, whether images open without login, overlap with #1 |
 | 7 | Harvard Islamic Heritage Project (curiosity.lib.harvard.edu/islamic-heritage-project) | 275 printed books, 280 manuscripts | next | public domain only; IIIF likely; Arabic, Persian, Ottoman mixed |
 | 8 | Translatio, ULB Bonn (digitale-sammlungen.ulb.uni-bonn.de) | 31 Arabic periodicals 1860–1945, plus Ottoman and Persian | next | Public Domain Mark or "No known copyright" per item; JPEG and PDF; many writers per issue, as with the newspapers |

@@ -61,12 +61,16 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
 }
 
 type ScanPlace = { id: string; ia?: string; sub?: string };
+/** An Arabic Collections Online volume (NYU's «aub_aco000056»): its pages are on NYU's IIIF server, numbered from 1. */
+export const isAco = (id: string) => /^[a-z]+_aco\d+$/.test(id);
 /**
  * A page image of a scanned item: archive.org's own page link. A volume inside a larger archive.org item (`ia` the
  * item, `sub` the prefix of the volume's files, as Taj al-Arus's «1. تاج العروس») is read from the volume's own
- * page images, numbered from 0000 as the site numbers pages.
+ * page images, numbered from 0000 as the site numbers pages. An Arabic Collections Online volume is read from NYU's
+ * IIIF image server.
  */
 export function pageImage(item: ScanPlace, page: number): string {
+  if (isAco(item.id)) return `https://sites.dlib.nyu.edu/viewer/api/image/books/${item.id}/${page + 1}/full/1200,/0/default.jpg`;
   if (!item.sub) return `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`;
   const s = encodeURIComponent(item.sub);
   // A page inside an archive.org bundle comes at full JPEG quality, about 700 KB; at 60 it is half that, the same
@@ -74,6 +78,7 @@ export function pageImage(item: ScanPlace, page: number): string {
   return `https://archive.org/download/${item.ia}/${s}_jp2.zip/${s}_jp2%2F${s}_${String(page).padStart(4, "0")}.jp2&ext=jpg&quality=60`;
 }
 export function pageViewer(item: ScanPlace, page: number): string {
+  if (isAco(item.id)) return `https://aco.dlib.nyu.edu/book/${item.id}/${page + 1}`;
   return item.sub ? `https://archive.org/details/${item.ia}/${encodeURIComponent(item.sub)}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;
 }
 

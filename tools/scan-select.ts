@@ -178,7 +178,10 @@ export function lateRule(b: { source?: string; creators?: string[]; author?: str
   const others = (b.creators ?? []).slice(1).filter((c) => !bodyLatin(c) && !institution(c) && (!latin || /[A-Za-z]/.test(c)));
   const deaths = others.map((c) => headingDeath(c));
   if (deaths.some((d) => d === null || ceToAh(d) > LATE_LAST_AH)) return { take: false, reason: `${after}: an editor or translator named in the catalogue died after ${LATE_LAST_AH} AH or has no dates` };
-  if (v.died < CLASSICAL_BEFORE_AH && !others.length) return { take: false, reason: `${after}, of an author of the past: the edition's editor is not named, and may hold rights in it` };
+  // The editor must be a modern person: other authors of the past named beside the author (a commentary, a work bound
+  // in: ACO's records of Majma' al-Zawa'id name Ibn Hajar and al-'Iraqi) are not the edition's editor.
+  const modern = deaths.filter((d) => d !== null && ceToAh(d) >= CLASSICAL_BEFORE_AH);
+  if (v.died < CLASSICAL_BEFORE_AH && !modern.length) return { take: false, reason: `${after}, of an author of the past: the edition's editor is not named, and may hold rights in it` };
   // A work written in another language: its Arabic translator holds rights in the translation, and is not named.
   if (TRANSLATED.test(`${b.author ?? ""} ${(b.creators ?? []).join(" ")}`) || /تعريب|ترجمة|ترجمه|نقله الى العربيه|نقله إلى العربية|للمستشرق/.test(b.title ?? ""))
     return { take: false, reason: `${after}: a translation, whose translator is not named and may hold rights in it` };
@@ -251,16 +254,20 @@ if (import.meta.main) {
     if (printedLate(b)) { const w = lateRule(b, v); if (!w.take) { out(b, w.reason); continue; } }
     // The site types Arabic: a book whose OCR reads Latin letters, or Persian, Ottoman Turkish or Urdu words, is
     // left out (tools/scan-lang.ts samples the books that pass every other rule).
-    if (!(b.id in lang)) { unsampled.push(b.id); out(b, "waiting for the language sample (tools/scan-lang.ts)"); continue; }
-    if (lang[b.id] === null) { out(b, "no OCR text on archive.org to check its language"); continue; }
-    if (lang[b.id]?.verdict === "latin") { out(b, "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"); continue; }
-    if (lang[b.id]?.verdict === "persian") { out(b, "its OCR reads Persian, Ottoman Turkish or Urdu words, not Arabic"); continue; }
+    // An Arabic Collections Online volume has no OCR to sample: its catalogue's language (Arabic alone, checked
+    // above) and its Arabic title stand for it, with the Persian and Turkish title test below.
+    const aco = /^aco/.test(b.source ?? "");
+    if (aco && !/[ء-ي]/.test(names[b.id] ?? b.title)) { out(b, "no Arabic title in the catalogue: a European-language book, or one not yet named in titles.json"); continue; }
+    if (!aco && !(b.id in lang)) { unsampled.push(b.id); out(b, "waiting for the language sample (tools/scan-lang.ts)"); continue; }
+    if (!aco && lang[b.id] === null) { out(b, "no OCR text on archive.org to check its language"); continue; }
+    if (!aco && lang[b.id]?.verdict === "latin") { out(b, "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"); continue; }
+    if (!aco && lang[b.id]?.verdict === "persian") { out(b, "its OCR reads Persian, Ottoman Turkish or Urdu words, not Arabic"); continue; }
     // archive.org read some library scans with Arabic OCR only, so a page in Latin letters or in Persian comes out as
     // Arabic letters and passes the sample. Their catalogue titles tell: a Persian or Turkish title (izafet «-i»,
     // «ül-», «-nāmah», «ۀ»), or a European one where the sample holds almost none of the commonest Arabic words
     // (above 0.0105 the European editions of Arabic texts: Wright, Kratchkovsky, Gildemeister).
     if (lib && PERSIAN_TURKISH.test((b.catalog_title ?? "").normalize("NFC") + " " + b.title)) { out(b, "a Persian or Ottoman Turkish book (its catalogue title), not Arabic"); continue; }
-    if (lib && !/[ء-ي]/.test(b.title) && EUROPEAN_TITLE.test(b.catalog_title ?? b.title) && (lang[b.id] as any)?.common <= 0.0105) { out(b, "a European-language book: its catalogue title is European and its OCR holds few Arabic words"); continue; }
+    if (lib && !aco && !/[ء-ي]/.test(b.title) && EUROPEAN_TITLE.test(b.catalog_title ?? b.title) && (lang[b.id] as any)?.common <= 0.0105) { out(b, "a European-language book: its catalogue title is European and its OCR holds few Arabic words"); continue; }
     copies.set(key, [...(copies.get(key) ?? []), b]);
     addPrint(b);
     const title = lib ? names[b.id] ?? b.title : arabicTitle(b.id, b.title, names);

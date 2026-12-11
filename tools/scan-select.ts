@@ -233,7 +233,9 @@ if (import.meta.main) {
     if (have.has(b.id)) continue;
     const lib = b.source && b.source !== "bibalex";
     if (lib && manuscript(b)) { out(b, "a manuscript, not a print"); continue; }
-    if (lib && b.languages?.some((l: string) => !/^(ara|arabic)$/.test(l))) { out(b, `catalogued as Arabic and ${b.languages.filter((l: string) => !/^(ara|arabic)$/.test(l)).map((l: string) => LANGS[l] ?? l).join(", ")}: not wholly Arabic`); continue; }
+    // «no linguistic content» and «not applicable» (ACO's second language field when empty) name no other language.
+    const arabicOrNone = /^(ara|arabic|zxx|no linguistic content|not applicable)$/;
+    if (lib && b.languages?.some((l: string) => !arabicOrNone.test(l))) { out(b, `catalogued as Arabic and ${b.languages.filter((l: string) => !arabicOrNone.test(l)).map((l: string) => LANGS[l] ?? l).join(", ")}: not wholly Arabic`); continue; }
     if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author) || otherReligion(b)) { out(b, "religious work outside the Sunni tradition"); continue; }
     if (SHIA_SCRIPTURE.test(b.title) || /nahj al-bal[aā]gh/i.test(b.catalog_title ?? "")) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
     const twinPrint = printKeys(b).flatMap((k) => prints.get(k) ?? []).find((x) => x.id !== b.id && Math.abs(x.pages - b.pages) <= Math.max(4, 0.04 * x.pages) && (x.source ?? "bibalex") !== (b.source ?? "bibalex"));

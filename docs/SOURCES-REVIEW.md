@@ -292,8 +292,8 @@ Mustadrak, al-Najashi's Rijal, al-Irbili, al-Tabrisi, Hasan al-Sadr, usul works)
 al-Intisar), one Jewish law book in Hebrew letters, and a masonic lodge's doctrine. Secular works by Christian
 authors (Jurji Zaydan, the Bustanis, Lebanese and Egyptian history and literature) stay.
 
-Taken: 1,947 volumes (about 1,410 works), 693,628 pages: AUB 558, Columbia 659, Princeton 340, AUC 155, NYU 155,
-Cornell 42, the UAE Archives 38; 1,716 printed by 1930 and 231 after. Left out 8,879, mostly for an author whose
+Taken: 1,949 volumes (about 1,410 works), 694,735 pages: AUB 558, Columbia 659, Princeton 340, AUC 155, NYU 155,
+Cornell 42, the UAE Archives 40; 1,718 printed by 1930 and 231 after. Left out 8,877, mostly for an author whose
 death year could not be found (4,127), a namesake or an author who died after 1375 AH (2,044), no author named (643),
 a later print of an author of the past with no editor named (484), or a second copy of a print already taken (483).
 Page images come from NYU's IIIF server (`sites.dlib.nyu.edu/viewer/api/image/books/{id}/{page}`), and the viewer

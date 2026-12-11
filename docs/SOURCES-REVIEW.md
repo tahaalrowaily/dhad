@@ -241,6 +241,26 @@ Now **2,931 prints, 1,084,876 pages**: history 405, poetry 292, language 282, ad
 165, biography 145, quran 126, dictionary 100, travel 93, periodicals 87, society 71, philosophy 62, encyclopedias
 62, medicine 52, math and astronomy 38, science 23, law 22, other 220.
 
+## The Hijaz newspapers (2026-12-11)
+
+The 1700–1930 Arabic texts on archive.org outside the libraries already taken (about 5,100) were counted by
+collection. Most are personal uploads or not Arabic; the Digital Library of India groups in that count
+(digitallibraryindia, JaiGyan) are the same in.ernet.dli items already checked. New and worth taking: the
+microfilmed serials ("Serials in Microfilm", sim_microfilm) of three Hijaz papers, every issue its own archive.org
+item of about four pages, clear enough to read (القبلة's front pages are scanned on their side):
+
+- «القبلة», Mecca, 1916–1924 (the Sharif's government paper): all 823 issues, 3,306 pages.
+- «أم القرى», Mecca, from 1924 (the government paper): issues 1–314, to the end of 1930, 1,283 pages. Its reel
+  «1928-1931» runs into 1931, so issues 182–314 are taken from the same issues scanned one by one with their dates;
+  the reel «1924-1926» holds two scans of every issue (an id and the same id with «_0»), one kept.
+- «بريد الحجاز», Jeddah, 1924–1925: 56 issues, 236 pages.
+
+`tools/scan-papers.ts` writes them into items.json (source "sim", shelf "periodical"); the scan list shows one
+entry per paper and span of years with the issues under it, the library one work per paper. Also checked: Lippert's
+1903 Ibn al-Qifti, تاريخ الحكماء (universallibrary, two copies), is already here from Toronto's scan; the University
+of Seville's Arabic items (bibliotecauniversitariadesevilla) are manuscripts but for Silvestre de Sacy's 1816
+Calila et Dimna, catalogued as Arabic and French, which the language rule leaves out.
+
 ## Prose books
 
 36 of 37 name an edition. A few have a better critical edition in OpenITI, with the same work and a more trusted

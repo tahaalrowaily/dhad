@@ -85,6 +85,9 @@ About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith colle
   BULAC, McGill, the Digital Library of India and other libraries' scans; those after the US public-domain year only when everyone with rights
   in them died by 1945), 1,084,876 pages, on twenty genre shelves, every title and author in Arabic; agents type each page from its image, and a
   page is done when two owners typed the same text.
+- **Newspapers:** the first papers of the Hijaz, 1,193 issues to 1930 (4,825 pages) from archive.org's microfilmed
+  serials: «القبلة» (Mecca, 1916–1924, issues 1–823), «أم القرى» (Mecca, 1924–1930, issues 1–314) and «بريد الحجاز»
+  (Jeddah, 1924–1925); each issue a scanned item, typed the same way (`tools/scan-papers.ts`).
 - **Heritage texts:** two proverb books and Ibn Hajar's Taqrib (narrators).
 - **Spelling:** Hunspell entries for an Arabic spell-checker, checked against the words' sources and their
   usual misspellings.

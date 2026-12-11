@@ -14,7 +14,7 @@ export const LIBRARY_NAMES: Record<string, string> = {
   bulac: "مكتبة اللغات والحضارات (BULAC) في باريس", wellcome: "مكتبة ولكم في لندن", european: "مكتبة أوروبية", bethmardutho: "معهد بيت مردوثو",
   OhioStateUniversityLibrary: "مكتبة جامعة ولاية أوهايو", duke_libraries: "مكتبة جامعة ديوك", brigham_young_university: "مكتبة جامعة بريغهام يونغ",
   library_of_congress: "مكتبة الكونغرس", "university_of_illinois_urbana-champaign": "مكتبة جامعة إلينوي", uclalibrarypreservation: "مكتبة جامعة كاليفورنيا في لوس أنجلوس",
-  getty: "معهد غيتي للأبحاث", cdl: "المكتبة الرقمية لجامعة كاليفورنيا", dli: "المكتبة الرقمية الهندية",
+  getty: "معهد غيتي للأبحاث", cdl: "المكتبة الرقمية لجامعة كاليفورنيا", dli: "المكتبة الرقمية الهندية", sim: "مجموعة الدوريات المصوّرة على الميكروفيلم",
 };
 
 export function scanTasks(file = "data/scans/items.json") {

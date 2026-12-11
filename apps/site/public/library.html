@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css?v=12">
 <link rel="stylesheet" href="/ui.css?v=5">
-<link rel="stylesheet" href="/look.css?v=8">
+<link rel="stylesheet" href="/look.css?v=9">
 <link rel="stylesheet" href="/c.css?v=26">
 <style>
 /* The library: shelves first (the kind of work), then the ages as chips, then the works as cards,
@@ -95,10 +95,10 @@
 .mstack{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 22px;padding:10px 8px 0;align-items:end;margin-bottom:22px}
 .mstack::after{content:"";position:absolute;inset-inline:0;bottom:-10px;height:10px;background:linear-gradient(180deg,var(--gold-line),color-mix(in srgb,var(--gold-line) 60%,#000));border-radius:3px}
 .pile{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
-.hb{display:flex;align-items:center;gap:8px;justify-content:space-between;width:var(--w,92%);max-width:100%;box-sizing:border-box;height:calc(22px + var(--t,1) * 5px);padding:0 12px;border-radius:3px 6px 6px 3px;color:#fff;text-decoration:none;font-size:.84rem;box-shadow:inset -6px 0 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.18);transition:transform .25s var(--ease);position:relative;background:#6d6458}
+.hb{display:flex;align-items:center;gap:8px;justify-content:space-between;width:var(--w,92%);max-width:100%;box-sizing:border-box;min-height:calc(22px + var(--t,1) * 5px);padding:3px 12px;border-radius:3px 6px 6px 3px;color:#fff;text-decoration:none;font-size:.84rem;box-shadow:inset -6px 0 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.18);transition:transform .25s var(--ease);position:relative;background:#6d6458}
 .hb:nth-child(odd){transform:translateX(5px)}.hb:nth-child(3n){transform:translateX(-4px)}
 .hb:hover,.hb:focus-visible{transform:translateX(0) scale(1.03);z-index:2;color:#fff}
-.hb .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hb .t{min-width:0;line-height:1.35;overflow-wrap:break-word}
 .hb .n{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:.72rem;background:rgba(255,255,255,.2);border-radius:999px;padding:0 7px}
 .hb .n .ic{width:12px;height:12px}
 .hb.one{outline:2px dashed var(--bad);outline-offset:1px}
@@ -126,8 +126,9 @@ section.era{display:block}
   background:linear-gradient(#D6B062,#D6B062) 3px 3px/5px 5px no-repeat,linear-gradient(#D6B062,#D6B062) calc(100% - 3px) 3px/5px 5px no-repeat,
   linear-gradient(#D6B062,#D6B062) 3px calc(100% - 3px)/5px 5px no-repeat,linear-gradient(#D6B062,#D6B062) calc(100% - 3px) calc(100% - 3px)/5px 5px no-repeat}
 .bk .lb{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 7px 8px;background:color-mix(in srgb,var(--kc) 45%,#0b0807);border:1px solid rgba(214,176,98,.85);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--kc) 45%,#0b0807),inset 0 0 0 3px rgba(214,176,98,.45),0 1px 0 rgba(255,255,255,.08);border-radius:2px;max-height:100%;overflow:hidden}
-.bk .bt{font-family:var(--f-head);font-weight:700;font-size:.86rem;line-height:1.45;text-align:center;color:#EBCB82;text-shadow:0 1px 0 rgba(0,0,0,.55);text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.bk .ba{font-size:.68rem;line-height:1.45;text-align:center;color:#D2B77E;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:5px;border-top:1px solid rgba(214,176,98,.45)}
+/* The whole title and author always show: a long one is set smaller, and a book still too full stands taller (fitCovers). */
+.bk .bt{font-family:var(--f-head);font-weight:700;font-size:calc(.86rem * var(--fs,1));line-height:1.45;text-align:center;color:#EBCB82;text-shadow:0 1px 0 rgba(0,0,0,.55);text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+.bk .ba{font-size:calc(.68rem * var(--fs,1));line-height:1.45;text-align:center;color:#D2B77E;text-wrap:balance;overflow-wrap:break-word;max-width:100%;padding-top:5px;border-top:1px solid rgba(214,176,98,.45)}
 .bk .bt mark,.bk .ba mark{background:#E9B44C;color:#1E2A2E;border-radius:3px;text-shadow:none}
 .bk .bn{position:absolute;z-index:2;top:-9px;inset-inline-start:-7px;min-width:26px;height:26px;padding:0 6px;display:grid;place-items:center;border-radius:999px;background:#E9B44C;color:#1E2A2E;font-size:.74rem;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .bk.one .bn{background:#B24A27;color:#FFF8EE}
@@ -342,6 +343,7 @@ section.era{display:block}
     el.querySelectorAll("[data-g]").forEach(function(b){b.addEventListener("click",function(){state.k="scan";state.g=b.getAttribute("data-g");shown=150;render();document.getElementById("kinds").scrollIntoView({behavior:"smooth",block:"start"});});});el.classList.toggle("calm",quiet);kinds.classList.toggle("calm",quiet);quiet=false;
     el.querySelectorAll("[data-kind]").forEach(function(b){b.addEventListener("click",function(){state.k=b.getAttribute("data-kind");render();document.getElementById("kinds").scrollIntoView({behavior:"smooth",block:"start"});});});
     if(window.dhadLook)dhadLook(el);
+    fitCovers(el);
     el.querySelectorAll("[data-era]").forEach(function(b){b.addEventListener("click",function(){state.e=b.getAttribute("data-era");render();document.querySelector(".tools").scrollIntoView({behavior:"smooth",block:"start"});});});
     var m=document.getElementById("more");if(m)m.addEventListener("click",function(){shown+=150;render();});
     // A search can also be a word to look up, or a line to check.
@@ -371,6 +373,20 @@ section.era{display:block}
         '<span class="cv"><span class="lb"><span class="bt">'+mark(w.title,ws)+'</span>'+(w.author?'<span class="ba">'+mark(w.author,ws)+'</span>':'')+'</span></span>'+
         (n?'<span class="bn" aria-label="'+count(n,SRC)+'">'+ar(n)+'</span>':'')+'</a>';}).join("")+'</div>';
   }
+  // A cover shows its whole title and author: the lettering steps down to fit the book, to three quarters of its
+  // size at most; a book still too full stands taller. Run again when the fonts arrive and when the width changes.
+  function fitCovers(root){
+    root.querySelectorAll(".bk .lb").forEach(function(lb){
+      var cv=lb.parentNode,bk=cv.parentNode,s=1;
+      lb.style.removeProperty("--fs");bk.style.removeProperty("height");
+      if(!cv.clientHeight)return;
+      var over=function(){return lb.scrollHeight-lb.clientHeight;},full=function(){return over()>1||lb.scrollWidth>lb.clientWidth+1;};
+      while(full()&&s>0.77){s-=0.04;lb.style.setProperty("--fs",s.toFixed(2));}
+      if(over()>1)bk.style.height=(bk.offsetHeight+over()+2)+"px";
+    });
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitCovers(document);});
+  var fitW=innerWidth;addEventListener("resize",function(){if(innerWidth!==fitW){fitW=innerWidth;fitCovers(document);}});
   // Above the list, with nothing searched: the Quran's strip, and the works by how many sources were found.
   var surasDone=false;
   function extras(ws){

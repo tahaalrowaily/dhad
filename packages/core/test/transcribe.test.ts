@@ -45,3 +45,12 @@ test("transcription: an Arabic Collections Online volume reads NYU's IIIF images
   assert.equal(t.image, "https://sites.dlib.nyu.edu/viewer/api/image/books/aub_aco000056/1/full/1200,/0/default.jpg");
   assert.equal(t.viewer, "https://aco.dlib.nyu.edu/book/aub_aco000056/1");
 });
+
+test("transcription: a Bonn periodical volume reads each page's image id from its runs of leaves", () => {
+  const item = { id: "bonn_5636184", title: "المقتطف", leaves: [[5629842, 3], 5700000, [5629900, 2]] as (number | [number, number])[] };
+  assert.equal(scanTask(item, 0).image, "https://digitale-sammlungen.ulb.uni-bonn.de/download/webcache/1200/5629842");
+  assert.equal(scanTask(item, 2).image, "https://digitale-sammlungen.ulb.uni-bonn.de/download/webcache/1200/5629844");
+  assert.equal(scanTask(item, 3).image, "https://digitale-sammlungen.ulb.uni-bonn.de/download/webcache/1200/5700000");
+  assert.equal(scanTask(item, 5).viewer, "https://digitale-sammlungen.ulb.uni-bonn.de/periodical/pageview/5629901");
+  assert.throws(() => scanTask(item, 6));
+});

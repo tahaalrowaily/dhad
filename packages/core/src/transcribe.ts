@@ -60,17 +60,33 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
   } };
 }
 
-type ScanPlace = { id: string; ia?: string; sub?: string };
+type ScanPlace = { id: string; ia?: string; sub?: string; leaves?: Leaves };
+/** A volume's page image ids in order, as runs: a number is one page, [first, count] that many ids in a row. */
+type Leaves = (number | [number, number])[];
 /** An Arabic Collections Online volume (NYU's «aub_aco000056»): its pages are on NYU's IIIF server, numbered from 1. */
 export const isAco = (id: string) => /^[a-z]+_aco\d+$/.test(id);
+/** A periodical volume in the University and State Library of Bonn's Visual Library («bonn_5636184», the volume's id). */
+export const isBonn = (id: string) => /^bonn_\d+$/.test(id);
+const BONN = "https://digitale-sammlungen.ulb.uni-bonn.de";
+/** The image id of a Bonn volume's page (from 0) in its leaves. */
+export function bonnLeaf(leaves: Leaves, page: number): number {
+  let n = page;
+  for (const r of leaves) {
+    const [first, count] = typeof r === "number" ? [r, 1] : r;
+    if (n < count) return first + n;
+    n -= count;
+  }
+  throw new Error(`page ${page} is past the volume's leaves`);
+}
 /**
  * A page image of a scanned item: archive.org's own page link. A volume inside a larger archive.org item (`ia` the
  * item, `sub` the prefix of the volume's files, as Taj al-Arus's «1. تاج العروس») is read from the volume's own
  * page images, numbered from 0000 as the site numbers pages. An Arabic Collections Online volume is read from NYU's
- * IIIF image server.
+ * IIIF image server, a Bonn periodical volume from the Visual Library's image cache by its page's image id.
  */
 export function pageImage(item: ScanPlace, page: number): string {
   if (isAco(item.id)) return `https://sites.dlib.nyu.edu/viewer/api/image/books/${item.id}/${page + 1}/full/1200,/0/default.jpg`;
+  if (isBonn(item.id)) return `${BONN}/download/webcache/1200/${bonnLeaf(item.leaves ?? [], page)}`;
   if (!item.sub) return `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`;
   const s = encodeURIComponent(item.sub);
   // A page inside an archive.org bundle comes at full JPEG quality, about 700 KB; at 60 it is half that, the same
@@ -79,11 +95,12 @@ export function pageImage(item: ScanPlace, page: number): string {
 }
 export function pageViewer(item: ScanPlace, page: number): string {
   if (isAco(item.id)) return `https://aco.dlib.nyu.edu/book/${item.id}/${page + 1}`;
+  if (isBonn(item.id)) return `${BONN}/periodical/pageview/${bonnLeaf(item.leaves ?? [], page)}`;
   return item.sub ? `https://archive.org/details/${item.ia}/${encodeURIComponent(item.sub)}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;
 }
 
 /** One page of a scanned item as a task. The image is archive.org's own page link. */
-export function scanTask(item: { id: string; ia?: string; sub?: string; title: string; poet?: string; author?: string; year?: string }, page: number) {
+export function scanTask(item: { id: string; ia?: string; sub?: string; leaves?: Leaves; title: string; poet?: string; author?: string; year?: string }, page: number) {
   return {
     id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
     image: pageImage(item, page),

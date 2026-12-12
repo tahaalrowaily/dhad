@@ -10,7 +10,7 @@ Status: **done** (taken), **doing**, **next** (the order to work in), **to check
 something), **no** (checked, not usable: the reason given).
 
 **Working order** (largest likely yield first): 5 ACO (done) → 13 Menadoc (held) → 6 and 51 the Bibliotheca
-Alexandrina's own repository (held) → 7 Harvard → 8 Translatio → 9 East View newspapers → 47 AUC → 49 EAP119 → 12 Munich →
+Alexandrina's own repository (held) → 7 Harvard (held) → 8 Translatio (done) → 9 East View newspapers → 47 AUC → 49 EAP119 → 12 Munich →
 10 DLME (for leads) → 11 QNL → 16 and 54 Library of Congress → 52 Morocco → 36 Hindawi → the rest in table order.
 
 ## A. Scanned prints (typed page by page)
@@ -23,8 +23,8 @@ Alexandrina's own repository (held) → 7 Harvard → 8 Translatio → 9 East Vi
 | 4 | Hijaz newspapers (sim_microfilm on archive.org) | 1,193 issues | done | 2026-12-11; next year's issues each January |
 | 5 | **Arabic Collections Online** (NYU, AUB, AUC, Princeton, Columbia, Cornell, UAE Archives), aco.dlib.nyu.edu | 17,698 volumes; 10,826 printed by 1955 | **done** 2026-12-11 | public domain (NYU's statement); IIIF images; tools/scan-aco.ts: 1,949 volumes, 694,735 pages taken; 37 religious works held out by hand (SOURCES-REVIEW.md) |
 | 6 | Bibliotheca Alexandrina's own Digital Assets Repository (dar.bibalex.org) and its Bulaq Press archive | same catalogue as #1; 8,968 dated Arabic prints up to 1955 | held | 2026-12-12: its dates showed #1's date bug (fixed, +1,752 books from archive.org); 5,282 dated prints match no archive.org title: images need DAR's viewer token |
-| 7 | Harvard Islamic Heritage Project (curiosity.lib.harvard.edu/islamic-heritage-project) | 275 printed books, 280 manuscripts | next | public domain only; IIIF likely; Arabic, Persian, Ottoman mixed |
-| 8 | Translatio, ULB Bonn (digitale-sammlungen.ulb.uni-bonn.de) | 31 Arabic periodicals 1860–1945, plus Ottoman and Persian | next | Public Domain Mark or "No known copyright" per item; JPEG and PDF; many writers per issue, as with the newspapers |
+| 7 | Harvard Islamic Heritage Project (curiosity.lib.harvard.edu/islamic-heritage-project) | 275 printed books, 280 manuscripts | held | 2026-12-12: every Harvard host refuses automated clients (AWS bot challenge on Curiosity; 403 from LibraryCloud, IIIF and NRS); not on archive.org |
+| 8 | Translatio, ULB Bonn (digitale-sammlungen.ulb.uni-bonn.de) | 77 journals, 413 volumes (Persian, Ottoman, Arabic) | done | 2026-12-12: 21 Arabic journals by 1930, 55 volumes, 40,542 pages (tools/scan-bonn.ts); open OAI-PMH, METS and image cache |
 | 9 | Middle Eastern and North African Newspapers, open access (East View / CRL, gpa.eastview.com/crl/mena) | 500,000+ pages, mostly Arabic, late 1800s to mid 1900s (al-Iqbal, al-Balagh…) | next | open access, but check East View's reuse terms and whether page images can be linked |
 | 10 | Digital Library of the Middle East (DLME, dlme.clir.org) | aggregator of many libraries' MENA items, IIIF | to check | may lead to collections not on this list |
 | 11 | Qatar National Library digital repository (repository.qnl.qa) | early Arabic printed materials, manuscripts | to check | separate from the Qatar Digital Library (#30) |

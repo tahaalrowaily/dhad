@@ -37,6 +37,8 @@ How a book gets here:
    (puts them in harvest.json as source "aco_<library>"); then scan-authors and scan-select as for the rest. ACO has
    no OCR to sample, so the catalogue's language stands for the language check. Page images come from NYU's IIIF
    server (packages/core `pageImage`).
+   `node tools/scan-bonn.ts fetch`, then `node tools/scan-bonn.ts`, adds the Arabic periodicals of Bonn's Visual Library
+   (Translatio): each yearly volume to 1930 one item, its page image ids as runs (`leaves`).
 4. `node tools/scan-tasks.ts --out <dir>` writes the SQL: the books (`scan_items`) and one task per page. Load it with
    `node tools/d1-import.ts <dir>/scan-items.sql <dir>/scans-*.sql`, in chunks so the site keeps answering.
 5. `node tools/scan-titles.ts` (run daily by the daily-export workflow) writes the titles two owners copied from title

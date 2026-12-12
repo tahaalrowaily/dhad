@@ -11,7 +11,7 @@ export const TITLE_FIELDS = ["title", "author", "editor", "publisher", "place", 
 export const TITLE_PAGES = 8; // the title page is among the first eight images
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: TITLEPAGE_CHECKER_VERSION });
 
-export function titlePageTask(item: { id: string; ia?: string; sub?: string; title: string; poet?: string; author?: string; pages: number }) {
+export function titlePageTask(item: { id: string; ia?: string; sub?: string; leaves?: (number | [number, number])[]; title: string; poet?: string; author?: string; pages: number }) {
   const n = Math.min(TITLE_PAGES, item.pages);
   return {
     id: `titlepage/${item.id}`, section: "titlepage" as const, price: 3, item: item.id,

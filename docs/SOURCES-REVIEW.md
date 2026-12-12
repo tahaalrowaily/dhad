@@ -340,6 +340,35 @@ under another title form. Taking them would mean DAR's token images (the scan pa
 wait. Memory of Modern Egypt (#51) is inside DAR as the collections «MME - Eminent Figures» (~240) and «MME - Press
 Archive» (~2,000, press cuttings); not taken for now.
 
+## Harvard's Islamic Heritage Project (2026-12-12): held
+
+About 275 printed books and 280 manuscripts. Every Harvard host refuses an automated client: Curiosity
+(curiosity.lib.harvard.edu) answers with an AWS bot challenge, and LibraryCloud (api.lib.harvard.edu), the IIIF
+manifests (iiif.lib.harvard.edu) and the NRS links answer 403. The scans are not on archive.org. Held, as Menadoc,
+rather than getting round the check.
+
+## Translatio, Bonn: the Arabic periodicals (2026-12-12)
+
+The University and State Library of Bonn's Visual Library (digitale-sammlungen.ulb.uni-bonn.de) serves an open
+OAI-PMH interface; its set «ulbbnioa» (the Institute of Oriental and Asian Studies' «Translatio» collection) holds
+77 journals and newspapers with 413 yearly volumes, Persian, Ottoman Turkish and Arabic, each volume with a METS
+record listing its pages and issues. Page images come from the library's image cache by each page's image id
+(`/download/webcache/1200/<id>`, open, also IIIF); every journal is marked Public Domain or «No Known Copyright».
+
+Twenty-one Arabic journals came out by 1930. Their volumes whose issues all fall by the end of 1930 are taken,
+**55 volumes, 40,542 pages**: الجامعة (Farah Antun, 1899–1910), الزهور، الفكاهة، كل شيء، كل شيء والعالم، الدنيا
+المصورة، البلاغ الأسبوعي، المجلة السورية، المفتاح، الراوي، الأهالي، العالم، المتحف، البيان (Cairo); الطبيب، النبراس،
+الأحرار المصورة (Beirut); الحرية (Baghdad); الفجر (Tunis). Of المقتطف and الضياء, which the site already has from
+the Bibliotheca Alexandrina and ACO, only the volumes not there are taken (المقتطف 24 and 25, 1900; الضياء 2,
+1899–1900); Bonn's other المقتطف volumes up to 1930 (75) are the same as those already here, or catalogued by year
+there and so probably the same. Left out as religious periodicals outside the Sunni tradition: التهذيب (Cairo
+1902–1903, the paper of the Karaite Jews) and العرفان (Sidon, from 1909, "with special attention to Shia affairs").
+
+`tools/scan-bonn.ts` fetches the set and the METS records (cached) and writes the volumes into items.json (source
+"bonn", shelf "periodical"), each with its page image ids as runs (`leaves`); the catalogue gives the titles only
+in transliteration, so the Arabic titles are listed in the tool. The scan page names the library and links the
+volume's own page there.
+
 ## Prose books
 
 36 of 37 name an edition. A few have a better critical edition in OpenITI, with the same work and a more trusted

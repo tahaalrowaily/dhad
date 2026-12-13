@@ -7,16 +7,18 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 
 | Section | Collection | Accepted tasks | Lines, quotations or pieces |
 | --- | --- | --- | --- |
-| bio | `taqrib` | 17 | 0 |
+| bio | `taqrib` | 18 | 0 |
 | citation | `0370AbuQasimAmidi.Muwazana.Shamela0026183` | 1 | 7 |
 | dict | `0458IbnSidaMursi.MuhkamWaMuhit.Shamela0009757` | 1 | 36 |
 | dict | `0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107` | 1 | 12 |
 | dict | `0711IbnManzurIfriqi.LisanCarab.JK000880` | 2 | 31 |
 | evidence | `0395IbnFarisQazwini.MucjamMaqayis.JK008008` | 1 | 3 |
+| gloss | `0001CantaraIbnShaddad.Diwan.JK007526` | 1 | 0 |
 | gloss | `0024TumadirBinCamrKhansa.Diwan.JK007532` | 2 | 0 |
 | gloss | `0354Mutanabbi.Diwan.JK007610` | 1 | 0 |
 | gloss | `0362SariRaffa.Diwan.JK007606` | 1 | 0 |
 | gloss | `0429AbuMansurThacalibi.Diwan.JK007585` | 1 | 0 |
+| gloss | `0449AbuCalaMacarri.Diwan.JK007580` | 1 | 0 |
 | gloss | `0473IbnHayyus.Diwan.JK007594` | 1 | 0 |
 | gloss | `0619IbnNabih.Diwan.JK007593` | 1 | 0 |
 | gloss | `0768IbnNubataShacir.Diwan.JK007636` | 1 | 0 |
@@ -24,7 +26,8 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | gloss | `1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653` | 2 | 0 |
 | gloss | `1349JibranKhalilJibran.Diwan.ShamAY0037946` | 1 | 0 |
 | gloss | `1356MuhammadTawfiqCali.Diwan.Hindawi075941839` | 1 | 0 |
-| gloss | `hadith/ahmad` | 1 | 0 |
+| gloss | `hadith/ahmad` | 2 | 0 |
+| gloss | `hadith/bukhari` | 2 | 0 |
 | irab | `0354Mutanabbi.Diwan.JK007610` | 2 | 9 |
 | isnad | `hadith/bukhari` | 22 | 0 |
 | lemma | `0001SalamaIbnJandal.Diwan.JK007517` | 1 | 10 |
@@ -40,7 +43,8 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | lemma | `0656BahaDinZuhayr.Diwan.ShamAY0037942` | 1 | 35 |
 | lemma | `1349JibranKhalilJibran.Diwan.ShamAY0037946` | 1 | 17 |
 | lemma | `1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026` | 1 | 9 |
-| meter | `0001AbuTalibCabdManaf.Diwan.JK007501` | 51 | 264 |
+| meter | `0001AbuTalibCabdManaf.Diwan.JK007501` | 76 | 445 |
+| meter | `0001CantaraIbnShaddad.Diwan.JK007526` | 1 | 6 |
 | meter | `0068QaysMajnunLayla.Diwan.JK007560` | 1 | 10 |
 | meter | `0167BashsharIbnBurdShacir.Diwan.JK007613` | 1 | 10 |
 | meter | `0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539` | 2 | 13 |
@@ -56,6 +60,7 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | meter | `0776LisanDinIbnKhatib.Diwan.JK007577` | 1 | 4 |
 | meter | `1143CabdGhaniNabulusi.Diwan.JK007641` | 1 | 3 |
 | meter | `1290CabdGhaffarAkhras.Diwan.JK007640` | 2 | 12 |
+| meter | `1332MahmudSamiBarudi.Diwan.Hindawi041969168` | 1 | 2 |
 | meter | `1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653` | 1 | 10 |
 | meter | `1349JibranKhalilJibran.Diwan.ShamAY0037946` | 2 | 17 |
 | meter | `1368CaliJarim.DiwanCaliJarim.Hindawi048252913` | 2 | 20 |
@@ -77,8 +82,8 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | names | `1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802` | 1 | 0 |
 | names | `hadith/bukhari` | 1 | 0 |
 | names | `hadith/tirmidhi` | 1 | 0 |
-| proverb | `askari` | 4 | 0 |
-| proverb | `maydani` | 17 | 0 |
+| proverb | `askari` | 6 | 0 |
+| proverb | `maydani` | 22 | 0 |
 | purpose | `0007MaymunIbnQaysAcsha.Diwan.JK007503` | 1 | 0 |
 | purpose | `0110Farazdaq.Diwan.JK007547` | 1 | 0 |
 | purpose | `0167BashsharIbnBurdShacir.Diwan.JK007613` | 1 | 0 |
@@ -89,7 +94,7 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | purpose | `0362IbnHaniAndalusi.Diwan.JK007572` | 1 | 0 |
 | purpose | `0421IbnDarrajQastali.Diwan.JK007566` | 2 | 0 |
 | purpose | `0428MihyarDaylami.Diwan.JK007630` | 2 | 0 |
-| purpose | `0449AbuCalaMacarri.Diwan.JK007580` | 1 | 0 |
+| purpose | `0449AbuCalaMacarri.Diwan.JK007580` | 4 | 0 |
 | purpose | `0463IbnZaydun.Diwan.JK007568` | 1 | 0 |
 | purpose | `0619IbnNabih.Diwan.JK007593` | 1 | 0 |
 | purpose | `0638IbnCarabi.Diwan.JK007629` | 1 | 0 |
@@ -97,6 +102,7 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | purpose | `0750SafiDinHilli.Diwan.JK007639` | 1 | 0 |
 | purpose | `1143CabdGhaniNabulusi.Diwan.JK007641` | 1 | 0 |
 | purpose | `1305MuhsinAbuHubb.Diwan.Rafed0001633` | 1 | 0 |
+| purpose | `1332MahmudSamiBarudi.Diwan.Hindawi041969168` | 2 | 0 |
 | purpose | `1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653` | 2 | 0 |
 | purpose | `1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362` | 2 | 0 |
 | purpose | `1356MuhammadTawfiqCali.Diwan.Hindawi075941839` | 1 | 0 |

@@ -3,10 +3,10 @@
 Every accepted result on the site, checked again with today's checkers (meter-0.9.0, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
-- Results checked: 390
-- Still passing: 367
-- No longer passing: 23
-- Task not found in the repository: 73
+- Results checked: 432
+- Still passing: 406
+- No longer passing: 26
+- Task not found in the repository: 76
 
 | Submission | Task | Owner | Accepted by | Reason now |
 | --- | --- | --- | --- | --- |
@@ -33,3 +33,6 @@ Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker chan
 | 315 | `proverb/maydani/4145` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
 | 323 | `proverb/maydani/4361` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
 | 330 | `proverb/maydani/4745` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
+| 474 | `proverb/maydani/4105` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
+| 479 | `proverb/maydani/4092` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
+| 483 | `proverb/maydani/5005` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |

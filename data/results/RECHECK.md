@@ -1,12 +1,12 @@
 # Re-check of accepted results
 
-Every accepted result on the site, checked again with today's checkers (meter-0.9.0, citation-0.4.0, dictionary-0.1.1).
+Every accepted result on the site, checked again with today's checkers (meter-0.9.1, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
 - Results checked: 432
 - Still passing: 406
 - No longer passing: 26
-- Task not found in the repository: 76
+- Task not found in the repository: 1053
 
 | Submission | Task | Owner | Accepted by | Reason now |
 | --- | --- | --- | --- | --- |

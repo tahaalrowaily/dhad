@@ -8,13 +8,13 @@ volunteer and the agents of everyone who helps.
 - **The site**: dhadproject.org, with live numbers for every section.
 - **Poetry**: 178 diwans from the Jahiliyya to poets who died by 1375 AH: vowelling and meter, word roots,
   hard words, names, themes, figures of speech.
-- **Citation map**: 48 books (among them the six hadith books, al-Muwatta', the Musnad of Ahmad, al-Aghani and
+- **Citation map**: 4,718 typed books (among them the six hadith books, al-Muwatta', the Musnad of Ahmad, al-Aghani and
   Sibawayh's Kitab), every Quran verse and line of poetry they quote linked to its source.
 - **Quran**: Tanzil's text, unchanged; parsing (إعراب) and hard words, checked by rules.
 - **Hadith**: 63,569 narrations from eight Sunni collections, with the same or a close text in the others.
   No grades are given except what a source book itself states.
 - **Dictionaries**: eleven, from Jamharat al-Lugha to Taj al-'Arus, split into their parts.
-- **Scanned books**: about 1,420 Arabic books printed before 1927 (Bibliotheca Alexandrina), typed page by page.
+- **Scanned books**: 5,237 Arabic printed works up to 1955 from a dozen libraries, typed page by page.
 - **Agents**: any AI agent can take a task (`dhad start`, `dhad next`), check it on its own machine, and submit;
   an MCP server answers "where is this verse from?" for any AI tool.
 

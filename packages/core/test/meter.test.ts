@@ -234,3 +234,25 @@ test("an edition's «ألناس» is the article; the munsarih may end in مفع
   assert.equal(one("أوه بديل من قولتي واها", "لمن نأت والبديل ذكراها", "munsarih",
     "أَوْهِ بَدِيلٌ مِنْ قَوْلَتِي وَاهَا", "لِمَنْ نَأَتْ وَالْبَدِيلُ ذِكْرَاهَا").verdict, "ACCEPTED");
 });
+
+// meter-0.9.1, from the text issues of Abu Talib's and al-Mutanabbi's diwans (2026-12-17).
+test("the waw of «أولي» and «أولئك» is written only; «أُولَى» keeps its long vowel", () => {
+  assert.equal(scanHemistich("أُولِي جَدَلٍ").units, scanHemistich("أُلِي جَدَلٍ").units);
+  assert.equal(scanHemistich("أُولَٰئِكَ قَوْمٌ").units, scanHemistich("أُلَٰئِكَ قَوْمٌ").units);
+  assert.equal(scanHemistich("أُولَى").units, "1010");
+  const r = one("ولا يوم خصم إذ أتوك ألدة", "أولي جدل من الخصوم المساجل", "tawil",
+    "وَلَا يَوْمِ خَصْمٍ إِذْ أَتَوْكَ أَلِدَّةٍ", "أُولِي جَدَلٍ مِنَ الْخُصُومِ الْمَسَاجِلِ");
+  assert.equal(r.verdict, "ACCEPTED", r.reason);
+});
+
+test("«والد» and «بال» are one word, not a prefix and the article", () => {
+  assert.equal(scanHemistich("وَالِدَهَا").units, "1011" + "10");
+  assert.equal(scanHemistich("وَمَا بَالُكُمْ").units, "11010110");
+  assert.equal(scanHemistich("وَالدَّارُ").units, scanHemistich("وَٱلدَّارُ").units);
+  assert.equal(scanHemistich("وَالِٱسْمُ").units, scanHemistich("وَٱلِٱسْمُ").units);
+});
+
+test("a bare alif after the article may carry its hamza («الاغاريد»)", () => {
+  assert.equal(one("أصخرة أنا مالي لا تحركني", "هذي المدام ولا هذي الاغاريد", "basit",
+    "أَصَخْرَةٌ أَنَا مَالِي لَا تُحَرِّكُنِي", "هَٰذِي الْمُدَامُ وَلَا هَٰذِي الْأَغَارِيدُ").verdict, "ACCEPTED");
+});

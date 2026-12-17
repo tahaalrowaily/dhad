@@ -14,7 +14,7 @@ const plainText = (t: string) => t.replace(/PageV\d+P\d+|\bms\d+\b|#META#[^\n]*|
 const get = async (path: string) => { const r = await fetch(api + path); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json() as Promise<any>; };
 const { books } = await get("/api/books");
 let n = 0;
-for (const b of books) for (const part of b.parts) {
+for (const b of books) if (b.started) for (const part of (await get("/api/books?book=" + encodeURIComponent(b.id))).books[0].parts) {
   if (!part.agents) continue;
   const d = await get("/api/part/" + encodeURIComponent(part.id));
   for (const c of d.found) {

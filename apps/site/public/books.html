@@ -54,7 +54,7 @@
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=11"></script>
+<script src="/nav.js?v=12"></script>
 <script src="/ui.js?v=20"></script>
 <script src="/look.js?v=11"></script>
 
@@ -82,6 +82,8 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   var AYAT=["آية واحدة","آيتان","آيات","آية"],ABYAT=["بيت واحد","بيتان","أبيات","بيتاً"];
   var few=function(n,a,b){return n%100>=3&&n%100<=10?a:b;};
   var short=function(t){return String(t||"").replace(/\s*[(:،].*$/,"");};
+  // A label that fits its box in the chart: the title's first words, whole words only.
+  var label=function(t){t=short(t).replace(/\s*=.*$/,"");if(t.length<=26)return t;var w=t.split(" "),o=w.shift();while(w.length&&(o+" "+w[0]).length<=24)o+=" "+w.shift();return o.replace(/ (?:في|عن|من|على|و|بن|ابن|أبي)$/,"")+"…";};
   var split=function(c,b){var x=c[b.id]||[0,b.baseline];return x;};
   var kinds=function(q,p){return '<div class="legend">'+(q?'<span><i style="background:var(--ok)"></i>'+count(q,AYAT)+'</span>':"")+(p?'<span><i style="background:var(--lapis)"></i>'+count(p,ABYAT)+'</span>':"")+(q||p?"":"<span>لا اقتباس معلَّماً بعد</span>")+'</div>';};
   var splitBar=function(q,p,h){var t=q+p||1,a=Math.round(100*q/t);return L.bar([["o",a],["l",100-a]],h||10);};
@@ -101,7 +103,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
       paths.push('<path data-b="'+i+'" d="M610 '+(y+19)+' C420 '+(y+19)+' 330 '+(cp+wp/2)+' 172 '+(cp+wp/2)+'" stroke="var(--lapis)" stroke-opacity=".4" stroke-width="'+wp.toFixed(1)+'" fill="none"/>');
       cq+=wq;cp+=wp;
       var bw=Math.max(14,250*b.baseline/top[0].baseline);
-      rows.push('<a href="/books.html?b='+u+'"><g class="bk" data-b="'+i+'" tabindex="-1"><rect class="lb" x="612" y="'+y+'" width="262" height="28" rx="6" fill="var(--sheet)" stroke="var(--rule)"/><rect x="'+(872-bw).toFixed(1)+'" y="'+(y+23)+'" width="'+bw.toFixed(1)+'" height="3" rx="1.5" fill="var(--gold-line)"/><text x="862" y="'+(y+19)+'" font-size="13" font-family="Noto Kufi Arabic" fill="var(--ink)" style="direction:rtl">'+esc(short(b.title))+'، '+ar(b.baseline)+'</text></g></a>');
+      rows.push('<a href="/books.html?b='+u+'"><g class="bk" data-b="'+i+'" tabindex="-1"><rect class="lb" x="612" y="'+y+'" width="262" height="28" rx="6" fill="var(--sheet)" stroke="var(--rule)"/><rect x="'+(872-bw).toFixed(1)+'" y="'+(y+23)+'" width="'+bw.toFixed(1)+'" height="3" rx="1.5" fill="var(--gold-line)"/><text x="862" y="'+(y+19)+'" font-size="13" font-family="Noto Kufi Arabic" fill="var(--ink)" style="direction:rtl">'+esc(label(b.title))+'، '+ar(b.baseline)+'</text><title>'+esc(b.title)+'</title></g></a>');
     });
     var box=function(y,h,fill,line,name,n){return '<rect x="62" y="'+y+'" width="110" height="'+h+'" rx="12" fill="var('+fill+')" stroke="var('+line+')"/><text x="117" y="'+(y+h/2-2)+'" text-anchor="middle" font-family="Noto Naskh Arabic" font-size="17" fill="var(--ink)">'+name+'</text><text x="117" y="'+(y+h/2+18)+'" text-anchor="middle" font-size="12" fill="var(--ink-2)" font-family="Noto Kufi Arabic">'+ar(n)+'</text>';};
     return '<section class="m-card rv flow" id="flow"><svg viewBox="0 0 900 '+Math.ceil(H)+'" width="100%" role="img" aria-label="أكثر الكتب اقتباساً من القرآن الكريم والدواوين">'+paths.join("")+rows.join("")+
@@ -118,14 +120,18 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
         '<div class="m-gap"></div>'+flow(books,c,tq,tp)+
         '<div class="m-gap"></div><div class="m-row rv" style="justify-content:space-between"><h2 class="m-h2" style="margin:0">كل الكتب</h2><div class="sbox bkfind">'+dhadIcon("search")+'<input id="f" type="search" placeholder="اسم الكتاب أو المؤلف…" aria-label="ابحث في الكتب"></div></div>'+
         '<div class="m-grid3" id="l" style="margin-top:16px"></div>';
-      var draw=function(q){var w=fold(q).trim();
-        document.getElementById("l").innerHTML=books.filter(function(b){return !w||fold(b.title+" "+b.author).indexOf(w)>=0;}).map(function(b,i){
+      // Thousands of cards at once choke a phone: sixty, then sixty more on request.
+      var STEP=60,upto=STEP,box=document.getElementById("l");
+      var draw=function(q){var w=fold(q).trim(),hits=books.filter(function(b){return !w||fold(b.title+" "+b.author).indexOf(w)>=0;});
+        box.innerHTML=hits.slice(0,upto).map(function(b,i){
           var x=split(c,b);
           return '<a class="m-card bkcard rv d'+(1+i%3)+'" href="/books.html?b='+encodeURIComponent(b.id)+'"><b>'+esc(b.title)+'</b><span class="m-muted m-small">'+esc(b.author)+(died(b.id)?"، "+died(b.id):"")+'</span>'+splitBar(x[0],x[1])+kinds(x[0],x[1])+
             '<span class="pg">'+count(b.parts,PARTS)+'، '+ar(Math.round(b.words/1000))+' ألف كلمة، '+(b.done?'تمّ منها '+count(b.done,PARTS):b.started?'بدأ الوكلاء في '+count(b.started,PARTS):'لم يبدأ جزء بعد')+'</span></a>';
         }).join("")||'<p class="empty" style="grid-column:1/-1">لا كتاب بهذا الاسم.</p>';
-        if(window.dhadLook)dhadLook(document.getElementById("l"));};
-      draw("");document.getElementById("f").addEventListener("input",function(e){draw(e.target.value);});
+        if(hits.length>upto){box.insertAdjacentHTML("beforeend",'<p style="grid-column:1/-1;text-align:center;margin:8px 0"><button type="button" class="btn" id="more">اعرض المزيد، بقي '+count(hits.length-upto,["كتاب واحد","كتابان","كتب","كتاباً"])+'</button></p>');
+          document.getElementById("more").addEventListener("click",function(){var at=upto;upto+=STEP;draw(q);var c=box.children[at];if(c)c.focus({preventScroll:true});});}
+        if(window.dhadLook)dhadLook(box);};
+      draw("");document.getElementById("f").addEventListener("input",function(e){upto=STEP;draw(e.target.value);});
       var fl=document.getElementById("flow");
       fl.addEventListener("mouseover",function(e){var g=e.target.closest("[data-b]");fl.classList.toggle("hov",!!g);[].forEach.call(fl.querySelectorAll("path"),function(p){p.classList.toggle("on",!!g&&p.getAttribute("data-b")===g.getAttribute("data-b"));});});
       fl.addEventListener("mouseleave",function(){fl.classList.remove("hov");});

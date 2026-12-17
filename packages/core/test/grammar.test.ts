@@ -58,9 +58,58 @@ const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
 test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
   const v = checkIrab(alf, alfGood());
   assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
-  assert.equal((v as any).checker, "irab-0.2.0");
+  assert.equal((v as any).checker, "irab-0.3.0");
   const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
   assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
   assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);
   assert.match(edit((s) => { s.lines[0].sadr[3].root = "حسن"; }), /نعم وبئس/);
+});
+
+// Reports 8 to 17 (issues #130 to #139): right parses of the Quran the checker used to refuse. One line each, its
+// words as [word, role, case, sign, of], a word with attached parts as a list of those.
+type P = [string, string, string?, string?, number?];
+const parse = (...ws: (P | P[])[]) => {
+  const tok = ([t, role, c, sign, of]: P) => ({ t, role, ...(c?.startsWith("مبني") ? { case: "مبني", ...(c.includes(" ") ? { place: c.split(" ")[1] } : {}) } : c ? { case: c } : {}), ...(sign ? { sign } : {}), ...(of !== undefined ? { of } : {}) });
+  const words = ws.map((w) => { const ps = (Array.isArray(w[0]) ? w : [w]) as P[]; return { w: ps.map((p) => p[0]).join(""), parts: ps.map(tok) }; });
+  return checkIrab({ id: "irab/x/q", section: "irab", lines: [{ n: 1, sadr: words.map((w) => w.w).join(" "), ajuz: "" }] }, { task: "irab/x/q", lines: [{ n: 1, sadr: words, ajuz: [] }] } as any) as any;
+};
+const ok = (...ws: (P | P[])[]) => { const v = parse(...ws); assert.equal(v.verdict, "ACCEPTED", v.reason); };
+const no = (re: RegExp, ...ws: (P | P[])[]) => { const v = parse(...ws); assert.equal(v.verdict, "REJECTED"); assert.match(v.reason, re); };
+
+test("i'rab: a sign on a letter the writing drops is مقدرة", () => {
+  ok(["فَحَقَّ", "فعل ماض", "مبني"], ["وَعِيدِ", "فاعل", "رفع", "مقدرة", 0]);
+  ok(["لَّمَّا", "حرف جزم"], ["يَذُوقُوا", "فعل مضارع", "جزم", "حذف النون", 0], ["عَذَابِ", "مفعول به", "نصب", "مقدرة", 1]);
+  ok(["يَا", "حرف نداء"], ["عِبَادِ", "منادى", "نصب", "مقدرة", 0]);
+  ok(["يَأْتِ", "فعل مضارع", "رفع", "مقدرة"]);
+  ok(["يَدْعُ", "فعل مضارع", "رفع", "مقدرة"], ["الدَّاعِ", "فاعل", "رفع", "مقدرة", 0]);
+  ok(["هَادٍ", "مبتدأ", "رفع", "مقدرة"]);
+  // Not for a word whose last letter is written, a noun completed by another, or an ordinary verb.
+  no(/does not show a مقدرة/, ["كِتَابُ", "مبتدأ", "رفع", "مقدرة"]);
+  no(/does not show a مقدرة/, ["كِتَابِ", "مبتدأ", "رفع", "مقدرة"], ["اللَّهِ", "مضاف إليه", "خفض", "كسرة", 0]);
+  no(/does not show a مقدرة/, ["كِتَابٍ", "مبتدأ", "رفع", "مقدرة"]);
+  no(/does not show a مقدرة/, ["الْكِتَابِ", "مبتدأ", "رفع", "مقدرة"]);
+  no(/does not show a مقدرة/, ["يَكْتُبُ", "فعل مضارع", "رفع", "مقدرة"]);
+});
+
+test("i'rab: واو الجماعة before a pronoun, a call without its particle, what follows a built منادى", () => {
+  ok(["لَن", "حرف نصب"], [["يَتَمَنَّوْ", "فعل مضارع", "نصب", "حذف النون", 0], ["هُ", "مفعول به", "مبني نصب", undefined, 1]]);
+  no(/does not show a حذف النون/, ["لَن", "حرف نصب"], ["يَدْعُوَ", "فعل مضارع", "نصب", "حذف النون", 0]);
+  ok([["رَبَّ", "منادى", "نصب", "فتحة"], ["نَا", "مضاف إليه", "مبني خفض", undefined, 0]]);
+  no(/a منادى needs "of"/, ["يَا", "حرف نداء"], ["رَبَّ", "منادى", "نصب", "فتحة"]);
+  ok(["يَا", "حرف نداء"], [["أَيُّ", "منادى", "مبني نصب", undefined, 0], ["هَا", "حرف"]], ["النَّبِيُّ", "بدل", "رفع", "ضمة", 1]);
+  no(/takes the case/, ["جَاءَ", "فعل ماض", "مبني"], ["هَٰذَا", "فاعل", "مبني رفع", undefined, 0], ["النَّبِيَّ", "بدل", "نصب", "فتحة", 1]);
+});
+
+test("i'rab: an extra preposition leaves its noun its own role, with مقدرة", () => {
+  ok(["كَفَىٰ", "فعل ماض", "مبني"], [["بِ", "حرف جر زائد"], ["اللَّهِ", "فاعل", "رفع", "مقدرة", 0]]);
+  no(/sign is مقدرة, not ضمة/, ["كَفَىٰ", "فعل ماض", "مبني"], [["بِ", "حرف جر زائد"], ["اللَّهِ", "فاعل", "رفع", "ضمة", 0]]);
+  no(/give the preposition the role حرف جر زائد/, ["كَفَىٰ", "فعل ماض", "مبني"], [["بِ", "حرف جر"], ["اللَّهِ", "فاعل", "رفع", "ضمة", 0]]);
+  no(/not one of the book's حرف جر زائد/, ["فِي", "حرف جر زائد"]);
+});
+
+test("i'rab: a participle or a masdar takes what its verb takes", () => {
+  ok(["مَّجْمُوعٌ", "خبر", "رفع", "ضمة"], ["النَّاسُ", "نائب فاعل", "رفع", "ضمة", 0]);
+  ok([["مَقْتُ", "مبتدأ", "رفع", "ضمة"], ["كُمْ", "مضاف إليه", "مبني خفض", undefined, 0]], ["أَنفُسَ", "مفعول به", "نصب", "فتحة", 0]);
+  no(/a نائب فاعل depends on/, ["يَوْمٌ", "خبر", "رفع", "ضمة"], ["النَّاسُ", "نائب فاعل", "رفع", "ضمة", 0]);
+  no(/a مفعول به depends on/, ["الْبَيْتُ", "مبتدأ", "رفع", "ضمة"], ["زَيْدًا", "مفعول به", "نصب", "فتحة", 0]);
 });

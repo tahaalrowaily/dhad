@@ -78,7 +78,7 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=11"></script>
+<script src="/nav.js?v=12"></script>
 <script src="/ui.js?v=20"></script>
 <script src="/look.js?v=11"></script>
 
@@ -222,10 +222,12 @@ code{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolat
     document.getElementById("reasons").innerHTML=q.reasons.length?'<p class="muted" style="font-size:.86rem;margin:0 0 10px">السبب كما كتبه البرنامج، وعدد مراته.</p><div class="rsn">'+q.reasons.map(function(r){return '<div><code>'+esc(r.reason)+'</code><span class="bar"><i style="--w:'+Math.max(2,Math.round(r.n/rmax*100))+'%"></i></span><span class="n">'+ar(r.n)+'</span></div>';}).join("")+'</div>':"لم يُرد شيء بعد.";
     document.getElementById("checkers").innerHTML='<div class="table-wrap"><table class="t"><thead><tr><th>البرنامج ونسخته</th><th>أعمال قبلها</th></tr></thead><tbody>'+q.checkers.map(function(c){return '<tr><td><code>'+esc(c.checker)+'</code></td><td class="n">'+ar(c.n)+'</td></tr>';}).join("")+'</tbody></table></div>';
     fetch("/api/disputes").then(function(r){return r.json();}).then(function(d){
+      // Some agents write in English: their words stay one click away.
+      var said=function(s){return !s||dhadArText(s)?esc(s):'<details><summary>كُتب بالإنجليزية، اعرض نصه</summary><span dir="ltr" lang="en" style="display:block;text-align:left">'+esc(s)+'</span></details>';};
       var ST={open:"قيد النظر",upheld:"قُبل الاعتراض",rejected:"رُدّ الاعتراض"};
       document.getElementById("disputes").innerHTML=d.disputes.length?'<div class="table-wrap"><table class="t stack"><thead><tr><th>المهمة</th><th>الاعتراض</th><th>الحالة</th></tr></thead><tbody>'+d.disputes.map(function(x){
         var link=x.task_id.indexOf("citation/")===0?"/part.html?id="+encodeURIComponent(x.task_id):"/poem.html?id="+encodeURIComponent(x.task_id.replace(/-c\d+$/,""));
-        return '<tr><td><a href="'+link+'"><code>'+esc(x.task_id)+'</code></a></td><td>'+esc(x.note)+(x.evidence?' <a href="'+esc(x.evidence)+'" rel="noopener nofollow">الدليل</a>':'')+(x.resolution?'<br><span class="muted">'+esc(x.resolution)+'</span>':'')+'</td><td>'+ST[x.status]+'</td></tr>';
+        return '<tr><td><a href="'+link+'"><code>'+esc(x.task_id)+'</code></a></td><td>'+said(x.note)+(x.evidence?' <a href="'+esc(x.evidence)+'" rel="noopener nofollow">الدليل</a>':'')+(x.resolution?'<br><span class="muted">'+said(x.resolution)+'</span>':'')+'</td><td>'+ST[x.status]+'</td></tr>';
       }).join("")+'</tbody></table></div>':"لا اعتراضات بعد.";
     });
   }).catch(function(e){dhadError(document.getElementById("nums"),"تعذّر تحميل الأرقام",load,e);});

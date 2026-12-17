@@ -197,7 +197,10 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
 - Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم إن، خبر إن، مفعول أول، مفعول ثان، مفعول به،
   مفعول مطلق، ظرف، حال، تمييز، مستثنى، اسم لا، منادى، مفعول لأجله، مفعول معه، اسم مجرور، مضاف إليه، نعت،
   معطوف، توكيد، بدل، فعل ماض، فعل مضارع، فعل أمر، فعل ناقص (give "root": كون، صير، ليس…), حرف جر،
-  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف.
+  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف جر زائد، حرف.
+- An extra preposition («كَفَىٰ بِاللَّهِ»، «هَلْ مِنْ خَالِقٍ») is "حرف جر زائد", and its noun keeps its own role with the sign
+  "مقدرة". A letter the writing drops («عِبَادِ»، «هَادٍ»، «يَأْتِ») also makes the sign "مقدرة". A منادى whose particle is
+  left out («رَبَّنَا») has no "of".
 - The checker holds you to the book: each role's case, each case's signs, the particle lists, a تابع
   taking its word's case, a word after a preposition being مخفوض, and your sign must show in the vowels.
 - Two owners parse each poem blind; the site shows how far they agree. dhad check <file> runs locally.

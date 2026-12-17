@@ -46,7 +46,7 @@ async function sha256(s: string): Promise<string> {
 
 /** The GitHub handle behind a bearer token, cached for a day as a hash. */
 /** Every table that names an owner, so a renamed account carries its whole record with it. */
-const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"]];
+const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"], ["checker_reports", "owner"]];
 
 /**
  * The record for a GitHub account: found by its numeric id (the login can change). A renamed account
@@ -68,9 +68,11 @@ async function ownerFor(env: Env, login: string, ghId: number): Promise<string> 
   // Renamed on GitHub: move the record to the new login (or a suffixed one if that login is taken).
   const to = byName ? `${login}-${ghId}` : login, from = byId.handle;
   if (to === from) return from;
+  // email_key is unique (as gh_id is): it leaves the old row before the new one takes it.
+  const key = (await env.DB.prepare("SELECT email_key FROM owners WHERE handle = ?").bind(from).first<{ email_key: string | null }>())?.email_key ?? null;
   await env.DB.batch([
-    env.DB.prepare("UPDATE owners SET gh_id = NULL WHERE handle = ?").bind(from),
-    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id, email, email_checked_at, email_key, email_off, weekly_sent_at) SELECT ?, created_at, points, accepted, tier, ?, email, email_checked_at, email_key, email_off, weekly_sent_at FROM owners WHERE handle = ?").bind(to, ghId, from),
+    env.DB.prepare("UPDATE owners SET gh_id = NULL, email_key = NULL WHERE handle = ?").bind(from),
+    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id, email, email_checked_at, email_key, email_off, weekly_sent_at) SELECT ?, created_at, points, accepted, tier, ?, email, email_checked_at, ?, email_off, weekly_sent_at FROM owners WHERE handle = ?").bind(to, ghId, key, from),
     ...OWNER_COLUMNS.map(([t, c]) => env.DB.prepare(`UPDATE ${t} SET ${c} = ? WHERE ${c} = ?`).bind(to, from)),
     env.DB.prepare("DELETE FROM owners WHERE handle = ?").bind(from),
   ]);
@@ -113,7 +115,13 @@ async function packBytes(env: Env, id: number): Promise<Uint8Array> {
     const key = new Request(url);
     const hit = cache ? await cache.match(key) : undefined;
     if (hit) return new Uint8Array(await hit.arrayBuffer());
-    const res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    // GitHub turns a busy Worker address away now and then (429, 5xx): wait a little and ask again.
+    let res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    for (let k = 0; k < 3 && (res.status === 429 || res.status >= 500); k++) {
+      await res.body?.cancel();
+      await new Promise((done) => setTimeout(done, Math.min(Number(res.headers.get("retry-after")) * 1000 || 500 * 2 ** k, 4000)));
+      res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    }
     if (!res.ok) throw new Error(`pack ${id}: GitHub answered ${res.status}`);
     const buf = await res.arrayBuffer();
     if (cache) await cache.put(key, new Response(buf, { headers: { "cache-control": "public, max-age=31536000, immutable" } }));
@@ -1251,6 +1259,9 @@ async function textIssues(env: Env) {
   const un = (await env.DB.prepare(`SELECT s.task_id, s.owner, s.created_at, s.result, s.output FROM submissions s
     WHERE s.verdict = 'ACCEPTED' AND (s.task_id LIKE 'meter/%' OR s.task_id LIKE 'verse/%' OR s.task_id LIKE 'evidence/%') AND s.output LIKE '%unscannable%'
     AND s.id = (SELECT MAX(id) FROM submissions WHERE task_id = s.task_id AND verdict = 'ACCEPTED') ORDER BY s.task_id`).all<any>()).results;
+  // The texts come from packs of a release file: a few at a time, so a long list does not wait for one after another.
+  const ids = [...new Set(un.map((r) => r.task_id as string))];
+  for (let k = 0; k < ids.length; k += 8) await Promise.all(ids.slice(k, k + 8).map(taskOf));
   for (const r of un) {
     const task = await taskOf(r.task_id);
     if (!task) continue;
@@ -2677,7 +2688,7 @@ export default {
       if (p === "/api/reports" && req.method === "GET") { const k = url.searchParams.get("kind") ?? "", u = url.searchParams.get("unit") ?? ""; return json(await readerReports(env, k, u), 200, { "cache-control": "public, max-age=120" }); }
       { const ri = /^\/api\/reports\/(\d+)\/image$/.exec(p); if (ri && req.method === "GET") return reportImage(env, Number(ri[1])); }
       if (p === "/api/checker-reports" && req.method === "POST") return reportChecker(req, env);
-      if (p === "/api/text-issues") return json(await textIssues(env), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/text-issues") return edgeCached("text-issues", 300, () => textIssues(env));
       if (p === "/api/narrators") return narratorLookup(env, url);
       if (p === "/api/checker-reports") { const r = await listReports(env, url); return r ? json(r, 200, { "cache-control": "public, max-age=30" }) : bad("No such report.", 404); }
       if (p === "/api/disputes") {
@@ -2705,7 +2716,8 @@ export default {
         const out = await entryDetail(env, decodeURIComponent(de[1]));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown entry.", 404);
       }
-      if (p === "/api/books" && url.searchParams.has("summary") && !url.searchParams.get("book")) return snapshotResponse(env, ctx, "books-summary", 300);
+      // The whole list is 4,700 books of 190,000 parts (26 MB, and it held the database for seconds): always the summary; parts come with ?book=.
+      if (p === "/api/books" && !url.searchParams.get("book")) return snapshotResponse(env, ctx, "books-summary", 300);
       if (p === "/api/books") return json(await listBooks(env, url.searchParams.get("book"), url.searchParams.has("summary")), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.
@@ -2738,7 +2750,7 @@ export default {
           const { tasks, quotes } = JSON.parse(await snapshotValue(env, ctx, "stats"));
           const live = await env.DB.prepare(`SELECT
               (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
-              (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
+              (SELECT COUNT(DISTINCT task_id) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
               (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week`).first();
           return { tasks, quotes, ...live };
         });

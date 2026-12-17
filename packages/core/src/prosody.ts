@@ -45,6 +45,24 @@ function anaAlif(cs: Cluster[], i: number) {
   return cs[i - 2].wordStart || (i >= 3 && cs[i - 3].wordStart && !cs[i - 2].wordStart && "وف".includes(cs[i - 3].ch));
 }
 
+/** The waw of «أولي، أولو، أولئك، أولاء، أولات» is written only: the word is read «أُلِي» (also after a one-letter prefix). */
+function oluWaw(cs: Cluster[], i: number) {
+  const hamza = cs[i - 1], lam = cs[i + 1], after = cs[i + 2];
+  if (!hamza || hamza.ch !== "أ" || vowelOf(hamza) !== "u" || !lam || lam.ch !== LAM || lam.wordStart || lam.marks.includes(SHADDA) || !after || after.wordStart) return false;
+  if (!(hamza.wordStart || (i >= 2 && cs[i - 2].wordStart && "وفبلكي".includes(cs[i - 2].ch)))) return false;
+  const v = vowelOf(lam);
+  if (v === "i") return after.ch === YA && after.wordEnd && after.marks === "";
+  if (v === "u") return after.ch === WAW && after.wordEnd;
+  return v === "a" && (after.ch === "ئ" || (after.ch === ALIF && !!cs[i + 3] && !cs[i + 3].wordStart && "ءئت".includes(cs[i + 3].ch)));
+}
+
+/**
+ * After و ف ب ك an alif and lam open the article («وَالدَّارُ») unless the lam has its own short vowel: «وَالِدٌ»،
+ * «بَالِغٌ» are one word. A lam with a kasra before another wasl is still the article («وَالِٱسْمُ»).
+ */
+const articleLam = (lam: Cluster, after: Cluster | undefined) =>
+  vowelOf(lam) === null || lam.marks.includes(SHADDA) || (vowelOf(lam) === "i" && (after?.ch === ALIF || after?.ch === ALIF_WASLA));
+
 export function clusters(text: string): Cluster[] {
   const out: Cluster[] = [];
   let boundary = true;
@@ -110,7 +128,7 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
     // Hamzat al-wasl: ٱ, or a bare alif opening a word before lam (the article).
     // The article may follow a one-letter prefix in the same word: وال، فال، بال، كال.
     const opensWord = c.wordStart || (prev !== undefined && prev.wordStart && "وفبك".includes(prev.ch));
-    const isWasl = c.ch === ALIF_WASLA || (c.ch === ALIF && bare && opensWord && next?.ch === LAM && !next.wordStart);
+    const isWasl = c.ch === ALIF_WASLA || (c.ch === ALIF && bare && opensWord && next?.ch === LAM && !next.wordStart && (c.wordStart || articleLam(next, cs[i + 2])));
     if (isWasl) {
       waslAt = i;
       if (i === 0) push("1", "v"); // at the opening of a hemistich it is pronounced
@@ -152,6 +170,7 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
 
     // Unmarked waw or ya: a long vowel after the matching short vowel.
     if ((c.ch === WAW || c.ch === YA) && bare) {
+      if (c.ch === WAW && oluWaw(cs, i)) continue;
       const v = vowelOf(prev);
       if (prev && !c.wordStart && ((c.ch === WAW && v === "u") || (c.ch === YA && v === "i")) && !hasTanween(prev)) {
         push("0", "l");

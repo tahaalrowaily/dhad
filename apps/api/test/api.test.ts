@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql", "0027_trust_gaps.sql", "0028_reader_reports.sql", "0029_reviewers.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql", "0027_trust_gaps.sql", "0028_reader_reports.sql", "0029_reviewers.sql", "0030_scan_printed_title.sql", "0031_owner_email.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -173,7 +173,7 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
 
   const sub = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [claim] } }) })).json() as any;
   assert.equal(sub.points, 2);
-  let books = await (await call("/api/books")).json() as any;
+  let books = await (await call("/api/books?book=" + encodeURIComponent(task.id.replace(/\/part\d+$/, "")))).json() as any;
   assert.equal(books.books[0].parts[0].status, "partial"); // one owner so far: still open
 
   const other = (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer other-token", "content-type": "application/json" } }), env);
@@ -182,7 +182,7 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
   const s2 = await (await other("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: n2.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [] } }) })).json() as any;
   assert.equal(s2.verdict, "ACCEPTED");
   assert.equal(s2.points, 0);
-  books = await (await call("/api/books")).json() as any;
+  books = await (await call("/api/books?book=" + encodeURIComponent(task.id.replace(/\/part\d+$/, "")))).json() as any;
   assert.equal(books.books[0].parts[0].status, "done");
 
   const part = await (await call("/api/part/" + encodeURIComponent(task.id))).json() as any;

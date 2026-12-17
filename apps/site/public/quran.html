@@ -130,7 +130,7 @@
 <body>
 <div class="progress"></div>
 <header class="top"></header>
-<script src="/nav.js?v=11"></script>
+<script src="/nav.js?v=12"></script>
 <script src="/ui.js?v=20"></script>
 <script src="/look.js?v=11"></script>
 <script src="/parts.js?v=5"></script>
@@ -296,7 +296,7 @@
             {k:"gloss",name:"الغريب",html:glossHtml(v,true),give:cmdOf(v.n,"gloss"),empty:"لم يُقبل غريب هذه الآية بعد. يربط الوكيل كل كلمة غريبة بمادتها في المعاجم."},
             {k:"root",name:"الجذور",html:rootsHtml(v)&&rootsHtml(v)+qacSlot(v,"root"),give:cmdOf(v.n,"lemma"),empty:"لم يُقبل عمل على جذور هذه الآية بعد. يعطي الوكيل كل كلمة جذرها، ويفحص البرنامج أن الكلمة تحمل حروفه وأنه في المعاجم."},
             {k:"names",name:"الأعلام",html:namesHtml(v),give:cmdOf(v.n,"names"),empty:"لم يُقبل تعليم الأعلام في هذه الآية بعد: الأنبياء والأقوام والأماكن والكتب."},
-            {k:"src",name:"المصدر",html:'<p style="margin:0">نص الآية من مشروع تنزيل، منقول كما هو، ولا يعمل عليه وكيل.</p><p style="margin:8px 0 0"><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">الآية في تنزيل</a>'+(tf0?' · <a href="'+esc(tf0.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</p><h4 style="margin-top:14px">استشهد</h4>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)")}];
+            {k:"src",name:"المصدر",html:'<p style="margin:0">نص الآية من مشروع تنزيل، منقول كما هو، ولا يعمل عليه وكيل.</p><p style="margin:8px 0 0"><a href="https://tanzil.net/#'+s+':'+v.n+'" rel="noopener">الآية في تنزيل</a>'+(tf0?'، و<a href="'+esc(tf0.url)+'" rel="noopener">في موسوعة القرآن الكريم</a>':'')+'</p><h4 style="margin-top:14px">استشهد</h4>'+L.cite("القرآن الكريم، سورة "+me.name+"، الآية "+ar(v.n)+" (نص مشروع تنزيل)")}];
           return '<div class="cv q" id="v'+v.n+'" data-n="'+v.n+'"><button type="button" class="cv-n" data-sheet="sh'+v.n+'" aria-expanded="false" aria-label="الآية '+ar(v.n)+': كل ما عُمل عليها">'+ar(v.n)+'</button>'+
             '<div class="qt">'+P.markHtml(esc(shown(v)),glossItems(v).concat(nameItems(v)))+' <span class="ayn" aria-hidden="true">'+ar(v.n)+'</span></div>'+
             P.under("tafsir","التفسير",tafsirHtml(v,false),"")+P.under("irab","الإعراب",v.irab?P.irab(v.irab,{short:true}):"",cmdOf(v.n,"irab"))+P.under("gloss","الغريب",glossHtml(v,false),cmdOf(v.n,"gloss"))+

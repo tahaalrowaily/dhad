@@ -1259,6 +1259,9 @@ async function textIssues(env: Env) {
   const un = (await env.DB.prepare(`SELECT s.task_id, s.owner, s.created_at, s.result, s.output FROM submissions s
     WHERE s.verdict = 'ACCEPTED' AND (s.task_id LIKE 'meter/%' OR s.task_id LIKE 'verse/%' OR s.task_id LIKE 'evidence/%') AND s.output LIKE '%unscannable%'
     AND s.id = (SELECT MAX(id) FROM submissions WHERE task_id = s.task_id AND verdict = 'ACCEPTED') ORDER BY s.task_id`).all<any>()).results;
+  // The texts come from packs of a release file: a few at a time, so a long list does not wait for one after another.
+  const ids = [...new Set(un.map((r) => r.task_id as string))];
+  for (let k = 0; k < ids.length; k += 8) await Promise.all(ids.slice(k, k + 8).map(taskOf));
   for (const r of un) {
     const task = await taskOf(r.task_id);
     if (!task) continue;
@@ -2685,7 +2688,7 @@ export default {
       if (p === "/api/reports" && req.method === "GET") { const k = url.searchParams.get("kind") ?? "", u = url.searchParams.get("unit") ?? ""; return json(await readerReports(env, k, u), 200, { "cache-control": "public, max-age=120" }); }
       { const ri = /^\/api\/reports\/(\d+)\/image$/.exec(p); if (ri && req.method === "GET") return reportImage(env, Number(ri[1])); }
       if (p === "/api/checker-reports" && req.method === "POST") return reportChecker(req, env);
-      if (p === "/api/text-issues") return json(await textIssues(env), 200, { "cache-control": "public, max-age=300" });
+      if (p === "/api/text-issues") return edgeCached("text-issues", 300, () => textIssues(env));
       if (p === "/api/narrators") return narratorLookup(env, url);
       if (p === "/api/checker-reports") { const r = await listReports(env, url); return r ? json(r, 200, { "cache-control": "public, max-age=30" }) : bad("No such report.", 404); }
       if (p === "/api/disputes") {
@@ -2713,7 +2716,8 @@ export default {
         const out = await entryDetail(env, decodeURIComponent(de[1]));
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("Unknown entry.", 404);
       }
-      if (p === "/api/books" && url.searchParams.has("summary") && !url.searchParams.get("book")) return snapshotResponse(env, ctx, "books-summary", 300);
+      // The whole list is 4,700 books of 190,000 parts (26 MB, and it held the database for seconds): always the summary; parts come with ?book=.
+      if (p === "/api/books" && !url.searchParams.get("book")) return snapshotResponse(env, ctx, "books-summary", 300);
       if (p === "/api/books") return json(await listBooks(env, url.searchParams.get("book"), url.searchParams.has("summary")), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.

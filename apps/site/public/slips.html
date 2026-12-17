@@ -64,7 +64,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=11"></script>
+<script src="/nav.js?v=12"></script>
 <script src="/ui.js?v=20"></script>
 <script src="/look.js?v=11"></script>
 
@@ -140,7 +140,7 @@ td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
       b.classList.toggle("none",!n);
     });
   }
-  Promise.all([fetch("/api/books").then(function(r){return r.json();}),slips(0,[])]).then(function(res){
+  Promise.all([fetch("/api/books?summary").then(function(r){return r.json();}),slips(0,[])]).then(function(res){
     (res[0].books||[]).forEach(function(b){titles[b.id]={title:b.title,author:b.author};});
     all=res[1].sort(function(a,b){return a.task_id.localeCompare(b.task_id)||a.start-b.start;});
     counts();draw();

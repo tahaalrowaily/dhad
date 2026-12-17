@@ -67,7 +67,7 @@ a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
 </head>
 <body>
 <header class="top"></header>
-<script src="/nav.js?v=11"></script>
+<script src="/nav.js?v=12"></script>
 <script src="/ui.js?v=20"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/look.js?v=11"></script>
@@ -102,7 +102,7 @@ a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
   // A newspaper's issue is its own scanned item (tools/scan-papers.ts): its number ends the id, its year is a span («1916-1917»).
   function issueOf(id){var m=/^sim_.*_(\d+)$/.exec(id||"");return m?Number(m[1]):0;}
   function years(y){return ar(String(y).replace("-","–"));}
-  function edOf(id,y){var n=issueOf(id);return n?"العدد "+ar(n)+(y?"، "+years(y):""):y?"طبعة "+ar(y):"";}
+  function edOf(id,y){var n=issueOf(id);return n?"العدد "+ar(n)+(y?"، "+years(y):""):y?(isBonn(id)?"طُبع سنة ":"طبعة ")+ar(y):"";}
   var item=new URLSearchParams(location.search).get("item");
   function sep(n){return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
   if(!id&&item){
@@ -138,7 +138,7 @@ a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
           var pct=Math.round(100*it.done/Math.max(1,it.pages)),vols=it.volumes||[{id:it.id,pages:it.pages}],many=vols.length>1,paper=!!issueOf(it.id);
           if(paper)vols=vols.slice().sort(function(a,b){return issueOf(a.id)-issueOf(b.id);});
           // A book in several volumes is one entry: its volumes are links under it (archive.org does not say their order).
-          var who=esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?(paper?'أعداد '+years(it.year)+(it.press?'، '+esc(it.press):''):(/^MS-/.test(it.id)?'مخطوطة نُسخت ':'طبعة ')+ar(it.year)):'')+(it.press&&!it.year?(it.author?"، ":"")+esc(it.press):""),bar=L.bar([["o",Math.max(it.done?1:0,pct)]],6),pg='<span class="pg">'+(many?(paper?issues:volumes)(vols.length)+'، ':'')+pages(it.pages)+(it.done?'، تمّ '+ar(it.done):'')+'</span>';
+          var who=esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?(paper?'أعداد '+years(it.year)+(it.press?'، '+esc(it.press):''):(/^MS-/.test(it.id)?'مخطوطة نُسخت ':isBonn(it.id)?'طُبع سنة ':'طبعة ')+ar(it.year)):'')+(it.press&&!it.year?(it.author?"، ":"")+esc(it.press):""),bar=L.bar([["o",Math.max(it.done?1:0,pct)]],6),pg='<span class="pg">'+(many?(paper?issues:volumes)(vols.length)+'، ':'')+pages(it.pages)+(it.done?'، تمّ '+ar(it.done):'')+'</span>';
           // A book in several volumes is one entry: its volumes are links under it (archive.org does not say their order).
           // A newspaper's issues by number, folded away when there are many.
           var chips='<div class="vols">'+vols.map(function(v,i){return '<a class="chip" href="/scan.html?item='+encodeURIComponent(v.id)+'">'+(paper?'العدد '+ar(issueOf(v.id)):'المجلد '+ar(i+1)+' <span class="n">'+ar(v.pages)+'</span>')+'</a>';}).join("")+'</div>';

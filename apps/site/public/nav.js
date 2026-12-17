@@ -9,19 +9,32 @@
   if (mq) { if (mq.addEventListener) mq.addEventListener("change", dhadMode); else if (mq.addListener) mq.addListener(dhadMode); }
 })();
 
+// A busy database answers 503 for a few seconds: every page's read of /api/ asks again before it gives up.
+(function () {
+  var real = window.fetch;
+  window.fetch = function (url, opts) {
+    var left = typeof url === "string" && url.indexOf("/api/") === 0 && !(opts && opts.method && opts.method !== "GET") ? 4 : 0;
+    var go = function () {
+      return real.call(window, url, opts).then(function (r) {
+        if (r.status !== 503 || !left--) return r;
+        return new Promise(function (ok) { setTimeout(ok, 3000); }).then(go);
+      });
+    };
+    return go();
+  };
+})();
+
 // A page's data, fast: the answer this browser saw last is shown at once, then the fresh one replaces it.
-// A busy database (503) is asked again a few seconds later. opts.once: show the stored answer only, and keep
+// opts.once: show the stored answer only, and keep
 // the fresh one for next time (for parts that animate). Answers over 300 kB are not stored.
 window.dhadGet = function (url, onData, onFail, opts) {
-  var key = "dhad:" + url, shown = false, tries = 0;
+  var key = "dhad:" + url, shown = false;
   try { var c = localStorage.getItem(key); if (c) { onData(JSON.parse(c), true); shown = true; } } catch (e) {}
-  (function go() {
+  (function () {
     fetch(url).then(function (r) {
-      if (r.status === 503 && tries++ < 4) { setTimeout(go, 3000); return null; }
       if (!r.ok) throw r.status;
       return r.text();
     }).then(function (t) {
-      if (t == null) return;
       try { if (t.length < 300000) localStorage.setItem(key, t); } catch (e) {}
       if (!(opts && opts.once && shown)) onData(JSON.parse(t), false);
     }).catch(function (e) { if (!shown && onFail) onFail(e); });

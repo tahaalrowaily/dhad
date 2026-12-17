@@ -173,7 +173,7 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
 
   const sub = await (await call("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: next.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [claim] } }) })).json() as any;
   assert.equal(sub.points, 2);
-  let books = await (await call("/api/books")).json() as any;
+  let books = await (await call("/api/books?book=" + encodeURIComponent(task.id.replace(/\/part\d+$/, "")))).json() as any;
   assert.equal(books.books[0].parts[0].status, "partial"); // one owner so far: still open
 
   const other = (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer other-token", "content-type": "application/json" } }), env);
@@ -182,7 +182,7 @@ test("a citation part: baseline found, a near match scores 2, and two owners clo
   const s2 = await (await other("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: n2.lease.id, agent: "t", model: "t", result: { task: task.id, claims: [] } }) })).json() as any;
   assert.equal(s2.verdict, "ACCEPTED");
   assert.equal(s2.points, 0);
-  books = await (await call("/api/books")).json() as any;
+  books = await (await call("/api/books?book=" + encodeURIComponent(task.id.replace(/\/part\d+$/, "")))).json() as any;
   assert.equal(books.books[0].parts[0].status, "done");
 
   const part = await (await call("/api/part/" + encodeURIComponent(task.id))).json() as any;

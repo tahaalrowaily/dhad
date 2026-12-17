@@ -86,7 +86,7 @@
 <body>
 <div class="progress"></div>
 <header class="top"></header>
-<script src="/nav.js?v=11"></script>
+<script src="/nav.js?v=12"></script>
 <script src="/pager.js?v=6"></script>
 <script src="/ui.js?v=20"></script>
 <script src="/look.js?v=11"></script>
@@ -226,7 +226,7 @@
       if(!bb)return;var f=beatsFor(l);
       if(!f){bl.textContent="البيت "+ar(l.n)+": لم يُقطَّع بعد";bn.textContent="";bb.innerHTML="";return;}
       bl.textContent="وزن البيت "+ar(l.n)+(d.meter_ar?"، من "+d.meter_ar:"");
-      bn.textContent=(l.sadr_feet||"")+"  ·  "+(l.ajuz_feet||"");
+      bn.textContent=[l.sadr_feet,l.ajuz_feet].filter(Boolean).join("، ثم ");
       bb.removeAttribute("data-drawn");bb.dataset.feet=JSON.stringify(f);delete bb.dataset.drawn;dhadLook(bb.parentNode);
     }
     if(firstB)pick(firstB);

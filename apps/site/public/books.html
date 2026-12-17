@@ -83,7 +83,7 @@ if(!window.dhadGet)window.dhadGet=function(u,ok,fail){fetch(u).then(function(r){
   var few=function(n,a,b){return n%100>=3&&n%100<=10?a:b;};
   var short=function(t){return String(t||"").replace(/\s*[(:،].*$/,"");};
   // A label that fits its box in the chart: the title's first words, whole words only.
-  var label=function(t){t=short(t).replace(/\s*=.*$/,"");if(t.length<=22)return t;var w=t.split(" "),o=w.shift();while(w.length&&(o+" "+w[0]).length<=20)o+=" "+w.shift();return o.replace(/ (?:في|عن|من|على|و|بن|ابن|أبي)$/,"")+"…";};
+  var label=function(t){t=short(t).replace(/\s*=.*$/,"");if(t.length<=26)return t;var w=t.split(" "),o=w.shift();while(w.length&&(o+" "+w[0]).length<=24)o+=" "+w.shift();return o.replace(/ (?:في|عن|من|على|و|بن|ابن|أبي)$/,"")+"…";};
   var split=function(c,b){var x=c[b.id]||[0,b.baseline];return x;};
   var kinds=function(q,p){return '<div class="legend">'+(q?'<span><i style="background:var(--ok)"></i>'+count(q,AYAT)+'</span>':"")+(p?'<span><i style="background:var(--lapis)"></i>'+count(p,ABYAT)+'</span>':"")+(q||p?"":"<span>لا اقتباس معلَّماً بعد</span>")+'</div>';};
   var splitBar=function(q,p,h){var t=q+p||1,a=Math.round(100*q/t);return L.bar([["o",a],["l",100-a]],h||10);};

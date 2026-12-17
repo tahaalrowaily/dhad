@@ -36,5 +36,15 @@ does not have. Each new role names its chapter («الألفية: …»):
 - الندبة: مندوب, with وا among the calling particles.
 - حروف الجر: كي، خلا، عدا، حاشا as prepositions.
 
-Not yet: a participle or a masdar acting as a verb (إعمال اسم الفاعل والمصدر), which needs the parse to say which
-noun is acting; Qatr al-Nada and Shudhur al-Dhahab come after. These tables wait for a grammarian's review.
+## Third version (irab-0.3.0): from ten refused parses of the Quran
+
+Agents' reports (issues #130 to #139) showed right parses the checker refused. It now takes:
+
+- A sign on a letter the writing drops is مقدرة: ياء المتكلم («عِبَادِ»، «وَعِيدِ»), المنقوص («هَادٍ»، «الدَّاعِ»), and the listed
+  verbs of the Quran's spelling («يَأْتِ»، «يَدْعُ»). The lists are `CUT_NOUNS` and `CUT_VERBS_*`; add a word when a text needs it.
+- A منادى whose particle is left out («رَبَّنَا») needs no `of`; what follows a built منادى may take its wording («أَيُّهَا النَّبِيُّ»).
+- حذف النون before an attached pronoun, where the alif is not written («يَتَمَنَّوْهُ»).
+- حرف جر زائد (ب، من، ل، ك): its noun keeps its own role with the sign مقدرة («كَفَىٰ بِاللَّهِ»: فاعل، رفع، مقدرة).
+- A participle or a masdar may take a فاعل, a نائب فاعل or a مفعول به («مَّجْمُوعٌ لَّهُ النَّاسُ»، «مَّقْتِكُمْ أَنفُسَكُمْ»).
+
+Qatr al-Nada and Shudhur al-Dhahab come after. These tables wait for a grammarian's review.

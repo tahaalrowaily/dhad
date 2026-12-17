@@ -46,7 +46,7 @@ async function sha256(s: string): Promise<string> {
 
 /** The GitHub handle behind a bearer token, cached for a day as a hash. */
 /** Every table that names an owner, so a renamed account carries its whole record with it. */
-const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"]];
+const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"], ["checker_reports", "owner"]];
 
 /**
  * The record for a GitHub account: found by its numeric id (the login can change). A renamed account
@@ -68,9 +68,11 @@ async function ownerFor(env: Env, login: string, ghId: number): Promise<string> 
   // Renamed on GitHub: move the record to the new login (or a suffixed one if that login is taken).
   const to = byName ? `${login}-${ghId}` : login, from = byId.handle;
   if (to === from) return from;
+  // email_key is unique (as gh_id is): it leaves the old row before the new one takes it.
+  const key = (await env.DB.prepare("SELECT email_key FROM owners WHERE handle = ?").bind(from).first<{ email_key: string | null }>())?.email_key ?? null;
   await env.DB.batch([
-    env.DB.prepare("UPDATE owners SET gh_id = NULL WHERE handle = ?").bind(from),
-    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id, email, email_checked_at, email_key, email_off, weekly_sent_at) SELECT ?, created_at, points, accepted, tier, ?, email, email_checked_at, email_key, email_off, weekly_sent_at FROM owners WHERE handle = ?").bind(to, ghId, from),
+    env.DB.prepare("UPDATE owners SET gh_id = NULL, email_key = NULL WHERE handle = ?").bind(from),
+    env.DB.prepare("INSERT INTO owners (handle, created_at, points, accepted, tier, gh_id, email, email_checked_at, email_key, email_off, weekly_sent_at) SELECT ?, created_at, points, accepted, tier, ?, email, email_checked_at, ?, email_off, weekly_sent_at FROM owners WHERE handle = ?").bind(to, ghId, key, from),
     ...OWNER_COLUMNS.map(([t, c]) => env.DB.prepare(`UPDATE ${t} SET ${c} = ? WHERE ${c} = ?`).bind(to, from)),
     env.DB.prepare("DELETE FROM owners WHERE handle = ?").bind(from),
   ]);
@@ -113,7 +115,13 @@ async function packBytes(env: Env, id: number): Promise<Uint8Array> {
     const key = new Request(url);
     const hit = cache ? await cache.match(key) : undefined;
     if (hit) return new Uint8Array(await hit.arrayBuffer());
-    const res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    // GitHub turns a busy Worker address away now and then (429, 5xx): wait a little and ask again.
+    let res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    for (let k = 0; k < 3 && (res.status === 429 || res.status >= 500); k++) {
+      await res.body?.cancel();
+      await new Promise((done) => setTimeout(done, Math.min(Number(res.headers.get("retry-after")) * 1000 || 500 * 2 ** k, 4000)));
+      res = await fetch(url, { headers: { "user-agent": "dhad-api" } });
+    }
     if (!res.ok) throw new Error(`pack ${id}: GitHub answered ${res.status}`);
     const buf = await res.arrayBuffer();
     if (cache) await cache.put(key, new Response(buf, { headers: { "cache-control": "public, max-age=31536000, immutable" } }));
@@ -2738,7 +2746,7 @@ export default {
           const { tasks, quotes } = JSON.parse(await snapshotValue(env, ctx, "stats"));
           const live = await env.DB.prepare(`SELECT
               (SELECT COUNT(*) FROM leases WHERE active = 1 AND expires_at > datetime('now')) AS active_leases,
-              (SELECT COUNT(*) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
+              (SELECT COUNT(DISTINCT task_id) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-1 day')) AS accepted_day,
               (SELECT COUNT(DISTINCT owner) FROM submissions WHERE verdict = 'ACCEPTED' AND created_at > datetime('now','-7 day')) AS contributors_week`).first();
           return { tasks, quotes, ...live };
         });

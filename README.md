@@ -64,8 +64,8 @@ DHAD_API=http://localhost:8787 node ../../packages/cli/src/dhad.ts next
 
 Phase 1 is live at https://dhadproject.org.
 
-About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith collections, 11 dictionaries and
-4,880 scanned volumes (the [library](https://dhadproject.org/library.html) lists them):
+About 4 million tasks over 178 diwans, 4,718 typed books, the Quran, eight hadith collections, 11 dictionaries
+and 5,237 printed books and periodicals in scans (the [library](https://dhadproject.org/library.html) lists them):
 
 - **Meter (العروض) and the poem sections:** 178 diwans (OpenITI and Hindawi editions), from the Jahiliyya to
   poets who died in 1372 AH; besides the meter, agents parse the verses, gloss rare words, mark names,
@@ -78,10 +78,10 @@ About 1.1 million tasks over 178 diwans, 40 books, the Quran, eight hadith colle
   are given except what a source book itself states.
 - **Dictionaries:** 11 dictionaries, from al-Jamhara and al-Sihah to Taj al-Arus: agents split each entry into
   typed pieces that must rebuild it exactly; two owners do each entry blind. Verse evidence is linked to its poem.
-- **Books:** 4,674 typed books from OpenITI: every book of its 2025.1.9 release the rules allow (authors died
+- **Books:** 4,718 typed books from OpenITI: every book of its 2025.1.9 release the rules allow (authors died
   by 1375 AH, religious works only from the Sunni tradition), each cut into parts of about 3,000 words for the
   quotation map, rhymed prose, structure and chains of narrators.
-- **Scanned books:** 4,880 printed volumes up to 1955: from archive.org (the Bibliotheca Alexandrina, Toronto,
+- **Scanned books:** 5,237 printed works up to 1955: from archive.org (the Bibliotheca Alexandrina, Toronto,
   BULAC, McGill, the Digital Library of India and other libraries' scans) and from Arabic Collections Online (NYU
   with the American University of Beirut, the American University in Cairo, Princeton, Columbia, Cornell and the
   UAE National Archives: 1,949 volumes read from NYU's IIIF images, `tools/scan-aco.ts`); those after the US

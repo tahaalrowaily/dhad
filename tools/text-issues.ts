@@ -15,7 +15,14 @@ import { d1 } from "./d1.ts";
 const SITE = process.env.SITE_URL ?? "https://dhadproject.org";
 const REPO = process.env.GITHUB_REPOSITORY ?? "tahaalrowaily/dhad";
 const get = async (path: string) => {
-  const r = await fetch(SITE + path, { headers: { "user-agent": "dhad-tools" } });
+  let r = await fetch(SITE + path, { headers: { "user-agent": "dhad-tools" } });
+  // A pack of texts may be out of reach for a minute (GitHub's 429): the whole list or none, never a part of it.
+  for (const wait of [15, 45, 90]) {
+    if (r.status !== 429 && r.status < 500) break;
+    console.log(`${path}: ${r.status}, again in ${wait} s`);
+    await new Promise((done) => setTimeout(done, wait * 1000));
+    r = await fetch(SITE + path, { headers: { "user-agent": "dhad-tools" } });
+  }
   if (!r.ok) throw new Error(`${path}: ${r.status} ${await r.text()}`);
   return r.json() as Promise<any>;
 };

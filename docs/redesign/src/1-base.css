@@ -1,0 +1,232 @@
+/* ضاد — direction «المتن والحاشية» (Dec 2026 redesign proposal)
+   Every text is a متن on a clean leaf; everything said about it lives in its حاشية (margin), aligned to the line.
+   Ink black, rubric red (التحمير) for marks and numerals, lapis for what you can press, verdigris for agreement,
+   ochre for disagreement. Amiri for heritage texts (the Bulaq-print look), Amiri Quran for the mushaf,
+   IBM Plex Sans Arabic for everything the site says, Reem Kufi for titles, Aref Ruqaa for the scribe's
+   short marginal tags only. No pattern or texture ever sits under letters. */
+
+:root{
+  --paper:#F2ECDF; --leaf:#FBF8F2; --leaf-2:#F6F1E6; --well:#ECE5D6;
+  --ink:#1B1A17; --ink-2:#574F45; --ink-3:#6C6356;
+  --rule:#DDD3C0; --rule-2:#E9E2D3; --hair:#CDBFA6;
+  --rubric:#A3301C; --rubric-2:#86240F; --rubric-soft:#F3DFD6;
+  --lapis:#1F3D6E; --lapis-2:#152C52; --lapis-soft:#E1E7F1;
+  --verd:#2B6852; --verd-soft:#DDEBE3;
+  --ochre:#8A580C; --ochre-soft:#F5E7CB;
+  --gold:#B48D3C;
+  --shadow:0 1px 0 rgba(60,40,10,.04),0 10px 30px -18px rgba(60,40,10,.28);
+  --f-ui:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-title:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;
+  --f-text:'Amiri','Noto Naskh Arabic',serif;
+  --f-quran:'Amiri Quran','Amiri',serif;
+  --f-scribe:'Aref Ruqaa','Amiri',serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --r:14px; --r-s:9px;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --paper:#0F1114; --leaf:#171A1E; --leaf-2:#1C2025; --well:#22272D;
+  --ink:#ECE5D7; --ink-2:#BAB1A2; --ink-3:#978E80;
+  --rule:#2B3036; --rule-2:#22262B; --hair:#3B4048;
+  --rubric:#E8896F; --rubric-2:#F2A48E; --rubric-soft:#3A231D;
+  --lapis:#9FB9E8; --lapis-2:#BED0F2; --lapis-soft:#1D273A;
+  --verd:#86C8AC; --verd-soft:#172A21;
+  --ochre:#E2B565; --ochre-soft:#2F2515;
+  --gold:#D3B26A;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.75 var(--f-ui);-webkit-font-smoothing:antialiased;font-feature-settings:"kern"}
+a{color:var(--lapis);text-decoration:none}
+a:hover{color:var(--rubric)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:3px;border-radius:4px}
+::selection{background:var(--ochre-soft);color:var(--ink)}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.3;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-size:.86em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- the prototype's own chrome (not part of the design) ---------- */
+.proto{position:fixed;inset:auto auto 16px 16px;z-index:90;display:flex;align-items:center;gap:6px;padding:6px;background:#1B1A17;color:#F2ECDF;border-radius:12px;font:500 12.5px/1 var(--f-ui);box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.proto select,.proto button{background:#2A2824;color:#F2ECDF;border:0;border-radius:8px;height:32px;padding:0 10px;font:inherit}
+.proto select{max-width:220px}
+.proto button[aria-pressed="true"]{background:#F2ECDF;color:#1B1A17}
+.proto .sep{width:1px;height:20px;background:#444}
+.proto .tip{opacity:.6;padding:0 6px}
+body.phone{background:#2A2824}
+body.phone .app{width:390px;height:844px;margin:28px auto 90px;border-radius:44px;overflow:auto;box-shadow:0 0 0 10px #0d0d0d,0 0 0 11px #3a3a3a,0 40px 80px -20px rgba(0,0,0,.7);scrollbar-width:none}
+body.phone .app::-webkit-scrollbar{display:none}
+
+/* ---------- app shell ---------- */
+.app{container:app/inline-size;background:var(--paper);min-height:100vh;position:relative}
+body.phone .app{min-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:40px}
+@container app (max-width:760px){.wrap{padding-inline:18px}}
+
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex:none}
+.brand svg{width:30px;height:30px;color:var(--rubric)}
+.brand b{font:600 27px/1 var(--f-title);letter-spacing:0;margin-top:-4px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{color:var(--ink-2);font-weight:500;font-size:15px;padding:7px 12px;border-radius:8px;position:relative}
+.nav a:hover{color:var(--ink);background:var(--well)}
+.nav a[aria-current]{color:var(--ink)}
+.nav a[aria-current]::after{content:"";position:absolute;inset:auto 12px -14px;height:2px;background:var(--rubric);border-radius:2px}
+.omni{flex:1;max-width:420px;margin-inline-start:auto;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px solid var(--rule);background:var(--leaf);border-radius:10px;color:var(--ink-3);font-size:14.5px;cursor:text;transition:border-color .2s}
+.omni:hover{border-color:var(--hair)}
+.omni svg{width:16px;height:16px;flex:none}
+.omni span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+kbd{font:500 11px/1 var(--f-mono);padding:4px 6px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;color:var(--ink-3);background:var(--leaf-2)}
+.cta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--leaf);font-weight:600;font-size:14.5px;flex:none;border:0;white-space:nowrap}
+.cta:hover{background:var(--rubric);color:#fff}
+.cta svg{width:16px;height:16px}
+.icon-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--leaf);align-items:center;justify-content:center;color:var(--ink-2)}
+.icon-btn svg{width:18px;height:18px}
+@container app (max-width:1060px){.nav a{padding:7px 8px;font-size:14px}.omni kbd{display:none}}
+@container app (max-width:760px){
+  .top .wrap{height:58px;gap:10px}
+  .nav,.omni,.top .cta{display:none}
+  .icon-btn{display:inline-flex;margin-inline-start:auto}
+  .brand b{font-size:24px}
+}
+
+/* phone tab bar */
+.tabbar{display:none}
+@container app (max-width:760px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--leaf) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--rule);padding:6px 6px 22px}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--ink-3);padding:6px 0;border-radius:10px}
+  .tabbar a svg{width:22px;height:22px}
+  .tabbar a[aria-current]{color:var(--ink)}
+  .tabbar a[aria-current] svg{color:var(--rubric)}
+}
+
+/* footer: a colophon (حرد المتن), as the last page of a printed book */
+.colophon{margin-top:96px;border-top:1px solid var(--rule);background:var(--leaf-2)}
+.colophon .wrap{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;padding-block:48px 40px}
+.colophon h4{font-size:13px;color:var(--ink-3);font-weight:600;margin-bottom:12px}
+.colophon a{display:block;color:var(--ink-2);font-size:14.5px;padding:3px 0}
+.colophon a:hover{color:var(--rubric)}
+.colophon .ded{font:400 19px/1.9 var(--f-text);color:var(--ink-2);max-width:34ch}
+.colophon .ded b{color:var(--rubric);font-weight:400}
+.colophon .fine{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding-top:18px;font-size:13px;color:var(--ink-3)}
+.theme-sw{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.theme-sw button{border:0;background:none;padding:4px 10px;font-size:12.5px;color:var(--ink-3)}
+.theme-sw button[aria-pressed="true"]{background:var(--ink);color:var(--leaf)}
+@container app (max-width:760px){.colophon .wrap{grid-template-columns:1fr 1fr}.colophon .wrap>div:first-child{grid-column:1/-1}.colophon .fine{flex-direction:column}}
+
+/* ---------- screen frame ---------- */
+.screen{display:none;animation:in .45s var(--ease)}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-3);padding-top:26px}
+.path a{color:var(--ink-3)}
+.path a:hover{color:var(--rubric)}
+.path i{font-style:normal;color:var(--hair)}
+.head{padding:18px 0 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.head h1{font:600 clamp(30px,4.2cqi,46px)/1.25 var(--f-title)}
+.head .lede{margin-top:10px;color:var(--ink-2);font-size:17px;max-width:62ch}
+@container app (max-width:760px){.head{grid-template-columns:1fr;padding-bottom:22px}.head .lede{font-size:15.5px}}
+.kicker{font:400 18px/1 var(--f-scribe);color:var(--rubric);display:inline-flex;align-items:center;gap:8px;margin-bottom:6px}
+
+/* section heads: a rubric star, the title, a hairline that runs to the edge */
+.sh{display:flex;align-items:baseline;gap:12px;margin:64px 0 22px}
+.sh h2{font:600 24px/1.3 var(--f-title);white-space:nowrap}
+.sh .star{width:11px;height:11px;color:var(--rubric);flex:none;transform:translateY(-2px)}
+.sh .line{flex:1;height:1px;background:var(--rule);transform:translateY(-6px)}
+.sh a,.sh .aside{font-size:14px;white-space:nowrap}
+.sh .aside{color:var(--ink-3)}
+@container app (max-width:760px){.sh{margin:44px 0 16px}.sh h2{font-size:20px}}
+
+/* ---------- parts ---------- */
+.leaf{background:var(--leaf);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border-radius:9px;border:1px solid var(--rule);background:var(--leaf);color:var(--ink);font-weight:500;font-size:14.5px;white-space:nowrap;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink-3);color:var(--ink)}
+.btn svg{width:16px;height:16px}
+.btn.solid{background:var(--ink);color:var(--leaf);border-color:var(--ink)}
+.btn.solid:hover{background:var(--rubric);border-color:var(--rubric);color:#fff}
+.btn.quiet{border-color:transparent;background:none;color:var(--lapis);padding:0 8px}
+.btn.quiet:hover{background:var(--lapis-soft)}
+.btn.sm{height:32px;font-size:13.5px;padding:0 11px}
+
+.seg{display:inline-flex;padding:3px;background:var(--well);border-radius:10px;gap:2px}
+.seg button{border:0;background:none;height:32px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--leaf);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--rule)}
+
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--leaf);font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.chip b{font-weight:600;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--leaf)}
+.chip[aria-pressed="true"] b{color:var(--leaf)}
+button.chip:hover{border-color:var(--ink-3)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--well);color:var(--ink-2);white-space:nowrap}
+.tag.v{background:var(--verd-soft);color:var(--verd)}
+.tag.o{background:var(--ochre-soft);color:var(--ochre)}
+.tag.r{background:var(--rubric-soft);color:var(--rubric)}
+.tag.l{background:var(--lapis-soft);color:var(--lapis)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+
+.meta{font-size:13.5px;color:var(--ink-3)}
+.meta b{color:var(--ink-2);font-weight:500}
+.hint{font-size:13.5px;color:var(--ink-3);line-height:1.7}
+
+/* the seal (ختم): outer ring = sources (verd agree, ochre differ, hollow = none yet), inner ring = agents,
+   centre = how many sources. Drawn by seal() in app.js. */
+.seal{display:inline-grid;place-items:center;flex:none;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);border-radius:50%;transition:transform .25s var(--ease)}
+.seal:hover{transform:scale(1.06)}
+.seal svg{display:block;overflow:visible}
+.seal text{font-family:var(--f-ui);font-weight:600}
+
+/* progress: done is solid, waiting for a second agent is a lighter band, never a pattern */
+.bar{height:8px;border-radius:99px;background:var(--well);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .d{background:var(--verd)}
+.bar .w{background:color-mix(in srgb,var(--verd) 32%,var(--well))}
+
+/* the drawer (evidence of a seal, or any detail) and toast */
+.scrim{position:fixed;inset:0;background:rgba(20,16,10,.28);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(460px,100vw);z-index:71;background:var(--leaf);border-inline-end:1px solid var(--rule);transform:translateX(-102%);transition:transform .38s var(--ease);overflow:auto;box-shadow:20px 0 60px -30px rgba(0,0,0,.4)}
+.drawer.on{transform:none;visibility:visible;transition:transform .38s var(--ease),visibility 0s 0s}
+.drawer:not(.on){visibility:hidden;transition:transform .38s var(--ease),visibility 0s .38s}
+body.phone .drawer{left:50%;margin-left:-195px;width:390px;top:auto;bottom:max(0px,calc(100vh - 872px));height:auto;max-height:560px;border-radius:22px 22px 0 0;transform:translateY(calc(100% + 140px));border:1px solid var(--rule)}
+body.phone .drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;gap:14px;padding:22px 24px 16px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--leaf)}
+.drawer .dh h3{font:600 19px/1.35 var(--f-title)}
+.drawer .x{margin-inline-start:auto;width:34px;height:34px;border-radius:8px;border:1px solid var(--rule);background:none;display:grid;place-items:center;color:var(--ink-2)}
+.drawer .db{padding:18px 24px 30px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);z-index:95;background:var(--ink);color:var(--leaf);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:.3s var(--ease);pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:16px;height:16px;color:var(--verd)}
+[data-theme="dark"] .toast svg{color:#2B6852}
+
+/* command search (⌘K or /) */
+.palette{position:fixed;inset:0;z-index:80;display:none;place-items:start center;padding-top:12vh;background:rgba(20,16,10,.32)}
+.palette.on{display:grid}
+.palette .box{width:min(640px,92vw);background:var(--leaf);border:1px solid var(--rule);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--rule);background:none;padding:18px 20px;font:400 21px/1.4 var(--f-text);color:var(--ink);outline:0}
+.palette .res{max-height:52vh;overflow:auto;padding:8px}
+.palette .grp{font-size:12px;color:var(--ink-3);padding:10px 12px 4px;font-weight:600}
+.palette .it{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;color:var(--ink)}
+.palette .it[aria-selected="true"],.palette .it:hover{background:var(--well)}
+.palette .it .t{font:400 18px/1.5 var(--f-text);flex:1}
+.palette .it small{color:var(--ink-3);font-size:12.5px}
+.palette .foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink-3)}
+
+/* states */
+.skel{background:linear-gradient(90deg,var(--well) 0,var(--rule-2) 50%,var(--well) 100%);background-size:200% 100%;animation:sk 1.4s linear infinite;border-radius:6px;height:12px}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* font sets: each is four faces that work together; the mushaf stays Amiri Quran */
+[data-fonts]{font-family:var(--f-ui)}
+[data-fonts="a"]{--f-ui:'IBM Plex Sans Arabic',system-ui,sans-serif;--f-title:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;--f-text:'Amiri','Noto Naskh Arabic',serif;--f-scribe:'Aref Ruqaa','Amiri',serif}
+[data-fonts="b"]{--f-ui:'Readex Pro',system-ui,sans-serif;--f-title:'El Messiri','Readex Pro',sans-serif;--f-text:'Scheherazade New','Amiri',serif;--f-scribe:'Lateef','Scheherazade New',serif}
+[data-fonts="c"]{--f-ui:'Alexandria',system-ui,sans-serif;--f-title:'Qahiri','Alexandria',sans-serif;--f-text:'Markazi Text','Amiri',serif;--f-scribe:'Markazi Text','Amiri',serif}
+.proto select#p-fonts{max-width:132px}

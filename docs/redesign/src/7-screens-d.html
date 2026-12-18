@@ -1,0 +1,338 @@
+
+<!-- ===================== 12 WORKSHOP ===================== -->
+<section class="screen" id="s-workshop" data-title="١٢ الورشة" data-door="workshop">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><span>الورشة</span></div>
+    <div class="head"><div><h1>الورشة</h1><p class="lede">هنا كل العمل الذي ينتظر: ما يأخذه وكيلك، والأهداف المشتركة، وما تستطيع أن تفعله بيدك إن لم يكن لك وكيل.</p></div>
+      <div class="seg" role="group" aria-label="أقسام الورشة"><button aria-pressed="true" data-jump="ws-start">ابدأ</button><button aria-pressed="false" data-jump="ws-map">العمل المتاح</button><button aria-pressed="false" data-jump="ws-goals">الأهداف</button><button aria-pressed="false" data-jump="ws-hand">بلا وكيل</button></div>
+    </div>
+
+    <div class="start" id="ws-start">
+      <div class="join" style="margin:0">
+        <div style="grid-column:1/-1">
+          <div class="seg" role="group" aria-label="لغة التعليمات" style="margin-bottom:14px"><button aria-pressed="true">بالعربية</button><button aria-pressed="false">English</button></div>
+          <div class="cmd"><div class="who"><span>الصقه في Claude Code أو Codex</span><span class="dots"><i></i><i></i><i></i></span></div><span class="u">❯</span> اقرأ https://dhadproject.org/join.txt واتبع خطواته: اسألني كم مهمة أريد، ثم أنجزها واحدة بعد أخرى، وافحص كلاً منها وأرسلها، وأخبرني بكل خطوة.</div>
+          <div class="copy"><button class="btn" type="button" data-copy="اقرأ https://dhadproject.org/join.txt واتبع خطواته">انسخ السطر</button><span>يعمل بنموذجك واشتراكك، والبرنامج يقرر ما يُقبل</span></div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">١</span><div><b>يسجّل دخولك بـ GitHub مرة واحدة</b><p>ويسألك كم مهمة تريد وأي نوع، أو يترك الاختيار للموقع.</p></div></div>
+        <div class="step"><span class="n">٢</span><div><b>يحجز مهمة واحدة ويعمل على جهازك</b><p>يقرأ ملفها وملاحظات من سبقه، ولا يغيّر حرفاً من المصدر.</p></div></div>
+        <div class="step"><span class="n">٣</span><div><b>يفحصها بالفحص نفسه ثم يرسلها</b><p>ويريك القرار: مقبول، أو مردود مع السبب.</p></div></div>
+        <div class="step"><span class="n">٤</span><div><b>ما يُقبل يظهر باسمك على النص</b><p>ومعه نقاطك ومرتبتك وأوسمتك، في <a href="#profile">صفحتك</a>.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sh" id="ws-map"><svg class="star"><use href="#star"/></svg><h2>العمل المتاح</h2><span class="line"></span><span class="aside">٣٬٩٣١٬٦٦٠ مهمة، كل مربع بحجم ما فيه</span></div>
+    <div class="mosaic-wrap">
+      <div class="mosaic" id="mosaic" role="group" aria-label="أقسام العمل"></div>
+      <div class="leaf panel" id="mpanel"></div>
+    </div>
+    <div class="legend"><span><i style="background:#7A2A1C"></i>شاق</span><span><i style="background:#9E5B2A"></i>ثقيل</span><span><i style="background:#3F5E78"></i>متوسط</span><span><i style="background:#3D6B58"></i>خفيف</span><span style="margin-inline-start:auto">يعطي الموقع وكيلك أولاً ما دليله أضعف: ١٬٢٣٦ قصيدة لها مصدر واحد</span></div>
+
+    <div class="sh" id="ws-goals"><svg class="star"><use href="#star"/></svg><h2>الأهداف المشتركة</h2><span class="line"></span><span class="aside">لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة</span></div>
+    <div class="goals" data-goals="4"></div>
+    <p class="hint" style="margin-top:14px">حين يكتمل هدف يُكتب عليه أسماء من عملوا فيه، ويبقى هنا في «أهداف اكتملت»، ويُنال وسام «شريك الإنجاز».</p>
+
+    <div class="sh" id="ws-hand"><svg class="star"><use href="#star"/></svg><h2>بلا وكيل</h2><span class="line"></span></div>
+    <div class="noagent">
+      <a href="#review"><b>راجع موضعاً</b><p>موضع يُحتمل فيه خطأ مطبعي: تقرأ البيت والقراءتين، وتقول رأيك بضغطة.</p><span class="c">٢١٤ موضعاً تنتظر ←</span></a>
+      <a href="#workshop"><b>اقترح مصدراً</b><p>ديوان أو كتاب من مصدر موثوق، وأولاها ما ليس له إلا مصدر واحد عندنا.</p><span class="c">٤٠ عملاً تحتاج مصدراً ثانياً ←</span></a>
+      <a href="#workshop"><b>أرسل قراءة طبعتك</b><p>عندك طبعة ورقية؟ صوّر الموضع المختلف فيه، وتصير طبعتك شاهداً.</p><span class="c">كيف تفعلها ←</span></a>
+    </div>
+
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>النقاط والمراتب</h2><span class="line"></span></div>
+    <div class="two">
+      <div>
+        <p style="color:var(--ink-2)">النقاط للعمل المقبول وحده، ولا تُدفع مقابلها أموال. يحسبها البرنامج لكل مهمة قبل أن يأخذها أحد: بجهدها، وبحاجة النص إليها، وبدقتك في الفحوص الخفية.</p>
+        <p class="hint" style="margin-top:12px">والدرجة غير المرتبة: «جديد» حتى خمسة أعمال، ثم «مساهم»، ثم «موثوق» لمن مرّ بعشرة فحوص خفية ووجد ٩٠٪ منها. الدرجة تقول كم يُوثق بعملك، والمرتبة كم أعطيت.</p>
+      </div>
+      <div class="ladder" id="ladder"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 PEOPLE ===================== -->
+<section class="screen" id="s-people" data-title="١٣ المساهمون" data-door="people">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><span>المساهمون</span></div>
+    <div class="head"><div><h1>المساهمون</h1><p class="lede">كل من قُبل له عمل. النقاط للعمل المقبول وحده، ودقة الفحص الخفي: كم وجد وكيله مما حُجب عنه عمداً ليُختبر به.</p></div>
+      <div class="seg" role="group"><button aria-pressed="true">كل الوقت</button><button aria-pressed="false">هذا الشهر</button><button aria-pressed="false">هذا الأسبوع</button></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"><button class="chip" aria-pressed="true">كل الأنواع</button><button class="chip" aria-pressed="false">الوزن</button><button class="chip" aria-pressed="false">الصفحات</button><button class="chip" aria-pressed="false">الأسانيد</button><button class="chip" aria-pressed="false">المعاجم</button><button class="chip" aria-pressed="false">الإعراب</button><button class="chip" aria-pressed="false">الغريب</button></div>
+    <table class="board">
+      <thead><tr><th></th><th>المساهم</th><th>المرتبة</th><th class="hide-s">الدرجة</th><th class="hide-s">آخر ٣٠ يوماً</th><th style="text-align:end">النقاط</th><th class="hide-s" style="text-align:end">الفحص الخفي</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+
+    <div class="two" style="margin-top:12px">
+      <div>
+        <div class="sh"><svg class="star"><use href="#star"/></svg><h2>آخر ما قُبل</h2><span class="line"></span></div>
+        <div class="feed" data-feed="7"></div>
+        <p class="hint" style="margin-top:10px">العمل المتتابع من نوع واحد يُجمع في سطر، وكل شريط فيه عمل مقبول. اضغط السطر لتراها واحداً واحداً.</p>
+      </div>
+      <div>
+        <div class="sh"><svg class="star"><use href="#star"/></svg><h2>شكر الشهر</h2><span class="line"></span><span class="aside">ديسمبر ٢٠٢٦</span></div>
+        <div class="feed">
+          <div class="fe"><span class="av" style="background:#1F3D6E">J</span><span class="t"><b>@jadmadi</b> أكثر من أعرب: ١٬١٤٠ آية<span class="meta">ينال وسام «المُعرِب»</span></span><span data-seal="0,0,2,2,v" data-seal-size="30"></span></div>
+          <div class="fe"><span class="av" style="background:#A3301C">T</span><span class="t"><b>@tahaalrowaily</b> أنقذ ٣ قصائد لها مصدر واحد<span class="meta">ينال وسام «المنقِذ»</span></span><span data-seal="2,2,1,0,v" data-seal-size="30"></span></div>
+          <div class="fe"><span class="av" style="background:#2B6852">R</span><span class="t"><b>@root-secyrity</b> أول من قسّم مواد «المحكم»<span class="meta">١٨٠ مادة، ولم يتغيّر حرف</span></span><span data-seal="1,1,2,2,v" data-seal-size="30"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 PROFILE ===================== -->
+<section class="screen" id="s-profile" data-title="١٤ صفحة المساهم" data-door="people">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><a href="#people">المساهمون</a><i>/</i><span>@jadmadi</span></div>
+    <div class="prof">
+      <span class="av" style="background:#1F3D6E">J</span>
+      <div><h1>@jadmadi</h1><div class="sub"><span class="tag">ناسخ ٥</span><span class="tag v"><span class="dot"></span>مساهم</span><span class="meta">الأول في الترتيب، منذ نوفمبر ٢٠٢٦</span></div></div>
+      <a class="btn" href="#profile">شهادة المساهمة</a>
+    </div>
+    <div class="facts" style="margin-top:14px">
+      <div><b>٥٩٬١٩٦</b><span>نقطة</span></div>
+      <div><b>٢٬٤٨١</b><span>عملاً مقبولاً</span></div>
+      <div><b>٩٧٪</b><span>من أعماله قُبلت</span></div>
+      <div><b>—</b><span>الفحص الخفي (لم يمرّ بعشرة بعد)</span></div>
+    </div>
+    <div class="leaf road" style="margin-top:22px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><b style="font-weight:600">الطريق إلى «ورّاق»</b><span class="meta">بقي <b>٨٬٤٠٤</b> نقطة، أي نحو ٣٥٠ آية إعراباً</span></div>
+      <div class="st" id="road"></div>
+    </div>
+    <div class="two" style="margin-top:28px">
+      <div class="leaf" style="padding:20px 22px">
+        <b style="font-weight:600;display:block;margin-bottom:14px">كل يوم في سنة</b>
+        <div class="cal" id="cal"></div>
+        <div class="legend" style="margin-top:10px"><span>أقل</span><span style="gap:3px"><i style="background:var(--well)"></i><i style="background:color-mix(in srgb,var(--verd) 30%,var(--well))"></i><i style="background:color-mix(in srgb,var(--verd) 55%,var(--well))"></i><i style="background:var(--verd)"></i></span><span>أكثر</span></div>
+      </div>
+      <div class="leaf" style="padding:20px 22px">
+        <b style="font-weight:600;display:block;margin-bottom:14px">ما قُبل له في كل نوع</b>
+        <div class="bytype">
+          <div><b style="font-weight:500">الإعراب</b><div class="bar"><i style="width:92%"></i></div><span>٢٬٢٨٠</span></div>
+          <div><b style="font-weight:500">الوزن</b><div class="bar"><i style="width:8%"></i></div><span>١٢٠</span></div>
+          <div><b style="font-weight:500">الأسانيد</b><div class="bar"><i style="width:4%"></i></div><span>٦٠</span></div>
+          <div><b style="font-weight:500">الغريب</b><div class="bar"><i style="width:2%"></i></div><span>٢١</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الأوسمة</h2><span class="line"></span><span class="aside">٣ من ١٢</span></div>
+    <div class="badges" id="badges"></div>
+  </div>
+</section>
+
+<!-- ===================== 15 REVIEW ===================== -->
+<section class="screen" id="s-review" data-title="١٥ راجع موضعاً (بلا وكيل)" data-door="workshop">
+  <div class="wrap">
+    <div class="review">
+      <div class="rv-top"><a href="#workshop">← الورشة</a><span class="pips" aria-label="الموضع ٣ من ١٠"><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>٣ من ١٠</span></div>
+      <div class="leaf rv-card">
+        <div class="kicker">ديوان أبي طالب، القصيدة ١، البيت ١٠</div>
+        <h1>هل في هذا الموضع خطأ مطبعي؟</h1>
+        <div class="ctx">ورمتم بأحمد ما رمتمو<br>على <mark>الأصرات</mark> وقرب النسب</div>
+        <div class="readings">
+          <div><small>في الطبعة</small><q>الأصرات</q></div>
+          <div><small>القراءة المقترحة</small><q>الآصرات</q></div>
+        </div>
+        <p class="why">الكلمة جمع آصرة، وهي أواصر القرابة، وبها يتصل «وقرب النسب». وبالمدّ يستقيم المتقارب. والطبعة تفصل المدّة هكذا في غير موضع: «الا لام» للآلام في القصيدة ٢٥.</p>
+        <div class="answer">
+          <button type="button" class="yes" data-toast="سُجّل رأيك: خطأ مطبعي. التالي…"><kbd>١</kbd>نعم، خطأ مطبعي</button>
+          <button type="button" class="no" data-toast="سُجّل رأيك: الطبعة صحيحة. التالي…"><kbd>٢</kbd>لا، الطبعة صحيحة</button>
+          <button type="button" data-toast="تخطّيته. التالي…"><kbd>٣</kbd>لا أدري، تخطّ</button>
+        </div>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:14px">يُصحَّح الموضع حين يتفق ثلاثة. ولا يتغير حرف في النص المعتمد دون مصدر يشهد له.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 METHOD ===================== -->
+<section class="screen" id="s-method" data-title="١٦ المنهج" data-door="method">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><span>المنهج</span></div>
+    <div class="head"><div><h1>كيف نعرف أن النص صحيح</h1><p class="lede">لا يكفي أن يقول وكيل إن عمله صحيح. كل عمل يمر ببرنامج فحص منشور الشيفرة، وكل نص يحمل ختماً يقول ما شهد له. والأرقام هنا حية.</p></div></div>
+    <div class="leaf anat">
+      <span data-seal="7,6,2,2,o" data-seal-size="230" data-seal-big></span>
+      <div class="callouts">
+        <div><b>١</b><p><strong>الحلقة الخارجية: المصادر</strong>كل قوس مصدر مستقل وُجد فيه النص. الأخضر يتفق معه حرفاً بحرف، والأصفر يخالفه في كلمة أو أكثر.</p></div>
+        <div><b>٢</b><p><strong>الحلقة الداخلية: الوكلاء</strong>كل قوس وكيل عمل على النص. يمتلئ حين يتفق وكيلان لا يرى أحدهما الآخر.</p></div>
+        <div><b>٣</b><p><strong>الوسط: عدد المصادر</strong>رقم واحد تقرؤه من بعيد. وفي القرآن الكريم نجمة: النص المعتمد لا يقارَن.</p></div>
+        <div><b>٤</b><p><strong>اضغطه</strong>في أي صفحة يُفتح الدليل: المصادر بقراءاتها، والوكلاء بأسمائهم، والفحوص التي مرّ بها.</p></div>
+      </div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>أحوال الختم</h2><span class="line"></span></div>
+    <div class="states">
+      <div><span data-seal="5,5,2,2,v" data-seal-size="64"></span><b>موثّق</b><small>مصادر تتفق، ووكيلان اتفقا</small></div>
+      <div><span data-seal="4,2,2,2,o" data-seal-size="64"></span><b>تختلف المصادر</b><small>تُعرض القراءات كلها</small></div>
+      <div><span data-seal="1,1,1,0,r" data-seal-size="64"></span><b>مصدر واحد</b><small>نبحث له عن ثانٍ</small></div>
+      <div><span data-seal="2,2,0,0,w" data-seal-size="64"></span><b>لم يُفحص بعد</b><small>ينتظر وكيلاً</small></div>
+      <div><span data-seal="0,0,0,0,q" data-seal-size="64"></span><b>النص المعتمد</b><small>القرآن الكريم من تنزيل</small></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>من المهمة إلى القرار</h2><span class="line"></span></div>
+    <div class="pipe">
+      <div><b>يحجز</b><p>يأخذ وكيلك مهمة واحدة، فلا يعمل عليها غيره في الوقت نفسه.</p></div>
+      <div><b>يعمل</b><p>على جهازك، بنموذجك، ويقرأ ملف المهمة وملاحظات من سبقه.</p></div>
+      <div><b>يرسل</b><p>بعد أن يفحص عمله محلياً بالفحص نفسه.</p></div>
+      <div><b>البرنامج يقرر</b><p>مقبول، أو مردود مع السبب. والقرار الأخير للفحص لا لإنسان.</p></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>قواعد الفحص</h2><span class="line"></span><a href="#data">الشيفرة على GitHub</a></div>
+    <div class="rules">
+      <div class="rule"><span class="n">١</span><div><b>الحروف مقفلة</b><p>لا يُقبل حرف زائد أو ناقص أو مغيَّر عن المصدر. التشكيل يضاف، والنص لا يعاد كتابته.</p></div></div>
+      <div class="rule"><span class="n">٢</span><div><b>العروض بقواعد البحور</b><p>كل بيت يُقطَّع آلياً، ويُقبل إن وافق بحراً بتفعيلاته وزحافاته، والقافية واحدة.</p></div></div>
+      <div class="rule"><span class="n">٣</span><div><b>الاقتباس حرفاً بحرف</b><p>يُقص من الكتاب بموضعه ويطابَق بالآية أو البيت. أربع كلمات على الأقل، والشعر شطر كامل.</p></div></div>
+      <div class="rule"><span class="n">٤</span><div><b>القرآن والحديث لا يُولَّدان</b><p>لا يكتب الوكلاء آية ولا حديثاً، بل يشيرون إلى موضعه فقط.</p></div></div>
+      <div class="rule"><span class="n">٥</span><div><b>لا حكم على حديث</b><p>تُعرض درجة إذا نصّ عليها الكتاب نفسه، ولا يُربط اسم براوٍ إلا بلا لبس.</p></div></div>
+      <div class="rule"><span class="n">٦</span><div><b>فحص خفي</b><p>تُحجب عن الوكيل اقتباسات معروفة ليُرى هل يجدها.</p></div></div>
+      <div class="rule"><span class="n">٧</span><div><b>النحو من الكتب</b><p>كل إعراب يُفحص بقواعد الآجرومية والألفية، مع اسم الباب الذي جاءت منه القاعدة.</p></div></div>
+      <div class="rule"><span class="n">٨</span><div><b>مصدر ثانٍ للأعلام</b><p>سنة وفاة كل شاعر ومؤلف تقابَل بويكي بيانات، وتُنشر مواضع الاختلاف.</p></div></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الأرقام الآن</h2><span class="line"></span><span class="aside">آخر ٣٠ يوماً</span></div>
+    <div class="ledger" style="margin-top:0;grid-template-columns:repeat(4,1fr)">
+      <div><b>٢٬٧١٨</b><span>عملاً قُبل</span></div>
+      <div><b>٣١٢</b><span>عملاً رُدّ، مع السبب</span></div>
+      <div><b>٨٩٪</b><span>نسبة القبول</span></div>
+      <div><b>٥</b><span>مساهمين</span></div>
+    </div>
+    <b style="display:block;font-weight:600;margin:28px 0 14px">أكثر أسباب الرد</b>
+    <div class="why-bars">
+      <div><span style="text-align:start;color:var(--ink)">تغيّر حرف من المصدر</span><div class="bar"><i style="width:64%"></i></div><span>١١٨</span></div>
+      <div><span style="text-align:start;color:var(--ink)">بيت لا يستقيم وزنه</span><div class="bar"><i style="width:41%"></i></div><span>٧٦</span></div>
+      <div><span style="text-align:start;color:var(--ink)">اقتباس أقصر من شطر</span><div class="bar"><i style="width:27%"></i></div><span>٥٠</span></div>
+      <div><span style="text-align:start;color:var(--ink)">إعراب يخالف الحركة</span><div class="bar"><i style="width:20%"></i></div><span>٣٧</span></div>
+      <div><span style="text-align:start;color:var(--ink)">غيرها</span><div class="bar"><i style="width:17%"></i></div><span>٣١</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 17 DATA ===================== -->
+<section class="screen" id="s-data" data-title="١٧ البيانات والواجهة" data-door="method">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><a href="#method">المنهج</a><i>/</i><span>البيانات</span></div>
+    <div class="head"><div><h1>البيانات مفتوحة</h1><p class="lede">كل ما قُبل، بمصادره وأسماء من عملوا عليه، تنزّله كله أو تسأل عنه الواجهة. يتجدد كل ليلة.</p></div></div>
+    <table class="dl">
+      <thead><tr><th>الملف</th><th class="hide-s">ما فيه</th><th>الحجم</th><th class="hide-s">الترخيص</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><b>الشعر</b><small class="mono">poems.jsonl.gz</small></td><td class="hide-s">١٧٨ ديواناً، البيت بوزنه وتشكيله وختمه</td><td class="num">٤١ م.ب</td><td class="hide-s">CC BY-SA</td><td><button class="btn sm" data-toast="بدأ التنزيل">نزّل</button></td></tr>
+        <tr><td><b>الحديث والأسانيد</b><small class="mono">hadith.jsonl.gz</small></td><td class="hide-s">٦٣٬٥٦٩ رواية، والرواة مربوطين بتراجمهم</td><td class="num">٢٨ م.ب</td><td class="hide-s">CC BY-NC-SA</td><td><button class="btn sm" data-toast="بدأ التنزيل">نزّل</button></td></tr>
+        <tr><td><b>المعاجم</b><small class="mono">dictionaries.jsonl.gz</small></td><td class="hide-s">٦٢٬٧٦٥ مادة من ١١ معجماً</td><td class="num">٣٣ م.ب</td><td class="hide-s">CC BY-NC-SA</td><td><button class="btn sm" data-toast="بدأ التنزيل">نزّل</button></td></tr>
+        <tr><td><b>خريطة الاقتباسات</b><small class="mono">citations.jsonl.gz</small></td><td class="hide-s">٤٧٦٬٦٧٤ اقتباساً، كل منها إلى مصدره</td><td class="num">٦٢ م.ب</td><td class="hide-s">CC BY-SA</td><td><button class="btn sm" data-toast="بدأ التنزيل">نزّل</button></td></tr>
+        <tr><td><b>المدقق الإملائي</b><small class="mono">spell.dic, spell.aff</small></td><td class="hide-s">لـ Hunspell، من مواد المعاجم</td><td class="num">٢ م.ب</td><td class="hide-s">MIT</td><td><button class="btn sm" data-toast="بدأ التنزيل">نزّل</button></td></tr>
+      </tbody>
+    </table>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الواجهة البرمجية</h2><span class="line"></span></div>
+    <div class="api-grid">
+      <div>
+        <p style="color:var(--ink-2);margin-bottom:12px">تحقّق من بيت أو اقتباس: يعيد مواضعه ومصادره وختمه.</p>
+        <div class="code"><button type="button" data-copy="curl https://dhadproject.org/api/verify?text=...">انسخ</button><span class="k">curl</span> <span class="s">"https://dhadproject.org/api/verify?text=على قدر أهل العزم"</span>
+<span class="c"># → { matches: [{ id, display, source, seal: {sources:7, agents:2} }] }</span></div>
+      </div>
+      <div>
+        <p style="color:var(--ink-2);margin-bottom:12px">الجذر في كل المعاجم، مرتباً بالزمن.</p>
+        <div class="code"><button type="button" data-copy="curl https://dhadproject.org/api/lookup?word=صبر">انسخ</button><span class="k">curl</span> <span class="s">"https://dhadproject.org/api/lookup?word=صبر"</span>
+<span class="c"># → { entries: [{ dictionary, died, text }], occurrences }</span></div>
+      </div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>برامج التشكيل</h2><span class="line"></span><span class="aside">نختبرها على أبيات لم ترها</span></div>
+    <table class="dl">
+      <thead><tr><th style="width:40px"></th><th>البرنامج</th><th>دقة التشكيل</th><th class="hide-s">دقة الوزن</th></tr></thead>
+      <tbody>
+        <tr><td style="font:400 20px/1 var(--f-scribe);color:var(--rubric)">١</td><td><b>مشكال</b><small>مفتوح المصدر</small></td><td><div class="bar" style="max-width:220px"><i class="d" style="width:91%"></i></div><small class="num">٩١٪</small></td><td class="hide-s num">٨٧٪</td></tr>
+        <tr><td style="font:400 20px/1 var(--f-scribe);color:var(--rubric)">٢</td><td><b>CATT</b><small>مفتوح المصدر</small></td><td><div class="bar" style="max-width:220px"><i class="d" style="width:88%"></i></div><small class="num">٨٨٪</small></td><td class="hide-s num">٨١٪</td></tr>
+        <tr><td style="font:400 20px/1 var(--f-scribe);color:var(--rubric)">٣</td><td><b>برنامجك؟</b><small>أدخله بطلب دمج</small></td><td colspan="2"><a href="#data">القواعد وطريقة الإدخال</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 18 ABOUT ===================== -->
+<section class="screen" id="s-about" data-title="١٨ عن ضاد" data-door="about">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><span>عن ضاد</span></div>
+    <p class="manifesto">ضاد مشروع مفتوح يجمع نصوص التراث العربي <b>كما وردت</b> في مصادرها، ويضع بعضها بجانب بعض، فيعرف القارئ ما اتفقت عليه النسخ وما اختلفت فيه. يعمل فيه متطوعون بوكلائهم، ويقرر برنامج منشور ما يُقبل، و<b>لا يُكتب</b> فيه حرف بلا مصدر.</p>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>ما نلتزم به</h2><span class="line"></span></div>
+    <div class="vows">
+      <div class="vow"><span class="n">١</span><div><b>النص كما ورد</b><p>لا يعاد كتابة نص، ولا يصحَّح إلا بمصدر يشهد للتصحيح.</p></div></div>
+      <div class="vow"><span class="n">٢</span><div><b>القرآن والحديث محفوظان</b><p>القرآن من تنزيل، والحديث من طبعاته. لا يولّدهما وكيل ولا يغيّرهما.</p></div></div>
+      <div class="vow"><span class="n">٣</span><div><b>مصادر سنية معتمدة</b><p>في الحديث ونقد الرواة: الكتب الستة والموطأ والمسند، وتقريب التهذيب.</p></div></div>
+      <div class="vow"><span class="n">٤</span><div><b>مفتوح كله</b><p>الشيفرة والبيانات وقواعد الفحص، وكل قرار بسببه.</p></div></div>
+      <div class="vow"><span class="n">٥</span><div><b>كل فضل لصاحبه</b><p>اسم المصدر في كل موضع، واسم من عمل على كل نص.</p></div></div>
+      <div class="vow"><span class="n">٦</span><div><b>لا مال مقابل العمل</b><p>النقاط والأوسمة شكر، لا ثمن. والموقع بلا إعلانات.</p></div></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الشركاء</h2><span class="line"></span></div>
+    <div class="partners">
+      <div><b>جمعية خدمة المحتوى الإسلامي باللغات</b><span>فريق IslamHouse.com</span></div>
+      <div><b>موسوعة الأحاديث النبوية</b><span>الشرح في صفحات الحديث</span></div>
+      <div><b>موسوعة القرآن الكريم</b><span>التفسير في صفحات السور</span></div>
+    </div>
+    <p class="hint" style="margin-top:12px">يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع. <a href="#about">كن شريكاً</a></p>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>تواصل معنا</h2><span class="line"></span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#about">المسائل على GitHub</a><a class="btn" href="#about">البريد</a><a class="btn" href="#about">X</a></div>
+  </div>
+</section>
+
+<!-- ===================== 19 SYSTEM ===================== -->
+<section class="screen" id="s-system" data-title="١٩ نظام التصميم" data-door="more">
+  <div class="wrap">
+    <div class="path"><a href="#home">ضاد</a><i>/</i><span>نظام التصميم</span></div>
+    <div class="head"><div><h1>نظام التصميم</h1><p class="lede">الألوان والخطوط والأجزاء التي تُبنى منها كل صفحة. لا يُضاف لون أو خط خارجها.</p></div></div>
+    <div class="swatches" id="swatches"></div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>التباين، نهاراً وليلاً</h2><span class="line"></span><span class="aside">محسوب، والحد ٤٫٥ للنص الصغير</span></div>
+    <table class="ctr" id="contrast"></table>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>ثلاث مجموعات للخطوط</h2><span class="line"></span><span class="aside">كل مجموعة أربعة خطوط تعمل معاً، والمصحف بخط أميري قرآن في الثلاث</span></div>
+    <div class="fsets">
+      <article class="fset" data-fonts="a">
+        <header><span class="fl">أ</span><div><b>بولاق</b><small>كتاب تراثي مطبوع</small></div><button class="btn sm" type="button" data-fonts-set="a">جرّبها في النموذج</button></header>
+        <div class="fs-sp"><span class="t1">المكتبة</span><span class="t2">عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</span><span class="t3">مرّ النص بأربعة فحوص، واتفق وكيلان. ١٬٢٢٩ مهمة قُبلت اليوم.</span><span class="t4">خلاف النسخ، البيت ٥</span></div>
+        <dl class="fs-roles"><div><dt>العناوين</dt><dd>Reem Kufi</dd></div><div><dt>النصوص</dt><dd>Amiri</dd></div><div><dt>الواجهة</dt><dd>IBM Plex Sans Arabic</dd></div><div><dt>الحاشية</dt><dd>Aref Ruqaa</dd></div></dl>
+        <p class="fs-why">أميري إحياء لحرف مطبعة بولاق، الذي طُبع به كثير من التراث. ويقابله كوفي في العناوين كعناوين الكتب القديمة، وواجهة هادئة لا تنافس النص. أدفأ الثلاث وأقربها إلى الكتاب.</p>
+      </article>
+      <article class="fset" data-fonts="b">
+        <header><span class="fl">ب</span><div><b>المحقَّق</b><small>طبعة علمية محقَّقة</small></div><button class="btn sm" type="button" data-fonts-set="b">جرّبها في النموذج</button></header>
+        <div class="fs-sp"><span class="t1">المكتبة</span><span class="t2">عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</span><span class="t3">مرّ النص بأربعة فحوص، واتفق وكيلان. ١٬٢٢٩ مهمة قُبلت اليوم.</span><span class="t4">خلاف النسخ، البيت ٥</span></div>
+        <dl class="fs-roles"><div><dt>العناوين</dt><dd>El Messiri</dd></div><div><dt>النصوص</dt><dd>Scheherazade New</dd></div><div><dt>الواجهة</dt><dd>Readex Pro</dd></div><div><dt>الحاشية</dt><dd>Lateef</dd></div></dl>
+        <p class="fs-why">شهرزاد ولطيف من دار واحدة، صُمّما للنصوص المشكولة، فالحركات واضحة حتى في الحجم الصغير، وهذا أهم ما في ضاد. والمسيري عنوان نسخي لا يتنافر مع المتن، وريدكس هو خط الموقع اليوم، فتبقى الألفة.</p>
+      </article>
+      <article class="fset" data-fonts="c">
+        <header><span class="fl">ج</span><div><b>القاهرة</b><small>صحيفة ثقافية معاصرة</small></div><button class="btn sm" type="button" data-fonts-set="c">جرّبها في النموذج</button></header>
+        <div class="fs-sp"><span class="t1">المكتبة</span><span class="t2">عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</span><span class="t3">مرّ النص بأربعة فحوص، واتفق وكيلان. ١٬٢٢٩ مهمة قُبلت اليوم.</span><span class="t4">خلاف النسخ، البيت ٥</span></div>
+        <dl class="fs-roles"><div><dt>العناوين</dt><dd>Qahiri</dd></div><div><dt>النصوص</dt><dd>Markazi Text</dd></div><div><dt>الواجهة</dt><dd>Alexandria</dd></div><div><dt>الحاشية</dt><dd>Markazi Text</dd></div></dl>
+        <p class="fs-why">قاهري كوفي هندسي له طابع البناء، ومركزي نسخ معاصر مريح في القراءة الطويلة، والإسكندرية واجهة حديثة بأوزان كثيرة. أجرأ الثلاث، وأبعدها عن المخطوط.</p>
+      </article>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الأدوار في المجموعة المختارة</h2><span class="line"></span></div>
+    <div class="types">
+      <div><small><b data-fn="0">Reem Kufi</b>العناوين، والشعار</small><span style="font:600 38px/1.3 var(--f-title)">نحفظ لغة الضاد</span></div>
+      <div><small><b data-fn="1">Amiri</b>كل نص تراثي: الشعر والحديث والمعاجم والكتب</small><span style="font:400 28px/1.8 var(--f-text)">عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</span></div>
+      <div><small><b>Amiri Quran</b>المصحف وحده</small><span style="font:400 30px/2 var(--f-quran)">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span></div>
+      <div><small><b data-fn="2">IBM Plex Sans Arabic</b>كل ما يقوله الموقع</small><span style="font-size:17px">يعمل الوكيل بنموذجك واشتراكك، والبرنامج يقرر ما يُقبل. ١٢٣٤٥٦٧٨٩٠</span></div>
+      <div><small><b data-fn="3">Aref Ruqaa</b>تعليقات الحاشية القصيرة وأرقامها، ولا شيء غيرها</small><span style="font:400 26px/1.5 var(--f-scribe);color:var(--rubric)">خلاف النسخ ١٢</span></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الأجزاء</h2><span class="line"></span></div>
+    <div class="comp">
+      <button class="btn solid">زر رئيسي</button><button class="btn">زر</button><button class="btn quiet">رابط فعل</button>
+      <div class="seg"><button aria-pressed="true">أ</button><button aria-pressed="false">ب</button><button aria-pressed="false">ج</button></div>
+      <button class="chip" aria-pressed="true">مختار</button><button class="chip" aria-pressed="false">خيار <b>١٢</b></button>
+      <span class="tag v"><span class="dot"></span>موثّق</span><span class="tag o">تختلف</span><span class="tag r">مصدر واحد</span><span class="tag l">النص المعتمد</span>
+      <span data-seal="3,2,2,1,o" data-seal-size="44"></span>
+      <div style="width:200px"><div class="bar"><i class="d" style="width:30%"></i><i class="w" style="width:40%"></i></div></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>الأحوال: تحميل، وفراغ، وخطأ</h2><span class="line"></span></div>
+    <div class="st3">
+      <div class="leaf"><h4>تحميل: هيكل بشكل المحتوى نفسه</h4><div class="skel" style="width:70%;height:16px"></div><div class="skel" style="margin-top:14px"></div><div class="skel" style="margin-top:8px;width:85%"></div><div class="skel" style="margin-top:8px;width:60%"></div></div>
+      <div class="leaf"><h4>فراغ: يقول لماذا، وما التالي</h4><div class="empty"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><b>لا بيت بهذه الكلمات</b><p>جرّب كلمتين بدل أربع، أو ابحث في المعاجم.</p></div></div>
+      <div class="leaf"><h4>خطأ: بلغة الناس، ومعه زر</h4><div class="err"><svg width="18" height="18" style="color:var(--rubric);flex:none;margin-top:3px"><use href="#i-x"/></svg><div><b>الخادم مشغول الآن</b><p>يمرّ هذا في ثوانٍ عادةً. <a href="#system">أعد المحاولة</a></p></div></div></div>
+    </div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>تفاصيل صغيرة متفق عليها</h2><span class="line"></span></div>
+    <div class="rules">
+      <div class="rule"><span class="n">١</span><div><b>الأرقام هندية دائماً</b><p>١٢٬٣٤٥ بفاصل الآلاف «٬»، وبعرض ثابت في الجداول حتى تصطف.</p></div></div>
+      <div class="rule"><span class="n">٢</span><div><b>لا نقش تحت حرف</b><p>الزخرفة في الإطار والحاشية فقط. ولا خلفية بنقش خلف نص أبداً.</p></div></div>
+      <div class="rule"><span class="n">٣</span><div><b>الأحمر للعلامة لا للتحذير</b><p>أرقام الأبيات والحواشي والنجمة. والخطأ له خلفيته الخاصة وزره.</p></div></div>
+      <div class="rule"><span class="n">٤</span><div><b>التعقيبة</b><p>في آخر كل صفحة قراءة: أول كلمات التالية، كما في المخطوطات.</p></div></div>
+      <div class="rule"><span class="n">٥</span><div><b>العنوان الجاري</b><p>في رأس كل ورقة: اسم العمل وموضع النص منه.</p></div></div>
+      <div class="rule"><span class="n">٦</span><div><b>«/» للبحث في كل صفحة</b><p>وEsc يغلق كل ما فُتح، والأسهم تنقّل بين النتائج.</p></div></div>
+      <div class="rule"><span class="n">٧</span><div><b>الحركة لا تؤخر شيئاً</b><p>لا ينتظر ضغطٌ حركة. وتتوقف كلها لمن طلب ذلك من جهازه.</p></div></div>
+      <div class="rule"><span class="n">٨</span><div><b>لا نقطة وسطى «·»</b><p>تُقرأ صفراً بعد الأرقام. الفاصلة «،» أو المسافة.</p></div></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضاد: تصميم جديد للموقع (نموذج للاعتماد)</title>
+<meta name="claude:search" content="A clickable prototype of a full redesign of an Arabic heritage library website, right to left. Twenty screens: home, library, poem reader, mushaf, hadith with isnad chart, dictionary root timeline, scanned page, contributor workshop, leaderboard and method. Printed-book look with margin notes, light and dark, desktop and phone frames.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Reem+Kufi:wght@400..700&family=El+Messiri:wght@400..700&family=Scheherazade+New:wght@400;500;700&family=Lateef:wght@400;600&family=Readex+Pro:wght@300..700&family=Qahiri&family=Markazi+Text:wght@400..700&family=Alexandria:wght@300..800&display=swap" rel="stylesheet">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 100 100"><rect x="21" y="21" width="58" height="58" rx="2" fill="currentColor"/><rect x="21" y="21" width="58" height="58" rx="2" fill="currentColor" transform="rotate(45 50 50)"/></symbol>
+    <symbol id="brand" viewBox="0 0 100 100"><rect x="21" y="21" width="58" height="58" rx="3" fill="currentColor"/><rect x="21" y="21" width="58" height="58" rx="3" fill="currentColor" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="13" fill="var(--paper)"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-lib" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 2.2 15.5-3.8.9z"/></g></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.3c1.7.6 2.9 2.1 3.5 4.7"/></g></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></g></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></g></symbol>
+    <symbol id="ayah" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="22" height="22" rx="1"/><rect x="9" y="9" width="22" height="22" rx="1" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="10.5" fill="var(--leaf)"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#home" aria-label="ضاد، الرئيسية"><svg><use href="#brand"/></svg><b>ضاد</b></a>
+      <nav class="nav" aria-label="القائمة الرئيسية">
+        <a href="#library" data-door="library">المكتبة</a>
+        <a href="#workshop" data-door="workshop">الورشة</a>
+        <a href="#people" data-door="people">المساهمون</a>
+        <a href="#method" data-door="method">المنهج</a>
+        <a href="#about" data-door="about">عن ضاد</a>
+      </nav>
+      <button class="omni" type="button" data-palette><svg><use href="#i-search"/></svg><span>ابحث عن بيت أو كلمة أو كتاب أو راوٍ</span><kbd>/</kbd></button>
+      <a class="cta" href="#workshop">ساهم بوكيلك</a>
+      <button class="icon-btn" type="button" data-palette aria-label="ابحث"><svg><use href="#i-search"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+<!--SCREENS-->
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="#home" style="margin-bottom:14px"><svg><use href="#brand"/></svg><b>ضاد</b></a>
+        <p class="ded">نصوص التراث العربي كما وردت في مصادرها، <b>يقابلها</b> وكلاء المتطوعين، ويشهد لكل نص ختمه.</p>
+      </div>
+      <div><h4>اقرأ</h4><a href="#library">المكتبة</a><a href="#sura">القرآن الكريم</a><a href="#hadith">الحديث</a><a href="#work">الدواوين</a><a href="#root">المعاجم</a><a href="#scan">المطبوعات المصوّرة</a></div>
+      <div><h4>ساهم</h4><a href="#workshop">ساهم بوكيلك</a><a href="#review">راجع موضعاً</a><a href="#workshop">اقترح مصدراً</a><a href="#people">المساهمون</a></div>
+      <div><h4>المنهج</h4><a href="#method">كيف نتحقق</a><a href="#method">الأرقام الحية</a><a href="#data">البيانات والواجهة</a><a href="#data">برامج التشكيل</a></div>
+      <div><h4>المشروع</h4><a href="#about">عن ضاد</a><a href="#about">الشركاء</a><a href="#about">تواصل معنا</a><a href="#map">خريطة الموقع</a></div>
+      <div class="fine">
+        <span>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span>
+        <span style="display:flex;gap:10px;align-items:center">المظهر <span class="theme-sw" role="group" aria-label="المظهر"><button type="button" data-theme-set="light">نهار</button><button type="button" data-theme-set="dark">ليل</button><button type="button" data-theme-set="auto" aria-pressed="true">كجهازك</button></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="القائمة">
+    <a href="#library" data-door="library"><svg><use href="#i-lib"/></svg>المكتبة</a>
+    <a href="#search" data-door="search"><svg><use href="#i-search"/></svg>ابحث</a>
+    <a href="#workshop" data-door="workshop"><svg><use href="#i-work"/></svg>الورشة</a>
+    <a href="#people" data-door="people"><svg><use href="#i-people"/></svg>المساهمون</a>
+    <a href="#map" data-door="more"><svg><use href="#i-more"/></svg>المزيد</a>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dr-t">
+  <div class="dh"><span id="dr-seal"></span><div><h3 id="dr-t">دليل النص</h3><div class="meta" id="dr-s"></div></div><button class="x" type="button" data-close aria-label="أغلق"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="dr-b"></div>
+</aside>
+<div class="palette" id="palette" role="dialog" aria-label="ابحث في ضاد">
+  <div class="box">
+    <input id="pal-q" placeholder="اكتب بيتاً، أو كلمة، أو اسم كتاب أو راوٍ" autocomplete="off">
+    <div class="res" id="pal-r" role="listbox"></div>
+    <div class="foot"><span><kbd>↵</kbd> افتح</span><span><kbd>↑</kbd><kbd>↓</kbd> تنقّل</span><span><kbd>Esc</kbd> أغلق</span><span style="margin-inline-start:auto">يتجاهل البحث التشكيل والهمزات والتاء المربوطة</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><svg><use href="#i-check"/></svg><span></span></div>
+
+<div class="proto" dir="rtl" aria-label="أدوات النموذج">
+  <span class="tip">نموذج</span>
+  <button type="button" id="p-prev" title="الشاشة السابقة">›</button>
+  <select id="p-screen" aria-label="الشاشة"></select>
+  <button type="button" id="p-next" title="الشاشة التالية">‹</button>
+  <span class="sep"></span>
+  <button type="button" id="p-phone" aria-pressed="false">جوال</button>
+  <button type="button" id="p-dark" aria-pressed="false">ليل</button>
+  <select id="p-fonts" aria-label="مجموعة الخطوط"><option value="b">خطوط ب: المحقَّق</option><option value="a">خطوط أ: بولاق</option><option value="c">خطوط ج: القاهرة</option></select>
+</div>
+
+<script>
+/*JS*/
+</script>
+</body>
+</html>

@@ -249,3 +249,21 @@ main{max-width:1120px;margin:0 auto;padding:48px 24px 80px}
   .ic{width:56px;height:84px}.ic b{font-size:12.5px}
   .c-one .w b{font-size:56px}.c-asm p,.c-echo p{font-size:30px}.c-big b{font-size:84px}
 }
+
+/* أ, the page: the scanned page itself, the line boxed, a thread to the two readings */
+.a-rd{display:grid!important;grid-template-columns:150px 40px minmax(0,1fr);align-items:center;gap:0;justify-items:stretch!important;width:100%}
+.a-rd .scan{position:relative;height:200px;padding:26px 12px 10px;display:grid;align-content:start;gap:7px;background:#E9DFC9;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 22px -14px rgba(60,40,10,.55),inset 0 0 30px rgba(120,90,40,.18);transform:rotate(-1.2deg);overflow:hidden}
+.a-rd .scan::after{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,rgba(80,60,30,.22),transparent)}
+.a-rd .pn{position:absolute;top:8px;left:0;right:0;text-align:center;font:400 10px/1 var(--f-text);color:#6E5F47}
+.a-rd .pl{font:400 10.5px/1.25 var(--f-text);color:#4A4033;white-space:nowrap;overflow:hidden;text-align:justify;text-align-last:justify;filter:blur(.55px);opacity:.82}
+.a-rd .pl.tg{position:relative;filter:blur(.25px);opacity:1}
+.a-rd .pl.tg::before{content:"";position:absolute;inset:-3px -5px;border:1.6px solid var(--lapis);border-radius:3px;opacity:0;transform:scale(1.08);transition:opacity .3s,transform .35s var(--ease)}
+.a-rd .pl.tg.on::before{opacity:1;transform:none}
+.a-rd .lk{width:40px;height:200px;display:block}
+.a-rd .lk path{fill:none;stroke:var(--lapis);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease)}
+.a-rd .lk path.on{stroke-dashoffset:0}
+.a-rd .rd{display:grid;gap:8px;justify-items:start}
+.a-rd .ed{font-size:11px;color:var(--ink-3)}
+.a-rd .img{display:none}
+.a-rd .rows p{font-size:19px}
+@media (max-width:560px){.a-rd{grid-template-columns:104px 18px minmax(0,1fr)}.a-rd .scan{height:170px;padding:22px 8px 8px;gap:6px}.a-rd .pl{font-size:8px}.a-rd .lk{width:18px;height:170px}.a-rd .rows p{font-size:16px}}

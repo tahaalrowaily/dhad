@@ -52,9 +52,8 @@ const A = [
   scene(4, 700, `<div class="a-ec"><small class="from">الجاحظ، ت ٢٥٥ هـ</small><p><span class="ph" data-st="0">والمعاني مطروحة في الطريق</span></p>
     <svg class="ln" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path data-st="1" pathLength="1" d="M150 0 C150 30 240 20 250 50"/><path data-st="2" pathLength="1" d="M150 0 C150 30 60 20 50 50"/></svg>
     <div class="later">${LATER.map((l, k) => `<span data-st="${k + 1}"><b>${l[0]}</b><small>${l[1]}، ت ${l[2]} هـ</small></span>`).join("")}</div></div>`),
-  scene(5, 650, `<div class="a-rd"><span class="img">في سالف الازمان وتلافوا الامر</span>
-    <div class="rows"><p data-st="0"><i>أ</i><span>في سالف الازمان وتلافوا الامر</span></p><p data-st="0"><i>ب</i><span>في سالف <em class="x" data-st="1">الأزمان</em><em class="y" data-st="2">الازمان</em> وتلافوا الامر</span></p></div>
-    <p class="ok" data-st="3">اتفقت القراءتان، كما طُبع</p></div>`),
+  scene(5, 620, `<div class="a-rd"><div class="scan"><span class="pn">٢١٨</span><span class="pl">وكان من أمرهم ما كان في تلك الأيام</span><span class="pl">وكتب إليه يذكر ما جرى بينهما</span><span class="pl tg" data-st="0">في سالف الازمان وتلافوا الامر</span><span class="pl">في عجوز سنى الهلال وقد مضى</span><span class="pl">وأقام على ذلك مدة من الزمان</span><span class="pl">ثم رجع إلى ما كان عليه أولاً</span><span class="pl">والسلام عليك ورحمة الله</span></div><svg class="lk" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path data-st="1" pathLength="1" d="M40 36 C20 36 20 50 0 50"/></svg>
+    <div class="rd"><small class="ed">طبعة بعبدا، ١٨٩٨</small><div class="rows"><p data-st="1"><i>أ</i><span>في سالف الازمان وتلافوا الامر</span></p><p data-st="1"><i>ب</i><span>في سالف <em class="x" data-st="2">الأزمان</em><em class="y" data-st="3">الازمان</em> وتلافوا الامر</span></p></div><p class="ok" data-st="4">اتفقتا، كما طُبع</p></div></div>`),
   scene(6, 600, `<div class="a-id"><div class="who"><span class="mono">ي</span><div><b>يحيى بن سعيد</b><small>الأنصاري</small></div></div>
     <div class="facts"><div data-st="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><b>المدينة</b></div>
     <div data-st="1" class="life"><span class="rl"><i style="right:72%"></i></span><b>ت ١٤٤ هـ</b></div>

@@ -58,7 +58,7 @@ const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
 test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
   const v = checkIrab(alf, alfGood());
   assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
-  assert.equal((v as any).checker, "irab-0.4.0");
+  assert.equal((v as any).checker, "irab-0.5.0");
   const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
   assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
   assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);
@@ -129,4 +129,37 @@ test("i'rab: new work names a particle's meaning; a bare «حرف» is refused w
   const wrong = good();
   (wrong.lines[0].sadr[5] as any).parts[0].role = "حرف تحقيق";
   assert.match((checkIrab(task, wrong, { strict: true }) as any).reason, /not one of the book's حرف تحقيق/);
+});
+
+// Reports 19 to 30 (issues #147 to #158) and the text report #159: right parses of the Quran that irab-0.4.0 refused.
+test("i'rab: a مجزوم sukun merged into the next word, or a kasra before hamzat al-wasl, shows as سكون (#147, #150, #152 to #154, #156 to #158)", () => {
+  ok(["لَمْ", "حرف جزم"], ["نُمَكِّن", "فعل مضارع", "جزم", "سكون", 0], [["لَّ", "حرف جر"], ["كُمْ", "اسم مجرور", "مبني خفض", undefined, 2]]);
+  ok(["لَمْ", "حرف جزم"], ["يُؤْمِن", "فعل مضارع", "جزم", "سكون", 0], [["بِ", "حرف جر"], ["آيَاتِ", "اسم مجرور", "خفض", "كسرة", 2]]);
+  ok(["لَا", "حرف جزم"], ["يُسْرِف", "فعل مضارع", "جزم", "سكون", 0], ["فِّي", "حرف جر"], ["الْقَتْلِ", "اسم مجرور", "خفض", "كسرة", 2]);
+  ok(["إِن", "حرف جزم"], ["يَشَإِ", "فعل مضارع", "جزم", "سكون", 0], ["ٱللَّهُ", "فاعل", "رفع", "ضمة", 1]);
+  ok(["مَن", "حرف جزم"], ["يُضْلِلِ", "فعل مضارع", "جزم", "سكون", 0], ["اللَّهُ", "فاعل", "رفع", "ضمة", 1]);
+  no(/does not show a سكون/, ["لَمْ", "حرف جزم"], ["يَكْتُب", "فعل مضارع", "جزم", "سكون", 0], ["زَيْدٌ", "فاعل", "رفع", "ضمة", 1]);
+  no(/does not show a سكون/, ["إِن", "حرف جزم"], ["يَشَإِ", "فعل مضارع", "جزم", "سكون", 0], ["زَيْدٌ", "فاعل", "رفع", "ضمة", 1]);
+});
+
+test("i'rab: «أَلَّا» is أنْ with لا (حرف نصب), and «مِمَّن» starts with the preposition «مِ» (#148, #149, #151, #155)", () => {
+  ok(["أَلَّا", "حرف نصب"], ["تَعْبُدُوا", "فعل مضارع", "نصب", "حذف النون", 0]);
+  ok([["أَ", "حرف نصب"], ["لَّا", "حرف نفي"]], ["تَجُوعَ", "فعل مضارع", "نصب", "فتحة", 0]);
+  no(/not one of the book's حرف نصب/, [["أَ", "حرف نصب"], ["لَمْ", "حرف جزم"]], ["تَجُوعْ", "فعل مضارع", "جزم", "سكون", 1]);
+  ok([["عَ", "حرف جر"], ["مَّا", "اسم مجرور", "مبني خفض", undefined, 0]]);
+  no(/not one of the book's حرف جر/, [["مِ", "حرف جر"], ["نْهُ", "اسم مجرور", "مبني خفض", undefined, 0]]);
+  ok([["مِ", "حرف جر"], ["مَّن", "اسم مجرور", "مبني خفض", undefined, 0]]);
+});
+
+test("i'rab: a conditional noun («مَن») makes its verb مجزوم while it keeps a noun's role (#158)", () => {
+  ok([["وَ", "حرف عطف"], ["مَن", "مبتدأ", "مبني رفع"]], ["يُضْلِلِ", "فعل مضارع", "جزم", "سكون", 1], ["اللَّهُ", "فاعل", "رفع", "ضمة", 2]);
+  no(/conditional noun/, [["وَ", "حرف عطف"], ["زَيْدٌ", "مبتدأ", "رفع", "ضمة"]], ["يَكْتُبْ", "فعل مضارع", "جزم", "سكون", 1]);
+});
+
+test("i'rab: a word whose word is in the verse before the task takes \"of\": \"before\", only in the first line (#159)", () => {
+  ok([["وَ", "حرف عطف"], ["اخْتِلَافِ", "معطوف", "خفض", "كسرة", "before" as any]], ["اللَّيْلِ", "مضاف إليه", "خفض", "كسرة", 1]);
+  const two = (of: unknown) => checkIrab({ id: "irab/x/q", section: "irab", lines: [{ n: 1, sadr: "زَيْدٌ", ajuz: "" }, { n: 2, sadr: "وَبَكْرٌ", ajuz: "" }] } as any,
+    { task: "irab/x/q", lines: [{ n: 1, sadr: [{ w: "زَيْدٌ", role: "مبتدأ", case: "رفع", sign: "ضمة" }], ajuz: [] }, { n: 2, sadr: [{ w: "وَبَكْرٌ", parts: [{ t: "وَ", role: "حرف عطف" }, { t: "بَكْرٌ", role: "معطوف", case: "رفع", sign: "ضمة", of }] }], ajuz: [] }] } as any) as any;
+  assert.equal(two(0).verdict, "ACCEPTED", two(0).reason);
+  assert.match(two("before").reason, /only for a word in the first line/);
 });

@@ -1043,3 +1043,24 @@ body.readmode .lensbar{justify-content:space-between}
 .hero-kick::before{content:"";width:22px;height:2px;background:var(--rubric);border-radius:2px;flex:none}
 .hero-kick a{color:var(--rubric);font-weight:600}
 @container app (max-width:760px){.hero-kick{font-size:13.5px;margin-bottom:10px}}
+/* home spacing: one rhythm. Sections 64 apart, the hero's two columns start on one line, the title in two lines */
+.hero{align-items:start;padding:48px 0 0;gap:clamp(36px,4.6cqi,64px)}
+.hero h1{font-size:clamp(34px,4.1cqi,54px);line-height:1.22}
+.hero .lede{margin-top:16px}
+.hero .bigsearch{margin-top:28px}
+.specimen-wrap{padding-top:2px}
+.ls-tabs{margin-bottom:12px}
+.notes{margin-top:18px;gap:20px}
+.ledger{margin-top:64px}
+.join{margin-top:64px}
+.sources-strip{margin-top:24px}
+.specimen .foot{margin-top:20px;padding-top:16px}
+.ls-proof{margin-top:14px}
+@container app (max-width:900px){.hero{padding-top:28px;gap:32px}.ledger{margin-top:48px}}
+@container app (max-width:760px){.hero h1{font-size:32px}.sh{margin:48px 0 18px}.join{margin-top:48px;padding:28px 22px}.ledger{margin-top:40px}.notes{gap:10px;margin-top:14px}}
+@container app (max-width:760px){
+  .specimen .foot{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px 14px;align-items:center}
+  .specimen .foot .btn{grid-column:1/-1;justify-self:stretch;justify-content:center}
+  .specimen.live .who{min-height:6.4em}
+  .specimen.live .ls-stage{height:136px}
+}

@@ -866,3 +866,14 @@ i.kd{font-style:normal}i.kd::before{content:attr(data-k)}
 .hc-f small a{display:inline-block;padding-block:8px;font-size:.76rem}
 /* search: «المادة كاملة» under each dictionary hit */
 @media (max-width:760px){.hit .meta a{display:inline-block;padding-block:8px}}
+/* Finished shared targets: kept for good, with the names of everyone who worked in them. */
+.fin-list{display:grid;gap:12px}
+.fin{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r,14px);padding:14px 18px}
+.fin .gi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--teal,#1f5c5c);color:#E9B44C}
+.fin b{font-size:1rem}
+.fin p{margin:4px 0 0;line-height:1.9}
+.fin-names{font-size:.92rem;color:var(--ink-2,inherit)}
+.fin-names a{color:var(--lapis,inherit);text-decoration:none}
+.fin-names a:hover{text-decoration:underline}
+.fin-line{margin:12px 0 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fin-line svg{width:18px;height:18px;color:var(--teal,#1f5c5c)}

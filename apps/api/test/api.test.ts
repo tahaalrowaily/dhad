@@ -124,15 +124,15 @@ test("browse lists poems and shows an accepted poem with its feet", async () => 
   const list = await (await call("/api/poems")).json() as any;
   assert.equal(list.collections[0].poems, 3);
   assert.equal(list.collection, "examples");
-  assert.equal(list.collections[0].done, 3); // the first test marked the other examples done
+  assert.equal(list.collections[0].done, 2); // closed where two owners gave the same vowelling (one owner alone leaves it open)
   const none = await (await call("/api/poems?collection=nope")).json() as any;
   assert.equal(none.collection, "examples"); // an unknown name falls back to the busiest collection
   const done = list.poems.find((p: any) => p.id === "meter/example-02");
-  assert.equal(done.status, "done");
+  assert.equal(done.status, "open"); // one owner's accepted vowelling: shown, and open for a second owner to agree
   assert.equal(done.meter_ar, "الطويل");
   assert.equal(done.rhyme, "ل");
   const one = await (await call("/api/poem/" + encodeURIComponent("meter/example-02"))).json() as any;
-  assert.equal(one.status, "done");
+  assert.equal(one.status, "open");
   assert.equal(one.lines[0].ajuz_feet, "فعولن مفاعيلن فعولُ مفاعلن");
   assert.ok(one.lines[0].ajuz_v.includes("فَحَوْمَلِ"));
   assert.ok(one.source.url.startsWith("https://github.com/example/poetry/blob/0000000/"));
@@ -455,16 +455,16 @@ test("community: any owner can target an item, confirm closed work, and the hist
   const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
   const work = { task: id, meter: "tawil", lines: [{ n: 1, ...IMRU }] };
   const owners = ["other-token", "squatter-token", "renamed-token"];
-  // The first owner targets the item directly; it closes on accept (a meter task needs one).
+  // The first owner targets the item directly; it stays open until a second owner gives the same vowelling.
   const l1 = await (await as(owners[0])("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
   assert.equal(l1.task.id, id);
   const s1 = await (await as(owners[0])("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l1.lease.id, agent: "t", model: "m1", result: work }) })).json() as any;
   assert.equal(s1.points, 8);
-  // Two more owners confirm the closed item: a quarter of the price each, counted as not independent.
-  for (const tok of owners.slice(1)) {
+  // The second owner agrees and closes it (full price); the third confirms the closed item (a quarter of the price).
+  for (const [i, tok] of owners.slice(1).entries()) {
     const l = await (await as(tok)("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
     const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l.lease.id, agent: "t", model: "m2", result: work }) })).json() as any;
-    assert.equal(s.points, 2);
+    assert.equal(s.points, i === 0 ? 8 : 2);
   }
   // The same owner cannot take it again; a wrong result shows as refused with its reason.
   assert.equal((await as(owners[0])("/api/desk/next?task=" + encodeURIComponent(id))).status, 409);
@@ -623,7 +623,8 @@ test("a checker report: refused while the checker accepts, kept while it refuses
   const sub = db.prepare("SELECT verdict, points FROM submissions WHERE task_id = 'meter/report-01' AND owner = 'other'").get() as any;
   assert.deepEqual({ ...sub }, { verdict: "ACCEPTED", points: 10 });
   assert.equal((db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any).points, before + 10);
-  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'meter/report-01'").get() as any).status, "done");
+  // One owner's vowelling, however right, leaves the item open for a second owner to agree.
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'meter/report-01'").get() as any).status, "open");
   // With the report answered, its fix task leaves the pool.
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(`oss/checker/${kept.id}`) as any).status, "unresolved");
   const list = await (await call("/api/checker-reports")).json() as any;
@@ -887,4 +888,27 @@ test("reviewers: apply, sign with the key once approved, reviews listed with the
   db.prepare("UPDATE reviewers SET status = 'withdrawn', key_hash = NULL WHERE id = ?").run(id);
   assert.equal((await (await call("/api/reviews")).json() as any).reviews.length, 1);
   assert.equal((await sign(key, { kind: "poem", unit, verdict: "same", print: "طبعة" })).status, 401);
+});
+
+test("shared targets: a finished target keeps its names, the next in the queue opens, and its workers get «شريك الإنجاز»", async () => {
+  const p = "meter/0001AbuTalibCabdManaf.Diwan.JK007501/";
+  for (const [n, status] of [["p0001", "done"], ["p0002", "unresolved"]] as const)
+    db.prepare("INSERT INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'meter', '{}', 8, ?, 't')").run(p + n, status);
+  for (const o of ["goal-a", "goal-b"]) {
+    db.prepare("INSERT OR IGNORE INTO owners (handle, points, accepted) VALUES (?, 8, 1)").run(o);
+    db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}')").run(p + "p0001", o);
+  }
+  db.prepare("INSERT INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'meter', '{}', 8, 'open', 't')").run("meter/0001ImruQaysIbnHujr.Diwan.JK007512/p0001");
+  const realNow = Date.now;
+  Date.now = () => realNow() + 3_600_000; // past the ten minutes the targets are kept
+  try {
+    const d = await (await call("/api/targets")).json() as any;
+    const fin = d.finished.find((t: any) => t.id === "abutalib");
+    assert.ok(fin, "Abu Talib's diwan is finished: one task closed, one set aside, none left");
+    assert.deepEqual(fin.names.map((x: any) => x.handle).sort(), ["goal-a", "goal-b"]);
+    assert.ok(!d.targets.some((t: any) => t.id === "abutalib"));
+    assert.ok(d.targets.some((t: any) => t.id === "imruqays"), "the next target in the queue opens in its place");
+    const o = await (await call("/api/owner/goal-a")).json() as any;
+    assert.deepEqual(o.goals, [{ id: "abutalib", title: "وزن ديوان أبي طالب وتشكيله" }]);
+  } finally { Date.now = realNow; }
 });

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/site.css?v=13">
 <link rel="stylesheet" href="/ui.css?v=5">
 <link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=27">
+<link rel="stylesheet" href="/c.css?v=28">
 <style>
 /* Contribute: the one line to copy first, then what the agent will do, then where work is needed. */
 .top-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -67,10 +67,10 @@
 <body>
 <header class="top"></header>
 <script src="/nav.js?v=12"></script>
-<script src="/ui.js?v=20"></script>
+<script src="/ui.js?v=21"></script>
 <script src="/look.js?v=11"></script>
 <script src="/tasks.js?v=7"></script>
-<script src="/rewards.js?v=2"></script>
+<script src="/rewards.js?v=3"></script>
 
 <main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
   <div class="page-head rv">
@@ -120,6 +120,8 @@
   <section class="section rv" id="goals" aria-labelledby="goals-h">
     <div class="sec-head"><h2 class="m-h2" id="goals-h">أهداف مشتركة</h2><span class="note">كل عمل مقبول يملأ شريط هدفه، ولا موعد ينتهي فيه</span></div>
     <div id="goal-list"><p class="loading">جارٍ التحميل…</p></div>
+    <div class="sec-head" id="done" style="margin-top:26px"><h3 class="m-h2">أهداف اكتملت</h3><span class="note">تبقى هنا بأسماء من عملوا فيها، ويأتي بعدها هدف جديد</span></div>
+    <div id="goal-done"><p class="loading">جارٍ التحميل…</p></div>
   </section>
 
   <div class="lower section">
@@ -205,7 +207,7 @@
   }
   load();
 
-  dhadGoals($("goal-list"),{max:4});
+  dhadGoals($("goal-list"),{max:4,finished:$("goal-done")});
   var R=dhadRewards;
   $("levels").innerHTML=R.LEVELS.map(function(l,i){return '<div><span class="lv">'+dhadAr(i+1)+'</span><b>'+esc(l.name)+'</b><span class="pts">'+(l.at?dhadAr(l.at)+' نقطة':'من البداية')+'</span><span class="op">'+esc(l.opens)+'</span></div>';}).join("");
   var show=[];

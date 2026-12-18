@@ -10,16 +10,36 @@ import { METERS } from "./meters.ts";
 
 export interface Contribution { owner: string; section: string; result: any; output: any; independent: boolean }
 
+/**
+ * Vowelled text as a key for comparing two owners' work: the same reading written another way gives the same key.
+ * Marks in one order (a shadda before or after its vowel), ٱ (the wasla) as ا, the dagger alif and the small waw and
+ * ya of the Quran's spelling («ٱللَّٰهِ», «وَحْدَهُۥ»), and the sukun and tatweel some agents leave out are folded away;
+ * a different vowel (مُنْصِبُ, مُنْصِبِ) still differs.
+ */
+export function sameReading(s: unknown): string {
+  return String(s ?? "").normalize("NFC").replace(/ٱ/g, "ا").replace(/[ٰۥۦْۡـ]/g, "").replace(/\s+/g, " ").trim();
+}
+
 /** The parts of one accepted result, each a short key; the same work gives the same keys. */
 export function partsOf(section: string, result: any, output: any): string[] {
   const ws = (s: string) => String(s ?? "").replace(/\s+/g, " ").trim();
   switch (section) {
     case "meter":
-      return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${ws(l.sadr)}|${ws(l.ajuz)}`))];
+      return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`))];
     case "citation":
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
-    case "irab":
-      return output?.roles ?? [];
+    case "irab": {
+      // One key per word part, placed by its word (line, half, word number) and spelled, so a word cut into parts
+      // another way (وَ + قَالَ, a pronoun set apart) differs alone instead of shifting every word after it. A
+      // particle's or a verb's place written «لا محل» or left out says the same thing.
+      const same = (v: unknown) => (v === "لا محل" ? "" : ws(String(v ?? "")));
+      if (!Array.isArray(result?.lines)) return (output?.roles ?? []).map((r: string) => r.split(":").map(same).join(":"));
+      const out: string[] = [];
+      for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) => {
+        for (const p of w?.parts?.length ? w.parts : [w]) out.push(`${l.n}:${half}:${i}:${ws(p?.t ?? p?.w)}:${ws(p?.role)}:${same(p?.case)}:${same(p?.place)}`);
+      });
+      return out;
+    }
     case "oss":
       return output?.pr ? [`pr:${output.pr}`] : [];
     case "bio":
@@ -42,8 +62,13 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return (output?.matches ?? []).map((m: any) => `${m.id}:${m.same ? "same" : "other"}`);
     case "proverb":
       return String(output?.shape ?? "").split(",").filter(Boolean);
-    case "scan":
-      return output?.lines ?? (output?.blank ? ["blank"] : []);
+    case "scan": {
+      // Verses and notes line by line; the prose as one run of words (as the checker's key has it), so two owners
+      // who cut the page into paragraphs differently still agree.
+      if (!output?.lines) return output?.blank ? ["blank"] : [];
+      const prose = String(output.key ?? "").split("\n¶")[1];
+      return [...output.lines.filter((l: string) => !l.startsWith("p:")), ...(prose ? ["p:" + prose] : [])];
+    }
     case "structure": case "isnad": case "names": case "purpose": case "rhetoric": case "said":
       return (output?.marks ?? []).map((m: any) => `${m.label}:${m.start ?? ""}-${m.end ?? ""}:${m.pair ?? ""}`);
     case "saj":
@@ -63,9 +88,47 @@ export function partsOf(section: string, result: any, output: any): string[] {
   }
 }
 
+/** Where two owners agreeing is the proof (a parsing, a vowelling), the work closes on agreement, slot by slot. */
+export const AGREE_SECTIONS = new Set(["irab", "meter"]);
+/** Each slot of a result (a word of a parsing; a line of a vowelling, and the meter) and what the owner gave for it. */
+export function slotsOf(section: string, result: any): Map<string, string> | null {
+  const m = new Map<string, string>(), same = (v: unknown) => (v === "لا محل" ? "" : String(v ?? "").trim());
+  if (section === "irab") {
+    if (!Array.isArray(result?.lines)) return null;
+    for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) =>
+      m.set(`${l.n}:${half}:${i}`, (w?.parts?.length ? w.parts : [w]).map((p: any) => `${sameReading(p?.t ?? p?.w)}:${String(p?.role ?? "").trim()}:${same(p?.case)}:${same(p?.place)}`).join("+")));
+    return m;
+  }
+  if (section === "meter") {
+    if (!Array.isArray(result?.lines)) return null;
+    m.set("meter", String(result?.meter ?? ""));
+    for (const l of result.lines) m.set(String(l.n), l.unscannable ? "unscannable" : `${sameReading(l.sadr)}|${sameReading(l.ajuz)}`);
+    return m;
+  }
+  return null;
+}
+/**
+ * True when every slot of the work has the same answer from at least two owners (each owner's latest result counts
+ * once): two agents agree on all of it, or a third settles where two differed. Null for a section that closes otherwise.
+ */
+export function agreedByTwo(section: string, items: { owner: string; result: any }[]): boolean | null {
+  if (!AGREE_SECTIONS.has(section)) return null;
+  const byOwner = new Map<string, any>();
+  for (const c of items) byOwner.set(c.owner, c.result);
+  if (byOwner.size < 2) return false;
+  const votes = new Map<string, Map<string, number>>();
+  for (const r of byOwner.values()) {
+    const s = slotsOf(section, r);
+    if (!s) return false;
+    for (const [k, v] of s) { const c = votes.get(k) ?? new Map<string, number>(); c.set(v, (c.get(v) ?? 0) + 1); votes.set(k, c); }
+  }
+  return votes.size > 0 && [...votes.values()].every((c) => Math.max(...c.values()) >= 2);
+}
+
 /** What a part says, for a reader (the line's letters, the quotation's place, the piece's type…). */
 export function partLabel(section: string, key: string): string {
   if (section === "meter") return key.startsWith("meter:") ? "البحر" : `البيت ${key.split(":")[0]}`;
+  if (section === "irab") { const [n, , , t, role, c, place] = key.split(":"); return t ? `${n}، «${t}»: ${role}${c ? "، " + c : ""}${place ? " (" + place + ")" : ""}` : key; }
   if (section === "lemma") { const [i, kind, root] = key.split(":"); return `الكلمة ${Number(i) + 1}: ${kind}${root ? " " + root : ""}`; }
   return key;
 }

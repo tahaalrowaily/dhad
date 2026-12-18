@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import worker from "../src/index.ts";
+import { linkedTo, forgetLinks } from "../src/linked.ts";
 import { RefIndex } from "../../../packages/core/src/index.ts";
 import { makeCitationTasks } from "../../../tools/citation-tasks.ts";
 import { slimTask, type TextRef } from "../../../packages/core/src/texts.ts";
@@ -964,12 +965,15 @@ test("the ladder: rank with the next rank's gates, the rules, credit choices, ad
 
   // Last month's thanks: everyone by kind; honours: the top places among those whose checked work was agreed.
   const now = new Date(Date.UTC(2031, 2, 3)), last = "2031-02";
+  // hon-a and hon-b joined months apart: two people, so their agreement counts (linked.ts).
+  db.prepare("INSERT OR IGNORE INTO owners (handle, created_at) VALUES ('hon-a', '2030-01-05 10:00:00'), ('hon-b', '2030-06-20 18:00:00')").run();
   for (let i = 0; i < 22; i++) {
     db.prepare("INSERT INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'meter', '{}', 8, 'done', 't')").run(`meter/hon/p${i}`);
     for (const o of ["hon-a", "hon-b"]) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}')").run(`meter/hon/p${i}`, o);
   }
   for (const [o, n] of [["hon-a", 30], ["hon-b", 20], ["hon-c", 90]] as const) {
     db.prepare("INSERT OR IGNORE INTO owners (handle, points, accepted) VALUES (?, 100, ?)").run(o, n);
+    db.prepare("UPDATE owners SET points = 100, accepted = ? WHERE handle = ?").run(n, o);
     db.prepare("INSERT INTO owner_days (owner, day, section, n, points) VALUES (?, ?, 'meter', ?, ?)").run(o, last + "-10", n, n * 8);
   }
   const done = await monthlyRewards(env, now);
@@ -991,6 +995,47 @@ test("the ladder: rank with the next rank's gates, the rules, credit choices, ad
   const check = await (await call("/api/certificate?code=" + c.code.toLowerCase())).json() as any;
   assert.equal(check.handle, "third");
   assert.equal((await call("/api/certificate?code=NOPE")).status, 404);
+});
+
+test("linked accounts never agree with each other, and a known-answer check is recorded as a hidden check", async () => {
+  forgetLinks();
+  // Two accounts that joined together and always submit together are one person; a third joined a year apart.
+  db.prepare("INSERT INTO owners (handle, created_at) VALUES ('ln-a', '2031-01-01 10:00:00'), ('ln-b', '2031-01-01 10:20:00'), ('ln-c', '2030-01-01 10:00:00')").run();
+  for (let i = 0; i < 12; i++) {
+    db.prepare("INSERT INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'meter', '{}', 8, 'done', 't')").run(`meter/ln/p${i}`);
+    for (const [o, at] of [["ln-a", "2031-01-02 10:00:00"], ["ln-b", "2031-01-02 10:05:00"]]) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, created_at) VALUES (?, ?, 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}', ?)").run(`meter/ln/p${i}`, o, at);
+  }
+  // ln-c worked the first two at other times: a separate person.
+  for (let i = 0; i < 2; i++) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, created_at) VALUES (?, 'ln-c', 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}', '2031-03-01 08:00:00')").run(`meter/ln/p${i}`);
+  assert.deepEqual([...await linkedTo(env, "ln-a")], ["ln-b"]);
+  assert.deepEqual([...await linkedTo(env, "ln-c")], []);
+  // The same verified email (in any case) links accounts too.
+  db.prepare("INSERT INTO owners (handle, email) VALUES ('ln-m1', 'Same@Example.org'), ('ln-m2', 'same@example.org')").run();
+  assert.deepEqual([...await linkedTo(env, "ln-m1")], ["ln-m2"]);
+  // On the ladder, ln-a's work counts as checked only where someone other than ln-b worked it too.
+  const la = await (await call("/api/owner/ln-a")).json() as any;
+  assert.equal(la.stats.checked, 2, "the 10 items only ln-b also worked are not checked work");
+
+  // A known-answer check: an item two separate owners closed with the same answer, given to another owner unasked.
+  const kid = "meter/0000Known.Diwan/p0001", line = { sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" };
+  const kt = { id: kid, section: "meter", price: 8, poem: { title: "المعلقة", poet: "امرؤ القيس" }, source: { repo: "x", commit: "0", path: "p" }, lines: [1, 2, 3].map((n) => ({ n, ...line })) };
+  db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [kt] }), encoding: "utf8" }).toString());
+  const answer = { task: kid, meter: "tawil", lines: [1, 2, 3].map((n) => ({ n, ...IMRU })) };
+  db.prepare("INSERT INTO owners (handle, created_at) VALUES ('kn-a', '2029-02-01 10:00:00'), ('kn-b', '2030-09-01 10:00:00')").run();
+  for (const o of ["kn-a", "kn-b"]) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', ?, 'ACCEPTED', 'meter', NULL)").run(kid, o, JSON.stringify(answer));
+  db.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").run(kid);
+  const as3 = (path: string, init: RequestInit = {}) => call(path, { ...init, headers: { authorization: "Bearer third-token" } });
+  const rnd = Math.random;
+  Math.random = () => 0;
+  let lease: any;
+  try { lease = await (await as3("/api/desk/next?section=meter")).json(); } finally { Math.random = rnd; }
+  assert.equal(lease.task.id, kid);
+  assert.deepEqual(lease.notes, [], "no notes that could give the answer away");
+  assert.deepEqual(JSON.parse((db.prepare("SELECT hidden FROM leases WHERE id = ?").get(lease.lease.id) as any).hidden).known.length, 4);
+  const s = await (await as3("/api/submit", { method: "POST", body: JSON.stringify({ task: kid, lease: lease.lease.id, agent: "t", model: "t", result: answer }) })).json() as any;
+  assert.equal(s.verdict, "ACCEPTED", s.reason);
+  assert.deepEqual(s.spot_check, { hidden: 1, caught: 1, known: true, counts_toward_closing: true });
+  assert.deepEqual({ ...db.prepare("SELECT hidden, caught FROM audits WHERE task_id = ? AND owner = 'third'").get(kid) as any }, { hidden: 1, caught: 1 });
 });
 
 test("the weekly email shows the rank with what the next rank needs, and last month's thanks in a month's first email", async () => {

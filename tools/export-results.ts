@@ -10,7 +10,13 @@ import { feetArabic } from "../packages/core/src/index.ts";
 export interface Exported {
   id: number; task_id: string; owner: string; agent: string; model: string; checker: string; created_at: string;
   result: any; output: any;
+  /** The contributor's display name and whether they asked for no public credit (from /api/export). */
+  name?: string | null; credit_off?: number;
 }
+
+/** Who to credit for a record: the display name the owner chose, else the account; nobody when they asked for no
+ *  public credit (docs/PLAN-rewards.md). */
+export const creditOf = (r: Exported): string | null => (r.credit_off ? null : r.name || "@" + r.owner);
 
 const collectionOf = (taskId: string) => {
   const s = taskId.replace(/^[a-z]+\//, "").replace(/-c\d+$/, "");
@@ -22,7 +28,10 @@ export function toRecords(rows: Exported[]) {
   const latest = new Map<string, Exported>();
   // Dictionary entries and word-engine roots keep one result per owner; other tasks their latest.
   for (const r of rows) latest.set(/^(dict|morph|lemma)\//.test(r.task_id) ? `${r.task_id}|${r.owner}` : r.task_id, r);
-  return [...latest.values()].sort((a, b) => a.task_id.localeCompare(b.task_id)).map((r) => {
+  return [...latest.values()].sort((a, b) => a.task_id.localeCompare(b.task_id)).map((r) => ({ ...recordOf(r), by: creditOf(r) }));
+}
+
+function recordOf(r: Exported): any {
     const section = r.task_id.split("/")[0];
     if (section === "lemma") {
       // Each owner's tags for the words of a poem part (two owners tag every text blind).
@@ -76,7 +85,6 @@ export function toRecords(rows: Exported[]) {
       }),
       label: "checked", checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at,
     };
-  });
 }
 
 async function main() {
@@ -133,6 +141,8 @@ async function main() {
     "Written once a day from the live site by `tools/export-results.ts` (GitHub Action `daily-export`).",
     "Every record here passed the automatic check named in its `checker` field.", "",
     "Texts come from their pinned sources and keep the source license (OpenITI: CC BY-NC-SA 4.0).", "",
+    "Each record names its contributor in `by`: the name they chose on the site, else their account (`@handle`);",
+    "`by` is null where the contributor asked for no public credit.", "",
     "| Section | Collection | Accepted tasks | Lines, quotations or pieces |", "| --- | --- | --- | --- |", ...summary.sort(), "",
     ...(slips.length ? [
       `\`slips/possible-slips.jsonl\`: ${slips.length} places where a book's quotation differs from its reference, word by word`,

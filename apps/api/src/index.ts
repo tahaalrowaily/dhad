@@ -12,6 +12,8 @@ import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
 import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
+import { KNOWN_SECTIONS, KNOWN_EVERY, KNOWN_MIN_PARTS, agreedParts, compareKnown } from "../../../packages/core/src/known.ts";
+import { linkedTo, groupOf } from "./linked.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
@@ -649,7 +651,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
-  let row: TaskRow | null, gap = 0;
+  let row: TaskRow | null, gap = 0, known: string[] | null = null;
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>();
@@ -665,6 +667,8 @@ async function deskNext(req: Request, env: Env, url: URL) {
     row = null;
     // A work the owner looks after (adopted, from «محقِّق»): its tasks come to them first (docs/PLAN-rewards.md).
     if (!prefix) { const a = await activeAdoption(env, who); if (a && a.section === section) row = await randomOpenIn(env, section, a.work, who); }
+    // A known-answer check, now and then, for the kinds that close on agreement.
+    if (!prefix && !row) { const k = await knownFor(env, section, who); if (k) { row = k.row; known = k.known; } }
     // Second checks: from «مقابِل» with the tier «موثوق», half the picks are items waiting for a second owner's work.
     if (!prefix && !row && Math.random() < 0.5) row = await secondCheckFor(env, section, who);
     // A scanned page or its vowels: most picks go to a print of a work the site holds, while one has open pages.
@@ -694,11 +698,12 @@ async function deskNext(req: Request, env: Env, url: URL) {
     task = { ...task, found: known.filter((k) => !hidden.some((h) => sameSpan(h, k))) };
   }
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, hidden.length ? JSON.stringify(hidden) : null, afterPublic),
+    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, known ? JSON.stringify({ known }) : hidden.length ? JSON.stringify(hidden) : null, afterPublic),
     // A done item stays done while others confirm it.
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
   ]);
-  const [notes, reward] = await Promise.all([notesFor(env, row.id), rewardFor(env, row, who)]);
+  // A known-answer check carries no notes: the notes on a closed item could give its answer away.
+  const [notes, reward] = await Promise.all([known ? Promise.resolve([] as any) : notesFor(env, row.id), rewardFor(env, row, who)]);
   // Picked because its evidence is thin: the agent is told why this item came first.
   const why = gap === 2 ? "This text is in one source only so far: careful work here counts most." : gap === 1 ? "The prints of this text differ from it: careful work here counts most." : "";
   return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) + (why ? String.fromCharCode(10, 10) + why : ""), ...(gap ? { gap } : {}) });
@@ -771,7 +776,41 @@ async function slipStatements(env: Env, task: any, who: string, output: any[]) {
 
 async function leaseHidden(env: Env, leaseId: string, taskId: string, who: string): Promise<Span[] | null> {
   const l = await env.DB.prepare("SELECT hidden FROM leases WHERE id = ? AND task_id = ? AND owner = ? AND active = 1 AND expires_at > datetime('now')").bind(leaseId, taskId, who).first<{ hidden: string | null }>();
-  return l ? JSON.parse(l.hidden ?? "[]") : null;
+  if (!l) return null;
+  const h = JSON.parse(l.hidden ?? "[]");
+  return Array.isArray(h) ? h : [];
+}
+/** The agreed answer a known-answer lease was given to compare with (null for every other lease). */
+async function leaseKnown(env: Env, leaseId: string): Promise<string[] | null> {
+  const l = await env.DB.prepare("SELECT hidden FROM leases WHERE id = ?").bind(leaseId).first<{ hidden: string | null }>();
+  const h = l?.hidden ? JSON.parse(l.hidden) : null;
+  return h && !Array.isArray(h) && Array.isArray(h.known) ? h.known : null;
+}
+
+/**
+ * A known-answer check (core known.ts): about one pick in KNOWN_EVERY, of the kinds that close on agreement, is an
+ * item already closed whose answer two or more owners (not linked to each other, nor to this owner) gave the same.
+ * The agent is not told; the item is leased like any other. Null for every other pick.
+ */
+async function knownFor(env: Env, section: string, who: string): Promise<{ row: TaskRow; known: string[] } | null> {
+  if (!KNOWN_SECTIONS.has(section) || Math.random() >= 1 / KNOWN_EVERY) return null;
+  const top = (await env.DB.prepare("SELECT MAX(id) AS m FROM submissions").first<{ m: number | null }>())?.m ?? 0;
+  const lo = Math.max(0, Math.floor(top - Math.random() * 40000));
+  const ids = (await env.DB.prepare(
+    "SELECT s.task_id FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.id > ? AND s.id <= ? AND s.verdict = 'ACCEPTED' AND t.section = ? AND t.status = 'done' GROUP BY s.task_id HAVING COUNT(DISTINCT s.owner) >= 2 AND SUM(s.owner = ?) = 0 LIMIT 8",
+  ).bind(lo - 5000, lo + 5000, section, who).all<{ task_id: string }>()).results;
+  const mine = await linkedTo(env, who);
+  for (const { task_id } of ids) {
+    const items = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(task_id).all<{ owner: string; result: string; output: string | null }>()).results
+      .map((r) => ({ owner: r.owner, result: JSON.parse(r.result), output: r.output ? JSON.parse(r.output) : null }));
+    if (items.some((w) => w.owner === who || mine.has(w.owner))) continue;
+    if (await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(task_id, who).first()) continue;
+    const known = agreedParts(section, items, await groupOf(env, items.map((w) => w.owner)));
+    if (known.length < KNOWN_MIN_PARTS) continue;
+    const row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(task_id).first<TaskRow>();
+    if (row) return { row, known };
+  }
+  return null;
 }
 
 /** Quotations already found in a citation part: the baseline's, then each accepted agent's additions. */
@@ -997,7 +1036,8 @@ async function submit(req: Request, env: Env) {
   const reward = v.verdict === "ACCEPTED" && !redo ? await rewardFor(env, { id: body.task, price: row.price, created_at: row.created_at }, who) : null;
   const cut = reward ? await lightOverCap(env, row.section, row.price, who) : false;
   const factor = reward ? { need: reward.need, care: reward.care, cut } : undefined;
-  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, independent, lease: body.lease, notes, redo, factor });
+  const known = await leaseKnown(env, String(body.lease));
+  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, known, independent, lease: body.lease, notes, redo, factor });
   await env.DB.batch(stmts);
   return json({ ...v, points: v.points, ...(reward ? { reward: { ...reward, light_over_cap: cut } } : {}), ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
@@ -1007,7 +1047,7 @@ async function submit(req: Request, env: Env) {
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
  * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
  */
-async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: string[] | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
@@ -1016,7 +1056,10 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   if (o.redo) v.points = 0;
   // Need × care (and half for light work past the daily count), on what the checker gave.
   if (o.factor && v.verdict === "ACCEPTED") v.points = earned(v.points, o.factor.need, o.factor.care, o.factor.cut);
-  const spot = v.verdict === "ACCEPTED" && hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
+  // A known-answer check counts as one hidden check, caught when the work gives the agreed answer (core known.ts).
+  const spot = v.verdict !== "ACCEPTED" ? null
+    : o.known?.length ? { hidden: 1, caught: compareKnown(row.section, o.known, o.result, v.output).caught ? 1 : 0, known: true }
+    : hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
 
   const stmts = [
@@ -1028,12 +1071,14 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // A parsing or a vowelling (meter) closes when two owners agree on all of it (below). A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
     // A scanned page closes when another owner typed the same verses; other sections count owners.
+    // Linked accounts (linked.ts) count as one owner, and never as agreeing with each other.
+    const people = async (owners: { owner: string }[]) => { const g = await groupOf(env, [who, ...owners.map((r) => r.owner)]); return new Set(owners.map((r) => g(r.owner)).filter((x) => x !== g(who))).size; };
     const others = row.section === "scan" || row.section === "harakat"
-      ? (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).first<{ n: number }>())?.n ?? 0
+      ? await people((await env.DB.prepare("SELECT DISTINCT owner FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).all<{ owner: string }>()).results)
       : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || row.section === "wd" || row.section === "takhrij" || row.section === "lost" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
-      ? (await env.DB.prepare(
-          "SELECT COUNT(DISTINCT s.owner) AS n FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
-        ).bind(body.task, who).first<{ n: number }>())?.n ?? 0
+      ? await people((await env.DB.prepare(
+          "SELECT DISTINCT s.owner FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
+        ).bind(body.task, who).all<{ owner: string }>()).results)
       : 1;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
@@ -1069,7 +1114,8 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
       const before = (await env.DB.prepare(
         "SELECT s.owner, s.result FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden) ORDER BY s.id",
       ).bind(body.task, who).all<{ owner: string; result: string }>()).results;
-      agreed = agreedByTwo(row.section, [...before.map((r) => ({ owner: r.owner, result: JSON.parse(r.result) })), { owner: who, result: body.result }]);
+      const g = await groupOf(env, [who, ...before.map((r) => r.owner)]);
+      agreed = agreedByTwo(row.section, [...before.filter((r) => g(r.owner) !== g(who)).map((r) => ({ owner: g(r.owner), result: JSON.parse(r.result) })), { owner: g(who), result: body.result }]);
     }
     const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : agreed !== null ? careful && agreed : careful && others >= (MARKUP[row.section] ? 2 : 1));
     if (body.lease) stmts.push(
@@ -2927,7 +2973,7 @@ export default {
         const after = Number(url.searchParams.get("after") ?? 0) || 0;
         const limit = Math.min(500, Number(url.searchParams.get("limit") ?? 500) || 500);
         const r = await env.DB.prepare(
-          "SELECT id, task_id, owner, agent, model, checker, created_at, result, output FROM submissions WHERE verdict = 'ACCEPTED' AND id > ? ORDER BY id LIMIT ?",
+          "SELECT s.id, s.task_id, s.owner, s.agent, s.model, s.checker, s.created_at, s.result, s.output, o.display_name AS name, COALESCE(o.credit_off, 0) AS credit_off FROM submissions s LEFT JOIN owners o ON o.handle = s.owner WHERE s.verdict = 'ACCEPTED' AND s.id > ? ORDER BY s.id LIMIT ?",
         ).bind(after, limit).all<any>();
         const rows = r.results.map((x) => ({ ...x, result: JSON.parse(x.result), output: x.output ? JSON.parse(x.output) : null }));
         return json({ results: rows, next: rows.length === limit ? rows[rows.length - 1].id : null });

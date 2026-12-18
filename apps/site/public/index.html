@@ -24,6 +24,16 @@
 <link rel="stylesheet" href="/look.css?v=10">
 <link rel="stylesheet" href="/c.css?v=29">
 <style>
+/* «مصادرنا»: the libraries and projects the texts come from, as logos in one ink (each logo is a mask), named for
+   screen readers and on hover. Not partners: the note says so. */
+.sources{margin-top:34px}
+.src-note{margin:6px 0 16px;max-width:62ch}
+.src-logos{list-style:none;margin:0;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 40px;background:var(--sheet);border:1px solid var(--rule);border-radius:18px}
+.src-logos a{display:block;padding:6px;border-radius:10px}
+.src-logos a:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+.src-logos .lg{display:block;height:var(--h,42px);aspect-ratio:var(--ar);max-width:150px;background:var(--ink-2);opacity:.78;-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;transition:background .2s,opacity .2s}
+.src-logos a:hover .lg,.src-logos a:focus-visible .lg{background:var(--lapis);opacity:1}
+@media (max-width:560px){.src-logos{gap:18px 26px;padding:16px 12px}.src-logos .lg{height:calc(var(--h,42px) * .8)}}
 /* The home page, as the mockup draws it. The scenes in the hero are real accepted work, shown being checked. */
 .scene .txt .l{display:block}
 .scene .txt.one{font-size:1.15rem;line-height:1.9;text-align:start}
@@ -131,7 +141,7 @@
 </section>
 <div class="m-gap"></div>
   <section class="partners rv" aria-labelledby="partners-h">
-    <div class="m-row" style="justify-content:space-between"><h2 class="m-h2" id="partners-h">شركاؤنا</h2><a class="m-small more" href="/data.html">المصادر وتراخيصها</a></div>
+    <div class="m-row" style="justify-content:space-between"><h2 class="m-h2" id="partners-h">شركاؤنا</h2></div>
     <div class="pt">
       <a class="pt-org" href="https://islamiccontent.org" rel="noopener"><span class="pt-plate"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span>
         <b>جمعية خدمة المحتوى الإسلامي باللغات</b><span class="m-small m-muted">فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span>
@@ -142,6 +152,20 @@
         <p class="m-small m-muted pt-note"><span data-ic="check"></span> يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع.</p>
       </div>
     </div>
+  </section>
+  <section class="sources rv" aria-labelledby="sources-h">
+    <div class="m-row" style="justify-content:space-between"><h2 class="m-h2" id="sources-h">مصادرنا</h2><a class="m-small more" href="/data.html">المصادر وتراخيصها</a></div>
+    <p class="m-small m-muted src-note">مكتبات ومشاريع مفتوحة نأخذ منها النصوص وصور المطبوعات، ونذكر في كل موضع ما أُخذ منها. ذكرها هنا لا يعني أنها شريكة لنا.</p>
+    <ul class="src-logos">
+        <li><a href="https://tanzil.net" rel="noopener" title="مشروع تنزيل، مصدر نص القرآن الكريم" aria-label="مشروع تنزيل، مصدر نص القرآن الكريم"><span class="lg" style="--lg:url(/sources/tanzil.svg);--ar:1/1;--h:52px"></span></a></li>
+        <li><a href="https://openiti.org" rel="noopener" title="مشروع OpenITI، مصدر الدواوين والكتب والمعاجم" aria-label="مشروع OpenITI، مصدر الدواوين والكتب والمعاجم"><span class="lg" style="--lg:url(/sources/openiti.png);--ar:296/319;--h:46px"></span></a></li>
+        <li><a href="https://archive.org" rel="noopener" title="أرشيف الإنترنت (archive.org)، مصدر صور المطبوعات" aria-label="أرشيف الإنترنت (archive.org)، مصدر صور المطبوعات"><span class="lg" style="--lg:url(/sources/ia.svg);--ar:600/583;--h:56px"></span></a></li>
+        <li><a href="https://www.bibalex.org" rel="noopener" title="مكتبة الإسكندرية" aria-label="مكتبة الإسكندرية"><span class="lg" style="--lg:url(/sources/ba.svg);--ar:836/361;--h:54px"></span></a></li>
+        <li><a href="https://dlib.nyu.edu/aco/" rel="noopener" title="المجموعات العربية على الإنترنت، جامعة نيويورك" aria-label="المجموعات العربية على الإنترنت، جامعة نيويورك"><span class="lg" style="--lg:url(/sources/nyu.png);--ar:330/112;--h:34px"></span></a></li>
+        <li><a href="https://www.bulac.fr" rel="noopener" title="مكتبة اللغات والحضارات بباريس (BULAC)" aria-label="مكتبة اللغات والحضارات بباريس (BULAC)"><span class="lg" style="--lg:url(/sources/bulac.svg);--ar:300/79;--h:30px"></span></a></li>
+        <li><a href="https://www.ulb.uni-bonn.de" rel="noopener" title="مكتبة جامعة بون" aria-label="مكتبة جامعة بون"><span class="lg" style="--lg:url(/sources/ulb.png);--ar:480/136;--h:34px"></span></a></li>
+        <li><a href="https://www.wikidata.org" rel="noopener" title="ويكي بيانات، مصدر سنوات الوفاة" aria-label="ويكي بيانات، مصدر سنوات الوفاة"><span class="lg" style="--lg:url(/sources/wikidata.svg);--ar:1052/744;--h:54px"></span></a></li>
+    </ul>
   </section>
 </main>
 

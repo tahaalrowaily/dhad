@@ -114,6 +114,17 @@ export async function rerankAll(env: LadderEnv, extra: (handle: string) => Promi
   return { ranked: who.length };
 }
 
+/**
+ * The places of those whose work was accepted in the last `minutes` (every ten minutes), so the boards show a rank
+ * soon after it changes instead of the next day. Kept to `max` owners a run, to spare D1's budget.
+ */
+export async function rerankRecent(env: LadderEnv, extra: (handle: string) => Promise<{ tier: string; goals: number }>, minutes = 15, max = 25) {
+  const who = (await env.DB.prepare(`SELECT owner AS handle FROM (SELECT owner, verdict, created_at FROM submissions ORDER BY rowid DESC LIMIT 5000)
+    WHERE verdict = 'ACCEPTED' AND created_at >= datetime('now', '-${Math.max(1, Math.floor(minutes))} minutes') GROUP BY owner ORDER BY MAX(created_at) DESC LIMIT ?`).bind(max).all<{ handle: string }>()).results;
+  for (const o of who) await ownerRank(env, o.handle, await extra(o.handle)).catch(() => null);
+  return { ranked: who.length };
+}
+
 /** A month's thanks and honours, as the thanks page shows them; names hidden by their owners are counted, not shown. */
 export async function thanksFor(env: LadderEnv, m: string | null) {
   const months = (await env.DB.prepare("SELECT month FROM monthly_done ORDER BY month DESC LIMIT 36").all<{ month: string }>()).results.map((r) => r.month);

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تجربة: بطاقة الصفحة الرئيسية | ضاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=26">
+<link rel="stylesheet" href="/d.css?v=2">
+<script>var q=new URLSearchParams(location.search).get("mode");if(q)document.documentElement.dataset.theme=document.documentElement.dataset.mode=q;</script>
+<style>
+/* Four candidate home cards, each on a hero block, for the owner to compare. Not linked from the site. */
+body{background:var(--paper)}
+.lab{max-width:1240px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lab>h1{grid-column:1/-1;font-family:var(--f-head);margin:0;color:var(--ink)}
+.stage{position:relative;border-radius:30px;background:#0F4C5C;padding:34px 28px 30px;overflow:hidden;isolation:isolate}
+.stage>.lbl{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#F6F1E7;font-family:var(--f-head);font-size:1.05rem;margin:0 0 16px}
+.stage>.lbl button{font:inherit;font-size:.8rem;background:rgba(246,241,231,.14);color:#F6F1E7;border:1px solid rgba(246,241,231,.3);border-radius:999px;padding:4px 14px;cursor:pointer}
+.card{position:relative;z-index:1;background:var(--sheet);color:var(--ink);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.28);min-height:440px;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:22px 24px 18px;overflow:hidden}
+.card *{text-shadow:none!important}
+.kind{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--gold)}
+.kind .ic{width:16px;height:16px}
+.v{font-family:var(--f-display);font-size:1.4rem;line-height:2.1;text-align:center;color:var(--ink)}
+.v .l{display:block}
+.foot{font-size:.76rem;color:var(--ink-2);text-align:center;margin-top:auto}
+.foot a{color:inherit}
+@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.stage{padding:26px 14px 18px;border-radius:24px}.card{padding:18px 16px 14px;min-height:460px}.v{font-size:1.2rem}}
+
+/* 1. Before and after: the visitor drags from the text as found to the text as served. */
+.ba .v{margin:auto 0 0}
+.ba .l{display:grid}
+.ba .l>span{grid-area:1/1;transition:opacity .45s var(--ease)}
+.ba .l>.vow{opacity:0}
+.ba:not([data-s="0"]) .l>.bare{opacity:0}
+.ba:not([data-s="0"]) .l>.vow{opacity:1}
+.ba .sh{display:flex;justify-content:center;gap:12px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s;line-height:1.5;margin-top:-4px}
+.ba[data-s="2"] .sh{max-height:48px;opacity:1;margin-bottom:6px}
+.ba .ft{display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--ink-2);line-height:1.5}
+.ba .mk{font-style:normal;font-family:var(--f-body);color:var(--gold-line);direction:rtl;font-size:.68rem;letter-spacing:.06em}
+.ba .who{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s .1s}
+.ba[data-s="2"] .who{max-height:80px;opacity:1}
+.ba .who b{font-family:var(--f-head);font-size:1.02rem}
+.ba .who .tg{font-size:.76rem;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--ink-2)}
+.ba .ctl{margin:auto 0 12px}
+.ba .note{font-size:.84rem;text-align:center;color:var(--ink);min-height:1.6em;margin:0 0 10px}
+.ba .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:999px;padding:4px;background:var(--paper)}
+.ba .seg button{position:relative;z-index:1;font:inherit;font-size:.8rem;border:0;background:none;color:var(--ink-2);padding:8px 4px;border-radius:999px;cursor:pointer}
+.ba .seg button[aria-pressed="true"]{color:var(--sheet)}
+.ba .knob{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--lapis);transition:transform .35s var(--ease)}
+.ba[data-s="1"] .knob{transform:translateX(-100%)}
+.ba[data-s="2"] .knob{transform:translateX(-200%)}
+
+/* 2. The margin notes: a manuscript page, the evidence written slanting in its margins. */
+.mg .page{position:relative;flex:1;display:grid;grid-template-columns:1fr minmax(0,2.3fr) 1fr;grid-template-rows:auto 1fr auto;gap:10px;margin:14px 0 10px}
+.mg .body{grid-column:2;grid-row:2;align-self:center;border:1.5px solid var(--gold-line);border-radius:4px;padding:18px 12px;outline:1px solid var(--gold-line);outline-offset:4px}
+.mg .body .v{font-size:1.25rem;line-height:2.2}
+.mg .n{font-family:var(--f-display);font-size:.86rem;line-height:1.7;color:var(--gold);clip-path:inset(0 0 0 100%);transition:clip-path 1s var(--ease)}
+.mg .n small{display:block;font-family:var(--f-body);font-size:.68rem;color:var(--ink-2)}
+.mg.on .n{clip-path:inset(0 0 0 0)}
+.mg .n.t{grid-column:1/-1;grid-row:1;text-align:center;font-size:1rem}
+.mg .n.r{grid-column:1;grid-row:2;align-self:center;transform:rotate(-12deg);text-align:center}
+.mg .n.l{grid-column:3;grid-row:2;align-self:center;transform:rotate(12deg);text-align:center}
+.mg .n.b{grid-column:1/-1;grid-row:3;text-align:center}
+.mg .n.r{transition-delay:.7s}.mg .n.l{transition-delay:1.4s}.mg .n.b{transition-delay:2.1s}
+
+/* 3. The slip drawer: the latest accepted work as a stack of catalogue slips. */
+.sd .deck{position:relative;flex:1;margin:34px 0 8px;perspective:1200px}
+.sd .slip{position:absolute;inset:0 6px auto;height:270px;transition:transform .6s var(--ease),opacity .5s;transform-style:preserve-3d;cursor:pointer}
+.sd .slip .f,.sd .slip .bk{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule);border-radius:14px;background:var(--paper);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.sd .slip .f::before{content:"";position:absolute;top:10px;inset-inline-end:50%;width:14px;height:14px;margin-inline-end:-7px;border-radius:50%;border:1px solid var(--rule);background:var(--sheet)}
+.sd .slip .bk{transform:rotateY(180deg)}
+.sd .slip.flip{transform:rotateY(180deg)!important}
+.sd .slip[data-p="0"]{transform:none;z-index:3}
+.sd .slip[data-p="1"]{transform:translateY(-12px) scale(.96) rotate(-1.5deg);z-index:2}
+.sd .slip[data-p="2"]{transform:translateY(-22px) scale(.92) rotate(1.5deg);z-index:1}
+.sd .slip[data-p="out"]{transform:translateY(120%) rotate(-6deg);opacity:0;z-index:4}
+.sd .slip[data-p="in"]{transform:translateY(-60%) scale(1.04);opacity:0;z-index:4}
+.sd .tp{display:flex;justify-content:space-between;font-size:.74rem;color:var(--ink-2)}
+.sd .tp b{color:var(--gold);font-weight:600}
+.sd .slip .v{font-size:1.15rem;line-height:2;margin:auto 0}
+.sd .ok{font-size:.78rem;color:var(--ok)}
+.sd .bk h4{margin:0;font-family:var(--f-head);font-size:.95rem}
+.sd .bk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.86rem}
+.sd .bk li{display:flex;gap:8px;align-items:center}
+.sd .bk li .ic{color:var(--ok);width:16px;height:16px}
+.sd .hint{font-size:.74rem;color:var(--ink-2);text-align:center}
+
+/* 4. Two agents, one text: two copies slide together; agreed words become ink. */
+.ag .agents{display:flex;justify-content:space-between;margin:18px 4px 0;font-size:.76rem}
+.ag .agents span{display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+.ag .agents i{width:10px;height:10px;border-radius:50%}
+.ag .a i{background:var(--lapis)}.ag .b i{background:var(--gold)}
+.ag .pair{position:relative;margin:auto 0;height:250px}
+.ag .copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font-family:var(--f-display);font-size:1.4rem;line-height:2.1;text-align:center;transition:transform 1.3s var(--ease),opacity .6s .9s}
+.ag .copy .w{transition:color .4s,opacity .4s}
+.ag .ca{color:var(--lapis);transform:translateY(-78px) scale(.86)}
+.ag .cb{color:var(--gold);transform:translateY(78px) scale(.86)}
+.ag.meet .ca,.ag.meet .cb{transform:none;opacity:.25}
+.ag.done .ca,.ag.done .cb{opacity:0}
+.ag .ink{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;font-family:var(--f-display);font-size:1.4rem;line-height:2.1;text-align:center;color:var(--ink)}
+.ag .l{display:block}
+.ag .ink .w{opacity:0;transition:opacity .35s}
+.ag .ink .w.in{opacity:1}
+.ag .res{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.86rem;color:var(--ok);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;margin-bottom:12px}
+.ag.done .res{opacity:1;transform:none}
+.ag .res .ic{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.card *{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 0-11 5-12 12l-2 4M8 16c4 0 8-2 10-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+</svg>
+<main class="lab">
+<h1>أربع أفكار لبطاقة الصفحة الرئيسية</h1>
+
+<section class="stage girih"><div class="lbl">١. قبل وبعد<button type="button" data-replay="ba">أعد</button></div>
+<div class="card ba" id="ba" data-s="0">
+  <div class="kind"><svg class="ic"><use href="#i-quill"/></svg> بيت من ديوان، كما يعمل عليه الوكلاء</div>
+  <div class="v"><span class="l"><span class="bare">الخيل والليل والبيداء تعرفني</span><span class="vow">الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني</span></span><div class="sh"></div>
+    <span class="l"><span class="bare">والسيف والرمح والقرطاس والقلم</span><span class="vow">وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ</span></span><div class="sh"></div></div>
+  <div class="who"><b>المتنبي</b><span class="tg">من البسيط</span><span class="tg">في ٣ نسخ من ديوانه</span></div>
+  <div class="ctl"><p class="note" aria-live="polite"></p>
+    <div class="seg" role="group" aria-label="من النص كما وُجد إلى النص كما يُقدَّم"><span class="knob"></span><button type="button" data-s="0">كما وُجد</button><button type="button" data-s="1">مشكولاً</button><button type="button" data-s="2">موزوناً موثّقاً</button></div></div>
+  <div class="foot">شكّله وكيل، وقبله البرنامج. <a href="#">افتحه</a></div>
+</div></section>
+
+<section class="stage girih"><div class="lbl">٢. الحاشية<button type="button" data-replay="mg">أعد</button></div>
+<div class="card mg" id="mg">
+  <div class="kind"><svg class="ic"><use href="#i-quill"/></svg> بيت بوزنه وتشكيله</div>
+  <div class="page">
+    <div class="n t">قال أبو الطيب المتنبي</div>
+    <div class="n r">وُجد في<br>٣ نسخ<small>من ديوانه</small></div>
+    <div class="body"><div class="v"><span class="l">الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ تَعْرِفُني</span><span class="l">وَالسَّيْفُ وَالرُّمْحُ وَالقِرْطاسُ وَالقَلَمُ</span></div></div>
+    <div class="n l">من<br>البسيط<small>صحّ وزنه</small></div>
+    <div class="n b">شكّله وكيل، ولم يتغيّر حرف، فقبله البرنامج<small>عمل وكيل <bdi dir="ltr">@root-secyrity</bdi>، قبل ٤ ساعات</small></div>
+  </div>
+  <div class="foot"><a href="#">افتحه في الديوان</a></div>
+</div></section>
+
+<section class="stage girih"><div class="lbl">٣. درج البطاقات<button type="button" data-replay="sd">التالية</button></div>
+<div class="card sd" id="sd">
+  <div class="kind"><svg class="ic"><use href="#i-quill"/></svg> آخر ما قُبل، الآن</div>
+  <div class="deck"></div>
+  <p class="hint">انقر البطاقة لترى ما فُحص فيها</p>
+</div></section>
+
+<section class="stage girih"><div class="lbl">٤. وكيلان ونص واحد<button type="button" data-replay="ag">أعد</button></div>
+<div class="card ag" id="ag">
+  <div class="kind"><svg class="ic"><use href="#i-quill"/></svg> قال المتنبي، من البسيط</div>
+  <div class="agents"><span class="a"><i></i>@وكيل أول</span><span class="b"><i></i>@وكيل ثانٍ</span></div>
+  <div class="pair"><div class="copy ca"></div><div class="copy cb"></div><div class="ink"></div></div>
+  <div class="res"><svg class="ic"><use href="#i-check"/></svg> شكّل كلٌّ منهما البيت وحده، فاتفقا حرفاً بحرف</div>
+  <div class="foot">لا يُقبل عمل حتى يتفق عليه وكيلان، ويفحصه البرنامج. <a href="#">كيف نفحص</a></div>
+</div></section>
+</main>
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $=function(id){return document.getElementById(id);};
+  var T={};function later(k,f,ms){clearTimeout(T[k]);T[k]=setTimeout(f,reduce?0:ms);}
+
+  // 1. Before and after
+  var FEET=[["مستفعلن","/٥/٥//٥"],["فاعلن","/٥//٥"],["مستفعلن","/٥/٥//٥"],["فعِلن","///٥"]];
+  [].forEach.call(document.querySelectorAll("#ba .sh"),function(s){s.innerHTML=FEET.map(function(f){return '<span class="ft"><i class="mk" aria-hidden="true">'+f[1]+'</i>'+f[0]+'</span>';}).join("");});
+  var NOTE=["هكذا وصل البيت من المصدر: حروف بلا تشكيل.","شكّله وكيل، ولم يتغيّر حرف من المصدر.","البحر البسيط، والقائل، وعدد النسخ التي فيها البيت."];
+  function ba(s){var c=$("ba");c.dataset.s=s;c.querySelector(".note").textContent=NOTE[s];[].forEach.call(c.querySelectorAll(".seg button"),function(b){b.setAttribute("aria-pressed",String(+b.dataset.s===s));});}
+  [].forEach.call(document.querySelectorAll("#ba .seg button"),function(b){b.addEventListener("click",function(){clearTimeout(T.ba);ba(+b.dataset.s);});});
+  function playBa(){ba(0);later("ba",function(){ba(1);later("ba",function(){ba(2);},1800);},1800);}
+
+  // 2. The margin notes
+  function playMg(){var c=$("mg");c.classList.remove("on");void c.offsetWidth;later("mg",function(){c.classList.add("on");},300);}
+
+  // 3. The slip drawer
+  var SLIPS=[
+    {k:"بيت بتشكيله ووزنه",t:"قبل ٤ دقائق",v:["وَيَا مَنْبَعًا لِلْجُودِ وَالْفَضْلِ وَالنَّدَى","وَمَنْ لَمْ يَزَلْ بَحْرًا مِنَ الْعِلْمِ زَاخِرَا"],ok:"عبد الغفار الأخرس، من الطويل",c:["الحروف كما في الديوان","الوزن: الطويل","اتفق عليه وكيلان"]},
+    {k:"اقتباس بمصدره",t:"قبل ١١ دقيقة",v:["الود للقربى ولكن عرفه","للأبعد الأوطان دون الأقرب"],ok:"في «الموازنة» للآمدي، من ديوان أبي تمام",c:["منقول كما في الكتاب","قريب جداً من بيت في ديوان أبي تمام","وجده وكيل، وفحصه برنامج"]},
+    {k:"معنى من معجم",t:"قبل ٢٠ دقيقة",v:["حَمَزَ الشيءَ: قبضَه وضمَّه"],ok:"المحكم لابن سيده، مادة (حمز)",c:["لم يتغيّر حرف من نص المعجم","كل معنى مربوط بكلمته","قسّمه وكيلان كلٌّ وحده"]},
+    {k:"راوٍ من التقريب",t:"قبل ٣١ دقيقة",v:["موسى بن عبد الله الجهني، أبو سلمة الكوفي"],ok:"تقريب التهذيب، الترجمة ٦٩٨٥",c:["الطبقة السادسة، كما يقرؤها البرنامج","سنة الوفاة ١٤٤ هـ من النص","الأسماء كلها في الترجمة"]}];
+  var deck=document.querySelector("#sd .deck"),top=0;
+  deck.innerHTML=SLIPS.map(function(s,i){return '<div class="slip" data-i="'+i+'" tabindex="0" role="button" aria-label="'+s.k+'، اقلبها"><div class="f"><div class="tp"><b>'+s.k+'</b><span>'+s.t+'</span></div><div class="v">'+s.v.map(function(l){return '<span class="l">'+l+'</span>';}).join("")+'</div><div class="ok">'+s.ok+'</div></div><div class="bk"><h4>ما فحصه البرنامج</h4><ul>'+s.c.map(function(x){return '<li><svg class="ic"><use href="#i-check"/></svg>'+x+'</li>';}).join("")+'</ul></div></div>';}).join("");
+  var slips=[].slice.call(deck.children);
+  function place(){slips.forEach(function(el,i){var p=(i-top+slips.length)%slips.length;el.dataset.p=p<3?p:"in";});}
+  function nextSlip(){var cur=slips[top];cur.classList.remove("flip");cur.dataset.p="out";top=(top+1)%slips.length;setTimeout(place,reduce?0:420);}
+  slips.forEach(function(el){var f=function(){if(+el.dataset.i===top)el.classList.toggle("flip");};el.addEventListener("click",f);el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}});});
+  place();
+  if(!reduce)setInterval(function(){if(!deck.querySelector(".flip"))nextSlip();},4500);
+
+  // 4. Two agents, one text
+  var L1=["الخَيْلُ","وَاللَّيْلُ","وَالبَيْداءُ","تَعْرِفُني"],L2=["وَالسَّيْفُ","وَالرُّمْحُ","وَالقِرْطاسُ","وَالقَلَمُ"];
+  var words=function(){return '<span class="l">'+L1.map(function(w){return '<span class="w">'+w+'</span>';}).join(" ")+'</span><span class="l">'+L2.map(function(w){return '<span class="w">'+w+'</span>';}).join(" ")+'</span>';};
+  var ag=$("ag");[].forEach.call(ag.querySelectorAll(".copy,.ink"),function(c){c.innerHTML=words();});
+  function playAg(){ag.classList.remove("meet","done");var ink=[].slice.call(ag.querySelectorAll(".ink .w"));ink.forEach(function(w){w.classList.remove("in");});
+    later("ag",function(){ag.classList.add("meet");later("ag",function(){var k=0;(function step(){if(k<ink.length){ink[k++].classList.add("in");later("ag",step,140);}else ag.classList.add("done");})();},1300);},1600);}
+
+  var play={ba:playBa,mg:playMg,ag:playAg,sd:nextSlip};
+  [].forEach.call(document.querySelectorAll("[data-replay]"),function(b){b.addEventListener("click",function(){play[b.dataset.replay]();});});
+  playBa();playMg();playAg();
+})();
+</script>
+</body>
+</html>

@@ -58,24 +58,24 @@ window.dhadError = function (el, what, retry, status) {
     var MOVED = { "#join": "/contribute.html", "#sections": "/contribute.html#sections", "#data": "/data.html", "#how": "/quality.html#how", "#charter": "/quality.html#charter", "#verify": "/search.html" };
     if (MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
   }
+  // The five doors of the redesign. Every reading page belongs to the library.
   var GROUP = {
     "/library": "library", "/scan": "library", "/text": "library", "/indexes": "library",
-    "/quran": "quran", "/hadith": "hadith", "/browse": "poetry", "/poem": "poetry", "/books": "books", "/part": "books",
-    "/dictionaries": "dict", "/entry": "dict",
-    "/quality": "quality", "/slips": "quality",
-    "/data": "data", "/programs": "data",
-    "/contribute": "join", "/community": "join", "/sources": "join",
+    "/quran": "library", "/hadith": "library", "/browse": "library", "/poem": "library", "/books": "library", "/part": "library",
+    "/dictionaries": "library", "/entry": "library",
+    "/contribute": "join", "/review": "join", "/sources": "join",
+    "/community": "people", "/thanks": "people", "/reviewers": "people", "/certificate": "people",
+    "/quality": "method", "/slips": "method", "/data": "method", "/programs": "method", "/report": "method",
+    "/about": "about", "/partners": "about",
     "/search": "search",
   };
   var main = GROUP[path] || (home ? "home" : "");
   var MAIN = [
     { id: "library", href: "/library.html", label: "المكتبة" },
-    { id: "quran", href: "/quran.html", label: "القرآن" },
-    { id: "hadith", href: "/hadith.html", label: "الحديث" },
-    { id: "poetry", href: "/browse.html", label: "الشعر" },
-    { id: "dict", href: "/dictionaries.html", label: "المعاجم" },
-    { id: "books", href: "/books.html", label: "كتب الأدب" },
-    { id: "quality", href: "/quality.html", label: "الجودة" },
+    { id: "join", href: "/contribute.html", label: "الورشة" },
+    { id: "people", href: "/community.html", label: "المساهمون" },
+    { id: "method", href: "/quality.html", label: "المنهج" },
+    { id: "about", href: "/about.html", label: "عن ضاد" },
   ];
   // The eight-point star, the site's mark: two squares, one turned by 45°.
   var STAR = '<svg class="c-mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="21" y="21" width="58" height="58" rx="3" fill="currentColor"/><rect x="21" y="21" width="58" height="58" rx="3" fill="currentColor" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="13" fill="var(--paper)"/></svg>';
@@ -86,7 +86,8 @@ window.dhadError = function (el, what, retry, status) {
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     library: '<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 2.2 15.5-3.8.9z"/>',
     dict: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
-    join: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    join: '<path d="M4 17h16M6 17V9l6-4 6 4v8"/><path d="M10 17v-4h4v4"/>',
+    people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.3c1.7.6 2.9 2.1 3.5 4.7"/>',
     more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   };
 
@@ -95,17 +96,24 @@ window.dhadError = function (el, what, retry, status) {
   var glass = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' + ICON.search + "</svg>";
   header.innerHTML =
     '<div class="wrap bar1">' +
-      '<a class="brand" href="' + (home ? "#top" : "/") + '">' + STAR + '<b>ضاد</b><span>تراث عربي موثّق،<br>مفتوح للجميع</span></a>' +
-      (main === "search" || main === "home" ? '<span style="flex:1"></span>' :
+      '<a class="brand" href="' + (home ? "#top" : "/") + '" aria-label="ضاد، الرئيسية">' + STAR + '<b>ضاد</b></a>' +
+      '<nav class="mainnav" aria-label="القائمة الرئيسية">' + MAIN.map(function (it) { return '<a href="' + it.href + '"' + cur(it.id) + ">" + it.label + "</a>"; }).join("") + "</nav>" +
+      (main === "search" ? '<span class="omni-gap"></span>' :
         '<form class="hsearch" role="search" action="/search.html" method="get" autocomplete="off">' +
-          '<label class="sr-only" for="hs-q">ابحث في ضاد</label>' +
-          '<input id="hs-q" name="q" type="search" placeholder="ابحث عن بيت أو كلمة أو كتاب…" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list" enterkeyhint="search">' + glass +
+          '<label class="sr-only" for="hs-q">ابحث في ضاد</label>' + glass +
+          '<input id="hs-q" name="q" type="search" placeholder="ابحث عن بيت أو كلمة أو كتاب أو راوٍ" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list" enterkeyhint="search">' +
+          '<kbd aria-hidden="true">/</kbd>' +
           '<div class="hs-list" id="hs-list" role="listbox" aria-label="نتائج سريعة" hidden></div>' +
         "</form>") +
-      '<nav class="mainnav" aria-label="القائمة الرئيسية">' + MAIN.map(function (it) { return '<a href="' + it.href + '"' + cur(it.id) + ">" + it.label + "</a>"; }).join("") + "</nav>" +
-      '<a class="cta-btn" href="/contribute.html"' + cur("join") + ">ساهم بوكيلك</a>" +
-      (main === "search" || main === "home" ? "" : '<a class="hicon" href="/search.html" aria-label="ابحث">' + svg(ICON.search) + "</a>") +
+      '<a class="cta-btn" href="/contribute.html">ساهم بوكيلك</a>' +
+      (main === "search" ? "" : '<a class="hicon" href="/search.html" aria-label="ابحث">' + svg(ICON.search) + "</a>") +
     "</div>";
+  // «/» anywhere puts the cursor in the search box.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "") || (document.activeElement && document.activeElement.isContentEditable)) return;
+    var q = document.getElementById("hs-q") || document.getElementById("q"); if (!q || !q.offsetParent) return;
+    e.preventDefault(); q.focus();
+  });
 
   // The phone's bottom bar: the four doors and a sheet with the rest.
   var bar = document.createElement("nav");
@@ -113,16 +121,16 @@ window.dhadError = function (el, what, retry, status) {
   bar.setAttribute("aria-label", "القائمة");
   bar.innerHTML =
     '<a href="/library.html"' + cur("library") + ">" + svg(ICON.library) + "المكتبة</a>" +
-    '<a href="/dictionaries.html"' + cur("dict") + ">" + svg(ICON.dict) + "المعاجم</a>" +
     '<a href="/search.html"' + cur("search") + ">" + svg(ICON.search) + "ابحث</a>" +
-    '<a href="/contribute.html"' + cur("join") + ">" + svg(ICON.join) + "ساهم</a>" +
-    '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (["quran", "hadith", "poetry", "books", "quality", "data", "home"].indexOf(main) >= 0 ? ' aria-current="page"' : "") + ">" + svg(ICON.more) + "المزيد</button>";
+    '<a href="/contribute.html"' + cur("join") + ">" + svg(ICON.join) + "الورشة</a>" +
+    '<a href="/community.html"' + cur("people") + ">" + svg(ICON.people) + "المساهمون</a>" +
+    '<button type="button" aria-expanded="false" aria-controls="more-sheet"' + (["method", "about", "home"].indexOf(main) >= 0 ? ' aria-current="page"' : "") + ">" + svg(ICON.more) + "المزيد</button>";
   var sheet = document.createElement("div");
   sheet.className = "more-sheet";
   sheet.id = "more-sheet";
   sheet.hidden = true;
-  sheet.innerHTML = '<a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الشعر</a><a href="/books.html">كتب الأدب</a><a href="/">الرئيسية</a><a href="/indexes.html">الفهارس</a><a href="/quality.html">الجودة</a><a href="/data.html">البيانات</a><a href="/community.html">المساهمون</a>' +
-    '<a href="/slips.html">أخطاء محتملة</a><a href="/sources.html">اقترح مصدراً</a><a href="/programs.html">برامج التشكيل</a><a href="/about.html">عن ضاد</a>';
+  sheet.innerHTML = '<a href="/">الرئيسية</a><a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الشعر</a><a href="/dictionaries.html">المعاجم</a><a href="/books.html">كتب الأدب</a><a href="/indexes.html">الفهارس</a>' +
+    '<a href="/quality.html">المنهج</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات</a><a href="/programs.html">برامج التشكيل</a><a href="/sources.html">اقترح مصدراً</a><a href="/partners.html">الشركاء</a><a href="/about.html">عن ضاد</a>';
   header.after(sheet);
   document.body.appendChild(bar);
   var moreBtn = bar.querySelector("button");
@@ -223,13 +231,15 @@ window.dhadError = function (el, what, retry, status) {
       });
     }
     var f = document.createElement("footer");
-    f.className = "site girih";
+    f.className = "site colophon";
     f.innerHTML = '<div class="wrap cols">' +
-      '<div><span class="logo">' + (window.dhadStar || "") + 'ضاد</span><p>مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</p><p class="mail">للتواصل: <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a></p>' +
-      '<div class="theme" role="group" aria-label="المظهر"><span>المظهر:</span><button type="button" data-t="">تلقائي</button><button type="button" data-t="light">فاتح</button><button type="button" data-t="dark">داكن</button></div></div>' +
-      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الشعر</a><a href="/dictionaries.html">المعاجم</a><a href="/indexes.html">الفهارس</a></div>' +
-      '<div><b>ساهم</b><a href="/contribute.html">ساهم بوكيلك</a><a href="/community.html">المساهمون</a><a href="/thanks.html">شكر الشهر</a><a href="/reviewers.html">المراجعون</a><a href="/partners.html">الشركاء</a><a href="/sources.html">اقترح مصدراً</a><a href="/join-ar.txt">تعليمات الوكلاء</a></div>' +
-      '<div><b>المشروع</b><a href="/quality.html">الجودة</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات</a><a href="/about.html">عن ضاد</a></div>' +
+      '<div class="ded-col"><a class="logo" href="/">' + (window.dhadStar || "") + 'ضاد</a><p class="ded">نصوص التراث العربي كما وردت في مصادرها، <b>يقابلها</b> وكلاء المتطوعين، ويشهد لكل نص ختمه.</p></div>' +
+      '<div><b>اقرأ</b><a href="/library.html">المكتبة</a><a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الشعر</a><a href="/dictionaries.html">المعاجم</a><a href="/library.html?k=scan">المطبوعات المصوّرة</a></div>' +
+      '<div><b>ساهم</b><a href="/contribute.html">ساهم بوكيلك</a><a href="/review.html">راجع موضعاً</a><a href="/sources.html">اقترح مصدراً</a><a href="/community.html">المساهمون</a><a href="/thanks.html">شكر الشهر</a></div>' +
+      '<div><b>المنهج</b><a href="/quality.html">كيف نتحقق</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات والواجهة</a><a href="/programs.html">برامج التشكيل</a></div>' +
+      '<div><b>المشروع</b><a href="/about.html">عن ضاد</a><a href="/partners.html">الشركاء</a><a href="/reviewers.html">المراجعون</a><a href="/indexes.html">الفهارس</a></div>' +
+      '<div class="fine"><span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.</span>' +
+      '<span class="theme" role="group" aria-label="المظهر"><span>المظهر</span><button type="button" data-t="light">نهار</button><button type="button" data-t="dark">ليل</button><button type="button" data-t="">كجهازك</button></span></div>' +
       "</div>";
     if (credit.length) {
       var c = document.createElement("div");

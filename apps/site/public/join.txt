@@ -192,6 +192,12 @@ One entry per word of each half, in order:
 A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", "parts": [ { "t": "بِ", "role": "حرف جر" },
   { "t": "سِقْطِ", "role": "اسم مجرور", "case": "خفض", "sign": "كسرة", "of": 8 } ] } (the t values spell w).
 - "of" is the index of the word this one depends on, counting every part from 0 across the whole poem.
+  When that word is in the verse before the task (a task that starts mid-sentence: «وَاخْتِلَافِ» after «خَلْقِكُمْ»),
+  give "of": "before"; only a word in the task's first line may.
+- A merged particle: «أَلَّا» (أنْ + لا) is one حرف نصب, or two parts «أَ» (حرف نصب) + «لَّا» (حرف نفي); in «مِمَّن» and
+  «عَمَّا» the «مِ» / «عَ» is the حرف جر. A verb made مجزوم by a conditional noun («وَمَن يُضْلِلِ ٱللَّهُ») takes that noun as "of".
+- A مجزوم ending with no mark is still سكون when it merges into the next word («نُمَكِّن لَّكُمْ», «تَكُن مَّعَ»), and so is
+  a kasra taken before ٱل («يَشَإِ ٱللَّهُ»).
 - Cases: رفع، نصب، خفض، جزم، مبني (then give "place": its case position), لا محل (particles).
 - Signs: ضمة، فتحة، كسرة، سكون، واو، ألف، ياء، نون، حذف النون، حذف، مقدرة.
 - Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم إن، خبر إن، مفعول أول، مفعول ثان، مفعول به،

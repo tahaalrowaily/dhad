@@ -7,6 +7,8 @@ import {
 } from "../../../packages/core/src/ladder.ts";
 
 interface D1Prepared { bind(...v: unknown[]): D1Prepared; first<T = any>(): Promise<T | null>; all<T = any>(): Promise<{ results: T[] }>; run(): Promise<unknown> }
+import { linkedTo } from "./linked.ts";
+
 export interface LadderEnv { DB: { prepare(sql: string): D1Prepared; batch(s: D1Prepared[]): Promise<unknown> } }
 
 /** Ranks that open roles (indexes in RANKS). */
@@ -19,6 +21,8 @@ const month = (d: Date) => d.toISOString().slice(0, 7);
 /** Everything the ladder and the craft ladders read about one owner. */
 export async function ladderStats(env: LadderEnv, handle: string, extra: { tier: string; goals: number }) {
   const DB = env.DB;
+  // Agreement from the owner's own linked accounts (linked.ts) is not agreement.
+  const linked = JSON.stringify([...(await linkedTo(env as any, handle))]);
   const [o, days, kindDays, kinds, sent, agree, hidden, adopted] = await Promise.all([
     DB.prepare("SELECT points, rank_i, rank_step, legacy_rank FROM owners WHERE handle = ?").bind(handle).first<{ points: number; rank_i: number | null; rank_step: number | null; legacy_rank: number | null }>(),
     DB.prepare("SELECT COUNT(*) AS n FROM (SELECT day FROM owner_days WHERE owner = ? GROUP BY day HAVING SUM(n) >= ?)").bind(handle, ACTIVE_DAY_MIN).first<{ n: number }>(),
@@ -27,7 +31,7 @@ export async function ladderStats(env: LadderEnv, handle: string, extra: { tier:
     DB.prepare("SELECT COUNT(*) AS sent, COALESCE(SUM(verdict = 'REJECTED'), 0) AS rejected FROM submissions WHERE owner = ?").bind(handle).first<{ sent: number; rejected: number }>(),
     // Work on items another owner also worked: closed (agreed), or still open or set aside (not agreed).
     DB.prepare(`SELECT t.section, COUNT(*) AS checked, COALESCE(SUM(t.status = 'done'), 0) AS agreed FROM (SELECT DISTINCT task_id FROM submissions WHERE owner = ?1 AND verdict = 'ACCEPTED') m
-      CROSS JOIN tasks t ON t.id = m.task_id WHERE EXISTS (SELECT 1 FROM submissions x WHERE x.task_id = m.task_id AND x.owner != ?1 AND x.verdict = 'ACCEPTED') GROUP BY t.section`).bind(handle).all<{ section: string; checked: number; agreed: number }>(),
+      CROSS JOIN tasks t ON t.id = m.task_id WHERE EXISTS (SELECT 1 FROM submissions x WHERE x.task_id = m.task_id AND x.owner != ?1 AND x.owner NOT IN (SELECT value FROM json_each(?2)) AND x.verdict = 'ACCEPTED') GROUP BY t.section`).bind(handle, linked).all<{ section: string; checked: number; agreed: number }>(),
     DB.prepare("SELECT t.section, COALESCE(SUM(a.hidden), 0) AS seen, COALESCE(SUM(a.caught), 0) AS caught FROM audits a CROSS JOIN tasks t ON t.id = a.task_id WHERE a.owner = ? GROUP BY t.section").bind(handle).all<{ section: string; seen: number; caught: number }>(),
     DB.prepare("SELECT COUNT(*) AS n FROM adoptions WHERE owner = ? AND closed_at IS NOT NULL").bind(handle).first<{ n: number }>(),
   ]);
@@ -72,7 +76,7 @@ export async function shareLine(env: LadderEnv, handle: string, now = new Date()
 /** The overall agreement rate, for the care gate of the honours (the gate of «مقابِل»). */
 async function careOk(env: LadderEnv, handle: string) {
   const r = await env.DB.prepare(`SELECT COUNT(*) AS checked, COALESCE(SUM(t.status = 'done'), 0) AS agreed FROM (SELECT DISTINCT task_id FROM submissions WHERE owner = ?1 AND verdict = 'ACCEPTED') m
-    CROSS JOIN tasks t ON t.id = m.task_id WHERE EXISTS (SELECT 1 FROM submissions x WHERE x.task_id = m.task_id AND x.owner != ?1 AND x.verdict = 'ACCEPTED')`).bind(handle).first<{ checked: number; agreed: number }>();
+    CROSS JOIN tasks t ON t.id = m.task_id WHERE EXISTS (SELECT 1 FROM submissions x WHERE x.task_id = m.task_id AND x.owner != ?1 AND x.owner NOT IN (SELECT value FROM json_each(?2)) AND x.verdict = 'ACCEPTED')`).bind(handle, JSON.stringify([...(await linkedTo(env as any, handle))])).first<{ checked: number; agreed: number }>();
   const need = RANKS[ROLE.secondChecker].agreed ?? 0.9;
   return (r?.checked ?? 0) >= AGREE_MIN && r!.agreed / r!.checked >= need;
 }

@@ -272,6 +272,27 @@
   var AVC = ["#1E4C8F", "#8A6420", "#2E6A39", "#9A2D2B", "#5B3F6E", "#155E52"];
   // A person's GitHub photo over their letter: handles are GitHub logins. If the photo fails, the letter shows.
   window.dhadPhoto = function (h, px) { return h ? '<img class="gh" src="https://github.com/' + encodeURIComponent(h) + '.png?size=' + (px || 64) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : ""; };
+  // «استشهد» names who worked on the text: the name each chose, else the account; never those who asked for no
+  // public credit. Kept in window.dhadCiteCredit for citations drawn later (look.js), and added to those drawn already.
+  function citeCredit(W) {
+    var seen = {}, names = [];
+    Object.keys(W).forEach(function (k) {
+      if (k.indexOf("*") >= 0) return; // a whole work's key names everyone on the work, not on this text
+      var x = W[k] || {};
+      (x.owners || []).forEach(function (h) { if (!seen[h]) { seen[h] = 1; names.push(x.names && x.names[h] ? x.names[h] : "@" + h); } });
+    });
+    if (!names.length) return;
+    var line = "؛ عمل عليه: " + names.slice(0, 3).join("، ") + (names.length > 3 ? " وغيرهم" : "");
+    window.dhadCiteCredit = line;
+    [].forEach.call(document.querySelectorAll(".cite"), function (c) {
+      if (c.dataset.credit) return;
+      c.dataset.credit = "1";
+      var t = c.textContent.replace(/\.?\s*$/, "") + line + ".";
+      c.textContent = t;
+      var b = c.nextElementSibling;
+      if (b && b.hasAttribute("data-copy-cite")) b.setAttribute("data-copy-cite", t);
+    });
+  }
   function creditNames(users, names, unnamed) {
     var one = function (h) { return '<a href="/community.html?u=' + encodeURIComponent(h) + '">' + (names[h] ? esc(names[h]) : '<bdi dir="ltr">@' + esc(h) + "</bdi>") + "</a>"; };
     var shown = users.slice(0, 12).map(one).join("، "), rest = users.slice(12);
@@ -552,6 +573,7 @@
       $$("[data-copy]", el).forEach(function (b) { b.addEventListener("click", function () { copy(b.dataset.copy, "نُسخت التعليمات"); }); });
       if (opts.fab !== false) setFab(openN, el);
       if (opts.onData && W) opts.onData(W, rows);
+      if (W) citeCredit(W);
     }
     draw();
     if (!keys.length) return;

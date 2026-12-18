@@ -17,3 +17,13 @@ test("export keeps the latest accepted result per task, with feet in Arabic", ()
   assert.equal(recs[1].lines[0].sadr, "s2");
   assert.equal(recs[1].lines[0].ajuz_feet, "فعولن");
 });
+
+test("each record credits its contributor by the name they chose, else the account, and nobody when they asked", () => {
+  const base = { agent: "x", model: "m", checker: "meter-0.3.0", created_at: "2026-12-18 10:00:00", result: { meter: "tawil", lines: [] }, output: null };
+  const recs = toRecords([
+    { ...base, id: 1, task_id: "meter/col/p1", owner: "a", name: "سارة", credit_off: 0 },
+    { ...base, id: 2, task_id: "meter/col/p2", owner: "b", name: null, credit_off: 0 },
+    { ...base, id: 3, task_id: "meter/col/p3", owner: "c", name: "خالد", credit_off: 1 },
+  ]);
+  assert.deepEqual(recs.map((r) => r.by), ["سارة", "@b", null]);
+});

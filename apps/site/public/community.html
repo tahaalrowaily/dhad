@@ -80,32 +80,48 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
 .feed time{grid-row:span 2;font-size:.78rem;color:var(--ink-2);white-space:nowrap;align-self:center}
 #more{margin-top:10px}
 @media (max-width:560px){.feed li{grid-template-columns:auto minmax(0,1fr)}.feed time{grid-row:auto;grid-column:2}.feed .by{grid-column:2}.feed .av{grid-row:span 3}}
-/* One person's page. */
-.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;margin-top:6px}
-.prof .lring{background:conic-gradient(#E9B44C calc(var(--p) * 1%),rgba(246,241,231,.18) 0)}
-.prof .lring>div{background:color-mix(in srgb,var(--block,#0F4C5C) 88%,#000)}
-.prof .lring b{color:#E9B44C}.prof .lring span{color:rgba(246,241,231,.78)}
-.prof .ph h1{color:#F6F1E7;text-shadow:none}
+/* One person's page: the head says who it is (rank ring, name, links); everything to read sits in cards below. */
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 26px;align-items:center;margin-top:6px}
+.prof .lring{width:118px;height:118px;background:conic-gradient(#E9B44C calc(var(--p) * 1%),rgba(246,241,231,.18) 0)}
+.prof .lring>div{width:98px;height:98px;background:color-mix(in srgb,var(--block,#0F4C5C) 88%,#000)}
+.prof .lring b{color:#E9B44C}.prof .lring span{color:rgba(246,241,231,.78);white-space:nowrap;font-size:.68rem}
+.prof .ph h1{color:#F6F1E7;text-shadow:none;margin:0}
 .prof .tier{background:rgba(246,241,231,.16);color:#F6F1E7}
-.prof .meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:rgba(246,241,231,.8);font-size:.9rem}
+.prof .pname{margin:2px 0 0;color:rgba(246,241,231,.86)}
+.prof .meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:rgba(246,241,231,.8);font-size:.9rem;margin-top:6px}
 .prof .meta a{color:#F6F1E7}
-.prof .nx{color:rgba(246,241,231,.88)}
-.prof .nx b{color:#E9B44C;font-weight:600}
-.prof .ph h1{margin:0}
-.prof .meta{margin-top:6px}
-.prof .nx{font-size:.9rem;margin:10px 0 0}
-.prof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.pchip{display:inline-block;margin-top:10px;font-size:.82rem;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--block,#0F4C5C) 70%,#000);color:#E9B44C;text-shadow:none!important}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:14px}
+.chead h2{margin:0}
+.prof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.prof-grid.one{grid-template-columns:minmax(0,1fr)}
 .prof-grid>section{margin:0}
-.prof-grid h2{font-size:1.1rem;margin-bottom:12px}
+/* The next rank: one row per condition, its label, where it stands, and a bar toward it. */
+.rgates{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rgates li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:.9rem;line-height:1.6}
+.rgates .ic{width:18px;height:18px}
+.rgates .gv{font-size:.82rem;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rgates .bar{grid-column:2/4;height:7px}
+.rgates li.ok .ic,.rgates li.ok .gv{color:var(--ok,var(--lapis))}.rgates li.ok .bar{display:none}
+.rgates li.todo .ic{color:var(--gold-line)}
+.lnote{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--rule-2);font-size:.84rem;line-height:1.8;color:var(--ink-2)}
 .kinds{display:grid;gap:10px}
-.kinds>div{display:grid;grid-template-columns:minmax(9rem,max-content) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
+.kinds>div{display:grid;grid-template-columns:minmax(8rem,max-content) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
 .kinds .bar{height:9px}
-.care{margin-top:14px;background:var(--paper);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.pmore{margin-top:12px}
+.pmore>summary{cursor:pointer;font-size:.86rem;color:var(--lapis);width:max-content;list-style:none}
+.pmore>summary::-webkit-details-marker{display:none}
+.pmore>summary::before{content:"+ "}.pmore[open]>summary::before{content:"− "}
+.pmore>.kinds,.pmore>.medals{margin-top:12px}
+.care{margin:14px 0 0;background:var(--paper);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--ink-2);display:flex;gap:8px;align-items:center}
 .care .ic{width:18px;height:18px;color:var(--gold-line);flex:none}
+.recent.clip li:nth-child(n+9){display:none}
+.lmore{margin-top:10px}
 .mshelf{display:flex;align-items:flex-end;gap:4px;min-height:120px;padding:8px 6px 0;border-bottom:8px solid var(--gold-line);border-radius:0 0 4px 4px;overflow-x:auto}
 .mshelf a{flex:none;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:var(--w,30px);height:var(--h,110px);border-radius:4px 4px 0 0;color:#fff;font-size:.76rem;text-decoration:none;padding:8px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:inset -4px 0 0 rgba(255,255,255,.12)}
 .mshelf a:hover{filter:brightness(1.15);color:#fff}
-@media (max-width:760px){.prof{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.prof .ph{justify-content:center}.prof-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pstats{gap:8px}.pstats>div{padding:12px 14px;border-radius:14px}.pstats b{font-size:1.25rem}.pstats span{font-size:.8rem}.prof .lring{width:112px;height:112px}.prof .lring>div{width:94px;height:94px}}
+@media (max-width:760px){.prof{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.prof .ph,.prof .meta{justify-content:center}.prof-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -190,6 +206,8 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
     more.addEventListener("click",page);page();
   }
   if(!u){list();latest();return;}
+  // A person's page shows their name at once, not the board's heading, while their record loads.
+  document.getElementById("head").innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof"><div class="lring" style="--p:0"><div></div></div><div class="pid"><div class="ph"><h1 class="m-h">@'+esc(u)+'</h1></div></div></div>';
 
   // A work by its task-id prefix: a diwan by its poet's name where the site knows it, else the prefix itself.
   function workName(w){var m=(dhadTask(w+"p0001").text||"").match(/من (ديوان .+)$/);return m?esc(m[1]):'<code dir="ltr">'+esc(w)+'</code>';}
@@ -197,45 +215,65 @@ td.who .av{width:28px;height:28px;font-size:.8rem}
     fetch("/api/owner/"+encodeURIComponent(u)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(o){return (window.dhadTaskNames||Promise.resolve()).then(function(){return o;});}).then(function(o){
       document.title="@"+o.handle+" | ضاد";
       var S=window.dhadSections||{};
-      document.getElementById("head").innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav>'+
-        '<div class="ph"><h1 class="m-h">@'+esc(o.handle)+'</h1><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></div>'+
-        '<div class="meta"><span>يساهم منذ '+dhadDay(o.created_at)+'</span><a href="https://github.com/'+encodeURIComponent(o.handle)+'" rel="noopener">صفحته في GitHub</a></div>';
       var acc=(o.verdicts||[]).filter(function(v){return v.verdict==="ACCEPTED";}).reduce(function(a,v){return a+v.n;},0),all=(o.verdicts||[]).reduce(function(a,v){return a+v.n;},0);
       var K=o.rank||{label:"—",level:0,name:"—",i:0,step:1},h=R.hours(o.sections),secs=(o.sections||[]).slice().sort(function(a,b){return b.n-a.n;}),topn=secs.length?secs[0].n:1;
       var HRS=["ساعة واحدة","ساعتان","ساعات","ساعة"];
-      // The level ring beside the name: how far to the next level, in plain words.
-      var hd=document.getElementById("head"),ph=hd.querySelector(".ph"),mt=hd.querySelector(".meta");
-      // The rank ring: the place on the 40 steps of the ladder (docs/PLAN-rewards.md), then what the next rank needs.
-      var nm=o.display_name&&!o.credit_off?'<p class="muted" style="margin:2px 0 0">'+esc(o.display_name)+'</p>':'';
-      var steps=K.toStep?'بقيت <b>'+ar(K.toStep)+'</b> نقطة للخطوة التالية. ':'';
-      var nx=K.next?steps+'ولمرتبة «'+esc(K.next.name)+'» تحتاج:'+R.gates(K.next):K.nextStep?'للخطوة التالية: '+ar(K.nextStep.points)+' نقطة و'+ar(K.nextStep.days)+' يوماً من العطاء.':'';
-      var share=o.share?'<p class="muted" style="margin:6px 0 0">من أعلى '+ar(o.share.band)+'٪ في '+esc((S[o.share.section]||{}).name||o.share.section)+' هذا الشهر.</p>':'';
-      var note=o.ladder_note?'<p class="lnote">صارت المرتبة تحتاج مع النقاط أياماً من العطاء، وأنواعاً من العمل، وموافقة غيرك على عملك. لذلك صارت مرتبتك «'+esc(o.ladder_note.now)+'» بعد «'+esc(o.ladder_note.was)+'». نقاطك وأعمالك كلها باقية، ولن تنزل مرتبتك بعد اليوم.</p>':'';
-      hd.innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof"><div class="lring" style="--p:'+Math.round(K.level/40*100)+'" role="img" aria-label="المرتبة '+esc(K.label)+'"><div><b>'+esc(K.label)+'</b><span>الخطوة '+ar(K.level)+' من ٤٠</span></div></div><div>'+ph.outerHTML+nm+mt.outerHTML+
-        '<div class="nx">'+nx+'</div>'+share+note+'</div></div>';
+      // The head says who this is and nothing else: the rank ring, the name, and where to find more. What the next
+      // rank needs and how the ladder changed are read in their own card below, never on the hero's pattern.
+      var nm=o.display_name&&!o.credit_off?'<p class="pname">'+esc(o.display_name)+'</p>':'';
+      var share=o.share?'<span class="pchip">من أعلى '+ar(o.share.band)+'٪ في '+esc((S[o.share.section]||{}).name||o.share.section)+' هذا الشهر</span>':'';
+      var hd=document.getElementById("head");
+      hd.innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof">'+
+        '<div class="lring" style="--p:'+Math.round(K.level/40*100)+'" role="img" aria-label="المرتبة '+esc(K.label)+'، الخطوة '+ar(K.level)+' من ٤٠"><div><b>'+esc(K.label)+'</b><span>الخطوة '+ar(K.level)+' من ٤٠</span></div></div>'+
+        '<div class="pid"><div class="ph"><h1 class="m-h">@'+esc(o.handle)+'</h1><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></div>'+nm+
+        '<div class="meta"><span>يساهم منذ '+dhadDay(o.created_at)+'</span><a href="https://github.com/'+encodeURIComponent(o.handle)+'" rel="noopener">صفحته في GitHub</a><a href="/certificate.html?u='+encodeURIComponent(o.handle)+'">شهادة المساهمة</a></div>'+share+'</div></div>';
       hd.style.marginBottom="18px";
-      var bs=R.badges(o);
+
+      // The next rank: each condition with what the person has now and a bar toward it.
+      var num=function(v){return typeof v==="number"?v:Number(String(v).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[^\d.]/g,""));};
+      var gate=function(g){
+        var have=typeof g.have==="number"?ar(g.have):g.have,need=typeof g.need==="number"?ar(g.need):g.need;
+        var w=g.ok?100:Math.max(4,Math.min(96,Math.round(num(g.have)/(num(g.need)||1)*100)));
+        return '<li class="'+(g.ok?"ok":"todo")+'">'+dhadIcon(g.ok?"check":"clock")+'<span class="gl">'+esc(g.label)+'</span>'+
+          '<span class="gv">'+(g.ok?"تحقّق":esc(String(have))+' من '+esc(String(need)))+'</span><span class="bar"><i style="--w:'+w+'%"></i></span></li>';
+      };
+      var note=o.ladder_note?'<p class="lnote">تغيّرت قواعد المراتب فصارت تحتاج مع النقاط أياماً من العطاء، وأنواعاً من العمل، وموافقة الآخرين. لذلك صارت مرتبته «'+esc(o.ladder_note.now)+'» بعد «'+esc(o.ladder_note.was)+'»، ونقاطه وأعماله كلها باقية.</p>':'';
+      var nextCard=K.next?'<section class="m-card nextr"><div class="chead"><h2 class="m-h2">الطريق إلى «'+esc(K.next.name)+'»</h2>'+(K.toStep?'<span class="m-small m-muted">بقيت '+ar(K.toStep)+' نقطة للخطوة التالية</span>':'')+'</div>'+
+          '<ul class="rgates" aria-label="شروط مرتبة '+esc(K.next.name)+'">'+K.next.gates.map(gate).join("")+'</ul>'+note+'</section>'
+        :K.nextStep?'<section class="m-card nextr"><div class="chead"><h2 class="m-h2">الخطوة التالية</h2></div><p>'+ar(K.nextStep.points)+' نقطة و'+ar(K.nextStep.days)+' يوماً من العطاء.</p>'+note+'</section>'
+        :note?'<section class="m-card nextr">'+note+'</section>':'';
+
+      // Work by kind: the biggest six, and the rest a click away.
+      var KMAX=6,krow=function(x){return '<div><span>'+esc((S[x.section]||{}).name||x.section)+'</span><span class="bar"><i style="--w:'+Math.max(3,Math.round(x.n/topn*100))+'%"></i></span><span class="muted">'+ar(x.n)+'</span></div>';};
+      var kindsCard='<section class="m-card"><div class="chead"><h2 class="m-h2">ما قُبل له في كل نوع</h2></div>'+(secs.length?'<div class="kinds">'+secs.slice(0,KMAX).map(krow).join("")+'</div>'+
+          (secs.length>KMAX?'<details class="pmore"><summary>'+dhadCount(secs.length-KMAX,["نوع آخر","نوعان آخران","أنواع أخرى","نوعاً آخر"])+'</summary><div class="kinds">'+secs.slice(KMAX).map(krow).join("")+'</div></details>':''):'<p class="muted">لا أعمال مقبولة بعد.</p>')+
+        '<p class="care">'+dhadIcon("eye")+'<span>'+(o.spot.hidden?'الفحوص الخفية: وجد '+ar(o.spot.caught)+' من '+ar(o.spot.hidden)+' ('+pct(o.spot.caught,o.spot.hidden)+').':'لم تمرّ به فحوص خفية بعد.')+'</span></p></section>';
+
+      // Badges: those earned first; the ones not earned yet folded away.
+      var bs=R.badges(o),won=bs.filter(function(b){return b.got;}),notYet=bs.filter(function(b){return !b.got;});
+      var medals=bs.length?'<section class="section m-card"><div class="chead"><h2 class="m-h2">الأوسمة</h2></div>'+(won.length?'<div class="medals">'+won.map(function(b){return R.medal(b);}).join("")+'</div>':'<p class="muted">لم ينل وساماً بعد.</p>')+
+        (notYet.length?'<details class="pmore"><summary>'+dhadCount(notYet.length,["وسام لم ينله بعد","وسامان لم ينلهما بعد","أوسمة لم ينلها بعد","وساماً لم ينلها بعد"])+'</summary><div class="medals">'+notYet.map(function(b){return R.medal(b);}).join("")+'</div></details>':'')+'</section>':'';
+
+      // A long list shows its first rows, then a button for the rest.
+      var LMAX=8,clip=function(rows,id){return '<ul class="recent'+(id==="back"?" back":"")+(rows.length>LMAX?" clip":"")+'" id="l-'+id+'">'+rows.join("")+'</ul>'+(rows.length>LMAX?'<button type="button" class="btn plain small lmore" data-l="l-'+id+'">اعرض الكل ('+ar(rows.length)+')</button>':'');};
+      var recent=(o.recent||[]).map(function(r){var t=dhadTask(r.task_id,r.root);
+        return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span></li>';});
+      // What the checker sent back, with its reason as the checker wrote it, so the work can be fixed and sent again.
+      var back=(o.sent_back||[]).map(function(r){var t=dhadTask(r.task_id,r.root);
+        return '<li><span class="what">'+(r.verdict==="FAULT"?'<span class="pill p-warn">تعذّر فحصه</span> ':'<span class="pill p-bad">رُدّ</span> ')+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'</span><span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span>'+
+          (r.reason?'<span class="why" dir="auto">'+esc(r.reason)+'</span>':'')+'</li>';});
+
       main.innerHTML='<div class="pstats"><div><b>'+ar(o.points)+'</b><span>النقاط</span></div><div><b>'+ar(o.accepted)+'</b><span>الأعمال المقبولة</span></div>'+
-        '<div><b>'+(h<1?'أقل من ساعة':dhadCount(Math.round(h),HRS))+'</b><span>من وقت الوكيل، تقديراً</span></div>'+
+        '<div title="تقدير من المدة المعتادة لكل نوع من العمل، لا قياس"><b>'+(h<1?'أقل من ساعة':dhadCount(Math.round(h),HRS))+'</b><span>من وقت الوكيل، تقديراً</span></div>'+
         '<div><b>'+(all?ar(Math.round(acc/all*100))+"٪":"—")+'</b><span>نسبة القبول من كل ما أرسله</span></div>'+
         '<div><b>'+ar(o.slips||0)+'</b><span>أخطاء محتملة كشفها</span></div></div>'+
-        '<p class="note" style="margin:8px 0 0">الوقت تقدير من المدة المعتادة لكل نوع من العمل، لا قياس. <a href="/certificate.html?u='+encodeURIComponent(o.handle)+'">شهادة المساهمة</a></p>'+
-        ((o.honours||[]).length?'<section class="section m-card"><h2 class="m-h2" style="margin-bottom:12px">التكريم</h2><ul class="honours">'+o.honours.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>':'')+
-        (o.adoption?'<section class="section m-card"><h2 class="m-h2" style="margin-bottom:8px">عمل يرعاه</h2><p>'+workName(o.adoption.work)+'، '+dhadCount(o.adoption.open,["مهمة واحدة باقية","مهمتان باقيتان","مهام باقية","مهمة باقية"])+'.</p></section>':'')+
-        (bs.length?'<section class="section m-card"><h2 class="m-h2" style="margin-bottom:12px">الأوسمة</h2><div class="medals">'+bs.map(function(b){return R.medal(b);}).join("")+'</div></section>':'')+
-        
-        '<section class="section m-card"><h2 class="m-h2" style="margin-bottom:12px">ما قُبل له في كل نوع</h2>'+(secs.length?'<div class="kinds">'+secs.map(function(x){return '<div><span>'+esc((S[x.section]||{}).name||x.section)+'</span><span class="bar"><i style="--w:'+Math.max(3,Math.round(x.n/topn*100))+'%"></i></span><span class="muted">'+ar(x.n)+'</span></div>';}).join("")+'</div>':'<p class="muted">لا أعمال مقبولة بعد.</p>')+
-          '<div class="care">'+dhadIcon("eye")+'<span>'+(o.spot.hidden?'الفحوص الخفية: وجد '+ar(o.spot.caught)+' من '+ar(o.spot.hidden)+' ('+pct(o.spot.caught,o.spot.hidden)+').':'لم تمرّ به فحوص خفية بعد.')+' الفحص الخفي عمل نعرف جوابه نضعه بين المهام لنعرف دقة الوكيل.</span></div></section>'+
-                '<section class="section m-card"><h2 class="m-h2" style="margin-bottom:12px">آخر الأعمال المقبولة</h2><ul class="recent">'+((o.recent||[]).map(function(r){
-          var t=dhadTask(r.task_id,r.root);
-          return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span></li>';
-        }).join("")||'<li><span class="muted">لا أعمال مقبولة بعد.</span></li>')+'</ul></section>'+
-        // What the checker sent back, with its reason as the checker wrote it, so the work can be fixed and sent again.
-        ((o.sent_back||[]).length?'<section class="section m-card"><h2 class="m-h2" style="margin-bottom:4px">ما ردّه الفحص</h2><p class="note" style="margin:0 0 12px">سبب الرد كما كتبه البرنامج. تعود المهمة مفتوحة، فيمكن إصلاح العمل وإرساله من جديد.</p><ul class="recent back">'+o.sent_back.map(function(r){
-          var t=dhadTask(r.task_id,r.root);
-          return '<li><span class="what">'+(r.verdict==="FAULT"?'<span class="pill p-warn">تعذّر فحصه</span> ':'<span class="pill p-bad">رُدّ</span> ')+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'</span><span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span>'+
-            (r.reason?'<span class="why" dir="auto">'+esc(r.reason)+'</span>':'')+'</li>';
-        }).join("")+'</ul></section>':'');
+        (nextCard?'<div class="prof-grid">'+nextCard+kindsCard+'</div>':'<div class="prof-grid one">'+kindsCard+'</div>')+
+        ((o.honours||[]).length?'<section class="section m-card"><div class="chead"><h2 class="m-h2">التكريم</h2></div><ul class="honours">'+o.honours.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>':'')+
+        (o.adoption?'<section class="section m-card"><div class="chead"><h2 class="m-h2">عمل يرعاه</h2></div><p>'+workName(o.adoption.work)+'، '+dhadCount(o.adoption.open,["مهمة واحدة باقية","مهمتان باقيتان","مهام باقية","مهمة باقية"])+'.</p></section>':'')+
+        medals+
+        '<section class="section m-card"><div class="chead"><h2 class="m-h2">آخر الأعمال المقبولة</h2></div>'+(recent.length?clip(recent,"recent"):'<p class="muted">لا أعمال مقبولة بعد.</p>')+'</section>'+
+        (back.length?'<section class="section m-card"><div class="chead"><h2 class="m-h2">ما ردّه الفحص</h2></div><p class="note" style="margin:0 0 12px">سبب الرد كما كتبه البرنامج. تعود المهمة مفتوحة، فيمكن إصلاح العمل وإرساله من جديد.</p>'+clip(back,"back")+'</section>':'');
+      main.querySelectorAll(".lmore").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.l).classList.remove("clip");b.remove();});});
     }).catch(function(e){if(e===404)main.innerHTML='<p class="empty">لا يوجد مساهم بهذا الاسم. <a href="/community.html">كل المساهمين</a>.</p>';else dhadError(main,"تعذّر تحميل صفحة المساهم",one,e);});
   }
   one();

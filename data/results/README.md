@@ -5,6 +5,9 @@ Every record here passed the automatic check named in its `checker` field.
 
 Texts come from their pinned sources and keep the source license (OpenITI: CC BY-NC-SA 4.0).
 
+Each record names its contributor in `by`: the name they chose on the site, else their account (`@handle`);
+`by` is null where the contributor asked for no public credit.
+
 | Section | Collection | Accepted tasks | Lines, quotations or pieces |
 | --- | --- | --- | --- |
 | bio | `taqrib` | 18 | 0 |
@@ -29,7 +32,7 @@ Texts come from their pinned sources and keep the source license (OpenITI: CC BY
 | gloss | `hadith/ahmad` | 2 | 0 |
 | gloss | `hadith/bukhari` | 2 | 0 |
 | irab | `0354Mutanabbi.Diwan.JK007610` | 2 | 9 |
-| irab | `quran` | 437 | 1171 |
+| irab | `quran` | 2119 | 5489 |
 | isnad | `hadith/bukhari` | 28 | 0 |
 | lemma | `0001SalamaIbnJandal.Diwan.JK007517` | 1 | 10 |
 | lemma | `0093IbnAbiRabica.Diwan.JK007556` | 1 | 17 |

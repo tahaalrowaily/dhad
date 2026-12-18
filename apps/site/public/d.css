@@ -1,0 +1,46 @@
+/* ضاد — the 2026-12 redesign, «المتن والحاشية» (docs/redesign/BUILD.md). Loaded after every older sheet, so pages
+   move to the new look one at a time. Step one: the old tokens are mapped onto the approved palette and font set B
+   («المحقَّق»): El Messiri titles, Scheherazade New texts, Readex Pro interface, Lateef margin notes, Amiri Quran. */
+
+:root{
+  /* the new names */
+  --leaf:#FBF8F2; --leaf-2:#F6F1E6; --well:#ECE5D6; --ink-3:#6C6356; --hair:#CDBFA6;
+  --rubric:#A3301C; --rubric-2:#86240F; --rubric-soft:#F3DFD6;
+  --verd:#2B6852; --verd-soft:#DDEBE3; --ochre:#8A580C; --ochre-soft:#F5E7CB;
+  --shadow:0 1px 0 rgba(60,40,10,.04),0 10px 30px -18px rgba(60,40,10,.28);
+  --f-ui:'Readex Pro',system-ui,sans-serif;
+  --f-title:'El Messiri','Readex Pro',sans-serif;
+  --f-text:'Scheherazade New','Noto Naskh Arabic',serif;
+  --f-scribe:'Lateef','Scheherazade New',serif;
+  --f-quran:'Amiri Quran','Scheherazade New',serif;
+  /* the old names, on the new palette */
+  --paper:#F2ECDF; --sheet:#FBF8F2; --ink:#1B1A17; --ink-2:#574F45; --rule:#DDD3C0; --rule-2:#E9E2D3;
+  --teal:#1F3D6E; --teal-2:#152C52; --teal-soft:#E1E7F1;
+  --terra:#A3301C; --terra-2:#86240F; --terra-soft:#F3DFD6;
+  --saffron:#B48D3C; --saffron-soft:#F5E7CB;
+  --gold:#A3301C; --gold-line:#A3301C; --gold-soft:#F3DFD6;
+  --ok:#2B6852; --ok-soft:#DDEBE3; --warn:#8A580C; --warn-soft:#F5E7CB; --bad:#A3301C; --bad-soft:#F3DFD6;
+  --block:#1B1A17; --block-2:#111010; --on-block:#F2ECDF;
+  --f-display:var(--f-text); --f-head:var(--f-title); --f-body:var(--f-ui);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --leaf:#171A1E; --leaf-2:#1C2025; --well:#22272D; --ink-3:#978E80; --hair:#3B4048;
+  --rubric:#E8896F; --rubric-2:#F2A48E; --rubric-soft:#3A231D; --verd:#86C8AC; --verd-soft:#172A21; --ochre:#E2B565; --ochre-soft:#2F2515;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.7);
+  --paper:#0F1114; --sheet:#171A1E; --ink:#ECE5D7; --ink-2:#BAB1A2; --rule:#2B3036; --rule-2:#22262B;
+  --teal:#9FB9E8; --teal-2:#BED0F2; --teal-soft:#1D273A; --terra:#E8896F; --terra-2:#F2A48E; --terra-soft:#3A231D;
+  --saffron:#D3B26A; --saffron-soft:#2F2515; --gold:#E8896F; --gold-line:#E8896F; --gold-soft:#3A231D;
+  --ok:#86C8AC; --ok-soft:#172A21; --warn:#E2B565; --warn-soft:#2F2515; --bad:#E8896F; --bad-soft:#3A231D;
+  --block:#ECE5D7; --block-2:#D9D1C2; --on-block:#0F1114}}
+:root[data-theme="dark"]{
+  --leaf:#171A1E; --leaf-2:#1C2025; --well:#22272D; --ink-3:#978E80; --hair:#3B4048;
+  --rubric:#E8896F; --rubric-2:#F2A48E; --rubric-soft:#3A231D; --verd:#86C8AC; --verd-soft:#172A21; --ochre:#E2B565; --ochre-soft:#2F2515;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 34px -18px rgba(0,0,0,.7);
+  --paper:#0F1114; --sheet:#171A1E; --ink:#ECE5D7; --ink-2:#BAB1A2; --rule:#2B3036; --rule-2:#22262B;
+  --teal:#9FB9E8; --teal-2:#BED0F2; --teal-soft:#1D273A; --terra:#E8896F; --terra-2:#F2A48E; --terra-soft:#3A231D;
+  --saffron:#D3B26A; --saffron-soft:#2F2515; --gold:#E8896F; --gold-line:#E8896F; --gold-soft:#3A231D;
+  --ok:#86C8AC; --ok-soft:#172A21; --warn:#E2B565; --warn-soft:#2F2515; --bad:#E8896F; --bad-soft:#3A231D;
+  --block:#ECE5D7; --block-2:#D9D1C2; --on-block:#0F1114}
+
+body{font-family:var(--f-ui)}

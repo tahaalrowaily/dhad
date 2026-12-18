@@ -87,7 +87,7 @@ export interface LadderStats {
   /** Everything sent, and how much of it the checker rejected. */
   sent: number;
   rejected: number;
-  /** Accepted works on items where another owner also has accepted work, and how many of those closed agreed. */
+  /** Accepted works on items where another owner also has accepted work, and how many of those the other gave the same, counted in parts (a word of a parsing, a line of a vowelling). */
   checked: number;
   agreed: number;
   hiddenSeen: number;

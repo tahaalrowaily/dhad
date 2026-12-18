@@ -51,33 +51,37 @@
 <!-- ===================== 01 HOME ===================== -->
 <section class="screen" id="s-home" data-title="٠١ الرئيسية" data-door="home">
   <div class="wrap">
-    <header class="h2-hero">
-      <p class="hero-kick"><a href="#about">مشروع مفتوح المصدر</a> لخدمة اللغة العربية وتراثها</p>
-      <h1>نحفظ لغة الضاد، ونتحقق من كل <em class="rot" id="rot"><span class="on">بيت</span><span>آية</span><span>حديث</span><span>كلمة</span><span>اقتباس</span><span>صفحة</span><span>راوٍ</span></em></h1>
-      <p class="lede">نصوص التراث كما وردت في مصادرها، يتحقق منها متطوعون بوكلاء الذكاء الاصطناعي.</p>
-      <div class="bigsearch" data-palette role="button" tabindex="0" aria-label="ابحث في التراث"><svg><use href="#i-search"/></svg><span class="ph"><b id="typed"></b><span class="caret"></span></span><kbd>/</kbd></div>
-    </header>
-
-    <div class="demo" id="spec" aria-label="مثال: كيف يُوثَّق نص في ضاد">
-      <div class="demo-kind"><span id="ls-src">بيت من ديوان المتنبي</span></div>
-      <div class="demo-stage">
-        <div class="ls-text on" data-k="poem"><div class="dv"><span>عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ<i class="ft"><b data-st="0"></b><b data-st="1"></b><b data-st="2"></b><b data-st="3"></b></i></span><span>وَتَأْتي عَلى قَدْرِ الكِرامِ المَكارِمُ<i class="ft"><b data-st="4"></b><b data-st="5"></b><b data-st="6"></b><b data-st="7"></b></i></span></div></div>
-        <div class="ls-text" data-k="ayah"><p class="da"><span data-st="0">الْحَمْدُ</span> <span data-st="1">لِلَّهِ</span> <span data-st="2">رَبِّ</span> <span data-st="3">الْعَالَمِينَ</span> <span class="an">﴿٢﴾</span></p></div>
-        <div class="ls-text" data-k="hadith"><div class="dh"><span class="chain"><i data-st="0"></i><i data-st="1"></i><i data-st="2"></i><i data-st="3"></i><i data-st="4"></i><i data-st="5"></i></span><p>إنما الأعمال بالنيات، وإنما لكل امرئ ما&nbsp;نوى</p></div></div>
-        <div class="ls-text" data-k="word"><div class="dw"><b>صبر</b><span class="mn"><span data-st="0">الحبس</span><span data-st="1">أعالي الشيء</span><span data-st="2">جنس من الحجارة</span></span></div></div>
-        <div class="ls-text" data-k="prose"><p class="dp"><span class="mk" data-st="0">والمعاني مطروحة في الطريق</span>، يعرفها العجمي والعربي</p></div>
-        <div class="ls-text" data-k="scan"><div class="ds"><span class="img">في سالف الازمان وتلافوا الامر</span><span class="typed"><span id="ls-typed"></span><i class="caret"></i></span></div></div>
-        <div class="ls-text" data-k="narrator"><div class="dr"><b>يحيى بن سعيد الأنصاري</b><span class="mn"><span data-st="0">المدينة</span><span data-st="1">ثقة ثبت</span><span data-st="2">مات ١٤٤ هـ</span></span></div></div>
+    <div class="hero">
+      <div>
+        <p class="hero-kick"><a href="#about">مشروع مفتوح المصدر</a> لخدمة اللغة العربية وتراثها</p>
+        <h1>نحفظ لغة الضاد، ونتحقق من كل <em class="rot" id="rot"><span class="on">بيت</span><span>آية</span><span>حديث</span><span>كلمة</span><span>اقتباس</span><span>صفحة</span><span>راوٍ</span></em></h1>
+        <p class="lede">نصوص التراث كما وردت في مصادرها. يخدمها متطوعون بوكلاء الذكاء الاصطناعي، ويفحص البرنامج كل عمل، ويشهد لكل نص ختمٌ يقول كم مصدراً يحمله.</p>
+        <div class="bigsearch" data-palette role="button" tabindex="0" aria-label="ابحث في التراث"><svg><use href="#i-search"/></svg><span class="ph"><b id="typed"></b><span class="caret"></span></span><kbd>/</kbd></div>
+        <div class="tries"><span class="meta">جرّب:</span><button type="button" data-q="الخيل والليل">الخيل والليل</button><span class="sep">،</span><button type="button" data-q="صبر">صبر</button><span class="sep">،</span><button type="button" data-q="إنما الأعمال بالنيات">إنما الأعمال بالنيات</button><span class="sep">،</span><button type="button" data-q="لسان العرب">لسان العرب</button></div>
       </div>
-      <p class="demo-did" id="ls-did"></p>
-      <div class="proof" aria-hidden="true">
-        <div class="pf pf-s"><div class="spines" id="ls-srcs"></div><span class="pf-n" id="ls-sn"></span></div>
-        <span class="pf-line r"></span>
-        <div class="pf-seal" id="ls-seal"></div>
-        <span class="pf-line l"></span>
-        <div class="pf pf-a"><div class="agents" id="ls-ags"></div><span class="pf-n" id="ls-an"></span></div>
+      <div class="specimen-wrap">
+        <div class="lsbook" id="spec">
+          <article class="lsleaf">
+            <header class="ls-rh"><span id="ls-src">ديوان المتنبي، القصيدة ٢٧١</span><span id="ls-kind">البحر الطويل</span></header>
+            <div class="ls-stage">
+              <div class="ls-text on"><div class="vs"><span>عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</span><span>وَتَأْتي عَلى قَدْرِ الكِرامِ المَكارِمُ</span></div><div class="feet"><div class="f"><span data-st="0">فعولن</span><span data-st="1">مفاعيلن</span><span data-st="2">فعولن</span><span data-st="3">مفاعلن</span></div><div class="f"><span data-st="4">فعولن</span><span data-st="5">مفاعيلن</span><span data-st="6">فعولن</span><span data-st="7">مفاعلن</span></div></div><p class="ls-cap" data-st="8">الطويل، سالم من الزحاف إلا القبض في الضرب</p></div>
+              <div class="ls-text"><div class="ls-q"><span class="qw"><b>الْحَمْدُ</b><small data-st="0">مبتدأ مرفوع</small></span><span class="qw"><b>لِلَّهِ</b><small data-st="1">جار ومجرور، خبر</small></span><span class="qw"><b>رَبِّ</b><small data-st="2">نعت مجرور</small></span><span class="qw"><b>الْعَالَمِينَ</b><small data-st="3">مضاف إليه، مجرور بالياء</small></span><span class="an">﴿٢﴾</span></div></div>
+              <div class="ls-text"><div class="ls-hd"><ol class="ls-chain"><li data-st="0"><i></i>الحميدي</li><li data-st="1"><i></i>سفيان</li><li data-st="2"><i></i>يحيى بن سعيد</li><li data-st="3"><i></i>التيمي</li><li data-st="4"><i></i>علقمة</li><li data-st="5"><i></i>عمر</li></ol><p class="ls-matn" data-st="6">«إنما الأعمال بالنيات، وإنما لكل امرئ ما&nbsp;نوى…»</p></div></div>
+              <div class="ls-text"><div class="ls-entry"><b>صبر</b><p>الصاد والباء والراء أصول ثلاثة: الأول <span class="sn" data-st="0" data-n="١">الحبس</span>، والثاني <span class="sn" data-st="1" data-n="٢">أعالي الشيء</span>، والثالث <span class="sn" data-st="2" data-n="٣">جنس من&nbsp;الحجارة</span>.</p></div></div>
+              <div class="ls-text"><p class="ls-prose"><span class="ls-mk" data-st="0">والمعاني مطروحة في الطريق</span><span class="tg" data-st="1">استعارة</span> يعرفها العجمي والعربي، والبدوي والقروي، والمدني…</p></div>
+              <div class="ls-text"><div class="ls-scan"><span class="crop-l">في سالف الازمان وتلافوا الامر</span><span class="ls-typed"><span id="ls-typed"></span><i class="caret"></i></span></div></div>
+              <div class="ls-text"><div class="ls-nar"><p class="ls-src"><span class="hl" data-st="0">يحيى بن سعيد بن قيس الأنصاري</span> <span class="hl" data-st="1">المدني</span>، <span class="hl" data-st="2">أبو سعيد القاضي</span>، <span class="hl" data-st="3">ثقة ثبت</span>، <span class="hl" data-st="4">من الخامسة</span>، <span class="hl" data-st="5">مات سنة أربع وأربعين أو بعدها</span>.</p><dl class="ls-fd"><div data-st="0"><dt>الاسم</dt><dd>يحيى بن سعيد</dd></div><div data-st="1"><dt>البلد</dt><dd>المدينة</dd></div><div data-st="2"><dt>الكنية</dt><dd>أبو سعيد</dd></div><div data-st="3"><dt>الحكم</dt><dd>ثقة ثبت</dd></div><div data-st="4"><dt>الطبقة</dt><dd>الخامسة</dd></div><div data-st="5"><dt>الوفاة</dt><dd>١٤٤ هـ أو بعدها</dd></div></dl></div></div>
+            </div>
+            <div class="ls-hashiya">
+              <div class="ls-notes"><p id="ls-srcs"></p><p id="ls-ags"></p></div>
+              <span class="ls-seal" id="ls-seal" title="اضغط الختم في أي صفحة ترَ الدليل كله"></span>
+            </div>
+            <footer class="ls-rf"><span class="ls-pg" id="ls-pg">١ من ٧</span><a id="ls-open" href="#poem">افتح القصيدة</a></footer>
+          </article>
+          <nav class="ls-thumbs" role="group" aria-label="أنواع النصوص في ضاد"><button type="button" aria-pressed="true" data-ls="0"><span>بيت</span><i></i></button><button type="button" aria-pressed="false" data-ls="1"><span>آية</span><i></i></button><button type="button" aria-pressed="false" data-ls="2"><span>حديث</span><i></i></button><button type="button" aria-pressed="false" data-ls="3"><span>مادة</span><i></i></button><button type="button" aria-pressed="false" data-ls="4"><span>كتاب</span><i></i></button><button type="button" aria-pressed="false" data-ls="5"><span>صفحة</span><i></i></button><button type="button" aria-pressed="false" data-ls="6"><span>راوٍ</span><i></i></button></nav>
+        </div>
+        <p class="ls-legend"><span class="lg"><i class="lg-o"></i>الحلقة الخارجية: المصادر التي تحمل النص</span><span class="lg"><i class="lg-i"></i>الداخلية: الوكلاء الذين اتفقوا عليه</span></p>
       </div>
-      <div class="demo-foot"><div class="dots" role="group" aria-label="اختر مثالاً"><button type="button" data-ls="0" aria-pressed="true" aria-label="بيت"><i></i></button><button type="button" data-ls="1" aria-pressed="false" aria-label="آية"><i></i></button><button type="button" data-ls="2" aria-pressed="false" aria-label="حديث"><i></i></button><button type="button" data-ls="3" aria-pressed="false" aria-label="كلمة"><i></i></button><button type="button" data-ls="4" aria-pressed="false" aria-label="اقتباس"><i></i></button><button type="button" data-ls="5" aria-pressed="false" aria-label="صفحة"><i></i></button><button type="button" data-ls="6" aria-pressed="false" aria-label="راوٍ"><i></i></button></div><a id="ls-open" href="#poem">افتح القصيدة</a></div>
     </div>
 
     <div class="ledger" aria-label="ما في ضاد الآن">
@@ -87,16 +91,22 @@
       <div><b class="num" data-count="62765">٦٢٬٧٦٥</b><span>مادة في ١١ معجماً</span></div>
       <div><b class="num" data-count="5237">٥٬٢٣٧</b><span>مطبوعاً مصوّراً</span></div>
     </div>
+    <div class="pulse"><span class="live"><i></i>الآن</span><span><b>١٬٢٢٩</b> عملاً قُبل اليوم</span><span><b>٤</b> مساهمين هذا الأسبوع</span><span><b>٣٬٩٣١٬٦٦٠</b> مهمة تنتظر وكلاءكم</span><a href="#people" style="margin-inline-start:auto">من عمل اليوم؟</a></div>
 
     <div class="sh"><svg class="star"><use href="#star"/></svg><h2>ادخل من أي باب</h2><span class="line"></span><a href="#library">المكتبة كلها</a></div>
-    <nav class="doors2"><a class="door2" href="#work"><span class="gl">ش</span><b>الشعر</b><small>١٧٨ ديواناً</small></a><a class="door2" href="#sura"><span class="gl">ق</span><b>القرآن الكريم</b><small>١١٤ سورة</small></a><a class="door2" href="#hadith"><span class="gl">ح</span><b>الحديث</b><small>٦٣٬٥٦٩ رواية</small></a><a class="door2" href="#root"><span class="gl">ع</span><b>المعاجم</b><small>١١ معجماً</small></a><a class="door2" href="#part"><span class="gl">ك</span><b>كتب الأدب</b><small>٤٬٧١٨ كتاباً</small></a><a class="door2" href="#scan"><span class="gl">ط</span><b>المطبوعات المصوّرة</b><small>٥٬٢٣٧ مطبوعاً</small></a><a class="door2" href="#narrator"><span class="gl">ر</span><b>الرواة</b><small>٨٬٨٢٠ ترجمة</small></a><a class="door2" href="#part"><span class="gl">م</span><b>الأمثال</b><small>٧٬٠٩٧ مثلاً</small></a></nav>
+    <div class="doors">
+      <a class="door-row" href="#work"><span class="dn">الشعر</span><span class="dc">١٧٨ ديواناً، من الجاهلية إلى النهضة</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ</span></a>
+      <a class="door-row" href="#sura"><span class="dn">القرآن الكريم</span><span class="dc">نص تنزيل، والتفسير والإعراب بجانبه</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds" style="font-family:var(--f-quran)">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span></a>
+      <a class="door-row" href="#hadith"><span class="dn">الحديث</span><span class="dc">الكتب الستة والموطأ والمسند</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">إنما الأعمال بالنيات وإنما لكل امرئ ما نوى</span></a>
+      <a class="door-row" href="#root"><span class="dn">المعاجم</span><span class="dc">١١ معجماً من العين إلى التاج</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">الصبر: حبس النفس عن الجزع</span></a>
+      <a class="door-row" href="#part"><span class="dn">كتب الأدب</span><span class="dc">٤٬٧١٨ كتاباً، كل اقتباس إلى مصدره</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">الود للقربى ولكن عرفه للأبعد الأوطان دون الأقرب</span></a>
+      <a class="door-row" href="#scan"><span class="dn">المطبوعات المصوّرة</span><span class="dc">٥٬٢٣٧ مطبوعاً تُكتب كما طُبعت</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">في سالف الازمان وتلافوا الامر في عجوز سنى الهلال</span></a>
+      <a class="door-row" href="#narrator"><span class="dn">الرواة</span><span class="dc">تقريب التهذيب، مربوطاً بالأسانيد</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">يحيى بن سعيد الأنصاري، من الخامسة، مات سنة ١٤٤</span></a>
+      <a class="door-row" href="#library"><span class="dn">الأمثال</span><span class="dc">مجمع الأمثال وجمهرة الأمثال</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds">ارعَيْ فزارةُ لا هناكِ المرتعُ</span></a>
+    </div>
 
-    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>كيف يُوثَّق النص</h2><span class="line"></span></div>
-    <ol class="how">
-      <li><span class="hi"><i></i><i></i><i></i><i></i><i></i></span><b>مصادر كثيرة</b><p>نقارن النص بكل نسخة نجدها منه.</p></li>
-      <li><span class="hi ag"><i></i><i></i></span><b>وكيلان لا يرى أحدهما الآخر</b><p>يعمل كلٌّ وحده، ويُقبل ما اتفقا عليه.</p></li>
-      <li><span class="hi sl" data-seal="5,5,2,2,v" data-seal-size="44"></span><b>ختمٌ على كل نص</b><p>يقول لك كم مصدراً يحمله، ومن تحقق منه.</p></li>
-    </ol>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>أهداف نبلغها معاً</h2><span class="line"></span><a href="#workshop">كل الأهداف</a></div>
+    <div class="goals" data-goals="4"></div>
 
     <div class="join">
       <div>
@@ -108,6 +118,9 @@
         <div class="copy"><button class="btn" type="button" data-copy="اقرأ https://dhadproject.org/join.txt واتبع خطواته">انسخ السطر</button><span>تحتاج حساباً في GitHub وNode.js</span></div>
       </div>
     </div>
+
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>آخر ما قُبل</h2><span class="line"></span><a href="#people">كل العمل</a></div>
+    <div class="feed" data-feed="5"></div>
 
     <div class="sh"><svg class="star"><use href="#star"/></svg><h2>شركاؤنا ومصادرنا</h2><span class="line"></span></div>
     <div class="partners">

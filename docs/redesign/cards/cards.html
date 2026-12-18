@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضاد: ثلاث طرق لبطاقة الصفحة الرئيسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&display=swap">
+<style>:root{
+  --paper:#F2ECDF;--leaf:#FBF8F2;--well:#ECE5D6;--ink:#1B1A17;--ink-2:#574F45;--ink-3:#6C6356;--rule:#DDD3C0;--rule-2:#E9E2D3;--hair:#CDBFA6;
+  --rubric:#A3301C;--rubric-soft:#F3DFD6;--lapis:#1F3D6E;--lapis-soft:#E1E7F1;--verd:#2B6852;--verd-soft:#DDEBE3;--ochre:#8A580C;--ochre-soft:#F5E7CB;--gold:#B48D3C;
+  --f-ui:'Readex Pro',system-ui,sans-serif;--f-title:'El Messiri',sans-serif;--f-text:'Scheherazade New',serif;--f-scribe:'Lateef',serif;--f-quran:'Amiri Quran',serif;
+  --ease:cubic-bezier(.22,.8,.24,1);--shadow:0 1px 0 rgba(60,40,10,.04),0 10px 30px -18px rgba(60,40,10,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.6 var(--f-ui)}
+main{max-width:1120px;margin:0 auto;padding:48px 24px 80px}
+.intro h1{font:600 clamp(28px,4vw,42px)/1.25 var(--f-title);margin:0}
+.intro p{color:var(--ink-2);max-width:46em;margin:10px 0 0}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px;align-items:center;margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
+.oh{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-content:center}
+.oh .ol{grid-row:1/3;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--rubric);color:var(--rubric);font:600 24px/1 var(--f-title)}
+.oh h2{font:600 30px/1.2 var(--f-title);margin:0}
+.oh p{margin:0;color:var(--ink-2);max-width:26em}
+.oh .ot{grid-column:2;font-size:12.5px;color:var(--rubric);order:-1}
+/* the card frame is shared; each direction dresses it */
+.card{position:relative;border-radius:18px;overflow:hidden}
+.tb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.tb button{position:relative;border:0;background:none;padding:12px 0 11px;font:500 13px/1 var(--f-ui);color:inherit;opacity:.55;cursor:pointer}
+.tb button[aria-pressed="true"]{opacity:1;font-weight:600}
+.tb button i{position:absolute;inset:auto 18% 4px;height:2px;border-radius:2px;background:currentColor;transform-origin:right;transform:scaleX(0)}
+.tb button[aria-pressed="true"] i{transform:scaleX(var(--t,0));transition:transform var(--dur,0ms) linear}
+.cbody{padding:18px 26px 16px}
+.src{font-size:12.5px;opacity:.7;text-align:center}
+.stage{position:relative;height:230px;margin-top:6px}
+.sc{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .55s var(--ease);pointer-events:none}
+.sc.show{opacity:1;transform:none;pointer-events:auto}
+.foot{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.foot a{font-size:13px;font-weight:600;color:var(--lapis);text-decoration:none}
+.foot a::after{content:" ←"}
+.cap{margin:0;font-size:13.5px;opacity:0;transition:opacity .4s}
+.done .cap{opacity:1}
+.seal svg{width:56px;height:56px;display:block}
+.seal .bg{fill:none;stroke:var(--rule);stroke-width:1.3;stroke-dasharray:2 3}
+.seal path{fill:none;stroke-linecap:round;opacity:0}
+.seal .o{stroke-width:6}.seal .o.ok{stroke:var(--verd)}.seal .o.df{stroke:var(--ochre)}
+.seal .i{stroke-width:3.6;stroke:var(--ink)}.seal .i.w{stroke:var(--hair);stroke-dasharray:1.5 3}
+.seal text{font:600 28px var(--f-ui);fill:var(--ink);opacity:.25;transition:opacity .3s}
+.seal .star{fill:var(--lapis);stroke:none}
+.done .seal path{animation:pop .3s var(--ease) forwards;animation-delay:var(--d)}
+.done .seal text{opacity:1}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+
+/* ================= أ «خطوط» ================= */
+.optأ .card{background:var(--leaf);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.optأ .tb{border-bottom:1px solid var(--rule-2);color:var(--ink)}
+.optأ .tb button i{background:var(--rubric)}
+.a-hm{display:grid;justify-items:center;gap:4px;margin:4px 0}
+.a-hm p{margin:0;font:400 23px/1.6 var(--f-text);white-space:nowrap}
+.trk{display:flex;gap:14px}
+.fo{display:flex;align-items:center;gap:4px;position:relative;padding-bottom:14px;opacity:.35;transition:opacity .25s}
+.fo i.s{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.fo i.l{width:18px;height:3px;border-radius:2px;background:currentColor}
+.fo small{position:absolute;inset:auto 0 -2px;text-align:center;font-size:10.5px;opacity:0;transition:opacity .25s}
+.fo.on{opacity:1;color:var(--rubric)}.fo.on small{opacity:1;color:var(--ink-3)}
+.a-ay{position:relative;width:400px;max-width:100%}
+.a-ay .ws{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font:400 30px/1.6 var(--f-quran)}
+.a-ay .arcs{display:block;width:100%;height:70px}
+.a-ay path,.a-rt path,.a-ec path{fill:none;stroke:var(--lapis);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s var(--ease)}
+.a-ay path.on,.a-rt path.on,.a-ec path.on{stroke-dashoffset:0}
+.al{position:absolute;top:calc(50% + 22px);transform:translateX(50%);font-size:12px;color:var(--lapis);background:var(--leaf);padding:0 4px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.al[data-st="0"]{top:48px;color:var(--ink-3)}
+.al.on{opacity:1}
+.a-tl{width:100%;display:grid;gap:30px}
+.a-tl .matn{margin:0;text-align:center;font:400 22px/1.4 var(--f-text);color:var(--ink-2)}
+.axis{position:relative;height:2px;background:var(--rule);margin:0 26px}
+.axis .tk{position:absolute;top:10px;transform:translateX(50%);font-size:10.5px;color:var(--ink-3)}
+.nd{position:absolute;top:-5px;transform:translateX(50%);display:grid;justify-items:center;width:64px;text-align:center;opacity:.3;transition:opacity .3s}
+.nd i{width:12px;height:12px;border-radius:50%;background:var(--leaf);border:1.5px solid var(--ink-3)}
+.nd b{font-size:11.5px;font-weight:500;line-height:1.3;white-space:nowrap}
+.nd small{font-size:10px;color:var(--ink-3)}
+.nd.up{top:auto;bottom:-5px;grid-auto-flow:row}
+.nd.up i{order:3}.nd.up small{order:2}.nd.up b{order:1}
+.nd.on{opacity:1}.nd.on i{background:var(--lapis);border-color:var(--lapis)}
+.nd.on:last-child i{background:var(--rubric);border-color:var(--rubric)}
+.a-rt{display:grid;justify-items:center;width:340px;max-width:100%}
+.a-rt .root{font:700 44px/1.2 var(--f-text);letter-spacing:.12em}
+.a-rt .br{width:300px;height:60px;display:block}
+.a-rt .mns{display:grid;grid-template-columns:repeat(3,1fr);width:340px;text-align:center;gap:6px}
+.a-rt .mns span{font-size:14px;padding:6px 4px;border:1px solid var(--rule);border-radius:10px;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .4s var(--ease)}
+.a-rt .mns span.on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--lapis) 40%,transparent);color:var(--lapis)}
+.a-ec{display:grid;justify-items:center;width:340px;max-width:100%}
+.a-ec .from{font-size:11.5px;color:var(--ink-3)}
+.a-ec p{margin:2px 0 0;font:400 26px/1.5 var(--f-text)}
+.a-ec .ph{background:linear-gradient(var(--ochre),var(--ochre)) right bottom/0 2px no-repeat;padding-bottom:3px;transition:background-size .6s var(--ease)}
+.a-ec .ph.on{background-size:100% 2px}
+.a-ec .ln{width:300px;height:50px;display:block}
+.a-ec .ln path{stroke:var(--ochre);stroke-dasharray:1;}
+.a-ec .later{display:grid;grid-template-columns:1fr 1fr;width:340px;gap:20px;text-align:center}
+.a-ec .later span{display:grid;opacity:0;transition:opacity .35s}
+.a-ec .later span.on{opacity:1}
+.a-ec .later b{font:400 18px/1.4 var(--f-text)}.a-ec .later small{font-size:11px;color:var(--ink-3)}
+.a-rd{display:grid;justify-items:center;gap:10px;width:100%}
+.a-rd .img{padding:5px 16px;background:#E6DCC6;color:#4A4033;font:400 20px/1.6 var(--f-text);border-radius:3px;filter:blur(.3px);transform:rotate(-.5deg)}
+.a-rd .rows{display:grid;gap:4px}
+.a-rd .rows p{margin:0;display:flex;align-items:center;gap:10px;font:400 20px/1.6 var(--f-text);clip-path:inset(0 0 0 100%);transition:clip-path 1.1s linear}
+.a-rd .rows p.on{clip-path:inset(0)}
+.a-rd .rows i{font:600 11px/1 var(--f-ui);font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--lapis-soft);color:var(--lapis)}
+.a-rd em{font-style:normal}
+.a-rd em.x.on{color:var(--ochre);outline:1.5px solid var(--ochre);outline-offset:2px;border-radius:3px}
+.a-rd em.y{display:none}
+.a-rd em.x.on~em.y.on{display:inline}
+.a-rd em.y.on~*{}
+.a-rd .sc,.a-rd{}
+.a-rd em.x:has(~em.y.on){display:none}
+.a-rd .ok{margin:0;font-size:13px;color:var(--verd);opacity:0;transition:opacity .3s}
+.a-rd .ok.on{opacity:1}
+.a-rd .ok::before{content:"✓ "}
+.a-id{display:grid;gap:18px;width:100%;max-width:440px}
+.a-id .who{display:flex;align-items:center;gap:12px}
+.a-id .mono{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--lapis);color:var(--leaf);font:600 22px/1 var(--f-title)}
+.a-id .who b{display:block;font:400 24px/1.3 var(--f-text)}.a-id .who small{color:var(--ink-3)}
+.a-id .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.a-id .facts>div{display:grid;justify-items:center;gap:6px;padding:12px 6px;border:1px solid var(--rule);border-radius:12px;opacity:.3;transition:opacity .3s}
+.a-id .facts>div.on{opacity:1}
+.a-id svg{width:22px;height:22px;fill:none;stroke:var(--rubric);stroke-width:1.7}
+.a-id .facts b{font-size:13.5px;font-weight:600}
+.a-id .rl{position:relative;width:80%;height:22px;border-bottom:2px solid var(--rule)}
+.a-id .rl i{position:absolute;bottom:-6px;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateX(50%)}
+.a-id .stamp b{font:600 16px/1 var(--f-title);color:var(--verd);border:2px solid var(--verd);border-radius:8px;padding:9px 12px;transform:rotate(-6deg) scale(1.4);opacity:0;transition:transform .35s var(--ease),opacity .2s}
+.a-id .stamp.on b{transform:rotate(-6deg);opacity:1}
+
+/* ================= ب «ورق» ================= */
+.optب .card{background:#E9DFCB;border:1px solid #D6C8AC;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),var(--shadow)}
+.optب .tb{color:#5A4A35}
+.optب .tb button i{background:#8C2B1A}
+.optب .cbody{padding-top:10px}
+.optب .foot{border-top-color:#D6C8AC}
+.optب .seal{transform:rotate(-9deg)}
+.optب .seal .o.ok,.optب .seal .i{stroke:#8C2B1A}.optب .seal text{fill:#8C2B1A}
+.b-strip{display:grid;gap:10px;padding:14px 26px;background:#FBF6EA;box-shadow:0 2px 0 rgba(0,0,0,.05),0 10px 22px -14px rgba(60,40,10,.45);transform:rotate(-1deg)}
+.b-strip .hm{display:grid;justify-items:center}
+.b-strip .nt{display:flex;gap:12px;height:20px;direction:ltr;flex-direction:row-reverse}
+.b-strip .nt span{font:600 17px/1 var(--f-scribe);color:#8C2B1A;letter-spacing:.06em;opacity:0;transform:translateY(3px);transition:opacity .2s,transform .3s var(--ease)}
+.b-strip .nt span.on{opacity:1;transform:none}
+.b-strip p{margin:0;font:400 23px/1.6 var(--f-text);white-space:nowrap}
+.b-mus .frame{padding:22px 30px;background:#FBF6EA;border:3px double #B48D3C;outline:1px solid #B48D3C;outline-offset:4px}
+.b-mus p{margin:0;font:400 31px/2.2 var(--f-quran);text-align:center}
+.b-mus .w{position:relative;display:inline-block}
+.b-mus .w small{position:absolute;inset:-4px 0 auto;text-align:center;font:400 14px/1 var(--f-scribe);color:#8C2B1A;opacity:0;transition:opacity .35s}
+.b-mus .w small.on{opacity:1}
+.b-mus .an{color:#B48D3C}
+.b-cards{position:relative;width:100%;height:150px}
+.ic{position:absolute;top:30px;right:calc(50% - 38px);width:76px;height:96px;display:grid;place-items:center;padding:6px;background:#FBF6EA;border:1px solid #D6C8AC;border-radius:6px;box-shadow:0 6px 12px -8px rgba(60,40,10,.5);text-align:center;transform:rotate(calc(var(--x) * 2deg - 7deg));transition:right .45s var(--ease),transform .45s var(--ease)}
+.ic b{font:400 15px/1.35 var(--f-text)}
+.ic.on{right:calc(var(--x) * 12.5% + 1%);transform:rotate(0)}
+.ic.last{border-color:#B48D3C;box-shadow:0 0 0 2px #B48D3C inset}
+.b-dict .col{max-width:400px;padding:18px 22px;background:#FBF6EA;columns:1;font:400 20px/2.1 var(--f-text);text-align:justify;box-shadow:0 10px 22px -16px rgba(60,40,10,.5)}
+.b-dict .hw{color:#8C2B1A}
+.cir{position:relative}
+.cir::after{content:"";position:absolute;inset:-2px -8px;border:1.6px solid #1F3D6E;border-radius:50%;transform:rotate(-3deg) scale(.6);opacity:0;transition:transform .35s var(--ease),opacity .25s}
+.cir::before{content:attr(data-n);position:absolute;top:-16px;right:-12px;font:600 14px/1 var(--f-scribe);color:#1F3D6E;opacity:0;transition:opacity .3s}
+.cir.on::after{transform:rotate(-3deg);opacity:1}.cir.on::before{opacity:1}
+.b-book{position:relative;width:360px;max-width:100%}
+.b-book .slips{position:absolute;top:-6px;inset-inline:40px;display:flex;justify-content:space-between}
+.b-book .slips span{padding:20px 10px 8px;background:#F1D58A;font:400 15px/1 var(--f-scribe);color:#5A4A35;border-radius:2px 2px 0 0;transform:translateY(34px);transition:transform .5s var(--ease);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.b-book .slips span:nth-child(2){background:#CFE0CC}
+.b-book .slips span.on{transform:translateY(-18px)}
+.b-book .page{position:relative;z-index:1;margin-top:22px;padding:22px 24px 14px;background:#FBF6EA;box-shadow:0 10px 22px -14px rgba(60,40,10,.5)}
+.b-book p{margin:0;font:400 20px/1.9 var(--f-text)}
+.b-book .mk{background:linear-gradient(#8C2B1A,#8C2B1A) right bottom/0 2px no-repeat;padding-bottom:2px;transition:background-size .6s var(--ease)}
+.b-book .mk.on{background-size:100% 2px}
+.b-book small{display:block;margin-top:6px;font-size:11.5px;color:#7A6A55}
+.b-scan{display:grid;justify-items:center;gap:12px}
+.b-scan .photo{position:relative;width:260px;height:96px;padding:14px 18px;display:grid;gap:9px;background:#D9CBB0;border-radius:3px;overflow:hidden;box-shadow:0 8px 16px -10px rgba(0,0,0,.5);transform:rotate(1deg)}
+.b-scan .photo i{display:block;height:8px;border-radius:2px;background:#9F8E70;opacity:.55}
+.b-scan .photo i.on2{background:#5A4A35;opacity:.8}
+.b-scan .beam{position:absolute;inset:0 0 auto;height:3px;background:#7CC3B0;box-shadow:0 0 14px 4px rgba(124,195,176,.6);transform:translateY(-6px);opacity:0}
+.b-scan .beam.on{animation:beam .9s linear forwards}
+@keyframes beam{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(96px)}}
+.b-scan .tx{margin:0;font:400 23px/1.5 var(--f-text);clip-path:inset(0 0 0 100%);transition:clip-path 1.2s linear}
+.b-scan .tx.on{clip-path:inset(0)}
+.b-scan .st{font:600 14px/1 var(--f-title);color:#2B6852;border:2px solid #2B6852;border-radius:6px;padding:7px 10px;transform:rotate(-5deg) scale(1.5);opacity:0;transition:transform .3s var(--ease),opacity .2s}
+.b-scan .st.on{transform:rotate(-5deg);opacity:1}
+.b-cat .cc{position:relative;width:360px;max-width:100%;padding:16px 22px 24px;background:#FBF6EA;border-top:3px solid #A3301C;box-shadow:0 10px 22px -14px rgba(60,40,10,.5);background-image:repeating-linear-gradient(transparent 0 33px,#E3D8C2 33px 34px);background-position:0 10px}
+.b-cat .row{display:flex;gap:12px;align-items:baseline;height:34px;opacity:0;transition:opacity .3s}
+.b-cat .row.on{opacity:1}
+.b-cat .row small{width:44px;font-size:11.5px;color:#7A6A55}
+.b-cat .row b{font:400 19px/1 var(--f-text)}
+.b-cat .rs{position:absolute;left:18px;bottom:20px;font:600 18px/1 var(--f-title);color:#A3301C;border:2.5px solid #A3301C;border-radius:8px;padding:8px 12px;transform:rotate(-12deg) scale(1.6);opacity:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.b-cat .rs.on{transform:rotate(-12deg);opacity:.85}
+.b-cat .hole{position:absolute;bottom:6px;left:50%;width:14px;height:14px;border-radius:50%;background:#E9DFCB;transform:translateX(-50%);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+
+/* ================= ج «ملصق» ================= */
+.optج .card{background:#15171B;color:#EDE6D8}
+.optج .tb{color:#EDE6D8}
+.optج .tb button i{background:#E8896F}
+.optج .foot{border-top-color:#2A2E35}
+.optج .foot a{color:#9FB9E8}
+.optج .seal .bg{stroke:#2F343C}.optج .seal .o.ok{stroke:#86C8AC}.optج .seal .o.df{stroke:#E2B565}.optج .seal .i{stroke:#EDE6D8}.optج .seal .i.w{stroke:#4A4F57}.optج .seal text{fill:#EDE6D8}.optج .seal .star{fill:#9FB9E8}
+.optج .stage{height:250px}
+.c-dial{position:relative;display:grid;justify-items:center}
+.c-dial svg{width:170px;height:170px}
+.c-dial path{fill:none;stroke:#2F343C;stroke-width:9;stroke-linecap:round;transition:stroke .2s}
+.c-dial path.on{stroke:#E8896F}
+.c-dial .mid{position:absolute;top:0;height:170px;display:grid;place-content:center;text-align:center}
+.c-dial .mid b{font:700 34px/1 var(--f-title)}.c-dial .mid small{font-size:11.5px;opacity:.6;margin-top:6px}
+.c-dial .vv{margin:10px 0 0;font:400 20px/1.4 var(--f-text);opacity:.75}
+.c-one{position:relative;width:100%;height:100%}
+.c-one .w{position:absolute;inset:0;display:grid;place-content:center;text-align:center;opacity:0;transform:scale(.9);transition:opacity .3s,transform .4s var(--ease)}
+.c-one .w b{font:400 76px/1.3 var(--f-quran)}
+.c-one .w small{font:500 16px/1 var(--f-ui);color:#E8896F;margin-top:6px}
+.c-one .w.on:not(:has(~ .w.on)){opacity:1;transform:none}
+.c-one:has(.line.on) .w{opacity:0!important}
+.c-one .line{position:absolute;inset:0;display:grid;place-content:center;margin:0;font:400 40px/1.8 var(--f-quran);opacity:0;transition:opacity .4s}
+.c-one .line.on{opacity:1}
+.c-one .line span{border-bottom:3px solid}
+.c-one .r0{border-color:#E8896F!important}.c-one .r1{border-color:#9FB9E8!important}.c-one .r2{border-color:#86C8AC!important}.c-one .r3{border-color:#E2B565!important}
+.c-roll{position:relative;width:100%;height:100%;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.c-roll ol{list-style:none;margin:0;padding:0;position:absolute;inset:0 0 auto;transform:translateY(calc(101px));transition:transform .4s var(--ease)}
+.c-roll li{height:48px;display:flex;justify-content:center;align-items:baseline;gap:10px;font:400 30px/48px var(--f-text);opacity:.25;transition:opacity .3s,color .3s}
+.c-roll li small{font:400 13px/1 var(--f-ui);opacity:.6}
+.c-roll li.on{opacity:.5}
+.sc[data-at="0"] .c-roll ol{transform:translateY(101px)}.sc[data-at="0"] .c-roll li[data-st="0"]{opacity:1;color:#EDE6D8}.sc[data-at="1"] .c-roll ol{transform:translateY(53px)}.sc[data-at="1"] .c-roll li[data-st="1"]{opacity:1;color:#EDE6D8}.sc[data-at="2"] .c-roll ol{transform:translateY(5px)}.sc[data-at="2"] .c-roll li[data-st="2"]{opacity:1;color:#EDE6D8}.sc[data-at="3"] .c-roll ol{transform:translateY(-43px)}.sc[data-at="3"] .c-roll li[data-st="3"]{opacity:1;color:#EDE6D8}.sc[data-at="4"] .c-roll ol{transform:translateY(-91px)}.sc[data-at="4"] .c-roll li[data-st="4"]{opacity:1;color:#EDE6D8}.sc[data-at="5"] .c-roll ol{transform:translateY(-139px)}.sc[data-at="5"] .c-roll li[data-st="5"]{opacity:1;color:#EDE6D8}.sc[data-at="6"] .c-roll ol{transform:translateY(-187px)}.sc[data-at="6"] .c-roll li[data-st="6"]{opacity:1;color:#EDE6D8}.sc[data-at="7"] .c-roll ol{transform:translateY(-235px)}.sc[data-at="7"] .c-roll li[data-st="7"]{opacity:1;color:#E8896F}
+.c-root{display:grid;justify-items:center;gap:16px}
+.c-root .lt{display:flex;gap:26px}
+.c-root .lt b{font:700 70px/1 var(--f-text);transition:font-size .4s var(--ease)}
+.sc[data-at] .c-root .lt b{font-size:50px}
+.c-root .mm{display:grid;gap:6px;text-align:center}
+.c-root .mm span{font:500 22px/1.3 var(--f-ui);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s var(--ease)}
+.c-root .mm span:nth-child(1){color:#E8896F}.c-root .mm span:nth-child(2){color:#9FB9E8}.c-root .mm span:nth-child(3){color:#86C8AC}
+.c-root .mm span.on{opacity:1;transform:none}
+.c-echo{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.c-echo p{margin:0;text-align:center;font:400 40px/1.35 var(--f-text);opacity:.3;transition:opacity .4s}
+.c-echo p.on{opacity:1}
+.c-echo .e{position:absolute;display:grid;font-size:12px;color:#8B9099;opacity:0;transition:opacity .4s}
+.c-echo .e b{font:500 15px/1.3 var(--f-ui);color:#EDE6D8}
+.c-echo .e.on{opacity:1}
+.c-echo .e0{bottom:4px;left:4px}.c-echo .e1{bottom:4px;right:4px}.c-echo .e2{top:0;right:4px}
+.c-asm{display:grid;justify-items:center;gap:14px}
+.c-asm p{margin:0;font:400 40px/1.5 var(--f-text);text-align:center;max-width:9em}
+.c-asm span{display:inline-block;filter:blur(7px);opacity:.15;transform:translateY(var(--y)) rotate(var(--r));transition:filter .4s,opacity .4s,transform .5s var(--ease)}
+.c-asm span.on{filter:none;opacity:1;transform:none}
+.c-asm small{font-size:12px;opacity:.55}
+.c-big{display:grid;justify-items:center;text-align:center}
+.c-big small{font:400 24px/1.3 var(--f-text);opacity:0;transition:opacity .4s}
+.c-big b{font:700 110px/1 var(--f-title);color:#E8896F;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--ease)}
+.c-big .tg{display:flex;gap:10px;margin-top:6px}
+.c-big .tg span{padding:6px 14px;border-radius:999px;border:1px solid #3A3F47;font-size:14px;opacity:0;transition:opacity .3s}
+.c-big .on{opacity:1!important;transform:none!important}
+@media (max-width:900px){.opt{grid-template-columns:1fr;gap:20px}}
+@media (max-width:560px){
+  main{padding:28px 12px 60px}.cbody{padding:14px 12px 12px}.tb button{font-size:11.5px}
+  .a-hm p,.b-strip p{font-size:18px}.trk{gap:7px}.fo i.l{width:12px}
+  .b-strip{padding:12px 10px}.b-strip .nt{gap:6px}.b-strip .nt span{font-size:13px}
+  .b-mus .frame{padding:14px 12px}.b-mus p{font-size:24px}
+  .a-ay .ws{font-size:24px}
+  .ic{width:56px;height:84px}.ic b{font-size:12.5px}
+  .c-one .w b{font-size:56px}.c-asm p,.c-echo p{font-size:30px}.c-big b{font-size:84px}
+}
+</style></head>
+<body>
+<main>
+  <header class="intro"><h1>ثلاث طرق لبطاقة الصفحة الرئيسية</h1><p>كل طريقة تعرض الأنواع السبعة، ولكل نوع فكرته: ما يُعمل عليه يظهر بالصورة التي تناسبه. اختر طريقة، ثم أبدّلها في الصفحة.</p></header>
+  
+<section class="opt optأ" aria-label="خطوط">
+  <header class="oh"><span class="ol">أ</span><div><h2>خطوط</h2><p>كل عمل يُرسم مخططاً هادئاً: إيقاع البيت، وأقواس الإعراب، والسند على خط الزمن، وفروع الجذر.</p></div><span class="ot">رسم بالحبر على الورق</span></header>
+  <div class="card">
+    <div class="tb" role="group" aria-label="أنواع النصوص"><button type="button" aria-pressed="true">بيت<i></i></button><button type="button" aria-pressed="false">آية<i></i></button><button type="button" aria-pressed="false">حديث<i></i></button><button type="button" aria-pressed="false">كلمة<i></i></button><button type="button" aria-pressed="false">كتاب<i></i></button><button type="button" aria-pressed="false">صفحة<i></i></button><button type="button" aria-pressed="false">راوٍ<i></i></button></div>
+    <div class="cbody">
+      <div class="src"></div>
+      <div class="stage"><div class="sc" data-k="0" data-ws="260"><div class="a-hm"><p>عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</p><div class="trk"><span class="fo" data-st="0"><i class="s"></i><i class="l"></i><i class="l"></i><small>فعولن</small></span><span class="fo" data-st="1"><i class="s"></i><i class="l"></i><i class="l"></i><i class="l"></i><small>مفاعيلن</small></span><span class="fo" data-st="2"><i class="s"></i><i class="l"></i><i class="l"></i><small>فعولن</small></span><span class="fo" data-st="3"><i class="s"></i><i class="l"></i><i class="s"></i><i class="l"></i><small>مفاعلن</small></span></div></div><div class="a-hm"><p>وَتَأْتي عَلى قَدْرِ الكِرامِ المَكارِمُ</p><div class="trk"><span class="fo" data-st="4"><i class="s"></i><i class="l"></i><i class="l"></i><small>فعولن</small></span><span class="fo" data-st="5"><i class="s"></i><i class="l"></i><i class="l"></i><i class="l"></i><small>مفاعيلن</small></span><span class="fo" data-st="6"><i class="s"></i><i class="l"></i><i class="l"></i><small>فعولن</small></span><span class="fo" data-st="7"><i class="s"></i><i class="l"></i><i class="s"></i><i class="l"></i><small>مفاعلن</small></span></div></div></div><div class="sc" data-k="1" data-ws="650"><div class="a-ay"><div class="ws"><span>الْحَمْدُ</span><span>لِلَّهِ</span><span>رَبِّ</span><span>الْعَالَمِينَ</span></div>
+    <svg class="arcs" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+      <path data-st="1" pathLength="1" d="M250 2 Q300 62 350 2"/><path data-st="2" pathLength="1" d="M150 2 Q200 62 250 2"/><path data-st="3" pathLength="1" d="M50 2 Q100 62 150 2"/></svg>
+    <span class="al" data-st="0" style="right:12.5%">مبتدأ</span><span class="al" data-st="1" style="right:25%">خبر</span><span class="al" data-st="2" style="right:50%">نعت</span><span class="al" data-st="3" style="right:75%">مضاف إليه</span></div></div><div class="sc" data-k="2" data-ws="380"><div class="a-tl"><p class="matn">إنما الأعمال بالنيات…</p><div class="axis"><span class="tk" style="right:0">٠</span><span class="tk" style="right:38.5%">١٠٠ هـ</span><span class="tk" style="right:77%">٢٠٠ هـ</span>
+    <span class="nd up" data-st="0" style="right:98.5%"><i></i><b>البخاري</b><small>ت ٢٥٦</small></span><span class="nd dn" data-st="1" style="right:84.2%"><i></i><b>الحميدي</b><small>ت ٢١٩</small></span><span class="nd up" data-st="2" style="right:76.2%"><i></i><b>سفيان</b><small>ت ١٩٨</small></span><span class="nd dn" data-st="3" style="right:55.4%"><i></i><b>يحيى</b><small>ت ١٤٤</small></span><span class="nd up" data-st="4" style="right:46.2%"><i></i><b>التيمي</b><small>ت ١٢٠</small></span><span class="nd dn" data-st="5" style="right:30.8%"><i></i><b>علقمة</b></span><span class="nd up" data-st="6" style="right:8.8%"><i></i><b>عمر</b><small>ت ٢٣</small></span><span class="nd dn" data-st="7" style="right:4.2%"><i></i><b>النبي ﷺ</b><small>ت ١١</small></span></div></div></div><div class="sc" data-k="3" data-ws="600"><div class="a-rt"><b class="root">ص ب ر</b><svg class="br" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path data-st="0" pathLength="1" d="M150 0 C150 30 250 25 255 60"/><path data-st="1" pathLength="1" d="M150 0 L150 60"/><path data-st="2" pathLength="1" d="M150 0 C150 30 50 25 45 60"/></svg>
+    <div class="mns"><span data-st="0">الحبس</span><span data-st="1">أعالي الشيء</span><span data-st="2">جنس من الحجارة</span></div></div></div><div class="sc" data-k="4" data-ws="700"><div class="a-ec"><small class="from">الجاحظ، ت ٢٥٥ هـ</small><p><span class="ph" data-st="0">والمعاني مطروحة في الطريق</span></p>
+    <svg class="ln" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path data-st="1" pathLength="1" d="M150 0 C150 30 240 20 250 50"/><path data-st="2" pathLength="1" d="M150 0 C150 30 60 20 50 50"/></svg>
+    <div class="later"><span data-st="1"><b>دلائل الإعجاز</b><small>عبد القاهر الجرجاني، ت ٤٧١ هـ</small></span><span data-st="2"><b>كتاب الصناعتين</b><small>أبو هلال العسكري، ت ٣٩٥ هـ</small></span></div></div></div><div class="sc" data-k="5" data-ws="650"><div class="a-rd"><span class="img">في سالف الازمان وتلافوا الامر</span>
+    <div class="rows"><p data-st="0"><i>أ</i><span>في سالف الازمان وتلافوا الامر</span></p><p data-st="0"><i>ب</i><span>في سالف <em class="x" data-st="1">الأزمان</em><em class="y" data-st="2">الازمان</em> وتلافوا الامر</span></p></div>
+    <p class="ok" data-st="3">اتفقت القراءتان، كما طُبع</p></div></div><div class="sc" data-k="6" data-ws="600"><div class="a-id"><div class="who"><span class="mono">ي</span><div><b>يحيى بن سعيد</b><small>الأنصاري</small></div></div>
+    <div class="facts"><div data-st="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><b>المدينة</b></div>
+    <div data-st="1" class="life"><span class="rl"><i style="right:72%"></i></span><b>ت ١٤٤ هـ</b></div>
+    <div data-st="2" class="stamp"><b>ثقة ثبت</b></div></div></div></div></div>
+      <div class="foot"><span class="seal"></span><p class="cap"></p><a href="#">افتحه</a></div>
+    </div>
+  </div>
+</section>
+  
+<section class="opt optب" aria-label="ورق">
+  <header class="oh"><span class="ol">ب</span><div><h2>ورق</h2><p>كل نص شيء تمسّه اليد: شريط عليه علامات العروض بالأحمر، وصفحة مصحف، وبطاقات رواة، وبطاقة فهرس يُختم عليها.</p></div><span class="ot">أشياء يُعمل عليها</span></header>
+  <div class="card">
+    <div class="tb" role="group" aria-label="أنواع النصوص"><button type="button" aria-pressed="true">بيت<i></i></button><button type="button" aria-pressed="false">آية<i></i></button><button type="button" aria-pressed="false">حديث<i></i></button><button type="button" aria-pressed="false">كلمة<i></i></button><button type="button" aria-pressed="false">كتاب<i></i></button><button type="button" aria-pressed="false">صفحة<i></i></button><button type="button" aria-pressed="false">راوٍ<i></i></button></div>
+    <div class="cbody">
+      <div class="src"></div>
+      <div class="stage"><div class="sc" data-k="0" data-ws="260"><div class="b-strip"><div class="hm"><div class="nt"><span data-st="0">//٥/٥</span><span data-st="1">//٥/٥/٥</span><span data-st="2">//٥/٥</span><span data-st="3">//٥//٥</span></div><p>عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</p></div><div class="hm"><div class="nt"><span data-st="4">//٥/٥</span><span data-st="5">//٥/٥/٥</span><span data-st="6">//٥/٥</span><span data-st="7">//٥//٥</span></div><p>وَتَأْتي عَلى قَدْرِ الكِرامِ المَكارِمُ</p></div></div></div><div class="sc" data-k="1" data-ws="600"><div class="b-mus"><div class="frame"><p><span class="w"><small data-st="0">مبتدأ</small>الْحَمْدُ</span> <span class="w"><small data-st="1">خبر</small>لِلَّهِ</span> <span class="w"><small data-st="2">نعت</small>رَبِّ</span> <span class="w"><small data-st="3">مضاف إليه</small>الْعَالَمِينَ</span> <span class="an">﴿٢﴾</span></p></div></div></div><div class="sc" data-k="2" data-ws="300"><div class="b-cards"><span class="ic" data-st="0" style="--x:0"><b>البخاري</b></span><span class="ic" data-st="1" style="--x:1"><b>الحميدي</b></span><span class="ic" data-st="2" style="--x:2"><b>سفيان بن عيينة</b></span><span class="ic" data-st="3" style="--x:3"><b>يحيى بن سعيد</b></span><span class="ic" data-st="4" style="--x:4"><b>التيمي</b></span><span class="ic" data-st="5" style="--x:5"><b>علقمة بن وقاص</b></span><span class="ic" data-st="6" style="--x:6"><b>عمر بن الخطاب</b></span><span class="ic last" data-st="7" style="--x:7"><b>النبي ﷺ</b></span></div></div><div class="sc" data-k="3" data-ws="650"><div class="b-dict"><div class="col"><b class="hw">(صبر)</b> الصاد والباء والراء أصول ثلاثة: الأول <span class="cir" data-st="0" data-n="١">الحبس</span>، والثاني <span class="cir" data-st="1" data-n="٢">أعالي الشيء</span>، والثالث <span class="cir" data-st="2" data-n="٣">جنس من الحجارة</span>.</div></div></div><div class="sc" data-k="4" data-ws="700"><div class="b-book"><div class="slips"><span data-st="1">دلائل الإعجاز</span><span data-st="2">كتاب الصناعتين</span></div><div class="page"><p><span class="mk" data-st="0">والمعاني مطروحة في الطريق</span>، يعرفها العجمي والعربي، والبدوي والقروي، والمدني…</p><small>الحيوان، للجاحظ</small></div></div></div><div class="sc" data-k="5" data-ws="900"><div class="b-scan"><div class="photo"><i></i><i class="on2"></i><i></i><i></i><span class="beam" data-st="0"></span></div><p class="tx" data-st="1">في سالف الازمان وتلافوا الامر</p><span class="st" data-st="2">قرأه اثنان، فاتفقا</span></div></div><div class="sc" data-k="6" data-ws="520"><div class="b-cat"><div class="cc"><div class="row" data-st="0"><small>الاسم</small><b>يحيى بن سعيد الأنصاري</b></div><div class="row" data-st="1"><small>البلد</small><b>المدينة</b></div><div class="row" data-st="2"><small>الوفاة</small><b>سنة ١٤٤ هـ، أو بعدها</b></div><span class="rs" data-st="3">ثقة ثبت</span><i class="hole"></i></div></div></div></div>
+      <div class="foot"><span class="seal"></span><p class="cap"></p><a href="#">افتحه</a></div>
+    </div>
+  </div>
+</section>
+  
+<section class="opt optج" aria-label="ملصق">
+  <header class="oh"><span class="ol">ج</span><div><h2>ملصق</h2><p>لوحة داكنة بحروف كبيرة: دائرة البحر، وكلمة بعد كلمة، وأسماء تصعد إلى النبي ﷺ، وسنة كبيرة للراوي.</p></div><span class="ot">حروف كبيرة تتحرك</span></header>
+  <div class="card">
+    <div class="tb" role="group" aria-label="أنواع النصوص"><button type="button" aria-pressed="true">بيت<i></i></button><button type="button" aria-pressed="false">آية<i></i></button><button type="button" aria-pressed="false">حديث<i></i></button><button type="button" aria-pressed="false">كلمة<i></i></button><button type="button" aria-pressed="false">كتاب<i></i></button><button type="button" aria-pressed="false">صفحة<i></i></button><button type="button" aria-pressed="false">راوٍ<i></i></button></div>
+    <div class="cbody">
+      <div class="src"></div>
+      <div class="stage"><div class="sc" data-k="0" data-ws="300"><div class="c-dial"><svg viewBox="0 0 120 120" aria-hidden="true"><path data-st="0" d="M63.12 8.09 A52 52 0 0 1 94.50 21.09"/><path data-st="1" d="M98.91 25.50 A52 52 0 0 1 111.91 56.88"/><path data-st="2" d="M111.91 63.12 A52 52 0 0 1 98.91 94.50"/><path data-st="3" d="M94.50 98.91 A52 52 0 0 1 63.12 111.91"/><path data-st="4" d="M56.88 111.91 A52 52 0 0 1 25.50 98.91"/><path data-st="5" d="M21.09 94.50 A52 52 0 0 1 8.09 63.12"/><path data-st="6" d="M8.09 56.88 A52 52 0 0 1 21.09 25.50"/><path data-st="7" d="M25.50 21.09 A52 52 0 0 1 56.88 8.09"/></svg><div class="mid"><b>الطويل</b><small>ثمانية أجزاء</small></div><p class="vv">عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</p></div></div><div class="sc" data-k="1" data-ws="700"><div class="c-one"><div class="w" data-st="0"><b>الْحَمْدُ</b><small>مبتدأ</small></div><div class="w" data-st="1"><b>لِلَّهِ</b><small>خبر</small></div><div class="w" data-st="2"><b>رَبِّ</b><small>نعت</small></div><div class="w" data-st="3"><b>الْعَالَمِينَ</b><small>مضاف إليه</small></div><p class="line" data-st="4"><span class="r0">الْحَمْدُ</span> <span class="r1">لِلَّهِ</span> <span class="r2">رَبِّ</span> <span class="r3">الْعَالَمِينَ</span></p></div></div><div class="sc" data-k="2" data-ws="420"><div class="c-roll"><ol><li data-st="0">البخاري<small>٢٥٦ هـ</small></li><li data-st="1">الحميدي<small>٢١٩ هـ</small></li><li data-st="2">سفيان بن عيينة<small>١٩٨ هـ</small></li><li data-st="3">يحيى بن سعيد<small>١٤٤ هـ</small></li><li data-st="4">محمد بن إبراهيم التيمي<small>١٢٠ هـ</small></li><li data-st="5">علقمة بن وقاص</li><li data-st="6">عمر بن الخطاب<small>٢٣ هـ</small></li><li data-st="7">النبي ﷺ<small>١١ هـ</small></li></ol></div></div><div class="sc" data-k="3" data-ws="650"><div class="c-root"><div class="lt"><b>ص</b><b>ب</b><b>ر</b></div><div class="mm"><span data-st="0">الحبس</span><span data-st="1">أعالي الشيء</span><span data-st="2">جنس من الحجارة</span></div></div></div><div class="sc" data-k="4" data-ws="700"><div class="c-echo"><p data-st="0">والمعاني<br>مطروحة في الطريق</p><span class="e e0" data-st="1"><b>دلائل الإعجاز</b>٤٧١ هـ</span><span class="e e1" data-st="2"><b>كتاب الصناعتين</b>٣٩٥ هـ</span><span class="e e2" data-st="0"><b>الجاحظ</b>٢٥٥ هـ</span></div></div><div class="sc" data-k="5" data-ws="380"><div class="c-asm"><p><span data-st="0" style="--r:-14deg;--y:-28px">في</span> <span data-st="1" style="--r:9deg;--y:22px">سالف</span> <span data-st="2" style="--r:-6deg;--y:-18px">الازمان</span> <span data-st="3" style="--r:12deg;--y:30px">وتلافوا</span> <span data-st="4" style="--r:-10deg;--y:-24px">الامر</span></p><small>من صورة مطبوع سنة ١٨٩٨</small></div></div><div class="sc" data-k="6" data-ws="600"><div class="c-big"><small data-st="0">يحيى بن سعيد الأنصاري</small><b data-st="1">١٤٤</b><div class="tg"><span data-st="2">المدينة</span><span data-st="3">ثقة ثبت</span></div></div></div></div>
+      <div class="foot"><span class="seal"></span><p class="cap"></p><a href="#">افتحه</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>window.PROOF=[{"s":[7,7],"a":[2,2],"cap":"٧ نسخ تتفق، ووكيلان اتفقا","src":"ديوان المتنبي"},{"s":[2,2],"a":[2,2],"cap":"نص المصحف، وإعراب اتفق عليه وكيلان","src":"سورة الفاتحة، الآية ٢","q":1},{"s":[2,2],"a":[2,1],"cap":"طبعتان تتفقان، ووكيل ينتظر ثانياً","src":"صحيح البخاري، الحديث ١"},{"s":[3,2],"a":[2,2],"cap":"٣ نسخ تخالف إحداها، ووكيلان اتفقا","src":"مقاييس اللغة، لابن فارس"},{"s":[2,1],"a":[2,1],"cap":"طبعتان تخالف إحداهما، ووكيل ينتظر ثانياً","src":"الحيوان، للجاحظ"},{"s":[1,1],"a":[2,2],"cap":"قرأه وكيلان من الصورة واتفقا","src":"مطبوع سنة ١٨٩٨، ص ٢١٨"},{"s":[3,3],"a":[2,2],"cap":"٣ كتب تراجم، ووكيلان اتفقا","src":"تقريب التهذيب، لابن حجر"}];(function () {
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ar = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  function arc(r, a0, a1) {
+    var p = function (a) { return (50 + r * Math.sin(a)).toFixed(2) + " " + (50 - r * Math.cos(a)).toFixed(2); };
+    return "M" + p(a0) + " A" + r + " " + r + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + p(a1);
+  }
+  // the seal: outer ring = sources (green agree, ochre differ), inner = agents (dashed waits), number in the middle
+  function seal(P) {
+    var o = "", n = P.s[0], g = n > 1 ? 0.18 : 0, k, d = 0;
+    for (k = 0; k < n; k++) o += '<path class="o ' + (k < P.s[1] ? "ok" : "df") + '" style="--d:' + (d++ * 90) + 'ms" d="' + (n === 1 ? arc(44, 0, 6.2831) : arc(44, k / n * 6.2831 + g / 2, (k + 1) / n * 6.2831 - g / 2)) + '"/>';
+    for (k = 0; k < P.a[0]; k++) o += '<path class="i ' + (k < P.a[1] ? "ok" : "w") + '" style="--d:' + (d++ * 90 + 150) + 'ms" d="' + arc(32, k / P.a[0] * 6.2831 + 0.2, (k + 1) / P.a[0] * 6.2831 - 0.2) + '"/>';
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="44"/><circle class="bg" cx="50" cy="50" r="32"/>' + o +
+      (P.q ? '<path class="star" d="M50 36l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1L50 54.6l-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2z"/>' : '<text x="50" y="51" text-anchor="middle" dominant-baseline="central">' + ar(n) + "</text>") + "</svg>";
+  }
+  document.querySelectorAll(".opt").forEach(function (opt) {
+    var card = opt.querySelector(".card"), sc = [].slice.call(opt.querySelectorAll(".sc")), tabs = [].slice.call(opt.querySelectorAll(".tb button"));
+    var T = [], cur = 0, hold = false;
+    card.addEventListener("mouseenter", function () { hold = true; }); card.addEventListener("mouseleave", function () { hold = false; });
+    tabs.forEach(function (b, k) { b.addEventListener("click", function () { play(k); }); });
+    function at(ms, f) { T.push(setTimeout(f, ms)); }
+    function play(k) {
+      T.forEach(clearTimeout); T = []; cur = k;
+      var s = sc[k], P = PROOF[k], steps = [].slice.call(s.querySelectorAll("[data-st]"));
+      var n = steps.reduce(function (m, x) { return Math.max(m, +x.dataset.st + 1); }, 0), ws = +s.dataset.ws || 450;
+      sc.forEach(function (x, j) { x.classList.toggle("show", j === k); });
+      tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === k)); b.style.setProperty("--t", "0"); });
+      steps.forEach(function (x) { x.classList.remove("on"); }); s.removeAttribute("data-at");
+      card.classList.remove("done");
+      opt.querySelector(".src").textContent = P.src;
+      opt.querySelector(".seal").innerHTML = seal(P);
+      opt.querySelector(".cap").textContent = P.cap;
+      if (still) { steps.forEach(function (x) { x.classList.add("on"); }); s.dataset.at = n - 1; card.classList.add("done"); return; }
+      var end = 500 + n * ws + 300, total = end + 3800;
+      tabs[k].style.setProperty("--dur", total + "ms"); void tabs[k].offsetWidth; tabs[k].style.setProperty("--t", "1");
+      for (var q = 0; q < n; q++) (function (q) { at(500 + q * ws, function () { steps.forEach(function (x) { if (+x.dataset.st === q) x.classList.add("on"); }); s.dataset.at = q; }); })(q);
+      at(end, function () { card.classList.add("done"); });
+      at(total, function next() { if (hold) { at(1200, next); return; } play((cur + 1) % sc.length); });
+    }
+    play(0);
+  });
+})();
+</script>
+</body></html>

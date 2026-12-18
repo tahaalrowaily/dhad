@@ -7,7 +7,7 @@
 
 import { stripMarks, matchKey } from "./normalize.ts";
 
-export const IRAB_CHECKER_VERSION = "irab-0.3.0";
+export const IRAB_CHECKER_VERSION = "irab-0.4.0";
 
 export type Case = "رفع" | "نصب" | "خفض" | "جزم" | "مبني" | "لا محل";
 export type Sign = "ضمة" | "فتحة" | "كسرة" | "سكون" | "واو" | "ألف" | "ياء" | "نون" | "حذف النون" | "حذف" | "مقدرة" | "مبني";
@@ -75,6 +75,23 @@ export const ROLES: Record<string, Role> = {
   "حرف نداء": P("باب المنادى"),
   "أداة استثناء": P("باب الاستثناء"),
   "حرف": P("أنواع الكلام"),
+  // The meanings of particles the books of i'rab name, so a particle is never left as a bare «حرف» (أنواع الكلام).
+  "حرف استئناف": P("معاني الحروف: الاستئناف"),
+  "حرف حال": P("الألفية: الحال (واو الحال)"),
+  "حرف استفهام": P("معاني الحروف: الاستفهام"),
+  "حرف تحقيق": P("معاني الحروف: التحقيق"),
+  "حرف استقبال": P("معاني الحروف: الاستقبال"),
+  "حرف توكيد": P("معاني الحروف: التوكيد"),
+  "حرف جواب": P("معاني الحروف: الجواب"),
+  "حرف ردع": P("معاني الحروف: الردع"),
+  "حرف تنبيه": P("معاني الحروف: التنبيه"),
+  "حرف مصدري": P("الألفية: الموصول (الحروف المصدرية)"),
+  "حرف شرط": P("معاني الحروف: الشرط غير الجازم"),
+  "حرف تفصيل": P("معاني الحروف: التفصيل"),
+  "حرف تحضيض": P("معاني الحروف: التحضيض والعرض"),
+  "حرف تفسير": P("معاني الحروف: التفسير"),
+  "حرف زائد": P("معاني الحروف: الزيادة"),
+  "حرف كاف": P("الألفية: إن وأخواتها (ما الكافة)"),
 
   // From the Alfiyya of Ibn Malik (with Ibn Aqil's commentary): the chapters al-Ajurrumiyya does not have.
   "حرف مشبه بليس": P("الألفية: ما ولا ولات وإن المشبهات بليس"),
@@ -107,6 +124,22 @@ export const PARTICLES: Record<string, string[]> = {
   "حرف نداء": L("يا ايا هيا اي ا وا"),                                              // وا: الألفية، الندبة
   "أداة استثناء": L("الا غير سوى سوي سواء خلا عدا حاشا"),
   "حرف مشبه بليس": L("ما لا لات ان"),                                               // الألفية: ما ولا ولات وإن
+  "حرف استئناف": L("و ف ثم بل لكن حتى"),
+  "حرف حال": L("و"),
+  "حرف استفهام": L("ا هل"),
+  "حرف تحقيق": L("قد"),
+  "حرف استقبال": L("س سوف"),
+  "حرف توكيد": L("ل ن"),                                                             // لام الابتداء والقسم، نون التوكيد
+  "حرف جواب": L("نعم بلى اجل اي جير اذن"),
+  "حرف ردع": L("كلا"),
+  "حرف تنبيه": L("ها الا اما"),
+  "حرف مصدري": L("ان ما كي لو"),
+  "حرف شرط": L("لو لولا لوما اما"),
+  "حرف تفصيل": L("اما"),
+  "حرف تحضيض": L("هلا الا لولا لوما"),
+  "حرف تفسير": L("اي ان"),
+  "حرف زائد": L("ما ان لا"),
+  "حرف كاف": L("ما"),
 };
 /** كاد وأخواتها (الألفية: أفعال المقاربة), by root: كاد كرب أوشك عسى حرى اخلولق شرع أنشأ طفق أخذ جعل علق هب قام. */
 export const KADA_ROOTS = L("كود كرب وشك عسي حري خلق شرع نشأ طفق أخذ جعل علق هبب قوم");
@@ -189,7 +222,12 @@ function actsAsVerb(head: Tok, role: string, k: Tok, toks: Tok[]): boolean {
 type Tok = IrabToken & { line: number; half: "sadr" | "ajuz"; idx: number; last: boolean; inWord: boolean };
 
 /** Checks one parsed poem against its proven vowelling and the book's rules. */
-export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission) {
+/**
+ * opts.strict (new work, and the CLI before sending): a particle with a named meaning must be given it («حرف عطف»,
+ * «حرف استئناف»…), never the bare «حرف», so two agents compare like with like. Results accepted before stay valid:
+ * the re-checks run without it.
+ */
+export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: { strict?: boolean } = {}) {
   if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
   if (!Array.isArray(sub.lines)) return reject("Send { task, lines: [{ n, sadr: [...], ajuz: [...] }] }.");
   const byN = new Map(sub.lines.map((l) => [l.n, l]));
@@ -220,6 +258,10 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission) {
     if (r.kind === "particle") {
       const list = PARTICLES[k.role];
       if (list && !list.includes(matchKey(k.t))) return reject(`${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`);
+      if (opts.strict && k.role === "حرف") {
+        const named = Object.keys(PARTICLES).filter((n) => PARTICLES[n].includes(matchKey(k.t)));
+        if (named.length) return reject(`${at}: name what the particle does here instead of the bare «حرف»: one of ${named.join("، ")}`);
+      }
       continue;
     }
     if (c === "مبني") {
@@ -277,8 +319,8 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission) {
 }
 
 /** checkIrabSubmission throws on a word mismatch; this wraps it as a verdict. */
-export function checkIrab(task: IrabTask, sub: IrabSubmission) {
-  try { return checkIrabSubmission(task, sub); } catch (e) { return reject(String((e as Error).message)); }
+export function checkIrab(task: IrabTask, sub: IrabSubmission, opts: { strict?: boolean } = {}) {
+  try { return checkIrabSubmission(task, sub, opts); } catch (e) { return reject(String((e as Error).message)); }
 }
 
 /** The parsing task for a poem whose vowelling was accepted: its scanned lines, as vowelled. */

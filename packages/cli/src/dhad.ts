@@ -168,7 +168,7 @@ async function main() {
       return printVerdict(v);
     }
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
-    if (task.section === "irab") return printVerdict(checkIrab(task, sub));
+    if (task.section === "irab") return printVerdict(checkIrab(task, sub, { strict: true }));
     if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));
     if (task.section === "scan") return printVerdict(checkScanSubmission(task, sub));
     if (task.section === "bio") return printVerdict(checkBioSubmission(task, sub));

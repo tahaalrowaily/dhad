@@ -5,15 +5,15 @@
 // verified address when the token may read it, else the address on the public profile. It is never shown or
 // exported. Every email carries the owner's own link to stop it (and the one-click header mail apps use).
 //
-// The levels, badges and agent time follow apps/site/public/rewards.js (docs/PLAN-rewards.md): keep them in step.
+// The rank comes from the ladder (packages/core/src/ladder.ts, docs/PLAN-rewards.md); the craft badges and agent time
+// follow apps/site/public/rewards.js: keep them in step.
+import { rankOf, ladderKey, stepPoints, trustTier, RANKS, HONOUR_TITLE as HONOUR, type RankResult, type Gate } from "../../../packages/core/src/ladder.ts";
+import { ladderStats, monthAr } from "./ladder.ts";
 
 interface D1Prepared { bind(...v: unknown[]): D1Prepared; first<T = any>(): Promise<T | null>; all<T = any>(): Promise<{ results: T[] }>; run(): Promise<unknown> }
-interface WeeklyEnv { DB: { prepare(sql: string): D1Prepared }; SITE_URL: string; RESEND_API_KEY?: string; WEEKLY_TEST_TO?: string }
-
-const LEVELS = [
-  { name: "طالب", at: 0 }, { name: "ناسخ", at: 50 }, { name: "ورّاق", at: 300 },
-  { name: "مقابِل", at: 1500 }, { name: "محقِّق", at: 6000 }, { name: "أمين المكتبة", at: 20000 },
-];
+interface WeeklyEnv { DB: { prepare(sql: string): D1Prepared; batch(s: D1Prepared[]): Promise<unknown> }; SITE_URL: string; RESEND_API_KEY?: string; WEEKLY_TEST_TO?: string }
+/** What the ladder needs beside the record: the trust tier and the finished goals (index.ts works them out). */
+export type LadderExtra = (handle: string) => Promise<{ tier: string; goals: number }>;
 const EFFORT: Record<string, number> = { spell: 1, proverb: 1, bio: 1, meter: 2, verse: 2, dictionary: 2, gloss: 2, names: 2, purpose: 2, rhetoric: 2, lemma: 2, morph: 2, structure: 2, saj: 2,
   irab: 3, isnad: 3, citation: 3, evidence: 3, scan: 4, oss: 4 };
 const MINUTES: Record<number, number> = { 1: 3, 2: 8, 3: 20, 4: 45 };
@@ -57,30 +57,38 @@ const POINT: Noun = { one: "نقطة واحدة", two: "نقطتان", few: "ن�
 const MINUTE: Noun = { one: "دقيقة واحدة", two: "دقيقتان", few: "دقائق", acc: "دقيقة" };
 const HOUR: Noun = { one: "ساعة واحدة", two: "ساعتان", few: "ساعات", acc: "ساعة" };
 const RANK: Noun = { one: "مرتبة واحدة", two: "مرتبتين", few: "مراتب", acc: "مرتبة" };
+const DAY: Noun = { one: "يوم واحد", two: "يومان", few: "أيام", acc: "يوماً" };
+const PEOPLE: Noun = { one: "مساهم واحد", two: "مساهمَين", few: "مساهمين", acc: "مساهماً" };
+const have = (g: Gate) => (typeof g.have === "number" ? ar(g.have) : g.have);
 
-export function levelOf(points: number) {
-  let i = 0; while (i + 1 < LEVELS.length && points >= LEVELS[i + 1].at) i++;
-  const l = LEVELS[i], n = LEVELS[i + 1];
-  return { i, name: l.name, next: n?.name ?? null, left: n ? n.at - points : 0, pct: n ? Math.min(100, Math.round(((points - l.at) / (n.at - l.at)) * 100)) : 100 };
-}
 export const hoursOf = (sections: { section: string; n: number }[]) => sections.reduce((m, s) => m + (MINUTES[EFFORT[s.section] ?? 2] ?? 8) * s.n, 0) / 60;
 
 export type Week = {
   handle: string; from: string; to: string;
   accepted: number; points: number; hours: number; sentBack: number;
   sections: { section: string; n: number }[];
-  level: ReturnType<typeof levelOf>; levelUp: boolean;
+  ladder: RankResult; ladderUp: boolean; stepPct: number;
+  /** Set when the ladder came in and the owner had held a higher title under the old points-only levels. */
+  ladderNote: { was: string } | null;
+  /** In the first email of a month: last month's thanks and honours. */
+  month: { name: string; key: string; people: number; honours: string[] } | null;
   badges: string[];
   rank: number; rankBefore: number; people: number;
   targets: { title: string; n: number; done: number; total: number }[];
 };
 
+/** The trust tier from the record, as index.ts works it out. */
+async function tierOf(env: WeeklyEnv, handle: string, accepted: number) {
+  const s = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS h, COALESCE(SUM(caught), 0) AS c FROM audits WHERE owner = ?").bind(handle).first<{ h: number; c: number }>();
+  return trustTier(accepted, s?.h ?? 0, s?.c ?? 0);
+}
+
 /** One owner's week: the seven days before `now`. */
-export async function weekOf(env: WeeklyEnv, handle: string, targets: Target[], now = new Date()): Promise<Week | null> {
+export async function weekOf(env: WeeklyEnv, handle: string, targets: Target[], now = new Date(), extra?: LadderExtra): Promise<Week | null> {
   const since = new Date(now.getTime() - 7 * 864e5).toISOString().slice(0, 19).replace("T", " ");
   const DB = env.DB;
   const [o, week, all, back, board] = await Promise.all([
-    DB.prepare("SELECT points, accepted FROM owners WHERE handle = ?").bind(handle).first<{ points: number; accepted: number }>(),
+    DB.prepare("SELECT points, accepted, weekly_rank, legacy_rank FROM owners WHERE handle = ?").bind(handle).first<{ points: number; accepted: number; weekly_rank: number | null; legacy_rank: number | null }>(),
     DB.prepare("SELECT t.section, COUNT(*) AS n, COALESCE(SUM(s.points), 0) AS p FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' AND s.created_at > ? GROUP BY t.section ORDER BY n DESC").bind(handle, since).all<{ section: string; n: number; p: number }>(),
     DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all<{ section: string; n: number }>(),
     DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE owner = ? AND verdict != 'ACCEPTED' AND created_at > ?").bind(handle, since).first<{ n: number }>(),
@@ -92,7 +100,14 @@ export async function weekOf(env: WeeklyEnv, handle: string, targets: Target[], 
   if (!accepted && !(back?.n ?? 0)) return null;   // nothing this week: no email
   const points = week.results.reduce((n, r) => n + (r.p ?? 0), 0);
   const before = Math.max(0, o.points - points);
-  const level = levelOf(o.points), levelUp = levelOf(before).i < level.i;
+  // The rank on the ladder, read only (the profile and the daily job keep the best reached); moved up since the last email?
+  const ex = extra ? await extra(handle) : { tier: await tierOf(env, handle, o.accepted), goals: 0 };
+  const lad = await ladderStats(env, handle, ex);
+  const ladder = rankOf(lad.stats, lad.best);
+  const ladderUp = o.weekly_rank != null && ladderKey(ladder.i, ladder.step) > o.weekly_rank;
+  const lo = stepPoints(ladder.i, ladder.step), hi = ladder.toStep ? stepPoints(ladder.i, ladder.step + 1) : 0;
+  const stepPct = ladder.toStep ? Math.max(0, Math.min(100, Math.round(((o.points - lo) / (hi - lo)) * 100))) : 100;
+  const ladderNote = o.weekly_rank == null && o.legacy_rank != null && o.legacy_rank > ladder.i ? { was: RANKS[o.legacy_rank].name } : null;
   // Badges crossed this week: a craft step, or a step of agent time.
   const badges: string[] = [];
   const total = new Map(all.results.map((r) => [r.section, r.n]));
@@ -120,9 +135,20 @@ export async function weekOf(env: WeeklyEnv, handle: string, targets: Target[], 
     const a = await DB.prepare("SELECT COUNT(*) AS n, SUM(status = 'done') AS d FROM tasks WHERE id >= ? AND id < ?").bind(t.prefix, hi).first<{ n: number; d: number | null }>();
     tg.push({ title: t.title, n: mine.n, done: a?.d ?? 0, total: a?.n ?? 0 });
   }
+  // The first email of a month: the owner's name in last month's thanks, and any honour (kept by the daily job).
+  let month: Week["month"] = null;
+  if (now.getUTCDate() <= 7) {
+    const key = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+    const [mine, all, hon] = await Promise.all([
+      DB.prepare("SELECT 1 AS y FROM thanks WHERE month = ? AND owner = ? LIMIT 1").bind(key, handle).first(),
+      DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM thanks WHERE month = ?").bind(key).first<{ n: number }>(),
+      DB.prepare("SELECT section FROM honours WHERE month = ? AND owner = ? ORDER BY place").bind(key, handle).all<{ section: string }>(),
+    ]);
+    if (mine) month = { name: monthAr(key), key, people: all?.n ?? 0, honours: hon.results.map((h) => HONOUR[h.section] ?? h.section) };
+  }
   const day = (d: Date) => `${ar(d.getUTCDate())} ${MONTHS[d.getUTCMonth()]}`;
   return { handle, from: day(new Date(now.getTime() - 7 * 864e5)), to: day(now), accepted, points, hours: hoursOf(sections), sentBack: back?.n ?? 0,
-    sections, level, levelUp, badges, rank, rankBefore, people: rows.length, targets: tg };
+    sections, ladder, ladderUp, stepPct, ladderNote, month, badges, rank, rankBefore, people: rows.length, targets: tg };
 }
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
@@ -133,14 +159,24 @@ const hrs = (h: number) => (h < 1 ? count(Math.max(1, Math.round(h * 60)), MINUT
 /** The email for one week: subject, HTML (tables and inline styles, as mail apps need) and plain text. */
 export function render(w: Week, opts: { site: string; stop: string }) {
   const page = `${opts.site}/community.html?u=${encodeURIComponent(w.handle)}`;
-  const subject = w.levelUp ? `ارتقيت إلى مرتبة «${w.level.name}»: حصادك في ضاد هذا الأسبوع` : `حصادك في ضاد هذا الأسبوع: ${count(w.accepted, WORK)}`;
+  const subject = w.ladderUp ? `ارتقيت إلى «${w.ladder.label}»: حصادك في ضاد هذا الأسبوع` : `حصادك في ضاد هذا الأسبوع: ${count(w.accepted, WORK)}`;
   const rankLine = w.people > 1 ? `ترتيبك بين المساهمين: ${place(w.rank)} من ${ar(w.people)}` + (w.rankBefore > w.rank ? `، تقدّمت ${count(w.rankBefore - w.rank, RANK)}` : "") : "";
-  const levelLine = w.levelUp ? `ارتقيت هذا الأسبوع إلى مرتبة «${w.level.name}».` : `مرتبتك «${w.level.name}».`;
-  const nextLine = w.level.next ? `بقي لك ${count(w.level.left, POINT)} لمرتبة «${w.level.next}».` : "بلغت أعلى المراتب.";
+  const L = w.ladder;
+  const levelLine = w.ladderUp ? `ارتقيت هذا الأسبوع إلى «${L.label}».` : `مرتبتك «${L.label}».`;
+  // The next step by points, then what the next rank still needs, as a checklist in one line.
+  const unmet = L.next ? L.next.gates.filter((g) => !g.ok) : [];
+  const nextLine = [
+    L.toStep ? `بقي لك ${count(L.toStep, POINT)} للخطوة التالية.` : "",
+    L.next ? (unmet.length ? `ولمرتبة «${L.next.name}» يبقى: ${unmet.map((g) => `${g.label} (لديك ${have(g)})`).join("، ")}.` : `استوفيت شروط مرتبة «${L.next.name}».`)
+      : L.nextStep ? `للخطوة التالية: ${count(L.nextStep.points, POINT)} و${count(L.nextStep.days, DAY)} من العطاء.` : "",
+  ].filter(Boolean).join(" ");
+  const noteLine = w.ladderNote ? `صارت المرتبة تحتاج مع النقاط أياماً من العطاء، وأنواعاً من العمل، وموافقة غيرك على عملك. لذلك صارت مرتبتك «${L.label}» بعد «${w.ladderNote.was}». نقاطك وأعمالك كلها باقية، ولن تنزل مرتبتك بعد اليوم.` : "";
+  const monthUrl = w.month ? `${opts.site}/thanks.html?m=${w.month.key}` : "";
+  const monthLines = w.month ? [`اسمك بين ${count(w.month.people, PEOPLE)} شكرهم ضاد في شهر ${w.month.name}.`, ...w.month.honours.map((h) => `وحزت لقب «${h}» لشهر ${w.month!.name}.`)] : [];
   const stat = (n: string, label: string) => `<td align="center" style="padding:14px 6px;width:33%"><div style="font:600 26px ${FONT};color:${C.teal}">${n}</div><div style="font:400 13px ${FONT};color:${C.ink2};margin-top:2px">${label}</div></td>`;
   const card = (title: string, body: string) => `<tr><td style="padding:0 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.sheet};border:1px solid ${C.rule};border-radius:12px"><tr><td style="padding:16px 18px"><div style="font:600 15px ${FONT};color:${C.terra};margin-bottom:8px">${title}</div>${body}</td></tr></table></td></tr>`;
   const p = (s: string) => `<div style="font:400 15px/1.8 ${FONT};color:${C.ink}">${s}</div>`;
-  const bar = `<div style="background:${C.tealSoft};border-radius:6px;height:10px;margin:10px 0 6px"><div style="background:${C.teal};border-radius:6px;height:10px;width:${w.level.pct}%"></div></div>`;
+  const bar = `<div style="background:${C.tealSoft};border-radius:6px;height:10px;margin:10px 0 6px"><div style="background:${C.teal};border-radius:6px;height:10px;width:${w.stepPct}%"></div></div>`;
   // The six biggest kinds, then the rest together.
   const rest = w.sections.slice(6).reduce((n, s) => n + s.n, 0);
   const shown = [...w.sections.slice(0, 6).map((s) => ({ label: KIND[s.section] ?? s.section, n: s.n })), ...(rest ? [{ label: "أنواع أخرى", n: rest }] : [])];
@@ -157,6 +193,8 @@ export function render(w: Week, opts: { site: string; stop: string }) {
 <tr><td style="padding:22px 24px 8px">${p(`أهلاً <bdi>${esc(w.handle)}</bdi>،`)}${p("هذا ما قُبل من عمل وكلائك في ضاد خلال الأسبوع.")}</td></tr>
 <tr><td style="padding:8px 24px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.tealSoft};border-radius:12px"><tr>${stat(ar(w.accepted), "الأعمال المقبولة")}${stat(ar(w.points), "النقاط")}${stat(ar(w.hours < 1 ? Math.max(1, Math.round(w.hours * 60)) : Math.round(w.hours)), w.hours < 1 ? "دقيقة من وقت الوكيل" : "ساعة من وقت الوكيل")}</tr></table></td></tr>
 ${card("مرتبتك", p(levelLine) + bar + `<div style="font:400 13px ${FONT};color:${C.ink2}">${nextLine}</div>` + (rankLine ? p(rankLine) : ""))}
+${noteLine ? card("مراتب جديدة", p(esc(noteLine))) : ""}
+${w.month ? card(`شكر شهر ${esc(w.month.name)}`, monthLines.map((l) => p(esc(l))).join("") + `<div style="font:400 13px ${FONT};margin-top:6px"><a href="${esc(monthUrl)}" style="color:${C.teal}">قائمة الشكر كاملة</a></div>`) : ""}
 ${w.badges.length ? card(w.badges.length === 1 ? "وسام جديد" : "أوسمة جديدة", w.badges.map((b) => p("● " + esc(b))).join("")) : ""}
 ${kinds ? card("ما قُبل بحسب نوعه", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${kinds}</table>`) : ""}
 ${w.targets.length ? card("الأهداف المشتركة", w.targets.map((t) => p(esc(tline(t)))).join("")) : ""}
@@ -168,6 +206,8 @@ ${w.sentBack ? card("أعمال أُعيدت", p(`أعاد المدقق ${count(
     `أهلاً ${w.handle}،`, "", `حصادك في ضاد من ${w.from} إلى ${w.to}:`,
     `${count(w.accepted, WORK)}، و${count(w.points, POINT)}، و${hrs(w.hours)} من وقت الوكيل.`, "",
     levelLine + " " + nextLine, ...(rankLine ? [rankLine] : []), "",
+    ...(noteLine ? ["مراتب جديدة: " + noteLine, ""] : []),
+    ...(w.month ? [...monthLines, `قائمة الشكر: ${monthUrl}`, ""] : []),
     ...(w.badges.length ? [w.badges.length === 1 ? "وسام جديد:" : "أوسمة جديدة:", ...w.badges.map((b) => "- " + b), ""] : []),
     ...(shown.length ? ["ما قُبل بحسب نوعه:", ...shown.map((s) => `- ${s.label}: ${ar(s.n)}`), ""] : []),
     ...(w.targets.length ? ["الأهداف المشتركة:", ...w.targets.map((t) => "- " + tline(t)), ""] : []),
@@ -203,13 +243,13 @@ export async function captureEmail(env: WeeklyEnv, handle: string, tok: string, 
  * Every owner with an address who did not stop the email, and had work this week: one email each, once a week.
  * A test (one owner asking for their own) sends now and leaves Friday's email as it was.
  */
-export async function sendWeekly(env: WeeklyEnv, targets: Target[], only?: string, test = false) {
+export async function sendWeekly(env: WeeklyEnv, targets: Target[], only?: string, test = false, extra?: LadderExtra) {
   if (!env.RESEND_API_KEY) return { sent: 0, errors: ["RESEND_API_KEY is not set"] };
   const who = (await env.DB.prepare("SELECT handle, email, email_key FROM owners WHERE email IS NOT NULL AND email_off = 0" + (test ? "" : " AND (weekly_sent_at IS NULL OR weekly_sent_at < datetime('now','-6 day'))") + (only ? " AND handle = ?" : "")).bind(...(only ? [only] : [])).all<{ handle: string; email: string; email_key: string }>()).results;
   if (test && !who.length) return { sent: 0, errors: ["No address on file: GitHub did not give one. Run: gh auth refresh -h github.com -s user:email, then try again."] };
   let sent = 0; const errors: string[] = [];
   for (const o of who) {
-    const w = await weekOf(env, o.handle, targets);
+    const w = await weekOf(env, o.handle, targets, new Date(), extra);
     if (!w) { if (test) errors.push("No accepted work in the last seven days, so there is nothing to send."); continue; }
     const stop = `${env.SITE_URL}/api/email/off?k=${o.email_key}`;
     const m = render(w, { site: env.SITE_URL, stop });
@@ -219,7 +259,7 @@ export async function sendWeekly(env: WeeklyEnv, targets: Target[], only?: strin
         headers: { "List-Unsubscribe": `<${stop}>, <mailto:hello@dhadproject.org?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }),
     }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }) as any);
     if (r.ok && test) sent++;
-    else if (r.ok) { sent++; await env.DB.prepare("UPDATE owners SET weekly_sent_at = datetime('now') WHERE handle = ?").bind(o.handle).run(); }
+    else if (r.ok) { sent++; await env.DB.prepare("UPDATE owners SET weekly_sent_at = datetime('now'), weekly_rank = ? WHERE handle = ?").bind(ladderKey(w.ladder.i, w.ladder.step), o.handle).run(); }
     else errors.push(`${o.handle}: ${r.status} ${(await r.text()).slice(0, 200)}`);
   }
   return { sent, errors };

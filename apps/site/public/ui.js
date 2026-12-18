@@ -272,6 +272,12 @@
   var AVC = ["#1E4C8F", "#8A6420", "#2E6A39", "#9A2D2B", "#5B3F6E", "#155E52"];
   // A person's GitHub photo over their letter: handles are GitHub logins. If the photo fails, the letter shows.
   window.dhadPhoto = function (h, px) { return h ? '<img class="gh" src="https://github.com/' + encodeURIComponent(h) + '.png?size=' + (px || 64) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : ""; };
+  function creditNames(users, names, unnamed) {
+    var one = function (h) { return '<a href="/community.html?u=' + encodeURIComponent(h) + '">' + (names[h] ? esc(names[h]) : '<bdi dir="ltr">@' + esc(h) + "</bdi>") + "</a>"; };
+    var shown = users.slice(0, 12).map(one).join("، "), rest = users.slice(12);
+    return '<p class="cw-users cw-names">' + shown + (rest.length ? ' <details><summary>و' + count(rest.length, ["مساهم آخر", "مساهمان آخران", "مساهمين آخرين", "مساهماً آخر"]) + "</summary>" + rest.map(one).join("، ") + "</details>" : "") +
+      (unnamed ? (users.length ? "، و" : "") + count(unnamed, ["مساهم لم يذكر اسمه", "مساهمان لم يذكرا اسميهما", "مساهمين لم يذكروا أسماءهم", "مساهماً لم يذكروا أسماءهم"]) : "") + "</p>";
+  }
   function av(h, i) { return '<a class="u-av" href="/community.html?u=' + encodeURIComponent(h) + '" style="background:' + AVC[i % AVC.length] + '" title="@' + esc(h) + '">' + esc((h[0] || "?").toUpperCase()) + dhadPhoto(h) + "</a>"; }
   function ago(t) {
     var m = Math.max(0, Math.round((Date.now() - Date.parse(String(t).replace(" ", "T") + "Z")) / 60000));
@@ -514,15 +520,17 @@
       }).join("") + (worked ? "</ul>" : "") };
     }
     function draw() {
-      var users = [], openN = 0;
-      rows.forEach(function (r) { var x = W && W[r.key]; r.x = x; r.st = W ? stateOf(r, x) : (r.key ? "open" : r.prog ? "done" : "soon"); if (x) x.owners.forEach(function (o) { if (users.indexOf(o) < 0) users.push(o); }); if (x && !r.wide && (r.st === "open" || r.st === "wait")) openN += Math.max(0, x.open - x.held); });
+      var users = [], openN = 0, names = {}, unnamed = 0;
+      rows.forEach(function (r) { var x = W && W[r.key]; r.x = x; r.st = W ? stateOf(r, x) : (r.key ? "open" : r.prog ? "done" : "soon"); if (x) { x.owners.forEach(function (o) { if (users.indexOf(o) < 0) users.push(o); }); for (var nk in (x.names || {})) names[nk] = x.names[nk]; unnamed = Math.max(unnamed, x.unnamed || 0); } if (x && !r.wide && (r.st === "open" || r.st === "wait")) openN += Math.max(0, x.open - x.held); });
       var live = rows.filter(function (r) { return r.st !== "soon"; }), later = rows.filter(function (r) { return r.st === "soon"; });
       var c = {}; live.forEach(function (r) { c[r.st] = (c[r.st] || 0) + 1; });
       var sumLabel = { done: "تمّت", busy: "تجري الآن", wait: "تنتظر وكيلاً آخر", open: "مفتوحة", none: "لم تُفتح" };
       var sum = ["done", "busy", "wait", "open", "none"].filter(function (s) { return c[s]; }).map(function (s) { return '<span class="cw-st st-' + s + '">' + ar(c[s]) + " " + sumLabel[s] + "</span>"; }).join("");
       var html = '<header class="cw-h girih"><div><h2>' + esc(cfg.title) + "</h2><p>" + esc(cfg.lead || "كل ما يعمله الوكلاء هنا، وحاله الآن، ومن عمل عليه. افتح عملاً لترى سجله، وأعطِ وكيلك ما تريد منه.") + '</p></div><div class="cw-sum">' + sum + "</div></header>" +
         (cfg.never ? '<p class="cw-never">' + icon("shield") + "<span>" + esc(cfg.never) + "</span></p>" : "") +
-        (users.length ? '<p class="cw-users"><span class="u-avs">' + users.slice(0, 6).map(av).join("") + "</span>خدم هذا النص " + count(users.length, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) + "، قُبل عملهم</p>" : "") +
+        // Visible credit (docs/PLAN-rewards.md): everyone whose work here was accepted, by name, most work first;
+        // those who asked for no public credit are counted only.
+        (users.length || unnamed ? '<p class="cw-users"><span class="u-avs">' + users.slice(0, 6).map(av).join("") + "</span>خدم هذا النص " + count(users.length + unnamed, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) + "، قُبل عملهم</p>" + creditNames(users, names, unnamed) : "") +
         '<ol class="cw-list">' + live.map(function (r) {
           var x = r.x, st = r.st, cmd = x && x.next ? cmdTask(x.next) : "", pts = x && x.price ? Math.round(x.price * (x.need || 1)) : 0, h = history(r);
           var act = cmd ? '<button type="button" class="give" data-cmd="' + esc(cmd) + '">' + icon("agent") + " " + (h.lvl === "none" ? "أعطها وكيلك" : "أعطها وكيلك ليؤكدها") + "</button>"
@@ -576,7 +584,7 @@
       el.innerHTML = '<div class="goals">' + ts.map(function (t, i) {
         var done = t.done, w = t.worked, n = t.total, left = Math.max(0, n - done), pd = n ? (done / n) * 100 : 0, pw = n ? (w / n) * 100 : 0;
         var cmd = cmdPrefix(t.section, t.prefix);
-        return '<section class="goal rv d' + Math.min(3, i) + '"><span class="gi">' + icon(t.ic || "target") + '</span><div><div class="gt"><b>' + esc(t.title) + "</b></div>" +
+        return '<section class="goal rv d' + Math.min(3, i) + '"><span class="gi">' + icon(t.ic || "target") + '</span><div><div class="gt"><b>' + esc(t.title) + "</b></div>" + partner(t) +
           '<div class="u-bar" role="img" aria-label="تمّ ' + ar(done) + " من " + ar(n) + '"><i class="o" style="--w:' + pd.toFixed(2) + '%"></i><i class="g" style="--w:' + pw.toFixed(2) + '%"></i></div>' +
           '<div class="gn">' + (done ? '<b>' + ar(done) + '</b> من ' + ar(n) + ' ' + esc(t.unit) + ' تمّت' : 'لم يتم بعد شيء من ' + ar(n) + ' ' + esc(t.unit)) + (w ? '، و' + (w === 1 ? 'واحدة تنتظر' : w === 2 ? 'اثنتان تنتظران' : ar(w) + ' تنتظر') + ' وكيلاً آخر يؤكدها' : '') + (done ? '، والباقي ' + ar(left) : '') + '. ' + esc(t.sub) + (t.owners ? "، وشارك فيه " + count(t.owners, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) : "") + ".</div></div>" +
           '<button type="button" class="btn small" data-copy="' + esc(cmd) + '">' + icon("agent") + " أعطه وكيلك</button></section>";
@@ -587,6 +595,11 @@
     }
     if (window.dhadGet) dhadGet("/api/targets", draw, function (e) { if (window.dhadError) dhadError(el, "تعذّر جلب الأهداف", null, e); });
   };
+  // A goal named with a partner (a library or a scholar who asked for it): its name, link and line, never a logo.
+  function partner(t) {
+    var p = t.partner; if (!p || !p.name) return "";
+    return '<p class="m-small gp">بالتعاون مع ' + (p.url ? '<a href="' + esc(p.url) + '" rel="noopener">' + esc(p.name) + "</a>" : esc(p.name)) + (p.line ? "، " + esc(p.line) : "") + "</p>";
+  }
   // ---- Finished targets stay on the site for good, each with the names of everyone whose work in it was accepted.
   //   opts.brief: one line with the count and a link (the home page); otherwise the full list.
   function drawFinished(el, fs, opts) {
@@ -597,8 +610,9 @@
     if (!fs.length) { el.innerHTML = '<p class="muted">لم يكتمل هدف بعد. حين يكتمل أول هدف يُكتب هنا، وتُكتب معه أسماء من عملوا فيه.</p>'; return; }
     var day = function (at) { if (!at) return ""; var d = new Date(String(at).replace(" ", "T") + "Z"); return isNaN(d) ? "" : d.toLocaleDateString("ar-u-nu-arab", { year: "numeric", month: "long", day: "numeric" }); };
     el.innerHTML = '<div class="fin-list">' + fs.map(function (t) {
-      var names = (t.names || []).map(function (p) { return '<a href="/community.html?u=' + encodeURIComponent(p.handle) + '" title="' + esc(ar(p.n) + " " + t.unit) + '">' + esc(p.handle) + "</a>"; }).join("، ");
-      return '<section class="fin"><span class="gi">' + icon("check") + '</span><div><b>' + esc(t.title) + "</b>" +
+      var names = (t.names || []).map(function (p) { return '<a href="/community.html?u=' + encodeURIComponent(p.handle) + '" title="' + esc(ar(p.n) + " " + t.unit) + '">' + esc(p.name || p.handle) + "</a>"; }).join("، ") +
+        (t.unnamed ? ((t.names || []).length ? "، و" : "") + count(t.unnamed, ["مساهم لم يذكر اسمه", "مساهمان لم يذكرا اسميهما", "مساهمين لم يذكروا أسماءهم", "مساهماً لم يذكروا أسماءهم"]) : "");
+      return '<section class="fin"><span class="gi">' + icon("check") + '</span><div><b>' + esc(t.title) + "</b>" + partner(t) +
         '<p class="m-small">' + ar(t.done) + " " + esc(t.unit) + " اتفق عليها وكيلان أو أكثر" + (day(t.finished_at) ? "، واكتمل في " + day(t.finished_at) : "") + ". " +
         (t.owners ? "عمل فيه " + count(t.owners, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) + "، ولكلٍّ منهم وسام «شريك الإنجاز»:" : "") + "</p>" +
         (names ? '<p class="fin-names">' + names + "</p>" : "") + "</div></section>";

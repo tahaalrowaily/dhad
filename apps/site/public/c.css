@@ -414,6 +414,9 @@ footer.site .wrap.credit{display:flex;background:none;border-radius:0;color:inhe
 .cw-never,.cw-users{margin:0;padding:12px clamp(18px,3.4vw,34px);display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--ink-2);border-bottom:2px solid var(--rule-2);line-height:1.7}
 .cw-never .ic{color:var(--ok);flex:none}
 .cw-users .u-avs{flex:none}
+.cw-names{flex-wrap:wrap;gap:4px 6px;font-size:.84rem;padding-top:8px}
+.cw-names a{color:var(--lapis,inherit);text-decoration:none}
+.cw-names details{display:inline}.cw-names summary{display:inline;cursor:pointer;color:var(--lapis,inherit)}
 .cw-list{list-style:none;margin:0;padding:0}
 .cw-r{border-bottom:2px solid var(--rule-2)}
 .cw-r:last-child{border-bottom:0}

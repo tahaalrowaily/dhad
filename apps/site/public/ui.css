@@ -178,6 +178,8 @@ html.still *,html.still *::before,html.still *::after{transition:none!important;
 .medal.silver .disc{--m1:#c9ccd1;--m2:#7d838c}
 .medal.gold .disc{--m1:#e6c068;--m2:#a77a1c}
 .medal.rare .disc,.medal.rare-def .disc{--m1:#5d7fd0;--m2:#26408a}
+.medal.mutqin .disc{--m1:#4c9c84;--m2:#1d5a49}
+.medal.imam .disc{--m1:#9a6bd0;--m2:#4d2a82}
 .medal.none .disc,.medal.locked .disc{--m1:var(--paper);--m2:var(--rule);color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--rule)}
 .medal.locked .disc::after{border-color:var(--rule)}
 .medal figcaption{display:flex;flex-direction:column;gap:2px;min-width:0;width:100%}
@@ -197,6 +199,22 @@ html.still *,html.still *::before,html.still *::after{transition:none!important;
 .levels .op{font-size:.72rem;color:var(--ink-2);line-height:1.5}
 .levels>div.me .lv{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
 @media (max-width:640px){.levels{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.levels::before{display:none}}
+/* The ladder: 8 ranks (contribute page), and the next rank's gates as a checklist (profile). */
+.levels.l8{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media (max-width:900px){.levels.l8{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.levels.l8::before{display:none}}
+@media (max-width:520px){.levels.l8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.levels .gt{font-size:.7rem;color:var(--ink-2);line-height:1.5}
+.gates{list-style:none;margin:8px 0 0;padding:10px 14px;display:grid;gap:6px;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;color:var(--ink)}
+.gates li{display:flex;gap:8px;align-items:flex-start;font-size:.86rem;line-height:1.6}
+.gates li .ic{width:18px;height:18px;flex:none;margin-top:3px}
+.gates li.ok{color:var(--ink-2)}.gates li.ok .ic{color:var(--lapis)}
+.gates li.todo .ic{color:var(--gold)}
+.gates .muted{color:var(--ink-2)}
+.lnote{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--sheet);color:var(--ink);border:1px solid var(--rule);font-size:.86rem;line-height:1.8}
+.honours{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.honours li{padding:4px 12px;border-radius:999px;background:var(--sheet);border:1px solid var(--gold-line);font-size:.82rem}
+.credit-names{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;padding:0;list-style:none;font-size:.84rem}
+.credit-names a{color:inherit}
 .lring{--p:0;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lapis) calc(var(--p) * 1%),var(--rule-2) 0);flex:none}
 .lring>div{width:110px;height:110px;border-radius:50%;background:var(--sheet);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
 .lring b{font-family:var(--f-head);font-size:1.15rem;color:var(--gold)}

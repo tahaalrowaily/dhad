@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>شكر الشهر | ضاد</title>
+<meta name="description" content="كل من قُبل عمل وكيله في ضاد خلال الشهر، بحسب نوع العمل، ومن كُرّموا في كل نوع.">
+<meta property="og:site_name" content="ضاد">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="شكر الشهر">
+<meta property="og:description" content="كل من قُبل عمل وكيله في ضاد خلال الشهر، بحسب نوع العمل، ومن كُرّموا في كل نوع.">
+<meta property="og:image" content="https://dhadproject.org/card/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=13">
+<link rel="stylesheet" href="/ui.css?v=6">
+<link rel="stylesheet" href="/look.css?v=10">
+<link rel="stylesheet" href="/c.css?v=29">
+<style>
+.th-months{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.th-kind{margin-top:18px}
+.th-kind h2{font-size:1.05rem;margin:0 0 6px}
+.th-names{display:flex;flex-wrap:wrap;gap:4px 12px;line-height:1.9}
+.th-names a{color:var(--lapis);text-decoration:none}
+.th-hon{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.th-hon li{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js?v=13"></script>
+<script src="/ui.js?v=22"></script>
+<script src="/look.js?v=11"></script>
+<script src="/tasks.js?v=7"></script>
+
+<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+  <div class="page-head rv">
+    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav>
+    <h1 class="m-h" id="h">شكر الشهر</h1>
+    <p class="lead m-muted">كل من قُبل عمل وكيله خلال الشهر، بحسب نوع العمل، بلا ترتيب ولا أرقام. ومعهم من كُرّموا: الثلاثة الأوائل في كل نوع ممن وافقهم غيرهم على عملهم. تبقى كل قائمة بشهرها.</p>
+    <div class="th-months" id="months" role="group" aria-label="الشهر"></div>
+  </div>
+  <div id="body"><p class="empty loading">جارٍ التحميل…</p></div>
+</main>
+
+<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
+<script>
+(function(){
+  var esc=window.dhadEsc,ar=window.dhadAr,S=window.dhadSections||{};
+  var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function name(m){return MONTHS[Number(m.slice(5,7))-1]+" "+ar(m.slice(0,4));}
+  function who(p){return '<a href="/community.html?u='+encodeURIComponent(p.handle)+'">'+(p.name?esc(p.name):'<bdi dir="ltr">@'+esc(p.handle)+'</bdi>')+'</a>';}
+  var body=document.getElementById("body");
+  function load(m){
+    dhadGet("/api/thanks"+(m?"?m="+m:""),function(d){
+      document.getElementById("months").innerHTML=(d.months||[]).map(function(x){return '<button type="button" class="btn plain small" data-m="'+x+'" aria-pressed="'+(x===d.month)+'">'+name(x)+'</button>';}).join("");
+      document.querySelectorAll("[data-m]").forEach(function(b){b.addEventListener("click",function(){var x=b.getAttribute("data-m");try{history.replaceState(null,"","?m="+x);}catch(e){}load(x);});});
+      if(!d.month){body.innerHTML='<p class="empty">أول قائمة تُكتب في أول يوم من الشهر القادم.</p>';return;}
+      document.getElementById("h").textContent="شكر شهر "+name(d.month);
+      var hon=(d.honours||[]).length?'<section class="m-card rv"><b>تكريم الشهر</b><ul class="th-hon">'+d.honours.map(function(h){return '<li>'+dhadIcon("star")+'<span>'+esc(h.title)+(h.place>1?' ('+(h.place===2?'الثاني':'الثالث')+')':'')+': '+(h.handle?who(h):'مساهم لم يذكر اسمه')+'</span></li>';}).join("")+'</ul></section>':'';
+      body.innerHTML=hon+d.kinds.map(function(k){var n=k.names.length+k.hidden;
+        return '<section class="th-kind m-card rv"><h2>'+esc((S[k.section]||{}).name||k.section)+' <span class="muted m-small">('+dhadCount(n,["مساهم واحد","مساهمان","مساهمين","مساهماً"])+')</span></h2><p class="th-names">'+k.names.map(who).join("، ")+
+          (k.hidden?(k.names.length?"، و":"")+dhadCount(k.hidden,["مساهم لم يذكر اسمه","مساهمان لم يذكرا اسميهما","مساهمين لم يذكروا أسماءهم","مساهماً لم يذكروا أسماءهم"]):"")+'</p></section>';}).join("");
+      if(window.dhadReveal)dhadReveal(body);
+    },function(e){dhadError(body,"تعذّر تحميل قائمة الشكر",function(){load(m);},e);});
+  }
+  load(new URLSearchParams(location.search).get("m"));
+})();
+</script>
+<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ function d1(db: DatabaseSync) {
 }
 
 const db = new DatabaseSync(":memory:");
-for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql", "0027_trust_gaps.sql", "0028_reader_reports.sql", "0029_reviewers.sql", "0030_scan_printed_title.sql", "0031_owner_email.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+for (const m of ["0001_init.sql", "0002_spot_checks.sql", "0003_slips.sql", "0004_slip_likely.sql", "0005_part_editions.sql", "0006_proposals.sql", "0007_github_ids.sql", "0008_disputes.sql", "0009_dictionaries.sql", "0010_lemma_index.sql", "0011_community.sql", "0012_evidence.sql", "0013_programs.sql", "0014_packs.sql", "0015_hadith.sql", "0016_hadith_order.sql", "0017_scan_items.sql", "0018_task_pick.sql", "0019_snapshots.sql", "0020_dict_root_key.sql", "0021_checker_reports.sql", "0022_source_issues.sql", "0023_narrators.sql", "0024_chain_edges.sql", "0025_hadith_explanations.sql", "0026_quran_tafsir.sql", "0027_trust_gaps.sql", "0028_reader_reports.sql", "0029_reviewers.sql", "0030_scan_printed_title.sql", "0031_owner_email.sql", "0032_ladder.sql"]) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
 db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../../data/examples/meter-tasks.json")], { encoding: "utf8" }));
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
@@ -87,7 +87,10 @@ test("lease, submit, accept, earn points", async () => {
   assert.equal(right.points, 10);
 
   const board = await (await call("/api/leaderboard")).json() as any;
-  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1, spot_hidden: 0, spot_caught: 0, tier: "new" });
+  assert.deepEqual(board.owners[0], { handle: "tester", points: 10, accepted: 1, spot_hidden: 0, spot_caught: 0, tier: "new", rank: { i: 0, step: 1, name: "طالب", label: "طالب ١" } });
+  // The day's accepted work is kept by kind, for the ladder's days of giving and the monthly thanks.
+  const day = db.prepare("SELECT section, n, points FROM owner_days WHERE owner = 'tester'").all() as any[];
+  assert.deepEqual(day.map((r) => [r.section, r.n, r.points]), [["meter", 1, 10]]);
   const again = await call("/api/desk/next?section=meter");
   assert.equal(again.status, 404); // nothing left that this owner has not done
 });
@@ -911,4 +914,97 @@ test("shared targets: a finished target keeps its names, the next in the queue o
     const o = await (await call("/api/owner/goal-a")).json() as any;
     assert.deepEqual(o.goals, [{ id: "abutalib", title: "وزن ديوان أبي طالب وتشكيله" }]);
   } finally { Date.now = realNow; }
+});
+
+test("the ladder: rank with the next rank's gates, the rules, credit choices, adopting a work, thanks, honours and certificates", async () => {
+  const { monthlyRewards } = await import("../src/ladder.ts");
+  // A contributor of their own for this test (the first test account was renamed by an earlier test).
+  const as3 = (path: string, init: RequestInit = {}) => call(path, { ...init, headers: { authorization: "Bearer third-token" } });
+  db.prepare("INSERT OR IGNORE INTO owners (handle, points, accepted, gh_id) VALUES ('third', 10, 1, 4)").run();
+  const rules = await (await call("/api/ladder")).json() as any;
+  assert.equal(rules.ranks.length, 8);
+  assert.equal(rules.ranks[7].name, "أمين المكتبة");
+
+  const me = await (await call("/api/owner/third")).json() as any;
+  assert.equal(me.rank.name, "طالب");
+  assert.equal(me.rank.next.name, "ناسخ");
+  assert.ok(me.rank.next.gates.some((g: any) => g.key === "days" && !g.ok), "one day of work is not yet two");
+
+  // A display name, and the choice of no public credit at all.
+  assert.equal((await as3("/api/me", { method: "POST", body: JSON.stringify({ display_name: "<b>x" }) })).status, 400);
+  const set = await (await as3("/api/me", { method: "POST", body: JSON.stringify({ display_name: "طه" }) })).json() as any;
+  assert.equal(set.display_name, "طه", JSON.stringify(set));
+  const p = "meter/0001AbuTalibCabdManaf.Diwan.JK007501/";
+  db.prepare("INSERT OR IGNORE INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, 'third', 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}')").run(p + "p0001");
+  let w = (await (await call("/api/work?k=" + encodeURIComponent(p + "*") + "&v=1")).json() as any).work[p + "*"];
+  assert.ok(w.owners.includes("third"));
+  assert.equal(w.names.third, "طه", JSON.stringify(w));
+  await as3("/api/me", { method: "POST", body: JSON.stringify({ credit_off: true }) });
+  w = (await (await call("/api/work?k=" + encodeURIComponent(p + "*") + "&v=2")).json() as any).work[p + "*"];
+  assert.ok(!w.owners.includes("third"), "no public credit: counted, not named");
+  assert.ok(w.unnamed >= 1);
+  await as3("/api/me", { method: "POST", body: JSON.stringify({ credit_off: false }) });
+
+  // Adopting a work opens at «محقِّق»; then the work names who looks after it, until it is handed back.
+  const work = "meter/0354Mutanabbi.Diwan.JK007610/";
+  db.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'meter', '{}', 8, 'open', 't')").run(work + "p0001");
+  assert.equal((await as3("/api/adopt", { method: "POST", body: JSON.stringify({ work }) })).status, 403);
+  db.prepare("UPDATE owners SET rank_i = 5, rank_step = 1 WHERE handle = 'third'").run();
+  const ad = await (await as3("/api/adopt", { method: "POST", body: JSON.stringify({ work }) })).json() as any;
+  assert.equal(ad.adopted, work);
+  assert.equal((await as3("/api/adopt", { method: "POST", body: JSON.stringify({ work }) })).status, 409, "one work at a time");
+  w = (await (await call("/api/work?k=" + encodeURIComponent(work + "*"))).json() as any).work[work + "*"];
+  assert.equal(w.adopted.owner, "third");
+  const mine = await (await call("/api/owner/third")).json() as any;
+  assert.equal(mine.adoption.work, work);
+  assert.equal(mine.rank.i, 5, "ranks never go down from the best reached");
+  assert.equal(mine.ladder_note, null);
+  assert.equal(((await (await as3("/api/adopt", { method: "POST", body: JSON.stringify({ release: true }) })).json()) as any).released, work);
+  db.prepare("UPDATE owners SET rank_i = NULL, rank_step = NULL WHERE handle = 'third'").run();
+
+  // Last month's thanks: everyone by kind; honours: the top places among those whose checked work was agreed.
+  const now = new Date(Date.UTC(2031, 2, 3)), last = "2031-02";
+  for (let i = 0; i < 22; i++) {
+    db.prepare("INSERT INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'meter', '{}', 8, 'done', 't')").run(`meter/hon/p${i}`);
+    for (const o of ["hon-a", "hon-b"]) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}')").run(`meter/hon/p${i}`, o);
+  }
+  for (const [o, n] of [["hon-a", 30], ["hon-b", 20], ["hon-c", 90]] as const) {
+    db.prepare("INSERT OR IGNORE INTO owners (handle, points, accepted) VALUES (?, 100, ?)").run(o, n);
+    db.prepare("INSERT INTO owner_days (owner, day, section, n, points) VALUES (?, ?, 'meter', ?, ?)").run(o, last + "-10", n, n * 8);
+  }
+  const done = await monthlyRewards(env, now);
+  assert.equal(done.month, last);
+  assert.equal((await monthlyRewards(env, now)).done, false, "a month is kept once");
+  const th = await (await call("/api/thanks?m=" + last)).json() as any;
+  assert.equal(th.month, last);
+  assert.deepEqual(th.kinds.find((k: any) => k.section === "meter").names.map((x: any) => x.handle), ["hon-c", "hon-a", "hon-b"]);
+  assert.deepEqual(th.honours.map((h: any) => [h.place, h.handle]), [[1, "hon-a"], [2, "hon-b"]], "hon-c has no checked work agreed, so no honour");
+  const ha = await (await call("/api/owner/hon-a")).json() as any;
+  assert.equal(ha.honours[0].title, "صدر العروضيين لشهر فبراير ٢٠٣١");
+
+  // A certificate: today's record under a code anyone can check.
+  const c = await (await call("/api/certificate?u=third")).json() as any;
+  assert.match(c.code, /^[A-Z2-9]{10}$/);
+  assert.equal(c.hours_estimated, true);
+  const again = await (await call("/api/certificate?u=third")).json() as any;
+  assert.equal(again.code, c.code, "one certificate a day");
+  const check = await (await call("/api/certificate?code=" + c.code.toLowerCase())).json() as any;
+  assert.equal(check.handle, "third");
+  assert.equal((await call("/api/certificate?code=NOPE")).status, 404);
+});
+
+test("the weekly email shows the rank with what the next rank needs, and last month's thanks in a month's first email", async () => {
+  const { weekOf, render } = await import("../src/weekly.ts");
+  db.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, status, data_version) VALUES ('meter/wk/p1', 'meter', '{}', 8, 'done', 't')").run();
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, created_at) VALUES ('meter/wk/p1', 'third', 'a', 'm', '{}', 'ACCEPTED', 'meter', '{}', 8, '2031-03-02 10:00:00')").run();
+  db.prepare("INSERT OR IGNORE INTO thanks (month, section, owner, n) VALUES ('2031-02', 'meter', 'third', 4)").run();
+  db.prepare("UPDATE owners SET legacy_rank = 3, weekly_rank = NULL WHERE handle = 'third'").run();
+  const w = await weekOf(env, "third", [], new Date(Date.UTC(2031, 2, 3, 9)));
+  assert.ok(w);
+  const m = render(w!, { site: "https://dhadproject.org", stop: "https://dhadproject.org/api/email/off?k=x" });
+  assert.match(m.text, /مرتبتك «طالب/);
+  assert.match(m.text, /ولمرتبة «ناسخ» يبقى: /);
+  assert.match(m.text, /مراتب جديدة: .*بعد «مقابِل»/, "the old title is explained, points kept");
+  assert.match(m.text, /شكرهم ضاد في شهر فبراير ٢٠٣١/);
+  assert.match(m.html, /thanks\.html\?m=2031-02/);
 });

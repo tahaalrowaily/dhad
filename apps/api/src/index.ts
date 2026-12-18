@@ -10,7 +10,9 @@ import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sac
 import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
-import { captureEmail, sendWeekly, emailSwitch } from "./weekly.ts";
+import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
+import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
+import { ownerRank, shareLine, monthlyRewards, rerankAll, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
@@ -46,7 +48,7 @@ async function sha256(s: string): Promise<string> {
 
 /** The GitHub handle behind a bearer token, cached for a day as a hash. */
 /** Every table that names an owner, so a renamed account carries its whole record with it. */
-const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"], ["checker_reports", "owner"]];
+const OWNER_COLUMNS: [string, string][] = [["tokens", "handle"], ["submissions", "owner"], ["leases", "owner"], ["notes", "owner"], ["audits", "owner"], ["slips", "owner"], ["proposals", "owner"], ["programs", "owner"], ["source_issues", "owner"], ["checker_reports", "owner"], ["owner_days", "owner"], ["thanks", "owner"], ["honours", "owner"], ["adoptions", "owner"], ["certificates", "handle"]];
 
 /**
  * The record for a GitHub account: found by its numeric id (the login can change). A renamed account
@@ -227,7 +229,8 @@ async function workOn(env: Env, k: string) {
     env.DB.prepare(`SELECT status, COUNT(*) AS n, MAX(price) AS price FROM tasks WHERE ${w("id")} GROUP BY status`).bind(...b).all(),
     env.DB.prepare(`SELECT COUNT(DISTINCT s.task_id) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE ${w("s.task_id")} AND s.verdict = 'ACCEPTED' AND t.status != 'done'`).bind(...b).all(),
     env.DB.prepare(`SELECT COUNT(*) AS n, MAX(created_at) AS at FROM leases WHERE ${w("task_id")} AND active = 1 AND expires_at > datetime('now')`).bind(...b).all(),
-    env.DB.prepare(`SELECT owner, COUNT(*) AS n FROM submissions WHERE ${w("task_id")} AND verdict = 'ACCEPTED' GROUP BY owner ORDER BY n DESC LIMIT 6`).bind(...b).all(),
+    // Whose work was accepted, most first, with their display names; those who asked for no public credit are counted only.
+    env.DB.prepare(`SELECT s.owner, COUNT(*) AS n, o.display_name AS name, COALESCE(o.credit_off, 0) AS off FROM submissions s LEFT JOIN owners o ON o.handle = s.owner WHERE ${w("s.task_id")} AND s.verdict = 'ACCEPTED' GROUP BY s.owner ORDER BY n DESC, s.owner LIMIT 200`).bind(...b).all(),
     env.DB.prepare(`SELECT id FROM tasks WHERE ${w("id")} AND status = 'open' AND id NOT IN (SELECT task_id FROM leases WHERE ${w("task_id")} AND active = 1 AND expires_at > datetime('now')) ORDER BY id LIMIT 1`).bind(...b, ...b).all(),
   ]);
   const by: Record<string, number> = {};
@@ -239,7 +242,11 @@ async function workOn(env: Env, k: string) {
     worked: (worked.results[0] as { n: number }).n, held: l.n, held_at: l.at, price,
     // Need for the work as a whole (one source, a shared target); the server adds the rest when a task is taken.
     need: needOf({ oneSource: ONE_SOURCE.has(workOf(k).key), inTarget: await inOpenTarget(env, k), openLeft: null, createdAt: null }).x,
-    owners: (who.results as { owner: string; n: number }[]).map((r) => r.owner),
+    owners: (who.results as { owner: string; off: number }[]).filter((r) => !r.off).map((r) => r.owner),
+    names: Object.fromEntries((who.results as { owner: string; name: string | null; off: number }[]).filter((r) => !r.off && r.name).map((r) => [r.owner, r.name])),
+    unnamed: (who.results as { off: number }[]).filter((r) => r.off).length,
+    // A whole work ("<prefix>*") names who looks after it, when someone adopted it.
+    adopted: k.endsWith("/*") ? await adopterOf(env, k.slice(0, -1)) : null,
     next: (first.results[0] as { id: string } | undefined)?.id ?? null,
   };
 }
@@ -299,18 +306,81 @@ async function sharedTargets(env: Env) {
     })),
     // Everyone whose work in a finished target was accepted, most work first.
     Promise.all(finished.map((t) =>
-      env.DB.prepare("SELECT owner, COUNT(*) AS n, MAX(created_at) AS at FROM submissions WHERE task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED' GROUP BY owner ORDER BY n DESC, owner LIMIT 200").bind(t.prefix, t.prefix + "￿").all<{ owner: string; n: number; at: string }>())),
+      env.DB.prepare("SELECT s.owner, COUNT(*) AS n, MAX(s.created_at) AS at, o.display_name AS name, COALESCE(o.credit_off, 0) AS off FROM submissions s LEFT JOIN owners o ON o.handle = s.owner WHERE s.task_id >= ? AND s.task_id < ? AND s.verdict = 'ACCEPTED' GROUP BY s.owner ORDER BY n DESC, s.owner LIMIT 200").bind(t.prefix, t.prefix + "￿").all<{ owner: string; n: number; at: string; name: string | null; off: number }>())),
   ]);
   const strip = ({ left: _l, finished: _f, ...t }: TargetState) => t;
   return {
     targets: open.map((t, i) => ({ ...strip(t), worked: openRes[i][0]?.w ?? 0, owners: openRes[i][1]?.o ?? 0 })),
     finished: finished.map((t, i) => {
       const rows = doneRes[i].results;
-      return { ...strip(t), owners: rows.length, names: rows.map((r) => ({ handle: r.owner, n: r.n })), finished_at: rows.reduce((m, r) => (r.at > m ? r.at : m), "") || null };
+      return { ...strip(t), owners: rows.length, names: rows.filter((r) => !r.off).map((r) => ({ handle: r.owner, n: r.n, ...(r.name ? { name: r.name } : {}) })), unnamed: rows.filter((r) => r.off).length, finished_at: rows.reduce((m, r) => (r.at > m ? r.at : m), "") || null };
     }).sort((a, b) => String(b.finished_at ?? "").localeCompare(String(a.finished_at ?? ""))),
     queued: all.filter((t) => t.total > 0 && !t.finished).length - open.length,
   };
 }
+/** What the ladder needs besides the record it reads itself: the trust tier and the finished goals. */
+async function ladderExtra(env: Env, handle: string) {
+  const [o, spot, goals] = await Promise.all([
+    env.DB.prepare("SELECT accepted FROM owners WHERE handle = ?").bind(handle).first<{ accepted: number }>(),
+    env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>(),
+    ownerGoals(env, handle),
+  ]);
+  return { tier: tierOf(o?.accepted ?? 0, spot?.hidden ?? 0, spot?.caught ?? 0), goals: goals.length };
+}
+
+/**
+ * A contribution certificate's content, from the public record on the day it is made: what was accepted by kind, the
+ * works served, finished goals, honours and craft titles, days of giving and the estimated agent time.
+ */
+async function certificateBody(env: Env, handle: string) {
+  const o = await env.DB.prepare("SELECT handle, display_name, accepted, created_at, credit_off FROM owners WHERE handle = ?").bind(handle).first<any>();
+  if (!o || !o.accepted) return null;
+  const extra = await ladderExtra(env, handle);
+  const [ladder, sections, tasks, span, goals, honours] = await Promise.all([
+    ownerRank(env, handle, extra),
+    env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section ORDER BY n DESC").bind(handle).all<{ section: string; n: number }>(),
+    env.DB.prepare("SELECT task_id FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(handle).all<{ task_id: string }>(),
+    env.DB.prepare("SELECT MIN(created_at) AS first, MAX(created_at) AS last FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(handle).first<{ first: string; last: string }>(),
+    ownerGoals(env, handle),
+    honoursOf(env, handle),
+  ]);
+  // The works served: one task of each stands for it, so the page can name the work as the site names its texts.
+  const works = new Map<string, { task: string; n: number }>();
+  for (const t of tasks.results) { const k = workOf(t.task_id).prefix, w = works.get(k); if (w) w.n++; else works.set(k, { task: t.task_id, n: 1 }); }
+  return {
+    handle, name: o.credit_off ? null : o.display_name ?? null, since: o.created_at, first: span?.first ?? null, last: span?.last ?? null,
+    accepted: o.accepted, rank: ladder.rank.label, tier: extra.tier, days: ladder.stats.days, hours: Math.round(hoursOf(sections.results)),
+    hours_estimated: true, kinds: sections.results, works: works.size, top_works: [...works.values()].sort((a, b) => b.n - a.n).slice(0, 12),
+    goals: goals.map((g) => g.title), honours: honours.map((h) => h.title), crafts: ladder.mastery.filter((m) => m.title).map((m) => m.title),
+  };
+}
+
+/** POST /api/me { display_name?, credit_off? }: the owner's own choices for public credit on texts, goals and thanks. */
+async function setMe(req: Request, env: Env) {
+  const who = await owner(req, env);
+  if (who instanceof Response) return who;
+  const body = (await req.json().catch(() => null)) as any;
+  if (!body || (body.display_name === undefined && body.credit_off === undefined)) return bad('Give {"display_name": "…"} (null to clear) and/or {"credit_off": true|false}.');
+  if (body.display_name !== undefined) {
+    const name = body.display_name === null ? null : String(body.display_name).replace(/\s+/g, " ").trim();
+    if (name !== null && (name.length < 2 || name.length > 40 || /[<>{}\[\]\\/@]|https?:/i.test(name))) return bad("display_name: 2 to 40 letters, no links, @ or brackets.");
+    await env.DB.prepare("UPDATE owners SET display_name = ? WHERE handle = ?").bind(name, who).run();
+  }
+  if (body.credit_off !== undefined) await env.DB.prepare("UPDATE owners SET credit_off = ? WHERE handle = ?").bind(body.credit_off ? 1 : 0, who).run();
+  const o = await env.DB.prepare("SELECT display_name, credit_off FROM owners WHERE handle = ?").bind(who).first<{ display_name: string | null; credit_off: number }>();
+  return json({ handle: who, display_name: o?.display_name ?? null, credit_off: !!o?.credit_off });
+}
+
+/** POST /api/adopt { work: "<section>/<work>/" } adopts a work (from «محقِّق»); { release: true } hands it back. */
+async function adoptWork(req: Request, env: Env) {
+  const who = await owner(req, env);
+  if (who instanceof Response) return who;
+  const body = (await req.json().catch(() => null)) as any;
+  const r: any = body?.release ? await releaseAdoption(env, who)
+    : await adopt(env, who, (await ownerRank(env, who, await ladderExtra(env, who))).rank, String(body?.work ?? ""), String(body?.work ?? "").split("/")[0]);
+  return r.error ? bad(r.error, r.status) : json(r);
+}
+
 /** The finished targets an owner worked in: each one is a «شريك الإنجاز» badge. */
 async function ownerGoals(env: Env, handle: string) {
   const finished = (await targetState(env)).all.filter((t) => t.finished);
@@ -562,6 +632,16 @@ async function randomOpenIn(env: Env, section: string, prefix: string, who: stri
   ).bind(prefix, upTo(prefix), section, who).first<TaskRow>();
 }
 
+/** For a second checker (rank «مقابِل» and the tier «موثوق»): an open item of the section that another owner's work
+ *  was accepted on and that waits for a second owner, from the recent record. Null for everyone else. */
+async function secondCheckFor(env: Env, section: string, who: string): Promise<TaskRow | null> {
+  const o = await env.DB.prepare("SELECT o.rank_i, o.accepted, COALESCE((SELECT SUM(hidden) FROM audits WHERE owner = o.handle), 0) AS h, COALESCE((SELECT SUM(caught) FROM audits WHERE owner = o.handle), 0) AS c FROM owners o WHERE o.handle = ?").bind(who).first<{ rank_i: number | null; accepted: number; h: number; c: number }>();
+  if (!o || (o.rank_i ?? 0) < ROLE.secondChecker || tierOf(o.accepted, o.h, o.c) !== "trusted") return null;
+  return env.DB.prepare(
+    "SELECT t.id, t.section, t.payload, t.price, t.status, t.created_at FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.id > (SELECT MAX(id) - 20000 FROM submissions) AND s.verdict = 'ACCEPTED' AND s.owner != ?1 AND t.section = ?2 AND t.status = 'open' AND NOT EXISTS (SELECT 1 FROM submissions m WHERE m.task_id = t.id AND m.owner = ?1) ORDER BY RANDOM() LIMIT 1",
+  ).bind(who, section).first<TaskRow>();
+}
+
 async function deskNext(req: Request, env: Env, url: URL) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
@@ -582,11 +662,16 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (mine && !leftUnscannable(mine)) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
   } else {
+    row = null;
+    // A work the owner looks after (adopted, from «محقِّق»): its tasks come to them first (docs/PLAN-rewards.md).
+    if (!prefix) { const a = await activeAdoption(env, who); if (a && a.section === section) row = await randomOpenIn(env, section, a.work, who); }
+    // Second checks: from «مقابِل» with the tier «موثوق», half the picks are items waiting for a second owner's work.
+    if (!prefix && !row && Math.random() < 0.5) row = await secondCheckFor(env, section, who);
     // A scanned page or its vowels: most picks go to a print of a work the site holds, while one has open pages.
-    if (!prefix && (section === "scan" || section === "harakat") && SCAN_FIRST.length && Math.random() < 0.7) {
+    if (!prefix && !row && (section === "scan" || section === "harakat") && SCAN_FIRST.length && Math.random() < 0.7) {
       const item = SCAN_FIRST[Math.floor(Math.random() * SCAN_FIRST.length)];
       row = await randomOpenIn(env, section, `${section === "harakat" ? "harakat/" : ""}scan/${item}/`, who);
-    } else row = null;
+    }
     // A page a reader photographed as proof (idea 11) comes before every other page: there are few, and a reader waits.
     if (!prefix && !row && section === "scan") row = await randomOpenIn(env, section, "scan/RR-", who);
     const thin = prefix || row ? null : await gapOpen(env, section, who);
@@ -996,6 +1081,8 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // A task of a shared target closing may finish it: read the targets afresh next time.
     if (done && !wasDone && TARGETS.some((t) => body.task.startsWith(t.prefix))) targetMemo = null;
     stmts.push(env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who));
+    // The day's work by kind: days of giving on the ladder, the monthly thanks and honours (docs/PLAN-rewards.md).
+    stmts.push(env.DB.prepare("INSERT INTO owner_days (owner, day, section, n, points) VALUES (?, date('now'), ?, 1, ?) ON CONFLICT (owner, day, section) DO UPDATE SET n = n + 1, points = points + excluded.points").bind(who, row.section, points));
   }
   return { stmts, spot, careful };
 }
@@ -1044,8 +1131,11 @@ async function propose(req: Request, env: Env) {
   }
   if (checks.some((c) => !c.ok)) return refuse();
 
-  const r = await env.DB.prepare("INSERT INTO proposals (key, url, host, kind, title, author, note, owner, checks) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
-    .bind(info!.key, url, info!.host, kind, title, author, note || null, who, JSON.stringify(checks)).first<{ id: number }>();
+  // From the rank «ضابط» up, a proposal comes first in the maintainer's review (docs/PLAN-rewards.md).
+  const rank = who ? await env.DB.prepare("SELECT rank_i FROM owners WHERE handle = ?").bind(who).first<{ rank_i: number | null }>() : null;
+  const priority = (rank?.rank_i ?? 0) >= ROLE.proposer ? 1 : 0;
+  const r = await env.DB.prepare("INSERT INTO proposals (key, url, host, kind, title, author, note, owner, checks, priority) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(info!.key, url, info!.host, kind, title, author, note || null, who, JSON.stringify(checks), priority).first<{ id: number }>();
   return json({ status: "waiting", id: r?.id, checks });
 }
 
@@ -1055,8 +1145,7 @@ async function propose(req: Request, env: Env) {
  * seen and 90% of them found.
  */
 function tierOf(accepted: number, hidden: number, caught: number): "new" | "contributor" | "trusted" {
-  if (accepted >= 20 && hidden >= 10 && caught / hidden >= 0.9) return "trusted";
-  return accepted >= 5 ? "contributor" : "new";
+  return trustTier(accepted, hidden, caught);
 }
 
 /** One contributor's public record. */
@@ -1096,7 +1185,7 @@ async function withdrawProgram(req: Request, env: Env) {
 }
 
 async function ownerProfile(env: Env, handle: string) {
-  const o = await env.DB.prepare("SELECT handle, points, accepted, created_at FROM owners WHERE handle = ?").bind(handle).first<any>();
+  const o = await env.DB.prepare("SELECT handle, points, accepted, created_at, display_name, credit_off FROM owners WHERE handle = ?").bind(handle).first<any>();
   if (!o) return null;
   const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
   const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
@@ -1106,7 +1195,11 @@ async function ownerProfile(env: Env, handle: string) {
   const sentBack = (await env.DB.prepare("SELECT s.task_id, s.verdict, substr(s.reason, 1, 300) AS reason, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict != 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
   const goals = await ownerGoals(env, handle);
-  return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, sent_back: sentBack, slips: slips?.n ?? 0, goals };
+  const tier = tierOf(o.accepted, spot!.hidden, spot!.caught);
+  // The ladder (docs/PLAN-rewards.md): rank and step with the next rank's gates, the craft ladders, honours, the
+  // share line, the work looked after, and the owner's own choices for public credit.
+  const [ladder, honours, share, adoption] = await Promise.all([ownerRank(env, handle, { tier, goals: goals.length }), honoursOf(env, handle), shareLine(env, handle), activeAdoption(env, handle)]);
+  return { ...o, tier, spot, sections, verdicts, recent, sent_back: sentBack, slips: slips?.n ?? 0, goals, ...ladder, honours, share, adoption: adoption ? { work: adoption.work, section: adoption.section, since: adoption.started_at, open: adoption.open } : null };
 }
 
 /** The numbers behind the claim that the data is checked. */
@@ -2701,8 +2794,10 @@ export default {
   // Every ten minutes the snapshots are computed again; once a day, merged open-source fixes are paid.
   async scheduled(e: { cron?: string }, env: Env, ctx: Ctx) {
     // Fridays: each owner's week by email (weekly.ts).
-    if (e.cron === "0 9 * * 5") ctx.waitUntil(sendWeekly(env, TARGETS).then((r) => console.log("weekly email", JSON.stringify(r))));
-    else if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null), openHarakat(env).catch(() => null)]));
+    if (e.cron === "0 9 * * 5") ctx.waitUntil(sendWeekly(env, TARGETS, undefined, false, (h) => ladderExtra(env, h)).then((r) => console.log("weekly email", JSON.stringify(r))));
+    else if (e.cron === "17 3 * * *") ctx.waitUntil(Promise.all([payMergedFixes(env), recheckReports(env).catch(() => null), openHarakat(env).catch(() => null),
+      // The ladder: last month's thanks and honours once, and everyone's rank again (docs/PLAN-rewards.md).
+      monthlyRewards(env).then(() => rerankAll(env, (h) => ladderExtra(env, h))).catch(() => null)]));
     // One snapshot per run, the most overdue: computing several at once used up D1's budget for everyone, and
     // pages then failed to load for a few seconds.
     else ctx.waitUntil((async () => {
@@ -2719,7 +2814,7 @@ export default {
     // a JSON error the page can show, never as Cloudflare's bare "error code: 1101".
     try { return await (async (): Promise<Response> => {
       // Public read endpoints are rate limited per visitor; bulk users belong on the downloads.
-      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/reports" || p === "/api/reviewers/apply" || p === "/api/reviews" || p === "/api/lookup" || p === "/api/narrators" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
+      if (env.PUBLIC_LIMIT && (p === "/api/verify" || p === "/api/certificate" || p === "/api/me" || p === "/api/adopt" || p === "/mcp" || p === "/api/mcp" || p === "/api/export" || p === "/api/check" || p === "/api/slips" || p === "/api/proposals" || p === "/api/quality" || p === "/api/disputes" || p === "/api/reports" || p === "/api/reviewers/apply" || p === "/api/reviews" || p === "/api/lookup" || p === "/api/narrators" || p.startsWith("/api/owner/") || p.startsWith("/api/morph/") || p.startsWith("/api/lemma/") || p === "/api/occurrences" || p === "/api/history" || p.startsWith("/api/entry/") || p.startsWith("/api/dict/") || p.startsWith("/api/poem") || p.startsWith("/api/part") || p.startsWith("/api/scan") || p.startsWith("/api/text"))) {
         const key = req.headers.get("cf-connecting-ip") ?? "anon";
         if (!(await env.PUBLIC_LIMIT.limit({ key })).success) {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
@@ -2734,9 +2829,20 @@ export default {
         const who = await owner(req, env);
         if (who instanceof Response) return who;
         await captureEmail(env, who, (req.headers.get("authorization") ?? "").slice(7).trim(), undefined, true).catch(() => null);
-        return json(await sendWeekly(env, TARGETS, who, true));
+        return json(await sendWeekly(env, TARGETS, who, true, (h) => ladderExtra(env, h)));
       }
       if (p === "/api/desk/next" && req.method === "GET") return deskNext(req, env, url);
+      // The ladder's rules, for the site (docs/PLAN-rewards.md, packages/core/src/ladder.ts).
+      if (p === "/api/ladder") return json({ ranks: RANKS, steps: STEPS_PER_RANK, top_step: TOP_STEP, active_day_min: ACTIVE_DAY_MIN, mastery: MASTERY, crafts: CRAFT_KINDS, honours: HONOUR_TITLE }, 200, { "cache-control": "public, max-age=3600" });
+      if (p === "/api/thanks") { const m = url.searchParams.get("m"); return edgeCached("thanks/" + (m && /^\d{4}-\d{2}$/.test(m) ? m : "last"), 300, () => thanksFor(env, m && /^\d{4}-\d{2}$/.test(m) ? m : null)); }
+      if (p === "/api/certificate") {
+        const code = url.searchParams.get("code"), u = url.searchParams.get("u");
+        if (!code && !u) return bad("Give ?u=<handle> for today's certificate, or ?code=<code> to check one.", 400);
+        const c = await certificate(env, code ? { code } : { handle: u! }, (h) => certificateBody(env, h));
+        return c ? json(c, 200, { "cache-control": "public, max-age=60" }) : bad(code ? "No certificate has that code." : "No contributor by that name.", 404);
+      }
+      if (p === "/api/me" && req.method === "POST") return setMe(req, env);
+      if (p === "/api/adopt" && req.method === "POST") return adoptWork(req, env);
       if (p === "/api/submit" && req.method === "POST") return submit(req, env);
       if (p === "/api/check" && req.method === "POST") return dryCheck(req, env);
       if (p === "/api/proposals" && req.method === "POST") return propose(req, env);
@@ -2765,7 +2871,7 @@ export default {
         return out ? json(out, 200, { "cache-control": "public, max-age=60" }) : bad("No such contributor.", 404);
       }
       if (p === "/api/proposals") {
-        const r = await env.DB.prepare("SELECT id, url, host, kind, title, author, note, owner, status, created_at FROM proposals ORDER BY id DESC LIMIT 200").all();
+        const r = await env.DB.prepare("SELECT id, url, host, kind, title, author, note, owner, status, created_at, priority FROM proposals ORDER BY status = 'waiting' DESC, priority DESC, id DESC LIMIT 200").all();
         return json({ proposals: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
       // Counts over every dictionary entry: shared through the edge cache for five minutes.
@@ -2907,9 +3013,15 @@ export default {
           });
         }
         const r = await env.DB.prepare(
-          "SELECT o.handle, o.points, o.accepted, COALESCE(SUM(a.hidden), 0) AS spot_hidden, COALESCE(SUM(a.caught), 0) AS spot_caught FROM owners o LEFT JOIN audits a ON a.owner = o.handle GROUP BY o.handle ORDER BY o.points DESC LIMIT 100",
+          "SELECT o.handle, o.points, o.accepted, o.rank_i, o.rank_step, COALESCE(SUM(a.hidden), 0) AS spot_hidden, COALESCE(SUM(a.caught), 0) AS spot_caught FROM owners o LEFT JOIN audits a ON a.owner = o.handle GROUP BY o.handle ORDER BY o.points DESC LIMIT 100",
         ).all<any>();
-        for (const o of r.results) o.tier = tierOf(o.accepted, o.spot_hidden, o.spot_caught);
+        // Ranks as last worked out (on a profile view, and daily for everyone): the ladder needs more than points.
+        for (const o of r.results) {
+          o.tier = tierOf(o.accepted, o.spot_hidden, o.spot_caught);
+          const i = Math.min(o.rank_i ?? 0, RANKS.length - 1), step = o.rank_step ?? 1;
+          o.rank = { i, step, name: RANKS[i].name, label: RANKS[i].name + " " + String(step).replace(/\d/g, (d: string) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]) };
+          delete o.rank_i; delete o.rank_step;
+        }
         return json({ owners: r.results }, 200, { "cache-control": "public, max-age=60" });
       }
       const m = p.match(/^\/t\/(.+)\/agent\.txt$/) ?? p.match(/^\/api\/tasks\/(.+)$/);

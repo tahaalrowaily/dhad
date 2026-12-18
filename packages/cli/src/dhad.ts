@@ -51,9 +51,26 @@ const HELP = `dhad: work on Dhad tasks with your own agent
   dhad report <submission.json> --note "<why it is right>" [--evidence <https link>]
                                          the checker refused work you are sure is right: report it (the task
                                          goes back; the work is re-checked daily and paid if a fixed checker accepts it)
+  dhad me [--name "<display name>"] [--no-name] [--clear-name] [--show-name]
+                                         your rank and what the next one needs; set the name shown on texts you
+                                         served, or ask for no public credit (--no-name; --show-name undoes it)
+  dhad adopt <section>/<work>/ | --release
+                                         look after one work (from the rank «محقِّق»): its tasks come to you first
 
 Sign-in: set DHAD_TOKEN to a GitHub token, or sign in with the GitHub CLI (gh auth login).
 Server: ${API} (set DHAD_API to change it).`;
+
+/** The owner's rank and step, and the next rank's gates as a checklist (docs/PLAN-rewards.md). */
+function printRank(o: any) {
+  const k = o.rank;
+  console.log(`  ar: مرتبتك «${k.label}» (الخطوة ${k.level} من 40)${k.toStep ? `، وبقي ${k.toStep} نقطة للخطوة التالية` : ""}.`);
+  console.log(`  en: Rank «${k.label}» (step ${k.level} of 40)${k.toStep ? `; ${k.toStep} points to the next step` : ""}.`);
+  if (k.next) {
+    console.log(`  For «${k.next.name}»:`);
+    for (const g of k.next.gates) console.log(`    [${g.ok ? "x" : " "}] ${g.label}${g.ok ? "" : ` (now: ${g.have})`}`);
+  } else if (k.nextStep) console.log(`  Next step: ${k.nextStep.points} points and ${k.nextStep.days} days of giving.`);
+  if (o.ladder_note) console.log(`  ar: صارت المرتبة تحتاج مع النقاط أياماً وأنواعاً من العمل ودقة، فصارت مرتبتك «${o.ladder_note.now}» بعد «${o.ladder_note.was}». نقاطك كلها باقية.`);
+}
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -343,8 +360,40 @@ async function main() {
     });
     try {
       const me = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${token()}`, "user-agent": "dhad-cli" } }).then((r) => r.json()) as any;
-      if (me?.login) console.log(`  profile: ${API}/community.html?u=${encodeURIComponent(me.login)}`);
+      if (me?.login) {
+        console.log(`  profile: ${API}/community.html?u=${encodeURIComponent(me.login)}`);
+        const o = await fetch(`${API}/api/owner/${encodeURIComponent(me.login)}`).then((r) => (r.ok ? r.json() : null)) as any;
+        if (o?.rank) printRank(o);
+      }
     } catch { /* no profile line */ }
+    return;
+  }
+
+  if (cmd === "me") {
+    // The owner's own choices for public credit, then where they stand on the ladder.
+    const body: Record<string, unknown> = {};
+    if (arg("--name")) body.display_name = arg("--name");
+    if (process.argv.includes("--clear-name")) body.display_name = null;
+    if (process.argv.includes("--no-name")) body.credit_off = true;
+    if (process.argv.includes("--show-name")) body.credit_off = false;
+    if (Object.keys(body).length) {
+      const r = await api("/api/me", { method: "POST", body: JSON.stringify(body) });
+      console.log(r.credit_off ? "  ar: لن يظهر اسمك على النصوص ولا في الأهداف وشكر الشهر، ويبقى عملك معدوداً.\n  en: Your name won't be shown on texts, goals or the monthly thanks; your work still counts."
+        : `  ar: يظهر اسمك على ما خدمت من نصوص: ${r.display_name ?? "@" + r.handle}\n  en: Your name on the texts you served: ${r.display_name ?? "@" + r.handle}`);
+    }
+    const me = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${token()}`, "user-agent": "dhad-cli" } }).then((r) => r.json()) as any;
+    if (!me?.login) fail("No GitHub sign-in found.");
+    const o = await fetch(`${API}/api/owner/${encodeURIComponent(me.login)}`).then((r) => (r.ok ? r.json() : null)) as any;
+    if (!o) return console.log("  No accepted work yet: your rank starts with your first accepted task.");
+    printRank(o);
+    console.log(`  certificate: ${API}/certificate.html?u=${encodeURIComponent(o.handle)}`);
+    return;
+  }
+
+  if (cmd === "adopt") {
+    const r = process.argv.includes("--release") ? await api("/api/adopt", { method: "POST", body: JSON.stringify({ release: true }) })
+      : await api("/api/adopt", { method: "POST", body: JSON.stringify({ work: process.argv[3] ?? fail("Give the work as its task-id prefix, e.g. dhad adopt meter/0354Mutanabbi.Diwan.JK007610/") }) });
+    console.log(r.released ? `Handed back: ${r.released}` : `Adopted: ${r.adopted} (${r.open} open tasks). ${r.note}`);
     return;
   }
 

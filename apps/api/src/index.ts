@@ -14,7 +14,7 @@ import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
 import { KNOWN_SECTIONS, KNOWN_EVERY, KNOWN_MIN_PARTS, agreedParts, compareKnown } from "../../../packages/core/src/known.ts";
 import { linkedTo, groupOf } from "./linked.ts";
-import { ownerRank, shareLine, monthlyRewards, rerankAll, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
+import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
 // Approved readings of lines where an edition has a typing slip (a vowelled line may follow them).
@@ -2850,6 +2850,8 @@ export default {
       const at = new Map((await env.DB.prepare("SELECT key, at FROM snapshots").all<{ key: string; at: number }>()).results.map((r) => [r.key, r.at]));
       const due = Object.keys(SNAPSHOTS).map((k) => ({ k, late: (Date.now() - (at.get(k) ?? 0)) / SNAPSHOTS[k].ms })).filter((x) => x.late > 0.9).sort((a, b) => b.late - a.late)[0];
       if (due) await refreshSnapshot(env, due.k).catch(() => {});
+      // Ranks of those just at work, so the boards show a new rank within minutes rather than the next day.
+      await rerankRecent(env, (h) => ladderExtra(env, h)).catch(() => {});
     })());
   },
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {

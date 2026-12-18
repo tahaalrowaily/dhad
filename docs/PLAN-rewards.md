@@ -1,8 +1,18 @@
-# Rewards: a small badge set, and credit people value more
+# Rewards: a deep ladder, a small badge set, and credit people value more
 
 Status (2026-12-18): **revised plan, nothing below the "Live today" section is built yet.** This replaces the
 2026-12-08 plan, which aimed at a large badge system (four families, rare deeds, badges shown on names). The full
 earlier text, with the effort tables, is in git history (`f7cc8ee`).
+
+## The problem with today's levels
+
+Levels go by points alone, and points measure how much agent work was accepted. An agent's work grows with money and
+computer time, not with a person's care or patience. The record shows it: one contributor joined on 2026-12-16 and was
+at the top level («أمين المكتبة», 20,000 points) about a day later, with 58,000 points from 2,078 accepted إعراب tasks,
+all of one kind, from one cheap model. The same work is also close to the «شهر» time badge (720 estimated hours),
+because hours come from a fixed table of minutes, not measured time. And hidden checks show 0 for every contributor, so
+the care side of the record says nothing yet. With many contributors this gets worse: whoever runs the most agents
+fills the top in days, and the levels stop meaning anything to everyone else.
 
 ## Why change course
 
@@ -27,8 +37,8 @@ Keep exactly these, all worked out from the record, none granted by a person:
 
 | Badge | Earned by |
 | --- | --- |
-| Craft (9 kinds, bronze 10 · silver 100 · gold 1,000) | accepted work of one kind |
-| Agent time: ساعة · يوم · أسبوع · شهر | estimated hours of accepted work |
+| Craft (9 kinds, five steps, see "Mastery" below) | accepted work of one kind, and days spent on it |
+| Agent time: ساعة · يوم · أسبوع · شهر | hours of accepted work: from measured session times once they exist |
 | «أول الغيث» | first accepted work |
 | «عين لا تخطئ» | 50 hidden checks found, none missed |
 | «شريك الإنجاز» | one per finished shared goal, named after it |
@@ -37,7 +47,62 @@ Keep exactly these, all worked out from the record, none granted by a person:
 list from `rewards.js`. What they rewarded moves to credit and roles: finding a second source becomes a credit line on
 the work's page (item 1) and is what the source-proposing role is for (item 2). **Drop** "a badge shown on the
 person's name everywhere"; a name stands on its own. New badges need the owner's yes and a reason the five rewards
-below can't cover.
+below can't cover. Depth comes from the ladder and mastery below, not from more badges.
+
+## Levels and titles: a deep ladder that a day of agent work can't climb
+
+**Principle:** points still say how much was given, and boards still count them in full. But moving up a **rank** also
+needs things money and computer time can't buy in a day: **days of giving, breadth of work, and care**. The rule from
+the old plan stays: no streaks, nothing is lost by resting. Days are counted in total, never in a row.
+
+**Shape:** 8 ranks of 5 steps each, 40 levels in all, shown as «ورّاق ٣». Steps inside a rank need points only, so
+progress is felt often. Entering a new rank needs every gate in its row. Above the last rank, steps go on without end
+(«أمين المكتبة ٧») for those who keep giving for years, so the top never fills up.
+
+| Rank | Points | Active days | Breadth | Care and weight |
+| --- | --- | --- | --- | --- |
+| طالب | 0 | – | – | – |
+| ناسخ | 100 | 2 | 1 kind | – |
+| ورّاق | 1,000 | 7 | 2 kinds | sent back under 20% |
+| مقابِل | 5,000 | 20 | 3 kinds, one silver | 90% of checked work agreed by a second owner |
+| ضابط | 20,000 | 45 | 4 kinds, two silver | hidden checks 90% found (at least 50 seen) |
+| محقِّق | 60,000 | 90 | 5 kinds, one gold | a share in 1 finished goal |
+| خازن الكتب | 150,000 | 150 | 6 kinds, two gold | 3 finished goals, or one adopted work closed |
+| أمين المكتبة | 400,000 | 250 | 7 kinds, three gold | trust tier «موثوق» |
+
+The numbers are a first draft for the owner to tune. An **active day** is a UTC day with at least 5 accepted works.
+Under this table the contributor above would be «ناسخ» today (2 days, one kind), with all their points kept, and could
+reach «ورّاق» within a week by taking a second kind of work. Reaching the top takes most of a year of regular giving
+across most kinds of work, which is what the title should mean. Ranks never go down.
+
+**Mastery: depth for specialists.** Someone who only wants one kind of work isn't blocked; they climb that kind's
+craft ladder instead, which gets two higher steps with titles of their own:
+
+| Step | Accepted in the kind | Also needs |
+| --- | --- | --- |
+| bronze · silver · gold | 10 · 100 · 1,000 | – |
+| «متقن» (e.g. «متقن الإعراب») | 5,000 | 30 active days in that kind, 90% agreed |
+| «إمام» (e.g. «إمام العروض») | 20,000 | 100 active days in that kind, 95% agreed, hidden checks 95% |
+
+**Honours: depth at scale.** When there are hundreds of contributors, a single all-time board only shows the same few
+names. So each month the program names the top three in each kind (among those who pass the care gate of «مقابِل»):
+«صدر العروضيين، ديسمبر ٢٠٢٦». Honours are kept in the record for good and counted on the profile («٤ مرات»), so they're
+never lost, but each month starts fresh, so a newcomer can win one in their first month. The profile also shows
+where a person stands as a share: «من أعلى ٥٪ في الإعراب هذا الشهر», which means something at any size.
+
+**What the person sees:** on the profile, in the CLI after a session, and in the weekly email, the next rank's gates
+as a checklist: «٥٬٠٠٠ نقطة ✓ · ١٢ يوماً من ٢٠ · نوعان من ٣». This gives clear next goals at every level.
+
+- **Build:** medium. A small `owner_days` table (owner, day, accepted, points) filled on acceptance; agreement rate and
+  hidden-check rate per owner from existing data; one function that works out rank and step, shared by the API, the
+  site and the weekly email instead of three copies of the levels (`rewards.js`, `weekly.ts`, `contribute.html`) as today.
+- **Data:** active days and agreement per kind (new, but back-filled from `submissions`); hidden checks must be
+  running in every kind before the «ضابط» gate means anything.
+- **Could go wrong:** one person with several GitHub accounts agreeing with themselves: agreement counts only between
+  owners that don't share an address or token pattern, and new accounts can't pass «مقابِل» for 30 days. Farming 5
+  easy tasks a day to collect days: the points and breadth gates still apply. Re-ranking today's contributors under
+  the new table moves the top contributor down: points stay, and a short note on the profile explains the new ladder.
+  Too steep a ladder can discourage newcomers: the first three ranks are meant to come within the first week or two.
 
 ## The five rewards
 
@@ -60,14 +125,14 @@ below can't cover.
   gate anything: make three roles real.
 - **The roles:** **second checker** (from «مقابِل» and «موثوق»: offered the second-agent checks on others' work first;
   not the same as the approved human scholar reviewers, who stay as they are); **trusted source proposer** (from
-  «أمين المكتبة»: anyone can propose a source today through `/api/proposals`; theirs go to the top of the owner's
-  review); **adopts a work** (from «محقِّق»: one work at a time, its tasks offered to them first, «يرعاه @name» on its
-  page while it lasts, credit kept once the work closes).
+  «ضابط»: anyone can propose a source today through `/api/proposals`; theirs go to the top of the owner's review);
+  **adopts a work** (from «محقِّق»: one work at a time, its tasks offered to them first, «يرعاه @name» on its page while
+  it lasts, credit kept once the work closes). The ranks' gates (days, breadth, care) are what make these roles safe
+  to give: points alone would hand them to whoever ran the most agents this week.
 - **Build:** medium. A role check when tasks are handed out and on proposals, an `adoptions` table, a line on work pages.
-- **Data:** points and trust tier (have them); adoptions (new).
-- **Could go wrong:** no role lets one person close work alone; the two-agent rule and hidden checks stay. Points can
-  be farmed on light work, which is why the second checker also needs the «موثوق» tier. An adopted work can stall:
-  the adoption lapses after 30 days with no accepted work on it.
+- **Data:** rank (from the ladder) and trust tier; adoptions (new).
+- **Could go wrong:** no role lets one person close work alone; the two-agent rule and hidden checks stay. An adopted
+  work can stall: the adoption lapses after 30 days with no accepted work on it.
 
 ### 3. A contribution certificate
 
@@ -105,11 +170,16 @@ below can't cover.
 
 ## Build order
 
-1. **Close the badge set:** remove `RARE` from `rewards.js`, keep `weekly.ts` in step. Tiny. *Owner: confirm the
-   drops.*
-2. **Visible credit** with the display name and the opt-out switch. *Owner: default on or off.*
-3. **Monthly thanks** on the site and in the weekly email.
-4. **Contribution certificate.** *Owner: the wording, and whether the page carries the project's name as signer.*
-5. **Roles:** second checker first, then adopt a work, then trusted source proposer; update the "opens" lines in `LEVELS` to match. *Owner: the level and tier for each role.*
-6. **Partner-named goals,** when the first partner agrees. *Owner: which partners, and whether their goals go first.*
-7. Later, not a reward but needed by items 3 and 4: measure agent hours from real session times each month.
+1. **Hidden checks running in every kind,** and agreement rate per owner. Not a reward, but the care gates and the
+   «إمام» step mean nothing without them (today every contributor shows 0 hidden checks).
+2. **The ladder:** `owner_days`, one shared rank function, the 8 ranks × 5 steps with their gates, the checklist on
+   profile, CLI and weekly email; re-rank everyone. *Owner: the numbers in the table, and how to tell today's
+   contributors their rank changed.*
+3. **Close the badge set and add mastery:** remove `RARE`, add the «متقن» and «إمام» steps. *Owner: confirm the drops
+   and the two titles.*
+4. **Visible credit** with the display name and the opt-out switch. *Owner: default on or off.*
+5. **Monthly thanks and honours** on the site and in the weekly email; the share line («من أعلى ٥٪») on profiles.
+6. **Contribution certificate** (shows rank and mastery). *Owner: the wording, and the project's name as signer.*
+7. **Roles:** second checker first, then adopt a work, then trusted source proposer. *Owner: the rank for each role.*
+8. **Partner-named goals,** when the first partner agrees. *Owner: which partners, and whether their goals go first.*
+9. Measure agent hours from real session times each month; the time badges and the certificate's hours switch to it.

@@ -1053,3 +1053,21 @@ test("the weekly email shows the rank with what the next rank needs, and last mo
   assert.match(m.text, /شكرهم ضاد في شهر فبراير ٢٠٣١/);
   assert.match(m.html, /thanks\.html\?m=2031-02/);
 });
+
+test("the ladder's agreement counts a parsing word by word, and a linked account's work never agrees", async () => {
+  const { agreementOf } = await import("../src/ladder.ts");
+  const w = (t: string, role: string, c?: string) => ({ w: t, t, role, case: c });
+  const line = (r2: string) => ({ lines: [{ n: 1, sadr: [w("قَالَ", "فعل ماض", "مبني"), w("زَيْدٌ", r2, "رفع"), w("فِي", "حرف جر"), w("ٱلدَّارِ", "اسم مجرور", "خفض")], ajuz: [] }] });
+  const t1 = "irab/agree-test/p1", t2 = "irab/agree-test/p2";
+  for (const t of [t1, t2]) db.prepare("INSERT INTO tasks (id, section, payload, price, status, data_version) VALUES (?, 'irab', '{}', 8, 'open', 't')").run(t);
+  const sub = (task: string, owner: string, r: any) => db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', ?, 'ACCEPTED', 'irab', '{}')").run(task, owner, JSON.stringify(r));
+  sub(t1, "agree-a", line("فاعل")); sub(t1, "agree-b", line("فاعل"));   // all four words the same
+  sub(t2, "agree-a", line("فاعل")); sub(t2, "agree-b", line("مبتدأ"));  // three of four
+  const [r] = await agreementOf(env, "agree-a", "[]");
+  assert.deepEqual(r, { section: "irab", checked: 2, agreed: 2 }, "1 + 0.75 of 2 items rounds to 2");
+  const [only] = await agreementOf(env, "agree-a", JSON.stringify(["agree-b"]));
+  assert.equal(only, undefined, "with the only other owner linked, nothing was checked by anyone else");
+  sub(t2, "agree-c", line("حال"));
+  const [c] = await agreementOf(env, "agree-c", "[]");
+  assert.deepEqual(c, { section: "irab", checked: 1, agreed: 1 }, "three of four words agree: 0.75 of one item rounds to 1");
+});

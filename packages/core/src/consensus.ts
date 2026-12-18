@@ -125,6 +125,34 @@ export function agreedByTwo(section: string, items: { owner: string; result: any
   return votes.size > 0 && [...votes.values()].every((c) => Math.max(...c.values()) >= 2);
 }
 
+/**
+ * How much of one owner's work another person gave the same, from 0 to 1: the share of its slots (a word of a parsing,
+ * a line of a vowelling and the meter) or, for other kinds, of its parts that at least one other person's latest
+ * result also has. `others` holds the other people's work only (not the owner's own or linked accounts'); each
+ * person's latest result counts once. Null when the work has no parts to compare (the caller falls back to whether
+ * the item closed).
+ */
+export function agreementShare(section: string, mine: { result: any; output: any }, others: { owner: string; result: any; output: any }[]): number | null {
+  const latest = new Map<string, { result: any; output: any }>();
+  for (const o of others) latest.set(o.owner, o);
+  if (!latest.size) return null;
+  if (AGREE_SECTIONS.has(section)) {
+    const s = slotsOf(section, mine.result);
+    if (s && s.size) {
+      const theirs = [...latest.values()].map((o) => slotsOf(section, o.result)).filter((x): x is Map<string, string> => !!x);
+      let same = 0;
+      for (const [k, v] of s) if (theirs.some((t) => t.get(k) === v)) same++;
+      return same / s.size;
+    }
+  }
+  const ps = new Set(partsOf(section, mine.result, mine.output));
+  if (!ps.size) return null;
+  const theirs = new Set([...latest.values()].flatMap((o) => partsOf(section, o.result, o.output)));
+  let same = 0;
+  for (const p of ps) if (theirs.has(p)) same++;
+  return same / ps.size;
+}
+
 /** What a part says, for a reader (the line's letters, the quotation's place, the piece's type…). */
 export function partLabel(section: string, key: string): string {
   if (section === "meter") return key.startsWith("meter:") ? "البحر" : `البيت ${key.split(":")[0]}`;

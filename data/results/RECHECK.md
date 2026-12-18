@@ -3,10 +3,10 @@
 Every accepted result on the site, checked again with today's checkers (meter-0.9.1, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
-- Results checked: 432
-- Still passing: 406
-- No longer passing: 26
-- Task not found in the repository: 1053
+- Results checked: 497
+- Still passing: 443
+- No longer passing: 54
+- Task not found in the repository: 2172
 
 | Submission | Task | Owner | Accepted by | Reason now |
 | --- | --- | --- | --- | --- |
@@ -36,3 +36,31 @@ Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker chan
 | 474 | `proverb/maydani/4105` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
 | 479 | `proverb/maydani/4092` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
 | 483 | `proverb/maydani/5005` | root-secyrity | proverb-0.1.0 | the pieces do not rebuild the entry exactly: keep every word, in order, and add none |
+| 1494 | `meter/0354Mutanabbi.Diwan.JK007610/p0002-c1` | tahaalrowaily | meter-0.9.0 | line 5: the letters of the second half differ from the source |
+| 1498 | `meter/0354Mutanabbi.Diwan.JK007610/p0013` | tahaalrowaily | meter-0.9.0 | line 1: the letters of the first half differ from the source |
+| 1500 | `meter/0354Mutanabbi.Diwan.JK007610/p0015` | tahaalrowaily | meter-0.9.0 | line 3: the letters of the first half differ from the source |
+| 1502 | `meter/0354Mutanabbi.Diwan.JK007610/p0027` | tahaalrowaily | meter-0.9.0 | line 1: the letters of the first half differ from the source |
+| 1503 | `meter/0354Mutanabbi.Diwan.JK007610/p0028` | tahaalrowaily | meter-0.9.0 | line 3: the letters of the second half differ from the source |
+| 1504 | `meter/0354Mutanabbi.Diwan.JK007610/p0029-c1` | tahaalrowaily | meter-0.9.0 | line 6: the letters of the second half differ from the source |
+| 1511 | `meter/0354Mutanabbi.Diwan.JK007610/p0052` | tahaalrowaily | meter-0.9.0 | line 9: the letters of the first half differ from the source |
+| 1512 | `meter/0354Mutanabbi.Diwan.JK007610/p0054-c1` | tahaalrowaily | meter-0.9.0 | line 2: the letters of the first half differ from the source |
+| 1513 | `meter/0354Mutanabbi.Diwan.JK007610/p0056` | tahaalrowaily | meter-0.9.0 | line 4: the letters of the second half differ from the source |
+| 1516 | `meter/0354Mutanabbi.Diwan.JK007610/p0063` | tahaalrowaily | meter-0.9.0 | line 4: the letters of the second half differ from the source |
+| 1525 | `meter/0354Mutanabbi.Diwan.JK007610/p0097` | tahaalrowaily | meter-0.9.0 | line 4: the letters of the first half differ from the source |
+| 1528 | `meter/0354Mutanabbi.Diwan.JK007610/p0106` | tahaalrowaily | meter-0.9.0 | line 4: the letters of the first half differ from the source |
+| 1532 | `meter/0354Mutanabbi.Diwan.JK007610/p0114` | tahaalrowaily | meter-0.9.0 | line 1: the letters of the first half differ from the source |
+| 1533 | `meter/0354Mutanabbi.Diwan.JK007610/p0116` | tahaalrowaily | meter-0.9.0 | line 7: the letters of the second half differ from the source |
+| 1542 | `meter/0354Mutanabbi.Diwan.JK007610/p0134-c1` | tahaalrowaily | meter-0.9.0 | line 2: the letters of the first half differ from the source |
+| 1543 | `meter/0354Mutanabbi.Diwan.JK007610/p0134-c3` | tahaalrowaily | meter-0.9.0 | line 22: the letters of the second half differ from the source |
+| 1546 | `meter/1290CabdGhaffarAkhras.Diwan.JK007640/p0352` | tahaalrowaily | meter-0.9.0 | line 1: the letters of the first half differ from the source |
+| 1554 | `meter/0001AbuTalibCabdManaf.Diwan.JK007501/p0068` | tahaalrowaily | meter-0.9.1 | line 2: the letters of the first half differ from the source |
+| 1555 | `meter/0001AbuTalibCabdManaf.Diwan.JK007501/p0072` | tahaalrowaily | meter-0.9.1 | line 1: the letters of the second half differ from the source |
+| 1556 | `meter/0001AbuTalibCabdManaf.Diwan.JK007501/p0074` | tahaalrowaily | meter-0.9.1 | line 2: the letters of the second half differ from the source |
+| 1557 | `meter/0001AbuTalibCabdManaf.Diwan.JK007501/p0076-c1` | tahaalrowaily | meter-0.9.1 | line 3: the letters of the second half differ from the source |
+| 1558 | `meter/0354Mutanabbi.Diwan.JK007610/p0012` | tahaalrowaily | meter-0.9.1 | line 3: the letters of the first half differ from the source |
+| 1559 | `meter/0354Mutanabbi.Diwan.JK007610/p0022` | tahaalrowaily | meter-0.9.1 | line 3: the letters of the first half differ from the source |
+| 1560 | `meter/0354Mutanabbi.Diwan.JK007610/p0045` | tahaalrowaily | meter-0.9.1 | line 5: the letters of the first half differ from the source |
+| 1562 | `meter/0354Mutanabbi.Diwan.JK007610/p0070-c1` | tahaalrowaily | meter-0.9.1 | line 10: the letters of the first half differ from the source |
+| 1563 | `meter/0354Mutanabbi.Diwan.JK007610/p0081-c2` | tahaalrowaily | meter-0.9.1 | line 12: the letters of the first half differ from the source |
+| 1564 | `meter/0354Mutanabbi.Diwan.JK007610/p0113` | tahaalrowaily | meter-0.9.1 | line 8: the letters of the first half differ from the source |
+| 1565 | `meter/0354Mutanabbi.Diwan.JK007610/p0123` | tahaalrowaily | meter-0.9.1 | line 5: the letters of the second half differ from the source |

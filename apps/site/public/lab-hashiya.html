@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تجربة: بطاقة لكل نوع | ضاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=12">
+<link rel="stylesheet" href="/ui.css?v=5">
+<link rel="stylesheet" href="/look.css?v=7">
+<link rel="stylesheet" href="/c.css?v=26">
+<style>
+/* «الحاشية» for each kind of content, from real accepted work (lab-hashiya.json). Not linked from the site, never deployed. */
+body{background:var(--paper)}
+.lab{max-width:1280px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px}
+.lab>h1{grid-column:1/-1;font-family:var(--f-head);margin:0;color:var(--ink)}
+.lab>p{grid-column:1/-1;margin:0;color:var(--ink-2)}
+.cell{background:var(--teal);border-radius:28px;padding:22px}
+.cell>.lbl{color:#F6F1E7;font-family:var(--f-head);margin:0 0 12px;display:flex;justify-content:space-between}
+.cell button{font:inherit;font-size:.85rem;background:none;border:1px solid #F6F1E766;color:#F6F1E7;border-radius:99px;padding:2px 12px;cursor:pointer}
+.cell .show{background:var(--sheet);color:var(--ink);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.28);border:0;min-height:480px}@media (max-width:520px){.cell .show{min-height:640px}}
+body.one .top,body.one .lab>h1,body.one .lab>p,body.one .cell>.lbl,body.one .m-tabbar,body.one nav{display:none!important}body.one .lab{padding:0;max-width:none;display:block}body.one .cell{border-radius:0;padding:28px;min-height:100vh}body.one *{transition:none!important;animation:none!important}
+body.reel .top,body.reel .lab>h1,body.reel .lab>p,body.reel .m-tabbar,body.reel nav{display:none!important}body.reel .lab{padding:0;max-width:none;display:block}body.reel .cell{border-radius:0;padding:28px;min-height:100vh}body.reel .cell>.lbl{display:none}
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="/nav.js?v=11"></script>
+<script src="/ui.js?v=18"></script>
+<script src="/look.js?v=10"></script>
+<script src="/tasks.js?v=7"></script>
+<script src="/hashiya.js?v=2"></script>
+<main class="lab" id="lab"><h1>لكل نوع من التراث شكله</h1><p>عمل حقيقي قبله البرنامج بعد الفحص، كما تعرضه الصفحة الرئيسية.</p></main>
+<script>
+(function(){
+  var KIND={meter:"بيت من ديوان",citation:"اقتباس في كتاب",dictionary:"مادة من معجم",bio:"ترجمة راوٍ",proverb:"مثل",scan:"صفحة من كتاب مطبوع مصوّر",isnad:"سند رواية"};
+  function ago(t){var m=Math.max(0,Math.round((Date.now()-Date.parse(String(t).replace(" ","T")+"Z"))/60000));return m<60?"قبل "+dhadCount(m,["دقيقة","دقيقتين","دقائق","دقيقة"]):m<1440?"قبل "+dhadCount(Math.round(m/60),["ساعة","ساعتين","ساعات","ساعة"]):"قبل "+dhadCount(Math.round(m/1440),["يوم","يومين","أيام","يوماً"]);}
+  Promise.all([fetch("/lab-hashiya.json").then(function(r){return r.json();}),window.dhadTaskNames||Promise.resolve()]).then(function(a){
+    var lab=document.getElementById("lab"),P=new URLSearchParams(location.search),only=P.get("k");
+    // ?reel: every kind in one card, as the home page rotates them; reelShow(n) shows the n-th.
+    if(P.get("reel")){document.body.classList.add("reel");var cs=a[0].items.map(function(it){return dhadHashiya.scene(it,{ago:ago});}).filter(Boolean);var cell=document.createElement("section");cell.className="cell";cell.innerHTML="<div class=\"show\"><div class=\"scenes\">"+cs.map(dhadHashiya.html).join("")+"</div></div>";lab.appendChild(cell);if(window.dhadLook)dhadLook(cell);var ss=cell.querySelectorAll(".scene");window.reelShow=function(n){[].forEach.call(ss,function(x,k){x.classList.toggle("on",k===n);});};window.reelCount=ss.length;return;}if(only){document.body.classList.add("one");document.documentElement.classList.add("still");}
+    a[0].items.forEach(function(it,k){
+      if(only&&it.section!==only)return;var c=dhadHashiya.scene(it,{ago:ago});if(!c)return;
+      var cell=document.createElement("section");cell.className="cell";cell.dataset.kind=it.section;
+      cell.innerHTML='<div class="lbl">'+(k+1)+'. '+KIND[it.section]+'<button type="button">أعد</button></div><div class="show"><div class="scenes">'+dhadHashiya.html(c)+'</div></div>';
+      lab.appendChild(cell);
+      var s=cell.querySelector(".scene");setTimeout(function(){s.classList.add("on");},200+k*150);
+      cell.querySelector("button").onclick=function(){s.classList.remove("on");void s.offsetWidth;setTimeout(function(){s.classList.add("on");},60);};
+      if(window.dhadLook)dhadLook(cell);
+    });
+  });
+})();
+</script>
+</body>
+</html>

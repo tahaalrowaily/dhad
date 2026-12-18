@@ -73,6 +73,10 @@
     out.push({ id: "eye", ic: "eye", name: "عين لا تخطئ", tier: sp.caught >= 50 && sp.caught === sp.hidden ? "gold" : "none", got: sp.caught >= 50 && sp.caught === sp.hidden, how: "وجد ٥٠ فحصاً خفياً كلها",
       prog: sp.caught >= 50 && sp.caught === sp.hidden ? null : { n: Math.min(sp.caught, 50), of: 50, label: "الفحوص الخفية: وجد " + ar(sp.caught) + " من " + ar(sp.hidden) } });
     if (o.accepted) out.push({ id: "first", ic: "sprout", name: "أول الغيث", tier: "bronze", got: true, how: "أول عمل مقبول" });
+    // «شريك الإنجاز»: given by the program for each shared target that finished with this owner's work in it.
+    var goals = o.goals || [];
+    if (goals.length) out.push({ id: "partner", ic: "target", name: "شريك الإنجاز", tier: "rare", got: true,
+      how: (goals.length === 1 ? "عمل في هدف اكتمل: " : "عمل في " + ar(goals.length) + " أهداف اكتملت: ") + goals.map(function (g) { return "«" + g.title + "»"; }).join("، ") });
     return out;
   }
   // A medallion: a ring in the tier's metal, the kind's sign in the middle, the name and how it was earned.

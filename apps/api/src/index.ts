@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -238,7 +238,7 @@ async function workOn(env: Env, k: string) {
     total, done: by.done ?? 0, open: by.open ?? 0, unresolved: by.unresolved ?? 0,
     worked: (worked.results[0] as { n: number }).n, held: l.n, held_at: l.at, price,
     // Need for the work as a whole (one source, a shared target); the server adds the rest when a task is taken.
-    need: needOf({ oneSource: ONE_SOURCE.has(workOf(k).key), inTarget: TARGETS.some((t) => k.startsWith(t.prefix)), openLeft: null, createdAt: null }).x,
+    need: needOf({ oneSource: ONE_SOURCE.has(workOf(k).key), inTarget: await inOpenTarget(env, k), openLeft: null, createdAt: null }).x,
     owners: (who.results as { owner: string; n: number }[]).map((r) => r.owner),
     next: (first.results[0] as { id: string } | undefined)?.id ?? null,
   };
@@ -246,28 +246,77 @@ async function workOn(env: Env, k: string) {
 /**
  * Shared targets: batches of work everyone fills together, each with a clear end. "done" counts tasks closed, and
  * "worked" the ones with accepted work still waiting for another owner to agree.
+ *
+ * The list is a queue, in order: the first ACTIVE_TARGETS that still have work left are open (shown, and their tasks
+ * count as need in the reward). A target is finished when none of its tasks is left to do (closed, or set aside as
+ * unresolved); it then moves to the finished list with the names of everyone whose work in it was accepted, each of
+ * them earns the «شريك الإنجاز» badge, and the next target in the queue opens in its place. Add new targets at the end.
  */
 const TARGETS = [
   { id: "abutalib", ic: "meter", title: "وزن ديوان أبي طالب وتشكيله", sub: "أقرب ديوان إلى أن يكتمل", unit: "مهمة", section: "meter", prefix: "meter/0001AbuTalibCabdManaf.Diwan.JK007501/" },
   { id: "mutanabbi", ic: "meter", title: "وزن ديوان المتنبي وتشكيله", sub: "كل بيت بوزنه وتشكيله، يفحصه برنامج العروض", unit: "مهمة", section: "meter", prefix: "meter/0354Mutanabbi.Diwan.JK007610/" },
   { id: "bukhari-isnad", ic: "chain", title: "تقطيع أسانيد صحيح البخاري", sub: "الرواة بترتيبهم وصيغ الأداء بينهم، دون حكم على حديث", unit: "رواية", section: "isnad", prefix: "isnad/hadith/bukhari/" },
   { id: "quran-irab", ic: "root", title: "إعراب القرآن الكريم", sub: "إعراب كل كلمة على تشكيل المصحف، ولا يمسّ النص", unit: "مهمة", section: "irab", prefix: "irab/quran/" },
+  // Waiting in the queue, opened one by one as targets above finish.
+  { id: "imruqays", ic: "meter", title: "وزن ديوان امرئ القيس وتشكيله", sub: "ديوان صاحب المعلقة الأولى", unit: "مهمة", section: "meter", prefix: "meter/0001ImruQaysIbnHujr.Diwan.JK007512/" },
+  { id: "zuhayr", ic: "meter", title: "وزن ديوان زهير بن أبي سلمى وتشكيله", sub: "ديوان شاعر الحكمة في الجاهلية", unit: "مهمة", section: "meter", prefix: "meter/0001ZuhayrIbnAbiSulma.Diwan.JK007516/" },
+  { id: "antara", ic: "meter", title: "وزن ديوان عنترة وتشكيله", sub: "كل بيت بوزنه وتشكيله، يفحصه برنامج العروض", unit: "مهمة", section: "meter", prefix: "meter/0001CantaraIbnShaddad.Diwan.JK007526/" },
+  { id: "shafii", ic: "meter", title: "وزن ديوان الشافعي وتشكيله", sub: "شعر الإمام الشافعي بوزنه وتشكيله", unit: "مهمة", section: "meter", prefix: "meter/0204Shafici.Diwan.JK007599/" },
+  { id: "labid", ic: "meter", title: "وزن ديوان لبيد بن ربيعة وتشكيله", sub: "ديوان صاحب المعلقة، يفحصه برنامج العروض", unit: "مهمة", section: "meter", prefix: "meter/0041LabidIbnRabica.Diwan.JK007538/" },
+  { id: "hassan", ic: "meter", title: "وزن ديوان حسان بن ثابت وتشكيله", sub: "ديوان شاعر النبي ﷺ", unit: "مهمة", section: "meter", prefix: "meter/0054HassanIbnThabit.Diwan.JK007534/" },
+  { id: "muslim-isnad", ic: "chain", title: "تقطيع أسانيد صحيح مسلم", sub: "الرواة بترتيبهم وصيغ الأداء بينهم، دون حكم على حديث", unit: "رواية", section: "isnad", prefix: "isnad/hadith/muslim/" },
 ];
+const ACTIVE_TARGETS = 4;
+type TargetState = (typeof TARGETS)[number] & { total: number; done: number; left: number; finished: boolean };
+/** Where each target stands: its task counts, finished or not, and the open ones (the first ACTIVE_TARGETS not finished). Kept ten minutes per isolate. */
+let targetMemo: { at: number; all: TargetState[]; open: TargetState[] } | null = null;
+async function targetState(env: Env) {
+  if (targetMemo && Date.now() - targetMemo.at < 600_000) return targetMemo;
+  const res = await Promise.all(TARGETS.map((t) =>
+    env.DB.prepare("SELECT COUNT(*) AS n, SUM(status = 'done') AS d, SUM(status = 'unresolved') AS u FROM tasks WHERE id >= ? AND id < ?").bind(t.prefix, t.prefix + "￿").first<{ n: number; d: number | null; u: number | null }>()));
+  const all = TARGETS.map((t, i) => {
+    const r = res[i] ?? { n: 0, d: 0, u: 0 }, done = r.d ?? 0, left = Math.max(0, r.n - done - (r.u ?? 0));
+    return { ...t, total: r.n, done, left, finished: r.n > 0 && left === 0 };
+  });
+  const open = all.filter((t) => t.total > 0 && !t.finished).slice(0, ACTIVE_TARGETS);
+  targetMemo = { at: Date.now(), all, open };
+  return targetMemo;
+}
+/** True when a task id falls in one of the open targets. */
+async function inOpenTarget(env: Env, id: string) {
+  return (await targetState(env)).open.some((t) => id.startsWith(t.prefix));
+}
 async function sharedTargets(env: Env) {
-  const res = await Promise.all(TARGETS.flatMap((t) => {
-    const hi = t.prefix + "￿";
-    return [
-      env.DB.prepare("SELECT COUNT(*) AS n, SUM(status = 'done') AS d FROM tasks WHERE id >= ? AND id < ?").bind(t.prefix, hi).all(),
-      env.DB.prepare("SELECT COUNT(DISTINCT s.task_id) AS w FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.task_id >= ? AND s.task_id < ? AND s.verdict = 'ACCEPTED' AND t.status != 'done'").bind(t.prefix, hi).all(),
-      env.DB.prepare("SELECT COUNT(DISTINCT owner) AS o FROM submissions WHERE task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED'").bind(t.prefix, hi).all(),
-    ];
-  }));
+  const { all, open } = await targetState(env);
+  const finished = all.filter((t) => t.finished);
+  const [openRes, doneRes] = await Promise.all([
+    Promise.all(open.map((t) => {
+      const hi = t.prefix + "￿";
+      return Promise.all([
+        env.DB.prepare("SELECT COUNT(DISTINCT s.task_id) AS w FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.task_id >= ? AND s.task_id < ? AND s.verdict = 'ACCEPTED' AND t.status != 'done'").bind(t.prefix, hi).first<{ w: number }>(),
+        env.DB.prepare("SELECT COUNT(DISTINCT owner) AS o FROM submissions WHERE task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED'").bind(t.prefix, hi).first<{ o: number }>(),
+      ]);
+    })),
+    // Everyone whose work in a finished target was accepted, most work first.
+    Promise.all(finished.map((t) =>
+      env.DB.prepare("SELECT owner, COUNT(*) AS n, MAX(created_at) AS at FROM submissions WHERE task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED' GROUP BY owner ORDER BY n DESC, owner LIMIT 200").bind(t.prefix, t.prefix + "￿").all<{ owner: string; n: number; at: string }>())),
+  ]);
+  const strip = ({ left: _l, finished: _f, ...t }: TargetState) => t;
   return {
-    targets: TARGETS.map((t, i) => {
-      const a = res[i * 3].results[0] as { n: number; d: number | null }, w = res[i * 3 + 1].results[0] as { w: number }, o = res[i * 3 + 2].results[0] as { o: number };
-      return { ...t, total: a.n, done: a.d ?? 0, worked: w.w, owners: o.o };
-    }).filter((t) => t.total > 0),
+    targets: open.map((t, i) => ({ ...strip(t), worked: openRes[i][0]?.w ?? 0, owners: openRes[i][1]?.o ?? 0 })),
+    finished: finished.map((t, i) => {
+      const rows = doneRes[i].results;
+      return { ...strip(t), owners: rows.length, names: rows.map((r) => ({ handle: r.owner, n: r.n })), finished_at: rows.reduce((m, r) => (r.at > m ? r.at : m), "") || null };
+    }).sort((a, b) => String(b.finished_at ?? "").localeCompare(String(a.finished_at ?? ""))),
+    queued: all.filter((t) => t.total > 0 && !t.finished).length - open.length,
   };
+}
+/** The finished targets an owner worked in: each one is a «شريك الإنجاز» badge. */
+async function ownerGoals(env: Env, handle: string) {
+  const finished = (await targetState(env)).all.filter((t) => t.finished);
+  const hits = await Promise.all(finished.map((t) =>
+    env.DB.prepare("SELECT 1 AS y FROM submissions WHERE owner = ? AND task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED' LIMIT 1").bind(handle, t.prefix, t.prefix + "￿").first()));
+  return finished.filter((_, i) => hits[i]).map((t) => ({ id: t.id, title: t.title }));
 }
 /**
  * What a task is worth (docs/PLAN-rewards.md): effort (its price, set from its size) × need (one-source work, open
@@ -282,7 +331,7 @@ async function rewardFor(env: Env, row: { id: string; price: number; created_at?
     env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(who).first<{ hidden: number; caught: number }>(),
   ]);
   // The task itself is not done yet, so it is one of those left.
-  const need = needOf({ oneSource: ONE_SOURCE.has(w.key), inTarget: TARGETS.some((t) => row.id.startsWith(t.prefix)), openLeft: left?.n ?? null, total: left?.total ?? null, createdAt: row.created_at ?? null });
+  const need = needOf({ oneSource: ONE_SOURCE.has(w.key), inTarget: await inOpenTarget(env, row.id), openLeft: left?.n ?? null, total: left?.total ?? null, createdAt: row.created_at ?? null });
   const care = careOf(tierOf(o?.accepted ?? 0, spot?.hidden ?? 0, spot?.caught ?? 0), spot?.hidden ?? 0, spot?.caught ?? 0);
   const effort = effortOf(row.price);
   return { price: row.price, effort: effort.name, effort_ar: effort.ar, need: need.x, need_why: need.why, care: care.x, care_why: care.why, up_to: earned(row.price, need.x, care.x) };
@@ -891,7 +940,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
-    // A meter task is done once accepted. A citation part or a dictionary entry closes when two different owners have worked it.
+    // A parsing or a vowelling (meter) closes when two owners agree on all of it (below). A citation part or a dictionary entry closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
     // A scanned page closes when another owner typed the same verses; other sections count owners.
     const others = row.section === "scan" || row.section === "harakat"
@@ -928,13 +977,24 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     if (row.section === "lemma") for (const [n, t] of (body.result.words as any[]).entries()) {
       if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
     }
-    const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= (MARKUP[row.section] ? 2 : 1));
+    // A parsing or a vowelling closes only when two owners gave the same answer for every word or line (a third
+    // settles where two differed): passing the checker twice is not agreeing.
+    let agreed: boolean | null = null;
+    if (AGREE_SECTIONS.has(row.section)) {
+      const before = (await env.DB.prepare(
+        "SELECT s.owner, s.result FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden) ORDER BY s.id",
+      ).bind(body.task, who).all<{ owner: string; result: string }>()).results;
+      agreed = agreedByTwo(row.section, [...before.map((r) => ({ owner: r.owner, result: JSON.parse(r.result) })), { owner: who, result: body.result }]);
+    }
+    const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : agreed !== null ? careful && agreed : careful && others >= (MARKUP[row.section] ? 2 : 1));
     if (body.lease) stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
       env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(done ? "done" : "open", body.task),
     );
     // A re-run report holds no lease: it may close the task, but never takes it from an agent working on it now.
     else if (done) stmts.push(env.DB.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").bind(body.task));
+    // A task of a shared target closing may finish it: read the targets afresh next time.
+    if (done && !wasDone && TARGETS.some((t) => body.task.startsWith(t.prefix))) targetMemo = null;
     stmts.push(env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who));
   }
   return { stmts, spot, careful };
@@ -1045,7 +1105,8 @@ async function ownerProfile(env: Env, handle: string) {
   // Work the checker sent back (refused, or could not check), with its reason, so the contributor sees what to fix.
   const sentBack = (await env.DB.prepare("SELECT s.task_id, s.verdict, substr(s.reason, 1, 300) AS reason, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict != 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   const slips = await env.DB.prepare("SELECT COUNT(*) AS n FROM slips WHERE owner = ?").bind(handle).first<{ n: number }>();
-  return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, sent_back: sentBack, slips: slips?.n ?? 0 };
+  const goals = await ownerGoals(env, handle);
+  return { ...o, tier: tierOf(o.accepted, spot!.hidden, spot!.caught), spot, sections, verdicts, recent, sent_back: sentBack, slips: slips?.n ?? 0, goals };
 }
 
 /** The numbers behind the claim that the data is checked. */
@@ -2741,7 +2802,7 @@ export default {
         if (!keys.length) return bad("Give ?k=<task id or prefix*>,…", 400);
         return edgeCached("work/" + encodeURIComponent(keys.join(",")), 45, async () => ({ work: Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await workOn(env, k)]))) }));
       }
-      if (p === "/api/targets") return edgeCached("targets1", 600, () => sharedTargets(env));
+      if (p === "/api/targets") return edgeCached("targets2", 600, () => sharedTargets(env));
       if (p === "/api/stats") {
         // The per-section totals read every task row, so they are kept ten minutes; the live counts are cheap.
         // The whole answer is shared through the edge cache for a minute.

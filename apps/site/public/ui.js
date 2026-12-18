@@ -583,9 +583,28 @@
       }).join("") + "</div>";
       $$("[data-copy]", el).forEach(function (b) { b.addEventListener("click", function () { copy(b.dataset.copy, "نُسخت التعليمات: مهام هذا الهدف لوكيلك"); }); });
       reveal(el);
+      if (opts.finished) drawFinished(opts.finished, d.finished || [], opts);
     }
     if (window.dhadGet) dhadGet("/api/targets", draw, function (e) { if (window.dhadError) dhadError(el, "تعذّر جلب الأهداف", null, e); });
   };
+  // ---- Finished targets stay on the site for good, each with the names of everyone whose work in it was accepted.
+  //   opts.brief: one line with the count and a link (the home page); otherwise the full list.
+  function drawFinished(el, fs, opts) {
+    if (opts.brief) {
+      el.innerHTML = fs.length ? '<p class="m-small fin-line">' + icon("check") + " " + (fs.length === 1 ? "اكتمل هدف: «" + esc(fs[0].title) + '». <a href="/contribute.html#done">من عملوا فيه</a>' : (fs.length === 2 ? "اكتمل هدفان" : "اكتمل " + count(fs.length, ["هدف", "هدفان", "أهداف", "هدفاً"])) + "، آخرها «" + esc(fs[0].title) + '». <a href="/contribute.html#done">من عملوا فيها</a>') + "</p>" : "";
+      return;
+    }
+    if (!fs.length) { el.innerHTML = '<p class="muted">لم يكتمل هدف بعد. حين يكتمل أول هدف يُكتب هنا، وتُكتب معه أسماء من عملوا فيه.</p>'; return; }
+    var day = function (at) { if (!at) return ""; var d = new Date(String(at).replace(" ", "T") + "Z"); return isNaN(d) ? "" : d.toLocaleDateString("ar-u-nu-arab", { year: "numeric", month: "long", day: "numeric" }); };
+    el.innerHTML = '<div class="fin-list">' + fs.map(function (t) {
+      var names = (t.names || []).map(function (p) { return '<a href="/community.html?u=' + encodeURIComponent(p.handle) + '" title="' + esc(ar(p.n) + " " + t.unit) + '">' + esc(p.handle) + "</a>"; }).join("، ");
+      return '<section class="fin"><span class="gi">' + icon("check") + '</span><div><b>' + esc(t.title) + "</b>" +
+        '<p class="m-small">' + ar(t.done) + " " + esc(t.unit) + " اتفق عليها وكيلان أو أكثر" + (day(t.finished_at) ? "، واكتمل في " + day(t.finished_at) : "") + ". " +
+        (t.owners ? "عمل فيه " + count(t.owners, ["مساهم واحد", "مساهمان", "مساهمين", "مساهماً"]) + "، ولكلٍّ منهم وسام «شريك الإنجاز»:" : "") + "</p>" +
+        (names ? '<p class="fin-names">' + names + "</p>" : "") + "</div></section>";
+    }).join("") + "</div>";
+    reveal(el);
+  }
 
   // ---- The page viewer: buttons, the wheel, a double click, drag and pinch; full screen; a small map when zoomed.
   window.dhadViewer = function (host, o) {

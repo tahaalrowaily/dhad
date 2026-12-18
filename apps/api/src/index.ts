@@ -818,7 +818,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.glosses.length) : 0 };
     }
     if (task.section === "irab") {
-      const v = checkIrab(task, result);
+      const v = checkIrab(task, result, { strict: true });
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
     if (task.section === "evidence") {

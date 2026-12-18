@@ -58,7 +58,7 @@ const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
 test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
   const v = checkIrab(alf, alfGood());
   assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
-  assert.equal((v as any).checker, "irab-0.3.0");
+  assert.equal((v as any).checker, "irab-0.4.0");
   const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
   assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
   assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);
@@ -112,4 +112,21 @@ test("i'rab: a participle or a masdar takes what its verb takes", () => {
   ok([["مَقْتُ", "مبتدأ", "رفع", "ضمة"], ["كُمْ", "مضاف إليه", "مبني خفض", undefined, 0]], ["أَنفُسَ", "مفعول به", "نصب", "فتحة", 0]);
   no(/a نائب فاعل depends on/, ["يَوْمٌ", "خبر", "رفع", "ضمة"], ["النَّاسُ", "نائب فاعل", "رفع", "ضمة", 0]);
   no(/a مفعول به depends on/, ["الْبَيْتُ", "مبتدأ", "رفع", "ضمة"], ["زَيْدًا", "مفعول به", "نصب", "فتحة", 0]);
+});
+
+test("i'rab: new work names a particle's meaning; a bare «حرف» is refused where the particle has a name, but old results stay valid", () => {
+  const bare = good();
+  (bare.lines[0].sadr[5] as any).parts[0].role = "حرف";
+  const strict = checkIrab(task, bare, { strict: true });
+  assert.equal(strict.verdict, "REJECTED");
+  assert.match((strict as any).reason, /حرف عطف/);
+  assert.match((strict as any).reason, /حرف استئناف/);
+  assert.equal(checkIrab(task, bare).verdict, "ACCEPTED", "a re-check of work accepted before keeps it");
+  assert.equal(checkIrab(task, good(), { strict: true }).verdict, "ACCEPTED");
+  const named = good();
+  (named.lines[0].sadr[5] as any).parts[0].role = "حرف استئناف";
+  assert.equal(checkIrab(task, named, { strict: true }).verdict, "ACCEPTED", (checkIrab(task, named, { strict: true }) as any).reason);
+  const wrong = good();
+  (wrong.lines[0].sadr[5] as any).parts[0].role = "حرف تحقيق";
+  assert.match((checkIrab(task, wrong, { strict: true }) as any).reason, /not one of the book's حرف تحقيق/);
 });

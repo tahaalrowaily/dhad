@@ -875,34 +875,27 @@ if (document.fonts) document.fonts.ready.then(kashidaFit);
    Sources arrive and tick, the outer ring fills with them; agents arrive, the inner ring fills; the seal is pressed.
    Every part has a fixed place, so nothing on the page moves while it plays. */
 var LS = [
-  { src: "ديوان المتنبي، القصيدة ٢٧١", kind: "البحر الطويل", href: "#poem", open: "افتح القصيدة", spec: [7, 7, 2, 2, "v"],
-    srcs: [["الواحدي", 1], ["اليازجي", 1], ["التبيان", 1], ["صادر", 1], ["الموسوعة", 1], ["OpenITI أ", 1], ["OpenITI ب", 1]],
-    ags: [["@tahaalrowaily", "شكّل ووزن", 1], ["@root-secyrity", "أكّد", 1]],
-    who: "في <b>٧ نسخ</b> من ديوانه تتفق حرفاً بحرف. وزنه وكيل، وأكّده ثانٍ لم يرَ عمله." },
+  { ws: 230, src: "ديوان المتنبي، القصيدة ٢٧١", kind: "البحر الطويل", href: "#poem", open: "افتح القصيدة", spec: [7, 7, 2, 2, "v"],
+    lead: "قوبل على سبع نسخ:", srcs: [["الواحدي", 1], ["اليازجي", 1], ["التبيان", 1], ["صادر", 1], ["الموسوعة", 1], ["نسختي OpenITI", 1]],
+    ags: [["قطّعه وشكّله", "@tahaalrowaily", 1], ["وأكّده", "@root-secyrity", 1]], tail: "ولم يرَ عمله." },
   { src: "سورة الفاتحة، الآية ٢", kind: "نص المصحف", href: "#sura", open: "افتح السورة", spec: [2, 2, 2, 2, "q"],
-    srcs: [["مصحف المدينة، حفص", 1], ["نص تنزيل", 1]],
-    ags: [["@AhmadXDev", "أعرب الكلمات", 1], ["@tahaalrowaily", "أكّد", 1]],
-    who: "النص من المصحف كما هو، لا يمسّه وكيل. وإعراب كلماته الأربع اتفق عليه وكيلان." },
-  { src: "صحيح البخاري، رقم ١", kind: "حديث", href: "#hadith", open: "افتح الرواية", spec: [2, 2, 2, 1, "v"],
-    srcs: [["الطبعة السلطانية", 1], ["OpenITI", 1]],
-    ags: [["@jadmadi", "قطّع السند", 1], ["", "ينتظر ثانياً", 0]],
-    who: "يتفق نصه مع الطبعة السلطانية حرفاً بحرف. قطّع سنده وكيل، وينتظر ثانياً يؤكده." },
-  { src: "مقاييس اللغة، لابن فارس", kind: "مادة ص ب ر", href: "#root", open: "افتح المادة", spec: [3, 2, 2, 2, "o"],
-    srcs: [["النسخة الأولى", 1], ["الثانية", 1], ["الثالثة", 2]],
-    ags: [["@AhmadXDev", "قسّم المادة", 1], ["@tahaalrowaily", "أكّد", 1]],
-    who: "في <b>٣ نسخ</b> من المعجم، تخالف إحداها في كلمة. قسّمه وكيلان على معانيه الثلاثة." },
-  { src: "الحيوان، للجاحظ", kind: "من كتب الأدب", href: "#part", open: "افتح الموضع", spec: [2, 1, 2, 1, "o"],
-    srcs: [["طبعة الحلبي", 1], ["OpenITI", 2]],
-    ags: [["@jadmadi", "علّم الاستعارة", 1], ["", "ينتظر ثانياً", 0]],
-    who: "في طبعتين تخالف إحداهما في كلمة. علّم وكيل ما فيه من بلاغة، وينتظر ثانياً." },
-  { src: "المختار من رسائل الصابي، ص ٢١٨", kind: "صفحة مصوّرة", href: "#scan", open: "افتح الصفحة", spec: [1, 1, 2, 2, "v"], scan: "في سالف الازمان وتلافوا الامر",
-    srcs: [["صورة الصفحة، طبعة ١٨٩٨", 1]],
-    ags: [["@tahaalrowaily", "القراءة الأولى", 1], ["@root-secyrity", "القراءة الثانية", 1]],
-    who: "قرأ وكيلان السطر من الصورة واتفقا حرفاً بحرف، فكُتب كما طُبع." },
-  { src: "تقريب التهذيب، الترجمة ٧٥٥٩", kind: "راوٍ", href: "#narrator", open: "افتح الترجمة", spec: [3, 3, 2, 2, "v"],
-    srcs: [["تقريب التهذيب", 1], ["تهذيب الكمال", 1], ["الكاشف", 1]],
-    ags: [["@jadmadi", "نقل البيانات", 1], ["@AhmadXDev", "أكّد", 1]],
-    who: "ترجمته في <b>٣ كتب</b>. نقل بياناتها وكيلان واتفقا، والحكم فيه قول ابن حجر كما هو." }
+    lead: "النص كما في:", srcs: [["مصحف المدينة، رواية حفص", 1], ["نص تنزيل", 1]],
+    ags: [["أعرب كلماته", "@AhmadXDev", 1], ["وأكّده", "@tahaalrowaily", 1]], tail: "ولا يمسّ وكيلٌ النص." },
+  { ws: 300, src: "صحيح البخاري، الحديث ١", kind: "كتاب بدء الوحي", href: "#hadith", open: "افتح الرواية", spec: [2, 2, 2, 1, "v"],
+    lead: "قوبل على:", srcs: [["الطبعة السلطانية", 1], ["نسخة OpenITI", 1]],
+    ags: [["قطّع سنده إلى ستة رواة", "@jadmadi", 1], ["وينتظر وكيلاً ثانياً يؤكده", "", 0]], tail: "" },
+  { src: "مقاييس اللغة، لابن فارس", kind: "الجزء الثالث", href: "#root", open: "افتح المادة", spec: [3, 2, 2, 2, "o"],
+    lead: "قوبل على ثلاث نسخ، تخالف إحداها في كلمة:", srcs: [["الأولى", 1], ["الثانية", 1], ["الثالثة", 2]],
+    ags: [["قسّمه على معانيه", "@AhmadXDev", 1], ["وأكّده", "@tahaalrowaily", 1]], tail: "" },
+  { src: "الحيوان، للجاحظ", kind: "الجزء الثالث", href: "#part", open: "افتح الموضع", spec: [2, 1, 2, 1, "o"],
+    lead: "قوبل على طبعتين، تخالف إحداهما في كلمة:", srcs: [["طبعة الحلبي", 1], ["نسخة OpenITI", 2]],
+    ags: [["علّم ما فيه من استعارة", "@jadmadi", 1], ["وينتظر ثانياً", "", 0]], tail: "" },
+  { src: "المختار من رسائل الصابي", kind: "طبعة بعبدا، ص ٢١٨", href: "#scan", open: "افتح الصفحة", spec: [1, 1, 2, 2, "v"], scan: "في سالف الازمان وتلافوا الامر",
+    lead: "كُتب السطر من:", srcs: [["صورة الصفحة", 1]],
+    ags: [["قرأه", "@tahaalrowaily", 1], ["وقرأه", "@root-secyrity", 1]], tail: "كلٌّ وحده، فاتفقا حرفاً بحرف." },
+  { ws: 420, src: "تقريب التهذيب، لابن حجر", kind: "الترجمة ٧٥٥٩", href: "#narrator", open: "افتح الترجمة", spec: [3, 3, 2, 2, "v"],
+    lead: "ترجمته في:", srcs: [["تقريب التهذيب", 1], ["تهذيب الكمال", 1], ["الكاشف", 1]],
+    ags: [["نقل بياناتها", "@jadmadi", 1], ["وأكّدها", "@AhmadXDev", 1]], tail: "والحكم فيه قول ابن حجر بنصه." }
 ];
 var lsI = 0, lsT = [], lsHold = false;
 function lsClear() { lsT.forEach(clearTimeout); lsT = []; }
@@ -917,23 +910,26 @@ function lsPlay(i) {
   var ty = $("#ls-typed"); if (ty) ty.textContent = d.scan && still ? d.scan : "";
   $("#ls-src").textContent = d.src; $("#ls-kind").textContent = d.kind;
   var o = $("#ls-open"); o.href = d.href; o.textContent = d.open;
-  var S = $("#ls-srcs"), A = $("#ls-ags"), who = $("#ls-who"), sl = $("#ls-seal");
-  S.innerHTML = d.srcs.map(function (s) { return '<span class="lc' + (s[1] === 2 ? " d" : "") + '">' + s[0] + "</span>"; }).join("");
-  A.innerHTML = d.ags.map(function (g) { return '<span class="lc ag' + (g[2] ? "" : " w") + '">' + (g[0] ? '<bdi dir="ltr">' + g[0] + "</bdi> " : "") + g[1] + "</span>"; }).join("");
-  var feet = $$("#ls-feet span");
+  var S = $("#ls-srcs"), A = $("#ls-ags"), who = $("#ls-ags"), sl = $("#ls-seal");
+  S.innerHTML = '<b class="lead">' + d.lead + "</b> " + d.srcs.map(function (s) { return '<span class="lc' + (s[1] === 2 ? " d" : "") + '">' + s[0] + "</span>"; }).join("، ") + ".";
+  A.innerHTML = d.ags.map(function (g) { return '<span class="lc ag' + (g[2] ? "" : " w") + '">' + g[0] + (g[1] ? ' <bdi dir="ltr">' + g[1] + "</bdi>" : "") + "</span>"; }).join("، ") + (d.tail ? "، " + d.tail : ".");
+  $("#ls-pg").textContent = ar(i + 1) + " من " + ar(LS.length);
+  var cur = $$(".ls-text", spec)[i], steps = $$("[data-st]", cur), nst = steps.reduce(function (m, x) { return Math.max(m, +x.dataset.st + 1); }, 0);
+  steps.forEach(function (x) { x.classList.toggle("on", !!still); });
+  var feet = [];
   var seal0 = function (s, a, g, st) { sl.innerHTML = seal([s, a, d.spec[2], g, st].join(","), 58); sl.firstElementChild && sl.firstElementChild.setAttribute("data-spec", d.spec.join(",")); };
-  if (still) { $$(".lc", spec).forEach(function (x) { x.classList.add("in"); }); seal0(d.spec[0], d.spec[1], d.spec[3], d.spec[4]); who.innerHTML = d.who; who.classList.add("in"); return; }
-  who.classList.remove("in"); who.innerHTML = d.who; bidiHandles(who); feet.forEach(function (f) { f.classList.remove("hit"); });
-  seal0(0, 0, 0, "w"); sl.classList.remove("stamp");
-  var t = 500, step = Math.max(160, Math.min(320, 1800 / d.srcs.length)), total = 500 + d.srcs.length * step + 350 + d.ags.length * 520 + 300;
+  if (still) { $$(".lc", spec).forEach(function (x) { x.classList.add("in"); }); seal0(d.spec[0], d.spec[1], d.spec[3], d.spec[4]); return; }
+  feet.forEach(function (f) { f.classList.remove("hit"); });
+  seal0(0, 0, 0, "w"); sl.classList.remove("stamp"); void sl.offsetWidth;
+  var ws = d.ws || 380, t = 450 + nst * ws + 250, step = Math.max(160, Math.min(320, 1800 / d.srcs.length)), total = t + d.srcs.length * step + 350 + d.ags.length * 520 + 300;
+  for (var k0 = 0; k0 < nst; k0++) (function (k) { lsAt(450 + k * ws, function () { steps.forEach(function (x) { if (+x.dataset.st === k) x.classList.add("on"); }); prog((450 + (k + 1) * ws) / total); }); })(k0);
   prog(0, 0);
-  if (d.scan) { d.scan.split("").forEach(function (ch, k) { lsAt(300 + k * 45, function () { ty.textContent = d.scan.slice(0, k + 1); }); }); }
+  if (d.scan) { t += d.scan.length * 45; total += d.scan.length * 45; d.scan.split("").forEach(function (ch, k) { lsAt(450 + k * 45, function () { ty.textContent = d.scan.slice(0, k + 1); }); }); }
   $$(".lc", S).forEach(function (x, k) { lsAt(t + k * step, function () { x.classList.add("in"); seal0(k + 1, Math.min(k + 1, d.spec[1]), 0, "w"); prog((t + (k + 1) * step) / total); }); });
-  if (i === 0) feet.forEach(function (f, k) { lsAt(t + k * 230, function () { feet.forEach(function (g) { g.classList.remove("hit"); }); f.classList.add("hit"); }); });
   t += d.srcs.length * step + 350;
   $$(".lc", A).forEach(function (x, k) { lsAt(t + k * 520, function () { x.classList.add("in"); seal0(d.spec[0], d.spec[1], Math.min(k + 1, d.spec[3]), "w"); prog((t + (k + 1) * 520) / total); }); });
   t += d.ags.length * 520 + 300;
-  lsAt(t, function () { seal0(d.spec[0], d.spec[1], d.spec[3], d.spec[4]); sl.classList.add("stamp"); who.classList.add("in"); prog(1, 200); feet.forEach(function (g) { g.classList.remove("hit"); }); if (feet[1] && i === 0) feet[1].classList.add("hit"); });
+  lsAt(t, function () { seal0(d.spec[0], d.spec[1], d.spec[3], d.spec[4]); sl.classList.add("stamp"); prog(1, 200); });
   lsAt(t + 3800, function () { if (lsHold || !$("#s-home").classList.contains("on")) { lsAt(1500, function () { lsPlay(lsI); }); return; } lsPlay((lsI + 1) % LS.length); });
 }
 document.addEventListener("click", function (e) { var b = e.target.closest("[data-ls]"); if (b) lsPlay(+b.dataset.ls); });

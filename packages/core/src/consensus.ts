@@ -52,6 +52,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return output?.plain ? ["plain"] : output?.lines ?? [];
     case "wd":
       return [`item:${output?.item ?? "none"}`];
+    case "author":
+      return output?.unknown ? ["unknown"] : [`died:${output?.died_ce}`, `free:${output?.free ? "yes" : "no"}`];
     case "titlepage": // the page's words, field for field, letters folded
       return (output?.links ?? []).map((l: any) => `${l.field}:${String(l.quote?.text ?? "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim()}`);
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books":
@@ -237,6 +239,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "takhrij": { const n = (output?.links ?? []).filter((l: any) => l.same).length; return n ? `وجدها عن الصحابي نفسه في ${counted(n, "كتاب واحد", "كتابين", "كتب", "كتاباً")}` : "قال إن ما وجده البرنامج عن صحابي آخر"; }
     case "harakat": return output?.plain ? "قال إن الصفحة مطبوعة بلا تشكيل" : `شكّل الصفحة (${counted(output?.marks ?? 0, "حركة واحدة", "حركتين", "حركات", "حركة")})`;
     case "wd": return output?.item ? `ربطه بمدخل ${output.label ?? output.item} في ويكي بيانات` : "قال إنه ليس أحداً ممن وجدهم البرنامج";
+    case "author": return output?.unknown ? "بحث عن المؤلف ولم يجد سنة وفاته" : `وجد أن ${output?.name ?? "المؤلف"} توفي سنة ${arNum(output?.died_ce)}، مع المصدر`;
     case "titlepage": return `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
     case "wit": { const ps = (output?.passages ?? []).filter((p: any) => p.line != null), other = ps.filter((p: any) => p.poet === "other").length; return `نقل ${counted(ps.length, "شاهداً واحداً", "شاهدين", "شواهد", "شاهداً")} بلفظ كتبها${other ? "، وفي بعضها نسبة إلى غير شاعره" : ""}`; }

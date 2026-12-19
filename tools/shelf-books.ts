@@ -241,7 +241,10 @@ async function main() {
         at: m.passages.map((p) => put({ paras: p.paras, kinds: p.kinds, ...(p.pics ? { pics: p.pics } : {}) })), words: m.passages.map((p) => p.words),
         chapters: m.chapters, names: put({ names: m.names, opening: m.passages.slice(0, 3).flatMap((p) => p.paras) }),
       };
-      const meta = { ...(b.ar ? { ar: b.ar } : {}), source: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${b.n}`, ...(b.year ? { year: b.year } : {}), ...(b.people?.length ? { people: b.people } : {}) };
+      // The cover or title page of an old edition, kept by hand: apps/site/public/pics/pg-<n>/cover.jpg. Not the one
+      // Project Gutenberg's program draws for a book that has none: the page draws its own card for those.
+      const cf = `apps/site/public/pics/pg-${b.n}/cover.jpg`, cs = existsSync(cf) ? sizeOf(readFileSync(cf)) : null;
+      const meta = { ...(b.ar ? { ar: b.ar } : {}), ...(cs ? { cover: [cs.w, cs.h] } : {}), source: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${b.n}`, ...(b.year ? { year: b.year } : {}), ...(b.people?.length ? { people: b.people } : {}) };
       rows.push(`INSERT OR IGNORE INTO shelf (id, kind, title, author, lang, subject, meta, idx, passages, words, goal, rnd) VALUES (${[`pg-${b.n}`, "translated", b.title, b.author, b.lang, b.subject, JSON.stringify(meta), put(idx), m.passages.length, m.words, b.goal ? 1 : 0, place(b.n)].map(sql).join(", ")});`);
       console.log(`pg-${b.n} ${b.title}: ${m.words} words, ${m.passages.length} passages, ${m.chapters.length} chapters, ${m.names.length} names, ${pics} pictures`);
     }

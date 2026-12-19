@@ -185,7 +185,7 @@ export async function shelfLeft(env: ShelfEnv, taskId: string): Promise<{ n: num
 
 const LIST = 60;
 /** Until an agent fixes the names, a book goes by the Arabic title its list gives it (meta.ar). */
-const card = (b: Book) => ({ id: b.id, title: b.title, title_ar: b.title_ar ?? JSON.parse(b.meta).ar?.[0] ?? null, author: b.author, author_ar: b.author_ar ?? JSON.parse(b.meta).ar?.[1] ?? null, lang: b.lang, subject: b.subject, year: JSON.parse(b.meta).year ?? null, passages: b.passages, words: b.words, translated: b.translated, checked: b.checked });
+const card = (b: Book) => ({ id: b.id, title: b.title, title_ar: b.title_ar ?? JSON.parse(b.meta).ar?.[0] ?? null, author: b.author, author_ar: b.author_ar ?? JSON.parse(b.meta).ar?.[1] ?? null, lang: b.lang, subject: b.subject, year: JSON.parse(b.meta).year ?? null, cover: JSON.parse(b.meta).cover ?? null, passages: b.passages, words: b.words, translated: b.translated, checked: b.checked });
 /** The shelves with their counts, and one page of books: those furthest along first. */
 export async function shelfList(env: ShelfEnv, url: URL) {
   const subject = url.searchParams.get("subject"), lang = url.searchParams.get("lang"), q = (url.searchParams.get("q") ?? "").trim().slice(0, 60), page = Math.max(0, Math.min(2000, Number(url.searchParams.get("page") ?? 0) || 0));

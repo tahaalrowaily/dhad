@@ -20,10 +20,14 @@
   function leaves(state) { return '<svg class="leaves ' + state + '" viewBox="0 0 24 18" width="24" height="18" aria-hidden="true"><path class="r" d="M12.8 3.2C15 1.6 18.6 1.2 22 2v13c-3.4-.8-7-.4-9.2 1.2z"/><path class="l" d="M11.2 3.2C9 1.6 5.4 1.2 2 2v13c3.4-.8 7-.4 9.2 1.2z"/></svg>'; }
 
   /* ================= the covers ================= */
+  // The old edition's own cover or title page where one is kept, else a card in the same shape with the original title.
+  var photo = function (b, cls) { return '<img class="' + cls + '" src="/pics/' + esc(b.id) + '/cover.jpg" width="' + b.cover[0] + '" height="' + b.cover[1] + '" alt="" loading="lazy" decoding="async">'; };
   function cover(b) {
-    var s = sub(b.subject), t = b.title_ar || b.title, pT = b.passages ? b.translated / b.passages * 100 : 0, pC = b.passages ? b.checked / b.passages * 100 : 0;
-    var long = t.length > 46 ? " xs" : t.length > 26 ? " sm" : "";
-    return '<a class="cover v-' + esc(b.subject) + '" style="--c:var(--' + s[1] + ')" href="/translated.html?id=' + esc(b.id) + '"><span class="cv"><b class="ct' + long + '"' + (b.title_ar ? "" : ' dir="ltr" lang="' + esc(b.lang) + '"') + ">" + esc(t) + '</b><span class="ca"' + (b.author_ar ? "" : ' dir="ltr"') + ">" + esc(name(b)) + "</span></span>" +
+    var s = sub(b.subject), pT = b.passages ? b.translated / b.passages * 100 : 0, pC = b.passages ? b.checked / b.passages * 100 : 0;
+    var long = b.title.length > 46 ? " xs" : b.title.length > 26 ? " sm" : "";
+    return '<a class="cover" style="--c:var(--' + s[1] + ')" href="/translated.html?id=' + esc(b.id) + '">' +
+      (b.cover ? '<span class="cv has">' + photo(b, "") + "</span>" : '<span class="cv" dir="ltr" lang="' + esc(b.lang) + '" aria-hidden="true"><b class="ct' + long + '">' + esc(b.title) + '</b><span class="ca">' + esc(String(b.author).replace(/\s*\([^)]*\)/g, "")) + "</span></span>") +
+      '<b class="cn"' + (b.title_ar ? "" : ' dir="ltr" lang="' + esc(b.lang) + '"') + ">" + esc(b.title_ar || b.title) + '</b><span class="cw"' + (b.author_ar ? "" : ' dir="ltr"') + ">" + esc(name(b)) + "</span>" +
       '<span class="cf"><span>' + esc(lang(b.lang)) + "</span>" + (b.translated ? '<span class="cp" role="img" aria-label="تُرجم ' + fmt(b.translated) + " من " + fmt(b.passages) + '"><i style="width:' + pT + '%"></i><i class="k" style="width:' + pC + '%"></i></span>' : "<span>" + LK.count(b.passages, PSG) + "</span>") + "</span></a>";
   }
   function list() {
@@ -113,7 +117,7 @@
       var by = [esc(name(d)), d.year ? ar(d.year) : ""].filter(Boolean).join("، ");
       var names = d.terms && d.terms.list || [], shown = names.filter(function (t) { return d.data.some(function (p) { return p.paras.join(" ").indexOf(t.src) >= 0; }); });
       var both = !some || (mode ? mode !== "ar" : innerWidth > 1000); // a phone opens on the Arabic alone: a press shows a paragraph's original
-      view.innerHTML = '<header class="bk" style="--c:var(--' + s[1] + ')"><div class="bk-t"><h1' + (d.title_ar ? "" : ' dir="ltr" lang="' + esc(d.lang) + '"') + ">" + esc(title) + '</h1><p class="by">' + by + "</p>" +
+      view.innerHTML = '<header class="bk' + (d.cover ? " has" : "") + '" style="--c:var(--' + s[1] + ')">' + (d.cover ? photo(d, "bk-c") : "") + '<div class="bk-t"><h1' + (d.title_ar ? "" : ' dir="ltr" lang="' + esc(d.lang) + '"') + ">" + esc(title) + '</h1><p class="by">' + by + "</p>" +
           (d.title_ar ? '<p class="ot" dir="ltr" lang="' + esc(d.lang) + '">' + esc(d.title) + "</p>" : "") + '</div><div class="bk-s"><span class="tag ai">' + LABEL + '</span><a class="tag" href="' + esc(d.meta.url) + '" rel="noopener">الأصل بـ' + esc(lang(d.lang)) + "</a></div></header>" +
         '<div class="strip" role="group" aria-label="مقاطع الكتاب">' + cells + "</div>" +
         '<div class="lensbar">' + (some ? '<div class="seg" role="group" aria-label="طريقة العرض"><button type="button" data-mode="both" aria-pressed="' + both + '">مع الأصل</button><button type="button" data-mode="ar" aria-pressed="' + !both + '">العربية وحدها</button></div>' : "") +

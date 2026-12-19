@@ -2,7 +2,7 @@
 const CITE = {
   poem: i => `«${D.poem.lines[i][0]} … ${D.poem.lines[i][1]}» المتنبي، ديوان المتنبي، القصيدة ١٢٣، البيت ${num(i + 1)}`,
   quran: i => `﴿${D.quran[i].t}﴾ [الفاتحة: ${num(i + 1)}]`,
-  prose: i => `«${D.prose.paras[i].filter(x => typeof x === "string").join(" ")}» الجاحظ، البخلاء`,
+  prose: i => `"${D.prose.paras[i].filter(x => typeof x === "string").join(" ")}" الجاحظ، البخلاء`,
 };
 /* the printed page: line places are parts of a hundred of the picture's height */
 const SCAN = [[7.6, "h", "شعر الحارث بن حلزة اليشكري"], [12, "v", "وبيت شراحيل من وائل", "مكان الثريا من الأنجم"], [16.1, "c", "انقضى شعر الحارث بن حلزة والحمد لله وحده"], [22.6, "c", "العدد ١١"],
@@ -13,7 +13,7 @@ const SCAN = [[7.6, "h", "شعر الحارث بن حلزة اليشكري"], [1
 const PH = 2566 / 1624; // height of the page to its width
 /* a strip cut from the picture: x from the left edge and w, both parts of the page's width */
 const cut = (y, x, w, h = 4.6, alt = "السطر في الصورة") => `<span class="cut" role="img" aria-label="${alt}" style="aspect-ratio:${(w / (h / 100 * PH)).toFixed(3)}"><img src="${D.pics.scan}" alt="" style="width:${(100 / w).toFixed(2)}%;left:${(-x / w * 100).toFixed(2)}%;transform:translateY(${-(y - h / 2)}%)"></span>`;
-const CHECKS = [[12.2, "مكان الثريا من الانجم", .09, .38], [66.5, "ولا قطن ولا اهل الجبون", .14, .34], [36.2, "تلقى المعاذير ان لم تنفع العذر", .085, .395], [79.4, "مساكى لا يشوب لهم زعيم", .09, .41], [40.4, "وفى التجارب تحكيم ومعتبر", .085, .395]];
+const CHECKS = [[12.2, "مكان الثريا من الانجم", .09, .38, 4.1], [66.5, "ولا قطن ولا اهل الجبون", .14, .34], [36.2, "تلقى المعاذير ان لم تنفع العذر", .085, .395], [79.4, "مساكى لا يشوب لهم زعيم", .09, .41], [40.4, "وفى التجارب تحكيم ومعتبر", .085, .395]];
 
 const T = {
   poem(o = {}) { const L = D.poem.lines.slice(0, o.n || 99); return `<ol class="pm">${L.map((l, i) => `<li class="by" data-u="poem:${i}"><button class="by-n" data-open="poem:${i}" aria-label="ما وراء البيت ${num(i + 1)}">${num(i + 1)}</button><div class="hs s">${l[0]}</div><div class="hs j">${l[1]}</div></li>`).join("")}</ol>`; },
@@ -63,7 +63,7 @@ function collate() {
   return `<table class="col"><tbody>${W.map(([s, w], r) => `<tr style="--r:${r}"><th scope="row">${s}</th>${w.map((x, c) => `<td class="${c === 1 ? (r ? "good" : "odd") : ""}" style="--c:${c}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 /* one line to check: picture above, typed text below */
-function checkCard(i, extra = "") { const c = CHECKS[i % CHECKS.length]; return `<div class="chk" data-chk="${i % CHECKS.length}"><p class="chk-q">هل المكتوب مثل المطبوع؟</p>${cut(c[0], c[2], c[3], 4.9)}<p class="chk-t">${c[1]}</p><div class="chk-b"><button class="btn yes" data-ans="1">${I.ok}<span>مثله</span></button><button class="btn no" data-ans="0">${I.x}<span>فيه خطأ</span></button></div>${extra}</div>`; }
+function checkCard(i, extra = "") { const c = CHECKS[i % CHECKS.length]; return `<div class="chk" data-chk="${i % CHECKS.length}"><p class="chk-q">هل المكتوب مثل المطبوع؟</p>${cut(c[0], c[2], c[3], c[4] || 4.9)}<p class="chk-t">${c[1]}</p><div class="chk-b"><button class="btn yes" data-ans="1">${I.ok}<span>مثله</span></button><button class="btn no" data-ans="0">${I.x}<span>فيه خطأ</span></button></div>${extra}</div>`; }
 const CMD = "اقرأ https://dhadproject.org/join.txt واتبع خطواته: اسألني كم مهمة أريد، ثم أنجزها.";
 /* a work from the catalogue: no dead end, whatever was touched */
 function workCard(r) {
@@ -75,7 +75,7 @@ const CLOTH = ["#1f4e63", "#1d5a44", "#7a3f1d", "#7b2436", "#8a5a12", "#3c3f7a",
 /* a cover drawn by kind: verse columns, title page, letters, chain */
 function coverOf(r) {
   const k = KINDS[r[3]], real = D.pics.covers.find(c => r[0].startsWith(c[0]) || (c[1] === r[1] && c[0] === r[0])), h = r[4] < 0 ? 7 : r[4];
-  if (real) return `<span class="cv"><img src="${real[2]}" alt="" loading="lazy"></span>`;
+  if (real) return `<span class="cv"><img src="${real[2]}" alt=""></span>`;
   const t = esc(r[0].length > 46 ? r[0].slice(0, 44).replace(/\s\S*$/, "") + "…" : r[0]);
   return `<span class="cv mk ${k}" style="--cl:${CLOTH[h]}" aria-hidden="true"><b>${t}</b><i>${esc(String(r[1]).split("،")[0].slice(0, 22))}</i></span>`;
 }

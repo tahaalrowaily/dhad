@@ -33,8 +33,8 @@ const DATA = {
 const words = J("words.json"); DATA.words = words;
 // four books that wait for a translator stand with the rest, in the century their writers died in
 cat.K.push("tr"); for (const [t, a, d, h, n, y] of [["حكاية الأرنب بيتر", "بياتريكس بوتر", 1362, 4, 2, 1902], ["التاريخ المبكر للطائرة", "أورفيل وويلبر رايت", 1367, 8, 14, 1920], ["اكتشاف الراديوم", "ماري كوري", 1353, 8, 6, 1921], ["الراكبون إلى البحر", "جون سينغ", 1327, 4, 9, 1904]]) cat.rows.push([t, a, d, cat.K.length - 1, h, n, y]);
-const css = ["base.css", "index.css", "a.css", "b.css", "c.css"].map(R).join("\n"), js = ["app.js", "types.js", "index.js", "a.js", "b.js", "c.js", "start.js"].map(R).join("\n");
-const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ضاد، ثلاثة اتجاهات للتصميم</title><style>${R("content/fonts.css")}</style><style>${css}</style></head><body><div id="proto"></div><div id="app"></div><script>window.DATA=${JSON.stringify(DATA).replace(/</g, "\\u003c")}</script><script>${js}</script></body></html>`;
+const css = ["base.css", "site.css", "loop.css", "looks.css"].map(R).join("\n"), js = ["app.js", "types.js", "site.js", "loop.js", "pages.js", "looks.js", "start.js"].map(R).join("\n");
+const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ضاد، ثلاثة تصاميم</title><style>${R("content/fonts.css")}</style><style>${css}</style></head><body><div id="proto"></div><div id="app"></div><script>window.DATA=${JSON.stringify(DATA).replace(/</g, "\\u003c")}</script><script>${js}</script></body></html>`;
 fs.mkdirSync(path.join(here, "out"), { recursive: true });
 fs.writeFileSync(path.join(here, "out/dhad-three-directions.html"), html);
 console.log("KB", Math.round(html.length / 1024), "| paras", paras.length, JSON.stringify(paras).slice(0, 700), "|", JSON.stringify(DATA.hadith.men.map(m => m[0] + " " + m[2])), DATA.hadith.ch);

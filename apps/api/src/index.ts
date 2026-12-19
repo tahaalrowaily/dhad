@@ -1673,7 +1673,7 @@ async function quranSura(env: Env, sura: number) {
   // verse by its place, never as the agent wrote it: the agent's work is the parsing and the gloss only.
   const { work } = await layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id, g.lemma.id, g.names.id]));
   const latest = (id: string) => [...(work.get(id)?.values() ?? [])].reduce((a: any, b) => (!a || b.at > a.at ? b : a), null);
-  const byN = new Map(verses.map((v) => [v.n, { ...v, words: v.text.split(/\s+/).filter(Boolean) } as any]));
+  const byN = new Map(verses.map((v) => [v.n, { ...v, words: v.text.split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)) } as any])); // a pause mark that stands alone is not a word: the checkers do not count it
   const role = (t: any) => `${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`;
   for (const g of groups) {
     const ir = latest(g.irab.id), gl = latest(g.gloss.id);
@@ -1698,12 +1698,14 @@ async function quranSura(env: Env, sura: number) {
       let k = 0;
       for (const n of g.lines) {
         const v = byN.get(n); if (!v) continue;
-        v.roots = v.words.map(() => {
+        // The roots' tasks number every token of the verse, the pause marks with the words; only the words are given back.
+        v.roots = v.text.split(/\s+/).filter(Boolean).flatMap((token: string) => {
           const votes = new Map<string, number>();
           for (const t of tags) { const w = t[k], r = w?.root && (w.kind === "verb" || w.kind === "noun") ? morphFold(w.root) : ""; if (r) votes.set(r, (votes.get(r) ?? 0) + 1); }
           k++;
+          if (!/[ء-يٱ]/.test(token)) return [];
           const best = [...votes].sort((a, b) => b[1] - a[1])[0];
-          return best ? { r: best[0], owners: best[1] } : null;
+          return [best ? { r: best[0], owners: best[1] } : null];
         });
       }
     }

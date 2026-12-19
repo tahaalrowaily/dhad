@@ -1,0 +1,13 @@
+/* ---------- what the live site needs beyond the prototype: parts shown and hidden in place, and links that were buttons ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+[hidden]{display:none!important}
+a.by-n,a.ay-n{text-decoration:none}
+.ck.pic.gone{background:var(--soft)}.ck.pic.gone img{visibility:hidden}
+.lc{color:var(--mute);font-size:.88em}
+[aria-busy=true]{opacity:.6}
+.wait{color:var(--mute)}
+span.fc-i{position:relative;overflow:hidden;background:var(--c,var(--soft));color:#fff;font-weight:600;font-size:calc(var(--fs,60px)*.42);border:0;width:var(--fs)!important;height:var(--fs)!important}
+span.fc-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nx span.fc-i{background:none;color:var(--ink);border:1.5px dashed var(--line2)}

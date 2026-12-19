@@ -1,0 +1,28 @@
+// The name of a piece of work, and the page where its result is read, from the task's id alone.
+import { num } from "./kit.js";
+import { COL } from "./works.js";
+
+const DO = { meter: "تشكيل", irab: "إعراب", gloss: "شرح كلمات", names: "أعلام", rhetoric: "بلاغة", purpose: "غرض", lemma: "جذور كلمات", citation: "مصادر الاقتباسات في", structure: "أبواب", saj: "سجع", verse: "ضبط أبيات في", isnad: "رواة", said: "كلام النبي ﷺ في", occasion: "مناسبة", sharh: "شرح", wit: "من استشهد بأبيات", lost: "أبيات منسوبة إلى صاحب", difev: "اختلاف الطبعات في", nihaya: "غريب", takhrij: "مواضع", quotedby: "من نقل عن", record: "بيانات طبعة", place: "مقابلة طبعات", dict: "تقسيم مادة", dictionary: "تقسيم مادة", evidence: "شواهد مادة", morph: "صرف مادة", sense: "معاني مادة", first: "أقدم استعمال لكلمات مادة", wd: "ربط أعلام" };
+const TR = { translate: "ترجمة", compare: "مراجعة ترجمة", mend: "تصحيح ترجمة", terms: "أسماء" };
+const n0 = (s, re) => Number((re.exec(s ?? "") ?? [])[1] ?? 0);
+
+/** C: the catalogue. Returns [text, address or ""]. */
+export function taskName(C, id, root) {
+  const p = String(id).split("/"), k = p[0], b = p[1] ?? "", it = p[2] ?? "", w = DO[k] ?? "عمل على";
+  if (TR[k]) { const n = n0(it, /^p0*(\d+)/); return [n ? `${TR[k]} مقطع من كتاب` : `${TR[k]} كتاب يُترجم`, `/translations/${b}${n ? "/" + n : ""}`]; }
+  if (b === "quran") {
+    const s = n0(it, /^s0*(\d+)/), a = n0(it, /a0*(\d+)/) || n0(p[3], /^v?0*(\d+)/), name = C.suras[s - 1]?.[0];
+    return name ? [`${k === "books" ? "كتب الإعراب في" : w} سورة ${name}${a ? "، الآية " + num(a) : ""}`, `/quran/${s}${a ? "/" + a : ""}`] : [w + " القرآن الكريم", "/quran"];
+  }
+  if (b === "hadith") { const c = p[2], n = p[3] ?? ""; return [`${w} الحديث ${num(n.split("-")[0])} في ${COL[c] ?? "كتب الحديث"}`, `/hadith/${c}/${n}`]; }
+  if (k === "bio" || k === "across" || (k === "wd" && b === "taqrib")) { const n = Number(p[2] ?? p[1]); return ["ترجمة راوٍ في تقريب التهذيب", n ? "/narrators/" + n : "/narrators"]; }
+  if (k === "proverb" || k === "pacross") return ["شرح مثل من " + (b === "askari" ? "جمهرة الأمثال" : "مجمع الأمثال"), `/proverbs/${b}/${Number(it) || ""}`];
+  if (k === "spell") return ["كلمات للمدقق الإملائي", "/use#apps"];
+  if (k === "oss") return ["إصلاح العربية في برنامج مفتوح", "/use#apps"];
+  if (k === "scan" || k === "titlepage") { const x = C.byId.get(b), n = n0(it, /^n0*(\d+)/); return [`${k === "scan" ? "كتابة صفحة من" : "صفحة عنوان"} ${x ? "«" + x.title + "»" : "كتاب مصوَّر"}`, `/scans/${encodeURIComponent(b)}${n ? "/" + n : ""}`]; }
+  const part = n0(it, /^part0*(\d+)/), poem = n0(it, /^p0*(\d+)/), entry = /^e\d+/.exec(it)?.[0];
+  if (part) { const x = C.byId.get("citation/" + b); return [`${w} «${x?.title ?? "كتاب"}»، الجزء ${num(part)}`, x ? `/books/${x.slug}/${part}` : ""]; }
+  if (entry) { const x = C.byId.get(b); return [`${w}${root ? " «" + root + "»" : ""} من ${x?.title ?? "معجم"}`, x ? `/dictionaries/${x.slug}/${entry}` : ""]; }
+  if (poem) { const x = C.byId.get(b); return [`${w} قصيدة من ${x ? x.title : "ديوان"}`, x ? `/poetry/${x.slug}/${poem}` : ""]; }
+  const x = C.byId.get(b) ?? C.byId.get("citation/" + b); return [x ? `${w} «${x.title}»` : w + " نص", ""];
+}

@@ -1,0 +1,37 @@
+// Asking the API. A busy database answers 503 for a moment: ask again before giving up.
+import { HOST } from "./kit.js";
+
+export class Missing extends Error {}
+export class Busy extends Error {}
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+/** env.ip: the reader's address, so the API's limit on heavy questions counts each reader alone and not the whole site as one.
+ * The answer of an API address, or null when there is no such thing. */
+export async function api(env, path) {
+  for (let i = 0; ; i++) {
+    let r = null;
+    try { r = await env.API.fetch(new Request(HOST + path, { headers: { accept: "application/json", ...(env.ip ? { "cf-connecting-ip": env.ip } : {}) } })); } catch (e) { if (i >= 3) throw new Busy(path); }
+    if (r?.ok) { const d = await r.json(); return d?.error ? null : d; }
+    if (r && (r.status === 404 || r.status === 400)) return null;
+    if (i >= 3) throw new Busy(path + " " + (r?.status ?? ""));
+    await wait(250 * (i + 1));
+  }
+}
+/** The same, but a page can do without it: numbers beside a text, never the text itself. */
+export const maybe = (env, path) => api(env, path).catch(() => null);
+
+const kept = new Map();
+/** Numbers and lists many pages show, kept for a few minutes; the old answer stands in while the API is busy. */
+export async function often(env, path, ms = 300e3) {
+  const k = kept.get(path), now = Date.now(); if (k && now - k.at < ms) return k.d;
+  try { const d = await api(env, path); kept.set(path, { at: now, d }); return d; } catch (e) { if (k) return k.d; return null; }
+}
+export const enc = (id) => id.split("/").map(encodeURIComponent).join("/");
+/** Links an agent confirmed between this unit and a passage of another book, of one kind. */
+export const links = async (env, task) => (await maybe(env, "/api/links?task=" + encodeURIComponent(task)))?.links ?? [];
+/** How many tasks of each kind wait, and how many are done. */
+export async function waiting(env) {
+  const s = await often(env, "/api/stats"), open = {}, done = {};
+  for (const t of s?.tasks ?? []) { if (t.status === "done") done[t.section] = (done[t.section] ?? 0) + t.n; else open[t.section] = (open[t.section] ?? 0) + t.n; }
+  return { open, done, stats: s };
+}

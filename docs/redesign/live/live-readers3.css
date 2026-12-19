@@ -70,7 +70,7 @@ a.r3-s:hover b{color:var(--rubric)}
 .r3-avs .av+.av{margin-inline-start:-8px}
 .r3-wlfoot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--rule-2);padding-top:14px}
 .r3-wlfoot>a{margin-inline-start:auto}
-#work{scroll-margin-top:90px}
+main #work{scroll-margin-top:90px}
 
 /* verses inside prose: two halves side by side; tatweel is drawn by CSS only, never part of the text */
 .vrow{position:relative;display:grid;grid-template-columns:var(--hw,max-content) var(--hw,max-content);column-gap:1.8em;justify-content:center;align-items:baseline;text-align:start;text-indent:0!important}
@@ -320,3 +320,10 @@ body:not(.L-verse) .r3-vf,body.readmode .r3-vf{display:none}
   .pg-scan .tline .tx.vv{grid-template-columns:minmax(0,1fr)}
   .r3-under-book .hint{display:none}
 }
+.pg-scan .r3-pa{place-items:start center}
+.pg-scan .pg-h{gap:14px}
+.pg-scan .pg-h span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pg-scan .pg-h span+span{flex:none;max-width:45%}
+@container app (max-width:760px){.r3-pvbar [data-z="fit"],.r3-pvbar [data-z="100"],.r3-pvbar .r3-z{display:none}}
+.r3-stage{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.pg-scan .alt q{quotes:"«" "»"}

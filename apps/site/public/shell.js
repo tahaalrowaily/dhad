@@ -178,7 +178,7 @@ window.dhadError = function (el, what, retry, status) {
       svg += '<circle cx="50" cy="50" r="44" fill="none" stroke="var(--lapis)" stroke-width="5"/><circle cx="50" cy="50" r="35" fill="none" stroke="var(--lapis)" stroke-width="1.2"/>';
       svg += '<use href="#star" x="31" y="31" width="38" height="38" style="color:var(--lapis)"/><circle cx="50" cy="50" r="7" fill="var(--leaf)"/>';
     } else {
-      svg += ring(r1, S, A, st === "r" ? "var(--rubric)" : "var(--verd)", "var(--ochre)", big ? 4.2 : 6, false);
+      svg += ring(r1, S, A, st === "r" ? "var(--rubric)" : st === "w" ? "var(--ink-3)" : "var(--verd)", st === "w" ? "var(--hair)" : "var(--ochre)", big ? 4.2 : 6, false);
       svg += ring(r2, N, G, "var(--ink)", "var(--hair)", big ? 2.4 : 3.6, true);
       var col = st === "r" ? "var(--rubric)" : st === "o" ? "var(--ochre)" : st === "w" ? "var(--ink-3)" : "var(--ink)";
       svg += '<text x="50" y="51" text-anchor="middle" dominant-baseline="central" font-size="' + (S > 9 ? 22 : 28) + '" fill="' + col + '">' + (S ? ar(S) : "—") + "</text>";

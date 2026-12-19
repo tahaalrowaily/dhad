@@ -1,0 +1,183 @@
+// Foreign books for the translated books section (docs/PLAN-more-books.md): from Project Gutenberg's plain text to
+// passages of about 500 words, cut at paragraph ends, with the book's chapters and the names an agent fixes first.
+//
+//   node tools/shelf-books.ts fetch [--list data/translated/books.json]      → data/cache/gutenberg/<n>.txt (kept)
+//   node tools/shelf-books.ts look <n>                                        how one book is cut, to read by eye
+//   node tools/shelf-books.ts build --release texts-33 --first <pack> --out <dir>
+//     → <dir>/texts-NNNN.jsonl, packs.sql, shelf.sql, and a line for each book
+//
+// data/translated/books.json says which books: { n, subject, title, author, lang, year?, people: [...] }, taken from
+// Gutenberg's own catalogue. Everyone named (authors, translators, editors) died by 1955, the books are of no
+// religious class, and the text is out of copyright in the United States as Gutenberg says. Gutenberg's header,
+// licence and trademark text are cut off, as its terms ask of whoever spreads the text alone.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { Packer, packsSql } from "./pack-texts.ts";
+import { formatRef } from "../packages/core/src/texts.ts";
+import type { Candidate } from "../packages/core/src/translate.ts";
+import type { BookIndex } from "../apps/api/src/shelf.ts";
+
+export interface Listed { n: number; subject: string; title: string; author: string; lang: string; year?: number; people?: string[]; goal?: boolean; /** Text before this line is front matter. */ from?: string; /** Text from this line on is back matter. */ to?: string }
+export interface Para { t: string; k: "p" | "h" | "v"; top?: boolean }
+export interface Passage { paras: string[]; kinds: string; words: number; chapter: number }
+
+export const PASSAGE_WORDS = 500;
+const CACHE = "data/cache/gutenberg";
+const wc = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+
+/** The book's own text: without Gutenberg's header and licence, its producers' notes and its picture captions. */
+export function bookText(raw: string): string {
+  const s = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const a = /^\*\*\* ?START OF (?:THE|THIS) PROJECT GUTENBERG.*(?:\n(?!\n).*)*$/im.exec(s), b = /^\*\*\* ?END OF (?:THE|THIS) PROJECT GUTENBERG/im.exec(s);
+  if (!a || !b) throw new Error("no Gutenberg start or end line");
+  return s.slice(a.index + a[0].length, b.index)
+    .replace(/^\s*(?:This (?:e-?text|e-?book|file) was )?(?:Produced|Prepared|Transcribed|Scanned) by [\s\S]*?\n\n/im, "\n")
+    .replace(/\[Transcriber['’]s notes?:?[\s\S]*?\]\s*\n/gi, "\n")
+    // A picture leaves its own space: what stood on both sides of it is one blank line apart, not a chapter apart.
+    .replace(/\n*[ \t]*\[(?:Illustration|Frontispiece)[^\][]*(?:\[[^\]]*\][^\][]*)*\][ \t]*\n*/gi, "\n\n")
+    .replace(/\n[\s|]*(?:Transcriber['’]s notes?|Nota del trascrittore|Notes? (?:du|de) transcript\w+)\b[\s\S]{0,6000}$/i, "\n")
+    .replace(/\n\s*End of (?:the )?Project Gutenberg[\s\S]*$/i, "\n");
+}
+
+const HEAD = /^(?:chapter|part|book|act|scene|section|lecture|letter|canto|stave|epilogue|prologue|preface|introduction|conclusion|appendix|chapitre|livre|partie|préface|kapitel|erstes|zweites|buch|capítulo|capitolo|[ivxlc]+\.?$|\d+\.?$)\b/i;
+/** Blocks of lines between blank lines: a heading, a paragraph (its lines joined), or verse (its lines kept). */
+export function paragraphs(text: string): Para[] {
+  const out: Para[] = [];
+  for (const m of text.matchAll(/(\n*)((?:[^\n]*\S[^\n]*(?:\n|$))+)/g)) {
+    const gap = (m[1].match(/\n/g) ?? []).length, lines = m[2].split("\n").map((l) => l.trimEnd()).filter(Boolean);
+    const clean = (s: string) => s.replace(/(?<![\p{L}\p{N}])_([^_]+)_(?![\p{L}\p{N}])/gu, "$1").replace(/_/g, "").replace(/=([^=\n]+)=/g, "$1").replace(/--+/g, "—").replace(/[ \t]+/g, " ").trim();
+    const joined = clean(lines.join(" "));
+    if (!/[\p{L}\p{N}]/u.test(joined)) continue; // a row of stars between scenes, the edge of a box
+    const short = joined.length <= 110 && lines.length <= 3, upper = /\p{Lu}/u.test(joined) && !/\p{Ll}/u.test(joined.replace(/\b(?:and|of|the|to|in)\b/g, ""));
+    if (short && (gap >= 4 && !/[.,;:!?…—-]["'”’)]*$/.test(joined) || HEAD.test(joined) && (upper || gap >= 3) || upper && gap >= 3 && wc(joined) <= 14)) { out.push({ t: joined, k: "h", top: gap >= 4 || HEAD.test(joined) }); continue; }
+    // Verse: several lines, set in from the margin or all well short of a full line.
+    const indent = lines.every((l) => /^\s{2,}/.test(l)), longest = Math.max(...lines.map((l) => l.trim().length));
+    const starts = lines.filter((l) => /^[\s"'“‘«(\[_—-]*\p{Lu}/u.test(l)).length; // a line of verse opens with a capital
+    if (lines.length >= 2 && starts >= lines.length * 0.8 && (indent && longest <= 64 || longest <= 48 && lines.length >= 3)) { out.push({ t: lines.map(clean).join("\n"), k: "v" }); continue; }
+    out.push({ t: joined, k: "p" });
+  }
+  return out;
+}
+
+/** A paragraph far longer than a passage is cut at sentence ends. */
+function split(p: Para): Para[] {
+  if (p.k !== "p" || wc(p.t) <= PASSAGE_WORDS * 1.3) return [p];
+  const out: Para[] = [];
+  let cur = "";
+  for (const s of p.t.match(/[^.!?]+(?:[.!?]+["'”’)\]]*\s*|$)/g) ?? [p.t]) {
+    if (cur && wc(cur) + wc(s) > PASSAGE_WORDS * 0.8) { out.push({ ...p, t: cur.trim() }); cur = ""; }
+    cur += s;
+  }
+  if (cur.trim()) out.push({ ...p, t: cur.trim() });
+  return out;
+}
+
+export function cut(paras: Para[], title: string): { passages: Passage[]; chapters: { title: string; from: number }[] } {
+  const passages: Passage[] = [], chapters: { title: string; from: number }[] = [];
+  let cur: Para[] = [], words = 0;
+  const flush = () => {
+    if (!cur.length) return;
+    // A scrap left at the end of a chapter joins the passage before it.
+    const last = passages.at(-1);
+    if (words < 120 && last && last.chapter === chapters.length - 1 && cur[0].k !== "h") { last.paras.push(...cur.map((p) => p.t)); last.kinds += cur.map((p) => p.k).join(""); last.words += words; }
+    else passages.push({ paras: cur.map((p) => p.t), kinds: cur.map((p) => p.k).join(""), words, chapter: chapters.length - 1 });
+    cur = []; words = 0;
+  };
+  let prevHead = false;
+  for (const p of paras.flatMap(split)) {
+    const w = wc(p.t), capitals = w <= 8 && !/\p{Ll}/u.test(p.t) && /\p{Lu}/u.test(p.t);
+    if (prevHead && p.k !== "v" && capitals && !/,$/.test(p.t)) { p.k = "h"; p.top = true; }
+    const opens = p.k === "h" && p.top;
+    // «CHAPTER I» and the chapter's name under it, or a title page of a few words before the first chapter.
+    if (opens && (prevHead || chapters.length && words < 50 && passages.length + 1 === chapters.at(-1)!.from)) { if (!chapters.at(-1)!.title.includes(p.t)) chapters.at(-1)!.title += /^(?:the|la|le|il)$/i.test(chapters.at(-1)!.title) ? " " + p.t : ": " + p.t; }
+    else if (opens || !chapters.length) { flush(); chapters.push({ title: opens ? p.t : title, from: passages.length + 1 }); }
+    else if (words >= 60 && words + w > PASSAGE_WORDS * 1.2 || words >= PASSAGE_WORDS && p.k !== "v") flush();
+    prevHead = !!opens;
+    cur.push(p); words += w;
+  }
+  flush();
+  return { passages, chapters: chapters.map((c, i) => ({ ...c, title: c.title.replace(/[.,;](?=: |$)/g, "").slice(0, 160), from: Math.min(c.from, passages.length) })).filter((c, i, a) => i === a.length - 1 || a[i + 1].from > c.from) };
+}
+
+const STOP = new Set("I,The,A,An,And,But,He,She,It,They,We,You,In,On,At,Of,To,For,From,With,That,This,There,Then,When,What,Who,Why,How,If,As,So,No,Not,Yes,Oh,Ah,Well,Now,My,His,Her,Our,Your,Their,God,Lord,Sir,Mr,Mrs,Miss,Dr,St,Chapter,Part,Book,Act,Scene,Le,La,Les,Un,Une,Il,Elle,Ils,Et,Mais,Je,Vous,Nous,Dieu,Monsieur,Madame,January,February,March,April,May,June,July,August,September,October,November,December,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Did,Give,Where,Let,Is,Are,Was,Will,Would,Could,Shall,Should,Can,Do,Does,Have,Has,One,Two,Three,Come,Go,Look,See,Tell,All,After,Before,Page,Fig,Hist,Cap,Vol,Ibid".split(","));
+/** Names the book uses more than once: capitals inside a sentence, joined when they stand together. */
+export function names(paras: Para[], lang: string): Candidate[] {
+  const found = new Map<string, { count: number; example: string }>();
+  if (lang === "de") return []; // every German noun has a capital: the agent lists the names itself
+  for (const p of paras) {
+    if (p.k === "h") continue;
+    const lower = new Set((p.t.match(/(?<![\p{L}])\p{Ll}[\p{L}'’-]*/gu) ?? []).map((w) => w.toLowerCase()));
+    for (const m of p.t.matchAll(/(?<=[\p{L},;:] ["“'‘(]?|[—(])\p{Lu}[\p{L}’'-]*\p{Ll}[\p{L}]*(?: (?:of |the |de |du |van |von |al-)?\p{Lu}[\p{L}’'-]*\p{Ll}[\p{L}]*)*/gu)) {
+      const s = m[0].replace(/['’]s?$/, "").replace(/^(?:The|A|An|Le|La|Les) /, "");
+      if (s.length < 3 || STOP.has(s) || /^\p{L}+['’](?:ll|m|ve|d|re|t|s)$/u.test(s) || lower.has(s.toLowerCase())) continue;
+      const f = found.get(s) ?? { count: 0, example: "" };
+      f.count++;
+      if (!f.example) { const at = m.index!; f.example = p.t.slice(Math.max(0, at - 80), at + s.length + 80).trim(); }
+      found.set(s, f);
+    }
+  }
+  return [...found].filter(([, f]) => f.count >= 2).sort((a, b) => b[1].count - a[1].count).slice(0, 80).map(([src, f]) => ({ src, ...f }));
+}
+
+export function makeBook(b: Listed, raw: string) {
+  let text = bookText(raw);
+  if (b.from) { const i = text.indexOf("\n" + b.from); if (i < 0) throw new Error(`${b.n}: no line «${b.from}»`); text = "\n\n\n\n" + text.slice(i + 1); }
+  if (b.to) { const i = text.indexOf("\n" + b.to); if (i < 0) throw new Error(`${b.n}: no line «${b.to}»`); text = text.slice(0, i + 1); }
+  const paras = paragraphs(text), { passages, chapters } = cut(paras, b.title);
+  return { paras, passages, chapters: chapters.length > 1 ? chapters : [{ title: b.title, from: 1 }], names: names(paras, b.lang), words: passages.reduce((a, p) => a + p.words, 0) };
+}
+
+const load = (args: string[]) => JSON.parse(readFileSync(args.includes("--list") ? args[args.indexOf("--list") + 1] : "data/translated/books.json", "utf8")).books as Listed[];
+const sql = (v: unknown) => (v == null ? "NULL" : typeof v === "number" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
+/** The same book gets the same place in the random order every time. */
+const place = (n: number) => ((Math.imul(n, 2654435761) >>> 0) % 1e9) / 1e9;
+
+async function main() {
+  const [cmd, ...args] = process.argv.slice(2), arg = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+  const file = (n: number) => join(CACHE, `${n}.txt`);
+  if (cmd === "fetch") {
+    mkdirSync(CACHE, { recursive: true });
+    for (const b of load(args)) {
+      if (existsSync(file(b.n))) continue;
+      // One at a time with a pause, as Gutenberg asks; a long list goes through one of its mirrors (--from <base>).
+      const url = `${arg("--from") ?? "https://www.gutenberg.org/cache/epub"}/${b.n}/pg${b.n}.txt`, res = await fetch(url, { headers: { "user-agent": "dhad-books" } });
+      if (!res.ok) { console.error(`${b.n}: ${res.status}`); continue; }
+      writeFileSync(file(b.n), await res.text());
+      console.log(`${b.n} ${b.title}`);
+      await new Promise((r) => setTimeout(r, 2500));
+    }
+    return;
+  }
+  if (cmd === "look") {
+    const b = load(args).find((x) => x.n === Number(args[0]))!, m = makeBook(b, readFileSync(file(b.n), "utf8"));
+    console.log(`${b.title}: ${m.words} words, ${m.passages.length} passages of ${m.passages.map((p) => p.words).join(" ")}`);
+    console.log("chapters:", m.chapters.map((c) => `${c.from} ${c.title}`).join(" | "));
+    console.log("names:", m.names.map((n) => `${n.src} ${n.count}`).join(", "));
+    const show = args.includes("--all") ? m.passages : [m.passages[0], m.passages.at(-1)!];
+    for (const p of show) console.log("\n— " + p.kinds + "\n" + p.paras.map((t) => (args.includes("--all") ? t : t.slice(0, 220))).join("\n¶ "));
+    return;
+  }
+  if (cmd === "build") {
+    const out = arg("--out")!, tag = arg("--release")!;
+    mkdirSync(out, { recursive: true });
+    const packer = new Packer(out, Number(arg("--first"))), put = (v: unknown) => formatRef(packer.put(JSON.stringify(v))), rows: string[] = [];
+    for (const b of load(args)) {
+      const m = makeBook(b, readFileSync(file(b.n), "utf8"));
+      const idx: BookIndex = {
+        at: m.passages.map((p) => put({ paras: p.paras, kinds: p.kinds })), words: m.passages.map((p) => p.words),
+        chapters: m.chapters, names: put({ names: m.names, opening: m.passages.slice(0, 3).flatMap((p) => p.paras) }),
+      };
+      const meta = { ...(b.ar ? { ar: b.ar } : {}), source: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${b.n}`, ...(b.year ? { year: b.year } : {}), ...(b.people?.length ? { people: b.people } : {}) };
+      rows.push(`INSERT OR IGNORE INTO shelf (id, kind, title, author, lang, subject, meta, idx, passages, words, goal, rnd) VALUES (${[`pg-${b.n}`, "translated", b.title, b.author, b.lang, b.subject, JSON.stringify(meta), put(idx), m.passages.length, m.words, b.goal ? 1 : 0, place(b.n)].map(sql).join(", ")});`);
+      console.log(`pg-${b.n} ${b.title}: ${m.words} words, ${m.passages.length} passages, ${m.chapters.length} chapters, ${m.names.length} names`);
+    }
+    const packs = packer.manifest(tag);
+    writeFileSync(join(out, "packs.sql"), packsSql(packs) + "\n");
+    writeFileSync(join(out, "shelf.sql"), rows.join("\n") + "\n");
+    console.log(`${rows.length} books, ${packs.length} packs`);
+    return;
+  }
+  console.error("fetch | look <n> | build: see the top of tools/shelf-books.ts");
+}
+if (import.meta.main) main().catch((e) => { console.error(e); process.exit(1); });

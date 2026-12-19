@@ -224,6 +224,8 @@ export const CRAFT_KINDS: Record<string, { name: string; field: string }> = {
   gloss: { name: "شارح الغريب", field: "الغريب" },
   proverb: { name: "راوية الأمثال", field: "الأمثال" },
   citation: { name: "متتبع الاقتباس", field: "الاقتباس" },
+  translate: { name: "المترجم", field: "الترجمة" },
+  compare: { name: "المقابِل", field: "المقابلة" },
 };
 
 export interface MasteryStep { at: number; tier: string; ar: string; days?: number; agreed?: number; checkedMin?: number; hidden?: number }

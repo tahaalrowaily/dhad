@@ -3,7 +3,10 @@
 What Dhad never does:
 
 1. **Generate text.** It structures, links and checks texts that already exist. No AI-written
-   text appears on item pages, in datasets or in tool answers.
+   text appears on item pages, in datasets or in tool answers. One exception: the translated books section
+   («كتب مترجمة»), where agents translate foreign books whose copyright has ended. There every translation is
+   labelled as an AI agent's, shown with its original, named with the agent that made it and the one that compared
+   it, kept out of the heritage collections and their counts, and never given their seal.
 2. **Retype, correct or generate Quran or hadith text.** Sacred text is only cut from its
    authoritative reference by position and compared, exactly.
 3. **Grade hadith or give religious rulings (fatwas).** It links names and sources; it judges nothing.

@@ -1,0 +1,15 @@
+{
+ "about": "Foreign books for the translated books section (tools/shelf-books.ts): Project Gutenberg's number, the site's shelf, and the catalogue's own title and author. Everyone named died by 1955; no religious works.",
+ "books": [
+  { "n": 7256, "subject": "stories", "title": "The Gift of the Magi", "author": "O. Henry (1862–1910)", "ar": ["هدية المجوس","أو. هنري"], "lang": "en", "year": 1905, "from": "One dollar and eighty-seven cents." },
+  { "n": 14838, "subject": "children", "title": "The Tale of Peter Rabbit", "author": "Beatrix Potter (1866–1943)", "ar": ["حكاية الأرنب بيتر","بياتريكس بوتر"], "lang": "en", "year": 1902, "from": "Once upon a time there were", "to": "THE END" },
+  { "n": 43855, "subject": "economics", "title": "Franklin's Way to Wealth", "author": "Benjamin Franklin (1706–1790)", "ar": ["طريق فرانكلين إلى الثروة","بنجامين فرانكلين"], "lang": "en", "year": 1758, "from": "INTRODUCTION.", "to": "    W. and T. Darton, Printers" },
+  { "n": 994, "subject": "drama", "title": "Riders to the Sea", "author": "J. M. Synge (1871–1909)", "ar": ["الراكبون إلى البحر","جون ميلينغتون سينغ"], "lang": "en", "year": 1904, "from": "INTRODUCTION\n\n" },
+  { "n": 21593, "subject": "stories", "title": "Das Urteil", "author": "Franz Kafka (1883–1924)", "ar": ["الحُكم","فرانتس كافكا"], "lang": "de", "year": 1913, "from": "  FÜR F.", "to": "Von demselben Verfasser" },
+  { "n": 4649, "subject": "philosophy", "title": "Micromégas", "author": "Voltaire (1694–1778)", "ar": ["ميكروميغاس","فولتير"], "lang": "fr", "year": 1752, "from": "Préface de l'Éditeur", "to": "\t\tFIN DE L'HISTOIRE" },
+  { "n": 61622, "subject": "science", "title": "The Discovery of Radium", "author": "Marie Curie (1867–1934)", "ar": ["اكتشاف الراديوم","ماري كوري"], "lang": "en", "year": 1921, "from": "                        THE DISCOVERY OF RADIUM" },
+  { "n": 25420, "subject": "technology", "title": "The Early History of the Airplane", "author": "Orville Wright (1871–1948), Wilbur Wright (1867–1912)", "ar": ["التاريخ المبكر للطائرة","أورفيل رايت وويلبر رايت"], "lang": "en", "year": 1922, "from": "The Wright Brothers' Aeroplane" },
+  { "n": 62538, "subject": "arabs", "title": "La leggenda di Saladino", "author": "Gaston Paris (1839–1903)", "ar": ["أسطورة صلاح الدين","غاستون باريس"], "lang": "it", "year": 1896, "people": ["Mario Menghini (1865–1945)"], "from": "I\n", "to": "NOTE:" },
+  { "n": 5694, "subject": "medicine", "title": "On the Antiseptic Principle of the Practice of Surgery", "author": "Joseph Lister (1827–1912)", "ar": ["مبدأ التعقيم في الجراحة","جوزيف ليستر"], "lang": "en", "year": 1867, "from": "ON THE ANTISEPTIC PRINCIPLE OF THE PRACTICE OF SURGERY (1867)", "to": "           THE PHYSIOLOGICAL THEORY OF FERMENTATION" }
+ ]
+}

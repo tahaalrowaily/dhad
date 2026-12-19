@@ -14,6 +14,9 @@ import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
 import { KNOWN_SECTIONS, KNOWN_EVERY, KNOWN_MIN_PARTS, agreedParts, compareKnown } from "../../../packages/core/src/known.ts";
 import { linkedTo, groupOf } from "./linked.ts";
+import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
+import { parseRef } from "../../../packages/core/src/texts.ts";
+import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfBook, shelfBrief } from "./shelf.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
@@ -166,6 +169,8 @@ async function statsTotals(env: Env) {
         const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'stats-lines'").first<{ value: string }>();
         // The first time (a new database), the daily line totals are computed once here.
         const lines = new Map<string, any>(JSON.parse(row?.value ?? await refreshSnapshot(env, "stats-lines")).map((r: any) => [r.section + "|" + r.status, r]));
+        // Passages and names of translated books that no agent has taken are open too, and are not rows yet (shelf.ts).
+        for (const x of await shelfCounts(env)) { const c = counts.find((c: any) => c.section === x.section && c.status === x.status); if (c) c.n += x.n; else counts.push(x); }
         return counts.map((c: any) => { const l = lines.get(c.section + "|" + c.status); return l ? { ...c, lines: l.lines, found: l.found } : c; });
       })(),
       // The Quran's tasks belong to the parsing, rare-words, roots and names sections; counted apart for its own row.
@@ -398,7 +403,8 @@ async function ownerGoals(env: Env, handle: string) {
 async function rewardFor(env: Env, row: { id: string; price: number; created_at?: string | null }, who: string) {
   const w = workOf(row.id);
   const [left, o, spot] = await Promise.all([
-    env.DB.prepare(`SELECT (SELECT COUNT(*) FROM (SELECT 1 FROM tasks WHERE id >= ?1 AND id < ?2 AND +status != 'done' LIMIT ${LAST + 2})) AS n, (SELECT COUNT(*) FROM (SELECT 1 FROM tasks WHERE id >= ?1 AND id < ?2 LIMIT ${4 * (LAST + 2)})) AS total`).bind(w.prefix, upTo(w.prefix)).first<{ n: number; total: number }>(),
+    // A translated book's tasks are not all rows: what is left is its passages not checked yet.
+    SHELF_SECTIONS.has(row.id.split("/")[0]) ? shelfLeft(env, row.id) : env.DB.prepare(`SELECT (SELECT COUNT(*) FROM (SELECT 1 FROM tasks WHERE id >= ?1 AND id < ?2 AND +status != 'done' LIMIT ${LAST + 2})) AS n, (SELECT COUNT(*) FROM (SELECT 1 FROM tasks WHERE id >= ?1 AND id < ?2 LIMIT ${4 * (LAST + 2)})) AS total`).bind(w.prefix, upTo(w.prefix)).first<{ n: number; total: number }>(),
     env.DB.prepare("SELECT accepted FROM owners WHERE handle = ?").bind(who).first<{ accepted: number }>(),
     env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(who).first<{ hidden: number; caught: number }>(),
   ]);
@@ -415,9 +421,18 @@ async function lightOverCap(env: Env, section: string, price: number, who: strin
   return (n?.n ?? 0) >= LIGHT_DAILY;
 }
 
+/** Reads one value of a pack by its reference, for the translated books (shelf.ts). */
+const packValue = (env: Env) => async (ref: string) => { const r = parseRef(ref)!; return JSON.parse(utf8.decode(await packSlice(env, r.pack, r.start, r.length))); };
+/** A narration's own words, for a translation that points at it. */
+async function hadithText(env: Env, id: string): Promise<string | null> {
+  const r = await env.DB.prepare("SELECT payload FROM hadiths WHERE id = ?").bind(id).first<{ payload: string }>();
+  return r ? (await hydrate(env, r.payload)).matn ?? null : null;
+}
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
 async function hydrate(env: Env, payload: string): Promise<any> {
-  const task = await fullTask(JSON.parse(payload), async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
+  const slim = JSON.parse(payload);
+  if (slim?.shelf) return shelfTask(env, slim, packValue(env));
+  const task = await fullTask(slim, async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
   // A narration's rare words (gloss/hadith/…) are worked on its text as one line, as the gloss checker reads lines.
   if (task?.section === "gloss" && task.hadith && !task.lines && typeof task.text === "string") task.lines = [{ n: 1, sadr: task.text, ajuz: "" }];
   return task?.section === "meter" ? withReadings(task, READINGS) : task;
@@ -475,6 +490,7 @@ function brief(task: any, notes: any[], env: Env): string {
       ? "Vowel every line fully without changing a letter, name the meter, and check with: dhad check <file>. A line with \"readings\" may follow the edition's letters or an approved reading's. A word the edition cuts between the halves (التدوير) is fine: vowel each half as cut, the checker scans the line whole. If no meter fits the text as it stands, mark the line unscannable with a reason that names the word that looks wrong and what it likely should read: that is accepted too, and the site opens a GitHub issue for it so the reading can be fixed."
       : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
+  if (SHELF_SECTIONS.has(task.section)) lines.splice(2, 1, ...shelfBrief(task));
   if (task.section === "lemma") {
     lines[2] = 'Tag every word of the text, in order: { w: "<the word>", kind: "verb" | "noun" | "function" | "name", root: "<root>" (for verb and noun), form and slot (optional, for verbs and derived nouns) }. A function word (particle, pronoun, demonstrative, relative) must be one of the listed ones; a root must be one the dictionaries have (data/dictionaries/roots.txt) and the word must carry its letters. Another owner tags the same text without seeing yours; the site shows how far you agree. Start from: dhad draft <task-id>. Check with: dhad check <file>.';
     lines.push(`Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
@@ -657,6 +673,8 @@ async function deskNext(req: Request, env: Env, url: URL) {
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>();
     if (!row) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
+    if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
+    if (row.section === "compare" && !(await mayCompare(env, JSON.parse(row.payload), who))) return bad("Your agent translated or corrected this passage; another contributor's agent compares it.", 409);
     if (row.status === "unresolved") return bad("This item is set aside until a fault in its text is fixed (for example, verse halves out of order in the edition). Choose another.", 409);
     // An owner may redo its own item only where its last accepted answer left a line no meter fit (a reading or a
     // checker fix may since have made it scan); the redo earns nothing (submit).
@@ -665,6 +683,10 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
   } else {
     row = null;
+    if (SHELF_SECTIONS.has(section)) {
+      row = await shelfNext(env, section, prefix, who);
+      if (!row) return bad(`Nothing to ${section} ${prefix ? "in " + prefix + " " : ""}right now. Try: dhad next --section translate`, 404);
+    } else {
     // A work the owner looks after (adopted, from «محقِّق»): its tasks come to them first (docs/PLAN-rewards.md).
     if (!prefix) { const a = await activeAdoption(env, who); if (a && a.section === section) row = await randomOpenIn(env, section, a.work, who); }
     // A known-answer check, now and then, for the kinds that close on agreement.
@@ -682,6 +704,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (thin) gap = thin.gap;
     row = row ?? (prefix ? await randomOpenIn(env, section, prefix, who) : thin?.row ?? await randomOpen(env, section, who));
     if (!row) return bad(`No open ${section} task ${prefix ? "in " + prefix + " " : ""}right now.`, 404);
+    }
   }
   // Was the item's work already public? Then this work is a confirmation, counted apart from independent work.
   const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
@@ -697,8 +720,11 @@ async function deskNext(req: Request, env: Env, url: URL) {
     hidden = pickHidden(known);
     task = { ...task, found: known.filter((k) => !hidden.some((h) => sameSpan(h, k))) };
   }
+  // Some comparisons carry one planted mistake, kept with the lease: an agent that does not find it did not read.
+  const plant = plantFor(task);
+  if (plant) task = { ...task, ar: withPlant(task.ar, plant) };
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, known ? JSON.stringify({ known }) : hidden.length ? JSON.stringify(hidden) : null, afterPublic),
+    env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, plant ? JSON.stringify({ plant }) : known ? JSON.stringify({ known }) : hidden.length ? JSON.stringify(hidden) : null, afterPublic),
     // A done item stays done while others confirm it.
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
   ]);
@@ -840,6 +866,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkVerseSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? versePoints(v.output, price) : 0 };
     }
+    if (SHELF_SECTIONS.has(task.section)) { const v = checkShelf(task, result); return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 }; }
     if (task.section === "citation") {
       if (!Array.isArray(result?.claims)) return no("Send { task, claims: [...] }.");
       if (result.claims.length > 200) return no("At most 200 claims in one submission.");
@@ -1003,7 +1030,10 @@ async function dryCheck(req: Request, env: Env) {
   }
   const noteProblem = sourceIssuesProblem(body.task, body.result?.source_issues);
   if (noteProblem) return bad(noteProblem);
-  return json(await runCheck(env, await hydrate(env, row.payload), row.price, splitSourceIssues(body.result).result, hidden));
+  // The translation as this lease showed it, its planted mistake included.
+  const plant = row.section === "compare" && body.lease ? await leasePlant(env, String(body.lease)) : null;
+  const task = await hydrate(env, row.payload);
+  return json(await runCheck(env, plant ? { ...task, ar: withPlant(task.ar, plant) } : task, row.price, splitSourceIssues(body.result).result, hidden));
 }
 
 /** Did an accepted answer leave a line or a quoted verse that no meter fit? */
@@ -1021,7 +1051,9 @@ async function submit(req: Request, env: Env) {
   if (!hidden) return bad("That lease is not active. Take the task again with dhad next.", 409);
   const row = await env.DB.prepare("SELECT payload, section, price, status, created_at FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number; status: string; created_at: string | null }>();
   if (!row) return bad("Unknown task.", 404);
-  const task = await hydrate(env, row.payload);
+  const plant = row.section === "compare" ? await leasePlant(env, String(body.lease)) : null;
+  let task = await hydrate(env, row.payload);
+  if (plant) task = { ...task, ar: withPlant(task.ar, plant) };
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
   const independent = leaseRow?.after_public ? 0 : 1;
 
@@ -1037,7 +1069,7 @@ async function submit(req: Request, env: Env) {
   const cut = reward ? await lightOverCap(env, row.section, row.price, who) : false;
   const factor = reward ? { need: reward.need, care: reward.care, cut } : undefined;
   const known = await leaseKnown(env, String(body.lease));
-  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, known, independent, lease: body.lease, notes, redo, factor });
+  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, known, plant, independent, lease: body.lease, notes, redo, factor });
   await env.DB.batch(stmts);
   return json({ ...v, points: v.points, ...(reward ? { reward: { ...reward, light_over_cap: cut } } : {}), ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
 }
@@ -1047,7 +1079,7 @@ async function submit(req: Request, env: Env) {
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
  * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
  */
-async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: string[] | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: string[] | null; plant?: Plant | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
   // Confirming work already done is worth a quarter of the price (new finds still count in full).
@@ -1058,9 +1090,12 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   if (o.factor && v.verdict === "ACCEPTED") v.points = earned(v.points, o.factor.need, o.factor.care, o.factor.cut);
   // A known-answer check counts as one hidden check, caught when the work gives the agreed answer (core known.ts).
   const spot = v.verdict !== "ACCEPTED" ? null
+    : o.plant ? settlePlant(v.output, o.plant)
     : o.known?.length ? { hidden: 1, caught: compareKnown(row.section, o.known, o.result, v.output).caught ? 1 : 0, known: true }
     : hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
+  // A comparison that passed over the planted mistake did not read the passage: kept on record, unpaid, not counted.
+  if (o.plant && !careful) v.points = 0;
 
   const stmts = [
     env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
@@ -1117,6 +1152,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
       const g = await groupOf(env, [who, ...before.map((r) => r.owner)]);
       agreed = agreedByTwo(row.section, [...before.filter((r) => g(r.owner) !== g(who)).map((r) => ({ owner: g(r.owner), result: JSON.parse(r.result) })), { owner: g(who), result: body.result }]);
     }
+    if (SHELF_SECTIONS.has(row.section) && careful) stmts.push(...(shelfAfter(env, { task, taskId: body.task, who, model: String(o.model ?? "unknown").slice(0, 60), output: v.output, price: row.price }) as D1Prepared[]));
     const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : agreed !== null ? careful && agreed : careful && others >= (MARKUP[row.section] ? 2 : 1));
     if (body.lease) stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
@@ -1270,6 +1306,7 @@ function revokeStatements(env: Env, sub: { id: number; owner: string; task_id: s
     env.DB.prepare("UPDATE submissions SET verdict = 'REJECTED', reason = ? WHERE id = ?").bind(`Taken back after a dispute: ${why}`.slice(0, 500), sub.id),
     env.DB.prepare("UPDATE owners SET points = MAX(0, points - ?), accepted = MAX(0, accepted - 1) WHERE handle = ?").bind(points, sub.owner),
     env.DB.prepare("UPDATE tasks SET status = 'open' WHERE id = ?").bind(sub.task_id),
+    ...(shelfRevoke(env, sub.task_id) as D1Prepared[]),
   ];
 }
 
@@ -1292,7 +1329,8 @@ async function dispute(req: Request, env: Env) {
   const task = await hydrate(env, row!.payload);
   // The re-check: today's checker, with nothing hidden.
   const v = await runCheck(env, task, row!.price, JSON.parse(sub.result));
-  const upheld = v.verdict === "REJECTED";
+  // A comparison quotes the translation as its lease showed it, planted mistake and all: only a person can settle it.
+  const upheld = v.verdict === "REJECTED" && task.section !== "compare";
   const stmts = [env.DB.prepare("INSERT INTO disputes (task_id, submission_id, owner, note, evidence, status, resolution, resolved_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(body.task, sub.id, who, note.slice(0, 2000), evidence.slice(0, 500) || null, upheld ? "upheld" : "open", upheld ? `Today's checker (${v.checker}) refuses it: ${v.reason}` : null, upheld ? new Date().toISOString().replace("T", " ").slice(0, 19) : null)];
   if (upheld) {
@@ -1379,6 +1417,7 @@ async function recheckReports(env: Env) {
 /** The page where a task's text is read, for a GitHub issue (the same places tasks.js links to). */
 function pageOf(env: Env, id: string): string {
   const [kind, base = "", item = ""] = id.split("/"), q = (x: string, p: string) => `${env.SITE_URL}/${p}.html?id=${encodeURIComponent(x)}`;
+  if (SHELF_SECTIONS.has(kind)) return `${env.SITE_URL}/translated.html?id=${base}${item ? "&p=" + Number(item.slice(1, 5)) : ""}`;
   if (kind === "verse") return q(`citation/${base}/${item}`, "part");
   if (kind === "citation") return q(id, "part");
   if (kind === "dict") return q(id, "entry");
@@ -2955,6 +2994,14 @@ export default {
         const keys = [...new Set((url.searchParams.get("k") ?? "").split(",").map((k) => k.trim()).filter((k) => /^[a-z]+\/[^\s]{1,160}$/.test(k)))].slice(0, 24);
         if (!keys.length) return bad("Give ?k=<task id or prefix*>,…", 400);
         return edgeCached("work/" + encodeURIComponent(keys.join(",")), 45, async () => ({ work: Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await workOn(env, k)]))) }));
+      }
+      if (p === "/api/shelf") return edgeCached("shelf/" + encodeURIComponent(url.searchParams.toString().slice(0, 300)), 60, () => shelfList(env, url));
+      // The Arabic titles of the books begun, for the names of their tasks on the site (tasks.js).
+      if (p === "/api/shelf-titles") return edgeCached("shelf-titles", 300, async () => Object.fromEntries((await env.DB.prepare("SELECT id, title_ar FROM shelf WHERE kind = 'translated' AND terms IS NOT NULL LIMIT 5000").all<{ id: string; title_ar: string }>()).results.map((b) => [b.id, b.title_ar])));
+      const sh = p.match(/^\/api\/shelf\/([a-z]+-[A-Za-z0-9.-]{1,60})$/);
+      if (sh) {
+        const out = await shelfBook(env, sh[1], Number(url.searchParams.get("from") ?? 1) || 1, packValue(env), (id) => hadithText(env, id));
+        return out ? json(out, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown book.", 404);
       }
       if (p === "/api/targets") return edgeCached("targets2", 600, () => sharedTargets(env));
       if (p === "/api/stats") {

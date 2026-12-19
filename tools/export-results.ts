@@ -69,6 +69,12 @@ function recordOf(r: Exported): any {
         checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at,
       };
     }
+    if (section === "terms" || section === "translate" || section === "compare" || section === "mend") {
+      // Translated books: an agent's own words, so every record says so (CHARTER.md, rule 1).
+      return { task: r.task_id, section, collection: r.task_id.split("/")[1], label: "ai-translation",
+        ...(section === "terms" ? { ...r.output } : section === "compare" ? { errors: r.output?.errors ?? [] } : { paragraphs: r.output?.ar ?? r.result?.ar ?? [] }),
+        checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at };
+    }
     if (section === "spell") {
       // A group of words as Hunspell entries (data/spell/ar-dhad.dic joins them).
       return { task: r.task_id, section, collection: collectionOf(r.task_id), entries: r.result?.entries ?? [], checker: r.checker, owner: r.owner, agent: r.agent, model: r.model, accepted_at: r.created_at };

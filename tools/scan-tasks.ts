@@ -48,7 +48,7 @@ if (import.meta.main) {
   if (process.argv.includes("--drop-rows")) {
     // Only books that have their record, only open pages, and only those no other table names.
     const TOUCH = ["submissions", "leases", "notes", "audits", "disputes", "checker_reports", "source_issues", "slips"];
-    const drop = items.map((x) => `DELETE FROM tasks WHERE id >= 'scan/${x.id}/' AND id < 'scan/${x.id}0' AND section = 'scan' AND status = 'open' AND EXISTS (SELECT 1 FROM scan_items i WHERE i.id = ${q(x.id)} AND i.task IS NOT NULL) AND ` +
+    const drop = items.map((x) => `DELETE FROM tasks WHERE id >= 'scan/${x.id}/' AND id < 'scan/${x.id}0' AND +section = 'scan' AND +status = 'open' AND EXISTS (SELECT 1 FROM scan_items i WHERE i.id = ${q(x.id)} AND i.task IS NOT NULL) AND ` +
       TOUCH.map((t) => `NOT EXISTS (SELECT 1 FROM ${t} x WHERE x.task_id = tasks.id)`).join(" AND ") + ";");
     for (let i = 0, n = 1; i < drop.length; i += 1000, n++) writeFileSync(`${out}/drop-rows-${String(n).padStart(2, "0")}.sql`, drop.slice(i, i + 1000).join("\n") + "\n");
   }

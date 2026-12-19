@@ -142,6 +142,8 @@ if (import.meta.main) {
   const home = "apps/site/public/index.html", page = readFileSync(home, "utf8"), fresh = homeNumbers(page, works);
   if (fresh !== page) writeFileSync(home, fresh);
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
+  // The diwans alone, for the poem page: a poem must not wait for the whole catalog (3 MB).
+  writeFileSync("apps/site/public/data/catalog-diwans.json", JSON.stringify({ works: works.filter((w) => w.kind === "diwan") }) + "\n");
   writeFileSync("apps/site/public/data/hadith-parts.json", JSON.stringify(hadithParts()) + "\n");
   // The sources of each work by name, for a page's evidence drawer: other OpenITI versions (o), printed copies among
   // our scans (s: [item, title, year]) and dated prints found on archive.org, not yet checked (a: [id, title, year]).

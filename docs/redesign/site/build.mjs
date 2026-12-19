@@ -3,6 +3,7 @@
 // content (catalogue, fonts, one poem, one hadith) is read from ../directions/content.
 import fs from "node:fs";
 import path from "node:path";
+import * as sample from "./sample.mjs";
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), old = path.join(here, "../directions/content"), pub = path.join(here, "../../../apps/site/public");
 const rd = f => fs.readFileSync(f, "utf8"), O = f => JSON.parse(rd(path.join(old, f))), J = f => JSON.parse(rd(path.join(here, "content", f)));
 const MIME = { jpg: "image/jpeg", png: "image/png", svg: "image/svg+xml", webp: "image/webp" };
@@ -17,7 +18,8 @@ const paras = prose.text.slice(from).split(/\n(?=#)/).slice(1, 9).map(p => p.rep
 // short suras that open in full. The basmala before the first ayah is set on its own line, as a mushaf sets it; no letter is changed.
 const suras = {}, names = JSON.parse(rd(path.join(pub, "data/suras.json")));
 for (const n of [1, 103, 108, 110, 112, 113, 114]) suras[n] = J(`sura-${n}.json`).verses.map(v => {
-  const cut = n > 1 && v.n === 1; return { n: v.n, t: cut ? v.text.split(" ").slice(4).join(" ") : v.text, i: cut ? v.irab.slice(4) : v.irab, s: v.tafsir[0].text };
+  // a pause mark that stands alone is not a word: the recorded answers counted it as one, so each parsing is set beside its word again
+  const ws = v.text.split(" ").filter(w => /[ء-يٱ]/.test(w)), irab = v.irab.map((x, i) => ws[i] + x.slice(x.indexOf(":"))), cut = n > 1 && v.n === 1; return { n: v.n, t: cut ? v.text.split(" ").slice(4).join(" ") : v.text, i: cut ? irab.slice(4) : irab, s: v.tafsir[0].text };
 });
 const basmala = J("sura-112.json").verses[0].text.split(" ").slice(0, 4).join(" ");
 const alice = J("alice1.json"), shelf = J("shelf.json");
@@ -62,11 +64,18 @@ const SITE = {
   logo: { p: [["جمعية خدمة المحتوى الإسلامي باللغات", "https://islamiccontent.org", L("partners", "islamiccontent.png"), L("partners", "islamiccontent-dark.png")], ["دار الإسلام", "https://islamhouse.com", L("partners", "islamhouse.svg")], ["موسوعة الأحاديث النبوية", "https://hadeethenc.com", L("partners", "hadeethenc.webp")], ["موسوعة القرآن الكريم", "https://quranenc.com", L("partners", "quranenc.svg"), L("partners", "quranenc-dark.svg")]],
     s: [["مشروع تنزيل", "tanzil.svg", "1/1", 46], ["OpenITI", "openiti.png", "296/319", 44], ["أرشيف الإنترنت", "ia.svg", "600/583", 48], ["مكتبة الإسكندرية", "ba.svg", "836/361", 48], ["المجموعات العربية على الإنترنت، جامعة نيويورك", "nyu.png", "330/112", 32], ["مكتبة اللغات والحضارات بباريس", "bulac.svg", "300/79", 28], ["مكتبة جامعة بون", "ulb.png", "480/136", 32], ["ويكي بيانات", "wikidata.svg", "1052/744", 46]].map(x => [x[0], L("sources", x[1]), x[2], x[3]]) },
 };
+/* the finished layers: what sample.mjs holds, and beside it what the repository's own sources say */
+const data = path.join(here, "../../../data"), PT = JSON.parse(rd(path.join(data, "heritage/proverb-tasks.json"))), PL = Array.isArray(PT) ? PT : PT.tasks || Object.values(PT)[0];
+const told = x => { const t = typeof x === "string" ? PL.find(p => p.id.includes("/maydani/") && p.text.startsWith(x)) : 0, s = t ? t.text : x.map(n => PL.find(p => p.id === "proverb/maydani/" + String(n).padStart(4, "0")).text.replace(/^الباب .* واو (?=وافق)/, "")).join(" "); return s.replace(/(يضرب لما جاوز الحد) قال المؤرج.*$/, "$1").replace(/ فرق بين معد تحاب$/, "").replace(/ وقع القوم في سلى جمل$/, ""); };
+const seraj = J("seraj.json"), v6 = poem.lines[5]; Object.assign(v6, { sadr_v: sample.poem.verse6.sadr, sadr_feet: sample.poem.verse6.feet, readings: [{ note: "في الديوان المطبوع هنا شطر من بيت آخر: «فلم يبق إلا صارم أو ضبارم». وأثبتنا ما في شرحي الواحدي وابن الإفليلي." }] });
+poem.lines.forEach((l, i) => { const n = (l.sadr_v + " " + l.ajuz_v).split(" ").length; if (n !== sample.poem.lines[i].i.length) throw new Error(`verse ${i + 1}: ${n} words, ${sample.poem.lines[i].i.length} parsings`); });
+const done = { poem: sample.poem, roots: sample.roots, seraj, hadith: sample.hadith, prose: sample.prose, dict: sample.dict, alice: sample.alice, proverbs: sample.proverbs.map(p => [...p.slice(0, 4), told(p[4])]) };
 const DATA = {
+  done,
   site: SITE, suras, basmala, cat, words,
   poem: { lines: poem.lines.map(l => [l.sadr_v, l.ajuz_v, l.sadr_feet, l.ajuz_feet, l.readings || 0]) },
   hadith: { matn: h.matn, men: h.chain.men.map(m => [m.text, m.links?.[0]?.name || "", m.links?.[0]?.death || 0, m.links?.[0]?.tabaqa || 0]), links: h.links.map(l => [l.id, l.book, l.matn]), ex: { t: h.explained[0].explanation.split("\n\n"), hints: h.explained[0].hints, by: "موسوعة الأحاديث النبوية" } },
-  dict: d.entries.map(e => [e.dictionary, e.text.replace(/^\(? ?حبب? ?[:)]+ ?/, "").replace(/\? ?[<>]?|[<>] ?\?/g, "").replace(/\s\|\s/g, " ").replace(/ ([،؛.:])/g, "$1")]),
+  dict: d.entries.map(e => [e.dictionary, e.text.replace(/^\(? ?حبب? ?[:)]+ ?/, "").replace(/\? ?[<>]?|[<>] ?\?/g, "").replace(/\s\|\s/g, " ").replace(/ ([،؛.:])/g, "$1").split(/ (?:و?قال رسول الله|وفي الحديث|و?قال الله|وقوله|قال تعالى)/)[0]]),
   prose: { head: "أهل خراسان", paras }, tr: { paras: alice.data[0].paras.slice(0, 12), chapters: alice.chapters.map(c => c.title) },
   pics: { scan: uri(path.join(here, "content/p548.jpg")), scan2: uri(path.join(here, "content/p484.jpg")), covers: [
     ["ديوان النابغة الذبياني", "النابغة الذبياني", uri(path.join(old, "c-nabigha.jpg")), "scan"], ["كتاب سيبويه", "سيبويه", uri(path.join(old, "c-sibawayh.jpg")), "scan"], ["ديوان عمرو بن كلثوم وديوان الحارث", "", uri(path.join(old, "c-amr.jpg")), "scan"],
@@ -77,7 +86,7 @@ for (const b of shelf.books) { const y = +(String(b.author).match(/[–-](\d{4})
 for (const r of cat.rows) if (/^ديوان أبي الطيب المتنبي$/.test(r[0]) && r[6] === 1861) r[0] = "ديوان أبي الطيب المتنبي";
 
 const R = f => rd(path.join(here, f));
-const css = ["base.css", "site.css", "loop.css", "look.css", "pages.css"].map(R).join("\n"), js = ["app.js", "types.js", "site.js", "loop.js", "kinds.js", "people.js", "about.js", "pages.js", "home.js", "start.js"].map(R).join("\n");
+const css = ["base.css", "site.css", "loop.css", "look.css", "pages.css", "done.css"].map(R).join("\n"), js = ["app.js", "types.js", "site.js", "loop.js", "kinds.js", "people.js", "about.js", "done.js", "pages.js", "home.js", "start.js"].map(R).join("\n");
 new Function(js); // a slip of the pen stops the build here, not in the browser
 const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ضاد</title><style>${rd(path.join(old, "fonts.css"))}</style><style>${css}</style></head><body><div id="proto"></div><div id="app"></div><script>window.DATA=${JSON.stringify(DATA).replace(/</g, "\\u003c")}</script><script>${js}</script></body></html>`;
 fs.mkdirSync(path.join(here, "out"), { recursive: true }); fs.writeFileSync(path.join(here, "out/dhad-site.html"), html);

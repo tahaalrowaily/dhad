@@ -4,9 +4,9 @@ const WK = { scan: "كتابة الكتب المصوّرة", translate: "الت�
 const LIVE = { kinds: ["scan", "translate", "isnad", "gloss", "meter", "irab", "dictionary", "proverb", "bio"].map(k => [k, WK[k], D.site.open[k]]) };
 /* 0 waits, 1 read by one AI, 2 open to everyone */
 const ST = ["ينتظر متطوّعاً", "كُتب، وينتظر التحقق", "مفتوح للجميع"];
-const stateOf = r => isText(r) ? 2 : REAL(r) === "scan" ? 1 : 0;
-const TSTATE = { poem: 2, quran: 2, hadith: 2, prose: 2, dict: 2, scan: 1, tr: 0 };
-const WHY = { poem: "طبعتان تتفقان على نصها", quran: "النص من مشروع تنزيل، كما هو", hadith: "طبعتان تتفقان على نصه", prose: "نص رقمي كامل", dict: "سبعة معاجم", scan: "كُتبت مرة واحدة", tr: "لم يبدأ أحد ترجمته" };
+const stateOf = r => isText(r) || S.full && REAL(r) ? 2 : REAL(r) === "scan" ? 1 : 0;
+const TSTATE = { poem: 2, quran: 2, hadith: 2, prose: 2, dict: 2, proverb: 2, get scan() { return S.full ? 2 : 1; }, get tr() { return S.full ? 2 : 0; } };
+const WHY = { poem: "قوبلت بشرحين قديمين", quran: "النص من مشروع تنزيل، كما هو", hadith: "طبعتان تتفقان على نصه", prose: "نص رقمي كامل", dict: "سبعة معاجم", proverb: "النص من الكتاب كما هو", get scan() { return S.full ? "قرأها متطوّعان واتفقا" : "كُتبت مرة واحدة"; }, get tr() { return S.full ? "تُرجم وروجعت ترجمته" : "لم يبدأ أحد ترجمته"; } };
 const dot = s => `<i class="dot s${s}" aria-hidden="true"></i>`;
 const badge = s => `<span class="bdg s${s}">${dot(s)}${ST[s]}</span>`;
 
@@ -36,7 +36,7 @@ const WORK = () => { const v = D.poem.lines[0], q = D.suras[1][1], s = D.site, g
   { k: "meter", t: "يشكّل بيت شعر ويعرف وزنه", a: `<p class="v">${bareLine(v[0])}</p><p class="v">${bareLine(v[1])}</p>`, b: `<p class="v">${v[0]}</p><p class="v">${v[1]}</p><p class="ft-s">${v[2].split(" ").map(x => `<span>${x}</span>`).join("")}</p>` },
   { k: "irab", t: "يُعرب آية كلمةً كلمة", a: `<p class="q">${q.t}</p>`, b: `<dl class="ib-l">${q.i.slice(0, 4).map(x => { const j = x.indexOf(":"); return `<div><dt>${x.slice(0, j)}</dt><dd>${x.slice(j + 1).trim()}</dd></div>`; }).join("")}</dl>` },
   { k: "isnad", t: "يعرّف براوٍ في سند حديث", a: `<p class="v">حدثنا سفيان</p><p class="nt">من سند «إنما الأعمال بالنيات»</p>`, b: `<p class="v">سفيان بن عيينة</p><p class="nt">الكوفي ثم المكي، ت ١٩٨ هـ</p>` },
-  { k: "translate", t: "يترجم كتاباً إلى العربية", a: `<p lang="en" dir="ltr">${esc(D.tr.paras[4])}</p>`, b: `<p class="nt">«مغامرات أليس في بلاد العجائب» لم تُترجم هنا بعد.</p>` },
+  { k: "translate", t: "يترجم كتاباً إلى العربية", a: `<p lang="en" dir="ltr">${esc(D.tr.paras[4])}</p>`, b: `<p class="v">${Z.alice[4]}</p>` },
 ].map(w => ({ ...w, g: g(w.k), n: s.open[w.k] })); };
 
 /* take: the same text as words, as a block for a site, as data, as an address */
@@ -74,6 +74,10 @@ addEventListener("click", e => {
   if (tk) { const [a, i] = tk.dataset.take.split(":"); sheet(`<div class="lend"><h2>استخدم هذا النص</h2>${takeBox(a, +i, "text")}<a class="more" href="${U("use")}">طرق أخرى${I.go}</a></div>`); }
 });
 addEventListener("submit", e => { if (e.target.matches("[data-try]")) { e.preventDefault(); tryRun(e.target); } });
-/* the steps of the moving example; each design draws the steps its own way */
+/* the steps of the moving example: it plays once when it comes into view, and stays complete */
 let stT = [];
-function steps(f, times) { stT.forEach(clearTimeout); stT = []; if (!f || calm) { if (f) f.dataset.step = times.length; return; } const run = () => { stT.forEach(clearTimeout); stT = []; f.dataset.step = 0; let at = 0; times.forEach((ms, i) => { at += ms; if (i < times.length) stT.push(setTimeout(() => { if (f.isConnected) f.dataset.step = i + 1; }, at)); }); stT.push(setTimeout(() => { if (f.isConnected) run(); }, at + 6500)); }; const o = new IntersectionObserver(x => { if (x[0].isIntersecting) { o.disconnect(); run(); } }, { threshold: .3 }); o.observe(f); }
+function steps(f, times) {
+  stT.forEach(clearTimeout); stT = []; if (!f) return; if (calm) { f.dataset.step = times.length; return; }
+  f.dataset.step = 0; const run = () => { let at = 0; times.forEach((ms, i) => { at += ms; stT.push(setTimeout(() => { if (f.isConnected) f.dataset.step = i + 1; }, at)); }); };
+  const o = new IntersectionObserver(x => { if (x[0].isIntersecting) { o.disconnect(); run(); } }, { threshold: .3 }); o.observe(f);
+}

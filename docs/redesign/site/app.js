@@ -16,13 +16,13 @@ const CAT = D.cat.rows, KINDS = D.cat.K, HALLS = D.cat.G;
 const KIND_AR = { scan: "كتاب مصوَّر", book: "كتاب", diwan: "ديوان", dictionary: "معجم", hadith: "كتاب حديث", quran: "القرآن الكريم", proverbs: "أمثال", narrators: "رواة", tr: "كتاب يُترجم" };
 const KIND_MANY = { scan: "الكتب المصوَّرة", book: "الكتب المكتوبة", diwan: "الدواوين", dictionary: "المعاجم", hadith: "كتب الحديث" };
 const UNIT = { scan: ["صفحة", "صفحتان", "صفحات", "صفحة"], book: ["جزء", "جزآن", "أجزاء", "جزءاً"], diwan: ["قصيدة", "قصيدتان", "قصائد", "قصيدة"], dictionary: ["مادة", "مادتان", "مواد", "مادة"], hadith: ["رواية", "روايتان", "روايات", "رواية"], quran: ["سورة", "سورتان", "سور", "سورة"], proverbs: ["مثل", "مثلان", "أمثال", "مثلاً"], narrators: ["راوٍ", "راويان", "رواة", "راوياً"], tr: ["مقطع", "مقطعان", "مقاطع", "مقطعاً"] };
-const TYPE_OF = { scan: "scan", book: "prose", diwan: "poem", dictionary: "dict", hadith: "hadith", quran: "quran", proverbs: "prose", narrators: "hadith", tr: "tr" };
+const TYPE_OF = { scan: "scan", book: "prose", diwan: "poem", dictionary: "dict", hadith: "hadith", quran: "quran", proverbs: "proverb", narrators: "hadith", tr: "tr" };
 const ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر"];
 const cent = r => r[2] ? Math.min(14, Math.max(1, Math.ceil(r[2] / 100))) : 15;
 const centName = c => c === 15 ? "بلا تاريخ" : c === 1 ? "القرن الأول وما قبله" : "القرن " + ORD[c - 1];
 const isText = r => KINDS[r[3]] !== "scan" && KINDS[r[3]] !== "tr";
 const size = r => r[5] ? count(r[5], ...UNIT[KINDS[r[3]]]) : "";
-const TYPES = [["poem", "قصيدة"], ["quran", "سورة"], ["hadith", "حديث"], ["prose", "كتاب"], ["dict", "معجم"], ["scan", "صفحة مصوَّرة"], ["tr", "كتاب يُترجم"]];
+const TYPES = [["poem", "قصيدة"], ["quran", "سورة"], ["hadith", "حديث"], ["prose", "كتاب"], ["dict", "معجم"], ["scan", "صفحة مصوَّرة"], ["proverb", "مثل"], ["tr", "كتاب مترجَم"]];
 const REAL = r => r[0] === "ديوان المتنبي" ? "poem" : r[0] === "البخلاء" && r[1] === "الجاحظ" ? "prose" : r[0] === "لسان العرب" ? "dict" : r[0] === "صحيح البخاري" ? "hadith" : r[0] === "مغامرات أليس في بلاد العجائب" ? "tr" : KINDS[r[3]] === "quran" ? "quran" : r[0] === "ديوان أبي الطيب المتنبي" && r[6] === 1861 ? "scan" : "";
 
 /* hand-drawn marks, one stroke weight */

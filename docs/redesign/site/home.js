@@ -1,5 +1,5 @@
 /* ---------- the home page: one line everyone knows goes from a printed page to everyone ---------- */
-const pillOff = ["home", "give", "work", "read", "hand"];
+const pillOff = ["home", "give", "work", "read"];
 const frame = inner => `<a class="skip" href="#main">إلى المحتوى</a><header class="top"><div>${logo()}<nav class="nav" aria-label="الموقع">${navLinks()}</nav><span class="sp"></span>${pillOff.includes(S.v) ? "" : `<a class="btn pri hp" href="${U("give")}">تطوّع</a>`}<button class="ib" data-search aria-label="ابحث">${I.find}</button><button class="ib aa-b" data-aa aria-label="راحة القراءة" aria-expanded="false">أأ</button><button class="ib mb" data-menu aria-label="القائمة">${MENU}</button></div></header><main id="main" tabindex="-1">${inner}</main>${foot()}`;
 let wkOn = "scan";
 const pct = g => Math.max(1, Math.round(g[2] / g[3] * 100));

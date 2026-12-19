@@ -16,7 +16,7 @@ import { KNOWN_SECTIONS, KNOWN_EVERY, KNOWN_MIN_PARTS, agreedParts, compareKnown
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
 import { parseRef } from "../../../packages/core/src/texts.ts";
-import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfBook, shelfBrief } from "./shelf.ts";
+import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
@@ -430,7 +430,11 @@ async function lightOverCap(env: Env, section: string, price: number, who: strin
 }
 
 /** Reads one value of a pack by its reference, for the translated books (shelf.ts). */
-const packValue = (env: Env) => async (ref: string) => { const r = parseRef(ref)!; return JSON.parse(utf8.decode(await packSlice(env, r.pack, r.start, r.length))); };
+const packValue = (env: Env) => async (ref: string) => {
+  const r = parseRef(ref)!, b = await packSlice(env, r.pack, r.start, r.length);
+  // The packs of the many books hold each value compressed (tools/shelf-books.ts).
+  return JSON.parse(b[0] === 0x1f && b[1] === 0x8b ? await new Response(new Blob([b as any]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : utf8.decode(b));
+};
 /** A narration's own words, for a translation that points at it. */
 async function hadithText(env: Env, id: string): Promise<string | null> {
   const r = await env.DB.prepare("SELECT payload FROM hadiths WHERE id = ?").bind(id).first<{ payload: string }>();
@@ -3006,7 +3010,12 @@ export default {
         if (!keys.length) return bad("Give ?k=<task id or prefix*>,…", 400);
         return edgeCached("work/" + encodeURIComponent(keys.join(",")), 45, async () => ({ work: Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await workOn(env, k)]))) }));
       }
-      if (p === "/api/shelf") return edgeCached("shelf/" + encodeURIComponent(url.searchParams.toString().slice(0, 300)), 60, () => shelfList(env, url));
+      if (p === "/api/shelf") return edgeCached("shelf/" + encodeURIComponent(url.searchParams.toString().slice(0, 300)), 60, () => shelfList(env, url, async () => (await edgeCached("shelf-sums", 300, () => shelfSums(env))).json() as any));
+      const cov = p.match(/^\/api\/cover\/([a-z]+-[A-Za-z0-9.-]{1,60})$/);
+      if (cov) {
+        const r = parseRef((await shelfCover(env, cov[1])) ?? "");
+        return r ? new Response((await packSlice(env, r.pack, r.start, r.length)) as any, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=2592000, immutable", "access-control-allow-origin": "*" } }) : bad("No cover.", 404);
+      }
       // The Arabic titles of the books begun, for the names of their tasks on the site (tasks.js).
       if (p === "/api/shelf-titles") return edgeCached("shelf-titles", 300, async () => Object.fromEntries((await env.DB.prepare("SELECT id, title_ar FROM shelf WHERE kind = 'translated' AND terms IS NOT NULL LIMIT 5000").all<{ id: string; title_ar: string }>()).results.map((b) => [b.id, b.title_ar])));
       const sh = p.match(/^\/api\/shelf\/([a-z]+-[A-Za-z0-9.-]{1,60})$/);

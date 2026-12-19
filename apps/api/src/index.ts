@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -551,6 +551,10 @@ function brief(task: any, notes: any[], env: Env): string {
     lines[2] = 'This narrator\'s entry in Taqrib al-Tahdhib ("unit.text") has Wikidata people whose Arabic name fits ("candidates", with their dates). Say which one the entry is about: { task, item: "Q…" }, or { task, item: null } when it is none of them. Judge by the whole entry (the name and lineage, kunya, nisba, generation, death year) against each candidate\'s label, description and dates; a namesake of another time or place is not him. The checker holds a pick to the dates: the entry\'s death year and Wikidata\'s may differ by three years at most. Two owners who pick the same agree.';
     lines.push(`Narrator: ${task.unit?.name}${task.unit?.died_ah != null ? " (died " + task.unit.died_ah + " AH)" : ""}. Candidates: ${task.candidates?.length}.`);
   }
+  if (task.section === "author") {
+    lines[2] = 'The catalogue names this print\'s author without dates, and a print of his time may be read here only when he is known to have died by 1955. Find out who he was and when he died: look him up (Wikipedia, Wikidata, VIAF, al-Zirikli\'s al-Alam, library catalogues, the title page in task.images). Send { task, name: "<his full name in Arabic>", died_ce: <year> or died_ah: <year>, source: { url: "<the page that says it>", quote: "<its sentence with his name and the year, copied>" } }. He must be the man who wrote these books: the subject, the place and the years must fit, not only the name. If two sites or more do not tell, send { task, unknown: true, looked: ["<page>", "<page>"] }. Never guess a year. Two owners who find the same year open his books.';
+    lines.push(`Author: ${task.author}. His books here: ${(task.prints ?? []).map((p: any) => `${p.title} (${p.year})`).join("; ")}. First pages: ${task.viewer}`);
+  }
   if (task.section === "titlepage") {
     lines[2] = 'Open the first page images of this printed book (task.images) and find its title page. Copy what it prints, as printed: { task, page: <the image number, from 0>, title, author?, editor?, publisher?, place?, year? }. Each field is the page\'s own words (the editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; the publisher: the press or the bookseller), never a guess or a translation; leave out what the page does not print. Two owners who copy the same words agree.';
     lines.push(`Book: ${task.book?.title}. Images: ${task.images?.length}.`);
@@ -935,6 +939,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkWd(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
+    if (task.section === "author") {
+      const v = checkPrintAuthor(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? ((v.output as any).unknown ? 1 : price) : 0 };
+    }
     if (task.section === "titlepage") {
       const v = checkTitlePage(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
@@ -1125,7 +1133,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     const people = async (owners: { owner: string }[]) => { const g = await groupOf(env, [who, ...owners.map((r) => r.owner)]); return new Set(owners.map((r) => g(r.owner)).filter((x) => x !== g(who))).size; };
     const others = row.section === "scan" || row.section === "harakat"
       ? await people((await env.DB.prepare("SELECT DISTINCT owner FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).all<{ owner: string }>()).results)
-      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || row.section === "wd" || row.section === "takhrij" || row.section === "lost" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || row.section === "wd" || row.section === "author" || row.section === "takhrij" || row.section === "lost" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? await people((await env.DB.prepare(
           "SELECT DISTINCT s.owner FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).all<{ owner: string }>()).results)

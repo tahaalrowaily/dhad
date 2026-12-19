@@ -17,6 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { institution, type Candidate } from "./scan-authors.ts";
 import { headingDeath, PD_YEAR, ahEndCe } from "./scan-harvest.ts";
 import { genreOf, genresByHand } from "./scan-genre.ts";
+import { mostlyArabic } from "./scan-mixed.ts";
 
 const ceToAh = (ce: number) => Math.round((ce - 622) * (365.2425 / 354.367));
 const LAST_AH = 1375, NO_CHECK_BY = 1885, LATE_LAST_AH = 1364, CLASSICAL_BEFORE_AH = 1300;
@@ -48,16 +49,21 @@ export function arabicTitle(id: string, title: string, names: Record<string, str
   if (m) return ar(`${m[1].toLowerCase() === "muqtataf" ? "المقتطف" : "المقتبس"}، المجلد ${m[2]}${m[3] ? `، الجزء ${m[3]}` : ""}، سنة ${m[4]}`);
   let t = title.split(/\s=\s/)[0];
   if (!/[ء-ي]/.test(t)) t = title;
-  t = t.replace(/\s+merged$/i, "").replace(/[A-Za-zÀ-ÿ'’`][A-Za-zÀ-ÿ'’`\-.,;:()\d\s]*/g, " ").replace(/\s+/g, " ").trim().replace(/[؛،,:\-–]+$/, "").trim();
+  t = t.replace(/\s+merged$/i, "").replace(/[A-Za-zÀ-ÿ'’`][A-Za-zÀ-ÿ'’`\-.,;:()\d\s]*/g, " ").replace(/\s+/g, " ").trim().replace(/[\s\u200e\u200f؛،,;:\/\-–]+$/, "").trim();
   return /[ء-ي]/.test(t) ? t : title;
 }
 
 export interface Verdict { take: boolean; reason: string; died?: number; qid?: string }
 
 /** The author rule for one book. */
-export function authorRule(book: { author: string; year: string }, found: Candidate[][] | undefined, checked: Record<string, { qid: string; died_ce: number }>): Verdict {
+export function authorRule(book: { author: string; year: string }, found: Candidate[][] | undefined, checked: Record<string, { qid: string; died_ce: number; rights?: string }>): Verdict {
   const y = Number(book.year);
-  if (checked[book.author]) { const c = checked[book.author]; return ceToAh(c.died_ce) <= LAST_AH ? { take: true, reason: "checked by hand", died: ceToAh(c.died_ce), qid: c.qid } : { take: false, reason: `author died ${ceToAh(c.died_ce)} AH` }; }
+  if (checked[book.author]) {
+    const c = checked[book.author], d = ceToAh(c.died_ce);
+    if (d > LAST_AH) return { take: false, reason: `author died ${d} AH` };
+    // The death year and the item are shown as the author's: not when they are the translator's or the editor's (`rights`), nor before the Hijra.
+    return { take: true, reason: "checked by hand", ...(c.rights || d <= 0 ? {} : { died: d }), ...(c.rights || !c.qid ? {} : { qid: c.qid }) };
+  }
   if (y <= NO_CHECK_BY) return { take: true, reason: `printed ${y}` };
   if (institution(book.author)) return { take: false, reason: "no author named (a press or a body)" };
   if (!found?.length) return { take: false, reason: "author's death year not found" };
@@ -137,7 +143,7 @@ const bodyLatin = (c: string) => /ma[tṭ]ba[ʻʿ']?a|\bpress\b|printing|society
  * gives no death year for is looked up on Wikidata by the Arabic name the record gives (as for the Bibliotheca
  * Alexandrina's books), or settled by hand in authors-checked.json; a book printed by 1885 needs no check.
  */
-export function libraryAuthorRule(b: any, found: { candidates: Candidate[][]; namesakes?: Candidate[][]; lc?: Candidate[] } | undefined, checked: Record<string, { qid: string; died_ce: number }>): Verdict {
+export function libraryAuthorRule(b: any, found: { candidates: Candidate[][]; namesakes?: Candidate[][]; lc?: Candidate[] } | undefined, checked: Record<string, { qid: string; died_ce: number; rights?: string }>): Verdict {
   const y = Number(b.year);
   if (checked[b.author]) return authorRule(b, undefined, checked);
   // A heading in Arabic letters beside one in Latin letters is the same person's parallel form («فيروزابادي: محمد ابن يعقوب.»).
@@ -176,6 +182,16 @@ export function oldPrintRule(b: { title: string; year: string; ah?: string; date
   if (!genre || genre === "other") return { take: false, reason: `${v.reason}; printed by ${OLD_PRINT}, but its subject is not known, so it may be a religious work of an unknown author` };
   if (FAITH.has(genre)) return { take: false, reason: `${v.reason}; printed by ${OLD_PRINT}, but a religious work is taken only of an author known to be Sunni` };
   return { take: true, reason: `printed by ${OLD_PRINT}; ${v.reason}` };
+}
+
+/**
+ * A print of 1901 to PD_YEAR with no person named as its author: a journal, a law, a report, a catalogue, a folk
+ * tale. Its term runs from its printing, not from a death. Each is taken by hand (data/scans/bodies-checked.json,
+ * by its id), since a title alone does not tell a religious work of an unknown author from the others.
+ */
+export function bodyRule(b: { id: string; year: string }, v: Verdict, bodies: Record<string, string>): Verdict {
+  if (v.take || !bodies[b.id] || !(Number(b.year) > OLD_PRINT && Number(b.year) <= PD_YEAR)) return v;
+  return { take: true, reason: `no person named as its author, printed by ${PD_YEAR}: ${bodies[b.id]}` };
 }
 
 /** A catalogue with no author named puts the printer in its place, or «د.ن» (no publisher): neither wrote the book. */
@@ -232,6 +248,9 @@ if (import.meta.main) {
   const harvest = JSON.parse(readFileSync("data/scans/harvest.json", "utf8")).books as any[];
   const found = JSON.parse(readFileSync("data/scans/authors.json", "utf8")).authors as Record<string, { candidates: Candidate[][]; namesakes?: Candidate[][]; lc?: Candidate[] }>;
   const checked = existsSync("data/scans/authors-checked.json") ? JSON.parse(readFileSync("data/scans/authors-checked.json", "utf8")).authors : {};
+  // Prints catalogued with a second language, measured in three places (tools/scan-mixed.ts): one that is mostly Arabic is taken.
+  const mixedSamples = existsSync("data/scans/mixed.json") ? JSON.parse(readFileSync("data/scans/mixed.json", "utf8")).books : {};
+  const bodies = existsSync("data/scans/bodies-checked.json") ? JSON.parse(readFileSync("data/scans/bodies-checked.json", "utf8")).books as Record<string, string> : {};
   const seen = existsSync("data/scans/copies.json") ? JSON.parse(readFileSync("data/scans/copies.json", "utf8")).copies as Record<string, { copy_of: string }> : {};
   const heldOut = existsSync("data/scans/held-out.json") ? JSON.parse(readFileSync("data/scans/held-out.json", "utf8")).books as Record<string, string> : {};
   const names = existsSync("data/scans/titles.json") ? JSON.parse(readFileSync("data/scans/titles.json", "utf8")).titles as Record<string, string> : {};
@@ -265,7 +284,8 @@ if (import.meta.main) {
     if (lib && manuscript(b)) { out(b, "a manuscript, not a print"); continue; }
     // «no linguistic content» and «not applicable» (ACO's second language field when empty) name no other language.
     const arabicOrNone = /^(ara|arabic|zxx|no linguistic content|not applicable)$/;
-    if (lib && b.languages?.some((l: string) => !arabicOrNone.test(l))) { out(b, `catalogued as Arabic and ${b.languages.filter((l: string) => !arabicOrNone.test(l)).map((l: string) => LANGS[l] ?? l).join(", ")}: not wholly Arabic`); continue; }
+    const mixed = mostlyArabic(mixedSamples[b.id]);
+    if (lib && !mixed && b.languages?.some((l: string) => !arabicOrNone.test(l))) { out(b, `catalogued as Arabic and ${b.languages.filter((l: string) => !arabicOrNone.test(l)).map((l: string) => LANGS[l] ?? l).join(", ")}: not wholly Arabic`); continue; }
     if (OTHER_RELIGION.test(b.title) || OTHER_SCHOOL_AUTHOR.test(b.author) || otherReligion(b)) { out(b, "religious work outside the Sunni tradition"); continue; }
     if (SHIA_SCRIPTURE.test(b.title) || /nahj al-bal[aā]gh/i.test(b.catalog_title ?? "")) { out(b, "held in Shia scripture, though read as literature (left out by the owner's decision)"); continue; }
     const twinPrint = printKeys(b).flatMap((k) => prints.get(k) ?? []).find((x) => x.id !== b.id && Math.abs(x.pages - b.pages) <= Math.max(4, 0.04 * x.pages) && (x.source ?? "bibalex") !== (b.source ?? "bibalex"));
@@ -283,6 +303,7 @@ if (import.meta.main) {
     let v: Verdict = b.source === "dli" ? { take: true, reason: `a print of ${b.work} (OpenITI)`, died: b.died }
       : lib ? libraryAuthorRule(b, found[b.author], checked) : authorRule(b, whoBears(found[b.author]), checked);
     if (!v.take) v = oldPrintRule(b, v, hand[b.id] ?? b.work_genre ?? genreOf({ ...b, title: names[b.id] ?? b.title }, hand));
+    v = bodyRule({ ...b, year: years[b.id] ?? b.year }, v, bodies);
     if (!v.take) { out(b, v.reason); continue; }
     if (printedLate(b)) { const w = lateRule(b, v); if (!w.take) { out(b, w.reason); continue; } }
     // The site types Arabic: a book whose OCR reads Latin letters, or Persian, Ottoman Turkish or Urdu words, is
@@ -291,9 +312,9 @@ if (import.meta.main) {
     // above) and its Arabic title stand for it, with the Persian and Turkish title test below.
     const aco = /^aco/.test(b.source ?? "");
     if (aco && !/[ء-ي]/.test(names[b.id] ?? b.title)) { out(b, "no Arabic title in the catalogue: a European-language book, or one not yet named in titles.json"); continue; }
-    if (!aco && !(b.id in lang)) { unsampled.push(b.id); out(b, "waiting for the language sample (tools/scan-lang.ts)"); continue; }
-    if (!aco && lang[b.id] === null) { out(b, "no OCR text on archive.org to check its language"); continue; }
-    if (!aco && lang[b.id]?.verdict === "latin") { out(b, "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"); continue; }
+    if (!aco && !mixed && !(b.id in lang)) { unsampled.push(b.id); out(b, "waiting for the language sample (tools/scan-lang.ts)"); continue; }
+    if (!aco && !mixed && lang[b.id] === null) { out(b, "no OCR text on archive.org to check its language"); continue; }
+    if (!aco && !mixed && lang[b.id]?.verdict === "latin") { out(b, "its OCR reads Latin letters: a European book, or one with a translation beside the Arabic"); continue; }
     if (!aco && lang[b.id]?.verdict === "persian") { out(b, "its OCR reads Persian, Ottoman Turkish or Urdu words, not Arabic"); continue; }
     // archive.org read some library scans with Arabic OCR only, so a page in Latin letters or in Persian comes out as
     // Arabic letters and passes the sample. Their catalogue titles tell: a Persian or Turkish title (izafet «-i»,
@@ -303,7 +324,7 @@ if (import.meta.main) {
     if (lib && !aco && !/[ء-ي]/.test(b.title) && EUROPEAN_TITLE.test(b.catalog_title ?? b.title) && (lang[b.id] as any)?.common <= 0.0105) { out(b, "a European-language book: its catalogue title is European and its OCR holds few Arabic words"); continue; }
     copies.set(key, [...(copies.get(key) ?? []), b]);
     addPrint(b);
-    const title = lib ? names[b.id] ?? b.title : arabicTitle(b.id, b.title, names);
+    const title = lib ? names[b.id] ?? b.title.replace(/[\s؛،,;:\/]+$/, "") : arabicTitle(b.id, b.title, names);
     taken.push({ id: b.id, title, ...(title !== (b.catalog_title ?? b.title) ? { catalog_title: b.catalog_title ?? b.title } : {}), author: authorsAr[b.id] ?? (printerAsAuthor(b.author) ? "" : b.author), ...(authorsAr[b.id] && authorsAr[b.id] !== b.author ? { catalog_author: b.author } : {}), year: years[b.id] ?? b.year, press: b.press, pages: b.pages,
       ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}), ...(lib ? { source: b.source } : {}), ...(b.volume ? { volume: b.volume } : {}) });
   }

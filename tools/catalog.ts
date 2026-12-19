@@ -112,7 +112,18 @@ export function catalog(root = "."): Work[] {
   // A book its source library left without a shelf is placed by its own title, when that says enough.
   for (const w of out) if ((w.kind === "book" || w.kind === "scan") && (!w.genre || w.genre === "other")) w.genre = genreOf({ id: "", title: w.title });
   for (const w of out) w.genre ??= ({ quran: "quran", hadith: "hadith", narrators: "hadith", diwan: "poetry", dictionary: "dictionary", proverbs: "adab" } as Record<string, string>)[w.kind] ?? "other";
-  return out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
+  return inOrder(out);
+}
+const inOrder = (out: Work[]) => out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
+
+/** The catalogue as it stands with its scanned prints made afresh from data/scans/items.json: for a checkout without the texts' task files. */
+export function withScans(before: Work[], root = "."): Work[] {
+  const fold = (s: string) => s.replace(/[ًٌٍَُِّْ]/g, "").replace(/[أإآ]/g, "ا").trim(), rest = before.filter((w) => w.kind !== "scan");
+  const poets = new Map<string, Work>();
+  for (const w of rest) if (w.kind === "diwan" && !poets.has(fold(w.author))) poets.set(fold(w.author), w);
+  const scans = catalog(root).filter((w) => w.kind === "scan");
+  for (const w of scans) if (w.died === null) w.died = poets.get(fold(w.author))?.died ?? null;
+  return inOrder([...rest, ...scans]);
 }
 
 /** Old links to a part of a hadith collection read as a book (part.html, books.html) go to the hadith section:
@@ -143,7 +154,8 @@ export function homeNumbers(html: string, works: { kind: string; size?: number }
 }
 
 if (import.meta.main) {
-  const works = catalog();
+  // --scans: only the prints changed, and the texts' task files are not in this checkout.
+  const works = process.argv.includes("--scans") ? withScans(read("apps/site/public/data/catalog.json").works) : catalog();
   const home = "apps/site/public/index.html", page = readFileSync(home, "utf8"), fresh = homeNumbers(page, works);
   if (fresh !== page) writeFileSync(home, fresh);
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
@@ -151,7 +163,7 @@ if (import.meta.main) {
   writeFileSync("apps/site/public/data/halls.json", JSON.stringify(halls(works)) + "\n");
   // The diwans alone, for the poem page: a poem must not wait for the whole catalog (3 MB).
   writeFileSync("apps/site/public/data/catalog-diwans.json", JSON.stringify({ works: works.filter((w) => w.kind === "diwan") }) + "\n");
-  writeFileSync("apps/site/public/data/hadith-parts.json", JSON.stringify(hadithParts()) + "\n");
+  if (!process.argv.includes("--scans")) writeFileSync("apps/site/public/data/hadith-parts.json", JSON.stringify(hadithParts()) + "\n");
   // The sources of each work by name, for a page's evidence drawer: other OpenITI versions (o), printed copies among
   // our scans (s: [item, title, year]) and dated prints found on archive.org, not yet checked (a: [id, title, year]).
   if (existsSync("data/sources/inventory.json")) {

@@ -56,6 +56,7 @@ function pick(work: string, files: string[]): Book[] {
   const wd = JSON.parse(readFileSync(join(work, "wd-people.json"), "utf8")) as Record<string, { ar?: string; wp?: string; d?: string }>;
   const tsv = (f: string) => readFileSync(f, "utf8").split(/\r?\n/).filter((l) => /^\d+\t/.test(l)).map((l) => l.split("\t"));
   const people = new Map(tsv("data/translated/people-ar.tsv").map((x) => [Number(x[0]), x[1]]));
+  const oldPrint = new Map(existsSync("data/translated/old-prints.tsv") ? tsv("data/translated/old-prints.tsv").map((x) => [Number(x[0]), Number(x[1])]) : []);
   const listed = new Map(csv(readFileSync(join(work, "list.csv"), "utf8")).slice(1).filter((r) => r[0]).map((r) => [Number(r[0]), r]));
   const out: Book[] = [], why: Record<string, number> = {}, no = (w: string) => { why[w] = (why[w] ?? 0) + 1; }, seen = new Map<string, number>(), nameless = new Map<number, string>();
   // A person written in full once in a book's record, by number elsewhere.
@@ -64,18 +65,20 @@ function pick(work: string, files: string[]): Book[] {
     const n = Number(id), r = recs.get(n), l = listed.get(n);
     if (!r || !l) { no("not in the list of fitting books"); continue; }
     const ag = r.ag.map((a) => ({ ...agents.get(a.id), ...a, ...(a.n ? {} : agents.get(a.id)), r: a.r })).filter((a) => a.n && !NOBODY.test(a.n));
-    const died = (a: Agent) => (a.d != null && a.d !== "" ? Number(a.d) : /BCE|cent(?:ury|\.)/.test(a.n ?? "") ? 0 : wd[a.id]?.d ? Number(wd[a.id].d) : a.b && Number(a.b) < 1835 ? 1954 : null);
-    if (ag.some((a) => died(a) === null)) { no("a death year is not known"); continue; }
-    if (ag.some((a) => died(a)! > 1955)) { no("someone died after 1955"); continue; }
+    const died = (a: Agent) => (a.d != null && a.d !== "" ? Number(a.d) : /BCE|cent(?:ury|\.)/.test(a.n ?? "") ? 0 : wd[a.id]?.d ? Number(wd[a.id].d) : a.b && Number(a.b) < 1850 ? 1954 : null);
+    // Printed by 1900 with someone's death year unknown: taken, as the old Arabic prints are (docs/PLAN-more-books.md, decision 2).
+    const old = oldPrint.get(n);
+    if (ag.some((a) => died(a) === null) && !old) { no("a death year is not known"); continue; }
+    if (ag.some((a) => (died(a) ?? 0) > 1955)) { no("someone died after 1955"); continue; }
     const cr = ag.filter((a) => a.r === "creator"), who = (cr.length ? cr : ag.filter((a) => /^(?:com|edt|aui|trl)$/.test(a.r))).slice(0, 3);
     const ar = who.map((a) => people.get(a.id) ?? wd[a.id]?.wp?.replace(/\s*\([^)]*\)$/, "") ?? wd[a.id]?.ar);
     if (ar.some((x) => !x)) { who.forEach((a, i) => { if (!ar[i]) nameless.set(a.id, a.n!); }); no("an author has no Arabic name yet"); continue; }
     const lang = l[3].split("; ")[0], subject = shelf || (SHELF[l[4]] ?? l[4]);
     // One title by one author in one language comes in once: the copy most people read.
-    const key = [title, ar.join(), lang].join("|"), old = seen.get(key);
-    const book: Book = { n, subject, title: cleanTitle(r.t), author: who.map((a) => personName(a.n!) + years(a)).join(", ") || "Anonymous", lang, ar: [title, ar.join(" و") || (r.ag.some((a) => /^(?:Various|Multiple)\b/i.test(a.n ?? "")) ? "مؤلفون مختلفون" : "مجهول المؤلف")], pop: r.dl, ...(yearOf(r) ? { year: yearOf(r) } : {}) };
+    const key = [title, ar.join(), lang].join("|"), twin = seen.get(key);
+    const book: Book = { n, subject, title: cleanTitle(r.t), author: who.map((a) => personName(a.n!) + years(a)).join(", ") || "Anonymous", lang, ar: [title, ar.join(" و") || (r.ag.some((a) => /^(?:Various|Multiple)\b/i.test(a.n ?? "")) ? "مؤلفون مختلفون" : "مجهول المؤلف")], pop: r.dl, ...(old ?? yearOf(r) ? { year: old ?? yearOf(r) } : {}) };
     const rest = ag.filter((a) => !who.includes(a)).slice(0, 6).map((a) => personName(a.n!) + years(a)); if (rest.length) book.people = rest;
-    if (old !== undefined) { no("a second copy"); if (out[old].pop < book.pop) out[old] = book; continue; }
+    if (twin !== undefined) { no("a second copy"); if (out[twin].pop < book.pop) out[twin] = book; continue; }
     seen.set(key, out.length); out.push(book);
   }
   console.error(out.length, "books;", JSON.stringify(why));

@@ -1614,7 +1614,7 @@ form.bigsearch{cursor:auto}
 :root[data-mode="dark"] .partners .lgp .lt,:root:not([data-mode="dark"]) .partners .lgp .dk{display:none}
 :root[data-mode="dark"] .partners .lgp .he{filter:brightness(0) invert(1)}
 /* El Messiri draws the thousands separator «٬» as a dot, which reads as a zero: numbers in the ledgers take the interface font */
-.ledger b,.mt-sieve b{font-family:var(--f-ui)}
+.app .ledger b,.app .mt-sieve b,.app .facts b,.app td.pts{font-family:var(--f-ui)}
 /* a link inside the colophon's fine print stays in its line */
 .colophon .fine span a{display:inline;padding:0}
 
@@ -2711,6 +2711,15 @@ body.r2-guide-on .r2-guide{display:block}
 .pg-text a.turn{display:grid;place-items:center;line-height:1}.pg-text a.turn:hover{border-color:var(--ink-3)}
 @container app (max-width:760px){.r2-list{columns:1}.r2-entry{padding:18px}.r2-v{grid-template-columns:1fr}.r2-v span:last-child{text-align:end;text-align-last:end}.r2-v span:first-child{text-align:start;text-align-last:start}
   .pg-text a.turn{display:none}.pg-text .book-head{flex-wrap:nowrap;align-items:flex-start}.r2-one .pg{min-height:0}.pg-text .pg-tx{text-align:start}.pg-text .web{padding:18px 16px}}
+.pg-hadith .r2-ktb{border-bottom:1px solid var(--rule);scroll-margin-top:90px}
+.pg-hadith .r2-ktb summary{display:flex;align-items:baseline;gap:14px;padding:13px 2px;cursor:pointer;list-style:none}
+.pg-hadith .r2-ktb summary::-webkit-details-marker{display:none}
+.pg-hadith .r2-ktb summary::before{content:"";width:7px;height:7px;flex:none;border:solid var(--ink-3);border-width:0 0 1.6px 1.6px;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+.pg-hadith .r2-ktb[open] summary::before{transform:translateY(-4px) rotate(-45deg)}
+.pg-hadith .r2-ktb .kt{flex:1;font:600 19px/1.6 var(--f-text);color:var(--ink)}
+.pg-hadith .r2-ktb summary .m{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.pg-hadith .r2-ktb summary:hover .kt{color:var(--rubric)}
+.pg-hadith .r2-ktb .r2-chs{padding:0 22px 14px 0}
 
 /* ================= live-readers3.css ================= */
 /* entry.html, part.html, scan.html (p-readers3.js and the three page scripts). r3- names are shared by the three. */

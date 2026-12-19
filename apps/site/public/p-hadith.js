@@ -507,13 +507,19 @@
       if (!x) { empty("لا باب بهذا الرقم.", '<a href="/hadith.html?c=' + col + '">' + esc(c.title) + "</a>"); return; }
       return chapter(col, chs, x, page, null);
     }
-    var html = "", book = null, nb = 0, total = 0;
+    // the books («كتب») as an index: each opens to its chapters, one at a time
+    var BAB = ["باب واحد", "بابان", "أبواب", "باباً"], books = [], total = 0;
     chs.forEach(function (y) {
       total += y.count || 0;
-      if (y.book !== book) { if (book !== null) html += "</div>"; nb++; html += '<h3 class="headmark" id="k' + y.ch + '">' + show(y.book || c.title) + '</h3><div class="r2-chs">'; book = y.book; }
-      html += '<a class="pr" href="/hadith.html?c=' + col + "&ch=" + y.ch + '"><span class="no">' + ar(y.from_n || y.first) + '</span><span class="fl">' + show(y.chapter || y.book || "—") + '</span><span class="m">' + count(y.count, NARR) + "</span></a>";
+      var k = books[books.length - 1];
+      if (!k || k.name !== y.book) { k = { name: y.book, id: "k" + y.ch, chs: [], n: 0 }; books.push(k); }
+      k.chs.push(y); k.n += y.count || 0;
     });
-    if (book !== null) html += "</div>";
+    var nb = books.length, html = books.map(function (k) {
+      return '<details class="r2-ktb" name="r2-kitab" id="' + k.id + '"' + (nb === 1 ? " open" : "") + '><summary><span class="kt">' + show(k.name || c.title) + '</span><span class="m">' + count(k.chs.length, BAB) + "، " + count(k.n, NARR) + '</span></summary><div class="r2-chs">' + k.chs.map(function (y) {
+        return '<a class="pr" href="/hadith.html?c=' + col + "&ch=" + y.ch + '"><span class="no">' + ar(y.from_n || y.first) + '</span><span class="fl">' + show(y.chapter || y.book || "—") + '</span><span class="m">' + count(y.count, NARR) + "</span></a>";
+      }).join("") + "</div></details>";
+    }).join("");
     var n = R.nSources(c.work), spec = sealSpec(n, 1, 0);
     D.sealInfo = function () {
       return { title: "دليل الكتاب", sub: c.title, html: R.dsec("المصادر") + R.dsources(R.sources(c.work, ["digital", c.title + " في OpenITI", "النص المعروض هنا"])) +
@@ -528,6 +534,6 @@
     // the collection read against its other editions, and what each copy says of its print («سجل الطبعة»)
     R.versions.work($(".r2-vwork", view), "hadith", c.key);
     R.record($(".r2-rec", view), R.hadithWork(c.key));
-    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: "start" }); }
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) { if (t.tagName === "DETAILS") t.open = true; t.scrollIntoView({ block: "start" }); } }
   }).catch(fail);
 })();

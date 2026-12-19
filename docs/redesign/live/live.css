@@ -44,6 +44,6 @@ form.bigsearch{cursor:auto}
 :root[data-mode="dark"] .partners .lgp .lt,:root:not([data-mode="dark"]) .partners .lgp .dk{display:none}
 :root[data-mode="dark"] .partners .lgp .he{filter:brightness(0) invert(1)}
 /* El Messiri draws the thousands separator «٬» as a dot, which reads as a zero: numbers in the ledgers take the interface font */
-.ledger b,.mt-sieve b{font-family:var(--f-ui)}
+.app .ledger b,.app .mt-sieve b,.app .facts b,.app td.pts{font-family:var(--f-ui)}
 /* a link inside the colophon's fine print stays in its line */
 .colophon .fine span a{display:inline;padding:0}

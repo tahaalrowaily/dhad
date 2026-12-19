@@ -21,7 +21,7 @@ import { formatRef } from "../packages/core/src/texts.ts";
 import type { Candidate } from "../packages/core/src/translate.ts";
 import type { BookIndex } from "../apps/api/src/shelf.ts";
 
-export interface Listed { n: number; subject: string; title: string; author: string; lang: string; year?: number; people?: string[]; goal?: boolean; /** Text before this line is front matter. */ from?: string; /** Text from this line on is back matter. */ to?: string }
+export interface Listed { n: number; subject: string; title: string; author: string; lang: string; year?: number; people?: string[]; goal?: boolean; /** Text before this line is front matter. */ from?: string; /** Text from this line on is back matter. */ to?: string; /** Its title and author in Arabic. */ ar?: [string, string] }
 export interface Para { t: string; k: "p" | "h" | "v"; top?: boolean }
 /** A picture of the book: its file, its size, and the paragraph of the passage it follows (0: before the first). */
 export interface Pic { at: number; f: string; w: number; h: number }
@@ -29,7 +29,9 @@ export interface Passage { paras: string[]; kinds: string; words: number; chapte
 
 export const PASSAGE_WORDS = 500;
 const CACHE = "data/cache/gutenberg";
-const wc = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+/** Words; in a script written without spaces, two characters stand for a word. */
+const HAN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+export const wc = (s: string) => { const h = (s.match(HAN) ?? []).length; return h * 5 > s.length ? Math.ceil(h / 2) : s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length; };
 
 /** The book's own text: without Gutenberg's header and licence, its producers' notes and its picture captions. */
 export function bookText(raw: string): string {
@@ -56,6 +58,8 @@ export function paragraphs(text: string): Para[] {
     if (!/[\p{L}\p{N}]/u.test(joined)) continue; // a row of stars between scenes, the edge of a box
     const short = joined.length <= 110 && lines.length <= 3, upper = /\p{Lu}/u.test(joined) && !/\p{Ll}/u.test(joined.replace(/\b(?:and|of|the|to|in)\b/g, ""));
     if (short && (gap >= 4 && !/[.,;:!?…—-]["'”’)]*$/.test(joined) || HEAD.test(joined) && (upper || gap >= 3) || upper && gap >= 3 && wc(joined) <= 14)) { out.push({ t: joined, k: "h", top: gap >= 4 || HEAD.test(joined) }); continue; }
+    // A table keeps its lines too, its columns marked.
+    if (lines.length >= 3 && lines.filter((l) => /\S {3,}\S|\S\s*\|\s*\S/.test(l)).length >= lines.length * 0.6) { out.push({ t: lines.filter((l) => /[\p{L}\p{N}]/u.test(l)).map((l) => clean(l.trim().replace(/^\||\|$/g, "").replace(/ {3,}|\s*\|\s*/g, " | "))).join("\n"), k: "v" }); continue; }
     // Verse: several lines, set in from the margin or all well short of a full line.
     const indent = lines.every((l) => /^\s{2,}/.test(l)), longest = Math.max(...lines.map((l) => l.trim().length));
     const starts = lines.filter((l) => /^[\s"'“‘«(\[_—-]*\p{Lu}/u.test(l)).length; // a line of verse opens with a capital
@@ -70,12 +74,45 @@ function split(p: Para): Para[] {
   if (p.k !== "p" || wc(p.t) <= PASSAGE_WORDS * 1.3) return [p];
   const out: Para[] = [];
   let cur = "";
-  for (const s of p.t.match(/[^.!?]+(?:[.!?]+["'”’)\]]*\s*|$)/g) ?? [p.t]) {
+  for (const s of p.t.match(/[^.!?。！？]+(?:[.!?。！？]+["'”’」』)\]]*\s*|$)/g) ?? [p.t]) {
     if (cur && wc(cur) + wc(s) > PASSAGE_WORDS * 0.8) { out.push({ ...p, t: cur.trim() }); cur = ""; }
     cur += s;
   }
   if (cur.trim()) out.push({ ...p, t: cur.trim() });
   return out;
+}
+
+const HEADY = /^(?:\d+|[ivxlc]+)\b|chapter|kapitel|chapitre|cap[ií]tulo|hoofdstuk|luku|book|act|preface|introduction|foreword|prologue|pr[ée]face|vorwort|einleitung|prefazione|pr[óo]logo|voorrede|inleiding|canto|part\b/i;
+/** Text a reader came for: a paragraph of sentences, or a stanza. Not a line of contents, a title page or an index. */
+function real(p: Para): boolean {
+  if (p.k === "h") return false;
+  if (p.k === "v") { const l = p.t.split("\n"); return l.length >= 4 && l.filter((x) => /\d\s*$|^\s*(?:chapter|chap\.|[ivxlc]+\.)\s/i.test(x)).length < l.length * 0.4; }
+  return wc(p.t) >= 25 && (p.t.match(/\bchap(?:ter|itre|\.)/gi) ?? []).length < 4 && !/\.{4}|(?:\. ){4}|[\s,]\d{1,3}$/.test(p.t) && (p.t.match(/—/g) ?? []).length < Math.max(4, wc(p.t) / 12) && /\p{Ll}/u.test(p.t);
+}
+/** Cuts what stands before the text (title page, list of chapters) and after it (index, publisher's lists). */
+export function trim(paras: Para[]): Para[] {
+  // The volunteers' own notes about their copy, first or last.
+  const NOTE = /^\W*(?:e?text )?(?:transcriber|transcription|anmerkungen? zur transkription|notes? (?:du|de la|sur la|de) transcri|note al testo|nota d\w* (?:trascri|transcri)|opmerkingen van de bewerker|etext editor|(?:the following )?typographical errors|list of corrections)/i;
+  const n0 = paras.slice(0, 12).findIndex((p) => NOTE.test(p.t));
+  if (n0 >= 0) { const next = paras.slice(n0 + 1, n0 + 40).findIndex((p) => p.k === "h"); if (next >= 0) paras = paras.slice(n0 + 1 + next); }
+  const n1 = paras.findIndex((p, i) => i > paras.length * 0.93 && NOTE.test(p.t));
+  if (n1 > 0) paras = paras.slice(0, n1);
+  let a = -1;
+  for (let i = 0; i < paras.length * 0.5 && a < 0; i++) if (real(paras[i]) && paras.slice(i, i + 7).filter(real).length >= Math.min(3, paras.length - i)) a = i;
+  if (a < 0) a = 0;
+  // Its heading stands just before it.
+  for (let k = 0; k < 5 && a > 0; k++) { const p = paras[a - 1]; if (p.k !== "h" && (wc(p.t) > 14 || paras[a - 2]?.k !== "h") || /^(?:contents|table des mati[èe]res|inhalt|[íi]ndice|inhoud|illustrations|sis[äa]llys)/i.test(p.t)) break; a--; if (p.k === "h" && HEADY.test(p.t)) { if (a > 0 && paras[a - 1].k === "h" && HEADY.test(paras[a - 1].t)) a--; break; } }
+  let z = paras.length;
+  for (let i = Math.floor(paras.length * 0.6); i < z; i++) {
+    const t = paras[i].t;
+    if (wc(t) > 8) continue;
+    const rest = paras.slice(i + 1), lines = rest.flatMap((p) => p.t.split("\n")), listed = lines.filter((l) => l.length < 200 && /\d[\d,;.\s–—-]*$|, \d+/.test(l)).length;
+    if (/^(?:general |alphabetical |analytical )?index\b|^(?:register|sachregister|namenregister|table des mati[èe]res|table alphab[ée]tique|inhalt(?:sverzeichnis)?|[íi]ndice|contents)\b/i.test(t) && rest.length && listed >= lines.length * 0.4) { z = i; break; }
+    if (i > paras.length * 0.9 && /^(?:the end|end|finis|fin|ende|fine|einde|loppu|fim|slut)[\s.!]*$/i.test(t)) { z = rest.some((p) => /^(?:foot)?notes?\b|anmerkungen|noten/i.test(p.t)) ? z : i; break; }
+  }
+  // Too little left: the book is not of the usual shape, and is kept whole.
+  const out = paras.slice(a, z), all = paras.reduce((n, p) => n + wc(p.t), 0), kept = out.reduce((n, p) => n + wc(p.t), 0);
+  return kept < all * 0.6 ? paras : out;
 }
 
 export function cut(paras: Para[], title: string): { passages: Passage[]; chapters: { title: string; from: number }[] } {
@@ -97,7 +134,7 @@ export function cut(paras: Para[], title: string): { passages: Passage[]; chapte
     // «CHAPTER I» and the chapter's name under it, or a title page of a few words before the first chapter.
     if (opens && (prevHead || chapters.length && words < 50 && passages.length + 1 === chapters.at(-1)!.from)) { if (!chapters.at(-1)!.title.includes(p.t)) chapters.at(-1)!.title += /^(?:the|la|le|il)$/i.test(chapters.at(-1)!.title) ? " " + p.t : ": " + p.t; }
     else if (opens || !chapters.length) { flush(); chapters.push({ title: opens ? p.t : title, from: passages.length + 1 }); }
-    else if (words >= 60 && words + w > PASSAGE_WORDS * 1.2 || words >= PASSAGE_WORDS && p.k !== "v") flush();
+    else if (words >= 60 && words + w > PASSAGE_WORDS * 1.2 || words >= PASSAGE_WORDS * (p.k === "v" ? 1.4 : 1)) flush();
     prevHead = !!opens;
     cur.push(p); words += w;
   }
@@ -185,7 +222,7 @@ export function makeBook(b: Listed, raw: string) {
   let text = bookText(raw);
   if (b.from) { const i = text.indexOf("\n" + b.from); if (i < 0) throw new Error(`${b.n}: no line «${b.from}»`); text = "\n\n\n\n" + text.slice(i + 1); }
   if (b.to) { const i = text.indexOf("\n" + b.to); if (i < 0) throw new Error(`${b.n}: no line «${b.to}»`); text = text.slice(0, i + 1); }
-  const paras = paragraphs(text), { passages, chapters } = cut(paras, b.title);
+  const whole = paragraphs(text), paras = b.from || b.to ? whole : trim(whole), { passages, chapters } = cut(paras, b.title);
   return { paras, passages, chapters: chapters.length > 1 ? chapters : [{ title: b.title, from: 1 }], names: names(paras, b.lang), words: passages.reduce((a, p) => a + p.words, 0) };
 }
 

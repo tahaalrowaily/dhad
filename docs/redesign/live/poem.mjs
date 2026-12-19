@@ -51,5 +51,5 @@ const body = `
   </div>
 </div>
 <div id="credit">نصوص الدواوين من OpenITI بترخيص <bdi dir="ltr">CC BY-NC-SA 4.0</bdi>.</div>`;
-page(file, body, { scripts: '<script src="/p-reader.js?v=1"></script>\n<script src="/p-poem.js?v=1"></script>\n' });
+page(file, body, { scripts: '<script src="/p-reader.js?v=1"></script>\n<script src="/p-poem.js?v=2"></script>\n' });
 console.log('poem.html');

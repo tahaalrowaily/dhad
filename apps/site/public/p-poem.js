@@ -328,7 +328,7 @@
 
   Promise.all([
     fetch("/api/poem/" + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw r.status; return r.json(); }),
-    fetch("/data/catalog.json").then(function (r) { return r.ok ? r.json() : { works: [] }; }).catch(function () { return { works: [] }; }),
+    fetch("/data/catalog-diwans.json").then(function (r) { return r.ok ? r.json() : { works: [] }; }).catch(function () { return { works: [] }; }),
     R.loadSources()
   ]).then(function (a) { render(a[0], a[1], a[2]); })
     .catch(function (e) { if (e === 404) wait('هذه القصيدة غير موجودة. <a href="/library.html?k=diwan">الدواوين</a>.'); else { console.error(e); wait(""); window.dhadError($("#p-wait"), "تعذّر تحميل القصيدة", null, e); } });

@@ -71,7 +71,7 @@ machine-read text to start from.
 | — Hindi, Persian, Ottoman and Turkish | | 9,977, 6,400 and 2,996 ✓ | |
 | — about Islam, the Arabs and their lands, in English | History and travel by others; religious ones held | 7,085 ✓ | |
 | Open Library, open to read | The catalogue over the Internet Archive's books | 1,960,374 ✓ | Catalogue free; each book has its own rights |
-| Bavarian State Library | European books from the 8th century on | about 2.7 million titles | Those with the Public Domain Mark: any use |
+| Bavarian State Library | European books | about 2.7 million titles | Those with the Public Domain Mark: any use |
 | Biodiversity Heritage Library | Plants, animals, voyages | 286,662 items ✓ | Public domain mostly; each says |
 | Wellcome Collection | History of medicine | 142,304 public domain and 62,657 CC BY ✓ | Public Domain Mark, CC BY |
 | British Library, 19th century books | Literature, history, travel | about 65,000 volumes | Public domain |
@@ -98,7 +98,7 @@ machine-read text to start from.
    does not give, and are looked up first.
 3. **Wikisource and the other typed sources,** for the languages Gutenberg is thin in: Chinese, Russian, Persian,
    Sanskrit, Japanese, Greek, Latin.
-4. **Children's stories and open textbooks:** short, modern, and wanted most by readers.
+4. **Children's stories and open textbooks:** short and modern.
 5. **Academic books under CC BY,** by subject.
 6. **Scanned books,** where a reader or an agent asks for one. First those about the Arabs and their lands.
 7. **Papers, newspapers and documents,** last.

@@ -105,6 +105,6 @@ export function scanTask(item: { id: string; ia?: string; sub?: string; leaves?:
     id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
     image: pageImage(item, page),
     viewer: pageViewer(item, page),
-    book: item.poet ? { title: item.title, poet: item.poet, year: item.year } : { title: item.title, author: item.author, year: item.year },
+    book: item.poet ? { title: item.title, poet: item.poet, year: item.year } : { title: item.title, author: item.author || null, year: item.year },
   };
 }

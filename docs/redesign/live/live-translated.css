@@ -9,27 +9,26 @@
 .pg-tr .sortby select{height:36px;max-width:min(60cqi,340px);border:1px solid var(--rule);border-radius:10px;background:var(--leaf);color:var(--ink);font:500 14px/1 var(--f-ui);padding:0 12px}
 .pg-tr .lib-shelves .sortby{margin-inline-start:auto}
 
-/* a cover: the book's own colour, its title, its author; under it the language and how far it has come */
-.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 22px}
-.cover{--c:var(--ink-2);display:block;color:var(--ink)}
-.cover .cv{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/3.9;padding:20px 18px 16px 24px;background:var(--c);color:var(--leaf);border-radius:10px 3px 3px 10px;border-radius:4px 10px 10px 4px;box-shadow:inset 6px 0 0 -3px color-mix(in srgb,var(--leaf) 28%,transparent),0 12px 22px -16px rgba(0,0,0,.6);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-[dir="rtl"] .cover .cv{border-radius:10px 4px 4px 10px;padding:20px 24px 16px 18px;box-shadow:inset -6px 0 0 -3px color-mix(in srgb,var(--leaf) 28%,transparent),0 12px 22px -16px rgba(0,0,0,.6)}
-.cover:hover .cv{transform:translateY(-5px);box-shadow:inset -6px 0 0 -3px color-mix(in srgb,var(--leaf) 28%,transparent),0 22px 28px -18px rgba(0,0,0,.6)}
+/* a book on the shelf: the cover of an old edition, or a card in its shape with the original title; under it the Arabic
+   title, the author, the language and how far it has come */
+.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 22px}
+.cover{--c:var(--ink-2);display:flex;flex-direction:column;color:var(--ink)}
+.cover .cv{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;padding:18px 16px;overflow:hidden;background:var(--leaf);border:1px solid var(--rule);border-left:8px solid color-mix(in srgb,var(--c) 78%,var(--leaf));border-radius:4px 8px 8px 4px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.cover .cv.has{display:block;padding:0;border-left-width:1px;background:var(--well)}
+.cover .cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.cover:hover .cv{transform:translateY(-4px);box-shadow:var(--shadow)}
 .cover:hover{color:var(--ink)}
-.cover .ct{font:700 27px/1.4 var(--f-text);text-align:start;overflow-wrap:anywhere}
-.cover .ct.sm{font-size:22px}.cover .ct.xs{font-size:18px;line-height:1.45}
-.cover .ca{font:400 14px/1.4 var(--f-ui);opacity:.92}
-.cover .cf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-3)}
+.cover .ct{font:500 22px/1.35 var(--f-text);overflow-wrap:anywhere}
+.cover .ct.sm{font-size:20px}.cover .ct.xs{font-size:16px;line-height:1.45}
+.cover .ca{font:400 14px/1.4 var(--f-ui);color:var(--ink-2)}
+.cover .cn{margin-top:12px;font:600 16px/1.5 var(--f-title)}
+.cover .cw{font-size:14px;line-height:1.6;color:var(--ink-2)}
+:root[data-theme="dark"] :is(.cover .cv img,.bk-c){filter:brightness(.88)}
+.cover .cf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px;font-size:14px;line-height:1.4;color:var(--ink-3)}
 .cover .cp{position:relative;flex:0 1 70px;height:6px;border-radius:9px;background:var(--rule);overflow:hidden}
 .cover .cp i{position:absolute;inset-block:0;inset-inline-start:0;background:color-mix(in srgb,var(--verd) 40%,var(--rule));border-radius:9px}
 .cover .cp i.k{background:var(--verd)}
-.cover.ghost{aspect-ratio:3/4.3;border-radius:8px;background:var(--well);opacity:.6}
-/* each shelf sets its covers its own way */
-.cover.v-children .cv{justify-content:flex-start;gap:8px}.cover.v-children .ct{font-family:var(--f-title);font-weight:600}
-.cover.v-drama .cv{text-align:center}.cover.v-drama .ct{text-align:center;margin-block:auto 0}.cover.v-drama .ca{margin-block:10px auto}
-.cover.v-science .ct,.cover.v-technology .ct,.cover.v-medicine .ct,.cover.v-math .ct{font-family:var(--f-ui);font-weight:500;font-size:21px}
-.cover.v-science .ct.sm,.cover.v-technology .ct.sm,.cover.v-medicine .ct.sm,.cover.v-math .ct.sm{font-size:18px}
-.cover.v-science .ct.xs,.cover.v-technology .ct.xs,.cover.v-medicine .ct.xs,.cover.v-math .ct.xs{font-size:16px}
+.cover.ghost{aspect-ratio:2/3.6;border-radius:8px;background:var(--well);opacity:.6}
 
 /* the two leaves */
 .leaves path{fill:none;stroke:var(--ink-3);stroke-width:1.3;stroke-linejoin:round}
@@ -40,6 +39,9 @@
 
 /* one book */
 .pg-tr .bk{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;padding-inline-start:20px;border-inline-start:6px solid var(--c);border-radius:3px;margin:8px 0 24px}
+.pg-tr .bk.has{padding:0;border:0;border-radius:0;justify-content:flex-start;align-items:center;gap:14px 24px}
+.pg-tr .bk.has .bk-s{margin-inline-start:auto;align-self:flex-end}
+.bk-c{flex:none;width:112px;height:auto;max-height:172px;object-fit:cover;object-position:50% 0;border:1px solid var(--rule);border-radius:4px 8px 8px 4px}
 .pg-tr .bk h1{font:700 40px/1.4 var(--f-text)}
 .pg-tr .bk .by{font-size:16px;color:var(--ink-2)}
 .pg-tr .bk .ot{font:400 16px/1.6 var(--f-ui);color:var(--ink-3);text-align:end}
@@ -117,8 +119,8 @@
   .pg-tr .lib-shelves{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
   .pg-tr .lib-shelves>*{flex:none}
   .covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-  .cover .cv{padding:16px 18px 12px 14px!important}
-  .cover .ct{font-size:22px}.cover .ct.sm{font-size:19px}.cover .ct.xs{font-size:16px}
+  .cover .cv:not(.has){padding:14px 12px}
+  .cover .ct{font-size:20px}.cover .ct.sm{font-size:18px}.cover .ct.xs{font-size:14px}.bk-c{width:88px}
   .cover .ca{font-size:14px}
   .tw-sheet{padding:20px 18px 26px}
   .tw-sheet .psg{padding-inline-start:0}
@@ -131,3 +133,7 @@
   .pg-tr .lensbar{gap:8px}
   .pg-tr .lensbar .btn{margin-inline-start:0}
 }
+/* ---- the book's own pictures, between its paragraphs ---- */
+.psg .pic{margin:22px auto;display:flex;justify-content:center}
+.psg .pic img{display:block;width:auto;height:auto;max-width:min(100%,480px);max-height:70vh;border-radius:6px;background:#fff}
+[data-mode="dark"] .psg .pic img{filter:brightness(.88)}

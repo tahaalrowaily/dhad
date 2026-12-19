@@ -34,6 +34,10 @@ export const WORK: Record<string, [string, string]> = {
   bio: ["تقسيم ترجمة راوٍ", "split a narrator's entry"],
   proverb: ["تقسيم مثل وشرحه", "split a proverb's entry"],
   spell: ["كلمات المدقق الإملائي", "tag words for the spell checker"],
+  translate: ["ترجمة كتاب أجنبي إلى العربية", "translate a passage of a foreign book into Arabic"],
+  compare: ["مقابلة ترجمة بأصلها", "compare a translation with its original"],
+  mend: ["تصحيح ترجمة", "correct a translation"],
+  terms: ["أسماء كتاب قبل ترجمته", "fix the Arabic names of a book before it is translated"],
   oss: ["إصلاح العربية في برنامج مفتوح المصدر", "fix Arabic support in an open-source project"],
 };
 
@@ -52,7 +56,7 @@ export function describe(task: any, site: string): About {
     return { ar: `${wa}: ${h}`, en: `${we}: ${h}`, href: at(`/hadith.html?h=${encodeURIComponent(h)}`) };
   }
   if (task.poem?.sura) {
-    return { ar: `${wa}: ${task.poem.title.replace(/\d+/g, (d: string) => ar(d))} (${ayat(lines)})`, en: `${we}: Quran, sura ${task.poem.sura}, ${lines} verses`, href: at(`/quran.html?s=${task.poem.sura}`) };
+    return { ar: `${wa}: ${task.poem.title.replace(/\d+/g, (d: string) => ar(d))} (${ayat(lines)})`, en: `${we}: Quran, sura ${task.poem.sura}, ${lines} verses`, href: at(`/quran.html?s=${task.poem.sura}${/a0*(\d+)$/.exec(String(task.id))?.[1] ? "#v" + /a0*(\d+)$/.exec(String(task.id))![1] : ""}`) };
   }
   if (task.poem) {
     const t = String(task.poem.title).replace(/\d+/g, (d: string) => ar(d)), open = task.poem.opening ? ` «${task.poem.opening}»` : "";
@@ -60,6 +64,10 @@ export function describe(task: any, site: string): About {
   }
   if (task.section === "scan") {
     return { ar: `${wa}: الصفحة ${ar(task.page)} من «${task.book?.title ?? ""}»`, en: `${we}: page ${task.page} of «${task.book?.title ?? ""}»`, href: at(`/scan.html?id=${encodeURIComponent(task.id)}`) };
+  }
+  if (task.shelf) {
+    const b = task.book, t = b.title_ar ?? b.title, n = task.passage;
+    return { ar: `${wa}: ${n ? `المقطع ${ar(n)} من ${ar(b.passages)} من ` : ""}«${t}»`, en: `${we}: ${n ? `passage ${n} of ${b.passages} of ` : ""}«${b.title}» by ${b.author}`, href: at(`/translated.html?id=${encodeURIComponent(b.id)}${n ? "&p=" + n : ""}`) };
   }
   if (task.book?.part) {
     const b = task.book;

@@ -10,6 +10,7 @@ import {
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 import { describe, Session, WORK, ar, mahamm } from "./friendly.ts";
+import { SHELF_SECTIONS, checkTerms, checkTranslate, checkCompare, checkMend } from "../../core/src/translate.ts";
 
 /** Reference texts for local checks: the Tanzil Quran and the diwans' lines, from this repository. */
 function localRefs(): Map<string, string> {
@@ -29,7 +30,7 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          and the goal your owner chose (n tasks)
   dhad summary                           what this session did, in Arabic and English, with links
   dhad next --section any                let the site choose a section that suits a newcomer
-  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb]
+  dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb|translate]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
@@ -184,6 +185,10 @@ async function main() {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
+    if (task.section === "terms") return printVerdict(checkTerms(task, sub));
+    if (task.section === "translate") return printVerdict(checkTranslate(task, sub));
+    if (task.section === "compare") return printVerdict(checkCompare(task, sub));
+    if (task.section === "mend") return printVerdict(checkMend(task, sub));
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
     if (task.section === "irab") return printVerdict(checkIrab(task, sub, { strict: true }));
     if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));
@@ -278,6 +283,11 @@ async function main() {
 
   if (cmd === "next") {
     let section = arg("--section") ?? "meter";
+    // Left to the site, one task in four is a translated book's; the rest is the Arabic heritage (docs/PLAN-more-books.md).
+    if (section === "any" && Math.random() < 0.25) {
+      const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
+      if ((stats?.tasks ?? []).some((t: any) => SHELF_SECTIONS.has(t.section) && t.status === "open" && t.n > 0)) section = "translate";
+    }
     if (section === "any") {
       // The site chooses: one of the sections a newcomer can do well, among those with open tasks.
       const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;

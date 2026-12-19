@@ -40,7 +40,7 @@
         }).join("") + "</tbody></table></section>";
     }).join("");
   }
-  $(".mt-filter").addEventListener("seg", function (e) { cls = e.detail.getAttribute("data-c"); draw(); });
+  $(".mt-filter").addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (!b) return; cls = b.getAttribute("data-c"); $$(".mt-filter button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); draw(); });
   // The API gives 500 slips a page; read them all.
   function slips(after, got) {
     return fetch("/api/slips" + (after ? "?after=" + after : "")).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {

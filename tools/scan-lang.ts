@@ -32,11 +32,11 @@ export function sampleVerdict(text: string): { verdict: "latin" | "persian" | "a
 async function sample(id: string): Promise<string | null> {
   for (let i = 0; i < 4; i++) {
     try {
-      const files = await (await fetch(`https://archive.org/metadata/${id}/files`, { headers: UA })).json();
+      const files = await (await fetch(`https://archive.org/metadata/${id}/files`, { headers: UA, signal: AbortSignal.timeout(20_000) })).json();
       const f = (files?.result ?? []).find((x: any) => String(x.name).endsWith("_djvu.txt"));
       if (!f) return null;
       const size = Number(f.size) || 0, from = Math.floor(size / 3);
-      const r = await fetch(`https://archive.org/download/${id}/${encodeURIComponent(f.name)}`, { headers: { ...UA, range: `bytes=${from}-${from + 60000}` } });
+      const r = await fetch(`https://archive.org/download/${id}/${encodeURIComponent(f.name)}`, { headers: { ...UA, range: `bytes=${from}-${from + 60000}` }, signal: AbortSignal.timeout(30_000) });
       if (r.ok) return new TextDecoder().decode(new Uint8Array(await r.arrayBuffer())).slice(1);
     } catch { /* retry */ }
     await new Promise((ok) => setTimeout(ok, 2000 * (i + 1)));
@@ -55,7 +55,7 @@ if (import.meta.main) {
   const save = () => writeFileSync(out, JSON.stringify({ about: "The language of each scanned book taken, from a 60 KB sample of archive.org's OCR text (tools/scan-lang.ts): latin, persian (Persian, Ottoman Turkish or Urdu in Arabic letters) or arabic; null when the book has no OCR text.", books: done }, null, 0).replace(/,"(?=[^"]+":\{)/g, ',\n"') + "\n");
   for (let i = 0; i < ids.length; i += 8) {
     await Promise.all(ids.slice(i, i + 8).map(async (id) => { const t = await sample(id); done[id] = t === null ? null : sampleVerdict(t); }));
-    if (i % 200 === 0) { save(); console.error(`${i} of ${ids.length}`); }
+    if (i % 40 === 0) { save(); console.error(`${i} of ${ids.length}`); }
   }
   save();
   const n: Record<string, number> = {};

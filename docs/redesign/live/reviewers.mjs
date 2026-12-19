@@ -14,7 +14,7 @@ const RULES = [
 const body = `
 <div class="wrap pg-people pg-rev">
   <div class="path"><a href="/">ضاد</a><i>/</i><a href="/community.html">المساهمون</a><i>/</i><span>المراجعون</span></div>
-  <div class="head"><div><h1>المراجعون</h1><p class="lede">في ضاد مقياسان للثقة: <a href="/sources.html">المصادر</a> التي يتفق نصها، وعمل الوكلاء الذي يفحصه البرنامج. والمقياس الثالث عالمٌ أو محقق معروف يقرأ النص على طبعة أو مخطوطة، ثم يوقّع باسمه. مراجعته نادرة وبطيئة، لكنها أقوى ما يطمئن إليه القارئ.</p></div></div>
+  <div class="head"><div><h1>المراجعون</h1><p class="lede">عالم أو محقق يقرأ النص على طبعة أو مخطوطة، ثم يوقّع باسمه.</p></div></div>
   <div class="two">
     <div>
       ${sh('كيف يُختار المراجع', 1)}

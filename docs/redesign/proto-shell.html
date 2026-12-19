@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج ضاد</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#d9d4c8;font:500 14px/1.4 system-ui,sans-serif;color:#1c1813}
+.bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1c1813;color:#f6f0e2}
+.bar select,.bar button{height:34px;border:1px solid #4b443a;border-radius:8px;background:#2b2620;color:inherit;font:inherit;padding:0 10px;cursor:pointer}
+.bar select{flex:1;min-width:0;max-width:340px}
+.bar .sp{flex:1}
+.bar .g{display:flex}.bar .g button{border-radius:0;margin-inline-start:-1px}.bar .g button:first-child{border-radius:0 8px 8px 0;margin:0}.bar .g button:last-child{border-radius:8px 0 0 8px}
+.bar button[aria-pressed="true"]{background:#f6f0e2;color:#1c1813}
+.bar :focus-visible{outline:2px solid #8fb0e8;outline-offset:1px}
+.stage{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{border:0;width:100%;height:100%;background:#f3ecdd}
+.phone iframe{width:390px;max-width:100%;height:min(844px,100%);margin:auto;border-radius:18px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5)}
+.say{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:fit-content;max-width:90%;padding:10px 16px;border-radius:999px;background:#1c1813;color:#f6f0e2;opacity:0;pointer-events:none;transition:opacity .2s}.say.on{opacity:1}
+@media (max-width:760px){.bar .w{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="back" aria-label="السابق">السابق</button><select id="pick" aria-label="الصفحة"></select><button type="button" id="next" aria-label="التالي">التالي</button><span class="sp"></span>
+<span class="g w" role="group" aria-label="العرض"><button type="button" data-w="" aria-pressed="true">حاسوب</button><button type="button" data-w="phone" aria-pressed="false">جوال</button></span>
+<span class="g" role="group" aria-label="المظهر"><button type="button" data-t="light" aria-pressed="true">نهار</button><button type="button" data-t="dark" aria-pressed="false">ليل</button></span></div>
+<div class="stage" id="stage"></div><div class="say" id="say" role="status"></div>
+<script type="text/plain" id="pack">%%PACK%%</script>
+<script>
+(async function () {
+  "use strict";
+  var raw = Uint8Array.from(atob(document.getElementById("pack").textContent), function (c) { return c.charCodeAt(0); });
+  var P = JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  var pick = document.getElementById("pick"), stage = document.getElementById("stage"), say = document.getElementById("say"), theme = "light", frame = null, now = "/", st = 0;
+  var group = null;
+  P.pages.forEach(function (p) { if (p[0] || !group) { group = document.createElement("optgroup"); group.label = p[0] || "البداية"; pick.append(group); } group.append(new Option(p[1], p[2])); });
+  function tell(t) { say.textContent = t; say.classList.add("on"); clearTimeout(st); st = setTimeout(function () { say.classList.remove("on"); }, 2400); }
+  // what runs before a page's own scripts: its address, the recorded answers, and where its links go
+  function before(addr, theme) {
+    var top = window.parent.__proto, u = new URL(addr, "https://dhadproject.org"), root = document.documentElement;
+    root.dataset.theme = theme;
+    var go = function (x) { top.go(String(x)); };
+    var loc = { get href() { return u.href; }, set href(x) { go(x); }, get search() { return u.search; }, get pathname() { return u.pathname; }, get hash() { return u.hash; }, set hash(x) { u.hash = x; }, origin: u.origin, host: u.host, hostname: u.hostname, protocol: "https:", replace: go, assign: go, reload: function () { go(addr); }, toString: function () { return u.href; } };
+    var put = function (a, b, x) { if (x != null) try { u = new URL(String(x), u); } catch (e) {} };
+    window.__loc = loc; window.__hist = { replaceState: put, pushState: put, back: function () { top.back(); }, state: null };
+    window.fetch = function (x) {
+      var k = String(x && x.url || x).replace(/^https:\/\/dhadproject\.org/, ""), r = top.answer(k);
+      return r ? Promise.resolve(new Response(r[1], { status: r[0], headers: { "content-type": "application/json" } })) : Promise.reject(new TypeError("not in the prototype: " + k));
+    };
+    var pic = function (el) { var s = el.getAttribute("src"); if (s && s[0] === "/" && s[1] !== "/") { var d = top.pic(s.split("?")[0]); el.setAttribute("src", d || "https://dhadproject.org" + s); } };
+    new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === "attributes") return pic(m.target); m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.tagName === "IMG") pic(n); n.querySelectorAll && n.querySelectorAll("img").forEach(pic); }); }); }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented) return;
+      var h = a.getAttribute("href"); e.preventDefault();
+      if (h[0] === "#") { var t = document.getElementById(decodeURIComponent(h.slice(1))); u.hash = h; window.dispatchEvent(new Event("hashchange")); if (t) { var d = t.closest("details"); if (d) d.open = true; t.scrollIntoView({ behavior: "smooth" }); } return; }
+      go(h[0] === "?" ? u.pathname + h : h);
+    });
+    document.addEventListener("submit", function (e) { if (e.defaultPrevented) return; e.preventDefault(); var f = e.target, q = new URLSearchParams(new FormData(f)); go((f.getAttribute("action") || u.pathname) + "?" + q); });
+  }
+  var esc = function (s) { return s.replace(/<\/(script|style)/gi, "<\\/$1"); };
+  function show(addr) {
+    now = addr; var f = file(addr), h = P.html[f];
+    var body = h.body.replace(/<script[^>]*src="\/([^"?]+)[^"]*"[^>]*><\/script>/g, function (_, s) { return "<script>(function(location,history){" + esc(P.scripts[s] || "") + "\n})(__loc,__hist);<\/script>"; });
+    var doc = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + h.title + "</title><style>" + P.fonts + "</style><style>" + P.css + "</style><script>(" + before.toString() + ")(" + JSON.stringify(addr) + "," + JSON.stringify(theme) + ");<\/script></head>" + body + "</body></html>";
+    var el = document.createElement("iframe"); el.title = h.title; el.srcdoc = doc; stage.replaceChildren(el); frame = el;
+    pick.value = addr; if (pick.selectedIndex < 0) pick.value = (P.pages.find(function (p) { return file(p[2]) === f; }) || [])[2];
+  }
+  function file(a) { var f = a.split(/[?#]/)[0].split("/").pop(); return f ? (/\.html$/.test(f) ? f : f + ".html") : "index.html"; }
+  var past = [];
+  window.__proto = {
+    answer: function (k) { if (P.answers[k]) return P.answers[k]; var d = decodeURIComponent(k), f = Object.keys(P.answers).find(function (x) { return decodeURIComponent(x) === d; }); return P.answers[f]; },
+    pic: function (s) { return P.pics[s]; },
+    back: function () { if (past.length) show(past.pop()); },
+    go: function (x) {
+      if (/^https?:/.test(x) && !/^https:\/\/dhadproject\.org/.test(x)) { window.open(x, "_blank", "noopener"); return; }
+      if (/^(mailto|javascript):/.test(x)) return;
+      x = x.replace(/^(https:\/\/dhadproject\.org|file:\/\/\/(?:.*\/)?(?=[^\/]*$))/, ""); if (x[0] !== "/") x = "/" + x;
+      var f = file(x), plain = x.split("#")[0], same = P.pages.filter(function (p) { return file(p[2]) === f; });
+      if (!same.length) return tell("هذه الصفحة ليست في النموذج");
+      var key = function (a) { return decodeURIComponent(a).replace(/[?&]t=\d/, ""); };
+      var hit = same.find(function (p) { return key(p[2]) === key(plain); });
+      // a page whose answers were not recorded opens as the one of its kind that was
+      if (!hit && /[?]/.test(plain)) { hit = same.find(function (p) { return /[?]/.test(p[2]); }); if (hit) tell("النموذج فيه مثال واحد من هذه الصفحة"); }
+      past.push(now); show(hit ? hit[2] : same[0][2]);
+    },
+  };
+  pick.onchange = function () { past.push(now); show(pick.value); };
+  var step = function (d) { var i = P.pages.findIndex(function (p) { return p[2] === now; }); past.push(now); show(P.pages[(i + d + P.pages.length) % P.pages.length][2]); };
+  document.getElementById("back").onclick = function () { step(-1); }; document.getElementById("next").onclick = function () { step(1); };
+  var press = function (b, all) { all.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); };
+  var ws = [].slice.call(document.querySelectorAll("[data-w]")), ts = [].slice.call(document.querySelectorAll("[data-t]"));
+  ws.forEach(function (b) { b.onclick = function () { press(b, ws); document.body.classList.toggle("phone", !!b.dataset.w); show(now); }; });
+  ts.forEach(function (b) { b.onclick = function () { press(b, ts); theme = b.dataset.t; frame.contentDocument.documentElement.dataset.theme = theme; }; });
+  show(decodeURI(location.hash.slice(1)) && P.pages.some(function (p) { return p[2] === location.hash.slice(1); }) ? location.hash.slice(1) : "/");
+})();
+</script>
+</body>
+</html>

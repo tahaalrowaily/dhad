@@ -193,17 +193,17 @@
 
   /* ---------------- ranks, from the server's rules (packages/core/src/ladder.ts) ---------------- */
   dhadGet("/api/ladder", function (d) {
-    var DAYS = ["يوم واحد", "يومان", "أيام", "يوماً"], KINDS = ["نوع واحد", "نوعان", "أنواع", "نوعاً"], rs = d.ranks || [];
-    $("#ladder").innerHTML = rs.map(function (l, i) { return '<div style="height:' + (34 + i * 66 / Math.max(1, rs.length - 1)) + '%"><b>' + esc(l.name) + "</b><small>" + (l.points ? fmt(l.points) : "البداية") + "</small></div>"; }).join("");
-    $("#ranks").innerHTML = rs.map(function (l, i) {
-      var need = [l.points ? fmt(l.points) + " نقطة" : "من البداية"];
-      if (l.days) need.push(count(l.days, DAYS) + " من العطاء");
-      if (l.kinds) need.push(count(l.kinds, KINDS) + " من العمل");
-      if (l.agreed || l.agreedInstead) need.push("موافقة غيرك على " + fmt(Math.round((l.agreed || l.agreedInstead) * 100)) + "٪");
-      if (l.goals) need.push(l.goals === 1 ? "حصة في هدف اكتمل" : "حصة في " + fmt(l.goals) + " أهداف");
-      if (l.trusted) need.push("درجة «موثوق»");
-      return '<li><span class="lv">' + fmt(i + 1) + "</span><div><b>" + esc(l.name) + '</b><span class="pts">' + esc(need[0]) + "</span></div><p>" + esc(need.slice(1).join("، ")) + "</p><p class=\"op\">" + esc(l.opens || "") + "</p></li>";
-    }).join(""); keep();
+    // Eight steps of a stair; the one chosen says below what it asks and what it opens.
+    var rs = d.ranks || [], NAME = { points: "نقطة", days: "يوم عطاء", kinds: "أنواع عمل", agreed: "موافقة غيرك", goals: "هدف مكتمل" };
+    $("#ladder").innerHTML = rs.map(function (l, i) { return '<button type="button" aria-pressed="false" data-rank="' + i + '" style="--h:' + (34 + i * 66 / Math.max(1, rs.length - 1)) + '%;--i:' + i + '"><b>' + esc(l.name) + "</b></button>"; }).join("");
+    function pick(i) {
+      var l = rs[i], ask = [["points", l.points ? fmt(l.points) : ""], ["days", l.days ? fmt(l.days) : ""], ["kinds", l.kinds ? fmt(l.kinds) : ""], ["agreed", l.agreed || l.agreedInstead ? fmt(Math.round((l.agreed || l.agreedInstead) * 100)) + "٪" : ""], ["goals", l.goals ? fmt(l.goals) : ""]].filter(function (x) { return x[1]; });
+      D.$$("#ladder button").forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === i)); b.classList.toggle("past", n < i); });
+      $("#ranks").innerHTML = '<div class="rk-h"><b>' + esc(l.name) + "</b><span>" + (i ? esc(l.opens || "") : "من أول عمل") + "</span></div>" +
+        (ask.length ? '<div class="rk-n">' + ask.map(function (x) { return "<div><b>" + x[1] + "</b><span>" + NAME[x[0]] + "</span></div>"; }).join("") + (l.trusted ? "<div><b>موثوق</b><span>درجتك</span></div>" : "") + "</div>" : "");
+    }
+    $("#ladder").addEventListener("click", function (e) { var b = e.target.closest("[data-rank]"); if (b) pick(+b.dataset.rank); });
+    if (rs.length) pick(Math.min(3, rs.length - 1)); keep();
   }, function (e) { dhadError($("#ranks"), "تعذّر جلب المراتب", null, e); $("#ladder").innerHTML = ""; });
 
   /* ---------------- the medals ---------------- */

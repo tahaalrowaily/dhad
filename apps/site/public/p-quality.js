@@ -6,6 +6,12 @@
   var $ = D.$, fmt = D.fmt, esc = D.esc;
   D.drawSeals($("#main"));
 
+  // each rule's example plays once, as it comes into view
+  if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.5 }); D.$$(".rl").forEach(function (x) { io.observe(x); }); }
+  // a link to a fold opens it («/quality.html#disputes»)
+  function unfold() { var t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), f = t && t.closest("details.fold"); if (f) { f.open = true; f.scrollIntoView({ block: "start" }); } }
+  addEventListener("hashchange", unfold); unfold();
+
   // Some agents write in English: their words stay one click away (from ui.js dhadArText).
   function arText(s) { s = s == null ? "" : String(s); var a = (s.match(/[؀-ۿ]/g) || []).length, l = (s.match(/[A-Za-z]/g) || []).length; return l > a ? "" : s; }
   function said(s) { return !s || arText(s) ? esc(s) : '<details><summary>كُتب بالإنجليزية، اعرض نصه</summary><span class="en" lang="en">' + esc(s) + "</span></details>"; }

@@ -154,6 +154,33 @@ export function libraryAuthorRule(b: any, found: { candidates: Candidate[][]; na
   return { take: false, reason: "author's death year not found" };
 }
 
+/** The last print year taken without the author's death year (the owner's decision, 2026-12-19). */
+export const OLD_PRINT = 1900;
+/** Shelves where the tradition of the work has to be known: a book there needs an author known to be Sunni. */
+const FAITH = new Set(["quran", "hadith", "fiqh", "creed"]);
+/** Charms, letter magic and divination: no shelf of the library holds them. */
+const CHARMS = /الاوفاق|السيميا|الجفر|الزايرج|طلسم|طلاسم|الرمل(?=$| )|علم الحرف|استخراج الفال|تسخير الجن/;
+/**
+ * A print dated to 1900 whose author's death year is not known. It has been out of copyright in the US since long
+ * ago (95 years from printing), so it is taken, but not when it is a religious work, or may be one (no shelf found
+ * for it): its author is not known, so neither is its tradition.
+ */
+export function oldPrintRule(b: { title: string; year: string; ah?: string; date?: string }, v: Verdict, genre: string | null | undefined): Verdict {
+  if (!/^(author's death year not found|no author named|name too common)/.test(v.reason) || !(Number(b.year) >= 1700 && Number(b.year) <= OLD_PRINT)) return v;
+  // «1900?» is the cataloguer's guess for an undated book; with a Hijri year beside it, it is read from the book.
+  if (/\d\?/.test(b.date ?? "") && !/\b1[23]\d\d\b/.test(b.date ?? "")) return { take: false, reason: `${v.reason}; its date is a guess («${b.date}»)` };
+  // A library writes 1900 for a book of the twentieth century with no date («19--»): without its Hijri year it is no date.
+  if (Number(b.year) === OLD_PRINT && !b.ah && !/\b1[23]\d\d\b/.test(b.date ?? "")) return { take: false, reason: `${v.reason}; «1900» stands for a book without a date` };
+  const t = b.title.replace(/[ً-ْ]/g, "").replace(/[أإآ]/g, "ا");
+  if (CHARMS.test(t)) return { take: false, reason: "charms and letter magic" };
+  if (!genre || genre === "other") return { take: false, reason: `${v.reason}; printed by ${OLD_PRINT}, but its subject is not known, so it may be a religious work of an unknown author` };
+  if (FAITH.has(genre)) return { take: false, reason: `${v.reason}; printed by ${OLD_PRINT}, but a religious work is taken only of an author known to be Sunni` };
+  return { take: true, reason: `printed by ${OLD_PRINT}; ${v.reason}` };
+}
+
+/** A catalogue with no author named puts the printer in its place, or «د.ن» (no publisher): neither wrote the book. */
+export const printerAsAuthor = (a: string) => /^\[?(ال)?مطبعة? |^\[?د\. ?ن|^\[?المكتبة ال|^شركة |^(E\. ?J\. )?Brill|^Anonymous/i.test(a.trim());
+
 /** A print after PD_YEAR (1930 in 2026): still under copyright in the US unless its rights ran out at home before 1996. */
 export function printedLate(b: { year: string; ah?: string }): boolean {
   return b.ah ? ahEndCe(Number(b.ah)) > PD_YEAR + 1 : Number(b.year) > PD_YEAR;
@@ -210,8 +237,11 @@ if (import.meta.main) {
   const names = existsSync("data/scans/titles.json") ? JSON.parse(readFileSync("data/scans/titles.json", "utf8")).titles as Record<string, string> : {};
   // The author in Arabic where the catalogue writes it in Latin letters only (same file, read from the title page or the romanization).
   const authorsAr = existsSync("data/scans/titles.json") ? (JSON.parse(readFileSync("data/scans/titles.json", "utf8")).authors ?? {}) as Record<string, string> : {};
+  // The year of a volume where the catalogue gives the whole set the year it began (al-Manar), read from its own pages.
+  const years = existsSync("data/scans/titles.json") ? (JSON.parse(readFileSync("data/scans/titles.json", "utf8")).years ?? {}) as Record<string, string> : {};
   const current = JSON.parse(readFileSync("data/scans/items.json", "utf8"));
   const have = new Set((current.items as any[]).map((x) => x.id));
+  const hand = genresByHand();
   const left: { id: string; title: string; author: string; year: string; reason: string }[] = [];
   const out = (b: any, reason: string) => left.push({ id: b.id, title: b.title, author: b.author, year: b.year, reason });
   const lang = existsSync("data/scans/lang.json") ? JSON.parse(readFileSync("data/scans/lang.json", "utf8")).books as Record<string, { verdict: string } | null> : {};
@@ -250,8 +280,9 @@ if (import.meta.main) {
     if (twin) { out(b, `a second copy of ${twin.id}`); continue; }
     // A Digital Library of India scan is taken only as a print of one OpenITI work (tools/scan-dli.ts), whose
     // catalogue gives the author's death year; the work has passed the author and religion rules there.
-    const v: Verdict = b.source === "dli" ? { take: true, reason: `a print of ${b.work} (OpenITI)`, died: b.died }
+    let v: Verdict = b.source === "dli" ? { take: true, reason: `a print of ${b.work} (OpenITI)`, died: b.died }
       : lib ? libraryAuthorRule(b, found[b.author], checked) : authorRule(b, whoBears(found[b.author]), checked);
+    if (!v.take) v = oldPrintRule(b, v, hand[b.id] ?? b.work_genre ?? genreOf({ ...b, title: names[b.id] ?? b.title }, hand));
     if (!v.take) { out(b, v.reason); continue; }
     if (printedLate(b)) { const w = lateRule(b, v); if (!w.take) { out(b, w.reason); continue; } }
     // The site types Arabic: a book whose OCR reads Latin letters, or Persian, Ottoman Turkish or Urdu words, is
@@ -273,7 +304,7 @@ if (import.meta.main) {
     copies.set(key, [...(copies.get(key) ?? []), b]);
     addPrint(b);
     const title = lib ? names[b.id] ?? b.title : arabicTitle(b.id, b.title, names);
-    taken.push({ id: b.id, title, ...(title !== (b.catalog_title ?? b.title) ? { catalog_title: b.catalog_title ?? b.title } : {}), author: authorsAr[b.id] ?? b.author, ...(authorsAr[b.id] && authorsAr[b.id] !== b.author ? { catalog_author: b.author } : {}), year: b.year, press: b.press, pages: b.pages,
+    taken.push({ id: b.id, title, ...(title !== (b.catalog_title ?? b.title) ? { catalog_title: b.catalog_title ?? b.title } : {}), author: authorsAr[b.id] ?? (printerAsAuthor(b.author) ? "" : b.author), ...(authorsAr[b.id] && authorsAr[b.id] !== b.author ? { catalog_author: b.author } : {}), year: years[b.id] ?? b.year, press: b.press, pages: b.pages,
       ...(v.died ? { died: v.died } : {}), ...(v.qid ? { wikidata: v.qid } : {}), ...(lib ? { source: b.source } : {}), ...(b.volume ? { volume: b.volume } : {}) });
   }
   writeFileSync("data/cache/scans/would-take.json", JSON.stringify(unsampled));
@@ -284,9 +315,9 @@ if (import.meta.main) {
   // archive.org item (`ia` the item, `sub` the volume's files), each checked against the same rules by hand.
   const added = existsSync("data/scans/added.json") ? JSON.parse(readFileSync("data/scans/added.json", "utf8")).items as any[] : [];
   for (const a of added) if (!have.has(a.id) && !taken.some((x) => x.id === a.id)) taken.push(a);
-  // Every book's shelf (tools/scan-genre.ts), the old ones too.
-  const byId = new Map(harvest.map((b) => [b.id, b])), hand = genresByHand();
-  for (const it of [...current.items, ...taken]) it.genre = hand[it.id] ?? byId.get(it.id)?.work_genre ?? genreOf({ ...byId.get(it.id), ...it }, hand);
+  // Every book's shelf (tools/scan-genre.ts). One already on a shelf stays there: the harvest no longer holds what placed some of them.
+  const byId = new Map(harvest.map((b) => [b.id, b]));
+  for (const it of [...current.items, ...taken]) it.genre = hand[it.id] ?? byId.get(it.id)?.work_genre ?? (it.genre && it.genre !== "other" ? it.genre : undefined) ?? genreOf({ ...byId.get(it.id), ...it }, hand);
   const { items: _, ...rest } = current;
   writeFileSync("data/scans/items.json", "{\n" + Object.entries(rest).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)},\n`).join("") +
     ' "items": [\n' + [...current.items, ...taken].map((x) => "  " + JSON.stringify(x)).join(",\n") + "\n ]\n}\n");

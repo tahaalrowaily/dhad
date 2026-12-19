@@ -1,12 +1,15 @@
-// One transcription task per page of each scanned item in data/scans/items.json (pages are numbered from 0,
-// as archive.org numbers them), as SQL for D1 in files of 100,000 pages, and the books themselves (scan_items):
-//   node tools/scan-tasks.ts --out <dir> [--since <older items.json>]   → <dir>/scan-items.sql, <dir>/scans-NN.sql
-// Pages already on the site are left as they are (INSERT OR IGNORE); with --since, only the books not in the older
-// list get SQL (load it with tools/d1-import.ts, in chunks). It also writes apps/site/public/data/scans.json (each item's title), which the site's task links
-// read, and apps/site/public/data/scan-sources.json (the library that scanned each book not scanned by the
-// Bibliotheca Alexandrina), which the scan pages name.
+// The scanned books of data/scans/items.json for the database: one row a book (scan_items), with the record its page
+// tasks are worked out from. A page gets a row of its own only when an agent takes it (apps/api/src/pages.ts).
+//   node tools/scan-tasks.ts --out <dir> [--since <older items.json>]   → <dir>/scan-items.sql
+//   node tools/scan-tasks.ts --out <dir> --drop-rows                    → <dir>/drop-rows-NN.sql too
+// Safe to run again: a book on the site keeps its place and its printed title. With --since, only the books not in the
+// older list get SQL. --drop-rows writes what takes away the rows of pages nobody has touched, from the time every page
+// had one: a page with any work, lease, note or report keeps its row.
+// It also writes apps/site/public/data/scans.json (each item's title), which the site's task links read, and
+// apps/site/public/data/scan-sources.json (the library that scanned each book not scanned by the Bibliotheca
+// Alexandrina), which the scan pages name.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { isAco, isBonn, scanTask } from "../packages/core/src/index.ts";
+import { scanTask } from "../packages/core/src/index.ts";
 
 /** The libraries that scanned the prints, as the scan pages name them (tools/scan-harvest.ts libraryOf). */
 export const LIBRARY_NAMES: Record<string, string> = {
@@ -38,17 +41,16 @@ if (import.meta.main) {
   writeFileSync("apps/site/public/data/scans.json", JSON.stringify(Object.fromEntries(all.map((x) => [x.id, x.title]))) + "\n");
   writeFileSync("apps/site/public/data/scan-sources.json", JSON.stringify(Object.fromEntries(all.filter((x) => x.source && x.source !== "bibalex")
     .map((x) => [x.id, LIBRARY_NAMES[x.source] ?? "مكتبة أمريكية"]))) + "\n");
+  const record = ({ id, ia, sub, leaves, title, poet, author, year }: any) => JSON.stringify({ id, ia, sub, leaves, title, poet, author: author || undefined, year });
   writeFileSync(`${out}/scan-items.sql`, items.map((x) =>
-    `INSERT OR REPLACE INTO scan_items (id, title, author, year, press, pages, died) VALUES (${q(x.id)}, ${q(x.title)}, ${q(x.poet ?? x.author)}, ${q(x.year)}, ${q(x.press)}, ${Number(x.pages)}, ${Number(x.died) || "NULL"});`).join("\n") + "\n");
-  const PER = 100_000;
-  let lines: string[] = [], file = 0, total = 0;
-  const flush = () => { if (!lines.length) return; writeFileSync(`${out}/scans-${String(++file).padStart(2, "0")}.sql`, lines.join("\n") + "\n"); lines = []; };
-  for (const it of items) for (let n = 0; n < it.pages; n++) {
-    const { price, ...t } = scanTask(it, n);
-    lines.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (${q(t.id)}, 'scan', ${q(JSON.stringify(t))}, ${price}, '${isAco(it.id) ? "ACO IIIF manifests" : isBonn(it.id) ? "Bonn METS records" : "archive.org page lists"}');`);
-    total++;
-    if (lines.length >= PER) flush();
+    `INSERT INTO scan_items (id, title, author, year, press, pages, died, task, rnd) VALUES (${q(x.id)}, ${q(x.title)}, ${q(x.poet ?? x.author)}, ${q(x.year)}, ${q(x.press)}, ${Number(x.pages)}, ${Number(x.died) || "NULL"}, ${q(record(x))}, abs(random() % 1000000000) / 1000000000.0) ` +
+    "ON CONFLICT(id) DO UPDATE SET title = excluded.title, author = excluded.author, year = excluded.year, press = excluded.press, pages = excluded.pages, died = excluded.died, task = excluded.task, rnd = COALESCE(rnd, excluded.rnd);").join("\n") + "\n");
+  if (process.argv.includes("--drop-rows")) {
+    // Only books that have their record, only open pages, and only those no other table names.
+    const TOUCH = ["submissions", "leases", "notes", "audits", "disputes", "checker_reports", "source_issues", "slips"];
+    const drop = items.map((x) => `DELETE FROM tasks WHERE id >= 'scan/${x.id}/' AND id < 'scan/${x.id}0' AND section = 'scan' AND status = 'open' AND EXISTS (SELECT 1 FROM scan_items i WHERE i.id = ${q(x.id)} AND i.task IS NOT NULL) AND ` +
+      TOUCH.map((t) => `NOT EXISTS (SELECT 1 FROM ${t} x WHERE x.task_id = tasks.id)`).join(" AND ") + ";");
+    for (let i = 0, n = 1; i < drop.length; i += 1000, n++) writeFileSync(`${out}/drop-rows-${String(n).padStart(2, "0")}.sql`, drop.slice(i, i + 1000).join("\n") + "\n");
   }
-  flush();
-  console.error(`${items.length} books, ${total} pages in ${file} files`);
+  console.error(`${items.length} books, ${items.reduce((s, x) => s + x.pages, 0)} pages`);
 }

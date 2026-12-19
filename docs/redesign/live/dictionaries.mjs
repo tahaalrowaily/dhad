@@ -9,7 +9,7 @@ const body = `
   <div class="path" id="path"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><span>المعاجم</span></div>
 
   <div id="v-head">
-    <div class="head"><div><h1>المعاجم</h1><p class="lede" id="lead">كل مادة تُعرض كما في المعجم، وتبحث في المعاجم كلها بكلمة واحدة.</p></div></div>
+    <div class="head"><div><h1>المعاجم</h1><p class="lede" id="lead">ابحث بكلمة واحدة في المعاجم كلها.</p></div></div>
   </div>
 
   <!-- one dictionary -->

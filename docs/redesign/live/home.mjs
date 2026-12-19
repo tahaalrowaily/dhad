@@ -21,7 +21,7 @@ const body = `
     <div>
       <p class="hero-kick"><a href="/about.html">مشروع مفتوح المصدر</a> لخدمة اللغة العربية وتراثها</p>
       <h1>نحفظ لغة الضاد، ونتحقق من كل <em class="rot" id="rot" aria-live="off"><span class="on">بيت</span><span>آية</span><span>حديث</span><span>كلمة</span><span>اقتباس</span><span>صفحة</span><span>راوٍ</span></em></h1>
-      <p class="lede">نصوص التراث كما وردت في مصادرها. يخدمها متطوعون بوكلاء الذكاء الاصطناعي، ويفحص البرنامج كل عمل، ويشهد لكل نص ختمٌ يقول كم مصدراً يحمله.</p>
+      <p class="lede">نصوص التراث كما وردت في مصادرها، وعلى كل نص ختمٌ يقول كم مصدراً يحمله.</p>
       <form class="bigsearch" action="/search.html" method="get" role="search" autocomplete="off"><svg><use href="#i-search"/></svg><label for="q" class="sr-only">ابحث في التراث</label><input id="q" name="q" type="search" placeholder="الصق بيتاً أو اكتب كلمة" enterkeyhint="search"><span class="demo" id="q-demo" aria-hidden="true"></span><kbd>/</kbd></form>
       <div class="tries"><span class="meta">جرّب:</span><a href="${q('الخيل والليل والبيداء تعرفني')}">الخيل والليل</a><span class="sep">،</span><a href="${q('صبر')}">صبر</a><span class="sep">،</span><a href="${q('إنما الأعمال بالنيات')}">إنما الأعمال بالنيات</a><span class="sep">،</span><a href="${q('ابن منظور')}">ابن منظور</a></div>
     </div>

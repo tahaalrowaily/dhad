@@ -99,14 +99,6 @@
 .pg-work .pts-rule dt{font-weight:600}
 .pg-work .pts-rule dd{margin:0;color:var(--ink-2)}
 .pg-work .ladder{height:230px}
-.pg-work .ranks-note,.pg-work .medals-note{max-width:86ch}
-.pg-work .ranks{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule)}
-.pg-work .ranks li{display:grid;grid-template-columns:34px 190px minmax(0,1.25fr) minmax(0,1fr);gap:6px 18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule-2)}
-.pg-work .ranks .lv{font:400 24px/1 var(--f-scribe);color:var(--rubric)}
-.pg-work .ranks b{font:600 17px/1.4 var(--f-title);display:block}
-.pg-work .ranks .pts{font-size:13px;color:var(--ink-3)}
-.pg-work .ranks p{font-size:14px;color:var(--ink-2)}
-.pg-work .ranks .op{color:var(--ink)}
 .pg-work .badges{margin-top:18px}
 .pg-work .badge .tier{font-weight:600;color:var(--ink-2)}
 .pg-work .tile{padding:8px 10px}
@@ -116,10 +108,6 @@
   .pg-work .head .seg{display:flex;overflow-x:auto;max-width:100%}
   .pg-work .head .seg button{flex:1}
   .pg-work .start .join{padding:22px 18px}
-  .pg-work .ranks li{grid-template-columns:30px minmax(0,1fr)}
-  .pg-work .ranks p{grid-column:2}
-  .pg-work .ladder{height:auto;align-items:stretch}
-  .pg-work .ladder div{height:auto!important}
   .pg-work .sh .aside{white-space:normal;text-align:end;font-size:12.5px}
 }
 .pg-work .noagent a{padding-inline:0 22px}
@@ -140,7 +128,6 @@
 .wk-form input[dir=ltr]{font-family:var(--f-mono);font-size:14.5px;text-align:left}
 .wk-form .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .wk-form .send,.pg-review .send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:24px}
-.wk-form .send .btn,.pg-review .send .btn{height:44px;padding:0 20px;font-weight:600}
 .wk-form .btn:disabled{opacity:.6;cursor:wait}
 .wk-form .msg{font-size:14.5px;color:var(--ink-2)}
 .wk-form .msg.err{color:var(--rubric);font-weight:600}
@@ -200,3 +187,21 @@
 .pg-sources .board .only-s{display:none}
 @container app (max-width:900px){.pg-sources .needs{grid-template-columns:minmax(0,1fr)}}
 @container app (max-width:760px){.pg-sources form{padding:4px 18px 22px}.pg-sources .board .only-s{display:inline}}
+
+/* ---- the eight ranks as a stair; the chosen step's terms below it ---- */
+.pg-work .ladder{grid-template-columns:repeat(8,1fr);height:200px;grid-auto-rows:auto;gap:5px}
+.pg-work .ladder button{height:var(--h);border:1px solid var(--rule);border-bottom:0;border-radius:8px 8px 0 0;background:var(--leaf);padding:9px 4px 0;display:flex;justify-content:center;align-items:flex-start;cursor:pointer;color:var(--ink-2);transition:background .2s,color .2s}
+.pg-work .ladder button b{font:600 14px/1.35 var(--f-title)}
+.pg-work .ladder button:hover{color:var(--ink);border-color:var(--ink-3)}
+.pg-work .ladder button.past{background:var(--rule-2)}
+.pg-work .ladder button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--leaf)}
+.pg-work .rank{border-top:1px solid var(--ink);padding:16px 0 0;min-height:128px}
+.rk-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.rk-h b{font:600 20px/1.4 var(--f-title)}
+.rk-h span{font-size:14px;color:var(--ink-2)}
+.rk-n{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:10px}
+.rk-n b{display:block;font:600 20px/1.3 var(--f-ui);font-variant-numeric:tabular-nums}
+.rk-n span{font-size:13px;color:var(--ink-3)}
+@media (prefers-reduced-motion:no-preference){.pg-work .ladder button{animation:rkUp .45s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*45ms);transform-origin:bottom}}
+@keyframes rkUp{from{transform:scaleY(.2);opacity:0}}
+@container app (max-width:760px){.pg-work .ladder{height:170px;gap:3px}.pg-work .ladder button{padding:8px 1px 0}.pg-work .ladder button b{font-size:12px}}

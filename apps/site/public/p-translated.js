@@ -89,9 +89,10 @@
   function passage(p, d) {
     var o = 'dir="ltr" lang="' + esc(d.lang) + '"';
     var who = p.by ? "ترجمه " + esc(p.by) + (p.model ? ' <bdi dir="ltr">' + esc(p.model) + "</bdi>" : "") + (p.checked_by ? "، وقابله بالأصل " + esc(p.checked_by) + (p.checked_model ? ' <bdi dir="ltr">' + esc(p.checked_model) + "</bdi>" : "") : "") : "";
-    var rows = p.paras.map(function (src, i) {
+    var figs = function (at) { return (p.pics || []).filter(function (x) { return x.at === at; }).map(function (x) { return '<figure class="pic"><img src="/pics/' + esc(d.id) + "/" + esc(x.f) + '" width="' + x.w + '" height="' + x.h + '" alt="صورة من الكتاب" loading="lazy" decoding="async"></figure>'; }).join(""); };
+    var rows = figs(0) + p.paras.map(function (src, i) {
       var k = p.kinds[i] || "p";
-      return '<div class="tw k-' + k + '">' + (p.ar ? '<div class="ar">' + para(p.ar[i] || "", src, k, d, true) + "</div>" : "") + '<div class="or" ' + o + ">" + para(src, src, k, d, false) + "</div></div>";
+      return '<div class="tw k-' + k + '">' + (p.ar ? '<div class="ar">' + para(p.ar[i] || "", src, k, d, true) + "</div>" : "") + '<div class="or" ' + o + ">" + para(src, src, k, d, false) + "</div></div>" + figs(i + 1);
     }).join("");
     return '<section class="psg ' + p.state + (p.ar ? "" : " none") + '" id="p' + p.n + '"><button type="button" class="pm" aria-expanded="false" aria-label="المقطع ' + ar(p.n) + "، " + STATE[p.state] + '" title="' + STATE[p.state] + '"><span>' + ar(p.n) + "</span>" + leaves(p.state) + "</button>" +
       '<p class="pw" hidden>' + STATE[p.state] + (who ? ". " + who : "") + ".</p>" + rows + "</section>";

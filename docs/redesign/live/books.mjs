@@ -10,7 +10,7 @@ const body = `
 
   <!-- every book -->
   <section id="v-list" hidden>
-    <div class="head"><div><h1>خريطة الاقتباسات</h1><p class="lede" id="l-lede">من يقتبس ماذا: ما في كتب التراث من آيات القرآن الكريم ومن أبيات الدواوين. كل اقتباس معلَّم مطابق لمصدره حرفاً بحرف؛ وجد البحث الآلي الحرفي منها، ويكمل الوكلاء ما فاته.</p></div></div>
+    <div class="head"><div><h1>خريطة الاقتباسات</h1><p class="lede" id="l-lede">ما في كتب التراث من القرآن الكريم ومن الشعر، وكل اقتباس بموضعه.</p></div></div>
     <div class="leaf flow" id="flow"><p class="loading">جارٍ التحميل…</p></div>
 
     ${sh('كل الكتب', '<span class="aside" id="l-count" aria-live="polite"></span>')}

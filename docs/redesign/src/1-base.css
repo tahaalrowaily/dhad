@@ -22,7 +22,7 @@
   --f-scribe:'Aref Ruqaa','Amiri',serif;
   --f-mono:'IBM Plex Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,.8,.24,1);
-  --r:14px; --r-s:9px;
+  --r:14px; --r-s:8px;
   color-scheme:light;
 }
 [data-theme="dark"]{

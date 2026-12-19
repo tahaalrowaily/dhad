@@ -39,7 +39,7 @@
         return catP.then(function () {
           cols = (d.collections || []).map(function (c, i) { return [LK.year(yr(c)), i, c]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); draw(); LK.load();
           var p = 0, n = 0; cols.forEach(function (c) { p += c.poems; n += c.lines; });
-          $("#l-lede").textContent = count(cols.length, DIW) + " من الجاهلية إلى عصر النهضة، فيها " + count(p, POEM) + " و" + count(n, LINE) + "، كل قصيدة كما في مصدرها.";
+          $("#l-lede").textContent = count(cols.length, DIW) + " من الجاهلية إلى عصر النهضة، فيها " + count(p, POEM) + " و" + count(n, LINE) + ".";
         });
       }).catch(function (e) { tb.innerHTML = '<tr><td colspan="5"></td></tr>'; dhadError($("td", tb), "تعذّر تحميل الدواوين", go, e); });
     }

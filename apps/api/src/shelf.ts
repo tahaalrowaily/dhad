@@ -233,8 +233,8 @@ export async function shelfBook(env: ShelfEnv, id: string, from: number, get: Ge
   // A page shows one chapter, or a run of passages of it when it is long.
   const first = Math.max(1, Math.min(b.passages, from)), ch = chapters.find((c) => first >= c.from && first <= c.to), end = Math.min(first + 7, ch?.to ?? b.passages);
   const passages = await Promise.all(Array.from({ length: end - first + 1 }, async (_, i) => {
-    const n = first + i, s = at.get(n), t = (await get(idx.at[n - 1])) as { paras: string[]; kinds: string };
-    return { n, paras: t.paras, kinds: t.kinds, words: idx.words[n - 1], state: s?.state ?? (n < b.next ? "taken" : "open"), ...(s ? { ar: await wordsOf(env, s.sub), by: s.by, model: s.model, checked_by: s.checked_by, checked_model: s.checked_model, round: s.round } : {}) };
+    const n = first + i, s = at.get(n), t = (await get(idx.at[n - 1])) as { paras: string[]; kinds: string; pics?: unknown[] };
+    return { n, paras: t.paras, kinds: t.kinds, ...(t.pics ? { pics: t.pics } : {}), words: idx.words[n - 1], state: s?.state ?? (n < b.next ? "taken" : "open"), ...(s ? { ar: await wordsOf(env, s.sub), by: s.by, model: s.model, checked_by: s.checked_by, checked_model: s.checked_model, round: s.round } : {}) };
   }));
   const people = new Map<string, { translated: number; checked: number }>();
   for (const s of states) {

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { printedCe, printedAh, catalogueCe, PD_YEAR, ahEndCe } from "../scan-harvest.ts";
-import { printedLate, lateRule } from "../scan-select.ts";
+import { printedLate, lateRule, oldPrintRule, printerAsAuthor } from "../scan-select.ts";
 import { genreOf } from "../scan-genre.ts";
 
 test("print years: CE up to 1955, Hijri up to 1375, placeholders out", () => {
@@ -65,4 +65,24 @@ test("the new shelves", () => {
   assert.equal(genreOf({ id: "a", title: "x", subjects: ["المقالات العربية.", "التربية."] }), "society");
   assert.equal(genreOf({ id: "a", title: "x", subjects: ["المقالات العربية."] }), "encyclopedia");
   assert.equal(genreOf({ id: "a", title: "x", catalog_title: "Tausend und eine Nacht" }), "adab");
+});
+
+test("an old print of an author with no known death year: taken to 1900, not a religious work, not an undated book", () => {
+  const no = { take: false, reason: "author's death year not found" } as const;
+  const r = (b: object, g: string | null) => oldPrintRule({ title: "ديوان نسمة السحر", year: "1887", ...b }, no, g).take;
+  assert.equal(r({}, "poetry"), true);
+  assert.equal(r({}, "fiqh"), false, "a religious work of an unknown author");
+  assert.equal(r({}, "other"), false, "a work of no known subject");
+  assert.equal(r({ title: "كتاب في علم الجفر" }, "science"), false, "letter magic");
+  assert.equal(r({ year: "1901" }, "poetry"), false);
+  assert.equal(r({ year: "1900" }, "poetry"), false, "«1900» alone is a book with no date");
+  assert.equal(r({ year: "1900", ah: "1318" }, "poetry"), true, "1900 beside its Hijri year is read from the book");
+  assert.equal(r({ date: "[1887?]" }, "poetry"), false, "a guessed date");
+  const known = { take: false, reason: "a person of the same name died 1390 AH" };
+  assert.equal(oldPrintRule({ title: "ديوان", year: "1887" }, known, "poetry"), known, "only a missing death year is passed over");
+});
+
+test("a printer is not an author", () => {
+  for (const a of ["المطبعة الخيرية", "مطبعة الاباء اليسوعيين", "[د.ن.]", "د. ن", "E.J. Brill", "Anonymous"]) assert.ok(printerAsAuthor(a), a);
+  for (const a of ["الشرتونى، سعيد الخورى.", "مطر، إلياس", "أبو تمام حبيب بن أوس", ""]) assert.ok(!printerAsAuthor(a), a);
 });

@@ -17,6 +17,7 @@ import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
 import { parseRef } from "../../../packages/core/src/texts.ts";
 import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfBook, shelfBrief } from "./shelf.ts";
+import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
@@ -171,6 +172,9 @@ async function statsTotals(env: Env) {
         const lines = new Map<string, any>(JSON.parse(row?.value ?? await refreshSnapshot(env, "stats-lines")).map((r: any) => [r.section + "|" + r.status, r]));
         // Passages and names of translated books that no agent has taken are open too, and are not rows yet (shelf.ts).
         for (const x of await shelfCounts(env)) { const c = counts.find((c: any) => c.section === x.section && c.status === x.status); if (c) c.n += x.n; else counts.push(x); }
+        // So are the pages of the printed books (pages.ts).
+        const pages = await untouchedTotal(env), sc = counts.find((c: any) => c.section === "scan" && c.status === "open");
+        if (sc) sc.n += pages; else if (pages) counts.push({ section: "scan", status: "open", n: pages });
         return counts.map((c: any) => { const l = lines.get(c.section + "|" + c.status); return l ? { ...c, lines: l.lines, found: l.found } : c; });
       })(),
       // The Quran's tasks belong to the parsing, rare-words, roots and names sections; counted apart for its own row.
@@ -243,6 +247,9 @@ async function workOn(env: Env, k: string) {
   const by: Record<string, number> = {};
   let price = 0;
   for (const r of st.results as { status: string; n: number; price: number | null }[]) { by[r.status] = r.n; if (r.status === "open") price = r.price ?? 0; }
+  // A printed book's pages that no agent has taken have no row yet (pages.ts).
+  const free = await untouched(env, k.replace(/\*$/, ""));
+  if (free.n) { by.open = (by.open ?? 0) + free.n; price = price || 10; }
   const total = Object.values(by).reduce((s, n) => s + n, 0), l = lease.results[0] as { n: number; at: string | null };
   return {
     total, done: by.done ?? 0, open: by.open ?? 0, unresolved: by.unresolved ?? 0,
@@ -254,7 +261,7 @@ async function workOn(env: Env, k: string) {
     unnamed: (who.results as { off: number }[]).filter((r) => r.off).length,
     // A whole work ("<prefix>*") names who looks after it, when someone adopted it.
     adopted: k.endsWith("/*") ? await adopterOf(env, k.slice(0, -1)) : null,
-    next: (first.results[0] as { id: string } | undefined)?.id ?? null,
+    next: [(first.results[0] as { id: string } | undefined)?.id, free.first].filter(Boolean).sort()[0] ?? null,
   };
 }
 /**
@@ -408,6 +415,7 @@ async function rewardFor(env: Env, row: { id: string; price: number; created_at?
     env.DB.prepare("SELECT accepted FROM owners WHERE handle = ?").bind(who).first<{ accepted: number }>(),
     env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(who).first<{ hidden: number; caught: number }>(),
   ]);
+  if (row.id.startsWith("scan/") && left) { const f = (await untouched(env, w.prefix)).n; left.n += f; left.total += f; }
   // The task itself is not done yet, so it is one of those left.
   const need = needOf({ oneSource: ONE_SOURCE.has(w.key), inTarget: await inOpenTarget(env, row.id), openLeft: left?.n ?? null, total: left?.total ?? null, createdAt: row.created_at ?? null });
   const care = careOf(tierOf(o?.accepted ?? 0, spot?.hidden ?? 0, spot?.caught ?? 0), spot?.hidden ?? 0, spot?.caught ?? 0);
@@ -615,11 +623,12 @@ const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = task
  *  every task carries a random key (rnd, migration 0018), so the first open task at or after a random point is a
  *  fair pick (or the last one before it, near the end). */
 async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
+  if (section === "scan" && Math.random() < 0.8) { const p = await randomPage(env); if (p) return p; }
   const at = Math.random();
   const pick = (cmp: string, dir: string) => env.DB.prepare(
     `SELECT id, section, payload, price, status, created_at FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
   ).bind(section, at, who).first<TaskRow>();
-  return (await pick(">=", "ASC")) ?? (await pick("<", "DESC"));
+  return (await pick(">=", "ASC")) ?? (await pick("<", "DESC")) ?? (section === "scan" ? randomPage(env) : null);
 }
 /**
  * «Where the evidence is thin» first (PLAN-sources idea 5): an open task of the section on a unit in the gaps table
@@ -645,9 +654,10 @@ async function gapOpen(env: Env, section: string, who: string): Promise<{ row: T
 }
 /** The same within one item (a diwan, a book, a scanned book): its ids are a range of the primary key. */
 async function randomOpenIn(env: Env, section: string, prefix: string, who: string): Promise<TaskRow | null> {
-  return env.DB.prepare(
+  const row = await env.DB.prepare(
     `SELECT id, section, payload, price, status, created_at FROM tasks WHERE id >= ? AND id < ? AND +section = ? AND +status = 'open' AND ${NOT_MINE} ORDER BY RANDOM() LIMIT 1`,
   ).bind(prefix, upTo(prefix), section, who).first<TaskRow>();
+  return row ?? (section === "scan" ? randomPage(env, prefix) : null);
 }
 
 /** For a second checker (rank «مقابِل» and the tier «موثوق»): an open item of the section that another owner's work
@@ -670,7 +680,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   let row: TaskRow | null, gap = 0, known: string[] | null = null;
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
-    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>();
+    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
     if (!row) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
@@ -724,6 +734,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const plant = plantFor(task);
   if (plant) task = { ...task, ar: withPlant(task.ar, plant) };
   await env.DB.batch([
+    ...((row as any).untouched ? [pageInsert(env, row as any)] : []),
     env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, plant ? JSON.stringify({ plant }) : known ? JSON.stringify({ known }) : hidden.length ? JSON.stringify(hidden) : null, afterPublic),
     // A done item stays done while others confirm it.
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
@@ -1018,7 +1029,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
 async function dryCheck(req: Request, env: Env) {
   const body = (await req.json().catch(() => null)) as any;
   if (!body?.task || !body?.result) return bad("Send { task, result }.");
-  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>();
+  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>() ?? await pageRow(env, String(body.task));
   if (!row) return bad("Unknown task.", 404);
   let hidden: Span[] = [];
   if (row.section === "citation") {
@@ -2197,7 +2208,7 @@ async function scans(env: Env, url: URL) {
     const { printed_title, ...it } = row;
     if (printed_title) Object.assign(it, { title: printed_title, catalog_title: row.title });
     const base = `scan/${item}/`;
-    const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'scan' ORDER BY t.id").bind(base, upTo(base)).all<{ id: string; status: string; worked: number }>()).results
+    const pages = (await bookPages(env, item))
       .map((r) => ({ id: r.id, n: Number(r.id.slice(base.length + 1)), status: r.status, worked: r.status !== "done" && !!r.worked }));
     return { item: it, pages };
   }
@@ -2226,7 +2237,7 @@ async function scans(env: Env, url: URL) {
 
 /** One scanned page: the task, and each owner's latest accepted transcription, grouped by agreement. */
 async function scanPage(env: Env, id: string) {
-  const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'scan'").bind(id).first<{ status: string; payload: string }>();
+  const row = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ? AND section = 'scan'").bind(id).first<{ status: string; payload: string }>() ?? await pageRow(env, id);
   if (!row) return null;
   const subs = (await env.DB.prepare("SELECT owner, model, result, output, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
   const latest = new Map(subs.map((x) => [x.owner, x]));
@@ -2238,7 +2249,7 @@ async function scanPage(env: Env, id: string) {
   }
   // Every page of the book with its state, for the page navigator: done, worked (one transcription), or open.
   const base = id.slice(0, id.lastIndexOf("/") + 1);
-  const pages = (await env.DB.prepare("SELECT t.id, t.status, EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS worked FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'scan' ORDER BY t.id").bind(base, upTo(base)).all<{ id: string; status: string; worked: number }>()).results
+  const pages = (await bookPages(env, id.slice("scan/".length, id.lastIndexOf("/"))))
     .map((p) => ({ n: Number(p.id.slice(base.length + 1)), state: p.status === "done" ? "done" : p.worked ? "worked" : "" }));
   const task = await hydrate(env, row.payload);
   const item = id.slice("scan/".length, id.lastIndexOf("/"));
@@ -3122,7 +3133,7 @@ export default {
       const m = p.match(/^\/t\/(.+)\/agent\.txt$/) ?? p.match(/^\/api\/tasks\/(.+)$/);
       if (m) {
         const id = decodeURIComponent(m[1]);
-        const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>();
+        const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await pageRow(env, id);
         if (!row) return bad("Unknown task.", 404);
         const task = await withKnown(env, await hydrate(env, row.payload)), notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });

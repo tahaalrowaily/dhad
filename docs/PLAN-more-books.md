@@ -185,3 +185,13 @@ What is open there, counted on 2026-12-19:
 - The full list does not go in the database. It is a file in a GitHub release, searched from the site; a book gets its
   row when a reader or an agent asks for it.
 - The rules stay: no copyrighted text, and no religious works of other faiths.
+
+## 2026-12-19: old prints, and pages without rows
+
+- **Prints to 1900 without a known death year**: `oldPrintRule` (tools/scan-select.ts) takes them, except a religious
+  work, a work of no known subject, a guessed date, and «1900» alone, which libraries write for an undated book.
+  Result: 355 books, 131,836 pages, waiting for their insert (`tools/scan-tasks.ts --since`).
+- **A page nobody has touched has no row**: migration 0034 gives `scan_items` a `task` and a random place, and
+  apps/api/src/pages.ts makes a page's task from its book. A row is written when the page is first taken. New prints
+  cost one row a book. `tools/scan-tasks.ts --drop-rows` writes the SQL that removes the untouched rows in place now.
+- **Order on the live database**: migration 0034, then scan-items.sql, then the API, then the old rows.

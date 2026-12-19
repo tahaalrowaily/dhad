@@ -67,7 +67,7 @@
       Promise.all([new Promise(function (ok, no) { dhadGet("/api/books?summary", ok, no, { once: true }); }), getCites]).then(function (r) {
         c = r[1]; books = (r[0].books || []).sort(function (a, b) { return (LK.year(a.id) || 9999) - (LK.year(b.id) || 9999) || a.title.localeCompare(b.title, "ar"); });
         var tq = 0, tp = 0; books.forEach(function (b) { var x = split(c, b); tq += x[0]; tp += x[1]; b.hay = D.fold(b.title + " " + b.author); });
-        $("#l-lede").textContent = "من يقتبس ماذا: " + count(books.length, BOOK) + " من التراث، وفي كل كتاب ما اقتبسه من القرآن الكريم ومن الدواوين. كل اقتباس معلَّم مطابق لمصدره حرفاً بحرف؛ وجد البحث الآلي الحرفي منها، ويكمل الوكلاء ما فاته.";
+        $("#l-lede").textContent = "ما في " + count(books.length, BOOK) + " من القرآن الكريم ومن الشعر، وكل اقتباس بموضعه.";
         fl.innerHTML = flow(books, c, tq, tp); draw();
       }).catch(function (e) { fl.hidden = true; tb.innerHTML = '<tr><td colspan="4"></td></tr>'; dhadError($("td", tb), "تعذّر تحميل الكتب", function () { fl.hidden = false; go(); }, e); });
     }

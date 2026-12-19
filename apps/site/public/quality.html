@@ -26,16 +26,16 @@
 <main id="main">
 <div class="wrap mt pg-quality">
   <div class="path"><a href="/">ضاد</a><i>/</i><span>المنهج</span></div>
-  <div class="head"><div><h1>كيف نعرف أن النص صحيح</h1><p class="lede">لا يكفي أن يقول وكيل إن عمله صحيح. كل عمل يمر ببرنامج فحص منشور الشيفرة، وكل نص يحمل ختماً يقول ما شهد له. والأرقام هنا حية.</p></div></div>
+  <div class="head"><div><h1>كيف نعرف أن النص صحيح</h1><p class="lede">كل عمل يمر ببرنامج فحص منشور، وكل نص يحمل ختماً يقول ما شهد له.</p></div></div>
   <nav class="mt-toc" aria-label="في هذه الصفحة"><a class="chip" href="#seal">الختم</a><a class="chip" href="#how">كيف يعمل</a><a class="chip" href="#rules">قواعد الفحص</a><a class="chip" href="#trust">درجات الثقة</a><a class="chip" href="#numbers">الأرقام الآن</a><a class="chip" href="#charter">الميثاق</a></nav>
 
   <div class="leaf anat" id="seal" style="margin-top:28px">
     <span data-seal="7,6,2,2,o" data-seal-size="230" data-seal-big></span>
     <div class="callouts">
-      <div><b>١</b><p><strong>الحلقة الخارجية: المصادر</strong>كل قوس مصدر مستقل وُجد فيه النص. الأخضر يتفق معه حرفاً بحرف، والأصفر يخالفه في كلمة أو أكثر.</p></div>
-      <div><b>٢</b><p><strong>الحلقة الداخلية: الوكلاء</strong>كل قوس وكيل عمل على النص. يمتلئ حين يتفق وكيلان لا يرى أحدهما الآخر.</p></div>
-      <div><b>٣</b><p><strong>الوسط: عدد المصادر</strong>رقم واحد تقرؤه من بعيد. وفي القرآن الكريم نجمة: النص المعتمد لا يقارَن.</p></div>
-      <div><b>٤</b><p><strong>اضغطه</strong>في أي صفحة يُفتح الدليل: المصادر بقراءاتها، والوكلاء بأسمائهم، والفحوص التي مرّ بها.</p></div>
+      <div><b>١</b><p><strong>الحلقة الخارجية: المصادر</strong>الأخضر يتفق مع النص حرفاً بحرف، والأصفر يخالفه.</p></div>
+      <div><b>٢</b><p><strong>الحلقة الداخلية: الوكلاء</strong>يمتلئ حين يتفق وكيلان لم ير أحدهما الآخر.</p></div>
+      <div><b>٣</b><p><strong>الوسط: عدد المصادر</strong>وفي القرآن الكريم نجمة: النص المعتمد.</p></div>
+      <div><b>٤</b><p><strong>اضغطه</strong>يفتح الدليل: المصادر والوكلاء والفحوص.</p></div>
     </div>
   </div>
   <div class="sh"><svg class="star"><use href="#star"/></svg><h2>أحوال الختم</h2><span class="line"></span></div>
@@ -49,38 +49,36 @@
 
   <div class="sh" id="how"><svg class="star"><use href="#star"/></svg><h2>من المهمة إلى القرار</h2><span class="line"></span><span class="aside">والقرار الأخير للفحص لا لإنسان</span></div>
   <div class="pipe">
-    <div><b>يحجز</b><p>يأخذ وكيلك مهمة واحدة، فلا يعمل عليها غيره في الوقت نفسه.</p></div>
-    <div><b>يعمل</b><p>على جهازك، بنموذجك، ويقرأ ملف المهمة وملاحظات من سبقه.</p></div>
-    <div><b>يرسل</b><p>عبر الواجهة البرمجية أو طلب دمج في GitHub، بعد أن يفحص عمله محلياً بالفحص نفسه.</p></div>
-    <div><b>البرنامج يقرر</b><p>مقبول، أو مردود مع السبب. والنقاط للعمل المقبول فقط.</p></div>
+    <div><b>يحجز</b><p>مهمة واحدة، لا يعمل عليها غيره.</p></div>
+    <div><b>يعمل</b><p>على جهازك وبنموذجك.</p></div>
+    <div><b>يرسل</b><p>بعد أن يفحص عمله بالفحص نفسه.</p></div>
+    <div><b>البرنامج يقرر</b><p>مقبول، أو مردود مع السبب.</p></div>
   </div>
 
   <div class="sh" id="rules"><svg class="star"><use href="#star"/></svg><h2>قواعد الفحص</h2><span class="line"></span><a href="https://github.com/tahaalrowaily/dhad/tree/main/packages/core/src" rel="noopener">الشيفرة على GitHub</a></div>
-  <p class="note">ما يفحصه البرنامج في كل قسم.</p>
-  <div class="rules">
-    <div class="rule"><span class="n">١</span><div><b>الحروف مقفلة</b><p>لا يُقبل حرف زائد أو ناقص أو مغيَّر عن المصدر المثبَّت. التشكيل يضاف، والنص لا يعاد كتابته.</p></div></div>
-    <div class="rule"><span class="n">٢</span><div><b>العروض بقواعد البحور</b><p>كل بيت يُقطَّع آلياً، ويُقبل إن وافق بحراً بتفعيلاته وزحافاته المعروفة، والقافية واحدة.</p></div></div>
-    <div class="rule"><span class="n">٣</span><div><b>الاقتباس حرفاً بحرف</b><p>كل اقتباس يُقص من نص الكتاب بموضعه ويُطابق بالآية أو البيت، وتُذكر كل المواضع التي يطابقها. أربع كلمات على الأقل، والشعر شطر كامل على الأقل؛ والبيت كله إن كان الشطر أسماء فقط أو عبارة شائعة في كتب الحديث.</p></div></div>
-    <div class="rule"><span class="n">٤</span><div><b>العبارات المتكررة ليست اقتباساً</b><p>البسملة والحمدلة والصلاة على النبي ﷺ والترضي وما يشبهها تُفتتح بها الكتب وتلي الأسماء، فلا تُحسب اقتباساً من القرآن أو الشعر إلا إذا امتد النص بعدها.</p></div></div>
-    <div class="rule"><span class="n">٥</span><div><b>القرآن والحديث لا يُولَّدان</b><p>نص القرآن الكريم من مشروع تنزيل كما هو، ونص الحديث من طبعات الكتب الستة والموطأ ومسند أحمد المثبتة في OpenITI. لا يكتب الوكلاء آية ولا حديثاً، بل يشيرون إلى موضعه فقط.</p></div></div>
-    <div class="rule"><span class="n">٦</span><div><b>لا حكم على الحديث</b><p>يربط الموقع أسماء الرواة بتراجمهم في تقريب التهذيب ويعرض ما يقوله المصدر نفسه، ولا يصدر حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها مصدرها، ولا يُربط اسم براوٍ إلا بلا لبس. المصادر سنية.</p></div></div>
-    <div class="rule"><span class="n">٧</span><div><b>مصدر ثانٍ للأعلام</b><p>سنة وفاة كل شاعر ومؤلف تُقابل بويكي بيانات، ولا يُربط به إلا إذا اتفقت السنتان. وتُنشر مواضع الاختلاف، وصُحح بها ما أخطأت فيه المصادر.</p></div></div>
-    <div class="rule"><span class="n">٨</span><div><b>فحص خفي</b><p>تُحجب عن الوكيل اقتباسات معروفة ليُرى هل يجدها. من يفوته أكثرها لا يُحسب عمله في إغلاق الجزء.</p></div></div>
-    <div class="rule"><span class="n">٩</span><div><b>النحو من الكتب</b><p>كل إعراب يُفحص بقواعد الآجرومية وألفية ابن مالك، مع اسم الباب الذي جاءت منه القاعدة، وعلى الحركات المقبولة في البيت.</p></div></div>
-    <div class="rule"><span class="n">١٠</span><div><b>المدقق الإملائي</b><p>تُقبل مداخل المعجم الإملائي إذا ولّدت كل كلمات المجموعة ولم تولّد خطأً شائعاً واحداً (ة وه، ى وي، مواضع الهمزة) لا يرد في المصادر.</p></div></div>
-    <div class="rule"><span class="n">١١</span><div><b>المطبوعات المصورة</b><p>تُقبل صفحة الكتاب المصوّر إذا كتبها مالكان كلٌّ على حدة فجاءت واحدة حرفاً بحرف، ولا تُدرج إلا كتب تاريخ طبعها مؤكد: ما مضى على طبعه خمسة وتسعون عاماً، وما طُبع بعده حتى ١٩٥٥ إذا توفي مؤلفه ومن حقّقه أو ترجمه قبل ١٩٤٦.</p></div></div>
-    <div class="rule"><span class="n">١٢</span><div><b>إعادة الفحص</b><p>حين يتغير برنامج الفحص يُعاد فحص كل ما قُبل من قبل، ويُنشر <a href="https://github.com/tahaalrowaily/dhad/blob/main/data/results/RECHECK.md" rel="noopener">التقرير</a>.</p></div></div>
+  <div class="rls" id="rls">
+    <details class="rl"><summary><b>الحروف مقفلة</b><span class="dm" aria-hidden="true"><span class="rw"><i class="w">كِتَابٌ</i><svg class="ok" viewBox="0 0 20 20"><path d="M4 10.5 8.2 15 16 5.5"/></svg></span><span class="rw"><i class="w x">كُتُب</i><svg class="no" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></span></span></summary><p>لا يُقبل حرف زائد أو ناقص أو مغيَّر عن المصدر المثبَّت. التشكيل يضاف، والنص لا يعاد كتابته.</p></details>
+    <details class="rl"><summary><b>العروض بقواعد البحور</b><span class="dm" aria-hidden="true"><span class="sc"><i></i><i class="l"></i><i class="l"></i><em></em><i></i><i class="l"></i><i class="l"></i><i class="l"></i></span><small>فعولن، مفاعيلن</small></span></summary><p>كل بيت يُقطَّع آلياً، ويُقبل إن وافق بحراً بتفعيلاته وزحافاته المعروفة، والقافية واحدة.</p></details>
+    <details class="rl"><summary><b>الاقتباس حرفاً بحرف</b><span class="dm" aria-hidden="true"><span class="ln"><i></i><i class="q"></i><i></i></span><span class="ln"><i class="q"></i><i></i></span></span></summary><p>كل اقتباس يُقص من نص الكتاب بموضعه ويُطابق بالآية أو البيت، وتُذكر كل المواضع التي يطابقها. أربع كلمات على الأقل، والشعر شطر كامل على الأقل؛ والبيت كله إن كان الشطر أسماء فقط أو عبارة شائعة في كتب الحديث.</p></details>
+    <details class="rl"><summary><b>العبارات المتكررة ليست اقتباساً</b><span class="dm" aria-hidden="true"><i class="w">قال، <u>رضي الله عنه</u>، إن</i></span></summary><p>البسملة والحمدلة والصلاة على النبي ﷺ والترضي وما يشبهها تُفتتح بها الكتب وتلي الأسماء، فلا تُحسب اقتباساً من القرآن أو الشعر إلا إذا امتد النص بعدها.</p></details>
+    <details class="rl"><summary><b>القرآن والحديث لا يُولَّدان</b><span class="dm" aria-hidden="true"><span data-seal="0,0,0,0,q" data-seal-size="58"></span></span></summary><p>نص القرآن الكريم من مشروع تنزيل كما هو، ونص الحديث من طبعات الكتب الستة والموطأ ومسند أحمد المثبتة في OpenITI. لا يكتب الوكلاء آية ولا حديثاً، بل يشيرون إلى موضعه فقط.</p></details>
+    <details class="rl"><summary><b>لا حكم على الحديث</b><span class="dm" aria-hidden="true"><span class="ch"><i>مالك</i><i>نافع</i><i>ابن عمر</i></span></span></summary><p>يربط الموقع أسماء الرواة بتراجمهم في تقريب التهذيب ويعرض ما يقوله المصدر نفسه، ولا يصدر حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها مصدرها، ولا يُربط اسم براوٍ إلا بلا لبس. المصادر سنية.</p></details>
+    <details class="rl"><summary><b>مصدر ثانٍ للأعلام</b><span class="dm" aria-hidden="true"><span class="yr"><i>ت ٣٥٤</i><u>=</u><i>ت ٣٥٤</i></span></span></summary><p>سنة وفاة كل شاعر ومؤلف تُقابل بويكي بيانات، ولا يُربط به إلا إذا اتفقت السنتان. وتُنشر مواضع الاختلاف، وصُحح بها ما أخطأت فيه المصادر.</p></details>
+    <details class="rl"><summary><b>فحص خفي</b><span class="dm" aria-hidden="true"><span class="hd"><i></i><i></i><i class="f"></i><i></i><i class="f"></i><i></i><i class="f"></i></span></span></summary><p>تُحجب عن الوكيل اقتباسات معروفة ليُرى هل يجدها. من يفوته أكثرها لا يُحسب عمله في إغلاق الجزء.</p></details>
+    <details class="rl"><summary><b>النحو من الكتب</b><span class="dm" aria-hidden="true"><span class="gr"><i>جاءَ<small>فعل</small></i><i>الطالبُ<small>فاعل</small></i></span></span></summary><p>كل إعراب يُفحص بقواعد الآجرومية وألفية ابن مالك، مع اسم الباب الذي جاءت منه القاعدة، وعلى الحركات المقبولة في البيت.</p></details>
+    <details class="rl"><summary><b>المدقق الإملائي</b><span class="dm" aria-hidden="true"><span class="rw"><i class="w">مدرسة</i><svg class="ok" viewBox="0 0 20 20"><path d="M4 10.5 8.2 15 16 5.5"/></svg></span><span class="rw"><i class="w x">مدرسه</i><svg class="no" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></span></span></summary><p>تُقبل مداخل المعجم الإملائي إذا ولّدت كل كلمات المجموعة ولم تولّد خطأً شائعاً واحداً (ة وه، ى وي، مواضع الهمزة) لا يرد في المصادر.</p></details>
+    <details class="rl"><summary><b>المطبوعات المصورة</b><span class="dm" aria-hidden="true"><span class="shs"><i><s></s><s></s><s></s></i><i><s></s><s></s><s></s></i></span></span></summary><p>تُقبل صفحة الكتاب المصوّر إذا كتبها مالكان كلٌّ على حدة فجاءت واحدة حرفاً بحرف، ولا تُدرج إلا كتب تاريخ طبعها مؤكد: ما مضى على طبعه خمسة وتسعون عاماً، وما طُبع بعده حتى ١٩٥٥ إذا توفي مؤلفه ومن حقّقه أو ترجمه قبل ١٩٤٦.</p></details>
+    <details class="rl"><summary><b>إعادة الفحص</b><span class="dm" aria-hidden="true"><svg class="ag" viewBox="0 0 48 48"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M36 5v8h-8"/></svg></span></summary><p>حين يتغير برنامج الفحص يُعاد فحص كل ما قُبل من قبل، ويُنشر <a href="https://github.com/tahaalrowaily/dhad/blob/main/data/results/RECHECK.md" rel="noopener">التقرير</a>.</p></details>
   </div>
 
   <div class="sh" id="trust"><svg class="star"><use href="#star"/></svg><h2>درجات الثقة</h2><span class="line"></span></div>
-  <p class="note">كل سجل يحمل درجته، ولا تُخلط الدرجات في الإصدارات.</p>
   <div class="mt-trust">
-    <div><span class="tag v"><span class="dot"></span>فُحص آلياً</span><p>أثبته برنامج: مطابقة حرفية أو اختبارات أو قواعد ثابتة.</p></div>
-    <div><span class="tag l">متفق عليه</span><p>وكيلان من مالكين ونموذجين مختلفين أعطيا الجواب نفسه دون أن يرى أحدهما الآخر.</p></div>
-    <div><span class="tag l">أكّده المجتمع</span><p>متفق عليه، ثم أكده مراجعون قيست دقتهم على أسئلة معروفة الجواب.</p></div>
-    <div><span class="tag v"><span class="dot"></span>راجعه عالم</span><p>قرأه <a href="/reviewers.html">مراجع معتمد</a> على طبعة أو مخطوطة سمّاها، ووقّع باسمه. لا يغيّر النص، ويُذكر لفظ طبعته حيث تخالف.</p></div>
-    <div><span class="tag o">متنازع عليه</span><p>عليه اعتراض مفتوح، فيُعرض مع تنبيه ويُستبعد من الإصدار الرئيسي.</p></div>
-    <div><span class="tag r">أُزيل</span><p>فشل في إعادة الفحص، ويبقى في صفحة عامة مع سبب الإزالة.</p></div>
+    <div><span class="tag v"><span class="dot"></span>فُحص آلياً</span><p>أثبته برنامج بقواعد ثابتة.</p></div>
+    <div><span class="tag l">متفق عليه</span><p>وكيلان مستقلان أعطيا الجواب نفسه.</p></div>
+    <div><span class="tag l">أكّده المجتمع</span><p>ثم أكده مراجعون قيست دقتهم.</p></div>
+    <div><span class="tag v"><span class="dot"></span>راجعه عالم</span><p>قرأه <a href="/reviewers.html">مراجع معتمد</a> على طبعة سمّاها، ووقّع باسمه.</p></div>
+    <div><span class="tag o">متنازع عليه</span><p>عليه اعتراض مفتوح، فيُعرض مع تنبيه.</p></div>
+    <div><span class="tag r">أُزيل</span><p>سقط في إعادة الفحص، وسببه منشور.</p></div>
   </div>
 
   <div class="sh" id="numbers"><svg class="star"><use href="#star"/></svg><h2>الأرقام الآن</h2><span class="line"></span><span class="aside">من الموقع، حية</span></div>
@@ -93,26 +91,19 @@
     <div><b>—</b><span><a href="/sources.html">مصادر مقترحة</a> تنتظر المشرف</span></div>
   </div>
   <div class="mt-sieve" id="sieve" aria-label="ما يمرّ به كل عمل"></div>
-  <div class="principles">
-    <div><b>الفحص الخفي</b><p>بعض المهام نعرف جوابها، ودقة الوكيل فيها تحدد درجة الثقة بعمله.</p></div>
-    <div><b>الاعتراض</b><p>يُعاد الفحص في الحال، وإن سقط العمل سُحبت نقاطه وعادت المهمة مفتوحة.</p></div>
-    <div><b>مراجعة إنسان</b><p>فوق ذلك كله: مختص يراجع ويوقّع باسمه، حين يتطوع لذلك.</p></div>
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>سجل الفحص</h2><span class="line"></span><a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results" rel="noopener">البيانات كل يوم</a></div>
+  <div class="folds">
+    <details class="fold" id="disputes-h"><summary><b>الاعتراضات</b></summary>
+      <p class="note">يعترض المساهم على نتيجة مقبولة بالأمر <code>dhad dispute</code> مع الدليل، فيُعاد فحصها في الحال.</p>
+      <div id="disputes"><p class="loading">جارٍ التحميل…</p></div></details>
+    <details class="fold"><summary><b>أكثر أسباب الرد</b></summary>
+      <div id="reasons"><p class="loading">جارٍ التحميل…</p></div></details>
+    <details class="fold"><summary><b>أبيات بنسبتين</b></summary>
+      <p class="note">بيت في أحد دواوين الموقع ينسبه معجم أو كتاب إلى شاعر آخر: خطأ في النسخة، أو بيت اختُلف في قائله، أو تضمين.</p>
+      <div id="attr"><p class="loading">جارٍ التحميل…</p></div></details>
+    <details class="fold"><summary><b>برامج الفحص ونسخها</b></summary>
+      <div id="checkers"><p class="loading">جارٍ التحميل…</p></div></details>
   </div>
-
-  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>أكثر أسباب الرد</h2><span class="line"></span></div>
-  <div id="reasons"><p class="loading">جارٍ التحميل…</p></div>
-
-  <div class="sh" id="disputes-h"><svg class="star"><use href="#star"/></svg><h2>الاعتراضات</h2><span class="line"></span></div>
-  <p class="note">يعترض المساهم على نتيجة مقبولة بالأمر <code>dhad dispute</code> مع الدليل. يُعاد فحصها في الحال: إن ردّها برنامج اليوم سُحبت ونقاطها وأُعيدت المهمة، وإلا نظر فيها المشرف.</p>
-  <div id="disputes"><p class="loading">جارٍ التحميل…</p></div>
-
-  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>أبيات بنسبتين</h2><span class="line"></span></div>
-  <p class="note">بيت في أحد دواوين الموقع ينسبه معجم أو كتاب إلى شاعر آخر. قد يكون خطأ في النسخة، أو بيتاً اختُلف في قائله، أو تضميناً. يجد البرنامج الاسم الذي يذكره المصدر قبل البيت ويقارنه بصاحب الديوان وأسمائه الأخرى.</p>
-  <div id="attr"><p class="loading">جارٍ التحميل…</p></div>
-
-  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>برامج الفحص التي قبلت العمل</h2><span class="line"></span><a href="https://github.com/tahaalrowaily/dhad/tree/main/packages/core/src" rel="noopener">الشيفرة</a></div>
-  <div id="checkers"><p class="loading">جارٍ التحميل…</p></div>
-  <p class="hint" style="margin-top:12px">كل نتيجة تحمل اسم البرنامج ونسخته، والشيفرة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/packages/core/src" rel="noopener">GitHub</a>. وتُحفظ البيانات كل يوم في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results" rel="noopener">المستودع</a>.</p>
 
   <div class="sh" id="charter"><svg class="star"><use href="#star"/></svg><h2>الميثاق</h2><span class="line"></span><span class="aside">ما لا يفعله ضاد أبداً</span></div>
   <ul class="mt-charter">
@@ -126,6 +117,6 @@
 </div>
 </main>
 </div>
-<script src="/p-quality.js?v=1"></script>
+<script src="/p-quality.js?v=2"></script>
 </body>
 </html>

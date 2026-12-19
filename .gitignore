@@ -28,3 +28,6 @@ apps/site/public/mock-c/
 
 # Outreach drafts, letters and posts stay local (not on GitHub)
 docs/outreach/
+
+# The built prototype of all pages (node docs/redesign/proto.mjs): several MB, rebuilt when needed
+docs/redesign/dhad-pages.html

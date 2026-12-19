@@ -6,6 +6,9 @@
 //   node tools/shelf-books.ts build --release texts-33 --first <pack> --out <dir>
 //     → <dir>/texts-NNNN.jsonl, packs.sql, shelf.sql, and a line for each book
 //
+// A book's pictures come from Gutenberg's HTML copy of it: `fetch` keeps the page and puts the pictures themselves in
+// apps/site/public/pics/pg-<n>/, and `build` says after which paragraph each one stands.
+//
 // data/translated/books.json says which books: { n, subject, title, author, lang, year?, people: [...] }, taken from
 // Gutenberg's own catalogue. Everyone named (authors, translators, editors) died by 1955, the books are of no
 // religious class, and the text is out of copyright in the United States as Gutenberg says. Gutenberg's header,
@@ -20,7 +23,9 @@ import type { BookIndex } from "../apps/api/src/shelf.ts";
 
 export interface Listed { n: number; subject: string; title: string; author: string; lang: string; year?: number; people?: string[]; goal?: boolean; /** Text before this line is front matter. */ from?: string; /** Text from this line on is back matter. */ to?: string }
 export interface Para { t: string; k: "p" | "h" | "v"; top?: boolean }
-export interface Passage { paras: string[]; kinds: string; words: number; chapter: number }
+/** A picture of the book: its file, its size, and the paragraph of the passage it follows (0: before the first). */
+export interface Pic { at: number; f: string; w: number; h: number }
+export interface Passage { paras: string[]; kinds: string; words: number; chapter: number; pics?: Pic[] }
 
 export const PASSAGE_WORDS = 500;
 const CACHE = "data/cache/gutenberg";
@@ -120,6 +125,62 @@ export function names(paras: Para[], lang: string): Candidate[] {
   return [...found].filter(([, f]) => f.count >= 2).sort((a, b) => b[1].count - a[1].count).slice(0, 80).map(([src, f]) => ({ src, ...f }));
 }
 
+const PICS = "apps/site/public/pics";
+const letters = (s: string) => s.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+const plain = (html: string) => html.replace(/<(style|script|head)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10))).replace(/&(?:amp|lt|gt|quot|nbsp|[lr][sd]quo|[mn]dash);/g, " ").replace(/&(\p{L})(?:acute|grave|circ|uml|cedil|tilde);/gu, "$1");
+
+/** Width and height of a PNG, GIF or JPEG, read from the file itself. */
+export function sizeOf(b: Uint8Array): { w: number; h: number } | null {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  if (b[0] === 0x89 && b[1] === 0x50) return { w: v.getUint32(16), h: v.getUint32(20) };
+  if (b[0] === 0x47 && b[1] === 0x49) return { w: v.getUint16(6, true), h: v.getUint16(8, true) };
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  for (let i = 2; i + 9 < b.length; ) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: v.getUint16(i + 5), w: v.getUint16(i + 7) };
+    i += 2 + v.getUint16(i + 2);
+  }
+  return null;
+}
+
+/** Where the pictures of the HTML copy stand among the paragraphs: by the words just after each, or just before it. */
+export function placePictures(html: string, paras: string[]): { src: string; after: number }[] {
+  const ends: number[] = []; let all = "";
+  for (const p of paras) { all += letters(p); ends.push(all.length); }
+  const parts = html.split(/(<img\b[^>]*>)/i), out: { src: string; after: number }[] = [];
+  let from = 0;
+  for (let i = 1; i < parts.length; i += 2) {
+    const src = /\bsrc="([^"]+)"/i.exec(parts[i])?.[1];
+    if (!src) continue;
+    const text = (a: number, z: number) => letters(plain(parts.slice(a, z).filter((x) => !/^<img/i.test(x)).join(" ")));
+    const next = text(i + 1, i + 8).slice(0, 48), prev = text(Math.max(0, i - 8), i).slice(-48);
+    let at = next.length >= 24 ? all.indexOf(next, from) : -1;
+    if (at < 0 && prev.length >= 24) { const j = all.indexOf(prev, Math.max(0, from - 48)); if (j >= 0) at = j + prev.length; }
+    if (at < 0) continue; // a cover or an ornament outside the text kept
+    from = at;
+    // In the middle of a paragraph the picture waits for its end.
+    out.push({ src, after: at === 0 ? 0 : ends.findIndex((e) => e >= at) + 1 });
+  }
+  return out;
+}
+
+/** The book's pictures, given to its passages. Capitals drawn as pictures and small ornaments are left out. */
+export function withPictures(n: number, passages: Passage[]): number {
+  const page = join(CACHE, `${n}.html`);
+  if (!existsSync(page)) return 0;
+  const starts: number[] = []; let k = 0, count = 0;
+  for (const p of passages) { starts.push(k); k += p.paras.length; }
+  for (const { src, after } of placePictures(readFileSync(page, "utf8"), passages.flatMap((p) => p.paras))) {
+    const f = src.replace(/^.*\//, ""), file = join(PICS, `pg-${n}`, f);
+    const s = existsSync(file) ? sizeOf(readFileSync(file)) : null;
+    if (!s || Math.max(s.w, s.h) < 170) continue;
+    let i = starts.findLastIndex((x) => x < after); if (i < 0) i = 0;
+    (passages[i].pics ??= []).push({ at: after - starts[i], f, ...s }); count++;
+  }
+  return count;
+}
+
 export function makeBook(b: Listed, raw: string) {
   let text = bookText(raw);
   if (b.from) { const i = text.indexOf("\n" + b.from); if (i < 0) throw new Error(`${b.n}: no line «${b.from}»`); text = "\n\n\n\n" + text.slice(i + 1); }
@@ -147,6 +208,18 @@ async function main() {
       console.log(`${b.n} ${b.title}`);
       await new Promise((r) => setTimeout(r, 2500));
     }
+    for (const b of load(args)) {
+      const base = `${arg("--from") ?? "https://www.gutenberg.org/cache/epub"}/${b.n}/`, page = join(CACHE, `${b.n}.html`), dir = join(PICS, `pg-${b.n}`);
+      if (!existsSync(page)) { const r = await fetch(`${base}pg${b.n}-images.html`, { headers: { "user-agent": "dhad-books" } }); if (!r.ok) continue; writeFileSync(page, await r.text()); await new Promise((r) => setTimeout(r, 2500)); }
+      const m = makeBook(b, readFileSync(file(b.n), "utf8"));
+      for (const { src } of placePictures(readFileSync(page, "utf8"), m.passages.flatMap((p) => p.paras))) {
+        const f = src.replace(/^.*\//, "");
+        if (!/^images\/[\w.-]+\.(?:png|jpe?g|gif)$/i.test(src) || existsSync(join(dir, f))) continue;
+        const r = await fetch(base + src, { headers: { "user-agent": "dhad-books" } });
+        if (r.ok) { mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, f), new Uint8Array(await r.arrayBuffer())); }
+        await new Promise((r) => setTimeout(r, 700));
+      }
+    }
     return;
   }
   if (cmd === "look") {
@@ -163,14 +236,14 @@ async function main() {
     mkdirSync(out, { recursive: true });
     const packer = new Packer(out, Number(arg("--first"))), put = (v: unknown) => formatRef(packer.put(JSON.stringify(v))), rows: string[] = [];
     for (const b of load(args)) {
-      const m = makeBook(b, readFileSync(file(b.n), "utf8"));
+      const m = makeBook(b, readFileSync(file(b.n), "utf8")), pics = withPictures(b.n, m.passages);
       const idx: BookIndex = {
-        at: m.passages.map((p) => put({ paras: p.paras, kinds: p.kinds })), words: m.passages.map((p) => p.words),
+        at: m.passages.map((p) => put({ paras: p.paras, kinds: p.kinds, ...(p.pics ? { pics: p.pics } : {}) })), words: m.passages.map((p) => p.words),
         chapters: m.chapters, names: put({ names: m.names, opening: m.passages.slice(0, 3).flatMap((p) => p.paras) }),
       };
       const meta = { ...(b.ar ? { ar: b.ar } : {}), source: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${b.n}`, ...(b.year ? { year: b.year } : {}), ...(b.people?.length ? { people: b.people } : {}) };
       rows.push(`INSERT OR IGNORE INTO shelf (id, kind, title, author, lang, subject, meta, idx, passages, words, goal, rnd) VALUES (${[`pg-${b.n}`, "translated", b.title, b.author, b.lang, b.subject, JSON.stringify(meta), put(idx), m.passages.length, m.words, b.goal ? 1 : 0, place(b.n)].map(sql).join(", ")});`);
-      console.log(`pg-${b.n} ${b.title}: ${m.words} words, ${m.passages.length} passages, ${m.chapters.length} chapters, ${m.names.length} names`);
+      console.log(`pg-${b.n} ${b.title}: ${m.words} words, ${m.passages.length} passages, ${m.chapters.length} chapters, ${m.names.length} names, ${pics} pictures`);
     }
     const packs = packer.manifest(tag);
     writeFileSync(join(out, "packs.sql"), packsSql(packs) + "\n");

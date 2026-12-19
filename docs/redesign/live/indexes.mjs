@@ -14,7 +14,7 @@ const loading = '<p class="loading">جارٍ التحميل…</p>';
 const body = `
 <div class="wrap pg-ix">
   <div class="path"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><span>الفهارس</span></div>
-  <div class="head"><div><h1>الفهارس</h1><p class="lede">لكل نوع من النصوص ترتيبه في كتبه، فلكل نوع فهرسه: السور على ترتيب المصحف، والحديث على كتب المصنّف وأبوابه، والمعجم على أبوابه وفصوله، والكتاب على أجزائه، والرواة على طبقاتهم.</p></div></div>
+  <div class="head"><div><h1>الفهارس</h1><p class="lede">لكل نوع من النصوص ترتيبه في كتبه.</p></div></div>
   <nav class="ixnav" id="ixnav" aria-label="الفهارس"><a class="chip" href="#quran">السور</a><a class="chip" href="#hadith">الحديث</a><a class="chip" href="#diwan">الدواوين</a><a class="chip" href="#dict">المعاجم</a><a class="chip" href="#book">كتب الأدب</a><a class="chip" href="#narr">الرواة</a><a class="chip" href="#prov">الأمثال</a><a class="chip" href="#prints">المطبوعات</a></nav>
 ${sec('quran', 'فهرس السور', ['', 'على ترتيب المصحف، من الفاتحة إلى الناس. الخط تحت كل سورة طولها بالآيات.'],
   '<div class="seg" id="so" role="group" aria-label="الترتيب"><button type="button" data-so="m" aria-pressed="true">ترتيب المصحف</button><button type="button" data-so="l" aria-pressed="false">الأطول أولاً</button></div>',

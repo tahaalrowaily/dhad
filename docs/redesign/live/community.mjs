@@ -8,7 +8,7 @@ const KINDS = [['', 'كل الأنواع'], ['meter', 'الوزن'], ['scan', '�
 const body = `
 <div class="wrap pg-people" id="people" hidden>
   <div class="path"><a href="/">ضاد</a><i>/</i><span>المساهمون</span></div>
-  <div class="head"><div><h1>المساهمون</h1><p class="lede">كل من قُبل له عمل. النقاط للعمل المقبول وحده، ولا تُدفع مقابلها أموال. ودقة الفحص الخفي: كم وجد وكيله مما حُجب عنه عمداً ليُختبر به.</p></div>
+  <div class="head"><div><h1>المساهمون</h1><p class="lede">كل من قُبل له عمل، ونقاطه من العمل المقبول وحده.</p></div>
     <div class="seg" role="group" aria-label="المدة" id="pp-when"><button type="button" data-m="0" aria-pressed="true">كل الوقت</button><button type="button" data-m="1" aria-pressed="false">هذا الشهر</button></div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" id="pp-kinds" role="group" aria-label="نوع العمل">${KINDS.map(([b, n]) => `<button type="button" class="chip" data-b="${b}" aria-pressed="${b ? 'false' : 'true'}">${n}</button>`).join('')}</div>
   <table class="board">
@@ -21,7 +21,7 @@ const body = `
     <div id="latest">
       ${sh('آخر ما قُبل', '<span class="aside">من كل المساهمين</span>')}
       <div class="feed" id="feed"><p class="loading">جارٍ التحميل…</p></div>
-      <p class="hint" style="margin-top:10px">العمل المتتابع من نوع واحد يُجمع في سطر، وكل شريط فيه عمل مقبول. اضغط السطر لتراها واحداً واحداً.</p>
+
       <button type="button" class="btn sm" id="more" style="margin-top:12px" hidden>اعرض المزيد</button>
     </div>
     <div>
@@ -34,8 +34,8 @@ const body = `
   <div class="two">
     <div>
       <p style="color:var(--ink-2)">النقاط للعمل المقبول وحده. والمرتبة ثمانٍ، في كل منها خمس خطوات: الخطوات بالنقاط، ودخول المرتبة يحتاج معها أياماً من العطاء، وأنواعاً من العمل، وموافقة الآخرين. وتُحسب الأيام جملةً لا متتابعة، فلا يُخسر شيء بالراحة.</p>
-      <p class="hint" style="margin-top:12px">والدرجة غير المرتبة: «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم». و«موثوق» لمن قُبل له عشرون عملاً فأكثر، ومرّ بعشرة فحوص خفية على الأقل ووجد ٩٠٪ منها. الدرجة تقول كم يُوثق بعمله، والمرتبة كم أعطى، وكلتاهما تُحسب من السجل وحده ولا يمنحها أحد.</p>
-      <p class="hint" style="margin-top:12px">وانظر <a href="/quality.html">صفحة الجودة</a> لأرقام الفحص كلها، أو <a href="/contribute.html">ساهم بوكيلك</a>.</p>
+      <details class="more"><summary>ما الفرق بين الدرجة والمرتبة؟</summary><p>المرتبة كم أعطى، والدرجة كم يُوثق بعمله: «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم»، و«موثوق» لمن قُبل له عشرون عملاً ومرّ بعشرة فحوص خفية ووجد ٩٠٪ منها. وكلتاهما تُحسب من السجل وحده.</p></details>
+
     </div>
     <div class="ladder" id="ladder" aria-label="المراتب الثماني"></div>
   </div>

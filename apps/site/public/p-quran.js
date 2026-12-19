@@ -40,7 +40,7 @@
     $("#q-wait").hidden = true; $("#q-list").hidden = false;
     soft("/data/agreement/quran-all/index.json").then(function (A) {
       if (!A || !A.sources) return; var c = A.counts, n = A.sources.length, p = $("#q-all");
-      p.innerHTML = I("check") + "<span>قابل البرنامج نص تنزيل ب" + (n === 2 ? "نسختين أخريين" : ar(n) + " نسخ أخرى") + " من نص المصحف: " + A.sources.map(function (x) { return esc(x.label); }).join("، و") + ". اتفقت كلها في " + count(c.all, AY) + " من " + ar(c.units) + (c.units - c.all ? "، وتختلف كتابة كلمة في الباقي (" + count(c.units - c.all, AY) + ")، تراه في سورته" : "") + ".</span>"; p.hidden = false;
+      p.innerHTML = I("check") + "<span>اتفقت " + (n === 2 ? "ثلاث نسخ" : ar(n + 1) + " نسخ") + " من نص المصحف في " + count(c.all, AY) + " من " + ar(c.units) + (c.units - c.all ? "، والباقي تختلف فيه كتابة كلمة" : "") + ".</span>"; p.hidden = false;
     });
   }
 

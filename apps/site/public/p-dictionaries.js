@@ -113,7 +113,7 @@
         cur = dicts.filter(function (x) { return x.id === qs.get("d"); })[0] || (qs.get("d") || qs.get("l") ? dicts[0] : null);
         if (cur) work(); else {
           var all = 0; dicts.forEach(function (x) { all += size(x); }); list();
-          $("#lead").textContent = (dicts.length === 11 ? "أحد عشر معجماً" : count(dicts.length, DICT)) + " فيها " + count(all, MADDA) + "، كل مادة كما في المعجم. وتبحث فيها كلها بكلمة واحدة.";
+          $("#lead").textContent = (dicts.length === 11 ? "أحد عشر معجماً" : count(dicts.length, DICT)) + " فيها " + count(all, MADDA) + "، تبحث فيها كلها بكلمة واحدة.";
         }
         var tl = function () { timeline(); }; tl(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tl);
         var w = innerWidth; addEventListener("resize", function () { if (innerWidth !== w) { w = innerWidth; tl(); } });

@@ -8,7 +8,7 @@ const body = `
   <div id="view"></div>
   <div id="intro" hidden>
     <div class="path"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><span>الحديث</span></div>
-    <div class="head"><div><h1>كتب الحديث</h1><p class="lede">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. لكل رواية صفحتها: سندها، ورواته مربوطين بتراجمهم في تقريب التهذيب، وشرحها إن وُجد، وما يوافقها في الكتب الأخرى.</p></div></div>
+    <div class="head"><div><h1>كتب الحديث</h1><p class="lede">كل رواية بسندها ورواتها وشرحها، وما يوافقها في الكتب الأخرى.</p></div></div>
     <div class="doors" id="books"><p class="loading">جارٍ التحميل…</p></div>
     <p class="r2-also"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
     ${sh('هدف نبلغه معاً')}

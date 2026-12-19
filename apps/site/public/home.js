@@ -70,21 +70,27 @@
   }
   lsPlay(0);
 
-  /* ---------------- the search box types its own examples while it waits ---------------- */
+  /* ---------------- the search box shows its own examples while it waits ----------------
+     The whole phrase is laid out at once and uncovered from the right: typed letter by letter, Arabic letters
+     change shape as the next one arrives, and the word jumps. */
   (function () {
-    var input = $("#q"); if (!input || still) return;
-    var PH = ["الخيل والليل والبيداء تعرفني", "صبر", "إنما الأعمال بالنيات", "ابن منظور"], base = input.placeholder, k = 0, i = 0, del = false, t = null;
-    function tick() {
-      var w = PH[k];
-      if (!del) { i++; if (i > w.length + 14) del = true; } else { i -= 2; if (i <= 0) { del = false; i = 0; k = (k + 1) % PH.length; } }
-      input.placeholder = w.slice(0, Math.min(i, w.length)) || base;
+    var input = $("#q"), demo = $("#q-demo"); if (!input || !demo || still) return;
+    var form = input.form, PH = ["الخيل والليل والبيداء تعرفني", "صبر", "إنما الأعمال بالنيات", "ابن منظور"], k = 0, t = null;
+    function show() {
+      if (document.hidden) { t = setTimeout(show, 1000); return; }
+      demo.className = "demo"; demo.textContent = PH[k]; k = (k + 1) % PH.length;
+      form.classList.add("demoing");
+      var box = demo.clientWidth || 1, r = document.createRange(); r.selectNodeContents(demo);
+      // the edge crosses the whole box at a steady pace; only the phrase's own share of it is waited for
+      var pace = 4.2, cross = box * pace, w = Math.min(box, r.getBoundingClientRect().width) * pace;
+      demo.style.setProperty("--w", Math.round(cross) + "ms"); void demo.offsetWidth; demo.classList.add("in");
+      t = setTimeout(function () { demo.className = "demo out"; t = setTimeout(show, 550); }, w + 2400);
     }
-    function start() { if (!t && !input.value && document.activeElement !== input) t = setInterval(tick, 70); }
-    function stop() { clearInterval(t); t = null; input.placeholder = base; }
+    function start() { if (!t && !input.value && document.activeElement !== input) t = setTimeout(show, 1400); }
+    function stop() { clearTimeout(t); t = null; demo.className = "demo"; form.classList.remove("demoing"); }
     input.addEventListener("focus", stop); input.addEventListener("blur", start); input.addEventListener("input", function () { if (input.value) stop(); });
     start();
   })();
-
 
   /* ---------------- the catalog: the ledger and the doors ---------------- */
   fetch("/data/catalog.json").then(function (r) { return r.json(); }).then(function (d) {

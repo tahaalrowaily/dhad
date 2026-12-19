@@ -91,7 +91,7 @@
     var r = refs[ref] || {};
     if (ref.indexOf("quran/") === 0) {
       var sa = ref.slice(6), sv = sa.split(":");
-      return '<div class="r3-ref"><p class="t q">﴿' + esc(r.display) + '﴾</p><p class="meta">' + (SUR[sv[0]] ? "سورة " + esc(SUR[sv[0]]) : "السورة " + ar(sv[0])) + "، الآية " + ar(sv[1]) + '، <a href="https://tanzil.net/#' + esc(sa) + '" rel="noopener">في تنزيل</a></p></div>';
+      return '<div class="r3-ref"><p class="t q">﴿' + esc(r.display) + '﴾</p><p class="meta">' + (SUR[sv[0]] ? "سورة " + esc(SUR[sv[0]]) : "السورة " + ar(sv[0])) + "، الآية " + ar(sv[1]) + '، <a href="/quran.html?s=' + esc(sa.replace(":", "#v")) + '">افتحها في المصحف</a></p></div>';
     }
     var pid = ref.replace(/^poem\//, "meter/").replace(/#\d+$/, ""), m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(r.source || ""), lic = m ? m[2] : "";
     return '<div class="r3-ref"><p class="t">' + esc(r.display) + '</p><p class="meta">' + esc(m ? m[1] : r.source) + '، <a href="/poem.html?id=' + encodeURIComponent(pid) + '">القصيدة</a>' + (lic ? '، <bdi dir="ltr" title="' + esc(lic) + '">' + esc(lic.replace(/^(OpenITI)\s+[^،,\s]+[،,]?\s*/, "$1 ")) + "</bdi>" : "") + "</p></div>";

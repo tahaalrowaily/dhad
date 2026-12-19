@@ -4,6 +4,8 @@
 //   node tools/catalog.ts            → apps/site/public/data/catalog.json
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { genreOf } from "./scan-genre.ts";
+import { halls } from "./halls.ts";
 
 export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; src?: number; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string; genre?: string; volumes?: number }
 
@@ -107,6 +109,9 @@ export function catalog(root = "."): Work[] {
     for (const w of read(invFile) as any[]) n.set(w.id, 1 + (w.openiti?.length ?? 0) + (w.scans?.length ?? 0) + (w.archive?.printedByDate?.length ?? 0));
     for (const w of out) { const k = n.get(w.id); if (k) w.src = k; }
   }
+  // A book its source library left without a shelf is placed by its own title, when that says enough.
+  for (const w of out) if ((w.kind === "book" || w.kind === "scan") && (!w.genre || w.genre === "other")) w.genre = genreOf({ id: "", title: w.title });
+  for (const w of out) w.genre ??= ({ quran: "quran", hadith: "hadith", narrators: "hadith", diwan: "poetry", dictionary: "dictionary", proverbs: "adab" } as Record<string, string>)[w.kind] ?? "other";
   return out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
 }
 
@@ -142,6 +147,8 @@ if (import.meta.main) {
   const home = "apps/site/public/index.html", page = readFileSync(home, "utf8"), fresh = homeNumbers(page, works);
   if (fresh !== page) writeFileSync(home, fresh);
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
+  // The library's front and the names of its halls and shelves: small, so the page opens before the catalog (3 MB) is read.
+  writeFileSync("apps/site/public/data/halls.json", JSON.stringify(halls(works)) + "\n");
   // The diwans alone, for the poem page: a poem must not wait for the whole catalog (3 MB).
   writeFileSync("apps/site/public/data/catalog-diwans.json", JSON.stringify({ works: works.filter((w) => w.kind === "diwan") }) + "\n");
   writeFileSync("apps/site/public/data/hadith-parts.json", JSON.stringify(hadithParts()) + "\n");

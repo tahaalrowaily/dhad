@@ -25,6 +25,7 @@
     pacross: ["المثل في كتب الأمثال", "يقابل الوكيل مثل مجمع الأمثال بمثله في جمهرة الأمثال."],
     record: ["سجل الطبعة", "ينقل الوكيل ما يذكره أول الكتاب عن طبعته: المحقق والناشر والسنة."]
   };
+  NEW.translate = ["ترجمة الكتب", ""];
   var S = function (k) { if (NEW[k]) return { name: NEW[k][0], what: NEW[k][1], unit: T }; return (window.dhadSections || {})[k] || { name: k, what: "", unit: ["مهمة واحدة", "مهمتان", "مهام", "مهمة"] }; };
 
   // How heavy each kind of work is (1 light … 4 hard); copied from rewards.js.
@@ -121,16 +122,23 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("#mosaic .tile, #mpanel .chip[data-k]");
     if (t) { on = t.dataset.k; drawMosaic(); if (t.classList.contains("chip")) $("#mpanel").focus(); return; }
-    var b = e.target.closest("#mpanel [data-sec]");
+    var b = e.target.closest("#mpanel [data-sec],#translate [data-sec]");
     if (b) { section = b.dataset.sec; show(); D.copy(text(), "نُسخ السطر مع قسم «" + S(section).name + "»"); $("#join").scrollIntoView({ behavior: "smooth", block: "center" }); }
   });
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawMosaic, 120); });
 
+  var TR = { terms: "تثبيت الأسماء", translate: "الترجمة", compare: "المقابلة بالأصل", mend: "التصحيح" };
+  function books(by) {
+    var el = $("#translate"), n = Object.keys(TR).reduce(function (a, k) { return a + (by[k] || 0); }, 0); el.hidden = !n; if (!n) return;
+    el.innerHTML = '<div class="trw-h"><h3>ترجمة الكتب</h3><a href="/translated.html">الكتب</a></div><ol>' + Object.keys(TR).map(function (k) { return '<li class="' + k + '"><b>' + fmt(by[k] || 0) + "</b><span>" + TR[k] + "</span></li>"; }).join("") + '</ol><button class="btn solid" type="button" data-sec="translate"><svg><use href="#i-copy"/></svg>انسخ السطر مع الترجمة</button>';
+  }
   // The Quran's text is never an agent's to write, so its tasks are left out of what waits.
   function load() {
     dhadGet("/api/stats", function (d) {
       var by = {};
       (d.tasks || []).forEach(function (t) { if (t.status === "open" && t.section !== "quran") by[t.section] = (by[t.section] || 0) + t.n; });
+      // Translating books is shown on its own: its passages would cover every other kind on the map.
+      books(by); Object.keys(TR).forEach(function (k) { delete by[k]; });
       all = Object.keys(by).map(function (k) { return { section: k, n: by[k] }; }).sort(function (a, b) { return b.n - a.n; });
       var total = all.reduce(function (a, x) { return a + x.n; }, 0);
       $("#map-n").textContent = all.length ? count(total, ["مهمة واحدة", "مهمتان", "مهام", "مهمة"]) + "، كل مربع بحجم ما فيه" : "";

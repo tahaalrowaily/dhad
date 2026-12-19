@@ -1,243 +1,165 @@
-/* ضاد — the library (docs/redesign, screen s-library).
-   The shelves are the type chips, the ages the century map (and its eras), the works a table, a few per age or shelf
-   until something is chosen. URL: ?q= search, k= shelf, e= era, c= century, g= a print's section (prints and books),
-   sort= time|name|size|src|done, v= shelf|cards (how the first view groups), s= works with 1..4 sources. */
+/* ضاد — the library (docs/redesign/live/library.mjs).
+   Two views in one page. The front: nine halls drawn from /data/halls.json (11 KB). The list: a hall, a search or a
+   century, from /data/catalog.json, read only when it is needed or once the front is up.
+   URL: ?h= hall, g= shelf, f= text|scan, c= century, e= era (old links), q= search, sort= src|time|name|size|need|done. */
 (function () {
   "use strict";
-  var $ = D.$, $$ = D.$$, esc = D.esc, fmt = D.fmt, ar = D.ar, fold0 = D.fold;
-  function digits(s) { return D.ar(s); }
-  // Counted nouns: 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular (100, 200… without tanwin).
+  var $ = D.$, $$ = D.$$, esc = D.esc, fmt = D.fmt, ar = D.ar;
   function count(n, f) { return n === 1 ? f[0] : n === 2 ? f[1] : (n % 100 >= 3 && n % 100 <= 10) ? fmt(n) + " " + f[2] : fmt(n) + " " + (n >= 100 && n % 100 < 3 ? f[3].replace(/اً$|ً$/, "") : f[3]); }
   var UNITS = { poem: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"], narration: ["رواية واحدة", "روايتان", "روايات", "رواية"], part: ["جزء واحد", "جزآن", "أجزاء", "جزءاً"], entry: ["مادة واحدة", "مادتان", "مواد", "مادة"],
     proverb: ["مثل واحد", "مثلان", "أمثال", "مثلاً"], narrator: ["ترجمة واحدة", "ترجمتان", "تراجم", "ترجمة"], page: ["صفحة واحدة", "صفحتان", "صفحات", "صفحة"], sura: ["سورة واحدة", "سورتان", "سور", "سورة"],
-    work: ["عمل واحد", "عملان", "أعمال", "عملاً"] };
-  var SRC = ["مصدر واحد", "مصدران", "مصادر", "مصدراً"];
-  // The shelves, each with its colour on the century map.
-  var KINDS = [{ id: "", label: "الكل" }, { id: "diwan", label: "الدواوين", one: "ديوان", col: "var(--rubric)" }, { id: "quran", label: "القرآن الكريم", one: "القرآن الكريم", col: "var(--lapis)" },
-    { id: "hadith", label: "الحديث", one: "حديث", col: "var(--verd)" }, { id: "book", label: "الكتب", one: "كتاب", col: "var(--lapis)" }, { id: "dictionary", label: "المعاجم", one: "معجم", col: "var(--ochre)" },
-    { id: "proverbs", label: "الأمثال", one: "أمثال", col: "var(--ink-2)" }, { id: "narrators", label: "الرواة", one: "رواة", col: "var(--ink-2)" }, { id: "scan", label: "المطبوعات المصوّرة", one: "مطبوع مصوّر", col: "var(--ink-3)" }];
-  var KIND = {}; KINDS.forEach(function (k) { KIND[k.id] = k; });
-  var MAPK = ["diwan", "book", "hadith", "dictionary", "scan", "other"], MAPC = { diwan: "var(--rubric)", book: "var(--lapis)", hadith: "var(--verd)", dictionary: "var(--ochre)", scan: "var(--ink-3)", other: "var(--ink-2)" };
-  var MAPN = { diwan: "الدواوين", book: "الكتب", hadith: "الحديث", dictionary: "المعاجم", scan: "المطبوعات", other: "الرواة والأمثال" };
-  // The ages of Arabic letters by the author's death (AH). OpenITI writes «0001» for a poet of the Jahiliyya.
-  var ERAS = [{ id: "j", label: "الجاهلية وصدر الإسلام", to: 40, span: "إلى ٤٠ هـ" }, { id: "u", label: "العصر الأموي", to: 132, span: "٤١ إلى ١٣٢ هـ" },
-    { id: "a1", label: "العصر العباسي الأول", to: 334, span: "١٣٢ إلى ٣٣٤ هـ" }, { id: "a2", label: "العصر العباسي الثاني", to: 656, span: "٣٣٤ إلى ٦٥٦ هـ" },
-    { id: "m", label: "المماليك والعثمانيون", to: 1213, span: "٦٥٦ إلى ١٢١٣ هـ" }, { id: "n", label: "عصر النهضة", to: 99999, span: "بعد ١٢١٣ هـ" }];
-  var ERA = {}; ERAS.forEach(function (e) { ERA[e.id] = e; });
-  // The scanned prints' shelves (tools/scan-genre.ts). A print also shows, as a printed copy, under the text
-  // library's shelf of its kind: poetry under the diwans, tafsir under the Quran, and so on.
-  var GENRES = [{ id: "poetry", label: "الشعر والدواوين", shelf: "diwan" }, { id: "quran", label: "التفسير وعلوم القرآن", shelf: "quran" }, { id: "hadith", label: "الحديث وعلومه", shelf: "hadith" },
-    { id: "fiqh", label: "الفقه وأصوله" }, { id: "creed", label: "العقيدة والتصوف" }, { id: "language", label: "اللغة والنحو والبلاغة", shelf: "book" }, { id: "dictionary", label: "المعاجم", shelf: "dictionary" },
-    { id: "history", label: "التاريخ", shelf: "book" }, { id: "biography", label: "السيرة والتراجم", shelf: "book" }, { id: "travel", label: "الرحلات والجغرافيا", shelf: "book" }, { id: "adab", label: "الأدب والقصص", shelf: "book" }, { id: "encyclopedia", label: "الموسوعات والمقالات", shelf: "book" },
-    { id: "philosophy", label: "الفلسفة والمنطق" }, { id: "society", label: "التربية والمجتمع والاقتصاد" }, { id: "law", label: "القانون والإدارة" }, { id: "medicine", label: "الطب والصيدلة" }, { id: "math", label: "الرياضيات والفلك" }, { id: "science", label: "العلوم والزراعة" }, { id: "periodical", label: "المجلات" }, { id: "other", label: "أخرى" }];
-  function shelfOf(g) { for (var i = 0; i < GENRES.length; i++) if (GENRES[i].id === g) return GENRES[i].shelf || ""; return ""; }
-  var SORTS = [{ id: "time", label: "بالزمن" }, { id: "name", label: "بالاسم" }, { id: "size", label: "بالحجم" }, { id: "src", label: "الأحوج إلى مصدر" }, { id: "done", label: "بالتقدم", only: "diwan" }];
-  function bucket(w) { return w.src ? Math.min(4, w.src) : 0; }
-  function eraOf(w) { if (w.kind === "quran") return "q"; if (w.died == null) return null; for (var i = 0; i < ERAS.length; i++) if (w.died <= ERAS[i].to) return ERAS[i].id; return null; }
-  function centOf(w) { return w.died == null || w.kind === "quran" ? 0 : Math.min(14, Math.max(1, Math.ceil(w.died / 100))); }
-  function died(w) { return w.kind === "quran" ? "" : w.died == null ? (w.printed ? "طُبع " + digits(w.printed) + " م" : "") : w.died <= 1 ? "جاهلي" : "ت " + digits(w.died) + " هـ"; }
-  // Search ignores vowel marks, hamza seats, ta marbuta and alif maqsura, and «ال».
-  function fold(s) { return fold0(s).toLowerCase(); }
-  function words(q) { return fold(q).split(/\s+/).filter(Boolean).map(function (w) { return w.replace(/^(وال|بال|فال|ال)/, "") || w; }); }
+    work: ["عمل واحد", "عملان", "أعمال", "عملاً"], book: ["كتاب واحد", "كتابان", "كتب", "كتاباً"] };
+  var ERAS = { j: [0, 40, "الجاهلية وصدر الإسلام"], u: [40, 132, "العصر الأموي"], a1: [132, 334, "العصر العباسي الأول"], a2: [334, 656, "العصر العباسي الثاني"], m: [656, 1213, "المماليك والعثمانيون"], n: [1213, 99999, "عصر النهضة"] };
+  var SORTS = [["src", "الأوفر مصادر"], ["time", "الأقدم"], ["name", "الاسم"], ["size", "الأطول"], ["need", "الأحوج إلى مصدر"], ["done", "الأكثر إنجازاً"]];
+  var FORMS = [["", "الكل"], ["text", "نصوص"], ["scan", "مصوّرة"]];
+  var OTHER = { id: "other", name: "لم يُصنّف بعد", col: "ink-2", shelves: [{ id: "other" }], translated: [] };
+  // Where the links of the old shelves lead now.
+  var OLD = { quran: { h: "quran" }, hadith: { h: "hadith" }, diwan: { h: "poetry", f: "text" }, dictionary: { h: "language", g: "dictionary", f: "text" }, book: { f: "text" }, proverbs: { h: "adab", f: "text" }, narrators: { h: "hadith" }, scan: { f: "scan" } };
 
-  var works = [], poems = {}, scansBy = {}, state = {}, shown = 150, STEP = 150;
-  var qs = new URLSearchParams(location.search);
-  state.q = qs.get("q") || ""; state.k = qs.get("k") || ""; state.e = qs.get("e") || ""; state.c = +qs.get("c") || 0; state.g = qs.get("g") || "";
-  state.sort = qs.get("sort") || "time"; state.view = qs.get("v") === "cards" ? "cards" : "shelf"; state.s = +qs.get("s") || 0;
-  if (ERA[state.e] == null) state.e = ""; if (state.c < 0 || state.c > 14) state.c = 0;
-  var input = $("#q"); input.value = state.q;
-
-  function save() {
+  var H = null, works = null, poems = {}, scansBy = {}, state = {}, shown = 60, STEP = 60;
+  var root = $(".pg-library"), input = $("#q");
+  function read() {
+    var p = new URLSearchParams(location.search), k = OLD[p.get("k")] || {};
+    state = { q: p.get("q") || "", h: p.get("h") || k.h || "", g: p.get("g") || k.g || "", f: p.get("f") || k.f || "", c: +p.get("c") || 0, e: ERAS[p.get("e")] ? p.get("e") : "", sort: p.get("sort") || "src" };
+    if (state.c < 1 || state.c > 14) state.c = 0;
+    if (!SORTS.some(function (s) { return s[0] === state.sort; })) state.sort = "src";
+    input.value = state.q; shown = STEP;
+  }
+  function address() {
     var p = new URLSearchParams();
-    if (state.q) p.set("q", state.q); if (state.k) p.set("k", state.k); if (state.e) p.set("e", state.e); if (state.c) p.set("c", state.c);
-    if (state.g && (state.k === "scan" || state.k === "book")) p.set("g", state.g); if (state.sort !== "time") p.set("sort", state.sort);
-    if (state.view !== "shelf") p.set("v", state.view); if (state.s) p.set("s", state.s);
-    try { history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "")); } catch (e) {}
+    ["h", "g", "f", "c", "e", "q"].forEach(function (k) { if (state[k]) p.set(k, state[k]); }); if (state.sort !== "src") p.set("sort", state.sort);
+    return location.pathname + (p.toString() ? "?" + p : "");
   }
-  function matches(w, ws) { if (!ws.length) return true; var hay = fold(w.title + " " + w.author + (w.catalog_title ? " " + w.catalog_title : "")); return ws.every(function (x) { return hay.indexOf(x) >= 0; }); }
-  function mark(s, ws) {
-    var t = esc(s); if (!ws.length) return t;
-    // Highlight on the folded text, mapped back letter by letter.
-    var f = fold(s); if (f.length !== s.length) return t; var on = new Array(s.length).fill(false);
-    ws.forEach(function (x) { var i = f.indexOf(x); while (i >= 0) { for (var k = i; k < i + x.length; k++) on[k] = true; i = f.indexOf(x, i + 1); } });
-    var out = "", open = false; for (var i = 0; i < s.length; i++) { if (on[i] && !open) { out += "<mark>"; open = true; } if (!on[i] && open) { out += "</mark>"; open = false; } out += esc(s[i]); } return out + (open ? "</mark>" : "");
+  var isFront = function () { return !state.h && !state.g && !state.f && !state.c && !state.e && !state.q; };
+  var hallOf = function (id) { return id === "other" ? OTHER : H && H.halls.filter(function (x) { return x.id === id; })[0]; };
+  function go(next, replace) {
+    var was = isFront(); Object.assign(state, next); shown = STEP;
+    try { history[replace ? "replaceState" : "pushState"](null, "", address()); } catch (e) {}
+    var turn = was !== isFront() || (next.h !== undefined && !replace);
+    if (turn && document.startViewTransition && !matchMedia("(prefers-reduced-motion:reduce)").matches) document.startViewTransition(function () { draw(); scrollTo({ top: 0, behavior: "instant" }); });
+    else { draw(); if (turn) scrollTo({ top: 0, behavior: "instant" }); }
   }
-  function inShelf(w, k) { return (k ? w.kind === k : true) && (!state.s || bucket(w) === state.s) && ((k !== "scan" && k !== "book") || !state.g || w.genre === state.g); }
-  function inTime(w) { return (!state.e || eraOf(w) === state.e) && (!state.c || centOf(w) === state.c); }
-  function pct(w) { var p = poems[w.id]; return p && p.poems ? p.done / p.poems : -1; }
-  function specOf(w) { if (w.kind === "quran") return "0,0,0,0,q"; var n = w.src || 0, p = poems[w.id], g = p ? (p.done ? 2 : p.started ? 1 : 0) : 0; return n + "," + n + "," + (p ? 2 : 0) + "," + g + "," + (n === 1 ? "r" : g === 2 ? "v" : "w"); }
 
-  /* ---------------- a row of the table ---------------- */
-  function row(w, ws) {
-    var k = KIND[w.kind] || {};
-    var size = (w.volumes > 1 ? (w.volumes === 2 ? "مجلدان، " : fmt(w.volumes) + (w.volumes <= 10 ? " مجلدات، " : " مجلداً، ")) : "") + count(w.size, UNITS[w.unit] || UNITS.work) + (w.lines ? "، " + fmt(w.lines) + " بيتاً" : w.words ? "، " + fmt(Math.round(w.words / 1000)) + " ألف كلمة" : "");
-    var who = [w.author ? mark(w.author, ws) : "", died(w) ? "<span>" + died(w) + "</span>" : ""].filter(Boolean).join("، ");
-    var notes = [];
-    if (w.src) notes.push(w.src === 1 ? '<span class="one">له مصدر واحد، ينتظر من يجد له ثانياً</span>' : count(w.src, SRC) + (w.src === 2 ? " وجدناهما له" : " وجدناها له"));
-    // A work the library holds as text that has a scanned print (tools/scan-works.ts); a diwan counts its poet's prints.
-    var np = Math.max(w.prints || 0, w.kind === "diwan" ? scansBy[w.author] || 0 : 0);
-    if (np) notes.push("وله " + (np === 1 ? "مطبوع مصوّر" : np === 2 ? "مطبوعان مصوّران" : fmt(np) + (np <= 10 ? " مطبوعات مصوّرة" : " مطبوعاً مصوّراً")) + " في المكتبة");
-    var prog = "", p = poems[w.id];
-    if (w.kind === "diwan" && p) {
-      var d = p.done || 0, pc = p.poems ? Math.round(100 * d / p.poems) : 0;
-      prog = '<div class="bar" role="img" aria-label="تمّ ' + fmt(d) + " من " + fmt(p.poems) + '"><i class="d" style="width:' + pc + '%"></i></div><small>' + (d ? (pc === 100 ? "اكتمل" : "تمّت " + fmt(d) + " من " + fmt(p.poems)) : p.started ? "بدأ العمل عليه" : "لم يبدأ") + "</small>";
-    }
-    return '<tr data-href="' + esc(w.href) + '"><td class="s">' + D.seal(specOf(w), 40) + '</td><td><div class="ti"><a href="' + esc(w.href) + '">' + mark(w.title, ws) + "</a></div>" +
-      (who ? '<div class="au">' + who + "</div>" : "") + (notes.length ? '<div class="nt">' + notes.join("، ") + "</div>" : "") + "</td>" +
-      '<td class="hide-s">' + (k.one ? '<span class="tag"><span class="dot" style="color:' + (k.col || "var(--ink-3)") + '"></span>' + esc(k.one) + "</span>" : "") + '</td><td class="c-num hide-s">' + size + '</td><td class="mini hide-s">' + prog + "</td></tr>";
+  /* ---------------- the front ---------------- */
+  var col = function (h) { return "var(--" + h.col + ")"; };
+  var unsorted = function () { var u = $("#unsorted"); if (H.unsorted) { u.hidden = false; u.textContent = "لم يُصنّف بعد"; } };
+
+  /* ---------------- finding ---------------- */
+  function fold(s) { return D.fold(s).toLowerCase(); }
+  function wordsOf(q) { return fold(q).split(/\s+/).filter(Boolean).map(function (w) { return w.replace(/^(وال|بال|فال|ال)/, "") || w; }); }
+  function matches(w, ws) { if (!ws.length) return true; var hay = w._f || (w._f = fold(w.title + " " + w.author + (w.catalog_title ? " " + w.catalog_title : ""))); return ws.every(function (x) { return hay.indexOf(x) >= 0; }); }
+  function mark(s, ws) {
+    if (!ws.length) return esc(s);
+    var f = fold(s); if (f.length !== s.length) return esc(s); var on = [];
+    ws.forEach(function (x) { for (var i = f.indexOf(x); i >= 0; i = f.indexOf(x, i + 1)) for (var k = i; k < i + x.length; k++) on[k] = true; });
+    var out = "", open = false; for (var i = 0; i < s.length; i++) { if (!!on[i] !== open) { out += open ? "</mark>" : "<mark>"; open = !open; } out += esc(s[i]); } return out + (open ? "</mark>" : "");
   }
-  function rows(list, ws) { return list.map(function (w) { return row(w, ws); }).join(""); }
-  function grp(title, n, btn) { return '<tr class="grp"><td colspan="5"><div><h3>' + title + "</h3>" + (n != null ? '<span class="meta">' + fmt(n) + "</span>" : "") + (btn || "") + "</div></td></tr>"; }
+  function centOf(w) { return w.died == null || w.kind === "quran" ? 0 : Math.min(14, Math.max(1, Math.ceil(w.died / 100))); }
+  var inHall = function (w, h) { return !h || h.shelves.some(function (s) { return s.id === w.genre; }); };
+  var inForm = function (w) { return !state.f || (state.f === "scan") === (w.kind === "scan"); };
+  var inTime = function (w) { if (state.c) return centOf(w) === state.c; var e = ERAS[state.e]; return !e || (w.died != null && w.kind !== "quran" && w.died > e[0] && w.died <= e[1]); };
+  function pct(w) { var p = poems[w.id]; return p && p.poems ? p.done / p.poems : -1; }
+  var first = function (w) { return w.kind === "quran" ? 3 : w.kind !== "book" && w.kind !== "scan" ? 1 : 0; };
+  var ORDER = {
+    src: function (a, b) { return (state.q ? 0 : first(b) - first(a)) || (b.src || 0) + (b.prints || 0) - (a.src || 0) - (a.prints || 0) || (a.died || 9999) - (b.died || 9999); },
+    time: function (a, b) { return first(b) === 3 ? 1 : first(a) === 3 ? -1 : (a.died || 9999) - (b.died || 9999); },
+    name: function (a, b) { return a.title.localeCompare(b.title, "ar"); },
+    size: function (a, b) { var s = function (w) { return w.unit === "page" ? w.size : w.words ? w.words / 250 : w.lines ? w.lines / 15 : w.size / 4; }; return s(b) - s(a); },
+    need: function (a, b) { return (a.src || 99) - (b.src || 99) || (a.died || 9999) - (b.died || 9999); },
+    done: function (a, b) { return pct(b) - pct(a) || (b.lines || 0) - (a.lines || 0); },
+  };
+
+  /* ---------------- one work ---------------- */
+  function died(w) { return w.kind === "quran" ? "" : w.died == null ? (w.printed ? "طُبع " + ar(w.printed) + " م" : "") : w.died <= 1 ? "جاهلي" : "ت " + ar(w.died) + " هـ"; }
+  function specOf(w) { if (w.kind === "quran") return "0,0,0,0,q"; var n = w.src || 0, p = poems[w.id], g = p ? (p.done ? 2 : p.started ? 1 : 0) : 0; return n + "," + n + "," + (p ? 2 : 0) + "," + g + "," + (n === 1 ? "r" : n ? "" : "x"); }
+  function row(w, ws) {
+    var size = (w.volumes > 1 ? (w.volumes === 2 ? "مجلدان، " : fmt(w.volumes) + (w.volumes <= 10 ? " مجلدات، " : " مجلداً، ")) : "") + count(w.size, UNITS[w.unit] || UNITS.work);
+    var who = [w.author ? mark(w.author, ws) : "", died(w)].filter(Boolean).join("، ");
+    var np = Math.max(w.prints || 0, w.kind === "diwan" ? scansBy[w.author] || 0 : 0), p = poems[w.id], tags = "";
+    if (w.kind === "scan") tags = '<span class="wt scan">مصوّر</span>';
+    else if (np) tags = '<span class="wt" title="' + esc("له " + (np === 1 ? "مطبوع مصوّر" : np === 2 ? "مطبوعان مصوّران" : fmt(np) + " مطبوعات مصوّرة") + " في المكتبة") + '">' + (np === 1 ? "له مصوّر" : fmt(np) + " مصوّرة") + "</span>";
+    if (w.src === 1) tags += '<span class="wt one">مصدر واحد</span>';
+    var bar = p && p.done ? '<span class="bar" role="img" aria-label="تمّ ' + fmt(p.done) + " من " + fmt(p.poems) + '"><i class="d" style="width:' + Math.max(2, Math.round(100 * p.done / p.poems)) + '%"></i></span>' : "";
+    return '<div class="work" data-href="' + esc(w.href) + '">' + D.seal(specOf(w), 40) + '<div class="wm"><a href="' + esc(w.href) + '">' + mark(w.title, ws) + "</a>" + (who ? "<small>" + who + "</small>" : "") + "</div>" +
+      '<div class="wl"><div class="wts">' + tags + '</div><div class="wz">' + size + bar + "</div></div></div>";
+  }
 
   /* ---------------- drawing ---------------- */
-  function render() {
-    save();
-    var ws = words(state.q);
-    var found = works.filter(function (w) { return matches(w, ws); });
-    // Each shelf counts what the time and the search leave; each age counts what the shelf and the search leave.
-    var kc = { "": 0 }, ec = {}, cc = {};
-    found.forEach(function (w) {
-      if (inTime(w)) { kc[w.kind] = (kc[w.kind] || 0) + 1; if (inShelf(w, "")) kc[""]++; }
-      if (inShelf(w, state.k)) {
-        var e = eraOf(w), c = centOf(w); if (e) ec[e] = (ec[e] || 0) + 1;
-        if (c) { var t = MAPC[w.kind] ? w.kind : "other"; cc[c] = cc[c] || {}; cc[c][t] = (cc[c][t] || 0) + 1; }
-      }
-    });
-    // shelves
-    var chips = $("#typechips");
-    chips.innerHTML = KINDS.map(function (t) {
-      var n = kc[t.id] || 0;
-      return '<button type="button" class="chip" data-v="' + t.id + '" aria-pressed="' + (state.k === t.id) + '"' + (t.id && !n && state.k !== t.id ? " disabled" : "") + ">" + esc(t.label) + " <b>" + (t.id === "quran" ? "١١٤" : fmt(n)) + "</b></button>";
+  var pressed = function (on) { return ' aria-pressed="' + !!on + '"'; };
+  function bars(cents) {
+    var max = Math.max.apply(null, cents.concat(1));
+    $("#agebars").innerHTML = cents.map(function (n, i) {
+      var c = i + 1, era = ERAS[state.e], on = state.c ? state.c === c : era ? c * 100 > era[0] && i * 100 < era[1] : true;
+      return '<button type="button" data-c="' + c + '"' + pressed(state.c === c) + ' class="' + (on ? "" : "off") + '"' + (n ? "" : " disabled") + ' aria-label="القرن ' + ar(c) + " الهجري: " + count(n, UNITS.work) + '"><em>' + (n ? fmt(n) : "") + '</em><i style="--v:' + (n / max).toFixed(4) + '"></i><span>' + ar(c) + "</span></button>";
     }).join("");
-    // the century map: each century's works stacked by shelf
-    var max = 1; for (var c = 1; c <= 14; c++) { var s = 0; for (var t in cc[c] || {}) s += cc[c][t]; if (s > max) max = s; }
-    var used = {};
-    $("#cgrid").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(function (c) {
-      var m = cc[c] || {}, s = 0; MAPK.forEach(function (t) { s += m[t] || 0; if (m[t]) used[t] = 1; });
-      var on = state.c ? state.c === c : state.e ? eraHas(state.e, c) : true;
-      return '<button type="button" data-c="' + c + '" aria-pressed="' + on + '" title="القرن ' + ar(c) + " الهجري: " + count(s, UNITS.work) + '" aria-label="القرن ' + ar(c) + " الهجري: " + count(s, UNITS.work) + '">' +
-        MAPK.map(function (t) { return m[t] ? '<i style="height:' + (m[t] / max * 100).toFixed(2) + "%;background:" + MAPC[t] + '"></i>' : ""; }).join("") + "</button>";
-    }).join("");
-    $("#caxis").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(function (c) { return "<span>" + ar(c) + "</span>"; }).join("");
-    $("#types-key").innerHTML = MAPK.filter(function (t) { return used[t]; }).map(function (t) { return '<span><i style="background:' + MAPC[t] + '"></i>' + MAPN[t] + "</span>"; }).join("");
-    $("#eras").innerHTML = ERAS.map(function (e) { return '<button type="button" data-e="' + e.id + '" aria-pressed="' + (state.e === e.id) + '" title="' + e.span + "، " + count(ec[e.id] || 0, UNITS.work) + '"' + (!ec[e.id] && state.e !== e.id ? " disabled" : "") + ">" + e.label + "</button>"; }).join("");
-    $("#cent-sel").textContent = state.c ? "القرن " + ar(state.c) + " الهجري" : state.e ? ERA[state.e].label + "، " + ERA[state.e].span : "كل القرون";
-    // the prints' sections, on the prints' shelf and the books'
-    var gEl = $("#genres"); gEl.hidden = state.k !== "scan" && state.k !== "book";
-    if (!gEl.hidden) {
-      var gc = { "": 0 };
-      found.forEach(function (w) { if (w.kind !== state.k || !inTime(w)) return; gc[""]++; gc[w.genre || "other"] = (gc[w.genre || "other"] || 0) + 1; });
-      gEl.innerHTML = '<span class="meta">الباب</span>' + [{ id: "", label: "كل الأبواب" }].concat(GENRES).map(function (t) {
-        var n = gc[t.id] || 0; if (t.id && !n && state.g !== t.id) return "";
-        return '<button type="button" class="chip" data-g="' + t.id + '" aria-pressed="' + (state.g === t.id) + '">' + esc(t.label) + " <b>" + fmt(n) + "</b></button>";
-      }).join("");
-    }
-    // sorts
-    $("#sorts").innerHTML = SORTS.filter(function (s) { return !s.only || s.only === state.k; }).map(function (s) { return '<button type="button" data-own data-v="' + s.id + '" aria-pressed="' + (state.sort === s.id) + '">' + s.label + "</button>"; }).join("");
-
-    var list = found.filter(function (w) { return inShelf(w, state.k) && inTime(w); });
-    if (state.sort === "name") list.sort(function (a, b) { return a.title.localeCompare(b.title, "ar"); });
-    else if (state.sort === "size") list.sort(function (a, b) { return (b.lines || b.words / 20 || b.size * 10) - (a.lines || a.words / 20 || a.size * 10); });
-    else if (state.sort === "src") list.sort(function (a, b) { return (a.src || 99) - (b.src || 99) || (a.died || 9999) - (b.died || 9999); });
-    else if (state.sort === "done") list.sort(function (a, b) { return pct(b) - pct(a) || (b.lines || 0) - (a.lines || 0); });
-    else list.sort(function (a, b) { return (a.kind === "quran" ? -1 : 0) - (b.kind === "quran" ? -1 : 0) || (a.died == null ? 99999 : a.died) - (b.died == null ? 99999 : b.died); });
-    $("#lib-count").textContent = list.length ? count(list.length, UNITS.work) + (ws.length ? " بهذا الاسم" : "") : "";
-    // With nothing chosen, each shelf (or age) shows its first works and a way to the rest: a page to browse, not a list of ten thousand.
-    var preview = state.sort === "time" && !state.e && !state.c && !ws.length && !state.s;
-    var byShelf = preview && !state.k && state.view === "shelf";
-    $("#views").hidden = !(preview && !state.k);
-    $$("#views [data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
-    extras(ws);
-    var html = "", more = "";
-    if (!list.length) html = '<tr><td colspan="5"><div class="empty"><b>لا شيء بهذا الاسم في المكتبة</b><p>جرّب كلمة أقصر، أو <a href="/sources.html">اقترح مصدراً</a>.</p></div></td></tr>';
-    else if (byShelf) {
-      ["hadith", "diwan", "book", "dictionary", "proverbs", "narrators", "scan"].forEach(function (k) {
-        var g = list.filter(function (w) { return w.kind === k; }); if (!g.length) return;
-        g.sort(function (a, b) { return (b.src || 0) - (a.src || 0) || (a.died || 9999) - (b.died || 9999); });
-        html += grp(esc(KIND[k].label), g.length, '<button type="button" class="btn quiet sm" data-kind="' + k + '">' + (g.length > 8 ? "كلها" : "افتح الرف") + "</button>") + rows(g.slice(0, 8), ws);
-      });
-    } else if (state.sort === "time") {
-      var groups = [], by = {};
-      list.forEach(function (w) { var e = eraOf(w) || "x"; if (!by[e]) { by[e] = []; groups.push(e); } by[e].push(w); });
-      var left = preview ? Infinity : shown, PV = 8;
-      groups.forEach(function (e) {
-        if (left <= 0) return; var g = by[e], era = ERA[e], part = preview ? g.slice(0, PV) : g.slice(0, left); left -= part.length;
-        html += grp(e === "q" ? "القرآن الكريم" : era ? esc(era.label) + " <small>" + era.span + "</small>" : "مطبوعات بلا تاريخ", g.length) + rows(part, ws);
-        if (preview && g.length > PV && era) html += '<tr class="rest"><td colspan="5">و' + count(g.length - PV, UNITS.work) + ' أخرى في هذا العصر. <button type="button" class="btn quiet sm" data-era="' + e + '">اعرضها كلها</button></td></tr>';
-      });
-    } else html = rows(list.slice(0, shown), ws);
-    if (!preview && list.length > shown) more = '<button type="button" class="btn showmore" id="more">أظهر ' + count(Math.min(STEP, list.length - shown), UNITS.work) + " أخرى</button>";
-    $("#lib-rows").innerHTML = html;
-    $("#list-more").innerHTML = more;
-    $("#prints").innerHTML = printedCopies(found, ws);
-    // A search can also be a word to look up, or a line to check.
-    var q = state.q.trim();
-    $("#also").innerHTML = q ? '<a href="/search.html?q=' + encodeURIComponent(q) + '">' + (q.split(/\s+/).length < 3 ? "ابحث عن «" + esc(q) + "» في المعاجم والنصوص" : "ابحث عن مصدر «" + esc(q.length > 30 ? q.slice(0, 30) + "…" : q) + "» في القرآن والشعر") + "</a>" : "";
+    $("#age-sel").innerHTML = state.c || state.e ? '<button type="button" class="pick" data-c0>' + (state.c ? "القرن " + ar(state.c) : ERAS[state.e][2]) + '<svg width="12" height="12"><use href="#i-x"/></svg></button>' : "";
   }
-  function eraHas(e, c) { var i = ERAS.indexOf(ERA[e]), lo = i ? ERAS[i - 1].to : 0, hi = ERA[e].to; return c * 100 > lo && (c - 1) * 100 < hi; }
-
-  // Under a shelf of texts, the scanned prints of its kind, as printed copies, with a way to their own shelf.
-  function printedCopies(found, ws) {
-    if (!state.k || state.k === "scan" || state.s) return "";
-    var g = found.filter(function (w) { return w.kind === "scan" && w.genre && shelfOf(w.genre) === state.k && inTime(w); });
-    if (!g.length) return "";
-    var chips = GENRES.filter(function (x) { return x.shelf === state.k; }).map(function (x) {
-      var n = g.filter(function (w) { return w.genre === x.id; }).length;
-      return n ? '<button type="button" class="chip" data-pg="' + x.id + '">' + esc(x.label) + " <b>" + fmt(n) + "</b></button>" : "";
-    }).join("");
-    g.sort(function (a, b) { return (a.died || 9999) - (b.died || 9999) || (a.printed || 9999) - (b.printed || 9999); });
-    return '<div class="sh"><svg class="star"><use href="#star"/></svg><h2>مطبوعات مصوّرة من هذا الباب</h2><span class="line"></span><span class="aside">' + fmt(g.length) + "</span></div>" +
-      '<p class="hint">طبعات قديمة حتى ١٩٥٥، يكتبها الوكلاء صفحةً صفحة فتصير نسخاً أخرى من نصوص التراث.</p>' +
-      '<table class="thebt"><tbody>' + rows(g.slice(0, 12), ws) + "</tbody></table>" + (chips ? '<div class="pchips"><span class="meta">كلها على رف المطبوعات:</span>' + chips + "</div>" : "");
+  function crumb(h) {
+    $("#crumb").innerHTML = isFront() ? "<span>المكتبة</span>" : '<a href="/library.html" data-front>المكتبة</a>';
+    $("#lib-h").textContent = h ? h.name : state.q ? "نتائج البحث" : state.c ? "القرن " + ar(state.c) + " الهجري" : state.e ? ERAS[state.e][2] : state.f === "scan" ? "المطبوعات المصوّرة" : state.f === "text" ? "النصوص" : "المكتبة";
+    document.title = ($("#lib-h").textContent === "المكتبة" ? "" : $("#lib-h").textContent + " | ") + "المكتبة | ضاد";
   }
-
-  // Above the list, with nothing searched: the Quran's strip, and the works by how many sources were found.
-  var surasDone = false;
-  function extras(ws) {
-    var plain = !ws.length && !state.e && !state.c;
-    $("#mushaf").hidden = !(plain && (state.k === "" || state.k === "quran"));
-    if (!surasDone && !$("#mushaf").hidden) {
-      surasDone = true;
-      fetch("/data/suras.json").then(function (r) { return r.json(); }).then(function (su) {
-        var mx = Math.max.apply(null, su.map(function (x) { return x.verses; })), all = 0;
-        $("#sbars").innerHTML = su.map(function (x) { all += x.verses; return '<a href="/quran.html?s=' + x.n + '" style="height:' + (Math.sqrt(x.verses / mx) * 100).toFixed(0) + '%" title="سورة ' + esc(x.name) + ": " + count(x.verses, ["آية واحدة", "آيتان", "آيات", "آية"]) + '" aria-label="سورة ' + esc(x.name) + '"></a>'; }).join("");
-        $("#mushaf-v").textContent = fmt(all) + " آية";
-      }).catch(function () {});
-    }
-    var withSrc = works.filter(function (w) { return w.src && (!state.k || w.kind === state.k); }), box = $("#srcs");
-    box.hidden = !(plain || state.s) || !withSrc.length || state.k === "quran" || state.k === "scan";
-    if (box.hidden) return;
-    var b = { 1: 0, 2: 0, 3: 0, 4: 0 }; withSrc.forEach(function (w) { b[bucket(w)]++; });
-    var NAMES = { 1: "مصدر واحد", 2: "مصدران", 3: "ثلاثة مصادر", 4: "أربعة مصادر فأكثر" };
-    $("#sbar").innerHTML = [1, 2, 3, 4].filter(function (k) { return b[k]; }).map(function (k) { return '<button type="button" class="s' + k + '" style="flex:' + b[k] + '" data-s="' + k + '" aria-pressed="' + (state.s === k) + '" title="' + NAMES[k] + ": " + count(b[k], UNITS.work) + '" aria-label="' + NAMES[k] + ": " + count(b[k], UNITS.work) + '">' + fmt(b[k]) + "</button>"; }).join("");
-    var one = withSrc.filter(function (w) { return w.src === 1; });
-    $("#lone").innerHTML = one.length ? "<p><b>" + count(one.length, UNITS.work) + " " + (one.length === 1 ? "ينتظر" : "تنتظر") + " من يجد لها مصدراً ثانياً.</b> " + (state.s === 1 ? '<button type="button" class="btn quiet sm" data-s0>اعرض الكل</button>' : '<a href="/sources.html">كيف تقترح مصدراً</a>') + "</p>" +
-      '<div class="lone-list">' + one.slice(0, 12).map(function (w) { return '<a class="chip" href="' + esc(w.href) + '">' + esc(w.title) + "</a>"; }).join("") + (one.length > 12 && state.s !== 1 ? '<button type="button" class="chip" data-s1>و' + count(one.length - 12, UNITS.work) + " أخرى</button>" : "") + "</div>" : "";
+  function draw() {
+    if (!H) return;
+    var f = isFront(), h = hallOf(state.h); if (state.h && !h) state.h = "";
+    root.dataset.v = f ? "front" : "list"; root.style.setProperty("--c", h ? col(h) : "var(--lapis)");
+    crumb(h);
+    $("#halls").hidden = !f; $("#listing").hidden = f; $("#translated").hidden = !f || !H.foreign;
+    $("#pin").innerHTML = ""; $("#shelves").hidden = true;
+    if (f) { bars(H.cents); return; }
+    if (!works) { bars(h && h.cents ? h.cents : H.cents); load(); return; }
+    var ws = wordsOf(state.q), found = works.filter(function (w) { return matches(w, ws); });
+    var here = found.filter(function (w) { return inHall(w, h); });
+    // the shelves of the hall; with no hall chosen, the halls themselves
+    var box = $("#shelves"), opts;
+    if (h) opts = h.shelves.length > 1 ? h.shelves.map(function (s) { return [s.id, s.label, here.filter(function (w) { return w.genre === s.id && inTime(w) && inForm(w); }).length, state.g === s.id]; }) : [];
+    else opts = H.halls.map(function (x) { return [x.id, x.name, here.filter(function (w) { return inHall(w, x) && inTime(w) && inForm(w); }).length, false]; }).filter(function (o) { return o[2]; });
+    box.hidden = !opts.length;
+    box.innerHTML = (h && opts.length ? '<button type="button" class="chip" data-g=""' + pressed(!state.g) + ">الكل</button>" : "") + opts.map(function (o) { return '<button type="button" class="chip" data-' + (h ? "g" : "in") + '="' + o[0] + '"' + pressed(o[3]) + ">" + esc(o[1]) + " <b>" + fmt(o[2]) + "</b></button>"; }).join("");
+    if (state.g) here = here.filter(function (w) { return w.genre === state.g; });
+    var cents = new Array(14).fill(0); here.forEach(function (w) { var c = centOf(w); if (c && inForm(w)) cents[c - 1]++; }); bars(cents);
+    here = here.filter(inTime);
+    var nText = here.filter(function (w) { return w.kind !== "scan"; }).length, nF = { "": here.length, text: nText, scan: here.length - nText };
+    var nTr = h && H.foreign ? h.translated.reduce(function (n, s) { return n + (H.foreign[s] || 0); }, 0) : 0;
+    $("#forms").innerHTML = FORMS.filter(function (x) { return nF[x[0]] || state.f === x[0]; }).map(function (x) { return '<button type="button" data-own data-f="' + x[0] + '"' + pressed(state.f === x[0]) + ">" + x[1] + (x[0] ? " <b>" + fmt(nF[x[0]]) + "</b>" : "") + "</button>"; }).join("") +
+      (nTr ? '<a href="/translated.html?h=' + h.id + '">مترجمة <b>' + fmt(nTr) + "</b></a>" : "");
+    var list = here.filter(inForm).sort(ORDER[state.sort]);
+    var anyDone = list.some(function (w) { return poems[w.id]; });
+    $("#sort").innerHTML = SORTS.filter(function (s) { return s[0] !== "done" || anyDone || state.sort === "done"; }).map(function (s) { return '<option value="' + s[0] + '"' + (state.sort === s[0] ? " selected" : "") + ">" + s[1] + "</option>"; }).join("");
+    $("#lib-count").textContent = list.length ? count(list.length, UNITS.work) : "";
+    if (h && h.id === "quran" && !state.q && !state.c && !state.e && state.f !== "scan") mushaf();
+    var part = list.filter(function (w) { return w.kind !== "quran" || !$("#pin").innerHTML; }).slice(0, shown);
+    $("#lib-rows").innerHTML = part.map(function (w) { return row(w, ws); }).join("") ||
+      '<div class="empty"><b>لا شيء بهذا الاسم</b><p>' + (state.q ? '<a href="/search.html?q=' + encodeURIComponent(state.q) + '">ابحث عنه داخل النصوص والمعاجم</a>، أو ' : "") + '<a href="/sources.html">اقترح مصدراً</a></p></div>';
+    var left = list.length - part.length;
+    $("#list-more").innerHTML = left > 0 && list.length > shown ? '<button type="button" class="btn showmore" id="more">المزيد <b>' + fmt(list.length - shown) + "</b></button>" : state.q && list.length ? '<a class="showmore inside" href="/search.html?q=' + encodeURIComponent(state.q) + '">ابحث عن «' + esc(state.q) + "» داخل النصوص</a>" : "";
+  }
+  // The Quran stands first in its hall: every sura a line of its length.
+  var suras = null;
+  function mushaf() {
+    var put = function () { $("#pin").innerHTML = '<a class="mushaf" href="/quran.html"><b>القرآن الكريم</b><span class="sbars" aria-hidden="true">' + (suras || []).map(function (x) { return '<i style="height:' + x + '%"></i>'; }).join("") + '</span><span class="btn">افتح المصحف</span></a>'; };
+    put(); if (suras) return;
+    fetch("/data/suras.json").then(function (r) { return r.json(); }).then(function (su) { var mx = Math.max.apply(null, su.map(function (x) { return x.verses; })); suras = su.map(function (x) { return Math.round(Math.sqrt(x.verses / mx) * 100); }); if ($("#pin .mushaf")) put(); }).catch(function () { suras = []; });
   }
 
   /* ---------------- what the reader presses ---------------- */
-  var toTools = function () { $(".toolbar").scrollIntoView({ behavior: "smooth", block: "start" }); };
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest("button,tr[data-href]"); if (!b || !b.closest(".pg-library")) return;
-    if (b.matches("#typechips [data-v]")) { state.k = b.dataset.v; if (state.sort === "done" && state.k !== "diwan") state.sort = "time"; if (state.k !== "scan" && state.k !== "book") state.g = ""; shown = STEP; render(); return; }
-    if (b.matches("#cgrid [data-c]")) { var c = +b.dataset.c; state.c = state.c === c ? 0 : c; state.e = ""; shown = STEP; render(); return; }
-    if (b.matches("#eras [data-e]")) { state.e = state.e === b.dataset.e ? "" : b.dataset.e; state.c = 0; shown = STEP; render(); return; }
-    if (b.matches("#genres [data-g]")) { state.g = b.dataset.g; shown = STEP; render(); return; }
-    if (b.matches("#sorts [data-v]")) { state.sort = b.dataset.v; shown = STEP; render(); return; }
-    if (b.matches("#views [data-view]")) { state.view = b.dataset.view; render(); return; }
-    if (b.matches("#sbar [data-s]")) { var k = +b.dataset.s; state.s = state.s === k ? 0 : k; shown = STEP; render(); return; }
-    if (b.matches("[data-s0]")) { state.s = 0; render(); return; }
-    if (b.matches("[data-s1]")) { state.s = 1; state.sort = "time"; render(); toTools(); return; }
-    if (b.matches("[data-kind]")) { state.k = b.dataset.kind; render(); toTools(); return; }
-    if (b.matches("[data-era]")) { state.e = b.dataset.era; render(); toTools(); return; }
-    if (b.matches("[data-pg]")) { state.k = "scan"; state.g = b.dataset.pg; shown = STEP; render(); toTools(); return; }
-    if (b.id === "more") { shown += STEP; render(); return; }
-    // a row opens its work, unless a link or the seal inside it was pressed
-    if (b.matches("tr[data-href]") && !e.target.closest("a,.seal,button")) location.href = b.dataset.href;
+  root.addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var b = e.target.closest("a[data-h],a[data-front],button,.work"); if (!b) return;
+    if (b.matches("a[data-h]")) { e.preventDefault(); go({ h: b.dataset.h, g: "", f: "", c: 0, e: "", q: "" }); input.value = ""; return; }
+    if (b.matches("a[data-front]")) { e.preventDefault(); input.value = ""; go({ h: "", g: "", f: "", c: 0, e: "", q: "", sort: "src" }); return; }
+    if (b.matches("[data-in]")) return go({ h: b.dataset.in, g: "" });
+    if (b.matches("[data-g]")) return go({ g: b.dataset.g }, true);
+    if (b.matches("[data-f]")) return go({ f: b.dataset.f }, true);
+    if (b.matches("[data-c]")) { var c = +b.dataset.c; return go({ c: state.c === c ? 0 : c, e: "" }, !isFront()); }
+    if (b.matches("[data-c0]")) return go({ c: 0, e: "" }, true);
+    if (b.id === "more") { shown += STEP * 2; draw(); return; }
+    if (b.matches(".work") && !e.target.closest("a,.seal,button")) location.href = b.dataset.href;
   });
+  $("#sort").addEventListener("change", function () { go({ sort: this.value }, true); });
   var t = null;
-  input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { state.q = input.value; shown = STEP; render(); }, 120); });
-  // «/» goes to the library's own search box (before the site's search opens).
+  input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { go({ q: input.value.trim() }, !isFront()); }, 140); });
+  addEventListener("popstate", function () { read(); draw(); });
   addEventListener("keydown", function (e) {
     if (e.key !== "/" || e.ctrlKey || e.metaKey) return;
     var a = document.activeElement || {}; if (/INPUT|TEXTAREA|SELECT/.test(a.tagName || "") || a.isContentEditable) return;
@@ -245,32 +167,33 @@
   }, true);
 
   /* ---------------- the data ---------------- */
+  var loading = false, printed = null;
   function load() {
+    if (loading || works) return; loading = true;
     Promise.all([fetch("/data/catalog.json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }), LK.load()]).then(function (res) {
-      var d = res[0], sj = res[1]; works = d.works || [];
-      // Works the catalog gives no count of sources for (the hadith collections): the copy shown and the others found.
-      works.forEach(function (w) { if (w.src || w.kind === "scan" || w.kind === "quran") return; var e = sj[String(w.id).replace("citation/", "")]; if (e) w.src = 1 + (e.o || []).length + (e.s || []).length; });
+      works = res[0].works || [];
+      works.forEach(function (w) { if (w.src || w.kind === "scan" || w.kind === "quran") return; var e = res[1][String(w.id).replace("citation/", "")]; if (e) w.src = 1 + (e.o || []).length + (e.s || []).length; });
       works.forEach(function (w) { if (w.kind === "scan" && w.author) scansBy[w.author] = (scansBy[w.author] || 0) + 1; });
-      printedTitles(); render();
-    }).catch(function (e) { var tb = $("#lib-rows"); tb.innerHTML = '<tr><td colspan="5"></td></tr>'; dhadError(tb.querySelector("td"), "تعذّر تحميل الفهرس", load, e); });
+      titles(); if (!isFront()) draw();
+    }).catch(function (e) { loading = false; if (!isFront()) { $("#lib-rows").innerHTML = ""; dhadError($("#lib-rows"), "تعذّر تحميل الفهرس", load, e); } });
+    fetch("/api/poems").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { (d.collections || []).forEach(function (c) { poems[c.id] = c; }); if (works && !isFront()) draw(); }).catch(function () {});
+    // Books catalogued in Latin letters take the title two agents copied from the title page.
+    fetch("/api/scan-titles").then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { printed = m || {}; if (titles() && !isFront()) draw(); }).catch(function () {});
   }
-  // what stands behind a row's seal: the sources found, by name, and what the agents did
+  function titles() { if (!printed || !works) return false; var n = 0; works.forEach(function (w) { var x = w.kind === "scan" && printed[w.id]; if (x && w.title !== x) { w.catalog_title = w.title; w.title = x; w._f = null; n++; } }); return n > 0; }
   D.sealInfo = function (spec, b) {
-    var t = b.closest("tr[data-href]"), w = t && works.filter(function (x) { return x.href === t.dataset.href; })[0]; if (!w || w.kind === "quran") return null;
-    if (!w.src) return LK.info(spec, { title: w.title, sub: w.kind === "scan" ? "مطبوع مصوّر" : "", checks: [[0, w.kind === "scan" ? "يقرأ الوكلاء صفحاته من الصورة ويكتبونها كما طُبعت" : "لم نبحث له عن مصادر أخرى بعد"]] });
+    var t = b.closest(".work"), w = t && works.filter(function (x) { return x.href === t.dataset.href; })[0]; if (!w || w.kind === "quran") return null;
+    if (!w.src) return LK.info(spec, { title: w.title, sub: w.kind === "scan" ? "مطبوع مصوّر" : "", checks: [[0, w.kind === "scan" ? "يقرأ الوكلاء صفحاته من الصورة ويكتبونها كما طُبعت" : "لم يُبحث له عن مصادر أخرى بعد"]] });
     var p = poems[w.id];
-    return LK.info(spec, { title: w.title, list: LK.sources(w.id, w.title), checks: p ? [[p.done > 0, p.done ? "تمّ " + fmt(p.done) + " من " + count(p.poems, UNITS.poem) + " باتفاق وكيلين" : "لم تتمّ قصيدة بعد"]] : null });
+    return LK.info(spec, { title: w.title, list: LK.sources(w.id, w.title), checks: p ? [[p.done > 0, p.done ? "تمّ " + fmt(p.done) + " من " + count(p.poems, UNITS.poem) + " باتفاق وكيلين" : "لم تتم منه قصيدة بعد"]] : [] });
   };
-  D.drawSeals($("#mushaf"));
-  load();
-  // Books catalogued in Latin letters take the title two agents copied from the title page («سجل الطبعة»).
-  var printed = null;
-  function printedTitles() { if (!printed || !works.length) return false; var n = 0; works.forEach(function (w) { var t = w.kind === "scan" && printed[w.id]; if (t && w.title !== t) { w.catalog_title = w.title; w.title = t; n++; } }); return n > 0; }
-  fetch("/api/scan-titles").then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { printed = m || {}; if (printedTitles()) render(); }).catch(function () {});
-  // How far the agents have come in each diwan: the rows fill in when it arrives.
-  fetch("/api/poems").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { (d.collections || []).forEach(function (c) { poems[c.id] = c; }); if (works.length) render(); }).catch(function () {});
-  fetch("/api/library").then(function (r) { return r.json(); }).then(function (d) {
-    var all = 0, done = 0; (d.sections || []).forEach(function (x) { all += x.tasks; done += x.done || 0; });
-    if (all) $("#total").textContent = "نصوص التراث كما هي في مصادرها، من الجاهلية إلى عصر النهضة. فيها " + fmt(all) + " مهمة للوكلاء، تمّ منها " + fmt(done) + ". اضغط قرناً ليظهر ما كُتب فيه.";
-  }).catch(function () {});
+  function start() {
+    dhadHalls($("#halls"), $("#translated")).then(function (j) {
+      H = j; unsorted(); draw();
+      // the rest of the books are read while the reader looks at the halls
+      if (isFront()) (window.requestIdleCallback || setTimeout)(function () { setTimeout(load, 900); });
+      H.foreignReady.then(function () { if (H.foreign) draw(); });
+    }).catch(function (e) { $("#halls").innerHTML = ""; dhadError($("#halls"), "تعذّر فتح المكتبة", start, e); });
+  }
+  read(); start();
 })();

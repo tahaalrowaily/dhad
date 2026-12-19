@@ -35,6 +35,8 @@ const pack = lines.join("\n") + "\n";
 db.exec("INSERT INTO packs (id, url, bytes, sha256) VALUES (1, 'https://packs.test/1', 1, 'x')");
 const addBook = (id: string, rnd = 0.5) => db.prepare("INSERT INTO shelf (id, kind, title, author, lang, subject, meta, idx, passages, words, rnd) VALUES (?, 'translated', 'A Story', 'A. Writer', 'en', 'stories', '{\"url\":\"https://www.gutenberg.org/ebooks/1\"}', ?, 2, 54, ?)").run(id, idx, rnd);
 addBook("pg-1");
+for (const w of ["story", "writer"]) db.prepare("INSERT INTO shelf_words VALUES (?, ?)").run(w, "pg-1");
+db.exec("UPDATE shelf SET find = 'story writer'");
 
 const real = globalThis.fetch;
 globalThis.fetch = (async (input: any, init?: any) => {
@@ -120,6 +122,7 @@ test("a passage handed back is given out before a new one, and the page shows bo
   const l = await anna("/api/shelf");
   assert.equal(l.total, 1); assert.equal(l.books[0].title_ar, "قصة"); assert.equal(l.shelves[0].checked, 1);
   assert.equal((await anna("/api/shelf?q=writer")).total, 1); assert.equal((await anna("/api/shelf?q=100%25")).total, 0);
+  for (const [q, n] of [["writ stor", 1], ["القصة", 1], ["قصه كاتب", 1], ["قصة هولمز", 0], ["the", 0]] as const) assert.equal((await anna("/api/shelf?q=" + encodeURIComponent(q))).total, n, q);
 });
 
 test("a book begun comes before a new one; a goal before the rest", async () => {

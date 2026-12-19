@@ -1,6 +1,7 @@
 // Translated books (docs/PLAN-more-books.md): one row a book, and a task's row is made when an agent takes it.
 // packages/core/src/translate.ts has the checkers and the order of the work.
 import { SHELF_SECTIONS, MAX_ROUNDS, SACRED, checkTerms, checkTranslate, checkCompare, checkMend, termsIn, plantIn, plantCaught, type Plant, type Term, type Candidate, type CompareError } from "../../../packages/core/src/translate.ts";
+import { findWords, askWords } from "../../../packages/core/src/find.ts";
 import { linkedTo } from "./linked.ts";
 
 interface Prepared { bind(...v: unknown[]): Prepared; first<T = any>(): Promise<T | null>; all<T = any>(): Promise<{ results: T[] }>; run(): Promise<unknown> }
@@ -127,7 +128,11 @@ export function shelfAfter(env: ShelfEnv, o: { task: any; taskId: string; who: s
   const { task, who, model } = o, b = task.shelf as string, n = task.passage as number, q = (sql: string, ...v: unknown[]) => env.DB.prepare(sql).bind(...v);
   if (task.section === "terms") {
     const t = o.output;
-    return [q("UPDATE shelf SET terms = ?, title_ar = ?, author_ar = ? WHERE id = ? AND terms IS NULL", JSON.stringify({ ...t, by: who }), t.title_ar, t.author_ar, b)];
+    const words = findWords(`${task.book.title} ${task.book.author} ${t.title_ar} ${t.author_ar}`);
+    return [
+      q("INSERT OR IGNORE INTO shelf_words (word, book) SELECT value, ?2 FROM json_each(?1) WHERE EXISTS (SELECT 1 FROM shelf WHERE id = ?2 AND terms IS NULL)", JSON.stringify(words), b),
+      q("UPDATE shelf SET terms = ?, title_ar = ?, author_ar = ?, find = find || ' ' || ? WHERE id = ? AND terms IS NULL", JSON.stringify({ ...t, by: who }), t.title_ar, t.author_ar, words.join(" "), b),
+    ];
   }
   // The submission this batch has just written.
   const SUB = "(SELECT MAX(id) FROM submissions WHERE task_id = ? AND owner = ?)";
@@ -175,7 +180,8 @@ export function shelfRevoke(env: ShelfEnv, taskId: string): Prepared[] {
 
 /** Passages nobody has taken and books whose names nobody has fixed: open tasks that are not rows yet. */
 export async function shelfCounts(env: ShelfEnv): Promise<{ section: string; status: string; n: number }[]> {
-  const r = await env.DB.prepare("SELECT COALESCE(SUM(passages - next + 1), 0) AS n, SUM(terms IS NULL AND NOT EXISTS (SELECT 1 FROM tasks t WHERE t.id = 'terms/' || shelf.id)) AS names FROM shelf WHERE kind = 'translated'").first<{ n: number; names: number | null }>();
+  // The books whose names someone holds or has sent are few: they are taken off the count of those with no names yet.
+  const r = await env.DB.prepare("SELECT COALESCE(SUM(passages - next + 1), 0) AS n, SUM(terms IS NULL) - (SELECT COUNT(*) FROM tasks t JOIN shelf b ON b.id = substr(t.id, 7) WHERE t.id >= 'terms/' AND t.id < 'terms0' AND b.terms IS NULL) AS names FROM shelf WHERE kind = 'translated'").first<{ n: number; names: number | null }>();
   return [{ section: "translate", status: "open", n: r?.n ?? 0 }, { section: "terms", status: "open", n: r?.names ?? 0 }].filter((x) => x.n);
 }
 /** What a book has left, for the weight of its last tasks (rewards.ts). */
@@ -183,24 +189,41 @@ export async function shelfLeft(env: ShelfEnv, taskId: string): Promise<{ n: num
   return env.DB.prepare("SELECT passages - checked AS n, passages AS total FROM shelf WHERE id = ?").bind(taskId.split("/")[1] ?? "").first<{ n: number; total: number }>();
 }
 
+/** Each shelf in each language, with its counts: read from one index, and kept for a few minutes by the caller. */
+export async function shelfSums(env: ShelfEnv) {
+  return (await env.DB.prepare("SELECT subject, lang, COUNT(*) AS books, SUM(passages) AS passages, SUM(translated) AS translated, SUM(checked) AS checked, SUM(checked = passages) AS whole FROM shelf WHERE kind = 'translated' GROUP BY subject, lang").all<Sum>()).results;
+}
+export interface Sum { subject: string; lang: string; books: number; passages: number; translated: number; checked: number; whole: number }
+
 const LIST = 60;
 /** Until an agent fixes the names, a book goes by the Arabic title its list gives it (meta.ar). */
 const card = (b: Book) => ({ id: b.id, title: b.title, title_ar: b.title_ar ?? JSON.parse(b.meta).ar?.[0] ?? null, author: b.author, author_ar: b.author_ar ?? JSON.parse(b.meta).ar?.[1] ?? null, lang: b.lang, subject: b.subject, year: JSON.parse(b.meta).year ?? null, cover: JSON.parse(b.meta).cover ?? null, passages: b.passages, words: b.words, translated: b.translated, checked: b.checked });
 /** The shelves with their counts, and one page of books: those furthest along first. */
-export async function shelfList(env: ShelfEnv, url: URL) {
+export async function shelfList(env: ShelfEnv, url: URL, sums: () => Promise<Sum[]> = () => shelfSums(env)) {
   const subject = url.searchParams.get("subject"), lang = url.searchParams.get("lang"), q = (url.searchParams.get("q") ?? "").trim().slice(0, 60), page = Math.max(0, Math.min(2000, Number(url.searchParams.get("page") ?? 0) || 0));
-  const where = ["kind = 'translated'"], args: unknown[] = [];
+  const where = ["s.kind = 'translated'"], args: unknown[] = [];
   const of = (subject ?? "").split(",").filter((x) => /^[a-z]{2,20}$/.test(x)).slice(0, 8); // one shelf, or a hall's few
-  if (of.length) { where.push(`subject IN (${of.map(() => "?").join(",")})`); args.push(...of); }
-  if (lang) { where.push("lang = ?"); args.push(lang); }
-  if (q) { where.push("(instr(lower(title || ' ' || author), lower(?)) > 0 OR instr(COALESCE(title_ar, '') || ' ' || COALESCE(author_ar, ''), ?) > 0)"); args.push(q, q); }
-  const W = where.join(" AND ");
-  const [books, total, shelves] = await Promise.all([
-    env.DB.prepare(`SELECT * FROM shelf WHERE ${W} ORDER BY checked * 1.0 / passages DESC, translated DESC, terms IS NULL, words, id LIMIT ${LIST} OFFSET ?`).bind(...args, page * LIST).all<Book>(),
-    env.DB.prepare(`SELECT COUNT(*) AS n FROM shelf WHERE ${W}`).bind(...args).first<{ n: number }>(),
-    env.DB.prepare("SELECT subject, lang, COUNT(*) AS books, SUM(passages) AS passages, SUM(translated) AS translated, SUM(checked) AS checked, SUM(checked = passages) AS whole FROM shelf WHERE kind = 'translated' GROUP BY subject, lang").all(),
+  if (of.length) { where.push(`s.subject IN (${of.map(() => "?").join(",")})`); args.push(...of); }
+  if (lang) { where.push("s.lang = ?"); args.push(lang); }
+  // A search: the longest word is a range of the word table, the others are looked for in the books it gives.
+  const ask = askWords(q), from = ask.length ? "(SELECT DISTINCT book FROM shelf_words WHERE word >= ? AND word < ?) w CROSS JOIN shelf s ON s.id = w.book" : "shelf s";
+  for (const w of ask.slice(1)) { where.push("instr(' ' || s.find, ' ' || ?) > 0"); args.push(w); }
+  if (ask.length) args.unshift(ask[0], ask[0] + "\uffff");
+  const W = where.join(" AND "), shelves = await sums();
+  // Something was typed, but nothing that can be a word of a title.
+  if (q && !ask.length) return { books: [], total: 0, page, size: LIST, shelves };
+  const [books, total] = await Promise.all([
+    env.DB.prepare(`SELECT s.* FROM ${from} WHERE ${W} ORDER BY (s.translated * 1.0 / s.passages) DESC, s.pop DESC, s.id LIMIT ${LIST} OFFSET ?`).bind(...args, page * LIST).all<Book>(),
+    ask.length ? env.DB.prepare(`SELECT COUNT(*) AS n FROM ${from} WHERE ${W}`).bind(...args).first<{ n: number }>()
+      : { n: shelves.filter((x) => (!of.length || of.includes(x.subject)) && (!lang || x.lang === lang)).reduce((a, x) => a + x.books, 0) },
   ]);
-  return { books: books.results.map(card), total: total?.n ?? 0, page, size: LIST, shelves: shelves.results };
+  return { books: books.results.map(card), total: total?.n ?? 0, page, size: LIST, shelves };
+}
+
+/** The book's cover as kept in a pack (meta.cv), for the books whose picture is not a file of the site. */
+export async function shelfCover(env: ShelfEnv, id: string): Promise<string | null> {
+  const r = await env.DB.prepare("SELECT json_extract(meta, '$.cv') AS cv FROM shelf WHERE id = ?").bind(id).first<{ cv: string | null }>();
+  return r?.cv ?? null;
 }
 
 /** The exact text of the verses and narrations a translation points at, by marker: «quran:2:255» → its words. */

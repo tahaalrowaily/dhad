@@ -13,11 +13,11 @@ export const HALLS = [
   { id: "fiqh", name: "الفقه والعقيدة", col: "ochre", shelves: ["fiqh", "creed"], translated: [] },
   // the word
   { id: "poetry", name: "الشعر", col: "rubric", shelves: ["poetry"], translated: ["poetry"] },
-  { id: "adab", name: "الأدب والقصص", col: "ochre", shelves: ["adab"], translated: ["stories", "children", "drama"] },
+  { id: "adab", name: "الأدب والقصص", col: "ochre", shelves: ["adab"], translated: ["stories", "children", "drama", "myths", "essays"] },
   { id: "language", name: "اللغة والمعاجم", col: "lapis", shelves: ["language", "dictionary"], translated: ["language"] },
   // the world
   { id: "history", name: "التاريخ والتراجم", col: "verd", shelves: ["history", "biography", "travel"], translated: ["history", "biography", "travel", "arabs"] },
-  { id: "thought", name: "الفكر والمجتمع", col: "ink-2", shelves: ["society", "philosophy", "law", "periodical", "encyclopedia"], translated: ["philosophy", "economics", "society", "law", "education"] },
+  { id: "thought", name: "الفكر والمجتمع", col: "ink-2", shelves: ["society", "philosophy", "law", "periodical", "encyclopedia"], translated: ["philosophy", "economics", "society", "law", "education", "arts", "home", "general"] },
   { id: "science", name: "العلوم والطب", col: "rubric", shelves: ["medicine", "math", "science"], translated: ["science", "technology", "medicine", "math"] },
 ] as const;
 

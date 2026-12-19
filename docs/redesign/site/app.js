@@ -23,7 +23,7 @@ const centName = c => c === 15 ? "بلا تاريخ" : c === 1 ? "القرن ا�
 const isText = r => KINDS[r[3]] !== "scan" && KINDS[r[3]] !== "tr";
 const size = r => r[5] ? count(r[5], ...UNIT[KINDS[r[3]]]) : "";
 const TYPES = [["poem", "قصيدة"], ["quran", "سورة"], ["hadith", "حديث"], ["prose", "كتاب"], ["dict", "معجم"], ["scan", "صفحة مصوَّرة"], ["proverb", "مثل"], ["tr", "كتاب مترجَم"]];
-const REAL = r => r[0] === "ديوان المتنبي" ? "poem" : r[0] === "البخلاء" && r[1] === "الجاحظ" ? "prose" : r[0] === "لسان العرب" ? "dict" : r[0] === "صحيح البخاري" ? "hadith" : r[0] === "مغامرات أليس في بلاد العجائب" ? "tr" : KINDS[r[3]] === "quran" ? "quran" : r[0] === "ديوان أبي الطيب المتنبي" && r[6] === 1861 ? "scan" : "";
+const REAL = r => r[0] === "ديوان المتنبي" ? "poem" : r[0] === "البخلاء" && r[1] === "الجاحظ" ? "prose" : /^مقامات بديع الزمان/.test(r[0]) ? "maqama" : r[0] === "تقريب التهذيب" && KINDS[r[3]] === "narrators" ? "man" : r[0] === "لسان العرب" ? "dict" : r[0] === "صحيح البخاري" ? "hadith" : r[0] === "مغامرات أليس في بلاد العجائب" ? "tr" : KINDS[r[3]] === "quran" ? "quran" : r[0] === "ديوان أبي الطيب المتنبي" && r[6] === 1861 ? "scan" : "";
 
 /* hand-drawn marks, one stroke weight */
 const I = {

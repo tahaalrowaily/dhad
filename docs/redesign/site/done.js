@@ -1,6 +1,6 @@
 /* ---------- a text with all its work done: each kind shows it where a reader of that kind looks for it ----------
    S.full is the prototype's own switch: finished content, or the site as it stands today */
-const Z = D.done, pairsOf = L => `<dl class="wd">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
+const Z = D.done, pairsOf = L => `<dl class="wd">${L.map(([w, m, id]) => `<div><dt>${w}</dt><dd>${m}${id ? ` ${out("https://www.wikidata.org/wiki/" + id, "ويكي بيانات")}` : ""}</dd></div>`).join("")}</dl>`;
 const irabOf = L => `<dl class="irb">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
 const lineIrab = i => { const l = D.poem.lines[i], a = l[0].split(" "), b = l[1].split(" "), p = Z.poem.lines[i].i; return `<div class="ir2">${irabOf(a.map((x, k) => [x, p[k]]))}${irabOf(b.map((x, k) => [x, p[a.length + k]]))}</div>`; };
 const serajOf = i => (Z.seraj[SURA][i] || "").split("\n").filter(Boolean).map(x => { const k = x.indexOf(":"); return [x.slice(0, k), x.slice(k + 1).trim()]; });
@@ -14,11 +14,11 @@ const viewsOf = t => ({
 const fullVerse = (i, under) => { const l = D.poem.lines[i]; return `<li class="by" data-u="poem:${i}"><button class="by-n" data-open="poem:${i}" aria-label="ما وراء البيت ${num(i + 1)}">${num(i + 1)}</button><div class="hs s">${l[0]}</div><div class="hs j">${l[1]}</div><div class="un">${under}</div></li>`; };
 const DV = {
   poem: {
-    sharh: () => `<ol class="pm shr">${Z.poem.lines.map((x, i) => fullVerse(i, `<p>${x.m}</p>${pairsOf(x.w)}${x.r ? `<p class="rh"><b>البلاغة</b> ${x.r}</p>` : ""}`)).join("")}</ol><section class="nms"><h3>الأعلام</h3>${pairsOf(Z.poem.names)}</section>`,
+    sharh: () => `<ol class="pm shr">${Z.poem.lines.map((x, i) => fullVerse(i, `<p>${x.m}</p>${pairsOf(x.w)}${x.r ? `<p class="rh"><b>البلاغة</b> ${x.r}</p>` : ""}${wahidi(i)}`)).join("")}</ol><section class="nms"><h3>الأعلام</h3>${pairsOf(Z.poem.names)}</section>`,
     irab: () => `<ol class="pm shr">${Z.poem.lines.map((x, i) => fullVerse(i, lineIrab(i))).join("")}</ol>`,
   },
   quran: { words: () => `<div class="qv">${D.quran.map((a, i) => { const w = serajOf(i); return `<section data-u="quran:${i}"><p class="q">${a.t} <button class="ay-n" data-open="quran:${i}" aria-label="الآية ${num(a.n)}"><span>${num(a.n)}</span></button></p>${w.length ? pairsOf(w) : ""}${rootsOf(a)}</section>`; }).join("")}<p class="st-src">معاني الكلمات من «السراج في بيان غريب القرآن»، موسوعة القرآن الكريم</p></div>` },
-  prose: { notes: () => `<div class="pro nts"><h2>${D.prose.head}</h2>${D.prose.paras.map((p, i) => `<div class="nt-r"><p data-u="prose:${i}">${paraText(p)}</p>${Z.prose.notes[i].length ? `<aside>${pairsOf(Z.prose.notes[i])}</aside>` : ""}</div>`).join("")}</div>` },
+  prose: { notes: () => `<div class="pro nts"><h2>${D.prose.head}</h2>${D.prose.paras.map((p, i) => `<div class="nt-r"><div>${proseHead(i)}<p data-u="prose:${i}">${proseText(i)}</p></div>${Z.prose.notes[i].length ? `<aside>${pairsOf(Z.prose.notes[i])}</aside>` : ""}</div>`).join("")}</div>` },
   tr: { orig: () => `<div class="trn">${aliceCover()}<div class="pairs">${Z.alice.map((a, i) => `<div class="pair"><p lang="en" dir="ltr">${esc(D.tr.paras[i])}</p><p class="ar${i ? "" : " h"}">${a}</p></div>`).join("")}</div></div>` },
 };
 const paraText = p => p.map(x => typeof x === "number" ? `<span class="pg" title="بداية الصفحة ${num(x)}"><span class="vh"> صفحة </span>${num(x)}</span>` : esc(x)).join(" ");

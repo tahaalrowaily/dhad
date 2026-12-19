@@ -35,7 +35,7 @@ export const wc = (s: string) => { const h = (s.match(HAN) ?? []).length; return
 
 /** The book's own text: without Gutenberg's header and licence, its producers' notes and its picture captions. */
 export function bookText(raw: string): string {
-  const s = raw.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const s = raw.replace(/^[\uFEFF\s]+/, "").replace(/\r\n?/g, "\n");
   const a = /^\*\*\* ?START OF (?:THE|THIS) PROJECT GUTENBERG.*(?:\n(?!\n).*)*$/im.exec(s), b = /^\*\*\* ?END OF (?:THE|THIS) PROJECT GUTENBERG/im.exec(s);
   if (!a || !b) throw new Error("no Gutenberg start or end line");
   return s.slice(a.index + a[0].length, b.index)

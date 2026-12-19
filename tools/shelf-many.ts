@@ -38,6 +38,8 @@ const SHELF: Record<string, string> = { nature: "science", physics: "science", p
 export function personName(n: string): string {
   const s = n.replace(/\s*\([^)]*\)/g, "").replace(/\u200f/g, "").trim(), m = /^([^,]+), (.+)$/.exec(s);
   if (!m) return s;
+  // A rank, not a first name: «Marcus Aurelius, Emperor of Rome», «Hammurabi, King of Babylonia».
+  if (/^(?:King|Queen|Emperor|Empress|Prince|Princess|Pope|Saint|Bishop|Sultan|Pharaoh)\b/.test(m[2])) return m[1];
   const title = /,? ?(Sir|Lady|Mrs\.|Miss|Dr\.|Baron(?:ess)?|Freiherr von|Graf von|Earl of|Jr\.|graf|vicomte de|comte de|marquis de|duc de)$/i.exec(m[2]);
   const rest = title ? m[2].slice(0, title.index).replace(/,$/, "") : m[2];
   return `${rest.split(",")[0]} ${m[1]}`.replace(/\s+/g, " ").trim();

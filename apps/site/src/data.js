@@ -24,7 +24,7 @@ const kept = new Map();
 /** Numbers and lists many pages show, kept for a few minutes; the old answer stands in while the API is busy. */
 export async function often(env, path, ms = 300e3) {
   const k = kept.get(path), now = Date.now(); if (k && now - k.at < ms) return k.d;
-  try { const d = await api(env, path); kept.set(path, { at: now, d }); return d; } catch (e) { if (k) return k.d; return null; }
+  try { const d = await api(env, path); kept.delete(path); kept.set(path, { at: now, d }); if (kept.size > 60) kept.delete(kept.keys().next().value); return d; } catch (e) { if (k) return k.d; return null; }
 }
 export const enc = (id) => id.split("/").map(encodeURIComponent).join("/");
 /** Links an agent confirmed between this unit and a passage of another book, of one kind. */

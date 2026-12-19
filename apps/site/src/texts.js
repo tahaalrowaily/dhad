@@ -25,7 +25,7 @@ export const MARK = { person: "علم", place: "مكان", tribe: "قبيلة", 
 /** The address of a passage the API names: a part of a book, an entry, a narrator, a hadith, a poem. */
 export function refAt(C, ref) {
   let m = /^(citation\/[^/]+)\/part0*(\d+)/.exec(ref ?? ""); if (m) { const w = C.byId.get(m[1]); return !w ? "" : w.kind === "hadith" ? "" : `/books/${w.slug}/${m[2]}`; }
-  m = /^dict\/([^/]+)\/(e\d+)/.exec(ref ?? ""); if (m) { const w = C.byId.get(m[1]); return w ? `/dictionaries/${w.slug}/${m[2]}` : ""; }
+  m = /^dict\/([^/]+)\/(e\d+(?:-p\d+)?)/.exec(ref ?? ""); if (m) { const w = C.byId.get(m[1]); return w ? `/dictionaries/${w.slug}/${m[2]}` : ""; }
   m = /^bio\/taqrib\/0*(\d+)/.exec(ref ?? ""); if (m) return "/narrators/" + m[1];
   m = /^(?:hadith\/)?([a-z]+)\/(\d[\d-]*)$/.exec(ref ?? ""); if (m && COL[m[1]]) return `/hadith/${m[1]}/${m[2]}`;
   m = /^(?:meter|poem)\/([^/]+)\/p0*(\d+)/.exec(ref ?? ""); if (m) { const w = C.byId.get(m[1]); return w ? `/poetry/${w.slug}/${m[2]}` : ""; }
@@ -55,11 +55,12 @@ export async function printsFor(env, kind, key, id, { quran = false } = {}) {
     const s = ["a", "d", "x"].map((st) => g.find((x) => u.s[x.id] === st)).find(Boolean); if (!s) continue;
     const st = u.s[s.id], name = esc(libNo(s.label)), at = atPage(u.at?.[s.id]);
     if (st === "a") { out.agree++; out.rows.push([name, "توافق نصنا حرفاً بحرف", at]); } else if (st === "d") {
-      const d = u.d?.[s.id] ?? [], n = u.dn?.[s.id] ?? d.length; out.differs++; out.rows.push([name, `تختلف في ${count(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")}`, at]); out.diffs.push([name, d, n]);
+      const raw = u.d?.[s.id] ?? [], d = raw.map(([a, b]) => [tidy(a), tidy(b)]).filter(([a, b]) => a !== b), n = Math.max(d.length, (u.dn?.[s.id] ?? raw.length) - (raw.length - d.length)); out.differs++; out.rows.push([name, `تختلف في ${count(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")}`, at]); out.diffs.push([name, d, n]);
     } else out.rows.push([name, "لم يجده البرنامج فيها", ""]);
   }
   return out;
 }
+function tidy(x) { return String(x ?? "").replace(/~~|PageV\d+P\d+|\bms\d+\b|[#%|]/g, " ").replace(/([ء-ي])\d+/g, "$1").replace(/\s+/g, " ").trim(); }
 /** The prints, then each difference as a pair: here, and there. */
 export function printsPart(P, title = "الطبعات") {
   if (!P.rows.length) return "";

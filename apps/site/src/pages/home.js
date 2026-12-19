@@ -36,7 +36,7 @@ export { siteView };
 
 /** The eight doors of the library, each with a line of its own kind. */
 export function doors(C, shelfTotal) {
-  const n = (k) => C.W.filter((w) => w.kind === k).length, sum = (k) => C.W.filter((w) => w.kind === k && w.lead === w.i).reduce((a, w) => a + w.size, 0);
+  const n = (k) => C.W.filter((w) => w.kind === k).length, sum = (k) => C.W.filter((w) => w.kind === k && (w.lead === w.i || k === "proverbs")).reduce((a, w) => a + w.size, 0);
   const D = {
     quran: ["١١٤ سورة", `<span class="q">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</span>`], hadith: [count(sum("hadith"), "رواية", "روايتان", "روايات", "رواية"), `<span class="v">${ACTS.matn}</span>`],
     diwan: [count(n("diwan"), "ديوان", "ديوانان", "دواوين", "ديواناً"), `<span class="v two"><span>الخيل والليل والبيداء تعرفني</span><span>والسيف والرمح والقرطاس والقلم</span></span>`],

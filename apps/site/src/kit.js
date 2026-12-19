@@ -9,7 +9,7 @@ export const bare = (s) => String(s ?? "").replace(MARKS, "").replace(/[أإآٱ
 export const bareWord = (w) => String(w).replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, "").replace(/ٱ/g, "ا");
 export const plainLine = (s) => String(s ?? "").replace(/[\u064b-\u0652\u0670\u0640]/g, "");
 /** [one, two, few, many]: «قصيدتان»، «٣ قصائد»، «١٢ قصيدة»، «١٠٠ قصيدة». */
-export const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : one));
+export const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : one.replace(/ واحدة?$/, "")));
 export const cutAt = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, "") + "…" : s);
 export const HOST = "https://dhadproject.org";
 export const GH = "https://github.com/tahaalrowaily/dhad";

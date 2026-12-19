@@ -25,3 +25,23 @@ h2.st-v{font-weight:400;margin:0}
 .pg-w section>h2 i{font:400 16px/1 var(--fu);color:var(--mute);margin-inline-start:10px}
 .tfp{justify-content:center;margin:0 0 26px}.aya .tfp{justify-content:flex-start;margin:0 0 10px}
 .mus.one p{text-align:center}
+/* hadith */
+.hl .pl b{font-size:20px}
+.hds section{padding:26px 0 18px;border-top:1px solid var(--line)}.hds section:first-child{border-top:0;padding-top:0}.hds .nar{margin:0}
+.nar strong,.nar.sm+.matn{font-weight:400;color:var(--ink)}.nar.sm{font-size:calc(18px*var(--rs));margin:0 0 10px}
+.hl-f{display:flex;gap:16px;align-items:center;color:var(--mute);font-size:15px}.hds .hc{font:400 calc(17px*var(--rs))/1.9 var(--ft);margin-top:10px}
+.hd div.hc .nar{margin-bottom:34px}.hd h2{font-size:17px;margin-bottom:12px}
+.tq{font:400 calc(23px*var(--rs))/calc(2*var(--rl)) var(--ft);text-wrap:pretty;margin:0}
+.lks{display:flex;flex-wrap:wrap;gap:8px 22px}
+.pg-r h1.lt{font-size:clamp(24px,3.6cqw,34px);line-height:1.45}
+/* books, dictionaries, proverbs */
+.nmb{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.nmb a{min-width:48px;height:44px;display:grid;place-items:center;padding:0 8px;border:1px solid var(--line2);border-radius:8px;font-size:16px}.nmb a:hover,.nmb a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ltr{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}.ltr a{width:50px;height:50px;display:grid;place-items:center;font:400 25px/1 var(--ft);padding-bottom:8px;border-radius:8px;border:1px solid var(--line2)}.ltr a:hover,.ltr a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rtl{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:0 16px;margin-top:22px}.rtl a{font:400 21px/1.6 var(--ft);padding:8px 0;border-top:1px solid var(--line)}.rtl a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.qt{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:.42em;text-decoration-thickness:1px}
+.sj1{background:var(--mark);color:var(--mink,var(--ink));border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pa:focus{position:static!important;width:auto;height:auto;clip-path:none;display:inline-block;margin-inline-start:8px;font:400 14px/1 var(--fu)}
+.pro .mqv{cursor:pointer}.edn{margin-bottom:24px}
+.ent{font:400 calc(20px*var(--rs))/calc(2*var(--rl)) var(--ft);text-wrap:pretty;margin-bottom:18px}.ent p+p{margin-top:.5em}.ent b{font-weight:700}.ent .sn-p{padding-inline-start:18px;border-inline-start:2px solid var(--line2)}.ent .v2.one{display:block;text-align:center}
+.root.lng{font-size:clamp(46px,9vw,84px)}
+.pv h2{font-size:17px;margin:34px 0 6px}.pv-g{font:400 calc(19px*var(--rs))/1.9 var(--ft)}.rs-n{margin-top:18px}

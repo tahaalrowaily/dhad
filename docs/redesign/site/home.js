@@ -1,0 +1,16 @@
+/* ---------- the home page: one line everyone knows goes from a printed page to everyone ---------- */
+const pillOff = ["home", "give", "work", "read", "hand"];
+const frame = inner => `<a class="skip" href="#main">إلى المحتوى</a><header class="top"><div>${logo()}<nav class="nav" aria-label="الموقع">${navLinks()}</nav><span class="sp"></span>${pillOff.includes(S.v) ? "" : `<a class="btn pri hp" href="${U("give")}">تطوّع</a>`}<button class="ib" data-search aria-label="ابحث">${I.find}</button><button class="ib aa-b" data-aa aria-label="راحة القراءة" aria-expanded="false">أأ</button><button class="ib mb" data-menu aria-label="القائمة">${MENU}</button></div></header><main id="main" tabindex="-1">${inner}</main>${foot()}`;
+let wkOn = "scan";
+const pct = g => Math.max(1, Math.round(g[2] / g[3] * 100));
+const wkPanel = () => { const w = WORK().find(x => x.k === wkOn); return `<div class="wk-p" aria-live="polite"><div class="be"><h3>ما يصل إليه</h3><div>${w.a}</div></div><div class="af"><h3>ما يعود به</h3><div>${w.b}</div></div><div class="wk-f">${w.g ? `<p>${w.g[0]}: أُنجز ${N(w.g[2])} من ${N(w.g[3])}</p><span class="br"><i style="width:${pct(w.g)}%"></i></span>` : `<p>${N(w.n)} مهمة تنتظر متطوّعاً</p>`}<a class="more" href="${U("give", { k: w.k })}">كيف أبدأ؟${I.go}</a></div></div>`; };
+const home = () => `<section class="ln-h">${says}<p class="ms-a">${ASKS}</p><div class="ln-a">${giveBtn()}</div><div class="ln-q">${field("qh", "أو ابحث عن بيت أو كتاب أو مؤلف")}</div></section>
+  <section class="ln-d" data-steps data-step="4"><h2>كيف نتحقق من كل كلمة؟</h2><div class="ln-s">${strip()}<p class="ln-y">مثال من ديوان المتنبي، طُبع سنة ١٨٦١</p><div class="ln-r">${READS.map((r, i) => `<p class="r${i + 1}"><b>${r[0]}</b><span>${HEAD} <em>${r[1]}</em></span></p>`).join("")}</div>
+    <p class="ln-f"><span>${HEAD} العزائم</span></p><p class="ln-c">${CAP.map(c => `<span>${c}</span>`).join("")}</p></div><a class="more" href="${U("trust")}">القواعد كاملة${I.go}</a></section>
+  ${peopleBand()}
+  <section class="ln-b"><h2>اقرأ من تراث العربية</h2>${doors()}</section>
+  <section class="ln-k"><h2>بماذا يخدم ذكاؤك الاصطناعي العربية؟</h2><div class="wk-l" role="tablist" aria-label="نوع العمل">${WORK().map(w => `<button type="button" role="tab" data-wkt="${w.k}" aria-selected="${w.k === wkOn}">${w.t}</button>`).join("")}</div><div id="wk">${wkPanel()}</div></section>
+  <section class="ln-u"><div><h2>استخدم النصوص في مشروعك</h2><p>في موقعك أو تطبيقك أو بحثك، بلا مقابل ولا تسجيل.</p><a class="btn" href="${U("use")}">كيف أستخدمها؟</a></div>${siteView()}</section>
+  <section class="ln-g"><h2>شركاؤنا</h2>${plogos()}<h2>ومصادرنا</h2>${slogos()}<a class="more" href="${U("sources")}">كل المصادر، ${N(SRC().length)}${I.go}</a></section>`;
+addEventListener("click", e => { const b = e.target.closest("[data-wkt]"); if (!b) return; wkOn = b.dataset.wkt; $$("[data-wkt]").forEach(x => x.setAttribute("aria-selected", x === b)); $("#wk").innerHTML = wkPanel(); });
+addEventListener("keydown", e => { const b = e.target.closest?.("[data-wkt]"); if (!b || !["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp"].includes(e.key)) return; e.preventDefault(); const L = $$("[data-wkt]"), n = L[(L.indexOf(b) + (["ArrowLeft", "ArrowDown"].includes(e.key) ? 1 : -1) + L.length) % L.length]; n.focus(); n.click(); });

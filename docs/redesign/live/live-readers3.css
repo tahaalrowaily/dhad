@@ -219,21 +219,27 @@ body:not(.L-verse) .r3-vf,body.readmode .r3-vf{display:none}
 .r3-n .go{float:inline-end;font-size:12.5px;margin-inline-start:10px}
 .r3-slip{font-size:13px;color:var(--rubric)}
 /* the text and its print side by side */
-.r3-print{position:sticky;top:130px;align-self:start;display:grid;gap:10px}
+/* a sticky box in a grid is held by the whole grid, not by its row: the print fills its row and the part inside it slides,
+   so it never comes down over the notes under the text */
+.r3-print{align-self:stretch;scroll-margin-top:140px}
+.r3-pin-in{position:sticky;top:130px;display:grid;gap:10px}
 .r3-print .r3-pv{height:min(1000px,calc(100vh - 290px));min-height:420px}
 .r3-print .r3-stage{overflow:hidden}
 .r3-print .r3-stage img{width:auto;max-width:100%;max-height:100%}
 .r3-ph2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13.5px;color:var(--ink-2)}
 .r3-ph2 b{font:600 16px/1.4 var(--f-title);color:var(--ink)}
 .r3-ph2 select{height:34px;border:1px solid var(--rule);border-radius:8px;background:var(--leaf);color:var(--ink);font:400 13px/1 var(--f-ui);padding:0 8px;max-width:100%}
-.r3-ph2 .btn.x{margin-inline-start:auto}
+.r3-ph2 .btn.x{margin-inline-start:auto;flex:none}
+.r3-ph2.top{flex-wrap:nowrap}.r3-ph2.top b{flex:none}.r3-ph2.top select,.r3-ph2.top>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg-part .reader.with-print{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.pg-part .reader.with-print .margin{grid-column:1/-1;position:static;max-height:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pg-part .reader.with-print .margin{grid-column:1/-1;position:static;max-height:none;overflow:visible;display:block;columns:3 300px;column-gap:32px;margin-top:34px}
+.pg-part .reader.with-print .margin>*{margin-bottom:22px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pg-part .reader.with-print .margin li{break-inside:avoid}
 .r3-thumb{display:block;width:100%;border:1px solid var(--rule);border-radius:6px;overflow:hidden;height:120px;background:var(--leaf-2);margin:8px 0;padding:0;cursor:pointer}
 .r3-thumb img{width:100%;display:block}
 @container app (max-width:1000px){
   .pg-part .reader.with-print{grid-template-columns:minmax(0,1fr)}
-  .r3-print{position:static;order:-1}
+  .r3-print{order:-1}.r3-pin-in{position:static}
   .r3-print .r3-pv{height:auto;min-height:0}
   .r3-print .r3-stage img{width:100%;max-height:none}
 }

@@ -33,5 +33,5 @@ const body = `
   </div>
   <span id="credit" hidden><span id="cr"></span></span>
 </div>`;
-page(file, body, { scripts: '<script src="/p-readers3.js?v=1"></script>\n<script src="/p-entry.js?v=1"></script>\n' });
+page(file, body, { scripts: '<script src="/p-readers3.js?v=2"></script>\n<script src="/p-entry.js?v=1"></script>\n' });
 console.log('entry.html');

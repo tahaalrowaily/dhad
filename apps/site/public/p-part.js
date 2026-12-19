@@ -94,7 +94,7 @@
       return '<div class="r3-ref"><p class="t q">﴿' + esc(r.display) + '﴾</p><p class="meta">' + (SUR[sv[0]] ? "سورة " + esc(SUR[sv[0]]) : "السورة " + ar(sv[0])) + "، الآية " + ar(sv[1]) + '، <a href="https://tanzil.net/#' + esc(sa) + '" rel="noopener">في تنزيل</a></p></div>';
     }
     var pid = ref.replace(/^poem\//, "meter/").replace(/#\d+$/, ""), m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(r.source || ""), lic = m ? m[2] : "";
-    return '<div class="r3-ref"><p class="t">' + esc(r.display) + '</p><p class="meta">' + esc(m ? m[1] : r.source) + '، <a href="/poem.html?id=' + encodeURIComponent(pid) + '">القصيدة</a>' + (lic ? '<br><bdi dir="ltr">' + esc(lic) + "</bdi>" : "") + "</p></div>";
+    return '<div class="r3-ref"><p class="t">' + esc(r.display) + '</p><p class="meta">' + esc(m ? m[1] : r.source) + '، <a href="/poem.html?id=' + encodeURIComponent(pid) + '">القصيدة</a>' + (lic ? '، <bdi dir="ltr" title="' + esc(lic) + '">' + esc(lic.replace(/^(OpenITI)\s+[^،,\s]+[،,]?\s*/, "$1 ")) + "</bdi>" : "") + "</p></div>";
   }
   var pad = function (n) { return ("00" + n).slice(-3); }, base = id.replace(/part\d+$/, "");
   var go = function (n, e) { return "/part.html?id=" + encodeURIComponent(base + "part" + pad(n)) + (e ? "&ed=" + encodeURIComponent(e) : ""); };
@@ -318,8 +318,8 @@
     function open(p) {
       if (p) P = p;
       if (!box.innerHTML) {
-        box.innerHTML = '<div class="r3-ph2"><b>في المطبوع</b>' + (list.length > 1 ? '<select aria-label="المطبوع">' + list.map(function (x, i) { return '<option value="' + i + '">' + esc(x.title || b.title) + (x.year ? "، " + ar(x.year) : "") + "</option>"; }).join("") + "</select>" : "<span>" + esc(it.title || b.title) + (it.year ? "، طبعة " + ar(it.year) : "") + "</span>") + '<button type="button" class="btn sm x">أغلقه</button></div>' +
-          '<div class="r3-here"></div><p class="hint r3-say"></p><div class="r3-ph2"><button type="button" class="btn sm r3-pin">ثبّت: هنا <span class="r3-pp"></span> من النص</button><a class="btn sm quiet r3-open" href="#">افتح الصفحة المصوّرة</a></div>';
+        box.innerHTML = '<div class="r3-pin-in"><div class="r3-ph2 top"><b>في المطبوع</b>' + (list.length > 1 ? '<select aria-label="المطبوع">' + list.map(function (x, i) { return '<option value="' + i + '">' + esc(x.title || b.title) + (x.year ? "، " + ar(x.year) : "") + "</option>"; }).join("") + "</select>" : "<span>" + esc(it.title || b.title) + (it.year ? "، طبعة " + ar(it.year) : "") + "</span>") + '<button type="button" class="btn sm x">أغلقه</button></div>' +
+          '<div class="r3-here"></div><p class="hint r3-say"></p><div class="r3-ph2"><button type="button" class="btn sm r3-pin">ثبّت: هنا <span class="r3-pp"></span> من النص</button><a class="btn sm quiet r3-open" href="#">افتح الصفحة المصوّرة</a></div></div>';
         $(".x", box).addEventListener("click", close);
         $(".r3-pin", box).addEventListener("click", function () { try { localStorage.setItem(KEY(), String(n - P)); } catch (e) {} $(".r3-say", box).textContent = say(); D.toast("ثُبّت الموضع على هذا الجهاز"); });
         if ($("select", box)) $("select", box).addEventListener("change", function () { choose(list[+this.value]); });

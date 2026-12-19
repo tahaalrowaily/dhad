@@ -3,6 +3,7 @@
 // Writes data/sources/inventory.json; tools/sources-render.mjs turns it into docs/SOURCES-INVENTORY.md.
 //   node tools/sources-inventory.mjs <OpenITI_Github_clone_metadata_light.csv> .
 import fs from "node:fs";
+import { clean } from "./sources-clean.mjs";
 const [csv, root] = process.argv.slice(2);
 const rows = fs.readFileSync(csv, "utf8").split("\n").slice(1).map(l => l.split("\t")).filter(r => r.length > 12);
 const byBook = new Map(), byVer = new Map();
@@ -40,6 +41,7 @@ for (const [id, kind] of used) {
   out.push({ id, kind, title, author, openiti: others, scans: inScans, archive: { hits: docs.length, printedByDate: pd } });
   if (++i % 20 === 0) console.error(i, "done");
 }
+clean(out); // other books that share a word of the title
 fs.writeFileSync(root + "/data/sources/inventory.json", JSON.stringify(out, null, 1));
 const s = {};
 for (const w of out) { const x = s[w.kind] ??= { works: 0, openiti: 0, scans: 0, archivePD: 0, anyExtra: 0, extraSources: 0 }; x.works++; if (w.openiti.length) x.openiti++; if (w.scans.length) x.scans++; if (w.archive.printedByDate.length) x.archivePD++; const n = w.openiti.length + w.scans.length + w.archive.printedByDate.length; if (n) x.anyExtra++; x.extraSources += n; }

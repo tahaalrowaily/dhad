@@ -7,5 +7,5 @@ const body = `
   <nav class="path" aria-label="المسار"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><a href="/scan.html">المطبوعات المصوّرة</a></nav>
   <p class="loading">جارٍ التحميل…</p>
 </div>`;
-page(file, body, { scripts: '<script src="/p-readers3.js?v=1"></script>\n<script src="/p-scan.js?v=1"></script>\n' });
+page(file, body, { scripts: '<script src="/p-readers3.js?v=2"></script>\n<script src="/p-scan.js?v=1"></script>\n' });
 console.log('scan.html');

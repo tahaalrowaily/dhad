@@ -70,6 +70,8 @@
 .tw-sheet.solo .tw.peek .or{display:block!important;border-inline-end:2px solid var(--lapis);padding-inline-end:14px;margin:2px 0 14px}
 .tw-sheet.both .psg.none .tw,.tw-sheet.raw .tw{grid-template-columns:minmax(0,1fr)}
 .tw-sheet .psg.none .or{max-width:720px;margin-inline-start:auto}
+/* nothing translated yet: the original alone, in the middle of the page */
+.tw-sheet.raw .psg.none .or{margin-inline:auto}
 .tw-sheet .ar p{font:400 22px/2.05 var(--f-text);margin:0 0 12px;text-wrap:pretty}
 .tw-sheet .or p{font:400 16px/1.75 'Scheherazade New',Georgia,serif;font-size:17px;color:var(--ink-2);margin:6px 0 12px;text-align:left}
 .tw-sheet h3{margin:14px 0 12px}

@@ -76,9 +76,12 @@ export const pageInsert = (env: PagesEnv, r: PageRow) =>
 
 /** How many pages no agent has taken, for the totals: all the books' pages, less the rows these books have. */
 export async function untouchedTotal(env: PagesEnv): Promise<number> {
-  const [all, rows] = await Promise.all([
-    env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS n FROM scan_items WHERE task IS NOT NULL").first(),
-    env.DB.prepare("SELECT COUNT(*) AS n FROM tasks t JOIN scan_items i ON i.id = substr(t.id, 6, length(t.id) - 11) WHERE t.section = 'scan' AND i.task IS NOT NULL").first(),
+  // Rows are counted by section, less those of the few books without a record: looking up the book of every row
+  // (millions at first) used up the database's budget, and the totals never came.
+  const [all, rows, bare] = await Promise.all([
+    env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS n FROM scan_items WHERE task IS NOT NULL").first<{ n: number }>(),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = 'scan'").first<{ n: number }>(),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM scan_items i JOIN tasks t ON t.id >= 'scan/' || i.id || '/' AND t.id < 'scan/' || i.id || '0' WHERE i.task IS NULL").first<{ n: number }>(),
   ]);
-  return Math.max(0, all.n - rows.n);
+  return Math.max(0, (all?.n ?? 0) - (rows?.n ?? 0) + (bare?.n ?? 0));
 }

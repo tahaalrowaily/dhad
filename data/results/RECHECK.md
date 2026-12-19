@@ -3,10 +3,10 @@
 Every accepted result on the site, checked again with today's checkers (meter-0.9.1, citation-0.4.0, dictionary-0.1.1).
 Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker changes and once a week.
 
-- Results checked: 497
-- Still passing: 443
+- Results checked: 585
+- Still passing: 531
 - No longer passing: 54
-- Task not found in the repository: 2221
+- Task not found in the repository: 2235
 
 | Submission | Task | Owner | Accepted by | Reason now |
 | --- | --- | --- | --- | --- |

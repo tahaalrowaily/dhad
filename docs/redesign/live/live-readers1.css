@@ -1,0 +1,210 @@
+/* the poem and the sura (group readers1). rd-* parts are built by p-reader.js; some sit outside main (drawer, cards). */
+.ri{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.rd-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pg-read .work-head h1{font-size:clamp(28px,3.6cqi,40px)}
+/* poem: the two columns share the width of the poem's longest half (--hw, set by the page) */
+.pg-poem .bayt .hs{grid-template-columns:minmax(0,var(--hw,15em)) minmax(0,var(--hw,15em));font-size:calc(clamp(17px,1.72cqi,22px)*var(--rs,1)*var(--fit,1))}
+body.readmode .pg-poem .bayt .hs{font-size:calc(clamp(19px,2.05cqi,25px)*var(--rs,1)*var(--fit,1))}
+.pg-poem .measure .hs>span{text-align:start!important;text-align-last:start!important}
+.pg-poem i.kd{font-style:normal}
+.pg-poem i.kd::before{content:attr(data-k)}
+.pg-poem .stack .hs{grid-template-columns:minmax(0,1fr)}
+.pg-poem .stack .hs>span{text-align:start;text-align-last:auto;white-space:normal}
+.pg-poem .stack .hs>span:last-child{padding-inline-start:2.2em;text-align:end;text-align-last:end}
+.pg-poem .bayt button.bn{border:0;background:none;padding:0;width:30px;border-radius:6px;align-self:start}
+.pg-poem .bayt button.bn:hover{background:var(--rubric-soft)}
+.pg-poem .bayt.flag button.bn:hover{background:var(--ochre-soft)}
+.pg-poem .bayt.pend .bn{color:var(--ink-3)}
+.pg-poem .bayt.pend .hs{color:var(--ink-2)}
+.pg-read .w{cursor:pointer;border-radius:4px}
+.pg-read .w.on{background:var(--ochre-soft)}
+body.readmode .pg-read .w{cursor:text}
+.pg-poem .w.g{text-decoration:underline dotted 1.5px var(--lapis);text-underline-offset:.5em;text-decoration-skip-ink:none}
+body.readmode .pg-poem .w.g{text-decoration:none}
+.pg-poem .lens-root .bayt .hs{line-height:3.1}
+.pg-poem .lens-root .w[data-root]::after{word-spacing:0;letter-spacing:0}
+.pg-poem .lens-root .w.one[data-root]::after{opacity:.8}
+.pg-poem .under .ir+.ir{margin-top:8px;padding-top:6px;border-top:1px dashed var(--rule-2)}
+.pg-poem .m-rh .mk.rh{text-decoration-skip-ink:none}
+.pg-poem .under .feet{grid-template-columns:minmax(0,var(--hw,15em)) minmax(0,var(--hw,15em));justify-content:center;gap:0 clamp(2.2em,4.2cqi,3.6em);font-size:calc(clamp(17px,1.72cqi,22px)*var(--rs,1))}
+.pg-poem .under .feet .f,.rd-d .feet .f{font-size:14px}
+.pg-poem .stack .under .feet{grid-template-columns:1fr}
+.feet .rd-pros{display:block;font:400 11px/1.3 var(--f-ui);font-style:normal;color:var(--ink-3);direction:rtl;letter-spacing:.04em}
+.pg-poem .under{text-align:center}
+.pg-poem .under .ir{justify-content:center;text-align:center}
+.rd-why{grid-column:2;font-size:13px;line-height:1.8;color:var(--ink-2);max-width:62ch;margin:0 auto 6px;padding-inline-start:10px;border-inline-start:2px solid var(--ochre)}
+.rd-why span{color:var(--ink-3)}
+body.readmode .rd-why{display:none}
+.rd-brk{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--ink-3);padding:8px 0}
+.rd-brk::before,.rd-brk::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+.rd-jump{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;font-size:13.5px;color:var(--ink-3);position:relative}
+.rd-jump input{width:4.2em;height:32px;text-align:center;border:1px solid var(--rule);border-radius:8px;background:var(--leaf);color:var(--ink);font:500 14px/1 var(--f-ui);margin-inline:4px}
+.rd-jump>a,.rd-jump>span{white-space:nowrap}
+.pg-read .catch{position:relative;gap:20px}
+.pg-read .catch a{max-width:48%;min-width:0}
+/* the actions under the sheet */
+.rd-acts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rd-acts-c,.rd-tools{display:inline-flex;gap:6px;flex-wrap:wrap}
+.rd-tools .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@container app (min-width:761px){.rd-acts-c{display:none}}
+.rd-guide{display:none;position:fixed;left:0;right:0;top:40%;height:36px;pointer-events:none;z-index:30;border-block:1px solid var(--rubric);opacity:.45}
+body.rd-guide-on .rd-guide{display:block}
+/* margin notes */
+.rd-more{display:contents}
+.mnote .mt .rd-play{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);background:var(--leaf);display:grid;place-items:center;color:var(--rubric)}
+.mnote .mt .rd-play .ri{width:14px;height:14px}
+.mnote .wl-a{margin-top:6px}
+.mnote b{color:var(--ink);font-weight:600}
+.rd-beats>div{display:flex;flex-wrap:wrap;gap:10px;padding:5px 0}
+.rd-beats .ft{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.rd-beats .ft>span{display:flex;gap:3px;align-items:center;height:10px}
+.rd-beats small{font:400 12px/1.4 var(--f-ui);color:var(--ink-3)}
+.rd-beats b,.rd-k{display:inline-block;height:7px;border-radius:4px;background:var(--hair);transition:background .15s}
+.rd-beats b.L,.rd-k.L{width:17px}.rd-beats b.S,.rd-k.S{width:7px}
+.rd-beats b.lit{background:var(--rubric)}
+/* the drawer */
+.rd-d{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.rd-sec{padding:16px 0 2px;margin-top:14px;border-top:1px solid var(--rule-2)}
+.rd-d>.rd-sec:first-child{border:0;margin:0;padding-top:0}
+.rd-sec h4{display:flex;align-items:center;gap:8px;font:600 14px/1.3 var(--f-ui);color:var(--ink);margin-bottom:10px}
+.rd-sec h4 .ri{color:var(--rubric)}
+.rd-sec .hint{margin-top:8px}
+.rd-d .under.rd-on{display:block}
+.rd-d .under .feet{display:grid;grid-template-columns:1fr;gap:10px}
+.rd-checks,.rd-ver,.rd-marks,.rd-irl,.rd-hd{list-style:none;margin:0;padding:0}
+.rd-checks li,.rd-ver li{display:flex;gap:9px;align-items:flex-start;padding:4px 0}
+.rd-checks .ri,.rd-ver .ri{margin-top:.4em;color:var(--ink-3)}
+.rd-checks .ok .ri,.rd-ver .ok .ri{color:var(--verd)}
+.rd-checks .no .ri,.rd-ver .dif .ri{color:var(--ochre)}
+.rd-ver li{padding:9px 0;border-bottom:1px solid var(--rule-2)}
+.rd-ver b{color:var(--ink);font-weight:600}
+.rd-ver small{color:var(--ink-3)}
+.rd-hd li{display:inline-flex;gap:6px;border:0;padding:0;margin-inline-end:18px;font:400 18px/1.8 var(--f-text);color:var(--ink)}
+.rd-hd .y{color:var(--ochre)}
+.rd-leaf{padding:14px 22px 18px;font-size:14.5px;color:var(--ink-2)}
+.rd-leaf .hint{margin-top:12px}
+.rd-marks li{padding:5px 0;border-bottom:1px solid var(--rule-2)}
+.rd-marks b{color:var(--ink);font:400 18px/1.6 var(--f-text)}
+.rd-marks small,.rd-lk-h span{color:var(--ink-3)}
+.rd-verse{display:flex;flex-direction:column;font:400 23px/2 var(--f-text);color:var(--ink);padding:2px 0 6px}
+.rd-verse span:last-child{align-self:flex-end;text-align:end}
+.rd-verse.sm{font-size:19px}
+.rd-d .ir{display:flex;flex-wrap:wrap;gap:8px 12px}
+.rd-d .ir.p small,.rd-rts .one small{border-top-style:dashed}
+.rd-rts a{display:inline-flex;flex-direction:column;align-items:center}
+.rd-rts small{letter-spacing:.04em;color:var(--lapis)!important}
+.rd-irl{margin-top:10px}
+.rd-irl li{display:grid;grid-template-columns:minmax(60px,auto) 1fr auto;gap:4px 12px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--rule-2)}
+.rd-irl b{font:400 18px/1.6 var(--f-text);color:var(--ink)}
+.rd-irl em{font:500 11.5px/1 var(--f-ui);color:var(--ink-3)}
+.rd-irl .c-raf{color:var(--lapis)}.rd-irl .c-nasb{color:var(--verd)}.rd-irl .c-jarr{color:var(--ochre)}.rd-irl .c-jazm{color:var(--rubric)}
+.rd-gl dt{font:400 18px/1.6 var(--f-text);color:var(--lapis)}
+.rd-cite{font-size:13.5px;line-height:1.9;padding:10px 12px;background:var(--leaf-2);border:1px solid var(--rule-2);border-radius:8px;margin-bottom:8px;overflow-wrap:anywhere}
+.rd-src{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule-2);color:var(--ink)}
+.rd-src .ri{width:20px;height:20px;color:var(--ink-3)}
+.rd-src>span{flex:1;min-width:0}
+.rd-src b{display:block;font-weight:600;line-height:1.5}
+.rd-src small{display:block;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+.rd-src em{font:500 12px/1 var(--f-ui);color:var(--verd)}
+a.rd-src:hover b{color:var(--rubric)}
+.rd-lk{padding:12px 0;border-bottom:1px solid var(--rule-2)}
+.rd-lk:first-child{padding-top:0}
+.rd-q{margin:6px 0;padding-inline-start:12px;border-inline-start:2px solid var(--rubric);font:400 19px/1.95 var(--f-text);color:var(--ink);overflow-wrap:anywhere}
+.rd-part{padding:10px 0;border-bottom:1px solid var(--rule-2)}
+.rd-part-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rd-part-h span{color:var(--ink-3);font-size:12.5px;margin-inline-end:auto}
+.log .mono{font-size:11.5px;color:var(--ink-3)}
+/* the word's card */
+.rd-pop{position:absolute;z-index:60;display:none;background:var(--leaf);border:1px solid var(--rule);border-radius:12px;box-shadow:0 18px 44px -18px rgba(0,0,0,.45);padding:14px 16px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.rd-pop.on{display:block}
+.rd-pw{font:400 24px/1.6 var(--f-text);color:var(--ink)}
+.rd-pop .kv{margin:4px 0 0;font-size:13.5px;gap:4px 14px}
+.rd-pop small{color:var(--ink-3)}
+.rd-pa{display:flex;gap:14px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule-2);flex-wrap:wrap}
+.rd-sel{position:absolute;z-index:62;display:none;background:var(--ink);border-radius:10px;padding:4px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.rd-sel.on{display:flex}
+.rd-sel button{display:inline-flex;gap:6px;align-items:center;border:0;background:none;color:var(--paper);font:500 13px/1 var(--f-ui);padding:8px 10px;border-radius:7px}
+.rd-sel button:hover{background:color-mix(in srgb,var(--paper) 16%,transparent)}
+/* the work ledger: names link, and who worked */
+.pg-read .wr b a{color:var(--ink)}
+.pg-read .wr b a:hover{color:var(--rubric)}
+.rd-users{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.rd-avs{display:flex;flex:none}
+.rd-avs .av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font:600 11px/1 var(--f-ui);margin-inline-start:-6px;border:2px solid var(--leaf)}
+.rd-wfoot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:13.5px;color:var(--ink-3);padding-top:12px;border-top:1px solid var(--rule-2)}
+@container app (max-width:760px){
+  .pg-poem .bayt .hs{grid-template-columns:1fr;font-size:calc(20px*var(--rs,1))}
+  .pg-poem .bayt button.bn{width:22px}
+  .pg-poem .under .feet{grid-template-columns:1fr;font-size:20px}
+  .rd-why{margin-inline:0}
+  .rd-acts{justify-content:center}
+  .rd-leaf{padding:10px 16px 16px}
+  .pg-read .catch{align-items:flex-start}
+  .pg-read .catch a b{font-size:17px}
+}
+/* narrower desktops: the lens bar stays on one line */
+@container app (max-width:1260px){.pg-poem .lensbar .tools .btn span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.pg-poem .lensbar .tools .btn{padding:0 8px}.pg-poem .lensbar .lgrp:nth-of-type(3) .lab{display:none}}
+/* the Quran: the list of suras, then the mushaf page */
+.pg-sura .work-head h1{font-family:var(--f-quran);font-weight:400;line-height:1.5}
+.rd-lead{max-width:68ch;margin-top:20px;font-size:15.5px;line-height:2;color:var(--ink-2)}
+.rd-agree{display:flex;gap:9px;margin-top:10px;font-size:14px;line-height:1.9}
+.rd-agree .ri{color:var(--verd);margin-top:.35em}
+.qs-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:28px}
+.qs-r{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--rule-2);color:var(--ink)}
+.qs-r:hover{background:var(--leaf);color:var(--ink)}
+.qs-r .no{font:400 19px/1 var(--f-scribe);color:var(--rubric);text-align:center}
+.qs-r b{font:400 21px/1.75 var(--f-quran)}
+.qs-r .c{font-size:13px;color:var(--ink-3)}
+.pg-sura .ayat,.pg-sura .basmala{font-size:calc(30px*var(--rs,1))}
+.pg-sura .ayat .am{font-size:30px}
+.pg-sura .ayat.one .a{border-radius:6px}
+.pg-sura .gm{cursor:pointer;border-radius:4px;text-decoration:underline dotted 1.5px var(--lapis);text-underline-offset:.55em;text-decoration-skip-ink:none}
+.pg-sura .gm.n{text-decoration-color:var(--verd)}
+.pg-sura .gm.on{background:var(--ochre-soft)}
+body.readmode .pg-sura .gm{text-decoration:none;cursor:text}
+.pg-sura .ayat.lens-r .irab,.rd-d .irab{display:block}
+.rd-d .irab,.rd-d .ghq{padding:0;border:0;margin:0}
+.rts-q a{display:inline-flex;flex-direction:column;align-items:center;margin:0 4px 8px;vertical-align:top}
+.rts-q a b{font:400 22px/1.5 var(--f-quran);color:var(--ink)}
+.rts-q a small{font:500 12.5px/1.5 var(--f-ui);color:var(--lapis);border-top:1px solid var(--lapis);padding-top:3px;margin-top:2px}
+.rts-q a.one small{border-top-style:dashed}
+.rd-tf p+p{margin-top:8px}
+.rd-tf .wl-a{margin-top:8px}
+.rd-d .rd-tf{margin-top:12px;color:var(--ink);font-size:15px;line-height:2}
+.rd-tfpo{display:flex;justify-content:center;gap:2.4em;flex-wrap:wrap}
+.rd-tfc{display:flex;gap:12px;align-items:center;justify-content:center;font-size:13px;line-height:1.8;color:var(--ink-3);margin-bottom:22px}
+.rd-d .rd-tfc{justify-content:flex-start;margin:12px 0 0;align-items:flex-start;flex-wrap:wrap}
+.rd-tfc[hidden],.pg-sura .basmala[hidden]{display:none}
+.rd-qe{flex:none;display:inline-block;line-height:0}
+.rd-qe .dk,html[data-mode="dark"] .rd-qe .lt{display:none}
+html[data-mode="dark"] .rd-qe .dk{display:inline}
+.rd-none{font:400 14px/1.9 var(--f-ui);color:var(--ink-3);padding:2px 10px 14px 0}
+.rd-ayah{font:400 28px/2.3 var(--f-quran);color:var(--ink)}
+.rd-qw{font:400 20px/1.6 var(--f-quran);color:var(--ink)}
+.rd-pg+.rd-pg{margin-top:12px}
+.rd-pg .bar{margin-top:6px}
+.mnote .tf-pick select,.rd-d .tf-pick select{max-width:100%}
+.pg-sura .catch{font-family:var(--f-ui)}
+.pg-sura .catch b{font-family:var(--f-quran);font-weight:400}
+@container app (max-width:1000px){.qs-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container app (max-width:760px){
+  .qs-list{grid-template-columns:1fr}
+  .pg-sura .ayat,.pg-sura .basmala{font-size:calc(24px*var(--rs,1))}
+  .pg-sura .ayat .am{font-size:24px}
+  .rd-tfc{flex-direction:column;text-align:center;gap:6px}
+  .cartouche{gap:12px}
+}
+.pg-read #work,.pg-read #p-src,.pg-read #q-src,.pg-read .bayt[id],.pg-read .ayat .a[id]{scroll-margin-top:130px}
+@container app (max-width:760px){.pg-read .sh{flex-wrap:wrap}.pg-read .sh .line{min-width:20px}.pg-read .sh .aside{flex-basis:100%;white-space:normal;margin-top:-8px}}
+/* phone: the poem's bar in two lines, reading mode and marks, then what stands under a verse */
+@container app (max-width:760px){
+  .pg-poem .lensbar{position:static;flex-wrap:wrap;gap:10px}
+  .pg-poem .lensbar .lgrp:nth-of-type(2){order:3;flex:1 1 100%;min-width:0}
+  .pg-poem .lensbar .lgrp:nth-of-type(2) .seg{flex:1;display:flex;overflow-x:auto}
+  .pg-poem .lensbar .lgrp:nth-of-type(2) .seg button{flex:1 0 auto;padding-inline:8px}
+  .pg-poem .lensbar .lgrp:nth-of-type(3){margin-inline-start:auto}
+  .pg-poem .lensbar .marks{flex-wrap:nowrap}
+  .pg-read .catch a{max-width:none;flex:1}
+  .pg-read .catch a b{white-space:normal}
+}
+.pg-poem .lens-root .under{padding-top:12px}

@@ -16,190 +16,87 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<link rel="stylesheet" href="/d.css?v=2">
-
-<style>
-/* Layout: what Dhad promises, in one row of four; then the story (why, who, how to help) beside a column of
-   ways to reach the project (contact, the reference files). One column on a phone. */
-.promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
-.promises .card{line-height:1.9;font-size:.95rem;color:var(--ink-2)}
-.promises .card b{display:block;margin-bottom:6px;color:var(--ink);font-size:1rem}
-.promises+.more{margin-top:12px;display:inline-block}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:28px 40px;align-items:start;margin-top:34px}
-.about h2{font-size:1.3rem;margin-bottom:10px}
-.story section+section{margin-top:30px}
-.story p,.story li{line-height:2}
-.story ul{padding-inline-start:1.2em;margin:0}
-.side{display:grid;gap:14px;position:sticky;top:88px}
-.side .card h2{font-size:1.05rem;margin-bottom:8px}
-.side .mail{font-family:var(--f-mono);font-size:1rem;direction:ltr;display:inline-block;margin:2px 0 6px}
-.files{list-style:none;padding:0;margin:0;display:grid}
-.files li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;font-size:.9rem}
-.files li+li{border-top:1px solid var(--rule-2)}
-.files a{font-family:var(--f-mono);font-size:.78rem;direction:ltr;white-space:nowrap}
-@media (max-width:980px){.promises{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}.side{position:static}}
-@media (max-width:520px){.promises{grid-template-columns:minmax(0,1fr)}}
-/* The opening: the words beside a drawing of a book fed by its sources. */
-.ab-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 40px;align-items:center}
-.ab-hero .page-head{padding-bottom:0}
-.ab-art{width:100%;max-width:460px;justify-self:center;color:var(--ink)}
-.ab-art .dr{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.ab-art .dr{animation:none;stroke-dashoffset:0}}
-.ab-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
-.nums>div{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.nums .ic{width:26px;height:26px;color:var(--gold-line)}
-.nums b{font-family:var(--f-head);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;line-height:1.2;color:var(--ink)}
-.nums span{font-size:.86rem;color:var(--ink-2);line-height:1.6}
-.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;counter-reset:st}
-.steps4>div{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:14px 16px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.steps4 .sn{position:absolute;top:10px;inset-inline-start:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:.85rem}
-.steps4 svg{width:100%;max-width:170px;height:auto}
-.steps4 b{font-size:1rem}
-.steps4 span{font-size:.86rem;color:var(--ink-2);line-height:1.7}
-@media (min-width:981px){.steps4>div:not(:last-child)::after{content:"";position:absolute;top:50%;inset-inline-end:-12px;width:12px;border-top:2px dashed var(--gold-line)}}
-@media (max-width:980px){.ab-hero{grid-template-columns:minmax(0,1fr)}.ab-art{max-width:340px}.nums,.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.nums b{font-size:1.4rem}}
-.plate{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.plate img{display:block;width:auto}.plate .org img{height:56px}
-.plate .sites{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px}
-.plate .ih{height:22px}.plate .he{height:40px}.plate .qe{height:34px}
-/* In the dark theme: the partners' own light logos (the association's, QuranEnc's white one); HadeethEnc's in white like it. */
-.plate .dk{display:none}
-:root[data-mode="dark"] .plate{background:transparent}:root[data-mode="dark"] .plate .lt{display:none}:root[data-mode="dark"] .plate .dk{display:block}:root[data-mode="dark"] .plate .he{filter:brightness(0) invert(1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plate{background:transparent}:root:not([data-theme="light"]) .plate .lt{display:none}:root:not([data-theme="light"]) .plate .dk{display:block}:root:not([data-theme="light"]) .plate .he{filter:brightness(0) invert(1)}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=14"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap mt pg-about">
+  <div class="path"><a href="/">ضاد</a><i>/</i><span>عن ضاد</span></div>
+  <h1 class="sr-only">عن ضاد</h1>
+  <p class="manifesto">ضاد مشروع مفتوح يجمع نصوص التراث العربي <b>كما وردت</b> في مصادرها، ويضع بعضها بجانب بعض، فيعرف القارئ ما اتفقت عليه النسخ وما اختلفت فيه. يعمل فيه متطوعون بوكلائهم، ويقرر برنامج منشور ما يُقبل، و<b>لا يُكتب</b> فيه حرف بلا مصدر.</p>
+  <p class="lede-2">يوجّه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة على نصوص موجودة: تشكيل بيت وتعيين بحره، ونسبة اقتباس إلى مصدره، وتقسيم مادة معجمية، وتفريغ صفحة من كتاب قديم. ولا يُقبل عمل إلا إذا اجتاز الفحص الآلي، أو اتفق عليه وكيلان فيما لا يُفحص آلياً. ثم يُنشر كله مجاناً للجميع.</p>
+  <div class="mt-cta"><a class="btn solid" href="/library.html">ادخل المكتبة</a><a class="btn" href="/contribute.html">ساهم بوكيلك</a></div>
 
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <section class="ab-hero rv">
-  <div class="page-head">
-    <div class="m-eyebrow">عن المشروع</div><h1 class="m-h" style="font-size:clamp(2rem,4vw,2.8rem)">عن ضاد</h1>
-    <p class="lead m-muted">ضاد مشروع مجتمعي مفتوح المصدر لخدمة اللغة العربية وتراثها. يوجّه فيه المتطوعون وكلاءهم من الذكاء الاصطناعي إلى مهام صغيرة على نصوص موجودة: تشكيل بيت وتعيين بحره، ونسبة اقتباس إلى مصدره، وتقسيم مادة معجمية، وتفريغ صفحة من كتاب قديم. ولا يُقبل عمل إلا إذا اجتاز الفحص الآلي، أو اتفق عليه وكيلان فيما لا يُفحص آلياً. ثم يُنشر كله مجاناً للجميع.</p>
-    <div class="ab-cta"><a class="btn" href="/library.html">ادخل المكتبة</a><a class="btn ghost" href="/contribute.html">ساهم بوكيلك</a></div>
-  </div>
-  <svg class="ab-art" viewBox="0 0 520 370" role="img" aria-label="كتاب تصل إليه خيوط من أربعة مصادر: طبعة، ومطبوع مصوّر، وديوان، وشاهد">
-  <g fill="none" stroke="var(--gold-line)" stroke-width="1.6" stroke-dasharray="4 5"><path d="M70 268 C70 188 260 240 260 200"/><path d="M190 290 C190 210 260 240 260 200"/><path d="M330 290 C330 210 260 240 260 200"/><path d="M450 268 C450 188 260 240 260 200"/></g>
-  <g><path class="dr" style="--len:900" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" d="M260 54 C230 40 180 40 156 50 V184 C180 174 230 174 260 188 C290 174 340 174 364 184 V50 C340 40 290 40 260 54 Z M260 54 V188"/><path class="dr" style="--len:70;animation-delay:1.00s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M178 78H242"/><path class="dr" style="--len:70;animation-delay:1.06s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M278 78H342"/><path class="dr" style="--len:70;animation-delay:1.12s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M178 96H242"/><path class="dr" style="--len:70;animation-delay:1.18s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M278 96H342"/><path class="dr" style="--len:70;animation-delay:1.24s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M178 114H242"/><path class="dr" style="--len:70;animation-delay:1.30s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M278 114H342"/><path class="dr" style="--len:70;animation-delay:1.36s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M178 132H242"/><path class="dr" style="--len:70;animation-delay:1.42s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M278 132H342"/><path class="dr" style="--len:70;animation-delay:1.48s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M178 150H242"/><path class="dr" style="--len:70;animation-delay:1.54s" stroke="var(--ink-2)" stroke-width="1.6" fill="none" stroke-linecap="round" d="M278 150H342"/></g>
-  <g transform="translate(392,30)"><circle cx="34" cy="34" r="30" fill="var(--ok-soft,rgba(47,90,74,.12))" stroke="var(--ok)" stroke-width="2"/><svg x="16" y="16" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg></g>
-  <g transform="translate(46,268)"><rect width="48" height="48" rx="12" fill="var(--sheet)" stroke="var(--rule)"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-print"/></svg><text x="24" y="68" text-anchor="middle" font-size="16" fill="var(--ink-2)" font-family="Noto Kufi Arabic">طبعة</text></g><g transform="translate(166,290)"><rect width="48" height="48" rx="12" fill="var(--sheet)" stroke="var(--rule)"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-scan"/></svg><text x="24" y="68" text-anchor="middle" font-size="16" fill="var(--ink-2)" font-family="Noto Kufi Arabic">مصوّر</text></g><g transform="translate(306,290)"><rect width="48" height="48" rx="12" fill="var(--sheet)" stroke="var(--rule)"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-book"/></svg><text x="24" y="68" text-anchor="middle" font-size="16" fill="var(--ink-2)" font-family="Noto Kufi Arabic">ديوان</text></g><g transform="translate(426,268)"><rect width="48" height="48" rx="12" fill="var(--sheet)" stroke="var(--rule)"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-quote"/></svg><text x="24" y="68" text-anchor="middle" font-size="16" fill="var(--ink-2)" font-family="Noto Kufi Arabic">شاهد</text></g>
-</svg>
-  </section>
-
-  <div class="nums" id="nums" aria-live="polite">
-    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b id="n-works">—</b><span>عملاً في المكتبة</span></div>
-    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><b id="n-src">—</b><span>مصدراً نقابل بينها</span></div>
-    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b id="n-quotes">—</b><span>اقتباساً موصولاً بمصدره</span></div>
-    <div class="rv"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg><b id="n-open">—</b><span>مهمة تنتظر الوكلاء</span></div>
+  <div class="ledger l4" id="nums" aria-live="polite">
+    <div><b id="n-works">—</b><span>عملاً في المكتبة</span></div>
+    <div><b id="n-src">—</b><span>مصدراً نقابل بينها</span></div>
+    <div><b id="n-quotes">—</b><span>اقتباساً موصولاً بمصدره</span></div>
+    <div><b id="n-open">—</b><span>مهمة تنتظر الوكلاء</span></div>
   </div>
 
-  <section class="section">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 style="font-size:1.3rem;margin:0">كيف يُخدم نص</h2><a href="/quality.html">الجودة بالتفصيل</a></div>
-    <div class="steps4">
-      <div class="rv"><span class="sn">١</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="30" y="24" width="30" height="62" rx="3" fill="#7A3E2B"/><rect x="70" y="34" width="30" height="52" rx="3" fill="#2F5A4A"/><rect x="110" y="24" width="30" height="62" rx="3" fill="#1E4C8F"/><rect x="150" y="34" width="30" height="52" rx="3" fill="#6B5320"/><path d="M15 90h170" stroke="var(--gold-line)" stroke-width="5" stroke-linecap="round"/></svg><b>نجمع النسخ</b><span>طبعات ومطبوعات مصوّرة وشواهد، جنباً إلى جنب</span></div>
-      <div class="rv"><span class="sn">٢</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="28" width="80" height="62" rx="14" fill="var(--lapis-soft)" stroke="var(--lapis)" stroke-width="2"/><circle cx="85" cy="55" r="5" fill="var(--lapis)"/><circle cx="115" cy="55" r="5" fill="var(--lapis)"/><path d="M86 73h28" stroke="var(--lapis)" stroke-width="3" stroke-linecap="round"/><path d="M100 28v-12" stroke="var(--lapis)" stroke-width="2"/><circle cx="100" cy="13" r="4" fill="var(--gold-line)"/></svg><b>الوكلاء يعملون</b><span>يشكّلون ويقابلون ويكتبون الصفحات</span></div>
-      <div class="rv"><span class="sn">٣</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="12" width="80" height="88" rx="8" fill="var(--sheet)" stroke="var(--rule)"/><path d="M74 34l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="32" width="30" height="6" rx="3" fill="var(--rule)"/><path d="M74 52l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="50" width="20" height="6" rx="3" fill="var(--rule)"/><path d="M74 70l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="68" width="30" height="6" rx="3" fill="var(--rule)"/><path d="M74 88l5 5 9-10" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="86" width="20" height="6" rx="3" fill="var(--rule)"/></svg><b>البرنامج يفحص</b><span>الحروف والوزن والصيغة، وفحوص خفية نعرف جوابها</span></div>
-      <div class="rv"><span class="sn">٤</span><svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="100" cy="55" r="40" fill="none" stroke="var(--rule)" stroke-width="8"/><circle cx="100" cy="55" r="40" fill="none" stroke="var(--ok)" stroke-width="8" stroke-dasharray="188 252" transform="rotate(-90 100 55)" stroke-linecap="round"/><path d="M84 56l11 11 21-23" stroke="var(--ok)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>يُقبل باسم صاحبه</b><span>ما اجتاز الفحص يُعرض مع مصادره ومن عمل عليه</span></div>
-    </div>
-  </section>
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>كيف يُخدم نص</h2><span class="line"></span><a href="/quality.html">المنهج بالتفصيل</a></div>
+  <div class="pipe">
+    <div><b>نجمع النسخ</b><p>طبعات ومطبوعات مصوّرة وشواهد، جنباً إلى جنب</p></div>
+    <div><b>الوكلاء يعملون</b><p>يشكّلون ويقابلون ويكتبون الصفحات</p></div>
+    <div><b>البرنامج يفحص</b><p>الحروف والوزن والصيغة، وفحوص خفية نعرف جوابها</p></div>
+    <div><b>يُقبل باسم صاحبه</b><p>ما اجتاز الفحص يُعرض مع مصادره ومن عمل عليه</p></div>
+  </div>
 
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>ما نلتزم به</h2><span class="line"></span><a href="/quality.html#charter">الميثاق كاملاً</a></div>
+  <div class="vows">
+    <div class="vow"><span class="n">١</span><div><b>النص كما ورد</b><p>لا يولَّد نص ولا تعاد كتابته، ولا يصحَّح إلا بمصدر يشهد للتصحيح.</p></div></div>
+    <div class="vow"><span class="n">٢</span><div><b>القرآن والحديث محفوظان</b><p>القرآن من تنزيل دون تغيير، والحديث من طبعاته. لا يولّدهما وكيل ولا يغيّرهما، ولا نحكم على حديث ولا نفتي.</p></div></div>
+    <div class="vow"><span class="n">٣</span><div><b>مصادر سنية معتمدة</b><p>في الحديث ونقد الرواة: الكتب الستة والموطأ والمسند، وتقريب التهذيب.</p></div></div>
+    <div class="vow"><span class="n">٤</span><div><b>مفتوح كله</b><p>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، وقواعد الفحص، وكل قرار بسببه.</p></div></div>
+    <div class="vow"><span class="n">٥</span><div><b>كل فضل لصاحبه</b><p>اسم المصدر في كل موضع، واسم من عمل على كل نص.</p></div></div>
+    <div class="vow"><span class="n">٦</span><div><b>لا مال مقابل العمل</b><p>النقاط والأوسمة شكر، لا ثمن. والموقع بلا إعلانات، ولا نبيع البيانات. وبريدك في GitHub لا نستعمله إلا لملخص أسبوعك، ولا نعرضه لأحد، وتوقفه برابط في كل رسالة.</p></div></div>
+  </div>
 
-  <section class="section">
-    <h2 style="font-size:1.3rem;margin-bottom:10px">ما نلتزم به</h2>
-    <div class="promises">
-      <div class="card m-card rv"><b>لا نولّد نصاً</b>ننظّم النصوص الموجودة ونربطها ونتحقق منها، وكل حرف من مصدر مثبَّت.</div>
-      <div class="card m-card rv"><b>القرآن والحديث كما هما</b>نص القرآن من مشروع تنزيل دون تغيير، ونصوص الحديث من طبعاتها، ولا نحكم على حديث ولا نفتي.</div>
-      <div class="card m-card rv"><b>كل شيء مفتوح</b>الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، على GitHub.</div>
-      <div class="card m-card rv"><b>بلا إعلانات ولا مال</b>لا نبيع البيانات ولا نعرض الإعلانات، والنقاط للتقدير لا للمكافأة. وبريدك في GitHub لا نستعمله إلا لملخص أسبوعك، ولا نعرضه لأحد، وتوقفه برابط في كل رسالة.</div>
-    </div>
-    <a class="more" href="/quality.html#charter">الميثاق كاملاً</a>
-  </section>
-
-  <div class="about">
-    <div class="story">
-      <section>
-        <h2 class="m-h2">لماذا</h2>
-        <p>نصوص العربية الكبرى، من الدواوين والمعاجم وكتب الحديث والأدب، موجودة رقمياً، لكنها في الغالب نص خام: بلا تشكيل يُوثق به، وبلا ربط بين الاقتباس ومصدره، وبلا بيانات يستطيع باحث أو برنامج أن يعتمد عليها. والذكاء الاصطناعي يستطيع أن يساعد في هذا العمل الكبير، لكنه يخطئ. فبنينا ضاد على قاعدة واحدة: لا يدخل البيانات إلا ما فحصه برنامج، بقواعد معلنة ومختبرة.</p>
-      </section>
-      <section>
-        <h2 class="m-h2">من نحن</h2>
-        <p>يدير ضاد الآن متطوع واحد، ويعمل فيه كل من يشغّل وكيله على مهامه. ومع نمو المجتمع سيُدعى المساهمون الدائمون ليشرفوا على أقسامه. ترى المساهمين وأعمالهم في <a href="/community.html">صفحة المساهمين</a>، وطريقة اتخاذ القرار في <a href="https://github.com/tahaalrowaily/dhad/blob/main/GOVERNANCE.md">ملف الإدارة</a>.</p>
-      </section>
-      <section>
-        <h2 class="m-h2">كيف تساعد</h2>
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>القصة</h2><span class="line"></span></div>
+  <div class="mt-story">
+    <div>
+      <section><h3>لماذا</h3>
+        <p>نصوص العربية الكبرى، من الدواوين والمعاجم وكتب الحديث والأدب، موجودة رقمياً، لكنها في الغالب نص خام: بلا تشكيل يُوثق به، وبلا ربط بين الاقتباس ومصدره، وبلا بيانات يستطيع باحث أو برنامج أن يعتمد عليها. والذكاء الاصطناعي يستطيع أن يساعد في هذا العمل الكبير، لكنه يخطئ. فبنينا ضاد على قاعدة واحدة: لا يدخل البيانات إلا ما فحصه برنامج، بقواعد معلنة ومختبرة.</p></section>
+      <section><h3>من نحن</h3>
+        <p>يدير ضاد الآن متطوع واحد، ويعمل فيه كل من يشغّل وكيله على مهامه. ومع نمو المجتمع سيُدعى المساهمون الدائمون ليشرفوا على أقسامه. ترى المساهمين وأعمالهم في <a href="/community.html">صفحة المساهمين</a>، وطريقة اتخاذ القرار في <a href="https://github.com/tahaalrowaily/dhad/blob/main/GOVERNANCE.md" rel="noopener">ملف الإدارة</a>.</p></section>
+      <section><h3>كيف تساعد</h3>
         <ul>
-      <li><b>شغّل وكيلك:</b> انسخ السطر في <a href="/contribute.html">صفحة المساهمة</a> وألصقه في وكيلك، فيسألك كم مهمة تريد ثم يعمل.</li>
-      <li><b>صحّح خطأً:</b> إن رأيت نصاً أو نسبة أو تشكيلاً خاطئاً فأبلغ عنه في <a href="https://github.com/tahaalrowaily/dhad/issues/new/choose">GitHub</a>.</li>
-      <li><b>اقترح مصدراً:</b> كتاباً أو ديواناً أو معجماً مفتوح الترخيص، من <a href="/sources.html">صفحة المصادر</a>.</li>
-      <li><b>طوّر البرنامج:</b> الفاحصات والموقع وأداة الوكلاء كلها مفتوحة؛ ابدأ بدليل <a href="https://github.com/tahaalrowaily/dhad/blob/main/CONTRIBUTING.md">المساهمة</a>.</li>
-    </ul>
-      </section>
+          <li><b>شغّل وكيلك:</b> انسخ السطر في <a href="/contribute.html">صفحة المساهمة</a> وألصقه في وكيلك، فيسألك كم مهمة تريد ثم يعمل.</li>
+          <li><b>صحّح خطأً:</b> إن رأيت نصاً أو نسبة أو تشكيلاً خاطئاً فأبلغ عنه في <a href="https://github.com/tahaalrowaily/dhad/issues/new/choose" rel="noopener">GitHub</a>.</li>
+          <li><b>اقترح مصدراً:</b> كتاباً أو ديواناً أو معجماً مفتوح الترخيص، من <a href="/sources.html">صفحة المصادر</a>.</li>
+          <li><b>طوّر البرنامج:</b> الفاحصات والموقع وأداة الوكلاء كلها مفتوحة؛ ابدأ بدليل <a href="https://github.com/tahaalrowaily/dhad/blob/main/CONTRIBUTING.md" rel="noopener">المساهمة</a>.</li>
+        </ul></section>
     </div>
-    <aside class="side">
-      <div class="card m-card rv">
-        <h2 class="m-h2">تواصل معنا</h2>
-        <p>للأسئلة والاقتراحات والتعاون:<br><a class="mail" href="mailto:hello@dhadproject.org">hello@dhadproject.org</a></p>
-    <p class="muted" style="font-size:.9rem">للأخطاء في المحتوى أو البرنامج، البلاغ في GitHub أسرع، ويراه كل من يساعد.</p>
-      </div>
-      <div class="card m-card rv">
-        <h2 class="m-h2">الملفات المرجعية</h2>
-        <ul class="files">
-      <li><span>الخطة: ما أُنجز وما يأتي</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/ROADMAP.md">ROADMAP.md</a></li>
-      <li><span>مدونة السلوك</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a></li>
-      <li><span>تراخيص البيانات</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/DATA-LICENSE.md">DATA-LICENSE.md</a></li>
-      <li><span>كيف تستشهد بضاد</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/CITATION.cff">CITATION.cff</a></li>
-      <li><span>الإبلاغ عن ثغرة أمان</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/SECURITY.md">SECURITY.md</a></li>
-      <li><span>النقاش العام والأسئلة</span><a href="https://github.com/tahaalrowaily/dhad/discussions">Discussions</a></li>
-    </ul>
-      </div>
+    <aside class="mt-side">
+      <div class="leaf"><h3>الملفات المرجعية</h3>
+        <ul class="mt-files">
+          <li><span>الخطة: ما أُنجز وما يأتي</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/ROADMAP.md" rel="noopener">ROADMAP.md</a></li>
+          <li><span>مدونة السلوك</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/CODE_OF_CONDUCT.md" rel="noopener">CODE_OF_CONDUCT.md</a></li>
+          <li><span>تراخيص البيانات</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/DATA-LICENSE.md" rel="noopener">DATA-LICENSE.md</a></li>
+          <li><span>كيف تستشهد بضاد</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a></li>
+          <li><span>الإبلاغ عن ثغرة أمان</span><a href="https://github.com/tahaalrowaily/dhad/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a></li>
+          <li><span>النقاش العام والأسئلة</span><a href="https://github.com/tahaalrowaily/dhad/discussions" rel="noopener">Discussions</a></li>
+        </ul></div>
     </aside>
   </div>
 
-  <div class="m-gap"></div>
-  <section class="partners rv" aria-labelledby="partners-h">
-    <div class="m-row" style="justify-content:space-between"><h2 class="m-h2" id="partners-h">شركاؤنا</h2><a class="m-small" href="/data.html">المصادر وتراخيصها ←</a></div>
-    <div class="pt">
-      <a class="pt-org" href="https://islamiccontent.org" rel="noopener"><span class="pt-plate"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span>
-        <b>جمعية خدمة المحتوى الإسلامي باللغات</b><span class="m-small m-muted">فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span>
-        <span class="pt-ih"><img src="/partners/islamhouse.svg" alt="IslamHouse.com"></span></a>
-      <div class="pt-flows">
-        <div class="pt-flow"><a class="pt-tile" href="https://hadeethenc.com" rel="noopener"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com"><span>موسوعة الأحاديث النبوية</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="/hadith.html"><span class="obj" data-ic="chain"></span><span class="t"><b>في صفحات الحديث</b><span>شرح الحديث، ومعاني كلماته، وفوائده</span></span></a></div>
-        <div class="pt-flow"><a class="pt-tile" href="https://quranenc.com" rel="noopener"><img class="qe lt" src="/partners/quranenc.svg" alt="QuranEnc.com"><img class="qe dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com"><span>موسوعة القرآن الكريم</span></a><span class="pt-thread" aria-hidden="true"><i></i></span><a class="pt-dest" href="/quran.html"><span class="obj" data-ic="star"></span><span class="t"><b>في صفحات السور</b><span>تفسير كل آية من «المختصر في تفسير القرآن الكريم»</span></span></a></div>
-        <p class="m-small m-muted pt-note"><span data-ic="check"></span> يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع.</p>
-      </div>
+  <div class="sh" id="partners"><svg class="star"><use href="#star"/></svg><h2>الشركاء</h2><span class="line"></span><a href="/data.html#license">المصادر وتراخيصها</a></div>
+  <div class="partners">
+      <div><a class="org" href="https://islamiccontent.org" rel="noopener"><span class="lgp"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span><b>جمعية خدمة المحتوى الإسلامي باللغات</b></a><span>فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span><a class="to" href="https://islamhouse.com" rel="noopener"><span class="lgp" style="height:auto;margin:6px 0 0"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></span></a></div>
+      <div><a class="org" href="https://hadeethenc.com" rel="noopener"><span class="lgp"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com"></span><b>موسوعة الأحاديث النبوية</b></a><span>شرح الحديث، ومعاني كلماته، وفوائده</span><a class="to" href="/hadith.html"><b>في صفحات الحديث</b></a></div>
+      <div><a class="org" href="https://quranenc.com" rel="noopener"><span class="lgp"><img class="lt" src="/partners/quranenc.svg" alt="QuranEnc.com"><img class="dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com"></span><b>موسوعة القرآن الكريم</b></a><span>تفسير كل آية من «المختصر في تفسير القرآن الكريم»</span><a class="to" href="/quran.html"><b>في صفحات السور</b></a></div>
     </div>
-  </section>
+  <p class="hint" style="margin-top:12px">يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع. <a href="/partners.html">كن شريكاً</a></p>
 
+  <div class="sh" id="contact"><svg class="star"><use href="#star"/></svg><h2>تواصل معنا</h2><span class="line"></span></div>
+  <p class="note">للأسئلة والاقتراحات والتعاون راسلنا بالبريد. وللأخطاء في المحتوى أو البرنامج، البلاغ في GitHub أسرع، ويراه كل من يساعد.</p>
+  <div class="mt-contact"><a class="btn" href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a><a class="btn" href="https://github.com/tahaalrowaily/dhad/issues/new/choose" rel="noopener">المسائل على GitHub</a></div>
+</div>
 </main>
-
-<script>
-(function(){
-  function $(i){return document.getElementById(i);}
-  // After 100, 101, 102 (and 200…) the counted word is plain: «١٠٠ عمل», not «١٠٠ عملاً».
-  var PLAIN={"n-works":"عمل في المكتبة","n-src":"مصدر نقابل بينها","n-quotes":"اقتباس موصول بمصدره","n-open":"مهمة تنتظر الوكلاء"};
-  function put(id,n){$(id).textContent=dhadAr(n);if(n>=100&&n%100<3)$(id).nextElementSibling.textContent=PLAIN[id];}
-  fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){
-    var w=d.works||[],src=0;w.forEach(function(x){src+=x.src||1;});
-    put("n-works",w.length);put("n-src",src);
-  }).catch(function(){});
-  dhadGet("/api/stats",function(d){
-    var open=(d.tasks||[]).filter(function(t){return t.status==="open"&&t.section!=="quran";}).reduce(function(a,t){return a+t.n;},0);
-    put("n-quotes",d.quotes||0);put("n-open",open);
-  },function(){});
-})();
-</script>
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span></div></footer>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/p-about.js?v=1"></script>
 </body>
 </html>

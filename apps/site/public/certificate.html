@@ -17,75 +17,23 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<link rel="stylesheet" href="/d.css?v=2">
-
-<style>
-.cert{max-width:760px;margin:22px auto 0;padding:clamp(22px,4vw,44px);background:var(--sheet);border:1px solid var(--rule);border-radius:16px;box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold-line)}
-.cert h2{font-family:var(--f-head);font-size:1.6rem;margin:0;text-align:center}
-.cert .who{text-align:center;font-size:1.3rem;margin:14px 0 4px}
-.cert .en{direction:ltr;text-align:center;color:var(--ink-2);font-size:.85rem;margin:2px 0 0}
-.cert dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 0;line-height:1.8}
-.cert dt{color:var(--ink-2)}.cert dd{margin:0}
-.cert .code{margin-top:20px;text-align:center;font-size:.85rem;color:var(--ink-2)}
-.cert .code b{font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--ink)}
-.ct-check{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-.ct-check input{font:inherit;border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:var(--sheet);color:var(--ink);direction:ltr}
-@media print{header.top,footer,.no-print{display:none!important}.cert{box-shadow:none;border:2px solid #333}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=14"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-<script src="/tasks.js?v=7"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv no-print">
-    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav>
-    <h1 class="m-h">شهادة المساهمة</h1>
-    <p class="lead m-muted">ما قُبل من عمل مساهم في ضاد، من السجل العام يوم صدورها. لكل شهادة رمز يتحقق به أي أحد من صحتها في هذه الصفحة. الساعات تقدير من المدة المعتادة لكل نوع من العمل، لا قياس.</p>
-  </div>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-people pg-cert">
+  <div class="path no-print"><a href="/">ضاد</a><i>/</i><a href="/community.html">المساهمون</a><i>/</i><span>شهادة المساهمة</span></div>
+  <div class="head no-print"><div><h1>شهادة المساهمة</h1><p class="lede">ما قُبل من عمل مساهم في ضاد، من السجل العام يوم صدورها. لكل شهادة رمز يتحقق به أي أحد من صحتها في هذه الصفحة. والساعات تقدير من المدة المعتادة لكل نوع من العمل، لا قياس.</p></div></div>
   <div id="cert"></div>
-  <form class="ct-check no-print" id="f"><label for="code">تحقق من شهادة برمزها</label><input id="code" name="code" maxlength="12" autocomplete="off" placeholder="ABCD2345EF"><button class="btn small" type="submit">تحقق</button></form>
+  <form class="ct-check no-print" id="ct-form"><label for="ct-code">تحقق من شهادة برمزها</label><input id="ct-code" name="code" maxlength="12" autocomplete="off" placeholder="ABCD2345EF"><button class="btn" type="submit">تحقق</button></form>
+</div>
+<div id="credit">البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>.</div>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
-<script>
-(function(){
-  var esc=window.dhadEsc,ar=window.dhadAr,S=window.dhadSections||{};
-  var TIER={"new":"جديد",contributor:"مساهم",trusted:"موثوق"};
-  var q=new URLSearchParams(location.search),el=document.getElementById("cert");
-  function day(t){return t?dhadDay(t):"";}
-  function show(c){
-    (window.dhadTaskNames||Promise.resolve()).then(function(){
-      var works=(c.top_works||[]).map(function(w){var m=(dhadTask(w.task).text||"").match(/من (ديوان .+|.+)$/);return m?m[1]:"";}).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,8);
-      var row=function(k,v){return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':'';};
-      el.innerHTML='<article class="cert rv"><h2>شهادة مساهمة في ضاد</h2><p class="en">Certificate of contribution to Dhad, the open Arabic heritage project</p>'+
-        '<p class="who"><b>'+(c.name?esc(c.name)+' ':'')+'<bdi dir="ltr">@'+esc(c.handle)+'</bdi></b></p>'+
-        '<p style="text-align:center;margin:0">ساهم بوقت وكيله في خدمة نصوص التراث العربي، وهذا ما قُبل من عمله بعد فحص البرنامج.</p>'+
-        '<dl>'+row("المرتبة",esc(c.rank))+row("درجة الثقة",esc(TIER[c.tier]||c.tier))+row("الأعمال المقبولة",ar(c.accepted))+
-        row("أنواع العمل",(c.kinds||[]).map(function(k){return esc((S[k.section]||{}).name||k.section)+' ('+ar(k.n)+')';}).join("، "))+
-        row("أيام العطاء",ar(c.days))+row("وقت الوكيل",dhadCount(c.hours||0,["ساعة واحدة","ساعتان","ساعات","ساعة"])+' تقديراً')+
-        row("الأعمال التي خدمها",dhadCount(c.works||0,["عمل واحد","عملان","أعمال","عملاً"])+(works.length?'، منها: '+works.map(esc).join("، "):''))+
-        row("أهداف مشتركة أتمّها مع غيره",(c.goals||[]).map(function(g){return "«"+esc(g)+"»";}).join("، "))+
-        row("التكريم",(c.honours||[]).map(esc).join("؛ "))+row("ألقاب الصنعة",(c.crafts||[]).map(esc).join("، "))+
-        row("المدة",day(c.first)+(c.last&&c.last!==c.first?' إلى '+day(c.last):''))+'</dl>'+
-        '<p class="code">صدرت في '+day(c.issued_on)+' من السجل العام لموقع dhadproject.org. رمز التحقق: <b>'+esc(c.code)+'</b><br><span dir="ltr">dhadproject.org/certificate.html?code='+esc(c.code)+'</span></p></article>'+
-        '<p class="no-print" style="text-align:center;margin-top:14px"><button class="btn" type="button" onclick="print()">اطبعها</button></p>';
-      if(window.dhadReveal)dhadReveal(el);
-    });
-  }
-  function load(p){dhadGet("/api/certificate?"+p,show,function(e){el.innerHTML='<p class="empty">'+(e===404?(q.get("code")?"لا شهادة بهذا الرمز.":"لا مساهم بهذا الاسم، أو لم يُقبل له عمل بعد."):"تعذّر التحميل.")+'</p>';});}
-  if(q.get("code"))load("code="+encodeURIComponent(q.get("code")));else if(q.get("u"))load("u="+encodeURIComponent(q.get("u")));
-  document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var c=document.getElementById("code").value.trim();if(!c)return;try{history.replaceState(null,"","?code="+encodeURIComponent(c));}catch(x){}q=new URLSearchParams("code="+c);load("code="+encodeURIComponent(c));});
-})();
-</script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/tasks.js?v=7"></script>
+<script src="/p-certificate.js?v=1"></script>
 </body>
 </html>

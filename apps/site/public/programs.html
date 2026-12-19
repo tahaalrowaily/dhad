@@ -17,135 +17,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<link rel="stylesheet" href="/d.css?v=2">
-
-<style>
-/* Layout: a results sheet (جدول النتائج): the ranking first, then how a program is entered and measured. */
-section{margin-top:22px}
-section h2{margin:0 0 12px}
-.m-card .lb{background:none;border:0;padding:0}
-pre{background:var(--paper)}
-.rule{background:var(--paper)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
-th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:bottom}
-td{padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
-td.n{font-family:var(--f-display);font-size:1.15rem;white-space:nowrap}
-td small{display:block;font-size:.75rem;color:var(--ink-2)}
-tr.unranked td{color:var(--ink-2)}
-code,pre{font-family:var(--f-mono);font-size:.8rem;direction:ltr;unicode-bidi:isolate}
-pre{text-align:left;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto;line-height:1.6}
-main ol,main ul{padding-inline-start:1.3em;line-height:2}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.rule{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;font-size:.9rem;line-height:1.9}
-.rule b{display:block;font-size:1rem;margin-bottom:4px}
-.empty{padding:20px 0;color:var(--ink-2)}
-.err{color:var(--bad, #a33)}
-/* The board as bars: a shorter bar is fewer wrong vowels; an empty dashed row waits for the next program. */
-.lb{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;margin-bottom:14px}
-.lb>div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) 4.5rem;gap:12px;align-items:center}
-.lb b{font-size:.92rem;overflow-wrap:break-word}  /* the whole name, wrapped: never cut with an ellipsis */
-.lb b small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-2)}
-.lb .bar{height:14px;border-radius:7px;background:var(--rule-2);overflow:hidden}
-.lb .bar i{display:block;height:100%;width:var(--w);border-radius:7px;background:linear-gradient(270deg,var(--gold-line),var(--warn))}
-.lb .bar.dash{background:none;border:1.5px dashed var(--rule)}
-.lb .v{font-family:var(--f-display);font-size:1.1rem;text-align:end;white-space:nowrap}
-.lb .you a{font-weight:500}
-@media (max-width:560px){.lb>div{grid-template-columns:minmax(0,1fr) 4rem}.lb .bar{grid-column:1/-1;grid-row:2}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=14"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap mt pg-programs">
+  <div class="path"><a href="/">ضاد</a><i>/</i><a href="/quality.html">المنهج</a><i>/</i><a href="/data.html">البيانات</a><i>/</i><span>برامج التشكيل</span></div>
+  <div class="head"><div><h1>برامج التشكيل</h1><p class="lede">برامج مفتوحة المصدر تضع الحركات على الشعر. يأخذ البرنامج أشطراً بلا حركات ويعيدها مشكولة، ثم يُقارَن تشكيله حرفاً حرفاً بتشكيل قَبِله فاحص العروض. ولا يُحسب له إلا شطر قُبل تشكيله بعد تسجيل البرنامج، فلا يمكن أن يكون قد رآه.</p></div></div>
 
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv">
-    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/data.html">البيانات</a></nav>
-    <h1 class="m-h">برامج التشكيل</h1>
-    <p class="lead m-muted">برامج مفتوحة المصدر تضع الحركات على الشعر. يأخذ البرنامج أشطراً بلا حركات ويعيدها مشكولة، ثم يُقارَن تشكيله حرفاً حرفاً بتشكيل قَبِله فاحص العروض. ولا يُحسب له إلا شطر قُبل تشكيله بعد تسجيل البرنامج، فلا يمكن أن يكون قد رآه.</p>
-  </div>
+  <div class="sh" id="board-h"><svg class="star"><use href="#star"/></svg><h2>الترتيب</h2><span class="line"></span><span class="aside" id="updated"></span></div>
+  <div class="mt-scroll"><table class="dl" aria-label="خطأ الحركات لكل برنامج">
+    <thead><tr><th style="width:40px">#</th><th>البرنامج</th><th class="num">أشطر لم يرها</th><th>خطأ الحركات</th><th class="hide-s num">دون أواخر الكلم</th><th class="hide-s num">كلمات فيها خطأ</th><th class="hide-s num">على أبيات التدريب</th></tr></thead>
+    <tbody id="board"><tr><td colspan="7" class="loading">جارٍ التحميل…</td></tr></tbody>
+  </table></div>
+  <p class="hint" style="margin-top:12px">يُرتَّب البرنامج بعد خمسين شطراً لم يرها، والأقل خطأً أولاً. أبيات التدريب منشورة، فقد يحفظها البرنامج؛ رقمها للتجربة فقط ولا يدخل في الترتيب.</p>
 
-  <section class="m-card rv">
-    <h2 class="m-h2">الترتيب</h2>
-    <p class="muted" id="updated"></p>
-    <div class="lb" id="lb" aria-label="خطأ الحركات لكل برنامج"></div>
-    <div class="scroll"><table>
-      <thead><tr><th>#</th><th>البرنامج</th><th>أشطر لم يرها</th><th>خطأ الحركات</th><th>دون أواخر الكلم</th><th>كلمات فيها خطأ</th><th>على أبيات التدريب</th></tr></thead>
-      <tbody id="board"><tr><td colspan="7" class="empty loading">جارٍ التحميل…</td></tr></tbody>
-    </table></div>
-    <p class="muted" style="font-size:.85rem">يُرتَّب البرنامج بعد خمسين شطراً لم يرها، والأقل خطأً أولاً. أبيات التدريب منشورة، فقد يحفظها البرنامج؛ رقمها للتجربة فقط ولا يدخل في الترتيب.</p>
-  </section>
-
-  <section class="m-card rv" id="enter">
-    <h2 class="m-h2">كيف تُدخل برنامجك</h2>
-    <ol>
-      <li>اكتب برنامجاً يقرأ من الإدخال القياسي شطراً في كل سطر، ويكتب الأسطر نفسها مشكولة بالترتيب نفسه. لا يغيّر حرفاً ولا يحذف سطراً. أشطر البيت الواحد متتالية، الصدر ثم العجز.</li>
-      <li>ضعه في مستودع عام على GitHub. يعمل في <code>python</code> (بايثون ٣٫١٢) أو <code>node</code> (نود ٢٤). مكتباته في <code>requirements.txt</code> أو <code>package.json</code>، بالأسماء والإصدارات فقط.</li>
-      <li>جرّبه على أبيات التدريب:
-<pre>node tools/vowel-programs.ts practice --out practice
+  <div class="sh" id="enter"><svg class="star"><use href="#star"/></svg><h2>كيف تُدخل برنامجك</h2><span class="line"></span></div>
+  <ol class="mt-steps">
+    <li><div>اكتب برنامجاً يقرأ من الإدخال القياسي شطراً في كل سطر، ويكتب الأسطر نفسها مشكولة بالترتيب نفسه. لا يغيّر حرفاً ولا يحذف سطراً. أشطر البيت الواحد متتالية، الصدر ثم العجز.</div></li>
+    <li><div>ضعه في مستودع عام على GitHub. يعمل في <code>python</code> (بايثون ٣٫١٢) أو <code>node</code> (نود ٢٤). مكتباته في <code>requirements.txt</code> أو <code>package.json</code>، بالأسماء والإصدارات فقط.</div></li>
+    <li><div>جرّبه على أبيات التدريب:
+<div class="code"><button type="button" data-copy="node tools/vowel-programs.ts practice --out practice
 python3 vowel.py &lt; practice/input.txt &gt; out.txt
-node tools/vowel-programs.ts check practice/reference.txt out.txt</pre></li>
-      <li>سجّله بمعرّف الإيداع الكامل (لا اسم فرع)، برمز GitHub الذي يستعمله وكيلك:
-<pre>curl -X POST https://dhadproject.org/api/programs \
-  -H "Authorization: Bearer $GITHUB_TOKEN" -H "content-type: application/json" \
-  -d '{"name":"my vowels","repo":"you/vowels","commit":"&lt;40 letters&gt;","dir":"","run":"python3 vowel.py","image":"python"}'</pre></li>
-    </ol>
-    <p class="muted">يُشغَّل كل برنامج مرة في الأسبوع. لكل مالك ثلاثة برامج على الأكثر، ويسحب برنامجه بـ <code>POST /api/programs/withdraw {"id":…}</code>. نسخة جديدة من برنامجك تُسجَّل برنامجاً جديداً.</p>
-  </section>
+node tools/vowel-programs.ts check practice/reference.txt out.txt" data-copy-msg="نُسخ">انسخ</button>node tools/vowel-programs.ts practice --out practice
+python3 vowel.py &lt; practice/input.txt &gt; out.txt
+node tools/vowel-programs.ts check practice/reference.txt out.txt</div></div></li>
+    <li><div>سجّله بمعرّف الإيداع الكامل (لا اسم فرع)، برمز GitHub الذي يستعمله وكيلك:
+<div class="code"><button type="button" data-copy="curl -X POST https://dhadproject.org/api/programs \
+  -H &quot;Authorization: Bearer $GITHUB_TOKEN&quot; -H &quot;content-type: application/json&quot; \
+  -d '{&quot;name&quot;:&quot;my vowels&quot;,&quot;repo&quot;:&quot;you/vowels&quot;,&quot;commit&quot;:&quot;&lt;40 letters&gt;&quot;,&quot;dir&quot;:&quot;&quot;,&quot;run&quot;:&quot;python3 vowel.py&quot;,&quot;image&quot;:&quot;python&quot;}'" data-copy-msg="نُسخ">انسخ</button><span class="k">curl</span> -X POST https://dhadproject.org/api/programs \
+  -H <span class="s">"Authorization: Bearer $GITHUB_TOKEN"</span> -H <span class="s">"content-type: application/json"</span> \
+  -d <span class="s">'{"name":"my vowels","repo":"you/vowels","commit":"&lt;40 letters&gt;","dir":"","run":"python3 vowel.py","image":"python"}'</span></div></div></li>
+  </ol>
+  <p class="hint" style="margin-top:14px">يُشغَّل كل برنامج مرة في الأسبوع. لكل مالك ثلاثة برامج على الأكثر، ويسحب برنامجه بـ <code>POST /api/programs/withdraw {"id":…}</code>. نسخة جديدة من برنامجك تُسجَّل برنامجاً جديداً.</p>
 
-  <section class="m-card rv">
-    <h2 class="m-h2">القواعد</h2>
-    <div class="rules">
-      <div class="rule"><b>ما لم يره</b>يُقاس البرنامج على الأشطر التي قُبل تشكيلها بعد تسجيله. وما شكّله صاحب البرنامج بنفسه لا يُحسب له.</div>
-      <div class="rule"><b>بلا شبكة</b>يعمل البرنامج في GitHub Actions داخل حاوية بلا شبكة ولا رموز ولا أسرار، وله ٣٠ دقيقة و٨ غيغابايت من الذاكرة. ولا يزيد المستودع على غيغابايت واحد.</div>
-      <div class="rule"><b>مكتبات من قبل</b>تُنزَّل المكتبات من PyPI أو npm بإصدارات نُشرت قبل تسجيل البرنامج، ولا يُشغَّل شيء منها أثناء التنزيل.</div>
-      <div class="rule"><b>كيف يُحسب الخطأ</b>نسبة الحروف التي تخالف حركاتها المرجع. السكون وترك الحركة سواء، وهمزة الوصل «ٱ» ألف. والشطر الذي تغيّر فيه حرف يُحسب كله خطأ.</div>
-    </div>
-    <p class="muted" style="margin-top:12px;font-size:.85rem">والأشطر نفسها منشورة في مصادرها بلا حركات، فقد يحمل برنامج تشكيلاً أُعدّ لها من قبل. لهذا يظهر مستودع كل برنامج وإيداعه، ويستطيع أي أحد أن يقرأه.</p>
-  </section>
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>القواعد</h2><span class="line"></span></div>
+  <div class="rules">
+    <div class="rule"><span class="n">١</span><div><b>ما لم يره</b><p>يُقاس البرنامج على الأشطر التي قُبل تشكيلها بعد تسجيله. وما شكّله صاحب البرنامج بنفسه لا يُحسب له.</p></div></div>
+    <div class="rule"><span class="n">٢</span><div><b>بلا شبكة</b><p>يعمل البرنامج في GitHub Actions داخل حاوية بلا شبكة ولا رموز ولا أسرار، وله ٣٠ دقيقة و٨ غيغابايت من الذاكرة. ولا يزيد المستودع على غيغابايت واحد.</p></div></div>
+    <div class="rule"><span class="n">٣</span><div><b>مكتبات من قبل</b><p>تُنزَّل المكتبات من PyPI أو npm بإصدارات نُشرت قبل تسجيل البرنامج، ولا يُشغَّل شيء منها أثناء التنزيل.</p></div></div>
+    <div class="rule"><span class="n">٤</span><div><b>كيف يُحسب الخطأ</b><p>نسبة الحروف التي تخالف حركاتها المرجع. السكون وترك الحركة سواء، وهمزة الوصل «ٱ» ألف. والشطر الذي تغيّر فيه حرف يُحسب كله خطأ.</p></div></div>
+  </div>
+  <p class="hint" style="margin-top:14px">والأشطر نفسها منشورة في مصادرها بلا حركات، فقد يحمل برنامج تشكيلاً أُعدّ لها من قبل. لهذا يظهر مستودع كل برنامج وإيداعه، ويستطيع أي أحد أن يقرأه.</p>
+  <div id="credit" hidden>النتائج في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/programs">data/programs</a> على GitHub.</div>
+</div>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>النتائج في data/programs على GitHub.</span></div></footer>
-
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function pct(x){return x==null?"—":(Math.round(x*1000)/10).toFixed(1).replace(".","٫").replace(/\d/g,function(d){return AR[d];})+"٪";}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var RANK_MIN=50;
-  var scores=fetch("https://raw.githubusercontent.com/tahaalrowaily/dhad/main/data/programs/scores.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{programs:[]};}).catch(function(){return {programs:[]};});
-  var reg=fetch("/api/programs").then(function(r){return r.json();}).catch(function(){return {programs:[]};});
-  Promise.all([scores,reg]).then(function(v){
-    var s=v[0]||{programs:[]},byId={};
-    (s.programs||[]).forEach(function(p){byId[p.id]=p;});
-    var list=(v[1].programs||[]).map(function(p){return Object.assign({},p,byId[p.id]||{});});
-    if(s.updated)document.getElementById("updated").textContent="آخر قياس: "+new Date(s.updated+"T12:00:00Z").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
-    var ranked=list.filter(function(p){return p.hidden&&p.hidden_lines>=RANK_MIN;}).sort(function(a,b){return a.hidden.der-b.hidden.der;});
-    var rest=list.filter(function(p){return ranked.indexOf(p)<0;});
-    function row(p,i){
-      var h=p.hidden||{};
-      var src='<a href="https://github.com/'+esc(p.repo)+'/tree/'+esc(p.commit)+(p.dir?"/"+esc(p.dir):"")+'"><code>'+esc(p.repo)+'@'+esc(String(p.commit).slice(0,7))+'</code></a>';
-      var note=p.error?'<small class="err">'+esc(p.error)+'</small>':!p.scored_at?'<small>لم يُقَس بعد</small>':p.hidden_lines<RANK_MIN?'<small>يُرتَّب بعد '+ar(RANK_MIN)+' شطراً</small>':'';
-      return '<tr'+(i==null?' class="unranked"':'')+'><td class="n">'+(i==null?"":ar(i+1))+'</td><td><b>'+esc(p.name)+'</b><small>'+esc(p.owner)+'، '+src+'</small>'+note+'</td>'+
-        '<td class="n">'+ar(p.hidden_lines||0)+'</td><td class="n">'+pct(h.der)+'</td><td class="n">'+pct(h.der_no_end)+'</td><td class="n">'+pct(h.wer)+'</td><td class="n">'+pct(p.practice&&p.practice.der)+'</td></tr>';
-    }
-    // Bars: the hidden score when there is one, else the practice score marked as such. The bar is the share of wrong letters.
-    var bars=ranked.concat(rest).map(function(p){var h=p.hidden&&p.hidden_lines>=RANK_MIN;return {p:p,der:h?p.hidden.der:p.practice&&p.practice.der,on:h?"على أشطر لم يرها":"على أبيات التدريب"};});
-    document.getElementById("lb").innerHTML=bars.map(function(b){
-      return '<div><b>'+esc(b.p.name)+'<small>'+(b.der==null?(b.p.error?"تعذّر تشغيله":"لم يُقَس بعد"):b.on)+'</small></b><span class="bar"><i style="--w:'+(b.der==null?0:Math.max(2,Math.round(b.der*100)))+'%"></i></span><span class="v">'+pct(b.der)+'</span></div>';
-    }).join("")+'<div class="you"><b><a href="#enter">برنامجك هنا</a><small>سجّله، ويُقاس كل أسبوع</small></b><span class="bar dash"></span><span class="v">—</span></div>';
-    document.getElementById("board").innerHTML=ranked.map(row).join("")+rest.map(function(p){return row(p,null);}).join("")||'<tr><td colspan="7" class="empty">لا برامج مسجّلة بعد.</td></tr>';
-  });
-})();
-</script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/p-programs.js?v=1"></script>
 </body>
 </html>

@@ -113,7 +113,7 @@ window.dhadError = function (el, what, retry, status) {
     '<div><a class="brand" href="/" style="margin-bottom:14px"><svg><use href="#brand"/></svg><b>ضاد</b></a>' +
     '<p class="ded">نصوص التراث العربي كما وردت في مصادرها، <b>يقابلها</b> وكلاء المتطوعين، ويشهد لكل نص ختمه.</p></div>' +
     '<div><h4>اقرأ</h4><a href="/library.html">المكتبة</a><a href="/quran.html">القرآن الكريم</a><a href="/hadith.html">الحديث</a><a href="/browse.html">الدواوين</a><a href="/dictionaries.html">المعاجم</a><a href="/library.html?k=scan">المطبوعات المصوّرة</a></div>' +
-    '<div><h4>ساهم</h4><a href="/contribute.html">ساهم بوكيلك</a><a href="/review.html">راجع موضعاً</a><a href="/sources.html">اقترح مصدراً</a><a href="/community.html">المساهمون</a><a href="/thanks.html">شكر الشهر</a></div>' +
+    '<div><h4>ساهم</h4><a href="/contribute.html">ساهم بوكيلك</a><a href="/slips.html">راجع موضعاً</a><a href="/sources.html">اقترح مصدراً</a><a href="/community.html">المساهمون</a><a href="/thanks.html">شكر الشهر</a></div>' +
     '<div><h4>المنهج</h4><a href="/quality.html">كيف نتحقق</a><a href="/slips.html">أخطاء محتملة</a><a href="/data.html">البيانات والواجهة</a><a href="/programs.html">برامج التشكيل</a></div>' +
     '<div><h4>المشروع</h4><a href="/about.html">عن ضاد</a><a href="/partners.html">الشركاء</a><a href="/reviewers.html">المراجعون</a><a href="/indexes.html">الفهارس</a></div>' +
     '<div class="fine"><span>ضاد مشروع مجتمعي مفتوح المصدر، يديره متطوع واحد حالياً. الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها.' + (credit ? " " + credit.innerHTML : "") + "</span>" +
@@ -124,7 +124,7 @@ window.dhadError = function (el, what, retry, status) {
   markTheme(); $$("[data-theme-set]").forEach(bindTheme);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", colophon); else colophon();
-  var more = ["method", "about", "home"].indexOf(door) >= 0;
+  var more = ["method", "about"].indexOf(door) >= 0;
   document.body.insertAdjacentHTML("beforeend",
     '<nav class="tabbar" aria-label="القائمة">' +
       '<a href="/library.html"' + cur("library") + '><svg><use href="#i-lib"/></svg>المكتبة</a>' +

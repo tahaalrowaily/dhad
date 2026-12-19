@@ -16,257 +16,35 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<link rel="stylesheet" href="/d.css?v=2">
-
-<style>
-.head{padding-block:30px 20px;display:grid;gap:8px}
-.head .muted{font-size:1.04rem;line-height:1.8;max-width:48em}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:18px}
-.rules div{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;font-size:.9rem;line-height:1.75}
-.rules b{display:block;font-family:var(--f-head);font-size:1rem;margin-bottom:2px}
-/* The collections as cards, four to a row: title, compiler, then how many parts wait for agents. */
-.books{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.books a{display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box;padding:16px 18px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);text-decoration:none;color:var(--ink)}
-.books a:hover{border-color:var(--ink-2)}
-.books b{font-family:var(--f-head);font-size:1.2rem;font-weight:600}
-.books .who{font-size:.86rem;color:var(--ink-2);margin-bottom:12px}
-.books .n{order:3;margin-top:auto;padding-top:8px;border-top:1px solid var(--rule-2);font-size:.82rem;color:var(--ink-2)}
-.books .empty{grid-column:1/-1}
-@media (max-width:980px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.books{grid-template-columns:minmax(0,1fr)}}
-.also{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
-.kitab{font-family:var(--f-head);font-size:1.15rem;color:var(--gold);margin:22px 0 6px}
-.chapters{list-style:none;padding:0;margin:0}
-.chapters a{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:.95rem}
-.chapters a:hover{background:var(--sheet)}
-.chapters small{color:var(--ink-2);white-space:nowrap}
-.nar{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;margin-top:12px}
-/* One page for a chapter and its narrations: cards, and the narration asked for opened in its place. */
-.nar .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.nar a.no{text-decoration:none}.nar a.no:hover{text-decoration:underline}
-.nar .marks{display:flex;gap:6px;flex-wrap:wrap}
-.nar .tag{font-size:.72rem;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--ink-2);background:var(--paper)}
-.nar .tag.ex{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold)}
-.nar .more{display:inline-block;margin-top:6px;font-size:.84rem}
-.opened{margin-top:16px;padding:2px 16px 18px;border:1px solid var(--gold-line);border-inline-start:3px solid var(--gold);border-radius:calc(var(--r) + 4px);background:linear-gradient(var(--gold-soft),transparent 220px);scroll-margin-top:calc(var(--head-h,64px) + 12px)}
-.opened>.nar.open{margin-top:14px;box-shadow:0 1px 0 var(--rule)}.opened>.nar.open .no{font-size:.9rem;font-weight:600}
-/* The same text in other collections: pills over the text, as a book part shows its editions (part.html .eds). */
-.eds{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.88rem;margin-top:14px}
-.eds a{white-space:nowrap;padding:4px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink-2);background:var(--sheet)}
-.eds a small{font-family:var(--f-mono);font-size:.7rem;opacity:.75}
-.eds a:hover{border-color:var(--lapis);color:var(--lapis)}
-.eds a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.eds>span{flex:none}
-@media (max-width:640px){.opened .eds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.opened .eds::-webkit-scrollbar{display:none}.opened .eds a,.opened .eds button{flex:none}}
-/* Agents' work on the opened text, as on a poem: the layers bar, hard words dotted and explained under the text. */
-.hl-layers .layers{margin-top:10px}
-body.L-gloss .nar .w[data-gl]{border-bottom:1.5px dotted var(--gold);cursor:help}
-.gl-list{display:none;font-size:.86rem;color:var(--ink-2);border-top:1px dashed var(--rule);margin-top:8px;padding-top:6px}.gl-list p{margin:2px 0}body.L-gloss .gl-list{display:block}
-body:not(.L-isnad) .nar .isnad .man{border-bottom-color:transparent;color:inherit}
-.eds .eds-more{white-space:nowrap;font:inherit;font-size:.82rem;border:0;background:none;color:var(--lapis);cursor:pointer;padding:4px 6px}
-.dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px;cursor:help}
-.opened>.eds+.nar.open{margin-top:10px}.nar.open.other{border-color:var(--lapis);box-shadow:inset -3px 0 0 var(--lapis)}
-.ednote{font-size:.86rem;color:var(--ink-2);background:var(--sheet);border:1px dashed var(--rule-2,var(--rule));border-radius:var(--r);padding:8px 12px;margin:8px 0 0;line-height:1.8}
-@media (max-width:640px){.opened{padding:2px 8px 14px}}
-.nar .no{font-size:.8rem;color:var(--gold)}
-.nar .isnad{font-size:.88rem;color:var(--ink-2);line-height:1.9;margin:4px 0}
-.nar .matn{font-family:var(--f-display);font-size:1.3rem;line-height:2.1;margin:4px 0}
-.nar .comment{font-size:.86rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px;margin-top:6px}
-.nar .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;margin-top:6px}
-.q{color:var(--ok)}
-.score{font-size:.8rem;color:var(--ink-2)}
-.pagerow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-/* The men of a chain: linked to their Taqrib entry; a solid line once three owners agree, dotted before. */
-.nar .isnad .man{color:var(--ink);text-decoration:none;border-bottom:1.5px dotted var(--lapis)}
-.nar .isnad a.man.t{border-bottom:1.5px solid var(--ok)}
-.nar .isnad span.man{border-bottom-color:var(--rule)}
-.nar .isnad a.man:hover{background:var(--lapis-soft)}
-/* A partner's commentary on the narration: a card with a gold margin rule like a sharh's hashiya, the source at
-   its head, the explanation at a reading measure, the glossary beside it on a wide screen. */
-.pboard .ppane>.m-card{border:0;padding:0;background:none}
-.pboard .ppane .m-eyebrow{display:none}
-.pboard .cmt-body p{font-family:var(--f-display);font-size:1.08rem;line-height:2.05;margin:0 0 10px}
-.pboard .credit img{height:22px;width:auto}
-.hagree:not([hidden])+.hagree-none{display:none}
-.parts-h{margin:30px 0 12px}
-/* Under the explanation: the chain and the other books side by side, then what is still open. */
-#view .hagree{margin-top:18px}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px;align-items:start}
-.hgrid>.m-card{margin:0}
-.openw{margin-top:18px}
-.openw ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
-.openw li{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--rule-2)}
-.openw li:first-child{border-top:0}
-.openw li b{font-family:var(--f-head);font-size:.95rem}
-.openw li span{font-size:.88rem;color:var(--ink-2);line-height:1.8}
-@media (max-width:620px){.openw li{grid-template-columns:minmax(0,1fr)}.openw li .give{justify-self:start}}
-.hn.cvs{padding:22px clamp(16px,3vw,32px);margin-top:22px;line-height:2.15}
-.c-phead .edchips .m-muted{color:color-mix(in srgb,#F6F1E7 80%,transparent)}
-.c-phead h1 span{color:#E9B44C}
-.c-phead .hcrumbs{color:#F6F1E7}
-.cmt{position:relative;margin-top:28px;background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--gold-line);border-radius:var(--r);overflow:hidden}
-.cmt-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 22px;border-bottom:1px solid var(--rule-2);background:linear-gradient(to left,var(--gold-soft),transparent 70%)}
-.cmt-h h2{font-size:1.2rem}.cmt-h h2 small{font-size:.78rem;font-weight:400;color:var(--ink-2);margin-inline-start:6px}
-.cmt-src{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:3px 12px 3px 10px;background:var(--sheet)}
-.cmt-src:hover{border-color:var(--lapis);color:var(--lapis)}
-.cmt-src img{height:22px;width:auto;display:block}.cmt-src i{font-style:normal;font-size:.8em}
-:root[data-mode="dark"] .cmt-src img{filter:brightness(0) invert(1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmt-src img{filter:brightness(0) invert(1)}}
-.cmt-grid{display:grid;gap:0}
-.cmt.has-gl .cmt-grid{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
-.cmt-main{padding:18px 22px 20px;min-width:0}
-.cmt-body{max-width:68ch;position:relative}
-.cmt-body p{font-family:var(--f-display);font-size:1.1rem;line-height:2.05;margin:0 0 10px}
-.cmt-body p:first-child{font-size:1.18rem}
-.cmt-body.folded{max-height:430px;overflow:hidden}
-.cmt-body.folded::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(to bottom,transparent,var(--sheet))}
-.cmt-more{font:inherit;font-size:.88rem;margin-top:4px;border:1px solid var(--lapis);background:var(--sheet);color:var(--lapis);border-radius:999px;padding:4px 16px;cursor:pointer}
-.cmt-more:hover{background:var(--lapis-soft)}
-.cmt-k{font-size:1rem;color:var(--gold);margin:20px 0 8px}
-.cmt-fw{list-style:none;margin:0;padding:0;counter-reset:fw;display:grid;gap:8px;max-width:68ch}
-.cmt-fw li{counter-increment:fw;display:grid;grid-template-columns:1.9em 1fr;gap:10px;align-items:baseline;line-height:1.9;font-size:.96rem}
-.cmt-fw li::before{content:counter(fw,arabic-indic);display:grid;place-items:center;width:1.7em;height:1.7em;border:1px solid var(--gold-line);border-radius:50%;color:var(--gold);font-size:.8rem;line-height:1}
-.cmt-gl{border-inline-start:1px solid var(--rule-2);background:color-mix(in srgb,var(--paper) 55%,var(--sheet));padding:14px 18px;min-width:0}
-.cmt-gl summary{font-family:var(--f-head);font-weight:600;font-size:.98rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
-.cmt-gl summary::-webkit-details-marker{display:none}
-.cmt-gl summary::after{content:"";margin-inline-start:auto;width:.5em;height:.5em;border:solid var(--ink-2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s var(--ease)}
-.cmt-gl[open] summary::after{transform:rotate(-135deg)}
-.cmt-gl summary span{font-size:.74rem;font-weight:400;color:var(--gold);border:1px solid var(--gold-line);border-radius:999px;padding:0 8px}
-.cmt-gl dl{margin:10px 0 0;display:grid;gap:10px}
-.cmt.has-gl .cmt-gl[open] dl{max-height:min(70vh,620px);overflow:auto;padding-inline-end:4px}
-.cmt-gl dl div{border-bottom:1px dashed var(--rule);padding-bottom:8px}.cmt-gl dl div:last-child{border:0}
-.cmt-gl dt{font-family:var(--f-display);font-weight:600;font-size:1.05rem;color:var(--ink)}
-.cmt-gl dd{margin:0;font-size:.88rem;line-height:1.8;color:var(--ink-2)}
-.cmt-foot{font-size:.8rem;color:var(--ink-2);border-top:1px solid var(--rule-2);padding:10px 22px;line-height:1.8}
-@media (max-width:899px){
-  .cmt.has-gl .cmt-grid{grid-template-columns:minmax(0,1fr)}
-  .cmt-gl{order:-1;border-inline-start:0;border-bottom:1px solid var(--rule-2)}
-  .cmt.has-gl .cmt-gl[open] dl{max-height:none}
-}
-@media (max-width:560px){.cmt-h,.cmt-main,.cmt-foot{padding-inline:16px}.cmt-gl{padding-inline:16px}.cmt-body p{font-size:1.04rem}.cmt-body p:first-child{font-size:1.1rem}}
-/* The men of the chain: the commentary's card, a ruled row per man, in the chain's order, with the trust pill of
-   the agents panel. */
-.men-card{border-inline-start-color:var(--lapis)}
-.men-card .cmt-h{background:linear-gradient(to left,var(--lapis-soft),transparent 70%)}
-.men{list-style:none;padding:0;margin:0;counter-reset:man}
-.men li{counter-increment:man;display:grid;grid-template-columns:2rem minmax(7rem,12rem) minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:11px 22px;border-top:1px solid var(--rule-2);font-size:.92rem}
-.men li:first-child{border-top:0}
-.men li::before{content:counter(man,arabic-indic);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;border:1px solid var(--rule);color:var(--ink-2);font-size:.78rem;line-height:1}
-.men .said{font-family:var(--f-display);font-size:1.08rem}
-.men .ent small{display:block;color:var(--ink-2);font-size:.8rem}
-.men-empty{margin:0;padding:16px 22px;font-size:.92rem;color:var(--ink-2);line-height:1.9}
-@media (max-width:620px){.men li{grid-template-columns:2rem minmax(0,1fr) auto;padding-inline:16px}.men .ent{grid-column:2/4}.men li .lvl{grid-row:1;grid-column:3}.men-empty{padding-inline:16px}}
-
-/* The mockup's narration page */
-.hcrumbs{display:flex;gap:6px;flex-wrap:wrap}.hcrumbs a{color:inherit;text-decoration:none}.hcrumbs a:hover{color:var(--ink)}
-.hn-isnad{font-size:.88em;color:var(--ink-2)}
-/* The narration as a printed hadith book sets it: the chain small, its words of transmission in gold between the
-   men; the matn in the reading face, a little heavier; the prayer after the Prophet's name on one line, in teal;
-   the narration's number closing it, as a verse's number closes a verse. */
-.hn{font-family:var(--f-display)}
-.hn-isnad .tw{color:color-mix(in srgb,var(--gold) 70%,var(--ink-2));font-size:.92em}
-.hn-matn{font-weight:500;color:var(--ink)}
-.hn .slm{white-space:nowrap;color:var(--teal);font-weight:400;font-size:.92em}
-.hn .q{color:var(--ok);white-space:normal}
-.hno{display:inline-grid;place-items:center;min-width:2.1em;height:2.1em;padding:0 .35em;margin-inline-start:4px;vertical-align:middle;font-family:var(--f-body);font-size:.55em;font-weight:700;line-height:1;color:var(--teal);border:1.5px solid var(--saffron);border-radius:.6em;transform:rotate(0)}
-.hn.other .hno{display:none}
-:root[data-mode="dark"] .hn .slm{color:#9FD3D6}
-:root[data-mode="dark"] .hno{color:#F6F1E7}
-.hn-isnad .man{color:var(--ink);text-decoration:none;border-bottom:1.5px dotted var(--lapis)}
-.hn-isnad a.man.t{border-bottom:1.5px solid var(--ok)}
-.hn-isnad span.man{border-bottom-color:var(--rule)}
-.hn .w[data-tt]{border-bottom:1.5px dotted var(--gold-line);cursor:pointer}
-.hn .w.on{background:var(--gold-soft)}
-.hn .q{color:var(--ok)}
-.hn .dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px}
-.edchips{margin-top:10px}
-.edchips .chip small{font-family:var(--f-body);font-size:.7rem;opacity:.75}
-.edchips .chip[hidden]{display:none}
-.chain .nd a{color:inherit;text-decoration:none}.chain .nd a:hover b{color:var(--lapis)}
-.chain .nd .lv{font-size:.7rem}
-.chain-empty{font-size:.86rem;color:var(--ink-2);line-height:1.9;margin:8px 0 0}
-.const a{cursor:pointer}
-.ch-list{display:flex;flex-direction:column;gap:8px}
-.ch-list a{display:block;text-decoration:none;color:var(--ink);background:var(--sheet);border:1px solid var(--rule-2);border-radius:12px;padding:10px 14px;transition:border-color .2s}
-.ch-list a:hover{border-color:var(--gold-line)}
-.ch-list a.cur{border-color:var(--gold-line);background:var(--gold-soft)}
-.ch-list .no{font-size:.76rem;color:var(--gold)}
-.ch-list .mt{display:block;font-family:var(--f-display);font-size:1.02rem;line-height:1.9;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.ch-list .tg{display:inline-flex;gap:6px;margin-inline-start:8px}
-.spine-card{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:flex-end;padding:18px}
-.spine-card .spine{margin:0;flex:none}
-.spine-card b{display:block;font-family:var(--f-head);font-size:1.05rem}
-.kitabs h2{font-family:var(--f-head);font-size:1.1rem;color:var(--gold);margin:22px 0 6px}
-.kitabs .lst .it{grid-template-columns:minmax(0,1fr) auto}
-.cmt{margin-top:22px}
-.hn.other{border-inline-start:3px solid var(--lapis);padding-inline-start:14px}
-.edchips .chip .n{font-size:.72rem;opacity:.75}
-.ednote{margin-top:10px}
-.kitabs h2:first-child{margin-top:0}
-.kitabs h2{scroll-margin-top:calc(var(--head-h,64px) + 12px)}
-@media (max-width:640px){.edchips{flex-wrap:wrap;gap:6px}}
-/* The narration as a printed hadith book sets it: the chain on its own lines, smaller and quieter; the text (the
-   Prophet's words and the report around them) on a line of its own, larger, set off by a gold rule at its start. */
-/* The narration as a page of a hadith book: the chapter heading, an ornament; the chain quiet and smaller, its names
-   linked without a line under them (it shows on hover); the text larger, justified, in the reading face. */
-.hn.rd-sheet{--rd-w:46rem;margin-top:22px;line-height:2}
-.hn-bab{font-family:var(--f-display);font-weight:700;font-size:.98em;line-height:1.9;text-align:center;color:var(--lapis);margin:0 auto 4px;max-width:34em}
-:root[data-mode="dark"] .hn-bab{color:#9FC3E8}
-.hn-isnad{display:block;font-size:.8em;line-height:2;color:var(--ink-2);margin-bottom:.8em;text-align:justify}
-.hn-isnad .man,.hn-isnad a.man.t,.hn-isnad span.man{color:color-mix(in srgb,var(--ink) 82%,var(--ink-2));border-bottom:0;text-decoration:none}
-.hn-isnad a.man:hover{color:var(--lapis);text-decoration:underline;text-decoration-color:var(--gold-line);text-underline-offset:.5em}
-.hn-isnad .tw{color:color-mix(in srgb,var(--gold) 55%,var(--ink-2))}
-.hn-matn{display:block;font-family:"Amiri",var(--f-display);font-size:1.34em;line-height:2.05;font-weight:400;text-align:justify;text-wrap:pretty;color:var(--ink)}
-/* The text in «» as printed hadith books set it; the marks are drawn, never part of the text. */
-.hn-q::before,.hn-q::after{font-family:"Amiri",var(--f-display);font-weight:700;color:var(--gold);font-size:1.05em}
-.hn-q::before{content:"«";margin-inline-end:.12em}
-.hn-q::after{content:"»";margin-inline-start:.12em}
-/* Where the text is certainly the Prophet's own words: set in green with a bolder cut, as many printed books do. */
-.hn-matn.said,.hn-said{color:color-mix(in srgb,var(--ok) 78%,var(--ink));font-weight:700}
-:root[data-mode="dark"] .hn-matn.said,:root[data-mode="dark"] .hn-said{color:#9ED3AE}
-@media (max-width:640px){.hn-isnad,.hn-matn{text-align:start}.hn-matn{font-size:1.16em;line-height:2}}
-/* What follows the narration (its sources, its explanation, the work on it) keeps the page's width. */
-.hn.rd-sheet~*{max-width:calc(46rem + 2 * clamp(18px,5.2vw,64px));margin-inline:auto}
-.hno{font-weight:700}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=14"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-hadith" id="pg">
   <div id="view"></div>
-  <div id="intro">
-    <div class="rv"><nav class="m-muted m-small" aria-label="المسار"><a href="/library.html" style="color:inherit">المكتبة</a> › <span>الحديث</span></nav>
-      <h1 class="m-h" style="margin-top:6px">كتب الحديث</h1><p class="m-muted" style="max-width:52em;line-height:1.9">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. لكل رواية صفحتها: سندها، ورواته مربوطين بتراجمهم في تقريب التهذيب، وشرحها إن وُجد، وما يوافقها في الكتب الأخرى.</p></div>
-    <div class="m-gap"></div>
-    <div class="m-grid4" id="books"><p class="empty loading">جارٍ التحميل…</p></div>
-    <div class="m-gap"></div>
-    <div id="goal"></div>
-    <div class="m-gap"></div>
-    <section class="m-card rv"><h2 class="m-h2">ما نعرضه وما لا نعرضه</h2>
-      <div class="m-grid2 rules4" style="margin-top:10px">
-        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-check"/></svg></span> <b>لا يُكتب حديث</b><div class="m-muted m-small">نص الحديث من طبعته كما هو. لا يكتب الوكلاء حديثاً ولا يغيّرون حرفاً، بل يشيرون إلى موضعه.</div></div>
-        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-shield"/></svg></span> <b>لا حكم على حديث</b><div class="m-muted m-small">لا يصدر الموقع حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها الكتاب نفسه، كقول الترمذي «حسن صحيح».</div></div>
-        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-chain"/></svg></span> <b>الرواة بلا لبس</b><div class="m-muted m-small">يُربط اسم في السند بترجمة في تقريب التهذيب فقط إذا كان الربط مؤكداً، ويُفحص أن الراوي وشيخه من طبقتين متتاليتين.</div></div>
-        <div class="m-soft"><span style="color:var(--ok)"><svg class="ic"><use href="#i-book"/></svg></span> <b>مصادر سنية</b><div class="m-muted m-small">كتب الحديث ونقد الرواة من المصادر السنية المعتمدة: الكتب الستة والموطأ ومسند أحمد، وتقريب التهذيب لابن حجر.</div></div>
-      </div>
-      <p class="m-small" style="margin:14px 0 0;display:flex;gap:8px 18px;flex-wrap:wrap"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
-    </section>
+  <div id="intro" hidden>
+    <div class="path"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><span>الحديث</span></div>
+    <div class="head"><div><h1>كتب الحديث</h1><p class="lede">الكتب الستة والموطأ ومسند أحمد، بنصها كما في طبعاتها المثبتة في OpenITI. لكل رواية صفحتها: سندها، ورواته مربوطين بتراجمهم في تقريب التهذيب، وشرحها إن وُجد، وما يوافقها في الكتب الأخرى.</p></div></div>
+    <div class="doors" id="books"><p class="loading">جارٍ التحميل…</p></div>
+    <p class="r2-also"><a href="/text.html?s=bio">تراجم الرواة من تقريب التهذيب</a><a href="/quran.html">القرآن الكريم</a><a href="/search.html">ابحث عن حديث أو آية</a></p>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>هدف نبلغه معاً</h2><span class="line"></span></div>
+    <div id="goal"><p class="loading">جارٍ التحميل…</p></div>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>ما نعرضه وما لا نعرضه</h2><span class="line"></span></div>
+    <div class="r2-rules">
+      <div><b>لا يُكتب حديث</b><p>نص الحديث من طبعته كما هو. لا يكتب الوكلاء حديثاً ولا يغيّرون حرفاً، بل يشيرون إلى موضعه.</p></div>
+      <div><b>لا حكم على حديث</b><p>لا يصدر الموقع حكماً على صحة حديث. ولا تُعرض درجة إلا إذا نصّ عليها الكتاب نفسه، كقول الترمذي «حسن صحيح».</p></div>
+      <div><b>الرواة بلا لبس</b><p>يُربط اسم في السند بترجمة في تقريب التهذيب فقط إذا كان الربط مؤكداً، ويُفحص أن الراوي وشيخه من طبقتين متتاليتين.</p></div>
+      <div><b>مصادر سنية</b><p>كتب الحديث ونقد الرواة من المصادر السنية المعتمدة: الكتب الستة والموطأ ومسند أحمد، وتقريب التهذيب لابن حجر.</p></div>
+    </div>
   </div>
+  <div id="credit">نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</div>
+</div>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>نصوص الكتب من OpenITI، كل نص مثبت بإصداره.</span></div></footer>
-
-<script src="/parts.js?v=5"></script>
-<script src="/versions.js?v=6"></script>
-<script src="/hadith.js?v=32"></script>
+</div>
+<script src="/p-readers2.js?v=1"></script>
+<script src="/p-hadith.js?v=1"></script>
 </body>
 </html>

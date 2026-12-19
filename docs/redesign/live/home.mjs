@@ -71,7 +71,7 @@ const body = `
   ${sh('شركاؤنا ومصادرنا', '/partners.html', 'عن الشراكات')}
   <div class="partners">
     <a href="https://islamiccontent.org" rel="noopener"><span class="lgp"><img class="lt" src="/partners/islamiccontent.png" alt=""><img class="dk" src="/partners/islamiccontent-dark.png" alt=""></span><b>جمعية خدمة المحتوى الإسلامي باللغات</b><span>فريق IslamHouse.com</span></a>
-    <a href="https://hadeethenc.com" rel="noopener"><span class="lgp"><img src="/partners/hadeethenc.webp" alt=""></span><b>موسوعة الأحاديث النبوية</b><span>شرح الحديث ومعاني كلماته، في صفحات الحديث</span></a>
+    <a href="https://hadeethenc.com" rel="noopener"><span class="lgp"><img class="he" src="/partners/hadeethenc.webp" alt=""></span><b>موسوعة الأحاديث النبوية</b><span>شرح الحديث ومعاني كلماته، في صفحات الحديث</span></a>
     <a href="https://quranenc.com" rel="noopener"><span class="lgp"><img class="lt" src="/partners/quranenc.svg" alt=""><img class="dk" src="/partners/quranenc-dark.svg" alt=""></span><b>موسوعة القرآن الكريم</b><span>«المختصر في تفسير القرآن الكريم»، في صفحات السور</span></a>
   </div>
   ${logos}

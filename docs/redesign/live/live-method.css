@@ -1,0 +1,216 @@
+/* group «method»: quality, slips, data, programs, report, about, partners. Every rule starts with .mt (the wrap of
+   these pages) or a page class, so nothing here reaches another group's pages. Built only from the prototype's tokens. */
+.mt code{font-family:var(--f-mono);font-size:.84em;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.mt .sh h2.wrapok{white-space:normal}
+.mt .sh .aside a{font-size:inherit}
+.mt-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:-12px}
+.mt-toc a.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.mt section[id],.mt [id].sh{scroll-margin-top:90px}
+.mt .lede-2{margin-top:10px;color:var(--ink-3);font-size:14.5px;max-width:70ch}
+.mt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mt .dl td{vertical-align:top}
+.mt .dl td.num,.mt .dl th.num{text-align:end;white-space:nowrap}
+.mt .note{font-size:14.5px;color:var(--ink-2);max-width:75ch;margin:-8px 0 16px}
+.mt .note+.note{margin-top:0}
+.mt .loading{color:var(--ink-3)}
+.mt .empty{color:var(--ink-3)}
+
+/* ---- quality ---- */
+@container app (min-width:761px){
+  .mt .ledger.l3{grid-template-columns:repeat(3,1fr)}
+  .mt .ledger.l3>div:nth-child(3n+1){border-inline-start:0;padding-inline-start:0}
+  .mt .ledger.l3>div:nth-child(n+4){border-top:1px solid var(--rule-2)}
+}
+.mt .ledger{margin-top:0}
+.mt .ledger span a{color:var(--lapis)}
+.mt-sieve{display:grid;gap:10px;margin-top:30px}
+.mt-sieve>div{display:grid;grid-template-columns:230px 1fr 90px;gap:14px;align-items:center;font-size:14.5px}
+.mt-sieve b{text-align:end;font:500 18px/1.2 var(--f-title);font-variant-numeric:tabular-nums}
+.mt-sieve .bar{height:12px}
+.mt-sieve .s1 i{background:var(--lapis)}
+.mt-sieve .s2 i{background:color-mix(in srgb,var(--verd) 45%,var(--well))}
+.mt-sieve .s3 i{background:var(--verd)}
+.mt-sieve+.hint{margin-top:12px}
+.mt-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;border-top:1px solid var(--rule)}
+.mt-trust>div{padding:16px 0;border-bottom:1px solid var(--rule-2);display:grid;gap:8px;justify-items:start;align-content:start}
+.mt-trust p{font-size:14px;color:var(--ink-2)}
+.mt .why-bars div{grid-template-columns:minmax(0,1.4fr) minmax(80px,1fr) 60px}
+.mt .why-bars span.rs{text-align:right;color:var(--ink);font-family:var(--f-mono);font-size:12.5px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.mt .principles{margin-top:30px}
+.mt-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 32px;border-top:1px solid var(--ink)}
+.mt-chk>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-2);font-size:14px}
+.mt-chk span{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.mt-attr{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.mt-attr li{padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:14.5px;color:var(--ink-2);line-height:1.9}
+.mt-attr q{font:400 20px/1.9 var(--f-text);color:var(--ink);quotes:"«" "»"}
+.mt-attr b{color:var(--ink);font-weight:600}
+.mt .dl details summary{cursor:pointer;color:var(--lapis);font-size:13.5px}
+.mt .dl .en{display:block;text-align:left;direction:ltr;font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.mt .dl .res{display:block;margin-top:6px;color:var(--ink-3);font-size:13.5px}
+.mt-charter{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.mt-charter li{break-inside:avoid;padding:14px 0 14px;padding-inline-start:26px;border-bottom:1px solid var(--rule-2);position:relative;font-size:15px}
+.mt-charter li::before{content:"";position:absolute;inset-inline-start:2px;top:26px;width:12px;height:2px;background:var(--rubric)}
+@container app (max-width:900px){
+  .mt-sieve>div{grid-template-columns:1fr 80px}.mt-sieve .bar{grid-column:1/-1;grid-row:2}
+  .mt-trust{grid-template-columns:1fr 1fr}
+  .mt .why-bars div{grid-template-columns:1fr 60px}
+  .mt-charter{columns:1}
+}
+@container app (max-width:760px){
+  .mt-trust{grid-template-columns:1fr}
+  .mt .dl.stack thead{display:none}
+  .mt .dl.stack tr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--rule-2)}
+  .mt .dl.stack td{border:0;padding:0}
+}
+
+/* ---- slips: an errata sheet (جدول الخطأ والصواب) ---- */
+.mt .seg.mt-filter{flex-wrap:wrap}
+.mt-filter button .n{color:var(--ink-3);font-size:.86em;margin-inline-start:4px}
+.mt-filter button.none{opacity:.55}
+.sl-h small{font:400 14px/1.4 var(--f-ui);color:var(--ink-3);margin-inline-start:8px}
+.sl-t .sl-ctx{font:400 20px/1.95 var(--f-text);color:var(--ink-2)}
+.sl-ctx del{color:var(--rubric);text-decoration-thickness:1.5px;font-weight:700}
+.sl-ctx .alt{color:var(--ochre);font-weight:700;border-bottom:1.5px dotted var(--ochre)}
+.sl-lk{display:block;font:500 12px/1.5 var(--f-ui);color:var(--ink-3)}
+.sl-ctx .sl-lk{display:inline;margin-inline-start:4px;color:var(--verd)}
+.sl-t .sl-fix{font:700 21px/1.7 var(--f-text);color:var(--verd);white-space:nowrap}
+.sl-fix.q{font-family:var(--f-quran);font-weight:400}
+.sl-t .sl-src{font-size:13px;color:var(--ink-3);line-height:1.75}
+@container app (min-width:761px){.sl-t td.sl-src{width:15em}}
+@container app (max-width:760px){
+  .mt .seg.mt-filter{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .mt .seg.mt-filter::-webkit-scrollbar{display:none}
+  .sl-t thead{display:none}
+  .sl-t tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule-2)}
+  .sl-t td{border:0!important;padding:0!important}
+  .sl-t td.sl-ctx{grid-column:1/-1}
+  .sl-t td.sl-src{grid-column:1/-1}
+}
+
+/* ---- data ---- */
+.mt .api-grid{gap:22px 28px}
+.mt .api-grid>div>p{color:var(--ink-2);margin-bottom:12px;font-size:15px}
+.mt .api-grid>div>p b{color:var(--ink);font-weight:600;display:block}
+.mt .code{padding-right:78px;white-space:pre}
+.mt .code.wrapok{white-space:pre-wrap;word-break:break-word}
+.mt .code .g{color:#86C8AC}
+.mt .dl td .btn{white-space:nowrap}
+.mt .dl td.act{text-align:end;white-space:nowrap}
+.mt .dl td.act .btn+.btn{margin-inline-start:6px}
+.mt .lic td:first-child{min-width:10em}
+
+/* ---- programs ---- */
+.mt .dl .rk{font:400 20px/1 var(--f-scribe);color:var(--rubric);width:40px}
+.mt .dl .rk.un{color:var(--hair)}
+.mt .dl .bar{max-width:220px;margin-top:6px}
+.mt .dl .bar.dash{background:none;border:1px dashed var(--hair)}
+.mt .dl small.e{color:var(--rubric)}
+.mt .dl tr.unranked b{color:var(--ink-2)}
+.mt-steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.mt-steps>li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:16px 0;border-bottom:1px solid var(--rule-2);font-size:15px}
+.mt-steps>li::before{content:counter(st,arabic-indic);font:400 21px/1.3 var(--f-scribe);color:var(--rubric)}
+.mt-steps .code{margin-top:12px}
+
+/* ---- report ---- */
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.rp-have{padding:26px 28px}
+.rp-have .kicker{margin-bottom:14px}
+.rp-have .bayt{grid-template-columns:1fr}
+.rp-have .bayt .hs{grid-template-columns:1fr;gap:0;white-space:normal}
+.rp-have .bayt .hs>span:first-child{text-align:start;text-align-last:auto}
+.rp-have .bayt .hs>span:last-child{text-align:end;text-align-last:end;padding-inline-start:2.2em}
+.rp-have .matn{font-size:22px;padding:18px 4px;margin:6px 0 0}
+.rp-have .opening{font:400 20px/2 var(--f-text);color:var(--ink-2)}
+.mt-form{padding:26px 28px;display:grid;gap:18px}
+.mt-form label,.mt-form .fld{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.mt-form label small,.mt-form .fld small{font-weight:400;font-size:13px;color:var(--ink-3)}
+.mt-form input[type=text],.mt-form textarea{width:100%;border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:9px 12px;font:400 15px/1.6 var(--f-ui);color:var(--ink);outline:0;transition:border-color .15s}
+.mt-form textarea{font:400 20px/1.9 var(--f-text);min-height:130px;resize:vertical}
+.mt-form input:focus,.mt-form textarea:focus{border-color:var(--lapis)}
+.mt-form input::placeholder{color:var(--ink-3);opacity:1}
+.mt-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mt-form input[type=file]{font:400 14px/1.4 var(--f-ui);color:var(--ink-2);max-width:100%}
+.mt-form input[type=file]::file-selector-button{font:500 14px/1 var(--f-ui);height:36px;padding:0 14px;margin-inline-end:12px;border-radius:9px;border:1px solid var(--rule);background:var(--leaf);color:var(--ink);cursor:pointer}
+.mt-form .pv{max-width:100%;max-height:260px;border-radius:9px;border:1px solid var(--rule);margin-top:8px;justify-self:start}
+.mt-form .go{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mt-msg{font-size:14px;color:var(--ink-2)}
+.mt-msg.err{color:var(--rubric)}
+.rp-done{padding:26px 28px;border-color:var(--verd)}
+.rp-done b{font:600 18px/1.4 var(--f-title);color:var(--verd);display:block}
+.rp-done p{margin-top:8px;color:var(--ink-2)}
+.mt .pipe.p3{grid-template-columns:repeat(3,1fr)}
+@container app (max-width:900px){.rp{grid-template-columns:1fr}.mt .pipe.p3{grid-template-columns:1fr}}
+@container app (max-width:760px){.rp-have,.mt-form,.rp-done{padding:20px 18px}.mt-form .two{grid-template-columns:1fr 1fr}}
+
+/* ---- about and partners ---- */
+.mt .manifesto{padding-top:26px}
+.mt-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mt .ledger.l4{grid-template-columns:repeat(4,1fr);margin-top:44px}
+@container app (max-width:760px){.mt .ledger.l4{grid-template-columns:repeat(2,1fr)}.mt .ledger.l4>div:last-child{grid-column:auto}}
+.mt-story{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;align-items:start}
+.mt-story section+section{margin-top:30px}
+.mt-story h3{font:600 20px/1.4 var(--f-title);margin-bottom:8px}
+.mt-story p,.mt-story li{font-size:15.5px;color:var(--ink-2);line-height:1.95}
+.mt-story ul{margin:0;padding:0;list-style:none}
+.mt-story li{padding:10px 0;border-bottom:1px solid var(--rule-2)}
+.mt-story li b{color:var(--ink);font-weight:600}
+.mt-side{display:grid;gap:18px}
+.mt-side .leaf{padding:22px 24px}
+.mt-side h3{font:600 18px/1.4 var(--f-title);margin-bottom:10px}
+.mt-side p{font-size:14.5px;color:var(--ink-2)}
+.mt-side .mail{font:500 16px/1.6 var(--f-mono);direction:ltr;unicode-bidi:isolate}
+.mt-files{list-style:none;margin:0;padding:0}
+.mt-files li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-2);font-size:14px;color:var(--ink-2)}
+.mt-files li:last-child{border:0}
+.mt-files a{font-family:var(--f-mono);font-size:12.5px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.mt .partners>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.mt .partners .lgp{display:flex;align-items:center;height:44px;margin-bottom:12px;gap:14px}
+.mt .partners .lgp img.ih{height:18px}
+.mt .partners .org{color:var(--ink)}
+.mt .partners .org:hover b{color:var(--rubric)}
+.mt .partners .to{margin-top:10px;font-size:13.5px}
+.mt .partners .to b{display:inline;font-weight:600}
+.mt .vows .vow p a{color:var(--lapis)}
+.mt-contact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@container app (max-width:900px){.mt-story{grid-template-columns:1fr;gap:30px}}
+@container app (max-width:760px){.mt .partners>div{padding-inline-start:0!important}}
+
+/* ---- after the first look in the browser ---- */
+/* the prototype's paddings here are physical (right, left): mirrored for right-to-left, so the first cell starts at the edge */
+.mt .pipe div{padding:18px 0;padding-inline-end:18px}
+.mt .pipe div+div{padding-inline-start:18px}
+.mt .principles>div{padding:20px 0 22px;padding-inline-end:22px}
+.mt .principles>div+div{padding-inline-start:22px}
+.mt .partners>div{padding:20px 0;padding-inline-end:22px}
+.mt .partners>div+div{padding-inline-start:22px}
+.mt .partners .to b{color:var(--lapis)}
+.mt .partners .to:hover b{color:var(--rubric)}
+.mt .api-grid>div{min-width:0}
+.mt .dl.disp th:first-child{width:38%}.mt .dl.disp th:last-child{width:120px}
+.mt .tag{justify-self:start}
+/* a page's credits are a sentence in the colophon, so their links run in the line */
+body:has(.mt) .colophon .fine span a{display:inline;padding:0;font-size:inherit;color:var(--lapis)}
+@container app (max-width:900px){
+  .mt .principles>div,.mt .principles>div+div{padding:16px 0}
+  .mt .pipe div:nth-child(odd){padding-inline-start:0}
+  .mt .pipe div:nth-child(odd)::before{inset-inline-start:0}
+  .mt .pipe.p3 div{padding-inline-start:0}
+  .mt .pipe.p3 div::before{inset-inline-start:0}
+}
+@container app (max-width:760px){
+  .mt .dl.stack,.mt .dl.stack tbody,.sl-t,.sl-t tbody{display:block}
+  .mt .dl.stack tr{grid-template-columns:minmax(0,1fr)}
+  .sl-t tr{grid-template-columns:minmax(0,1fr) auto}
+}
+@container app (max-width:760px){.mt .sh{flex-wrap:wrap;gap:4px 12px}.mt .sh h2{white-space:normal}.mt .sh a,.mt .sh .aside{white-space:normal}.mt .sh .line{min-width:24px}}
+.mt .only-s{display:none}
+.mt-filter button.none{opacity:1;color:var(--ink-3)}
+@container app (max-width:900px){.mt .only-s{display:block}}
+@container app (max-width:760px){
+  /* the copy button stands over the code, not on it */
+  .mt .code{padding:46px 16px 16px}
+  .mt .dl.stack td.act,.mt .dl.stack td.num{text-align:start}
+  .mt .ledger.l3>div:last-child{grid-column:auto}
+  .mt .ledger.l3>div:nth-last-child(2){border-bottom:0}
+}
+.mt .dl td small.mono{text-align:right}

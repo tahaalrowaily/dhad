@@ -10,7 +10,8 @@ css = css.split('\n').filter(l => !/^(\.proto|body\.phone|\[data-fonts="[ac]"\])
 css = css.replace(/\[data-theme="dark"\]/g, '[data-mode="dark"]').replace(/\[data-theme="light"\]/g, '[data-mode="light"]');
 // font set B is the site's
 css += '\n:root{--f-ui:\'Readex Pro\',system-ui,sans-serif;--f-title:\'El Messiri\',\'Readex Pro\',sans-serif;--f-text:\'Scheherazade New\',\'Amiri\',serif;--f-scribe:\'Lateef\',\'Scheherazade New\',serif;--f-mono:ui-monospace,\'SF Mono\',Menlo,Consolas,monospace}\n';
-css += '\n/* ================= live only ================= */\n' + fs.readFileSync(new URL('live.css', here), 'utf8');
+// live.css first, then each page group's own file (live-<group>.css), in name order
+for (const f of ['live.css', ...fs.readdirSync(here).filter(f => /^live-.+\.css$/.test(f)).sort()]) css += '\n/* ================= ' + f + ' ================= */\n' + fs.readFileSync(new URL(f, here), 'utf8');
 const out = new URL('../../../apps/site/public/r.css', here);
 fs.writeFileSync(out, '/* ضاد — generated from docs/redesign (the approved prototype) by docs/redesign/live/build.mjs. Do not edit here. */\n' + css);
 console.log('r.css', css.length);

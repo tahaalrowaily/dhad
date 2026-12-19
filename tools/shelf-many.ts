@@ -135,7 +135,7 @@ async function build(work: string, list: Book[], out: string, tag: string, first
   const add = (b: Book, c: Cut) => {
     if (c.error) { bad.push(`${b.n}\t${c.error}`); return; }
     if (c.year) b.year = c.year;
-    // No one is named, so there is no death year to count from: only what was printed by 1900 (docs/copyright.md).
+    // No one is named, so there is no death year to count from: only what was printed by 1900.
     if (b.author === "Anonymous" && b.year && b.year > 1900) { bad.push(`${b.n}\tunsigned, printed in ${b.year}`); return; }
     const idx = { at: c.parts!.map((p) => bytes.put(Buffer.from(p))), words: c.words!, chapters: c.chapters!, names: bytes.put(Buffer.from(c.names!)) };
     const cv = c.cover && c.size ? { cover: [c.size.w, c.size.h], cv: bytes.put(Buffer.from(c.cover)) } : {};

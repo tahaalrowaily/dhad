@@ -25,6 +25,13 @@ main{min-height:50vh}
 form.bigsearch{cursor:auto}
 .bigsearch input{flex:1;min-width:0;height:100%;border:0;background:none;font:400 20px/1 var(--f-text);color:var(--ink);padding:0;outline:0}
 .bigsearch input::placeholder{color:var(--ink-3);opacity:1}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.bigsearch{position:relative}
+.bigsearch input::placeholder{transition:color .35s}
+.bigsearch.demoing input::placeholder{color:transparent}
+.bigsearch .demo{position:absolute;inset-block:0;inset-inline:52px 56px;display:flex;align-items:center;font:400 20px/2 var(--f-text);color:var(--ink-3);white-space:nowrap;overflow:hidden;pointer-events:none;opacity:0;--p:0%;-webkit-mask-image:linear-gradient(to left,#000 var(--p),transparent calc(var(--p) + 14%));mask-image:linear-gradient(to left,#000 var(--p),transparent calc(var(--p) + 14%))}
+.bigsearch .demo.in{opacity:1;--p:100%;transition:--p var(--w,1200ms) linear}
+.bigsearch .demo.out{opacity:0;--p:100%;transition:opacity .4s}
 .bigsearch:focus-within{border-color:var(--lapis)}
 .tries a{font:400 17px/1.4 var(--f-text);color:var(--lapis);border-bottom:1px solid color-mix(in srgb,var(--lapis) 30%,transparent);padding:2px 0}
 .tries a:hover{color:var(--rubric);border-color:var(--rubric)}
@@ -38,11 +45,16 @@ form.bigsearch{cursor:auto}
 .src-logos .lg{display:block;height:var(--h,42px);aspect-ratio:var(--ar);max-width:150px;background:var(--ink-3);-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;transition:background .2s}
 .src-logos a:hover .lg{background:var(--lapis)}
 @media (max-width:760px){.src-logos{justify-content:center;gap:18px 26px}.src-logos .lg{height:calc(var(--h,42px) * .8)}}
-.partners a{color:var(--ink)}.partners a:hover b{color:var(--rubric)}
-.partners .lgp{display:block;height:44px;margin-bottom:12px}
-.partners .lgp img{height:100%;width:auto}
-:root[data-mode="dark"] .partners .lgp .lt,:root:not([data-mode="dark"]) .partners .lgp .dk{display:none}
-:root[data-mode="dark"] .partners .lgp .he{filter:brightness(0) invert(1)}
+.plogos{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule)}
+.plogos a{display:grid;place-items:center;min-height:116px;padding:24px 20px;transition:opacity .2s}
+.plogos a+a{border-inline-start:1px solid var(--rule)}
+.plogos a:hover{opacity:.7}
+.plogos img{height:52px;max-width:100%;width:auto;object-fit:contain}
+.plogos .ih{height:27px}
+.plogos+.src-logos{margin-top:0;border-top:0}
+:root[data-mode="dark"] .plogos .lt,:root:not([data-mode="dark"]) .plogos .dk{display:none}
+:root[data-mode="dark"] .plogos .he{filter:brightness(0) invert(1)}
+@container app (max-width:760px){.plogos{grid-template-columns:1fr 1fr}.plogos a{min-height:92px;padding:18px 12px}.plogos a:nth-child(3){border-inline-start:0}.plogos a:nth-child(n+3){border-top:1px solid var(--rule)}.plogos img{height:42px}.plogos .ih{height:21px}}
 /* El Messiri draws the thousands separator «٬» as a dot, which reads as a zero: numbers in the ledgers take the interface font */
 .app .ledger b,.app .mt-sieve b,.app .facts b,.app td.pts{font-family:var(--f-ui)}
 /* a link inside the colophon's fine print stays in its line */

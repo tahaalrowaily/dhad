@@ -1,6 +1,7 @@
 // The home page (prototype screen s-home, card A «خطوط»): node docs/redesign/live/home.mjs
 import fs from 'node:fs';
 import { page } from './head.mjs';
+import { partners } from './method-parts.mjs';
 const PUB = new URL('../../../apps/site/public/', import.meta.url);
 const SRC = new URL('../src/', import.meta.url);
 const file = new URL('index.html', PUB);
@@ -22,7 +23,7 @@ const body = `
       <p class="hero-kick"><a href="/about.html">مشروع مفتوح المصدر</a> لخدمة اللغة العربية وتراثها</p>
       <h1>نحفظ لغة الضاد، ونتحقق من كل <em class="rot" id="rot" aria-live="off"><span class="on">بيت</span><span>آية</span><span>حديث</span><span>كلمة</span><span>اقتباس</span><span>صفحة</span><span>راوٍ</span></em></h1>
       <p class="lede">نصوص التراث كما وردت في مصادرها. يخدمها متطوعون بوكلاء الذكاء الاصطناعي، ويفحص البرنامج كل عمل، ويشهد لكل نص ختمٌ يقول كم مصدراً يحمله.</p>
-      <form class="bigsearch" action="/search.html" method="get" role="search" autocomplete="off"><svg><use href="#i-search"/></svg><label for="q" class="sr-only">ابحث في التراث</label><input id="q" name="q" type="search" placeholder="الصق بيتاً أو اكتب كلمة" enterkeyhint="search"><kbd>/</kbd></form>
+      <form class="bigsearch" action="/search.html" method="get" role="search" autocomplete="off"><svg><use href="#i-search"/></svg><label for="q" class="sr-only">ابحث في التراث</label><input id="q" name="q" type="search" placeholder="الصق بيتاً أو اكتب كلمة" enterkeyhint="search"><span class="demo" id="q-demo" aria-hidden="true"></span><kbd>/</kbd></form>
       <div class="tries"><span class="meta">جرّب:</span><a href="${q('الخيل والليل والبيداء تعرفني')}">الخيل والليل</a><span class="sep">،</span><a href="${q('صبر')}">صبر</a><span class="sep">،</span><a href="${q('إنما الأعمال بالنيات')}">إنما الأعمال بالنيات</a><span class="sep">،</span><a href="${q('ابن منظور')}">ابن منظور</a></div>
     </div>
     ${card}
@@ -69,13 +70,9 @@ const body = `
   <div class="feed" id="feed"><p class="loading">جارٍ التحميل…</p></div>
 
   ${sh('شركاؤنا ومصادرنا', '/partners.html', 'عن الشراكات')}
-  <div class="partners">
-    <a href="https://islamiccontent.org" rel="noopener"><span class="lgp"><img class="lt" src="/partners/islamiccontent.png" alt=""><img class="dk" src="/partners/islamiccontent-dark.png" alt=""></span><b>جمعية خدمة المحتوى الإسلامي باللغات</b><span>فريق IslamHouse.com</span></a>
-    <a href="https://hadeethenc.com" rel="noopener"><span class="lgp"><img class="he" src="/partners/hadeethenc.webp" alt=""></span><b>موسوعة الأحاديث النبوية</b><span>شرح الحديث ومعاني كلماته، في صفحات الحديث</span></a>
-    <a href="https://quranenc.com" rel="noopener"><span class="lgp"><img class="lt" src="/partners/quranenc.svg" alt=""><img class="dk" src="/partners/quranenc-dark.svg" alt=""></span><b>موسوعة القرآن الكريم</b><span>«المختصر في تفسير القرآن الكريم»، في صفحات السور</span></a>
-  </div>
+  ${partners}
   ${logos}
   <p class="meta" style="margin-top:12px">مكتبات ومشاريع مفتوحة نأخذ منها النصوص وصور المطبوعات، ونذكر في كل موضع ما أُخذ منها. <a href="/data.html">المصادر وتراخيصها</a></p>
 </div>`;
-page(file, body, { scripts: '<script src="/tasks.js?v=7"></script>\n<script src="/home.js?v=3"></script>\n' });
+page(file, body, { scripts: '<script src="/tasks.js?v=7"></script>\n<script src="/home.js?v=4"></script>\n' });
 console.log('index.html');

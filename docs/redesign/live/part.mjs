@@ -34,5 +34,5 @@ const body = `
   </div>
   <span id="credit" hidden><span id="cr">نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></span>
 </div>`;
-page(file, body, { scripts: '<script src="/p-readers3.js?v=1"></script>\n<script src="/p-part.js?v=1"></script>\n' });
+page(file, body, { scripts: '<script src="/p-readers3.js?v=2"></script>\n<script src="/p-part.js?v=2"></script>\n' });
 console.log('part.html');

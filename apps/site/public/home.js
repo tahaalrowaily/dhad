@@ -7,6 +7,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function ar(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬").replace(/\d/g, function (d) { return AR[d]; }); }
+  var fmt = ar;
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
   // the noun follows the number as Arabic counts: 1, 2, 3 to 10, and 0 or 11 and up
   function nf(n, f) { return n === 1 ? f[0] : n === 2 ? f[1] : (n % 100 >= 3 && n % 100 <= 10) ? f[2] : f[3]; }
@@ -48,7 +49,7 @@
     lsClear(); lsI = k; rotTo(k);
     var sc = $$(".h-sc", card), tabs = $$("[data-ls]", card), s = sc[k], P = LS[k];
     var steps = $$("[data-st]", s), n = steps.reduce(function (m, x) { return Math.max(m, +x.dataset.st + 1); }, 0), ws = +s.dataset.ws || 450;
-    sc.forEach(function (x, j) { x.classList.toggle("h-show", j === k); });
+    sc.forEach(function (x, j) { x.classList.toggle("show", j === k); });
     tabs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === k)); b.style.setProperty("--t", "0"); });
     steps.forEach(function (x) { x.classList.remove("on"); }); s.removeAttribute("data-at"); card.classList.remove("h-done");
     $("#ls-src").textContent = P.src; $("#ls-seal").innerHTML = lsSeal(P); $("#ls-cap").textContent = P.cap; $("#ls-open").href = P.href;
@@ -84,12 +85,6 @@
     start();
   })();
 
-  /* ---------------- the join line ---------------- */
-  var copyBtn = $("#copy-join");
-  if (copyBtn) copyBtn.addEventListener("click", function () {
-    var text = "اقرأ https://dhadproject.org/join.txt واتبع خطواته";
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { copyBtn.textContent = "نُسخ السطر"; setTimeout(function () { copyBtn.textContent = "انسخ السطر"; }, 2200); }, function () { window.prompt("انسخ السطر", text); });
-  });
 
   /* ---------------- the catalog: the ledger and the doors ---------------- */
   fetch("/data/catalog.json").then(function (r) { return r.json(); }).then(function (d) {
@@ -131,9 +126,7 @@
   }
 
   /* ---------------- the feed: one line per person and kind of work ---------------- */
-  var AVC = ["#1F3D6E", "#8A580C", "#2B6852", "#A3301C", "#5B3F6E", "#155E52"];
-  function avc(h) { h = String(h || ""); var n = 0; for (var i = 0; i < h.length; i++) n = (n * 31 + h.charCodeAt(i)) % 997; return AVC[n % AVC.length]; }
-  function ago(t) {
+    function ago(t) {
     var m = Math.max(0, Math.round((Date.now() - Date.parse(String(t).replace(" ", "T") + "Z")) / 60000));
     return m < 1 ? "الآن" : m < 60 ? "قبل " + count(m, ["دقيقة", "دقيقتين", "دقائق", "دقيقة"]) : m < 1440 ? "قبل " + count(Math.round(m / 60), ["ساعة", "ساعتين", "ساعات", "ساعة"]) : m < 2880 ? "أمس" : "قبل " + count(Math.round(m / 1440), ["يوم", "يومين", "أيام", "يوماً"]);
   }
@@ -151,10 +144,8 @@
       var r = g.items[0], t = window.dhadTask ? dhadTask(r.task_id, r.root) : { text: r.task_id }, n = g.items.length;
       var what = t.href ? '<a href="' + t.href + '">' + esc(t.text) + "</a>" : esc(t.text);
       var more = n > 1 ? " و" + count(n - 1, ["عمل آخر", "عملان آخران", "أعمال أخرى", "عملاً آخر"]) + " مثله" : "";
-      return '<div class="fe"><span class="av" style="background:' + avc(g.owner) + '" aria-hidden="true">' + esc((g.owner || "?")[0].toUpperCase()) + (window.dhadPhoto ? dhadPhoto(g.owner) : "") + "</span>" +
-        '<div class="t"><a href="/community.html?u=' + encodeURIComponent(g.owner) + '"><b><bdi dir="ltr">@' + esc(g.owner) + "</bdi></b></a> " + what + more +
-        '<span class="meta">' + ago(r.created_at) + (r.model ? "، بنموذج <bdi dir=\"ltr\">" + esc(r.model) + "</bdi>" : "") + "</span></div>" +
-        '<span class="stack" aria-label="' + count(n, ["عمل واحد", "عملان", "أعمال", "عملاً"]) + '">' + g.items.slice(0, 40).map(function () { return "<i></i>"; }).join("") + "</span></div>";
+      return '<div class="fe">' + D.avatar(g.owner) + '<span class="t"><a href="/community.html?u=' + encodeURIComponent(g.owner) + '" style="color:var(--ink)"><b><bdi dir="ltr">@' + esc(g.owner) + '</bdi></b></a> ' + what + more +
+        '<span class="meta">' + ago(r.created_at) + '</span></span><span class="stack" aria-label="' + count(n, ["عمل واحد", "عملان", "أعمال", "عملاً"]) + '">' + g.items.slice(0, 20).map(function () { return "<i></i>"; }).join("") + "</span></div>";
     }).join("");
     if (html === shown) return; shown = html; $("#feed").innerHTML = html;
   }
@@ -164,7 +155,17 @@
     dhadGet("/api/stats", fillStats, function () { var n = $("#s-note"); n.hidden = false; n.textContent = "تعذّر جلب الأرقام الآن. أعد تحميل الصفحة بعد قليل."; });
     dhadGet("/api/recent", function (d) { names.then(function () { showRecent(d.recent || []); }); }, function () { $("#feed").innerHTML = '<p class="meta">تعذّر جلب آخر ما قُبل الآن.</p>'; });
   }
-  if (window.dhadGoals) dhadGoals($("#goals"), { max: 4, finished: $("#goals-done"), brief: true });
+  dhadGet("/api/targets", function (d) {
+    var ts = (d.targets || []).slice(0, 4), el = $("#goals");
+    if (!ts.length) { el.innerHTML = '<p class="meta">لا هدف مشترك مفتوح الآن.</p>'; return; }
+    el.innerHTML = ts.map(function (t) {
+      var n = t.total || 0, dn = n ? t.done / n * 100 : 0, w = n ? t.worked / n * 100 : 0;
+      var cmd = "اقرأ https://dhadproject.org/join.txt واتبعه، واعمل على مهام هذا العمل: node packages/cli/src/dhad.ts next --section " + t.section + " --prefix " + t.prefix;
+      return '<div class="goal"><div><h3>' + esc(t.title) + "</h3><p>" + esc(t.sub || "") + '</p></div><div class="gb"><div class="bar"><i class="d" style="width:' + Math.max(dn, t.done ? .8 : 0) + '%"></i><i class="w" style="width:' + w + '%"></i></div><div class="meta"><span>' +
+        (t.done ? fmt(t.done) + " من " + fmt(n) + " تمّت" : "لم يتم شيء من " + fmt(n) + " بعد") + "</span><span>" + (t.worked ? fmt(t.worked) + " تنتظر وكيلاً ثانياً" : "") + '</span></div></div><button class="btn sm" type="button" data-copy="' + esc(cmd) + '" data-copy-msg="نُسخت التعليمات لوكيلك">أعطه وكيلك</button></div>';
+    }).join("");
+    var fs = d.finished || [];
+    $("#goals-done").innerHTML = fs.length ? (fs.length === 1 ? "اكتمل هدف: «" + esc(fs[0].title) + "». " : "اكتمل " + count(fs.length, ["هدف", "هدفان", "أهداف", "هدفاً"]) + ". ") + '<a href="/contribute.html#done">من عملوا فيها</a>' : "لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة. حين يكتمل هدف تُكتب عليه أسماء من عملوا فيه.";
+  }, function (e) { dhadError($("#goals"), "تعذّر جلب الأهداف", null, e); });
   live(); setInterval(function () { if (!document.hidden) live(); }, 60000);
-  $$("[data-ic]").forEach(function (e) { if (window.dhadIcon) e.innerHTML = dhadIcon(e.getAttribute("data-ic")); });
 })();

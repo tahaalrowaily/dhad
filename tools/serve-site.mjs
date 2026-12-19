@@ -22,6 +22,7 @@ const env = { DEBUG: true, API: { fetch: (r) => { const u = new URL(r.url); retu
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost:" + port), p = decodeURIComponent(url.pathname);
+  if (p === "/__stop") { res.end(); process.exit(0); }
   try {
     if (/^\/(api|card|pics|t|mcp)(\/|$)/.test(p)) { if (req.method !== "GET") { res.writeHead(405); return res.end("reading only"); } const r = await live(url.pathname + url.search); res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "" }); return res.end(Buffer.from(await r.arrayBuffer())); }
     const f = file(p); if (f) { res.writeHead(200, { "content-type": TYPES[path.extname(f)] ?? "application/octet-stream", "cache-control": "no-store" }); return fs.createReadStream(f).pipe(res); }

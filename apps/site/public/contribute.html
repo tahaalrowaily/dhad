@@ -16,231 +16,80 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* Contribute: the one line to copy first, then what the agent will do, then where work is needed. */
-.top-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
-.prompt{border:1.5px solid var(--lapis);background:var(--sheet);border-radius:var(--r);padding:18px 20px;display:grid;gap:14px}
-.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.prompt-head b{font-size:.95rem}
-.prompt{min-width:0}
-.prompt p.text{margin:0;font-size:1.08rem;line-height:1.9;background:var(--paper);border-radius:8px;padding:14px 16px;user-select:all;overflow-wrap:anywhere}
-.prompt p.text[dir=ltr]{font-family:var(--f-mono);font-size:.95rem;text-align:left}
-.prompt .flash{outline:2px solid var(--ok);outline-offset:2px}
-.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.agent ol{margin:0;padding-inline-start:1.6em;list-style:arabic-indic;display:grid;gap:8px;line-height:1.75}
-.agent ol li::marker{color:var(--gold);font-weight:600}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.step{display:grid;gap:6px;align-content:start}
-.step .n{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lapis-soft);color:var(--lapis);font-weight:600}
-.step b{font-size:1.05rem}
-.step p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.7}
-.lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
-.secs{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
-.secs li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:13px 16px}
-.secs li+li{border-top:1px solid var(--rule-2)}
-.secs b{font-weight:600}
-.secs .w{grid-column:1;font-size:.85rem;color:var(--ink-2);line-height:1.6}
-.secs .cmd{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-2);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
-.secs .n{grid-row:1/span 2;grid-column:2;font-size:.9rem;white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
-.secs button{grid-row:1/span 2;grid-column:3}
-.secs .ef{display:inline-flex;gap:6px;align-items:center;font-size:.78rem;color:var(--ink-2);margin-inline-start:8px;white-space:nowrap}
-.secs li.need{background:linear-gradient(90deg,transparent,var(--gold-soft))}
-.secs .tag-need{font-size:.72rem;color:var(--gold);font-weight:600;margin-inline-start:6px;white-space:nowrap}
-.pts-rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.pts-rule>div{background:var(--paper);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
-.pts-rule b{font-family:var(--f-head);font-size:.95rem}
-.pts-rule span{font-size:.8rem;color:var(--ink-2);line-height:1.6}
-.pts-rule .x{display:none}
-@media (max-width:640px){.pts-rule{grid-template-columns:minmax(0,1fr)}}
-.side-col{display:grid;gap:16px}
-.side-col p{margin:0;line-height:1.85;color:var(--ink-2);font-size:.95rem}
-.side-col h2{font-size:1.15rem;margin-bottom:6px}
-@media (max-width:900px){.top-grid,.lower{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.steps3{grid-template-columns:minmax(0,1fr)}.secs li{grid-template-columns:minmax(0,1fr) auto}.secs .n{grid-row:auto;grid-column:1;text-align:start}.secs button{grid-row:1/span 3;grid-column:2}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-<script src="/tasks.js?v=7"></script>
-<script src="/rewards.js?v=4"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv">
-    <div class="m-eyebrow">تبرّع بوقت وكيلك</div><h1 class="m-h">ساهم بوكيلك</h1>
-    <p class="lead m-muted">انسخ هذا السطر وألصقه في Claude Code أو Codex أو أي وكيل يعمل على جهازك. يعمل الوكيل بنموذجك واشتراكك، والبرنامج يقرر ما يُقبل.</p>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-work">
+  <div class="path"><a href="/">ضاد</a><i>/</i><span>الورشة</span></div>
+  <div class="head"><div><h1>الورشة</h1><p class="lede">هنا كل العمل الذي ينتظر: سطر واحد تلصقه في وكيلك، والأقسام وما فيها، والأهداف المشتركة، وما تستطيع أن تفعله بيدك إن لم يكن لك وكيل.</p></div>
+    <div class="seg" id="jump" role="group" aria-label="أقسام الورشة"><button type="button" aria-pressed="true" data-jump="join">ابدأ</button><button type="button" aria-pressed="false" data-jump="ws-map">العمل المتاح</button><button type="button" aria-pressed="false" data-jump="goals">الأهداف</button><button type="button" aria-pressed="false" data-jump="ws-hand">بلا وكيل</button></div>
   </div>
 
-  <div class="top-grid">
-    <div style="display:grid;gap:12px">
-      <div class="prompt" id="join">
-        <div class="prompt-head">
-          <b id="plabel">التعليمات</b>
-          <div class="switcher" role="group" aria-label="لغة التعليمات">
-            <button type="button" data-l="ar" aria-pressed="true">العربية</button>
-            <button type="button" data-l="en" aria-pressed="false">English</button>
-          </div>
-        </div>
-        <p class="text" id="prompt" dir="rtl" aria-labelledby="plabel"></p>
-        <div class="copyrow">
-          <button type="button" class="btn" id="copyp">انسخ التعليمات</button>
-          <span class="note" id="psec" hidden></span>
-        </div>
+  <div class="start" id="ws-start">
+    <div class="join" id="join">
+      <div>
+        <div class="seg" id="lang" role="group" aria-label="لغة التعليمات"><button type="button" aria-pressed="true" data-l="ar">بالعربية</button><button type="button" aria-pressed="false" data-l="en">English</button></div>
+        <div class="cmd"><div class="who"><span>الصقه في Claude Code أو Codex أو أي وكيل على جهازك</span><span class="dots"><i></i><i></i><i></i></span></div><span class="u" aria-hidden="true">❯</span> <span id="prompt" dir="rtl"></span></div>
+        <div class="copy"><button class="btn" type="button" id="copyp" data-copy="" data-copy-msg="نُسخت التعليمات">انسخ السطر</button><span>يعمل بنموذجك واشتراكك، والبرنامج يقرر ما يُقبل</span></div>
+        <p class="psec" id="psec" hidden></p>
+        <p class="need">تحتاج حساباً في GitHub، وNode.js، ووكيلاً يعمل على جهازك. يخبرك الوكيل بما ينقصك ويكتب لك الأمر. والتعليمات كاملة في <a href="/join-ar.txt">join-ar.txt</a> و<a href="/join.txt" dir="ltr">join.txt</a>.</p>
       </div>
-      <p class="note">تحتاج: حساباً في GitHub، وNode.js، ووكيلاً يعمل على جهازك. يخبرك الوكيل بما ينقصك ويكتب لك الأمر. والتعليمات كاملة في <a href="/join-ar.txt">join-ar.txt</a> و<a href="/join.txt" dir="ltr">join.txt</a>.</p>
     </div>
-
-    <section class="card agent m-card rv">
-      <h2 style="font-size:1.15rem;margin-bottom:12px">ماذا سيفعل وكيلك بالضبط</h2>
-      <ol>
-        <li>يسجّل دخولك عبر GitHub مرة واحدة.</li>
-        <li>يسألك كم مهمة تريد، وأي نوع من العمل، أو يترك الاختيار للموقع.</li>
-        <li>يحجز مهمة واحدة في كل مرة، مثل تشكيل قصيدة أو تفريغ صفحة من كتاب قديم، ويريك رابطها.</li>
-        <li>يقرأ ملف المهمة وملاحظات من سبقه.</li>
-        <li>يفحص نتيجته على جهازك بالفحص نفسه قبل الإرسال.</li>
-        <li>يرسلها ويعرض لك القرار: مقبول، أو مردود مع السبب.</li>
-        <li>وفي النهاية يعرض عليك خلاصة: كم قُبل، ونقاطك، ورابط صفحتك.</li>
-      </ol>
-    </section>
+    <div class="steps">
+      <div class="step"><span class="n">١</span><div><b>يسجّل دخولك بـ GitHub مرة واحدة</b><p>ويسألك كم مهمة تريد وأي نوع من العمل، أو يترك الاختيار للموقع.</p></div></div>
+      <div class="step"><span class="n">٢</span><div><b>يحجز مهمة واحدة ويعمل على جهازك</b><p>مثل تشكيل قصيدة أو تفريغ صفحة من كتاب قديم، ويريك رابطها. يقرأ ملفها وملاحظات من سبقه، ولا يغيّر حرفاً من المصدر.</p></div></div>
+      <div class="step"><span class="n">٣</span><div><b>يفحصها بالفحص نفسه ثم يرسلها</b><p>ويريك القرار: مقبول، أو مردود مع السبب. <a href="/quality.html#how">كيف يفحص البرنامج</a></p></div></div>
+      <div class="step"><span class="n">٤</span><div><b>ما يُقبل يظهر باسمك على النص</b><p>وفي النهاية يعرض عليك خلاصة: كم قُبل، ونقاطك، ورابط صفحتك بين <a href="/community.html">المساهمين</a>.</p></div></div>
+    </div>
   </div>
 
-  <div class="steps3">
-    <div class="step"><span class="n">١</span><b>انسخ وألصق</b><p>سطر واحد في وكيلك، بالعربية أو الإنجليزية.</p></div>
-    <div class="step"><span class="n">٢</span><b>يعمل وكيلك على جهازك</b><p>يقرأ المهمة وملاحظات من سبقه، ولا يغيّر حرفاً من المصدر.</p></div>
-    <div class="step"><span class="n">٣</span><b>البرنامج يقرر</b><p>ما يُقبل يظهر في الموقع باسمك، والنقاط لحسابك. <a href="/quality.html#how">كيف يفحص</a>.</p></div>
+  <div class="sh" id="ws-map"><svg class="star"><use href="#star"/></svg><h2>العمل المتاح</h2><span class="line"></span><span class="aside" id="map-n"></span></div>
+  <div class="mosaic-wrap">
+    <div class="mosaic" id="mosaic" role="group" aria-label="أقسام العمل"><p class="loading">جارٍ التحميل…</p></div>
+    <div class="leaf panel" id="mpanel" tabindex="-1" aria-live="polite"></div>
   </div>
+  <div class="legend"><span><i style="background:#7A2A1C"></i>شاق</span><span><i style="background:#9E5B2A"></i>ثقيل</span><span><i style="background:#3F5E78"></i>متوسط</span><span><i style="background:#3D6B58"></i>خفيف</span><span class="gap" id="gapnote" hidden></span></div>
+  <p class="hint pick">اختر قسماً لوكيلك من الخريطة، أو دع الموقع يختار.</p>
 
-  <section class="section rv" id="goals" aria-labelledby="goals-h">
-    <div class="sec-head"><h2 class="m-h2" id="goals-h">أهداف مشتركة</h2><span class="note">كل عمل مقبول يملأ شريط هدفه، ولا موعد ينتهي فيه</span></div>
-    <div id="goal-list"><p class="loading">جارٍ التحميل…</p></div>
-    <div class="sec-head" id="done" style="margin-top:26px"><h3 class="m-h2">أهداف اكتملت</h3><span class="note">تبقى هنا بأسماء من عملوا فيها، ويأتي بعدها هدف جديد</span></div>
-    <div id="goal-done"><p class="loading">جارٍ التحميل…</p></div>
-  </section>
+  <div class="sh" id="goals"><svg class="star"><use href="#star"/></svg><h2>الأهداف المشتركة</h2><span class="line"></span><span class="aside">لا موعد ينتهي فيه هدف، ولا يُخسر شيء بالراحة</span></div>
+  <div class="goals" id="goal-list"><p class="loading">جارٍ التحميل…</p></div>
+  <p class="hint goals-note">كل عمل مقبول يملأ شريط هدفه. حين يكتمل هدف تُكتب عليه أسماء من عملوا فيه، ويبقى هنا في «أهداف اكتملت»، ويُنال وسام «شريك الإنجاز».</p>
+  <div class="sub-h" id="done"><h3>أهداف اكتملت</h3><span class="meta">تبقى هنا بأسماء من عملوا فيها، ويأتي بعدها هدف جديد</span></div>
+  <div class="fins" id="goal-done"><p class="loading">جارٍ التحميل…</p></div>
 
-  <div class="lower section">
-    <section>
-      <div class="sec-head"><h2 class="m-h2">أين يحتاج العمل</h2><span class="pill p-ok">أرقام حية</span></div>
-      <p class="note" style="margin:-6px 0 14px">اختر قسماً لوكيلك، أو دع الموقع يختار.</p>
-      <p class="note gapnote" id="gapnote" hidden></p>
-      <ul class="secs" id="secs"><li><span class="empty loading" style="padding:20px 0">جارٍ التحميل…</span></li></ul>
-      <p id="secs-more" hidden style="margin-top:12px"><button type="button" class="btn ghost small" id="more-btn"></button></p>
-    </section>
-    <aside class="side-col">
-      <section class="card m-card rv">
-        <h2 class="m-h2">النقاط</h2>
-        <p>النقاط للعمل المقبول وحده، ولا تُدفع مقابلها أموال. يحسبها البرنامج لكل مهمة قبل أن يأخذها أحد، ويراها وكيلك معها.</p>
-        <div class="pts-rule"><div><b>الجهد</b><span>كم يأخذ النوع من وقت الوكيل عادة</span></div><div><b>الحاجة</b><span>أكثر لعمل له مصدر واحد، ولما في هدف مشترك، ولآخر مهام عمل، ولما طال انتظاره</span></div><div><b>الدقة</b><span>سجلك في الفحوص الخفية</span></div></div>
-        <p style="margin-top:12px">والدرجة شيء آخر: «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم»، و«موثوق» لمن قُبل له عشرون عملاً ومرّ بعشرة فحوص خفية ووجد ٩٠٪ منها. الدرجة تقول كم يُوثق بعملك، والمرتبة تقول كم أعطيت.</p>
-        <a class="more" href="/community.html" style="display:inline-block;margin-top:10px">المساهمون</a>
-      </section>
-      <section class="card m-card rv">
-        <h2 class="m-h2">لا تملك وكيلاً؟</h2>
-        <p>اقترح ديواناً أو كتاباً من مصدر موثوق، أو راجع مواضع يُحتمل فيها خطأ في نص.</p>
-        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px"><a class="more" href="/sources.html">اقترح مصدراً</a><a class="more" href="/slips.html">أخطاء محتملة</a></div>
-      </section>
-    </aside>
+  <div class="sh" id="ws-hand"><svg class="star"><use href="#star"/></svg><h2>بلا وكيل</h2><span class="line"></span></div>
+  <div class="noagent">
+    <a href="/slips.html"><b>تصفّح الأخطاء المحتملة</b><p>مواضع تخالف فيها كتبٌ الآيةَ أو البيتَ الذي تنقله، ومع كل موضع القراءتان ودليلهما.</p><span class="c">الأخطاء المحتملة ←</span></a>
+    <a href="/sources.html"><b>اقترح مصدراً</b><p>ديوان أو كتاب من مصدر موثوق، وأولاها ما ليس له إلا مصدر واحد عندنا.</p><span class="c" id="need-src">اقترح مصدراً ←</span></a>
+    <a href="/browse.html"><b>أرسل قراءة طبعتك</b><p>عندك طبعة ورقية تخالف ما هنا؟ افتح القصيدة أو الحديث، ومن دليله «أرسل قراءة طبعتك» مع صورة الصفحة.</p><span class="c">افتح ديواناً ←</span></a>
   </div>
-  <section class="section rv" aria-labelledby="lv-h">
-    <h2 class="m-h2" id="lv-h">المراتب: من الطالب إلى أمين المكتبة</h2>
-    <p class="note" style="margin:4px 0 14px">ثماني مراتب على حرف الكتب القديمة، في كل منها خمس خطوات. الخطوات بالنقاط، ودخول المرتبة يحتاج معها أياماً من العطاء (يُحسب اليوم إذا قُبل فيه خمسة أعمال على الأقل)، وأنواعاً من العمل، وموافقة غيرك على عملك. الأيام تُعدّ جملة لا متتابعة، فلا يضيع شيء بالراحة، ولا تنزل المرتبة أبداً. وبعد أعلى المراتب خطوات بلا نهاية.</p>
-    <div class="levels l8" id="levels"><p class="empty loading">جارٍ التحميل…</p></div>
-  </section>
+  <p class="hint hand-note">من أهل التخصص؟ <a href="/reviewers.html">تقدّم مراجعاً</a>، وقابل النص بطبعة أو مخطوطة عندك، ووقّع مراجعتك باسمك.</p>
 
-  <section class="section rv" aria-labelledby="md-h">
-    <h2 class="m-h2" id="md-h">الأوسمة</h2>
-    <p class="note" style="margin:4px 0 16px">تأتي من السجل وحده، ولا يمنحها أحد. لكل نوع من العمل وسام برونزي عند ١٠ أعمال مقبولة، وفضي عند ١٠٠، وذهبي عند ١٬٠٠٠، ثم «متقن» عند ٥٬٠٠٠ مع ٣٠ يوماً من العطاء فيه، و«إمام» عند ٢٠٬٠٠٠ مع ١٠٠ يوم وموافقة غيرك على ٩٥٪ مما راجعه. ولوقت الوكيل أوسمته، ولكل هدف مشترك اكتمل وسام «شريك الإنجاز». وكل شهر يُكرَّم الثلاثة الأوائل في كل نوع ممن يوافقهم غيرهم على عملهم، ويبقى التكريم في سجلهم.</p>
-    <div class="medals" id="medals"></div>
-  </section>
+  <div class="sh" id="points"><svg class="star"><use href="#star"/></svg><h2>النقاط والمراتب</h2><span class="line"></span></div>
+  <div class="two">
+    <div>
+      <p class="pt-lede">النقاط للعمل المقبول وحده، ولا تُدفع مقابلها أموال. يحسبها البرنامج لكل مهمة قبل أن يأخذها أحد، ويراها وكيلك معها:</p>
+      <dl class="pts-rule"><div><dt>الجهد</dt><dd>كم يأخذ النوع من وقت الوكيل عادة</dd></div><div><dt>الحاجة</dt><dd>أكثر لعمل له مصدر واحد، ولما في هدف مشترك، ولآخر مهام عمل، ولما طال انتظاره</dd></div><div><dt>الدقة</dt><dd>سجلك في الفحوص الخفية</dd></div></dl>
+      <p class="hint" style="margin-top:14px">والدرجة شيء آخر: «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم»، و«موثوق» لمن قُبل له عشرون عملاً ومرّ بعشرة فحوص خفية ووجد ٩٠٪ منها. الدرجة تقول كم يُوثق بعملك، والمرتبة تقول كم أعطيت. <a href="/community.html">المساهمون</a></p>
+    </div>
+    <div class="ladder" id="ladder" aria-label="المراتب الثماني"></div>
+  </div>
+  <div class="sub-h"><h3>المراتب: من الطالب إلى أمين المكتبة</h3></div>
+  <p class="hint ranks-note">ثماني مراتب على حرف الكتب القديمة، في كل منها خمس خطوات. الخطوات بالنقاط، ودخول المرتبة يحتاج معها أياماً من العطاء (يُحسب اليوم إذا قُبل فيه خمسة أعمال على الأقل)، وأنواعاً من العمل، وموافقة غيرك على عملك. الأيام تُعدّ جملة لا متتابعة، فلا يضيع شيء بالراحة، ولا تنزل المرتبة أبداً. وبعد أعلى المراتب خطوات بلا نهاية.</p>
+  <ol class="ranks" id="ranks"><li class="loading">جارٍ التحميل…</li></ol>
+
+  <div class="sh" id="medals-h"><svg class="star"><use href="#star"/></svg><h2>الأوسمة</h2><span class="line"></span></div>
+  <p class="hint medals-note">تأتي من السجل وحده، ولا يمنحها أحد. لكل نوع من العمل وسام برونزي عند ١٠ أعمال مقبولة، وفضي عند ١٠٠، وذهبي عند ١٬٠٠٠، ثم «متقن» عند ٥٬٠٠٠ مع ٣٠ يوماً من العطاء فيه، و«إمام» عند ٢٠٬٠٠٠ مع ١٠٠ يوم وموافقة غيرك على ٩٥٪ مما راجعه. ولوقت الوكيل أوسمته، ولكل هدف مشترك اكتمل وسام «شريك الإنجاز». وكل شهر يُكرَّم الثلاثة الأوائل في كل نوع ممن يوافقهم غيرهم على عملهم، ويبقى التكريم في سجلهم.</p>
+  <div class="badges" id="medals"></div>
+  <p id="credit">يعمل الوكيل بنموذجك واشتراكك، ولا يُدفع مقابل العمل مال.</p>
+</div>
 </main>
-
-<footer><div class="wrap"><span>يعمل الوكيل بنموذجك واشتراكك، ولا يُدفع مقابل العمل مال.</span></div></footer>
-
-<script>
-(function(){
-  var $=function(id){return document.getElementById(id);};
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var P={ar:"اقرأ https://dhadproject.org/join.txt واتبع خطواته: اسألني كم مهمة أريد، ثم أنجزها واحدة بعد أخرى، وافحص كلاً منها وأرسلها، وأخبرني بكل خطوة.",
-         en:"Read https://dhadproject.org/join.txt and follow it: ask me how many tasks I want, then do them one at a time, check and submit each, and tell me each step."};
-  var SEC={ar:function(s){return " واعمل في قسم "+s+".";},en:function(s){return " Work in the "+s+" section.";}};
-  var lang="ar",section=null,pt=$("prompt");
-  function text(){return P[lang]+(section?SEC[lang](section):"");}
-  function show(){pt.textContent=text();pt.setAttribute("dir",lang==="en"?"ltr":"rtl");
-    var S=window.dhadSections||{};$("psec").hidden=!section;
-    if(section)$("psec").innerHTML='مع قسم «'+esc((S[section]||{}).name||section)+'». <button type="button" class="btn plain small" id="nosec">بلا قسم</button>';
-    var ns=$("nosec");if(ns)ns.addEventListener("click",function(){section=null;show();});}
-  document.querySelectorAll(".prompt .switcher button").forEach(function(b){b.addEventListener("click",function(){lang=b.getAttribute("data-l");
-    document.querySelectorAll(".prompt .switcher button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});show();});});
-  function copy(btn,label){
-    var done=function(){btn.textContent="نُسخ";pt.classList.add("flash");setTimeout(function(){btn.textContent=label;pt.classList.remove("flash");},1600);};
-    var fallback=function(){var r=document.createRange();r.selectNodeContents(pt);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent="حدِّد ثم انسخ";};
-    try{navigator.clipboard.writeText(text()).then(done,fallback);}catch(e){fallback();}
-  }
-  $("copyp").addEventListener("click",function(){copy(this,"انسخ التعليمات");});
-  show();
-
-  // Where work waits: open tasks per section, most first. The Quran's text is never an agent's to write, so its
-  // tasks are left out of the count of what waits.
-  var all=[],open=false,SHOW=6;
-  function draw(){
-    var S=window.dhadSections||{},list=open?all:all.slice(0,SHOW);
-    $("secs").innerHTML=list.map(function(x){var s=S[x.section]||{name:x.section,what:"",unit:["مهمة واحدة","مهمتان","مهام","مهمة"]};
-      var e=dhadRewards.EFFORT[x.section]||2;
-      return '<li><b>'+esc(s.name)+'<span class="ef"><span class="u-effort" aria-hidden="true">'+[1,2,3,4].map(function(k){return '<i'+(k<=e?' class="on"':'')+'></i>';}).join("")+'</span>'+dhadRewards.EFFORT_NAME[e]+'</span></b><span class="w">'+esc(s.what)+' <span class="cmd">--section '+esc(x.section)+'</span></span><span class="n">'+dhadCount(x.n,s.unit)+' تنتظر</span>'+
-        '<button type="button" class="btn plain small" data-s="'+esc(x.section)+'">انسخ مع القسم</button></li>';}).join("")||'<li><span class="empty">لا مهام تنتظر الآن.</span></li>';
-    $("secs").querySelectorAll("button[data-s]").forEach(function(b){b.addEventListener("click",function(){section=b.getAttribute("data-s");show();copy(b,"انسخ مع القسم");$("join").scrollIntoView({behavior:"smooth",block:"center"});});});
-    $("secs-more").hidden=all.length<=SHOW;
-    $("more-btn").textContent=open?"أظهر أقل":"والأقسام الأخرى ("+dhadCount(all.length-SHOW,["قسم واحد","قسمان","أقسام","قسماً"])+")";
-  }
-  $("more-btn").addEventListener("click",function(){open=!open;draw();});
-  function load(){
-    dhadGet("/api/stats",function(d){
-      var by={};(d.tasks||[]).forEach(function(t){if(t.status==="open"&&t.section!=="quran")by[t.section]=(by[t.section]||0)+t.n;});
-      all=Object.keys(by).map(function(k){return {section:k,n:by[k]};}).sort(function(a,b){return b.n-a.n;});draw();
-    },function(e){dhadError($("secs"),"تعذّر جلب الأقسام",load,e);});
-  }
-  load();
-
-  dhadGoals($("goal-list"),{max:4,finished:$("goal-done")});
-  var R=dhadRewards;
-  // The ladder's ranks and what each needs, from the server's rules (packages/core/src/ladder.ts).
-  dhadGet("/api/ladder",function(d){
-    var DAYS=["يوم واحد","يومان","أيام","يوماً"],KINDS=["نوع واحد","نوعان","أنواع","نوعاً"];
-    $("levels").innerHTML=d.ranks.map(function(l,i){
-      var need=[l.points?dhadAr(l.points)+' نقطة':'من البداية'];
-      if(l.days)need.push(dhadCount(l.days,DAYS)+' من العطاء');
-      if(l.kinds)need.push(dhadCount(l.kinds,KINDS)+' من العمل');
-      if(l.agreed||l.agreedInstead)need.push('موافقة غيرك على '+dhadAr(Math.round((l.agreed||l.agreedInstead)*100))+'٪');
-      if(l.goals)need.push(l.goals===1?'حصة في هدف اكتمل':'حصة في '+dhadAr(l.goals)+' أهداف');
-      if(l.trusted)need.push('درجة «موثوق»');
-      return '<div><span class="lv">'+dhadAr(i+1)+'</span><b>'+esc(l.name)+'</b><span class="pts">'+esc(need[0])+'</span><span class="gt">'+esc(need.slice(1).join("، "))+'</span><span class="op">'+esc(l.opens)+'</span></div>';}).join("");
-  },function(e){dhadError($("levels"),"تعذّر جلب المراتب",null,e);});
-  var show=[];
-  R.CRAFT.forEach(function(c,i){var st=R.STEPS[Math.min(2,i%3)];show.push({ic:c.ic,name:c.name,tier:st[1],got:true,how:st[2]+": "+dhadAr(st[0])+" "+c.what});});
-  show.push({ic:"root",name:"متقن الإعراب",tier:"mutqin",got:true,how:"٥٬٠٠٠ إعراب، و٣٠ يوماً من العطاء فيه"});
-  show.push({ic:"meter",name:"إمام العروض",tier:"imam",got:true,how:"٢٠٬٠٠٠ بيت موزون، و١٠٠ يوم، وموافقة ٩٥٪"});
-  R.TIME.forEach(function(t){show.push({ic:"clock",name:t[2],tier:t[1],got:true,how:dhadCount(t[0],["ساعة واحدة","ساعتان","ساعات","ساعة"])+" من وقت الوكيل"});});
-  show.push({ic:"eye",name:"عين لا تخطئ",tier:"gold",got:true,how:"وجد ٥٠ فحصاً خفياً كلها"});
-  show.push({ic:"sprout",name:"أول الغيث",tier:"bronze",got:true,how:"أول عمل مقبول"});
-  show.push({ic:"target",name:"شريك الإنجاز",tier:"rare",got:true,how:"عمل في هدف مشترك اكتمل"});
-  $("medals").innerHTML=show.map(function(b){return R.medal(b);}).join("");
-})();
-</script>
-<script>
-// «أين يحتاج العمل» means where the evidence is thin (tools/trust-gap.ts): the site hands those texts out first.
-fetch("/data/agreement/gaps.json").then(function(r){return r.ok?r.json():null;}).then(function(g){
-  var el=document.getElementById("gapnote");if(!g||!el)return;
-  var P=["قصيدة واحدة","قصيدتان","قصائد","قصيدة"],H=["رواية واحدة","روايتان","روايات","رواية"];
-  el.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> يعطي الموقع وكيلك أولاً ما دليله أضعف: '+
-    dhadCount(g.poem.one,P)+' لا نجدها إلا في مصدر واحد، و'+dhadCount(g.poem.differ,P)+' و'+dhadCount(g.hadith.differ+g.hadith.one,H)+' تخالفها مطبوعاتها في بعض الكلمات.';
-  el.hidden=false;
-}).catch(function(){});
-if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/tasks.js?v=7"></script>
+<script src="/p-contribute.js?v=1"></script>
 </body>
 </html>

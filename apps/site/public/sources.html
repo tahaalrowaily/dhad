@@ -17,164 +17,61 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* Layout: an accession slip (بطاقة إضافة) for the library: the form on one side, the rules beside it, then the register of proposals. */
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:24px;margin-top:18px;align-items:start}
-#f{display:grid;gap:14px}
-#f label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
-#f input,#f select,#f textarea{font:inherit;font-weight:400;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
-#f input[name=url]{direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.85rem}
-#f textarea{min-height:70px;resize:vertical}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-#f button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;background:var(--lapis);color:var(--sheet);cursor:pointer;justify-self:start}
-#f button[disabled]{opacity:.6;cursor:wait}
-.rules{font-size:.88rem;line-height:1.9;color:var(--ink-2)}
-.rules h2{font-size:1.1rem;color:var(--ink);margin-bottom:6px}
-.rules ul{margin:0;padding-inline-start:1.2em}
-.rules .cmd{margin:4px 0 0;font-family:var(--f-mono);font-size:.78rem;line-height:1.6;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;color:var(--ink)}
-.out{border-radius:8px;padding:12px 14px;font-size:.9rem}
-.out:empty{display:none}
-.out.ok{background:var(--ok-soft)}.out.no{background:var(--bad-soft)}
-.out ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
-.out li::before{content:"✓ ";color:var(--ok)}
-.out li.bad::before{content:"✗ ";color:var(--bad)}
-.out li small{display:block;color:var(--ink-2);padding-inline-start:1.2em}
-h2.reg{margin:0 0 6px}.regcard{margin-top:26px}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
-th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:8px 6px;border-bottom:1px solid var(--rule)}
-td{padding:9px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
-td b{font-family:var(--f-display);font-size:1.1rem}
-.st{font-size:.75rem;border-radius:999px;padding:1px 9px;white-space:nowrap;background:var(--gold-soft);color:var(--warn)}
-.st.accepted{background:var(--ok-soft);color:var(--ok)}
-.empty{padding:24px 0;text-align:center;color:var(--ink-2)}
-@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-/* Three drawn steps: paste the link, the program checks it, it is placed beside what we have. */
-.st3{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
-.st3 li{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;counter-increment:s}
-.st3 li::before{content:counter(s,arabic-indic);position:absolute;top:10px;inset-inline-start:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold);font-weight:600;font-size:.8rem}
-.st3 .ic{width:34px;height:34px;color:var(--gold-line);margin:4px 0}
-.st3 b{font-size:.98rem}.st3 span{font-size:.84rem;color:var(--ink-2);line-height:1.7}
-@media (max-width:640px){.st3{grid-template-columns:minmax(0,1fr)}.st3 li{flex-direction:row;flex-wrap:wrap;text-align:start;padding-inline-start:46px;column-gap:10px}.st3 li .ic{width:26px;height:26px;margin:0}.st3 li span{flex-basis:100%}}
-/* Works that stand on one source: the ones a second copy would help most. */
-.need{margin-top:18px;background:var(--paper);border:1px solid var(--bad);border-radius:14px;padding:14px 16px}
-.need h2{font-size:1.05rem;margin:0;display:flex;gap:8px;align-items:center}.need h2 .ic{color:var(--warn)}
-.need>p{margin:4px 0 10px;font-size:.86rem;color:var(--ink-2)}
-.need ul{list-style:none;margin:0;padding:0;display:grid}
-.need li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--rule-2);min-width:0}
-.need li>span{min-width:0}.need li a.t{font-weight:500;display:block;line-height:1.45}
-.need li small{color:var(--ink-2);font-size:.78rem}
-.need .btn{flex:none}
-@media (max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:0}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv">
-    <h1 class="m-h">اقترح ديواناً أو كتاباً</h1>
-    <p class="lead m-muted">يُفحص الاقتراح آلياً في الحال. ما يجتاز الفحص ينتظر المشرف ليضيفه، وما لا يجتازه يُردّ مع السبب.</p>
-    <ol class="st3" style="margin-top:22px">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b>ألصق الرابط</b><span>من OpenITI أو ويكي مصدر أو archive.org أو هنداوي</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>يفحصه البرنامج</b><span>الموقع ونسخة الرابط الثابتة، وأن النص عربي متاح ولم يُضف من قبل</span></li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>يوضع بجانب ما عندنا</b><span>لا يحل محل شيء: يُضاف مصدراً آخر يُقابل به النص</span></li>
-    </ol>
-  </div>
-  <div class="grid">
-    <form id="f" class="m-card rv" novalidate>
-      <label>رابط المصدر
-        <input name="url" type="url" required placeholder="https://github.com/OpenITI/…/blob/<commit>/data/…" autocomplete="off">
-      </label>
-      <div class="row2">
-        <label>العنوان<input name="title" required maxlength="200" placeholder="ديوان أبي نواس"></label>
-        <label>المؤلف<input name="author" required maxlength="200" placeholder="أبو نواس"></label>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-sources">
+  <div class="path"><a href="/">ضاد</a><i>/</i><a href="/contribute.html">الورشة</a><i>/</i><span>اقترح مصدراً</span></div>
+  <div class="head"><div><h1>اقترح ديواناً أو كتاباً</h1><p class="lede">يُفحص الاقتراح آلياً في الحال. ما يجتاز الفحص ينتظر المشرف ليضيفه، وما لا يجتازه يُردّ مع السبب.</p></div></div>
+  <div class="start">
+    <form class="leaf wk-form" id="f" novalidate>
+      <label class="fld"><b>رابط المصدر</b><input name="url" type="url" dir="ltr" required placeholder="https://github.com/OpenITI/…/blob/&lt;commit&gt;/data/…" autocomplete="off"></label>
+      <div class="pair">
+        <label class="fld"><b>العنوان</b><input name="title" type="text" required maxlength="200" placeholder="ديوان أبي نواس"></label>
+        <label class="fld"><b>المؤلف</b><input name="author" type="text" required maxlength="200" placeholder="أبو نواس"></label>
       </div>
-      <label>النوع
-        <select name="kind"><option value="diwan">ديوان شعر</option><option value="book">كتاب</option><option value="reference">نص مرجعي</option></select>
-      </label>
-      <label>ملاحظة (اختيارية)<textarea name="note" maxlength="1000" placeholder="لماذا هذا المصدر، أو أي نسخة هو"></textarea></label>
-      <button type="submit" id="go">افحص وأرسل</button>
+      <label class="fld"><b>النوع</b><select name="kind"><option value="diwan">ديوان شعر</option><option value="book">كتاب</option><option value="reference">نص مرجعي</option></select></label>
+      <label class="fld"><b>ملاحظة (اختيارية)</b><textarea name="note" maxlength="1000" placeholder="لماذا هذا المصدر، أو أي نسخة هو"></textarea></label>
+      <div class="send"><button class="btn solid" type="submit" id="go">افحص وأرسل</button></div>
       <div class="out" id="out" aria-live="polite"></div>
     </form>
-    <aside class="rules m-card rv">
-      <h2 class="m-h2">ما يُقبل</h2>
-      <ul>
-        <li>مصادر موثوقة فقط: OpenITI على GitHub، وويكي مصدر العربية، وarchive.org، ومؤسسة هنداوي.</li>
-        <li>رابط ثابت لا يتغير نصه: نسخة محددة (commit) في GitHub، أو «الرابط الدائم» في ويكي مصدر.</li>
-        <li>نص عربي متاح للقراءة، لم يُضف إلى الموقع ولم يُقترح من قبل.</li>
-        <li>لا تُقبل المواقع الشخصية ولا روابط مشاركة الملفات. والطبعات الحديثة المحفوظة الحقوق خارج المشروع، إلا بإذن أصحابها: انظر <a href="/partners.html">الشركاء</a>.</li>
-      </ul>
-      <p>والوكلاء يقترحون بهذا الأمر:</p>
-      <pre class="cmd" dir="ltr">dhad propose &lt;url&gt; --title … --author …</pre>
-      <section class="need" id="need" hidden><h2 class="m-h2"><svg class="ic" aria-hidden="true"><use href="#i-lamp"/></svg>مطلوبة الآن</h2><p>دواوين لها مصدر واحد. نسخة ثانية تجعل نصها يُقابل.</p><ul id="need-list"></ul></section>
-    </aside>
+    <div>
+      <div class="steps">
+        <div class="step"><span class="n">١</span><div><b>ألصق الرابط</b><p>من OpenITI أو ويكي مصدر أو archive.org أو هنداوي.</p></div></div>
+        <div class="step"><span class="n">٢</span><div><b>يفحصه البرنامج</b><p>الموقع ونسخة الرابط الثابتة، وأن النص عربي متاح ولم يُضف من قبل.</p></div></div>
+        <div class="step"><span class="n">٣</span><div><b>يوضع بجانب ما عندنا</b><p>لا يحل محل شيء: يُضاف مصدراً آخر يُقابل به النص.</p></div></div>
+      </div>
+      <div class="accept">
+        <h2>ما يُقبل</h2>
+        <ul>
+          <li>مصادر موثوقة فقط: OpenITI على GitHub، وويكي مصدر العربية، وarchive.org، ومؤسسة هنداوي.</li>
+          <li>رابط ثابت لا يتغير نصه: نسخة محددة (commit) في GitHub، أو «الرابط الدائم» في ويكي مصدر.</li>
+          <li>نص عربي متاح للقراءة، لم يُضف إلى الموقع ولم يُقترح من قبل.</li>
+          <li>لا تُقبل المواقع الشخصية ولا روابط مشاركة الملفات. والطبعات الحديثة المحفوظة الحقوق خارج المشروع، إلا بإذن أصحابها: انظر <a href="/partners.html">الشركاء</a>.</li>
+        </ul>
+        <p class="hint">والوكلاء يقترحون بهذا الأمر:</p>
+        <pre dir="ltr">dhad propose &lt;url&gt; --title … --author …</pre>
+      </div>
+    </div>
   </div>
 
-  <section class="m-card rv regcard"><h2 class="reg m-h2">سجل الاقتراحات</h2>
-  <div id="list"><p class="empty loading">جارٍ التحميل…</p></div></section>
+  <section id="need" hidden>
+    <div class="sh"><svg class="star"><use href="#star"/></svg><h2>مطلوبة الآن</h2><span class="line"></span><span class="aside" id="need-n"></span></div>
+    <p class="hint">هذه الأعمال لها عندنا مصدر واحد. نسخة ثانية تجعل نصها يُقابل.</p>
+    <div class="needs" id="need-list"></div>
+    <p class="need-more"><button type="button" class="btn" id="need-more" hidden></button></p>
+  </section>
+
+  <div class="sh" id="register"><svg class="star"><use href="#star"/></svg><h2>سجل الاقتراحات</h2><span class="line"></span></div>
+  <div id="list"><p class="loading">جارٍ التحميل…</p></div>
+  <p id="credit">قائمة المواقع الموثوقة في <a href="https://github.com/tahaalrowaily/dhad/blob/main/packages/core/src/sources.ts">الشيفرة</a>.</p>
+</div>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>القائمة الموثوقة في <a href="https://github.com/tahaalrowaily/dhad/blob/main/packages/core/src/sources.ts">الشيفرة</a>.</span></div></footer>
-
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\d/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var NAME={"trusted host":"مصدر موثوق","fixed version":"رابط ثابت","described":"العنوان والمؤلف والنوع","new to the site":"غير موجود من قبل","reachable":"النص متاح","Arabic":"نص عربي","archive item":"مادة في archive.org"};
-  var KIND={diwan:"ديوان",book:"كتاب",reference:"نص مرجعي"};
-  var HOST={openiti:"OpenITI",wikisource:"ويكي مصدر",archive:"archive.org",hindawi:"هنداوي"};
-  function load(){
-    fetch("/api/proposals").then(function(r){return r.json();}).then(function(d){
-      var ps=d.proposals||[];
-      document.getElementById("list").innerHTML=ps.length?'<table><thead><tr><th>المصدر</th><th>النوع</th><th>من</th><th>الحالة</th></tr></thead><tbody>'+ps.map(function(p){
-        return '<tr><td><b>'+esc(p.title)+'</b>، '+esc(p.author)+'<br><a href="'+esc(p.url)+'" rel="noopener nofollow">'+esc(HOST[p.host]||p.host)+'</a></td><td>'+esc(KIND[p.kind]||p.kind)+'</td><td>'+(p.owner?"@"+esc(p.owner):"زائر")+'</td><td><span class="st '+esc(p.status)+'">'+(p.status==="accepted"?"أُضيف":"ينتظر المشرف")+'</span></td></tr>';
-      }).join("")+'</tbody></table>':'<p class="empty">لا اقتراحات بعد.</p>';
-    }).catch(function(){document.getElementById("list").innerHTML='<p class="empty">تعذّر التحميل.</p>';});
-  }
-  var f=document.getElementById("f"),out=document.getElementById("out"),go=document.getElementById("go");
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var data={};new FormData(f).forEach(function(v,k){data[k]=v;});
-    go.disabled=true;out.className="out";out.textContent="جارٍ الفحص…";
-    fetch("/api/proposals",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(d){
-      var ok=d.status==="waiting";
-      out.className="out "+(ok?"ok":"no");
-      out.innerHTML='<b>'+(ok?"اجتاز الفحص، وينتظر المشرف (رقم "+ar(d.id)+").":(d.error?esc(d.error):"لم يجتز الفحص:"))+'</b>'+
-        (d.checks?'<ul>'+d.checks.map(function(c){return '<li class="'+(c.ok?"":"bad")+'">'+esc(NAME[c.name]||c.name)+(c.note?'<small dir="auto">'+esc(c.note)+'</small>':'')+'</li>';}).join("")+'</ul>':'');
-      if(ok){f.reset();load();}
-    }).catch(function(){out.className="out no";out.textContent="تعذّر الاتصال. حاول مرة أخرى.";}).finally(function(){go.disabled=false;});
-  });
-  load();
-  // The diwans with one source, the longest first; «أعرف مصدراً» fills the form with its title and poet.
-  var BYT=["بيت واحد","بيتان","أبيات","بيتاً"];
-  fetch("/data/catalog.json").then(function(r){return r.json();}).then(function(d){
-    var one=(d.works||[]).filter(function(w){return w.src===1;}).sort(function(a,b){return (b.lines||0)-(a.lines||0);});
-    if(!one.length)return;
-    var shown=6;
-    function draw(){
-      document.getElementById("need-list").innerHTML=one.slice(0,shown).map(function(w,i){
-        return '<li><span><a class="t" href="'+esc(w.href)+'">'+esc(w.title)+'</a><small>'+(w.lines?dhadCount(w.lines,BYT):'')+'</small></span><button type="button" class="btn plain small" data-i="'+i+'">أعرف مصدراً</button></li>';
-      }).join("")+(one.length>shown?'<li><button type="button" class="btn ghost small" id="need-more">والبقية ('+ar(one.length-shown)+')</button></li>':'');
-      var m=document.getElementById("need-more");if(m)m.addEventListener("click",function(){shown=one.length;draw();});
-    }
-    document.getElementById("need-list").addEventListener("click",function(e){
-      var b=e.target.closest("[data-i]");if(!b)return;var w=one[+b.getAttribute("data-i")];
-      f.elements.title.value=w.title;f.elements.author.value=w.author||"";f.elements.kind.value=w.kind==="diwan"?"diwan":"book";
-      f.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){f.elements.url.focus();},300);
-    });
-    draw();document.getElementById("need").hidden=false;
-  }).catch(function(){});
-})();
-</script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/p-sources.js?v=1"></script>
 </body>
 </html>

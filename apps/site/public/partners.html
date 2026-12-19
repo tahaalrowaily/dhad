@@ -17,65 +17,38 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* A reader's report: what the site has, then the reader's print beside it, then the photo that proves it. */
-.rp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
-.rp-have{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.25rem;line-height:2.1;margin:6px 0 0}
-.rp-have .v{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
-.rp-form{display:grid;gap:14px}
-.rp-form label{display:grid;gap:6px;font-weight:500}
-.rp-form label small{font-weight:400;color:var(--ink-2)}
-.rp-form input[type=text],.rp-form textarea{font:inherit;font-weight:400;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--sheet);color:var(--ink)}
-.rp-form textarea{font-family:var(--f-text,"Noto Naskh Arabic"),serif;font-size:1.15rem;line-height:2;min-height:96px;resize:vertical}
-.rp-form input:focus-visible,.rp-form textarea:focus-visible{outline:2px solid var(--lapis);outline-offset:1px}
-.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rp-photo{border:1.5px dashed var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px;justify-items:start;background:var(--paper)}
-.rp-photo img{max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--rule-2)}
-.rp-steps{margin:0;padding-inline-start:1.5em;list-style:arabic-indic;display:grid;gap:6px;line-height:1.8;color:var(--ink-2)}
-.rp-steps li::marker{color:var(--gold);font-weight:600}
-.rp-msg{margin:0;font-weight:500}
-.rp-msg.err{color:var(--warn)}
-.rp-done{border-inline-start:3px solid var(--ok);padding:14px 18px;background:var(--sheet);border-radius:10px}
-@media (max-width:760px){.rp-grid,.rp-two{grid-template-columns:1fr}.rp-have .v{grid-template-columns:1fr}}
-</style><style>
-.pt-get{margin:0;padding-inline-start:1.5em;list-style:arabic-indic;display:grid;gap:8px;line-height:1.85}
-.pt-get li::marker{color:var(--gold);font-weight:600}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap mt pg-partners">
+  <div class="path"><a href="/">ضاد</a><i>/</i><a href="/about.html">عن ضاد</a><i>/</i><span>الشركاء</span></div>
+  <div class="head"><div><h1>الشركاء</h1><p class="lede">بعض أوثق النصوص الرقمية لا تُستعمل إلا بإذن أصحابها. ولا يأخذ ضاد نصاً بغير إذن. فإن أذن صاحب المصدر صار نصه شاهداً في كل نص يرويه: يُعرض، ويُنسب إليه، ويُحسب بين المصادر.</p></div></div>
+  <div class="partners">
+      <div><a class="org" href="https://islamiccontent.org" rel="noopener"><span class="lgp"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span><b>جمعية خدمة المحتوى الإسلامي باللغات</b></a><span>فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span><a class="to" href="https://islamhouse.com" rel="noopener"><span class="lgp" style="height:auto;margin:6px 0 0"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></span></a></div>
+      <div><a class="org" href="https://hadeethenc.com" rel="noopener"><span class="lgp"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com"></span><b>موسوعة الأحاديث النبوية</b></a><span>شرح الحديث، ومعاني كلماته، وفوائده</span><a class="to" href="/hadith.html"><b>في صفحات الحديث</b></a></div>
+      <div><a class="org" href="https://quranenc.com" rel="noopener"><span class="lgp"><img class="lt" src="/partners/quranenc.svg" alt="QuranEnc.com"><img class="dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com"></span><b>موسوعة القرآن الكريم</b></a><span>تفسير كل آية من «المختصر في تفسير القرآن الكريم»</span><a class="to" href="/quran.html"><b>في صفحات السور</b></a></div>
+    </div>
+  <p class="hint" style="margin-top:12px">يُعرض ما يقدمونه بنصه، ومع ذكر مصدره في كل موضع. <a href="/data.html#license">المصادر وتراخيصها</a></p>
 
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv">
-    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/sources.html">المصادر</a></nav>
-    <h1 class="m-h">الشركاء</h1>
-    <p class="lead m-muted">بعض أوثق النصوص الرقمية لا تُستعمل إلا بإذن أصحابها. ولا يأخذ ضاد نصاً بغير إذن. فإن أذن صاحب المصدر صار نصه شاهداً في كل نص يرويه: يُعرض، ويُنسب إليه، ويُحسب بين المصادر.</p>
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>ما يأخذه الشريك</h2><span class="line"></span></div>
+  <div class="vows">
+    <div class="vow"><span class="n">١</span><div><b>يُعرض نصه كما هو</b><p>بجانب النص في دليله، ولا يُغيَّر منه حرف.</p></div></div>
+    <div class="vow"><span class="n">٢</span><div><b>يُنسب إليه</b><p>باسمه ورابطه في كل موضع، وفي كل استشهاد، وفي ملفات التنزيل.</p></div></div>
+    <div class="vow"><span class="n">٣</span><div><b>يُحسب بين المصادر</b><p>كل نص يتفق مع نصه يقوى به، وكل خلاف بينهما يظهر في موضعه.</p></div></div>
+    <div class="vow"><span class="n">٤</span><div><b>يرى أين يخالف نصُّه غيرَه</b><p>كلمة بكلمة، فيعرف مواضع الخطأ المطبعي فيه إن وُجدت.</p></div></div>
+    <div class="vow"><span class="n">٥</span><div><b>بشروطه</b><p>نلتزم ترخيصه وما يطلبه من ذكر أو قيد، ونرفع نصه متى طلب.</p></div></div>
   </div>
-  <div style="max-width:760px;margin-top:22px">
-    <section class="m-card rv">
-      <b>ما يأخذه الشريك</b>
-      <ol class="pt-get" style="margin-top:10px">
-        <li><b>يُعرض نصه كما هو</b> بجانب النص في دليله، ولا يُغيَّر منه حرف.</li>
-        <li><b>يُنسب إليه</b> باسمه ورابطه في كل موضع، وفي كل استشهاد، وفي ملفات التنزيل.</li>
-        <li><b>يُحسب بين المصادر:</b> كل نص يتفق مع نصه يقوى به، وكل خلاف بينهما يظهر في موضعه.</li>
-        <li><b>يرى أين يخالف نصُّه غيرَه،</b> كلمة بكلمة، فيعرف مواضع الخطأ المطبعي فيه إن وُجدت.</li>
-        <li><b>بشروطه:</b> نلتزم ترخيصه وما يطلبه من ذكر أو قيد، ونرفع نصه متى طلب.</li>
-      </ol>
-      <div class="m-gap" style="height:18px"></div>
-      <b>تواصل معنا</b>
-      <p style="margin:8px 0 0;line-height:1.85">إن كان عندك مصدر لا يُستعمل إلا بإذنك، فاكتب إلى <a href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a>، أو <a href="/sources.html">اقترح مصدراً</a>.</p>
-    </section>
-  </div>
+
+  <div class="sh" id="contact"><svg class="star"><use href="#star"/></svg><h2>تواصل معنا</h2><span class="line"></span></div>
+  <p class="note">إن كان عندك مصدر لا يُستعمل إلا بإذنك، فاكتب إلينا، أو اقترح مصدراً.</p>
+  <div class="mt-contact"><a class="btn solid" href="mailto:hello@dhadproject.org"><bdi dir="ltr">hello@dhadproject.org</bdi></a><a class="btn" href="/sources.html">اقترح مصدراً</a></div>
+  <div id="credit" hidden>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</div>
+</div>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer><script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
 </body>
 </html>

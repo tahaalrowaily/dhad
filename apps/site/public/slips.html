@@ -17,136 +17,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* Layout: a printed errata sheet (جدول الخطأ والصواب): what the book has, what the source has, and where. */
-.stabs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.stabs a{font-size:.92rem;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;color:var(--ink-2);background:var(--sheet)}
-.stabs a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--sheet);margin-top:14px}
-.seg button{font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--ink-2);padding:6px 14px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--lapis);color:var(--sheet)}
-.seg button .n{font-size:.84em}
-.seg button.none{opacity:.8}
-/* On a phone the filters are one row that scrolls sideways, not a box of uneven rows. */
-@media (max-width:700px){.seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;background:none;gap:6px;max-width:100%;border-radius:0}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);white-space:nowrap}}
-.book{margin-top:22px}
-.book h2{font-size:1.3rem;border-bottom:1.5px solid var(--gold);padding-bottom:6px}
-.book h2 small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-2);font-weight:400;margin-inline-start:8px}
-table{width:100%;border-collapse:collapse;margin-top:8px}
-th{font-size:.78rem;font-weight:500;color:var(--ink-2);text-align:start;padding:8px 6px;border-bottom:1px solid var(--rule)}
-td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
-.ctx{font-family:var(--f-display);font-size:1.12rem;line-height:1.9;color:var(--ink-2)}
-.ctx del{color:var(--bad);text-decoration-thickness:1.5px;font-weight:700}
-.ctx .alt{color:var(--warn);font-weight:700;border-bottom:1.5px dotted var(--warn)}
-.lk{display:block;font-family:var(--f-body);font-size:.76rem;font-weight:500;color:var(--ink-2)}
-.ctx .lk{display:inline;margin-inline-start:4px;color:var(--ok)}
-.fix{font-family:var(--f-display);font-size:1.2rem;color:var(--ok);font-weight:700;white-space:nowrap}
-.src{font-size:.8rem;color:var(--ink-2);line-height:1.7}
-@media (min-width:701px){td.src{width:15em}}
-.cls{font-size:.74rem;border-radius:999px;padding:1px 9px;white-space:nowrap}
-.c-letters,.c-dots{background:var(--bad-soft);color:var(--bad)}.c-missing,.c-added{background:var(--gold-soft);color:var(--warn)}
-.c-spelling{background:var(--lapis-soft);color:var(--lapis)}
-.c-word{background:var(--warn-soft);color:var(--warn)}
-.note{font-size:.88rem;color:var(--ink-2);line-height:1.8}
-.empty{padding:40px 0;text-align:center;color:var(--ink-2)}
-@media (max-width:700px){
-  thead{display:none}
-  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}
-  td{border:0;padding:0}
-  td.ctx{grid-column:1 / -1}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv">
-    <nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/quality.html">الجودة</a></nav>
-    <h1 class="m-h">أخطاء محتملة في نصوص الكتب</h1>
-    <p class="lead m-muted">حين يقتبس كتابٌ آيةً أو بيتاً ويخالف نصُّه المصدرَ في حرف أو كلمة، يظهر الفرق هنا مع موضعه. هذه اقتراحات مع دليلها، ولم يُغيَّر نص الكتاب. بعضها خطأ في النسخة الرقمية، وبعضها رسم قديم، وبعضها رواية أخرى للبيت أو سهو من المؤلف. وما خالف فيه نصُّ الآية مصحفَ تنزيل قد يكون قراءةً من القراءات المتواترة لا خطأً، فلا يُحكم عليه من هذا الفرق وحده.</p>
-    <div class="seg" role="group" aria-label="النوع">
-      <button type="button" data-c="all" aria-pressed="true">الكل</button>
-      <button type="button" data-c="dots" aria-pressed="false" title="الحروف نفسها بنقط مختلفة">تصحيف</button>
-      <button type="button" data-c="letters" aria-pressed="false" title="حرف أو حرفان تغيّرا">تحريف</button>
-      <button type="button" data-c="missing" aria-pressed="false" title="كلمة سقطت من الكتاب">سقط</button>
-      <button type="button" data-c="added" aria-pressed="false" title="كلمة زائدة في الكتاب">زيادة</button>
-      <button type="button" data-c="spelling" aria-pressed="false">فرق في الرسم</button>
-      <button type="button" data-c="word" aria-pressed="false">كلمة مختلفة</button>
-      <button type="button" data-c="edition" aria-pressed="false">بين نسختين</button>
-    </div>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap mt pg-slips">
+  <div class="path"><a href="/">ضاد</a><i>/</i><a href="/quality.html">المنهج</a><i>/</i><span>أخطاء محتملة</span></div>
+  <div class="head"><div><h1>أخطاء محتملة في نصوص الكتب</h1><p class="lede">حين يقتبس كتابٌ آيةً أو بيتاً ويخالف نصُّه المصدرَ في حرف أو كلمة، يظهر الفرق هنا مع موضعه. هذه اقتراحات مع دليلها، ولم يُغيَّر نص الكتاب.</p><p class="lede-2">بعضها خطأ في النسخة الرقمية، وبعضها رسم قديم، وبعضها رواية أخرى للبيت أو سهو من المؤلف. وما خالف فيه نصُّ الآية مصحفَ تنزيل قد يكون قراءةً من القراءات المتواترة لا خطأً، فلا يُحكم عليه من هذا الفرق وحده.</p></div></div>
+  <div class="seg mt-filter" role="group" aria-label="النوع">
+    <button type="button" data-c="all" aria-pressed="true">الكل</button><button type="button" data-c="dots" aria-pressed="false" title="الحروف نفسها بنقط مختلفة">تصحيف</button><button type="button" data-c="letters" aria-pressed="false" title="حرف أو حرفان تغيّرا">تحريف</button><button type="button" data-c="missing" aria-pressed="false" title="كلمة سقطت من الكتاب">سقط</button><button type="button" data-c="added" aria-pressed="false" title="كلمة زائدة في الكتاب">زيادة</button><button type="button" data-c="spelling" aria-pressed="false">فرق في الرسم</button><button type="button" data-c="word" aria-pressed="false">كلمة مختلفة</button><button type="button" data-c="edition" aria-pressed="false">بين نسختين</button>
   </div>
-  <div id="list"><p class="empty loading">جارٍ التحميل…</p></div>
+  <div id="list"><div class="skel" style="width:40%;height:18px;margin-top:48px"></div><div class="skel" style="margin-top:22px"></div><div class="skel" style="margin-top:10px;width:85%"></div><div class="skel" style="margin-top:10px;width:70%"></div></div>
+  <div id="credit" hidden>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</div>
+</div>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
-
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var CLS={dots:"تصحيف",letters:"تحريف",missing:"سقط",added:"زيادة",spelling:"فرق في الرسم",word:"كلمة مختلفة"};
-  var all=[],titles={},cls="all";
-  function where(s){
-    if(s.kind==="quran"){var sv=s.ref.slice(6).split(":");return 'القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1]);}
-    if(s.kind==="edition")return 'نسخة أخرى من الكتاب في OpenITI';
-    var v=(s.ref.match(/#(\d+)$/)||[])[1];
-    return '<a href="/poem.html?id='+encodeURIComponent(s.ref.replace(/^poem\//,"meter/").replace(/#\d+$/,""))+(v?'#b'+v:'')+'">'+(v?'البيت '+ar(v)+' من قصيدة في الدواوين':'بيت من ديوان')+'</a>';
-  }
-  // Strike the book's word only when the evidence is against it: a quoted source, or a form found
-  // nowhere else while the other is common. Otherwise the two readings stand side by side.
-  function bookWord(s){
-    var w=esc(s.book_words||"—");
-    return s.likely==="ref"?'<del>'+w+'</del>':'<b class="alt">'+w+'</b>'+(s.likely==="book"?'<small class="lk">الأرجح</small>':'');
-  }
-  function otherWord(s){
-    return esc(s.ref_words||"—")+(s.kind==="edition"?'<small class="lk">'+(s.likely==="ref"?"الأرجح":"في النسخة الأخرى")+'</small>':'');
-  }
-  function draw(){
-    var shown=all.filter(function(s){return cls==="all"||(cls==="edition"?s.kind==="edition":s.class===cls&&s.kind!=="edition");});
-    if(!shown.length){document.getElementById("list").innerHTML='<p class="empty">'+(all.length?"لا شيء من هذا النوع بعد.":"لم يُعثر على أخطاء محتملة بعد. تظهر هنا حين يجد الوكلاء اقتباسات قريبة من مصادرها.")+'</p>';return;}
-    var groups={},order=[];
-    shown.forEach(function(s){var b=s.task_id.replace(/\/part\d+$/,"");if(!groups[b]){groups[b]=[];order.push(b);}groups[b].push(s);});
-    document.getElementById("list").innerHTML=order.map(function(b){
-      var t=titles[b]||{};
-      return '<section class="book m-card"><h2 class="m-h2">'+esc(t.title||b)+'<small>'+esc(t.author||"")+'، '+ar(groups[b].length)+'</small></h2><table><thead><tr><th>في هذه النسخة</th><th>في المصدر أو النسخة الأخرى</th><th>النوع</th><th>المصدر والموضع</th></tr></thead><tbody>'+
-        groups[b].map(function(s){
-          var part=+(s.task_id.match(/part(\d+)$/)||[0,0])[1];
-          return '<tr><td class="ctx">…'+esc(s.before)+' '+bookWord(s)+' '+esc(s.after)+'…</td><td class="fix">'+otherWord(s)+'</td><td><span class="cls c-'+s.class+'">'+CLS[s.class]+'</span></td><td class="src">'+where(s)+'<br><a href="/part.html?id='+encodeURIComponent(s.task_id)+'&at='+s.start+'-'+s.end+'">الموضع في الجزء '+ar(part)+'</a></td></tr>';
-        }).join("")+'</tbody></table></section>';
-    }).join("");
-  }
-  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){cls=b.getAttribute("data-c");document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});draw();});});
-  // The API gives 500 slips a page; read them all.
-  function slips(after,got){
-    return fetch("/api/slips"+(after?"?after="+after:"")).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
-      got=got.concat(d.slips||[]);return d.next?slips(d.next,got):got;
-    });
-  }
-  // Each filter shows how many it holds; an empty one stays visible but dimmed.
-  function counts(){
-    document.querySelectorAll(".seg button").forEach(function(b){
-      var c=b.getAttribute("data-c"),n=all.filter(function(s){return c==="all"||(c==="edition"?s.kind==="edition":s.class===c&&s.kind!=="edition");}).length;
-      var sp=b.querySelector(".n")||b.appendChild(document.createElement("span"));sp.className="n";sp.textContent=" "+ar(n);
-      b.classList.toggle("none",!n);
-    });
-  }
-  Promise.all([fetch("/api/books?summary").then(function(r){return r.json();}),slips(0,[])]).then(function(res){
-    (res[0].books||[]).forEach(function(b){titles[b.id]={title:b.title,author:b.author};});
-    all=res[1].sort(function(a,b){return a.task_id.localeCompare(b.task_id)||a.start-b.start;});
-    counts();draw();
-  }).catch(function(){document.getElementById("list").innerHTML='<p class="empty">تعذّر التحميل. حاول مرة أخرى.</p>';});
-})();
-</script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/p-slips.js?v=1"></script>
 </body>
 </html>

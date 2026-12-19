@@ -1,0 +1,176 @@
+/* group "people": community (s-people, s-profile), thanks, reviewers, certificate. Rules the prototype did not need. */
+
+/* ---- the board ---- */
+.pg-people .board tbody tr[data-h]{cursor:pointer}
+.pg-people .board a.who{color:var(--ink);min-width:0}
+.pg-people .board a.who:hover{color:var(--rubric)}
+.pg-people .board a.who bdi{overflow-wrap:anywhere}
+.pg-people .board .pp-share{width:20%}
+.pg-people .board .pp-share .bar{height:6px;min-width:60px}
+.pg-people .board .pp-share .bar i{background:var(--ink)}
+.pg-people .board td small{font-size:12px;color:var(--ink-3)}
+.pg-people .board td .empty,.pg-people .board td .loading{text-align:center}
+.pg-people .board tr:has(td[colspan]):hover td{background:none}
+
+/* ---- the feed: a run of works opens to its works ---- */
+.pg-people .fe .nm{color:var(--ink)}
+.pg-people .fe .nm:hover{color:var(--rubric)}
+.pg-people .fe .t a:not(.nm){color:var(--ink)}
+.pg-people .fe .t a:not(.nm):hover{color:var(--rubric)}
+.pg-people .fe .t{min-width:0;overflow-wrap:anywhere}
+.pg-people .fe.grp{cursor:pointer}
+.pg-people button.stack{border:0;background:none;padding:6px 0;cursor:pointer;border-radius:4px}
+.pg-people button.stack:hover i{opacity:1}
+.pg-people .fe.grp:has(button[aria-expanded="true"]){border-bottom-color:transparent}
+.pg-people .fe-list{list-style:none;margin:0;padding:0 46px 10px 0;border-bottom:1px solid var(--rule-2)}
+.pg-people .fe-list li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:5px 0;border-top:1px dashed var(--rule-2)}
+.pg-people .fe-list li:first-child{border-top:0}
+.pg-people .fe-list a{color:var(--ink-2)}
+.pg-people .fe-list a:hover{color:var(--rubric)}
+.pg-people .fe-list time{color:var(--ink-3);white-space:nowrap;font-size:12.5px}
+.pg-people .pp-honour .ic{width:22px;height:22px;color:var(--gold)}
+#pp-thanks-m a{color:var(--ink-3)}#pp-thanks-m a:hover{color:var(--rubric)}
+
+/* ---- the ladder: eight, each with its points ---- */
+.pg-people .ladder div{cursor:default}
+
+/* ---- one person ---- */
+.pg-people .prof .sub a{color:var(--lapis)}
+.pg-people .prof .sub .meta a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.pg-people .prof .sub .meta a:hover{color:var(--rubric)}
+.pg-people .prof h1{overflow-wrap:anywhere}
+.pg-people .pf-dn{font-size:15px;color:var(--ink-2);margin-top:2px}
+/* the facts as the profile screen draws them: figures between two rules, not boxes (a later .facts is the poem page's) */
+.pg-people .facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:none;border:0;border-block:1px solid var(--rule);border-radius:0;overflow:visible}
+.pg-people .facts>div{margin:0;padding:12px 16px;border:0;border-inline-start:1px solid var(--rule-2)}
+.pg-people .facts>div:first-child{border:0;padding-inline-start:0}
+.pg-people .facts span{display:block;line-height:1.6}
+@container app (max-width:1060px){.pg-people .facts{grid-template-columns:repeat(3,minmax(0,1fr))}.pg-people .facts>div:nth-child(3n+1){border:0;padding-inline-start:0}.pg-people .facts>div:nth-child(n+4){border-top:1px solid var(--rule-2)}}
+@container app (max-width:560px){.pg-people .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-people .facts>div{border:0;border-inline-start:1px solid var(--rule-2);padding-inline:16px 0}.pg-people .facts>div:nth-child(odd){border-inline-start:0;padding-inline:0 16px}.pg-people .facts>div:nth-child(n+3){border-top:1px solid var(--rule-2)}}
+.pg-people .facts span a{color:var(--ink-3)}
+.pg-people .pf-gates{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--rule-2);display:grid;gap:12px}
+.pg-people .pf-gates li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14.5px}
+.pg-people .pf-gates .ic{width:18px;height:18px}
+.pg-people .pf-gates li.ok .ic,.pg-people .pf-gates li.ok .gv{color:var(--verd)}
+.pg-people .pf-gates li.todo .ic{color:var(--ochre)}
+.pg-people .pf-gates .gv{font-size:13px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-people .pf-gates .bar{grid-column:2/4;height:5px}
+.pg-people .pf-gates .bar i{background:var(--ink)}
+.pg-people .pf-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.pg-people .pf-more{margin-top:12px}
+.pg-people .pf-more>summary{cursor:pointer;font-size:13.5px;color:var(--lapis);width:max-content;list-style:none}
+.pg-people .pf-more>summary::-webkit-details-marker{display:none}
+.pg-people .pf-more>summary::before{content:"+ "}.pg-people .pf-more[open]>summary::before{content:"− "}
+.pg-people .pf-more>.bytype{margin-top:12px}
+.pg-people .pf-care{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule-2);display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.pg-people .pf-care .ic{width:18px;height:18px;flex:none;color:var(--ink-3)}
+.pg-people .pf-list{list-style:none;margin:0;padding:0}
+.pg-people .pf-list li{display:grid;justify-items:start;gap:2px;padding:10px 0;border-bottom:1px solid var(--rule-2);font-size:14.5px}
+.pg-people .pf-list li:last-child{border-bottom:0}
+.pg-people .pf-list a{color:var(--ink)}
+.pg-people .pf-list a:hover{color:var(--rubric)}
+.pg-people .pf-list .meta{font-size:12.5px}
+.pg-people .pf-list.clip li:nth-child(n+6){display:none}
+.pg-people .pf-all{margin-top:10px}
+.pg-people .pf-why{justify-self:stretch;margin-top:4px;font:400 12.5px/1.6 var(--f-mono);color:var(--ink-2);background:var(--well);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere}
+.pg-people .pf-hon{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pg-people .pf-hon li{display:flex;gap:8px;align-items:center}
+.pg-people .pf-hon .ic{width:18px;height:18px;color:var(--gold);flex:none}
+/* the medallions: the ring in the tier's colour */
+.pg-people .badge .disc{fill:var(--ink);stroke:var(--ink)}
+.pg-people .badge .rg{stroke:var(--gold)}
+.pg-people .badge .sg{stroke:var(--leaf)}
+.pg-people .badge.t-bronze .rg{stroke:var(--ochre)}
+.pg-people .badge.t-silver .rg{stroke:var(--ink-3)}
+.pg-people .badge.t-rare .rg{stroke:var(--rubric)}
+.pg-people .badge.t-mutqin .rg,.pg-people .badge.t-imam .rg{stroke:var(--lapis)}
+.pg-people .badge.lock .disc{fill:none}
+.pg-people .badge.lock .rg{stroke:var(--hair)}
+.pg-people .badge.lock .sg{stroke:var(--ink-3)}
+.pg-people .badge .bar{height:4px;margin:6px 0 3px}
+.pg-people .badge .bar i{background:var(--ink-2)}
+.pg-people .badge>div{min-width:0}
+.pg-people .ic{display:inline-block;vertical-align:middle}
+
+/* ---- the month's thanks ---- */
+.pg-thanks .tk-months{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.pg-thanks .tk-kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
+.pg-thanks .tk-kind{padding:18px 20px}
+.pg-thanks .tk-kind h3{font:600 17px/1.4 var(--f-title);display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.pg-thanks .tk-kind h3 small{font:400 12.5px/1 var(--f-ui);color:var(--ink-3);white-space:nowrap}
+.pg-thanks .tk-names{font-size:14.5px;line-height:1.95;color:var(--ink-2)}
+.pg-thanks .tk-names a{color:var(--ink)}
+.pg-thanks .tk-names a:hover{color:var(--rubric)}
+.pg-thanks .fe .t a{color:var(--ink)}.pg-thanks .fe .t a:hover{color:var(--rubric)}
+.pg-thanks .tk-star .ic{width:22px;height:22px;color:var(--gold)}
+
+/* ---- the reviewers ---- */
+.pg-rev .rv-list .fe .t b{display:block}
+.pg-rev .rv-list .fe:target{background:var(--leaf)}
+.pg-rev .rv-form{padding:22px 24px;display:grid;gap:16px;align-content:start}
+.pg-rev .rv-form>b{font:600 19px/1.4 var(--f-title)}
+.pg-rev .fld{display:grid;gap:5px;font-weight:500;font-size:14.5px;min-width:0}
+.pg-rev .fld small{font-weight:400;font-size:12.5px;color:var(--ink-3)}
+.pg-rev .fld input,.pg-rev .fld textarea,.pg-rev .fld select{font:400 15px/1.5 var(--f-ui);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:9px;padding:9px 12px;min-width:0;max-width:100%;width:100%}
+.pg-rev .fld textarea{min-height:96px;resize:vertical;line-height:1.8}
+.pg-rev .fld input:focus,.pg-rev .fld textarea:focus,.pg-rev .fld select:focus{outline:0;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis-soft)}
+.pg-rev .rv-send{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pg-rev .rv-msg{font-size:14px;font-weight:500;color:var(--ink-2)}
+.pg-rev .rv-msg.err{color:var(--rubric)}
+.pg-rev .rv-done{padding:22px 24px;border-inline-start:3px solid var(--verd)}
+.pg-rev .rules{columns:1}
+
+/* ---- the certificate: a page that prints ---- */
+.pg-cert .cert{max-width:760px;margin:6px auto 0;padding:clamp(24px,5cqi,52px);position:relative;text-align:center}
+.pg-cert .cert::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);border-radius:calc(var(--r) - 6px);pointer-events:none}
+.pg-cert .cert .mark{width:34px;height:34px;color:var(--rubric);margin:0 auto 10px;display:block}
+.pg-cert .cert .kicker{justify-content:center;display:flex;margin-bottom:10px}
+.pg-cert .cert .kv dt{max-width:15em}
+.pg-cert .cert h2{font:600 clamp(24px,3.4cqi,32px)/1.3 var(--f-title)}
+.pg-cert .cert .en{direction:ltr;color:var(--ink-3);font-size:13px;margin-top:4px}
+.pg-cert .cert .who{font:600 24px/1.4 var(--f-title);margin:22px 0 4px}
+.pg-cert .cert .who bdi{font:500 17px/1 var(--f-mono);color:var(--ink-2)}
+.pg-cert .cert .says{color:var(--ink-2);max-width:52ch;margin:0 auto}
+.pg-cert .cert .kv{text-align:start;margin:24px 0 0;padding:18px 0;border-block:1px solid var(--rule-2);font-size:15px;line-height:1.8}
+.pg-cert .cert .who bdi:only-child{font-size:21px;color:var(--ink)}
+.pg-cert .cert .ct-sig{margin-top:18px;font-size:13px;color:var(--ink-3);line-height:1.9}
+.pg-cert .cert .ct-sig b{font:500 15px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink)}
+.pg-cert .cert .ct-sig .mono{font-size:12px}
+.pg-cert .ct-actions{text-align:center;margin-top:16px}
+.pg-cert .ct-check{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:30px;font-size:14px;color:var(--ink-2)}
+.pg-cert .ct-check input{font:500 15px/1 var(--f-mono);letter-spacing:.08em;height:38px;width:14ch;border:1px solid var(--rule);border-radius:9px;padding:0 12px;background:var(--leaf);color:var(--ink);direction:ltr}
+.pg-cert .ct-check input:focus{outline:0;border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis-soft)}
+@container app (max-width:520px){.pg-cert .cert .kv{grid-template-columns:1fr;gap:0 0}.pg-cert .cert .kv dd{margin-bottom:8px}}
+@media print{
+  .top,.colophon,.tabbar,.more-sheet,.toast,.palette,.drawer,.scrim,.no-print{display:none!important}
+  html[data-mode]{--paper:#fff;--leaf:#fff;--leaf-2:#fff;--well:#eee;--ink:#111;--ink-2:#333;--ink-3:#555;--rule:#bbb;--rule-2:#ddd;--hair:#ccc;--gold:#B48D3C;--rubric:#A3301C;--lapis:#1F3D6E;--shadow:none}
+  html,body,.app{background:#fff!important;color:#000}
+  main{min-height:0}
+  .pg-cert{padding-inline:0}
+  .pg-cert .cert{margin:0 auto;padding:34px 44px}
+  .pg-cert .cert .kv{grid-template-columns:auto 1fr;gap:5px 20px;font-size:14.5px;line-height:1.7}
+  .pg-cert .cert{box-shadow:none;border:1.5px solid #333;background:#fff;color:#000;break-inside:avoid}
+  .pg-cert .cert::before{border-color:#999}
+  .pg-cert .cert .says,.pg-cert .cert .en,.pg-cert .cert .ct-sig,.pg-cert .kv dt{color:#333}
+}
+/* work by kind: the bar is itself a div, so the row's grid must not reach it */
+.pg-people .bytype>div{grid-template-columns:minmax(0,170px) minmax(0,1fr) 56px}
+.pg-people .bytype .bar{display:flex}
+.pg-people .bytype b{line-height:1.5}
+#pf-body>.two{align-items:start}
+@container app (max-width:560px){.pg-people .bytype>div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 46px}}
+#latest{scroll-margin-top:30px}
+/* the phone */
+.pg-people .board td:nth-child(3){white-space:nowrap}
+@container app (max-width:760px){
+  .pg-people .head .seg{justify-self:start}
+  .pg-people .board td{font-size:13.5px;padding:10px 4px}
+  .pg-people .board th{padding-inline:4px}
+  .pg-people .board .rk{width:22px}
+  .pg-people .board .who{gap:8px}
+  .pg-people .board .av{width:28px;height:28px}
+  .pg-people .fe .stack{max-width:57px}
+  .pg-people .fe-list{padding-inline-start:0}
+  .pg-people .ladder{grid-auto-rows:auto;align-items:stretch}
+  .pg-people .ladder div{height:auto!important}
+}

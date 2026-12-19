@@ -17,268 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* Contributors: a ranked register; one name opens its own page with what was accepted and where. */
-td.rank{color:var(--gold);font-weight:600;width:2.5em}
-td.who a{font-weight:600;text-decoration:none}
-td.n{font-variant-numeric:tabular-nums}
-.tier{font-size:.76rem;font-weight:500;border-radius:999px;padding:1px 10px;white-space:nowrap;background:var(--rule-2);color:var(--ink-2)}
-.tier.contributor{background:var(--lapis-soft);color:var(--lapis)}
-.tier.trusted{background:var(--ok-soft);color:var(--ok)}
-.ph{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
-.ph h1{direction:ltr;unicode-bidi:isolate}
-.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
-.pstats>div{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:14px 16px}
-.pstats b{display:block;font-size:1.6rem;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
-.pstats span{font-size:.84rem;color:var(--ink-2)}
-.secs{display:flex;gap:8px;flex-wrap:wrap}
-.recent{list-style:none;margin:0;padding:0;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r)}
-/* Each row: the work first, then when and by which model under it, so long and short titles line up alike. */
-.recent li{display:grid;justify-items:start;gap:3px;padding:11px 16px}
-.recent li>a,.recent .what>a{font-weight:500;text-decoration:none}.recent li>a:hover,.recent .what>a:hover{text-decoration:underline}
-.recent li+li{border-top:1px solid var(--rule-2)}
-.recent .d{font-size:.84rem;color:var(--ink-2)}
-.recent .d code{font-family:var(--f-mono);font-size:.76rem;direction:ltr;unicode-bidi:isolate}
-.recent .why{justify-self:stretch;margin-top:4px;font-family:var(--f-mono);font-size:.8rem;color:var(--ink-2);background:var(--paper);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere}
-@media (max-width:560px){th.hide,td.hide{display:none}}
-/* The board: the first three on steps, then the rest; tabs for this month and for each kind of work. */
-.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:600;font-size:.95rem;flex:none;font-family:var(--f-body)}
-.podium{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:8px 0 22px}
-.podium a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--ink);min-width:0;width:min(120px,30vw)}
-.podium .av{width:52px;height:52px;font-size:1.3rem}
-.podium b{font-size:.88rem;max-width:100%;overflow-wrap:anywhere;direction:ltr}
-.podium .p{font-size:.76rem;color:var(--ink-2)}
-.podium .step{width:100%;border-radius:12px 12px 0 0;border:1px solid var(--rule);border-bottom:0;display:grid;place-items:start center;padding-top:8px;font-family:var(--f-head);font-weight:600;font-size:1.4rem;color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--sheet))}
-.podium a:nth-child(1) .step{height:84px;background:linear-gradient(180deg,var(--lapis-soft),var(--sheet))}
-.podium a:nth-child(2) .step{height:120px}
-.podium a:nth-child(3) .step{height:60px;background:linear-gradient(180deg,var(--paper),var(--sheet))}
-.btabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:12px}
-.btabs::-webkit-scrollbar{display:none}
-.btabs button{flex:none;font:inherit;font-size:.86rem;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
-.btabs button .ic{width:15px;height:15px;color:var(--gold-line)}
-.btabs button[aria-pressed="true"]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.btabs button[aria-pressed="true"] .ic{color:var(--sheet)}
-td.who a{display:inline-flex;gap:10px;align-items:center}
-td.who .av{width:28px;height:28px;font-size:.8rem}
-.lvl{font-size:.76rem;color:var(--gold);font-weight:500;white-space:nowrap}
-.bar{display:block;height:6px;border-radius:3px;background:var(--rule-2);overflow:hidden;min-width:60px}
-.bar i{display:block;height:100%;width:var(--w);background:var(--gold-line);border-radius:3px}
-/* The latest accepted work from everyone: who, what, which kind, when. */
-.feed{list-style:none;margin:0;padding:0}
-.feed li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 2px}
-.feed li+li{border-top:1px solid var(--rule-2)}
-.feed .av{width:36px;height:36px;font-size:.9rem;grid-row:span 2}
-.feed .what{font-weight:500;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}.feed a.what:hover{text-decoration:underline}
-.feed .by{font-size:.82rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
-.feed .by a{color:var(--ink-2)}
-.feed .kind{font-size:.76rem;background:var(--lapis-soft);color:var(--lapis);border-radius:999px;padding:1px 10px;white-space:nowrap}
-.feed time{grid-row:span 2;font-size:.78rem;color:var(--ink-2);white-space:nowrap;align-self:center}
-#more{margin-top:10px}
-@media (max-width:560px){.feed li{grid-template-columns:auto minmax(0,1fr)}.feed time{grid-row:auto;grid-column:2}.feed .by{grid-column:2}.feed .av{grid-row:span 3}}
-/* One person's page: the head says who it is (rank ring, name, links); everything to read sits in cards below. */
-.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 26px;align-items:center;margin-top:6px}
-.prof .lring{width:118px;height:118px;background:conic-gradient(#E9B44C calc(var(--p) * 1%),rgba(246,241,231,.18) 0)}
-.prof .lring>div{width:98px;height:98px;background:color-mix(in srgb,var(--block,#0F4C5C) 88%,#000)}
-.prof .lring b{color:#E9B44C}.prof .lring span{color:rgba(246,241,231,.78);white-space:nowrap;font-size:.68rem}
-.prof .ph h1{color:#F6F1E7;text-shadow:none;margin:0}
-.prof .tier{background:rgba(246,241,231,.16);color:#F6F1E7}
-.prof .pname{margin:2px 0 0;color:rgba(246,241,231,.86)}
-.prof .meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:rgba(246,241,231,.8);font-size:.9rem;margin-top:6px}
-.prof .meta a{color:#F6F1E7}
-.pchip{display:inline-block;margin-top:10px;font-size:.82rem;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--block,#0F4C5C) 70%,#000);color:#E9B44C;text-shadow:none!important}
-.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:14px}
-.chead h2{margin:0}
-.prof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
-.prof-grid.one{grid-template-columns:minmax(0,1fr)}
-.prof-grid>section{margin:0}
-/* The next rank: one row per condition, its label, where it stands, and a bar toward it. */
-.rgates{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.rgates li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:.9rem;line-height:1.6}
-.rgates .ic{width:18px;height:18px}
-.rgates .gv{font-size:.82rem;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.rgates .bar{grid-column:2/4;height:7px}
-.rgates li.ok .ic,.rgates li.ok .gv{color:var(--ok,var(--lapis))}.rgates li.ok .bar{display:none}
-.rgates li.todo .ic{color:var(--gold-line)}
-.lnote{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--rule-2);font-size:.84rem;line-height:1.8;color:var(--ink-2)}
-.kinds{display:grid;gap:10px}
-.kinds>div{display:grid;grid-template-columns:minmax(8rem,max-content) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
-.kinds .bar{height:9px}
-.pmore{margin-top:12px}
-.pmore>summary{cursor:pointer;font-size:.86rem;color:var(--lapis);width:max-content;list-style:none}
-.pmore>summary::-webkit-details-marker{display:none}
-.pmore>summary::before{content:"+ "}.pmore[open]>summary::before{content:"− "}
-.pmore>.kinds,.pmore>.medals{margin-top:12px}
-.care{margin:14px 0 0;background:var(--paper);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--ink-2);display:flex;gap:8px;align-items:center}
-.care .ic{width:18px;height:18px;color:var(--gold-line);flex:none}
-.recent.clip li:nth-child(n+9){display:none}
-.lmore{margin-top:10px}
-.mshelf{display:flex;align-items:flex-end;gap:4px;min-height:120px;padding:8px 6px 0;border-bottom:8px solid var(--gold-line);border-radius:0 0 4px 4px;overflow-x:auto}
-.mshelf a{flex:none;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:var(--w,30px);height:var(--h,110px);border-radius:4px 4px 0 0;color:#fff;font-size:.76rem;text-decoration:none;padding:8px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:inset -4px 0 0 rgba(255,255,255,.12)}
-.mshelf a:hover{filter:brightness(1.15);color:#fff}
-@media (max-width:560px){.pstats{gap:8px}.pstats>div{padding:12px 14px;border-radius:14px}.pstats b{font-size:1.25rem}.pstats span{font-size:.8rem}.prof .lring{width:112px;height:112px}.prof .lring>div{width:94px;height:94px}}
-@media (max-width:760px){.prof{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.prof .ph,.prof .meta{justify-content:center}.prof-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-<script src="/tasks.js?v=7"></script>
-<script src="/rewards.js?v=4"></script>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-people" id="people" hidden>
+  <div class="path"><a href="/">ضاد</a><i>/</i><span>المساهمون</span></div>
+  <div class="head"><div><h1>المساهمون</h1><p class="lede">كل من قُبل له عمل. النقاط للعمل المقبول وحده، ولا تُدفع مقابلها أموال. ودقة الفحص الخفي: كم وجد وكيله مما حُجب عنه عمداً ليُختبر به.</p></div>
+    <div class="seg" role="group" aria-label="المدة" id="pp-when"><button type="button" data-m="0" aria-pressed="true">كل الوقت</button><button type="button" data-m="1" aria-pressed="false">هذا الشهر</button></div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px" id="pp-kinds" role="group" aria-label="نوع العمل"><button type="button" class="chip" data-b="" aria-pressed="true">كل الأنواع</button><button type="button" class="chip" data-b="meter" aria-pressed="false">الوزن</button><button type="button" class="chip" data-b="scan" aria-pressed="false">الصفحات</button><button type="button" class="chip" data-b="isnad" aria-pressed="false">الأسانيد</button><button type="button" class="chip" data-b="dictionary" aria-pressed="false">المعاجم</button><button type="button" class="chip" data-b="irab" aria-pressed="false">الإعراب</button><button type="button" class="chip" data-b="evidence" aria-pressed="false">الشواهد</button><button type="button" class="chip" data-b="gloss" aria-pressed="false">الغريب</button></div>
+  <table class="board">
+    <thead><tr><th></th><th>المساهم</th><th>المرتبة</th><th class="hide-s">الدرجة</th><th class="hide-s"><span class="sr-only">نسبته إلى الأول</span></th><th style="text-align:end" id="pp-col">النقاط</th><th class="hide-s" style="text-align:end" id="pp-spot">الفحص الخفي</th></tr></thead>
+    <tbody id="board"><tr><td colspan="7"><p class="loading">جارٍ التحميل…</p></td></tr></tbody>
+  </table>
+  <p class="hint" id="pp-note" style="margin-top:10px"></p>
 
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv" id="head">
-    <h1 class="m-h">المساهمون</h1>
-    <p class="lead m-muted">النقاط تُحسب للعمل المقبول وحده، ولا تُدفع مقابلها أموال. ودقة الفحص الخفي: كم وجد وكيل المساهم من الاقتباسات التي حُجبت عنه عمداً ليُختبر بها.</p>
+  <div class="two" style="margin-top:12px">
+    <div id="latest">
+      <div class="sh"><svg class="star"><use href="#star"/></svg><h2>آخر ما قُبل</h2><span class="line"></span><span class="aside">من كل المساهمين</span></div>
+      <div class="feed" id="feed"><p class="loading">جارٍ التحميل…</p></div>
+      <p class="hint" style="margin-top:10px">العمل المتتابع من نوع واحد يُجمع في سطر، وكل شريط فيه عمل مقبول. اضغط السطر لتراها واحداً واحداً.</p>
+      <button type="button" class="btn sm" id="more" style="margin-top:12px" hidden>اعرض المزيد</button>
+    </div>
+    <div>
+      <div class="sh"><svg class="star"><use href="#star"/></svg><h2>شكر الشهر</h2><span class="line"></span><span class="aside" id="pp-thanks-m"></span></div>
+      <div class="feed" id="pp-thanks"><p class="loading">جارٍ التحميل…</p></div>
+    </div>
   </div>
-  <div id="cm"><p class="empty loading">جارٍ التحميل…</p></div>
-  <section class="section m-card rv" id="latest" aria-labelledby="latest-h" hidden><div class="m-row" style="justify-content:space-between;margin-bottom:12px"><h2 class="m-h2" id="latest-h" style="margin:0">آخر ما قُبل</h2><span class="m-small m-muted">من كل المساهمين، الأحدث أولاً</span></div><ol class="feed" id="feed"></ol><button type="button" class="btn plain small" id="more" hidden>اعرض المزيد</button></section>
-  <section class="card section m-card rv" style="font-size:.92rem;line-height:1.9;color:var(--ink-2)">
-    <b style="color:var(--ink)">الدرجات:</b> «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم». و«موثوق» لمن قُبل له عشرون عملاً فأكثر، ومرّ بعشرة فحوص خفية على الأقل ووجد ٩٠٪ منها. الدرجة تُحسب من السجل وحده، ولا يمنحها أحد.
-    وانظر <a href="/quality.html">صفحة الجودة</a> لأرقام الفحص كلها، أو <a href="/contribute.html">ساهم بوكيلك</a>.
-  </section>
+
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>النقاط والمراتب</h2><span class="line"></span></div>
+  <div class="two">
+    <div>
+      <p style="color:var(--ink-2)">النقاط للعمل المقبول وحده. والمرتبة ثمانٍ، في كل منها خمس خطوات: الخطوات بالنقاط، ودخول المرتبة يحتاج معها أياماً من العطاء، وأنواعاً من العمل، وموافقة الآخرين. وتُحسب الأيام جملةً لا متتابعة، فلا يُخسر شيء بالراحة.</p>
+      <p class="hint" style="margin-top:12px">والدرجة غير المرتبة: «جديد» حتى خمسة أعمال مقبولة، ثم «مساهم». و«موثوق» لمن قُبل له عشرون عملاً فأكثر، ومرّ بعشرة فحوص خفية على الأقل ووجد ٩٠٪ منها. الدرجة تقول كم يُوثق بعمله، والمرتبة كم أعطى، وكلتاهما تُحسب من السجل وحده ولا يمنحها أحد.</p>
+      <p class="hint" style="margin-top:12px">وانظر <a href="/quality.html">صفحة الجودة</a> لأرقام الفحص كلها، أو <a href="/contribute.html">ساهم بوكيلك</a>.</p>
+    </div>
+    <div class="ladder" id="ladder" aria-label="المراتب الثماني"></div>
+  </div>
+</div>
+
+<div class="wrap pg-people" id="profile" hidden>
+  <div class="path"><a href="/">ضاد</a><i>/</i><a href="/community.html">المساهمون</a><i>/</i><span id="pf-crumb"></span></div>
+  <div class="prof">
+    <span class="av" id="pf-av"></span>
+    <div><h1 id="pf-name"></h1><div id="pf-dn" hidden></div><div class="sub" id="pf-sub"><span class="meta">جارٍ التحميل…</span></div></div>
+    <a class="btn" id="pf-cert" href="/certificate.html">شهادة المساهمة</a>
+  </div>
+  <div id="pf-body"></div>
+</div>
+
+<div id="credit">البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data">GitHub</a>.</div>
 </main>
-
-<footer><div class="wrap"><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data">GitHub</a>.</span></div></footer>
-
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var TIER={new:"جديد",contributor:"مساهم",trusted:"موثوق"};
-  var ACC=["عمل واحد","عملان","أعمال","عملاً"];
-  function pct(c,h){return h?ar(Math.round(c/h*100))+"٪":"—";}
-  function at(r){return '<bdi dir="ltr">@'+esc(r)+'</bdi>';}
-  var u=new URLSearchParams(location.search).get("u"),main=document.getElementById("cm");
-
-  var R=window.dhadRewards,AVC=["#1E4C8F","#7A3E2B","#2F5A4A","#6B5320","#5B3F6E","#155E52","#8C5A2B"];
-  function av(h){var c=0;for(var i=0;i<h.length;i++)c=(c*31+h.charCodeAt(i))>>>0;return '<span class="av" aria-hidden="true" style="background:'+AVC[c%AVC.length]+'">'+esc(h.charAt(0).toUpperCase())+(window.dhadPhoto?dhadPhoto(h,128):'')+'</span>';}
-  var BOARDS=[["","الكل","star"],["month","هذا الشهر","clock"],["meter","الوزن","meter"],["scan","الصفحات","scan"],["isnad","الأسانيد","chain"],["dictionary","المعاجم","book"],["irab","الإعراب","root"],["evidence","الشواهد","quote"],["gloss","الغريب","lamp"]];
-  var board=new URLSearchParams(location.search).get("b")||"";
-  function list(){
-    var url=board==="month"?"/api/leaderboard?month=1":board?"/api/leaderboard?section="+board:"/api/leaderboard";
-    main.innerHTML='<div class="btabs" role="group" aria-label="اللوحة">'+BOARDS.map(function(x){return '<button type="button" data-b="'+x[0]+'" aria-pressed="'+(board===x[0])+'">'+dhadIcon(x[2])+x[1]+'</button>';}).join("")+'</div><div id="board"><p class="empty loading">جارٍ التحميل…</p></div>';
-    main.querySelectorAll("[data-b]").forEach(function(b){b.addEventListener("click",function(){board=b.getAttribute("data-b");try{history.replaceState(null,"",location.pathname+(board?"?b="+board:""));}catch(e){}list();});});
-    var el=document.getElementById("board");
-    dhadGet(url,function(d){
-      var os=d.owners||[];
-      // A board of one kind or of this month counts accepted works; the whole board counts points.
-      if(board&&!d.board){el.innerHTML='<p class="empty">هذه اللوحة تُفتح قريباً.</p>';return;}
-      if(!os.length){el.innerHTML='<p class="empty">'+(board?'لم يُقبل عمل هنا بعد. ':'لا مساهمين بعد. ')+'<a href="/contribute.html">كن الأول</a>.</p>';return;}
-      var key=board?"accepted":"points",top=os[0][key]||1;
-      var pod=os.length>=3?'<div class="podium">'+[1,0,2].map(function(i){var o=os[i];return '<a href="/community.html?u='+encodeURIComponent(o.handle)+'">'+av(o.handle)+'<b>@'+esc(o.handle)+'</b><span class="p">'+(board?dhadCount(o.accepted,ACC):dhadAr(o.points)+' نقطة')+'</span><span class="step">'+dhadAr(i+1)+'</span></a>';}).join("")+'</div>':"";
-      el.innerHTML=pod+'<div class="table-wrap m-card" style="padding:6px 14px"><table class="t"><thead><tr><th></th><th>المساهم</th>'+(board?'':'<th>المرتبة</th><th class="hide">الدرجة</th>')+'<th>'+(board?'الأعمال المقبولة':'النقاط')+'</th><th class="hide"></th>'+(board?'':'<th class="hide">دقة الفحص الخفي</th>')+'</tr></thead><tbody>'+os.map(function(o,i){
-        var n=o[key]||0;
-        return '<tr><td class="rank">'+ar(i+1)+'</td><td class="who"><a href="/community.html?u='+encodeURIComponent(o.handle)+'">'+av(o.handle)+at(o.handle)+'</a></td>'+
-          (board?'':'<td><span class="lvl">'+esc(o.rank?o.rank.label:"—")+'</span></td><td class="hide"><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></td>')+
-          '<td class="n">'+ar(n)+'</td><td class="hide" style="width:22%"><span class="bar"><i style="--w:'+Math.max(2,Math.round(n/top*100))+'%"></i></span></td>'+
-          (board?'':'<td class="hide">'+pct(o.spot_caught,o.spot_hidden)+(o.spot_hidden?' <span class="muted">('+ar(o.spot_caught)+' من '+ar(o.spot_hidden)+')</span>':'')+'</td>')+'</tr>';
-      }).join("")+'</tbody></table></div>'+(board?'<p class="note" style="margin-top:10px">'+(board==="month"?'منذ أول الشهر. الكل يبدأ الشهر من الصفر.':'الأعمال المقبولة في هذا النوع من العمل.')+'</p>':'');
-    },function(e){dhadError(el,"تعذّر تحميل المساهمين",list,e);});
-  }
-  // Everyone's latest accepted work, newest first, fifty at a time.
-  function ago(t){var d=(Date.now()-new Date(String(t).replace(" ","T")+(/Z|[+-]\d\d:?\d\d$/.test(t)?"":"Z")).getTime())/60000;
-    if(!(d>=0))return dhadDay(t);if(d<1)return "الآن";if(d<60)return "قبل "+dhadCount(Math.round(d),["دقيقة","دقيقتين","دقائق","دقيقة"]);
-    d/=60;if(d<24)return "قبل "+dhadCount(Math.round(d),["ساعة","ساعتين","ساعات","ساعة"]);d/=24;if(d<30)return "قبل "+dhadCount(Math.round(d),["يوم","يومين","أيام","يوماً"]);return dhadDay(t);}
-  function latest(){
-    var box=document.getElementById("latest"),feed=document.getElementById("feed"),more=document.getElementById("more"),seen={},last=0,S=window.dhadSections||{};
-    function page(){
-      more.disabled=true;
-      dhadGet("/api/recent?ok=1&n=50"+(last?"&before="+last:""),function(d){(window.dhadTaskNames||Promise.resolve()).then(function(){
-        var rows=(d.recent||[]).filter(function(r){var k=r.id||(r.task_id+r.created_at+r.owner);if(r.verdict!=="ACCEPTED"||seen[k])return false;seen[k]=1;return true;});
-        rows.forEach(function(r){if(r.id&&(!last||r.id<last))last=r.id;});
-        feed.insertAdjacentHTML("beforeend",rows.map(function(r){var t=dhadTask(r.task_id,r.root),k=(S[r.task_id.split("/")[0]]||{}).name;
-          return '<li>'+av(r.owner)+(t.href?'<a class="what" href="'+t.href+'">'+esc(t.text)+'</a>':'<span class="what">'+esc(t.text)+'</span>')+
-            '<time datetime="'+esc(r.created_at)+'">'+ago(r.created_at)+'</time>'+
-            '<span class="by"><a href="/community.html?u='+encodeURIComponent(r.owner)+'">'+at(r.owner)+'</a>'+(k?'<span class="kind">'+esc(k)+'</span>':'')+'</span></li>';}).join(""));
-        box.hidden=!feed.children.length;more.disabled=false;
-        more.hidden=!(d.recent||[]).length||!rows.length||!last||(d.recent||[]).length<50;
-        if(location.hash==="#latest"&&!page.done){page.done=1;box.scrollIntoView();}
-      });},function(){more.disabled=false;});
-    }
-    more.addEventListener("click",page);page();
-  }
-  if(!u){list();latest();return;}
-  // A person's page shows their name at once, not the board's heading, while their record loads.
-  document.getElementById("head").innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof"><div class="lring" style="--p:0"><div></div></div><div class="pid"><div class="ph"><h1 class="m-h">@'+esc(u)+'</h1></div></div></div>';
-
-  // A work by its task-id prefix: a diwan by its poet's name where the site knows it, else the prefix itself.
-  function workName(w){var m=(dhadTask(w+"p0001").text||"").match(/من (ديوان .+)$/);return m?esc(m[1]):'<code dir="ltr">'+esc(w)+'</code>';}
-  function one(){
-    fetch("/api/owner/"+encodeURIComponent(u)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(o){return (window.dhadTaskNames||Promise.resolve()).then(function(){return o;});}).then(function(o){
-      document.title="@"+o.handle+" | ضاد";
-      var S=window.dhadSections||{};
-      var acc=(o.verdicts||[]).filter(function(v){return v.verdict==="ACCEPTED";}).reduce(function(a,v){return a+v.n;},0),all=(o.verdicts||[]).reduce(function(a,v){return a+v.n;},0);
-      var K=o.rank||{label:"—",level:0,name:"—",i:0,step:1},h=R.hours(o.sections),secs=(o.sections||[]).slice().sort(function(a,b){return b.n-a.n;}),topn=secs.length?secs[0].n:1;
-      var HRS=["ساعة واحدة","ساعتان","ساعات","ساعة"];
-      // The head says who this is and nothing else: the rank ring, the name, and where to find more. What the next
-      // rank needs and how the ladder changed are read in their own card below, never on the hero's pattern.
-      var nm=o.display_name&&!o.credit_off?'<p class="pname">'+esc(o.display_name)+'</p>':'';
-      var share=o.share?'<span class="pchip">من أعلى '+ar(o.share.band)+'٪ في '+esc((S[o.share.section]||{}).name||o.share.section)+' هذا الشهر</span>':'';
-      var hd=document.getElementById("head");
-      hd.innerHTML='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/community.html">المساهمون</a></nav><div class="prof">'+
-        '<div class="lring" style="--p:'+Math.round(K.level/40*100)+'" role="img" aria-label="المرتبة '+esc(K.label)+'، الخطوة '+ar(K.level)+' من ٤٠"><div><b>'+esc(K.label)+'</b><span>الخطوة '+ar(K.level)+' من ٤٠</span></div></div>'+
-        '<div class="pid"><div class="ph"><h1 class="m-h">@'+esc(o.handle)+'</h1><span class="tier '+o.tier+'">'+TIER[o.tier]+'</span></div>'+nm+
-        '<div class="meta"><span>يساهم منذ '+dhadDay(o.created_at)+'</span><a href="https://github.com/'+encodeURIComponent(o.handle)+'" rel="noopener">صفحته في GitHub</a><a href="/certificate.html?u='+encodeURIComponent(o.handle)+'">شهادة المساهمة</a></div>'+share+'</div></div>';
-      hd.style.marginBottom="18px";
-
-      // The next rank: each condition with what the person has now and a bar toward it.
-      var num=function(v){return typeof v==="number"?v:Number(String(v).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}).replace(/[^\d.]/g,""));};
-      var gate=function(g){
-        var have=typeof g.have==="number"?ar(g.have):g.have,need=typeof g.need==="number"?ar(g.need):g.need;
-        var w=g.ok?100:Math.max(4,Math.min(96,Math.round(num(g.have)/(num(g.need)||1)*100)));
-        return '<li class="'+(g.ok?"ok":"todo")+'">'+dhadIcon(g.ok?"check":"clock")+'<span class="gl">'+esc(g.label)+'</span>'+
-          '<span class="gv">'+(g.ok?"تحقّق":esc(String(have))+' من '+esc(String(need)))+'</span><span class="bar"><i style="--w:'+w+'%"></i></span></li>';
-      };
-      var note=o.ladder_note?'<p class="lnote">تغيّرت قواعد المراتب فصارت تحتاج مع النقاط أياماً من العطاء، وأنواعاً من العمل، وموافقة الآخرين. لذلك صارت مرتبته «'+esc(o.ladder_note.now)+'» بعد «'+esc(o.ladder_note.was)+'»، ونقاطه وأعماله كلها باقية.</p>':'';
-      var nextCard=K.next?'<section class="m-card nextr"><div class="chead"><h2 class="m-h2">الطريق إلى «'+esc(K.next.name)+'»</h2>'+(K.toStep?'<span class="m-small m-muted">بقيت '+ar(K.toStep)+' نقطة للخطوة التالية</span>':'')+'</div>'+
-          '<ul class="rgates" aria-label="شروط مرتبة '+esc(K.next.name)+'">'+K.next.gates.map(gate).join("")+'</ul>'+note+'</section>'
-        :K.nextStep?'<section class="m-card nextr"><div class="chead"><h2 class="m-h2">الخطوة التالية</h2></div><p>'+ar(K.nextStep.points)+' نقطة و'+ar(K.nextStep.days)+' يوماً من العطاء.</p>'+note+'</section>'
-        :note?'<section class="m-card nextr">'+note+'</section>':'';
-
-      // Work by kind: the biggest six, and the rest a click away.
-      var KMAX=6,krow=function(x){return '<div><span>'+esc((S[x.section]||{}).name||x.section)+'</span><span class="bar"><i style="--w:'+Math.max(3,Math.round(x.n/topn*100))+'%"></i></span><span class="muted">'+ar(x.n)+'</span></div>';};
-      var kindsCard='<section class="m-card"><div class="chead"><h2 class="m-h2">ما قُبل له في كل نوع</h2></div>'+(secs.length?'<div class="kinds">'+secs.slice(0,KMAX).map(krow).join("")+'</div>'+
-          (secs.length>KMAX?'<details class="pmore"><summary>'+dhadCount(secs.length-KMAX,["نوع آخر","نوعان آخران","أنواع أخرى","نوعاً آخر"])+'</summary><div class="kinds">'+secs.slice(KMAX).map(krow).join("")+'</div></details>':''):'<p class="muted">لا أعمال مقبولة بعد.</p>')+
-        '<p class="care">'+dhadIcon("eye")+'<span>'+(o.spot.hidden?'الفحوص الخفية: وجد '+ar(o.spot.caught)+' من '+ar(o.spot.hidden)+' ('+pct(o.spot.caught,o.spot.hidden)+').':'لم تمرّ به فحوص خفية بعد.')+'</span></p></section>';
-
-      // Badges: those earned first; the ones not earned yet folded away.
-      var bs=R.badges(o),won=bs.filter(function(b){return b.got;}),notYet=bs.filter(function(b){return !b.got;});
-      var medals=bs.length?'<section class="section m-card"><div class="chead"><h2 class="m-h2">الأوسمة</h2></div>'+(won.length?'<div class="medals">'+won.map(function(b){return R.medal(b);}).join("")+'</div>':'<p class="muted">لم ينل وساماً بعد.</p>')+
-        (notYet.length?'<details class="pmore"><summary>'+dhadCount(notYet.length,["وسام لم ينله بعد","وسامان لم ينلهما بعد","أوسمة لم ينلها بعد","وساماً لم ينلها بعد"])+'</summary><div class="medals">'+notYet.map(function(b){return R.medal(b);}).join("")+'</div></details>':'')+'</section>':'';
-
-      // A long list shows its first rows, then a button for the rest.
-      var LMAX=8,clip=function(rows,id){return '<ul class="recent'+(id==="back"?" back":"")+(rows.length>LMAX?" clip":"")+'" id="l-'+id+'">'+rows.join("")+'</ul>'+(rows.length>LMAX?'<button type="button" class="btn plain small lmore" data-l="l-'+id+'">اعرض الكل ('+ar(rows.length)+')</button>':'');};
-      var recent=(o.recent||[]).map(function(r){var t=dhadTask(r.task_id,r.root);
-        return '<li>'+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'<span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span></li>';});
-      // What the checker sent back, with its reason as the checker wrote it, so the work can be fixed and sent again.
-      var back=(o.sent_back||[]).map(function(r){var t=dhadTask(r.task_id,r.root);
-        return '<li><span class="what">'+(r.verdict==="FAULT"?'<span class="pill p-warn">تعذّر فحصه</span> ':'<span class="pill p-bad">رُدّ</span> ')+(t.href?'<a href="'+t.href+'">'+esc(t.text)+'</a>':'<span>'+esc(t.text)+'</span>')+'</span><span class="d">'+dhadDay(r.created_at)+'، <code>'+esc(r.model)+'</code></span>'+
-          (r.reason?'<span class="why" dir="auto">'+esc(r.reason)+'</span>':'')+'</li>';});
-
-      main.innerHTML='<div class="pstats"><div><b>'+ar(o.points)+'</b><span>النقاط</span></div><div><b>'+ar(o.accepted)+'</b><span>الأعمال المقبولة</span></div>'+
-        '<div title="تقدير من المدة المعتادة لكل نوع من العمل، لا قياس"><b>'+(h<1?'أقل من ساعة':dhadCount(Math.round(h),HRS))+'</b><span>من وقت الوكيل، تقديراً</span></div>'+
-        '<div><b>'+(all?ar(Math.round(acc/all*100))+"٪":"—")+'</b><span>نسبة القبول من كل ما أرسله</span></div>'+
-        '<div><b>'+ar(o.slips||0)+'</b><span>أخطاء محتملة كشفها</span></div></div>'+
-        (nextCard?'<div class="prof-grid">'+nextCard+kindsCard+'</div>':'<div class="prof-grid one">'+kindsCard+'</div>')+
-        ((o.honours||[]).length?'<section class="section m-card"><div class="chead"><h2 class="m-h2">التكريم</h2></div><ul class="honours">'+o.honours.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>':'')+
-        (o.adoption?'<section class="section m-card"><div class="chead"><h2 class="m-h2">عمل يرعاه</h2></div><p>'+workName(o.adoption.work)+'، '+dhadCount(o.adoption.open,["مهمة واحدة باقية","مهمتان باقيتان","مهام باقية","مهمة باقية"])+'.</p></section>':'')+
-        medals+
-        '<section class="section m-card"><div class="chead"><h2 class="m-h2">آخر الأعمال المقبولة</h2></div>'+(recent.length?clip(recent,"recent"):'<p class="muted">لا أعمال مقبولة بعد.</p>')+'</section>'+
-        (back.length?'<section class="section m-card"><div class="chead"><h2 class="m-h2">ما ردّه الفحص</h2></div><p class="note" style="margin:0 0 12px">سبب الرد كما كتبه البرنامج. تعود المهمة مفتوحة، فيمكن إصلاح العمل وإرساله من جديد.</p>'+clip(back,"back")+'</section>':'');
-      main.querySelectorAll(".lmore").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.l).classList.remove("clip");b.remove();});});
-    }).catch(function(e){if(e===404)main.innerHTML='<p class="empty">لا يوجد مساهم بهذا الاسم. <a href="/community.html">كل المساهمين</a>.</p>';else dhadError(main,"تعذّر تحميل صفحة المساهم",one,e);});
-  }
-  one();
-})();
-</script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));</script>
+</div>
+<script src="/tasks.js?v=7"></script>
+<script src="/p-community.js?v=1"></script>
 </body>
 </html>

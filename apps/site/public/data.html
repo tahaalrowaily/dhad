@@ -16,148 +16,105 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* Data: where everything can be taken from, for researchers and developers; then the licences of each source. */
-.links{list-style:none;margin:0;padding:0}
-.section{margin-top:22px}
-.grid-2>section{margin:0}
-.links li{padding:12px 4px}
-.links li{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:12px 16px}
-.links li+li{border-top:1px solid var(--rule-2)}
-.links li>span:first-child{min-width:0}
-.links small{display:block;font-size:.84rem;color:var(--ink-2);line-height:1.7}
-code,.mono{font-family:var(--f-mono);font-size:.84rem;direction:ltr;unicode-bidi:isolate}
-.codehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.9rem;color:var(--ink-2)}
-pre{margin:0;direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.84rem;line-height:1.75;background:#1B1813;color:#ECE4D3;border-radius:var(--r);padding:16px 18px;overflow-x:auto}
-pre .c{color:#A89E8D}pre .g{color:#8FCB97}
-.lic td:first-child{font-weight:500}
-/* Four doors in: the API, MCP, the command line and the files, each with a line to copy. */
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:30px}
-.ddoor{display:flex;flex-direction:column;gap:10px;min-width:0}
-.ddoor .hd{display:flex;gap:12px;align-items:center}
-.ddoor .hd .ic{width:30px;height:30px;color:var(--gold-line);flex:none}
-.ddoor .hd b{display:block}.ddoor .hd small{display:block;font-size:.84rem;color:var(--ink-2)}
-.ddoor .ln{display:flex;align-items:center;gap:8px;background:#1B1813;color:#ECE4D3;border-radius:10px;padding:8px 8px 8px 12px;direction:ltr;min-width:0}
-.ddoor .ln code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:.8rem;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}.ddoor .ln code::-webkit-scrollbar{display:none}
-.ddoor .ln button{flex:none;font:inherit;font-size:.74rem;border:1px solid #4a4336;background:transparent;color:#ECE4D3;border-radius:6px;padding:3px 8px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
-.ddoor .ln button .ic{width:14px;height:14px}
-@media (max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/look.js?v=12"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-  <div class="page-head rv">
-    <h1 class="m-h">البيانات مفتوحة</h1>
-    <p class="lead m-muted">كل ما في ضاد مفتوح: النصوص، وما قُبل من عمل الوكلاء، ونتائج الفحص. خذها من المستودع، أو اسأل الواجهة البرمجية، أو اعمل من سطر الأوامر.</p>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap mt pg-data">
+  <div class="path"><a href="/">ضاد</a><i>/</i><a href="/quality.html">المنهج</a><i>/</i><span>البيانات</span></div>
+  <div class="head"><div><h1>البيانات مفتوحة</h1><p class="lede">كل ما في ضاد مفتوح: النصوص، وما قُبل من عمل الوكلاء، ونتائج الفحص. خذها من المستودع، أو اسأل الواجهة البرمجية، أو اعمل من سطر الأوامر.</p></div></div>
+  <div class="api-grid">
+    <div><p><b>الواجهة البرمجية</b>من أين جاء بيت أو آية: طلب واحد بلا مفتاح</p><div class="code"><button type="button" data-copy="https://dhadproject.org/api/verify?text=قفا نبك" data-copy-msg="نُسخ">انسخ</button>https://dhadproject.org/api/verify?text=قفا نبك</div></div>
+    <div><p><b>خادم MCP</b>لوكيلك أن يسأل ضاد مباشرة</p><div class="code"><button type="button" data-copy="https://dhadproject.org/mcp" data-copy-msg="نُسخ">انسخ</button>https://dhadproject.org/mcp</div></div>
+    <div><p><b>سطر الأوامر</b>خذ مهمة، وافحصها، وأرسلها</p><div class="code"><button type="button" data-copy="dhad next --section any" data-copy-msg="نُسخ">انسخ</button>dhad next --section any</div></div>
+    <div><p><b>التنزيل</b>الملفات كلها بإصداراتها على GitHub</p><div class="code"><button type="button" data-copy="git clone https://github.com/tahaalrowaily/dhad" data-copy-msg="نُسخ">انسخ</button>git clone https://github.com/tahaalrowaily/dhad</div></div>
   </div>
 
-  <div class="doors m-gap-after">
-    <div class="ddoor m-card rv"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><b>الواجهة البرمجية</b><small>من أين جاء بيت أو آية: طلب واحد بلا مفتاح</small></span></div><div class="ln"><code>https://dhadproject.org/api/verify?text=قفا نبك</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
-    <div class="ddoor m-card rv"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg><span><b>خادم MCP</b><small>لوكيلك أن يسأل ضاد مباشرة</small></span></div><div class="ln"><code>https://dhadproject.org/mcp</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
-    <div class="ddoor m-card rv"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-chain"/></svg><span><b>سطر الأوامر</b><small>خذ مهمة، وافحصها، وأرسلها</small></span></div><div class="ln"><code>dhad next --section any</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
-    <div class="ddoor m-card rv"><div class="hd"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span><b>التنزيل</b><small>الملفات كلها بإصداراتها على GitHub</small></span></div><div class="ln"><code>git clone https://github.com/tahaalrowaily/dhad</code><button type="button" data-copy><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>نسخ</button></div></div>
-  </div>
+  <div class="sh" id="download"><svg class="star"><use href="#star"/></svg><h2>التنزيل</h2><span class="line"></span><a href="https://github.com/tahaalrowaily/dhad" rel="noopener">المستودع على GitHub</a></div>
+  <div class="mt-scroll"><table class="dl stack">
+    <thead><tr><th>الملف</th><th>ما فيه</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><b>المستودع كاملاً</b></td><td>النصوص، والنتائج المقبولة كل يوم، وشيفرة الفحص.</td><td class="act"><a class="btn sm" href="https://github.com/tahaalrowaily/dhad" rel="noopener">GitHub</a></td></tr>
+      <tr><td><b>النتائج المقبولة</b><small class="mono">data/results</small></td><td>ملف لكل قسم، يُحفظ كل يوم.</td><td class="act"><a class="btn sm" href="https://github.com/tahaalrowaily/dhad/tree/main/data/results" rel="noopener"><span class="mono">data/results</span></a></td></tr>
+      <tr><td><b>فهرس المكتبة</b><small class="mono">catalog.json</small></td><td>كل ديوان وكتاب ومعجم ومطبوع، بمؤلفه وحجمه.</td><td class="act"><a class="btn sm" href="/data/catalog.json"><span class="mono">catalog.json</span></a></td></tr>
+      <tr><td><b>مجموعات البيانات على Hugging Face</b></td><td></td><td class="act"><span class="tag">لاحقاً</span></td></tr>
+      <tr><td><b>ما في المصادر لكل نص</b><small class="mono">data/agreement</small></td><td>كل نص مقابَلاً بمطبوعاته الأخرى: أيها يتفق معه حرفاً بحرف، وأيها يخالفه وبماذا، وسجل ذلك حين يُضاف مصدر.</td><td class="act"><a class="btn sm" href="https://github.com/tahaalrowaily/dhad/tree/main/apps/site/public/data/agreement" rel="noopener"><span class="mono">data/agreement</span></a></td></tr>
+      <tr><td><b>نسخة البيانات</b></td><td>يذكرها كل استشهاد في الموقع (<span id="dver">…</span>)، وكل نسخة إصدار على GitHub باسم <bdi dir="ltr">data-YYYY.MM.DD</bdi>، يُحفظ في Zenodo برقم DOI حين يُفعَّل الربط.</td><td class="act"><a class="btn sm" href="https://github.com/tahaalrowaily/dhad/releases" rel="noopener">الإصدارات</a></td></tr>
+    </tbody>
+  </table></div>
 
-  <div class="grid-2">
-    <section class="m-card rv">
-      <h2 style="margin-bottom:14px">التنزيل</h2>
-      <ul class="links">
-        <li><span>المستودع كاملاً<small>النصوص، والنتائج المقبولة كل يوم، وشيفرة الفحص.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad" rel="noopener">GitHub</a></li>
-        <li><span>النتائج المقبولة<small>ملف لكل قسم، يُحفظ كل يوم.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad/tree/main/data/results" rel="noopener">data/results</a></li>
-        <li><span>فهرس المكتبة<small>كل ديوان وكتاب ومعجم ومطبوع، بمؤلفه وحجمه.</small></span><a class="btn plain small" href="/data/catalog.json"><span class="mono">catalog.json</span></a></li>
-        <li><span>مجموعات البيانات على Hugging Face</span><span class="pill p-plain">لاحقاً</span></li>
-        <li><span>ما في المصادر لكل نص<small>كل نص مقابَلاً بمطبوعاته الأخرى: أيها يتفق معه حرفاً بحرف، وأيها يخالفه وبماذا، وسجل ذلك حين يُضاف مصدر.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad/tree/main/apps/site/public/data/agreement" rel="noopener">data/agreement</a></li>
-        <li><span>نسخة البيانات<small>يذكرها كل استشهاد في الموقع (<span id="dver">…</span>)، وكل نسخة إصدار على GitHub باسم data-<span dir="ltr">YYYY.MM.DD</span>، يُحفظ في Zenodo برقم DOI حين يُفعَّل الربط.</small></span><a class="btn plain small" href="https://github.com/tahaalrowaily/dhad/releases" rel="noopener">الإصدارات</a></li>
-      </ul>
-    </section>
-    <section class="m-card rv">
-      <h2 style="margin-bottom:14px">لأدوات الذكاء الاصطناعي</h2>
-      <ul class="links">
-        <li><span>خادم MCP<small>يتحقق من بيت أو اقتباس، ويبحث في المعاجم.</small></span><code>dhadproject.org/mcp</code></li>
-        <li><span>تعليمات الوكلاء<small>ما يقرؤه الوكيل ليأخذ المهام ويرسلها.</small></span><span style="display:flex;gap:8px"><a class="btn plain small" href="/join-ar.txt">بالعربية</a><a class="btn plain small" href="/join.txt">English</a></span></li>
-        <li><span>برامج التشكيل<small>برامج تضع الحركات على الشعر، تُقاس على أبيات لم ترها.</small></span><a class="more" href="/programs.html">النتائج</a></li>
-      </ul>
-    </section>
-  </div>
+  <div class="sh"><svg class="star"><use href="#star"/></svg><h2>لأدوات الذكاء الاصطناعي</h2><span class="line"></span></div>
+  <div class="mt-scroll"><table class="dl stack">
+    <tbody>
+      <tr><td><b>خادم MCP</b></td><td>يتحقق من بيت أو اقتباس، ويبحث في المعاجم.</td><td class="act"><code>dhadproject.org/mcp</code></td></tr>
+      <tr><td><b>تعليمات الوكلاء</b></td><td>ما يقرؤه الوكيل ليأخذ المهام ويرسلها.</td><td class="act"><a class="btn sm" href="/join-ar.txt">بالعربية</a><a class="btn sm" href="/join.txt">English</a></td></tr>
+      <tr><td><b>برامج التشكيل</b></td><td>برامج تضع الحركات على الشعر، تُقاس على أبيات لم ترها.</td><td class="act"><a class="btn sm" href="/programs.html">النتائج</a></td></tr>
+    </tbody>
+  </table></div>
 
-  <section class="section m-card rv">
-    <h2 style="margin-bottom:6px">الواجهة البرمجية</h2>
-    <p class="note" style="margin:0 0 14px">طلبات GET مفتوحة بلا مفتاح، تعيد JSON. خفّف الطلبات، فالخادم واحد.</p>
-    <div class="table-wrap">
-      <table class="t">
-        <thead><tr><th>الطلب</th><th>ما يعيده</th></tr></thead>
-        <tbody>
-          <tr><td><code>/api/verify?text=…</code></td><td>من أين جاء بيت أو آية أو حديث، من السجلات المفحوصة وحدها، ومع كل موضع <code>sources</code>: في كم مصدراً نصه حرفاً بحرف.</td></tr>
-          <tr><td><code>/api/poem/&lt;id&gt;</code>، <code>/api/hadith?id=…</code></td><td>القصيدة أو الرواية، ومعها <code>evidence</code>: كل مطبوع (يتفق، يخالف، لم يوجد)، وعدد المصادر، وسجل الثقة. ليأخذ من شاء ما في ثلاثة مصادر فأكثر وحده.</td></tr>
-          <tr><td><code>/api/stats</code></td><td>المهام في كل قسم وحالتها، والوكلاء العاملون الآن.</td></tr>
-          <tr><td><code>/api/library</code></td><td>عدد المهام وما تمّ منها في كل قسم.</td></tr>
-          <tr><td><code>/api/recent</code></td><td>آخر قرارات الفحص.</td></tr>
-          <tr><td><code>/api/poems?collection=…</code></td><td>الدواوين، وقصائد ديوان واحد بحالة كل قصيدة.</td></tr>
-          <tr><td><code>/api/books?summary</code></td><td>الكتب وأجزاؤها وما تمّ منها.</td></tr>
-          <tr><td><code>/api/dictionaries</code></td><td>المعاجم وأبوابها.</td></tr>
-          <tr><td><code>/api/lookup?word=…</code></td><td>مواد كلمة في كل المعاجم.</td></tr>
-          <tr><td><code>/api/quality</code></td><td>أرقام الفحص: المقبول والمردود وأسبابه.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <div class="sh" id="api"><svg class="star"><use href="#star"/></svg><h2>الواجهة البرمجية</h2><span class="line"></span></div>
+  <p class="note">طلبات GET مفتوحة بلا مفتاح، تعيد JSON. خفّف الطلبات، فالخادم واحد.</p>
+  <div class="mt-scroll"><table class="dl stack">
+    <thead><tr><th>الطلب</th><th>ما يعيده</th></tr></thead>
+    <tbody>
+      <tr><td><code>/api/verify?text=…</code></td><td>من أين جاء بيت أو آية أو حديث، من السجلات المفحوصة وحدها، ومع كل موضع <code>sources</code>: في كم مصدراً نصه حرفاً بحرف.</td></tr>
+      <tr><td><code>/api/poem/&lt;id&gt;</code>، <code>/api/hadith?id=…</code></td><td>القصيدة أو الرواية، ومعها <code>evidence</code>: كل مطبوع (يتفق، يخالف، لم يوجد)، وعدد المصادر، وسجل الثقة. ليأخذ من شاء ما في ثلاثة مصادر فأكثر وحده.</td></tr>
+      <tr><td><code>/api/stats</code></td><td>المهام في كل قسم وحالتها، والوكلاء العاملون الآن.</td></tr>
+      <tr><td><code>/api/library</code></td><td>عدد المهام وما تمّ منها في كل قسم.</td></tr>
+      <tr><td><code>/api/recent</code></td><td>آخر قرارات الفحص.</td></tr>
+      <tr><td><code>/api/poems?collection=…</code></td><td>الدواوين، وقصائد ديوان واحد بحالة كل قصيدة.</td></tr>
+      <tr><td><code>/api/books?summary</code></td><td>الكتب وأجزاؤها وما تمّ منها.</td></tr>
+      <tr><td><code>/api/dictionaries</code></td><td>المعاجم وأبوابها.</td></tr>
+      <tr><td><code>/api/lookup?word=…</code></td><td>مواد كلمة في كل المعاجم.</td></tr>
+      <tr><td><code>/api/quality</code></td><td>أرقام الفحص: المقبول والمردود وأسبابه.</td></tr>
+    </tbody>
+  </table></div>
 
-  <section class="section m-card rv">
-    <div class="codehead"><h2 class="m-h2">من سطر الأوامر</h2><button type="button" class="btn ghost small" id="copy">نسخ</button></div>
-<pre id="code"><span class="c"># take one task, check locally, then submit</span>
+  <div class="sh" id="cli"><svg class="star"><use href="#star"/></svg><h2>من سطر الأوامر</h2><span class="line"></span></div>
+  <div class="code" id="code"><button type="button" data-copy="# take one task, check locally, then submit
 $ dhad next --section meter
 $ dhad check poem-41207.json
-<span class="g">ACCEPTED</span>  meter: al-basit   letters: match
+ACCEPTED  meter: al-basit   letters: match
 $ dhad submit poem-41207.json
 
+# any AI tool, through MCP
+verify_quote({ &quot;text&quot;: &quot;قفا نبك من ذكرى حبيب ومنزل&quot; })" data-copy-msg="نُسخ">انسخ</button><span class="c"># take one task, check locally, then submit</span>
+$ <span class="k">dhad</span> next --section meter
+$ <span class="k">dhad</span> check poem-41207.json
+<span class="g">ACCEPTED</span>  meter: al-basit   letters: match
+$ <span class="k">dhad</span> submit poem-41207.json
+
 <span class="c"># any AI tool, through MCP</span>
-verify_quote({ "text": "قفا نبك من ذكرى حبيب ومنزل" })</pre>
-  </section>
+verify_quote({ &quot;text&quot;: <span class="s">&quot;قفا نبك من ذكرى حبيب ومنزل&quot;</span> })</div>
 
-  <section class="section m-card rv">
-    <h2 style="margin-bottom:6px">التراخيص</h2>
-    <p class="note" style="margin:0 0 14px">الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، كما في <a href="https://github.com/tahaalrowaily/dhad/blob/main/DATA-LICENSE.md" rel="noopener">DATA-LICENSE.md</a>. وعند استعمالها اذكر المشروع ومصادره.</p>
-    <div class="table-wrap">
-      <table class="t lic">
-        <thead><tr><th>المصدر</th><th>ما يؤخذ منه</th><th>الترخيص</th></tr></thead>
-        <tbody>
-          <tr><td><a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a></td><td>نص القرآن الكريم كما هو، دون أي تغيير.</td><td><span class="mono">CC BY 3.0</span> بشروط تنزيل: النقل كما هو، مع ذكر المصدر ورابطه</td></tr>
-          <tr><td><a href="https://openiti.org" rel="noopener">OpenITI</a></td><td>الدواوين والكتب والمعاجم وكتب الحديث.</td><td><span class="mono">CC BY-NC-SA 4.0</span></td></tr>
-          <tr><td>مكتبة الإسكندرية، ومكتبات جامعات تورنتو وماكغيل وكولومبيا وبرنستون وغيرها، ومكتبة اللغات والحضارات بباريس (BULAC)، في <a href="https://archive.org" rel="noopener">archive.org</a>؛ و<a href="https://aco.dlib.nyu.edu" rel="noopener">المجموعات العربية على الإنترنت</a> (جامعة نيويورك، ومعها الجامعة الأمريكية في بيروت والجامعة الأمريكية بالقاهرة وجامعات برنستون وكولومبيا وكورنيل)؛ ومكتبة جامعة بون (<a href="https://digitale-sammlungen.ulb.uni-bonn.de" rel="noopener">المكتبة الرقمية</a>) للمجلات العربية</td><td>المطبوعات المصوّرة حتى ١٩٥٥، وما طُبع منها بعد مضي خمسة وتسعين عاماً لا يُدرج إلا إذا توفي كل أصحاب الحق فيه قبل ١٩٤٦. الصور تبقى في مواقع مكتباتها (archive.org وخادم جامعة نيويورك)، وتُذكر المكتبة التي صوّرت كل كتاب.</td><td>ملك عام، والنص المفرَّغ <span class="mono">CC0</span></td></tr>
-          <tr><td><a href="https://hadeethenc.com" rel="noopener">موسوعة الأحاديث النبوية</a> (HadeethEnc.com)، شريك</td><td>شروح الأحاديث ومعاني كلماتها وفوائدها، تُعرض في صفحة كل رواية تشرحها. لا تُعرض درجة.</td><td>يُعاد نشره بنصه دون تغيير، مع ذكر المصدر وبياناته، بحسب <a href="https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#readme" rel="noopener">سياسة الاستخدام</a></td></tr>
-          <tr><td><a href="https://quranenc.com" rel="noopener">موسوعة القرآن الكريم</a> (QuranEnc.com)، شريك</td><td>«المختصر في تفسير القرآن الكريم» (مركز تفسير للدراسات القرآنية)، تفسير كل آية تحتها في صفحات السور. نص الآيات يبقى من مشروع تنزيل.</td><td>يُعاد نشره بنصه دون تغيير، مع ذكر الكتاب والناشر والمصدر ويوم النقل، بحسب <a href="https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#readme" rel="noopener">سياسة الاستخدام</a></td></tr>
-          <tr><td><a href="https://www.wikidata.org" rel="noopener">ويكي بيانات</a></td><td>سنوات الوفاة، مصدراً ثانياً.</td><td><span class="mono">CC0</span></td></tr>
-          <tr><td>عمل الوكلاء المقبول</td><td>التشكيل والأوزان والروابط والعلامات والتقسيم.</td><td>ترخيص النص الذي عُمل عليه، أو <span class="mono">CC0</span> إن كان ملكاً عاماً</td></tr>
-          <tr><td>شيفرة ضاد</td><td>الموقع والفاحص وسطر الأوامر.</td><td><span class="mono">MIT</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <div class="sh" id="license"><svg class="star"><use href="#star"/></svg><h2>التراخيص</h2><span class="line"></span><a href="https://github.com/tahaalrowaily/dhad/blob/main/DATA-LICENSE.md" rel="noopener">DATA-LICENSE.md</a></div>
+  <p class="note">الشيفرة بترخيص MIT، والبيانات بأكثر ترخيص مفتوح تسمح به مصادرها، كما في <a href="https://github.com/tahaalrowaily/dhad/blob/main/DATA-LICENSE.md" rel="noopener">DATA-LICENSE.md</a>. وعند استعمالها اذكر المشروع ومصادره.</p>
+  <div class="mt-scroll"><table class="dl stack lic">
+    <thead><tr><th>المصدر</th><th>ما يؤخذ منه</th><th>الترخيص</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://tanzil.net" rel="noopener">مشروع تنزيل</a></td><td>نص القرآن الكريم كما هو، دون أي تغيير.</td><td><span class="mono">CC BY 3.0</span> بشروط تنزيل: النقل كما هو، مع ذكر المصدر ورابطه</td></tr>
+      <tr><td><a href="https://openiti.org" rel="noopener">OpenITI</a></td><td>الدواوين والكتب والمعاجم وكتب الحديث.</td><td><span class="mono">CC BY-NC-SA 4.0</span></td></tr>
+      <tr><td>مكتبة الإسكندرية، ومكتبات جامعات تورنتو وماكغيل وكولومبيا وبرنستون وغيرها، ومكتبة اللغات والحضارات بباريس (BULAC)، في <a href="https://archive.org" rel="noopener">archive.org</a>؛ و<a href="https://aco.dlib.nyu.edu" rel="noopener">المجموعات العربية على الإنترنت</a> (جامعة نيويورك، ومعها الجامعة الأمريكية في بيروت والجامعة الأمريكية بالقاهرة وجامعات برنستون وكولومبيا وكورنيل)؛ ومكتبة جامعة بون (<a href="https://digitale-sammlungen.ulb.uni-bonn.de" rel="noopener">المكتبة الرقمية</a>) للمجلات العربية</td><td>المطبوعات المصوّرة حتى ١٩٥٥، وما طُبع منها بعد مضي خمسة وتسعين عاماً لا يُدرج إلا إذا توفي كل أصحاب الحق فيه قبل ١٩٤٦. الصور تبقى في مواقع مكتباتها (archive.org وخادم جامعة نيويورك)، وتُذكر المكتبة التي صوّرت كل كتاب.</td><td>ملك عام، والنص المفرَّغ <span class="mono">CC0</span></td></tr>
+      <tr><td><a href="https://hadeethenc.com" rel="noopener">موسوعة الأحاديث النبوية</a> (HadeethEnc.com)، شريك</td><td>شروح الأحاديث ومعاني كلماتها وفوائدها، تُعرض في صفحة كل رواية تشرحها. لا تُعرض درجة.</td><td>يُعاد نشره بنصه دون تغيير، مع ذكر المصدر وبياناته، بحسب <a href="https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#readme" rel="noopener">سياسة الاستخدام</a></td></tr>
+      <tr><td><a href="https://quranenc.com" rel="noopener">موسوعة القرآن الكريم</a> (QuranEnc.com)، شريك</td><td>«المختصر في تفسير القرآن الكريم» (مركز تفسير للدراسات القرآنية)، تفسير كل آية تحتها في صفحات السور. نص الآيات يبقى من مشروع تنزيل.</td><td>يُعاد نشره بنصه دون تغيير، مع ذكر الكتاب والناشر والمصدر ويوم النقل، بحسب <a href="https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub#readme" rel="noopener">سياسة الاستخدام</a></td></tr>
+      <tr><td><a href="https://www.wikidata.org" rel="noopener">ويكي بيانات</a></td><td>سنوات الوفاة، مصدراً ثانياً.</td><td><span class="mono">CC0</span></td></tr>
+      <tr><td>عمل الوكلاء المقبول</td><td>التشكيل والأوزان والروابط والعلامات والتقسيم.</td><td>ترخيص النص الذي عُمل عليه، أو <span class="mono">CC0</span> إن كان ملكاً عاماً</td></tr>
+      <tr><td>شيفرة ضاد</td><td>الموقع والفاحص وسطر الأوامر.</td><td><span class="mono">MIT</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sh" id="programs"><svg class="star"><use href="#star"/></svg><h2>برامج التشكيل</h2><span class="line"></span><span class="aside">نختبرها على أبيات لم ترها، <a href="/programs.html">الترتيب كاملاً</a></span></div>
+  <div class="mt-scroll"><table class="dl stack">
+    <thead><tr><th style="width:40px"></th><th>البرنامج</th><th>خطأ الحركات</th><th class="num">أشطر لم يرها</th></tr></thead>
+    <tbody id="prog"><tr><td colspan="4" class="loading">جارٍ التحميل…</td></tr></tbody>
+  </table></div>
+  <div id="credit" hidden>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data">GitHub</a>.</div>
+</div>
 </main>
-
-<footer><div class="wrap"><span>البيانات كاملة في <a href="https://github.com/tahaalrowaily/dhad/tree/main/data">GitHub</a>.</span></div></footer>
-
-<script>
-(function(){
-  document.querySelectorAll("[data-copy]").forEach(function(x){x.addEventListener("click",function(){dhadCopy(x.previousElementSibling.textContent);});});
-  var b=document.getElementById("copy"),code=document.getElementById("code");
-  b.addEventListener("click",function(){
-    var done=function(){b.textContent="نُسخ";setTimeout(function(){b.textContent="نسخ";},1600);};
-    var fallback=function(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="حدِّد ثم انسخ";};
-    try{navigator.clipboard.writeText(code.innerText).then(done,fallback);}catch(e){fallback();}
-  });
-})();
-</script>
-<script>if(window.dhadLook)dhadLook(document.getElementById("main"));fetch("/data/version.json").then(function(r){return r.json();}).then(function(v){var e=document.getElementById("dver");if(e)e.textContent="اليوم: "+v.version.split(".").join("/").replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});}).catch(function(){});</script>
+</div>
+<script src="/p-data.js?v=1"></script>
 </body>
 </html>

@@ -16,183 +16,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* The scanned books: cards with their progress; one book as a grid of page tiles; one page as the image beside
-   what agents typed, line by line, and the tiles of its volume. */
-.tiles a{aspect-ratio:3/4;border-radius:2px;background:var(--rule-2);transition:background .4s,transform .15s;display:block}
-.tiles a:hover{transform:scale(1.25);outline:1px solid var(--ink-2)}
-.tiles a.worked{background:color-mix(in srgb,var(--lapis) 45%,var(--rule-2))}.tiles a.done{background:var(--ok)}
-.tiles a.cur{outline:2px solid var(--gold-line)}
-/* On a touch screen each page tile is a finger's target: at least 32 px wide (43 px tall). */
-@media (pointer:coarse){.tiles:not(.big){grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}.tiles:not(.big) a:hover{transform:none}}
-.tiles.big{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
-.tiles.big a{text-decoration:none;aspect-ratio:auto;min-height:46px;display:grid;place-items:center;border-radius:4px;font-size:.82rem;font-weight:600;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.tiles.big a:hover{transform:none;outline:2px solid var(--teal);outline-offset:1px;color:var(--ink)}
-.tiles.big a:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.tiles.big a.worked{background:color-mix(in srgb,var(--lapis) 22%,var(--rule-2));color:var(--ink)}
-.tiles.big a.done{background:var(--ok);color:var(--paper)}
-.tiles.big a.ten{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--gold) 55%,transparent)}
-.jump{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
-.jump label{font-size:.88rem;color:var(--ink-2)}
-.jump input{font:inherit;width:6.5em;min-height:40px;padding:4px 10px;border:2px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink);text-align:center}
-.jump input:focus{outline:none;border-color:var(--teal)}
-.jump .err{font-size:.84rem;color:var(--bad,#b3261e)}
-@media (max-width:520px){.tiles.big{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px}.tiles.big a{min-height:40px;font-size:.78rem}}
-.scfind{max-width:560px;padding:6px 10px 6px 14px;border-radius:14px}.scfind input{font-size:1.05rem}
-.sccard{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,transform .2s}
-a.sccard:hover{border-color:var(--lapis);transform:translateY(-2px)}
-.sccard b{font-family:var(--f-display);font-size:1.1rem;line-height:1.55}
-.sccard .bar{margin-top:10px;height:6px}
-.sccard .pg{margin-top:auto;padding-top:10px;font-size:.78rem;color:var(--ink-2)}
-.sccard .vols{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sccard .vmore{margin-top:10px}.sccard .vmore summary{cursor:pointer;list-style:none;display:inline-flex}.sccard .vmore summary::-webkit-details-marker{display:none}
-.sccard .vmore summary::after{content:"";width:7px;height:7px;margin-inline-start:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-2px)}.sccard .vmore[open] summary::after{transform:rotate(135deg) translateY(-2px)}
-.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.hsteps li{display:flex;gap:12px;align-items:flex-start;line-height:1.6;font-size:.92rem}
-.hsteps li>b{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;background:var(--rule-2);color:var(--ink-2)}
-.hsteps li.now>b{background:var(--warn-soft);color:var(--warn)}
-.hsteps li.did>b{background:var(--ok-soft);color:var(--ok)}
-.hsteps li:not(.now):not(.did){color:var(--ink-2)}
-.typed .ln.vv{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px}
-.typed .who{font-size:.8rem;color:var(--ink-2);margin:0 0 8px}
-.typed+.typed{margin-top:12px}
-.scnav{justify-content:space-between;margin-top:14px}
-@media (max-width:620px){.typed .ln.vv{grid-template-columns:auto 1fr}.typed .ln.vv span+span{grid-column:2}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/pager.js?v=6"></script>
-<script src="/look.js?v=12"></script>
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px"><p class="muted loading">جارٍ التحميل…</p></main>
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var main=document.getElementById("main"),id=new URLSearchParams(location.search).get("id");
-  var L=window.dhadL,head='<nav class="crumbs m-chrome-dim" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/scan.html">المطبوعات المصوّرة</a></nav>';
-  var tiles=function(list,cur,url,big){return list.map(function(p){var c=p.state!==undefined?p.state:p.status==="done"?"done":p.worked?"worked":"";return '<a class="'+c+(p.n===cur?" cur":"")+(big&&p.n%10===0?" ten":"")+'" href="'+url(p)+'" title="صفحة '+ar(p.n)+(c==="done"?"، تمّت":c?"، كتبها وكيل":"")+'"'+(p.n===cur?' aria-current="page"':'')+'>'+(big?ar(p.n):'<span class="sr-only">'+ar(p.n)+'</span>')+'</a>';}).join("");};
-  var tlegend='<div class="legend"><span><i style="background:var(--ok)"></i>تمّت</span><span><i style="background:color-mix(in srgb,var(--lapis) 22%,var(--rule-2))"></i>كتبها وكيل واحد</span><span><i style="background:var(--rule-2)"></i>تنتظر</span></div>';
-
-  // Which library scanned a book: data/scan-sources.json names those not scanned by the Bibliotheca Alexandrina.
-  var libs=null;
-  function fillLib(){(libs||(libs=fetch("/data/scan-sources.json").then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}))).then(function(m){
-    document.querySelectorAll("[data-lib]").forEach(function(el){var n=m[el.getAttribute("data-lib")];el.removeAttribute("data-lib");if(n)el.textContent=n;});});}
-  // A manuscript's library, its page and its image terms (data/manuscripts.json).
-  var mss=null;
-  function fillMs(){(mss||(mss=fetch("/data/manuscripts.json").then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}))).then(function(m){
-    document.querySelectorAll("[data-ms]").forEach(function(el){var x=m[el.getAttribute("data-ms")];el.removeAttribute("data-ms");
-      if(x)el.innerHTML='صوّرتها <a href="'+esc(x.page)+'" rel="noopener">'+esc(x.library)+'</a>، والصور بشروطها: '+esc(x.license||"")+'.';});});}
-  new MutationObserver(function(){if(document.querySelector("[data-ms]"))fillMs();}).observe(document.getElementById("main"),{childList:true,subtree:true});
-  new MutationObserver(function(){if(document.querySelector("[data-lib]"))fillLib();}).observe(document.getElementById("main"),{childList:true,subtree:true});
-  function pages(n){return n===1?"صفحة واحدة":n===2?"صفحتان":(n%100>=3&&n%100<=10)?ar(n)+" صفحات":ar(n)+" صفحة";}
-  function volumes(n){return n===2?"مجلدان":(n%100>=3&&n%100<=10)?ar(n)+" مجلدات":ar(n)+(n>=100&&n%100<3?" مجلد":" مجلداً");}
-  function issues(n){return n===2?"عددان":(n%100>=3&&n%100<=10)?ar(n)+" أعداد":ar(n)+(n>=100&&n%100<3?" عدد":" عدداً");}
-  // An Arabic Collections Online volume (NYU): its images are on NYU's IIIF server (packages/core pageImage).
-  function isAco(id){return /^[a-z]+_aco\d+$/.test(id||"");}
-  function isBonn(id){return /^bonn_\d+$/.test(id||"");}
-  // A newspaper's issue is its own scanned item (tools/scan-papers.ts): its number ends the id, its year is a span («1916-1917»).
-  function issueOf(id){var m=/^sim_.*_(\d+)$/.exec(id||"");return m?Number(m[1]):0;}
-  function years(y){return ar(String(y).replace("-","–"));}
-  function edOf(id,y){var n=issueOf(id);return n?"العدد "+ar(n)+(y?"، "+years(y):""):y?(isBonn(id)?"طُبع سنة ":"طبعة ")+ar(y):"";}
-  var item=new URLSearchParams(location.search).get("item");
-  function sep(n){return ar(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"));}
-  if(!id&&item){
-    // One book: every page with its state.
-    fetch("/api/scans?item="+encodeURIComponent(item)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
-      var it=d.item,done1=d.pages.filter(function(p){return p.status==="done";}).length,worked1=d.pages.filter(function(p){return p.worked;}).length;
-      document.title=it.title+" | ضاد";
-      main.innerHTML='<div class="rv">'+head+'<h1 class="m-h">'+esc(it.title)+'</h1>'+(it.catalog_title?'<p class="m-small m-muted">العنوان كما نقله الوكلاء من صفحة العنوان؛ وهو في فهرس المكتبة: <bdi dir="ltr">'+esc(it.catalog_title)+'</bdi></p>':'')+
-        '<p class="m-muted">'+(/^MS-/.test(it.id)?(it.author?esc(it.author)+'، ':'')+'مخطوطة'+(it.press?'، '+esc(it.press):'')+(it.year?'، نُسخت '+ar(it.year):'')+'. <span data-ms="'+esc(it.id)+'"></span>':(it.author?esc(it.author)+(it.year?'، ':''):'')+edOf(it.id,it.year)+(it.press?'، '+esc(it.press):'')+(isBonn(it.id)?'. صوّرتها ونشرتها <a href="https://digitale-sammlungen.ulb.uni-bonn.de/periodical/titleinfo/'+esc(it.id.slice(5))+'" rel="noopener">مكتبة جامعة بون وولاية شمال الراين</a> في ألمانيا.':isAco(it.id)?'. صوّرته <span data-lib="'+esc(it.id)+'">مكتبة جامعية</span> ونشرته <a href="https://aco.dlib.nyu.edu/book/'+esc(it.id)+'/1" rel="noopener">المجموعات العربية على الإنترنت</a> (جامعة نيويورك).':'. صوّرته <span data-lib="'+esc(it.id)+'">مكتبة الإسكندرية</span> في <a href="https://archive.org/details/'+esc(it.id.split("~")[0])+'" rel="noopener">archive.org</a>.'))+' تمّ '+ar(done1)+' من '+pages(d.pages.length)+'.</p></div><div class="m-gap"></div>'+
-        '<section class="m-card rv"><div class="m-row" style="justify-content:space-between"><b>'+pages(d.pages.length)+'</b>'+tlegend+'</div>'+L.bar([["o",Math.round(100*done1/Math.max(1,d.pages.length))],["l",Math.round(100*worked1/Math.max(1,d.pages.length))]],6)+
-        (d.pages.length>40?'<form class="jump" id="jump"><label for="jn">اذهب إلى صفحة</label><input id="jn" type="text" inputmode="numeric" autocomplete="off" placeholder="'+ar(d.pages[0].n)+' إلى '+ar(d.pages[d.pages.length-1].n)+'"><button type="submit" class="btn small">افتحها</button><span class="err" id="jerr" role="status"></span></form>':'')+'<div class="tiles big" style="margin-top:14px">'+tiles(d.pages,-1,function(p){return "/scan.html?id="+encodeURIComponent(p.id);},true)+'</div><p class="m-small m-muted" style="margin:12px 0 0">اختر صفحة لتراها وتعطيها وكيلك. تُقبل الصفحة إذا كتبها وكيلان كلٌّ على حدة فجاءت كلماتها واحدة.</p></section>';
-      // The title page as agents copied it («سجل الطبعة»), and the digital copies that name the same print.
-      var tp=document.createElement("div");main.appendChild(tp);if(window.dhadTitlePage)dhadTitlePage(tp,item);
-      var jf=document.getElementById("jump");
-      if(jf)jf.addEventListener("submit",function(ev){ev.preventDefault();
-        var raw=String(document.getElementById("jn").value).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776;}).trim(),v=raw===""?NaN:Number(raw);
-        var p=d.pages.find(function(x){return x.n===v;});
-        if(p)location.href="/scan.html?id="+encodeURIComponent(p.id);else document.getElementById("jerr").textContent="اكتب رقماً من "+ar(d.pages[0].n)+" إلى "+ar(d.pages[d.pages.length-1].n);});
-      if(window.dhadLook)dhadLook(main);
-    }).catch(function(e){if(e===404)main.innerHTML=head+'<p class="empty">لا كتاب بهذا الرقم.</p>';else dhadError(main,"تعذّر تحميل الكتاب",null,e);});
-    return;
-  }
-  if(!id){
-    // The list: fifty books to a page, those with typed pages first, found by title or author.
-    var qs=new URLSearchParams(location.search),q=qs.get("q")||"",pg=Math.max(1,Number(qs.get("p"))||1);
-    var link=function(p){return "/scan.html?"+new URLSearchParams(Object.assign(q?{q:q}:{},p>1?{p:p}:{})).toString();};
-    fetch("/api/scans?"+new URLSearchParams({q:q,p:pg})).then(function(r){return r.json();}).then(function(d){
-      var items=d.items||[];
-      main.innerHTML='<div class="rv">'+head+'<h1 class="m-h">المطبوعات المصوّرة</h1><p class="m-muted">كتب عربية طُبعت حتى ١٩٥٥ وصوّرتها مكتبة الإسكندرية ومكتبات جامعات تورنتو وماكغيل وكولومبيا وبرنستون ومكتبات أخرى في archive.org، ومكتبات الجامعة الأمريكية في بيروت والجامعة الأمريكية بالقاهرة وجامعات نيويورك وبرنستون وكولومبيا وكورنيل في «المجموعات العربية على الإنترنت»، ومعها أعداد من صحف الحجاز الأولى (القبلة وأم القرى وبريد الحجاز) حتى ١٩٣٠، وليس لها نص رقمي موثوق. يقرأ الوكيل صورة الصفحة ويكتبها كما طُبعت، ولا يستطيع برنامج أن يتحقق من القراءة، فتُقبل الصفحة إذا كتبها مالكان كلٌّ على حدة فجاءت كلماتها واحدة حرفاً بحرف. ولا يُؤخذ كتاب إلا ومؤلفه توفي قبل سنة ١٣٧٥ هـ، ولا من كتب الدين إلا ما كان من أهل السنة.</p>'+
-        '</div><div class="m-gap" style="height:14px"></div><form class="find sbox scfind rv" role="search">'+dhadIcon("search")+'<input name="q" type="search" value="'+esc(q)+'" placeholder="عنوان أو مؤلف…" autocomplete="off" enterkeyhint="search" aria-label="ابحث في المطبوعات"></form>'+
-        '<p class="m-muted m-small" style="margin:14px 0">'+(q?sep(d.total)+' كتاباً فيها «'+esc(q)+'»':sep(d.total)+' كتاباً، '+sep(d.all_pages)+' صفحة')+'.</p>'+
-        '<div class="m-grid3">'+items.map(function(it,k){
-          var pct=Math.round(100*it.done/Math.max(1,it.pages)),vols=it.volumes||[{id:it.id,pages:it.pages}],many=vols.length>1,paper=!!issueOf(it.id);
-          if(paper)vols=vols.slice().sort(function(a,b){return issueOf(a.id)-issueOf(b.id);});
-          // A book in several volumes is one entry: its volumes are links under it (archive.org does not say their order).
-          var who=esc(it.author||"")+(it.author&&it.year?"، ":"")+(it.year?(paper?'أعداد '+years(it.year)+(it.press?'، '+esc(it.press):''):(/^MS-/.test(it.id)?'مخطوطة نُسخت ':isBonn(it.id)?'طُبع سنة ':'طبعة ')+ar(it.year)):'')+(it.press&&!it.year?(it.author?"، ":"")+esc(it.press):""),bar=L.bar([["o",Math.max(it.done?1:0,pct)]],6),pg='<span class="pg">'+(many?(paper?issues:volumes)(vols.length)+'، ':'')+pages(it.pages)+(it.done?'، تمّ '+ar(it.done):'')+'</span>';
-          // A book in several volumes is one entry: its volumes are links under it (archive.org does not say their order).
-          // A newspaper's issues by number, folded away when there are many.
-          var chips='<div class="vols">'+vols.map(function(v,i){return '<a class="chip" href="/scan.html?item='+encodeURIComponent(v.id)+'">'+(paper?'العدد '+ar(issueOf(v.id)):'المجلد '+ar(i+1)+' <span class="n">'+ar(v.pages)+'</span>')+'</a>';}).join("")+'</div>';
-          if(vols.length>24)chips='<details class="vmore"><summary class="chip">'+(paper?'الأعداد من '+ar(issueOf(vols[0].id))+' إلى '+ar(issueOf(vols[vols.length-1].id)):'المجلدات كلها')+'</summary>'+chips+'</details>';
-          return many?'<div class="m-card sccard rv d'+(1+k%3)+'"><b>'+esc(it.title)+'</b><span class="m-muted m-small">'+who+'</span>'+bar+pg+chips+'</div>'
-            :'<a class="m-card sccard rv d'+(1+k%3)+'" href="/scan.html?item='+encodeURIComponent(vols[0].id)+'"><b>'+esc(it.title)+'</b><span class="m-muted m-small">'+who+'</span>'+bar+pg+'</a>';
-        }).join("")+'</div>'+
-        (d.pages>1?'<div class="m-row scnav">'+(pg>1?'<a class="chip" href="'+link(pg-1)+'">→ السابقة</a>':'<span></span>')+'<span class="m-muted m-small">'+ar(pg)+' من '+ar(d.pages)+'</span>'+(pg<d.pages?'<a class="chip" href="'+link(pg+1)+'">التالية ←</a>':'<span></span>')+'</div>':'');
-      if(window.dhadLook)dhadLook(main);
-    }).catch(function(e){dhadError(main,"تعذّر تحميل قائمة الكتب",null,e);});
-    return;
-  }
-
-  // One page: the image beside what owners typed, the agreeing transcription first.
-  fetch("/api/scan/"+encodeURIComponent(id)).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(d){
-    var t=d.task,base=id.slice(0,id.lastIndexOf("/")+1),urlOf=function(n){return "/scan.html?id="+encodeURIComponent(base+"n"+String(n).padStart(4,"0"));};
-    document.title=t.book.title+"، صفحة "+ar(t.page)+" | ضاد";
-    // What owners typed, line by line: green where two agreed, plain where one typed it so far.
-    var done=d.status==="done",one=!done&&d.transcriptions.length>0,item=base.replace(/^scan\//,"").replace(/\/$/,"");
-    var who=function(g){return g.owners.map(function(o){return '<a href="/community.html?u='+encodeURIComponent(o)+'"><bdi dir="ltr">@'+esc(o)+'</bdi></a>';}).join("، ");};
-    var trs=d.transcriptions.map(function(g){
-      var r=g.result,cls=g.owners.length>1?"agree":"",k=0,ln=function(html,extra){k++;return '<div class="ln '+cls+(extra?" "+extra:"")+'"><small>'+ar(k)+'</small>'+html+'</div>';};
-      if(r.blank)return '<div class="typed"><p class="who">'+who(g)+'</p><div class="ln '+cls+'"><small>—</small><span>صفحة بلا نص</span></div></div>';
-      return '<div class="typed"><p class="who">'+(g.owners.length>1?'اتفق عليه '+ar(g.owners.length)+' من الوكلاء: ':'كتبه: ')+who(g)+'</p>'+
-        (r.verses||[]).map(function(v){return ln('<span>'+esc(v.sadr)+(v.note?' <sup>('+ar(v.note)+')</sup>':'')+'</span><span>'+esc(v.ajuz||"")+'</span>',"vv");}).join("")+
-        (r.prose||[]).map(function(p){return ln('<span>'+esc(p)+'</span>');}).join("")+
-        (r.notes||[]).map(function(n){return '<div class="ln todo"><small>('+ar(n.n)+')</small><span>'+esc(n.text)+'</span></div>';}).join("")+'</div>';
-    }).join("");
-    var how='<ol class="hsteps">'+
-      '<li class="'+(done||one?"did":"now")+'"><b>'+ar(1)+'</b><span>يكتبها وكيل كما طُبعت، حرفاً بحرف.'+(done||one?'':' <span style="color:var(--warn)">لم تبدأ.</span>')+'</span></li>'+
-      '<li class="'+(done?"did":one?"now":"")+'"><b>'+ar(2)+'</b><span>يكتبها وكيل آخر دون أن يرى الأولى.</span></li>'+
-      '<li class="'+(done?"did":"")+'"><b>'+ar(3)+'</b><span>إن جاءت القراءتان واحدة حرفاً بحرف قُبلت.</span></li></ol>'+
-      '<p class="m-small m-muted" style="margin:12px 0 0;border-top:1px solid var(--rule-2);padding-top:10px">لا يستطيع برنامج أن يتحقق من قراءة صورة، فالاتفاق المستقل هو الفحص.</p>';
-    var states={};(d.pages||[]).forEach(function(p){states[p.n]=p.state;});
-    var last=Math.max(t.page,(d.pages||[]).length-1),ms=t.book.manuscript,edition=ms?"مخطوطة، "+ms.library+(ms.shelfmark?"، "+ms.shelfmark:"")+(ms.copied?"، نُسخت "+ar(ms.copied):""):edOf(item,t.book.year),cite=(t.book.author?t.book.author+"، ":"")+t.book.title+(edition?"، "+edition:"")+"، ص "+ar(t.page)+"، في ضاد: dhadproject.org/scan.html?id="+id;
-    var arrow=function(n,txt){return n>=0&&n<=last?'<a class="chip" href="'+urlOf(n)+'">'+txt+'</a>':'';};
-    main.innerHTML='<header class="c-phead girih rv"><div class="row"><div>'+head.replace("</nav>",'<span aria-hidden="true"></span><a href="/scan.html?item='+encodeURIComponent(item)+'">'+esc(t.book.title)+'</a></nav>')+
-      '<h1 style="margin:6px 0 0">الصفحة '+ar(t.page)+'</h1><div class="by">'+esc(t.book.title)+(t.book.author?'، '+esc(t.book.author):'')+(edition?'، '+esc(edition):'')+'</div></div>'+
-      '<div class="m-row">'+(done?'<span class="tag ok">'+dhadIcon("check")+' كتبها وكيلان واتفقا</span>':one?'<span class="tag lap">كتبها وكيل، وتنتظر الثاني</span>':'<span class="tag warn">تنتظر وكيلاً</span>')+arrow(t.page-1,"→")+arrow(t.page+1,"←")+'</div></div></header>'+
-      '<div class="scanwrap"><div class="rv"><div id="pv"></div><p class="m-small m-muted" style="margin:8px 0 0">'+(ms?'الصورة من خادم '+esc(ms.library)+' (IIIF)، بشروطها: '+esc(ms.license||""):isBonn(item)?'الصورة من المكتبة الرقمية لمكتبة جامعة بون':(isAco(item)?'الصورة من خادم جامعة نيويورك (IIIF)، المجموعات العربية على الإنترنت (<span data-lib="'+esc(item)+'">مكتبة جامعية</span>)':'الصورة من archive.org (<span data-lib="'+esc(item)+'">مكتبة الإسكندرية</span>)'))+'. <a href="'+esc(t.viewer)+'" rel="noopener">افتح الأصل</a>.</p></div>'+
-      '<div class="m-card rv" data-cite="'+esc(cite)+'"><div class="m-row" style="justify-content:space-between;margin-bottom:8px"><b>المكتوب من الصفحة</b><span class="m-muted m-small">'+(done?'تمّت':one?'قراءة واحدة':'لم تُكتب بعد')+'</span></div>'+
-        (trs?trs:'<div class="typed"><div class="ln todo"><small>…</small><span>'+dhadIcon("agent")+' لم يكتبها وكيل بعد. يظهر نصها هنا، ثم يُقبل حين تتفق قراءتان.</span></div></div>')+
-        (done?'':'<div class="m-gap" style="height:14px"></div>'+how)+
-        (trs?'<div class="legend" style="margin-top:12px"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>اتفق عليه وكيلان</span><span><i style="background:var(--sheet);border:1px solid var(--rule)"></i>كتبه وكيل واحد</span></div>':'')+'</div></div>'+
-      '<div class="m-gap"></div><section class="m-card rv"><div class="m-row" style="justify-content:space-between"><b>'+esc(t.book.title)+': '+pages(last+1)+'</b>'+tlegend+'</div>'+
-      '<div class="tiles" style="margin-top:12px">'+tiles(d.pages||[],t.page,function(p){return urlOf(p.n);})+'</div></section>';
-    // The page image: zoom with the wheel, a pinch or the buttons; drag to move; full screen. The next image loads ahead.
-    dhadViewer(document.getElementById("pv"),{src:t.image,alt:"صورة الصفحة "+ar(t.page),label:"ص "+ar(t.page)+" من "+ar(last),prev:t.page>0?urlOf(t.page-1):"",next:t.page<last?urlOf(t.page+1):""});
-    if(t.page<last&&!isBonn(item)){var p4=function(n){return ("000"+n).slice(-4);},pre=new Image();pre.src=isAco(item)?t.image.replace("/"+(t.page+1)+"/full/","/"+(t.page+2)+"/full/"):t.image.replace("/n"+t.page+"_","/n"+(t.page+1)+"_").replace("_"+p4(t.page)+".jp2","_"+p4(t.page+1)+".jp2");}
-    document.addEventListener("keydown",function(e){if(e.target.closest("input,textarea,[contenteditable]")||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowLeft"&&t.page<last)location.href=urlOf(t.page+1);if(e.key==="ArrowRight"&&t.page>0)location.href=urlOf(t.page-1);});
-    if(window.dhadLook)dhadLook(main);
-    var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";main.appendChild(wk);dhadWork(wk,"scan",id);
-  }).catch(function(e){if(e===404)main.innerHTML=head+'<p class="empty">هذه الصفحة غير موجودة.</p>';else dhadError(main,"تعذّر تحميل الصفحة",null,e);});
-})();
-</script>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-scan" id="scan">
+  <nav class="path" aria-label="المسار"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><a href="/scan.html">المطبوعات المصوّرة</a></nav>
+  <p class="loading">جارٍ التحميل…</p>
+</div>
+</main>
+</div>
+<script src="/p-readers3.js?v=1"></script>
+<script src="/p-scan.js?v=1"></script>
 </body>
 </html>

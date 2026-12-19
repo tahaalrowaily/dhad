@@ -17,338 +17,48 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kufam:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/site.css?v=13">
-<link rel="stylesheet" href="/ui.css?v=6">
-<link rel="stylesheet" href="/look.css?v=10">
-<link rel="stylesheet" href="/c.css?v=29">
-<style>
-/* Layout: a printed book page with marginal notes (حواشٍ). The text sits on the sheet; each quotation is
-   underlined in the text and numbered, and its source stands in the margin beside it. */
-.pcol{max-width:760px;margin:0 auto}
-.ptext{font-size:calc(var(--fs,1.32rem) * .95)}
-.ptext p{margin:0 0 .7em}
-.ptext h3{font-size:1.15em;color:var(--gold);margin:1.2em 0 .5em}
-.ptext .pg{font-family:var(--f-body);font-size:.7rem;color:var(--ink-2);border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-inline:4px;vertical-align:2px;white-space:nowrap}
-mark{color:inherit;border-radius:6px;padding:1px 3px;cursor:pointer;scroll-margin-top:120px;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(transparent 55%,var(--lapis-soft) 55%);transition:background .2s}
-mark.quran{background:linear-gradient(transparent 55%,var(--ok-soft) 55%)}
-mark.near{text-decoration:underline dashed var(--warn);text-underline-offset:.45em}
-mark sup{font-family:var(--f-body);font-size:.62rem;color:var(--lapis);margin-inline-start:2px}
-mark.quran sup{color:var(--ok)}
-mark.on,mark:hover{background:var(--lapis-soft)}
-.eds{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.88rem;margin-top:10px}
-.eds:empty{display:none}
-.eds a{padding:4px 12px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink-2);background:var(--sheet)}
-.eds a small{font-family:var(--f-mono);font-size:.7rem;opacity:.75}
-.eds a[aria-current]{background:var(--lapis);border-color:var(--lapis);color:var(--sheet)}
-.dif{background:var(--warn-soft);border-bottom:2px solid var(--warn);border-radius:2px;cursor:help}
-.focus{background:var(--warn-soft);color:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--warn);scroll-margin-top:140px}
-.focus.pulse{animation:pulse 1.4s ease-out 2}
-@keyframes pulse{0%{box-shadow:0 0 0 2px var(--warn)}50%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 2px var(--warn)}}
-@media (prefers-reduced-motion:reduce){.focus.pulse{animation:none}}
-mark.quran.on,mark.quran:hover{background:var(--ok-soft)}
-.notescard h2{font-size:1.05rem;margin:0 0 10px}
-.notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
-.ptext .margin-note{float:inline-start;clear:inline-start;margin-inline-end:0;margin-inline-start:-215px;border-inline-start:0;border-inline-end:2px solid var(--lapis);padding-inline-start:0;padding-inline-end:8px;text-align:end}
-.ptext .margin-note.qn{border-color:var(--ok)}
-.mnote{cursor:pointer}.mnote:hover{color:var(--ink)}
-.qpop .ref{font-family:var(--f-display);font-size:1.08rem;line-height:1.9;margin:2px 0 6px}.qpop .src{font-size:.8rem;color:var(--ink-2)}.qpop .lic{display:block;font-size:.72rem;opacity:.8}.qpop .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.notes li{background:var(--sheet);border:1px solid var(--rule);border-inline-start:3px solid var(--lapis);border-radius:6px;padding:10px 12px;font-size:.86rem;cursor:pointer;scroll-margin-top:10px;transition:border-color .2s}
-.notes li.quran{border-inline-start-color:var(--ok)}
-.notes li.ed{border-inline-start-color:var(--warn);cursor:default}
-.notes .go{float:left;font-size:.75rem}
-.notes li.on{border-color:var(--lapis)}
-.notes .n{font-family:var(--f-mono);color:var(--ink-2);font-size:.75rem}
-.notes .ref{font-family:var(--f-display);font-size:1.05rem;line-height:1.8;margin:4px 0}
-.notes li{min-width:0;overflow-wrap:anywhere}
-.notes .src{color:var(--ink-2)}
-.notes .lic{display:block;font-size:.72rem;color:var(--ink-2);opacity:.8;margin-top:2px}
-.notes .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.p-near{background:var(--warn-soft);color:var(--warn)}
-.pnav{justify-content:space-between;margin-top:22px;flex-wrap:nowrap}.pnav .bar{flex:1;max-width:320px;height:6px}
-.slip{margin-top:6px;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px}
-.slip a{font-size:.78rem}
-.join{background:var(--lapis-soft);border-radius:var(--r);padding:14px 16px;font-size:.9rem;line-height:1.8}
-@media (prefers-reduced-motion:reduce){mark,.notes li{transition:none}}
-/* The layers (layers.js): each shows in the text only while it is on. */
-body:not(.L-quotes) mark{border-bottom-color:transparent;cursor:auto}body:not(.L-quotes) mark sup{display:none}
-body.L-slips .lr.slip{text-decoration:underline wavy var(--bad);text-underline-offset:.4em;text-decoration-skip-ink:none}
-body.L-editions .lr.ed{background:var(--warn-soft);border-radius:2px}
-body.L-saj .lr.saj{background:var(--gold-soft);border-radius:2px}
-body:not(.L-saj) #sajbox,body:not(.L-editions) #editions{display:none}
-/* Verses the book quotes: set apart as verses; once vowelled and scanned, shown so while «الشعر» is on. */
-.ptext p.vp{text-align:center}
-.vv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 1.2em;align-items:start;max-width:40em;margin-inline:auto}
-.vv .vh:first-child{text-align:left}.vv .vh:last-of-type{text-align:right}
-.vv .vf{display:block;font-family:var(--f-body);font-size:.62rem;line-height:1.6;color:var(--gold);word-spacing:.3em}
-.vv .vm{grid-column:1 / -1;font-family:var(--f-body);font-size:.7rem;color:var(--ink-2);text-align:center}
-@media (max-width:640px){.vv{grid-template-columns:minmax(0,1fr)}.vv .vh:first-child{text-align:right}.vv .vh:last-of-type{text-align:left;padding-inline-start:1.5em}.vv .vsep{display:none}}
-.c-phead h1.naskh{font-family:var(--f-display);font-weight:700}
-.c-phead #by{margin:4px 0 0}
-.c-phead .legend{color:color-mix(in srgb,#F6F1E7 85%,transparent)}
-.ptools{margin-top:6px}
-.ptext{background:var(--sheet);border:2px solid var(--rule);border-radius:28px;padding:24px clamp(16px,3vw,34px)}
-.notescard{border-radius:28px}
-.notescard h2{color:var(--teal)}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&family=Lateef:wght@400;600&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/r.css?v=1">
 </head>
 <body>
-<header class="top"></header>
-<script src="/nav.js?v=13"></script>
-<script src="/ui.js?v=23"></script>
-<script src="/pager.js?v=6"></script>
-<script src="/layers.js?v=2"></script>
-<script src="/look.js?v=12"></script>
-<script src="/versions.js?v=6"></script>
-
-<main class="m-wrap" id="main" style="padding-top:26px;padding-bottom:90px">
-<div class="pcol" id="read">
-  <header class="c-phead girih rv">
-    <nav class="crumbs" aria-label="المسار"><a href="/library.html">المكتبة</a><span aria-hidden="true"></span><a href="/books.html">خريطة الاقتباسات</a><span aria-hidden="true"></span><a id="crumb" href="/books.html">…</a></nav>
-    <div class="row"><div><h1 class="naskh" id="title">…</h1><p class="by" id="by"></p></div><div id="sealbox"></div></div>
-    <div class="m-row m-chrome-dim" style="justify-content:space-between;margin-top:10px"><div class="legend" id="legend"><span><i style="background:var(--lapis-soft);border:1px solid var(--lapis)"></i>بيت مقتبس</span><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>آية</span><span>كل اقتباس مطابق لمصدره حرفاً بحرف</span></div><span class="m-small m-muted" id="facts"></span></div>
-  </header>
-  <div class="ptools">
-    <div class="m-chrome-dim" style="margin-top:10px"><span class="pager" id="pager"></span></div>
-    <div class="eds" id="eds"></div>
-    <div id="layers"></div>
+<div class="app" id="app">
+<script src="/shell.js?v=1"></script>
+<main id="main">
+<div class="wrap pg-part" id="read">
+  <nav class="path" aria-label="المسار"><a href="/">ضاد</a><i>/</i><a href="/library.html">المكتبة</a><i>/</i><a id="crumb" href="/books.html">الكتب</a><i>/</i><span id="where">جزء من كتاب</span></nav>
+  <div class="work-head">
+    <div><h1 id="title">جزء من كتاب</h1><p class="by" id="by"></p><p class="meta" id="facts"></p></div>
+    <div class="r3-seal" id="sealbox"></div>
   </div>
-  <div class="m-gap" style="height:16px"></div>
-  <article class="readable ptext rv rd-sheet rd-prose" id="text"><p class="empty">جارٍ تحميل النص…</p></article>
-  <div class="m-row pnav m-chrome-dim" id="pnav"></div>
+  <div class="lensbar" id="part-lens" hidden>
+    <div class="seg mode" role="group" aria-label="طريقة العرض"><button type="button" aria-pressed="false" data-mode="read">قراءة</button><button type="button" aria-pressed="true" data-mode="study">دراسة</button></div>
+    <div class="lgrp" id="layers" hidden></div>
+    <div class="tools r3-tools" id="tools"></div>
+  </div>
+  <div class="r3-sub" id="sub" hidden>
+    <form class="r3-jump" id="jump"></form>
+    <div class="r3-eds" id="eds" hidden></div>
+    <div class="r3-key study" id="key"></div>
+  </div>
+  <div class="reader" id="reader">
+    <article class="sheet">
+      <div class="runhead"><span id="rh1">…</span><span id="rh2"></span></div>
+      <div class="prose readable" id="text"><p class="loading">جارٍ تحميل النص…</p></div>
+      <nav class="catch" id="pnav" aria-label="الجزآن المجاوران"></nav>
+    </article>
+    <section class="r3-print" id="print" hidden aria-label="صفحة المطبوع"></section>
+    <aside class="margin" id="side" aria-label="الحواشي"></aside>
+  </div>
+  <div class="study">
+    <div id="linked"></div>
+    <div id="workh"></div>
+    <section id="work"></section>
+  </div>
+  <span id="credit" hidden><span id="cr">نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></span>
 </div>
-<div class="m-gap"></div>
-<section class="m-card notescard rv" aria-label="مصادر الاقتباسات"><h2 id="notesh">الحواشي</h2><p class="m-small m-muted" style="margin:-4px 0 10px">كل حاشية تطابق مصدرها حرفاً بحرف، إلا ما عُلّم «مطابقة قريبة».</p><div id="join"></div><ol class="notes" id="notes"></ol><div id="editions"></div></section>
 </main>
-
-<footer><div class="wrap"><span>ضاد مشروع مجتمعي مفتوح المصدر.</span><span id="credit">نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</span></div></footer>
-
-<script>
-(function(){
-  var AR="٠١٢٣٤٥٦٧٨٩";
-  function ar(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"٬").replace(/\d/g,function(d){return AR[d];});}
-  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML;}
-  var qs=new URLSearchParams(location.search),id=qs.get("id"),L=window.dhadL;
-  var at=/^(\d+)-(\d+)$/.exec(qs.get("at")||""),ed=qs.get("ed");
-  // Highlighted stretches of the text: the place asked for (?at=), or the words that differ in another edition.
-  var HL=at&&!ed?[{s:+at[1],e:+at[2],cls:"focus"}]:[];
-  if(!id){document.getElementById("text").innerHTML='<p class="empty">لم يُحدَّد جزء. <a href="/books.html">اختر من الكتب</a>.</p>';return;}
-  // The hadith collections live in the hadith section only (one page a narration): an old link to a part goes to
-  // its first narration there, in its chapter.
-  var hp=/^citation\/(\d{4}(?:Bukhari|Muslim|AbuDawudSijistani|Tirmidhi|Nasai|IbnMaja|MalikIbnAnas|IbnHanbal)\.[^/]+)\/part(\d+)$/.exec(id);
-  if(hp){fetch("/data/hadith-parts.json").then(function(r){return r.json();}).then(function(m){var b=m[hp[1]],n=b&&b.n[Number(hp[2])-1];location.replace(!b?"/hadith.html":"/hadith.html?c="+b.c+(n?"&n="+n:""));}).catch(function(){location.replace("/hadith.html");});return;}
-
-  // The part is OpenITI mARkdown: "# " opens a paragraph, "~~" continues one, "### |" is a heading,
-  // PageV01P004 marks a printed page, ms007 a milestone. Quotations are offsets into this exact text.
-  function render(text,found,extra){
-    var RG=HL.concat(extra||[]);
-    var marks=found.slice().sort(function(a,b){return a.start-b.start;}),mi=0,cur=null,out=[];
-    function open(){out.push('<mark data-i="'+cur+'" class="'+marks[cur].kind+(marks[cur].label==="near"?" near":"")+'">');}
-    // A stretch of plain text, cut wherever a highlighted range (?at=, another edition's word, a layer) starts
-    // or ends; ranges may overlap (a narrator inside a chain), so each piece is wrapped in every range over it.
-    function put(a,e){
-      var rs=RG.filter(function(r){return r.s<e&&r.e>a;});
-      if(!rs.length){out.push(esc(text.slice(a,e)));return;}
-      var pts=[a,e];rs.forEach(function(r){if(r.s>a&&r.s<e)pts.push(r.s);if(r.e>a&&r.e<e)pts.push(r.e);});
-      pts=pts.sort(function(x,y){return x-y;}).filter(function(x,i,l){return !i||x!==l[i-1];});
-      for(var k=0;k<pts.length-1;k++){
-        var x=pts[k],y=pts[k+1],cov=rs.filter(function(r){return r.s<=x&&r.e>=y;});
-        out.push(cov.map(function(h){return '<span class="'+h.cls+'"'+(h.style?' style="'+h.style+'"':'')+(h.title?' title="'+esc(h.title)+'"':'')+'>';}).join("")+esc(text.slice(x,y))+cov.map(function(){return "</span>";}).join(""));
-      }
-    }
-    function plain(a,b){
-      while(a<b){
-        if(cur!==null){var e=Math.min(b,marks[cur].end);put(a,e);a=e;if(a===marks[cur].end){out.push('<sup>'+ar(cur+1)+'</sup></mark>');cur=null;mi++;}}
-        else{
-          // A quotation that began inside a heading (already shown) opens here, never before where we are.
-          while(mi<marks.length&&marks[mi].end<=a)mi++;
-          var nx=mi<marks.length?Math.max(a,marks[mi].start):Infinity,e2=Math.min(b,nx);put(a,e2);a=e2;if(a===nx&&a<b){cur=mi;open();}
-        }
-      }
-    }
-    function brk(html){if(cur!==null){out.push("</mark>"+html);open();}else out.push(html);}
-    // Also: "# |" headings (al-Shamela and JK hadith books), @QB@ … @QE@ around a Quran quotation, "\ 12 \" the end
-    // of a numbered hadith and " * " between its chain and its text: shown as headings, ﴿ ﴾, nothing and a space.
-    var tok=/(^|\n)#{1,3} \|+([^\n]*)|(^|\n)### \|*([^\n]*)|(^|\n)# |\n~~|%~%|PageV(\d+)P(\d+)|\bms\d+\b|#META#[^\n]*|@QB@|@QE@|\\(?:\s|~~|ms\d+|PageV\d+P\d+)*\d+(?:\s|~~|ms\d+|PageV\d+P\d+)*\\|(?<=\s|~~)\*(?=\s)/g,i=0,m;
-    function heading(s){return esc(s.replace(/PageV\d+P\d+|\bms\d+\b/g," ").replace(/\s+/g," ").trim()).replace(/@QB@\s*([\s\S]*?)\s*@QE@/g,"﴿$1﴾").replace(/@Q[BE]@/g,"");}
-    out.push("<p>");
-    while((m=tok.exec(text))){
-      plain(i,m.index);
-      if(m[2]!==undefined||m[4]!==undefined){brk("</p><h3>"+heading(m[2]!==undefined?m[2]:m[4])+"</h3><p>");i=m.index+m[0].length;continue;}
-      if(m[0]==="@QB@"){brk("﴿");i=m.index+m[0].length;continue;}
-      if(m[0]==="@QE@"){brk("﴾");i=m.index+m[0].length;continue;}
-      if(m[0]==="*"){i=m.index+m[0].length;continue;}
-      if(/^\\/.test(m[0])){i=m.index+m[0].length;continue;}
-      if(false);
-      else if(/# $/.test(m[0]))brk("</p><p>");
-      else if(m[0]==="\n~~")brk(" ");
-      else if(m[0]==="%~%")brk('<span class="gapv"></span>'); // the gap between the two halves of a verse
-      else if(m[6])brk('<span class="pg">ص '+ar(+m[7])+'</span>');
-      i=m.index+m[0].length;
-    }
-    plain(i,text.length);
-    if(cur!==null)out.push("</mark>");
-    out.push("</p>");
-    return out.join("").replace(/<p>\s*<\/p>/g,"");
-  }
-
-
-  // A challenged result says so, with a link to the challenge.
-  function disputeBadge(taskPrefix,el){
-    fetch("/api/disputes?task="+encodeURIComponent(taskPrefix)).then(function(r){return r.json();}).then(function(d){
-      var open=d.disputes.filter(function(x){return x.status==="open";}).length,up=d.disputes.filter(function(x){return x.status==="upheld";}).length;
-      if(!open&&!up)return;
-      var b=document.createElement("a");b.href="/quality.html#disputes";b.className="pill "+(open?"p-near":"p-lapis");b.style.marginInlineStart="8px";
-      b.textContent=open?"معترض عليه":"سُحبت نتيجة سابقة بعد اعتراض";el.appendChild(b);
-    }).catch(function(){});
-  }
-  function text0(t,x){return t.slice(x.start,x.end);}
-  function refLine(ref,refs){
-    var r=refs[ref]||{};
-    if(ref.indexOf("quran/")===0){var sa=ref.slice(6),sv=sa.split(":");return '<div class="ref">﴿'+esc(r.display)+'﴾</div><div class="src">القرآن الكريم، السورة '+ar(sv[0])+'، الآية '+ar(sv[1])+'، <a href="https://tanzil.net/#'+esc(sa)+'" rel="noopener">في تنزيل</a></div>';}
-    var pid=ref.replace(/^poem\//,"meter/").replace(/#\d+$/,"");
-    var m=/^(.*?)\s*\(([^()]*)\)\s*$/.exec(r.source||""),name=m?m[1]:r.source,lic=m?m[2]:"";
-    return '<div class="ref">'+esc(r.display)+'</div><div class="src">'+esc(name)+'، <a href="/poem.html?id='+encodeURIComponent(pid)+'">القصيدة</a>'+(lic?'<span class="lic">'+esc(lic)+'</span>':'')+'</div>';
-  }
-
-  fetch("/api/part/"+encodeURIComponent(id)+(ed?"?edition="+encodeURIComponent(ed):"")).then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){
-    var b=d.book||{},found=(d.found||[]).slice().sort(function(a,c){return a.start-c.start;});
-    disputeBadge(id,document.getElementById("by"));
-    var view=d.view,link=function(extra){return "/part.html?id="+encodeURIComponent(id)+(extra||"");};
-    // The edition switch: the task's own edition (quotations marked) and any other edition of this part.
-    if((d.editions||[]).length){
-      var own=(d.source&&d.source.path||"").split("/").pop().replace(/\.(completed|mARkdown)$/,"").replace(/-ara\d+$/,"").split(".").pop();
-      document.getElementById("eds").innerHTML='<span class="muted">النسخة:</span><a href="'+link()+'"'+(view?'':' aria-current="true"')+'>المعتمدة <small>'+esc(own)+'</small></a>'+
-        d.editions.map(function(e){return '<a href="'+link("&ed="+encodeURIComponent(e.id))+'"'+(view&&view.edition===e.id?' aria-current="true"':'')+'>'+esc(e.label)+'</a>';}).join("");
-    }
-    if(view){
-      HL=view.diffs.map(function(x){return {s:x.start,e:x.end,cls:"dif",title:"في النسخة المعتمدة: "+x.other};});
-      document.title="الجزء "+ar(b.part)+" من "+b.title+"، "+view.label+" | ضاد";
-      document.getElementById("crumb").textContent=b.title;
-      document.getElementById("title").textContent=b.title;
-      document.getElementById("by").textContent=b.author+"، الجزء "+ar(b.part)+" من "+ar(b.parts)+"، "+view.label;
-      document.getElementById("facts").textContent="كلمات تختلف عن النسخة المعتمدة: "+ar(view.diffs.length);
-      var base0=id.replace(/part\d+$/,""),pad0=function(n){return ("00"+n).slice(-3);},edq="&ed="+encodeURIComponent(view.edition);
-      dhadPager(document.getElementById("pager"),{n:b.part,first:1,last:b.parts,noun:"الجزء",url:function(n){return "/part.html?id="+encodeURIComponent(base0+"part"+pad0(n))+edq;}});
-      document.getElementById("text").innerHTML=render(view.text,[]);
-      if(window.dhadVerses)dhadVerses(document.getElementById("text"));
-      document.getElementById("notesh").textContent="بين النسختين";document.getElementById("legend").innerHTML='<span><i style="background:var(--warn-soft);border:1px solid var(--warn)"></i>كلمة تختلف عن النسخة المعتمدة</span>';
-      document.getElementById("notes").innerHTML='<li class="ed">هذا نص الجزء كما في '+esc(view.label)+'. الاقتباسات معلَّمة على <a href="'+link()+'">النسخة المعتمدة</a>، والكلمات المظلَّلة هنا تختلف عنها.</li>'+
-        view.diffs.map(function(x){return '<li class="ed"><div class="src">هنا «'+esc(text0(view.text,x))+'»، وفي المعتمدة «'+esc(x.other)+'»</div></li>';}).join("");
-      var vs=view.source||{};
-      document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(vs.repo)+'/blob/'+esc(vs.commit)+'/'+esc(vs.path)+'" rel="noopener">OpenITI</a> بترخيص <bdi dir="ltr" class="nolb">'+esc(vs.license)+'</bdi>.';
-      return;
-    }
-    document.title="الجزء "+ar(b.part)+" من "+b.title+" | ضاد";
-    document.getElementById("crumb").textContent=b.title;
-    document.getElementById("title").textContent=b.title;
-    document.getElementById("by").textContent=b.author+"، الجزء "+ar(b.part)+" من "+ar(b.parts);
-    document.getElementById("facts").textContent="الكلمات: "+ar(b.words)+"، الاقتباسات المعلَّمة: "+ar(found.length);
-    var base=id.replace(/part\d+$/,""),pad=function(n){return ("00"+n).slice(-3);};
-    document.getElementById("crumb").href="/books.html?b="+encodeURIComponent(id.replace(/\/part\d+$/,""));
-    var pl=function(n,t){return '<a class="chip" href="/part.html?id='+encodeURIComponent(base+"part"+pad(n))+'">'+t+'</a>';};
-    document.getElementById("pnav").innerHTML=(b.part>1?pl(b.part-1,"→ الجزء "+ar(b.part-1)):'<span></span>')+L.bar([["g",Math.round(100*b.part/b.parts)]],6)+(b.part<b.parts?pl(b.part+1,"الجزء "+ar(b.part+1)+" ←"):'<span></span>');
-    // The seal: the copies of this book found (the one shown, other digital copies, scans), and the agents' work on this part.
-    L.loadSources().then(function(){
-      var srcs=L.sources(id.split("/")[1],["digital",b.title+" في OpenITI","النص المعروض هنا، نسخة مثبّتة"]),n=srcs.filter(function(x){return x[0]!=="print";}).length;
-      var ag=d.status==="done"?2:found.some(function(c){return c.by!=="baseline";})?1:0,st=n>1?"ok":"lone",s0=d.source||{};
-      var cite=b.author+"، "+b.title+"، الجزء "+ar(b.part)+"، في ضاد: dhadproject.org/part.html?id="+id;
-      document.getElementById("read").setAttribute("data-cite",cite);
-      document.getElementById("sealbox").innerHTML=L.sealLine(Math.min(5,n),ag,st,n>1?L.count(n,"نسخة واحدة","نسختان","نسخ","نسخة")+" من الكتاب":"نسخة واحدة من الكتاب",d.status==="done"?"اتفق وكيلان على اقتباساته":"اقتباساته من البحث الآلي، تنتظر الوكلاء","ev-p");
-      L.drawer("ev-p","دليل الجزء",L.seal(Math.min(5,n),ag,st,52),
-        '<h5>'+dhadIcon("print")+' المصادر</h5><div class="srcs">'+srcs.map(function(x,i){return L.src(x[0],x[1],x[2],i?"":"المعروض","",x[3]||(i?"":"https://github.com/"+(s0.repo||"")+"/blob/"+(s0.commit||"")+"/"+(s0.path||"")));}).join("")+'</div>'+
-        '<h5>'+dhadIcon("agent")+' الفحص</h5>'+L.checks([[1,"كل اقتباس معلَّم يطابق مصدره في المصحف أو الديوان، ويفحص البرنامج ذلك حرفاً بحرف"],[d.status==="done",d.status==="done"?"علّم الاقتباسات وكيلان كلٌّ على حدة واتفقا":"لم يعلّم الوكلاء هذا الجزء بعد، فقد يكون فيه اقتباس فات البحث الآلي"]])+
-        '<h5>'+dhadIcon("copy")+' استشهد</h5>'+L.cite(cite));
-      if(window.dhadLook)dhadLook(document.getElementById("sealbox"));
-    });
-    dhadPager(document.getElementById("pager"),{n:b.part,first:1,last:b.parts,noun:"الجزء",url:function(n){return "/part.html?id="+encodeURIComponent(base+"part"+pad(n));}});
-    // The layers over this text: quotations, possible slips, other editions, rhymed prose, and what agents
-    // marked (headings and verses inside the prose, chains of narrators), solid once three owners agree.
-    var LY=d.layers||{},slips=(d.slips||[]).filter(function(s){return s.kind!=="edition";}),edSlips=(d.slips||[]).filter(function(s){return s.kind==="edition";});
-    var ST={heading:["عنوان",1],verse:["شعر",5]},IS={chain:["سند",2],narrator:["راوٍ",4]};
-    function own(n){return n===1?"علّمه مالك واحد":n===2?"علّمه مالكان":"علّمه "+ar(n)+(n<=10?" ملّاك":" مالكاً");}
-    function marked(layer,M){return ((LY[layer]||{}).marks||[]).filter(function(m){return M[m.label];}).map(function(m){return {s:m.start,e:m.end,cls:"mk "+layer+(m.owners<3?" pend":""),style:"--c:var(--k"+M[m.label][1]+")",title:M[m.label][0]+"، "+own(m.owners)};});}
-    var extra=[].concat(
-      slips.map(function(s){return {s:s.start,e:s.end,cls:"lr slip",title:"في المصدر «"+(s.ref_words||"—")+"»"};}),
-      edSlips.map(function(s){return {s:s.start,e:s.end,cls:"lr ed",title:"في نسخة أخرى «"+(s.ref_words||"—")+"»"};}),
-      [].concat.apply([],((d.saj||{}).runs||[]).map(function(r){return r.clauses.map(function(c){return {s:c[0],e:c[1],cls:"lr saj",title:"سجع على حرف «"+r.letter+"»"};});})),
-      marked("structure",ST),marked("isnad",IS),
-      ((LY.verse||{}).verses||[]).map(function(v,k){return {s:v.at[0],e:v.at[1],cls:"vs vs"+k};}));
-    document.getElementById("text").innerHTML=render(d.text,found,extra);
-    if(window.dhadVerses)dhadVerses(document.getElementById("text"));
-    // Each verse's paragraph is set as a verse; a vowelled one keeps both forms, swapped by the «الشعر» layer.
-    document.querySelectorAll("#text p").forEach(function(p){if(p.querySelector(".gapv"))p.classList.add("vp");});
-    var VS=((LY.verse||{}).verses||[]).map(function(v,k){
-      var first=document.querySelector(".vs"+k),p=first&&first.closest("p");
-      if(!p)return null;
-      p.classList.add("vp");
-      if(!v.sadr_v)return null;
-      return {p:p,plain:null,html:'<span class="vv"><span class="vh">'+esc(v.sadr_v)+'<span class="vf">'+esc(v.sadr_feet)+'</span></span><span class="vsep"></span><span class="vh">'+esc(v.ajuz_v)+'<span class="vf">'+esc(v.ajuz_feet)+'</span></span><small class="vm">'+esc(v.meter_ar)+'</small></span>'};
-    }).filter(Boolean);
-    function verses(on){VS.forEach(function(x){if(x.plain===null)x.plain=x.p.innerHTML;x.p.innerHTML=on?x.html:x.plain;});}
-    function todo(x){return x&&x.task&&x.status!=="done"?[x.task]:[];}
-    function keyOf(layer,M){var seen={};((LY[layer]||{}).marks||[]).forEach(function(m){seen[m.label]=1;});return Object.keys(M).filter(function(k){return seen[k];}).map(function(k){return {name:M[k][0],c:M[k][1]};});}
-    // Later books that take words from this part and name it («من ينقل عن الكتاب»), from accepted link work.
-    if(!document.getElementById("qby")){var qb=document.createElement("div");qb.id="qby";document.querySelector("main").appendChild(qb);dhadDifev(qb,id.replace(/^citation[/]/,""));dhadPlace(qb,id.replace(/^citation[/]/,""));dhadWdNames(qb,id.replace(/^citation[/]/,""));dhadRecord(qb,id.replace(/^citation[/]/,"").split("/")[0]);dhadLinks(qb,{task:"quotedby/"+id.replace(/^citation[/]/,""),title:"من ينقل عن هذا الجزء",icon:"book",after:"كتب لاحقة تنقل كلاماً من هذا الجزء وتسمّيه أو تسمّي مؤلفه، والمنقول هنا ما قبل النص من تسميتها."});}
-    if(!document.getElementById("work")){var wk=document.createElement("section");wk.id="work";wk.style.marginTop="26px";document.querySelector("main").appendChild(wk);dhadWork(wk,"part",id);if(window.dhadVersions)dhadVersions.before(wk,"part",id);}
-    dhadLayers(document.getElementById("layers"),[
-      {k:"quotes",name:"الاقتباسات",n:found.length,on:true,tasks:d.status!=="done"?[id]:[]},
-      {k:"slips",name:"أخطاء محتملة",n:slips.length,on:true,tasks:[]},
-      {k:"editions",name:"اختلاف النسخ",n:edSlips.length,on:true,tasks:[]},
-      {k:"verse",name:"الشعر",n:(LY.verse||{}).n,on:true,tasks:(LY.verse||{}).tasks||[],toggle:verses},
-      {k:"saj",name:"السجع",n:((d.saj||{}).runs||[]).length,on:true,tasks:todo(LY.saj)},
-      {k:"structure",name:"العناوين والشعر",n:((LY.structure||{}).marks||[]).length,on:false,agree:true,tasks:todo(LY.structure),key:keyOf("structure",ST)},
-      {k:"isnad",name:"الأسانيد",n:((LY.isnad||{}).marks||[]).length,on:false,agree:true,tasks:todo(LY.isnad),key:keyOf("isnad",IS)}
-    ]);
-    var fx=document.querySelector(".focus");
-    if(window.dhadLook)dhadLook(document.getElementById("main"));
-    if(!document.querySelector(".rtools")){document.body.insertAdjacentHTML("beforeend",L.rtools(false));if(window.dhadLook)dhadLook(document.body.lastElementChild);}
-    if(fx){
-      // Jump once the Arabic fonts have loaded, so the layout no longer moves under the scroll.
-      try{history.scrollRestoration="manual";}catch(e){}
-      var go=function(){fx.scrollIntoView({block:"center"});fx.classList.add("pulse");};
-      (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(go);});
-    }
-    document.getElementById("notes").innerHTML=found.map(function(c,i){
-      return '<li id="n'+i+'" data-i="'+i+'" class="'+c.kind+'"><span class="n">'+ar(i+1)+'</span>'+c.refs.map(function(r){return refLine(r,d.refs||{});}).join("")+
-        '<div class="meta">'+(c.label==="near"?'<span class="pill p-near">مطابقة قريبة</span>':'')+'<span class="muted">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
-        (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("")+'</li>';
-    }).join("")||'<li>لا اقتباسات معلَّمة بعد.</li>';
-    // Each quotation: its source in the margin beside it (wide screens), and a pop with the source text on a click.
-    var SUR={};
-    var noteOf=function(c){var r=c.refs[0]||"";if(r.indexOf("quran/")===0){var sv=r.slice(6).split(":");return [1,(SUR[sv[0]]?"سورة "+SUR[sv[0]]:"السورة "+ar(sv[0]))+"، الآية "+ar(sv[1])];}var x=(d.refs||{})[r]||{},m=/^(.*?)\s*\(([^()]*)\)\s*$/.exec(x.source||"");return [0,(m?m[1]:x.source||"الديوان").split("،")[0]];};
-    var margins=function(){var seen={};document.querySelectorAll("#text mark[data-i]").forEach(function(mk){var i=mk.getAttribute("data-i");mk.setAttribute("data-pop","pop-q");if(seen[i])return;seen[i]=1;var nt=noteOf(found[i]);mk.insertAdjacentHTML("beforebegin",'<span class="margin-note mnote'+(nt[0]?" qn":"")+'" data-i="'+i+'" data-pop="pop-q">'+dhadIcon(nt[0]?"star":"quill")+' '+esc(nt[1])+'</span>');});};
-    fetch("/data/suras.json").then(function(r){return r.json();}).then(function(l){l.forEach(function(x){SUR[x.n]=x.name;});}).catch(function(){}).then(margins);
-    var qp=L.pop("pop-q");qp.classList.add("qpop");
-    qp._fill=function(t){var i=+t.getAttribute("data-i"),c=found[i];if(!c)return;pick(i);
-      qp.innerHTML=c.refs.map(function(r){return refLine(r,d.refs||{});}).join("")+'<div class="meta">'+(c.label==="near"?'<span class="tag warn">مطابقة قريبة</span>':'<span class="tag ok">'+dhadIcon("check")+' مطابقة حرفية</span>')+'<span class="tag gold">'+(c.by==="baseline"?"البحث الآلي":"@"+esc(c.by))+'</span></div>'+
-        (d.slips||[]).filter(function(s){return s.start>=c.start&&s.end<=c.end;}).map(function(s){return '<div class="slip">في الكتاب «'+esc(s.book_words||"—")+'»، وفي المصدر «'+esc(s.ref_words||"—")+'»</div>';}).join("");};
-    if(d.status!=="done")document.getElementById("join").innerHTML='<div class="join">قد يكون في هذا الجزء اقتباسات لم تُعلَّم بعد: آية بخطأ مطبعي، أو بيت مقطّع. <a href="/contribute.html">ساهم بوكيلك</a> ليكملها.</div>';
-    // Rhymed prose (السجع) marked by agents: each run, its clauses, and a link to its place.
-    if(d.saj&&d.saj.runs.length){
-      var sj=document.createElement("div");sj.id="sajbox";
-      sj.innerHTML='<h2 style="margin-top:14px">السجع في هذا الجزء</h2><ul class="notes">'+d.saj.runs.map(function(r){
-        var a=r.clauses[0][0],b=r.clauses[r.clauses.length-1][1];
-        return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+a+'-'+b+'">اذهب إلى الموضع</a><div class="ref">'+r.clauses.map(function(c){return esc(d.text.slice(c[0],c[1]).split("~~").join("").replace(/\s+/g," "));}).join(' <span class="muted">/</span> ')+'</div><div class="src">على حرف «'+esc(r.letter)+'»</div></li>';
-      }).join("")+'</ul><p class="muted" style="font-size:.8rem">علّمه '+(d.saj.owners>1?ar(d.saj.owners)+' من الوكلاء':'وكيل واحد')+'، وفحص البرنامج أن الفقرات متتابعة وأنها تنتهي على حرف واحد.</p>';
-      document.getElementById("editions").before(sj);
-    }
-    var eds=(d.slips||[]).filter(function(s){return s.kind==="edition";});
-    if(eds.length)document.getElementById("editions").innerHTML='<h2 style="margin-top:14px">اختلاف النسخ</h2><ul class="notes">'+eds.map(function(s){
-      return '<li class="ed"><a class="go" href="/part.html?id='+encodeURIComponent(id)+'&at='+s.start+'-'+s.end+'">اذهب إلى الموضع</a><div class="ref">…'+esc(s.before.slice(-30))+' <b>'+esc(s.book_words)+'</b> '+esc(s.after.slice(0,30))+'…</div><div class="src">في نسخة أخرى «'+esc(s.ref_words)+'»'+(s.likely==="ref"?'، وهو الأرجح':s.likely==="book"?'، وما هنا هو الأرجح':'')+'</div></li>';
-    }).join("")+'</ul><p class="muted" style="font-size:.8rem"><a href="/slips.html">كل الأخطاء المحتملة</a></p>';
-    var src=d.source||{};
-    document.getElementById("credit").innerHTML='النص من <a href="https://github.com/'+esc(src.repo)+'/blob/'+esc(src.commit)+'/'+esc(src.path)+'" rel="noopener">OpenITI</a> بترخيص <bdi dir="ltr" class="nolb">'+esc(src.license)+'</bdi>، ونص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.';
-    function pick(i,from){
-      document.querySelectorAll("mark.on,.notes li.on").forEach(function(x){x.classList.remove("on");});
-      var mk=document.querySelectorAll('mark[data-i="'+i+'"]'),nt=document.getElementById("n"+i);
-      mk.forEach(function(x){x.classList.add("on");});if(nt)nt.classList.add("on");
-      var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var target=from==="note"?mk[0]:null;if(target)target.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
-    }
-    document.getElementById("notes").addEventListener("click",function(e){if(e.target.closest("a"))return;var li=e.target.closest("li[data-i]");if(li)pick(li.getAttribute("data-i"),"note");});
-  }).catch(function(e){var st=e&&e.status;if(st===404)document.getElementById("text").innerHTML='<p class="empty">لا جزء بهذا الرقم. <a href="/books.html">الكتب</a>.</p>';else dhadError(document.getElementById("text"),"تعذّر تحميل هذا الجزء",null,st);});
-})();
-</script>
+</div>
+<script src="/p-readers3.js?v=1"></script>
+<script src="/p-part.js?v=1"></script>
 </body>
 </html>

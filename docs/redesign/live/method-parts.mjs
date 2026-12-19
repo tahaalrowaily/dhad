@@ -1,0 +1,12 @@
+// Shared pieces of the «method» group's page builders (quality, slips, data, programs, report, about, partners).
+export const GH = 'https://github.com/tahaalrowaily/dhad';
+export const sh = (h, right = '', id = '', cls = '') => `<div class="sh"${id ? ` id="${id}"` : ''}><svg class="star"><use href="#star"/></svg><h2${cls ? ` class="${cls}"` : ''}>${h}</h2><span class="line"></span>${right}</div>`;
+export const path = (...parts) => '<div class="path"><a href="/">ضاد</a>' + parts.map(p => '<i>/</i>' + (Array.isArray(p) ? `<a href="${p[1]}">${p[0]}</a>` : `<span>${p}</span>`)).join('') + '</div>';
+export const head = (h1, lede, extra = '') => `<div class="head"><div><h1>${h1}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}${extra}</div></div>`;
+// the partners, each with its logo, as on the home page; and where its work shows on the site
+export const partners = `<div class="partners">
+      <div><a class="org" href="https://islamiccontent.org" rel="noopener"><span class="lgp"><img class="lt" src="/partners/islamiccontent.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"><img class="dk" src="/partners/islamiccontent-dark.png" alt="جمعية خدمة المحتوى الإسلامي باللغات" width="400" height="134"></span><b>جمعية خدمة المحتوى الإسلامي باللغات</b></a><span>فريق IslamHouse.com، وموسوعة الأحاديث النبوية، وموسوعة القرآن الكريم</span><a class="to" href="https://islamhouse.com" rel="noopener"><span class="lgp" style="height:auto;margin:6px 0 0"><img class="ih" src="/partners/islamhouse.svg" alt="IslamHouse.com"></span></a></div>
+      <div><a class="org" href="https://hadeethenc.com" rel="noopener"><span class="lgp"><img class="he" src="/partners/hadeethenc.webp" alt="HadeethEnc.com"></span><b>موسوعة الأحاديث النبوية</b></a><span>شرح الحديث، ومعاني كلماته، وفوائده</span><a class="to" href="/hadith.html"><b>في صفحات الحديث</b></a></div>
+      <div><a class="org" href="https://quranenc.com" rel="noopener"><span class="lgp"><img class="lt" src="/partners/quranenc.svg" alt="QuranEnc.com"><img class="dk" src="/partners/quranenc-dark.svg" alt="QuranEnc.com"></span><b>موسوعة القرآن الكريم</b></a><span>تفسير كل آية من «المختصر في تفسير القرآن الكريم»</span><a class="to" href="/quran.html"><b>في صفحات السور</b></a></div>
+    </div>`;
+export const CREDIT_ALL = `<div id="credit" hidden>البيانات كاملة في <a href="${GH}/tree/main/data/results">GitHub</a>. نص القرآن الكريم من <a href="https://tanzil.net">مشروع تنزيل</a>.</div>`;

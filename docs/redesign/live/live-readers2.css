@@ -1,0 +1,207 @@
+/* the hadith page and the text page (narrators, proverbs): parts the prototype did not have, in its tokens.
+   Shared parts are r2-…; the rest is under .pg-hadith or .pg-text. */
+
+/* the drawer: a bold label, rows split by a hair, ticks */
+.r2-dl{display:block;font-weight:600;margin:22px 0 8px}
+.r2-dl:first-child{margin-top:0}
+.r2-dr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-2);font-size:14px}
+.r2-dr b{font-weight:500}.r2-dr small{display:block;font-size:12.5px;color:var(--ink-3)}
+.r2-dr .tag{flex:none}
+.r2-ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;line-height:1.7}
+.r2-ck svg{flex:none;margin-top:4px;color:var(--verd)}.r2-ck.no svg{color:var(--hair)}.r2-ck.no{color:var(--ink-2)}
+.r2-cite{font-size:14px;line-height:1.9;padding:12px 14px;margin-bottom:10px;border:1px solid var(--rule);border-radius:var(--r-s);background:var(--paper);overflow-wrap:anywhere}
+.r2-marks{list-style:none;margin:8px 0;padding:0;font-size:14px}.r2-marks li{padding:4px 0}
+.r2-part+.r2-part{margin-top:12px}
+.drawer .log b a{font-weight:600}
+
+/* a text read against its other prints */
+.r2-eds .et-h,.r2-eds .et-r{grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.9fr)}
+.r2-hd{flex:1.4;font-size:14px}.r2-hd small{color:var(--ink-3);margin-inline-start:8px}
+.r2-hd ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.r2-hd q{font:400 18px/1.7 var(--f-text);quotes:"«" "»"}
+.r2-hd li q:last-child{color:var(--ochre)}
+.r2-vs{display:flex;gap:10px;align-items:baseline;margin-top:12px;font-size:14px;color:var(--ink-2)}
+.r2-vs b{color:var(--ink);font-weight:600}
+.r2-vin .hint{margin-top:10px}
+.r2-ed{grid-template-columns:minmax(0,1fr) 120px 44px}.r2-ed .pct{white-space:nowrap}
+.r2-bd{background:var(--ochre)}
+.r2-lead{font-size:14px;color:var(--ink-2);margin-bottom:8px}
+
+/* quotations other books give, from accepted link work */
+.r2-lk-box{padding:6px 22px 18px}
+.r2-lk{padding:14px 0;border-bottom:1px solid var(--rule-2)}
+.r2-lk-h{font-size:14px}.r2-lk-h b{font-weight:600}.r2-lk-h span{color:var(--ink-2)}
+.r2-lk blockquote{margin:6px 0 4px;padding-inline-start:14px;border-inline-start:2px solid var(--hair);font:400 19px/1.95 var(--f-text);color:var(--ink)}
+.r2-lk-box>.hint{margin-top:12px}
+.r2-more>summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:600;color:var(--lapis)}
+.r2-more>summary:hover{color:var(--rubric)}
+.r2-fold>summary{list-style:none;cursor:pointer}.r2-fold>summary::-webkit-details-marker{display:none}
+.r2-fold>summary .aside{color:var(--lapis);font-weight:600}.r2-fold>summary .aside::after{content:"، اعرضها"}.r2-fold[open]>summary .aside::after{content:"، اطوها"}
+
+/* the ledger: a row's name opens its record */
+.r2-wrn{display:block;border:0;background:none;padding:0;text-align:start;font:500 14.5px/1.4 var(--f-ui);color:var(--ink);cursor:pointer}
+.r2-wrn:hover{color:var(--rubric)}
+.r2-users{display:flex;gap:12px;align-items:center;font-size:13.5px;color:var(--ink-2);margin-bottom:12px}
+.r2-avs{display:inline-flex;flex:none}.r2-avs .av{width:26px;height:26px;font-size:12px}.r2-avs .av+.av{margin-inline-start:-8px}
+.r2-never{margin-bottom:12px}
+.worklog .wl-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:12px;border-top:1px solid var(--rule-2)}
+.r2-how{font-size:13.5px;font-weight:600;margin-inline-start:auto}
+.r2-fab{position:fixed;left:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 16px;border-radius:999px;background:var(--ink);color:var(--leaf);font-size:13.5px;font-weight:500;box-shadow:var(--shadow)}
+.r2-fab:hover{background:var(--rubric);color:#fff}
+[data-mode="dark"] .r2-fab:hover{color:var(--paper)}
+.r2-fab .n{font-weight:700}
+.r2-flash{animation:r2flash 1.4s var(--ease)}
+@keyframes r2flash{0%,40%{outline:2px solid var(--rubric);outline-offset:6px;border-radius:6px}100%{outline:2px solid transparent;outline-offset:6px}}
+@media (prefers-reduced-motion:reduce){.r2-flash{animation:none}}
+@media (max-width:760px){.r2-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px));left:14px;padding:0 13px}.r2-fab span:not(.n){display:none}.r2-fab .n{min-width:14px;text-align:center}}
+
+/* pages: first, previous, jump, next, last */
+.r2-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:18px 0;font-size:14px}
+.r2-pager a,.r2-pager .off{display:inline-flex;align-items:center;height:36px;padding:0 13px;border:1px solid var(--rule);border-radius:9px;background:var(--leaf);color:var(--ink)}
+.r2-pager a:hover{border-color:var(--ink-3)}
+.r2-pager .off{background:none;color:var(--ink-3);border-color:var(--rule-2)}
+.r2-pager form{display:flex;align-items:center;gap:8px;color:var(--ink-2);padding-inline:8px}
+.r2-pager input{width:72px;height:36px;border:1px solid var(--rule);border-radius:9px;background:var(--leaf);color:var(--ink);font:500 14px/1 var(--f-ui);text-align:center}
+@media (max-width:760px){.r2-pager .far{display:none}.r2-pager{gap:6px}.r2-pager form{padding-inline:2px}.r2-pager input{width:58px}}
+
+/* the line guide */
+.r2-guide{display:none;position:fixed;inset-inline:0;top:40vh;height:36px;border-block:1px solid var(--rubric);pointer-events:none;z-index:25;opacity:.55}
+body.r2-guide-on .r2-guide{display:block}
+[data-guide][aria-pressed="true"]{background:var(--ink);color:var(--leaf);border-color:var(--ink)}
+@media (hover:none){[data-guide]{display:none}}
+
+/* ---- the hadith page ---- */
+.pg-hadith .r2-ds{font:400 14px/1.7 var(--f-ui);color:var(--ink-3)}
+.r2-also{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;font-size:14.5px;font-weight:500}
+.r2-rules{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px}
+.r2-rules b{font:600 18.5px/1.4 var(--f-title)}.r2-rules p{font-size:14.5px;color:var(--ink-2);margin-top:4px;max-width:56ch}
+@container app (max-width:760px){.r2-rules{grid-template-columns:1fr}}
+/* a collection */
+.pg-hadith .r2-facts{display:grid;grid-template-columns:repeat(4,1fr)}
+.pg-hadith .r2-anat{grid-template-columns:1fr}
+.pg-hadith .r2-rec .sh{margin-top:20px}
+.pg-hadith .r2-kitabs .headmark{scroll-margin-top:90px}
+.pg-hadith .r2-chs .pr{grid-template-columns:64px minmax(0,1fr) auto}
+.pg-hadith .r2-chs .pr .m{display:block;white-space:nowrap;color:var(--ink-3)}
+@container app (max-width:760px){.pg-hadith .r2-facts{grid-template-columns:1fr 1fr}.pg-hadith .r2-chs .pr{grid-template-columns:46px minmax(0,1fr)}.pg-hadith .r2-chs .pr .m{grid-column:2}.r2-ed{grid-template-columns:minmax(0,1fr) 70px 40px}}
+/* the narration */
+.pg-hadith .isnad-text{font-size:calc(19px * var(--r2-fs,1))}
+.pg-hadith .matn{font-size:calc(27px * var(--r2-fs,1))}
+.pg-hadith .isnad-text .tw{color:var(--ink-3)}
+.pg-hadith .isnad-text .nm.u{cursor:default}
+.pg-hadith .slm{white-space:nowrap;color:var(--lapis);font-size:.92em}
+.pg-hadith .q{color:var(--verd)}
+.pg-hadith .r2-q::before{content:"«";color:var(--rubric)}.pg-hadith .r2-q::after{content:"»";color:var(--rubric)}
+.pg-hadith .matn.said .r2-q,.pg-hadith .r2-said{color:var(--verd);font-weight:700}
+.pg-hadith .matn.other,.pg-hadith .matn.other .r2-q{color:var(--ink);font-weight:400}
+.pg-hadith .matn ins{text-decoration:none;color:var(--ochre);font-weight:700}
+.pg-hadith .r2-hno{font:400 .62em/1 var(--f-scribe);color:var(--rubric);white-space:nowrap}
+.pg-hadith .matn.other .r2-hno{display:none}
+.pg-hadith .r2-cmt{font:400 18px/2 var(--f-text);color:var(--ink-2);margin-top:12px}
+.pg-hadith .sheet>.hint{margin-top:12px}
+.r2-eds-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-8px 0 18px}
+.r2-eds-row .chip[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--leaf)}
+.r2-eds-row .chip[aria-current="true"] b{color:var(--leaf)}
+.r2-eds-row .chip:hover{border-color:var(--ink-3)}
+.r2-ednote{font-size:14px;line-height:1.85;color:var(--ink-2);padding:12px 16px;margin-top:14px;border-inline-start:2px solid var(--ochre);background:var(--leaf-2)}
+.pg-hadith .catch{align-items:flex-start;gap:28px}
+.pg-hadith .catch a{flex:1 1 0;min-width:0}
+.pg-hadith .catch a b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.pg-hadith .catch a[aria-disabled]{opacity:.6;pointer-events:none}
+/* the partner's explanation, in the interface face so it never reads as the hadith's words */
+.r2-sharh-body{font:400 15.5px/2 var(--f-ui);color:var(--ink-2);position:relative}
+.r2-sharh-body p+p{margin-top:10px}
+.r2-sharh-body.folded{max-height:420px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.sharh-h .r2-src{margin-inline-start:auto}.r2-src img{height:26px;width:auto;display:block}
+[data-mode="dark"] .r2-src img{filter:brightness(0) invert(.86)}
+.r2-gloss{margin-top:16px;border-block:1px solid var(--rule-2);padding:4px 0}
+.r2-gloss summary{cursor:pointer;font-weight:600;font-size:14px;padding:8px 0;color:var(--ink-2)}
+.r2-gloss summary span{color:var(--rubric);margin-inline-start:4px}
+.r2-gloss dl{margin:4px 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 26px}
+.r2-gloss dt{font:700 18px/1.5 var(--f-text);color:var(--lapis)}
+.r2-gloss dd{margin:0;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.r2-sharh-foot{margin-top:16px}
+.r2-pad{padding:20px 24px;font-size:14.5px;color:var(--ink-2)}
+/* the chain's nodes are links here */
+.pg-hadith .node,.pg-hadith .node b{color:var(--ink)}
+.pg-hadith .par .src a{color:var(--ink)}.pg-hadith .par .src a:hover{color:var(--rubric)}
+.pg-hadith .par .src .btn{margin-top:6px;padding:0}
+/* the chapter's narrations */
+.r2-blist a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule-2);color:var(--ink)}
+.r2-blist a:hover{background:var(--leaf)}
+.r2-blist a[aria-current]{background:var(--leaf);box-shadow:inset -2px 0 0 var(--rubric)}
+.r2-blist .no{font:400 20px/1 var(--f-scribe);color:var(--rubric);text-align:center}
+.r2-blist .mt{font:400 19px/1.8 var(--f-text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r2-blist .tg{display:flex;gap:6px}
+@container app (max-width:760px){.r2-blist a{grid-template-columns:40px minmax(0,1fr)}.r2-blist .tg{grid-column:2}
+  .pg-hadith .matn{font-size:calc(23px * var(--r2-fs,1));text-align:start}
+  .r2-lk-box{padding:4px 16px 14px}.r2-eds .et-r{grid-template-columns:1fr 1fr}}
+.pg-hadith .par .src small{display:block}
+.pg-hadith .chain-grid{height:300px}.pg-hadith .node{width:146px}
+.pg-hadith .sh{scroll-margin-top:130px}
+@container app (max-width:760px){
+  .pg-hadith .sh,.pg-text .sh{flex-wrap:wrap}.pg-hadith .sh .line,.pg-text .sh .line{min-width:20px}
+  .pg-hadith .sh .aside,.pg-text .sh .aside{flex-basis:100%;white-space:normal;margin-top:-8px}
+  .pg-hadith .work-head{grid-template-columns:minmax(0,1fr) auto;gap:12px}.pg-hadith .work-head .seal svg{width:56px;height:56px}
+}
+.pg-hadith .r2-facts.facts{display:grid;background:none;border:0;border-block:1px solid var(--rule);border-radius:0;overflow:visible;margin-top:26px}
+.pg-hadith .r2-facts.facts>div{margin:0;padding:12px 20px;border:0;border-inline-start:1px solid var(--rule-2)}
+.pg-hadith .r2-facts.facts>div:first-child{border:0;padding-inline-start:0}
+@container app (max-width:760px){.pg-hadith .r2-facts.facts>div{padding:10px 14px}.pg-hadith .r2-facts.facts>div:nth-child(odd){border:0;padding-inline-start:0}}
+.pg-hadith .r2-anat{margin-top:26px}
+/* the reading tools stay on the phone too, the copy button as its icon */
+@container app (max-width:760px){.pg-hadith .lensbar .tools,.pg-text .lensbar .tools{display:flex}.pg-hadith .lensbar .tools .btn span,.pg-text .lensbar .tools .btn span{display:none}.pg-hadith .lensbar .tools [data-guide],.pg-text .lensbar .tools [data-guide]{display:none}}
+
+/* ---- the text page ---- */
+.pg-text .sh{scroll-margin-top:130px}
+.pg-text .libbar{margin-top:22px;gap:14px}
+.pg-text .libbar .seg a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:7px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.pg-text .libbar .seg a[aria-current]{background:var(--ink);color:var(--leaf)}
+.pg-text .libsearch input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--ink);font:400 15px/1 var(--f-ui)}
+.pg-text .libsearch:focus-within{border-color:var(--ink-3)}
+.r2-lhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:22px 0 6px;font-weight:600}
+.r2-lhead .meta{display:inline-flex;gap:7px;align-items:center;font-weight:400}.r2-lhead span:first-child{margin-inline-end:auto}
+.r2-list{list-style:none;margin:0;padding:0;columns:2;column-gap:48px;border-top:1px solid var(--rule)}
+.r2-list.one{columns:1}
+.r2-list li{break-inside:avoid}
+.r2-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--rule-2);color:var(--ink);font:400 19px/1.6 var(--f-text)}
+.r2-list.one a{font:400 15px/1.7 var(--f-ui)}
+.r2-list a:hover{background:var(--leaf);color:var(--rubric)}.r2-list .sg{flex:none}
+.r2-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.r2-words{display:flex;flex-wrap:wrap;gap:8px}
+.r2-words span{padding:3px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--leaf);font:400 17px/1.6 var(--f-text)}
+.r2-srcline{margin-top:14px}
+.pg-text .r2-oss{font-size:clamp(22px,3cqi,32px);line-height:1.4}
+.pg-text .tabaqa>b{font-weight:600;font-size:14.5px}.pg-text .r2-ends{display:flex;justify-content:space-between}.pg-text .tabaqa .hint{margin-top:10px}
+.pg-text .lensbar{margin-top:20px}
+.r2-entry{padding:24px 28px;margin-top:14px}
+.r2-entry .nar-full{margin:0;color:var(--ink);font-size:calc(23px * var(--r2-fs,1));line-height:2}
+.pg-text .facts+.hint{margin-top:10px}
+.pg-text .web{align-items:start}.pg-text .web .me{align-self:center}
+.r2-man p{font-size:12.5px;color:var(--ink-3);padding:4px 12px 0}
+.pg-text .web .col .r2-man p a{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--lapis)}
+/* a proverb, on one page of the book */
+.pg-text .book{margin-top:22px}.pg-text .book.r2-solo{grid-template-columns:minmax(0,1fr)}
+.pg-text .book-head .seal{flex:none}
+.pg-text .toc li a{display:inline-flex;align-items:center;gap:9px}
+.r2-k{width:9px;height:9px;border-radius:3px;background:var(--hair);flex:none}
+.r2-k.proverb{background:var(--rubric)}.r2-k.meaning{background:var(--verd)}.r2-k.said_by{background:var(--ochre)}.r2-k.verse{background:var(--lapis)}.r2-k.quran{background:var(--verd)}
+.r2-one.spread{grid-template-columns:minmax(0,1fr)}.r2-one.spread::after{display:none}
+.r2-one .pg{min-height:420px;padding-inline:clamp(22px,7cqi,84px)}
+.pg-text .pg-tx{font-size:calc(22px * var(--r2-fs,1));text-indent:0}
+.r2-sg{scroll-margin-top:150px}.r2-sg:target{background:var(--ochre-soft)}
+.r2-sg.proverb{font-weight:700;color:var(--rubric)}.r2-sg.meaning,.r2-sg.quran{color:var(--verd)}.r2-sg.said_by{color:var(--ochre)}.r2-sg.verse{color:var(--lapis)}.r2-sg.authority{color:var(--ink-3)}
+.r2-v{display:grid;grid-template-columns:1fr 1fr;gap:0 3em;margin:8px 0;text-align:center;text-align-last:center}
+.r2-v i{position:absolute;opacity:0;pointer-events:none}
+.pg-text a.turn{display:grid;place-items:center;line-height:1}.pg-text a.turn:hover{border-color:var(--ink-3)}
+@container app (max-width:760px){.r2-list{columns:1}.r2-entry{padding:18px}.r2-v{grid-template-columns:1fr}.r2-v span:last-child{text-align:end;text-align-last:end}.r2-v span:first-child{text-align:start;text-align-last:start}
+  .pg-text a.turn{display:none}.pg-text .book-head{flex-wrap:nowrap;align-items:flex-start}.r2-one .pg{min-height:0}.pg-text .pg-tx{text-align:start}.pg-text .web{padding:18px 16px}}
+.pg-hadith .r2-ktb{border-bottom:1px solid var(--rule);scroll-margin-top:90px}
+.pg-hadith .r2-ktb summary{display:flex;align-items:baseline;gap:14px;padding:13px 2px;cursor:pointer;list-style:none}
+.pg-hadith .r2-ktb summary::-webkit-details-marker{display:none}
+.pg-hadith .r2-ktb summary::before{content:"";width:7px;height:7px;flex:none;border:solid var(--ink-3);border-width:0 0 1.6px 1.6px;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+.pg-hadith .r2-ktb[open] summary::before{transform:translateY(-4px) rotate(-45deg)}
+.pg-hadith .r2-ktb .kt{flex:1;font:600 19px/1.6 var(--f-text);color:var(--ink)}
+.pg-hadith .r2-ktb summary .m{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.pg-hadith .r2-ktb summary:hover .kt{color:var(--rubric)}
+.pg-hadith .r2-ktb .r2-chs{padding:0 22px 14px 0}

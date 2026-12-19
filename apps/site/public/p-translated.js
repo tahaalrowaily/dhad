@@ -8,7 +8,8 @@
   var $ = D.$, $$ = D.$$, esc = D.esc, fmt = D.fmt, ar = D.ar, view = $("#view"), qs = new URLSearchParams(location.search);
   var SUBJECTS = { stories: ["القصص", "rubric"], children: ["للأطفال", "ochre"], drama: ["المسرح", "lapis"], poetry: ["الشعر", "rubric"], philosophy: ["الفلسفة", "ink-2"], economics: ["الاقتصاد", "verd"], society: ["المجتمع", "ink-2"],
     education: ["التعليم", "verd"], law: ["القانون", "ink-2"], science: ["العلوم", "lapis"], technology: ["التقنية", "ink-2"], medicine: ["الطب", "verd"], math: ["الرياضيات", "lapis"], history: ["التاريخ", "ochre"], travel: ["الرحلات", "verd"],
-    biography: ["السير", "ochre"], arabs: ["العرب بأقلام الغرب", "ochre"], language: ["اللغة", "lapis"] };
+    biography: ["السير", "ochre"], arabs: ["العرب بأقلام الغرب", "ochre"], language: ["اللغة", "lapis"],
+    myths: ["الأساطير والحكايات", "ochre"], essays: ["المقالات والنقد", "rubric"], arts: ["الفنون", "lapis"], home: ["الطعام والبيت", "verd"], general: ["متنوعات", "ink-2"] };
   var sub = function (s) { return SUBJECTS[s] || [s, "ink-2"]; }, lang = function (l) { return LK.LANGS[l] || l; };
   var PSG = ["مقطع واحد", "مقطعان", "مقاطع", "مقطعاً"];
   var LABEL = "ترجمة وكيل ذكاء اصطناعي";

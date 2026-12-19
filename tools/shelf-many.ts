@@ -71,7 +71,7 @@ function pick(work: string, files: string[]): Book[] {
     const lang = l[3].split("; ")[0], subject = shelf || (SHELF[l[4]] ?? l[4]);
     // One title by one author in one language comes in once: the copy most people read.
     const key = [title, ar.join(), lang].join("|"), old = seen.get(key);
-    const book: Book = { n, subject, title: cleanTitle(r.t), author: who.map((a) => personName(a.n!) + years(a)).join(", ") || "Anonymous", lang, ar: [title, ar.join(" و") || "مجهول المؤلف"], pop: r.dl, ...(yearOf(r) ? { year: yearOf(r) } : {}) };
+    const book: Book = { n, subject, title: cleanTitle(r.t), author: who.map((a) => personName(a.n!) + years(a)).join(", ") || "Anonymous", lang, ar: [title, ar.join(" و") || (r.ag.some((a) => /^(?:Various|Multiple)\b/i.test(a.n ?? "")) ? "مؤلفون مختلفون" : "مجهول المؤلف")], pop: r.dl, ...(yearOf(r) ? { year: yearOf(r) } : {}) };
     const rest = ag.filter((a) => !who.includes(a)).slice(0, 6).map((a) => personName(a.n!) + years(a)); if (rest.length) book.people = rest;
     if (old !== undefined) { no("a second copy"); if (out[old].pop < book.pop) out[old] = book; continue; }
     seen.set(key, out.length); out.push(book);
@@ -135,6 +135,8 @@ async function build(work: string, list: Book[], out: string, tag: string, first
   const add = (b: Book, c: Cut) => {
     if (c.error) { bad.push(`${b.n}\t${c.error}`); return; }
     if (c.year) b.year = c.year;
+    // No one is named, so there is no death year to count from: only what was printed by 1900 (docs/copyright.md).
+    if (b.author === "Anonymous" && b.year && b.year > 1900) { bad.push(`${b.n}\tunsigned, printed in ${b.year}`); return; }
     const idx = { at: c.parts!.map((p) => bytes.put(Buffer.from(p))), words: c.words!, chapters: c.chapters!, names: bytes.put(Buffer.from(c.names!)) };
     const cv = c.cover && c.size ? { cover: [c.size.w, c.size.h], cv: bytes.put(Buffer.from(c.cover)) } : {};
     if (c.cover) covers++;

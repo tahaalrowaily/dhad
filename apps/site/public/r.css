@@ -3597,14 +3597,68 @@ body:not(.L-verse) .r3-vf,body.readmode .r3-vf{display:none}
 @container app (max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}}
 /* ---- a filter that holds nothing is not offered ---- */
 .mt-filter button.none{display:none}
-/* ---- a text's page on a phone: the seal stays beside its title, and the reading bar takes a second line rather than
+/* ---- a text's page on a phone: the title has the whole width and the seal stands under it (a sura's
+   short name keeps its seal beside it), and the reading bar takes a second line rather than
    squeeze its switch ---- */
 @container app (max-width:760px){
-  .work-head{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
-  .work-head>:nth-child(2){justify-self:end}
-  .work-head>:nth-child(n+3){grid-column:1/-1}
+  .work-head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .work-head>*{min-width:0;justify-self:start;max-width:100%}
+  .pg-sura .work-head{grid-template-columns:minmax(0,1fr) auto;gap:12px}
   .work-head .seal svg,.pg-hadith .work-head .seal svg{width:60px;height:60px}
   .lensbar{flex-wrap:wrap}
   .lensbar .lgrp{max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
   .lensbar .lgrp .seg{flex:none}
+}
+
+/* ================= live-zzz-phone.css ================= */
+/* The phone, after everything else. A part never pushes its page wider than the screen: grid tracks may shrink
+   to nothing (minmax(0,…)), and a drawing with a width of its own also has a limit. */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}
+.hero>*{min-width:0}
+.h-sc{grid-template-columns:minmax(0,1fr)}
+.h-a-rt,.h-a-ec{grid-template-columns:minmax(0,1fr)}
+.h-a-rt .h-mns,.h-a-ec .h-later{width:100%}
+.h-a-rt .h-br,.h-a-ec .h-ln{width:min(300px,100%)}
+/* a heading inside justified text is never stretched */
+:is(.prose,.pg-tx,.sheet,.matn,.entry-text) :is(h1,h2,h3,h4,h5){text-align:start;text-align-last:auto}
+@container app (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+@container app (max-width:760px){
+  /* the path keeps to one line; the long name in it gives way */
+  .path{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+  .path>*{flex:none}
+  .path>:is(a,span):nth-last-child(-n+3){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  /* a section's title and the note beside it: the note takes a line of its own when there is no room */
+  .sh{flex-wrap:wrap;row-gap:4px}
+  .sh>*{min-width:0;white-space:normal}
+  .sh>.line{flex:1 1 16px}
+  /* the bar over a text runs from edge to edge, as the page under it does */
+  .lensbar{margin-inline:-18px;padding-inline:18px}
+  /* home */
+  .bigsearch kbd{display:none}
+  .bigsearch .demo{inset-inline-end:18px}
+  .tries{gap:8px 16px}.tries .sep{display:none}.tries .meta{margin:0}
+  .hero~.ledger{grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 0}
+  .hero~.ledger>div,.ledger>div:last-child{grid-column:span 2;border:0;padding:12px 0}
+  .hero~.ledger>div:nth-child(-n+2){grid-column:span 3}
+  .hero~.ledger b{font-size:24px}.hero~.ledger>div:nth-child(n+3) b{font-size:20px}
+  .pulse{gap:8px 18px}
+  .pulse .live{flex:1 1 55%}.pulse>a{order:1;margin:0!important}.pulse>span:not(.live){order:2}
+  .hall:not(.wide) .hn{align-items:flex-start}
+  .src-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;justify-items:center}
+  .src-logos .lg{max-width:100%}
+}
+@media (max-width:760px){.r3-fab,.r2-fab{display:none}}
+@container app (max-width:760px){
+  .hero-kick{display:block}
+  .hero-kick::before{display:inline-block;vertical-align:middle;margin-inline-end:10px}
+  .hall.wide{gap:12px}.hall .langs{flex-wrap:wrap}
+  .src-logos li,.src-logos a{width:100%}
+  .src-logos .lg{width:100%;height:38px;aspect-ratio:auto;max-width:none}
+  .hero~.ledger{column-gap:10px}.hero~.ledger span{font-size:12px}
+}
+/* what a finger taps: the words stay as small as they are, the place that answers grows to 40px */
+@media (max-width:760px){
+  :is(.sh>a,.pulse>a,.path>a,.wl-go,.wl-a,.r2-how,.mt>a,.wl-foot>a,.also-doors>a,.trw-h>a,.r2-wrn,.h-foot>a,.pg-f>a,.rd-jump>a){position:relative}
+  :is(.sh>a,.pulse>a,.path>a,.wl-go,.wl-a,.r2-how,.mt>a,.wl-foot>a,.also-doors>a,.trw-h>a,.r2-wrn,.h-foot>a,.pg-f>a,.rd-jump>a)::before{content:"";position:absolute;inset:-9px -6px}
+  .theme-sw button{min-height:38px;padding-inline:13px}
 }

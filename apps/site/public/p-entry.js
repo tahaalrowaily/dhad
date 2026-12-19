@@ -43,7 +43,7 @@
         case "verse":
           var v = t.replace(/^%\s*|\s*%$/g, "").split(/\s*%\s*%\s*/);
           return '</p><p class="' + (v.length === 2 ? 'vrow">' + half(v[0]) + half(v[1]) : 'r3-one">' + v.join(" … ")) + "</p><p>";
-        case "quran": return '<span class="q">﴿' + t + "﴾" + (s.ref ? '<a href="https://tanzil.net/#' + esc(s.ref.slice(6)) + '" rel="noopener">' + ar(esc(s.ref.slice(6))) + "</a>" : "") + "</span>";
+        case "quran": return '<span class="q">﴿' + t + "﴾" + (s.ref ? '<a href="/quran.html?s=' + esc(s.ref.slice(6).replace(":", "#v")) + '">' + ar(esc(s.ref.slice(6))) + "</a>" : "") + "</span>";
         case "hadith": return '<span class="hd">«' + t.replace(/^\?\s*&lt;\s*|\s*&gt;\s*\?$/g, "") + "»</span>";
         case "authority": return '<span class="auth">' + t + "</span>";
         case "see": return '<span class="see">' + t + "</span>";
@@ -127,7 +127,7 @@
           (v.refs.length ? "<br>في " + v.refs.map(link).join("، ") : "") + "</p></div>";
       }).join("");
       else h = "<p>لم يزن وكيلٌ شواهد هذه المادة بعد" + (poems.length ? ". ووجد البحث الآلي فيها " + (poems.length === 1 ? "بيتاً من الدواوين" : fmt(poems.length) + " من أبيات الدواوين") + ":</p><p>" + poems.map(function (f) { return link(f.refs[0]); }).join("<br>") : ".") + "</p>";
-      if (q.length) h += '<p class="meta" style="margin-top:8px">آيات ربطها البحث الآلي بالمصحف: ' + q.map(function (f) { var r = f.refs[0].slice(6); return '<a href="https://tanzil.net/#' + esc(r) + '" rel="noopener">' + ar(esc(r)) + "</a>"; }).join("، ") + "</p>";
+      if (q.length) h += '<p class="meta" style="margin-top:8px">آيات ربطها البحث الآلي بالمصحف: ' + q.map(function (f) { var r = f.refs[0].slice(6); return '<a href="/quran.html?s=' + esc(r.replace(":", "#v")) + '">' + ar(esc(r)) + "</a>"; }).join("، ") + "</p>";
       $("#shawahid").innerHTML = note("v", "الشواهد في المادة", h);
     });
 

@@ -261,6 +261,8 @@
       $("#q-tools").innerHTML = R.tools.html(false); R.tools.onChange(function () {});
       var v0 = read("dhad-qview"); if (v0 === "rows") v0 = "t"; view = v0 === "flow" || VIEW[v0] ? v0 : "flow";
       if (read("dhad-mode") === "read") { view = "flow"; setMode("read"); }
+      // a link to one kind of work (tasks.js: &l=i for the parsing) opens that view, and leaves the reader's own choice as it was
+      var want = new URLSearchParams(location.search).get("l"); if (want && VIEW[want]) { setMode("study"); view = want; }
       setView(view);
       var pv = suras[s - 2], nx = suras[s], url = function (n) { return "/quran.html?s=" + n; };
       $("#q-catch").innerHTML = (pv ? '<a class="prev" href="' + url(s - 1) + '"><span>السابقة</span><b>سورة ' + esc(pv.name) + "</b></a>" : "<span></span>") + (nx ? '<a class="next" href="' + url(s + 1) + '"><span>التالية</span><b>سورة ' + esc(nx.name) + "</b></a>" : "<span></span>");

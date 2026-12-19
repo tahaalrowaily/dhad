@@ -97,13 +97,10 @@
     var k = {}, sz = {};
     (d.works || []).forEach(function (w) { k[w.kind] = (k[w.kind] || 0) + 1; sz[w.kind] = (sz[w.kind] || 0) + (w.size || 0); });
     var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.textContent = v; };
-    if (k.diwan) { set("n-diwan", ar(k.diwan)); set("d-diwan", count(k.diwan, ["ديوان واحد", "ديوانان", "دواوين", "ديواناً"]) + "، من الجاهلية إلى النهضة"); }
+    if (k.diwan) { set("n-diwan", ar(k.diwan)); }
     if (sz.hadith) set("n-hadith", ar(sz.hadith));
-    if (k.hadith) set("d-hadith", count(k.hadith, ["كتاب واحد", "كتابان", "كتب", "كتاباً"]) + ": الكتب الستة والموطأ والمسند");
     if (sz.dictionary) set("n-entry", ar(sz.dictionary));
-    if (k.dictionary) set("d-dict", count(k.dictionary, ["معجم واحد", "معجمان", "معاجم", "معجماً"]) + "، من العين إلى التاج");
-    if (k.book) set("d-book", count(k.book, ["كتاب واحد", "كتابان", "كتب", "كتاباً"]) + "، كل اقتباس إلى مصدره");
-    if (k.scan) { set("n-scan", ar(k.scan)); set("d-scan", count(k.scan, ["مطبوع واحد", "مطبوعان", "مطبوعات", "مطبوعاً"]) + " تُكتب كما طُبعت"); }
+    if (k.scan) { set("n-scan", ar(k.scan)); }
   }).catch(function () {});
 
   /* ---------------- the pulse ---------------- */
@@ -125,7 +122,7 @@
     num("s-week", w); $("#l-week").textContent = nf(w, ["مساهم هذا الأسبوع", "مساهمان هذا الأسبوع", "مساهمين هذا الأسبوع", "مساهماً هذا الأسبوع"]);
     // the open work ("quran" counts the Quran's irab and gloss again, so it is left out)
     var waiting = 0, lines = 0;
-    (d.tasks || []).forEach(function (t) { if (t.status === "open" && t.section !== "quran") waiting += t.n; if (t.section === "meter") lines += t.lines || 0; });
+    (d.tasks || []).forEach(function (t) { if (t.status === "open" && t.section !== "quran" && !/^(translate|compare|mend|terms)$/.test(t.section)) waiting += t.n; if (t.section === "meter") lines += t.lines || 0; });
     num("s-open", waiting);
     if (lines) $("#n-verse").textContent = ar(lines);
     $("#s-note").hidden = true;
@@ -161,6 +158,9 @@
     dhadGet("/api/stats", fillStats, function () { var n = $("#s-note"); n.hidden = false; n.textContent = "تعذّر جلب الأرقام الآن. أعد تحميل الصفحة بعد قليل."; });
     dhadGet("/api/recent", function (d) { names.then(function () { showRecent(d.recent || []); }); }, function () { $("#feed").innerHTML = '<p class="meta">تعذّر جلب آخر ما قُبل الآن.</p>'; });
   }
+  /* ---------------- the library's halls ---------------- */
+  dhadHalls($("#halls"), $("#translated")).catch(function (e) { dhadError($("#halls"), "تعذّر فتح المكتبة", null, e); });
+
   dhadGet("/api/targets", function (d) {
     var ts = (d.targets || []).slice(0, 4), el = $("#goals");
     if (!ts.length) { el.innerHTML = '<p class="meta">لا هدف مشترك مفتوح الآن.</p>'; return; }

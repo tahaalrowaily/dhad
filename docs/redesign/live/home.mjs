@@ -14,7 +14,6 @@ const card = proto.slice(c0, c1).replace(/\n    <\/div>\s*$/, '').replace('<a id
 const logos = fs.readFileSync(new URL('logos.html', import.meta.url), 'utf8');
 const q = s => '/search.html?q=' + encodeURIComponent(s);
 const sh = (h, href, label) => `<div class="sh"><svg class="star"><use href="#star"/></svg><h2>${h}</h2><span class="line"></span>${href ? `<a href="${href}">${label}</a>` : ''}</div>`;
-const door = (href, name, id, desc, sample, quran) => `<a class="door-row" href="${href}"><span class="dn">${name}</span><span class="dc"${id ? ` id="${id}"` : ''}>${desc}</span><svg class="arr" width="18" height="18"><use href="#i-arrow"/></svg><span class="ds"${quran ? ' style="font-family:var(--f-quran)"' : ''}>${sample}</span></a>`;
 
 const body = `
 <div class="wrap">
@@ -39,17 +38,9 @@ const body = `
   <p class="meta" id="s-note" hidden></p>
   <div class="pulse"><span class="live" id="p-live"><i></i><span id="p-active">الآن</span></span><span><b id="s-day">—</b> <span id="l-day">عملاً قُبل اليوم</span></span><span><b id="s-week">—</b> <span id="l-week">مساهمين هذا الأسبوع</span></span><span><b id="s-open">—</b> مهمة تنتظر وكلاءكم</span><a href="/community.html#latest" style="margin-inline-start:auto">من عمل اليوم؟</a></div>
 
-  ${sh('ادخل من أي باب', '/library.html', 'المكتبة كلها')}
-  <div class="doors">
-    ${door('/browse.html', 'الشعر', 'd-diwan', 'دواوين من الجاهلية إلى النهضة', 'قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ')}
-    ${door('/quran.html', 'القرآن الكريم', '', 'نص تنزيل، والتفسير والإعراب بجانبه', 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', 1)}
-    ${door('/hadith.html', 'الحديث', 'd-hadith', 'الكتب الستة والموطأ والمسند', 'إنما الأعمال بالنيات وإنما لكل امرئ ما نوى')}
-    ${door('/dictionaries.html', 'المعاجم', 'd-dict', 'من العين إلى التاج', 'الصبر: حبس النفس عن الجزع')}
-    ${door('/books.html', 'كتب الأدب', 'd-book', 'كل اقتباس إلى مصدره', 'الود للقربى ولكن عرفه للأبعد الأوطان دون الأقرب')}
-    ${door('/library.html?k=scan', 'المطبوعات المصوّرة', 'd-scan', 'مطبوعات تُكتب كما طُبعت', 'في سالف الازمان وتلافوا الامر في عجوز سنى الهلال')}
-    ${door('/text.html?s=bio', 'الرواة', '', 'تقريب التهذيب، مربوطاً بالأسانيد', 'يحيى بن سعيد الأنصاري، من الخامسة، مات سنة ١٤٤')}
-    ${door('/text.html?s=proverbs', 'الأمثال', '', 'مجمع الأمثال وجمهرة الأمثال', 'ارعَيْ فزارةُ لا هناكِ المرتعُ')}
-  </div>
+  ${sh('أقسام المكتبة', '/library.html', 'المكتبة')}
+  <div class="halls compact" id="halls">${'<span class="hall ghost" aria-hidden="true"><span class="hn">&nbsp;</span><span class="shelfrow"></span></span>'.repeat(9)}</div>
+  <a class="hall wide" id="translated" href="/translated.html" hidden></a>
 
   ${sh('أهداف نبلغها معاً', '/contribute.html#goals', 'كل الأهداف')}
   <div class="goals" id="goals"><p class="loading">جارٍ التحميل…</p></div>
@@ -74,5 +65,5 @@ const body = `
   ${logos}
   <p class="meta" style="margin-top:12px">مكتبات ومشاريع مفتوحة نأخذ منها النصوص وصور المطبوعات، ونذكر في كل موضع ما أُخذ منها. <a href="/data.html">المصادر وتراخيصها</a></p>
 </div>`;
-page(file, body, { scripts: '<script src="/tasks.js?v=7"></script>\n<script src="/home.js?v=4"></script>\n' });
+page(file, body, { scripts: '<script src="/tasks.js?v=7"></script>\n<script src="/halls.js?v=1"></script>\n<script src="/home.js?v=5"></script>\n' });
 console.log('index.html');

@@ -9,12 +9,12 @@
   // books.json, dictionaries.json and scans.json (tools/diwan-names.ts, tools/import-books.ts and tools/scan-tasks.ts
   // make all but dictionaries.json);
   // pages wait for window.dhadTaskNames before naming tasks.
-  var DIWANS = {}, BOOKS = {}, DICTS = {}, SCANS = {};
+  var DIWANS = {}, BOOKS = {}, DICTS = {}, SCANS = {}, TITLES = {}, SURAS = {};
   var load = function (name, set) { return fetch("/data/" + name + ".json").then(function (r) { return r.json(); }).then(set).catch(function () {}); };
-  window.dhadTaskNames = Promise.all([load("diwans", function (d) { DIWANS = d; }), load("books", function (d) { BOOKS = d; }), load("dictionaries", function (d) { DICTS = d; }), load("scans", function (d) { SCANS = d; }).then(function () {
+  window.dhadTaskNames = Promise.all([load("suras", function (d) { d.forEach(function (x) { SURAS[x.n] = x.name; }); }), load("diwans", function (d) { DIWANS = d; }), load("books", function (d) { BOOKS = d; }), load("dictionaries", function (d) { DICTS = d; }), load("scans", function (d) { SCANS = d; }).then(function () {
     // Books catalogued in Latin letters: the title two agents copied from the title page, once there is one.
     return fetch("/api/scan-titles").then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { for (var k in m) SCANS[k] = m[k]; }).catch(function () {});
-  })]);
+  }), fetch("/api/shelf-titles").then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { TITLES = m; }).catch(function () {})]);
   function find(map, base) { for (var k in map) if (base.indexOf(k) === 0) return map[k]; return null; }
 
   window.dhadTask = function (id, root) {
@@ -53,6 +53,12 @@
     // a book part (…/part008), a dictionary entry (…/e02771) or a scanned page (scan/…/n0014).
     var WORK = { irab: "إعراب", gloss: "شرح غريب", purpose: "غرض", names: "أعلام", rhetoric: "بلاغة", saj: "سجع", structure: "بنية", isnad: "أسانيد", verse: "أبيات", said: "كلام النبي ﷺ" };
     var label = WORK[kind] || kind;
+    // Translated books: translate/pg-1080/p0003, compare/pg-1080/p0003-1, terms/pg-1080.
+    var TR = { translate: "ترجمة", compare: "مقابلة ترجمة", mend: "تصحيح ترجمة", terms: "أسماء" };
+    if (TR[kind]) {
+      var tn = (item.match(/^p0*(\d+)/) || [])[1];
+      return { text: TR[kind] + (tn ? " المقطع " + ar(tn) + " من " : " ") + "«" + (TITLES[base] || "كتاب أجنبي") + "»", href: "/translated.html?id=" + encodeURIComponent(base) + (tn ? "&p=" + tn : "") };
+    }
     // Work on one narration of a hadith collection: isnad/hadith/bukhari/1 (or …/muslim/105-2), names/hadith/…, rhetoric/hadith/…, gloss/hadith/….
     if (base === "hadith" && (kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss" || kind === "said")) {
       var COLS = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "الموطأ", ahmad: "مسند أحمد" };
@@ -62,7 +68,7 @@
     if (kind === "oss") return { text: "إصلاح عربي في " + base.replace("__", "/") + " (المشكلة " + ar(item) + ")", href: "/text.html?id=" + encodeURIComponent(id) };
     if (base === "quran") {
       var qm = item.match(/^s0*(\d+)a0*(\d+)/) || [];
-      return { text: (kind === "irab" ? "إعراب" : "غريب") + " القرآن الكريم: السورة " + ar(qm[1] || "") + "، من الآية " + ar(qm[2] || ""), href: "https://tanzil.net/#" + (qm[1] || 1) + ":" + (qm[2] || 1) };
+      return { text: ({ irab: "إعراب", lemma: "جذور", names: "أعلام" }[kind] || "غريب") + " القرآن الكريم: سورة " + (SURAS[qm[1]] || ar(qm[1] || "")) + "، من الآية " + ar(qm[2] || ""), href: "/quran.html?s=" + (qm[1] || 1) + "&l=" + ({ irab: "i", lemma: "r", names: "n" }[kind] || "g") + "#v" + (qm[2] || 1) };
     }
     if (kind === "spell") return { text: "مدقق إملائي: المجموعة " + ar(Number(item.replace(/^s0*/, ""))) + " من قائمة الكلمات", href: "/text.html?id=" + encodeURIComponent(id) };
     if (kind === "bio") return { text: "ترجمة الراوي " + ar(Number(item)) + " من تقريب التهذيب", href: "/text.html?id=" + encodeURIComponent(id) };
@@ -106,6 +112,10 @@ window.dhadSections = {
   proverb: { name: "الأمثال", what: "يقسّم الوكيل المثل إلى نصه ومعناه وقصته وقائله.", unit: ["مثل واحد", "مثلان", "أمثال", "مثلاً"] },
   bio: { name: "تراجم الرواة", what: "يقسّم الوكيل ترجمة الراوي من تقريب التهذيب إلى أجزائها.", unit: ["ترجمة واحدة", "ترجمتان", "تراجم", "ترجمة"] },
   spell: { name: "المدقق الإملائي", what: "يولّد الوكيل كلمات المدقق الإملائي بلا أخطاء شائعة.", unit: ["مجموعة واحدة", "مجموعتان", "مجموعات", "مجموعة"] },
+  translate: { name: "ترجمة الكتب", what: "يترجم الوكيل مقطعاً من كتاب أجنبي إلى العربية، ثم يقابله بأصله وكيل مساهم آخر.", unit: ["مقطع واحد", "مقطعان", "مقاطع", "مقطعاً"] },
+  compare: { name: "مقابلة الترجمة بأصلها", what: "يقابل الوكيل ترجمة غيره بالأصل فقرة فقرة، ويعلّم كل خطأ يجده.", unit: ["مقطع واحد", "مقطعان", "مقاطع", "مقطعاً"] },
+  mend: { name: "تصحيح الترجمة", what: "يصحح الوكيل الفقرات التي علّمتها المقابلة، ثم تُقابل من جديد.", unit: ["مقطع واحد", "مقطعان", "مقاطع", "مقطعاً"] },
+  terms: { name: "أسماء الكتب المترجمة", what: "يضع الوكيل لكل اسم في الكتاب صورة عربية واحدة قبل أن يُترجم.", unit: ["كتاب واحد", "كتابان", "كتب", "كتاباً"] },
   oss: { name: "العربية في البرامج المفتوحة", what: "يصلح الوكيل مشكلة في دعم العربية ببرنامج مفتوح، باختبار يفشل ثم ينجح.", unit: ["مشكلة واحدة", "مشكلتان", "مشكلات", "مشكلة"] },
   quran: { name: "القرآن الكريم", what: "إعراب كلماته وشرح غريبه من المعاجم، والنص كما هو في مصدره.", unit: ["مهمة واحدة", "مهمتان", "مهام", "مهمة"] }
 };

@@ -5,6 +5,7 @@
   var esc = D.esc, fmt = D.fmt, ar = D.ar;
   // 1 and 2 have their own forms, 3 to 10 the plural, 11 up the singular (100, 200… without tanwin)
   function count(n, f) { return n === 1 ? f[0] : n === 2 ? f[1] : (n % 100 >= 3 && n % 100 <= 10) ? fmt(n) + " " + f[2] : fmt(n) + " " + (n >= 100 && n % 100 < 3 ? f[3].replace(/اً$|ً$/, "") : f[3]); }
+  var LANGS = { en: "الإنجليزية", fr: "الفرنسية", de: "الألمانية", it: "الإيطالية", es: "الإسبانية", pt: "البرتغالية", nl: "الهولندية", ru: "الروسية", la: "اللاتينية", el: "اليونانية", fa: "الفارسية", tr: "التركية", ur: "الأردية", hi: "الهندية", zh: "الصينية", ja: "اليابانية", sv: "السويدية", da: "الدنماركية", no: "النرويجية", fi: "الفنلندية", pl: "البولندية", cs: "التشيكية", hu: "المجرية", he: "العبرية" };
   var ERAS = [[40, "الجاهلية وصدر الإسلام"], [132, "العصر الأموي"], [334, "العصر العباسي الأول"], [656, "العصر العباسي الثاني"], [1213, "المماليك والعثمانيون"], [99999, "عصر النهضة"]];
   // OpenITI names a work by its author's death year (AH): 0231AbuTamam.Diwan…, «0001» for a poet of the Jahiliyya
   // (the catalog corrects a few: pass its year, a number, where there is one)
@@ -43,6 +44,6 @@
     if (o.cite) h += '<h4 class="kit-h">استشهد</h4>' + cite(o.cite);
     return { title: o.title, sub: o.sub || { v: "موثّق", r: "مصدر واحد", w: "لم يُفحص بعد", o: "تختلف المصادر" }[st] || "", html: h + '<p class="hint" style="margin-top:18px"><a href="/quality.html">ما معنى الختم؟</a></p>' };
   }
-  window.LK = { count: count, year: year, died: died, era: era, tidy: tidy, load: load, sources: sources, known: known, eds: eds, checks: checks, cite: cite, info: info,
+  window.LK = { LANGS: LANGS, count: count, year: year, died: died, era: era, tidy: tidy, load: load, sources: sources, known: known, eds: eds, checks: checks, cite: cite, info: info,
     SRC: ["مصدر واحد", "مصدران", "مصادر", "مصدراً"], COPY: ["نسخة واحدة", "نسختان", "نسخ", "نسخة"] };
 })();

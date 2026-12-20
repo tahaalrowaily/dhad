@@ -12,7 +12,7 @@ export async function api(env, path) {
   for (let i = 0; ; i++) {
     let r = null;
     try { r = await env.API.fetch(new Request(HOST + path, { headers: { accept: "application/json", ...(env.ip ? { "cf-connecting-ip": env.ip } : {}) } })); } catch (e) { if (i >= 3) throw new Busy(path); }
-    if (r?.ok) { const d = await r.json(); return d?.error ? null : d; }
+    if (r?.ok) { const d = JSON.parse((await r.text()).replace(/&nbsp;/g, "\u00a0")); return d?.error ? null : d; }
     if (r && (r.status === 404 || r.status === 400)) return null;
     if (i >= 3) throw new Busy(path + " " + (r?.status ?? ""));
     await wait(250 * (i + 1));

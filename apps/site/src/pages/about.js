@@ -20,7 +20,7 @@ function list(C, shelf) {
   const typed = C.W.filter((w) => ["book", "diwan", "hadith", "dictionary"].includes(w.kind)).length;
   return [
     ...PARTNERS.map((p) => ["p", p[0], p[4], "", p[1], p]),
-    ["t", "مشروع تنزيل", "نص القرآن الكريم، كما هو", "١١٤ سورة", "https://tanzil.net"], ["t", "OpenITI", "الدواوين والكتب والمعاجم وكتب الحديث", N(typed) + " عمل", "https://openiti.org"], ["t", "الموسوعة القرآنية", "التفاسير القديمة", "", "https://quranpedia.net"], ["t", "مشروع غوتنبرغ", "كتب من لغات العالم للترجمة", shelf ? N(shelf) + " كتاب" : "", "https://www.gutenberg.org"],
+    ["t", "مشروع تنزيل", "نص القرآن الكريم، كما هو", "١١٤ سورة", "https://tanzil.net"], ["t", "OpenITI", "الدواوين والكتب والمعاجم وكتب الحديث", N(typed) + " عمل", "https://openiti.org"], ["t", "الموسوعة القرآنية", "التفاسير القديمة", "", "https://quranpedia.net"], ["t", "مشروع غوتنبرغ", "كتب من لغات العالم للترجمة", "", "https://www.gutenberg.org"], ["t", "ويكي مصدر", "كتب بلغات كثيرة للترجمة", "", "https://wikisource.org"], ["t", "دليل الكتب المفتوحة", "كتب حديثة أذِن أصحابها بنشرها وترجمتها", "", "https://www.doabooks.org"],
     ...C.extra.libs.filter(([t]) => !/^(مكتبة أمريكية|مكتبة أوروبية)$/.test(t)).map(([t, n]) => ["s", t, "صور كتب مطبوعة", count(n, ...BOOKS), SITE_OF[t] ?? ""]),
     ["r", "ويكي بيانات", "سنوات وفاة المؤلفين وروابط الأعلام", "", "https://www.wikidata.org"], ["r", "أرشيف الإنترنت", "يحفظ صور أكثر الكتب المصوّرة", "", "https://archive.org"], ["r", "المكتبة المفتوحة", "أغلفة كتب وبياناتها", "", "https://openlibrary.org"],
   ];

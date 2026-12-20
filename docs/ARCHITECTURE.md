@@ -72,16 +72,25 @@ Public reads are rate limited per visitor (60 a minute) by a Workers rate-limit 
 
 ## Content pages: each type looks like what it is
 
-All pages share `apps/site/public/site.css` (manuscript paper, lapis ink, gold rulings), and each
-content type gets the layout its readers expect:
+Every page is written on the server by `apps/site/src` (`app.js` → `routes.js` → `pages/*.js`), through the one
+Pages function `apps/site/functions/[[path]].js`. The styles are in `apps/site/styles/*.css`; `node tools/site-build.ts`
+joins them into `public/a/site.css` and renews the version in their addresses. The lists of works come from
+`node tools/site-data.ts`, to run after `tools/catalog.ts` (a test says when they no longer match). To see the site on this
+computer: `node tools/serve-site.mjs`. Old addresses (`*.html`) lead to the new ones.
 
-| Type | Index page | Item page |
+Each content type gets the layout its readers expect:
+
+| Type | List | Reading page |
 | --- | --- | --- |
-| Poetry (live) | `browse.html`: a diwan's index of poems by rhyme letter, each named by its opening half-line | `poem.html?id=`: two justified halves per line with the number between them, inside the ruled frame; meter, rhyme and feet; vowels and feet can be hidden |
-| Book citations (live: books.html, part.html) | books by author and century | the book's text with quotations marked in the margin and linked to their reference |
-| Possible slips (live: slips.html) | by book, filterable by kind | the context with the book's word and the reference's (or the other edition's), linked to the exact place |
-| Dictionaries (live: dictionaries.html, entry.html) | headwords by root | a lexicon entry: headword, root, senses, cited verses |
-| Grammar rules | chapters (أبواب) of the book | the rule as the book states it, its example lines (شواهد) and the test results |
+| Quran | `/quran` | `/quran/2/255`: as a mushaf; a verse opens its i'rab, word analysis and tafsir |
+| Hadith | `/hadith` | `/hadith/bukhari/1`: chain and text set apart; each narrator opens his entry |
+| Narrators | `/narrators` | `/narrators/3320` |
+| Poetry | `/poetry` | `/poetry/mutanabbi-diwan/123`: two halves per line, metre and rhyme; a line opens its explanation |
+| Books | `/books` | `/books/jahiz-bukhala/1`: quotations linked to their sources |
+| Proverbs | `/proverbs` | `/proverbs/maydani/10` |
+| Dictionaries | `/dictionaries` | `/word/صبر`: the entry in every dictionary |
+| Scanned books | `/scans` | `/scans/AAlexandrina-224000/548`: the page's picture beside its text |
+| Books to translate | `/translations` | `/translations/pg-11/1`: the Arabic, with the original on request |
 
 API: `GET /api/poems` (the index, parts of long poems merged) and `GET /api/poem/:id` (one poem, with the
 accepted vowelled text and feet for every checked part).

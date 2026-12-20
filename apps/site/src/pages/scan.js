@@ -22,7 +22,7 @@ async function lender(env, id) {
 }
 /** The volume or the issue a scan is, among those of its work: its name, its neighbours, and the choice between them all. */
 let lead = null;
-async function partOf(env, id) {
+export async function partOf(env, id) {
   const all = await keep(env, "/data/site/parts.json").catch(() => null); if (!all) return null;
   lead ??= new Map(Object.entries(all).flatMap(([k, [, l]]) => l.map((x) => [x[0], k])));
   const k = lead.get(id); if (!k) return null;
@@ -48,7 +48,7 @@ export async function scan(c, id) {
   if (q.n !== undefined) { const n = Math.min(hi, Math.max(lo, Math.round(+String(q.n).replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x))) || lo)); return Response.redirect(new URL(c.request.url).origin + `${at}/${n}`, 302); }
   const per = 120, pg = Math.min(Math.max(1, Math.ceil(typed.length / per)), Math.max(1, +q.page || 1)), all = S.length > 0 && S.every((s) => s === 2), lib = await lender(env, id), start = typed[0]?.n ?? lo;
   const o = workPage(C, w, {
-    state: all ? 2 : typed.length ? 1 : 0, act: `${all ? "" : giveBtn(typed.length ? "تطوّع لإكماله" : "تطوّع لكتابته", { book: w.title, kind: "scan" })}<a class="btn${all ? " pri" : ""}" href="${at}/${start}">${part ? "تصفّح " + (part.kind === 1 ? "العدد" : part.kind ? "المجموعة" : "المجلد") : "تصفّح الكتاب"}</a>`,
+    state: all ? 2 : typed.length ? 1 : 0, act: `${all ? "" : giveBtn(typed.length ? "تطوّع لإكماله" : "تطوّع لكتابته", { at: root(id) })}<a class="btn${all ? " pri" : ""}" href="${at}/${start}">${part ? "تصفّح " + (part.kind === 1 ? "العدد" : part.kind ? "المجموعة" : "المجلد") : "تصفّح الكتاب"}</a>`,
     cells: P.length ? cells(P.length, "scan", S) : "",
     sub: part ? part.full + (part.kind === 1 ? "" : " من " + num(part.l.length)) : "", after: part ? chooser(part, at, q) : "",
     list: `<section class="jm"><form class="fl-r in" action="${at}"><label class="sq"><span class="vh">رقم الصفحة</span><input name="n" inputmode="numeric" autocomplete="off" placeholder="رقم الصفحة، من ${num(lo)} إلى ${num(hi)}"></label><button class="btn">افتحها</button></form></section>${typed.length ? `<section id="typed"><h2>صفحات كُتب نصها<i>${N(typed.length)}</i></h2><nav class="nmb" aria-label="صفحات كُتب نصها">${typed.slice((pg - 1) * per, pg * per).map((p) => `<a href="${at}/${p.n}">${num(p.n)}</a>`).join("")}</nav>${pager(typed.length, per, pg, (x) => at + (x > 1 ? "?page=" + x : "") + "#typed")}</section>` : ""}`,
@@ -79,7 +79,7 @@ export async function scanPage(c, id, n) {
     desc: lines.length ? `${cite}: ${lines.join(" ").slice(0, 260)}` : `${cite}: صورة الصفحة من الطبعة القديمة.`,
     body: reading({
       type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", part ? part.full : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,
-      st: s === 2 ? "موثوق" : undefined, why: s === 2 ? "كُتبت مرتين، واتفقت القراءتان" : two ? "قراءتان اختلفتا، وتنتظر ثالثة" : t ? "كُتبت مرة، وتنتظر قراءة ثانية" : "هذه صورتها، ونصها لم يُكتب بعد", act: s === 2 ? useBtn(at + "?use=1") : giveBtn(t ? "تطوّع للتحقق منها" : "تطوّع لكتابتها", { book: w.title, kind: "scan" }),
+      st: s === 2 ? "موثوق" : undefined, why: s === 2 ? "كُتبت مرتين، واتفقت القراءتان" : two ? "قراءتان اختلفتا، وتنتظر ثالثة" : t ? "كُتبت مرة، وتنتظر قراءة ثانية" : "هذه صورتها، ونصها لم يُكتب بعد", act: s === 2 ? useBtn(at + "?use=1") : giveBtn(t ? "تطوّع للتحقق منها" : "تطوّع لكتابتها", { at: root(id) }),
       rd: `<div class="scn${t ? "" : " one"}">${pic}${t ? `<div class="sc-t">${typedHtml(t)}${other}</div>` : ""}</div>`, next: beside(side(n - 1), side(n + 1), "صفحات الكتاب"), credits: T.map((x, i) => [i ? "القراءة الثانية" : "القراءة الأولى", x.owners]).filter((x) => x[1]?.length),
       left: leftBox(s < 2 ? ["scan"] : [], "هذه الصفحة"), facts: factsBox([["الكتاب", `<a href="${book}">${esc(w.title)}</a>، ${count(P.length || w.size, ...U)}`], ["الصورة", await lender(env, id)]]), cite: `${cite}. ضاد، dhadproject.org`, err: t ? errBtn(at, cite) : "",
     }),

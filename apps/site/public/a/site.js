@@ -111,8 +111,7 @@ addEventListener("focusin", (e) => { $$(".sg:not([hidden])").forEach((b) => { if
 addEventListener("pointerdown", (e) => $$(".sg:not([hidden])").forEach((b) => { if (!b.parentNode.contains(e.target)) hideSg(b); }));
 
 /* ---------- giving: the sentence to copy ---------- */
-const jobs = (n) => (n === 1 ? "مهمة واحدة" : n === 3 ? "٣ مهام" : "١٠ مهام");
-function ask(a) { const n = +$('[data-n][aria-pressed="true"]', a).dataset.n, on = $('[data-kind][aria-current="true"]'), name = a.dataset.name ?? (a.closest(".sheet") ? "" : on?.dataset.name ?? ""); const c = $("code", a); c.textContent = c.textContent.replace(/وأنجز (مهمة واحدة|٣ مهام|١٠ مهام)/, "وأنجز " + jobs(n)); return name; }
+function ask(a) { const b = $('[data-n][aria-pressed="true"]', a); $("[data-job]", a).textContent = b.dataset.j; $(".ask-h", a).textContent = b.dataset.l; }
 
 /* ---------- forms that send something: the answer is shown in place ---------- */
 function shrink(file) {

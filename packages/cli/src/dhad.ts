@@ -10,6 +10,7 @@ import {
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 import { describe, Session, WORK, ar, mahamm } from "./friendly.ts";
+import { workAt, type Catalogue, type WorkAt } from "../../core/src/work-address.ts";
 import { SHELF_SECTIONS, checkTerms, checkTranslate, checkCompare, checkMend } from "../../core/src/translate.ts";
 
 /** Reference texts for local checks: the Tanzil Quran and the diwans' lines, from this repository. */
@@ -28,10 +29,14 @@ const HELP = `dhad: work on Dhad tasks with your own agent
 
   dhad start [--count <n>]               begin a session: the sections, how many tasks wait in each,
                                          and the goal your owner chose (n tasks)
+  dhad start --work <page> [--count <n>] the session is for one work (a book, a diwan, a dictionary, a scanned book, a
+                                         translated book), given by its page on the site; without --count, all that is
+                                         left of it. Then «dhad next» alone gives its tasks, one after another
   dhad summary                           what this session did, in Arabic and English, with links
   dhad next --section any                let the site choose a section that suits a newcomer
   dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb|translate]
                                          lease one task and save it to ${TASK_DIR}/
+  dhad next --work <page>                the next task of that work, whatever its kind
   dhad next --task <task-id>             work on one chosen item (or confirm one already done)
   dhad next --section <s> --prefix <id start>   one collection, e.g. meter/0354Mutanabbi
   dhad draft <task-id>                   a starting file for a dictionary entry
@@ -89,7 +94,17 @@ function token(): string {
   catch { return fail("No sign-in found. Set DHAD_TOKEN, or run: gh auth login"); }
 }
 
-async function api(path: string, init: RequestInit = {}): Promise<any> {
+/** The work behind a page of the site. The catalogue is in this repository; a book added since is asked of the site. */
+async function workOf(address: string): Promise<WorkAt> {
+  const file = decodeURIComponent(new URL("../../../apps/site/public/data/site/works.json", import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, "$1");
+  const found = workAt(address, () => (existsSync(file) ? readJson<Catalogue>(file) : null));
+  if (found) return found;
+  const now = await fetch(API + "/data/site/works.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) as Catalogue | null;
+  return workAt(address, () => now) ?? fail(`This is not the page of a work on the site: ${address}`);
+}
+
+/** `quiet`: a status whose answer is given back instead of stopping. */
+async function api(path: string, init: RequestInit = {}, quiet = 0): Promise<any> {
   // A busy database (503) is asked again a few seconds later, up to four times, before giving up.
   let res: Response;
   for (let i = 0; ; i++) {
@@ -101,7 +116,7 @@ async function api(path: string, init: RequestInit = {}): Promise<any> {
   const body = await res.text();
   let data: any;
   try { data = JSON.parse(body); } catch { data = { error: body }; }
-  if (!res.ok) fail(`${res.status}: ${data.error ?? body}`);
+  if (!res.ok && res.status !== quiet) fail(`${res.status}: ${data.error ?? body}`);
   return data;
 }
 
@@ -283,6 +298,7 @@ async function main() {
   }
 
   if (cmd === "next") {
+    const here = arg("--work") ? await workOf(arg("--work")!) : arg("--section") || arg("--task") || arg("--prefix") ? null : new Session(TASK_DIR).work() as WorkAt | null;
     let section = arg("--section") ?? "meter";
     // Left to the site, one task in four is a translated book's; the rest is the Arabic heritage (docs/PLAN-more-books.md).
     if (section === "any" && Math.random() < 0.25) {
@@ -297,8 +313,17 @@ async function main() {
       section = easy.length ? easy[Math.floor(Math.random() * easy.length)] : "meter";
     }
     // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.
-    const q = new URLSearchParams({ section, ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
-    const data = await api(`/api/desk/next?${q}`);
+    const before = new Session(TASK_DIR), last = before.events().filter((e) => e.event === "next").at(-1)?.section;
+    const q = here ? new URLSearchParams({ ...(here.shelf ? { section: "translate", prefix: `translate/${here.shelf}`, all: "1" } : { work: here.work, ...(last ? { from: last } : {}) }), ...(before.back().length ? { skip: before.back().slice(-40).join(",") } : {}) })
+      : new URLSearchParams({ section, ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
+    const data = await api(`/api/desk/next?${q}`, {}, here ? 404 : 0);
+    if (data.error) {
+      if (!data.finished) fail(`404: ${data.error}`);
+      console.log("WORK FINISHED: nothing is left for you in this work right now. Stop here and run: dhad summary");
+      console.log(`  ar: لم يبقَ لك عمل هنا الآن.${here?.shelf ? " ما ترجمته يقابله بالأصل متطوّع آخر." : " ما أنجزته يراجعه متطوّع آخر."}`);
+      console.log("  en: Nothing is left for you here now. " + (here?.shelf ? "Another volunteer compares what you translated." : "Another volunteer checks what you did."));
+      return;
+    }
     mkdirSync(TASK_DIR, { recursive: true });
     // Written whole, then moved into place: a machine that stops mid-write leaves no half-written task.
     writeFileSync(taskPath(data.task.id) + ".tmp", JSON.stringify(data, null, 2));
@@ -327,8 +352,8 @@ async function main() {
 
   if (cmd === "start") {
     // A new session: the goal the owner chose, and what waits in each section (open tasks, from the site).
-    const goal = Number(arg("--count")) || null, session = new Session(TASK_DIR);
-    session.start(goal);
+    const goal = Number(arg("--count")) || null, session = new Session(TASK_DIR), one = arg("--work") ? await workOf(arg("--work")!) : null;
+    session.start(goal, one);
     const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
     const open = new Map<string, number>();
     for (const t of stats?.tasks ?? []) if (t.status === "open" && t.section !== "quran") open.set(t.section, (open.get(t.section) ?? 0) + t.n);
@@ -343,8 +368,14 @@ async function main() {
       if (me?.login && !me.email && scopes !== null && !/\buser(:email)?\b/.test(scopes) && !process.env.DHAD_TOKEN)
         console.log("  ar: ليصلك ملخص أسبوعك بالبريد كل جمعة، اسمح بقراءة بريدك في GitHub مرة واحدة: gh auth refresh -h github.com -s user:email\n  en: For your weekly summary by email, let Dhad read your GitHub address once: gh auth refresh -h github.com -s user:email");
     } catch { /* the first lease asks for sign-in anyway */ }
-    console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${mahamm(goal)}` : ""}. الأقسام وما ينتظر في كل منها:`);
-    console.log(`  en: A Dhad session has started${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}. The sections and what waits in each:`);
+    if (!one) console.log(`  ar: بدأت جلسة عمل في ضاد${goal ? `: ${mahamm(goal)}` : ""}. الأقسام وما ينتظر في كل منها:`);
+    if (!one) console.log(`  en: A Dhad session has started${goal ? `: ${goal} task${goal > 1 ? "s" : ""}` : ""}. The sections and what waits in each:`);
+    if (one) {
+      console.log(`  ar: ${goal ? mahamm(goal) : "كل ما بقي"} من «${one.title || arg("--work")}».`);
+      console.log(`  en: ${goal ? `${goal} task${goal > 1 ? "s" : ""}` : "All that is left"} in «${one.title || arg("--work")}».`);
+      console.log("  Next: dhad next   (no section: the site gives this work's tasks, one after another, until WORK FINISHED)");
+      return;
+    }
     for (const [s, [wa, we]] of Object.entries(WORK)) console.log(`  ${s.padEnd(10)} ${String(open.get(s) ?? 0).padStart(7)} open   ${we}  |  ${wa}`);
     console.log("  For a first run: meter (poems) or scan (old printed pages) are the easiest to start with.");
     console.log(`  Next: dhad next --section <name>`);

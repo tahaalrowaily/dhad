@@ -65,19 +65,19 @@ export function checkShelf(task: any, result: any) {
  * translated and nobody compared, then a correction, then a translation someone gave back, then the next passage of a
  * book already begun, then a new book, whose names come first. Any other section gives that kind alone.
  */
-export async function shelfNext(env: ShelfEnv, section: string, prefix: string | null, who: string): Promise<Row | null> {
+export async function shelfNext(env: ShelfEnv, section: string, prefix: string | null, who: string, skip: string[] = []): Promise<Row | null> {
   const book = prefix ? prefix.split("/")[1] ?? "" : "", whole = section === "translate";
   const mine = await linkedTo(env as any, who), hands = (h: string) => (JSON.parse(h) as string[]).some((x) => x === who || mine.has(x));
   const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.owner = ?)";
   if (whole || section === "compare") {
     const rows = (await env.DB.prepare(
-      `SELECT ${COLS.split(", ").map((c) => "t." + c).join(", ")}, p.hands FROM tasks t JOIN shelf_passages p ON p.book = json_extract(t.payload, '$.shelf') AND p.n = json_extract(t.payload, '$.n') WHERE t.section = 'compare' AND t.status = 'open' ${book ? "AND t.id >= ? AND t.id < ?" : ""} AND ${NOT_MINE} ORDER BY t.rnd LIMIT 40`,
-    ).bind(...(book ? [`compare/${book}/`, `compare/${book}0`] : []), who).all<Row & { hands: string }>()).results.filter((r) => !hands(r.hands));
+      `SELECT ${COLS.split(", ").map((c) => "t." + c).join(", ")}, p.hands FROM tasks t JOIN shelf_passages p ON p.book = json_extract(t.payload, '$.shelf') AND p.n = json_extract(t.payload, '$.n') WHERE t.section = 'compare' AND t.status = 'open' ${book ? "AND t.id >= ? AND t.id < ?" : ""} AND ${NOT_MINE} ORDER BY t.rnd LIMIT ${book ? 400 : 40}`,
+    ).bind(...(book ? [`compare/${book}/`, `compare/${book}0`] : []), who).all<Row & { hands: string }>()).results.filter((r) => !hands(r.hands) && !skip.includes(r.id));
     if (rows.length) { const { hands: _, ...r } = rows[Math.floor(Math.random() * rows.length)]; return r; }
     if (!whole) return null;
   }
-  const waiting = (s: string) => env.DB.prepare(`SELECT ${COLS} FROM tasks t WHERE section = ? AND status = 'open' ${book ? "AND id >= ? AND id < ?" : ""} AND ${NOT_MINE} ORDER BY rnd LIMIT 1`)
-    .bind(s, ...(book ? [`${s}/${book}/`, `${s}/${book}0`] : []), who).first<Row>();
+  const waiting = (s: string) => env.DB.prepare(`SELECT ${COLS} FROM tasks t WHERE section = ? AND status = 'open' ${book ? "AND id >= ? AND id < ?" : ""} ${skip.length ? "AND id NOT IN (SELECT value FROM json_each(?))" : ""} AND ${NOT_MINE} ORDER BY rnd LIMIT 1`)
+    .bind(s, ...(book ? [`${s}/${book}/`, `${s}/${book}0`] : []), ...(skip.length ? [JSON.stringify(skip)] : []), who).first<Row>();
   for (const s of whole ? ["mend", "translate"] : section === "mend" ? ["mend"] : []) { const r = await waiting(s); if (r) return r; }
   if (section === "mend") return null;
   if (whole) {
@@ -92,7 +92,7 @@ export async function shelfNext(env: ShelfEnv, section: string, prefix: string |
   // A new book: its names first. Those someone holds now are passed over.
   const fresh = book ? [await env.DB.prepare("SELECT id FROM shelf WHERE id = ? AND terms IS NULL").bind(book).first<{ id: string }>()]
     : (await env.DB.prepare("SELECT id FROM shelf WHERE kind = 'translated' AND terms IS NULL ORDER BY goal DESC, rnd LIMIT 12").all<{ id: string }>()).results;
-  for (const b of fresh) if (b) {
+  for (const b of fresh) if (b && !skip.includes(`terms/${b.id}`)) {
     const r = await make(env, "terms", `terms/${b.id}`, { shelf: b.id }, TERMS_PRICE);
     if (r.status === "open" && !(await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ?").bind(r.id, who).first())) return r;
   }

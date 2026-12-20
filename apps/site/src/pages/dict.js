@@ -15,7 +15,7 @@ const letters = (w, L, on = "") => `<nav class="ltr" aria-label="الحروف">$
 
 export async function dictionary(c, w) {
   const L = (await dicts(c.env)).find((x) => x.id === w.id)?.letters ?? [];
-  const o = workPage(c.C, w, { act: giveBtn("تطوّع له", { book: w.title, cls: "btn" }), list: `<section><h2>ابحث في المعاجم كلها</h2>${wordForm("", "كلمة، مثل: صبر")}</section>${L.length ? `<section id="letters"><h2>مواده بالحروف</h2>${letters(w, L)}</section>` : ""}` });
+  const o = workPage(c.C, w, { act: giveBtn("تطوّع له", { at: href(w), cls: "btn" }), list: `<section><h2>ابحث في المعاجم كلها</h2>${wordForm("", "كلمة، مثل: صبر")}</section>${L.length ? `<section id="letters"><h2>مواده بالحروف</h2>${letters(w, L)}</section>` : ""}` });
   return { ...o, desc: `${w.title}، ${first(w.author)}: ${count(w.size, ...ENT)} بنصها، مرتبة على الحروف، مع البحث في بقية المعاجم.` };
 }
 export async function letter(c, w, l) {

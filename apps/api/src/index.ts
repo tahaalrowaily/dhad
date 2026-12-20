@@ -6,6 +6,7 @@ import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
+import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
 import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
@@ -2536,18 +2537,50 @@ async function addNote(req: Request, env: Env) {
   return json({ ok: true });
 }
 
+const COL_AR: Record<string, string> = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "موطأ مالك", ahmad: "مسند أحمد" };
+const findFiles = new Map<string, Promise<string | null>>();
+/** A file of the hadith index, from the repository like the agreement files (a Worker cannot read its own site). */
+function findFile(env: Env, name: string) {
+  let p = findFiles.get(name);
+  if (!p) {
+    p = fetch(`https://raw.githubusercontent.com/tahaalrowaily/dhad/main/apps/site/public/data/hadith-find/${name}`, { cf: { cacheTtl: 86400, cacheEverything: true } } as any)
+      .then((r) => (r.ok ? r.text() : Promise.reject(r.status))).catch(() => { findFiles.delete(name); return null; });
+    findFiles.set(name, p);
+    if (findFiles.size > 60) findFiles.delete([...findFiles.keys()].find((k) => k !== "ids.json")!);
+  }
+  return p;
+}
+let hadithIds: string[] | null = null;
+/** The hadiths that have these words: how many, and the first of them, each with the part that has the words. Their texts are the stored ones. */
+async function hadithsWith(env: Env, q: string, limit = 10) {
+  const r = await findHadith(q, (n) => findFile(env, String(n).padStart(3, "0") + ".txt"));
+  if (!r.hits.length) return { total: 0, matches: [] };
+  if (!hadithIds) { const s = await findFile(env, "ids.json"); if (!s) throw new Error("the index did not answer"); const ids = JSON.parse(s); hadithIds = HADITH_ORDER.flatMap((c) => ids[c].map((x: string) => c + "/" + x)); }
+  const ids = r.hits.slice(0, limit).map((i) => hadithIds![i]);
+  const rows = new Map((await env.DB.prepare(`SELECT id, col, n, payload FROM hadiths WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids).all<any>()).results.map((x) => [x.id, x]));
+  const matches = await Promise.all(ids.filter((id) => rows.has(id)).map(async (id) => {
+    const h = rows.get(id), t = await hydrate(env, h.payload);
+    return { id: "hadith/" + id, kind: "hadith", display: around(t.matn || t.isnad, q), source: `${COL_AR[h.col] ?? h.col}، الحديث ${h.n}`, label: r.whole ? "listed" : "near" };
+  }));
+  return { total: r.hits.length, matches };
+}
+
 /** Verify a quote: answers only from stored records, or says it was not found. */
 async function verifyQuote(env: Env, q: string) {
   const key = matchKey(q);
   if (wordCount(key) < 3) return { found: false, error: "Give at least three words, so a common phrase does not match." };
-  const rows = await env.DB.prepare("SELECT id, kind, display, source, label FROM quotes WHERE instr(text_key, ?) > 0 LIMIT 10").bind(key).all();
-  if (!rows.results.length) return { found: false, message: "Not found in any listed source. This does not mean it does not exist, only that it is not in the sources checked so far." };
+  const [rows, had] = await Promise.all([
+    env.DB.prepare("SELECT id, kind, display, source, label FROM quotes WHERE instr(text_key, ?) > 0 LIMIT 10").bind(key).all(),
+    hadithsWith(env, q).catch(() => null), // the hadith index did not answer: say so, never «not found»
+  ]);
+  const gap = had ? {} : { hadith: "The hadith collections could not be searched just now; try again in a minute." };
+  if (!rows.results.length && !had?.matches.length) return { found: false, message: "Not found in any listed source. This does not mean it does not exist, only that it is not in the sources checked so far.", ...gap };
   const matches = await Promise.all(rows.results.map(async (m: any) => {
     const p = /^poem\/(.+?)\/(p\d+)/.exec(m.id), q = /^quran\/(\d+):(\d+)/.exec(m.id);
     const ev = p ? await unitEvidence(env, "poem", `meter/${p[1]}/${p[2]}`) : q ? await unitEvidence(env, "quran", `quran/${q[1]}/${q[2]}`) : null;
     return ev ? { ...m, sources: ev.sources, evidence: ev.detail } : m;
   }));
-  return { found: true, matches };
+  return { found: true, matches: [...matches, ...(had?.matches ?? [])], ...(had?.total ? { hadith_total: had.total } : {}), ...gap };
 }
 
 // A poem is one task, or several tasks named <poem>-c1, -c2… when a long poem was cut into parts.
@@ -3046,7 +3079,7 @@ export default {
       }
       if (p === "/api/release" && req.method === "POST") return release(req, env);
       if (p === "/api/notes" && req.method === "POST") return addNote(req, env);
-      if (p === "/api/verify" && req.method === "GET") return json(await verifyQuote(env, url.searchParams.get("text") ?? ""), 200, { "cache-control": "public, max-age=3600" });
+      if (p === "/api/verify" && req.method === "GET") { const v = await verifyQuote(env, url.searchParams.get("text") ?? ""); return json(v, 200, { "cache-control": `public, max-age=${"hadith" in v ? 30 : 3600}` }); }
       if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
       if (p === "/api/work") {
         // The work on one text, for its page's work panel: for each task key (a task id, or "<prefix>*" for every
@@ -3134,7 +3167,8 @@ export default {
       if (p === "/api/lookup") { const w = (url.searchParams.get("word") ?? url.searchParams.get("q") ?? "").trim().slice(0, 40); /* q: join.txt said ?q= until 2026-12-05 */ return edgeCached("lookup/" + encodeURIComponent(w), 3600, () => lookup(env, w)); }
       if (p === "/api/showcase") return snapshotResponse(env, ctx, "showcase", 60);
       if (p === "/api/hadith") {
-        const id = (url.searchParams.get("id") ?? "").slice(0, 40), col = (url.searchParams.get("col") ?? "").slice(0, 20);
+        const id = (url.searchParams.get("id") ?? "").slice(0, 40), col = (url.searchParams.get("col") ?? "").slice(0, 20), words = (url.searchParams.get("find") ?? "").trim().slice(0, 300);
+        if (words) return edgeCached("hadith-find/" + encodeURIComponent(matchKey(words)), 3600, () => hadithsWith(env, words, 30));
         if (id) return edgeCached("hadith3/" + encodeURIComponent(id), 600, () => hadithOne(env, id));
         if (!/^[a-z]+$/.test(col)) return bad("Give ?col=bukhari (the chapters), ?col=…&from=&to= (narrations) or ?id=bukhari/35.", 400);
         const from = Number(url.searchParams.get("from")), to = Number(url.searchParams.get("to"));

@@ -7,6 +7,7 @@
 //
 // The rank comes from the ladder (packages/core/src/ladder.ts, docs/PLAN-rewards.md); the craft badges and agent time
 // follow apps/site/public/rewards.js: keep them in step.
+import { SECTION_OF } from "./held.ts";
 import { rankOf, ladderKey, stepPoints, trustTier, RANKS, HONOUR_TITLE as HONOUR, type RankResult, type Gate } from "../../../packages/core/src/ladder.ts";
 import { ladderStats, monthAr } from "./ladder.ts";
 
@@ -89,8 +90,8 @@ export async function weekOf(env: WeeklyEnv, handle: string, targets: Target[], 
   const DB = env.DB;
   const [o, week, all, back, board] = await Promise.all([
     DB.prepare("SELECT points, accepted, weekly_rank, legacy_rank FROM owners WHERE handle = ?").bind(handle).first<{ points: number; accepted: number; weekly_rank: number | null; legacy_rank: number | null }>(),
-    DB.prepare("SELECT t.section, COUNT(*) AS n, COALESCE(SUM(s.points), 0) AS p FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' AND s.created_at > ? GROUP BY t.section ORDER BY n DESC").bind(handle, since).all<{ section: string; n: number; p: number }>(),
-    DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all<{ section: string; n: number }>(),
+    DB.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n, COALESCE(SUM(s.points), 0) AS p FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' AND s.created_at > ? GROUP BY 1 ORDER BY n DESC`).bind(handle, since).all<{ section: string; n: number; p: number }>(),
+    DB.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY 1`).bind(handle).all<{ section: string; n: number }>(),
     DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE owner = ? AND verdict != 'ACCEPTED' AND created_at > ?").bind(handle, since).first<{ n: number }>(),
     DB.prepare("SELECT o.handle, o.points, COALESCE((SELECT SUM(points) FROM submissions WHERE owner = o.handle AND verdict = 'ACCEPTED' AND created_at > ?), 0) AS wk FROM owners o WHERE o.points > 0").bind(since).all<{ handle: string; points: number; wk: number }>(),
   ]);

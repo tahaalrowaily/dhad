@@ -1,0 +1,81 @@
+// Small helpers every page uses: text, numbers, counted nouns, marks, addresses.
+export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const num = (s) => String(s).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+export const N = (n) => num(String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "٬"));
+export const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+export const MARKS = /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g;
+/** Letters only, with the hamzas, the final yaa and the taa marbuta made one: for comparing and searching, never for showing. */
+export const bare = (s) => String(s ?? "").replace(MARKS, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
+export const bareWord = (w) => String(w).replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, "").replace(/ٱ/g, "ا");
+export const plainLine = (s) => String(s ?? "").replace(/[\u064b-\u0652\u0670\u0640]/g, "");
+/** [one, two, few, many]: «قصيدتان»، «٣ قصائد»، «١٢ قصيدة»، «١٠٠ قصيدة». */
+export const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : one.replace(/ واحدة?$/, "")));
+export const cutAt = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, "") + "…" : s);
+export const HOST = "https://dhadproject.org";
+export const GH = "https://github.com/tahaalrowaily/dhad";
+export const REPO_FILE = (repo, commit, path) => `https://github.com/${repo}/blob/${commit}/${path}`;
+export const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+export const monthOf = (ym) => MONTHS[+String(ym).slice(5, 7) - 1];
+export const day = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s ?? "")); return m ? `${num(+m[3])} ${MONTHS[+m[2] - 1]} ${num(m[1])}` : ""; };
+
+/** An address with its choices: url("/library", { k: "book", page: 2 }). Empty choices are left out. */
+export const url = (path, q) => {
+  const p = Object.entries(q ?? {}).filter(([, v]) => v !== "" && v != null && v !== false).map(([k, v]) => k + "=" + encodeURIComponent(v).replace(/%20/g, "+")).join("&");
+  return path + (p ? "?" + p : "");
+};
+export const link = (href, t) => `<a class="lk" href="${esc(href)}"${/^https?:/.test(href) && !href.startsWith(HOST) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`;
+
+/** Hand-drawn marks, one stroke weight. */
+export const I = {
+  find: '<svg viewBox="0 0 24 24"><circle cx="13.5" cy="10.5" r="6.5"/><path d="M8.8 15.2 4 20"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><path d="M9 8h10v12H9zM5 16V4h10"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  shelf: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6h4v14M10 20V9h4v11M15 20 13.8 8l3.9-.6L19 20"/></svg>', plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  again: '<svg viewBox="0 0 24 24" class="i-go"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4"/></svg>', pause: '<svg viewBox="0 0 24 24" class="i-ps"><path d="M9 6v12M15 6v12"/></svg>',
+  minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', ok: '<svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
+};
+export const dot = (s) => `<i class="dot s${s}" aria-hidden="true"></i>`;
+/** 0 waits, 1 read by one AI, 2 open to everyone. */
+export const ST = ["ينتظر متطوّعاً", "كُتب، وينتظر التحقق", "جاهز للقراءة"];
+export const badge = (s, t = ST[s]) => `<span class="bdg s${s}">${dot(s)}${t}</span>`;
+
+/** Names and their meanings, two columns. */
+export const pairs = (L) => `<dl class="wd">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
+export const irabList = (L) => `<dl class="irb">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
+export const factsBox = (L, cls = "") => `<dl class="fx${cls}">${L.filter(Boolean).map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>`;
+export const fold = (t, body, sub = "") => `<details class="od"><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>`;
+export const part = (t, body, say = "") => `<section class="bs"><h2>${t}</h2>${say ? `<p class="nt">${say}</p>` : ""}${body}</section>`;
+export const none = (t, p = "", a = "") => `<div class="none"><h2>${t}</h2>${p ? `<p>${p}</p>` : ""}${a}</div>`;
+export const rootChips = (L) => { const u = [...new Map(L.filter((x) => x && x[1]).map((x) => [x[1], x[0]]))]; return u.length ? `<p class="rts"><span>الجذور</span>${u.map(([r, w]) => `<a href="/word/${encodeURIComponent(r)}" title="${esc(w)}">${r.split("").join(" ")}</a>`).join("")}</p>` : ""; };
+
+/** The strip of «how do you want to see it»: each choice an ordinary link. */
+export const seg = (L, on, label = "طريقة العرض") => (L.length < 2 ? "" : `<nav class="seg" aria-label="${label}">${L.map(([v, t, h]) => `<a href="${esc(h)}" data-keep${v === on ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav>`);
+export const crumbs = (L) => `<nav class="crm" aria-label="مكانك">${L.filter(Boolean).map(([t, h]) => (h ? `<a href="${esc(h)}">${t}</a>` : `<span aria-current="page">${t}</span>`)).join("")}</nav>`;
+export const copyBtn = (s, t = "انسخ المصدر", cls = "btn") => `<button type="button" class="${cls}" data-copy="${esc(s)}">${I.copy}<span class="lb">${t}</span></button>`;
+export const more = (href, t) => `<a class="more" href="${esc(href)}">${t}${I.go}</a>`;
+
+/** Numbered pages: first, last, and those around the one shown. at(n) gives a page's address. */
+export function pager(total, per, p, at) {
+  const last = Math.ceil(total / per); if (last < 2) return "";
+  const set = [...new Set([1, p - 1, p, p + 1, last])].filter((x) => x >= 1 && x <= last).sort((a, b) => a - b); let h = "", b = 0;
+  for (const x of set) { if (x - b > 1) h += "<span>…</span>"; h += `<a href="${esc(at(x))}"${x === p ? ' aria-current="page"' : ""} aria-label="الصفحة ${num(x)}">${N(x)}</a>`; b = x; }
+  return `<nav class="pgr" aria-label="الصفحات">${p > 1 ? `<a class="nx" rel="prev" href="${esc(at(p - 1))}">${I.back}<span>السابق</span></a>` : ""}${h}${p < last ? `<a class="nx" rel="next" href="${esc(at(p + 1))}"><span>التالي</span>${I.go}</a>` : ""}</nav>`;
+}
+/** The one before and the one after, named. */
+export const beside = (a, b, label) => (a || b ? `<nav class="nx-s" aria-label="${label}">${a ? `<a rel="prev" href="${esc(a[0])}"><i>${a[2] ?? "السابق"}</i><b>${a[1]}</b></a>` : "<span></span>"}${b ? `<a class="to" rel="next" href="${esc(b[0])}"><i>${b[2] ?? "التالي"}</i><b>${b[1]}</b></a>` : "<span></span>"}</nav>` : "");
+
+/** A line of a printed page, cut from its picture (only the ink: the paper is left out, so it sits on any page colour): y the middle of the line, x from the left edge, w its width, all parts of a hundred. */
+const PH = 1622 / 1200;
+export const SCAN1 = "/a/img/mutanabbi-1861-548.webp", SCAN2 = "/a/img/mutanabbi-1861-484.webp";
+export const cut = (y, x, w, h = 4, alt = "السطر في الصورة", pic = SCAN1, cls = "cut") => `<span class="${cls}" role="img" aria-label="${alt}" style="aspect-ratio:${(w / ((h / 100) * PH)).toFixed(3)}"><img src="${pic}" alt="" loading="lazy" decoding="async" style="width:${(100 / w).toFixed(2)}%;left:${((-x / w) * 100).toFixed(2)}%;transform:translateY(${-(y - h / 2)}%)"></span>`;
+/** A whole line on a wide screen; its two halves, one under the other, on a phone. */
+export const lineCut = (y, alt, pic = SCAN1, w = [0.17, 0.63], a = [0.49, 0.29], b = [0.19, 0.29]) => cut(y, ...w, 3.9, alt, pic, "cut w") + `<span class="nw">${cut(y, ...a, 3.9, alt + "، الشطر الأول", pic)}${cut(y, ...b, 3.9, "الشطر الثاني", pic)}</span>`;
+
+/** Two wordings side by side: what the first does not have is set in a soft box. */
+export function differing(a, b) {
+  const x = String(a).split(/\s+/).slice(0, 700), y = String(b).split(/\s+/).slice(0, 700), n = x.length, m = y.length, bx = x.map(bare), by = y.map(bare);
+  const t = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = bx[i] === by[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const o = []; let i = 0, j = 0;
+  while (j < m) { if (i < n && bx[i] === by[j]) { o.push([y[j], 0]); i++; j++; } else if (i < n && t[i + 1][j] >= t[i][j + 1]) i++; else { o.push([y[j], by[j] ? 1 : 0]); j++; } }
+  return o.reduce((h, [w, d], k) => h + (k ? " " : "") + (d && !(k && o[k - 1][1]) ? '<em class="df">' : "") + esc(w) + (d && !o[k + 1]?.[1] ? "</em>" : ""), "");
+}

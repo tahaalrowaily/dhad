@@ -52,10 +52,10 @@ export function poemSvg(p: PoemCard): string {
 
 export function siteSvg(): string {
   return frame(
-    `<text x="${W / 2}" y="290" direction="rtl" text-anchor="middle" font-family="${NASKH}" font-size="66" fill="${C.ink}">نحفظ لغة الضاد، ونتحقق من كل حرف</text>` +
-    `<text x="${W / 2}" y="388" direction="rtl" text-anchor="middle" font-family="${READEX}" font-size="30" fill="${C.ink2}">نصوص التراث كما وردت في مصادرها الموثوقة</text>` +
-    `<text x="${W / 2}" y="440" direction="rtl" text-anchor="middle" font-family="${READEX}" font-size="30" fill="${C.ink2}">يخدمها متطوعون بوكلاء الذكاء الاصطناعي، وكل عمل يُفحص آلياً</text>` +
-    `<text x="${W / 2}" y="540" direction="rtl" text-anchor="middle" font-family="${READEX}" font-size="26" fill="${C.gold}">دواوين، وكتب، ومعاجم، ومطبوعات مصوّرة: مفتوحة للجميع</text>`,
+    `<text x="${W / 2}" y="290" direction="rtl" text-anchor="middle" font-family="${NASKH}" font-size="66" fill="${C.ink}">لخدمة اللغة العربية وتراثها</text>` +
+    `<text x="${W / 2}" y="388" direction="rtl" text-anchor="middle" font-family="${READEX}" font-size="30" fill="${C.ink2}">مشروع مفتوح المصدر: نحفظ لغة الضاد، ونتحقق من كل بيت وآية وحديث وكلمة</text>` +
+    `<text x="${W / 2}" y="440" direction="rtl" text-anchor="middle" font-family="${READEX}" font-size="30" fill="${C.ink2}">يخدمها متطوّعون بذكائهم الاصطناعي، وما تُحقق منه مفتوح للجميع</text>` +
+    `<text x="${W / 2}" y="540" direction="rtl" text-anchor="middle" font-family="${READEX}" font-size="26" fill="${C.gold}">القرآن والحديث والشعر والمعاجم وكتب التراث</text>`,
   );
 }
 

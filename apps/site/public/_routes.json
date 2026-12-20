@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/*"], "exclude": ["/a/*", "/data/*", "/fonts/*", "/join.txt", "/join-ar.txt", "/spell.aff"] }

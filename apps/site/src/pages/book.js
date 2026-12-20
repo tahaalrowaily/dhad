@@ -3,7 +3,7 @@ import { HOST, N, beside, count, crumbs, esc, factsBox, num, pager, pairs, part,
 import { died, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeBox, takeSheet, useBtn } from "../parts.js";
 import { api, enc, often } from "../data.js";
-import { linksOf, printsFor, printsPart, quotes, sheetOr, whyOf, workers } from "../texts.js";
+import { MARK, arabic, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
 import { blocks, plain } from "../prose.js";
 import { refHref, refName } from "./library.js";
 import { workPage } from "./work.js";
@@ -34,13 +34,15 @@ export async function bookPart(c, w, n) {
   if (q.use) return sheetOr(c, takeSheet({ path: at, rows: B.slice(0, 40).map((x) => esc(plain(src, x.s, x.e))), by: esc(poet || w.title), text: `${plain(src, 0, src.length)}\n${cite}. ضاد، dhadproject.org`, data: { title: w.title, author: poet, part: n, text: plain(src, 0, 4000), url: HOST + at } }), { path: at, title: "استخدم " + w.title, crumbs: [...back, [here, at]] });
 
   const key = w.id.replace(/^citation\//, ""), unit = id.replace(/^citation\//, ""), [prints, from, differ] = await Promise.all([printsFor(env, "part", key, id), linksOf(env, "quotedby", unit), linksOf(env, "difev", unit)]), eds = d.editions ?? [];
-  const tabs = [["", "النص", at], ...(found.length || slips.length ? [["notes", "مع الحواشي", at + "?v=notes"]] : []), ...(runs.length ? [["saj", "السجع", at + "?v=saj"]] : []), ...(prints.rows.length || from.length || differ.length || eds.length ? [["books", "في الكتب", at + "?v=books"]] : [])], on = tabs.some((x) => x[0] === v) ? v : "";
+  const tabs = [["", "النص", at], ...(found.length || slips.length || Y.gloss?.owners || Y.names?.owners ? [["notes", "مع الحواشي", at + "?v=notes"]] : []), ...(runs.length ? [["saj", "السجع", at + "?v=saj"]] : []), ...(prints.rows.length || from.length || differ.length || eds.length ? [["books", "في الكتب", at + "?v=books"]] : [])], on = tabs.some((x) => x[0] === v) ? v : "";
   const open = (u) => `<a class="vh pa" href="${at}?p=${u.n}" data-sheet>استخدم هذه الفقرة</a>`;
   const one = (u) => (u.t === "h" ? `<h2 class="ph" id="h${u.s}">${u.html}</h2>` : u.t === "vs" ? `<figure class="mqv" id="p${u.n}" data-u>${verses(u.L, u.L.map(vowOf))}${open(u)}</figure>` : `<p id="p${u.n}" data-u>${u.html}${open(u)}</p>`);
   const notesOf = (u) => [
     ...found.filter((f) => f.start < u.e && f.end > u.s).map((f) => noteRow(C, d, f)),
     ...slips.filter((s) => s.kind !== "edition" && s.start < u.e && s.end > u.s).map((s) => [esc(s.book_words || "هنا"), `في المصدر «${esc(s.ref_words || "لا شيء")}»`]),
+    ...(Y.gloss?.list ?? []).filter((g) => g.start < u.e && g.end > u.s).map((g) => [esc(g.word), esc(arabic(g.explain)) + (refAt(C, g.entry) ? ` <a class="lk" href="${refAt(C, g.entry)}">مادة «${esc(rootName(g.root))}»</a>` : "")]),
     ...(Y.isnad?.marks ?? []).filter((m) => m.label === "narrator" && m.start < u.e && m.end > u.s).map((m) => [esc(m.text), "راوٍ"]),
+    ...(Y.names?.marks ?? []).filter((m) => MARK[m.label] && m.start < u.e && m.end > u.s).map((m) => [esc(m.text), MARK[m.label]]),
   ];
   const all = () => `<div class="pro">${B.map(one).join("")}</div>`;
   const rd = view ? `<p class="nt edn">هذا النص كما في ${esc(view.label)}، وما اختلف عن النص المعتمد <em class="df">مميَّز هكذا</em>. <a class="lk" href="${at}">النص المعتمد</a></p>${all()}` : {
@@ -49,8 +51,8 @@ export async function bookPart(c, w, n) {
     books: () => `<div class="ibk">${quotes(C, from, "من نقل عنه")}${quotes(C, differ, "حيث تختلف الطبعات")}${printsPart(prints)}${eds.length ? part("النص في نسخ أخرى", `<div class="lks">${eds.map((e) => `<a class="lk" href="${at}?ed=${encodeURIComponent(e.id)}">${esc(e.label)}</a>`).join("")}</div>`) : ""}</div>`,
   }[on]();
   const heads = B.filter((x) => x.t === "h"), side = (k) => (k >= 1 && k <= b.parts ? [`${href(w)}/${k}${on && on !== "books" ? "?v=" + on : ""}`, "الجزء " + num(k)] : null), byHand = found.some((f) => f.by && f.by !== "baseline");
-  const waits = [d.status !== "done" && !byHand ? "citation" : "", Y.structure?.owners ? "" : "structure", Y.saj?.task && !Y.saj.owners ? "saj" : "", Y.verse?.total > Y.verse?.n ? "verse" : ""].filter(Boolean);
-  const credits = await workers(env, { "مصادر الاقتباسات": byHand ? [id] : [], "السجع": Y.saj?.owners ? [Y.saj.task] : [], "أبواب الكتاب": Y.structure?.owners ? [Y.structure.task] : [], "الرواة": Y.isnad?.owners ? [Y.isnad.task] : [], "ضبط الأبيات": Y.verse?.n ? Y.verse.tasks.slice(0, 5) : [] });
+  const waits = [d.status !== "done" && !byHand ? "citation" : "", Y.structure?.owners ? "" : "structure", Y.saj?.task && !Y.saj.owners ? "saj" : "", Y.gloss?.task && !Y.gloss.owners ? "gloss" : "", Y.names?.task && !Y.names.owners ? "names" : "", Y.verse?.total > Y.verse?.n ? "verse" : ""].filter(Boolean);
+  const credits = await workers(env, { "مصادر الاقتباسات": byHand ? [id] : [], "السجع": Y.saj?.owners ? [Y.saj.task] : [], "أبواب الكتاب": Y.structure?.owners ? [Y.structure.task] : [], "الرواة": Y.isnad?.owners ? [Y.isnad.task] : [], "شرح الكلمات": Y.gloss?.owners ? [Y.gloss.task] : [], "الأعلام": Y.names?.owners ? [Y.names.task] : [], "ضبط الأبيات": Y.verse?.n ? Y.verse.tasks.slice(0, 5) : [] });
   return {
     view: "read", path: at, title: `${w.title}${b.parts > 1 ? "، " + here : ""}${poet ? "، " + poet : ""}`, robots: view ? "noindex,follow" : "", ttl: 6 * 3600,
     trail: [["ضاد", "/"], ["اقرأ", "/library"], ["كتب التراث", "/books"], [w.title, href(w)], [here]], desc: `${heads[0] ? heads[0].text + ". " : ""}${plain(src, 0, 700)}`,

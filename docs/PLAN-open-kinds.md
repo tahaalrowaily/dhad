@@ -69,3 +69,20 @@ Also built 2026-12-09 (owner: «the actual hadith words»): `said` كلام ال
 Each kind lands with: the task generator in `tools/`, tasks seeded in D1, the checker in `packages/core`, the prompt
 and dispatch in `apps/api/src/index.ts`, a test, the panel row switched from `soon(...)` to a live row, and the
 accepted result shown where the panel says it will be. The Worker deploy that carries each checker is the owner's.
+
+## What was left on 2026-12-20
+
+Every kind is open; what was missing is kinds cut for some texts only. `tools/open-layers.ts` writes the SQL that opens
+them from the rows D1 holds (run it again after books are added):
+
+| Kind | Where | Tasks |
+| --- | --- | --- |
+| `names` الأعلام | parts of books | 188,381 |
+| `gloss` شرح الكلمات الصعبة | parts of books, as numbered lines of 25 words | 188,381 |
+| `lemma` جذور الكلمات | narrations (84 very long ones left out) | 61,606 |
+| `morph` الصرف | the three-letter roots of al-Misbah al-Munir | 2,689 |
+
+Not gaps: `irab` of a poem opens by itself when its vowelling is accepted; `irab` of a narration waits for vowels taken
+from a printed edition (PLAN-hadith-vowels.md); the kinds built on a search (occasion, wit, lost, sharh, difev, place…)
+have a task wherever the program found something. Figures of speech in the Quran are left out: they would be an agent's
+own judgement on the Quran.

@@ -3,6 +3,7 @@
 // It never calls an AI model.
 
 import { HELD, SECTION_OF } from "./held.ts";
+import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
@@ -682,6 +683,26 @@ async function randomOpenIn(env: Env, section: string, prefix: string, who: stri
   return row ?? (section === "scan" ? randomPage(env, prefix) : null);
 }
 
+/** The next task of one work, whatever its section: «do all of this book». `from`: the section of the owner's last task
+ *  there, so the finished ones before it are not read again. `skip`: ids the agent handed back in this session. */
+async function workNext(env: Env, work: string, who: string, from: string | null, skip: string[]): Promise<TaskRow | null> {
+  const at = Math.max(0, WORK_ORDER.indexOf(from ?? "")), orders = at ? [WORK_ORDER.slice(at), WORK_ORDER.slice(0, at)] : [WORK_ORDER], not = JSON.stringify(skip);
+  for (const order of orders) {
+    const ranges = order.filter((s) => s !== "scan" && !(WHOLE_WORK.has(s) && !work.endsWith("/"))).map((s) => { const p = idStart(s, work); return [s, p, WHOLE_WORK.has(s) ? p + "\u0001" : upTo(p)]; });
+    if (order.includes("scan")) for (let i = 0; i < 4; i++) { const r = await randomOpenIn(env, "scan", "scan/" + work, who); if (!r) break; if (!skip.includes(r.id)) return r; }
+    const hit = await env.DB.prepare(
+      `SELECT w.value AS v FROM json_each(?2) w WHERE EXISTS (SELECT 1 FROM tasks WHERE id >= json_extract(w.value, '$[1]') AND id < json_extract(w.value, '$[2]') AND +section = json_extract(w.value, '$[0]') AND +status = 'open' AND id NOT IN (SELECT value FROM json_each(?3)) AND ${NOT_MINE.replace("?", "?1")}) LIMIT 1`,
+    ).bind(who, JSON.stringify(ranges), not).first<{ v: string }>();
+    if (!hit) continue;
+    const [section, lo, hi] = JSON.parse(hit.v);
+    const row = await env.DB.prepare(
+      `SELECT id, section, payload, price, status, created_at FROM tasks WHERE id >= ?2 AND id < ?3 AND +section = ?4 AND +status = 'open' AND id NOT IN (SELECT value FROM json_each(?5)) AND ${NOT_MINE.replace("?", "?1")} ORDER BY RANDOM() LIMIT 1`,
+    ).bind(who, lo, hi, section, not).first<TaskRow>();
+    if (row) return row;
+  }
+  return null;
+}
+
 /** For a second checker (rank «مقابِل» and the tier «موثوق»): an open item of the section that another owner's work
  *  was accepted on and that waits for a second owner, from the recent record. Null for everyone else. */
 async function secondCheckFor(env: Env, section: string, who: string): Promise<TaskRow | null> {
@@ -695,7 +716,9 @@ async function secondCheckFor(env: Env, section: string, who: string): Promise<T
 async function deskNext(req: Request, env: Env, url: URL) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
-  const section = url.searchParams.get("section") ?? "meter", want = url.searchParams.get("task"), prefix = url.searchParams.get("prefix");
+  const section = url.searchParams.get("section") ?? "meter", want = url.searchParams.get("task"), prefix = url.searchParams.get("prefix"), work = url.searchParams.get("work");
+  const skip = (url.searchParams.get("skip") ?? "").split(",").filter(Boolean).slice(0, 40);
+  if (work && !isWork(work)) return bad("Give a work's page: dhad next --work https://dhadproject.org/books/…", 400);
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
@@ -713,10 +736,14 @@ async function deskNext(req: Request, env: Env, url: URL) {
     const mine = await env.DB.prepare("SELECT output, result FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(want, who).first<{ output: string | null; result: string }>();
     if (mine && !leftUnscannable(mine)) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
+  } else if (work) {
+    row = await workNext(env, work, who, url.searchParams.get("from"), skip);
+    if (!row) return json({ error: "Nothing is left for you in this work right now.", finished: true }, 404);
   } else {
     row = null;
     if (SHELF_SECTIONS.has(section)) {
-      row = await shelfNext(env, section, prefix, who);
+      row = await shelfNext(env, section, prefix, who, skip);
+      if (!row && url.searchParams.has("all")) return json({ error: "Nothing is left for you in this book right now.", finished: true }, 404);
       if (!row) return bad(`Nothing to ${section} ${prefix ? "in " + prefix + " " : ""}right now. Try: dhad next --section translate`, 404);
     } else {
     // A work the owner looks after (adopted, from «محقِّق»): its tasks come to them first (docs/PLAN-rewards.md).

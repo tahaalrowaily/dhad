@@ -1146,3 +1146,27 @@ test("one book is listed from its own tasks, and not those of a book whose name 
   const all = await (await call("/api/books?summary")).json() as any;
   assert.equal(all.books.find((b: any) => b.id === "citation/0002One.Book.X").parts, 2);
 });
+
+test("one work: its tasks come one after another, whatever their kind, and never one the agent handed back", async () => {
+  const W = "0003Whole.Work.X", put = (id: string, section: string) => db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, ?, ?, 10, 'test')").run(id, section, JSON.stringify({ id, section, text: "نص" , words: [], lines: []}));
+  put(`structure/${W}/part001`, "structure"); put(`names/${W}/part001`, "names"); put(`names/${W}/part002`, "names"); put(`record/${W}`, "record"); put(`saj/${W}/part001`, "held"); put(`names/${W}1/part001`, "names");
+  const go = (q = "") => call(`/api/desk/next?work=${encodeURIComponent(W + "/")}${q}`, { headers: { authorization: "Bearer third-token" } });
+  const seen: string[] = []; let from = "";
+  const free = () => db.exec("UPDATE leases SET active = 0 WHERE owner = 'third'");
+  free();
+  const first = await (await go()).json() as any; assert.equal(first.task.id, `structure/${W}/part001`); free();
+  // The first is handed back: it is skipped from here on.
+  for (let i = 0; i < 3; i++) { const t = (await (await go(`&skip=${encodeURIComponent(first.task.id)}&from=${from}`)).json() as any).task; seen.push(t.id); from = t.section; free(); db.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").run(t.id); }
+  assert.deepEqual(seen.map((s) => s.split("/")[0]), ["names", "names", "record"]);
+  const end = await go(`&skip=${encodeURIComponent(first.task.id)}&from=record`); assert.equal(end.status, 404); assert.equal((await end.json() as any).finished, true);
+  db.prepare("UPDATE tasks SET status = 'open' WHERE id = ?").run(`names/${W}/part001`);
+  // What opened again before the section in hand is still found.
+  assert.equal((await (await go(`&skip=${encodeURIComponent(first.task.id)}&from=record`)).json() as any).task.id, `names/${W}/part001`); free();
+  assert.equal((await call("/api/desk/next?work=hadith/", { headers: { authorization: "Bearer third-token" } })).status, 400);
+  db.prepare("DELETE FROM leases WHERE owner = 'third' AND task_id LIKE ?").run(`%${W}%`);
+});
+
+test("a translated book taken whole says when nothing is left in it for this owner", async () => {
+  const r = await call("/api/desk/next?section=translate&prefix=translate%2Fpg-999999&all=1&skip=translate%2Fpg-999999%2Fp0001", { headers: { authorization: "Bearer third-token" } });
+  assert.equal(r.status, 404); assert.equal((await r.json() as any).finished, true);
+});

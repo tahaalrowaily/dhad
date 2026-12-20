@@ -89,7 +89,7 @@ export function describe(task: any, site: string): About {
 export class Session {
   file: string;
   constructor(dir: string) { mkdirSync(dir, { recursive: true }); this.file = join(dir, "session.jsonl"); }
-  start(goal: number | null) { writeFileSync(this.file, JSON.stringify({ event: "start", goal, at: new Date().toISOString() }) + "\n"); }
+  start(goal: number | null, work: object | null = null) { writeFileSync(this.file, JSON.stringify({ event: "start", goal, ...(work ? { work } : {}), at: new Date().toISOString() }) + "\n"); }
   log(e: Record<string, unknown>) { appendFileSync(this.file, JSON.stringify({ ...e, at: new Date().toISOString() }) + "\n"); }
   /** The session's events. A line cut short (a machine that stopped mid-write leaves zero bytes) is skipped. */
   events(): any[] {
@@ -97,6 +97,10 @@ export class Session {
     return readFileSync(this.file, "utf8").replace(/\0+/g, "\n").split("\n").filter((l) => l.trim()).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
   }
   goal(): number | null { return this.events().find((e) => e.event === "start")?.goal ?? null; }
+  /** The one work the session is for (dhad start --work), if any. */
+  work(): any { return this.events().find((e) => e.event === "start")?.work ?? null; }
+  /** What was handed back here: not taken again in this session. */
+  back(): string[] { return [...new Set(this.events().filter((e) => e.event === "release" || e.event === "report").map((e) => String(e.id)))]; }
   /** How many tasks this session took toward its goal: tasks handed back (released or reported) do not count. */
   taken(): number { const ev = this.events(); return ev.filter((e) => e.event === "next").length - ev.filter((e) => e.event === "release" || e.event === "report").length; }
 }

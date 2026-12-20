@@ -62,12 +62,17 @@ ${foot()}
 }
 
 /* ---------- volunteering: one sentence for the AI you use ---------- */
-export const jobs = (n) => (n === 1 ? "مهمة واحدة" : n === 3 ? "٣ مهام" : "١٠ مهام");
-export const order = (n, kind, book) => `اقرأ ${HOST}/join.txt واتبعه، وأنجز ${jobs(n)}${book ? ` من كتاب «${book}»` : kind ? ` في ${WK[kind]}` : ""}.`;
-export const askBox = ({ book = "", kind = "", note = true } = {}) => `<div class="ask" data-ask="${esc(book)}" data-k="${kind}"><div class="ask-n" role="group" aria-label="كم مهمة؟">${[1, 3, 10].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === 1}">${jobs(n)}</button>`).join("")}</div><div class="ask-l"><code>${esc(order(1, kind, book))}</code><button type="button" class="btn pri" data-askcopy>${I.copy}<span class="lb">انسخ الجملة</span></button></div>${note ? '<p class="ask-w">الصقها في Claude Code أو Codex، أو أي ذكاء اصطناعي يعمل على حاسوبك</p>' : ""}</div>`;
-export const giveBtn = (t = "تطوّع بذكائك الاصطناعي", { book = "", kind = "", cls = "btn pri" } = {}) => `<a class="${cls}" href="${esc(url("/give", { book, k: kind }))}" data-sheet>${t}</a>`;
+/** How many: [n, on the button, in the sentence, the line under it]. work: {title, at, size, whole}, one work of the library. */
+const AMOUNT = (w) => [[1, "واحدة", "مهمة واحدة", "مهمة واحدة تكفي، ومتى شئت."], [3, "٣", "٣ مهام", "ثلاث مهام، واحدة بعد أخرى."], [10, "١٠", "١٠ مهام", "عشر مهام، واحدة بعد أخرى."],
+  w ? [0, w.whole, "كل ما بقي", w.size ? `فيه ${w.size}، وتوقفه وتكمله متى شئت.` : "توقفه وتكمله متى شئت."] : [0, "حتى أوقفه", "ما استطعت من المهام", "مهمة بعد أخرى، حتى توقفه."]];
+/** An address inside the sentence: it goes to a new line whole, and breaks only after a «/». */
+const adr = (u) => `<bdi dir="ltr">${esc(u).replace(/([^/:])\/(?=.)/g, "$1/<wbr>")}</bdi>`;
+const order = (n, kind, w) => `اقرأ ${adr(HOST + "/join.txt")} واتبعه، وأنجز <span data-job>${AMOUNT(w)[0][2]}</span>${w ? ` من «${esc(w.title)}»: ${adr(HOST + w.at)}` : kind ? ` في ${WK[kind]}.` : "."}`;
+export const askBox = ({ work = null, kind = "", note = true } = {}) => `<div class="ask" data-k="${kind}"><div class="ask-n" role="group" aria-label="كم مهمة؟"><b aria-hidden="true">كم مهمة؟</b>${AMOUNT(work).map(([n, t, j, l]) => `<button type="button" data-n="${n}" data-j="${j}" data-l="${esc(l)}" aria-label="${n ? j : t}" aria-pressed="${n === 1}">${t}</button>`).join("")}</div><p class="ask-h" aria-live="polite">${AMOUNT(work)[0][3]}</p><div class="ask-l"><code>${order(1, kind, work)}</code><button type="button" class="btn pri" data-askcopy>${I.copy}<span class="lb">انسخ الجملة</span></button></div>${note ? '<p class="ask-w">الصقها في Claude Code أو Codex، أو أي ذكاء اصطناعي يعمل على حاسوبك</p>' : ""}</div>`;
+/** at: the address of the one work to help with. */
+export const giveBtn = (t = "تطوّع بذكائك الاصطناعي", { at = "", kind = "", cls = "btn pri" } = {}) => `<a class="${cls}" href="${esc(url("/give", { at, k: at ? "" : kind }))}" data-sheet>${t}</a>`;
 /** What the give sheet holds. */
-export const giveSheet = ({ book, kind }) => `<div class="lend"><h2>${book ? esc(book) : kind ? WK[kind] : "تطوّع بذكائك الاصطناعي"}</h2><p>مهمة واحدة تكفي، ومتى شئت. انسخ هذه الجملة والصقها في الذكاء الاصطناعي الذي تستخدمه، وهو يتولى الباقي.</p>${askBox({ book, kind })}${more("/give" + (kind ? "?k=" + kind : ""), "كيف يعمل التطوّع؟")}</div>`;
+export const giveSheet = ({ work, kind }) => `<div class="lend"><h2>${work ? esc(work.title) : kind ? WK[kind] : "تطوّع بذكائك الاصطناعي"}</h2><p>انسخ هذه الجملة والصقها في الذكاء الاصطناعي الذي تستخدمه، وهو يتولى الباقي.</p>${askBox({ work, kind })}${more("/give" + (kind ? "?k=" + kind : ""), "كيف يعمل التطوّع؟")}</div>`;
 /** What still waits in a text, each with its own way in. keys: kinds of work. */
 export const leftBox = (keys, what = "هذا النص") => (keys.length ? `<div class="lf"><h3>ما ينتظر متطوّعاً في ${what}</h3><p>${keys.map((k) => `<a href="/give?k=${k}" data-sheet>${dot(0)}${WK[k]}</a>`).join("")}</p></div>` : "");
 

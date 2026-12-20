@@ -363,7 +363,7 @@ h2.st-v{font-weight:400;margin:0}
 .sc-t{font:400 calc(21px*var(--rs))/calc(2*var(--rl)) var(--ft);text-wrap:pretty;min-width:0}.sc-t p+p{margin-top:.5em}.sc-t sup{font-size:.62em;color:var(--mute);margin-inline-start:.2em}.fnn{margin-top:22px;padding-top:12px;border-top:1px solid var(--line2);font-size:.82em;color:var(--mute)}.fnn b{font-weight:600;margin-inline-end:.3em}
 @container (min-width:820px){.scn:not(.one){grid-template-columns:1fr 1fr;gap:44px;align-items:start}.scn:not(.one) .sc-i{position:sticky;top:76px}}
 .pg-r.t-scan{max-width:1180px}.jm{margin-top:22px!important}.jm .sq{max-width:330px}
-.cvs.all a:last-child{display:block}.tr-f .sl:not(.so){display:flex}
+.tr-f .sl:not(.so){display:flex}
 .chp{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px}.chp a{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 0;border-top:1px solid var(--line);font-weight:500;line-height:1.5}.chp a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.chp .dot{flex:none}
 .or{font-family:Georgia,"Times New Roman",serif}.pro.raw{max-width:40em}.pro.raw .or{font-size:calc(19px*var(--rs));line-height:calc(1.75*var(--rl))}.trn.one:not(:has(figure:first-child)){display:block}.trn .pro h3,.pair h3{font-weight:600;font-size:1.18em;line-height:1.6;margin:1.2em 0 .5em}.pair h3{margin:0}
 .stg{color:var(--mute);font-style:italic}.ar.stg{font-style:normal}.pro .vs{padding-inline-start:2em}.tr-p{margin:26px 0;text-align:center}.tr-p img{max-width:min(100%,460px);height:auto}.trn .tr-p img{width:auto;box-shadow:none}
@@ -412,14 +412,20 @@ h2.st-v{font-weight:400;margin:0}
 /* a real cover is shown whole, standing on the shelf; a drawn one keeps its title inside the frame */
 .ck-b{display:flex;align-items:flex-end;aspect-ratio:.68;container-type:inline-size;-webkit-text-size-adjust:none;text-size-adjust:none}.ck-b>.ck{flex:none;aspect-ratio:var(--r);width:min(100%,calc(100cqw/.68*var(--r)))}
 .ck{-webkit-text-size-adjust:none;text-size-adjust:none}.pr.lt .ck-f{padding-inline:3cqw}.pr.lt b{max-width:100%;overflow-wrap:break-word;hyphens:auto}.pr.lt i{max-width:100%;overflow-wrap:break-word}
-.cvs a>i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5}.cvs a>i.lg{font-size:13px}
 /* the names of the tafsirs */
 .tfs{margin:0 0 18px}.tfs a[aria-busy]{opacity:.5}.sheet .st h3>i{font-style:normal;font-weight:400;color:var(--mute);font-size:.8em;margin-inline-start:6px}.sheet .tfs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sheet .tfs a{flex:none;white-space:nowrap}
-:is(.hbs,.cvs) .ck b{font-size:var(--fs,12cqw);line-height:1.4}
 /* the printed edition's notes, inside a tafsir's text */
 .st-t.fn{font-size:.82em;line-height:1.7;color:var(--mute)}
-.cvs.one .lg{display:none}
 #tafsir h2>i{font-style:normal;font-weight:400;color:var(--mute);font-size:.7em;margin-inline-start:8px}
+/* titles and names are read whole: a line wraps, nothing in a list is cut */
+:is(.bl-t b,.bk-t,.hbs b,.r-b>span:last-child b){display:block;-webkit-line-clamp:none;overflow:visible}
+:is(.bl-t>i,.bk-a,.hbs a>i,.pl-t>i,.r-b>span:last-child :is(i,u)){white-space:normal;overflow:visible}
+.hbs .ck b{font-size:var(--fs,12cqw);line-height:1.4}.bk i{white-space:normal}
+/* translated books: a row for each, its cover beside its name */
+.trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:26px}.trs .r-b{grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:start;padding:0}.trs .r-b>span:last-child{gap:4px;padding-top:4px}.trs .r-b>span:last-child b{font-weight:600}.trs .r-b>span:last-child :is(i,u){font-size:15px}.trs .ck{transition:transform .28s cubic-bezier(.2,.8,.2,1)}.trs a:hover .ck{transform:translateY(-4px)}
+@media(max-width:999px){.trs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.trs{grid-template-columns:minmax(0,1fr);gap:22px}.trs .r-b{grid-template-columns:84px minmax(0,1fr);align-items:center}}
+.pr.lt .ck-f{padding-block:11cqw 6cqw}.r-b .pr.lt .ck-f,.trs .pr.lt .ck-f{justify-content:center;padding-block:5cqw}
+:is(.bl,.r-b) .pr .ck-f{justify-content:center;padding-block:5cqw}:is(.bl,.r-b) .pr u{display:none}
 
 .mo-000{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2060'%20width%3D'60'%20height%3D'60'%3E%3Cpath%20fill%3D%22%23e6c15c%22%20d%3D%22M30.0%203.0L37.9%2010.9L49.1%2010.9L49.1%2022.1L57.0%2030.0L49.1%2037.9L49.1%2049.1L37.9%2049.1L30.0%2057.0L22.1%2049.1L10.9%2049.1L10.9%2037.9L3.0%2030.0L10.9%2022.1L10.9%2010.9L22.1%2010.9Z%22%2F%3E%3Cpath%20fill%3D%22%23e6c15c%22%20d%3D%22M0.0%20-11.0L3.9%20-3.9L11.0%20-0.0L3.9%203.9L0.0%2011.0L-3.9%203.9L-11.0%200.0L-3.9%20-3.9ZM60.0%20-11.0L63.9%20-3.9L71.0%20-0.0L63.9%203.9L60.0%2011.0L56.1%203.9L49.0%200.0L56.1%20-3.9ZM0.0%2049.0L3.9%2056.1L11.0%2060.0L3.9%2063.9L0.0%2071.0L-3.9%2063.9L-11.0%2060.0L-3.9%2056.1ZM60.0%2049.0L63.9%2056.1L71.0%2060.0L63.9%2063.9L60.0%2071.0L56.1%2063.9L49.0%2060.0L56.1%2056.1Z%22%2F%3E%3C%2Fsvg%3E")}
 .mo-001{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2056%2096.99'%20width%3D'56'%20height%3D'96.99'%3E%3Cpath%20fill%3D%22%23e6c15c%22%20d%3D%22M28.0%20-0.8L35.2%2011.8L49.7%2011.7L42.4%2024.3L49.7%2036.7L35.2%2036.7L28.0%2049.3L20.8%2036.7L6.3%2036.8L13.6%2024.3L6.3%2011.7L20.8%2011.8ZM0.0%2047.8L7.2%2060.3L21.7%2060.3L14.4%2072.8L21.7%2085.3L7.2%2085.2L0.0%2097.8L-7.2%2085.2L-21.7%2085.3L-14.4%2072.8L-21.7%2060.3L-7.2%2060.3ZM56.0%2047.8L63.2%2060.3L77.7%2060.3L70.4%2072.8L77.7%2085.3L63.2%2085.2L56.0%2097.8L48.8%2085.2L34.3%2085.3L41.6%2072.8L34.3%2060.3L48.8%2060.3Z%22%2F%3E%3C%2Fsvg%3E")}

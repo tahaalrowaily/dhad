@@ -97,15 +97,29 @@ const MOTIF = [
 export const motifCss = () => DYE.flatMap((set, h) => set.map(([, l], s) => MOTIF.map(([w, hh, d], m) => `.mo-${h}${s}${m}{--m:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${hh}' width='${w}' height='${hh}'>${d(l)}</svg>`)}")}`).join("\n"))).join("\n");
 /** Real pictures of title pages kept with the site. */
 const PIC = { "AAlexandrina-224000": "/a/img/mutanabbi-1861.jpg" };
+/** A title set whole on a drawn cover: the largest size at which all its words fit the box, W wide and H high (in hundredths of the cover's width).
+ *  A title too long for the smallest size gives up its subtitle, never a part of a sentence with dots after it. */
+const lines = (words, n) => { let k = 1, at = 0; for (const w of words) { if (at && at + 1 + w > n) { k++; at = 0; } at += (at ? 1 : 0) + w; } return k; };
+const size = (t, W, H, em, top) => { const words = t.split(/\s+|(?<=[-–])(?=\S)/).map((w) => w.length), long = Math.max(...words); for (let fs = top; fs >= 5.4; fs -= 0.2) if (long * em * fs <= W && lines(words, W / (em * fs)) * 1.42 * fs <= H) return fs; return 0; };
+export function setTitle(title, W, H, em, top) {
+  let t = String(title).replace(/\s+/g, " ").trim(), fs = size(t, W, H, em, top);
+  for (const cut of [/\s*[:;؛/(\[].*$/, /\s*[.,،].*$/]) if (!fs && t.replace(cut, "").length > 3) { const s = t.replace(cut, ""); fs = size(s, W, H, em, top); if (fs) t = s; }
+  while (!fs && t.includes(" ")) { t = t.replace(/\s+\S*$/, "").replace(/(\s+\p{Ll}{1,3})+$/u, ""); fs = size(t, W, H, em, top); }
+  return [esc(t.replace(/[\s,;:،؛]+$/, "")), (fs || 5.4).toFixed(1)];
+}
+const byName = (s, n = 34) => { const t = String(s); return t.length <= n ? t : t.slice(0, n + 1).replace(/\s\S*$/, ""); };
 export function cover(w) {
   const pic = PIC[w.id]; if (pic) return `<span class="ck pic"><img src="${pic}" alt="" loading="lazy" decoding="async"></span>`;
-  const au = String(w.author).split("،")[0].slice(0, 26), t = esc(w.title.length > 40 ? w.title.slice(0, 40).replace(/\s\S*$/, "") + "…" : w.title);
-  if (w.kind === "scan") return `<span class="ck pr" style="--fs:${t.length > 28 ? 9.6 : 12}cqw" aria-hidden="true"><span class="ck-f"><b>${t}</b><u></u><i>${esc(au)}</i><em>${w.printed ? num(w.printed) : ""}</em></span></span>`;
+  const au = byName(String(w.author).split("،")[0], 26);
+  if (w.kind === "scan") { const [t, fs] = setTitle(w.title, 70, 72, 0.44, 12); return `<span class="ck pr" style="--fs:${fs}cqw" aria-hidden="true"><span class="ck-f"><b>${t}</b><u></u><i>${esc(au)}</i><em>${w.printed ? num(w.printed) : ""}</em></span></span>`; }
   const s = seed(w.title + w.author), h = w.hall < 0 ? 9 : w.hall, n = s % DYE[h].length, [c, l] = DYE[h][n], m = w.kind === "diwan" ? 5 : w.kind === "dictionary" ? 4 : w.kind === "hadith" ? 3 : s % 5;
-  return `<span class="ck bk k-${w.kind} mo-${h}${n}${m}" style="--fs:${t.length > 28 ? 10.2 : t.length > 16 ? 12 : 14.5}cqw;--c:${c}${h === 4 ? ";--t:" + l : ""};--ms:${[34, 30, 34, 26, 26, 46][m]}cqw" aria-hidden="true"><span class="ck-m"></span><b>${t}</b><i>${esc(au)}</i></span>`;
+  const [t, fs] = w.kind === "dictionary" ? setTitle(w.title, 54, 100, 0.56, 14.5) : setTitle(w.title, 78, w.kind === "diwan" ? 42 : 56, w.kind === "diwan" ? 0.46 : 0.56, 14.5);
+  return `<span class="ck bk k-${w.kind} mo-${h}${n}${m}" style="--fs:${fs}cqw;--c:${c}${h === 4 ? ";--t:" + l : ""};--ms:${[34, 30, 34, 26, 26, 46][m]}cqw" aria-hidden="true"><span class="ck-m"></span><b>${t}</b><i>${esc(au)}</i></span>`;
 }
-/** The size of a title on a drawn cover: its longest word must fit between the two lines of the frame, in whatever serif the device has. */
-const latinFs = (t) => Math.max(5.6, Math.min(t.length > 28 ? 8.4 : 10.4, 64 / (Math.max(...t.slice(0, 46).split(/[\s-]+/).map((w) => w.length)) * (/[^\u0000-\u024f]/.test(t) ? 0.76 : 0.64)))).toFixed(1);
-/** A translated book: its own old cover where one is kept, else a card with its original title. */
-export const trCover = (b) => (b.cover ? `<span class="ck-b" style="--r:${(b.cover[0] / b.cover[1]).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(b.id)}/cover.jpg" alt="" width="${b.cover[0]}" height="${b.cover[1]}" loading="lazy" decoding="async"></span></span>` : `<span class="ck pr lt" dir="ltr" lang="${esc(b.lang)}" style="--fs:${latinFs(b.title)}cqw" aria-hidden="true"><span class="ck-f"><b>${esc(b.title.length > 46 ? b.title.slice(0, 44).replace(/\s\S*$/, "") + "…" : b.title)}</b><u></u><i>${esc(String(b.author).replace(/\s*\([^)]*\)/g, "").slice(0, 28))}</i><em></em></span></span>`);
+/** A translated book: its own old cover where one is kept, else a card with its original title. In a row (`small`) the card has the title alone. */
+export function trCover(b, small = false) {
+  if (b.cover) return `<span class="ck-b" style="--r:${(b.cover[0] / b.cover[1]).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(b.id)}/cover.jpg" alt="" width="${b.cover[0]}" height="${b.cover[1]}" loading="lazy" decoding="async"></span></span>`;
+  const [t, fs] = setTitle(b.title, 68, small ? 104 : 70, /[^\u0000-\u024f\u2000-\u206f]/.test(b.title) ? 0.76 : 0.6, small ? 12.5 : 10.4);
+  return `<span class="ck pr lt" dir="ltr" lang="${esc(b.lang)}" style="--fs:${fs}cqw" aria-hidden="true"><span class="ck-f"><b>${t}</b>${small ? "" : `<u></u><i>${esc(byName(String(b.author ?? "").replace(/\s*\([^)]*\)/g, "")))}</i>`}</span></span>`;
+}
 export const sums = (C) => ({ verses: C.extra.verses, total: C.W.length, text: N(C.W.length) });

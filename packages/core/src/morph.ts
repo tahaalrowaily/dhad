@@ -5,7 +5,7 @@
 
 import { matchKey } from "./normalize.ts";
 
-export const MORPH_CHECKER_VERSION = "morph-0.1.0";
+export const MORPH_CHECKER_VERSION = "morph-0.2.0";
 
 /** Form I classes, named after their model verbs as the dictionaries name them («وبابه نصر»). */
 export const BABS = ["نصر", "ضرب", "فتح", "علم", "كرم", "حسب"] as const;
@@ -16,6 +16,7 @@ export type Bab = (typeof BABS)[number];
  * with weak letters (قال، باع، وعد، رمى…) stand for the same vowel classes in weak roots.
  */
 export const MODEL_VERBS: Record<string, Bab> = {
+  "طلب": "نصر", "قتل": "نصر", "قعد": "نصر", "خرج": "نصر", "منع": "فتح", "نفع": "فتح", "تعب": "علم", "سمع": "علم", "قرب": "كرم", "وثق": "حسب", "ورث": "حسب",
   "نصر": "نصر", "دخل": "نصر", "كتب": "نصر", "رد": "نصر", "قال": "نصر", "عدا": "نصر", "سما": "نصر",
   "ضرب": "ضرب", "جلس": "ضرب", "باع": "ضرب", "وعد": "ضرب", "رمى": "ضرب",
   "فتح": "فتح", "قطع": "فتح", "خضع": "فتح",
@@ -98,6 +99,8 @@ export function slotRegex(root: string, form: Form, pattern: string): RegExp {
 
 /** Does a word fit a slot of a form for a root (any of the slot's patterns)? */
 export function fitsSlot(word: string, root: string, form: Form, slot: Slot): boolean {
+  // A past verb may carry its subject too: «حصدت الزرع», «تحوت الحية», «حصدته».
+  const subj = slot === "past" ? ["ت", "ته", "تها", "تهم", "نا", "وا"] : [];
   const pats = PATTERNS[form][slot] ?? [];
   let w = morphFold(word);
   // The dictionaries write nouns with the article and attached و ف ب; verbs may carry a pronoun.
@@ -106,14 +109,14 @@ export function fitsSlot(word: string, root: string, form: Form, slot: Slot): bo
   for (const pre of ["", "و", "ف", "ب", "ال", "وال", "فال", "بال"]) {
     if (pre && !w.startsWith(pre)) continue;
     const core = w.slice(pre.length);
-    for (const suf of ["", "ه", "ها", "هم", "هما", "ني", "ك"]) if (!suf || core.endsWith(suf)) tries.add(core.slice(0, core.length - suf.length));
+    for (const suf of ["", "ه", "ها", "هم", "هما", "ني", "ك", ...subj]) if (!suf || core.endsWith(suf)) tries.add(core.slice(0, core.length - suf.length));
   }
   return pats.some((p) => { const re = slotRegex(root, form, p); return [...tries].some((t) => t && re.test(t)); });
 }
 
 export interface MorphClaim { form: Form; slot: Slot; word: string }
 export interface MorphTask { id: string; root: string; text: string }
-export interface MorphSubmission { task: string; bab?: Bab | null; forms: MorphClaim[] }
+export interface MorphSubmission { task: string; bab?: Bab | null; forms: MorphClaim[]; none?: boolean }
 
 /**
  * Checks what an agent read in the entry: every word occurs in the entry as written (as a whole word,
@@ -148,7 +151,10 @@ export function checkMorphSubmission(task: MorphTask, sub: MorphSubmission) {
     // «وبابه نصر», or a model verb of the same class («من باب دخل»).
     if (!statedBabs(task.text).includes(sub.bab)) return no(`the entry does not say «باب ${sub.bab}» or name a model verb of that class (${Object.entries(MODEL_VERBS).filter(([, b]) => b === sub.bab).map(([k]) => k).join("، ")})`);
   }
-  if (!sub.forms.length && sub.bab == null) return no("nothing to record: give the forms you found, or the class");
+  if (!sub.forms.length && sub.bab == null) {
+    if (sub.none !== true) return no('nothing to record: give the forms you found, or the class; if the entry has neither, say "none": true');
+    return { verdict: "ACCEPTED" as const, checker: MORPH_CHECKER_VERSION, output: { forms: [] as { form: Form; slot: Slot; word: string; key: string }[], bab: null, none: true } };
+  }
   // Each find as a key (form, slot, folded word), so later readings score only what is new.
   return { verdict: "ACCEPTED" as const, checker: MORPH_CHECKER_VERSION, output: {
     forms: sub.forms.map((c) => ({ form: c.form, slot: c.slot, word: c.word.trim(), key: `${c.form}.${c.slot}.${morphFold(c.word)}` })), bab: sub.bab ?? null } };

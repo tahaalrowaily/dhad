@@ -9,6 +9,7 @@ import { scanHemistich } from "./prosody.ts";
 import { matchLine, segment, METER_BY_KEY } from "./meters.ts";
 import { checkClaim } from "./citation.ts";
 import { words } from "./baseline.ts";
+import { sameLetters } from "./meter-check.ts";
 
 export const EVIDENCE_CHECKER_VERSION = "evidence-0.2.0"; // 0.2.0: "fragment", a quote shorter than a hemistich
 
@@ -52,9 +53,12 @@ export function poetBefore(text: string, poet: string, before: number): { start:
   if (!want.length || want.length > 8) return null;
   const ws = words(text.slice(Math.max(0, before - POET_WINDOW - 60), before)), off = Math.max(0, before - POET_WINDOW - 60);
   for (let i = ws.length - want.length; i >= 0; i--) {
-    if (!want.every((k, j) => ws[i + j].key === k)) continue;
-    const start = off + ws[i].start, end = off + ws[i + want.length - 1].end;
+    // «وأنشد لابن مقبل»، «للعجاج»: the ل is written on to the name.
+    const to = [want[0], want[0].replace(/^ال/, "ل")].map((w) => "ل" + w).includes(ws[i].key);
+    if (!want.every((k, j) => ws[i + j].key === k || (!j && to))) continue;
+    const start = off + ws[i].start + (to && ws[i].key === "ل" + want[0] ? 1 : 0), end = off + ws[i + want.length - 1].end;
     if (before - end > POET_WINDOW) return null;
+    if (to) return { start, end };
     if (!INTRO.test(text.slice(Math.max(0, start - 12), start)) && !INTRO.test(text.slice(Math.max(0, start - 12), start).replace(/[^ء-ي\s]/g, ""))) return null;
     return { start, end };
   }
@@ -75,7 +79,7 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
     const span = task.text.slice(v.start, v.end);
     if (typeof v.sadr !== "string" || !v.sadr.trim()) return reject(`${at}: "sadr" is empty`);
     const given = lettersKey(v.ajuz ? v.sadr + " " + v.ajuz : v.sadr);
-    if (given !== lettersKey(span)) return reject(`${at}: the letters differ from the entry («${lettersKey(span).slice(0, 60)}»); vowel the entry's words, change no letter`);
+    if (given !== lettersKey(span) && !sameLetters(span, given)) return reject(`${at}: the letters differ from the entry («${lettersKey(span).slice(0, 60)}»); vowel the entry's words, change no letter`);
 
     let poet: { start: number; end: number } | null = null;
     if (v.poet) {
@@ -115,7 +119,7 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
       if (!c.ok) return reject(`${at}: ${c.reason}`);
       label = c.label!;
     }
-    out.push({ start: v.start, end: v.end, poet: v.poet ? task.text.slice(poet!.start, poet!.end) : null, meter: v.unscannable || v.fragment ? null : v.meter, ...(scan ?? { unscannable: true }), refs: v.refs ?? [], label });
+    out.push({ start: v.start, end: v.end, poet: v.poet ? task.text.slice(poet!.start, poet!.end).replace(/^لل/, "ال") : null, meter: v.unscannable || v.fragment ? null : v.meter, ...(scan ?? { unscannable: true }), refs: v.refs ?? [], label });
   }
   // Every diwan line the plain search already found in this entry must be among the verses.
   // (A find that is not a quoted verse, only words a poem happens to share, may be set aside with a reason.)

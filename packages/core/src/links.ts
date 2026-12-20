@@ -11,7 +11,7 @@
 import { matchKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
 
-export const LINK_CHECKER_VERSION = "links-0.1.0";
+export const LINK_CHECKER_VERSION = "links-0.2.0";
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: LINK_CHECKER_VERSION });
 const keyWords = (s: string) => matchKey(s).split(" ").filter(Boolean);
 
@@ -99,6 +99,20 @@ const holds = (quote: string, words: string) => {
   return !!w && q.includes(" " + w + " ");
 };
 
+/**
+ * The quote agrees with reading k: it holds, side by side, the words that set k apart from the other readings. The
+ * words around them («… وقد») belong to our text and may differ in the book that quotes it. A reading that only leaves
+ * a word out has no word of its own: all of it must stand there.
+ */
+const agrees = (quote: string, rs: Record<string, string>, k: string) => {
+  const mine = keyWords(rs[k]), others = Object.entries(rs).filter(([o]) => o !== k).map(([, w]) => keyWords(w));
+  let from = 0, to = mine.length;
+  while (from < to && others.every((o) => o[from] === mine[from])) from++;
+  while (to > from && others.every((o) => o.length - (mine.length - to) - 1 >= from && o[o.length - (mine.length - to) - 1] === mine[to - 1])) to--;
+  if (to === from) return holds(quote, rs[k]);
+  return holds(quote, mine.slice(from, to).join(" ")) && mine.filter((w) => keyWords(quote).includes(w)).length * 2 >= mine.length;
+};
+
 export function checkLinks(task: LinkTask, sub: LinkSubmission) {
   const rule = LINK_KINDS[task.section];
   if (!rule) return reject(`no link rule for section ${task.section}`);
@@ -148,8 +162,8 @@ export function checkLinks(task: LinkTask, sub: LinkSubmission) {
       const rs = c.readings ?? {};
       reading = String(a.reading ?? "");
       if (!(reading in rs)) return reject(`${c.id}: "reading" must be one of ${Object.keys(rs).join(", ")}`);
-      if (!holds(quote, rs[reading])) return reject(`${c.id}: the quote does not hold reading ${reading}'s words («${rs[reading]}»)`);
-      for (const [k, w] of Object.entries(rs)) if (k !== reading && holds(quote, w) && !holds(w, rs[reading])) return reject(`${c.id}: the quote holds reading ${k}'s words, not ${reading}'s`);
+      if (!agrees(quote, rs, reading)) return reject(`${c.id}: the quote does not hold reading ${reading}'s words («${rs[reading]}»)`);
+      for (const [k, w] of Object.entries(rs)) if (k !== reading && holds(quote, w) && !holds(w, rs[reading]) && !holds(rs[reading], w)) return reject(`${c.id}: the quote holds reading ${k}'s words, not ${reading}'s`);
     }
     // A name before shared words: the words it names come too, for showing (at most 400 characters).
     const found = rule.place && "before" in rule.place && c.at ? c.text.slice(c.at[0], Math.min(c.at[1], c.at[0] + 400)) : undefined;

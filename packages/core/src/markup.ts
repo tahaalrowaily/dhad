@@ -18,7 +18,7 @@ import { chainCollection, nameInEntry, inCollection, kinOf, kinFits, isUnnamed, 
 
 // 0.2.0: chains of the hadith collections: the whole name part of a Taqrib entry, the book code, father and
 // grandfather, nothing left out of a chain, unnamed men (packages/core/src/isnad.ts).
-export const MARKUP_CHECKER_VERSION = "markup-0.3.0";
+export const MARKUP_CHECKER_VERSION = "markup-0.4.0";
 
 export interface MarkupSchema { labels: Record<string, string>; on: "part" | "poem"; maxWords: number; whole?: string[]; pairs?: string[] }
 export const MARKUP: Record<string, MarkupSchema> = {
@@ -53,7 +53,7 @@ export function poemText(lines: { sadr: string; ajuz: string }[]): string {
 
 interface Span { start: number; end: number }
 export interface Mark extends Span { label: string; pair?: Span; who?: string } // who: a narrator's Taqrib entry, e.g. "bio/taqrib/0001"
-export interface MarkupSubmission { task: string; marks?: Mark[]; labels?: string[]; none?: number[] } // none: the lines read and found without a mark
+export interface MarkupSubmission { task: string; marks?: Mark[]; labels?: string[]; none?: number[] | true } // none: true, «said» only: the text holds none of his words; a list: the lines read and found without a mark
 
 const TRANSMIT = /(^| )(حدثنا|حدثني|اخبرنا|اخبرني|انبانا|انباني|سمعت|عن|قال|روي|رواه)( |$)/;
 // «كلام النبي ﷺ» (said): a span is the Prophet's words only where the text says so just before it: a word of saying
@@ -80,6 +80,11 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
     return { verdict: "ACCEPTED" as const, checker: MARKUP_CHECKER_VERSION, output: { marks: [...ls].sort().map((l) => ({ label: l })) } };
   }
   const ms = sub.marks ?? [];
+  if (section === "said" && sub.none === true) {
+    if (ms.length) return no('"none": true says the text holds none of his words, and there are marks');
+    return { verdict: "ACCEPTED" as const, checker: MARKUP_CHECKER_VERSION, output: { marks: [] as any[], none: true } };
+  }
+  if (section === "said" && Array.isArray(ms) && !ms.length) return no('Send { task, marks: [{ text, label }] }; when the text holds none of his words ﷺ, say "none": true.');
   if (!Array.isArray(ms) || !ms.length) return no("Send { task, marks: [{ text, label }] } with at least one mark.");
   // A part of a book holds many more names than a poem, and the same ones again and again: each is marked once there.
   const once = section === "names" && /\/part\d+$/.test(task.id), most = once ? 400 : 150, named = new Set<string>();

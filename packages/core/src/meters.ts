@@ -37,6 +37,10 @@ const failat = ["failatun", "failatun_k", "failatu", "failatu_s"];
 const kamilEnd = ["mutafailun", "mutfailun", "mutafail", "mutfail"];
 const kamilMajzuEnd = [...kamilEnd, "mutafailatun", "mutfailatun", "mutafailan", "mutfailan"];
 
+// القطع in the rajaz's last foot: مستفعلْ said مفعولن, and with الخبن فعولن («يا صاحِ ما هاجَ الدموعَ الذُّرَّفَنْ»). The
+// verses the dictionaries quote from the rajaz poets end so more often than not.
+const rajazEnd = [...mustaf, "mafulun", "faulun"];
+
 const same = (form: FormName, slots: Slot[]): MeterForm => ({ form, sadr: slots, ajuz: slots });
 
 export const METERS: Meter[] = [
@@ -51,7 +55,7 @@ export const METERS: Meter[] = [
   { key: "wafir", ar: "الوافر", forms: [same("tam", [mufaal, mufaal, ["faulun"]]), same("majzu", [mufaal, mufaal])] },
   { key: "kamil", ar: "الكامل", forms: [same("tam", [mutaf, mutaf, kamilEnd]), { form: "majzu", sadr: [mutaf, kamilEnd], ajuz: [mutaf, kamilMajzuEnd] }, same("ahadh", [mutaf, mutaf, ["failun_k", "falun"]])] },
   { key: "hazaj", ar: "الهزج", forms: [same("majzu", [["mafailun", "mafailu"], ["mafailun", "mafailu"]])] },
-  { key: "rajaz", ar: "الرجز", forms: [same("tam", [mustaf, mustaf, mustaf]), same("majzu", [mustaf, mustaf])] },
+  { key: "rajaz", ar: "الرجز", forms: [same("tam", [mustaf, mustaf, rajazEnd]), same("majzu", [mustaf, mustaf])] },
   { key: "ramal", ar: "الرمل", forms: [
     { form: "tam", sadr: [failat, failat, ["failun", "failun_k"]], ajuz: [failat, failat, ["failun", "failun_k", "failatun", "failatun_k"]] },
     same("majzu", [failat, ["failatun", "failatun_k", "failun", "failun_k"]]) ] },
@@ -66,6 +70,14 @@ export const METERS: Meter[] = [
 ];
 
 export const METER_BY_KEY: Record<string, Meter> = Object.fromEntries(METERS.map((m) => [m.key, m]));
+
+/** The key of a meter given as its key or by its Arabic name («الوافر», «وافر», «بحر الوافر»), or null. */
+export function meterKey(name: unknown): string | null {
+  const s = String(name ?? "").trim();
+  if (METER_BY_KEY[s]) return s;
+  const a = s.replace(/[\u064B-\u0652\u0640]/g, "").replace(/^بحر\s+/, "").replace(/^(مجزوء|مخلع|مشطور|منهوك)\s+/, "").replace(/^ال/, "");
+  return METERS.find((m) => m.ar.replace(/^ال/, "") === a)?.key ?? null;
+}
 
 /** Split a 0/1 string into feet, one per slot, or return null. */
 export function segment(units: string, slots: Slot[]): string[] | null {

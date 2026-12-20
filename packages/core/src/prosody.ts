@@ -159,6 +159,8 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
     // (the alif after tanween fath or after the plural waw).
     if ((c.ch === ALIF || c.ch === ALIF_MAQSURA) && (bare || c.marks === SUKUN)) {
       if (opts.ana && anaAlif(cs, i)) continue;
+      // «فِى», «قَوْلِى»: the ya many Egyptian prints write without its dots. («امْرِىءٍ»: there it only carries the hamza.)
+      if (c.ch === ALIF_MAQSURA && c.wordEnd && bare && prev && !c.wordStart && vowelOf(prev) === "i" && !hasTanween(prev)) { push("0", "l"); continue; }
       if (prev && !c.wordStart && vowelOf(prev) === "a" && !hasTanween(prev) && !prev.marks.includes(SUKUN)) push("0", "l");
       else if (c.wordStart) err(c, "alif opening a word needs a hamza (أ إ) or a wasla (ٱ)");
       // else silent

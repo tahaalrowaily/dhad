@@ -20,11 +20,14 @@ export const GUIDES: Record<string, Guide> = {
     same: [
       "The last vowel is the i'rab of the word in its sentence, decided by parsing it, not by what sounds right: ask of each noun and present verb what governs it.",
       "Where two forms of a word both fit the meter and the sense, take the one the dictionaries give first.",
-      "The rhyme letter keeps one vowel through the whole poem (المجرى): when one line's ending differs, read that line again.",
+      "The rhyme letter keeps one vowel through the whole poem (المجرى): when one line's ending differs, read that line again. At the rhyme write the vowel alone, not tanween (عَلَاءَ, not عَلَاءً).",
+      "Write what is sung: هُۥ and هِۦ where the pronoun's ه is long («رَهْطَهُۥ حَوْلِي»), عَنْهُمُ and لَكُمُ where the م is moved, ٱ where a hamza is not said («فَٱعْتَدَلَا»).",
     ],
     judge: [
       "\"unscannable\" is the last resort. Before it, try the poets' licences: a diptote with tanween (صرف ما لا ينصرف), the hamza of أل or ابن cut or dropped, a vowel of the middle letter made quiet (فَخْذ for فَخِذ), هُوَ and هِيَ with a quiet ه after و and ف, the pronoun's ه made long or short, a passive or another verb form with the same letters, another reading of an undotted or doubled letter. Scan at least three readings with dhad scan.",
+      "A line that scans can still be a misprint («عن» for «إن»): vowel it as it stands, and say so in \"source_issues\".",
       "When it is still broken, name the word that breaks it and what it probably was.",
+      "A strophic poem changes its rhyme from part to part: then send \"rhyme_changes\": true with the lines.",
     ],
     last: "Read each line aloud as it is vowelled: does it mean something in this poem? A line that scans and means nothing is vowelled wrongly.",
   },
@@ -172,7 +175,7 @@ export const GUIDES: Record<string, Guide> = {
   },
   said: {
     hard: ["Only the Prophet's own words ﷺ, copied exactly, never a letter changed."],
-    same: ["Begin at the first word he speaks, after «قال» or «يقول»; stop at his last word. When the narrator breaks in («ثم قال», «فقلت», «قال: وأشار بيده»), end the mark and open a new one after him. A verse he recites is inside his words."],
+    same: ["What he did, his silence, or a Companion's words about him are not his words: a text with nothing else is \"none\": true.", "Begin at the first word he speaks, after «قال» or «يقول»; stop at his last word. When the narrator breaks in («ثم قال», «فقلت», «قال: وأشار بيده»), end the mark and open a new one after him. A verse he recites is inside his words."],
     judge: ["When the words may be the Companion's, leave them out: a mark is a claim about what he said."],
     last: "Read the marks alone: is every word one that he could have spoken in that sitting?",
   },
@@ -189,10 +192,12 @@ export const GUIDES: Record<string, Guide> = {
       "Every line of the page, in order: none skipped when two lines begin alike, none typed twice.",
     ],
     same: [
+      "Only letters and words are compared, not vowels, figures or marks: a task of its own types the vowels once the letters are agreed. Type those you see plainly, and spend your care on the letters.",
+      "Two columns of prose: the whole right column, then the left. A heading inside the page is a paragraph of its own in prose. A line or a reference in Latin letters («Bakri 61») is typed as it stands.",
       "Vowels only where the print has them. Leave out the page number, the signature marks and the catchword under the last line. The running head goes in header.",
       "A verse is two halves, right then left; half a verse alone goes in sadr. Prose is joined into paragraphs as the print has them; a word cut at the end of a line is joined.",
       "A footnote goes in notes with its number; its number in the text is left out of the words.",
-      "Quotation marks, brackets and full stops as printed; ornaments are left out.",
+      "Quotation marks, brackets and full stops as printed. Ornaments are left out: the stars, dashes and rules that part one entry of a dictionary from the next, or one line of verse from another.",
     ],
     judge: ["ي or ى at a word's end, ه or ة, ا or أ: as this print does it elsewhere on the page, when the spot itself is unclear."],
     last: "Compare your text with the image line by line from the bottom up: reading backwards stops you from seeing what you expect.",
@@ -211,7 +216,7 @@ export const GUIDES: Record<string, Guide> = {
   },
   bio: {
     hard: ["name, kunya, nisbas and grade are the entry's own words. The generation and the death year are read by the rule, not from what you know of the man."],
-    same: ["name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word."],
+    same: ["name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word. books: every code at the end, in order; «تمييز» and «سي» are codes."],
     judge: [],
     last: "Is every word of the entry in one field, or left out on purpose?",
   },
@@ -223,33 +228,74 @@ export const GUIDES: Record<string, Guide> = {
   },
   evidence: {
     hard: ["Every verse the entry quotes, in its order, with the entry's own words. The poet is the one the entry names, not the one you know."],
-    same: ["A رجز line is a verse. «قال الراجز», «أنشد ابن الأعرابي» name no poet: null. «قال ذو الرمة يصف…» is ذو الرمة."],
+    same: ["A رجز line is a verse: where the lines all rhyme («… الحرقوص * … اللصوص * … المرصوص»), each is a verse of its own, in sadr, with no ajuz. Its last foot may be cut short, مفعولن or فعولن for مستفعلن: that is still رجز, not unscannable. «لابن مقبل»: the name is ابن مقبل. «قال الراجز», «أنشد ابن الأعرابي» name no poet: null. «قال ذو الرمة يصف…» is ذو الرمة."],
     judge: ["Half a verse or a few words cut by the dictionary is a fragment, not an unscannable verse."],
     last: "Count the words أنشد، قال، وقوله in the entry: has each been answered?",
   },
   morph: {
-    hard: ["The word must stand in the entry and be of this root: a word of another root quoted in an example is not."],
-    same: ["One entry for each form and slot: the clearest word. A passive verb («استُخرج») is past of its form. مُفعِل is active, مُفعَل passive; when the entry's vowels do not say, the meaning does."],
+    hard: ["The word must stand in the entry and be of this root: a word of another root quoted in an example is not.", "bab is what this entry says of this root, not what the next entry in the passage says of another."],
+    same: ["Form I counts too: its past, its present and its two participles (not its masdar).", "One entry for each form and slot: the clearest word. A passive verb («استُخرج») is past of its form. مُفعِل is active, مُفعَل passive; when the entry's vowels do not say, the meaning does."],
     judge: ["مصدر ميمي and nouns of place and tool are not masdars of a derived form."],
     last: "Ask for each form from II to X: is it in the entry?",
   },
   wit: {
     hard: ["quote: the verse as this book has it, with its differences: never as the diwan has it."],
-    same: ["said: the name alone, as the book gives it, without «قال» and without «رحمه الله». The reciter is not the poet."],
-    judge: ["«قال» with no name refers to the poet named before only if he is named in the passage; then it is his name."],
+    same: [
+      "said: the name alone, as the book gives it, without «قال» and without «رحمه الله». The reciter is not the poet.",
+      "The name must stand just before the verse (in the last 160 characters). «وقال» or «وقوله» with no name, the name given only after the verse, or only several verses earlier: null.",
+      "quote: both halves when the book has both, in one run. The line break or %~% between them is no word: copy it or leave it out.",
+    ],
+    judge: ["A verse that only shares words or a theme with the poem is line: null. A verse joined to the next by the book («وبعده») is one passage for each."],
     last: "Compare the quote with the passage letter by letter.",
   },
   links: {
     hard: ["Answer from the passage alone, not from what you know. The quote is copied, never put together from two places."],
-    same: ["yes needs words in the passage that show it: if you cannot quote them, the answer is no. Quote the shortest whole run that proves it by itself, a full sentence where there is one."],
+    same: [
+      "yes needs words in the passage that show it: if you cannot quote them, the answer is no.",
+      "Quote one run, from the first word that says it to the last: no shorter than a reader needs to be convinced, and no sentence more. Where you could begin at two places, begin at the sentence. A few words more or less at either end are not compared; another place in the passage is.",
+      "A line break, ~~, # or %~% inside the run is no word: copy it or leave it out, as you like.",
+    ],
     judge: ["Likeness of subject is not enough: the same verse, man, words or meaning must be there."],
     last: "Give the quote alone to someone who has not seen the passage: is he convinced?",
   },
 };
 /** The kinds that share one guide. */
 for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "takhrij", "pacross", "wd"]) GUIDES[k] = GUIDES.links;
+/** What each link kind means by its quote, and its near cases: where two models had chosen differently. */
+const LINK_SAME: Record<string, string[]> = {
+  occasion: ["Begin with the first words of the story and stop before the words that bring in the verse («فقال», «فأنشد»)."],
+  quotedby: ["From the verb that names («قال», «وذكر», «وفي كتاب») to the last word of the name or the title, not what stands between it and the shared words."],
+  difev: ["What decides is the word the two prints differ in: its neighbours in the reading may be missing or other in this book. Quote the whole quotation as this book has it, that word inside it."],
+  record: [
+    "year: the number as printed with its هـ or م, without «سنة» and without «الطبعة الأولى»; where it stands in both calendars, both in one run («1408 هـ - 1988 م»), from the line of the edition. publisher: the house's name, without «الناشر». place: the city. editor: the name, without «تحقيق». title: without the author.",
+    "When the catalogue line and the title page both give a field, take the title page's words.",
+  ],
+  place: [
+    "Copy what \"unit.text\" holds: if ours opens with the chain, so does your copy; if it has only the text, leave the chain out. Never the number, the chapter's heading or the comment after it.",
+    "A copy that has the same text with a word or two otherwise, or without the chain, is the unit: showing that difference is what the task is for.",
+    "The same narration by another chain, or another narration of the same story, is not the unit: no.",
+  ],
+  sense: [
+    "yes when a reader could put one dictionary's words for the other's in the same sentence, also where one is a little wider or narrower. no when the other gives only a neighbouring sense, another use of the root, or the word without its meaning.",
+    "The quote is the word and its explanation: no verse, no name of who said it, no second sense.",
+  ],
+  first: [
+    "The sense must be plain from the sentence itself. A saying or a verse in which the word stands without any sign of its meaning is no.",
+    "Its opposite beside it shows the sense («ناسئا غير ناجز», «كال وناجز»), and so does its cause in the words just before: yes, with those words in the quote.",
+    "A form of the word with an article, a pronoun, another tense or its plural is the word.",
+  ],
+  across: ["From the first word of the name to the last thing the book says of him, his codes left out; a long entry: his name, his death year and the judgement's sentence are in one run, or the run ends at the name's end."],
+  nihaya: ["From the word explained to the end of its meaning («العلات: الذين أمهاتهم مختلفة…»). When the book explains two words of the narration, take the first. The word must be in unit.text: a passage that quotes another wording of the narration and explains a word yours does not have is a no."],
+  sharh: ["Read unit.text first. The explanation is what the commentator says in his own words of this narration or verse; take the first place in the passage where he does, from its first word (after «قوله …» and the quoted words) to the end of that sentence."],
+  books: [
+    "I'rab is the case or the place of a word, its sign, its role, what governs it, or how it is built (مبني). What a word means, how it is read (القراءة) or what it is derived from is not: if the passage gives only that, no.",
+    "Quote the i'rab of one word, the first the passage gives for this verse, to the end of that sentence.",
+  ],
+  takhrij: ["\"ours\" and \"theirs\" as each chain writes him, also when it writes only «أبيه» or «جده»: then find him by the man before him, and say same only when both chains mean one man. A chain that ends without a Companion (مرسل) ends in its last man."],
+};
+for (const [k, l] of Object.entries(LINK_SAME)) GUIDES[k] = { ...GUIDES.links, same: [...GUIDES.links.same, ...l] };
 GUIDES.verse = { ...GUIDES.meter, hard: ["Never change, add or drop a letter: vowel the verse as this book writes it, even where a diwan has it otherwise.", "Each verse may be of another poem: settle its meter by itself when the rhyme or the meter changes."] };
-GUIDES.lost = { ...GUIDES.meter, hard: [GUIDES.meter.hard[0], "yes only when the book gives the verse to this poet by name, just before it."] };
+GUIDES.lost = { ...GUIDES.meter, hard: [GUIDES.meter.hard[0], "yes only when the book gives the verse to this poet by name, before it: «وقال الفرزدق», «ومن قول جرير», and also «جاءت لجرير وفيها»."], same: [...GUIDES.meter.same, "said: from the naming verb to the last word of the name («وقال كعب بن زهير»).", "When the book's misprint breaks the verse («فقري» for «فقرّي»), and no reading of its letters scans: \"unscannable\": true, with the \"reason\"."] };
 
 const list = (h: string, l: string[]) => (l.length ? [h, ...l.map((x) => "- " + x)] : []);
 /** The guide of a section as the agent reads it, or null. */

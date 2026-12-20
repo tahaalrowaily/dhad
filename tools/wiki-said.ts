@@ -14,7 +14,11 @@ const placed = (args: string[]) => {
   return Array.from(out, (x) => x ?? "");
 };
 /** The text given first, or second where the first is only a size («{{hi|2em|…}}»). */
-const text = (a: string[]) => a.length > 1 && SIZE.test(a[0]) && a[1].trim() && !SIZE.test(a[1]) ? a[1] : a[0];
+const text = (a: string[]) => {
+  // A template never closed takes in whole pages, with bars of their own: all of it is the text.
+  if (a.length > 1 && a.slice(1).reduce((n, x) => n + x.length, 0) > 300) return a.filter((x) => x.trim() && !SIZE.test(x)).join("\n");
+  return a.length > 1 && SIZE.test(a[0]) && a[1].trim() && !SIZE.test(a[1]) ? a[1] : a[0];
+};
 
 const EN_TEXT = /^(?:sc|asc|small-?caps|small caps|smaller|larger|(?:x+-)?(?:smaller|larger)(?: block)?|c|cen|center|centre|centered|right|left|float right|float left|u|uc|lc|sm|sp|hi|hanging indent|outdent|polytonic|greek|he|hebrew|nowrap|nw|nobr|blackletter|bl|serif|sans|fine|fine block|fs\d+|ph(?:\/.*)?|block center|block right|tooltip|abbr|shift left|shift right|letter-spacing|sic|di|li|dropinitial|drop ?initial|dropcap|drop cap|large initial|initial|1911link|11link|namespace link|reconstruct|uncertain|overfloat left|overfloat right|red|blue|b|i|bold|italic|underline|ul)$/;
 const EN_NOTHING = /^(?:ts|table style|rh|running ?header|djvu page link.*|raw image|missing image|pline|stc line|brace\d?|bracket|verse|phantom|namespace detect|main other|div|div end|sle[eb]|section|np|white|custom rule|rule|multicol.*|.* missing|.*side ?notes?|.*sidenote.*|.*shoulder heading.*|outside (?:l|r|rl|lr)|insular|note|dhr\/.*|.*\/[se]|toc page|page break|peh|lhf|hws|hyphenated word start|nopt?|.*footer initials)$/;
@@ -54,4 +58,25 @@ export function said(lang: string, name: string, args: string[]): string | undef
     if (FR_TEXT.test(n) && a.length) return text(a);
   }
   return undefined;
+}
+
+// What is left of templates and tables after the rules above, at the head of a line: «f=90%», «l=0.5emXXIV.»,
+// «colspan="2" | Total», «e=offering a …», and the list of a work's own pages («/Chapter 1»).
+const VALUE = String.raw`(?:-?\d+(?:\.\d+)?(?:em|ex|px|pt|%)|#[0-9a-fA-F]{3,6}|inline\b)`;
+const SIZED = new RegExp(String.raw`^(?:(?:l|f|t|v|c|L|e|w|m|h|o|width|height)=${VALUE}\s*)+`);
+const BARE = /^(?:(?:l|f|t|v|w|n|number)=-?\d{1,3}|(?:start|end)=(?:follow|stanza)|c=#?\w{1,12})$/;
+const TABLE = /^\{?\s*(?:col )?(?:(?:width|align|valign|alignv|colspan|colpsan|rowspan|rowsspan|style|class|scope|headers|bgcolor|height)=(?:"[^"\n]*"|[^\s|]+)\s*|nowrap\s+)+(?:[a-zA-Z]{1,3}\s*)?(?:\|+|$)\s*/;
+const MARK = /^([\u2060-\u2064]*)([\s\S]*)$/;
+export function tidy(book: string): string {
+  const ls = book.split("\n"), own = (l: string) => /^[\u2060-\u2064]*\/(?=[\p{L}\d])/u.test(l) && l.length < 300;
+  const list = ls.filter(own).length > 2, out: string[] = [];
+  for (const l of ls) {
+    if (list && own(l)) { if (out.at(-1) !== "") out.push(""); continue; }
+    const [, mark, t] = MARK.exec(l)!;
+    if (!t.includes("=")) { out.push(l); continue; }
+    const u = BARE.test(t.trim()) ? "" : t.replace(TABLE, "").replace(SIZED, "").replace(/^(?:\w{1,3}\|)?(?:e|t|text)=(?=\p{L}{2}|\p{Lu} )/u, "");
+    if (u === t) out.push(l); else if (u) out.push(mark + u);
+  }
+  // The blank lines stay as they are: a chapter is known by the four or more before it.
+  return out.join("\n");
 }

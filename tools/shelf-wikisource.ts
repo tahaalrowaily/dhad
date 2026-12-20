@@ -13,7 +13,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, wri
 import { join } from "node:path";
 import { wc } from "./shelf-books.ts";
 import type { Book } from "./shelf-many.ts";
-import { said } from "./wiki-said.ts";
+import { said, tidy } from "./wiki-said.ts";
 
 export interface Page { ns: number; t: string; id: number; rev: number; r?: string; x?: string }
 export interface Person { q: string; b?: number | null; d: number; ar?: string; en?: string }
@@ -81,7 +81,7 @@ export function clean(x: string, lang = ""): string {
     const before = s;
     s = s.replace(/\{\{([^{}]*)\}\}/g, (_, b: string) => {
       // A bar inside a link is not a separator.
-      const parts = b.replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "[[$1\u0001$2]]").split("|").map((p) => p.replace(/\u0001/g, "|")), name = parts[0].trim();
+      const parts = b.replace(/\[\[[^\[\]]*\]\]/g, (l) => l.replace(/\|/g, "\u0001")).split("|").map((p) => p.replace(/\u0001/g, "|")), name = parts[0].trim();
       const own = lang ? said(lang, name, parts.slice(1)) : undefined;
       if (own !== undefined) return own;
       const args = parts.slice(1), named = args.filter((a) => /^\s*[\p{L}\d _-]{2,30}\s*=/u.test(a)), plain = args.filter((a) => !named.includes(a)).map((a) => a.replace(/^\s*[12]\s*=/, ""));
@@ -103,7 +103,7 @@ export function clean(x: string, lang = ""): string {
   s = s.replace(/<poem[^>]*>([\s\S]*?)<\/poem>/gi, (_, b: string) => poemOf(b));
   s = s.replace(/\[\[(?:[^\]|:]{2,20}):[^\]|]*\.(?:jpe?g|png|svg|gif|tiff?|djvu|pdf|ogg|webp)[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi, "")
     .replace(/\[\[\s*(?:category|категория|категорія|kategori[ea]?|kategória|רשות|קטגוריה|رده|تصنيف|분류|カテゴリ|thể loại|κατηγορία|კატეგორია|categorie|श्रेणी|वर्गः|বিষয়শ্রেণী|կատեգորիա|kateqoriya|분류|[a-z]{2,3}(?:-[a-z]+)?)\s*:[^\]]*\]\]/gi, "")
-    .replace(/\[\[[^\[\]|]*\|((?:[^\[\]]|\[[^\[\]]*\])*)\]\]/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1").replace(/\[?https?:\/\/[^\s\]]+\]?/g, "")
+    .replace(/\[\[[^\[\]|]{0,400}\|((?:[^\[\]]|\[[^\[\]]{0,400}\]){0,2000})\]\]/g, "$1").replace(/\[\[(?:[^\[\]|\n]{0,400}\|)?([^\[\]\n]{0,2000})\]\]/g, "$1").replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1").replace(/\[?https?:\/\/[^\s\]]+\]?/g, "")
     // A heading written over several lines.
     .replace(/^[ \t]*(={2,6})[ \t]*([^\n=]*(?:\n[^\n=]*){1,5}?)\1[ \t]*$/gm, (_, n: string, h: string) => (/\p{L}/u.test(h) && h.length < 300 && !/\n\s*\n/.test(h) ? `${n} ${h.replace(/\s+/g, " ").trim()} ${n}` : _))
     .replace(/^[ \t]*(={1,6})\s*(.*?)\s*\1[ \t]*$/gm, (_, _n, h: string) => (/\p{L}|\p{N}/u.test(h) ? `\n\n\n\n${HEADING}${h}\n\n` : "\n\n"))
@@ -261,7 +261,7 @@ async function text(lang: string, work: string, ids: Set<number>) {
     // Not typed to its end: pages of the scan that nobody has made yet.
     if (gone > 3 && gone > asked * 0.05 && lang !== "el") { short.push(`${w.id}\t${words}\t${gone} of ${asked} pages are not typed`); continue; }
     if (words < 1500) { short.push(`${w.id}\t${words}`); continue; }
-    writeFileSync(join(work, "txt-" + lang, `${w.id}.txt`), `*** START OF THE PROJECT GUTENBERG EBOOK ***\n\n${out}\n\n*** END OF THE PROJECT GUTENBERG EBOOK ***\n`); n++;
+    writeFileSync(join(work, "txt-" + lang, `${w.id}.txt`), `*** START OF THE PROJECT GUTENBERG EBOOK ***\n\n${tidy(out)}\n\n*** END OF THE PROJECT GUTENBERG EBOOK ***\n`); n++;
   }
   writeFileSync(join(work, lang + "-short.tsv"), short.join("\n"));
   console.log(lang, n, "texts;", short.length, "too short;", need.size, "scanned pages,", need.size - page.size, "missing");

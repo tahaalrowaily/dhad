@@ -58,7 +58,7 @@ const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
 test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
   const v = checkIrab(alf, alfGood());
   assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
-  assert.equal((v as any).checker, "irab-0.5.0");
+  assert.equal((v as any).checker, "irab-0.6.0");
   const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
   assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
   assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);
@@ -162,4 +162,32 @@ test("i'rab: a word whose word is in the verse before the task takes \"of\": \"b
     { task: "irab/x/q", lines: [{ n: 1, sadr: [{ w: "زَيْدٌ", role: "مبتدأ", case: "رفع", sign: "ضمة" }], ajuz: [] }, { n: 2, sadr: [{ w: "وَبَكْرٌ", parts: [{ t: "وَ", role: "حرف عطف" }, { t: "بَكْرٌ", role: "معطوف", case: "رفع", sign: "ضمة", of }] }], ajuz: [] }] } as any) as any;
   assert.equal(two(0).verdict, "ACCEPTED", two(0).reason);
   assert.match(two("before").reason, /only for a word in the first line/);
+});
+
+// Reports 31 to 41 (issues #188 to #198).
+test("i'rab: a feminine plural in «آت», «إِلَيَّ» before its مرفوع, «أَئِنَّا» (#188, #189, #193, #196)", () => {
+  ok([["سَوْآتِ", "مفعول به", "نصب", "كسرة", 2], ["هِمَا", "مضاف إليه", "مبني خفض", undefined, 0]], ["يُرِيَ", "فعل ماض", "مبني"]);
+  ok(["أُلْقِيَ", "فعل ماض", "مبني"], ["إِلَيَّ", "حرف جر"], ["كِتَابٌ", "نائب فاعل", "رفع", "ضمة", 0]);
+  no(/follows the preposition/, ["أُلْقِيَ", "فعل ماض", "مبني"], ["إِلَى", "حرف جر"], ["كِتَابٌ", "نائب فاعل", "رفع", "ضمة", 0]);
+  ok([["أَ", "حرف استفهام"], ["ئِنَّ", "حرف ناسخ"], ["ا", "اسم إن", "مبني نصب", undefined, 1]], [["لَ", "حرف توكيد"], ["مُخْرَجُونَ", "خبر إن", "رفع", "واو", 1]]);
+});
+test("i'rab: «أَلَّا» before a مرفوع verb, the conditional «إِلَّا», هاء السكت (#190, #192, #194)", () => {
+  ok(["أَلَّا", "حرف ناسخ"], ["يَرْجِعُ", "فعل مضارع", "رفع", "ضمة"]);
+  no(/حرف ناسخ/, ["إِلَّا", "حرف ناسخ"], ["يَرْجِعُ", "فعل مضارع", "رفع", "ضمة"]);
+  ok(["إِلَّا", "حرف جزم"], ["تَنفِرُوا", "فعل مضارع", "جزم", "حذف النون", 0], [["يُعَذِّبْ", "فعل مضارع", "جزم", "سكون", 0], ["كُمْ", "مفعول به", "مبني نصب", undefined, 2]]);
+  no(/حرف جزم/, ["أَلَّا", "حرف جزم"], ["تَنفِرُوا", "فعل مضارع", "جزم", "حذف النون", 0]);
+  ok(["أَغْنَىٰ", "فعل ماض", "مبني"], ["مَالِيَهْ", "فاعل", "رفع", "مقدرة", 0]);
+  ok(["أَغْنَىٰ", "فعل ماض", "مبني"], [["مَالِ", "فاعل", "رفع", "مقدرة", 0], ["يَ", "مضاف إليه", "مبني خفض", undefined, 1], ["هْ", "هاء السكت"]]);
+});
+test("i'rab: المنقوص «آتٍ» and «مُسْتَخْفٍ», and the dropped ya of «يَا عِبَادِ» (#195, #197, #198)", () => {
+  ok(["هُوَ", "مبتدأ", "مبني رفع"], ["مُسْتَخْفٍ", "خبر", "رفع", "مقدرة"]);
+  ok(["هُوَ", "مبتدأ", "مبني رفع"], [["لَ", "حرف توكيد"], ["آتٍ", "خبر", "رفع", "مقدرة"]]);
+  no(/does not show a مقدرة/, ["هُوَ", "مبتدأ", "مبني رفع"], ["كَاتِبٍ", "خبر", "رفع", "ضمة"].with(3, "مقدرة") as any, ["زَيْدٍ", "مضاف إليه", "خفض", "كسرة", 1]);
+  ok(["يَا", "حرف نداء"], ["عِبَادِ", "منادى", "نصب", "مقدرة", 0]);
+});
+test("i'rab: a verb of a later line joined to a منصوب one in the verse before the task (#191)", () => {
+  const go = (first: [string, string], w: string, verb: object) => checkIrab({ id: "irab/x/q", section: "irab", lines: [{ n: 1, sadr: first[0], ajuz: "" }, { n: 2, sadr: w, ajuz: "" }] } as any,
+    { task: "irab/x/q", lines: [{ n: 1, sadr: [{ w: first[0], role: first[1], case: "لا محل" }], ajuz: [] }, { n: 2, sadr: [{ w: "أَوْ", role: "حرف عطف" }, { w: "تَرْقَىٰ", role: "فعل مضارع", case: "نصب", sign: "مقدرة", of: "before", ...verb }], ajuz: [] }] } as any) as any;
+  assert.equal(go(["قَدْ", "حرف تحقيق"], "أَوْ تَرْقَىٰ", {}).verdict, "ACCEPTED", go(["قَدْ", "حرف تحقيق"], "أَوْ تَرْقَىٰ", {}).reason);
+  assert.match(go(["حَتَّىٰ", "حرف نصب"], "أَوْ تَرْقَىٰ", {}).reason, /only for a word in the first line/); // its particle is in the task: name it
 });

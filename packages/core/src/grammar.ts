@@ -7,7 +7,7 @@
 
 import { stripMarks, matchKey } from "./normalize.ts";
 
-export const IRAB_CHECKER_VERSION = "irab-0.5.0";
+export const IRAB_CHECKER_VERSION = "irab-0.6.0";
 
 export type Case = "رفع" | "نصب" | "خفض" | "جزم" | "مبني" | "لا محل";
 export type Sign = "ضمة" | "فتحة" | "كسرة" | "سكون" | "واو" | "ألف" | "ياء" | "نون" | "حذف النون" | "حذف" | "مقدرة" | "مبني";
@@ -92,6 +92,7 @@ export const ROLES: Record<string, Role> = {
   "حرف تفسير": P("معاني الحروف: التفسير"),
   "حرف زائد": P("معاني الحروف: الزيادة"),
   "حرف كاف": P("الألفية: إن وأخواتها (ما الكافة)"),
+  "هاء السكت": P("الألفية: الوقف (هاء السكت)"),
 
   // From the Alfiyya of Ibn Malik (with Ibn Aqil's commentary): the chapters al-Ajurrumiyya does not have.
   "حرف مشبه بليس": P("الألفية: ما ولا ولات وإن المشبهات بليس"),
@@ -142,6 +143,7 @@ export const PARTICLES: Record<string, string[]> = {
   "حرف تفسير": L("اي ان"),
   "حرف زائد": L("ما ان لا"),
   "حرف كاف": L("ما"),
+  "هاء السكت": L("ه"),                                                              // «مَالِيَهْ»، «سُلْطَانِيَهْ»
 };
 /** كاد وأخواتها (الألفية: أفعال المقاربة), by root: كاد كرب أوشك عسى حرى اخلولق شرع أنشأ طفق أخذ جعل علق هب قام. */
 export const KADA_ROOTS = L("كود كرب وشك عسي حري خلق شرع نشأ طفق أخذ جعل علق هبب قوم");
@@ -172,7 +174,7 @@ function ending(t: string) {
  * Words whose last letter the writing drops (المنقوص with tanween, and the Quran's «الداع»، «الجوار»، «يأت»،
  * «يدع»), without ال and without marks: their sign is مقدرة on the dropped letter. Add a word when a text needs it.
  */
-const CUT_NOUNS = new Set(L("هاد واق باق دان ناج قاض زان وال عاد باغ فان راق حام جاز داع واد باد صال مهتد متعال تناد تلاق جوار غواش ليال ايد مفتر موص تراض ملاق مناد معتد مقتد جواب عال غاز ماض راض ساع راع قاص دواع معان نواح ثمان لاه ساه"));
+const CUT_NOUNS = new Set(L("ات مستخف منته مستغن مبتغ مستعل مكتف مقتض معط بان جان رام ساع باك شاف كاف هاد واق باق دان ناج قاض زان وال عاد باغ فان راق حام جاز داع واد باد صال مهتد متعال تناد تلاق جوار غواش ليال ايد مفتر موص تراض ملاق مناد معتد مقتد جواب عال غاز ماض راض ساع راع قاص دواع معان نواح ثمان لاه ساه"));
 const CUT_VERBS_YA = new Set(L("يات تات نات نبغ يسر يهد يوت تغن ننج يناد يقض"));
 const CUT_VERBS_WAW = new Set(L("يدع تدع ندع سندع يمح"));
 const bare = (t: string) => matchKey(stripMarks(t)).replace(/^ال/, "");
@@ -186,6 +188,17 @@ const jazimNoun = (h: Tok | undefined) => !!h && ROLES[h.role]?.kind === "noun" 
  * «مِمَّن»، «مِمَّا»، «عَمَّا»، «عَمَّن» (مِ + مَّن).
  */
 const MERGED: Record<string, { keys: string[]; next: string[] }> = { "حرف نصب": { keys: ["ا", "ئ"], next: ["لا"] }, "حرف جر": { keys: ["م", "ع"], next: ["ما", "من"] } };
+/**
+ * Two particles written as one word, told from others of the same letters by the hamza: «أَلَّا» is أنْ with لا (أنْ is
+ * نصب before a منصوب verb, and the lightened أنّ, a حرف ناسخ, before a مرفوع one: «أَلَّا يَرْجِعُ»); «إِلَّا» and «إِمَّا» are the
+ * conditional إنْ with لا and ما («إِلَّا تَنفِرُوا يُعَذِّبْكُمْ»).
+ */
+const JOINED: Record<string, RegExp> = { "حرف ناسخ": /^أل\u0651ا$/, "حرف جزم": /^إ[لم]\u0651ا$/ };
+const joined = (k: Tok) => !!JOINED[k.role]?.test(k.t.replace(/[^ء-يٱ\u0651]|ـ/g, ""));
+/** A particle's letters, its hamza written on a ya after another hamza: «أَئِنَّا»، «أَئِن». */
+const asListed = (list: string[], t: string) => list.includes(matchKey(t)) || list.includes(matchKey(t).replace(/^ئ/, "ا"));
+/** A preposition that ends in the speaker's own ya, the two ya's written as one («إِلَيَّ»، «عَلَيَّ»، «فِيَّ»): its noun is in it. */
+const ownPronoun = (k: Tok) => /ي$/.test(matchKey(k.t)) && /^(?=.*\u0651)(?=.*\u064E)/.test(ending(k.t).marks);
 const mergedParticle = (k: Tok, toks: Tok[]) => { const m = MERGED[k.role], n = toks[k.idx + 1];
   return !!m && k.inWord && !!n && m.keys.includes(matchKey(k.t)) && m.next.includes(matchKey(n.t)); };
 
@@ -217,7 +230,7 @@ export function showsSign(t: string, sign: Sign, last: boolean, next?: string): 
     case "نون": return /ن$/.test(L);
     case "حذف النون": return /(وا|ا|ي)$/.test(L);
     case "حذف": return !/[اوىي]$/.test(L);
-    case "مقدرة": return /[اوىي]$/.test(L) && !/[ًٌٍَُِ]/.test(e.marks) || /ي$/.test(L); // مقصور، منقوص، ياء المتكلم
+    case "مقدرة": return /[اوىي]$/.test(L) && !/[ًٌٍَُِ]/.test(e.marks) || /ي$/.test(L) || /ي\u064Eه\u0652$/.test(t); // مقصور، منقوص، ياء المتكلم، وهي قبل هاء السكت
     case "مبني": return true;
   }
 }
@@ -228,6 +241,8 @@ function hiddenOnDropped(k: Tok, c: Case, toks: Tok[]): boolean {
   if (kind === "verb") return c === "رفع" && ((KASRA.test(e.marks) && CUT_VERBS_YA.has(bare(k.t))) || (DAMMA.test(e.marks) && CUT_VERBS_WAW.has(bare(k.t))));
   if (kind !== "noun" || !KASRA.test(e.marks)) return false;
   if (CUT_NOUNS.has(bare(k.t)) && c !== "نصب") return true;
+  // ياء المتكلم as a part of its own («مَالِ» + «يَ»): the kasra before it is for the ya.
+  if ((c === "رفع" || c === "نصب") && k.inWord && matchKey(toks[k.idx + 1]?.t ?? "") === "ي") return true;
   // ياء المتكلم dropped, its kasra left: no ال, no tanween, and nothing else completes the noun. In خفض the kasra shows.
   return (c === "رفع" || c === "نصب") && !/ٍ/.test(e.marks) && !/^(ال|ٱل)/.test(stripMarks(k.t)) && !toks.some((x) => x.role === "مضاف إليه" && x.of === k.idx);
 }
@@ -286,7 +301,7 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
     if (!c || !(r.cases.includes(c) || (r.kind === "noun" && c === "مبني"))) return reject(`${at}: a ${k.role} is ${r.cases.join(" or ")}, not ${c ?? "unstated"} (${r.chapter})`);
     if (r.kind === "particle") {
       const list = PARTICLES[k.role];
-      if (list && !list.includes(matchKey(k.t)) && !mergedParticle(k, toks)) return reject(`${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`);
+      if (list && !asListed(list, k.t) && !mergedParticle(k, toks) && !joined(k)) return reject(`${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`);
       if (opts.strict && k.role === "حرف") {
         const named = Object.keys(PARTICLES).filter((n) => PARTICLES[n].includes(matchKey(k.t)) || mergedParticle({ ...k, role: n }, toks));
         if (named.length) return reject(`${at}: name what the particle does here instead of the bare «حرف»: one of ${named.join("، ")}`);
@@ -307,13 +322,15 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
       if (!shown && afterExtra(k, toks)) return reject(`${at}: after an extra preposition (حرف جر زائد) the word shows a kasra, so its sign is مقدرة, not ${k.sign}`);
       const extra = toks[k.idx - 1]?.role === "حرف جر" && PARTICLES["حرف جر زائد"].includes(matchKey(toks[k.idx - 1].t)) && c !== "خفض" ? " (if the preposition before it is extra, as in «كَفَىٰ بِاللَّهِ», give the preposition the role حرف جر زائد and this word the sign مقدرة)" : "";
       if (!shown) return reject(`${at}: its ending does not show a ${k.sign}; the proven vowelling is «${k.t}»${extra}`);
-      if (c === "نصب" && k.sign === "كسرة" && !/ات$/.test(ending(k.t).letters)) return reject(`${at}: نصب by كسرة is only for a sound feminine plural (…ات)`);
+      if (c === "نصب" && k.sign === "كسرة" && !/[اآ]ت$/.test(ending(k.t).letters)) return reject(`${at}: نصب by كسرة is only for a sound feminine plural (…ات)`);
       if (c === "خفض" && k.sign === "فتحة" && (/^(ال|ٱل)/.test(stripMarks(k.t)) || /[ًٌٍ]/.test(k.t))) return reject(`${at}: خفض by فتحة is only for a diptote, without ال or tanween`);
     }
     // The word it depends on may be in the verse before the task («وَاخْتِلَافِ» after «خَلْقِكُمْ»): "of": "before",
     // only in the task's first line. Its case cannot be compared then.
     const before = k.of === "before";
-    if (before && k.line !== toks[0].line) return reject(`${at}: "of": "before" is only for a word in the first line whose word is in the verse before the task`);
+    // A verb of a later line may carry on a chain begun there, when no particle in the task could be the one meant: «حَتَّىٰ تَفْجُرَ … أَوْ تَكُونَ … أَوْ يَكُونَ … أَوْ تَرْقَىٰ».
+    const chain = r.kind === "verb" && (c === "نصب" || c === "جزم") && toks[k.idx - 1]?.role === "حرف عطف" && !toks.some((x) => x.idx < k.idx && x.role === `حرف ${c}`);
+    if (before && k.line !== toks[0].line && !chain) return reject(`${at}: "of": "before" is only for a word in the first line whose word is in the verse before the task, or a منصوب or مجزوم verb joined by a حرف عطف to one there`);
     const head = typeof k.of === "number" ? toks[k.of] : undefined;
     if (typeof k.of === "number" && (!head || k.of === k.idx)) return reject(`${at}: "of" points to no other word`);
     if (k.of !== undefined && !before && typeof k.of !== "number") return reject(`${at}: "of" is a word's index, or "before"`);
@@ -345,7 +362,7 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
   }
   // A noun right after a preposition is مخفوض.
   for (const k of toks) {
-    if (k.role !== "حرف جر") continue;
+    if (k.role !== "حرف جر" || ownPronoun(k)) continue;
     const next = toks[k.idx + 1];
     if (next && ROLES[next.role]?.kind === "noun" && next.role !== "اسم مجرور" && (next.case === "مبني" ? next.place : next.case) !== "خفض")
       return reject(`line ${next.line} ${next.half}, «${next.t}»: it follows the preposition «${k.t}», so it is مخفوض (اسم مجرور)`);

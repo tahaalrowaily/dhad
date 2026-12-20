@@ -193,8 +193,10 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
   { "t": "سِقْطِ", "role": "اسم مجرور", "case": "خفض", "sign": "كسرة", "of": 8 } ] } (the t values spell w).
 - "of" is the index of the word this one depends on, counting every part from 0 across the whole poem.
   When that word is in the verse before the task (a task that starts mid-sentence: «وَاخْتِلَافِ» after «خَلْقِكُمْ»),
-  give "of": "before"; only a word in the task's first line may.
-- A merged particle: «أَلَّا» (أنْ + لا) is one حرف نصب, or two parts «أَ» (حرف نصب) + «لَّا» (حرف نفي); in «مِمَّن» and
+  give "of": "before"; only a word in the task's first line may, and a منصوب or مجزوم verb joined by a حرف عطف to one
+  in that verse («أَوْ تَرْقَىٰ»).
+- A merged particle: «أَلَّا» (أنْ + لا) is one حرف نصب, or two parts «أَ» (حرف نصب) + «لَّا» (حرف نفي); before a مرفوع verb
+  («أَلَّا يَرْجِعُ») it is the lightened أنّ, a حرف ناسخ. «إِلَّا» and «إِمَّا» that make a verb مجزوم («إِلَّا تَنفِرُوا») are حرف جزم; in «مِمَّن» and
   «عَمَّا» the «مِ» / «عَ» is the حرف جر. A verb made مجزوم by a conditional noun («وَمَن يُضْلِلِ ٱللَّهُ») takes that noun as "of".
 - A مجزوم ending with no mark is still سكون when it merges into the next word («نُمَكِّن لَّكُمْ», «تَكُن مَّعَ»), and so is
   a kasra taken before ٱل («يَشَإِ ٱللَّهُ»).
@@ -203,7 +205,7 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
 - Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم إن، خبر إن، مفعول أول، مفعول ثان، مفعول به،
   مفعول مطلق، ظرف، حال، تمييز، مستثنى، اسم لا، منادى، مفعول لأجله، مفعول معه، اسم مجرور، مضاف إليه، نعت،
   معطوف، توكيد، بدل، فعل ماض، فعل مضارع، فعل أمر، فعل ناقص (give "root": كون، صير، ليس…), حرف جر،
-  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف جر زائد، حرف.
+  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف جر زائد، هاء السكت («مَالِيَهْ»)، حرف.
 - An extra preposition («كَفَىٰ بِاللَّهِ»، «هَلْ مِنْ خَالِقٍ») is "حرف جر زائد", and its noun keeps its own role with the sign
   "مقدرة". A letter the writing drops («عِبَادِ»، «هَادٍ»، «يَأْتِ») also makes the sign "مقدرة". A منادى whose particle is
   left out («رَبَّنَا») has no "of".

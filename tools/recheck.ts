@@ -94,7 +94,9 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
 export async function gather(api: string) {
   const rows: Row[] = [];
   for (let after = 0; ; ) {
-    const res = await fetch(`${api}/api/export?after=${after}`);
+    // A busy database answers 503 for a moment: ask again before giving up.
+    let res = await fetch(`${api}/api/export?after=${after}`);
+    for (let i = 1; i <= 6 && (res.status === 503 || res.status === 429); i++) { await new Promise((ok) => setTimeout(ok, i * 5000)); res = await fetch(`${api}/api/export?after=${after}`); }
     if (!res.ok) throw new Error(`export failed: ${res.status}`);
     const page = (await res.json()) as { results: Row[]; next: number | null };
     rows.push(...page.results);

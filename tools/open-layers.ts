@@ -22,9 +22,9 @@ const BYTES = `COALESCE(CAST(substr(${AFTER}, instr(${AFTER}, ':') + 1) AS INTEG
 const LONGEST = 5000;
 const MISBAH = "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145", SECTION: Record<string, string> = { dict: "dictionary" };
 
-/** One statement: the tasks of `to` for the tasks of `from` whose ids lie in [a, b). */
+/** One statement (+section: the range of ids is the index to read, not the section's whole list): the tasks of `to` for the tasks of `from` whose ids lie in [a, b). */
 const open = (from: string, to: string, section: string, price: string, a: string, b: string, where = "") =>
-  `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, rnd) SELECT '${to}' || substr(id, ${from.length + 1}), '${section}', json_set(payload, '$.id', '${to}' || substr(id, ${from.length + 1}), '$.section', '${section}'), ${price}, '${VERSION}', abs(random() % 1000000000) / 1000000000.0 FROM tasks WHERE id >= '${a}' AND id < '${b}' AND section = '${SECTION[from.split("/")[0]] ?? from.split("/")[0]}'${where};`;
+  `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, rnd) SELECT '${to}' || substr(id, ${from.length + 1}), '${section}', json_set(payload, '$.id', '${to}' || substr(id, ${from.length + 1}), '$.section', '${section}'), ${price}, '${VERSION}', abs(random() % 1000000000) / 1000000000.0 FROM tasks WHERE id >= '${a}' AND id < '${b}' AND +section = '${SECTION[from.split("/")[0]] ?? from.split("/")[0]}'${where};`;
 
 const COLLECTIONS = ["abudawud", "ahmad", "bukhari", "ibnmajah", "malik", "muslim", "nasai", "tirmidhi"];
 /** Where to cut the books' ids so that no statement takes more than about a thousand parts: the database answers nothing

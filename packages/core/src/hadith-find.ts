@@ -37,7 +37,7 @@ export const shardFile = (m: Map<string, number[]>) => [...m].sort((a, b) => (a[
 function listIn(file: string, key: string): number[] {
   const at = file.startsWith(key) ? 0 : file.indexOf("\n" + key) + 1;
   if (!at && !file.startsWith(key)) return [];
-  const end = file.indexOf("\n", at); return unpackList(file.slice(at + 4, end < 0 ? undefined : end));
+  const end = file.indexOf("\n", at); return unpackList(file.slice(at + 4, end < 0 ? undefined : end).trimEnd());
 }
 
 /** Pairs asked for in one search: a long quotation is known by a dozen of them, spread over it. */

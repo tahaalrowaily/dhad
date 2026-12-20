@@ -1,4 +1,5 @@
 export * from "./normalize.ts";
+export * from "./hadith-find.ts";
 export * from "./prosody.ts";
 export * from "./meters.ts";
 export * from "./meter-check.ts";

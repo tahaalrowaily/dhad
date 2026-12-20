@@ -1,9 +1,10 @@
 // The project: what it is, how a text is checked, and whose texts they are.
-import { GH, I, N, bare, copyBtn, count, esc, factsBox, lineCut, link, more, none, seg, url, SCAN2 } from "../kit.js";
+import { GH, I, N, bare, copyBtn, count, esc, factsBox, lineCut, link, more, none, num, pager, seg, url, SCAN2 } from "../kit.js";
 import { OPEN } from "../parts.js";
 import { badge, dot } from "../kit.js";
 import { often } from "../data.js";
 import { totals } from "../people.js";
+import { href } from "../works.js";
 
 const L = (f) => "/a/logos/" + f;
 /* [name, address, logo, logo for the dark tone, what it gives] */
@@ -60,7 +61,20 @@ export async function trust({ env }) {
 <ol class="stp"><li>${badge(0)}<p>النص صورة، أو مكتوب بلا تشكيل ولا مصدر.</p></li><li>${badge(1)}<p>أنجزه ذكاء متطوّع، ومرّ بالفحص الآلي.</p></li><li>${badge(2, "موثوق")}<p>اتفق عليه ذكاءان، ويُعرض باسمي صاحبيهما ومع مصادره.</p></li></ol>
 <section class="sec vr"><div><h2>وإذا اختلفت الطبعات؟</h2><p class="tx">نعرض الاختلاف في موضعه، ولا نخفيه. هذا أشهر بيت للمتنبي، وقد طُبع سنة ١٨٦١ هكذا:</p></div><div>${lineCut(28.9, "البيت في طبعة ١٨٦١: فالخيل والليل والبيداء تعرفني، والحرب والضرب والقرطاس والقلم", SCAN2, [0.19, 0.62], [0.5, 0.3], [0.195, 0.3])}<table class="col vr-t"><tbody><tr><th scope="row">طبعة ١٨٦١</th>${w(["والحرب", "والضرب", "والقرطاس", "والقلم"], 2)}</tr><tr><th scope="row">نص الديوان عندنا</th>${w(["والسيف", "والرمح", "والقرطاس", "والقلم"], 2)}</tr></tbody></table></div></section>
 <section class="sec" id="rules"><h2>ما يفحصه البرنامج</h2><div class="rls">${RULES.map((r) => `<details><summary>${r[0]}<i></i></summary><p>${r[1]}</p></details>`).join("")}</div></section>
-<div class="p-2">${t.ok ? `<section class="sec"><h2>ما مرّ بالفحص</h2><div class="okn"><p><b>${N(t.ok)}</b>عمل قُبل</p><p><b>${N(t.no)}</b>رُدّ مع السبب</p></div></section>` : ""}${d ? `<section class="sec"><h2>أخطاء محتملة وجدناها في الكتب</h2><div class="dfs">${d}</div></section>` : ""}</div>`) };
+<div class="p-2">${t.ok ? `<section class="sec"><h2>ما مرّ بالفحص</h2><div class="okn"><p><b>${N(t.ok)}</b>عمل قُبل</p><p><b>${N(t.no)}</b>رُدّ مع السبب</p></div></section>` : ""}${d ? `<section class="sec"><h2>أخطاء محتملة وجدناها في الكتب</h2><div class="dfs">${d}</div>${more("/trust/mistakes", "كل ما وجدناه")}</section>` : ""}</div>`) };
+}
+/* every possible mistake the machine found, book by book */
+const MK = { quran: ["آيات", "في المصحف"], poem: ["أبيات", "في الديوان"], edition: ["طبعات", "في طبعة أخرى"] };
+export async function mistakes({ env, C, q }) {
+  const S = [], at = "/trust/mistakes", per = 60; for (let a = 0, i = 0; i < 8; i++) { const r = await often(env, "/api/slips" + (a ? "?after=" + a : ""), 3600e3); S.push(...(r?.slips ?? [])); if (!r?.next) break; a = r.next; }
+  const kind = (s) => String(s.ref).split("/")[0], all = S.filter((s) => MK[kind(s)] && s.book_words && s.ref_words), k = MK[q.k] ? q.k : "", L = all.filter((s) => !k || kind(s) === k).sort((a, b) => (a.task_id < b.task_id ? -1 : a.task_id > b.task_id ? 1 : a.start - b.start)), p = Math.min(Math.max(1, Math.ceil(L.length / per)), Math.max(1, +q.page || 1));
+  const clean = (t) => String(t ?? "").replace(/PageV\d+P\d+|\bms\d+\b|[#%@~|]+/g, " ").replace(/\s+/g, " ").trim(), tail = (t) => clean(t).replace(/^.*\d+ - /, "").split(" ").slice(-8).join(" "), start = (t) => clean(t).split(" ").slice(0, 6).join(" ");
+  const by = new Map(); for (const s of L.slice((p - 1) * per, p * per)) { const b = s.task_id.split("/")[1]; by.set(b, [...(by.get(b) ?? []), s]); }
+  const row = (w, s) => { const n = Number((/part0*(\d+)/.exec(s.task_id) ?? [])[1]) || 1; return `<li><span class="v">… ${esc(tail(s.before))} <em>${esc(s.book_words)}</em>${/^[،.؛:؟!)]/.test(start(s.after)) ? "" : " "}${esc(start(s.after))}\u00a0…</span><i>${MK[kind(s)][1]} <b>${esc(s.ref_words)}</b></i>${w ? `<a class="lk" href="${esc(href(w))}/${n}">الجزء ${num(n)}</a>` : ""}</li>`; };
+  return { view: "trust", path: at, robots: k || p > 1 ? "noindex,follow" : "", title: "أخطاء محتملة في الكتب", desc: "مواضع يخالف فيها الكتاب ما ينقله من آية أو بيت، أو تختلف فيها طبعتان. وجدها البرنامج، ولم يُغيَّر في النص شيء.", ttl: 3600, trail: [["ضاد", "/"], ["كيف نتحقق؟", "/trust"], ["أخطاء محتملة"]],
+    body: wrap("trust", `<header><h1>أخطاء محتملة في الكتب</h1><p>مواضع يخالف فيها الكتاب ما ينقله، أو تختلف فيها طبعتان. وقد يكون الفرق رواية أخرى أو قراءة لا خطأً، فلا نغيّر في النص شيئاً.</p></header>
+<nav class="sts mk-n" aria-label="نوع الاختلاف">${[["", "الكل"], ...Object.keys(MK).map((x) => [x, MK[x][0]])].map(([v, t]) => `<a href="${url(at, { k: v })}" data-keep${k === v ? ' aria-current="page"' : ""}>${t}<i>${N(all.filter((s) => !v || kind(s) === v).length)}</i></a>`).join("")}</nav>
+${[...by].map(([b, R]) => { const w = C.byId.get("citation/" + b) ?? C.byId.get(b); return `<section class="sec"><h2>${w ? `<a href="${esc(href(w))}">${esc(w.title)}</a>` : "كتاب"}<i>${N(L.filter((s) => s.task_id.split("/")[1] === b).length)}</i></h2><ul class="mkl">${R.map((s) => row(w, s)).join("")}</ul></section>`; }).join("") || none("لا شيء هنا الآن")}${pager(L.length, per, p, (x) => url(at, { k, page: x > 1 ? x : "" }))}`) };
 }
 export async function sources({ env, C, q }) {
   const shelf = (await often(env, "/api/shelf"))?.total ?? 0, all = list(C, shelf), g = GROUP[q.g] ? q.g : "", s = bare(q.q), R = all.filter((x) => (!g || x[0] === g) && (!s || bare(x[1] + " " + x[2]).includes(s))), lim = g || s || q.more ? 999 : 8, ks = Object.keys(GROUP).filter((k) => R.some((x) => x[0] === k));

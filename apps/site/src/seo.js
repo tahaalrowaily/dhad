@@ -60,7 +60,7 @@ export async function seo(url, env) {
   const m = /^\/sitemap-([a-z]+)(?:-([\w-]+))?\.xml$/.exec(p), gone = new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } }); if (!m) return gone;
   const one = (k) => C.byHref.get(k + "/" + m[2]);
   switch (m[1]) {
-    case "pages": return xml("urlset", ["/", "/library", ...KINDS.map((k) => k[2]), "/narrators", "/give", "/use", "/use/vowels", "/people", "/about", "/trust", "/sources"]);
+    case "pages": return xml("urlset", ["/", "/library", ...KINDS.map((k) => k[2]), "/narrators", "/give", "/use", "/use/vowels", "/people", "/about", "/trust", "/trust/mistakes", "/sources"]);
     case "works": return xml("urlset", [...new Set(C.W.filter((w) => !["quran", "narrators"].includes(w.kind)).map((w) => encodeURI(href(w))))]);
     case "quran": return xml("urlset", C.suras.flatMap((s, i) => [`/quran/${i + 1}`, ...Array.from({ length: s[1] }, (_, a) => `/quran/${i + 1}/${a + 1}`)]));
     case "narrators": return xml("urlset", runs(N.narrators, (n) => "/narrators/" + n));

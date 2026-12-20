@@ -72,18 +72,21 @@ const refRow = (C, m, q) => {
 };
 export const entryText = (s) => String(s).replace(/@QB@\s*/g, "﴿").replace(/\s*@QE@/g, "﴾").replace(/@\d+@|[%?<>|]|ms\d+|PageV\d+P\d+/g, " ").replace(/\s+/g, " ").replace(/ ([،؛.:])/g, "$1").trim();
 async function find(env, C, q) {
-  const words = bare(q).split(" ").filter(Boolean), out = { ...findWorks(C, q), verses: [], ayat: [], had: [], words: [], occ: [], tr: [], trn: 0 }; if (!words.length) return out;
-  if (words.length >= 3) { const v = await maybe(env, "/api/verify?text=" + encodeURIComponent(q.slice(0, 300))); for (const m of v?.matches ?? []) (m.kind === "quran" ? out.ayat : m.kind === "hadith" ? out.had : out.verses).push(m); }
-  else if (words.length === 1) { const d = await maybe(env, "/api/lookup?word=" + encodeURIComponent(q)); out.words = d?.entries ?? []; out.occ = d?.occurrences ?? []; }
-  if (words.join("").length > 2) { const s = await maybe(env, "/api/shelf?q=" + encodeURIComponent(q)); out.tr = s?.books ?? []; out.trn = s?.total ?? 0; }
-  return out;
+  const words = bare(q).split(" ").filter(Boolean), out = { ...findWorks(C, q), verses: [], ayat: [], had: [], words: [], occ: [], tr: [], trn: 0, hadn: 0, near: false }; if (!words.length) return out;
+  // each place is asked at the same time, so a search takes as long as the slowest of them
+  const ask = [];
+  if (words.length >= 2) ask.push(maybe(env, "/api/hadith?find=" + encodeURIComponent(bare(q).slice(0, 300))).then((h) => { out.had = h?.matches ?? []; out.hadn = h?.total ?? 0; out.near = out.had[0]?.label === "near"; }));
+  if (words.length >= 3) ask.push(maybe(env, "/api/verify?text=" + encodeURIComponent(q.slice(0, 300))).then((v) => { for (const m of v?.matches ?? []) if (m.kind !== "hadith") (m.kind === "quran" ? out.ayat : out.verses).push(m); }));
+  else if (words.length === 1) ask.push(maybe(env, "/api/lookup?word=" + encodeURIComponent(q)).then((d) => { out.words = d?.entries ?? []; out.occ = d?.occurrences ?? []; }));
+  if (words.join("").length > 2) ask.push(maybe(env, "/api/shelf?q=" + encodeURIComponent(q)).then((s) => { out.tr = s?.books ?? []; out.trn = s?.total ?? 0; }));
+  await Promise.all(ask); return out;
 }
 const NAME = { ayat: "الآيات", had: "الأحاديث", verses: "الأبيات", words: "المعاجم", occ: "في الشعر", books: "الكتب", authors: "المؤلفون", tr: "كتب تُترجم" }, LOOK = { words: "had", occ: "had", tr: "books" }, FEW = { books: 6, authors: 4, verses: 6, ayat: 3, had: 3, words: 4, occ: 6, tr: 4 };
 export async function search({ env, C, q }) {
   const s = String(q.q ?? "").trim().slice(0, 300), top = `${crumbs([["اقرأ", "/library"], ["البحث"]])}<header><h1>البحث</h1>${field("ql", { q: s })}</header>`;
   const P = { view: "search", path: url("/search", { q: s }), robots: "noindex,follow", title: s ? `بحث: ${s}` : "البحث", desc: "ابحث في القرآن والحديث والشعر والمعاجم وكتب التراث.", ttl: 3600, og: "website" };
   if (bare(s).length < 2) return { ...P, body: `<div class="pg-l">${top}${none("اكتب كلمة أو اسماً", "أو بيتاً لتعرف قائله، أو حديثاً لتعرف موضعه.")}</div>` };
-  const f = await find(env, C, s), len = { ayat: f.ayat.length, had: f.had.length, verses: f.verses.length, words: f.words.length, occ: f.occ.length, books: f.books.length, authors: f.authors.length, tr: f.trn };
+  const f = await find(env, C, s), len = { ayat: f.ayat.length, had: f.had.length && f.hadn, verses: f.verses.length, words: f.words.length, occ: f.occ.length, books: f.books.length, authors: f.authors.length, tr: f.trn };
   if (!Object.values(len).some(Boolean)) return { ...P, body: `<div class="pg-l">${top}${none(`لم نجد «${esc(s)}»`, "جرّب كلمة واحدة، أو اسم المؤلف وحده، أو ثلاث كلمات متتابعة من البيت.", '<a class="btn" href="/library">تصفّح الكتب</a>')}</div>` };
   const named = (f.books[0] && bare(f.books[0].title) === bare(s)) || f.authors.length, order = named ? ["authors", "books", "ayat", "had", "verses", "words", "occ", "tr"] : ["ayat", "had", "verses", "words", "occ", "books", "authors", "tr"];
   const draw = {
@@ -95,7 +98,7 @@ export async function search({ env, C, q }) {
   const on = len[q.tab] ? q.tab : "", tabs = [["", "الكل"], ...order.filter((k) => len[k]).map((k) => [k, NAME[k]])];
   const all = (k) => (k === "tr" ? "/translations?q=" + encodeURIComponent(s) : k === "books" ? url("/library", { q: s }) : url("/search", { q: s, tab: k }));
   return { ...P, body: `<div class="pg-l">${top}<nav class="tabs" aria-label="نوع النتيجة">${tabs.map((t) => `<a href="${esc(url("/search", { q: s, tab: t[0] }))}" data-keep${on === t[0] ? ' aria-current="page"' : ""}>${t[1]}${t[0] ? `<i>${N(len[t[0]])}</i>` : ""}</a>`).join("")}</nav>
-<div class="res">${(on ? [on] : order).filter((k) => len[k]).map((k) => `<section class="rs rs-${LOOK[k] ?? k}"><h2>${NAME[k]}</h2><div>${draw[k](on ? 60 : FEW[k]).join("")}</div>${on ? ((k === "tr" || k === "books") && len[k] > 24 ? more(all(k), `كل ${NAME[k]}، ${N(len[k])}`) : "") : len[k] > FEW[k] ? more(all(k), `كل ${NAME[k]}، ${N(len[k])}`) : ""}</section>`).join("")}</div></div>` };
+<div class="res">${(on ? [on] : order).filter((k) => len[k]).map((k) => `<section class="rs rs-${LOOK[k] ?? k}"><h2>${k === "had" && f.near ? "أحاديث قريبة من هذا اللفظ" : NAME[k]}</h2><div>${draw[k](on ? 60 : FEW[k]).join("")}</div>${on === "had" && len.had > f.had.length ? `<p class="nt">هذه أول ${num(f.had.length)}. اكتب كلمات أكثر من الحديث لتصل إليه.</p>` : ""}${on ? ((k === "tr" || k === "books") && len[k] > 24 ? more(all(k), `كل ${NAME[k]}، ${N(len[k])}`) : "") : len[k] > FEW[k] ? more(all(k), `كل ${NAME[k]}، ${N(len[k])}`) : ""}</section>`).join("")}</div></div>` };
 }
 /** What the field shows while you write: from the catalogue in memory, so it answers at once. */
 export function suggest({ C, q }) {
@@ -114,7 +117,7 @@ export function quranKind({ C, q }) {
 }
 export function hadithKind({ C }) {
   const T = C.extra.tabaqat, m = Math.max(...T), L = Object.keys(COL).map((c) => C.W.find((w) => w.kind === "hadith" && colOf(w) === c)).filter(Boolean);
-  return page("hadith", { desc: "كتب الحديث المعتمدة بنصها من طبعاتها: الكتب الستة والموطأ ومسند أحمد، وكل رواية بسندها ورواتها ومواضعها.", body: `${head("الحديث", "كل رواية بسندها ورواتها، وما يوافقها في الكتب الأخرى.")}<div class="hbs">${L.map((w) => `<a href="${href(w)}">${cover(w)}<b>${esc(COL[colOf(w)])}</b><i>${N(w.size)} رواية</i></a>`).join("")}</div>
+  return page("hadith", { desc: "كتب الحديث المعتمدة بنصها من طبعاتها: الكتب الستة والموطأ ومسند أحمد، وكل رواية بسندها ورواتها ومواضعها.", body: `${head("الحديث", "كل رواية بسندها ورواتها، وما يوافقها في الكتب الأخرى.")}<form class="wdf" action="/search"><input name="q" aria-label="كلمات من الحديث" autocomplete="off" placeholder="كلمات من الحديث، مثل: الدين النصيحة" required><input type="hidden" name="tab" value="had"><button class="btn">ابحث</button></form><div class="hbs">${L.map((w) => `<a href="${href(w)}">${cover(w)}<b>${esc(COL[colOf(w)])}</b><i>${N(w.size)} رواية</i></a>`).join("")}</div>
 <section class="sec"><h2>أشهر الأحاديث</h2><a class="one-h" href="${ACTS.href}"><span class="v">${ACTS.matn}</span><i>${ACTS.book}</i></a></section>
 <section class="sec"><h2>الرواة بحسب طبقاتهم</h2><p class="nt">${N(C.byId.get("bio/taqrib")?.size ?? 0)} راوياً في «تقريب التهذيب»، من الصحابة إلى شيوخ أصحاب الكتب.</p><div class="brs tb">${T.map((n, i) => `<span style="--h:${(n / m).toFixed(3)}"><u>${N(n)}</u><i></i><span>${num(i + 1)}</span></span>`).join("")}</div>${more("/narrators", "كل الرواة")}</section>
 <section class="sec vow"><p><b>لا يُكتب حديث ولا يُغيَّر</b>نصه من طبعته كما هو.</p><p><b>لا حكم من عندنا</b>لا تُعرض درجة إلا إذا نصّ عليها الكتاب نفسه.</p><p><b>من الكتب المعتمدة</b>الكتب الستة والموطأ ومسند أحمد.</p></section>` });

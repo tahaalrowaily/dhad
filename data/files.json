@@ -158,6 +158,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/081383a15daa-0256Bukhari.Sahih.JK000110.citation-tasks.json.gz"
   },
   {
+   "path": "data/citation/0256Kindi.FalsafaUla.WikisourceAr.citation-tasks.json",
+   "bytes": 121297,
+   "sha256": "97f6c2ddd753bf938dd64c934a56a2de118e9f47ed1e308030af1d81ce0d8430",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/97f6c2ddd753-0256Kindi.FalsafaUla.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0256Kindi.HilaLiDafcAhzan.WikisourceAr.citation-tasks.json",
+   "bytes": 47733,
+   "sha256": "88ce74f9fb1cdf50079da813beb2314d3a036cd35e72f779e5fb70c00b081de9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/88ce74f9fb1c-0256Kindi.HilaLiDafcAhzan.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0261Muslim.Sahih.JK000109.citation-tasks.json",
    "bytes": 4848187,
    "sha256": "add581735b5b0f6e428441fedce0b277dad983b66ba62a2fa62a3f202909377b",
@@ -266,6 +278,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3e2a7be7f690-0384IbnCimranMarzubani.Muwashshah.Shamela0009427.citation-tasks.json.gz"
   },
   {
+   "path": "data/citation/0388AbuWafaBuzjani.AcmalHandasa.WikisourceAr.citation-tasks.json",
+   "bytes": 49218,
+   "sha256": "692c92f9f0110e50c4cb7f590c1dea546a75c6a0a1c6baa348846c8b105876e4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/692c92f9f011-0388AbuWafaBuzjani.AcmalHandasa.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0392IbnCabdCazizJurjani.Wisata.JK010638.citation-tasks.json",
    "bytes": 798466,
    "sha256": "e62633cde9f5f8a40cd9c8e6d8ce3a0519797207fb383506682be8a603eb434e",
@@ -338,6 +356,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f531b1164834-0471CabdQahirJurjani.DalailIcjaz.Shamela0012055.citation-tasks.json.gz"
   },
   {
+   "path": "data/citation/0550CabdRahmanKhazini.MizanHikma.WikisourceAr.citation-tasks.json",
+   "bytes": 77679,
+   "sha256": "789c200dbeb8fbd050976e9612edbbc9a0aa75627cf0f992ad5d024acaa415c1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/789c200dbeb8-0550CabdRahmanKhazini.MizanHikma.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0626YaqutHamawi.MucjamBuldan.Shamela0023735.citation-tasks.json",
    "bytes": 11119960,
    "sha256": "f3e6d60ec12ca11c85fe7c0495c7a3ea7b8ff5457d209297934efef55da35a9e",
@@ -374,6 +398,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5cc5e7795d4e-0808IbnKhaldun.Tarikh.Shamela0012320.citation-tasks.json.gz"
   },
   {
+   "path": "data/citation/0832GhiyathDinKashi.MiftahHisab.WikisourceAr.citation-tasks.json",
+   "bytes": 597939,
+   "sha256": "222badb2597257564ad1a13d1c9c458d1d20a853fa31b9791e1076ca0ad008b8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/222badb25972-0832GhiyathDinKashi.MiftahHisab.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
    "path": "data/citation/0911Suyuti.MuzhirFiCulumLugha.Shamela0006936.citation-tasks.json",
    "bytes": 2092174,
    "sha256": "d1aa8a9dc32f3d4665be6a6b682144985e2bcb7599af3a654463c6e78753dc4d",
@@ -386,6 +416,30 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/38093b5fcbce-0911Suyuti.SharhShawahidMughni.Sham19Y0017724.citation-tasks.json.gz"
   },
   {
+   "path": "data/citation/0912SibtMaridini.LumcaMaridiniyya.WikisourceAr.citation-tasks.json",
+   "bytes": 37692,
+   "sha256": "00ec3b0ad9b5040c32947ce1ceb2f25ff76611c14fb27aaae969dca52f77d821",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/00ec3b0ad9b5-0912SibtMaridini.LumcaMaridiniyya.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0912SibtMaridini.RaqaiqHaqaiq.WikisourceAr.citation-tasks.json",
+   "bytes": 138063,
+   "sha256": "ebb3122e69c4cd05195c15a6ada9992b73c94de0227ecdbcbe15552926fdb10d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ebb3122e69c4-0912SibtMaridini.RaqaiqHaqaiq.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/0912SibtMaridini.SharhLamiyya.WikisourceAr.citation-tasks.json",
+   "bytes": 118228,
+   "sha256": "cca0788ad43fd9f1abe62b01cbb962dd8b2789190a26587342bdb288a497614a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cca0788ad43f-0912SibtMaridini.SharhLamiyya.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1031BahaDinCamili.KhulasatHisab.WikisourceAr.citation-tasks.json",
+   "bytes": 79981,
+   "sha256": "03c0fa81dac2c03500489aa9b1d9a90555d290d24568a85a2244885d1e2b1b3d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/03c0fa81dac2-1031BahaDinCamili.KhulasatHisab.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
    "path": "data/citation/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732.citation-tasks.json",
    "bytes": 10764289,
    "sha256": "d846bf79f0bbef0f87e52ccfc8fd426b162aa328aa402e349cff5b43c5f2f67d",
@@ -396,6 +450,1122 @@
    "bytes": 6522905,
    "sha256": "4c84f933032cae385450b4bff23abb9ce3bf4a1c5a3ed2a106b551d2acb153b9",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4c84f933032c-1093CabdQadirBaghdadi.SharhAbyatMughni.Sham19Y0150966.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1143CabdGhaniNabulusi.CalamMilaha.WikisourceAr.citation-tasks.json",
+   "bytes": 465944,
+   "sha256": "adb3492397978d00d804b7dd1554893052b622989f6b1554c796180490f955e7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/adb349239797-1143CabdGhaniNabulusi.CalamMilaha.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1190MuhammadWarghi.Maqamat.WikisourceAr.citation-tasks.json",
+   "bytes": 103170,
+   "sha256": "275dd8d262c1b6e0144d6a1a7beba1a4d92956db750230b9dd1e4756dddbaf4b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/275dd8d262c1-1190MuhammadWarghi.Maqamat.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1265JaymsMuryir.HajjiBaba.WikisourceAr.citation-tasks.json",
+   "bytes": 543849,
+   "sha256": "bc897e27b3741bd9440953e06e2708840c0658008a8170fe4f2afb79aef56024",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bc897e27b374-1265JaymsMuryir.HajjiBaba.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1313VanDyck.UsulHandasiyya.WikisourceAr.citation-tasks.json",
+   "bytes": 136726,
+   "sha256": "0c129f044e35e8247bb8a14601dfd931bc4dedcfd33146ec19e482dd471d27ba",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0c129f044e35-1313VanDyck.UsulHandasiyya.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1328CaliCizzat.NukhbaCizziyya.WikisourceAr.citation-tasks.json",
+   "bytes": 30228,
+   "sha256": "d1dec7634735e48c9eef45353b247dfe5de9405319dfe3846851e7a4d8492e6b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d1dec7634735-1328CaliCizzat.NukhbaCizziyya.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1332JurjiZaydan.LughaKainHayy.WikisourceAr.citation-tasks.json",
+   "bytes": 178045,
+   "sha256": "eec5ba180e2e37a3701cd913226e539b0859f75d663eb5ef1f4263324bd69604",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/eec5ba180e2e-1332JurjiZaydan.LughaKainHayy.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1338MuhammadTawfiqSidqi.MaqalatManar.WikisourceAr.citation-tasks.json",
+   "bytes": 726074,
+   "sha256": "135a719325fe9f20d99b1ec1179e238293b742bfe4b938aad80bf02df3fe2514",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/135a719325fe-1338MuhammadTawfiqSidqi.MaqalatManar.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1343MustafaLutfiManfaluti.Nazarat.WikisourceAr.citation-tasks.json",
+   "bytes": 950142,
+   "sha256": "2f3e2dfb91a262a2fe4844c846c23ed9cc22bd21383c2bd25b634182aab24d35",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2f3e2dfb91a2-1343MustafaLutfiManfaluti.Nazarat.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1349JibranKhalilJibran.AjnihaMutakassira.WikisourceAr.citation-tasks.json",
+   "bytes": 170269,
+   "sha256": "6ffbe49cc3a370584e722e5e225e04e0dd47fc3b63a80aa821055418998e7794",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6ffbe49cc3a3-1349JibranKhalilJibran.AjnihaMutakassira.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1354MuhammadRashidRida.MaqalatManar.WikisourceAr.citation-tasks.json",
+   "bytes": 1402923,
+   "sha256": "f41bd6bbbc8ed9f30c3c5a3495933739d4b62c09d08841c13c04e2b12e5e6176",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f41bd6bbbc8e-1354MuhammadRashidRida.MaqalatManar.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1358FiliksFaris.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 301850,
+   "sha256": "350e2ee1237f80bb7f23ae6d9bcb28e56beca8e642058686558b9f0da69f8686",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/350e2ee1237f-1358FiliksFaris.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1359FakhriAbuSucud.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 1181701,
+   "sha256": "ec027ae892e658c6704d1a8d723b2cec93ff2eebd7d69d8d84bf9bd8eef37883",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ec027ae892e6-1359FakhriAbuSucud.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1362CabdCazizBishri.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 332792,
+   "sha256": "e3a3918f87fca5bc6760b935e4b9d6eab5f28d428896edbd668e10f486899e31",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e3a3918f87fc-1362CabdCazizBishri.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1364MacrufRusafi.HayatMutanabbi.WikisourceAr.citation-tasks.json",
+   "bytes": 82391,
+   "sha256": "786232723e880065ee9ff7991f11fe9d471ddaaf3b762ed354d12931b0e3973f",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/786232723e88-1364MacrufRusafi.HayatMutanabbi.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1364MuhammadRamzi.QamusJughrafi.WikisourceAr.citation-tasks.json",
+   "bytes": 1272428,
+   "sha256": "3d005c0c63155e0b176e8c9e8a4dea3d6a417050981ea53e399293403a50d0ed",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3d005c0c6315-1364MuhammadRamzi.QamusJughrafi.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1365AhmadCisa.Bimaristanat.WikisourceAr.citation-tasks.json",
+   "bytes": 381314,
+   "sha256": "617fca1abdbd0642f51502df1f9d2fe470a07f90ca40a35d2b49a20523789745",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/617fca1abdbd-1365AhmadCisa.Bimaristanat.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1366MustafaCabdRaziq.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 20684,
+   "sha256": "40d80b56541a304f50afc618c90ec910b8627d428602897eb008950e0feb2473",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/40d80b56541a-1366MustafaCabdRaziq.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1366ShakibArslan.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 12080,
+   "sha256": "8e7842293debd1a63ef4445313a106e2388c92dc52552cb799571745cbe2629c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8e7842293deb-1366ShakibArslan.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1367MuhammadIscafNashashibi.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 1285674,
+   "sha256": "f7996350a0323503f8492b4ce897cec66cf0dc7818a910f27a1578639c68537a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f7996350a032-1367MuhammadIscafNashashibi.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1368CaliMahmudTaha.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 177188,
+   "sha256": "cfdd692146b4f46189309e2c080570869c951421bacfa633544766c521d9cc37",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cfdd692146b4-1368CaliMahmudTaha.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1368IbrahimCabdQadirMazini.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 1773917,
+   "sha256": "607c17f5e4ffc26882843fe0695251e6a2c30a118863c2159ee8cc926fd69f0b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/607c17f5e4ff-1368IbrahimCabdQadirMazini.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1368KhalilMutran.TajirBunduqiyya.WikisourceAr.citation-tasks.json",
+   "bytes": 175610,
+   "sha256": "138f4e4bdc67787c8d35a18b104a7bbf64f83b52ec51152f34921a8e8de54b02",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/138f4e4bdc67-1368KhalilMutran.TajirBunduqiyya.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1371ZakiMubarak.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 5358120,
+   "sha256": "cce5dc5827267302e5416c02da0a111d2ca9a8683d9ddec55b0429ba2ea853cd",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cce5dc582726-1371ZakiMubarak.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1372IbrahimNaji.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 149599,
+   "sha256": "8d6187b168e22bb3253326f316b261e7850d54da21f808144346220790b38b26",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8d6187b168e2-1372IbrahimNaji.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1372MuhammadKurdCali.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 145540,
+   "sha256": "9fb8d48055471741ef816937566e459ef24119972edb6123f6be642c89f5d18c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9fb8d4805547-1372MuhammadKurdCali.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1372MuhammadLutfiJumca.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 38744,
+   "sha256": "deb8ca6285c21f7732bb9d8ebdb16c875eccc2a2a89bfcc7b737cedc82b3435a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/deb8ca6285c2-1372MuhammadLutfiJumca.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1373AhmadAmin.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 1089835,
+   "sha256": "8939e2d664002ccd9a0202545025976d029e173a5b13a6f662567f8f52cb1b9c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8939e2d66400-1373AhmadAmin.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/1373MuhammadFaridWajdi.MaqalatRisala.WikisourceAr.citation-tasks.json",
+   "bytes": 123462,
+   "sha256": "2698df642a4a5a82a968ffa5bf423d05fb4f64ce6ed9f9dc55929e94f03de12d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2698df642a4a-1373MuhammadFaridWajdi.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsAnonymous.ZirSalim.WikisourceAr.citation-tasks.json",
+   "bytes": 424883,
+   "sha256": "6ca7d8b7196709500fc52c66bb7e4b4959f8916bbdae672afa45f0f2697364af",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6ca7d8b71967-WsAnonymous.ZirSalim.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad001.WikisourceAr.citation-tasks.json",
+   "bytes": 130302,
+   "sha256": "14234e271c1a2530aad62f175443dc7c26cfcd35cac5cacc8cc6c018cd47118c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/14234e271c1a-WsBayanBarquqi.Adad001.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad002.WikisourceAr.citation-tasks.json",
+   "bytes": 312567,
+   "sha256": "fee0a32aa6029da63f0a98d600c51ff5bdffdaebe12b4d22f428977699dce0a7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fee0a32aa602-WsBayanBarquqi.Adad002.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad003.WikisourceAr.citation-tasks.json",
+   "bytes": 127136,
+   "sha256": "fb1f62716c9bc71bdaaf5110fd196d7322b450925bd95ab3d7186cbc3e546571",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fb1f62716c9b-WsBayanBarquqi.Adad003.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad004.WikisourceAr.citation-tasks.json",
+   "bytes": 350356,
+   "sha256": "db81c8f0795f83a62801df3b5d3539b713493a11f4e0f9269e43686149f9b32f",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/db81c8f0795f-WsBayanBarquqi.Adad004.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad005.WikisourceAr.citation-tasks.json",
+   "bytes": 145459,
+   "sha256": "28a0f055c3271cadf9ae50339b9210bcc5f5ada8c1f8b8ec522be30610f2c9a0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/28a0f055c327-WsBayanBarquqi.Adad005.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad006.WikisourceAr.citation-tasks.json",
+   "bytes": 146526,
+   "sha256": "67cd347469e594dee6dca2299add7eab1e63b82559cfd0acd2a8912a7f0a242c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/67cd347469e5-WsBayanBarquqi.Adad006.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad007.WikisourceAr.citation-tasks.json",
+   "bytes": 110229,
+   "sha256": "2a8ed277401a737aee55d01bae53b0c09ca19cd9e92a5f93ef627a718069cad9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2a8ed277401a-WsBayanBarquqi.Adad007.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad008.WikisourceAr.citation-tasks.json",
+   "bytes": 258123,
+   "sha256": "2940215bfbef69839e971b1893e919eca0d5a2e31da45e407df481f366fc5802",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2940215bfbef-WsBayanBarquqi.Adad008.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad009.WikisourceAr.citation-tasks.json",
+   "bytes": 115205,
+   "sha256": "de262db3ecf1a90fa4d16e4e69ab4dfcf0825f365ffcb2d786802530c2678084",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/de262db3ecf1-WsBayanBarquqi.Adad009.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad010.WikisourceAr.citation-tasks.json",
+   "bytes": 263169,
+   "sha256": "a45775e98b57d0e368c4385988e636102bd5060cbf7190a82978e3c9f38a2faf",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a45775e98b57-WsBayanBarquqi.Adad010.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad011.WikisourceAr.citation-tasks.json",
+   "bytes": 122517,
+   "sha256": "2b5835c39396627fb72220dc33d62079b72ae10f3c6624194b95f835d24c136f",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2b5835c39396-WsBayanBarquqi.Adad011.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad012.WikisourceAr.citation-tasks.json",
+   "bytes": 411616,
+   "sha256": "249e8bfcfbe0fe6cedef725d8cf179cd7eed54a3908c8c75bca41616f60c5d4d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/249e8bfcfbe0-WsBayanBarquqi.Adad012.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad013.WikisourceAr.citation-tasks.json",
+   "bytes": 396607,
+   "sha256": "dc6ffc1121956b67b438816cf0fe0e739a27665406b7f522d8ef2bceaa631233",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/dc6ffc112195-WsBayanBarquqi.Adad013.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad014.WikisourceAr.citation-tasks.json",
+   "bytes": 256933,
+   "sha256": "9712acdfb207e83629c9430b8e16520e6771cee739a562e0c85272716ddc0b77",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9712acdfb207-WsBayanBarquqi.Adad014.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad016.WikisourceAr.citation-tasks.json",
+   "bytes": 280457,
+   "sha256": "b2614d2b1224974cb4aada530f5b71dd00769139d72602ee38523abbbd23ff29",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b2614d2b1224-WsBayanBarquqi.Adad016.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad017.WikisourceAr.citation-tasks.json",
+   "bytes": 135502,
+   "sha256": "1f9c1101dcdd7afa64ca538813ee8288e992f34fc516c5c9611fd529f0035fbe",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1f9c1101dcdd-WsBayanBarquqi.Adad017.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad018.WikisourceAr.citation-tasks.json",
+   "bytes": 191389,
+   "sha256": "2d6b3ad838a1d5f967bae60e4043257471bb721a2cc1ab719038859cd6e686f4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2d6b3ad838a1-WsBayanBarquqi.Adad018.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad019.WikisourceAr.citation-tasks.json",
+   "bytes": 187269,
+   "sha256": "c3090b204415d5182b8d69cf37e87f2eb2d301f5e17f0039cab59eda6617d953",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c3090b204415-WsBayanBarquqi.Adad019.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad020.WikisourceAr.citation-tasks.json",
+   "bytes": 188946,
+   "sha256": "09f2e427d4bf5048f2865421bd10526175497fc15b4317f6c35fa357c5b0869a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/09f2e427d4bf-WsBayanBarquqi.Adad020.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad021.WikisourceAr.citation-tasks.json",
+   "bytes": 91679,
+   "sha256": "e4c6f13a212664324b0b110a253345eece0984430e8e211cc16ed42b6a3068f6",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e4c6f13a2126-WsBayanBarquqi.Adad021.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad022.WikisourceAr.citation-tasks.json",
+   "bytes": 126453,
+   "sha256": "d0a56f90c4d12aa1b3fa725a14e5f666838717b794a2c81d52c63f4f18a6da27",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d0a56f90c4d1-WsBayanBarquqi.Adad022.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad023.WikisourceAr.citation-tasks.json",
+   "bytes": 66290,
+   "sha256": "571a3b1bbcc0b22b3138a0bb3054f5fcaeac18553e38cf1a2ed1b8cedbf8271e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/571a3b1bbcc0-WsBayanBarquqi.Adad023.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad024.WikisourceAr.citation-tasks.json",
+   "bytes": 109182,
+   "sha256": "8b1b4d14aa3841170474bf8fdb04bbb7896837a9912e479e382027e1062536d4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8b1b4d14aa38-WsBayanBarquqi.Adad024.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad025.WikisourceAr.citation-tasks.json",
+   "bytes": 69346,
+   "sha256": "d0eac25163b80d978a0ed4fbc50fd3e7645a9bbffd74c3a4fd86819cbec77f62",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d0eac25163b8-WsBayanBarquqi.Adad025.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad026.WikisourceAr.citation-tasks.json",
+   "bytes": 78201,
+   "sha256": "23839ab6f9fa30441f80a329a0249ae9bc5d9f964b37a067e6a47aba170dab3d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/23839ab6f9fa-WsBayanBarquqi.Adad026.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad027.WikisourceAr.citation-tasks.json",
+   "bytes": 92062,
+   "sha256": "bb40bbf5afd47b6c384926acaf0b6e05369c1efff046d5b3fad54c3e881df252",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bb40bbf5afd4-WsBayanBarquqi.Adad027.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad028.WikisourceAr.citation-tasks.json",
+   "bytes": 231033,
+   "sha256": "4ba6f24aef44dba766e9f202638ef517ce151ce871a0b099d0be8610fc0d2392",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4ba6f24aef44-WsBayanBarquqi.Adad028.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad029.WikisourceAr.citation-tasks.json",
+   "bytes": 183451,
+   "sha256": "eaf9c7b9aee88f46f7f7ded51cd924251a7e4c5574e75f5f2ca7eb08a46d2e4c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/eaf9c7b9aee8-WsBayanBarquqi.Adad029.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad030.WikisourceAr.citation-tasks.json",
+   "bytes": 71117,
+   "sha256": "a5d514db522d73f2e16322efe2672ab863a6c7f580de95f4973ce5444c0c9007",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a5d514db522d-WsBayanBarquqi.Adad030.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad031.WikisourceAr.citation-tasks.json",
+   "bytes": 65835,
+   "sha256": "e917c4d275b5d3365613d8eb08a0d260c95c139741a307f87eb9c11f7fa550b4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e917c4d275b5-WsBayanBarquqi.Adad031.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad032.WikisourceAr.citation-tasks.json",
+   "bytes": 64387,
+   "sha256": "2e8589f5ab35dd608965843a6f5288c915e1fcb46b6e99912c9b3558ae2f44a4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2e8589f5ab35-WsBayanBarquqi.Adad032.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad033.WikisourceAr.citation-tasks.json",
+   "bytes": 66580,
+   "sha256": "05770a9da03add2f324b71f72b378be74cbb017833c431d3f2b6de2ec7354e42",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/05770a9da03a-WsBayanBarquqi.Adad033.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad034.WikisourceAr.citation-tasks.json",
+   "bytes": 70530,
+   "sha256": "3e37c41084056de5fd16e4c8fd71f19860d617b83537f73726816d6cf7521740",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3e37c4108405-WsBayanBarquqi.Adad034.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad035.WikisourceAr.citation-tasks.json",
+   "bytes": 118004,
+   "sha256": "f274178eed89080d1630f1a4e8a93d1fddc17522834fb9699bed6cf649a554c8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f274178eed89-WsBayanBarquqi.Adad035.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad036.WikisourceAr.citation-tasks.json",
+   "bytes": 422557,
+   "sha256": "1311b4575f850f73ac39336b46b7cb8625bd82a81c9102be0f566a5e2c2db524",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1311b4575f85-WsBayanBarquqi.Adad036.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad037.WikisourceAr.citation-tasks.json",
+   "bytes": 111315,
+   "sha256": "c6d1661fe530deda324e755365d59cf34303a23ba334c99cd649ff0a30f3bc73",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c6d1661fe530-WsBayanBarquqi.Adad037.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad038.WikisourceAr.citation-tasks.json",
+   "bytes": 96629,
+   "sha256": "0bba43b51a8a85856911ad8026a3ecc0cb77e8ed08d96b2f95096fc32ea65943",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0bba43b51a8a-WsBayanBarquqi.Adad038.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad039.WikisourceAr.citation-tasks.json",
+   "bytes": 95787,
+   "sha256": "131ba18081fb7d7f3dd7f40781086d54ce95a708c2b92ca0d1f785ff11b629d1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/131ba18081fb-WsBayanBarquqi.Adad039.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad040.WikisourceAr.citation-tasks.json",
+   "bytes": 96369,
+   "sha256": "923b9ae53896194d4450a7d5e6a3cbdcb2b94dcd163c5414d62650637424d0d0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/923b9ae53896-WsBayanBarquqi.Adad040.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad041.WikisourceAr.citation-tasks.json",
+   "bytes": 156567,
+   "sha256": "cedb5067ac1769da47d869abdc96352b7ef6757bf4abe2968fc4ecc87c23cf66",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cedb5067ac17-WsBayanBarquqi.Adad041.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad042.WikisourceAr.citation-tasks.json",
+   "bytes": 87407,
+   "sha256": "370c7a288ef59c9efc9d0e4dd35dce4dee722b04b56fbda53177345a97b34233",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/370c7a288ef5-WsBayanBarquqi.Adad042.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad043.WikisourceAr.citation-tasks.json",
+   "bytes": 114131,
+   "sha256": "a8f95fd35c0bb482994baffbfc13ba8ba5dc2b434701504d39e32d0ef3a04cc9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a8f95fd35c0b-WsBayanBarquqi.Adad043.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad044.WikisourceAr.citation-tasks.json",
+   "bytes": 214000,
+   "sha256": "fdc391fd222a76e3019f0933582d8fa047d6e8e5492d014ebe6f97e599bb2b89",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fdc391fd222a-WsBayanBarquqi.Adad044.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad045.WikisourceAr.citation-tasks.json",
+   "bytes": 152734,
+   "sha256": "f6434f94c60bbdd7b0a236392229ea0a0658161b254e79fa4fb824639d4d81bf",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f6434f94c60b-WsBayanBarquqi.Adad045.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad046.WikisourceAr.citation-tasks.json",
+   "bytes": 166922,
+   "sha256": "01d9589054bbb1aca0517d4775f67fcc3c881a4a7cb388420a17d7aab9d01509",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/01d9589054bb-WsBayanBarquqi.Adad046.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad047.WikisourceAr.citation-tasks.json",
+   "bytes": 165097,
+   "sha256": "4081931bbf565c1a829f7f5b5fe3c98b07fa219e19126464b59eaf04b77ec9a2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4081931bbf56-WsBayanBarquqi.Adad047.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad048.WikisourceAr.citation-tasks.json",
+   "bytes": 192621,
+   "sha256": "021606330f7b9748611c4caa01e2202e56bd885e522783cc131618c9c22d46a5",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/021606330f7b-WsBayanBarquqi.Adad048.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad049.WikisourceAr.citation-tasks.json",
+   "bytes": 247030,
+   "sha256": "447a1d7de223221482ee87cbb0f17f531e74cb4bc254e88233c69dc1a8f9a841",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/447a1d7de223-WsBayanBarquqi.Adad049.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad050.WikisourceAr.citation-tasks.json",
+   "bytes": 279444,
+   "sha256": "947e6b0f0a5c19170a6b4b7eaf48ed8e099db235e9f855ffadd971a7ecceaebe",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/947e6b0f0a5c-WsBayanBarquqi.Adad050.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad051.WikisourceAr.citation-tasks.json",
+   "bytes": 196764,
+   "sha256": "0094b971c58bf05e033f76af5999b9e4ad5180d21010b7292145db82dec93bce",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0094b971c58b-WsBayanBarquqi.Adad051.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad052.WikisourceAr.citation-tasks.json",
+   "bytes": 139460,
+   "sha256": "732f1b82d1ccb66b9ee48880c9e2d6af43b7e76e71e12275bb67e68499e3eec4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/732f1b82d1cc-WsBayanBarquqi.Adad052.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad053.WikisourceAr.citation-tasks.json",
+   "bytes": 142882,
+   "sha256": "01fe5e35933e519deb73f19a42faf2c99a65bef195f5ad2c6ba5ea7228a62f00",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/01fe5e35933e-WsBayanBarquqi.Adad053.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad054.WikisourceAr.citation-tasks.json",
+   "bytes": 133167,
+   "sha256": "eda92794a7ed8a84ec6f1da44074d3927f3af9e7e0d53a5a02aa2c1365cccd85",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/eda92794a7ed-WsBayanBarquqi.Adad054.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad055.WikisourceAr.citation-tasks.json",
+   "bytes": 123353,
+   "sha256": "cc5ab1e9171e2fcc9af1c90a9c101e7237c48b17b1d6b30b5d971bcb3d52c25d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cc5ab1e9171e-WsBayanBarquqi.Adad055.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad056.WikisourceAr.citation-tasks.json",
+   "bytes": 251367,
+   "sha256": "6a97d4fe298f32a3c3e102e8b81604921de72f610cfc4cd9e223766bbd3785e9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6a97d4fe298f-WsBayanBarquqi.Adad056.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad057.WikisourceAr.citation-tasks.json",
+   "bytes": 88341,
+   "sha256": "247546cb82a5e77415ad6484a50d353cb60614ecf7051c993f838bc05f16ed18",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/247546cb82a5-WsBayanBarquqi.Adad057.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad058.WikisourceAr.citation-tasks.json",
+   "bytes": 172928,
+   "sha256": "44f00a82cecc48c3d1ef3d1e1ef31ce4d1855fd821dbdb6a89e248755f58cdc9",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/44f00a82cecc-WsBayanBarquqi.Adad058.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad059.WikisourceAr.citation-tasks.json",
+   "bytes": 362744,
+   "sha256": "0e2e50efc6c595f4477d247cb89f285ab68f3875e929d1985476e0ff0a71e8e7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0e2e50efc6c5-WsBayanBarquqi.Adad059.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad060.WikisourceAr.citation-tasks.json",
+   "bytes": 103066,
+   "sha256": "37454957cef3102e7f9677161d7c6012f742adf8022dd579ff6e1b13b3769591",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/37454957cef3-WsBayanBarquqi.Adad060.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad061.WikisourceAr.citation-tasks.json",
+   "bytes": 147511,
+   "sha256": "6690c007835d26ed1a0977d72c81e6018a9454e811a3488212c0b0029aa90f20",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6690c007835d-WsBayanBarquqi.Adad061.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsBayanBarquqi.Adad062.WikisourceAr.citation-tasks.json",
+   "bytes": 141683,
+   "sha256": "805a35e598ea761983e6a840c2fa778995dd5b825add784a3cc63ab2ca87d42e",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/805a35e598ea-WsBayanBarquqi.Adad062.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad001.WikisourceAr.citation-tasks.json",
+   "bytes": 123970,
+   "sha256": "56845be558b59f4d46c36b0a6753fe50977ec8e7980dcfc6af500b6d58cf4b27",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/56845be558b5-WsMuqtabas.Adad001.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad002.WikisourceAr.citation-tasks.json",
+   "bytes": 130743,
+   "sha256": "2b6ace0e3fcbd9a391e1aebd0256ba3cb5ab7716b8276bcc944a67febff51737",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2b6ace0e3fcb-WsMuqtabas.Adad002.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad003.WikisourceAr.citation-tasks.json",
+   "bytes": 134004,
+   "sha256": "a270737043cbd098836cacbae2db60cadb7b01070cbaf852ab4162e4a41e1e7d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a270737043cb-WsMuqtabas.Adad003.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad004.WikisourceAr.citation-tasks.json",
+   "bytes": 116291,
+   "sha256": "710385ba3d3a7a7c7e67d8221f7a0863235840b06afdade26794f123cc45ddc4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/710385ba3d3a-WsMuqtabas.Adad004.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad005.WikisourceAr.citation-tasks.json",
+   "bytes": 114220,
+   "sha256": "3eb133eccf701470d547c47328bb11f25cb5d9fb9afdf3dff879ccc4438ed67b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3eb133eccf70-WsMuqtabas.Adad005.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad006.WikisourceAr.citation-tasks.json",
+   "bytes": 114634,
+   "sha256": "718dfb26282b2d907bd1fb1374e21b2b20573b01cea1d8fac771641246d26943",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/718dfb26282b-WsMuqtabas.Adad006.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad007.WikisourceAr.citation-tasks.json",
+   "bytes": 170055,
+   "sha256": "e2f6bfd64b947502defcfb5f2e93ae5b285f02df1b3b19c276a52b8d0971792a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e2f6bfd64b94-WsMuqtabas.Adad007.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad008.WikisourceAr.citation-tasks.json",
+   "bytes": 171542,
+   "sha256": "4585199a6728816d24206f1307c73c961a3a101f0873fe1f41dab4c335c5ce09",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4585199a6728-WsMuqtabas.Adad008.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad009.WikisourceAr.citation-tasks.json",
+   "bytes": 200698,
+   "sha256": "b41155f14cae26f43b9b3686227b4d2ddd76d8de76d5d0ecd3aa89a2445ec323",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b41155f14cae-WsMuqtabas.Adad009.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad010.WikisourceAr.citation-tasks.json",
+   "bytes": 208859,
+   "sha256": "6231c0aaf6eddbb6250a1a98af58a226fc6dfca4e157fa0eb0d929e565e55efb",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6231c0aaf6ed-WsMuqtabas.Adad010.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad011.WikisourceAr.citation-tasks.json",
+   "bytes": 169803,
+   "sha256": "f359204956f52da85b53d1ffd6c3802c8c91b8d46ff59ccb37d718ee3fd23460",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f359204956f5-WsMuqtabas.Adad011.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad012.WikisourceAr.citation-tasks.json",
+   "bytes": 180194,
+   "sha256": "09049f34c89c8e1f31e76ac6ca79617c81f52bbab6b430ea9e46419023dcd3e8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/09049f34c89c-WsMuqtabas.Adad012.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad013.WikisourceAr.citation-tasks.json",
+   "bytes": 131329,
+   "sha256": "0fa87754910726354bbbd3f90ab4b6c4bc1184cf4505626b664e042f730b8db2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0fa877549107-WsMuqtabas.Adad013.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad014.WikisourceAr.citation-tasks.json",
+   "bytes": 153281,
+   "sha256": "7c499b88b9100ca1a7a254f160658f5fb3e66f97d62bae47bca57b026f180c1c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7c499b88b910-WsMuqtabas.Adad014.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad015.WikisourceAr.citation-tasks.json",
+   "bytes": 187126,
+   "sha256": "9e2bb0b384b159734280e10d91da12874acf46a198e09bda22cb83127015ff5b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9e2bb0b384b1-WsMuqtabas.Adad015.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad016.WikisourceAr.citation-tasks.json",
+   "bytes": 212244,
+   "sha256": "85fb722e6c4f9c5a349f6d5cf8bad06fb27032371438a1c4e13e00e6f5b5d4d6",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/85fb722e6c4f-WsMuqtabas.Adad016.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad017.WikisourceAr.citation-tasks.json",
+   "bytes": 168478,
+   "sha256": "be982a2d517aa45fd0f050f1cac77cb7af7b86dbd341d1a90d491d532f1d5007",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/be982a2d517a-WsMuqtabas.Adad017.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad018.WikisourceAr.citation-tasks.json",
+   "bytes": 166008,
+   "sha256": "5a8eb332c4866c9e2bc78cdc5b0e86bb29d2af7228d16e405069b0b15193eb3a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5a8eb332c486-WsMuqtabas.Adad018.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad019.WikisourceAr.citation-tasks.json",
+   "bytes": 160807,
+   "sha256": "034ca51127d31b1a493f486f528bb6cdc7990462ad88bac18c913874a741b77c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/034ca51127d3-WsMuqtabas.Adad019.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad020.WikisourceAr.citation-tasks.json",
+   "bytes": 167847,
+   "sha256": "c91261abaa6d8aad69723bf7b7911b2f48686a50b2aabd63bb035aa929e62c54",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c91261abaa6d-WsMuqtabas.Adad020.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad021.WikisourceAr.citation-tasks.json",
+   "bytes": 187852,
+   "sha256": "f3266a780ea141bf9f3369e40bfeff608b4c7a58360bedd03cb37c39dd95ae78",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f3266a780ea1-WsMuqtabas.Adad021.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad022.WikisourceAr.citation-tasks.json",
+   "bytes": 198153,
+   "sha256": "ff51ef1ea63220acebd586ab861bc084c77e89c3a04d8aa0a2d78feb15b1fc1b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ff51ef1ea632-WsMuqtabas.Adad022.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad023.WikisourceAr.citation-tasks.json",
+   "bytes": 187177,
+   "sha256": "601568431d7c55566a88873fe41bc2418a6e4b7aeeff559f6ffb55c811555f80",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/601568431d7c-WsMuqtabas.Adad023.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad024.WikisourceAr.citation-tasks.json",
+   "bytes": 199597,
+   "sha256": "1c3291fc7271853d7a08f7a2459b941118187689e94b7dd2ca87a774b164e070",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1c3291fc7271-WsMuqtabas.Adad024.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad025.WikisourceAr.citation-tasks.json",
+   "bytes": 266533,
+   "sha256": "43093756b3c07f9409a32775698daf510739a444f63afb5de76429b8291f00ea",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/43093756b3c0-WsMuqtabas.Adad025.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad026.WikisourceAr.citation-tasks.json",
+   "bytes": 292817,
+   "sha256": "d4bf401e44aa8c3a8e6c8fcb7c603d8b1ba109678ceb8dd1d401f5eeeee6844d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d4bf401e44aa-WsMuqtabas.Adad026.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad027.WikisourceAr.citation-tasks.json",
+   "bytes": 221811,
+   "sha256": "b02c763f4b2b90f9e4241e374e71e9df2fb7baf3176bb890b5ef780de60053d5",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b02c763f4b2b-WsMuqtabas.Adad027.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad028.WikisourceAr.citation-tasks.json",
+   "bytes": 253667,
+   "sha256": "0316b1c5c2d3c158c94fe323953ebff7254daa38127eb339114104183b7f9a72",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0316b1c5c2d3-WsMuqtabas.Adad028.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad029.WikisourceAr.citation-tasks.json",
+   "bytes": 207368,
+   "sha256": "ac662404744431e03b932e256194e1e4b3afa51cdc07cb1e6aad4fe09d756334",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ac6624047444-WsMuqtabas.Adad029.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad030.WikisourceAr.citation-tasks.json",
+   "bytes": 168701,
+   "sha256": "d521188cd639539a48e4101716ec201b9be4ab07c32cbdf019334cb0ef6a3880",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d521188cd639-WsMuqtabas.Adad030.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad031.WikisourceAr.citation-tasks.json",
+   "bytes": 213740,
+   "sha256": "bbb169372d6da5a7ec34c70e83d8a6e7a74d62a257d7a4ce3a978da332447cb4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bbb169372d6d-WsMuqtabas.Adad031.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad032.WikisourceAr.citation-tasks.json",
+   "bytes": 202486,
+   "sha256": "e049c64de4828e60c1eb110e5654c2b63fba376a68b4ce8771b8b07d7d025ce4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e049c64de482-WsMuqtabas.Adad032.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad033.WikisourceAr.citation-tasks.json",
+   "bytes": 226933,
+   "sha256": "9bcfdd03d461665a6a87b618409043d71ca9479f189f95da753c6b863d97d0da",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9bcfdd03d461-WsMuqtabas.Adad033.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad034.WikisourceAr.citation-tasks.json",
+   "bytes": 241131,
+   "sha256": "cac7ad90d7287a6afe6ec54912da7d66d011f6c8a42a299cfc2964736547a5d1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cac7ad90d728-WsMuqtabas.Adad034.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad035.WikisourceAr.citation-tasks.json",
+   "bytes": 262326,
+   "sha256": "be556a4eac75766067be9ebdd89765aa8e176395958ab25c820c498daad1abed",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/be556a4eac75-WsMuqtabas.Adad035.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad036.WikisourceAr.citation-tasks.json",
+   "bytes": 173415,
+   "sha256": "29bc58ac076f5a981f5403d2788298ad6486136cd9b7c16ff3dbc526e8f000a0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/29bc58ac076f-WsMuqtabas.Adad036.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad037.WikisourceAr.citation-tasks.json",
+   "bytes": 202111,
+   "sha256": "3d77a8feba64a473b8ae979e66086d81369464d534b136688d1d5bc11239b6db",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3d77a8feba64-WsMuqtabas.Adad037.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad038.WikisourceAr.citation-tasks.json",
+   "bytes": 196529,
+   "sha256": "bc9fee3472aa5438265b135231fa262ced2cfecd0ec47144be1319c29e585294",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/bc9fee3472aa-WsMuqtabas.Adad038.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad039.WikisourceAr.citation-tasks.json",
+   "bytes": 222983,
+   "sha256": "42dcb6cac3ce537cddcfc1f61c451be37be2b55e21925b2a7a118579d62ac2df",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/42dcb6cac3ce-WsMuqtabas.Adad039.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad040.WikisourceAr.citation-tasks.json",
+   "bytes": 220289,
+   "sha256": "9326bb7b78ed6f3950f53bb5830ab0c1377c770b984246f8e32805ef132108ec",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9326bb7b78ed-WsMuqtabas.Adad040.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad041.WikisourceAr.citation-tasks.json",
+   "bytes": 314650,
+   "sha256": "aafcf758871124754e04d5364b38953d5960294fd7da3c34ad2a7bb72f2d5cdb",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/aafcf7588711-WsMuqtabas.Adad041.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad042.WikisourceAr.citation-tasks.json",
+   "bytes": 297807,
+   "sha256": "922560dd4f0405fffb2e538db55e3ef4627d668919aef7055eafd10a3b932309",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/922560dd4f04-WsMuqtabas.Adad042.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad043.WikisourceAr.citation-tasks.json",
+   "bytes": 178416,
+   "sha256": "933c475a84636f1b961498e7076f7ab69e3a178b674a1e0985a0c41c495b2c22",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/933c475a8463-WsMuqtabas.Adad043.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad044.WikisourceAr.citation-tasks.json",
+   "bytes": 189617,
+   "sha256": "5b2b7a9158a86041c81024fb830df37eb039500957633386896b69ec4e7c0434",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5b2b7a9158a8-WsMuqtabas.Adad044.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad045.WikisourceAr.citation-tasks.json",
+   "bytes": 180490,
+   "sha256": "e2dcd7cbdf080b81cbbbede3cfcafb6edba570829573dd5e1443c62542897b74",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e2dcd7cbdf08-WsMuqtabas.Adad045.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad046.WikisourceAr.citation-tasks.json",
+   "bytes": 196289,
+   "sha256": "5e60b62ef3800162acff03681eddfed3f9711c26fedd205882bc9ccaf16762dc",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5e60b62ef380-WsMuqtabas.Adad046.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad047.WikisourceAr.citation-tasks.json",
+   "bytes": 232280,
+   "sha256": "36282e2e6209ef90bc3a9979cb56d928270757533955dd506b734190794bb6ab",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/36282e2e6209-WsMuqtabas.Adad047.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad048.WikisourceAr.citation-tasks.json",
+   "bytes": 239284,
+   "sha256": "d67218b22e3fda18cb785609859e043105e7892a20f322a19968ed297628dd07",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d67218b22e3f-WsMuqtabas.Adad048.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad049.WikisourceAr.citation-tasks.json",
+   "bytes": 206730,
+   "sha256": "3ccd0445a409ee8ff6852a0d0a5ce438d07f104e5d9f192864f23be003b6b7fb",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3ccd0445a409-WsMuqtabas.Adad049.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad050.WikisourceAr.citation-tasks.json",
+   "bytes": 220263,
+   "sha256": "f5d24f9f478307771cf4a76988abbc439527c1603cec71dbea71590cd54ea591",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f5d24f9f4783-WsMuqtabas.Adad050.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad051.WikisourceAr.citation-tasks.json",
+   "bytes": 214623,
+   "sha256": "4779005fc8f28d79e862f7985d1b1464720cf62b56b4dc27ea371d29a3bf4500",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4779005fc8f2-WsMuqtabas.Adad051.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad052.WikisourceAr.citation-tasks.json",
+   "bytes": 210225,
+   "sha256": "2bf3bf9b69763d85c3d5c43efd2c3f02ab0b2444fbc1aa5fff76b416b6ecc18a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2bf3bf9b6976-WsMuqtabas.Adad052.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad053.WikisourceAr.citation-tasks.json",
+   "bytes": 270934,
+   "sha256": "cc0390b6e4a448cc5f639e9c6765eea826ae7292c00b1fe1d0bc651d00e9ba2c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cc0390b6e4a4-WsMuqtabas.Adad053.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad054.WikisourceAr.citation-tasks.json",
+   "bytes": 171360,
+   "sha256": "115f1a71a96728b61ce684750f865aa15e7f6f99c9e390e2688c57127668aad4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/115f1a71a967-WsMuqtabas.Adad054.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad055.WikisourceAr.citation-tasks.json",
+   "bytes": 182508,
+   "sha256": "118f2755b7b3845e7e7b69a68b799351952bd051907e51a2b334d67f3ae65d5b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/118f2755b7b3-WsMuqtabas.Adad055.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad056.WikisourceAr.citation-tasks.json",
+   "bytes": 211614,
+   "sha256": "94361b24c5b4bd9266b043033add16df44a8e61248f243e0cc2261a00e5a0761",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/94361b24c5b4-WsMuqtabas.Adad056.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad057.WikisourceAr.citation-tasks.json",
+   "bytes": 202266,
+   "sha256": "7116d253ca18f444175f87bf435a75bbf3f2505d5d1af000cf0e285841692bdc",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7116d253ca18-WsMuqtabas.Adad057.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad058.WikisourceAr.citation-tasks.json",
+   "bytes": 205983,
+   "sha256": "0ddb425e33437011feab6d631a6983f352621f0b3e6a5d2e4a97c03a53713d55",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0ddb425e3343-WsMuqtabas.Adad058.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad059.WikisourceAr.citation-tasks.json",
+   "bytes": 188891,
+   "sha256": "33bb598914e3564b0b370d40c9c69e136b1b63302ec9c3db8208cdc0e32764dc",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/33bb598914e3-WsMuqtabas.Adad059.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad060.WikisourceAr.citation-tasks.json",
+   "bytes": 297721,
+   "sha256": "09a385793694f5826bf4ebfc3e127c523ee90ea5aabd9939e036b242d850ef74",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/09a385793694-WsMuqtabas.Adad060.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad061.WikisourceAr.citation-tasks.json",
+   "bytes": 282099,
+   "sha256": "6756d390cb19970416b582495a72daf11ec4d72051b765665864e3a044288e16",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6756d390cb19-WsMuqtabas.Adad061.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad062.WikisourceAr.citation-tasks.json",
+   "bytes": 268785,
+   "sha256": "b4921ace5d4da497343c0f6c855cbae1f6a1dadef6d8385b3b911e5a5619693b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b4921ace5d4d-WsMuqtabas.Adad062.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad063.WikisourceAr.citation-tasks.json",
+   "bytes": 202504,
+   "sha256": "e55c2077b990f69a5ff517f0c9bc876636b066972508f2b2a84a4eda79cbe1c3",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e55c2077b990-WsMuqtabas.Adad063.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad064.WikisourceAr.citation-tasks.json",
+   "bytes": 165974,
+   "sha256": "b11a1fe13a4acabdd1aedf0555b0cd7fe4cba99a61a8b4e14b09c5a295d2a3f7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b11a1fe13a4a-WsMuqtabas.Adad064.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad065.WikisourceAr.citation-tasks.json",
+   "bytes": 187380,
+   "sha256": "9f437882755ed4dfee29623db9c6fe737c9dcda84548b861bf2ec3edb64d821b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9f437882755e-WsMuqtabas.Adad065.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad066.WikisourceAr.citation-tasks.json",
+   "bytes": 187017,
+   "sha256": "38d9de03d704af6bd7479009850401267a9ad682f64b2aa84a3a4b8d8acf006b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/38d9de03d704-WsMuqtabas.Adad066.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad067.WikisourceAr.citation-tasks.json",
+   "bytes": 184787,
+   "sha256": "c84fa497d516e48d117ac1fe4f5c3862e7fab2c8a5f116d8c5037e9c02f86858",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c84fa497d516-WsMuqtabas.Adad067.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad068.WikisourceAr.citation-tasks.json",
+   "bytes": 158502,
+   "sha256": "0637febc8736f3f5af1ad754677fa6a9cd6cf26af3c8c2247e54bdb6f7d175e7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0637febc8736-WsMuqtabas.Adad068.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad069.WikisourceAr.citation-tasks.json",
+   "bytes": 205788,
+   "sha256": "ba321a2274b38df686585356147f2f758854ae82486b3d23ed343adc37b853d1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ba321a2274b3-WsMuqtabas.Adad069.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad070.WikisourceAr.citation-tasks.json",
+   "bytes": 180608,
+   "sha256": "4f4eff35ff277c453408f30170881938004bb571529696c4428915dabccd87e7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4f4eff35ff27-WsMuqtabas.Adad070.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad071.WikisourceAr.citation-tasks.json",
+   "bytes": 209173,
+   "sha256": "e55939aa1ff4cf16813231f9440e17c17e695befb35426fbbd29fc39841f5a0b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e55939aa1ff4-WsMuqtabas.Adad071.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad072.WikisourceAr.citation-tasks.json",
+   "bytes": 232684,
+   "sha256": "53b9d89b7200aa16bb5ffe2f21c52e312decebb1d0970d9f76133a3c3e4b9cdb",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/53b9d89b7200-WsMuqtabas.Adad072.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad073.WikisourceAr.citation-tasks.json",
+   "bytes": 256636,
+   "sha256": "e57030ba5fac746bc2ef522cff8164f88d31cc20d5bb7700c30f2dcdec3865a2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e57030ba5fac-WsMuqtabas.Adad073.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad074.WikisourceAr.citation-tasks.json",
+   "bytes": 261704,
+   "sha256": "3865db61ead56d5a74ed2a22c2b743eb29781eb390194503b6aa48dab2f765e1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3865db61ead5-WsMuqtabas.Adad074.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad075.WikisourceAr.citation-tasks.json",
+   "bytes": 266171,
+   "sha256": "7f027ef03f680049794f8bd3e1deb336dbb27413d1696b7075f92c8faa5cefa4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7f027ef03f68-WsMuqtabas.Adad075.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad076.WikisourceAr.citation-tasks.json",
+   "bytes": 239898,
+   "sha256": "d35d2ad4fbdc9a5cd8cf7fd66c93d83f5979cf2a6ca74f7b9c4ed3c188912040",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d35d2ad4fbdc-WsMuqtabas.Adad076.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad077.WikisourceAr.citation-tasks.json",
+   "bytes": 238777,
+   "sha256": "61eaea21e18004329658fb9b3d89ff551eb7fb50a5d352a0115f6d57c9935e5c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/61eaea21e180-WsMuqtabas.Adad077.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad078.WikisourceAr.citation-tasks.json",
+   "bytes": 214229,
+   "sha256": "7859ae3dbe350cc986d1e50b55217c4073616a01b718b12f1966970664a4a81f",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7859ae3dbe35-WsMuqtabas.Adad078.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad079.WikisourceAr.citation-tasks.json",
+   "bytes": 234230,
+   "sha256": "f4b2b56ec6507abb59d258cf9321c32a78ca0cd17b088ea474a86976deba73b8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f4b2b56ec650-WsMuqtabas.Adad079.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad080.WikisourceAr.citation-tasks.json",
+   "bytes": 219893,
+   "sha256": "44c72bb0a41f6cfcf6db7070c4bcd87c6586796e45e8027093b21959988e650d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/44c72bb0a41f-WsMuqtabas.Adad080.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad081.WikisourceAr.citation-tasks.json",
+   "bytes": 249197,
+   "sha256": "94478628a3bf04af014d0285955d9f2a724e5985ff29366f8219146fc3a8b861",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/94478628a3bf-WsMuqtabas.Adad081.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad082.WikisourceAr.citation-tasks.json",
+   "bytes": 251077,
+   "sha256": "c357e6e2a71aea11b73abfd71fce09935995d55b03e8aec7fa6e4b7fab51e831",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c357e6e2a71a-WsMuqtabas.Adad082.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad083.WikisourceAr.citation-tasks.json",
+   "bytes": 241253,
+   "sha256": "604880e238f18b9fe403a8175c3e0eed4ed95036d73ff4b4c9d1eacde92671ab",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/604880e238f1-WsMuqtabas.Adad083.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad084.WikisourceAr.citation-tasks.json",
+   "bytes": 170457,
+   "sha256": "9a506d5954cfad9c890c5f8aa41505418741e1e5071c0f599f800a1687af7bdc",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9a506d5954cf-WsMuqtabas.Adad084.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad085.WikisourceAr.citation-tasks.json",
+   "bytes": 248144,
+   "sha256": "f0910035a06cff8970523fac49da0d2e7a74981bcfd06413ea6363e030a53e47",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f0910035a06c-WsMuqtabas.Adad085.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad086.WikisourceAr.citation-tasks.json",
+   "bytes": 305747,
+   "sha256": "94b8668f11452ac8d277a6d82d4f7e91fd9dd7c9f9f03de5f444cf8f20f5ef72",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/94b8668f1145-WsMuqtabas.Adad086.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad087.WikisourceAr.citation-tasks.json",
+   "bytes": 298298,
+   "sha256": "6baeb05e65023a2ae5eb02495c18f686989ebae2383618bd2c978d6ac8315ba0",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6baeb05e6502-WsMuqtabas.Adad087.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad088.WikisourceAr.citation-tasks.json",
+   "bytes": 268088,
+   "sha256": "4bda786270fadae777505e4fd44a7d570f1ed76a0568018c2a11f89c6bc6c5d6",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4bda786270fa-WsMuqtabas.Adad088.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad089.WikisourceAr.citation-tasks.json",
+   "bytes": 273137,
+   "sha256": "844fd4de5b7adb0fd9d6034f5665293b90083d158446bf6d79300f4f15bcf2e2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/844fd4de5b7a-WsMuqtabas.Adad089.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad090.WikisourceAr.citation-tasks.json",
+   "bytes": 254583,
+   "sha256": "9bc1746a903bca1681821b8433ec1910e09f8d3bc06dea5a47c115187cb82fbe",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9bc1746a903b-WsMuqtabas.Adad090.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad091.WikisourceAr.citation-tasks.json",
+   "bytes": 251944,
+   "sha256": "a0791dad2345ffa4268c2cdcbe2e74601adfd49fc83f2f32a75fe18e3bdd1d92",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a0791dad2345-WsMuqtabas.Adad091.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad092.WikisourceAr.citation-tasks.json",
+   "bytes": 239965,
+   "sha256": "65ba6a524afe3d5dddabc38038e4e962883b688f317c55d84b1cbce5022654e7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/65ba6a524afe-WsMuqtabas.Adad092.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad093.WikisourceAr.citation-tasks.json",
+   "bytes": 258440,
+   "sha256": "df0988a9c04217f5ee48019a4230d8eebc8fc4f817b6c7047e4bc418dfd8d8da",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/df0988a9c042-WsMuqtabas.Adad093.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad094.WikisourceAr.citation-tasks.json",
+   "bytes": 240671,
+   "sha256": "1e99072dd8208e352ebdb6633e3973c0196d606488a83628044831f0de72ff20",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1e99072dd820-WsMuqtabas.Adad094.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad095.WikisourceAr.citation-tasks.json",
+   "bytes": 285886,
+   "sha256": "9c21a8bdf5e03fa8b389cbec1b2c8a1e03b80bcdd2deec587d80221629e24fce",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9c21a8bdf5e0-WsMuqtabas.Adad095.WikisourceAr.citation-tasks.json.gz"
+  },
+  {
+   "path": "data/citation/WsMuqtabas.Adad096.WikisourceAr.citation-tasks.json",
+   "bytes": 254273,
+   "sha256": "2475a30ae229ac4d30f1d458a5627c31f990d723375d6e3b7e40d8f8aba12431",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2475a30ae229-WsMuqtabas.Adad096.WikisourceAr.citation-tasks.json.gz"
   },
   {
    "path": "data/dictionaries/asas/tasks-01.json",
@@ -1076,10 +2246,28 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ce27285bfe57-0001AbuTalibCabdManaf.Diwan.JK007501.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0001AswadIbnYacfur.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 191661,
+   "sha256": "0fee62fd209dce7b43f7a61177129398b7e3aa4878350590a71021b1bcff82e2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0fee62fd209d-0001AswadIbnYacfur.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0001AwsIbnHajar.Diwan.JK007502.meter-tasks.json",
    "bytes": 302926,
    "sha256": "60fe4bedac9420e45c6c2ad3e972788a0b60e7d7fc18903c245c142589637cf5",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/60fe4bedac94-0001AwsIbnHajar.Diwan.JK007502.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0001BishrIbnAbiKhazim.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 488577,
+   "sha256": "466739971edd801be48aec8955fdc24f353dedb3567e6cf445bbff90bdc09a7f",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/466739971edd-0001BishrIbnAbiKhazim.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0001CadiIbnZayd.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 176036,
+   "sha256": "4393d992f1df375090f0a6c7d7cfb0cd67527a8d773873cf315b82b7f9f3c457",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4393d992f1df-0001CadiIbnZayd.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0001CalqamaFahl.Diwan.JK007522.meter-tasks.json",
@@ -1154,6 +2342,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8b0e4577ee2a-0001MuhalhilIbnRabica.Diwan.JK007529.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0001MusayyabIbnCalas.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 106899,
+   "sha256": "ae864bdeb4fd3121a9c6be2342bd182fec6f61129b0bcb9188112ed1858e2e44",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ae864bdeb4fd-0001MusayyabIbnCalas.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0001MutalammisDubaci.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 110449,
+   "sha256": "9bc8d8d1afbfae6c7d71728ff94a821c2e387a49ffd89886a3e780a30d423cb4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9bc8d8d1afbf-0001MutalammisDubaci.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0001MuthaqqibCabdi.Diwan.JK007510.meter-tasks.json",
    "bytes": 93727,
    "sha256": "2bcddad4d8b6bcf01230e4b0f801b3aac7a524423db8132c41b039129da806bd",
@@ -1214,10 +2414,22 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/96e0cdb3ff6d-0001TufaylGhanawi.Diwan.JK007519.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0001UhayhaIbnJulah.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 136819,
+   "sha256": "be4a755a4f91d241b9dc47a78d9eda73481a4376bc1d86d12fb370b84f7c9cbc",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/be4a755a4f91-0001UhayhaIbnJulah.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0001ZuhayrIbnAbiSulma.Diwan.JK007516.meter-tasks.json",
    "bytes": 269235,
    "sha256": "b79e2d86cbde6969cef14d930f6918e6940eb81263b17058a6b178aa58552933",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b79e2d86cbde-0001ZuhayrIbnAbiSulma.Diwan.JK007516.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0001ZuhayrIbnJanab.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 68665,
+   "sha256": "2799dd5756fe97b81f138f7571bd63742202397076679a9aa89445ce23a2090d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2799dd5756fe-0001ZuhayrIbnJanab.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0005Hadira.Diwan.JK007504.meter-tasks.json",
@@ -1290,6 +2502,12 @@
    "bytes": 541292,
    "sha256": "a859c880fa0f5afb526be1ac5f023eaa0e7716d7715b54606fce0cebba5d6cbe",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a859c880fa0f-0045JarwalIbnAwsHutaya.Diwan.JK007531.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0050HudbaIbnKhashram.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 195631,
+   "sha256": "aa1d265b5cd6c2f1b1ea1e1bb31a2ec8b36622cc08d29bf6a90e079155272fd7",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/aa1d265b5cd6-0050HudbaIbnKhashram.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0050KhirniqBintBadr.Diwan.JK007506.meter-tasks.json",
@@ -1400,6 +2618,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cb27d3298709-0110Farazdaq.Diwan.JK007547.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0110Farazdaq.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 3905386,
+   "sha256": "98d081904be2e248594716f76628d199490c92cb91663434c396ae9e2f49e637",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/98d081904be2-0110Farazdaq.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0110JarirShacir.Diwan.JK007549.meter-tasks.json",
    "bytes": 2835000,
    "sha256": "808b9b6c21da14a0b81e66a5821d424a2f3030700e71c9dee57c4ad2df035696",
@@ -1448,10 +2672,22 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/553c48e9c9f4-0173SayyidHimyari.Diwan.ShamAY0037888.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0180AbuHindi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 119165,
+   "sha256": "ba6fde61a6f13f025d8b8070c4607cb7692fa11a0c09230afbcb5d501ff1c898",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ba6fde61a6f1-0180AbuHindi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0180AbuShamaqmaq.Diwan.JK007542.meter-tasks.json",
    "bytes": 146021,
    "sha256": "4c35d9c52f6d9c6ff1611b5c02ab7e9def76ba8147488ea5978f761b59a26ba1",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4c35d9c52f6d-0180AbuShamaqmaq.Diwan.JK007542.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0180KhalafAhmar.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 171465,
+   "sha256": "ff7d6b7776b4bf4bbe463446a773754b26f4804f23f9c131c1a4947f0035baf1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ff7d6b7776b4-0180KhalafAhmar.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0181IbnMubarak.Diwan.JK007552.meter-tasks.json",
@@ -1484,6 +2720,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3d8ddd6c4fcf-0198AbuNuwasShacir.Diwan.JK007586.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0198AbuNuwasShacir.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 3482274,
+   "sha256": "afd9fbfcf0c8f719ce1fef3596d46df2924aace61995918d51d91b0b54cb55cd",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/afd9fbfcf0c8-0198AbuNuwasShacir.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0198RabicaRaqqi.Diwan.JK007617.meter-tasks.json",
    "bytes": 151059,
    "sha256": "7e64af4d26fe23cbd8e1a580795dc46c36386c4960653b934102b24e7656c93f",
@@ -1500,6 +2742,12 @@
    "bytes": 272985,
    "sha256": "04389c36a1cc002aeeaca57b6a7d013ef36d3258b1b93cfcd2cf9e32ac815f1a",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/04389c36a1cc-0204Shafici.Diwan.JK007599.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0208MuslimIbnWalid.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1127184,
+   "sha256": "2209c92cd7f573c662313f799e42c3e6cc683a3c3a1748cda6df8a152d725431",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2209c92cd7f5-0208MuslimIbnWalid.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0210CulayyaBintMahdi.Diwan.JK007624.meter-tasks.json",
@@ -1526,10 +2774,22 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4ca370f0f1ea-0215IbnHazimBahili.Diwan.JK007628.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0224IbrahimIbnMahdi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 209095,
+   "sha256": "5ea259d6c3cc4d2b4b4a2214df8a900ada0b6020bb18708a8d36e20bcd7b2502",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5ea259d6c3cc-0224IbrahimIbnMahdi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0231AbuTamam.Diwan.JK007583.meter-tasks.json",
    "bytes": 3729886,
    "sha256": "67ade3ecc9cd2ad87d67efb2118d2117b38b2786d9b6a883f5fec6be4e34d264",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/67ade3ecc9cd-0231AbuTamam.Diwan.JK007583.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0233IbnZayyat.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 362678,
+   "sha256": "81c4c1d87c2fdd2b23f19c72abae6c230410505c8003db786399225d5188a34c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/81c4c1d87c2f-0233IbnZayyat.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0235DikJinn.Diwan.JK007616.meter-tasks.json",
@@ -1556,6 +2816,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/46c834381998-0246DicbilKhuzaci.Diwan.JK007615.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0249CaliIbnJahm.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 928689,
+   "sha256": "b93d533d1726fc457e50e6a2057620bc6017b5464fe8cf935f67dedd95ac70d1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b93d533d1726-0249CaliIbnJahm.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0275Sukkari.DiwanAbiAswadDuali.Sham19Y0148539.meter-tasks.json",
    "bytes": 715883,
    "sha256": "436323d21b857cf5939855a870a32f1835141a7e660fdd4d974848e51ba0ddd1",
@@ -1574,6 +2840,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5560930059ae-0284Buhturi.Diwan.JK007601.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0284Buhturi.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 8064347,
+   "sha256": "5a3ee7dd95d0c400e93b6012fa413c9e14435a3a83916acfe4d8aaa53bc36524",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5a3ee7dd95d0-0284Buhturi.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0296IbnMuctazz.Diwan.JK007592.meter-tasks.json",
    "bytes": 2790975,
    "sha256": "7206c2fbf7ef1c9a5d24f934d4407f9131bca7fa20077cbf26cfb5248d1daf82",
@@ -1586,6 +2858,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/58b44b404136-0321IbnDuraydAzdi.Diwan.JK007595.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0324JahzaBarmaki.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 377553,
+   "sha256": "c69f27036fce0e4925547ae5985c7168e330a2ff285eebab160f591c5cf5e547",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c69f27036fce-0324JahzaBarmaki.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0327Khubzaruzzi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1233021,
+   "sha256": "0a06d097f38205b87bd2d1883ac3663f74c4ceecf6f0601a426db9fafdc42387",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0a06d097f382-0327Khubzaruzzi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0328IbnCabdRabbih.Diwan.JK007571.meter-tasks.json",
    "bytes": 1087184,
    "sha256": "a03fd272a98792a13156b076f87ed7f6e6a94b3ceadacbe508ae5a8314994065",
@@ -1596,6 +2880,18 @@
    "bytes": 487592,
    "sha256": "9d33a790f2507b8180fe5a4a1117f1fece9d5bb898f303ee78a325045c2bae68",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9d33a790f250-0354Mutanabbi.Diwan.JK007610.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0354Mutanabbi.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 2222197,
+   "sha256": "56177f71cb6673e1869918a03755cb1a77b0a8176d737b51755a5e21effc6290",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/56177f71cb66-0354Mutanabbi.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0356AbuFarajIsbahani.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 100706,
+   "sha256": "a9ac486523f185296fef88606ccbfd293c0811b553f0020a3020edfb2803c4b1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a9ac486523f1-0356AbuFarajIsbahani.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0357AbuFirasHamdani.Diwan.JK007584.meter-tasks.json",
@@ -1676,6 +2972,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/54bb789846ce-0429AbuMansurThacalibi.Diwan.JK007585.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0430AbzunCumani.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 162143,
+   "sha256": "c6ffd841aae84474adf793fd4bdad09b9d31f3fa8ab7b139e6e73c8a694f9a49",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c6ffd841aae8-0430AbzunCumani.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0436AbuFadlMikali.Diwan.JK007581.meter-tasks.json",
    "bytes": 427860,
    "sha256": "0fbac4351f386cc8425a9493ed66ec729c32c3e36ef983ae2b2e6f65794397fd",
@@ -1688,10 +2990,34 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8c9828609571-0436SharifMurtada.Diwan.ShamAY0037891.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0440AbuWalidHimyari.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 70244,
+   "sha256": "0d34dd153dfa71dd8d0a1726abfad0f4223cb65ba1546a48b03c2dcd5a3a2bf8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0d34dd153dfa-0440AbuWalidHimyari.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0449AbuCalaMacarri.Diwan.JK007580.meter-tasks.json",
    "bytes": 6767584,
    "sha256": "4782f9d278781ab2b3b4905b0adfe1dfc1370951cc41a3f2bae86c6e28894779",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4782f9d27878-0449AbuCalaMacarri.Diwan.JK007580.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0449AbuCalaMacarri.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 1362342,
+   "sha256": "70c3342b65e593f8265eaf24963ef4cf9f733313fcee5ebc2044a93466d2652a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/70c3342b65e5-0449AbuCalaMacarri.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0455AbuFadlDarimi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 192838,
+   "sha256": "5a1fe8421bb13c711ae24b29acfa0b4ada08eb37b54645a5760297a8e2d831cd",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5a1fe8421bb1-0455AbuFadlDarimi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0456IbnHazm.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 404409,
+   "sha256": "a1cc083c5bafaeaa3378c9b365ac9c43975ab7aef67fab190e05a607c577d69a",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a1cc083c5baf-0456IbnHazm.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0457IbnAbiHasina.Diwan.Sham19Y0148536.meter-tasks.json",
@@ -1748,6 +3074,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/936d269e623e-0507AbiwardiShacir.Diwan.JK007598.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0516Hariri.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 103535,
+   "sha256": "456521086668731ded1824397db7da306a982d72ab79d3ae47633b0e164d5790",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/456521086668-0516Hariri.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0517IbnKhayyatShacir.Diwan.JK007588.meter-tasks.json",
    "bytes": 1749595,
    "sha256": "4db2d9a1e4f429f20f57a270c2dd6593f77141c64a1b731746f5e7437902d558",
@@ -1796,6 +3128,12 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5846ec6b5397-0572RusafiBalansi.Diwan.JK007575.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0573NashwanHimyari.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 86844,
+   "sha256": "b2d4040e43a48e82726912015110a19cb86c4e8a2539cdfb56c6321fdd94e6c2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b2d4040e43a4-0573NashwanHimyari.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0583SibtIbnTacawidhiShacir.Diwan.JK007618.meter-tasks.json",
    "bytes": 2313891,
    "sha256": "4c5650981198267cfa7f1b92f57af011108f3d9575689f7d9da58043f0ab4955",
@@ -1806,6 +3144,12 @@
    "bytes": 2296149,
    "sha256": "d9a61c6d4dc011032d0cc57c93ed0998ab45045a8b142324f413adfd6ac27aa3",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d9a61c6d4dc0-0584IbnMunqidhShayzari.Diwan.JK007587.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0590Shatibi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 594682,
+   "sha256": "21100d953ce3c5c80c386f4604fd2de294f54f0a2bea65169b72d0d3c10325b8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/21100d953ce3-0590Shatibi.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/0597CimadDinKatibIsfahani.Diwan.JK007625.meter-tasks.json",
@@ -1898,10 +3242,28 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0010de464321-0795IbnZumruq.Diwan.JK007567.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/0829IbnCasimGharnati.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1028482,
+   "sha256": "92f53c13443460c87a52537a27a49f3fb5a99c5afecfd55eb6bf69231ed13880",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/92f53c134434-0829IbnCasimGharnati.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/0830BuraciYamaniShacir.Diwan.JK007602.meter-tasks.json",
    "bytes": 2263894,
    "sha256": "85947b8f024a838a55bdfa142a8b8063f7935b9f9a795171a9cd647e7f3c6249",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/85947b8f024a-0830BuraciYamaniShacir.Diwan.JK007602.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/0833IbnJazari.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 54583,
+   "sha256": "087d6f67c1c659a68da4b709a4e2344a98f44fe6348090daef2121880452935c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/087d6f67c1c6-0833IbnJazari.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1041IbrahimLaqani.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 94945,
+   "sha256": "169d01b6971829a7ca18be58071040efae00d9f80fb96cc9bac20e7906e8bee3",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/169d01b69718-1041IbrahimLaqani.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1079HabalShacir.Diwan.JK007637.meter-tasks.json",
@@ -1928,16 +3290,46 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/944872fc3878-1143CabdGhaniNabulusi.Diwan.JK007641.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1160MuhammadIbnAbb.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 98060,
+   "sha256": "21ee3348faf08c73aba1b6a4b690eef03d3b1b307aa0369e5c17229c7a194603",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/21ee3348faf0-1160MuhammadIbnAbb.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1190MuhammadWarghi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 158110,
+   "sha256": "7d045949a7858eb9bc0c2640c254cc64332d202e6b15b451e8250b5a69ca484d",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7d045949a785-1190MuhammadWarghi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1211KazimUzri.DiwanUzri.Shia004045.meter-tasks.json",
    "bytes": 2648431,
    "sha256": "a805bfde5d0d67d42b60812185f84d5235b6c4c09a24d46f21dd428d369f74b4",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a805bfde5d0d-1211KazimUzri.DiwanUzri.Shia004045.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1214IbrahimCamili.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 199165,
+   "sha256": "14a7870216a0f6c6419d208920a1b07adf25aeb3e58f4074f7b396d34a3fd17c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/14a7870216a0-1214IbrahimCamili.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654.meter-tasks.json",
    "bytes": 396271,
    "sha256": "9f613093b85d894ac34e8d6ee998170778a57872d5e2bb94558b9730293beec6",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/9f613093b85d-1264CaliNabhaniTanufi.Diwan.ShamIbadiyya0000654.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1266IbrahimRiyahi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1058596,
+   "sha256": "d2004c93709372589b5e89eb823c879e79b50629902e4e9015398477a57970a5",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/d2004c937093-1266IbrahimRiyahi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1283IbrahimMarzuq.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 681787,
+   "sha256": "25a2860a47b8eb6f4b0f637aad6b0730ea4443a4fee1fedf66f76c0cb01ecfb4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/25a2860a47b8-1283IbrahimMarzuq.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1285IbnMushrifShacir.Diwan.JK007633.meter-tasks.json",
@@ -1952,6 +3344,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/75569e6c4fff-1290CabdGhaffarAkhras.Diwan.JK007640.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1290RifacaTahtawi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 588948,
+   "sha256": "e95d1c066199fe3de3ba445b10a23a9042b5738970e080e8b0b009c4a5e499a8",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e95d1c066199-1290RifacaTahtawi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1304AhmadFarisShidyaq.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 2165466,
+   "sha256": "b106ffe9edc8b0fffacfe62f0129d9fd18a6462f12283f8c9a2cd5398180a71c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b106ffe9edc8-1304AhmadFarisShidyaq.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1304HaydarIbnSulaymanHilli.Diwan.JK007638.meter-tasks.json",
    "bytes": 4396670,
    "sha256": "a51d967e3bb28bcffbc3e67c83dc9106ad4f224c7af2c0b567e7b03f36c3c063",
@@ -1964,10 +3368,28 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b254fa42563c-1305MuhsinAbuHubb.Diwan.Rafed0001633.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1307CabdAllahFikri.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 452283,
+   "sha256": "46fa9580996dac36a38059364b9924fc30487ec602bb2376134299513eb83c17",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/46fa9580996d-1307CabdAllahFikri.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1320CaishaTaymuriyya.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 901602,
+   "sha256": "1b603bbc36d5f5e5250c78b2d333c54062a6549c02d0e269e9e201a99bddae02",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1b603bbc36d5-1320CaishaTaymuriyya.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937.meter-tasks.json",
    "bytes": 1430278,
    "sha256": "5849bd06a16a0009435ec2cb7d974ceb91b94f428c8b5990ab94cd72fa9ec3fa",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/5849bd06a16a-1324IbnNasifNasraniYaziji.Diwan.ShamAY0037937.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1325KhalilKhuri.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 878806,
+   "sha256": "32279b8d08f89da50eb2f21bd96db00b77258c3ebed338de8d5b78791453e4ac",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/32279b8d08f8-1325KhalilKhuri.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1328AbuHudaSayyadi.Diwan.JK007631.meter-tasks.json",
@@ -1980,6 +3402,24 @@
    "bytes": 3330885,
    "sha256": "feb5c4cf55a7575b1b5f594cb89f5f960c26813598f6d9b6417eec4b9ca5a2c7",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/feb5c4cf55a7-1332MahmudSamiBarudi.Diwan.Hindawi041969168.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1332MahmudSamiBarudi.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 120872,
+   "sha256": "c62d41f0e6a0ef20ec25334034b22d2a489c690483a1527ee022948a2febcd05",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c62d41f0e6a0-1332MahmudSamiBarudi.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1333MuhammadSacidHabbubi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 132554,
+   "sha256": "ce1e8f5464fe15fd9c7dbe973af3a9f00498392b7abf871e917511d818aa8e8c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ce1e8f5464fe-1333MuhammadSacidHabbubi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1337BahithatBadiya.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 112586,
+   "sha256": "60e8c93767e893dfaebe25f22f78fa79e04431ebd0e68d6218e01a3f6a6b6eac",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/60e8c93767e8-1337BahithatBadiya.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653.meter-tasks.json",
@@ -2006,10 +3446,40 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/b59427d03bb3-1341IsmacilSabri.Diwan.Hindawi083084604.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1342WardaYaziji.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 707319,
+   "sha256": "3f5eae05e2803e0fc776e9602836eac04b1c55e6f0ffbe54373a6f503ebd5538",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/3f5eae05e280-1342WardaYaziji.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1343MustafaLutfiManfaluti.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 328986,
+   "sha256": "1911f014ab5108121c32b1a1974bacc97f2fdf6b4d67a02c8f8cbaf5c4efce57",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1911f014ab51-1343MustafaLutfiManfaluti.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1344AbuMahasin.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 2154106,
+   "sha256": "392af6ef914e1283053d429ff4c2bd41bc03f42bbe1d165420b378372712a427",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/392af6ef914e-1344AbuMahasin.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1346IbnShaykhanSalimi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 3442124,
+   "sha256": "fa337c9d72fd54ef030f41ffe7107f348996c2b1170b878b4107dcb541b05bdd",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/fa337c9d72fd-1346IbnShaykhanSalimi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585.meter-tasks.json",
    "bytes": 353149,
    "sha256": "0f966aa69821c590c2f28dde8aea356505b8d78e9ce9723aa418e758f6daab11",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0f966aa69821-1348FawziMacluf.DiwanFawziMacluf.Hindawi060490585.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1348FawziMacluf.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 228809,
+   "sha256": "a8cf5cfd5b232d0bc5623915cb2fd458801443bc1325d7e167e6551d9cc6b777",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a8cf5cfd5b23-1348FawziMacluf.Ziyada.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1349JibranKhalilJibran.Diwan.ShamAY0037946.meter-tasks.json",
@@ -2024,10 +3494,46 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a777291c8529-1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1352IbrahimKhalifa.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 144595,
+   "sha256": "703a96f115380cdd193a04eaebb1b17189d6b484c89d4d5d280e7f1e32c181ed",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/703a96f11538-1352IbrahimKhalifa.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1352WadicCaql.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1075370,
+   "sha256": "41d719c593345eb80d7d3a5339120133bc18d06290ea8261a1b4d09a9532271c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/41d719c59334-1352WadicCaql.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1353AbuQasimShabbi.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1077787,
+   "sha256": "66c20867e531c17e10ae7d4c49303b6172e1a40146492ab30bf693e1b9a42068",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/66c20867e531-1353AbuQasimShabbi.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1356AminTaqiDin.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 953494,
+   "sha256": "c5660d3878ac36cbc829d3992acee8d4f228355f9abc39259eaac565f88a64ad",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c5660d3878ac-1356AminTaqiDin.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1356MuhammadTawfiqCali.Diwan.Hindawi075941839.meter-tasks.json",
    "bytes": 2925307,
    "sha256": "1692bbfaf043bcd9a11dfd1299d5b6f494aabac532a45416f2d8f10069aee204",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/1692bbfaf043-1356MuhammadTawfiqCali.Diwan.Hindawi075941839.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1356MustafaSadiqRafici.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1846337,
+   "sha256": "603f89f1d83828ca63aca578f13ec8b9370883ee235812a343948822c5c16768",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/603f89f1d838-1356MustafaSadiqRafici.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1356TijaniYusufBashir.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 120061,
+   "sha256": "ee1109ddd214315752e225372bba915db388b63d5ea4ad2662c1ead7508e2d03",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ee1109ddd214-1356TijaniYusufBashir.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1359AhmadShawqi.Shawqiyyat.Hindawi070706142.meter-tasks.json",
@@ -2036,16 +3542,46 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0d350dff14af-1359AhmadShawqi.Shawqiyyat.Hindawi070706142.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1359AhmadShawqi.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 305625,
+   "sha256": "05b6a7a948937709528a85b6b69eb6448512f8fd206c0789f8d023806ce06bdb",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/05b6a7a94893-1359AhmadShawqi.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1359IbrahimAswad.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1926901,
+   "sha256": "80a8cf79a251f5fb77b4d10d5ee00af572cdfdd522dc11a5d115bd16e940d9c1",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/80a8cf79a251-1359IbrahimAswad.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535.meter-tasks.json",
    "bytes": 909836,
    "sha256": "35db036c675de5037d4d8c7c76d49efcd08a01865ad205c342453eb649bb29ad",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/35db036c675d-1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1360RashidAyyub.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1086215,
+   "sha256": "f1ea5c6e0fc07cf0a50e40c83c56ab0197a073901c3c3267766b033fc2630886",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f1ea5c6e0fc0-1360RashidAyyub.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1363MuhammadIbnCuthaymin.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 960654,
+   "sha256": "0a56a8e2f09b77e90c8382dc68d7b9f452d168ee1cedbfd9640b296ad0451f99",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/0a56a8e2f09b-1363MuhammadIbnCuthaymin.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802.meter-tasks.json",
    "bytes": 2861619,
    "sha256": "16dd2e3759a3858729562a939b7b7dbbe7bf10776d38ac47d42625330461399e",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/16dd2e3759a3-1364AhmadMuharram.DiwanMajdIslam.Hindawi027194802.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1364AhmadMuharram.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 4819472,
+   "sha256": "c83085d83a07d3ac1cae53996a1c4e0f8a01767f434024382fd2f43778c6caed",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/c83085d83a07-1364AhmadMuharram.Ziyada.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1364MacrufRusafi.Diwan.JK007642.meter-tasks.json",
@@ -2096,6 +3632,18 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/4c8d77d3a0ef-1366IlyasAbuShabaka.NidaQalb.Hindawi024742939.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1366IlyasAbuShabaka.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 585318,
+   "sha256": "780584f6bc99a5773a90f4cf8c191b1dafebc2776e8dca44e1baae93d14e3cbe",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/780584f6bc99-1366IlyasAbuShabaka.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1367CabdRahimMahmud.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 358655,
+   "sha256": "2ca6371af3d5d692fb26e9d9c6ce4b587f3fb73f54a02fab0619c51680ce8941",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/2ca6371af3d5-1367CabdRahimMahmud.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1368CaliJarim.DiwanCaliJarim.Hindawi048252913.meter-tasks.json",
    "bytes": 3298387,
    "sha256": "49611eb48525fee90b648af5585fbbfaa10491185f118136c53d7e8b3e8a1b94",
@@ -2108,10 +3656,28 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/db1180c7289f-1368CaliMahmudTaha.DiwanCaliMahmudTaha.Hindawi042647963.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1368CaliMahmudTaha.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 507412,
+   "sha256": "8da6aae2ca1c2c5b4c10bf4108223e86a98b924c5e02c30b8d0ed0f4acc65403",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8da6aae2ca1c-1368CaliMahmudTaha.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026.meter-tasks.json",
    "bytes": 1858508,
    "sha256": "ffb13cead14aa6e61bd22614f7dc8f1b9480f1e6666c291885da03c9a4eff617",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/ffb13cead14a-1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1368KhalilMutran.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 186830,
+   "sha256": "7a25e8ecd79a80fb09f5961d8183ebdca35f9cda5ff8c850624ba24d52966320",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7a25e8ecd79a-1368KhalilMutran.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1368MustafaWahbiTall.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 485522,
+   "sha256": "17caff35ac302ba487be7b47df3bf88795055cb878fa46e1e55a16e1faf0b987",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/17caff35ac30-1368MustafaWahbiTall.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1368ShakibArslan.Diwan.Hindawi086427138.meter-tasks.json",
@@ -2120,10 +3686,28 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/7b68c0bcd153-1368ShakibArslan.Diwan.Hindawi086427138.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1369IbrahimMundhir.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 917832,
+   "sha256": "82897ab1010402c68d85ba8e96f4480374c47f047f82c09d1204004f8db81ff4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/82897ab10104-1369IbrahimMundhir.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1369IbrahimUsta.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 483504,
+   "sha256": "f657ee1d7020af4fa7604dfa1dae2b15184207fdb2e42957ac3ccce4522aac9c",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/f657ee1d7020-1369IbrahimUsta.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1370CabdCazizFahmi.Diwan.Hindawi017957071.meter-tasks.json",
    "bytes": 811847,
    "sha256": "718b576bc37dbfbf277a28c7d81846037bcc534a02cc3f585b399b239823d31e",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/718b576bc37d-1370CabdCazizFahmi.Diwan.Hindawi017957071.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1370FahdCaskar.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 173617,
+   "sha256": "6718c2c14614be683736763030041c3a07a04485448c090c114c90ed394294b4",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/6718c2c14614-1370FahdCaskar.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/openiti/1370NabawiyyaMusa.Diwan.Hindawi059424964.meter-tasks.json",
@@ -2132,10 +3716,28 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/eb8ebf364791-1370NabawiyyaMusa.Diwan.Hindawi059424964.meter-tasks.json.gz"
   },
   {
+   "path": "data/openiti/1371ZakiMubarak.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 1996637,
+   "sha256": "e24b2cc4b9a134e528dc5e53ca23c93818773ef42324d0fa97b9fe055dd94066",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/e24b2cc4b9a1-1371ZakiMubarak.Diwan.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
    "path": "data/openiti/1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json",
    "bytes": 1684300,
    "sha256": "a1e2c8905729e1bc56784fd24b1d14b02d872e5e8196fbfbf323e7dcb1964c0c",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/a1e2c8905729-1372IbrahimNaji.ShicrIrahimNaji.Hindawi060469752.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1372IbrahimNaji.Ziyada.WikisourceAr.meter-tasks.json",
+   "bytes": 394868,
+   "sha256": "8ec6bc884e24251451684e2c872d1a954c692de964a6910f68aa30d6f986ef2b",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/8ec6bc884e24-1372IbrahimNaji.Ziyada.WikisourceAr.meter-tasks.json.gz"
+  },
+  {
+   "path": "data/openiti/1374KhalidFaraj.Diwan.WikisourceAr.meter-tasks.json",
+   "bytes": 123243,
+   "sha256": "dac1c982fc268e86126e40f846a1de1538d4e3ec7e1f698ab4cf3eb5652a04c2",
+   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/dac1c982fc26-1374KhalidFaraj.Diwan.WikisourceAr.meter-tasks.json.gz"
   },
   {
    "path": "data/quran/quranenc-arabic_mokhtasar.json",

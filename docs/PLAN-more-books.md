@@ -209,7 +209,7 @@ What is open there, counted on 2026-12-19:
 | Wikisource, French | 4,976 | not added up | texts-43 |
 | Wikisource, English | 4,005 | 358,107 | texts-43 |
 | Wikisource, Spanish, French, Italian, Portuguese, Russian | 4,808 | 92,676 | texts-43 |
-| Wikisource, Polish, Russian, English, French and 15 more | 10,913 | 309,343 | texts-46, packs 7200 to 7349 |
+| Wikisource, Polish, Russian, English, French and 20 more | 10,925 | about 310,000 | texts-46, packs 7200 to 7358 |
 | Open-licence modern books (found through the Directory of Open Access Books) | 17,491 | 3,119,867 | texts-42, texts-43 and texts-45 |
 
 Titles are in Arabic, written by hand. The text comes from the source's own files, cut at paragraph ends.
@@ -269,8 +269,21 @@ the Middle East asks that its records not be gathered for AI tools, so it was le
 - About 552 Hindawi books by authors who died after 1955. Hindawi gives them an open licence (CC BY 4.0).
 - Books added on the first day were cut without their chapters, and 4,500 French ones have faulty text. The corrected
   cut is ready in the program; putting it in place changes rows that are live.
+- Two Hindawi books on التصوف (by عبد الله حسين and زكي مبارك) are held back, not loaded.
 - Six volumes of Mark Twain's letters are on the site twice (pg-3193 to pg-3198 repeat the one-volume edition), and one Munich
   manuscript of al-Mutanabbi went in a second time (bsb00118385; it is MS-BSB-CodArab1328).
+
+### Corrected on 2026-12-20, with the owner's yes
+
+Wikisource books whose chapters are named in words, or with no number, stood in alphabetical order: 796 now follow the scanned
+book. 152 titles held codes such as `&nbsp;`. 938 books in all (packs 7359 to 7404). 74 more stay as they were, because the
+new reading lost text or chapter titles.
+
+### Loading books without stopping the site
+
+`wrangler d1 execute --file` holds the database until the file ends, and the site answers 503 meanwhile. Send small plain
+queries instead (`--command`, about 28,000 characters each, some 20 ms in the database), look at the site every few
+queries, and wait when it is slow. Deleting rows of `tasks` is very costly; never do it beside a load.
 
 ### Sources not in this plan that fit its rules
 

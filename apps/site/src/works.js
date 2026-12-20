@@ -11,18 +11,23 @@ export const KINDS = [["quran", "القرآن الكريم", "/quran"], ["hadith
 const ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر"];
 export const centName = (c) => (c === 15 ? "بلا تاريخ" : c === 1 ? "القرن الأول وما قبله" : "القرن " + ORD[c - 1]);
 
-let ready = null;
+/** One copy of a thing for every reader of this running copy of the site. What another reader's request began may never end
+ * (they left, and the runtime stopped it), so one who waits begins it again after a moment (as apps/api/src/shared.ts). */
+export function once(make, patience = 2500) {
+  let value, done = false, going = null;
+  const begin = (a) => { const p = make(...a).then((v) => { value = v; done = true; return v; }).finally(() => { if (going === p) going = null; }); going = p; p.catch(() => {}); return p; };
+  const join = (g, a) => { let t; return Promise.race([g, new Promise((ok, no) => { t = setTimeout(() => (done ? Promise.resolve(value) : going && going !== g ? join(going, a) : begin(a)).then(ok, no), patience); })]).finally(() => clearTimeout(t)); };
+  return (...a) => (done ? Promise.resolve(value) : going ? join(going, a) : begin(a));
+}
 export const asset = async (env, path) => { const r = await env.ASSETS.fetch(new URL(path, "https://dhadproject.org")); if (!r.ok) throw new Error("no " + path); return r.json(); };
 const kept = new Map();
 /** A data file of the site, kept in memory once read. Only for the small ones. */
-export const keep = (env, path) => { if (!kept.has(path)) kept.set(path, asset(env, path).catch((e) => { kept.delete(path); throw e; })); return kept.get(path); };
+export const keep = (env, path) => { if (!kept.has(path)) kept.set(path, once((e) => asset(e, path))); return kept.get(path)(env); };
 
-export function loadWorks(env) {
-  return (ready ??= (async () => {
-    const [d, x] = await Promise.all([asset(env, "/data/site/works.json"), asset(env, "/data/site/extra.json")]);
-    return build(d, x);
-  })().catch((e) => { ready = null; throw e; }));
-}
+export const loadWorks = once(async (env) => {
+  const [d, x] = await Promise.all([asset(env, "/data/site/works.json"), asset(env, "/data/site/extra.json")]);
+  return build(d, x);
+});
 
 export function build(d, extra) {
   const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], cover: extra.covers?.[r[0]], lead: r[10] ? r[10] - 1 : i, press: extra.halls[r[6]]?.id === "press" }));

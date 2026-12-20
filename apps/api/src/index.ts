@@ -3,6 +3,7 @@
 // It never calls an AI model.
 
 import { HELD, SECTION_OF } from "./held.ts";
+import { Shared } from "./shared.ts";
 import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
@@ -114,7 +115,7 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
 // Task texts are files of a GitHub release (packages/core/src/texts.ts). A pack is read whole once and
 // kept in the edge cache for good (packs never change), and the latest few stay in this Worker's memory.
 let packUrls: Map<number, string> | null = null;
-const packMemo = new Map<number, Promise<Uint8Array>>();
+const packMemo = new Shared<Uint8Array>({ size: 8 });
 async function packUrl(env: Env, id: number): Promise<string> {
   if (!packUrls?.has(id)) packUrls = new Map((await env.DB.prepare("SELECT id, url FROM packs").all<{ id: number; url: string }>()).results.map((r) => [r.id, r.url]));
   const url = packUrls.get(id);
@@ -122,10 +123,8 @@ async function packUrl(env: Env, id: number): Promise<string> {
   return url;
 }
 async function packBytes(env: Env, id: number): Promise<Uint8Array> {
-  const memo = packMemo.get(id);
-  if (memo) { packMemo.delete(id); packMemo.set(id, memo); return memo; }
-  const url = await packUrl(env, id);
-  const load = (async () => {
+  return packMemo.get(id, async () => {
+    const url = await packUrl(env, id);
     const cache = (globalThis as any).caches?.default as { match(r: Request): Promise<Response | undefined>; put(r: Request, res: Response): Promise<void> } | undefined;
     const key = new Request(url);
     const hit = cache ? await cache.match(key) : undefined;
@@ -141,11 +140,7 @@ async function packBytes(env: Env, id: number): Promise<Uint8Array> {
     const buf = await res.arrayBuffer();
     if (cache) await cache.put(key, new Response(buf, { headers: { "cache-control": "public, max-age=31536000, immutable" } }));
     return new Uint8Array(buf);
-  })();
-  packMemo.set(id, load);
-  load.catch(() => packMemo.delete(id));
-  while (packMemo.size > 8) packMemo.delete(packMemo.keys().next().value!);
-  return load;
+  });
 }
 const utf8 = new TextDecoder();
 /**
@@ -156,14 +151,9 @@ const utf8 = new TextDecoder();
 /** The end of an id range: every id that starts with p sorts in [p, upTo(p)), so the primary key finds them
  *  without reading the table (instr(id, p) = 1 reads every row). */
 const upTo = (p: string) => p + "\u{10FFFF}";
-const remembered = new Map<string, { at: number; value: Promise<any> }>();
+const remembered = new Shared<any>({ patience: 8000 });
 function remember<T>(key: string, ms: number, fn: () => Promise<T>): Promise<T> {
-  const hit = remembered.get(key);
-  if (hit && Date.now() - hit.at < ms) return hit.value;
-  const value = fn();
-  remembered.set(key, { at: Date.now(), value });
-  value.catch(() => remembered.delete(key));
-  return value;
+  return remembered.get(key, fn, ms);
 }
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 /** The per-section totals: every task row is read, so this is a snapshot, never a per-visit query. */
@@ -464,8 +454,8 @@ async function hydrate(env: Env, payload: string): Promise<any> {
  * pack is not in the edge cache yet, the whole pack is loaded once (and cached), as before.
  */
 async function packSlice(env: Env, id: number, start: number, length: number): Promise<Uint8Array> {
-  const memo = packMemo.get(id);
-  if (memo) return (await memo).subarray(start, start + length);
+  const memo = packMemo.peek(id);
+  if (memo) return memo.subarray(start, start + length);
   const cache = (globalThis as any).caches?.default as { match(r: Request): Promise<Response | undefined> } | undefined;
   if (cache && length > 0) {
     const url = await packUrl(env, id);
@@ -478,7 +468,7 @@ async function packSlice(env: Env, id: number, start: number, length: number): P
       // The cache answered with the whole pack: keep it, as packBytes would.
       console.log(`pack ${id}: the cache ignored the range`);
       const whole = new Uint8Array(await hit.arrayBuffer());
-      if (!packMemo.has(id)) { packMemo.set(id, Promise.resolve(whole)); while (packMemo.size > 8) packMemo.delete(packMemo.keys().next().value!); }
+      packMemo.put(id, whole);
       return whole.subarray(start, start + length);
     }
   }
@@ -1800,19 +1790,14 @@ async function hadithRange(env: Env, col: string, from: number, to: number) {
  * counts ours and every print (one per lineage) that has its text letter for letter; null when the work has no
  * other print to read against.
  */
-const agreementCache = new Map<string, Promise<any>>();
+const agreementCache = new Shared<any>({ size: 200 });
 function agreementFile(env: Env, path: string) {
-  let p = agreementCache.get(path);
-  if (!p) {
-    // Read from the repository, the same files the site deploys: a Worker's fetch of the site (its own domain, or
-    // dhad.pages.dev) ends in 522/523. A missing file is remembered; a failed fetch is tried again next time.
-    p = fetch(`https://raw.githubusercontent.com/tahaalrowaily/dhad/main/apps/site/public/data/agreement/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } } as any)
-      .then((r) => (r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status)))
-      .catch(() => { agreementCache.delete(path); return null; });
-    agreementCache.set(path, p);
-    if (agreementCache.size > 200) agreementCache.delete(agreementCache.keys().next().value!);
-  }
-  return p;
+  // Read from the repository, the same files the site deploys: a Worker's fetch of the site (its own domain, or
+  // dhad.pages.dev) ends in 522/523. A missing file is remembered; a failed fetch is tried again next time.
+  return agreementCache.get(path, async () => {
+    const r = await fetch(`https://raw.githubusercontent.com/tahaalrowaily/dhad/main/apps/site/public/data/agreement/${path}`, { cf: { cacheTtl: 3600, cacheEverything: true } } as any);
+    return r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status);
+  }).catch(() => null);
 }
 async function unitEvidence(env: Env, kind: "poem" | "hadith" | "quran", id: string) {
   const parts = id.split("/");
@@ -2568,17 +2553,13 @@ async function addNote(req: Request, env: Env) {
 }
 
 const COL_AR: Record<string, string> = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "موطأ مالك", ahmad: "مسند أحمد" };
-const findFiles = new Map<string, Promise<string | null>>();
+const findFiles = new Shared<string>({ size: 60 });
 /** A file of the hadith index, from the repository like the agreement files (a Worker cannot read its own site). */
-function findFile(env: Env, name: string) {
-  let p = findFiles.get(name);
-  if (!p) {
-    p = fetch(`https://raw.githubusercontent.com/tahaalrowaily/dhad/main/apps/site/public/data/hadith-find/${name}`, { cf: { cacheTtl: 86400, cacheEverything: true } } as any)
-      .then((r) => (r.ok ? r.text() : Promise.reject(r.status))).catch(() => { findFiles.delete(name); return null; });
-    findFiles.set(name, p);
-    if (findFiles.size > 60) findFiles.delete([...findFiles.keys()].find((k) => k !== "ids.json")!);
-  }
-  return p;
+function findFile(env: Env, name: string): Promise<string | null> {
+  return findFiles.get(name, async () => {
+    const r = await fetch(`https://raw.githubusercontent.com/tahaalrowaily/dhad/main/apps/site/public/data/hadith-find/${name}`, { cf: { cacheTtl: 86400, cacheEverything: true } } as any);
+    return r.ok ? r.text() : Promise.reject(r.status);
+  }).catch(() => null);
 }
 let hadithIds: string[] | null = null;
 /** The hadiths that have these words: how many, and the first of them, each with the part that has the words. Their texts are the stored ones. */

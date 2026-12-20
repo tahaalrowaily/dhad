@@ -24,9 +24,17 @@ const PILL_OFF = ["home", "give", "work", "read"];
 const TONE = 'try{var r=document.documentElement,g=function(k,d){return localStorage.getItem("dhad-"+k)||d};r.dataset.tone=g("tone","paper");r.style.setProperty("--rs",[.86,.93,1,1.12,1.26,1.42][g("size",2)]);r.style.setProperty("--rl",[.88,.94,1,1.1,1.2][g("lead",2)])}catch(e){}';
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
+/** Changes when the preview pictures are drawn anew (apps/site/lib/card.ts): the apps that show links keep a picture by its address. */
+export const CARD = 2;
+/** What the page's preview picture says: its kind, its title, the line under it and its book's cover. p.card gives what the title alone does not. */
+export function cardFor(p) {
+  if (p.path === "/" || (p.status ?? 200) !== 200 || p.view === "search") return null;
+  const [, a, b] = p.trail ?? [], k = (b && a?.[0] === "اقرأ" ? b : a)?.[0], m = /^([^،]+)،\s*(.+)$/.exec(p.title) ?? [0, p.title, ""], o = { t: m[1], b: m[2], ...p.card };
+  return { ...(k && !o.t.startsWith(k) ? { k } : {}), ...o };
+}
 /** The whole page. p: { title, desc, path, view, body, ld, robots, image, lang }. path is the one address search engines should keep. */
 export function page(p) {
-  const home = p.path === "/", title = home ? `ضاد، ${OPEN}` : `${p.title} | ضاد`, at = HOST + p.path, desc = String(p.desc ?? OPEN).replace(/\s+/g, " ").trim().slice(0, 300), img = HOST + (p.image ?? "/card/site.png");
+  const card = cardFor(p), home = p.path === "/", title = home ? `ضاد، ${OPEN}` : `${p.title} | ضاد`, at = HOST + p.path, desc = String(p.desc ?? OPEN).replace(/\s+/g, " ").trim().slice(0, 300), img = HOST + (p.image ?? (card ? `/card/page.png?at=${encodeURIComponent(p.path.split("?")[0])}&v=${CARD}` : `/card/site.png?v=${CARD}`));
   const data = [...(p.ld ? [p.ld].flat() : [])];
   if (p.trail?.length) data.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: p.trail.map(([name, h], i) => ({ "@type": "ListItem", position: i + 1, name, ...(h ? { item: HOST + h } : {}) })) });
   const v = p.view;
@@ -41,7 +49,7 @@ ${p.robots ? `<meta name="robots" content="${p.robots}">` : `<meta name="robots"
 ${home ? `<meta name="google-site-verification" content="hE8AUBMUv8kSbXRYK7wGGc3_5aB6bHTalzVO62bUMpw">\n` : ""}<link rel="canonical" href="${esc(at)}">
 <meta property="og:site_name" content="ضاد"><meta property="og:type" content="${p.og ?? (home ? "website" : "article")}"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="${esc(at)}">
 <meta property="og:title" content="${esc(home ? title : p.title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">${card ? `<meta name="dhad-card" content="${esc(JSON.stringify(card))}">` : ""}
 <meta name="theme-color" content="#f6efdd">
 <link rel="icon" href="/a/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/a/icon-180.png"><link rel="manifest" href="/a/site.webmanifest">
 <script>${TONE}</script>

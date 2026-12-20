@@ -1,6 +1,6 @@
 // The books of other languages: their covers, one book, and a chapter in Arabic with its original.
 import { HOST, N, badge, beside, count, crumbs, dot, esc, factsBox, link, none, num, pager, part, seg, url } from "../kit.js";
-import { UNIT, trCover } from "../works.js";
+import { UNIT, trCover, trFace } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, takeSheet, useBtn } from "../parts.js";
 import { api, often } from "../data.js";
 import { sheetOr } from "../texts.js";
@@ -54,7 +54,7 @@ export async function shelfBook(c, id) {
   const { env } = c, d = await api(env, "/api/shelf/" + encodeURIComponent(id)); if (!d?.id) return null;
   const at = "/translations/" + id, s = stateTr(d), name = nameOfTr(d), by = byOfTr(d), mates = d.author ? ((await often(env, url("/api/shelf", { q: String(d.author).replace(/\s*\([^)]*\)/g, "") }), 3600e3))?.books ?? []).filter((b) => b.author === d.author && b.id !== d.id).slice(0, 8) : [];
   return {
-    view: "work", path: at, title: `${name}${by ? "، " + by : ""}`, og: "book", ttl: 3600, robots: d.title_ar ? "" : "noindex,follow", image: d.cover ? `/pics/${id}/cover.jpg` : undefined, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["كتب تُترجم", "/translations"], [name]],
+    view: "work", path: at, title: `${name}${by ? "، " + by : ""}`, og: "book", ttl: 3600, robots: d.title_ar ? "" : "noindex,follow", card: { t: name, alt: "كتاب من " + langName(d.lang), b: by, ...trFace(d) }, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["كتب تُترجم", "/translations"], [name]],
     desc: `${name}${by ? "، " + by : ""} (${d.title}): كتاب من ${langName(d.lang)} ${s ? "يُترجم إلى العربية، والترجمة بجانب أصلها" : "ينتظر من يترجمه إلى العربية"}، ${count(d.chapters.length, "فصل واحد", "فصلان", "فصول", "فصلاً")}.`,
     ld: { "@context": "https://schema.org", "@type": "Book", name, alternateName: d.title, inLanguage: s ? "ar" : d.lang, url: HOST + at, author: { "@type": "Person", name: by }, ...(d.year ? { datePublished: String(d.year) } : {}), isAccessibleForFree: true },
     body: `<div class="pg-w s${s}">${crumbs([...readCrumbs("tr"), [cutName(name)]])}<header>${trCover(d)}<div>${badge(s, ["", "بدأت ترجمته", "موثوق"][s] || undefined)}<h1>${own(d, name)}</h1><p class="by-l">${esc(by)}</p>${d.title_ar ? `<p class="by-l"><bdi lang="${esc(d.lang)}">${esc(d.title)}</bdi></p>` : ""}<div class="acts">${s < 2 ? giveBtn("تطوّع لترجمته", { at }) : ""}<a class="btn${s === 2 ? " pri" : ""}" href="${at}/1">${s ? "اقرأ" : "اقرأ الأصل"}</a></div></div></header>
@@ -77,7 +77,7 @@ export async function chapter(c, id, n) {
   const rd = !some ? `<div class="trn one"><div class="pro raw">${d.data.map((p) => one(p, false)).join("")}</div></div>` : v === "orig" ? `<div class="pairs">${d.data.map(both).join("")}</div>` : v === "names" ? part("الأسماء في هذا الكتاب", `<table class="fmt nmt"><thead><tr><th>في الأصل</th><th>في الترجمة</th></tr></thead><tbody>${names.map((t) => `<tr><td lang="${esc(d.lang)}" dir="${dirOf(d.lang)}">${esc(t.src)}</td><td>${esc(t.ar)}</td></tr>`).join("")}</tbody></table>`, "كل اسم يُكتب بصورة واحدة في فصول الكتاب كلها.") : `<div class="trn one"><div class="pro">${d.data.map((p) => (p.ar ? one(p, true) : gap(p))).join("")}</div></div>`;
   const who = (f) => [...new Set(d.data.map((p) => p[f]).filter(Boolean))], nav = (x) => (x ? [`${book}/${x}${v === "orig" ? "?v=orig" : ""}`, (() => { const y = d.chapters.findIndex((z) => x >= z.from && x <= z.to), z = d.chapters[y]; return d.chapters.length < 2 ? "المقطع " + num(x) : `الفصل ${num(y + 1)}${z && x > z.from ? "، تتمته" : ""}`; })()] : null);
   return {
-    view: "read", path: at, title: `${name}${d.chapters.length > 1 ? `، الفصل ${num(k + 1)}` : ""}${by ? "، " + by : ""}`, robots: some ? "" : "noindex,follow", ttl: 3600, trail: [["ضاد", "/"], ["كتب تُترجم", "/translations"], [name, book], [`الفصل ${num(k + 1)}`]], desc: some ? `${cite}: ${ar.join(" ").slice(0, 260)}` : `${cite}: النص الأصلي ب${langName(d.lang)}، وترجمته تنتظر متطوّعاً.`,
+    view: "read", path: at, card: { t: name, alt: "كتاب من " + langName(d.lang), b: [d.chapters.length > 1 ? `الفصل ${num(k + 1)}` : "", by].filter(Boolean).join("، "), ...trFace(d) }, title: `${name}${d.chapters.length > 1 ? `، الفصل ${num(k + 1)}` : ""}${by ? "، " + by : ""}`, robots: some ? "" : "noindex,follow", ttl: 3600, trail: [["ضاد", "/"], ["كتب تُترجم", "/translations"], [name, book], [`الفصل ${num(k + 1)}`]], desc: some ? `${cite}: ${ar.join(" ").slice(0, 260)}` : `${cite}: النص الأصلي ب${langName(d.lang)}، وترجمته تنتظر متطوّعاً.`,
     ld: some ? { "@context": "https://schema.org", "@type": "Chapter", name: `${name}، الفصل ${num(k + 1)}`, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Book", name, url: HOST + book, author: { "@type": "Person", name: by } } } : undefined,
     body: reading({
       type: "tr", crumbs: crumbs([...back, [d.chapters.length > 1 ? "الفصل " + num(k + 1) : "النص"]]), title: own(d, name), sub: [esc(by), sub, d.chapters.length > 1 ? `الفصل ${num(k + 1)} من ${num(d.chapters.length)}` : ""].filter(Boolean).join("، "), state: s,

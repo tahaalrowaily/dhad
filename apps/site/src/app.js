@@ -1,5 +1,5 @@
 // The site, page by page: an address comes in, a whole page goes out. One handler for every address that is not a file.
-import { page } from "./parts.js";
+import { CARD, page } from "./parts.js";
 import { loadWorks } from "./works.js";
 import { Busy } from "./data.js";
 import { none } from "./kit.js";
@@ -30,7 +30,7 @@ export async function handle(request, env, { cache = null, waitUntil = (p) => p 
   if (/\.[a-z0-9]{2,11}$/i.test(url.pathname) && !/^\/(?:sitemap|robots|llms)[\w-]*\.(?:xml|txt)$/.test(url.pathname) && !/^\/scans\//.test(url.pathname)) return null;
   if (url.pathname.length > 1 && url.pathname.endsWith("/")) return new Response(null, { status: 301, headers: { location: url.pathname.replace(/\/+$/, "").replace(/^\/+/, "/") + url.search } });
   const e = { API: env.API, ASSETS: env.ASSETS, ip: request.headers.has("cf-connecting-ip") ? (request.headers.get("cf-connecting-ip") + url.pathname).slice(0, 300) : "" };
-  const key = cache && new Request(`${url.origin}${url.pathname}${url.search}${url.search ? "&" : "?"}_v=${V}`), hit = key && await cache.match(key);
+  const key = cache && new Request(`${url.origin}${url.pathname}${url.search}${url.search ? "&" : "?"}_v=${V}-${CARD}`), hit = key && await cache.match(key);
   const fresh = async () => {
     let r;
     try { r = (await seo(url, e)) ?? (await draw(request, e, url)); } catch (x) {

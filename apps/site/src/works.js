@@ -105,6 +105,9 @@ export function setTitle(title, W, H, em, top) {
 const byName = (s, n = 34) => { const t = String(s); return (t.length <= n ? t : t.slice(0, n + 1).replace(/\s\S*$/, "")).replace(/[\s,;،&]+$/, ""); };
 /** What an Arabic book is drawn with, by its hall: patterns, doors, stars and lines alone for the Quran, hadith and fiqh. */
 const HALL_ART = ["sacred", "sacred", "sacred", "poetry", "stories", "language", "arabs", "society", "science", "press"];
+/** The same cover for the page's link-preview picture (apps/site/lib/card.ts): a photograph's address, or what to draw. */
+export const face = (w) => (PIC[w.id] ? { pic: PIC[w.id] } : w.cover ? { pic: `/pics/scan-${w.id}/cover.jpg` } : { art: [w.id, HALL_ART[w.hall] ?? "language"] });
+export const trFace = (b) => (b.cover ? { pic: `/pics/${b.id}/cover.jpg` } : { art: [b.id, b.subject, b.title] });
 export function cover(w) {
   const pic = PIC[w.id]; if (pic) return `<span class="ck pic"><img src="${pic}" alt="" loading="lazy" decoding="async"></span>`;
   const au = byName(String(w.author).split("،")[0], 26);

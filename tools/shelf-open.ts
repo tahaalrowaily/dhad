@@ -184,10 +184,12 @@ export function unfit(text: string, maths: number): string | null {
 
 const dirs = (work: string, n: number) => readdirSync(join(work, "raw", String(n))).sort().map((f) => readFileSync(join(work, "raw", String(n), f), "utf8")).join("\n\n");
 export function list(work: string, tsv = "data/translated/open.tsv"): Book[] {
-  const by = new Map((JSON.parse(readFileSync(join(work, "open-works.json"), "utf8")) as Open[]).map((o) => [o.n, o])), out: Book[] = [];
+  const all = JSON.parse(readFileSync(join(work, "open-works.json"), "utf8")) as Open[], by = new Map(all.map((o) => [o.n, o])), out: Book[] = [];
+  // A record number five records share (…/49609.2 and others read as 2) names no one book.
+  const many = new Set(all.map((o) => o.n).filter((n, i, ns) => ns.indexOf(n) !== i));
   for (const l of readFileSync(tsv, "utf8").split(/\r?\n/)) {
     if (!l) continue; const [n, ar, subject, who] = l.split("\t"), o = by.get(+n);
-    if (!o || !existsSync(join(work, "txt-open", n + ".txt"))) continue;
+    if (!o || many.has(o.n) || !existsSync(join(work, "txt-open", n + ".txt"))) continue;
     out.push({ n: o.n, title: full(o).slice(0, 300), author: makers(o).slice(0, 200), lang: "en", subject, ar: [ar, who], pop: 0, year: o.y ? +o.y : undefined, file: `txt-open/${n}.txt`,
       src: { prefix: "doab", name: `${o.pub ? o.pub + ", " : ""}${licence(o.lic)}`, url: o.uri } } as Book);
   }

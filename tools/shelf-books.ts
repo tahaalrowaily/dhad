@@ -95,6 +95,8 @@ function real(p: Para): boolean {
 }
 /** Cuts what stands before the text (title page, list of chapters) and after it (index, publisher's lists). */
 export function trim(paras: Para[]): Para[] {
+  // An open-licence book opens with its licence notice (tools/shelf-open.ts), which always stays.
+  if (paras[0]?.t === "About this text") return [...paras.slice(0, 2), ...trim(paras.slice(2))];
   // The volunteers' own notes about their copy, first or last.
   const NOTE = /^\W*(?:e?text )?(?:transcriber|transcription|anmerkungen? zur transkription|notes? (?:du|de la|sur la|de) transcri|note al testo|nota d\w* (?:trascri|transcri)|opmerkingen van de bewerker|etext editor|(?:the following )?typographical errors|list of corrections)/i;
   const n0 = paras.slice(0, 12).findIndex((p) => NOTE.test(p.t));

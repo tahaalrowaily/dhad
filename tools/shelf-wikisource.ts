@@ -13,6 +13,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, wri
 import { join } from "node:path";
 import { wc } from "./shelf-books.ts";
 import type { Book } from "./shelf-many.ts";
+import { said } from "./wiki-said.ts";
 
 export interface Page { ns: number; t: string; id: number; rev: number; r?: string; x?: string }
 export interface Person { q: string; b?: number | null; d: number; ar?: string; en?: string }
@@ -68,7 +69,7 @@ export const authorsOf = (work: string, lang: string) => {
 /* ---------------- wikitext to text ---------------- */
 const DROP = /^(?:header|head|nop|toc|notoc|ref|reflist|references|примечани|приміт|pd|лиценз|licen|навигац|категор|category|default|отексте|заголовок|textinfo|navigac|fej$|titlu$|eser|dane tekstu|nagłówek|κεφαλ|머리말|başlıq|سرصفحه|پانویس|مالکیت|ანონსი|đầu đề|page ?break|anchor|якорь|img|image|файл|rule|черта|сноск|скан|source|източ|wikipedia|вики|other|неоднознач|copyright|autorsk|przypis|epub|forma$|redakční pozn|kramerius|javascript|float|clear|-$|—)/i;
 /** The text of a page: markup gone, headings and verse marked, each paragraph between blank lines. */
-export function clean(x: string): string {
+export function clean(x: string, lang = ""): string {
   let s = uncomment(x).replace(/\r/g, "").replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "").replace(/<\/?(?:onlyinclude|includeonly)>/gi, "")
     .replace(/<ref\b[^>]*\/>/gi, "").replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, "").replace(/<(gallery|math|timeline|score|style|templatestyles)\b[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<templatestyles[^>]*>/gi, "")
     .replace(/__[A-Z]+__/g, "").replace(/<br\s*\/?>/gi, "\n").replace(/<(?:hr|references)[^>]*>/gi, "\n\n");
@@ -81,6 +82,8 @@ export function clean(x: string): string {
     s = s.replace(/\{\{([^{}]*)\}\}/g, (_, b: string) => {
       // A bar inside a link is not a separator.
       const parts = b.replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g, "[[$1\u0001$2]]").split("|").map((p) => p.replace(/\u0001/g, "|")), name = parts[0].trim();
+      const own = lang ? said(lang, name, parts.slice(1)) : undefined;
+      if (own !== undefined) return own;
       const args = parts.slice(1), named = args.filter((a) => /^\s*[\p{L}\d _-]{2,30}\s*=/u.test(a)), plain = args.filter((a) => !named.includes(a)).map((a) => a.replace(/^\s*[12]\s*=/, ""));
       const tagged = args.map((a) => /^\s*(?:1|2|text|текст|متن|szöveg)\s*=([\s\S]*)$/i.exec(a)?.[1]).filter(Boolean) as string[];
       // A verse of two halves: {{ب|صدر|عجز}}, {{شعر|…}}.
@@ -94,19 +97,21 @@ export function clean(x: string): string {
   }
   // Tables, the inner ones first: a row a line, its cells between bars.
   const CELL = /^(?:\s*(?:rowspan|colspan|style|align|valign|width|height|class|border|cellpadding|cellspacing|bgcolor|scope|nowrap|id|lang|dir)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s|]+)\s*;?)+\s*(?:\||$)/i;
-  for (let i = 0; i < 4 && s.includes("{|"); i++) s = s.replace(/\{\|(?:(?!\{\|)[\s\S])*?\n[ \t]*\|\}/g, (t) => "\n\n" + t.replace(/\n[ \t]*\|\}$/, "").replace(/^\{\|[^\n]*/, "").split(/\n[ \t]*\|-[^\n]*/).map((r) => r.split(/\n[ \t]*[|!]\+?|\|\||!!/).map((c) => c.replace(CELL, "").trim()).filter((c) => /\S/.test(c)).join("\n")).filter(Boolean).join("\n\n") + "\n\n");
+  for (let i = 0; i < 4 && s.includes("{|"); i++) s = s.replace(/\{\|(?:(?!\{\|)[\s\S])*?\n[ \t]*\|\}/g, (t) => "\n\n" + t.replace(/\n[ \t]*\|\}$/, "").replace(/^\{\|[^\n]*/, "").split(/\n[ \t]*\|-[^\n]*/).map((r) => r.split(/\n[ \t]*[|!]\+?|\|\||!!/).map((c) => c.replace(CELL, "").replace(/^\s*\|/, "").trim()).filter((c) => /\S/.test(c)).join("\n")).filter(Boolean).join("\n\n") + "\n\n");
   // What is left of a table or a template that was never closed.
   s = s.replace(/^[ \t]*(?:\{\||\|-|\|\}|\}\}?[ \t]*$)[^\n]*$/gm, "").replace(/^[ \t]*[|!][ \t]*(?=(?:style|align|width|class|colspan|rowspan)\s*=)[^|\n]*\|?/gm, "").replace(/\{\{\s*[\p{L}\d]{1,12}\s*\|(?:[a-z ]+=[^|{}\n]*\|)*/gu, "");
   s = s.replace(/<poem[^>]*>([\s\S]*?)<\/poem>/gi, (_, b: string) => poemOf(b));
   s = s.replace(/\[\[(?:[^\]|:]{2,20}):[^\]|]*\.(?:jpe?g|png|svg|gif|tiff?|djvu|pdf|ogg|webp)[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi, "")
     .replace(/\[\[\s*(?:category|категория|категорія|kategori[ea]?|kategória|רשות|קטגוריה|رده|تصنيف|분류|カテゴリ|thể loại|κατηγορία|კატეგორია|categorie|श्रेणी|वर्गः|বিষয়শ্রেণী|կատեգորիա|kateqoriya|분류|[a-z]{2,3}(?:-[a-z]+)?)\s*:[^\]]*\]\]/gi, "")
-    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1").replace(/\[?https?:\/\/[^\s\]]+\]?/g, "")
+    .replace(/\[\[[^\[\]|]*\|((?:[^\[\]]|\[[^\[\]]*\])*)\]\]/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1").replace(/\[?https?:\/\/[^\s\]]+\]?/g, "")
     // A heading written over several lines.
     .replace(/^[ \t]*(={2,6})[ \t]*([^\n=]*(?:\n[^\n=]*){1,5}?)\1[ \t]*$/gm, (_, n: string, h: string) => (/\p{L}/u.test(h) && h.length < 300 && !/\n\s*\n/.test(h) ? `${n} ${h.replace(/\s+/g, " ").trim()} ${n}` : _))
     .replace(/^[ \t]*(={1,6})\s*(.*?)\s*\1[ \t]*$/gm, (_, _n, h: string) => (/\p{L}|\p{N}/u.test(h) ? `\n\n\n\n${HEADING}${h}\n\n` : "\n\n"))
     .replace(/<[^>]+>/g, "").replace(/'{2,}/g, "").replace(/^[ \t]*[*#:;]+[ \t]*(.*)$/gm, "\n\n$1\n\n")
     .replace(/&nbsp;/g, " ").replace(/&#(x?)([0-9a-f]+);/gi, (_, h, n) => { try { return String.fromCodePoint(parseInt(n, h ? 16 : 10)); } catch { return ""; } }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&(?:shy|zwnj);/g, "").replace(/&mdash;/g, "—").replace(/&ndash;/g, "–").replace(/&amp;/g, "&").replace(/&[a-z]+;/gi, " ")
     .replace(/[{}]{2,}|\[\[|\]\]|<>|>{2,}/g, "").replace(/^[^\n]{0,120}\.(?:png|jpe?g|svg|gif|tiff?)\|[^\n]*$/gim, "").replace(/([ა-ჿ])\{([^{}\n]{1,40})\}|\{([^{}\n]{1,40})\}(?=[ა-ჿ])/g, "$1$2$3");
+  // Cells of a table cut by the end of its page: their styling and their bars.
+  if (lang) s = s.replace(/^[ \t]*(?:(?:rowspan|colspan|width|align|valign|nowrap)\s*=\s*"?[\w%]+"?[ \t]*|(?:[a-z-]+:[^|\n;]{1,40};?[ \t]*)){1,6}\|/gm, "").replace(/^([\u2063\u2064]?)[ \t]*\|{1,2}[ \t]*(?=\S)/gm, "$1").replace(/[ \t]*\|[ \t]*-?[\d.]*(?:em|px|%)?[ \t]*$/gm, "").replace(/^[^|\n]{2,160}\/([^|\/\n]{2,120})\|(?=\S)/gm, "");
   return s.replace(/[ \t\u3000]+$/gm, "").replace(/^[ \t\u3000]+(?=\S)/gm, "").replace(/\n{6,}/g, "\n\n\n\n\n").trim();
 }
 
@@ -236,7 +241,7 @@ async function text(lang: string, work: string, ids: Set<number>) {
       const used = new Set<string>(), seen = new Set<string>(); let out = "", asked = 0, gone = 0;
       for (const t of order([...all.keys()], all)) {
         const x = all.get(t)!.replace(/\{\{(?:ROOT|BASE|FULL)?PAGENAME\}\}/g, root).replace(PAGES, (m) => shown(m).filter((k) => { if (used.has(k)) return false; used.add(k); asked++; if (!page.has(k)) gone++; return true; }).map((k) => (page.get(k) ?? "").replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "").trim()).join("\n"));
-        const c = parts(trim(clean(x)));
+        const c = parts(trim(clean(x, lang)));
         // The same text again on another page of the work (the whole on one page, a second listing).
         const run = runs(c);
         if (run.length > 60 && run.filter((r) => seen.has(r)).length > run.length * 0.35) continue;

@@ -144,7 +144,7 @@ async function text(lang: string, work: string, ids: Set<number>) {
     put(k); const book = new Map<string, [number, string][]>();
     for await (const l of lines(at(k))) { const p = JSON.parse(l) as { t: string; x?: string }, a = place(p.t)!; if (!p.x || /pagequality level="[012]"/.test(p.x.slice(0, 300))) continue; let g = book.get(a[0]); if (!g) book.set(a[0], (g = [])); g.push([a[1], p.x]); }
     for (const [scan, ps] of book) {
-      const w = by.get(scan)!, out = headings(parts(trim(clean(joined(ps.sort((a, b) => a[0] - b[0]).map((p) => p[1])))))), words = wc(out);
+      const w = by.get(scan)!, out = headings(parts(trim(clean(joined(ps.sort((a, b) => a[0] - b[0]).map((p) => p[1])), lang)))), words = wc(out);
       if (words < 1500) { short.push(`${w.id}\t${words}`); continue; }
       writeFileSync(join(work, "txt-" + lang, `${w.id}.txt`), `*** START OF THE PROJECT GUTENBERG EBOOK ***\n\n${out}\n\n*** END OF THE PROJECT GUTENBERG EBOOK ***\n`); n++;
     }

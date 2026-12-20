@@ -1,6 +1,6 @@
 // The library: its front, the whole list, search, and the page of each kind.
 import { I, N, bare, count, crumbs, cut, dot, esc, more, none, num, pager, url } from "../kit.js";
-import { COL, KINDS, KIND_AR, KIND_MANY, SORT, authorHref, byLine, cent, centName, colOf, cover, findWorks, first, href, pick, sizeOf, worksCount } from "../works.js";
+import { COL, KINDS, KIND_AR, KIND_MANY, SORT, authorHref, byLine, cent, centName, colOf, cover, findWorks, first, foreign, href, pick, sizeOf, worksCount } from "../works.js";
 import { trRow } from "./shelf.js";
 import { authorRow, bookLine, bookRow, field } from "../parts.js";
 import { maybe, often } from "../data.js";
@@ -124,8 +124,8 @@ export function hadithKind({ C }) {
 }
 const ERAS = [["الجاهلية", 0, 1], ["صدر الإسلام والعصر الأموي", 2, 132], ["العصر العباسي", 133, 656], ["بعد العباسيين", 657, 1213], ["العصر الحديث", 1214, 9999]];
 export function poetryKind({ C }) {
-  const L = C.W.filter((w) => w.kind === "diwan"), many = (w) => L.filter((x) => x.author === w.author).length > 1, y = (w) => w.died || 9999;
-  return page("diwan", { desc: `${N(L.length)} ديواناً من الجاهلية إلى عصر النهضة، فيها ${N(C.extra.verses)} بيت: النص والوزن والشرح.`, body: `${head("الشعر", `${N(L.length)} ديواناً، فيها ${N(C.extra.verses)} بيت، من الجاهلية إلى عصر النهضة.`)}<a class="one-h" href="/poetry/mutanabbi-diwan/123"><span class="v">على قدر أهل العزم تأتي العزائم</span><i>المتنبي، مشكولة وموزونة</i></a>${ERAS.map(([t, a, b]) => { const G = L.filter((w) => y(w) >= a && y(w) <= b).sort((p, q) => y(p) - y(q)); return G.length ? `<section class="sec"><h2>${t}<i>${N(G.length)}</i></h2><div class="dws">${G.map((w) => `<a href="${href(w)}">${many(w) ? `<b>${esc(w.title.replace(/^ديوان /, ""))}<small>${esc(first(w.author))}</small></b>` : `<b>${esc(first(w.author) || w.title.replace(/^ديوان /, ""))}</b>`}<i>${sizeOf(w)}</i></a>`).join("")}</div></section>` : ""; }).join("")}` });
+  const L = C.W.filter((w) => w.kind === "diwan"), many = (w) => L.filter((x) => x.author === w.author).length > 1, y = (w) => (foreign(w) ? 9999 : w.died || 9999);
+  return page("diwan", { desc: `${N(L.length)} ديواناً من الجاهلية إلى عصر النهضة، فيها ${N(C.extra.verses)} بيت: النص والوزن والشرح.`, body: `${head("الشعر", `${N(L.length)} ديواناً، فيها ${N(C.extra.verses)} بيت، من الجاهلية إلى عصر النهضة.`)}<a class="one-h" href="/poetry/mutanabbi-diwan/123"><span class="v">على قدر أهل العزم تأتي العزائم</span><i>المتنبي، مشكولة وموزونة</i></a>${ERAS.map(([t, a, b]) => { const G = L.filter((w) => y(w) >= a && y(w) <= b).sort((p, q) => y(p) - y(q)); return G.length ? `<section class="sec"><h2>${t}<i>${N(G.length)}</i></h2><div class="dws">${G.map((w) => `<a href="${href(w)}">${many(w) || foreign(w) ? `<b>${esc(w.title.replace(/^ديوان /, ""))}<small>${esc(first(w.author))}</small></b>` : `<b>${esc(first(w.author) || w.title.replace(/^ديوان /, ""))}</b>`}<i>${sizeOf(w)}</i></a>`).join("")}</div></section>` : ""; }).join("")}` });
 }
 export const wordForm = (v = "", ph = "كلمة أخرى، مثل: صبر") => `<form class="wdf" action="/word"><input name="w" aria-label="كلمة" autocomplete="off" placeholder="${ph}" value="${esc(v)}"><button class="btn${v ? " pri" : ""}">ابحث</button></form>`;
 export function dictKind({ C }) {

@@ -187,8 +187,10 @@ async function statsTotals(env: Env) {
  * refreshes them every ten minutes anyway), so no visit waits for a full scan however large the data grows.
  */
 const SNAPSHOTS: Record<string, { ms: number; fn: (env: Env) => Promise<unknown> }> = {
-  stats: { ms: 10 * 60e3, fn: statsTotals },
-  showcase: { ms: 10 * 60e3, fn: (env) => showcase(env) },
+  // One is made anew at each ten-minute run, so together they may ask for six an hour at most: more, and the hourly
+  // ones come round late (2026-12-20: the books' list was two and a half hours old).
+  stats: { ms: 25 * 60e3, fn: statsTotals },
+  showcase: { ms: 60 * 60e3, fn: (env) => showcase(env) },
   // Seven counts over every submission, asked for by most pages: 1,800 times an hour before it was kept.
   quality: { ms: 60 * 60e3, fn: (env) => quality(env) },
   "books-summary": { ms: 60 * 60e3, fn: (env) => listBooks(env, null, true) },

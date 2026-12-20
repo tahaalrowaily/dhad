@@ -43,7 +43,7 @@ if (import.meta.main) {
   writeFileSync("apps/site/public/data/scans.json", JSON.stringify(Object.fromEntries(all.map((x) => [x.id, x.title]))) + "\n");
   writeFileSync("apps/site/public/data/scan-sources.json", JSON.stringify(Object.fromEntries(all.filter((x) => x.source && x.source !== "bibalex")
     .map((x) => [x.id, LIBRARY_NAMES[x.source] ?? "مكتبة أمريكية"]))) + "\n");
-  const record = ({ id, ia, sub, leaves, title, poet, author, year }: any) => JSON.stringify({ id, ia, sub, leaves, title, poet, author: author || undefined, year });
+  const record = ({ id, ia, sub, full, leaves, title, poet, author, year }: any) => JSON.stringify({ id, ia, sub, full, leaves, title, poet, author: author || undefined, year });
   writeFileSync(`${out}/scan-items.sql`, items.map((x) =>
     `INSERT INTO scan_items (id, title, author, year, press, pages, died, task, rnd) VALUES (${q(x.id)}, ${q(x.title)}, ${q(x.poet ?? x.author)}, ${q(x.year)}, ${q(x.press)}, ${Number(x.pages)}, ${Number(x.died) || "NULL"}, ${q(record(x))}, abs(random() % 1000000000) / 1000000000.0) ` +
     "ON CONFLICT(id) DO UPDATE SET title = excluded.title, author = excluded.author, year = excluded.year, press = excluded.press, pages = excluded.pages, died = excluded.died, task = excluded.task, rnd = COALESCE(rnd, excluded.rnd);").join("\n") + "\n");

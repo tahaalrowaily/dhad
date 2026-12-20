@@ -28,7 +28,9 @@ import { csv } from "./shelf-list.ts";
 import { REPO, packsSql } from "./pack-texts.ts";
 import { makeBook, sizeOf, type Listed } from "./shelf-books.ts";
 
-export interface Book extends Listed { ar: [string, string]; pop: number }
+/** `src` and `file`: a book that is not Project Gutenberg's (tools/shelf-wikisource.ts), where its text is under <work>. */
+export interface Book extends Listed { ar: [string, string]; pop: number; src?: Source; file?: string }
+export interface Source { prefix: string; name: string; url: string }
 interface Agent { r: string; id: number; n?: string; b?: string | null; d?: string | null }
 interface Rec { n: number; t: string; ag: Agent[]; dl: number; marc260?: string | string[]; marc906?: string | string[] }
 
@@ -96,9 +98,9 @@ function printed(raw: string): number | undefined {
 }
 function cutBook(work: string, b: Book): Cut {
   try {
-    const raw = readFileSync(join(work, "txt", b.n + ".txt"), "utf8"), m = makeBook(b, raw);
+    const raw = readFileSync(join(work, b.file ?? join("txt", b.n + ".txt")), "utf8"), m = makeBook(b, raw);
     if (m.words < 300) return { n: b.n, error: "under 300 words" };
-    const cf = join(work, "covers", b.n + ".jpg"), cover = existsSync(cf) && !/cover[^.\n]{0,80}\n?[^.\n]{0,80}(?:created|generated|made|produced|prepared|designed|modified)\s+by\s+(?:the\s+)?(?:transcriber|thiers)/i.test(raw) && !/(?:created|made)\s+(?:a|the)\s+(?:new\s+)?cover/i.test(raw) ? readFileSync(cf) : null;
+    const cf = join(work, "covers", (b.src ? b.src.prefix + "-" : "") + b.n + ".jpg"), cover = existsSync(cf) && !/cover[^.\n]{0,80}\n?[^.\n]{0,80}(?:created|generated|made|produced|prepared|designed|modified)\s+by\s+(?:the\s+)?(?:transcriber|thiers)/i.test(raw) && !/(?:created|made)\s+(?:a|the)\s+(?:new\s+)?cover/i.test(raw) ? readFileSync(cf) : null;
     return { n: b.n, parts: m.passages.map((p) => gz({ paras: p.paras, kinds: p.kinds })), words: m.passages.map((p) => p.words), chapters: m.chapters, names: gz({ names: m.names, opening: m.passages.slice(0, 3).flatMap((p) => p.paras) }), cover, size: cover ? sizeOf(cover) : null, total: m.words, ...(b.year ? {} : { year: printed(raw) }) };
   } catch (e) { return { n: b.n, error: String((e as Error).message) }; }
 }
@@ -127,7 +129,7 @@ export class Bytes {
 }
 
 /** One book's row and its search words. */
-export function rowSql(b: Book, source: { prefix: string; name: string; url: string }, idx: string, passages: number, words: number, meta: object): string {
+export function rowSql(b: Book, source: Source, idx: string, passages: number, words: number, meta: object): string {
   const id = `${source.prefix}-${b.n}`, find = findWords([b.title, b.author.replace(/\([^)]*\)/g, ""), ...b.ar].join(" "));
   const m = { ar: b.ar, ...meta, source: source.name, url: source.url, ...(b.year ? { year: b.year } : {}), ...(b.people?.length ? { people: b.people } : {}) };
   return `INSERT OR IGNORE INTO shelf (id, kind, title, author, lang, subject, meta, idx, passages, words, goal, rnd, pop, find) VALUES (${[id, "translated", b.title, b.author, b.lang, b.subject, JSON.stringify(m), idx, passages, words, 0, place(b.n), b.pop, find.join(" ")].map(sql).join(", ")});\nINSERT OR IGNORE INTO shelf_words (word, book) SELECT value, ${sql(id)} FROM json_each(${sql(JSON.stringify(find))});`;
@@ -138,14 +140,14 @@ async function build(work: string, list: Book[], out: string, tag: string, first
   const bytes = new Bytes(out, first, tag), rows: string[] = [], bad: string[] = [], n = Math.max(2, Math.min(10, availableParallelism() - 2));
   let at = 0, passages = 0, words = 0, covers = 0;
   const add = (b: Book, c: Cut) => {
-    if (c.error) { bad.push(`${b.n}\t${c.error}`); return; }
+    if (c.error) { bad.push(`${b.src ? b.src.prefix + "-" : ""}${b.n}\t${c.error}`); return; }
     if (c.year) b.year = c.year;
     // No one is named, so there is no death year to count from: only what was printed by 1900.
-    if (b.author === "Anonymous" && b.year && b.year > 1900) { bad.push(`${b.n}\tunsigned, printed in ${b.year}`); return; }
+    if (b.author === "Anonymous" && b.year && b.year > 1900) { bad.push(`${b.src ? b.src.prefix + "-" : ""}${b.n}\tunsigned, printed in ${b.year}`); return; }
     const idx = { at: c.parts!.map((p) => bytes.put(Buffer.from(p))), words: c.words!, chapters: c.chapters!, names: bytes.put(Buffer.from(c.names!)) };
     const cv = c.cover && c.size ? { cover: [c.size.w, c.size.h], cv: bytes.put(Buffer.from(c.cover)) } : {};
     if (c.cover) covers++;
-    rows.push(rowSql(b, { prefix: "pg", name: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${b.n}` }, bytes.put(gz(idx)), c.parts!.length, c.total!, cv));
+    rows.push(rowSql(b, b.src ?? { prefix: "pg", name: "Project Gutenberg", url: `https://www.gutenberg.org/ebooks/${b.n}` }, bytes.put(gz(idx)), c.parts!.length, c.total!, cv));
     passages += c.parts!.length; words += c.total!;
   };
   // Workers cut; the books are packed in the list's order, so the same list gives the same packs.

@@ -2,18 +2,20 @@
 // library's monthly dump to plain text that tools/shelf-many.ts cuts and packs like Project Gutenberg's books.
 //
 //   node tools/shelf-wikisource.ts works <lang> --work <dir> [--min 2500]   → <dir>/<lang>-works.json
-//   node tools/shelf-wikisource.ts text <lang> --work <dir> --ids <file>    → <dir>/txt/<page id>.txt
+//   node tools/shelf-wikisource.ts text <lang> --work <dir> --ids <file>    → <dir>/txt-<lang>/<page id>.txt
+//   node tools/shelf-wikisource.ts list --work <dir> --out <books.json>    → the titled works whose text is there, for tools/shelf-many.ts build
 //
 // <dir>/<lang>.jsonl is the dump, a line a page: { ns, t, id, rev, r? (redirect), x (wikitext) }; <dir>/<lang>-authors.json
 // the authors with a page there, from Wikidata: { name: { q, d, ar, en } }. A work is taken when every author its
 // header names has a death year up to 1955 and it names no translator: a translation has its own rights, and the
 // original is the better source. The text is CC BY-SA or in the public domain; the page at its revision is its source.
-import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { wc } from "./shelf-books.ts";
+import type { Book } from "./shelf-many.ts";
 
 interface Page { ns: number; t: string; id: number; rev: number; r?: string; x?: string }
-interface Person { q: string; d: number | null; ar?: string; en?: string }
+interface Person { q: string; b?: number | null; d: number; ar?: string; en?: string }
 export interface Work { id: number; rev: number; lang: string; t: string; title: string; author: string[]; people: Person[]; chars: number; pages: number; year?: number; cats: string[] }
 
 /** The first characters of a line of verse and of a heading: shelf-books.ts reads them as such in every script. */
@@ -64,13 +66,15 @@ const authorsOf = (work: string, lang: string) => {
 };
 
 /* ---------------- wikitext to text ---------------- */
-const DROP = /^(?:header|head|nop|toc|notoc|ref|reflist|references|примечани|приміт|pd|лиценз|licen|навигац|категор|category|default|отексте|заголовок|textinfo|navigac|fej$|titlu$|eser|dane tekstu|nagłówek|κεφαλ|머리말|başlıq|سرصفحه|پانویس|مالکیت|ანონსი|đầu đề|page ?break|anchor|якорь|img|image|файл|rule|черта|сноск|скан|source|източ|wikipedia|вики|other|неоднознач|copyright|autorsk|przypis|epub|javascript|float|clear|-$|—)/i;
+const DROP = /^(?:header|head|nop|toc|notoc|ref|reflist|references|примечани|приміт|pd|лиценз|licen|навигац|категор|category|default|отексте|заголовок|textinfo|navigac|fej$|titlu$|eser|dane tekstu|nagłówek|κεφαλ|머리말|başlıq|سرصفحه|پانویس|مالکیت|ანონსი|đầu đề|page ?break|anchor|якорь|img|image|файл|rule|черта|сноск|скан|source|източ|wikipedia|вики|other|неоднознач|copyright|autorsk|przypis|epub|forma$|redakční pozn|kramerius|javascript|float|clear|-$|—)/i;
 /** The text of a page: markup gone, headings and verse marked, each paragraph between blank lines. */
 export function clean(x: string): string {
   let s = uncomment(x).replace(/\r/g, "").replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "").replace(/<\/?(?:onlyinclude|includeonly)>/gi, "")
     .replace(/<ref\b[^>]*\/>/gi, "").replace(/<ref\b[^>]*>[\s\S]*?<\/ref>/gi, "").replace(/<(gallery|math|timeline|score|style|templatestyles)\b[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<templatestyles[^>]*>/gi, "")
     .replace(/__[A-Z]+__/g, "").replace(/<br\s*\/?>/gi, "\n").replace(/<(?:hr|references)[^>]*>/gi, "\n\n");
-  const poem = (b: string) => "\n\n" + b.split("\n").map((l) => (/\p{L}/u.test(l) ? VERSE + l.replace(/^[:\s]+/, "") : "")).join("\n").replace(/\n{3,}/g, "\n\n") + "\n\n";
+  // Some libraries keep a whole novel in <poem>: long lines are paragraphs.
+  const prose = (b: string) => { const ls = b.split("\n").filter((l) => /\p{L}/u.test(l)); return ls.length > 3 && ls.filter((l) => l.length > 110).length > ls.length * 0.1; };
+  const asIs = (b: string) => "\n\n" + b.replace(/\n+/g, "\n\n") + "\n\n", poemOf = (b: string) => prose(b) ? asIs(b) : "\n\n" + b.split("\n").map((l) => (/\p{L}/u.test(l) ? VERSE + l.replace(/^[:\s]+/, "") : "")).join("\n").replace(/\n{3,}/g, "\n\n") + "\n\n";
   // A template inside another first; a formatting template leaves its text, the rest leave nothing.
   for (let i = 0; i < 12; i++) {
     const before = s;
@@ -81,23 +85,28 @@ export function clean(x: string): string {
       const tagged = args.map((a) => /^\s*(?:1|2|text|текст|متن|szöveg)\s*=([\s\S]*)$/i.exec(a)?.[1]).filter(Boolean) as string[];
       // A verse of two halves: {{ب|صدر|عجز}}, {{شعر|…}}.
       if (/^(?:ب|م|بیت|بيت|beyit)$/i.test(name)) return "\n" + VERSE + [...plain, ...tagged].map((a) => a.trim()).filter(Boolean).join(" … ") + "\n";
-      if (/^(?:poem|poemx?|стихи|poezja|f|شعر|قصيدة|verse)$/i.test(name) && plain.some((a) => a.includes("\n"))) return poem(plain.sort((a, c) => c.length - a.length)[0]);
+      if (/^(?:poem|poemx?|стихи|poezja|f|شعر|قصيدة|verse)$/i.test(name) && plain.some((a) => a.includes("\n"))) return poemOf(plain.sort((a, c) => c.length - a.length)[0]);
       if (DROP.test(name) || named.length >= 3) return "";
       const t = [...plain, ...tagged].filter((a) => /\p{L}/u.test(a)).sort((a, c) => c.length - a.length)[0] ?? "";
       return /^[\w#;:%.,\s-]{1,14}$/.test(t) && /(?:px|em|%|^#|^(?:left|right|center)$)/.test(t) ? "" : t;
     });
     if (s === before) break;
   }
-  s = s.replace(/<poem[^>]*>([\s\S]*?)<\/poem>/gi, (_, b: string) => poem(b));
-  // Tables: a row a line, its cells between bars.
-  s = s.replace(/\{\|[\s\S]*?\n\|\}/g, (t) => "\n\n" + t.split(/\n\|-[^\n]*/).map((r) => r.split(/\n[|!]|\|\||!!/).slice(/^\{\|/.test(r) ? 1 : 0).map((c) => c.replace(/^[^|\[\]]*\|(?!\|)/, "").trim()).filter((c) => /\S/.test(c)).join("\n")).filter(Boolean).join("\n\n") + "\n\n");
+  // Tables, the inner ones first: a row a line, its cells between bars.
+  const CELL = /^(?:\s*(?:rowspan|colspan|style|align|valign|width|height|class|border|cellpadding|cellspacing|bgcolor|scope|nowrap|id|lang|dir)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s|]+)\s*;?)+\s*(?:\||$)/i;
+  for (let i = 0; i < 4 && s.includes("{|"); i++) s = s.replace(/\{\|(?:(?!\{\|)[\s\S])*?\n[ \t]*\|\}/g, (t) => "\n\n" + t.replace(/\n[ \t]*\|\}$/, "").replace(/^\{\|[^\n]*/, "").split(/\n[ \t]*\|-[^\n]*/).map((r) => r.split(/\n[ \t]*[|!]\+?|\|\||!!/).map((c) => c.replace(CELL, "").trim()).filter((c) => /\S/.test(c)).join("\n")).filter(Boolean).join("\n\n") + "\n\n");
+  // What is left of a table or a template that was never closed.
+  s = s.replace(/^[ \t]*(?:\{\||\|-|\|\}|\}\}?[ \t]*$)[^\n]*$/gm, "").replace(/^[ \t]*[|!][ \t]*(?=(?:style|align|width|class|colspan|rowspan)\s*=)[^|\n]*\|?/gm, "").replace(/\{\{\s*[\p{L}\d]{1,12}\s*\|(?:[a-z ]+=[^|{}\n]*\|)*/gu, "");
+  s = s.replace(/<poem[^>]*>([\s\S]*?)<\/poem>/gi, (_, b: string) => poemOf(b));
   s = s.replace(/\[\[(?:[^\]|:]{2,20}):[^\]|]*\.(?:jpe?g|png|svg|gif|tiff?|djvu|pdf|ogg|webp)[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi, "")
     .replace(/\[\[\s*(?:category|категория|категорія|kategori[ea]?|kategória|רשות|קטגוריה|رده|تصنيف|분류|カテゴリ|thể loại|κατηγορία|კატეგორია|categorie|श्रेणी|वर्गः|বিষয়শ্রেণী|կատեգորիա|kateqoriya|분류|[a-z]{2,3}(?:-[a-z]+)?)\s*:[^\]]*\]\]/gi, "")
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1").replace(/\[?https?:\/\/[^\s\]]+\]?/g, "")
+    // A heading written over several lines.
+    .replace(/^[ \t]*(={2,6})[ \t]*([^\n=]*(?:\n[^\n=]*){1,5}?)\1[ \t]*$/gm, (_, n: string, h: string) => (/\p{L}/u.test(h) && h.length < 300 && !/\n\s*\n/.test(h) ? `${n} ${h.replace(/\s+/g, " ").trim()} ${n}` : _))
     .replace(/^[ \t]*(={1,6})\s*(.*?)\s*\1[ \t]*$/gm, (_, _n, h: string) => (/\p{L}|\p{N}/u.test(h) ? `\n\n\n\n${HEADING}${h}\n\n` : "\n\n"))
     .replace(/<[^>]+>/g, "").replace(/'{2,}/g, "").replace(/^[ \t]*[*#:;]+[ \t]*(.*)$/gm, "\n\n$1\n\n")
     .replace(/&nbsp;/g, " ").replace(/&#(x?)([0-9a-f]+);/gi, (_, h, n) => { try { return String.fromCodePoint(parseInt(n, h ? 16 : 10)); } catch { return ""; } }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&(?:shy|zwnj);/g, "").replace(/&mdash;/g, "—").replace(/&ndash;/g, "–").replace(/&amp;/g, "&").replace(/&[a-z]+;/gi, " ")
-    .replace(/[{}]{2,}|\[\[|\]\]/g, "");
+    .replace(/[{}]{2,}|\[\[|\]\]|<>|>{2,}/g, "").replace(/^[^\n]{0,120}\.(?:png|jpe?g|svg|gif|tiff?)\|[^\n]*$/gim, "").replace(/([ა-ჿ])\{([^{}\n]{1,40})\}|\{([^{}\n]{1,40})\}(?=[ა-ჿ])/g, "$1$2$3");
   return s.replace(/[ \t\u3000]+$/gm, "").replace(/^[ \t\u3000]+(?=\S)/gm, "").replace(/\n{6,}/g, "\n\n\n\n\n").trim();
 }
 
@@ -125,12 +134,23 @@ export function order(titles: string[], text: Map<string, string>): string[] {
   });
 }
 /** The same work again beside its main text: the old spelling, the whole on one page, notes of the library. */
-const TWICE = /^(?:ДО|ВТ|ВТ:.*|Полный текст|Дореформенная.*|Весь текст|całość|Całość|Cały tekst|全文|全覽|.*\(дореформенная орфография\))$/i;
+const TWICE = /^(?:ДО|ВТ|ВТ:.*|Полный текст|Дореформенная.*|Весь текст|całość|Całość|Cały tekst|全文|全覽|.*\(дореформенная орфография\)|.*\((?:ДО|ВТ)\)|Версия \d+)$/i;
 const PAGES = /<pages\b([^>]*)\/?>/gi, attr = (s: string, n: string) => new RegExp(`\\b${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s/>]+))`, "i").exec(s)?.slice(1).find((v) => v !== undefined)?.trim();
-/** The scanned pages a page shows: «<pages index="X.djvu" from=5 to=9>» → X.djvu/5 … X.djvu/9. */
+/** Digits as 0–9: the Persian and Hindi libraries number their scanned pages in their own. */
+const digits = (t: string) => t.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0)).replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x9e6));
+/** «Strona:X.djvu/0021» → «X.djvu/21». */
+const pageKey = (t: string) => { const k = digits(t.replace(/^[^:]+:/, "").replace(/_/g, " ")), i = k.lastIndexOf("/"), n = k.slice(i + 1); return i > 0 && /^\d+$/.test(n) ? k.slice(0, i + 1) + Number(n) : k; };
+/** The scanned pages a page shows: «<pages index="X.djvu" from=5 to=9>» → X.djvu/5 … X.djvu/9; also include="5-9,12", step, exclude, and from="X.djvu/0005". */
 export function shown(x: string): string[] {
   const out: string[] = [];
-  for (const m of uncomment(x).matchAll(PAGES)) { const f = attr(m[1], "index"), a = Number(attr(m[1], "from")), b = Number(attr(m[1], "to") ?? a); if (f && a > 0 && b >= a && b - a < 2000) for (let i = a; i <= b; i++) out.push(`${f.replace(/_/g, " ")}/${i}`); }
+  for (const m of uncomment(x).matchAll(PAGES)) {
+    const get = (n: string) => digits(attr(m[1], n) ?? ""), from = get("from"), to = get("to") || from, inc = get("include");
+    const f = (from.includes("/") ? from.slice(0, from.lastIndexOf("/")) : get("index")).replace(/_/g, " "); if (!f) continue;
+    const num = (v: string) => Number(v.slice(v.lastIndexOf("/") + 1)), a = num(from), b = num(to), not = new Set<number>(), set = (v: string, put: (n: number) => void) => { for (const p of v.split(",")) { const r = p.trim().split("-").map(Number); if (r[0] > 0 && (r[1] ?? r[0]) - r[0] < 2000) for (let i = r[0]; i <= (r[1] ?? r[0]); i++) put(i); } };
+    set(get("exclude"), (i) => not.add(i));
+    if (from && a > 0 && b >= a && b - a < 2000) for (let i = a; i <= b; i += Math.max(1, Number(get("step")) || 1)) if (!not.has(i)) out.push(`${f}/${i}`);
+    if (inc) set(inc, (i) => { if (!not.has(i)) out.push(`${f}/${i}`); });
+  }
   return out;
 }
 
@@ -160,40 +180,110 @@ async function works(lang: string, work: string, min: number) {
   console.log(lang, out.length, "works,", Math.round(out.reduce((n, w) => n + w.chars, 0) / 1e6), "M characters;", JSON.stringify(why));
 }
 
+/** Sections that are not the book: its licence, the library's notes, lists of editions and of contents. */
+const ASIDE = /^(?:라이선스|라이센스|저작권|주석|註|각주|같이 보기|外部リンク|関連項目|脚注|底本|ライセンス|著作権|Megjegyzés(?:ek)?|Jegyzetek|Források|Mündəricat|Qeydlər|İstinadlar|Mənbə|Notlar|Kaynaklar|Referințe|Referinţe|Note de subsol|Vezi și|Poznámky|Reference|Obsah|Spis treści|Przypisy|Примечания|Комментарии|Источники?|Ссылки|См\. также|Литература|Оглавление|Содержание|Примітки|Зміст|Джерела|Ծանոթագրություններ|პუბლიკაციები|შენიშვნები|სქოლიო|Σημειώσεις|Παραπομπές|Περιεχόμενα|Chú thích|Tham khảo|Mục lục|Catatan|Referensi|पाद टिप्पणी|منابع|پانویس|یادداشت‌ها)\s*[:.]?$/i, LINE = /^(?:本文|본문|ტექსტი|Текст|Text|Содержание)$/i;
+export function trim(c: string): string {
+  let off = false; const out: string[] = [];
+  for (const p of c.split(/\n\s*\n/)) { const h = p.trim().startsWith(HEADING) ? p.trim().slice(1).trim() : null; if (h !== null) { off = ASIDE.test(h); if (LINE.test(h)) continue; } if (!off) out.push(p); }
+  return out.join("\n\n");
+}
+
+/** A paragraph far longer than a task holds, cut where a line or a sentence ends: a poem typed without its breaks, a chapter typed as one block. */
+export function parts(c: string, most = 600, each = 400): string {
+  return c.split(/(\n\s*\n)/).map((p) => {
+    if (p.length < most * 2 || wc(p) <= most) return p;
+    const verse = p.split("\n").filter((l) => l.trim()).every((l) => l.startsWith(VERSE)), out: string[] = []; let cur: string[] = [], n = 0;
+    const put = () => { if (cur.length) out.push(cur.join("\n")); cur = []; n = 0; };
+    for (const l of p.split("\n")) {
+      for (const x of !verse && wc(l) > most ? sentences(l, each) : [l]) { const k = wc(x); if (n && n + k > (verse ? 200 : each)) put(); cur.push(x); n += k; }
+    }
+    put(); return out.join("\n\n");
+  }).join("");
+}
+function sentences(l: string, each: number): string[] {
+  const out: string[] = []; let cur = "", n = 0;
+  for (const x of l.split(/(?<=[.!?…։。！？؟۔·;][»”"’」』)]*)(?=\s|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}「『])/u)) { const k = wc(x); if (n && n + k > each) { out.push(cur.trim()); cur = ""; n = 0; } cur += x; n += k; }
+  // No sentence ends at all: by words.
+  if (cur.trim()) out.push(cur.trim());
+  return out.flatMap((x) => { if (wc(x) <= each * 2) return [x]; const w = x.split(/(?<=\s)/), r: string[] = []; if (w.length < 50) { for (let i = 0; i < x.length; i += each * 2) r.push(x.slice(i, i + each * 2)); return r; } for (let i = 0; i < w.length; i += each) r.push(w.slice(i, i + each).join("").trim()); return r; });
+}
+
+/** The text's runs of six words, spelling before 1918 read as the one after it: how a second version of the same text is known. */
+function runs(s: string): string[] {
+  const w = s.toLowerCase().replace(/ѣ/g, "е").replace(/[іѵ]/g, "и").replace(/ѳ/g, "ф").replace(/ъ(?=\P{L}|$)/gu, "").match(/\p{L}+/gu) ?? [], out: string[] = [];
+  for (let i = 0; i + 6 <= w.length; i++) out.push(w.slice(i, i + 6).join(" "));
+  return out;
+}
+
 async function text(lang: string, work: string, ids: Set<number>) {
   const list = (JSON.parse(readFileSync(join(work, lang + "-works.json"), "utf8")) as Work[]).filter((w) => ids.has(w.id)), roots = new Map(list.map((w) => [w.t, w]));
-  const got = new Map<string, Map<string, string>>(), need = new Set<string>(), page = new Map<string, string>(), file = join(work, lang + ".jsonl");
+  const got = new Map<string, Map<string, string>>(), whole = new Map<string, Map<string, string>>(), need = new Set<string>(), page = new Map<string, string>(), file = join(work, lang + ".jsonl");
   for await (const p of pages(file)) {
     if (p.ns || p.r !== undefined || !p.x) continue;
-    const root = p.t.split("/")[0]; if (!roots.has(root) || p.t.split("/").slice(1).some((s) => TWICE.test(s))) continue;
-    if (!got.has(root)) got.set(root, new Map()); got.get(root)!.set(p.t, p.x);
+    const root = p.t.split("/")[0]; if (!roots.has(root)) continue;
+    const to = p.t.split("/").slice(1).some((s) => TWICE.test(s)) ? whole : got;
+    if (!to.has(root)) to.set(root, new Map()); to.get(root)!.set(p.t, p.x);
     for (const k of shown(p.x)) need.add(k);
   }
-  if (need.size) for await (const p of pages(file)) if (p.ns && p.x) { const k = p.t.replace(/^[^:]+:/, ""); if (need.has(k)) page.set(k, p.x); }
-  mkdirSync(join(work, "txt"), { recursive: true });
+  if (need.size) for await (const p of pages(file)) if (p.ns && p.x) { const k = pageKey(p.t); if (need.has(k)) page.set(k, p.x); }
+  mkdirSync(join(work, "txt-" + lang), { recursive: true });
   const short: string[] = []; let n = 0;
   for (const [root, w] of roots) {
-    const all = got.get(root) ?? new Map<string, string>(); let out = "";
-    for (const t of order([...all.keys()], all)) {
-      const x = all.get(t)!.replace(PAGES, (m) => shown(m).map((k) => (page.get(k) ?? "").replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "").trim()).join("\n"));
-      const c = clean(x);
-      // A page that only lists the pages under it.
-      const links = (x.match(/\[\[/g) ?? []).length;
-      if (wc(c) < 30 || all.size > 1 && links * 6 > wc(c) && wc(c) < 1500) continue;
-      const name = t.split("/").slice(1).at(-1);
-      out += (name && !c.startsWith(HEADING) ? `\n\n\n\n\n${HEADING}${t.split("/").slice(1).join("، ".trim() === "،" ? " — " : " ")}\n\n\n` : "\n\n\n\n\n") + c;
-    }
-    const words = wc(out);
+    const read = (all: Map<string, string>) => {
+      const used = new Set<string>(), seen = new Set<string>(); let out = "", asked = 0, gone = 0;
+      for (const t of order([...all.keys()], all)) {
+        const x = all.get(t)!.replace(/\{\{(?:ROOT|BASE|FULL)?PAGENAME\}\}/g, root).replace(PAGES, (m) => shown(m).filter((k) => { if (used.has(k)) return false; used.add(k); asked++; if (!page.has(k)) gone++; return true; }).map((k) => (page.get(k) ?? "").replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "").trim()).join("\n"));
+        const c = parts(trim(clean(x)));
+        // The same text again on another page of the work (the whole on one page, a second listing).
+        const run = runs(c);
+        if (run.length > 60 && run.filter((r) => seen.has(r)).length > run.length * 0.35) continue;
+        for (const r of run) seen.add(r);
+        // A page that only lists the pages under it.
+        const links = (x.match(/\[\[/g) ?? []).length;
+        if (wc(c) < 30 || all.size > 1 && links * 6 > wc(c) && wc(c) < 1500) continue;
+        const name = t.split("/").slice(1).at(-1);
+        out += (name && !c.startsWith(HEADING) ? `\n\n\n\n\n${HEADING}${t.split("/").slice(1).join("، ".trim() === "،" ? " — " : " ")}\n\n\n` : "\n\n\n\n\n") + c;
+      }
+      return { out, asked, gone, words: wc(out) };
+    };
+    // Its parts in order; the whole on one page when the parts are not there (a collection whose pieces have pages of their own).
+    let t = read(got.get(root) ?? new Map<string, string>()); const w2 = whole.get(root);
+    if (w2 && (t.words < 1500 || t.words < w.chars / 20)) { const u = read(w2); if (u.words > t.words * 1.3) t = u; }
+    const { out, asked, gone, words } = t;
+    // Not typed to its end: pages of the scan that nobody has made yet.
+    if (gone > 3 && gone > asked * 0.05 && lang !== "el") { short.push(`${w.id}\t${words}\t${gone} of ${asked} pages are not typed`); continue; }
     if (words < 1500) { short.push(`${w.id}\t${words}`); continue; }
-    writeFileSync(join(work, "txt", `${w.id}.txt`), `*** START OF THE PROJECT GUTENBERG EBOOK ***\n\n${out}\n\n*** END OF THE PROJECT GUTENBERG EBOOK ***\n`); n++;
+    writeFileSync(join(work, "txt-" + lang, `${w.id}.txt`), `*** START OF THE PROJECT GUTENBERG EBOOK ***\n\n${out}\n\n*** END OF THE PROJECT GUTENBERG EBOOK ***\n`); n++;
   }
   writeFileSync(join(work, lang + "-short.tsv"), short.join("\n"));
   console.log(lang, n, "texts;", short.length, "too short;", need.size, "scanned pages,", need.size - page.size, "missing");
+}
+
+const TITLES = "data/translated/wikisource/", tsv = (f: string) => readFileSync(f, "utf8").split(/\r?\n/).filter(Boolean).map((l) => l.split("\t"));
+/** The titled works (data/translated/wikisource/<lang>.tsv) as books, longest first in each language. One title by one author in one language comes in once. */
+function list(work: string): Book[] {
+  const names = new Map(tsv(TITLES + "people.tsv").map((x) => [x[0], x[1]])), out: Book[] = [], no: Record<string, number> = {}, seen = new Set<string>();
+  for (const f of readdirSync(TITLES).filter((x) => x !== "people.tsv").sort()) {
+    const lang = f.replace(".tsv", ""), ar = new Map(tsv(TITLES + f).map((x) => [Number(x[0]), x]));
+    for (const w of JSON.parse(readFileSync(join(work, lang + "-works.json"), "utf8")) as Work[]) {
+      const t = ar.get(w.id); if (!t) continue;
+      const file = join("txt-" + lang, w.id + ".txt"), who = w.people.map((p) => names.get(p.q) ?? p.ar ?? "-");
+      if (!existsSync(join(work, file))) { no["no text"] = (no["no text"] ?? 0) + 1; continue; }
+      if (who.some((x) => x === "-" || !/[ء-ي]/.test(x))) { no["author without a name"] = (no["author without a name"] ?? 0) + 1; continue; }
+      const key = [lang, t[1], who.join()].join("|"); if (seen.has(key)) { no["a second copy"] = (no["a second copy"] ?? 0) + 1; continue; } seen.add(key);
+      // Greek by writers who died before 1453 is Ancient or Byzantine Greek, as Gutenberg's own list has it.
+      const old = lang === "el" && w.people.every((p) => p.d < 1453), y = (n?: number) => (n == null ? "" : n < 0 ? -n + " BCE" : String(n));
+      out.push({ n: w.id, subject: t[2], title: w.title.slice(0, 300), author: w.people.map((p, i) => `${p.en ?? w.author[i]?.trim()} (${y(p.b)}–${y(p.d)})`).join(", "), lang: old ? "grc" : lang, ar: [t[1], who.join(" و")],
+        pop: Math.min(60, Math.round(Math.sqrt(w.chars) / 20)), ...(w.year && w.year <= 1955 ? { year: w.year } : {}), file, src: { prefix: "ws-" + lang, name: "Wikisource", url: `https://${lang}.wikisource.org/w/index.php?oldid=${w.rev}` } });
+    }
+  }
+  console.error(out.length, "books", JSON.stringify(no)); return out;
 }
 
 if (import.meta.main) {
   const [cmd, lang, ...args] = process.argv.slice(2), arg = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; }, work = arg("--work")!;
   if (cmd === "works") await works(lang, work, Number(arg("--min") ?? 2500));
   else if (cmd === "text" && existsSync(arg("--ids")!)) await text(lang, work, new Set(readFileSync(arg("--ids")!, "utf8").split(/\s+/).map(Number)));
-  else console.error("works | text: see the top of tools/shelf-wikisource.ts");
+  else if (cmd === "list") { const i = process.argv.indexOf("--work"); writeFileSync(process.argv[process.argv.indexOf("--out") + 1], JSON.stringify({ books: list(process.argv[i + 1]) })); }
+  else console.error("works | text | list: see the top of tools/shelf-wikisource.ts");
 }

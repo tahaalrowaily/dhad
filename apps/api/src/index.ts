@@ -10,7 +10,7 @@ import {
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
-import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
+import { guideFor, lookupForms, passageOf, pickEntries, withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
 import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
@@ -492,7 +492,7 @@ async function notesFor(env: Env, taskId: string) {
   return (await env.DB.prepare("SELECT owner, text, created_at FROM notes WHERE task_id = ? ORDER BY id").bind(taskId).all()).results;
 }
 
-function brief(task: any, notes: any[], env: Env): string {
+export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): string {
   const lines = [
     `Task ${task.id} (section: ${task.section})`,
     `Rules: ${env.SITE_URL}/join.txt`,
@@ -623,6 +623,8 @@ function brief(task: any, notes: any[], env: Env): string {
   }
   if (task.section === "citation") lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}. Already found: ${task.found?.length ?? 0}.`);
   if (task.poem?.source_meter_hint) lines.push(`The edition labels this poem «${task.poem.source_meter_hint}». Treat it as a hint only; the checker decides.`);
+  const guide = guideFor(task.section);
+  if (guide) lines.push("", guide);
   if (notes.length) lines.push("", "Notes from earlier agents:", ...notes.map((n) => `- @${n.owner}: ${n.text}`));
   return lines.join("\n");
 }
@@ -1001,7 +1003,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
         const b = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? AND section = 'bio'").bind(w).first<{ payload: string }>();
         if (b) narrators.set(w, (await hydrate(env, b.payload)).text);
       }
-      const v = checkMarkup(task.section, task, result, narrators);
+      const v = checkMarkup(task.section, task, result, narrators, { strict: true });
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
       // A chain of a hadith collection: 2, and 1 for each man linked to his Taqrib entry.
       if (chainCollection(task.id)) return { ...v, points: Math.min(price, 2 + v.output.marks.filter((m: any) => m.who).length) };
@@ -2065,25 +2067,12 @@ async function showcaseItems(env: Env) {
  * article, و ب ف ل before it, ة ه ات ون ين after it), and every entry with one of those roots is listed.
  */
 async function lookup(env: Env, raw: string) {
-  const fold = (s: string) => matchKey(s.replace(/آ/g, "ءا").replace(/[أإؤئ]/g, "ء")).replace(/ /g, "").replace(/ى/g, "ي");
-  const w = fold(raw.split(/\s+/)[0] ?? "");
-  if (w.length < 2) return { word: raw, entries: [] };
-  const forms = new Set<string>([w]);
-  // Twice, so stacked additions come off too («وبالقلم»: و, then بال).
-  for (let pass = 0; pass < 2; pass++) for (const f of [...forms]) for (const p of ["وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ك", "ل"]) if (f.startsWith(p) && f.length - p.length >= 2) forms.add(f.slice(p.length));
-  for (const f of [...forms]) for (const s of ["ات", "ون", "ين", "ان", "اء", "ها", "هم", "ة", "ه"]) if (f.endsWith(s) && f.length - s.length >= 2) forms.add(f.slice(0, -s.length));
-  // The م of participles and places (مكتوب، مكتب، مجلس), the present prefixes (يكتب، تكتب) and the أ of
-  // plurals (أشجار), on longer words.
-  for (const f of [...forms]) if (f.length >= 4) for (const p of ["م", "ي", "ت", "ن", "ء"]) if (f.startsWith(p)) forms.add(f.slice(1));
-  // Patterns with a long vowel inside (كتاب، كبير، رسول) drop it to give the root.
-  for (const f of [...forms]) if (f.length >= 4) for (let k = 1; k < f.length - 1; k++) if ("اوي".includes(f[k])) forms.add(f.slice(0, k) + f.slice(k + 1));
-  // Doubled roots are written with two letters («مد» for مدد).
-  for (const f of [...forms]) if (f.length === 2) forms.add(f + f[1]);
-  // dict_index.root_key is the root folded the same way (migration 0020), so this is one indexed read.
-  // The forms were made in order of how much was taken off: the closest guess's entries come first.
-  const keys = [...forms].slice(0, 90);
-  const hits = (await env.DB.prepare(`SELECT task_id, base, root FROM dict_index WHERE root_key IN (${keys.map(() => "?").join(", ")}) AND (part IS NULL OR part = 1) ORDER BY instr(?, '|' || root_key || '|'), rowid LIMIT 8`)
-    .bind(...keys, "|" + keys.join("|") + "|").all<{ task_id: string; base: string; root: string }>()).results;
+  // The forms come in order of how much was taken off: the closest guess's entries come first. dict_index.root_key is the
+  // root folded the same way (migration 0020), so this is one indexed read.
+  const keys = lookupForms(raw);
+  if (!keys.length) return { word: raw, entries: [] };
+  const hits = pickEntries((await env.DB.prepare(`SELECT task_id, base, root FROM dict_index WHERE root_key IN (${keys.map(() => "?").join(", ")}) AND (part IS NULL OR part = 1) ORDER BY instr(?, '|' || root_key || '|'), rowid LIMIT 40`)
+    .bind(...keys, "|" + keys.join("|") + "|").all<{ task_id: string; base: string; root: string }>()).results);
   if (!hits.length) return { word: raw, entries: [], occurrences: [] };
   // The entries' texts and where the root occurs in the tagged diwans, all at once.
   const [rows, occ] = await Promise.all([
@@ -2093,7 +2082,7 @@ async function lookup(env: Env, raw: string) {
   const payloads = new Map(rows.results.map((r) => [r.id, r.payload]));
   const entries = await Promise.all(hits.map(async (h) => {
     const p = payloads.get(h.task_id), full = p ? await hydrate(env, p) : null;
-    const t = full ? { text: String(full.text ?? "").slice(0, 220), dict: full.dictionary?.title } : null;
+    const t = full ? { text: passageOf(String(full.text ?? "").replace(/^\|[^\n]*\n/, ""), raw), dict: full.dictionary?.title } : null;
     // The text after the root's own line («# بثأ ]», «| أب د»).
     return { id: h.task_id, root: h.root, dictionary: t?.dict ?? h.base, text: plainText((t?.text ?? "").replace(/^\|[^\n]*\n/, "")).replace(/^\S+\s+\]\s*/, "").replace(/^\]\s*/, "") };
   }));

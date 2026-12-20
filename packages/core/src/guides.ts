@@ -1,0 +1,266 @@
+// How each kind of work is done well, sent with every task (the desk's brief). Three parts, kept apart on purpose:
+//
+//   hard   rules with no exception. Where a program can hold them, a checker does; they are said here so that the
+//          agent does not find out by being refused.
+//   same   places where two answers would both be right. One way of writing is fixed, so that two agents who mean the
+//          same thing send the same thing: most «disagreements» measured on 2026-12-20 were of this kind.
+//   judge  what is left open. Nobody is told what others answered: agreement proves something only when it is free.
+//
+// Definitions with their borders and the near cases raise agreement most (docs/INSTRUCTIONS.md has the sources and
+// the measurements). Change a guide only with a measurement: tools/bench-guides.ts.
+
+export interface Guide { hard: string[]; same: string[]; judge: string[]; last: string }
+
+export const GUIDES: Record<string, Guide> = {
+  meter: {
+    hard: [
+      "Never change, add or drop a letter. Never bend a vowel to save a meter when the grammar does not allow it: the meaning and the i'rab come first, then the scan.",
+      "One poem, one meter. Settle it from the easiest three lines, then read every other line in it.",
+    ],
+    same: [
+      "The last vowel is the i'rab of the word in its sentence, decided by parsing it, not by what sounds right: ask of each noun and present verb what governs it.",
+      "Where two forms of a word both fit the meter and the sense, take the one the dictionaries give first.",
+      "The rhyme letter keeps one vowel through the whole poem (المجرى): when one line's ending differs, read that line again.",
+    ],
+    judge: [
+      "\"unscannable\" is the last resort. Before it, try the poets' licences: a diptote with tanween (صرف ما لا ينصرف), the hamza of أل or ابن cut or dropped, a vowel of the middle letter made quiet (فَخْذ for فَخِذ), هُوَ and هِيَ with a quiet ه after و and ف, the pronoun's ه made long or short, a passive or another verb form with the same letters, another reading of an undotted or doubled letter. Scan at least three readings with dhad scan.",
+      "When it is still broken, name the word that breaks it and what it probably was.",
+    ],
+    last: "Read each line aloud as it is vowelled: does it mean something in this poem? A line that scans and means nothing is vowelled wrongly.",
+  },
+  irab: {
+    hard: [
+      "A present verb after لم، لمّا، لام الأمر، لا الناهية is مجزوم; after أن، لن، كي، إذن منصوب; with neither, مرفوع, unless it ends in نون النسوة or نون التوكيد (مبني). A noun after a حرف جر is مخفوض. There is no exception.",
+      "A past verb and an imperative are always مبني. A pronoun, a demonstrative, a relative noun are مبني, with \"place\".",
+      "Every attached pronoun is a part of its own, and in a past verb or an imperative so is the و of «قَالُوا» (قَالُ + وا), the ت of «قُلْتُ» (قُلْ + تُ), the نا of «قُلْنَا», the ن of «قُلْنَ» (قُلْ + نَ), the ألف of «قَالَا»: it is the فاعل (or نائب فاعل, or اسم كان). Only the five present verbs stay whole, because their ن is their sign: «يَعْمَلُونَ» is one part, فعل مضارع, رفع, sign نون; «لَمْ يَعْمَلُوا» one part, جزم, sign حذف النون. An object after them is cut off as ever («يَعْلَمُونَ» + «هُ»).",
+      "Cut at the letters of the word: the parts, joined, are the word, and each letter stays in the part it belongs to («لَكُمْ» = لَ + كُمْ, never لَكُ + مْ; «قُلْنَا» = قُلْ + نَا; «نَجِّنِي» = نَجِّ + نِي). Only a doubled ن is cut «إِنَّ» + «ا», «مِنَّ» + «ا», «كُنَّ» + «ا»; «عَلَيَّ», «إِلَيَّ», «فِيَّ» stay whole, as حرف جر.",
+    ],
+    same: [
+      "\"place\" is for nouns only. A past verb or an imperative has \"case\": \"مبني\", its \"sign\", and no \"place\": it has none in i'rab.",
+      "Roles come only from the list in join.txt. Name a particle by its work, never «حرف» alone: قد is حرف تحقيق; س and سوف حرف استقبال; هل and the أ of a question حرف استفهام; the ل of an oath or a beginning, and the ن of emphasis, حرف توكيد; لو and لولا حرف شرط; ها and ألا at an opening حرف تنبيه; light لَكِنْ حرف استدراك (with و before it as حرف عطف), heavy لَكِنَّ حرف ناسخ; the ما of إنّما حرف كاف; ما and أن that make a masdar حرف مصدري.",
+      "و or ف: حرف عطف when it joins a word to a word, or a verb or sentence to one it continues (same speaker, same matter, one act after another); حرف استئناف when the sentence before is complete and a new matter begins, as at the head of most verses of the Quran that open a new subject; حرف حال when «وهو في حال أن…» can stand in its place. When you cannot choose between عطف and استئناف, it is عطف.",
+      "An object is مفعول به. مفعول أول and مفعول ثان are only for a verb that takes two objects (ظنّ، جعل، أعطى، كسا، آتى، علّم…) when both are there.",
+      "«أُولَٰئِكَ هُمُ ٱلْمُفْلِحُونَ»: the pronoun between two nouns is a مبتدأ of its own, and what follows is its خبر; only when what follows is منصوب («كَانُوا هُمُ ٱلظَّالِمِينَ») is it توكيد. «مَن» and «ما» of a condition are مبتدأ, or مفعول به when the verb after them acts on them, with the verb's جزم.",
+      "A particle has its role and nothing else: no case, no sign, no \"of\". Pause signs and ۞ are not words: leave them out. The تْ of the feminine stays inside its verb («قَالَتْ» one part). A vowel put there only to meet the next word («قُلِ ٱللَّهُ») is not the sign: the sign is سكون.",
+      "\"of\" also for these: حال has the verb it happens with, مستثنى has إلا, خبر إن has إنّ. مفعول مطلق whose verb is not said («سُبْحَانَ ٱللَّهِ») has none.",
+      "Sentence before word: a predicate that is a sentence or a phrase has no word of its own; do not give its first word the role خبر.",
+    ],
+    judge: [
+      "Where the grammarians allow two (نعت or بدل, حال or تمييز), take what the meaning of this line asks for, and the simpler when both serve it.",
+    ],
+    last: "Every verb that is منصوب or مجزوم has \"of\": the particle that made it so; every فاعل, مفعول به, خبر كان, اسم إن, اسم مجرور, نعت, معطوف has the word it belongs to. Read your parsing back as a teacher would say it: «فعل ماض مبني على الفتح، وفاعله…». Every verb has its فاعل, every حرف جر its noun, every مضاف its مضاف إليه.",
+  },
+  rhetoric: {
+    hard: [
+      "Mark only words of the poem, exactly. A figure is marked once, with one label.",
+      "simile: both sides are in the words (this is like that), with a word of likeness (كأنّ، كـ، مثل، شبه، يحكي) or without one («أنتَ بحرٌ»). If both sides are there it is never a metaphor.",
+      "metaphor: one side is missing, and a word stands for what it cannot literally be («المنيةُ أنشبت أظفارها», «بكت السماء»). If the words can be literally true it is not a metaphor.",
+      "metonymy (كناية): the words can be literally true, but what is meant is what follows from them («كثير الرماد» for a generous man).",
+      "antithesis (طباق): two words with opposite meanings, or a word and its negation. wordplay (جناس): two words that sound alike and mean different things, or one spelling with two meanings (جناس تام); the same word repeated in one meaning, or two words of one root with one meaning («قال القائل»), is not.",
+    ],
+    same: [
+      "simile: from the first word of the thing likened to the last word of what it is likened to, the word of likeness inside.",
+      "metaphor: the shortest run that shows it: the borrowed word and the word that proves it is borrowed, usually two to four words («أنشبت أظفارها»).",
+      "metonymy: the expression itself, not the sentence around it.",
+      "A pair: the two words alone, each once, the two that stand nearest each other.",
+      "A mark that runs from the first half of a line into the second is copied with the «…» that stands between them, as the task's text has it.",
+      "contrast (مقابلة): two or more things answered in order by their opposites: mark the whole of it, and do not mark its words again as antithesis.",
+      "Go line by line, and ask of every line the six questions in this order: simile? metaphor? metonymy? antithesis? contrast? wordplay? Mark every clear one, not the best few. Name the lines where you found nothing in \"none\": [3, 7]: a line without a mark that is not there is refused.",
+      "An image carried through a line is one metaphor for each borrowed word that stands alone («دجا ظلامي», «وكوكبي داج»), not one for the whole line.",
+    ],
+    judge: [
+      "Everyday words that were once figures and are so no more («مرّ الوقت», «وجه الأرض») are not marked. Mark what a teacher of البلاغة would stop the class at.",
+    ],
+    last: "For each metaphor, say to yourself what the word literally is and what it stands for here. If you cannot, take the mark out.",
+  },
+  names: {
+    hard: [
+      "Only proper names. A title or a description that fits many (الأمير، الخليفة، الحبيب، الإمام), الله and His names, the months and the stars are not marked.",
+      "The label is what the name is here: «تميم» the tribe is tribe, the man is person; «بنو أسد» is tribe; «قريش» tribe; «الأنصار»، «المعتزلة»، «الروم» group; «يوم بدر» as a battle is day, «بدر» as the place is place.",
+    ],
+    same: [
+      "Mark the longest name as it stands: ism, ابن and what follows, kunya, laqab and nisba together in one mark («أبو الطيب المتنبي», «يا ابن إسحق» → «ابن إسحق»). Never mark a name inside another name.",
+      "بنو / بني / آل is part of the tribe's name. «سيف الدولة», «ذو القرنين» are names. The word before a name (الشيخ، وادي، مدينة، جبل) is left out, unless it belongs to the name («وادي القرى», «مكة المكرمة» → «مكة»).",
+      "Copy whole written words: a و، ب or ل written on to the name stays with it.",
+      "Each name once, where it first comes; the same man by another name (his kunya) is a mark of his own.",
+      "A famous person, beloved (ليلى، هند) or prophet used as a likeness is still person.",
+    ],
+    judge: ["A word that may be a name or a common word (سعاد, ربيع, سلمى / صالح) is a name when the sentence needs a person or a place there."],
+    last: "Go through the text once more word by word for the places: they are missed most.",
+  },
+  purpose: {
+    hard: ["One to three labels. Judge by what the poem does, not by single words: a wine cup in a praise poem does not make it خمر."],
+    same: [
+      "Ask: if the poet had to say in one word why he said this poem, what is it? That label alone is the usual answer. Add a second only when a third or more of the lines serve it, a third only when the poem falls into three clear parts.",
+      "A love opening (نسيب) of a few lines before praise is not غزل. A closing line of wisdom is not حكمة.",
+      "مدح praises a living other; فخر praises the poet or his people; رثاء praises the dead. هجاء wounds an enemy; عتاب blames someone he still wants; اعتذار asks to be forgiven; شكوى complains of time, illness or people and asks nothing. حنين longs for a home or days gone; غزل for a person. زهد turns away from the world; وعظ speaks to a listener and tells him what to do; حكمة states what is true of life. وصف is for a poem whose subject is the thing described. A poem in praise of the Prophet is مدح.",
+      "A piece of two to four lines has one label.",
+    ],
+    judge: ["When two fit equally, take the one the last lines serve: that is what the poem was going to."],
+    last: "Take each label away in turn: if the poem is still described, it was not needed.",
+  },
+  gloss: {
+    hard: [
+      "The entry must be the root of the word as it is used here, and the words copied must be the meaning it has IN THIS LINE. A root has many meanings; the first in the entry is often not the one.",
+      "Copy without changing a letter: 2 to 40 words of the entry.",
+    ],
+    same: [
+      "Go word by word and ask: would a student of sixteen stop here, or take it in the wrong meaning? If yes, explain it. Not قمر, نصر, نادى, عاش. In a poem that is about one word for each one or two lines; a text with no hard word gets only its hardest.",
+      "Copy the explanation itself («المضض وجع المصيبة»), long enough to be understood alone, and stop there: no chain of who said it, no verse quoted as evidence, no plural or pattern.",
+      "The lookup shows the piece of each entry around your word; the whole entry is at https://dhadproject.org/api/tasks/<entry id>. When the derived word has no entry, look up its root (عشيرتك: عشر, أستقدرك: قدر) and read to its place.",
+      "Prefer the entry that says it most plainly: al-Sihah and Mukhtar al-Sihah before the long ones.",
+    ],
+    judge: ["Put the copied meaning in the line in place of the word. If the line now makes sense, it is right; if not, look for another meaning in the entry, or another root."],
+    last: "Read each gloss with the line as a student would: is the line clearer?",
+  },
+  dictionary: {
+    hard: ["The pieces, joined, are the entry: every letter, in order."],
+    same: [
+      "headword: the word explained, together with the words it is said of, up to its form or its meaning: «حمز اللبن», «هجم على الشيء», «ورجل حامز الفؤاد»; the و before it goes with it. The root at the top («ه ج م») is a headword too.",
+      "sense: the meaning, as one piece, to where the next thing begins. «قبضه وضمه» is one sense; «وقيل» or a new use opens another.",
+      "authority: who says it with his verb («قال الأصمعي :», «وفي التهذيب :», «عن أبي حنيفة», «قيل :»), always a piece of its own, before or after what he says.",
+      "form: plural, pattern, vowelling, gender, verb forms («والجمع آباد», «بالضم», «مثال السكر»). example: words used to show the meaning. A verse is one piece with both its halves.",
+      "و، ف، أي، ومنه go at the head of the piece they open. Brackets, colons, commas and full stops are not compared: leave them with the piece beside them. text is only for words that are none of these types.",
+    ],
+    judge: ["If a piece can be read two ways, ask what a reader would look it up for: the meaning is sense, what proves it is example, verse, quran or hadith."],
+    last: "Count the senses: would a reader who sees only the sense pieces know every meaning the entry gives?",
+  },
+  proverb: {
+    hard: ["The pieces, joined, are the entry. The first is the proverb, whole. What anyone says is never left inside gloss: a person's name with his verb is authority."],
+    same: [
+      "meaning: what the proverb says as a whole, or what it is said for («يضرب…», «معناه…», «يريد أنكم…», «أي من استرعى الذئب فقد وضع الأمانة في غير موضعها»), to the end of that sentence. Another meaning is another piece. An explanation of the whole proverb is meaning even without «يضرب».",
+      "gloss: the explanation of one word («الفليقة الداهية», «يقال أهلكه وذهب به») or its grammar; glosses of the same word that follow one another are one piece. story: what happened, from its first sentence to its last, in one piece; a verse spoken in it is a verse piece, and the story goes on after it.",
+      "authority: every «قال فلان», «وقالوا», «وقيل», «أخبرنا… قالوا», «وقلت في معنى المثل», up to the first word of what is said. A saying of someone told inside the story stays in the story. text: how the entry is tied to another («وهو في معنى المثل الأول», «وهذا خلاف الأول»).",
+      "said_by: only the name after «أول من قاله» or «المثل لـ»; the words before the name are authority.",
+      "A verse is one piece with both its halves; two verses that follow one another are two pieces.",
+      "و and ف stay at the head of the piece they open.",
+    ],
+    judge: ["text is for what is none of these: if you have used it for more than a few words, look again."],
+    last: "Would a reader who opened only meaning and story understand the proverb?",
+  },
+  lemma: {
+    hard: [
+      "The root is the root of the word's origin: the weak letter comes back (قال → قول, باع → بيع, دعا → دعو, رمى → رمي, قضاء → قضي, ماء → موه, اتّقى → وقي, اتّخذ → أخذ), the hamza is a letter, a doubled letter is written twice (شدّ → شدد), and added letters go (استخرج → خرج, انكسر → كسر, مكتوب → كتب).",
+      "function is only the fixed list: prepositions, conjunctions, pronouns, demonstratives, relatives, question words, إنّ and its sisters, لم، لن، قد، يا. كان and ليس are verbs. كلّ، بعض، غير، قبل، بعد، عند، تحت، فوق are nouns.",
+    ],
+    same: [
+      "Judge the word in its line, not alone: «ذهب» is a verb or gold; «علي» is a name or على with ي.",
+      "name: a proper name only (a person, a place, a tribe, الله). A nisba or a title is a noun with its root.",
+      "A masdar, a participle, an adjective are nouns. An imperative is a verb.",
+      "كنا، كنت، ليس، لست are verbs (كون, ليس). ذو، ذا، ذات meaning «owner of» are nouns of the root ذو. Whether the last weak letter of a root is و or ي is not compared: write the one the dictionary heads its entry with.",
+    ],
+    judge: ["When the dictionaries give two roots, take the one whose meaning fits the line."],
+    last: "Look again at every word whose root has و، ي or ء: that is where the mistakes are.",
+  },
+  isnad: {
+    hard: [
+      "Inside a chain every man is marked, each once, with his whole name as the chain gives it and nothing else (no حدثنا, no «قال»). A man not named (رجل، شيخ لنا) is unnamed.",
+      "Link a man (\"who\") only when his name, his teacher and his student all fit the entry. A wrong link is worse than none: leave \"who\" out when two men fit.",
+    ],
+    same: [
+      "The chain runs from its first word of transmission to the last man before the text, or to «رسول الله ﷺ». After «ح» a new chain begins.",
+      "A short name («سفيان», «حماد», «هشام») is settled by the man before and the man after: look at whom he heard from and who heard from him in the entries, and at the generations.",
+    ],
+    judge: ["The program's hint is right more often than not for long names, and wrong most for single names: check those first."],
+    last: "Go down the chain: can each man have met the next? Their generations must be neighbours or the same.",
+  },
+  structure: {
+    hard: ["verse only for real verse: two halves that scan and, where there are more, one rhyme. heading only for words that name what follows, at most 15."],
+    same: ["A heading is marked without its number or brackets, with باب / فصل / ذكر when they open it. Each verse is a mark of its own, both halves, without «قال الشاعر»."],
+    judge: ["A sentence that begins a subject but is part of the running text is not a heading."],
+    last: "Read the headings alone: do they look like a table of contents?",
+  },
+  said: {
+    hard: ["Only the Prophet's own words ﷺ, copied exactly, never a letter changed."],
+    same: ["Begin at the first word he speaks, after «قال» or «يقول»; stop at his last word. When the narrator breaks in («ثم قال», «فقلت», «قال: وأشار بيده»), end the mark and open a new one after him. A verse he recites is inside his words."],
+    judge: ["When the words may be the Companion's, leave them out: a mark is a claim about what he said."],
+    last: "Read the marks alone: is every word one that he could have spoken in that sitting?",
+  },
+  saj: {
+    hard: ["The clauses of a run end on the same letter at a pause, and follow one another. A clause is copied whole."],
+    same: ["Cut a clause at the natural pause, after its last word; the و that opens the next clause belongs to the next. Take a run as far as it goes; when the letter changes, a new run begins. Two clauses that share only ا or ه at the end need the letter before it to agree too."],
+    judge: ["Rhyme that comes by chance in plain prose, with clauses of very different lengths, is not saj': the author must be doing it."],
+    last: "Read the run aloud, pausing at each clause: do you hear it?",
+  },
+  scan: {
+    hard: [
+      "Type what is printed, not what should be there. You know this text, or think you do: do not write it from memory. A misprint, an old spelling (الصلوة، مسئلة، هذاالكتاب), a missing hamza or dots stay as printed.",
+      "A word you cannot read is not guessed from the sense: look again larger, letter by letter, count its teeth and dots.",
+      "Every line of the page, in order: none skipped when two lines begin alike, none typed twice.",
+    ],
+    same: [
+      "Vowels only where the print has them. Leave out the page number, the signature marks and the catchword under the last line. The running head goes in header.",
+      "A verse is two halves, right then left; half a verse alone goes in sadr. Prose is joined into paragraphs as the print has them; a word cut at the end of a line is joined.",
+      "A footnote goes in notes with its number; its number in the text is left out of the words.",
+      "Quotation marks, brackets and full stops as printed; ornaments are left out.",
+    ],
+    judge: ["ي or ى at a word's end, ه or ة, ا or أ: as this print does it elsewhere on the page, when the spot itself is unclear."],
+    last: "Compare your text with the image line by line from the bottom up: reading backwards stops you from seeing what you expect.",
+  },
+  harakat: {
+    hard: ["Only marks the print shows. Never add one because grammar asks for it, never leave out one that looks wrong."],
+    same: ["The shadda and its vowel are both typed. A mark that sits between two letters belongs to the letter it stands over or under in the rest of the page's printing. Tanween on the alif or the letter before it: on the letter before."],
+    judge: ["A speck is not a mark: compare its size with the others."],
+    last: "Go over the page once only for shaddas, and once only for tanween.",
+  },
+  titlepage: {
+    hard: ["Only what this page prints, word for word. What you know about the book is not on the page."],
+    same: ["The title page is the one with the title, the author and the press, not the cover or the half-title. title: the title's own words with its subtitle, without «كتاب» only if it is not printed. author: his name as printed, with his titles. year: as printed, with هـ or م."],
+    judge: ["«بشرح» names a commentator: he is the author when the book is the commentary, the editor when he only prepared the text."],
+    last: "Point at each field on the image: where is it printed?",
+  },
+  bio: {
+    hard: ["name, kunya, nisbas and grade are the entry's own words. The generation and the death year are read by the rule, not from what you know of the man."],
+    same: ["name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word."],
+    judge: [],
+    last: "Is every word of the entry in one field, or left out on purpose?",
+  },
+  citation: {
+    hard: ["A quotation is the author's use of another text's words, at least four in a row. Words that merely resemble are not one."],
+    same: ["Begin and end where the quoted words begin and end: not «قال تعالى», not the comment after. A quotation broken by a comment is one claim for each piece."],
+    judge: ["Look where an author quotes: after قال، أنشد، كقوله، ومنه, and where the language changes its pace."],
+    last: "Read the part a second time only for verses quoted with no introduction.",
+  },
+  evidence: {
+    hard: ["Every verse the entry quotes, in its order, with the entry's own words. The poet is the one the entry names, not the one you know."],
+    same: ["A رجز line is a verse. «قال الراجز», «أنشد ابن الأعرابي» name no poet: null. «قال ذو الرمة يصف…» is ذو الرمة."],
+    judge: ["Half a verse or a few words cut by the dictionary is a fragment, not an unscannable verse."],
+    last: "Count the words أنشد، قال، وقوله in the entry: has each been answered?",
+  },
+  morph: {
+    hard: ["The word must stand in the entry and be of this root: a word of another root quoted in an example is not."],
+    same: ["One entry for each form and slot: the clearest word. A passive verb («استُخرج») is past of its form. مُفعِل is active, مُفعَل passive; when the entry's vowels do not say, the meaning does."],
+    judge: ["مصدر ميمي and nouns of place and tool are not masdars of a derived form."],
+    last: "Ask for each form from II to X: is it in the entry?",
+  },
+  wit: {
+    hard: ["quote: the verse as this book has it, with its differences: never as the diwan has it."],
+    same: ["said: the name alone, as the book gives it, without «قال» and without «رحمه الله». The reciter is not the poet."],
+    judge: ["«قال» with no name refers to the poet named before only if he is named in the passage; then it is his name."],
+    last: "Compare the quote with the passage letter by letter.",
+  },
+  links: {
+    hard: ["Answer from the passage alone, not from what you know. The quote is copied, never put together from two places."],
+    same: ["yes needs words in the passage that show it: if you cannot quote them, the answer is no. Quote the shortest whole run that proves it by itself, a full sentence where there is one."],
+    judge: ["Likeness of subject is not enough: the same verse, man, words or meaning must be there."],
+    last: "Give the quote alone to someone who has not seen the passage: is he convinced?",
+  },
+};
+/** The kinds that share one guide. */
+for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "takhrij", "pacross", "wd"]) GUIDES[k] = GUIDES.links;
+GUIDES.verse = { ...GUIDES.meter, hard: ["Never change, add or drop a letter: vowel the verse as this book writes it, even where a diwan has it otherwise.", "Each verse may be of another poem: settle its meter by itself when the rhyme or the meter changes."] };
+GUIDES.lost = { ...GUIDES.meter, hard: [GUIDES.meter.hard[0], "yes only when the book gives the verse to this poet by name, just before it."] };
+
+const list = (h: string, l: string[]) => (l.length ? [h, ...l.map((x) => "- " + x)] : []);
+/** The guide of a section as the agent reads it, or null. */
+export function guideFor(section: string): string | null {
+  const g = GUIDES[section];
+  if (!g) return null;
+  return [
+    "HOW TO DO THIS WELL",
+    ...list("No exceptions:", g.hard),
+    ...list("One way to write it, so that two agents who mean the same send the same:", g.same),
+    ...list("Your own judgement (nobody will tell you what others answered):", g.judge),
+    "Before you send: " + g.last,
+  ].join("\n");
+}

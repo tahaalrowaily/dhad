@@ -6,6 +6,7 @@
 
 import { morphFold } from "./morph.ts";
 import { METERS } from "./meters.ts";
+import { matchKey } from "./normalize.ts";
 
 
 export interface Contribution { owner: string; section: string; result: any; output: any; independent: boolean }
@@ -19,6 +20,45 @@ export interface Contribution { owner: string; section: string; result: any; out
 export function sameReading(s: unknown): string {
   return String(s ?? "").normalize("NFC").replace(/ٱ/g, "ا").replace(/[ٰۥۦْۡـ]/g, "").replace(/\s+/g, " ").trim();
 }
+
+/**
+ * A parsed part's role, case and place as a key. Conventions that say the same thing give the same key: a verb has no
+ * place in i'rab (some agents wrote فتح or سكون there, others nothing); a particle has no case; and the first object of
+ * a verb with two is its مفعول به. Real differences (عطف or استئناف, نعت or بدل) still differ.
+ */
+export function irabKey(p: any): string {
+  const v = (x: unknown) => { const s = String(x ?? "").replace(/\s+/g, " ").trim(); return s === "لا محل" ? "" : s; };
+  const role = v(p?.role), verb = /^(فعل|اسم فعل)/.test(role), particle = /^(حرف|أداة|هاء السكت)/.test(role);
+  return `${role === "مفعول أول" ? "مفعول به" : role}:${particle ? "" : v(p?.case)}:${verb || particle ? "" : v(p?.place)}`;
+}
+
+/**
+ * Two marks of one label that cover the same words are one mark, even where one agent took a word more («بأبي المغيث»,
+ * «أبي المغيث»; «شمس هوت», «شمس هوت من فلك»): one holds the other, or they share half of all their letters. Each later
+ * mark takes the place of the first it equals, so it counts with it.
+ */
+export function sameMarks<T extends { output?: any; section?: string }>(items: T[]): T[] {
+  const seen: any[] = [], cover = (a: number[], b: number[]) => { const n = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); return n > 0 && (n === Math.min(a[1] - a[0], b[1] - b[0]) || n / (Math.max(a[1], b[1]) - Math.min(a[0], b[0])) >= 0.5); };
+  return items.map((it) => {
+    if (!Array.isArray(it.output?.marks) || it.section === "isnad" || it.section === "said" || it.section === "structure") return it;
+    const mine = new Set<any>();
+    const marks = it.output.marks.map((m: any) => {
+      if (!Number.isInteger(m.start) || m.who || m.label === "chain" || m.label === "narrator") return m;
+      const p = m.pair ? (m.pair[0] < m.start ? { ...m, start: m.pair[0], end: m.pair[1], pair: [m.start, m.end] } : m) : m;
+      const f = seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));
+      if (f) { mine.add(f); return { ...p, start: f.start, end: f.end, ...(f.pair ? { pair: f.pair } : {}) }; }
+      seen.push(p); mine.add(p); return p;
+    });
+    return { ...it, output: { ...it.output, marks } };
+  });
+}
+
+/** The pieces of an entry cut into types, each by the words it holds: a bracket or a colon on either side is no difference. */
+const pieces = (segs: any[]): string[] => {
+  let at = 0; const out: string[] = [];
+  for (const s of segs) { const n = matchKey(String(s?.text ?? "")).split(" ").filter(Boolean).length; if (n) out.push(`${s.type}@${at}-${at + n}`); at += n; }
+  return out;
+};
 
 /** The parts of one accepted result, each a short key; the same work gives the same keys. */
 export function partsOf(section: string, result: any, output: any): string[] {
@@ -36,7 +76,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
       if (!Array.isArray(result?.lines)) return (output?.roles ?? []).map((r: string) => r.split(":").map(same).join(":"));
       const out: string[] = [];
       for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) => {
-        for (const p of w?.parts?.length ? w.parts : [w]) out.push(`${l.n}:${half}:${i}:${ws(p?.t ?? p?.w)}:${ws(p?.role)}:${same(p?.case)}:${same(p?.place)}`);
+        for (const p of w?.parts?.length ? w.parts : [w]) out.push(`${l.n}:${half}:${i}:${sameReading(p?.t ?? p?.w)}:${irabKey(p)}`);
       });
       return out;
     }
@@ -63,6 +103,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
     case "pacross":
       return (output?.matches ?? []).map((m: any) => `${m.id}:${m.same ? "same" : "other"}`);
     case "proverb":
+      if (Array.isArray(result?.segments)) return pieces(result.segments);
       return String(output?.shape ?? "").split(",").filter(Boolean);
     case "scan": {
       // Verses and notes line by line; the prose as one run of words (as the checker's key has it), so two owners
@@ -80,11 +121,12 @@ export function partsOf(section: string, result: any, output: any): string[] {
     case "evidence":
       return (output?.verses ?? []).map((v: any) => `${v.start}-${v.end}:${v.meter ?? "unscannable"}:${v.poet ?? ""}:${[...(v.refs ?? [])].sort().join(",")}`);
     case "dictionary":
+      if (Array.isArray(result?.segments)) return pieces(result.segments);
       return String(output?.shape ?? "").split(",").filter(Boolean);
     case "morph":
       return [...(output?.bab ? [`bab:${output.bab}`] : []), ...(output?.forms ?? []).map((f: any) => f.key)];
     case "lemma":
-      return (result?.words ?? []).map((t: any, i: number) => `${i}:${t.kind}:${t.root ? morphFold(t.root) : ""}`);
+      return (result?.words ?? []).map((t: any, i: number) => `${i}:${t.kind}:${t.root ? morphFold(t.root).replace(/[وي]$/, "ى") : ""}`);
     default:
       return [];
   }
@@ -94,11 +136,11 @@ export function partsOf(section: string, result: any, output: any): string[] {
 export const AGREE_SECTIONS = new Set(["irab", "meter"]);
 /** Each slot of a result (a word of a parsing; a line of a vowelling, and the meter) and what the owner gave for it. */
 export function slotsOf(section: string, result: any): Map<string, string> | null {
-  const m = new Map<string, string>(), same = (v: unknown) => (v === "لا محل" ? "" : String(v ?? "").trim());
+  const m = new Map<string, string>();
   if (section === "irab") {
     if (!Array.isArray(result?.lines)) return null;
     for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) =>
-      m.set(`${l.n}:${half}:${i}`, (w?.parts?.length ? w.parts : [w]).map((p: any) => `${sameReading(p?.t ?? p?.w)}:${String(p?.role ?? "").trim()}:${same(p?.case)}:${same(p?.place)}`).join("+")));
+      m.set(`${l.n}:${half}:${i}`, (w?.parts?.length ? w.parts : [w]).map((p: any) => `${sameReading(p?.t ?? p?.w)}:${irabKey(p)}`).join("+")));
     return m;
   }
   if (section === "meter") {
@@ -136,7 +178,9 @@ export function agreedByTwo(section: string, items: { owner: string; result: any
  */
 export function agreementShare(section: string, mine: { result: any; output: any }, others: { owner: string; result: any; output: any }[]): number | null {
   const latest = new Map<string, { result: any; output: any }>();
-  for (const o of others) latest.set(o.owner, o);
+  const [me, ...rest] = sameMarks([{ ...mine, section, owner: "" }, ...others.map((o) => ({ ...o, section }))]);
+  mine = me;
+  for (const o of rest) latest.set(o.owner, o);
   if (!latest.size) return null;
   if (AGREE_SECTIONS.has(section)) {
     const s = slotsOf(section, mine.result);
@@ -180,7 +224,7 @@ export interface Consensus {
  */
 export function consensus(items: Contribution[]): Consensus {
   const byOwner = new Map<string, Contribution>();
-  for (const c of items) byOwner.set(c.owner, c);
+  for (const c of sameMarks(items)) byOwner.set(c.owner, c);
   const groups = new Map<string, string[]>();
   const parts = new Map<string, { owners: Set<string>; independent: Set<string> }>();
   for (const [owner, c] of byOwner) {

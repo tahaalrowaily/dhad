@@ -541,6 +541,7 @@ test("parsing (الإعراب): an accepted vowelling opens a parsing task; the 
   const li = await (await call("/api/desk/next?task=irab%2Ft.Imru%2Fp0001")).json() as any;
   assert.equal(li.task.lines[0].sadr, IMRU.sadr);
   assert.match(li.brief, /Parse/);
+  assert.match(li.brief, /HOW TO DO THIS WELL[\s\S]+No exceptions:[\s\S]+Before you send:/, "the guide of its kind goes with the task");
   const parse = { task: "irab/t.Imru/p0001", lines: [{ n: 1,
     sadr: [
       { w: "قِفَا", parts: [{ t: "قِفَ", role: "فعل أمر", case: "مبني" }, { t: "ا", role: "فاعل", case: "مبني", place: "رفع", of: 0 }] },

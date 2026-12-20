@@ -82,6 +82,7 @@ export const ROLES: Record<string, Role> = {
   "حرف تحقيق": P("معاني الحروف: التحقيق"),
   "حرف استقبال": P("معاني الحروف: الاستقبال"),
   "حرف توكيد": P("معاني الحروف: التوكيد"),
+  "حرف استدراك": P("معاني الحروف: الاستدراك"),
   "حرف جواب": P("معاني الحروف: الجواب"),
   "حرف ردع": P("معاني الحروف: الردع"),
   "حرف تنبيه": P("معاني الحروف: التنبيه"),
@@ -133,6 +134,7 @@ export const PARTICLES: Record<string, string[]> = {
   "حرف تحقيق": L("قد"),
   "حرف استقبال": L("س سوف"),
   "حرف توكيد": L("ل ن"),                                                             // لام الابتداء والقسم، نون التوكيد
+  "حرف استدراك": L("لكن"),
   "حرف جواب": L("نعم بلى اجل اي جير اذن"),
   "حرف ردع": L("كلا"),
   "حرف تنبيه": L("ها الا اما"),
@@ -265,6 +267,27 @@ function actsAsVerb(head: Tok, role: string, k: Tok, toks: Tok[]): boolean {
 
 type Tok = IrabToken & { line: number; half: "sadr" | "ajuz"; idx: number; last: boolean; inWord: boolean };
 
+/**
+ * A word cut in the wrong place, as a reason, or null. Two agents who parse «قُلْنَا» alike must cut it alike: at the
+ * letters (قُلْ + نَا), never inside the pronoun (قُلْنَ + ا), and never with the pronoun left in the verb (قَالُوا). On
+ * 2026-12-20 this was most of what was left between agents who agreed on everything else. Strict checks only.
+ */
+export function badCut(parts: IrabToken[]): string | null {
+  for (const [i, p] of parts.entries()) {
+    const t = p.t.normalize("NFC"), b = bare(t), before = parts[i - 1];
+    if (parts.length > 1 && !/[\p{L}]/u.test(t)) return "a part without a letter";
+    if (parts.length > 1 && /^[ً-ْٰ]/.test(t)) return `«${t}» begins with a mark: a letter's vowels stay with it, in the part before`;
+    if (before && b === "م" && /[كهت]$/.test(bare(before.t))) return "the م belongs to its pronoun: cut «كُمْ», «هُمْ», «تُمْ» whole";
+    if (before && b === "ا" && /ْنَ$/.test(before.t.normalize("NFC"))) return "cut the pronoun «نَا» whole: «قُلْ» + «نَا» (only after a doubled ن is it cut «إِنَّ» + «ا», «مِنَّ» + «ا», «كُنَّ» + «ا»)";
+    if (before && b === "ي" && /نِ$/.test(before.t) && /^(فعل|حرف ناسخ)/.test(before.role)) return "the ن before the ي goes with it: cut «نِي» whole";
+    const end = /^(فعل ماض|فعل ناقص|فعل مقاربة)$/.test(p.role) && p.case === "مبني" ? PRONOUN_PAST : p.role === "فعل أمر" ? PRONOUN_ORDER : null;
+    if (end?.test(t)) return `«${t}» holds its pronoun: the attached pronoun is a part of its own («قَالُ» + «وا», «قُلْ» + «تُ», «جَعَلْ» + «نَا»)`;
+  }
+  return null;
+}
+const PRONOUN_PAST = /(ُو[ُِ]?ا|َو[ُِْ]?ا|ْت[َُِ]|نت[َُِ]|[ْن]تُمُ?ْ?|[ْن]تُنَّ|ْنَا|نَّا|نَّا|ْنَ)$/;
+const PRONOUN_ORDER = /(ُو[ُِ]?ا|َو[ُِْ]?ا|ْنَا|ْنَ)$/;
+
 /** Checks one parsed poem against its proven vowelling and the book's rules. */
 /**
  * opts.strict (new work, and the CLI before sending): a particle with a named meaning must be given it («حرف عطف»,
@@ -284,9 +307,11 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
       const words = line[half].split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)), parsed = got[half];
       if (!Array.isArray(parsed) || parsed.length !== words.length) return reject(`line ${line.n} ${half}: give one entry for each of its ${words.length} words`);
       parsed.forEach((w, i) => {
-        if (w?.w !== words[i]) throw new Error(`line ${line.n} ${half} word ${i + 1}: «${w?.w}» is not «${words[i]}» as vowelled (copy the word with its vowels)`);
+        if (String(w?.w).normalize("NFC") !== words[i].normalize("NFC")) throw new Error(`line ${line.n} ${half} word ${i + 1}: «${w?.w}» is not «${words[i]}» as vowelled (copy the word with its vowels)`);
         const parts: IrabToken[] = w.parts?.length ? w.parts : [{ t: w.w, role: w.role!, case: w.case, sign: w.sign, place: w.place, of: w.of, root: w.root }];
-        if (parts.map((p) => p.t).join("") !== w.w) throw new Error(`line ${line.n} ${half} word ${i + 1}: its parts do not spell «${w.w}»`);
+        if (parts.map((p) => p.t).join("").normalize("NFC") !== w.w.normalize("NFC")) throw new Error(`line ${line.n} ${half} word ${i + 1}: its parts do not spell «${w.w}»`);
+        const cut = opts.strict ? badCut(parts) : null;
+        if (cut) throw new Error(`line ${line.n} ${half} word ${i + 1}, «${w.w}»: ${cut}`);
         parts.forEach((p, j) => toks.push({ ...p, line: line.n, half, idx: toks.length, last: i === words.length - 1 && j === parts.length - 1, inWord: j < parts.length - 1 }));
       });
     }

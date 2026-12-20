@@ -220,7 +220,7 @@ async function main() {
     // Here the letters are held to your own copy: the server holds them to the page as two owners agreed it.
     if (task.section === "harakat") { const own: any = checkScanSubmission({ ...task, section: "scan" }, { ...sub, task: task.id }); return printVerdict(checkHarakat(task, sub, own.output?.key ?? null)); }
     if (task.section === "spell") return printVerdict(checkSpellSubmission(task, sub));
-    if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text)));
+    if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text), undefined, { strict: true }));
     if (task.section === "lemma") {
       // Roots the dictionaries have, from the list in this repository.
       const roots = new Set(readFileSync(new URL("../../../data/dictionaries/roots.txt", import.meta.url), "utf8").split(/\r?\n/).filter(Boolean));

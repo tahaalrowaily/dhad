@@ -10,6 +10,8 @@
 //   compare    the translation against the original, paragraph for paragraph, by another contributor
 //   mend       the paragraphs the comparison marked, corrected
 
+import { matchKey } from "./normalize.ts";
+
 export const SHELF_SECTIONS = new Set(["terms", "translate", "compare", "mend"]);
 /** Comparisons of one passage before it is left to a person («فيها خلاف»). */
 export const MAX_ROUNDS = 3;
@@ -209,6 +211,16 @@ export function checkPassage(task: Pick<PassageTask, "paras" | "kinds" | "terms"
 /** A passage long enough to hold phrases that cannot go over word for word. */
 const LONG = 150;
 const proseWords = (task: Pick<PassageTask, "paras">) => task.paras.reduce((a, p) => a + words(p).length, 0);
+/**
+ * The words stand in one paragraph, if not in this order or with this very ending: the sentence was polished after the
+ * list was made («زاد وزنك», «وزنك زاد»; «يعيش», «ويعيشون»). Four words of five is enough; one word must be there.
+ */
+function saidIn(phrase: string, paras: string[]): boolean {
+  const want = words(phrase).map(matchKey).filter((w) => w.length > 1), stem = (w: string) => w.replace(/^(وال|بال|فال|لل|ال|و|ف|ب|ل|ي|ت|ن|ا)/, "").replace(/(ون|ين|وا|ات|ها|هم|ه|ة|ت)$/, "");
+  if (!want.length) return false;
+  return paras.some((p) => { const has = words(p).map(matchKey), st = new Set(has.map(stem).filter((w) => w.length > 2)), full = new Set(has); return want.filter((w) => full.has(w) || st.has(stem(w))).length >= Math.ceil(want.length * 0.8); });
+}
+
 /** The phrases the translator worked out before writing. */
 function checkHard(task: PassageTask, sub: any): string | null {
   const hard = sub?.hard, need = proseWords(task) >= LONG ? 3 : 0;
@@ -222,7 +234,7 @@ function checkHard(task: PassageTask, sub: any): string | null {
     if (seen.has(squash(h.src))) return `${at}: «${squash(h.src)}» is there twice.`;
     seen.add(squash(h.src));
     if (typeof h.means !== "string" || h.means.trim().length < 2 || h.means.length > 300 || !arLetters(h.means)) return `${at}: "means" says in Arabic what «${squash(h.src)}» means here.`;
-    if (typeof h.ar !== "string" || squash(h.ar).length < 2 || !ar.includes(squash(h.ar))) return `${at}: "ar" is not in your translation. Copy the words that carry «${squash(h.src)}».`;
+    if (typeof h.ar !== "string" || squash(h.ar).length < 2 || !(ar.includes(squash(h.ar)) || saidIn(h.ar, sub.ar))) return `${at}: "ar" is not in your translation. Copy the words that carry «${squash(h.src)}».`;
   }
   return null;
 }

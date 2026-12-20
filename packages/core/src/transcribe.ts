@@ -68,7 +68,12 @@ export const isAco = (id: string) => /^[a-z]+_aco\d+$/.test(id);
 /** A periodical volume in the University and State Library of Bonn's Visual Library («bonn_5636184», the volume's id). */
 export const isBonn = (id: string) => /^bonn_\d+$/.test(id);
 const BONN = "https://digitale-sammlungen.ulb.uni-bonn.de";
-/** The image id of a Bonn volume's page (from 0) in its leaves. */
+/** An item of the American University in Cairo's digital library («auc_p15795coll45_2194», its collection and number). */
+export const isAuc = (id: string) => /^auc_[a-z0-9]+_\d+$/.test(id);
+const AUC = "https://digitalcollections.aucegypt.edu";
+/** A book of the Bavarian State Library in Munich («bsb10224108»): its pages are on the library's IIIF server, from 1. */
+export const isBsb = (id: string) => /^bsb\d{8}$/.test(id);
+/** The image id of a page (from 0) in a volume's leaves (Bonn, Cairo). */
 export function bonnLeaf(leaves: Leaves, page: number): number {
   let n = page;
   for (const r of leaves) {
@@ -82,11 +87,14 @@ export function bonnLeaf(leaves: Leaves, page: number): number {
  * A page image of a scanned item: archive.org's own page link. A volume inside a larger archive.org item (`ia` the
  * item, `sub` the prefix of the volume's files, as Taj al-Arus's «1. تاج العروس») is read from the volume's own
  * page images, numbered from 0000 as the site numbers pages. An Arabic Collections Online volume is read from NYU's
- * IIIF image server, a Bonn periodical volume from the Visual Library's image cache by its page's image id.
+ * IIIF image server, a Bonn periodical volume from the Visual Library's image cache by its page's image id, a Cairo
+ * (AUC) item by its pages' numbers in its collection, a Munich book from the Bavarian State Library's IIIF server.
  */
 export function pageImage(item: ScanPlace, page: number): string {
   if (isAco(item.id)) return `https://sites.dlib.nyu.edu/viewer/api/image/books/${item.id}/${page + 1}/full/1200,/0/default.jpg`;
   if (isBonn(item.id)) return `${BONN}/download/webcache/1200/${bonnLeaf(item.leaves ?? [], page)}`;
+  if (isAuc(item.id)) return `${AUC}/iiif/2/${item.id.split("_")[1]}:${bonnLeaf(item.leaves ?? [], page)}/full/1200,/0/default.jpg`;
+  if (isBsb(item.id)) return `https://api.digitale-sammlungen.de/iiif/image/v2/${item.id}_${String(page + 1).padStart(5, "0")}/full/1200,/0/default.jpg`;
   if (!item.sub) return `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`;
   // A file in a folder of the item («folder/name») keeps the folder in its address; inside the bundle it goes by its name.
   const path = item.sub.split("/").map(encodeURIComponent).join("/"), s = encodeURIComponent(item.sub.split("/").pop()!);
@@ -98,6 +106,8 @@ export function pageImage(item: ScanPlace, page: number): string {
 export function pageViewer(item: ScanPlace, page: number): string {
   if (isAco(item.id)) return `https://aco.dlib.nyu.edu/book/${item.id}/${page + 1}`;
   if (isBonn(item.id)) return `${BONN}/periodical/pageview/${bonnLeaf(item.leaves ?? [], page)}`;
+  if (isAuc(item.id)) return `${AUC}/digital/collection/${item.id.split("_")[1]}/id/${bonnLeaf(item.leaves ?? [], page)}`;
+  if (isBsb(item.id)) return `https://www.digitale-sammlungen.de/en/view/${item.id}?page=${page + 1}`;
   return item.sub ? `https://archive.org/details/${item.ia}/${item.sub.split("/").map(encodeURIComponent).join("/")}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;
 }
 

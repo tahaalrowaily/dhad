@@ -50,7 +50,7 @@ export const PAPERS: Paper[] = [
   { items: [/^al-lataif-al-musawara$/, /^elltaef-elmoswara$/, /^7-1917-117$/], slug: "al-lataif", title: "مجلة اللطائف المصورة", place: "القاهرة" },
   { items: [/^1930-1_202607$/], slug: "al-majalla-al-jadida", title: "المجلة الجديدة", place: "القاهرة", volumes: true },
   { items: [/^8-8-9-10-1925$/], slug: "rawdat-al-balabil", title: "مجلة روضة البلابل", place: "القاهرة" },
-  { items: [/^1938-9-1$/], slug: "al-qadaiyya", title: "الجريدة القضائية", place: "القاهرة", volumes: true },
+  { items: [/^1938-9-1$/], slug: "al-qadaiyya", title: "الجريدة القضائية", place: "القاهرة", volumes: true, skip: (i) => (i.vol ?? 1) > 1 },
   { items: [/^alshabab-1924-1930$/], slug: "ash-shura", title: "جريدة الشورى", place: "القاهرة" },
   { items: [/^al-helal$/], slug: "al-hilal", title: "مجلة الهلال", place: "القاهرة", volumes: true, skip: (i) => i.year! < 1902 },
   { items: [/^1921_20260726$/], slug: "al-liwa-al-misri", title: "جريدة اللواء المصري", place: "القاهرة", volumes: true },

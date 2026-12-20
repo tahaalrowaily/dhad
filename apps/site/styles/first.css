@@ -1,0 +1,38 @@
+/* ---------- what a first visit needs: plain lists, what to bring, one way to find a name ---------- */
+/* where you are: the sign between two places closes the first, so a new line never opens with it */
+.crm a+a::before,.crm a+span::before{content:none}.crm>:not(:last-child)::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 0 1.5px 1.5px;rotate:45deg;margin-inline:10px 12px;opacity:.7}.crm a:first-child:not(:last-child){margin-inline-end:0}
+/* a list of sciences or centuries is a list, not a race: no bars */
+.hls a{border-top:1px solid var(--line);align-items:center;padding:8px 0;min-height:56px}.hls i{font-size:15px;white-space:nowrap}.hls.c{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.hls.w{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}@media(max-width:560px){.hls.w a{grid-template-columns:minmax(0,1fr);gap:0;padding:12px 0}}
+.btn.all{margin-top:26px;min-height:50px;padding-inline:26px}
+:is(.pg-k,.pg-l)>.sf{max-width:620px;margin-top:24px}.pg-k>.sf :is(input,.sf-g){height:56px}.pg-k>.sf input{font-size:17px}.fnd-n{margin-top:18px}
+/* the suras: a number, a name, how long it is */
+.srs{margin-top:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}.srs>*{min-height:56px}.srs a:hover b{text-decoration:underline;text-underline-offset:9px;text-decoration-thickness:1px}
+.wq{white-space:nowrap}
+@media(max-width:560px){.srs{grid-template-columns:1fr 1fr;gap:0 22px}.srs>*{grid-template-columns:26px minmax(0,1fr);gap:0 8px;padding:8px 0}.srs b{font-size:20px;line-height:1.7}.srs u{grid-column:2;margin-top:-2px}.srs i{align-self:start;line-height:34px}}
+.era{margin:30px 0 -14px}.ers .sec{scroll-margin-top:90px}
+/* the goals, in words */
+.go b{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}.go small{font-weight:400;font-size:16px;color:var(--mute)}.go li>*{grid-template-columns:minmax(0,1fr) 22px;gap:12px clamp(14px,3vw,44px)}.go svg{grid-area:1/2}.go-n{grid-area:3/1/auto/-1;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px}
+/* what to bring */
+.nd{display:grid;grid-template-columns:repeat(3,1fr);gap:16px clamp(24px,4vw,56px)}.nd li{color:var(--mute);line-height:1.75;border-top:2px solid var(--ink);padding-top:12px}.nd b{display:block;color:var(--ink);font-weight:600;font-size:18px}@media(max-width:760px){.nd{grid-template-columns:1fr;gap:14px}}
+.onp{display:none}@media(max-width:760px){.onp{display:grid;gap:10px;justify-items:start;margin-top:20px;padding:16px;border:1.5px solid var(--line2);border-radius:var(--rad)}.onp p{font-size:16px;line-height:1.7}}
+.ln-c{margin-top:10px;font-size:15px;color:var(--mute)}
+/* a door of the library: its count stays on one line */
+.dr-t i{white-space:nowrap}@media(min-width:761px){.drs a{grid-template-columns:52px minmax(180px,280px) minmax(0,1fr) 22px}}
+/* contributors */
+.pl-c i{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+/* a row of tabs that goes on past the edge fades there */
+@media(max-width:760px){:is(.sts,.tabs,.yrs){mask-image:linear-gradient(to left,#000 calc(100% - 34px),#0000);padding-inline-end:34px}}
+.aya .mus.one{margin-bottom:34px}
+/* one height and one shape for what filters a list */
+.fl-r :is(.sq input,.sl select,.btn){height:48px;min-height:48px;border-radius:var(--rad);border-width:1.5px}
+/* on a wide screen every kind of work is in sight: the row wraps */
+@media(min-width:761px){.pg-p .sts{flex-wrap:wrap;overflow:visible}}
+header p{text-wrap:pretty}
+@media(max-width:560px){.tr-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tr-f :is(.sq,.btn){grid-column:1/-1}.tr-f :is(.sl,select){width:100%;min-width:0}}@media(max-width:350px){.tr-f{grid-template-columns:1fr}}
+/* the mark beside a count keeps its square; a cover not here yet is a shade of the page, not a white hole */
+.ck.pic{background:var(--soft)}
+.try output{min-height:0}.try output:empty{display:none}
+@media(max-width:420px){.lic div{grid-template-columns:1fr;gap:2px}.acts .btn{white-space:nowrap;padding-inline:20px}}
+.drs [lang=en]{text-wrap:balance}
+.ln-h a[target]{position:relative}.ln-h a[target]::after{content:"";position:absolute;inset:-9px -12px}

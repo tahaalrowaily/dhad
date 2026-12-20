@@ -105,10 +105,20 @@ function openSearch() {
 }
 addEventListener("input", (e) => {
   const t = e.target; if (t.matches(".sf input[role]")) { clearTimeout(sgT); sgT = setTimeout(() => suggest(t), 110); }
+  if (t.matches(".fnd input")) narrow(t.form);
   if (t.matches(".wipe input")) t.closest(".wipe").style.setProperty("--w", t.value + "%");
 });
 addEventListener("focusin", (e) => { $$(".sg:not([hidden])").forEach((b) => { if (!b.parentNode.contains(e.target)) hideSg(b); }); });
 addEventListener("pointerdown", (e) => $$(".sg:not([hidden])").forEach((b) => { if (!b.parentNode.contains(e.target)) hideSg(b); }));
+
+/* ---------- a long list on the page is narrowed as you write: a name, or a number where the list is numbered ---------- */
+const flat = (s) => s.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g, " ").trim();
+function narrow(f) {
+  const q = flat($("input", f).value).replace(/^سوره /, ""), L = $(f.dataset.find); if (!L) return; let n = 0;
+  for (const a of $$("a", L)) { const on = !q || (/^\d+$/.test(q) ? flat($("i", a)?.textContent ?? "") === q : flat($("b", a).textContent).includes(q)); a.hidden = !on; n += on; }
+  for (const s of $$("section", L)) s.hidden = !$("a:not([hidden])", s);
+  for (const x of $$(".era,.one-h")) x.hidden = !!q; f.nextElementSibling.hidden = n > 0;
+}
 
 /* ---------- giving: the sentence to copy ---------- */
 function ask(a) { const b = $('[data-n][aria-pressed="true"]', a); $("[data-job]", a).textContent = b.dataset.j; $(".ask-h", a).textContent = b.dataset.l; }
@@ -210,6 +220,7 @@ addEventListener("change", (e) => { const s = e.target; if (s.matches("select[da
 addEventListener("submit", (e) => {
   const f = e.target; if (f.matches("[data-form]")) { e.preventDefault(); return void send(f); } if (f.matches("[data-try]")) { e.preventDefault(); return void answer(f); }
   const i = $("input[name=q],input[name=w]", f); if (i && f.matches(".sf,.wdf") && i.value.trim().length < 1) { e.preventDefault(); i.focus(); return; } if (f.matches("[data-trim]")) trim(f);
+  if (f.matches("[data-find]")) { e.preventDefault(); const L = $$("a:not([hidden])", $(f.dataset.find)); if (L.length === 1) location.href = L[0].href; }
 });
 addEventListener("keydown", (e) => {
   const t = e.target, f = t.closest?.(".sf");

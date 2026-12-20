@@ -4,7 +4,7 @@ import { N, bare, count, esc, num, url } from "./kit.js";
 
 export const KIND_AR = { scan: "كتاب ممسوح ضوئياً", book: "كتاب", diwan: "ديوان", dictionary: "معجم", hadith: "كتاب حديث", quran: "القرآن الكريم", proverbs: "أمثال", narrators: "رواة" };
 export const KIND_MANY = { scan: "الكتب الممسوحة ضوئياً", book: "كتب التراث", diwan: "الدواوين", dictionary: "المعاجم", hadith: "كتب الحديث", quran: "القرآن الكريم", proverbs: "الأمثال", narrators: "رواة الحديث" };
-export const UNIT = { scan: ["صفحة", "صفحتان", "صفحات", "صفحة"], book: ["جزء", "جزآن", "أجزاء", "جزءاً"], diwan: ["قصيدة", "قصيدتان", "قصائد", "قصيدة"], dictionary: ["مادة", "مادتان", "مواد", "مادة"], hadith: ["رواية", "روايتان", "روايات", "رواية"], quran: ["سورة", "سورتان", "سور", "سورة"], proverbs: ["مثل", "مثلان", "أمثال", "مثلاً"], narrators: ["راوٍ", "راويان", "رواة", "راوياً"], tr: ["مقطع", "مقطعان", "مقاطع", "مقطعاً"] };
+export const UNIT = { scan: ["صفحة واحدة", "صفحتان", "صفحات", "صفحة"], book: ["جزء واحد", "جزآن", "أجزاء", "جزءاً"], diwan: ["قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"], dictionary: ["مادة", "مادتان", "مواد", "مادة"], hadith: ["رواية", "روايتان", "روايات", "رواية"], quran: ["سورة", "سورتان", "سور", "سورة"], proverbs: ["مثل", "مثلان", "أمثال", "مثلاً"], narrators: ["راوٍ", "راويان", "رواة", "راوياً"], tr: ["مقطع", "مقطعان", "مقاطع", "مقطعاً"] };
 export const COL = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "الموطأ", ahmad: "مسند أحمد" };
 /** The kinds of the library, each with its own page. */
 export const KINDS = [["quran", "القرآن الكريم", "/quran"], ["hadith", "الحديث", "/hadith"], ["diwan", "الشعر", "/poetry"], ["dict", "المعاجم", "/dictionaries"], ["book", "كتب التراث", "/books"], ["proverb", "الأمثال", "/proverbs"], ["scan", "الكتب الممسوحة ضوئياً", "/scans"], ["tr", "كتب تُترجم", "/translations"]];
@@ -29,19 +29,36 @@ export const loadWorks = once(async (env) => {
   return build(d, x);
 });
 
+/** An author the libraries wrote in two ways («ابن حزم، علي بن أحمد» and «إبن حزم، علي بن احمد») is one person. Two names
+ * are joined when they read the same and what is known of the deaths agrees; a long name of unknown death stays alone,
+ * except the few known here. Gives each way of writing the one name it stands under. */
+const SAME = { "المتنبي، أبو الطيب أحمد بن الحسين": "المتنبي", "الثعالبي، أبو منصور عبد الملك بن محمد": "الثعالبي" };
+export function oneAuthor(W) {
+  const G = new Map(), who = new Map();
+  for (const w of W) if (w.author) { const a = SAME[w.author] ?? w.author, k = bare(first(a)); if (!G.has(k)) G.set(k, new Map()); const m = G.get(k), o = m.get(a) ?? { n: 0, d: [], cut: a.includes("،") && bare(first(a)).length < bare(a).length }; o.n++; if (w.died > 1) o.d.push(w.died); m.set(a, o); who.set(w.author, a); }
+  const to = new Map();
+  for (const m of G.values()) {
+    const L = [...m].filter(([, o]) => o.d.length || !o.cut), D = L.flatMap(([, o]) => o.d); if (L.length < 2 || Math.max(...D) - Math.min(...D) > 12) continue;
+    const top = L.sort((a, b) => b[1].n - a[1].n || (b[0].match(/[أإآ]/g)?.length ?? 0) - (a[0].match(/[أإآ]/g)?.length ?? 0))[0][0]; for (const [a] of L) to.set(a, top);
+  }
+  for (const [a, b] of who) who.set(a, to.get(b) ?? b);
+  return who;
+}
+
 export function build(d, extra) {
   const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], cover: extra.covers?.[r[0]], lead: r[10] ? r[10] - 1 : i, press: extra.halls[r[6]]?.id === "press" }));
+  const who = oneAuthor(W); for (const w of W) w.who = who.get(w.author) ?? "";
   const byId = new Map(W.map((w) => [w.id, w])), byHref = new Map(), copies = new Map(), key = W.map((w) => bare(w.title)), au = W.map((w) => bare(w.author));
   for (const w of W) { byHref.set(w.kind + "/" + w.slug, w); if (w.lead !== w.i) copies.set(w.lead, [...(copies.get(w.lead) ?? []), w.i]); }
   const cols = {}; for (const c in COL) cols[c] = W.find((w) => w.kind === "hadith" && w.title === (c === "malik" ? w.title : COL[c]) && (c !== "malik" || /موطأ/.test(w.title)));
-  return { W, byId, byHref, copies, key, au, cols, extra, halls: extra.halls, suras: extra.suras, ofKind: (k) => W.filter((w) => w.kind === k) };
+  return { W, who, byId, byHref, copies, key, au, cols, extra, halls: extra.halls, suras: extra.suras, ofKind: (k) => W.filter((w) => w.kind === k) };
 }
 
 /** A name written «الشافعي، محمد بن إدريس» is shown the way it is said. */
 export const first = (a) => { const s = (/[ء-ي]/.test(a) ? String(a).replace(/\s*[A-Za-z][A-Za-z .,'-]*$/, "") : String(a)).split("،"); return s.length === 2 && /^ترجمة /.test(s[1].trim()) ? s.join("،") : s.length === 2 && s[1].trim().length < 24 ? (s[1].trim() + " " + s[0]).trim() : s[0]; };
 /** A book put into Arabic from another language: its old author is not of the Jahiliyya. */
 export const foreign = (w) => /، ترجمة /.test(w.author);
-export const died = (w) => (w.died > 1 ? `ت ${num(w.died)} هـ` : w.died === 1 && !foreign(w) ? "جاهلي" : "");
+export const died = (w) => (w.died > 1 ? `ت ${num(w.died)}\u00a0هـ` : w.died === 1 && !foreign(w) ? "جاهلي" : "");
 export const sizeOf = (w) => (w.size ? count(w.size, ...UNIT[w.kind]) : "");
 /** The Quran has no author line; other works with no name say so. */
 export const byLine = (w) => (w.kind === "quran" || (w.press && !w.author) ? "" : w.author ? first(w.author) : "مؤلف غير معروف");
@@ -59,10 +76,10 @@ export const href = (w) => (w.kind === "quran" ? "/quran" : w.kind === "hadith" 
 const FIELD = { k: (w) => w.kind, h: (w) => (w.hall < 0 ? "other" : w.hall), c: (w) => String(cent(w)) };
 export const SORT = { "": "المقترح", old: "الأقدم", new: "الأحدث", az: "العنوان" };
 export function pick(C, q) {
-  const s = bare(q.q), on = ["k", "h", "c"].filter((f) => q[f]), n = { k: {}, h: {}, c: {} }, rows = [], st = [0, 0, 0];
+  const by = C.who.get(q.a) ?? q.a, s = bare(q.q), on = ["k", "h", "c"].filter((f) => q[f]), n = { k: {}, h: {}, c: {} }, rows = [], st = [0, 0, 0];
   const val = (f, w) => (f === "h" ? (w.hall < 0 ? "other" : C.halls[w.hall].id) : FIELD[f](w));
   for (const w of C.W) {
-    if ((q.a && w.author !== q.a) || (s && !(C.key[w.i] + " " + C.au[w.i]).includes(s))) continue;
+    if ((q.a && w.who !== by) || (s && !(C.key[w.i] + " " + C.au[w.i]).includes(s))) continue;
     const miss = on.filter((f) => val(f, w) !== q[f]), s0 = stateOf(w); if (!miss.length) st[s0]++;
     if (q.w && (q.w === "open") !== (s0 === 2)) continue;
     if (!miss.length) { rows.push(w); for (const f in n) { const v = val(f, w); n[f][v] = (n[f][v] || 0) + 1; } } else if (miss.length === 1) { const v = val(miss[0], w); n[miss[0]][v] = (n[miss[0]][v] || 0) + 1; }
@@ -77,7 +94,7 @@ export function findWorks(C, q) {
   const books = [], au = new Map(), short = s.replace(/^ال/, "");
   for (const w of C.W) {
     const t = C.key[w.i], a = C.au[w.i], inA = a && a.includes(s);
-    if (inA) { const o = au.get(w.author) ?? { name: w.author, died: w.died, n: 0, best: -99 }; o.n++; if (w.weight > o.best) { o.best = w.weight; o.died = w.died; } au.set(w.author, o); }
+    if (inA) { const o = au.get(w.who) ?? { name: w.who, died: w.died, n: 0, best: -99 }; o.n++; if (w.weight > o.best || !o.died) { o.best = Math.max(o.best, w.weight); o.died = w.died || o.died; } au.set(w.who, o); }
     if (t.includes(s) || (inA && s.length > 2)) books.push([w, w.weight + (t === s ? 40 : t.startsWith(s) || t.startsWith(short) ? 12 : t.includes(s) ? 6 : 0)]);
   }
   return { books: books.sort((x, y) => y[1] - x[1]).map((x) => x[0]), authors: [...au.values()].sort((x, y) => y.n - x.n) };
@@ -86,7 +103,8 @@ export const worksCount = (n) => count(n, "عمل", "عملان", "أعمال", 
 export const authorHref = (a) => url("/library", { a });
 
 /** Other works of the author. Copies of one book count as one. */
-export const sameAuthor = (C, w) => (w.author ? C.W.filter((x) => x.author === w.author && x.i !== w.i && x.lead !== w.lead && x.lead === x.i).sort((a, b) => b.weight - a.weight) : []);
+export const whoOf = (C, w) => w.who ?? C.who.get(w.author) ?? w.author;
+export const sameAuthor = (C, w) => (w.author ? C.W.filter((x) => x.who === whoOf(C, w) && x.i !== w.i && x.lead !== w.lead && x.lead === x.i).sort((a, b) => b.weight - a.weight) : []);
 export const copiesOf = (C, w) => [w.lead, ...(C.copies.get(w.lead) ?? [])].filter((i) => i !== w.i).map((i) => C.W[i]);
 
 /* ---------- covers: the old printed one where there is one, else a drawn one (art.js) ---------- */

@@ -60,7 +60,7 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
   } };
 }
 
-type ScanPlace = { id: string; ia?: string; sub?: string; leaves?: Leaves };
+type ScanPlace = { id: string; ia?: string; sub?: string; full?: boolean; leaves?: Leaves };
 /** A volume's page image ids in order, as runs: a number is one page, [first, count] that many ids in a row. */
 type Leaves = (number | [number, number])[];
 /** An Arabic Collections Online volume (NYU's «aub_aco000056»): its pages are on NYU's IIIF server, numbered from 1. */
@@ -88,19 +88,21 @@ export function pageImage(item: ScanPlace, page: number): string {
   if (isAco(item.id)) return `https://sites.dlib.nyu.edu/viewer/api/image/books/${item.id}/${page + 1}/full/1200,/0/default.jpg`;
   if (isBonn(item.id)) return `${BONN}/download/webcache/1200/${bonnLeaf(item.leaves ?? [], page)}`;
   if (!item.sub) return `https://archive.org/download/${item.id}/page/n${page}_w1200.jpg`;
-  const s = encodeURIComponent(item.sub);
+  // A file in a folder of the item («folder/name») keeps the folder in its address; inside the bundle it goes by its name.
+  const path = item.sub.split("/").map(encodeURIComponent).join("/"), s = encodeURIComponent(item.sub.split("/").pop()!);
   // A page inside an archive.org bundle comes at full JPEG quality, about 700 KB; at 60 it is half that, the same
   // size in pixels, the dots and small type still clear (Taj al-Arus, checked 2026-12-10).
-  return `https://archive.org/download/${item.ia}/${s}_jp2.zip/${s}_jp2%2F${s}_${String(page).padStart(4, "0")}.jp2&ext=jpg&quality=60`;
+  // archive.org halves the picture's sides; a small scan (`full`) is asked for whole, or a newspaper's print is lost.
+  return `https://archive.org/download/${item.ia}/${path}_jp2.zip/${s}_jp2%2F${s}_${String(page).padStart(4, "0")}.jp2&ext=jpg&quality=60${item.full ? "&reduce=0" : ""}`;
 }
 export function pageViewer(item: ScanPlace, page: number): string {
   if (isAco(item.id)) return `https://aco.dlib.nyu.edu/book/${item.id}/${page + 1}`;
   if (isBonn(item.id)) return `${BONN}/periodical/pageview/${bonnLeaf(item.leaves ?? [], page)}`;
-  return item.sub ? `https://archive.org/details/${item.ia}/${encodeURIComponent(item.sub)}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;
+  return item.sub ? `https://archive.org/details/${item.ia}/${item.sub.split("/").map(encodeURIComponent).join("/")}/page/n${page}/mode/1up` : `https://archive.org/details/${item.id}/page/n${page}/mode/1up`;
 }
 
 /** One page of a scanned item as a task. The image is archive.org's own page link. */
-export function scanTask(item: { id: string; ia?: string; sub?: string; leaves?: Leaves; title: string; poet?: string; author?: string; year?: string }, page: number) {
+export function scanTask(item: { id: string; ia?: string; sub?: string; full?: boolean; leaves?: Leaves; title: string; poet?: string; author?: string; year?: string }, page: number) {
   return {
     id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
     image: pageImage(item, page),

@@ -2,6 +2,7 @@
 // inline, keeps points, answers verify-a-quote, and serves a stateless MCP endpoint.
 // It never calls an AI model.
 
+import { HELD, SECTION_OF } from "./held.ts";
 import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
@@ -171,7 +172,7 @@ async function statsTotals(env: Env) {
       // Counts come from the (section, status) index alone. The lines and quotations the meter and citation rows
       // also show need every one of their tasks' data, so they come from the daily "stats-lines" snapshot.
       ...await (async () => {
-        const counts = (await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all<any>()).results;
+        const counts = (await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all<any>()).results.filter((c: any) => c.section !== HELD);
         const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'stats-lines'").first<{ value: string }>();
         // The first time (a new database), the daily line totals are computed once here.
         const lines = new Map<string, any>(JSON.parse(row?.value ?? await refreshSnapshot(env, "stats-lines")).map((r: any) => [r.section + "|" + r.status, r]));
@@ -197,6 +198,8 @@ async function statsTotals(env: Env) {
 const SNAPSHOTS: Record<string, { ms: number; fn: (env: Env) => Promise<unknown> }> = {
   stats: { ms: 10 * 60e3, fn: statsTotals },
   showcase: { ms: 10 * 60e3, fn: (env) => showcase(env) },
+  // Seven counts over every submission, asked for by most pages: 1,800 times an hour before it was kept.
+  quality: { ms: 60 * 60e3, fn: (env) => quality(env) },
   "books-summary": { ms: 60 * 60e3, fn: (env) => listBooks(env, null, true) },
   dictionaries: { ms: 6 * 3600e3, fn: (env) => listDictionaries(env) },
   poems: { ms: 6 * 3600e3, fn: (env) => listPoems(env, null) },
@@ -357,7 +360,7 @@ async function certificateBody(env: Env, handle: string) {
   const extra = await ladderExtra(env, handle);
   const [ladder, sections, tasks, span, goals, honours] = await Promise.all([
     ownerRank(env, handle, extra),
-    env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section ORDER BY n DESC").bind(handle).all<{ section: string; n: number }>(),
+    env.DB.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY 1 ORDER BY n DESC`).bind(handle).all<{ section: string; n: number }>(),
     env.DB.prepare("SELECT task_id FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(handle).all<{ task_id: string }>(),
     env.DB.prepare("SELECT MIN(created_at) AS first, MAX(created_at) AS last FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(handle).first<{ first: string; last: string }>(),
     ownerGoals(env, handle),
@@ -700,7 +703,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
-    if (!row) return bad("Unknown task.", 404);
+    if (!row || row.section === HELD) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
     if (row.section === "compare" && !(await mayCompare(env, JSON.parse(row.payload), who))) return bad("Your agent translated or corrected this passage; another contributor's agent compares it.", 409);
@@ -1304,7 +1307,7 @@ async function ownerProfile(env: Env, handle: string) {
   const o = await env.DB.prepare("SELECT handle, points, accepted, created_at, display_name, credit_off FROM owners WHERE handle = ?").bind(handle).first<any>();
   if (!o) return null;
   const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
-  const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
+  const sections = (await env.DB.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY 1`).bind(handle).all()).results;
   const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
   const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   // Work the checker sent back (refused, or could not check), with its reason, so the contributor sees what to fix.
@@ -1321,7 +1324,7 @@ async function ownerProfile(env: Env, handle: string) {
 /** The numbers behind the claim that the data is checked. */
 async function quality(env: Env) {
   const bySection = (await env.DB.prepare(
-    "SELECT t.section, s.verdict, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id GROUP BY t.section, s.verdict",
+    `SELECT ${SECTION_OF} AS section, s.verdict, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id GROUP BY 1, s.verdict`,
   ).all()).results;
   const reasons = (await env.DB.prepare(
     "SELECT substr(reason, 1, 80) AS reason, COUNT(*) AS n FROM submissions WHERE verdict != 'ACCEPTED' AND reason IS NOT NULL GROUP BY substr(reason, 1, 80) ORDER BY n DESC LIMIT 8",
@@ -1622,11 +1625,11 @@ async function entryDetail(env: Env, id: string) {
   const shapes = subs.map((s) => JSON.parse(s.output ?? "{}").shape);
   const closed = row.status === "done";
   const siblings = (await env.DB.prepare(
-    "SELECT task_id AS id, root FROM dict_index WHERE base = ? AND task_id IN ((SELECT MAX(task_id) FROM dict_index WHERE base = ?1 AND task_id < ?2 AND (part IS NULL OR part = 1)), (SELECT MIN(task_id) FROM dict_index WHERE base = ?1 AND task_id > ?2 AND (part IS NULL OR part = 1))) ORDER BY task_id",
-  ).bind(task.id.split("/")[1], id).all<{ id: string; root: string }>()).results;
+    "SELECT task_id AS id, root FROM dict_index WHERE task_id IN ((SELECT task_id FROM dict_index WHERE task_id > ?1 AND task_id < ?2 AND (part IS NULL OR part = 1) ORDER BY task_id DESC LIMIT 1), (SELECT task_id FROM dict_index WHERE task_id > ?2 AND task_id < ?3 AND (part IS NULL OR part = 1) ORDER BY task_id LIMIT 1)) ORDER BY task_id",
+  ).bind(`dict/${task.id.split("/")[1]}/`, id, `dict/${task.id.split("/")[1]}0`).all<{ id: string; root: string }>()).results;
   // Long entries are read in parts: list them all.
-  // instr, not LIKE: D1 refuses LIKE patterns longer than about 50 bytes, and these ids are longer.
-  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE instr(task_id, ?) = 1 ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p").all()).results : [];
+  // A range of ids, so that only those rows are read.
+  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE task_id >= ? AND task_id < ? ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p", id.replace(/-p\d+$/, "") + "-q").all()).results : [];
   // The entry's evidence verses: the latest accepted work of each owner, verse by verse, with how many owners gave it.
   const evId = "evidence/" + id.slice("dict/".length);
   const ev = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ?").bind(evId).first<{ status: string; payload: string }>();
@@ -2037,9 +2040,9 @@ async function showcaseItems(env: Env) {
 
   // Accepted work is counted from the submissions (a few hundred rows), never section by section through the
   // tasks (1.4 million rows): that join grew past what D1 allows in one query.
-  const counts = (await env.DB.prepare("SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks GROUP BY section").all<any>()).results;
+  const counts = (await env.DB.prepare("SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks GROUP BY section").all<any>()).results.filter((c: any) => c.section !== HELD);
   const accepted = new Map((await env.DB.prepare(
-    "SELECT t.section AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.verdict = 'ACCEPTED' GROUP BY t.section",
+    `SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.verdict = 'ACCEPTED' GROUP BY 1`,
   ).all<{ section: string; n: number }>()).results.map((r) => [r.section, r.n]));
   for (const c of counts) c.accepted = accepted.get(c.section) ?? 0;
   return { items, counts };
@@ -2597,6 +2600,13 @@ const collectionOf = (poemId: string) => {
 // The collections summary reads every meter task, so it is kept for ten minutes in this Worker instance.
 let collectionsCache: { at: number; rows: any[] } | null = null;
 async function listPoems(env: Env, want: string | null) {
+  // One collection asked for: the list of them all comes ready from the snapshot (it reads every meter task, and was
+  // read again in every new Worker instance, 125 times an hour).
+  if (want) {
+    const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'poems'").first<{ value: string }>();
+    const ready = row ? JSON.parse(row.value).collections as any[] : [];
+    if (ready.some((x) => x.id === want)) return { collections: ready, collection: want, poems: await poemsOf(env, want) };
+  }
   if (!collectionsCache || Date.now() - collectionsCache.at > 600_000) collectionsCache = { at: Date.now(), rows: (await env.DB.prepare(
     "SELECT id, status, COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines')) AS lines, json_extract(payload, '$.poem.poet') AS poet, json_extract(payload, '$.poem.title') AS title FROM tasks WHERE section = 'meter' ORDER BY id",
   ).all<any>()).results };
@@ -2615,7 +2625,11 @@ async function listPoems(env: Env, want: string | null) {
   const chosen = collections.find((c) => c.id === want)?.id
     ?? [...cols.values()].sort((x, y) => y.parts_done - x.parts_done)[0]?.id ?? null;
   if (!chosen) return { collections, collection: null, poems: [] };
+  return { collections, collection: chosen, poems: await poemsOf(env, chosen) };
+}
 
+/** The poems of one collection, from its own tasks. */
+async function poemsOf(env: Env, chosen: string) {
   const rows = await env.DB.prepare(
     `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, COALESCE(json_extract(t.payload, '$._n.lines'), json_array_length(t.payload, '$.lines')) AS lines,
             COALESCE(json_extract(t.payload, '$._first.ajuz'), json_extract(t.payload, '$.lines[0].ajuz')) AS first_ajuz,
@@ -2635,7 +2649,7 @@ async function listPoems(env: Env, want: string | null) {
     poems.set(id, p);
   }
   const list = [...poems.values()].map((p) => ({ ...p, status: p.done === p.parts ? "done" : p.done ? "partial" : "open", meter_ar: p.meter ? METER_AR[p.meter] ?? p.meter : null }));
-  return { collections, collection: chosen, poems: list };
+  return list;
 }
 
 /** The citation map's books: one entry per book, its parts with what is found so far. */
@@ -3044,7 +3058,7 @@ export default {
           .bind(...(task ? [task, task + "-c"] : [])).all();
         return json({ disputes: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
-      if (p === "/api/quality") return json(await quality(env), 200, { "cache-control": "public, max-age=120" });
+      if (p === "/api/quality") return snapshotResponse(env, ctx, "quality", 300);
       const op = p.match(/^\/api\/owner\/([A-Za-z0-9-]{1,39})$/);
       if (op) {
         const out = await ownerProfile(env, op[1]);

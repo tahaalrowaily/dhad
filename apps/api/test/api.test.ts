@@ -1110,3 +1110,27 @@ test("a book part has its names and hard words, a narration its roots, and each 
   assert.deepEqual(lease.task.lines, [{ n: 1, sadr: text, ajuz: "" }]);
   assert.match(lease.prompt ?? JSON.stringify(lease), /numbered lines/);
 });
+
+test("a task of a book taken off the site is never given or counted, and work done on it keeps its kind", async () => {
+  const add = (id: string) => db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'held', '{}', 10, 'test')").run(id);
+  add("scan/AHeldBook/n0001"); add("names/0001Held.Book.X/part001");
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points) VALUES ('scan/AHeldBook/n0001', 'tester', 'a', 'm', '{}', 'ACCEPTED', 'c', '{}', 8)").run();
+  assert.equal((await call("/api/desk/next?section=names&task=" + encodeURIComponent("names/0001Held.Book.X/part001"))).status, 404);
+  const { SECTION_OF, HELD } = await import("../src/held.ts");
+  const kinds = db.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = 'tester' AND s.verdict = 'ACCEPTED' GROUP BY 1`).all() as any[];
+  assert.ok(kinds.some((k) => k.section === "scan") && !kinds.some((k) => k.section === HELD));
+  const s = await (await call("/api/stats?fresh=1")).json() as any;
+  assert.ok(!s.tasks.some((t: any) => t.section === HELD));
+});
+
+test("one collection's poems are the same whether the list of collections is read afresh or from the snapshot", async () => {
+  db.exec("DELETE FROM snapshots WHERE key = 'poems'");
+  const all = await (await call("/api/poems")).json() as any, id = all.collections[0].id;
+  db.exec("DELETE FROM snapshots WHERE key = 'poems'");
+  const fresh = await (await call("/api/poems?collection=" + encodeURIComponent(id))).json() as any;
+  db.prepare("INSERT INTO snapshots (key, value, at) VALUES ('poems', ?, ?)").run(JSON.stringify({ collections: all.collections }), Date.now());
+  const ready = await (await call("/api/poems?collection=" + encodeURIComponent(id))).json() as any;
+  assert.ok(ready.poems.length > 0);
+  assert.deepEqual(ready.poems, fresh.poems);
+  assert.equal(ready.collection, id);
+});

@@ -30,7 +30,7 @@ export const WORK: Record<string, [string, string]> = {
   names: ["الأعلام", "mark the names of people and places"],
   purpose: ["غرض القصيدة", "say what a poem is about"],
   rhetoric: ["البلاغة", "mark the figures of speech"],
-  scan: ["تفريغ صفحة من كتاب مصوّر", "type a page of a scanned book"],
+  scan: ["كتابة صفحة من كتاب ممسوح ضوئياً", "type a page of a scanned book"],
   bio: ["تقسيم ترجمة راوٍ", "split a narrator's entry"],
   proverb: ["تقسيم مثل وشرحه", "split a proverb's entry"],
   spell: ["كلمات المدقق الإملائي", "tag words for the spell checker"],

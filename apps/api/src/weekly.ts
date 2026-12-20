@@ -27,7 +27,7 @@ const STEPS: [number, string][] = [[10, "البرونزي"], [100, "الفضي"]
 const TIME: [number, string][] = [[1, "ساعة"], [24, "يوم"], [168, "أسبوع"], [720, "شهر"]];
 /** Each kind of work by name (a count of tasks stands beside it). */
 const KIND: Record<string, string> = {
-  meter: "الوزن والتشكيل", verse: "الأبيات", irab: "الإعراب", scan: "نسخ الصفحات المصوّرة", isnad: "الأسانيد", dictionary: "المعجم",
+  meter: "الوزن والتشكيل", verse: "الأبيات", irab: "الإعراب", scan: "كتابة صفحات الكتب", isnad: "الأسانيد", dictionary: "المعجم",
   evidence: "الشواهد", gloss: "شرح الغريب", proverb: "الأمثال", citation: "تتبع الاقتباس", spell: "المدقق الإملائي", bio: "التراجم",
   names: "الأعلام", purpose: "أغراض الشعر", rhetoric: "البلاغة", lemma: "الجذور", morph: "الصرف", structure: "البنية", saj: "السجع", oss: "الإصلاحات البرمجية",
   said: "كلام النبي ﷺ", titlepage: "صفحات العنوان", author: "مؤلفو الطبعات",

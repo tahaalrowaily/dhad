@@ -1,4 +1,4 @@
-// Transcribing scanned books (تفريغ المطبوعات المصوّرة): an agent reads one page image of an old printed book
+// Transcribing scanned books (تفريغ الكتب الممسوحة ضوئياً): an agent reads one page image of an old printed book
 // on archive.org and types it out: the verses as two halves, the footnotes by their numbers. No program can
 // read the page for us, so the proof is agreement: a page is done when two owners' verses match letter for
 // letter, and each line counts as trusted when three owners typed it the same. The checker holds the form:

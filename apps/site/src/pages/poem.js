@@ -1,7 +1,7 @@
 // A diwan, and a poem: the text first, then its sense, its meter, its parsing, and what the books say of it.
 import { HOST, N, bare, beside, copyBtn, count, crumbs, dot, esc, factsBox, fold, num, part, pager, pairs, rootChips, seg, url } from "../kit.js";
 import { died, first, href } from "../works.js";
-import { bq, errBtn, foldQ, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeBox, takeSheet, useBtn, v2 } from "../parts.js";
+import { CARD, bq, errBtn, foldQ, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeBox, takeSheet, useBtn, v2 } from "../parts.js";
 import { api, enc, often } from "../data.js";
 import { MARK, arabic, irabOf, irabRow, linkQ, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
 import { workPage } from "./work.js";
@@ -64,7 +64,7 @@ export async function poem(c, w, n) {
   if (!credits.length && d.checked_by?.length) credits.push(["التشكيل والوزن", [...new Set(d.checked_by.map((x) => x.owner))]]);
   const purposes = (Y.purpose?.labels ?? []).map((x) => esc(x.label)), rh = d.rhyme_detail, show = L.slice(0, 3).map((l) => `${l.sadr} … ${l.ajuz}`).join("، ");
   return {
-    view: "read", path: at, title: `${name}، ${poet || w.title}`, desc: `قصيدة ${poet} كاملة: ${show}. ${[d.meter_ar ? "بحر " + d.meter_ar : "", count(L.length, ...VERSES)].filter(Boolean).join("، ")}.`, ttl: 3600, image: `/card/poem.png?id=${encodeURIComponent(id)}&v=${(d.checked_by?.[0]?.at ?? "0").replace(/\D/g, "")}`,
+    view: "read", path: at, title: `${name}، ${poet || w.title}`, desc: `قصيدة ${poet} كاملة: ${show}. ${[d.meter_ar ? "بحر " + d.meter_ar : "", count(L.length, ...VERSES)].filter(Boolean).join("، ")}.`, ttl: 3600, image: `/card/poem.png?id=${encodeURIComponent(id)}&v=${CARD}-${(d.checked_by?.[0]?.at ?? "0").replace(/\D/g, "")}`,
     trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الشعر", "/poetry"], [w.title, href(w)], [name]],
     ld: { "@context": "https://schema.org", "@type": "CreativeWork", additionalType: "https://schema.org/Poem", name, headline: name, genre: "شعر", inLanguage: "ar", url: HOST + at, author: { "@type": "Person", name: poet }, isPartOf: { "@type": "Book", name: w.title, url: HOST + href(w) }, text: L.map((l) => `${sadr(l)}\n${ajuz(l)}`).join("\n").slice(0, 5000), isAccessibleForFree: true },
     body: reading({

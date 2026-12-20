@@ -1,6 +1,6 @@
 // A book of the heritage and one part of it: prose to read, with what it quotes named beside it.
 import { HOST, N, beside, count, crumbs, esc, factsBox, num, pager, pairs, part, seg, url } from "../kit.js";
-import { died, first, href } from "../works.js";
+import { died, face, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeBox, takeSheet, useBtn } from "../parts.js";
 import { api, enc, often } from "../data.js";
 import { MARK, arabic, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
@@ -54,7 +54,7 @@ export async function bookPart(c, w, n) {
   const waits = [d.status !== "done" && !byHand ? "citation" : "", Y.structure?.owners ? "" : "structure", Y.saj?.task && !Y.saj.owners ? "saj" : "", Y.gloss?.task && !Y.gloss.owners ? "gloss" : "", Y.names?.task && !Y.names.owners ? "names" : "", Y.verse?.total > Y.verse?.n ? "verse" : ""].filter(Boolean);
   const credits = await workers(env, { "مصادر الاقتباسات": byHand ? [id] : [], "السجع": Y.saj?.owners ? [Y.saj.task] : [], "أبواب الكتاب": Y.structure?.owners ? [Y.structure.task] : [], "الرواة": Y.isnad?.owners ? [Y.isnad.task] : [], "شرح الكلمات": Y.gloss?.owners ? [Y.gloss.task] : [], "الأعلام": Y.names?.owners ? [Y.names.task] : [], "ضبط الأبيات": Y.verse?.n ? Y.verse.tasks.slice(0, 5) : [] });
   return {
-    view: "read", path: at, title: `${w.title}${b.parts > 1 ? "، " + here : ""}${poet ? "، " + poet : ""}`, robots: view ? "noindex,follow" : "", ttl: 6 * 3600,
+    view: "read", path: at, card: { t: w.title, b: [b.parts > 1 ? here : "", poet || first(w.author ?? "")].filter(Boolean).join("، "), ...face(w) }, title: `${w.title}${b.parts > 1 ? "، " + here : ""}${poet ? "، " + poet : ""}`, robots: view ? "noindex,follow" : "", ttl: 6 * 3600,
     trail: [["ضاد", "/"], ["اقرأ", "/library"], ["كتب التراث", "/books"], [w.title, href(w)], [here]], desc: `${heads[0] ? heads[0].text + ". " : ""}${plain(src, 0, 700)}`,
     ld: { "@context": "https://schema.org", "@type": "Chapter", name: `${w.title}، ${here}`, position: n, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Book", name: w.title, author: { "@type": "Person", name: poet }, url: HOST + href(w) }, isAccessibleForFree: true },
     body: reading({

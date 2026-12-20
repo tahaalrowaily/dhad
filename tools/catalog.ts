@@ -116,7 +116,30 @@ export function catalog(root = "."): Work[] {
   // A book its source library left without a shelf is placed by its own title, when that says enough.
   for (const w of out) if ((w.kind === "book" || w.kind === "scan") && (!w.genre || w.genre === "other")) w.genre = genreOf({ id: "", title: w.title });
   for (const w of out) w.genre ??= ({ quran: "quran", hadith: "hadith", narrators: "hadith", diwan: "poetry", dictionary: "dictionary", proverbs: "adab" } as Record<string, string>)[w.kind] ?? "other";
-  return inOrder(out);
+  return inOrder(corrected(out, root));
+}
+/** The names, attributions and subjects put right by hand (data/openiti/corrections-catalogue.json) over what the source
+ *  libraries say: one name for each author, a commentary under its own author, a book on the shelf of its subject. */
+export function corrected(out: Work[], root = "."): Work[] {
+  const file = join(root, "data/openiti/corrections-catalogue.json");
+  if (!existsSync(file)) return out;
+  const fix = read(file) as { authors: Record<string, string>; works: Record<string, { author?: string; died?: number; title?: string }>; scans: Record<string, string | { author: string; died: number }>; genres: Record<string, string[]> };
+  const shelf = new Map(Object.entries(fix.genres).flatMap(([g, l]) => l.map((b) => [b, g] as const)));
+  for (const w of out) {
+    if (w.kind === "quran") continue;
+    if (w.kind === "scan") { // its library's own spelling («الجاحظ، عمرو بن بحر»): the name the author has here
+      const as = fix.scans[`#${w.id}`] ?? fix.scans[`${w.author}|${w.died}`] ?? fix.scans[w.author];
+      if (typeof as === "string") w.author = as; else if (as) Object.assign(w, as);
+      continue;
+    }
+    const book = String(w.id).replace(/^[a-z]+\//, "").split(".").slice(0, 2).join("."), own = fix.works[book] ?? {};
+    const name = own.author ?? (/ترجمة /.test(w.author) ? undefined : fix.authors[book.split(".")[0]]); // a translated book keeps its translator beside its author
+    if (name) w.author = name;
+    if (own.died) w.died = own.died;
+    if (own.title) w.title = own.title;
+    if (w.kind === "book" && shelf.has(book)) w.genre = shelf.get(book);
+  }
+  return out;
 }
 /** The Quran first, then the works by their authors' death years. */
 export const inOrder = (out: Work[]) => out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
@@ -124,6 +147,7 @@ export const inOrder = (out: Work[]) => out.sort((a, b) => Number(b.kind === "qu
 /** The catalogue as it stands with its scanned prints made afresh from data/scans/items.json: for a checkout without the texts' task files. */
 export function withScans(before: Work[], root = "."): Work[] {
   const fold = (s: string) => s.replace(/[ًٌٍَُِّْ]/g, "").replace(/[أإآ]/g, "ا").trim(), rest = before.filter((w) => w.kind !== "scan");
+  corrected(rest, root); // before the poets' names are matched below
   const poets = new Map<string, Work>();
   for (const w of rest) if (w.kind === "diwan" && !poets.has(fold(w.author))) poets.set(fold(w.author), w);
   const scans = catalog(root).filter((w) => w.kind === "scan");

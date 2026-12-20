@@ -126,7 +126,7 @@ export function withScans(before: Work[], root = "."): Work[] {
   return inOrder([...rest, ...scans]);
 }
 
-/** Old links to a part of a hadith collection read as a book (part.html, books.html) go to the hadith section:
+/** Old links to a part of a hadith collection read as a book (/part?id=) go to the hadith section:
  *  for each collection, its key and the first narration number of each part, by the edition's «# 115» numbers. */
 export function hadithParts(root = "."): Record<string, { c: string; n: (number | null)[] }> {
   const out: Record<string, { c: string; n: (number | null)[] }> = {};
@@ -141,23 +141,9 @@ export function hadithParts(root = "."): Record<string, { c: string; n: (number 
   return out;
 }
 
-/** The home page shows numbers before its script has read the live ones (and to readers without it): the same counts, written in. */
-export function homeNumbers(html: string, works: { kind: string; size?: number }[]): string {
-  const n = (k: string) => works.filter((w) => w.kind === k).length, size = (k: string) => works.filter((w) => w.kind === k).reduce((t, w) => t + (w.size ?? 0), 0);
-  const ar = (v: number) => v.toLocaleString("en-US").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]).replace(/,/g, "٬");
-  // «٤٬٧١٨ كتاباً», «٥٬٢٠٣ مطبوعات»: the noun after the number follows its last two digits.
-  const of = (v: number, few: string, many: string) => ar(v) + " " + (v % 100 >= 3 && v % 100 <= 10 ? few : v % 100 < 3 && v > 100 ? many.replace(/اً$/, "") : many);
-  const put: Record<string, string> = { "n-diwan": ar(n("diwan")), "n-hadith": ar(size("hadith")), "n-entry": ar(size("dictionary")), "n-scan": ar(n("scan")),
-    "d-diwan": of(n("diwan"), "دواوين", "ديواناً"), "d-book": of(n("book"), "كتب", "كتاباً"), "d-scan": of(n("scan"), "مطبوعات", "مطبوعاً") };
-  for (const [id, text] of Object.entries(put)) html = html.replace(new RegExp(`(<b id="${id}">)[^<]*(</b>)`), `$1${text}$2`);
-  return html;
-}
-
 if (import.meta.main) {
   // --scans: only the prints changed, and the texts' task files are not in this checkout.
   const works = process.argv.includes("--scans") ? withScans(read("apps/site/public/data/catalog.json").works) : catalog();
-  const home = "apps/site/public/index.html", page = readFileSync(home, "utf8"), fresh = homeNumbers(page, works);
-  if (fresh !== page) writeFileSync(home, fresh);
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
   // The library's front and the names of its halls and shelves: small, so the page opens before the catalog (3 MB) is read.
   writeFileSync("apps/site/public/data/halls.json", JSON.stringify(halls(works)) + "\n");

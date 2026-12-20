@@ -99,6 +99,8 @@ export function findWorks(C, q) {
   }
   return { books: books.sort((x, y) => y[1] - x[1]).map((x) => x[0]), authors: [...au.values()].sort((x, y) => y.n - x.n) };
 }
+/** The author an address names. A name the catalogue no longer uses («السيوطي», «الجاحظ، عمرو بن بحر») leads to the author it is a part of. */
+export const authorNamed = (C, a) => (a ? C.who.get(a) ?? findWorks(C, a).authors[0]?.name ?? findWorks(C, String(a).split("،")[0]).authors[0]?.name ?? a : "");
 export const worksCount = (n) => count(n, "عمل", "عملان", "أعمال", "عملاً").replace(/^عمل$/, "عمل واحد");
 export const authorHref = (a) => url("/library", { a });
 

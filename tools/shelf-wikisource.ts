@@ -36,7 +36,8 @@ export function field(x: string, names: string): string {
   for (let i = 0; i < m[1].length; i++) { const two = m[1].slice(i, i + 2); if (two === "[[" || two === "{{") depth++; if (two === "]]" || two === "}}") { if (!depth) break; depth--; } if (m[1][i] === "|" && !depth) break; out += m[1][i]; }
   return out.trim();
 }
-export const bare = (s: string) => s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, " ").replace(/'{2,}/g, "").replace(/\s+/g, " ").trim();
+export const bare = (s: string) => s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, " ").replace(/'{2,}/g, "")
+  .replace(/&amp;/g, "&").replace(/&(?:nbsp|thinsp|ensp|emsp);/g, " ").replace(/&(?:shy|zwnj|zwj|lrm|rlm);/g, "").replace(/&#(x?)([0-9a-f]+);/gi, (m, h, n) => { try { return String.fromCodePoint(parseInt(n, h ? 16 : 10)); } catch { return m; } }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&ndash;/g, "–").replace(/&mdash;/g, "—").replace(/\s+/g, " ").trim();
 const key = (s: string) => s.normalize("NFKC").replace(/^[^:]{2,25}:/, "").replace(/\/$/, "").replace(/_/g, " ").replace(/[\u200c\u200d\u0301]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 /** Everyone an author field names, or null when one of them is not known to have died by 1955. */
 export function people(value: string, by: Map<string, Person>): { names: string[]; found: Person[] } | null {
@@ -120,18 +121,33 @@ const ROMAN = /^(?=[ivxlcdm])m*(?:c[md]|d?c{0,3})(?:x[cl]|l?x{0,3})(?:i[xv]|v?i{
 const roman = (s: string) => { const v = [...s.toLowerCase().replace(".", "")].map((c) => RV[c]); return v.reduce((n, x, i) => n + (x < (v[i + 1] ?? 0) ? -x : x), 0); };
 const natural = (s: string) => s.split(/\s+/).map((w) => (ROMAN.test(w) ? String(roman(w)) : w)).join(" ");
 const cmp = new Intl.Collator("und", { numeric: true }).compare;
-/** The subpages of a work in reading order: as the page above lists them, else by their numbers (Roman ones too). */
+/** Where a page begins in the scanned book it shows: the book, and the first scanned page. */
+const begins = (x: string): [string, number] | null => { const m = /<pages\b[^>]*>/i.exec(x)?.[0] ?? "", i = /index\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s">]+))/i.exec(m), f = /\bfrom\s*=\s*["']?(\d+)/i.exec(m); return i && f ? [(i[1] ?? i[2] ?? i[3]).replace(/_/g, " ").trim(), Number(f[1])] : null; };
+/** The subpages of a work in reading order: as the page above lists them, else as the scanned book has them, else by their
+ * numbers (Roman ones too). */
 export function order(titles: string[], text: Map<string, string>): string[] {
   const rank = new Map<string, number>(), all = new Set(titles);
   for (const p of titles) {
     const x = text.get(p) ?? ""; let n = 0;
     for (const m of x.matchAll(/\[\[([^\]|#]*)/g)) { const to = (m[1].startsWith("/") ? p + m[1] : m[1]).replace(/\/$/, "").replace(/_/g, " ").trim(); if (all.has(to) && to.startsWith(p + "/") && !rank.has(to)) rank.set(to, n++); }
   }
+  // The first scanned page of each part, from its own text or from its parts; only where every part of a page shows the same scan.
+  const first = new Map<string, [string, number]>(), under = new Map<string, Set<string>>();
+  for (const t of titles) {
+    const at = begins(text.get(t) ?? ""), w = t.split("/");
+    for (let i = 1; i <= w.length; i++) {
+      const k = w.slice(0, i).join("/"), had = first.get(k);
+      if (at && (!had || (had[0] === at[0] && at[1] < had[1]))) first.set(k, at);
+      if (i > 1) { const up = w.slice(0, i - 1).join("/"); (under.get(up) ?? under.set(up, new Set()).get(up)!).add(k); }
+    }
+  }
+  const scanned = new Set([...under].filter(([, l]) => { const k = [...l], b = first.get(k[0])?.[0]; return k.some((x) => !rank.has(x)) && b && k.every((x) => first.get(x)?.[0] === b) && new Set(k.map((x) => first.get(x)![1])).size === k.length; }).map(([k]) => k));
   return [...titles].sort((a, b) => {
     const p = a.split("/"), q = b.split("/");
     for (let i = 0; i < Math.max(p.length, q.length); i++) {
       if (p[i] === q[i]) continue;
       if (p[i] === undefined) return -1; if (q[i] === undefined) return 1;
+      if (scanned.has(p.slice(0, i).join("/"))) return first.get(p.slice(0, i + 1).join("/"))![1] - first.get(q.slice(0, i + 1).join("/"))![1];
       const r = rank.get(p.slice(0, i + 1).join("/")), s = rank.get(q.slice(0, i + 1).join("/"));
       if (r !== undefined && s !== undefined && r !== s) return r - s;
       return cmp(natural(p[i]), natural(q[i]));

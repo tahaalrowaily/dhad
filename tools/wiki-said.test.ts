@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clean } from "./shelf-wikisource.ts";
+import { bare, clean, order } from "./shelf-wikisource.ts";
 import { joined } from "./shelf-wikiscans.ts";
 import { said, tidy } from "./wiki-said.ts";
 
@@ -41,4 +41,10 @@ test("the last of templates and tables goes, the text stays", () => {
   assert.equal(tidy("A\n/Chapter 1\n/Chapter 2/\n/Preface\nB / C"), "A\n\nB / C");
   assert.equal(tidy("one\n/ two\n/three"), "one\n/ two\n/three");
   assert.equal(tidy("one\n\n\n\n\n\u2064Chapter 2\n\n\ntwo"), "one\n\n\n\n\n\u2064Chapter 2\n\n\ntwo");
+});
+test("a title's codes are read", () => assert.equal(bare("Livingston&#39;s Executrix, &amp;c.&nbsp;1"), "Livingston's Executrix, &c. 1"));
+test("chapters named in words follow the scanned book, not the alphabet; with no scan, their numbers", () => {
+  const page = (n: number) => `<pages index="A.djvu" from=${n} to=${n + 5} />`, t = ["P", "P/Rozdział czwarty", "P/Rozdział drugi", "P/Rozdział pierwszy"];
+  assert.deepEqual(order(t, new Map([[t[0], ""], [t[1], page(50)], [t[2], page(20)], [t[3], page(10)]])), [t[0], t[3], t[2], t[1]]);
+  assert.deepEqual(order(["B", "B/10", "B/2"], new Map()), ["B", "B/2", "B/10"]);
 });

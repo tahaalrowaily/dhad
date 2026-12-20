@@ -48,7 +48,7 @@ if (process.argv[1]?.endsWith("typed-sources.ts")) {
   for (const [key, list] of Object.entries(works)) {
     const work = ids.find((w) => w.startsWith(key + "."));
     if (!work) continue;
-    for (const item of list) { const it = items.get(item); todo.push({ work, item, kind: "print", label: `${it?.title ?? item}${it?.year ? "، طبعة " + it.year : ""} (مصوّرة، كتبها الوكلاء)` }); }
+    for (const item of list) { const it = items.get(item); todo.push({ work, item, kind: "print", label: `${it?.title ?? item}${it?.year ? "، طبعة " + it.year : ""} (ممسوحة ضوئياً، كتبها الوكلاء)` }); }
   }
   for (const m of mss) todo.push({ work: m.work, item: m.id, kind: "manuscript", label: `مخطوطة ${m.library}، ${m.shelfmark} (${m.copied})` });
   mkdirSync(TYPED, { recursive: true });

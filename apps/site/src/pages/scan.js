@@ -75,7 +75,7 @@ export async function scanPage(c, id, n) {
   const other = two ? fold("قراءة ثانية لهذه الصفحة", `<div class="sc-t">${linesOf(two).map((l, i) => `<p>${lines[i] === undefined ? esc(l) : differing(lines[i], l)}</p>`).join("")}</div>`, "وما اختلف فيها مميَّز") : "";
   const side = (k) => (k >= lo && k <= hi ? [`${book}/${k}`, "الصفحة " + num(k)] : part?.at(part.i + (k > hi ? 1 : -1)) ?? null);
   return {
-    view: "read", path: at, title: `${w.title}${vol}، الصفحة ${num(n)}${w.printed ? `، طبعة ${num(w.printed)}` : ""}`, robots: t && !t.blank ? "" : "noindex,follow", ttl: s === 2 ? 86400 : 1800, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الكتب المصوّرة", "/scans"], [w.title, book], ["الصفحة " + num(n)]],
+    view: "read", path: at, title: `${w.title}${vol}، الصفحة ${num(n)}${w.printed ? `، طبعة ${num(w.printed)}` : ""}`, robots: t && !t.blank ? "" : "noindex,follow", ttl: s === 2 ? 86400 : 1800, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الكتب الممسوحة ضوئياً", "/scans"], [w.title, book], ["الصفحة " + num(n)]],
     desc: lines.length ? `${cite}: ${lines.join(" ").slice(0, 260)}` : `${cite}: صورة الصفحة من الطبعة القديمة.`,
     body: reading({
       type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", part ? part.full : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,

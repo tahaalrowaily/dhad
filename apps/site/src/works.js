@@ -2,12 +2,12 @@
 import { art } from "./art.js";
 import { N, bare, count, esc, num, url } from "./kit.js";
 
-export const KIND_AR = { scan: "كتاب مصوَّر", book: "كتاب", diwan: "ديوان", dictionary: "معجم", hadith: "كتاب حديث", quran: "القرآن الكريم", proverbs: "أمثال", narrators: "رواة" };
-export const KIND_MANY = { scan: "الكتب المصوَّرة", book: "الكتب المكتوبة", diwan: "الدواوين", dictionary: "المعاجم", hadith: "كتب الحديث", quran: "القرآن الكريم", proverbs: "الأمثال", narrators: "رواة الحديث" };
+export const KIND_AR = { scan: "كتاب ممسوح ضوئياً", book: "كتاب", diwan: "ديوان", dictionary: "معجم", hadith: "كتاب حديث", quran: "القرآن الكريم", proverbs: "أمثال", narrators: "رواة" };
+export const KIND_MANY = { scan: "الكتب الممسوحة ضوئياً", book: "كتب التراث", diwan: "الدواوين", dictionary: "المعاجم", hadith: "كتب الحديث", quran: "القرآن الكريم", proverbs: "الأمثال", narrators: "رواة الحديث" };
 export const UNIT = { scan: ["صفحة", "صفحتان", "صفحات", "صفحة"], book: ["جزء", "جزآن", "أجزاء", "جزءاً"], diwan: ["قصيدة", "قصيدتان", "قصائد", "قصيدة"], dictionary: ["مادة", "مادتان", "مواد", "مادة"], hadith: ["رواية", "روايتان", "روايات", "رواية"], quran: ["سورة", "سورتان", "سور", "سورة"], proverbs: ["مثل", "مثلان", "أمثال", "مثلاً"], narrators: ["راوٍ", "راويان", "رواة", "راوياً"], tr: ["مقطع", "مقطعان", "مقاطع", "مقطعاً"] };
 export const COL = { bukhari: "صحيح البخاري", muslim: "صحيح مسلم", abudawud: "سنن أبي داود", tirmidhi: "سنن الترمذي", nasai: "سنن النسائي", ibnmajah: "سنن ابن ماجه", malik: "الموطأ", ahmad: "مسند أحمد" };
 /** The kinds of the library, each with its own page. */
-export const KINDS = [["quran", "القرآن الكريم", "/quran"], ["hadith", "الحديث", "/hadith"], ["diwan", "الشعر", "/poetry"], ["dict", "المعاجم", "/dictionaries"], ["book", "كتب التراث", "/books"], ["proverb", "الأمثال", "/proverbs"], ["scan", "الكتب المصوّرة", "/scans"], ["tr", "كتب تُترجم", "/translations"]];
+export const KINDS = [["quran", "القرآن الكريم", "/quran"], ["hadith", "الحديث", "/hadith"], ["diwan", "الشعر", "/poetry"], ["dict", "المعاجم", "/dictionaries"], ["book", "كتب التراث", "/books"], ["proverb", "الأمثال", "/proverbs"], ["scan", "الكتب الممسوحة ضوئياً", "/scans"], ["tr", "كتب تُترجم", "/translations"]];
 const ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر"];
 export const centName = (c) => (c === 15 ? "بلا تاريخ" : c === 1 ? "القرن الأول وما قبله" : "القرن " + ORD[c - 1]);
 

@@ -10,6 +10,8 @@ import { sign } from "../signs.js";
 
 const R4 = ["رواية واحدة", "روايتان", "روايات", "رواية"], PER = 20;
 /** The book's words without the marks of its digital file; the Quran between its brackets. */
+/** A part with no words of its own: a heading the digital file kept as a hadith. */
+const empty = (h) => !clean(h.matn) && !clean(h.comment);
 export const clean = (t) => String(t ?? "").replace(/@QB@\s*/g, "﴿").replace(/\s*@QE@/g, "﴾").replace(/\{\s*/g, "﴿").replace(/\s*\}/g, "﴾").replace(/@\d+@|%~%|[%|~#<>]|\bms\d+|PageV\d+P\d+/g, " ").replace(/\s+/g, " ").trim();
 const shown = (t) => esc(clean(t).replace(/^\d{4} (?=و?(?:حدث|أخبر))/, "")).replace(/﴿[^﴾]+﴾/g, (x) => `<q class="qa">${x}</q>`);
 const title = (t) => clean(t).replace(/\s*[·•]\s*/g, " ").replace(/^[-\s]+/, "").trim(), cutTo = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t);
@@ -48,7 +50,7 @@ export async function chapter(c, w, ch) {
   const t = title(k.chapter) || g.title, up = title(g.book), side = (x) => (x ? [`/hadith/${col}/c${x.ch}`, esc(cutTo(title(x.chapter) || title(x.book) || "أول الكتاب", 70))] : null);
   return { view: "read", path: at, card: { t, b: COL[col] }, title: `${cutTo(t, 90)}، ${COL[col]}`, robots: p > 1 ? "noindex,follow" : "", ttl: 6 * 3600, trail: [["ضاد", "/"], ["الحديث", "/hadith"], [COL[col], href(w)], ...(up && up !== t ? [[up, groupHref(col, g)]] : []), [cutTo(t, 60)]], desc: `${cutTo(t, 120)}، من ${up ? up + " في " : ""}${COL[col]}: ${count(k.count, ...R4)} بأسانيدها.`,
     body: reading({ type: "hadith", crumbs: crumbs([...readCrumbs("hadith"), [COL[col], href(w)], up && up !== t ? [esc(cutTo(up, 34)), groupHref(col, g)] : 0, [esc(cutTo(t, 34))]]), title: esc(cutTo(t, 160)), sub: `${COL[col]}، ${count(k.count, ...R4)}`, state: 2, why: "النص من طبعته كما هو",
-      rd: `<div class="hd hds">${(d?.hadiths ?? []).map((h) => `<section id="h${no(h)}"><p class="nar">${shown(h.isnad)} <strong>${said(h) ? "«" : ""}${shown(h.matn)}${said(h) ? "»" : ""}</strong></p>${h.comment ? `<p class="nt hc">${shown(h.comment)}</p>` : ""}<p class="hl-f"><a class="more" href="/hadith/${h.id}">${num(h.n)}${h.k > 1 ? "، " + num(h.k) : ""}${I.go}</a><span>${[h.explained ? "مشروح" : "", h.links ? `في ${count(h.links, "موضع آخر", "موضعين آخرين", "مواضع أخرى", "موضعاً آخر")}` : ""].filter(Boolean).join("، ")}</span></p></section>`).join("")}</div>${pager(k.count, PER, p, (x) => url(at, { page: x > 1 ? x : "" }))}`,
+      rd: `<div class="hd hds">${(d?.hadiths ?? []).filter((h) => !empty(h)).map((h) => `<section id="h${no(h)}"><p class="nar">${shown(h.isnad)} <strong>${said(h) ? "«" : ""}${shown(h.matn)}${said(h) ? "»" : ""}</strong></p>${h.comment ? `<p class="nt hc">${shown(h.comment)}</p>` : ""}<p class="hl-f"><a class="more" href="/hadith/${h.id}">${num(h.n)}${h.k > 1 ? "، " + num(h.k) : ""}${I.go}</a><span>${[h.explained ? "مشروح" : "", h.links ? `في ${count(h.links, "موضع آخر", "موضعين آخرين", "مواضع أخرى", "موضعاً آخر")}` : ""].filter(Boolean).join("، ")}</span></p></section>`).join("")}</div>${pager(k.count, PER, p, (x) => url(at, { page: x > 1 ? x : "" }))}`,
       next: beside(side(all[i - 1]), side(all[i + 1]), "الأبواب"), facts: "" }) };
 }
 
@@ -74,6 +76,9 @@ const narration = (h, chain) => { const t = h.isnad; let at = 0, o = ""; if (cha
 /* ---------- one narration ---------- */
 export async function hadith(c, w, id) {
   const { env, C, q } = c, col = colOf(w), h = await api(env, "/api/hadith?id=" + enc(`${col}/${id}`)); if (!h?.id) return null;
+  // A book's heading kept in the file as a part with no words of its own («كتاب الطهارة»): its hadith is the next part.
+  const near = await often(env, `/api/hadith?col=${col}&from=${Math.max(1, h.pos - 3)}&to=${h.pos + 3}`, 600e3), L = (near?.hadiths ?? []).filter((y) => y.id === h.id || !empty(y));
+  if (empty(h)) { const y = L.slice(L.findIndex((z) => z.id === h.id) + 1)[0]; return y ? Response.redirect(`${new URL(c.request.url).origin}/hadith/${y.id}${q.v ? "?v=" + encodeURIComponent(q.v) : ""}`, 301) : null; }
   const at = `/hadith/${h.id}`, name = COL[col], X = h.explained ?? [], x = X[0], matn = clean(h.matn), take = { path: at, rows: [shown(h.matn)], by: `${name}، ${noAr(h)}`, text: `${said(h) ? "قال رسول الله صلى الله عليه وسلم: " : ""}«${matn}» ${first(w.author)}، ${name}، الحديث ${noAr(h)}`, data: { text: matn, isnad: clean(h.isnad), book: name, n: h.n, ...(h.k > 1 ? { part: h.k } : {}), url: HOST + at } };
   const back = [...readCrumbs("hadith"), [name, href(w)]], G = await chaptersOf(env, col), g = G.find((y) => y.chapters.some((z) => z.ch === h.ch)), label = `الحديث ${noAr(h)}`;
   if (q.use) return sheetOr(c, takeSheet(take), { path: at, title: `استخدم ${label} من ${name}`, crumbs: [...back, [label, at]] });
@@ -88,7 +93,7 @@ export async function hadith(c, w, id) {
     sanad: () => `<div class="hd ibk">${narration(h, h.chain)}${h.chain?.men?.length ? `<section class="sn1"><h2>رواته</h2>${h.chain.owners < 3 ? `<p class="nt">عرّف بهم ${h.chain.owners === 1 ? "متطوّع واحد" : "متطوّعان"}، وينتظرون مراجعة.</p>` : ""}${chainList(h.chain, w)}</section>` : ""}</div>`,
     books: () => `<div class="hd ibk">${(h.links ?? []).length ? part("لفظه في كل كتاب", `<div class="wrd"><div><p>${shown(h.matn)}</p><span><b>${name}</b>${noAr(h)}</span></div>${h.links.map((l) => `<div><p>${differing(clean(h.matn), clean(l.matn))}</p><span><b><a href="/hadith/${esc(l.id)}">${COL[l.col] ?? ""}</a></b>${num(idOf(l.id))}</span></div>`).join("")}</div>`, `ما اختلف عن لفظ ${name} <em class="df">مميَّز هكذا</em>`) : ""}${quotes(C, sharh, "في شروح الحديث")}${quotes(C, takhrij, "في كتب التخريج")}${quotes(C, differ, "حيث تختلف الطبعات")}${printsPart(P)}</div>`,
   }[v]();
-  const near = await often(env, `/api/hadith?col=${col}&from=${Math.max(1, h.pos - 1)}&to=${h.pos + 1}`, 600e3), L = near?.hadiths ?? [], i = L.findIndex((y) => y.id === h.id), side = (y) => (y ? [`/hadith/${y.id}${v ? "?v=" + v : ""}`, esc(cutTo(clean(y.matn), 56))] : null);
+  const i = L.findIndex((y) => y.id === h.id), side = (y) => (y ? [`/hadith/${y.id}${v ? "?v=" + v : ""}`, esc(cutTo(clean(y.matn), 56))] : null);
   const waits = [h.chain?.owners ? "" : "isnad", W.gloss?.owners ? "" : "gloss", W.rhetoric?.owners ? "" : "rhetoric", W.names?.owners ? "" : "names", W.lemma?.task && !W.lemma.owners ? "lemma" : "", W.said?.task && !W.said.owners ? "said" : ""].filter(Boolean), ch = title(h.chapter), bk = title(h.book);
   return {
     view: "read", path: at, card: { t: name, b: label }, title: `${cutTo(x?.title || matn, 80)}، ${name} ${h.n > 99999 ? nAr(h.n) : num(no(h))}`, ttl: 6 * 3600, trail: [["ضاد", "/"], ["الحديث", "/hadith"], [name, href(w)], [label]], desc: `${said(h) ? "قال رسول الله صلى الله عليه وسلم: " : ""}«${cutTo(matn, 190)}» ${name}، ${label}. السند والرواة والشرح.`,

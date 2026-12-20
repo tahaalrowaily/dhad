@@ -2796,7 +2796,7 @@ async function poemDetail(env: Env, id: string) {
     // Dictionary entries that quote lines of this poem as evidence.
     quoted_in: (await env.DB.prepare("SELECT DISTINCT l.poem_quote, l.entry, l.root, t.payload FROM evidence_links l JOIN tasks t ON t.id = l.entry WHERE instr(l.poem_quote, ?) = 1 LIMIT 40")
       .bind("poem/" + id.slice("meter/".length) + "#").all<any>()).results.map((r) => ({ line: Number(r.poem_quote.split("#")[1]), entry: r.entry, root: r.root, dictionary: JSON.parse(r.payload).dictionary?.title })),
-    source: { ...source, url: `https://github.com/${source.repo}/blob/${source.commit}/${source.path}` },
+    source: { ...source, url: source.url ?? `https://github.com/${source.repo}/blob/${source.commit}/${source.path}` },
   };
 }
 

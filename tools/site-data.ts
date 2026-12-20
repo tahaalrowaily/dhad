@@ -14,7 +14,7 @@ const bare = (s: string) => String(s).replace(/[\u0610-\u061a\u064b-\u065f\u0670
 
 /** «0354Mutanabbi.Diwan.JK007610» → «mutanabbi-diwan»: OpenITI writes ع as c, which an address does without. */
 export const slugOf = (id: string) => {
-  const m = /^(?:citation\/)?\d{4}([^.]+)\.([^.]+)\./.exec(id);
+  const m = /^(?:citation\/)?(?:\d{4}|Ws)([^.]+)\.([^.]+)\./.exec(id); // «Ws»: a magazine of Wikisource, which has no author's year
   if (!m) return id.replace(/^(proverb|bio)\//, "");
   const k = (s: string) => s.replace(/C([a-z])/g, (_, x) => x.toUpperCase()).replace(/c/g, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
   return k(m[1]) + "-" + k(m[2]);

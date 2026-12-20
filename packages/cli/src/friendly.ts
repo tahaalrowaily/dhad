@@ -38,6 +38,7 @@ export const WORK: Record<string, [string, string]> = {
   compare: ["مقابلة ترجمة بأصلها", "compare a translation with its original"],
   mend: ["تصحيح ترجمة", "correct a translation"],
   terms: ["أسماء كتاب قبل ترجمته", "fix the Arabic names of a book before it is translated"],
+  author: ["مؤلف كتاب مطبوع وسنة وفاته", "find who wrote a print and when he died"],
   oss: ["إصلاح العربية في برنامج مفتوح المصدر", "fix Arabic support in an open-source project"],
 };
 
@@ -79,6 +80,7 @@ export function describe(task: any, site: string): About {
   if (task.section === "bio") return { ar: `${wa}: الترجمة ${ar(task.n)} من «${task.book?.title ?? "تقريب التهذيب"}»`, en: `${we}: entry ${task.n} of «${task.book?.title ?? ""}»`, href: at(`/text.html?id=${encodeURIComponent(task.id)}`) };
   if (task.section === "proverb") return { ar: `${wa}: «${task.proverb}» من «${task.book?.title ?? ""}»`, en: `${we}: «${task.proverb}» in «${task.book?.title ?? ""}»`, href: at(`/text.html?id=${encodeURIComponent(task.id)}`) };
   if (task.section === "spell") { const n = task.words?.length ?? 0; return { ar: `${wa}: ${kalimat(n)}`, en: `${we}: ${n} words`, href: "https://github.com/tahaalrowaily/dhad/tree/main/data/spell" }; }
+  if (task.section === "author") return { ar: `${wa}: ${task.author}، «${task.prints?.[0]?.title ?? ""}»`, en: `${we}: ${task.author}, «${task.prints?.[0]?.title ?? ""}»`, href: task.viewer ?? null };
   if (task.section === "oss") return { ar: `${wa}: ${task.repo}، «${task.title}»`, en: `${we}: ${task.repo}, «${task.title}»`, href: task.url ?? null };
   return { ar: wa, en: we, href: null };
 }

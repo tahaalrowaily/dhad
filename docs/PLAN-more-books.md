@@ -206,11 +206,14 @@ What is open there, counted on 2026-12-19:
 | Wikisource, first two packs (20 languages) | 11,017 | not added up | texts-42 |
 | Wikisource, third pack | 5,792 | 425,979 | texts-42 |
 | Wikisource, Chinese | 937 | 158,597 | texts-42 |
-| Wikisource, French | 4,976 | not added up | texts-43 |
+| Wikisource, French | 4,500 | not added up | texts-43 |
 | Wikisource, English | 4,005 | 358,107 | texts-43 |
 | Wikisource, Spanish, French, Italian, Portuguese, Russian | 4,808 | 92,676 | texts-43 |
 | Wikisource, Polish, Russian, English, French and 20 more | 10,925 | about 310,000 | texts-46, packs 7200 to 7358 |
 | Open-licence modern books (found through the Directory of Open Access Books) | 17,491 | 3,119,867 | texts-42, texts-43 and texts-45 |
+
+All of it is loaded: the shelf holds 106,313 books and 12,208,765 passages, as the site counts them on 2026-12-20. Of these,
+41,984 come from Wikisource.
 
 Titles are in Arabic, written by hand. The text comes from the source's own files, cut at paragraph ends.
 
@@ -231,7 +234,7 @@ publisher keeps programs away from its files, and books with no readable text.
 | Bavarian State Library, Munich | 1,016 prints, 335,842 pages |
 | Manuscripts of the same library, a trial | 6, 2,664 pages (20 were on the site already) |
 | Arabic Wikisource | 72 volumes of diwans (7,699 poems) and 195 books, 94,858 tasks |
-| Hindawi, authors who died by 1955 | 957 books, 67,084 tasks |
+| Hindawi, authors who died by 1955 | 936 books and 19 diwans, 66,856 tasks |
 
 Lists chosen by hand are in `data/scans/lists/`, with what was left out and why at the top of each. Munich lists 2,454
 Arabic prints: 374 of those that fit were on the site already and 84 are second copies.
@@ -269,9 +272,13 @@ the Middle East asks that its records not be gathered for AI tools, so it was le
 - About 552 Hindawi books by authors who died after 1955. Hindawi gives them an open licence (CC BY 4.0).
 - Books added on the first day were cut without their chapters, and 4,500 French ones have faulty text. The corrected
   cut is ready in the program; putting it in place changes rows that are live.
-- Two Hindawi books on التصوف (by عبد الله حسين and زكي مبارك) are held back, not loaded.
 - Six volumes of Mark Twain's letters are on the site twice (pg-3193 to pg-3198 repeat the one-volume edition), and one Munich
   manuscript of al-Mutanabbi went in a second time (bsb00118385; it is MS-BSB-CodArab1328).
+
+### Taken out on 2026-12-20, by the owner's decision
+
+Two Hindawi books on التصوف, by عبد الله حسين and زكي مبارك. Their texts were never loaded. They are marked `out` in
+`data/openiti/hindawi.json`, so they do not come back.
 
 ### Corrected on 2026-12-20, with the owner's yes
 

@@ -198,6 +198,8 @@ async function statsTotals(env: Env) {
 const SNAPSHOTS: Record<string, { ms: number; fn: (env: Env) => Promise<unknown> }> = {
   stats: { ms: 10 * 60e3, fn: statsTotals },
   showcase: { ms: 10 * 60e3, fn: (env) => showcase(env) },
+  // Seven counts over every submission, asked for by most pages: 1,800 times an hour before it was kept.
+  quality: { ms: 60 * 60e3, fn: (env) => quality(env) },
   "books-summary": { ms: 60 * 60e3, fn: (env) => listBooks(env, null, true) },
   dictionaries: { ms: 6 * 3600e3, fn: (env) => listDictionaries(env) },
   poems: { ms: 6 * 3600e3, fn: (env) => listPoems(env, null) },
@@ -3056,7 +3058,7 @@ export default {
           .bind(...(task ? [task, task + "-c"] : [])).all();
         return json({ disputes: r.results }, 200, { "cache-control": "public, max-age=30" });
       }
-      if (p === "/api/quality") return json(await quality(env), 200, { "cache-control": "public, max-age=120" });
+      if (p === "/api/quality") return snapshotResponse(env, ctx, "quality", 300);
       const op = p.match(/^\/api\/owner\/([A-Za-z0-9-]{1,39})$/);
       if (op) {
         const out = await ownerProfile(env, op[1]);

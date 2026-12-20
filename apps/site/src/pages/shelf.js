@@ -14,7 +14,7 @@ const RTL = /^(?:ar|fa|ur|he|yi|ku|syr)$/, dirOf = (l) => (RTL.test(l) ? "rtl" :
 export const nameOfTr = (b) => b.title_ar || b.title, byOfTr = (b) => b.author_ar || String(b.author ?? "").replace(/\s*\([^)]*\)/g, "");
 const own = (b, t) => (b.title_ar ? esc(t) : `<bdi lang="${esc(b.lang)}">${esc(t)}</bdi>`);
 const stateTr = (b) => (b.passages && b.checked >= b.passages ? 2 : b.translated ? 1 : 0);
-const card = (b) => `<a href="/translations/${esc(b.id)}">${trCover(b)}<b>${own(b, nameOfTr(b))}</b><i>${[esc(byOfTr(b)), LANG[b.lang]].filter(Boolean).join("، ")}</i></a>`;
+const card = (b) => `<a href="/translations/${esc(b.id)}">${trCover(b)}<b>${own(b, nameOfTr(b))}</b><i>${esc(byOfTr(b))}</i>${LANG[b.lang] && b.lang !== "en" ? `<i class="lg">${LANG[b.lang]}</i>` : ""}</a>`;
 
 export async function translations(c) {
   const { env, q } = c, s = SUBJECT[q.s] ? q.s : "", l = /^[a-z]{2,3}$/.test(q.l ?? "") ? q.l : "", w = String(q.q ?? "").trim().slice(0, 80), p = Math.max(1, Math.floor(+q.page) || 1), path = url("/api/shelf", { subject: s, lang: l, q: w, page: p > 1 ? p - 1 : "" });
@@ -24,10 +24,10 @@ export async function translations(c) {
   const t = [s ? SUBJECT[s] : "", l ? "من " + langName(l) : ""].filter(Boolean).join("، ") || (w ? `«${w}» في الكتب التي تُترجم` : "كتب تُترجم إلى العربية");
   return {
     view: "kind", path: here(p > 1 ? { page: p } : {}), title: t, og: "website", ttl: 3600, robots: w || p > 1 || (s && l) ? "noindex,follow" : "", trail: [["ضاد", "/"], ["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], ...(plain ? [] : [[t]])].map((x) => (x[1] ? x : [x[0]])),
-    desc: `${N(d.total)} كتاب من لغات العالم انتهت حقوق نشرها، يترجمها المتطوّعون إلى العربية، وتُعرض كل ترجمة بجانب أصلها.`,
-    body: `<div class="pg-k k-p-tr">${crumbs([["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], plain ? 0 : [esc(t)]])}<header><h1>${esc(t)}</h1>${plain ? "<p>كتب من لغات العالم انتهت حقوق نشرها، تنتظر من يترجمها. تُعرض كل ترجمة بجانب أصلها.</p>" : ""}</header>
+    desc: `${N(d.total)} كتاب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، يترجمها المتطوّعون إلى العربية، وتُعرض كل ترجمة بجانب أصلها.`,
+    body: `<div class="pg-k k-p-tr">${crumbs([["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], plain ? 0 : [esc(t)]])}<header><h1>${esc(t)}</h1>${plain ? "<p>كتب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، وتنتظر من يترجمها. تُعرض كل ترجمة بجانب أصلها.</p>" : ""}</header>
 <form class="fl-r in tr-f" action="/translations" data-trim><label class="sq"><span class="vh">عنوان أو مؤلف</span><input type="search" name="q" placeholder="عنوان أو مؤلف، بالعربية أو بلغته" value="${esc(w)}"></label><label class="sl${s ? " set" : ""}"><span class="vh">الموضوع</span><select name="s" data-f="s"><option value="">كل المواضيع</option>${opt(by, SUBJECT, s)}</select></label><label class="sl${l ? " set" : ""}"><span class="vh">اللغة</span><select name="l" data-f="l"><option value="">كل اللغات</option>${opt(langs, LANG, l)}</select></label><button class="btn">ابحث</button></form>
-${d.books?.length ? `<p class="cnt">${count(d.total, ...BOOKS)}</p><div class="cvs all">${d.books.map(card).join("")}</div>${pager(d.total, d.size, p, (x) => here({ page: x > 1 ? x : "" }))}` : none("لا كتاب بهذا الوصف", "جرّب كلمة أقصر، أو لغة أخرى.", '<a class="btn" href="/translations">كل الكتب</a>')}</div>`,
+${d.books?.length ? `<p class="cnt">${count(d.total, ...BOOKS)}</p><div class="cvs all${l ? " one" : ""}">${d.books.map(card).join("")}</div>${pager(d.total, d.size, p, (x) => here({ page: x > 1 ? x : "" }))}` : none("لا كتاب بهذا الوصف", "جرّب كلمة أقصر، أو لغة أخرى.", '<a class="btn" href="/translations">كل الكتب</a>')}</div>`,
   };
 }
 

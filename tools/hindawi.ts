@@ -1,7 +1,8 @@
 // The free Arabic books of the Hindawi Foundation, from «The Arabic E-Book Corpus» (University of Gothenburg,
 // doi.org/10.5878/7rbh-gy93, CC BY 4.0): corpus-html.zip, one page a book. Each book's own page states its rights:
-// the old text is in the public domain, Hindawi's edition and its translations are under CC BY 4.0.
-// data/openiti/hindawi.json says which are taken: the author, and an older translator, died by 1955; no work the site has.
+// the old text is called public domain, and CC BY 4.0 covers Hindawi's design, its cover and, where the page says so, its
+// translation. So the licence does not open a text whose author is still in copyright: data/openiti/hindawi.json says which
+// are taken: the author, and an older translator, died by 1375 AH (1956); no work the site has.
 //   node tools/hindawi.ts cut --html <dir of the pages>   → data/openiti/<id>.meter-tasks.json, data/citation/<id>.citation-tasks.json
 //   node tools/hindawi.ts seed --out <dir>                → <dir>/hw-NNN.json, for tools/pack-texts.ts
 //   node tools/hindawi.ts names                           → their names in the site's lists

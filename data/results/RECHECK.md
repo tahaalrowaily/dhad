@@ -6,7 +6,7 @@ Written by `tools/recheck.ts` (GitHub Action `recheck`), whenever a checker chan
 - Results checked: 585
 - Still passing: 531
 - No longer passing: 54
-- Task not found in the repository: 2325
+- Task not found in the repository: 2852
 
 | Submission | Task | Owner | Accepted by | Reason now |
 | --- | --- | --- | --- | --- |

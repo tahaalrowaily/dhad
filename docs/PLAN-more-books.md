@@ -269,15 +269,18 @@ the Middle East asks that its records not be gathered for AI tools, so it was le
 
 ### Waiting for the owner's word
 
-- 552 Hindawi books by authors who died after 1375 AH (1956). **Not loaded, and not under an open licence** (an earlier
-  version of this line said they were). Read on 2026-12-20, the rights page of all 552 puts only the design and the cover
-  under CC BY 4.0 and calls the text itself public domain, without saying where. Where copyright lasts 70 years after the
-  author the texts are still protected: العقاد died in 1964, سلامة موسى in 1958, كامل كيلاني in 1959. One of them fits the rule
-  by its print: «نوادر الكرام» (1899). Those printed «1900» do not count, since that year often stands for an unknown one.
 - Books added on the first day were cut without their chapters, and 4,500 French ones have faulty text. The corrected
   cut is ready in the program; putting it in place changes rows that are live.
 - Six volumes of Mark Twain's letters are on the site twice (pg-3193 to pg-3198 repeat the one-volume edition), and one Munich
   manuscript of al-Mutanabbi went in a second time (bsb00118385; it is MS-BSB-CodArab1328).
+
+### Kept out on 2026-12-20, by the owner's decision
+
+552 Hindawi books by authors who died after 1375 AH (1956). They are not under an open licence (an earlier
+version of this file said they were). Read on 2026-12-20, the rights page of all 552 puts only the design and the cover
+under CC BY 4.0 and calls the text itself public domain, without saying where. Where copyright lasts 70 years after the
+author the texts are still protected: العقاد died in 1964, سلامة موسى in 1958, كامل كيلاني in 1959. One of them fits the rule
+by its print: «نوادر الكرام» (1899). Those printed «1900» do not count, since that year often stands for an unknown one.
 
 ### Taken out on 2026-12-20, by the owner's decision
 

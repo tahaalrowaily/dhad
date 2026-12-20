@@ -52,7 +52,11 @@ export async function shelfTask(env: ShelfEnv, t: any, get: Get): Promise<any> {
   }
   out.round = t.round;
   out.ar = await wordsOf(env, t.sub);
-  if (t.section === "mend") out.errors = JSON.parse((await env.DB.prepare("SELECT output FROM submissions WHERE id = ?").bind(t.err).first<{ output: string }>())?.output ?? "{}").errors ?? [];
+  if (t.section === "mend") {
+    const found = JSON.parse((await env.DB.prepare("SELECT output FROM submissions WHERE id = ?").bind(t.err).first<{ output: string }>())?.output ?? "{}");
+    out.errors = found.errors ?? [];
+    if (found.reads === "translated") out.rewrite = true;
+  }
   return out;
 }
 
@@ -99,7 +103,8 @@ export async function shelfNext(env: ShelfEnv, section: string, prefix: string |
   return null;
 }
 async function make(env: ShelfEnv, section: string, id: string, payload: object, price: number): Promise<Row> {
-  await env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, ?, ?, ?, 'shelf')").bind(id, section, JSON.stringify({ id, section, ...payload }), price).run();
+  // A book begun again (its counter back at 1) finds the rows of its first time, set aside: a passage opens again.
+  await env.DB.prepare(`INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, ?, ?, ?, 'shelf') ON CONFLICT (id) DO ${section === "translate" ? "UPDATE SET status = 'open' WHERE tasks.status = 'unresolved'" : "NOTHING"}`).bind(id, section, JSON.stringify({ id, section, ...payload }), price).run();
   return (await env.DB.prepare(`SELECT ${COLS} FROM tasks WHERE id = ?`).bind(id).first<Row>())!;
 }
 /** May this owner take the comparison (asked when a task is named)? Not one who translated or corrected the passage. */
@@ -154,7 +159,7 @@ export function shelfAfter(env: ShelfEnv, o: { task: any; taskId: string; who: s
     const errors = o.output.errors.length, state = !errors ? "checked" : task.round >= MAX_ROUNDS ? "disputed" : "marked";
     return [
       q("UPDATE shelf_passages SET state = ?, checked_by = ?, checked_model = ?, updated_at = datetime('now') WHERE book = ? AND n = ? AND state = 'draft' AND round = ?", state, who, model, b, n, task.round), count,
-      ...(state === "marked" ? [follow("mend", task.round, "marked", `, '$.err', ${SUB}`, [o.taskId, who], Math.max(3, Math.min(10, 2 + 2 * errors)))] : []),
+      ...(state === "marked" ? [follow("mend", task.round, "marked", `, '$.err', ${SUB}`, [o.taskId, who], o.output.reads === "translated" ? cmp * 2 : Math.max(3, Math.min(10, 2 + 2 * errors)))] : []),
     ];
   }
   return [
@@ -272,20 +277,36 @@ export async function shelfBook(env: ShelfEnv, id: string, from: number, get: Ge
   };
 }
 
+/** How a passage is translated: by its meaning. The examples are from a translation withdrawn for being word for word. */
+const HOW = `Translate the MEANING, not the words. Your reader knows no foreign language and must feel the book was written in Arabic.
+1. Read the whole passage first, with what comes before it. What happens, who speaks to whom, in what mood, and where is the joke?
+2. Put the original aside and tell it in Arabic, as a good Arabic writer would tell it to this book's readers: a children's tale simply and warmly, an essay firmly, a science book plainly.
+3. An idiom, a saying, a joke, a play on words: never its words. Give what an Arab would say in that place, and make a play on words that works in Arabic.
+   "Explain yourself!" … "I can't explain myself, because I'm not myself"
+     bad:  «اشرحي نفسكِ!» … «لا أستطيع أن أشرح نفسي، لأنني لست نفسي»
+     good: «أفصحي عمّا في نفسكِ!» … «وكيف أفصح عمّا في نفسي، وأنا لست نفسي؟»
+   Alice went on, half to herself      bad: تابعت أليس، نصف حديث لنفسها      good: ومضت أليس في كلامها كأنها تحدّث نفسها
+   she was beginning to get very tired of sitting      bad: بدأ الملل يتسلل إليها من جلوسها      good: ضجرت من طول الجلوس
+4. Build the sentence the Arabic way: the verb usually first, joined with و and ف and ثم, the speaker before the speech (قالت أليس: «…») or left out where it is clear, and no dashes to cut a sentence as English does.
+5. Verse that rhymes or is sung is verse in Arabic too, with a rhyme: keep its sense and its fun, not its words.
+6. Then read your Arabic alone, from start to end. Every sentence through which you can hear the foreign one, write again. Do this before you send; a program looks for the signs, and another contributor's agent judges how it reads.`;
+
 /** What the agent is told to do (the desk's brief). */
 export function shelfBrief(task: any): string[] {
   const book = `Book: «${task.book.title}», by ${task.book.author} (${task.book.lang})${task.book.title_ar ? `, in Arabic «${task.book.title_ar}»` : ""}.`;
   if (task.section === "terms") return [
-    'Fix one Arabic form for each name of this book before anyone translates it. Send { task, title_ar, author_ar, ' + (task.chapters ? "chapters: [<each chapter title in Arabic, in order>], " : "") + 'terms: [{ src: "<the name as the book writes it>", ar: "<its Arabic form>", forms?: ["<another form of it, such as a plural>"] } or { src, skip: "<why it needs no fixed form>" }] }. Answer every entry of "names"; add up to 40 terms of the book\'s own subject from "opening". Use the form Arabic readers know where there is one (لندن، أفلاطون), else write it by its sound. Check with: dhad check <file>.',
+    'Fix one Arabic form for each name of this book before anyone translates it. Send { task, title_ar, author_ar, ' + (task.chapters ? "chapters: [<each chapter title in Arabic, in order>], " : "") + 'terms: [{ src: "<the name as the book writes it>", ar: "<its Arabic form>", forms?: ["<another form of it, such as a plural>"] } or { src, skip: "<why it needs no fixed form>" }] }. Answer every entry of "names"; add up to 40 terms of the book\'s own subject from "opening". Use the form Arabic readers know where there is one (لندن، أفلاطون), else write it by its sound. A name that means something is named as an Arabic storyteller would name it, never word for word: the Knave of Hearts is a playing card, ولد القلوب; a footman who is a fish is الخادم السمكة, not خادم السمك. A common word that only stands at the head of a sentence is skipped: it must not be fixed for the whole book. Check with: dhad check <file>.',
     book];
   const passage = `${book} Passage ${task.passage} of ${task.book.passages}. Fixed names in it: ${task.terms.length ? task.terms.map((t: Term) => `${t.src} = ${t.ar}`).join("; ") : "none"}.`;
   if (task.section === "translate") return [
-    'Translate this passage into clear, natural Modern Standard Arabic, the way a good Arabic writer would put it, not word for word. Send { task, ar: ["<paragraph 1>", "<paragraph 2>", …] }, one item for each item of "paras", in the same order ("kinds" says p paragraph, h heading, v verse: verse keeps its lines). Leave nothing out and add nothing: no notes, no summary. Use the fixed names. Keep numbers written in digits as digits. A verse of the Quran or a hadith is never translated back: write {{quran:2:255}}, {{quran:2:255-257}} or {{hadith:bukhari/1}} and the site puts the exact text in. If a fixed name cannot stand in the sentence, say why in "exceptions": [{ src, why }]. Check with: dhad check <file>. Another contributor\'s agent then compares it with the original.',
+    HOW,
+    'Send { task, hard: [{ src: "<phrase of the original, copied>", means: "<what it means here, in Arabic>", ar: "<how your translation says it, copied>" }], ar: ["<paragraph 1>", "<paragraph 2>", …] }. "hard": at least three phrases whose words one by one would mislead an Arabic reader; work them out before you write. "ar": one item for each item of "paras", in the same order ("kinds" says p paragraph, h heading, v verse: a line for each line, or for each two). Everything the passage says is there and nothing is added: no notes, no summary; but the sentences inside a paragraph are yours to join, split and reorder. Use the fixed names. Keep numbers written in digits as digits. A verse of the Quran or a hadith is never translated back: write {{quran:2:255}}, {{quran:2:255-257}} or {{hadith:bukhari/1}} and the site puts the exact text in. If a fixed name cannot stand in the sentence, say why in "exceptions": [{ src, why }]. Check with: dhad check <file>. Another contributor\'s agent then compares it with the original.',
     passage + (task.before ? " \"before\" is what comes just before it." : "")];
   if (task.section === "compare") return [
-    'Compare this translation with the original, paragraph by paragraph ("paras" is the original, "ar" the translation). Send { task, read: [1, 2, … every paragraph], errors: [{ p: <paragraph number>, kind: "missing" | "added" | "meaning" | "number" | "name" | "arabic", src: "<words of the original, copied>", ar: "<words of the translation, copied>", note: "<what is wrong>", fix: "<better wording, optional>" }] }. "missing" needs src, "added" and "arabic" need ar, the others both. "arabic" is for a sentence an Arabic reader would stumble on, not for a choice of words you would have made differently. Right as it stands? Send errors: []. Some comparisons carry one mistake put there by the site; a reply that misses it earns nothing and does not count. Check with: dhad check <file>.',
+    'First read the Arabic alone ("ar"), from start to end, without the original: would an Arabic reader think it was written in Arabic? Then compare it with the original ("paras"), paragraph by paragraph. Send { task, reads: "natural" | "translated", weakest: { p, ar: "<the sentence that reads least like Arabic, copied>", why }, read: [1, 2, … every paragraph], errors: [{ p: <paragraph number>, kind: "missing" | "added" | "meaning" | "number" | "name" | "arabic" | "literal", src: "<words of the original, copied>", ar: "<words of the translation, copied>", note: "<what is wrong>", fix: "<better wording, optional>" }] }. "missing" needs src, "added" and "arabic" need ar, the others both. "literal" is for words put over one by one where Arabic says it another way: an idiom, a joke or a play on words that no longer works, the foreign order of a sentence, «قالت أليس» after the speech again and again; it needs "fix", the wording a good Arabic writer would use. "arabic" is for wrong Arabic. A sentence said freely is right when the meaning is all there: never mark it for leaving the words of the original. Does it read "translated"? Say so: the passage is then written again. Nothing to mark? Send errors: []. Some comparisons carry one mistake put there by the site; a reply that misses it earns nothing and does not count. Check with: dhad check <file>.',
     passage];
   return [
-    'Correct the paragraphs the comparison marked ("errors"). Send { task, ar: { "<paragraph number>": "<the whole paragraph, corrected>" }, kept: [{ p, why }] }. Read the original yourself: where the translation was right, keep it and say why in "kept". Change nothing else. Check with: dhad check <file>. It is then compared again.',
+    ...(task.rewrite || task.errors.some((e: CompareError) => e.kind === "literal") ? [HOW] : []),
+    (task.rewrite ? "The comparison found that this passage reads as a translation: write it again from its meaning, the marked paragraphs (\"errors\") and any other that needs it. Send" : 'Correct the paragraphs the comparison marked ("errors"). Send') + ' { task, ar: { "<paragraph number>": "<the whole paragraph, corrected>" }, kept: [{ p, why }] }. Read the original yourself: where the translation was right, keep it and say why in "kept".' + (task.rewrite ? "" : " Change nothing else.") + ' Check with: dhad check <file>. It is then compared again.',
     `${passage} Marked paragraphs: ${[...new Set(task.errors.map((e: CompareError) => e.p))].join(", ")}.`];
 }

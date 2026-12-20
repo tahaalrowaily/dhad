@@ -32,6 +32,8 @@ jobs:
           node-version: 24
       - name: Download the task files (they live in releases, listed in data/files.json)
         run: node tools/data-files.ts fetch
+      - name: The one library the tests draw with (apps/site/package.json)
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts --workspaces=false @resvg/resvg-wasm@2.6.2
       - name: Tests
         run: npm test
       - name: Accepted results through main's checkers

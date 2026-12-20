@@ -88,13 +88,13 @@ test("the translator never compares its own passage; a missed planted mistake ea
   assert.equal(b.task.id, "compare/pg-1/p0001-1");
   assert.notEqual(b.task.ar[1], A[0][1], "a sentence was taken out");
   assert.ok(!JSON.stringify(b).includes("plant"));
-  const v = await send(badr, b, { read: [1, 2], errors: [] });
+  const v = await send(badr, b, { reads: "natural", read: [1, 2], errors: [] });
   assert.equal(v.verdict, "ACCEPTED"); assert.equal(v.points, 0); assert.equal(v.spot_check.caught, 0); assert.equal(book().checked, 0);
 });
 
 test("errors open a correction, the correction a second comparison, and a clean one checks the passage", async () => {
   const c = await plant(() => carl("/api/desk/next?section=compare"));
-  const v = await send(carl, c, { read: [1, 2], errors: [
+  const v = await send(carl, c, { reads: "natural", read: [1, 2], errors: [
     { p: 2, kind: "missing", src: "He did not say a single word to anyone at all.", note: "this sentence was left out" },
     { p: 2, kind: "meaning", src: "cold and rainy", ar: "البارد", note: "a better word is possible here" }] });
   assert.equal(v.verdict, "ACCEPTED", v.reason); assert.equal(v.spot_check.caught, 1); assert.ok(v.points > 0);
@@ -105,7 +105,7 @@ test("errors open a correction, the correction a second comparison, and a clean 
   assert.equal((await send(anna, m, { ar: { 2: A[0][1].replace("البارد الماطر", "الماطر شديد البرد") } })).verdict, "ACCEPTED");
   const d = await noPlant(() => carl("/api/desk/next?section=compare"));
   assert.equal(d.task.id, "compare/pg-1/p0001-2"); assert.match(d.task.ar[1], /شديد البرد/);
-  assert.equal((await send(carl, d, { read: [1, 2], errors: [] })).verdict, "ACCEPTED");
+  assert.equal((await send(carl, d, { reads: "natural", read: [1, 2], errors: [] })).verdict, "ACCEPTED");
   assert.equal(book().checked, 1);
   assert.equal((await carl("/api/desk/next?section=translate&task=translate/pg-1/p0001")).status, 409);
 });
@@ -140,4 +140,21 @@ test("work taken back sends the passage to the start", async () => {
   assert.equal(t.task.id, "translate/pg-1/p0002");
   assert.equal((await send(badr, t, { ar: A[1] })).verdict, "ACCEPTED");
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = 'compare/pg-1/p0002-1'").get() as any).status, "open");
+});
+
+test("a book begun again opens its passages again, to the same hand too", async () => {
+  // What the maintainer runs when a translator withdraws a whole book: the old answers leave the tasks they were for.
+  db.exec("UPDATE submissions SET verdict = 'REJECTED', task_id = task_id || '~1' WHERE task_id = 'terms/pg-1' OR task_id LIKE '%/pg-1/%'");
+  db.exec("DELETE FROM shelf_passages WHERE book = 'pg-1'");
+  db.exec("UPDATE tasks SET status = 'unresolved' WHERE id LIKE '%/pg-1/%'"); db.exec("UPDATE tasks SET status = 'open' WHERE id = 'terms/pg-1'");
+  db.exec("UPDATE shelf SET next = 1, translated = 0, checked = 0, terms = NULL WHERE id = 'pg-1'");
+  const at = "/api/desk/next?section=translate&prefix=translate/pg-1";
+  const n = await anna(at); assert.equal(n.task.id, "terms/pg-1"); assert.match(n.brief, /ولد القلوب/);
+  assert.equal((await send(anna, n, { title_ar: "قصة", author_ar: "أ. كاتب", chapters: ["الفصل الأول"], terms: [{ src: "Holmes", ar: "هولمز" }, { src: "London", ar: "لندن" }] })).verdict, "ACCEPTED");
+  const t = await anna(at); assert.equal(t.task.id, "translate/pg-1/p0001"); assert.match(t.brief, /Translate the MEANING/);
+  assert.equal((await send(anna, t, { ar: A[0] })).verdict, "ACCEPTED"); assert.equal(book().translated, 1);
+  const c = await noPlant(() => badr("/api/desk/next?section=compare&prefix=compare/pg-1")); assert.equal(c.task.id, "compare/pg-1/p0001-1");
+  const v = await send(badr, c, { reads: "translated", read: [1, 2], errors: [{ p: 2, kind: "literal", src: "He did not say a single word", ar: "ولم يقل لأحد", note: "put over word by word", fix: "ولم ينبس ببنت شفة" }] });
+  assert.equal(v.verdict, "ACCEPTED", v.reason);
+  const m = await anna("/api/desk/next?section=mend&prefix=mend/pg-1"); assert.equal(m.task.rewrite, true); assert.match(m.brief, /write it again from its meaning/);
 });

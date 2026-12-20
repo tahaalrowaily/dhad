@@ -21,16 +21,19 @@ export interface Candidate { src: string; count: number; example: string }
 export interface TermsTask { id: string; section: "terms"; book: BookInfo; names: Candidate[]; opening: string[]; chapters?: string[] }
 export interface PassageTask { id: string; section: "translate"; book: BookInfo; passage: number; paras: string[]; kinds: string; terms: Term[]; before?: string }
 export interface CompareTask extends Omit<PassageTask, "section"> { section: "compare"; round: number; ar: string[] }
-export interface MendTask extends Omit<PassageTask, "section"> { section: "mend"; round: number; ar: string[]; errors: CompareError[] }
+/** rewrite: the comparison found that the whole passage reads as a translation, so any paragraph may be written again. */
+export interface MendTask extends Omit<PassageTask, "section"> { section: "mend"; round: number; ar: string[]; errors: CompareError[]; rewrite?: boolean }
+/** A phrase whose words one by one would mislead an Arabic reader: what it means, and how the translation says it. */
+export interface Hard { src: string; means: string; ar: string }
 export interface BookInfo { id: string; title: string; author: string; lang: string; title_ar?: string; author_ar?: string; passages?: number }
-export const ERROR_KINDS = ["missing", "added", "meaning", "number", "name", "arabic"] as const;
+export const ERROR_KINDS = ["missing", "added", "meaning", "number", "name", "arabic", "literal"] as const;
 export type ErrorKind = (typeof ERROR_KINDS)[number];
 export interface CompareError { p: number; kind: ErrorKind; src?: string; ar?: string; note: string; fix?: string }
 /** The mistake a program put in the translation a comparison is given, kept with the lease and never shown. */
 export interface Plant { p: number; kind: "missing" | "number"; from: string; to: string }
 
 type Out<T> = { verdict: "ACCEPTED" | "REJECTED"; reason?: string; checker: string; output?: T };
-const CHECKER = "translate-1";
+const CHECKER = "translate-2";
 const no = (reason: string): Out<never> => ({ verdict: "REJECTED", reason, checker: CHECKER });
 
 const MARKS = /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g;
@@ -136,7 +139,7 @@ function paragraphProblem(src: string, kind: ParaKind, ar: unknown): string | nu
   if (n >= 20 && share < 0.7) return `is ${Math.round(share * 100)}% Arabic letters: write the translation in Arabic.`;
   if (kind === "v") {
     const a = src.split("\n").filter((l) => l.trim()).length, b = ar.split("\n").filter((l) => l.trim()).length;
-    if (a !== b) return `is verse of ${a} lines, and the translation has ${b}: give one line for each line.`;
+    if (b > a || b * 2 < a) return `is verse of ${a} lines, and the translation has ${b}: give a line for each line, or a line for each two.`;
   } else if (/\n/.test(ar.trim())) return "is one paragraph: no line breaks inside it.";
   const s = words(src).length, t = words(bare).length;
   if (s >= 12 && !hasMarker) {
@@ -151,6 +154,27 @@ function paragraphProblem(src: string, kind: ParaKind, ar: unknown): string | nu
     if (i < 0) return `loses the number ${g}. Keep the numbers written in digits as digits.`;
     have.splice(i, 1);
   }
+  return null;
+}
+
+/**
+ * Arabic that still follows the foreign sentence. The limits were measured (2026-12-20) on 1,707 pieces of 382
+ * translations published by Hindawi: a speech followed by «قالت أليس» five times and more than it is led by it is in none
+ * of them, and all the signs together are in 1 in 100; they were in 85 in 100 of the passages withdrawn that day.
+ */
+const SAID = "(?:قال|قالت|قالوا|سأل|سألت|صاح|صاحت|أجاب|أجابت|همس|همست|فكر|فكرت|تابع|تابعت|أضاف|أضافت|رد|ردت|صرخ|صرخت|كرر|كررت|تمتم|تمتمت|هتف|هتفت|قاطع|قاطعت)";
+// After a speech on the same line, and not leading the next one («…». قالت أليس: «…»).
+const AFTER = new RegExp(`»[،,.]?[ \\t]*[وف]?${SAID}(?![ء-ي])(?![^«»\\n]{0,60}[:：]\\s*«)(?:[ \\t]+[ء-ي]+)?`, "g"), BEFORE = new RegExp(`${SAID}[^«»\\n]{0,60}[:：]\\s*«`, "g");
+const FILLER = /كما (?:تعلم|تعلمين|تعلمون|ترى|ترين|ترون|تعرف|تعرفين)(?![ء-ي])/g;
+const HEAVY = /(?<![ء-ي])[وف]?(?:تم|يتم|تمت|سيتم|ستتم|تتم) (?:ال)?[ء-ي]{3,}|(?<![ء-ي])[وف]?(?:قام|قامت|قاموا|يقوم|تقوم|يقومون) ب[ء-ي]{3,}|من قبل [ء-ي]+|(?<![ء-ي])بشكل [ء-ي]+/g;
+export function literalSigns(ar: string[]): string | null {
+  const t = withoutSacred(ar.join("\n")).replace(MARKS, ""), all = (re: RegExp) => [...t.matchAll(re)].map((m) => m[0].replace(/\s+/g, " ").trim());
+  const some = (l: string[]) => [...new Set(l)].slice(0, 4).map((x) => `[${x}]`).join(" ");
+  const after = all(AFTER), before = all(BEFORE), filler = all(FILLER), heavy = all(HEAVY), latin = all(/[ء-ي»][,;?]/g);
+  if (after.length >= 5 && after.length > before.length) return `${after.length} speeches are followed by who said them, as the foreign text has it: ${some(after)}. Arabic leads with it (قالت أليس: «…»), or drops it where the speaker is clear.`;
+  if (filler.length >= 2) return `${some(filler)}: a filler carried over word for word ("you know", "you see"). Arabic says it with the sentence itself, or not at all.`;
+  if (heavy.length >= 4) return `${some(heavy)}: a verb hidden behind another. Use the verb itself (كُتب، زار، كتبه فلان، بسرعة).`;
+  if (latin.length) return `${some(latin)}: use the Arabic marks ، ؛ ؟`;
   return null;
 }
 
@@ -178,23 +202,48 @@ export function checkPassage(task: Pick<PassageTask, "paras" | "kinds" | "terms"
     if (exc.has(t.src) || [t.ar, ...(t.forms ?? [])].some((f) => hasForm(all, f))) continue;
     return `«${t.src}» is written «${t.ar}» in this book, and the passage does not have it. Use that form, or say why not in "exceptions".`;
   }
+  const signs = literalSigns(ar as string[]);
+  return signs ? `This reads as a translation. ${signs} Say the meaning again as an Arabic writer would, then read the whole passage once more without the original.` : null;
+}
+
+/** A passage long enough to hold phrases that cannot go over word for word. */
+const LONG = 150;
+const proseWords = (task: Pick<PassageTask, "paras">) => task.paras.reduce((a, p) => a + words(p).length, 0);
+/** The phrases the translator worked out before writing. */
+function checkHard(task: PassageTask, sub: any): string | null {
+  const hard = sub?.hard, need = proseWords(task) >= LONG ? 3 : 0;
+  if (hard === undefined && !need) return null;
+  if (!Array.isArray(hard) || hard.length > 30) return 'Give "hard": [{ src: "<a phrase of the original whose words one by one would mislead an Arabic reader>", means: "<what it means here, in Arabic>", ar: "<how your translation says it, copied>" }]: idioms, jokes, plays on words, sayings, manners of speech.';
+  if (hard.length < need && !(typeof sub.plain === "string" && sub.plain.trim().length >= 20)) return `"hard" has ${hard.length}: work out at least ${need} phrases before you write (idioms, jokes, plays on words, manners of speech). Is the passage a list or a table? Say so in "plain".`;
+  const src = squash(task.paras.join("\n")), ar = squash((sub.ar as string[]).join("\n")), seen = new Set<string>();
+  for (const [i, h] of hard.entries()) {
+    const at = `hard[${i}]`;
+    if (typeof h?.src !== "string" || squash(h.src).length < 3 || !src.includes(squash(h.src))) return `${at}: "src" is not in the passage. Copy it exactly.`;
+    if (seen.has(squash(h.src))) return `${at}: «${squash(h.src)}» is there twice.`;
+    seen.add(squash(h.src));
+    if (typeof h.means !== "string" || h.means.trim().length < 2 || h.means.length > 300 || !arLetters(h.means)) return `${at}: "means" says in Arabic what «${squash(h.src)}» means here.`;
+    if (typeof h.ar !== "string" || squash(h.ar).length < 2 || !ar.includes(squash(h.ar))) return `${at}: "ar" is not in your translation. Copy the words that carry «${squash(h.src)}».`;
+  }
   return null;
 }
 
 export function checkTranslate(task: PassageTask, sub: any): Out<{ words: number }> {
-  const why = checkPassage(task, sub?.ar, sub?.exceptions);
+  const why = checkPassage(task, sub?.ar, sub?.exceptions) ?? checkHard(task, sub);
   return why ? no(why) : { verdict: "ACCEPTED", checker: CHECKER, output: { words: (sub.ar as string[]).reduce((a, p) => a + words(p).length, 0) } };
 }
 
 const squash = (s: string) => s.replace(/\s+/g, " ").trim();
 
-/** A comparison: every paragraph answered, and every error quoted from the text it is in. */
-export function checkCompare(task: CompareTask, sub: any): Out<{ errors: CompareError[] }> {
+/** A comparison: every paragraph answered, every error quoted from the text it is in, and how the Arabic reads alone. */
+export function checkCompare(task: CompareTask, sub: any): Out<{ errors: CompareError[]; reads: "natural" | "translated" }> {
   const read = sub?.read, errors = sub?.errors;
   if (!Array.isArray(read) || !Array.isArray(errors)) return no('Send { task, read: [1, 2, …every paragraph you compared], errors: [{ p, kind, src?, ar?, note, fix? }] }; "errors" is empty when the translation is right.');
   const missing = task.paras.map((_, i) => i + 1).filter((n) => !read.includes(n));
   if (missing.length) return no(`"read" lacks paragraphs ${missing.slice(0, 10).join(", ")}: compare every paragraph.`);
   if (errors.length > 40) return no("At most 40 errors in one passage.");
+  if (sub.reads !== "natural" && sub.reads !== "translated") return no('"reads": read the Arabic alone first, without the original. "natural" when it could have been written in Arabic, "translated" when the foreign sentence shows through it.');
+  const w = sub.weakest;
+  if (proseWords(task) >= LONG && (!Number.isInteger(w?.p) || typeof w?.ar !== "string" || squash(w.ar).length < 8 || !squash(task.ar[w.p - 1] ?? "").includes(squash(w.ar)) || typeof w?.why !== "string" || w.why.trim().length < 10)) return no('"weakest": { p, ar: "<the sentence that reads least like Arabic, copied from the translation>", why: "<what weakens it, or why it still stands>" }. Every passage has one; if it can be said better, it is an error of kind "literal" too.');
   const out: CompareError[] = [];
   for (const [i, e] of errors.entries()) {
     const at = `errors[${i}]`;
@@ -205,10 +254,12 @@ export function checkCompare(task: CompareTask, sub: any): Out<{ errors: Compare
     if (e.src !== undefined && (typeof e.src !== "string" || squash(e.src).length < 2 || !squash(task.paras[e.p - 1]).includes(squash(e.src)))) return no(`${at}: "src" is not in paragraph ${e.p} of the original. Copy it exactly.`);
     if (e.kind !== "missing" && !e.ar) return no(`${at}: "ar" quotes the words of the translation that are wrong.`);
     if (e.ar !== undefined && (typeof e.ar !== "string" || squash(e.ar).length < 1 || !squash(task.ar[e.p - 1]).includes(squash(e.ar)))) return no(`${at}: "ar" is not in paragraph ${e.p} of the translation. Copy it exactly.`);
+    if (e.kind === "literal" && !(typeof e.fix === "string" && e.fix.trim().length >= 2 && squash(e.fix) !== squash(e.ar))) return no(`${at}: "literal" needs "fix": the same meaning as an Arabic writer would say it.`);
     if (e.fix !== undefined && (typeof e.fix !== "string" || e.fix.length > 2000)) return no(`${at}: "fix" is the wording you suggest.`);
     out.push({ p: e.p, kind: e.kind, ...(e.src ? { src: squash(e.src) } : {}), ...(e.ar ? { ar: squash(e.ar) } : {}), note: e.note.trim(), ...(e.fix ? { fix: e.fix.trim() } : {}) });
   }
-  return { verdict: "ACCEPTED", checker: CHECKER, output: { errors: out } };
+  if (sub.reads === "translated" && !out.some((e) => e.kind === "literal" || e.kind === "arabic")) return no('It reads "translated": mark the sentences that show it (kind "literal", with "src", "ar" and "fix").');
+  return { verdict: "ACCEPTED", checker: CHECKER, output: { errors: out, reads: sub.reads } };
 }
 
 /** A correction: each marked paragraph is changed, or kept with a reason; the whole passage passes again. */
@@ -224,7 +275,7 @@ export function checkMend(task: MendTask, sub: any): Out<{ ar: string[]; kept: {
   const ar = [...task.ar];
   for (const [k, v] of Object.entries(given)) {
     const p = Number(k);
-    if (!marked.includes(p)) return no(`Paragraph ${k} was not marked: correct only ${marked.join(", ")}.`);
+    if (!(task.rewrite ? Number.isInteger(p) && p >= 1 && p <= ar.length : marked.includes(p))) return no(`Paragraph ${k} was not marked: correct only ${marked.join(", ")}.`);
     if (typeof v !== "string") return no(`ar["${k}"]: give the whole paragraph as text.`);
     if (squash(v) === squash(task.ar[p - 1])) return no(`Paragraph ${p} is sent back unchanged: correct it, or keep it with a reason in "kept".`);
     ar[p - 1] = v.trim();

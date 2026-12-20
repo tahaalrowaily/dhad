@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkTerms, checkTranslate, checkCompare, checkMend, digitGroups, hasForm, hasTerm, termsIn, plantIn, plantCaught, withPlant } from "../src/translate.ts";
+import { checkTerms, checkTranslate, checkCompare, checkMend, digitGroups, hasForm, hasTerm, termsIn, literalSigns, plantIn, plantCaught, withPlant } from "../src/translate.ts";
 
 const book = { id: "pg-1", title: "A Story", author: "A. Writer", lang: "en" };
 const paras = [
@@ -29,7 +29,8 @@ test("what a program can see wrong in a translation", () => {
   assert.match(reason(change(1, good[1].replace("١٨٨٧", "١٨٧٨"))), /loses the number 1887/);
   assert.match(reason(change(1, good[1].replace("لندن", "المدينة"))), /«London» is written «لندن»/);
   assert.match(reason(change(1, paras[1])), /Arabic letters/);
-  assert.match(reason(change(2, "الوردة حمراء، والبنفسجة زرقاء.")), /verse of 2 lines/);
+  assert.equal(reason(change(2, "الوردة حمراء، والبنفسجة زرقاء.")), "");
+  assert.match(reason(change(2, "الوردة حمراء،\nوالبنفسجة زرقاء،\nوالسماء صافية.")), /verse of 2 lines/);
   assert.match(reason(change(1, good[1] + "\nسطر")), /no line breaks/);
   assert.match(reason(change(1, good[1] + " ﴿قل هو الله أحد﴾")), /marker/);
   assert.match(reason(change(1, good[1] + " {{quran:2:287}}")), /does not exist/);
@@ -67,12 +68,12 @@ test("the names of a book", () => {
 
 const ct = { ...task, section: "compare" as const, round: 1, ar: good };
 test("a comparison reads every paragraph and quotes what it marks", () => {
-  assert.equal(checkCompare(ct, { read: [1, 2, 3], errors: [] }).verdict, "ACCEPTED");
+  assert.equal(checkCompare(ct, { reads: "natural", read: [1, 2, 3], errors: [] }).verdict, "ACCEPTED");
   assert.match(checkCompare(ct, { read: [1, 3], errors: [] }).reason!, /lacks paragraphs 2/);
   const e = { p: 2, kind: "meaning", src: "left London", ar: "غادر السيد هولمز", note: "the verb is wrong here" };
-  assert.equal(checkCompare(ct, { read: [1, 2, 3], errors: [e] }).verdict, "ACCEPTED");
-  assert.match(checkCompare(ct, { read: [1, 2, 3], errors: [{ ...e, src: "left Paris" }] }).reason!, /not in paragraph 2 of the original/);
-  assert.match(checkCompare(ct, { read: [1, 2, 3], errors: [{ ...e, ar: "وصل" }] }).reason!, /not in paragraph 2 of the translation/);
+  assert.equal(checkCompare(ct, { reads: "natural", read: [1, 2, 3], errors: [e] }).verdict, "ACCEPTED");
+  assert.match(checkCompare(ct, { reads: "natural", read: [1, 2, 3], errors: [{ ...e, src: "left Paris" }] }).reason!, /not in paragraph 2 of the original/);
+  assert.match(checkCompare(ct, { reads: "natural", read: [1, 2, 3], errors: [{ ...e, ar: "وصل" }] }).reason!, /not in paragraph 2 of the translation/);
 });
 test("a planted mistake is seen, or not", () => {
   const p = plantIn(paras, good, () => 0)!;
@@ -93,4 +94,47 @@ test("a correction answers each marked paragraph and passes again", () => {
   assert.match(checkMend(mt, { ar: { 2: good[1] } }).reason!, /unchanged/);
   assert.match(checkMend(mt, { ar: {} }).reason!, /no answer: 2/);
   assert.equal(checkMend(mt, { ar: {}, kept: [{ p: 2, why: "the original says exactly this" }] }).verdict, "ACCEPTED");
+});
+
+const said = (n: number, after: boolean) => Array.from({ length: n }, (_, i) => (after ? `«جاء رقم ${i}»، قالت أليس.` : `قالت أليس: «جاء رقم ${i}».`));
+test("Arabic that follows the foreign sentence is seen, and good Arabic is not", () => {
+  assert.match(literalSigns(said(5, true))!, /5 speeches are followed/);
+  assert.equal(literalSigns(said(9, false)), null); assert.equal(literalSigns(said(4, true)), null);
+  assert.equal(literalSigns([...said(5, true), ...said(6, false)]), null, "a speech now and then may stand first");
+  assert.match(literalSigns(["إنه كلب صغير، كما تعلم، وهو ماهر كما ترى."])!, /filler/);
+  assert.match(literalSigns(["تم بناء البيت وقام بزيارة أهله، وتم الترحيب به من قبل أهله بشكل جميل."])!, /hidden behind/);
+  assert.match(literalSigns(["جاء, ثم ذهب"])!, /Arabic marks/);
+  assert.equal(literalSigns(["تمّت القصة، وقام الرجل من مجلسه قبل المساء."]), null);
+  assert.match(reason(change(1, good[1] + " وقد تم بناء السور وقام بزيارة أهله وتم الترحيب به بشكل جميل.")), /reads as a translation/);
+});
+const long = { ...task, paras: [Array.from({ length: 12 }, () => "He kicked the bucket and that was that, as they say in the old town.").join(" ")], kinds: "p", terms: [] };
+const longAr = [Array.from({ length: 12 }, () => "مات الرجل، وانقضى الأمر كما يقول أهل البلدة القديمة.").join(" ")];
+test("the hard phrases are worked out before a long passage is sent", () => {
+  const go = (more: object) => checkTranslate(long, { ar: longAr, ...more }).reason ?? "";
+  const h = [{ src: "kicked the bucket", means: "مات", ar: "مات الرجل" }, { src: "that was that", means: "انتهى الأمر", ar: "وانقضى الأمر" }, { src: "as they say", means: "كما يقال", ar: "كما يقول أهل البلدة" }];
+  assert.match(go({}), /Give "hard"/); assert.match(go({ hard: h.slice(1) }), /at least 3/);
+  assert.equal(go({ hard: h }), ""); assert.equal(go({ hard: [], plain: "the passage is a list of dates and weights" }), "");
+  assert.match(go({ hard: [{ ...h[0], src: "kicked a bucket" }, h[1], h[2]] }), /not in the passage/);
+  assert.match(go({ hard: [{ ...h[0], ar: "ركل الدلو" }, h[1], h[2]] }), /not in your translation/);
+  assert.match(go({ hard: [h[0], h[0], h[2]] }), /twice/);
+});
+test("a comparison judges how the Arabic reads, and a literal sentence is an error with its better wording", () => {
+  const c = { ...ct, ar: good }, e = { p: 2, kind: "literal", src: "He did not say a word", ar: "لم يقل كلمة واحدة", note: "the idiom went over word for word" };
+  assert.match(checkCompare(c, { read: [1, 2, 3], errors: [] }).reason!, /read the Arabic alone first/);
+  assert.match(checkCompare(c, { reads: "translated", read: [1, 2, 3], errors: [] }).reason!, /mark the sentences/);
+  assert.match(checkCompare(c, { reads: "translated", read: [1, 2, 3], errors: [e] }).reason!, /needs "fix"/);
+  assert.deepEqual(checkCompare(c, { reads: "translated", read: [1, 2, 3], errors: [{ ...e, fix: "ولم ينبس ببنت شفة" }] }).output!.reads, "translated");
+  const l = { ...c, paras: long.paras, ar: longAr, kinds: "p" };
+  assert.match(checkCompare(l, { reads: "natural", read: [1], errors: [] }).reason!, /"weakest"/);
+  assert.equal(checkCompare(l, { reads: "natural", weakest: { p: 1, ar: "وانقضى الأمر كما يقول", why: "repeated, but it stands" }, read: [1], errors: [] }).verdict, "ACCEPTED");
+});
+test("a passage that reads as a translation is written again, any paragraph of it", () => {
+  const mt = { ...ct, section: "mend" as const, errors: [{ p: 2, kind: "literal" as const, note: "word for word" }] }, two = { 2: good[1].replace("غادر", "ترك"), 3: "الورد أحمر،\nوالبنفسج أزرق." };
+  assert.match(checkMend(mt, { ar: two }).reason!, /was not marked/);
+  assert.equal(checkMend({ ...mt, rewrite: true }, { ar: two }).verdict, "ACCEPTED");
+});
+test("two lines of verse may become one", () => {
+  const v = { ...task, paras: ["One is red,\nTwo is blue,\nThree is gold,\nFour is you."], kinds: "v", terms: [] };
+  assert.equal(checkTranslate(v, { ar: ["الأول أحمر والثاني أزرق،\nوالثالث ذهب والرابع أنت."] }).verdict, "ACCEPTED");
+  assert.match(checkTranslate(v, { ar: ["الأول أحمر والثاني أزرق والثالث ذهب والرابع أنت."] }).reason!, /a line for each two/);
 });

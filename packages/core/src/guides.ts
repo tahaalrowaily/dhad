@@ -32,7 +32,7 @@ export const GUIDES: Record<string, Guide> = {
     hard: [
       "A present verb after لم، لمّا، لام الأمر، لا الناهية is مجزوم; after أن، لن، كي، إذن منصوب; with neither, مرفوع, unless it ends in نون النسوة or نون التوكيد (مبني). A noun after a حرف جر is مخفوض. There is no exception.",
       "A past verb and an imperative are always مبني. A pronoun, a demonstrative, a relative noun are مبني, with \"place\".",
-      "Every attached pronoun is a part of its own, and in a past verb or an imperative so is the و of «قَالُوا» (قَالُ + وا), the ت of «قُلْتُ» (قُلْ + تُ), the نا of «قُلْنَا», the ن of «قُلْنَ», the ألف of «قَالَا»: it is the فاعل (or نائب فاعل, or اسم كان). Only the five present verbs stay whole, because their ن is their sign: «يَعْمَلُونَ» is one part, فعل مضارع, رفع, sign نون; «لَمْ يَعْمَلُوا» one part, جزم, sign حذف النون. An object after them is cut off as ever («يَعْلَمُونَ» + «هُ»).",
+      "Every attached pronoun is a part of its own, and in a past verb or an imperative so is the و of «قَالُوا» (قَالُ + وا), the ت of «قُلْتُ» (قُلْ + تُ), the نا of «قُلْنَا», the ن of «قُلْنَ» (قُلْ + نَ), the ألف of «قَالَا»: it is the فاعل (or نائب فاعل, or اسم كان). Only the five present verbs stay whole, because their ن is their sign: «يَعْمَلُونَ» is one part, فعل مضارع, رفع, sign نون; «لَمْ يَعْمَلُوا» one part, جزم, sign حذف النون. An object after them is cut off as ever («يَعْلَمُونَ» + «هُ»).",
       "Cut at the letters of the word: the parts, joined, are the word, and each letter stays in the part it belongs to («لَكُمْ» = لَ + كُمْ, never لَكُ + مْ; «قُلْنَا» = قُلْ + نَا; «نَجِّنِي» = نَجِّ + نِي). Only a doubled ن is cut «إِنَّ» + «ا», «مِنَّ» + «ا», «كُنَّ» + «ا»; «عَلَيَّ», «إِلَيَّ», «فِيَّ» stay whole, as حرف جر.",
     ],
     same: [
@@ -41,6 +41,8 @@ export const GUIDES: Record<string, Guide> = {
       "و or ف: حرف عطف when it joins a word to a word, or a verb or sentence to one it continues (same speaker, same matter, one act after another); حرف استئناف when the sentence before is complete and a new matter begins, as at the head of most verses of the Quran that open a new subject; حرف حال when «وهو في حال أن…» can stand in its place. When you cannot choose between عطف and استئناف, it is عطف.",
       "An object is مفعول به. مفعول أول and مفعول ثان are only for a verb that takes two objects (ظنّ، جعل، أعطى، كسا، آتى، علّم…) when both are there.",
       "«أُولَٰئِكَ هُمُ ٱلْمُفْلِحُونَ»: the pronoun between two nouns is a مبتدأ of its own, and what follows is its خبر; only when what follows is منصوب («كَانُوا هُمُ ٱلظَّالِمِينَ») is it توكيد. «مَن» and «ما» of a condition are مبتدأ, or مفعول به when the verb after them acts on them, with the verb's جزم.",
+      "A particle has its role and nothing else: no case, no sign, no \"of\". Pause signs and ۞ are not words: leave them out. The تْ of the feminine stays inside its verb («قَالَتْ» one part). A vowel put there only to meet the next word («قُلِ ٱللَّهُ») is not the sign: the sign is سكون.",
+      "\"of\" also for these: حال has the verb it happens with, مستثنى has إلا, خبر إن has إنّ. مفعول مطلق whose verb is not said («سُبْحَانَ ٱللَّهِ») has none.",
       "Sentence before word: a predicate that is a sentence or a phrase has no word of its own; do not give its first word the role خبر.",
     ],
     judge: [
@@ -61,6 +63,7 @@ export const GUIDES: Record<string, Guide> = {
       "metaphor: the shortest run that shows it: the borrowed word and the word that proves it is borrowed, usually two to four words («أنشبت أظفارها»).",
       "metonymy: the expression itself, not the sentence around it.",
       "A pair: the two words alone, each once, the two that stand nearest each other.",
+      "A mark that runs from the first half of a line into the second is copied with the «…» that stands between them, as the task's text has it.",
       "contrast (مقابلة): two or more things answered in order by their opposites: mark the whole of it, and do not mark its words again as antithesis.",
       "Go line by line, and ask of every line the six questions in this order: simile? metaphor? metonymy? antithesis? contrast? wordplay? Mark every clear one, not the best few. Name the lines where you found nothing in \"none\": [3, 7]: a line without a mark that is not there is refused.",
       "An image carried through a line is one metaphor for each borrowed word that stands alone («دجا ظلامي», «وكوكبي داج»), not one for the whole line.",
@@ -113,7 +116,7 @@ export const GUIDES: Record<string, Guide> = {
   dictionary: {
     hard: ["The pieces, joined, are the entry: every letter, in order."],
     same: [
-      "headword: the word explained, together with the words it is said of, up to its form or its meaning: «حمز اللبن», «هجم على الشيء», «ورجل حامز الفؤاد». The root at the top («ه ج م») is a headword too.",
+      "headword: the word explained, together with the words it is said of, up to its form or its meaning: «حمز اللبن», «هجم على الشيء», «ورجل حامز الفؤاد»; the و before it goes with it. The root at the top («ه ج م») is a headword too.",
       "sense: the meaning, as one piece, to where the next thing begins. «قبضه وضمه» is one sense; «وقيل» or a new use opens another.",
       "authority: who says it with his verb («قال الأصمعي :», «وفي التهذيب :», «عن أبي حنيفة», «قيل :»), always a piece of its own, before or after what he says.",
       "form: plural, pattern, vowelling, gender, verb forms («والجمع آباد», «بالضم», «مثال السكر»). example: words used to show the meaning. A verse is one piece with both its halves.",
@@ -125,9 +128,9 @@ export const GUIDES: Record<string, Guide> = {
   proverb: {
     hard: ["The pieces, joined, are the entry. The first is the proverb, whole. What anyone says is never left inside gloss: a person's name with his verb is authority."],
     same: [
-      "meaning: what the proverb says as a whole, or what it is said for («يضرب…», «معناه…», «يريد أنكم…», «أي من استرعى الذئب فقد وضع الأمانة في غير موضعها»), to the end of that sentence. Another meaning is another piece.",
+      "meaning: what the proverb says as a whole, or what it is said for («يضرب…», «معناه…», «يريد أنكم…», «أي من استرعى الذئب فقد وضع الأمانة في غير موضعها»), to the end of that sentence. Another meaning is another piece. An explanation of the whole proverb is meaning even without «يضرب».",
       "gloss: the explanation of one word («الفليقة الداهية», «يقال أهلكه وذهب به») or its grammar; glosses of the same word that follow one another are one piece. story: what happened, from its first sentence to its last, in one piece; a verse spoken in it is a verse piece, and the story goes on after it.",
-      "authority: every «قال فلان», «وقالوا», «وقيل», «أخبرنا… قالوا», «وقلت في معنى المثل», up to the first word of what is said. text: how the entry is tied to another («وهو في معنى المثل الأول», «وهذا خلاف الأول»).",
+      "authority: every «قال فلان», «وقالوا», «وقيل», «أخبرنا… قالوا», «وقلت في معنى المثل», up to the first word of what is said. A saying of someone told inside the story stays in the story. text: how the entry is tied to another («وهو في معنى المثل الأول», «وهذا خلاف الأول»).",
       "said_by: only the name after «أول من قاله» or «المثل لـ»; the words before the name are authority.",
       "A verse is one piece with both its halves; two verses that follow one another are two pieces.",
       "و and ف stay at the head of the piece they open.",

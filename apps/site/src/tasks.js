@@ -12,7 +12,7 @@ export function taskName(C, id, root) {
   if (TR[k]) { const n = n0(it, /^p0*(\d+)/); return [n ? `${TR[k]} مقطع من كتاب` : `${TR[k]} كتاب يُترجم`, `/translations/${b}${n ? "/" + n : ""}`]; }
   if (b === "quran") {
     const s = n0(it, /^s0*(\d+)/), a = n0(it, /a0*(\d+)/) || n0(p[3], /^v?0*(\d+)/), name = C.suras[s - 1]?.[0];
-    return name ? [`${k === "books" ? "كتب الإعراب في" : w} سورة ${name}${a ? "، الآية " + num(a) : ""}`, `/quran/${s}${a ? "/" + a : ""}`] : [w + " القرآن الكريم", "/quran"];
+    return name ? [`${k === "books" ? "كتب الإعراب في" : w} سورة ${name}${a ? "، الآية\u00a0" + num(a) : ""}`, `/quran/${s}${a ? "/" + a : ""}`] : [w + " القرآن الكريم", "/quran"];
   }
   if (b === "hadith") { const c = p[2], n = p[3] ?? ""; return [`${w} الحديث ${num(n.split("-")[0])} في ${COL[c] ?? "كتب الحديث"}`, `/hadith/${c}/${n}`]; }
   if (k === "bio" || k === "across" || (k === "wd" && b === "taqrib")) { const n = Number(p[2] ?? p[1]); return ["ترجمة راوٍ في تقريب التهذيب", n ? "/narrators/" + n : "/narrators"]; }

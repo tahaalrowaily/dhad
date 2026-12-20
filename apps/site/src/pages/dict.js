@@ -1,10 +1,10 @@
 // A dictionary, one entry of it, and a word in all of them from the oldest to the newest.
-import { HOST, N, beside, count, crumbs, esc, factsBox, latin, more, num, pairs, part, seg } from "../kit.js";
+import { HOST, N, bare, beside, count, crumbs, esc, factsBox, latin, more, num, pairs, part, seg } from "../kit.js";
 import { COL, died, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeSheet, useBtn } from "../parts.js";
 import { api, enc, maybe, often } from "../data.js";
 import { linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
-import { entryText, refHref, refName, wordForm } from "./library.js";
+import { entryText, fromWord, refHref, refName, wordForm } from "./library.js";
 import { workPage } from "./work.js";
 
 const LN = { ء: "الهمزة", ا: "الألف", ب: "الباء", ت: "التاء", ث: "الثاء", ج: "الجيم", ح: "الحاء", خ: "الخاء", د: "الدال", ذ: "الذال", ر: "الراء", ز: "الزاي", س: "السين", ش: "الشين", ص: "الصاد", ض: "الضاد", ط: "الطاء", ظ: "الظاء", ع: "العين", غ: "الغين", ف: "الفاء", ق: "القاف", ك: "الكاف", ل: "اللام", م: "الميم", ن: "النون", ه: "الهاء", و: "الواو", ي: "الياء" };
@@ -83,7 +83,9 @@ export function wordAsk(c) { const w = asked(c.q.w); return go(c, w ? "/word/" +
 export async function word(c, raw) {
   const { env, C, q } = c, s = asked(raw); if (!s) return null; if (s !== raw) return go(c, "/word/" + encodeURIComponent(s), 301);
   const d = await api(env, "/api/lookup?word=" + encodeURIComponent(s)), at = "/word/" + encodeURIComponent(s), back = readCrumbs("dict");
-  const E = (d?.entries ?? []).map((x) => { const m = /^dict\/([^/]+)\/(.+)$/.exec(x.id), w = m && C.byId.get(m[1]); return w ? { ...x, w, e: m[2], t: entryText(x.text).replace(/^\] | \[$/g, "") } : null; }).filter(Boolean).sort((a, b) => a.w.died - b.w.died || a.e.localeCompare(b.e));
+  const E = (d?.entries ?? []).map((x) => { const m = /^dict\/([^/]+)\/(.+)$/.exec(x.id), w = m && C.byId.get(m[1]); return w ? { ...x, w, e: m[2], t: fromWord(entryText(x.text).replace(/^\] | \[$/g, "")) } : null; }).filter(Boolean).sort((a, b) => a.w.died - b.w.died || a.e.localeCompare(b.e))
+    // a dictionary may hold the end of the entry before under the same root: where another of its entries names the word, that one stays
+    .filter((x, i, L) => { const has = (y) => bare(y.t.slice(0, 200)).replace(/ /g, "").includes(bare(s)), twin = L.filter((y) => y.w === x.w); return twin.length < 2 || has(x) || !twin.some(has); });
   if (!E.length) return { view: "kind", path: at, status: 404, robots: "noindex", title: `«${s}» في المعاجم`, body: `<div class="pg-k">${crumbs([...back, [esc(s)]])}<header><h1>${esc(s)}</h1><p>لم نجدها في المعاجم. جرّب أصلها، أو كلمة قريبة منها.</p></header>${wordForm(s)}</div>` };
   const tally = {}; for (const x of E) tally[x.root] = (tally[x.root] ?? 0) + 1;
   const root = rootName(Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0]), ids = E.slice(0, 8).map((x) => `dict/${x.w.id}/${x.e}`), linksFor = async (k) => (await Promise.all(ids.map((i) => linksOf(env, k, i)))).flat();

@@ -3,7 +3,7 @@ import { I, N, SCAN1, cut, count, esc, more } from "../kit.js";
 import { KINDS, cover } from "../works.js";
 import { OPEN, WK, field, giveBtn } from "../parts.js";
 import { often, waiting } from "../data.js";
-import { goalKey, goalList } from "../goals.js";
+import { goalList } from "../goals.js";
 import { latest, people, peopleBand, totals } from "../people.js";
 import { ACTS, AZM } from "../famous.js";
 import { sign } from "../signs.js";
@@ -37,7 +37,7 @@ export { siteView };
 
 /** The eight doors of the library, each with a line of its own kind. */
 export function doors(C, shelfTotal) {
-  const n = (k) => C.W.filter((w) => w.kind === k).length, sum = (k) => C.W.filter((w) => w.kind === k && (w.lead === w.i || k === "proverbs")).reduce((a, w) => a + w.size, 0);
+  const n = (k) => C.W.filter((w) => w.kind === k).length, sum = (k) => C.W.filter((w) => w.kind === k).reduce((a, w) => a + w.size, 0);
   const D = {
     quran: ["١١٤ سورة", `<span class="q">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</span>`], hadith: [count(sum("hadith"), "رواية", "روايتان", "روايات", "رواية"), `<span class="v">${ACTS.matn}</span>`],
     diwan: [count(n("diwan"), "ديوان", "ديوانان", "دواوين", "ديواناً"), `<span class="v two"><span>الخيل والليل والبيداء تعرفني</span><span>والسيف والرمح والقرطاس والقلم</span></span>`],
@@ -53,9 +53,9 @@ export function doors(C, shelfTotal) {
 export async function home({ env, C }) {
   const [shelf, P, t, last, T, { open }] = await Promise.all([often(env, "/api/shelf"), people(env, 5), totals(env), latest(env, C, 3), often(env, "/api/targets"), waiting(env)]);
   const goals = T?.targets ?? [], past = T?.finished ?? [], left = Object.values(open).reduce((a, n) => a + n, 0);
-  const body = `<section class="ln-h">${SAYS}<p class="ms-a">${ASKS}</p><div class="ln-a">${giveBtn()}</div><div class="ln-q">${field("qh", { ph: "أو ابحث عن بيت أو كتاب أو مؤلف" })}</div></section>
+  const body = `<section class="ln-h">${SAYS}<p class="ms-a">${ASKS}</p><div class="ln-a">${giveBtn()}</div><p class="ln-c">مع Claude Code أو Codex على حاسوبك</p><div class="ln-q">${field("qh", { ph: "أو ابحث عن بيت أو كتاب أو مؤلف" })}</div></section>
 ${demo()}
-${goals.length ? `<section class="ln-t"><header><h2>أهداف نبلغها معاً</h2>${goalKey()}</header>${goalList(goals)}<div class="ln-tm">${past.length ? more("/give#goals", "أهداف بلغناها، " + N(past.length)) : ""}${more("/give", "كل المهام الباقية، " + N(left))}</div></section>` : ""}
+${goals.length ? `<section class="ln-t"><header><h2>أهداف نبلغها معاً</h2></header>${goalList(goals)}<div class="ln-tm">${past.length ? more("/give#goals", "أهداف بلغناها، " + N(past.length)) : ""}${more("/give", "كل المهام الباقية، " + N(left))}</div></section>` : ""}
 ${P.top.length ? peopleBand(P.top, t.ok, last) : ""}
 <section class="ln-b"><h2>اقرأ من تراث العربية</h2>${doors(C, shelf?.total)}</section>
 <section class="ln-u"><div><h2>استخدم النصوص في مشروعك</h2><p>في موقعك أو تطبيقك أو بحثك، بلا مقابل ولا تسجيل.</p><a class="btn" href="/use">كيف أستخدمها؟</a></div>${siteView()}</section>

@@ -1134,3 +1134,15 @@ test("one collection's poems are the same whether the list of collections is rea
   assert.deepEqual(ready.poems, fresh.poems);
   assert.equal(ready.collection, id);
 });
+
+test("one book is listed from its own tasks, and not those of a book whose name begins the same", async () => {
+  const add = (id: string, part: number) => db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'citation', ?, 10, 'test')").run(id, JSON.stringify({ id, section: "citation", book: { title: id.split("/")[1], author: "م", part, parts: 2, words: 5 }, found: [] }));
+  add("citation/0002One.Book.X/part001", 1); add("citation/0002One.Book.X/part002", 2); add("citation/0002One.Book.X1/part001", 1);
+  const one = await (await call("/api/books?book=" + encodeURIComponent("citation/0002One.Book.X"))).json() as any;
+  assert.deepEqual(one.books.map((b: any) => [b.id, b.parts.length, b.words]), [["citation/0002One.Book.X", 2, 10]]);
+  const plan = (db.prepare("EXPLAIN QUERY PLAN SELECT t.id FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'citation' ORDER BY t.id").all("a", "b") as any[]).map((r) => r.detail).join();
+  assert.match(plan, /SEARCH t .*id>\? AND id<\?/);
+  db.exec("DELETE FROM snapshots WHERE key = 'books-summary'");
+  const all = await (await call("/api/books?summary")).json() as any;
+  assert.equal(all.books.find((b: any) => b.id === "citation/0002One.Book.X").parts, 2);
+});

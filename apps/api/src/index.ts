@@ -2658,8 +2658,8 @@ async function listBooks(env: Env, book: string | null = null, summary = false) 
   const rows = await env.DB.prepare(
     `SELECT t.id, t.status, json_extract(t.payload, '$.book') AS book, COALESCE(json_extract(t.payload, '$._n.found'), json_array_length(t.payload, '$.found')) AS baseline,
             (SELECT COUNT(DISTINCT s.owner) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS agents
-     FROM tasks t WHERE t.section = 'citation' AND (?1 IS NULL OR (t.id >= ?1 AND t.id < ?1 || char(127))) ORDER BY t.id`,
-  ).bind(book ? book + "/" : null).all<any>();
+     FROM tasks t WHERE ${book ? "t.id >= ? AND t.id < ? AND +t.section = 'citation'" : "t.section = 'citation'"} ORDER BY t.id`,
+  ).bind(...(book ? [book + "/", book + "0"] : [])).all<any>(); // one book: only its own range of ids is read («0» comes right after «/»)
   const books = new Map<string, any>();
   for (const r of rows.results) {
     const id = r.id.replace(/\/part\d+$/, ""), b = JSON.parse(r.book ?? "{}");

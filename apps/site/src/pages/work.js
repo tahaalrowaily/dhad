@@ -10,7 +10,7 @@ export const cutName = (t, n = 30) => esc(t.length > n ? t.slice(0, n - 2).repla
 export function cells(size, unit, states) {
   const per = Math.ceil(size / 240), c = Math.ceil(size / per), u = UNIT[unit], n = [0, 0, 0]; for (const s of states) n[s]++;
   const at = (i) => { const part = states.slice(i * per, (i + 1) * per); return part.every((s) => s === 2) ? 2 : part.some((s) => s > 0) ? 1 : 0; };
-  return `<figure class="cel"><div aria-hidden="true">${Array.from({ length: c }, (_, i) => `<i class="s${at(i)}"></i>`).join("")}</div><figcaption>${n[2] ? `<span>${dot(2)}${count(n[2], ...u)} ${n[2] === size ? "مفتوحة كلها" : "مفتوحة للجميع"}</span>` : ""}${n[1] ? `<span>${dot(1)}${count(n[1], ...u)} كُتبت مرة وتنتظر التحقق</span>` : ""}${n[0] ? `<span>${dot(0)}${count(n[0], ...u)} تنتظر متطوّعاً</span>` : ""}${per > 1 ? `<span>كل مربع ${count(per, ...u)}</span>` : ""}</figcaption></figure>`;
+  return `<figure class="cel"><div aria-hidden="true">${Array.from({ length: c }, (_, i) => `<i class="s${at(i)}"></i>`).join("")}</div><figcaption>${n[2] ? `<span>${dot(2)}${count(n[2], ...u)} ${n[2] === size ? "موثوقة كلها" : "موثوقة"}</span>` : ""}${n[1] ? `<span>${dot(1)}${count(n[1], ...u)} كُتبت مرة وتنتظر التحقق</span>` : ""}${n[0] ? `<span>${dot(0)}${count(n[0], ...u)} تنتظر متطوّعاً</span>` : ""}${per > 1 ? `<span>كل مربع ${count(per, ...u)}</span>` : ""}</figcaption></figure>`;
 }
 /** A year of the hijra as the Christian year it began in. */
 export const ce = (h) => String(Math.floor(h * 0.970229 + 621.5643)).padStart(4, "0");
@@ -20,7 +20,7 @@ export function workPage(C, w, o = {}) {
   const k = kindKey(w), same = sameAuthor(C, w), s = o.state ?? stateOf(w), K = KINDS.find((x) => x[0] === k), by = byLine(w), title = w.author && !w.title.includes(first(w.author)) ? `${w.title}، ${first(w.author)}` : w.title;
   return { view: "work", path: href(w), title, og: "book", ttl: 3600, ld: bookLd(w), trail: [["ضاد", "/"], ["اقرأ", "/library"], [K[1], K[2]], [w.title]],
     desc: `${w.title}${w.author ? "، " + first(w.author) : ""}${w.died > 1 ? ` (ت ${num(w.died)} هـ)` : ""}: ${isText(w) ? `النص الكامل، ${sizeOf(w)}، للقراءة والاستخدام بلا مقابل.` : `كتاب مصوَّر${w.printed ? ` طُبع سنة ${num(w.printed)}` : ""}، ${sizeOf(w)}.`}`,
-    body: `<div class="pg-w s${s}">${crumbs([...readCrumbs(k), [cutName(w.title)]])}<header>${cover(w)}<div>${badge(s)}<h1>${esc(w.title)}</h1>${by ? `<p class="by-l">${esc(by)}${died(w) ? "، " + died(w) : ""}</p>` : ""}${o.act ? `<div class="acts">${o.act}</div>` : ""}</div></header>
+    body: `<div class="pg-w s${s}">${crumbs([...readCrumbs(k), [cutName(w.title)]])}<header>${cover(w)}<div>${badge(s, o.state === 2 ? "موثوق" : undefined)}<h1>${esc(w.title)}</h1>${by ? `<p class="by-l">${esc(by)}${died(w) ? "، " + died(w) : ""}</p>` : ""}${o.act ? `<div class="acts">${o.act}</div>` : ""}</div></header>
 ${o.cells ? `<section class="w-c"><h2>${o.cellsTitle ?? "ما كُتب منه وما بقي"}</h2>${o.cells}</section>` : ""}${o.list ?? ""}
 <div class="w-2"><section><h2>عن الكتاب</h2>${factsBox([...workFacts(C, w), ...(o.facts ?? [])])}${copyList(C, w)}</section>${o.side ?? ""}</div>
 ${same.length ? `<section><h2>للمؤلف نفسه</h2><div class="bls">${same.slice(0, 4).map(bookLine).join("")}</div>${same.length > 4 ? more(authorHref(w.author), `كل أعماله، ${N(C.W.filter((x) => x.author === w.author).length)}`) : ""}</section>` : ""}</div>` };

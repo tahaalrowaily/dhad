@@ -35,7 +35,7 @@ export const I = {
 };
 export const dot = (s) => `<i class="dot s${s}" aria-hidden="true"></i>`;
 /** 0 waits, 1 read by one AI, 2 open to everyone. */
-export const ST = ["ينتظر متطوّعاً", "كُتب، وينتظر التحقق", "مفتوح للجميع"];
+export const ST = ["ينتظر متطوّعاً", "كُتب، وينتظر التحقق", "جاهز للقراءة"];
 export const badge = (s, t = ST[s]) => `<span class="bdg s${s}">${dot(s)}${t}</span>`;
 
 /** Names and their meanings, two columns. */

@@ -32,7 +32,7 @@ export async function library({ env, C, q }) {
   const opts = (f) => Object.entries(n[f]).sort((a, b) => (f === "c" ? a[0] - b[0] : b[1] - a[1])), flt = ["k", "h", "c"].filter((f) => sel[f]), on = ["q", "a", "k", "h", "c"].filter((f) => sel[f]);
   const facets = ["k", "h", "c"].map((f) => `<details class="fc"${f !== "c" || sel.c ? " open" : ""}><summary>${ASK[f]}<i></i></summary><ul>${opts(f).map(([v, c]) => `<li><a href="${esc(here({ [f]: sel[f] === v ? "" : v }))}"${sel[f] === v ? ' aria-current="true"' : ""}><span>${LABEL[f](v)}</span><u>${N(c)}</u></a></li>`).join("")}</ul></details>`).join("");
   const selectOf = (f) => `<label class="sl${sel[f] ? " set" : ""}"><span class="vh">${ASK[f]}</span><select name="${f}" data-f="${f}"><option value="">${ASK[f]}</option>${opts(f).map(([v, c]) => `<option value="${v}"${sel[f] === v ? " selected" : ""}>${LABEL[f](v)} (${N(c)})</option>`).join("")}</select></label>`;
-  const states = [["", "الكل", st[0] + st[1] + st[2]], ["open", "مفتوح للجميع", st[2]], ["wait", "ينتظر متطوّعاً", st[0] + st[1]]].filter((x) => !x[0] || x[2] || sel.w === x[0]);
+  const states = [["", "الكل", st[0] + st[1] + st[2]], ["open", "جاهز للقراءة", st[2]], ["wait", "ينتظر متطوّعاً", st[0] + st[1]]].filter((x) => !x[0] || x[2] || sel.w === x[0]);
   const title = sel.a ? "كتب " + first(sel.a) : sel.q ? `«${sel.q}» في الكتب` : flt.length ? flt.map((f) => LABEL[f](sel[f])).join("، ") : "كل الكتب";
   // A page of the list is worth finding when it answers one question: an author, a science, a kind, a century.
   const robots = sel.q || sel.w || sel.s || on.length > 1 || p > 1 ? "noindex,follow" : "";

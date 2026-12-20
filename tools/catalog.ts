@@ -128,7 +128,7 @@ export function corrected(out: Work[], root = "."): Work[] {
   for (const w of out) {
     if (w.kind === "quran") continue;
     if (w.kind === "scan") { // its library's own spelling («الجاحظ، عمرو بن بحر»): the name the author has here
-      const as = fix.scans[`${w.author}|${w.died}`] ?? fix.scans[w.author];
+      const as = fix.scans[`#${w.id}`] ?? fix.scans[`${w.author}|${w.died}`] ?? fix.scans[w.author];
       if (typeof as === "string") w.author = as; else if (as) Object.assign(w, as);
       continue;
     }

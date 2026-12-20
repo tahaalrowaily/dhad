@@ -11,6 +11,7 @@
 import { matchKey, stripMarks } from "./normalize.ts";
 import { words } from "./baseline.ts";
 import { carriesRoot } from "./dictionary.ts";
+import { statedBabs } from "./morph.ts";
 
 export const SAJ_CHECKER_VERSION = "saj-0.1.0";
 export const GLOSS_CHECKER_VERSION = "gloss-0.1.1";
@@ -85,6 +86,29 @@ export function checkGlossSubmission(task: GlossTask, sub: GlossSubmission, entr
     out.push({ key, word, root: g.root, entry: g.entry });
   }
   return { verdict: "ACCEPTED" as const, checker: GLOSS_CHECKER_VERSION, output: { glosses: out } };
+}
+
+/** A long text as numbered lines of a few words, so that a word in it has a short address (line, word). The lines are
+ *  the same each time they are made: 25 words each, in the text's own writing. */
+const LINE = 25;
+const wordSpans = (text: string) => [...text.matchAll(/\S+/g)].filter((m) => /[ء-يٱ]/.test(m[0])).map((m) => ({ start: m.index!, end: m.index! + m[0].length }));
+export function proseLines(text: string): { n: number; sadr: string; ajuz: string }[] {
+  const w = wordSpans(text), out: { n: number; sadr: string; ajuz: string }[] = [];
+  for (let i = 0; i < w.length; i += LINE) out.push({ n: i / LINE + 1, sadr: text.slice(w[i].start, w[Math.min(i + LINE, w.length) - 1].end).replace(/\s+/g, " "), ajuz: "" });
+  return out;
+}
+/** Where word i of line n stands in the text. */
+export function prosePlace(text: string, at: { n: number; i: number }[]): ({ start: number; end: number } | null)[] {
+  const w = wordSpans(text); return at.map((a) => w[(a.n - 1) * LINE + a.i] ?? null);
+}
+/** What a task leaves out of its stored row because it follows from its text: the lines of a text whose hard words are
+ *  explained, the words of a narration whose roots are given, and the verb classes an entry names. */
+export function withWords(task: any): any {
+  if (typeof task?.text !== "string") return task;
+  if (task.section === "gloss" && !task.lines) task.lines = task.hadith ? [{ n: 1, sadr: task.text, ajuz: "" }] : proseLines(task.text);
+  if (task.section === "lemma" && !task.words) task.words = task.text.replace(/[﴿﴾]/g, " ").split(/\s+/).filter((w: string) => /[ء-يٱ]/.test(w));
+  if (task.section === "morph" && !task.states_bab) task.states_bab = statedBabs(task.text);
+  return task;
 }
 
 /** The rhymed-prose task for a prose book part (the citation map's parts). */

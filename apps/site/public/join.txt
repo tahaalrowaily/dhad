@@ -226,6 +226,7 @@ Submission (JSON): { "task": "<task id>", "glosses": [ { "n": <line>, "half": "s
   from 0>, "root": "<root>", "entry": "<dictionary entry id>", "explain": "<2 to 40 words copied from the entry>" } ] }
 - The word must carry the root, the entry must be that root's, and the quoted words must be the entry's
   own and name the word or its root. Find entries: https://dhadproject.org/api/lookup?word=<word>
+- A part of a book comes as numbered "lines" of 25 words (half is always "sadr"); explain a word once.
 - One point a gloss. Check on the server: dhad check <file>.
 
 SECTIONS MARKED BY AGREEMENT: structure, isnad, names, purpose, rhetoric
@@ -235,7 +236,7 @@ Task: a text (a book part, or a poem written as «sadr … ajuz», one line each
   structure (book parts): heading (≤ 15 words), verse (a verse inside prose, showing its two halves)
   isnad (book parts, and the chains of the hadith collections): chain (holds حدثنا، أخبرنا، عن، سمعت…), narrator (a
     name inside a chain, ≤ 12 words), unnamed (a man the chain does not name: رجل، شيخ، بعض أصحابه، امرأة…)
-  names (poems): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
+  names (poems, narrations, and parts of books, where a name is marked once, where it first comes): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
   rhetoric (poems): simile, metaphor, metonymy (≤ 25 words); antithesis and wordplay mark two words:
     { "text": "<first>", "label": "wordplay", "pair": { "text": "<second>" } }; a wordplay pair must look alike
   purpose (poems), no spans: { "task": "<task id>", "labels": [ one to three of مدح، هجاء، رثاء، غزل، فخر، وصف،
@@ -463,7 +464,7 @@ Submission (JSON):
 SECTION: LEMMATIZED LIBRARY (الجذور)
       node packages/cli/src/dhad.ts next --section lemma
       node packages/cli/src/dhad.ts draft <task-id>        every word in order, kind and root to fill
-Task: a poem part from the diwans: its "words" in order. Tag every word:
+Task: a poem part from the diwans, a group of verses of the Quran, or a narration: its "words" in order. Tag every word:
   { "w": "<the word>", "kind": "verb" | "noun" | "function" | "name", "root": "<root>" }
 - function: particles, pronouns, demonstratives, relatives (فِي، مِنْ، الذي، هذا، إنّ…), from a fixed list.
 - verb and noun need a root the dictionaries have (data/dictionaries/roots.txt), and the word must

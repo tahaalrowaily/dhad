@@ -17,7 +17,7 @@ import { chainCollection, nameInEntry, inCollection, kinOf, kinFits, isUnnamed, 
 
 // 0.2.0: chains of the hadith collections: the whole name part of a Taqrib entry, the book code, father and
 // grandfather, nothing left out of a chain, unnamed men (packages/core/src/isnad.ts).
-export const MARKUP_CHECKER_VERSION = "markup-0.2.0";
+export const MARKUP_CHECKER_VERSION = "markup-0.3.0";
 
 export interface MarkupSchema { labels: Record<string, string>; on: "part" | "poem"; maxWords: number; whole?: string[]; pairs?: string[] }
 export const MARKUP: Record<string, MarkupSchema> = {
@@ -80,7 +80,9 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
   }
   const ms = sub.marks ?? [];
   if (!Array.isArray(ms) || !ms.length) return no("Send { task, marks: [{ text, label }] } with at least one mark.");
-  if (ms.length > 150) return no("At most 150 marks.");
+  // A part of a book holds many more names than a poem, and the same ones again and again: each is marked once there.
+  const once = section === "names" && /\/part\d+$/.test(task.id), most = once ? 400 : 150, named = new Set<string>();
+  if (ms.length > most) return no(`At most ${most} marks.`);
   const inText = (s: Span | undefined) => !!s && Number.isInteger(s.start) && Number.isInteger(s.end) && s.start >= 0 && s.end > s.start && s.end <= task.text.length;
   const out: any[] = [];
   for (const [i, m] of ms.entries()) {
@@ -90,6 +92,7 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
     const span = task.text.slice(m.start, m.end), n = words(span).length;
     if (!n) return no(`${at}: the span holds no Arabic words`);
     if (n > sc.maxWords) return no(`${at}: at most ${sc.maxWords} words`);
+    if (once) { const k = `${m.label}:${matchKey(span)}`; if (named.has(k)) return no(`${at}: «${span}» is marked already; in a book, mark a name once, where it first comes`); named.add(k); }
     if (section === "structure" && m.label === "verse" && !/\.\.\.|…|%~%|%/.test(span)) return no(`${at}: a verse inside prose shows its two halves (… or %)`);
     if (section === "structure" && m.label === "heading" && n > 15) return no(`${at}: a heading has at most 15 words`);
     if (section === "said") {

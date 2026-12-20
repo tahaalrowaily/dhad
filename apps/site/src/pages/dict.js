@@ -1,9 +1,9 @@
 // A dictionary, one entry of it, and a word in all of them from the oldest to the newest.
 import { HOST, N, beside, count, crumbs, esc, factsBox, latin, more, num, pairs, part, seg } from "../kit.js";
-import { died, first, href } from "../works.js";
+import { COL, died, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeSheet, useBtn } from "../parts.js";
 import { api, enc, maybe, often } from "../data.js";
-import { linksOf, printsFor, printsPart, quotes, rootName, sheetOr, whyOf, workers } from "../texts.js";
+import { linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
 import { entryText, refHref, refName, wordForm } from "./library.js";
 import { workPage } from "./work.js";
 
@@ -61,13 +61,13 @@ export async function entry(c, w, e) {
   const { env, C, q } = c, id = `dict/${w.id}/${e}`, d = await api(env, "/api/entry/" + enc(id)); if (!d?.text) return null;
   const at = `${href(w)}/${e}`, root = rootName(d.root), clean = entryText(d.text).replace(/^\] | \[$/g, ""), cite = `${first(w.author)}، ${w.title}، مادة (${root})`, back = [...readCrumbs("dict"), [esc(w.title), href(w)]], pt = d.part ? `، الجزء ${num(d.part)}` : "";
   if (q.use) return sheetOr(c, takeSheet({ path: at, rows: [esc(clean.slice(0, 1200))], by: esc(w.title), text: `${clean}\n${cite}. ضاد، dhadproject.org`, data: { root, text: clean.slice(0, 4000), dictionary: w.title, author: first(w.author), url: HOST + at } }), { path: at, title: `استخدم مادة ${root}`, crumbs: [...back, [root, at]] });
-  const [P, sense] = await Promise.all([printsFor(env, "entry", w.id, id), linksOf(env, "sense", id)]), s0 = d.splits?.[0], side = (x) => (x ? [`${href(w)}/${eid(x.id)}`, esc(rootName(x.root))] : null);
+  const [P, sense, differ] = await Promise.all([printsFor(env, "entry", w.id, id), linksOf(env, "sense", id), linksOf(env, "difev", String(id).replace(/^dict\//, ""))]), s0 = d.splits?.[0], side = (x) => (x ? [`${href(w)}/${eid(x.id)}`, esc(rootName(x.root))] : null);
   return {
     view: "read", path: at, title: `معنى ${root} في ${w.title}${pt}`, ttl: 24 * 3600, trail: [["ضاد", "/"], ["المعاجم", "/dictionaries"], [w.title, href(w)], [root]], desc: `مادة «${root}» في ${w.title}، ${first(w.author)}: ${clean.slice(0, 240)}`,
     ld: { "@context": "https://schema.org", "@type": "DefinedTerm", name: root, description: clean.slice(0, 1500), inLanguage: "ar", url: HOST + at, inDefinedTermSet: { "@type": "DefinedTermSet", name: w.title, url: HOST + href(w) } },
     body: reading({
       type: "dict", crumbs: crumbs([...back, [root + pt]]), title: root, sub: `<a class="lk" href="${href(w)}">${esc(w.title)}</a>، ${esc(first(w.author))}${died(w) ? "، " + died(w) : ""}`, state: 2, why: whyOf(P), act: useBtn(at + "?use=1"),
-      rd: `<div class="dc ibk">${(d.parts ?? []).length > 1 ? `<nav class="nmb" aria-label="أجزاء المادة">${d.parts.map((p) => `<a href="${href(w)}/${eid(p.id)}"${p.id === id ? ' aria-current="page"' : ""}>${num(p.part)}</a>`).join("")}</nav>` : ""}<div class="ent">${s0 ? splitHtml(C, s0.segments) : entryHtml(d.text)}</div>${more("/word/" + encodeURIComponent(root), `«${root}» في كل المعاجم`)}${evidence(C, d.evidence)}${quotes(C, sense, "المعنى نفسه في معاجم أخرى")}${printsPart(P)}</div>`,
+      rd: `<div class="dc ibk">${(d.parts ?? []).length > 1 ? `<nav class="nmb" aria-label="أجزاء المادة">${d.parts.map((p) => `<a href="${href(w)}/${eid(p.id)}"${p.id === id ? ' aria-current="page"' : ""}>${num(p.part)}</a>`).join("")}</nav>` : ""}<div class="ent">${s0 ? splitHtml(C, s0.segments) : entryHtml(d.text)}</div>${more("/word/" + encodeURIComponent(root), `«${root}» في كل المعاجم`)}${evidence(C, d.evidence)}${quotes(C, differ, "حيث تختلف الطبعات")}${quotes(C, sense, "المعنى نفسه في معاجم أخرى")}${printsPart(P)}</div>`,
       next: beside(side(d.prev), side(d.next), "مواد المعجم"), credits: await workers(env, { "تقسيم المادة": d.owners ? [id] : [], "الشواهد": d.evidence?.owners ? [d.evidence.task] : [] }), left: leftBox([d.owners ? "" : "dictionary", d.evidence && !d.evidence.owners ? "evidence" : "", "sense"].filter(Boolean), "هذه المادة"),
       facts: factsBox([["المعجم", `<a href="${href(w)}">${esc(w.title)}</a>`], ["المادة", root], sourceFact(d.source)]), cite: `${cite}. ضاد، dhadproject.org`, err: errBtn(at, cite),
     }),
@@ -87,12 +87,12 @@ export async function word(c, raw) {
   if (!E.length) return { view: "kind", path: at, status: 404, robots: "noindex", title: `«${s}» في المعاجم`, body: `<div class="pg-k">${crumbs([...back, [esc(s)]])}<header><h1>${esc(s)}</h1><p>لم نجدها في المعاجم. جرّب أصلها، أو كلمة قريبة منها.</p></header>${wordForm(s)}</div>` };
   const tally = {}; for (const x of E) tally[x.root] = (tally[x.root] ?? 0) + 1;
   const root = rootName(Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0]), ids = E.slice(0, 8).map((x) => `dict/${x.w.id}/${x.e}`), linksFor = async (k) => (await Promise.all(ids.map((i) => linksOf(env, k, i)))).flat();
-  const [M, F, SN] = await Promise.all([maybe(env, "/api/morph/" + encodeURIComponent(root)), linksFor("first"), linksFor("sense")]), O = d.occurrences ?? [], forms = M?.forms ?? [], many = Object.keys(tally).length > 1, names = [...new Set(E.map((x) => x.w.title))];
+  const [M, F, SN] = await Promise.all([maybe(env, "/api/morph/" + encodeURIComponent(root)), linksFor("first"), linksFor("sense")]), O = (d.occurrences ?? []).filter((o) => o.opening), H = (d.occurrences ?? []).filter((o) => o.hadith && refAt(C, o.hadith)), forms = M?.forms ?? [], many = Object.keys(tally).length > 1, names = [...new Set(E.map((x) => x.w.title))];
   if (q.use) return sheetOr(c, takeSheet({ path: at, rows: [`<b>${esc(E[0].w.title)}</b> ${esc(E[0].t.slice(0, 600))}`], by: "المعاجم العربية", text: `${E.map((x) => `${x.w.title}: ${x.t}`).join("\n\n")}\nضاد، dhadproject.org/word/${s}`, data: { word: s, root, entries: E.slice(0, 12).map((x) => ({ dictionary: x.w.title, text: x.t.slice(0, 600) })), url: HOST + at } }), { path: at, title: `استخدم «${s}»`, crumbs: [...back, [s, at]] });
-  const tabs = [["", "في كل معجم", at], ...(F.length || O.length ? [["ev", "في النصوص", at + "?v=ev"]] : []), ...(forms.length ? [["forms", "تصريفها", at + "?v=forms"]] : [])], v = tabs.some((x) => x[0] === q.v) ? q.v : "";
+  const tabs = [["", "في كل معجم", at], ...(F.length || O.length || H.length ? [["ev", "في النصوص", at + "?v=ev"]] : []), ...(forms.length ? [["forms", "تصريفها", at + "?v=forms"]] : [])], v = tabs.some((x) => x[0] === q.v) ? q.v : "";
   const rd = {
     "": () => `${quotes(C, SN, "المعنى الواحد في أكثر من معجم")}<ol>${E.map((x) => `<li><div class="dc-h"><b>${esc(x.w.title)}</b><span>${[many ? "مادة " + esc(rootName(x.root)) : "", died(x.w)].filter(Boolean).join("، ")}</span></div><p>${esc(x.t.length > 165 ? x.t.slice(0, 165).replace(/\s\S*$/, "") + "…" : x.t)}</p>${more(`${href(x.w)}/${x.e}`, "المادة كاملة")}</li>`).join("")}</ol>`,
-    ev: () => `${quotes(C, F, "أقدم استعمال وجدناه")}${O.length ? part("في الشعر", `<div class="pls">${O.map((o) => `<a class="pl" href="${esc(refHref(C, o.poem) || "/poetry")}"><b>${esc(o.opening)}</b><i>${esc(o.poet)}، وفيها «${esc(o.word)}»</i></a>`).join("")}</div>`) : ""}`,
+    ev: () => `${quotes(C, F, "أقدم استعمال وجدناه")}${H.length ? part("في الحديث", `<div class="pls">${H.map((o) => `<a class="pl" href="${refAt(C, o.hadith)}"><b>${esc(o.word)}</b><i>${COL[o.hadith.split("/")[0]]}، الحديث ${num(o.hadith.split("/")[1].split("-")[0])}</i></a>`).join("")}</div>`) : ""}${O.length ? part("في الشعر", `<div class="pls">${O.map((o) => `<a class="pl" href="${esc(refHref(C, o.poem) || "/poetry")}"><b>${esc(o.opening)}</b><i>${esc(o.poet)}، وفيها «${esc(o.word)}»</i></a>`).join("")}</div>`) : ""}`,
     forms: () => `<table class="fmt"><thead><tr><th>الكلمة</th><th>وزنها</th><th>نوعها</th></tr></thead><tbody>${forms.map((f) => `<tr><td>${esc(f.word)}</td><td>${FORM[f.form] ?? ""}</td><td>${SLOT[f.slot] ?? ""}</td></tr>`).join("")}</tbody></table>${(M.tables ?? []).map((t) => part(`تصريف «${FORM[t.form] ?? ""}»`, pairs(Object.entries(SLOT).filter(([k]) => t.paradigm?.[k]).map(([k, n]) => [esc(t.paradigm[k]), n])), "يولّده البرنامج من الجذر والوزن")).join("")}`,
   }[v]();
   return {

@@ -2,6 +2,7 @@
 // inline, keeps points, answers verify-a-quote, and serves a stateless MCP endpoint.
 // It never calls an AI model.
 
+import { HELD, SECTION_OF } from "./held.ts";
 import {
   checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
@@ -171,7 +172,7 @@ async function statsTotals(env: Env) {
       // Counts come from the (section, status) index alone. The lines and quotations the meter and citation rows
       // also show need every one of their tasks' data, so they come from the daily "stats-lines" snapshot.
       ...await (async () => {
-        const counts = (await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all<any>()).results;
+        const counts = (await env.DB.prepare("SELECT section, status, COUNT(*) AS n FROM tasks GROUP BY section, status").all<any>()).results.filter((c: any) => c.section !== HELD);
         const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'stats-lines'").first<{ value: string }>();
         // The first time (a new database), the daily line totals are computed once here.
         const lines = new Map<string, any>(JSON.parse(row?.value ?? await refreshSnapshot(env, "stats-lines")).map((r: any) => [r.section + "|" + r.status, r]));
@@ -357,7 +358,7 @@ async function certificateBody(env: Env, handle: string) {
   const extra = await ladderExtra(env, handle);
   const [ladder, sections, tasks, span, goals, honours] = await Promise.all([
     ownerRank(env, handle, extra),
-    env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section ORDER BY n DESC").bind(handle).all<{ section: string; n: number }>(),
+    env.DB.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY 1 ORDER BY n DESC`).bind(handle).all<{ section: string; n: number }>(),
     env.DB.prepare("SELECT task_id FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(handle).all<{ task_id: string }>(),
     env.DB.prepare("SELECT MIN(created_at) AS first, MAX(created_at) AS last FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(handle).first<{ first: string; last: string }>(),
     ownerGoals(env, handle),
@@ -700,7 +701,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
-    if (!row) return bad("Unknown task.", 404);
+    if (!row || row.section === HELD) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
     if (row.section === "compare" && !(await mayCompare(env, JSON.parse(row.payload), who))) return bad("Your agent translated or corrected this passage; another contributor's agent compares it.", 409);
@@ -1304,7 +1305,7 @@ async function ownerProfile(env: Env, handle: string) {
   const o = await env.DB.prepare("SELECT handle, points, accepted, created_at, display_name, credit_off FROM owners WHERE handle = ?").bind(handle).first<any>();
   if (!o) return null;
   const spot = await env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(handle).first<{ hidden: number; caught: number }>();
-  const sections = (await env.DB.prepare("SELECT t.section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY t.section").bind(handle).all()).results;
+  const sections = (await env.DB.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = ? AND s.verdict = 'ACCEPTED' GROUP BY 1`).bind(handle).all()).results;
   const verdicts = (await env.DB.prepare("SELECT verdict, COUNT(*) AS n FROM submissions WHERE owner = ? GROUP BY verdict").bind(handle).all()).results;
   const recent = (await env.DB.prepare("SELECT s.task_id, s.model, s.checker, s.created_at, d.root FROM submissions s LEFT JOIN dict_index d ON d.task_id IN (s.task_id, 'dict/' || substr(s.task_id, instr(s.task_id, '/') + 1)) WHERE s.owner = ? AND s.verdict = 'ACCEPTED' ORDER BY s.id DESC LIMIT 20").bind(handle).all()).results;
   // Work the checker sent back (refused, or could not check), with its reason, so the contributor sees what to fix.
@@ -1321,7 +1322,7 @@ async function ownerProfile(env: Env, handle: string) {
 /** The numbers behind the claim that the data is checked. */
 async function quality(env: Env) {
   const bySection = (await env.DB.prepare(
-    "SELECT t.section, s.verdict, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id GROUP BY t.section, s.verdict",
+    `SELECT ${SECTION_OF} AS section, s.verdict, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id GROUP BY 1, s.verdict`,
   ).all()).results;
   const reasons = (await env.DB.prepare(
     "SELECT substr(reason, 1, 80) AS reason, COUNT(*) AS n FROM submissions WHERE verdict != 'ACCEPTED' AND reason IS NOT NULL GROUP BY substr(reason, 1, 80) ORDER BY n DESC LIMIT 8",
@@ -2037,9 +2038,9 @@ async function showcaseItems(env: Env) {
 
   // Accepted work is counted from the submissions (a few hundred rows), never section by section through the
   // tasks (1.4 million rows): that join grew past what D1 allows in one query.
-  const counts = (await env.DB.prepare("SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks GROUP BY section").all<any>()).results;
+  const counts = (await env.DB.prepare("SELECT section, COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks GROUP BY section").all<any>()).results.filter((c: any) => c.section !== HELD);
   const accepted = new Map((await env.DB.prepare(
-    "SELECT t.section AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.verdict = 'ACCEPTED' GROUP BY t.section",
+    `SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.verdict = 'ACCEPTED' GROUP BY 1`,
   ).all<{ section: string; n: number }>()).results.map((r) => [r.section, r.n]));
   for (const c of counts) c.accepted = accepted.get(c.section) ?? 0;
   return { items, counts };

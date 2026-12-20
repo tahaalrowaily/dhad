@@ -38,7 +38,7 @@ export function page(p) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${p.robots ? `<meta name="robots" content="${p.robots}">` : `<meta name="robots" content="max-snippet:-1,max-image-preview:large">`}
-<link rel="canonical" href="${esc(at)}">
+${home ? `<meta name="google-site-verification" content="hE8AUBMUv8kSbXRYK7wGGc3_5aB6bHTalzVO62bUMpw">\n` : ""}<link rel="canonical" href="${esc(at)}">
 <meta property="og:site_name" content="ضاد"><meta property="og:type" content="${p.og ?? (home ? "website" : "article")}"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="${esc(at)}">
 <meta property="og:title" content="${esc(home ? title : p.title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

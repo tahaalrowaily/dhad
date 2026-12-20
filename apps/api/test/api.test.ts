@@ -1110,3 +1110,15 @@ test("a book part has its names and hard words, a narration its roots, and each 
   assert.deepEqual(lease.task.lines, [{ n: 1, sadr: text, ajuz: "" }]);
   assert.match(lease.prompt ?? JSON.stringify(lease), /numbered lines/);
 });
+
+test("a task of a book taken off the site is never given or counted, and work done on it keeps its kind", async () => {
+  const add = (id: string) => db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'held', '{}', 10, 'test')").run(id);
+  add("scan/AHeldBook/n0001"); add("names/0001Held.Book.X/part001");
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points) VALUES ('scan/AHeldBook/n0001', 'tester', 'a', 'm', '{}', 'ACCEPTED', 'c', '{}', 8)").run();
+  assert.equal((await call("/api/desk/next?section=names&task=" + encodeURIComponent("names/0001Held.Book.X/part001"))).status, 404);
+  const { SECTION_OF, HELD } = await import("../src/held.ts");
+  const kinds = db.prepare(`SELECT ${SECTION_OF} AS section, COUNT(*) AS n FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.owner = 'tester' AND s.verdict = 'ACCEPTED' GROUP BY 1`).all() as any[];
+  assert.ok(kinds.some((k) => k.section === "scan") && !kinds.some((k) => k.section === HELD));
+  const s = await (await call("/api/stats?fresh=1")).json() as any;
+  assert.ok(!s.tasks.some((t: any) => t.section === HELD));
+});

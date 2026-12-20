@@ -30,7 +30,8 @@ jobs:
         run: |
           git add data/results/OPENITI-WATCH.md
           if git diff --cached --quiet; then echo "Report unchanged"; exit 0; fi
-          git -c user.name="dhad-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "OpenITI watch ($(date -u +%Y-%m-%d))"
+          git config user.name "dhad-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "OpenITI watch ($(date -u +%Y-%m-%d))"
           git pull --rebase --quiet
           git push

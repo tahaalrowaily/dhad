@@ -2185,6 +2185,17 @@ async function quranHistory(env: Env, sura: number) {
   return { items };
 }
 
+/** Who worked on one sura, by kind of work: what its page shows, without the history of every task. */
+async function quranWorkers(env: Env, sura: number) {
+  const s = `s${String(sura).padStart(3, "0")}`, next = `s${String(sura + 1).padStart(3, "0")}`, by: Record<string, { owner: string; n: number }[]> = {};
+  await Promise.all(["irab", "gloss", "lemma", "names"].map(async (k) => {
+    const { results } = await env.DB.prepare("SELECT owner, COUNT(*) AS n FROM submissions WHERE task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED' GROUP BY owner ORDER BY n DESC LIMIT 8")
+      .bind(`${k}/quran/${s}`, `${k}/quran/${next}`).all<{ owner: string; n: number }>();
+    if (results.length) by[k] = results;
+  }));
+  return { by };
+}
+
 /**
  * Verses with two attributions: a diwan line that an accepted dictionary-evidence result gives to another
  * poet, by the name the dictionary uses just before it («قال النابغة» before a line in al-Mutanabbi's diwan).
@@ -3092,6 +3103,7 @@ export default {
       if (p === "/api/history" && url.searchParams.has("sura")) {
         const sura = Math.trunc(Number(url.searchParams.get("sura")));
         if (!(sura >= 1 && sura <= 114)) return bad("Give ?sura=1..114.", 400);
+        if (url.searchParams.has("who")) return edgeCached("quran-who/" + sura, 600, () => quranWorkers(env, sura));
         return json(await quranHistory(env, sura), 200, { "cache-control": "public, max-age=30" });
       }
       if (p === "/api/history") return json(await history(env, (url.searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 12)), 200, { "cache-control": "public, max-age=30" });

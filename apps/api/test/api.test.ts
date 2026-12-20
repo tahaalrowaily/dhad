@@ -694,6 +694,9 @@ test("a sura carries a partner's tafsir of each verse, named and linked, beside 
   const h = await (await call("/api/history?sura=113")).json() as any;
   assert.deepEqual(h.items.map((x: any) => [x.task, x.section, x.trust.owners, x.submissions.length]), [["irab/quran/s113/001", "irab", 0, 0]]);
   assert.equal((await call("/api/history?sura=0")).status, 400);
+  const w = await (await call("/api/history?sura=113&who=1")).json() as any;
+  const want = new Set<string>(); for (const i of h.items) for (const x of i.submissions) if (x.verdict === "ACCEPTED") want.add(i.section + " " + x.owner);
+  assert.deepEqual(new Set(Object.entries(w.by).flatMap(([k, l]: any) => l.map((x: any) => k + " " + x.owner))), want, "who worked on it says the same as the history");
 });
 
 test("a sura's roots and names: each word with the root its owners gave, each name in its verse, and both in the sura's history", async () => {

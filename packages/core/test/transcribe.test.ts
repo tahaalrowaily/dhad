@@ -55,6 +55,15 @@ test("transcription: a Bonn periodical volume reads each page's image id from it
   assert.throws(() => scanTask(item, 6));
 });
 
+test("transcription: a Cairo (AUC) issue by its pages' numbers, a Munich book by its page from 1", () => {
+  const a = scanTask({ id: "auc_p15795coll45_2194", title: "مجلة المصور", leaves: [[2166, 28]] }, 2);
+  assert.equal(a.image, "https://digitalcollections.aucegypt.edu/iiif/2/p15795coll45:2168/full/1200,/0/default.jpg");
+  assert.equal(a.viewer, "https://digitalcollections.aucegypt.edu/digital/collection/p15795coll45/id/2168");
+  const b = scanTask({ id: "bsb10224108", title: "كتاب" }, 122);
+  assert.equal(b.image, "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10224108_00123/full/1200,/0/default.jpg");
+  assert.equal(b.viewer, "https://www.digitale-sammlungen.de/en/view/bsb10224108?page=123");
+});
+
 test("an issue inside an archive.org upload: a folder stays in the address, a small scan is asked for whole", () => {
   const e = encodeURIComponent, t = scanTask({ id: "1885-0134~0820", ia: "1885-0134", sub: "جريدة القاهرة/العدد 0820", title: "جريدة القاهرة" }, 2);
   assert.equal(t.image, `https://archive.org/download/1885-0134/${e("جريدة القاهرة")}/${e("العدد 0820")}_jp2.zip/${e("العدد 0820")}_jp2%2F${e("العدد 0820")}_0002.jp2&ext=jpg&quality=60`);

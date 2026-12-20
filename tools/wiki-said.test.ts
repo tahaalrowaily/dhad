@@ -43,6 +43,7 @@ test("the last of templates and tables goes, the text stays", () => {
   assert.equal(tidy("one\n\n\n\n\n\u2064Chapter 2\n\n\ntwo"), "one\n\n\n\n\n\u2064Chapter 2\n\n\ntwo");
 });
 test("a title's codes are read", () => assert.equal(bare("Livingston&#39;s Executrix, &amp;c.&nbsp;1"), "Livingston's Executrix, &c. 1"));
+test("a title's quotation marks too", () => assert.equal(bare("&bdquo;Pisma wybrane&rdquo; Conrada"), "„Pisma wybrane” Conrada"));
 test("chapters named in words follow the scanned book, not the alphabet; with no scan, their numbers", () => {
   const page = (n: number) => `<pages index="A.djvu" from=${n} to=${n + 5} />`, t = ["P", "P/Rozdział czwarty", "P/Rozdział drugi", "P/Rozdział pierwszy"];
   assert.deepEqual(order(t, new Map([[t[0], ""], [t[1], page(50)], [t[2], page(20)], [t[3], page(10)]])), [t[0], t[3], t[2], t[1]]);

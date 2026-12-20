@@ -37,7 +37,8 @@ export function field(x: string, names: string): string {
   return out.trim();
 }
 export const bare = (s: string) => s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, " ").replace(/'{2,}/g, "")
-  .replace(/&amp;/g, "&").replace(/&(?:nbsp|thinsp|ensp|emsp);/g, " ").replace(/&(?:shy|zwnj|zwj|lrm|rlm);/g, "").replace(/&#(x?)([0-9a-f]+);/gi, (m, h, n) => { try { return String.fromCodePoint(parseInt(n, h ? 16 : 10)); } catch { return m; } }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&ndash;/g, "–").replace(/&mdash;/g, "—").replace(/\s+/g, " ").trim();
+  .replace(/&amp;/g, "&").replace(/&(?:nbsp|thinsp|ensp|emsp);/g, " ").replace(/&(?:shy|zwnj|zwj|lrm|rlm);/g, "").replace(/&#(x?)([0-9a-f]+);/gi, (m, h, n) => { try { return String.fromCodePoint(parseInt(n, h ? 16 : 10)); } catch { return m; } }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&ndash;/g, "–").replace(/&mdash;/g, "—")
+  .replace(/&([bl]dquo|rdquo|[ls]?[lr]squo|sbquo|laquo|raquo|hellip|middot);/g, (m, k) => (({ bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", sbquo: "‚", laquo: "«", raquo: "»", hellip: "…", middot: "·" }) as Record<string, string>)[k] ?? m).replace(/\s+/g, " ").trim();
 const key = (s: string) => s.normalize("NFKC").replace(/^[^:]{2,25}:/, "").replace(/\/$/, "").replace(/_/g, " ").replace(/[\u200c\u200d\u0301]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 /** Everyone an author field names, or null when one of them is not known to have died by 1955. */
 export function people(value: string, by: Map<string, Person>): { names: string[]; found: Person[] } | null {

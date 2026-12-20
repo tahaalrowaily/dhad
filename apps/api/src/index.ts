@@ -1623,11 +1623,11 @@ async function entryDetail(env: Env, id: string) {
   const shapes = subs.map((s) => JSON.parse(s.output ?? "{}").shape);
   const closed = row.status === "done";
   const siblings = (await env.DB.prepare(
-    "SELECT task_id AS id, root FROM dict_index WHERE base = ? AND task_id IN ((SELECT MAX(task_id) FROM dict_index WHERE base = ?1 AND task_id < ?2 AND (part IS NULL OR part = 1)), (SELECT MIN(task_id) FROM dict_index WHERE base = ?1 AND task_id > ?2 AND (part IS NULL OR part = 1))) ORDER BY task_id",
-  ).bind(task.id.split("/")[1], id).all<{ id: string; root: string }>()).results;
+    "SELECT task_id AS id, root FROM dict_index WHERE task_id IN ((SELECT task_id FROM dict_index WHERE task_id > ?1 AND task_id < ?2 AND (part IS NULL OR part = 1) ORDER BY task_id DESC LIMIT 1), (SELECT task_id FROM dict_index WHERE task_id > ?2 AND task_id < ?3 AND (part IS NULL OR part = 1) ORDER BY task_id LIMIT 1)) ORDER BY task_id",
+  ).bind(`dict/${task.id.split("/")[1]}/`, id, `dict/${task.id.split("/")[1]}0`).all<{ id: string; root: string }>()).results;
   // Long entries are read in parts: list them all.
-  // instr, not LIKE: D1 refuses LIKE patterns longer than about 50 bytes, and these ids are longer.
-  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE instr(task_id, ?) = 1 ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p").all()).results : [];
+  // A range of ids, so that only those rows are read.
+  const parts = task.parts ? (await env.DB.prepare("SELECT task_id AS id, part FROM dict_index WHERE task_id >= ? AND task_id < ? ORDER BY part").bind(id.replace(/-p\d+$/, "") + "-p", id.replace(/-p\d+$/, "") + "-q").all()).results : [];
   // The entry's evidence verses: the latest accepted work of each owner, verse by verse, with how many owners gave it.
   const evId = "evidence/" + id.slice("dict/".length);
   const ev = await env.DB.prepare("SELECT status, payload FROM tasks WHERE id = ?").bind(evId).first<{ status: string; payload: string }>();

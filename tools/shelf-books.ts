@@ -54,6 +54,10 @@ export function paragraphs(text: string): Para[] {
   for (const m of text.matchAll(/(\n*)((?:[^\n]*\S[^\n]*(?:\n|$))+)/g)) {
     const gap = (m[1].match(/\n/g) ?? []).length, lines = m[2].split("\n").map((l) => l.trimEnd()).filter(Boolean);
     const clean = (s: string) => s.replace(/(?<![\p{L}\p{N}])_([^_]+)_(?![\p{L}\p{N}])/gu, "$1").replace(/_/g, "").replace(/=([^=\n]+)=/g, "$1").replace(/--+/g, "—").replace(/[ \t]+/g, " ").trim();
+    // tools/shelf-wikisource.ts marks verse and headings, which capitals do not show in every script.
+    if (lines[0].startsWith("\u2064")) { out.push({ t: clean(lines.join(" ").replace(/[\u2063\u2064]/g, "")), k: "h", top: gap >= 4 }); continue; }
+    if (lines.every((l) => l.startsWith("\u2063"))) { out.push({ t: lines.map((l) => clean(l.slice(1))).join("\n"), k: "v" }); continue; }
+    for (let i = 0; i < lines.length; i++) lines[i] = lines[i].replace(/[\u2063\u2064]/g, "");
     const joined = clean(lines.join(" "));
     if (!/[\p{L}\p{N}]/u.test(joined)) continue; // a row of stars between scenes, the edge of a box
     const short = joined.length <= 110 && lines.length <= 3, upper = /\p{Lu}/u.test(joined) && !/\p{Ll}/u.test(joined.replace(/\b(?:and|of|the|to|in)\b/g, ""));

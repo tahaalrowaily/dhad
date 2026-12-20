@@ -22,6 +22,8 @@ export const LIBRARY_NAMES: Record<string, string> = {
   aco_aub: "مكتبة الجامعة الأمريكية في بيروت", aco_columbia: "مكتبة جامعة كولومبيا", aco_princeton: "مكتبة جامعة برنستون", aco_auc: "مكتبة الجامعة الأمريكية بالقاهرة",
   aco_nyu: "مكتبة جامعة نيويورك", aco_cornell: "مكتبة جامعة كورنيل", aco_uae: "الأرشيف الوطني الإماراتي", aco: "المجموعات العربية على الإنترنت",
   bonn: "مكتبة جامعة بون",
+  // Prints that readers uploaded to archive.org themselves (data/scans/added.json).
+  archive: "أرشيف الإنترنت",
 };
 
 export function scanTasks(file = "data/scans/items.json") {

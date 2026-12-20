@@ -24,6 +24,7 @@ test("cells of a table cut by its page lose their styling and bars", () => {
   assert.equal(en("[[Songs of the Seas/The King|The King]] and [[Obituary (DNB00)|E[dmund] B[utcher] ]]wrote"), "The King and E[dmund] B[utcher] wrote");
 });
 test("other languages keep the general rule", () => assert.equal(clean("{{M.|le}} {{gap}}x"), "le x"));
+test("a template's size is not its text, and the first letter of a page stays", () => assert.equal(clean("{{f*|w=200%|h=normal|R}}ozmowa {{c|w=90%|h=normal|Tom III}}", "pl"), "Rozmowa Tom III"));
 
 test("a template never closed keeps every page it took in", () => {
   const page = "A long page of the book. ".repeat(20);

@@ -112,11 +112,13 @@ export function pageViewer(item: ScanPlace, page: number): string {
 }
 
 /** One page of a scanned item as a task. The image is archive.org's own page link. */
-export function scanTask(item: { id: string; ia?: string; sub?: string; full?: boolean; leaves?: Leaves; title: string; poet?: string; author?: string; year?: string }, page: number) {
+export function scanTask(item: { id: string; ia?: string; sub?: string; full?: boolean; leaves?: Leaves; title: string; poet?: string; author?: string; year?: string; manuscript?: { library: string; shelfmark: string; copied: string; license: string } }, page: number) {
   return {
     id: `scan/${item.id}/n${String(page).padStart(4, "0")}`, section: "scan" as const, price: 10, item: item.id, page,
     image: pageImage(item, page),
     viewer: pageViewer(item, page),
-    book: item.poet ? { title: item.title, poet: item.poet, year: item.year } : { title: item.title, author: item.author || null, year: item.year },
+    book: { ...(item.poet ? { title: item.title, poet: item.poet, year: item.year } : { title: item.title, author: item.author || null, year: item.year }),
+      // Handwriting: the instructions of a page say so.
+      ...(item.manuscript ? { manuscript: item.manuscript } : {}) },
   };
 }

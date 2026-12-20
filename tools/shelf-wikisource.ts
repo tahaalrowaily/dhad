@@ -84,7 +84,8 @@ export function clean(x: string, lang = ""): string {
       const parts = b.replace(/\[\[[^\[\]]*\]\]/g, (l) => l.replace(/\|/g, "\u0001")).split("|").map((p) => p.replace(/\u0001/g, "|")), name = parts[0].trim();
       const own = lang ? said(lang, name, parts.slice(1)) : undefined;
       if (own !== undefined) return own;
-      const args = parts.slice(1), named = args.filter((a) => /^\s*[\p{L}\d _-]{2,30}\s*=/u.test(a)), plain = args.filter((a) => !named.includes(a)).map((a) => a.replace(/^\s*[12]\s*=/, ""));
+      // «w=200%», «h=normal»: a size, never the text.
+      const sized = parts.slice(1).filter((a) => !/^\s*\p{L}\s*=\s*[^\s=]{0,12}\s*$/u.test(a)), args = sized.length ? sized : parts.slice(1), named = args.filter((a) => /^\s*[\p{L}\d _-]{2,30}\s*=/u.test(a)), plain = args.filter((a) => !named.includes(a)).map((a) => a.replace(/^\s*[12]\s*=/, ""));
       const tagged = args.map((a) => /^\s*(?:1|2|text|текст|متن|szöveg)\s*=([\s\S]*)$/i.exec(a)?.[1]).filter(Boolean) as string[];
       // A verse of two halves: {{ب|صدر|عجز}}, {{شعر|…}}.
       if (/^(?:ب|م|بیت|بيت|beyit)$/i.test(name)) return "\n" + VERSE + [...plain, ...tagged].map((a) => a.trim()).filter(Boolean).join(" … ") + "\n";

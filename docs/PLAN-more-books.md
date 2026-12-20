@@ -195,3 +195,84 @@ What is open there, counted on 2026-12-19:
   apps/api/src/pages.ts makes a page's task from its book. A row is written when the page is first taken. New prints
   cost one row a book. `tools/scan-tasks.ts --drop-rows` writes the SQL that removes the untouched rows in place now.
 - **Order on the live database**: migration 0034, then scan-items.sql, then the API, then the old rows.
+
+## 8. What was added (2026-12-19 and 2026-12-20)
+
+### Translated books (one row a book, every passage open)
+
+| Source | Books | Passages | Where its texts are |
+| --- | --- | --- | --- |
+| Project Gutenberg | 46,838 | 6,431,780 | releases texts-34 to texts-41 |
+| Wikisource, first two packs (20 languages) | 11,017 | not added up | texts-42 |
+| Wikisource, third pack | 5,792 | 425,979 | texts-42 |
+| Wikisource, Chinese | 937 | 158,597 | texts-42 |
+| Wikisource, French | 4,976 | not added up | texts-43 |
+| Wikisource, English | 4,005 | 358,107 | texts-43 |
+| Wikisource, Spanish, French, Italian, Portuguese, Russian | 4,808 | 92,676 | texts-43 |
+| Wikisource, Polish, Russian, English, French and 15 more | 10,913 | 309,343 | texts-46, packs 7200 to 7349 |
+| Open-licence modern books (found through the Directory of Open Access Books) | 17,491 | 3,119,867 | texts-42, texts-43 and texts-45 |
+
+Titles are in Arabic, written by hand. The text comes from the source's own files, cut at paragraph ends.
+
+**Left out of Gutenberg:** 1,872 books with no year, 3,061 printed after 1900 whose author's death year nobody
+records, 144 that carry a later year in front, 18 with no text, and those by authors who died after 1955.
+
+**Left out of the open-licence books:** licences limited to non-commercial use or that forbid changes, books whose
+publisher keeps programs away from its files, and books with no readable text.
+
+### Arabic books
+
+| Source | Added |
+| --- | --- |
+| Arabic prints on archive.org, dated to 1930 | 1,415 prints |
+| Who wrote this print, and when did they die (the author task) | 463 tasks |
+| Old newspapers and magazines | 8,222 issues, 131,175 pages |
+| American University in Cairo, and European editions that set the Arabic beside a translation | 503 items, 51,156 pages |
+| Bavarian State Library, Munich | 1,016 prints, 335,842 pages |
+| Manuscripts of the same library, a trial | 6, 2,664 pages (20 were on the site already) |
+| Arabic Wikisource | 72 volumes of diwans (7,699 poems) and 195 books, 94,858 tasks |
+| Hindawi, authors who died by 1955 | 957 books, 67,084 tasks |
+
+Lists chosen by hand are in `data/scans/lists/`, with what was left out and why at the top of each. Munich lists 2,454
+Arabic prints: 374 of those that fit were on the site already and 84 are second copies.
+
+**The manuscript trial.** Two pages were typed and compared with the printed text: 130 of 135 words the same on a page of
+al-Mutanabbi, 153 of 165 on a page of «خريدة العجائب». Both works are well known, so this shows that a clear hand can be
+read, not how an unknown text would fare. The six that went in are dated and in a clear hand. The rest of Munich's 359
+wait until two owners have typed the same words on enough of these pages.
+
+### The Open Library list
+
+Release `openlibrary-2026-11`: 1,483,198 books first published to 1930 and open to read, in 223 languages, one file a
+language. It is a list only: a book on it needs its text corrected against the scan before it can be translated. The
+site's search does not read it yet.
+
+### What needs a permission first (nothing has been sent)
+
+| Library | What it holds | What to ask |
+| --- | --- | --- |
+| Library of Alexandria (its own repository) | 5,282 dated prints | To link its page images and type the text |
+| Menadoc, Halle | 1,260 Arabic prints | The same |
+| Harvard | Arabic prints | The same, and the reuse of its images |
+| Library of Congress, Qatar Digital Library | Prints, newspapers, manuscripts | A way for a program to read the lists: both turn programs away |
+| Gallica (National Library of France) | Prints, newspapers, manuscripts | The same: it answers programs with a test for people |
+| American University in Cairo | Magazines its record marks «to inquire about permissions», such as al-Nahda al-Nisaiyya, al-Kashkul, al-Lataif al-Musawwara | Leave for those titles |
+| East View / Center for Research Libraries | Arabic newspapers | Leave to list and link the open issues: its rules shut out programs |
+| British Library, Endangered Archives (EAP119) | Newspapers of Palestine | The same |
+| OAPEN, Springer, IntechOpen, OpenStax | Open-licence books | Their files in bulk: the licence allows it, their sites turn programs away |
+
+Not answering when tried on 2026-12-20: Qatar National Library, the National Library of Morocco. The Digital Library of
+the Middle East asks that its records not be gathered for AI tools, so it was left alone.
+
+### Waiting for the owner's word
+
+- About 552 Hindawi books by authors who died after 1955. Hindawi gives them an open licence (CC BY 4.0).
+- Books added on the first day were cut without their chapters, and 4,500 French ones have faulty text. The corrected
+  cut is ready in the program; putting it in place changes rows that are live.
+- Six volumes of Mark Twain's letters are on the site twice (pg-3193 to pg-3198 repeat the one-volume edition), and one Munich
+  manuscript of al-Mutanabbi went in a second time (bsb00118385; it is MS-BSB-CodArab1328).
+
+### Sources not in this plan that fit its rules
+
+Aozora Bunko (Japanese), the Text Creation Partnership's early English books, Perseus (Greek and Latin), Kanripo (Chinese),
+Ganjoor (Persian), Project Runeberg (Nordic), Wolne Lektury (Polish), the open books of NCBI Bookshelf, Wikibooks.

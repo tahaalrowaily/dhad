@@ -172,7 +172,7 @@ async function quote(S, R, say, D) {
 
 /* ================= ترجمة: every phrase is tied to its original ================= */
 async function translate(S, R, say) {
-  const E = ["In another moment", "down went Alice after it,", "never once considering", S.s ? ["how in the world she", "was to get out again."] : "how in the world she was to get out again."], A = ["وفي لحظة", "نزلت أليس وراءه،", "ولم تفكّر أبداً", "كيف ستخرج بعد ذلك."], es = S.s ? 13.6 : 22, as = S.s ? 20 : 34, y0 = S.s ? 52 : 70, dy = S.s ? 82 : 98, mE = S.s ? 4 : 34, mA = S.w - (S.s ? 8 : 36), en = [], ar = [], Y = E.map((_, i) => y0 + i * dy);
+  const E = ["In another moment", "down went Alice after it,", "never once considering", S.s ? ["how in the world she", "was to get out again."] : "how in the world she was to get out again."], A = ["وما هي إلا لحظة", "حتى نزلت أليس وراءه،", "ولم يخطر ببالها", "كيف ستخرج من هناك."], es = S.s ? 13.6 : 22, as = S.s ? 20 : 34, y0 = S.s ? 52 : 70, dy = S.s ? 82 : 98, mE = S.s ? 4 : 34, mA = S.w - (S.s ? 8 : 36), en = [], ar = [], Y = E.map((_, i) => y0 + i * dy);
   E.forEach((t, i) => { const L = [t].flat(), g = S.g(); L.forEach((x, j) => S.t(mE, Y[i] + (j - (L.length - 1) / 2) * es * 1.4 + es * 0.32, x, { size: es, font: FL, anchor: "start", dir: "ltr", to: g })); en.push(g); }); S.show(en, 0, 500); await R.wait(700); say(0);
   A.forEach((t, i) => ar.push(S.t(mA, Y[i] + as * 0.32, t, { size: as, anchor: "start", cls: i === 2 ? "c-ink" : "" }))); S.off(ar);
   const thr = (i, cls, x) => { const b = en[i].getBBox(), xa = b.x + b.width + (S.s ? 7 : 16), xb = x ?? ar[i].getBBox().x - (S.s ? 7 : 16); return S.path(`M${xa} ${Y[i]}C${(xa + xb) / 2} ${Y[i] - 9} ${(xa + xb) / 2} ${Y[i] + 9} ${xb} ${Y[i]}`, cls); };

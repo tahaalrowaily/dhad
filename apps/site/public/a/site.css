@@ -411,7 +411,7 @@ h2.st-v{font-weight:400;margin:0}
 .sc-g a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 /* a real cover is shown whole, standing on the shelf; a drawn one keeps its title inside the frame */
 .ck-b{display:flex;align-items:flex-end;aspect-ratio:.68;container-type:inline-size;-webkit-text-size-adjust:none;text-size-adjust:none}.ck-b>.ck{flex:none;aspect-ratio:var(--r);width:min(100%,calc(100cqw/.68*var(--r)))}
-.ck{-webkit-text-size-adjust:none;text-size-adjust:none}.pr.lt .ck-f{padding-inline:3cqw}.pr.lt b{max-width:100%;overflow-wrap:break-word;hyphens:auto}.pr.lt i{max-width:100%;overflow-wrap:break-word}
+.ck{-webkit-text-size-adjust:none;text-size-adjust:none}
 /* the names of the tafsirs */
 .tfs{margin:0 0 18px}.tfs a[aria-busy]{opacity:.5}.sheet .st h3>i{font-style:normal;font-weight:400;color:var(--mute);font-size:.8em;margin-inline-start:6px}.sheet .tfs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sheet .tfs a{flex:none;white-space:nowrap}
 /* the printed edition's notes, inside a tafsir's text */
@@ -424,8 +424,10 @@ h2.st-v{font-weight:400;margin:0}
 /* translated books: a row for each, its cover beside its name */
 .trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:26px}.trs .r-b{grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:start;padding:0}.trs .r-b>span:last-child{gap:4px;padding-top:4px}.trs .r-b>span:last-child b{font-weight:600}.trs .r-b>span:last-child :is(i,u){font-size:15px}.trs .ck{transition:transform .28s cubic-bezier(.2,.8,.2,1)}.trs a:hover .ck{transform:translateY(-4px)}
 @media(max-width:999px){.trs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.trs{grid-template-columns:minmax(0,1fr);gap:22px}.trs .r-b{grid-template-columns:84px minmax(0,1fr);align-items:center}}
-.pr.lt .ck-f{padding-block:11cqw 6cqw}.r-b .pr.lt .ck-f,.trs .pr.lt .ck-f{justify-content:center;padding-block:5cqw}
 :is(.bl,.r-b) .pr .ck-f{justify-content:center;padding-block:5cqw}:is(.bl,.r-b) .pr u{display:none}
+/* a drawn cover (src/art.js): its picture, and the title in the box left for it */
+.art>svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}.ck-x{position:absolute;inset:var(--y) 7cqw auto;height:var(--h);display:flex;flex-direction:column;justify-content:center;color:var(--t)}.ck.art b{display:block;margin:0;font:600 var(--fs)/1.3 Alexandria,sans-serif;text-wrap:balance;overflow-wrap:break-word}.ck.art.serif b{font-family:Georgia,"Noto Serif",serif;font-weight:700}.ck.art i{margin-top:3cqw;font:400 6.4cqw/1.35 Alexandria,sans-serif;font-style:normal}
+:is(.bl,.r-b) .art i{display:none}
 
 .mo-000{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2060'%20width%3D'60'%20height%3D'60'%3E%3Cpath%20fill%3D%22%23e6c15c%22%20d%3D%22M30.0%203.0L37.9%2010.9L49.1%2010.9L49.1%2022.1L57.0%2030.0L49.1%2037.9L49.1%2049.1L37.9%2049.1L30.0%2057.0L22.1%2049.1L10.9%2049.1L10.9%2037.9L3.0%2030.0L10.9%2022.1L10.9%2010.9L22.1%2010.9Z%22%2F%3E%3Cpath%20fill%3D%22%23e6c15c%22%20d%3D%22M0.0%20-11.0L3.9%20-3.9L11.0%20-0.0L3.9%203.9L0.0%2011.0L-3.9%203.9L-11.0%200.0L-3.9%20-3.9ZM60.0%20-11.0L63.9%20-3.9L71.0%20-0.0L63.9%203.9L60.0%2011.0L56.1%203.9L49.0%200.0L56.1%20-3.9ZM0.0%2049.0L3.9%2056.1L11.0%2060.0L3.9%2063.9L0.0%2071.0L-3.9%2063.9L-11.0%2060.0L-3.9%2056.1ZM60.0%2049.0L63.9%2056.1L71.0%2060.0L63.9%2063.9L60.0%2071.0L56.1%2063.9L49.0%2060.0L56.1%2056.1Z%22%2F%3E%3C%2Fsvg%3E")}
 .mo-001{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2056%2096.99'%20width%3D'56'%20height%3D'96.99'%3E%3Cpath%20fill%3D%22%23e6c15c%22%20d%3D%22M28.0%20-0.8L35.2%2011.8L49.7%2011.7L42.4%2024.3L49.7%2036.7L35.2%2036.7L28.0%2049.3L20.8%2036.7L6.3%2036.8L13.6%2024.3L6.3%2011.7L20.8%2011.8ZM0.0%2047.8L7.2%2060.3L21.7%2060.3L14.4%2072.8L21.7%2085.3L7.2%2085.2L0.0%2097.8L-7.2%2085.2L-21.7%2085.3L-14.4%2072.8L-21.7%2060.3L-7.2%2060.3ZM56.0%2047.8L63.2%2060.3L77.7%2060.3L70.4%2072.8L77.7%2085.3L63.2%2085.2L56.0%2097.8L48.8%2085.2L34.3%2085.3L41.6%2072.8L34.3%2060.3L48.8%2060.3Z%22%2F%3E%3C%2Fsvg%3E")}

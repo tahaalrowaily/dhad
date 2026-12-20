@@ -25,7 +25,7 @@ export function loadWorks(env) {
 }
 
 export function build(d, extra) {
-  const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], lead: r[10] ? r[10] - 1 : i, press: extra.halls[r[6]]?.id === "press" }));
+  const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], cover: extra.covers?.[r[0]], lead: r[10] ? r[10] - 1 : i, press: extra.halls[r[6]]?.id === "press" }));
   const byId = new Map(W.map((w) => [w.id, w])), byHref = new Map(), copies = new Map(), key = W.map((w) => bare(w.title)), au = W.map((w) => bare(w.author));
   for (const w of W) { byHref.set(w.kind + "/" + w.slug, w); if (w.lead !== w.i) copies.set(w.lead, [...(copies.get(w.lead) ?? []), w.i]); }
   const cols = {}; for (const c in COL) cols[c] = W.find((w) => w.kind === "hadith" && w.title === (c === "malik" ? w.title : COL[c]) && (c !== "malik" || /موطأ/.test(w.title)));
@@ -114,14 +114,17 @@ const HALL_ART = ["sacred", "sacred", "sacred", "poetry", "stories", "language",
 export function cover(w) {
   const pic = PIC[w.id]; if (pic) return `<span class="ck pic"><img src="${pic}" alt="" loading="lazy" decoding="async"></span>`;
   const au = byName(String(w.author).split("،")[0], 26);
+  if (w.cover) return photo("scan-" + w.id, w.cover);
   if (w.kind === "scan") { const a = art(w.id, HALL_ART[w.hall]), [t, fs] = setTitle(w.title, 81, a.box[1] - 12, 0.52, 16); return `<span class="ck art ar" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b><i>${esc(au)}</i></span></span>`; }
   const s = seed(w.title + w.author), h = w.hall < 0 ? 9 : w.hall, n = s % DYE[h].length, [c, l] = DYE[h][n], m = w.kind === "diwan" ? 5 : w.kind === "dictionary" ? 4 : w.kind === "hadith" ? 3 : s % 5;
   const [t, fs] = w.kind === "dictionary" ? setTitle(w.title, 54, 100, 0.56, 14.5) : setTitle(w.title, 78, w.kind === "diwan" ? 42 : 56, w.kind === "diwan" ? 0.46 : 0.56, 14.5);
   return `<span class="ck bk k-${w.kind} mo-${h}${n}${m}" style="--fs:${fs}cqw;--c:${c}${h === 4 ? ";--t:" + l : ""};--ms:${[34, 30, 34, 26, 26, 46][m]}cqw" aria-hidden="true"><span class="ck-m"></span><b>${t}</b><i>${esc(au)}</i></span>`;
 }
+/** A picture of the book's own cover or title page, whole, standing on the shelf. */
+const photo = (id, [w, h]) => `<span class="ck-b" style="--r:${(w / h).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(encodeURIComponent(id))}/cover.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span></span>`;
 /** A translated book: its own old cover where one is kept, else a card with its original title. In a row (`small`) the card has the title alone. */
 export function trCover(b, small = false) {
-  if (b.cover) return `<span class="ck-b" style="--r:${(b.cover[0] / b.cover[1]).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(b.id)}/cover.jpg" alt="" width="${b.cover[0]}" height="${b.cover[1]}" loading="lazy" decoding="async"></span></span>`;
+  if (b.cover) return photo(b.id, b.cover);
   const a = art(b.id, b.subject), other = /[^\u0000-\u024f\u2000-\u206f]/.test(b.title), [t, fs] = setTitle(b.title, 81, a.box[1] - (small ? 3 : 12), other ? 0.78 : a.serif ? 0.64 : 0.66, 15);
   return `<span class="ck art${a.serif ? " serif" : ""}" dir="ltr" lang="${esc(b.lang)}" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b>${small ? "" : `<i>${esc(byName(String(b.author ?? "").replace(/\s*\([^)]*\)/g, "")))}</i>`}</span></span>`;
 }

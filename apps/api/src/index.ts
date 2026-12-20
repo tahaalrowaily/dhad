@@ -30,6 +30,10 @@ import SCAN_WORKS_JSON from "../../../data/scans/works.json" with { type: "json"
 import MANUSCRIPTS_JSON from "../../../data/manuscripts/list.json" with { type: "json" };
 const SCAN_FIRST = [...new Set([...Object.values((SCAN_WORKS_JSON as any).works as Record<string, string[]>).flat(), ...((MANUSCRIPTS_JSON as any).items as { id: string }[]).map((m) => m.id)])];
 
+// The covers of the scanned books (tools/covers-pack.ts): width, height, and where the picture lies in a pack.
+import SCAN_COVERS_JSON from "../../../data/scans/covers.json" with { type: "json" };
+const SCAN_COVERS = SCAN_COVERS_JSON as unknown as Record<string, [number, number, string]>;
+
 interface Env {
   DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string;
   PUBLIC_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -3032,9 +3036,9 @@ export default {
         return edgeCached("work/" + encodeURIComponent(keys.join(",")), 45, async () => ({ work: Object.fromEntries(await Promise.all(keys.map(async (k) => [k, await workOn(env, k)]))) }));
       }
       if (p === "/api/shelf") return edgeCached("shelf/" + encodeURIComponent(url.searchParams.toString().slice(0, 300)), 60, () => shelfList(env, url, async () => (await edgeCached("shelf-sums", 300, () => shelfSums(env))).json() as any));
-      const cov = p.match(/^\/api\/cover\/([a-z]+-[A-Za-z0-9.-]{1,60})$/);
+      const cov = decodeURIComponent(p).match(/^\/api\/cover\/([a-z]+-[A-Za-z0-9._~-]{1,100})$/);
       if (cov) {
-        const r = parseRef((await shelfCover(env, cov[1])) ?? "");
+        const r = parseRef((cov[1].startsWith("scan-") ? (Object.hasOwn(SCAN_COVERS, cov[1].slice(5)) ? SCAN_COVERS[cov[1].slice(5)][2] : null) : await shelfCover(env, cov[1])) ?? "");
         return r ? new Response((await packSlice(env, r.pack, r.start, r.length)) as any, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=2592000, immutable", "access-control-allow-origin": "*" } }) : bad("No cover.", 404);
       }
       // The Arabic titles of the books begun, for the names of their tasks on the site (tasks.js).

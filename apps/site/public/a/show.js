@@ -10,7 +10,8 @@ const $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)
 class Stage {
   constructor(st, R) {
     this.st = st; this.R = R; this.w = st.clientWidth; this.s = this.w < 620; this.h = this.s ? 372 : 430; st.style.height = this.h + "px";
-    st.innerHTML = `<svg viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}"></svg>`; this.svg = st.firstChild; this.cam = this.g(this.svg); this.top = this.g(this.svg); this.cam.style.cssText = "transform-box:view-box;transform-origin:0 0"; this.at = [0, 0, 1];
+    const was = [...st.children]; this.first = was.some((e) => e.matches(".sh-pg")); st.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}"></svg>`); this.svg = st.lastChild;
+    if (R.fast || this.first) was.forEach((e) => e.remove()); else for (const e of was) e.animate([{ opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" }).finished.finally(() => e.remove()); this.cam = this.g(this.svg); this.top = this.g(this.svg); this.cam.style.cssText = "transform-box:view-box;transform-origin:0 0"; this.at = [0, 0, 1];
   }
   el(name, a = {}, to = this.cam) { const e = document.createElementNS(NS, name); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; }
   g(to = this.cam, cls = "") { return this.el("g", cls ? { class: cls } : {}, to); }
@@ -48,7 +49,7 @@ const SADR = ["على", "قدر", "أهل", "العزم", "تأتي", "العز�
 async function scan(S, R, say, D) {
   const ph = S.h - 12, pw = ph * 1200 / 1622, px = (S.w - pw) / 2, py = 4, u = 0.29 * pw / 1000, lx = px + 0.49 * pw, ly = py + (0.552 - 0.0195) * ph, dim = [];
   const card = S.box(px, py, pw, ph, 4, "sh-card"), im = S.el("image", { href: D.pic, x: px, y: py, width: pw, height: ph, class: "sh-im" }), L = S.el("g", { transform: `translate(${lx} ${ly}) scale(${u})`, class: "sh-ink" });
-  const W = D.line.map((l) => S.el("path", { d: l[3] }, L)), z = W[5]; S.show([card, im, L], 0, 500, 10); await R.wait(1150);
+  const W = D.line.map((l) => S.el("path", { d: l[3] }, L)), z = W[5]; if (!S.first) S.show([card, im, L], 0, 450, 0); await R.wait(1250);
   /* down to the line */
   const k1 = (S.w * (S.s ? 0.94 : 0.8)) / (0.9 * 1000 * u), y1 = S.s ? 78 : 104; S.look(lx + 485 * u, ly + D.h * u / 2, k1, 1250, S.w / 2, y1); S.hide([card, im], 450, 600); await R.wait(1200); say(0);
   const size = S.s ? 25 : 54, rows = [["one", "العزائم", S.s ? 180 : 232], ["two", "العرائم", S.s ? 256 : 330]].map(([who, last, y], j) => { const t = row(S, [...SADR.slice(0, 5), last], y, { size, cls: "c-" + who, to: S.top, fit: S.w - 16, gap: size * 0.34 }); S.show(S.tag(S.w / 2, y - size * (S.s ? 1.35 : 1.12), who), j * 350); t.forEach((e, i) => S.show(e, 150 + j * 350 + i * 190, 300)); return t; });
@@ -216,8 +217,8 @@ export default function start(box, D, calm) {
   const halt = () => { R?.stop(); box.classList.remove("run"); go.setAttribute("aria-label", "أعد العرض"); };
   async function run(k, auto, fast = calm) {
     halt(); now = k; width = innerWidth; $$("[data-say]", box).forEach((p) => { p.hidden = p.dataset.say !== k; }); $("#sh-p", box).setAttribute("aria-labelledby", "sh-" + k); tabs.forEach((t) => { const on = t.dataset.k === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left: t.offsetLeft - t.parentNode.clientWidth / 2 + t.offsetWidth / 2, behavior: calm ? "auto" : "smooth" }); });
-    const r = (R = new Run(fast)); cap.textContent = ""; $$("i", bar).forEach((e) => e.classList.remove("on")); if (!fast) { box.classList.add("run"); go.setAttribute("aria-label", "أوقف العرض"); } const S = new Stage(st, r);
-    try { await PLAY[k](S, r, (i) => caption(k, i), D); if (fast) return; await r.wait(5200); } catch (e) { if (e) console.error(k, e); return; }
+    const r = (R = new Run(fast)); cap.textContent = ""; $$("i", bar).forEach((e) => e.classList.remove("on")); if (!fast) { box.classList.add("run"); go.setAttribute("aria-label", "أوقف العرض"); } const had = st.querySelector("svg:not(.sh-0)"), S = new Stage(st, r);
+    try { if (had) await r.wait(200); await PLAY[k](S, r, (i) => caption(k, i), D); if (fast) return; await r.wait(5200); } catch (e) { if (e) console.error(k, e); return; }
     const next = kinds[kinds.indexOf(k) + 1]; if (auto && next) run(next, true); else { box.classList.remove("run"); go.setAttribute("aria-label", "أعد العرض"); }
   }
   box.addEventListener("click", (e) => { const t = e.target.closest("[role=tab]"); if (t) return void run(t.dataset.k, false); if (e.target.closest("[data-play]")) box.classList.contains("run") ? (halt(), run(now, false, true)) : run(now, true); });

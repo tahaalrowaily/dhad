@@ -33,6 +33,7 @@ export * from "./across.ts";
 export * from "./links.ts";
 export * from "./titlepage.ts";
 export * from "./wikidata.ts";
+export * from "./printauthor.ts";
 export * from "./harakat.ts";
 export * from "./takhrij.ts";
 export * from "./lost.ts";

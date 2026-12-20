@@ -30,7 +30,7 @@ const KIND: Record<string, string> = {
   meter: "الوزن والتشكيل", verse: "الأبيات", irab: "الإعراب", scan: "نسخ الصفحات المصوّرة", isnad: "الأسانيد", dictionary: "المعجم",
   evidence: "الشواهد", gloss: "شرح الغريب", proverb: "الأمثال", citation: "تتبع الاقتباس", spell: "المدقق الإملائي", bio: "التراجم",
   names: "الأعلام", purpose: "أغراض الشعر", rhetoric: "البلاغة", lemma: "الجذور", morph: "الصرف", structure: "البنية", saj: "السجع", oss: "الإصلاحات البرمجية",
-  said: "كلام النبي ﷺ", titlepage: "صفحات العنوان",
+  said: "كلام النبي ﷺ", titlepage: "صفحات العنوان", author: "مؤلفو الطبعات",
 };
 /** The shared targets (index.ts TARGETS), by the tasks they hold. */
 export type Target = { id: string; title: string; prefix: string };

@@ -193,8 +193,10 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
   { "t": "سِقْطِ", "role": "اسم مجرور", "case": "خفض", "sign": "كسرة", "of": 8 } ] } (the t values spell w).
 - "of" is the index of the word this one depends on, counting every part from 0 across the whole poem.
   When that word is in the verse before the task (a task that starts mid-sentence: «وَاخْتِلَافِ» after «خَلْقِكُمْ»),
-  give "of": "before"; only a word in the task's first line may.
-- A merged particle: «أَلَّا» (أنْ + لا) is one حرف نصب, or two parts «أَ» (حرف نصب) + «لَّا» (حرف نفي); in «مِمَّن» and
+  give "of": "before"; only a word in the task's first line may, and a منصوب or مجزوم verb joined by a حرف عطف to one
+  in that verse («أَوْ تَرْقَىٰ»).
+- A merged particle: «أَلَّا» (أنْ + لا) is one حرف نصب, or two parts «أَ» (حرف نصب) + «لَّا» (حرف نفي); before a مرفوع verb
+  («أَلَّا يَرْجِعُ») it is the lightened أنّ, a حرف ناسخ. «إِلَّا» and «إِمَّا» that make a verb مجزوم («إِلَّا تَنفِرُوا») are حرف جزم; in «مِمَّن» and
   «عَمَّا» the «مِ» / «عَ» is the حرف جر. A verb made مجزوم by a conditional noun («وَمَن يُضْلِلِ ٱللَّهُ») takes that noun as "of".
 - A مجزوم ending with no mark is still سكون when it merges into the next word («نُمَكِّن لَّكُمْ», «تَكُن مَّعَ»), and so is
   a kasra taken before ٱل («يَشَإِ ٱللَّهُ»).
@@ -203,7 +205,7 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
 - Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم إن، خبر إن، مفعول أول، مفعول ثان، مفعول به،
   مفعول مطلق، ظرف، حال، تمييز، مستثنى، اسم لا، منادى، مفعول لأجله، مفعول معه، اسم مجرور، مضاف إليه، نعت،
   معطوف، توكيد، بدل، فعل ماض، فعل مضارع، فعل أمر، فعل ناقص (give "root": كون، صير، ليس…), حرف جر،
-  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف جر زائد، حرف.
+  حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف جر زائد، هاء السكت («مَالِيَهْ»)، حرف.
 - An extra preposition («كَفَىٰ بِاللَّهِ»، «هَلْ مِنْ خَالِقٍ») is "حرف جر زائد", and its noun keeps its own role with the sign
   "مقدرة". A letter the writing drops («عِبَادِ»، «هَادٍ»، «يَأْتِ») also makes the sign "مقدرة". A منادى whose particle is
   left out («رَبَّنَا») has no "of".
@@ -226,6 +228,7 @@ Submission (JSON): { "task": "<task id>", "glosses": [ { "n": <line>, "half": "s
   from 0>, "root": "<root>", "entry": "<dictionary entry id>", "explain": "<2 to 40 words copied from the entry>" } ] }
 - The word must carry the root, the entry must be that root's, and the quoted words must be the entry's
   own and name the word or its root. Find entries: https://dhadproject.org/api/lookup?word=<word>
+- A part of a book comes as numbered "lines" of 25 words (half is always "sadr"); explain a word once.
 - One point a gloss. Check on the server: dhad check <file>.
 
 SECTIONS MARKED BY AGREEMENT: structure, isnad, names, purpose, rhetoric
@@ -235,7 +238,7 @@ Task: a text (a book part, or a poem written as «sadr … ajuz», one line each
   structure (book parts): heading (≤ 15 words), verse (a verse inside prose, showing its two halves)
   isnad (book parts, and the chains of the hadith collections): chain (holds حدثنا، أخبرنا، عن، سمعت…), narrator (a
     name inside a chain, ≤ 12 words), unnamed (a man the chain does not name: رجل، شيخ، بعض أصحابه، امرأة…)
-  names (poems): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
+  names (poems, narrations, and parts of books, where a name is marked once, where it first comes): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
   rhetoric (poems): simile, metaphor, metonymy (≤ 25 words); antithesis and wordplay mark two words:
     { "text": "<first>", "label": "wordplay", "pair": { "text": "<second>" } }; a wordplay pair must look alike
   purpose (poems), no spans: { "task": "<task id>", "labels": [ one to three of مدح، هجاء، رثاء، غزل، فخر، وصف،
@@ -463,7 +466,7 @@ Submission (JSON):
 SECTION: LEMMATIZED LIBRARY (الجذور)
       node packages/cli/src/dhad.ts next --section lemma
       node packages/cli/src/dhad.ts draft <task-id>        every word in order, kind and root to fill
-Task: a poem part from the diwans: its "words" in order. Tag every word:
+Task: a poem part from the diwans, a group of verses of the Quran, or a narration: its "words" in order. Tag every word:
   { "w": "<the word>", "kind": "verb" | "noun" | "function" | "name", "root": "<root>" }
 - function: particles, pronouns, demonstratives, relatives (فِي، مِنْ، الذي، هذا، إنّ…), from a fixed list.
 - verb and noun need a root the dictionaries have (data/dictionaries/roots.txt), and the word must

@@ -3,7 +3,7 @@
 // It never calls an AI model.
 
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
@@ -449,8 +449,7 @@ async function hydrate(env: Env, payload: string): Promise<any> {
   const slim = JSON.parse(payload);
   if (slim?.shelf) return shelfTask(env, slim, packValue(env));
   const task = await fullTask(slim, async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
-  // A narration's rare words (gloss/hadith/…) are worked on its text as one line, as the gloss checker reads lines.
-  if (task?.section === "gloss" && task.hadith && !task.lines && typeof task.text === "string") task.lines = [{ n: 1, sadr: task.text, ajuz: "" }];
+  withWords(task);
   return task?.section === "meter" ? withReadings(task, READINGS) : task;
 }
 
@@ -509,7 +508,7 @@ function brief(task: any, notes: any[], env: Env): string {
   if (SHELF_SECTIONS.has(task.section)) lines.splice(2, 1, ...shelfBrief(task));
   if (task.section === "lemma") {
     lines[2] = 'Tag every word of the text, in order: { w: "<the word>", kind: "verb" | "noun" | "function" | "name", root: "<root>" (for verb and noun), form and slot (optional, for verbs and derived nouns) }. A function word (particle, pronoun, demonstrative, relative) must be one of the listed ones; a root must be one the dictionaries have (data/dictionaries/roots.txt) and the word must carry its letters. Another owner tags the same text without seeing yours; the site shows how far you agree. Start from: dhad draft <task-id>. Check with: dhad check <file>.';
-    lines.push(`Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
+    lines.push(task.hadith ? `Narration: ${task.hadith} (its text, as the collection gives it). Words: ${task.words?.length}.` : `Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
   }
   if (task.section === "morph") {
     lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. "found" lists what earlier owners found; only new finds score. Check with: dhad check <file>.';
@@ -599,6 +598,7 @@ function brief(task: any, notes: any[], env: Env): string {
     }
   }
   if (MARKUP[task.section] && task.hadith && !chainCollection(task.id)) lines.push(`Narration: ${task.hadith} (its text, as the collection gives it; a Quran quotation stands between ﴿ ﴾).`);
+  if (task.section === "names" && task.book) lines.push(`Book: ${task.book.title}, by ${task.book.author}. Part ${task.book.part} of ${task.book.parts}. Mark each name once, where it first comes in the part.`);
   if (task.section === "verse") {
     lines[2] = 'Vowel each verse this book quotes, exactly as the book writes it (not as a diwan has it), and name its meter: { task, meter?, lines: [{ n, sadr, ajuz, meter? }] }. A line may name its own meter: a run can join two poems. A line where «...» is prose, not a verse: { n, not_verse: true, reason }. A verse no meter fits as the book writes it: { n, unscannable: true, reason }. Check with: dhad check <file>.';
     lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Lines: ${task.lines?.length}.${task.meter_hint ? " The book names the meter: " + task.meter_hint + "." : ""}`);
@@ -613,6 +613,9 @@ function brief(task: any, notes: any[], env: Env): string {
     if (task.hadith) {
       lines[2] = 'Explain the hard words of this narration from the dictionaries (شرح الغريب). Its text is one line: for each word { n: 1, half: "sadr", i: <word index from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Find entries with: https://dhadproject.org/api/lookup?word=<word> . Check with: dhad check <file>.';
       lines[lines.length - 1] = `Narration: ${task.hadith}.`;
+    } else if (task.book) {
+      lines[2] = 'Explain the words of this part of a book that a reader today would stop at, from the dictionaries (شرح الغريب). "lines" is the text cut into numbered lines: for each word { n: <line>, half: "sadr", i: <word index in the line, from 0>, root, entry: "<dictionary entry id, e.g. dict/0711IbnManzurIfriqi.LisanCarab.JK000880/e02771>", explain: "<2 to 40 words copied from that entry that explain it>" }. Explain a word once, where it first comes. Find entries with: https://dhadproject.org/api/lookup?word=<word> . Check with: dhad check <file>.';
+      lines[lines.length - 1] = `Book: ${task.book.title}, by ${task.book.author}. Part ${task.book.part} of ${task.book.parts}.`;
     }
   }
   if (task.section === "irab") {
@@ -637,8 +640,11 @@ const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = task
 async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
   if (section === "scan" && Math.random() < 0.8) { const p = await randomPage(env); if (p) return p; }
   const at = Math.random();
+  // The names and hard words of a poem or a narration take minutes, those of a part of a book much longer, and the books
+  // are many more: three picks in four stay with the short texts.
+  const short = (section === "names" || section === "gloss") && Math.random() < 0.75 ? "AND instr(id, '/part') = 0" : "";
   const pick = (cmp: string, dir: string) => env.DB.prepare(
-    `SELECT id, section, payload, price, status, created_at FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
+    `SELECT id, section, payload, price, status, created_at FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? ${short} AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
   ).bind(section, at, who).first<TaskRow>();
   return (await pick(">=", "ASC")) ?? (await pick("<", "DESC")) ?? (section === "scan" ? randomPage(env) : null);
 }
@@ -1467,7 +1473,7 @@ function pageOf(env: Env, id: string): string {
   if (kind === "wit") return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (kind === "bio" || kind === "proverb" || kind === "oss" || kind === "spell") return q(id, "text");
   // A narration's chain is read on the narration's own page; a sura's groups on the sura's page.
-  if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss" || kind === "said") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
+  if ((kind === "isnad" || kind === "names" || kind === "rhetoric" || kind === "gloss" || kind === "lemma" || kind === "said") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
   if ((kind === "irab" || kind === "gloss" || kind === "lemma" || kind === "names") && base === "quran" && /^s\d{3}/.test(item)) return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
   if (/^p\d/.test(item)) return q(`meter/${base}/${item.replace(/-c\d+$/, "")}`, "poem");
   if (/^part\d/.test(item)) return q(`citation/${base}/${item}`, "part");
@@ -1820,7 +1826,7 @@ async function hadithOne(env: Env, id: string) {
  * marks count in (the narration's, page marks dropped, a Quran quotation between ﴿ ﴾).
  */
 async function hadithWork(env: Env, hadith: string) {
-  const ids = ["names", "rhetoric", "gloss", "said"].map((s) => `${s}/hadith/${hadith}`);
+  const ids = ["names", "rhetoric", "gloss", "said", "lemma"].map((s) => `${s}/hadith/${hadith}`);
   const { tasks, work } = await layerWork(env, ids);
   if (!tasks.size) return null;
   const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id IN (?, ?, ?) AND section <> 'said' LIMIT 1").bind(...ids.slice(0, 3)).first<{ payload: string }>();
@@ -1835,10 +1841,17 @@ async function hadithWork(env: Env, hadith: string) {
       const latest = subs.reduce((a: any, b: any) => (!a || b.at > a.at ? b : a), null);
       L.list = ((latest?.result?.glosses ?? []) as any[]).map((g) => ({ i: g.i, word: words[g.i] ?? "", root: g.root, entry: g.entry, explain: g.explain,
         owners: subs.filter((x: any) => (x.result?.glosses ?? []).some((y: any) => y.i === g.i && y.root === g.root)).length }));
-    } else L.marks = gatherMarks(text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, ...(m.at ? { at: m.at } : {}), owners: m.owners }));
+    } else if (s === "lemma") L.roots = agreedRoots(subs);
+    else L.marks = gatherMarks(text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, ...(m.at ? { at: m.at } : {}), owners: m.owners }));
     out[s] = L;
   }
   return out;
+}
+/** The roots of a narration's words, each word once, with how many owners gave the word that root. */
+function agreedRoots(subs: { result: any }[]) {
+  const n = new Map<string, { word: string; root: string; by: Set<number> }>();
+  subs.forEach((s, o) => { for (const t of (s.result?.words ?? []) as any[]) if ((t.kind === "verb" || t.kind === "noun") && t.root) { const k = `${morphFold(String(t.w))}:${morphFold(String(t.root))}`, x = n.get(k) ?? { word: String(t.w), root: String(t.root), by: new Set<number>() }; x.by.add(o); n.set(k, x); } });
+  return [...n.values()].map((x) => ({ word: x.word, root: x.root, owners: x.by.size }));
 }
 async function hadithExplained(env: Env, id: string) {
   const rows = (await env.DB.prepare("SELECT source, ext_id, score, payload, fetched FROM hadith_explanations WHERE hadith = ? ORDER BY score DESC LIMIT 3").bind(id).all<any>()).results;
@@ -2129,9 +2142,9 @@ async function lemmaDetail(env: Env, id: string) {
 /** Where a root occurs in the tagged diwans: words and the poems they are in. */
 async function occurrences(env: Env, root: string) {
   const r = (await env.DB.prepare(
-    "SELECT l.task_id, l.word, json_extract(t.payload, '$.poem.poet') AS poet, json_extract(t.payload, '$.poem.opening') AS opening FROM lemma_index l JOIN tasks t ON t.id = l.task_id WHERE l.root = ? GROUP BY l.task_id, l.word LIMIT 40",
+    "SELECT l.task_id, l.word, json_extract(t.payload, '$.poem.poet') AS poet, json_extract(t.payload, '$.poem.opening') AS opening, json_extract(t.payload, '$.hadith') AS hadith FROM lemma_index l JOIN tasks t ON t.id = l.task_id WHERE l.root = ? GROUP BY l.task_id, l.word LIMIT 40",
   ).bind(morphFold(root)).all<any>()).results;
-  return { root, occurrences: r.map((x) => ({ task: x.task_id, poem: x.task_id.replace(/^lemma\//, "meter/").replace(/-c\d+$/, ""), word: x.word, poet: x.poet, opening: x.opening })) };
+  return { root, occurrences: r.map((x) => ({ task: x.task_id, poem: x.task_id.replace(/^lemma\//, "meter/").replace(/-c\d+$/, ""), word: x.word, poet: x.poet, opening: x.opening, ...(x.hadith ? { hadith: x.hadith } : {}) })) };
 }
 
 /**
@@ -2636,14 +2649,14 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
   const sajRows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind("saj/" + id.slice("citation/".length)).all<{ owner: string; output: string }>()).results;
   const saj = sajRows.length ? { owners: new Set(sajRows.map((r) => r.owner)).size, runs: JSON.parse(sajRows[sajRows.length - 1].output).runs } : null;
   // Headings and verses inside the prose, and the chains of narrators: each mark with how many owners gave it.
-  const rest = id.slice("citation/".length), lids = ["structure", "isnad", "saj"].map((s) => `${s}/${rest}`);
+  const rest = id.slice("citation/".length), lids = ["structure", "isnad", "saj", "names", "gloss"].map((s) => `${s}/${rest}`);
   const { tasks, work } = await layerWork(env, lids);
   const layers: Record<string, any> = {};
   for (const lid of lids) {
     const s = lid.split("/")[0], t = tasks.get(lid);
     const subs = [...(work.get(lid)?.entries() ?? [])].map(([owner, w]) => ({ owner, ...w }));
     layers[s] = { task: t ? lid : null, status: t?.status ?? null, owners: subs.length,
-      ...(s === "saj" ? {} : { marks: gatherMarks(task.text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, owners: m.owners })) }) };
+      ...(s === "saj" ? {} : s === "gloss" ? { list: partGlosses(task.text, subs) } : { marks: gatherMarks(task.text, subs).filter((m) => m.start !== undefined).map((m) => ({ label: m.label, start: m.start, end: m.end, owners: m.owners })) }) };
   }
   // The verses this part quotes (verse/<part>/rNNN): each line's place, and once accepted its vowelling and feet.
   const vrows = (await env.DB.prepare("SELECT id, status, payload FROM tasks WHERE id >= ? AND id < ? AND +section = 'verse' ORDER BY id").bind(`verse/${rest}/r`, upTo(`verse/${rest}/r`)).all<any>()).results;
@@ -2662,6 +2675,13 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
   }
   layers.verse = { tasks: vrows.filter((r) => r.status !== "done").map((r) => r.id), total: verses.length, n: verses.filter((v) => v.sadr_v).length, verses };
   return { id, status: row.status, book: task.book, source: task.source, text: task.text, found, refs, slips, editions, view, saj, layers };
+}
+
+/** The hard words of a part of a book: the latest owner's, each with its place in the text and how many owners explained
+ *  the same word from the same root. */
+function partGlosses(text: string, subs: { result: any; at: number }[]) {
+  const latest = subs.reduce((a: any, b: any) => (!a || b.at > a.at ? b : a), null), G = (latest?.result?.glosses ?? []) as any[], P = prosePlace(text, G);
+  return G.flatMap((g, k) => (P[k] ? [{ ...P[k]!, word: text.slice(P[k]!.start, P[k]!.end), root: g.root, entry: g.entry, explain: g.explain, owners: subs.filter((x) => (x.result?.glosses ?? []).some((y: any) => y.n === g.n && y.i === g.i && y.root === g.root)).length }] : []));
 }
 
 /** One poem: every part merged, with the accepted vowelled text and feet where a part is done. */

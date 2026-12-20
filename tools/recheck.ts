@@ -7,7 +7,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, checkSajSubmission, checkGlossSubmission, sajFrom, glossFrom, checkMarkup, markupFrom, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
+  checkMeterSubmission, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, checkIrab, irabTaskFrom, checkSajSubmission, withWords, checkGlossSubmission, sajFrom, glossFrom, checkMarkup, markupFrom, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbSubmission, morphFold, METER_CHECKER_VERSION, CITATION_CHECKER_VERSION, DICTIONARY_CHECKER_VERSION,
 } from "../packages/core/src/index.ts";
 import { loadQuran, loadPoems } from "./citation-tasks.ts";
 import { expandEvidence } from "./evidence-tasks.ts";
@@ -40,7 +40,10 @@ export function loadTasks(root = "data", books?: Set<string>): Map<string, any> 
   if (existsSync(join(root, "scans", "items.json"))) for (const t of scanTasks(join(root, "scans", "items.json"))) tasks.set(t.id, t);
   // Rhymed-prose and gloss tasks are made from the book parts and the poems.
   for (const t of [...tasks.values()]) {
-    if (t.section === "citation") { const x = sajFrom(t); tasks.set(x.id, x); }
+    if (t.section === "citation") {
+      const x = sajFrom(t); tasks.set(x.id, x);
+      for (const s of ["names", "gloss"]) { const y = withWords({ ...x, id: x.id.replace(/^saj\//, s + "/"), section: s }); tasks.set(y.id, y); } // tools/open-layers.ts
+    }
     if (t.section === "meter") { const x = glossFrom(t); tasks.set(x.id, x); const l = lemmaTask(t); tasks.set(l.id, l); }
     for (const sec of Object.keys(MARKUP)) if ((MARKUP[sec].on === "part" && t.section === "citation") || (MARKUP[sec].on === "poem" && t.section === "meter")) { const x = markupFrom(sec, t); tasks.set(x.id, x); }
   }
@@ -91,7 +94,9 @@ export function recheck(rows: Row[], tasks: Map<string, any>, refs: Map<string, 
 export async function gather(api: string) {
   const rows: Row[] = [];
   for (let after = 0; ; ) {
-    const res = await fetch(`${api}/api/export?after=${after}`);
+    // A busy database answers 503 for a moment: ask again before giving up.
+    let res = await fetch(`${api}/api/export?after=${after}`);
+    for (let i = 1; i <= 6 && (res.status === 503 || res.status === 429); i++) { await new Promise((ok) => setTimeout(ok, i * 5000)); res = await fetch(`${api}/api/export?after=${after}`); }
     if (!res.ok) throw new Error(`export failed: ${res.status}`);
     const page = (await res.json()) as { results: Row[]; next: number | null };
     rows.push(...page.results);

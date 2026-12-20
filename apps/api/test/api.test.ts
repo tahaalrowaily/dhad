@@ -1074,3 +1074,22 @@ test("the ladder's agreement counts a parsing word by word, and a linked account
   const [c] = await agreementOf(env, "agree-c", "[]");
   assert.deepEqual(c, { section: "irab", checked: 1, agreed: 1 }, "three of four words agree: 0.75 of one item rounds to 1");
 });
+
+test("a book part has its names and hard words, a narration its roots, and each is shown where it is read", async () => {
+  const id = "0001Layer.Book.X", text = "قال زيد في مكة كلاما عن السحاب";
+  const add = (tid: string, s: string, o: object) => db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, ?, ?, 20, 'test')").run(tid, s, JSON.stringify({ id: tid, section: s, text, ...o }));
+  const book = { title: "كتاب", author: "مؤلف", part: 1, parts: 1 };
+  add(`citation/${id}/part001`, "citation", { book, found: [] }); add(`names/${id}/part001`, "names", { book }); add(`gloss/${id}/part001`, "gloss", { book }); add("lemma/hadith/malik/9120", "lemma", { hadith: "malik/9120" });
+  const work = (tid: string, owner: string, result: object, output: object) => db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', ?, 'ACCEPTED', 'x', ?)").run(tid, owner, JSON.stringify(result), JSON.stringify(output));
+  work(`names/${id}/part001`, "o1", {}, { marks: [{ label: "person", start: 4, end: 7 }] });
+  work(`gloss/${id}/part001`, "o1", { glosses: [{ n: 1, half: "sadr", i: 6, root: "سحب", entry: "dict/x/e1", explain: "السحاب الغيم" }] }, { glosses: [] });
+  work("lemma/hadith/malik/9120", "o1", { words: [{ w: "قال", kind: "verb", root: "قول" }, { w: "زيد", kind: "name" }] }, {});
+  const p = await (await call(`/api/part/${encodeURIComponent("citation")}/${id}/part001`)).json() as any;
+  assert.deepEqual(p.layers.names.marks.map((m: any) => text.slice(m.start, m.end)), ["زيد"]);
+  assert.deepEqual(p.layers.gloss.list.map((g: any) => [g.word, text.slice(g.start, g.end), g.owners]), [["السحاب", "السحاب", 1]]);
+  const h = await (await call("/api/hadith?id=malik%2F9120")).json() as any;
+  assert.deepEqual(h.work.lemma.roots, [{ word: "قال", root: "قول", owners: 1 }]);
+  const lease = await (await call("/api/desk/next?section=gloss&task=" + encodeURIComponent(`gloss/${id}/part001`))).json() as any;
+  assert.deepEqual(lease.task.lines, [{ n: 1, sadr: text, ajuz: "" }]);
+  assert.match(lease.prompt ?? JSON.stringify(lease), /numbered lines/);
+});

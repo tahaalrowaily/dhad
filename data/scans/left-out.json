@@ -2078,7 +2078,7 @@
    "title": "[Vetus et novum Testamentum Syriace ..",
    "author": "Lee, Samuel, 1783-1852",
    "year": "1823",
-   "reason": "catalogued as Arabic and an undetermined language: not wholly Arabic"
+   "reason": "scripture or liturgy of another faith"
   },
   {
    "id": "b29304234",
@@ -2156,13 +2156,6 @@
    "author": "Herzogliche Bibliothek (Gotha, Germany)",
    "year": "1826",
    "reason": "a manuscript, not a print"
-  },
-  {
-   "id": "almukhtarminkutu00silv",
-   "title": "المختار من كتب أئمة التفسير و العربية في كشف الغطاء عن غوامض الاصطلاحات النحوية و اللغوية : و هو تكملة كتاب الأنيس المفيد للطالب المستفيد",
-   "author": "Silvestre de Sacy, A. I. (Antoine Isaac), 1758-1838",
-   "year": "1827",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
   },
   {
    "id": "b29320604",
@@ -2387,13 +2380,6 @@
    "author": "رستم، أسد",
    "year": "1832",
    "reason": "a second copy of AAlexandrina-204331"
-  },
-  {
-   "id": "b29338645",
-   "title": "The aphorisms ...",
-   "author": "Hippocrates. n 80119944 n 80119944",
-   "year": "1832",
-   "reason": "catalogued as Arabic and an undetermined language: not wholly Arabic"
   },
   {
    "id": "bub_gb_N50_AAAAYAAJ",
@@ -2722,7 +2708,7 @@
    "title": "er-i Dvn- Al el-Murtaá",
    "author": "Al ibn Ab lib, Caliph, 600 (ca.)-661",
    "year": "1839",
-   "reason": "catalogued as Arabic and Ottoman Turkish: not wholly Arabic"
+   "reason": "a Persian or Ottoman Turkish book (its catalogue title), not Arabic"
   },
   {
    "id": "gtuislamicmanuscript65",
@@ -3513,14 +3499,14 @@
    "title": "Histoire des Berbères et des dynasties musulmanes de l'Afrique septentrionale",
    "author": "Ibn Khaldūn, 1332-1406",
    "year": "1847",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
+   "reason": "a second copy of histoiredesberb01abda (another library's scan of the same printing)"
   },
   {
    "id": "histoiredesberbe02ibnk",
    "title": "Histoire des Berbères et des dynasties musulmanes de l'Afrique septentrionale",
    "author": "Ibn Khaldūn, 1332-1406",
    "year": "1847",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
+   "reason": "a second copy of histoiredesberb00abda (another library's scan of the same printing)"
   },
   {
    "id": "ldpd_in00034334714_000",
@@ -3863,7 +3849,7 @@
    "title": "[New Testament in Arabic",
    "author": "",
    "year": "1850",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "scripture or liturgy of another faith"
   },
   {
    "id": "princeton_aco004286",
@@ -3961,7 +3947,7 @@
    "title": "Specimen e literis orientalibus exhibens Librum Geneseos, secundum Arabicam Pentateuchi Samaritani versionem",
    "author": "Abu Sa'd ibn Abi al-Husain, al-Smir",
    "year": "1851",
-   "reason": "catalogued as Arabic and Hebrew: not wholly Arabic"
+   "reason": "scripture or liturgy of another faith"
   },
   {
    "id": "specimentheolog00unkngoog",
@@ -4573,20 +4559,6 @@
    "reason": "a second copy of AAlexandrina-145878 (checked by eye)"
   },
   {
-   "id": "analectessurlhis11maqq",
-   "title": "Analectes sur l'histoire et la littérature des Arabes d'Espagne",
-   "author": "Maqqarī, Aḥmad ibn Muḥammad, -1631 or 1632",
-   "year": "1855",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
-  },
-  {
-   "id": "analectessurlhis12maqq",
-   "title": "Analectes sur l'histoire et la littérature des Arabes d'Espagne",
-   "author": "Maqqarī, Aḥmad ibn Muḥammad, -1631 or 1632",
-   "year": "1855",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
-  },
-  {
    "id": "analectessurlhis21maqq",
    "title": "Analectes sur l'histoire et la littérature des Arabes d'Espagne",
    "author": "Maqqarī, Aḥmad ibn Muḥammad, -1631 or 1632",
@@ -4846,13 +4818,6 @@
    "reason": "religious work outside the Sunni tradition"
   },
   {
-   "id": "descriptiondelaf00bakr",
-   "title": "Description de l'Afrique septentrionale",
-   "author": "Bakrī, Abū ʻUbayd ʻAbd Allāh ibn ʻAbd al-ʻAzīz, 1040-1094",
-   "year": "1857",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
-  },
-  {
    "id": "MS.ARA.1955",
    "title": "تاريخ",
    "author": "",
@@ -4970,27 +4935,6 @@
    "author": "خليل بن إسحاق الجندي",
    "year": "1858",
    "reason": "a manuscript, not a print"
-  },
-  {
-   "id": "p1daslebenmuhamm01ibnhuoft",
-   "title": "Das Leben Muhammed's nach Muhammed Ibn Ishâk;",
-   "author": "Ibn Hishm, 'Abd al-Malik",
-   "year": "1858",
-   "reason": "catalogued as Arabic and German: not wholly Arabic"
-  },
-  {
-   "id": "p2daslebenmuhamm01ibnhuoft",
-   "title": "Das Leben Muhammed's nach Muhammed Ibn Ishâk;",
-   "author": "Ibn Hishm, 'Abd al-Malik",
-   "year": "1858",
-   "reason": "catalogued as Arabic and German: not wholly Arabic"
-  },
-  {
-   "id": "pt2daslebenmuham01ibnh",
-   "title": "Das Leben Muhammed's nach Muhammed Ibn Ishâk;",
-   "author": "Ibn Hishm, 'Abd al-Malik",
-   "year": "1858",
-   "reason": "catalogued as Arabic and German: not wholly Arabic"
   },
   {
    "id": "shararbalbar00zarr",
@@ -5284,7 +5228,7 @@
    "title": "Hagadah shel Pesa im perush Rinah i-yeshu",
    "author": "",
    "year": "1861",
-   "reason": "catalogued as Arabic and jud, eo-, bic, &, Hebrew, rew: not wholly Arabic"
+   "reason": "scripture or liturgy of another faith"
   },
   {
    "id": "kitabalzabur00barguoft",
@@ -5886,21 +5830,21 @@
    "title": "Die vier Evangelien, arabisch;",
    "author": "Lagard, Paul de",
    "year": "1864",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "dievierevangeli00lagagoog",
    "title": "Die vier Evangelien Arabisch",
    "author": "Paul de Lagarde",
    "year": "1864",
-   "reason": "catalogued as Arabic and German: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "dievierevangelie00laga",
    "title": "Die vier Evangelien, arabisch;",
    "author": "Lagard, Paul de",
    "year": "1864",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "kitbtrkhalaraqtm00ligu",
@@ -6320,7 +6264,7 @@
    "title": "ديوان عارف حكمت بك افندي",
    "author": "عارف حكمت",
    "year": "1866",
-   "reason": "catalogued as Arabic and Ottoman Turkish, Persian: not wholly Arabic"
+   "reason": "a Persian or Ottoman Turkish book (its catalogue title), not Arabic"
   },
   {
    "id": "diwanfar00fartuoft",
@@ -7657,21 +7601,21 @@
    "title": "منتهى الأرب",
    "author": "صفي‌پور، عبد الرحيم بن عبد الكريم",
    "year": "1871",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "an Arabic-Persian dictionary: its explanations are Persian"
   },
   {
    "id": "McGillLibrary-rbsc_isl_folio_PJ6636P4S241871_v2-17292",
    "title": "منتهى الأرب",
    "author": "صفي‌پور، عبد الرحيم بن عبد الكريم",
    "year": "1871",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "an Arabic-Persian dictionary: its explanations are Persian"
   },
   {
    "id": "McGillLibrary-rbsc_isl_folio_PJ6636P4S241871_V3-4-17294",
    "title": "منتهى الأرب",
    "author": "صفي‌پور، عبد الرحيم بن عبد الكريم",
    "year": "1871",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "an Arabic-Persian dictionary: its explanations are Persian"
   },
   {
    "id": "mirf1288binikiy00pari",
@@ -7860,7 +7804,7 @@
    "title": "Bible in Arabic",
    "author": "",
    "year": "1872",
-   "reason": "catalogued as Arabic and an undetermined language: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "bub_gb_UotVAAAAcAAJ",
@@ -8119,7 +8063,7 @@
    "title": "Durar-i naz̤īd : Sharḥ-i Qaṣīdah-ʼi Farazdaq-i Tamīmī dar madḥ-i Imām-i humām Ḥaz̤rat Zayn al-ʻĀbidīn",
    "author": "Bilgrāmī, Jamīl Aḥmad",
    "year": "1873",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "a Persian or Ottoman Turkish book (its catalogue title), not Arabic"
   },
   {
    "id": "MS.ARA.55a",
@@ -8462,7 +8406,7 @@
    "title": "The Book of Hebrew roots;",
    "author": "Marwn ibn Janh, Abu al-Wald, called Rabbi Jonah",
    "year": "1875",
-   "reason": "catalogued as Arabic and Hebrew: not wholly Arabic"
+   "reason": "Arabic printed in Hebrew letters"
   },
   {
    "id": "columbia_aco001267",
@@ -8882,7 +8826,7 @@
    "title": "The Qurán",
    "author": "",
    "year": "1876",
-   "reason": "catalogued as Arabic and Urdu: not wholly Arabic"
+   "reason": "a printed Quran: the Quran is never retyped"
   },
   {
    "id": "unset0000anon_e8q8",
@@ -9480,13 +9424,6 @@
    "reason": "religious work outside the Sunni tradition"
   },
   {
-   "id": "hadhaghunyatalmu0001ha",
-   "title": "Hadha ghunyat al-mutamalli fi sharh Munyat al-musalli al-mushtahir bi-sharh al-kabir",
-   "author": "01 Halabi, Ibrahim ibn Muhammad, d. 1549 or 50",
-   "year": "1879",
-   "reason": "catalogued as Arabic and Ottoman Turkish: not wholly Arabic"
-  },
-  {
    "id": "nyu_aco001511",
    "title": "كتاب أخبار الأول فيمن تصرف في مصر من أرباب الدول",
    "author": "إسحاقي، محمد بن عبد المعطي",
@@ -9701,7 +9638,7 @@
    "title": "Anwar-i-Suhayli; or, The lights of Canopus;",
    "author": "Bdp'",
    "year": "1880",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "Arabic letters beside Syriac, Hebrew or Persian: not an Arabic text"
   },
   {
    "id": "b30575692",
@@ -11241,7 +11178,7 @@
    "title": "The book of Kalilah and Dimnah; tr. from Arabic into Syriac",
    "author": "Bdp'",
    "year": "1884",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "Arabic letters beside Syriac, Hebrew or Persian: not an Arabic text"
   },
   {
    "id": "bookofsindibador00sind",
@@ -11431,13 +11368,6 @@
    "author": "Anonymous",
    "year": "1884",
    "reason": "religious work outside the Sunni tradition"
-  },
-  {
-   "id": "unset0000unse_f1l0",
-   "title": "مبادي القراءة السريانية",
-   "author": "منصور الحكيم الغسطاوي",
-   "year": "1884",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
   },
   {
    "id": "voyageenespagned00sauv",
@@ -12480,7 +12410,7 @@
    "title": "Ābi zendegānī : ayab al-shayk ala shabāb",
    "author": "",
    "year": "1886",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "no author named (a press or a body); printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
   },
   {
    "id": "bibliothecaarab02unkngoog",
@@ -12529,7 +12459,7 @@
    "title": "Khulāṣat al-wafä'",
    "author": "Ikhwān al-Ṣafāʼ",
    "year": "1886",
-   "reason": "catalogued as Arabic and German: not wholly Arabic"
+   "reason": "author's death year not found; printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
   },
   {
    "id": "khulatalwafbiikh01ikhwuoft",
@@ -13019,7 +12949,7 @@
    "title": "Kalilah u Dimnah. [The fables of Bdpa';",
    "author": "Bdp'",
    "year": "1887",
-   "reason": "catalogued as Arabic and Persian: not wholly Arabic"
+   "reason": "Arabic letters beside Syriac, Hebrew or Persian: not an Arabic text"
   },
   {
    "id": "mauxetcames00campgoog",
@@ -13496,13 +13426,6 @@
    "author": "Connecticut , Connecticut Adjutant -General's Office",
    "year": "1888",
    "reason": "author's death year not found; printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
-  },
-  {
-   "id": "nozhetelhadihist01ifra",
-   "title": "Nozhet-elhâdi; histoire de la dynastie saadienne au Maroc (1511-1670) texte arabe",
-   "author": "Ifrānī, Muḥammad al-Ṣaghīr ibn Muḥammad, approximately 1669-approximately 1738",
-   "year": "1888",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
   },
   {
    "id": "nozhetelhadihist02ifra",
@@ -14678,7 +14601,7 @@
    "title": "Tarikh ed-Duwal : (Histoire des dynasties",
    "author": "Bar Hebraeus, 1226-1286",
    "year": "1890",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "unset0000auth_c9a2",
@@ -16225,7 +16148,7 @@
    "title": "An Arabic version of the Epistles of St. Paul to the Romans, Corinthians, Galatians, with part of the Epistle to the Ephesians from the ninth century MS. in the Convent of St. Catherine on Mount Sinai;",
    "author": "Gibson, Margaret Dunlop, 1843-1920",
    "year": "1894",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "scripture or liturgy of another faith"
   },
   {
    "id": "auc_aco000635",
@@ -16323,7 +16246,7 @@
    "title": "‏كتاب زبدة كشف الممالك وبيان الطرق والمسالك /٢٠٠ي",
    "author": "‏ابن شاهين: خليل",
    "year": "1894",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
+   "reason": "a second copy of AAlexandrina-160716 (another library's scan of the same printing)"
   },
   {
    "id": "ldpd_15284335_000",
@@ -16400,7 +16323,7 @@
    "title": "Sborniki pritch Vardana : materīaly dli͡a istorīi srednevi͡ekovoĭ armi͡anskoĭ literatury",
    "author": "Marr, Nikolaĭ I͡Akovlevich, 1864-1934",
    "year": "1894",
-   "reason": "catalogued as Arabic and Russian, arm: not wholly Arabic"
+   "reason": "Armenian and Arabic fables in an edition in Russian: not wholly Arabic"
   },
   {
    "id": "sifrfhijamkitba00guidgoog",
@@ -17250,25 +17173,11 @@
    "reason": "Christian church history or devotion"
   },
   {
-   "id": "allamaalshahiyah0001iqle",
-   "title": "اللمعة الشهية",
-   "author": "إقليميس يوسف داود",
-   "year": "1896",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
    "id": "alsansyahpetitt00lucigoog",
    "title": "al-Sanūsīyah: Petit traité de théologie musulmane",
    "author": "Muḥammad ibn Yūsuf Sanūsī, Jean Dominique Luciani",
    "year": "1896",
    "reason": "author's death year not found; printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
-  },
-  {
-   "id": "amrietslibaedepa0000henr",
-   "title": "أخبار بطاركة كرسي المشرق",
-   "author": "Henricus Gismondi",
-   "year": "1896",
-   "reason": "catalogued as Arabic and Latin: not wholly Arabic"
   },
   {
    "id": "apocryphasinait02gibsgoog",
@@ -17320,13 +17229,6 @@
    "reason": "catalogued as Arabic and English: not wholly Arabic"
   },
   {
-   "id": "coursdelangueara0000auth",
-   "title": "كتاب الاصول الجلية في نحو اللغة الآرامية على كلا مذهي الشرقيين والغربيين",
-   "author": "القس يعقوب اوجين الكلداني",
-   "year": "1896",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
    "id": "dailynewscookbo00unkngoog",
    "title": "The Daily News Cook Book, Being a Reprint from The Chicago Record Cook Book ...",
    "author": "Mary Mott Chesbrough",
@@ -17355,20 +17257,6 @@
    "reason": "catalogued as Arabic and German, Hebrew: not wholly Arabic"
   },
   {
-   "id": "grammairedelalan0000sagr",
-   "title": "كتاب اللمعة الشهية في نحو اللغة السريانية على كلا مذهبي الغربيين و الشرقيين",
-   "author": "اقليميس يوسف داود",
-   "year": "1896",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
-   "id": "grammairedelalan0000sagr_i2h4",
-   "title": "كتاب اللمعة الشية في نحو اللغة السريانية",
-   "author": "اقليميس يوسف داود",
-   "year": "1896",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
    "id": "gri_33125008032456",
    "title": "Le livre de l'avertissement et de la revision;",
    "author": "Masʻūdī, d. 956?",
@@ -17394,7 +17282,7 @@
    "title": "Les réflexions sur l'ame",
    "author": "Baya ibn Ysuf ibn Bd, 11th cent",
    "year": "1896",
-   "reason": "catalogued as Arabic and Hebrew: not wholly Arabic"
+   "reason": "scripture or liturgy of another faith"
   },
   {
    "id": "madrasetelazwagc00jalauoft",
@@ -17810,13 +17698,6 @@
    "reason": "author's death year not found; printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
   },
   {
-   "id": "alkitabseugramma0000pgeo",
-   "title": "الكتاب في نحو اللغة الآرامية السريانية الكلدانية وصرفها وشعرها",
-   "author": "القس جرجس الرزي",
-   "year": "1897",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
    "id": "assemblies00kasiuoft",
    "title": "Assemblies",
    "author": "Kasim ibn 'Ali, called al-Hariri",
@@ -17968,7 +17849,7 @@
    "title": "[Gospel of St. John; a new translation from the Greek.]",
    "author": "",
    "year": "1897",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "no author named (a press or a body); printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
   },
   {
    "id": "ilattrkhalabar00agoog",
@@ -18370,13 +18251,6 @@
    "reason": "author's death year not found; printed by 1900, but its subject is not known, so it may be a religious work of an unknown author"
   },
   {
-   "id": "allamaalshahiyah0002iqle",
-   "title": "اللمعة الشهية",
-   "author": "إقليميس يوسف داود",
-   "year": "1898",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
    "id": "asbabalnuzul00widauoft",
    "title": "Asbab al-nuzul",
    "author": "Wid, 'Al ibn Amad, d. 1075 or 6",
@@ -18634,13 +18508,6 @@
    "author": "الاب لويس شيخو",
    "year": "1898",
    "reason": "Cheikho's life of Bar Hebraeus, a churchman"
-  },
-  {
-   "id": "vol2grammairedel0000sagr",
-   "title": "كتاب اللمعة الشهية في نحو اللغة السريانية [المجلد الثاني]",
-   "author": "السيد اقليميس يوسف داود",
-   "year": "1898",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
   },
   {
    "id": "AAlexandrina-046927",
@@ -18991,13 +18858,6 @@
    "author": "Mr ibn Sulaymn, 13th cent",
    "year": "1899",
    "reason": "religious work outside the Sunni tradition"
-  },
-  {
-   "id": "albattanisivealb00batt",
-   "title": "Al-Battānī sive Albatenii Opus astronomicum / Ad fidem codicis escurialensis arabice editum, latine versum, adnotationibus instructum a Carolo Alphonso Nallino",
-   "author": "Battānī, Muḥammad ibn Jābir, -929",
-   "year": "1899",
-   "reason": "catalogued as Arabic and Latin: not wholly Arabic"
   },
   {
    "id": "alkitbalmuqaddas00unse",
@@ -20341,7 +20201,7 @@
    "title": "كتاب تحفة الانام مختصر تاريخ الاسلام",
    "author": "فاخوري، عبد الباسط بن علي.",
    "year": "1902",
-   "reason": "a second copy of AAlexandrina-028117"
+   "reason": "a second copy of kitbtufatalanmmu00fkhr (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-187910",
@@ -21062,14 +20922,7 @@
    "title": "كتاب المناهج في النحو والمعاني عند السريان",
    "author": "جبريل القرداحي",
    "year": "1903",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
-  },
-  {
-   "id": "almuhalifatalthl00riha",
-   "title": "[al-muhalifat al-thlathiat fi al-mamlakat al-haiwaniat = A triple alliance in the animal kingdom]",
-   "author": "Rihani, Ameen Fares, 1876-1940",
-   "year": "1903",
-   "reason": "catalogued as Arabic and English: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "arabischelesest01gr",
@@ -21664,7 +21517,7 @@
    "title": "متن التلخيص",
    "author": "القزويني، محمد بن عبد الرحمن",
    "year": "1904",
-   "reason": "a person of this name on Wikidata (Q131152274, محمد حسن اغامير) died 1379 AH"
+   "reason": "a second copy of columbia_aco001374 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-197436",
@@ -22679,7 +22532,7 @@
    "title": "[De sacerdoce; ancienne version Arabe",
    "author": "John Chrysostom, Saint, d. 407",
    "year": "1905",
-   "reason": "catalogued as Arabic and an undetermined language: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "ecoledenisibeson0000adda",
@@ -22693,7 +22546,7 @@
    "title": "Kita?b al-tajni?z ayya s?alwat al-mawti?.",
    "author": "Coptic Church",
    "year": "1905",
-   "reason": "catalogued as Arabic and cop: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "kitbalmaar00cheigoog",
@@ -22777,7 +22630,7 @@
    "title": "Synaxarium Alexandrinum",
    "author": "Coptic Church. Liturgy and ritual. Synaxary. Arabic",
    "year": "1905",
-   "reason": "catalogued as Arabic and Latin: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "princeton_aco001569",
@@ -23092,7 +22945,7 @@
    "title": "كتاب المحاسن والمساوئ",
    "author": "البيهقي، إبراهيم بن محمد",
    "year": "1906",
-   "reason": "a second copy of AAlexandrina-027938"
+   "reason": "a second copy of almahasinwaalmas008800 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-150846",
@@ -23470,7 +23323,7 @@
    "title": "[Gospel of St. Mark",
    "author": "",
    "year": "1906",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "handlistarranged00cambrich",
@@ -23484,7 +23337,7 @@
    "title": "كتاب المناهج في النحو والمعاني عند السريان",
    "author": "القس جبريل القرداحي",
    "year": "1906",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "kitabalwaf5v9fayd",
@@ -24149,7 +24002,7 @@
    "title": "New Testament",
    "author": "",
    "year": "1907",
-   "reason": "catalogued as Arabic and Greek: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "nubdhahtrkhyahfm00maks",
@@ -24247,14 +24100,14 @@
    "title": "كتاب رغبة الأحداث [الجزء الاول]",
    "author": "القس اسحق ارملة السرياني",
    "year": "1907",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "unset0000auth_t9i4",
    "title": "رغبة الأحداث اللغة السريانية - كتاب مبادئ القراءة والترجمة في اللغة السريانية [الجزء الأول]",
    "author": "الخوري اسحق أرملة",
    "year": "1907",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "verzeichnisdera00univgoog",
@@ -25227,21 +25080,21 @@
    "title": "سيرة الشهيدين مار بهنام و أخته ساره",
    "author": "Anonymous",
    "year": "1908",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "unset0000auth_c2g3",
    "title": "كتاب الالفاظ الفارسية المعربة",
    "author": "السيد ادى شير",
    "year": "1908",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "a second copy of AAlexandrina-064315 (another library's scan of the same printing)"
   },
   {
    "id": "unset0000auth_n5c0",
    "title": "كتاب رغبة الاحداث [الجزء الثاني]",
    "author": "القس اسحق ارملة السرياني",
    "year": "1908",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "AAlexandrina-009970",
@@ -25430,7 +25283,7 @@
    "title": "رسائل مصرية فرنسية",
    "author": "كامل، على فهمى.",
    "year": "1909",
-   "reason": "a French book (letters)"
+   "reason": "a second copy of aub_aco000263 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-191570",
@@ -25465,7 +25318,7 @@
    "title": "رسائل مصرية فرنسية",
    "author": "كامل، على فهمى.",
    "year": "1909",
-   "reason": "a second copy of AAlexandrina-187926"
+   "reason": "a second copy of aub_aco000263 (another library's scan of the same printing)"
   },
   {
    "id": "abrgdhistoiresai0000none",
@@ -25906,7 +25759,7 @@
    "title": "Türkçe kaside-yi münferice serhi : El-hikmet ül-münderice fi serh il-münferice",
    "author": "01 Ismail Ankaravî, d. 1631 or 2",
    "year": "1909",
-   "reason": "catalogued as Arabic and Ottoman Turkish: not wholly Arabic"
+   "reason": "a Persian or Ottoman Turkish book (its catalogue title), not Arabic"
   },
   {
    "id": "unset0000edit_m7c5",
@@ -26305,7 +26158,7 @@
    "title": "An Arabic history of Gujarat; Zafar ul-wálih bi Muzaffar wa ālih; by ʻAbdallah Mu.hammad bin ʻOmar Al-Makkí, Al-Āsafí",
    "author": "Ulughkhānī, ʻAbd Allāh Muḥammad ibn ʻUmar, approximately 1540-",
    "year": "1910",
-   "reason": "catalogued as Arabic and English: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "aub_aco000027",
@@ -26529,7 +26382,7 @@
    "title": "Emeth We- Emuna, Shaarei Teschuba [Hebrew text;",
    "author": "Maimonides, Moses, 1135-1204",
    "year": "1910",
-   "reason": "catalogued as Arabic and Hebrew: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "gospelofstmatthe00beyr",
@@ -27768,14 +27621,14 @@
    "title": "كتاب مبادئ القرآءة و الترجمة في اللغة السريانية [الجزء الاول] و كتاب التمرين في الترجمة السريانية للسنة الثانية [الجزء الثاني]",
    "author": "Anonymous",
    "year": "1911",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "unset0000anon_o3x3",
    "title": "التحفة الروحية]",
    "author": "Anonymous",
    "year": "1911",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "unset0000auth_a7s1",
@@ -27789,7 +27642,7 @@
    "title": "كتاب التمرين في الترجمة السريانية للسنة الثانية و هو الجزء الثاني من كتاب مبادئ القراءة و الترجمة السريانية",
    "author": "unknown",
    "year": "1911",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "unset0000unse_a4s9",
@@ -27922,21 +27775,21 @@
    "title": "الانتقاد على كتاب التمدن الاسلامى للفاضل جرجى زيدان",
    "author": "النعمانى، شبلى",
    "year": "1912",
-   "reason": "a second copy of AAlexandrina-028018 (checked by eye)"
+   "reason": "a second copy of McGillLibrary-isl_al_intiqad-ala_ds223z383271912-16549 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-151206",
    "title": "الانتقاد على كتاب التمدن الاسلامى للفاضل جرجى زيدان",
    "author": "النعمانى، شبلى",
    "year": "1912",
-   "reason": "a second copy of AAlexandrina-028018"
+   "reason": "a second copy of McGillLibrary-isl_al_intiqad-ala_ds223z383271912-16549 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-152424",
    "title": "الانتقاد على كتاب التمدن الاسلامى للفاضل جرجى زيدان",
    "author": "النعمانى، شبلى",
    "year": "1912",
-   "reason": "a second copy of AAlexandrina-149187"
+   "reason": "a second copy of McGillLibrary-isl_al_intiqad-ala_ds223z383271912-16549 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-156171",
@@ -27957,7 +27810,7 @@
    "title": "كتاب طبقات الامم",
    "author": "صاعد الأندلسي",
    "year": "1912",
-   "reason": "a second copy of AAlexandrina-028002"
+   "reason": "a second copy of kitbtabaqtal00sidiuoft (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-192955",
@@ -28839,7 +28692,7 @@
    "title": "كتاب الالفاظ الكتابية",
    "author": "شيخو، لويس",
    "year": "1913",
-   "reason": "a second copy of AAlexandrina-138157 (checked by eye)"
+   "reason": "a second copy of aub_aco001551 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-191560",
@@ -29091,7 +28944,7 @@
    "title": "رسالة الامثال البغدادية التي تجري بين العامة",
    "author": "طالقاني، علي بن فضل",
    "year": "1913",
-   "reason": "author died 1381 AH (catalogue heading)"
+   "reason": "a second copy of rislatalamthlalb00muayuoft (another library's scan of the same printing)"
   },
   {
    "id": "columbia_aco000894",
@@ -29301,14 +29154,14 @@
    "title": "كتاب مختصر كنز الالحان البيعية للكنيسة السريانية الارثوذكسية",
    "author": "Anonymous",
    "year": "1913",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "secondedition0000anon_v7l5",
    "title": "كتاب مختصر كنز الالحان البيعية للكنيسة السريانية الارثوذكسية (طبعة ثانية)",
    "author": "Anonymous",
    "year": "1913",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "tarikhalwilayata008800",
@@ -29343,7 +29196,7 @@
    "title": "كتاب الاتقان في صرف لغة السريان",
    "author": "يوسف دريان",
    "year": "1913",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "a second copy of aub_aco001381 (another library's scan of the same printing)"
   },
   {
    "id": "unset0000unse_r0s9",
@@ -30057,7 +29910,7 @@
    "title": "كتاب خدمة القداس الالهي",
    "author": "None provided",
    "year": "1914",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "vol20002unse_w5m4",
@@ -30407,14 +30260,14 @@
    "title": "كتاب الاساس (في قواعد اللغة السريانية) في المفردات [الجزء الاول]",
    "author": "الراهب حنا دولباني",
    "year": "1915",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "unset0000unse_a3r3",
    "title": "كتاب الاساس (في قواعد اللغة السريانية) الجزء الاول: في المفردات",
    "author": "حنا دولباني",
    "year": "1915",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "volumeoftheb_hefe_1915_000_4729249",
@@ -30442,7 +30295,7 @@
    "title": "تصحيح كتاب الاغانى",
    "author": "الاصمعى، محمد عبد الجواد.",
    "year": "1916",
-   "reason": "a person of this name on Wikidata (Q133820010, محمد عبد الجواد الأصمعي) died 1387 AH"
+   "reason": "a second copy of aub_aco001646 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-065430",
@@ -30477,7 +30330,7 @@
    "title": "تصحيح كتاب الاغانى",
    "author": "الاصمعى، محمد عبد الجواد.",
    "year": "1916",
-   "reason": "a person of this name on Wikidata (Q133820010, محمد عبد الجواد الأصمعي) died 1387 AH"
+   "reason": "a second copy of aub_aco001646 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-137848",
@@ -31366,7 +31219,7 @@
    "title": "القصارى في نكبات النصارى",
    "author": "شاهد عيان",
    "year": "1919",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "aub_aco001304",
@@ -32521,7 +32374,7 @@
    "title": "قصيدتان لمزاحم بن الحارث العقيلي مع أبيات منسوبة إ مختلفة",
    "author": "مزاحم العقيلي",
    "year": "1920",
-   "reason": "two poems with an English translation beside them"
+   "reason": "a second copy of qadatnlimuzimibn00uqayuoft (another library's scan of the same printing)"
   },
   {
    "id": "alishtirakiyah00hadd",
@@ -32822,7 +32675,7 @@
    "title": "التحفة الاشورية في احكام اللغة السريانية في تصريف الصيغ السبع - لطلبة السنة الثانية الابتدائية [الجزء الاول]",
    "author": "نعمة الله دنو السرياني",
    "year": "1920",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "AAlexandrina-009123",
@@ -33291,7 +33144,7 @@
    "title": "Morceaux choisis tirés des oeuvres des principaux prosateurs etc., textes arabes",
    "author": "[Es-Saiah, Moh]",
    "year": "1921",
-   "reason": "catalogued as Arabic and French: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "nyu_aco001437",
@@ -34278,14 +34131,14 @@
    "title": "The trade of Iraq in ancient and modern times",
    "author": "Ghanima, J. R",
    "year": "1922",
-   "reason": "catalogued as Arabic and English: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "unset0000auth_e1p6",
    "title": "كتاب الاصول الابتدائية في اللغة السريانية",
    "author": "القس اسحق ارملة السرياني",
    "year": "1922",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "unset0000auth_g3c4",
@@ -34299,7 +34152,7 @@
    "title": "كتاب الاصول الابتدائية في اللغة السريانية - ١",
    "author": "القس اسحق ارملة السرياني",
    "year": "1922",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "unset0000unse_x1m9",
@@ -35335,7 +35188,7 @@
    "title": "كتاب مباديء اللغة السريانية",
    "author": "Anonymous",
    "year": "1923",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "no author named (a press or a body)"
   },
   {
    "id": "AAlexandrina-008430",
@@ -35769,7 +35622,7 @@
    "title": "لباب الخيار فى سيرة المختار",
    "author": "الغلايينى، مصطفى.",
    "year": "1924",
-   "reason": "a second copy of AAlexandrina-027819"
+   "reason": "a second copy of lubbalkhiyrfsrat0000ghal (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-149207",
@@ -36063,7 +35916,7 @@
    "title": "ܡܡܠܠܐ ܣܘܪܝܝܐ ܕܠܡܝܕ ܡܢ ܣܘܪܝܐ ܕܒܝܬܢܗܪ̈ܝܢ ܘܕܝܠܢܐܝܬ ܕܐܡܝܕ ܡܔܡܘܥܐܠܐܠܦܐܜ ܐܠܣܪܝܐܢܝܗ̈ ܡܢ ܐܠܥܪܒܝܗ̈ ܐܠܥܐܡܝܗ̈ ܦܝ ܡܐ ܒܝܢ ܐܠܢܗܪܝܢ ܘܟ̣ܨܘܨܐ ܐܠܥܝܐ ܡܝܗ̈ ܐܠܐܡܕܝܗ̈ / The Ancient Assyrian Words are use in the common Arabic Speech in Mesopotamia Espsially in Amida (sic)",
    "author": "ܢܥܘܡ ܒܪ ܐܠܝܐ ܐܡܝܕܝܐ ܕܡܢ ܒܝܬ ܒܐܠܐܝܕ ܒܘܢܬܐܨܒܕ",
    "year": "1924",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "aub_aco000065",
@@ -38366,7 +38219,7 @@
    "title": "ديوان ابن سهل الاندلسى",
    "author": "القرنى، احمد حسنين.",
    "year": "1926",
-   "reason": "author's death year not found"
+   "reason": "a second copy of columbia_aco001026 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-186096",
@@ -38982,7 +38835,7 @@
    "title": "كتاب الاشحيم و هو مجموعة الصلوات الاسبوعية البسيطة حسب طقس الكنيسة السريانية",
    "author": "Anonymous",
    "year": "1926",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "AAlexandrina-004714",
@@ -39087,7 +38940,7 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-027955"
+   "reason": "a second copy of cornell_aco000423 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-049617",
@@ -39269,7 +39122,7 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-027955"
+   "reason": "a second copy of cornell_aco000423 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-109611",
@@ -39423,7 +39276,7 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-027955"
+   "reason": "a second copy of cornell_aco000423 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-148388",
@@ -39451,7 +39304,7 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-027955"
+   "reason": "a second copy of cornell_aco000423 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-150222",
@@ -39479,7 +39332,7 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-096042"
+   "reason": "a second copy of cornell_aco000459 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-153140",
@@ -39563,7 +39416,7 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-027955"
+   "reason": "a second copy of cornell_aco000423 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-161413",
@@ -39598,14 +39451,14 @@
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-155556"
+   "reason": "a second copy of cornell_aco000460 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-164116",
    "title": "تفسير القرآن الحكيم",
    "author": "رضا، محمد رشيد",
    "year": "1927",
-   "reason": "a second copy of AAlexandrina-160766"
+   "reason": "a second copy of cornell_aco000424 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-164746",
@@ -43042,7 +42895,7 @@
    "title": "الهدى في قانون الاحوال الشخصية لكنيسة السريان الارثوذكسية",
    "author": "الراهب يوحنا دولباني",
    "year": "1929",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "religious work outside the Sunni tradition"
   },
   {
    "id": "princeton_aco000008",
@@ -43504,7 +43357,7 @@
    "title": "ديوان امرئ القيس",
    "author": "السندوبى، حسن.",
    "year": "1930",
-   "reason": "author's death year not found"
+   "reason": "a second copy of aub_aco003476 (another library's scan of the same printing)"
   },
   {
    "id": "AAlexandrina-146012",
@@ -44624,7 +44477,7 @@
    "title": "القطوف الدانية للفقير الى عفو ربه الوفير",
    "author": "الأب يوسف حبيقه",
    "year": "1930",
-   "reason": "catalogued as Arabic and Syriac: not wholly Arabic"
+   "reason": "author's death year not found"
   },
   {
    "id": "unset0000unse_p9f8",
@@ -44632,13 +44485,6 @@
    "author": "يوحنا انغرهام",
    "year": "1930",
    "reason": "author's death year not found"
-  },
-  {
-   "id": "usmahsmemoirsent00usma",
-   "title": "Usāmah's memoirs : entitled Kitāb al-iʻtibār",
-   "author": "Usāmah ibn Munquidh, 1095-1188",
-   "year": "1930",
-   "reason": "catalogued as Arabic and English: not wholly Arabic"
   },
   {
    "id": "AAlexandrina-009464",

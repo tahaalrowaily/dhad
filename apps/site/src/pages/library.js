@@ -1,6 +1,7 @@
 // The library: its front, the whole list, search, and the page of each kind.
 import { I, N, bare, count, crumbs, cut, dot, esc, more, none, num, pager, url } from "../kit.js";
-import { COL, KINDS, KIND_AR, KIND_MANY, SORT, authorHref, byLine, cent, centName, colOf, cover, findWorks, first, href, pick, sizeOf, trCover, worksCount } from "../works.js";
+import { COL, KINDS, KIND_AR, KIND_MANY, SORT, authorHref, byLine, cent, centName, colOf, cover, findWorks, first, href, pick, sizeOf, worksCount } from "../works.js";
+import { trRow } from "./shelf.js";
 import { authorRow, bookLine, bookRow, field } from "../parts.js";
 import { maybe, often } from "../data.js";
 import { ACTS } from "../famous.js";
@@ -89,7 +90,7 @@ export async function search({ env, C, q }) {
     authors: (n) => f.authors.slice(0, n).map(authorRow), books: (n) => f.books.slice(0, n).map(bookRow), verses: (n) => f.verses.slice(0, n).map((m) => refRow(C, m, s)), ayat: (n) => f.ayat.slice(0, n).map((m) => refRow(C, m, s)), had: (n) => f.had.slice(0, n).map((m) => refRow(C, m, s)),
     words: (n) => f.words.slice(0, n).map((e) => { const w = C.byId.get(String(e.id).split("/")[1]), t = entryText(e.text); return `<a class="r-h" href="/word/${encodeURIComponent(e.root)}"><p>${mark(t.length > 170 ? t.slice(0, 168).replace(/\s\S*$/, "") + "…" : t, s)}</p><i>${esc(w?.title ?? e.dictionary)}، مادة ${esc(e.root)}</i></a>`; }),
     occ: (n) => f.occ.slice(0, n).map((o) => `<a class="r-h" href="${esc(refHref(C, o.poem) || "/poetry")}"><p>${mark(o.opening, s)}</p><i>${esc(o.poet)}، وفي القصيدة «${esc(o.word)}»</i></a>`),
-    tr: (n) => f.tr.slice(0, n).map((b) => `<a class="r-b" href="/translations/${esc(b.id)}">${trCover(b)}<span><b>${esc(b.title_ar ?? b.title)}</b><i>${esc(b.author_ar ?? b.author)}</i><u>كتاب يُترجم</u></span></a>`),
+    tr: (n) => f.tr.slice(0, n).map((b) => trRow(b, "كتاب يُترجم")),
   };
   const on = len[q.tab] ? q.tab : "", tabs = [["", "الكل"], ...order.filter((k) => len[k]).map((k) => [k, NAME[k]])];
   const all = (k) => (k === "tr" ? "/translations?q=" + encodeURIComponent(s) : k === "books" ? url("/library", { q: s }) : url("/search", { q: s, tab: k }));

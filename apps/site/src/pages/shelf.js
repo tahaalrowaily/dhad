@@ -14,7 +14,8 @@ const RTL = /^(?:ar|fa|ur|he|yi|ku|syr)$/, dirOf = (l) => (RTL.test(l) ? "rtl" :
 export const nameOfTr = (b) => b.title_ar || b.title, byOfTr = (b) => b.author_ar || String(b.author ?? "").replace(/\s*\([^)]*\)/g, "");
 const own = (b, t) => (b.title_ar ? esc(t) : `<bdi lang="${esc(b.lang)}">${esc(t)}</bdi>`);
 const stateTr = (b) => (b.passages && b.checked >= b.passages ? 2 : b.translated ? 1 : 0);
-const card = (b) => `<a href="/translations/${esc(b.id)}">${trCover(b)}<b>${own(b, nameOfTr(b))}</b><i>${esc(byOfTr(b))}</i>${LANG[b.lang] && b.lang !== "en" ? `<i class="lg">${LANG[b.lang]}</i>` : ""}</a>`;
+/** A book in a list or a search: its cover, then its whole title and author. `under` is the last line; none when it would repeat on every row. */
+export const trRow = (b, under = LANG[b.lang] ?? "") => `<a class="r-b" href="/translations/${esc(b.id)}">${trCover(b, true)}<span><b>${own(b, nameOfTr(b))}</b><i>${esc(byOfTr(b))}</i>${under ? `<u>${under}</u>` : ""}</span></a>`;
 
 export async function translations(c) {
   const { env, q } = c, s = SUBJECT[q.s] ? q.s : "", l = /^[a-z]{2,3}$/.test(q.l ?? "") ? q.l : "", w = String(q.q ?? "").trim().slice(0, 80), p = Math.max(1, Math.floor(+q.page) || 1), path = url("/api/shelf", { subject: s, lang: l, q: w, page: p > 1 ? p - 1 : "" });
@@ -27,7 +28,7 @@ export async function translations(c) {
     desc: `${N(d.total)} كتاب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، يترجمها المتطوّعون إلى العربية، وتُعرض كل ترجمة بجانب أصلها.`,
     body: `<div class="pg-k k-p-tr">${crumbs([["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], plain ? 0 : [esc(t)]])}<header><h1>${esc(t)}</h1>${plain ? "<p>كتب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، وتنتظر من يترجمها. تُعرض كل ترجمة بجانب أصلها.</p>" : ""}</header>
 <form class="fl-r in tr-f" action="/translations" data-trim><label class="sq"><span class="vh">عنوان أو مؤلف</span><input type="search" name="q" placeholder="عنوان أو مؤلف، بالعربية أو بلغته" value="${esc(w)}"></label><label class="sl${s ? " set" : ""}"><span class="vh">الموضوع</span><select name="s" data-f="s"><option value="">كل المواضيع</option>${opt(by, SUBJECT, s)}</select></label><label class="sl${l ? " set" : ""}"><span class="vh">اللغة</span><select name="l" data-f="l"><option value="">كل اللغات</option>${opt(langs, LANG, l)}</select></label><button class="btn">ابحث</button></form>
-${d.books?.length ? `<p class="cnt">${count(d.total, ...BOOKS)}</p><div class="cvs all${l ? " one" : ""}">${d.books.map(card).join("")}</div>${pager(d.total, d.size, p, (x) => here({ page: x > 1 ? x : "" }))}` : none("لا كتاب بهذا الوصف", "جرّب كلمة أقصر، أو لغة أخرى.", '<a class="btn" href="/translations">كل الكتب</a>')}</div>`,
+${d.books?.length ? `<p class="cnt">${count(d.total, ...BOOKS)}</p><div class="trs">${d.books.map((b) => trRow(b, l || b.lang === "en" ? "" : undefined)).join("")}</div>${pager(d.total, d.size, p, (x) => here({ page: x > 1 ? x : "" }))}` : none("لا كتاب بهذا الوصف", "جرّب كلمة أقصر، أو لغة أخرى.", '<a class="btn" href="/translations">كل الكتب</a>')}</div>`,
   };
 }
 
@@ -60,7 +61,7 @@ export async function shelfBook(c, id) {
 <section class="w-c"><h2>${s === 2 ? "الترجمة كاملة، وقوبلت بالأصل" : "ما تُرجم منه وما بقي"}</h2>${cells(d.passages, "tr", statesOf(d))}</section>
 ${d.chapters.length > 1 ? `<section><h2>الفصول<i>${N(d.chapters.length)}</i></h2><ol class="chp">${d.chapters.map((x) => `<li><a href="${at}/${x.from}">${dot(x.checked >= x.to - x.from + 1 ? 2 : x.translated ? 1 : 0)}${chapterName(x)}</a></li>`).join("")}</ol></section>` : ""}
 <div class="w-2"><section><h2>عن الكتاب</h2>${factsBox([["المؤلف", esc(by)], ["اللغة", `<a href="/translations?l=${d.lang}">${langName(d.lang)}</a>`], SUBJECT[d.subject] ? ["الموضوع", `<a href="/translations?s=${d.subject}">${SUBJECT[d.subject]}</a>`] : 0, d.year ? ["سنة النشر", num(d.year)] : 0, ["الكلمات", N(d.words)], d.meta?.url ? ["الأصل", originOf(d.meta)] : 0])}</section>${d.people?.length ? `<section><h2>من عمل على ترجمته</h2><div class="cr">${d.people.slice(0, 12).map((x) => `<a class="crd" href="/people/${encodeURIComponent(x.handle)}"><bdi dir="ltr">${esc(x.handle)}</bdi></a>`).join("")}</div></section>` : ""}</div>
-${mates.length ? `<section><h2>للمؤلف نفسه</h2><div class="cvs all">${mates.map(card).join("")}</div></section>` : ""}</div>`,
+${mates.length ? `<section><h2>للمؤلف نفسه</h2><div class="trs">${mates.map((b) => trRow(b, "")).join("")}</div></section>` : ""}</div>`,
   };
 }
 

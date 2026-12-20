@@ -38,14 +38,14 @@ export async function handle(request, env, { cache = null, waitUntil = (p) => p 
       r = new Response(page(tired(url.pathname)), { status: 503, headers: { ...HTML, "cache-control": "no-store", "retry-after": "20" } });
     }
     // A page that lacks something is kept for half a minute at most, and never in place of a whole one.
-    if (key && r.status === 200 && !(e.thin && hit) && !/no-store/.test(r.headers.get("cache-control") ?? "")) {
-      const c = new Response(r.clone().body, r); c.headers.set("cache-control", `public, s-maxage=${KEEP}`); c.headers.set("x-until", String(Date.now() + (e.thin ? 30 : Number(r.headers.get("x-ttl")) || 300) * 1000)); waitUntil(cache.put(key, c));
+    if (key && r.status === 200 && !(e.thin && hit && !hit.headers.get("x-thin")) && !/no-store/.test(r.headers.get("cache-control") ?? "")) {
+      const c = new Response(r.clone().body, r); c.headers.set("cache-control", `public, s-maxage=${KEEP}`); c.headers.set("x-until", String(Date.now() + (e.thin ? 30 : Number(r.headers.get("x-ttl")) || 300) * 1000)); if (e.thin) c.headers.set("x-thin", "1"); waitUntil(cache.put(key, c));
     }
     return r;
   };
   if (hit) { // the page as it was is given at once; if it is old, the new one is written behind it
     if (Number(hit.headers.get("x-until")) < Date.now()) waitUntil(fresh().catch(() => {}));
-    const r = new Response(hit.body, hit); r.headers.set("cache-control", "public, max-age=60"); r.headers.delete("x-until"); r.headers.delete("x-ttl"); return r;
+    const r = new Response(hit.body, hit); r.headers.set("cache-control", "public, max-age=60"); for (const x of ["x-until", "x-ttl", "x-thin"]) r.headers.delete(x); return r;
   }
   const r = await fresh(), o = new Response(r.body, r); o.headers.delete("x-ttl"); return o;
 }

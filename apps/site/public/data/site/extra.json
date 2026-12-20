@@ -782,6 +782,304 @@
    1
   ]
  ],
+ "prints": {
+  "0001CalqamaFahl.Diwan.JK007522": [
+   [
+    "AAlexandrina-142534",
+    0
+   ]
+  ],
+  "0001CamrIbnKulthum.Diwan.JK007524": [
+   [
+    "AAlexandrina-071790",
+    1922
+   ]
+  ],
+  "0001CantaraIbnShaddad.Diwan.JK007526": [
+   [
+    "AAlexandrina-027929",
+    1893
+   ]
+  ],
+  "0001CurwaIbnWard.Diwan.JK007521": [
+   [
+    "AAlexandrina-144692",
+    1926
+   ]
+  ],
+  "0001HarithIbnHilliza.Diwan.JK007505": [
+   [
+    "AAlexandrina-071790",
+    1922
+   ]
+  ],
+  "0001NabighaDhubyani.Diwan.JK007511": [
+   [
+    "AAlexandrina-133756",
+    1911
+   ]
+  ],
+  "0001TarafaIbnCabd.Diwan.JK007518": [
+   [
+    "AAlexandrina-171830",
+    1900
+   ],
+   [
+    "AAlexandrina-144691",
+    1901
+   ]
+  ],
+  "0024TumadirBinCamrKhansa.Diwan.JK007532": [
+   [
+    "AAlexandrina-149802",
+    1889
+   ]
+  ],
+  "0054HassanIbnThabit.Diwan.JK007534": [
+   [
+    "AAlexandrina-136357",
+    1913
+   ]
+  ],
+  "0090AkhtalShacir.Diwan.JK007544": [
+   [
+    "AAlexandrina-028775",
+    1891
+   ],
+   [
+    "AAlexandrina-133063",
+    1891
+   ],
+   [
+    "AAlexandrina-136595",
+    1891
+   ]
+  ],
+  "0117DhuRumma.Diwan.JK007551": [
+   [
+    "AAlexandrina-149959",
+    1919
+   ],
+   [
+    "AAlexandrina-080217",
+    1919
+   ]
+  ],
+  "0283IbnRumi.Diwan.JK007589": [
+   [
+    "AAlexandrina-161468",
+    1917
+   ]
+  ],
+  "0284Buhturi.Diwan.JK007601": [
+   [
+    "AAlexandrina-209458",
+    1882
+   ],
+   [
+    "AAlexandrina-033460",
+    1911
+   ],
+   [
+    "AAlexandrina-209456",
+    1911
+   ]
+  ],
+  "0296IbnMuctazz.Diwan.JK007592": [
+   [
+    "AAlexandrina-206566",
+    1912
+   ]
+  ],
+  "0354Mutanabbi.Diwan.JK007610": [
+   [
+    "AAlexandrina-053475",
+    1860
+   ],
+   [
+    "AAlexandrina-224000",
+    1861
+   ],
+   [
+    "AAlexandrina-140558",
+    1891
+   ],
+   [
+    "AAlexandrina-071458",
+    1898
+   ]
+  ],
+  "0428MihyarDaylami.Diwan.JK007630": [
+   [
+    "AAlexandrina-028579",
+    1925
+   ]
+  ],
+  "0517IbnKhayyatShacir.Diwan.JK007588": [
+   [
+    "AAlexandrina-203030",
+    1924
+   ]
+  ],
+  "0583SibtIbnTacawidhiShacir.Diwan.JK007618": [
+   [
+    "AAlexandrina-028036",
+    1903
+   ],
+   [
+    "AAlexandrina-072743",
+    1903
+   ],
+   [
+    "AAlexandrina-206557",
+    1903
+   ]
+  ],
+  "0632SharafDinIbnFarid.Diwan.JK007590": [
+   [
+    "AAlexandrina-148435",
+    1853
+   ],
+   [
+    "AAlexandrina-028612",
+    1861
+   ],
+   [
+    "AAlexandrina-187876",
+    1862
+   ],
+   [
+    "AAlexandrina-141150",
+    1872
+   ],
+   [
+    "AAlexandrina-152026",
+    1888
+   ],
+   [
+    "AAlexandrina-147778",
+    1891
+   ],
+   [
+    "AAlexandrina-223874",
+    1913
+   ]
+  ],
+  "0649IbnSahlAndalusi.Diwan.JK007569": [
+   [
+    "AAlexandrina-027859",
+    1885
+   ]
+  ],
+  "0656BahaDinZuhayr.Diwan.ShamAY0037942": [
+   [
+    "AAlexandrina-027993",
+    1875
+   ]
+  ],
+  "0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904": [
+   [
+    "AAlexandrina-091206",
+    1854
+   ]
+  ],
+  "0830BuraciYamaniShacir.Diwan.JK007602": [
+   [
+    "AAlexandrina-210535",
+    1894
+   ]
+  ],
+  "1087IbnMactuqShacir.Diwan.JK007634": [
+   [
+    "AAlexandrina-163827",
+    1885
+   ]
+  ],
+  "0817MajdDinFiruzabadi.QamusMuhit.JK001437": [
+   [
+    "AAlexandrina-145794",
+    1856
+   ],
+   [
+    "AAlexandrina-140896",
+    1883
+   ],
+   [
+    "AAlexandrina-140897",
+    1883
+   ],
+   [
+    "AAlexandrina-140505",
+    1901
+   ],
+   [
+    "AAlexandrina-140506",
+    1901
+   ]
+  ],
+  "0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107": [
+   [
+    "AAlexandrina-196401",
+    1903
+   ],
+   [
+    "AAlexandrina-196421",
+    1918
+   ],
+   [
+    "AAlexandrina-196420",
+    1919
+   ],
+   [
+    "AAlexandrina-196404",
+    1920
+   ],
+   [
+    "AAlexandrina-144535",
+    1925
+   ],
+   [
+    "AAlexandrina-196405",
+    1926
+   ]
+  ],
+  "0538JarAllahZamakhshari.AsasBalagha.Shamela0021568": [
+   [
+    "AAlexandrina-028640",
+    1882
+   ],
+   [
+    "AAlexandrina-145649",
+    1882
+   ],
+   [
+    "AAlexandrina-196393",
+    1909
+   ]
+  ],
+  "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145": [
+   [
+    "AAlexandrina-145685",
+    1894
+   ],
+   [
+    "AAlexandrina-196403",
+    1903
+   ],
+   [
+    "AAlexandrina-142401",
+    1909
+   ],
+   [
+    "AAlexandrina-196419",
+    1922
+   ],
+   [
+    "AAlexandrina-210527",
+    1925
+   ]
+  ]
+ },
  "cites": [
   [
    "citation/0310Tabari.JamicBayan.Shamela0007798",

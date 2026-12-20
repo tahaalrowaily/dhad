@@ -60,6 +60,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     letters: Object.fromEntries(ix.dictionaries.map((d: any) => { const n: Record<string, number> = {}; for (const c in d.cells) n[c[0]] = (n[c[0]] ?? 0) + d.cells[c][0]; return [d.id, n]; })),
     roots: Object.fromEntries(ix.dictionaries.map((d: any) => [d.id, d.roots])),
     libs: Object.entries(libs).sort((a, b) => b[1] - a[1]),
+    // The scanned editions of a typed work that the site holds: [id, year].
+    prints: Object.fromEntries(Object.entries(read("sources.json") as Record<string, any>).filter(([k, v]) => v.s?.length && byId.has(k)).map(([k, v]) => [k, v.s.map((x: any) => [x[0], Number(String(x[2]).slice(0, 4)) || 0]).sort((a: any, b: any) => a[1] - b[1])])),
     cites: Object.entries(cites as Record<string, number[]>).filter(([k]) => byId.has(k)).sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1]).slice(0, 12).map(([k, v]) => [k, v[0], v[1]]),
   };
   const out = path.join(pub, "site"); fs.mkdirSync(out, { recursive: true });

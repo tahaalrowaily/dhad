@@ -52,10 +52,11 @@ const tpl = (id) => { const t = document.getElementById(id); return t ? t.innerH
 const held = new Map();
 async function openLink(a) {
   const u = new URL(a.href); u.searchParams.set("frag", "1"); const k = u.pathname + u.search;
-  a.setAttribute("aria-busy", "true"); const slow = setTimeout(() => sheet('<p class="wait" role="status">لحظة…</p>'), 350);
+  const w = a.closest(".sheet .tfs") && $(".sheet-c"); // another tafsir in the open sheet changes what is in it, and the sheet stays where it is
+  a.setAttribute("aria-busy", "true"); const slow = w ? 0 : setTimeout(() => sheet('<p class="wait" role="status">لحظة…</p>'), 350);
   try {
     let h = held.get(k); if (!h) { const r = await fetch(k); if (!r.ok) throw 0; h = await r.text(); held.set(k, h); }
-    clearTimeout(slow); sheet(h);
+    clearTimeout(slow); if (w?.isConnected) { w.innerHTML = h; $(".tfs [aria-current]", w)?.focus({ preventScroll: true }); } else sheet(h); inRow($(".sheet"));
   } catch { clearTimeout(slow); location.href = a.href; } finally { a.removeAttribute("aria-busy"); }
 }
 
@@ -194,7 +195,8 @@ addEventListener("keydown", (e) => {
 
 /* ---------- the page as it opens ---------- */
 // On a phone the years of a paper are a row to slide: the chosen one is in sight.
-$$(".yrs [aria-current]").forEach((a) => { const n = a.parentNode; n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - a.offsetWidth) / 2; });
+const inRow = (w = document) => $$(".yrs [aria-current]", w).forEach((a) => { const n = a.parentNode; n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - a.offsetWidth) / 2; });
+inRow();
 const prg = $(".prg"); let tick = 0;
 const onScroll = () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; root.classList.toggle("sc", scrollY > 24); if (prg) { const m = root.scrollHeight - innerHeight; prg.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; } }); };
 addEventListener("scroll", onScroll, { passive: true });

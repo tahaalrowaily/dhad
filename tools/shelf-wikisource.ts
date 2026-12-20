@@ -14,17 +14,17 @@ import { join } from "node:path";
 import { wc } from "./shelf-books.ts";
 import type { Book } from "./shelf-many.ts";
 
-interface Page { ns: number; t: string; id: number; rev: number; r?: string; x?: string }
-interface Person { q: string; b?: number | null; d: number; ar?: string; en?: string }
-export interface Work { id: number; rev: number; lang: string; t: string; title: string; author: string[]; people: Person[]; chars: number; pages: number; year?: number; cats: string[] }
+export interface Page { ns: number; t: string; id: number; rev: number; r?: string; x?: string }
+export interface Person { q: string; b?: number | null; d: number; ar?: string; en?: string }
+export interface Work { id: number; rev: number; lang: string; t: string; title: string; author: string[]; people: Person[]; chars: number; pages: number; year?: number; cats: string[]; from?: string }
 
 /** The first characters of a line of verse and of a heading: shelf-books.ts reads them as such in every script. */
 export const VERSE = "\u2063", HEADING = "\u2064";
 
-const AUTHOR = "автор|autor2?|szerző|yazar|müəllif|مؤلف|author|override_author|저자|지은이|作者|著者|著|συγγραφέας|ავტორი|tác giả|लेखक|লেখক|מחבר|ՀԵՂԻՆԱԿ";
-const TRANSLATOR = "переводчик|перекладач|překladatel|přeložil|fordító|çevirmen|çeviren|tərcüməçi|مترجم|translator|역자|옮긴이|訳者|譯者|译者|翻譯|翻訳者|μεταφραστής|traducător|tłumacz|dịch giả|מתרגם|թարգմանիչ";
-const TITLE = "название|назва|titulek|tytuł|titlu|cím|başlık|başlıq|عنوان|title|제목|題名|τίτλος|სათაური|tựa đề|शीर्षक|שם";
-const YEAR = "датапубликации|датасоздания|рік|rok vydání|rok wydania|rok|an|év|yıl|il|سال|year|연도|年|έτος|წელი|năm|ТАРИ";
+export const AUTHOR = "auteur|autore|autor|auctor|författare|upphovsman|forfatter|tekijä|egilea|avtor|аутор|schrijver|автор|autor2?|szerző|yazar|müəllif|مؤلف|author|override_author|저자|지은이|作者|著者|著|συγγραφέας|ავტორი|tác giả|लेखक|লেখক|מחבר|ՀԵՂԻՆԱԿ";
+export const TRANSLATOR = "oversattare|traducteur|traductor|traduttore|tradutor|übersetzer|översättare|oversætter|oversetter|vertaler|kääntäjä|itzultzailea|prevajalec|prevoditelj|преводилац|переводчик|перекладач|překladatel|přeložil|fordító|çevirmen|çeviren|tərcüməçi|مترجم|translator|역자|옮긴이|訳者|譯者|译者|翻譯|翻訳者|μεταφραστής|traducător|tłumacz|dịch giả|מתרגם|թարգմանիչ";
+export const TITLE = "titre|título|titulo|titolo|titel|titulus|tittel|títol|nimeke|otsikko|izenburua|naslov|наслов|название|назва|titulek|tytuł|titlu|cím|başlık|başlıq|عنوان|title|제목|題名|τίτλος|სათაური|tựa đề|शीर्षक|שם";
+export const YEAR = "ann[ée]e|année|anno|annus|ano|año|any|jahr|år|jaar|vuosi|urtea|leto|godina|година|датапубликации|датасоздания|рік|rok vydání|rok wydania|rok|an|év|yıl|il|سال|year|연도|年|έτος|წელი|năm|ТАРИ";
 const uncomment = (s: string) => s.replace(/<!--[\s\S]*?-->/g, "");
 /** One field of the page's header, as written. */
 export function field(x: string, names: string): string {
@@ -35,7 +35,7 @@ export function field(x: string, names: string): string {
   for (let i = 0; i < m[1].length; i++) { const two = m[1].slice(i, i + 2); if (two === "[[" || two === "{{") depth++; if (two === "]]" || two === "}}") { if (!depth) break; depth--; } if (m[1][i] === "|" && !depth) break; out += m[1][i]; }
   return out.trim();
 }
-const bare = (s: string) => s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, " ").replace(/'{2,}/g, "").replace(/\s+/g, " ").trim();
+export const bare = (s: string) => s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^{}]*\}\}/g, "").replace(/<[^>]+>/g, " ").replace(/'{2,}/g, "").replace(/\s+/g, " ").trim();
 const key = (s: string) => s.normalize("NFKC").replace(/^[^:]{2,25}:/, "").replace(/\/$/, "").replace(/_/g, " ").replace(/[\u200c\u200d\u0301]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 /** Everyone an author field names, or null when one of them is not known to have died by 1955. */
 export function people(value: string, by: Map<string, Person>): { names: string[]; found: Person[] } | null {
@@ -50,7 +50,7 @@ export function people(value: string, by: Map<string, Person>): { names: string[
   return found.length ? { names, found } : null;
 }
 
-async function* pages(file: string): AsyncGenerator<Page> {
+export async function* pages(file: string): AsyncGenerator<Page> {
   // Lines end at \n alone: readline also cuts at U+2028, which some pages hold.
   let rest = "";
   for await (const c of createReadStream(file, { highWaterMark: 1 << 22, encoding: "utf8" })) {
@@ -59,7 +59,7 @@ async function* pages(file: string): AsyncGenerator<Page> {
   }
   if (rest) yield JSON.parse(rest);
 }
-const authorsOf = (work: string, lang: string) => {
+export const authorsOf = (work: string, lang: string) => {
   const by = new Map<string, Person>();
   for (const [n, p] of Object.entries(JSON.parse(readFileSync(join(work, lang + "-authors.json"), "utf8")) as Record<string, Person>)) by.set(key(n), p);
   return by;
@@ -137,9 +137,9 @@ export function order(titles: string[], text: Map<string, string>): string[] {
 const TWICE = /^(?:ДО|ВТ|ВТ:.*|Полный текст|Дореформенная.*|Весь текст|całość|Całość|Cały tekst|全文|全覽|.*\(дореформенная орфография\)|.*\((?:ДО|ВТ)\)|Версия \d+)$/i;
 const PAGES = /<pages\b([^>]*)\/?>/gi, attr = (s: string, n: string) => new RegExp(`\\b${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s/>]+))`, "i").exec(s)?.slice(1).find((v) => v !== undefined)?.trim();
 /** Digits as 0–9: the Persian and Hindi libraries number their scanned pages in their own. */
-const digits = (t: string) => t.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0)).replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x9e6));
+export const digits = (t: string) => t.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0)).replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x9e6));
 /** «Strona:X.djvu/0021» → «X.djvu/21». */
-const pageKey = (t: string) => { const k = digits(t.replace(/^[^:]+:/, "").replace(/_/g, " ")), i = k.lastIndexOf("/"), n = k.slice(i + 1); return i > 0 && /^\d+$/.test(n) ? k.slice(0, i + 1) + Number(n) : k; };
+export const pageKey = (t: string) => { const k = digits(t.replace(/^[^:]+:/, "").replace(/_/g, " ")), i = k.lastIndexOf("/"), n = k.slice(i + 1); return i > 0 && /^\d+$/.test(n) ? k.slice(0, i + 1) + Number(n) : k; };
 /** The scanned pages a page shows: «<pages index="X.djvu" from=5 to=9>» → X.djvu/5 … X.djvu/9; also include="5-9,12", step, exclude, and from="X.djvu/0005". */
 export function shown(x: string): string[] {
   const out: string[] = [];
@@ -155,12 +155,14 @@ export function shown(x: string): string[] {
 }
 
 async function works(lang: string, work: string, min: number) {
-  const by = authorsOf(work, lang), W = new Map<string, { id: number; rev: number; head: string; chars: number; pages: number; shown: number; cats: string[] }>();
+  const by = authorsOf(work, lang), W = new Map<string, { id: number; rev: number; head: string; chars: number; pages: number; shown: number; cats: string[]; from?: string }>();
+  // Where the chapters leave the author to the page of the scan they show (tools/shelf-wikiscans.ts index).
+  const sf = join(work, lang + "-scans.json"), scans = new Map((existsSync(sf) ? JSON.parse(readFileSync(sf, "utf8")) as { t: string; title: string; author: string; translator: string; translated?: boolean; year: string; who?: string[] }[] : []).map((s) => [s.t, s]));
   for await (const p of pages(join(work, lang + ".jsonl"))) {
     if (p.ns || p.r !== undefined || !p.x) continue;
     const root = p.t.split("/")[0]; let w = W.get(root);
     if (!w) W.set(root, (w = { id: 0, rev: 0, head: "", chars: 0, pages: 0, shown: 0, cats: [] }));
-    w.pages++; w.chars += p.x.length; w.shown += shown(p.x).length;
+    const pp = shown(p.x); w.pages++; w.chars += p.x.length; w.shown += pp.length; if (pp.length) w.from ??= pp[0].slice(0, pp[0].lastIndexOf("/"));
     if (p.t === root) { w.id = p.id; w.rev = p.rev; w.head = p.x.slice(0, 4000); w.cats = [...p.x.matchAll(/\[\[[^\]|:]{3,14}:([^\]|]*)(?:\|[^\]]*)?\]\]\s*(?=\n|$)/g)].map((m) => m[1].trim()).filter((c) => !/\.\w{3,4}$/.test(c)).slice(0, 8); }
     else if (!w.head && field(p.x, AUTHOR)) w.head = p.x.slice(0, 4000);
   }
@@ -169,11 +171,12 @@ async function works(lang: string, work: string, min: number) {
     // A proofread page holds about 1,500 characters.
     const chars = w.chars + w.shown * 1500;
     if (chars < min * 4 || !w.id) { no("short"); continue; }
-    const a = field(w.head, AUTHOR); if (!bare(a) && !a) { no("no author named"); continue; }
-    if (/\p{L}/u.test(bare(field(w.head, TRANSLATOR)))) { no("a translation"); continue; }
+    const sc = w.from ? scans.get(w.from) : undefined; let a = field(w.head, AUTHOR); if (!bare(a) && !a && sc) a = sc.author || (sc.who ?? []).map((q) => `[[wd:${q}]]`).join(", ");
+    if (!bare(a) && !a) { no("no author named"); continue; }
+    if (/\p{L}/u.test(bare(field(w.head, TRANSLATOR)) + (sc?.translator ?? "")) || sc?.translated) { no("a translation"); continue; }
     const who = people(a, by); if (!who) { no("an author with no death year by 1955"); continue; }
-    const y = /(1[0-9]\d\d)/.exec(field(w.head, YEAR))?.[1];
-    out.push({ id: w.id, rev: w.rev, lang, t, title: bare(field(w.head, TITLE)) || t, author: who.names, people: who.found, chars, pages: w.pages, ...(y ? { year: Number(y) } : {}), cats: w.cats });
+    const y = /(1[0-9]\d\d)/.exec(field(w.head, YEAR) || (sc?.year ?? ""))?.[1];
+    out.push({ id: w.id, rev: w.rev, lang, t, title: bare(field(w.head, TITLE)) || t, author: who.names.map((n, i) => (/^Q\d+$/.test(n) ? who.found[i].en ?? n : n)), people: who.found, chars, pages: w.pages, ...(y ? { year: Number(y) } : {}), cats: w.cats, ...(w.from ? { from: w.from } : {}) });
   }
   out.sort((a, b) => b.chars - a.chars);
   writeFileSync(join(work, lang + "-works.json"), JSON.stringify(out));

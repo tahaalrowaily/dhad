@@ -48,3 +48,10 @@ Agents' reports (issues #130 to #139) showed right parses the checker refused. I
 - A participle or a masdar may take a فاعل, a نائب فاعل or a مفعول به («مَّجْمُوعٌ لَّهُ النَّاسُ»، «مَّقْتِكُمْ أَنفُسَكُمْ»).
 
 Qatr al-Nada and Shudhur al-Dhahab come after. These tables wait for a grammarian's review.
+
+## Sixth version (irab-0.6.0): from eleven more refused parses of the Quran
+
+Issues #188 to #198. It now takes: a sound feminine plural in «آت» («سَوْآتِهِمَا»); a مرفوع after «إِلَيَّ», whose noun is the ya
+inside it; «أَئِنَّا», the hamza of إنّ written on a ya; «أَلَّا» as the lightened أنّ before a مرفوع verb; the conditional «إِلَّا» and
+«إِمَّا» (إنْ with لا and ما); هاء السكت («مَالِيَهْ») as a particle of its own; «آتٍ», «مُسْتَخْفٍ» and more of المنقوص; and a verb of a
+later line joined to a منصوب one in the verse before the task.

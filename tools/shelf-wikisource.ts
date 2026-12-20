@@ -266,7 +266,7 @@ const TITLES = "data/translated/wikisource/", tsv = (f: string) => readFileSync(
 /** The titled works (data/translated/wikisource/<lang>.tsv) as books, longest first in each language. One title by one author in one language comes in once. */
 function list(work: string): Book[] {
   const names = new Map(tsv(TITLES + "people.tsv").map((x) => [x[0], x[1]])), out: Book[] = [], no: Record<string, number> = {}, seen = new Set<string>();
-  for (const f of readdirSync(TITLES).filter((x) => x !== "people.tsv").sort()) {
+  for (const f of readdirSync(TITLES).filter((x) => x !== "people.tsv" && existsSync(join(work, x.replace(".tsv", "-works.json")))).sort()) {
     const lang = f.replace(".tsv", ""), ar = new Map(tsv(TITLES + f).map((x) => [Number(x[0]), x]));
     for (const w of JSON.parse(readFileSync(join(work, lang + "-works.json"), "utf8")) as Work[]) {
       const t = ar.get(w.id); if (!t) continue;

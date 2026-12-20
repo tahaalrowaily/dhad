@@ -7,12 +7,18 @@ import { sheetOr } from "../texts.js";
 import { cells, cutName, workPage } from "./work.js";
 
 const p4 = (n) => String(n).padStart(4, "0"), U = UNIT.scan, root = (id) => "/scans/" + encodeURIComponent(id);
+/** The book at the library that keeps its pictures. */
+export function lenderUrl(id) {
+  const auc = /^auc_(p\w+?coll\d+)_(\d+)$/.exec(id), bsb = /^bsb\d+/.exec(id);
+  return auc ? `https://digitalcollections.aucegypt.edu/digital/collection/${auc[1]}/id/${auc[2]}` : bsb ? "https://www.digitale-sammlungen.de/en/view/" + bsb[0]
+    : /_aco\d+$/.test(id) ? `https://aco.dlib.nyu.edu/book/${id}/1` : "https://archive.org/details/" + encodeURIComponent(id.split("~")[0]);
+}
 /** Which library photographed the book, and where its pictures are. */
 async function lender(env, id) {
   if (/^MS-/.test(id)) { const m = (await keep(env, "/data/manuscripts.json").catch(() => ({})))[id]; return m ? `${link(m.page, esc(m.library))}${m.shelfmark ? `، <bdi dir="ltr">${esc(m.shelfmark)}</bdi>` : ""} <bdi dir="ltr" class="lc">${esc(String(m.license ?? "").replace(/\s*\(.*$/, ""))}</bdi>` : ""; }
   if (/^bonn_/.test(id)) return link("https://digitale-sammlungen.ulb.uni-bonn.de/periodical/titleinfo/" + id.slice(5), "مكتبة جامعة بون");
-  const name = (await keep(env, "/data/scan-sources.json").catch(() => ({})))[id] ?? (/_aco\d+$/.test(id) ? "مكتبة جامعية" : "مكتبة الإسكندرية");
-  return /_aco\d+$/.test(id) ? link(`https://aco.dlib.nyu.edu/book/${id}/1`, esc(name)) : link("https://archive.org/details/" + encodeURIComponent(id.split("~")[0]), esc(name));
+  const name = (await keep(env, "/data/scan-sources.json").catch(() => ({})))[id] ?? (/_aco\d+$/.test(id) ? "مكتبة جامعية" : /^bsb/.test(id) ? "مكتبة ولاية بافاريا في ميونخ" : "مكتبة الإسكندرية");
+  return link(lenderUrl(id), esc(name));
 }
 /** The volume or the issue a scan is, among those of its work: its name, its neighbours, and the choice between them all. */
 let lead = null;

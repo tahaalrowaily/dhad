@@ -36,7 +36,9 @@ export function catalog(root = "."): Work[] {
   }
   // A book's shelf: the one tools/openiti-select.ts gave it from its source library's shelves.
   const sel = existsSync(join(root, "data/citation/openiti-select.json")) ? read(join(root, "data/citation/openiti-select.json")) : { taken: [], left: [] };
-  const SHELF = new Map<string, string>([...sel.left, ...sel.taken].filter((x: any) => x.genre).map((x: any) => [x.book, x.genre]));
+  // The books of Arabic Wikisource (tools/wikisource-ar.ts) carry theirs in their own list.
+  const wiki = existsSync(join(root, "data/citation/wikisource-ar.json")) ? read(join(root, "data/citation/wikisource-ar.json")) : [];
+  const SHELF = new Map<string, string>([...sel.left, ...sel.taken, ...wiki].filter((x: any) => x.genre).map((x: any) => [x.book, x.genre]));
   // Its Arabic title and author as the selection gives them (by hand in data/citation/titles-ar.json where OpenITI has
   // them only in Latin letters): the task files keep the names they were made with.
   const NAMES = new Map<string, { title: string; author: string }>(sel.taken.filter((x: any) => x.title).map((x: any) => [x.book, { title: x.title, author: x.author }]));
@@ -114,7 +116,8 @@ export function catalog(root = "."): Work[] {
   for (const w of out) w.genre ??= ({ quran: "quran", hadith: "hadith", narrators: "hadith", diwan: "poetry", dictionary: "dictionary", proverbs: "adab" } as Record<string, string>)[w.kind] ?? "other";
   return inOrder(out);
 }
-const inOrder = (out: Work[]) => out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
+/** The Quran first, then the works by their authors' death years. */
+export const inOrder = (out: Work[]) => out.sort((a, b) => Number(b.kind === "quran") - Number(a.kind === "quran") || (a.died ?? 9999) - (b.died ?? 9999) || a.title.localeCompare(b.title, "ar"));
 
 /** The catalogue as it stands with its scanned prints made afresh from data/scans/items.json: for a checkout without the texts' task files. */
 export function withScans(before: Work[], root = "."): Work[] {

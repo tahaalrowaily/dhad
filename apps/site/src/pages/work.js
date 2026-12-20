@@ -4,7 +4,7 @@ import { KINDS, KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, first,
 import { bookLine, readCrumbs } from "../parts.js";
 
 export const workFacts = (C, w) => [w.press && !w.author ? 0 : ["المؤلف", w.author ? `<a href="${esc(authorHref(w.author))}">${esc(first(w.author))}</a>` : "غير معروف"], w.died > 1 ? ["وفاته", num(w.died) + " هـ"] : 0, w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0, ["النوع", w.press ? "صحيفة أو مجلة مصوّرة" : KIND_AR[w.kind]], w.size ? ["الحجم", sizeOf(w)] : 0, w.printed ? ["سنة الطبع", num(w.printed)] : 0];
-export const copyList = (C, w) => { const L = copiesOf(C, w); return L.length ? `<div class="cpy"><h2>نسخ أخرى منه</h2>${L.slice(0, 8).map((x) => `<a href="${esc(href(x))}">${[KIND_AR[x.kind], x.printed ? num(x.printed) : "", sizeOf(x)].filter(Boolean).join("، ")}</a>`).join("")}</div>` : ""; };
+export const copyList = (C, w) => { const P = C.extra.prints?.[w.id] ?? [], L = [...copiesOf(C, w).filter((x) => !P.some((y) => y[0] === x.id)), ...P.map(([id, y]) => C.byId.get(id) ?? { kind: "scan", slug: id, id, printed: y, size: 0 })]; return L.length ? `<div class="cpy"><h2>${L.every((x) => x.kind === "scan") ? "طبعاته المصوّرة" : "نسخ أخرى منه"}</h2>${L.slice(0, 8).map((x) => `<a href="${esc(href(x))}">${[KIND_AR[x.kind], x.printed ? num(x.printed) : "", sizeOf(x)].filter(Boolean).join("، ")}</a>`).join("")}</div>` : ""; };
 export const cutName = (t, n = 30) => esc(t.length > n ? t.slice(0, n - 2).replace(/\s\S*$/, "") + "…" : t);
 /** A book as its pages: each cell is a page, or an equal share of a long book. states: one 0, 1 or 2 for each page. */
 export function cells(size, unit, states) {

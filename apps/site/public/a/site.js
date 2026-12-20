@@ -193,12 +193,16 @@ addEventListener("keydown", (e) => {
 });
 
 /* ---------- the page as it opens ---------- */
+// On a phone the years of a paper are a row to slide: the chosen one is in sight.
+$$(".yrs [aria-current]").forEach((a) => { const n = a.parentNode; n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - a.offsetWidth) / 2; });
 const prg = $(".prg"); let tick = 0;
 const onScroll = () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; root.classList.toggle("sc", scrollY > 24); if (prg) { const m = root.scrollHeight - innerHeight; prg.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; } }); };
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("pageshow", (e) => { if (e.persisted) { drop(); pushed = false; $$("select[data-f],form [disabled]").forEach((x) => { x.disabled = false; }); } });
 /* a picture that does not come leaves the letter or the card under it */
-addEventListener("error", (e) => { const i = e.target; if (i.tagName === "IMG") { i.closest(".fc-i") ? i.remove() : i.closest(".ck.pic")?.classList.add("gone"); } }, true);
+const lost = (i) => { const f = i.closest(".sc-i"); i.closest(".fc-i") ? i.remove() : f ? f.classList.add("gone") : i.closest(".ck.pic")?.classList.add("gone"); };
+addEventListener("error", (e) => { if (e.target.tagName === "IMG") lost(e.target); }, true);
+$$(".sc-i img").forEach((i) => { if (i.complete && !i.naturalWidth) lost(i); });
 $$(".fc-i img").forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); });
 comfort(); refit(); onScroll();
 try { const y = JSON.parse(sessionStorage.getItem("dhad-y")); sessionStorage.removeItem("dhad-y"); if (y && y[0] === location.pathname) scrollTo(0, y[1]); } catch { /* none */ }

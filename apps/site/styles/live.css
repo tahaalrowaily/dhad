@@ -46,7 +46,7 @@ h2.st-v{font-weight:400;margin:0}
 .root.lng{font-size:clamp(46px,9vw,84px)}
 .pv h2{font-size:17px;margin:34px 0 6px}.pv-g{font:400 calc(19px*var(--rs))/1.9 var(--ft)}.rs-n{margin-top:18px}
 /* scans and translations */
-.scn{display:grid;gap:26px}.scn.one{max-width:640px;margin-inline:auto}.sc-i{margin:0}.sc-i a{display:block;overflow:auto;border:1px solid var(--line2);background:#fff;cursor:zoom-in;max-height:none}.sc-i img{display:block;width:100%;height:auto;aspect-ratio:auto 12/17}.sc-i.zm a{cursor:zoom-out;max-height:86vh}.sc-i.zm img{width:210%;max-width:none}
+.scn{display:grid;gap:26px}.scn.one{max-width:640px;margin-inline:auto}.sc-i{margin:0}.sc-i>a{display:block;overflow:auto;border:1px solid var(--line2);background:#fff;cursor:zoom-in;max-height:none}.sc-i img{display:block;width:100%;height:auto;aspect-ratio:auto 12/17}.sc-i.zm a{cursor:zoom-out;max-height:86vh}.sc-i.zm img{width:210%;max-width:none}
 .sc-t{font:400 calc(21px*var(--rs))/calc(2*var(--rl)) var(--ft);text-wrap:pretty;min-width:0}.sc-t p+p{margin-top:.5em}.sc-t sup{font-size:.62em;color:var(--mute);margin-inline-start:.2em}.fnn{margin-top:22px;padding-top:12px;border-top:1px solid var(--line2);font-size:.82em;color:var(--mute)}.fnn b{font-weight:600;margin-inline-end:.3em}
 @container (min-width:820px){.scn:not(.one){grid-template-columns:1fr 1fr;gap:44px;align-items:start}.scn:not(.one) .sc-i{position:sticky;top:76px}}
 .pg-r.t-scan{max-width:1180px}.jm{margin-top:22px!important}.jm .sq{max-width:330px}
@@ -90,3 +90,9 @@ h2.st-v{font-weight:400;margin:0}
 .sh-m{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 22px;margin-top:4px}.sh-m .more{margin:0}.sh-r .ib{position:absolute;inset-inline-end:100%;margin-inline-end:4px;color:var(--ink)}.sh-r .i-ps,.run .sh-r .i-go{display:none}.run .sh-r .i-ps{display:block}
 /* a long word in a title on a narrow phone */
 @media(max-width:430px){.pg-w h1{font-size:clamp(21px,6.9vw,29px);overflow-wrap:break-word}}
+/* the years of a paper, above its issues */
+.yrs{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 4px}.yrs a{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);border-bottom:2px solid transparent;font-size:16px}.yrs a:hover{color:var(--ink)}.yrs a[aria-current]{color:var(--ink);border-color:var(--ink);font-weight:500}.hnt2{margin:0;color:var(--mute);font-size:14px}#parts .nmb{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}#parts .nmb a{white-space:nowrap;padding:0 4px}#parts .nmb.dt{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+@media(max-width:560px){.yrs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.yrs a{flex:none;white-space:nowrap}}
+/* a page whose picture did not arrive from the library that keeps it */
+.sc-g{display:none;margin:0;padding:clamp(40px,10vw,90px) 24px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:10px;text-wrap:balance}.sc-i.gone>a{display:none}.sc-i.gone .sc-g{display:block}
+.sc-g a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}

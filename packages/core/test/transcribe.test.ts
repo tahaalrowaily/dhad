@@ -54,3 +54,10 @@ test("transcription: a Bonn periodical volume reads each page's image id from it
   assert.equal(scanTask(item, 5).viewer, "https://digitale-sammlungen.ulb.uni-bonn.de/periodical/pageview/5629901");
   assert.throws(() => scanTask(item, 6));
 });
+
+test("an issue inside an archive.org upload: a folder stays in the address, a small scan is asked for whole", () => {
+  const e = encodeURIComponent, t = scanTask({ id: "1885-0134~0820", ia: "1885-0134", sub: "جريدة القاهرة/العدد 0820", title: "جريدة القاهرة" }, 2);
+  assert.equal(t.image, `https://archive.org/download/1885-0134/${e("جريدة القاهرة")}/${e("العدد 0820")}_jp2.zip/${e("العدد 0820")}_jp2%2F${e("العدد 0820")}_0002.jp2&ext=jpg&quality=60`);
+  assert.equal(t.viewer, `https://archive.org/details/1885-0134/${e("جريدة القاهرة")}/${e("العدد 0820")}/page/n2/mode/1up`);
+  assert.ok(scanTask({ id: "a~1", ia: "a", sub: "b", full: true, title: "ج" }, 0).image.endsWith("&quality=60&reduce=0"));
+});

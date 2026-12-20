@@ -14,7 +14,7 @@ export const cutAt = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, "
 export const HOST = "https://dhadproject.org";
 export const GH = "https://github.com/tahaalrowaily/dhad";
 export const REPO_FILE = (repo, commit, path) => `https://github.com/${repo}/blob/${commit}/${path}`;
-const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+export const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 export const monthOf = (ym) => MONTHS[+String(ym).slice(5, 7) - 1];
 export const day = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s ?? "")); return m ? `${num(+m[3])} ${MONTHS[+m[2] - 1]} ${num(m[1])}` : ""; };
 

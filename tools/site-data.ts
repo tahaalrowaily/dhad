@@ -32,8 +32,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.writeFileSync(slugFile, JSON.stringify(slugs, null, 0).replace(/","/g, '",\n"') + "\n");
 
   const K = ["scan", "book", "diwan", "dictionary", "hadith", "quran", "proverbs", "narrators"];
+  // Newspapers and magazines, thousands of issues, stand by themselves and not among the books on society.
+  halls.push({ id: "press", name: "الصحف والمجلات", translated: [], shelves: [] });
   const G = halls.map((h) => h.id), hallOf: Record<string, number> = {};
   halls.forEach((h, i) => h.shelves.forEach((s: any) => (hallOf[s.id] = i)));
+  hallOf.periodical = halls.length - 1;
   // What a visitor is likely to look for comes first: famous names and short titles.
   const FAMOUS = /^(المتنبي|الجاحظ|سيبويه|البخاري|الشافعي|الطبري|ابن قتيبة|أبو تمام|البحتري|المعري|أبو العلاء المعري|ابن سينا|ابن حزم|الغزالي|أبو حامد الغزالي|ابن بطوطة|ابن خلدون|ابن منظور|امرؤ القيس|عنترة|زهير|جرير|الفرزدق|ابن جني|الثعالبي|ياقوت|القزويني|أحمد شوقي|ابن كثير|النووي|ابن القيم|ابن تيمية|أبو نواس|مسلم بن الحجاج)/;
   const KNOWN = /^(ديوان المتنبي|البخلاء|البيان والتبيين|الحيوان|لسان العرب|صحيح البخاري|صحيح مسلم|القرآن الكريم|المقدمة|عيون الأخبار|العقد الفريد|كتاب الأغاني|الأغاني|الكتاب|دلائل الإعجاز|طوق الحمامة|رحلة ابن بطوطة|رياض الصالحين|الكامل في اللغة والأدب|مجمع الأمثال)$/;
@@ -62,5 +65,20 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const out = path.join(pub, "site"); fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "works.json"), JSON.stringify({ K, G, rows }).replace(/\],\[/g, "],\n["));
   fs.writeFileSync(path.join(out, "extra.json"), JSON.stringify(extra, null, 1));
+  // A printing in several volumes and a paper in many issues are one work (tools/catalog.ts groups them the same way): the
+  // scans of each, by the id of the first. { id: [paper (1), bundles of a paper's issues (2) or volumes (0), [[id, pages, year or day, number], …]] }
+  const sets = new Map<string, any[]>(), parts: Record<string, any> = {};
+  for (const it of JSON.parse(fs.readFileSync("data/scans/items.json", "utf8")).items) {
+    const paper = it.source === "sim" || !!(it.issue ?? it.date), key = paper ? "paper|" + it.title : [it.title, it.poet ?? it.author ?? "", it.year, it.press].join("|");
+    (sets.get(key) ?? sets.set(key, []).get(key)!).push(it);
+  }
+  for (const [key, l] of sets) if (l.length > 1) {
+    const paper = key.startsWith("paper|"), ns = l.map((x) => Number(x.volume)), counted = !paper && ns.every((n) => n > 0) && new Set(ns).size === l.length;
+    const row = l.map((x) => [x.id, x.pages, String(x.date ?? x.year), paper ? x.issue ?? 0 : counted ? Number(x.volume) : 0]);
+    if (paper) row.sort((a, b) => a[2].slice(0, 4).localeCompare(b[2].slice(0, 4)) || (a[3] && b[3] ? a[3] - b[3] : a[2].localeCompare(b[2])));
+    if (counted) row.sort((a, b) => a[3] - b[3]);
+    parts[l[0].id] = [paper ? 1 : l[0].paper ? 2 : 0, row];
+  }
+  fs.writeFileSync(path.join(out, "parts.json"), JSON.stringify(parts).replace(/\]\]\],/g, "]]],\n"));
   console.log(rows.length, "works,", (fs.statSync(path.join(out, "works.json")).size / 1e6).toFixed(2), "MB;", "addresses:", rows.filter((r) => r[5] !== 0).slice(0, 4).concat(rows.filter((r) => /Mutanabbi|Bukhala|Taqrib/.test(String(r[0])))).map((r) => r[1] || r[0]).join(" "), "| libs", extra.libs.length, "| verses", extra.verses);
 }

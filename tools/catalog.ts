@@ -65,8 +65,8 @@ export function catalog(root = "."): Work[] {
   // opens on the scanned books' list filtered to it, where each volume is a link.
   const printings = new Map<string, any>();
   if (existsSync(join(root, "data/scans/items.json"))) for (const it of read(join(root, "data/scans/items.json")).items as any[]) {
-    // A newspaper (tools/scan-papers.ts: each issue an item) is one work, whatever its years; its size is its pages.
-    const paper = it.source === "sim";
+    // A newspaper (tools/scan-papers.ts, tools/scan-press.ts: each issue an item) is one work, whatever its years; its size is its pages.
+    const paper = it.source === "sim" || !!(it.issue ?? it.date);
     const key = paper ? "paper|" + it.title : [it.title, it.poet ?? it.author ?? "", it.year, it.press].join("|"), w = printings.get(key);
     if (w) { w.size += it.pages; if (!paper) w.volumes++; w.href = `/scan.html?q=${encodeURIComponent(it.title)}`; continue; }
     const work = { id: it.id, kind: "scan", title: it.title, author: it.poet ?? it.author ?? "", died: Number(it.died) || null, printed: Number(String(it.year).slice(0, 4)) || undefined, size: it.pages, unit: "page", volumes: 1, href: `/scan.html?item=${encodeURIComponent(it.id)}`, ...(it.genre ? { genre: it.genre } : {}) };

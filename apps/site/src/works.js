@@ -24,7 +24,7 @@ export function loadWorks(env) {
 }
 
 export function build(d, extra) {
-  const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], lead: r[10] ? r[10] - 1 : i }));
+  const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], lead: r[10] ? r[10] - 1 : i, press: extra.halls[r[6]]?.id === "press" }));
   const byId = new Map(W.map((w) => [w.id, w])), byHref = new Map(), copies = new Map(), key = W.map((w) => bare(w.title)), au = W.map((w) => bare(w.author));
   for (const w of W) { byHref.set(w.kind + "/" + w.slug, w); if (w.lead !== w.i) copies.set(w.lead, [...(copies.get(w.lead) ?? []), w.i]); }
   const cols = {}; for (const c in COL) cols[c] = W.find((w) => w.kind === "hadith" && w.title === (c === "malik" ? w.title : COL[c]) && (c !== "malik" || /موطأ/.test(w.title)));
@@ -36,7 +36,7 @@ export const first = (a) => { const s = (/[ء-ي]/.test(a) ? String(a).replace(/
 export const died = (w) => (w.died > 1 ? `ت ${num(w.died)} هـ` : w.died === 1 ? "جاهلي" : "");
 export const sizeOf = (w) => (w.size ? count(w.size, ...UNIT[w.kind]) : "");
 /** The Quran has no author line; other works with no name say so. */
-export const byLine = (w) => (w.kind === "quran" ? "" : w.author ? first(w.author) : "مؤلف غير معروف");
+export const byLine = (w) => (w.kind === "quran" || (w.press && !w.author) ? "" : w.author ? first(w.author) : "مؤلف غير معروف");
 export const cent = (w) => (w.died ? Math.min(14, Math.max(1, Math.ceil(w.died / 100))) : 15);
 export const isText = (w) => w.kind !== "scan";
 export const stateOf = (w) => (isText(w) ? 2 : 0);

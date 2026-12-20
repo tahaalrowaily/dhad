@@ -1,5 +1,5 @@
 // A printed book kept as pictures: its pages, and one page with what was typed from it beside it.
-import { HOST, N, beside, count, crumbs, differing, esc, factsBox, fold, link, num, pager } from "../kit.js";
+import { HOST, MONTHS, N, beside, count, crumbs, differing, esc, factsBox, fold, link, num, pager } from "../kit.js";
 import { UNIT, byLine, first, href, keep } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, takeSheet, useBtn } from "../parts.js";
 import { api, enc } from "../data.js";
@@ -14,22 +14,41 @@ async function lender(env, id) {
   const name = (await keep(env, "/data/scan-sources.json").catch(() => ({})))[id] ?? (/_aco\d+$/.test(id) ? "مكتبة جامعية" : "مكتبة الإسكندرية");
   return /_aco\d+$/.test(id) ? link(`https://aco.dlib.nyu.edu/book/${id}/1`, esc(name)) : link("https://archive.org/details/" + encodeURIComponent(id.split("~")[0]), esc(name));
 }
+/** The volume or the issue a scan is, among those of its work: its name, its neighbours, and the choice between them all. */
+let lead = null;
+async function partOf(env, id) {
+  const all = await keep(env, "/data/site/parts.json").catch(() => null); if (!all) return null;
+  lead ??= new Map(Object.entries(all).flatMap(([k, [, l]]) => l.map((x) => [x[0], k])));
+  const k = lead.get(id); if (!k) return null;
+  const [kind, l] = all[k], i = l.findIndex((x) => x[0] === id), one = (x, j) => (kind === 1 ? (x[3] ? "العدد " + num(x[3]) : "عدد " + dayOf(x[2])) : (kind ? "المجموعة " : "المجلد ") + num(x[3] || j + 1));
+  const x = l[i]; return { kind, l, i, lead: k, name: one(x, i), full: kind === 1 && x[3] ? `${one(x, i)}، ${dayOf(x[2])}` : one(x, i), at: (j) => (l[j] ? [root(l[j][0]), one(l[j], j)] : null), paper: kind > 0 };
+}
+const yearOf = (x) => (/^\d{4}-\d\d-\d\d$/.test(x[2]) ? x[2].slice(0, 4) : x[2]), years = (y) => y.split("-").map(num).join("–");
+const dayOf = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); return m ? `${num(+m[3])} ${MONTHS[+m[2] - 1]} ${num(+m[1])}` : years(s); };
+/** A few hundred issues are chosen by year, then by number; the volumes of a book are all in sight. */
+function chooser(p, at, q) {
+  const Y = p.kind === 1 ? [...new Set(p.l.map(yearOf))] : [], y = Y.includes(q.y) ? q.y : Y.length ? yearOf(p.l[p.i]) : "", L = y ? p.l.filter((x) => yearOf(x) === y) : p.l, per = 120, here = L.indexOf(p.l[p.i]), pg = Math.min(Math.ceil(L.length / per), Math.max(1, +q.part || (here < 0 ? 1 : Math.ceil((here + 1) / per))));
+  const cell = (x) => { const j = p.l.indexOf(x), t = p.kind === 1 ? (x[3] ? num(x[3]) : dayOf(x[2]).replace(/ \S+$/, "")) : num(x[3] || j + 1); return `<a href="${root(x[0])}"${j === p.i ? ' aria-current="true"' : ""} aria-label="${esc(p.at(j)[1])}، ${count(x[1], ...U)}" title="${esc(p.kind === 1 ? dayOf(x[2]) + "، " : "")}${count(x[1], ...U)}">${t}</a>`; };
+  const name = p.kind === 1 ? "الأعداد" : p.kind ? "المجموعات" : "المجلدات", link = (v, n) => `${at}?y=${encodeURIComponent(v)}${n > 1 ? "&part=" + n : ""}#parts`;
+  return `<section id="parts"><h2>${name}<i>${N(p.l.length)}</i></h2>${Y.length > 1 ? `<nav class="yrs" aria-label="السنوات">${Y.map((v) => `<a href="${esc(link(v))}" data-keep${v === y ? ' aria-current="true"' : ""}>${years(v)}</a>`).join("")}</nav>` : ""}<nav class="nmb${p.kind === 1 && L.some((x) => !x[3]) ? " dt" : ""}" aria-label="${name}">${L.slice((pg - 1) * per, pg * per).map(cell).join("")}</nav>${L.length > per ? pager(L.length, per, pg, (n) => link(y, n)) : ""}${!p.kind && !p.l[0][3] ? '<p class="hnt2">بترتيبها عند المكتبة التي صوّرتها.</p>' : ""}</section>`;
+}
 /** A scan the catalogue does not hold yet is still read from the API. */
 const asWork = (it) => ({ i: -1, id: it.id, slug: it.id, title: it.title, author: it.author ?? "", died: 0, kind: "scan", hall: -1, size: it.pages, printed: Number((/1[5-9]\d\d/.exec(it.year ?? "") ?? [0])[0]), weight: 0, lead: -1 });
 const st = (p) => (p.status === "done" || p.state === "done" ? 2 : p.worked || p.state ? 1 : 0);
 
 export async function scan(c, id) {
   const { env, C, q } = c, d = await api(env, "/api/scans?item=" + encodeURIComponent(id)); if (!d?.item) return null;
-  const w = C.byId.get(id) ?? asWork(d.item), P = d.pages ?? [], S = P.map(st), typed = P.filter((p, i) => S[i]), at = root(id), lo = P[0]?.n ?? 0, hi = P.at(-1)?.n ?? 0;
+  const part = await partOf(env, id), whole = part && C.byId.get(part.lead), w = whole ? { ...whole, id, size: d.item.pages ?? whole.size, printed: part.paper ? +part.l[part.i][2].slice(0, 4) : whole.printed } : C.byId.get(id) ?? asWork(d.item), P = d.pages ?? [], S = P.map(st), typed = P.filter((p, i) => S[i]), at = root(id), lo = P[0]?.n ?? 0, hi = P.at(-1)?.n ?? 0;
   if (q.n !== undefined) { const n = Math.min(hi, Math.max(lo, Math.round(+String(q.n).replace(/[٠-٩]/g, (x) => "٠١٢٣٤٥٦٧٨٩".indexOf(x))) || lo)); return Response.redirect(new URL(c.request.url).origin + `${at}/${n}`, 302); }
   const per = 120, pg = Math.min(Math.max(1, Math.ceil(typed.length / per)), Math.max(1, +q.page || 1)), all = S.length > 0 && S.every((s) => s === 2), lib = await lender(env, id), start = typed[0]?.n ?? lo;
   const o = workPage(C, w, {
-    state: all ? 2 : typed.length ? 1 : 0, act: `${all ? "" : giveBtn(typed.length ? "تطوّع لإكماله" : "تطوّع لكتابته", { book: w.title, kind: "scan" })}<a class="btn${all ? " pri" : ""}" href="${at}/${start}">تصفّح الكتاب</a>`,
+    state: all ? 2 : typed.length ? 1 : 0, act: `${all ? "" : giveBtn(typed.length ? "تطوّع لإكماله" : "تطوّع لكتابته", { book: w.title, kind: "scan" })}<a class="btn${all ? " pri" : ""}" href="${at}/${start}">${part ? "تصفّح " + (part.kind === 1 ? "العدد" : part.kind ? "المجموعة" : "المجلد") : "تصفّح الكتاب"}</a>`,
     cells: P.length ? cells(P.length, "scan", S) : "",
+    sub: part ? part.full + (part.kind === 1 ? "" : " من " + num(part.l.length)) : "", after: part ? chooser(part, at, q) : "",
     list: `<section class="jm"><form class="fl-r in" action="${at}"><label class="sq"><span class="vh">رقم الصفحة</span><input name="n" inputmode="numeric" autocomplete="off" placeholder="رقم الصفحة، من ${num(lo)} إلى ${num(hi)}"></label><button class="btn">افتحها</button></form></section>${typed.length ? `<section id="typed"><h2>صفحات كُتب نصها<i>${N(typed.length)}</i></h2><nav class="nmb" aria-label="صفحات كُتب نصها">${typed.slice((pg - 1) * per, pg * per).map((p) => `<a href="${at}/${p.n}">${num(p.n)}</a>`).join("")}</nav>${pager(typed.length, per, pg, (x) => at + (x > 1 ? "?page=" + x : "") + "#typed")}</section>` : ""}`,
     facts: [d.item.press ? ["الناشر", esc(d.item.press)] : 0, lib ? ["صوّرته", lib] : 0].filter(Boolean),
   });
-  return { ...o, path: at, robots: pg > 1 ? "noindex,follow" : "" };
+  return { ...o, path: at, ...(part ? { title: `${o.title}، ${part.full}` } : {}), robots: pg > 1 || q.y || q.part ? "noindex,follow" : "" };
 }
 
 /** What was typed from the page, set as the print sets it: verses, prose, then the notes under a line. */
@@ -43,17 +62,17 @@ const linesOf = (r) => (r.blank ? [] : [...(r.verses ?? []).map((v) => [v.sadr, 
 
 export async function scanPage(c, id, n) {
   const { env, C, q } = c, d = await api(env, `/api/scan/${enc(`scan/${id}/n${p4(n)}`)}`); if (!d?.task) return null;
-  const b = d.task.book, w = C.byId.get(id) ?? asWork({ id, title: b.title, author: b.author, year: b.year, pages: d.pages?.length }), P = d.pages ?? [], lo = P[0]?.n ?? 0, hi = P.at(-1)?.n ?? n, book = root(id), at = `${book}/${n}`, T = d.transcriptions ?? [], t = T[0]?.result, two = T[1]?.result;
-  const s = d.status === "done" ? 2 : t ? 1 : 0, by = byLine(w), lines = t ? linesOf(t) : [], cite = `${w.author ? first(w.author) + "، " : ""}${w.title}${w.printed ? `، طبعة ${num(w.printed)}` : ""}، ص ${num(n)}`, back = [...readCrumbs("scan"), [cutName(w.title), book]];
+  const b = d.task.book, part = await partOf(env, id), whole = part && C.byId.get(part.lead), w0 = whole ? { ...whole, id, size: d.pages?.length ?? whole.size } : C.byId.get(id) ?? asWork({ id, title: b.title, author: b.author, year: b.year, pages: d.pages?.length }), w = part?.paper ? { ...w0, author: "", printed: 0 } : w0, P = d.pages ?? [], lo = P[0]?.n ?? 0, hi = P.at(-1)?.n ?? n, book = root(id), at = `${book}/${n}`, T = d.transcriptions ?? [], t = T[0]?.result, two = T[1]?.result;
+  const s = d.status === "done" ? 2 : t ? 1 : 0, by = byLine(w), lines = t ? linesOf(t) : [], vol = part ? "، " + part.full : "", cite = `${w.author ? first(w.author) + "، " : ""}${w.title}${vol}${w.printed ? `، طبعة ${num(w.printed)}` : ""}، ص ${num(n)}`, back = [...readCrumbs("scan"), [cutName(w.title), book]];
   if (q.use && lines.length) return sheetOr(c, takeSheet({ path: at, rows: lines.map(esc), by: esc(w.title), text: `${lines.join("\n")}\n${cite}. ضاد، dhadproject.org`, data: { title: w.title, author: first(w.author), printed: w.printed || undefined, page: n, lines, url: HOST + at } }), { path: at, title: "استخدم نص الصفحة", crumbs: [...back, ["الصفحة " + num(n), at]] });
-  const pic = `<figure class="sc-i"><a href="${esc(d.task.viewer ?? d.task.image)}" data-zoom target="_blank" rel="noopener" aria-label="كبّر صورة الصفحة ${num(n)}"><img src="${esc(d.task.image)}" alt="صورة الصفحة ${num(n)} من ${esc(w.title)}" width="1200" height="1700" decoding="async" fetchpriority="high"></a></figure>`;
+  const pic = `<figure class="sc-i"><a href="${esc(d.task.viewer ?? d.task.image)}" data-zoom target="_blank" rel="noopener" aria-label="كبّر صورة الصفحة ${num(n)}"><img src="${esc(d.task.image)}" alt="صورة الصفحة ${num(n)} من ${esc(w.title + vol)}" width="1200" height="1700" decoding="async" fetchpriority="high"></a><p class="sc-g">لم تصل صورة الصفحة من موقع المكتبة الآن. <a href="${esc(d.task.viewer ?? d.task.image)}" target="_blank" rel="noopener">افتحها هناك</a>، أو عُد إليها بعد قليل.</p></figure>`;
   const other = two ? fold("قراءة ثانية لهذه الصفحة", `<div class="sc-t">${linesOf(two).map((l, i) => `<p>${lines[i] === undefined ? esc(l) : differing(lines[i], l)}</p>`).join("")}</div>`, "وما اختلف فيها مميَّز") : "";
-  const side = (k) => (k >= lo && k <= hi ? [`${book}/${k}`, "الصفحة " + num(k)] : null);
+  const side = (k) => (k >= lo && k <= hi ? [`${book}/${k}`, "الصفحة " + num(k)] : part?.at(part.i + (k > hi ? 1 : -1)) ?? null);
   return {
-    view: "read", path: at, title: `${w.title}، الصفحة ${num(n)}${w.printed ? `، طبعة ${num(w.printed)}` : ""}`, robots: t && !t.blank ? "" : "noindex,follow", ttl: s === 2 ? 86400 : 1800, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الكتب المصوّرة", "/scans"], [w.title, book], ["الصفحة " + num(n)]],
+    view: "read", path: at, title: `${w.title}${vol}، الصفحة ${num(n)}${w.printed ? `، طبعة ${num(w.printed)}` : ""}`, robots: t && !t.blank ? "" : "noindex,follow", ttl: s === 2 ? 86400 : 1800, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الكتب المصوّرة", "/scans"], [w.title, book], ["الصفحة " + num(n)]],
     desc: lines.length ? `${cite}: ${lines.join(" ").slice(0, 260)}` : `${cite}: صورة الصفحة من الطبعة القديمة.`,
     body: reading({
-      type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,
+      type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", part ? part.full : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,
       st: s === 2 ? "موثوق" : undefined, why: s === 2 ? "كُتبت مرتين، واتفقت القراءتان" : two ? "قراءتان اختلفتا، وتنتظر ثالثة" : t ? "كُتبت مرة، وتنتظر قراءة ثانية" : "هذه صورتها، ونصها لم يُكتب بعد", act: s === 2 ? useBtn(at + "?use=1") : giveBtn(t ? "تطوّع للتحقق منها" : "تطوّع لكتابتها", { book: w.title, kind: "scan" }),
       rd: `<div class="scn${t ? "" : " one"}">${pic}${t ? `<div class="sc-t">${typedHtml(t)}${other}</div>` : ""}</div>`, next: beside(side(n - 1), side(n + 1), "صفحات الكتاب"), credits: T.map((x, i) => [i ? "القراءة الثانية" : "القراءة الأولى", x.owners]).filter((x) => x[1]?.length),
       left: leftBox(s < 2 ? ["scan"] : [], "هذه الصفحة"), facts: factsBox([["الكتاب", `<a href="${book}">${esc(w.title)}</a>، ${count(P.length || w.size, ...U)}`], ["الصورة", await lender(env, id)]]), cite: `${cite}. ضاد، dhadproject.org`, err: t ? errBtn(at, cite) : "",

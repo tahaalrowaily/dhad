@@ -4,6 +4,7 @@ import { UNIT, trCover, trFace } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, takeSheet, useBtn } from "../parts.js";
 import { api, often } from "../data.js";
 import { sheetOr } from "../texts.js";
+import { sign } from "../signs.js";
 import { cells, cutName } from "./work.js";
 
 export const SUBJECT = { stories: "القصص والروايات", children: "للأطفال", drama: "المسرح", poetry: "الشعر", philosophy: "الفلسفة", economics: "الاقتصاد", society: "المجتمع", education: "التعليم", law: "القانون", science: "العلوم", technology: "التقنية", medicine: "الطب", math: "الرياضيات", history: "التاريخ", travel: "الرحلات", biography: "السير", arabs: "العرب بأقلام الغرب", language: "اللغة", myths: "الأساطير والحكايات", folk: "الحكايات الشعبية", essays: "المقالات والنقد", arts: "الفنون", home: "الطعام والبيت", nature: "الطبيعة", andalus: "الأندلس", egypt: "مصر", orient: "بلاد المشرق", general: "متنوعات" };
@@ -26,7 +27,7 @@ export async function translations(c) {
   return {
     view: "kind", path: here(p > 1 ? { page: p } : {}), title: t, og: "website", ttl: 3600, robots: w || p > 1 || (s && l) ? "noindex,follow" : "", trail: [["ضاد", "/"], ["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], ...(plain ? [] : [[t]])].map((x) => (x[1] ? x : [x[0]])),
     desc: `${N(d.total)} كتاب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، يترجمها المتطوّعون إلى العربية، وتُعرض كل ترجمة بجانب أصلها.`,
-    body: `<div class="pg-k k-p-tr">${crumbs([["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], plain ? 0 : [esc(t)]])}<header><h1>${esc(t)}</h1>${plain ? "<p>كتب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، وتنتظر من يترجمها. تُعرض كل ترجمة بجانب أصلها.</p>" : ""}</header>
+    body: `<div class="pg-k k-p-tr">${crumbs([["اقرأ", "/library"], ["كتب تُترجم", plain ? "" : "/translations"], plain ? 0 : [esc(t)]])}<header${plain ? ' class="hs-k mv"' : ""}>${plain ? sign("tr") : ""}<h1>${esc(t)}</h1>${plain ? "<p>كتب من لغات العالم، انتهت حقوق نشرها أو أذِن أصحابها بترجمتها، وتنتظر من يترجمها. تُعرض كل ترجمة بجانب أصلها.</p>" : ""}</header>
 <form class="fl-r in tr-f" action="/translations" data-trim><label class="sq"><span class="vh">عنوان أو مؤلف</span><input type="search" name="q" placeholder="عنوان أو مؤلف، بالعربية أو بلغته" value="${esc(w)}"></label><label class="sl${s ? " set" : ""}"><span class="vh">الموضوع</span><select name="s" data-f="s"><option value="">كل المواضيع</option>${opt(by, SUBJECT, s)}</select></label><label class="sl${l ? " set" : ""}"><span class="vh">اللغة</span><select name="l" data-f="l"><option value="">كل اللغات</option>${opt(langs, LANG, l)}</select></label><button class="btn">ابحث</button></form>
 ${d.books?.length ? `<p class="cnt">${count(d.total, ...BOOKS)}</p><div class="trs">${d.books.map((b) => trRow(b, l || b.lang === "en" ? "" : undefined)).join("")}</div>${pager(d.total, d.size, p, (x) => here({ page: x > 1 ? x : "" }))}` : none("لا كتاب بهذا الوصف", "جرّب كلمة أقصر، أو لغة أخرى.", '<a class="btn" href="/translations">كل الكتب</a>')}</div>`,
   };

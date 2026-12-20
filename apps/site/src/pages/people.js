@@ -3,6 +3,7 @@ import { HOST, I, N, copyBtn, count, crumbs, day, esc, latin, monthOf, none, num
 import { WK, credit, done, face } from "../parts.js";
 import { api, often } from "../data.js";
 import { latest, people as top, serve, totals, workLink } from "../people.js";
+import { dotty } from "../signs.js";
 import { taskName } from "../tasks.js";
 
 const KB = ["irab", "meter", "scan", "translate", "isnad", "proverb", "purpose", "gloss", "names"], TIER = { bronze: "برونزي", silver: "فضي", gold: "ذهبي", mutqin: "متقن", imam: "إمام" };
@@ -16,7 +17,7 @@ export async function peoplePage(c) {
     view: "people", path: url("/people", { k }), title: k ? `المساهمون في ${WK[k]}` : "المساهمون", og: "website", ttl: 300, trail: [["ضاد", "/"], ["المساهمون"]], desc: `كل من قُبل لذكائه الاصطناعي عمل في ضاد${t.ok ? `: ${N(t.ok)} عمل حتى الآن` : ""}، وكل عمل يبقى باسم صاحبه.`,
     body: `<div class="pg-p"><header><h1>المساهمون</h1><p>كل من قُبل لذكائه الاصطناعي عمل في ضاد.${t.ok ? ` ${N(t.ok)} عمل حتى الآن، وكل عمل يبقى باسم صاحبه.` : ""}</p></header>
 <nav class="sts" aria-label="نوع العمل">${["", ...KB].map((v) => `<a href="${url("/people", { k: v })}" data-keep${k === v ? ' aria-current="page"' : ""}>${v ? WK[v] : "الكل"}</a>`).join("")}</nav>
-<ol class="pl">${B.slice(0, 100).map((p, i) => `<li><a href="/people/${encodeURIComponent(p.handle)}"><i class="pl-n">${num(i + 1)}</i>${face(p.handle, 72)}<span class="pl-t"><bdi dir="ltr">${esc(p.handle)}</bdi><i>${k ? WK[k] : say.get(p.handle) || p.rank?.name || ""}</i></span><span class="pl-c"><b>${N(p.accepted)}</b><u style="--w:${Math.max(0.01, p.accepted / m).toFixed(3)}"></u></span></a></li>`).join("")}<li class="nx"><a href="${url("/give", { k })}"><i class="pl-n">${num(Math.min(100, B.length) + 1)}</i><span class="fc-i">${I.plus}</span><span class="pl-t"><em>وهنا مكان اسمك</em><i>تكفي مهمة واحدة</i></span></a></li></ol>
+<ol class="pl">${B.slice(0, 100).map((p, i) => `<li><a href="/people/${encodeURIComponent(p.handle)}"><i class="pl-n">${num(i + 1)}</i>${face(p.handle, 72)}<span class="pl-t"><bdi dir="ltr">${esc(p.handle)}</bdi><i>${k ? WK[k] : say.get(p.handle) || p.rank?.name || ""}</i></span><span class="pl-c"><b>${N(p.accepted)}</b><u style="--w:${Math.max(0.01, p.accepted / m).toFixed(3)}"></u></span></a></li>`).join("")}<li class="nx"><a href="${url("/give", { k })}"><i class="pl-n">${num(Math.min(100, B.length) + 1)}</i><span class="fc-i">${dotty("m")}</span><span class="pl-t"><em>وهنا مكان اسمك</em><i>تكفي مهمة واحدة</i></span></a></li></ol>
 <div class="p-2">${last.length ? `<section class="sec" id="latest"><h2>آخر ما قُبل</h2>${feed(last)}</section>` : ""}${TH.length ? `<section class="sec" id="thanks"><h2>شكر شهر ${monthOf(thanks.month)}</h2><ul class="fd">${TH.slice(0, 12).map((x) => `<li><span>${WK[x.section]}</span>${x.names.slice(0, 6).map((n) => credit(n.handle)).join("")}</li>`).join("")}</ul></section>` : ""}</div>
 ${ladder?.ranks?.length ? `<section class="sec" id="ranks"><h2>المراتب</h2><p class="nt">ترتفع المرتبة بالأعمال المقبولة وأيام العطاء، ولا تنزل أبداً.</p><ol class="rk">${ladder.ranks.map((r, i) => `<li><i>${num(i + 1)}</i><b>${r.name}</b><u>${r.points ? count(r.points, "نقطة", "نقطتان", "نقاط", "نقطة") : "من أول مهمة"}</u></li>`).join("")}</ol></section>` : ""}</div>`,
   };

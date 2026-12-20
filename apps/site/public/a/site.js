@@ -56,7 +56,7 @@ async function openLink(a) {
   a.setAttribute("aria-busy", "true"); const slow = w ? 0 : setTimeout(() => sheet('<p class="wait" role="status">لحظة…</p>'), 350);
   try {
     let h = held.get(k); if (!h) { const r = await fetch(k); if (!r.ok) throw 0; h = await r.text(); held.set(k, h); }
-    clearTimeout(slow); if (w?.isConnected) { w.innerHTML = h; $(".tfs [aria-current]", w)?.focus({ preventScroll: true }); } else sheet(h); inRow($(".sheet"));
+    clearTimeout(slow); if (w?.isConnected) { w.innerHTML = h; $(".tfs [aria-current]", w)?.focus({ preventScroll: true }); } else sheet(h); inRow($(".sheet")); watch($(".sheet"));
   } catch { clearTimeout(slow); location.href = a.href; } finally { a.removeAttribute("aria-busy"); }
 }
 
@@ -146,6 +146,12 @@ if (show && "IntersectionObserver" in window) {
     import("/a/show.js?" + VER).then((m) => m.default(show, { pic: d.pic, sadr: d.sadr.split(" "), ayat: d.ayat.split(",").map(Number), h: svg.viewBox.baseVal.height, line: $$("path", svg).map((p) => [0, 0, 0, p.getAttribute("d")]) }, calm)).catch(() => show.classList.add("off")); }, { rootMargin: "500px 0px" }); o.observe(show);
 } else show?.classList.add("off");
 function tab(b) { const L = b.closest('[role="tablist"]'); $$('[role="tab"]', L).forEach((x) => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute("aria-controls")); if (p) p.hidden = !on; }); }
+
+/* ---------- the small drawings move once, when they come into view ---------- */
+const MOVES = ".mv,.brs,.hls,.pl,.tml,.isn,.qt,.kb-l,.vp,.cel>div,.root", play = (t, k = 0) => setTimeout(() => { t.classList.add("in"); if (t.matches(".mv")) setTimeout(() => t.classList.remove("in"), 3400); }, 90 * k); // .mv is taken off again, so that the pointer can play it once more
+const view = "IntersectionObserver" in window && !calm ? new IntersectionObserver((L) => { let k = 0; for (const x of L) if (x.isIntersecting) { view.unobserve(x.target); play(x.target, k++); } }, { rootMargin: "0px 0px -12% 0px" }) : null;
+const watch = (o = document) => $$(MOVES, o).forEach((x) => { if (!x.matches(".mv")) [...x.children].forEach((c, i) => c.style.setProperty("--k", Math.min(i, x.matches(".cel>div") ? 240 : 14))); view ? view.observe(x) : x.matches(".mv") || x.classList.add("in"); });
+watch();
 
 /* ---------- every click ---------- */
 const jump = (id) => { const u = document.getElementById(id); if (!u) return false; u.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); u.classList.add("fl"); setTimeout(() => u.classList.remove("fl"), 1500); return true; };

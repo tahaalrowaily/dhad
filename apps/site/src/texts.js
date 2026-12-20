@@ -76,7 +76,8 @@ export async function workers(env, ids) {
   const all = Object.values(ids).flat().filter(Boolean).slice(0, 12); if (!all.length) return [];
   const H = await maybe(env, "/api/history?ids=" + all.map(encodeURIComponent).join(",")), by = new Map((H?.items ?? []).map((i) => [i.task, [...new Set(i.submissions.filter((s) => s.verdict === "ACCEPTED").map((s) => s.owner))]]));
   const out = byName(Object.entries(ids).map(([t, L]) => [t, [...new Set(L.flatMap((x) => by.get(x) ?? []))]]).filter((x) => x[1].length));
-  return Object.assign(out, { log: all.filter((x) => by.get(x)?.length) }); // the tasks, for the record of who did what and when
+  const it = new Map((H?.items ?? []).map((i) => [i.task, i])), met = (L) => { const I = L.map((x) => it.get(x)).filter((i) => i && by.get(i.task)?.length); return I.length ? [Math.min(...I.map((i) => by.get(i.task).length)), I.some((i) => i.status !== "done" && by.get(i.task).length > 1)] : null; };
+  return Object.assign(out, { log: all.filter((x) => by.get(x)?.length), trust: new Map(Object.entries(ids).map(([t, L]) => [t, met(L)])) }); // the tasks, for the record of who did what and when
 }
 /** Work done by the same people is one line: «التشكيل، والشرح، والإعراب»  name. */
 export function byName(L) { const m = new Map(); for (const [t, hs] of L) { const k = hs.join("|"), x = m.get(k) ?? [[], hs]; x[0].push(t); m.set(k, x); } return [...m.values()].map(([t, hs]) => [t.join("، "), hs]); }

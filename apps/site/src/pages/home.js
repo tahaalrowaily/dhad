@@ -6,6 +6,7 @@ import { often, waiting } from "../data.js";
 import { goalKey, goalList } from "../goals.js";
 import { latest, people, peopleBand, totals } from "../people.js";
 import { ACTS, AZM } from "../famous.js";
+import { sign } from "../signs.js";
 import { LINE, LINE_H } from "../line.js";
 import { plogos, slogos, sourcesCount } from "./about.js";
 
@@ -31,7 +32,7 @@ const demo = () => `<section class="ln-d" data-show data-pic="${SCAN1}" data-sad
 <div class="sh-f"><p class="sh-c" aria-hidden="true">ذكاءان يقرآن، وما اختلفا فيه يحسمه ثالث</p><div class="sh-r"><button type="button" class="ib" data-play aria-label="أعد العرض">${I.again}${I.pause}</button><span aria-hidden="true">الثقة</span><div class="sh-b" aria-hidden="true">${"<i></i>".repeat(6)}</div></div></div></div>
 <div class="sh-m">${more("/trust", "القواعد كاملة")}${more("/give", "تطوّع في هذا العمل")}</div></section>`;
 
-const siteView = () => `<div class="sv" role="img" aria-label="مثال: البيت في موقع آخر"><div class="sv-b"><i></i><i></i><i></i><span dir="ltr">your-site.com</span></div><div class="sv-c"><u></u><u></u><blockquote><p>${AZM.sadr}</p><p>${AZM.ajuz}</p><cite>المتنبي، عن ضاد</cite></blockquote><u></u><u class="sh"></u></div></div>`;
+const siteView = () => `<div class="sv mv" role="img" aria-label="مثال: البيت في موقع آخر"><div class="sv-b"><i></i><i></i><i></i><span dir="ltr">your-site.com</span></div><div class="sv-c"><u></u><u></u><blockquote><p>${AZM.sadr}</p><p>${AZM.ajuz}</p><cite>المتنبي، عن ضاد</cite></blockquote><u></u><u class="sh"></u></div></div>`;
 export { siteView };
 
 /** The eight doors of the library, each with a line of its own kind. */
@@ -46,7 +47,7 @@ export function doors(C, shelfTotal) {
     scan: [count(n("scan"), "كتاب", "كتابان", "كتب", "كتاباً"), cut(55.2, 0.17, 0.63, 3.9, "سطر من كتاب قديم")],
     tr: [shelfTotal ? count(shelfTotal, "كتاب", "كتابان", "كتب", "كتاباً") : "", `<span lang="en" dir="ltr">Alice was beginning to get very tired of sitting by her sister on the bank…</span>`],
   };
-  return `<div class="drs">${KINDS.map(([k, t, h]) => `<a class="dr-${k}" href="${h}"><span class="dr-t"><b>${t}</b><i>${D[k][0]}</i></span><span class="dr-x">${D[k][1]}</span>${I.go}</a>`).join("")}</div>`;
+  return `<div class="drs">${KINDS.map(([k, t, h]) => `<a class="dr-${k} mv" href="${h}">${sign(k)}<span class="dr-t"><b>${t}</b><i>${D[k][0]}</i></span><span class="dr-x">${D[k][1]}</span>${I.go}</a>`).join("")}</div>`;
 }
 
 export async function home({ env, C }) {

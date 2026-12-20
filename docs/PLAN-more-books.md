@@ -234,7 +234,7 @@ publisher keeps programs away from its files, and books with no readable text.
 | Bavarian State Library, Munich | 1,016 prints, 335,842 pages |
 | Manuscripts of the same library, a trial | 6, 2,664 pages (20 were on the site already) |
 | Arabic Wikisource | 72 volumes of diwans (7,699 poems) and 195 books, 94,858 tasks |
-| Hindawi, authors who died by 1955 | 936 books and 19 diwans, 66,856 tasks |
+| Hindawi, authors who died by 1375 AH (1956) | 936 books and 19 diwans, 66,856 tasks |
 
 Lists chosen by hand are in `data/scans/lists/`, with what was left out and why at the top of each. Munich lists 2,454
 Arabic prints: 374 of those that fit were on the site already and 84 are second copies.
@@ -269,11 +269,18 @@ the Middle East asks that its records not be gathered for AI tools, so it was le
 
 ### Waiting for the owner's word
 
-- About 552 Hindawi books by authors who died after 1955. Hindawi gives them an open licence (CC BY 4.0).
 - Books added on the first day were cut without their chapters, and 4,500 French ones have faulty text. The corrected
   cut is ready in the program; putting it in place changes rows that are live.
 - Six volumes of Mark Twain's letters are on the site twice (pg-3193 to pg-3198 repeat the one-volume edition), and one Munich
   manuscript of al-Mutanabbi went in a second time (bsb00118385; it is MS-BSB-CodArab1328).
+
+### Kept out on 2026-12-20, by the owner's decision
+
+552 Hindawi books by authors who died after 1375 AH (1956). They are not under an open licence (an earlier
+version of this file said they were). Read on 2026-12-20, the rights page of all 552 puts only the design and the cover
+under CC BY 4.0 and calls the text itself public domain, without saying where. Where copyright lasts 70 years after the
+author the texts are still protected: العقاد died in 1964, سلامة موسى in 1958, كامل كيلاني in 1959. One of them fits the rule
+by its print: «نوادر الكرام» (1899). Those printed «1900» do not count, since that year often stands for an unknown one.
 
 ### Taken out on 2026-12-20, by the owner's decision
 

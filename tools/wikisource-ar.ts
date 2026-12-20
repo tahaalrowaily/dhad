@@ -157,21 +157,21 @@ async function books(list: List, file: string) {
 }
 
 /** The site's lists with these works in them; every other work stays as it is, so no other task file is needed here. */
-function names() {
-  const at = "apps/site/public/data/", json = (f: string) => JSON.parse(readFileSync(at + f, "utf8")), ours = (id: string) => id.includes(`.${TAG}`);
+export function names(tag: string, books: any[], poets: [string, string][]) {
+  const at = "apps/site/public/data/", json = (f: string) => JSON.parse(readFileSync(at + f, "utf8")), ours = (id: string) => id.includes(`.${tag}`);
   const works = byAge([...(json("catalog.json").works as any[]).filter((w) => !ours(w.id)), ...catalog().filter((w) => ours(w.id))]);
   writeFileSync(at + "catalog.json", JSON.stringify({ works }) + "\n");
   writeFileSync(at + "halls.json", JSON.stringify(halls(works)) + "\n");
   writeFileSync(at + "catalog-diwans.json", JSON.stringify({ works: works.filter((w) => w.kind === "diwan") }) + "\n");
-  const books = json("books.json"), cites = json("cites.json"), diwans = json("diwans.json");
-  for (const b of JSON.parse(readFileSync("data/citation/wikisource-ar.json", "utf8")) as any[]) {
-    books[b.book] = /^Ws|Maqalat(?:Risala|Manar)$/.test(b.book) ? b.title : shortTitle(b.title, b.author);
-    const found = JSON.parse(readFileSync(join("data/citation", `${b.book}.${TAG}.citation-tasks.json`), "utf8")).tasks.flatMap((t: any) => t.found) as any[], q = found.filter((f) => f.kind === "quran").length;
-    cites[`citation/${b.book}.${TAG}`] = [q, found.length - q];
+  const named = json("books.json"), cites = json("cites.json"), diwans = json("diwans.json");
+  for (const b of books) {
+    named[b.book] = /^Ws|Maqalat(?:Risala|Manar)$/.test(b.book) ? b.title : shortTitle(b.title, b.author);
+    const found = JSON.parse(readFileSync(join("data/citation", `${b.book}.${tag}.citation-tasks.json`), "utf8")).tasks.flatMap((t: any) => t.found) as any[], q = found.filter((f) => f.kind === "quran").length;
+    cites[`citation/${b.book}.${tag}`] = [q, found.length - q];
   }
   // A poet with a diwan here already keeps its name; a volume of his other poems does not take it.
-  for (const [, id, poet, title, more] of (JSON.parse(readFileSync(LIST, "utf8")) as List).poets) diwans[id] ??= more ? poet : title.replace(/^ديوان /, "");
-  writeFileSync(at + "books.json", JSON.stringify(books, null, 1) + "\n");
+  for (const [id, name] of poets) diwans[id] ??= name;
+  writeFileSync(at + "books.json", JSON.stringify(named, null, 1) + "\n");
   writeFileSync(at + "cites.json", JSON.stringify(cites) + "\n");
   writeFileSync(at + "diwans.json", JSON.stringify(diwans, null, 1) + "\n");
   console.error(`${works.length} works in the catalogue, ${works.filter((w) => ours(w.id)).length} of them from here`);
@@ -195,6 +195,6 @@ if (import.meta.main) {
     for (const d of of("data/citation")) { tasks.push(...d.tasks.flatMap(bookTasks)); if (tasks.length > 3000) flush(); }
     flush();
     console.error(`${n} tasks in ${file} files`);
-  } else if (what === "names") names();
+  } else if (what === "names") names(TAG, JSON.parse(readFileSync("data/citation/wikisource-ar.json", "utf8")), list.poets.map(([, id, poet, title, more]) => [id, more ? poet : title.replace(/^ديوان /, "")]));
   else { console.error("usage: see the top of tools/wikisource-ar.ts"); process.exit(1); }
 }

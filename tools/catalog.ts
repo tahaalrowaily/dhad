@@ -38,7 +38,9 @@ export function catalog(root = "."): Work[] {
   const sel = existsSync(join(root, "data/citation/openiti-select.json")) ? read(join(root, "data/citation/openiti-select.json")) : { taken: [], left: [] };
   // The books of Arabic Wikisource (tools/wikisource-ar.ts) carry theirs in their own list.
   const wiki = existsSync(join(root, "data/citation/wikisource-ar.json")) ? read(join(root, "data/citation/wikisource-ar.json")) : [];
-  const SHELF = new Map<string, string>([...sel.left, ...sel.taken, ...wiki].filter((x: any) => x.genre).map((x: any) => [x.book, x.genre]));
+  // So do the books of the Hindawi Foundation (tools/hindawi.ts).
+  const hind = existsSync(join(root, "data/citation/hindawi.json")) ? read(join(root, "data/citation/hindawi.json")) : [];
+  const SHELF = new Map<string, string>([...sel.left, ...sel.taken, ...wiki, ...hind].filter((x: any) => x.genre).map((x: any) => [x.book, x.genre]));
   // Its Arabic title and author as the selection gives them (by hand in data/citation/titles-ar.json where OpenITI has
   // them only in Latin letters): the task files keep the names they were made with.
   const NAMES = new Map<string, { title: string; author: string }>(sel.taken.filter((x: any) => x.title).map((x: any) => [x.book, { title: x.title, author: x.author }]));

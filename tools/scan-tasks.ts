@@ -21,7 +21,7 @@ export const LIBRARY_NAMES: Record<string, string> = {
   // Arabic Collections Online (NYU): the library that scanned each volume.
   aco_aub: "مكتبة الجامعة الأمريكية في بيروت", aco_columbia: "مكتبة جامعة كولومبيا", aco_princeton: "مكتبة جامعة برنستون", aco_auc: "مكتبة الجامعة الأمريكية بالقاهرة",
   aco_nyu: "مكتبة جامعة نيويورك", aco_cornell: "مكتبة جامعة كورنيل", aco_uae: "الأرشيف الوطني الإماراتي", aco: "المجموعات العربية على الإنترنت",
-  bonn: "مكتبة جامعة بون",
+  bonn: "مكتبة جامعة بون", bsb: "مكتبة ولاية بافاريا في ميونخ", auc: "مكتبة الجامعة الأمريكية بالقاهرة",
   // Prints that readers uploaded to archive.org themselves (data/scans/added.json).
   archive: "أرشيف الإنترنت",
 };

@@ -10,7 +10,7 @@ const DAYS = ["يوم", "يومين", "أيام", "يوماً"], okName = (h) =>
 const feed = (L) => `<ul class="fd">${L.map((x) => `<li><span>${workLink(x)}</span>${credit(x[0])}</li>`).join("")}</ul>`;
 
 export async function peoplePage(c) {
-  const { env, C, q } = c, k = Object.hasOwn(WK, q.k ?? "") ? q.k : "", P = await top(env, 24), t = await totals(env), last = await latest(env, C, 12), ladder = await often(env, "/api/ladder", 6 * 3600e3), thanks = await often(env, "/api/thanks", 3600e3), say = new Map(P.top.map((p) => [p.h, serve(p)]));
+  const { env, C, q } = c, k = Object.hasOwn(WK, q.k ?? "") ? q.k : "", [P, t, last, ladder, thanks] = await Promise.all([top(env, 24), totals(env), latest(env, C, 12), often(env, "/api/ladder", 6 * 3600e3), often(env, "/api/thanks", 3600e3)]), say = new Map(P.top.map((p) => [p.h, serve(p)]));
   const B = k ? ((await often(env, "/api/leaderboard?section=" + k))?.owners ?? []).filter((o) => o.accepted > 0).sort((a, b) => b.accepted - a.accepted) : P.all.slice().sort((a, b) => b.accepted - a.accepted), m = B[0]?.accepted || 1, TH = (thanks?.kinds ?? []).filter((x) => WK[x.section] && x.names?.length);
   return {
     view: "people", path: url("/people", { k }), title: k ? `المساهمون في ${WK[k]}` : "المساهمون", og: "website", ttl: 300, trail: [["ضاد", "/"], ["المساهمون"]], desc: `كل من قُبل لذكائه الاصطناعي عمل في ضاد${t.ok ? `: ${N(t.ok)} عمل حتى الآن` : ""}، وكل عمل يبقى باسم صاحبه.`,

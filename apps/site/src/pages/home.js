@@ -49,7 +49,7 @@ export function doors(C, shelfTotal) {
 }
 
 export async function home({ env, C }) {
-  const shelf = await often(env, "/api/shelf"), P = await people(env, 5), t = await totals(env), last = await latest(env, C, 3);
+  const [shelf, P, t, last] = await Promise.all([often(env, "/api/shelf"), people(env, 5), totals(env), latest(env, C, 3)]);
   const body = `<section class="ln-h">${SAYS}<p class="ms-a">${ASKS}</p><div class="ln-a">${giveBtn()}</div><div class="ln-q">${field("qh", { ph: "أو ابحث عن بيت أو كتاب أو مؤلف" })}</div></section>
 ${demo()}
 ${P.top.length ? peopleBand(P.top, t.ok, last) : ""}

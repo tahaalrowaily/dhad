@@ -37,8 +37,9 @@ export async function handle(request, env, { cache = null, waitUntil = (p) => p 
       if (!(x instanceof Busy)) { console.error(url.pathname, x?.stack ?? x); if (env.DEBUG) throw x; }
       r = new Response(page(tired(url.pathname)), { status: 503, headers: { ...HTML, "cache-control": "no-store", "retry-after": "20" } });
     }
-    if (key && r.status === 200 && !/no-store/.test(r.headers.get("cache-control") ?? "")) {
-      const c = new Response(r.clone().body, r); c.headers.set("cache-control", `public, s-maxage=${KEEP}`); c.headers.set("x-until", String(Date.now() + (Number(r.headers.get("x-ttl")) || 300) * 1000)); waitUntil(cache.put(key, c));
+    // A page that lacks something is kept for half a minute at most, and never in place of a whole one.
+    if (key && r.status === 200 && !(e.thin && hit) && !/no-store/.test(r.headers.get("cache-control") ?? "")) {
+      const c = new Response(r.clone().body, r); c.headers.set("cache-control", `public, s-maxage=${KEEP}`); c.headers.set("x-until", String(Date.now() + (e.thin ? 30 : Number(r.headers.get("x-ttl")) || 300) * 1000)); waitUntil(cache.put(key, c));
     }
     return r;
   };

@@ -6,7 +6,7 @@ import { api, enc, often } from "../data.js";
 import { MARK, arabic, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
 import { blocks, plain } from "../prose.js";
 import { refHref, refName } from "./library.js";
-import { workPage } from "./work.js";
+import { printOf, workPage } from "./work.js";
 
 const pad = (n) => "part" + String(n).padStart(3, "0"), QUO = ["موضع واحد", "موضعان", "مواضع", "موضعاً"], WORDS = ["كلمة واحدة", "كلمتان", "كلمات", "كلمة"];
 const cutTo = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t);
@@ -14,7 +14,7 @@ const cutTo = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "�
 export async function book(c, w) {
   const { env, C, q } = c, b = (await often(env, "/api/books?book=" + encodeURIComponent(w.id), 3600e3))?.books?.[0], P = b?.parts ?? Array.from({ length: w.size || 1 }, (_, i) => ({ n: i + 1 })), per = 240, p = Math.min(Math.max(1, Math.ceil(P.length / per)), Math.max(1, +q.page || 1)), found = P.reduce((a, x) => a + (x.baseline ?? 0), 0), most = P.filter((x) => x.baseline).sort((a, b) => b.baseline - a.baseline).slice(0, 3);
   const list = P.length > 1 ? `<section id="parts"><h2>الأجزاء<i>${N(P.length)}</i></h2><nav class="nmb" aria-label="أجزاء الكتاب">${P.slice((p - 1) * per, p * per).map((x) => `<a href="${href(w)}/${x.n}">${num(x.n)}</a>`).join("")}</nav>${most.length > 1 ? `<p class="qmt"><span>أكثر الأجزاء نقلاً للآيات والأبيات: ${most.map((x) => `<a class="lk" href="${href(w)}/${x.n}?v=notes">الجزء ${num(x.n)}</a> (${count(x.baseline, ...QUO)})`).join("، ")}</span></p>` : ""}${pager(P.length, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#parts")}</section>` : "";
-  const o = workPage(C, w, { act: `<a class="btn pri" href="${href(w)}/1">اقرأ</a>${giveBtn("تطوّع له", { at: href(w), cls: "btn" })}`, list, facts: [b?.words ? ["الكلمات", N(b.words)] : 0, found ? ["آيات وأبيات فيه", N(found)] : 0].filter(Boolean) });
+  const o = workPage(C, w, { act: `<a class="btn pri" href="${href(w)}/1">اقرأ</a>${giveBtn("تطوّع له", { at: href(w), cls: "btn" })}`, list, facts: [b?.words ? ["الكلمات", N(b.words)] : 0, found ? ["آيات وأبيات فيه", N(found)] : 0, ...(await printOf(env, w))].filter(Boolean) });
   return { ...o, robots: p > 1 ? "noindex,follow" : "", desc: `${w.title}، ${first(w.author)}${w.died > 1 ? ` (ت ${num(w.died)} هـ)` : ""}: النص الكامل${b?.words ? `، ${count(b.words, ...WORDS)}` : ""}، للقراءة على الشاشة والاستخدام بلا مقابل.` };
 }
 

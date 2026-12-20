@@ -2,9 +2,9 @@
 import { HOST, MONTHS, N, beside, count, crumbs, differing, esc, factsBox, fold, link, num, pager } from "../kit.js";
 import { UNIT, byLine, face, first, href, keep } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, takeSheet, useBtn } from "../parts.js";
-import { api, enc } from "../data.js";
+import { api, enc, links } from "../data.js";
 import { sheetOr } from "../texts.js";
-import { cells, cutName, workPage } from "./work.js";
+import { cells, cutName, printFacts, workPage } from "./work.js";
 
 /** The publisher as the library wrote it; «د. ن» there means that none is named. */
 const pressOf = (s) => { const t = String(s ?? "").replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).trim(); return /^[<[(]*\s*د\s*[.•·]?\s*ن\s*[.•·]?\s*[>\])]*$/.test(t) ? "" : t; };
@@ -54,7 +54,7 @@ export async function scan(c, id) {
     cells: P.length ? cells(P.length, "scan", S) : "",
     sub: part ? part.full + (part.kind === 1 ? "" : " من " + num(part.l.length)) : "", after: part ? chooser(part, at, q) : "",
     list: `<section class="jm"><form class="fl-r in" action="${at}"><label class="sq"><span class="vh">رقم الصفحة</span><input name="n" inputmode="numeric" autocomplete="off" placeholder="رقم الصفحة، حتى ${num(hi)}"></label><button class="btn">افتحها</button></form></section>${typed.length ? `<section id="typed"><h2>صفحات كُتب نصها<i>${N(typed.length)}</i></h2><nav class="nmb" aria-label="صفحات كُتب نصها">${typed.slice((pg - 1) * per, pg * per).map((p) => `<a href="${at}/${p.n}">${num(p.n)}</a>`).join("")}</nav>${pager(typed.length, per, pg, (x) => at + (x > 1 ? "?page=" + x : "") + "#typed")}</section>` : ""}`,
-    facts: [pressOf(d.item.press) ? ["الناشر", esc(pressOf(d.item.press))] : 0, lib ? ["صوّرته", lib] : 0].filter(Boolean),
+    facts: [pressOf(d.item.press) ? ["الناشر", esc(pressOf(d.item.press))] : 0, ...printFacts({ kind: "scan", printed: w.printed }, await links(env, "titlepage/" + id)).filter((x) => !(pressOf(d.item.press) && x[0] === "الناشر")), lib ? ["صوّرته", lib] : 0].filter(Boolean),
   });
   return { ...o, path: at, ...(part ? { title: `${o.title}، ${part.full}` } : {}), robots: pg > 1 || q.y || q.part ? "noindex,follow" : "" };
 }

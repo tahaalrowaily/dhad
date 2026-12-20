@@ -32,7 +32,7 @@ if (import.meta.main) {
   if (run > 0) {
     // one statement after another; what is done is kept beside the file, so a stopped run goes on where it was
     const f = process.argv[run + 1], done = f + ".done", L = readFileSync(f, "utf8").split("\n").filter(Boolean); let at = existsSync(done) ? Number(readFileSync(done, "utf8")) : 0;
-    for (; at < L.length; at++) { d1(L[at]); writeFileSync(done, String(at + 1)); console.log(`${at + 1} of ${L.length}`); }
+    for (; at < L.length; at++) { for (let k = 1; ; k++) try { d1(L[at]); break; } catch (e) { if (k === 4) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15000 * k); } writeFileSync(done, String(at + 1)); console.log(`${at + 1} of ${L.length}`); }
     process.exit(0);
   }
   const arg = (k: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : undefined; };
@@ -46,10 +46,11 @@ if (import.meta.main) {
   for (const x of L) {
     const ref = bytes.put(readFileSync(join(work, x.img ?? `img/${x.id}.jpg`)));
     if (x.id.startsWith("scan-")) scans[x.id.slice(5)] = [x.w, x.hh, ref];
-    else rows.push(`(${q(x.id)},${x.w},${x.hh},${q(ref)},${q(x.ia)})`);
+    else rows.push(JSON.stringify([x.id, x.w, x.hh, ref, x.ia]));
   }
   bytes.flush();
-  const sql: string[] = []; for (let i = 0; i < rows.length;) { let v = rows[i++]; while (i < rows.length && v.length + rows[i].length < 7000) v += "," + rows[i++]; sql.push(`WITH v(i,w,h,r,f) AS (VALUES ${v}) UPDATE shelf SET meta = json_set(meta, '$.cover', json_array(v.w, v.h), '$.cv', v.r, '$.cover_from', v.f) FROM v WHERE shelf.id = v.i AND json_extract(shelf.meta, '$.cover') IS NULL;`); }
+  // D1 refuses a long VALUES list in a query, so the books of a statement come as one JSON text
+  const sql: string[] = []; for (let i = 0; i < rows.length;) { let v = rows[i++]; while (i < rows.length && v.length + rows[i].length < 7000) v += "," + rows[i++]; sql.push(`UPDATE shelf SET meta = json_set(meta, '$.cover', json_array(v.w, v.h), '$.cv', v.r, '$.cover_from', v.f) FROM (SELECT value->>0 AS i, value->>1 AS w, value->>2 AS h, value->>3 AS r, value->>4 AS f FROM json_each(${q("[" + v + "]")})) v WHERE shelf.id = v.i AND json_extract(shelf.meta, '$.cover') IS NULL;`); }
   writeFileSync(join(out, "packs.sql"), packsSql(bytes.packs) + "\n"); writeFileSync(join(out, "covers.sql"), sql.join("\n") + "\n");
   writeFileSync(listed, "{\n" + Object.entries(scans).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
   appendFileSync(kept, L.map((x) => x.id + "\n").join(""));

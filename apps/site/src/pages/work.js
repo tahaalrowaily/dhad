@@ -2,8 +2,17 @@
 import { HOST, N, badge, count, crumbs, dot, esc, factsBox, more, num } from "../kit.js";
 import { KINDS, KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, face, first, href, isText, kindKey, sameAuthor, sizeOf, stateOf, whoOf } from "../works.js";
 import { bookLine, readCrumbs } from "../parts.js";
+import { links } from "../data.js";
 
 export const workFacts = (C, w) => [w.press && !w.author ? 0 : ["المؤلف", w.author ? `<a href="${esc(authorHref(whoOf(C, w)))}">${esc(first(w.author))}</a>` : "غير معروف"], w.died > 1 ? ["وفاته", num(w.died) + " هـ"] : 0, w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0, ["النوع", w.press ? "صحيفة أو مجلة ممسوحة ضوئياً" : KIND_AR[w.kind]], w.size ? ["الحجم", sizeOf(w)] : 0, w.printed ? ["سنة الطبع", num(w.printed)] : 0];
+const rawId = (w) => w.id.replace(/^citation\//, "");
+const PRINT = [["editor", "المحقق"], ["publisher", "الناشر"], ["place", "مكان الطبع"], ["year", "سنة الطبع"]];
+/** The print a text was made from, or a scanned book's own title page, as volunteers copied it (the tasks «سجل الطبعة» and «صفحة العنوان»). L: what /api/links says. */
+export function printFacts(w, L) {
+  const mine = L.filter((l) => w.kind === "scan" || l.source?.ref === "version/" + rawId(w));
+  return PRINT.map(([f, t]) => { const l = mine.filter((x) => x.field === f).sort((a, b) => b.owners - a.owners)[0]; return l && !(f === "year" && w.printed) ? [t, esc(l.quote) + (l.owners > 1 ? "" : " (ينتظر التحقق)")] : 0; }).filter(Boolean);
+}
+export const printOf = async (env, w) => printFacts(w, await links(env, "record/" + rawId(w)));
 export const copyList = (C, w) => { const P = C.extra.prints?.[w.id] ?? [], L = [...copiesOf(C, w).filter((x) => !P.some((y) => y[0] === x.id)), ...P.map(([id, y]) => C.byId.get(id) ?? { kind: "scan", slug: id, id, printed: y, size: 0 })]; return L.length ? `<div class="cpy"><h2>${L.every((x) => x.kind === "scan") ? "طبعاته الممسوحة ضوئياً" : "نسخ أخرى منه"}</h2>${L.slice(0, 8).map((x) => `<a href="${esc(href(x))}">${[KIND_AR[x.kind], x.printed ? num(x.printed) : "", sizeOf(x)].filter(Boolean).join("، ")}</a>`).join("")}</div>` : ""; };
 export const cutName = (t, n = 30) => esc(t.length > n ? t.slice(0, n - 2).replace(/\s\S*$/, "") + "…" : t);
 /** A book as its pages: each cell is a page, or an equal share of a long book. states: one 0, 1 or 2 for each page. */

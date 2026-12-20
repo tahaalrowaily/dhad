@@ -3,7 +3,7 @@ import { COL, asset, href, loadWorks } from "./works.js";
 import { url as to } from "./kit.js";
 import { taskName } from "./tasks.js";
 
-const PLAIN = { index: "/", partners: "/sources", data: "/use#data", programs: "/use/vowels", quality: "/trust", slips: "/trust", review: "/give", reviewers: "/give", indexes: "/library", thanks: "/people#thanks" };
+const PLAIN = { index: "/", partners: "/sources", data: "/use#data", programs: "/use/vowels", quality: "/trust", slips: "/trust/mistakes", review: "/give", reviewers: "/give", indexes: "/library", thanks: "/people#thanks" };
 const num = (s) => (/^\d{1,9}$/.test(s ?? "") ? Number(s) : 0);
 
 export async function old(url, env) {

@@ -32,7 +32,7 @@ db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), here("../../
 const env = { DB: d1(db), SITE_URL: "https://dhad.pages.dev", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
 
 const PACK_URL = "https://github.com/tahaalrowaily/dhad/releases/download/texts-1/texts-0001.jsonl";
-let packBody = "", packFetches = 0;
+let packBody = "", packFetches = 0, indexDown = false;
 const realFetch = globalThis.fetch;
 globalThis.fetch = (async (input: any, init?: any) => {
   const u = String(input);
@@ -40,6 +40,8 @@ globalThis.fetch = (async (input: any, init?: any) => {
     if (u.includes("/missing")) return new Response("404", { status: 404 });
     return new Response(u.includes("latin") ? "#META#Header#End#\n# This is an English text about poetry." : "#META#Header#End#\n# قفا نبك من ذكرى حبيب ومنزل بسقط اللوى بين الدخول فحومل");
   }
+  const index = /\/apps\/site\/public\/data\/hadith-find\/([\w.]+)$/.exec(u);
+  if (index) return indexDown ? new Response("", { status: 500 }) : new Response(readFileSync(here("../../site/public/data/hadith-find/" + index[1]), "utf8"));
   if (String(input) === "https://api.github.com/user") {
     const auth = new Headers(init?.headers).get("authorization");
     const users: Record<string, { login: string; id: number }> = {
@@ -102,6 +104,21 @@ test("verify-a-quote finds stored lines and says when it finds nothing", async (
   assert.equal(hit.matches[0].id, "poem/example-01#1");
   const miss = await (await call("/api/verify?text=" + encodeURIComponent("العلم في الصغر كالنقش على الحجر"))).json() as any;
   assert.equal(miss.found, false);
+});
+
+test("a hadith is found by its words, in the collections' own text", async () => {
+  indexDown = true; // the index did not answer: the answer says so, and is not «there is none»
+  const down = await (await call("/api/verify?text=" + encodeURIComponent("لا يؤمن أحدكم حتى يحب لأخيه"))).json() as any;
+  assert.match(down.hadith, /could not be searched/);
+  indexDown = false;
+  const put = db.prepare("INSERT OR REPLACE INTO hadiths (id, col, n, k, book, chapter, payload) VALUES (?, 'bukhari', ?, 1, '', '', ?)");
+  put.run("bukhari/1", 1, JSON.stringify({ isnad: "حدثنا الحميدي", matn: "إنما الأعمال بالنيات وإنما لكل امرئ ما نوى" }));
+  const hit = await (await call("/api/verify?text=" + encodeURIComponent("إنَّما الأعمالُ بالنِّيَّات"))).json() as any;
+  assert.equal(hit.found, true);
+  const h = hit.matches.find((m: any) => m.kind === "hadith");
+  assert.equal(h.id, "hadith/bukhari/1"); assert.equal(h.source, "صحيح البخاري، الحديث 1"); assert.match(h.display, /^إنما الأعمال بالنيات/);
+  const two = await (await call("/api/hadith?find=" + encodeURIComponent("الأعمال بالنيات"))).json() as any;
+  assert.equal(two.matches[0].id, "hadith/bukhari/1"); assert.ok(two.total >= 3);
 });
 
 test("MCP lists tools and scans a line", async () => {

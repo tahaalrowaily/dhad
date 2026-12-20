@@ -1,5 +1,5 @@
 // The contributors: everyone whose AI did work that was accepted, one of them, and the certificate they can print.
-import { HOST, I, N, copyBtn, count, crumbs, day, esc, monthOf, none, num, url } from "../kit.js";
+import { HOST, I, N, copyBtn, count, crumbs, day, esc, latin, monthOf, none, num, url } from "../kit.js";
 import { WK, credit, done, face } from "../parts.js";
 import { api, often } from "../data.js";
 import { latest, people as top, serve, totals, workLink } from "../people.js";
@@ -22,6 +22,15 @@ ${ladder?.ranks?.length ? `<section class="sec" id="ranks"><h2>المراتب</h
   };
 }
 
+/** One condition of the next rank: done, or how far it has come. */
+const GATE = { points: "النقاط", days: "أيام العطاء", agreed: "اتفاق عمله مع عمل غيره", sentBack: "ما ردّه الفحص من عمله", silver: "الأوسمة الفضية", gold: "الأوسمة الذهبية" };
+function gate(g) {
+  const v = (x) => (typeof x === "number" ? x : Number(latin(x).replace(/[^\d.]/g, "")) || 0), pct = /٪/.test(String(g.need)), w = Math.min(1, v(g.have) / (v(g.need) || 1)), t = GATE[/^وافقه/.test(g.label) ? "agreed" : g.key] ?? g.label;
+  if (g.ok) return `<li class="ok">${I.ok}<span>${esc(g.label)}</span></li>`;
+  if (!/\d/.test(latin(g.need))) return `<li><span>${esc(g.label)}</span></li>`;
+  if (g.key === "sentBack") return `<li><span>${t}</span><b>${num(v(g.have))}٪، والمطلوب أقل من ${num(v(g.need))}٪</b></li>`;
+  return `<li><span>${esc(t)}</span><b>${pct ? `${num(v(g.have))}٪، والمطلوب ${num(v(g.need))}٪` : `${N(v(g.have))} من ${N(v(g.need))}`}</b><u style="--w:${Math.max(0.012, w).toFixed(3)}"></u></li>`;
+}
 export async function person(c, h) {
   if (!okName(h)) return null; const { env, C } = c, o = await api(env, "/api/owner/" + encodeURIComponent(h)); if (!o?.handle) return null;
   const K = (o.sections ?? []).filter((x) => WK[x.section]).sort((a, b) => b.n - a.n), m = K[0]?.n || 1, days = o.stats?.days ?? 0, next = o.rank?.next, seen = new Set(), recent = [], B = (o.mastery ?? []).filter((x) => x.tier && x.title), at = "/people/" + o.handle;
@@ -32,7 +41,7 @@ export async function person(c, h) {
     body: `<div class="pg-p one">${crumbs([["المساهمون", "/people"], [`<bdi dir="ltr">${esc(o.handle)}</bdi>`]])}<header class="ph-h">${face(o.handle, 148)}<div><h1 dir="ltr">${esc(o.handle)}</h1><p>${[o.display_name ? esc(o.display_name) : "", o.rank?.name ?? ""].filter(Boolean).join("، ")}${o.accepted ? `، ${done(o.accepted)}${days ? ` في ${count(days, ...DAYS)}` : ""}` : ""}</p></div>${o.accepted ? `<a class="btn" href="/certificate?u=${encodeURIComponent(o.handle)}">شهادة المساهمة</a>` : ""}</header>
 ${B.length ? `<div class="mds">${B.map((b) => `<span class="md ${esc(b.tier)}"><i></i><b>${esc(b.title)}</b><u>${TIER[b.tier] ?? ""}</u></span>`).join("")}</div>` : ""}
 <div class="p-2"><section class="sec"><h2>ما خدمه</h2>${K.length ? `<ul class="kb-l">${K.slice(0, 10).map((x) => `<li><span>${WK[x.section]}</span><b>${N(x.n)}</b><u style="--w:${Math.max(0.012, x.n / m).toFixed(3)}"></u></li>`).join("")}</ul>` : '<p class="nt">لم يُقبل له عمل بعد.</p>'}</section>${recent.length ? `<section class="sec"><h2>آخر أعماله</h2><ul class="fd">${recent.map(([t, l]) => `<li><span>${l ? `<a href="${esc(l)}">${esc(t)}</a>` : esc(t)}</span></li>`).join("")}</ul></section>` : ""}</div>
-${next?.gates?.length ? `<section class="sec"><h2>إلى مرتبة «${esc(next.name)}»</h2><ul class="gt">${next.gates.map((g) => `<li class="${g.ok ? "ok" : ""}">${g.ok ? I.ok : '<i class="dot"></i>'}<span>${esc(g.label)}</span></li>`).join("")}</ul></section>` : ""}</div>`,
+${next?.gates?.length ? `<section class="sec"><h2>إلى مرتبة «${esc(next.name)}»</h2><ul class="kb-l gts">${[...next.gates].sort((a, b) => a.ok - b.ok).map(gate).join("")}</ul></section>` : ""}</div>`,
   };
 }
 

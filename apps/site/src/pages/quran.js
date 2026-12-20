@@ -3,7 +3,7 @@ import { HOST, I, beside, copyBtn, count, crumbs, esc, factsBox, fold, irabList,
 import { asset, keep } from "../works.js";
 import { errBtn, leftBox, readCrumbs, reading, takeBox, takeSheet, useBtn } from "../parts.js";
 import { api, maybe } from "../data.js";
-import { MARK, arabic, linksOf, linkQ, printsFor, printsPart, refAt, rootName, sheetOr } from "../texts.js";
+import { MARK, arabic, linksOf, linkQ, printsFor, printsPart, refAt, rootName, sheetOr, workers } from "../texts.js";
 import { bq } from "../parts.js";
 
 const PER = 40, AYAT = ["آية واحدة", "آيتان", "آيات", "آية"], MEANS = "arabic_seraj";
@@ -89,14 +89,14 @@ export async function aya(c, s, n) {
     return `<div class="st"><p class="st-k">${title}</p><h2 class="st-v q">${esc(v.t)}</h2><h3>التفسير <i>${num(L.length)}</i></h3>${pickTafsir(L, tf.key, (k) => url(at, { tf: k }), "sheet")}${R.length ? R.map((r) => (r.to > r.from ? `<p class="nt">كلامه هنا على الآيات من ${num(r.from)} إلى ${num(r.to)}.</p>` : "") + body(begin(r.text))).join("") : '<p class="nt">لا كلام له على هذه الآية.</p>'}${long ? more(full, "كلامه كاملاً") : ""}${tfSource(tf, s)}${words.length ? `<h3>الكلمات</h3>${pairs(words)}${M.length ? '<p class="st-src">السراج في بيان غريب القرآن</p>' : ""}` : ""}${rootChips(v.roots)}${v.irab.length ? `<h3>الإعراب</h3>${irab}` : ""}${grammar ? `<div class="st-f">${grammar}</div>` : ""}${left}<h3>استخدمه</h3>${takeBox(take)}</div>`;
   }
   if (q.use) return sheetOr(c, takeSheet(take), { path: at, title: "استخدم " + title, crumbs: [...readCrumbs("quran"), ["سورة " + name, "/quran/" + s], ["الآية " + num(n), at]] });
-  const tf = L.find((t) => t.key === q.tf) ?? L[0], R = await tafsirRows(env, tf, s, d.V, n, n, true), prints = await printsFor(env, "quran", "", `quran/${s}/${n}`, { quran: true }), side = (k) => (d.V[k - 1] ? [`/quran/${s}/${k}${q.tf ? "?tf=" + tf.key : ""}`, `الآية ${num(k)}`, k < n ? "السابقة" : "التالية"] : null);
+  const tf = L.find((t) => t.key === q.tf) ?? L[0], [R, prints, credits] = await Promise.all([tafsirRows(env, tf, s, d.V, n, n, true), printsFor(env, "quran", "", `quran/${s}/${n}`, { quran: true }), workers(env, Object.fromEntries(Object.keys(JOB).map((k) => [JOB[k], g.filter((x) => x[k]?.owners).map((x) => x[k].id)])))]), side = (k) => (d.V[k - 1] ? [`/quran/${s}/${k}${q.tf ? "?tf=" + tf.key : ""}`, `الآية ${num(k)}`, k < n ? "السابقة" : "التالية"] : null);
   const meaning = (v.tafsir ?? [])[0]?.text ?? "", short = v.t.length > 70 ? v.t.slice(0, 68).replace(/\s\S*$/, "") + "…" : v.t;
   return {
     view: "read", path: at, title: `تفسير «${short}» ${name}: ${num(n)}`, ttl: 3600 * 6, trail: [["ضاد", "/"], ["القرآن الكريم", "/quran"], ["سورة " + name, "/quran/" + s], ["الآية " + num(n)]], desc: `﴿${short}﴾ سورة ${name}، الآية ${num(n)}. ${meaning}`,
     ld: { "@context": "https://schema.org", "@type": "Quotation", text: v.t, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Chapter", name: "سورة " + name, url: `${HOST}/quran/${s}` } },
     body: reading({ type: "quran aya", crumbs: crumbs([...readCrumbs("quran"), ["سورة " + name, "/quran/" + s], ["الآية " + num(n)]]), title, sub: `<a class="lk" href="/quran/${s}#a${n}">اقرأها في سورتها</a>`, state: 2, why: "نص مشروع تنزيل كما هو", act: useBtn(at + "?use=1", "استخدم الآية"),
       rd: `<div class="mus one"><p>${esc(v.t)}</p></div><div class="ibk"><section class="bs" id="tafsir"><h2>التفسير<i>${num(L.length)}</i></h2>${pickTafsir(L, tf.key, (k) => url(at, { tf: k === L[0].key ? "" : k }))}${R.length ? R.map((r) => (r.to > r.from ? `<p class="nt">كلامه هنا على الآيات من ${num(r.from)} إلى ${num(r.to)}.</p>` : "") + body(r.text)).join("") : '<p class="nt">لا كلام له على هذه الآية.</p>'}${tfSource(tf, s)}</section>${words.length ? part("معاني الكلمات", pairs(words) + (M.length ? MEANS_BY : "")) : ""}${v.irab.length ? part("الإعراب", irab + rootChips(v.roots)) : ""}${gram.length ? part("في كتب الإعراب", gram.map((l) => bq(linkQ(C, l))).join("")) : ""}${names(v).length ? part("الأعلام", pairs(names(v))) : ""}${printsPart(prints, "النص في مصادر أخرى")}</div>`,
-      next: beside(side(n - 1), side(n + 1), "الآيات"), left, cite: `${take.text}، نص مشروع تنزيل. ضاد، dhadproject.org`, err: errBtn(at, title) }),
+      next: beside(side(n - 1), side(n + 1), "الآيات"), credits, left, cite: `${take.text}، نص مشروع تنزيل. ضاد، dhadproject.org`, err: errBtn(at, title) }),
   };
 }
 export { I, copyBtn };

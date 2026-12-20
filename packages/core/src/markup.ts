@@ -13,6 +13,7 @@
 
 import { matchKey, editDistance } from "./normalize.ts";
 import { words } from "./baseline.ts";
+import { sameMarks } from "./consensus.ts";
 import { chainCollection, nameInEntry, inCollection, kinOf, kinFits, isUnnamed, leftover, isGlue, generationOf } from "./isnad.ts";
 
 // 0.2.0: chains of the hadith collections: the whole name part of a Taqrib entry, the book code, father and
@@ -52,7 +53,7 @@ export function poemText(lines: { sadr: string; ajuz: string }[]): string {
 
 interface Span { start: number; end: number }
 export interface Mark extends Span { label: string; pair?: Span; who?: string } // who: a narrator's Taqrib entry, e.g. "bio/taqrib/0001"
-export interface MarkupSubmission { task: string; marks?: Mark[]; labels?: string[] }
+export interface MarkupSubmission { task: string; marks?: Mark[]; labels?: string[]; none?: number[] } // none: the lines read and found without a mark
 
 const TRANSMIT = /(^| )(حدثنا|حدثني|اخبرنا|اخبرني|انبانا|انباني|سمعت|عن|قال|روي|رواه)( |$)/;
 // «كلام النبي ﷺ» (said): a span is the Prophet's words only where the text says so just before it: a word of saying
@@ -65,7 +66,7 @@ const PROPHET = /(^| )(رسول الله|النبي|نبي الله|صلي ال�
  * must be in his entry, and down a chain («حدثنا A عن B عن C») each narrator's generation is the same as or
  * later than his teacher's: a student cannot be of an earlier generation than the man he heard from.
  */
-export function checkMarkup(section: string, task: { id: string; text: string; lead?: string }, sub: MarkupSubmission, narrators: Map<string, string> = new Map()) {
+export function checkMarkup(section: string, task: { id: string; text: string; lead?: string; lines?: { n: number; sadr: string; ajuz: string }[] }, sub: MarkupSubmission, narrators: Map<string, string> = new Map(), opts: { strict?: boolean } = {}) {
   const no = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: MARKUP_CHECKER_VERSION });
   const sc = MARKUP[section];
   if (!sc) return no(`no marked section ${section}`);
@@ -120,10 +121,19 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
     if (sc.pairs?.includes(m.label)) {
       if (!inText(m.pair)) return no(`${at}: a ${sc.labels[m.label]} marks two words: give "pair" too`);
       const a = matchKey(span).replace(/ /g, ""), b = matchKey(task.text.slice(m.pair!.start, m.pair!.end)).replace(/ /g, "");
-      if (a === b) return no(`${at}: the two words are the same`);
+      // جناس تام is one spelling with two meanings («الأَيْم» a snake, «الأَيِّم» a widow): the same letters in two places.
+      if (m.start === m.pair!.start || (a === b && m.label !== "wordplay")) return no(`${at}: the two words are the same`);
       if (m.label === "wordplay" && editDistance(a, b) > Math.max(1, Math.floor(Math.max(a.length, b.length) / 2))) return no(`${at}: the two words of a جناس should look alike («${a}» / «${b}»)`);
     }
     out.push({ label: m.label, start: m.start, end: m.end, ...(m.pair ? { pair: [m.pair.start, m.pair.end] } : {}), ...(m.who ? { who: m.who } : {}) });
+  }
+  // Every line of a poem is read for its figures: each has a mark, or is named in "none". Agents left alone marked two
+  // figures or thirteen in the same poem (docs/INSTRUCTIONS.md). New work only.
+  if (opts.strict && section === "rhetoric" && task.lines?.length) {
+    const none = new Set(Array.isArray(sub.none) ? sub.none : []), at = new Set(out.flatMap((m) => [[m.start, m.end], ...(m.pair ? [m.pair] : [])]).flatMap(([a, b]) => poemSpan(task.lines!, a, b).map((x) => x.n)));
+    const left = task.lines.filter((l) => !at.has(l.n) && !none.has(l.n)).map((l) => l.n), both = [...none].filter((n) => at.has(n));
+    if (both.length) return no(`line ${both[0]} is in "none" and has a mark`);
+    if (left.length) return no(`lines ${left.slice(0, 12).join(", ")} have no mark: read each for a figure, and list those that have none in "none": [${left.slice(0, 4).join(", ")}…]`);
   }
   if (section === "isnad" && !out.some((m) => m.label === "narrator")) return no("mark the narrators inside each chain");
   const chains = out.filter((m) => m.label === "chain");
@@ -175,7 +185,7 @@ export function markupFrom(section: string, t: any) {
 /** What owners marked, gathered: each mark with how many different owners gave it. */
 export function gatherMarks(text: string, results: { owner: string; output: any }[]) {
   const by = new Map<string, { label: string; text: string; pair?: string; start?: number; end?: number; at?: number[]; owners: Set<string> }>();
-  for (const r of results) for (const m of r.output?.marks ?? []) {
+  for (const r of sameMarks(results)) for (const m of r.output?.marks ?? []) {
     const key = `${m.label}:${m.start ?? ""}-${m.end ?? ""}:${m.pair ?? ""}`;
     const e = by.get(key) ?? {
       label: m.label, text: m.start !== undefined ? text.slice(m.start, m.end) : "", ...(m.start !== undefined ? { start: m.start, end: m.end } : {}),

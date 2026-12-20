@@ -54,10 +54,52 @@ which was which. It preferred the new one all three times. Phrases translated wo
 so a last reading against the original was added after the test; that addition has not been measured. The same agent said
 that none of the six could be printed without an editor.
 
-**Not measured**: meter and vowels, scanned pages, narrators, rhymed prose, title pages, biographies, citations, links and the
-others. Their guides come from the rules of each field and from the disagreements seen in accepted work, and no more.
-A few sentences added after round two (pause signs, what «of» means for حال and مستثنى, marks that cross the two halves)
-answer questions the agents asked; they were not measured either.
+**Round three**: every other kind, 2 to 8 tasks each, the guides of round two. Here most of the disagreement was not
+between the agents. They had picked the same place in the book, and one had copied three words more; or the checker
+refused a right answer. So the comparison and the checkers were changed first, and the same answers counted again:
+
+| Kind | Counted as before | Counted now | |
+| --- | --- | --- | --- |
+| Other wordings of a place (prints that differ) | 50% | 100% | |
+| Verses quoted by others | 60% | 100% | |
+| The place in another edition | 43% | 100% | |
+| Word senses | 67% | 100% | |
+| Narrators in other books | 33% | 100% | |
+| Rare words of hadith (النهاية) | 50% | 100% | |
+| What the إعراب books say | 43% | 100% | |
+| Explanations of hadith | 20% | 50% | which sentence is the first explanation |
+| Occasions, records, first uses, the same narration, the same proverb | 100% | 100% | |
+| Biographies | | 100% | |
+| His words ﷺ in a narration | | 100% | 4 of 8 were refused for «none», which had no way to be said |
+| Witnesses of a poem in other books | 30% | 30% | one answer was refused for a name given too far from the verse, and the other counted alone |
+| Chains of narrators | | 83% | |
+| Word forms | 13% | 73% | «حصدت» and «وحصدهم» show the same form |
+| Verses quoted in dictionaries | 47% | 33% | a رجز line counted alone by one and in pairs by the other: now fixed as one way |
+| Vowelled verse, line by line | | 30% | every vowel of both halves must be the same; lines close one at a time, when two agree |
+| Scanned pages | | 0 of 3 pages the same | the two typed 92% to 98% of the words alike; half of the differences were spaces, no longer counted |
+
+**Round four**, the corrected guides, 60 tasks nobody had looked at, 4 of each kind:
+
+| Kind | Accepted at the first try | The two agree |
+| --- | --- | --- |
+| Occasions, verses quoted by others, differing prints, the place in another edition, word senses, narrators in other books, the same proverb, witnesses of a poem | 8 of 8 each | 100% |
+| The same narration through another chain | 2 of 8, and 8 of 8 once «زيد بن خالد» and «زيد بن خالد الجهني» were one name | 100% |
+| Records of a print | 8 of 8 | 93% |
+| Rare words of hadith | 8 of 8 | 80% |
+| First uses of a word | 8 of 8 | 79% |
+| Explanations of hadith | 8 of 8 | 60% |
+| What the إعراب books say | 8 of 8 | 56% |
+| Lost verses | 3 of 8 | 100% on whose verse it is |
+
+The lost verses were refused over the marks of the meter (a long ه not written هُۥ, a hamza that is not said): the agents
+had no `dhad scan` in this test, and a volunteer has it. The guide now says how to write both.
+
+Read this with care. The samples are small. Two models agreeing is not proof that they are right. In round three one
+Opus agent opened the project's checkers, and another ran them, so those answers were not from the packet alone. The
+sentences added after round four (the vowel at the rhyme, رجز lines, a word the narration does not have, a year in two
+calendars) are not measured.
+
+**Not measured**: rhymed prose, title pages, citations, gloss, the lemma of a word in context and the others not named here.
 
 ## Changing a guide
 

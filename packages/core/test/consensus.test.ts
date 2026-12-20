@@ -28,7 +28,7 @@ test("parts per section", () => {
   assert.deepEqual(partsOf("citation", null, [{ start: 3, end: 9, refs: ["b", "a"] }]), ["3-9:a,b"]);
   assert.deepEqual(partsOf("dictionary", null, { shape: "headword@0,sense@2" }), ["headword@0", "sense@2"]);
   assert.deepEqual(partsOf("lemma", { words: [{ kind: "noun", root: "أبد" }, { kind: "function" }] }, null), ["0:noun:ءبد", "1:function:"]);
-  assert.deepEqual(partsOf("morph", null, { bab: "نصر", forms: [{ key: "IV.past.ءخرج" }] }), ["bab:نصر", "IV.past.ءخرج"]);
+  assert.deepEqual(partsOf("morph", null, { bab: "نصر", forms: [{ form: "IV", slot: "past", key: "IV.past.ءخرج" }] }), ["bab:نصر", "IV.past"]);
 });
 
 test("parsing: a word cut into parts another way differs alone, and «لا محل» or nothing says the same", () => {

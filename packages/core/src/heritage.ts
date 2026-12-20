@@ -27,7 +27,9 @@ const UNITS: Record<string, number> = { "احدي": 1, "احد": 1, "واحد": 
 const TENS: Record<string, number> = { "عشرين": 20, "ثلاثين": 30, "اربعين": 40, "خمسين": 50, "ستين": 60, "سبعين": 70, "ثمانين": 80, "تسعين": 90 };
 const HUNDREDS: Record<string, number> = { "مائه": 100, "مايه": 100, "مئه": 100, "مائتين": 200, "مايتين": 200, "مائتان": 200, "ثلاثمائه": 300, "ثلاثمايه": 300, "اربعمائه": 400 };
 /** Book codes, as Ibn Hajar lists them in his introduction. */
-export const TAQRIB_CODES = ["خ", "خت", "بخ", "عخ", "ر", "ي", "م", "د", "مد", "صد", "خد", "قد", "ف", "ل", "كد", "ت", "تم", "س", "عس", "كن", "ق", "فق", "ع", "4", "٤", "تمييز"];
+export const TAQRIB_CODES = ["خ", "خت", "بخ", "عخ", "ر", "ي", "م", "د", "مد", "صد", "خد", "قد", "ف", "ل", "كد", "ت", "تم", "س", "عس", "كن", "ق", "فق", "ع", "4", "٤", "تمييز", "سي", "ص"];
+/** Added to the list on 2026-12-20 (النسائي: «سي» عمل اليوم والليلة، «ص» خصائص علي): work accepted before reads the tail without them. */
+const LATE_CODES = ["سي", "ص"];
 const GRADE_START = /^(ثقه|صدوق|مقبول|مستور|مجهول|ضعيف|متروك|متهم|كذاب|صحابي|له صحبه|لين|ليس|ثبت|حافظ|امام|فقيه|عابد|زاهد)/;
 
 /** A number written in words («ست وثلاثين», «إحدى عشرة ومائة») with whether it states its hundreds. */
@@ -87,7 +89,8 @@ export function checkBioSubmission(task: BioTask, sub: BioSubmission) {
   const r = readTaqrib(task.text);
   if ((sub.tabaqa ?? null) !== r.tabaqa) return no(`the entry says generation ${r.tabaqa ?? "none"}, not ${sub.tabaqa ?? "none"}`);
   if ((sub.death ?? null) !== r.death) return no(`by Ibn Hajar's rule the death year is ${r.death ?? "not given"}, not ${sub.death ?? "none"} (generations 1–2 before 100, 3–8 after 100, 9–12 after 200)`);
-  if (JSON.stringify(sub.books ?? []) !== JSON.stringify(r.books)) return no(`the book codes at the end of the entry are ${r.books.join(" ") || "none"}`);
+  const late = Math.max(...LATE_CODES.map((c) => r.books.lastIndexOf(c)));
+  if (JSON.stringify(sub.books ?? []) !== JSON.stringify(r.books) && !(late >= 0 && JSON.stringify(sub.books ?? []) === JSON.stringify(r.books.slice(late + 1)))) return no(`the book codes at the end of the entry are ${r.books.join(" ") || "none"}`);
   return { verdict: "ACCEPTED" as const, checker: BIO_CHECKER_VERSION, output: { name: matchKey(sub.name), kunya: sub.kunya ? matchKey(sub.kunya) : null, nisbas: (sub.nisbas ?? []).map(matchKey), grade: sub.grade ? matchKey(sub.grade) : null, tabaqa: r.tabaqa, death: r.death, books: r.books } };
 }
 

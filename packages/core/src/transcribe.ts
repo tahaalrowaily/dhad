@@ -6,7 +6,7 @@
 
 import { matchKey, wordCount } from "./normalize.ts";
 
-export const SCAN_CHECKER_VERSION = "scan-0.2.0";
+export const SCAN_CHECKER_VERSION = "scan-0.2.1";
 
 export interface ScanTask { id: string; section: "scan"; item: string; page: number; image: string; book: { title: string; poet?: string; author?: string; year?: string } }
 export interface ScanSubmission {
@@ -17,6 +17,9 @@ export interface ScanSubmission {
   notes?: { n: number; text: string }[];
   prose?: string[];                              // paragraphs that are neither verse nor note
 }
+
+/** Two typings of a page are compared without their spaces: «وبابه» and «و بابه», «ر ع د» and «رعد» are one reading of the print. */
+export const noSpaces = (key: unknown) => String(key ?? "").replace(/ /g, "");
 
 const arabicShare = (s: string) => {
   const letters = s.replace(/[\s\d٠-٩.,،؛:()\[\]«»"'!?؟\-–—*…%]/g, "");
@@ -46,9 +49,11 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
   for (const x of notes) {
     if (!Number.isInteger(x.n) || x.n < 1 || ns.has(x.n)) return no(`note numbers are whole, from 1, each once`);
     ns.add(x.n);
-    if (wordCount(matchKey(x.text ?? "")) < 1 || arabicShare(x.text) < 0.8) return no(`note ${x.n}: type its Arabic text`);
+    if (!String(x.text ?? "").trim()) return no(`note ${x.n}: type its text`);
   }
-  for (const p of prose) if (arabicShare(p) < 0.8) return no("type the Arabic as printed");
+  // The page as a whole is Arabic; a line of it may be a reference in Latin letters («Bakri 61»), typed as it stands.
+  const rest = [...prose, ...notes.map((x) => x.text)].join(" ");
+  if (rest.trim() && arabicShare(rest) < 0.6) return no("type the Arabic as printed");
   const vk = verses.map((v) => `${matchKey(v.sadr)}|${matchKey(v.ajuz ?? "")}`);
   // Prose is compared word by word, whatever the paragraphs: two owners who split a page differently still agree.
   const pk = prose.map((x) => matchKey(x)).join(" ").replace(/\s+/g, " ").trim();

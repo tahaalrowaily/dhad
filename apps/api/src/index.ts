@@ -11,7 +11,7 @@ import {
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
 import { guideFor, lookupForms, passageOf, pickEntries, withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
-import { findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
+import { noSpaces, sameQuotes, findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
 import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
@@ -440,6 +440,15 @@ async function hadithText(env: Env, id: string): Promise<string | null> {
   return r ? (await hydrate(env, r.payload)).matn ?? null : null;
 }
 /** A task row's payload with its texts read back from GitHub (a payload with none is returned as it is). */
+/** A link task names its narration or verse by its number: its words go with it, for the agent to read. */
+async function withUnitText(env: Env, task: any): Promise<any> {
+  const u = task?.unit;
+  if (!LINK_KINDS[task?.section] || !u?.id || u.text) return task;
+  const q = /^quran\/(\d+)\/(\d+)$/.exec(u.id);
+  const words = q ? (await env.DB.prepare("SELECT display FROM quotes WHERE id = ?").bind(`quran/${+q[1]}:${+q[2]}`).first<{ display: string }>())?.display
+    : /^[a-z]+\/[\d-]+$/.test(u.id) ? await hadithText(env, u.id) : null;
+  return words ? { ...task, unit: { ...u, text: words } } : task;
+}
 async function hydrate(env: Env, payload: string): Promise<any> {
   const slim = JSON.parse(payload);
   if (slim?.shelf) return shelfTask(env, slim, packValue(env));
@@ -506,7 +515,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines.push(task.hadith ? `Narration: ${task.hadith} (its text, as the collection gives it). Words: ${task.words?.length}.` : `Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
   }
   if (task.section === "morph") {
-    lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. "found" lists what earlier owners found; only new finds score. Check with: dhad check <file>.';
+    lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. An entry with no form and no class: { task, forms: [], none: true }. "found" lists what earlier owners found; only new finds score. Check with: dhad check <file>.';
     lines.push(`Root: ${task.root}. ${task.states_bab?.length ? `The entry names a class: ${task.states_bab.join("، ")}.` : "The entry names no class."}`);
   }
   if (task.section === "dictionary") {
@@ -526,7 +535,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines.push(`Words: ${task.words?.length}. Known misspellings to avoid: ${task.misspellings?.length}.`);
   }
   if (task.section === "bio") {
-    lines[2] ='Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, من رؤوس الطبقة الثامنة = 8, a Companion 1, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200), the first year he is said to have died in («مات في رجب سنة…» counts, «مات بعد سنة…» does not), or null; books are the codes at the end of the entry, in order. Check with: dhad check <file>.';
+    lines[2] ='Turn this narrator entry of Ibn Hajar’s Taqrib al-Tahdhib into data: { task, name, kunya?, nisbas?: [...], grade?, tabaqa, death, books: [...] }. Copy name, kunya, nisbas and grade as written. tabaqa is the generation number (من العاشرة = 10, من رؤوس الطبقة الثامنة = 8, a Companion 1, or null); death is the full Hijri year by Ibn Hajar’s rule (generations 1–2 before 100, 3–8 after 100, 9–12 after 200), the first year he is said to have died in («مات في رجب سنة…» counts, «مات بعد سنة…» does not), or null; books are the codes at the end of the entry, in order («تمييز» is one of them, for a man of no book). Check with: dhad check <file>.';
     lines.push(`Entry ${task.n} of ${task.book?.title}.`);
   }
   if (task.section === "proverb") {
@@ -534,7 +543,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines.push(`Proverb: ${task.proverb}`);
   }
   if (task.section === "lost") {
-    lines[2] = 'Prose books have verses after a name that may be this poet, rhyming as this poem rhymes, that are not in his diwan ("candidates", each a passage with the verse at "at", and the verse as "sadr" and "ajuz"). For each: { task, links: [{ id, yes, said, meter, sadr, ajuz }] }. yes when the book gives the verse to this poet: copy the naming words just before it ("said", word for word: «وقال الفرزدق»), and vowel the verse in its meter, letters as the book has them ("meter": its Arabic name, "sadr"/"ajuz" vowelled). no when it names someone else or no one. Nothing is added to the diwan; the verses are shown beside the poem as what the books say.';
+    lines[2] = 'Prose books have verses after a name that may be this poet, rhyming as this poem rhymes, that are not in his diwan ("candidates", each a passage with the verse at "at", and the verse as "sadr" and "ajuz"). For each: { task, links: [{ id, yes, said, meter, sadr, ajuz }] }. yes when the book gives the verse to this poet: copy the naming words just before it ("said", word for word: «وقال الفرزدق»), and vowel the verse in its meter, letters as the book has them ("meter": its Arabic name, "sadr"/"ajuz" vowelled); when no meter fits it as the book has it: "unscannable": true and a "reason", without "meter". no when it names someone else or no one. Nothing is added to the diwan; the verses are shown beside the poem as what the books say.';
     lines.push(`Poem: ${task.unit?.title} (${task.unit?.poet}). Candidates: ${task.candidates?.length}.`);
   }
   if (task.section === "takhrij") {
@@ -588,7 +597,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
       lines.push(`Narration: ${task.hadith}. Men the program found: ${(task.hint ?? []).filter((h: any) => h.candidates?.length || h.kin).length}.`);
     }
     if (task.section === "said") {
-      lines[2] = 'Mark the Prophet\'s own words ﷺ in this narration\'s text: { task, marks: [{ text: "<his words, copied exactly>", label: "said" }] }, one mark for each passage he speaks. A passage begins right after the words that give it to him («قال رسول الله ﷺ»، «سمعت النبي ﷺ يقول»، «فقال»… once he is the one speaking) and ends where his words end: leave out the narrator\'s words («قال»، «قلت»، «فقال رجل»…), a Companion\'s words, a question put to him, and any note added after. Never change a letter. The checker refuses a mark unless a word of saying stands just before it and the Prophet is named a little before that; it is shown on the narration\'s page only where two owners mark the same words. Check with: dhad check <file>. Rules: join.txt, under «His words (said section)».';
+      lines[2] = 'Mark the Prophet\'s own words ﷺ in this narration\'s text: { task, marks: [{ text: "<his words, copied exactly>", label: "said" }] }, one mark for each passage he speaks. A passage begins right after the words that give it to him («قال رسول الله ﷺ»، «سمعت النبي ﷺ يقول»، «فقال»… once he is the one speaking) and ends where his words end: leave out the narrator\'s words («قال»، «قلت»، «فقال رجل»…), a Companion\'s words, a question put to him, and any note added after. Never change a letter. A text that holds none of his words (only what he did, or a Companion\'s words): { task, marks: [], none: true }. The checker refuses a mark unless a word of saying stands just before it and the Prophet is named a little before that; it is shown on the narration\'s page only where two owners mark the same words. Check with: dhad check <file>. Rules: join.txt, under «His words (said section)».';
       lines.push(`The chain ends: «${task.lead ?? ""}» (the words before the text).`);
     }
   }
@@ -761,7 +770,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
   const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "verse" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
-  let task = await hydrate(env, row.payload), hidden: Span[] = [];
+  let task = await withUnitText(env, await hydrate(env, row.payload)), hidden: Span[] = [];
   if (task.section === "morph") {
     const k = await knownMorph(env, task.id);
     task = { ...task, found: k.forms.map(({ key, ...f }: any) => f), found_bab: k.bab };
@@ -964,7 +973,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     }
     if (task.section === "harakat") {
       // The page's letters as two owners agreed them («كتابة الصفحة»).
-      const agreed = (await env.DB.prepare("SELECT json_extract(output, '$.key') AS k, COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' GROUP BY k HAVING n >= 2 ORDER BY n DESC LIMIT 1").bind(task.page).first<{ k: string }>())?.k ?? null;
+      const agreed = (await env.DB.prepare("SELECT REPLACE(json_extract(output, '$.key'), ' ', '') AS k, COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' GROUP BY k HAVING n >= 2 ORDER BY n DESC LIMIT 1").bind(task.page).first<{ k: string }>())?.k ?? null;
       const v = checkHarakat(task, result, agreed);
       return { ...v, points: v.verdict === "ACCEPTED" ? ((v.output as any).plain ? 1 : price) : 0 };
     }
@@ -1165,7 +1174,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // Linked accounts (linked.ts) count as one owner, and never as agreeing with each other.
     const people = async (owners: { owner: string }[]) => { const g = await groupOf(env, [who, ...owners.map((r) => r.owner)]); return new Set(owners.map((r) => g(r.owner)).filter((x) => x !== g(who))).size; };
     const others = row.section === "scan" || row.section === "harakat"
-      ? await people((await env.DB.prepare("SELECT DISTINCT owner FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND json_extract(output, '$.key') = ?").bind(body.task, who, (v.output as any).key).all<{ owner: string }>()).results)
+      ? await people((await env.DB.prepare("SELECT DISTINCT owner FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND REPLACE(json_extract(output, '$.key'), ' ', '') = ?").bind(body.task, who, noSpaces((v.output as any).key)).all<{ owner: string }>()).results)
       : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || row.section === "wd" || row.section === "author" || row.section === "takhrij" || row.section === "lost" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
       ? await people((await env.DB.prepare(
           "SELECT DISTINCT s.owner FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
@@ -2290,7 +2299,7 @@ async function scanPage(env: Env, id: string) {
   const latest = new Map(subs.map((x) => [x.owner, x]));
   const groups = new Map<string, any>();
   for (const x of latest.values()) {
-    const key = JSON.parse(x.output).key, g = groups.get(key) ?? { owners: [] as string[], result: JSON.parse(x.result) };
+    const key = noSpaces(JSON.parse(x.output).key), g = groups.get(key) ?? { owners: [] as string[], result: JSON.parse(x.result) };
     g.owners.push(x.owner);
     groups.set(key, g);
   }
@@ -2881,7 +2890,7 @@ async function unitLinks(env: Env, id: string) {
     return { id, links: [...by.values()].map((x) => ({ ...x, owners: x.owners.size })).sort((a, b) => b.owners - a.owners) };
   }
   const seen = new Map<string, any>();
-  for (const r of rows) for (const l of JSON.parse(r.output ?? "{}").links ?? []) {
+  for (const r of sameQuotes(rows.map((r) => ({ owner: r.owner, output: JSON.parse(r.output ?? "{}") })), section)) for (const l of r.output.links ?? []) {
     if (!l.yes) continue;
     const k = [l.source?.ref ?? l.source?.title, l.quote?.start ?? l.sadr, l.field ?? "", l.reading ?? ""].join("|");
     // «أبيات ضائعة»: the verse as the agent vowelled it, and the words that give it to the poet.
@@ -2900,8 +2909,8 @@ async function takhrijLinks(env: Env, hid: string, own: { owner: string; output:
   const back = (await env.DB.prepare("SELECT task_id, owner, output FROM submissions WHERE task_id >= 'takhrij/' AND task_id < 'takhrij0' AND verdict = 'ACCEPTED' AND instr(output, ?) > 0 LIMIT 200")
     .bind(JSON.stringify({ ref: hid }).slice(1, -1)).all<{ task_id: string; owner: string; output: string | null }>()).results;
   const seen = new Map<string, any>();
-  const add = (ref: string, owner: string, companion: string) => { const x = seen.get(ref) ?? { ref, companion, owners: new Set<string>() }; x.owners.add(owner); seen.set(ref, x); };
-  for (const r of own) for (const l of JSON.parse(r.output ?? "{}").links ?? []) if (l.same) add(l.ref, r.owner, l.ours);
+  const add = (ref: string, owner: string, companion: string) => { const x = seen.get(ref) ?? { ref, companion, owners: new Set<string>() }; if (/^(عن )?(أبيه|أبي|جده|أمه|عمه)$/.test(x.companion)) x.companion = companion; x.owners.add(owner); seen.set(ref, x); };
+  for (const r of own) for (const l of JSON.parse(r.output ?? "{}").links ?? []) if (l.same) add(l.ref, r.owner, /^(عن )?(أبيه|أبي|جده|أمه|عمه)$/.test(l.ours) ? l.theirs : l.ours);
   for (const r of back) for (const l of JSON.parse(r.output ?? "{}").links ?? []) if (l.same && l.ref === hid) add(r.task_id.slice("takhrij/".length), r.owner, l.theirs);
   return [...seen.values()].map((x) => ({ ...x, owners: x.owners.size })).sort((a, b) => b.owners - a.owners);
 }
@@ -3235,7 +3244,7 @@ export default {
         const id = decodeURIComponent(m[1]);
         const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await pageRow(env, id);
         if (!row) return bad("Unknown task.", 404);
-        const task = await withKnown(env, await hydrate(env, row.payload)), notes = await notesFor(env, id);
+        const task = await withUnitText(env, await withKnown(env, await hydrate(env, row.payload))), notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });
       }
       return bad("Not found", 404);

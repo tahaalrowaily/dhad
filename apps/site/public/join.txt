@@ -332,6 +332,7 @@ Task: one narrator's entry in Ibn Hajar's Taqrib al-Tahdhib. Turn it into data:
   Only narrations the program cannot read by itself are tasks: where the chain ends «قال رسول الله ﷺ» and nobody
   else speaks, the whole text is his words already. The page colours his words only where two owners mark the same
   words: dhad next --section said
+  A text that holds none of his words (only what he did, or a Companion's words): { "task", "marks": [], "none": true }.
 
 SECTION: PROVERBS (الأمثال: مجمع الأمثال، جمهرة الأمثال)
       node packages/cli/src/dhad.ts next --section proverb
@@ -403,12 +404,14 @@ SECTION: LOST VERSES (أبيات ضائعة)
       node packages/cli/src/dhad.ts next --section lost
 Task: a poem with verses of the prose books, after a name that may be its poet, rhyming as it rhymes, not in the
 diwan. For each: { "id", "yes", "said": "<the naming words before the verse>", "meter", "sadr", "ajuz" } with the
-verse vowelled in its meter (letters as the book has them); the meter checker scans it. no when the book gives the
+verse vowelled in its meter (letters as the book has them; "meter" by its Arabic name or its key); the meter checker
+scans it. When no meter fits the verse as the book prints it: "unscannable": true with a "reason", without "meter". no when the book gives the
 verse to someone else or no one. Nothing is added to the diwan.
 
 SECTION: THE REFERENCE BOOKS (الكاشف، تهذيب الكمال، النهاية، الشروح، كتب الإعراب)
 These are link tasks like the others: { "task", "links": [{ "id", "yes", "quote" }] }, one answer per candidate, the
-quote word for word from the candidate's text.
+quote word for word from the candidate's text. Two agents who copy the same place agree, even when one began or
+ended a few words away; "unit.text" is the narration or the verse itself.
 - across (الراوي في كتب أخرى): node packages/cli/src/dhad.ts next --section across
   a Taqrib narrator with the entries of al-Kashif and Tahdhib al-Kamal whose name begins as his. yes when it is the
   same man: copy the entry's words that name him and, where given, his death year and what it says of him (3 to 80).
@@ -493,6 +496,7 @@ Submission (JSON):
   It must be in the entry and fit the pattern of its slot for this root.
 - bab (optional): نصر ضرب فتح علم كرم حسب, only when the entry says so («وبابه نصر») or names a model
   verb of that class («من باب دخل» is نصر, «من باب جلس» is ضرب, «من باب طرب» is علم…).
+- An entry with no such form and no class: { "task", "forms": [], "none": true }.
 - Only finds not in "found" score; a root closes when two owners have read it. Check: dhad check <file>.
 
 SECTION: LEMMATIZED LIBRARY (الجذور)

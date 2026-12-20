@@ -4,7 +4,7 @@ import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, METER_BY_KEY } from "./meters.ts";
 
-export const METER_CHECKER_VERSION = "meter-0.9.1"; // 0.9.1: the silent waw of «أولي» and «أولئك»; «والد» after a waw is not the article; a bare alif after the article may carry its hamza too (الاغاريد → الأغاريد); 0.9.0: «أنا» read short (أَنَ) where nothing else fits; a word-opening alif the edition prints bare may carry its hamza (اسخطت → أسخطت), and an edition's «ألناس» be written with the article's wasl; the munsarih may end in مفعولن (القطع); 0.8.1: a final ya after fatha is the alif maqsura printed with its dots (الثأي); 0.8.0: the nun of tanween before a dropped wasl takes a kasra (عَلِيًّا ٱبْنِي); the silent waw of «عمرو»; الخرم at the opening of الطويل والوافر والهزج والمتقارب والمضارع and نقل حركة الهمزة, only where nothing else fits; 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
+export const METER_CHECKER_VERSION = "meter-0.10.0"; // 0.10.0: a ya printed without its dots (فى); a poem that changes its rhyme. // 0.9.1: the silent waw of «أولي» and «أولئك»; «والد» after a waw is not the article; a bare alif after the article may carry its hamza too (الاغاريد → الأغاريد); 0.9.0: «أنا» read short (أَنَ) where nothing else fits; a word-opening alif the edition prints bare may carry its hamza (اسخطت → أسخطت), and an edition's «ألناس» be written with the article's wasl; the munsarih may end in مفعولن (القطع); 0.8.1: a final ya after fatha is the alif maqsura printed with its dots (الثأي); 0.8.0: the nun of tanween before a dropped wasl takes a kasra (عَلِيًّا ٱبْنِي); the silent waw of «عمرو»; الخرم at the opening of الطويل والوافر والهزج والمتقارب والمضارع and نقل حركة الهمزة, only where nothing else fits; 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
 
 /** A meter task: one poem, its unvowelled lines cut from the pinned source. */
 export interface MeterTask {
@@ -57,6 +57,7 @@ export function sameLetters(edition: string, line: string) {
     const y = b[k];
     if (x === y) return true;
     if (x.length !== y.length) return false;
+    if (x.endsWith("ى") && y === x.slice(0, -1) + "ي") return true; // «فى» for «في», as Egyptian prints write it
     // The word may open with و or ف before the alif.
     for (const at of [0, 1, 2, 3]) {
       if (at === 1 && !"وف".includes(x[0])) continue;
@@ -211,9 +212,10 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
       rhymes.set("ت", [...rhymes.get("ت")!, ...ha].sort((x, y) => x - y));
       rhymes.delete("ه");
     }
-    if (rhymes.size > 1) {
+    // A strophic poem changes its rhyme, and a misprint may break it: the letters are the edition's, not the agent's.
+    if (rhymes.size > 1 && (sub as any).rhyme_changes !== true) {
       const list = [...rhymes.entries()].map(([k, ns]) => `«${k}»: ${ns.join(", ")}`).join("; ");
-      return reject(`the rhyme letter differs between lines (${list})`);
+      return reject(`the rhyme letter differs between lines (${list}); read those lines again, and if the poem itself changes its rhyme there, send "rhyme_changes": true`);
     }
   }
 

@@ -127,7 +127,7 @@ async function send(f) {
   try {
     for (const [k, v] of new FormData(f)) { if (v instanceof File) { if (v.size) body[k] = await shrink(v); } else if (String(v).trim()) body[k] = /^(line|n)$/.test(k) ? +v : String(v).trim(); }
     const r = await fetch(f.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), d = await r.json().catch(() => ({}));
-    if (!r.ok || d.error) throw new Error(/[ء-ي]/.test(d.error || "") ? d.error : "لم يصل. جرّب بعد قليل.");
+    if (!r.ok || d.error) throw new Error(/[ء-ي]/.test(d.error || "") ? d.error : /too large/.test(d.error || "") ? "الصورة كبيرة. جرّب صورة أصغر." : r.status === 429 ? "وصلنا منك الكثير اليوم، شكراً لك. أكمل غداً." : "لم يصل. جرّب بعد قليل.");
     o.textContent = f.dataset.ok || "وصل، شكراً لك."; f.reset();
   } catch (e) { o.textContent = e.message && /[ء-ي]/.test(e.message) ? e.message : "لم يصل. تأكد من الاتصال وجرّب مرة أخرى."; } finally { b.disabled = false; }
 }
@@ -167,6 +167,8 @@ addEventListener("click", (e) => {
   if ((x = at('[role="tab"]'))) return tab(x);
   if ((x = at("a.skip"))) { e.preventDefault(); $("#main").focus(); return; }
   if ((x = at("[data-jump]"))) { const id = decodeURIComponent(new URL(x.href).hash.slice(1)), here = new URL(x.href).pathname === location.pathname; if (here && document.getElementById(id)) { e.preventDefault(); back = null; closeSheet(); setTimeout(() => jump(id), 40); } return; }
+  if (at("[data-print]")) return void print();
+  if ((x = at("a[data-zoom]")) && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); const z = x.closest("figure"), on = z.classList.toggle("zm"), r = x.getBoundingClientRect(); if (on) { const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; x.scrollTo({ left: -(1 - px) * (x.scrollWidth - x.clientWidth), top: py * (x.scrollHeight - x.clientHeight) }); } return; }
   if ((x = at("a[data-sheet]"))) { e.preventDefault(); mark(x); return void openLink(x); }
   if ((x = at("a[data-keep]"))) { try { sessionStorage.setItem("dhad-y", JSON.stringify([new URL(x.href).pathname, scrollY])); } catch { /* none */ } return; }
   if (at("a,button,input,select,summary,label")) return;

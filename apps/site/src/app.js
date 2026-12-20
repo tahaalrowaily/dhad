@@ -29,7 +29,7 @@ export async function handle(request, env, { cache = null, waitUntil = (p) => p 
   const gone = await old(url, env); if (gone) return new Response(null, { status: 301, headers: { location: gone, "cache-control": "public, max-age=3600" } });
   if (/\.[a-z0-9]{2,11}$/i.test(url.pathname) && !/^\/(?:sitemap|robots|llms)[\w-]*\.(?:xml|txt)$/.test(url.pathname) && !/^\/scans\//.test(url.pathname)) return null;
   if (url.pathname.length > 1 && url.pathname.endsWith("/")) return new Response(null, { status: 301, headers: { location: url.pathname.replace(/\/+$/, "").replace(/^\/+/, "/") + url.search } });
-  const e = { API: env.API, ASSETS: env.ASSETS, ip: request.headers.get("cf-connecting-ip") ?? "" };
+  const e = { API: env.API, ASSETS: env.ASSETS, ip: request.headers.has("cf-connecting-ip") ? (request.headers.get("cf-connecting-ip") + url.pathname).slice(0, 300) : "" };
   const key = cache && new Request(`${url.origin}${url.pathname}${url.search}${url.search ? "&" : "?"}_v=${V}`), hit = key && await cache.match(key);
   const fresh = async () => {
     let r;

@@ -10,9 +10,9 @@ import { workPage } from "./work.js";
 const R4 = ["رواية واحدة", "روايتان", "روايات", "رواية"], PER = 20;
 /** The book's words without the marks of its digital file; the Quran between its brackets. */
 export const clean = (t) => String(t ?? "").replace(/@QB@\s*/g, "﴿").replace(/\s*@QE@/g, "﴾").replace(/\{\s*/g, "﴿").replace(/\s*\}/g, "﴾").replace(/@\d+@|%~%|[%|~#<>]|\bms\d+|PageV\d+P\d+/g, " ").replace(/\s+/g, " ").trim();
-const shown = (t) => esc(clean(t)).replace(/﴿[^﴾]+﴾/g, (x) => `<q class="qa">${x}</q>`);
+const shown = (t) => esc(clean(t).replace(/^\d{4} (?=و?(?:حدث|أخبر))/, "")).replace(/﴿[^﴾]+﴾/g, (x) => `<q class="qa">${x}</q>`);
 const title = (t) => clean(t).replace(/^[-\s]+/, ""), cutTo = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t);
-const no = (h) => `${h.n}${h.k > 1 ? "-" + h.k : ""}`, noAr = (h) => num(h.n) + (h.k > 1 ? `، الرواية ${num(h.k)}` : ""), idOf = (s) => s.split("/")[1];
+const no = (h) => `${h.n}${h.k > 1 ? "-" + h.k : ""}`, nAr = (n) => (n > 99999 ? num(String(n).match(/.{4}/g).sort().join(" و")) : num(n)), noAr = (h) => nAr(h.n) + (h.k > 1 ? `، الرواية ${num(h.k)}` : ""), idOf = (s) => s.split("/")[1];
 /** The chain ends at the Prophet's own words: «سمعت رسول الله صلى الله عليه وسلم يقول». */
 const PROPHET = /(?:رسول الله|النبي|نبي الله) صلي الله عليه وسلم(?: انه)?(?: (?:قال|يقول|قال قال))?$/;
 const said = (h) => PROPHET.test(bare(h.isnad));
@@ -89,7 +89,7 @@ export async function hadith(c, w, id) {
   const near = await often(env, `/api/hadith?col=${col}&from=${Math.max(1, h.pos - 1)}&to=${h.pos + 1}`, 600e3), L = near?.hadiths ?? [], i = L.findIndex((y) => y.id === h.id), side = (y) => (y ? [`/hadith/${y.id}${v ? "?v=" + v : ""}`, esc(cutTo(clean(y.matn), 56))] : null);
   const waits = [h.chain?.owners ? "" : "isnad", W.gloss?.owners ? "" : "gloss", W.rhetoric?.owners ? "" : "rhetoric", W.names?.owners ? "" : "names", W.said?.task && !W.said.owners ? "said" : ""].filter(Boolean), ch = title(h.chapter), bk = title(h.book);
   return {
-    view: "read", path: at, title: `${cutTo(x?.title || matn, 80)}، ${name} ${num(no(h))}`, ttl: 6 * 3600, trail: [["ضاد", "/"], ["الحديث", "/hadith"], [name, href(w)], [label]], desc: `${said(h) ? "قال رسول الله صلى الله عليه وسلم: " : ""}«${cutTo(matn, 190)}» ${name}، ${label}. السند والرواة والشرح.`,
+    view: "read", path: at, title: `${cutTo(x?.title || matn, 80)}، ${name} ${h.n > 99999 ? nAr(h.n) : num(no(h))}`, ttl: 6 * 3600, trail: [["ضاد", "/"], ["الحديث", "/hadith"], [name, href(w)], [label]], desc: `${said(h) ? "قال رسول الله صلى الله عليه وسلم: " : ""}«${cutTo(matn, 190)}» ${name}، ${label}. السند والرواة والشرح.`,
     ld: { "@context": "https://schema.org", "@type": "Quotation", text: matn.slice(0, 4000), inLanguage: "ar", url: HOST + at, position: String(no(h)), isPartOf: { "@type": "Book", name, author: { "@type": "Person", name: first(w.author) }, url: HOST + href(w) } },
     body: reading({ type: "hadith", crumbs: crumbs([...back, g ? [esc(cutTo(g.title, 30)), groupHref(col, g)] : 0, [label]]), title: esc(x?.title ? cutTo(x.title, 110) : `${name}، ${label}`), sub: x?.title ? `${name}، ${label}` : esc(cutTo(ch || bk, 110)), state: 2, why: whyOf(P, "النص من طبعته كما هو"), act: useBtn(at + "?use=1", "استخدم الحديث"), views: seg(tabs, v), rd,
       next: beside(side(L[i - 1]), side(L[i + 1]), "الأحاديث"), credits: await workers(env, { "التعريف بالرواة": h.chain?.owners ? [h.chain.task] : [], "شرح الكلمات": W.gloss?.owners ? [W.gloss.task] : [], "البلاغة": W.rhetoric?.owners ? [W.rhetoric.task] : [], "الأعلام": W.names?.owners ? [W.names.task] : [] }), left: leftBox(waits, "هذا الحديث"),

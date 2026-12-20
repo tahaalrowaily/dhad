@@ -32,7 +32,7 @@ export function build(d, extra) {
 }
 
 /** A name written «الشافعي، محمد بن إدريس» is shown the way it is said. */
-export const first = (a) => { const s = String(a).split("،"); return s.length === 2 && s[1].trim().length < 24 ? (s[1].trim() + " " + s[0]).trim() : s[0]; };
+export const first = (a) => { const s = (/[ء-ي]/.test(a) ? String(a).replace(/\s*[A-Za-z][A-Za-z .,'-]*$/, "") : String(a)).split("،"); return s.length === 2 && s[1].trim().length < 24 ? (s[1].trim() + " " + s[0]).trim() : s[0]; };
 export const died = (w) => (w.died > 1 ? `ت ${num(w.died)} هـ` : w.died === 1 ? "جاهلي" : "");
 export const sizeOf = (w) => (w.size ? count(w.size, ...UNIT[w.kind]) : "");
 /** The Quran has no author line; other works with no name say so. */
@@ -105,5 +105,5 @@ export function cover(w) {
   return `<span class="ck bk k-${w.kind} mo-${h}${n}${m}" style="--fs:${t.length > 28 ? 10.2 : t.length > 16 ? 12 : 14.5}cqw;--c:${c}${h === 4 ? ";--t:" + l : ""};--ms:${[34, 30, 34, 26, 26, 46][m]}cqw" aria-hidden="true"><span class="ck-m"></span><b>${t}</b><i>${esc(au)}</i></span>`;
 }
 /** A translated book: its own old cover where one is kept, else a card with its original title. */
-export const trCover = (b) => (b.cover ? `<span class="ck pic"><img src="/pics/${esc(b.id)}/cover.jpg" alt="" width="${b.cover[0]}" height="${b.cover[1]}" loading="lazy" decoding="async"></span>` : `<span class="ck pr lt" dir="ltr" style="--fs:${b.title.length > 28 ? 8.6 : 11}cqw" aria-hidden="true"><span class="ck-f"><b>${esc(b.title.length > 60 ? b.title.slice(0, 58).replace(/\s\S*$/, "") + "…" : b.title)}</b><u></u><i>${esc(String(b.author).replace(/\s*\([^)]*\)/g, "").slice(0, 28))}</i><em></em></span></span>`);
+export const trCover = (b) => (b.cover ? `<span class="ck pic"><img src="/pics/${esc(b.id)}/cover.jpg" alt="" width="${b.cover[0]}" height="${b.cover[1]}" loading="lazy" decoding="async"></span>` : `<span class="ck pr lt" dir="ltr" style="--fs:${b.title.length > 28 ? 8.6 : 11}cqw" aria-hidden="true"><span class="ck-f"><b>${esc(b.title.length > 46 ? b.title.slice(0, 44).replace(/\s\S*$/, "") + "…" : b.title)}</b><u></u><i>${esc(String(b.author).replace(/\s*\([^)]*\)/g, "").slice(0, 28))}</i><em></em></span></span>`);
 export const sums = (C) => ({ verses: C.extra.verses, total: C.W.length, text: N(C.W.length) });

@@ -5,7 +5,8 @@ export class Missing extends Error {}
 export class Busy extends Error {}
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-/** env.ip: the reader's address, so the API's limit on heavy questions counts each reader alone and not the whole site as one.
+/** env.ip: the reader's address and the page, so the API's limit on heavy questions counts each reader's page alone: a page asks
+ * several things at once, and someone (or a search engine) who opens many pages is not turned away.
  * The answer of an API address, or null when there is no such thing. */
 export async function api(env, path) {
   for (let i = 0; ; i++) {

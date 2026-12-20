@@ -101,6 +101,8 @@ export function clean(x: string): string {
   s = s.replace(/\[\[(?:[^\]|:]{2,20}):[^\]|]*\.(?:jpe?g|png|svg|gif|tiff?|djvu|pdf|ogg|webp)[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi, "")
     .replace(/\[\[\s*(?:category|категория|категорія|kategori[ea]?|kategória|רשות|קטגוריה|رده|تصنيف|분류|カテゴリ|thể loại|κατηγορία|კატეგორია|categorie|श्रेणी|वर्गः|বিষয়শ্রেণী|կատեգորիա|kateqoriya|분류|[a-z]{2,3}(?:-[a-z]+)?)\s*:[^\]]*\]\]/gi, "")
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, "$1").replace(/\[?https?:\/\/[^\s\]]+\]?/g, "")
+    // A heading written over several lines.
+    .replace(/^[ \t]*(={2,6})[ \t]*([^\n=]*(?:\n[^\n=]*){1,5}?)\1[ \t]*$/gm, (_, n: string, h: string) => (/\p{L}/u.test(h) && h.length < 300 && !/\n\s*\n/.test(h) ? `${n} ${h.replace(/\s+/g, " ").trim()} ${n}` : _))
     .replace(/^[ \t]*(={1,6})\s*(.*?)\s*\1[ \t]*$/gm, (_, _n, h: string) => (/\p{L}|\p{N}/u.test(h) ? `\n\n\n\n${HEADING}${h}\n\n` : "\n\n"))
     .replace(/<[^>]+>/g, "").replace(/'{2,}/g, "").replace(/^[ \t]*[*#:;]+[ \t]*(.*)$/gm, "\n\n$1\n\n")
     .replace(/&nbsp;/g, " ").replace(/&#(x?)([0-9a-f]+);/gi, (_, h, n) => { try { return String.fromCodePoint(parseInt(n, h ? 16 : 10)); } catch { return ""; } }).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&(?:shy|zwnj);/g, "").replace(/&mdash;/g, "—").replace(/&ndash;/g, "–").replace(/&amp;/g, "&").replace(/&[a-z]+;/gi, " ")
@@ -132,7 +134,7 @@ export function order(titles: string[], text: Map<string, string>): string[] {
   });
 }
 /** The same work again beside its main text: the old spelling, the whole on one page, notes of the library. */
-const TWICE = /^(?:ДО|ВТ|ВТ:.*|Полный текст|Дореформенная.*|Весь текст|całość|Całość|Cały tekst|全文|全覽|.*\(дореформенная орфография\))$/i;
+const TWICE = /^(?:ДО|ВТ|ВТ:.*|Полный текст|Дореформенная.*|Весь текст|całość|Całość|Cały tekst|全文|全覽|.*\(дореформенная орфография\)|.*\((?:ДО|ВТ)\)|Версия \d+)$/i;
 const PAGES = /<pages\b([^>]*)\/?>/gi, attr = (s: string, n: string) => new RegExp(`\\b${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s/>]+))`, "i").exec(s)?.slice(1).find((v) => v !== undefined)?.trim();
 /** Digits as 0–9: the Persian and Hindi libraries number their scanned pages in their own. */
 const digits = (t: string) => t.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0)).replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x9e6));
@@ -206,6 +208,13 @@ function sentences(l: string, each: number): string[] {
   return out.flatMap((x) => { if (wc(x) <= each * 2) return [x]; const w = x.split(/(?<=\s)/), r: string[] = []; if (w.length < 50) { for (let i = 0; i < x.length; i += each * 2) r.push(x.slice(i, i + each * 2)); return r; } for (let i = 0; i < w.length; i += each) r.push(w.slice(i, i + each).join("").trim()); return r; });
 }
 
+/** The text's runs of six words, spelling before 1918 read as the one after it: how a second version of the same text is known. */
+function runs(s: string): string[] {
+  const w = s.toLowerCase().replace(/ѣ/g, "е").replace(/[іѵ]/g, "и").replace(/ѳ/g, "ф").replace(/ъ(?=\P{L}|$)/gu, "").match(/\p{L}+/gu) ?? [], out: string[] = [];
+  for (let i = 0; i + 6 <= w.length; i++) out.push(w.slice(i, i + 6).join(" "));
+  return out;
+}
+
 async function text(lang: string, work: string, ids: Set<number>) {
   const list = (JSON.parse(readFileSync(join(work, lang + "-works.json"), "utf8")) as Work[]).filter((w) => ids.has(w.id)), roots = new Map(list.map((w) => [w.t, w]));
   const got = new Map<string, Map<string, string>>(), whole = new Map<string, Map<string, string>>(), need = new Set<string>(), page = new Map<string, string>(), file = join(work, lang + ".jsonl");
@@ -221,14 +230,14 @@ async function text(lang: string, work: string, ids: Set<number>) {
   const short: string[] = []; let n = 0;
   for (const [root, w] of roots) {
     const read = (all: Map<string, string>) => {
-      const used = new Set<string>(), paras = new Set<string>(); let out = "", asked = 0, gone = 0;
+      const used = new Set<string>(), seen = new Set<string>(); let out = "", asked = 0, gone = 0;
       for (const t of order([...all.keys()], all)) {
         const x = all.get(t)!.replace(/\{\{(?:ROOT|BASE|FULL)?PAGENAME\}\}/g, root).replace(PAGES, (m) => shown(m).filter((k) => { if (used.has(k)) return false; used.add(k); asked++; if (!page.has(k)) gone++; return true; }).map((k) => (page.get(k) ?? "").replace(/<noinclude>[\s\S]*?<\/noinclude>/gi, "").trim()).join("\n"));
         const c = parts(trim(clean(x)));
         // The same text again on another page of the work (the whole on one page, a second listing).
-        const long = c.split(/\n\s*\n/).filter((p) => p.length > 200), again = long.filter((p) => paras.has(p)).length;
-        if (long.length && again > long.length * 0.6) continue;
-        for (const p of long) paras.add(p);
+        const run = runs(c);
+        if (run.length > 60 && run.filter((r) => seen.has(r)).length > run.length * 0.35) continue;
+        for (const r of run) seen.add(r);
         // A page that only lists the pages under it.
         const links = (x.match(/\[\[/g) ?? []).length;
         if (wc(c) < 30 || all.size > 1 && links * 6 > wc(c) && wc(c) < 1500) continue;

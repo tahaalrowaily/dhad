@@ -70,3 +70,10 @@ test("an issue inside an archive.org upload: a folder stays in the address, a sm
   assert.equal(t.viewer, `https://archive.org/details/1885-0134/${e("جريدة القاهرة")}/${e("العدد 0820")}/page/n2/mode/1up`);
   assert.ok(scanTask({ id: "a~1", ia: "a", sub: "b", full: true, title: "ج" }, 0).image.endsWith("&quality=60&reduce=0"));
 });
+
+test("a manuscript added as one row a book keeps its library and shelf mark, so the page's instructions speak of handwriting", () => {
+  const manuscript = { library: "مكتبة ولاية بافاريا في ميونخ", shelfmark: "BSB Cod.arab. 461", copied: "999 هـ (1591 م)", license: "Public Domain Mark 1.0" };
+  const t = scanTask({ id: "bsb00110886", title: "خريدة العجائب", author: "ابن الوردي", year: "1591", manuscript }, 49);
+  assert.deepEqual(t.book, { title: "خريدة العجائب", author: "ابن الوردي", year: "1591", manuscript });
+  assert.equal("manuscript" in scanTask({ id: "bsb10249388", title: "كتاب" }, 1).book, false);
+});

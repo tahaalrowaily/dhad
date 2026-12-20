@@ -13,7 +13,8 @@ import { makeTasks } from "./openiti-meter-tasks.ts";
 import { bookTasks, names, poemTasks, fold } from "./wikisource-ar.ts";
 
 export const LIST = "data/openiti/hindawi.json", LICENSE = "CC BY 4.0", NAME = "مؤسسة هنداوي", TAG = "HindawiCC", DATA = "arabic-ebook-corpus@1";
-export interface Book { n: number; id: string; title: string; author: string; genre: string }
+/** `out`: why a book is not taken. */
+export interface Book { n: number; id: string; title: string; author: string; genre: string; out?: string }
 const ENTITY: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", laquo: "«", raquo: "»" };
 const plain = (s: string) => s.replace(/<[^>]*>/g, "").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&(\w+);/g, (m, e) => ENTITY[e] ?? m)
   .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00ad]/g, "").replace(/ﻫ/g, "هـ").replace(/\s+/g, " ").trim();
@@ -76,6 +77,7 @@ function cut(dir: string) {
   const index = new RefIndex([...loadQuran("data/references/quran-simple-clean.txt"), ...loadPoems("data/openiti")]), chosen: any[] = [];
   let verses = 0;
   for (const b of JSON.parse(readFileSync(LIST, "utf8")) as Book[]) {
+    if (b.out) continue;
     const rows = paragraphs(readFileSync(join(dir, `${String(b.n).padStart(8, "0")}.html`), "utf8")), base = `${b.id}.${TAG}`, n = words(rows.join("\n")).length, about = { name: NAME, url: url(b.n), license: LICENSE };
     if (n < 800) { console.error(`too short: ${b.title} (${n} words)`); continue; }
     if (b.genre === "poetry" && ofVerse(rows)) {

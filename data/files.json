@@ -4172,12 +4172,6 @@
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-2/68298a2deb40-1361CabdAllahHusayn.TarikhMinQablTarikh.HindawiCC.citation-tasks.json.gz"
   },
   {
-   "path": "data/citation/1361CabdAllahHusayn.TasawwufWaMutasawwifa.HindawiCC.citation-tasks.json",
-   "bytes": 273903,
-   "sha256": "7890b853e29aab17d1eb8b35cf0a744b5771522187541ae28edd454c755cbdb3",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-2/7890b853e29a-1361CabdAllahHusayn.TasawwufWaMutasawwifa.HindawiCC.citation-tasks.json.gz"
-  },
-  {
    "path": "data/citation/1361YusufAhmad.IslamFiHabasha.HindawiCC.citation-tasks.json",
    "bytes": 190193,
    "sha256": "1301a6a8f843888390a5c8421b3e1ce5e5a613d06926c8dab19394b81f8ca8d7",
@@ -5502,12 +5496,6 @@
    "bytes": 5358120,
    "sha256": "cce5dc5827267302e5416c02da0a111d2ca9a8683d9ddec55b0429ba2ea853cd",
    "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-1/cce5dc582726-1371ZakiMubarak.MaqalatRisala.WikisourceAr.citation-tasks.json.gz"
-  },
-  {
-   "path": "data/citation/1371ZakiMubarak.Tasawwuf.HindawiCC.citation-tasks.json",
-   "bytes": 1596664,
-   "sha256": "514566385efe7a37db4c6442f6d9ffc4605ac9b02e4b76f03017e1800fe74550",
-   "url": "https://github.com/tahaalrowaily/dhad/releases/download/files-2/514566385efe-1371ZakiMubarak.Tasawwuf.HindawiCC.citation-tasks.json.gz"
   },
   {
    "path": "data/citation/1371ZakiMubarak.WahyBaghdad.HindawiCC.citation-tasks.json",

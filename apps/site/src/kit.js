@@ -30,6 +30,7 @@ export const I = {
   find: '<svg viewBox="0 0 24 24"><circle cx="13.5" cy="10.5" r="6.5"/><path d="M8.8 15.2 4 20"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   copy: '<svg viewBox="0 0 24 24"><path d="M9 8h10v12H9zM5 16V4h10"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
   shelf: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6h4v14M10 20V9h4v11M15 20 13.8 8l3.9-.6L19 20"/></svg>', plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  again: '<svg viewBox="0 0 24 24" class="i-go"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4"/></svg>', pause: '<svg viewBox="0 0 24 24" class="i-ps"><path d="M9 6v12M15 6v12"/></svg>',
   minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', ok: '<svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
 };
 export const dot = (s) => `<i class="dot s${s}" aria-hidden="true"></i>`;
@@ -62,9 +63,9 @@ export function pager(total, per, p, at) {
 /** The one before and the one after, named. */
 export const beside = (a, b, label) => (a || b ? `<nav class="nx-s" aria-label="${label}">${a ? `<a rel="prev" href="${esc(a[0])}"><i>${a[2] ?? "السابق"}</i><b>${a[1]}</b></a>` : "<span></span>"}${b ? `<a class="to" rel="next" href="${esc(b[0])}"><i>${b[2] ?? "التالي"}</i><b>${b[1]}</b></a>` : "<span></span>"}</nav>` : "");
 
-/** A line of a printed page, cut from its picture: y the middle of the line, x from the left edge, w its width, all parts of a hundred. */
+/** A line of a printed page, cut from its picture (only the ink: the paper is left out, so it sits on any page colour): y the middle of the line, x from the left edge, w its width, all parts of a hundred. */
 const PH = 1622 / 1200;
-export const SCAN1 = "/a/img/mutanabbi-1861-548.jpg", SCAN2 = "/a/img/mutanabbi-1861-484.jpg";
+export const SCAN1 = "/a/img/mutanabbi-1861-548.webp", SCAN2 = "/a/img/mutanabbi-1861-484.webp";
 export const cut = (y, x, w, h = 4, alt = "السطر في الصورة", pic = SCAN1, cls = "cut") => `<span class="${cls}" role="img" aria-label="${alt}" style="aspect-ratio:${(w / ((h / 100) * PH)).toFixed(3)}"><img src="${pic}" alt="" loading="lazy" decoding="async" style="width:${(100 / w).toFixed(2)}%;left:${((-x / w) * 100).toFixed(2)}%;transform:translateY(${-(y - h / 2)}%)"></span>`;
 /** A whole line on a wide screen; its two halves, one under the other, on a phone. */
 export const lineCut = (y, alt, pic = SCAN1, w = [0.17, 0.63], a = [0.49, 0.29], b = [0.19, 0.29]) => cut(y, ...w, 3.9, alt, pic, "cut w") + `<span class="nw">${cut(y, ...a, 3.9, alt + "، الشطر الأول", pic)}${cut(y, ...b, 3.9, "الشطر الثاني", pic)}</span>`;

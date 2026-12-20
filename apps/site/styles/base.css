@@ -29,7 +29,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .irb>div{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}.irb dt{font:400 20px/1.6 "Amiri Quran",var(--ft)}.irb dd{font-size:15px;color:var(--mute)}
 .col{border-collapse:collapse;width:100%;font-family:var(--ft)}.col th{display:block;text-align:start;font:500 13px/1.4 var(--fu);color:var(--mute);padding-top:10px}.col tr{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}.col th{grid-column:1/-1}.col td{font-size:20px;line-height:1.9;padding:0 5px;border-radius:4px}.col{table-layout:fixed}.col tbody{display:grid}
 /* picture cuts */
-.cut{display:block;position:relative;overflow:hidden;background:#fff;border-radius:4px}.cut img{position:absolute;top:0;max-width:none}
+.cut{display:block;position:relative;overflow:hidden}[data-tone=night] .cut img{filter:invert(1)}.cut img{position:absolute;top:0;max-width:none}
 /* verse */
 .pm{display:grid;gap:calc(1.15em*var(--rl));font-family:var(--ft);font-size:calc(var(--hf,1)*var(--shrink,1)*27px*var(--rs));line-height:calc(1.75*var(--rl))}.by{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,6cqw,64px);padding-inline-start:52px}.hs{white-space:nowrap;min-width:0}
 .by-n{position:absolute;inset-inline-start:0;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;font:500 14px/1 var(--fu);color:var(--mute);display:grid;place-items:center}@media(hover:hover){.by-n:hover{background:var(--soft);color:var(--ink)}}

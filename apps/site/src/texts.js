@@ -7,7 +7,7 @@ import { asset, keep } from "./works.js";
 import { links, maybe, often } from "./data.js";
 
 /** A sheet's content when the script asks for it (?frag=1); the same content as a page of its own otherwise. */
-export const sheetOr = (c, html, o) => (c.frag ? html : { view: "read", robots: "noindex,follow", og: "article", ttl: 3600, desc: o.title, ...o, body: `<div class="pg-r alone"><article>${crumbs(o.crumbs)}${html}</article></div>` });
+export const sheetOr = (c, html, o) => (c.frag ? html : { view: "read", robots: "noindex,follow", og: "article", ttl: 3600, desc: o.title, ...o, body: `<div class="pg-r alone"><article>${crumbs(o.crumbs)}${/<h[12]/.test(html) ? "" : `<h1 class="vh">${esc(o.title)}</h1>`}${html}</article></div>` });
 
 /* ---------- words ---------- */
 /** Notes an agent wrote in English are not shown: what is for the reader is Arabic. */

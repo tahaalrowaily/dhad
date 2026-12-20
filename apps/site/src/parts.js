@@ -53,7 +53,7 @@ ${data.map(ld).join("\n")}
 </head>
 <body><div id="app" class="d-a v-${v}"><a class="skip" href="#main">إلى المحتوى</a>
 <header class="top"><div>${logo()}<nav class="nav" aria-label="الموقع">${NAV(v).map(([t, h, on]) => `<a href="${h}"${cur(on)}>${t}</a>`).join("")}</nav><span class="sp"></span>${PILL_OFF.includes(v) ? "" : '<a class="btn pri hp" href="/give">تطوّع</a>'}<a class="ib" href="/search" data-search aria-label="ابحث">${I.find}</a><button class="ib aa-b" data-aa aria-label="راحة القراءة" aria-expanded="false">أأ</button><a class="ib mb" href="#foot" data-menu aria-label="القائمة">${I.menu}</a></div></header>
-<main id="main" tabindex="-1">${p.body}</main>
+<main id="main" tabindex="-1">${/<h1/.test(p.body) ? p.body : p.body.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, "<h1$1>$2</h1>")}</main>
 ${foot()}
 <template id="t-menu"><nav class="mn" aria-label="القائمة"><a href="/"${cur(home)}>الرئيسية</a>${NAV(v).map(([t, h, on, d]) => `<a href="${h}"${cur(on)}><b>${t}</b><i>${d}</i></a>`).join("")}</nav></template>
 <template id="t-search"><div class="ss"><h2>البحث</h2>${field("qs")}</div></template></div>

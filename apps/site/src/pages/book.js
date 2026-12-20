@@ -58,7 +58,7 @@ export async function bookPart(c, w, n) {
     body: reading({
       type: "prose", crumbs: crumbs([...back, [here]]), title: esc(w.title), sub: [poet ? esc(poet) : "", died(w), `${here} من ${N(b.parts)}`].filter(Boolean).join("، "), state: 2, why: whyOf(prints), act: useBtn(at + "?use=1"),
       views: view ? "" : seg(tabs, on), hint: !on && !view ? "اضغط على أي فقرة لتستخدمها" : "", rd, next: beside(side(n - 1), side(n + 1), "أجزاء الكتاب"), credits, left: leftBox(waits, "هذا الجزء"),
-      toc: heads.length > 2 ? heads.slice(0, 120).map((h, i) => [`#h${h.s}`, num(i + 1), h.html]) : null,
+      toc: !on && heads.length > 2 ? heads.slice(0, 120).map((h, i) => [`#h${h.s}`, num(i + 1), h.html]) : null,
       facts: factsBox([["الكتاب", `<a href="${href(w)}">${esc(w.title)}</a>`], b.words ? ["كلمات هذا الجزء", N(b.words)] : 0, sourceFact(view?.source ?? d.source)]), cite: `${cite}. ضاد، dhadproject.org`, err: errBtn(at, cite),
     }),
   };

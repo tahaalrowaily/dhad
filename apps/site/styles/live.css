@@ -66,3 +66,40 @@ h2.st-v{font-weight:400;margin:0}
 @media print{.top,.ft,.crm,.np,.btn,.acts{display:none!important}body{background:#fff}.crt.lg{margin:0 auto;page-break-inside:avoid}}
 .pro>div+div{margin-top:.9em}.or em,.ar em{color:var(--mute)}.or em{font-style:italic}.chp bdi{flex:1;text-align:right}
 .pl .pl-t{min-width:0}@media(max-width:640px){.pl-t>i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.pg-w h1+.by-l,.pg-w h1+p{margin-top:.5em}
+.fnn{font-size:calc(16px*var(--rs))}
+/* how a text is checked: everything stands in its place from the start, under the word it reads */
+.vf-n{display:flex;justify-content:center;align-items:center;gap:6px}.vf-n [role=tablist]{display:flex;gap:2px}.vf-n [role=tab]{position:relative;min-height:46px;padding:6px clamp(9px,2.6vw,20px);font-weight:500;font-size:clamp(15.5px,1.4vw,18px);color:var(--mute)}.vf-n [role=tab]:hover{color:var(--ink)}.vf-n [aria-selected=true]{color:var(--ink);font-weight:600}
+.vf-n [role=tab]::before,.vf-n [aria-selected=true]::after{content:"";position:absolute;inset:auto clamp(9px,2.6vw,20px) 4px;height:3px;border-radius:3px;background:var(--line)}.vf-n [aria-selected=true]::after{background:var(--ink);transform-origin:100% 50%}.on .vf-n [aria-selected=true]::after{animation:vf-bar var(--ms,7.6s) linear both}@keyframes vf-bar{from{transform:scaleX(0)}}
+.vf-n .i-ps,.on .vf-n .i-go{display:none}.on .vf-n .i-ps{display:block}
+.vf{max-width:940px;margin:clamp(10px,2vw,24px) auto 0;container-type:inline-size;--va:#3b66c4;--vb:#1f8a66;--vc:#b5680f}.vf[hidden]{display:none}.vf-s{position:relative;height:calc(46cqw + 52px);--e:cubic-bezier(.3,.8,.2,1);--fs:5.5cqw;--u:1cqw}
+.vf .vf-p{position:absolute;inset:0 0 auto;width:100%;height:auto;stroke:none;fill:var(--ink);fill-rule:evenodd;overflow:visible}.vf-c{transition:opacity .5s,transform .6s var(--e);transform-box:fill-box;transform-origin:50% 60%}
+.vf-t{position:absolute;inset:0 0 auto;height:17cqw;font:400 var(--ss,7.4cqw)/1.9 var(--ft)}.vf-t .vf-c{position:absolute;left:calc(var(--x)*1%);top:50%;translate:-50% -50%;white-space:nowrap}.vf-t b{font-weight:400}
+.k-irab .vf-t{--ss:8.6cqw;font-family:"Amiri Quran",var(--ft)}.k-isnad .vf-t{--ss:6.4cqw}.k-translate .vf-t{--ss:4.5cqw;font-family:Georgia,"Times New Roman",serif}
+.k-isnad .vf-t::before{content:"";position:absolute;left:10%;right:17%;bottom:.4cqw;height:2px;background:var(--line2)}.k-isnad .vf-c::after{content:"";position:absolute;left:50%;bottom:calc(50% - 8.9cqw);width:1.9cqw;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .7cqw var(--bg)}
+.vf-w{position:absolute;left:calc(var(--x)*1%);top:0;translate:-50% calc(18cqw + (var(--y) - 18)*var(--u));font:400 var(--fs)/calc(9*var(--u)) var(--ft);white-space:nowrap;transition:translate .75s var(--e),opacity .4s,color .4s}.vf-w b{display:block;font-weight:400}.vf-w.a{--y:19.5}.vf-w.b{--y:28}.vf-w.c{--y:36.5}.vf-w em{font-style:normal;transition:color .3s}.vf .vf-w svg{width:4.6cqw;height:calc(9*var(--u));display:block;color:var(--vb);stroke-width:2.4}.vf-w.z svg{color:var(--bad)}
+.vf-w::before{content:"";position:absolute;inset:calc(3.9*var(--u)) 8% auto;height:max(5px,1.1cqw);border-radius:9px;background:var(--soft);opacity:0;transition:opacity .3s}.vf-w.c::before{display:none}
+.vf-h{position:absolute;left:1.6%;width:93.4%;top:calc(18cqw + 6.1*var(--u));height:calc(9.6*var(--u));border-radius:1.2cqw;background:var(--mark);transform-origin:100% 50%;transition:transform .9s var(--e)}.k-irab .vf-h,.k-isnad .vf-h,.k-translate .vf-h{left:7%;width:85%}
+.vf-l{position:absolute;top:0;height:18.4cqw;border:max(2px,.28cqw) solid var(--k);border-radius:1.4cqw;opacity:0;transition:opacity .3s}.vf-l.b{margin:.7cqw 0 0;height:17cqw}:is(.vf-l,.vf-f).a{--k:var(--va)}:is(.vf-l,.vf-f).b{--k:var(--vb)}:is(.vf-l,.vf-f).c{--k:var(--vc)}
+.vf-f{position:absolute;width:max(22px,4.4cqw);aspect-ratio:1;translate:-50% -50%;left:97.2%;top:calc(18cqw + 6*var(--u));transition:opacity .35s,scale .45s var(--e)}.vf .vf-f svg{display:block;width:100%;height:auto;stroke:none}.vf-f circle{fill:var(--k)}.vf-f rect{fill:#fff}.vf-f.b{top:calc(18cqw + 14.5*var(--u))}.vf-f.c{top:calc(18cqw + 23*var(--u))}
+.vf-o{position:absolute;inset:auto 0 0;height:48px;display:flex;justify-content:center;align-items:center;transition:opacity .4s .25s}.vf-o .vf-f{position:static;translate:none;width:34px;margin-inline-start:-8px;box-shadow:0 0 0 3px var(--bg);border-radius:50%;transition:scale .5s var(--e)}.vf-o b{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:18px;margin-inline-start:14px}.vf-o svg{flex:none}.vf .vf-o b svg{width:22px;height:22px}
+.vf-m{display:flex;justify-content:center;align-items:center;gap:8px 30px;margin-top:12px}.vf-m .more{margin:0}
+@container (max-width:560px){.vf-s{--fs:6cqw;--u:1.42cqw;height:calc(58cqw + 52px)}:is(.k-isnad,.k-translate,.k-irab) .vf-s{--fs:6.4cqw}.vf-l,.vf-l.b{border-width:1.5px}}
+/* 0: the source, and empty places */
+[data-step="0"] .vf-w b,[data-step="0"] .vf-w.c{opacity:0}[data-step="0"] .vf-w::before{opacity:1}[data-step="0"] .vf-f{scale:0}
+/* 1: two go over it, each at its own pace */
+[data-step="1"] .vf-w b{animation:vf-in .42s var(--e) calc(.12s + var(--i)*2.2s/var(--n)) both}[data-step="1"] .vf-w.b b{animation-delay:calc(.28s + var(--i)*2.6s/var(--n))}[data-step="1"] .vf-w.c{opacity:0}[data-step="1"] .vf-w::before{animation:vf-off .3s calc(.12s + var(--i)*2.2s/var(--n)) both}[data-step="1"] .vf-w.b::before{animation-delay:calc(.28s + var(--i)*2.6s/var(--n))}
+[data-step="1"] .vf-f:is(.a,.b) g{animation:vf-eye .45s 6 alternate ease-in-out}
+/* 2: what they agree on joins; what they differ in stays apart */
+:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .vf-w:not(.z){--y:24.4}:is([data-step="2"],[data-step="3"],[data-step="4"]) .vf-w.z em{color:var(--bad)}
+[data-step="2"] .vf-w.z.a b{animation:vf-no .5s .5s}[data-step="2"] .vf-w.z.b b{animation:vf-no .5s .5s reverse}[data-step="2"] .vf-w.c,:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="5"]) .vf-s>.vf-f.c{opacity:0}:is([data-step="0"],[data-step="1"],[data-step="2"]) .vf-s>.vf-f.c{scale:0}
+.k-translate:not([data-step="0"],[data-step="1"]) .vf-w.b:not(.z),.k-translate:is([data-step="4"],[data-step="5"]) .vf-w.b{opacity:0}
+/* 3: a third looks at that word alone */
+[data-step="3"] .vf-c:not(.z){opacity:.3}[data-step="3"] .vf-c.z{transform:scale(1.14)}[data-step="3"] .vf-l.c{opacity:1;top:-1.2cqw;height:20.8cqw;transition:opacity .3s .2s}[data-step="3"] .vf-w:not(.z){opacity:.35}[data-step="3"] .vf-w.c b{animation:vf-in .45s var(--e) .65s both}[data-step="3"] .vf-f.c g{animation:vf-eye .4s .2s 3 alternate ease-in-out}
+.k-translate[data-step="3"] .vf-w.b:not(.z){opacity:0}
+/* 4, 5: it is settled, and the line is open to all */
+:is([data-step="4"],[data-step="5"]) .vf-w.z:not(.no){--y:24.4}:is([data-step="4"],[data-step="5"]) .vf-w.no{--y:34.4;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:max(1.5px,.25cqw)}
+.vf:not([data-step="5"]) .vf-h{transform:scaleX(0)}[data-step="5"] .vf-w:not(.no){color:#111}[data-step="5"] .vf-s>.vf-f{opacity:0}.vf:not([data-step="5"]) .vf-o{opacity:0}.vf:not([data-step="5"]) .vf-o .vf-f{scale:0}.vf-o .vf-f.b{transition-delay:.12s}.vf-o .vf-f.c{transition-delay:.24s}
+@keyframes vf-in{0%{opacity:0;transform:translateY(-5cqw) scale(1.12)}100%{opacity:1;transform:none}}@keyframes vf-off{to{opacity:0}from{opacity:1}}
+@keyframes vf-eye{from{transform:translateX(3px)}to{transform:translateX(-3px)}}@keyframes vf-no{25%{transform:translateX(-1cqw)}50%{transform:translateX(1cqw)}75%{transform:translateX(-.6cqw)}}
+@media(prefers-reduced-motion:reduce){.vf *{animation:none!important;transition:none!important}}

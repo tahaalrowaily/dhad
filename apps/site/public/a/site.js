@@ -139,11 +139,26 @@ async function answer(f) {
 /* a list of choices sends only what was chosen, so the address stays short */
 function trim(f) { $$("select,input", f).forEach((x) => { if (x.name && !x.value) x.disabled = true; }); }
 
-/* ---------- the steps of the moving example: played once when it comes into view, and left complete ---------- */
-function steps(f, times) {
-  if (!f) return; if (calm || !("IntersectionObserver" in window)) { f.dataset.step = times.length; return; }
-  f.dataset.step = 0; const o = new IntersectionObserver((x) => { if (!x[0].isIntersecting) return; o.disconnect(); let at = 0; times.forEach((ms, i) => { at += ms; setTimeout(() => { f.dataset.step = i + 1; }, at); }); }, { threshold: 0.3 }); o.observe(f);
+/* ---------- how a text is checked: each kind is played once, one after another, and left complete ---------- */
+const show = $("[data-show]"); let showT = [], lens = [];
+const still = () => { showT.forEach(clearTimeout); showT = []; lens.forEach((a) => a.cancel()); lens = []; if (show) { $$(".vf", show).forEach((v) => { v.dataset.step = 5; }); show.classList.remove("on"); $("[data-play]", show).setAttribute("aria-label", "أعد العرض"); } };
+/* the frame of a reader goes over the words of the source, and rests on each */
+function reads(v, k, ms) {
+  const S = $(".vf-s", v).getBoundingClientRect(), L = $$(".vf-c", v).map((c) => c.getBoundingClientRect()), pad = S.width * 0.012, f = [];
+  L.forEach((r, i) => { const b = { left: r.left - S.left - pad + "px", width: r.width + pad * 2 + "px", opacity: 1 }; f.push({ ...b, offset: i / L.length }, { ...b, offset: (i + 0.62) / L.length }); });
+  f.push({ ...f[f.length - 1], opacity: 0, offset: 1 }); lens.push($(".vf-l." + k, v).animate(f, { duration: ms, easing: "ease-in-out" }));
 }
+function playOne(b, on) {
+  still(); tab(b); const v = document.getElementById(b.getAttribute("aria-controls")), z = $(".vf-c.z", v), next = b.nextElementSibling; show.classList.add("on"); $("[data-play]", show).setAttribute("aria-label", "أوقف العرض"); b.style.setProperty("--ms", "7.6s"); v.dataset.step = 0; let at = 0;
+  const step = (ms, n, also) => showT.push(setTimeout(() => { v.dataset.step = n; also?.(); }, (at += ms)));
+  step(250, 1, () => { reads(v, "a", 2200); reads(v, "b", 2600); }); step(2850, 2);
+  step(1200, 3, () => { const S = $(".vf-s", v).getBoundingClientRect(), r = z.getBoundingClientRect(), m = S.width * 0.02, l = $(".vf-l.c", v); l.style.left = r.left - S.left - m + "px"; l.style.width = r.width + m * 2 + "px"; });
+  step(1500, 4); step(700, 5); showT.push(setTimeout(() => { on && next ? playOne(next, true) : still(); }, at + 1900));
+}
+if (show && !calm && "IntersectionObserver" in window) {
+  const first = $('[role="tab"]', show), o = new IntersectionObserver((x) => { if (x[0].isIntersecting) { o.disconnect(); playOne(first, true); } }, { threshold: 0.45 }); $(".vf", show).dataset.step = 0; o.observe(show);
+  new IntersectionObserver((x) => { if (!x[0].isIntersecting && showT.length) still(); }).observe(show);
+} else if (show) $("[data-play]", show).hidden = true;
 function tab(b) { const L = b.closest('[role="tablist"]'); $$('[role="tab"]', L).forEach((x) => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute("aria-controls")); if (p) p.hidden = !on; }); }
 
 /* ---------- every click ---------- */
@@ -164,9 +179,10 @@ addEventListener("click", (e) => {
   if ((x = at("[data-n]"))) { const a = x.closest(".ask"); $$("[data-n]", a).forEach((b) => b.setAttribute("aria-pressed", b === x)); ask(a); return; }
   if ((x = at("[data-way]"))) { const k = x.closest(".tk"); $$("[data-way]", k).forEach((b) => b.setAttribute("aria-pressed", b === x)); $$("pre", k).forEach((p) => { p.hidden = !p.classList.contains("w-" + x.dataset.way); }); return; }
   if ((x = at("[data-whole]"))) { const f = x.closest(".bq"), on = f.classList.toggle("all"); x.setAttribute("aria-expanded", on); x.textContent = on ? "أقل" : "النص كاملاً"; return; }
-  if ((x = at('[role="tab"]'))) return tab(x);
+  if ((x = at('[role="tab"]'))) return show?.contains(x) && !calm ? playOne(x) : tab(x);
   if ((x = at("a.skip"))) { e.preventDefault(); $("#main").focus(); return; }
   if ((x = at("[data-jump]"))) { const id = decodeURIComponent(new URL(x.href).hash.slice(1)), here = new URL(x.href).pathname === location.pathname; if (here && document.getElementById(id)) { e.preventDefault(); back = null; closeSheet(); setTimeout(() => jump(id), 40); } return; }
+  if (at("[data-play]")) return showT.length ? still() : playOne($('[aria-selected="true"]', show), true);
   if (at("[data-print]")) return void print();
   if ((x = at("a[data-zoom]")) && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); const z = x.closest("figure"), on = z.classList.toggle("zm"), r = x.getBoundingClientRect(); if (on) { const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; x.scrollTo({ left: -(1 - px) * (x.scrollWidth - x.clientWidth), top: py * (x.scrollHeight - x.clientHeight) }); } return; }
   if ((x = at("a[data-sheet]"))) { e.preventDefault(); mark(x); return void openLink(x); }
@@ -184,7 +200,7 @@ addEventListener("keydown", (e) => {
   const t = e.target, f = t.closest?.(".sf");
   if (e.key === "Escape") { const b = f && $(".sg:not([hidden])", f); if (b) { hideSg(b); $("input", f).focus(); } else if (!shutComfort(true)) closeSheet(); return; }
   if (f && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const b = $(".sg", f); if (!b || b.hidden) return; const L = $$("a", b), i = L.indexOf(document.activeElement), j = i + (e.key === "ArrowDown" ? 1 : -1); if (!L.length) return; e.preventDefault(); j < 0 ? $("input", f).focus() : L[Math.min(L.length - 1, j)].focus(); return; }
-  const r = t.closest?.('[role="tab"]'); if (r && /^Arrow/.test(e.key)) { e.preventDefault(); const L = $$('[role="tab"]', r.parentNode), n = L[(L.indexOf(r) + (/Left|Down/.test(e.key) ? 1 : -1) + L.length) % L.length]; n.focus(); tab(n); return; }
+  const r = t.closest?.('[role="tab"]'); if (r && /^Arrow/.test(e.key)) { e.preventDefault(); const L = $$('[role="tab"]', r.parentNode), n = L[(L.indexOf(r) + (/Left|Down/.test(e.key) ? 1 : -1) + L.length) % L.length]; n.focus(); show?.contains(n) && still(); tab(n); return; }
   if (e.key === "Tab" && $(".sheet")) { const L = $$("a[href],button:not([disabled]),input,select,textarea,summary,[tabindex='0']", $(".sheet-p")).filter((x) => x.offsetParent), a = L[0], z = L[L.length - 1]; if (!L.length) return; if (e.shiftKey && (document.activeElement === a || document.activeElement === $(".sheet-p"))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
   if (t.closest?.("input,textarea,select,pre")) return;
   if (e.key === "/" && !e.ctrlKey && !e.metaKey || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSearch(); return; }
@@ -199,7 +215,7 @@ addEventListener("pageshow", (e) => { if (e.persisted) { drop(); pushed = false;
 /* a picture that does not come leaves the letter or the card under it */
 addEventListener("error", (e) => { const i = e.target; if (i.tagName === "IMG") { i.closest(".fc-i") ? i.remove() : i.closest(".ck.pic")?.classList.add("gone"); } }, true);
 $$(".fc-i img").forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); });
-comfort(); refit(); onScroll(); steps($("[data-steps]"), [150, 1000, 900, 700]);
+comfort(); refit(); onScroll();
 try { const y = JSON.parse(sessionStorage.getItem("dhad-y")); sessionStorage.removeItem("dhad-y"); if (y && y[0] === location.pathname) scrollTo(0, y[1]); } catch { /* none */ }
 if (location.hash) { const u = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (u?.matches(".rd [data-u]")) setTimeout(() => jump(u.id), 80); }
 document.fonts?.ready.then(refit);

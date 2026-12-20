@@ -85,7 +85,7 @@ export async function word(c, raw) {
   const d = await api(env, "/api/lookup?word=" + encodeURIComponent(s)), at = "/word/" + encodeURIComponent(s), back = readCrumbs("dict");
   const E = (d?.entries ?? []).map((x) => { const m = /^dict\/([^/]+)\/(.+)$/.exec(x.id), w = m && C.byId.get(m[1]); return w ? { ...x, w, e: m[2], t: fromWord(entryText(x.text).replace(/^\] | \[$/g, "")) } : null; }).filter(Boolean).sort((a, b) => a.w.died - b.w.died || a.e.localeCompare(b.e))
     // a dictionary may hold the end of the entry before under the same root: where another of its entries names the word, that one stays
-    .filter((x, i, L) => { const has = (y) => bare(y.t.slice(0, 200)).replace(/ /g, "").includes(bare(s)), twin = L.filter((y) => y.w === x.w); return twin.length < 2 || has(x) || !twin.some(has); });
+    .filter((x, i, L) => { const has = (y) => bare(y.t.slice(0, 200)).includes(bare(s)), twin = L.filter((y) => y.w === x.w); return twin.length < 2 || has(x) || !twin.some(has); });
   if (!E.length) return { view: "kind", path: at, status: 404, robots: "noindex", title: `«${s}» في المعاجم`, body: `<div class="pg-k">${crumbs([...back, [esc(s)]])}<header><h1>${esc(s)}</h1><p>لم نجدها في المعاجم. جرّب أصلها، أو كلمة قريبة منها.</p></header>${wordForm(s)}</div>` };
   const tally = {}; for (const x of E) tally[x.root] = (tally[x.root] ?? 0) + 1;
   const root = rootName(Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0]), ids = E.slice(0, 8).map((x) => `dict/${x.w.id}/${x.e}`), linksFor = async (k) => (await Promise.all(ids.map((i) => linksOf(env, k, i)))).flat();

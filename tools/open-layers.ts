@@ -9,6 +9,10 @@
 //   node tools/open-layers.ts > layers.sql      then, a few statements at a time (a large batch
 //                                              stops the database: it happened with a hundred counts in one call)
 //
+//   node tools/open-layers.ts --books HindawiCC --as open-layers-hindawi > layers.sql
+//                                              names and gloss for the books whose id holds that text, and no other;
+//                                              --as marks the new tasks, so that they alone can be undone
+//
 // Only adds (INSERT OR IGNORE), so it is run again whenever books are added. A narration of more than about five hundred
 // words is left out: its words would not fit one task. Undo, while no one has worked on them: DELETE … WHERE
 // data_version = 'open-layers-1', kind by kind.
@@ -47,7 +51,16 @@ export function layersSql(sizes: [string, number][] = []): string[] {
   return out;
 }
 
+/** names and gloss for these books alone, by their ids: many small books to a statement, about `most` parts in each. */
+export function booksSql(sizes: [string, number][], version = VERSION, most = 700): string[] {
+  const groups: string[][] = []; let n = Infinity;
+  for (const [id, size] of sizes) { if (n + size > most) { groups.push([]); n = 0; } groups.at(-1)!.push(id); n += size; }
+  return ["names", "gloss"].flatMap((k) => groups.map((g) => `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, rnd) SELECT '${k}/' || substr(t.id, 11), '${k}', json_set(t.payload, '$.id', '${k}/' || substr(t.id, 11), '$.section', '${k}'), 20, '${version}', abs(random() % 1000000000) / 1000000000.0 FROM (SELECT value AS book FROM json_each('${JSON.stringify(g).replace(/'/g, "''")}')) b CROSS JOIN tasks t ON t.id >= 'structure/' || b.book || '/' AND t.id < 'structure/' || b.book || '0' AND +t.section = 'structure';`));
+}
+
 if (import.meta.main) {
+  const opt = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ""; };
   const w = JSON.parse(readFileSync("apps/site/public/data/site/works.json", "utf8"));
-  process.stdout.write(layersSql(w.rows.filter((x: any[]) => w.K[x[5]] === "book").map((x: any[]) => [x[0].replace("citation/", ""), x[7]])).join("\n") + "\n");
+  const sizes: [string, number][] = w.rows.filter((x: any[]) => w.K[x[5]] === "book").map((x: any[]) => [x[0].replace("citation/", ""), x[7]]), only = opt("--books");
+  process.stdout.write((only ? booksSql(sizes.filter(([id]) => id.includes(only)), opt("--as") || VERSION) : layersSql(sizes)).join("\n") + "\n");
 }

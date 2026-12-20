@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { cutsOf, layersSql } from "../open-layers.ts";
+import { booksSql, cutsOf, layersSql } from "../open-layers.ts";
 
 test("a book part gets its names and hard words, a narration its roots; a second run adds nothing", () => {
   const db = new DatabaseSync(":memory:");
@@ -27,4 +27,14 @@ test("the ranges follow one another, and a large book is cut inside", () => {
   const c = cutsOf([["0002B", 600], ["0001A", 700], ["0003C", 2500], ["0004D", 10]]);
   assert.deepEqual(c, ["0", "0002B/", "0003C/", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `0003C/part${d}`), "0004D/", ":"]);
   assert.deepEqual([...c].sort(), c);
+});
+
+test("only the books named get their tasks, marked so that they can be undone alone", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE tasks (id TEXT PRIMARY KEY, section TEXT, payload TEXT, price INTEGER, data_version TEXT, rnd REAL)");
+  const add = (id: string, section = "structure") => db.prepare("INSERT INTO tasks VALUES (?, ?, ?, 10, 'x', 0.5)").run(id, section, JSON.stringify({ id, section, _body: { text: "9:1:20" } }));
+  add("structure/0001A.B.Hindawi/part001"); add("structure/0001A.B.Hindawi/part002", "held"); add("structure/0001A.B.HindawiX/part001"); add("structure/0002C.D.Other/part001"); add("gloss/0001A.B.Hindawi/part001", "gloss");
+  for (const q of booksSql([["0001A.B.Hindawi", 2]], "hindawi-1")) db.exec(q);
+  assert.deepEqual(db.prepare("SELECT id, price, payload FROM tasks WHERE data_version = 'hindawi-1'").all().map((x) => ({ ...x })), [{ id: "names/0001A.B.Hindawi/part001", price: 20, payload: '{"id":"names/0001A.B.Hindawi/part001","section":"names","_body":{"text":"9:1:20"}}' }]);
+  assert.equal(booksSql([["a", 500], ["b", 500], ["c", 100]]).length, 4);
 });

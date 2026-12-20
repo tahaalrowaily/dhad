@@ -1,6 +1,6 @@
 // Prints chosen by hand from a library's own list, for the transcription section: data/scans/lists/*.json into
 // data/scans/items.json. auc.json: magazines and prints of the American University in Cairo's digital library;
-// munich.json: prints of the Bavarian State Library; beside.json: European editions that set the Arabic text beside a
+// munich.json: prints of the Bavarian State Library; manuscripts.json: the trial of seven of its manuscripts; beside.json: European editions that set the Arabic text beside a
 // translation or a commentary, which scan-select.ts leaves out as «not wholly Arabic» (a page with no Arabic is
 // answered as blank). Safe to run again: an item of a list takes its new record, an item no list names stays.
 //   node tools/scan-lists.ts

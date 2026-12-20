@@ -1122,3 +1122,15 @@ test("a task of a book taken off the site is never given or counted, and work do
   const s = await (await call("/api/stats?fresh=1")).json() as any;
   assert.ok(!s.tasks.some((t: any) => t.section === HELD));
 });
+
+test("one collection's poems are the same whether the list of collections is read afresh or from the snapshot", async () => {
+  db.exec("DELETE FROM snapshots WHERE key = 'poems'");
+  const all = await (await call("/api/poems")).json() as any, id = all.collections[0].id;
+  db.exec("DELETE FROM snapshots WHERE key = 'poems'");
+  const fresh = await (await call("/api/poems?collection=" + encodeURIComponent(id))).json() as any;
+  db.prepare("INSERT INTO snapshots (key, value, at) VALUES ('poems', ?, ?)").run(JSON.stringify({ collections: all.collections }), Date.now());
+  const ready = await (await call("/api/poems?collection=" + encodeURIComponent(id))).json() as any;
+  assert.ok(ready.poems.length > 0);
+  assert.deepEqual(ready.poems, fresh.poems);
+  assert.equal(ready.collection, id);
+});

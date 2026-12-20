@@ -2598,6 +2598,13 @@ const collectionOf = (poemId: string) => {
 // The collections summary reads every meter task, so it is kept for ten minutes in this Worker instance.
 let collectionsCache: { at: number; rows: any[] } | null = null;
 async function listPoems(env: Env, want: string | null) {
+  // One collection asked for: the list of them all comes ready from the snapshot (it reads every meter task, and was
+  // read again in every new Worker instance, 125 times an hour).
+  if (want) {
+    const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'poems'").first<{ value: string }>();
+    const ready = row ? JSON.parse(row.value).collections as any[] : [];
+    if (ready.some((x) => x.id === want)) return { collections: ready, collection: want, poems: await poemsOf(env, want) };
+  }
   if (!collectionsCache || Date.now() - collectionsCache.at > 600_000) collectionsCache = { at: Date.now(), rows: (await env.DB.prepare(
     "SELECT id, status, COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines')) AS lines, json_extract(payload, '$.poem.poet') AS poet, json_extract(payload, '$.poem.title') AS title FROM tasks WHERE section = 'meter' ORDER BY id",
   ).all<any>()).results };
@@ -2616,7 +2623,11 @@ async function listPoems(env: Env, want: string | null) {
   const chosen = collections.find((c) => c.id === want)?.id
     ?? [...cols.values()].sort((x, y) => y.parts_done - x.parts_done)[0]?.id ?? null;
   if (!chosen) return { collections, collection: null, poems: [] };
+  return { collections, collection: chosen, poems: await poemsOf(env, chosen) };
+}
 
+/** The poems of one collection, from its own tasks. */
+async function poemsOf(env: Env, chosen: string) {
   const rows = await env.DB.prepare(
     `SELECT t.id, t.status, json_extract(t.payload, '$.poem') AS poem, COALESCE(json_extract(t.payload, '$._n.lines'), json_array_length(t.payload, '$.lines')) AS lines,
             COALESCE(json_extract(t.payload, '$._first.ajuz'), json_extract(t.payload, '$.lines[0].ajuz')) AS first_ajuz,
@@ -2636,7 +2647,7 @@ async function listPoems(env: Env, want: string | null) {
     poems.set(id, p);
   }
   const list = [...poems.values()].map((p) => ({ ...p, status: p.done === p.parts ? "done" : p.done ? "partial" : "open", meter_ar: p.meter ? METER_AR[p.meter] ?? p.meter : null }));
-  return { collections, collection: chosen, poems: list };
+  return list;
 }
 
 /** The citation map's books: one entry per book, its parts with what is found so far. */

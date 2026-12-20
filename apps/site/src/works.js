@@ -33,12 +33,14 @@ export function build(d, extra) {
 }
 
 /** A name written «الشافعي، محمد بن إدريس» is shown the way it is said. */
-export const first = (a) => { const s = (/[ء-ي]/.test(a) ? String(a).replace(/\s*[A-Za-z][A-Za-z .,'-]*$/, "") : String(a)).split("،"); return s.length === 2 && s[1].trim().length < 24 ? (s[1].trim() + " " + s[0]).trim() : s[0]; };
-export const died = (w) => (w.died > 1 ? `ت ${num(w.died)} هـ` : w.died === 1 ? "جاهلي" : "");
+export const first = (a) => { const s = (/[ء-ي]/.test(a) ? String(a).replace(/\s*[A-Za-z][A-Za-z .,'-]*$/, "") : String(a)).split("،"); return s.length === 2 && /^ترجمة /.test(s[1].trim()) ? s.join("،") : s.length === 2 && s[1].trim().length < 24 ? (s[1].trim() + " " + s[0]).trim() : s[0]; };
+/** A book put into Arabic from another language: its old author is not of the Jahiliyya. */
+export const foreign = (w) => /، ترجمة /.test(w.author);
+export const died = (w) => (w.died > 1 ? `ت ${num(w.died)} هـ` : w.died === 1 && !foreign(w) ? "جاهلي" : "");
 export const sizeOf = (w) => (w.size ? count(w.size, ...UNIT[w.kind]) : "");
 /** The Quran has no author line; other works with no name say so. */
 export const byLine = (w) => (w.kind === "quran" || (w.press && !w.author) ? "" : w.author ? first(w.author) : "مؤلف غير معروف");
-export const cent = (w) => (w.died ? Math.min(14, Math.max(1, Math.ceil(w.died / 100))) : 15);
+export const cent = (w) => (w.died && !(w.died === 1 && foreign(w)) ? Math.min(14, Math.max(1, Math.ceil(w.died / 100))) : 15);
 export const isText = (w) => w.kind !== "scan";
 export const stateOf = (w) => (isText(w) ? 2 : 0);
 export const kindKey = (w) => ({ dictionary: "dict", proverbs: "proverb", narrators: "hadith" })[w.kind] ?? w.kind;
@@ -82,20 +84,7 @@ export const authorHref = (a) => url("/library", { a });
 export const sameAuthor = (C, w) => (w.author ? C.W.filter((x) => x.author === w.author && x.i !== w.i && x.lead !== w.lead && x.lead === x.i).sort((a, b) => b.weight - a.weight) : []);
 export const copiesOf = (C, w) => [w.lead, ...(C.copies.get(w.lead) ?? [])].filter((i) => i !== w.i).map((i) => C.W[i]);
 
-/* ---------- covers: a printed page for a scan, a set binding for a typed text, by science and kind ---------- */
-const DYE = [[["#0d5945", "#e6c15c"], ["#124a5c", "#f0d79a"]], [["#1d3d78", "#9fc2f2"], ["#27306b", "#f2b65d"]], [["#4c2a63", "#dcaeea"], ["#5f2136", "#f3bda2"]], [["#b4271f", "#ffcfae"], ["#8a1b45", "#f9b6bf"], ["#c5480f", "#ffe09c"]], [["#f0b21b", "#7a3a00"], ["#e9752b", "#4e1500"]], [["#0c6c7c", "#b4ecf2"], ["#0f5560", "#ffcd70"]], [["#6a4120", "#f0cb94"], ["#403a2b", "#dcc37f"]], [["#36414f", "#c5d5e8"], ["#54333a", "#eec1b4"]], [["#1b6a3c", "#c5f0a7"], ["#23584f", "#f2d06b"]], [["#4a4f57", "#d5d9df"]]];
-const seed = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-const star = (x, y, r, n, k) => { let p = ""; for (let i = 0; i < n * 2; i++) { const a = (i * Math.PI) / n, q = i % 2 ? r * k : r; p += (i ? "L" : "M") + (x + Math.sin(a) * q).toFixed(1) + " " + (y - Math.cos(a) * q).toFixed(1); } return p + "Z"; };
-const MOTIF = [
-  [60, 60, (c) => `<path fill="${c}" d="${star(30, 30, 27, 8, 0.765)}"/><path fill="${c}" d="${star(0, 0, 11, 4, 0.5)}${star(60, 0, 11, 4, 0.5)}${star(0, 60, 11, 4, 0.5)}${star(60, 60, 11, 4, 0.5)}"/>`],
-  [56, 96.99, (c) => `<path fill="${c}" d="${star(28, 24.25, 25, 6, 0.577)}${star(0, 72.75, 25, 6, 0.577)}${star(56, 72.75, 25, 6, 0.577)}"/>`],
-  [56, 56, (c) => `<g fill="none" stroke="${c}" stroke-width="7"><circle cx="0" cy="56" r="14"/><circle cx="0" cy="56" r="32"/><circle cx="0" cy="56" r="50"/><circle cx="56" cy="56" r="14"/><circle cx="56" cy="56" r="32"/><circle cx="56" cy="56" r="50"/></g>`],
-  [48, 64, (c) => `<path fill="${c}" d="M24 4C34 14 42 22 42 36v24H30V40c0-6-2-10-6-14-4 4-6 8-6 14v20H6V36C6 22 14 14 24 4Z"/>`],
-  [50, 50, (c) => `<path fill="${c}" d="M25 0 50 25 25 50 0 25Z"/><path fill="${c}" fill-opacity=".45" d="M0 0h13L0 13ZM50 0v13L37 0ZM0 50V37l13 13ZM50 50H37l13-13Z"/>`],
-  [72, 72, (c) => `<path fill="none" stroke="${c}" stroke-width="5" d="${star(36, 36, 33, 8, 0.765)}${star(36, 36, 17, 8, 0.765)}M36 0v8M36 72v-8M0 36h8M72 36h-8"/>`],
-];
-/** The patterns as one style sheet, so a page of fifty covers does not carry fifty drawings: .mo-<pattern>-<colour>. */
-export const motifCss = () => DYE.flatMap((set, h) => set.map(([, l], s) => MOTIF.map(([w, hh, d], m) => `.mo-${h}${s}${m}{--m:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${hh}' width='${w}' height='${hh}'>${d(l)}</svg>`)}")}`).join("\n"))).join("\n");
+/* ---------- covers: the old printed one where there is one, else a drawn one (art.js) ---------- */
 /** Real pictures of title pages kept with the site. */
 const PIC = { "AAlexandrina-224000": "/a/img/mutanabbi-1861.jpg" };
 /** A title set whole on a drawn cover: the largest size at which all its words fit the box, W wide and H high (in hundredths of the cover's width).
@@ -109,16 +98,14 @@ export function setTitle(title, W, H, em, top) {
   return [esc(t.replace(/[\s,;:،؛.…]+$/, "")), (fs || 5.4).toFixed(1)];
 }
 const byName = (s, n = 34) => { const t = String(s); return (t.length <= n ? t : t.slice(0, n + 1).replace(/\s\S*$/, "")).replace(/[\s,;،&]+$/, ""); };
-/** What a scanned book is drawn with, by its hall: patterns, doors, stars and lines alone for the Quran, hadith and fiqh. */
+/** What an Arabic book is drawn with, by its hall: patterns, doors, stars and lines alone for the Quran, hadith and fiqh. */
 const HALL_ART = ["sacred", "sacred", "sacred", "poetry", "stories", "language", "arabs", "society", "science", "press"];
 export function cover(w) {
   const pic = PIC[w.id]; if (pic) return `<span class="ck pic"><img src="${pic}" alt="" loading="lazy" decoding="async"></span>`;
   const au = byName(String(w.author).split("،")[0], 26);
   if (w.cover) return photo("scan-" + w.id, w.cover);
-  if (w.kind === "scan") { const a = art(w.id, HALL_ART[w.hall]), [t, fs] = setTitle(w.title, 81, a.box[1] - 12, 0.52, 16); return `<span class="ck art ar" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b><i>${esc(au)}</i></span></span>`; }
-  const s = seed(w.title + w.author), h = w.hall < 0 ? 9 : w.hall, n = s % DYE[h].length, [c, l] = DYE[h][n], m = w.kind === "diwan" ? 5 : w.kind === "dictionary" ? 4 : w.kind === "hadith" ? 3 : s % 5;
-  const [t, fs] = w.kind === "dictionary" ? setTitle(w.title, 54, 100, 0.56, 14.5) : setTitle(w.title, 78, w.kind === "diwan" ? 42 : 56, w.kind === "diwan" ? 0.46 : 0.56, 14.5);
-  return `<span class="ck bk k-${w.kind} mo-${h}${n}${m}" style="--fs:${fs}cqw;--c:${c}${h === 4 ? ";--t:" + l : ""};--ms:${[34, 30, 34, 26, 26, 46][m]}cqw" aria-hidden="true"><span class="ck-m"></span><b>${t}</b><i>${esc(au)}</i></span>`;
+  const a = art(w.id, HALL_ART[w.hall] ?? "language"), [t, fs] = setTitle(w.title, 81, a.box[1] - 12, 0.52, 16);
+  return `<span class="ck art ar" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b><i>${esc(au)}</i></span></span>`;
 }
 /** A picture of the book's own cover or title page, whole, standing on the shelf. */
 const photo = (id, [w, h]) => `<span class="ck-b" style="--r:${(w / h).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(encodeURIComponent(id))}/cover.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span></span>`;

@@ -98,3 +98,7 @@ test("morph: a past verb with its subject", () => {
   assert.equal(one.verdict, "ACCEPTED");
   assert.equal(by("morph", (one as any).output, (two as any).output).level, "confirmed");
 });
+test("«امرىء»: the ya under a hamza is not a long vowel", () => {
+  const line = { n: 2, sadr: "وكل امرىء والله بالناس عالم", ajuz: "له عادة قامت عليها شمائله" };
+  assert.equal(checkMeterSubmission({ id: "m", lines: [line] } as any, { task: "m", meter: "tawil", lines: [{ n: 2, sadr: "وَكُلُّ ٱمْرِىءٍ وَٱللَّٰهُ بِٱلنَّاسِ عَالِمٌ", ajuz: "لَهُۥ عَادَةٌ قَامَتْ عَلَيْهَا شَمَائِلُهْ" }] }).verdict, "ACCEPTED");
+});

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نموذج ضاد</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#d9d4c8;font:500 15px/1.4 system-ui,sans-serif;color:#1c1813}
+.bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1c1813;color:#f6f0e2}
+.bar select,.bar button{height:44px;border:1px solid #5b5347;border-radius:8px;background:#2b2620;color:inherit;font:inherit;padding:0 12px;cursor:pointer}
+.bar select{flex:1;min-width:0;max-width:340px}
+.bar .sp{flex:1}
+.bar .g{display:flex;gap:4px}
+.bar button[aria-pressed="true"]{background:#f6f0e2;color:#1c1813}
+.bar :focus-visible{outline:2px solid #ffd21f;outline-offset:2px}
+.stage{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{border:0;width:100%;height:100%;background:#f6efdd}
+.phone iframe{width:390px;max-width:100%;height:min(844px,100%);margin:auto;border-radius:18px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5)}
+.say{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:fit-content;max-width:90%;padding:10px 18px;border-radius:999px;background:#1c1813;color:#f6f0e2;opacity:0;pointer-events:none;transition:opacity .2s}.say.on{opacity:1}
+@media(max-width:820px){.bar .w,.bar #back,.bar .sp{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="back">السابق</button><select id="pick" aria-label="الصفحة">%%MENU%%</select><button type="button" id="next">التالي</button><span class="sp"></span>
+<span class="g w" role="group" aria-label="العرض"><button type="button" data-w="" aria-pressed="true">حاسوب</button><button type="button" data-w="phone" aria-pressed="false">جوال</button></span>
+<span class="g" role="group" aria-label="المظهر"><button type="button" data-t="paper" aria-pressed="true">ورق</button><button type="button" data-t="night" aria-pressed="false">ليل</button></span></div>
+<div class="stage" id="stage"></div><div class="say" id="say" role="status"></div>
+<script type="text/plain" id="pack">%%PACK%%</script>
+<script>
+(async () => {
+  "use strict";
+  const $ = (i) => document.getElementById(i), raw = Uint8Array.from(atob($("pack").textContent), (c) => c.charCodeAt(0));
+  const P = JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  const pick = $("pick"), stage = $("stage"), L = [...pick.options].map((o) => o.value); let tone = "paper", now = "/", t = 0;
+  const full = (h) => h.replace(/%%PIC:([^%]+)%%/g, (m, u) => P.pics[u]);
+  const tell = (s) => { $("say").textContent = s; $("say").classList.add("on"); clearTimeout(t); t = setTimeout(() => $("say").classList.remove("on"), 2600); };
+  const same = (a) => { const u = new URL(a, "https://dhadproject.org"); u.hash = ""; const k = u.pathname + u.search; return L.find((x) => { const y = new URL(x, "https://dhadproject.org"); return y.pathname + y.search === k; }); };
+  // before the page's own script: sheets come from the pack, links stay inside the prototype
+  const before = function () {
+    const up = window.parent.__proto;
+    window.fetch = (u) => { const h = up.frag(String(u)); return h ? Promise.resolve(new Response(h, { status: 200 })) : Promise.reject(new TypeError("not in the prototype")); };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.("a[href]"); if (!a) return; const h = a.getAttribute("href");
+      if (h[0] === "#") { const x = document.getElementById(decodeURIComponent(h.slice(1))); if (!a.matches("[data-menu],[data-jump]")) { e.preventDefault(); x?.scrollIntoView({ behavior: "smooth" }); } return; }
+      if (a.matches("[data-search]")) return;
+      if (a.matches("[data-sheet]") && up.has(h)) { a.href = "https://dhadproject.org" + h; return; } // the site's script opens it as a sheet
+      e.preventDefault(); e.stopImmediatePropagation(); up.go(h);
+    }, true);
+    document.addEventListener("submit", (e) => { e.preventDefault(); e.stopImmediatePropagation(); const f = e.target, q = new URLSearchParams(new FormData(f)); up.go((f.getAttribute("action") || "/") + "?" + q); }, true);
+  };
+  const key = (h) => { const u = new URL(h, "https://dhadproject.org"); u.hash = ""; u.searchParams.set("frag", "1"); return u.pathname + u.search; };
+  window.__proto = { frag: (u) => (P.frags[u] ? full(P.frags[u]) : ""), has: (h) => !!P.frags[key(h)], go: (h) => { const x = same(h); x ? go(x) : tell("هذه الصفحة ليست في النموذج"); } };
+  const safe = (s) => s.replace(/<\/script/g, "<\\/script");
+  function go(u) {
+    now = u; pick.value = u; try { localStorage.setItem("dhad-tone", tone); } catch { /* a viewer without storage */ } const f = document.createElement("iframe"); f.title = "الصفحة";
+    const tag = "<scr" + "ipt>", end = "</scr" + "ipt>";
+    f.srcdoc = full(P.pages[u]).replace('data-tone="paper"', `data-tone="${tone}"`).replace(/<script>try\{[\s\S]*?<\/script>/, "").replace("%%CSS%%", () => `<style>${P.css}</style>${tag}(${before})()${end}`).replace("%%JS%%", () => tag + safe(P.js) + `\ndocument.documentElement.dataset.tone = "${tone}";` + end);
+    stage.replaceChildren(f);
+  }
+  pick.onchange = () => go(pick.value); $("next").onclick = () => go(L[(L.indexOf(now) + 1) % L.length]); $("back").onclick = () => go(L[(L.indexOf(now) + L.length - 1) % L.length]);
+  const press = (b) => [...b.parentNode.children].forEach((x) => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("[data-w]").forEach((b) => (b.onclick = () => { stage.className = "stage " + b.dataset.w; press(b); go(now); }));
+  document.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { tone = b.dataset.t; press(b); go(now); }));
+  go("/");
+})();
+</script>
+</body>
+</html>

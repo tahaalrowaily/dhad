@@ -5,6 +5,7 @@ import { badge, dot } from "../kit.js";
 import { often } from "../data.js";
 import { totals } from "../people.js";
 import { href } from "../works.js";
+import { never, sign, trustDots } from "../signs.js";
 
 const L = (f) => "/a/logos/" + f;
 /* [name, address, logo, logo for the dark tone, what it gives] */
@@ -39,7 +40,7 @@ export function about() {
   const dev = [["الشيفرة والبيانات", GH], ["ما أُنجز وما يأتي", GH + "/blob/main/ROADMAP.md"], ["النقاش والأسئلة", GH + "/discussions"], ["كيف تُتخذ القرارات", GH + "/blob/main/GOVERNANCE.md"], ["مدونة السلوك", GH + "/blob/main/CODE_OF_CONDUCT.md"], ["الإبلاغ عن ثغرة", GH + "/blob/main/SECURITY.md"]];
   return { view: "about", path: "/about", title: "عن المشروع", desc: OPEN + ": من يعمل فيه، وما لا نفعله، وكيف تتواصل معنا.", ttl: 3600, body: wrap("about", `<header><h1>${OPEN}</h1><p>نصوص العربية الكبرى موجودة رقمياً، لكن أكثرها بلا تشكيل يوثق به، ولا مصدر لكل اقتباس. وملايين الصفحات صورٌ لا يصل إليها البحث. والذكاء الاصطناعي يستطيع أن يساعد في هذا العمل الكبير، لكنه يخطئ. فبُني ضاد على قاعدة واحدة: لا يُفتح نص إلا بعد التحقق منه.</p></header>
 <div class="p-2"><section class="sec"><h2>من يعمل فيه؟</h2><p class="tx">يديره متطوّع واحد، ويعمل فيه كل من أعار مهمةً لذكائه الاصطناعي. وكلما كبر المجتمع دُعي المساهمون الدائمون ليشرفوا على أقسامه.</p>${more("/people", "المساهمون")}</section>
-<section class="sec"><h2>ما لا نفعله</h2><dl class="nv">${NEVER.map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></section></div>
+<section class="sec"><h2>ما لا نفعله</h2><dl class="nv">${NEVER.map((x, i) => `<div class="mv">${never(i)}<dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></section></div>
 <section class="sec"><h2>للمطوّرين</h2><div class="lks">${dev.map((x) => link(x[1], x[0])).join("")}</div></section>
 <section class="sec" id="contact"><h2>تواصل معنا</h2><p class="tx">للأسئلة والاقتراحات والشراكات. وللخطأ في نص، البلاغ من صفحته أسرع.</p><a class="ml" href="mailto:hello@dhadproject.org" dir="ltr">hello@dhadproject.org</a></section>`) };
 }
@@ -58,7 +59,7 @@ async function diffs(env) {
 export async function trust({ env }) {
   const t = await totals(env), d = await diffs(env), w = (A, odd) => A.map((x, i) => `<td class="${i < odd ? "odd" : ""}">${x}</td>`).join("");
   return { view: "trust", path: "/trust", title: "كيف نتحقق؟", desc: "كيف يُتحقق من كل نص في ضاد: يقرؤه ذكاءان مستقلان، ويفحصه برنامج قواعده منشورة، وما اختلفا فيه يحسمه ثالث.", ttl: 600, body: wrap("trust", `<header><h1>كيف نعرف أن النص صحيح؟</h1><p>لا نكتفي برأي واحد: يقرؤه ذكاءان، كلٌّ وحده، ويفحصه برنامج قواعده منشورة. وكلما اتفق ذكاء آخر، زادت الثقة.</p></header>
-<ol class="stp"><li>${badge(0)}<p>النص صورة، أو مكتوب بلا تشكيل ولا مصدر.</p></li><li>${badge(1)}<p>أنجزه ذكاء متطوّع، ومرّ بالفحص الآلي.</p></li><li>${badge(2, "موثوق")}<p>اتفق عليه ذكاءان، ويُعرض باسمي صاحبيهما ومع مصادره.</p></li></ol>
+<ol class="stp mv"><li>${trustDots(0)}${badge(0)}<p>النص صورة، أو مكتوب بلا تشكيل ولا مصدر.</p></li><li>${trustDots(1)}${badge(1)}<p>أنجزه ذكاء متطوّع، ومرّ بالفحص الآلي.</p></li><li>${trustDots(2)}${badge(2, "موثوق")}<p>اتفق عليه ذكاءان، ويُعرض باسمي صاحبيهما ومع مصادره.</p></li></ol>
 <section class="sec vr"><div><h2>وإذا اختلفت الطبعات؟</h2><p class="tx">نعرض الاختلاف في موضعه، ولا نخفيه. هذا أشهر بيت للمتنبي، وقد طُبع سنة ١٨٦١ هكذا:</p></div><div>${lineCut(28.9, "البيت في طبعة ١٨٦١: فالخيل والليل والبيداء تعرفني، والحرب والضرب والقرطاس والقلم", SCAN2, [0.19, 0.62], [0.5, 0.3], [0.195, 0.3])}<table class="col vr-t"><tbody><tr><th scope="row">طبعة ١٨٦١</th>${w(["والحرب", "والضرب", "والقرطاس", "والقلم"], 2)}</tr><tr><th scope="row">نص الديوان عندنا</th>${w(["والسيف", "والرمح", "والقرطاس", "والقلم"], 2)}</tr></tbody></table></div></section>
 <section class="sec" id="rules"><h2>ما يفحصه البرنامج</h2><div class="rls">${RULES.map((r) => `<details><summary>${r[0]}<i></i></summary><p>${r[1]}</p></details>`).join("")}</div></section>
 <div class="p-2">${t.ok ? `<section class="sec"><h2>ما مرّ بالفحص</h2><div class="okn"><p><b>${N(t.ok)}</b>عمل قُبل</p><p><b>${N(t.no)}</b>رُدّ مع السبب</p></div></section>` : ""}${d ? `<section class="sec"><h2>أخطاء محتملة وجدناها في الكتب</h2><div class="dfs">${d}</div>${more("/trust/mistakes", "كل ما وجدناه")}</section>` : ""}</div>`) };
@@ -78,7 +79,7 @@ ${[...by].map(([b, R]) => { const w = C.byId.get("citation/" + b) ?? C.byId.get(
 }
 export async function sources({ env, C, q }) {
   const shelf = (await often(env, "/api/shelf"))?.total ?? 0, all = list(C, shelf), g = GROUP[q.g] ? q.g : "", s = bare(q.q), R = all.filter((x) => (!g || x[0] === g) && (!s || bare(x[1] + " " + x[2]).includes(s))), lim = g || s || q.more ? 999 : 8, ks = Object.keys(GROUP).filter((k) => R.some((x) => x[0] === k));
-  const rows = ks.length ? ks.map((k) => { const G = R.filter((x) => x[0] === k); return `<section class="sg-g"><h2>${GROUP[k]}<i>${N(G.length)}</i></h2>${k === "p" ? pcards(G) : `<ul>${G.slice(0, lim).map((x) => `<li><b>${x[4] ? link(x[4], x[1]) : x[1]}</b><span>${x[2]}</span><u>${x[3]}</u></li>`).join("")}</ul>`}${G.length > lim ? `<a class="more" href="/sources?more=1" data-keep>البقية، ${N(G.length - lim)}${I.go}</a>` : ""}</section>`; }).join("") : none("ليس بين مصادرنا", "جرّب اسماً أقصر.");
+  const rows = ks.length ? ks.map((k) => { const G = R.filter((x) => x[0] === k); return `<section class="sg-g mv"><h2>${{ t: sign("book"), s: sign("scan"), r: sign("dict") }[k] ?? ""}${GROUP[k]}<i>${N(G.length)}</i></h2>${k === "p" ? pcards(G) : `<ul>${G.slice(0, lim).map((x) => `<li><b>${x[4] ? link(x[4], x[1]) : x[1]}</b><span>${x[2]}</span><u>${x[3]}</u></li>`).join("")}</ul>`}${G.length > lim ? `<a class="more" href="/sources?more=1" data-keep>البقية، ${N(G.length - lim)}${I.go}</a>` : ""}</section>`; }).join("") : none("ليس بين مصادرنا", "جرّب اسماً أقصر.");
   return { view: "sources", path: "/sources", robots: q.g || q.q || q.more ? "noindex,follow" : "", title: "الشركاء والمصادر", desc: "شركاء ضاد ومصادره: من أين جاء كل نص وكل صورة كتاب، وترخيص كل مصدر.", ttl: 3600, body: wrap("sources", `<header><h1>الشركاء والمصادر</h1><p>كل نص يُعرض باسم صاحبه، ورابط مصدره في موضعه.</p></header>
 <form class="sf srq" role="search" action="/sources"><button class="sf-g" aria-label="ابحث">${I.find}</button><input type="search" name="q" aria-label="ابحث في المصادر" placeholder="ابحث في ${N(all.length)} مصدراً" value="${esc(q.q ?? "")}"></form>
 <nav class="sts" aria-label="نوع المصدر">${[["", "الكل"], ...Object.entries(GROUP)].map(([v, t]) => `<a href="${url("/sources", { g: v })}" data-keep${g === v ? ' aria-current="page"' : ""}>${t}<i>${N(all.filter((x) => !v || x[0] === v).length)}</i></a>`).join("")}</nav><div id="srcs">${rows}</div>

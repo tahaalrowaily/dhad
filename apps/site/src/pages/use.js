@@ -4,6 +4,7 @@ import { takeBox } from "../parts.js";
 import { api, maybe } from "../data.js";
 import { AZM } from "../famous.js";
 import { siteView } from "./home.js";
+import { sign } from "../signs.js";
 import { refHref } from "./library.js";
 
 const API = [["/api/verify?text=", "من أين جاء هذا البيت أو الحديث؟"], ["/api/poem/{id}", "قصيدة بوزنها ومصادرها"], ["/api/hadith?id=", "حديث برواته ومواضعه"], ["/api/lookup?word=", "كلمة في كل المعاجم"]];
@@ -52,7 +53,7 @@ export async function vowels({ env }) {
   const line = (p, i) => `<li${i < 0 ? ' class="off"' : ""}><i>${i < 0 ? "" : num(i + 1)}</i><div><b>${esc(p.name.replace(/\s*\(baseline\)/, ""))}</b><span>${link(`https://github.com/${p.repo}/tree/${p.commit}${p.dir ? "/" + p.dir : ""}`, `<bdi dir="ltr">${esc(p.repo)}</bdi>`)}</span></div><div class="vp-n">${i < 0 ? `<span>${p.error ? "تعذّر تشغيله" : p.scored_at ? "يدخل الترتيب بعد خمسين شطراً" : "لم يُقَس بعد"}</span>` : `<b>${pct(p.hidden.der)}</b><u style="--w:${p.hidden.der.toFixed(3)}"></u><span>من الحروف أخطأ في حركتها، على ${count(p.hidden_lines, "شطر", "شطرين", "أشطر", "شطراً")}</span>`}</div></li>`;
   return {
     view: "use", path: "/use/vowels", title: "برامج التشكيل، أيها أقل خطأً؟", og: "website", ttl: 3600, trail: [["ضاد", "/"], ["استخدم", "/use"], ["برامج التشكيل"]], desc: "برامج مفتوحة تضع الحركات على الشعر العربي، نقيسها كل أسبوع على أشطر لم ترها، ونرتبها بالأقل خطأً. وكيف تُدخل برنامجك.",
-    body: `<div class="pg-u">${crumbs([["استخدم", "/use"], ["برامج التشكيل"]])}<header><h1>برامج التشكيل</h1><p>برامج مفتوحة تضع الحركات على الشعر. نقيسها كل أسبوع على أشطر لم ترها، والأقل خطأً أولاً.</p></header>
+    body: `<div class="pg-u">${crumbs([["استخدم", "/use"], ["برامج التشكيل"]])}<header class="hs-k mv">${sign("meter")}<h1>برامج التشكيل</h1><p>برامج مفتوحة تضع الحركات على الشعر. نقيسها كل أسبوع على أشطر لم ترها، والأقل خطأً أولاً.</p></header>
 <section><h2>الترتيب</h2>${L.length ? `<ol class="vp">${ranked.map(line).join("")}${rest.map((p) => line(p, -1)).join("")}</ol>` : '<p class="nt">لا برامج مسجّلة الآن.</p>'}${s.updated ? `<p class="nt">آخر قياس: ${day(s.updated)}</p>` : ""}</section>
 <section id="enter"><h2>كيف تُدخل برنامجك</h2><ol class="vs-l"><li><b>اكتبه</b><p>يقرأ من الإدخال القياسي شطراً في كل سطر، ويكتب الأسطر نفسها مشكولة بالترتيب نفسه. لا يغيّر حرفاً ولا يحذف سطراً.</p></li><li><b>ضعه في مستودع عام على GitHub</b><p>يعمل بلغة python أو node، ومكتباته في <bdi dir="ltr">requirements.txt</bdi> أو <bdi dir="ltr">package.json</bdi> بالأسماء والإصدارات.</p></li><li><b>جرّبه على أبيات التدريب</b>${cmd(PRACTICE)}</li><li><b>سجّله</b><p>بمعرّف الإيداع الكامل، لا باسم فرع.</p>${cmd(REGISTER)}</li></ol></section>
 <section><h2>كيف نقيس</h2><ol class="vw"><li><b>ما لم يره</b>الأشطر التي قُبل تشكيلها بعد تسجيله، وما شكّله صاحبه بنفسه لا يُحسب له.</li><li><b>بلا شبكة</b>يعمل معزولاً عن الإنترنت، وله ٣٠ دقيقة و٨ غيغابايت من الذاكرة.</li><li><b>كل حرف</b>نسبة الحروف التي خالفت حركتها المرجع. والشطر الذي تغيّر فيه حرف يُحسب كله خطأ.</li></ol>${link(GH + "/tree/main/data/programs", "النتائج كاملة على GitHub")}</section></div>`,

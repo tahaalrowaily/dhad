@@ -5,6 +5,7 @@ import { errBtn, giveBtn, leftBox, oldWords, readCrumbs, reading, sourceFact, ta
 import { api, often } from "../data.js";
 import { linksOf, printsFor, printsPart, quotes, sheetOr, whyOf, workers } from "../texts.js";
 import { workPage } from "./work.js";
+import { sign } from "../signs.js";
 
 const pad = (n) => String(n).padStart(4, "0"), ONE = ["مثل واحد", "مثلان", "أمثال", "مثلاً"];
 const rows = (L) => `<div class="pvl">${L.map(([h, b, s]) => `<a href="${h}"><b>${esc(b)}</b><span>${esc(s ?? "")}</span>${I.go}</a>`).join("")}</div>`;
@@ -19,7 +20,7 @@ export async function proverbs(c) {
     : d?.items?.length ? `<p class="nt rs-n">${count(d.total, ...ONE)}</p>${rows(d.items.map(toRow))}${pager(d.total, 50, p, (x) => url("/proverbs", { q: s, page: x > 1 ? x : "" }))}` : '<p class="nt rs-n">لا مثل فيه هذه الكلمة.</p>';
   return {
     view: "kind", path: "/proverbs", title: "الأمثال العربية", robots: s ? "noindex,follow" : "", ttl: 3600, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الأمثال"]], desc: `${N(total)} مثل من أمثال العرب كما رواها الميداني والعسكري: متى يُضرب المثل، وقصته، ومعاني كلماته.`,
-    body: `<div class="pg-k">${crumbs([["اقرأ", "/library"], ["الأمثال"]])}<header><h1>الأمثال</h1><p>أمثال العرب بقصصها، كما روتها كتبها.</p></header><form class="fl-r in" action="/proverbs" data-trim><label class="sq"><span class="vh">كلمة من المثل</span><input type="search" name="q" placeholder="كلمة من المثل، مثل: الجار" value="${esc(s)}"></label><button class="btn">ابحث</button></form>${main}</div>`,
+    body: `<div class="pg-k">${crumbs([["اقرأ", "/library"], ["الأمثال"]])}<header class="hs-k mv">${sign("proverb")}<h1>الأمثال</h1><p>أمثال العرب بقصصها، كما روتها كتبها.</p></header><form class="fl-r in" action="/proverbs" data-trim><label class="sq"><span class="vh">كلمة من المثل</span><input type="search" name="q" placeholder="كلمة من المثل، مثل: الجار" value="${esc(s)}"></label><button class="btn">ابحث</button></form>${main}</div>`,
   };
 }
 export async function proverbBook(c, w) {

@@ -6,6 +6,7 @@ import { bq, errBtn, leftBox, oldWords, readCrumbs, reading, sourceFact, takeBox
 import { api, enc, often } from "../data.js";
 import { MARK, arabic, linkQ, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, whyOf, workers } from "../texts.js";
 import { workPage } from "./work.js";
+import { sign } from "../signs.js";
 
 const R4 = ["رواية واحدة", "روايتان", "روايات", "رواية"], PER = 20;
 /** The book's words without the marks of its digital file; the Quran between its brackets. */
@@ -105,7 +106,7 @@ export async function narrators(c) {
   const { env, C, q } = c, s = String(q.q ?? "").trim().slice(0, 80), at = "/narrators", w = C.byId.get("bio/taqrib"), p = Math.max(1, +q.page || 1), d = s ? await api(env, "/api/narrators?q=" + encodeURIComponent(s)) : await often(env, `/api/texts?section=bio&page=${p}`, 6 * 3600e3);
   const L = s ? (d?.narrators ?? []).map((m) => [idMan(m.id), manName(m.name), [TABAQA[m.tabaqa] ? "الطبقة " + TABAQA[m.tabaqa].split("،")[0] : "", deathOf(m) ? `ت ${num(deathOf(m))} هـ` : ""].filter(Boolean).join("، ")]) : (d?.items ?? []).map((m) => [idMan(m.id), m.title, num(Number(m.id.split("/").pop()))]);
   return { view: "kind", path: at, title: "رواة الحديث", robots: s || p > 1 ? "noindex,follow" : "", ttl: 6 * 3600, trail: [["ضاد", "/"], ["الحديث", "/hadith"], ["الرواة"]], desc: `${N(w?.size)} راوياً من رواة الكتب الستة في «تقريب التهذيب» لابن حجر: الاسم والكنية والطبقة والوفاة وما قيل فيه.`,
-    body: `<div class="pg-k">${crumbs([...readCrumbs("hadith"), ["الرواة"]])}<header><h1>رواة الحديث</h1><p>${N(w?.size)} راوياً من «تقريب التهذيب» لابن حجر، كما وصفهم.</p></header><form class="fl-r in" action="${at}" data-trim><label class="sq"><span class="vh">اسم الراوي</span><input type="search" name="q" placeholder="اسم الراوي، مثل: نافع" value="${esc(s)}"></label><button class="btn">ابحث</button></form>${L.length ? `<div class="pls">${L.map(([h, t, x]) => `<a class="pl" href="${h}"><b>${esc(t)}</b><i>${x}</i></a>`).join("")}</div>` : `<p class="nt">لا راوي بهذا الاسم في الكتاب.</p>`}${s ? "" : pager(d?.total ?? 0, 50, p, (x) => url(at, { page: x > 1 ? x : "" }))}</div>` };
+    body: `<div class="pg-k">${crumbs([...readCrumbs("hadith"), ["الرواة"]])}<header class="hs-k mv">${sign("bio")}<h1>رواة الحديث</h1><p>${N(w?.size)} راوياً من «تقريب التهذيب» لابن حجر، كما وصفهم.</p></header><form class="fl-r in" action="${at}" data-trim><label class="sq"><span class="vh">اسم الراوي</span><input type="search" name="q" placeholder="اسم الراوي، مثل: نافع" value="${esc(s)}"></label><button class="btn">ابحث</button></form>${L.length ? `<div class="pls">${L.map(([h, t, x]) => `<a class="pl" href="${h}"><b>${esc(t)}</b><i>${x}</i></a>`).join("")}</div>` : `<p class="nt">لا راوي بهذا الاسم في الكتاب.</p>`}${s ? "" : pager(d?.total ?? 0, 50, p, (x) => url(at, { page: x > 1 ? x : "" }))}</div>` };
 }
 export async function narrator(c, n) {
   const { env, C } = c, w = C.byId.get("bio/taqrib"), d = await api(env, "/api/text/bio/taqrib/" + pad(n)); if (!d?.task?.text) return null;

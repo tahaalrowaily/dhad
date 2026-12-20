@@ -43,7 +43,7 @@ export function doors(C, shelfTotal) {
     dict: [count(n("dictionary"), "معجم", "معجمان", "معاجم", "معجماً"), `<span class="v"><b>صبر</b>الصبر: حبس النفس عن الجزع.</span>`],
     book: [count(n("book"), "كتاب", "كتابان", "كتب", "كتاباً"), `<span class="v">البخلاء، والبيان والتبيين، وعيون الأخبار، والعقد الفريد</span>`],
     proverb: [count(sum("proverbs"), "مثل", "مثلان", "أمثال", "مثلاً"), `<span class="v">إياك أعني واسمعي يا جارة</span>`],
-    scan: [count(n("scan"), "كتاب", "كتابان", "كتب", "كتاباً"), cut(55.2, 0.17, 0.63, 3.9, "سطر من كتاب مصوَّر")],
+    scan: [count(n("scan"), "كتاب", "كتابان", "كتب", "كتاباً"), cut(55.2, 0.17, 0.63, 3.9, "سطر من كتاب قديم")],
     tr: [shelfTotal ? count(shelfTotal, "كتاب", "كتابان", "كتب", "كتاباً") : "", `<span lang="en" dir="ltr">Alice was beginning to get very tired of sitting by her sister on the bank…</span>`],
   };
   return `<div class="drs">${KINDS.map(([k, t, h]) => `<a class="dr-${k}" href="${h}"><span class="dr-t"><b>${t}</b><i>${D[k][0]}</i></span><span class="dr-x">${D[k][1]}</span>${I.go}</a>`).join("")}</div>`;

@@ -247,7 +247,7 @@ Task: a text (a book part, or a poem written as «sadr … ajuz», one line each
   right is judged by agreement: a mark is trusted when three owners give it independently, and the task
   stays open until three owners have worked it. Never copy another owner's marks. dhad check <file>.
 
-SECTION: SCANNED BOOKS (تفريغ المطبوعات المصوّرة)
+SECTION: SCANNED BOOKS (تفريغ الكتب الممسوحة ضوئياً)
       node packages/cli/src/dhad.ts next --section scan
 Task: one page of an Arabic book printed before 1927, scanned on archive.org. Open task.image (an image
 link; you must be able to read images) and type the page as printed:

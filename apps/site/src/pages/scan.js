@@ -7,12 +7,18 @@ import { sheetOr } from "../texts.js";
 import { cells, cutName, workPage } from "./work.js";
 
 const p4 = (n) => String(n).padStart(4, "0"), U = UNIT.scan, root = (id) => "/scans/" + encodeURIComponent(id);
+/** The book at the library that keeps its pictures. */
+export function lenderUrl(id) {
+  const auc = /^auc_(p\w+?coll\d+)_(\d+)$/.exec(id), bsb = /^bsb\d+/.exec(id);
+  return auc ? `https://digitalcollections.aucegypt.edu/digital/collection/${auc[1]}/id/${auc[2]}` : bsb ? "https://www.digitale-sammlungen.de/en/view/" + bsb[0]
+    : /_aco\d+$/.test(id) ? `https://aco.dlib.nyu.edu/book/${id}/1` : "https://archive.org/details/" + encodeURIComponent(id.split("~")[0]);
+}
 /** Which library photographed the book, and where its pictures are. */
 async function lender(env, id) {
   if (/^MS-/.test(id)) { const m = (await keep(env, "/data/manuscripts.json").catch(() => ({})))[id]; return m ? `${link(m.page, esc(m.library))}${m.shelfmark ? `، <bdi dir="ltr">${esc(m.shelfmark)}</bdi>` : ""} <bdi dir="ltr" class="lc">${esc(String(m.license ?? "").replace(/\s*\(.*$/, ""))}</bdi>` : ""; }
   if (/^bonn_/.test(id)) return link("https://digitale-sammlungen.ulb.uni-bonn.de/periodical/titleinfo/" + id.slice(5), "مكتبة جامعة بون");
-  const name = (await keep(env, "/data/scan-sources.json").catch(() => ({})))[id] ?? (/_aco\d+$/.test(id) ? "مكتبة جامعية" : "مكتبة الإسكندرية");
-  return /_aco\d+$/.test(id) ? link(`https://aco.dlib.nyu.edu/book/${id}/1`, esc(name)) : link("https://archive.org/details/" + encodeURIComponent(id.split("~")[0]), esc(name));
+  const name = (await keep(env, "/data/scan-sources.json").catch(() => ({})))[id] ?? (/_aco\d+$/.test(id) ? "مكتبة جامعية" : /^bsb/.test(id) ? "مكتبة ولاية بافاريا في ميونخ" : "مكتبة الإسكندرية");
+  return link(lenderUrl(id), esc(name));
 }
 /** The volume or the issue a scan is, among those of its work: its name, its neighbours, and the choice between them all. */
 let lead = null;
@@ -69,7 +75,7 @@ export async function scanPage(c, id, n) {
   const other = two ? fold("قراءة ثانية لهذه الصفحة", `<div class="sc-t">${linesOf(two).map((l, i) => `<p>${lines[i] === undefined ? esc(l) : differing(lines[i], l)}</p>`).join("")}</div>`, "وما اختلف فيها مميَّز") : "";
   const side = (k) => (k >= lo && k <= hi ? [`${book}/${k}`, "الصفحة " + num(k)] : part?.at(part.i + (k > hi ? 1 : -1)) ?? null);
   return {
-    view: "read", path: at, title: `${w.title}${vol}، الصفحة ${num(n)}${w.printed ? `، طبعة ${num(w.printed)}` : ""}`, robots: t && !t.blank ? "" : "noindex,follow", ttl: s === 2 ? 86400 : 1800, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الكتب المصوّرة", "/scans"], [w.title, book], ["الصفحة " + num(n)]],
+    view: "read", path: at, title: `${w.title}${vol}، الصفحة ${num(n)}${w.printed ? `، طبعة ${num(w.printed)}` : ""}`, robots: t && !t.blank ? "" : "noindex,follow", ttl: s === 2 ? 86400 : 1800, trail: [["ضاد", "/"], ["اقرأ", "/library"], ["الكتب الممسوحة ضوئياً", "/scans"], [w.title, book], ["الصفحة " + num(n)]],
     desc: lines.length ? `${cite}: ${lines.join(" ").slice(0, 260)}` : `${cite}: صورة الصفحة من الطبعة القديمة.`,
     body: reading({
       type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", part ? part.full : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,

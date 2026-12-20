@@ -18,14 +18,15 @@ export async function api(env, path) {
     await wait(250 * (i + 1));
   }
 }
-/** The same, but a page can do without it: numbers beside a text, never the text itself. */
-export const maybe = (env, path) => api(env, path).catch(() => null);
+/** The same, but a page can do without it: numbers beside a text, never the text itself. env.thin: the page lacks something the
+ * API was too busy to give, so it is not kept as if it were whole (app.js). */
+export const maybe = (env, path) => api(env, path).catch(() => { env.thin = true; return null; });
 
 const kept = new Map();
 /** Numbers and lists many pages show, kept for a few minutes; the old answer stands in while the API is busy. */
 export async function often(env, path, ms = 300e3) {
   const k = kept.get(path), now = Date.now(); if (k && now - k.at < ms) return k.d;
-  try { const d = await api(env, path); kept.delete(path); kept.set(path, { at: now, d }); if (kept.size > 60) kept.delete(kept.keys().next().value); return d; } catch (e) { if (k) return k.d; return null; }
+  try { const d = await api(env, path); kept.delete(path); kept.set(path, { at: now, d }); if (kept.size > 60) kept.delete(kept.keys().next().value); return d; } catch (e) { if (k) return k.d; env.thin = true; return null; }
 }
 export const enc = (id) => id.split("/").map(encodeURIComponent).join("/");
 /** Links an agent confirmed between this unit and a passage of another book, of one kind. */

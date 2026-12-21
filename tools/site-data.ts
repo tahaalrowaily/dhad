@@ -1,6 +1,7 @@
 // The lists the site's pages are drawn from, made small from the data files: node tools/site-data.ts
 //   apps/site/public/data/site/works.json   every work of the catalogue, one short row each, with its address
 //   apps/site/public/data/site/extra.json   counts, names and short lists the pages show
+//   apps/site/public/data/site/former.json  an author's former name → the name now used (data/openiti/former-names.json)
 //   data/site-slugs.json                    the address of every work. Only added to: an address once given stays.
 // Run it after tools/catalog.ts. tools/test/site-data.test.ts says when the two no longer match.
 import fs from "node:fs";
@@ -69,6 +70,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const out = path.join(pub, "site"); fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "works.json"), JSON.stringify({ K, G, rows }).replace(/\],\[/g, "],\n["));
   fs.writeFileSync(path.join(out, "extra.json"), JSON.stringify(extra, null, 1));
+  // Read only when a link names an author the catalogue no longer writes that way; a name now used by nobody is left out.
+  const used = new Set(works.map((w) => w.author)), former = JSON.parse(fs.readFileSync(path.join(root, "data/openiti/former-names.json"), "utf8")).names as Record<string, string>;
+  fs.writeFileSync(path.join(out, "former.json"), JSON.stringify(Object.fromEntries(Object.entries(former).filter(([o, n]) => used.has(n) && !used.has(o)))).replace(/","/g, '",\n"'));
   // A printing in several volumes and a paper in many issues are one work (tools/catalog.ts groups them the same way): the
   // scans of each, by the id of the first. { id: [paper (1), bundles of a paper's issues (2) or volumes (0), [[id, pages, year or day, number], …]] }
   const sets = new Map<string, any[]>(), parts: Record<string, any> = {};

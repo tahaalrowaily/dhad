@@ -1,6 +1,6 @@
 // The library: its front, the whole list, search, and the page of each kind.
 import { I, N, bare, count, crumbs, cut, dot, esc, latin, more, none, num, pager, url } from "../kit.js";
-import { COL, KINDS, KIND_AR, KIND_MANY, SORT, authorHref, byLine, cent, centName, colOf, cover, findWorks, authorNamed, first, foreign, href, pick, sizeOf, worksCount } from "../works.js";
+import { COL, KINDS, KIND_AR, KIND_MANY, SORT, authorHref, byLine, cent, centName, colOf, cover, findWorks, authorNamed, first, foreign, href, keep, pick, sizeOf, worksCount } from "../works.js";
 import { trRow } from "./shelf.js";
 import { authorRow, bookLine, bookRow, field, finder } from "../parts.js";
 import { maybe, often } from "../data.js";
@@ -26,7 +26,8 @@ export async function library({ env, C, q }) {
       body: `<div class="pg-l"><header><h1>اقرأ من تراث العربية</h1>${field("ql")}</header>${doors(C, shelf?.total)}<section class="sec"><h2>الكتب العربية بحسب العلم</h2>${hallList(C)}</section><section class="sec"><h2>وبحسب القرن الهجري</h2>${centList(C)}</section><a class="btn" href="/library?all=1">كل الكتب العربية، ${N(C.W.length)}</a></div>` };
   }
   const per = 24, at = Math.max(1, Math.floor(+q.page) || 1);
-  const sel = { q: q.q ?? "", a: authorNamed(C, q.a), k: KIND_AR[q.k] ? q.k : "", h: q.h && (q.h === "other" || C.halls.some((h) => h.id === q.h)) ? q.h : "", c: q.c >= 1 && q.c <= 15 ? String(+q.c) : "", w: ["open", "wait"].includes(q.w) ? q.w : "", s: SORT[q.s] ? q.s : "" };
+  const former = q.a && !C.who.has(q.a) ? await keep(env, "/data/site/former.json").catch(() => ({})) : {};
+  const sel = { q: q.q ?? "", a: authorNamed(C, q.a, former), k: KIND_AR[q.k] ? q.k : "", h: q.h && (q.h === "other" || C.halls.some((h) => h.id === q.h)) ? q.h : "", c: q.c >= 1 && q.c <= 15 ? String(+q.c) : "", w: ["open", "wait"].includes(q.w) ? q.w : "", s: SORT[q.s] ? q.s : "" };
   const { rows, n, st } = pick(C, sel), here = (o) => url("/library", { ...sel, all: Object.values({ ...sel, ...o }).some(Boolean) ? "" : 1, ...o }), p = Math.min(Math.max(1, Math.ceil(rows.length / per)), at);
   const LABEL = { q: (v) => "«" + esc(v) + "»", a: (v) => esc(first(v)), k: (v) => KIND_MANY[v], h: (v) => (v === "other" ? "بلا تصنيف" : C.halls.find((h) => h.id === v).name), c: (v) => centName(+v) }, ASK = { k: "النوع", h: "العلم", c: "القرن" };
   const opts = (f) => Object.entries(n[f]).sort((a, b) => (f === "c" ? a[0] - b[0] : b[1] - a[1])), flt = ["k", "h", "c"].filter((f) => sel[f]), on = ["q", "a", "k", "h", "c"].filter((f) => sel[f]);

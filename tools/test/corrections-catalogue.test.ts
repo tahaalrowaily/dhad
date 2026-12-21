@@ -26,8 +26,18 @@ test("a second pass changes nothing, and a translated book keeps its translator"
 });
 
 test("printed editions and typed books of an author stand together, and a name no longer used leads to them", () => {
+  const former = read(D + "site/former.json");
+  for (const [o, n] of Object.entries(former)) assert.equal(authorNamed(C, o, former), C.who.get(n), o);
+  assert.equal(authorNamed(C, "أبو محمد الحسن بن علي بن محمد القطان المعروف بابن علويه", former), "ابن علويه القطان");
   for (const [old, now] of [["السيوطي", "جلال الدين السيوطي"], ["الجاحظ، عمرو بن بحر", "الجاحظ"], ["الجاحظ", "الجاحظ"]]) {
     assert.equal(authorNamed(C, old), now);
     const kinds = new Set(pick(C, { a: now }).rows.map((w: any) => w.kind)); assert.ok(kinds.has("book") && kinds.has("scan"), now);
   }
+});
+
+test("every typed book has a subject, and no typed author's name runs to a whole lineage", () => {
+  const typed = works.filter((w) => w.kind === "book");
+  assert.deepEqual(typed.filter((w) => !w.genre || w.genre === "other").map((w) => w.id), []);
+  const long = [...new Set(typed.map((w) => w.author).filter((a) => a && !/ترجمة|مجهول|وجماعة/.test(a) && a.split(/\s+/).length > 8))];
+  assert.deepEqual(long, []);
 });

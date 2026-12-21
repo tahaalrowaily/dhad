@@ -99,8 +99,12 @@ export function findWorks(C, q) {
   }
   return { books: books.sort((x, y) => y[1] - x[1]).map((x) => x[0]), authors: [...au.values()].sort((x, y) => y.n - x.n) };
 }
-/** The author an address names. A name the catalogue no longer uses («السيوطي», «الجاحظ، عمرو بن بحر») leads to the author it is a part of. */
-export const authorNamed = (C, a) => (a ? C.who.get(a) ?? findWorks(C, a).authors[0]?.name ?? findWorks(C, String(a).split("،")[0]).authors[0]?.name ?? a : "");
+/** The author an address names. A name the catalogue wrote before (former: site/former.json, «أبو جعفر محمد بن عمرو بن البختري…») leads
+ * to the name now used; a part of a name («السيوطي», «الجاحظ، عمرو بن بحر») to the author it is a part of. */
+export const authorNamed = (C, a, former = {}) => {
+  if (!a) return ""; const now = Object.hasOwn(former, a) ? former[a] : a;
+  return C.who.get(now) ?? findWorks(C, now).authors[0]?.name ?? findWorks(C, String(now).split("،")[0]).authors[0]?.name ?? now;
+};
 export const worksCount = (n) => count(n, "عمل", "عملان", "أعمال", "عملاً").replace(/^عمل$/, "عمل واحد");
 export const authorHref = (a) => url("/library", { a });
 

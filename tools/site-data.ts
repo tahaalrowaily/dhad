@@ -53,6 +53,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const scans = works.filter((w) => w.kind === "scan");
   for (const w of scans) { const l = src[w.id] ?? "مكتبة الإسكندرية"; libs[l] = (libs[l] ?? 0) + 1; }
   const byId = new Map(works.map((w) => [w.id, w]));
+  const scanCovers = JSON.parse(fs.readFileSync(path.join(pub, "../../../../data/scans/covers.json"), "utf8")) as Record<string, [number, number, string]>;
   const extra = {
     halls: halls.map((h) => ({ id: h.id, name: h.name, translated: h.translated })),
     suras: read("suras.json").map((s: any) => [s.name, s.verses]),
@@ -63,8 +64,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     libs: Object.entries(libs).sort((a, b) => b[1] - a[1]),
     // The scanned editions of a typed work that the site holds: [id, year].
     prints: Object.fromEntries(Object.entries(read("sources.json") as Record<string, any>).filter(([k, v]) => v.s?.length && byId.has(k)).map(([k, v]) => [k, v.s.map((x: any) => [x[0], Number(String(x[2]).slice(0, 4)) || 0]).sort((a: any, b: any) => a[1] - b[1])])),
-    // The scanned books whose title page is kept as a picture: its width and height.
-    covers: Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(pub, "../../../../data/scans/covers.json"), "utf8")) as Record<string, any[]>).filter(([k]) => byId.has(k)).map(([k, v]) => [k, [v[0], v[1]]])),
+    // The scanned books whose title page is kept as a picture: its width and height. A typed book whose scanned print
+    // has one (data/scans/print-covers.json, looked over by eye) shows that print's: its width, height and the print.
+    covers: Object.fromEntries([
+      ...Object.entries(scanCovers).filter(([k]) => byId.has(k)).map(([k, v]) => [k, [v[0], v[1]]]),
+      ...Object.entries(JSON.parse(fs.readFileSync(path.join(pub, "../../../../data/scans/print-covers.json"), "utf8")) as Record<string, string>)
+        .filter(([k, s]) => byId.has(k) && byId.has(s) && scanCovers[s]).map(([k, s]) => [k, [scanCovers[s][0], scanCovers[s][1], s]]),
+    ]),
     cites: Object.entries(cites as Record<string, number[]>).filter(([k]) => byId.has(k)).sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1]).slice(0, 12).map(([k, v]) => [k, v[0], v[1]]),
   };
   const out = path.join(pub, "site"); fs.mkdirSync(out, { recursive: true });

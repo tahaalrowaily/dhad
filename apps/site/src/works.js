@@ -130,12 +130,12 @@ const byName = (s, n = 34) => { const t = String(s); return (t.length <= n ? t :
 /** What an Arabic book is drawn with, by its hall: patterns, doors, stars and lines alone for the Quran, hadith and fiqh. */
 const HALL_ART = ["sacred", "sacred", "sacred", "poetry", "stories", "language", "arabs", "society", "science", "press"];
 /** The same cover for the page's link-preview picture (apps/site/lib/card.ts): a photograph's address, or what to draw. */
-export const face = (w) => (PIC[w.id] ? { pic: PIC[w.id] } : w.cover ? { pic: `/pics/scan-${w.id}/cover.jpg` } : { art: [w.id, HALL_ART[w.hall] ?? "language"] });
+export const face = (w) => (PIC[w.id] ? { pic: PIC[w.id] } : w.cover ? { pic: `/pics/scan-${w.cover[2] ?? w.id}/cover.jpg` } : { art: [w.id, HALL_ART[w.hall] ?? "language"] });
 export const trFace = (b) => (b.cover ? { pic: `/pics/${b.id}/cover.jpg` } : { art: [b.id, b.subject, b.title] });
 export function cover(w) {
   const pic = PIC[w.id]; if (pic) return `<span class="ck pic"><img src="${pic}" alt="" loading="lazy" decoding="async"></span>`;
   const au = byName(String(w.author).split("،")[0], 26);
-  if (w.cover) return photo("scan-" + w.id, w.cover);
+  if (w.cover) return photo("scan-" + (w.cover[2] ?? w.id), w.cover);
   const a = art(w.id, HALL_ART[w.hall] ?? "language"), [t, fs] = setTitle(w.title, 81, a.box[1] - 12, 0.52, 16);
   return `<span class="ck art ar" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b><i>${esc(au)}</i></span></span>`;
 }

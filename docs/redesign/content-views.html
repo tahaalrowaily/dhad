@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-tone="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضاد: كيف يظهر كل عمل في كل نوع من النصوص</title>
+<style>
+@font-face{font-family:"Alexandria";font-weight:400 700;font-display:swap;src:url(https://dhadproject.org/a/fonts/alexandria.woff2) format("woff2")}
+@font-face{font-family:"Noto Naskh Arabic";font-weight:400 700;font-display:swap;src:url(https://dhadproject.org/a/fonts/naskh.woff2) format("woff2")}
+@font-face{font-family:"Amiri Quran";font-display:swap;src:url(https://dhadproject.org/a/fonts/amiri-quran.woff2) format("woff2")}
+@font-face{font-family:"Amiri";font-display:swap;src:url(https://dhadproject.org/a/fonts/amiri.woff2) format("woff2")}
+:root{--bg:#f6efdd;--card:#fcf7e9;--soft:#ebe2cb;--line:#dfd4b8;--ink:#221d14;--mute:#5f553d;--mark:#f7cf3a;--bad:#b3261e;
+--raf:#2f5d8a;--nasb:#3d7a4f;--khafd:#9a5b1f;--jazm:#6b4f8a;--fu:Alexandria,sans-serif;--ft:"Noto Naskh Arabic",serif;--rad:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--fu)}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
+.top h1{margin:0 0 6px;font-size:17px;font-weight:600}
+.top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.note{max-width:460px;margin:14px auto 0;padding:0 16px;color:var(--mute);font-size:13px}
+section.ct{max-width:460px;margin:0 auto;padding:22px 16px 34px;border-bottom:1px solid var(--line)}
+section.ct>h2{font-size:24px;font-weight:600;margin:0 0 2px}
+section.ct>p.lead{margin:0 0 16px;color:var(--mute);font-size:14px}
+h3.k{font-size:13px;font-weight:600;color:var(--mute);margin:24px 0 8px;letter-spacing:0}
+/* the phone page mock */
+.ph{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 18px;box-shadow:0 1px 0 var(--line)}
+.crumb{font-size:12px;color:var(--mute)}
+.crumb b{font-weight:400}
+.ord{counter-reset:o}
+.ord>*{position:relative}
+.ord>[data-o]::before{content:attr(data-o);position:absolute;inset-inline-start:-30px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--card);font:600 11px/20px var(--fu);text-align:center}
+.ph.ord{margin-inline-start:24px}
+.text{font:400 23px/2 var(--ft)}
+.text.sm{font-size:19px}
+.lead-in{font:400 15px/1.9 var(--ft);color:var(--mute);margin:10px 0 2px}
+.src{font-size:13px;color:var(--mute);margin:6px 0 0}
+.trust{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dot.y{background:var(--mark);box-shadow:0 0 0 1px #c9a21c}
+.dot.o{border:1.5px solid var(--mute)}
+.dot.r{background:var(--bad)}
+.lens{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.lens span{font-size:12.5px;padding:3px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg)}
+.lens span.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{margin-top:12px}
+.row small{color:var(--mute);font-size:12.5px;display:block;line-height:1.5}
+.row i{font-style:normal;color:var(--mute);font-size:18px;line-height:1}
+.acts{display:flex;gap:8px;margin-top:14px}
+.btn{font-size:13px;padding:7px 14px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--card)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+/* task cards */
+.t{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:13px 14px 15px;margin:10px 0}
+.t>header{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.t>header b{font-size:15px;font-weight:600}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.tag.miss{background:#f3d9d4;color:#8a2219}
+.t>p.f{margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.6}
+/* forms */
+.words{display:flex;flex-wrap:wrap;gap:4px 10px;direction:rtl}
+.w{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.w>span{font:400 22px/1.7 "Amiri Quran","Amiri",serif;padding:0 2px;border-bottom:3px solid transparent}
+.w>small{font-size:10.5px;color:var(--mute);line-height:1.3;text-align:center;max-width:76px}
+.w.raf>span{border-color:var(--raf)}.w.nasb>span{border-color:var(--nasb)}.w.khafd>span{border-color:var(--khafd)}.w.jazm>span{border-color:var(--jazm)}.w.bn>span{border-color:var(--line)}
+.key{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mute);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:4px;vertical-align:middle;background:var(--c)}
+.q{font:400 24px/2.1 "Amiri Quran","Amiri",serif}
+.vm{font:400 18px "Amiri Quran","Amiri",serif;color:var(--mute)}
+.margin{display:grid;grid-template-columns:1fr 128px;gap:12px;align-items:start}
+.mn{font-size:12px;line-height:1.65;color:var(--mute);border-inline-start:2px solid var(--line);padding-inline-start:8px}
+.mn b{display:block;color:var(--ink);font-weight:600;font-size:11.5px}
+.cmp{display:grid;gap:8px}
+.cmp>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.cmp b{font-size:12px;font-weight:600}
+.cmp b em{font-style:normal;color:var(--mute);font-weight:400}
+.cmp p{margin:2px 0 0;font:400 15px/1.8 var(--ft)}
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain li{position:relative;padding:4px 26px 4px 0;font:400 15px/1.6 var(--ft)}
+.chain li::before{content:"";position:absolute;right:6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.chain li::after{content:"";position:absolute;right:11px;top:24px;bottom:-12px;width:2px;background:var(--line)}
+.chain li:last-child::after{display:none}
+.chain li small{display:block;font:400 11.5px/1.4 var(--fu);color:var(--mute)}
+.chain li.p::before{background:var(--ink)}
+.chain .vb{font:400 12px var(--fu);color:var(--mute);padding:0 26px 0 0}
+.said{background:linear-gradient(transparent 62%,#f7cf3a88 62%)}
+.ul{text-decoration:underline dotted var(--mute) 1.5px;text-underline-offset:6px}
+.pop{display:inline-block;margin-top:8px;font-size:12.5px;background:var(--ink);color:var(--card);padding:6px 11px;border-radius:10px;position:relative}
+.pop::before{content:"";position:absolute;top:-6px;right:28px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.rh1{box-shadow:inset 0 -3px 0 #c77d2a}.rh2{box-shadow:inset 0 -3px 0 #2f5d8a}.rh3{box-shadow:inset 0 -3px 0 #3d7a4f}
+.nm-p{background:#2f5d8a1f;border-radius:4px;padding:0 3px}.nm-l{background:#3d7a4f22;border-radius:4px;padding:0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cell{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--bg);font-size:12.5px}
+.cell b{display:block;font-weight:600;font-size:12.5px}
+.cell small{color:var(--mute)}
+.ins{background:#3d7a4f26;text-decoration:none}.del{color:var(--bad);text-decoration:line-through}
+.verse{display:grid;grid-template-columns:1fr;gap:0 18px;font:400 17px/2 var(--ft)}
+.verse>div:nth-child(odd){text-align:start}.verse>div:nth-child(even){text-align:end;margin-bottom:6px}
+.verse>div{white-space:nowrap}
+.scan{display:flex;gap:4px;justify-content:center;font:500 15px/1 var(--fu);letter-spacing:1px;margin:2px 0 0;color:var(--mute)}
+.feet{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.feet>div{text-align:center;border-top:3px solid var(--ink);padding-top:3px;font-size:11.5px;color:var(--mute)}
+.feet>div:nth-child(even){border-color:var(--mute)}
+.fn{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);margin-top:8px;padding-top:6px;line-height:1.7}
+sup.n{font:600 10px var(--fu);color:var(--mute);padding:0 1px}
+.rubric{font:600 12.5px var(--fu);color:var(--mute);display:flex;gap:6px;flex-wrap:wrap}
+.rubric span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.headnote{font:italic 400 15px/1.9 var(--ft);color:var(--mute);border-inline-start:3px solid var(--line);padding-inline-start:10px;margin:8px 0}
+.toc{list-style:none;margin:0;padding:0;font-size:13.5px}
+.toc li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between}
+.toc li.l2{padding-inline-start:16px;color:var(--mute)}
+.toc li.here{font-weight:600}
+.toc li small{color:var(--mute)}
+.cq{border-radius:4px;padding:0 2px}
+.cq.qr{background:#2f5d8a14}.cq.hd{background:#9a5b1f14}
+.ctag{font:500 10.5px var(--fu);color:var(--mute);background:var(--soft);border-radius:5px;padding:0 5px;margin:0 3px;vertical-align:2px;white-space:nowrap}
+.saj{font:400 18px/2.1 var(--ft)}
+.saj div{display:flex;justify-content:space-between}
+.saj b{font-weight:400;color:#9a5b1f}
+.pm{font:600 10.5px var(--fu);color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin:0 2px;vertical-align:3px}
+.card2{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.card2 dt{color:var(--mute)}.card2 dd{margin:0}
+table.pd{width:100%;border-collapse:collapse;font:400 16px/1.7 var(--ft);text-align:center}
+table.pd th{font:500 11.5px var(--fu);color:var(--mute);padding:3px;border-bottom:1px solid var(--line)}
+table.pd td{padding:4px;border-bottom:1px solid var(--line)}
+.senses{margin:0;padding:0 18px 0 0;font:400 16px/1.8 var(--ft)}
+.senses li{margin-bottom:6px}
+.senses li small{display:block;font:400 12px/1.6 var(--fu);color:var(--mute)}
+.tl{position:relative;height:56px;margin:8px 6px 0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
+.tl span{position:absolute;top:16px;transform:translateX(50%);width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.tl span.f{background:var(--mark);border-color:#c9a21c}
+.tl em{position:absolute;top:34px;transform:translateX(50%);font:400 10.5px/1.3 var(--fu);color:var(--mute);font-style:normal;white-space:nowrap}
+.big{font:400 28px/1.7 var(--ft);text-align:center;margin:6px 0}
+.blk{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.blk b{font-size:12px;color:var(--mute);font-weight:600;display:block}
+.blk p{margin:0;font:400 15px/1.8 var(--ft)}
+.page{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.img{background:#efe3c4;border:1px solid #d9c9a0;border-radius:6px;padding:10px 8px;position:relative;min-height:170px}
+.img i{display:block;height:7px;margin:9px 0;border-radius:3px;background:#5a4a2a33}
+.img i.hl{background:#f7cf3a;box-shadow:0 0 0 3px #f7cf3a55}
+.txt p{margin:0;font:400 14px/1.75 var(--ft);padding:1px 4px;border-radius:4px}
+.txt p.hl{background:#f7cf3a66}
+.txt small{font:400 10px var(--fu);color:var(--mute);margin-inline-end:4px}
+.tp{background:#efe3c4;border:1px solid #d9c9a0;border-radius:6px;padding:16px 10px;text-align:center;font:400 14px/1.9 var(--ft);position:relative}
+.tp .pin{font:600 10px var(--fu);background:var(--ink);color:var(--card);border-radius:99px;padding:0 6px;margin-inline-start:4px;vertical-align:2px}
+.par{display:grid;gap:6px}
+.par .en{direction:ltr;text-align:left;font:400 13px/1.6 Georgia,serif;color:var(--mute)}
+.par .ar{font:400 18px/1.9 var(--ft)}
+.gl{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;font-size:13px;align-items:center}
+.gl .en{direction:ltr;font-family:Georgia,serif;color:var(--mute)}
+.sug{border:1px dashed var(--mute);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
+.sug .del,.sug .ins{font:400 15px var(--ft)}
+.tq{display:flex;gap:2px;margin:6px 0 4px}
+.tq span{flex:1;height:8px;border-radius:2px;background:var(--soft)}
+.tq span.on{background:var(--ink)}
+.mx{width:100%;border-collapse:collapse;font-size:12.5px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:start}
+.mx th{color:var(--mute);font-weight:500}
+@media (prefers-color-scheme:dark){}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>كيف يظهر كل عمل في كل نوع من النصوص</h1>
+<nav>
+<a href="#hadith">الحديث</a><a href="#quran">القرآن</a><a href="#poem">الشعر</a><a href="#book">كتب التراث</a><a href="#dict">المعاجم</a><a href="#proverb">الأمثال</a><a href="#narrator">الرواة</a><a href="#scan">الصفحات المصوّرة</a><a href="#tr">الترجمة</a>
+</nav>
+</header>
+<p class="note">النصوص حقيقية من الموقع. أما ما عليها من عمل الذكاء الاصطناعي فأمثلة للشكل فقط. لكل نوع: ترتيب الصفحة أولاً (الأرقام تبيّن ما يراه القارئ أولاً)، ثم كل عمل وكيف تظهر نتيجته.</p>
+
+<!-- ============ HADITH ============ -->
+<section class="ct" id="hadith">
+<h2>الحديث</h2>
+<p class="lead">كلام النبي ﷺ أولاً وبخط كبير، ثم من رواه في سطر واحد. وكل ما سوى ذلك تحته في أقسام مطويّة، لكل قسم سطر يلخّصه.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">الحديث › صحيح البخاري › بدء الوحي</p>
+<p class="lead-in" data-o="٢">عن عمر بن الخطاب رضي الله عنه، قال: سمعت رسول الله ﷺ يقول:</p>
+<p class="text" data-o="٣">«إنما الأعمال بالنيات وإنما لكل امرئ ما نوى فمن كانت هجرته إلى دنيا يصيبها أو إلى امرأة ينكحها فهجرته إلى ما هاجر إليه»</p>
+<p class="src" data-o="٤">صحيح البخاري، الحديث ١ &nbsp; <span class="trust"><i class="dot y"></i>طبعتان تتفقان على نصه</span></p>
+<div class="lens" data-o="٥"><span class="on">النص</span><span>الكلمات</span><span>البلاغة</span><span>الأعلام</span></div>
+<div data-o="٦">
+<div class="row"><div>السند<small>٦ رواة، من الحميدي إلى عمر بن الخطاب</small></div><i>›</i></div>
+<div class="row"><div>شرحه<small>من موسوعة الأحاديث النبوية</small></div><i>›</i></div>
+<div class="row"><div>في الكتب الأخرى<small>سنن أبي داود، وسنن النسائي، و٤ غيرها</small></div><i>›</i></div>
+<div class="row"><div>بين الطبعات<small>تتفق في كل كلمة</small></div><i>›</i></div>
+</div>
+<div class="acts" data-o="٧"><span class="btn">استخدم الحديث</span><span class="btn g">انسخ</span></div>
+</div>
+<p class="note" style="padding:0;margin-top:10px">لماذا: اليوم يفتح الحديث على عنوان «سنن أبي داود، الحديث ١» وثلاثة ألسنة (الحديث، السند، في الكتب)، والسند في لسان منفصل، فلا يعرف القارئ من أين يبدأ. هنا تبدأ الصفحة بالحديث نفسه، والألسنة صارت عدسات على النص نفسه أو أقساماً تحته.</p>
+
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>كلام النبي ﷺ</b></header><p class="f">يُميَّز كلامه ﷺ عن كلام الراوي بخلفية خفيفة، وفي القائمة تظهر الأحاديث التي فيها كلامه بعلامة.</p>
+<p class="text sm">قال عمر: سمعت رسول الله ﷺ يقول: <span class="said">إنما الأعمال بالنيات</span>…</p></article>
+
+<article class="t"><header><b>رواة السند</b></header><p class="f">سلسلة من أعلى إلى أسفل، كل راوٍ نقطة فيها طبقته ووفاته، ويفتح بالضغط صفحته. وإن جاء الحديث بسندين انقسمت السلسلة.</p>
+<ul class="chain">
+<li class="p">رسول الله ﷺ</li>
+<li>عمر بن الخطاب<small>صحابي، ت ٢٣ هـ</small></li>
+<li>علقمة بن وقاص الليثي<small>الطبقة الثانية</small></li>
+<li>محمد بن إبراهيم التيمي<small>الطبقة الرابعة</small></li>
+<li>يحيى بن سعيد الأنصاري<small>الطبقة الخامسة</small></li>
+<li>سفيان<small>الطبقة الثامنة</small></li>
+<li>الحميدي عبد الله بن الزبير<small>الطبقة العاشرة</small></li>
+<li class="p">البخاري</li>
+</ul></article>
+
+<article class="t"><header><b>شرح الكلمات الصعبة</b></header><p class="f">خط منقّط تحت الكلمة، وبالضغط يظهر معناها في مكانها. وفي عدسة «الكلمات» تصير كلها قائمة تحت الحديث.</p>
+<p class="text sm">فمن كانت <span class="ul">هجرته</span> إلى دنيا يصيبها</p>
+<span class="pop">هجرته: انتقاله من بلد إلى بلد</span></article>
+
+<article class="t"><header><b>البلاغة</b></header><p class="f">خط ملوّن تحت العبارة، لكل نوع لون، والمفتاح تحت النص يشغّل كل نوع أو يطفئه.</p>
+<p class="text sm"><span class="rh1">إنما الأعمال بالنيات</span> وإنما لكل امرئ ما نوى فمن كانت هجرته إلى دنيا يصيبها أو إلى امرأة ينكحها <span class="rh2">فهجرته إلى ما هاجر إليه</span></p>
+<div class="key"><span style="--c:#c77d2a">قصر</span><span style="--c:#2f5d8a">إبهام للتحقير</span></div></article>
+
+<article class="t"><header><b>الأعلام</b></header><p class="f">الأسماء ملوّنة بخفة: الأشخاص بلون والأماكن بلون. وتحت الحديث قائمة بهم، كل اسم يفتح صفحته.</p>
+<p class="lead-in" style="margin:0">عن <span class="nm-p">عمر بن الخطاب</span> رضي الله عنه، <span class="nm-p">على المنبر</span>…</p>
+<div class="chips" style="margin-top:6px"><span>عمر بن الخطاب: صحابي</span></div></article>
+
+<article class="t"><header><b>جذور الكلمات</b></header><p class="f">في عدسة «الكلمات» يظهر الجذر صغيراً تحت كل كلمة، ويفتح الجذر معناه في المعاجم.</p>
+<div class="words"><div class="w bn"><span>الأعمال</span><small>ع م ل</small></div><div class="w bn"><span>بالنيات</span><small>ن و ي</small></div><div class="w bn"><span>امرئ</span><small>م ر أ</small></div><div class="w bn"><span>هجرته</span><small>هـ ج ر</small></div></div></article>
+
+<article class="t"><header><b>الشرح</b></header><p class="f">كل جملة من الشرح معلّقة بالعبارة التي تشرحها: تضغط العبارة فيظهر شرحها تحتها، ومصدره في آخره.</p>
+<p class="text sm"><span class="ul">إنما الأعمال بالنيات</span></p>
+<div class="mn" style="font-size:13px">كل عمل يُعتبر بنية صاحبه، فإن كانت لله كان له، وإلا فلا.<b style="margin-top:4px">موسوعة الأحاديث النبوية</b></div></article>
+
+<article class="t"><header><b>غريب الحديث</b></header><p class="f">ما قاله أصحاب كتب الغريب عن كلمة من الحديث، حاشيةً بجانب السطر الذي فيه الكلمة، باسم الكتاب ومؤلفه.</p>
+<div class="margin"><p class="text sm" style="margin:0">إلى دنيا <span class="ul">يصيبها</span></p><div class="mn"><b>النهاية، ابن الأثير</b>أي يحصّلها. (مثال للشكل)</div></div></article>
+
+<article class="t"><header><b>مواضع الحديث في الكتب</b></header><p class="f">شبكة صغيرة: كل كتاب خانة فيها رقم الحديث فيه، والخانة الملوّنة هي الأقرب لفظاً.</p>
+<div class="grid2"><div class="cell"><b>صحيح البخاري</b>١، ٥٤، ٢٥٢٩ <small>و٤ غيرها</small></div><div class="cell"><b>صحيح مسلم</b>١٩٠٧</div><div class="cell" style="border-color:#c9a21c"><b>سنن أبي داود</b>٢٢٠١ <small>الأقرب لفظاً</small></div><div class="cell"><b>سنن النسائي</b>٧٥</div></div></article>
+
+<article class="t"><header><b>بين الطبعات</b></header><p class="f">الكلمة المختلفة تُبيَّن في مكانها: ما زادته طبعة بلون، وما نقصته مشطوب، واسم الطبعة عند الضغط.</p>
+<p class="text sm">أو إلى امرأة <span class="del">ينكحها</span> <span class="ins">يتزوجها</span></p>
+<p class="src">في طبعة أخرى (مثال للشكل)</p></article>
+</section>
+
+<!-- ============ QURAN ============ -->
+<section class="ct" id="quran">
+<h2>القرآن الكريم</h2>
+<p class="lead">نص المصحف وحده أولاً كما هو. كل ما عُمل عليه عدسة تُشغَّل، أو قسم تحت الآية حين تضغطها. ولا يُكتب شيء فوق النص.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">القرآن الكريم › سورة الإخلاص، ٤ آيات، مكية</p>
+<p class="q" data-o="٢">اللَّهُ الصَّمَدُ <span class="vm">﴿٢﴾</span> لَمْ يَلِدْ وَلَمْ يُولَدْ <span class="vm">﴿٣﴾</span> وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ <span class="vm">﴿٤﴾</span></p>
+<div class="lens" data-o="٣"><span class="on">النص</span><span>الإعراب</span><span>التفسير</span></div>
+<div data-o="٤">
+<div class="row"><div>الآية ٢ حين تضغطها<small>تفسيرها، وإعرابها، وما في كتب الإعراب عنها</small></div><i>›</i></div>
+</div>
+</div>
+
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>الإعراب</b></header><p class="f">إعراب كل كلمة تحتها مباشرة، وخط ملوّن تحتها يبيّن حالتها: رفع أو نصب أو خفض أو جزم. وإعرابها كاملاً عند الضغط.</p>
+<div class="words">
+<div class="w jazm"><span>يَكُن</span><small>فعل ناقص</small></div><div class="w bn"><span>لَّهُ</span><small>جار ومجرور</small></div><div class="w nasb"><span>كُفُوًا</span><small>خبر كان</small></div><div class="w raf"><span>أَحَدٌ</span><small>اسم كان</small></div>
+</div>
+<div class="key"><span style="--c:var(--raf)">رفع</span><span style="--c:var(--nasb)">نصب</span><span style="--c:var(--khafd)">خفض</span><span style="--c:var(--jazm)">جزم</span></div>
+<span class="pop">كُفُوًا: خبر كان، منصوب بالفتحة</span></article>
+
+<article class="t"><header><b>التفسير</b></header><p class="f">حاشية بجانب الآية على الشاشة الكبيرة، وتحتها على الهاتف. وإن كان للآية أكثر من تفسير فاختيار التفسير في رأس الحاشية.</p>
+<div class="margin"><p class="q" style="margin:0;font-size:21px">لَمْ يَلِدْ وَلَمْ يُولَدْ <span class="vm">﴿٣﴾</span></p><div class="mn"><b>المختصر ▾</b>الذي لم يلد أحدًا، ولم يلده أحد، فلا ولد له - سبحانه - ولا والد.</div></div></article>
+
+<article class="t"><header><b>كتب الإعراب في الآية</b></header><p class="f">ما قاله كل كتاب من كتب الإعراب عن الآية، بطاقات متتالية، اسم الكتاب ووفاة مؤلفه في رأسها، ليقارن القارئ بينها.</p>
+<div class="cmp"><div><b>إعراب القرآن <em>النحاس، ت ٣٣٨ هـ</em></b><p>(نصه كما في الكتاب)</p></div><div><b>التبيان <em>العكبري، ت ٦١٦ هـ</em></b><p>(نصه كما في الكتاب)</p></div></div></article>
+</section>
+
+<!-- ============ POEM ============ -->
+<section class="ct" id="poem">
+<h2>الشعر</h2>
+<p class="lead">القصيدة كما تُطبع في الدواوين: البيت شطران متقابلان. وما يخص القصيدة كلها (الغرض والمناسبة والبحر) في رأسها، وما يخص البيت تحته.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">الشعر › ديوان المتنبي › القصيدة ١٢٣</p>
+<div class="rubric" data-o="٢"><span>البحر الطويل</span><span>قافية الميم</span><span>مدح</span><span>١٠ أبيات</span></div>
+<p class="headnote" data-o="٣">قالها في سيف الدولة بعد أن بنى قلعة الحدث. (مثال للشكل)</p>
+<div class="verse" data-o="٤"><div>عَلَى قَدْرِ أَهْلِ الْعَزْمِ تَأْتِي الْعَزَائِمُ</div><div>وَتَأْتِي عَلَى قَدْرِ الْكِرَامِ الْمَكَارِمُ</div><div>وَتَعْظُمُ فِي عَيْنِ الصَّغِيرِ صِغَارُهَا</div><div>وَتَصْغُرُ فِي عَيْنِ الْعَظِيمِ الْعَظَائِمُ</div></div>
+<div class="lens" data-o="٥"><span class="on">النص</span><span>الوزن</span><span>الكلمات</span><span>البلاغة</span><span>الأعلام</span></div>
+<div data-o="٦"><div class="row"><div>البيت حين تضغطه<small>شرح كلماته، ومن استشهد به، وما بين الطبعات</small></div><i>›</i></div></div>
+</div>
+
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>ضبط الأبيات</b></header><p class="f">الشكل على الحروف نفسها. وزر «أأ» يخفي الشكل لمن يريد القراءة بلا حركات. والحرف الذي لم يتفق عليه اثنان بعدُ يظهر شكله باهتاً.</p>
+<div class="verse"><div>وَتَعْظُمُ فِي عَيْنِ الصَّغِيرِ صِغَارُهَا</div><div>وتصغر في عين العظيم العظائم</div></div>
+<p class="src">الشطر الثاني والشكل مخفيّ</p></article>
+
+<article class="t"><header><b>الوزن</b></header><p class="f">تحت كل شطر تفعيلاته، كل تفعيلة تحت كلماتها، وعلامات المقاطع الطويلة والقصيرة. واسم البحر في رأس القصيدة مرة واحدة.</p>
+<div class="verse" style="grid-template-columns:1fr"><div>عَلَى قَدْرِ أَهْلِ الْعَزْمِ تَأْتِي الْعَزَائِمُ</div></div>
+<div class="feet"><div>فعولن</div><div>مفاعيلن</div><div>فعولن</div><div>مفاعلن</div></div>
+<p class="scan">ب – – ب – – – ب – – ب – ب –</p></article>
+
+<article class="t"><header><b>الغرض</b></header><p class="f">كلمة واحدة في رأس القصيدة مع البحر والقافية، وتفتح قائمة القصائد التي لها الغرض نفسه.</p>
+<div class="rubric"><span>البحر الطويل</span><span>قافية الميم</span><span style="background:var(--ink);color:var(--card);border-color:var(--ink)">مدح</span></div></article>
+
+<article class="t"><header><b>المناسبة</b></header><p class="f">سطر قبل القصيدة بخط مائل، كما تفعل الدواوين المطبوعة: «وقال يمدحه…».</p>
+<p class="headnote">قالها في سيف الدولة بعد أن بنى قلعة الحدث. (مثال للشكل)</p></article>
+
+<article class="t"><header><b>شرح الكلمات</b></header><p class="f">رقم صغير فوق الكلمة، وشرحها في حاشية تحت البيت نفسه، كما في الدواوين المحقَّقة.</p>
+<div class="verse"><div>يُكَلِّفُ سَيْفُ الدَّوْلَةِ الْجَيْشَ هَمَّهُۥ</div><div>وَقَدْ عَجَزَتْ عَنْهُ الْجُيُوشُ الْخَضَارِمُ<sup class="n">١</sup></div></div>
+<div class="fn">١ الخضارم: الكثيرة العظيمة. (مثال للشكل)</div></article>
+
+<article class="t"><header><b>البلاغة</b></header><p class="f">العبارتان المتقابلتان بلون واحد تحتهما، فيرى القارئ الطباق أو الجناس بعينه، واسم النوع عند الضغط.</p>
+<div class="verse"><div>وَ<span class="rh2">تَعْظُمُ</span> فِي عَيْنِ <span class="rh3">الصَّغِيرِ</span> صِغَارُهَا</div><div>وَ<span class="rh2">تَصْغُرُ</span> فِي عَيْنِ <span class="rh3">الْعَظِيمِ</span> الْعَظَائِمُ</div></div>
+<div class="key"><span style="--c:#2f5d8a">طباق: تعظم، تصغر</span><span style="--c:#3d7a4f">طباق: الصغير، العظيم</span></div></article>
+
+<article class="t"><header><b>الأعلام</b></header><p class="f">الاسم ملوّن بخفة في البيت، وتحت القصيدة: من ذُكر فيها من الناس والأماكن.</p>
+<div class="verse"><div>يُكَلِّفُ <span class="nm-p">سَيْفُ الدَّوْلَةِ</span> الْجَيْشَ هَمَّهُۥ</div><div>هَلِ <span class="nm-l">الْحَدَثُ</span> الْحَمْرَاءُ تَعْرِفُ لَوْنَهَا</div></div>
+<div class="chips" style="margin-top:6px"><span>سيف الدولة: شخص</span><span>الحدث: مكان</span></div></article>
+
+<article class="t"><header><b>جذور الكلمات</b></header><p class="f">في عدسة «الكلمات»: الجذر صغيراً تحت الكلمة، يفتح المادة في المعاجم.</p>
+<div class="words"><div class="w bn"><span style="font-family:var(--ft)">الْعَزَائِمُ</span><small>ع ز م</small></div><div class="w bn"><span style="font-family:var(--ft)">الْمَكَارِمُ</span><small>ك ر م</small></div></div></article>
+
+<article class="t"><header><b>من استشهد بالبيت</b><span class="tag miss">لا يظهر اليوم</span></header><p class="f">تحت البيت سطر: «استشهد به» ثم أسماء الكتب، كل كتاب يفتح موضع الاستشهاد. ونتائج هذا العمل لا تظهر في الموقع اليوم.</p>
+<div class="chips"><span>استشهد به في ٣ كتب ›</span></div></article>
+
+<article class="t"><header><b>أبيات منسوبة إلى الشاعر</b></header><p class="f">قسم في آخر الديوان «ومما يُنسب إليه»، كل بيت ومعه الكتاب الذي نسبه إليه، ولا يُخلط بالديوان.</p>
+<div class="blk" style="margin-top:0;border:0;padding:0"><b>ومما يُنسب إليه</b><p>(البيت كما في الكتاب) <span class="ctag">في كتاب كذا، ص ١٢</span></p></div></article>
+
+<article class="t"><header><b>بين الطبعات</b></header><p class="f">علامة صغيرة على الكلمة المختلفة، وتحت البيت: «في طبعة كذا: …».</p>
+<div class="verse"><div>وَذَٰلِكَ مَا لَا <span class="ul">تَدَّعِيهِ</span> الضَّرَاغِمُ</div></div>
+<p class="src">في طبعة أخرى: «لا تدّعيه» (مثال للشكل)</p></article>
+</section>
+
+<!-- ============ BOOK ============ -->
+<section class="ct" id="book">
+<h2>كتب التراث</h2>
+<p class="lead">الكتاب يُقرأ كالكتاب المطبوع: فهرسه في درج جانبي، والنص صفحة بعد صفحة، وأرقام صفحات الطبعة في الهامش. وما فيه من اقتباسات تُعرف بشكلها.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">كتب التراث › البخلاء، الجاحظ › الجزء ٢ من ١٧</p>
+<div class="lens" data-o="٢"><span>☰ الفهرس</span><span class="on">النص</span><span>الاقتباسات</span><span>الكلمات</span><span>الأعلام</span></div>
+<p class="text sm" data-o="٣">ولسنا ندع سيرة الأنبياء، وتعليم الخلفاء، وتأديب الحكماء، لأصحاب الأهواء. <span class="pm">ص ٣٤</span> كان رسول الله صلى الله عليه وسلم يأمر الأغنياء باتخاذ الغنم…</p>
+<div data-o="٤"><div class="row"><div>عن هذه الطبعة<small>المحقق والناشر وسنة الطبع، وكم طبعة تتفق</small></div><i>›</i></div><div class="row"><div>من نقل عن هذا الجزء<small>كتب متأخرة نقلت منه</small></div><i>›</i></div></div>
+</div>
+
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>الأبواب</b></header><p class="f">فهرس في درج: الأبواب وما تحتها، والباب الذي تقرؤه بارز، وبجانب كل باب صفحته.</p>
+<ul class="toc"><li>رسالة سهل بن هارون <small>٣</small></li><li class="here">احتجاج البخلاء <small>٣٣</small></li><li class="l2">في اتخاذ الغنم والدجاج <small>٣٤</small></li><li>قصة أهل خراسان <small>٤١</small></li></ul>
+<p class="src">أسماء الأبواب مثال للشكل</p></article>
+
+<article class="t"><header><b>مصادر الاقتباسات</b></header><p class="f">كل اقتباس في النص بلون خفيف بحسب نوعه، وفي آخره علامة صغيرة بمصدره: الآية برقمها، والحديث بكتابه، والبيت بشاعره. وعدسة «الاقتباسات» تجمعها كلها في قائمة.</p>
+<p class="text sm">كان <span class="cq hd">رسول الله صلى الله عليه وسلم يأمر الأغنياء باتخاذ الغنم</span><span class="ctag">حديث، ومصدره</span>…</p>
+<div class="chips"><span>في هذا الجزء: ٣ آيات</span><span>٥ أحاديث</span><span>٨ أبيات</span></div></article>
+
+<article class="t"><header><b>السجع</b></header><p class="f">الفقرات المسجوعة تُكسر أسطراً، والحرف الذي تنتهي به محاذى في آخر كل سطر، فتُرى القافية كما تُسمع.</p>
+<div class="saj"><div>ولسنا ندع سيرة الأنبيا<b>ء</b></div><div>وتعليم الخلفا<b>ء</b></div><div>وتأديب الحكما<b>ء</b></div><div>لأصحاب الأهوا<b>ء</b></div></div></article>
+
+<article class="t"><header><b>من نقل عن الكتاب</b></header><p class="f">تحت الفقرة: «نقله عنه» وأسماء الكتب المتأخرة، كل اسم يفتح موضع النقل.</p>
+<div class="chips"><span>نقله عنه: كتابان ›</span></div></article>
+
+<article class="t"><header><b>بيانات الطبعة</b></header><p class="f">بطاقة صغيرة في أسفل الصفحة: المحقق والناشر ومكان الطبع وسنته، وما لم يتحقق منه اثنان بعد بجانبه «ينتظر التحقق».</p>
+<dl class="card2"><dt>المحقق</dt><dd>(اسمه)</dd><dt>الناشر</dt><dd>(اسمه)</dd><dt>سنة الطبع</dt><dd>١٩٤٨ <span class="trust"><i class="dot o"></i>ينتظر التحقق</span></dd></dl></article>
+
+<article class="t"><header><b>مقابلة الطبعات</b></header><p class="f">في الهامش أرقام صفحات كل طبعة في موضعها، فيعرف القارئ أين هو في الكتاب الذي في يده.</p>
+<p class="text sm">لأصحاب الأهواء. <span class="pm">ط١ ص ٣٤</span><span class="pm">ط٢ ص ٥٢</span> كان رسول الله…</p></article>
+
+<article class="t"><header><b>بين الطبعات، والكلمات، والبلاغة، والأعلام</b></header><p class="f">بالشكل نفسه الذي في الحديث والشعر: علامة على الكلمة المختلفة، وخط منقّط للكلمة المشروحة، وخط ملوّن للبلاغة، ولون خفيف للأعلام. شكل واحد لكل نوع من المعلومات في الموقع كله.</p></article>
+</section>
+
+<!-- ============ DICTIONARY ============ -->
+<section class="ct" id="dict">
+<h2>المعاجم</h2>
+<p class="lead">الكلمة أولاً، ثم معانيها مرقّمة، وتحت كل معنى شواهده. وما قالته كل المعاجم في قسم واحد يقارن بينها، من أقدمها إلى أحدثها.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">المعاجم › ص ب ر</p>
+<p class="big" data-o="٢" style="text-align:start">صَبَرَ</p>
+<ol class="senses" data-o="٣"><li>حبس النفس عن الجزع<small>الصحاح، ومختار الصحاح، والمصباح المنير</small></li><li>أعالي الشيء<small>مقاييس اللغة</small></li></ol>
+<div data-o="٤"><div class="row"><div>تصريفها<small>صَبَرَ يَصْبِرُ صَبْرًا، من باب ضرب</small></div><i>›</i></div><div class="row"><div>في كل معجم<small>٧ معاجم</small></div><i>›</i></div></div>
+</div>
+
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>تقسيم المادة</b></header><p class="f">المادة الطويلة تُقسم إلى كلماتها، كل كلمة عنوان صغير تحته ما قيل فيها، فلا يقرأ القارئ المادة كلها ليصل إلى كلمته.</p>
+<div class="chips"><span>الصَّبْر</span><span>صَبَرْتُه</span><span>الصَّبُور</span><span>الصَّبِير</span><span>المُصابَرة</span></div></article>
+
+<article class="t"><header><b>المعاني</b></header><p class="f">قائمة مرقّمة، كل معنى في سطر، وتحته المعاجم التي ذكرته.</p>
+<ol class="senses"><li>حبس النفس عن الجزع<small>الصحاح</small></li><li>جنس من الحجارة<small>مقاييس اللغة</small></li></ol></article>
+
+<article class="t"><header><b>الشواهد</b></header><p class="f">تحت كل معنى شواهده بشكل كل نوع: الآية بين قوسيها، والبيت شطرين، والحديث بين علامتي التنصيص، ومع كل شاهد مصدره.</p>
+<div class="blk" style="margin-top:0;border:0;padding:0"><p>﴿واصبر نفسك مع الذين يدعون ربهم﴾ <span class="ctag">كما في الصحاح</span></p></div></article>
+
+<article class="t"><header><b>الصرف</b></header><p class="f">جدول التصريف: الماضي والمضارع والمصدر وغيرها، والباب في رأسه.</p>
+<table class="pd"><tr><th>الماضي</th><th>المضارع</th><th>المصدر</th><th>الفاعل</th></tr><tr><td>صَبَرَ</td><td>يَصْبِرُ</td><td>صَبْرًا</td><td>صابِر</td></tr></table>
+<p class="src">من باب ضرب</p></article>
+
+<article class="t"><header><b>أقدم استعمال</b></header><p class="f">خط زمني بالقرون، عليه أول موضع وردت فيه الكلمة ثم المعاجم التي ذكرتها، والنقطة الصفراء أقدمها.</p>
+<div class="tl"><span class="f" style="right:4%"></span><em style="right:4%">شعر جاهلي</em><span style="right:42%"></span><em style="right:42%">الصحاح ٣٩٣ هـ</em><span style="right:88%"></span><em style="right:88%">المصباح ٧٧٠ هـ</em></div></article>
+</section>
+
+<!-- ============ PROVERB ============ -->
+<section class="ct" id="proverb">
+<h2>الأمثال</h2>
+<p class="lead">المثل كبيراً في الوسط، ثم ثلاث كتل قصيرة بعناوين ثابتة: قصته، ومعناه، ومتى يُضرب.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">الأمثال › مجمع الأمثال، الميداني › المثل ١</p>
+<p class="big" data-o="٢">إن من البيان لسحرا</p>
+<div data-o="٣"><div class="blk"><b>قصته</b><p>قاله النبي ﷺ حين وفد عليه عمرو بن الأهتم والزبرقان بن بدر وقيس بن عاصم…</p></div>
+<div class="blk"><b>معناه</b><p>(شرحه كما يكتبه المتطوعون)</p></div><div class="blk"><b>متى يُضرب</b><p>(كذلك)</p></div></div>
+<div data-o="٤"><div class="row"><div>في كتاب آخر<small>جمهرة الأمثال</small></div><i>›</i></div></div>
+</div>
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>شرح المثل</b></header><p class="f">ثلاث كتل ثابتة العناوين، فيعرف القارئ أين يجد القصة وأين المعنى في كل مثل.</p></article>
+<article class="t"><header><b>المثل في كتاب ثانٍ</b></header><p class="f">بطاقتان متجاورتان، والكلمات المختلفة بينهما مبيّنة.</p>
+<div class="cmp"><div><b>مجمع الأمثال <em>الميداني</em></b><p>إن من البيان لسحرا</p></div><div><b>جمهرة الأمثال <em>العسكري</em></b><p>(لفظه فيه) <span class="tag">مثال</span></p></div></div></article>
+</section>
+
+<!-- ============ NARRATOR ============ -->
+<section class="ct" id="narrator">
+<h2>الرواة</h2>
+<p class="lead">اسم الراوي وحكم ابن حجر عليه بلفظه أولاً، ثم مكانه بين الطبقات على خط واحد، ثم ما قالته عنه الكتب الأخرى في جدول.</p>
+<h3 class="k">ترتيب الصفحة</h3>
+<div class="ph ord">
+<p class="crumb" data-o="١">الحديث › الرواة</p>
+<p class="text" data-o="٢" style="font-size:21px;margin:4px 0">أحمد بن إبراهيم بن خالد الموصلي، أبو علي</p>
+<p class="src" data-o="٣">قال ابن حجر: <b style="color:var(--ink)">صدوق</b></p>
+<div data-o="٤"><div class="tq">
+<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span></div><p class="src" style="margin:0">الطبقة العاشرة، ت ٢٣٦ هـ، نزيل بغداد</p></div>
+<div data-o="٥"><div class="row"><div>أحاديثه في الكتب<small>أبو داود، وابن ماجه في «التفسير»</small></div><i>›</i></div></div>
+</div>
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>ترجمة الراوي</b></header><p class="f">بطاقة حقائق: الكنية والنسب والطبقة والوفاة، ونص ابن حجر كما هو تحتها.</p>
+<dl class="card2"><dt>الكنية</dt><dd>أبو علي</dd><dt>النسب</dt><dd>الموصلي</dd><dt>الوفاة</dt><dd>٢٣٦ هـ</dd></dl></article>
+<article class="t"><header><b>الراوي في كتب التراجم</b></header><p class="f">جدول: كل كتاب صف، وما قاله عنه بلفظه، فيرى القارئ اتفاقهم واختلافهم.</p>
+<table class="mx"><tr><th>الكتاب</th><th>قوله</th></tr><tr><td>تقريب التهذيب</td><td>صدوق</td></tr><tr><td>(كتاب آخر)</td><td>(قوله بلفظه)</td></tr></table></article>
+<article class="t"><header><b>ربط الأعلام</b></header><p class="f">سطر «يُعرف أيضاً بـ» وروابط إلى صفحته في المراجع العامة، في أسفل البطاقة.</p></article>
+</section>
+
+<!-- ============ SCAN ============ -->
+<section class="ct" id="scan">
+<h2>الصفحات المصوّرة</h2>
+<p class="lead">صورة الصفحة ونصها متجاوران، سطراً بسطر. تضغط سطراً في النص فيُضاء موضعه في الصورة. ومن شاء قرأ الكتاب نصاً متصلاً بلا صور.</p>
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>كتابة صفحة</b></header><p class="f">الصورة يميناً والنص يساراً على الشاشة الكبيرة، وعلى الهاتف الصورة فوق والنص تحتها، والسطر المختار مضاء في الاثنين.</p>
+<div class="page"><div class="img"><i></i><i class="hl"></i><i></i><i></i><i></i><i style="width:60%"></i></div><div class="txt"><p><small>١</small>بسم الله الرحمن الرحيم</p><p class="hl"><small>٢</small>الحمد لله الذي…</p><p><small>٣</small>…</p></div></div></article>
+<article class="t"><header><b>صفحة العنوان</b></header><p class="f">صورة صفحة العنوان وعليها علامات صغيرة: العنوان، المؤلف، المحقق، الناشر، السنة. وكل علامة تقابلها خانة في البطاقة.</p>
+<div class="tp">كتاب كذا<span class="pin">العنوان</span><br>تأليف فلان<span class="pin">المؤلف</span><br>المطبعة الأميرية ١٣٢٠<span class="pin">الناشر</span><span class="pin">السنة</span></div></article>
+<article class="t"><header><b>مؤلف الكتاب المطبوع</b></header><p class="f">اسم المؤلف يصير رابطاً إلى صفحته، فتجتمع كتبه المكتوبة والمصوّرة في مكان واحد.</p></article>
+</section>
+
+<!-- ============ TRANSLATION ============ -->
+<section class="ct" id="tr">
+<h2>الترجمة</h2>
+<p class="lead">العربية أولاً وبخط القراءة، والأصل صغيراً فوق كل فقرة لمن أراد المقابلة. ويمكن إخفاء الأصل لقراءة الترجمة وحدها.</p>
+<h3 class="k">كل عمل وكيف يظهر</h3>
+<article class="t"><header><b>ترجمة مقطع</b></header><p class="f">فقرة بفقرة: الأصل صغير باهت، والترجمة تحته بالمعنى لا بالكلمات.</p>
+<div class="par"><p class="en" style="margin:0">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</p><p class="ar" style="margin:0">بدأ الضجر يتسلّل إلى أليس وهي جالسة إلى جانب أختها على ضفّة النهر، لا تجد ما تشغل به نفسها.</p></div></article>
+<article class="t"><header><b>الأسماء</b></header><p class="f">مسرد في أول الكتاب: كل اسم وما اتُّفق على ترجمته، ليبقى الاسم واحداً في الكتاب كله.</p>
+<div class="gl"><span class="en">Alice</span><span>←</span><span>أليس</span><span class="en">White Rabbit</span><span>←</span><span>الأرنب الأبيض</span><span class="en">Rabbit-Hole</span><span>←</span><span>جُحر الأرنب</span></div></article>
+<article class="t"><header><b>مراجعة ترجمة</b></header><p class="f">حين يختلف مترجمان تظهر الترجمتان متجاورتين، ومن يراجع يختار أو يكتب ثالثة.</p>
+<div class="cmp"><div><b>الأول</b><p>بدأ الضجر يتسلّل إلى أليس…</p></div><div><b>الثاني</b><p>أخذ الملل يتسرّب إلى أليس…</p></div></div></article>
+<article class="t"><header><b>تصحيح ترجمة</b><span class="tag miss">لا يظهر اليوم</span></header><p class="f">الاقتراح على الفقرة نفسها: ما يُحذف مشطوب وما يُزاد ملوّن، كما في مراجعة الكتب. ونتائج هذا العمل لا تظهر في الموقع اليوم.</p>
+<div class="sug"><span class="del">جالسة بجانب</span> <span class="ins">جالسة إلى جانب</span> أختها</div></article>
+</section>
+</body>
+</html>

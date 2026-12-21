@@ -1,5 +1,5 @@
 // The books of other languages: their covers, one book, and a chapter in Arabic with its original.
-import { HOST, N, badge, beside, count, crumbs, dot, esc, factsBox, link, none, num, pager, part, seg, url } from "../kit.js";
+import { HOST, N, badge, beside, count, crumbs, dot, esc, factsBox, link, none, num, pager, part, seg, url, lenses, marked, mk } from "../kit.js";
 import { UNIT, trCover, trFace } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, takeSheet, useBtn } from "../parts.js";
 import { api, often } from "../data.js";
@@ -38,12 +38,13 @@ ${d.books?.length ? `<p class="cnt">${count(d.total, ...BOOKS)}</p><div class="t
 const SPEAKER = /^(\p{Lu}[\p{Lu} .'’-]{1,30})\.\s+/u, STAGE = /^[[(][\s\S]*[\])]$/;
 const holy = (h, T) => h.replace(/\{\{((quran|hadith):([^}]+))\}\}/g, (m, key, what, ref) => { const t = T?.[key], s = ref.split(/[:-]/); return what === "quran" ? `<a class="qa" href="/quran/${s[0]}/${s[1]}">${t ? "﴿" + esc(t) + "﴾" : `الآية ${num(s[1])} من السورة ${num(s[0])}`}</a>` : t ? `«${esc(t)}»` : "حديث"; });
 function para(text, src, kind, d, ar) {
+  const body = (t) => (ar && d.nm?.length && !d.sacred ? marked(t, d.nm) : holy(esc(t), d.sacred));
   const play = d.subject === "drama", attr = ar ? ' class="ar' : ` lang="${esc(d.lang)}" dir="${dirOf(d.lang)}" class="or`, set = (cls, h) => `<p${attr}${cls}">${h}</p>`;
   if (kind === "h") return `<h3${attr}">${esc(text)}</h3>`;
   if (kind === "v") return set(" vs", holy(esc(text), d.sacred).replace(/\n/g, "<br>"));
   if (play && STAGE.test(src)) return set(" stg", holy(esc(text.replace(/^[[(]|[\])]$/g, "")), d.sacred));
   if (play && SPEAKER.test(src)) { const who = (ar ? /^([^.:()«»]{2,24})[.:]\s*/ : SPEAKER).exec(text); if (who) { let t = text.slice(who[0].length); const how = (ar ? /^\(([^)]{2,90})\)\s*/ : /^([^—.]{2,80})\.—/).exec(t); if (how) t = t.slice(how[0].length); return set("", `<b>${esc(who[1])}</b> ${how ? `<em>${esc(how[1])}</em> ` : ""}${holy(esc(t), d.sacred)}`); } }
-  return set("", holy(esc(text), d.sacred).replace(/\n/g, "<br>"));
+  return set("", body(text).replace(/\n/g, "<br>"));
 }
 const pics = (d, p, at) => (p.pics ?? []).filter((x) => x.at === at).map((x) => `<figure class="tr-p"><img src="/pics/${esc(d.id)}/${esc(x.f)}" width="${x.w}" height="${x.h}" alt="رسم من الكتاب" loading="lazy" decoding="async"></figure>`).join("");
 
@@ -84,7 +85,9 @@ export async function chapter(c, id, n) {
   const both = (p) => `<div id="p${p.n}">${pics(d, p, 0)}${p.paras.map((src, i) => `<div class="pair">${para(src, src, p.kinds?.[i] ?? "p", d, false)}${p.ar ? para(p.ar[i] ?? "", src, p.kinds?.[i] ?? "p", d, true) : ""}</div>${pics(d, p, i + 1)}`).join("")}</div>`;
   const one = (p, t) => `<div id="p${p.n}">${pics(d, p, 0)}${(t ? p.ar : p.paras).map((x, i) => para(x, p.paras[i] ?? "", p.kinds?.[i] ?? "p", d, t) + pics(d, p, i + 1)).join("")}</div>`;
   const gap = (p) => `<details class="od"><summary><b>مقطع لم يُترجم بعد</b><span>اقرأ أصله</span></summary><div>${one(p, false)}</div></details>`;
-  const rd = !some ? `<div class="trn one"><div class="pro raw">${d.data.map((p) => one(p, false)).join("")}</div></div>` : v === "orig" ? `<div class="pairs">${d.data.map(both).join("")}</div>` : v === "names" ? part("الأسماء في هذا الكتاب", `<table class="fmt nmt"><thead><tr><th>في الأصل</th><th>في الترجمة</th></tr></thead><tbody>${names.map((t) => `<tr><td lang="${esc(d.lang)}" dir="${dirOf(d.lang)}">${esc(t.src)}</td><td>${esc(t.ar)}</td></tr>`).join("")}</tbody></table>`, "كل اسم يُكتب بصورة واحدة في فصول الكتاب كلها.") : `<div class="trn one"><div class="pro">${d.data.map((p) => (p.ar ? one(p, true) : gap(p))).join("")}</div></div>`;
+  if (!v) d.nm = names.map((t) => ({ t: t.ar, a: mk("n", t.src) }));
+  const lz = some && !v ? lenses(names.length ? [["", "النص"], ["n", "الأسماء"]] : [["", "النص"]], "", [["مع الأصل", at + "?v=orig"], ...(names.length ? [["جدول الأسماء", at + "?v=names"]] : [])]) : "";
+  const rd = !some ? `<div class="trn one"><div class="pro raw">${d.data.map((p) => one(p, false)).join("")}</div></div>` : v === "orig" ? `<div class="pairs">${d.data.map(both).join("")}</div>` : v === "names" ? part("الأسماء في هذا الكتاب", `<table class="fmt nmt"><thead><tr><th>في الأصل</th><th>في الترجمة</th></tr></thead><tbody>${names.map((t) => `<tr><td lang="${esc(d.lang)}" dir="${dirOf(d.lang)}">${esc(t.src)}</td><td>${esc(t.ar)}</td></tr>`).join("")}</tbody></table>`, "كل اسم يُكتب بصورة واحدة في فصول الكتاب كلها.") : `${lz}<div class="trn one"><div class="pro">${d.data.map((p) => (p.ar ? one(p, true) : gap(p))).join("")}</div></div>`;
   const who = (f) => [...new Set(d.data.map((p) => p[f]).filter(Boolean))], nav = (x) => (x ? [`${book}/${x}${v === "orig" ? "?v=orig" : ""}`, (() => { const y = d.chapters.findIndex((z) => x >= z.from && x <= z.to), z = d.chapters[y]; return d.chapters.length < 2 ? "المقطع " + num(x) : `الفصل ${num(y + 1)}${z && x > z.from ? "، تتمته" : ""}`; })()] : null);
   return {
     view: "read", path: at, card: { t: name, alt: "كتاب من " + langName(d.lang), b: [d.chapters.length > 1 ? `الفصل ${num(k + 1)}` : "", by].filter(Boolean).join("، "), ...trFace(d) }, title: `${name}${d.chapters.length > 1 ? `، الفصل ${num(k + 1)}` : ""}${by ? "، " + by : ""}`, robots: some ? "" : "noindex,follow", ttl: 3600, trail: [["ضاد", "/"], ["كتب تُترجم", "/translations"], [name, book], [`الفصل ${num(k + 1)}`]], desc: some ? `${cite}: ${ar.join(" ").slice(0, 260)}` : `${cite}: النص الأصلي ب${langName(d.lang)}، وترجمته تنتظر متطوّعاً.`,
@@ -92,7 +95,7 @@ export async function chapter(c, id, n) {
     body: reading({
       type: "tr", crumbs: crumbs([...back, [d.chapters.length > 1 ? "الفصل " + num(k + 1) : "النص"]]), title: own(d, name), sub: [esc(by), sub, d.chapters.length > 1 ? `الفصل ${num(k + 1)} من ${num(d.chapters.length)}` : ""].filter(Boolean).join("، "), state: s,
       st: s === 2 ? "موثوق" : undefined, why: s === 2 ? "تُرجم، وقوبل بالأصل" : some ? "تُرجم، ولم يُقابل كله بالأصل" : `هذا أصله ب${langName(d.lang)}، ولم يُترجم بعد`, act: s === 2 ? useBtn(at + "?use=1") : giveBtn(some ? "تطوّع لإكماله" : "تطوّع لترجمته", { at: book }),
-      views: some ? seg([["", "بالعربية", at], ["orig", "مع الأصل", at + "?v=orig"], ...(names.length ? [["names", "الأسماء", at + "?v=names"]] : [])], v) : "", rd, next: beside(nav(d.from > 1 ? before(d) : 0), nav(d.to < d.passages ? d.to + 1 : 0), "فصول الكتاب"),
+      lens: lz ? "" : undefined, views: some && v ? seg([["", "بالعربية", at], ["orig", "مع الأصل", at + "?v=orig"], ...(names.length ? [["names", "الأسماء", at + "?v=names"]] : [])], v) : "", rd, next: beside(nav(d.from > 1 ? before(d) : 0), nav(d.to < d.passages ? d.to + 1 : 0), "فصول الكتاب"),
       credits: [["الترجمة", who("by")], ["المقابلة بالأصل", who("checked_by")]].filter((x) => x[1].length), left: leftBox(s === 2 ? [] : [some ? "compare" : "translate", names.length ? "" : "terms"].filter(Boolean), "هذا الكتاب"), toc: d.chapters.length > 2 ? d.chapters.map((x, i) => [`${book}/${x.from}`, num(i + 1), chapterName(x)]) : null,
       facts: factsBox([["الكتاب", `<a href="${book}">${esc(name)}</a>`], ["اللغة", langName(d.lang)], d.meta?.url ? ["الأصل", originOf(d.meta)] : 0]), cite: `${cite}. ضاد، dhadproject.org`, err: some ? errBtn(at, cite) : "",
     }),

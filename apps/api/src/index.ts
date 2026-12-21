@@ -1022,7 +1022,8 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
       // A chain of a hadith collection: 2, and 1 for each man linked to his Taqrib entry.
       if (chainCollection(task.id)) return { ...v, points: Math.min(price, 2 + v.output.marks.filter((m: any) => m.who).length) };
-      return { ...v, points: Math.min(price, v.output.marks.length) };
+      // A summary is paid whole: one sentence may be the right answer.
+      return { ...v, points: Math.min(price, task.section === "gist" ? price : v.output.marks.length) };
     }
     if (task.section === "saj") {
       const v = checkSajSubmission(task, result);

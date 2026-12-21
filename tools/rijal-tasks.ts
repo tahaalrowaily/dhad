@@ -63,7 +63,7 @@ if (import.meta.main) {
       const part = all.slice(k * PER, (k + 1) * PER), T = part.filter((x) => x[0] === "t"), S = part.filter((x) => x[0] === "s");
       tasks.push({
         id: t.id.replace(/^across\//, "rijal/") + (k ? `-c${k + 1}` : ""), section: "rijal", price: Math.min(15, 2 + Math.ceil(part.length / 5)),
-        unit: t.unit, entry: { ref: `ref/tahdhib/${num}`, title: "تهذيب الكمال", author: "المزي", text: entry },
+        unit: t.unit, tahdhib: { ref: `ref/tahdhib/${num}`, title: "تهذيب الكمال", author: "المزي", text: entry },
         teachers: T.map((x) => x[2]), students: S.map((x) => x[2]), from: { teachers: T[0]?.[1] ?? 0, students: S[0]?.[1] ?? 0 },
       });
     }

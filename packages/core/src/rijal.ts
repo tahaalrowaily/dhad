@@ -14,7 +14,7 @@ export interface RijalTask {
   id: string;
   section: "rijal";
   unit: { id: string; title?: string; text: string };                 // the narrator's own Taqrib entry
-  entry: { ref: string; title: string; author: string; text: string }; // his Tahdhib al-Kamal entry
+  tahdhib: { ref: string; title: string; author: string; text: string }; // his Tahdhib al-Kamal entry (not "entry": the packer keeps that field in the row)
   teachers: string[];
   students: string[];
   from?: { teachers: number; students: number };                      // a piece of a long list: where its names start

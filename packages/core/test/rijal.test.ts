@@ -12,7 +12,7 @@ const narrators = new Map([
 const task: any = {
   id: "rijal/taqrib/0003", section: "rijal",
   unit: { id: "bio/taqrib/0003", title: "سالم بن نافع", text: narrators.get("bio/taqrib/0003") },
-  entry: { ref: "ref/tahdhib/9", title: "تهذيب الكمال", author: "المزي", text: "" },
+  tahdhib: { ref: "ref/tahdhib/9", title: "تهذيب الكمال", author: "المزي", text: "" },
   teachers: ["زيد بن عمرو المدني", "رجل آخر"], students: ["خالد بن سعيد"],
 };
 const sub = (links: any[], same = true) => ({ task: task.id, same, links });

@@ -91,3 +91,6 @@ own judgement on the Quran.
 
 - `nuzul` سبب النزول, Quran verse: al-Wahidi's Asbab al-Nuzul split by verse (tools/nuzul.ts, shown with the verse as the tafsirs are);
   the agent copies the report of why the verse came down (link engine). 413 tasks.
+- `gist` خلاصة الجزء بكلام مؤلفه, book part: a marked section (packages/core/src/markup.ts): one to three whole sentences of
+  the part, 8 to 60 words each, never the agent's own words; the part's page lists them where two owners mark the same.
+  Opened for every book part by tools/open-layers.ts --kinds gist (data_version gist-1).

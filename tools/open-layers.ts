@@ -10,6 +10,8 @@
 //   node tools/open-layers.ts > layers.sql      then, a few statements at a time (a large batch
 //                                              stops the database: it happened with a hundred counts in one call)
 //
+//   node tools/open-layers.ts --kinds gist > gist.sql   one kind alone, for every book part (as added on 2026-12-21)
+//
 //   node tools/open-layers.ts --books HindawiCC --as open-layers-hindawi > layers.sql
 //                                              names and gloss for the books whose id holds that text, and no other;
 //                                              --as marks the new tasks, so that they alone can be undone
@@ -45,8 +47,9 @@ export function cutsOf(sizes: [string, number][], most = 1000): string[] {
   }
   return [...cuts, ":"]; // the character after 9
 }
-export function layersSql(sizes: [string, number][] = []): string[] {
+export function layersSql(sizes: [string, number][] = [], only?: string[]): string[] {
   const out: string[] = [], cuts = cutsOf(sizes);
+  if (only) { for (const k of only) for (let i = 1; i < cuts.length; i++) out.push(open("structure/", k + "/", k, PRICE[k], "structure/" + cuts[i - 1], "structure/" + cuts[i])); return out; }
   for (const k of KINDS) for (let i = 1; i < cuts.length; i++) out.push(open("structure/", k + "/", k, PRICE[k], "structure/" + cuts[i - 1], "structure/" + cuts[i]));
   for (const c of COLLECTIONS) for (let d = 0; d <= 9; d++) out.push(open("gloss/hadith/", "lemma/hadith/", "lemma", `min(20, 2 + ${BYTES} / 100)`, `gloss/hadith/${c}/${d}`, `gloss/hadith/${c}/${d < 9 ? d + 1 : ":"}`, ` AND ${BYTES} BETWEEN 1 AND ${LONGEST}`));
   // After Mukhtar al-Sihah (tools/morph-tasks.ts), al-Misbah al-Munir is the dictionary that most often names a verb's class.
@@ -65,5 +68,6 @@ if (import.meta.main) {
   const opt = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ""; };
   const w = JSON.parse(readFileSync("apps/site/public/data/site/works.json", "utf8"));
   const sizes: [string, number][] = w.rows.filter((x: any[]) => w.K[x[5]] === "book").map((x: any[]) => [x[0].replace("citation/", ""), x[7]]), only = opt("--books");
-  process.stdout.write((only ? booksSql(sizes.filter(([id]) => id.includes(only)), opt("--as") || VERSION) : layersSql(sizes)).join("\n") + "\n");
+  const kinds = opt("--kinds") ? opt("--kinds").split(",") : undefined; // --kinds gist: only these kinds, for every book part
+  process.stdout.write((only ? booksSql(sizes.filter(([id]) => id.includes(only)), opt("--as") || VERSION) : layersSql(sizes, kinds)).join("\n") + "\n");
 }

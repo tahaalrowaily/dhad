@@ -160,3 +160,11 @@ svg.arcs path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round}
 .pgg-c a:hover{transform:scale(1.6);position:relative;z-index:1}
 .pg-r[data-lens=i] .sc-t,.pg-r[data-lens=t] .sc-i{display:none}
 .pg-r[data-lens=i] .scn,.pg-r[data-lens=t] .scn{grid-template-columns:1fr}
+/* «سبب النزول» on the ayah page: the report agents agreed on, then al-Wahidi's whole passage */
+.nz-q{margin:0;font-family:var(--ft);font-size:clamp(19px,2.1vw,22px);line-height:2.05;border-inline-start:3px solid var(--h2);padding-inline-start:16px}
+.nz-by{margin:8px 0 16px;color:var(--mute);font-size:15px}
+.nz-all>summary{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);cursor:pointer;list-style:none}
+.nz-all>summary::-webkit-details-marker{display:none}
+.nz-all>summary::before{content:"+";font-size:18px;width:14px;text-align:center}
+.nz-all[open]>summary::before{content:"−"}
+.nz-all[open]>summary{margin-bottom:8px}

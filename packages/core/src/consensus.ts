@@ -56,7 +56,7 @@ export function sameMarks<T extends { output?: any; section?: string }>(items: T
 }
 
 /** The kinds whose answer is a passage of a book, copied as the proof of a yes. (A title page's fields are compared as words.) */
-const QUOTED = new Set(["occasion", "quotedby", "difev", "place", "sense", "first", "across", "nihaya", "sharh", "books", "wit"]);
+const QUOTED = new Set(["occasion", "quotedby", "difev", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "wit"]);
 /**
  * Two agents who say yes to the same passage and copy the same place of it give one answer, even where one began or
  * ended a few words away: the copies hold one another, or share half of their letters (the rule of sameMarks). Every
@@ -120,7 +120,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return output?.unknown ? ["unknown"] : [`died:${output?.died_ce}`, `free:${output?.free ? "yes" : "no"}`];
     case "titlepage": // the page's words, field for field, letters folded
       return (output?.links ?? []).map((l: any) => `${l.field}:${String(l.quote?.text ?? "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim()}`);
-    case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books":
+    case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul":
       return (output?.links ?? []).map((l: any) => `${l.id}:${l.yes ? "yes" : "no"}:${l.field ?? ""}:${l.reading ?? ""}:${l.quote?.start ?? ""}-${l.quote?.end ?? ""}`);
     case "wit":
       return (output?.passages ?? []).map((p: any) => `${p.id}:${p.line ?? "none"}:${p.quote?.start ?? ""}-${p.quote?.end ?? ""}:${matchKey(p.said ?? "")}`);
@@ -312,7 +312,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "wd": return output?.item ? `ربطه بمدخل ${output.label ?? output.item} في ويكي بيانات` : "قال إنه ليس أحداً ممن وجدهم البرنامج";
     case "author": return output?.unknown ? "بحث عن المؤلف ولم يجد سنة وفاته" : `وجد أن ${output?.name ?? "المؤلف"} توفي سنة ${arNum(output?.died_ce)}، مع المصدر`;
     case "titlepage": return `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
-    case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
+    case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
     case "wit": { const ps = (output?.passages ?? []).filter((p: any) => p.line != null), other = ps.filter((p: any) => p.poet === "other").length; return `نقل ${counted(ps.length, "شاهداً واحداً", "شاهدين", "شواهد", "شاهداً")} بلفظ كتبها${other ? "، وفي بعضها نسبة إلى غير شاعره" : ""}`; }
     case "pacross": { const ms = output?.matches ?? [], n = ms.filter((m: any) => m.same).length; return n ? `وجده في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")} من كتب الأمثال الأخرى${ms.some((m: any) => m.story) ? "، ونقل القصة بنصها" : ""}` : "قال إن ما اقترحه البرنامج أمثال أخرى"; }
     case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;

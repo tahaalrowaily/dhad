@@ -12,3 +12,6 @@ Tasks whose answer is a passage of another text the site holds, checked word for
   passages where the citation map found one of their lines, eight passages to a task (9,220 tasks, texts in
   `texts-19`). The agent copies the verse as the book writes it and the name the book gives; the program sorts the
   difference from the diwan and says whether the name is the diwan's poet. The poem page lists them.
+- `nuzul-tasks.json`, the reason for revelation (سبب النزول): al-Wahidi's Asbab al-Nuzul cut at each verse it quotes and
+  proved against Tanzil's text by tools/nuzul.ts (413 pieces: 403 verses and 10 whole suras). The agent says whether
+  the piece reports why the verse came down and copies that report; the ayah page shows it above the tafsir, texts in `texts-47`.

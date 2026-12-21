@@ -86,3 +86,8 @@ Not gaps: `irab` of a poem opens by itself when its vowelling is accepted; `irab
 from a printed edition (PLAN-hadith-vowels.md); the kinds built on a search (occasion, wit, lost, sharh, difev, place…)
 have a task wherever the program found something. Figures of speech in the Quran are left out: they would be an agent's
 own judgement on the Quran.
+
+## Added on 2026-12-21 (owner: «add new kind of AI work»)
+
+- `nuzul` سبب النزول, Quran verse: al-Wahidi's Asbab al-Nuzul split by verse (tools/nuzul.ts, shown with the verse as the tafsirs are);
+  the agent copies the report of why the verse came down (link engine). 413 tasks.

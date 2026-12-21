@@ -260,10 +260,14 @@ export const GUIDES: Record<string, Guide> = {
   },
 };
 /** The kinds that share one guide. */
-for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "takhrij", "pacross", "wd"]) GUIDES[k] = GUIDES.links;
+for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "takhrij", "pacross", "wd"]) GUIDES[k] = GUIDES.links;
 /** What each link kind means by its quote, and its near cases: where two models had chosen differently. */
 const LINK_SAME: Record<string, string[]> = {
   occasion: ["Begin with the first words of the story and stop before the words that bring in the verse («فقال», «فأنشد»)."],
+  nuzul: [
+    "Begin after the chain, at the first word of what the Companion or the Successor says («نزلت في…», «كان…», «أن رجلاً…»), and end where his report ends: before «رواه البخاري…», before the next chain, before al-Wahidi's own words about it.",
+    "Where al-Wahidi gives several reports for the verse, copy the first that tells the reason. Where he only names who it came down about («قال الضحاك: نزلت في…»), that sentence is the report.",
+  ],
   quotedby: ["From the verb that names («قال», «وذكر», «وفي كتاب») to the last word of the name or the title, not what stands between it and the shared words."],
   difev: ["What decides is the word the two prints differ in: its neighbours in the reading may be missing or other in this book. Quote the whole quotation as this book has it, that word inside it."],
   record: [

@@ -1497,6 +1497,7 @@ function pageOf(env: Env, id: string): string {
   if ((kind === "nihaya" || kind === "sharh" || kind === "difev") && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/").replace(/-cd+$/, ""))}`;
   if (kind === "across") return q(`bio/${base}/${item}`, "text");
   if (kind === "books") return `${env.SITE_URL}/quran.html?s=${Number(item.slice(1, 4))}`;
+  if (kind === "nuzul") return `${env.SITE_URL}/quran/${Number(item.slice(1, 4))}/${Number(item.slice(5, 9))}`;
   if (kind === "takhrij") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(1).join("/"))}`;
   if (kind === "place" && base === "hadith") return `${env.SITE_URL}/hadith.html?h=${encodeURIComponent(id.split("/").slice(2).join("/"))}`;
   if (kind === "titlepage") return q(`scan/${base}/n0000`, "scan");

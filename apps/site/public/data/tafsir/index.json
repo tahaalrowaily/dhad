@@ -469,5 +469,19 @@
    "words": 2
   },
   "read": "the dump as it is"
+ },
+ {
+  "key": "wahidi",
+  "name": "أسباب النزول",
+  "by": "الواحدي",
+  "died": 468,
+  "group": "nuzul",
+  "lineage": "OpenITI",
+  "site": "OpenITI",
+  "url": "https://github.com/OpenITI",
+  "file": "0468IbnAhmadWahidiNaysaburi.AsbabNuzul.Shamela0011314-ara1",
+  "program": "nuzul-0.1.0",
+  "placed": 413,
+  "tried": 409
  }
 ]

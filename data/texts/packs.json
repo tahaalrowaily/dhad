@@ -10212,6 +10212,12 @@
   "sha256": "7e1006c499e263e5414087c0e4306a9cf76d2b1c407cbc0c2102cd7f857ec8bd"
  },
  {
+  "id": 9002,
+  "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-48/texts-9002.jsonl",
+  "bytes": 2677975,
+  "sha256": "e92e7989d5e87014ceafb3cef61e4e82b60e6dbf58c2e0497410818f407e6f28"
+ },
+ {
   "id": 9003,
   "url": "https://github.com/tahaalrowaily/dhad/releases/download/texts-48/texts-9003.jsonl",
   "bytes": 3999900,

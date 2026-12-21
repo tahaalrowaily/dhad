@@ -116,8 +116,10 @@ if (import.meta.main) {
   const i = index.findIndex((e: any) => e.key === KEY); if (i >= 0) index[i] = meta; else index.push(meta);
   writeFileSync(idxFile, JSON.stringify(index, null, 1) + "\n");
   // The tasks: one a verse piece; the candidate is the piece itself, «at» its quote of the verse.
+  // A verse al-Wahidi treats twice (two openings) is one unit in pieces: <id>, <id>-c2… (read whole by /api/links).
+  const seen = new Map<string, number>();
   const tasks = pieces.map((p) => ({
-    id: `nuzul/quran/${unitKey(p.sura, p.aya)}`, section: "nuzul", price: 3,
+    id: ((b) => { const k = (seen.get(b) ?? 0) + 1; seen.set(b, k); return k > 1 ? `${b}-c${k}` : b; })(`nuzul/quran/${unitKey(p.sura, p.aya)}`), section: "nuzul", price: 3,
     unit: { id: `quran/${p.sura}:${p.aya}`, title: p.whole ? `sura ${p.sura} (the whole sura)` : `${p.sura}:${p.aya}${p.to ? "-" + p.to : ""}` },
     candidates: [{ id: "wahidi", source: { title: name, author: by, ref: `tafsir/${KEY}/${p.sura}#${p.aya}` }, text: p.text, ...(p.at ? { at: p.at } : {}) }],
   }));

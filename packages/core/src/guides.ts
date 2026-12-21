@@ -173,6 +173,12 @@ export const GUIDES: Record<string, Guide> = {
     judge: ["A sentence that begins a subject but is part of the running text is not a heading."],
     last: "Read the headings alone: do they look like a table of contents?",
   },
+  gist: {
+    hard: ["The author's own sentences, copied exactly: never a word of yours. One to three, each whole, 8 to 60 words."],
+    same: ["Take the sentence that states the subject, the rule or the story's point, not an example, a chain of narrators, a verse or a quotation from another book. Where the part treats one subject, one sentence may be enough."],
+    judge: ["A sentence is right for the summary when a reader who sees only it knows what the part is about."],
+    last: "Read your sentences alone, in order: do they tell what the part is about?",
+  },
   said: {
     hard: ["Only the Prophet's own words ﷺ, copied exactly, never a letter changed."],
     same: ["What he did, his silence, or a Companion's words about him are not his words: a text with nothing else is \"none\": true.", "Begin at the first word he speaks, after «قال» or «يقول»; stop at his last word. When the narrator breaks in («ثم قال», «فقلت», «قال: وأشار بيده»), end the mark and open a new one after him. A verse he recites is inside his words."],

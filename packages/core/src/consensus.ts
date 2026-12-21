@@ -136,7 +136,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
       const prose = noSpaces(output.key).split("\n¶")[1];
       return [...output.lines.filter((l: string) => !l.startsWith("p:")).map(noSpaces), ...(prose ? ["p:" + prose] : [])];
     }
-    case "structure": case "isnad": case "names": case "purpose": case "rhetoric": case "said":
+    case "structure": case "isnad": case "names": case "purpose": case "rhetoric": case "said": case "gist":
       if (output?.none) return ["none"];
       return (output?.marks ?? []).map((m: any) => `${m.label}:${m.start ?? ""}-${m.end ?? ""}:${m.pair ?? ""}`);
     case "saj":
@@ -318,6 +318,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;
     case "scan": return output?.blank ? "قال إنها صفحة بلا نص" : `فرّغ ${counted(output?.verses ?? 0, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${output?.notes ? ` و${counted(output.notes, "حاشية واحدة", "حاشيتين", "حواشٍ", "حاشية")}` : ""}`;
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
+    case "gist": return `اختار من كلام المؤلف ${counted(output?.marks?.length ?? 0, "جملة واحدة", "جملتين", "جمل", "جملة")}`;
     case "structure": case "isnad": case "names": case "rhetoric": case "said": return output?.none ? "قال إن النص ليس فيه من كلام النبي ﷺ" : `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
     case "saj": { const rs = output?.runs ?? [], cl = rs.reduce((n: number, r: any) => n + r.clauses.length, 0); return `علّم ${counted(rs.length, "فقرة مسجوعة واحدة", "فقرتين مسجوعتين", "فقرات مسجوعة", "فقرة مسجوعة")} فيها ${counted(cl, "سجعة واحدة", "سجعتان", "سجعات", "سجعة")}`; }
     case "gloss": return `شرح ${counted(output?.glosses?.length ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")} من المعاجم`;

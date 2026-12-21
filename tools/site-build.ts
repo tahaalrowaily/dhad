@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../apps/site");
-const SHEETS = ["fonts", "base", "site", "loop", "look", "pages", "done", "books", "live", "signs", "first"];
+const SHEETS = ["fonts", "base", "site", "loop", "look", "pages", "done", "books", "live", "signs", "first", "views"];
 export const css = () => SHEETS.map((f) => fs.readFileSync(path.join(root, "styles", f + ".css"), "utf8").replace(/\r/g, "")).join("\n") + "\n";
 const script = (f: string) => fs.readFileSync(path.join(root, "public/a", f), "utf8").replace(/\r/g, "");
 export const version = (sheet: string) => crypto.createHash("sha256").update(sheet + script("site.js") + script("show.js")).digest("hex").slice(0, 10);

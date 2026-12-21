@@ -548,6 +548,7 @@ header p{text-wrap:pretty}
 .drs [lang=en]{text-wrap:balance}
 .ln-h a[target]{position:relative}.ln-h a[target]::after{content:"";position:absolute;inset:-9px -12px}
 
+/* Content views: lenses, marks, chain line, beats, quotation map, root tiles, timeline, rank ladder, page grid, chapter bars */
 /* ---------- content views: lenses over a text, marks on its words, notes beside it (docs/redesign/content-views.html) ---------- */
 .d-a{--h1:#b0651c;--h2:#2b5f93;--h3:#2f7a49;--h4:#8a3f86;--h5:#9c4a2b;--rf:#2b5f93;--ns:#2f7a49;--jr:#a35d17;--jz:#7a4f9a}
 [data-tone=night] .d-a{--h1:#f0a35a;--h2:#86b6ee;--h3:#7fcf98;--h4:#e2a0dc;--h5:#f09c7c;--rf:#86b6ee;--ns:#7fcf98;--jr:#f0a35a;--jz:#c9a6ee}
@@ -709,3 +710,4 @@ svg.arcs path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round}
 .pgg-c a:hover{transform:scale(1.6);position:relative;z-index:1}
 .pg-r[data-lens=i] .sc-t,.pg-r[data-lens=t] .sc-i{display:none}
 .pg-r[data-lens=i] .scn,.pg-r[data-lens=t] .scn{grid-template-columns:1fr}
+

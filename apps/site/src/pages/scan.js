@@ -1,5 +1,5 @@
 // A printed book kept as pictures: its pages, and one page with what was typed from it beside it.
-import { HOST, MONTHS, N, beside, count, crumbs, differing, esc, factsBox, fold, link, num, pager } from "../kit.js";
+import { HOST, MONTHS, N, beside, lenses, count, crumbs, differing, esc, factsBox, fold, link, num, pager } from "../kit.js";
 import { UNIT, byLine, face, first, href, keep } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, takeSheet, useBtn } from "../parts.js";
 import { api, enc, links } from "../data.js";
@@ -42,6 +42,8 @@ function chooser(p, at, q) {
 }
 /** A scan the catalogue does not hold yet is still read from the API. */
 const asWork = (it) => ({ i: -1, id: it.id, slug: it.id, title: it.title, author: it.author ?? "", died: 0, kind: "scan", hall: -1, size: it.pages, printed: Number((/1[5-9]\d\d/.exec(it.year ?? "") ?? [0])[0]), weight: 0, lead: -1 });
+/** Every page of the book as a square: the typed ones coloured and linked, this one framed. */
+const grid = (P, n, book) => { if (P.length < 2) return ""; const S = P.map(st), done = S.filter(Boolean).length; return `<div class="pgg"><p class="pgg-k"><span>${count(P.length, "صفحة واحدة", "صفحتان", "صفحات", "صفحة")}</span><span><i class="w"></i>${done ? count(done, "صفحة كُتبت", "صفحتان كُتبتا", "صفحات كُتبت", "صفحة كُتبت") : "لم تُكتب صفحة بعد"}</span></p><div class="pgg-c" style="--c:${Math.max(24, Math.ceil(Math.sqrt(P.length * 5)))}">${P.map((p, i) => (p.n === n ? `<b aria-current="page" title="الصفحة ${num(p.n)}"></b>` : S[i] ? `<a class="s${S[i]}" href="${book}/${p.n}" aria-label="الصفحة ${num(p.n)}"></a>` : "<i></i>")).join("")}</div></div>`; };
 const st = (p) => (p.status === "done" || p.state === "done" ? 2 : p.worked || p.state ? 1 : 0);
 
 export async function scan(c, id) {
@@ -82,7 +84,7 @@ export async function scanPage(c, id, n) {
     body: reading({
       type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", part ? part.full : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,
       st: s === 2 ? "موثوق" : undefined, why: s === 2 ? "كُتبت مرتين، واتفقت القراءتان" : two ? "قراءتان اختلفتا، وتنتظر ثالثة" : t ? "كُتبت مرة، وتنتظر قراءة ثانية" : "هذه صورتها، ونصها لم يُكتب بعد", act: s === 2 ? useBtn(at + "?use=1") : giveBtn(t ? "تطوّع للتحقق منها" : "تطوّع لكتابتها", { at: root(id) }),
-      rd: `<div class="scn${t ? "" : " one"}">${pic}${t ? `<div class="sc-t">${typedHtml(t)}${other}</div>` : ""}</div>`, next: beside(side(n - 1), side(n + 1), "صفحات الكتاب"), credits: T.map((x, i) => [i ? "القراءة الثانية" : "القراءة الأولى", x.owners]).filter((x) => x[1]?.length),
+      rd: `${grid(P, n, book)}${t ? lenses([["", "معاً"], ["i", "الصورة"], ["t", "النص"]], "") : ""}<div class="scn${t ? "" : " one"}">${pic}${t ? `<div class="sc-t">${typedHtml(t)}${other}</div>` : ""}</div>`, next: beside(side(n - 1), side(n + 1), "صفحات الكتاب"), credits: T.map((x, i) => [i ? "القراءة الثانية" : "القراءة الأولى", x.owners]).filter((x) => x[1]?.length),
       left: leftBox(s < 2 ? ["scan"] : [], "هذه الصفحة"), facts: factsBox([["الكتاب", `<a href="${book}">${esc(w.title)}</a>، ${count(P.length || w.size, ...U)}`], ["الصورة", await lender(env, id)]]), cite: `${cite}. ضاد، dhadproject.org`, err: t ? errBtn(at, cite) : "",
     }),
   };

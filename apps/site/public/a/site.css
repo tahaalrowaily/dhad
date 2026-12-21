@@ -608,3 +608,104 @@ header p{text-wrap:pretty}
 .lz-go{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;font:500 15px/1 var(--fd);color:var(--mute);text-decoration:none;border:1.5px dashed var(--line2)}@media(hover:hover){.lz-go:hover{color:var(--ink);border-color:var(--ink)}}
 .lz button+.lz-go{margin-inline-start:10px}.wit+.wit{margin-inline-start:14px}
 .t-proverb h1{font-size:clamp(32px,6vw,52px);line-height:1.6}
+
+/* a chain of men as one line: the author first, the Prophet ﷺ last */
+.cl{list-style:none;margin:4px 0 18px;padding:4px 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.cl::before{content:"";position:absolute;top:31px;right:calc(50%/var(--n));left:calc(50%/var(--n));height:2px;background:var(--line)}
+.cl li{min-width:0}.cl a,.cl li>span{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--ink);padding:0 1px}
+.cl small{font:400 11px/16px var(--fd);color:var(--mute);height:16px;font-variant-numeric:tabular-nums}
+.cl i{width:22px;height:22px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;font:600 10px/1 var(--fd);font-style:normal;transition:transform .2s var(--ease,ease)}
+.cl a:hover i{transform:scale(1.18);background:var(--ink);color:var(--bg)}
+.cl li.cl-p i{border-color:#c9a21c;background:var(--mark)}
+.cl b{font:500 11px/1.35 var(--fd);text-align:center;word-break:keep-all;overflow-wrap:normal;hyphens:none}
+@container (min-width:700px){.cl b{font-size:12.5px}.cl small{font-size:12px}}
+.hd-up{background:var(--soft);border-radius:99px;padding:0 9px!important;margin-inline-end:4px;font:500 13px/1.7 var(--fd);white-space:nowrap}
+/* figures of speech that come in pairs: a curve between the two when they share a line, their name over each when they do not */
+[data-arc]{position:relative}
+svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.arcs path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round}
+.mk.tg{position:relative}.mk.tg::after{content:attr(data-m);position:absolute;bottom:100%;right:50%;transform:translateX(50%);font:500 11px/1 var(--fd);color:var(--c);white-space:nowrap;margin-bottom:-2px;pointer-events:none}
+.pg-r:not([data-lens=r]) .mk.tg::after{display:none}
+.pg-r[data-lens=r] [data-arc]{line-height:2.7}
+/* a poem: the rhyme letter, and the beats of the feet */
+.by .rh{color:var(--h1)}
+.wz-f .ft{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.ft .bt{display:flex;gap:3px;align-items:center;height:10px}.bt i{display:block;height:6px;border-radius:3px;background:var(--ink)}.bt i.s{width:6px}.bt i.l{width:16px}
+.ft small{font:400 12px/1 var(--ft);color:var(--mute)}.ft.odd .bt i{background:var(--h1)}.ft.odd small{color:var(--h1)}
+
+/* a book part: every quotation on one bar the length of the part */
+.qmap{position:sticky;top:var(--rbb,138px);z-index:29;background:var(--bg);padding:10px 0 8px;margin:0 0 14px}
+.qm-b{position:relative;height:22px;border-radius:6px;background:var(--soft);overflow:hidden}
+.qm-b a{position:absolute;top:3px;bottom:3px;border-radius:2px;transform:translateX(50%);transition:transform .2s var(--ease,ease)}
+.qm-b a:hover,.qm-b a:focus-visible{transform:translateX(50%) scaleY(1.25)}
+.qm-q{--q:var(--h2)}.qm-h{--q:var(--h1)}.qm-p{--q:var(--h3)}.qm-o{--q:var(--mute)}
+.qm-b a{background:var(--q)}
+.qm-f{position:absolute;top:0;bottom:0;right:var(--at,0);width:var(--sz,12%);border:2px solid var(--ink);border-radius:6px;pointer-events:none;min-width:14px}
+.qm-k{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font:400 13px/1.6 var(--fd);color:var(--mute)}
+.qm-k span{display:inline-flex;align-items:center;gap:6px}.qm-k span::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--q)}
+.pro .say{color:var(--say)}.qm-s{--q:var(--say)}
+:root{--say:#8a5a0e}[data-tone=night]{--say:#e0b25a}
+
+/* a dictionary entry: the root as tiles, the meanings on one line, the root across the dictionaries */
+.rtl{display:flex;gap:8px;margin:0 0 18px}
+.rtl span{width:48px;height:52px;display:grid;place-items:center;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font:500 28px/1 var(--ft);color:var(--ink)}
+.ent.sn-t .sn-p{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px 10px 14px;padding-inline-start:calc(14px + 2em);margin:0 0 10px;position:relative}
+.ent.sn-t .sn-p::before{inset-inline-start:12px;top:14px}
+.ent.sn-t .sn-p+.sn-p::after{content:"";position:absolute;inset-inline-start:calc(12px + .75em);top:-12px;height:12px;width:2px;background:var(--line2)}
+.dtl{list-style:none;margin:0 0 10px;padding:0;position:relative}
+.dc .dtl li{padding:0;border:0}
+.dtl a::before{content:"";grid-column:2;grid-row:1;justify-self:center;align-self:stretch;width:2px;background:var(--line);margin:-7px 0}
+.dtl li:first-child a::before{align-self:end;height:calc(50% + 7px);margin:0 0 -7px}.dtl li:last-child a::before{align-self:start;height:calc(50% + 7px);margin:-7px 0 0}
+.dtl small{grid-column:1;grid-row:1}.dtl i{grid-column:2;grid-row:1;justify-self:center;z-index:1}.dtl b{grid-column:3;grid-row:1}
+.dtl a{display:grid;grid-template-columns:5.2em 16px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;text-decoration:none;color:var(--ink)}
+.dtl small{font:400 13px/1.4 var(--fd);color:var(--mute);text-align:end;font-variant-numeric:tabular-nums}
+.dtl i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);position:relative;transition:transform .2s var(--ease,ease)}
+.dtl b{font:500 16px/1.5 var(--fd)}
+.dtl a:hover i{transform:scale(1.2)}.dtl a:hover b{text-decoration:underline;text-underline-offset:4px}
+.dtl [aria-current] i{background:var(--mark);border-color:var(--ink)}.dtl [aria-current] b{font-weight:600}
+
+/* a narrator: Ibn Hajar's word, its place among his ranks, the six books */
+.mn-p .gr{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}
+.mn-p .gr span{font:400 14px/1.5 var(--fd);color:var(--mute)}
+.mn-p .gr b{font:600 clamp(34px,7vw,48px)/1.35 var(--ft);color:var(--ink)}
+.lad{margin:0 0 26px}
+.lad ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lad li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:7px 12px;border-radius:10px;font:400 15px/1.5 var(--fd);color:var(--mute)}
+.lad li span{font:500 12px/1 var(--fd);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.lad li.on{background:var(--card);border:1.5px solid var(--ink);color:var(--ink);font-weight:500}.lad li.on span{background:var(--ink);color:var(--bg)}
+.lad details{margin-top:8px}.lad summary{cursor:pointer;font:500 14px/1.6 var(--fd);color:var(--mute);list-style:none;padding:6px 0}.lad summary::-webkit-details-marker{display:none}
+.lad summary::before{content:"+";display:inline-block;width:1.2em}.lad details[open] summary::before{content:"−"}
+.lad details[open]~ol,.lad:has(details[open])>ol{display:none}
+.six{list-style:none;margin:6px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.six li{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.six li:not(.on):not(.pt) b{color:var(--mute);font-weight:400}
+.six li b{font:500 15px/1.5 var(--fd)}.six li small{font:400 12px/1.5 var(--fd);color:var(--mute)}
+.six li.on{border:1.5px solid var(--ink);background:var(--card)}
+.six li.pt{border-color:var(--ink)}
+@container (min-width:700px){.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* a translated book: each chapter a bar as long as the chapter, filled as far as it is translated; the names; the original under a paragraph */
+.chb{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;height:64px;align-items:end}
+.chb a{display:block;height:calc(var(--h)*64px);border-radius:5px;background:var(--soft);position:relative;overflow:hidden;transition:transform .2s var(--ease,ease)}
+.chb a i{position:absolute;inset:auto 0 0 0;height:calc(var(--f)*100%);background:#3f7a52}
+[data-tone=night] .chb a i{background:#6fb486}
+.chb a:hover{transform:translateY(-2px)}.chb [aria-current] a{outline:2px solid var(--ink);outline-offset:2px}
+.chb-k{display:flex;justify-content:space-between;font:400 12px/1.6 var(--fd);color:var(--mute);margin:6px 0 18px}
+.nmc{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nmc li{display:inline-flex;align-items:baseline;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;max-width:100%}
+.nmc b{font:500 16px/1.5 var(--ft)}.nmc bdi{font:400 13px/1.5 var(--fd);color:var(--mute);overflow-wrap:anywhere}
+.og{margin:-4px 0 18px}.og summary{display:inline-flex;cursor:pointer;list-style:none;font:500 13px/1 var(--fd);color:var(--mute);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px}
+.og summary::-webkit-details-marker{display:none}.og summary:hover{color:var(--ink);border-color:var(--ink)}
+.og[open] summary{background:var(--soft)}.og p{margin:10px 0 0;font:400 16px/1.75 Georgia,"Times New Roman",serif;color:var(--mute);text-align:start}
+
+/* a scanned book: all its pages as squares; the page as image, text or both */
+.pgg{margin:0 0 18px}
+.pgg-k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font:400 13px/1.6 var(--fd);color:var(--mute);margin:0 0 8px}
+.pgg-k span{display:inline-flex;align-items:center;gap:6px}.pgg-k i.w{width:10px;height:10px;border-radius:2px;background:var(--h2)}
+.pgg-c{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:1px}
+.pgg-c>*{aspect-ratio:1;border-radius:1.5px;background:var(--soft);display:block}
+.pgg-c a.s1{background:color-mix(in srgb,var(--h2) 55%,var(--soft))}.pgg-c a.s2{background:var(--h2)}
+.pgg-c b{background:var(--ink);outline:2px solid var(--mark);outline-offset:1px}
+.pgg-c a:hover{transform:scale(1.6);position:relative;z-index:1}
+.pg-r[data-lens=i] .sc-t,.pg-r[data-lens=t] .sc-i{display:none}
+.pg-r[data-lens=i] .scn,.pg-r[data-lens=t] .scn{grid-template-columns:1fr}

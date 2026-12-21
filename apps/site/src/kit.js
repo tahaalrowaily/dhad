@@ -131,3 +131,9 @@ export function spanned(t, S = []) {
 }
 /** A part that opens and closes: its name, one line of what is in it, and the part itself. */
 export const foldOpen = (id, t, body, sub = "", open = false) => (body ? `<details class="od fo" id="${id}"${open ? " open" : ""}><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>` : "");
+
+/** A chain of men as one line of circles, from the book's author to the last; above each the year he died, under it his name. */
+export const chainLine = (N) => (N.length < 2 ? "" : `<ol class="cl" style="--n:${N.length}">${N.map((m, i) => `<li${m.pb ? ' class="cl-p"' : ""}>${m.href ? `<a href="${esc(m.href)}">` : "<span>"}<small>${m.year ? num(m.year) : ""}</small><i>${m.pb ? "" : num(i + 1)}</i><b>${esc(m.name)}</b>${m.href ? "</a>" : "</span>"}</li>`).join("")}</ol>`);
+/** The beats of the feet of Arabic verse: a dot a moving letter alone, a bar a moving letter with a still one. */
+const BEATS = { "فعولن": "sll", "فعولُ": "sls", "فعو": "sl", "مفاعيلن": "slll", "مفاعلن": "slsl", "مفاعيلُ": "slls", "فاعلن": "lsl", "فعِلن": "ssl", "فعلن": "ssl", "فاعلاتن": "lsll", "فعلاتن": "ssll", "فاعلاتُ": "lsls", "فالاتن": "lll", "مستفعلن": "llsl", "متفعلن": "slsl", "مستعلن": "lssl", "مفاعلتن": "slssl", "متفاعلن": "sslsl", "مفعولات": "llls", "مفعولن": "lll", "فعْلن": "ll", "فاعلْ": "ls", "فعولْ": "sll" };
+export const foot = (f, odd) => { const p = BEATS[f] ?? BEATS[f.replace(/[\u064b-\u0652]/g, "")] ?? ""; return `<span class="ft${odd ? " odd" : ""}"${odd ? ' title="تغيّرت عن أكثر ما في القصيدة"' : ""}>${p ? `<span class="bt" aria-hidden="true">${[...p].map((c) => `<i class="${c}"></i>`).join("")}</span>` : ""}<small>${esc(f)}</small></span>`; };

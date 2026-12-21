@@ -48,7 +48,7 @@ P.home = { t: "", html: () => `
 <section class="wrap page"><header class="s-h"><h2>أهداف نبلغها معاً</h2><a class="go" href="#give">كل العمل المتاح، ${num(18331918)} مهمة</a></header>${goals()}</section>
 <section class="wrap page use-h"><div><h2>ما اتُّفق عليه للجميع</h2><p class="lede">ضع بيتاً أو آية أو حديثاً في موقعك أو تطبيقك أو بحثك، بمصدره، بلا مقابل ولا تسجيل.</p><a class="go" href="#use">استخدم النصوص</a></div>
   <figure class="site"><div class="s-b" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">your-site.com</span></div><blockquote><div class="bayt"><p>${L0.a}</p><p>${L0.b}</p></div><cite>المتنبي، عن ضاد</cite></blockquote></figure></section>
-<section class="wrap page srcs"><header class="s-h"><h2>الشركاء والمصادر</h2><a class="go" href="#about">٣٧ مصدراً</a></header><ul>${LOGOS.map(l => `<li><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"></li>`).join("")}</ul></section>`,
+<section class="wrap page srcs"><header class="s-h"><h2>الشركاء والمصادر</h2><a class="go" href="#sources">٣٧ مصدراً</a></header><ul>${LOGOS.map(l => `<li><img src="img/${l[0]}" alt="${l[1]}" loading="lazy"></li>`).join("")}</ul></section>`,
   on(m) {
     let i = 0, tm; const st = $("#st", m), show = (n, by) => { i = n; $$("[data-st]", m).forEach((b, j) => b.setAttribute("aria-selected", j === n)); st.innerHTML = stage(n); fit(st); st.classList.remove("in"); void st.offsetWidth; st.classList.add("in"); $("#st-go", m).href = "#" + STAGE[n].go; if (by) clearInterval(tm); };
     $$("[data-st]", m).forEach(b => b.onclick = () => show(+b.dataset.st, 1)); st.classList.add("in");

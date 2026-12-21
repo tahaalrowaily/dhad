@@ -42,3 +42,5 @@ export * from "./printauthor.ts";
 export * from "./harakat.ts";
 export * from "./takhrij.ts";
 export * from "./lost.ts";
+export * from "./settle.ts";
+export * from "./witness.ts";

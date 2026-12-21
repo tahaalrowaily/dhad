@@ -30,7 +30,7 @@ P.poem = { t: "على قدر أهل العزم", html: () => reader({ door: "poe
     facts: [["الشاعر", "المتنبي", "poet"], ["البحر", "الطويل", "aruz"], ["القافية", "الميم المضمومة"], ["الغرض", "المديح"]],
     tools: `<button class="chip" data-under aria-pressed="false">الشرح تحت الأبيات</button>`,
     matn: `<ol class="qs">${PL.map((l, i) => `<li data-i="${i}" tabindex="0"><span class="q-n">${num(i + 1)}</span><p>${l.a}</p><p>${l.b}</p><div class="q-u">${l.m}</div></li>`).join("")}</ol>`,
-    tabs: [["m", "المعنى"], ["w", "الوزن"], ["i", "الإعراب"], ["b", "البلاغة"], ["q", "من ذكره"]],
+    tabs: [["m", "المعنى"], ["w", "الوزن"], ["i", "الإعراب"], ["b", "البلاغة"], ["s", "المصادر"]],
     foot: by([["التشكيل والوزن", "اسم المتطوّع", "اسم المتطوّع"], ["الشرح", "اسم المتطوّع", "اسم المتطوّع"], ["الإعراب", "اسم المتطوّع", "اسم المتطوّع"]]) + `<nav class="nx" aria-label="قصائد أخرى"><a href="#poet"><small>ديوان المتنبي</small>١٣٧ قصيدة</a><a href="#aruz"><small>على بحر الطويل</small>٢٠ قصيدة للمتنبي</a></nav>` }),
   on(m) {
     margin(m, { head: i => `البيت ${num(i + 1)}`, cite: i => `${PL[i].a}\n${PL[i].b}\nالمتنبي، ديوان المتنبي، القصيدة ١٢٣، البيت ${num(i + 1)}. ضاد، dhadproject.org`, note: (t, i) => { const l = PL[i], c = D.poem.cites.find(x => x[0] === i); return {
@@ -38,11 +38,13 @@ P.poem = { t: "على قدر أهل العزم", html: () => reader({ door: "poe
       w: () => `<div class="wz"><p>${l.a}</p>${feet(l.fa)}<p>${l.b}</p>${feet(l.fb)}</div><p class="key2"><span class="bt"><i><b class="l"></b></i></span>صوت طويل<span class="bt"><i><b class="s"></b></i></span>صوت قصير</p><a class="go" href="#aruz">بحر الطويل، واسمع إيقاعه</a>`,
       i: () => pairs(wordsOf(l).map((w, k) => [w, l.i[k] || ""])),
       b: () => l.r ? `<p class="say">${l.r}</p>` : "",
-      q: () => c ? c[1].map(said).join("") : "" }[t](); } });
+      s: () => poemSources(i, c ? c[1].map(said).join("") : "") }[t](); } });
     const u = $("[data-under]", m); u.onclick = () => { const on = $(".qs", m).classList.toggle("un"); u.setAttribute("aria-pressed", on); };
   } };
 
 /* ---------- a sura ---------- */
+/** Words the grammarians read two ways, both right: [sura:aya:word]. */
+const BOTH = { "112:1:3": ["خبر ثانٍ مرفوع", "بدل مرفوع"] };
 const SR = { 103: ["العصر", "مكية"], 112: ["الإخلاص", "مكية"], 1: ["الفاتحة", "مكية"] }, tafs = ["المختصر في التفسير", "التفسير الميسر", "الطبري", "ابن كثير", "البغوي", "القرطبي", "السعدي"];
 P.sura = { t: a => "سورة " + (SR[a] || SR[103])[0], html: a => { const n = SR[a] ? +a : 103, S = D.suras[n]; return reader({ door: "quran", wide: "su", trail: [["القرآن الكريم", "door-quran"], [`سورة ${SR[n][0]}`]], title: `سورة ${SR[n][0]}`, facts: [["رقمها", num(n)], ["آياتها", num(S.length)], ["نزولها", SR[n][1]]],
     tools: `<button class="chip" data-cs aria-pressed="false">لوّن الإعراب</button>`,
@@ -52,9 +54,9 @@ P.sura = { t: a => "سورة " + (SR[a] || SR[103])[0], html: a => { const n = S
   on(m, a) { const n = SR[a] ? +a : 103, S = D.suras[n]; let T = 0;
     margin(m, { start: n === 103 ? 2 : 0, head: i => `الآية ${num(S[i].n)}`, cite: i => `﴿${S[i].w.join(" ")}﴾ [${SR[n][0]}: ${num(S[i].n)}]. ضاد، dhadproject.org`, note: (t, i) => { const v = S[i]; return {
       t: () => `<div class="scr">${tafs.map((x, k) => `<button class="chip" aria-pressed="${k === 0}">${x}</button>`).join("")}</div><p class="old lg">${v.t}</p><p class="src">المختصر في تفسير القرآن الكريم، مركز تفسير. من موسوعة القرآن الكريم</p>`,
-      i: () => `<ul class="ir">${v.w.map((w, k) => `<li class="${v.c[k] ? CASE[v.c[k]] || "" : ""}"><b>${w}</b><span>${v.g[k]}</span></li>`).join("")}</ul>`,
+      i: () => `<ul class="ir">${v.w.map((w, k) => `<li class="${v.c[k] ? CASE[v.c[k]] || "" : ""}"><b>${w}</b><span>${BOTH[`${n}:${v.n}:${k}`] ? `<em class="bo">وجهان</em>${BOTH[`${n}:${v.n}:${k}`].join("، <i>أو</i> ")}` : v.g[k]}</span></li>`).join("")}</ul>`,
       w: () => n === 103 && i === 2 ? pairs([["بالصبر", `من الجذر <a class="ln" href="#word">ص ب ر</a>، وهو حبس النفس عن الجزع`], ["تواصوا", "أوصى بعضهم بعضاً، من الجذر و ص ي"], ["الصالحات", "من الجذر ص ل ح"]]) : n === 103 && i === 1 ? pairs([["خسر", "نقصان وهلاك، من الجذر خ س ر"]]) : "",
-      p: () => `<ul class="chk"><li>${dot()}${dot()}<span>مشروع تنزيل<small>هو النص المعروض هنا، كما هو</small></span></li><li>${dot()}${dot()}<span>موسوعة القرآن الكريم<small>توافقه حرفاً بحرف</small></span></li><li>${dot()}${dot()}<span>الموسوعة القرآنية<small>توافقه حرفاً بحرف</small></span></li></ul>` }[t](); } });
+      p: () => `<ul class="chk srl"><li>${spine()}<span>مشروع تنزيل<small>هو النص المعروض هنا، كما هو</small></span></li><li>${spine()}<span>موسوعة القرآن الكريم<small>توافقه حرفاً بحرف</small></span></li><li>${spine()}<span>الموسوعة القرآنية<small>توافقه حرفاً بحرف</small></span></li></ul>` }[t](); } });
     const c = $("[data-cs]", m); c.onclick = () => { const on = $(".mus", m).classList.toggle("cl"); c.setAttribute("aria-pressed", on); $(".mus .key", m).hidden = !on; };
   } };
 

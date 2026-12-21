@@ -1381,6 +1381,10 @@
    360,
    579
   ],
+  "antaraepomaara00antauoft": [
+   360,
+   438
+  ],
   "aqqalruyah00sula": [
    360,
    576
@@ -1441,6 +1445,10 @@
    360,
    626
   ],
+  "b31350598": [
+   360,
+   580
+  ],
   "badialzuhr00ibni": [
    360,
    597
@@ -1460,6 +1468,34 @@
   "brokenwings00gibr_1": [
    360,
    548
+  ],
+  "bsb10219188": [
+   360,
+   472
+  ],
+  "bsb10249530": [
+   360,
+   586
+  ],
+  "bsb10622624": [
+   360,
+   513
+  ],
+  "bsb11047419": [
+   360,
+   613
+  ],
+  "bsb11053077": [
+   360,
+   460
+  ],
+  "bsb11541269": [
+   360,
+   578
+  ],
+  "bub_gb_hvnfAAAAMAAJ": [
+   360,
+   615
   ],
   "bub_gb_rpVCAAAAcAAJ": [
    360,
@@ -1589,9 +1625,17 @@
    360,
    512
   ],
+  "essenzderrechenk00amil": [
+   360,
+   632
+  ],
   "fairneny2023701900farn": [
    360,
    492
+  ],
+  "fatalqarblar00muamuoft": [
+   360,
+   610
   ],
   "fkhirmuf00mufa": [
    360,
@@ -1636,6 +1680,10 @@
   "hdhsharalimmalal00taft": [
    360,
    522
+  ],
+  "histoiredelexp00niku": [
+   360,
+   620
   ],
   "histoiredesberb00abda": [
    360,
@@ -1857,6 +1905,10 @@
    360,
    582
   ],
+  "kitbalmuribf00ibnsuoft": [
+   360,
+   506
+  ],
   "kitbalmushtabihf00dhah": [
    360,
    576
@@ -1921,6 +1973,10 @@
    360,
    581
   ],
+  "ldpd_6017227_000": [
+   360,
+   634
+  ],
   "ldpd_in00033985276_000": [
    354,
    570
@@ -1928,6 +1984,10 @@
   "lediwantextearab00umar": [
    360,
    603
+  ],
+  "lesprairiesdor01masduoft": [
+   360,
+   637
   ],
   "lessances01simi": [
    360,
@@ -1944,6 +2004,10 @@
   "liberexpugnation00bald": [
    360,
    477
+  ],
+  "liberpoesisetpoe00ibnq": [
+   360,
+   637
   ],
   "libriwakediideme00muamuoft": [
    360,
@@ -2293,6 +2357,16 @@
    360,
    523
   ],
+  "citation/0001CantaraIbnShaddad.Mucallaqa.ShamAY0038527": [
+   360,
+   438,
+   "antaraepomaara00antauoft"
+  ],
+  "citation/0041LabidIbnRabica.Mucallaqa.ShamAY0038523": [
+   360,
+   472,
+   "bsb10219188"
+  ],
   "citation/0139IbnMuqaffac.KalilaWaDimna.LAL2022011101": [
    360,
    622,
@@ -2307,6 +2381,16 @@
    360,
    552,
    "kitabaltaj00jid8uoft"
+  ],
+  "citation/0259HunaynIbnIshaq.RisalaFiMaTurjima.GRAR000054": [
+   360,
+   580,
+   "b31350598"
+  ],
+  "citation/0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785": [
+   360,
+   637,
+   "liberpoesisetpoe00ibnq"
   ],
   "citation/0279Baladhuri.AnsabAshraf.Shamela0009773": [
    360,
@@ -2327,6 +2411,16 @@
    360,
    554,
    "in.ernet.dli.2015.362213"
+  ],
+  "citation/0346Istakhri.MasalikWaMamalik.Shamela0011680": [
+   360,
+   613,
+   "bsb11047419"
+  ],
+  "citation/0346Mascudi.MurujDhahab.JK010344": [
+   360,
+   637,
+   "lesprairiesdor01masduoft"
   ],
   "citation/0387KatibKhwarizmi.MafatihCulum.JK001148": [
    360,
@@ -2373,6 +2467,11 @@
    553,
    "kitabfihialnukat01umaruoft"
   ],
+  "citation/0597IbnJawzi.TalqihFuhum.Shamela0006700": [
+   360,
+   578,
+   "bsb11541269"
+  ],
   "citation/0626YaqutHamawi.MucjamBuldan.Shamela0023735": [
    360,
    608,
@@ -2393,10 +2492,20 @@
    600,
    "biographicaldict00yayi"
   ],
+  "citation/0678IbnAhmadCizzDinMaqdisi.KashfAsrar.JK010259": [
+   360,
+   586,
+   "bsb10249530"
+  ],
   "citation/0681IbnKhallikan.WafayatAcyan.Shamela0001000": [
    360,
    498,
    "vitaeillustriumv01amad"
+  ],
+  "citation/0685IbnSacidMaghribi.Mughrib.Shamela0006633": [
+   360,
+   506,
+   "kitbalmuribf00ibnsuoft"
   ],
   "citation/0709IbnTiqtaqa.FakhriFiAdab.JK010372": [
    360,
@@ -2407,6 +2516,16 @@
    360,
    465,
    "kitbtequoymalb00abal"
+  ],
+  "citation/0739SafiDinHanbali.Marasid.Shamela0011484": [
+   360,
+   615,
+   "bub_gb_hvnfAAAAMAAJ"
+  ],
+  "citation/0779IbnBattuta.Rihla.Shamela0011769": [
+   360,
+   634,
+   "ldpd_6017227_000"
   ],
   "citation/0801CabdLatifIbnMalak.MabariqAzhar.ShamAY0035990": [
    360,
@@ -2443,15 +2562,35 @@
    592,
    "nukhbatalfikarfm00ibna"
   ],
+  "citation/0852SirajDinIbnWardi.KharidatCajaib.Shamela0003298": [
+   360,
+   513,
+   "bsb10622624"
+  ],
   "citation/0872Zahiri.ZubdatKashf.MMS00026": [
    360,
    551,
    "kitbzubdatkashfa00hirguoft"
   ],
+  "citation/0880IbnAhmadShamsDinAsyuti.IthafAkhissa.Sham19Y0014045": [
+   360,
+   460,
+   "bsb11053077"
+  ],
+  "citation/0918IbnQasimShamsDinGhazzi.FathQarib.Shamela0035120": [
+   360,
+   610,
+   "fatalqarblar00muamuoft"
+  ],
   "citation/1014MullaCaliQari.SharhShifa.Shamela0009918": [
    360,
    531,
    "sharalshif00qral"
+  ],
+  "citation/1031BahaDinCamili.KhulasatHisab.WikisourceAr": [
+   360,
+   632,
+   "essenzderrechenk00amil"
   ],
   "citation/1041Maqqari.NafhTib.Shamela0001002": [
    360,
@@ -2462,6 +2601,11 @@
    360,
    575,
    "kitbalamalmalahf00nbul"
+  ],
+  "citation/1243NiqulaTurki.TamallukFaransawiyyaAqtarMisriyya.HindawiCC": [
+   360,
+   620,
+   "histoiredelexp00niku"
   ],
   "citation/1255Shawkani.NaylAwtar.JK000165": [
    360,

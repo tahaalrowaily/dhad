@@ -45,3 +45,5 @@
 .st{grid-template-columns:1fr;min-height:0}.st-m{min-height:250px;padding-block:30px}.st-n{border:0;border-top:1px solid var(--line);min-height:330px;padding:22px 18px;justify-content:flex-start}.st-t button{flex:1 0 0;padding:0 4px;min-height:62px}.st-t button span:not(.lt){display:none}
 .band>.wrap{grid-template-columns:1fr;gap:28px}.cv{height:92vw}.goals{grid-template-columns:1fr;gap:26px}.use-h{grid-template-columns:1fr;gap:26px}.srcs img{height:34px;max-width:104px}.srcs ul{gap:22px 30px}
 }
+/* between a phone and a wide screen: two rows of doors, and a menu that stays on one line */
+@media(min-width:861px) and (max-width:1180px){.doors{display:grid;grid-template-columns:repeat(3,1fr);height:auto}.dr{height:268px}.dr svg{height:158px;bottom:-26px;left:-14px}.dr-b{display:none}}

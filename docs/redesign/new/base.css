@@ -77,3 +77,5 @@ footer .f-l svg{height:92px;width:auto;fill:#f6f5f1;overflow:visible}footer .f-l
 footer .f-n{margin-top:40px;padding-top:18px;border-top:1px solid #2a2d33;font-size:14px}
 @media(max-width:860px){footer .f-g{grid-template-columns:1fr 1fr}footer .f-l{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nav a,.nav button{white-space:nowrap;flex:none}
+@media(min-width:861px) and (max-width:1080px){.nav a,.nav button{padding-inline:9px}.top .q{flex:0 1 150px;min-width:0}}

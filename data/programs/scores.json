@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "programs": [
   {
    "id": 1,
@@ -10,27 +10,27 @@
    "dir": "programs/baseline",
    "image": "node",
    "registered_at": "2026-11-29 03:35:23",
-   "scored_at": "2026-12-14 21:33:43",
-   "hidden_lines": 695,
+   "scored_at": "2026-12-21 12:19:44",
+   "hidden_lines": 620,
    "hidden": {
-    "lines": 695,
-    "letters": 13339,
-    "words": 3292,
+    "lines": 620,
+    "letters": 11816,
+    "words": 2916,
     "mismatched": 0,
-    "der": 0.6693,
-    "der_no_end": 0.6893,
-    "wer": 0.9803
+    "der": 0.6706,
+    "der_no_end": 0.6915,
+    "wer": 0.9805
    },
    "practice": {
-    "lines": 1795,
-    "letters": 34553,
-    "words": 8596,
+    "lines": 1986,
+    "letters": 38132,
+    "words": 9501,
     "mismatched": 0,
-    "der": 0.6641,
-    "der_no_end": 0.6875,
+    "der": 0.664,
+    "der_no_end": 0.6886,
     "wer": 0.9717
    },
-   "seconds": 1,
+   "seconds": 0,
    "error": null
   }
  ]

@@ -46,3 +46,16 @@ test("links: record copies each field it gives, and needs one at least", () => {
   assert.equal(checkLinks(task, { task: task.id, links: [{ id: "c1", yes: true, field: "editor", quote: "محمد أبو الفضل" }] }).verdict, "REJECTED");
   assert.equal(checkLinks(task, { task: task.id, links: [] }).verdict, "REJECTED");
 });
+
+test("links: nuzul is the report under the verse, not the verse or the chain's words alone", () => {
+  // A made-up passage in al-Wahidi's layout: his quotation of the verse, a chain, then the report.
+  const t = "قوله تعالى: {كلمات الآية هنا} {12} . أخبرنا فلان قال حدثنا فلان عن رجل قال: نزلت في قوم من أهل المدينة كانوا يقولون ما لا يفعلون فعاتبهم الله";
+  const task: LinkTask = { id: "nuzul/quran/s002a0012", section: "nuzul", unit: { id: "quran/2:12", title: "2:12" },
+    candidates: [{ id: "wahidi", source: { title: "أسباب النزول", author: "الواحدي" }, text: t, at: [t.indexOf("{"), t.indexOf("}") + 1] }] };
+  const sub = (quote: string) => checkLinks(task, { task: task.id, links: [{ id: "wahidi", yes: true, quote }] }) as any;
+  assert.equal(sub("نزلت في قوم من أهل المدينة كانوا يقولون ما لا يفعلون فعاتبهم الله").verdict, "ACCEPTED");
+  assert.equal(sub("قوله تعالى: {كلمات الآية هنا}").verdict, "REJECTED"); // the verse quotation itself
+  assert.equal(sub("نزلت في قوم").verdict, "REJECTED"); // too short
+  assert.equal(sub("نزلت في قوم من أهل مكة كانوا يقولون ما لا يفعلون").verdict, "REJECTED"); // not in the passage
+  assert.equal(checkLinks(task, { task: task.id, links: [{ id: "wahidi", yes: false }] }).verdict, "ACCEPTED");
+});

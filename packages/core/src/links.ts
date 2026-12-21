@@ -6,7 +6,8 @@
 //
 // Kinds (LINK_KINDS): occasion (مناسبة القصيدة), quotedby (من ينقل عن الكتاب), difev (دليل الاختلاف), record
 // (سجل الطبعة), place (وضع نسخة في مكانها), sense (المعنى الواحد في المعاجم), first (أول استعمال), across (الراوي في
-// كتب أخرى), nihaya (من كتب غريب الحديث), sharh (الربط بالشروح), books (الإعراب في كتب الإعراب); more join by adding a rule.
+// كتب أخرى), nihaya (من كتب غريب الحديث), sharh (الربط بالشروح), books (الإعراب في كتب الإعراب), nuzul (سبب النزول); more
+// join by adding a rule.
 
 import { matchKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
@@ -86,6 +87,10 @@ export const LINK_KINDS: Record<string, LinkRule> = {
   books: {
     min: 3, max: 80, price: 3,
     what: "Each candidate is the place where a book of Quran i'rab (al-Nahhas's I'rab al-Quran, or al-Ukbari's al-Tibyan) treats this verse (\"unit.title\" is sura:verse). Say yes when it gives the i'rab of a word of this verse there, and copy that i'rab, word for word (3 to 80 words). Say no when the passage is about another verse. Copy the book; never write any of the Quran's words yourself.",
+  },
+  nuzul: {
+    min: 6, max: 220, place: { outside: true, within: 6000 }, price: 3,
+    what: "The candidate is what al-Wahidi's Asbab al-Nuzul says under this verse (\"at\" is his quotation of it; \"unit.title\" is sura:verse). Say yes when it reports why, when or about whom the verse came down, and copy that report, word for word: from the first word of what the Companion or the Successor says (after the chain «أخبرنا… عن ابن عباس قال:») to the end of the report, as al-Wahidi has it (6 to 220 words). Say no when the passage gives no reason for this verse. Copy the book; never write any of the Quran's words yourself, and never judge a report or its chain.",
   },
   record: {
     min: 1, max: 20, fields: ["editor", "publisher", "place", "year", "title"], price: 2,

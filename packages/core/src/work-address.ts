@@ -2,7 +2,7 @@
 // Task ids are <section>/<work>/<unit>, so one start of an id, without its section, names every task of a work.
 
 /** The sections a work's tasks may be in, in the order they are given: what others build on comes first. */
-export const WORK_ORDER = ["scan", "titlepage", "meter", "dictionary", "proverb", "bio", "structure", "citation", "isnad", "said", "irab", "gloss", "purpose", "rhetoric", "names", "lemma", "verse", "saj", "evidence", "morph", "sense", "first", "occasion", "sharh", "wit", "lost", "takhrij", "nihaya", "across", "pacross", "books", "quotedby", "difev", "place", "harakat", "wd", "record"];
+export const WORK_ORDER = ["scan", "titlepage", "meter", "dictionary", "proverb", "bio", "structure", "citation", "isnad", "said", "irab", "gloss", "purpose", "rhetoric", "names", "gist", "lemma", "verse", "saj", "evidence", "morph", "sense", "first", "occasion", "sharh", "wit", "lost", "takhrij", "nihaya", "across", "pacross", "books", "quotedby", "difev", "place", "harakat", "wd", "record"];
 /** The sections whose task is the work itself: their id ends with the work's. */
 export const WHOLE_WORK = new Set(["titlepage", "record"]);
 /** How a section's ids begin. The vowels of a scanned page hang on the page's own id. */

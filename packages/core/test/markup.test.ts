@@ -40,3 +40,20 @@ test("a marked span of a poem falls on the words of its halves, also across a li
   const g = gatherMarks(t, [{ owner: "a", output: { marks: [{ label: "antithesis", start: 0, end: 4, pair: [5, 9] }] } }]);
   assert.deepEqual([g[0].start, g[0].end, g[0].at], [0, 4, [5, 9]]);
 });
+
+test("markup: gist is one to three whole sentences of the part, 8 to 60 words each", () => {
+  // A made-up part: three sentences; the second carries what it is about.
+  const text = "قال المؤلف في أول هذا الباب كلاماً قصيراً. والمقصود من هذا الباب كله بيان أن الكرم خلق يحمد في كل زمان ومكان. ثم ذكر أمثلة كثيرة على ذلك";
+  const task = { id: "gist/demo/part001", text };
+  const key = "والمقصود من هذا الباب كله بيان أن الكرم خلق يحمد في كل زمان ومكان.";
+  const mark = (s: string) => ({ ...sp(text, s), label: "gist" });
+  const ok = checkMarkup("gist", task, { task: task.id, marks: [mark(key)] }) as any;
+  assert.equal(ok.verdict, "ACCEPTED", ok.reason);
+  const no = (marks: any[]) => checkMarkup("gist", task, { task: task.id, marks }).verdict;
+  assert.equal(no([mark("بيان أن الكرم خلق يحمد في كل زمان ومكان.")]), "REJECTED"); // not from the sentence's start
+  assert.equal(no([mark("ثم ذكر أمثلة")]), "REJECTED"); // too short
+  assert.equal(no([mark(key), mark(key)]), "REJECTED"); // overlap
+  assert.equal(no([]), "REJECTED");
+  const many = [mark(key), mark(key), mark(key), mark(key)];
+  assert.equal(no(many), "REJECTED"); // more than three
+});

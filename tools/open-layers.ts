@@ -3,6 +3,7 @@
 //
 //   names/<book part>   the people, places, tribes and books a part of a book names   (from structure/<book part>)
 //   gloss/<book part>   its hard words, explained from the dictionaries               (from structure/<book part>)
+//   gist/<book part>    the part in its author's own sentences (one to three)         (from structure/<book part>)
 //   lemma/hadith/<id>   the root of every word of a narration                         (from gloss/hadith/<id>)
 //   morph/<misbah>/<e>  the verb classes and derived forms a root's entry names       (from dict/<misbah>/<e>)
 //
@@ -30,6 +31,8 @@ const MISBAH = "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145", SECTIO
 const open = (from: string, to: string, section: string, price: string, a: string, b: string, where = "") =>
   `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, rnd) SELECT '${to}' || substr(id, ${from.length + 1}), '${section}', json_set(payload, '$.id', '${to}' || substr(id, ${from.length + 1}), '$.section', '${section}'), ${price}, '${VERSION}', abs(random() % 1000000000) / 1000000000.0 FROM tasks WHERE id >= '${a}' AND id < '${b}' AND +section = '${SECTION[from.split("/")[0]] ?? from.split("/")[0]}'${where};`;
 
+/** The kinds every book part gets, and their price. gist (2026-12-21): the part in its author's own sentences. */
+const KINDS = ["names", "gloss", "gist"], PRICE: Record<string, string> = { names: "20", gloss: "20", gist: "6" };
 const COLLECTIONS = ["abudawud", "ahmad", "bukhari", "ibnmajah", "malik", "muslim", "nasai", "tirmidhi"];
 /** Where to cut the books' ids so that no statement takes more than about a thousand parts: the database answers nothing
  *  else while one runs. sizes: [a book's id, its parts]. Every id falls in some range, a book not listed too. */
@@ -44,7 +47,7 @@ export function cutsOf(sizes: [string, number][], most = 1000): string[] {
 }
 export function layersSql(sizes: [string, number][] = []): string[] {
   const out: string[] = [], cuts = cutsOf(sizes);
-  for (const k of ["names", "gloss"]) for (let i = 1; i < cuts.length; i++) out.push(open("structure/", k + "/", k, "20", "structure/" + cuts[i - 1], "structure/" + cuts[i]));
+  for (const k of KINDS) for (let i = 1; i < cuts.length; i++) out.push(open("structure/", k + "/", k, PRICE[k], "structure/" + cuts[i - 1], "structure/" + cuts[i]));
   for (const c of COLLECTIONS) for (let d = 0; d <= 9; d++) out.push(open("gloss/hadith/", "lemma/hadith/", "lemma", `min(20, 2 + ${BYTES} / 100)`, `gloss/hadith/${c}/${d}`, `gloss/hadith/${c}/${d < 9 ? d + 1 : ":"}`, ` AND ${BYTES} BETWEEN 1 AND ${LONGEST}`));
   // After Mukhtar al-Sihah (tools/morph-tasks.ts), al-Misbah al-Munir is the dictionary that most often names a verb's class.
   out.push(open("dict/", "morph/", "morph", "12", `dict/${MISBAH}/`, `dict/${MISBAH}0`, " AND length(json_extract(payload, '$.root')) = 3 AND json_extract(payload, '$.part') IS NULL"));
@@ -55,7 +58,7 @@ export function layersSql(sizes: [string, number][] = []): string[] {
 export function booksSql(sizes: [string, number][], version = VERSION, most = 700): string[] {
   const groups: string[][] = []; let n = Infinity;
   for (const [id, size] of sizes) { if (n + size > most) { groups.push([]); n = 0; } groups.at(-1)!.push(id); n += size; }
-  return ["names", "gloss"].flatMap((k) => groups.map((g) => `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, rnd) SELECT '${k}/' || substr(t.id, 11), '${k}', json_set(t.payload, '$.id', '${k}/' || substr(t.id, 11), '$.section', '${k}'), 20, '${version}', abs(random() % 1000000000) / 1000000000.0 FROM (SELECT value AS book FROM json_each('${JSON.stringify(g).replace(/'/g, "''")}')) b CROSS JOIN tasks t ON t.id >= 'structure/' || b.book || '/' AND t.id < 'structure/' || b.book || '0' AND +t.section = 'structure';`));
+  return KINDS.flatMap((k) => groups.map((g) => `INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, rnd) SELECT '${k}/' || substr(t.id, 11), '${k}', json_set(t.payload, '$.id', '${k}/' || substr(t.id, 11), '$.section', '${k}'), ${PRICE[k]}, '${version}', abs(random() % 1000000000) / 1000000000.0 FROM (SELECT value AS book FROM json_each('${JSON.stringify(g).replace(/'/g, "''")}')) b CROSS JOIN tasks t ON t.id >= 'structure/' || b.book || '/' AND t.id < 'structure/' || b.book || '0' AND +t.section = 'structure';`));
 }
 
 if (import.meta.main) {

@@ -10,6 +10,8 @@
 //   purpose    poems        what the poem is for (مدح، هجاء، رثاء…), one to three, no spans
 //   rhetoric   poems        simile, metaphor, metonymy, antithesis, contrast, wordplay; a wordplay pair must
 //                           look alike and an antithesis pair be two different words
+//   gist       book parts   the part summed up in its author's own words: one to three whole sentences (8 to 60
+//                           words each) that carry what the part is about; shown where two owners mark the same
 
 import { matchKey, editDistance } from "./normalize.ts";
 import { words } from "./baseline.ts";
@@ -27,6 +29,7 @@ export const MARKUP: Record<string, MarkupSchema> = {
   said: { on: "part", maxWords: 600, labels: { said: "كلام النبي ﷺ" } },
   names: { on: "poem", maxWords: 6, labels: { person: "علم", place: "مكان", tribe: "قبيلة", book: "كتاب", group: "جماعة", day: "يوم من أيام العرب" } },
   purpose: { on: "poem", maxWords: 0, labels: {}, whole: ["مدح", "هجاء", "رثاء", "غزل", "فخر", "وصف", "حكمة", "زهد", "اعتذار", "عتاب", "شكوى", "حنين", "خمر", "طرد", "وعظ"] },
+  gist: { on: "part", maxWords: 60, labels: { gist: "خلاصة" } },
   rhetoric: { on: "poem", maxWords: 25, labels: { simile: "تشبيه", metaphor: "استعارة", metonymy: "كناية", antithesis: "طباق", contrast: "مقابلة", wordplay: "جناس" }, pairs: ["antithesis", "wordplay"] },
 };
 
@@ -89,6 +92,7 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
   // A part of a book holds many more names than a poem, and the same ones again and again: each is marked once there.
   const once = section === "names" && /\/part\d+$/.test(task.id), most = once ? 400 : 150, named = new Set<string>();
   if (ms.length > most) return no(`At most ${most} marks.`);
+  if (section === "gist" && ms.length > 3) return no("At most three sentences: the ones that carry what the part is about.");
   const inText = (s: Span | undefined) => !!s && Number.isInteger(s.start) && Number.isInteger(s.end) && s.start >= 0 && s.end > s.start && s.end <= task.text.length;
   const out: any[] = [];
   for (const [i, m] of ms.entries()) {
@@ -101,6 +105,11 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
     if (once) { const k = `${m.label}:${matchKey(span)}`; if (named.has(k)) return no(`${at}: «${span}» is marked already; in a book, mark a name once, where it first comes`); named.add(k); }
     if (section === "structure" && m.label === "verse" && !/\.\.\.|…|%~%|%/.test(span)) return no(`${at}: a verse inside prose shows its two halves (… or %)`);
     if (section === "structure" && m.label === "heading" && n > 15) return no(`${at}: a heading has at most 15 words`);
+    if (section === "gist") {
+      if (n < 8) return no(`${at}: a sentence of the summary has at least 8 words`);
+      if (!sentenceEdge(task.text, m.start, m.end)) return no(`${at}: mark a whole sentence, from the word after a stop (. ؟ ! : ؛ or a new line) to its own stop`);
+      if (ms.some((o, j) => j !== i && o.start < m.end && m.start < o.end)) return no(`${at}: two sentences overlap`);
+    }
     if (section === "said") {
       const before = matchKey(`${task.lead ?? ""} ${task.text.slice(0, m.start)}`).split(" ").filter(Boolean);
       if (!SAYS.test(before.slice(-8).join(" "))) return no(`${at}: the words just before «${span.slice(0, 40)}…» do not say that someone speaks (قال، يقول…): mark only what the text gives as said`);
@@ -177,6 +186,16 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
     if (outside.length > 2) return no(`«${outside.slice(0, 6).join(" ")}» lies outside every chain: mark the whole chain (each route its own chain)`);
   }
   return { verdict: "ACCEPTED" as const, checker: MARKUP_CHECKER_VERSION, output: { marks: out } };
+}
+
+/** A whole sentence: what stands before it is the text's start or a stop, and it ends at a stop or the text's end. A comma
+ *  counts too, since the old books are lightly punctuated; quotation marks and brackets around the stop do not matter. */
+const STOP = /[.!؟?:؛;،,\n]/;
+export function sentenceEdge(text: string, start: number, end: number): boolean {
+  let a = start - 1; while (a >= 0 && /[\s«»"'()\[\]{}﴾﴿-]/.test(text[a])) a--;
+  let b = end; while (b < text.length && /[\s«»"'()\[\]{}﴾﴿-]/.test(text[b])) b++;
+  const last = text.slice(start, end).trimEnd().replace(/[«»"'()\[\]{}﴾﴿-]+$/, "").slice(-1);
+  return (a < 0 || STOP.test(text[a])) && (b >= text.length || STOP.test(text[b]) || STOP.test(last));
 }
 
 /** The task for a marked section: from a book part (citation task) or a poem (meter task). */

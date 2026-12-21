@@ -42,7 +42,7 @@ export const SIGNS = {
   // a wave under a wrong word
   spell: S("spell", P("M23 7h18v11H23z", "hl") + P("M27 12.5h10", "wr ok") + P("M7 27h10M23 27h18", "wr") + P("M23 34q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0", "wv bad") + P("M7 41h22", "wr")),
 };
-const OF = { verse: "meter", compare: "tr", terms: "tr", titlepage: "scan", harakat: "scan", author: "scan", record: "scan", place: "scan", difev: "scan", isnad: "hadith", said: "proverb", takhrij: "hadith", nihaya: "gloss", across: "bio", books: "irab", nuzul: "quran", purpose: "diwan", occasion: "diwan", sharh: "gloss", wit: "book", lost: "diwan", citation: "proverb", structure: "book", saj: "meter", quotedby: "proverb", wd: "names", dictionary: "dict", sense: "dict", morph: "lemma", evidence: "dict", first: "dict", pacross: "proverb", oss: "spell", translate: "tr", poem: "diwan", verses: "diwan", ayat: "quran", had: "hadith", words: "dict", occ: "dict" };
+const OF = { verse: "meter", compare: "tr", terms: "tr", titlepage: "scan", harakat: "scan", author: "scan", record: "scan", place: "scan", difev: "scan", isnad: "hadith", said: "proverb", takhrij: "hadith", nihaya: "gloss", across: "bio", books: "irab", nuzul: "quran", gist: "book", purpose: "diwan", occasion: "diwan", sharh: "gloss", wit: "book", lost: "diwan", citation: "proverb", structure: "book", saj: "meter", quotedby: "proverb", wd: "names", dictionary: "dict", sense: "dict", morph: "lemma", evidence: "dict", first: "dict", pacross: "proverb", oss: "spell", translate: "tr", poem: "diwan", verses: "diwan", ayat: "quran", had: "hadith", words: "dict", occ: "dict" };
 /** The drawing of a kind of text or work, or nothing when it has none. */
 export const sign = (k) => SIGNS[k] ?? SIGNS[OF[k]] ?? "";
 

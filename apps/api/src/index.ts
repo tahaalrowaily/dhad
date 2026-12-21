@@ -603,6 +603,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
       lines.push(`The chain ends: «${task.lead ?? ""}» (the words before the text).`);
     }
   }
+  if (task.section === "gist") {
+    lines[2] = 'Sum up this part of a book in its author\'s own words: mark the one to three whole sentences that carry what it is about { task, marks: [{ text: "<the sentence, copied exactly>", label: "gist" }] }. Each runs from the word after a stop (. ؟ ! : ؛ ، or a new line) to its own stop, 8 to 60 words; never an example, a chain of narrators, a verse or a quotation. Never write a word of your own. Shown on the page where two owners mark the same sentence. Check with: dhad check <file>.';
+    if (task.book) lines.push(`Book: ${task.book.title}, by ${task.book.author}. Part ${task.book.part} of ${task.book.parts}.`);
+  }
   if (MARKUP[task.section] && task.hadith && !chainCollection(task.id)) lines.push(`Narration: ${task.hadith} (its text, as the collection gives it; a Quran quotation stands between ﴿ ﴾).`);
   if (task.section === "names" && task.book) lines.push(`Book: ${task.book.title}, by ${task.book.author}. Part ${task.book.part} of ${task.book.parts}. Mark each name once, where it first comes in the part.`);
   if (task.section === "verse") {
@@ -2705,7 +2709,7 @@ async function partDetail(env: Env, id: string, edition: string | null = null) {
   const sajRows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind("saj/" + id.slice("citation/".length)).all<{ owner: string; output: string }>()).results;
   const saj = sajRows.length ? { owners: new Set(sajRows.map((r) => r.owner)).size, runs: JSON.parse(sajRows[sajRows.length - 1].output).runs } : null;
   // Headings and verses inside the prose, and the chains of narrators: each mark with how many owners gave it.
-  const rest = id.slice("citation/".length), lids = ["structure", "isnad", "saj", "names", "gloss"].map((s) => `${s}/${rest}`);
+  const rest = id.slice("citation/".length), lids = ["structure", "isnad", "saj", "names", "gloss", "gist"].map((s) => `${s}/${rest}`);
   const { tasks, work } = await layerWork(env, lids);
   const layers: Record<string, any> = {};
   for (const lid of lids) {

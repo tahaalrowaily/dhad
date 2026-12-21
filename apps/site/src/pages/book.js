@@ -24,7 +24,7 @@ const verses = (L, F) => `<ol class="pm">${L.map((l, i) => { const f = F?.[i]; r
 export async function bookPart(c, w, n) {
   const { env, C, q } = c, id = `${w.id}/${pad(n)}`, ed = /^[\w.-]{2,90}$/.test(q.ed ?? "") ? q.ed : "", d = await api(env, "/api/part/" + enc(id) + (ed ? "?edition=" + encodeURIComponent(ed) : ""));
   if (!d?.text && !d?.view) return null;
-  const at = `${href(w)}/${n}`, b = d.book, Y = d.layers ?? {}, poet = first(w.author), here = `الجزء ${num(n)}`, cite = `${poet ? poet + "، " : ""}${w.title}، ${here}`, back = [...readCrumbs("book"), [esc(cutTo(w.title, 34)), href(w)]];
+  const at = `${href(w)}/${n}`, b = d.book, Y = d.layers ?? {}, poet = first(w.author), here = `الجزء ${num(n)}`, cite = `${poet ? poet + "، " : ""}${w.title}، ${here}`, back = [...readCrumbs("book"), [esc(w.title), href(w)]];
   const found = (d.found ?? []).slice().sort((a, x) => a.start - x.start), runs = d.saj?.runs ?? [], slips = d.slips ?? [], view = ed && d.view, v = view ? "books" : ["notes", "saj", "books"].includes(q.v) ? q.v : "";
   const said = view || !d.text ? [] : [...d.text.matchAll(/«[^«»0-9]{6,}»/g)].filter((m) => /(?:[:：]|(?:^|\s)[فو]?(?:قال|قالت|قالوا|يقول|يقولون|تقول|قلت|قلنا|قيل|يقال|سمعته يقول))\s*$/.test(d.text.slice(Math.max(0, m.index - 24), m.index))).map((m) => ({ start: m.index, end: m.index + m[0].length, say: 1 })).filter((x) => !found.some((f) => f.start < x.end && f.end > x.start));
   const spans = view ? view.diffs.map((x) => ({ s: x.start, e: x.end, open: '<em class="df">', close: "</em>" }))

@@ -187,6 +187,16 @@ if (secs.length && !calm) {
   lit(); root.classList.add("one-in"); new ResizeObserver(lit).observe($("main"));
 }
 
+/* ---------- a lens over a text: what a marked word says, under it ---------- */
+const unpop = () => { $(".mkp")?.remove(); $$(".mk.on,.wr-w.on").forEach((m) => m.classList.remove("on")); };
+function popMark(m) {
+  const was = m.classList.contains("on"); unpop(); if (was) return;
+  const p = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span"); p.className = "mkp"; p.setAttribute("role", "status");
+  b.textContent = m.textContent; s.textContent = m.dataset.m; p.append(b, s); app.append(p); m.classList.add("on");
+  const r = m.getClientRects()[0] ?? m.getBoundingClientRect(), w = p.offsetWidth, x = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+  p.style.top = scrollY + r.bottom + 10 + "px"; p.style.left = scrollX + x + "px"; p.style.setProperty("--ax", r.left + r.width / 2 - x + "px");
+}
+$$(".lz[hidden]").forEach((l) => { l.hidden = false; });
 /* ---------- every click ---------- */
 const jump = (id) => { const u = document.getElementById(id); if (!u) return false; u.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); u.classList.add("fl"); setTimeout(() => u.classList.remove("fl"), 1500); return true; };
 addEventListener("click", (e) => {
@@ -204,6 +214,10 @@ addEventListener("click", (e) => {
   if ((x = at("[data-tkcopy]"))) return copyText($("pre:not([hidden]) code", x.closest(".tk")).textContent, x);
   if ((x = at("[data-n]"))) { const a = x.closest(".ask"); $$("[data-n]", a).forEach((b) => b.setAttribute("aria-pressed", b === x)); ask(a); return; }
   if ((x = at("[data-way]"))) { const k = x.closest(".tk"); $$("[data-way]", k).forEach((b) => b.setAttribute("aria-pressed", b === x)); $$("pre", k).forEach((p) => { p.hidden = !p.classList.contains("w-" + x.dataset.way); }); return; }
+  if (!at(".mk,.mkp,.wr-w")) unpop();
+  if ((x = at("[data-lens]"))) { const pg = x.closest(".pg-r"); $$("[data-lens]", x.parentNode).forEach((b) => b.setAttribute("aria-pressed", b === x)); if (pg) pg.dataset.lens = x.dataset.lens; unpop(); return; }
+  if ((x = at(".mk[data-m]")) && x.closest(`[data-lens="${x.dataset.k}"]`)) return void popMark(x);
+  if ((x = at(".wr-w"))) { const on = !x.classList.contains("on"); unpop(); x.classList.toggle("on", on); return; }
   if ((x = at("[data-whole]"))) { const f = x.closest(".bq"), on = f.classList.toggle("all"); x.setAttribute("aria-expanded", on); x.textContent = on ? "أقل" : "النص كاملاً"; return; }
   if ((x = at('[role="tab"]'))) return show?.contains(x) ? undefined : tab(x);
   if ((x = at("a.skip"))) { e.preventDefault(); $("#main").focus(); return; }
@@ -213,7 +227,7 @@ addEventListener("click", (e) => {
   if ((x = at("a[data-sheet]"))) { e.preventDefault(); mark(x); return void openLink(x); }
   if ((x = at("a[data-keep]"))) { try { sessionStorage.setItem("dhad-y", JSON.stringify([new URL(x.href).pathname, scrollY])); } catch { /* none */ } return; }
   if (at("a,button,input,select,summary,label")) return;
-  if ((x = at(".rd [data-u]")) && !String(getSelection())) { const a = $("a[data-sheet]", x); if (a) { mark(a); openLink(a); } }
+  if ((x = at(".rd [data-u]")) && !at(".un") && !String(getSelection())) { const a = $("a[data-sheet]", x); if (a) { mark(a); openLink(a); } }
 });
 const mark = (a) => { const u = a.closest(".rd [data-u]"); if (!u) return; $$(".rd .on").forEach((x) => x.classList.remove("on")); u.classList.add("on"); };
 addEventListener("change", (e) => { const s = e.target; if (s.matches("select[data-f]")) { const f = s.form; trim(f); f.submit(); } });
@@ -224,6 +238,7 @@ addEventListener("submit", (e) => {
 });
 addEventListener("keydown", (e) => {
   const t = e.target, f = t.closest?.(".sf");
+  if (e.key === "Escape" && $(".mkp,.wr-w.on")) { unpop(); return; }
   if (e.key === "Escape") { const b = f && $(".sg:not([hidden])", f); if (b) { hideSg(b); $("input", f).focus(); } else if (!shutComfort(true)) closeSheet(); return; }
   if (f && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const b = $(".sg", f); if (!b || b.hidden) return; const L = $$("a", b), i = L.indexOf(document.activeElement), j = i + (e.key === "ArrowDown" ? 1 : -1); if (!L.length) return; e.preventDefault(); j < 0 ? $("input", f).focus() : L[Math.min(L.length - 1, j)].focus(); return; }
   const r = t.closest?.('[role="tab"]'); if (r && /^Arrow/.test(e.key)) { e.preventDefault(); const L = $$('[role="tab"]', r.parentNode), n = L[(L.indexOf(r) + (/Left|Down/.test(e.key) ? 1 : -1) + L.length) % L.length]; n.focus(); show?.contains(n) ? show.dispatchEvent(new CustomEvent("show-tab", { detail: n.dataset.k })) : tab(n); return; }

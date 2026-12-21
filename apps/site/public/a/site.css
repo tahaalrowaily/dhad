@@ -548,3 +548,47 @@ header p{text-wrap:pretty}
 .drs [lang=en]{text-wrap:balance}
 .ln-h a[target]{position:relative}.ln-h a[target]::after{content:"";position:absolute;inset:-9px -12px}
 
+/* ---------- content views: lenses over a text, marks on its words, notes beside it (docs/redesign/content-views.html) ---------- */
+.d-a{--h1:#b0651c;--h2:#2b5f93;--h3:#2f7a49;--h4:#8a3f86;--h5:#9c4a2b;--rf:#2b5f93;--ns:#2f7a49;--jr:#a35d17;--jz:#7a4f9a}
+[data-tone=night] .d-a{--h1:#f0a35a;--h2:#86b6ee;--h3:#7fcf98;--h4:#e2a0dc;--h5:#f09c7c;--rf:#86b6ee;--ns:#7fcf98;--jr:#f0a35a;--jz:#c9a6ee}
+.lz{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 22px}.lz[hidden]{display:none}
+.lz button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:inherit;font:500 15px/1 var(--fd);cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.lz button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}@media(hover:hover){.lz button[aria-pressed=false]:hover{border-color:var(--ink)}}
+.mk{border-radius:3px;text-decoration:underline transparent;text-underline-offset:.36em;text-decoration-thickness:1.5px;transition:background-color .2s,box-shadow .2s,text-decoration-color .2s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-lens=g] .mk.k-g{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--mute);cursor:pointer}
+[data-lens=r] .mk.k-r{box-shadow:inset 0 -.15em 0 var(--c);cursor:pointer}
+[data-lens=n] .mk.k-n{background:color-mix(in srgb,var(--c) 17%,transparent);cursor:pointer}
+[data-lens=s] .mk.k-s{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--mark) 65%,transparent) 60%)}
+.mk.on{background:color-mix(in srgb,var(--mark) 55%,transparent)!important}
+.mkp{position:absolute;z-index:30;max-width:min(340px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 14px 10px;font:400 15px/1.7 var(--fd);box-shadow:0 8px 28px #0003;animation:mkp .16s ease-out}
+.mkp b{display:block;font:400 17px/1.6 var(--ft)}.mkp::before{content:"";position:absolute;top:-6px;left:var(--ax,50%);translate:-50% 0;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+@keyframes mkp{from{opacity:0;translate:0 -4px}}@media(prefers-reduced-motion:reduce){.mkp{animation:none}.mk,.lz button{transition:none}}
+.lzl{display:none;margin:-6px 0 26px;padding:12px 16px 6px;border-radius:var(--rad);background:var(--card);border:1px solid var(--line)}.lzl h3{font-size:14px;color:var(--mute);font-weight:500;margin:14px 0 4px}
+[data-lens=g] .lzl-g,[data-lens=r] .lzl-r,[data-lens=n] .lzl-n,.lz[hidden]~.lzl{display:block}
+.lzk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin:2px 0 8px}.lzk span::before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-inline-end:6px}
+.fos{margin-top:clamp(26px,4cqw,40px)}.fo>summary b{font-size:17px}.fo>div>.nar{margin-bottom:24px}.fo .wrd{margin-top:8px}
+.hd-in{margin-bottom:6px}.hd-up{text-decoration:none;color:var(--mute);padding:0 4px;border-radius:4px}@media(hover:hover){.hd-up:hover{background:var(--soft)}}
+/* words in a row, each with its parsing under it, coloured by its case */
+.wr{display:flex;flex-wrap:wrap;gap:12px 14px;margin:6px 0 4px}
+.wr-w{display:flex;flex-direction:column;align-items:center;min-width:48px;max-width:9.5em;text-align:center;cursor:default;border-radius:6px;outline-offset:3px}
+.wr-w b{font-weight:400;padding:0 3px 2px;border-bottom:3px solid var(--cc,var(--line2))}.wr-q b{font:400 calc(25px*var(--rs))/1.75 "Amiri Quran",Amiri,serif}.wr-t b{font:400 calc(21px*var(--rs))/1.7 var(--ft)}
+.wr-w small{font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:4px}.wr-w i{display:none}
+.wr-w.c-rf{--cc:var(--rf)}.wr-w.c-ns{--cc:var(--ns)}.wr-w.c-jr{--cc:var(--jr)}.wr-w.c-jz{--cc:var(--jz)}
+.wr-w:focus-visible i,.wr-w.on i{display:block;position:absolute;z-index:5;margin-top:4.6em;max-width:280px;background:var(--ink);color:var(--bg);font:400 14px/1.6 var(--fd);font-style:normal;border-radius:10px;padding:7px 12px;text-align:start}.wr-w{position:relative}
+.wr-k{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mute);margin:10px 0 0}.wr-k span::before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--cc,var(--line2));vertical-align:middle;margin-inline-end:6px}
+.wr-k .c-rf{--cc:var(--rf)}.wr-k .c-ns{--cc:var(--ns)}.wr-k .c-jr{--cc:var(--jr)}.wr-k .c-jz{--cc:var(--jz)}
+/* a note set beside its line on a wide page, under it on a phone */
+.mg{display:grid;gap:10px 34px}@container (min-width:820px){.mg{grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);align-items:start}}
+.mg-n{font:400 calc(17px*var(--rs))/1.85 var(--ft);color:var(--mute);border-inline-start:2px solid var(--line2);padding-inline-start:16px}.mg-n>b:first-child{display:block;font:500 13.5px/1.6 var(--fd);color:var(--ink);margin-bottom:2px}
+.mg-n p{margin:0 0 .5em}
+/* a poem: its rubric, then each verse with what its lens shows under it */
+.rub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 18px}.rub span{font-size:14px;color:var(--mute);border:1px solid var(--line2);border-radius:7px;padding:2px 10px}
+.t-poem .lz{justify-content:center;margin-bottom:26px}.lzl-k{background:none;border:0;padding:0;margin:-14px 0 20px;text-align:center}.lzl-k .lzk{justify-content:center}
+.fnr{font:600 .45em/1 var(--fd);color:var(--mute);vertical-align:.9em;padding:0 1px}
+.fnl{list-style:none;margin:2px 0 0;padding:0;font:400 calc(16px*var(--rs))/1.8 var(--fd);color:var(--mute);white-space:normal}.fnl li{display:flex;gap:8px;align-items:baseline}.fnl li>span{font-size:12px;min-width:1.2em}.fnl b{font:400 calc(18px*var(--rs))/1.7 var(--ft);color:var(--ink)}
+.wzu{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,6cqw,64px)}@container (max-width:640px){.wzu{grid-template-columns:1fr;row-gap:6px}}
+.rdg .st-n{font-size:14px;color:var(--mute);margin:4px 0 0}.wit{display:inline-block;font:400 14px/1.6 var(--fd);color:var(--mute);margin-top:4px;text-decoration:none;border-bottom:1px solid var(--line2)}@media(hover:hover){.wit:hover{color:var(--ink)}}
+.pg-r:not([data-lens=g]) .lz:not([hidden])~.pm :is(.fnr,.fnl),.pg-r:not([data-lens=w]) .lz:not([hidden])~.pm .wzu{display:none}
+.lz~.pm .un:not(:has(>:not(.fnl,.wzu)))>:first-child{margin-top:6px}
+.lz-go{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;font:500 15px/1 var(--fd);color:var(--mute);text-decoration:none;border:1.5px dashed var(--line2)}@media(hover:hover){.lz-go:hover{color:var(--ink);border-color:var(--ink)}}
+.lz button+.lz-go{margin-inline-start:10px}.wit+.wit{margin-inline-start:14px}

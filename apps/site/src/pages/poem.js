@@ -1,5 +1,5 @@
 // A diwan, and a poem: the text first, then its sense, its meter, its parsing, and what the books say of it.
-import { HOST, N, bare, beside, copyBtn, count, crumbs, dot, esc, factsBox, fold, num, part, pager, pairs, rootChips, seg, url } from "../kit.js";
+import { HOST, HUE, N, bare, beside, copyBtn, count, crumbs, dot, esc, factsBox, fold, lensKey, lenses, mk, num, part, pager, pairs, rootChips, seg, url } from "../kit.js";
 import { died, first, href } from "../works.js";
 import { CARD, bq, errBtn, foldQ, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeBox, takeSheet, useBtn, v2 } from "../parts.js";
 import { api, enc, often } from "../data.js";
@@ -39,6 +39,23 @@ const readingsOf = (l) => (l.readings ?? []).map((x) => `<p class="st-n">في ا
 const verse = (l, at, under = "") => `<li class="by${l.ajuz ? "" : " one"}" id="v${l.n}" data-u><a class="by-n" href="${at}?line=${l.n}" data-sheet aria-label="ما وراء البيت ${num(l.n)}">${num(l.n)}</a><div class="hs s">${esc(sadr(l))}</div><div class="hs j">${esc(ajuz(l))}</div>${under ? `<div class="un">${under}</div>` : ""}</li>`;
 const wazn = (l, at) => `<li class="by" id="v${l.n}" data-u><a class="by-n" href="${at}?line=${l.n}" data-sheet aria-label="ما وراء البيت ${num(l.n)}">${num(l.n)}</a>${[["s", sadr(l), l.sadr_feet], ["j", ajuz(l), l.ajuz_feet]].map(([k, t, f]) => `<div><div class="hs ${k}">${esc(t)}</div>${f ? `<div class="wz-f">${ws(f).map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>`).join("")}</li>`;
 
+/** The words of one half, with the marks volunteers put on them, and the numbers of the words explained under the verse. */
+const halfOf = (l, h, notes) => {
+  const W = ws(h === "sadr" ? sadr(l) : ajuz(l)), o = W.map(() => ""), z = W.map(() => ""), K = [];
+  const M = (l.marks ?? []).filter((m) => m.half === h && MARK[m.label] && (m.layer === "names" || m.layer === "rhetoric") && m.from >= 0 && m.from <= m.to && m.to < W.length).sort((a, b) => a.to - a.from - (b.to - b.from));
+  for (const m of M) { if (K.some(([a, b]) => m.from <= b && m.to >= a && !(m.from >= a && m.to <= b) && !(a >= m.from && b <= m.to))) continue; K.push([m.from, m.to]); o[m.from] = mk(m.layer === "names" ? "n" : "r", MARK[m.label], HUE[m.label]) + o[m.from]; z[m.to] += "</span>"; }
+  for (const x of notes) if (x.h === h) z[x.i] = `<sup class="fnr">${num(x.k)}</sup>` + z[x.i];
+  return W.map((w, i) => o[i] + esc(w) + z[i]).join(" ");
+};
+/** A verse as the diwan prints it, and under it what each lens shows: the words explained, the feet, the prints that differ, the books that quote it. */
+const verseFull = (C, d, l, at) => {
+  const notes = []; let k = 0;
+  for (const x of (l.glosses ?? []).filter((x) => x.explain)) { let p = null; for (const h of ["sadr", "ajuz"]) { const i = ws(h === "sadr" ? sadr(l) : ajuz(l)).findIndex((w, j) => bare(w) === bare(x.word) && !notes.some((n) => n.h === h && n.i === j)); if (i >= 0) { p = { h, i }; break; } } notes.push({ ...(p ?? {}), k: ++k, x }); }
+  const wit = new Set((d.witnesses ?? []).filter((x) => x.line === l.n).map((x) => x.book)).size, foot = (f) => `<div class="wz-f">${ws(f).map((x) => `<span>${esc(x)}</span>`).join("")}</div>`;
+  const under = `${notes.length ? `<ol class="fnl">${notes.map(({ k, x }) => `<li><span>${num(k)}</span><b>${esc(x.word)}</b> ${esc(arabic(x.explain))}${refAt(C, x.entry) ? ` <a class="lk" href="${refAt(C, x.entry)}">مادة «${esc(rootName(x.root))}»</a>` : ""}</li>`).join("")}</ol>` : ""}${l.sadr_feet ? `<div class="wzu">${foot(l.sadr_feet)}${l.ajuz_feet ? foot(l.ajuz_feet) : ""}</div>` : ""}${(l.readings ?? []).length ? `<a class="wit" href="${at}?line=${l.n}" data-sheet>تختلف فيه الطبعات</a>` : ""}${wit ? `<a class="wit" href="${at}?line=${l.n}" data-sheet>استشهد به في ${wit === 1 ? "كتاب واحد" : wit === 2 ? "كتابين" : count(wit, "كتاب", "كتابين", "كتب", "كتاباً")}</a>` : ""}`;
+  return `<li class="by${l.ajuz ? "" : " one"}" id="v${l.n}" data-u><a class="by-n" href="${at}?line=${l.n}" data-sheet aria-label="ما وراء البيت ${num(l.n)}">${num(l.n)}</a><div class="hs s">${halfOf(l, "sadr", notes)}</div><div class="hs j">${halfOf(l, "ajuz", notes)}</div>${under ? `<div class="un">${under}</div>` : ""}</li>`;
+};
+
 export async function poem(c, w, n) {
   const { env, C, q } = c, id = `meter/${w.id}/${P(n)}`, d = await api(env, "/api/poem/" + enc(id)); if (!d?.lines?.length) return null;
   const at = `${href(w)}/${n}`, Y = d.layers ?? {}, L = d.lines, poet = first(w.author) || d.poem?.poet || "", name = L[0].sadr, cite = `${poet ? poet + "، " : ""}${w.title}، القصيدة ${num(n)}`, has = (k) => (Y[k]?.owners ?? 0) > 0 && Y[k].n > 0, feetOn = L.some((l) => l.sadr_feet);
@@ -48,15 +65,19 @@ export async function poem(c, w, n) {
   if (q.use) return sheetOr(c, takeSheet(takeOf(d, L, { at, cite, poet, w, n })), { path: at, title: `استخدم «${name}»`, crumbs: [...back, [esc(name), at]] });
 
   const base = `${w.id}/${P(n)}`, [occ, sharh, lost, place, difev] = await Promise.all(["occasion", "sharh", "lost", "place", "difev"].map((k) => linksOf(env, k, base)));
-  const explained = has("gloss") || has("rhetoric") || has("names") || sharh.length, inBooks = (d.witnesses ?? []).length || (d.quoted_in ?? []).length || lost.length || place.length || difev.length || prints.rows.length;
-  const views = [["", "النص", at], ...(explained ? [["sharh", "الشرح", at + "?v=sharh"]] : []), ...(feetOn ? [["wazn", "الوزن", at + "?v=wazn"]] : []), ...(has("irab") ? [["irab", "الإعراب", at + "?v=irab"]] : []), ...(inBooks ? [["books", "في الكتب", at + "?v=books"]] : [])], v = views.some((x) => x[0] === q.v) ? q.v : "";
+  const inBooks = sharh.length || (d.witnesses ?? []).length || (d.quoted_in ?? []).length || lost.length || place.length || difev.length || prints.rows.length;
+  const views = [["", "النص", at], ...(has("irab") ? [["irab", "الإعراب", at + "?v=irab"]] : []), ...(inBooks ? [["books", "في الكتب", at + "?v=books"]] : [])], v = views.some((x) => x[0] === q.v) ? q.v : "";
+  const RH = L.flatMap((l) => (l.marks ?? []).filter((m) => m.layer === "rhetoric" && MARK[m.label])), hasN = L.some((l) => marks(l, "names").length), hasG = L.some((l) => (l.glosses ?? []).some((x) => x.explain));
+  const LZ = [["", "النص"], ...(feetOn ? [["w", "الوزن"]] : []), ...(hasG ? [["g", "الكلمات"]] : []), ...(RH.length ? [["r", "البلاغة"]] : []), ...(hasN ? [["n", "الأعلام"]] : [])], lz = q.v === "wazn" && feetOn ? "w" : q.v === "sharh" ? (hasG ? "g" : RH.length ? "r" : hasN ? "n" : "") : "";
+  const rub = [d.meter_ar ? "البحر " + esc(d.meter_ar) : "", d.rhyme_detail?.name ? esc(d.rhyme_detail.name) : d.rhyme ? "قافية " + esc(d.rhyme) : "", ...(Y.purpose?.labels ?? []).map((x) => esc(x.label)), count(L.length, ...VERSES)].filter(Boolean);
+  
   const pm = (cls, f) => `<ol class="pm${cls}">${L.map(f).join("")}</ol>`, names = L.flatMap((l) => marks(l, "names").map((m) => [esc(span(l, m)), `${MARK[m.label]}، في البيت ${num(l.n)}`]));
   const rd = {
-    "": () => `${occ.length ? `<p class="occ">${esc(occ[0].quote)}<span>${esc(occ[0].source?.title ?? "")}</span></p>` : ""}${pm("", (l) => verse(l, at))}`,
+    "": () => `<p class="rub">${rub.map((x) => `<span>${x}</span>`).join("")}</p>${occ.length ? `<p class="occ">${esc(occ[0].quote)}<span>${esc(occ[0].source?.title ?? "")}</span></p>` : ""}${lenses(LZ, lz, views.slice(1).map((x) => [x[1], x[2]]))}${RH.length ? `<div class="lzl lzl-r lzl-k">${lensKey("r", RH.map((m) => [MARK[m.label], HUE[m.label]]))}</div>` : ""}${pm("", (l) => verseFull(C, d, l, at))}${names.length ? `<div class="lzl lzl-n">${pairs(names)}</div>` : ""}`,
     sharh: () => `${pm(" shr", (l) => { const g = glosses(C, l), r = rhet(l); return verse(l, at, `${g.length ? pairs(g) : ""}${r.length ? `<p class="rh"><b>البلاغة</b> ${r.join("، ")}</p>` : ""}`); })}${names.length ? `<section class="nms"><h3>الأعلام</h3>${pairs(names)}</section>` : ""}${quotes(C, sharh, "في شروح الديوان")}`,
     wazn: () => pm(" wz", (l) => wazn(l, at)),
     irab: () => pm(" shr", (l) => verse(l, at, l.irab?.length ? irabHalves(l) : `<p class="nt">لم يُعرب بعد.</p>`)),
-    books: () => `<div class="ibk">${quotes(C, occ, "خبر القصيدة")}${witnesses(C, d, L)}${lost.length ? part("أبيات تنسبها الكتب إليه، وليست في هذا الديوان", lost.map((l) => { const [a, b] = String(l.quote).split(" ... "); return `<div class="cv-v">${v2(a, b ?? "")}<div>${foldQ({ ...linkQ(C, l), t: l.said ?? l.quote })}</div></div>`; }).join("")) : ""}${quotes(C, difev, "حيث تختلف الطبعات")}${quotes(C, place, "موضعها في طبعات أخرى")}${(d.quoted_in ?? []).length ? part("في المعاجم", `<div class="lks">${d.quoted_in.map((x) => `<a class="lk" href="${esc(refAt(C, x.entry))}">${esc(x.dictionary)}، مادة ${esc(rootName(x.root))}، البيت ${num(x.line)}</a>`).join("")}</div>`) : ""}${printsPart(prints)}</div>`,
+    books: () => `<div class="ibk">${quotes(C, occ, "خبر القصيدة")}${quotes(C, sharh, "في شروح الديوان")}${witnesses(C, d, L)}${lost.length ? part("أبيات تنسبها الكتب إليه، وليست في هذا الديوان", lost.map((l) => { const [a, b] = String(l.quote).split(" ... "); return `<div class="cv-v">${v2(a, b ?? "")}<div>${foldQ({ ...linkQ(C, l), t: l.said ?? l.quote })}</div></div>`; }).join("")) : ""}${quotes(C, difev, "حيث تختلف الطبعات")}${quotes(C, place, "موضعها في طبعات أخرى")}${(d.quoted_in ?? []).length ? part("في المعاجم", `<div class="lks">${d.quoted_in.map((x) => `<a class="lk" href="${esc(refAt(C, x.entry))}">${esc(x.dictionary)}، مادة ${esc(rootName(x.root))}، البيت ${num(x.line)}</a>`).join("")}</div>`) : ""}${printsPart(prints)}</div>`,
   }[v]();
 
   const list = await listOf(env, w), i = list.findIndex((x) => rawOf(x.id) === n), side = (x) => (x ? [`${href(w)}/${rawOf(x.id)}`, esc(x.opening)] : null), open = Object.entries(Y).filter(([k, y]) => k !== "meter" && y.tasks?.length && !y.owners).map(([k]) => k), part1 = L.filter((l) => l.checked).length;
@@ -69,7 +90,7 @@ export async function poem(c, w, n) {
     ld: { "@context": "https://schema.org", "@type": "CreativeWork", additionalType: "https://schema.org/Poem", name, headline: name, genre: "شعر", inLanguage: "ar", url: HOST + at, author: { "@type": "Person", name: poet }, isPartOf: { "@type": "Book", name: w.title, url: HOST + href(w) }, text: L.map((l) => `${sadr(l)}\n${ajuz(l)}`).join("\n").slice(0, 5000), isAccessibleForFree: true },
     body: reading({
       type: "poem", crumbs: crumbs([...back, ["القصيدة " + num(n)]]), title: esc(name), sub: [poet ? esc(poet) : "", died(w), count(L.length, ...VERSES)].filter(Boolean).join("، "), state: 2, why: whyOf(prints), act: useBtn(at + "?use=1"),
-      views: seg(views, v), hint: v ? "" : "اضغط على أي بيت لترى ما وراءه", rd, next: beside(side(list[i - 1]), side(list[i + 1]), "القصائد"), credits,
+      views: v ? seg(views, v) : "", lens: v ? "" : lz, hint: v ? "" : "اضغط على أي بيت لترى ما وراءه", rd, next: beside(side(list[i - 1]), side(list[i + 1]), "القصائد"), credits,
       left: part1 < L.length ? leftBox(["meter", ...open], "هذه القصيدة") : leftBox(open, "هذه القصيدة"),
       facts: factsBox([["الديوان", `<a href="${href(w)}">${esc(w.title)}</a>`], d.meter_ar ? ["البحر", esc(d.meter_ar)] : 0, rh?.name ? ["القافية", esc(rh.name)] : d.rhyme ? ["القافية", esc(d.rhyme)] : 0, purposes.length ? ["الغرض", purposes.join("، ")] : 0, ["الأبيات", N(L.length)], sourceFact(d.source)]),
       cite, err: errBtn(at, `${name}، ${w.title}`),

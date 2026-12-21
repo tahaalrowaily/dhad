@@ -6,7 +6,7 @@ import { HELD, SECTION_OF } from "./held.ts";
 import { Shared } from "./shared.ts";
 import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
-  checkMeterSubmission, checkRijal, gatherRijal, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
@@ -603,6 +603,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
       lines.push(`The chain ends: «${task.lead ?? ""}» (the words before the text).`);
     }
   }
+  if (task.section === "scanhead") {
+    lines[2] = 'Say which prose lines of this scanned page are headings (in a diwan, the line before a poem: who it is for, on what) and before which verse each stands: { task, heads: [{ prose: <its place in "prose", from 0>, before: <the verse it stands before, from 0; the number of verses = after the last> }] }, or { task, none: true }. Look at the page image to place them. Never write a word of your own. Check with: dhad check <file>.';
+    lines.push(`Book: ${task.book?.title ?? ""}, page ${task.page}. Image: ${task.image ?? ""}`);
+  }
   if (task.section === "rijal") {
     lines[2] = 'Link a narrator\'s teachers and students, as al-Mizzi lists them in Tahdhib al-Kamal, to their entries in Ibn Hajar\'s Taqrib: { task, same: true, links: [{ role: "teacher" | "student", n: <the name\'s place in its list, from 0>, who: "bio/taqrib/NNNN" }] }. First read the Tahdhib entry: if it is another man than the narrator, send { task, same: false }. Link only the names you are sure of; leave the rest. Find entries with GET /api/narrators?q=<name>. The checker holds each link to the name\'s words and to the generations (a teacher not later than the narrator, a student not earlier). Never judge a narrator. Check with: dhad check <file>.';
     lines.push(`Narrator: ${task.unit?.title ?? ""} (${task.unit?.id ?? ""}). ${task.teachers?.length ?? 0} teachers and ${task.students?.length ?? 0} students in this piece.`);
@@ -1015,6 +1019,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkScanSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + Math.ceil(((v.output as any).words ?? 0) / 40) + 1) : 0 };
     }
+    if (task.section === "scanhead") {
+      const v = checkScanHead(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (task.section === "rijal") {
       // The Taqrib entries the links name, in one query (at most 60, as the checker allows).
       const ws = [...new Set((Array.isArray(result?.links) ? result.links : []).map((l: any) => l?.who).filter((x: unknown) => typeof x === "string" && /^bio\/taqrib\/\d+$/.test(x)))].slice(0, 60) as string[];
@@ -1210,6 +1218,11 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     if (row.section === "meter") {
       const it = irabTaskFrom(body.task, task.poem, body.result, v.output);
       if (it) { const { price: ip, ...payload } = it; stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'irab', ?, ?, ?)").bind(it.id, JSON.stringify(payload), ip, "from " + body.task)); }
+    }
+    // A scanned page two owners typed the same: which of its prose lines are headings, and where they stand, opens.
+    if (row.section === "scan" && others >= 1) {
+      const it = scanHeadTaskFrom(body.task, task, body.result);
+      if (it) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'scanhead', ?, 2, ?)").bind(it.id, JSON.stringify(it), "from " + body.task));
     }
     // Who heard from whom in this owner's chain (replacing the owner's earlier work on it); trusted where three owners agree.
     if (row.section === "isnad" && chainCollection(body.task)) {
@@ -2903,11 +2916,12 @@ async function poemDetail(env: Env, id: string) {
  */
 async function unitLinks(env: Env, id: string) {
   const section = id.split("/")[0];
-  if (!LINK_KINDS[section] && section !== "titlepage" && section !== "takhrij" && section !== "lost" && section !== "wd" && section !== "rijal") return null;
+  if (!LINK_KINDS[section] && section !== "titlepage" && section !== "takhrij" && section !== "lost" && section !== "wd" && section !== "rijal" && section !== "scanhead") return null;
   const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE (task_id = ? OR (task_id > ? AND task_id < ?)) AND verdict = 'ACCEPTED' ORDER BY id LIMIT 400")
     .bind(id, id + "-c", id + "-d").all<{ owner: string; output: string | null }>()).results;
   if (section === "takhrij") return { id, links: await takhrijLinks(env, id.slice("takhrij/".length), rows) };
   // A narrator's teachers and students (rijal/taqrib/NNNN and its pieces): each name with the entry most owners gave it.
+  if (section === "scanhead") return { id, ...gatherScanHeads(rows.map((r) => ({ owner: r.owner, output: JSON.parse(r.output ?? "{}") }))) };
   if (section === "rijal") return { id, ...gatherRijal(rows.map((r) => ({ owner: r.owner, output: JSON.parse(r.output ?? "{}") }))) };
   if (section === "wd") {
     // The names of a book part linked to Wikidata, one per task (wd/<book>/partNNN-cK): the pick most owners agree on.

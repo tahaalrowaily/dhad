@@ -169,7 +169,7 @@ svg.arcs path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round}
 .nz-all[open]>summary::before{content:"−"}
 .nz-all[open]>summary{margin-bottom:8px}
 /* «الجزء في جمل من كلام مؤلفه»: the part's own sentences two owners marked, above the quotation map */
-.gs{margin:0 0 22px;padding:14px 18px;border-radius:var(--rs);background:var(--soft)}
+.gs{margin:0 0 22px;padding:14px 18px;border-radius:var(--rad);background:var(--soft)}
 .gs-k{margin:0 0 6px;color:var(--mute);font-size:15px}
 .gs ol{margin:0;padding:0;list-style:none;counter-reset:g}
 .gs li{counter-increment:g;display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0}
@@ -177,3 +177,6 @@ svg.arcs path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round}
 .gs li::before{content:counter(g, arabic-indic);color:var(--mute);font-family:var(--fd)}
 .gs a{color:var(--ink);font-family:var(--ft);font-size:clamp(17px,1.9vw,19px);line-height:1.95;text-decoration:none}
 .gs a:hover{text-decoration:underline;text-underline-offset:5px}
+/* a heading of a scanned page (scanhead), where the print sets it */
+.sc-t .sch{margin:18px 0 8px;font-family:var(--ft);font-size:clamp(18px,2vw,20px);font-weight:600;line-height:1.8;text-align:center;color:var(--ink)}
+.sc-t .sch:first-child{margin-top:0}

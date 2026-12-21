@@ -173,6 +173,12 @@ export const GUIDES: Record<string, Guide> = {
     judge: ["A sentence that begins a subject but is part of the running text is not a heading."],
     last: "Read the headings alone: do they look like a table of contents?",
   },
+  scanhead: {
+    hard: ["Copy nothing and write nothing: give each heading's place in the prose list and the verse it stands before."],
+    same: ["A heading is a short line set apart in the print: a poem's occasion («وقال يمدح…»), a chapter's name, a letter of the rhyme («قافية الباء»). A paragraph of prose is not a heading."],
+    judge: ["A heading is placed right when, read in that place, the page reads as the print does."],
+    last: "Look at the image once more: does each heading stand where the print sets it?",
+  },
   rijal: {
     hard: ["Link only names you are sure of; the rest stay unlinked. Never judge a narrator.", "If the Tahdhib entry is another man than the narrator, say so (same: false) and link nothing."],
     same: ["A short name (زيد بن أسلم) is the man the chains of this generation mean by it; where two men share it, the one of a fitting generation who is known to have met the narrator, or none."],

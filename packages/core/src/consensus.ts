@@ -149,6 +149,9 @@ export function partsOf(section: string, result: any, output: any): string[] {
     case "dictionary":
       if (Array.isArray(result?.segments)) return pieces(result.segments);
       return String(output?.shape ?? "").split(",").filter(Boolean);
+    case "scanhead":
+      if (output?.none) return ["none"];
+      return (output?.heads ?? []).map((h: any) => `${h.prose}:${h.before}`);
     case "rijal":
       if (output?.same === false) return ["other"];
       return (output?.links ?? []).map((l: any) => `${l.role}:${l.n}:${l.who}`);
@@ -321,6 +324,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "proverb": return `قسّم المثل إلى ${counted(output?.pieces ?? 0, "قطعة واحدة", "قطعتين", "قطع", "قطعة")}${output?.said_by?.length ? "، وأول من قاله: " + output.said_by.join("، ") : ""}`;
     case "scan": return output?.blank ? "قال إنها صفحة بلا نص" : `فرّغ ${counted(output?.verses ?? 0, "بيتاً واحداً", "بيتين", "أبيات", "بيتاً")}${output?.notes ? ` و${counted(output.notes, "حاشية واحدة", "حاشيتين", "حواشٍ", "حاشية")}` : ""}`;
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
+    case "scanhead": return output?.none ? "قال إن الصفحة بلا عنوان" : `علّم ${counted(output?.heads?.length ?? 0, "عنواناً واحداً", "عنوانين", "عناوين", "عنواناً")} ومكانها`;
     case "rijal": return output?.same === false ? "قال إن ترجمة التهذيب لرجل آخر" : `ربط ${counted(output?.links?.length ?? 0, "اسماً واحداً", "اسمين", "أسماء", "اسماً")} من شيوخه وتلاميذه بتراجمهم`;
     case "gist": return `اختار من كلام المؤلف ${counted(output?.marks?.length ?? 0, "جملة واحدة", "جملتين", "جمل", "جملة")}`;
     case "structure": case "isnad": case "names": case "rhetoric": case "said": return output?.none ? "قال إن النص ليس فيه من كلام النبي ﷺ" : `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;

@@ -26,7 +26,7 @@ test("a book part gets its names, hard words and summary, a narration its roots;
 
 test("the ranges follow one another, and a large book is cut inside", () => {
   const c = cutsOf([["0002B", 600], ["0001A", 700], ["0003C", 2500], ["0004D", 10]]);
-  assert.deepEqual(c, ["0", "0002B/", "0003C/", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `0003C/part${d}`), "0004D/", ":"]);
+  assert.deepEqual(c, ["0", "0002B/", "0003C/", ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `0003C/part${d}`), "0004D/", "~"]);
   assert.deepEqual([...c].sort(), c);
 });
 

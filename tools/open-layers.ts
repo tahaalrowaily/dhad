@@ -45,7 +45,7 @@ export function cutsOf(sizes: [string, number][], most = 1000): string[] {
     if (size > most) for (let d = 1; d <= 9; d++) cuts.push(`${id}/part${d}`);
     n += size;
   }
-  return [...cuts, ":"]; // the character after 9
+  return [...cuts, "~"]; // past 9 and the letters too: Wikisource books (WsAnonymous…) start with a letter
 }
 export function layersSql(sizes: [string, number][] = [], only?: string[]): string[] {
   const out: string[] = [], cuts = cutsOf(sizes);

@@ -113,7 +113,7 @@ export const margin = (main, note) => (note ? `<div class="mg"><div class="mg-t"
 /** The state of a word in its sentence from its parsing: raised, set, drawn, or cut short. */
 export const CASE = (s) => (/مجزوم|جزمه|الجزم/.test(s) ? "jz" : /مرفوع|رفعه|الرفع|في محل رفع/.test(s) ? "rf" : /منصوب|نصبه|النصب|في محل نصب/.test(s) ? "ns" : /مجرور|جره|الجر|في محل جر/.test(s) ? "jr" : "bn");
 /** A short name for what the parsing says the word is: the words before the first «،» or «:». */
-const roleOf = (s) => String(s).replace(/^[\s«»"]+/, "").split(/[،,:؛.(]|\s(?:مرفوع|منصوب|مجرور|مجزوم|مبني|وعلامة)\s/)[0].trim().split(/\s+/).slice(0, 3).join(" ");
+const roleOf = (s) => String(s).replace(/^[\s«»"]+/, "").split(/[،,:؛.(+]|\s(?:مرفوع|منصوب|مجرور|مجزوم|مبني|وعلامة)\s/)[0].trim().split(/\s+/).slice(0, 3).join(" ");
 /** Words in a row, each with what is known of it under it: the parsing, coloured by its case, the whole parsing when touched. */
 export const wordRow = (L, font = "q") => `<div class="wr wr-${font}">${L.map(([w, s]) => { const c = CASE(s); return `<span class="wr-w c-${c}" tabindex="0" title="${esc(s)}"><b>${esc(w)}</b><small>${esc(roleOf(s))}</small><i>${esc(s)}</i></span>`; }).join("")}</div>`;
 export const CASE_KEY = '<p class="wr-k"><span class="c-rf">رفع</span><span class="c-ns">نصب</span><span class="c-jr">جر</span><span class="c-jz">جزم</span><span class="c-bn">مبني أو لا محل له</span></p>';

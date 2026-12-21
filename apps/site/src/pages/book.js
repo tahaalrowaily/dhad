@@ -1,5 +1,5 @@
 // A book of the heritage and one part of it: prose to read, with what it quotes named beside it.
-import { HOST, N, beside, count, crumbs, esc, factsBox, num, pager, pairs, part, seg, url } from "../kit.js";
+import { HOST, N, beside, count, crumbs, esc, factsBox, lenses, num, pager, pairs, part, seg, url } from "../kit.js";
 import { died, face, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, reading, sourceFact, takeBox, takeSheet, useBtn } from "../parts.js";
 import { api, enc, often } from "../data.js";
@@ -28,7 +28,7 @@ export async function bookPart(c, w, n) {
   const found = (d.found ?? []).slice().sort((a, x) => a.start - x.start), runs = d.saj?.runs ?? [], slips = d.slips ?? [], view = ed && d.view, v = view ? "books" : ["notes", "saj", "books"].includes(q.v) ? q.v : "";
   const spans = view ? view.diffs.map((x) => ({ s: x.start, e: x.end, open: '<em class="df">', close: "</em>" }))
     : v === "saj" ? runs.flatMap((r) => r.clauses.map(([s, e]) => ({ s, e, open: '<span class="sj1">', close: "</span>" })))
-      : found.map((f) => ({ s: f.start, e: f.end, open: f.kind === "quran" ? '<q class="qa">' : '<span class="qt">', close: f.kind === "quran" ? "</q>" : "</span>" }));
+      : found.map((f) => { const r = f.refs?.[0] ?? "", k = /^quran\//.test(r) || f.kind === "quran" ? "q" : /^hadith\//.test(r) ? "h" : /^(?:poem|meter)\//.test(r) ? "p" : "o", tag = refTag(C, d, f); return { s: f.start, e: f.end, open: k === "q" ? '<q class="qa cq-q">' : `<span class="qt cq-${k}">`, close: (k === "q" ? "</q>" : "</span>") + (tag ? `<span class="ctag">${tag}</span>` : "") }; });
   const src = view ? view.text : d.text, B = blocks(src, spans), vow = (Y.verse?.verses ?? []).filter((x) => x.sadr_v), vowOf = (l) => vow.find((x) => x.at[0] < l.e && x.at[1] > l.s);
   if (q.p) { const u = B.find((x) => x.n === +q.p); return u ? sheetOr(c, para(C, d, u, { at, cite, w, poet, n, found }), { path: at, title: `فقرة من ${w.title}`, crumbs: [...back, [here, at]] }) : null; }
   if (q.use) return sheetOr(c, takeSheet({ path: at, rows: B.slice(0, 40).map((x) => esc(plain(src, x.s, x.e))), by: esc(poet || w.title), text: `${plain(src, 0, src.length)}\n${cite}. ضاد، dhadproject.org`, data: { title: w.title, author: poet, part: n, text: plain(src, 0, 4000), url: HOST + at } }), { path: at, title: "استخدم " + w.title, crumbs: [...back, [here, at]] });
@@ -44,7 +44,9 @@ export async function bookPart(c, w, n) {
     ...(Y.isnad?.marks ?? []).filter((m) => m.label === "narrator" && m.start < u.e && m.end > u.s).map((m) => [esc(m.text), "راوٍ"]),
     ...(Y.names?.marks ?? []).filter((m) => MARK[m.label] && m.start < u.e && m.end > u.s).map((m) => [esc(m.text), MARK[m.label]]),
   ];
-  const all = () => `<div class="pro">${B.map(one).join("")}</div>`;
+  const kinds = { q: 0, h: 0, p: 0 }; for (const f of found) { const r = f.refs?.[0] ?? ""; if (/^quran\//.test(r) || f.kind === "quran") kinds.q++; else if (/^hadith\//.test(r)) kinds.h++; else if (/^(?:poem|meter)\//.test(r)) kinds.p++; }
+  const sum = [kinds.q ? count(kinds.q, "آية واحدة", "آيتان", "آيات", "آية") : "", kinds.h ? count(kinds.h, "حديث واحد", "حديثان", "أحاديث", "حديثاً") : "", kinds.p ? count(kinds.p, "بيت واحد", "بيتان", "أبيات", "بيتاً") : ""].filter(Boolean);
+  const all = () => `${!view && v === "" && sum.length ? `${lenses([["", "النص"], ["c", "الاقتباسات"]], "", tabs.slice(1).map((x) => [x[1], x[2]]))}<p class="lzl lzl-c cq-sum">في هذا الجزء ${sum.join("، ")}</p>` : !view && v === "" ? lenses([["", "النص"]], "", tabs.slice(1).map((x) => [x[1], x[2]])) : ""}<div class="pro">${B.map(one).join("")}</div>`;
   const rd = view ? `<p class="nt edn">هذا النص كما في ${esc(view.label)}، وما اختلف عن النص المعتمد <em class="df">مميَّز هكذا</em>. <a class="lk" href="${at}">النص المعتمد</a></p>${all()}` : {
     "": all, saj: all,
     notes: () => `<div class="pro nts">${B.map((u) => { if (u.t === "h") return one(u); const L = notesOf(u); return `<div class="nt-r"><div>${one(u)}</div>${L.length ? `<aside>${pairs(L)}</aside>` : ""}</div>`; }).join("")}</div>`,
@@ -59,12 +61,14 @@ export async function bookPart(c, w, n) {
     ld: { "@context": "https://schema.org", "@type": "Chapter", name: `${w.title}، ${here}`, position: n, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Book", name: w.title, author: { "@type": "Person", name: poet }, url: HOST + href(w) }, isAccessibleForFree: true },
     body: reading({
       type: "prose", crumbs: crumbs([...back, [here]]), title: esc(w.title), sub: [poet ? esc(poet) : "", died(w), `${here} من ${N(b.parts)}`].filter(Boolean).join("، "), state: 2, why: whyOf(prints), act: useBtn(at + "?use=1"),
-      views: view ? "" : seg(tabs, on), hint: !on && !view ? "اضغط على أي فقرة لتستخدمها. والأرقام في المربعات صفحات الكتاب المطبوع" : "", rd, next: beside(side(n - 1), side(n + 1), "أجزاء الكتاب"), credits, left: leftBox(waits, "هذا الجزء"),
+      views: view || !on ? "" : seg(tabs, on), hint: !on && !view ? "اضغط على أي فقرة لتستخدمها. والأرقام في المربعات صفحات الكتاب المطبوع" : "", rd, next: beside(side(n - 1), side(n + 1), "أجزاء الكتاب"), credits, left: leftBox(waits, "هذا الجزء"),
       toc: !on && heads.length > 2 ? heads.slice(0, 120).map((h, i) => [`#h${h.s}`, num(i + 1), h.html]) : null,
       facts: factsBox([["الكتاب", `<a href="${href(w)}">${esc(w.title)}</a>`], b.words ? ["كلمات هذا الجزء", N(b.words)] : 0, sourceFact(view?.source ?? d.source)]), cite: `${cite}. ضاد، dhadproject.org`, err: errBtn(at, cite),
     }),
   };
 }
+/** The short name of a quotation's source, set at its end: the sura and ayah, the book of hadith, the poet. */
+function refTag(C, d, f) { const id = f.refs?.[0] ?? ""; if (!id) return ""; const r = d.refs?.[id], name = refName(C, id, (r?.source ?? "").replace(/\s*\([^()]*\)\s*$/, "")); return String(name).split("،").slice(0, /^سورة/.test(name) ? 2 : 1).join("،").trim(); }
 /** Where a quotation comes from: the words, then the sura or the poet. */
 function noteRow(C, d, f) {
   const id = f.refs?.[0] ?? "", r = d.refs?.[id], h = refHref(C, id), name = refName(C, id, (r?.source ?? "").replace(/\s*\([^()]*\)\s*$/, ""));

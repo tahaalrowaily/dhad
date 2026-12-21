@@ -578,9 +578,24 @@ header p{text-wrap:pretty}
 .wr-k{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mute);margin:10px 0 0}.wr-k span::before{content:"";display:inline-block;width:16px;height:3px;border-radius:2px;background:var(--cc,var(--line2));vertical-align:middle;margin-inline-end:6px}
 .wr-k .c-rf{--cc:var(--rf)}.wr-k .c-ns{--cc:var(--ns)}.wr-k .c-jr{--cc:var(--jr)}.wr-k .c-jz{--cc:var(--jz)}
 /* a note set beside its line on a wide page, under it on a phone */
-.mg{display:grid;gap:10px 34px}@container (min-width:820px){.mg{grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);align-items:start}}
+.mg{display:grid;gap:10px 34px}@container (min-width:700px){.mg{grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);align-items:start}}
 .mg-n{font:400 calc(17px*var(--rs))/1.85 var(--ft);color:var(--mute);border-inline-start:2px solid var(--line2);padding-inline-start:16px}.mg-n>b:first-child{display:block;font:500 13.5px/1.6 var(--fd);color:var(--ink);margin-bottom:2px}
 .mg-n p{margin:0 0 .5em}
+/* a part of a book: quotations by kind, their sources at their ends */
+.ctag{display:none;font:500 12px/1 var(--fd);color:var(--mute);background:var(--soft);border-radius:5px;padding:3px 6px;margin:0 4px;vertical-align:.25em;white-space:nowrap}
+[data-lens=c] .ctag{display:inline}[data-lens=c] .cq-h{background:color-mix(in srgb,var(--h1) 13%,transparent);border-radius:3px}[data-lens=c] .cq-p{background:color-mix(in srgb,var(--h3) 13%,transparent);border-radius:3px}[data-lens=c] .cq-q{background:color-mix(in srgb,var(--h2) 12%,transparent);border-radius:3px}
+[data-lens=c] .lzl-c{display:block}.cq-sum{background:none;border:0;padding:0;margin:-12px 0 18px;color:var(--mute);font-size:15px}
+/* a proverb: its three parts */
+.t-proverb h1{text-align:center;font-family:var(--ft);font-weight:400}.t-proverb article>header{text-align:center}.t-proverb .crm{justify-content:center}
+.pv-3{display:grid;gap:0;margin-bottom:28px}.pv-b{border-top:1px solid var(--line);padding:16px 0 14px}.pv-b h2{font:500 14px/1.6 var(--fd);color:var(--mute);margin:0 0 4px}.pv-b p{margin:0}.pv-b.no .nt{font-size:15px}.pv-by{font-size:15px;color:var(--mute);margin-top:6px!important}
+@container (min-width:700px){.pv-3{grid-template-columns:1.4fr 1fr 1fr;gap:0 28px}.pv-b{border-top:2px solid var(--ink)}}
+/* a narrator: his grade, and his place among the twelve generations */
+.gr{font-size:17px;color:var(--mute);margin:0 0 14px}.gr b{font:400 calc(24px*var(--rs))/1.5 var(--ft);color:var(--ink);margin-inline-start:6px}
+.tqs{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:4px 0 6px;max-width:520px}.tqs i{height:10px;border-radius:2px;background:var(--soft)}.tqs i.on{background:var(--ink)}
+.tqs-l{display:flex;justify-content:space-between;gap:10px;max-width:520px;font-size:13px;color:var(--mute);margin:0 0 26px}.tqs-l span:nth-child(2){color:var(--ink);font-weight:500}
+.mx2 dt small{display:block;font:400 12.5px/1.5 var(--fd);color:var(--mute)}.mx2 dd{font:400 calc(17px*var(--rs))/1.8 var(--ft)}
+/* a dictionary entry: its meanings numbered */
+.ent{counter-reset:sn}.ent .sn-p{counter-increment:sn;position:relative;padding-inline-start:2em}.ent .sn-p::before{content:counter(sn,arabic-indic);position:absolute;inset-inline-start:0;top:.15em;width:1.5em;height:1.5em;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 13px/1 var(--fd);color:var(--mute)}
 /* a poem: its rubric, then each verse with what its lens shows under it */
 .rub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 18px}.rub span{font-size:14px;color:var(--mute);border:1px solid var(--line2);border-radius:7px;padding:2px 10px}
 .t-poem .lz{justify-content:center;margin-bottom:26px}.lzl-k{background:none;border:0;padding:0;margin:-14px 0 20px;text-align:center}.lzl-k .lzk{justify-content:center}
@@ -592,3 +607,4 @@ header p{text-wrap:pretty}
 .lz~.pm .un:not(:has(>:not(.fnl,.wzu)))>:first-child{margin-top:6px}
 .lz-go{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;font:500 15px/1 var(--fd);color:var(--mute);text-decoration:none;border:1.5px dashed var(--line2)}@media(hover:hover){.lz-go:hover{color:var(--ink);border-color:var(--ink)}}
 .lz button+.lz-go{margin-inline-start:10px}.wit+.wit{margin-inline-start:14px}
+.t-proverb h1{font-size:clamp(32px,6vw,52px);line-height:1.6}

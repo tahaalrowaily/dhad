@@ -61,11 +61,13 @@ export async function scan(c, id) {
   return { ...o, path: at, ...(part ? { title: `${o.title}، ${part.full}` } : {}), robots: pg > 1 || q.y || q.part ? "noindex,follow" : "" };
 }
 
-/** What was typed from the page, set as the print sets it: verses, prose, then the notes under a line. */
-function typedHtml(r) {
+/** What was typed from the page, set as the print sets it: verses, prose, then the notes under a line. Headings two
+ *  owners placed (scanhead) stand before their verse, as in the print. */
+function typedHtml(r, H = []) {
   if (r.blank) return '<p class="nt">صفحة بلا نص.</p>';
   const ref = (n) => (n ? `<sup>${num(n)}</sup>` : "");
-  return (r.verses ?? []).map((v) => (v.ajuz ? `<p class="v2"><span>${esc(v.sadr)}${ref(v.note)}</span><span>${esc(v.ajuz)}</span></p>` : `<p>${esc(v.sadr)}${ref(v.note)}</p>`)).join("") + (r.prose ?? []).map((p) => `<p>${esc(p)}</p>`).join("")
+  const used = new Set(H.map((h) => h.prose)), head = (b) => H.filter((h) => h.before === b && r.prose?.[h.prose]).map((h) => `<h3 class="sch">${esc(r.prose[h.prose])}</h3>`).join(""), vs = r.verses ?? [];
+  return vs.map((v, i) => head(i) + (v.ajuz ? `<p class="v2"><span>${esc(v.sadr)}${ref(v.note)}</span><span>${esc(v.ajuz)}</span></p>` : `<p>${esc(v.sadr)}${ref(v.note)}</p>`)).join("") + head(vs.length) + (r.prose ?? []).map((p, i) => (used.has(i) ? "" : `<p>${esc(p)}</p>`)).join("")
     + (r.notes?.length ? `<aside class="fnn">${r.notes.map((n) => `<p><b>${num(n.n)}</b> ${esc(n.text)}</p>`).join("")}</aside>` : "");
 }
 const linesOf = (r) => (r.blank ? [] : [...(r.verses ?? []).map((v) => [v.sadr, v.ajuz].filter(Boolean).join(" … ")), ...(r.prose ?? []), ...(r.notes ?? []).map((n) => `(${n.n}) ${n.text}`)]);
@@ -75,6 +77,7 @@ export async function scanPage(c, id, n) {
   const b = d.task.book, part = await partOf(env, id), whole = part && C.byId.get(part.lead), w0 = whole ? { ...whole, id, size: d.pages?.length ?? whole.size } : C.byId.get(id) ?? asWork({ id, title: b.title, author: b.author, year: b.year, pages: d.pages?.length }), w = part?.paper ? { ...w0, author: "", printed: 0 } : w0, P = d.pages ?? [], lo = P[0]?.n ?? 0, hi = P.at(-1)?.n ?? n, book = root(id), at = `${book}/${n}`, T = d.transcriptions ?? [], t = T[0]?.result, two = T[1]?.result;
   const s = d.status === "done" ? 2 : t ? 1 : 0, by = byLine(w), lines = t ? linesOf(t) : [], vol = part ? "، " + part.full : "", cite = `${w.author ? first(w.author) + "، " : ""}${w.title}${vol}${w.printed ? `، طبعة ${num(w.printed)}` : ""}، ص ${num(n)}`, back = [...readCrumbs("scan"), [cutName(w.title), book]];
   if (q.use && lines.length) return sheetOr(c, takeSheet({ path: at, rows: lines.map(esc), by: esc(w.title), text: `${lines.join("\n")}\n${cite}. ضاد، dhadproject.org`, data: { title: w.title, author: first(w.author), printed: w.printed || undefined, page: n, lines, url: HOST + at } }), { path: at, title: "استخدم نص الصفحة", crumbs: [...back, ["الصفحة " + num(n), at]] });
+  const H = s === 2 && t?.prose?.length ? (await links(env, "scanhead/" + String(d.task.id).replace(/^scan\//, ""))).filter((h) => h.owners >= 2) : [];
   const pic = `<figure class="sc-i"><a href="${esc(d.task.viewer ?? d.task.image)}" data-zoom target="_blank" rel="noopener" aria-label="كبّر صورة الصفحة ${num(n)}"><img src="${esc(d.task.image)}" alt="صورة الصفحة ${num(n)} من ${esc(w.title + vol)}" width="1200" height="1700" decoding="async" fetchpriority="high"></a><p class="sc-g">لم تصل صورة الصفحة من موقع المكتبة الآن. <a href="${esc(d.task.viewer ?? d.task.image)}" target="_blank" rel="noopener">افتحها هناك</a>، أو عُد إليها بعد قليل.</p></figure>`;
   const other = two ? fold("قراءة ثانية لهذه الصفحة", `<div class="sc-t">${linesOf(two).map((l, i) => `<p>${lines[i] === undefined ? esc(l) : differing(lines[i], l)}</p>`).join("")}</div>`, "وما اختلف فيها مميَّز") : "";
   const side = (k) => (k >= lo && k <= hi ? [`${book}/${k}`, "الصفحة " + num(k)] : part?.at(part.i + (k > hi ? 1 : -1)) ?? null);
@@ -84,7 +87,7 @@ export async function scanPage(c, id, n) {
     body: reading({
       type: "scan", crumbs: crumbs([...back, ["الصفحة " + num(n)]]), title: esc(w.title), sub: [by ? esc(by) : "", part ? part.full : "", w.printed ? "طبعة " + num(w.printed) : "", `الصفحة ${num(n)} من ${N(hi)}`].filter(Boolean).join("، "), state: s,
       st: s === 2 ? "موثوق" : undefined, why: s === 2 ? "كُتبت مرتين، واتفقت القراءتان" : two ? "قراءتان اختلفتا، وتنتظر ثالثة" : t ? "كُتبت مرة، وتنتظر قراءة ثانية" : "هذه صورتها، ونصها لم يُكتب بعد", act: s === 2 ? useBtn(at + "?use=1") : giveBtn(t ? "تطوّع للتحقق منها" : "تطوّع لكتابتها", { at: root(id) }),
-      rd: `${grid(P, n, book)}${t ? lenses([["", "معاً"], ["i", "الصورة"], ["t", "النص"]], "") : ""}<div class="scn${t ? "" : " one"}">${pic}${t ? `<div class="sc-t">${typedHtml(t)}${other}</div>` : ""}</div>`, next: beside(side(n - 1), side(n + 1), "صفحات الكتاب"), credits: T.map((x, i) => [i ? "القراءة الثانية" : "القراءة الأولى", x.owners]).filter((x) => x[1]?.length),
+      rd: `${grid(P, n, book)}${t ? lenses([["", "معاً"], ["i", "الصورة"], ["t", "النص"]], "") : ""}<div class="scn${t ? "" : " one"}">${pic}${t ? `<div class="sc-t">${typedHtml(t, H)}${other}</div>` : ""}</div>`, next: beside(side(n - 1), side(n + 1), "صفحات الكتاب"), credits: T.map((x, i) => [i ? "القراءة الثانية" : "القراءة الأولى", x.owners]).filter((x) => x[1]?.length),
       left: leftBox(s < 2 ? ["scan"] : [], "هذه الصفحة"), facts: factsBox([["الكتاب", `<a href="${book}">${esc(w.title)}</a>، ${count(P.length || w.size, ...U)}`], ["الصورة", await lender(env, id)]]), cite: `${cite}. ضاد، dhadproject.org`, err: t ? errBtn(at, cite) : "",
     }),
   };

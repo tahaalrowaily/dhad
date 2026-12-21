@@ -34,6 +34,8 @@ export * from "./known.ts";
 export * from "./agreement.ts";
 export * from "./across.ts";
 export * from "./links.ts";
+export * from "./rijal.ts";
+export * from "./scanhead.ts";
 export * from "./titlepage.ts";
 export * from "./wikidata.ts";
 export * from "./printauthor.ts";

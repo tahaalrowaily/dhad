@@ -13,9 +13,9 @@ const PUB = path.resolve(import.meta.dirname, "../../apps/site/public"), SAB = e
 const PAGES = [
   ["البداية", [["الرئيسية", "/"]]],
   ["تطوّع", [["تطوّع", "/give"], ["تطوّع في نوع واحد", "/give?k=irab"]]],
-  ["اقرأ", [["المكتبة", "/library"], ["القرآن الكريم", "/quran"], ["سورة الإخلاص", "/quran/112"], ["آية", "/quran/112/1"], ["الحديث", "/hadith"], ["حديث بسنده", "/hadith/bukhari/1"], ["الرواة", "/narrators"], ["راوٍ", "/narrators/1"],
+  ["اقرأ", [["المكتبة", "/library"], ["القرآن الكريم", "/quran"], ["سورة الإخلاص", "/quran/112"], ["السورة بتفسيرها", "/quran/112?v=tafsir"], ["السورة بإعرابها", "/quran/112?v=irab"], ["آية", "/quran/112/1"], ["الحديث", "/hadith"], ["حديث بسنده", "/hadith/bukhari/1"], ["الرواة", "/narrators"], ["راوٍ", "/narrators/1"],
     ["الشعر", "/poetry"], ["قصيدة", "/poetry/mutanabbi-diwan/123"], ["المعاجم", "/dictionaries"], ["كلمة", "/word/" + encodeURIComponent("صبر")], ["كتب التراث", "/books"], ["كتاب", "/books/jahiz-bukhala"], ["جزء من كتاب", "/books/jahiz-bukhala/2"],
-    ["الأمثال", "/proverbs"], ["الكتب الممسوحة ضوئياً", "/scans"], ["كتب تُترجم", "/translations"], ["كتاب يُترجم", "/translations/pg-11"], ["البحث", "/search?q=" + SAB], ["بحث بلا نتيجة", "/search?q=zzzqqq"]]],
+    ["الأمثال", "/proverbs"], ["مثل", "/proverbs/askari/1"], ["مادة في معجم", "/dictionaries/ibn-hammad-jawhari-sihah-taj-lugha/e01779"], ["الكتب الممسوحة ضوئياً", "/scans"], ["صفحة مصورة ونصها", "/scans/AAlexandrina-224000/18"], ["كتب تُترجم", "/translations"], ["كتاب يُترجم", "/translations/pg-11"], ["فصل مترجم", "/translations/pg-11/1"], ["الفصل مع أصله", "/translations/pg-11/1?v=orig"], ["البحث", "/search?q=" + SAB], ["بحث بلا نتيجة", "/search?q=zzzqqq"]]],
   ["استخدم", [["استخدم النصوص", "/use"], ["برامج التشكيل", "/use/vowels"]]],
   ["المساهمون", [["المساهمون", "/people"], ["صفحة مساهم", "/people/jadmadi"]]],
   ["عن ضاد", [["المشروع", "/about"], ["كيف نتحقق؟", "/trust"], ["الشركاء والمصادر", "/sources"], ["وجدت خطأ؟", "/report?at=/poetry/mutanabbi-diwan/123"], ["صفحة غير موجودة", "/nothing-here"]]],
@@ -29,9 +29,11 @@ const tidy = (h) => h
   .replace(/<link rel="stylesheet"[^>]*>/, "%%CSS%%").replace(/<script src="\/a\/site\.js[^>]*><\/script>/, "").replace("</body>", "%%JS%%</body>")
   .replace(/\/a\/(?:img|logos)\/[\w./-]+/g, (u) => { if (!pics[u]) pics[u] = data(u); return pics[u] ? `%%PIC:${u}%%` : "https://dhadproject.org" + u; })
   .replace(/((?:src|srcset|href)=")(\/(?:pics|card|t)\/)/g, "$1https://dhadproject.org$2");
+const DEMO = process.env.DEMO ? (await import("./demo-work.mjs")).DEMO_PAGES : [];
+const NOTE = '<p style="margin:0;padding:10px 16px;background:#f7cf3a;color:#221d14;font:500 14px/1.6 Alexandria,sans-serif;text-align:center">النص هنا حقيقي، أما ما عليه من عمل الذكاء الاصطناعي فمثال للشكل فقط</p>';
 const pages = {}, frags = {}, sheets = new Set();
 await Promise.all(PAGES.flatMap((g) => g[1]).map(async ([n, u]) => {
-  const { t } = await get(u); pages[u] = tidy(t); let k = 0;
+  const { t } = await get(u); pages[u] = tidy(DEMO.includes(u) ? t.replace('<main id="main" tabindex="-1">', (m) => m + NOTE) : t); let k = 0;
   for (const m of t.matchAll(/<a [^>]*href="([^"]+)"[^>]*data-sheet/g)) if (k++ < 5) sheets.add(m[1].replace(/&amp;/g, "&"));
 }));
 const list = [...sheets];

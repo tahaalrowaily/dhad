@@ -187,6 +187,43 @@ if (secs.length && !calm) {
   lit(); root.classList.add("one-in"); new ResizeObserver(lit).observe($("main"));
 }
 
+/* ---------- a lens over a text: what a marked word says, under it ---------- */
+const unpop = () => { $(".mkp")?.remove(); $$(".mk.on,.wr-w.on").forEach((m) => m.classList.remove("on")); };
+function popMark(m) {
+  const was = m.classList.contains("on"); unpop(); if (was) return;
+  const p = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span"); p.className = "mkp"; p.setAttribute("role", "status");
+  b.textContent = m.textContent; s.textContent = m.dataset.m; p.append(b, s); app.append(p); m.classList.add("on");
+  const r = m.getClientRects()[0] ?? m.getBoundingClientRect(), w = p.offsetWidth, x = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+  p.style.top = scrollY + r.bottom + 10 + "px"; p.style.left = scrollX + x + "px"; p.style.setProperty("--ax", r.left + r.width / 2 - x + "px");
+}
+$$(".lz[hidden]").forEach((l) => { l.hidden = false; });
+/* figures of speech that come in pairs (طباق، مقابلة، جناس): the first with the second, the third with the fourth */
+const PAIRED = new Set(["طباق", "مقابلة", "جناس"]);
+function arcs() {
+  $$("svg.arcs").forEach((x) => x.remove()); $$(".mk.tg").forEach((x) => x.classList.remove("tg"));
+  const pg = $(".pg-r"); if (!pg || pg.dataset.lens !== "r") return;
+  for (const box of $$("[data-arc]", pg)) {
+    const by = {}; for (const m of $$('.mk[data-k="r"]', box)) if (PAIRED.has(m.dataset.m)) (by[m.dataset.m] ??= []).push(m);
+    const B = box.getBoundingClientRect(), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "arcs"); svg.setAttribute("aria-hidden", "true");
+    for (const L of Object.values(by)) for (let i = 0; i + 1 < L.length; i += 2) {
+      const a = L[i], b = L[i + 1], ra = a.getClientRects()[0], rb = b.getClientRects()[0]; if (!ra || !rb) continue;
+      if (Math.abs(ra.top - rb.top) > 12) { a.classList.add("tg"); b.classList.add("tg"); continue; }
+      const c = getComputedStyle(a).getPropertyValue("--c"), x1 = ra.left + ra.width / 2 - B.left, x2 = rb.left + rb.width / 2 - B.left, y = ra.top - B.top + 6, top = y - 8 - Math.min(10, Math.abs(x1 - x2) * 0.04);
+      const p = document.createElementNS(NS, "path"); p.setAttribute("d", `M${x1},${y} Q${(x1 + x2) / 2},${top - 6} ${x2},${y}`); p.style.setProperty("--c", c);
+      svg.append(p); if (!calm) { const n = p.getTotalLength() + 1; p.style.strokeDasharray = n; p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 600, easing: "cubic-bezier(.2,.7,.2,1)" }); }
+    }
+    if (svg.childNodes.length) box.append(svg);
+  }
+}
+/* the book part's map: it sits under the reading bar, and its frame follows the part of the text on screen */
+function mapAt() {
+  const m = $(".qmap"), pro = $(".pro"); if (!m || !pro) return;
+  const rb = $(".r-bar"); if (rb) document.documentElement.style.setProperty("--rbb", Math.round(rb.getBoundingClientRect().bottom > 0 ? parseFloat(getComputedStyle(rb).top) + rb.offsetHeight : 138) + "px");
+  const r = pro.getBoundingClientRect(), H = Math.max(1, r.height), top = Math.min(Math.max(0, -r.top + innerHeight * 0.3), H), f = $(".qm-f", m);
+  f.style.setProperty("--at", ((top / H) * 100).toFixed(2) + "%"); f.style.setProperty("--sz", Math.min(100, (innerHeight / H) * 100).toFixed(2) + "%");
+}
+let mapR = 0; addEventListener("scroll", () => { if (!mapR) mapR = requestAnimationFrame(() => { mapR = 0; mapAt(); }); }, { passive: true }); addEventListener("resize", mapAt); mapAt();
+let arcT; addEventListener("resize", () => { clearTimeout(arcT); arcT = setTimeout(arcs, 150); }); document.fonts?.ready.then(arcs);
 /* ---------- every click ---------- */
 const jump = (id) => { const u = document.getElementById(id); if (!u) return false; u.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); u.classList.add("fl"); setTimeout(() => u.classList.remove("fl"), 1500); return true; };
 addEventListener("click", (e) => {
@@ -204,6 +241,10 @@ addEventListener("click", (e) => {
   if ((x = at("[data-tkcopy]"))) return copyText($("pre:not([hidden]) code", x.closest(".tk")).textContent, x);
   if ((x = at("[data-n]"))) { const a = x.closest(".ask"); $$("[data-n]", a).forEach((b) => b.setAttribute("aria-pressed", b === x)); ask(a); return; }
   if ((x = at("[data-way]"))) { const k = x.closest(".tk"); $$("[data-way]", k).forEach((b) => b.setAttribute("aria-pressed", b === x)); $$("pre", k).forEach((p) => { p.hidden = !p.classList.contains("w-" + x.dataset.way); }); return; }
+  if (!at(".mk,.mkp,.wr-w")) unpop();
+  if ((x = at("[data-lens]"))) { const pg = x.closest(".pg-r"); $$("[data-lens]", x.parentNode).forEach((b) => b.setAttribute("aria-pressed", b === x)); if (pg) pg.dataset.lens = x.dataset.lens; unpop(); requestAnimationFrame(arcs); return; }
+  if ((x = at(".mk[data-m]")) && x.closest(`[data-lens="${x.dataset.k}"]`)) return void popMark(x);
+  if ((x = at(".wr-w"))) { const on = !x.classList.contains("on"); unpop(); x.classList.toggle("on", on); return; }
   if ((x = at("[data-whole]"))) { const f = x.closest(".bq"), on = f.classList.toggle("all"); x.setAttribute("aria-expanded", on); x.textContent = on ? "أقل" : "النص كاملاً"; return; }
   if ((x = at('[role="tab"]'))) return show?.contains(x) ? undefined : tab(x);
   if ((x = at("a.skip"))) { e.preventDefault(); $("#main").focus(); return; }
@@ -213,7 +254,7 @@ addEventListener("click", (e) => {
   if ((x = at("a[data-sheet]"))) { e.preventDefault(); mark(x); return void openLink(x); }
   if ((x = at("a[data-keep]"))) { try { sessionStorage.setItem("dhad-y", JSON.stringify([new URL(x.href).pathname, scrollY])); } catch { /* none */ } return; }
   if (at("a,button,input,select,summary,label")) return;
-  if ((x = at(".rd [data-u]")) && !String(getSelection())) { const a = $("a[data-sheet]", x); if (a) { mark(a); openLink(a); } }
+  if ((x = at(".rd [data-u]")) && !at(".un") && !String(getSelection())) { const a = $("a[data-sheet]", x); if (a) { mark(a); openLink(a); } }
 });
 const mark = (a) => { const u = a.closest(".rd [data-u]"); if (!u) return; $$(".rd .on").forEach((x) => x.classList.remove("on")); u.classList.add("on"); };
 addEventListener("change", (e) => { const s = e.target; if (s.matches("select[data-f]")) { const f = s.form; trim(f); f.submit(); } });
@@ -224,6 +265,7 @@ addEventListener("submit", (e) => {
 });
 addEventListener("keydown", (e) => {
   const t = e.target, f = t.closest?.(".sf");
+  if (e.key === "Escape" && $(".mkp,.wr-w.on")) { unpop(); return; }
   if (e.key === "Escape") { const b = f && $(".sg:not([hidden])", f); if (b) { hideSg(b); $("input", f).focus(); } else if (!shutComfort(true)) closeSheet(); return; }
   if (f && (e.key === "ArrowDown" || e.key === "ArrowUp")) { const b = $(".sg", f); if (!b || b.hidden) return; const L = $$("a", b), i = L.indexOf(document.activeElement), j = i + (e.key === "ArrowDown" ? 1 : -1); if (!L.length) return; e.preventDefault(); j < 0 ? $("input", f).focus() : L[Math.min(L.length - 1, j)].focus(); return; }
   const r = t.closest?.('[role="tab"]'); if (r && /^Arrow/.test(e.key)) { e.preventDefault(); const L = $$('[role="tab"]', r.parentNode), n = L[(L.indexOf(r) + (/Left|Down/.test(e.key) ? 1 : -1) + L.length) % L.length]; n.focus(); show?.contains(n) ? show.dispatchEvent(new CustomEvent("show-tab", { detail: n.dataset.k })) : tab(n); return; }

@@ -79,3 +79,61 @@ export function differing(a, b) {
   while (j < m) { if (i < n && bx[i] === by[j]) { o.push([y[j], 0]); i++; j++; } else if (i < n && t[i + 1][j] >= t[i][j + 1]) i++; else { o.push([y[j], by[j] ? 1 : 0]); j++; } }
   return o.reduce((h, [w, d], k) => h + (k ? " " : "") + (d && !(k && o[k - 1][1]) ? '<em class="df">' : "") + esc(w) + (d && !o[k + 1]?.[1] ? "</em>" : ""), "");
 }
+
+/* ---------- what is known of a word, shown on the word itself ---------- */
+/** Ways of looking at one text: [key, name]; the first shows the text alone. The script shows the bar; without it the text reads as it is. */
+export const lenses = (L, on = L[0]?.[0], go = []) => (L.length < 2 && !go.length ? "" : `<div class="lz" role="toolbar" aria-label="ما يظهر على النص"${L.length < 2 ? "" : " hidden"}>${L.length < 2 ? "" : L.map(([k, t]) => `<button type="button" data-lens="${k}" aria-pressed="${k === on}">${t}</button>`).join("")}${go.map(([t, h]) => `<a class="lz-go" href="${esc(h)}" data-keep>${t}</a>`).join("")}</div>`);
+const LETTER = { ا: "[اأإآٱء]", أ: "[اأإآٱ]", إ: "[اأإآٱ]", آ: "[اأإآٱ]", ٱ: "[اأإآٱ]", ي: "[يىئ]", ى: "[يىئ]", ه: "[هة]", ة: "[هة]", و: "[وؤ]" };
+const MARKS_OPT = "[\\u064b-\\u0652\\u0670\\u0640\\u06e1]*";
+/** Where a word stands in a text, with or without its vowels, the hamza written either way; never inside a place already taken. */
+export function findWord(t, w, taken = []) {
+  const L = [...bareWord(String(w)).replace(/[^\p{L}\s]/gu, "").trim()]; if (L.length < 2) return null;
+  const body = L.map((ch) => (/\s/.test(ch) ? "\\s+" : (LETTER[ch] ?? ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + MARKS_OPT)).join("");
+  for (const re of [new RegExp(`(?<![\\p{L}\\p{M}])${body}(?![\\p{L}])`, "gu"), ...(L.length > 3 ? [new RegExp(body, "gu")] : [])]) {
+    let m; while ((m = re.exec(t))) { const s = m.index, e = s + m[0].length; if (!taken.some(([a, b]) => s < b && e > a)) return [s, e]; }
+  }
+  return null;
+}
+/** A text with its marks: items { t: the words, a: the opening tag }. The Quran inside keeps its brackets and is never marked. */
+export function marked(t, items = []) {
+  const R = [...String(t).matchAll(/﴿[^﴾]*﴾/g)].map((m) => [m.index, m.index + m[0].length, '<q class="qa">', "</q>"]);
+  for (const x of items) { const r = findWord(t, x.t, R); if (r) R.push([r[0], r[1], x.a, "</span>"]); }
+  R.sort((a, b) => a[0] - b[0]); let o = "", at = 0;
+  for (const [s, e, a, z] of R) { o += esc(t.slice(at, s)) + a + esc(t.slice(s, e)) + z; at = e; }
+  return o + esc(t.slice(at));
+}
+/** One mark: k the lens it belongs to, m what it says when touched, c its colour. */
+export const mk = (k, m, c = "") => `<span class="mk k-${k}" data-k="${k}" data-m="${esc(m)}"${c ? ` style="--c:${c}"` : ""} tabindex="-1">`;
+/** The colours of the kinds of figures of speech, and of the kinds of names: one colour a kind, the same on every page. */
+export const HUE = { simile: "var(--h1)", metaphor: "var(--h2)", metonymy: "var(--h3)", antithesis: "var(--h4)", contrast: "var(--h4)", wordplay: "var(--h5)", person: "var(--h2)", place: "var(--h3)", tribe: "var(--h1)", book: "var(--h5)", group: "var(--h1)", day: "var(--h4)" };
+/** The key under a marked text: each kind with its colour, shown only while its lens is on. */
+export const lensKey = (k, L) => (L.length ? `<p class="lzk lzk-${k}">${[...new Map(L)].map(([t, c]) => `<span style="--c:${c}">${t}</span>`).join("")}</p>` : "");
+/** A thing said about one line, set beside it on a wide page and under it on a phone. */
+export const margin = (main, note) => (note ? `<div class="mg"><div class="mg-t">${main}</div><aside class="mg-n">${note}</aside></div>` : main);
+/** The state of a word in its sentence from its parsing: raised, set, drawn, or cut short. */
+export const CASE = (s) => (/مجزوم|جزمه|الجزم/.test(s) ? "jz" : /مرفوع|رفعه|الرفع|في محل رفع/.test(s) ? "rf" : /منصوب|نصبه|النصب|في محل نصب/.test(s) ? "ns" : /مجرور|جره|الجر|في محل جر/.test(s) ? "jr" : "bn");
+/** A short name for what the parsing says the word is: the words before the first «،» or «:». */
+const roleOf = (s) => String(s).replace(/^[\s«»"]+/, "").split(/[،,:؛.(+]|\s(?:مرفوع|منصوب|مجرور|مجزوم|مبني|وعلامة)\s/)[0].trim().split(/\s+/).slice(0, 3).join(" ");
+/** Words in a row, each with what is known of it under it: the parsing, coloured by its case, the whole parsing when touched. */
+export const wordRow = (L, font = "q") => `<div class="wr wr-${font}">${L.map(([w, s]) => { const c = CASE(s); return `<span class="wr-w c-${c}" tabindex="0" title="${esc(s)}"><b>${esc(w)}</b><small>${esc(roleOf(s))}</small><i>${esc(s)}</i></span>`; }).join("")}</div>`;
+export const CASE_KEY = '<p class="wr-k"><span class="c-rf">رفع</span><span class="c-ns">نصب</span><span class="c-jr">جر</span><span class="c-jz">جزم</span><span class="c-bn">مبني أو لا محل له</span></p>';
+/** A text with marks that may sit one inside another: spans [start, end, opening tag, closing tag?] counted in the text. One that crosses another is left out; the Quran inside is never marked. */
+export function spanned(t, S = []) {
+  t = String(t); const Q = [...t.matchAll(/﴿[^﴾]*﴾/g)].map((m) => [m.index, m.index + m[0].length, '<q class="qa">', "</q>"]), K = [...Q];
+  for (const r of S.filter((r) => r && r[1] > r[0] && r[1] <= t.length).sort((a, b) => a[0] - b[0] || b[1] - a[1])) {
+    if (Q.some(([a, b]) => r[0] < b && r[1] > a)) continue;
+    if (K.some(([a, b]) => r[0] < b && r[1] > a && !((r[0] >= a && r[1] <= b) || (a >= r[0] && b <= r[1])))) continue;
+    K.push([r[0], r[1], r[2], r[3] ?? "</span>"]);
+  }
+  const ev = K.flatMap((r, i) => [[r[0], 1, i, r[1] - r[0]], [r[1], 0, i, r[1] - r[0]]]).sort((x, y) => x[0] - y[0] || x[1] - y[1] || (x[1] ? y[3] - x[3] || x[2] - y[2] : x[3] - y[3] || y[2] - x[2]));
+  let o = "", at = 0; for (const [p, open, i] of ev) { o += esc(t.slice(at, p)); at = p; o += open ? K[i][2] : K[i][3]; }
+  return o + esc(t.slice(at));
+}
+/** A part that opens and closes: its name, one line of what is in it, and the part itself. */
+export const foldOpen = (id, t, body, sub = "", open = false) => (body ? `<details class="od fo" id="${id}"${open ? " open" : ""}><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>` : "");
+
+/** A chain of men as one line of circles, from the book's author to the last; above each the year he died, under it his name. */
+export const chainLine = (N) => (N.length < 2 ? "" : `<ol class="cl" style="--n:${N.length}">${N.map((m, i) => `<li${m.pb ? ' class="cl-p"' : ""}>${m.href ? `<a href="${esc(m.href)}">` : "<span>"}<small>${m.year ? num(m.year) : ""}</small><i>${m.pb ? "" : num(i + 1)}</i><b>${esc(m.name)}</b>${m.href ? "</a>" : "</span>"}</li>`).join("")}</ol>`);
+/** The beats of the feet of Arabic verse: a dot a moving letter alone, a bar a moving letter with a still one. */
+const BEATS = { "فعولن": "sll", "فعولُ": "sls", "فعو": "sl", "مفاعيلن": "slll", "مفاعلن": "slsl", "مفاعيلُ": "slls", "فاعلن": "lsl", "فعِلن": "ssl", "فعلن": "ssl", "فاعلاتن": "lsll", "فعلاتن": "ssll", "فاعلاتُ": "lsls", "فالاتن": "lll", "مستفعلن": "llsl", "متفعلن": "slsl", "مستعلن": "lssl", "مفاعلتن": "slssl", "متفاعلن": "sslsl", "مفعولات": "llls", "مفعولن": "lll", "فعْلن": "ll", "فاعلْ": "ls", "فعولْ": "sll" };
+export const foot = (f, odd) => { const p = BEATS[f] ?? BEATS[f.replace(/[\u064b-\u0652]/g, "")] ?? ""; return `<span class="ft${odd ? " odd" : ""}"${odd ? ' title="تغيّرت عن أكثر ما في القصيدة"' : ""}>${p ? `<span class="bt" aria-hidden="true">${[...p].map((c) => `<i class="${c}"></i>`).join("")}</span>` : ""}<small>${esc(f)}</small></span>`; };

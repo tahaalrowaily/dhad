@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-tone="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضاد: كل نوع من النصوص بشكله</title>
+<style>
+@font-face{font-family:"Alexandria";font-weight:400 700;font-display:swap;src:url(https://dhadproject.org/a/fonts/alexandria.woff2) format("woff2")}
+@font-face{font-family:"Noto Naskh Arabic";font-weight:400 700;font-display:swap;src:url(https://dhadproject.org/a/fonts/naskh.woff2) format("woff2")}
+@font-face{font-family:"Amiri Quran";font-display:swap;src:url(https://dhadproject.org/a/fonts/amiri-quran.woff2) format("woff2")}
+:root{--fu:Alexandria,sans-serif;--ft:"Noto Naskh Arabic",serif;--fq:"Amiri Quran","Noto Naskh Arabic",serif;--r:16px;--ease:cubic-bezier(.2,.7,.2,1)}
+[data-tone=paper]{--bg:#f6efdd;--card:#fcf7e9;--soft:#ebe2cb;--line:#dfd4b8;--ink:#221d14;--mute:#5f553d;--mark:#f7cf3a;--rf:#2f5d8a;--ns:#3d7a4f;--jr:#9a5b1f;--jz:#6b4f8a;--bn:#9c9178;--h1:#b0573a;--h2:#2f6f8f;--h3:#3d7a4f;--h4:#8a4f8a;--h5:#a87408}
+[data-tone=day]{--bg:#fbfaf7;--card:#fff;--soft:#efece4;--line:#e3ded2;--ink:#1d1b17;--mute:#5d574b;--mark:#f7cf3a;--rf:#2f5d8a;--ns:#3d7a4f;--jr:#9a5b1f;--jz:#6b4f8a;--bn:#a39d8f;--h1:#b0573a;--h2:#2f6f8f;--h3:#3d7a4f;--h4:#8a4f8a;--h5:#a87408}
+[data-tone=night]{--bg:#141311;--card:#1d1b18;--soft:#2b2823;--line:#38332c;--ink:#efe9dc;--mute:#a99f8b;--mark:#f2c94c;--rf:#86b4e3;--ns:#86c79a;--jr:#e0a86e;--jz:#bea3e6;--bn:#7d7568;--h1:#ea8f71;--h2:#7fb9d6;--h3:#86c79a;--h4:#d39ad3;--h5:#e8bf5a}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--fu);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+/* the bar at the top */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:640px;margin:0 auto;padding:10px 16px 8px}
+.top-r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{margin:0;font-size:16px;font-weight:600}
+.tone{display:flex;gap:2px;background:var(--soft);border-radius:99px;padding:3px}
+.tone button{font-size:12px;padding:3px 10px;border-radius:99px;color:var(--mute)}
+.tone button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.nav a{flex:none;text-decoration:none;font-size:13px;padding:4px 12px;border-radius:99px;color:var(--mute);border:1px solid var(--line)}
+.nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.intro{max-width:640px;margin:18px auto 0;padding:0 16px;color:var(--mute);font-size:14px}
+.intro .ex{vertical-align:1px}
+/* a type */
+.sec{max-width:640px;margin:0 auto;padding:34px 16px 40px;border-bottom:1px solid var(--line)}
+.sec>.kind{font-size:13px;color:var(--mute);margin:0}
+.sec>h2{font-size:26px;font-weight:600;margin:0 0 4px;line-height:1.4}
+.sec>.say{margin:0 0 18px;color:var(--mute);font-size:14px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px}
+.crumb{font-size:12.5px;color:var(--mute)}
+.pg h3{font:600 22px/1.45 var(--fu);margin:2px 0 6px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--mute)}
+.ex{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--mark);color:#221d14;font-weight:500;white-space:nowrap}
+.cap{font:500 13px/1.5 var(--fu);color:var(--mute);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.cap::after{content:"";flex:1;height:1px;background:var(--line)}
+/* who did it: two places, filled or waiting */
+.agree{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute)}
+.agree i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 10px/1 var(--fu);font-style:normal;background:var(--ink);color:var(--bg);margin-inline-start:-6px;box-shadow:0 0 0 2px var(--card)}
+.agree i:first-child{margin:0}
+.agree i.w{background:transparent;border:1.5px dashed var(--mute);box-shadow:none}
+.agree .ok{width:9px;height:9px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px #c9a21c}
+/* the bar of what shows on the text */
+.lz{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
+.lz button{font-size:13px;padding:5px 13px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:background .2s,color .2s}
+.lz button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);min-height:22px;margin:2px 0 4px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key span::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--c)}
+/* a text and its words */
+.tx{position:relative;font:400 23px/2.55 var(--ft);margin:6px 0 0}
+.tx .w{border-radius:4px;transition:background .25s,box-shadow .25s;cursor:default}
+.tx svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arcs path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round}
+.arcs text{font:500 11px var(--fu);fill:var(--c);text-anchor:middle}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+[data-on=g] .w[data-g]{cursor:pointer;background-image:linear-gradient(var(--mute),var(--mute));background-size:100% 1.5px;background-repeat:no-repeat;background-position:0 88%}
+[data-on=g] .w[data-g]:hover,[data-on=g] .w[data-g].sel{background-color:color-mix(in srgb,var(--mark) 40%,transparent)}
+[data-on=r] .w[data-r]{box-shadow:inset 0 -2px 0 var(--c)}
+[data-on=r] .w.tg{position:relative}[data-on=r] .w.tg::after{content:attr(data-lab);position:absolute;bottom:100%;right:50%;transform:translateX(50%);font:500 11px/1 var(--fu);color:var(--c);white-space:nowrap;margin-bottom:-2px}
+[data-on=r] .w[data-r1]{background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 -2px 0 var(--c)}
+[data-on=n] .w[data-n]{background:color-mix(in srgb,var(--c) 16%,transparent);cursor:pointer;padding:0 3px}
+[data-on=n] .w[data-n]::before{content:"";display:inline-block;width:.55em;height:.55em;margin-inline-end:4px;border-radius:50%;background:var(--c);vertical-align:.2em}
+[data-on=n] .w[data-n=place]::before{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+[data-on=s] .said{background:color-mix(in srgb,var(--mark) 34%,transparent);box-shadow:-3px 0 0 color-mix(in srgb,var(--mark) 34%,transparent),3px 0 0 color-mix(in srgb,var(--mark) 34%,transparent);border-radius:3px}
+.said{transition:background .3s}
+.lead{font:400 16px/1.9 var(--ft);color:var(--mute);margin:14px 0 0}
+.lead button{background:var(--soft);border-radius:99px;padding:0 9px;margin-inline-end:6px;font:500 13px/1.7 var(--fu);color:var(--mute)}
+/* a chain of men, from the book's author back to the Prophet ﷺ */
+.chain{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:6px 0 2px;padding-top:4px}
+.chain::before{content:"";position:absolute;top:31px;right:6%;left:6%;height:2px;background:var(--line)}
+.chain .nd{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:0 1px}
+.nd .y{font-size:10.5px;color:var(--mute);height:16px;font-variant-numeric:tabular-nums}
+.nd .o{width:22px;height:22px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;font:600 10px/1 var(--fu);transition:transform .2s var(--ease)}
+.nd:hover .o,.nd.sel .o{transform:scale(1.2)}
+.nd.sel .o{background:var(--ink);color:var(--bg)}
+.nd.pb .o{border-color:#c9a21c;background:var(--mark);color:#221d14}
+.nd .s{font-size:11px;line-height:1.35;text-align:center;color:var(--ink);word-break:keep-all}
+.chain-x{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin:4px 2px 0}
+/* little cards in a row */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.tile small{color:var(--mute);font-size:12px;display:flex;align-items:center;gap:6px}
+.same{width:28px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--soft) var(--off,0%),var(--h3) var(--off,0%))}
+/* a fold that opens in place */
+details.f{border-top:1px solid var(--line)}
+details.f:last-child{border-bottom:1px solid var(--line)}
+details.f>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 2px;cursor:pointer}
+details.f>summary::-webkit-details-marker{display:none}
+details.f>summary b{font-weight:600;font-size:15px}
+details.f>summary span{color:var(--mute);font-size:13px;flex:1}
+details.f>summary::after{content:"";width:9px;height:9px;border-inline-start:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(-45deg);transition:transform .25s}
+details.f[open]>summary::after{transform:rotate(135deg)}
+details.f>div{padding:0 2px 16px}
+.quote{font:400 18px/2 var(--ft);margin:0;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+/* the sheet that rises with what a tap found */
+.veil{position:fixed;inset:0;background:rgb(0 0 0/.18);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.sheet{visibility:hidden;transition:transform .32s var(--ease),visibility 0s .32s;position:fixed;inset-inline:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:10px 20px 26px;transform:translateY(105%);box-shadow:0 -10px 40px rgb(0 0 0/.14);max-height:72vh;overflow:auto}
+.sheet::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+body.sh .veil{opacity:1;pointer-events:auto}body.sh .sheet{transform:none;visibility:visible;transition:transform .32s var(--ease)}
+.sheet h4{margin:0 0 2px;font:600 20px/1.5 var(--ft)}
+.sheet .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.sheet .x{position:absolute;top:12px;inset-inline-end:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.sheet p.t{font:400 18px/2 var(--ft);margin:0}
+.roots{display:flex;gap:6px;margin:4px 0 12px}
+.roots b{width:40px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:600 22px/1 var(--ft)}
+/* Quran */
+.ay{font:400 27px/2.25 var(--fq);text-align:center;margin:8px 0 0}
+.ayn{display:inline-grid;place-items:center;width:1.35em;height:1.35em;font:500 12px/1 var(--fu);border:1.5px solid var(--mute);border-radius:50%;margin:0 6px;vertical-align:.35em;color:var(--mute)}
+.ir{padding:14px 0;border-top:1px solid var(--line)}
+.ir:first-of-type{border-top:0}
+.ir-r{display:flex;flex-wrap:wrap;gap:12px 6px;align-items:flex-start}
+.grp{display:inline-flex;flex-direction:column;align-items:stretch}
+.grp>.ws{display:flex;gap:6px}
+.grp>em{font:500 11.5px/1.3 var(--fu);font-style:normal;color:var(--mute);text-align:center;border:1.5px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:7px 6px 2px;margin-top:3px}
+.wt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 7px 5px;border-radius:10px;min-width:44px;transition:background .2s}
+.wt b{font:400 25px/1.75 var(--fq);border-bottom:4px solid var(--c);padding:0 2px;font-weight:400}
+.wt small{font-size:11.5px;color:var(--mute);line-height:1.35;text-align:center;max-width:96px}
+.wt:hover,.wt.sel{background:var(--soft)}
+.ck{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--mute);margin:4px 0 6px}
+.ck span{display:inline-flex;align-items:center;gap:6px}.ck span::before{content:"";width:16px;height:4px;border-radius:2px;background:var(--c)}
+.tf{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.tf .ay{text-align:start;font-size:24px;margin:0}
+.who{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute)}
+.who i{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:600 11px/1 var(--fu);font-style:normal;color:var(--ink)}
+.tf p{margin:0;font:400 17px/2 var(--ft);color:var(--ink)}
+@media (min-width:700px){.tf{grid-template-columns:1fr 1.1fr;align-items:start;gap:22px}.tf .note{border-inline-start:2px solid var(--line);padding-inline-start:16px}}
+.idea{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.idea>b{font:600 17px/1.6 var(--ft)}
+.idea .bar{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.idea .bar span{height:8px;border-radius:4px;background:var(--h2)}
+.idea .bar small{font-size:12px;color:var(--mute)}
+.idea blockquote{margin:8px 0 0;font:400 15.5px/1.9 var(--ft);color:var(--mute)}
+.idea blockquote b{font:500 12px var(--fu);color:var(--ink);margin-inline-end:6px}
+/* poems */
+.rub{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.rub span{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:4px 12px 4px 6px;border-radius:99px;background:var(--soft)}
+.rub b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 13px/1 var(--ft)}
+.vs{display:grid;grid-template-columns:22px 1fr;gap:0 10px;padding:8px 0;cursor:pointer;border-radius:12px;position:relative}
+.vs .n{font-size:12px;color:var(--mute);padding-top:14px;text-align:center}
+.vs .hm{position:relative;font:400 21px/2.4 var(--ft)}
+.vs .hm>div{text-align:justify;text-align-last:justify}
+.vs .hm>div+div{padding-inline-start:12%}
+.rh{color:var(--h1);font-weight:600}
+.vs.sel{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+.mt{display:none;grid-column:2;gap:10px;flex-wrap:wrap;padding:2px 0 10px}
+.vs.sel .mt,[data-on=m] .mt{display:flex}
+[data-on=m] .vs{padding-bottom:0}
+.half{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.half+.half{border-inline-start:1px solid var(--line);padding-inline-start:10px}
+.ft{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ft .bt{display:flex;gap:3px;align-items:center;height:12px}
+.bt i{display:block;height:7px;border-radius:4px;background:var(--ink)}
+.bt i.s{width:7px}.bt i.l{width:18px}
+.ft small{font:400 11.5px/1 var(--ft);color:var(--mute)}
+.ft.chg .bt i{background:var(--h1)}.ft.chg small{color:var(--h1)}
+.cite{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 10px 1px 8px;margin-top:2px;background:var(--card)}
+.cite svg{width:14px;height:14px}
+/* a part of a book */
+.map{position:sticky;top:96px;z-index:5;background:var(--card);padding:10px 0 6px;margin:6px 0 4px}
+.map .rail{position:relative;height:30px;border-radius:8px;background:var(--soft);overflow:hidden}
+.map .rail i{position:absolute;top:5px;bottom:5px;width:3px;border-radius:2px;background:var(--c);transform:translateX(50%)}
+.map .rail .you{position:absolute;top:0;bottom:0;right:0;width:9%;border:2px solid var(--ink);border-radius:8px}
+.map .lg{display:flex;gap:12px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.map .lg span{display:inline-flex;gap:5px;align-items:center}.map .lg span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.bk{font:400 19px/2.15 var(--ft);margin:12px 0 0}
+.bk .q{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.bk .sp{display:inline-flex;align-items:center;gap:4px;font:500 14px/1.5 var(--fu);background:var(--soft);border-radius:99px;padding:0 9px 0 3px;vertical-align:2px;white-space:nowrap}
+.bk .sp i{width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 11px/1 var(--ft);font-style:normal}
+.bk .pm{display:inline-block;font:500 11px/1 var(--fu);color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:3px 5px;vertical-align:4px;margin:0 3px}
+.bk sup{font:500 10px var(--fu);color:var(--mute)}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.counts span{display:inline-flex;align-items:center;gap:7px;font-size:13px;border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.counts b{font-size:18px;font-weight:600;color:var(--c)}
+/* a dictionary entry */
+.root{display:flex;justify-content:center;gap:10px;margin:8px 0 0;direction:rtl}
+.root b{width:62px;height:70px;border-radius:16px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 34px/1 var(--ft)}
+.tree{position:relative;margin:14px 0 0;padding-inline-start:26px}
+.tree::before{content:"";position:absolute;top:-14px;bottom:38px;inset-inline-start:9px;width:2px;background:var(--line)}
+.sn{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin-bottom:8px;transition:transform .2s var(--ease),border-color .2s}
+.sn::before{content:"";position:absolute;inset-inline-start:-17px;top:50%;width:16px;height:2px;background:var(--line)}
+.sn:hover{transform:translateX(-3px);border-color:var(--mute)}
+.sn .ic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+.sn .ic svg{width:24px;height:24px}
+.sn b{font:600 17px/1.5 var(--ft);display:block}
+.sn small{font-size:12px;color:var(--mute)}
+.sn .no{margin-inline-start:auto;font:600 12px var(--fu);color:var(--mute)}
+.tl{position:relative;margin:8px 0 10px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tl::before{content:"";position:absolute;top:30px;right:2%;left:2%;height:2px;background:var(--line)}
+.tl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--mute)}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--card);border:2px solid var(--ink);transition:transform .2s;position:relative;z-index:1}
+.tl button.sel i,.tl button:hover i{background:var(--ink);transform:scale(1.25)}
+.tl button span{font-variant-numeric:tabular-nums;white-space:nowrap}.tl button .nm{display:none}.tl button.sel span{color:var(--ink);font-weight:600}
+.tlx{min-height:110px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.tlx b{font:600 15px var(--fu)}
+.tlx p{margin:4px 0 0;font:400 16px/1.95 var(--ft)}
+/* a proverb */
+.hero{text-align:center;padding:26px 10px 20px;position:relative}
+.hero p{font:400 clamp(34px,8vw,48px)/1.6 var(--ft);margin:0}
+.hero small{color:var(--mute);font-size:13px}
+.hero-x::before,.hero-x::after{content:"";position:absolute;width:42px;height:34px;opacity:.18;background:radial-gradient(circle at 30% 35%,var(--ink) 9px,transparent 10px),radial-gradient(circle at 75% 35%,var(--ink) 9px,transparent 10px)}
+.hero::before{top:8px;right:6px}.hero::after{bottom:30px;left:6px;transform:rotate(180deg)}
+.story{display:grid;gap:12px;margin:4px 0 0}
+.bub{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.bub>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 16px/1 var(--ft);font-style:normal;background:var(--soft)}
+.bub>div{background:var(--bg);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:8px 12px}
+.bub>div small{display:block;font-size:12px;color:var(--mute)}
+.bub>div p{margin:2px 0 0;font:400 17.5px/1.9 var(--ft)}
+.bub.pb>i,.bub.pb0>i{background:var(--mark);box-shadow:inset 0 0 0 1px #c9a21c}
+.bub.pb>div{border-color:#c9a21c;background:color-mix(in srgb,var(--mark) 16%,var(--bg))}
+.bub.pb p{font-size:22px}
+.bub .tag{display:inline-block;font:500 11px var(--fu);padding:0 8px;border-radius:99px;background:var(--c);color:var(--bg);margin-inline-start:6px;vertical-align:2px}
+.three{display:grid;gap:8px;margin-top:14px}
+.three>div{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:14px}
+.three svg{width:26px;height:26px;flex:none}
+.three b{color:var(--ink);font-weight:600;display:block}
+/* a narrator */
+.grade{display:flex;align-items:baseline;gap:10px;margin:10px 0 0}
+.grade b{font:600 36px/1.3 var(--ft)}
+.grade span{color:var(--mute);font-size:13px}
+.lad{display:grid;gap:3px;margin:6px 0 0}
+.lad div{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);padding:3px 8px;border-radius:8px}
+.lad div i{font-style:normal;font-variant-numeric:tabular-nums;text-align:center}
+.lad:not(.all) div.far{display:none}.more{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin-top:8px}
+.lad div.on{background:var(--ink);color:var(--bg);font-weight:600}
+.gen{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:4px 0}
+.gen i{height:12px;border-radius:3px;background:var(--soft)}
+.gen i.on{background:var(--ink)}
+.gen-x{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.six span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;border-radius:12px;border:1px solid var(--line);font-size:11px;color:var(--mute);text-align:center;line-height:1.3}
+.six b{font:600 20px/1 var(--ft);color:var(--line)}
+.six span.on{border-color:var(--ink);color:var(--ink)}.six span.on b{color:var(--ink)}
+.six span.half{border-style:dashed;border-color:var(--ink)}.six span.half b{color:var(--mute)}
+/* a scanned page */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,5px);gap:2px;margin:6px 0 4px}
+.grid i{width:5px;height:5px;border-radius:1px;background:var(--soft)}
+.grid i.one{background:var(--h5)}
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px;gap:2px;margin:6px 0 12px}
+.seg button{font-size:13px;padding:4px 14px;border-radius:99px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.scn{display:grid;gap:14px}
+.scn[data-v=both]{grid-template-columns:1fr}
+@media (min-width:700px){.scn[data-v=both]{grid-template-columns:1fr 1fr}}
+.scn[data-v=img] .typed,.scn[data-v=txt] figure{display:none}
+.scn figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e9e2cf;aspect-ratio:3/4.2}
+.scn img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;mix-blend-mode:multiply}
+[data-tone=night] .scn img{mix-blend-mode:normal;filter:brightness(.86)}
+.typed .v2{display:grid;grid-template-columns:1fr 1fr;gap:12px;font:400 17px/2.1 var(--ft);padding:2px 0}
+.typed .v2 span:last-child{text-align:left}
+.typed p{font:400 16px/2 var(--ft);margin:8px 0 0;color:var(--mute)}
+.reads{display:flex;gap:10px;margin:14px 0 0}
+.reads div{flex:1;border-radius:12px;padding:10px 12px;font-size:13px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
+.reads div.w{border-style:dashed;color:var(--mute)}
+.reads i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 11px/1 var(--fu);font-style:normal;flex:none}
+.reads div.w i{background:transparent;border:1.5px dashed var(--mute);color:var(--mute)}
+/* a translated book */
+.chs{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:46px;margin:6px 0 2px}
+.chs i{display:block;border-radius:4px 4px 2px 2px;background:var(--soft);position:relative;overflow:hidden;height:var(--h)}
+.chs i::after{content:"";position:absolute;inset:auto 0 0;height:var(--f,0%);background:var(--h3)}
+.chs-x{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.names{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.names span{display:inline-flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.names em{font-style:normal;color:var(--mute);direction:ltr;font-size:12.5px}
+.names span::after{order:1}
+.par{position:relative;padding:12px 0;border-top:1px solid var(--line)}
+.par .en{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease);direction:ltr;text-align:left;color:var(--mute);font:400 14px/1.7 Georgia,serif}
+.par .en>div{overflow:hidden}
+.par.open .en{grid-template-rows:1fr;margin-bottom:8px}
+.par .ar{font:400 19px/2.1 var(--ft);margin:0}
+.par .ar .nm{background:color-mix(in srgb,var(--h2) 15%,transparent);border-radius:4px;padding:0 2px}
+.par button.o{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-top:6px}
+.par h5{font:600 18px/1.6 var(--ft);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.arcs path{stroke-dashoffset:0}.arcs text{opacity:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="top-r"><h1>كل نوع بشكله</h1><div class="tone" role="group" aria-label="لون الصفحة"><button data-tone="paper" aria-pressed="true">ورق</button><button data-tone="day" aria-pressed="false">نهار</button><button data-tone="night" aria-pressed="false">ليل</button></div></div>
+  <nav class="nav" aria-label="الأنواع"><a href="#hadith">حديث</a><a href="#quran">قرآن</a><a href="#poem">قصيدة</a><a href="#book">كتاب</a><a href="#dict">معجم</a><a href="#proverb">مثل</a><a href="#narrator">راوٍ</a><a href="#scan">صفحة مصوّرة</a><a href="#tr">ترجمة</a></nav>
+</div></header>
+<p class="intro">النصوص كلها حقيقية. أما عمل الذكاء الاصطناعي عليها فبعضه موجود في الموقع، وما عليه <span class="ex">مثال</span> مثال للشكل فقط. اضغط الكلمات والدوائر والأزرار.</p>
+<main id="main"></main>
+<div class="veil"></div>
+<aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><button class="x" aria-label="أغلق"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div id="sh"></div></aside>
+<script>
+const DATA = {"hadith":{"matn":"إنما الأعمال بالنيات وإنما لكل امرئ ما نوى فمن كانت هجرته إلى دنيا يصيبها أو إلى امرأة ينكحها فهجرته إلى ما هاجر إليه","lead":"سمعت رسول الله صلى الله عليه وسلم يقول","chain":[{"s":"الحميدي عبد الله بن الزبير","name":"عبد الله بن الزبير بن عيسى القرشي الأسدي الحميدي المكي أبو بكر","t":10,"d":219},{"s":"سفيان","name":"سفيان بن عيينة بن أبي عمران ميمون الهلالي أبو محمد الكوفي ثم","t":8,"d":198},{"s":"يحيى بن سعيد الأنصاري","name":"يحيى بن سعيد بن قيس الأنصاري المدني أبو سعيد القاضي ثقة ثبت","t":5,"d":144},{"s":"محمد بن إبراهيم التيمي","name":"محمد بن إبراهيم بن الحارث بن خالد التيمي أبو عبد الله المدني","t":4,"d":120},{"s":"علقمة بن وقاص الليثي","name":"علقمة بن وقاص بتشديد القاف الليثي المدني ثقة ثبت من الثانية أخطأ","t":2,"d":null},{"s":"عمر بن الخطاب","name":"عمر بن الخطاب بن نفيل بنون وفاء مصغر بن عبد العزى بن","t":null,"d":null}]},"quran":[{"n":1,"w":[{"w":"بِسْمِ","p":"حرف جر + اسم مجرور، مخفوض بالكسرة","c":"خفض"},{"w":"اللَّهِ","p":"مضاف إليه، مخفوض بالكسرة","c":"خفض"},{"w":"الرَّحْمَـٰنِ","p":"نعت، مخفوض بالكسرة","c":"خفض"},{"w":"الرَّحِيمِ","p":"نعت، مخفوض بالكسرة","c":"خفض"},{"w":"قُلْ","p":"فعل أمر، مبني","c":""},{"w":"هُوَ","p":"مبتدأ، مبني في محل رفع","c":""},{"w":"اللَّهُ","p":"خبر، مرفوع بالضمة","c":"رفع"},{"w":"أَحَدٌ","p":"خبر، مرفوع بالضمة","c":"رفع"}]},{"n":2,"w":[{"w":"اللَّهُ","p":"مبتدأ، مرفوع بالضمة","c":"رفع"},{"w":"الصَّمَدُ","p":"خبر، مرفوع بالضمة","c":"رفع"}]},{"n":3,"w":[{"w":"لَمْ","p":"حرف جزم","c":""},{"w":"يَلِدْ","p":"فعل مضارع، مجزوم بالسكون","c":"جزم"},{"w":"وَلَمْ","p":"حرف عطف + حرف جزم","c":""},{"w":"يُولَدْ","p":"فعل مضارع، مجزوم بالسكون","c":"جزم"}]},{"n":4,"w":[{"w":"وَلَمْ","p":"حرف عطف + حرف جزم","c":""},{"w":"يَكُن","p":"فعل ناقص، مجزوم بحذف حرف العلة","c":"جزم"},{"w":"لَّهُ","p":"حرف جر + اسم مجرور، مبني في محل خفض","c":""},{"w":"كُفُوًا","p":"خبر كان، منصوب بالفتحة","c":"نصب"},{"w":"أَحَدٌ","p":"اسم كان، مرفوع بالضمة","c":"رفع"}]}],"jalalayn":{"1":"﴿قُلْ هُوَ اللَّه أَحَد﴾ فَاَللَّه خَبَر هُوَ وَأَحَد بَدَل مِنْهُ أَوْ خَبَر ثَانٍ","2":"﴿اللَّه الصَّمَد﴾ مُبْتَدَأ وَخَبَر أَيْ الْمَقْصُود فِي الْحَوَائِج عَلَى الدَّوَام","3":"﴿لَمْ يَلِد﴾ لِانْتِفَاءِ مُجَانَسَته ﴿وَلَمْ يُولَد﴾ لِانْتِفَاءِ الحدوث عنه","4":"﴿وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَد﴾ أَيْ مُكَافِئًا وَمُمَاثِلًا وَلَهُ مُتَعَلِّق بِكُفُوًا وَقُدِّمَ عَلَيْهِ لِأَنَّهُ مَحَطّ الْقَصْد بِالنَّفْيِ وَأُخِّرَ أَحَد وَهُوَ اِسْم يكن عن خبرها رعاية للفاصلة = ١١٣ سورة الفلق"},"samad":[{"idea":"الذي يُقصد في الحاجات","by":[["الجلالين","الْمَقْصُود فِي الْحَوَائِج عَلَى الدَّوَام"],["ابن كثير","الَّذِي يَصْمُدُ الْخَلَائِقُ إِلَيْهِ فِي حَوَائِجِهِمْ وَمَسَائِلِهِمْ"]]},{"idea":"السيد الذي كمل سؤدده","by":[["ابن كثير","هُوَ السَّيِّدُ الَّذِي قَدْ كَمُلَ فِي سُؤْدُدِهِ"]]},{"idea":"الذي ليس بأجوف","by":[["الطبري","هو الذي ليس بأجوف"]]}],"part":{"paras":["وعبتموني حين قلت: «إن فضل الغني على القوت، إنما هو كفضل الآلة PageV01P033 تكون في الدار، إن احتيج إليها استعملت، وإن استغني عنها كانت عدة» . وقد قال الحضين بن المنذر «1» : «وددت أن لي مثل أحد ذهبا لا أنتفع منه بشيء» . قيل: «فما ينفعك من ذلك» ؟ قال: «لكثرة من يخدمني عليه» . وقال أيضا: «عليك بطلب الغنى، فلو لم يكن لك فيه إلا أنه عز في قلبك، وشبهة في قلب غيرك، لكان الحظ فيه جسيما، والنفع فيه عظيما» .","ولسنا ندع سيرة الأنبياء، وتعليم الخلفاء، وتأديب الحكماء، لأصحاب الأهواء. كان رسول الله صلى الله عليه وسلم يأمر الأغنياء باتخاذ الغنم، والفقراء باتخاذ الدجاج. وقالوا: «درهمك لمعاشك، ودينك لمعادك» . فقسموا الأمور كلها على الدين والدنيا، ثم جعلوا أحد قسمي الجميع، الدرهم. وقال أبو بكر الصديق رحمة الله عليه ورضوانه: «إني لأبغض أهل البيت ينفقون رزق الأيام في اليوم» ، وكانوا يبغضون أهل البيت اللحمين «2» . وكان هشام يقول: «ضع الدرهم على الدرهم، يكون مالا. ونهى أبو الأسود الدؤلي «3» ، وكان حكيما أديبا، وداهيا أريبا، عن وجودكم هذا المولد، وعن كرمكم هذا المستحدث، فقال لإبنه: «إذا بسط الله لك في الرزق فابسط، وإذا قبض فاقبض «4» ، ولا تجاود «5» الله، فإن الله أجود منك» . وقال: «درهم من حل يخرج في حق، خير من عشرة آلاف قبضا» . وتلقط عرجدا «6» من برم فقال: «تضيعون مثل هذا، وهو قوت امرىء مسلم يوما إلى الليل» ؟! وتلقط أبو الدرداء حبات حنطة، فنهاه بعض المسرفين، فقال: «إيها، ابن العبسية، إن فقه المرء رفقه في معيشته» . PageV01P034"],"ticks":[{"a":0.0104,"k":"say"},{"a":0.0134,"k":"say"},{"a":0.0149,"k":"say"},{"a":0.0171,"k":"say"},{"a":0.0338,"k":"say"},{"a":0.0425,"k":"say"},{"a":0.0638,"k":"say"},{"a":0.0684,"k":"say"},{"a":0.0749,"k":"say"},{"a":0.0873,"k":"say"},{"a":0.0971,"k":"say"},{"a":0.0993,"k":"say"},{"a":0.1027,"k":"say"},{"a":0.1082,"k":"say"},{"a":0.1122,"k":"say"},{"a":0.1151,"k":"say"},{"a":0.1308,"k":"say"},{"a":0.1322,"k":"say"},{"a":0.1353,"k":"say"},{"a":0.1371,"k":"say"},{"a":0.139,"k":"say"},{"a":0.1502,"k":"say"},{"a":0.1596,"k":"say"},{"a":0.1665,"k":"say"},{"a":0.173,"k":"say"},{"a":0.1747,"k":"say"},{"a":0.176,"k":"say"},{"a":0.1776,"k":"say"},{"a":0.1851,"k":"say"},{"a":0.2326,"k":"say"},{"a":0.2375,"k":"say"},{"a":0.2768,"k":"say"},{"a":0.4977,"k":"say"},{"a":0.5252,"k":"say"},{"a":0.5302,"k":"say"},{"a":0.5363,"k":"say"},{"a":0.5421,"k":"say"},{"a":0.5455,"k":"say"},{"a":0.5988,"k":"say"},{"a":0.6011,"k":"say"},{"a":0.6633,"k":"say"},{"a":0.746,"k":"say"},{"a":0.7519,"k":"say"},{"a":0.7564,"k":"say"},{"a":0.7575,"k":"say"},{"a":0.759,"k":"say"},{"a":0.7624,"k":"say"},{"a":0.7735,"k":"say"},{"a":0.7949,"k":"say"},{"a":0.7975,"k":"say"},{"a":0.8181,"k":"say"},{"a":0.8241,"k":"say"},{"a":0.8311,"k":"say"},{"a":0.8379,"k":"say"},{"a":0.8481,"k":"say"},{"a":0.8526,"k":"say"},{"a":0.8548,"k":"say"},{"a":0.8842,"k":"say"},{"a":0.8945,"k":"say"},{"a":0.9172,"k":"say"},{"a":0.925,"k":"say"},{"a":0.0286,"k":"hadith"},{"a":0.4447,"k":"quran"}],"pages":[33,34,35,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51],"title":"البخلاء","by":"الجاحظ"},"senses":[{"k":"hold","t":"حبس النفس","x":"الصبر: حبس النفس عن الجزع. وقد صبر فلان عند المصيبة يصبر صبرا. وصبرته أنا: حبسته. قال الله تعالى: (واصبر نفسك مع الذين يدعون ربهم) *. قال عنترة يذكر حربا كان فيها: فصبرت عارفة لذلك حرة * ترسوا إذا نفس الجبان تطلع - يقول: حبست نفسا صابرة."},{"k":"oath","t":"الحبس على القتل أو اليمين","x":"وصبرت الرجل، إذا حلفته صبرا أو قتلته صبرا. يقال: قتل فلان صبرا وحلف صبرا، إذا حبس على القتل حتى يقتل أو على اليمن حتى يحلف. وكذلك أصبرت الرجل بالألف. والمصبورة، هي اليمين. والمصبورة التى نهى عنها، هي المحبوسة على الموت. وكل ذي روح يصبر حيا ثم يرمى حتى يقتل فقد قتل صبرا."},{"k":"bond","t":"الكفيل","x":"والصبير: الكفيل. تقول منه: صبرت أصبر بالضم صبرا وصبارة، أي كفلت به. تقول منه: اصبرني يا رجل، أي أعطني كفيلا."},{"k":"cloud","t":"السحاب الأبيض","x":"والصبير: السحاب الأبيض لا يكاد يمطر. قال الشاعر : يروح إليهم عكر تراغى * كأن دويها رعد الصبير - وقال الأصمعي: الصبير السحاب الأبيض الذي يصبر بعضه فوق بعض درجا. وقال يصف جيشا: ككرفئة الغيث ذات الصبير والجمع صبر."},{"k":"drop","t":"الدواء المرّ","x":"والصبر، بكسر الباء: هذا الدواء المر. ولا يسكن إلا في ضرورة الشعر."},{"k":"stone","t":"الحجارة الشديدة","x":"والصبارة: الحجارة. قال الشاعر : من مبلغ عمرا بأن المرء لم يخلق صباره ويروى: \" صبارة \" بالفتح، وهو جمع صبار بالفتح، والهاء داخلة لجمع الجمع، لأن الصبار جمع صبرة، وهي حجارة شديدة. قال الأعشى: كأن ترنم الهاجات فيها * قبيل الصبح أصوات الصبار - الهاجات: الضفادع. شبه نقيقها بأصوات وقع الحجارة."}],"dicts":[{"name":"الصحاح","d":393,"x":"الصبر: حبس النفس عن الجزع. وقد صبر فلان عند المصيبة يصبر صبرا. وصبرته أنا: حبسته. قال الله تعالى: (واصبر نفسك مع الذين يدعون ربهم) *. قال عنترة يذكر حربا كان فيها: فصبرت عارفة لذلك حرة * ترسوا إذا نفس الجبان تطلع - يقول: حبست نفسا"},{"name":"مقاييس اللغة","d":395,"x":"… جنس من الحجارة | فالأول الصبر وهو الحبس | يقال صبرت نفسي على ذلك الأمر أي حبستها | قال : % فصبرت عارفة لذلك حرة % % ترسو إذا نفس الجبان تطلع % % والمصبورة المحبوسة على الموت | ونهى رسول الله صلى الله عليه وسلم عن قتل شيء من الدو"},{"name":"أساس البلاغة","d":538,"x":"جله في القيد: قيده. قال الفرزدق: وما صب رجلي في حديد مجاشع ... مع القدر إلا حاجة لي أريدها ولم أدرك من العيش إلا صبابة وإلا صبابات. وتصاببت العيش: عشت بقية منه. قال الشماخ: لقوم تصاببت المعيشة بعدهم ... أعز علي من عفاء تغيرا أي فق"},{"name":"أساس البلاغة","d":538,"x":"… يصبر لهم ومعهم في أمورهم، والصبر أمر من الصبر، وهو صبور ومصطبر ومتصبر. وصبرت نفسي على كذا: حبستها. وإنه ليصبرني عن حاجتي أي يحبسني. واستصبر الشيء إذا اشتد، ومنه قيل للجمد: الصبر والقطعة منه: صبرة. ونهي عن المصبورة: البهيمة المحب"},{"name":"مختار الصحاح","d":666,"x":"ص ب ر الصبر حبس النفس عن الجزع وبابه ضرب و صبره حبسه قال الله تعالى واصبر لنفسك وفي حديث النبي عليه الصلاة والسلام في رجل أمسك رجلا وقتله آخر قال اقتلوا القاتل و اصبروا الصابر أي احبسوا الذي حبسه للموت حتى يموت و التصبر تكلف الصبر"},{"name":"لسان العرب","d":711,"x":"… ، أمثال طريف قليل و الصبر : نصب الإنسان للقتل ، فهو مصبور . و صبر الانسان على القتل : نصبه عليه . يقال : قتله صبرا ، وقد صبره عليه . وقد نهى رسولا ، أن تصبر الروح . ورجل صبورة ، بالهاء : مصبور للقتل حكاه ثعلب . وفي حديث النبي : "},{"name":"المصباح المنير","d":770,"x":"… ومتعديا وصبرته بالتثقيل حملته على الصبر بوعد الأجر أو قلت له اصبر وصبرته صبرا من باب ضرب أيضا حلفته جهد القسم وقتلته صبرا وكل ذي روح يوثق حتى يقتل فقد قتل صبرا وصبرت به صبرا من باب قتل وصبارة بالفتح كفلت به فأنا صبير والصبرة من "},{"name":"القاموس المحيط","d":817,"x":"… : مصبور للقتل . ويمين الصبر : التي يمسكك الحكم عليها حتى تحلف أو التي تلزم ويجبر عليها حالفها . وصبر الرجل : لزمه . والمصبورة : اليمين . والصبر : نقيض الجزع صبر يصبر فهو صابر وصبير وصبور وتصبر واصطبر واصبر . وأصبره : أمره بالصبر"}],"prov":{"p":"إن من البيان لسحرا","book":"جمهرة الأمثال، أبو هلال العسكري","chain":["الكاغدي","العقدي","الخزاز","المدائني","مسلمة بن محارب","عيينة بن عبد الرحمن","أبوه"],"ask":"أخبرنا عن الزبرقان","praise":"إنه مطاع في أدنيه شديد العارضة مانع لما وراء ظهره","reply":"يا رسول الله إنه ليعلم مني أكثر من ذلك ولكن حسدني","blame":"إنه لزمر المروءة ضيق العطن","why":"رضيت فقلت بأحسن ما علمت وسخطت فقلت بأسوأ ما علمت","said":"إن من البيان لسحرا"},"narrator":{"text":"أحمد بن إبراهيم بن خالد الموصلي أبو علي نزيل بغداد صدوق من العاشرة مات سنة ست وثلاثين د فق","grade":"صدوق","t":10,"d":236,"books":["د","فق"],"name":"أحمد بن إبراهيم بن خالد الموصلي","kunya":"أبو علي"},"scan":{"img":"https://archive.org/download/AAlexandrina-224000/page/n18_w1200.jpg","viewer":"https://archive.org/details/AAlexandrina-224000/page/n18/mode/1up","v":[{"sadr":"وكم وكم نعمة مجللة","ajuz":"ربيتها كان منك مولدها"},{"sadr":"وكم وكم حاجة سمحت بها","ajuz":"اقرب منى الى موعدها"},{"sadr":"ومكرمات مشت على قدم البر","ajuz":"الى منزلي تردّدها"},{"sadr":"اقر جلدى بها على فلا","ajuz":"اقدر حتى الممات احمدها"},{"sadr":"فعد بها لا عدمتها ابدا","ajuz":"خير صلات الكريم اعودها"}],"prose":["فكيف بك اليوم مع علو السن وهذا في ضمن الكلام وفحوى الخطاب والواو في وانت امردها عطف على الحال يقول كنت شيخ معد محتلما"],"pages":888,"typed":[18,340,630]},"alice":{"title":"Alice's Adventures in Wonderland","ar_title":"مغامرات أليس في بلاد العجائب","by":"لويس كارول","en":["CHAPTER I. Down the Rabbit-Hole","Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”","So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her."],"chapters":[[1,4],[5,8],[9,11],[12,16],[17,21],[22,26],[27,31],[32,36],[37,41],[42,45],[46,49],[50,53]]},"poem":[{"n":1,"sadr":"على قدر أهل العزم تأتي العزائم","ajuz":"وتأتي على قدر الكرام المكارم","sf":"فعولن مفاعيلن فعولن مفاعلن","af":"فعولن مفاعيلن فعولن مفاعلن"},{"n":2,"sadr":"وتعظم في عين الصغير صغارها","ajuz":"وتصغر في عين العظيم العظائم","sf":"فعولُ مفاعيلن فعولُ مفاعلن","af":"فعولُ مفاعيلن فعولن مفاعلن"},{"n":3,"sadr":"يكلف سيف الدولة الجيش همه","ajuz":"وقد عجزت عنه الجيوش الخضارم","sf":"فعولُ مفاعيلن فعولن مفاعلن","af":"فعولُ مفاعيلن فعولن مفاعلن"},{"n":4,"sadr":"ويطلب عند الناس ما عند نفسه","ajuz":"وذلك مالا تدعيه الضراغم","sf":"فعولُ مفاعيلن فعولن مفاعلن","af":"فعولُ مفاعيلن فعولن مفاعلن"},{"n":5,"sadr":"يفدي أتم الطير عمرا سلاحه","ajuz":"نسور افلا أحداثها والقشاعم","sf":"فعولن مفاعيلن فعولن مفاعلن","af":"فعولن مفاعيلن فعولن مفاعلن"},{"n":6,"sadr":"فلم يبق إلا صارم أو ضبارم","ajuz":"وقد خلقت أسيافه والقوائم","sf":"فعولن مفاعيلن فعولن مفاعلن","af":"فعولُ مفاعيلن فعولن مفاعلن"},{"n":7,"sadr":"هل الحدث الحمراء تعرف كونها","ajuz":"وتعلم أي الساقين الغمائم","sf":"فعولُ مفاعيلن فعولُ مفاعلن","af":"فعولُ مفاعيلن فعولن مفاعلن"},{"n":8,"sadr":"سقتها الغمام الغر قبل نزوله","ajuz":"فلما دنا منها سقتها الجماجم","sf":"فعولن مفاعيلن فعولُ مفاعلن","af":"فعولن مفاعيلن فعولن مفاعلن"},{"n":9,"sadr":"بناها فأعلى والقنا يقرع القنا","ajuz":"وموج المنايا حولها متلاطم","sf":"فعولن مفاعيلن فعولن مفاعلن","af":"فعولن مفاعيلن فعولُ مفاعلن"},{"n":10,"sadr":"وكان بها مثل الجنون فأصبحت","ajuz":"ومن جثث القتلى عليها تمائم","sf":"فعولُ مفاعيلن فعولُ مفاعلن","af":"فعولُ مفاعيلن فعولن مفاعلن"}]};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const AR = (n) => String(n).replace(/\d/g, (x) => "٠١٢٣٤٥٦٧٨٩"[x]);
+const bare = (s) => String(s).replace(/[\u064b-\u0652\u0670\u0640\u06e1\u06df-\u06ed]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+const agree = (n, need = 2, who = ["ج", "ع"]) => `<span class="agree">${Array.from({ length: need }, (_, i) => (i < n ? `<i>${who[i] ?? "؟"}</i>` : '<i class="w"></i>')).join("")}${n >= need ? '<span class="ok"></span>اتفق اثنان' : n ? "ينتظر ثانياً" : "لم يُعمل بعد"}</span>`;
+const words = (t, f = () => "") => t.split(" ").map((w, i) => `<span class="w" data-i="${i}"${f(w, i)}>${esc(w)}</span>`).join(" ");
+const lensBar = (L, on) => `<div class="lz" role="toolbar">${L.map(([k, t]) => `<button data-lz="${k}" aria-pressed="${k === on}">${t}</button>`).join("")}</div>`;
+const ICON = {
+  book: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7.5a2 2 0 012 2V14H5a2 2 0 01-2-2z"/><path d="M3 12a2 2 0 012-2h7.5"/></svg>',
+  hold: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>',
+  oath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21V7.5a1.5 1.5 0 013 0V12m0-1.5a1.5 1.5 0 013 0V12m0-.5a1.5 1.5 0 013 0V16a5 5 0 01-5 5h-2.2a4 4 0 01-3.2-1.6L5 16.5a1.5 1.5 0 012.3-1.9L9 16"/></svg>',
+  bond: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>',
+  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18h10.5a4 4 0 00.4-8A6 6 0 006.3 9.5 4.3 4.3 0 007 18z"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 01-12 0c0-4.1 6-10.5 6-10.5z"/><path d="M9.5 15a2.6 2.6 0 002.5 2.6" stroke-linecap="round"/></svg>',
+  stone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 19.5l2.5-6 5-2 3.5 2.5 2-3.5 4 2 .5 7z"/><path d="M8 7.5l2.5-3 3 1.5-1 3.5-3.5.5z"/></svg>',
+  story: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  mean: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="10" r="6"/><path d="M9.5 19.5h5M10 17v2.5M14 17v2.5"/></svg>',
+  when: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+};
+
+/* ===== the sheet ===== */
+let lastSel = null;
+function sheet(h) { $("#sh").innerHTML = h; document.body.classList.add("sh"); $(".sheet .x").focus({ preventScroll: true }); }
+function unsheet() { document.body.classList.remove("sh"); lastSel?.classList.remove("sel"); lastSel = null; }
+const pick = (el) => { lastSel?.classList.remove("sel"); el.classList.add("sel"); lastSel = el; };
+
+/* ===== arcs between two words of a text ===== */
+function arcs(box) {
+  box.querySelector("svg.arcs")?.remove(); if (box.closest("[data-on]")?.dataset.on !== "r") return;
+  const B = box.getBoundingClientRect(), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("class", "arcs");
+  const by = {}; $$("[data-pair]", box).forEach((w) => (by[w.dataset.pair] ??= []).push(w));
+  $$(".tg", box).forEach((w) => w.classList.remove("tg"));
+  for (const [k, [a, b]] of Object.entries(by)) {
+    if (!a || !b) continue;
+    const ra = a.getClientRects()[0], rb = b.getClientRects()[0], c = getComputedStyle(a).getPropertyValue("--c");
+    const x1 = ra.left + ra.width / 2 - B.left, y1 = ra.top - B.top + 8, x2 = rb.left + rb.width / 2 - B.left, y2 = rb.top - B.top + 8;
+    if (Math.abs(y1 - y2) >= 12) { a.classList.add("tg"); b.classList.add("tg"); continue; }
+    const same = true, top = Math.min(y1, y2) - (same ? 16 + Math.min(26, Math.abs(x1 - x2) * 0.08) : 20);
+    const cx = same ? (x1 + x2) / 2 : Math.min(x1, x2) - 30, cy = same ? top - 6 : (y1 + y2) / 2 - 10;
+    const p = document.createElementNS(svg.namespaceURI, "path"); p.setAttribute("d", same ? `M${x1},${y1} Q${cx},${cy} ${x2},${y2}` : `M${x1},${y1} C${x1},${y1 - 26} ${cx},${y1 - 10} ${cx},${(y1 + y2) / 2} S${x2},${y2 - 26} ${x2},${y2}`);
+    p.style.setProperty("--c", c); svg.append(p);
+    const t = document.createElementNS(svg.namespaceURI, "text"); t.textContent = a.dataset.lab; t.setAttribute("x", same ? (x1 + x2) / 2 : cx - 4); t.setAttribute("y", same ? top - 1 : (y1 + y2) / 2 + 4); t.style.setProperty("--c", c); if (!same) t.setAttribute("text-anchor", "end"); svg.append(t);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { const L = p.getTotalLength() + 1; p.style.strokeDasharray = L; p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 700, easing: "cubic-bezier(.2,.7,.2,1)" }); t.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 900 }); }
+  }
+  box.append(svg);
+}
+const reArc = () => $$(".tx").forEach(arcs);
+
+/* ================= the hadith ================= */
+function hadith() {
+  const H = DATA.hadith, G = { "بالنيات": ["نوي", "النية: القصد وعزم القلب على الشيء"], "هجرته": ["هجر", "انتقاله من بلد إلى بلد"], "يصيبها": ["صوب", "يحصّلها وينالها"], "ينكحها": ["نكح", "يتزوجها"] };
+  const R = { "فهجرته": ["a", "جناس", "--h5"], "هاجر": ["a", "جناس", "--h5"], "دنيا": ["b", "مقابلة", "--h4"], "امرأة": ["b", "مقابلة", "--h4"] };
+  let seen = {};
+  const t = words(H.matn, (w) => { let s = ""; if (G[w]) s += ` data-g="${w}"`; const r = R[w]; if (r && !seen[w]) { seen[w] = 1; s += ` data-r data-pair="${r[0]}" data-lab="${r[1]}" style="--c:var(${r[2]})"`; } return s; });
+  const men = [{ s: "البخاري", d: 256 }, ...H.chain.map((m) => ({ s: m.s.split(" ").slice(0, m.s.startsWith("الحميدي") ? 1 : m.s.startsWith("محمد") ? 4 : 3).join(" "), d: m.d, name: m.name, t: m.t })), { s: "النبي ﷺ", pb: 1 }];
+  const short = (s) => ({ "يحيى بن سعيد": "يحيى", "محمد بن إبراهيم التيمي": "التيمي", "علقمة بن وقاص": "علقمة", "عمر بن الخطاب": "عمر" })[s] ?? s;
+  return `<section class="sec" id="hadith"><p class="kind">حديث</p><h2>النص أولاً، ورجاله في سطر واحد</h2><p class="say">يُقرأ الحديث كما في الكتاب، وفوقه ما يظهر عليه. والسند خطّ من البخاري إلى النبي ﷺ: كل دائرة رجل، وفوقها سنة وفاته. اضغط أي رجل.</p>
+  <div class="pg"><div class="crumb">الحديث › صحيح البخاري › ١</div><h3>إنما الأعمال بالنيات</h3><div class="meta">${agree(2)}</div>
+  <div class="cap">السند</div>
+  <div class="chain" role="list">${men.map((m, i) => `<button class="nd${m.pb ? " pb" : ""}" role="listitem" data-m="${i}"><span class="y">${m.d ? AR(m.d) : ""}</span><span class="o">${m.pb ? "" : AR(i + 1)}</span><span class="s">${esc(short(m.s))}</span></button>`).join("")}</div>
+  
+  <div data-on="" class="lzw">${lensBar([["", "النص"], ["g", "معاني الكلمات"], ["r", "البلاغة"], ["s", "كلامه ﷺ"]], "")}
+  <div class="key" data-k></div>
+  <p class="lead"><button data-jump="chain">… السند</button>${esc(H.lead)}</p>
+  <div class="tx"><span class="said">${t}</span></div></div>
+  <div class="cap">بعد النص</div>
+  <details class="f"><summary><b>شرحه</b><span>من موسوعة الأحاديث النبوية</span></summary><div><p class="quote">يُعرض هنا الشرح كما هو في مصدره، باسم مصدره.</p></div></details>
+  <details class="f" open><summary><b>في الكتب الأخرى</b><span>أربعة كتب، والشريط يبيّن قدر الاتفاق في الألفاظ</span></summary><div><div class="tiles">${[["صحيح مسلم", 92], ["سنن أبي داود", 88], ["مسند أحمد", 80], ["سنن النسائي", 95]].map(([b, p]) => `<div class="tile">${b}<small><span class="same" style="--off:${100 - p}%"></span>${AR(p)}٪ من ألفاظه</small></div>`).join("")}</div><p class="meta" style="margin-top:8px"><span class="ex">مثال</span>النسب مثال للشكل</p></div></details>
+  </div></section>`;
+}
+function hadithOn(root) {
+  const H = DATA.hadith, men = [{ s: "البخاري", name: "محمد بن إسماعيل البخاري، صاحب الصحيح", d: 256 }, ...H.chain, { s: "النبي ﷺ", pb: 1 }];
+  root.addEventListener("click", (e) => {
+    const n = e.target.closest(".nd"); if (n) { const m = men[+n.dataset.m]; pick(n); return sheet(m.pb ? `<h4>رسول الله ﷺ</h4><p class="sub">آخر السند</p><p class="t">${esc(H.lead)}</p>` : `<h4>${esc(m.s)}</h4><p class="sub">${[m.t ? `الطبقة ${AR(m.t)}` : "", m.d ? `ت ${AR(m.d)} هـ` : ""].filter(Boolean).join("، ")}</p><p class="t">${esc(m.name)}</p><p class="sub" style="margin-top:10px">من تقريب التهذيب. صفحته في الموقع فيها ترجمته كاملة.</p>`); }
+    const w = e.target.closest(".w[data-g]"); if (w && root.querySelector("[data-on=g]")) { const G = { "بالنيات": ["نوي", "النية: القصد وعزم القلب على الشيء"], "هجرته": ["هجر", "انتقاله من بلد إلى بلد"], "يصيبها": ["صوب", "يحصّلها وينالها"], "ينكحها": ["نكح", "يتزوجها"] }[w.dataset.g]; pick(w); return sheet(`<h4>${esc(w.dataset.g)}</h4><p class="sub">جذرها</p><div class="roots">${[...G[0]].map((c) => `<b>${c}</b>`).join("")}</div><p class="t">${esc(G[1])}</p><p class="sub" style="margin-top:10px"><span class="ex">مثال</span> ${agree(2)}</p>`); }
+    if (e.target.closest("[data-jump]")) $(".chain", root).scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+/* ================= the Quran ================= */
+const CASE = { "رفع": "--rf", "نصب": "--ns", "خفض": "--jr", "جزم": "--jz", "": "--bn" };
+const GROUPS = { 1: [[5, 7, "جملة اسمية، مقول القول"]], 2: [[0, 1, "جملة اسمية"]], 3: [[0, 1, "جملة فعلية منفية"], [2, 3, "معطوفة عليها"]], 4: [[0, 4, "جملة فعلية منفية، معطوفة"]] };
+function quran() {
+  const Q = DATA.quran;
+  const role = (p) => p.split("،")[0].replace(/ \+ /g, " و");
+  const tile = (x, a, i) => `<button class="wt" data-a="${a}" data-i="${i}" style="--c:var(${CASE[x.c] ?? "--bn"})"><b>${esc(x.w)}</b><small>${esc(role(x.p))}</small></button>`;
+  const irab = Q.map((v) => { const G = GROUPS[v.n] ?? [], used = new Set(); let o = ""; v.w.forEach((x, i) => { if (used.has(i)) return; const g = G.find((g) => g[0] === i); if (g) { o += `<span class="grp"><span class="ws">${v.w.slice(g[0], g[1] + 1).map((y, j) => tile(y, v.n, g[0] + j)).join("")}</span><em>${g[2]}</em></span>`; for (let j = g[0]; j <= g[1]; j++) used.add(j); } else o += tile(x, v.n, i); }); return `<div class="ir"><div class="ir-r"><span class="ayn" style="align-self:center;margin:0 0 0 4px">${AR(v.n)}</span>${o}</div></div>`; }).join("");
+  const plain = Q.map((v) => `${esc(v.w.map((x) => x.w).join(" "))}<span class="ayn">${AR(v.n)}</span>`).join(" ");
+  const taf = Q.map((v) => `<div class="tf"><p class="ay">${esc(v.w.map((x) => x.w).join(" "))}<span class="ayn">${AR(v.n)}</span></p><div class="note"><span class="who"><i>ج</i>تفسير الجلالين</span><p>${esc(DATA.jalalayn[v.n] ?? "")}</p></div></div>`).join("");
+  const ideas = DATA.samad.map((x) => `<div class="idea"><b>${esc(x.idea)}</b><div class="bar"><span style="width:${x.by.length * 34}px"></span><small>${x.by.map((b) => b[0]).join("، ")}</small></div>${x.by.map(([b, q]) => `<blockquote><b>${b}</b>${esc(q)}</blockquote>`).join("")}</div>`).join("");
+  return `<section class="sec" id="quran"><p class="kind">القرآن الكريم</p><h2>الإعراب يُرى بالألوان، والتفسير بجانب الآية</h2><p class="say">في الإعراب تحت كل كلمة خط بلون حالتها واسم موقعها، وتحت الجملة قوس باسمها. في التفسير يقف كلام المفسر بجانب الآية على الشاشة العريضة. و«أقوال المفسرين» عمل جديد يجمع ما قالوه في الكلمة الواحدة.</p>
+  <div class="pg"><div class="crumb">القرآن الكريم › سورة الإخلاص</div><h3>سورة الإخلاص</h3><div class="meta">٤ آيات ${agree(2)}</div>
+  ${lensBar([["m", "المصحف"], ["i", "الإعراب"], ["t", "التفسير"], ["q", "أقوال المفسرين"]], "i").replace('class="lz"', 'class="lz qz"')}
+  <div data-qv="m" hidden><p class="ay">${plain}</p></div>
+  <div data-qv="i"><div class="ck">${[["رفع", "--rf"], ["نصب", "--ns"], ["جر", "--jr"], ["جزم", "--jz"], ["مبني أو لا محل له", "--bn"]].map(([t, c]) => `<span style="--c:var(${c})">${t}</span>`).join("")}</div>${irab}</div>
+  <div data-qv="t" hidden>${taf}</div>
+  <div data-qv="q" hidden><p class="ay" style="font-size:30px">اللَّهُ الصَّمَدُ <span class="ayn">٢</span></p><p class="meta" style="margin:0 0 10px">ما قاله المفسرون في «الصمد»، كل قول بلفظ قائله، والشريط على قدر من قاله <span class="ex">مثال</span></p>${ideas}</div>
+  </div></section>`;
+}
+function quranOn(root) {
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".qz [data-lz]"); if (b) { $$(".qz [data-lz]", root).forEach((x) => x.setAttribute("aria-pressed", x === b)); $$("[data-qv]", root).forEach((v) => (v.hidden = v.dataset.qv !== b.dataset.lz)); return; }
+    const w = e.target.closest(".wt"); if (w) { const x = DATA.quran.find((v) => v.n === +w.dataset.a).w[+w.dataset.i]; pick(w); sheet(`<h4 style="font-family:var(--fq);font-size:28px">${esc(x.w)}</h4><p class="sub">الآية ${AR(w.dataset.a)}</p><p class="t">${esc(x.p)}</p>`); }
+  });
+}
+
+/* ================= the poem ================= */
+const FEET = { "فعولن": "slL", "فعولُ": "sls", "مفاعيلن": "slll", "مفاعلن": "slsl", "مفاعيلُ": "slls", "فاعلن": "lsl", "مستفعلن": "llsl", "متفاعلن": "sslsl" };
+const BASE = ["فعولن", "مفاعيلن", "فعولن", "مفاعلن"];
+function poem() {
+  const L = DATA.poem, G = { 1: { "العزائم": "جمع عزيمة: ما عقد عليه القلب من أمر" }, 3: { "الخضارم": "الكثيرة العظيمة", "همه": "ما يهمّ به ويعزم عليه" }, 7: { "الغمائم": "السحاب" } };
+  const R = { 2: { "وتعظم": ["a", "طباق", "--h4"], "وتصغر": ["a", "طباق", "--h4"], "الصغير": ["b", "طباق", "--h4"], "العظيم": ["b", "طباق", "--h4"] } }, N = { 3: [["سيف", "person"], ["الدولة", "person"]], 7: [["الحدث", "place"]] }, M = { 8: ["سقتها", "الجماجم"] };
+  const half = (t, n, end) => { const W = t.split(" "); return W.map((w, i) => { let a = ""; const g = G[n]?.[w], r = R[n]?.[w], nm = N[n]?.find((x) => x[0] === w), m = end && M[n]?.includes(w); if (g) a += ` data-g="${esc(w)}" data-gx="${esc(g)}"`; if (r) a += ` data-r data-pair="${n}${r[0]}" data-lab="${r[1]}" style="--c:var(${r[2]})"`; if (m) a += ` data-r1 data-r style="--c:var(--h2)"`; if (nm) a += ` data-n="${nm[1]}" style="--c:var(${nm[1] === "place" ? "--h3" : "--h2"})"`; let h = esc(w); if (end && i === W.length - 1 && /[م]$/.test(bare(w))) h = h.replace(/(.)([\u064b-\u0652]*)$/, '<span class="rh">$1$2</span>'); return `<span class="w"${a}>${h}</span>`; }).join(" "); };
+  const feet = (s) => `<div class="half">${String(s ?? "").split(" ").map((f, i) => { const p = FEET[f] ?? ""; return `<span class="ft${f !== BASE[i] ? " chg" : ""}" title="${f !== BASE[i] ? "تغيّرت عن أصلها" : ""}"><span class="bt">${[...p].map((c) => `<i class="${c === "s" ? "s" : "l"}"></i>`).join("")}</span><small>${esc(f)}</small></span>`; }).join("")}</div>`;
+  const vs = L.map((l) => `<div class="vs" data-n="${l.n}"><span class="n">${AR(l.n)}</span><div class="hm tx"><div>${half(l.sadr, l.n)}</div><div>${half(l.ajuz, l.n, 1)}</div>${l.n === 1 ? '<button class="cite" data-cite>' + ICON.book + "استُشهد به في كتابين</button>" : ""}</div><div class="mt">${feet(l.sf)}${feet(l.af)}</div></div>`).join("");
+  return `<section class="sec" id="poem"><p class="kind">قصيدة</p><h2>البيتان شطران، والوزن يُرى نبضاً</h2><p class="say">حرف الروي ملوّن في آخر كل بيت فيظهر عمود القافية. اضغط بيتاً ترَ وزنه تحته: الحركة نقطة والمدّ خط، وما تغيّر عن أصل البحر بلون آخر. والبلاغة أقواس تصل الكلمة بمقابلتها.</p>
+  <div class="pg"><div class="crumb">الشعر › ديوان المتنبي › ١٢٣</div><h3>على قدر أهل العزم تأتي العزائم</h3><div class="meta">المتنبي، ت ٣٥٤ هـ ${agree(1, 2, ["ط"])}</div>
+  <div class="rub"><span><b>ط</b>البحر الطويل</span><span><b>م</b>ميمية مضمومة</span><span><b>١٠</b>أبيات</span><span><b>م</b>مدح <span class="ex">مثال</span></span></div>
+  <div data-on="">${lensBar([["", "النص"], ["m", "الوزن"], ["g", "الكلمات"], ["r", "البلاغة"], ["n", "الأعلام"]], "")}<div class="key" data-k></div>${vs}</div>
+  </div></section>`;
+}
+function poemOn(root) {
+  root.addEventListener("click", (e) => {
+    if (e.target.closest(".lz")) return;
+    const c = e.target.closest("[data-cite]"); if (c) return sheet(`<h4>استُشهد به في كتابين</h4><p class="sub"><span class="ex">مثال</span> البيت الأول</p><div class="tiles"><div class="tile">خزانة الأدب<small>الجزء ١، بلفظه</small></div><div class="tile">يتيمة الدهر<small>بلفظه</small></div></div>`);
+    const on = root.querySelector("[data-on]").dataset.on;
+    const g = e.target.closest(".w[data-g]"); if (g && on === "g") { pick(g); return sheet(`<h4>${g.dataset.g}</h4><p class="t">${g.dataset.gx}</p><p class="sub" style="margin-top:10px"><span class="ex">مثال</span></p>`); }
+    const n = e.target.closest(".w[data-n]"); if (n && on === "n") { pick(n); return sheet(n.dataset.n === "place" ? `<h4>الحدث</h4><p class="sub">موضع</p><p class="t">قلعة على الثغر بين الروم والمسلمين، وفي بنائها قيلت القصيدة.</p><p class="sub" style="margin-top:10px"><span class="ex">مثال</span></p>` : `<h4>سيف الدولة</h4><p class="sub">علم، ممدوح القصيدة</p><p class="t">أمير حلب، وله مدائح المتنبي المعروفة بالسيفيات.</p><p class="sub" style="margin-top:10px"><span class="ex">مثال</span></p>`); }
+    const v = e.target.closest(".vs"); if (v && !on) { const was = v.classList.contains("sel"); $$(".vs.sel", root).forEach((x) => x.classList.remove("sel")); if (!was) v.classList.add("sel"); }
+  });
+}
+
+/* ================= a part of a book ================= */
+function book() {
+  const P = DATA.part, K = { say: ["--h5", "أقوال"], hadith: ["--h2", "حديث"], quran: ["--h3", "آية"] };
+  const SP = ["الحضين بن المنذر", "أبو بكر الصديق", "هشام", "أبو الأسود الدؤلي", "أبو الدرداء"];
+  const fmt = (t) => { let h = esc(t).replace(/PageV\d+P0*(\d+)/g, (_, n) => `<span class="pm">ص ${AR(n)}</span>`).replace(/«(\d)»/g, (_, n) => `<sup>${AR(n)}</sup>`);
+    h = h.replace(/«([^»]+)»/g, '<span class="q" style="--c:var(--h5)">«$1»</span>');
+    h = h.replace("كان رسول الله صلى الله عليه وسلم يأمر الأغنياء باتخاذ الغنم، والفقراء باتخاذ الدجاج.", (m) => `<span class="q" style="--c:var(--h2)">${m}</span>`);
+    for (const s of SP) h = h.replace(s, `<span class="sp"><i>${s.replace(/^أبو /, "").replace(/^ال/, "").slice(0, 1)}</i>${s}</span>`); return h; };
+  const n = (k) => P.ticks.filter((t) => t.k === k).length;
+  return `<section class="sec" id="book"><p class="kind">كتاب من التراث</p><h2>خريطة الجزء، ومن قال ماذا</h2><p class="say">فوق النص شريط يمثّل الجزء كله، وكل علامة فيه اقتباس بلون نوعه، والإطار الأسود حيث تقرأ. في النص يظهر اسم القائل علامةً، وما قاله ملوّناً بلون نوعه.</p>
+  <div class="pg"><div class="crumb">كتب التراث › البخلاء › الجزء ٢</div><h3>البخلاء</h3><div class="meta">الجاحظ، ت ٢٥٥ هـ، الجزء ٢ من ١٧</div>
+  <div class="counts">${Object.entries(K).map(([k, [c, t]]) => `<span style="--c:var(${c})"><b>${AR(n(k))}</b>${t}</span>`).join("")}</div>
+  <div class="map"><div class="rail">${P.ticks.map((t) => `<i style="right:${(t.a * 100).toFixed(2)}%;--c:var(${K[t.k][0]})"></i>`).join("")}<span class="you"></span></div><div class="lg">${Object.entries(K).map(([k, [c, t]]) => `<span style="--c:var(${c})">${t}</span>`).join("")}</div></div>
+  ${P.paras.map((p) => `<p class="bk">${fmt(p)}</p>`).join("")}
+  </div></section>`;
+}
+
+/* ================= a dictionary entry ================= */
+function dict() {
+  const S = DATA.senses, D = DATA.dicts.filter((d, i, A) => A.findIndex((x) => x.name === d.name) === i), lo = 380, hi = 830, x = (d) => 4 + ((hi - d) / (hi - lo)) * 92;
+  return `<section class="sec" id="dict"><p class="kind">معجم</p><h2>الجذر شجرة، والمعاني فروعها</h2><p class="say">المادة الطويلة تُقسم إلى معانيها، لكل معنى رمز يدلّ عليه، واضغطه تقرأ نصه. وتحتها المعاجم على خط الزمن من أقدمها إلى أحدثها.</p>
+  <div class="pg"><div class="crumb">المعاجم › الصحاح › صبر</div><div class="root"><b>ص</b><b>ب</b><b>ر</b></div><p class="meta" style="justify-content:center;margin-top:8px">في الصحاح للجوهري، ت ٣٩٣ هـ <span class="ex">مثال</span></p>
+  <div class="tree">${S.map((s, i) => `<button class="sn" data-s="${i}"><span class="ic">${ICON[s.k]}</span><span><b>${s.t}</b></span><span class="no">${AR(i + 1)}</span></button>`).join("")}</div>
+  <div class="cap">«صبر» في ${AR(D.length)} معاجم، على سنوات وفاة أصحابها</div>
+  <div class="tl">${D.map((d, i) => `<button data-d="${DATA.dicts.indexOf(d)}" class="${i % 2 ? "lo" : ""}${i === 0 ? " sel" : ""}" aria-label="${d.name}"><span>${AR(d.d)}</span><i></i><span class="nm">${d.name}</span></button>`).join("")}</div>
+  <div class="tlx" aria-live="polite"><b>${D[0].name}</b><p>${esc(D[0].x)}…</p></div>
+  </div></section>`;
+}
+function dictOn(root) {
+  root.addEventListener("click", (e) => {
+    const s = e.target.closest(".sn"); if (s) { const x = DATA.senses[+s.dataset.s]; pick(s); return sheet(`<h4>${x.t}</h4><p class="sub">المعنى ${AR(+s.dataset.s + 1)} في مادة «صبر»، الصحاح</p><p class="t">${esc(x.x)}</p>`); }
+    const d = e.target.closest(".tl button"); if (d) { const x = DATA.dicts[+d.dataset.d]; $$(".tl button", root).forEach((b) => b.classList.toggle("sel", b === d)); $(".tlx", root).innerHTML = `<b>${x.name}، ت ${AR(x.d)} هـ</b><p>${esc(x.x)}…</p>`; }
+  });
+}
+
+/* ================= a proverb ================= */
+function proverb() {
+  const P = DATA.prov, men = [...P.chain, "النبي ﷺ"];
+  return `<section class="sec" id="proverb"><p class="kind">مثل</p><h2>المثل كبيراً، وقصته حواراً</h2><p class="say">القصة تُعرض كما رواها الكتاب بألفاظه، كل قول في فقاعة باسم قائله. والسند بالشكل نفسه الذي في الحديث. وما لم يُكتب بعد مكانه ظاهر ينتظر.</p>
+  <div class="pg"><div class="crumb">الأمثال › جمهرة الأمثال › ١</div><div class="hero"><p>${esc(P.p)}</p><small>${esc(P.book)}</small></div>
+  <div class="cap">السند</div><div class="chain">${men.map((m, i) => `<span class="nd${i === men.length - 1 ? " pb" : ""}"><span class="y"></span><span class="o">${i === men.length - 1 ? "" : AR(i + 1)}</span><span class="s">${esc(m.replace(" بن عبد الرحمن", "").replace(" بن محارب", ""))}</span></span>`).join("")}</div>
+  <div class="cap">قصته</div>
+  <div class="story">
+  <div class="bub pb0" style="--c:var(--h2)"><i></i><div><small>النبي ﷺ لعمرو بن الأهتم</small><p>«${esc(P.ask)}»</p></div></div>
+  <div class="bub" style="--c:var(--h3)"><i>ع</i><div><small>عمرو بن الأهتم <span class="tag">يمدح</span></small><p>«${esc(P.praise)}»</p></div></div>
+  <div class="bub"><i>ز</i><div><small>الزبرقان</small><p>«${esc(P.reply)}»</p></div></div>
+  <div class="bub" style="--c:var(--h1)"><i>ع</i><div><small>عمرو بن الأهتم <span class="tag">يذمّ</span></small><p>«${esc(P.blame)}…»</p><p style="font-size:15.5px;color:var(--mute)">«${esc(P.why)}»</p></div></div>
+  <div class="bub pb"><i></i><div><small>فقال النبي ﷺ</small><p>«${esc(P.said)}»</p></div></div>
+  </div>
+  <div class="three"><div>${ICON.mean}<span><b>معناه</b>ينتظر متطوعاً</span></div><div>${ICON.when}<span><b>متى يُضرب</b>ينتظر متطوعاً</span></div></div>
+  </div></section>`;
+}
+
+/* ================= a narrator ================= */
+const LADDER = ["الصحابة", "أوثق الناس، ثقة ثقة", "ثقة، متقن، ثبت، عدل", "صدوق، لا بأس به", "صدوق سيئ الحفظ، يهم، له أوهام", "مقبول", "مستور، مجهول الحال", "ضعيف", "مجهول", "متروك، واهي الحديث", "متهم بالكذب", "كذاب، وضّاع"];
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-lad]"); if (!b) return; const l = b.previousElementSibling, on = l.classList.toggle("all"); b.textContent = on ? "أقل" : "المراتب الاثنتا عشرة كلها"; });
+function narrator() {
+  const N = DATA.narrator, B = [["خ", "البخاري"], ["م", "مسلم"], ["د", "أبو داود"], ["ت", "الترمذي"], ["س", "النسائي"], ["ق", "ابن ماجه"]];
+  return `<section class="sec" id="narrator"><p class="kind">راوٍ</p><h2>كلمة ابن حجر أولاً، ومكانها في سُلّمه</h2><p class="say">الحكم كلمة ابن حجر نفسها، تظهر كبيرة، ومعها موضعها بين مراتبه الاثنتي عشرة كما ذكرها في مقدمة التقريب. ثم طبقته شريطاً، والكتب الستة رموزاً يضيء منها ما روى له.</p>
+  <div class="pg"><div class="crumb">الحديث › الرواة › ١</div><h3>${N.name}</h3><div class="meta">${N.kunya}، ت ${AR(N.d)} هـ ${agree(1, 2, ["ط"])}</div>
+  <div class="grade"><b>${N.grade}</b><span>قال ابن حجر</span></div>
+  <div class="lad">${LADDER.map((t, i) => `<div class="${i === 3 ? "on" : Math.abs(i - 3) > 1 ? "far" : ""}"><i>${AR(i + 1)}</i>${t}</div>`).join("")}</div><button class="more" data-lad>المراتب الاثنتا عشرة كلها</button>
+  <div class="cap">طبقته: العاشرة</div><div class="gen">${Array.from({ length: 12 }, (_, i) => `<i${i + 1 === N.t ? ' class="on"' : ""}></i>`).join("")}</div><div class="gen-x"><span>الصحابة</span><span>الثانية عشرة</span></div>
+  <div class="cap">روى له</div><div class="six">${B.map(([k, t]) => `<span class="${k === "د" ? "on" : k === "ق" ? "half" : ""}"><b>${k}</b>${t}${k === "ق" ? "<br>في التفسير" : ""}</span>`).join("")}</div>
+  <div class="cap">نصه في التقريب</div><p class="quote">${esc(N.text)}</p>
+  </div></section>`;
+}
+
+/* ================= a scanned page ================= */
+function scan() {
+  const S = DATA.scan, cells = Array.from({ length: S.pages }, (_, i) => `<i${S.typed.includes(i + 1) ? ' class="one"' : ""}></i>`).join("");
+  return `<section class="sec" id="scan"><p class="kind">كتاب مصوّر</p><h2>الكتاب مربعات، والصفحة صورة ونص</h2><p class="say">كل مربع صفحة من الكتاب، والملوّن ما كُتب نصه. وفي الصفحة تختار الصورة أو النص أو كليهما متجاورين. وتحتها مكانا القراءتين: لا يُوثق النص حتى تتفق قراءتان.</p>
+  <div class="pg"><div class="crumb">الكتب المصوّرة › الصفحة ١٨</div><h3>شرح ديوان شعر</h3><div class="meta">مكتبة الإسكندرية، ${AR(S.pages)} صفحة</div>
+  <div class="grid" aria-label="صفحات الكتاب">${cells}</div><p class="meta">كُتب نص ${AR(S.typed.length)} صفحات من ${AR(S.pages)}</p>
+  <div class="seg" role="group"><button data-v="both" aria-pressed="true">معاً</button><button data-v="img" aria-pressed="false">الصورة</button><button data-v="txt" aria-pressed="false">النص</button></div>
+  <div class="scn" data-v="both"><figure><img src="${esc(S.img)}" alt="صورة الصفحة ١٨"></figure><div class="typed">${S.v.map((v) => `<div class="v2"><span>${esc(v.sadr)}</span><span>${esc(v.ajuz)}</span></div>`).join("")}${S.prose.map((p) => `<p>${esc(p.slice(0, 260))}…</p>`).join("")}</div></div>
+  <div class="reads"><div><i>ط</i>القراءة الأولى</div><div class="w"><i>٢</i>القراءة الثانية تنتظر</div></div>
+  </div></section>`;
+}
+function scanOn(root) { root.addEventListener("click", (e) => { const b = e.target.closest(".seg button"); if (!b) return; $$(".seg button", root).forEach((x) => x.setAttribute("aria-pressed", x === b)); $(".scn", root).dataset.v = b.dataset.v; }); }
+
+/* ================= a translated book ================= */
+const ALICE_AR = ["الفصل الأول: في جُحر الأرنب", "كانت أليس قد ضجرت من الجلوس إلى جانب أختها على ضفة النهر بلا شيء تفعله. اختلست النظر مرة أو مرتين إلى الكتاب الذي تقرؤه أختها، فإذا هو بلا صور ولا حوار. فقالت في نفسها: «وما نفع كتاب لا صور فيه ولا حوار؟»", "فأخذت تقلّب الأمر في ذهنها، على قدر ما أعانها يوم حارّ أثقل جفنيها وأبطأ فكرها: أتستحق متعة نظم عقد من الأقحوان عناء القيام وقطف الزهر؟ وبينما هي كذلك إذا بأرنب أبيض ورديّ العينين يمرّ مسرعاً قريباً منها."];
+function tr() {
+  const A = DATA.alice, C = A.chapters, max = Math.max(...C.map((c) => c[1] - c[0] + 1));
+  const nm = (t) => esc(t).replace(/أليس/g, '<span class="nm">أليس</span>').replace("أرنب أبيض", '<span class="nm">أرنب أبيض</span>');
+  return `<section class="sec" id="tr"><p class="kind">كتاب يُترجم</p><h2>العربية أولاً، والأصل لمن أراده</h2><p class="say">الفصول أعمدة طولها على قدر الفصل، وما تُرجم منها ملوّن. والنص بالعربية، وتحت كل فقرة زر يُظهر أصلها فوقها. والأسماء تُكتب بصورة واحدة في الكتاب كله.</p>
+  <div class="pg"><div class="crumb">كتب تُترجم › مغامرات أليس</div><h3>${esc(A.ar_title)}</h3><div class="meta">${esc(A.by)}، من الإنجليزية ${agree(1, 2, ["ج"])} <span class="ex">مثال</span></div>
+  <div class="chs">${C.map((c, i) => `<i style="--h:${(((c[1] - c[0] + 1) / max) * 100).toFixed(0)}%;--f:${i === 0 ? 25 : 0}%"></i>`).join("")}</div><div class="chs-x"><span>الفصل ١</span><span>الفصل ${AR(C.length)}</span></div>
+  <div class="cap">الأسماء</div><div class="names"><span>أليس <em>Alice</em></span><span>أرنب أبيض <em>White Rabbit</em></span><span>مربّى البرتقال <em>Orange Marmalade</em></span></div>
+  <div class="cap">الفصل الأول</div>
+  ${ALICE_AR.map((t, i) => `<div class="par"><div class="en"><div>${esc(A.en[i] ?? "")}</div></div>${i === 0 ? `<h5>${esc(t)}</h5>` : `<p class="ar">${nm(t)}</p>`}<button class="o" aria-expanded="false">الأصل</button></div>`).join("")}
+  </div></section>`;
+}
+function trOn(root) { root.addEventListener("click", (e) => { const b = e.target.closest(".par .o"); if (!b) return; const p = b.closest(".par"), on = p.classList.toggle("open"); b.setAttribute("aria-expanded", on); b.textContent = on ? "أخفِ الأصل" : "الأصل"; }); }
+
+/* ===== the lens bars that colour a text ===== */
+const KEYS = { r: [["جناس", "--h5"], ["مقابلة", "--h4"], ["طباق", "--h4"], ["استعارة", "--h2"]], n: [["شخص", "--h2"], ["موضع", "--h3"]], g: [], s: [], m: [["الحركة", "--ink", "s"], ["المدّ", "--ink", "l"], ["تغيّر عن أصل البحر", "--h1"]], "": [] };
+function lensOn(root) {
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest(".lz:not(.qz) [data-lz]"); if (!b) return; const w = b.closest("[data-on]"); w.dataset.on = b.dataset.lz; $$("[data-lz]", b.parentNode).forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const has = (t) => !!w.querySelector(`[data-lab="${t}"]`) || (t === "استعارة" && w.querySelector("[data-r1]")) || (t === "شخص" && w.querySelector("[data-n=person]")) || (t === "موضع" && w.querySelector("[data-n=place]"));
+    const k = $("[data-k]", w); if (k) k.innerHTML = (KEYS[b.dataset.lz] ?? []).filter(([t]) => b.dataset.lz === "m" || has(t)).map(([t, c]) => `<span style="--c:var(${c})">${t}</span>`).join("") + (b.dataset.lz === "g" ? '<span style="--c:var(--mute)">اضغط الكلمة المسطّرة</span>' : b.dataset.lz === "s" ? '<span style="--c:var(--mark)">ما قاله النبي ﷺ بلفظه</span>' : "");
+    $$(".vs.sel", w).forEach((x) => x.classList.remove("sel")); unsheet(); requestAnimationFrame(() => $$(".tx", w).forEach(arcs));
+  });
+}
+
+/* ===== build ===== */
+$("#main").innerHTML = hadith() + quran() + poem() + book() + dict() + proverb() + narrator() + scan() + tr();
+hadithOn($("#hadith")); quranOn($("#quran")); poemOn($("#poem")); dictOn($("#dict")); scanOn($("#scan")); trOn($("#tr")); $$(".sec").forEach(lensOn);
+$(".veil").onclick = unsheet; $(".sheet .x").onclick = unsheet; addEventListener("keydown", (e) => e.key === "Escape" && unsheet());
+$$(".tone button").forEach((b) => (b.onclick = () => { document.documentElement.dataset.tone = b.dataset.tone; $$(".tone button").forEach((x) => x.setAttribute("aria-pressed", x === b)); reArc(); }));
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(reArc, 120); }); document.fonts?.ready.then(reArc);
+const io = new IntersectionObserver((E) => E.forEach((x) => x.isIntersecting && $$(".nav a").forEach((a) => a.classList.toggle("on", a.hash === "#" + x.target.id))), { rootMargin: "-40% 0px -55% 0px" }); $$(".sec").forEach((s) => io.observe(s));
+const pre = new URLSearchParams(location.search); if (pre.get("tone")) document.documentElement.dataset.tone = pre.get("tone");
+for (const [sec, lz] of (pre.get("lens") ?? "").split(",").filter(Boolean).map((x) => x.split(":"))) $(`#${sec} [data-lz="${lz}"]`)?.click();
+</script>
+</body>
+</html>

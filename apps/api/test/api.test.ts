@@ -98,6 +98,26 @@ test("lease, submit, accept, earn points", async () => {
   assert.equal(again.status, 404); // nothing left that this owner has not done
 });
 
+test("work begun comes first: where owners differed, then where one waits for a second", async () => {
+  // The tester's accepted vowelling of example-02 is the only one: it waits for a second owner.
+  const r = (db.prepare("SELECT rnd FROM tasks WHERE id = 'meter/example-02'").get() as any).rnd;
+  assert.ok(r < 0 && r >= -1, String(r));
+  const other = (path: string) => worker.fetch(new Request("https://api.test" + path, { headers: { authorization: "Bearer other-token" } }), env);
+  db.exec("UPDATE tasks SET status = 'open', rnd = 0.3 WHERE id = 'meter/example-01'");
+  let n = await (await other("/api/desk/next?section=meter")).json() as any;
+  assert.equal(n.task.id, "meter/example-02");
+  assert.equal(n.waiting, 1);
+  assert.match(n.brief, /waits for a second/);
+  db.exec("UPDATE leases SET active = 0; UPDATE tasks SET status = 'open' WHERE id = 'meter/example-02'");
+  // As if two owners had differed: it comes before a new item, and the agent is told a third settles it.
+  db.exec("UPDATE tasks SET rnd = rnd - 1 WHERE id = 'meter/example-02'");
+  n = await (await other("/api/desk/next?section=meter")).json() as any;
+  assert.equal(n.task.id, "meter/example-02");
+  assert.equal(n.waiting, 2);
+  assert.match(n.brief, /settles it/);
+  db.exec("UPDATE leases SET active = 0; UPDATE tasks SET status = 'done' WHERE id = 'meter/example-01'; UPDATE tasks SET status = 'open' WHERE id = 'meter/example-02'");
+});
+
 test("verify-a-quote finds stored lines and says when it finds nothing", async () => {
   const hit = await (await call("/api/verify?text=" + encodeURIComponent("الخَيْلُ وَاللَّيْلُ وَالبَيْداءُ"))).json() as any;
   assert.equal(hit.found, true);

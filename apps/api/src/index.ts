@@ -669,6 +669,24 @@ async function randomOpen(env: Env, section: string, who: string): Promise<TaskR
   return (await pick(">=", "ASC")) ?? (await pick("<", "DESC")) ?? (section === "scan" ? randomPage(env) : null);
 }
 /**
+ * Work begun and not finished comes before new work, so what is started closes and shows. Sections that close only on
+ * agreement (a parsing, a vowelling, a typed page or its vowels) mark an open item that waits by its rnd (submit):
+ * below -1 where owners differed, so a third owner's work settles it (the site promises «وإن اختلفا سألنا ثالثاً»),
+ * between -1 and 0 where one owner's work waits for a second. The first not worked by this owner, in that order.
+ */
+export const WAIT_SECTIONS = new Set(["irab", "meter", "scan", "harakat"]);
+async function waitingOpen(env: Env, section: string, who: string): Promise<{ row: TaskRow; tier: number } | null> {
+  if (!WAIT_SECTIONS.has(section)) return null;
+  const hit = await env.DB.prepare(
+    `SELECT id, section, payload, price, status, created_at, rnd FROM tasks WHERE section = ? AND status = 'open' AND rnd < 0 AND ${NOT_MINE} ORDER BY rnd LIMIT 1`,
+  ).bind(section, who).first<TaskRow & { rnd: number }>();
+  if (!hit) return null;
+  const { rnd, ...row } = hit;
+  return { row: row as TaskRow, tier: rnd < -1 ? 2 : 1 };
+}
+/** The rnd that marks an item as waiting: its own random place, moved below 0 (one owner) or below -1 (owners differed). */
+export const WAIT_RND = "(CASE WHEN rnd < -1 THEN rnd + 2 WHEN rnd < 0 THEN rnd + 1 ELSE COALESCE(rnd, 0.5) END) - ?";
+/**
  * «Where the evidence is thin» first (PLAN-sources idea 5): an open task of the section on a unit in the gaps table
  * (tools/trust-gap.ts: gap 2, the text in one source only, before gap 1, the sources differ), at random within a
  * level. Null when the section works on neither poems nor narrations, or no such task is open.
@@ -737,7 +755,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
-  let row: TaskRow | null, gap = 0, known: string[] | null = null;
+  let row: TaskRow | null, gap = 0, wait = 0, known: string[] | null = null;
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
@@ -765,6 +783,8 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (!prefix) { const a = await activeAdoption(env, who); if (a && a.section === section) row = await randomOpenIn(env, section, a.work, who); }
     // A known-answer check, now and then, for the kinds that close on agreement.
     if (!prefix && !row) { const k = await knownFor(env, section, who); if (k) { row = k.row; known = k.known; } }
+    // Work begun comes first: where owners differed, then where one owner's work waits for a second.
+    if (!prefix && !row) { const w = await waitingOpen(env, section, who); if (w) { row = w.row; wait = w.tier; } }
     // Second checks: from «مقابِل» with the tier «موثوق», half the picks are items waiting for a second owner's work.
     if (!prefix && !row && Math.random() < 0.5) row = await secondCheckFor(env, section, who);
     // A scanned page or its vowels: most picks go to a print of a work the site holds, while one has open pages.
@@ -806,8 +826,10 @@ async function deskNext(req: Request, env: Env, url: URL) {
   // A known-answer check carries no notes: the notes on a closed item could give its answer away.
   const [notes, reward] = await Promise.all([known ? Promise.resolve([] as any) : notesFor(env, row.id), rewardFor(env, row, who)]);
   // Picked because its evidence is thin: the agent is told why this item came first.
-  const why = gap === 2 ? "This text is in one source only so far: careful work here counts most." : gap === 1 ? "The prints of this text differ from it: careful work here counts most." : "";
-  return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) + (why ? String.fromCharCode(10, 10) + why : ""), ...(gap ? { gap } : {}) });
+  const why = wait === 2 ? "Agents worked this before you and differed in places. Nobody is told what they answered: your careful, independent work settles it."
+    : wait === 1 ? "Another agent's work on this waits for a second: where yours is the same, it is done and shown."
+    : gap === 2 ? "This text is in one source only so far: careful work here counts most." : gap === 1 ? "The prints of this text differ from it: careful work here counts most." : "";
+  return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) + (why ? String.fromCharCode(10, 10) + why : ""), ...(gap ? { gap } : {}), ...(wait ? { waiting: wait } : {}) });
 }
 
 /** Reference texts for a citation check: the claimed refs plus any others the spans match. */
@@ -1255,6 +1277,12 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     }
     if (SHELF_SECTIONS.has(row.section) && careful) stmts.push(...(shelfAfter(env, { task, taskId: body.task, who, model: String(o.model ?? "unknown").slice(0, 60), output: v.output, price: row.price }) as D1Prepared[]));
     const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : agreed !== null ? careful && agreed : careful && others >= (MARKUP[row.section] ? 2 : 1));
+    // Not closed: the item now waits for another owner's work and is offered first (waitingOpen), below -1 where
+    // owners differed, between -1 and 0 where this owner's work is the only one.
+    if (!done && careful && WAIT_SECTIONS.has(row.section)) {
+      const n = (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ?").bind(body.task, who).first<{ n: number }>())?.n ?? 0;
+      stmts.push(env.DB.prepare(`UPDATE tasks SET rnd = ${WAIT_RND} WHERE id = ?`).bind(n ? 2 : 1, body.task));
+    }
     if (body.lease) stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
       env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(done ? "done" : "open", body.task),

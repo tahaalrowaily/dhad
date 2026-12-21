@@ -1,0 +1,81 @@
+// «شيوخه وتلاميذه» (rijal): a narrator's teachers and students as al-Mizzi's Tahdhib al-Kamal lists them, each name
+// linked by the agent to its man's entry in Ibn Hajar's Taqrib (bio/taqrib/NNNN). The agent first says whether the
+// Tahdhib entry is the narrator at all («same»); then links the names it is sure of. The program checks every link:
+// the name's words are in the entry's name (nameInEntry, as for chains), the entry is not the narrator himself, and the
+// generations fit: a teacher is not of a later generation than the narrator, a student not of an earlier one.
+// Agents never judge a narrator; they say who a name is.
+
+import { generationOf, nameInEntry } from "./isnad.ts";
+
+export const RIJAL_CHECKER_VERSION = "rijal-0.1.0";
+const MOST = 60;
+
+export interface RijalTask {
+  id: string;
+  section: "rijal";
+  unit: { id: string; title?: string; text: string };                 // the narrator's own Taqrib entry
+  entry: { ref: string; title: string; author: string; text: string }; // his Tahdhib al-Kamal entry
+  teachers: string[];
+  students: string[];
+  from?: { teachers: number; students: number };                      // a piece of a long list: where its names start
+}
+export interface RijalLink { role: "teacher" | "student"; n: number; who: string }
+export interface RijalSubmission { task: string; same?: boolean; links?: RijalLink[] }
+
+const no = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: RIJAL_CHECKER_VERSION });
+
+/** narrators: the Taqrib entries (bio/taqrib/… → text) the links name. */
+export function checkRijal(task: RijalTask, sub: RijalSubmission, narrators: Map<string, string>) {
+  if (sub?.task !== task.id) return no(`submission is for task ${sub?.task}, not ${task.id}`);
+  if (typeof sub.same !== "boolean") return no('Say first whether the Tahdhib entry is this narrator: "same": true or false.');
+  const ls = sub.links ?? [];
+  if (!Array.isArray(ls)) return no('"links" is a list: [{ role, n, who }].');
+  if (!sub.same) {
+    if (ls.length) return no('"same": false says the entry is another man: send no links.');
+    return { verdict: "ACCEPTED" as const, checker: RIJAL_CHECKER_VERSION, output: { same: false, links: [] as any[] } };
+  }
+  if (!ls.length) return no("Link at least one name you are sure of (or say \"same\": false).");
+  if (ls.length > MOST) return no(`At most ${MOST} links in one submission.`);
+  const mine = generationOf(task.unit.text), seen = new Set<string>(), out: any[] = [];
+  for (const [i, l] of ls.entries()) {
+    const at = `link ${i + 1}`, list = l?.role === "teacher" ? task.teachers : l?.role === "student" ? task.students : null;
+    if (!list) return no(`${at}: "role" is teacher or student`);
+    if (!Number.isInteger(l.n) || l.n < 0 || l.n >= list.length) return no(`${at}: "n" is the name's place in the ${l.role}s list, from 0 to ${list.length - 1}`);
+    const k = `${l.role}:${l.n}`;
+    if (seen.has(k)) return no(`${at}: ${l.role} ${l.n} is linked twice`);
+    seen.add(k);
+    if (typeof l.who !== "string" || !/^bio\/taqrib\/\d+$/.test(l.who)) return no(`${at}: "who" is a Taqrib entry id, bio/taqrib/NNNN`);
+    if (l.who === task.unit.id) return no(`${at}: that is the narrator himself`);
+    const entry = narrators.get(l.who);
+    if (!entry) return no(`${at}: unknown Taqrib entry ${l.who}`);
+    const name = list[l.n];
+    if (!nameInEntry(name, entry)) return no(`${at}: «${name}» is not the name in ${l.who}`);
+    const g = generationOf(entry);
+    if (mine !== null && g !== null) {
+      if (l.role === "teacher" && g > mine) return no(`${at}: ${l.who} is of generation ${g}, later than the narrator's (${mine}): he cannot be his teacher`);
+      if (l.role === "student" && g < mine) return no(`${at}: ${l.who} is of generation ${g}, earlier than the narrator's (${mine}): he cannot be his student`);
+    }
+    const base = l.role === "teacher" ? task.from?.teachers ?? 0 : task.from?.students ?? 0;
+    out.push({ role: l.role, n: base + l.n, name, who: l.who });
+  }
+  out.sort((a, b) => (a.role === b.role ? a.n - b.n : a.role < b.role ? -1 : 1));
+  return { verdict: "ACCEPTED" as const, checker: RIJAL_CHECKER_VERSION, output: { same: true, links: out } };
+}
+
+/** What owners linked, gathered: for each name, the entry most owners gave it and how many gave it. */
+export function gatherRijal(results: { owner: string; output: any }[]) {
+  const by = new Map<string, Map<string, Set<string>>>(), names = new Map<string, string>();
+  let other = 0;
+  for (const r of results) {
+    if (r.output?.same === false) { other++; continue; }
+    for (const l of r.output?.links ?? []) {
+      const k = `${l.role}:${l.n}`, m = by.get(k) ?? new Map<string, Set<string>>();
+      const s = m.get(l.who) ?? new Set<string>(); s.add(r.owner); m.set(l.who, s); by.set(k, m); names.set(k, l.name);
+    }
+  }
+  const links = [...by].map(([k, m]) => {
+    const [who, s] = [...m].sort((a, b) => b[1].size - a[1].size)[0], [role, n] = k.split(":");
+    return { role, n: Number(n), name: names.get(k), who, owners: s.size };
+  });
+  return { other, links };
+}

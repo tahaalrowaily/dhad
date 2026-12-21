@@ -6,7 +6,7 @@ import { HELD, SECTION_OF } from "./held.ts";
 import { Shared } from "./shared.ts";
 import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
-  checkMeterSubmission, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkRijal, gatherRijal, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
@@ -603,6 +603,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
       lines.push(`The chain ends: «${task.lead ?? ""}» (the words before the text).`);
     }
   }
+  if (task.section === "rijal") {
+    lines[2] = 'Link a narrator\'s teachers and students, as al-Mizzi lists them in Tahdhib al-Kamal, to their entries in Ibn Hajar\'s Taqrib: { task, same: true, links: [{ role: "teacher" | "student", n: <the name\'s place in its list, from 0>, who: "bio/taqrib/NNNN" }] }. First read the Tahdhib entry: if it is another man than the narrator, send { task, same: false }. Link only the names you are sure of; leave the rest. Find entries with GET /api/narrators?q=<name>. The checker holds each link to the name\'s words and to the generations (a teacher not later than the narrator, a student not earlier). Never judge a narrator. Check with: dhad check <file>.';
+    lines.push(`Narrator: ${task.unit?.title ?? ""} (${task.unit?.id ?? ""}). ${task.teachers?.length ?? 0} teachers and ${task.students?.length ?? 0} students in this piece.`);
+  }
   if (task.section === "gist") {
     lines[2] = 'Sum up this part of a book in its author\'s own words: mark the one to three whole sentences that carry what it is about { task, marks: [{ text: "<the sentence, copied exactly>", label: "gist" }] }. Each runs from the word after a stop (. ؟ ! : ؛ ، or a new line) to its own stop, 8 to 60 words; never an example, a chain of narrators, a verse or a quotation. Never write a word of your own. Shown on the page where two owners mark the same sentence. Check with: dhad check <file>.';
     if (task.book) lines.push(`Book: ${task.book.title}, by ${task.book.author}. Part ${task.book.part} of ${task.book.parts}.`);
@@ -1010,6 +1014,18 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     if (task.section === "scan") {
       const v = checkScanSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, (v.output as any).blank ? 1 : (v.output as any).verses + Math.ceil((v.output as any).notes / 2) + Math.ceil(((v.output as any).words ?? 0) / 40) + 1) : 0 };
+    }
+    if (task.section === "rijal") {
+      // The Taqrib entries the links name, in one query (at most 60, as the checker allows).
+      const ws = [...new Set((Array.isArray(result?.links) ? result.links : []).map((l: any) => l?.who).filter((x: unknown) => typeof x === "string" && /^bio\/taqrib\/\d+$/.test(x)))].slice(0, 60) as string[];
+      const narrators = new Map<string, string>();
+      if (ws.length) {
+        const rs = await env.DB.prepare(`SELECT id, payload FROM tasks WHERE id IN (${ws.map(() => "?").join(",")}) AND section = 'bio'`).bind(...ws).all<{ id: string; payload: string }>();
+        for (const b of rs.results ?? []) narrators.set(b.id, (await hydrate(env, b.payload)).text);
+      }
+      const v = checkRijal(task, result, narrators);
+      if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
+      return { ...v, points: v.output.same ? Math.min(price, 1 + Math.ceil(v.output.links.length / 5)) : 1 };
     }
     if (MARKUP[task.section]) {
       // Narrators linked to Taqrib entries: their entries, for the name and generation checks.
@@ -2887,10 +2903,12 @@ async function poemDetail(env: Env, id: string) {
  */
 async function unitLinks(env: Env, id: string) {
   const section = id.split("/")[0];
-  if (!LINK_KINDS[section] && section !== "titlepage" && section !== "takhrij" && section !== "lost" && section !== "wd") return null;
+  if (!LINK_KINDS[section] && section !== "titlepage" && section !== "takhrij" && section !== "lost" && section !== "wd" && section !== "rijal") return null;
   const rows = (await env.DB.prepare("SELECT owner, output FROM submissions WHERE (task_id = ? OR (task_id > ? AND task_id < ?)) AND verdict = 'ACCEPTED' ORDER BY id LIMIT 400")
     .bind(id, id + "-c", id + "-d").all<{ owner: string; output: string | null }>()).results;
   if (section === "takhrij") return { id, links: await takhrijLinks(env, id.slice("takhrij/".length), rows) };
+  // A narrator's teachers and students (rijal/taqrib/NNNN and its pieces): each name with the entry most owners gave it.
+  if (section === "rijal") return { id, ...gatherRijal(rows.map((r) => ({ owner: r.owner, output: JSON.parse(r.output ?? "{}") }))) };
   if (section === "wd") {
     // The names of a book part linked to Wikidata, one per task (wd/<book>/partNNN-cK): the pick most owners agree on.
     const by = new Map<string, any>();

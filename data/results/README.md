@@ -31,8 +31,9 @@ Each record names its contributor in `by`: the name they chose on the site, else
 | gloss | `1356MuhammadTawfiqCali.Diwan.Hindawi075941839` | 1 | 0 |
 | gloss | `hadith/ahmad` | 2 | 0 |
 | gloss | `hadith/bukhari` | 2 | 0 |
-| irab | `0354Mutanabbi.Diwan.JK007610` | 2 | 9 |
-| irab | `quran` | 2306 | 5977 |
+| irab | `0001AbuTalibCabdManaf.Diwan.JK007501` | 2 | 4 |
+| irab | `0354Mutanabbi.Diwan.JK007610` | 3 | 12 |
+| irab | `quran` | 2310 | 5987 |
 | isnad | `hadith/bukhari` | 28 | 0 |
 | lemma | `0001SalamaIbnJandal.Diwan.JK007517` | 1 | 10 |
 | lemma | `0093IbnAbiRabica.Diwan.JK007556` | 1 | 17 |

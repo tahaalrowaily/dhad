@@ -150,6 +150,8 @@ export const GUIDES: Record<string, Guide> = {
       "Copy the explanation itself («المضض وجع المصيبة»), long enough to be understood alone, and stop there: no chain of who said it, no verse quoted as evidence, no plural or pattern.",
       "The lookup shows the piece of each entry around your word; the whole entry is at https://dhadproject.org/api/tasks/<entry id>. When the derived word has no entry, look up its root (عشيرتك: عشر, أستقدرك: قدر) and read to its place.",
       "Prefer the entry that says it most plainly: al-Sihah and Mukhtar al-Sihah before the long ones.",
+      "At most 40 glosses in one answer: in a long passage take the hardest. \"i\" counts only the words in Arabic letters, from 0; a number, a page mark or a sign between them is not counted. The words copied begin and end on whole words of the entry.",
+      "A term of law or of hadith whose dictionary meaning does not fit the line is left out. So is a word the print has wrong.",
     ],
     judge: ["Put the copied meaning in the line in place of the word. If the line now makes sense, it is right; if not, look for another meaning in the entry, or another root."],
     last: "Read each gloss with the line as a student would: is the line clearer?",

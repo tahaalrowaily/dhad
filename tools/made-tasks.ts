@@ -5,7 +5,8 @@
 //   node tools/made-tasks.ts --out <dir> --data <dir of citation files>… --index <texts-index.json>… [--kinds a,b] [--works w,…]
 //       writes <dir>/units/<kind>.jsonl: one line a book, { work, book, units }
 //   node tools/made-tasks.ts pack --out <dir> --release made-1 --first 20001
-//       writes the packs, <dir>/packs.sql, <dir>/packs.json and data/made/index.json
+//       writes the packs, <dir>/packs.sql, <dir>/packs.json and data/made/index.json; with --add, also the works a
+//       published kind does not have yet
 //
 // A book's units keep their order for good (a task's id is its number), so a kind already published is never cut again:
 // new books and new kinds are added beside it.
@@ -124,13 +125,23 @@ if (!isMainThread) {
   parentPort!.on("message", (L: Job[]) => parentPort!.postMessage(L.flatMap((b) => make(b, kinds ? new Set(kinds) : null, (s) => index[s]))));
 } else if (import.meta.main) await main();
 
+/** A value of a pack already published, by its ref. */
+async function published(ref: string): Promise<any> {
+  const [id, start, n] = ref.split(":").map(Number), url = (JSON.parse(readFileSync("data/texts/packs.json", "utf8")) as { id: number; url: string }[]).find((p) => p.id === id)!.url;
+  const r = await fetch(url, { headers: { range: `bytes=${start}-${start + n - 1}`, "user-agent": "dhad-tools/1.0" } });
+  if (r.status !== 206) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
 async function main() {
   const args = process.argv.slice(2), all = (n: string) => args.flatMap((a, i) => (a === n ? [args[i + 1]] : [])), one = (n: string) => all(n)[0], out = one("--out");
   if (!out) { console.error("usage: see the top of tools/made-tasks.ts"); process.exit(1); }
-  if (args[0] === "pack") return pack(out, one("--release")!, Number(one("--first")));
+  if (args[0] === "pack") return pack(out, one("--release")!, Number(one("--first")), args.includes("--add"));
   mkdirSync(join(out, "units"), { recursive: true });
   // Only refs into packs the site has count: an index may remember a trial run that was never published.
   const packs = new Map((JSON.parse(readFileSync("data/texts/packs.json", "utf8")).packs ?? JSON.parse(readFileSync("data/texts/packs.json", "utf8"))).map((p: any) => [p.id, p.bytes]));
+  // --packs: the packs table's own list ([{ id, bytes }], or wrangler's answer), for packs published without packs.json.
+  for (const f of all("--packs")) { const j = JSON.parse(readFileSync(f, "utf8")); for (const p of j[0]?.results ?? j) packs.set(p.id, p.bytes); }
   const index: Record<string, string> = {};
   for (const f of all("--index")) for (const [k, r] of Object.entries(JSON.parse(readFileSync(f, "utf8")) as Record<string, string>)) { const [p, s, n] = r.split(":").map(Number), size = packs.get(p) as number | undefined; if (size && s + n <= size) index[k] ??= r; }
   const shared = join(out, "index.json"); writeFileSync(shared, JSON.stringify(index));
@@ -155,21 +166,25 @@ async function main() {
 }
 
 /** The units into packs, each kind's catalogue, and the index the Worker carries. Kinds already in the index stay as they are. */
-function pack(out: string, tag: string, first: number) {
+async function pack(out: string, tag: string, first: number, add: boolean) {
   const dir = join(out, "packs"), FILE = "data/made/index.json"; mkdirSync(dir, { recursive: true });
   const index = JSON.parse(readFileSync(FILE, "utf8")), packer = new Packer(dir, first), put = (v: unknown) => { const r = packer.put(JSON.stringify(v)); return `${r.pack}:${r.start}:${r.length}`; };
   const works: Record<string, string[]> = existsSync("data/made/works.json") ? JSON.parse(readFileSync("data/made/works.json", "utf8")) : {};
   for (const f of readdirSync(join(out, "units")).sort()) {
     const kind = f.replace(".jsonl", "");
-    if (index.kinds[kind]) { console.log(kind, "is published already: left as it is"); continue; }
-    const cat: [string, number, string][] = [];
+    if (index.kinds[kind] && !add) { console.log(kind, "is published already: left as it is"); continue; }
+    // --add: works the kind does not have yet. What a published work has stays as it is: its tasks go by their number.
+    const cat: [string, number, string][] = index.kinds[kind] ? await published(index.kinds[kind].ref) : [], had = new Set(cat.map((c) => c[0])), before = cat.length;
     for (const line of readFileSync(join(out, "units", f), "utf8").split("\n")) {
       if (!line) continue;
       const { work, book, units } = JSON.parse(line);
+      if (had.has(work)) continue;
       const parts = []; for (let i = 0; i < units.length; i += PART) parts.push(units.slice(i, i + PART));
       cat.push([work, units.length, put(parts.length > 1 ? { book, parts: parts.map(put) } : { book, units })]);
       works[work] = [...new Set([...(works[work] ?? []), kind])].sort();
     }
+    if (cat.length === before) { console.log(kind, "has nothing new"); continue; }
+    if (before) { cat.sort((a, b) => a[0].localeCompare(b[0])); console.log(kind, cat.length - before, "works added"); }
     index.kinds[kind] = { n: cat.reduce((s, c) => s + c[1], 0), ref: put(cat) };
   }
   index.works = put(works);

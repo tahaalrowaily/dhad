@@ -17,9 +17,9 @@ import { RECORD_KINDS } from "./records.ts";
 
 export type Way = "copy" | "rule" | "judge" | "write" | "find";
 const KINDS: Record<Way, string> = {
-  copy: "scan harakat titlepage scanhead spell " + Object.keys(RECORD_KINDS).join(" "),
+  copy: "scan harakat titlepage scanhead spell hand colophon " + Object.keys(RECORD_KINDS).join(" "),
   rule: "meter verse",
-  judge: "irab lemma morph names isnad said purpose rhetoric structure gloss dictionary evidence bio rijal author record place wd sense across nuzul books nihaya sharh occasion takhrij difev",
+  judge: "irab lemma morph names isnad said purpose rhetoric structure gloss dictionary evidence bio rijal author record place wd sense across nuzul books nihaya sharh occasion takhrij difev amiya",
   write: "translate compare mend terms better choose gist proverb",
   find: "citation saj wit quotedby lost first pacross source",
 };

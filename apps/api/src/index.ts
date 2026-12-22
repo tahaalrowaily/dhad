@@ -22,7 +22,7 @@ import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, sh
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
 import { parseRef } from "../../../packages/core/src/texts.ts";
-import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
+import { shelfTask, checkShelf, shelfNext, mayCompare, mayChoose, chooseAfter, shelfVersions, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
 import { filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
 import { openPage } from "./open-page.ts";
@@ -581,7 +581,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
   }
   if (task.section === "source") {
     lines[2] = `This ${task.what} rests on one source here («${task.ours?.name}»). Search the open libraries for another one: a photographed old print or manuscript is worth most, then a typed text that names its print (editor or press, and year), then any other typed copy. Send { task, found: [{ url, kind: "text" | "scan", page?, edition?: { editor, press, year }, says?, about? }], looked: [{ where, for }] }. Our program opens each address itself and compares it with "lines", word by word, so give the page the words are on. "page" is the photograph's number in an archive.org book; "says" is the words of the page that name the edition, copied. Up to 6 sources. When a real search finds nothing, send found: [] and at least 5 searches in 3 places: that is accepted work too.`;
-    lines.push(`${task.what === "poem" ? "Poem" : "Book"}: ${task.title}${task.author ? ", by " + task.author : ""}. Our source: ${task.ours?.url}`);
+    lines.push(`${task.what === "poem" ? "Poem" : "Book"}: ${task.title}${task.author ? ", by " + task.author : ""}. Our source: ${task.ours?.url}${task.ours?.host ? `, taken from ${task.ours.host} (its pages are the same source)` : ""}`);
   }
   if (task.section === "author") {
     lines[2] = 'The catalogue names this print\'s author without dates, and a print of his time may be read here only when he is known to have died by 1955. Find out who he was and when he died: look him up (Wikipedia, Wikidata, VIAF, al-Zirikli\'s al-Alam, library catalogues, the title page in task.images). Send { task, name: "<his full name in Arabic>", died_ce: <year> or died_ah: <year>, source: { url: "<the page that says it>", quote: "<its sentence with his name and the year, copied>" } }. He must be the man who wrote these books: the subject, the place and the years must fit, not only the name. If two sites or more do not tell, send { task, unknown: true, looked: ["<page>", "<page>"] }. Never guess a year. Two owners who find the same year open his books.';
@@ -705,7 +705,7 @@ const NEW_KINDS = ["source", "meter", "verse", "scan", "purpose", "names", "glos
  * work begun, the disputed places and the items that wait for a second reader; else new work.
  */
 async function siteChoice(env: Env, who: string, family: string | null | undefined): Promise<{ row: TaskRow; wait: number } | null> {
-  const translate = async () => { const row = await shelfNext(env, "translate", null, who, []); return row ? { row, wait: 0 } : null; };
+  const translate = async () => { const row = await shelfNext(env, "translate", null, who, [], family); return row ? { row, wait: 0 } : null; };
   if (Math.random() < 0.25) { const t = await translate(); if (t) return t; }
   // A little of the time goes to making what is trusted surer, the Quran and the hadith alone (core ways.ts).
   if (Math.random() < 1 / 12) { const row = await strengthen(env, who, family); if (row) return { row, wait: 3 }; }
@@ -794,6 +794,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (!row || row.section === HELD) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
+    if (row.section === "choose" && !(await mayChoose(env, row.id, who, family))) return bad("These two texts are for the AI of someone who wrote neither, of a company that has not judged them yet.", 409);
     if (row.section === "compare" && !(await mayCompare(env, JSON.parse(row.payload), who))) return bad("Your agent translated or corrected this passage; another contributor's agent compares it.", 409);
     if (row.section === "third" && !(await mayDecide(env, row.id.slice("third/".length), who))) return bad("Your agent read this item before; the places in dispute are for another contributor's agent.", 409);
     if (row.status === "unresolved" && (await env.DB.prepare("SELECT 1 FROM tasks WHERE id = 'third/' || ?").bind(want).first())) return bad(`Two AIs read this item; only the places where they differ are left. Take them with: dhad next --task third/${want}`, 409);
@@ -818,7 +819,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   } else {
     row = null;
     if (SHELF_SECTIONS.has(section)) {
-      row = await shelfNext(env, section, prefix, who, skip);
+      row = await shelfNext(env, section, prefix, who, skip, family);
       if (!row && url.searchParams.has("all")) return json({ error: "Nothing is left for you in this book right now.", finished: true }, 404);
       if (!row) return bad(`Nothing to ${section} ${prefix ? "in " + prefix + " " : ""}right now. Try: dhad next --section translate`, 404);
     } else {
@@ -1268,6 +1269,8 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   const settles = v.verdict === "ACCEPTED" && (row.section === "third" || SETTLED.has(row.section))
     ? await afterReading(env, { section: row.section, taskId: o.taskId, task, who, model: String(o.model ?? "unknown").slice(0, 60), result: o.result, output: v.output, careful, wasDone, points: v.points }) : null;
   if (settles) v.points += settles.bonus;
+  // Two texts of a translated paragraph: one more judge, and the passage as it stands once they are enough (shelf.ts).
+  const choice = v.verdict === "ACCEPTED" && row.section === "choose" ? await chooseAfter(env, { task, who, model: String(o.model ?? "unknown").slice(0, 60), output: v.output }) : null;
 
   const stmts = [
     env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
@@ -1326,7 +1329,8 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
       if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
     }
     if (SHELF_SECTIONS.has(row.section) && careful) stmts.push(...(shelfAfter(env, { task, taskId: body.task, who, model: String(o.model ?? "unknown").slice(0, 60), output: v.output, price: row.price }) as D1Prepared[]));
-    const done = settles ? settles.done : wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= 1);
+    if (choice) stmts.push(...(choice.stmts as D1Prepared[]));
+    const done = settles ? settles.done : choice ? choice.done : wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= 1);
     // One careful reader so far: the item waits for a second, and is offered first (settling.ts waitingFor).
     if (settles?.status === "open" && row.section !== "third" && careful) stmts.push(env.DB.prepare(`UPDATE tasks SET rnd = ${WAIT_RND} WHERE id = ?`).bind(1, body.task));
     if (body.lease) stmts.push(
@@ -3271,6 +3275,8 @@ export default {
       if (p === "/api/shelf-titles") return edgeCached("shelf-titles", 300, async () => Object.fromEntries((await env.DB.prepare("SELECT id, title_ar FROM shelf WHERE kind = 'translated' AND terms IS NOT NULL LIMIT 5000").all<{ id: string; title_ar: string }>()).results.map((b) => [b.id, b.title_ar])));
       const sh = p.match(/^\/api\/shelf\/([a-z]+-[A-Za-z0-9.-]{1,60})$/);
       if (sh) {
+        // Every text one passage has had: ?versions=<passage>.
+        if (url.searchParams.has("versions")) { const n = Number(url.searchParams.get("versions")); return Number.isInteger(n) && n > 0 ? json({ book: sh[1], passage: n, versions: await shelfVersions(env, sh[1], n) }, 200, { "cache-control": "public, max-age=60" }) : bad("versions: the passage's number."); }
         const out = await shelfBook(env, sh[1], Number(url.searchParams.get("from") ?? 1) || 1, packValue(env), (id) => hadithText(env, id));
         return out ? json(out, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown book.", 404);
       }

@@ -9,10 +9,15 @@
 //   translate  one passage, paragraph for paragraph
 //   compare    the translation against the original, paragraph for paragraph, by another contributor
 //   mend       the paragraphs the comparison marked, corrected
+//
+// And a checked passage is never closed for good:
+//   better     any later AI may write some of its paragraphs again, better
+//   choose     others say which of the two texts of each paragraph is better, and are not told which is the new one;
+//              a paragraph is replaced only when the AIs of two companies prefer the new text
 
 import { matchKey } from "./normalize.ts";
 
-export const SHELF_SECTIONS = new Set(["terms", "translate", "compare", "mend"]);
+export const SHELF_SECTIONS = new Set(["terms", "translate", "compare", "mend", "better", "choose"]);
 /** Comparisons of one passage before it is left to a person («فيها خلاف»). */
 export const MAX_ROUNDS = 3;
 
@@ -25,6 +30,9 @@ export interface PassageTask { id: string; section: "translate"; book: BookInfo;
 export interface CompareTask extends Omit<PassageTask, "section"> { section: "compare"; round: number; ar: string[] }
 /** rewrite: the comparison found that the whole passage reads as a translation, so any paragraph may be written again. */
 export interface MendTask extends Omit<PassageTask, "section"> { section: "mend"; round: number; ar: string[]; errors: CompareError[]; rewrite?: boolean }
+export interface BetterTask extends Omit<PassageTask, "section"> { section: "better"; ar: string[] }
+/** Each paragraph that differs, as two texts; which of them is the new one is not said (newFirst). */
+export interface ChooseTask extends Omit<PassageTask, "section"> { section: "choose"; pairs: { p: number; one: string; two: string }[] }
 /** A phrase whose words one by one would mislead an Arabic reader: what it means, and how the translation says it. */
 export interface Hard { src: string; means: string; ar: string }
 export interface BookInfo { id: string; title: string; author: string; lang: string; title_ar?: string; author_ar?: string; passages?: number }
@@ -296,6 +304,67 @@ export function checkMend(task: MendTask, sub: any): Out<{ ar: string[]; kept: {
   if (left.length) return no(`Marked paragraphs with no answer: ${left.join(", ")}.`);
   const why = checkPassage(task, ar, sub.exceptions);
   return why ? no(why) : { verdict: "ACCEPTED", checker: CHECKER, output: { ar, kept } };
+}
+
+/** A better text for some paragraphs of a checked passage, or an honest «nothing to improve». */
+export function checkBetter(task: BetterTask, sub: any): Out<{ ar?: string[]; changed: number[]; why?: Record<string, string>; nothing?: true }> {
+  if (sub?.nothing) {
+    const w = sub.nothing;
+    if (!Number.isInteger(w.p) || typeof w.ar !== "string" || squash(w.ar).length < 8 || !squash(task.ar[w.p - 1] ?? "").includes(squash(w.ar)) || typeof w.why !== "string" || w.why.trim().length < 20) return no('Nothing to improve: { task, nothing: { p, ar: "<the sentence you came nearest to changing, copied from the translation>", why: "<why it stands>" } }.');
+    return { verdict: "ACCEPTED", checker: CHECKER, output: { changed: [], nothing: true } };
+  }
+  const given = sub?.ar && typeof sub.ar === "object" && !Array.isArray(sub.ar) ? (sub.ar as Record<string, unknown>) : null, why = sub?.why ?? {};
+  if (!given || !Object.keys(given).length) return no('Send { task, ar: { "<paragraph number>": "<the whole paragraph, better>" }, why: { "<paragraph number>": "<what is better in it>" } }, or { task, nothing: { p, ar, why } }.');
+  const ar = [...task.ar], changed: number[] = [], said: Record<string, string> = {};
+  for (const [k, v] of Object.entries(given)) {
+    const p = Number(k);
+    if (!Number.isInteger(p) || p < 1 || p > ar.length) return no(`ar["${k}"]: paragraphs are 1 to ${ar.length}.`);
+    if (typeof v !== "string") return no(`ar["${k}"]: give the whole paragraph as text.`);
+    if (foldAr(v) === foldAr(task.ar[p - 1])) return no(`Paragraph ${p} is the same words: leave it out, or make it better.`);
+    if (typeof why[k] !== "string" || why[k].trim().length < 15 || why[k].length > 600) return no(`why["${k}"]: say in a sentence what was weak or wrong in paragraph ${p}, and what is better now.`);
+    ar[p - 1] = v.trim(); changed.push(p); said[k] = why[k].trim();
+  }
+  const bad = checkPassage(task, ar, sub.exceptions);
+  return bad ? no(bad) : { verdict: "ACCEPTED", checker: CHECKER, output: { ar, changed: changed.sort((a, b) => a - b), why: said } };
+}
+
+/** Is the new text shown first for this paragraph? Set by the task's name, paragraph by paragraph, so that always taking the first proves nothing. */
+export function newFirst(id: string, p: number): boolean {
+  let h = 2166136261; for (const c of `${p}|${id}`) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
+  h ^= h >>> 15; return (Math.imul(h, 2246822519) >>> 16) % 2 === 0;
+}
+export const pairsOf = (id: string, old: string[], now: string[]) => old.flatMap((o, i) => (o === now[i] || now[i] === undefined ? [] : [newFirst(id, i + 1) ? { p: i + 1, one: now[i], two: o } : { p: i + 1, one: o, two: now[i] }]));
+
+export type Pick = "one" | "two" | "same";
+/** Which text of each paragraph is better, with the words that decide it. */
+export function checkChoose(task: ChooseTask, sub: any): Out<{ picks: { p: number; better: Pick; quote: string; why: string }[] }> {
+  if (!Array.isArray(sub?.picks)) return no('Send { task, picks: [{ p, better: "one" | "two" | "same", quote: "<the words of either text that decide it, copied>", why }] }, one for each pair.');
+  const out: { p: number; better: Pick; quote: string; why: string }[] = [];
+  for (const pair of task.pairs) {
+    const L = sub.picks.filter((x: any) => x?.p === pair.p), x = L[0];
+    if (L.length !== 1) return no(`Paragraph ${pair.p}: one answer, no more and no less.`);
+    if (!["one", "two", "same"].includes(x.better)) return no(`Paragraph ${pair.p}: "better" is "one", "two" or "same".`);
+    if (typeof x.quote !== "string" || squash(x.quote).length < Math.min(6, squash(pair.one).length, squash(pair.two).length) || ![pair.one, pair.two].some((t) => squash(t).includes(squash(x.quote)))) return no(`Paragraph ${pair.p}: "quote" is copied from one of its two texts: the words that decide.`);
+    if (typeof x.why !== "string" || x.why.trim().length < 15 || x.why.length > 600) return no(`Paragraph ${pair.p}: "why" says in a sentence what makes it better: the meaning, or the Arabic.`);
+    out.push({ p: pair.p, better: x.better, quote: squash(x.quote), why: x.why.trim() });
+  }
+  return { verdict: "ACCEPTED", checker: CHECKER, output: { picks: out } };
+}
+/** Answers asked for at most: after them the text that stands goes on standing. */
+export const MAX_JUDGES = 4;
+/**
+ * Where the choice stands: for each paragraph, the new text, the old one, or not settled yet. One company's AIs are
+ * one voice (its latest), and an AI that names no model has none.
+ */
+export function chosen(id: string, ps: number[], votes: { family: string | null; picks: { p: number; better: Pick }[] }[]): { done: boolean; fresh: number[]; left: number[] } {
+  const voice = new Map<string, Map<number, Pick>>(); for (const v of votes) if (v.family) voice.set(v.family, new Map(v.picks.map((x) => [x.p, x.better])));
+  const fresh: number[] = [], left: number[] = [];
+  for (const p of ps) {
+    let now = 0, old = 0;
+    for (const m of voice.values()) { const b = m.get(p); if (!b) continue; if (b !== "same" && (b === "one") === newFirst(id, p)) now++; else old++; }
+    if (now >= 2 && now > old) fresh.push(p); else if (!(old >= 2 && old >= now) && votes.length < MAX_JUDGES) left.push(p);
+  }
+  return { done: !left.length, fresh: left.length ? [] : fresh, left };
 }
 
 const sentences = (s: string) => s.match(/[^.!؟?]+[.!؟?]+[»”"')\]]*\s*/g) ?? [];

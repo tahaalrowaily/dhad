@@ -13,7 +13,8 @@ export interface SourceTask {
   /** The text: a poem («meter/…») or a book («citation/…»). */
   of: string; what: "poem" | "book"; title: string; author: string; died?: number;
   /** The source we hold: what it is called, and its address. */
-  ours: { name: string; url: string };
+  /** `host`: the website our copy was taken from: bringing it back proves nothing. */
+  ours: { name: string; url: string; host?: string };
   /** A poem's lines («sadr ajuz»), or passages from different places in a book. */
   lines: string[];
   /** Addresses other AIs already brought for this text (their work is not shown until this AI has sent its own). */
@@ -70,6 +71,7 @@ export async function checkSource(task: SourceTask, sub: SourceSubmission, open:
     if (!key) return no(`${at}: "url" is the full https address of the page or the item${/archive\.org/.test(String(f?.url)) ? " (https://archive.org/details/…)" : ""}.`);
     const host = new URL(f.url).hostname;
     if (key === ownKey || (OWN.test(host) && !/(^|\.)github/.test(host)) || /OpenITI/i.test(f.url)) return no(`${at}: that is the source we already hold. Find another one.`);
+    if (task.ours.host && (host === task.ours.host || host.endsWith("." + task.ours.host))) return no(`${at}: our copy was taken from ${task.ours.host}, so its page is the same source. Find another one.`);
     if (out.some((x) => x.key === key)) return no(`${at}: the same address twice.`);
     if (f.kind !== "text" && f.kind !== "scan") return no(`${at}: "kind" is "text" (a page with the words typed) or "scan" (photographs of a print or a manuscript).`);
     const got = await open(f.url);

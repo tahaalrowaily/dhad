@@ -3,7 +3,7 @@ import { num } from "./kit.js";
 import { COL, href } from "./works.js";
 
 const DO = { meter: "تشكيل", irab: "إعراب", gloss: "شرح كلمات", names: "أعلام", gist: "خلاصة", rijal: "شيوخ وتلاميذ", scanhead: "عناوين", rhetoric: "بلاغة", purpose: "غرض", lemma: "جذور كلمات", citation: "مصادر الاقتباسات في", structure: "أبواب", saj: "سجع", verse: "ضبط أبيات في", isnad: "رواة", said: "كلام النبي ﷺ في", occasion: "مناسبة", sharh: "شرح", wit: "من استشهد بأبيات", lost: "أبيات منسوبة إلى صاحب", difev: "اختلاف الطبعات في", nihaya: "غريب", takhrij: "مواضع", quotedby: "من نقل عن", record: "بيانات طبعة", place: "مقابلة طبعات", dict: "تقسيم مادة", dictionary: "تقسيم مادة", evidence: "شواهد مادة", morph: "صرف مادة", sense: "معاني مادة", first: "أقدم استعمال لكلمات مادة", wd: "ربط أعلام" };
-const TR = { translate: "ترجمة", compare: "مراجعة ترجمة", mend: "تصحيح ترجمة", terms: "أسماء" };
+const TR = { translate: "ترجمة", compare: "مراجعة ترجمة", mend: "تصحيح ترجمة", better: "تحسين ترجمة", choose: "المفاضلة بين ترجمتي", terms: "أسماء" };
 const n0 = (s, re) => Number((re.exec(s ?? "") ?? [])[1] ?? 0);
 
 /** C: the catalogue. Returns [text, address or ""]. */

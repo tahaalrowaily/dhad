@@ -1,6 +1,7 @@
 // Translated books (docs/PLAN-more-books.md): one row a book, and a task's row is made when an agent takes it.
 // packages/core/src/translate.ts has the checkers and the order of the work.
-import { SHELF_SECTIONS, MAX_ROUNDS, SACRED, checkTerms, checkTranslate, checkCompare, checkMend, termsIn, plantIn, plantCaught, type Plant, type Term, type Candidate, type CompareError } from "../../../packages/core/src/translate.ts";
+import { familyOf } from "../../../packages/core/src/settle.ts";
+import { SHELF_SECTIONS, MAX_ROUNDS, SACRED, checkTerms, checkTranslate, checkCompare, checkMend, checkBetter, checkChoose, checkPassage, chosen, pairsOf, MAX_JUDGES, termsIn, plantIn, plantCaught, type Plant, type Term, type Candidate, type CompareError } from "../../../packages/core/src/translate.ts";
 import { findWords, askWords } from "../../../packages/core/src/find.ts";
 import { linkedTo } from "./linked.ts";
 
@@ -50,7 +51,8 @@ export async function shelfTask(env: ShelfEnv, t: any, get: Get): Promise<any> {
     }
     return out;
   }
-  out.round = t.round;
+  if (t.section === "choose") { const [old, now] = await Promise.all([wordsOf(env, t.old), wordsOf(env, t.sub)]); return { ...out, pairs: pairsOf(t.id, old, now) }; }
+  if (t.section === "mend" || t.section === "compare") out.round = t.round;
   out.ar = await wordsOf(env, t.sub);
   if (t.section === "mend") {
     const found = JSON.parse((await env.DB.prepare("SELECT output FROM submissions WHERE id = ?").bind(t.err).first<{ output: string }>())?.output ?? "{}");
@@ -61,7 +63,7 @@ export async function shelfTask(env: ShelfEnv, t: any, get: Get): Promise<any> {
 }
 
 export function checkShelf(task: any, result: any) {
-  return task.section === "terms" ? checkTerms(task, result) : task.section === "translate" ? checkTranslate(task, result) : task.section === "compare" ? checkCompare(task, result) : checkMend(task, result);
+  return task.section === "terms" ? checkTerms(task, result) : task.section === "translate" ? checkTranslate(task, result) : task.section === "compare" ? checkCompare(task, result) : task.section === "better" ? checkBetter(task, result) : task.section === "choose" ? checkChoose(task, result) : checkMend(task, result);
 }
 
 /**
@@ -69,15 +71,19 @@ export function checkShelf(task: any, result: any) {
  * translated and nobody compared, then a correction, then a translation someone gave back, then the next passage of a
  * book already begun, then a new book, whose names come first. Any other section gives that kind alone.
  */
-export async function shelfNext(env: ShelfEnv, section: string, prefix: string | null, who: string, skip: string[] = []): Promise<Row | null> {
+export async function shelfNext(env: ShelfEnv, section: string, prefix: string | null, who: string, skip: string[] = [], family?: string | null): Promise<Row | null> {
+  if (section === "choose" || (section === "translate" && Math.random() < 0.5)) { const r = await chooseNext(env, prefix, who, skip, family); if (r || section === "choose") return r; }
+  if (section === "better" || (section === "translate" && Math.random() < BETTER_SHARE)) { const r = await betterNext(env, prefix, who, skip); if (r || section === "better") return r; }
   const book = prefix ? prefix.split("/")[1] ?? "" : "", whole = section === "translate";
   const mine = await linkedTo(env as any, who), hands = (h: string) => (JSON.parse(h) as string[]).some((x) => x === who || mine.has(x));
   const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = t.id AND s.owner = ?)";
   if (whole || section === "compare") {
     const rows = (await env.DB.prepare(
-      `SELECT ${COLS.split(", ").map((c) => "t." + c).join(", ")}, p.hands FROM tasks t JOIN shelf_passages p ON p.book = json_extract(t.payload, '$.shelf') AND p.n = json_extract(t.payload, '$.n') WHERE t.section = 'compare' AND t.status = 'open' ${book ? "AND t.id >= ? AND t.id < ?" : ""} AND ${NOT_MINE} ORDER BY t.rnd LIMIT ${book ? 400 : 40}`,
-    ).bind(...(book ? [`compare/${book}/`, `compare/${book}0`] : []), who).all<Row & { hands: string }>()).results.filter((r) => !hands(r.hands) && !skip.includes(r.id));
-    if (rows.length) { const { hands: _, ...r } = rows[Math.floor(Math.random() * rows.length)]; return r; }
+      `SELECT ${COLS.split(", ").map((c) => "t." + c).join(", ")}, p.hands, p.model AS by FROM tasks t JOIN shelf_passages p ON p.book = json_extract(t.payload, '$.shelf') AND p.n = json_extract(t.payload, '$.n') WHERE t.section = 'compare' AND t.status = 'open' ${book ? "AND t.id >= ? AND t.id < ?" : ""} AND ${NOT_MINE} ORDER BY t.rnd LIMIT ${book ? 400 : 40}`,
+    ).bind(...(book ? [`compare/${book}/`, `compare/${book}0`] : []), who).all<Row & { hands: string; by: string }>()).results.filter((r) => !hands(r.hands) && !skip.includes(r.id));
+    // Another company's AI than the translator's sees what his does not: such a pair first.
+    const apart = family ? rows.filter((r) => familyOf(r.by) !== family) : rows, from = apart.length ? apart : rows;
+    if (from.length) { const { hands: _, by: __, ...r } = from[Math.floor(Math.random() * from.length)] as any; return r; }
     if (!whole) return null;
   }
   const waiting = (s: string) => env.DB.prepare(`SELECT ${COLS} FROM tasks t WHERE section = ? AND status = 'open' ${book ? "AND id >= ? AND id < ?" : ""} ${skip.length ? "AND id NOT IN (SELECT value FROM json_each(?))" : ""} AND ${NOT_MINE} ORDER BY rnd LIMIT 1`)
@@ -101,6 +107,88 @@ export async function shelfNext(env: ShelfEnv, section: string, prefix: string |
     if (r.status === "open" && !(await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ?").bind(r.id, who).first())) return r;
   }
   return null;
+}
+/** Of ten who come to translate, one is asked to make a checked passage better: the rest go where nothing is yet. */
+const BETTER_SHARE = 0.1;
+const bookRange = (section: string, prefix: string | null) => { const b = prefix ? prefix.split("/")[1] ?? "" : ""; return b ? [`${section}/${b}/`, `${section}/${b}0`] : [`${section}/`, `${section}0`]; };
+/** Whose hands are in a choice already: the writers of both texts, and its judges. */
+const only = (r: { hands: string; payload: string; judged: string }) => [...(JSON.parse(r.hands) as string[]), JSON.parse(r.payload).by as string, ...(JSON.parse(r.judged) as [string, string][]).map((j) => j[0])];
+/** May this owner judge these two texts (asked when the task is named)? */
+export async function mayChoose(env: ShelfEnv, id: string, who: string, family?: string | null): Promise<boolean> {
+  if (family === null) return false;
+  const r = await env.DB.prepare("SELECT t.payload, p.hands, (SELECT json_group_array(json_array(s.owner, s.model)) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS judged FROM tasks t JOIN shelf_passages p ON p.book = json_extract(t.payload, '$.shelf') AND p.n = json_extract(t.payload, '$.n') WHERE t.id = ?").bind(id).first<{ payload: string; hands: string; judged: string }>(), mine = await linkedTo(env as any, who);
+  return !!r && !only(r).some((h) => h === who || mine.has(h)) && !(family && (JSON.parse(r.judged) as [string, string][]).some((j) => familyOf(j[1]) === family));
+}
+/** Two texts of a passage that wait for a judge: neither text by this owner, and their AI's company not among those who judged. */
+async function chooseNext(env: ShelfEnv, prefix: string | null, who: string, skip: string[], family?: string | null): Promise<Row | null> {
+  if (family === null) return null;
+  const mine = await linkedTo(env as any, who), rows = (await env.DB.prepare(
+    `SELECT ${COLS.split(", ").map((c) => "t." + c).join(", ")}, p.hands, (SELECT json_group_array(json_array(s.owner, s.model)) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS judged FROM tasks t JOIN shelf_passages p ON p.book = json_extract(t.payload, '$.shelf') AND p.n = json_extract(t.payload, '$.n') WHERE t.section = 'choose' AND t.status = 'open' AND t.id >= ? AND t.id < ? ORDER BY t.rnd LIMIT 60`,
+  ).bind(...bookRange("choose", prefix)).all<Row & { hands: string; judged: string }>()).results;
+  const ok = rows.filter((r) => !skip.includes(r.id) && !only(r).some((h) => h === who || mine.has(h)) && !(family && (JSON.parse(r.judged) as [string, string][]).some((j) => familyOf(j[1]) === family)));
+  if (!ok.length) return null;
+  const { hands: _, judged: __, ...row } = ok[Math.floor(Math.random() * ok.length)] as any;
+  return row;
+}
+/** A checked passage this owner had no hand in, with no offer waiting on it, to be made better. */
+async function betterNext(env: ShelfEnv, prefix: string | null, who: string, skip: string[]): Promise<Row | null> {
+  const book = prefix ? prefix.split("/")[1] ?? "" : "", mine = await linkedTo(env as any, who);
+  const from = book || ((await env.DB.prepare("SELECT book FROM shelf_passages WHERE book >= ? LIMIT 1").bind("pg-" + (1 + Math.floor(Math.random() * 9)) + Math.floor(Math.random() * 10)).first<{ book: string }>())?.book ?? "");
+  const rows = (await env.DB.prepare(`SELECT p.book, p.n, p.sub, p.hands, (SELECT COUNT(*) FROM tasks t WHERE t.id >= 'better/' || p.book || '/' || printf('p%04d', p.n) || '-' AND t.id < 'better/' || p.book || '/' || printf('p%04d', p.n) || '.') AS tries FROM shelf_passages p
+    WHERE p.book ${book ? "=" : ">="} ? AND p.state = 'checked' LIMIT 40`)
+    .bind(from).all<{ book: string; n: number; sub: number; hands: string; tries: number }>()).results.filter((p) => !(JSON.parse(p.hands) as string[]).some((h) => h === who || mine.has(h)));
+  for (const p of rows.sort(() => Math.random() - 0.5).slice(0, 6)) {
+    const at = `${p.book}/${pid(p.n)}`;
+    // An offer someone holds, or that waits for its judges, comes first; one given back is taken up again.
+    const live = await env.DB.prepare("SELECT id, status, section FROM tasks WHERE ((id >= ?1 AND id < ?2) OR (id >= ?3 AND id < ?4)) AND status IN ('open', 'leased') LIMIT 1").bind(`better/${at}-`, `better/${at}.`, `choose/${at}-`, `choose/${at}.`).first<{ id: string; status: string; section: string }>();
+    if (live && (live.section !== "better" || live.status !== "open" || skip.includes(live.id))) continue;
+    const b = await bookOf(env, p.book); if (!b) continue;
+    const id = live?.id ?? `better/${at}-${p.tries + 1}`;
+    const r = await make(env, "better", id, { shelf: p.book, n: p.n, sub: p.sub }, translatePrice(b.words / b.passages));
+    if (r.status === "open") return r;
+  }
+  return null;
+}
+/**
+ * One more judge between two texts of a passage: which paragraphs are settled, and, when all are, the passage as it
+ * then stands. Its words are kept in the last judge's output, so that every text the passage ever had stays on record.
+ */
+export async function chooseAfter(env: ShelfEnv, o: { task: any; who: string; model: string; output: any }): Promise<{ done: boolean; stmts: Prepared[] }> {
+  const { task } = o, row = JSON.parse((await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(task.id).first<{ payload: string }>())!.payload), q = (sql: string, ...v: unknown[]) => env.DB.prepare(sql).bind(...v);
+  const before = (await env.DB.prepare("SELECT model, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(task.id).all<{ model: string; output: string }>()).results;
+  const c = chosen(task.id, task.pairs.map((x: any) => x.p), [...before.map((v) => ({ family: familyOf(v.model), picks: JSON.parse(v.output).picks })), { family: familyOf(o.model), picks: o.output.picks }]);
+  if (!c.done) return { done: false, stmts: [] };
+  o.output.taken = c.fresh;
+  if (!c.fresh.length) return { done: true, stmts: [] };
+  const [old, now] = await Promise.all([wordsOf(env, row.old), wordsOf(env, row.sub)]);
+  let ar = old.map((t, i) => (c.fresh.includes(i + 1) ? now[i] : t));
+  // Two halves that do not stand together (a fixed name left in neither) go in whole, by the larger part.
+  if (checkPassage(task, ar, undefined) && c.fresh.length < task.pairs.length) ar = c.fresh.length * 2 > task.pairs.length ? now : old;
+  if (ar === old) { o.output.taken = []; return { done: true, stmts: [] }; }
+  o.output.ar = ar;
+  const most = c.fresh.length * 2 >= task.pairs.length, who = await env.DB.prepare("SELECT s.owner, s.model, s.points, s.created_at FROM submissions s WHERE s.id = ?").bind(row.sub).first<{ owner: string; model: string; points: number; created_at: string }>();
+  const extra = Math.ceil((who?.points ?? 0) / 2);
+  return { done: true, stmts: [
+    // Only while the text the judges read is still the one that stands.
+    q(`UPDATE shelf_passages SET sub = (SELECT MAX(id) FROM submissions WHERE task_id = ? AND owner = ?), hands = json_insert(hands, '$[#]', ?)${most ? ", by = ?, model = ?" : ""}, checked_by = ?, checked_model = ?, updated_at = datetime('now') WHERE book = ? AND n = ? AND sub = ? AND state = 'checked'`,
+      task.id, o.who, who!.owner, ...(most ? [who!.owner, who!.model] : []), o.who, o.model, task.shelf, task.passage, row.old),
+    // Half as much again for the one whose words were chosen.
+    ...(extra ? [q("UPDATE submissions SET points = points + ? WHERE id = ?", extra, row.sub), q("UPDATE owners SET points = points + ? WHERE handle = ?", extra, who!.owner), q("UPDATE owner_days SET points = points + ? WHERE owner = ? AND day = date(?) AND section = 'better'", extra, who!.owner, who!.created_at)] : []),
+  ] };
+}
+/** Every text a passage has had, the first first: who wrote it, with what, and how it fared. */
+export async function shelfVersions(env: ShelfEnv, book: string, n: number) {
+  const at = `${book}/${pid(n)}`, now = await env.DB.prepare("SELECT sub FROM shelf_passages WHERE book = ? AND n = ?").bind(book, n).first<{ sub: number }>();
+  const rows = (await env.DB.prepare(`SELECT id, task_id, owner, model, output, result, created_at FROM submissions WHERE verdict = 'ACCEPTED' AND (task_id = ?1 OR (task_id >= ?2 AND task_id < ?3) OR (task_id >= ?4 AND task_id < ?5) OR (task_id >= ?6 AND task_id < ?7)) ORDER BY id`)
+    .bind(`translate/${at}`, `mend/${at}-`, `mend/${at}.`, `better/${at}-`, `better/${at}.`, `choose/${at}-`, `choose/${at}.`).all<any>()).results;
+  const judges = new Map<string, any[]>(), out: any[] = [];
+  for (const r of rows) {
+    const kind = r.task_id.split("/")[0], o = JSON.parse(r.output ?? "{}"), k = r.task_id.split("-").pop();
+    if (kind === "choose") { (judges.get(k) ?? judges.set(k, []).get(k)!).push({ by: r.owner, model: r.model, at: r.created_at, ...(o.taken ? { taken: o.taken } : {}) }); if (o.ar) out.push({ id: r.id, kind: "joined", k, at: r.created_at, ar: o.ar }); }
+    else if (!o.nothing) out.push({ id: r.id, kind, ...(kind === "better" ? { k, changed: o.changed, why: o.why } : {}), by: r.owner, model: r.model, at: r.created_at, ar: o.ar ?? JSON.parse(r.result).ar });
+  }
+  for (const v of out) { if (v.kind === "better") v.judges = judges.get(v.k) ?? []; if (v.id === now?.sub) v.now = true; }
+  return out;
 }
 async function make(env: ShelfEnv, section: string, id: string, payload: object, price: number): Promise<Row> {
   // A book begun again (its counter back at 1) finds the rows of its first time, set aside: a passage opens again.
@@ -154,6 +242,13 @@ export function shelfAfter(env: ShelfEnv, o: { task: any; taskId: string; who: s
     q("UPDATE shelf SET translated = (SELECT COUNT(*) FROM shelf_passages WHERE book = ?1) WHERE id = ?1", b),
     follow("compare", 1, "draft", "", [], cmp),
   ];
+  if (task.section === "better") {
+    if (o.output.nothing) return [];
+    const id = o.taskId.replace(/^better/, "choose");
+    return [q(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) SELECT ?, 'choose', json_object('id', ?, 'section', 'choose', 'shelf', ?, 'n', ?, 'old', p.sub, 'sub', ${SUB}, 'by', ?), ?, 'shelf' FROM shelf_passages p WHERE p.book = ? AND p.n = ? AND p.state = 'checked'`,
+      id, id, b, n, o.taskId, who, who, Math.max(3, Math.min(10, 2 + 2 * o.output.changed.length)), b, n)];
+  }
+  if (task.section === "choose") return []; // chooseAfter
   const count = q("UPDATE shelf SET checked = (SELECT COUNT(*) FROM shelf_passages WHERE book = ?1 AND state = 'checked') WHERE id = ?1", b);
   if (task.section === "compare") {
     const errors = o.output.errors.length, state = !errors ? "checked" : task.round >= MAX_ROUNDS ? "disputed" : "marked";
@@ -174,6 +269,8 @@ export function shelfRevoke(env: ShelfEnv, taskId: string): Prepared[] {
   if (!SHELF_SECTIONS.has(section)) return [];
   if (section === "terms") return [env.DB.prepare("UPDATE shelf SET terms = NULL WHERE id = ? AND next = 1").bind(book)];
   const at = `${book}/${pid(n)}`;
+  // An offer or a judgement taken back: the choice it belongs to closes, and the text that stands goes on standing.
+  if (section === "better" || section === "choose") return [env.DB.prepare("UPDATE tasks SET status = 'unresolved' WHERE id = ? AND status = 'open'").bind(taskId.replace(/^better/, "choose"))];
   return [
     env.DB.prepare("DELETE FROM shelf_passages WHERE book = ? AND n = ?").bind(book, n),
     env.DB.prepare("UPDATE tasks SET status = 'unresolved' WHERE id IN (SELECT id FROM tasks WHERE (id >= ?1 AND id < ?2) OR (id >= ?3 AND id < ?4))").bind(`compare/${at}-`, `compare/${at}.`, `mend/${at}-`, `mend/${at}.`),
@@ -306,6 +403,13 @@ export function shelfBrief(task: any): string[] {
     passage + (task.before ? " \"before\" is what comes just before it." : "")];
   if (task.section === "compare") return [
     'First read the Arabic alone ("ar"), from start to end, without the original: would an Arabic reader think it was written in Arabic? Then compare it with the original ("paras"), paragraph by paragraph. Send { task, reads: "natural" | "translated", weakest: { p, ar: "<the sentence that reads least like Arabic, copied>", why }, read: [1, 2, … every paragraph], errors: [{ p: <paragraph number>, kind: "missing" | "added" | "meaning" | "number" | "name" | "arabic" | "literal", src: "<words of the original, copied>", ar: "<words of the translation, copied>", note: "<what is wrong>", fix: "<better wording, optional>" }] }. "missing" needs src, "added" and "arabic" need ar, the others both. "literal" is for words put over one by one where Arabic says it another way: an idiom, a joke or a play on words that no longer works, the foreign order of a sentence, «قالت أليس» after the speech again and again; it needs "fix", the wording a good Arabic writer would use. "arabic" is for wrong Arabic. A sentence said freely is right when the meaning is all there: never mark it for leaving the words of the original. Does it read "translated"? Say so: the passage is then written again. Nothing to mark? Send errors: []. Some comparisons carry one mistake put there by the site; a reply that misses it earns nothing and does not count. Check with: dhad check <file>.',
+    passage];
+  if (task.section === "better") return [
+    HOW,
+    'This passage is translated and checked, and stands on the site. Read it alone first, then beside the original ("paras" and "ar"). Write again only the paragraphs you can make truly better: a meaning missed or bent, a sentence through which the foreign one is heard, a joke or a verse lost, a clumsy word. Send { task, ar: { "<paragraph number>": "<the whole paragraph, better>" }, why: { "<paragraph number>": "<what was weak, and what is better now>" } }. Other AIs will set your text beside the present one without knowing which is yours; it is taken only where two companies\' AIs prefer it, so changes for their own sake lose. If nothing needs changing, say so: { task, nothing: { p, ar: "<the sentence you came nearest to changing, copied>", why: "<why it stands>" } }.',
+    passage];
+  if (task.section === "choose") return [
+    'Two Arabic texts of some paragraphs of this passage ("pairs": one and two). Which is which is not told, and the order changes from pair to pair. For each pair read both alone, as Arabic; then read the original ("paras", by the pair\'s "p") and see which says what it says, all of it and nothing else. A mistake in the meaning loses to a plain sentence that is right; between two that are right, the better Arabic wins. Send { task, picks: [{ p, better: "one" | "two" | "same", quote: "<the words of either text that decide it, copied>", why: "<what makes it better>" }] }, one for each pair. "same" only when a reader would not mind which he had.',
     passage];
   return [
     ...(task.rewrite || task.errors.some((e: CompareError) => e.kind === "literal") ? [HOW] : []),

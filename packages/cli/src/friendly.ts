@@ -54,6 +54,8 @@ export const WORK: Record<string, [string, string]> = {
   translate: ["ترجمة كتاب أجنبي إلى العربية", "translate a passage of a foreign book into Arabic"],
   compare: ["مقابلة ترجمة بأصلها", "compare a translation with its original"],
   mend: ["تصحيح ترجمة", "correct a translation"],
+  better: ["تحسين ترجمة", "make a translation better"],
+  choose: ["المفاضلة بين ترجمتين", "choose between two translations"],
   terms: ["أسماء كتاب قبل ترجمته", "fix the Arabic names of a book before it is translated"],
   author: ["مؤلف كتاب مطبوع وسنة وفاته", "find who wrote a print and when he died"],
   source: ["البحث عن مصدر ثانٍ للنص", "find a second source for a text"],

@@ -156,7 +156,8 @@ const same = (a: string, b: string) => a === b || (bare(a) !== "" && !/[0-9A-Za-
 /** What a reading says of each field: every field asked for is a place, «none» where the reader left it out. */
 export function formPlaces(section: string, output: any): Map<string, string> {
   const m = new Map<string, string>(), rule = FORM_KINDS[section], f = output?.f ?? {};
-  m.set("none", f.none ? "yes" : "no");
+  // «I searched and found nothing» («unfound», «unknown») does not deny what another found and proved; a page with no writing does.
+  m.set("none", f.none ? (/^un/.test(rule?.none?.[0] ?? "") ? "unknown" : "yes") : "no");
   if (f.none) return m;
   for (const [k, spec] of Object.entries(rule?.fields ?? {})) {
     if (spec.t === "free" || spec.t === "url") continue;

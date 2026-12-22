@@ -76,6 +76,13 @@ test("evidence: a diwan line one reader found and the program matched is no disp
   assert.equal(st.open.length, 0); assert.ok(st.closed); assert.equal(st.places.find((p) => p.key.startsWith("ref:"))!.state, "one");
 });
 
+test("modern terms: «I found nothing» is no word against another's proven find", () => {
+  const r = (owner: string, family: string, f: any) => ({ owner, family, result: {}, output: { f } }), none = (o: string, fam: string) => r(o, fam, { none: true }), found = r("y", "gpt", { arabic: ["تشتت الأمواج"], url: "https://a.edu/x", quote: "تشتت الأمواج في الماء العميق" });
+  const st = standingOf("modern", [none("x", "claude"), found]); assert.equal(st.open.length, 0); assert.ok(!st.closed); // another is asked, not a judge
+  assert.ok(standingOf("modern", [none("x", "claude"), none("z", "gpt")]).closed);
+  assert.equal(standingOf("colophon", [none("x", "claude"), r("y", "gpt", { words: "تم الكتاب" })]).open.includes("none"), true);
+});
+
 test("a name is one name wherever each reader marked it first", () => {
   const text = "دخل دمشق وخرج خالد بن يزيد من دمشق ثم قيل لخالد بن يزيد أقم بها يوم حنين وللبيهقي فيه خبر عن أبي بكر، قال البيهقي", mark = (label: string, w: string, nth = 0) => { let i = -1; for (let k = 0; k <= nth; k++) i = text.indexOf(w, i + 1); return { label, start: i, end: i + w.length }; };
   const read = (marks: any[]) => { const v = checkMarkup("names", { id: "names/b/part001", section: "names", text } as any, { task: "names/b/part001", marks }); ok(v); return v.output; };

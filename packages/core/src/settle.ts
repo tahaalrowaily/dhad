@@ -273,7 +273,7 @@ export function settle(section: string, readings: Reading[], thirds: Third[] = [
     return place("open", all.map((s) => s.answer), all.length);
   });
   // A form agreed to be empty (a page with no writing on it) has nothing left to ask, whatever one reader wrote in it.
-  const none = FORM_KINDS[section] && places.find((p) => p.key === "none" && p.state !== "one" && p.state !== "open" && p.answers[0] === "yes");
+  const none = FORM_KINDS[section] && places.find((p) => p.key === "none" && p.state !== "one" && p.state !== "open" && (p.answers[0] === "yes" || p.answers[0] === "unknown"));
   return none ? [none] : places;
 }
 

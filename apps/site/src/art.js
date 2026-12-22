@@ -15,7 +15,6 @@ export const INKS = [
 ];
 const f = (n) => +n.toFixed(1), P = (d, c, x = "") => `<path d="${d}" fill="${c}"${x}/>`, C = (x, y, r, c, o = "") => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"${o}/>`, R = (x, y, w, h, c) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}"/>`, L = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${f(w)}"/>`;
 /** A wave's edge from side to side at height y, closed at the foot of the picture. */
-const swell = (y, a, n, ph, foot) => { let d = `M0 ${f(y + a * Math.sin(ph))}`; const st = 100 / (n * 4); for (let i = 1; i <= n * 4; i++) d += `L${f(i * st)} ${f(y + a * Math.sin(ph + (i / 4) * Math.PI * 2 / 1))}`; return d + `V${foot}H0Z`; };
 const curve = (y, a, ph, foot) => `M0 ${f(y + a * Math.sin(ph))}Q25 ${f(y + a * Math.sin(ph + 1.6))} 50 ${f(y + a * Math.sin(ph + 2.4))}T100 ${f(y + a * Math.sin(ph + 4))}V${foot}H0Z`;
 
 /** Each picture fills the width from height t to height b: (r, t, b, [a, b, c], ground) → shapes. */

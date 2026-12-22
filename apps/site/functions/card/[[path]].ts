@@ -13,7 +13,7 @@ import { handle } from "../../src/app.js";
 import { once } from "../../src/works.js";
 
 interface Env { API: { fetch(r: Request): Promise<Response> }; ASSETS: { fetch(r: Request | URL): Promise<Response> } }
-const FONTS = ["Alexandria-Bold", "Alexandria-Medium", "NotoNaskhArabic", "ReemKufi-dad"];
+const FONTS = ["MarkaziText-Bold", "IBMPlexSansArabic-Medium", "Amiri-Regular"];
 const engine = once(async (env: Env, origin: string) => {
   const [fonts] = await Promise.all([Promise.all(FONTS.map(async (f) => {
     const r = await env.ASSETS.fetch(new URL(`/fonts/${f}.ttf`, origin)); if (!r.ok) throw new Error("no font " + f);
@@ -25,7 +25,7 @@ const engine = once(async (env: Env, origin: string) => {
 export const onRequest = async ({ request, env, waitUntil }: { request: Request; env: Env; waitUntil(p: Promise<unknown>): void }) => {
   const url = new URL(request.url), kind = /^\/card\/(site|page|poem)\.png$/.exec(url.pathname)?.[1];
   if (!kind) return new Response("Not found", { status: 404 });
-  const cache = (caches as any).default as Cache, key = new Request(`${url.origin}${url.pathname}?${url.searchParams}&d=2`);
+  const cache = (caches as any).default as Cache, key = new Request(`${url.origin}${url.pathname}?${url.searchParams}&d=3`);
   const hit = await cache.match(key);
   if (hit) return hit;
 

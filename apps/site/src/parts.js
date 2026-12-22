@@ -1,16 +1,14 @@
 // The frame of every page, and the blocks that more than one page shows.
-import { GH, HOST, I, N, ST, badge, bare, copyBtn, count, dot, esc, fold, letter, link, more, num, stands, trust, url } from "./kit.js";
-import { KINDS, KIND_AR, authorHref, byLine, cover, died, first, href, sizeOf, stateOf, worksCount } from "./works.js";
+import { GH, HOST, I, badge, bare, copyBtn, count, dot, esc, fold, letter, link, more, num, stands, trust, url } from "./kit.js";
+import { KIND_AR, authorHref, byLine, cover, died, first, href, sizeOf, stateOf, worksCount } from "./works.js";
 import { trustDots } from "./signs.js";
 import { V } from "./version.js";
-import { DOOR, DOORS, doorOf, jobsOf, lt } from "./doors.js";
+import { DOOR, DOORS, doorOf, lt } from "./doors.js";
 import { WK } from "./work-names.js";
 export { WK };
 
 export const OPEN = "مشروع مفتوح المصدر لخدمة اللغة العربية وتراثها";
 /* ---------- every kind of work there is, by the text it serves ---------- */
-/** The kinds of work, under the door each serves. */
-export const JOBS = DOORS.map((d) => [d.t, jobsOf(d), d.k]);
 
 /* ---------- the menu, the bar under the thumb, and the foot ---------- */
 const READS = ["lib", "kind", "work", "read", "search"], ABOUT = ["about", "trust", "sources"];
@@ -33,12 +31,12 @@ const TONE = 'try{var r=document.documentElement,g=function(k,d){return localSto
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 /** Changes when the preview pictures are drawn anew (apps/site/lib/card.ts): the apps that show links keep a picture by its address. */
-export const CARD = 2;
+export const CARD = 3;
 /** What the page's preview picture says: its kind, its title, the line under it and its book's cover. p.card gives what the title alone does not. */
 export function cardFor(p) {
   if (p.path === "/" || (p.status ?? 200) !== 200 || p.view === "search") return null;
-  const [, a, b] = p.trail ?? [], k = (b && a?.[0] === "اقرأ" ? b : a)?.[0], m = /^([^،]+)،\s*(.+)$/.exec(p.title) ?? [0, p.title, ""], o = { t: m[1], b: m[2], ...p.card };
-  return { ...(k && !o.t.startsWith(k) ? { k } : {}), ...o };
+  const T = (p.trail ?? []).slice(1).map((x) => x[0]).filter((x) => x !== "أبواب العربية"), k = T[0], d = p.card?.d ?? DOORS.find((x) => T.includes(x.t))?.k, m = /^([^،]+)،\s*(.+)$/.exec(p.title) ?? [0, p.title, ""], o = { t: m[1], b: m[2], ...p.card };
+  return { ...(d ? { d } : {}), ...(k && !o.t.startsWith(k) ? { k } : {}), ...o };
 }
 /** The whole page. p: { title, desc, path, view, body, ld, robots, image, lang }. path is the one address search engines should keep. */
 export function page(p) {
@@ -107,7 +105,6 @@ export const takeSheet = (t) => `<div class="lend"><h2>استخدم هذا ال�
 export const useBtn = (h, t = "استخدم النص") => `<a class="chip" href="${esc(h)}" data-sheet>${t}</a>`;
 
 /* ---------- a work wherever it is listed ---------- */
-export const SCAN_WAITS = "صور، ونصها ينتظر";
 /** say: whether the line names its state. A list whose books all stand in one state says it once, above. by: whether it names the author, which his own page does not. */
 export const bookLine = (w, say = true, also = "", by = true) => { const s = stateOf(w); return `<div class="bl s${s}"><a href="${esc(href(w))}">${cover(w)}<span class="bl-t"><b>${esc(w.title)}</b><i>${esc([by ? byLine(w) : "", w.printed ? "طُبع " + num(w.printed) : "", sizeOf(w)].filter(Boolean).join("، "))}</i>${say ? badge(s) : ""}${also ? `<small>${also}</small>` : ""}</span></a></div>`; };
 export const bookRow = (w) => `<a class="r-b" href="${esc(href(w))}">${cover(w)}<span><b>${esc(w.title)}</b><i>${[esc(byLine(w)), died(w)].filter(Boolean).join("، ")}</i><u>${[KIND_AR[w.kind], sizeOf(w)].filter(Boolean).join("، ")}</u></span></a>`;

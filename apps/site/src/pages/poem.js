@@ -1,7 +1,7 @@
 // A diwan, and a poem: the text first, then its sense, its meter, its parsing, and what the books say of it.
 import { HOST, HUE, N, bare, beside, copyBtn, count, crumbs, dot, esc, factsBox, foot as beat, lensKey, lenses, mk, num, pager, pairs, part, rootChips, seg, url } from "../kit.js";
 import { died, first, href } from "../works.js";
-import { CARD, bq, errBtn, foldQ, giveBtn, leftBox, note, readCrumbs, readTrail, reading, sourceFact, takeBox, takeSheet, useBtn, v2 } from "../parts.js";
+import { CARD, bq, errBtn, foldQ, giveBtn, leftBox, note, readCrumbs, readTrail, reading, sourceFact, takeSheet, useBtn, v2 } from "../parts.js";
 import { api, enc, often } from "../data.js";
 import { MARK, arabic, irabOf, irabRow, linkQ, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, sourcesOf, standsOn, workers } from "../texts.js";
 import { printOf, sect, workPage } from "./work.js";

@@ -27,7 +27,12 @@ export function marked(t, f) {
   return (o + esc(num(t.slice(p)))).replace(/ \.\.\. /g, ' <span class="gp">…</span> ');
 }
 /** One thing taken down: the sentence, what else is known, and where it is from. */
-const entry = (kind, it, p, at) => { const r = line(kind, p.f, it.about); return `<li class="sd">${r.html}${r.rest.length ? `<dl class="dls">${r.rest.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}<p class="sd-f">${trust(p.state === "one" ? 1 : p.state === "settled" ? 3 : p.state === "open" ? 0 : 2, p.state === "open" ? "اختلف فيه ذكاءان" : undefined)}${at ? `<a href="${esc(at)}">${esc(it.title)}</a>` : `<span>${esc(it.title)}</span>`}</p></li>`; };
+const entry = (kind, it, p, at) => { const r = line(kind, p.f, it.about); return `<li class="sd">${r.html}${r.rest.length ? `<dl class="dls">${r.rest.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}<p class="sd-f">${trust(p.state === "one" ? 1 : p.state === "settled" ? 3 : p.state === "open" ? 0 : 2, p.state === "open" ? "اختلف فيه ذكاءان" : undefined)}${at === null ? "" : at ? `<a href="${esc(at)}">${esc(it.title)}</a>` : `<span>${esc(it.title)}</span>`}</p></li>`; };
+/** What volunteers took down in one part of a book, under the text itself: kind after kind, each with the way to its page. */
+export async function takenIn(env, work, part) {
+  const I = (await maybe(env, `/api/said?of=${encodeURIComponent(work)}&part=${part}`))?.items ?? [], by = new Map(); for (const it of I) if (Object.hasOwn(TOPICS, it.kind)) (by.get(it.kind) ?? by.set(it.kind, []).get(it.kind)).push(it);
+  return by.size ? `<section class="tkn"><h2>جمعه المتطوّعون من هذا الجزء</h2>${[...by].map(([k, L]) => `<h3><a href="${topicHref(k)}">${WK[k]}</a></h3><ol class="sds">${L.flatMap((it) => it.places.map((p) => entry(k, it, p, null))).join("")}</ol>`).join("")}</section>` : "";
+}
 /* The page of a manuscript that shows what is asked of a volunteer's AI. Its script and lines are as the library that keeps it describes them. */
 const HAND = { photo: "/a/ms/example.jpg", say: "صفحة من «البيان والتذكار» لأبي بكر الحصار، نُسخت سنة ٥٩٠\u00a0هـ، وفيها رسم أرقام الغبار التسعة", from: "https://openn.library.upenn.edu/Data/0001/html/ljs293.html", hand: ["نسخ", [["عدد الأسطر", "١٥"], ["محفوظ في", "جامعة بنسلفانيا"]]] };
 const photo = () => `<section class="wrap sec"><header class="s-h"><h2>مثال من مخطوط</h2><p class="lede">ينظر الذكاء الاصطناعي في صورة الصفحة، ويكتب في الحاشية نوع خطها وعدد أسطرها.</p></header>

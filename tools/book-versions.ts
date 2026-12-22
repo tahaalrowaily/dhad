@@ -48,6 +48,21 @@ async function version(v: Version, folder: string): Promise<string | null> {
   }
   return null;
 }
+/** The marks of the file format (line joins, headings, page numbers) are no words of the book. */
+export const unmarked = (s: string | null) => (s == null ? null : s.replace(/~~|PageV\d+P\d+|\bms\d+\b|@\w+|[#%|>~]/g, " ").replace(/\s+/g, " ").trim());
+const same = (s: string | null) => (s ?? "").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا");
+/** A book's comparison without those marks: a difference that was only a mark is gone, and the counts say so. */
+export function cleaned(r: any): any {
+  for (const u of Object.values(r.units) as any[]) for (const k of Object.keys(u.d ?? {})) {
+    const was = u.d[k].length, L = u.d[k].map(([a, b]: [string, string | null]) => [unmarked(a), unmarked(b) || null]).filter(([a, b]: [string, string | null]) => same(a) !== same(b));
+    const all = (u.dn?.[k] ?? was) - (was - L.length); u.d[k] = L; if (u.dn?.[k]) u.dn[k] = all;
+    if (!L.length && all <= 0) { delete u.d[k]; if (u.dn) delete u.dn[k]; u.s[k] = "a"; }
+  }
+  const U = Object.values(r.units) as any[]; r.counts = { units: U.length, agree: 0, differs: 0, absent: 0, all: 0 };
+  for (const s of r.sources) { const n = { agree: 0, differs: 0, absent: 0 }; for (const u of U) { const v = u.s[s.id]; if (v === "a") n.agree++; else if (v === "d") n.differs++; else if (v === "x") n.absent++; } s.counts = n; }
+  for (const u of U) { const v = Object.values(u.s); if (v.includes("a")) r.counts.agree++; else if (v.includes("d")) r.counts.differs++; else r.counts.absent++; if (v.length && v.every((x) => x === "a")) r.counts.all++; }
+  return r;
+}
 const idOf = (v: string) => v.split(".").pop()!.replace(/[^A-Za-z0-9]/g, "");
 
 if (import.meta.main) {
@@ -75,7 +90,7 @@ if (import.meta.main) {
   }
   if (cmd === "pack") {
     const lines: string[] = [];
-    for (const f of readdirSync(out).sort()) { const { units, id, ...head } = JSON.parse(readFileSync(join(out, f), "utf8")); if (!head.sources?.length) continue; lines.push(JSON.stringify({ id: `compared/${id}`, section: "compared", price: 0, ...head })); for (const [p, u] of Object.entries(units)) lines.push(JSON.stringify({ id: `compared/${id}/${p}`, section: "compared", price: 0, ...(u as object) })); }
+    for (const f of readdirSync(out).sort()) { const { units, id, ...head } = cleaned(JSON.parse(readFileSync(join(out, f), "utf8"))); if (!head.sources?.length) continue; lines.push(JSON.stringify({ id: `compared/${id}`, section: "compared", price: 0, ...head })); for (const [p, u] of Object.entries(units)) lines.push(JSON.stringify({ id: `compared/${id}/${p}`, section: "compared", price: 0, ...(u as object) })); }
     writeFileSync(rest[0], lines.join("\n") + "\n"); console.log(lines.length, "lines");
   }
 }

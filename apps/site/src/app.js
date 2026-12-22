@@ -3,7 +3,6 @@ import { CARD, page } from "./parts.js";
 import { loadWorks } from "./works.js";
 import { Busy } from "./data.js";
 import { none } from "./kit.js";
-import { dotty } from "./signs.js";
 import { V } from "./version.js";
 import { old } from "./old.js";
 import { route } from "./routes.js";

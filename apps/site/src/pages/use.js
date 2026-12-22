@@ -1,7 +1,7 @@
 // Using the texts: in a site, in a program, with an AI, as files. And the programs that vowel Arabic, measured.
 import { GH, HOST, I, copyBtn, count, crumbs, day, dot, esc, link, more, num } from "../kit.js";
 import { takeBox } from "../parts.js";
-import { DOOR, lt } from "../doors.js";
+import { lt } from "../doors.js";
 import { api, maybe } from "../data.js";
 import { AZM } from "../famous.js";
 import { siteView } from "./home.js";

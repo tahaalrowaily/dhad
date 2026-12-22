@@ -18,9 +18,9 @@ const live = (p) => { const next = turn.then(async () => {
   const k = key && fs.existsSync(key) && JSON.parse(fs.readFileSync(key, "utf8")); if (k && k.s !== 429) { return new Response(k.b, { status: k.s, headers: { "content-type": k.t } }); }
   for (let i = 0; ; i++) { const r = await fetch(LIVE + p, { headers: { "user-agent": "dhad-tools" } }).catch(() => null); if (r && ((r.status !== 503 && r.status !== 429) || i > 6)) { const b = Buffer.from(await r.arrayBuffer()), t = r.headers.get("content-type") ?? ""; if (key && (r.status < 400 || r.status === 404) && /json/.test(t)) fs.writeFileSync(key, JSON.stringify({ p, s: r.status, t, b: b.toString("utf8") })); return new Response(b, { status: r.status, headers: { "content-type": t } }); } if (i > 6) return new Response("", { status: 503 }); await new Promise((ok) => setTimeout(ok, r?.status === 429 ? 12000 : 1500)); }
 }); turn = next.catch(() => {}); return next; };
-// DEMO=1: the example work of docs/redesign/demo-work.mjs on a few pages, for the prototype; never on the live site.
-const demo = process.env.DEMO ? (await import("../docs/redesign/demo-work.mjs")).demo : null;
-const env = { DEBUG: true, API: { fetch: async (r) => { const u = new URL(r.url), p = u.pathname + u.search, res = await live(p); return demo ? demo(p, res) : res; } }, ASSETS: { fetch: async (u) => { const f = file(decodeURIComponent(new URL(u.url ?? u).pathname)); return f ? new Response(fs.readFileSync(f)) : new Response("", { status: 404 }); } } };
+// OVER=<file.mjs>: answers for addresses the live API does not have yet, to see a page before its API is out. answer(path) gives an object, or nothing.
+const over = process.env.OVER ? (await import("file:///" + process.env.OVER)).answer : null;
+const env = { DEBUG: true, API: { fetch: async (r) => { const u = new URL(r.url), p = u.pathname + u.search, own = over && (await over(p)); if (own) return Response.json(own); return live(p); } }, ASSETS: { fetch: async (u) => { const f = file(decodeURIComponent(new URL(u.url ?? u).pathname)); return f ? new Response(fs.readFileSync(f)) : new Response("", { status: 404 }); } } };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost:" + port), p = decodeURIComponent(url.pathname);

@@ -12,7 +12,7 @@
 .hsh-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}.hsh-f .chip{font-size:14.5px;min-height:38px}.hsh-f .chip svg{width:17px;height:17px}
 .st-t{font:400 calc(18.5px*var(--rs))/calc(1.95*var(--rl)) var(--n);text-wrap:pretty}.st-t+.st-t{margin-top:.6em}.st-t.fn{font-size:calc(15.5px*var(--rs));color:var(--mute)}.st-n{color:var(--mute);line-height:1.75}.st-n+.st-n{margin-top:8px}
 .srl li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);line-height:1.55}.srl li:first-child{border-top:0;padding-top:0}.srl .sp1{font-size:21px;margin-top:2px}.srl li>span{font-weight:600}.srl small{display:block;font-weight:400;font-size:14.5px;color:var(--mute)}
-.dfs li{display:flex;flex-wrap:wrap;gap:2px 18px;padding:6px 0;font:400 18px/1.8 var(--a)}.dfs span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--dot)}
+.dfs li{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;padding:6px 0;font:400 18px/1.7 var(--a)}.dfs li+li{border-top:1px solid var(--line)}.dfs span{color:var(--mute)}.dfs .dfh{font:400 14px/1.6 var(--u);color:var(--mute);padding-bottom:0}.dfs .dfh b{color:var(--mute)}.dfs .dfh+li{border:0}.dfs i{font:400 14px/1.7 var(--u);color:var(--mute)}
 .dfs b{font-weight:400}.wz p{font:400 calc(21px*var(--rs))/1.9 var(--a)}.wz .wz-f{margin:6px 0 20px}.ir2{display:grid;gap:14px}
 .alone{padding-block:30px 40px;max-width:860px}.alone .crm{margin-bottom:18px}.alone .al-h{font-size:clamp(32px,4vw,46px);margin-bottom:20px}.alone .hsh-h{display:none}.alone .tabs{margin-bottom:20px}.alone .hsh-b{overflow:visible;padding:0}
 /* verses: two halves to one measure, as a printed diwan sets them */

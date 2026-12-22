@@ -3,10 +3,11 @@ import { HOST, N, beside, count, crumbs, esc, factsBox, lenses, num, pager, pair
 import { died, face, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, note, readCrumbs, readTrail, reading, srcList, sourceFact, takeBox, takeSheet, useBtn } from "../parts.js";
 import { api, enc, often } from "../data.js";
-import { MARK, arabic, linksOf, printsFor, quotes, refAt, rootName, sheetOr, workers } from "../texts.js";
+import { MARK, arabic, comparedFor, diffList, diffsIn, linksOf, printsFor, quotes, refAt, rootName, sheetOr, workers } from "../texts.js";
 import { blocks, plain } from "../prose.js";
 import { refHref, refName } from "./library.js";
 import { printOf, workPage } from "./work.js";
+import { takenIn } from "./topic.js";
 
 const pad = (n) => "part" + String(n).padStart(3, "0"), QUO = ["موضع واحد", "موضعان", "مواضع", "موضعاً"], WORDS = ["كلمة واحدة", "كلمتان", "كلمات", "كلمة"];
 const cutTo = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "…" : t);
@@ -34,7 +35,7 @@ export async function bookPart(c, w, n) {
   if (q.p && q.use) { const u = B.find((x) => x.n === +q.p); return u ? sheetOr(c, para(C, d, u, { at, cite, w, poet, n, found }), { path: at, title: `فقرة من ${w.title}`, crumbs: [...back, [here, at]] }) : null; }
   if (q.use) return sheetOr(c, takeSheet({ path: at, rows: B.slice(0, 40).map((x) => esc(plain(src, x.s, x.e))), by: esc(poet || w.title), text: `${plain(src, 0, src.length)}\n${cite}. ضاد، dhadproject.org`, data: { title: w.title, author: poet, part: n, text: plain(src, 0, 4000), url: HOST + at } }), { path: at, title: "استخدم " + w.title, crumbs: [...back, [here, at]] });
 
-  const key = w.id.replace(/^citation\//, ""), unit = id.replace(/^citation\//, ""), [prints, from, differ] = await Promise.all([printsFor(env, "part", key, id), linksOf(env, "quotedby", unit), linksOf(env, "difev", unit)]), eds = d.editions ?? [];
+  const key = w.id.replace(/^citation\//, ""), unit = id.replace(/^citation\//, ""), [prints, from, differ, taken] = await Promise.all([printsFor(env, "part", key, id).then((p) => (p.rows.length || view ? p : comparedFor(env, w.id, n))), linksOf(env, "quotedby", unit), linksOf(env, "difev", unit), view || q.p ? "" : takenIn(env, key, n)]), eds = d.editions ?? [];
   const tabs = [["", "النص", at], ...(runs.length ? [["saj", "السجع", at + "?v=saj"]] : [])], on = tabs.some((x) => x[0] === v) ? v : "";
   const open = (u) => (view ? "" : `<a class="vh" href="${at}?p=${u.n}" data-note>حاشية الفقرة ${num(u.n)}</a>`);
   const one = (u) => (u.t === "h" ? `<h2 class="ph" id="h${u.s}">${u.html}</h2>` : u.t === "vs" ? `<figure class="mqv" id="p${u.n}" data-u>${verses(u.L, u.L.map(vowOf))}${open(u)}</figure>` : `<p id="p${u.n}" data-u>${u.html}${open(u)}</p>`);
@@ -58,9 +59,9 @@ export async function bookPart(c, w, n) {
   const rd = view ? `<p class="nt edn">هذا النص كما في ${esc(view.label)}، وما اختلف عن النص المعتمد <em class="df">مميَّز هكذا</em>. <a class="lk" href="${at}">النص المعتمد</a></p>${all()}` : all();
   /** What the margin says of one paragraph: what it quotes and explains, who copied from this part, and the prints the text stands on. */
   const noteFor = (u) => {
-    const L = notesOf(u), S = sourceFact(d.source), byBooks = quotes(C, from, "") ;
+    const L = notesOf(u), S = sourceFact(d.source), byBooks = quotes(C, from, ""), D = diffsIn(prints, plain(src, u.s, u.e)), in1 = D.filter((x) => x.here.length), rest = D.filter((x) => !x.here.length && x.some.length);
     return note({ t: "الفقرة " + num(u.n), tabs: [["n", "ما فيها", L.length ? pairs(L) : '<p class="st-n">لا آية هنا ولا بيت ولا كلمة مشروحة.</p>'], byBooks ? ["x", "من نقل عنه", byBooks] : 0,
-      ["p", "المصادر", srcList([["النص المعروض هنا", S ? S[1] : ""], ...prints.rows.map((r) => [r[0], r[1], r[3] !== 0, r[4]]), ...eds.map((e) => [esc(e.label), `<a class="lk" href="${at}?ed=${encodeURIComponent(e.id)}">اقرأ هذه النسخة وما تختلف فيه</a>`])]) + (differ.length ? quotes(C, differ, "حيث تختلف الطبعات") : "")]],
+      ["p", "المصادر", srcList([["النص المعروض هنا", S ? S[1] : ""], ...prints.rows.map(([n, s, at]) => [n, [s, at].filter(Boolean).join("، "), !/^لم يجده/.test(s)]), ...eds.map((e) => [esc(e.label), `<a class="lk" href="${at}?ed=${encodeURIComponent(e.id)}">اقرأ هذه النسخة وما تختلف فيه</a>`])]) + in1.map((x) => `<h4>في هذه الفقرة${in1.length > 1 ? `، وفي ${x.n}` : ""}</h4>${diffList(x.here)}`).join("") + (in1.length ? "" : rest.slice(0, 1).map((x) => `<h4>من مواضع الاختلاف في هذا الجزء</h4>${diffList(x.some)}`).join("")) + (differ.length ? quotes(C, differ, "حيث تختلف الطبعات") : "")]],
       foot: `<p class="hsh-f"><a class="chip" href="${at}?p=${u.n}&use=1" data-sheet>استخدم الفقرة</a></p>` });
   };
   if (q.p && !view) { const u = B.find((x) => x.n === +q.p); return u ? sheetOr(c, noteFor(u), { path: at, title: `الفقرة ${num(u.n)} من ${w.title}`, crumbs: [...back, [here, at]] }) : null; }
@@ -73,7 +74,7 @@ export async function bookPart(c, w, n) {
     ld: { "@context": "https://schema.org", "@type": "Chapter", name: `${w.title}، ${here}`, position: n, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Book", name: w.title, author: { "@type": "Person", name: poet }, url: HOST + href(w) }, isAccessibleForFree: true },
     body: reading({
       type: "prose", crumbs: crumbs([...back, [here]]), title: esc(w.title), sub: [poet ? esc(poet) : "", died(w)].filter(Boolean).join("، "), head: [["الجزء", `${num(n)} من ${N(b.parts)}`], w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0], src: stands(1 + prints.agree, prints.agree ? "النص من طبعته، ووافقته نسخة أخرى" : "النص من طبعته كما هو"), act: useBtn(at + "?use=1"),
-      views: tabs.length > 1 ? seg(tabs, on) : "", note: view || on || !B.some((x) => x.n) ? "" : noteFor(B.find((x) => x.n)), rd, next: beside(side(n - 1), side(n + 1), "أجزاء الكتاب"), credits, left: leftBox(waits, "هذا الجزء"),
+      views: tabs.length > 1 ? seg(tabs, on) : "", note: view || on || !B.some((x) => x.n) ? "" : noteFor(B.find((x) => x.n)), rd, next: (on ? "" : taken) + beside(side(n - 1), side(n + 1), "أجزاء الكتاب"), credits, left: leftBox(waits, "هذا الجزء"),
       toc: !on && heads.length > 2 ? heads.slice(0, 120).map((h, i) => [`#h${h.s}`, num(i + 1), h.html]) : null,
       facts: factsBox([["الكتاب", `<a href="${href(w)}">${esc(w.title)}</a>`], b.words ? ["كلمات هذا الجزء", N(b.words)] : 0, sourceFact(view?.source ?? d.source)]), cite: `${cite}. ضاد، dhadproject.org`, err: errBtn(at, cite),
     }),

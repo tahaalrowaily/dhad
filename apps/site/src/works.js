@@ -1,6 +1,6 @@
 // The catalogue in memory: read once for each running copy of the site, then asked by every page.
 import { art } from "./art.js";
-import { N, bare, count, esc, num, url } from "./kit.js";
+import { N, bare, count, esc, num } from "./kit.js";
 
 export const KIND_AR = { scan: "كتاب ممسوح ضوئياً", book: "كتاب", diwan: "ديوان", dictionary: "معجم", hadith: "كتاب حديث", quran: "القرآن الكريم", proverbs: "أمثال", narrators: "رواة" };
 export const KIND_MANY = { scan: "الكتب الممسوحة ضوئياً", book: "كتب التراث", diwan: "الدواوين", dictionary: "المعاجم", hadith: "كتب الحديث", quran: "القرآن الكريم", proverbs: "الأمثال", narrators: "رواة الحديث" };
@@ -72,10 +72,10 @@ export const colOf = (w) => { const b = w.id.replace(/^citation\//, ""); return 
 /** Where a work lives. One address for each, by the kind it is. */
 export const href = (w) => (w.kind === "quran" ? "/quran" : w.kind === "hadith" ? "/hadith/" + colOf(w) : w.kind === "diwan" ? "/poetry/" + w.slug : w.kind === "book" ? "/books/" + w.slug : w.kind === "dictionary" ? "/dictionaries/" + w.slug : w.kind === "proverbs" ? "/proverbs/" + w.slug : w.kind === "narrators" ? "/narrators" : "/scans/" + encodeURIComponent(w.slug));
 
-/** Branches of a science that the catalogue has no shelf for: the books are known by their titles. [the name, what a title holds, what it must not] */
+/** Branches of a science that the catalogue has no shelf for: the books are known by their titles. [the name, what a title holds, what it must not, its door] */
 export const BRANCH = {
-  sira: ["السيرة النبوية", /سير[ةه] (?:النبي|ابن هشام|الرسول|المصطفى|الأمين|سيد المرسلين)|السيرة (?:النبوية|الحلبية)|المغاز[ىي]|دلائل النبوة|(?:شرف|أحوال|فضائل|حقوق) المصطفى|الروض ال[أا]نف|شمائل|زاد المعاد|المواهب اللدنية|السير ومولد/, /الجامع في السنن|المصابيح|مجلس في ختم/],
-  muwashshah: ["الموشحات والزجل", /موشح|زجل|دار الطراز|توشيع التوشيح|جيش التوشيح|سفينة الملك/, /الموشح في مآخذ/],
+  sira: ["السيرة النبوية", /سير[ةه] (?:النبي|ابن هشام|الرسول|المصطفى|الأمين|سيد المرسلين)|السيرة (?:النبوية|الحلبية)|المغاز[ىي]|دلائل النبوة|(?:شرف|أحوال|فضائل|حقوق) المصطفى|الروض ال[أا]نف|شمائل|زاد المعاد|المواهب اللدنية|السير ومولد/, /الجامع في السنن|المصابيح|مجلس في ختم/, "hadith"],
+  muwashshah: ["الموشحات والزجل", /موشح|زجل|دار الطراز|توشيع التوشيح|جيش التوشيح|سفينة الملك/, /الموشح في مآخذ/, "poetry"],
 };
 /** The sums and lists of the library. q: what is typed, k kind, h science, c century, a author, w state, b a branch above. */
 const FIELD = { k: (w) => w.kind, h: (w) => (w.hall < 0 ? "other" : w.hall), c: (w) => String(cent(w)) };

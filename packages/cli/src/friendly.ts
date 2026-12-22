@@ -18,6 +18,14 @@ const kalimat = (n: number) => count(n, "كلمة واحدة", "كلمتان", "
 
 /** What the work is, by section: [Arabic, English]. */
 export const WORK: Record<string, [string, string]> = {
+  books: ["الآيات في كتب الإعراب", "find the verse of the Quran each passage of an i'rab book speaks of"],
+  nuzul: ["سبب النزول", "find the verses a report of revelation speaks of"],
+  sense: ["المعنى في كل معجم", "line up one meaning across the dictionaries"],
+  first: ["أقدم استعمال للكلمة", "find the oldest text that uses a word"],
+  pacross: ["الأمثال في كتاب ثانٍ", "find a proverb in a second book of proverbs"],
+  place: ["مقابلة الطبعات", "find a passage in another print"],
+  record: ["بيانات الطبعات", "find who edited and printed a book, and when"],
+  wd: ["ربط الأعلام بويكي بيانات", "match a person with their Wikidata entry"],
   third: ["حسم ما اختلف فيه ذكاءان", "settle the places where two AIs differ"],
   verse: ["ضبط أبيات في كتاب", "vowel the verses a book quotes"],
   said: ["كلام النبي ﷺ في الحديث", "mark the Prophet's own words in a narration"],

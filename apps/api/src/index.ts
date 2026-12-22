@@ -28,7 +28,7 @@ import { isMade, madeInsert, madeKinds, madeTasks, readWith } from "./made.ts";
 import { saidIn, saidOf } from "./said.ts";
 import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../packages/core/src/records.ts";
 import { FORM_KINDS, checkForm, formBrief, formPoints, proofProblem } from "../../../packages/core/src/forms.ts";
-import { filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
+import { compared, filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
 import { openPage } from "./open-page.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
@@ -3318,6 +3318,12 @@ export default {
         const of = url.searchParams.get("of") ?? "", part = Number(url.searchParams.get("part"));
         if (!/^[\w.\/-]{3,160}$/.test(of) || !Number.isInteger(part) || part < 1) return bad("Give ?of=<a book's id>&part=<its part's number>.", 400);
         return edgeCached(`said-in/${encodeURIComponent(of)}/${part}`, 300, () => saidIn(env, of, part));
+      }
+      // A part of a book against the other prints of the same book.
+      if (p === "/api/compared") {
+        const of = url.searchParams.get("of") ?? "", part = Number(url.searchParams.get("part"));
+        if (!/^citation\/[\w.-]{3,150}$/.test(of) || !Number.isInteger(part) || part < 1) return bad("Give ?of=<a book's id>&part=<its part's number>.", 400);
+        return edgeCached(`compared/${encodeURIComponent(of)}/${part}`, 3600, () => compared(env, sliceOf(env), of, part));
       }
       if (p === "/api/made" && url.searchParams.has("said")) {
         const kind = url.searchParams.get("kind") ?? "", n = Number(url.searchParams.get("n") ?? 24), after = (url.searchParams.get("after") ?? "").slice(0, 200);

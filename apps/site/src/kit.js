@@ -9,13 +9,10 @@ export const MARKS = /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g;
 /** Letters only, with the hamzas, the final yaa and the taa marbuta made one: for comparing and searching, never for showing. */
 export const bare = (s) => String(s ?? "").replace(MARKS, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
 export const bareWord = (w) => String(w).replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, "").replace(/ٱ/g, "ا");
-export const plainLine = (s) => String(s ?? "").replace(/[\u064b-\u0652\u0670\u0640]/g, "");
 /** [one, two, few, many]: «قصيدتان»، «٣ قصائد»، «١٢ قصيدة»، «١٠٠ قصيدة». */
 export const count = (n, one, two, few, many, hund = one.replace(/ واحدة?$/, "")) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : hund));
-export const cutAt = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, "") + "…" : s);
 export const HOST = "https://dhadproject.org";
 export const GH = "https://github.com/tahaalrowaily/dhad";
-export const REPO_FILE = (repo, commit, path) => `https://github.com/${repo}/blob/${commit}/${path}`;
 export const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 export const monthOf = (ym) => MONTHS[+String(ym).slice(5, 7) - 1];
 export const day = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s ?? "")); return m ? `${num(+m[3])} ${MONTHS[+m[2] - 1]} ${num(m[1])}` : ""; };
@@ -50,7 +47,6 @@ export const badge = (s, t = ST[s]) => `<span class="tr bdg s${s}">${s === 2 && 
 
 /** Names and their meanings, two columns. */
 export const pairs = (L) => `<dl class="wd">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
-export const irabList = (L) => `<dl class="irb">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
 export const factsBox = (L, cls = "") => `<dl class="fx${cls}">${L.filter(Boolean).map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>`;
 export const fold = (t, body, sub = "") => `<details class="od"><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>`;
 export const part = (t, body, say = "") => `<section class="bs">${t ? `<h2>${t}</h2>` : ""}${say ? `<p class="nt">${say}</p>` : ""}${body}</section>`;
@@ -139,11 +135,7 @@ export function spanned(t, S = []) {
   let o = "", at = 0; for (const [p, open, i] of ev) { o += esc(t.slice(at, p)); at = p; o += open ? K[i][2] : K[i][3]; }
   return o + esc(t.slice(at));
 }
-/** A part that opens and closes: its name, one line of what is in it, and the part itself. */
-export const foldOpen = (id, t, body, sub = "", open = false) => (body ? `<details class="od fo" id="${id}"${open ? " open" : ""}><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>` : "");
 
-/** A chain of men as one line of circles, from the book's author to the last; above each the year he died, under it his name. */
-export const chainLine = (N) => (N.length < 2 ? "" : `<ol class="cl" style="--n:${N.length}">${N.map((m, i) => `<li${m.pb ? ' class="cl-p"' : ""}>${m.href ? `<a href="${esc(m.href)}">` : "<span>"}<small>${m.year ? num(m.year) : ""}</small><i>${m.pb ? "" : num(i + 1)}</i><b>${esc(m.name)}</b>${m.href ? "</a>" : "</span>"}</li>`).join("")}</ol>`);
 /** The beats of the feet of Arabic verse: a dot a moving letter alone, a bar a moving letter with a still one. */
 const BEATS = { "فعولن": "sll", "فعولُ": "sls", "فعو": "sl", "مفاعيلن": "slll", "مفاعلن": "slsl", "مفاعيلُ": "slls", "فاعلن": "lsl", "فعِلن": "ssl", "فعلن": "ssl", "فاعلاتن": "lsll", "فعلاتن": "ssll", "فاعلاتُ": "lsls", "فالاتن": "lll", "مستفعلن": "llsl", "متفعلن": "slsl", "مستعلن": "lssl", "مفتعلن": "lssl", "مفاعلتن": "slssl", "متفاعلن": "sslsl", "مفعولات": "llls", "مفعولن": "lll", "فعْلن": "ll", "فاعلْ": "ls", "فعولْ": "sll" };
 export const foot = (f, odd) => { const p = BEATS[f] ?? BEATS[f.replace(/[\u064b-\u0652]/g, "")] ?? ""; return `<span class="tf${odd ? " odd" : ""}"${odd ? ' title="تغيّرت عن أكثر ما في القصيدة"' : ""}>${p ? `<span class="bt" aria-hidden="true">${[...p].map((c) => `<i class="${c}"></i>`).join("")}</span>` : ""}<small>${esc(f)}</small></span>`; };

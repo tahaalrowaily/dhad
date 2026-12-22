@@ -19,14 +19,14 @@ export const FIELD = {
   synonym: { word: "الكلمة", same: "مثلها في المعنى", means: "المعنى" }, idiom: { says: "التعبير", means: "معناه" }, usage: { word: "الكلمة", rule: "القيد" }, shadh: { form: "الصيغة", says: "حكم الكتاب", rule: "القياس" }, ibdal: { word: "الكلمة", was: "أصلها", how: "التغيير" },
   voice: { sound: "الصوت", of: "صوت ماذا" }, sort: { word: "الشيء", of: "ضرب من", says: "وصفه" }, group: { word: "الاسم", of: "جماعة ماذا", count: "العدد" }, recited: { poet: "الشاعر", when: "المناسبة", opens: "أول الأبيات" }, best: { about: "في ماذا", who: "الشاعر", opens: "أول البيت", judge: "الحكم لمن" },
   teacher: { teachers: "الشيوخ", studied: "ما درسه", pupil: "الدارس" }, laqab: { person: "الاسم", known: "شهرته", why: "السبب" }, office: { post: "المنصب", who: "صاحبه", where: "المكان", year: "السنة" }, journey: { to: "إلى", from: "من", took: "المدة أو الوقت", saw: "ما وصفه به" }, modern: { arabic: "بالعربية", url: "الصفحة", quote: "من الصفحة" },
-  hand: { script: "نوع الخط", lines: "عدد الأسطر", vowels: "التشكيل" }, colophon: { page: "الصورة", words: "نص الخاتمة", scribe: "الناسخ", year: "سنة النسخ", place: "مكان النسخ" }, amiya: { from: "أصلها", root: "الجذر", fusha: "بالفصحى", why: "كيف عُرف" },
+  hand: { script: "نوع الخط", lines: "عدد الأسطر", vowels: "التشكيل", first: "أول سطر", last: "آخر سطر", catchword: "التعقيبة", margin: "كتابة في الهامش", colour: "كلمات بلون آخر" }, colophon: { page: "الصورة", words: "نص الخاتمة", scribe: "الناسخ", year: "سنة النسخ", place: "مكان النسخ" }, amiya: { from: "أصلها", root: "الجذر", fusha: "بالفصحى", why: "كيف صارت كذلك" },
 };
 /** An answer chosen from a list, in words. */
 const SAY = {
   khatt: { script: "نوع خط", letter: "حرف", pen: "قلم", ink: "مداد", paper: "ورق", tool: "أداة", rule: "قاعدة", scribe: "خطاط" }, town: { town: "مدينة", village: "قرية", fortress: "حصن", region: "إقليم", mountain: "جبل", valley: "وادٍ", water: "ماء", river: "نهر", sea: "بحر", island: "جزيرة", desert: "صحراء", road: "طريق", building: "بناء" },
   event: { death: "وفاة", birth: "مولد", battle: "معركة", rule: "ولاية", journey: "رحلة", building: "بناء", weather: "أحوال الجو", prices: "الأسعار", illness: "وباء", learning: "علم" }, letter: { letter: "رسالة", reply: "جواب", speech: "خطبة", sermon: "موعظة", will: "وصية", decree: "عهد", note: "توقيع" },
   creature: { tree: "شجر", plant: "نبات", fruit: "ثمر", bird: "طائر", fish: "سمك", snake: "حية", insect: "حشرة", beast: "دابة" }, gender: { masculine: "مذكر", feminine: "مؤنث", both: "يذكّر ويؤنّث" }, coined: { term: "مصطلح", person: "اسم شخص", place: "اسم مكان", work: "اسم كتاب" },
-  tale: { people: "ناس", kings: "ملوك", animals: "حيوان", jinn: "جن", yes: "نعم", no: "لا" }, hand: { none: "بلا تشكيل", some: "بعضه مشكول", full: "مشكول كله" },
+  tale: { people: "ناس", kings: "ملوك", animals: "حيوان", jinn: "جن", yes: "نعم", no: "لا" }, hand: { none: "بلا تشكيل", some: "بعضه مشكول", full: "مشكول كله", yes: "نعم", no: "لا" },
 };
 /** The sentence a record makes: {field} stands for its words, the rest is said in the page's own voice. «q» is said by someone. */
 const LINE = {

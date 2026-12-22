@@ -1,5 +1,5 @@
 // The proverbs: when each is said and its story, then the old book's own words.
-import { HOST, N, beside, count, crumbs, esc, factsBox, num, pager, pairs, stands, trust, url } from "../kit.js";
+import { HOST, N, beside, count, crumbs, esc, factsBox, num, pager, stands, trust, url } from "../kit.js";
 import { died, first, href } from "../works.js";
 import { errBtn, giveBtn, leftBox, note, oldWords, readCrumbs, readTrail, reading, sourceFact, takeSheet, useBtn } from "../parts.js";
 import { api, often } from "../data.js";

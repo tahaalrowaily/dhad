@@ -22,6 +22,7 @@ People have already typed and checked these, so they come first.
 | Wikisource, Chinese | Classics, histories, poetry | 5,466,310 pages ✓ | Same |
 | Wikisource, Persian, Turkish, Hindi, Bengali, Tamil, Sanskrit | The neighbours' literatures | 35,086, 20,211, 6,047, 39,560, 40,203 and 20,467 pages ✓ | Same |
 | Wikisource, Spanish, Portuguese, Swedish, Dutch, Czech, Armenian, Japanese, Korean, Greek, Latin | Their classics | 12,000 to 90,000 pages each ✓ | Same |
+| Drama Corpora Project (DraCor) | Plays, 1500–1930 | 25 collections in 20 languages; **1,166 plays in 13 languages taken** (`tools/shelf-dracor.ts`) | CC0, or CC BY and CC BY-SA ✓; the collections for non-commercial use only are left out |
 | Text Creation Partnership | Early English books, 1473–1800, typed by hand | about 61,000 texts | CC0 or no restriction |
 | Standard Ebooks | Gutenberg's best, corrected again | about 1,500 ✓ | CC0 |
 | Aozora Bunko | Japanese literature | over 17,700; **1,057 works taken** (`tools/shelf-aozora.ts`) | Free to copy and adapt ✓; taken only where everyone who made the work died by 1955 |

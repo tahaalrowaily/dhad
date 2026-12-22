@@ -65,6 +65,14 @@ test("every kind shows its place in words a reader can judge", () => {
   assert.match(see("harakat", {}, "0:1", ["كَرِيمٌ", "كَرِيمٍ"], R(null, { lines: ["زَيْدٌ كَرِيمٌ"] })).text, /زيد ⟦كريم⟧/);
 });
 
+test("a judge who finds neither record right gives the right one, and the kind's own checker reads it", () => {
+  const text = "وقال الفراء هذه لغة تميم في الكلمة وأما أهل الحجاز فيقولون غير ذلك في كلامهم كله", key = "0-40", t: any = { id: "third/fiqh/x/1", section: "third", of: "fiqh/x/1", of_section: "fiqh", places: [{ key, answers: ["no", "says=x"] }] }, task: any = { id: "fiqh/x/1", section: "fiqh", text, places: [{ n: 1, at: [0, 40], words: text.slice(0, 40) }] };
+  const send = (own: any) => checkThird(t, task, { task: t.id, places: [{ n: 1, pick: "neither", own, why: "ليس في الموضع شيء من هذا" }] }) as any;
+  assert.equal(send({ no: true }).verdict, "ACCEPTED"); assert.deepEqual(send({ no: true }).output.answers, { [key]: ["no"] });
+  assert.match(send({ nonsense: "x" }).reason, /this place's record/);
+  assert.equal((thirdView(t, task, []) as any).own, true); assert.equal((thirdView({ ...t, of_section: "proverb", places: [] }, { text }, []) as any).own, false);
+});
+
 test("two ways of cutting an entry are one question, and its answer says yes or no of every piece", () => {
   const text = "تع تعا وتعة إذا قاء مثل قولهم قاء يقيء", S = (L: [string, string][]) => ({ segments: L.map(([type, t]) => ({ type, text: t })) }), r = (owner: string, family: string, result: any): Reading => ({ owner, family, result, output: {} });
   const w = [r("x", "claude", S([["headword", "تع تعا وتعة"], ["sense", "إذا قاء"], ["example", "مثل قولهم قاء يقيء"]])), r("y", "gpt", S([["headword", "تع"], ["form", "تعا وتعة"], ["sense", "إذا قاء"], ["form", "مثل قولهم قاء يقيء"]]))];

@@ -120,8 +120,8 @@ whole text. Submission:
   { "task": "<task id>", "places": [
       { "n": 1, "pick": "a", "why": "<the reason, 3 to 80 words>" },
       { "n": 2, "pick": "neither", "own": { "t": "<the word>", "role": "…", "case": "…" }, "why": "…" } ] }
-- "pick": one of the letters shown; "neither" when no answer is right (you may give your own in "own", in the form of that
-  kind of work); "both" only in the kinds where the task says it is allowed, for two analyses scholars do hold.
+- "pick": one of the letters shown; "neither" when no answer is right (where the task has "own": true, give yours in "own",
+  in the form of that kind of work; elsewhere tell it in "why"); "both" only in the kinds where the task says it is allowed, for two analyses scholars do hold.
 - One place may already be settled, to see that the reader reads. Decide every place from the text.
 - Do not look up on the site what was answered. dhad check <file>.
 

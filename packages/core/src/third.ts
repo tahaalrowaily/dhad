@@ -13,6 +13,7 @@ import { ROLES } from "./grammar.ts";
 import { METERS, findMeters } from "./meters.ts";
 import { scanHemistich } from "./prosody.ts";
 import { variantSays, variantView, type VariantTask } from "./variants.ts";
+import { RECORD_KINDS, checkRecords, recordPlaces } from "./records.ts";
 
 export const THIRD_CHECKER_VERSION = "third-0.1.0";
 /** The most places in one task: more are asked about in the next one. */
@@ -21,6 +22,8 @@ export const THIRD_MAX = 12;
 export const THIRD_READERS = 4;
 /** Kinds where two answers can both be right. */
 const BOTH = new Set(["irab", "gloss", "lemma", "purpose", "rhetoric", "sense"]);
+/** Kinds where a reader who finds no answer right may give their own, and the program can check it. */
+export const takesOwn = (section: string) => ["irab", "meter", "verse", "scan", "variant", "harakat"].includes(section) || !!RECORD_KINDS[section];
 
 export interface ThirdPayload { id: string; section: "third"; of: string; of_section: string; places: { key: string; answers: string[] }[]; test?: { key: string; right: string; wrong: string; at: number } }
 
@@ -124,7 +127,7 @@ export function thirdView(t: ThirdPayload, task: any, readings: Reading[]) {
   return {
     id: t.id, section: "third" as const, of: t.of, kind: t.of_section,
     places: asked(t).map((p, i) => { const v = shown(t.of_section, task, readings, p.key); return { n: i + 1, at: v.at, text: v.text, ...Object.fromEntries(p.answers.map((a, k) => [LETTER[k], v.says(a)])) }; }),
-    both: BOTH.has(t.of_section), original: t.of_section === "variant" && original.places ? variantView(original as VariantTask) : original,
+    both: BOTH.has(t.of_section), own: takesOwn(t.of_section), original: t.of_section === "variant" && original.places ? variantView(original as VariantTask) : original,
   };
 }
 
@@ -143,7 +146,7 @@ export function checkThird(t: ThirdPayload, task: any, sub: any) {
     if (g.pick === "both") { if (!BOTH.has(t.of_section)) return no(`${at}: here only one answer can be right`); answers[p.key] = p.answers; continue; }
     if (g.pick === "neither") {
       if (g.own === undefined) { neither.push(...(parts ?? [p.key])); continue; }
-      const own = ownAnswer(t.of_section, p, g.own); if (typeof own !== "string") return no(`${at}: ${own.problem}`);
+      const own = ownAnswer(t.of_section, p, g.own, task); if (typeof own !== "string") return no(`${at}: ${own.problem}`);
       answers[p.key] = [own]; continue;
     }
     const k = LETTER.indexOf(String(g.pick ?? "?"));
@@ -153,7 +156,13 @@ export function checkThird(t: ThirdPayload, task: any, sub: any) {
   return { verdict: "ACCEPTED" as const, checker: THIRD_CHECKER_VERSION, output: { answers, why, neither } };
 }
 /** An answer of the reader's own, in the form the places are compared in. */
-function ownAnswer(section: string, p: { answers: string[] }, own: any): string | { problem: string } {
+function ownAnswer(section: string, p: { key: string; answers: string[] }, own: any, task: any): string | { problem: string } {
+  if (RECORD_KINDS[section]) {
+    // One record, read by the kind's own checker as if the passage had this place alone.
+    const place = (task?.places ?? []).find((x: any) => x.at.join("-") === p.key); if (!place) return { problem: 'choose one of the answers, or "neither" without "own"' };
+    const r: any = checkRecords({ ...task, places: [place] }, { task: task.id, records: [{ ...own, n: place.n }] });
+    return r.verdict === "ACCEPTED" ? recordPlaces(section, r.output).get(p.key)! : { problem: '"own" is this place\'s record, { its fields } or { no: true }: ' + r.reason };
+  }
   if (section === "irab") {
     const parts = own?.parts?.length ? own.parts : [own], word = p.answers[0].split("+").map((x) => x.split("=")[0]).join("");
     if (parts.some((x: any) => !ROLES[String(x?.role ?? "")])) return { problem: '"own" gives a role from the list in join.txt: { t, role, case, place } or { parts: [ … ] }' };
@@ -171,7 +180,7 @@ function ownAnswer(section: string, p: { answers: string[] }, own: any): string 
   if (section === "scan") { const w = matchKey(String(own ?? "")); return w || own === "" ? w : { problem: '"own" is the word as the page prints it' }; }
   if (section === "variant") { const w = matchKey(String(own ?? "")); return w && w.split(" ").length <= 6 ? `own:${w}` : { problem: '"own" is the word you hold to be right, one to six Arabic words' }; }
   if (section === "harakat") { const w = sameReading(own); return letters(w) === letters(p.answers[0]) ? w : { problem: '"own" is the same word with other marks' }; }
-  return { problem: 'choose one of the answers, or "neither" without "own"' };
+  return { problem: 'in this kind send one of the answers, or "neither" without "own" and the right answer in "why"' };
 }
 /** Was the planted test answered right? Null when the task had none. */
 export function thirdTest(t: ThirdPayload, output: any): boolean | null {

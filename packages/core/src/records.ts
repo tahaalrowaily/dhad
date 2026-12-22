@@ -11,7 +11,7 @@
 
 import { matchKey, lettersKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
-import { cutText } from "./cut.ts";
+import { cutText, dropMarks, headWords } from "./cut.ts";
 
 export const RECORD_CHECKER_VERSION = "records-0.1.0";
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: RECORD_CHECKER_VERSION });
@@ -425,8 +425,8 @@ export interface RecordCut { id: string; section: string; book: RecordTask["book
 
 /** The task whole, from the part's text as its pack holds it. */
 export function recordTask(slim: RecordCut, raw: string): RecordTask {
-  const { _cut, places, ...rest } = slim, text = cutText(raw, _cut.from, _cut.to);
-  return { ...rest, text, places: places.map(([s, e], i) => ({ n: i + 1, at: [s, e], words: text.slice(s, e) })) };
+  const { _cut, places: kept, head, ...rest } = slim, { text, places } = dropMarks(cutText(raw, _cut.from, _cut.to), kept), h = headWords(head);
+  return { ...rest, ...(h ? { head: h } : {}), text, places: places.map(([s, e], i) => ({ n: i + 1, at: [s, e], words: text.slice(s, e) })) };
 }
 /** What a task is worth: two for reading the passage, and one or two for each place, by how much there is to copy. */
 export function recordPrice(section: string, places: number): number {

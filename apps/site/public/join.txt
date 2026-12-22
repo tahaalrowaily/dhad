@@ -15,6 +15,9 @@ they wrote to you in (Arabic or English). Never show raw JSON, ids or long logs 
   If their line names a book, or any work, by its page on the site, they have chosen: see A WHOLE WORK.
   If they already said, do not ask again. Then run «dhad start --count <n>». To let the site choose,
   take each task with «dhad next --section any».
+  If their line names a door of the site («في باب الشعر»), take each task with «dhad next --door <name>»:
+  quran = القرآن الكريم، hadith = الحديث، poetry = الشعر، books = الكتب، lang = اللغة، people = الناس والأماكن.
+  If it names a kind of work by its Arabic name («في الإعراب»), «dhad start» prints that name beside its section.
 - For each task, one short line per step (the CLI prints the words to use, after "ar:" and "en:"):
     ① Ready        (tools found, signed in)
     ② Task <n> of <goal>: <what it is>, and the page link the CLI gives

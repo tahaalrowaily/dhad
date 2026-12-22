@@ -9,24 +9,36 @@ export interface FiledRow { id: string; section: string; payload: string; price:
 /** What a row made from a file carries as its data_version, so the totals do not count it twice. */
 export const FROM_FILE = "file";
 const dec = new TextDecoder();
-let dir: { at: number; of: any; value: Directory } | null = null;
+const dirs = new Map<string, { at: number; of: any; value: Directory }>();
 /** The directory, kept in the snapshots table (tools/task-files.ts writes it), read again every ten minutes. */
-export async function directory(env: FiledEnv): Promise<Directory> {
+export async function directory(env: FiledEnv, key = "task-files"): Promise<Directory> {
+  let dir = dirs.get(key);
   if (dir && dir.of === env.DB && Date.now() - dir.at < 600e3) return dir.value;
-  const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'task-files'").first();
-  dir = { at: Date.now(), of: env.DB, value: row ? JSON.parse(row.value) : {} };
+  const row = await env.DB.prepare("SELECT value FROM snapshots WHERE key = ?").bind(key).first();
+  dirs.set(key, (dir = { at: Date.now(), of: env.DB, value: row ? JSON.parse(row.value) : {} }));
   return dir.value;
 }
 const blocksOf = async (slice: Slice, f: TaskFile): Promise<Block[]> => JSON.parse(dec.decode(await slice(f.pack, f.at, f.len)));
 const linesOf = async (slice: Slice, f: TaskFile, b: Block): Promise<Filed[]> => dec.decode(await slice(f.pack, b[1], b[2])).split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const row = ({ price, ...t }: Filed): FiledRow => ({ id: t.id, section: t.section, payload: JSON.stringify(t), price, status: "open", created_at: null, untouched: true });
 
+/** A line of a file by its name, from the files that `key` lists. */
+export async function filedLine(env: FiledEnv, slice: Slice, id: string, key?: string): Promise<Filed | null> {
+  const f = holder((await directory(env, key))[id.split("/")[0]] ?? [], (x) => x.first, id);
+  if (!f || id > f.last) return null;
+  const b = holder(await blocksOf(slice, f), (x) => x[0], id);
+  return (b && (await linesOf(slice, f, b)).find((x) => x.id === id)) || null;
+}
 /** A task by its name, when it is in a file. Look in `tasks` first. */
 export async function filedRow(env: FiledEnv, slice: Slice, id: string): Promise<FiledRow | null> {
-  const f = holder((await directory(env))[id.split("/")[0]] ?? [], (x) => x.first, id);
-  if (!f || id > f.last) return null;
-  const b = holder(await blocksOf(slice, f), (x) => x[0], id), t = b && (await linesOf(slice, f, b)).find((x) => x.id === id);
-  return t ? row(t) : null;
+  const t = await filedLine(env, slice, id); return t ? row(t) : null;
+}
+
+/** What the comparison of a book with its other prints says of one part (tools/book-versions.ts), or null when it was not compared. */
+export async function compared(env: FiledEnv, slice: Slice, of: string, part: number) {
+  const id = "compared/" + of.replace(/^citation\//, ""), [head, unit] = await Promise.all([filedLine(env, slice, id, "compared-files"), filedLine(env, slice, `${id}/part${String(part).padStart(3, "0")}`, "compared-files")]);
+  if (!head) return { of, part, sources: [] };
+  const { counts, sources } = head; return { of, part, counts, sources, at: unit ? { s: unit.s, d: unit.d, dn: unit.dn, at: unit.at } : null };
 }
 
 /** A task of the section nobody has taken, at random; `prefix` keeps to the ids that start with it. */

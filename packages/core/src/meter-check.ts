@@ -2,7 +2,7 @@
 
 import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
-import { matchLine, METER_BY_KEY } from "./meters.ts";
+import { matchLine, meterKey, METER_BY_KEY } from "./meters.ts";
 
 export const METER_CHECKER_VERSION = "meter-0.10.0"; // 0.10.0: a ya printed without its dots (فى); a poem that changes its rhyme. // 0.9.1: the silent waw of «أولي» and «أولئك»; «والد» after a waw is not the article; a bare alif after the article may carry its hamza too (الاغاريد → الأغاريد); 0.9.0: «أنا» read short (أَنَ) where nothing else fits; a word-opening alif the edition prints bare may carry its hamza (اسخطت → أسخطت), and an edition's «ألناس» be written with the article's wasl; the munsarih may end in مفعولن (القطع); 0.8.1: a final ya after fatha is the alif maqsura printed with its dots (الثأي); 0.8.0: the nun of tanween before a dropped wasl takes a kasra (عَلِيًّا ٱبْنِي); the silent waw of «عمرو»; الخرم at the opening of الطويل والوافر والهزج والمتقارب والمضارع and نقل حركة الهمزة, only where nothing else fits; 0.7.1: «بن» written without its alif between two names (عَمْرُو بْنُ) reads like «ٱبْن»; 0.7.0: a final ة with a vowel rhymes with ت (الحياةِ); the plural «…ُوا» rhymes on the letter before its و; 0.6.0: مجزوء الكامل المرفّل والمذيّل; a final ة rhymes with ه; 0.2.0: مخلع البسيط, الكامل الأحذّ; 0.3.0: صلة marks ۥ ۦ; 0.4.0: المقصورة; 0.4.1: a hamza on a seat is the rhyme letter ء; 0.4.2: التشعيث (فالاتن) in the last foot of الخفيف and المجتث; 0.4.3: the article after لِ before a sun letter (لِلشَّاكِرِينَ); 0.5.0: the mudawwar line (a word split across the halves) is scanned whole, and a line may follow an approved reading of the edition (data/openiti/readings.json)
 
@@ -160,7 +160,12 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
   const rhymes = new Map<string, number[]>();
   const voiced: number[] = []; // lines ending in a ة with a vowel on it
 
-  if (sub.meter !== undefined && !METER_BY_KEY[sub.meter]) return reject(`unknown meter "${sub.meter}"`);
+  // By its key (khafif) or by its name (الخفيف).
+  if (sub.meter != null) {
+    const key = meterKey(sub.meter);
+    if (!key) return reject(`unknown meter "${sub.meter}": one of ${Object.values(METER_BY_KEY).map((m) => m.ar).join("، ")}`);
+    sub = { ...sub, meter: key };
+  }
 
   for (const line of task.lines) {
     const r = byN.get(line.n);

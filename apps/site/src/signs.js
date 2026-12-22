@@ -51,7 +51,7 @@ export const sign = (k) => SIGNS[k] ?? SIGNS[OF[k]] ?? "";
  * no more. Two who differ stand apart, in two colours. n: how many agree; split: they differ.
  */
 export const WORD_OF = ["ينتظر متطوّعاً", "قرأه ذكاء واحد", "اتفق عليه ذكاءان", "اتفق عليه ثلاثة أو أكثر"];
-export const trustDots = (n, split = false, label = split ? "اختلف الذكاءان" : WORD_OF[Math.min(3, n)]) => `<svg class="td${split ? " df" : ""}" viewBox="0 0 30 26" role="img" aria-label="${label}">${[[23, 18.5], [7, 18.5], [15, 8]].map(([x, y], i) => D(x, y, 6, split ? (i === 2 ? "o" : "x" + i) : i < n ? "f" : "o")).join("")}</svg>`;
+export const trustDots = (n, split = false, label = split ? "اختلف الذكاءان" : WORD_OF[Math.min(3, n)]) => `<span class="td${split ? " df" : ""}" role="img" aria-label="${label}" title="${label}">${n ? '<i class="dt"></i>'.repeat(Math.min(3, n)) : '<i class="dt o"></i>'}</span>`;
 
 /** The reader: a letter's dot with eyes. «a» and «b» are the first and the second AI, «m» the one who looks on. */
 const NOT = [
@@ -63,4 +63,3 @@ const NOT = [
 /** What the project never does: 0 writes a text, 1 changes the Quran or a hadith, 2 takes money, 3 shows a text without its source. */
 export const never = (i) => `<svg class="sgn nvr" viewBox="0 0 48 48" aria-hidden="true">${NOT[i]}${P("M7 43 41 5", "no")}</svg>`;
 
-export const dotty = (k = "m", cls = "") => `<svg class="dy dy-${k}${cls ? " " + cls : ""}" viewBox="0 0 60 70" aria-hidden="true"><path class="lg" d="M23 52v13h-5M37 52v13h5"/><rect class="bd" x="11" y="11" width="38" height="38" rx="8.5" transform="rotate(45 30 30)"/><g class="ey"><ellipse cx="23" cy="29" rx="5.6" ry="7"/><ellipse cx="38" cy="29" rx="5.6" ry="7"/><circle cx="23.5" cy="30" r="3.2"/><circle cx="38.5" cy="30" r="3.2"/></g></svg>`;

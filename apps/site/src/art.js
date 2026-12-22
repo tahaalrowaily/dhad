@@ -10,12 +10,11 @@ export const INKS = [
   ["#f3e4c3", "#1f2a37", "#d9542b", "#1f5c6b", "#eab040"], ["#17323f", "#f7ead0", "#e8a33a", "#d4573a", "#4f8f93"], ["#e9d5c0", "#3a1d1a", "#9d2f2a", "#d98a4e", "#4b5d4a"],
   ["#7c1f26", "#fbeedb", "#f0b659", "#d9694a", "#3e1016"], ["#f6efe2", "#20303b", "#2f6f5e", "#e0a526", "#b5402f"], ["#20453a", "#f5ecd2", "#d9b24c", "#7fa77c", "#e2764c"],
   ["#efc04f", "#3a1c10", "#c5401f", "#7a2a1a", "#f7e3ab"], ["#2b2747", "#f6e9d6", "#e58b5b", "#7f74b8", "#f0c66b"], ["#d6e0d5", "#1c3332", "#33716a", "#e1803f", "#f4ecd7"],
-  ["#c9502e", "#fff3df", "#f4c66a", "#7a2418", "#f0e0bd"], ["#dfe6ea", "#1b2c44", "#2d5d8f", "#e0563a", "#f2bd52"], ["#33241c", "#f3e3c6", "#c98a3c", "#8f3f2a", "#e7d3a4"],
+  ["#bb4724", "#fff3df", "#f4c66a", "#7a2418", "#f0e0bd"], ["#dfe6ea", "#1b2c44", "#2d5d8f", "#e0563a", "#f2bd52"], ["#33241c", "#f3e3c6", "#c98a3c", "#8f3f2a", "#e7d3a4"],
   ["#f0d9d3", "#42202d", "#a33a56", "#e19a5d", "#4a5c7a"], ["#124a5c", "#f4ead2", "#79b7b2", "#f0b64b", "#e2683f"], ["#e6dfae", "#2f3417", "#6f7d2c", "#c4622d", "#34503d"], ["#f7f1e6", "#2a211b", "#2a211b", "#c8442c", "#d8c49a"],
 ];
 const f = (n) => +n.toFixed(1), P = (d, c, x = "") => `<path d="${d}" fill="${c}"${x}/>`, C = (x, y, r, c, o = "") => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}"${o}/>`, R = (x, y, w, h, c) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}"/>`, L = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${f(w)}"/>`;
 /** A wave's edge from side to side at height y, closed at the foot of the picture. */
-const swell = (y, a, n, ph, foot) => { let d = `M0 ${f(y + a * Math.sin(ph))}`; const st = 100 / (n * 4); for (let i = 1; i <= n * 4; i++) d += `L${f(i * st)} ${f(y + a * Math.sin(ph + (i / 4) * Math.PI * 2 / 1))}`; return d + `V${foot}H0Z`; };
 const curve = (y, a, ph, foot) => `M0 ${f(y + a * Math.sin(ph))}Q25 ${f(y + a * Math.sin(ph + 1.6))} 50 ${f(y + a * Math.sin(ph + 2.4))}T100 ${f(y + a * Math.sin(ph + 4))}V${foot}H0Z`;
 
 /** Each picture fills the width from height t to height b: (r, t, b, [a, b, c], ground) → shapes. */

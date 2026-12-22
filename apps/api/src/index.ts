@@ -10,7 +10,7 @@ import {
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
-import { guideFor, lookupForms, passageOf, pickEntries, withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, type SourceIssue } from "../../../packages/core/src/index.ts";
+import { guideFor, lookupForms, passageOf, pickEntries, withReadings, type Reading, sourceIssuesProblem, splitSourceIssues, sacredTask, withPlaces, type SourceIssue } from "../../../packages/core/src/index.ts";
 import { noSpaces, sameQuotes, findNarrators, COLLECTION_CODES, chainCollection, chainEdges, chainMen, type Narrator } from "../../../packages/core/src/index.ts";
 import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../../../packages/core/src/index.ts";
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
@@ -25,9 +25,10 @@ import { parseRef } from "../../../packages/core/src/texts.ts";
 import { shelfTask, checkShelf, shelfNext, mayCompare, mayChoose, chooseAfter, shelfVersions, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
 import { isMade, madeInsert, madeKinds, madeTasks, readWith } from "./made.ts";
+import { saidIn, saidOf } from "./said.ts";
 import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../packages/core/src/records.ts";
 import { FORM_KINDS, checkForm, formBrief, formPoints, proofProblem } from "../../../packages/core/src/forms.ts";
-import { filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
+import { compared, filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
 import { openPage } from "./open-page.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
@@ -586,8 +587,11 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines.push(`Page: ${task.page}. Image: ${task.image}`);
   }
   if (task.section === "wd") {
-    lines[2] = 'This narrator\'s entry in Taqrib al-Tahdhib ("unit.text") has Wikidata people whose Arabic name fits ("candidates", with their dates). Say which one the entry is about: { task, item: "Q…" }, or { task, item: null } when it is none of them. Judge by the whole entry (the name and lineage, kunya, nisba, generation, death year) against each candidate\'s label, description and dates; a namesake of another time or place is not him. The checker holds a pick to the dates: the entry\'s death year and Wikidata\'s may differ by three years at most. Two owners who pick the same agree.';
-    lines.push(`Narrator: ${task.unit?.name}${task.unit?.died_ah != null ? " (died " + task.unit.died_ah + " AH)" : ""}. Candidates: ${task.candidates?.length}.`);
+    // A narrator by his entry, or a name as a book writes it, with the lines around it.
+    const inBook = task.unit?.id?.startsWith("citation/");
+    lines[2] = (inBook ? 'A book names a person ("unit.name", at "at" in "unit.text"), and Wikidata has people whose Arabic name fits ("candidates", with their dates). Say which one the book means there: { task, item: "Q…" }, or { task, item: null } when it is none of them, or the passage does not tell. Judge by the passage (who he is with, what he does or says, the time it speaks of) against each candidate\'s label, description and dates; a namesake of another time or place is not him.'
+      : 'This narrator\'s entry in Taqrib al-Tahdhib ("unit.text") has Wikidata people whose Arabic name fits ("candidates", with their dates). Say which one the entry is about: { task, item: "Q…" }, or { task, item: null } when it is none of them. Judge by the whole entry (the name and lineage, kunya, nisba, generation, death year) against each candidate\'s label, description and dates; a namesake of another time or place is not him. The checker holds a pick to the dates: the entry\'s death year and Wikidata\'s may differ by three years at most.') + ' Two owners who pick the same agree.';
+    lines.push(`${inBook ? "Name" : "Narrator"}: ${task.unit?.name}${task.unit?.died_ah != null ? " (died " + task.unit.died_ah + " AH)" : ""}. Candidates: ${task.candidates?.length}.`);
   }
   if (task.section === "source") {
     lines[2] = `This ${task.what} rests on one source here («${task.ours?.name}»). Search the open libraries for another one: a photographed old print or manuscript is worth most, then a typed text that names its print (editor or press, and year), then any other typed copy. Send { task, found: [{ url, kind: "text" | "scan", page?, edition?: { editor, press, year }, says?, about? }], looked: [{ where, for }] }. Our program opens each address itself and compares it with "lines", word by word, so give the page the words are on. "page" is the photograph's number in an archive.org book; "says" is the words of the page that name the edition, copied. Up to 6 sources. When a real search finds nothing, send found: [] and at least 5 searches in 3 places: that is accepted work too.`;
@@ -611,7 +615,8 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
   }
   if (LINK_KINDS[task.section]) {
     lines[2] = LINK_KINDS[task.section].what + ' Send { task, links: [{ id, yes, quote' + (LINK_KINDS[task.section].reading ? ', reading' : '') + (LINK_KINDS[task.section].fields ? ', field' : '') + ' }] }' + (LINK_KINDS[task.section].fields ? '.' : ', one for every candidate.') + ' Copy, never retype: the program finds each quote in its passage.';
-    lines.push(`Unit: ${task.unit?.title}. Candidates: ${task.candidates?.length}.`);
+    // Some units are named by their file's own name, which tells a reader nothing.
+    lines.push(`${/\d{4}[A-Z]/.test(task.unit?.title ?? "") ? "" : `Unit: ${task.unit?.title}. `}Candidates: ${task.candidates?.length}.`);
   }
   if (task.section === "wit") {
     lines[2] = `Prose books quote lines of this poem; the citation map found them ("passages", each with the line it matched, "ref"). For each passage: { task, passages: [{ id, line, quote, said }] }, one for every passage. "line" is the poem's line the book quotes (or null if the passage does not quote this poem). "quote": copy the verse exactly as the book writes it, word for word from the passage, the whole verse or half the book gives (not more). "said": copy the poet's name as the book gives it just before the verse («وقال النابغة الذبياني:» → "النابغة الذبياني"), or null when the book names no one (قال الشاعر, قال آخر, أنشد). The poet, not whoever recites it (أنشد سيبويه, أنشدنا أبو علي). Do not correct the book and do not judge who is right: the program sorts the differences from the diwan and compares the names.`;
@@ -1148,8 +1153,8 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
       // A chain of a hadith collection: 2, and 1 for each man linked to his Taqrib entry.
       if (chainCollection(task.id)) return { ...v, points: Math.min(price, 2 + v.output.marks.filter((m: any) => m.who).length) };
-      // A summary is paid whole: one sentence may be the right answer.
-      return { ...v, points: Math.min(price, task.section === "gist" ? price : v.output.marks.length) };
+      // A summary is paid whole: one sentence may be the right answer. A text read and found to hold none of his words is work too.
+      return { ...v, points: Math.min(price, task.section === "gist" ? price : v.output.marks.length || (v.output.none ? 1 : 0)) };
     }
     if (task.section === "saj") {
       const v = checkSajSubmission(task, result);
@@ -1231,7 +1236,9 @@ async function dryCheck(req: Request, env: Env) {
   // The translation as this lease showed it, its planted mistake included.
   const plant = row.section === "compare" && body.lease ? await leasePlant(env, String(body.lease)) : null;
   const task = await taskOf(env, row.payload);
-  return json(await runCheck(env, plant ? { ...task, ar: withPlant(task.ar, plant) } : task, row.price, splitSourceIssues(body.result).result, hidden));
+  const sent = withPlaces(task, splitSourceIssues(body.result).result);
+  if ("problem" in sent) return json({ verdict: "REJECTED", reason: sent.problem, checker: "api-" + VERSION, points: 0 });
+  return json(await runCheck(env, plant ? { ...task, ar: withPlant(task.ar, plant) } : task, row.price, sent.sub, hidden));
 }
 
 /** Did an accepted answer leave a line or a quoted verse that no meter fit? */
@@ -1258,8 +1265,8 @@ async function submit(req: Request, env: Env) {
   // Source problems the agent noticed (any section): checked for form, kept apart from the answer, stored if it is accepted.
   const noteProblem = sourceIssuesProblem(body.task, body.result?.source_issues);
   if (noteProblem) return bad(noteProblem);
-  const { result, notes } = splitSourceIssues(body.result);
-  const v = await runCheck(env, task, row.price, result, hidden, who);
+  const { result: sent, notes } = splitSourceIssues(body.result), at = withPlaces(task, sent), result = "problem" in at ? sent : at.sub;
+  const v = "problem" in at ? { verdict: "REJECTED" as const, reason: at.problem, checker: "api-" + VERSION, points: 0 } as Verdict : await runCheck(env, task, row.price, result, hidden, who);
   // A redo of the owner's own item (allowed where its last answer left a line unscannable) earns nothing.
   const redo = !!(await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(body.task, who).first());
   // Need and care, read again now: the checker's points are multiplied by them (docs/PLAN-rewards.md).
@@ -1575,7 +1582,9 @@ async function reportChecker(req: Request, env: Env) {
   if ((open?.n ?? 0) >= 10) return bad("You have 10 open reports already; wait until some are answered.", 429);
   const row = await env.DB.prepare("SELECT payload, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; price: number }>();
   if (!row) return bad("Unknown task.", 404);
-  const v = await runCheck(env, await hydrate(env, row.payload), row.price, body.result, hidden, who);
+  const task = await hydrate(env, row.payload), at = withPlaces(task, body.result);
+  if ("problem" in at) return bad(at.problem);
+  const v = await runCheck(env, task, row.price, at.sub, hidden, who);
   if (v.verdict === "ACCEPTED") return bad(`Today's checker (${v.checker}) accepts this work: send it with dhad submit instead.`, 409);
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
   const r = await env.DB.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, evidence, hidden, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id")
@@ -3313,6 +3322,22 @@ export default {
         return out ? json(out, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown book.", 404);
       }
       // The kinds kept in files, and one kind's works, with how many tasks each has.
+      if (p === "/api/said") {
+        const of = url.searchParams.get("of") ?? "", part = Number(url.searchParams.get("part"));
+        if (!/^[\w.\/-]{3,160}$/.test(of) || !Number.isInteger(part) || part < 1) return bad("Give ?of=<a book's id>&part=<its part's number>.", 400);
+        return edgeCached(`said-in/${encodeURIComponent(of)}/${part}`, 300, () => saidIn(env, of, part));
+      }
+      // A part of a book against the other prints of the same book.
+      if (p === "/api/compared") {
+        const of = url.searchParams.get("of") ?? "", part = Number(url.searchParams.get("part"));
+        if (!/^citation\/[\w.-]{3,150}$/.test(of) || !Number.isInteger(part) || part < 1) return bad("Give ?of=<a book's id>&part=<its part's number>.", 400);
+        return edgeCached(`compared/${encodeURIComponent(of)}/${part}`, 3600, () => compared(env, sliceOf(env), of, part));
+      }
+      if (p === "/api/made" && url.searchParams.has("said")) {
+        const kind = url.searchParams.get("kind") ?? "", n = Number(url.searchParams.get("n") ?? 24), after = (url.searchParams.get("after") ?? "").slice(0, 200);
+        if (!isMade(env as any, kind)) return bad("Unknown kind; /api/made lists them.", 404);
+        return edgeCached(`said/${kind}/${n}/${encodeURIComponent(after)}`, 300, () => saidOf(env, kind, n, after));
+      }
       if (p === "/api/made") { const k = url.searchParams.get("kind"); return edgeCached("made/" + encodeURIComponent(k ?? ""), 600, () => made(env).list(k)); }
       if (p === "/api/targets") return edgeCached("targets2", 600, () => sharedTargets(env));
       if (p === "/api/stats") {

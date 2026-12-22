@@ -433,7 +433,7 @@ test("a word is looked up in the dictionaries by its root", async () => {
   assert.equal(q.entries[0]?.root, "أبد");
 });
 
-test("word engine: forms found in the entry, only new finds score, the root's page builds paradigms", async () => {
+test("word engine: two owners read an entry blind, each form given scores, the root's page builds paradigms", async () => {
   const task = { id: "morph/t.Mukhtar/e00009", section: "morph", price: 12, dictionary: { title: "مختار", author: "الرازي" }, root: "خرج",
     source: { repo: "x", commit: "0", path: "p", license: "l", range: [0, 1] }, text: "خ ر ج خرج من باب دخل وأخرجه غيره واستخرجه واستخراج الشيء", states_bab: ["نصر"] };
   db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [task] }), encoding: "utf8" }).toString());
@@ -449,10 +449,10 @@ test("word engine: forms found in the entry, only new finds score, the root's pa
   assert.equal(sa.verdict, "ACCEPTED", sa.reason);
   assert.equal(sa.points, 3);
   const lb = await (await b("/api/desk/next?section=morph")).json() as any;
-  assert.equal(lb.task.found.length, 2);
+  assert.equal(lb.task.found, undefined); assert.doesNotMatch(JSON.stringify(lb.task) + lb.brief, /others? found|earlier owners/);
   const second = { task: task.id, bab: "نصر", forms: [{ form: "IV", slot: "past", word: "وأخرجه" }, { form: "X", slot: "past", word: "واستخرجه" }] };
   const sb = await (await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "t", result: second }) })).json() as any;
-  assert.equal(sb.points, 1); // only «استخرج» is new
+  assert.equal(sb.points, 3);
   const root = await (await call("/api/morph/" + encodeURIComponent("خرج"))).json() as any;
   assert.equal(root.bab, "نصر");
   assert.deepEqual(root.tables.map((t: any) => t.form), ["IV", "X"]);

@@ -17,10 +17,10 @@ import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
 import { FORM_KINDS, formPlaces, relateForms } from "./forms.ts";
 import { variantPlaces } from "./variants.ts";
 
-/** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation` and `morph`,
- *  whose readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
+/** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation`, whose
+ *  readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
 export const SETTLED = new Set(["meter", "irab", "verse", "scan", "harakat", "lemma", "gloss", "dictionary", "proverb", "evidence", "saj", "gist", "spell", "bio", "rijal", "wd", "author", "titlepage", "scanhead", "takhrij", "lost", "pacross", "wit",
-  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", "variant", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
+  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", "variant", "morph", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
 
 export type State = "one" | "agreed" | "settled" | "both" | "open";
 export interface Reading { owner: string; family: string | null; result: any; output: any }
@@ -87,7 +87,7 @@ export function placesOf(section: string, result: any, output: any): Map<string,
   return m;
 }
 /** «I cannot»: a line its reader could not scan, an author whose years nobody found. */
-const passed = (a: string) => a === "unscannable" || a === "unknown";
+const passed = (a: string) => a === "unscannable" || a === "unknown" || a === "unclear:";
 /** Kinds where a reader finds things: what one found and another passed over is a difference to settle. */
 const finds = (section: string) => SETS.has(section) || MARKED.has(section) || section === "scanhead";
 

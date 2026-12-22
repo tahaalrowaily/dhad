@@ -5,7 +5,7 @@
 
 import { matchKey } from "./normalize.ts";
 
-export const AUTHOR_CHECKER_VERSION = "author-0.1.0";
+export const AUTHOR_CHECKER_VERSION = "author-0.2.0";
 /** The last death year whose works are free in most countries, as the site's rule has it (CHARTER.md). */
 export const FREE_DEATH = 1955;
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: AUTHOR_CHECKER_VERSION });
@@ -34,7 +34,7 @@ export function checkPrintAuthor(task: AuthorTask, sub: any) {
   if (typeof sub.name !== "string" || !/[ء-ي]{3}/.test(sub.name) || sub.name.length > 150) return reject('"name" is the author\'s full name in Arabic letters, or send { task, unknown: true, looked: [pages] }');
   const ce = sub.died_ce == null ? null : Number(sub.died_ce), ah = sub.died_ah == null ? null : Number(sub.died_ah), now = new Date().getUTCFullYear();
   if (ce === null && ah === null) return reject('give the death year: "died_ce" (Gregorian) or "died_ah" (Hijri), as the source has it');
-  if (ce !== null && !(Number.isInteger(ce) && ce >= 500 && ce <= now)) return reject(`"died_ce" ${sub.died_ce} is not a Gregorian year`);
+  if (ce !== null && !(Number.isInteger(ce) && ce >= -900 && ce !== 0 && ce <= now)) return reject(`"died_ce" ${sub.died_ce} is not a Gregorian year (a year before Christ is a number below zero: -322)`);
   if (ah !== null && !(Number.isInteger(ah) && ah >= 1 && ahToCe(ah) <= now)) return reject(`"died_ah" ${sub.died_ah} is not a Hijri year`);
   if (ce !== null && ah !== null && Math.abs(ahToCe(ah) - ce) > 1) return reject(`${ah} AH is about ${ahToCe(ah)} CE, not ${ce}: the two years do not fit`);
   const died = ce ?? ahToCe(ah!);
@@ -44,9 +44,11 @@ export function checkPrintAuthor(task: AuthorTask, sub: any) {
   if (/(^|\.)(google|bing|duckduckgo|yandex)\./.test(host) || /dhadproject\.org$|^dhad\.pages\.dev$/.test(host)) return reject(`${host} is not a source: give the page itself`);
   if (quote.length < 8 || quote.length > 600) return reject('"source.quote" is the sentence of that page that gives his name and death year, copied as it stands (8 to 600 characters)');
   const years = (western(quote).match(/\d{2,4}/g) ?? []).map(Number);
-  if (!years.some((y) => y === ce || y === ah)) return reject(`the quoted words do not hold the year ${ce ?? ah}`);
+  if (!years.some((y) => y === (ce === null ? null : Math.abs(ce)) || y === ah)) return reject(`the quoted words do not hold the year ${ce ?? ah}`);
   const given = nameWords(task.author), said = new Set(nameWords(sub.name));
-  if (given.length && !given.some((w) => said.has(w))) return reject(`«${sub.name}» shares no name with «${task.author}»: he must be the man the print names`);
+  // «أرسطو» is «أرسطوطاليس».
+  const like = (a: string, b: string) => a === b || (Math.min(a.length, b.length) > 3 && (a.startsWith(b) || b.startsWith(a)));
+  if (given.length && !given.some((w) => [...said].some((x) => like(w, x)))) return reject(`«${sub.name}» shares no name with «${task.author}»: he must be the man the print names`);
   if (/[ء-ي]/.test(quote) && said.size && !nameWords(quote).some((w) => said.has(w))) return reject("the quoted words do not name him: quote the sentence with his name and the year");
   return { verdict: "ACCEPTED" as const, checker: AUTHOR_CHECKER_VERSION, output: { unit: task.id, author: task.author, name: sub.name.trim(), died_ce: died, ...(ah !== null ? { died_ah: ah } : {}), free: died <= FREE_DEATH, source: { url: String(src.url), quote } } };
 }

@@ -38,6 +38,7 @@ export function checkScanSubmission(task: ScanTask, sub: ScanSubmission) {
   if (verses.length > 60 || notes.length > 40 || prose.length > 40) return no("more lines than a page holds");
   for (const [i, v] of verses.entries()) {
     const at = `verse ${i + 1}`;
+    if (v.ajuz === "" || v.ajuz === null) delete v.ajuz; // half a verse stands alone in "sadr"
     for (const h of [v.sadr, v.ajuz].filter((x) => x !== undefined) as string[]) {
       if (arabicShare(h) < 0.9) return no(`${at}: type the Arabic as printed (no transliteration)`);
       const n = wordCount(matchKey(h));

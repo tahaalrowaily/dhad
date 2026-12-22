@@ -8,13 +8,14 @@
 // explains it, quoting the explaining words. The checker proves the word is in the line, it carries the
 // root, the entry is that root's, and the quoted words are the entry's and name the root.
 
+import { tellFaults } from "./faults.ts";
 import { matchKey, stripMarks } from "./normalize.ts";
 import { words } from "./baseline.ts";
 import { carriesRoot } from "./dictionary.ts";
 import { statedBabs } from "./morph.ts";
 
-export const SAJ_CHECKER_VERSION = "saj-0.1.0";
-export const GLOSS_CHECKER_VERSION = "gloss-0.1.1";
+export const SAJ_CHECKER_VERSION = "saj-0.2.0";
+export const GLOSS_CHECKER_VERSION = "gloss-0.2.0";
 
 const reject = (checker: string) => (reason: string) => ({ verdict: "REJECTED" as const, reason, checker });
 
@@ -34,25 +35,33 @@ export function checkSajSubmission(task: SajTask, sub: SajSubmission) {
   if (!Array.isArray(sub.runs)) return no("Send { task, runs: [{ clauses: [...] }] }.");
   if (sub.runs.length > 120) return no("At most 120 runs in one part.");
   let last = 0;
-  const out: { clauses: [number, number][]; letter: string }[] = [];
-  for (const [ri, run] of sub.runs.entries()) {
+  const out: { clauses: [number, number][]; letter: string }[] = [], faults: string[] = [];
+  // The runs in the order of the book, whatever order they were sent in.
+  const runs = [...sub.runs].sort((a, b) => (a?.clauses?.[0]?.start ?? 0) - (b?.clauses?.[0]?.start ?? 0));
+  for (const [ri, run] of runs.entries()) {
     const at = `run ${ri + 1}`, cs = run?.clauses ?? [];
-    if (cs.length < 2 || cs.length > 20) return no(`${at}: a run has 2 to 20 clauses`);
-    let letter = "";
+    if (cs.length < 2 || cs.length > 20) { faults.push(`${at}: a run has 2 to 20 clauses`); continue; }
+    let letter = "", why = "";
+    const ends: string[] = [];
     for (const [ci, c] of cs.entries()) {
       if (!(Number.isInteger(c.start) && Number.isInteger(c.end) && c.start >= last && c.end > c.start && c.end <= task.text.length))
-        return no(`${at}, clause ${ci + 1}: its place is outside the part, or overlaps what comes before (runs and clauses go in order)`);
+        { why = `${at}, clause ${ci + 1}: its place is outside the part, or overlaps what comes before (the clauses of a run go in order)`; break; }
       const gap = words(task.text.slice(last, c.start)).length;
-      if (ci > 0 && gap > 3) return no(`${at}, clause ${ci + 1}: it does not follow the clause before (${gap} words between)`);
+      if (ci > 0 && gap > 3) { why = `${at}, clause ${ci + 1}: it does not follow the clause before (${gap} words between)`; break; }
       const ws = words(task.text.slice(c.start, c.end));
-      if (ws.length < 2 || ws.length > 30) return no(`${at}, clause ${ci + 1}: a clause has 2 to 30 words`);
+      if (ws.length < 2 || ws.length > 30) { why = `${at}, clause ${ci + 1}: a clause has 2 to 30 words`; break; }
       const l = pauseLetter(task.text.slice(c.start, c.end).slice(ws[ws.length - 1].start, ws[ws.length - 1].end));
       if (ci === 0) letter = l;
-      else if (l !== letter) return no(`${at}, clause ${ci + 1}: it ends on «${l}», the run on «${letter}»`);
+      else if (l !== letter) { why = `${at}, clause ${ci + 1}: it ends on «${l}», the run on «${letter}»`; break; }
+      ends.push(matchKey(ws[ws.length - 1].key));
       last = c.end;
     }
+    // The very same word twice is no rhyme («له … له»).
+    if (!why && new Set(ends).size === 1) why = `${at}: its clauses end on one and the same word «${ends[0]}»; a rhyme needs two words`;
+    if (why) { faults.push(why); continue; }
     out.push({ clauses: cs.map((c) => [c.start, c.end]), letter });
   }
+  if (faults.length) return no(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: SAJ_CHECKER_VERSION, output: { runs: out } };
 }
 
@@ -66,25 +75,26 @@ export function checkGlossSubmission(task: GlossTask, sub: GlossSubmission, entr
   if (sub?.task !== task.id) return no(`submission is for task ${sub?.task}, not ${task.id}`);
   if (!Array.isArray(sub.glosses) || !sub.glosses.length) return no("Send { task, glosses: [{ n, half, i, root, entry, explain }] } with at least one gloss.");
   if (sub.glosses.length > 40) return no("At most 40 glosses in one poem.");
-  const seen = new Set<string>(), out: any[] = [];
+  const seen = new Set<string>(), out: any[] = [], faults: string[] = [];
   for (const [k, g] of sub.glosses.entries()) {
     const at = `gloss ${k + 1}`;
     const line = task.lines.find((l) => l.n === g.n);
     const half = line && (g.half === "sadr" || g.half === "ajuz") ? line[g.half].split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)) : null; // a pause sign is not a word
-    if (!half || !Number.isInteger(g.i) || !half[g.i]) return no(`${at}: there is no word ${g.i} in line ${g.n} ${g.half} (words count from 0)`);
+    if (!half || !Number.isInteger(g.i) || !half[g.i]) { faults.push(`${at}: there is no word ${g.i} in line ${g.n} ${g.half} (words count from 0)`); continue; }
     const word = half[g.i], key = `${g.n}:${g.half}:${g.i}`;
-    if (seen.has(key)) return no(`${at}: «${word}» is glossed twice`);
+    if (seen.has(key)) { faults.push(`${at}: «${word}» is glossed twice`); continue; }
     seen.add(key);
-    if (!g.root || !carriesRoot(word, g.root)) return no(`${at}: «${word}» does not carry the root «${g.root}»`);
+    if (!g.root || !carriesRoot(word, g.root)) { faults.push(`${at}: «${word}» does not carry the root «${g.root}»`); continue; }
     const e = entries.get(g.entry);
-    if (!e) return no(`${at}: unknown dictionary entry ${g.entry}`);
-    if (matchKey(e.root).replace(/ /g, "") !== matchKey(g.root).replace(/ /g, "")) return no(`${at}: ${g.entry} is the entry for «${e.root}», not «${g.root}»`);
+    if (!e) { faults.push(`${at}: unknown dictionary entry ${g.entry}`); continue; }
+    if (matchKey(e.root).replace(/ /g, "") !== matchKey(g.root).replace(/ /g, "")) { faults.push(`${at}: ${g.entry} is the entry for «${e.root}», not «${g.root}»`); continue; }
     const ex = matchKey(g.explain ?? ""), n = ex.split(" ").filter(Boolean).length;
-    if (n < 2 || n > 40) return no(`${at}: quote 2 to 40 words of the entry that explain the word`);
-    if (!(" " + matchKey(e.text) + " ").includes(" " + ex + " ")) return no(`${at}: these words are not in the entry as written: «${g.explain}»`);
-    if (!ex.split(" ").some((w) => carriesRoot(w, g.root))) return no(`${at}: the quoted words should name the word or its root`);
+    if (n < 2 || n > 40) { faults.push(`${at}: quote 2 to 40 words of the entry that explain the word`); continue; }
+    if (!(" " + matchKey(e.text) + " ").includes(" " + ex + " ")) { faults.push(`${at}: these words are not in the entry as written: «${g.explain}»`); continue; }
+    if (!ex.split(" ").some((w) => carriesRoot(w, g.root))) { faults.push(`${at}: the quoted words should name the word or its root`); continue; }
     out.push({ key, word, root: g.root, entry: g.entry });
   }
+  if (faults.length) return no(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: GLOSS_CHECKER_VERSION, output: { glosses: out } };
 }
 

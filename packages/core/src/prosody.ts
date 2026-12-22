@@ -204,7 +204,7 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
       // صلة: a small waw or small ya after a pronoun ha (هُۥ هِۦ) marks it sung long.
       else if (c.marks.includes("ۥ") || c.marks.includes("ۦ")) push("0", "l");
     } else if (c.marks.includes(SUKUN)) {
-      if (shadda) err(c, "shadda needs a vowel");
+      if (shadda) { if (i !== cs.length - 1) err(c, "shadda needs a vowel"); } // a half that stops on a doubled letter («عَدّْ»): one still letter
       else {
         // A word opening on a still letter has lost its wasl in writing: «بن» between two names
         // (عَمْرُو بْنُ مَرْثَدِ), read like «ٱبْن», so a long vowel before it is shortened.
@@ -212,7 +212,7 @@ export function scanHemistich(text: string, opts: ScanOptions = {}): ScanResult 
         push("0", "c");
       }
     } else if (shadda) {
-      err(c, "shadda needs a vowel");
+      if (i !== cs.length - 1) err(c, "shadda needs a vowel");
     } else if (i === cs.length - 1) {
       push("0", "c"); // the last letter of a hemistich may be left unmarked: it is still
     } else {

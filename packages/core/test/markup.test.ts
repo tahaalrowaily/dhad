@@ -28,7 +28,9 @@ test("marked sections: a chain of narrators and the structure of a book part", (
   assert.match((checkMarkup("isnad", it, { task: it.id, marks: [{ label: "chain", ...chain }] }) as any).reason, /narrators/);
   const st = markupFrom("structure", { id: "citation/b/part001", section: "citation", text, found: [] });
   assert.equal(checkMarkup("structure", st, { task: st.id, marks: [{ label: "verse", ...sp(text, "قفا نبك ... من ذكرى حبيب ومنزل") }] }).verdict, "ACCEPTED");
-  assert.match((checkMarkup("structure", st, { task: st.id, marks: [{ label: "verse", ...sp(text, "حدثنا أبو حاتم") }] }) as any).reason, /two halves/);
+  assert.match((checkMarkup("structure", st, { task: st.id, marks: [{ label: "verse", ...sp(text, "حدثنا أبو حاتم") }] }) as any).reason, /no sign between its halves/);
+  assert.equal(checkMarkup("structure", st, { task: st.id, marks: [], none: true }).verdict, "ACCEPTED");
+  assert.equal(checkMarkup("structure", st, { task: st.id, marks: [] }).verdict, "REJECTED");
 });
 
 test("a marked span of a poem falls on the words of its halves, also across a line break", () => {

@@ -129,6 +129,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
     case "author":
       return output?.unknown ? ["unknown"] : [`died:${output?.died_ce}`, `free:${output?.free ? "yes" : "no"}`];
     case "titlepage": // the page's words, field for field, letters folded
+      if (output?.absent) return ["absent"];
       return (output?.links ?? []).map((l: any) => `${l.field}:${String(l.quote?.text ?? "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim()}`);
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul":
       return (output?.links ?? []).map((l: any) => `${l.id}:${l.yes ? "yes" : "no"}:${l.field ?? ""}:${l.reading ?? ""}:${l.quote?.start ?? ""}-${l.quote?.end ?? ""}`);
@@ -331,7 +332,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "source": { const f = output?.found ?? [], s = f.filter((x: any) => x.worth === "scan").length, p = f.filter((x: any) => x.worth === "print").length, c = f.length - s - p; return f.length ? "وجد " + [s ? counted(s, "طبعة مصوّرة", "طبعتين مصوّرتين", "طبعات مصوّرة", "طبعة مصوّرة") : "", p ? counted(p, "نصاً يسمّي طبعته", "نصين يسمّيان طبعتهما", "نصوص تسمّي طبعاتها", "نصاً يسمّي طبعته") : "", c ? counted(c, "نسخة مكتوبة", "نسختين مكتوبتين", "نسخ مكتوبة", "نسخة مكتوبة") : ""].filter(Boolean).join(" و") : `بحث في ${counted(new Set((output?.looked ?? []).map((l: any) => l.where)).size, "موضع واحد", "موضعين", "مواضع", "موضعاً")} ولم يجد مصدراً آخر`; }
     case "wd": return output?.item ? `ربطه بمدخل ${output.label ?? output.item} في ويكي بيانات` : "قال إنه ليس أحداً ممن وجدهم البرنامج";
     case "author": return output?.unknown ? "بحث عن المؤلف ولم يجد سنة وفاته" : `وجد أن ${output?.name ?? "المؤلف"} توفي سنة ${arNum(output?.died_ce)}، مع المصدر`;
-    case "titlepage": return `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
+    case "titlepage": return output?.absent ? "قال إن أول صور الكتاب ليس فيها صفحة عنوان" : `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
     case "wit": { const ps = (output?.passages ?? []).filter((p: any) => p.line != null), other = ps.filter((p: any) => p.poet === "other").length; return `نقل ${counted(ps.length, "شاهداً واحداً", "شاهدين", "شواهد", "شاهداً")} بلفظ كتبها${other ? "، وفي بعضها نسبة إلى غير شاعره" : ""}`; }
     case "pacross": { const ms = output?.matches ?? [], n = ms.filter((m: any) => m.same).length; return n ? `وجده في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")} من كتب الأمثال الأخرى${ms.some((m: any) => m.story) ? "، ونقل القصة بنصها" : ""}` : "قال إن ما اقترحه البرنامج أمثال أخرى"; }
@@ -340,8 +341,8 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
     case "scanhead": return output?.none ? "قال إن الصفحة بلا عنوان" : `علّم ${counted(output?.heads?.length ?? 0, "عنواناً واحداً", "عنوانين", "عناوين", "عنواناً")} ومكانها`;
     case "rijal": return output?.same === false ? "قال إن ترجمة التهذيب لرجل آخر" : `ربط ${counted(output?.links?.length ?? 0, "اسماً واحداً", "اسمين", "أسماء", "اسماً")} من شيوخه وتلاميذه بتراجمهم`;
-    case "gist": return `اختار من كلام المؤلف ${counted(output?.marks?.length ?? 0, "جملة واحدة", "جملتين", "جمل", "جملة")}`;
-    case "structure": case "isnad": case "names": case "rhetoric": case "said": return output?.none ? "قال إن النص ليس فيه من كلام النبي ﷺ" : `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
+    case "gist": return output?.none ? "قال إن هذا الموضع ليس فيه كلام للمؤلف يُلخَّص" : `اختار من كلام المؤلف ${counted(output?.marks?.length ?? 0, "جملة واحدة", "جملتين", "جمل", "جملة")}`;
+    case "structure": case "isnad": case "names": case "rhetoric": case "said": return output?.none ? ({ names: "قال إن النص لا يُذكر فيه اسم", isnad: "قال إن النص ليس فيه إسناد", structure: "قال إن النص ليس فيه عنوان ولا تقسيم", rhetoric: "قال إن النص ليس فيه تشبيه ولا غيره من فنون البلاغة" } as Record<string, string>)[section] ?? "قال إن النص ليس فيه من كلام النبي ﷺ" : `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
     case "saj": { const rs = output?.runs ?? [], cl = rs.reduce((n: number, r: any) => n + r.clauses.length, 0); return `علّم ${counted(rs.length, "فقرة مسجوعة واحدة", "فقرتين مسجوعتين", "فقرات مسجوعة", "فقرة مسجوعة")} فيها ${counted(cl, "سجعة واحدة", "سجعتان", "سجعات", "سجعة")}`; }
     case "gloss": return `شرح ${counted(output?.glosses?.length ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")} من المعاجم`;
     case "irab": return `أعرب ${counted(output?.tokens ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")}`;

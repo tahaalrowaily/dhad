@@ -30,8 +30,9 @@ test("headwords must carry the root; verses must match the line they name; a sen
   assert.match(checkEntrySubmission(task, { task: task.id, segments: wrongHead }, refs).reason!, /does not carry the root/);
   const wrongRef = good.map((s, i) => (i === 5 ? seg("verse", s.text, "poem/zz#1") : s));
   assert.match(checkEntrySubmission(task, { task: task.id, segments: wrongRef }, refs).reason!, /unknown reference/);
-  const noSense = good.map((s) => (s.type === "sense" ? seg("text", s.text) : s));
-  assert.match(checkEntrySubmission(task, { task: task.id, segments: noSense }, refs).reason!, /at least one sense/);
+  const noSense = good.map((s) => (s.type === "sense" || s.type === "form" ? seg("text", s.text) : s));
+  assert.match(checkEntrySubmission(task, { task: task.id, segments: noSense }, refs).reason!, /sense/);
+  assert.equal(checkEntrySubmission(task, { task: task.id, segments: good.map((s) => (s.type === "sense" ? seg("text", s.text) : s)) }, refs).verdict, "ACCEPTED"); // an entry that only tells a form
   const badType = good.map((s, i) => (i === 0 ? seg("title", s.text) : s));
   assert.match(checkEntrySubmission(task, { task: task.id, segments: badType }, refs).reason!, /type must be/);
 });

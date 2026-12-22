@@ -11,13 +11,14 @@
 // must rebuild the entry exactly; a Quran piece must match its verse; "who first said it" must follow
 // «أول من قال».
 
+import { tellFaults } from "./faults.ts";
 import { matchKey, lettersKey, wordCount } from "./normalize.ts";
 
 // 0.2.0: the generation also from «من كبار/صغار/رءوس الطبقة …», a Companion (صحابي، له صحبة) the first, a man of both
 // eras (مخضرم) the second; the death year also where words stand between «مات» and «سنة» («مات في رجب سنة…»,
 // «مات بحمص سنة…»), but not a year he died near («بعد سنة»، «قبل سنة»، «نحو سنة»، «وقيل سنة»).
-export const BIO_CHECKER_VERSION = "bio-0.2.0";
-export const PROVERB_CHECKER_VERSION = "proverb-0.1.0";
+export const BIO_CHECKER_VERSION = "bio-0.3.0";
+export const PROVERB_CHECKER_VERSION = "proverb-0.2.0";
 const reject = (checker: string) => (reason: string) => ({ verdict: "REJECTED" as const, reason, checker });
 
 // ---------- Taqrib al-Tahdhib ----------
@@ -53,6 +54,8 @@ function tabaqaOf(k: string): number | null {
   const m = /(?:من|راس|اول|اواخر) (?:(?:الطبقه|كبار|صغار|اوساط|اواسط|رءوس|رووس|رؤوس) )*(الحاديه عشره|الثانيه عشره|الاولي|الثانيه|الثالثه|الرابعه|الخامسه|السادسه|السابعه|الثامنه|التاسعه|العاشره)/.exec(k);
   if (m) return ORDINAL[m[1]];
   if (/له صحبه|صحابي|صحابيه|لها صحبه/.test(k) && !/(مختلف|اختلف) في صحبته|لا تصح صحبته|ليست له صحبه/.test(k)) return 1;
+  // A mother of the believers is a Companion, though the entry does not say the word («جويرية بنت الحارث … أم المؤمنين»).
+  if (/^(?:(?!مولي|مولاه|اخت|بنت اخ|عن )\S+ ){2,16}ام المومنين( |$)/.test(k.replace(/ؤ/g, "و"))) return 1;
   if (/مخضرم/.test(k)) return 2;
   return null;
 }
@@ -111,25 +114,29 @@ export function checkProverbSubmission(task: ProverbTask, sub: ProverbSubmission
   if (bad) return no(`unknown type «${bad?.type}»: one of ${PROVERB_TYPES.join(", ")}`);
   if (lettersKey(segs.map((x) => x.text).join(" ")) !== lettersKey(task.text)) return no("the pieces do not rebuild the entry exactly: keep every word, in order, and add none");
   if (segs[0].type !== "proverb" || lettersKey(segs[0].text) !== lettersKey(task.proverb)) return no("the first piece is the proverb itself");
-  if (/(^| )يضرب( |$)/.test(matchKey(task.text)) && !segs.some((x) => x.type === "meaning" && / ?يضرب /.test(" " + matchKey(x.text) + " "))) return no("the entry says when the proverb is used («يضرب…»): mark that as a meaning piece");
-  const out: string[] = [];
+  // «يضرب» in the proverb's own words says nothing of when it is used.
+  if (/(^| )يضرب( |$)/.test(matchKey(segs.slice(1).map((x) => x.text).join(" "))) && !segs.some((x) => x.type === "meaning" && / ?يضرب /.test(" " + matchKey(x.text) + " "))) return no("the entry says when the proverb is used («يضرب…»): mark that as a meaning piece");
+  const out: string[] = [], faults: string[] = [];
   let before = "";
   for (const [i, x] of segs.entries()) {
     const at = `piece ${i + 1}`;
     if (x.type === "quran") {
-      if (!x.ref || !refs.has(x.ref)) return no(`${at}: a Quran piece names its verse (ref "quran/<sura>:<aya>")`);
-      if (!(" " + matchKey(refs.get(x.ref)!) + " ").includes(" " + matchKey(x.text).replace(/^[(﴿ ]+|[)﴾ ]+$/g, "") + " ")) return no(`${at}: the words do not match ${x.ref}`);
+      if (!x.ref || !refs.has(x.ref)) { faults.push(`${at}: a Quran piece names its verse (ref "quran/<sura>:<aya>")`); continue; }
+      if (!(" " + matchKey(refs.get(x.ref)!) + " ").includes(" " + matchKey(x.text).replace(/^[(﴿ ]+|[)﴾ ]+$/g, "") + " ")) { faults.push(`${at}: the words do not match ${x.ref}`); continue; }
     }
     if (x.type === "verse" && x.ref) {
-      if (!refs.has(x.ref)) return no(`${at}: unknown line ${x.ref}`);
-      if (!matchKey(refs.get(x.ref)!).includes(matchKey(x.text).split(" ").slice(0, 3).join(" "))) return no(`${at}: the words do not match ${x.ref}`);
+      if (!refs.has(x.ref)) { faults.push(`${at}: unknown line ${x.ref}`); continue; }
+      if (!matchKey(refs.get(x.ref)!).includes(matchKey(x.text).split(" ").slice(0, 3).join(" "))) { faults.push(`${at}: the words do not match ${x.ref}`); continue; }
     }
     if (x.type === "said_by") {
-      if (wordCount(matchKey(x.text)) > 8) return no(`${at}: who first said it is a name, at most 8 words`);
-      if (!/اول من قال(ه|ها)?\s*$/.test(matchKey(before).slice(-30)) && !/اول من قال/.test(matchKey(before).slice(-40))) return no(`${at}: «who first said it» follows the words «أول من قال»`);
+      if (wordCount(matchKey(x.text)) > 8) { faults.push(`${at}: who first said it is a name, at most 8 words`); continue; }
+      // «أول من قال ذلك فلان», «المثل لفلان», «هذا من قول أكثم بن صيفي», «قاله فلان».
+      const said = matchKey(before);
+      if (!/اول من (قال|نطق|تكلم)/.test(said.slice(-60)) && !/(المثل|المثل ل|من (قول|كلام|امثال|حكم)|(قائل|قال|تمثل)(ه|ها|به)?)\s*$/.test(said)) { faults.push(`${at}: «who first said it» stands after words that say so («أول من قال ذلك», «المثل لـ», «هذا من قول», «قاله»); end the piece before it there`); continue; }
     }
     out.push(`${i}:${x.type}:${wordCount(matchKey(x.text))}${x.ref ? ":" + x.ref : ""}`);
     before = x.text;
   }
+  if (faults.length) return no(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: PROVERB_CHECKER_VERSION, output: { shape: out.join(","), said_by: segs.filter((x) => x.type === "said_by").map((x) => matchKey(x.text)), pieces: segs.length } };
 }

@@ -9,10 +9,11 @@
 // كتب أخرى), nihaya (من كتب غريب الحديث), sharh (الربط بالشروح), books (الإعراب في كتب الإعراب), nuzul (سبب النزول); more
 // join by adding a rule.
 
+import { tellFaults } from "./faults.ts";
 import { matchKey } from "./normalize.ts";
 import { findQuote } from "./across.ts";
 
-export const LINK_CHECKER_VERSION = "links-0.2.0";
+export const LINK_CHECKER_VERSION = "links-0.3.0";
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: LINK_CHECKER_VERSION });
 const keyWords = (s: string) => matchKey(s).split(" ").filter(Boolean);
 
@@ -77,7 +78,7 @@ export const LINK_KINDS: Record<string, LinkRule> = {
     what: "This narrator is an entry of Ibn Hajar's Taqrib (\"unit.text\"). Each candidate is an entry of al-Kashif (al-Dhahabi) or Tahdhib al-Kamal (al-Mizzi) whose name begins as his. Say yes when it is the same man (his name, teachers, generation and the codes of the books that have him agree), and copy the entry's own words that name him and, where it gives them, his death year and what it says of him (3 to 80 words). Say no when it is another man of the same name. Copy the book; never judge a narrator yourself.",
   },
   nihaya: {
-    min: 3, max: 80, place: { outside: true, within: 700 }, price: 2,
+    min: 2, max: 80, place: { outside: true, within: 700 }, price: 2,
     what: "Each candidate is a passage of a book of hadith gharib (al-Nihaya of Ibn al-Athir, or Abu Ubayd's Gharib al-Hadith) that quotes words like this narration's text (\"at\", where given). Say yes when what it quotes is this narration, and copy the book's explanation of its word, word for word (3 to 80 words), not the quoted words themselves. Say no when it quotes another narration.",
   },
   sharh: {
@@ -124,56 +125,60 @@ export function checkLinks(task: LinkTask, sub: LinkSubmission) {
   if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
   if (!Array.isArray(sub.links)) return reject("Send { task, links: [{ id, yes, quote? }] }, one for each candidate.");
   const byId = new Map(task.candidates.map((c) => [c.id, c]));
-  const seen = new Set<string>(), out: any[] = [];
+  const seen = new Set<string>(), out: any[] = [], faults: string[] = [];
   for (const a of sub.links) {
     const c = byId.get(String(a?.id));
-    if (!c) return reject(`«${a?.id}» is not one of this task's candidates`);
+    if (!c) { faults.push(`«${a?.id}» is not one of this task's candidates`); continue; }
     const tag = rule.fields ? `${c.id}/${a.field}` : c.id;
-    if (seen.has(tag)) return reject(`${tag} is answered twice`);
+    if (seen.has(tag)) { faults.push(`${tag} is answered twice`); continue; }
     seen.add(tag); seen.add(c.id);
-    if (typeof a.yes !== "boolean") return reject(`${c.id}: say "yes": true or false`);
-    if (!a.yes) { if (rule.fields) return reject(`${c.id}: leave out a field the text does not give, instead of "yes": false`); out.push({ id: c.id, yes: false }); continue; }
-    if (rule.fields && !rule.fields.includes(String(a.field))) return reject(`${c.id}: "field" must be one of ${rule.fields.join(", ")}`);
+    if (typeof a.yes !== "boolean") { faults.push(`${c.id}: say "yes": true or false`); continue; }
+    if (!a.yes) { if (rule.fields) { seen.delete(tag); continue; } out.push({ id: c.id, yes: false }); continue; }
+    if (rule.fields && !rule.fields.includes(String(a.field))) { faults.push(`${c.id}: "field" must be one of ${rule.fields.join(", ")}`); continue; }
     const quote = String(a.quote ?? "");
     const n = keyWords(quote).length;
-    if (n < rule.min || n > rule.max) return reject(`${c.id}: "quote" must be ${rule.min} to ${rule.max} words, copied from the passage (it has ${n})`);
+    if (n < rule.min || n > rule.max) { faults.push(`${c.id}: "quote" must be ${rule.min} to ${rule.max} words, copied from the passage (it has ${n})`); continue; }
     const q = findQuote(c.text, quote, c.at?.[0]);
-    if (!q) return reject(`${c.id}: "quote" is not word for word in the passage; copy it from the passage`);
+    if (!q) { faults.push(`${c.id}: "quote" is not word for word in the passage; copy it from the passage`); continue; }
     if (rule.place && c.at) {
       const [s, e] = c.at;
-      if ("on" in rule.place && (q.end <= s || q.start >= e)) return reject(`${c.id}: the quote must be the text the program found there (around «${c.text.slice(s, e).slice(0, 40)}»)`);
+      if ("on" in rule.place && (q.end <= s || q.start >= e)) { faults.push(`${c.id}: the quote must be the text the program found there (around «${c.text.slice(s, e).slice(0, 40)}»)`); continue; }
       if ("outside" in rule.place) {
-        if (q.start < e && q.end > s) return reject(`${c.id}: copy the book's own words around «${c.text.slice(s, e).slice(0, 40)}», not those words themselves`);
-        if (q.end < s - rule.place.within || q.start > e + rule.place.within) return reject(`${c.id}: the words you copy must stand by «${c.text.slice(s, e).slice(0, 40)}» (within ${rule.place.within} characters)`);
+        // The place found may hold the commentary between two pieces of the text it explains: what is refused is the
+        // text's own words, not the words that stand among them.
+        const own = new Set(keyWords(task.unit.text ?? c.text.slice(s, e))), said = keyWords(quote);
+        if (q.start < e && q.end > s && said.filter((w) => own.has(w)).length * 3 >= said.length * 2) { faults.push(`${c.id}: copy the book's own words around «${c.text.slice(s, e).slice(0, 40)}», not those words themselves`); continue; }
+        if (q.end < s - rule.place.within || q.start > e + rule.place.within) { faults.push(`${c.id}: the words you copy must stand by «${c.text.slice(s, e).slice(0, 40)}» (within ${rule.place.within} characters)`); continue; }
       }
-      if ("before" in rule.place && (q.end > s || s - q.end > rule.place.before)) return reject(`${c.id}: the naming words must stand just before the shared words (within ${rule.place.before} characters)`);
+      if ("before" in rule.place && (q.end > s || s - q.end > rule.place.before)) { faults.push(`${c.id}: the naming words must stand just before the shared words (within ${rule.place.before} characters)`); continue; }
     }
     if (rule.root && task.unit.root) {
       // The weak letters and hamza come and go in a root's words (وعد → عِدة، قول → قال): the others must stand.
       const all = matchKey(task.unit.root).replace(/ /g, "").split(""), strong = all.filter((ch) => !/[اويء]/.test(ch));
       const r = strong.length >= 2 ? strong : all;
       const has = keyWords(quote).some((w) => { let i = 0; for (const ch of w) if (ch === r[i]) i++; return i >= r.length; });
-      if (!has) return reject(`${c.id}: the quote must hold a word of the root «${task.unit.root}»`);
+      if (!has) { faults.push(`${c.id}: the quote must hold a word of the root «${task.unit.root}»`); continue; }
     }
     if (rule.like && task.unit.text) {
       // The copy is this unit: most of its words, about its length.
       const mine = keyWords(task.unit.text), theirs = new Set(keyWords(quote));
       const share = mine.filter((w) => theirs.has(w)).length / Math.max(1, mine.length);
-      if (share < rule.like) return reject(`${c.id}: the quote has ${Math.round(share * 100)}% of the unit's words; it must be the unit itself (at least ${Math.round(rule.like * 100)}%)`);
-      if (n > mine.length * 1.6 + 5) return reject(`${c.id}: the quote runs on past the unit (${n} words for ${mine.length}); copy the unit only`);
+      if (share < rule.like) { faults.push(`${c.id}: the quote has ${Math.round(share * 100)}% of the unit's words; it must be the unit itself (at least ${Math.round(rule.like * 100)}%)`); continue; }
+      if (n > mine.length * 1.6 + 5) { faults.push(`${c.id}: the quote runs on past the unit (${n} words for ${mine.length}); copy the unit only`); continue; }
     }
     let reading: string | undefined;
     if (rule.reading) {
       const rs = c.readings ?? {};
       reading = String(a.reading ?? "");
-      if (!(reading in rs)) return reject(`${c.id}: "reading" must be one of ${Object.keys(rs).join(", ")}`);
-      if (!agrees(quote, rs, reading)) return reject(`${c.id}: the quote does not hold reading ${reading}'s words («${rs[reading]}»)`);
-      for (const [k, w] of Object.entries(rs)) if (k !== reading && holds(quote, w) && !holds(w, rs[reading]) && !holds(rs[reading], w)) return reject(`${c.id}: the quote holds reading ${k}'s words, not ${reading}'s`);
+      if (!(reading in rs)) { faults.push(`${c.id}: "reading" must be one of ${Object.keys(rs).join(", ")}`); continue; }
+      if (!agrees(quote, rs, reading)) { faults.push(`${c.id}: the quote does not hold reading ${reading}'s words («${rs[reading]}»)`); continue; }
+      for (const [k, w] of Object.entries(rs)) if (k !== reading && holds(quote, w) && !holds(w, rs[reading]) && !holds(rs[reading], w)) { faults.push(`${c.id}: the quote holds reading ${k}'s words, not ${reading}'s`); continue; }
     }
     // A name before shared words: the words it names come too, for showing (at most 400 characters).
     const found = rule.place && "before" in rule.place && c.at ? c.text.slice(c.at[0], Math.min(c.at[1], c.at[0] + 400)) : undefined;
     out.push({ id: c.id, yes: true, quote: { start: q.start, end: q.end, text: c.text.slice(q.start, q.end) }, source: c.source, ...(found ? { found } : {}), ...(c.year != null ? { year: c.year } : {}), ...(reading ? { reading, ...(c.labels?.[reading] ? { label: c.labels[reading] } : {}) } : {}), ...(rule.fields ? { field: a.field } : {}) });
   }
+  if (faults.length) return reject(tellFaults(faults));
   const missing = [...byId.keys()].filter((id) => !seen.has(id));
   if (rule.fields && !out.length) return reject("give at least one field the text holds");
   if (missing.length && !rule.fields) return reject(`answer every candidate; missing: ${missing.join(", ")}`);

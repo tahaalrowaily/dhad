@@ -4,8 +4,9 @@
 
 import { matchKey, wordCount, editDistance } from "./normalize.ts";
 import { COMMON_HALVES } from "./common-halves.ts";
+import { tellFaults } from "./faults.ts";
 
-export const CITATION_CHECKER_VERSION = "citation-0.4.0";
+export const CITATION_CHECKER_VERSION = "citation-0.5.0";
 export const MIN_WORDS = 4;
 
 export interface CitationClaim {
@@ -79,6 +80,20 @@ export function poemSpanOk(spanKey: string, verse: string, near = false): boolea
   return !held.every(weak) || containsWords(spanKey, wholeKey);
 }
 
+/**
+ * A quotation that runs over several verses of one sura («وَالَّذِينَ يَرْمُونَ … إِلَّا الَّذِينَ تَابُوا», 24:4–5): its refs are those verses in
+ * order, and together they hold it. The key of the verses joined, when the span needs all of them; else null.
+ */
+function overVerses(refs: string[], texts: Map<string, string>, spanKey: string): string | null {
+  const at = refs.map((r) => /^(?:quran\/)?(\d+):(\d+)$/.exec(r));
+  if (refs.length < 2 || at.some((m) => !m)) return null;
+  const L = refs.map((r, i) => ({ r, s: +at[i]![1], a: +at[i]![2] })).sort((x, y) => x.a - y.a);
+  if (L.some((x, i) => x.s !== L[0].s || (i && x.a !== L[i - 1].a + 1) || !texts.has(x.r))) return null;
+  const keys = L.map((x) => matchKey(texts.get(x.r)!)), all = keys.join(" ");
+  const near = (k: string) => containsWords(k, spanKey) || (wordCount(spanKey) >= MIN_WORDS && bestWindow(k, spanKey) <= Math.floor(spanKey.replace(/ /g, "").length / 10));
+  return near(all) && !near(keys.slice(1).join(" ")) && !near(keys.slice(0, -1).join(" ")) ? all : null;
+}
+
 export function checkClaim(book: string, claim: CitationClaim, refs: Map<string, string>): ClaimVerdict {
   const no = (reason: string): ClaimVerdict => ({ ok: false, reason, claim });
   if (!(claim.start >= 0 && claim.end > claim.start && claim.end <= book.length)) return no("offsets are outside the book");
@@ -87,6 +102,8 @@ export function checkClaim(book: string, claim: CitationClaim, refs: Map<string,
   if (!spanKey) return no("the span holds no Arabic text");
 
   let label: "exact" | "near" = "exact";
+  const run = overVerses(claim.refs, refs, spanKey);
+  if (run) return { ok: true, label: containsWords(run, spanKey) ? "exact" : "near", claim };
   for (const ref of claim.refs) {
     const text = refs.get(ref);
     if (text === undefined) return no(`unknown reference ${ref}`);
@@ -99,7 +116,7 @@ export function checkClaim(book: string, claim: CitationClaim, refs: Map<string,
     if (exact) continue;
     const allowed = Math.floor(spanKey.replace(/ /g, "").length / 10);
     if (allowed > 0 && bestWindow(refKey, spanKey) <= allowed) { label = "near"; continue; }
-    return no(`the span does not match ${ref}`);
+    return no(`the span does not match ${ref}${/^(quran\/)?\d+:\d+$/.test(ref) ? "; a quotation that runs into the next verse names each verse it runs over, in order" : ""}`);
   }
 
   // A span matching other references too must list them all.
@@ -124,16 +141,17 @@ export function checkCitationSubmission(taskId: string, book: string, sub: Citat
   for (let i = 1; i < sorted.length; i++) {
     if (sorted[i].start < sorted[i - 1].end) return no(`claims overlap at offset ${sorted[i].start}`);
   }
-  const output: (CitationClaim & { label: "exact" | "near"; novelty: Novelty })[] = [];
+  const output: (CitationClaim & { label: "exact" | "near"; novelty: Novelty })[] = [], faults: string[] = [];
   for (const c of sorted) {
     const same = known.find((k) => k.start === c.start && k.end === c.end);
     const cut = known.find((k) => k.start < c.end && c.start < k.end && !(c.start <= k.start && k.end <= c.end));
-    if (!same && cut) return no(`claim at ${c.start}: it cuts into the quotation already found at ${cut.start}-${cut.end}; cover it whole or leave it`);
+    if (!same && cut) { faults.push(`claim at ${c.start}: it cuts into the quotation already found at ${cut.start}-${cut.end}; cover it whole or leave it`); continue; }
     const r = checkClaim(book, c, refs);
-    if (!r.ok) return no(`claim at ${c.start}: ${r.reason}`);
+    if (!r.ok) { faults.push(`claim at ${c.start}: ${r.reason}`); continue; }
     const novelty: Novelty = same ? "known" : known.some((k) => c.start <= k.start && k.end <= c.end) ? "extends" : "new";
     output.push({ start: c.start, end: c.end, kind: c.kind, refs: [...c.refs].sort(), label: r.label!, novelty });
   }
+  if (faults.length) return no(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: CITATION_CHECKER_VERSION, output };
 }
 

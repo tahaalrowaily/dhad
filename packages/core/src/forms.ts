@@ -10,7 +10,7 @@ import { matchKey } from "./normalize.ts";
 import { morphFold } from "./morph.ts";
 import { placeKey, type Opened } from "./source.ts";
 
-export const FORM_CHECKER_VERSION = "forms-0.1.0";
+export const FORM_CHECKER_VERSION = "forms-0.2.0";
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: FORM_CHECKER_VERSION });
 
 /**
@@ -70,7 +70,7 @@ export const FORM_KINDS: Record<string, FormRule> = {
     price: 5,
     fields: {
       page: { t: "int", min: 1, max: 12, ...need, say: "which photograph has them, counted from 1", ar: "الصورة" },
-      words: { t: "words", min: 3, max: 90, ...need, say: "the closing words from «تم» or «وكان الفراغ» on, typed as they are written; a verse of the Quran or a hadith among them is left out with …", ar: "نص الخاتمة" },
+      words: { t: "words", min: 1, max: 90, ...need, say: "the closing words from «تم», «نجز», «وكان الفراغ» or the first word that says the book is done («تم» alone counts), typed as they are written; a verse of the Quran or a hadith among them is left out with …", ar: "نص الخاتمة" },
       scribe: { t: "words", min: 1, max: 16, say: "the copyist's name, if he gives it", ar: "الناسخ" },
       year: { t: "int", min: 100, max: 1400, say: "the Hijri year of the copying, if given", ar: "سنة النسخ" },
       place: { t: "words", min: 1, max: 6, say: "the town or the school where he copied it, if given", ar: "مكان النسخ" },
@@ -124,7 +124,8 @@ export function checkForm(task: FormTask, sub: any, isRoot: (root: string) => bo
         const s = tidy(x), n = count(s);
         if (typeof x !== "string" || !arabic(s.replace(spec.t === "free" ? /[A-Za-zÀ-ɏ]+/g : /$^/, ""))) return reject(`"${k}" is written in Arabic letters: ${spec.say}`);
         if (n < min || n > max) return reject(`"${k}" is ${min} to ${max} words (it has ${n}): ${spec.say}`);
-        if (out.some((y) => same(y, s))) return reject(`"${k}" has «${s}» twice`);
+        // «قِسْم» and «قَسَم» are two answers: their vowels tell them apart.
+        if (out.some((y) => same(y, s) && !(/[\u064B-\u0652]/.test(y) && /[\u064B-\u0652]/.test(s) && y !== s))) return reject(`"${k}" has «${s}» twice`);
         out.push(s);
       }
       f[k] = spec.t === "set" ? out : out[0];
@@ -141,7 +142,11 @@ export async function proofProblem(section: string, output: any, open: (url: str
   const host = new URL(f[p.url]).hostname; if (NO_PROOF.test(host)) return `${host} proves no use of a term: bring a page that people wrote and answer for (a university, a ministry, a journal, a newspaper, a dictionary)`;
   const quote = ` ${matchKey(f[p.quote])} `, words = f[p.has] as string[], stem = (s: string) => matchKey(s).split(" ").map((w) => w.replace(/^(?:و|ف)?(?:بال|كال|لل|ال)?(?=...)/, "")).join(" ");
   if (!words.some((w) => stem(quote).includes(stem(w)))) return `"${p.quote}" does not hold the term itself`;
-  const page = await open(f[p.url]); if (!page.ok || !page.text) return `the page could not be read: ${page.why ?? "it holds no text"}. Bring another`;
+  const page = await open(f[p.url]);
+  // A thesis or a journal's article is mostly a PDF, which the program cannot read: it is taken, and marked so. The second
+  // reader, who searches alone, is what bears it out.
+  if (page.file) { output.unread = true; return null; }
+  if (!page.ok || !page.text) return `the page could not be read: ${page.why ?? "it holds no text"}. Bring another`;
   return ` ${matchKey(page.text)} `.includes(quote) ? null : `the words of "${p.quote}" are not on that page: copy them as they stand there`;
 }
 const bare = (s: string) => matchKey(s).split(" ").map((w) => w.replace(/^ال(?=..)/, "")).join("");

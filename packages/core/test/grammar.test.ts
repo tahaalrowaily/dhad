@@ -58,7 +58,7 @@ const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
 test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
   const v = checkIrab(alf, alfGood());
   assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
-  assert.equal((v as any).checker, "irab-0.6.0");
+  assert.equal((v as any).checker, "irab-0.7.0");
   const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
   assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
   assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);

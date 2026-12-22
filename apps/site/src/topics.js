@@ -9,7 +9,7 @@ export const FIELD = {
   lahn: { right: "الصواب", wrong: "الخطأ", why: "السبب" }, dialect: { people: "أصحاب اللغة", word: "الكلمة", says: "ما قاله الكتاب" }, loan: { word: "الكلمة", from: "اللسان", origin: "أصلها", sense: "المعنى" },
   dabt: { word: "الكلمة", says: "وصف الضبط", vowelled: "مضبوطة" }, plural: { word: "المفرد", plurals: "الجمع" }, derive: { word: "الكلمة", from: "مشتقة من", why: "الصلة بينهما" }, naming: { name: "الاسم", why: "سبب التسمية" },
   farq: { one: "الأول", two: "الثاني", differ: "الفرق" }, term: { term: "المصطلح", means: "الحدّ", field: "عند من" }, nahw: { who: "صاحب القول", holds: "القول", about: "المسألة" }, khatt: { thing: "الشيء", kind: "النوع", says: "ما قاله الكتاب" },
-  qiraa: { word: "موضع القراءة", readers: "القارئ", how: "وجه القراءة", verse: "الآية" }, waqf: { at: "موضع الوقف", kind: "نوعه", why: "السبب" }, tajwid: { letters: "الحروف", rule: "الباب", says: "القاعدة" },
+  qiraa: { word: "موضع القراءة", readers: "القارئ", how: "وجه القراءة", verse: "الآية" }, waqf: { at: "موضع الوقف", kind: "نوعه", by: "القائل", why: "السبب" }, tajwid: { letters: "الحروف", rule: "الباب", says: "القاعدة" },
   person: { name: "الاسم", known: "المعروف بـ", was: "صفته", from: "بلده", born: "المولد", died: "الوفاة" }, town: { name: "الموضع", kind: "نوعه", where: "مكانه", says: "ضبط الاسم" }, distance: { from: "من", to: "إلى", length: "المسافة" },
   nasab: { parent: "الوالد", children: "الأولاد", mother: "أمهم" }, event: { what: "الحدث", kind: "نوعه", who: "صاحبه", where: "المكان", year: "السنة" }, works: { author: "المؤلف", titles: "كتبه" }, kutub: { title: "الكتاب", author: "المؤلف", died: "وفاة المؤلف", begins: "أوله", about: "موضوعه" },
   letter: { kind: "النوع", from: "صاحبها", to: "إلى", opens: "أولها", ends: "آخرها", occasion: "المناسبة" }, saying: { who: "القائل", says: "القول" }, drug: { drug: "الدواء", nature: "طبعه", uses: "منافعه" }, creature: { name: "الاسم", kind: "نوعه", looks: "وصفه" },
@@ -38,12 +38,14 @@ const LINE = {
   synonym: "{word} مثل {same}", usage: "{word}", shadh: "{form}", ibdal: "{word} أصلها {was}", voice: "{sound} صوت {of}", sort: "{word} ضرب من {of}", group: "{word} جماعة {of}", recited: "q{opens}", best: "q{opens}", teacher: "{teachers}", laqab: "{known}", office: "{post}", journey: "إلى {to}", modern: "{term} بالعربية {arabic}", idiom: "q{says}",
   nahw: "q{holds}", saying: "q{says}", fiqh: "q{holds}", tafsir: "q{says}", letter: "q{opens}", riddle: "q{opens}", tale: "q{opens}", mathal: "q{proverb}", maxim: "q{maxim}", colophon: "q{words}",
 };
+/** The line where the book leaves its last field out. */
+const LINE_WITHOUT = { tajwid: ["letters", "{rule}"], voice: ["of", "{sound}"], sariqa: ["earlier", "{later}"] };
 /** A value of a record in words. */
 export const saidWord = (kind, v, k = "") => (Array.isArray(v) ? v.join("، ") : typeof v === "number" ? num(v) + (/^(born|died|year)$/.test(k) ? "\u00a0هـ" : "") : SAY[kind]?.[v] ?? (v === "other" ? "" : String(v ?? "")));
 /** A record as a page shows it: { quote, L: [[words, is it the book's own]], rest: [[label, words, field]] }. about: what a form is about. */
 export function reads(kind, f, about = {}) {
   // Where both copies are sound there is no «not that one».
-  const line = kind === "variant" && f.both ? "{right} كلاهما صحيح هنا" : kind === "variant" && !f.other ? "{right}" : LINE[kind], quote = line[0] === "q", used = new Set(), all = { ...about, ...f };
+  const line = kind === "variant" && f.both ? "{right} كلاهما صحيح هنا" : kind === "variant" && !f.other ? "{right}" : LINE_WITHOUT[kind] && f[LINE_WITHOUT[kind][0]] == null ? LINE_WITHOUT[kind][1] : LINE[kind], quote = line[0] === "q", used = new Set(), all = { ...about, ...f };
   const L = (quote ? line.slice(1) : line).split(/(\{\w+\})/).filter((x) => x.trim()).map((x) => { const k = /^\{(\w+)\}$/.exec(x)?.[1]; if (!k) return [x.trim(), false]; used.add(k); return [saidWord(kind, all[k], k), true]; });
   return { quote, L, rest: Object.entries(FIELD[kind]).filter(([k]) => !used.has(k) && f[k] !== undefined && f[k] !== null && saidWord(kind, f[k], k)).map(([k, t]) => [t, saidWord(kind, f[k], k), k]) };
 }

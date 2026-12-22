@@ -24,6 +24,7 @@ export const GUIDES: Record<string, Guide> = {
       "Where two forms of a word both fit the meter and the sense, take the one the dictionaries give first.",
       "The rhyme letter keeps one vowel through the whole poem (المجرى): when one line's ending differs, read that line again. At the rhyme write the vowel alone, not tanween (عَلَاءَ, not عَلَاءً).",
       "Write what is sung: هُۥ and هِۦ where the pronoun's ه is long («رَهْطَهُۥ حَوْلِي»), عَنْهُمُ and لَكُمُ where the م is moved, ٱ where a hamza is not said («فَٱعْتَدَلَا»).",
+      "A word cut between the halves keeps its letters where the print cut it («يُجَ» / «رَّعُ»). A long vowel the print leaves out is shown by ۥ or ۦ after its letter.",
     ],
     judge: [
       "\"unscannable\" is the last resort. Before it, try the poets' licences: a diptote with tanween (صرف ما لا ينصرف), the hamza of أل or ابن cut or dropped, a vowel of the middle letter made quiet (فَخْذ for فَخِذ), هُوَ and هِيَ with a quiet ه after و and ف, the pronoun's ه made long or short, a passive or another verb form with the same letters, another reading of an undotted or doubled letter. Scan at least three readings with dhad scan.",
@@ -55,6 +56,7 @@ export const GUIDES: Record<string, Guide> = {
       "Look where old prints are: archive.org, the HathiTrust and Google Books records, Gallica, the libraries of Berlin, Munich, Halle (MENAdoc), Leiden and Cairo, Qatar Digital Library; and for typed texts Arabic Wikisource, al-Maktaba al-Shamela, and the sites of poetry.",
       "A print of another editor, or from another manuscript, is worth more than a second copy of ours. If a page says it was typed from the very print we hold, say so in \"looked\" and go on searching.",
       "Two sources that differ from ours are more useful than five that repeat it.",
+,
     ],
     last: "open each address once more: is it the page with the words, and does it open without signing in?",
   },
@@ -74,6 +76,8 @@ export const GUIDES: Record<string, Guide> = {
       "A particle has its role and nothing else: no case, no sign, no \"of\". Pause signs and ۞ are not words: leave them out. The تْ of the feminine stays inside its verb («قَالَتْ» one part). A vowel put there only to meet the next word («قُلِ ٱللَّهُ») is not the sign: the sign is سكون.",
       "\"of\" also for these: حال has the verb it happens with, مستثنى has إلا, خبر إن has إنّ. مفعول مطلق whose verb is not said («سُبْحَانَ ٱللَّهِ») has none.",
       "Sentence before word: a predicate that is a sentence or a phrase has no word of its own; do not give its first word the role خبر.",
+      "The ف that answers a condition («إن تزرنا فأهلًا») is حرف رابط; إذا of surprise («فإذا الأسد») is حرف مفاجأة; «يا» with nobody called («يا ليت») is حرف تنبيه. كاد، عسى، أوشك are فعل مقاربة with \"root\", not فعل ناقص.",
+      "The alif a rhyme lengthens a fatha into («نَوْفَلَا») changes nothing: the sign is فتحة. Before the ya of the speaker («غَنَمِي») the sign is مقدرة. «تَكُ» is جزم by سكون.",
     ],
     judge: [
       "Where the grammarians allow two (نعت or بدل, حال or تمييز), take what the meaning of this line asks for, and the simpler when both serve it.",
@@ -97,6 +101,9 @@ export const GUIDES: Record<string, Guide> = {
       "contrast (مقابلة): two or more things answered in order by their opposites: mark the whole of it, and do not mark its words again as antithesis.",
       "Go line by line, and ask of every line the six questions in this order: simile? metaphor? metonymy? antithesis? contrast? wordplay? Mark every clear one, not the best few. Name the lines where you found nothing in \"none\": [3, 7]: a line without a mark that is not there is refused.",
       "An image carried through a line is one metaphor for each borrowed word that stands alone («دجا ظلامي», «وكوكبي داج»), not one for the whole line.",
+      "«لباس السِّلم», «شمس وجهه»: the likeness joined to the thing likened (التشبيه البليغ) is simile. A thing given a limb or an act of the living («يد الدهر», «حاصد الموت», «ضحك الروض») is metaphor.",
+      "Whole written words are copied, with the و or ب written on to them. A figure that stands twice in the poem is marked where it first stands.",
+      "wordplay needs two meanings: two words of one root with different meanings («العينُ» the eye and «العينُ» the spring, «ذهب» gone and «ذهب» gold) count.",
     ],
     judge: [
       "Everyday words that were once figures and are so no more («مرّ الوقت», «وجه الأرض») are not marked. Mark what a teacher of البلاغة would stop the class at.",
@@ -114,6 +121,10 @@ export const GUIDES: Record<string, Guide> = {
       "Copy whole written words: a و، ب or ل written on to the name stays with it.",
       "Each name once, where it first comes; the same man by another name (his kunya) is a mark of his own.",
       "A famous person, beloved (ليلى، هند) or prophet used as a likeness is still person.",
+      "The same name written another way («مكة» and «بمكة» aside: «سعد» and «سعد بن أبي وقاص») is a mark of its own, once for each way it is written.",
+      "A religious community and a people are group (اليهود، المعتزلة، الترك), a river, a mountain, a mosque with a name are place, «غزوة تبوك» and «وقعة الجمل» are day with the word before the name.",
+      "A name used only as an example of grammar («ضرب زيدٌ عمرًا») is no name. A name inside a book's title is part of the title.",
+      "A text that names nobody and nothing: \"marks\": [], \"none\": true.",
     ],
     judge: ["A word that may be a name or a common word (سعاد, ربيع, سلمى / صالح) is a name when the sentence needs a person or a place there."],
     last: "Go through the text once more word by word for the places: they are missed most.",
@@ -123,7 +134,7 @@ export const GUIDES: Record<string, Guide> = {
     same: [
       "Ask: if the poet had to say in one word why he said this poem, what is it? That label alone is the usual answer. Add a second only when a third or more of the lines serve it, a third only when the poem falls into three clear parts.",
       "A love opening (نسيب) of a few lines before praise is not غزل. A closing line of wisdom is not حكمة.",
-      "مدح praises a living other; فخر praises the poet or his people; رثاء praises the dead. هجاء wounds an enemy; عتاب blames someone he still wants; اعتذار asks to be forgiven; شكوى complains of time, illness or people and asks nothing. حنين longs for a home or days gone; غزل for a person. زهد turns away from the world; وعظ speaks to a listener and tells him what to do; حكمة states what is true of life. وصف is for a poem whose subject is the thing described. A poem in praise of the Prophet is مدح.",
+      "مدح praises a living other; فخر praises the poet or his people; رثاء praises the dead. هجاء wounds an enemy; عتاب blames someone he still wants; اعتذار asks to be forgiven; شكوى complains of time, illness or people and asks nothing. حنين longs for a home or days gone; غزل for a person. زهد turns away from the world; وعظ speaks to a listener and tells him what to do; تعليم teaches a science in verse; قصص tells a story; حكمة states what is true of life. وصف is for a poem whose subject is the thing described. A poem in praise of the Prophet is مدح.",
       "A piece of two to four lines has one label.",
     ],
     judge: ["When two fit equally, take the one the last lines serve: that is what the poem was going to."],
@@ -151,6 +162,7 @@ export const GUIDES: Record<string, Guide> = {
       "authority: who says it with his verb («قال الأصمعي :», «وفي التهذيب :», «عن أبي حنيفة», «قيل :»), always a piece of its own, before or after what he says.",
       "form: plural, pattern, vowelling, gender, verb forms («والجمع آباد», «بالضم», «مثال السكر»). example: words used to show the meaning. A verse is one piece with both its halves.",
       "و، ف، أي، ومنه go at the head of the piece they open. Brackets, colons, commas and full stops are not compared: leave them with the piece beside them. text is only for words that are none of these types.",
+      "A headword has six words at most; what follows is form or sense. Where one entry runs on into another root (the «مقلوبه» of al-Muhkam), those words are text. «جمع ظلة» alone is form.",
     ],
     judge: ["If a piece can be read two ways, ask what a reader would look it up for: the meaning is sense, what proves it is example, verse, quran or hadith."],
     last: "Count the senses: would a reader who sees only the sense pieces know every meaning the entry gives?",
@@ -164,6 +176,7 @@ export const GUIDES: Record<string, Guide> = {
       "said_by: only the name after «أول من قاله» or «المثل لـ»; the words before the name are authority.",
       "A verse is one piece with both its halves; two verses that follow one another are two pieces.",
       "و and ف stay at the head of the piece they open.",
+      "«هذا من قول أكثم بن صيفي», «قاله فلان»: the words before the name are authority and the name is said_by. «المثل لعبيد»: authority «المثل», said_by «لعبيد».",
     ],
     judge: ["text is for what is none of these: if you have used it for more than a few words, look again."],
     last: "Would a reader who opened only meaning and story understand the proverb?",
@@ -172,12 +185,16 @@ export const GUIDES: Record<string, Guide> = {
     hard: [
       "The root is the root of the word's origin: the weak letter comes back (قال → قول, باع → بيع, دعا → دعو, رمى → رمي, قضاء → قضي, ماء → موه, اتّقى → وقي, اتّخذ → أخذ), the hamza is a letter, a doubled letter is written twice (شدّ → شدد), and added letters go (استخرج → خرج, انكسر → كسر, مكتوب → كتب).",
       "function is only the fixed list: prepositions, conjunctions, pronouns, demonstratives, relatives, question words, إنّ and its sisters, لم، لن، قد، يا. كان and ليس are verbs. كلّ، بعض، غير، قبل، بعد، عند، تحت، فوق are nouns.",
+      "هذان، هذين، هاتان, عندما، بينما، كلما، ربما, سوى، مع، بلا، ماذا are function too, and any of these with a pronoun («معه»، «لديه»). When a word may be either (عند، غير، كل، بعض), send noun with its root.",
     ],
     same: [
       "Judge the word in its line, not alone: «ذهب» is a verb or gold; «علي» is a name or على with ي.",
       "name: a proper name only (a person, a place, a tribe, الله). A nisba or a title is a noun with its root.",
       "A masdar, a participle, an adjective are nouns. An imperative is a verb.",
       "كنا، كنت، ليس، لست are verbs (كون, ليس). ذو، ذا، ذات meaning «owner of» are nouns of the root ذو. Whether the last weak letter of a root is و or ي is not compared: write the one the dictionary heads its entry with.",
+      "A word cut between the two halves of a line («أع» and «ق») is tagged on both pieces with the whole word's kind and root and \"part\": true.",
+      "A star, a horse, a sword and a book by its own name are name; «القرآن», «الدنيا», «الجنة» are nouns.",
+      "A word the print has spoiled so that no root fits: \"kind\": \"unclear\", \"why\": what is wrong. One in twenty at most.",
     ],
     judge: ["When the dictionaries give two roots, take the one whose meaning fits the line."],
     last: "Look again at every word whose root has و، ي or ء: that is where the mistakes are.",
@@ -190,13 +207,22 @@ export const GUIDES: Record<string, Guide> = {
     same: [
       "The chain runs from its first word of transmission to the last man before the text, or to «رسول الله ﷺ». After «ح» a new chain begins.",
       "A short name («سفيان», «حماد», «هشام») is settled by the man before and the man after: look at whom he heard from and who heard from him in the entries, and at the generations.",
+      "In a book of prose or poetry a chain may carry a story, a verse or a letter («أنشدنا»، «أخبرني»، «كتب إليّ»، «حدثني فلان أن …»); one man is enough for a chain when the author heard it from him. Links to the Taqrib are for men of hadith; leave \"who\" out for the rest.",
+      "A part with no chain: \"marks\": [], \"none\": true.",
     ],
-    judge: ["The program's hint is right more often than not for long names, and wrong most for single names: check those first."],
+    judge: [
+      "The program's hint is right more often than not for long names, and wrong most for single names: check those first.",
+      "A list of a man's teachers («روى عن فلان وفلان») is no chain.",
+    ],
     last: "Go down the chain: can each man have met the next? Their generations must be neighbours or the same.",
   },
   structure: {
     hard: ["verse only for real verse: two halves that scan and, where there are more, one rhyme. heading only for words that name what follows, at most 15."],
-    same: ["A heading is marked without its number or brackets, with باب / فصل / ذكر when they open it. Each verse is a mark of its own, both halves, without «قال الشاعر»."],
+    same: [
+      "A heading is marked without its number or brackets, with باب / فصل / ذكر when they open it. Each verse is a mark of its own, both halves, without «قال الشاعر».",
+      "The name at the head of an entry in a book of lives or words is a heading when the print sets it apart, not when the entry runs on from it. A half line alone is no verse here. A verse printed as one line of prose is a verse: give its second half in \"ajuz\".",
+      "A part that has none of these: \"marks\": [], \"none\": true.",
+    ],
     judge: ["A sentence that begins a subject but is part of the running text is not a heading."],
     last: "Read the headings alone: do they look like a table of contents?",
   },
@@ -208,13 +234,19 @@ export const GUIDES: Record<string, Guide> = {
   },
   rijal: {
     hard: ["Link only names you are sure of; the rest stay unlinked. Never judge a narrator.", "If the Tahdhib entry is another man than the narrator, say so (same: false) and link nothing."],
-    same: ["A short name (زيد بن أسلم) is the man the chains of this generation mean by it; where two men share it, the one of a fitting generation who is known to have met the narrator, or none."],
+    same: [
+      "A short name (زيد بن أسلم) is the man the chains of this generation mean by it; where two men share it, the one of a fitting generation who is known to have met the narrator, or none.",
+      "«أبيه»، «ابنه»، «جده» before a name is no part of it: link the man. \"n\" counts in the list of this task as given, from 0. Al-Mizzi writes longer names than the Taqrib: search with the first two names, or with the kunya alone.",
+    ],
     judge: ["A link is right when the Taqrib entry is the man al-Mizzi means: his name, his generation and his town fit."],
     last: "Read each link again: would al-Mizzi have meant this man?",
   },
   gist: {
     hard: ["The author's own sentences, copied exactly: never a word of yours. One to three, each whole, 8 to 60 words."],
-    same: ["Take the sentence that states the subject, the rule or the story's point, not an example, a chain of narrators, a verse or a quotation from another book. Where the part treats one subject, one sentence may be enough."],
+    same: [
+      "Take the sentence that states the subject, the rule or the story's point, not an example, a chain of narrators, a verse or a quotation from another book. Where the part treats one subject, one sentence may be enough.",
+      "A part with no sentence of the author's that tells its subject (a list, a chain and its text, verses alone, contents): \"marks\": [], \"none\": true.",
+    ],
     judge: ["A sentence is right for the summary when a reader who sees only it knows what the part is about."],
     last: "Read your sentences alone, in order: do they tell what the part is about?",
   },
@@ -225,8 +257,15 @@ export const GUIDES: Record<string, Guide> = {
     last: "Read the marks alone: is every word one that he could have spoken in that sitting?",
   },
   saj: {
-    hard: ["The clauses of a run end on the same letter at a pause, and follow one another. A clause is copied whole."],
-    same: ["Cut a clause at the natural pause, after its last word; the و that opens the next clause belongs to the next. Take a run as far as it goes; when the letter changes, a new run begins. Two clauses that share only ا or ه at the end need the letter before it to agree too."],
+    hard: [
+      "The clauses of a run end on the same letter at a pause, and follow one another. A clause is copied whole.",
+      "The runs are listed in the order of the text. A part with no rhymed prose in it is \"runs\": []; that is an answer.",
+    ],
+    same: [
+      "Cut a clause at the natural pause, after its last word; the و that opens the next clause belongs to the next. Take a run as far as it goes; when the letter changes, a new run begins. Two clauses that share only ا or ه at the end need the letter before it to agree too.",
+      "What rhymes is the word, not what is joined to it: with one shared pronoun (كتابه، حسابه) the letter before it must agree; «شيوخكم» and «منازلكم» do not rhyme. The very same word at both ends is no rhyme.",
+      "Words that end in the long alif, written ى or ا, rhyme together («الهدى»، «الدجى»). Rhymed prose inside a prayer, a letter or a saying quoted in the book counts; the Quran does not.",
+    ],
     judge: ["Rhyme that comes by chance in plain prose, with clauses of very different lengths, is not saj': the author must be doing it."],
     last: "Read the run aloud, pausing at each clause: do you hear it?",
   },
@@ -255,7 +294,7 @@ export const GUIDES: Record<string, Guide> = {
   },
   titlepage: {
     hard: ["Only what this page prints, word for word. What you know about the book is not on the page."],
-    same: ["The title page is the one with the title, the author and the press, not the cover or the half-title. title: the title's own words with its subtitle, without «كتاب» only if it is not printed. author: his name as printed, with his titles. year: as printed, with هـ or م."],
+    same: ["The title page is the one with the title, the author and the press, not the half-title; a printed cover that has them all does when there is no other. title: the title's own words with its subtitle, without «كتاب» only if it is not printed. author: his name as printed, with his titles. year: as printed, with هـ or م."],
     judge: ["«بشرح» names a commentator: he is the author when the book is the commentary, the editor when he only prepared the text."],
     last: "Point at each field on the image: where is it printed?",
   },
@@ -318,24 +357,38 @@ export const GUIDES: Record<string, Guide> = {
   },
   bio: {
     hard: ["name, kunya, nisbas and grade are the entry's own words. The generation and the death year are read by the rule, not from what you know of the man."],
-    same: ["name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word. books: every code at the end, in order; «تمييز» and «سي» are codes."],
+    same: [
+      "name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word. books: every code at the end, in order; «تمييز» and «سي» are codes.",
+      "A mother of the believers is of the first generation, though the entry does not say صحابية. An entry that opens with the kunya: name is the name after it when one is given («قيل اسمه»: leave it as the kunya). Two kunyas: the first. A trade that is part of his name («الوزّان») is a nisba; a laqab («الأعمش») goes in no field.",
+    ],
     judge: [],
     last: "Is every word of the entry in one field, or left out on purpose?",
   },
   citation: {
     hard: ["A quotation is the author's use of another text's words, at least four in a row. Words that merely resemble are not one."],
-    same: ["Begin and end where the quoted words begin and end: not «قال تعالى», not the comment after. A quotation broken by a comment is one claim for each piece."],
+    same: [
+      "Begin and end where the quoted words begin and end: not «قال تعالى», not the comment after. A quotation broken by a comment is one claim for each piece.",
+      "A whole short verse of the Quran counts, though it is under four words. A quotation that runs on into the next verse is one claim with each verse in \"refs\", in order (\"quran/24:4\", \"quran/24:5\").",
+      "Find the source of a quotation at /api/verify (it takes the words and gives the references); a poem's line is written \"poem/…#<line>\".",
+    ],
     judge: ["Look where an author quotes: after قال، أنشد، كقوله، ومنه, and where the language changes its pace."],
     last: "Read the part a second time only for verses quoted with no introduction.",
   },
   evidence: {
     hard: ["Every verse the entry quotes, in its order, with the entry's own words. The poet is the one the entry names, not the one you know."],
-    same: ["A رجز line is a verse: where the lines all rhyme («… الحرقوص * … اللصوص * … المرصوص»), each is a verse of its own, in sadr, with no ajuz. Its last foot may be cut short, مفعولن or فعولن for مستفعلن: that is still رجز, not unscannable. «لابن مقبل»: the name is ابن مقبل. «قال الراجز», «أنشد ابن الأعرابي» name no poet: null. «قال ذو الرمة يصف…» is ذو الرمة."],
+    same: [
+      "A رجز line is a verse: where the lines all rhyme («… الحرقوص * … اللصوص * … المرصوص»), each is a verse of its own, in sadr, with no ajuz. Its last foot may be cut short, مفعولن or فعولن for مستفعلن: that is still رجز, not unscannable. «لابن مقبل»: the name is ابن مقبل. «قال الراجز», «أنشد ابن الأعرابي» name no poet: null. «قال ذو الرمة يصف…» is ذو الرمة.",
+      "The poet's name is copied in the case the entry writes it («أبي ذؤيب»). It counts after قال، أنشد، قول، بيت، شعر («وبيت ابن أحمر:»), also with words between («وقال أبو ذؤيب يصف الكلاب:»).",
+      "\"refs\": the lines given in \"found\", and those /api/verify gives for the verse's words. Another reading of the verse quoted after it («ويروى: …») is a fragment.",
+    ],
     judge: ["Half a verse or a few words cut by the dictionary is a fragment, not an unscannable verse."],
     last: "Count the words أنشد، قال، وقوله in the entry: has each been answered?",
   },
   morph: {
-    hard: ["The word must stand in the entry and be of this root: a word of another root quoted in an example is not.", "bab is what this entry says of this root, not what the next entry in the passage says of another."],
+    hard: [
+      "The word must stand in the entry and be of this root: a word of another root quoted in an example is not.", "bab is what this entry says of this root, not what the next entry in the passage says of another.",
+      "Another AI reads the same entry without seeing your answer. Take down every form the entry has, once each, and nothing it does not have.",
+    ],
     same: ["Form I counts too: its past, its present and its two participles (not its masdar).", "One entry for each form and slot: the clearest word. A passive verb («استُخرج») is past of its form. مُفعِل is active, مُفعَل passive; when the entry's vowels do not say, the meaning does."],
     judge: ["مصدر ميمي and nouns of place and tool are not masdars of a derived form."],
     last: "Ask for each form from II to X: is it in the entry?",
@@ -346,6 +399,7 @@ export const GUIDES: Record<string, Guide> = {
       "said: the name alone, as the book gives it, without «قال» and without «رحمه الله». The reciter is not the poet.",
       "The name must stand just before the verse (in the last 160 characters). «وقال» or «وقوله» with no name, the name given only after the verse, or only several verses earlier: null.",
       "quote: both halves when the book has both, in one run. The line break or %~% between them is no word: copy it or leave it out.",
+      "A poet who takes over another's half line into his own poem (التضمين) quotes no evidence: \"line\": null.",
     ],
     judge: ["A verse that only shares words or a theme with the poem is line: null. A verse joined to the next by the book («وبعده») is one passage for each."],
     last: "Compare the quote with the passage letter by letter.",
@@ -368,52 +422,254 @@ const RECORDS: Guide = {
     "A name or a word: that word alone, without «كلمة», «يقال», brackets or a comma; with its article when the book writes it so.",
     "A sentence (a meaning, a reason, a view): from its first word to where it ends, and no more than a reader needs. A few words more or less at either end are not compared.",
     "Where two things are told one after the other (two tribes, two readers), each place has its own: take the one its words belong to.",
-    "Leave out a field the passage does not give. Never fill it from what you know.",
+    "Leave out a field the passage does not give. Never fill it from what you know. The entry's heading (\"head\") may give a name the passage lacks.",
+    "A field with a short list of values takes one of them as listed; a year is a number; every other field is copied. A و، ب or ل written on to a name may be left off («لأعرابي» → «أعرابي»).",
+    "A name is what a reader needs to know the man: his name, his father and his نسبة or kunya as they stand there, without titles and without the rest of the line.",
+    "Several of a kind told in one breath, and the field takes one: the first. Two places that tell one thing: the same record for both.",
+    "What the book denies, or raises only to refute, or says would have been: no.",
+    "A misprint is copied as it stands and told in source_issues. A footnote's number inside a sentence may be left out.",
   ],
   judge: ["What the book means where it says it shortly, and whether it says it at all."],
   last: "Read each record alone, without the passage: does it say what the book says?",
 };
 const RECORD_SAME: Record<string, string[]> = {
-  lahn: ["\"right\" and \"wrong\" are the two forms alone («النبق» and «النبق»). When only the vowels differ and the passage has none, copy in \"why\" the words that tell them («بكسر الباء»)."],
-  dialect: ["\"people\" is the tribe or the land with «أهل» or «بني» («أهل الحجاز»), without «لغة»."],
-  dabt: ["«بفتح أوله» counts the letters without the article. Vowel the last letter only when the book does."],
-  plural: ["\"word\" is the singular also when the book gives the plural first («والواحد …»)."],
-  farq: ["\"differ\" runs over both sides: what the book says of the first and of the second."],
-  term: ["\"means\" begins after «هو» or «عبارة عن» and ends before the examples and the objections."],
-  nahw: ["\"who\" is the name with its «أبو» or «ابن», without «قال» or «مذهب»; several who hold one view are copied as one run."],
-  qiraa: ["\"readers\": each reader or group by itself («حمزة», «الكسائي», «الباقون»). \"how\": the words that tell the reading, not its reason or its meaning."],
-  waqf: ["\"at\" is the last word or words before the stop."],
-  person: ["\"name\" runs from the entry's first word to the end of his lineage or his last نسبة. \"known\" only where the entry says so («المعروف بـ», «الملقب», «ابن …»)."],
-  town: ["\"where\": the words that place it («من أعمال الري», «بين مكة والبصرة»), not its history."],
-  event: ["One place, one event: where a paragraph tells several, take the first after the place's words."],
-  works: ["Each title by itself, without «كتاب», «وله» or what the book says of it. The author may stand well before the place."],
-  letter: ["\"opens\" is the first words of the letter or speech itself, after «أما بعد» only when it begins there; «بسم الله» counts as its opening."],
-  saying: ["\"says\" is the saying alone, without «قال» and without what follows it. A verse of poetry is not a saying: no."],
-  drug: ["\"uses\": one ailment or effect in each («السعال», «وجع المفاصل»), without «ينفع من»."],
-  tafsir: ["\"says\" is his explanation alone, up to where the next speaker or the author's own words begin."],
-  opposite: ["Both words with their article when the book writes it («الجهل»، «العلم»)."],
-  mathal: ["\"proverb\" is the proverb alone, without «وفي المثل» and without its explanation. A line of poetry that became a proverb counts."],
-  measure: ["«والرطل اثنتا عشرة أوقية»: \"unit\" is «الرطل», \"equals\" is «اثنتا عشرة أوقية». Where several units follow one another, take the one at the place."],
-  coined: ["\"term\" is the Arabic that stands for the foreign word, without «ما يسمى» or «المعروف بـ». When the Arabic only spells the foreign name (باريس Paris), it still counts."],
-  wujuh: ["«الوجه الثاني: الأمة يعني السنين»: \"word\" is «الأمة», \"means\" is «السنين»."],
-  tale: ["\"opens\" begins with the tale itself, after «زعموا أن» or «حكي أن» only when it begins there."],
-  synonym: ["\"word\" is the word the entry is about, or the first named; a form of the same word («لغة فيه») is no second word."],
-  idiom: ["\"says\" begins after «يقال» or «تقول العرب»; it is two words or more. A verse of the Quran quoted as an example is not the expression."],
-  usage: ["\"rule\" holds the limit itself («لا يقال إلا في الشر»), without the examples after it."],
-  shadh: ["\"form\" is the word itself, not its meaning; \"rule\" is a form too («والقياس استحاذ»)."],
-  ibdal: ["\"was\" is the older form when the book gives it, else the letter («الواو»)."],
-  voice: ["\"of\" is the thing itself («الأسد»)، without «صوت»."],
-  sort: ["\"of\" is what comes after «ضرب من» («الثياب»); the rest of the description goes in \"says\"."],
-  group: ["\"of\" is what the group is made of («الخيل»), without «جماعة»."],
-  recited: ["\"opens\" is the first half line. \"when\" is the shortest run that tells what happened."],
-  best: ["\"about\" is the subject («وصف الخيل»، «الهجاء»), without «أحسن ما قيل في»."],
-  teacher: ["One name to an item, as the book writes it, without «الشيخ» and other praise where the name stands without it."],
-  laqab: ["\"known\" is the name alone («الجاحظ»، «ابن خلكان»), without «المعروف بـ». The particle written onto it may be left off."],
-  office: ["\"post\" as the book has it («قضاء دمشق»، «تدريس النظامية»); a post he was put out of counts too."],
-  journey: ["\"to\" is the name of the town, the well or the halt, without «مدينة» where the name stands without it."],
-  awail: ["\"did\" begins with the verb after «أول من» («خط بالقلم»)."],
-  building: ["\"who\" is the builder's name without his praise."],
-  fiqh: ["\"who\" as the book names him, without «قال»; several named together are copied as one run. \"holds\" is the ruling, not its evidence."],
+  lahn: [
+    "\"right\" and \"wrong\" are the two forms alone («النبق» and «النبق»). When only the vowels differ and the passage has none, copy in \"why\" the words that tell them («بكسر الباء»); one word is enough («بكسرها»).",
+    "Two forms in one breath («أوهبتك، وأحرمتك»): the first. Several right forms before the wrong one: the nearest.",
+    "A limit of use («ولا يقال في الكبر إلا تائه») or a wrong meaning with no wrong form named: no.",
+  ],
+  dialect: [
+    "\"people\" is the tribe or the land with «أهل» or «بني» when the book writes it («أهل الحجاز»), without «لغة»; where it gives only the adjective («لغة يمانية») copy that.",
+    "\"says\" is what those people say at this place, the form or the meaning. When it is only «بالضم», begin early enough to show the word.",
+  ],
+  loan: [
+    "\"from\" is one of the listed words («بالرومية» is رومي; a word only called معرّب is أعجمي).",
+    "A name another tongue has for a thing («ويقال له بالفارسية: اسفيوس»), and «معرّب» for a book that was translated, are no: nobody says the word came into Arabic.",
+  ],
+  dabt: [
+    "«بفتح أوله» counts the letters without the article. Vowel the last letter only when the book does.",
+    "\"vowelled\" is the word as these words spell it; where a second way follows («ويقال بالضم»), the first.",
+  ],
+  plural: [
+    "\"word\" is the singular also when the book gives the plural first («والواحد …»).",
+    "A collective with its one piece («الشجر واحدته شجرة») counts: the collective is the plural. A plural of the plural goes in the list too. Two plurals written with the same letters are listed once.",
+  ],
+  derive: [
+    "\"from\" is the word it is taken from, alone, without its description. Two words named: the first.",
+    "A thought, a line or a ruling taken from another, «من فعل» with no verb named, and a derivation the book denies: no.",
+  ],
+  naming: [
+    "\"name\" is the name given, not the thing that has it («سمى الحرام بخسا»: «بخسا»). It may stand a line before or after the place.",
+    "\"why\" runs to the words that explain the name, also when that is a short story; stop there.",
+  ],
+  farq: [
+    "\"differ\" runs over both sides: what the book says of the first and of the second, without its examples. It may stand before the place.",
+    "\"one\" and \"two\" are names, not pronouns: for «الفرق بينه وبين …» copy the name from the lines before. More than two named: the pair the explanation compares.",
+    "Somebody who does not tell them apart («لا يفرّق بين …»), or a difference told elsewhere («تقدم الفرق»): no.",
+  ],
+  term: [
+    "\"means\" begins after «هو» or «عبارة عن» and ends before the examples and the objections.",
+    "\"field\" is whose term it is when the book says it («عند النحاة»، «شرعًا»، «في الاصطلاح»). The meaning in plain language told beside it («لغةً …») is left out.",
+    "Only the place that is numbered; a definition elsewhere in the passage has its own task.",
+  ],
+  nahw: [
+    "\"who\" is the name with its «أبو» or «ابن», without «قال» or «مذهب»; several who hold one view are copied as one run.",
+    "\"holds\" may be one word («صفة»). \"about\" only when the view alone does not say what it speaks of. Of a long quoted rule, its first full sentence.",
+    "«الجمهور», «مذهب» and a name of jurists on a ruling: no.",
+  ],
+  khatt: [
+    "\"thing\" is what is spoken of (the pen, the ink, a script, a letter's shape), in the book's words; \"kind\" is one of the listed words.",
+    "The word in a book's title, in a plan of chapters, or as a likeness («ليل كالحبر»): no. A verse that describes the pen or the paper counts.",
+  ],
+  qiraa: [
+    "\"readers\": each reader or group by itself («حمزة», «الكسائي», «الباقون», «غير ابن كثير»); a reader added in the next words («وكذا …») is one of them. «وقرئ بالرفع» names nobody: leave \"readers\" out, and it is no \"no\".",
+    "\"word\" is the one word whose sound differs, as the book writes it. \"how\": the words that tell the reading, not its reason or its meaning.",
+    "A verse recited or taught («قرأت على شيخي», «قرأ ابن عباس الآية») is no reading: no.",
+  ],
+  waqf: [
+    "\"at\" is the last word or words before the stop («للذين آمنوا»); «رأس الآية» when the book says only that.",
+    "\"by\" when the book names who calls it so; the author's own word has no \"by\". A condition («إن لم يوقف على ما قبله») goes in \"why\".",
+    "«لا يوقف على …», «لا يكفي الوقف على …» count: \"kind\" is those words.",
+  ],
+  tajwid: [
+    "\"letters\" only when the rule names a letter; a rule about a word («إمالة التوراة») has none.",
+    "Which reader reads with إمالة or إدغام as a rule for all such words is this kind; how he reads one word of a verse is not. «تقدم في الإمالة», a chapter's name, or the word in its plain sense («إخفاء ليلة القدر»): no.",
+  ],
+  person: [
+    "\"name\" runs from his first name to the end of his lineage or his last نسبة, without the titles before it («شهاب الدين»، «القدوة»); where an explanation or a date cuts it, stop there. A heading and then the name again: the fuller one.",
+    "\"known\" only where the entry says so («المعروف بـ», «الملقب», «يعرف بابن …»). \"from\" is a town by its own name, or the نسبة as written («الدمشقي») when there is no other; of several, where he settled. \"was\" is one trade or post, the first.",
+    "Years are numbers with their century (890). «في حدود»، «بعد»، «وفيها» with no year in sight: leave them out.",
+    "An entry on a نسبة that names one man is his; one that names several is no.",
+  ],
+  town: [
+    "\"where\": the words that place it («من أعمال الري», «بين مكة والبصرة», «بينها وبين برذعة …»), not its history; leave it out when the entry does not say.",
+    "\"name\" as the entry's text has it («ذو العرجاء»). Several places under one name: the first, passing over a people. A hill is mountain; «موضع» is other. \"says\" may be how the name is spelled.",
+  ],
+  distance: [
+    "\"from\" and \"to\" in the order the distance is measured («على ميلين من المدينة»: from المدينة), names alone, without «مدينة». «نحو» belongs to \"length\".",
+    "How long or wide a sea, a river or a wall is, and a distance to a point with no name: no.",
+  ],
+  nasab: [
+    "\"parent\" is the father, or the mother when only she is given; his name with his father's («خارجة بن حذافة»), not the whole line. \"children\" are their first names, each by itself; only those told at this place, not brothers named in passing.",
+    "«أمهما فلانة»: the parent is the father when the passage names him, \"mother\" is she, \"children\" are hers. «أم ولد» is a mother. Children of different mothers in one list: leave \"mother\" out.",
+  ],
+  event: [
+    "One place, one event: where a paragraph tells several, take the first after the place's words.",
+    "\"what\" is copied, \"year\" is a number with its century («أربع وستين» in a book of the ninth century: 864); of two years, the first. No year in the passage or its heading: leave it out.",
+    "«وفيها فلان» in a list of the dead is a death: \"what\" is his name, or «توفي …» when it follows. \"who\" is his name, his father's and his نسبة; for an act, the one who did it. A rising is battle; an envoy is journey.",
+  ],
+  works: [
+    "Each title by itself, without «كتاب», «وله» or what the book says of it. A book told only by its subject («رسالة في الحساب») counts, with «رسالة» or «كتاب» kept. A commentary's title ends before the name of the first book's author.",
+    "\"author\" is his name with his father or his نسبة, not the whole line. When only the entry's heading (\"head\") names him, copy it from there.",
+    "A place that says he wrote books, with the titles further on in the same entry: those titles.",
+  ],
+  kutub: [
+    "\"title\" ends where the entry begins to describe the book («في …» after a full title is \"about\"). Several books under one heading: the first.",
+    "\"author\" without «الشيخ»، «الإمام»، «القاضي»; the man in the title («فتاوى الغزالي») is the author. «المتوفى بعد سنة …» or a broken number: leave \"died\" out.",
+  ],
+  letter: [
+    "\"opens\" is the first words of the letter or speech itself: «بسم الله» or «أما بعد» when it begins with them.",
+    "\"from\" is the one in whose name it is written, not his secretary. An answer is reply. A letter in verse counts. A letter of one sentence: leave \"ends\" out. Quoted in pieces: the end of the last.",
+  ],
+  saying: [
+    "\"says\" is the saying alone, without «قال» and without what follows it. A verse of poetry is not a saying: no.",
+    "A saying is a thought that holds for others too, also said in council. A question, an order, a curse, or a name («كان يقال له بالق»): no. «كان يقال …»: leave \"who\" out.",
+  ],
+  drug: [
+    "\"uses\": one ailment or effect in each, as a name («السعال», «وجع المفاصل»), without «ينفع من»; with its verb only when the name alone says nothing («يدر البول»، «يقوي المعدة»). Harm and taste are left out.",
+    "Several places in one drug's entry: each has the uses of its own sentence, and \"nature\" where it is told. The drug's name from the entry's heading when the passage begins after it.",
+    "A mixed recipe («صفة أطلية»): no.",
+  ],
+  creature: [
+    "«ضرب من الطير» is a description. A name in another tongue counts when it is the only one given. A thing with many legs is insect.",
+    "A part of an animal with a name of its own («المنقاف: عظم دويبة»), the animal unnamed: no.",
+  ],
+  fiqh: [
+    "\"who\" as the book names him, without «قال»; several named together are copied as one run. In «قلت لأحمد» it is the one who answers.",
+    "\"holds\" is the ruling, not its evidence. When it is only «نعم», «إي والله» or «لا تجوز», copy it so and give in \"matter\" the question it answers; one word is enough for either.",
+    "Of a ruling the author states at length and then gives a name to («وبه قال الشافعي»): its first sentence.",
+  ],
+  maxim: [
+    "\"maxim\" is the rule from its first word («الأصل في الأشياء …» with «الأصل»), without «القاعدة أن», «وضابطه».",
+    "\"example\" only where the book gives a case for the rule («مثل»، «كما لو»), not the case it is ruling on.",
+    "A rule named and not stated («على مقتضى القاعدة»), or «الأصل بقاء …» said of these people alone: no.",
+  ],
+  opposite: [
+    "Both words with their article when the book writes it («الجهل»، «العلم»); two joined by «و» are copied as one run.",
+    "«من الأضداد» (one word with two opposite senses): no. «خلاف» counts when it means the opposite, not when it means another view.",
+  ],
+  wazn: [
+    "\"word\" and \"like\" as the book writes them, a misprint too (tell it in source_issues).",
+    "A pattern said of a whole class («ما كان على وزن فَعالِ»): its first example is \"word\"; no example, no.",
+  ],
+  gender: [
+    "\"is\" is one of the English words masculine, feminine, both. «يذكّر ويؤنّث», «وقد تذكّر» and two scholars who differ are both.",
+    "A word masculine in one of its senses only: \"says\" holds the sense too. A pattern («مفعال يستوي فيه المذكر والمؤنث») with a word beside it: that word; alone, no.",
+  ],
+  taadi: [
+    "\"verb\" in the form the entry heads it with, past where there is one («عفا»); a verbal noun when the passage has only that. \"how\" is one of the listed values. \"with\" as the passage has it («الباء» or «عن»).",
+    "A list of verbs under a rule, and a poet blamed for one line («عدّاه بالباء ضرورة»): no.",
+  ],
+  mathal: [
+    "\"proverb\" is the proverb alone, without «وفي المثل», without a «هو» of the example and without its explanation. A line of poetry that became a proverb counts, and so does one that is also a hadith when the book gives it as a proverb.",
+    "\"means\" is what it says or what it is said for; both in one run when they follow one another. The grammar of it («أي عرفتهم») is no meaning. \"from\" is who said it first.",
+  ],
+  measure: [
+    "«والرطل اثنتا عشرة أوقية»: \"unit\" is «الرطل», \"equals\" is «اثنتا عشرة أوقية». Where several units follow one another, take the one at the place.",
+    "\"where\" is a land, a people or a time («بمكة»، «الحجازيين»، «لما ولي خالد»).",
+  ],
+  coined: [
+    "\"term\" is the Arabic that stands for the foreign word, all of it («الدوران المحوري»), without «ما يسمى» or a title before a name (القديس، الدكتور). When the Arabic only spells the foreign name (باريس Paris), it still counts.",
+    "\"kind\": a people, a god and an everyday word are other. \"means\" is what the writer says the thing is, one word or more; what he tells about it is no meaning.",
+  ],
+  tafsir: [
+    "\"says\" is his explanation alone, up to where the next speaker, «والمعنى» or the author's own words begin; the word he explains may stand at its head.",
+    "\"who\" in «عطاء عن ابن عباس» is ابن عباس. \"verse\" when the passage prints its number, or when you are sure of it; of several, the one his words are on.",
+    "His words on recitation or on commentary in general: no.",
+  ],
+  wujuh: [
+    "«الوجه الثاني: الأمة يعني السنين»: \"word\" is «الأمة», \"means\" is «السنين»: the word as it stands at the place, not the chapter's.",
+    "Where the way is the plain sense («العفو بعينه»), copy that. The first words that give the meaning, not their repetition below.",
+  ],
+  sariqa: [
+    "\"line\" is the first half of the later line. \"earlier\" is the one he took it from, the nearest before him when it passed through several.",
+    "«من قول الآخر», «قول القائل»: the earlier poet is unnamed: no. A pronoun counts only when the lines before leave one man.",
+  ],
+  riddle: [
+    "\"opens\" is the riddle's first half line or first words. \"answer\" is the thing meant, also when only a part of it is told; a riddle of grammar has none.",
+    "Two places in one riddle: the same record twice.",
+  ],
+  tale: [
+    "\"opens\" begins with the tale's own first word: «زعموا أن», «حكي أن», «حكاية» are left out.",
+    "A tale has something that happens and what came of it. One deed told in a sentence, with nothing after it, is news: no.",
+    "\"about\": a king with anyone is kings; people with an animal that speaks is animals. \"lesson\" may stand before the tale. \"young\" is true unless a parent would stop reading.",
+  ],
+  synonym: [
+    "\"word\" is the word the entry is about, or the first named, alone, with what it governs only when it means nothing without it.",
+    "Two patterns of one root said to mean the same («التذذت وتلذذت بمعنى») count; the same word in another vowelling («لغة فيه») does not.",
+  ],
+  idiom: [
+    "\"says\" begins after «يقال» or «تقول العرب»; it is two words or more that mean together what they do not mean apart. A verse of the Quran quoted as an example is not the expression.",
+    "«ومن المجاز» with several: the first the book explains. An expression with no meaning given, or two words that show the sense of one («رمى بالزوراء أي القوس»): no.",
+  ],
+  usage: [
+    "\"rule\" holds the limit itself («لا يقال إلا في الشر»), from «لا» or «إنما», without the examples and the reason after it.",
+    "«لم يستعمل», «لم يسمع منه فعل», «لا يجمع إلا نادرًا» count. \"word\" as it stands there, or the whole phrase when the phrase is what is limited.",
+  ],
+  shadh: [
+    "\"form\" is the word itself, not its meaning; \"rule\" is a form too («والقياس استحاذ») or the vowel named («الكسر»). A rule of the sentence that is broken counts, with its words.",
+    "Ibn Faris's «ومما شذّ عن الباب» speaks of meaning: no. A شذوذ the author raises only to deny it: no.",
+  ],
+  ibdal: [
+    "\"word\" is the word as it is said now. \"was\" is the older form when the book gives it, else the letter («الواو»). Several words under one change: the first.",
+    "A rule with no word («تقلب الواو ياء»), a change the book says did not or would have happened, a vowel alone, and «مقلوبه» as a heading in al-Muhkam: no.",
+  ],
+  voice: [
+    "\"of\" is the thing itself («الأسد»)، without «صوت» and without when it sounds; leave it out when no owner is named.",
+    "\"sound\" is the sound's name; its verb when the book gives only that («أرزم الرعد»). The article may be kept or left.",
+  ],
+  sort: [
+    "\"of\" is what comes after «ضرب من», with the adjective that names the kind («البصل البري»); the rest of the description goes in \"says\", one word or more.",
+    "When only a verb stands for the thing («ونعبت الناقة وهو ضرب من السير»), copy the verb.",
+  ],
+  group: [
+    "\"of\" is what the group is made of («الخيل»), without «جماعة» and «ونحوها».",
+    "Two names for one group: the first. \"count\" is the first number told.",
+  ],
+  recited: [
+    "\"opens\" is the first half line. \"when\" is the shortest run that tells what happened, nearest the verses; one word more than nothing is enough («وقد صلب»).",
+    "«وقال يمدح فلانًا» counts, and \"when\" is «يمدح فلانًا». The poet from the heading when the passage does not name him; one who recites another's verses: the poet, if named.",
+  ],
+  best: [
+    "\"about\" is the subject («وصف الخيل»، «الهجاء»), without «أحسن ما قيل في»; where it is inside the word («أرثى بيت»، «أمدح بيت») copy those words.",
+    "\"opens\" is the first half line of the piece praised. «من أحسن ما قيل» counts. \"who\" and \"judge\" are names: «بعضهم», «المحدث» and the author himself are left out.",
+  ],
+  teacher: [
+    "One name to an item, as the book writes it, without «الشيخ»، «الإمام»، «القاضي»; a by-name that is his name stays («مجد الدين القشيري»). «عن والده» counts. A teacher's teacher does not.",
+    "\"studied\" is the subject («الفقه»); from «تفقّه على» alone it is left out. \"pupil\" always, from the heading when the passage does not name him.",
+  ],
+  laqab: [
+    "\"known\" is the name alone («الجاحظ»، «ابن خلكان»), without «المعروف بـ». The particle written onto it may be left off. Two names at the place: the one its words are on.",
+    "\"person\" is his name before it, up to his نسبة, without «نزيل …»; for one with no name, the words that tell who he is («غلاما تركيا»). \"why\" also when it is a descent or a town («نسبة لـ …»).",
+  ],
+  office: [
+    "\"post\" as the book has it («قضاء دمشق»، «تدريس النظامية»); a post he was put out of counts too. Two posts after one verb: the first. \"where\" only when the place is not inside the post.",
+    "\"who\" always: the man of the entry from its heading when the passage does not name him. Of two years, the first.",
+  ],
+  journey: [
+    "\"to\" is the name of the town, the well or the halt, without «مدينة»، «حصن»، «قرية» where the name stands without it.",
+    "\"took\" is how long or how far; the date only when there is neither. \"saw\" is the first thing he says of the place itself, not where he lodged.",
+    "One arrival told at two places: the same record twice. A line of verse or a letter that only speaks of travel: no.",
+  ],
+  awail: [
+    "\"did\" begins with the verb after «أول من» («خط بالقلم»); where it ends in a pronoun («وليها», «كتب بها»), run on or begin elsewhere so that the thing is named.",
+    "\"who\" is a name: «وهم أول من» with nobody named is no. A charge an enemy makes, which the book only reports: no.",
+  ],
+  building: [
+    "\"building\" is the thing with its name («مدرسة بهراة»، «مدينة همذان» where the book writes «بنى مدينة»). Several in a row: the first.",
+    "\"who\" is the builder's name without his praise, from the heading when the passage does not name him. \"year\" is the year it was built or opened, no other. \"where\" is the town.",
+  ],
+  star: ["\"name\" as it stands there, without «و»; a group («السعود») is a star here too. \"says\" is what is said at the place, to the end of that sentence; not what the book then calls wrong."],
 };
 for (const k of Object.keys(RECORD_KINDS)) GUIDES[k] = { ...RECORDS, same: [...RECORDS.same, ...(RECORD_SAME[k] ?? [])] };
 /** The kinds that share one guide. */

@@ -43,7 +43,7 @@ export async function openPage(url: string): Promise<Opened> {
   const got = await read(url.trim(), "text/html,text/plain,application/json;q=0.8,*/*;q=0.1");
   if (typeof got === "string") return { ok: false, why: got };
   const type = got.res.headers.get("content-type") ?? "";
-  if (!/^(text\/|application\/(xhtml|xml|json|tei))/i.test(type)) return { ok: false, why: `it is a file (${type.split(";")[0] || "unknown"}), not a page of text` };
+  if (!/^(text\/|application\/(xhtml|xml|json|tei))/i.test(type)) return { ok: false, ...(/^application\/pdf/i.test(type) ? { file: true as const } : {}), why: `it is a file (${type.split(";")[0] || "unknown"}), not a page of text` };
   const raw = decode(got.bytes, type);
   return { ok: true, text: /^text\/plain|json/i.test(type) ? raw : pageWords(raw) };
 }

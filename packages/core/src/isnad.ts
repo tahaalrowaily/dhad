@@ -53,7 +53,9 @@ const wordsIn = (ws: string[], head: string, nis: Set<string>) => {
 };
 
 /** Rule 2: every word of the name (beyond ابن، أبو، عبد) is in the entry's name part; one nisba may differ. */
-export function nameInEntry(span: string, entry: string): boolean {
+export function nameInEntry(words: string, entry: string): boolean {
+  // «أبي وهو عبد الله بن المثنى», «أبيه علي»: the kin word before the name says who he is to the man before, not his name.
+  const span = words.replace(/^\s*(?:و|ف)?(?:أبي|أبيه|أبوه|ابنه|ابنته|أخيه|أخوه|أخي|جده|جدي|عمه|عمي|خاله|مولاه|زوجته|امرأته)\s+(?:و?هو\s+|و?هي\s+|يعني\s+)?(?=\S)/, "");
   const ws = named(span);
   return !!ws.length && wordsIn(ws, " " + namePart(entry).join(" ") + " ", nisbasOf(span));
 }
@@ -102,6 +104,7 @@ export function inCollection(entry: string, collection: string | null): boolean 
 const GLUE = new Set(("حدثنا حدثني حدثناه حدثنيه اخبرنا اخبرني اخبرناه انبانا انباني نبانا ثنا نا انا سمعت سمعنا سمع سمعه سمعا سمعته " +
   "عن قال قالت قالا قالوا يقول تقول يقولان يحدث تحدث يحدثه يحدثان حدثه حدثها حدثهم حدثته اخبره اخبرها اخبرهم اخبرته اخبرتني ان انه انها انهم انهما " +
   "ح كلاهما جميعا نحوه نحوها مثله بمثله بنحوه بهذا بهذه هذا الاسناد الحديث يعني يرفعه رفعه مرفوعا موقوفا قراءه عليه وانا اسمع اسمع " +
+  "انشدنا انشدني انشده انشد كتب الي ناولني اجازه اجازنا اجازني بقراءتي لفظه املاء حفظه كتابه ذكر " +
   "رضي الله عنه عنها عنهما عنهم صلي عليه وسلم رسول النبي امير المؤمنين قلت قلنا له لي لنا في هو").split(" "));
 export const isGlue = (w: string) => GLUE.has(w) || (/^[وف]/.test(w) && GLUE.has(w.slice(1)));
 // «الله» after عبد / عبيد is a name (عبد الله، عبيد الله), not the glue of «رضي الله عنه».
@@ -109,8 +112,8 @@ export const isGlue = (w: string) => GLUE.has(w) || (/^[وف]/.test(w) && GLUE.h
 const glueAfter = (w: string, prev: string) => isGlue(w) && !(w === "الله" && /^[وف]?(عبد|عبيد)$/.test(prev)) && !/^[وف]?(ابن|بن)$/.test(prev);
 
 /** Rule 7: what an "unnamed" mark may hold. */
-const UNNAMED = /^(رجل|رجلا|رجلان|رجلين|رجال|شيخ|شيخا|اشياخ|امراه|امراه|نسوه|بعض|من|غير|الثقه|ثقه|فلان|اناس|ناس|عمن|اهل|اصحابنا|اصحابه|اخ|جار|مولي)( |$)/;
-export const isUnnamed = (span: string) => { const k = matchKey(span); return !!k && k.split(" ").length <= 5 && UNNAMED.test(k); };
+const UNNAMED = /^(رجل|رجلا|رجلان|رجلين|رجال|شيخ|شيخا|اشياخ|امراه|امراه|نسوه|بعض|من|غير|الثقه|ثقه|فلان|اناس|ناس|عمن|اهل|اصحابنا|اصحابه|اخ|جار|مولي|اخر|اخرون|اخرين|غيره|غيرهما|غيرهم|جماعه|عده|ثقتان|ثقتين|ثقات|صاحب|صاحبه|غلام|شاب|اعرابي|اعرابيه|شيوخ|مشيخه|واحد)( |$)/;
+export const isUnnamed = (span: string) => { const k = matchKey(span).replace(/^[وف](?=(?:اخر|اخرون|اخرين|غيره|غيرهما|غيرهم|رجل|شيخ|جماعه|بعض)(?: |$))/, ""); return !!k && k.split(" ").length <= 5 && UNNAMED.test(k); };
 
 /** The words of a chain left when its marks and the words of transmission are taken out (rule 6). */
 export function leftover(text: string, chain: { start: number; end: number }, marks: { start: number; end: number }[]): string[] {

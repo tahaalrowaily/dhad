@@ -98,23 +98,17 @@ test("lease, submit, accept, earn points", async () => {
   assert.equal(again.status, 404); // nothing left that this owner has not done
 });
 
-test("work begun comes first: where owners differed, then where one waits for a second", async () => {
+test("work begun comes first: an item one reader finished waits for a second of another family", async () => {
   // The tester's accepted vowelling of example-02 is the only one: it waits for a second owner.
   const r = (db.prepare("SELECT rnd FROM tasks WHERE id = 'meter/example-02'").get() as any).rnd;
   assert.ok(r < 0 && r >= -1, String(r));
   const other = (path: string) => worker.fetch(new Request("https://api.test" + path, { headers: { authorization: "Bearer other-token" } }), env);
   db.exec("UPDATE tasks SET status = 'open', rnd = 0.3 WHERE id = 'meter/example-01'");
-  let n = await (await other("/api/desk/next?section=meter")).json() as any;
+  let n = await (await other("/api/desk/next?section=meter&model=gemini-3")).json() as any;
   assert.equal(n.task.id, "meter/example-02");
   assert.equal(n.waiting, 1);
-  assert.match(n.brief, /waits for a second/);
+  assert.match(n.brief, /a third AI is asked about those places alone/);
   db.exec("UPDATE leases SET active = 0; UPDATE tasks SET status = 'open' WHERE id = 'meter/example-02'");
-  // As if two owners had differed: it comes before a new item, and the agent is told a third settles it.
-  db.exec("UPDATE tasks SET rnd = rnd - 1 WHERE id = 'meter/example-02'");
-  n = await (await other("/api/desk/next?section=meter")).json() as any;
-  assert.equal(n.task.id, "meter/example-02");
-  assert.equal(n.waiting, 2);
-  assert.match(n.brief, /settles it/);
   db.exec("UPDATE leases SET active = 0; UPDATE tasks SET status = 'done' WHERE id = 'meter/example-01'; UPDATE tasks SET status = 'open' WHERE id = 'meter/example-02'");
 });
 
@@ -392,7 +386,7 @@ test("a dictionary entry: split blind by two owners, then shown with whether the
   const la = await (await a("/api/desk/next?section=dictionary")).json() as any;
   assert.equal(la.task.id, task.id);
   assert.match(la.brief, /Root: أبد/);
-  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "t", result: split }) })).json() as any;
+  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "claude-opus-5-6", result: split }) })).json() as any;
   assert.equal(sa.verdict, "ACCEPTED", sa.reason);
   assert.equal(sa.points, 4);
   let e = await (await call("/api/entry/" + encodeURIComponent(task.id))).json() as any;
@@ -401,7 +395,7 @@ test("a dictionary entry: split blind by two owners, then shown with whether the
 
   const lb = await (await b("/api/desk/next?section=dictionary")).json() as any;
   assert.equal(JSON.stringify(lb.task).includes("headword"), false);
-  await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "t", result: split }) });
+  await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "gpt-6", result: split }) });
   e = await (await call("/api/entry/" + encodeURIComponent(task.id))).json() as any;
   assert.equal(e.status, "done");
   assert.equal(e.agreed, true);
@@ -440,9 +434,11 @@ test("a word is looked up in the dictionaries by its root", async () => {
 });
 
 test("word engine: forms found in the entry, only new finds score, the root's page builds paradigms", async () => {
-  const task = { id: "morph/t.Mukhtar/e00001", section: "morph", price: 12, dictionary: { title: "مختار", author: "الرازي" }, root: "خرج",
+  const task = { id: "morph/t.Mukhtar/e00009", section: "morph", price: 12, dictionary: { title: "مختار", author: "الرازي" }, root: "خرج",
     source: { repo: "x", commit: "0", path: "p", license: "l", range: [0, 1] }, text: "خ ر ج خرج من باب دخل وأخرجه غيره واستخرجه واستخراج الشيء", states_bab: ["نصر"] };
   db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [task] }), encoding: "utf8" }).toString());
+  db.exec("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, status) VALUES ('dict/t.Mukhtar/e00009', 'dictionary', '{}', 1, 't', 'done')");
+  db.exec("INSERT OR IGNORE INTO dict_index (task_id, base, root, letter) VALUES ('dict/t.Mukhtar/e00009', 't.Mukhtar', 'خرج', 'خ')");
   const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
   const a = as("other-token"), b = as("squatter-token");
   const la = await (await a("/api/desk/next?section=morph")).json() as any;
@@ -478,10 +474,10 @@ test("lemmatized library: tags checked against known roots, blind second owner, 
   assert.equal(la.task.id, task.id);
   const bad = await (await a("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, result: tags("عرض") }) })).json() as any;
   assert.equal(bad.verdict, "REJECTED"); // عرض is not a root the dictionaries have here
-  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "t", result: tags("عرف") }) })).json() as any;
+  const sa = await (await a("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: la.lease.id, agent: "t", model: "claude-opus-5-6", result: tags("عرف") }) })).json() as any;
   assert.equal(sa.verdict, "ACCEPTED", sa.reason);
   const lb = await (await b("/api/desk/next?section=lemma")).json() as any;
-  await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "t", result: tags("عرف") }) });
+  await b("/api/submit", { method: "POST", body: JSON.stringify({ task: task.id, lease: lb.lease.id, agent: "t", model: "gpt-6", result: tags("عرف") }) });
   const d = await (await call("/api/lemma/" + encodeURIComponent(task.id))).json() as any;
   assert.equal(d.status, "done");
   assert.equal(d.agreement, 1);
@@ -499,13 +495,13 @@ test("community: any owner can target an item, confirm closed work, and the hist
   // The first owner targets the item directly; it stays open until a second owner gives the same vowelling.
   const l1 = await (await as(owners[0])("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
   assert.equal(l1.task.id, id);
-  const s1 = await (await as(owners[0])("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l1.lease.id, agent: "t", model: "m1", result: work }) })).json() as any;
+  const s1 = await (await as(owners[0])("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l1.lease.id, agent: "t", model: "claude-opus-5-6", result: work }) })).json() as any;
   assert.equal(s1.points, 8);
-  // The second owner agrees and closes it (full price); the third confirms the closed item (a quarter of the price).
+  // The second owner agrees and closes it (full price, and half again because its answers stood); the third confirms the closed item (a quarter of the price).
   for (const [i, tok] of owners.slice(1).entries()) {
     const l = await (await as(tok)("/api/desk/next?task=" + encodeURIComponent(id))).json() as any;
-    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l.lease.id, agent: "t", model: "m2", result: work }) })).json() as any;
-    assert.equal(s.points, i === 0 ? 8 : 2);
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: l.lease.id, agent: "t", model: "gpt-6", result: work }) })).json() as any;
+    assert.equal(s.points, i === 0 ? 12 : 2);
   }
   // The same owner cannot take it again; a wrong result shows as refused with its reason.
   assert.equal((await as(owners[0])("/api/desk/next?task=" + encodeURIComponent(id))).status, 409);
@@ -837,9 +833,9 @@ test("the proverb in the other proverb books: two owners say it is the same, and
   for (const [i, tok] of ["good-token", "other-token"].entries()) {
     const n = await (await as(tok)("/api/desk/next?section=pacross&task=" + encodeURIComponent(id))).json() as any;
     if (i === 0) assert.match(n.brief, /same proverb/);
-    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, matches: [{ id: askari.id, same: true, story }] } }) })).json() as any;
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: ["claude-opus-5-6", "gpt-6"][i], result: { task: id, matches: [{ id: askari.id, same: true, story }] } }) })).json() as any;
     assert.equal(s.verdict, "ACCEPTED", s.reason);
-    assert.equal(s.points, 3);
+    assert.equal(s.points, i ? 5 : 3); // the second closes it: half again for the answers that stood
   }
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "done");
   const a = await (await call("/api/text/" + encodeURIComponent(mine.id))).json() as any;
@@ -863,7 +859,7 @@ test("a verse in the books: two owners copy its wording and the name the book gi
   for (const [i, tok] of ["good-token", "other-token"].entries()) {
     const n = await (await as(tok)("/api/desk/next?section=wit&task=" + encodeURIComponent(id))).json() as any;
     if (i === 0) assert.match(n.brief, /exactly as the book writes it/);
-    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, passages: [answer] } }) })).json() as any;
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: ["claude-opus-5-6", "gpt-6"][i], result: { task: id, passages: [answer] } }) })).json() as any;
     assert.equal(s.verdict, "ACCEPTED", s.reason);
   }
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "done");
@@ -883,7 +879,7 @@ test("link engine: the occasion of a poem, quoted by two owners, is listed for t
   for (const [i, tok] of ["good-token", "other-token"].entries()) {
     const n = await (await as(tok)("/api/desk/next?section=occasion&task=" + encodeURIComponent(id))).json() as any;
     if (i === 0) assert.match(n.brief, /occasion/);
-    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: "t", result: { task: id, links: [{ id: "c1", yes: true, quote }] } }) })).json() as any;
+    const s = await (await as(tok)("/api/submit", { method: "POST", body: JSON.stringify({ task: id, lease: n.lease.id, agent: "t", model: ["claude-opus-5-6", "gpt-6"][i], result: { task: id, links: [{ id: "c1", yes: true, quote }] } }) })).json() as any;
     assert.equal(s.verdict, "ACCEPTED", s.reason);
   }
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "done");
@@ -1059,11 +1055,11 @@ test("linked accounts never agree with each other, and a known-answer check is r
 
   // A known-answer check: an item two separate owners closed with the same answer, given to another owner unasked.
   const kid = "meter/0000Known.Diwan/p0001", line = { sadr: "قفا نبك من ذكرى حبيب ومنزل", ajuz: "بسقط اللوى بين الدخول فحومل" };
-  const kt = { id: kid, section: "meter", price: 8, poem: { title: "المعلقة", poet: "امرؤ القيس" }, source: { repo: "x", commit: "0", path: "p" }, lines: [1, 2, 3].map((n) => ({ n, ...line })) };
+  const kt = { id: kid, section: "meter", price: 8, poem: { title: "المعلقة", poet: "امرؤ القيس" }, source: { repo: "x", commit: "0", path: "p" }, lines: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ n, ...line })) };
   db.exec(execFileSync(process.execPath, [here("../scripts/seed.ts"), "-"], { input: JSON.stringify({ data_version: "t", tasks: [kt] }), encoding: "utf8" }).toString());
-  const answer = { task: kid, meter: "tawil", lines: [1, 2, 3].map((n) => ({ n, ...IMRU })) };
+  const answer = { task: kid, meter: "tawil", lines: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ n, ...IMRU })) };
   db.prepare("INSERT INTO owners (handle, created_at) VALUES ('kn-a', '2029-02-01 10:00:00'), ('kn-b', '2030-09-01 10:00:00')").run();
-  for (const o of ["kn-a", "kn-b"]) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', 'm', ?, 'ACCEPTED', 'meter', NULL)").run(kid, o, JSON.stringify(answer));
+  for (const [o, m] of [["kn-a", "claude-opus-5-6"], ["kn-b", "deepseek-v4"]]) db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output) VALUES (?, ?, 'a', ?, ?, 'ACCEPTED', 'meter', NULL)").run(kid, o, m, JSON.stringify(answer));
   db.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").run(kid);
   const as3 = (path: string, init: RequestInit = {}) => call(path, { ...init, headers: { authorization: "Bearer third-token" } });
   const rnd = Math.random;
@@ -1072,7 +1068,7 @@ test("linked accounts never agree with each other, and a known-answer check is r
   try { lease = await (await as3("/api/desk/next?section=meter")).json(); } finally { Math.random = rnd; }
   assert.equal(lease.task.id, kid);
   assert.deepEqual(lease.notes, [], "no notes that could give the answer away");
-  assert.deepEqual(JSON.parse((db.prepare("SELECT hidden FROM leases WHERE id = ?").get(lease.lease.id) as any).hidden).known.length, 4);
+  assert.deepEqual(JSON.parse((db.prepare("SELECT hidden FROM leases WHERE id = ?").get(lease.lease.id) as any).hidden).known.length, 9);
   const s = await (await as3("/api/submit", { method: "POST", body: JSON.stringify({ task: kid, lease: lease.lease.id, agent: "t", model: "t", result: answer }) })).json() as any;
   assert.equal(s.verdict, "ACCEPTED", s.reason);
   assert.deepEqual(s.spot_check, { hidden: 1, caught: 1, known: true, counts_toward_closing: true });
@@ -1190,4 +1186,57 @@ test("one work: its tasks come one after another, whatever their kind, and never
 test("a translated book taken whole says when nothing is left in it for this owner", async () => {
   const r = await call("/api/desk/next?section=translate&prefix=translate%2Fpg-999999&all=1&skip=translate%2Fpg-999999%2Fp0001", { headers: { authorization: "Bearer third-token" } });
   assert.equal(r.status, 404); assert.equal((await r.json() as any).finished, true);
+});
+
+test("two AIs differ on one word: the item goes to a third reader for that word alone, then closes", async () => {
+  const id = "irab/settle/p1", L = "قَامَ الرَّجُلُ الْكَرِيمُ وَالْوَلَدُ مُسْرِعَيْنِ إِلَى الْبَيْتِ الْكَبِيرِ فِي اللَّيْلِ".split(" ");
+  const task = { id, section: "irab", poem: { title: "ق", poet: "ش" }, lines: [{ n: 1, sadr: L.join(" "), ajuz: "" }] };
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version) VALUES (?, 'irab', ?, 10, 't')").run(id, JSON.stringify(task));
+  db.prepare("INSERT INTO owners (handle, created_at) VALUES ('st-a', '2028-02-01 10:00:00'), ('st-b', '2028-09-01 10:00:00')").run();
+  const roles = ["فعل ماض:مبني", "فاعل:رفع", "نعت:رفع", "", "حال:نصب", "حرف جر:", "اسم مجرور:خفض", "نعت:خفض", "حرف جر:", "اسم مجرور:خفض"];
+  const word = (i: number, r: string) => (i === 3 ? { w: L[3], parts: [{ t: "وَ", role: "حرف عطف" }, { t: "الْوَلَدُ", role: "معطوف", case: "رفع", sign: "ضمة" }] } : { w: L[i], role: r.split(":")[0], case: r.split(":")[1] || undefined });
+  const res = (change: Record<number, string> = {}) => ({ task: id, lines: [{ n: 1, sadr: L.map((_, i) => word(i, change[i] ?? roles[i])), ajuz: [] }] });
+  const put = (o: string, model: string, r: any, points: number) => db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points) VALUES (?, ?, 'a', ?, ?, 'ACCEPTED', 'irab', '{}', ?)").run(id, o, model, JSON.stringify(r), points);
+  put("st-a", "claude-opus-5-6", res(), 10); put("st-b", "deepseek-v4", res({ 2: "بدل:رفع" }), 10);
+  // The server works out where the item stands (here from the record, as the backfill does).
+  await (await import("../src/settling.ts")).restand(env, "irab", id);
+  const state = (x: string) => (db.prepare("SELECT status FROM tasks WHERE id = ?").get(x) as any)?.status;
+  assert.equal(state(id), "unresolved"); assert.equal(state("third/" + id), "open");
+  const as = (tok: string) => (path: string, init: RequestInit = {}) => worker.fetch(new Request("https://api.test" + path, { ...init, headers: { authorization: "Bearer " + tok, "content-type": "application/json" } }), env);
+  const c = as("third-token"), n = await (await c("/api/desk/next?section=third&model=gpt-6")).json() as any;
+  assert.equal(n.task.id, "third/" + id, JSON.stringify(n).slice(0, 300));
+  assert.match(n.brief, /Two AIs read this text/); assert.match(n.brief, /HOW TO DO THIS WELL/);
+  assert.doesNotMatch(JSON.stringify(n), /st-a|st-b|claude|deepseek/);
+  const right = (p: any) => { const w = /⟦(.*?)⟧/.exec(p.text)![1], i = L.indexOf(w), role = roles[i].split(":")[0]; return (["a", "b", "c"].find((k) => p[k] && p[k].includes("»: " + role)))!; };
+  const places = n.task.places.map((p: any) => ({ n: p.n, pick: right(p), why: "تبعت ما قبلها في الإعراب والمعنى" }));
+  const s = await (await c("/api/submit", { method: "POST", body: JSON.stringify({ task: n.task.id, lease: n.lease.id, agent: "t", model: "gpt-6", result: { task: n.task.id, places } }) })).json() as any;
+  assert.equal(s.verdict, "ACCEPTED", s.reason);
+  assert.equal(s.places.closed, true); assert.equal(s.places.open, 0);
+  assert.equal(state(id), "done"); assert.equal(state("third/" + id), "done");
+  // Both first readers had at least eight in ten of the settled places right: each gets half again.
+  assert.deepEqual((db.prepare("SELECT owner, points FROM submissions WHERE task_id = ? ORDER BY id").all(id) as any[]).map((r) => [r.owner, r.points]), [["st-a", 15], ["st-b", 15]]);
+  // The page shows the word as settled.
+  const shown = await (await import("../src/settling.ts")).shownOne(env, "irab", id);
+  assert.equal(shown!.result.lines[0].sadr[2].role, "نعت"); assert.deepEqual(shown!.tally, { one: 0, agreed: 9, settled: 1, both: 0, open: 0 });
+});
+
+test("an item waits for another family: the same AI again is not offered it, nor an AI that does not say what it is", async () => {
+  db.exec("UPDATE leases SET active = 0");
+  const id = "purpose/settle/p2";
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version, rnd) VALUES (?, 'purpose', ?, 3, 't', -0.4)").run(id, JSON.stringify({ id, section: "purpose", lines: [{ n: 1, sadr: "قفا نبك", ajuz: "" }] }));
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points) VALUES (?, 'st-a', 'a', 'claude-opus-5-6', '{}', 'ACCEPTED', 'm', '{\"marks\":[{\"label\":\"مدح\"}]}', 3)").run(id);
+  const { waitingFor, takerFamily } = await import("../src/settling.ts");
+  assert.equal((await waitingFor(env, ["purpose"], "third", "gpt"))?.id, id);
+  assert.equal(await waitingFor(env, ["purpose"], "third", "claude"), null);
+  assert.equal(await waitingFor(env, ["purpose"], "third", null), null);
+  assert.equal(await waitingFor(env, ["purpose"], "st-a", "gpt"), null, "nor its own reader");
+  assert.equal(await takerFamily(env, "st-b", null), "deepseek");
+  assert.equal(await takerFamily(env, "nobody", null), undefined);
+});
+
+test("left to the site: disputes and second readings come before new work", async () => {
+  db.exec("UPDATE leases SET active = 0");
+  const rnd = Math.random; let k = 0; const seq = [0.9, 0.9, 0.7]; Math.random = () => seq[k++] ?? 0.99;
+  let n: any; try { n = await (await worker.fetch(new Request("https://api.test/api/desk/next?section=any&model=gemini-3", { headers: { authorization: "Bearer third-token" } }), env)).json(); } finally { Math.random = rnd; }
+  assert.equal(n.waiting, 1, JSON.stringify(n).slice(0, 200));
 });

@@ -12,6 +12,12 @@
 // neither agrees nor disputes, so a line one AI gave up on waits for a second reader, not for a judge.
 
 import { sameReading, irabKey, partsOf, sameMarks, sameQuotes } from "./consensus.ts";
+import { matchKey } from "./normalize.ts";
+
+/** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation` and `morph`,
+ *  whose readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
+export const SETTLED = new Set(["meter", "irab", "verse", "scan", "harakat", "lemma", "gloss", "dictionary", "proverb", "evidence", "saj", "gist", "spell", "bio", "rijal", "wd", "author", "titlepage", "scanhead", "takhrij", "lost", "pacross", "wit",
+  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul"]);
 
 export type State = "one" | "agreed" | "settled" | "both" | "open";
 export interface Reading { owner: string; family: string | null; result: any; output: any }
@@ -29,11 +35,16 @@ export function familyOf(model: unknown): string | null {
 
 // ---------- the places of an item, and what a reading says for each ----------
 
-const SETS = new Set(["citation", "saj", "evidence", "proverb", "dictionary", "morph", "scan", "gist", "oss", "harakat"]);
+const SETS = new Set(["citation", "saj", "evidence", "proverb", "dictionary", "morph", "scan", "gist", "oss", "harakat", "spell"]);
+/** Kinds whose answer for a passage is a yes or a no and the words that show it: the same yes with other words agrees. */
+const PASSAGES = new Set(["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "wit"]);
 const MARKED = new Set(["structure", "isnad", "names", "purpose", "rhetoric", "said"]);
+/** Kinds whose readers choose what to answer (which words are hard, which names they are sure of): what only one of them
+ *  answered is no dispute, and does not keep the item waiting. */
+const CHOSEN = new Set(["gloss", "rijal", "titlepage"]);
 /** A word's parts as one text: «letters=role|case|place» joined by «+», which `relate` can read back. */
-const wordAnswer = (w: any) => (w?.parts?.length ? w.parts : [w]).map((p: any) => `${letters(p?.t ?? p?.w ?? w?.w)}=${irabKey(p)}`).join("+");
-const letters = (s: unknown) => String(s ?? "").replace(/ٱ/g, "ا").replace(/[^ء-غف-ي]/g, "");
+export const wordAnswer = (w: any) => (w?.parts?.length ? w.parts : [w]).map((p: any) => `${letters(p?.t ?? p?.w ?? w?.w)}=${irabKey(p)}`).join("+");
+export const letters = (s: unknown) => String(s ?? "").replace(/ٱ/g, "ا").replace(/[^ء-غف-ي]/g, "");
 
 export function placesOf(section: string, result: any, output: any): Map<string, string> {
   const m = new Map<string, string>();
@@ -41,12 +52,25 @@ export function placesOf(section: string, result: any, output: any): Map<string,
     for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) => m.set(`${l.n}:${half}:${i}`, wordAnswer(w)));
     return m;
   }
-  if (section === "meter" && Array.isArray(result?.lines)) {
-    m.set("meter", String(result.meter ?? ""));
-    for (const l of result.lines) m.set(String(l.n), l.unscannable ? "unscannable" : `${sameReading(l.sadr)}|${sameReading(l.ajuz)}`);
+  if ((section === "meter" || section === "verse") && Array.isArray(result?.lines)) {
+    if (section === "meter") m.set("meter", String(result.meter ?? ""));
+    for (const l of result.lines) m.set(String(l.n), l.not_verse ? "prose" : l.unscannable ? "unscannable" : `${sameReading(l.sadr)}|${sameReading(l.ajuz)}`);
     return m;
   }
+  if (section === "harakat" && !output?.plain) {
+    (output?.lines ?? []).forEach((l: string, i: number) => l.split(/[ |]+/).filter(Boolean).forEach((w, k) => m.set(`${i}:${k}`, sameReading(w))));
+    return m;
+  }
+  if (section === "evidence") {
+    for (const v of output?.verses ?? []) { const [, ...rest] = partsOf(section, null, { verses: [{ ...v, refs: [] }] })[0].split(":"); m.set(`${v.start}-${v.end}`, rest.join(":")); for (const r of v.refs ?? []) m.set("ref:" + r, "yes"); }
+    return m;
+  }
+  if (section === "gloss") { for (const g of output?.glosses ?? []) m.set(g.key, g.entry); return m; }
+  if (section === "author") { m.set("died", output?.unknown ? "unknown" : String(output?.died_ce)); if (!output?.unknown) m.set("free", output?.free ? "yes" : "no"); return m; }
+  if (section === "isnad" && !output?.none) { for (const k of output?.marks ?? []) m.set(`${k.start}-${k.end}:${k.pair ?? ""}`, k.who ? `${k.label}=${k.who}` : k.label); return m; }
+  if (section === "rijal") m.set("same", output?.same === false ? "no" : "yes");
   for (const p of partsOf(section, result, output)) {
+    if (section === "rijal" && p === "other") continue;
     const s = p.split(":");
     if (SETS.has(section)) m.set(p, "yes");
     else if (MARKED.has(section)) m.set(s.slice(1).join(":") || "none", s[0]);
@@ -55,10 +79,10 @@ export function placesOf(section: string, result: any, output: any): Map<string,
   }
   return m;
 }
-/** «I cannot»: a line its reader could not scan. */
-const passed = (a: string) => a === "unscannable";
+/** «I cannot»: a line its reader could not scan, an author whose years nobody found. */
+const passed = (a: string) => a === "unscannable" || a === "unknown";
 /** Kinds where a reader finds things: what one found and another passed over is a difference to settle. */
-const finds = (section: string) => SETS.has(section) || MARKED.has(section);
+const finds = (section: string) => SETS.has(section) || MARKED.has(section) || section === "scanhead";
 
 // ---------- how two answers for one place stand to each other ----------
 
@@ -70,7 +94,11 @@ const toks = (s: string): Tok[] => { let at = 0; return s.split("+").map((p) => 
 
 export function relate(section: string, a: string, b: string): Relation {
   if (a === b) return "same";
-  if (section === "meter") return marksWithin(a, b) || marksWithin(b, a) ? "finer" : "conflict";
+  if (section === "meter" || section === "verse" || section === "harakat") return marksWithin(a, b) || marksWithin(b, a) ? "finer" : "conflict";
+  // The same yes shown by another place of the passage is the same yes.
+  if (PASSAGES.has(section)) { const bare = (s: string) => s.split(":").map((x) => (/^\d*-\d*$/.test(x) ? "" : x)).join(":"); return bare(a) === bare(b) ? "finer" : "conflict"; }
+  // A name marked, and the same name marked and linked to its entry.
+  if (section === "isnad") return a.split("=")[0] === b.split("=")[0] && (!a.includes("=") || !b.includes("=")) ? "finer" : "conflict";
   if (section !== "irab") return "conflict";
   const A = toks(a), B = toks(b);
   for (const p of A) for (const q of B) {
@@ -97,11 +125,117 @@ const detail = (s: string) => s.split("+").length * 40 + s.split("+").filter((p)
 
 // ---------- settling ----------
 
-/** `group` names the person behind an owner, so linked accounts count once. Each person's latest reading counts. */
-export function settle(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Place[] {
+/** Each person's latest reading, and what it says for each place. */
+function readAt(section: string, readings: Reading[], group: (owner: string) => string) {
   const latest = new Map<string, Reading>();
   for (const r of sameQuotes(sameMarks(readings.map((r) => ({ ...r, section }))), section)) latest.set(group(r.owner), r);
-  const read = [...latest].map(([who, r]) => ({ who, family: r.family, at: placesOf(section, r.result, r.output) })), keys = [...new Set(read.flatMap((r) => [...r.at.keys()]))];
+  const L = [...latest], typed = section === "scan" ? typedPlaces(L.map(([, r]) => r)) : null;
+  const read = L.map(([who, r], i) => ({ who, family: r.family, at: typed ? typed[i] : placesOf(section, r.result, r.output) }));
+  let keys = [...new Set(read.flatMap((r) => [...r.at.keys()]))];
+  // «There is nothing here» is not a place of its own once a reader found something: each thing found is.
+  if (finds(section) && keys.length > 1) keys = keys.filter((k) => k !== "none" && k !== "plain" && k !== "blank");
+  return { read, keys, latest: L.map(([, r]) => r) };
+}
+
+/** A word of a typed page: where it stands in the typing (a verse's half, a note, a paragraph), and the word as compared. */
+interface Typed { at: (string | number)[]; start: number; end: number; key: string; raw: string }
+function typedWords(r: any): Typed[] {
+  const out: Typed[] = [], add = (at: (string | number)[], s: unknown) => { for (const m of String(s ?? "").matchAll(/\S+/g)) { const key = matchKey(m[0]).replace(/ /g, ""); if (key) out.push({ at, start: m.index, end: m.index + m[0].length, key, raw: m[0] }); } };
+  const mark = (key: string) => out.push({ at: [], start: 0, end: 0, key, raw: key });
+  if (r?.blank) mark("(blank)");
+  (r?.verses ?? []).forEach((v: any, i: number) => { add(["verses", i, "sadr"], v.sadr); mark("|"); add(["verses", i, "ajuz"], v.ajuz); mark("/"); });
+  (r?.notes ?? []).forEach((n: any, i: number) => { mark("#" + n.n); add(["notes", i, "text"], n.text); });
+  if (r?.prose?.length) mark("¶"); // paragraphs are not compared: the words are, whatever the paragraphs
+  (r?.prose ?? []).forEach((p: any, i: number) => add(["prose", i], p));
+  return out;
+}
+/** Every typing of a page, laid word against word over the first one: the key is the word's place in the first. */
+function typedPlaces(readings: Reading[]): Map<string, string>[] {
+  const frame = typedWords(readings[0]?.result).map((w) => w.key);
+  return readings.map((r, i) => { const m = new Map(frame.map((w, k) => [String(k), w])); if (i) for (const [k, v] of layOver(frame, typedWords(r.result).map((w) => w.key))) m.set(String(k), v); return m; });
+}
+/** What `b` has at each word of `a` where they differ, in the words of `say`. Spaces are no difference: «و بابه» is «وبابه». */
+export function layOver(a: string[], b: string[], say: string[] = b): Map<number, string> {
+  const out = new Map<number, string>();
+  let s = 0, e = 0;
+  while (s < a.length && s < b.length && a[s] === b[s]) s++;
+  while (e < a.length - s && e < b.length - s && a[a.length - 1 - e] === b[b.length - 1 - e]) e++;
+  const A = a.slice(s, a.length - e), B = b.slice(s, b.length - e), S = say.slice(s, b.length - e), n = A.length, m = B.length;
+  if (!n && !m) return out;
+  const W = m + 1, L = new Uint16Array((n + 1) * W);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * W + j] = A[i] === B[j] ? L[(i + 1) * W + j + 1] + 1 : Math.max(L[(i + 1) * W + j], L[i * W + j + 1]);
+  const run = (i0: number, i1: number, j0: number, j1: number) => {
+    const x = A.slice(i0, i1), z = B.slice(j0, j1), y = S.slice(j0, j1);
+    if (x.join("") === z.join("")) return;
+    if (!x.length) { const k = Math.max(0, s + i0 - 1); out.set(k, `${out.get(k) ?? a[k] ?? ""} ${y.join(" ")}`.trim()); return; }
+    if (x.length === y.length) return x.forEach((w, k) => { if (w !== z[k]) out.set(s + i0 + k, y[k]); });
+    x.forEach((_, k) => out.set(s + i0 + k, k ? "" : y.join(" ")));
+  };
+  let i = 0, j = 0, i0 = 0, j0 = 0;
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { run(i0, i, j0, j); i++; j++; i0 = i; j0 = j; }
+    else if (L[(i + 1) * W + j] >= L[i * W + j + 1]) i++; else j++;
+  }
+  run(i0, n, j0, m);
+  return out;
+}
+
+/** Where an item stands: closed when every place is agreed, settled or both; what waits for a second reader; what is in dispute. */
+export interface Standing { places: Place[]; closed: boolean; waiting: number; open: string[]; readers: number }
+export function standingOf(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Standing {
+  const places = settle(section, readings, thirds, group), readers = new Set(readings.map((r) => group(r.owner))).size;
+  const met = CHOSEN.has(section) && new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1;
+  const waiting = met ? 0 : places.filter((p) => p.state === "one").length, open = openPlaces(places);
+  // Two readers who both found nothing agree on it, when they are of two families.
+  const nothing = !places.length && new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1;
+  return { places, closed: nothing || (places.length > 0 && !waiting && !open.length), waiting: places.length ? waiting : nothing ? 0 : 1, open, readers };
+}
+/** How many places stand at each state, for a page to show. */
+export const tally = (p: Place[]) => p.reduce((n, x) => { n[x.state]++; return n; }, { one: 0, agreed: 0, settled: 0, both: 0, open: 0 } as Record<State, number>);
+
+/**
+ * One reading to show: the reader whose words stand in most places, with every other place as it was agreed or settled.
+ * For the kinds shown whole (a vowelling, a parsing, a typed page); the others count each mark or passage by itself.
+ */
+export function agreedReading(section: string, readings: Reading[], places: Place[], group: (owner: string) => string = (o) => o): { result: any; output: any } | null {
+  if (!readings.length) return null;
+  const { read, latest } = readAt(section, readings, group), at = new Map(places.map((p) => [p.key, p]));
+  const fits = (i: number, p: Place) => { const a = read[i].at.get(p.key); return a !== undefined && relate(section, a, p.answers[0]) === "same"; };
+  const score = read.map((_, i) => places.filter((p) => p.state !== "open" && fits(i, p)).length), best = score.reduce((b, n, i) => (n >= score[b] ? i : b), 0);
+  const base = latest[best];
+  if (read.length < 2 || !["meter", "irab", "verse", "scan"].includes(section)) return { result: base.result, output: base.output };
+  const result = structuredClone(base.result), output = structuredClone(base.output), wrong = places.filter((p) => p.state !== "open" && !fits(best, p));
+  const from = (p: Place) => latest[read.findIndex((_, i) => fits(i, p))];
+  if (section === "irab") for (const p of wrong) {
+    const [n, half, i] = p.key.split(":"), src = from(p)?.result?.lines?.find((l: any) => String(l.n) === n)?.[half]?.[+i], line = result?.lines?.find((l: any) => String(l.n) === n);
+    if (src && line?.[half]) line[half][+i] = src;
+  }
+  if (section === "meter" || section === "verse") for (const p of wrong) {
+    const src = from(p); if (!src) continue;
+    if (p.key === "meter") { result.meter = src.result.meter; continue; }
+    const put = (list: any[] | undefined, other: any[] | undefined) => { const i = list?.findIndex((l) => String(l.n) === p.key) ?? -1, o = other?.find((l) => String(l.n) === p.key); if (!list) return; if (i >= 0) { if (o) list[i] = o; else list.splice(i, 1); } else if (o) list.push(o); };
+    put(result.lines, src.result.lines); put(output?.lines, src.output?.lines); put(output?.unscannable, src.output?.unscannable); put(output?.not_verse, src.output?.not_verse);
+  }
+  if (section === "scan" && wrong.length) return agreedScan(latest, places, read.map((r) => r.at));
+  return { result, output };
+}
+/** A page's places count the first typing's words, so what was agreed is written over that typing, word by word, in the
+ *  spelling of a reader who typed it so (the places themselves are compared with hamzas and dots folded). */
+function agreedScan(latest: Reading[], places: Place[], at: Map<string, string>[]) {
+  const words = typedWords(latest[0].result), keys = words.map((w) => w.key), result = structuredClone(latest[0].result);
+  const typedBy = latest.map((r) => { const L = typedWords(r.result); return layOver(keys, L.map((w) => w.key), L.map((w) => w.raw)); });
+  for (const p of [...places].sort((x, y) => +y.key - +x.key)) {
+    const w = words[+p.key]; if (!w?.at.length || p.state === "open" || p.answers[0] === w.key) continue;
+    const by = at.findIndex((m) => m.get(p.key) === p.answers[0]), raw = by > 0 ? typedBy[by].get(+p.key) ?? p.answers[0] : p.answers[0];
+    const box = w.at.length === 3 ? result[w.at[0]][w.at[1]] : result[w.at[0]], k = w.at.at(-1)!;
+    box[k] = (box[k].slice(0, w.start) + raw + box[k].slice(w.end)).replace(/ {2,}/g, " ").trim();
+  }
+  return { result, output: latest[0].output };
+}
+
+/** `group` names the person behind an owner, so linked accounts count once. Each person's latest reading counts. */
+export function settle(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Place[] {
+  const { read, keys } = readAt(section, readings, group);
   return keys.map((key) => {
     const said = read.flatMap((r) => { const a = r.at.get(key); return a !== undefined ? [{ who: r.who, family: r.family, a }] : finds(section) ? [{ who: r.who, family: r.family, a: "no" }] : []; });
     const tried = said.filter((v) => !passed(v.a)), votes = tried.length ? tried : said;

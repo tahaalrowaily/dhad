@@ -90,3 +90,55 @@ test("the company behind a model's name", () => {
   assert.deepEqual(["claude-sonnet-5-5", "deepseek/deepseek-v4.1-flash", "gpt-6.3-astra", "gemini-4-hydrogen", "unknown", ""].map(familyOf), ["claude", "deepseek", "gpt", "gemini", null, null]);
   assert.equal(relate("gloss", "x", "y"), "conflict");
 });
+
+// ---------- typed pages, verses in books, passages ----------
+import { standingOf, agreedReading, layOver, tally } from "../src/settle.ts";
+const page = (owner: string, family: string, result: any): Reading => ({ owner, family, result, output: null });
+
+test("a typed page is compared word by word, whatever its paragraphs and spaces", () => {
+  const a = page("a", "claude", { verses: [{ sadr: "وصدر أراح الليل", ajuz: "تضاعف فيه الحزن" }], prose: ["قال أبو عمرو و بابه", "ثم رجع"] });
+  const b = page("b", "gpt", { verses: [{ sadr: "وصدر اراح الليل", ajuz: "تضاعف فيه الخزن" }], prose: ["قال أبو عمرو وبابه ثم رجع"] });
+  const s = standingOf("scan", [a, b]);
+  assert.equal(s.open.length, 1); assert.equal(s.closed, false); assert.equal(tally(s.places).agreed, s.places.length - 1);
+  const c = standingOf("scan", [a, b], [{ owner: "c", family: "gemini", answers: { [s.open[0]]: ["الخزن"] } }]);
+  assert.equal(c.closed, true);
+  assert.equal(agreedReading("scan", [a, b], c.places)!.result.verses[0].ajuz, "تضاعف فيه الخزن");
+});
+
+test("laying one typing over another: a word more, a word less, two for one", () => {
+  const over = (a: string, b: string) => [...layOver(a.split(" "), b.split(" "))];
+  assert.deepEqual(over("ا ب ج د", "ا ب ج د"), []);
+  assert.deepEqual(over("ا ب ج د", "ا ب د"), [[2, ""]]);
+  assert.deepEqual(over("ا ب د", "ا ب ج د"), [[1, "ب ج"]]);
+  assert.deepEqual(over("ا ب ج د", "ا س د"), [[1, "س"], [2, ""]]);
+  assert.deepEqual(over("ا بج د", "ا ب ج د"), []);
+});
+
+test("a verse in a book settles line by line; prose against verse is a dispute", () => {
+  const v = (n: number, sadr: string) => ({ n, sadr, ajuz: "بِسِقْطِ" });
+  const s = standingOf("verse", [page("a", "claude", { lines: [v(1, "قِفَا"), v(2, "نَبْكِ")] }), page("b", "gpt", { lines: [v(1, "قِفَا"), { n: 2, not_verse: true }] })]);
+  assert.deepEqual(s.places.map((p) => p.state), ["agreed", "open"]);
+});
+
+test("the same yes shown by other words of the passage agrees; yes against no does not", () => {
+  const l = (owner: string, family: string, links: any[]): Reading => ({ owner, family, result: null, output: { links } });
+  const yes = (id: string, start: number, end: number) => ({ id, yes: true, quote: { start, end } });
+  const s = standingOf("sharh", [l("a", "claude", [yes("c1", 0, 20), yes("c2", 5, 9)]), l("b", "gpt", [yes("c1", 50, 90), { id: "c2", yes: false }])]);
+  assert.deepEqual(s.places.map((p) => [p.key, p.state]), [["c1", "agreed"], ["c2", "open"]]);
+});
+
+test("two families who both found nothing close the item; what one found and the other passed over is a dispute", () => {
+  const m = (owner: string, family: string, marks: any[]): Reading => ({ owner, family, result: null, output: marks.length ? { marks } : { none: true, marks: [] } });
+  assert.equal(standingOf("names", [m("a", "claude", []), m("b", "gpt", [])]).closed, true);
+  assert.equal(standingOf("names", [m("a", "claude", [])]).closed, false);
+  const s = standingOf("names", [m("a", "claude", []), m("b", "gpt", [{ label: "place", start: 1, end: 5 }])]);
+  assert.deepEqual(s.open, ["1-5:"]);
+});
+
+test("the reading shown takes each word from the reader whose word stood", () => {
+  const a = irab("a", "claude", [W("الصَّبْرُ", "مبتدأ", "رفع"), W("جَمِيلٌ", "نعت", "رفع")]), b = irab("b", "gpt", [W("الصَّبْرُ", "فاعل", "رفع"), W("جَمِيلٌ", "خبر", "رفع")]);
+  const key = (i: number, w: any) => placesOf("irab", { lines: [{ n: 1, sadr: [w], ajuz: [] }] }, null).get("1:sadr:0")!;
+  const s = standingOf("irab", [a, b], [{ owner: "c", family: "gemini", answers: { "1:sadr:0": [key(0, W("الصَّبْرُ", "مبتدأ", "رفع"))], "1:sadr:1": [key(1, W("جَمِيلٌ", "خبر", "رفع"))] } }]);
+  assert.equal(s.closed, true);
+  assert.deepEqual(agreedReading("irab", [a, b], s.places)!.result.lines[0].sadr.map((w: any) => w.role), ["مبتدأ", "خبر"]);
+});

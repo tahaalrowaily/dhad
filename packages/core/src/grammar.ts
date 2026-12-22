@@ -333,7 +333,7 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
     if (!c || !(r.cases.includes(c) || (r.kind === "noun" && c === "مبني"))) { faults.push(`${at}: a ${k.role} is ${r.cases.join(" or ")}, not ${c ?? "unstated"} (${r.chapter})`); continue; }
     if (r.kind === "particle") {
       const list = PARTICLES[k.role];
-      if (list && !asListed(list, k.t) && !mergedParticle(k, toks) && !joined(k)) { faults.push(`${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`); continue; }
+      if (list && !asListed(list, k.t) && !mergedParticle(k, toks) && !joined(k)) { faults.push(k.role === "حرف شرط" && /^[أإئ]?[أإائ]?[نن]$/.test(matchKey(k.t)) ? `${at}: «${k.t}» of a condition gives its verbs جزم: its role here is «حرف جزم»` : `${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`); continue; }
       if (opts.strict && k.role === "حرف") {
         const named = Object.keys(PARTICLES).filter((n) => PARTICLES[n].includes(matchKey(k.t)) || mergedParticle({ ...k, role: n }, toks));
         if (named.length) { faults.push(`${at}: name what the particle does here instead of the bare «حرف»: one of ${named.join("، ")}`); continue; }
@@ -373,7 +373,7 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
     // A call may leave its particle out («رَبَّنَا»), but one that is written is named.
     const called = k.role === "منادى" && k.of === undefined && toks[k.idx - 1]?.role !== "حرف نداء";
     if (r.of && !head && !called && !before) { faults.push(`${at}: a ${k.role} needs "of": the word it depends on (${r.of.join(" / ")})`); continue; }
-    if (r.of && head && !r.of.includes(head.role) && !actsAsVerb(head, k.role, k, toks)) { faults.push(`${at}: a ${k.role} depends on a ${r.of.join(" / ")}, not a ${head.role}`); continue; }
+    if (r.of && head && !r.of.includes(head.role) && !actsAsVerb(head, k.role, k, toks)) { faults.push(`${at}: a ${k.role} depends on a ${r.of.join(" / ")}, not a ${head.role}${head.role === "فعل مقاربة" ? "; the noun of كاد وأخواتها is «اسم كاد»" : ""}`); continue; }
     if (r.follows && !before) {
       if (!head) { faults.push(`${at}: a ${k.role} needs "of": the word it follows`); continue; }
       const hc = head.case === "مبني" ? head.place : head.case, mine = c === "مبني" ? k.place : c;

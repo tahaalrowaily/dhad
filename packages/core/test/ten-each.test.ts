@@ -2,7 +2,7 @@
 // answer that was right and refused, or wrong and taken.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, otherWording, partsOf, poetBefore, proofProblem, sameLetters, settle, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
+import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, otherWording, partsOf, poetBefore, proofProblem, sameLetters, settle, standingOf, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
 
 const ok = (v: any) => assert.equal(v.verdict, "ACCEPTED", v.reason), no = (v: any, re: RegExp) => { assert.equal(v.verdict, "REJECTED"); assert.match(v.reason, re); };
 const record = (section: string, text: string, words: string, r: any, more: any = {}) => {
@@ -51,6 +51,24 @@ test("places: the exact spelling first, a word without the particle written on t
   assert.equal(at("الشام"), "الشام");
   const saj = "قال له كتاب وجاء له كتاب وسار", r = fillOffsets({ runs: [{ clauses: [{ text: "له كتاب" }, { text: "له كتاب" }] }] }, saj).runs[0].clauses;
   assert.ok(r[1].start > r[0].start);
+});
+
+test("rhymed prose one reader passed over is no dispute, and does not keep the part waiting", () => {
+  const r = (owner: string, family: string, clauses: [number, number][][]) => ({ owner, family, result: {}, output: { runs: clauses.map((c) => ({ clauses: c, letter: "ن" })) } }), st = standingOf("saj", [r("x", "claude", [[[0, 20], [21, 40]]]), r("y", "gpt", [[[0, 20], [21, 40]], [[60, 80], [81, 99]]])]);
+  assert.equal(st.places.filter((p) => p.state === "agreed").length, 2); assert.equal(st.places.filter((p) => p.state === "one").length, 2); assert.ok(st.closed); assert.equal(st.open.length, 0);
+});
+
+test("a name is one name wherever each reader marked it first", () => {
+  const text = "دخل دمشق وخرج خالد بن يزيد من دمشق ثم قيل لخالد بن يزيد أقم بها يوم حنين وللبيهقي فيه خبر عن أبي بكر، قال البيهقي", mark = (label: string, w: string, nth = 0) => { let i = -1; for (let k = 0; k <= nth; k++) i = text.indexOf(w, i + 1); return { label, start: i, end: i + w.length }; };
+  const read = (marks: any[]) => { const v = checkMarkup("names", { id: "names/b/part001", section: "names", text } as any, { task: "names/b/part001", marks }); ok(v); return v.output; };
+  const a = read([mark("place", "دمشق"), mark("person", "خالد بن يزيد"), mark("place", "حنين"), mark("person", "وللبيهقي")]), b = read([mark("place", "دمشق", 1), mark("person", "لخالد بن يزيد"), mark("day", "حنين"), mark("person", "البيهقي")]);
+  const P = settle("names", [{ owner: "x", family: "claude", result: {}, output: a }, { owner: "y", family: "gpt", result: {}, output: b }]);
+  assert.equal(P.length, 4); assert.equal(P.filter((p) => p.state === "agreed").length, 3); assert.deepEqual(P.filter((p) => p.state === "open").map((p) => [...p.answers].sort()), [["day", "place"]]);
+});
+
+test("one figure under two names is one place with two answers", () => {
+  const r = (owner: string, family: string, marks: any[]) => ({ owner, family, result: {}, output: { marks } }), P = settle("rhetoric", [r("x", "claude", [{ label: "metaphor", start: 40, end: 50 }, { label: "simile", start: 90, end: 110 }]), r("y", "gpt", [{ label: "simile", start: 38, end: 52 }, { label: "simile", start: 92, end: 110 }])]);
+  assert.equal(P.length, 2); assert.deepEqual(P.filter((p) => p.state === "open").map((p) => [...p.answers].sort()), [["metaphor", "simile"]]); assert.equal(P.filter((p) => p.state === "agreed").length, 1);
 });
 
 test("a verse a dictionary quotes in another narration is still the diwan's line", () => {

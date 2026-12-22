@@ -132,7 +132,7 @@ export function checkProverbSubmission(task: ProverbTask, sub: ProverbSubmission
       if (wordCount(matchKey(x.text)) > 8) { faults.push(`${at}: who first said it is a name, at most 8 words`); continue; }
       // «أول من قال ذلك فلان», «المثل لفلان», «هذا من قول أكثم بن صيفي», «قاله فلان».
       const said = matchKey(before);
-      if (!/اول من (قال|نطق|تكلم)/.test(said.slice(-60)) && !/(المثل|المثل ل|من (قول|كلام|امثال|حكم)|(قائل|قال|تمثل)(ه|ها|به)?)\s*$/.test(said)) { faults.push(`${at}: «who first said it» stands after words that say so («أول من قال ذلك», «المثل لـ», «هذا من قول», «قاله»); end the piece before it there`); continue; }
+      if (!/اول من (قال|نطق|تكلم)/.test(said.slice(-60)) && !/(المثل|المثل ل|من (قول|كلام|امثال|حكم)|(قائل|قال|تمثل)(ه|ها|به)?)\s*$/.test(said) && !(/(^| )و?هو$/.test(said) && /^ل/.test(matchKey(x.text)))) { faults.push(`${at}: «who first said it» stands after words that say so («أول من قال ذلك», «المثل لـ», «هذا من قول», «قاله»); end the piece before it there`); continue; }
     }
     out.push(`${i}:${x.type}:${wordCount(matchKey(x.text))}${x.ref ? ":" + x.ref : ""}`);
     before = x.text;

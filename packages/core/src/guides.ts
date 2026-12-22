@@ -76,7 +76,7 @@ export const GUIDES: Record<string, Guide> = {
       "A particle has its role and nothing else: no case, no sign, no \"of\". Pause signs and ۞ are not words: leave them out. The تْ of the feminine stays inside its verb («قَالَتْ» one part). A vowel put there only to meet the next word («قُلِ ٱللَّهُ») is not the sign: the sign is سكون.",
       "\"of\" also for these: حال has the verb it happens with, مستثنى has إلا, خبر إن has إنّ. مفعول مطلق whose verb is not said («سُبْحَانَ ٱللَّهِ») has none.",
       "Sentence before word: a predicate that is a sentence or a phrase has no word of its own; do not give its first word the role خبر.",
-      "The ف that answers a condition («إن تزرنا فأهلًا») is حرف رابط; إذا of surprise («فإذا الأسد») is حرف مفاجأة; «يا» with nobody called («يا ليت») is حرف تنبيه. كاد، عسى، أوشك are فعل مقاربة with \"root\", not فعل ناقص.",
+      "The ف that answers a condition («إن تزرنا فأهلًا») is حرف رابط; إذا of surprise («فإذا الأسد») is حرف مفاجأة; «يا» with nobody called («يا ليت») is حرف تنبيه. كاد، عسى، أوشك are فعل مقاربة with \"root\", not فعل ناقص, and their noun is اسم كاد; the verb after them is a plain فعل مضارع. «إِنْ» of a condition is حرف جزم. The noun of ما that works as ليس is اسم ما, its predicate خبر ما; نعم and بئس are فعل مدح أو ذم, with a فاعل and a مخصوص.",
       "The alif a rhyme lengthens a fatha into («نَوْفَلَا») changes nothing: the sign is فتحة. Before the ya of the speaker («غَنَمِي») the sign is مقدرة. «تَكُ» is جزم by سكون.",
     ],
     judge: [
@@ -96,7 +96,9 @@ export const GUIDES: Record<string, Guide> = {
       "simile: from the first word of the thing likened to the last word of what it is likened to, the word of likeness inside.",
       "metaphor: the shortest run that shows it: the borrowed word and the word that proves it is borrowed, usually two to four words («أنشبت أظفارها»).",
       "metonymy: the expression itself, not the sentence around it.",
-      "A pair: the two words alone, each once, the two that stand nearest each other.",
+      "A pair: the two words alone, each once, the two that stand nearest each other, or the two that answer each other in the two halves.",
+      "The same words are never two figures: when they are a likeness, ask first whether both sides are named (simile), then whether the words cannot be literally true (metaphor), then whether they can (metonymy), and stop at the first yes. A pair inside a simile or a metaphor is still marked.",
+      "In prose or a narration with no figure at all: \"marks\": [], \"none\": true.",
       "A mark that runs from the first half of a line into the second is copied with the «…» that stands between them, as the task's text has it.",
       "contrast (مقابلة): two or more things answered in order by their opposites: mark the whole of it, and do not mark its words again as antithesis.",
       "Go line by line, and ask of every line the six questions in this order: simile? metaphor? metonymy? antithesis? contrast? wordplay? Mark every clear one, not the best few. Name the lines where you found nothing in \"none\": [3, 7]: a line without a mark that is not there is refused.",
@@ -119,6 +121,7 @@ export const GUIDES: Record<string, Guide> = {
       "Mark the longest name as it stands: ism, ابن and what follows, kunya, laqab and nisba together in one mark («أبو الطيب المتنبي», «يا ابن إسحق» → «ابن إسحق»). Never mark a name inside another name.",
       "بنو / بني / آل is part of the tribe's name. «سيف الدولة», «ذو القرنين» are names. The word before a name (الشيخ، وادي، مدينة، جبل) is left out, unless it belongs to the name («وادي القرى», «مكة المكرمة» → «مكة»).",
       "Copy whole written words: a و، ب or ل written on to the name stays with it.",
+      "A name has twelve words at most: a longer one is cut after the last whole «ابن …» that fits. «أبو الحسن» and «أبي الحسن» are one way of writing. «الصحابة»، «التابعون»، «المسلمون» are no names. «بصفين»، «عام تبوك» are places when no يوم or غزوة comes before.",
       "Each name once, where it first comes; the same man by another name (his kunya) is a mark of his own.",
       "A famous person, beloved (ليلى، هند) or prophet used as a likeness is still person.",
       "The same name written another way («مكة» and «بمكة» aside: «سعد» and «سعد بن أبي وقاص») is a mark of its own, once for each way it is written.",
@@ -190,7 +193,7 @@ export const GUIDES: Record<string, Guide> = {
       "said_by: only the name after «أول من قاله» or «المثل لـ»; the words before the name are authority.",
       "A verse is one piece with both its halves; two verses that follow one another are two pieces.",
       "و and ف stay at the head of the piece they open.",
-      "«هذا من قول أكثم بن صيفي», «قاله فلان»: the words before the name are authority and the name is said_by. «المثل لعبيد»: authority «المثل», said_by «لعبيد». Each line of verse is a piece. Words that explain the proverb or tell its story are gloss; text is only for what does neither (a reference, a word on another book).",
+      "«هذا من قول أكثم بن صيفي», «قاله فلان»: the words before the name are authority and the name is said_by. «المثل لعبيد»: authority «المثل», said_by «لعبيد»; «وقيل هو لجابر» in the same way. Each line of verse is a piece. Words that explain the proverb or tell its story are gloss; text is only for what does neither (a reference, a word on another book).",
     ],
     judge: ["text is for what is none of these: if you have used it for more than a few words, look again."],
     last: "Would a reader who opened only meaning and story understand the proverb?",
@@ -236,7 +239,8 @@ export const GUIDES: Record<string, Guide> = {
     hard: ["verse only for real verse: two halves that scan and, where there are more, one rhyme. heading only for words that name what follows, at most 15."],
     same: [
       "A heading is marked without its number or brackets, with باب / فصل / ذكر when they open it. Each verse is a mark of its own, both halves, without «قال الشاعر».",
-      "The name at the head of an entry in a book of lives or words is a heading when the print sets it apart, not when the entry runs on from it. A half line alone is no verse here. A verse printed as one line of prose is a verse: give its second half in \"ajuz\".",
+      "In a book of lives or of words, the file opens each entry with ### : the name there is a heading, every time, even when the sentence runs on from it; take it to the end of the lineage, 15 words at most. A half line alone is no verse here.",
+      "A verse is one mark, both halves in \"text\"; printed as one line of prose, or cut by a page mark, it gives its second half in \"ajuz\" too: the last words of \"text\". The file's own signs (~~, #, PageV01P002, ms09) may be left out of what you copy.",
       "A part that has none of these: \"marks\": [], \"none\": true.",
     ],
     judge: ["A sentence that begins a subject but is part of the running text is not a heading."],
@@ -260,8 +264,9 @@ export const GUIDES: Record<string, Guide> = {
   gist: {
     hard: ["The author's own sentences, copied exactly: never a word of yours. One to three, each whole, 8 to 60 words."],
     same: [
-      "Take the sentence that states the subject, the rule or the story's point, not an example, a chain of narrators, a verse or a quotation from another book. Where the part treats one subject, one sentence may be enough.",
-      "A part with no sentence of the author's that tells its subject (a list, a chain and its text, verses alone, contents): \"marks\": [], \"none\": true.",
+      "Take the sentence that states the subject, the rule or the story's point, not an example, a chain of narrators, a verse or a quotation from another book. Where the part treats one subject, one sentence may be enough. Of several that would do, the first in the text is taken.",
+      "A sentence ends where its meaning is complete, at a full stop or, where the print has none, at «؛» or a new line; not at a comma in the middle of what is said.",
+      "A part with no sentence of the author's that tells its subject (a list, a chain and its text, verses alone, contents), and a part of scattered notes on another book or of a novel that tells no one thing: \"marks\": [], \"none\": true.",
     ],
     judge: ["A sentence is right for the summary when a reader who sees only it knows what the part is about."],
     last: "Read your sentences alone, in order: do they tell what the part is about?",
@@ -278,9 +283,9 @@ export const GUIDES: Record<string, Guide> = {
       "The runs are listed in the order of the text. A part with no rhymed prose in it is \"runs\": []; that is an answer.",
     ],
     same: [
-      "Cut a clause at the natural pause, after its last word; the و that opens the next clause belongs to the next. Take a run as far as it goes; when the letter changes, a new run begins. Two clauses that share only ا or ه at the end need the letter before it to agree too.",
+      "Cut a clause at the natural pause, after its last word; the و that opens the next clause belongs to the next. Two clauses are a run («الصفرة خضاب المسلمين، والحمرة خضاب المؤمنين»): most of what readers miss is such a pair, in the middle of plain prose. Take a run as far as it goes; when the letter changes, a new run begins. The ا of a word with tanween is not heard at a pause: «كتابًا» and «حسابًا» rhyme on the ب, «كتابًا» and «علمًا» do not. Two clauses that share only ه need the letter before it to agree too.",
       "What rhymes is the word, not what is joined to it: with one shared pronoun (كتابه، حسابه) the letter before it must agree; «شيوخكم» and «منازلكم» do not rhyme. The very same word at both ends is no rhyme.",
-      "Words that end in the long alif, written ى or ا, rhyme together («الهدى»، «الدجى»). Rhymed prose inside a prayer, a letter or a saying quoted in the book counts; the Quran does not.",
+      "Words that end in the long alif, written ى or ا, rhyme together by it alone («الهدى»، «الدجى»). A short clause in the middle that does not rhyme, of three words at most, does not end the run. Rhymed prose inside a prayer, a letter or a saying quoted in the book counts; the Quran does not.",
     ],
     judge: ["Rhyme that comes by chance in plain prose, with clauses of very different lengths, is not saj': the author must be doing it."],
     last: "Read the run aloud, pausing at each clause: do you hear it?",
@@ -512,7 +517,7 @@ const RECORD_SAME: Record<string, string[]> = {
     "Which reader reads with إمالة or إدغام as a rule for all such words is this kind; how he reads one word of a verse is not. «تقدم في الإمالة», a chapter's name, or the word in its plain sense («إخفاء ليلة القدر»): no.",
   ],
   person: [
-    "\"name\" runs from his first name to the end of his lineage or his last نسبة, without the titles before it («شهاب الدين»، «القدوة»); where an explanation or a date cuts it, stop there. A heading and then the name again: the fuller one.",
+    "\"name\" runs from his first name, or the kunya right before it («أبو الحسن علي بن …»), to the end of his lineage and the نسبة that follows it, without the titles before it («شهاب الدين»، «القدوة»); titles after it and what follows them are left out; where an explanation or a date cuts it, stop there. A heading and then the name again: the fuller one.",
     "\"known\" only where the entry says so («المعروف بـ», «الملقب», «يعرف بابن …»). \"from\" is a town by its own name, or the نسبة as written («الدمشقي») when there is no other; of several, where he settled. \"was\" is one trade or post, the first.",
     "Years are numbers with their century (890). «في حدود»، «بعد»، «وفيها» with no year in sight: leave them out.",
     "An entry on a نسبة that names one man is his; one that names several is no.",
@@ -583,8 +588,8 @@ const RECORD_SAME: Record<string, string[]> = {
     "A word masculine in one of its senses only: \"says\" holds the sense too. A pattern («مفعال يستوي فيه المذكر والمؤنث») with a word beside it: that word; alone, no.",
   ],
   taadi: [
-    "\"verb\" in the form the entry heads it with, past where there is one («عفا»); a verbal noun when the passage has only that. \"how\" is one of the listed values. \"with\" as the passage has it («الباء» or «عن»).",
-    "A list of verbs under a rule, and a poet blamed for one line («عدّاه بالباء ضرورة»): no.",
+    "\"verb\" in the form the entry heads it with, past where there is one («عفا»); where the passage has only a present, the past of that verb («يعطي»: أعطى); a verbal noun when it has only that. \"how\" is one of the listed values. \"with\" as the passage has it («الباء» or «عن»).",
+    "A list of verbs under a rule, and a poet blamed for one line («عدّاه بالباء ضرورة»): no. A line the book explains without blame («عدّاه بإلى لأن فيه معنى …») counts.",
   ],
   mathal: [
     "\"proverb\" is the proverb alone, without «وفي المثل», without a «هو» of the example and without its explanation. A line of poetry that became a proverb counts, and so does one that is also a hadith when the book gives it as a proverb.",
@@ -633,7 +638,7 @@ const RECORD_SAME: Record<string, string[]> = {
     "«لم يستعمل», «لم يسمع منه فعل», «لا يجمع إلا نادرًا» count. \"word\" as it stands there, or the whole phrase when the phrase is what is limited.",
   ],
   shadh: [
-    "\"form\" is the word itself, not its meaning; \"rule\" is a form too («والقياس استحاذ») or the vowel named («الكسر»). A rule of the sentence that is broken counts, with its words.",
+    "\"form\" is the word itself, not its meaning; \"rule\" is a form too («والقياس استحاذ») or the vowel named («الكسر»); when the book gives only the rule and no form, the words of the rule.",
     "Ibn Faris's «ومما شذّ عن الباب» speaks of meaning: no. A شذوذ the author raises only to deny it: no.",
   ],
   ibdal: [

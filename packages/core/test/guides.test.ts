@@ -26,7 +26,8 @@ test("marks: one figure taken a word longer is the same figure", () => {
   const r = (owner: string, start: number, end: number, label = "metaphor") => ({ owner, section: "rhetoric", output: { marks: [{ label, start, end }] } });
   const [a, b, c, d] = sameMarks([r("a", 10, 18), r("b", 10, 24), r("c", 10, 24, "simile"), r("d", 30, 40)]);
   assert.deepEqual(a.output.marks[0], b.output.marks[0]);
-  assert.equal(c.output.marks[0].end, 24); assert.equal(d.output.marks[0].start, 30);
+  // The same words under another name are one place with two answers, for a third reader to settle.
+  assert.equal(c.output.marks[0].end, 18); assert.equal(c.output.marks[0].label, "simile"); assert.equal(d.output.marks[0].start, 30);
   const k = consensus([r("a", 10, 18), r("b", 10, 24)].map((x) => ({ ...x, result: {}, independent: true })) as any);
   assert.equal(k.parts[0].owners, 2);
 });

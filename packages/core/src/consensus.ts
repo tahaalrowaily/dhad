@@ -42,16 +42,23 @@ export function irabKey(p: any): string {
  * mark takes the place of the first it equals, so it counts with it.
  */
 const cover = (a: number[], b: number[]) => { const n = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); return n > 0 && (n === Math.min(a[1] - a[0], b[1] - b[0]) || n / (Math.max(a[1], b[1]) - Math.min(a[0], b[0])) >= 0.5); };
+/** A name as it may stand in a text: «وخالد»، «لخالد»، «للبيهقي», «أبي بكر» are خالد, البيهقي, أبو بكر. */
+const nameForms = (s: string) => { const w = s.replace(/(^| )(?:[وف]?[بل]?)اب[اي](?= )/g, "$1ابو"), out = new Set([w]); for (const x of [w, w.replace(/^[وف]/, "")]) for (const y of [x, x.replace(/^لل/, "ال"), x.replace(/^[بلك]/, "")]) if (y.split(" ")[0].length > 2) out.add(y); return out; };
+export const sameName = (a: string, b: string) => { const B = nameForms(b); return [...nameForms(a)].some((x) => B.has(x)); };
 export function sameMarks<T extends { output?: any; section?: string }>(items: T[]): T[] {
   const seen: any[] = [];
   return items.map((it) => {
-    if (!Array.isArray(it.output?.marks) || it.section === "isnad" || it.section === "said" || it.section === "structure") return it;
+    if (!Array.isArray(it.output?.marks) || it.section === "isnad" || it.section === "said") return it;
     const mine = new Set<any>();
-    const marks = it.output.marks.map((m: any) => {
+    const m0: any[] = it.output.marks, marks = m0.map((m: any) => {
       if (!Number.isInteger(m.start) || m.who || m.label === "chain" || m.label === "narrator") return m;
       const p = m.pair ? (m.pair[0] < m.start ? { ...m, start: m.pair[0], end: m.pair[1], pair: [m.start, m.end] } : m) : m;
-      const f = seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));
+      // A name is the same name wherever in the text each reader first marked it.
+      const f = (p.name ? seen.find((s) => !mine.has(s) && s.label === p.label && s.name && sameName(s.name, p.name)) : undefined) ?? seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));
       if (f) { mine.add(f); return { ...p, start: f.start, end: f.end, ...(f.pair ? { pair: f.pair } : {}) }; }
+      // One figure under two names («المنية أنشبت»: metaphor, metonymy) is one place with two answers, which a third can choose between.
+      const other = (it.section === "rhetoric" || it.section === "names") && !p.pair ? seen.find((s) => !mine.has(s) && !s.pair && s.label !== p.label && cover([s.start, s.end], [p.start, p.end]) && !m0.some((x: any) => x.label === s.label && cover([s.start, s.end], [x.start, x.end]))) : undefined;
+      if (other) { mine.add(other); return { ...p, start: other.start, end: other.end }; }
       seen.push(p); mine.add(p); return p;
     });
     return { ...it, output: { ...it.output, marks } };

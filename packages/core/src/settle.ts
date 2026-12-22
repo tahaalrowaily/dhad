@@ -44,7 +44,7 @@ const PASSAGES = new Set(["occasion", "quotedby", "difev", "record", "place", "s
 const MARKED = new Set(["structure", "isnad", "names", "purpose", "rhetoric", "said"]);
 /** Kinds whose readers choose what to answer (which words are hard, which names they are sure of): what only one of them
  *  answered is no dispute, and does not keep the item waiting. */
-const CHOSEN = new Set(["gloss", "rijal", "titlepage", "source"]);
+const CHOSEN = new Set(["gloss", "rijal", "titlepage", "source", "saj"]);
 /** A word's parts as one text: «letters=role|case|place» joined by «+», which `relate` can read back. */
 export const wordAnswer = (w: any) => (w?.parts?.length ? w.parts : [w]).map((p: any) => `${letters(p?.t ?? p?.w ?? w?.w)}=${irabKey(p)}`).join("+");
 export const letters = (s: unknown) => String(s ?? "").replace(/ٱ/g, "ا").replace(/[^ء-غف-ي]/g, "");
@@ -89,7 +89,7 @@ export function placesOf(section: string, result: any, output: any): Map<string,
 /** «I cannot»: a line its reader could not scan, an author whose years nobody found. */
 const passed = (a: string) => a === "unscannable" || a === "unknown" || a === "unclear:";
 /** Kinds where a reader finds things: what one found and another passed over is a difference to settle. */
-const finds = (section: string) => SETS.has(section) || MARKED.has(section) || section === "scanhead";
+const finds = (section: string) => (SETS.has(section) && section !== "saj") || MARKED.has(section) || section === "scanhead"; // rhymed prose one reader passed over is not denied: the program proved its rhyme
 
 // ---------- how two answers for one place stand to each other ----------
 

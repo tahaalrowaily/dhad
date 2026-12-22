@@ -154,9 +154,10 @@ export function checkMarkup(section: string, task: { id: string; text: string; l
       const a = matchKey(span).replace(/ /g, ""), b = matchKey(task.text.slice(m.pair!.start, m.pair!.end)).replace(/ /g, "");
       // جناس تام is one spelling with two meanings («الأَيْم» a snake, «الأَيِّم» a widow): the same letters in two places.
       if (m.start === m.pair!.start || (a === b && m.label !== "wordplay")) return `${at}: the two words are the same`;
-      if (m.label === "wordplay" && editDistance(a, b) > Math.max(1, Math.floor(Math.max(a.length, b.length) / 2))) return `${at}: the two words of a جناس should look alike («${a}» / «${b}»)`;
+      const bare = (w: string) => w.replace(/^[وف]?(ال|لل|[بلك]ال)?(?=.{3})/, "");
+      if (m.label === "wordplay" && editDistance(bare(a), bare(b)) > Math.max(1, Math.floor(Math.max(bare(a).length, bare(b).length) / 2)) && editDistance(a, b) > Math.max(1, Math.floor(Math.max(a.length, b.length) / 2))) return `${at}: the two words of a جناس should look alike («${a}» / «${b}»)`;
     }
-    out.push({ label: m.label, start: m.start, end: m.end, ...(m.pair ? { pair: [m.pair.start, m.pair.end] } : {}), ...(m.who ? { who: m.who } : {}), ...(m.who && m.no_code ? { no_code: true } : {}), ...(cut ? { cut } : {}) });
+    out.push({ label: m.label, start: m.start, end: m.end, ...(section === "names" ? { name: matchKey(span) } : {}), ...(m.pair ? { pair: [m.pair.start, m.pair.end] } : {}), ...(m.who ? { who: m.who } : {}), ...(m.who && m.no_code ? { no_code: true } : {}), ...(cut ? { cut } : {}) });
     return null;
   };
   for (const [i, m] of ms.entries()) { const why = read(m, i); if (why) faults.push(why); }

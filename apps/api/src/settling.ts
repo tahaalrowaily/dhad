@@ -7,7 +7,8 @@
 // unresolved item with no such task was set aside by the maintainers for a fault in its text.
 
 import { SETTLED, standingOf, agreedReading, knownPlaces, testReading, familyOf, tally, TEST_PLACES, type Reading, type Third, type Place, type Standing } from "../../../packages/core/src/settle.ts";
-import { thirdTask, thirdTest, THIRD_READERS, type ThirdPayload, wanted } from "../../../packages/core/src/third.ts";
+import { thirdTask, thirdTest, THIRD_READERS, type ThirdPayload } from "../../../packages/core/src/third.ts";
+import { wanted } from "../../../packages/core/src/ways.ts";
 import { groupOf, linkedTo } from "./linked.ts";
 
 interface D1Prepared { bind(...v: unknown[]): D1Prepared; first<T = any>(): Promise<T | null>; all<T = any>(): Promise<{ results: T[] }>; run(): Promise<unknown> }
@@ -163,7 +164,8 @@ export async function afterReading(env: SettleEnv, o: { section: string; taskId:
   // Trusted before, and now as many say otherwise: it is in dispute again, and a further AI is asked about those places.
   const again = was && !isThird && o.careful && st.open.length > 0 && standingOf(section, before, w.thirds, group).closed;
   const status = (was && !again) || st.closed ? "done" : st.waiting ? "open" : "unresolved", stmts: D1Prepared[] = [], third = "third/" + item;
-  if (status === "unresolved") {
+  // An item closed before places were compared can still hold places in dispute: a third is asked about those too.
+  if (st.open.length && !st.waiting) {
     const n = thirdTask(item, section, st.places)!, { price, ...payload } = n, spent = w.thirds.length >= THIRD_READERS && !again;
     stmts.push(env.DB.prepare(`INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?1, 'third', ?2, ?3, ?4, ?5) ON CONFLICT (id) DO UPDATE SET payload = excluded.payload, price = excluded.price, data_version = CASE WHEN ?7 = 1 THEN excluded.data_version ELSE tasks.data_version END, status = CASE WHEN tasks.status = 'leased' AND ?6 = 0 THEN 'leased' ELSE excluded.status END`)
       .bind(third, JSON.stringify(payload), price, (again ? AGAIN : "from ") + item, spent ? "unresolved" : "open", isThird ? 1 : 0, again ? 1 : 0));
@@ -196,8 +198,8 @@ export async function restandStatements(env: SettleEnv, section: string, id: str
   const work = w ?? (await workOn(env, [id])).get(id)!;
   if (!work.readings.length) return null;
   const group = await groupOf(env as any, [...work.readings, ...work.thirds].map((r) => r.owner)), st = standingOf(section, work.readings, work.thirds, group);
-  const status = st.closed ? "done" : st.waiting ? "open" : "unresolved", stmts: D1Prepared[] = [env.DB.prepare(`UPDATE tasks SET status = ?${status === "open" ? ", rnd = CASE WHEN rnd < 0 THEN rnd ELSE rnd - 1 END" : ""} WHERE id = ? AND status = 'open'`).bind(status, id)];
-  if (status === "unresolved") {
+  const status = st.closed ? "done" : st.waiting ? "open" : "unresolved", ask = st.open.length && !st.waiting, stmts: D1Prepared[] = [env.DB.prepare(`UPDATE tasks SET status = ?${status === "open" ? ", rnd = CASE WHEN rnd < 0 THEN rnd ELSE rnd - 1 END" : ""} WHERE id = ? AND status = 'open'`).bind(status, id)];
+  if (ask) {
     const { price, ...payload } = thirdTask(id, section, st.places)!;
     stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, status) VALUES (?, 'third', ?, ?, ?, 'open')").bind("third/" + id, JSON.stringify(payload), price, "from " + id));
   }

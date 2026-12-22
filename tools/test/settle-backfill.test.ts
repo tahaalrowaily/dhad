@@ -24,7 +24,8 @@ test("past work: agreed items close, disputes go to a third reader, the rest wai
     db.exec(r.sql.join("\n"));
     assert.deepEqual(state(), ["citation/x/5 open", "names/x/1 done", "names/x/2 unresolved", "names/x/3 open waits", "names/x/4 open waits", "third/names/x/2 open"]);
   }
+  // An item closed under the old rule stays closed, and its places in dispute still go to a third reader.
   db.exec("UPDATE tasks SET status = 'done' WHERE id = 'names/x/2'; DELETE FROM tasks WHERE id = 'third/names/x/2'");
   db.exec(r.sql.join("\n"));
-  assert.ok(!state().some((s) => s.startsWith("third/")), "an item closed meanwhile gets no third reader");
+  assert.deepEqual(state().filter((s) => s.includes("names/x/2")), ["names/x/2 done", "third/names/x/2 open"]);
 });

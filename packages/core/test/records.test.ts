@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { RECORD_KINDS, checkRecords, cutText, foldAt, guideFor, isVerse, numbersIn, partsOf, placesOf, recordPlaces, recordPrice, recordTask, relate, relateRecords, settle, vowelProblem, writesYear } from "../src/index.ts";
 
 const task = (section: string, text: string, words: string[], more: any = {}): any => {
@@ -92,4 +93,11 @@ test("records: a task whole from a line of a file", () => {
   const t = recordTask({ id: "lahn/w/00001", section: "lahn", book: { title: "كتاب" }, _cut: { ref: "1:0:1", from, to }, places: [[s, s + "والعامة تقول".length]] }, raw);
   assert.equal(t.text, "وتقول: امتلأت بطنه، والعامة تقول امتليت."); assert.equal(t.places[0].words, "والعامة تقول");
   assert.equal(checkRecords(t, { task: t.id, records: [{ n: 1, right: "امتلأت", wrong: "امتليت" }] }).verdict, "ACCEPTED");
+});
+
+test("records: both instruction files name every kind with its fields", () => {
+  for (const f of ["join.txt", "join-ar.txt"]) {
+    const s = readFileSync(new URL("../../../apps/site/public/" + f, import.meta.url), "utf8");
+    for (const [k, r] of Object.entries(RECORD_KINDS)) { const at = s.search(new RegExp(`^  ${k} `, "m")); assert.ok(at >= 0, `${f}: ${k}`); for (const x of Object.keys(r.fields)) assert.ok(s.slice(at, at + 400).includes(x), `${f}: ${k}.${x}`); }
+  }
 });

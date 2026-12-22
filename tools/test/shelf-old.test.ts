@@ -36,7 +36,7 @@ test("a ZIP is read by its directory, and every Japanese title has an Arabic one
   const name = Buffer.from("a.txt"), body = deflateRawSync(Buffer.from("text")), l = Buffer.alloc(30), c = Buffer.alloc(46), e = Buffer.alloc(22);
   l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(5, 26); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(body.length, 20); c.writeUInt16LE(5, 28); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(1, 10); e.writeUInt32LE(35 + body.length, 16);
   assert.equal(unzipText(Buffer.concat([l, name, body, c, name, e])).toString(), "text");
-  const rows = readFileSync("data/translated/aozora.tsv", "utf8").trim().split("\n").map((x) => x.split("\t")); assert.equal(new Set(rows.map((r) => r[0])).size, rows.length); for (const [id, ar] of rows) assert.match(ar, /^[\u0600-\u06ff «»؟:،]+$/, id);
+  const rows = readFileSync("data/translated/aozora.tsv", "utf8").trim().split(/\r?\n/).map((x) => x.split("\t")); assert.equal(new Set(rows.map((r) => r[0])).size, rows.length); for (const [id, ar] of rows) assert.match(ar, /^[\u0600-\u06ff «»؟:،]+$/, id);
   assert.ok(existsSync("data/translated/aozora-authors.tsv"));
 });
 test("a novel of ELTeC: its name, its author's years as they were typed, and the rule on what is free", () => {

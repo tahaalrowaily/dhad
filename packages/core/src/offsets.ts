@@ -21,20 +21,23 @@ export function fillOffsets(sub: any, text: string): any {
   const joined = (want: string[], from: number) => { for (let i = from; i + want.length <= keys.length; i++) if (keys[i].endsWith(want[0]) && /^[وف]?[بلك]?$/.test(keys[i].slice(0, -want[0].length)) && want.every((k, j) => !j || keys[i + j] === k)) return i; return -1; };
   /** Where the letters after the first n of a word start. */
   const past = (i: number, n: number) => { let p = ws[i].start; for (let k = 0; k < n; p++) if (/[ء-يٱ]/.test(text[p])) k++; while (/[\u064B-\u065F\u0670]/.test(text[p])) p++; return p; };
-  let after = 0;
+  let after = 0, chainEnd = -1;
   const list = (L: any[], keepOn = false) => {
-    if (!keepOn) after = 0;
+    if (!keepOn) { after = 0; chainEnd = -1; }
     return L.map((c: any) => {
       if (!c || typeof c !== "object" || (typeof c.start === "number" && typeof c.end === "number")) return c;
       if (!c.text) throw new Error('Each one needs its words in "text", copied from the task (or its start and end).');
       const said = String(c.text), want = matchKey(said).split(" ").filter(Boolean), raw = words(said).map((w) => plain(said.slice(w.start, w.end)));
       let i = -1, start = -1;
+      // A chain, then its men: they are looked for inside it, and the next chain after it.
+      if (c.label === "chain" && chainEnd > after) after = chainEnd;
       if (want.length) {
         for (const from of [after, 0]) { if (i < 0 && raw.length === want.length) i = at(raws, raw, from); if (i < 0) i = at(keys, want, from); }
         for (const from of [after, 0]) if (i < 0 && (want.length > 1 || want[0].length > 2) && (i = joined(want, from)) >= 0) start = past(i, keys[i].length - want[0].length);
       }
       if (i < 0) throw new Error(`These words are not in the text as written: «${said.slice(0, 120)}». Copy them from the task.`);
-      after = i + want.length;
+      after = c.label === "chain" ? i : i + want.length;
+      if (c.label === "chain") chainEnd = i + want.length;
       const { text: _, ...rest } = c;
       return { ...rest, start: start < 0 ? ws[i].start : start, end: ws[i + want.length - 1].end };
     });

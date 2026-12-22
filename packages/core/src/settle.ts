@@ -11,7 +11,7 @@
 // families. A vague answer («حرف») that fits both sides of a dispute backs neither. And «I cannot» is not an answer: it
 // neither agrees nor disputes, so a line one AI gave up on waits for a second reader, not for a judge.
 
-import { sameReading, irabKey, partsOf, sameMarks, sameQuotes } from "./consensus.ts";
+import { sameReading, irabKey, partsOf, sameMarks, sameQuotes, nearKeys } from "./consensus.ts";
 import { matchKey } from "./normalize.ts";
 import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
 import { FORM_KINDS, formPlaces, relateForms } from "./forms.ts";
@@ -148,6 +148,7 @@ function readAt(section: string, readings: Reading[], group: (owner: string) => 
   for (const r of sameQuotes(sameMarks(readings.map((r) => ({ ...r, section }))), section)) latest.set(group(r.owner), r);
   const L = [...latest], typed = section === "scan" ? typedPlaces(L.map(([, r]) => r)) : null;
   const read = L.map(([who, r], i) => ({ who, family: r.family, at: typed ? typed[i] : placesOf(section, r.result, r.output) }));
+  for (const [i, r] of read.entries()) for (const e of read.slice(0, i)) for (const [k, to] of nearKeys(section, e.at.keys(), r.at.keys())) { r.at.set(to, r.at.get(k)!); r.at.delete(k); }
   let keys = [...new Set(read.flatMap((r) => [...r.at.keys()]))];
   // «There is nothing here» is not a place of its own once a reader found something: each thing found is.
   if (finds(section) && keys.length > 1) keys = keys.filter((k) => k !== "none" && k !== "plain" && k !== "blank");

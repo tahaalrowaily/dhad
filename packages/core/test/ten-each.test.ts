@@ -2,7 +2,7 @@
 // answer that was right and refused, or wrong and taken.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, partsOf, poetBefore, proofProblem, sameLetters, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
+import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, partsOf, poetBefore, proofProblem, sameLetters, settle, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
 
 const ok = (v: any) => assert.equal(v.verdict, "ACCEPTED", v.reason), no = (v: any, re: RegExp) => { assert.equal(v.verdict, "REJECTED"); assert.match(v.reason, re); };
 const record = (section: string, text: string, words: string, r: any, more: any = {}) => {
@@ -51,6 +51,12 @@ test("places: the exact spelling first, a word without the particle written on t
   assert.equal(at("الشام"), "الشام");
   const saj = "قال له كتاب وجاء له كتاب وسار", r = fillOffsets({ runs: [{ clauses: [{ text: "له كتاب" }, { text: "له كتاب" }] }] }, saj).runs[0].clauses;
   assert.ok(r[1].start > r[0].start);
+});
+
+test("chains: each man is looked for inside the chain given before him", () => {
+  const text = "حدثنا مالك عن نافع قال كذا ثم حدثنا الليث عن نافع قال كذا", marks = [["chain", "حدثنا مالك عن نافع"], ["narrator", "مالك"], ["narrator", "نافع"], ["chain", "حدثنا الليث عن نافع"], ["narrator", "الليث"], ["narrator", "نافع"]].map(([label, text]) => ({ label, text }));
+  const m = fillOffsets({ marks }, text).marks; assert.ok(m[2].start < m[3].start && m[5].start > m[3].start && m[5].end <= m[3].end);
+  ok(checkMarkup("isnad", { id: "isnad/b/part001", section: "isnad", text } as any, { task: "isnad/b/part001", marks: m }));
 });
 
 test("rhymed prose: the same word twice is no rhyme", () => {
@@ -120,6 +126,16 @@ test("pictures and today's words: «تم» alone, two words told apart by vowels
   const out: any = { f: { arabic: ["التحبب"], url: "https://uni.example/thesis.pdf", quote: "دراسة التحبب في الرواسب" } };
   assert.equal(await proofProblem("modern", out, async () => ({ ok: false, file: true, why: "it is a file" })), null); assert.equal(out.unread, true);
   assert.match((await proofProblem("modern", { f: out.f }, async () => ({ ok: false, why: "answer 404" })))!, /could not be read/);
+});
+
+test("two who worked alone: a piece begun a word away is one piece, a clause is known by its end, a word list is proved", () => {
+  const S = (types: [string, string][]) => ({ segments: types.map(([type, text]) => ({ type, text })) }), r = (owner: string, family: string, result: any, output: any = {}) => ({ owner, family, result, output });
+  const a = r("x", "claude", S([["headword", "آرها يئيرها"], ["sense", "جامعها في داره"]])), b = r("y", "gpt", S([["headword", "آرها"], ["form", "يئيرها"], ["sense", "جامعها في داره"]]));
+  const P = settle("dictionary", [a, b]); assert.deepEqual(P.filter((p) => p.state === "agreed").map((p) => p.key).sort(), ["headword@0-2", "sense@2-5"]); assert.deepEqual(P.filter((p) => p.state === "open").map((p) => p.key), ["form@1-2"]);
+  const far = r("y", "gpt", S([["text", "آرها"], ["sense", "يئيرها جامعها في داره"]])); assert.equal(settle("dictionary", [a, far]).find((p) => p.key === "sense@2-5")!.state, "agreed"); assert.equal(settle("dictionary", [a, far]).find((p) => p.key === "headword@0-2")!.state, "open");
+  const run = (c: [number, number][]) => ({ runs: [{ clauses: c, letter: "ب" }] });
+  assert.ok(settle("saj", [r("x", "claude", {}, run([[0, 20], [21, 40]])), r("y", "gpt", {}, run([[8, 20], [21, 40]]))]).every((p) => p.state === "agreed"));
+  assert.ok(settle("spell", [r("x", "claude", { entries: ["كتاب/ADP"] }), r("y", "gpt", { entries: ["كتاب", "الكتاب"] })]).every((p) => p.state === "agreed"));
 });
 
 test("a print's author may have died before Christ", () => {

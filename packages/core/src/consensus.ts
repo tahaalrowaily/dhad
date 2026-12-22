@@ -87,6 +87,26 @@ const pieces = (segs: any[]): string[] => {
   return out;
 };
 
+/** Kinds that cut a text into pieces, or mark clauses in it: the key ends in the piece's place, «sense@4-11», «120-160». */
+const CUT_UP = new Set(["dictionary", "proverb", "saj"]);
+const PLACE = /^(?:(\w+)@)?(\d+)-(\d+)$/;
+/**
+ * A piece begun or ended a word or two away is the same piece: of one type, and the shared part is at least half of the
+ * two together. A clause of rhymed prose is known by the word it ends on. The later keys take the name of the first
+ * they equal; the kinds that cut nothing up come back as they are.
+ */
+export function nearKeys(section: string, first: Iterable<string>, later: Iterable<string>): Map<string, string> {
+  const out = new Map<string, string>(); if (!CUT_UP.has(section)) return out;
+  const F = [...first], L = [...later], free = F.filter((k) => !L.includes(k)).map((k) => PLACE.exec(k)).filter((m) => !!m);
+  for (const k of L) {
+    const m = PLACE.exec(k); if (!m || F.includes(k)) continue;
+    const share = (x: RegExpExecArray) => { const both = Math.min(+x[3], +m[3]) - Math.max(+x[2], +m[2]), all = Math.max(+x[3], +m[3]) - Math.min(+x[2], +m[2]); return section === "saj" ? (x[3] === m[3] ? 1 : 0) : both / all; };
+    const best = free.filter((x) => x[1] === m[1] && share(x) >= 0.5).sort((x, y) => share(y) - share(x))[0];
+    if (best) { out.set(k, best[0]); free.splice(free.indexOf(best), 1); }
+  }
+  return out;
+}
+
 /** The parts of one accepted result, each a short key; the same work gives the same keys. */
 export function partsOf(section: string, result: any, output: any): string[] {
   const ws = (s: string) => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -98,8 +118,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`))];
     case "verse":
       return (result?.lines ?? []).map((l: any) => (l.not_verse ? `${l.n}:prose` : l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`));
-    case "spell":
-      return (result?.entries ?? []).map((e: unknown) => ws(String(e)));
+    case "spell": // the program has rebuilt every word from the entries: how each AI joined them is its own affair
+      return ["words"];
     case "citation":
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
     case "irab": {
@@ -237,7 +257,7 @@ export function agreementShare(section: string, mine: { result: any; output: any
   }
   const ps = new Set(partsOf(section, mine.result, mine.output));
   if (!ps.size) return null;
-  const theirs = new Set([...latest.values()].flatMap((o) => partsOf(section, o.result, o.output)));
+  const theirs = new Set([...latest.values()].flatMap((o) => { const L = partsOf(section, o.result, o.output), near = nearKeys(section, ps, L); return L.map((k) => near.get(k) ?? k); }));
   let same = 0;
   for (const p of ps) if (theirs.has(p)) same++;
   return same / ps.size;

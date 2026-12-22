@@ -1,6 +1,6 @@
 // The frame of a work's own page: what it is, how much of it is open, the facts, and the author's other books.
 import { HOST, N, badge, count, crumbs, dot, esc, factsBox, more, num } from "../kit.js";
-import { KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, face, first, href, isText, kindKey, sameAuthor, sizeOf, stateOf, whoOf } from "../works.js";
+import { atHead, KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, face, first, href, isText, kindKey, sameAuthor, sizeOf, stateOf, whoOf } from "../works.js";
 import { bookLine, readCrumbs, readTrail } from "../parts.js";
 import { doorOf } from "../doors.js";
 import { links } from "../data.js";
@@ -34,7 +34,7 @@ export function workPage(C, w, o = {}) {
   const k = kindKey(w), same = sameAuthor(C, w), s = o.state ?? stateOf(w), by = byLine(w), title = w.author && !w.title.includes(first(w.author)) ? `${w.title}، ${first(w.author)}` : w.title, d = doorOf(k), sec = (t, h, go) => sect(t, h, { go }), facts = [...workFacts(C, w), ...(o.facts ?? [])], copies = copyList(C, w);
   return { view: "work", path: href(w), title, card: { t: w.title, b: [by, died(w)].filter(Boolean).join("، "), ...face(w) }, og: "book", ttl: 3600, ld: bookLd(w), trail: readTrail(k, [[w.title]]),
     desc: `${w.title}${w.author ? "، " + first(w.author) : ""}${w.died > 1 ? ` (ت ${num(w.died)} هـ)` : ""}: ${isText(w) ? `النص الكامل، ${sizeOf(w)}، للقراءة والاستخدام بلا مقابل.` : `كتاب ممسوح ضوئياً${w.printed ? ` طُبع سنة ${num(w.printed)}` : ""}، ${sizeOf(w)}.`}`,
-    body: `<article class="d-${d}"><header class="wk"><div class="wrap"><div>${crumbs([...readCrumbs(k), [cutName(w.title, 44)]])}<h1${w.title.length > 40 ? ' class="lg"' : ""}>${esc(w.title)}</h1>${by ? `<p>${whoOf(C, w) ? `<a class="lk" href="${esc(authorHref(whoOf(C, w)))}">${esc(by)}</a>` : esc(by)}${died(w) ? "، " + died(w) : ""}${o.sub ? "، " + esc(o.sub) : ""}</p>` : o.sub ? `<p>${esc(o.sub)}</p>` : ""}${badge(s, o.state === 2 ? "موثوق" : undefined)}${o.act ? `<div class="acts">${o.act}</div>` : ""}</div>${cover(w)}</div></header>
+    body: `<article class="d-${d}"><header class="wk"><div class="wrap"><div>${crumbs([...readCrumbs(k), [cutName(w.title, 44)]])}<h1${w.title.length > 40 ? ' class="lg"' : ""}>${esc(w.title)}</h1>${by ? `<p>${whoOf(C, w) ? `<a class="lk" href="${esc(authorHref(whoOf(C, w)))}">${esc(by)}</a>` : esc(by)}${died(w) ? "، " + died(w) : ""}${o.sub ? "، " + esc(o.sub) : ""}</p>` : o.sub ? `<p>${esc(o.sub)}</p>` : ""}${badge(s, o.state === 2 ? "موثوق" : undefined)}${o.act ? `<div class="acts">${o.act}</div>` : ""}</div>${atHead(cover(w))}</div></header>
 ${o.after ?? ""}${o.cells ? sec(o.cellsTitle ?? "ما كُتب منه وما بقي", o.cells) : ""}${o.list ?? ""}
 ${facts.filter(Boolean).length || copies || o.side ? `<section class="wrap sec w-2"><div><h2>${w.press ? "عنها" : "عن الكتاب"}</h2>${factsBox(facts)}</div>${copies || o.side ? `<div>${o.side ?? ""}${copies}</div>` : ""}</section>` : ""}
 ${same.length ? sec("للمؤلف نفسه", `<div class="bls">${same.slice(0, 4).map((x, i, L) => bookLine(x, L.some((y) => stateOf(y) !== 2))).join("")}</div>`, same.length > 4 ? more(authorHref(whoOf(C, w)), `كل أعماله، ${N(C.W.filter((x) => x.who === whoOf(C, w)).length)}`) : "") : ""}</article>` };

@@ -153,6 +153,8 @@ export function cover(w) {
   const a = art(w.id, HALL_ART[w.hall] ?? "language"), [t, fs] = setTitle(w.title, 81, a.box[1] - 12, 0.52, 16);
   return `<span class="ck art ar" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b><i>${esc(au)}</i></span></span>`;
 }
+/** The cover at the head of its own page: asked for at once, not when it is scrolled to. */
+export const atHead = (html) => html.replace('loading="lazy"', 'fetchpriority="high"');
 /** A picture of the book's own cover or title page, whole, standing on the shelf. */
 const photo = (id, [w, h]) => `<span class="ck-b" style="--r:${(w / h).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(encodeURIComponent(id))}/cover.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span></span>`;
 /** A translated book: its own old cover where one is kept, else a card with its original title. In a row (`small`) the card has the title alone. */

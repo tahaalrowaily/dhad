@@ -144,6 +144,8 @@ addEventListener("input", (e) => {
   if (t.matches(".fnd input")) narrow(t.form);
   if (t.matches(".wipe input")) t.closest(".wipe").style.setProperty("--w", t.value + "%");
 });
+/* On a phone the keyboard takes the lower half: the field goes up under the top bar, and its suggestions are seen. */
+addEventListener("focusin", (e) => { const i = e.target; if (narrowed.matches && i.matches?.(".sf input[role]") && !i.closest(".sheet")) setTimeout(() => scrollBy({ top: i.parentNode.getBoundingClientRect().top - 78, behavior: calm ? "auto" : "smooth" }), 60); });
 addEventListener("focusin", (e) => { $$(".sg:not([hidden])").forEach((b) => { if (!b.parentNode.contains(e.target)) hideSg(b); }); });
 addEventListener("pointerdown", (e) => $$(".sg:not([hidden])").forEach((b) => { if (!b.parentNode.contains(e.target)) hideSg(b); }));
 
@@ -288,7 +290,7 @@ function mapAt() {
   const m = $(".qmap"), pro = $(".pro"); if (!m || !pro) return;
   const rb = $(".r-bar"); if (rb) document.documentElement.style.setProperty("--rbb", Math.round(rb.getBoundingClientRect().bottom > 0 ? parseFloat(getComputedStyle(rb).top) + rb.offsetHeight : 138) + "px");
   const r = pro.getBoundingClientRect(), H = Math.max(1, r.height), top = Math.min(Math.max(0, -r.top + innerHeight * 0.3), H), f = $(".qm-f", m);
-  f.style.setProperty("--at", ((top / H) * 100).toFixed(2) + "%"); f.style.setProperty("--sz", Math.min(100, (innerHeight / H) * 100).toFixed(2) + "%");
+  const sz = Math.min(100, (innerHeight / H) * 100); f.style.setProperty("--at", Math.min((top / H) * 100, 100 - sz).toFixed(2) + "%"); f.style.setProperty("--sz", sz.toFixed(2) + "%");
 }
 let mapR = 0; addEventListener("scroll", () => { if (!mapR) mapR = requestAnimationFrame(() => { mapR = 0; mapAt(); }); }, { passive: true }); addEventListener("resize", mapAt); mapAt();
 let arcT; addEventListener("resize", () => { clearTimeout(arcT); arcT = setTimeout(arcs, 150); }); document.fonts?.ready.then(arcs);
@@ -319,7 +321,7 @@ addEventListener("click", (e) => {
   if ((x = at("[data-n]"))) { const a = x.closest(".ask"); $$("[data-n]", a).forEach((b) => b.setAttribute("aria-pressed", b === x)); ask(a); return; }
   if ((x = at("[data-way]"))) { const k = x.closest(".tk"); $$("[data-way]", k).forEach((b) => b.setAttribute("aria-pressed", b === x)); $$("pre", k).forEach((p) => { p.hidden = !p.classList.contains("w-" + x.dataset.way); }); return; }
   if (!at(".mk,.mkp,.wr-w")) unpop();
-  if ((x = at("[data-lens]"))) { const pg = x.closest(".rdr"); $$("[data-lens]", x.parentNode).forEach((b) => b.setAttribute("aria-pressed", b === x)); if (pg) pg.dataset.lens = x.dataset.lens; unpop(); requestAnimationFrame(arcs); return; }
+  if ((x = at("button[data-lens]"))) { const pg = x.closest(".rdr"); $$("button[data-lens]", x.parentNode).forEach((b) => b.setAttribute("aria-pressed", b === x)); if (pg) pg.dataset.lens = x.dataset.lens; unpop(); requestAnimationFrame(arcs); return; }
   if ((x = at(".mk[data-m]")) && x.closest(`[data-lens="${x.dataset.k}"]`)) return void popMark(x);
   if ((x = at(".wr-w"))) { const on = !x.classList.contains("on"); unpop(); x.classList.toggle("on", on); return; }
   if ((x = at("[data-whole]"))) { const f = x.closest(".bq"), on = f.classList.toggle("all"); x.setAttribute("aria-expanded", on); x.textContent = on ? "أقل" : "النص كاملاً"; return; }

@@ -1,8 +1,8 @@
 /* The first page: the letter and its dot, the six doors, a text with its margin, the dots people placed, the goals, and what is free to use. */
 .big,.dr svg,.at-l svg,.dh .wrap>svg,.rhd-l{stroke:none}
-.hero{position:relative;overflow:hidden}.hero>.wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;min-height:min(680px,calc(100vh - 150px));gap:20px}
+.hero{position:relative;overflow-x:clip}.hero>.wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;min-height:min(680px,calc(100vh - 150px));gap:20px}
 .h-t{padding-block:36px 44px;position:relative;z-index:1}.h-t h1{font-size:clamp(42px,5.1vw,66px);max-width:590px}.h-t .lede{margin:16px 0 28px;font-size:18.5px}.h-t .sf{max-width:560px;margin-top:30px}.h-t .chips{margin-top:14px}
-.h-l{position:relative;align-self:stretch}.h-l .big{position:absolute;height:min(540px,41.5vw);width:auto;left:-16%;bottom:-34px;overflow:visible;fill:var(--ink)}
+.h-l{position:relative;align-self:stretch;clip-path:inset(0 -50vw)}.h-l .big{position:absolute;height:min(540px,41.5vw);width:auto;left:-16%;bottom:-34px;overflow:visible;fill:var(--ink)}
 .h-l .big .d{fill:var(--dot);animation:drop 1.15s .35s cubic-bezier(.3,.7,.3,1) both}
 @keyframes drop{0%{transform:translateY(-560px)}62%{transform:none}76%{transform:translateY(-34px)}100%{transform:none}}
 .h-l p{position:absolute;left:0;bottom:min(424px,32.3vw);font-size:16px;line-height:1.7;color:var(--mute);width:min(330px,23vw)}

@@ -1,2 +1,2 @@
 // Written by tools/site-build.ts: changes with the style sheet and the script.
-export const V = "0683cc7627";
+export const V = "ed4877412d";

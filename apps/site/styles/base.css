@@ -1,14 +1,15 @@
 /* ضاد: colours, type, the dot, and the parts every page shares.
    A dot (.dt) is always one AI's reading; a source is always the spine of a book (.sp1). Neither is ever an ornament. */
-:root{color-scheme:light;
+/* «only»: a browser that darkens pages by itself leaves this one alone; the night theme is drawn below. */
+:root{color-scheme:only light;
 --bg:#f3f3ef;--sheet:#fff;--soft:#e8e8e2;--line:#d9d9d2;--ink:#15171b;--mute:#575b62;--dot:#d6361b;--link:#b32a12;--on-ink:#f6f5f1;--ok:#1d6b45;--field:#15171b;--field-2:#23262c;--field-mute:#a9adb5;
 --quran:#18275f;--quran-l:#f3cf6d;--hadith:#0e4d40;--hadith-l:#a5dcc3;--poetry:#7c1838;--poetry-l:#f7b2a6;--books:#f1b52c;--books-l:#15171b;--lang:#0a6a7c;--lang-l:#c0ebe7;--people:#dccfbb;--people-l:#3a2c1f;
 --raf:#1f5fa8;--nasb:#2b7a47;--jarr:#a8501c;--jazm:#7a4aa0;--h1:#1f5fa8;--h2:#a02d53;--h3:#2b7a47;--h4:#a8501c;--h5:#7a4aa0;
 --k:"Markazi Text","Noto Naskh Arabic",serif;--u:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--n:"Noto Naskh Arabic","Amiri",serif;--a:"Amiri","Noto Naskh Arabic",serif;--q:"Amiri Quran","Amiri",serif;--mono:ui-monospace,Consolas,"IBM Plex Sans Arabic",monospace;
---ease:cubic-bezier(.2,.75,.2,1);--w:1240px;--g:max(20px,4vw);--rs:1;--rl:1;--top:68px}
+--none:#a9aca6;--hov:var(--bg);--ease:cubic-bezier(.2,.75,.2,1);--w:1240px;--g:max(20px,4vw);--rs:1;--rl:1;--top:68px}
 :root[data-tone=day]{--bg:#fff;--soft:#f1f1ec;--line:#e0e0d9}
 :root[data-tone=night]{color-scheme:dark;--bg:#0f1115;--sheet:#171a20;--soft:#22262e;--line:#2c313a;--ink:#f0eee8;--mute:#a5a9b2;--dot:#ff6a49;--link:#ff8b70;--on-ink:#15171b;--ok:#83c99b;--field:#08090c;--field-2:#1a1d24;--field-mute:#a5a9b2;
---quran:#1c2e73;--hadith:#115a4b;--poetry:#8a1d40;--books:#e2a723;--lang:#0c7185;--people:#cdbfa9;--raf:#86b6ee;--nasb:#83c99b;--jarr:#eba275;--jazm:#c4a0e6;--h1:#86b6ee;--h2:#f09ab5;--h3:#83c99b;--h4:#eba275;--h5:#c4a0e6}
+--quran:#1c2c69;--hadith:#0f4d40;--poetry:#721b38;--books:#e2a723;--lang:#0b5768;--people:#cdbfa9;--none:#5f6673;--hov:#1f232b;--raf:#86b6ee;--nasb:#83c99b;--jarr:#eba275;--jazm:#c4a0e6;--h1:#86b6ee;--h2:#f09ab5;--h3:#83c99b;--h4:#eba275;--h5:#c4a0e6}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:calc(var(--top) + 16px);-webkit-text-size-adjust:100%}html.held{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--u);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -69,6 +70,8 @@ select,.sl select{height:46px;border:1.5px solid var(--line);border-radius:9px;b
 .mega ul{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;padding-block:22px 18px}.mega b a{display:flex;align-items:center;gap:12px;font:700 23px/1 var(--k);margin-bottom:6px;min-height:46px}.mega li p a{display:block;padding:6px 0;color:var(--mute);line-height:1.45}.mega li p a:hover{color:var(--ink)}.mega .more{margin-bottom:12px}
 .lt{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:9px;background:var(--c);color:var(--l)}.lt svg,.lts{height:26px;width:auto;max-width:30px;fill:currentColor;stroke:none;overflow:visible}
 .d-quran{--c:var(--quran);--l:var(--quran-l);--t:#fff}.d-hadith{--c:var(--hadith);--l:var(--hadith-l);--t:#fff}.d-poetry{--c:var(--poetry);--l:var(--poetry-l);--t:#fff}.d-books{--c:var(--books);--l:var(--books-l);--t:#15171b}.d-lang{--c:var(--lang);--l:var(--lang-l);--t:#fff}.d-people{--c:var(--people);--l:var(--people-l);--t:#15171b}
+/* --m: the colour that marks a place in the text. At night the two bright doors change places with their letters, and the light colour does the marking. */
+:is(.d-quran,.d-hadith,.d-poetry,.d-books,.d-lang,.d-people){--m:var(--c)}:root[data-tone=night] :is(.d-quran,.d-hadith,.d-poetry,.d-books,.d-lang,.d-people){--m:var(--l)}:root[data-tone=night] .d-books{--c:#40300c;--l:#f1b52c;--t:#fff}:root[data-tone=night] .d-people{--c:#3a3229;--l:#dccfbb;--t:#fff}
 /* the bar under the thumb, on a phone */
 .tb{display:none}
 @media(max-width:1120px) and (min-width:861px){.nav a{padding-inline:9px}.top .q{flex:0 1 150px;min-width:0}.top>.wrap{gap:12px}}
@@ -82,7 +85,9 @@ select,.sl select{height:46px;border:1.5px solid var(--line);border-radius:9px;b
 .f-l svg{height:64px;width:auto;fill:#f6f5f1;stroke:none;overflow:visible}.f-l .d{fill:#ff6a49}.f-l p{margin-top:18px;max-width:30ch;color:#d7d8db}
 @media(max-width:860px){.f-g{grid-template-columns:1fr 1fr}.f-l{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.top,.tb,.ft,.np,.hsh,.hsh-o{display:none!important}body{background:#fff;color:#000}}
+@media print{.top,.tb,.ft,.np,.hsh,.hsh-o{display:none!important}body{background:#fff;color:#000}
+/* paper is white whatever the screen is */
+:root[data-tone=night]{color-scheme:light;--bg:#fff;--sheet:#fff;--soft:#f1f1ec;--line:#d9d9d2;--ink:#000;--mute:#474b52;--dot:#d6361b;--link:#b32a12;--on-ink:#fff;--raf:#1f5fa8;--nasb:#2b7a47;--jarr:#a8501c;--jazm:#7a4aa0;--h1:#1f5fa8;--h2:#a02d53;--h3:#2b7a47;--h4:#a8501c;--h5:#7a4aa0}}
 /* where reading stopped: the ribbon is filled when there is a place to go back to */
 .kept .mk-b path{fill:currentColor}.btn.go{min-width:134px}
 .mine li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-top:1px solid var(--line)}.mine li:first-child{border-top:0}.mine a{padding:14px 0;line-height:1.5}.mine b{display:block;font:600 21px/1.45 var(--k)}.mine span{color:var(--mute);font-size:15px}.mine a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}.mine .ib{color:var(--mute)}.mine .ib svg{width:18px;height:18px}.mine-0{line-height:1.8}.mine~.nt,.mine-0~.nt{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}

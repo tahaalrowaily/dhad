@@ -20,3 +20,9 @@ for (const path of [
   `/api/said?of=${B}&part=6`, `/api/compared?of=citation/${B}&part=6`, `/api/part/citation/${B}/part006`, `/api/books?book=${encodeURIComponent("citation/" + B)}`, `/api/links?task=${encodeURIComponent("record/" + B)}`,
   "/api/quran?sura=2", "/api/hadith?col=bukhari&from=1&to=20", "/api/hadith?id=bukhari/35", `/api/poem/meter/${B}/p0001`, `/api/poems?collection=${B}`, "/api/entry/dict/0711IbnManzur.Lisan/e00001", "/api/scans?item=AAlexandrina-133756", "/api/lookup?word=" + encodeURIComponent("كتب"),
 ]) test("looked up, not read through: " + path.slice(0, 60), async () => { scans.length = 0; await worker.fetch(new Request("https://dhad.test" + path), env, { waitUntil: () => {} } as any); assert.deepEqual(scans, []); });
+
+test("a passing fault of the database asks the reader to try again; a write is never asked for twice", async () => {
+  const down = { ...env, DB: { prepare: () => { throw new Error("D1_ERROR: Network connection lost."); } } } as any, ask = (method: string) => worker.fetch(new Request("https://dhad.test/api/checker-reports?id=28", { method, ...(method === "POST" ? { body: "{}", headers: { authorization: "Bearer x" } } : {}) }), down, { waitUntil: () => {} } as any);
+  const r = await ask("GET"); assert.equal(r.status, 503); assert.equal(((await r.json()) as any).retry, true);
+  assert.notEqual((await ask("POST")).status, 503);
+});

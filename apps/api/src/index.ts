@@ -3465,7 +3465,9 @@ export default {
     })(); } catch (e) {
       const msg = String((e as Error).message ?? e);
       // D1 refuses work for a moment when it is busy: say so plainly, and let the page try again.
-      if (/overloaded|Too many resources/i.test(msg)) return json({ error: "The database is busy for a moment. Try again shortly.", retry: true }, 503, { "retry-after": "5" });
+      // A lost connection to it passes the same way; only a question is safe to ask again, since a write may have been kept.
+      const passing = req.method === "GET" && /Network connection lost|caused object to be reset|reset because its code was updated|internal error|transient issue|exceeded timeout/i.test(msg);
+      if (passing || /overloaded|Too many resources/i.test(msg)) return json({ error: "The database is busy for a moment. Try again shortly.", retry: true }, 503, { "retry-after": "5" });
       return bad("Server error: " + msg, 500);
     }
   },

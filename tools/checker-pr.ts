@@ -13,9 +13,9 @@ import { gather, recheck, checkOne, biosOf } from "./recheck.ts";
 const arg = (n: string, d: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const api = arg("--api", "https://dhadproject.org").replace(/\/$/, ""), basePath = arg("--base", ""), out = arg("--out", "");
 const get = async (path: string) => {
-  // The live server answers 503 while it is busy: the same question is asked again, up to six times. Any other refusal stops here.
+  // The live server answers 503 while it is busy, and now and then a 500 that passes: the same question is asked again, up to six times. Any other refusal stops here.
   let r = await fetch(api + path, { headers: { "user-agent": "dhad-tools" } });
-  for (let k = 1; k < 6 && (r.status === 503 || r.status === 429); k++) { await new Promise((ok) => setTimeout(ok, k * 5000)); r = await fetch(api + path, { headers: { "user-agent": "dhad-tools" } }); }
+  for (let k = 1; k < 6 && (r.status >= 500 || r.status === 429); k++) { await new Promise((ok) => setTimeout(ok, k * 5000)); r = await fetch(api + path, { headers: { "user-agent": "dhad-tools" } }); }
   if (!r.ok) throw new Error(`${path}: ${r.status}`);
   return r.json() as Promise<any>;
 };

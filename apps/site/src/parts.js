@@ -109,7 +109,7 @@ export const useBtn = (h, t = "استخدم النص") => `<a class="chip" href=
 /* ---------- a work wherever it is listed ---------- */
 export const SCAN_WAITS = "صور، ونصها ينتظر";
 /** say: whether the line names its state. A list whose books all stand in one state says it once, above. */
-export const bookLine = (w, say = true) => { const s = stateOf(w); return `<div class="bl s${s}"><a href="${esc(href(w))}">${cover(w)}<span class="bl-t"><b>${esc(w.title)}</b><i>${esc([byLine(w), w.printed ? "طُبع " + num(w.printed) : "", sizeOf(w)].filter(Boolean).join("، "))}</i>${say ? badge(s) : ""}</span></a></div>`; };
+export const bookLine = (w, say = true, also = "") => { const s = stateOf(w); return `<div class="bl s${s}"><a href="${esc(href(w))}">${cover(w)}<span class="bl-t"><b>${esc(w.title)}</b><i>${esc([byLine(w), w.printed ? "طُبع " + num(w.printed) : "", sizeOf(w)].filter(Boolean).join("، "))}</i>${say ? badge(s) : ""}${also ? `<small>${also}</small>` : ""}</span></a></div>`; };
 export const bookRow = (w) => `<a class="r-b" href="${esc(href(w))}">${cover(w)}<span><b>${esc(w.title)}</b><i>${[esc(byLine(w)), died(w)].filter(Boolean).join("، ")}</i><u>${[KIND_AR[w.kind], sizeOf(w)].filter(Boolean).join("، ")}</u></span></a>`;
 export const authorRow = (a) => `<a class="r-a" href="${esc(authorHref(a.name))}"><b>${esc(first(a.name))}</b><i>${[a.died > 1 ? `ت ${num(a.died)}\u00a0هـ` : "", worksCount(a.n)].filter(Boolean).join("، ")}</i></a>`;
 

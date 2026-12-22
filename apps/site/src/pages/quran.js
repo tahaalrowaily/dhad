@@ -1,5 +1,5 @@
 // A sura and an ayah. The text is Tanzil's, letter for letter; what explains it stands under it and never inside it.
-import { CASE, CASE_KEY, HOST, I, beside, copyBtn, count, crumbs, esc, link, margin, more, num, pager, pairs, part, rootChips, seg, stands, url, wordRow } from "../kit.js";
+import { CASE, CASE_KEY, HOST, I, beside, copied, copyBtn, count, crumbs, esc, link, margin, more, num, pager, pairs, part, rootChips, seg, stands, url, wordRow } from "../kit.js";
 import { asset, keep } from "../works.js";
 import { errBtn, leftBox, note, readCrumbs, readTrail, reading, takeSheet, useBtn } from "../parts.js";
 import { api, maybe } from "../data.js";
@@ -25,7 +25,7 @@ export function verseOf(sura, v) {
 const SHORT = { arabic_mokhtasar: "المختصر في التفسير", arabic_moyassar: "التفسير الميسر", arabic_nafahat: "النفحات المكية", arabic_yaseer: "بيان معاني القرآن", tabari: "الطبري", ibnkathir: "ابن كثير", baghawi: "البغوي", qurtubi: "القرطبي", ibnatiyya: "ابن عطية", zamakhshari: "الزمخشري", nasafi: "النسفي", jalalayn: "الجلالين", abussuud: "أبو السعود", shawkani: "الشوكاني", saadi: "السعدي", shinqiti: "الشنقيطي" };
 const tafsirs = async (env) => (await keep(env, "/data/tafsir/index.json")).filter((t) => t.key !== MEANS && SHORT[t.key]);
 const body = (t) => String(t).split(/\n+/).filter((s) => s.trim()).map((s) => `<p class="st-t${/^\(?[\d٠-٩]{1,3}\)\.?\s/.test(s.trim()) ? " fn" : ""}">${num(esc(s.trim())).replace(/﴿[^﴾]+﴾/g, (x) => `<q class="qa">${x}</q>`)}</p>`).join("");
-const tfSource = (t, s) => `<p class="st-src">${esc(t.name)}${t.by ? "، " + esc(t.by) : ""}${t.died ? ` (ت ${esc(t.died)}\u00a0هـ)` : ""}، من ${/QuranEnc/.test(t.site ?? "") ? link(`${t.url}/${s}`, "موسوعة القرآن الكريم") : link("https://quranpedia.net", "الموسوعة القرآنية")}</p>`;
+const tfSource = (t, s) => `<p class="st-src">${esc(t.name)}${t.by ? "، " + esc(t.by) : ""}${t.died ? ` (ت ${esc(t.died)}\u00a0هـ)` : ""}، من ${/QuranEnc/.test(t.site ?? "") ? link(`${t.url}/${s}`, "موسوعة القرآن الكريم") + copied(t.fetched) : link("https://quranpedia.net", "الموسوعة القرآنية")}</p>`;
 const file = (env, k, s) => asset(env, `/data/tafsir/${k}/${s}.json`).catch(() => null);
 /** What one tafsir says of the ayat from..to: [{ from, to, text, cut }]. A piece on several ayat together is one row. */
 async function tafsirRows(env, t, s, V, from, to, whole = false) {
@@ -47,8 +47,8 @@ async function nuzulHere(env, s, n) {
   return `<section class="bs nz" id="nuzul"><h2>سبب النزول</h2>${said}<details class="nz-all"${said ? "" : " open"}><summary>${said ? "كلام الواحدي كاملاً" : "ما ذكره الواحدي"}</summary>${whole}</details></section>`;
 }
 const begin = (t, n = 900) => { if (t.length <= n * 1.25) return t; let s = t.slice(0, n).replace(/\s\S*$/, ""); const o = s.lastIndexOf("﴿"); if (o > s.lastIndexOf("﴾")) s = s.slice(0, o).trimEnd(); return s + "…"; };
-const means = async (env, s) => new Map(((await file(env, MEANS, s))?.verses ?? []).map((x) => [x.aya, String(x.text ?? "").split("\n").filter(Boolean).map((l) => { const k = l.indexOf(":"); return k < 0 ? null : [esc(l.slice(0, k).trim()), esc(l.slice(k + 1).trim())]; }).filter(Boolean)]));
-const MEANS_BY = '<p class="st-src">معاني الكلمات من «السراج في بيان غريب القرآن»، موسوعة القرآن الكريم</p>';
+const means = async (env, s) => { const f = await file(env, MEANS, s), by = f ? meansBy(f) : ""; return Object.assign(new Map((f?.verses ?? []).map((x) => [x.aya, String(x.text ?? "").split("\n").filter(Boolean).map((l) => { const k = l.indexOf(":"); return k < 0 ? null : [esc(l.slice(0, k).trim()), esc(l.slice(k + 1).trim())]; }).filter(Boolean)])), { by }); };
+const meansBy = (f) => `<p class="st-src">معاني الكلمات من «السراج في بيان غريب القرآن»، من ${link(f.url, "موسوعة القرآن الكريم")}${copied(f.fetched)}</p>`;
 const glosses = (C, v) => (v.glosses ?? []).map((g) => [esc(g.word), esc(arabic(g.explain)) + (refAt(C, g.entry) ? ` <a class="lk" href="${refAt(C, g.entry)}">مادة «${esc(rootName(g.root))}»</a>` : "")]).filter((x) => x[1]);
 const names = (v) => (v.names ?? []).filter((m) => MARK[m.label]).map((m) => [esc(m.text), MARK[m.label]]);
 
@@ -73,7 +73,7 @@ export async function sura(c, s) {
       for (const x of here) { if (seen.has(x.n)) continue; const r = R.filter((y) => y.from <= x.n && x.n <= y.to), end = r.length ? Math.max(x.n, ...r.map((y) => Math.min(y.to, to))) : x.n, g = here.filter((y) => y.n >= x.n && y.n <= end && !seen.has(y.n)); g.forEach((y) => seen.add(y.n)); const rows = R.filter((y) => g.some((z) => y.from <= z.n && z.n <= y.to)); out.push(`<section id="a${x.n}" data-u>${margin(g.map((y) => ayah(s, y)).join(""), rows.length ? rows.map((y) => body(y.text + (y.cut ? "…" : "")) + (y.cut ? more(`/quran/${s}/${y.from}?tf=${tf.key}#tafsir`, "كلامه كاملاً") : "")).join("") : '<p class="nt">لا كلام له على هذه الآية.</p>')}</section>`); }
       return `${pickTafsir(L, tf.key, (k) => url(at, { v: "tafsir", tf: k === L[0].key ? "" : k, page: p > 1 ? p : "" }))}<div class="qv">${out.join("")}${tfSource(tf, s)}</div>${pages}`;
     },
-    words: async () => { const M = await means(env, s), nm = here.flatMap(names); return `<div class="qv">${here.map((x) => { const w = [...(M.get(x.n) ?? []), ...glosses(C, x)]; return sect(x, (w.length ? pairs(w) : "") + rootChips(x.roots)); }).join("")}${nm.length ? `<section class="nms"><h3>الأعلام</h3>${pairs([...new Map(nm)])}</section>` : ""}${MEANS_BY}</div>${pages}`; },
+    words: async () => { const M = await means(env, s), nm = here.flatMap(names); return `<div class="qv">${here.map((x) => { const w = [...(M.get(x.n) ?? []), ...glosses(C, x)]; return sect(x, (w.length ? pairs(w) : "") + rootChips(x.roots)); }).join("")}${nm.length ? `<section class="nms"><h3>الأعلام</h3>${pairs([...new Map(nm)])}</section>` : ""}${M.by}</div>${pages}`; },
     irab: () => `<div class="qv qi">${CASE_KEY}${here.map((x) => sect(x, x.irab.length ? wordRow(x.irab) : '<p class="nt">إعرابها ينتظر متطوّعاً.</p>')).join("")}</div>${pages}`,
   }[v];
   const side = (k) => (C.suras[k - 1] ? [`/quran/${k}${v ? "?v=" + v : ""}`, "سورة " + C.suras[k - 1][0], k < s ? "السابقة" : "التالية"] : null), owners = await who, g = d.groups ?? [];
@@ -94,23 +94,23 @@ async function suraWorkers(env, s) {
 
 /* ---------- an ayah ---------- */
 /** What the margin says of one ayah: its tafsir, the parsing of its words, their meanings, and the prints it was compared with. */
-async function ayaNote(c, s, name, d, v, L, { M, gram, prints }) {
+async function ayaNote(c, s, name, d, v, L, { M, by = "", gram, prints }) {
   const { env, C, q } = c, n = v.n, at = `/quran/${s}/${n}`, tf = L.find((t) => t.key === q.tf) ?? L[0], R = await tafsirRows(env, tf, s, d.V, n, n, true), long = R.some((r) => begin(r.text) !== r.text), words = [...M, ...glosses(C, v)];
   const irab = v.irab.length ? `<ul class="irl">${v.irab.map(([w, x]) => `<li class="c-${CASE(x)}"><b>${esc(w)}</b><span>${esc(x)}</span></li>`).join("")}</ul>` : "";
   return note({ t: `الآية ${num(n)}`, tabs: [
     ["t", "التفسير", pickTafsir(L, tf.key, (k) => url(at, { tf: k }), "t") + (R.length ? R.map((r) => (r.to > r.from ? `<p class="nt">كلامه هنا على الآيات من ${num(r.from)} إلى ${num(r.to)}.</p>` : "") + body(begin(r.text))).join("") : '<p class="nt">لا كلام له على هذه الآية.</p>') + (long ? more(`${at}${tf === L[0] ? "" : "?tf=" + tf.key}#tafsir`, "كلامه كاملاً") : "") + tfSource(tf, s)],
     ["i", "الإعراب", irab + (gram.length ? `<h4>في كتب الإعراب</h4>${gram.map((l) => bq(linkQ(C, l))).join("")}` : ""), "irab"],
-    ["w", "الكلمات", (words.length ? pairs(words) + (M.length ? '<p class="src">السراج في بيان غريب القرآن</p>' : "") : "") + rootChips(v.roots) + (names(v).length ? `<h4>الأعلام</h4>${pairs(names(v))}` : ""), "gloss"],
+    ["w", "الكلمات", (words.length ? pairs(words) + (M.length ? by : "") : "") + rootChips(v.roots) + (names(v).length ? `<h4>الأعلام</h4>${pairs(names(v))}` : ""), "gloss"],
     ["s", "المصاحف", sourcesOf(prints, ["مشروع تنزيل", "هو النص المعروض هنا، كما هو", true, "https://tanzil.net"])],
   ], foot: `<div class="hsh-f">${copyBtn(`﴿${v.t}﴾ [${name}: ${num(n)}]`, "انسخ الآية", "chip")}<a class="chip" href="${at}">صفحة الآية</a><a class="chip" href="${at}?use=1" data-sheet>طرق أخرى</a></div>` });
 }
-const marginOf = async (c, s, name, d, v, L) => { const [M, gram, prints] = await Promise.all([means(c.env, s), linksOf(c.env, "books", `quran/s${String(s).padStart(3, "0")}/v${String(v.n).padStart(3, "0")}`), printsFor(c.env, "quran", "", `quran/${s}/${v.n}`, { quran: true })]); return ayaNote(c, s, name, d, v, L, { M: M.get(v.n) ?? [], gram, prints }); };
+const marginOf = async (c, s, name, d, v, L) => { const [M, gram, prints] = await Promise.all([means(c.env, s), linksOf(c.env, "books", `quran/s${String(s).padStart(3, "0")}/v${String(v.n).padStart(3, "0")}`), printsFor(c.env, "quran", "", `quran/${s}/${v.n}`, { quran: true })]); return ayaNote(c, s, name, d, v, L, { M: M.get(v.n) ?? [], by: M.by, gram, prints }); };
 export async function aya(c, s, n) {
   const { env, C, q } = c, name = C.suras[s - 1]?.[0], [d, gram] = name ? await Promise.all([load(env, s), linksOf(env, "books", `quran/s${String(s).padStart(3, "0")}/v${String(n).padStart(3, "0")}`)]) : [], v = d?.V[n - 1]; if (!v) return null;
-  const title = `سورة ${name}، الآية ${num(n)}`, at = `/quran/${s}/${n}`, L = await tafsirs(env), M = (await means(env, s)).get(n) ?? [], g = (d.groups ?? []).filter((x) => x.first <= n && n <= x.last);
+  const title = `سورة ${name}، الآية ${num(n)}`, at = `/quran/${s}/${n}`, L = await tafsirs(env), MM = await means(env, s), M = MM.get(n) ?? [], g = (d.groups ?? []).filter((x) => x.first <= n && n <= x.last);
   const take = { path: at, rows: [`﴿${esc(v.t)}﴾`], by: `سورة ${name}، ${num(n)}`, text: `﴿${v.t}﴾ [${name}: ${num(n)}]`, data: { text: v.t, sura: s, ayah: n, source: "tanzil.net", url: HOST + at } };
   const words = [...M, ...glosses(C, v)], irab = wordRow(v.irab) + CASE_KEY, left = leftBox(openOf(g), "هذه الآية");
-  if (c.frag && !q.use) return ayaNote(c, s, name, d, v, L, { M, gram, prints: await printsFor(env, "quran", "", `quran/${s}/${n}`, { quran: true }) });
+  if (c.frag && !q.use) return ayaNote(c, s, name, d, v, L, { M, by: MM.by, gram, prints: await printsFor(env, "quran", "", `quran/${s}/${n}`, { quran: true }) });
   if (q.use) return sheetOr(c, takeSheet(take), { path: at, title: "استخدم " + title, crumbs: [...readCrumbs("quran"), ["سورة " + name, "/quran/" + s], ["الآية " + num(n), at]] });
   const tf = L.find((t) => t.key === q.tf) ?? L[0], [R, prints, credits, NZ] = await Promise.all([tafsirRows(env, tf, s, d.V, n, n, true), printsFor(env, "quran", "", `quran/${s}/${n}`, { quran: true }), workers(env, Object.fromEntries(Object.keys(JOB).map((k) => [JOB[k], g.filter((x) => x[k]?.owners).map((x) => x[k].id)]))), nuzulHere(env, s, n)]), side = (k) => (d.V[k - 1] ? [`/quran/${s}/${k}${q.tf ? "?tf=" + tf.key : ""}`, `الآية ${num(k)}`, k < n ? "السابقة" : "التالية"] : null);
   const meaning = (v.tafsir ?? [])[0]?.text ?? "", short = v.t.length > 70 ? v.t.slice(0, 68).replace(/\s\S*$/, "") + "…" : v.t;
@@ -118,7 +118,7 @@ export async function aya(c, s, n) {
     view: "read", path: at, card: { t: "سورة " + name, b: `الآية ${num(n)}: التفسير والإعراب` }, title: `تفسير «${short}» ${name}: ${num(n)}`, ttl: 3600 * 6, trail: [["ضاد", "/"], ["القرآن الكريم", "/quran"], ["سورة " + name, "/quran/" + s], ["الآية " + num(n)]], desc: `﴿${short}﴾ سورة ${name}، الآية ${num(n)}. ${meaning}`,
     ld: { "@context": "https://schema.org", "@type": "Quotation", text: v.t, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Chapter", name: "سورة " + name, url: `${HOST}/quran/${s}` } },
     body: reading({ type: "quran aya", crumbs: crumbs([...readCrumbs("quran"), ["سورة " + name, "/quran/" + s], ["الآية " + num(n)]]), title, sub: `<a class="lk" href="/quran/${s}#a${n}">اقرأها في سورتها</a>`, src: stands(1 + prints.agree, "نص مشروع تنزيل كما هو"), act: useBtn(at + "?use=1", "استخدم الآية"),
-      rd: `<div class="mus one"><p>${held(v.t)}</p></div><div class="ibk">${NZ}<section class="bs" id="tafsir"><h2>التفسير<i>${count(L.length, ...TAF)}</i></h2>${pickTafsir(L, tf.key, (k) => url(at, { tf: k === L[0].key ? "" : k }))}${R.length ? R.map((r) => (r.to > r.from ? `<p class="nt">كلامه هنا على الآيات من ${num(r.from)} إلى ${num(r.to)}.</p>` : "") + body(r.text)).join("") : '<p class="nt">لا كلام له على هذه الآية.</p>'}${tfSource(tf, s)}</section>${words.length ? part("معاني الكلمات", pairs(words) + (M.length ? MEANS_BY : "")) : ""}${v.irab.length ? part("الإعراب", irab + rootChips(v.roots)) : ""}${gram.length ? part("في كتب الإعراب", gram.map((l) => bq(linkQ(C, l))).join("")) : ""}${names(v).length ? part("الأعلام", pairs(names(v))) : ""}${printsPart(prints, "النص في مصادر أخرى")}</div>`,
+      rd: `<div class="mus one"><p>${held(v.t)}</p></div><div class="ibk">${NZ}<section class="bs" id="tafsir"><h2>التفسير<i>${count(L.length, ...TAF)}</i></h2>${pickTafsir(L, tf.key, (k) => url(at, { tf: k === L[0].key ? "" : k }))}${R.length ? R.map((r) => (r.to > r.from ? `<p class="nt">كلامه هنا على الآيات من ${num(r.from)} إلى ${num(r.to)}.</p>` : "") + body(r.text)).join("") : '<p class="nt">لا كلام له على هذه الآية.</p>'}${tfSource(tf, s)}</section>${words.length ? part("معاني الكلمات", pairs(words) + (M.length ? MM.by : "")) : ""}${v.irab.length ? part("الإعراب", irab + rootChips(v.roots)) : ""}${gram.length ? part("في كتب الإعراب", gram.map((l) => bq(linkQ(C, l))).join("")) : ""}${names(v).length ? part("الأعلام", pairs(names(v))) : ""}${printsPart(prints, "النص في مصادر أخرى")}</div>`,
       next: beside(side(n - 1), side(n + 1), "الآيات"), credits, left, cite: `${take.text}، نص مشروع تنزيل. ضاد، dhadproject.org`, err: errBtn(at, title) }),
   };
 }

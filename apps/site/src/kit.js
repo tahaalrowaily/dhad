@@ -17,6 +17,9 @@ export const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "
 export const monthOf = (ym) => MONTHS[+String(ym).slice(5, 7) - 1];
 export const day = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s ?? "")); return m ? `${num(+m[3])} ${MONTHS[+m[2] - 1]} ${num(m[1])}` : ""; };
 
+/** The day a text was copied from its owner, who asks that it be shown beside the name and the link: «، نُقل في ٦ ديسمبر ٢٠٢٦». */
+export const copied = (d) => (day(d) ? `، نُقل في ${day(d).replace(/ /g, "\u00a0")}` : "");
+
 /** An address with its choices: url("/library", { k: "book", page: 2 }). Empty choices are left out. */
 export const url = (path, q) => {
   const p = Object.entries(q ?? {}).filter(([, v]) => v !== "" && v != null && v !== false).map(([k, v]) => k + "=" + encodeURIComponent(v).replace(/%20/g, "+")).join("&");

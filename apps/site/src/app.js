@@ -25,6 +25,8 @@ async function draw(request, env, url) {
   return new Response(page(o), { status, headers: { ...HTML, "cache-control": status === 200 ? "public, max-age=60" : "no-store", "x-ttl": String(o.ttl ?? 600) } });
 }
 
+/** Raise it when the words of pages already saved at the edge must change at once: a saved page lives on until it is visited twice. */
+const PAGES = 1;
 /** env: { API, ASSETS }. cache: the edge cache, or null on a local machine. Returns null for an address that is a file. */
 export async function handle(request, env, { cache = null, waitUntil = (p) => p } = {}) {
   const url = new URL(request.url);
@@ -36,7 +38,7 @@ export async function handle(request, env, { cache = null, waitUntil = (p) => p 
   if (/\.[a-z0-9]{2,11}$/i.test(url.pathname) && !/^\/(?:sitemap|robots|llms)[\w-]*\.(?:xml|txt)$/.test(url.pathname) && !/^\/scans\//.test(url.pathname)) return null;
   if (url.pathname.length > 1 && url.pathname.endsWith("/")) return new Response(null, { status: 301, headers: { location: url.pathname.replace(/\/+$/, "").replace(/^\/+/, "/") + url.search } });
   const e = { API: env.API, ASSETS: env.ASSETS, ip: request.headers.has("cf-connecting-ip") ? (request.headers.get("cf-connecting-ip") + url.pathname).slice(0, 300) : "" };
-  const key = cache && new Request(`${url.origin}${url.pathname}${url.search}${url.search ? "&" : "?"}_v=${V}-${CARD}`), hit = key && await cache.match(key);
+  const key = cache && new Request(`${url.origin}${url.pathname}${url.search}${url.search ? "&" : "?"}_v=${V}-${CARD}-${PAGES}`), hit = key && await cache.match(key);
   const fresh = async () => {
     let r;
     try { r = (await seo(url, e)) ?? (await draw(request, e, url)); } catch (x) {

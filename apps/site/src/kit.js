@@ -33,9 +33,9 @@ export const I = {
   copy: '<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/></svg>', home: '<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>', doors: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
   shelf: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6h4v14M10 20V9h4v11M15 20 13.8 8l3.9-.6L19 20"/></svg>', plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   again: '<svg viewBox="0 0 24 24" class="i-go"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4"/></svg>', pause: '<svg viewBox="0 0 24 24" class="i-ps"><path d="M9 6v12M15 6v12"/></svg>',
-  minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', ok: '<svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
+  minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', ok: '<svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>', people: '<svg viewBox="0 0 24 24"><circle cx="15" cy="8" r="3.6"/><path d="M8.5 20c0-4 2.6-6.2 6.5-6.2s6.5 2.2 6.5 6.2M9 11.4A3.3 3.3 0 1 1 9.4 5M2.5 19c0-3 1.4-5 4-5.5"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
 };
-/** One letter of the doors, or the ض whose dot is the project's mark. */
+/** One letter of the doors, the project's name («name»), or the ض whose dot is its mark («dad»). */
 export const letter = (k, c = "") => `<svg${c ? ` class="${c}"` : ""} viewBox="0 0 ${LETTERS[k].w} 1000" aria-hidden="true">${LETTERS[k].d.map((d, i) => `<path${i ? ' class="d"' : ""} d="${d}"/>`).join("")}</svg>`;
 /** One dot for each AI that read the same: none yet is a hollow one. Its words always stand beside it. */
 export const dot = (n = 1) => (n ? `<span class="dts" aria-hidden="true">${'<i class="dt"></i>'.repeat(Math.min(3, n))}</span>` : '<i class="dt o" aria-hidden="true"></i>');

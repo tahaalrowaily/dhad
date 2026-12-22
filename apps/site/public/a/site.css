@@ -73,7 +73,7 @@ select,.sl select{height:46px;border:1.5px solid var(--line);border-radius:9px;b
 
 /* the top of every page */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}.top>.wrap{display:flex;align-items:center;gap:22px;height:var(--top)}
-.logo{display:flex;align-items:center;gap:9px;font:700 35px/1 var(--k)}.logo svg{height:32px;width:auto;overflow:visible;fill:currentColor;stroke:none}.logo .d{fill:var(--dot);transform-box:fill-box;transition:transform .4s var(--ease)}.logo:hover .d{transform:translateY(-90px)}
+.logo{display:flex;align-items:center;min-height:44px}.logo svg{height:33px;width:auto;overflow:visible;fill:currentColor;stroke:none}.logo .d{fill:var(--dot);transform-box:fill-box;transition:transform .4s var(--ease)}.logo:hover .d{transform:translateY(-70px)}
 .nav{display:flex;gap:4px}.nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:8px;font-weight:500;white-space:nowrap;transition:background .2s}.nav a:hover,.nav [aria-expanded=true]{background:var(--soft)}.nav [aria-current]{font-weight:600}
 .nav [data-mega]::after{content:"";width:7px;height:7px;border-left:1.8px solid;border-bottom:1.8px solid;transform:rotate(-45deg) translate(1px,1px);transition:transform .25s}.nav [aria-expanded=true]::after{transform:rotate(135deg) translate(-1px,-2px)}
 .top .sp{flex:1}.top .q{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--mute);min-width:200px;transition:background .2s}.top .q:hover{background:var(--line)}.top .btn{min-height:44px;padding-inline:18px}.aa-b{font:600 19px/1 var(--n)}
@@ -85,13 +85,13 @@ select,.sl select{height:46px;border:1.5px solid var(--line);border-radius:9px;b
 .tb{display:none}
 @media(max-width:1120px) and (min-width:861px){.nav a{padding-inline:9px}.top .q{flex:0 1 150px;min-width:0}.top>.wrap{gap:12px}}
 @media(max-width:860px){:root{--top:58px}
-.nav,.top .q,.top .btn,.mega{display:none}.top>.wrap{gap:6px}.logo{font-size:31px}.logo svg{height:28px}body{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
+.nav,.top .q,.mega{display:none}.top>.wrap{gap:6px}.logo svg{height:30px}.top .btn{min-height:40px;padding-inline:14px;font-size:15px}body{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
 .tb{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:35;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tb a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:64px;font-size:12.5px;font-weight:500;color:var(--mute)}.tb [aria-current]{color:var(--ink);font-weight:600}.tb .dt{font-size:30px;margin-block:2px}.tb svg{width:24px;height:24px}}
+.tb a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:64px;font-size:12.5px;font-weight:500;color:var(--mute)}.tb [aria-current]{color:var(--ink);font-weight:600}.tb svg{width:24px;height:24px}}
 
 /* the foot */
 .ft{background:var(--field);color:var(--field-mute);margin-top:clamp(56px,8vw,110px)}.ft .wrap{padding-block:54px 40px}.f-g{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:36px}.ft h2{font:600 16px/1.5 var(--u);color:#f6f5f1;margin-bottom:8px}.ft nav a{display:block;padding:7px 0}.ft nav a:hover{color:#fff}
-.f-l svg{height:92px;width:auto;fill:#f6f5f1;stroke:none;overflow:visible}.f-l .d{fill:#ff6a49}.f-l p{margin-top:18px;max-width:30ch;color:#d7d8db}
+.f-l svg{height:64px;width:auto;fill:#f6f5f1;stroke:none;overflow:visible}.f-l .d{fill:#ff6a49}.f-l p{margin-top:18px;max-width:30ch;color:#d7d8db}
 @media(max-width:860px){.f-g{grid-template-columns:1fr 1fr}.f-l{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.top,.tb,.ft,.np,.hsh,.hsh-o{display:none!important}body{background:#fff;color:#000}}
@@ -239,7 +239,7 @@ svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ov
 /* The first page: the letter and its dot, the six doors, a text with its margin, the dots people placed, the goals, and what is free to use. */
 .big,.dr svg,.at-l svg,.dh .wrap>svg,.rhd-l{stroke:none}
 .hero{position:relative;overflow:hidden}.hero>.wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;min-height:min(680px,calc(100vh - 150px));gap:20px}
-.h-t{padding-block:36px 44px;position:relative;z-index:1}.h-t h1{font-size:clamp(42px,5.1vw,66px);max-width:590px}.h-t .lede{margin:16px 0 28px;font-size:18.5px}.h-t .sf{max-width:560px}.h-t .chips{margin:14px 0 30px}
+.h-t{padding-block:36px 44px;position:relative;z-index:1}.h-t h1{font-size:clamp(42px,5.1vw,66px);max-width:590px}.h-t .lede{margin:16px 0 28px;font-size:18.5px}.h-t .sf{max-width:560px;margin-top:30px}.h-t .chips{margin-top:14px}
 .h-l{position:relative;align-self:stretch}.h-l .big{position:absolute;height:min(540px,41.5vw);width:auto;left:-16%;bottom:-34px;overflow:visible;fill:var(--ink)}
 .h-l .big .d{fill:var(--dot);animation:drop 1.15s .35s cubic-bezier(.3,.7,.3,1) both}
 @keyframes drop{0%{transform:translateY(-560px)}62%{transform:none}76%{transform:translateY(-34px)}100%{transform:none}}
@@ -274,13 +274,13 @@ svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ov
 .site blockquote{padding:34px 30px 28px;display:grid;justify-items:center;gap:12px}.site .bayt{font-size:clamp(21px,2.2vw,28px)}.site cite{font-style:normal;color:var(--mute);font-size:14.5px}
 .srcs ul{display:flex;flex-wrap:wrap;gap:26px 44px;align-items:center}.srcs img{height:42px;max-width:130px;object-fit:contain;filter:grayscale(1) contrast(1.05);opacity:.8;transition:filter .25s,opacity .25s;display:block}.srcs img:hover{filter:none;opacity:1}:root[data-tone=night] .srcs img{filter:grayscale(1) invert(1) brightness(1.4);mix-blend-mode:screen}
 @media(max-width:860px){
-.hero>.wrap{grid-template-columns:1fr;min-height:0;gap:0}.h-l{order:-1;height:72vw;max-height:400px}.h-l .big{height:min(70vw,390px);left:-7%;bottom:auto;top:6px}.h-l p{top:16px;bottom:auto;font-size:13.5px;line-height:1.65;width:41%}.h-t{padding-block:14px 40px}.h-t h1{max-width:none}.h-t .lede{margin:12px 0 22px;font-size:17px}
+.hero>.wrap{grid-template-columns:1fr;min-height:0;gap:0}.h-l{order:-1;height:57vw;max-height:360px}.h-l .big{height:min(55vw,350px);left:auto;right:-3%;bottom:auto;top:4px}.h-l p{top:8px;bottom:auto;font-size:clamp(12.5px,3.45vw,15px);line-height:1.6;width:50%}.h-t{padding-block:14px 36px}.h-t h1{max-width:none;font-size:clamp(35px,10.6vw,48px)}.h-t .lede{margin:8px 0 18px;font-size:16.5px}.h-t .btn{width:100%;max-width:560px;min-height:52px}.h-t .sf{margin-top:14px}.h-t .chip:last-child{display:none}
 .doors{display:grid;grid-template-columns:1fr 1fr;height:auto}.dr{height:218px;padding:18px 16px}.dr h2{font-size:28px}.dr p{display:none}.dr svg{height:158px;bottom:-26px;left:-14px}.dr-b{display:none}
 .stg{grid-template-columns:1fr;min-height:0}.stg-m{min-height:250px;padding-block:30px}.stg-n{border:0;border-top:1px solid var(--line);min-height:330px;padding:22px 18px;justify-content:flex-start}.stg-t button{flex:1 0 0;padding:0 4px;min-height:62px}.stg-t button span:not(.lt){display:none}
 .band>.wrap{grid-template-columns:1fr;gap:28px}.cv{height:92vw}.goals{grid-template-columns:1fr;gap:26px}.use-h{grid-template-columns:1fr;gap:26px}.srcs img{height:34px;max-width:104px}.srcs ul{gap:22px 30px}
 }
 /* between a phone and a wide screen: two rows of doors, and a menu that stays on one line */
-@media(min-width:861px) and (max-width:1180px){.doors{display:grid;grid-template-columns:repeat(3,1fr);height:auto}.dr{height:268px}.dr svg{height:158px;bottom:-26px;left:-14px}.dr-b{display:none}}
+@media(min-width:861px) and (max-width:1180px){.h-l .big{left:-24%}.h-l p{width:18vw}.doors{display:grid;grid-template-columns:repeat(3,1fr);height:auto}.dr{height:268px}.dr svg{height:158px;bottom:-26px;left:-14px}.dr-b{display:none}}
 
 /* the six texts lie in one place, so the page never moves when one takes the place of another */
 .stgs{display:grid}.stgs>.stg{grid-area:1/1}.stgs>.stg[hidden]{display:grid!important;visibility:hidden}.stg-n .more{margin-top:auto}.stg-k{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px}

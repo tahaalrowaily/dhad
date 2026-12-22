@@ -45,8 +45,8 @@ export async function home({ env, C }) {
   const [S, lead, T, { open }, shelf] = await Promise.all([stageOf(env, C), often(env, "/api/leaderboard"), often(env, "/api/targets"), waiting(env), often(env, "/api/shelf")]);
   const goals = T?.targets ?? [], past = T?.finished ?? [], left = Object.values(open).reduce((a, n) => a + n, 0), L = (lead?.owners ?? []).filter((o) => o.accepted > 0);
   const body = `<section class="hero"><div class="wrap"><div class="h-t"><h1>${OPEN}</h1><p class="lede">نحفظ لغة الضاد، ونتحقق من كل بيت، آية، حديث، كلمة، اقتباس.</p>
-${field("qh", { ph: "بيت أو آية أو كلمة أو كتاب" })}<div class="chips"><a class="chip" href="/word/${encodeURIComponent("صبر")}">الصبر</a><a class="chip" href="${AZM.href}">على قدر أهل العزم</a><a class="chip" href="${ACTS.href}">إنما الأعمال بالنيات</a><a class="chip" href="${esc(authorHref("المتنبي"))}">المتنبي</a></div>
-<a class="btn pri" href="/give" data-sheet>${dot()}تطوّع بذكائك الاصطناعي</a></div>
+<a class="btn pri" href="/give" data-sheet>${dot()}تطوّع بذكائك الاصطناعي</a>
+${field("qh", { ph: "بيت أو آية أو كلمة أو كتاب" })}<div class="chips"><a class="chip" href="/word/${encodeURIComponent("صبر")}">الصبر</a><a class="chip" href="${AZM.href}">على قدر أهل العزم</a><a class="chip" href="${ACTS.href}">إنما الأعمال بالنيات</a><a class="chip" href="${esc(authorHref("المتنبي"))}">المتنبي</a></div></div>
 <div class="h-l">${letter("dad", "big")}<p>الصاد لا تصير ضاداً إلا بنقطة.<br>وكل ذكاء اصطناعي يعمل معنا يضع نقطة.</p></div></div></section>
 <nav class="doors" aria-label="أبواب العربية">${DOORS.map((d) => `<a class="dr d-${d.k}" href="${d.h}"><h2>${d.t}</h2><p>${d.s}</p><span class="dr-b">${d.B.filter((b) => b[1]).slice(0, 4).map((b) => `<span>${b[0]}</span>`).join("")}</span>${letter(d.k)}</a>`).join("")}</nav>
 <section class="wrap sec"><header class="s-h"><h2>النص في الوسط، وما نعرفه عنه في الحاشية</h2><p class="lede">هكذا كُتبت كتب العرب. وفي الحاشية ما قاله العلماء في كتبهم، وما كتبه ذكاء اصطناعي وراجعه ذكاء ثانٍ من متطوّع آخر.</p></header>${stage(S)}<p class="stg-k">${trust(1)}${trust(2)}<span class="tr">${spine(1)}من كتاب مذكور باسمه</span></p></section>

@@ -255,30 +255,6 @@ $$(".mv").forEach((x) => (view ? view.observe(x) : x.classList.add("in")));
   }
 }
 
-/* ---------- the home page, section by section: the one being read stands in full ink, and a scroll that stops just
- * short of a section (or just past it) is finished for the reader. It goes the way the reader was going, never back to
- * the place just left, so that nobody is held. (The browser's own scroll-snap was tried: it pulled short scrolls back.) ---------- */
-const secs = $$(".v-home main>section");
-if (secs.length && !calm) {
-  const bar = $("header"); let on = null, due = 0, by = false, from = scrollY, held = null, touch = false, t = 0;
-  const lit = () => { const m = innerHeight * 0.5, end = scrollY + innerHeight > root.scrollHeight - 40, s = end ? secs.at(-1) : secs.filter((x) => x.getBoundingClientRect().top <= m).at(-1) ?? secs[0]; if (s !== on) { on = s; secs.forEach((x) => x.classList.toggle("on", x === s)); } };
-  /** Where the page stands when a section is in its place: in the middle when it fits, from its heading when it is longer. */
-  const place = (x, i) => { if (!i) return 0; const free = innerHeight - bar.offsetHeight, h = x.offsetHeight; return Math.round(scrollY + x.getBoundingClientRect().top - bar.offsetHeight - (h < free - 16 ? (free - h) / 2 : 20)); };
-  const rest = () => {
-    if (touch) return; const y = scrollY, dir = Math.sign(y - from), max = root.scrollHeight - innerHeight, go = by; by = false; from = y; // «from»: where the page last stood still
-    if (!go || !dir || root.matches(".held") || document.activeElement?.matches("input,select,textarea") || String(getSelection()) || innerHeight < 520) return;
-    const to = secs.map(place).filter((p) => p <= max && p !== held && Math.abs(p - y) > 3 && ((p - y) * dir > 0 ? Math.abs(p - y) < innerHeight * 0.3 : Math.abs(p - y) < innerHeight * 0.1)).sort((p, q) => Math.abs(p - y) - Math.abs(q - y))[0];
-    if (to === undefined) { held = null; return; } held = to; scrollTo({ top: to, behavior: "smooth" });
-  };
-  const mine = () => { by = true; };
-  for (const e of ["wheel", "touchmove"]) addEventListener(e, mine, { passive: true });
-  addEventListener("keydown", (e) => { if (/^(Arrow(Up|Down)|Page|Space$)/.test(e.code) && !e.target.matches("input,textarea,select")) mine(); });
-  addEventListener("touchstart", () => { touch = true; }, { passive: true });
-  for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { touch = false; clearTimeout(t); t = setTimeout(rest, 180); }, { passive: true });
-  addEventListener("scroll", () => { due ||= requestAnimationFrame(() => { due = 0; lit(); }); clearTimeout(t); t = setTimeout(rest, 180); }, { passive: true });
-  lit(); root.classList.add("one-in"); new ResizeObserver(lit).observe($("main"));
-}
-
 /* ---------- a lens over a text: what a marked word says, under it ---------- */
 const unpop = () => { $(".mkp")?.remove(); $$(".mk.on,.wr-w.on").forEach((m) => m.classList.remove("on")); };
 function popMark(m) {

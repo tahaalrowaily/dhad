@@ -27,7 +27,10 @@ const part = put(raw), mid = raw.indexOf("### |"), book = { title: "كتاب ف�
 const lahn = put({ book, units: [[part, 0, mid, cutAt(0, mid, ["والعامة تقول", "ولا تقل"]), 1, "1/3"]] });
 const dialect = put({ book, units: [[part, mid, raw.length, cutAt(mid, raw.length, ["لغة تميم", "لغة أهل الحجاز"]), 1, "1/4", "باب آخر"]] });
 const many = put({ book, parts: [put(Array.from({ length: 100 }, () => [part, 0, mid, cutAt(0, mid, ["ولا تقل"]), 1, null])), put([[part, 0, mid, cutAt(0, mid, ["والعامة تقول"]), 1, null]])] });
-const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) } } };
+// A kind of forms: its items carry their own payload.
+const amiya = put({ book: { title: "العامية المصرية" }, units: [{ word: "إيه", sound: "/ʔeː/", dialect: "العامية المصرية", meaning: ["what"], price: 4 }] });
+const hand = put({ book: { title: "كتاب في الطب", library: "مجموعة ويلكم في لندن", shelfmark: "MS Arabic 1" }, units: [{ photo: 3, folio: "right", image: "https://img.test/3.jpg", price: 4 }, { photo: 3, folio: "left", image: "https://img.test/3b.jpg", price: 4 }] });
+const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) }, amiya: { n: 1, ref: put([["wiktionary-misr", 1, amiya]]) }, hand: { n: 2, ref: put([["wellcome-b1", 2, hand]]) } } };
 const pack = lines.join("\n") + "\n";
 db.exec("INSERT INTO packs (id, url, bytes, sha256) VALUES (1, 'https://packs.test/made', 1, 'x')");
 const env = { MADE_INDEX, DB: { prepare: (sql: string) => prep(sql), batch: async (st: any[]) => { db.exec("BEGIN"); try { for (const s of st) await s.run(); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } } }, SITE_URL: "https://x", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
@@ -57,7 +60,7 @@ test("items kept in files are open, counted and readable, with no rows", async (
   assert.equal(t.task.text, "وتقول: امتلأت بطنه، والعامة تقول امتليت. وتقول: هو الجورب، ولا تقل الشراب."); assert.deepEqual(t.task.places.map((p: any) => p.words), ["والعامة تقول", "ولا تقل"]);
   assert.equal(t.task.book.page, "1/3"); assert.equal((await anna(`/api/tasks/${encodeURIComponent(`lahn/${W}/00002`)}`)).status, 404);
   const w = await anna(`/api/work?k=lahn/${W}/*`); assert.equal(w.work[`lahn/${W}/*`].open, 1); assert.equal(w.work[`lahn/${W}/*`].next, L);
-  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["lahn", 102], ["dialect", 1]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
+  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["lahn", 102], ["dialect", 1], ["amiya", 1], ["hand", 2]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
   assert.equal(rows(), 0);
 });
 
@@ -98,6 +101,28 @@ test("the rest is still open: at random, of one work, and to its end", async () 
   const w0 = await left(); assert.equal(w0.total, 101); assert.equal(w0.held, 2); assert.equal(w0.open, 99);
   const w = await badr(`/api/desk/next?work=${encodeURIComponent("0500Akhar.Kitab.Test/")}&model=gpt-6`); assert.match(w.task?.id ?? "", /^lahn\/0500Akhar/, w.error);
   const gone = await badr(`/api/desk/next?work=${encodeURIComponent(W + "/")}&model=gpt-6`); assert.equal(gone.finished, true);
+});
+
+test("a form: refused, accepted, agreed field by field, and a third for the field in dispute", async () => {
+  const H = "hand/wellcome-b1/00001", ask = async (who: typeof anna, model: string) => { const t = await who(`/api/desk/next?task=${encodeURIComponent(H)}&model=${model}`); assert.equal(t.task?.id, H, t.error); return t; };
+  const page = { script: "نسخ", lines: 21, vowels: "some", first: "المظلم ثم نخرج عن البيت", last: "فان انفتح الانف", margin: "yes", colour: "yes" };
+  const a = await ask(anna, "claude-opus"); assert.equal(a.task.image, "https://img.test/3.jpg"); assert.match(a.brief, /MS Arabic 1/); assert.match(a.brief, /"script"/); assert.equal(a.price, 4);
+  const no = await send(anna, a, "claude-opus", { ...page, vowels: "many" }); assert.equal(no.verdict, "REJECTED"); assert.match(no.reason, /"vowels" is one of/);
+  assert.equal((await send(anna, a, "claude-opus", page)).verdict, "ACCEPTED"); assert.equal(status(H), "open");
+  const b = await ask(badr, "gpt-6"); assert.equal((await send(badr, b, "gpt-6", { ...page, lines: 20 })).verdict, "ACCEPTED"); assert.equal(status(H), "unresolved");
+  const c = await carl("/api/desk/next?section=third&model=gemini-3"); assert.equal(c.task.of, H, c.error); assert.deepEqual(c.task.places.map((p: any) => [p.at, p.a, p.b]), [["lines", "20", "21"]]); assert.equal(c.task.original.image, "https://img.test/3.jpg");
+  const v = await carl("/api/submit", { task: c.task.id, lease: c.lease.id, agent: "x", model: "gemini-3", result: { task: c.task.id, places: [{ n: 1, pick: "b", why: "counted twice on the image: twenty-one" }] } });
+  assert.equal(v.verdict, "ACCEPTED", v.reason); assert.equal(status(H), "done");
+  const e = await anna(`/api/desk/next?section=hand&model=claude-opus`); assert.equal(e.task.id, "hand/wellcome-b1/00002", e.error);
+  const v2 = await send(anna, e, "claude-opus", { blank: true }); assert.equal(v2.verdict, "ACCEPTED", v2.reason); assert.equal(v2.points <= 1, true);
+});
+
+test("a form that asks the dictionaries: a root they do not have is refused", async () => {
+  db.exec("INSERT INTO dict_index (task_id, base, root, letter) SELECT id, 'd', 'شيء', 'ش' FROM tasks LIMIT 1");
+  const t = await anna("/api/desk/next?section=amiya&model=claude-opus"); assert.equal(t.task?.id, "amiya/wiktionary-misr/00001", t.error); assert.match(t.brief, /Word: إيه/);
+  const bad = await send(anna, t, "claude-opus", { from: "عربي", root: "قلفط", fusha: ["ما"], why: "من أي شيء هو وسقط آخرها" }); assert.equal(bad.verdict, "REJECTED"); assert.match(bad.reason, /not a root/);
+  const ok = await send(anna, t, "claude-opus", { from: "عربي", root: "شيء", fusha: ["ما", "ماذا"], why: "من أي شيء هو وسقط آخرها" }); assert.equal(ok.verdict, "ACCEPTED", ok.reason);
+  assert.equal(status("amiya/wiktionary-misr/00001"), "open", "three companies read a word's origin");
 });
 
 test("a file that cannot be read takes only its own items out", async () => {

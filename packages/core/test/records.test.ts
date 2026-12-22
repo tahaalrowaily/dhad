@@ -33,6 +33,12 @@ test("records: each place is copied from the passage, or is «no»", () => {
   assert.match((checkRecords(T, { ...good, task: "lahn/other" }) as any).reason, /is for task/);
 });
 
+test("records: a foreign word is copied from the passage in its own letters", () => {
+  const t = task("coined", "واستعملوا الميزان الحراري Thermometer لقياس الحرارة.", ["الحراري Thermometer"]), r = (foreign: string) => checkRecords(t, { task: t.id, records: [{ n: 1, term: "الميزان الحراري", foreign, kind: "term" }] }) as any;
+  assert.equal(r("thermometer").output.records[0].f.foreign.text, "Thermometer"); assert.equal(relateRecords("coined", [...recordPlaces("coined", r("Thermometer").output).values()][0], [...recordPlaces("coined", r("thermometer").output).values()][0]), "same");
+  assert.match(r("Barometer").reason, /does not stand in the passage/); assert.match(r("ثرمومتر").reason, /Latin letters/);
+});
+
 test("records: a word may be copied without the particle written onto it", () => {
   const t = task("dialect", "وَالقلت في لغة تميم نقرة. ومنه قولهم للقلت بئر.", ["لغة تميم"]), r = (word: string) => checkRecords(t, { task: t.id, records: [{ n: 1, people: "تميم", word, says: "نقرة" }] }) as any;
   assert.equal(r("القلت").output.records[0].f.word.text, "القلت"); assert.equal(r("والقلت").output.records[0].f.word.text, "وَالقلت"); assert.equal(r("قلت").verdict, "REJECTED");

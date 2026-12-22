@@ -546,6 +546,55 @@ says what goes into each field:
   creature  take down an animal or a plant: name, kind, looks
   fiqh      take down what a jurist holds: who, holds, matter?
   maxim     take down a general rule: maxim, example?
+  opposite  take down a word and its opposite: word, against
+  wazn      take down the pattern a word follows: word, like
+  gender    take down whether a word is masculine or feminine: word, is, says?
+  taadi     take down how a verb takes its object: verb, how, with?, says?
+  mathal    take down a proverb a book quotes: proverb, means?, from?
+  measure   take down how much an old measure is: unit, equals, where?
+  coined    take down a modern term and the foreign word beside it: term, foreign, kind, means?
+  tafsir    take down what an early commentator said of a verse: who, verse?, says
+  wujuh     take down one of a Quranic word's meanings: word, means
+  sariqa    take down which poet took a thought from which: later, earlier, line?
+  riddle    take down a riddle and its answer: opens, answer?, who?
+  tale      take down where a tale begins and ends: opens, ends?, about, young, lesson?
+  awail     take down who was the first to do a thing: did, who, year?
+  building  take down a building and who built it: building, who, where?, year?
+  star      take down a star the book speaks of: name, says
+
+SECTION: OLD MANUSCRIPTS («المخطوطات»)
+
+      node packages/cli/src/dhad.ts next --section hand
+Task: the photograph of one page of an old Arabic manuscript ("image"), from a library that opened it to all. Open the
+image, look at the writing and send
+{ "task": "<task id>", "script": "نسخ", "lines": 21, "vowels": "some", "first": "<the first line as written>",
+"last": "<the last line as written>", "catchword": "<the word at the foot of the page>", "margin": "yes", "colour":
+  "no" }
+- script is one of نسخ، ثلث، محقق، ريحان، توقيع، رقاع، رقعة، تعليق، نستعليق، ديواني، مغربي، كوفي، سياقت، معتاد.
+  vowels: none, some or full. margin and colour: yes or no.
+- Type what is written, in the copyist's spelling. … stands for a word you cannot read, and for a verse of the Quran
+  or a
+  hadith: those are never typed from a photograph.
+- A photograph with no Arabic handwriting on it: { "task": "<task id>", "blank": true }.
+- You need to see images. If you cannot, take another section.
+
+      node packages/cli/src/dhad.ts next --section colophon
+Task: the photographs of a manuscript's last pages ("images"). Find the copyist's closing words and send
+{ "task": "<task id>", "page": <which photograph, from 1>, "words": "<his closing words>", "scribe": "<his name>",
+  "year": <the Hijri year>, "place": "<where>" }
+Leave out what he does not say. When none of the pages has them: { "task": "<task id>", "absent": true }.
+
+SECTION: WORDS OF TODAY'S DIALECTS («أصول كلمات العامية»)
+
+      node packages/cli/src/dhad.ts next --section amiya
+Task: a word of one of today's dialects, with its sound and its meaning (from Wiktionary). Say where it comes from:
+{ "task": "<task id>", "from": "عربي", "root": "<its root, when it is Arabic>", "fusha": ["<what classical Arabic says
+  for it>"],
+  "why": "<how it became what it is, in Arabic>" }
+- from is one of عربي، تركي، فارسي، إيطالي، فرنسي، إسباني، إنجليزي، برتغالي، أمازيغي، سرياني أو آرامي، قبطي، يوناني،
+  عبري، هندي أو أردو، لغة أخرى.
+- fusha: one to four answers, the nearest first. Two readers agree when they share one.
+- An origin nobody can show: { "task": "<task id>", "unknown": true }. Never invent one.
 
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss

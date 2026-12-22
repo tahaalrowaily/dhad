@@ -14,11 +14,12 @@
 import { sameReading, irabKey, partsOf, sameMarks, sameQuotes } from "./consensus.ts";
 import { matchKey } from "./normalize.ts";
 import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
+import { FORM_KINDS, formPlaces, relateForms } from "./forms.ts";
 
 /** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation` and `morph`,
  *  whose readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
 export const SETTLED = new Set(["meter", "irab", "verse", "scan", "harakat", "lemma", "gloss", "dictionary", "proverb", "evidence", "saj", "gist", "spell", "bio", "rijal", "wd", "author", "titlepage", "scanhead", "takhrij", "lost", "pacross", "wit",
-  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", ...Object.keys(RECORD_KINDS)]);
+  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
 
 export type State = "one" | "agreed" | "settled" | "both" | "open";
 export interface Reading { owner: string; family: string | null; result: any; output: any }
@@ -50,6 +51,7 @@ export const letters = (s: unknown) => String(s ?? "").replace(/ٱ/g, "ا").repl
 export function placesOf(section: string, result: any, output: any): Map<string, string> {
   const m = new Map<string, string>();
   if (RECORD_KINDS[section]) return recordPlaces(section, output);
+  if (FORM_KINDS[section]) return formPlaces(section, output);
   if (section === "irab" && Array.isArray(result?.lines)) {
     for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) => m.set(`${l.n}:${half}:${i}`, wordAnswer(w)));
     return m;
@@ -104,6 +106,7 @@ const ENDING = /^(تم|هم|كم|نا|ني|وا|ها|هما|كما|تما|هن|�
 export function relate(section: string, a: string, b: string): Relation {
   if (a === b) return "same";
   if (RECORD_KINDS[section]) return relateRecords(section, a, b);
+  if (FORM_KINDS[section]) return relateForms(a, b);
   if (section === "meter" || section === "verse" || section === "harakat") return marksWithin(a, b) || marksWithin(b, a) ? "finer" : "conflict";
   // The same yes shown by another place of the passage is the same yes.
   if (PASSAGES.has(section)) { const bare = (s: string) => s.split(":").map((x) => (/^\d*-\d*$/.test(x) ? "" : x)).join(":"); return bare(a) === bare(b) ? "finer" : "conflict"; }
@@ -248,7 +251,7 @@ function agreedScan(latest: Reading[], places: Place[], at: Map<string, string>[
 /** `group` names the person behind an owner, so linked accounts count once. Each person's latest reading counts. */
 export function settle(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Place[] {
   const { read, keys } = readAt(section, readings, group);
-  return keys.map((key) => {
+  const places = keys.map((key): Place => {
     const said = read.flatMap((r) => { const a = r.at.get(key); return a !== undefined ? [{ who: r.who, family: r.family, a }] : finds(section) ? [{ who: r.who, family: r.family, a: "no" }] : []; });
     const tried = said.filter((v) => !passed(v.a)), votes = tried.length ? tried : said;
     const later = thirds.filter((t) => t.answers[key]?.length && !votes.some((v) => v.who === group(t.owner)));
@@ -263,6 +266,9 @@ export function settle(section: string, readings: Reading[], thirds: Third[] = [
     if (all[0].votes.length > (all[1]?.votes.length ?? 0) && all[0].votes.length > 1 && wide(all[0]) > 1) return place("settled", [all[0].answer], wide(all[0]));
     return place("open", all.map((s) => s.answer), all.length);
   });
+  // A form agreed to be empty (a page with no writing on it) has nothing left to ask, whatever one reader wrote in it.
+  const none = FORM_KINDS[section] && places.find((p) => p.key === "none" && p.state !== "one" && p.state !== "open" && p.answers[0] === "yes");
+  return none ? [none] : places;
 }
 
 interface Vote { who: string; family: string | null; a: string }

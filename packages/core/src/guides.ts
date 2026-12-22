@@ -259,6 +259,38 @@ export const GUIDES: Record<string, Guide> = {
     judge: ["«بشرح» names a commentator: he is the author when the book is the commentary, the editor when he only prepared the text."],
     last: "Point at each field on the image: where is it printed?",
   },
+  hand: {
+    hard: ["Only what this photograph shows. Type the words as the copyist wrote them, his spelling and his missing hamzas too; a word you cannot read is …, never a guess from what you know of the book. A verse of the Quran or a hadith in the line is never typed: … stands for it."],
+    same: [
+      "The main text is the block the page is ruled for: not the margins, not the words between the lines, not the page number, not the library's stamp. A heading inside that block counts as a line.",
+      "Count the lines on the image twice, from the top and from the bottom. Two halves of a verse side by side are one line.",
+      "vowels: \"none\" when only dots and a rare mark stand there, \"full\" when nearly every letter has its mark, \"some\" for all between.",
+      "script: «نسخ» and «معتاد» are the two most often confused: «نسخ» keeps one height and one slant through the page; «معتاد» is a quick hand that does not.",
+      "The page meant is the one that fills the photograph. What shows of the facing page at its edge is not counted and not typed.",
+    ],
+    judge: ["Name the script from the shapes of the letters (ح، ع، ك، ى at a word's end), not from the country or the century."],
+    last: "Zoom in on the first and the last line once more: does each word you typed stand there?",
+  },
+  colophon: {
+    hard: ["Only what is written. A verse of the Quran or a hadith among the closing words is never typed: put … in its place."],
+    same: [
+      "The copyist's closing words begin at «تم» or «وكان الفراغ من» and end where he stops writing. The author's own end of the book («وكان الفراغ من تأليفه») is not the copyist's: look for «من نسخه» or «على يد».",
+      "scribe: his name with its father and its نسبة, without «العبد الفقير» and the like. place: the town or school alone. year: the Hijri year as a number, also where it is written in words or in letters (أبجد).",
+    ],
+    judge: ["A year of the owners' notes or of a reader's note is not the year of the copying."],
+    last: "Is the date the copyist's, and not the author's?",
+  },
+  amiya: {
+    hard: ["Never invent an origin. When the dictionaries and the sounds do not show it, send \"unknown\": true."],
+    same: [
+      "from: the tongue the word came into Arabic speech from; a Persian word that came through Turkish is «تركي». A compound of two Arabic words («إيش» from «أي شيء») is «عربي»: the root is that of its main word.",
+      "root: three or four letters as the old dictionaries head it.",
+      "fusha: words a reader of today knows, the nearest in meaning first; the same root first when it still has that meaning.",
+      "why: name the sound that shifted (قاف to همزة, ثاء to تاء), the letter that fell, or the foreign word in its own letters.",
+    ],
+    judge: ["A likeness to an Arabic root is no proof when the meaning does not follow: weigh the loan first for tools, foods, clothes and offices."],
+    last: "Would someone from that land recognise the word in your explanation?",
+  },
   bio: {
     hard: ["name, kunya, nisbas and grade are the entry's own words. The generation and the death year are read by the rule, not from what you know of the man."],
     same: ["name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word. books: every code at the end, in order; «تمييز» and «سي» are codes."],
@@ -333,6 +365,15 @@ const RECORD_SAME: Record<string, string[]> = {
   letter: ["\"opens\" is the first words of the letter or speech itself, after «أما بعد» only when it begins there; «بسم الله» counts as its opening."],
   saying: ["\"says\" is the saying alone, without «قال» and without what follows it. A verse of poetry is not a saying: no."],
   drug: ["\"uses\": one ailment or effect in each («السعال», «وجع المفاصل»), without «ينفع من»."],
+  tafsir: ["\"says\" is his explanation alone, up to where the next speaker or the author's own words begin."],
+  opposite: ["Both words with their article when the book writes it («الجهل»، «العلم»)."],
+  mathal: ["\"proverb\" is the proverb alone, without «وفي المثل» and without its explanation. A line of poetry that became a proverb counts."],
+  measure: ["«والرطل اثنتا عشرة أوقية»: \"unit\" is «الرطل», \"equals\" is «اثنتا عشرة أوقية». Where several units follow one another, take the one at the place."],
+  coined: ["\"term\" is the Arabic that stands for the foreign word, without «ما يسمى» or «المعروف بـ». When the Arabic only spells the foreign name (باريس Paris), it still counts."],
+  wujuh: ["«الوجه الثاني: الأمة يعني السنين»: \"word\" is «الأمة», \"means\" is «السنين»."],
+  tale: ["\"opens\" begins with the tale itself, after «زعموا أن» or «حكي أن» only when it begins there."],
+  awail: ["\"did\" begins with the verb after «أول من» («خط بالقلم»)."],
+  building: ["\"who\" is the builder's name without his praise."],
   fiqh: ["\"who\" as the book names him, without «قال»; several named together are copied as one run. \"holds\" is the ruling, not its evidence."],
 };
 for (const k of Object.keys(RECORD_KINDS)) GUIDES[k] = { ...RECORDS, same: [...RECORDS.same, ...(RECORD_SAME[k] ?? [])] };

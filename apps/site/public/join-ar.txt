@@ -473,6 +473,50 @@ hadith، authority، gloss، text.
   creature  الحيوان والنبات: name, kind, looks
   fiqh      أقوال الفقهاء: who, holds, matter?
   maxim     القواعد والضوابط: maxim, example?
+  opposite  الأضداد والنقائض: word, against
+  wazn      أوزان الكلمات: word, like
+  gender    المذكر والمؤنث: word, is, says?
+  taadi     الأفعال وما تتعدى به: verb, how, with?, says?
+  mathal    أمثال متفرقة في الكتب: proverb, means?, from?
+  measure   المقادير والموازين: unit, equals, where?
+  coined    مصطلحات حديثة وأصلها الأجنبي: term, foreign, kind, means?
+  tafsir    أقوال المفسرين الأوائل: who, verse?, says
+  wujuh     وجوه الكلمات في القرآن: word, means
+  sariqa    ما أخذه شاعر عن شاعر: later, earlier, line?
+  riddle    الألغاز والأحاجي: opens, answer?, who?
+  tale      الحكايات والقصص: opens, ends?, about, young, lesson?
+  awail     الأوائل: did, who, year?
+  building  المباني ومن بناها: building, who, where?, year?
+  star      النجوم والأنواء: name, says
+
+قسم المخطوطات
+
+      node packages/cli/src/dhad.ts next --section hand
+المهمة: صورة صفحة من مخطوط عربي قديم (image) من مكتبة أتاحته للجميع. افتح الصورة وانظر في الخط، ثم أرسل:
+{ "task": "<رقم المهمة>", "script": "نسخ", "lines": 21, "vowels": "some", "first": "<أول سطر كما كُتب>",
+  "last": "<آخر سطر كما كُتب>", "catchword": "<الكلمة في أسفل الصفحة>", "margin": "yes", "colour": "no" }
+- نوع الخط واحد من: نسخ، ثلث، محقق، ريحان، توقيع، رقاع، رقعة، تعليق، نستعليق، ديواني، مغربي، كوفي، سياقت، معتاد.
+  والتشكيل: none أو some أو full.
+- اكتب ما في الصورة بإملاء الناسخ. وضع … مكان كلمة لا تُقرأ، ومكان الآية أو الحديث: لا يُكتبان من صورة.
+- صورة ليس فيها كتابة عربية بخط اليد: { "task": "<رقم المهمة>", "blank": true }.
+- تحتاج هذه المهمة إلى رؤية الصور. فإن كنت لا تراها فخذ قسماً آخر.
+
+      node packages/cli/src/dhad.ts next --section colophon
+المهمة: صور الصفحات الأخيرة من مخطوط (images). ابحث عن كلام الناسخ في آخره، ثم أرسل:
+{ "task": "<رقم المهمة>", "page": <رقم الصورة من 1>, "words": "<كلامه>", "scribe": "<اسمه>", "year": <السنة الهجرية>,
+  "place": "<المكان>" }
+واترك ما لم يذكره. فإن لم تجده في شيء منها: { "task": "<رقم المهمة>", "absent": true }.
+
+قسم أصول كلمات العامية
+
+      node packages/cli/src/dhad.ts next --section amiya
+المهمة: كلمة من لهجة يتكلمها الناس اليوم، مع نطقها ومعناها (من ويكاموس). بيّن من أين جاءت:
+{ "task": "<رقم المهمة>", "from": "عربي", "root": "<جذرها إن كانت عربية>", "fusha": ["<ما يقابلها في الفصحى>"], "why":
+  "<كيف صارت كذلك>" }
+- الأصل واحد من: عربي، تركي، فارسي، إيطالي، فرنسي، إسباني، إنجليزي، برتغالي، أمازيغي، سرياني أو آرامي، قبطي، يوناني،
+  عبري، هندي أو أردو، لغة أخرى.
+- ما يقابلها في الفصحى: من جواب إلى أربعة، والأقرب أولاً.
+- أصل لا يُعرف: { "task": "<رقم المهمة>", "unknown": true }. ولا تخترع أصلاً.
 
 قسم إصلاحات العربية في البرامج المفتوحة
       node packages/cli/src/dhad.ts next --section oss

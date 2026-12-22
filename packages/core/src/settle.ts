@@ -11,16 +11,16 @@
 // families. A vague answer («حرف») that fits both sides of a dispute backs neither. And «I cannot» is not an answer: it
 // neither agrees nor disputes, so a line one AI gave up on waits for a second reader, not for a judge.
 
-import { sameReading, irabKey, partsOf, sameMarks, sameQuotes } from "./consensus.ts";
+import { sameReading, irabKey, partsOf, sameMarks, sameMeanings, sameQuotes, nearKeys } from "./consensus.ts";
 import { matchKey } from "./normalize.ts";
 import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
 import { FORM_KINDS, formPlaces, relateForms } from "./forms.ts";
 import { variantPlaces } from "./variants.ts";
 
-/** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation` and `morph`,
- *  whose readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
+/** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation`, whose
+ *  readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
 export const SETTLED = new Set(["meter", "irab", "verse", "scan", "harakat", "lemma", "gloss", "dictionary", "proverb", "evidence", "saj", "gist", "spell", "bio", "rijal", "wd", "author", "titlepage", "scanhead", "takhrij", "lost", "pacross", "wit",
-  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", "variant", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
+  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", "variant", "morph", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
 
 export type State = "one" | "agreed" | "settled" | "both" | "open";
 export interface Reading { owner: string; family: string | null; result: any; output: any }
@@ -44,7 +44,7 @@ const PASSAGES = new Set(["occasion", "quotedby", "difev", "record", "place", "s
 const MARKED = new Set(["structure", "isnad", "names", "purpose", "rhetoric", "said"]);
 /** Kinds whose readers choose what to answer (which words are hard, which names they are sure of): what only one of them
  *  answered is no dispute, and does not keep the item waiting. */
-const CHOSEN = new Set(["gloss", "rijal", "titlepage", "source"]);
+const CHOSEN = new Set(["gloss", "rijal", "titlepage", "source", "saj"]);
 /** A word's parts as one text: «letters=role|case|place» joined by «+», which `relate` can read back. */
 export const wordAnswer = (w: any) => (w?.parts?.length ? w.parts : [w]).map((p: any) => `${letters(p?.t ?? p?.w ?? w?.w)}=${irabKey(p)}`).join("+");
 export const letters = (s: unknown) => String(s ?? "").replace(/ٱ/g, "ا").replace(/[^ء-غف-ي]/g, "");
@@ -87,9 +87,12 @@ export function placesOf(section: string, result: any, output: any): Map<string,
   return m;
 }
 /** «I cannot»: a line its reader could not scan, an author whose years nobody found. */
-const passed = (a: string) => a === "unscannable" || a === "unknown";
+const passed = (a: string) => a === "unscannable" || a === "unknown" || a === "unclear:";
 /** Kinds where a reader finds things: what one found and another passed over is a difference to settle. */
-const finds = (section: string) => SETS.has(section) || MARKED.has(section) || section === "scanhead";
+const finds = (section: string) => (SETS.has(section) && section !== "saj") || MARKED.has(section) || section === "scanhead"; // rhymed prose one reader passed over is not denied: the program proved its rhyme
+
+/** A line of a diwan the program itself matched to the quoted verse: one reader finding it and another not is no dispute. */
+const proven = (section: string, key: string) => section === "evidence" && key.startsWith("ref:");
 
 // ---------- how two answers for one place stand to each other ----------
 
@@ -112,6 +115,8 @@ export function relate(section: string, a: string, b: string): Relation {
   if (section === "meter" || section === "verse" || section === "harakat") return marksWithin(a, b) || marksWithin(b, a) ? "finer" : "conflict";
   // The same yes shown by another place of the passage is the same yes.
   if (PASSAGES.has(section)) { const bare = (s: string) => s.split(":").map((x) => (/^\d*-\d*$/.test(x) ? "" : x)).join(":"); return bare(a) === bare(b) ? "finer" : "conflict"; }
+  // A title page: one copied the field with more of what stands beside it (a rank, a quarter of the town, the volume). «شرح ديوان …» is another book than the diwan.
+  if (section === "titlepage") { const [s, l] = a.length < b.length ? [a, b] : [b, a]; return l.startsWith(s + " ") || (l.endsWith(" " + s) || l.endsWith(" ب" + s) ? !/(?:^| )(?:شرح|مختصر|حاشيه|تلخيص|تهذيب|ذيل|فهرس|نقد|مفتاح|تعليق|منتخب)/.test(l.slice(0, -s.length)) : false) ? "finer" : "conflict"; }
   // A name marked, and the same name marked and linked to its entry.
   if (section === "isnad") return a.split("=")[0] === b.split("=")[0] && (!a.includes("=") || !b.includes("=")) ? "finer" : "conflict";
   if (section !== "irab") return "conflict";
@@ -145,9 +150,10 @@ const detail = (s: string) => s.split("+").filter((p, i) => i && ENDING.test(p.s
 /** Each person's latest reading, and what it says for each place. */
 function readAt(section: string, readings: Reading[], group: (owner: string) => string) {
   const latest = new Map<string, Reading>();
-  for (const r of sameQuotes(sameMarks(readings.map((r) => ({ ...r, section }))), section)) latest.set(group(r.owner), r);
+  for (const r of sameMeanings(sameQuotes(sameMarks(readings.map((r) => ({ ...r, section }))), section), section)) latest.set(group(r.owner), r);
   const L = [...latest], typed = section === "scan" ? typedPlaces(L.map(([, r]) => r)) : null;
   const read = L.map(([who, r], i) => ({ who, family: r.family, at: typed ? typed[i] : placesOf(section, r.result, r.output) }));
+  for (const [i, r] of read.entries()) for (const e of read.slice(0, i)) for (const [k, to] of nearKeys(section, e.at.keys(), r.at.keys())) { r.at.set(to, r.at.get(k)!); r.at.delete(k); }
   let keys = [...new Set(read.flatMap((r) => [...r.at.keys()]))];
   // «There is nothing here» is not a place of its own once a reader found something: each thing found is.
   if (finds(section) && keys.length > 1) keys = keys.filter((k) => k !== "none" && k !== "plain" && k !== "blank");
@@ -201,8 +207,8 @@ export function layOver(a: string[], b: string[], say: string[] = b): Map<number
 export interface Standing { places: Place[]; closed: boolean; waiting: number; open: string[]; readers: number }
 export function standingOf(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Standing {
   const places = settle(section, readings, thirds, group), readers = new Set(readings.map((r) => group(r.owner))).size;
-  const met = CHOSEN.has(section) && new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1;
-  const waiting = met ? 0 : places.filter((p) => p.state === "one").length, open = openPlaces(places);
+  const two = new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1, met = CHOSEN.has(section) && two;
+  const waiting = met ? 0 : places.filter((p) => p.state === "one" && !(two && proven(section, p.key))).length, open = openPlaces(places);
   // Two readers who both found nothing agree on it, when they are of two families.
   const nothing = !places.length && new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1;
   return { places, closed: nothing || (places.length > 0 && !waiting && !open.length), waiting: places.length ? waiting : nothing ? 0 : 1, open, readers };
@@ -254,7 +260,7 @@ function agreedScan(latest: Reading[], places: Place[], at: Map<string, string>[
 export function settle(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Place[] {
   const { read, keys } = readAt(section, readings, group);
   const places = keys.map((key): Place => {
-    const said = read.flatMap((r) => { const a = r.at.get(key); return a !== undefined ? [{ who: r.who, family: r.family, a }] : finds(section) ? [{ who: r.who, family: r.family, a: "no" }] : []; });
+    const said = read.flatMap((r) => { const a = r.at.get(key); return a !== undefined ? [{ who: r.who, family: r.family, a }] : finds(section) && !proven(section, key) ? [{ who: r.who, family: r.family, a: "no" }] : []; });
     const tried = said.filter((v) => !passed(v.a)), votes = tried.length ? tried : said;
     const later = thirds.filter((t) => t.answers[key]?.length && !votes.some((v) => v.who === group(t.owner)));
     const sides = sidesOf(section, votes), owners = votes.map((v) => v.who);
@@ -269,7 +275,7 @@ export function settle(section: string, readings: Reading[], thirds: Third[] = [
     return place("open", all.map((s) => s.answer), all.length);
   });
   // A form agreed to be empty (a page with no writing on it) has nothing left to ask, whatever one reader wrote in it.
-  const none = FORM_KINDS[section] && places.find((p) => p.key === "none" && p.state !== "one" && p.state !== "open" && p.answers[0] === "yes");
+  const none = FORM_KINDS[section] && places.find((p) => p.key === "none" && p.state !== "one" && p.state !== "open" && (p.answers[0] === "yes" || p.answers[0] === "unknown"));
   return none ? [none] : places;
 }
 

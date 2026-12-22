@@ -4,10 +4,11 @@
 // pieces match their references. Where one sense ends and the next begins is a judgement: two owners
 // do each entry blind, and the site shows whether they agree.
 
-import { matchKey, wordCount } from "./normalize.ts";
+import { tellFaults } from "./faults.ts";
+import { matchKey, wordCount, stripMarks } from "./normalize.ts";
 import { checkClaim } from "./citation.ts";
 
-export const DICTIONARY_CHECKER_VERSION = "dictionary-0.1.1";
+export const DICTIONARY_CHECKER_VERSION = "dictionary-0.2.0";
 
 export const SEGMENT_TYPES = ["headword", "sense", "form", "example", "verse", "quran", "hadith", "authority", "see", "text"] as const;
 export type SegmentType = (typeof SEGMENT_TYPES)[number];
@@ -70,28 +71,33 @@ export function checkEntrySubmission(task: DictionaryTask, sub: DictionarySubmis
     while (k < rebuilt.length && rebuilt[k] === want[k]) k++;
     return no(`the segments do not rebuild the entry: they differ at character ${k} («${want.slice(Math.max(0, k - 15), k + 15)}»)`);
   }
+  const faults: string[] = [];
+  /** An entry's headword that carries the root; al-Qamus then heads a sense by what the verb is said of («و الزند: …»). */
+  const headed = sub.segments.some((s) => s.type === "headword" && WS(s.text).split(" ").some((w) => carriesRoot(w, task.root)));
   for (const [i, s] of sub.segments.entries()) {
     const at = `segment ${i + 1} (${s.type})`;
     if (s.type === "headword") {
       const ws = WS(s.text).split(" ");
-      if (ws.length > 4) return no(`${at}: a headword is at most four words`);
+      if (ws.filter((w) => /[ء-ي]/.test(w)).length > 6) { faults.push(`${at}: a headword is at most six words; what explains it is a piece of its own`); continue; }
       // The root itself may be written as spaced letters («أ ب د»), as al-Razi heads his entries.
       const spaced = ws.length > 1 && ws.every((w) => matchKey(w).length === 1) && carriesRoot(ws.join(""), task.root);
-      if (!spaced && !ws.some((w) => carriesRoot(w, task.root))) return no(`${at}: «${WS(s.text)}» does not carry the root ${task.root}`);
+      if (!spaced && !ws.some((w) => carriesRoot(w, task.root)) && !(headed && /^و(\s|[ء-ي])/.test(stripMarks(WS(s.text))))) { faults.push(`${at}: «${WS(s.text)}» does not carry the root ${task.root}`); continue; }
     }
     if (s.type === "quran") {
-      if (!s.ref?.startsWith("quran/")) return no(`${at}: give the verse, ref "quran/<sura>:<aya>"`);
+      if (!s.ref?.startsWith("quran/")) { faults.push(`${at}: give the verse, ref "quran/<sura>:<aya>"`); continue; }
       const r = checkClaim(s.text, { start: 0, end: s.text.length, kind: "quran", refs: [s.ref] }, refs);
-      if (!r.ok) return no(`${at}: ${r.reason}`);
+      if (!r.ok) { faults.push(`${at}: ${r.reason}`); continue; }
     }
     if (s.type === "verse" && s.ref) {
-      if (!s.ref.startsWith("poem/")) return no(`${at}: a verse ref is "poem/…#n"`);
+      if (!s.ref.startsWith("poem/")) { faults.push(`${at}: a verse ref is "poem/…#n"`); continue; }
       const r = checkClaim(s.text, { start: 0, end: s.text.length, kind: "poem", refs: [s.ref] }, refs);
-      if (!r.ok) return no(`${at}: ${r.reason}`);
+      if (!r.ok) { faults.push(`${at}: ${r.reason}`); continue; }
     }
-    if (s.type === "verse" && wordCount(matchKey(s.text)) < 3) return no(`${at}: a verse piece has at least three words`);
+    if (s.type === "verse" && wordCount(matchKey(s.text)) < 3) { faults.push(`${at}: a verse piece has at least three words`); continue; }
   }
-  if (!task.see && !sub.segments.some((s) => s.type === "sense")) return no("an entry needs at least one sense");
+  if (faults.length) return no(tellFaults(faults));
+  // «جمع ظلة» alone explains its word: a form then does for the sense.
+  if (!task.see && !sub.segments.some((s) => s.type === "sense" || s.type === "form")) return no("an entry needs at least one sense, or a form where all it says is the word's plural or its like");
   const counts: Record<string, number> = {};
   for (const s of sub.segments) counts[s.type] = (counts[s.type] ?? 0) + 1;
   return { verdict: "ACCEPTED", checker: DICTIONARY_CHECKER_VERSION, output: { counts, shape: entryShape(sub.segments) } };

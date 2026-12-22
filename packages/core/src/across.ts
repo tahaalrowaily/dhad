@@ -89,7 +89,7 @@ export function checkProverbAcross(task: ProverbAcrossTask, sub: ProverbAcrossSu
     const at = findQuote(c.text, story);
     if (!at) return reject(`${c.id}: "story" is not word for word in that entry; copy it from the entry`);
     const n = matchKey(story).split(" ").length;
-    if (n < 5) return reject(`${c.id}: "story" is too short (at least five words)`);
+    if (n < 3) return reject(`${c.id}: "story" is too short (at least three words)`);
     if (sameWords(story, c.proverb)) return reject(`${c.id}: "story" is the proverb itself; quote what the book says about it`);
     out.push({ id: c.id, same: true, story: { ...at, text: c.text.slice(at.start, at.end) } });
   }

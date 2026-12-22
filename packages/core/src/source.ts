@@ -23,7 +23,8 @@ export interface SourceTask {
 export interface FoundIn { url: string; kind: "text" | "scan"; page?: number; edition?: { editor?: string; press?: string; year?: string | number }; says?: string; about?: string }
 export interface SourceSubmission { task: string; found?: FoundIn[]; looked: { where: string; for: string }[] }
 /** What the server read at an address: its words, or a library's record of a photographed book. */
-export interface Opened { ok: boolean; why?: string; text?: string; record?: { id: string; title: string; author: string; year: string; press: string; pages: number; book: boolean } }
+/** `file`: a file anyone can open that the program cannot read (a journal's article in PDF). */
+export interface Opened { ok: boolean; why?: string; file?: true; text?: string; record?: { id: string; title: string; author: string; year: string; press: string; pages: number; book: boolean } }
 export interface FoundOut {
   key: string; url: string; worth: Worth; title?: string; edition?: { editor?: string; press?: string; year?: string }; page?: number;
   same?: number; differs?: number; absent?: number; lines?: { n: number; ours: string; theirs: string }[];

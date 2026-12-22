@@ -4,7 +4,7 @@
 //
 //   copy    the answer is on the page (a typed page, its vowels, a title page, what a book says at a place): two who
 //           copied the same are enough
-//   rule    a program proves the answer (a meter and its vowelling): two, and a third where they differ
+//   rule    a program proves the answer (a meter and its vowelling, a word list): two, and a third where they differ
 //   judge   the answer is a judgement with a right one (parsing, roots, names, links): two make it trusted, and it goes
 //           on being read; the Quran and the hadith are given to a third company's AI before anything else trusted is
 //   write   the answer is written (a translation, a summary): no two write the same, so nobody counts equal texts. One
@@ -17,8 +17,8 @@ import { RECORD_KINDS } from "./records.ts";
 
 export type Way = "copy" | "rule" | "judge" | "write" | "find";
 const KINDS: Record<Way, string> = {
-  copy: "scan harakat titlepage scanhead spell hand colophon " + Object.keys(RECORD_KINDS).join(" "),
-  rule: "meter verse",
+  copy: "scan harakat titlepage scanhead hand colophon " + Object.keys(RECORD_KINDS).join(" "),
+  rule: "meter verse spell",
   judge: "irab lemma morph names isnad said purpose rhetoric structure gloss dictionary evidence bio rijal author record place wd sense across nuzul books nihaya sharh occasion takhrij difev amiya variant",
   write: "translate compare mend terms better choose gist proverb",
   find: "citation saj wit quotedby lost first pacross source modern",

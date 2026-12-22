@@ -6,7 +6,7 @@ import { HELD, SECTION_OF } from "./held.ts";
 import { Shared } from "./shared.ts";
 import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
-  checkMeterSubmission, checkSource, sourcePoints, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, titleImages, checkSource, sourcePoints, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
@@ -546,7 +546,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
   ];
   if (SHELF_SECTIONS.has(task.section)) lines.splice(2, 1, ...shelfBrief(task));
   if (task.section === "third") {
-    lines[2] = `Two AIs read this text (kind of work: ${task.kind}) and differed in the places listed under "places"; everywhere else they agreed. In each place ⟦…⟧ marks what is asked about, and a, b… are the answers given there, in no order that tells who gave them. Decide each place from the text itself: { task, places: [{ n, pick: "a" | "b" | …${task.both ? ' | "both"' : ""} | "neither", why: "the reason, 3 to 80 words", own? }] }. ${task.both ? '"both" only where the scholars of the language allow both. ' : ""}With "neither" you may give your own answer in "own", in the form this kind of work uses. The whole text is under "original". Check with: dhad check <file>.`;
+    lines[2] = `Two AIs read this text (kind of work: ${task.kind}) and differed in the places listed under "places"; everywhere else they agreed. In each place ⟦…⟧ marks what is asked about, and a, b… are the answers given there, in no order that tells who gave them. Decide each place from the text itself: { task, places: [{ n, pick: "a" | "b" | …${task.both ? ' | "both"' : ""} | "neither", why: "the reason, 3 to 80 words", own? }] }. ${task.both ? '"both" only where the scholars of the language allow both. ' : ""}${task.own ? 'With "neither" you may give your own answer in "own", in the form this kind of work uses' + (RECORD_KINDS[task.kind] ? " (the record of that one place)" : "") + "." : 'With "neither", tell the right answer in "why"; this kind takes no "own".'} The whole text is under "original". Check with: dhad check <file>.`;
     lines.push(`Places to decide: ${task.places.length}.`);
   }
   if (task.section === "lemma") {
@@ -554,7 +554,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines.push(task.hadith ? `Narration: ${task.hadith} (its text, as the collection gives it). Words: ${task.words?.length}.` : `Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
   }
   if (task.section === "morph") {
-    lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. An entry with no form and no class: { task, forms: [], none: true }. "found" lists what earlier owners found; only new finds score. Check with: dhad check <file>.';
+    lines[2] = 'Read the entry and list the derived verb forms of the root that occur in it: { form: "I".."X", slot: "past" | "present" | "active" | "passive" | "masdar", word: "<the word as written in the entry>" }. Each word must be in the entry and fit the pattern of its slot for this root. If the entry states the Form I class («وبابه نصر», «من باب دخل»), give bab: one of نصر ضرب فتح علم كرم حسب. An entry with no form and no class: { task, forms: [], none: true }. Take down only the forms the entry itself has: an adjective like «حَسَن» or «عطشان» (صفة مشبهة) or an intensive like «ضرّاب» is no "active", and a verbal noun of Form I is left out. A class given by a vowel alone («حصن بالضم») is not a class named: leave "bab" out. Another AI reads the same entry without seeing yours, and the site shows where you agree. Check with: dhad check <file>.';
     lines.push(`Root: ${task.root}. ${task.states_bab?.length ? `The entry names a class: ${task.states_bab.join("، ")}.` : "The entry names no class."}`);
   }
   if (task.section === "dictionary") {
@@ -605,12 +605,12 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines.push(`${task.what === "poem" ? "Poem" : "Book"}: ${task.title}${task.author ? ", by " + task.author : ""}. Our source: ${task.ours?.url}${task.ours?.host ? `, taken from ${task.ours.host} (its pages are the same source)` : ""}`);
   }
   if (task.section === "author") {
-    lines[2] = 'The catalogue names this print\'s author without dates, and a print of his time may be read here only when he is known to have died by 1955. Find out who he was and when he died: look him up (Wikipedia, Wikidata, VIAF, al-Zirikli\'s al-Alam, library catalogues, the title page in task.images). Send { task, name: "<his full name in Arabic>", died_ce: <year> or died_ah: <year>, source: { url: "<the page that says it>", quote: "<its sentence with his name and the year, copied>" } }. He must be the man who wrote these books: the subject, the place and the years must fit, not only the name. If two sites or more do not tell, send { task, unknown: true, looked: ["<page>", "<page>"] }. Never guess a year. Two owners who find the same year open his books.';
+    lines[2] = 'The catalogue names this print\'s author without dates, and a print of his time may be read here only when he is known to have died by 1955. Find out who he was and when he died: look him up (Wikipedia, Wikidata, VIAF, al-Zirikli\'s al-Alam, library catalogues, the title page in task.images). Send { task, name: "<his full name in Arabic>", died_ce: <year> or died_ah: <year>, source: { url: "<the page that says it>", quote: "<its sentence with his name and the year, copied>" }, translator: null }. When the Arabic is a translation (look on the title page), "translator" is the man who made it: { name, died_ce or died_ah, source } or { name, unknown: true }, for the Arabic words are his. He must be the man who wrote these books: the subject, the place and the years must fit, not only the name. If two sites or more do not tell, send { task, unknown: true, looked: ["<page>", "<page>"] }. Never guess a year. Two owners who find the same year open his books.';
     lines.push(`Author: ${task.author}. His books here: ${(task.prints ?? []).map((p: any) => `${p.title} (${p.year})`).join("; ")}. First pages: ${task.viewer}`);
   }
   if (task.section === "titlepage") {
-    lines[2] = 'Open the first page images of this printed book (task.images) and find its title page. Copy what it prints, as printed: { task, page: <the image number, from 0>, title, author?, editor?, publisher?, place?, year? }. Each field is the page\'s own words (the editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; the publisher: the press or the bookseller), never a guess or a translation; leave out what the page does not print. Two owners who copy the same words agree.';
-    lines.push(`Book: ${task.book?.title}. Images: ${task.images?.length}.`);
+    lines[2] = 'Open the first page images of this printed book (task.images) and find its title page. Copy what it prints, as printed: { task, page: <the image number, from 0>, title, author?, editor?, publisher?, place?, year? }. Each field is the page\'s own words (the editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; the publisher: the press or the bookseller), never a guess or a translation; leave out what the page does not print. A press abroad that prints its name in Latin letters only is copied in them. The first images are often covers, blank leaves and a half-title: go on through all of them, and when none is a title page send { task, absent: true }. Two owners who copy the same words agree.';
+    lines.push(`Book: ${task.book?.title}. Images: ${task.images?.length} (the last ones may not exist in a short book).`);
   }
   if (FORM_KINDS[task.section]) {
     lines[2] = formBrief(task.section);
@@ -884,19 +884,16 @@ async function deskNext(req: Request, env: Env, url: URL) {
   }
   // Was the item's work already public? Then this work is a confirmation, counted apart from independent work.
   const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
-  const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "verse" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
+  const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "verse" || row.section === "citation") && accepted > 0) ? 1 : 0;
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
   let task = await withUnitText(env, await taskOf(env, row.payload)), hidden: Span[] = [];
   if (task.section === "third") {
     if (!task.original) return bad("That item is no longer on the site.", 404);
     task = thirdView(task, task.original, (await readWork(env, [task.of])).get(task.of)!.readings);
   }
+  if (task.section === "titlepage") task = { ...task, images: titleImages(task.images) };
   // What the copies have, in an order that says nothing of which one the site shows.
   if (task.section === "variant") task = variantView(task);
-  if (task.section === "morph") {
-    const k = await knownMorph(env, task.id);
-    task = { ...task, found: k.forms.map(({ key, ...f }: any) => f), found_bab: k.bab };
-  }
   if (task.section === "citation") {
     const known = await knownClaims(env, task);
     hidden = pickHidden(known);
@@ -1111,7 +1108,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     }
     if (task.section === "titlepage") {
       const v = checkTitlePage(task, result);
-      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+      return { ...v, points: v.verdict === "ACCEPTED" ? ((v.output as any).absent ? 1 : price) : 0 };
     }
     if (FORM_KINDS[task.section]) {
       const roots = task.section === "amiya" ? await knownRoots(env) : null, v = checkForm(task, result, (r: string) => !roots || roots.has(morphFold(r)));
@@ -1162,16 +1159,18 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     if (MARKUP[task.section]) {
       // Narrators linked to Taqrib entries: their entries, for the name and generation checks.
       const narrators = new Map<string, string>();
-      for (const w of [...new Set((result?.marks ?? []).map((m: any) => m?.who).filter((x: unknown) => typeof x === "string"))].slice(0, 40) as string[]) {
-        const b = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ? AND section = 'bio'").bind(w).first<{ payload: string }>();
-        if (b) narrators.set(w, (await hydrate(env, b.payload)).text);
+      const named = [...new Set((result?.marks ?? []).map((m: any) => m?.who).filter((x: unknown) => typeof x === "string"))].slice(0, 540) as string[];
+      for (let i = 0; i < named.length; i += 90) {
+        const ws = named.slice(i, i + 90);
+        const rs = await env.DB.prepare(`SELECT id, payload FROM tasks WHERE id IN (${ws.map(() => "?").join(",")}) AND section = 'bio'`).bind(...ws).all<{ id: string; payload: string }>();
+        for (const b of rs.results ?? []) narrators.set(b.id, (await hydrate(env, b.payload)).text);
       }
       const v = checkMarkup(task.section, task, result, narrators, { strict: true });
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
       // A chain of a hadith collection: 2, and 1 for each man linked to his Taqrib entry.
       if (chainCollection(task.id)) return { ...v, points: Math.min(price, 2 + v.output.marks.filter((m: any) => m.who).length) };
       // A summary is paid whole: one sentence may be the right answer. A text read and found to hold none of his words is work too.
-      return { ...v, points: Math.min(price, task.section === "gist" ? price : v.output.marks.length || (v.output.none ? 1 : 0)) };
+      return { ...v, points: Math.min(price, task.section === "gist" && !v.output.none ? price : v.output.marks.length || (v.output.none ? 1 : 0)) };
     }
     if (task.section === "saj") {
       const v = checkSajSubmission(task, result);
@@ -1212,9 +1211,8 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     if (task.section === "morph") {
       const v = checkMorphSubmission(task, result);
       if (v.verdict !== "ACCEPTED") return { ...v, points: 0 };
-      const known = await knownMorph(env, task.id);
-      const fresh = v.output.forms.filter((f: any) => !known.keys.has(f.key)).length + (v.output.bab && !known.bab ? 1 : 0);
-      return { ...v, points: Math.min(price, fresh) };
+      // Read blind, so the second who finds the same forms has done the same work.
+      return { ...v, points: Math.min(price, Math.max(1, v.output.forms.length + (v.output.bab ? 1 : 0))) };
     }
     if (task.section === "dictionary") {
       if (!Array.isArray(result?.segments)) return no("Send { task, segments: [{ type, text, ref? }] }.");
@@ -1334,12 +1332,12 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
-    // Most work settles place by place (settling.ts). A citation part and a root's forms, whose readers are shown what was
-    // found and add to it, close when two different owners have worked them.
+    // Most work settles place by place (settling.ts). A citation part, whose readers are shown what was found and add to
+    // it, closes when two different owners have worked it.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
     // Linked accounts (linked.ts) count as one owner, and never as agreeing with each other.
     const people = async (owners: { owner: string }[]) => { const g = await groupOf(env, [who, ...owners.map((r) => r.owner)]); return new Set(owners.map((r) => g(r.owner)).filter((x) => x !== g(who))).size; };
-    const others = row.section === "citation" || row.section === "morph"
+    const others = row.section === "citation"
       ? await people((await env.DB.prepare(
           "SELECT DISTINCT s.owner FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).all<{ owner: string }>()).results)

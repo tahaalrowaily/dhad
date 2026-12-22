@@ -6,9 +6,17 @@
 import { matchKey } from "./normalize.ts";
 import { pageImage, pageViewer } from "./transcribe.ts";
 
-export const TITLEPAGE_CHECKER_VERSION = "titlepage-0.1.0";
+export const TITLEPAGE_CHECKER_VERSION = "titlepage-0.2.0";
 export const TITLE_FIELDS = ["title", "author", "editor", "publisher", "place", "year"] as const;
-export const TITLE_PAGES = 8; // the title page is among the first eight images
+export const TITLE_PAGES = 8; // a task names the first eight images
+export const TITLE_LOOK = 20; // and its reader may go on to the twentieth: blank leaves and a cover often fill the first eight
+/** The images as a reader gets them: the addresses go on in the library's own numbering, where that is plain. */
+export function titleImages(images: string[]): string[] {
+  const last = images[images.length - 1] ?? "", n = images.length;
+  const step = [/^(https:\/\/archive\.org\/download\/[^/]+\/page\/n)(\d+)(_w\d+\.jpg)$/, /^(https:\/\/sites\.dlib\.nyu\.edu\/viewer\/api\/image\/books\/[^/]+\/)(\d+)(\/full\/.*)$/, /^(https:\/\/api\.digitale-sammlungen\.de\/iiif\/image\/v2\/[^/]+_)(\d+)(\/full\/.*)$/, /^(https:\/\/archive\.org\/download\/.*_)(\d{4})(\.jp2.*)$/].map((re) => re.exec(last)).find(Boolean);
+  if (n < TITLE_PAGES || !step) return images;
+  return [...images, ...Array.from({ length: TITLE_LOOK - n }, (_, i) => step[1] + String(Number(step[2]) + i + 1).padStart(step[2].length, "0") + step[3])];
+}
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: TITLEPAGE_CHECKER_VERSION });
 
 export function titlePageTask(item: { id: string; ia?: string; sub?: string; leaves?: (number | [number, number])[]; title: string; poet?: string; author?: string; pages: number }) {
@@ -26,8 +34,13 @@ const westernDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String(ARABIC_
 
 export function checkTitlePage(task: ReturnType<typeof titlePageTask>, sub: any) {
   if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
+  const most = titleImages(task.images).length, now = new Date().getUTCFullYear();
+  if (sub.absent === true) {
+    if ([...TITLE_FIELDS, "page"].some((f) => sub[f] != null && sub[f] !== "")) return reject('"absent": true goes alone: none of the images has a title page');
+    return { verdict: "ACCEPTED" as const, checker: TITLEPAGE_CHECKER_VERSION, output: { unit: "scan/" + task.item, absent: true, links: [] as any[] } };
+  }
   const page = Number(sub.page);
-  if (!Number.isInteger(page) || page < 0 || page >= task.images.length) return reject(`"page" is the number of the image with the title page, 0 to ${task.images.length - 1}`);
+  if (!Number.isInteger(page) || page < 0 || page >= most) return reject(`"page" is the number of the image with the title page, 0 to ${most - 1}; or send { task, absent: true } when none of them is one`);
   const links: any[] = [];
   for (const f of TITLE_FIELDS) {
     const v = sub[f];
@@ -37,10 +50,11 @@ export function checkTitlePage(task: ReturnType<typeof titlePageTask>, sub: any)
     if (f === "year") {
       const ns = (westernDigits(v).match(/\d{3,4}/g) ?? []).map(Number);
       if (!ns.length) return reject('"year" must hold the printed year\'s number');
-      if (!ns.some((y) => (y >= 1100 && y <= 1345) || (y >= 1700 && y <= 1926))) return reject(`"year" ${v} cannot be this print's year (a Hijri year up to 1345, or 1700 to 1926)`);
+      if (!ns.some((y) => (y >= 1000 && y <= 1450) || (y >= 1500 && y <= now))) return reject(`"year" ${v} cannot be a print's year (Hijri 1000 to 1450, or 1500 to ${now})`);
     } else {
-      if (!words.length) return reject(`"${f}" must be copied in Arabic letters, as printed`);
-      if (words.length > (f === "title" ? 40 : 25)) return reject(`"${f}" is too long: copy only that field`);
+      // A press of Leiden or Paris prints its own name in Latin letters only.
+      if (!words.length && (f === "title" || !/[A-Za-zÀ-ɏ]{2}/.test(v))) return reject(`"${f}" must be copied as printed${f === "title" ? ", in Arabic letters" : ""}`);
+      if (words.length > 40) return reject(`"${f}" is too long: copy only that field`);
     }
     links.push({ id: "p" + page + "/" + f, yes: true, field: f, quote: { start: 0, end: v.length, text: v.trim() }, source: { title: "صورة صفحة العنوان", ref: `scan/${task.item}/n${String(page).padStart(4, "0")}` } });
   }

@@ -6,12 +6,27 @@
 
 import { lettersKey, matchKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
-import { matchLine, meterKey, segment, METER_BY_KEY } from "./meters.ts";
+import { meterKey, segment, METER_BY_KEY } from "./meters.ts";
 import { checkClaim } from "./citation.ts";
 import { words } from "./baseline.ts";
-import { sameLetters } from "./meter-check.ts";
+import { sameLetters, fitLine } from "./meter-check.ts";
+import { tellFaults } from "./faults.ts";
 
-export const EVIDENCE_CHECKER_VERSION = "evidence-0.2.0"; // 0.2.0: "fragment", a quote shorter than a hemistich
+/**
+ * The dictionaries often quote a verse as another narrator gave it («وقعت بقر» for the diwan's «صابت بقر»). It is the
+ * same verse when at least four words and six in ten of the longer one stand in both, in order, and both end on one letter.
+ */
+export function otherWording(quoted: string, line: string): boolean {
+  const q = matchKey(quoted).split(" ").filter(Boolean), halves = line.split("…").map((h) => matchKey(h).split(" ").filter(Boolean)).filter((h) => h.length);
+  return (halves.length > 1 ? [halves.flat(), ...halves] : halves).some((w) => {
+    if (!q.length || q.at(-1)!.at(-1) !== w.at(-1)!.at(-1)) return false;
+    let row = new Array(w.length + 1).fill(0);
+    for (const a of q) { const next = [0]; for (let j = 0; j < w.length; j++) next.push(a === w[j] ? row[j] + 1 : Math.max(row[j + 1], next[j])); row = next; }
+    return row[w.length] >= 4 && row[w.length] >= 0.6 * Math.max(q.length, w.length);
+  });
+}
+
+export const EVIDENCE_CHECKER_VERSION = "evidence-0.3.0"; // 0.3.0: a diwan line in another wording («variant»); the poem checker's licences, «وبيت ابن أحمر», every fault at once; 0.2.0: "fragment", a quote shorter than a hemistich
 
 export interface EvidenceTask {
   id: string;
@@ -36,7 +51,7 @@ export interface EvidenceSubmission { task: string; verses: EvidenceVerse[]; not
 
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: EVIDENCE_CHECKER_VERSION });
 const POET_WINDOW = 80; // the name must end at most this many characters before the verse
-const INTRO = /(قال|وقال|أنشد|وأنشد|أنشده|قول|وقول|كقول|لقول|قالت|وقالت|ل)\s*$/;
+const INTRO = /(قال|أنشد|أنشده|أنشدنا|أنشدني|قول|قالت|يقول|بيت|شعر|رجز|رواه|جعله|ل)\s*$/;
 
 /** Does one hemistich's 0/1 string fit either half of some form of the meter? */
 function fitsHalf(units: string, meterKey: string) {
@@ -59,6 +74,10 @@ export function poetBefore(text: string, poet: string, before: number): { start:
     const start = off + ws[i].start + (to && ws[i].key === "ل" + want[0] ? 1 : 0), end = off + ws[i + want.length - 1].end;
     if (before - end > POET_WINDOW) return null;
     if (to) return { start, end };
+    // Nothing between the name and the verse but a colon: «… الهذلي، أبو ذؤيب: …».
+    if (want.length > 1 && !/[ء-ي]/.test(text.slice(end, before))) return { start, end };
+    // «وجعله أبو ذؤيب للنخل، فقال: …»: he is named, and the verb that brings the verse follows.
+    if (/(^|[^ء-ي])[فو]?(قال|قالت|يقول|أنشد)[^ء-ي]*$/.test(text.slice(end, before).replace(/[\u064B-\u0652]/g, ""))) return { start, end };
     if (!INTRO.test(text.slice(Math.max(0, start - 12), start)) && !INTRO.test(text.slice(Math.max(0, start - 12), start).replace(/[^ء-ي\s]/g, ""))) return null;
     return { start, end };
   }
@@ -69,47 +88,45 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
   if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
   if (!Array.isArray(sub.verses)) return reject("Send { task, verses: [...] }.");
   if (sub.verses.length > 80) return reject("At most 80 verses in one entry.");
-  const out: any[] = [];
+  const out: any[] = [], faults: string[] = [];
   let last = 0;
   for (const [i, v] of sub.verses.entries()) {
     const at = `verse ${i + 1}`;
     if (!(Number.isInteger(v.start) && Number.isInteger(v.end) && v.start >= last && v.end > v.start && v.end <= task.text.length))
-      return reject(`${at}: its place is outside the entry, or overlaps the verse before (verses go in order)`);
+      { faults.push(`${at}: its place is outside the entry, or overlaps the verse before (verses go in order)`); continue; }
     last = v.end;
     const span = task.text.slice(v.start, v.end);
-    if (typeof v.sadr !== "string" || !v.sadr.trim()) return reject(`${at}: "sadr" is empty`);
+    if (typeof v.sadr !== "string" || !v.sadr.trim()) { faults.push(`${at}: "sadr" is empty`); continue; }
     const given = lettersKey(v.ajuz ? v.sadr + " " + v.ajuz : v.sadr);
-    if (given !== lettersKey(span) && !sameLetters(span, given)) return reject(`${at}: the letters differ from the entry («${lettersKey(span).slice(0, 60)}»); vowel the entry's words, change no letter`);
+    if (given !== lettersKey(span) && !sameLetters(span, given)) { faults.push(`${at}: the letters differ from the entry («${lettersKey(span).slice(0, 60)}»); vowel the entry's words, change no letter`); continue; }
 
     let poet: { start: number; end: number } | null = null;
     if (v.poet) {
       poet = poetBefore(task.text, v.poet, v.start);
-      if (!poet) return reject(`${at}: «${v.poet}» does not stand just before the verse after قال, أنشد or a like word; copy the name from the entry, or give null`);
+      if (!poet) { faults.push(`${at}: «${v.poet}» does not stand just before the verse after قال, أنشد or a like word; copy the name from the entry, or give null`); continue; }
     }
 
     let scan: any = null;
     if (v.fragment) {
       // A few words of a hemistich (the dictionary quotes only what it needs) are no verse to scan, and no text problem.
-      if (v.ajuz || v.unscannable) return reject(`${at}: a fragment is a few words of one hemistich: give "sadr" only, without "unscannable"`);
-      if (words(span).length > 6) return reject(`${at}: a fragment has at most six words; a longer quote is a hemistich to scan`);
-      if (!v.reason || v.reason.trim().length < 5) return reject(`${at}: say in a few words why it is a fragment`);
+      if (v.ajuz || v.unscannable) { faults.push(`${at}: a fragment is a few words of one hemistich: give "sadr" only, without "unscannable"`); continue; }
+      if (words(span).length > 6) { faults.push(`${at}: a fragment has at most six words; a longer quote is a hemistich to scan`); continue; }
+      if (!v.reason || v.reason.trim().length < 5) { faults.push(`${at}: say in a few words why it is a fragment`); continue; }
       scan = { fragment: true };
     } else if (v.unscannable) {
-      if (!v.reason || v.reason.trim().length < 5) return reject(`${at}: an unscannable verse needs a short reason`);
+      if (!v.reason || v.reason.trim().length < 5) { faults.push(`${at}: an unscannable verse needs a short reason`); continue; }
     } else {
       v.meter = meterKey(v.meter) ?? undefined;
-      if (!v.meter) return reject(`${at}: name the meter (one of ${Object.keys(METER_BY_KEY).join(", ")})`);
-      const s = scanHemistich(v.sadr), e1 = s.errors[0];
-      if (e1) return reject(`${at}: ${e1.message} (letter «${e1.letter}» at ${e1.pos})`);
+      if (!v.meter) { faults.push(`${at}: name the meter (one of ${Object.keys(METER_BY_KEY).join(", ")})`); continue; }
       if (v.ajuz) {
-        const a = scanHemistich(v.ajuz), e2 = a.errors[0];
-        if (e2) return reject(`${at}: ${e2.message} (letter «${e2.letter}» at ${e2.pos})`);
-        const m = matchLine(s.units, a.units, v.meter);
-        if (!m) return reject(`${at} does not fit ${METER_BY_KEY[v.meter].ar} (${s.units} / ${a.units})`);
-        scan = { form: m.form, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet };
+        const fit = fitLine(v.sadr, v.ajuz, v.meter);
+        if ("fault" in fit) { faults.push(`${at}${fit.fault.startsWith("does not") ? " " : ": "}${fit.fault}`); continue; }
+        scan = { form: fit.m.form, sadrFeet: fit.m.sadrFeet, ajuzFeet: fit.m.ajuzFeet, ...(fit.mudawwar ? { mudawwar: true } : {}), ...(fit.licence ? { licence: fit.licence } : {}) };
       } else {
+        const s = scanHemistich(v.sadr), e1 = s.errors[0];
+        if (e1) { faults.push(`${at}: ${e1.message} (letter «${e1.letter}» at ${e1.pos})`); continue; }
         const h = fitsHalf(s.units, v.meter);
-        if (!h) return reject(`${at}: the hemistich does not fit ${METER_BY_KEY[v.meter].ar} (${s.units})`);
+        if (!h) { faults.push(`${at}: the hemistich does not fit ${METER_BY_KEY[v.meter].ar} (${s.units})`); continue; }
         scan = { form: h.form, sadrFeet: h.feet, half: true };
       }
     }
@@ -117,11 +134,13 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
     let label: string | null = null;
     if (v.refs?.length) {
       const c = checkClaim(task.text, { start: v.start, end: v.end, kind: "poem", refs: v.refs }, refs);
-      if (!c.ok) return reject(`${at}: ${c.reason}`);
-      label = c.label!;
+      const quoted = task.text.slice(v.start, v.end), varies = !c.ok && v.refs.every((r) => r.startsWith("poem/") && refs.has(r) && otherWording(quoted, refs.get(r)!));
+      if (!c.ok && !varies) { faults.push(`${at}: ${c.reason}`); continue; }
+      label = varies ? "variant" : c.label!;
     }
     out.push({ start: v.start, end: v.end, poet: v.poet ? task.text.slice(poet!.start, poet!.end).replace(/^لل/, "ال") : null, meter: v.unscannable || v.fragment ? null : v.meter, ...(scan ?? { unscannable: true }), refs: v.refs ?? [], label });
   }
+  if (faults.length) return reject(tellFaults(faults));
   // Every diwan line the plain search already found in this entry must be among the verses.
   // (A find that is not a quoted verse, only words a poem happens to share, may be set aside with a reason.)
   for (const f of task.found ?? []) {

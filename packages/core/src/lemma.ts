@@ -5,10 +5,12 @@
 // is partly a judgement: two owners tag each text blind, and the site shows how far they agree.
 
 import { carriesRoot } from "./dictionary.ts";
+import { tellFaults } from "./faults.ts";
 import { morphFold, fitsSlot, FORMS, SLOTS, type Form, type Slot } from "./morph.ts";
 
-export const LEMMA_CHECKER_VERSION = "lemma-0.1.2";
-export const LEMMA_KINDS = ["verb", "noun", "function", "name"] as const;
+export const LEMMA_CHECKER_VERSION = "lemma-0.2.0";
+/** «unclear»: the word as printed cannot be read (a misprint); a few in a text, each with "why". */
+export const LEMMA_KINDS = ["verb", "noun", "function", "name", "unclear"] as const;
 export type LemmaKind = (typeof LEMMA_KINDS)[number];
 
 /**
@@ -24,6 +26,11 @@ export const FUNCTION_WORDS = new Set([
   "له", "لها", "لهم", "لك", "لي", "لنا", "به", "بها", "بهم", "بك", "بي", "منه", "منها", "منهم", "منك", "مني", "عنه", "عنها", "عنك", "عني", "فيه", "فيها", "فيهم", "فيك", "في",
   "عليه", "عليها", "عليهم", "عليك", "علي", "اليه", "اليها", "اليك", "الي", "انه", "انها", "انهم", "انك", "اني", "انا", "لانه", "كانه", "كانها", "كانك", "كاني", "ليته", "لعله",
   // من، عن، في joined to ما or من (عمّا، ممّن، فيما); أنّ and its sisters with nun al-wiqaya (أنّني); the plural relative الأُلى (= الذين).
+  "هذان", "هذين", "هاتان", "هاتين", "هاتا", "هاته", "هاتي", "هاتيك", "ذان", "ذين", "تان", "تين", "ذانك", "تانك", "تيك", "هاهنا", "ههنا", "هنالك", "اللذين", "اللتين", "اللات", "اللاء",
+  "عندما", "بينما", "حينما", "كلما", "اينما", "حيثما", "مهما", "كيفما", "ربما", "طالما", "قلما", "لاسيما", "بلا", "كيلا", "لكيلا", "هلا", "لوما", "خلا", "حاشا", "رب", "ها", "وا", "اف", "اي", "اجل", "جير", "ايها", "ايتها", "عل", "لكنما", "كانما", "ليتما", "اذما",
+  "لديه", "لديها", "لديك", "لديهم", "لدينا", "عنده", "عندها", "عندك", "عندهم", "عندي", "عندنا", "معه", "معها", "معك", "معهم", "معي", "معنا", "بينه", "بينها", "بينهم", "بينهما", "بيننا", "بينك", "بيني", "بينكم", "بكم", "لكم", "منكم", "عنكم", "فيكم", "عليكم", "اليكم", "بنا", "منا", "عنا", "فينا", "علينا", "الينا",
+  "لهما", "بهما", "منهما", "عنهما", "فيهما", "عليهما", "اليهما", "لهن", "بهن", "منهن", "عنهن", "فيهن", "عليهن", "اليهن", "عنهم", "اليهم", "انكم", "اننا", "انهما", "انهن", "لكنه", "لكنها", "لكني", "لكنهم", "لكنك", "لعلك", "لعلي", "لعلها", "لعلهم", "ليتها", "ليتك", "ليتهم", "كانهم", "كاننا", "كانكم", "كانهما",
+  "اياها", "اياهم", "اياكم", "لاي", "باي", "سواه", "سواها", "سواك", "سواي", "غيره", "غيرها", "غيرك", "غيري", "دونه", "دونها", "دونك", "دوني", "فوقه", "تحته", "قبله", "بعده", "قبلها", "بعدها", "كله", "كلها", "كلهم", "بعضه", "بعضها", "بعضهم",
   "ماذا", "عما", "مما", "عمن", "ممن", "فيما", "فيمن", "انني", "لكنني", "كانني", "ليتني", "لعلني", "الالي",
 ]);
 const fold = (s: string) => morphFold(s).replace(/ء/g, "ا").replace(/ي$/, "ي");
@@ -36,7 +43,8 @@ export function isFunctionWord(word: string): boolean {
   return false;
 }
 
-export interface LemmaTag { w: string; kind: LemmaKind; root?: string; form?: Form; slot?: Slot }
+/** `part`: a word cut across the two halves of a line («أع» and «ق»): both pieces carry it, and one root. */
+export interface LemmaTag { w: string; kind: LemmaKind; root?: string; form?: Form; slot?: Slot; part?: boolean; why?: string }
 export interface LemmaTask { id: string; words: string[] }
 export interface LemmaSubmission { task: string; words: LemmaTag[] }
 
@@ -49,23 +57,37 @@ export function checkLemmaSubmission(task: LemmaTask, sub: LemmaSubmission, isRo
   if (sub?.task !== task.id) return no(`submission is for task ${sub?.task}`);
   if (!Array.isArray(sub.words)) return no("words must be a list");
   if (sub.words.length !== task.words.length) return no(`the text has ${task.words.length} words; you tagged ${sub.words.length}`);
-  const counts: Record<string, number> = {};
-  for (const [i, t] of sub.words.entries()) {
+  const counts: Record<string, number> = {}, faults: string[] = [];
+  const most = Math.max(2, Math.ceil(sub.words.length / 20));
+  if (sub.words.filter((t) => t?.kind === "unclear").length > most) return no(`at most ${most} words of this text may be "unclear"`);
+  const read = (t: LemmaTag, i: number): string | undefined => {
+    const no = (reason: string) => reason;
     const at = `word ${i + 1} («${task.words[i]}»)`;
     if (morphFold(t?.w ?? "") !== morphFold(task.words[i])) return no(`${at}: the tags must follow the text word for word; got «${t?.w}»`);
     if (!LEMMA_KINDS.includes(t.kind)) return no(`${at}: kind must be one of ${LEMMA_KINDS.join(", ")}`);
-    if (t.kind === "function" && !isFunctionWord(t.w)) return no(`${at}: not in the list of function words; tag it verb, noun or name`);
+    if (t.kind === "unclear" && !(typeof t.why === "string" && t.why.trim().length >= 5)) return no(`${at}: "unclear" needs "why": what in the print cannot be read`);
+    // The word whole, when the line's halves cut it.
+    let whole = t.w;
+    if (t.part) {
+      const next = sub.words[i + 1], prev = sub.words[i - 1];
+      const mate = prev?.part && !(sub.words[i - 2]?.part && !sub.words[i + 1]?.part) ? "prev" : next?.part ? "next" : prev?.part ? "prev" : null;
+      if (!mate) return no(`${at}: "part": true marks the two pieces of one word cut between the halves: mark both`);
+      whole = mate === "next" ? t.w + next.w : prev.w + t.w;
+    }
+    if (t.kind === "function" && !isFunctionWord(whole)) return no(`${at}: not in the list of function words; tag it verb, noun or name`);
     if (t.kind === "verb" || t.kind === "noun") {
       if (!t.root) return no(`${at}: give its root`);
       if (!isRoot(t.root)) return no(`${at}: «${t.root}» is not a root in the dictionaries`);
-      if (!carriesRoot(t.w, t.root)) return no(`${at}: does not carry the letters of ${t.root}`);
+      if (!carriesRoot(whole, t.root)) return no(`${at}: does not carry the letters of ${t.root}`);
       if (t.form || t.slot) {
         if (!FORMS.includes(t.form!) || !SLOTS.includes(t.slot!)) return no(`${at}: form needs a slot, and slot a form`);
-        if (morphFold(t.root).length === 3 && !fitsSlot(t.w, t.root, t.form!, t.slot!)) return no(`${at}: does not fit Form ${t.form} ${t.slot} of ${t.root}`);
+        if (morphFold(t.root).length === 3 && !fitsSlot(whole, t.root, t.form!, t.slot!)) return no(`${at}: does not fit Form ${t.form} ${t.slot} of ${t.root}`);
       }
     }
     counts[t.kind] = (counts[t.kind] ?? 0) + 1;
-  }
+  };
+  for (const [i, t] of sub.words.entries()) { const why = read(t, i); if (why) faults.push(why); }
+  if (faults.length) return no(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: LEMMA_CHECKER_VERSION, output: { counts, roots: sub.words.map((t) => (t.kind === "verb" || t.kind === "noun" ? morphFold(t.root!) : null)) } };
 }
 

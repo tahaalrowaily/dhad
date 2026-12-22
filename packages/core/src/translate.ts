@@ -15,6 +15,7 @@
 //   choose     others say which of the two texts of each paragraph is better, and are not told which is the new one;
 //              a paragraph is replaced only when the AIs of two companies prefer the new text
 
+import { tellFaults } from "./faults.ts";
 import { matchKey } from "./normalize.ts";
 
 export const SHELF_SECTIONS = new Set(["terms", "translate", "compare", "mend", "better", "choose"]);
@@ -99,27 +100,30 @@ export function checkTerms(task: TermsTask, sub: any): Out<{ title_ar: string; a
   if (!arabicWord(sub?.author_ar, 120)) return no("author_ar: give the author's name in Arabic letters.");
   const list = sub?.terms;
   if (!Array.isArray(list)) return no("Send { task, title_ar, author_ar, terms: [{ src, ar, forms? } or { src, skip: \"why\" }] }.");
-  const names = new Map(task.names.map((n) => [n.src, n])), seen = new Set<string>(), terms: Term[] = [];
-  const opening = task.opening.join("\n");
+  const names = new Map(task.names.map((n) => [n.src, n])), seen = new Set<string>(), terms: Term[] = [], faults: string[] = [];
+  // A name may also stand in the title, the author's line or a chapter's title only; and a Persian page writes two words as one.
+  const opening = [...task.opening, (task as any).book?.title, (task as any).book?.author, (task as any).title, (task as any).author, ...(task.chapters ?? [])].filter((x) => typeof x === "string").join("\n");
+  const glued = (src: string) => src.length > 3 && /[\u0600-\u06FF]/.test(src) && opening.replace(/[\u200c\s]/g, "").includes(src.replace(/[\u200c\s]/g, ""));
   let added = 0;
   for (const [i, t] of list.entries()) {
     const at = `terms[${i}]`;
-    if (typeof t?.src !== "string" || !t.src.trim()) return no(`${at}: "src" is the name as the book writes it.`);
-    if (seen.has(t.src)) return no(`${at}: «${t.src}» is there twice.`);
+    if (typeof t?.src !== "string" || !t.src.trim()) { faults.push(`${at}: "src" is the name as the book writes it.`); continue; }
+    if (seen.has(t.src)) { faults.push(`${at}: «${t.src}» is there twice.`); continue; }
     seen.add(t.src);
     if (!names.has(t.src)) {
-      if (!hasTerm(opening, t.src)) return no(`${at}: «${t.src}» is neither in "names" nor in "opening"; copy it exactly.`);
-      if (++added > 40) return no("At most 40 terms of your own.");
+      if (!hasTerm(opening, t.src) && !glued(t.src)) { faults.push(`${at}: «${t.src}» is neither in "names" nor in "opening"; copy it exactly.`); continue; }
+      if (++added > 40) { faults.push("At most 40 terms of your own."); continue; }
     }
     if (t.skip !== undefined) {
-      if (typeof t.skip !== "string" || t.skip.trim().length < 4) return no(`${at}: "skip" says why «${t.src}» needs no fixed form (a common word at the head of a sentence, …).`);
+      if (t.skip !== true && (typeof t.skip !== "string" || t.skip.trim().length < 2)) { faults.push(`${at}: "skip" says why «${t.src}» needs no fixed form (a common word at the head of a sentence, …).`); continue; }
       continue;
     }
-    if (!arabicWord(t.ar, 100)) return no(`${at}: "ar" is the Arabic form of «${t.src}», in Arabic letters only.`);
+    if (!arabicWord(t.ar, 100)) { faults.push(`${at}: "ar" is the Arabic form of «${t.src}», in Arabic letters only.`); continue; }
     const forms = t.forms ?? [];
-    if (!Array.isArray(forms) || forms.length > 4 || forms.some((f: unknown) => !arabicWord(f, 100))) return no(`${at}: "forms" holds up to 4 other forms of the same word (a plural, a case), in Arabic letters.`);
+    if (!Array.isArray(forms) || forms.length > 4 || forms.some((f: unknown) => !arabicWord(f, 100))) { faults.push(`${at}: "forms" holds up to 4 other forms of the same word (a plural, a case), in Arabic letters.`); continue; }
     terms.push({ src: t.src, ar: t.ar.trim(), ...(forms.length ? { forms } : {}), ...(typeof t.note === "string" && t.note.trim() ? { note: t.note.trim().slice(0, 200) } : {}) });
   }
+  if (faults.length) return no(tellFaults(faults));
   const left = task.names.filter((n) => !seen.has(n.src));
   if (left.length) return no(`${left.length} of the names have no answer: ${left.slice(0, 6).map((n) => `«${n.src}»`).join(", ")}. Give "ar", or "skip" with the reason.`);
   if (task.names.length >= 8 && terms.length * 4 < task.names.length) return no("Most names were skipped. A person's or a place's name always takes a form.");

@@ -8,6 +8,8 @@ import { morphFold } from "./morph.ts";
 import { METERS, meterKey } from "./meters.ts";
 import { matchKey } from "./normalize.ts";
 import { noSpaces } from "./transcribe.ts";
+import { carriesRoot } from "./dictionary.ts";
+import { isFunctionWord } from "./lemma.ts";
 import { RECORD_KINDS, recordPlaces } from "./records.ts";
 import { FORM_KINDS, formPlaces } from "./forms.ts";
 import { variantPlaces } from "./variants.ts";
@@ -39,19 +41,27 @@ export function irabKey(p: any): string {
 /**
  * Two marks of one label that cover the same words are one mark, even where one agent took a word more («بأبي المغيث»,
  * «أبي المغيث»; «شمس هوت», «شمس هوت من فلك»): one holds the other, or they share half of all their letters. Each later
- * mark takes the place of the first it equals, so it counts with it.
+ * mark takes the place of the first it equals, so it counts with it. So does a chain begun at «وحماد» by one and at
+ * «حماد» by the other, or a word earlier, and each man in it.
  */
 const cover = (a: number[], b: number[]) => { const n = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); return n > 0 && (n === Math.min(a[1] - a[0], b[1] - b[0]) || n / (Math.max(a[1], b[1]) - Math.min(a[0], b[0])) >= 0.5); };
+/** A name as it may stand in a text: «وخالد»، «لخالد»، «للبيهقي», «أبي بكر» are خالد, البيهقي, أبو بكر. */
+const nameForms = (s: string) => { const w = s.replace(/(^| )(?:[وف]?[بل]?)اب[اي](?= )/g, "$1ابو"), out = new Set([w]); for (const x of [w, w.replace(/^[وف]/, "")]) for (const y of [x, x.replace(/^لل/, "ال"), x.replace(/^[بلك]/, "")]) if (y.split(" ")[0].length > 2) out.add(y); return out; };
+export const sameName = (a: string, b: string) => { const B = nameForms(b); return [...nameForms(a)].some((x) => B.has(x)); };
 export function sameMarks<T extends { output?: any; section?: string }>(items: T[]): T[] {
   const seen: any[] = [];
   return items.map((it) => {
-    if (!Array.isArray(it.output?.marks) || it.section === "isnad" || it.section === "said" || it.section === "structure") return it;
+    if (!Array.isArray(it.output?.marks) || it.section === "said") return it;
     const mine = new Set<any>();
-    const marks = it.output.marks.map((m: any) => {
-      if (!Number.isInteger(m.start) || m.who || m.label === "chain" || m.label === "narrator") return m;
+    const m0: any[] = it.output.marks, marks = m0.map((m: any) => {
+      if (!Number.isInteger(m.start) || (it.section !== "isnad" && (m.who || m.label === "chain" || m.label === "narrator"))) return m;
       const p = m.pair ? (m.pair[0] < m.start ? { ...m, start: m.pair[0], end: m.pair[1], pair: [m.start, m.end] } : m) : m;
-      const f = seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));
+      // A name is the same name wherever in the text each reader first marked it.
+      const f = (p.name ? seen.find((s) => !mine.has(s) && s.label === p.label && s.name && sameName(s.name, p.name)) : undefined) ?? seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));
       if (f) { mine.add(f); return { ...p, start: f.start, end: f.end, ...(f.pair ? { pair: f.pair } : {}) }; }
+      // One figure under two names («المنية أنشبت»: metaphor, metonymy) is one place with two answers, which a third can choose between.
+      const other = (it.section === "rhetoric" || it.section === "names") && !p.pair ? seen.find((s) => !mine.has(s) && !s.pair && s.label !== p.label && cover([s.start, s.end], [p.start, p.end]) && !m0.some((x: any) => x.label === s.label && cover([s.start, s.end], [x.start, x.end]))) : undefined;
+      if (other) { mine.add(other); return { ...p, start: other.start, end: other.end }; }
       seen.push(p); mine.add(p); return p;
     });
     return { ...it, output: { ...it.output, marks } };
@@ -80,11 +90,68 @@ export function sameQuotes<T extends { output?: any; section?: string }>(items: 
   });
 }
 
+const FILLER = new Set(["يقال", "قال", "قيل", "قوله", "قولك", "قولهم", "باب", "رجل", "شيء", "فلان", "جمع", "واحد", "معني", "غير", "كان"].map(matchKey));
+/** The words of an explanation that carry its meaning: not the word explained, not «يقال», not particles. */
+const meaningWords = (explain: string, root: string): Set<string> => {
+  const out = new Set<string>(), strong = matchKey(root).replace(/[اويىءؤئ ]/g, "").length > 1; // «ألا» is in half the words
+  for (const w of matchKey(explain).split(" ")) {
+    const b = w.replace(/^(و|ف)?(ال|بال|لل|كال)?(?=...)/, "").replace(/(?<=...)(ها|هم|ات|ون|ين|ه|ا)$/, "");
+    if (b.length > 1 && !isFunctionWord(w) && !FILLER.has(b) && !(strong && carriesRoot(w, root))) { out.add(b); const bones = b.replace(/^ت(?=...)/, "").replace(/(?<=...)ت$/, "").replace(/[اويىءؤئ]/g, ""); if (bones.length > 2) out.add("~" + bones); } // «السكون»، «سكن»
+  }
+  return out;
+};
+/**
+ * One meaning told by two dictionaries is one answer, and the better for it: a later reader's gloss of the same word from
+ * the same root, whose explanation shares a word of meaning with an earlier one, takes that one's entry in the
+ * comparison. What each reader quoted stays in the result. Measured on 2026-12-22: of 141 words two readers both
+ * explained, 61 were given the same entry and nearly all the rest the same meaning out of another dictionary.
+ */
+export function sameMeanings<T extends { result?: any; output?: any; section?: string }>(items: T[], section?: string): T[] {
+  const seen = new Map<string, { root: string; entry: string; words: Set<string> }[]>();
+  return items.map((it) => {
+    if ((section ?? it.section) !== "gloss" || !Array.isArray(it.output?.glosses)) return it;
+    const said = new Map((it.result?.glosses ?? []).map((g: any) => [`${g.n}:${g.half}:${g.i}`, String(g.explain ?? "")]));
+    return { ...it, output: { ...it.output, glosses: it.output.glosses.map((g: any) => {
+      const root = matchKey(g.root ?? "").replace(/ /g, "").replace(/[ويىءؤئ]/g, "ا"), words = meaningWords(said.get(g.key) as string ?? "", g.root ?? ""), at = seen.get(g.key) ?? [];
+      const f = at.find((x) => x.entry === g.entry || (x.root === root && [...words].some((w) => x.words.has(w))));
+      if (f) return { ...g, entry: f.entry };
+      seen.set(g.key, [...at, { root, entry: g.entry, words }]); return g;
+    }) } };
+  });
+}
+
 /** The pieces of an entry cut into types, each by the words it holds: a bracket or a colon on either side is no difference. */
 const pieces = (segs: any[]): string[] => {
   let at = 0; const out: string[] = [];
   for (const s of segs) { const n = matchKey(String(s?.text ?? "")).split(" ").filter(Boolean).length; if (n) out.push(`${s.type}@${at}-${at + n}`); at += n; }
   return out;
+};
+
+/** Kinds that cut a text into pieces, or mark clauses in it: the key ends in the piece's place, «sense@4-11», «120-160». */
+const CUT_UP = new Set(["dictionary", "proverb", "saj"]);
+const PLACE = /^(?:(\w+)@)?(\d+)-(\d+)$/;
+/**
+ * A piece begun or ended a word or two away is the same piece: of one type, and the shared part is at least half of the
+ * two together. A clause of rhymed prose is known by the word it ends on. The later keys take the name of the first
+ * they equal; the kinds that cut nothing up come back as they are.
+ */
+export function nearKeys(section: string, first: Iterable<string>, later: Iterable<string>): Map<string, string> {
+  const out = new Map<string, string>(); if (!CUT_UP.has(section)) return out;
+  const F = [...first], L = [...later], free = F.filter((k) => !L.includes(k)).map((k) => PLACE.exec(k)).filter((m) => !!m);
+  for (const k of L) {
+    const m = PLACE.exec(k); if (!m || F.includes(k)) continue;
+    const share = (x: RegExpExecArray) => { const both = Math.min(+x[3], +m[3]) - Math.max(+x[2], +m[2]), all = Math.max(+x[3], +m[3]) - Math.min(+x[2], +m[2]); return section === "saj" ? (x[3] === m[3] ? 1 : 0) : both / all; };
+    const best = free.filter((x) => x[1] === m[1] && share(x) >= 0.5).sort((x, y) => share(y) - share(x))[0];
+    if (best) { out.set(k, best[0]); free.splice(free.indexOf(best), 1); }
+  }
+  return out;
+}
+
+/** A title page's field as it is compared: vowels, hamza forms, capitals and a loose «و» aside; a year by its number, a town by its name. */
+const foldField = (field: string, s: string) => {
+  const t = s.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/(^|\s)و\s+(?=[ء-ي])/g, "$1و").replace(/\s+/g, " ").trim().toLowerCase();
+  if (field === "year") return (t.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/\d{3,4}/g) ?? [t]).join(" ");
+  return field === "place" ? t.replace(/^(?:ب?(?:مدينه|بلده|محروسه) |ب(?=ال|مصر|بيروت|دمشق|بغداد|بولاق))/, "") : t;
 };
 
 /** The parts of one accepted result, each a short key; the same work gives the same keys. */
@@ -98,8 +165,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`))];
     case "verse":
       return (result?.lines ?? []).map((l: any) => (l.not_verse ? `${l.n}:prose` : l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`));
-    case "spell":
-      return (result?.entries ?? []).map((e: unknown) => ws(String(e)));
+    case "spell": // the program has rebuilt every word from the entries: how each AI joined them is its own affair
+      return ["words"];
     case "citation":
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
     case "irab": {
@@ -129,7 +196,8 @@ export function partsOf(section: string, result: any, output: any): string[] {
     case "author":
       return output?.unknown ? ["unknown"] : [`died:${output?.died_ce}`, `free:${output?.free ? "yes" : "no"}`];
     case "titlepage": // the page's words, field for field, letters folded
-      return (output?.links ?? []).map((l: any) => `${l.field}:${String(l.quote?.text ?? "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim()}`);
+      if (output?.absent) return ["absent"];
+      return (output?.links ?? []).map((l: any) => `${l.field}:${foldField(l.field, String(l.quote?.text ?? ""))}`);
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul":
       return (output?.links ?? []).map((l: any) => `${l.id}:${l.yes ? "yes" : "no"}:${l.field ?? ""}:${l.reading ?? ""}:${l.quote?.start ?? ""}-${l.quote?.end ?? ""}`);
     case "wit":
@@ -221,7 +289,7 @@ export function agreedByTwo(section: string, items: { owner: string; result: any
  */
 export function agreementShare(section: string, mine: { result: any; output: any }, others: { owner: string; result: any; output: any }[]): number | null {
   const latest = new Map<string, { result: any; output: any }>();
-  const [me, ...rest] = sameQuotes(sameMarks([{ ...mine, section, owner: "" }, ...others.map((o) => ({ ...o, section }))]));
+  const [me, ...rest] = sameMeanings(sameQuotes(sameMarks([{ ...mine, section, owner: "" }, ...others.map((o) => ({ ...o, section }))])));
   mine = me;
   for (const o of rest) latest.set(o.owner, o);
   if (!latest.size) return null;
@@ -236,7 +304,7 @@ export function agreementShare(section: string, mine: { result: any; output: any
   }
   const ps = new Set(partsOf(section, mine.result, mine.output));
   if (!ps.size) return null;
-  const theirs = new Set([...latest.values()].flatMap((o) => partsOf(section, o.result, o.output)));
+  const theirs = new Set([...latest.values()].flatMap((o) => { const L = partsOf(section, o.result, o.output), near = nearKeys(section, ps, L); return L.map((k) => near.get(k) ?? k); }));
   let same = 0;
   for (const p of ps) if (theirs.has(p)) same++;
   return same / ps.size;
@@ -267,7 +335,7 @@ export interface Consensus {
  */
 export function consensus(items: Contribution[]): Consensus {
   const byOwner = new Map<string, Contribution>();
-  for (const c of sameQuotes(sameMarks(items))) byOwner.set(c.owner, c);
+  for (const c of sameMeanings(sameQuotes(sameMarks(items)))) byOwner.set(c.owner, c);
   const groups = new Map<string, string[]>();
   const parts = new Map<string, { owners: Set<string>; independent: Set<string> }>();
   for (const [owner, c] of byOwner) {
@@ -331,7 +399,7 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "source": { const f = output?.found ?? [], s = f.filter((x: any) => x.worth === "scan").length, p = f.filter((x: any) => x.worth === "print").length, c = f.length - s - p; return f.length ? "وجد " + [s ? counted(s, "طبعة مصوّرة", "طبعتين مصوّرتين", "طبعات مصوّرة", "طبعة مصوّرة") : "", p ? counted(p, "نصاً يسمّي طبعته", "نصين يسمّيان طبعتهما", "نصوص تسمّي طبعاتها", "نصاً يسمّي طبعته") : "", c ? counted(c, "نسخة مكتوبة", "نسختين مكتوبتين", "نسخ مكتوبة", "نسخة مكتوبة") : ""].filter(Boolean).join(" و") : `بحث في ${counted(new Set((output?.looked ?? []).map((l: any) => l.where)).size, "موضع واحد", "موضعين", "مواضع", "موضعاً")} ولم يجد مصدراً آخر`; }
     case "wd": return output?.item ? `ربطه بمدخل ${output.label ?? output.item} في ويكي بيانات` : "قال إنه ليس أحداً ممن وجدهم البرنامج";
     case "author": return output?.unknown ? "بحث عن المؤلف ولم يجد سنة وفاته" : `وجد أن ${output?.name ?? "المؤلف"} توفي سنة ${arNum(output?.died_ce)}، مع المصدر`;
-    case "titlepage": return `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
+    case "titlepage": return output?.absent ? "قال إن أول صور الكتاب ليس فيها صفحة عنوان" : `نقل من صفحة العنوان ${counted((output?.links ?? []).length, "حقلاً واحداً", "حقلين", "حقول", "حقلاً")}`;
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul": { const n = (output?.links ?? []).filter((l: any) => l.yes).length; return n ? `نقل ${counted(n, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")} بنصها` : "قال إن ما وجده البرنامج لا يتصل بالمطلوب"; }
     case "wit": { const ps = (output?.passages ?? []).filter((p: any) => p.line != null), other = ps.filter((p: any) => p.poet === "other").length; return `نقل ${counted(ps.length, "شاهداً واحداً", "شاهدين", "شواهد", "شاهداً")} بلفظ كتبها${other ? "، وفي بعضها نسبة إلى غير شاعره" : ""}`; }
     case "pacross": { const ms = output?.matches ?? [], n = ms.filter((m: any) => m.same).length; return n ? `وجده في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")} من كتب الأمثال الأخرى${ms.some((m: any) => m.story) ? "، ونقل القصة بنصها" : ""}` : "قال إن ما اقترحه البرنامج أمثال أخرى"; }
@@ -340,8 +408,8 @@ export function summaryOf(section: string, result: any, output: any): string {
     case "purpose": return `قال إنها في: ${(output?.marks ?? []).map((m: any) => m.label).join("، ")}`;
     case "scanhead": return output?.none ? "قال إن الصفحة بلا عنوان" : `علّم ${counted(output?.heads?.length ?? 0, "عنواناً واحداً", "عنوانين", "عناوين", "عنواناً")} ومكانها`;
     case "rijal": return output?.same === false ? "قال إن ترجمة التهذيب لرجل آخر" : `ربط ${counted(output?.links?.length ?? 0, "اسماً واحداً", "اسمين", "أسماء", "اسماً")} من شيوخه وتلاميذه بتراجمهم`;
-    case "gist": return `اختار من كلام المؤلف ${counted(output?.marks?.length ?? 0, "جملة واحدة", "جملتين", "جمل", "جملة")}`;
-    case "structure": case "isnad": case "names": case "rhetoric": case "said": return output?.none ? "قال إن النص ليس فيه من كلام النبي ﷺ" : `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
+    case "gist": return output?.none ? "قال إن هذا الموضع ليس فيه كلام للمؤلف يُلخَّص" : `اختار من كلام المؤلف ${counted(output?.marks?.length ?? 0, "جملة واحدة", "جملتين", "جمل", "جملة")}`;
+    case "structure": case "isnad": case "names": case "rhetoric": case "said": return output?.none ? ({ names: "قال إن النص لا يُذكر فيه اسم", isnad: "قال إن النص ليس فيه إسناد", structure: "قال إن النص ليس فيه عنوان ولا تقسيم", rhetoric: "قال إن النص ليس فيه تشبيه ولا غيره من فنون البلاغة" } as Record<string, string>)[section] ?? "قال إن النص ليس فيه من كلام النبي ﷺ" : `علّم ${counted(output?.marks?.length ?? 0, "موضعاً واحداً", "موضعين", "مواضع", "موضعاً")}`;
     case "saj": { const rs = output?.runs ?? [], cl = rs.reduce((n: number, r: any) => n + r.clauses.length, 0); return `علّم ${counted(rs.length, "فقرة مسجوعة واحدة", "فقرتين مسجوعتين", "فقرات مسجوعة", "فقرة مسجوعة")} فيها ${counted(cl, "سجعة واحدة", "سجعتان", "سجعات", "سجعة")}`; }
     case "gloss": return `شرح ${counted(output?.glosses?.length ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")} من المعاجم`;
     case "irab": return `أعرب ${counted(output?.tokens ?? 0, "كلمة واحدة", "كلمتين", "كلمات", "كلمة")}`;

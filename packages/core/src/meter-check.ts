@@ -1,5 +1,6 @@
 // The checker for the poetry meter section: decides one submitted poem.
 
+import { tellFaults } from "./faults.ts";
 import { lettersKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
 import { matchLine, meterKey, METER_BY_KEY } from "./meters.ts";
@@ -48,10 +49,12 @@ function matchWhole(sadr: string, ajuz: string, meter: string) {
 /**
  * The edition's letters, read as its print writes them: a word-opening alif it prints bare may carry the hamza the
  * word has (اسخطت، ارضائه، اني: أسخطت، إرضائه، أني), and a hamza it prints on the article's alif (ألناس، ألصوم) may
- * be written as the wasl it is. Every other letter stays as the edition has it.
+ * be written as the wasl it is, and so may a madda on one («لآزدان» for «لازدان»). Two words the print runs together
+ * («نبالناكما») may be parted once. Every other letter stays as the edition has it.
  */
 export function sameLetters(edition: string, line: string) {
   const a = lettersKey(edition).split(" "), b = lettersKey(line).split(" ");
+  if (b.length === a.length + 1) { const k = a.findIndex((x, i) => x !== b[i]); if (k >= 0 && a[k] === b[k] + b[k + 1] && b[k].length > 1 && b[k + 1].length > 1) b.splice(k, 2, a[k]); }
   if (a.length !== b.length) return false;
   return a.every((x, k) => {
     const y = b[k];
@@ -60,12 +63,13 @@ export function sameLetters(edition: string, line: string) {
     if (x.endsWith("ى") && y === x.slice(0, -1) + "ي") return true; // «فى» for «في», as Egyptian prints write it
     // The word may open with و or ف before the alif.
     for (const at of [0, 1, 2, 3]) {
-      if (at === 1 && !"وف".includes(x[0])) continue;
+      if (at === 1 && !(x[1] === "آ" ? "وفبكل" : "وف").includes(x[0])) continue;
       if (at === 2 && !x.startsWith("ال")) continue; // «الاغاريد» for «الأغاريد»
       if (at === 3 && !/^[وفبك]ال/.test(x)) continue;
       if (x.slice(0, at) !== y.slice(0, at) || x.slice(at + 1) !== y.slice(at + 1)) continue;
       const e = x[at], w = y[at];
       if (e === "ا" && (w === "أ" || w === "إ")) return true;
+      if (e === "آ" && w === "ا" && at < 2 && x.length - at > 3) return true;
       if ((e === "أ" || e === "إ") && w === "ا" && x[at + 1] === "ل") return true;
     }
     return false;
@@ -88,6 +92,22 @@ function matchNaql(sadr: string, ajuz: string, meter: string) {
   const vs = variants(sadr, ks), va = variants(ajuz, ka);
   for (const x of vs) for (const y of va) { const m = matchLine(x, y, meter); if (m) return m; }
   return null;
+}
+
+/** A vowelled line fitted to a meter: as two halves, then whole (التدوير), then by the old licences. */
+export function fitLine(sadr: string, ajuz: string, meter: string): { m: NonNullable<ReturnType<typeof matchLine>>; mudawwar?: true; licence?: "kharm" | "naql" | "ana" } | { fault: string } {
+  const s = scanHemistich(sadr), a = scanHemistich(ajuz), e = s.errors[0] ?? a.errors[0];
+  let m = e ? null : matchLine(s.units, a.units, meter);
+  if (m) return { m };
+  if ((m = matchWhole(sadr, ajuz, meter))) return { m, mudawwar: true };
+  if (e) return { fault: `${e.message} (letter «${e.letter}» at ${e.pos})` };
+  // The old licences, only where nothing else fits: الخرم (the line opens one letter short) and نقل الحركة.
+  if (KHARM.has(meter) && (m = matchLine("1" + s.units, a.units, meter))) return { m, licence: "kharm" };
+  if ((m = matchNaql(sadr, ajuz, meter))) return { m, licence: "naql" };
+  // «أنا» read short (أَنَ): its alif is only written, as the poets read it.
+  const s2 = scanHemistich(sadr, { ana: true }), a2 = scanHemistich(ajuz, { ana: true });
+  if (!s2.errors.length && !a2.errors.length && ((m = matchLine(s2.units, a2.units, meter)) || (KHARM.has(meter) && (m = matchLine("1" + s2.units, a2.units, meter))))) return { m, licence: "ana" };
+  return { fault: `does not fit ${METER_BY_KEY[meter].ar} (${s.units} / ${a.units})` };
 }
 
 export interface MeterLineResult {
@@ -167,44 +187,33 @@ export function checkMeterSubmission(task: MeterTask, sub: MeterSubmission): Ver
     sub = { ...sub, meter: key };
   }
 
+  const faults: string[] = [];
   for (const line of task.lines) {
     const r = byN.get(line.n);
-    if (!r) return reject(`line ${line.n} is missing`);
+    if (!r) { faults.push(`line ${line.n} is missing`); continue; }
     if (r.unscannable) {
-      if (!r.reason || r.reason.trim().length < 5) return reject(`line ${line.n}: an unscannable line needs a short reason`);
+      if (!r.reason || r.reason.trim().length < 5) { faults.push(`line ${line.n}: an unscannable line needs a short reason`); continue; }
       unscannable.push({ n: line.n, reason: r.reason.trim() });
       continue;
     }
     if (!sub.meter) return reject("the submission names no meter");
-    if (!r.sadr || !r.ajuz) return reject(`line ${line.n}: both halves are needed`);
+    if (!r.sadr || !r.ajuz) { faults.push(`line ${line.n}: both halves are needed`); continue; }
     // The edition's letters, or those of an approved reading of the line.
     const texts = [line, ...(line.readings ?? []).map((x) => ({ sadr: x.sadr ?? line.sadr, ajuz: x.ajuz ?? line.ajuz }))];
     const reading = texts.findIndex((t) => sameLetters(t.sadr, r.sadr!) && sameLetters(t.ajuz, r.ajuz!));
     if (reading < 0) {
-      if (!texts.some((t) => sameLetters(t.sadr, r.sadr!))) return reject(`line ${line.n}: the letters of the first half differ from the source`);
-      return reject(`line ${line.n}: the letters of the second half differ from the source`);
+      faults.push(`line ${line.n}: the letters of the ${texts.some((t) => sameLetters(t.sadr, r.sadr!)) ? "second" : "first"} half differ from the source`);
+      continue;
     }
-    const s = scanHemistich(r.sadr);
-    const a = scanHemistich(r.ajuz);
-    const e = s.errors[0] ?? a.errors[0];
-    let m = e ? null : matchLine(s.units, a.units, sub.meter), mudawwar = false;
-    if (!m && (m = matchWhole(r.sadr, r.ajuz, sub.meter))) mudawwar = true;
-    // The old licences, only where nothing else fits: الخرم (the line opens one letter short) and نقل الحركة.
-    let licence: "kharm" | "naql" | "ana" | undefined;
-    if (!m && !e && KHARM.has(sub.meter) && (m = matchLine("1" + s.units, a.units, sub.meter))) licence = "kharm";
-    if (!m && !e && (m = matchNaql(r.sadr, r.ajuz, sub.meter))) licence = "naql";
-    // «أنا» read short (أَنَ): its alif is only written, as the poets read it.
-    if (!m && !e) {
-      const s2 = scanHemistich(r.sadr, { ana: true }), a2 = scanHemistich(r.ajuz, { ana: true });
-      if (!s2.errors.length && !a2.errors.length && ((m = matchLine(s2.units, a2.units, sub.meter)) || (KHARM.has(sub.meter) && (m = matchLine("1" + s2.units, a2.units, sub.meter))))) licence = "ana";
-    }
-    if (!m && e) return reject(`line ${line.n}: ${e.message} (letter «${e.letter}» at ${e.pos})`);
-    if (!m) return reject(`line ${line.n} does not fit ${METER_BY_KEY[sub.meter].ar} (${s.units} / ${a.units})`);
+    const fit = fitLine(r.sadr, r.ajuz, sub.meter);
+    if ("fault" in fit) { faults.push(`line ${line.n}${fit.fault.startsWith("does not") ? " " : ": "}${fit.fault}`); continue; }
+    const { m, mudawwar, licence } = fit;
     scanned.push({ n: line.n, sadrFeet: m.sadrFeet, ajuzFeet: m.ajuzFeet, form: m.form, musarra: m.musarra, ...(mudawwar ? { mudawwar } : {}), ...(reading ? { reading } : {}), ...(licence ? { licence } : {}) });
     const rv = rawiy(r.ajuz);
     rhymes.set(rv, [...(rhymes.get(rv) ?? []), line.n]);
     if (voicedTa(r.ajuz)) voiced.push(line.n);
   }
+  if (faults.length) return reject(tellFaults(faults));
 
   if (scanned.length) {
     const forms = new Set(scanned.map((x) => x.form));

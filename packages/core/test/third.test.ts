@@ -65,6 +65,26 @@ test("every kind shows its place in words a reader can judge", () => {
   assert.match(see("harakat", {}, "0:1", ["كَرِيمٌ", "كَرِيمٍ"], R(null, { lines: ["زَيْدٌ كَرِيمٌ"] })).text, /زيد ⟦كريم⟧/);
 });
 
+test("a judge who finds neither record right gives the right one, and the kind's own checker reads it", () => {
+  const text = "وقال الفراء هذه لغة تميم في الكلمة وأما أهل الحجاز فيقولون غير ذلك في كلامهم كله", key = "0-40", t: any = { id: "third/fiqh/x/1", section: "third", of: "fiqh/x/1", of_section: "fiqh", places: [{ key, answers: ["no", "says=x"] }] }, task: any = { id: "fiqh/x/1", section: "fiqh", text, places: [{ n: 1, at: [0, 40], words: text.slice(0, 40) }] };
+  const send = (own: any) => checkThird(t, task, { task: t.id, places: [{ n: 1, pick: "neither", own, why: "ليس في الموضع شيء من هذا" }] }) as any;
+  assert.equal(send({ no: true }).verdict, "ACCEPTED"); assert.deepEqual(send({ no: true }).output.answers, { [key]: ["no"] });
+  assert.match(send({ nonsense: "x" }).reason, /this place's record/);
+  assert.equal((thirdView(t, task, []) as any).own, true); assert.equal((thirdView({ ...t, of_section: "proverb", places: [] }, { text }, []) as any).own, false);
+});
+
+test("two ways of cutting an entry are one question, and its answer says yes or no of every piece", () => {
+  const text = "تع تعا وتعة إذا قاء مثل قولهم قاء يقيء", S = (L: [string, string][]) => ({ segments: L.map(([type, t]) => ({ type, text: t })) }), r = (owner: string, family: string, result: any): Reading => ({ owner, family, result, output: {} });
+  const w = [r("x", "claude", S([["headword", "تع تعا وتعة"], ["sense", "إذا قاء"], ["example", "مثل قولهم قاء يقيء"]])), r("y", "gpt", S([["headword", "تع"], ["form", "تعا وتعة"], ["sense", "إذا قاء"], ["form", "مثل قولهم قاء يقيء"]]))];
+  const st = standingOf("dictionary", w), t = thirdTask("dict/x/e1", "dictionary", st.places)!, v = thirdView(t, { text }, w) as any;
+  assert.equal(st.open.length, 5); assert.equal(v.places.length, 2);
+  assert.match(v.places[0].text, /⟦تع تعا وتعة⟧ إذا قاء/); assert.match(v.places[0].a, /headword «تع» then form «تعا وتعة»/); assert.match(v.places[1].a, /example «مثل قولهم قاء يقيء»/);
+  const why = "ما بعد اللفظ الأول تصريف له", c = checkThird(t, { text }, { task: t.id, places: [{ n: 1, pick: "a", why }, { n: 2, pick: "a", why }] }) as any;
+  assert.equal(c.verdict, "ACCEPTED"); assert.deepEqual(c.output.answers, { "headword@0-3": ["no"], "headword@0-1": ["yes"], "form@1-3": ["yes"], "example@5-9": ["yes"], "form@5-9": ["no"] });
+  const end = standingOf("dictionary", w, [{ owner: "z", family: "gemini", answers: c.output.answers }]); assert.equal(end.open.length, 0); assert.ok(end.closed);
+  const none = checkThird(t, { text }, { task: t.id, places: [{ n: 1, pick: "neither", why }, { n: 2, pick: "a", why }] }) as any; assert.equal(none.output.neither.length, 3);
+});
+
 test("a pause mark that stands alone in a verse is not counted as a word", () => {
   const v = thirdView({ id: "third/x", section: "third", of: "x", of_section: "irab", places: [{ key: "1:sadr:2", answers: ["كريم=خبر:رفع:", "كريم=نعت:رفع:"] }] }, { lines: [{ n: 1, sadr: "الرجل ۖ جار كريم", ajuz: "" }] }, []) as any;
   assert.equal(v.places[0].text, "الرجل جار ⟦كريم⟧");

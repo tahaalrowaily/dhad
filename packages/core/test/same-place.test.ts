@@ -50,7 +50,7 @@ test("nothing to mark is an answer", () => {
   const said = { id: "said/hadith/bukhari/1", text: "كان النبي صلى الله عليه وسلم إذا دخل الخلاء نزع خاتمه" };
   assert.equal(checkMarkup("said", said, { task: said.id, marks: [], none: true }).verdict, "ACCEPTED");
   assert.equal(checkMarkup("said", said, { task: said.id, marks: [] }).verdict, "REJECTED");
-  assert.equal(checkMarkup("rhetoric", { id: "r", text: "x" }, { task: "r", marks: [], none: true }).verdict, "REJECTED");
+  assert.equal(checkMarkup("purpose", { id: "r", text: "x" }, { task: "r", marks: [], none: true }).verdict, "REJECTED"); // a poem always has a purpose
   const morph = { id: "m", root: "بقر", text: "البقر اسم جنس" };
   assert.equal(checkMorphSubmission(morph, { task: "m", forms: [], none: true }).verdict, "ACCEPTED");
   assert.equal(checkMorphSubmission(morph, { task: "m", forms: [] }).verdict, "REJECTED");

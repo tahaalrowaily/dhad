@@ -5,7 +5,7 @@
 
 import { matchKey } from "./normalize.ts";
 
-export const MORPH_CHECKER_VERSION = "morph-0.2.0";
+export const MORPH_CHECKER_VERSION = "morph-0.3.0";
 
 /** Form I classes, named after their model verbs as the dictionaries name them («وبابه نصر»). */
 export const BABS = ["نصر", "ضرب", "فتح", "علم", "كرم", "حسب"] as const;
@@ -25,10 +25,10 @@ export const MODEL_VERBS: Record<string, Bab> = {
   "حسب": "حسب",
 };
 
-/** The classes an entry states: every «باب X» whose X is a model verb. */
+/** The classes an entry states: every «باب X» whose X is a model verb, and «مثل قرب», «وزان قرب» as al-Fayyumi writes. */
 export function statedBabs(text: string): Bab[] {
   const out = new Set<Bab>();
-  for (const m of matchKey(text).matchAll(/باب(?:ه|هما|هم)? ([ء-ي]+)/g)) {
+  for (const m of matchKey(text).matchAll(/(?:باب(?:ه|هما|هم)?|مثل|وزان) ([ء-ي]+)/g)) {
     const b = MODEL_VERBS[m[1]] ?? Object.entries(MODEL_VERBS).find(([k]) => matchKey(k) === m[1])?.[1];
     if (b) out.add(b);
   }
@@ -84,7 +84,7 @@ export function slotRegex(root: string, form: Form, pattern: string): RegExp {
   for (let k = 0; k < p.length; k++) {
     const ch = p[k];
     if (ch === "ف") out += rad(r[0], 0);
-    else if (ch === "ع") out += rad(r[1], 1);
+    else if (ch === "ع") out += form === "I" && pattern === "فاعل" && WEAK.includes(r[1]) ? "(?:[ويا]|ء)?" : rad(r[1], 1); // بور: بائر
     else if (ch === "ل") out += rad(r[2], 2);
     else if (form === "VIII" && ch === "ت" && p[k - 1] === "ف") {
       // ت of افتعل, after the first radical (already written).

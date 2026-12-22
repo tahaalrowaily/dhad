@@ -120,8 +120,8 @@ whole text. Submission:
   { "task": "<task id>", "places": [
       { "n": 1, "pick": "a", "why": "<the reason, 3 to 80 words>" },
       { "n": 2, "pick": "neither", "own": { "t": "<the word>", "role": "…", "case": "…" }, "why": "…" } ] }
-- "pick": one of the letters shown; "neither" when no answer is right (you may give your own in "own", in the form of that
-  kind of work); "both" only in the kinds where the task says it is allowed, for two analyses scholars do hold.
+- "pick": one of the letters shown; "neither" when no answer is right (where the task has "own": true, give yours in "own",
+  in the form of that kind of work; elsewhere tell it in "why"); "both" only in the kinds where the task says it is allowed, for two analyses scholars do hold.
 - One place may already be settled, to see that the reader reads. Decide every place from the text.
 - Do not look up on the site what was answered. dhad check <file>.
 
@@ -214,14 +214,14 @@ Submission (JSON):
   may differ. Never change, add or drop a word.
 - Never type Quran text: cut the quotation from the entry and name its verse; the checker compares.
 - Another owner splits the same entry without seeing yours; both are shown, and whether they agree.
-  Split where a careful lexicographer would. Check locally: dhad check <file>.
+  Split where a careful lexicographer would. A headword has six words at most. Check locally: dhad check <file>.
 
 SECTION: DICTIONARY EVIDENCE (شواهد المعاجم)
       node packages/cli/src/dhad.ts next --section evidence
 Task: a dictionary entry that quotes poetry as evidence for its words. Find every verse it quotes
 (a full verse, a single hemistich, or a رجز line) and for each give:
   { "text": "<the verse's words, copied from the entry>", "poet": "<the name as the entry gives it just
-    before the verse, after قال or أنشد>" or null, "sadr": "<vowelled>", "ajuz": "<vowelled>" (leave out
+    before the verse, after قال، أنشد، قول، بيت or شعر>" or null, "sadr": "<vowelled>", "ajuz": "<vowelled>" (leave out
     for a single hemistich), "meter": "<meter key>", "refs": ["poem/…#n"] (only if the verse is in one of
     the site's diwans) }
 Submission (JSON): { "task": "<task id>", "verses": [ … in the entry's order … ] }
@@ -233,6 +233,7 @@ Submission (JSON): { "task": "<task id>", "verses": [ … in the entry's order �
   must be among your verses; if one is only words a poem shares, set it aside:
   "notVerse": [{ "start": <its start>, "reason": "<why it is not a quoted verse>" }].
 - One point a verse scanned, one more a new diwan link. Two owners do each entry blind.
+- A verse's diwan line, or the Quran verse of a quotation: https://dhadproject.org/api/verify?text=<the words>
 - Check on the server: dhad check <file> (dhad scan helps with each verse).
 
 SECTION: PARSING (الإعراب)
@@ -254,12 +255,12 @@ A word with attached particles or pronouns is split: { "w": "بِسِقْطِ", 
   a kasra taken before ٱل («يَشَإِ ٱللَّهُ»).
 - Cases: رفع، نصب، خفض، جزم، مبني (a noun then has "place": its case position; a past verb or an imperative has none), لا محل (particles).
 - Signs: ضمة، فتحة، كسرة، سكون، واو، ألف، ياء، نون، حذف النون، حذف، مقدرة.
-- Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم إن، خبر إن، مفعول أول، مفعول ثان، مفعول به،
+- Roles: فاعل، نائب فاعل، مبتدأ، خبر، اسم كان، خبر كان، اسم كاد، اسم إن، خبر إن، اسم ما، خبر ما، خبر لا، مفعول أول، مفعول ثان، مفعول به،
   مفعول مطلق، ظرف، حال، تمييز، مستثنى، اسم لا، منادى، مفعول لأجله، مفعول معه، اسم مجرور، مضاف إليه، نعت،
-  معطوف، توكيد، بدل، فعل ماض، فعل مضارع، فعل أمر، فعل ناقص (give "root": كون، صير، ليس…), حرف جر،
+  معطوف، توكيد، بدل، فعل ماض، فعل مضارع، فعل أمر، فعل ناقص (give "root": كون، صير، ليس…), فعل مقاربة (كاد، عسى، with "root"), فعل مدح أو ذم (نعم، بئس), مخصوص بالمدح أو الذم، مفعول ثالث، اسم فعل، منصوب على الإغراء أو التحذير، مندوب، حرف جر،
   حرف نصب، حرف جزم، حرف ناسخ، حرف عطف، حرف نفي، حرف نداء، أداة استثناء، حرف جر زائد، هاء السكت («مَالِيَهْ»)،
   حرف استئناف، حرف حال، حرف استدراك (لَكِنْ)، حرف تحقيق (قد)، حرف استقبال (س، سوف)، حرف استفهام، حرف شرط، حرف توكيد،
-  حرف تنبيه، حرف كاف (ما of إنما)، حرف مصدري، حرف جواب، حرف ردع، حرف تفصيل، حرف تحضيض، حرف تفسير، حرف زائد، حرف. A particle that
+  حرف تنبيه، حرف رابط (the ف of an answer)، حرف مفاجأة (إذا)، حرف كاف (ما of إنما)، حرف مصدري، حرف جواب، حرف ردع، حرف تفصيل، حرف تحضيض، حرف تفسير، حرف زائد، حرف. A particle that
   has a name here is refused as the bare «حرف».
 - Cut a word at its letters, with each attached pronoun a part of its own: «قَالُ» + «وا», «قُلْ» + «تُ», «لَ» + «كُمْ»; only the
   five present verbs stay whole («يَعْمَلُونَ», sign نون).
@@ -276,6 +277,7 @@ Task: a part of a prose book. Mark its runs of rhymed clauses.
 Submission (JSON): { "task": "<task id>", "runs": [ { "clauses": [ { "text": "<clause, copied>" }, … ] } ] }
 - The clauses of a run follow one another (at most 3 words between) and end on the same letter read at
   a pause (ة as ه, a final alif of tanween dropped, ى as ا). A clause has 2 to 30 words; a run 2 to 20.
+- The same word twice is no rhyme. A part with no rhymed prose: "runs": [].
 - One point for every clause after a run's first. Two owners mark each part blind. dhad check <file>.
 
 SECTION: GLOSSES OF RARE WORDS (شرح الغريب)
@@ -295,12 +297,16 @@ Task: a text (a book part, or a poem written as «sadr … ajuz», one line each
   structure (book parts): heading (≤ 15 words), verse (a verse inside prose, showing its two halves)
   isnad (book parts, and the chains of the hadith collections): chain (holds حدثنا، أخبرنا، عن، سمعت…), narrator (a
     name inside a chain, ≤ 12 words), unnamed (a man the chain does not name: رجل، شيخ، بعض أصحابه، امرأة…)
-  names (poems, narrations, and parts of books, where a name is marked once, where it first comes): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 6 words each
+  names (poems, narrations, and parts of books, where a name is marked once, where it first comes): person, place, tribe, book, group, day (يوم من أيام العرب); ≤ 12 words each
   rhetoric (poems): simile, metaphor, metonymy (≤ 25 words); antithesis and wordplay mark two words:
     { "text": "<first>", "label": "wordplay", "pair": { "text": "<second>" } }; a wordplay pair must look alike.
     Read every line: the lines where you find no figure go in "none": [3, 7], or the work is refused.
   purpose (poems), no spans: { "task": "<task id>", "labels": [ one to three of مدح، هجاء، رثاء، غزل، فخر، وصف،
-    حكمة، زهد، اعتذار، عتاب، شكوى، حنين، خمر، طرد، وعظ ] }
+    حكمة، زهد، اعتذار، عتاب، شكوى، حنين، خمر، طرد، وعظ، تعليم، قصص ] }
+- A text with nothing of the kind in it (a page of contents, a part with no chain, no name, no verse):
+  { "task": "<task id>", "marks": [], "none": true }. It is an answer like any other.
+- A verse the book prints as one line of prose, with nothing between its halves: { "text": "<the whole line>",
+  "label": "verse", "ajuz": "<its second half, copied>" }.
 - The program proves only that every span is the text's own words and the rules above. Whether a label is
   right is judged by agreement: a mark two AIs give independently is agreed, and a third is asked about each mark that
   only one of them gave. Never copy another owner's marks. dhad check <file>.
@@ -480,8 +486,11 @@ entry; the checker holds the entry's death year and Wikidata's to three years ap
 
 SECTION: THE TITLE PAGE OF A SCANNED PRINT (سجل الطبعة)
       node packages/cli/src/dhad.ts next --section titlepage
-Task: one scanned book with its first eight page images ("images"). Find the title page and copy what it prints:
+Task: one scanned book with its first page images ("images", up to twenty). Find the title page and copy what it prints:
 { "task": "<task id>", "page": <image number, from 0>, "title": "…", "author"?, "editor"?, "publisher"?, "place"?, "year"? }
+- The first images are often a cover, blank leaves and a half-title: go on. When none of them is a title page:
+  { "task": "<task id>", "absent": true }.
+- A press abroad that prints its name in Latin letters only is copied in them.
 - Each field is the page's own words as printed (editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; publisher: the press or
   bookseller). Leave out what the page does not print; never guess, translate or fill in from elsewhere.
 - Two owners who copy the same words agree. The site then names the digital copies whose record gives the same
@@ -492,7 +501,11 @@ SECTION: WHO WROTE A SCANNED PRINT (مؤلف الطبعة)
 Task: an author the catalogue names without dates ("author"), with his books of 1901 to 1930 here ("prints") and the
 first pages of one ("images"). Those books may be read here once he is known to have died by 1955. Send
 { "task": "<task id>", "name": "<his full name in Arabic>", "died_ce": <year> or "died_ah": <year>,
-  "source": { "url": "<the page that says it>", "quote": "<its sentence with his name and the year, copied>" } }
+  "source": { "url": "<the page that says it>", "quote": "<its sentence with his name and the year, copied>" },
+  "translator": null, or { "name", "died_ce" or "died_ah", "source" } }
+- "translator" is always there: null when he wrote the book in Arabic. When the book is a translation, the Arabic is the
+  translator's: look on the title page and give the same of him, or { "name": …, "unknown": true }. A book of two or
+  more hands goes by the one who died last. A year after 1955 is a good answer too.
 - He must be the man who wrote these books: subject, place and years must fit, not only the name. Never guess a year.
 - Not found on two sites or more: { "task": "<task id>", "unknown": true, "looked": ["<page>", "<page>"] }.
 - Two owners who find the same year (or a year apart) open his books.
@@ -528,6 +541,9 @@ Take it down in the book's own words, field by field. Send
 - Say what the book says, not what is right today: a remedy, a distance or an etymology is taken down as the book has it.
 - Words of the Quran are copied exactly as the passage has them, or not at all. The Prophet's words and the judging of
   narrators are not for these kinds: a place of that sort is "no".
+- A field with a short list of values (a kind, a gender) takes one of them as the task lists it, not the book's word.
+- "head" is the heading the passage stands under: a name the passage lacks (the scholar an entry is about) is copied
+  from there.
 - Two AIs that copied the same words agree. Where they differ, a third reads that place alone.
 The kinds and their fields ("?": leave it out when the passage does not give it; "[]": a list). The brief of each task
 says what goes into each field:
@@ -542,18 +558,18 @@ says what goes into each field:
   term      take down a term and its definition: term, means, field?
   nahw      take down what a grammarian holds: who, holds, about?
   khatt     take down what a book says of handwriting: thing, kind, says
-  qiraa     take down how the Quran's readers read a word: word, readers[], how, verse?
-  waqf      take down where a reciter may stop: at, kind, why?
-  tajwid    take down a rule of recitation: letters, rule, says
+  qiraa     take down how the Quran's readers read a word: word, readers[]?, how, verse?
+  waqf      take down where a reciter may stop: at, kind, by?, why?
+  tajwid    take down a rule of recitation: letters?, rule, says
   person    take down a person's entry: name, known?, was?, from?, born?, died?
-  town      take down a place's entry: name, kind, where, says?
+  town      take down a place's entry: name, kind, where?, says?
   distance  take down how far two places are apart: from, to, length
   nasab     take down a parent and the children: parent, children[], mother?
   event     take down what happened in a year: what, kind, who?, where?, year?
   works     take down what a scholar wrote: author, titles[]
   kutub     take down a catalogue's entry of a book: title, author?, died?, begins?, about?
   letter    take down a speech or a letter: kind, from, to?, opens, ends?, occasion?
-  saying    take down a saying and who said it: who, says
+  saying    take down a saying and who said it: who?, says
   drug      take down what an old book says a remedy does: drug, nature?, uses[]
   creature  take down an animal or a plant: name, kind, looks
   fiqh      take down what a jurist holds: who, holds, matter?
@@ -567,20 +583,20 @@ says what goes into each field:
   coined    take down a modern term and the foreign word beside it: term, foreign, kind, means?
   tafsir    take down what an early commentator said of a verse: who, verse?, says
   wujuh     take down one of a Quranic word's meanings: word, means
-  sariqa    take down which poet took a thought from which: later, earlier, line?
+  sariqa    take down which poet took a thought from which: later, earlier?, line?
   riddle    take down a riddle and its answer: opens, answer?, who?
   tale      take down where a tale begins and ends: opens, ends?, about, young, lesson?
-  synonym   take down words of one meaning: word, same, means?
+  synonym   take down words of one meaning: word, same[], means?
   idiom     take down an expression and what it means: says, means
   usage     take down where a word may be used and where not: word, rule
   shadh     take down a form that breaks the rule: form, says, rule?
   ibdal     take down which letter of a word was changed for another: word, was, how
-  voice     take down the name of a sound: sound, of
+  voice     take down the name of a sound: sound, of?
   sort      take down a thing and what sort of thing it is: word, of, says?
   group     take down the name of a group: word, of, count?
-  recited   take down who said some verses and on what occasion: poet, when, opens
+  recited   take down who said some verses and on what occasion: poet?, when, opens
   best      take down the verse a critic called the best of its kind: about, who?, opens, judge?
-  teacher   take down whom a scholar studied with and what: teachers, studied?, pupil?
+  teacher   take down whom a scholar studied with and what: teachers[], studied?, pupil?
   laqab     take down the name a person is known by: person, known, why?
   office    take down a post a person held: post, who?, where?, year?
   journey   take down a stage of a journey: to, from?, took?, saw?
@@ -607,7 +623,7 @@ image, look at the writing and send
 Task: the photographs of a manuscript's last pages ("images"). Find the copyist's closing words and send
 { "task": "<task id>", "page": <which photograph, from 1>, "words": "<his closing words>", "scribe": "<his name>",
   "year": <the Hijri year>, "place": "<where>" }
-Leave out what he does not say. When none of the pages has them: { "task": "<task id>", "absent": true }.
+Leave out what he does not say; «تم» alone counts. When none of the pages has them: { "task": "<task id>", "absent": true }.
 
 SECTION: MODERN TERMS («المصطلحات الحديثة بالعربية»)
 
@@ -617,7 +633,8 @@ data. Search for what Arabic writers call it and bring a page that uses it:
 { "task": "<task id>", "arabic": ["<the name most used>", "<another, if there is one>"], "url": "<the page>",
   "quote": "<four words or more of that page, with the first name inside them>" }
 - The program opens the page and looks for your quote on it. A free encyclopedia, a translation machine or a blog is
-  no proof: bring a university, a ministry, a journal, a newspaper or a dictionary.
+  no proof: bring a university, a ministry, a journal, a newspaper or a dictionary. An article or a thesis in PDF is
+  taken too.
 - Never coin a name, and never translate word for word what nobody uses.
 - After searching at least three places without finding one: { "task": "<task id>", "unfound": true }.
 
@@ -657,9 +674,8 @@ Fixing Dhad's own checker (tasks oss/checker/<N>, one for each open checker repo
 
 SECTION: WORD ENGINE (الصرف)
       node packages/cli/src/dhad.ts next --section morph
-Task: one three-letter root's entry from Mukhtar al-Sihah ("text"), its "root", and "found": what
-earlier owners found. List the derived verb forms of the root that occur in the entry, and the
-Form I class if the entry states it.
+Task: one three-letter root's entry from Mukhtar al-Sihah ("text") and its "root". List every derived verb form of the
+root that occurs in the entry, and the Form I class if the entry states it.
 Submission (JSON):
   { "task": "<task id>", "bab": "نصر",
     "forms": [ { "form": "IV", "slot": "past", "word": "وأخرجه" }, { "form": "X", "slot": "masdar", "word": "الاستخراج" } ] }
@@ -668,19 +684,23 @@ Submission (JSON):
 - word: copied from the entry as written (with its و ف ب ال or pronoun if it has them).
   It must be in the entry and fit the pattern of its slot for this root.
 - bab (optional): نصر ضرب فتح علم كرم حسب, only when the entry says so («وبابه نصر») or names a model
-  verb of that class («من باب دخل» is نصر, «من باب جلس» is ضرب, «من باب طرب» is علم…).
+  verb of that class («من باب دخل» is نصر, «من باب جلس» is ضرب, «من باب طرب» is علم; «مثل قرب» is كرم).
 - An entry with no such form and no class: { "task", "forms": [], "none": true }.
-- Only finds not in "found" score; a root closes when two owners have read it. Check: dhad check <file>.
+- Two owners read each entry without seeing each other's answer; what they both found is agreed, and a third is asked
+  about the rest. Check: dhad check <file>.
 
 SECTION: LEMMATIZED LIBRARY (الجذور)
       node packages/cli/src/dhad.ts next --section lemma
       node packages/cli/src/dhad.ts draft <task-id>        every word in order, kind and root to fill
 Task: a poem part from the diwans, a group of verses of the Quran, or a narration: its "words" in order. Tag every word:
-  { "w": "<the word>", "kind": "verb" | "noun" | "function" | "name", "root": "<root>" }
-- function: particles, pronouns, demonstratives, relatives (فِي، مِنْ، الذي، هذا، إنّ…), from a fixed list.
+  { "w": "<the word>", "kind": "verb" | "noun" | "function" | "name" | "unclear", "root": "<root>" }
+- function: particles, pronouns, demonstratives, relatives, words of time and place that join (فِي، مِنْ، الذي، هذا، إنّ،
+  عندما، بينما، مع، سوى…), from a fixed list; also with a pronoun («معه»).
 - verb and noun need a root the dictionaries have (data/dictionaries/roots.txt), and the word must
   carry its letters. form and slot (as in the word engine) are optional and are checked if given.
 - name: proper names (no root asked).
+- unclear: a word the print has spoiled, with "why"; one word in twenty at most.
+- A word cut between the two halves of a line is tagged on both pieces, each with "part": true.
 Another owner tags the same text without seeing yours; the site shows how far you agree.
 Check locally: dhad check <file>.
 
@@ -693,7 +713,7 @@ says which, and its brief says exactly what to send:
 - terms: the book's names, each in one Arabic form, with its title and author, before anyone translates it.
     { "task": "…", "title_ar": "…", "author_ar": "…", "chapters": ["…"], "terms": [
         { "src": "Holmes", "ar": "هولمز" }, { "src": "Englishman", "ar": "إنجليزي", "forms": ["الإنجليز"] },
-        { "src": "But", "skip": "a common word at the head of a sentence" } ] }
+        { "src": "But", "skip": true } ] }     ("skip" for a common word at the head of a sentence)
 - translate: one passage of about 500 words, by its meaning, paragraph for paragraph. Its brief says how; follow it.
     { "task": "…", "hard": [{ "src": "<an idiom, a joke, a play on words, copied>", "means": "<what it means here, in Arabic>",
         "ar": "<how your translation says it, copied>" }], "ar": ["<paragraph 1>", "<paragraph 2>"],

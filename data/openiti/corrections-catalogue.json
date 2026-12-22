@@ -1037,6 +1037,7 @@
   "1156IbnMuhammadAbuSacidKhadimi": "أبو سعيد الخادمي"
  },
  "works": {
+  "0543IbnHusaynBaquliIsbahani.IcrabQuran": {"title":"إعراب القرآن المنسوب إلى الزجاج","author":"الباقولي","died":543,"why":"The file is al-Baquli's book in ninety chapters (its headings say so: «الحادي والثمانون: ما جاء في التنزيل وظاهره يخالف ما في كتاب سيبويه»), printed under al-Zajjaj's name; the source library named it «مؤلفات السعدي»."},
   "0739CalaDinIbnBalban.Ihsan": {"author":"ابن حبان","died":354,"why":"Ibn Balban only put Ibn Hibban's Sahih in order; readers look for it under Ibn Hibban."},
   "0749IbnDimyati.Mustafad": {"title":"المستفاد من ذيل تاريخ بغداد","why":"The text opens with its own title; it was filed as the Khatib's Tarikh Baghdad, with which it was printed."},
   "0775IbnAbiWafa.JawahirMudiya": {"author":"عبد القادر القرشي","why":"«ابن أبي الوفاء» is a part of his lineage.","title":"الجواهر المضية في طبقات الحنفية"},

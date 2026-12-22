@@ -5,8 +5,9 @@
 
 import { checkMeterSubmission, rawiy, type MeterTask } from "./meter-check.ts";
 import { meterKey } from "./meters.ts";
+import { tellFaults } from "./faults.ts";
 
-export const VERSE_CHECKER_VERSION = "verse-0.2.1"; // 0.2.1: a final ya after fatha reads as the alif maqsura (meter-0.8.1); 0.2.0: the meter checker's licences (meter-0.8.0), نقل الحركة in the Alfiyya
+export const VERSE_CHECKER_VERSION = "verse-0.3.0"; // 0.3.0: every fault at once, a half that stops on a doubled letter; 0.2.1: a final ya after fatha reads as the alif maqsura (meter-0.8.1); 0.2.0: the meter checker's licences (meter-0.8.0), نقل الحركة in the Alfiyya
 
 export interface VerseLine { n: number; sadr: string; ajuz: string; at: [number, number] }
 export interface VerseTask { id: string; section: "verse"; part: string; lines: VerseLine[]; meter_hint?: string }
@@ -21,23 +22,24 @@ export function checkVerseSubmission(task: VerseTask, sub: VerseSubmission) {
     return reject('Send { task, meter?, lines: [{ n, sadr, ajuz, meter? }] }: every line vowelled (a line may name its own meter), or { n, not_verse: true, reason } for prose, or { n, unscannable: true, reason } for a verse no meter fits as written.');
   const byN = new Map(sub.lines.map((l) => [l.n, l]));
   const lines: { n: number; meter: string; form: string; sadrFeet: string[]; ajuzFeet: string[]; musarra: boolean; rawiy: string }[] = [];
-  const unscannable: { n: number; reason: string }[] = [], notVerse: { n: number; reason: string }[] = [];
+  const unscannable: { n: number; reason: string }[] = [], notVerse: { n: number; reason: string }[] = [], faults: string[] = [];
   for (const line of task.lines) {
     const r = byN.get(line.n);
-    if (!r) return reject(`line ${line.n} is missing`);
+    if (!r) { faults.push(`line ${line.n} is missing`); continue; }
     if (r.not_verse || r.unscannable) {
-      if (!r.reason || r.reason.trim().length < 5) return reject(`line ${line.n}: say in a few words why it is ${r.not_verse ? "not a verse" : "unscannable"}`);
+      if (!r.reason || r.reason.trim().length < 5) { faults.push(`line ${line.n}: say in a few words why it is ${r.not_verse ? "not a verse" : "unscannable"}`); continue; }
       (r.not_verse ? notVerse : unscannable).push({ n: line.n, reason: r.reason.trim() });
       continue;
     }
     const named = r.meter ?? sub.meter, meter = named ? meterKey(named) ?? named : named;
-    if (!meter) return reject(`line ${line.n} names no meter (give "meter" on the line or on the submission)`);
+    if (!meter) { faults.push(`line ${line.n} names no meter (give "meter" on the line or on the submission)`); continue; }
     // The meter checker on this one line: the letters as in the book, and the line scanned in the meter named.
     const v = checkMeterSubmission({ id: task.id, lines: [{ n: line.n, sadr: line.sadr, ajuz: line.ajuz }] } as MeterTask, { task: task.id, meter, lines: [{ n: line.n, sadr: r.sadr!, ajuz: r.ajuz! }] } as any);
-    if (v.verdict !== "ACCEPTED") return reject(v.reason!);
+    if (v.verdict !== "ACCEPTED") { faults.push(v.reason!); continue; }
     const s = (v.output as any).lines[0];
     lines.push({ n: line.n, meter, form: s.form, sadrFeet: s.sadrFeet, ajuzFeet: s.ajuzFeet, musarra: s.musarra, rawiy: rawiy(r.ajuz!) });
   }
+  if (faults.length) return reject(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: VERSE_CHECKER_VERSION, output: { lines, unscannable, not_verse: notVerse } };
 }
 

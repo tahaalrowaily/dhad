@@ -116,6 +116,9 @@
 "right": {
 "name": "يوهان فولفغانغ فون غوته",
 "died_ce": 1832,
+"translator": {
+"unknown": true
+},
 "source": {
 "url": "https://viaf.org/viaf/24602065",
 "quote": "Johann Wolfgang von Goethe, 1749-1832"
@@ -128,6 +131,9 @@
 "other": {
 "name": "يوهان فولفغانغ فون غوته",
 "died_ce": 1833,
+"translator": {
+"unknown": true
+},
 "source": {
 "url": "https://viaf.org/viaf/24602065",
 "quote": "Johann Wolfgang von Goethe, 1749-1833"

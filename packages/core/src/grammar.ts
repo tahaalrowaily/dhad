@@ -5,9 +5,10 @@
 // the case of the word it describes, a particle must be one the book lists for its work.
 // Sources: data/grammar/README.md. Like the meter table, these rules wait for a grammarian's review.
 
+import { tellFaults } from "./faults.ts";
 import { stripMarks, matchKey } from "./normalize.ts";
 
-export const IRAB_CHECKER_VERSION = "irab-0.6.0";
+export const IRAB_CHECKER_VERSION = "irab-0.7.0";
 
 export type Case = "رفع" | "نصب" | "خفض" | "جزم" | "مبني" | "لا محل";
 export type Sign = "ضمة" | "فتحة" | "كسرة" | "سكون" | "واو" | "ألف" | "ياء" | "نون" | "حذف النون" | "حذف" | "مقدرة" | "مبني";
@@ -84,6 +85,8 @@ export const ROLES: Record<string, Role> = {
   "حرف توكيد": P("معاني الحروف: التوكيد"),
   "حرف استدراك": P("معاني الحروف: الاستدراك"),
   "حرف جواب": P("معاني الحروف: الجواب"),
+  "حرف رابط": P("معاني الحروف: الرابطة لجواب الشرط"),
+  "حرف مفاجأة": P("معاني الحروف: المفاجأة"),
   "حرف ردع": P("معاني الحروف: الردع"),
   "حرف تنبيه": P("معاني الحروف: التنبيه"),
   "حرف مصدري": P("الألفية: الموصول (الحروف المصدرية)"),
@@ -136,8 +139,10 @@ export const PARTICLES: Record<string, string[]> = {
   "حرف توكيد": L("ل ن"),                                                             // لام الابتداء والقسم، نون التوكيد
   "حرف استدراك": L("لكن"),
   "حرف جواب": L("نعم بلى اجل اي جير اذن"),
+  "حرف رابط": L("ف اذا ل"),                                                          // الفاء الرابطة لجواب الشرط: «إِنْ تَزُرْنَا فَأَهْلًا»
+  "حرف مفاجأة": L("اذا اذ"),                                                          // «خَرَجْتُ فَإِذَا الْأَسَدُ»
   "حرف ردع": L("كلا"),
-  "حرف تنبيه": L("ها الا اما"),
+  "حرف تنبيه": L("ها الا اما يا"),                                                    // «يَا لَيْتَ»: يا with no one called
   "حرف مصدري": L("ان ما كي لو"),
   "حرف شرط": L("لو لولا لوما اما"),
   "حرف تفصيل": L("اما"),
@@ -217,7 +222,8 @@ export function showsSign(t: string, sign: Sign, last: boolean, next?: string): 
   const e = ending(t), L = e.letters;
   switch (sign) {
     case "ضمة": return DAMMA.test(e.marks);
-    case "فتحة": return FATHA.test(e.marks) || (/[اى]$/.test(L) && /ً/.test(t));
+    // The alif the rhyme lengthens a fatha into («رَسِيسَا», «نَوْفَلَا») is no part of the word: the fatha shows before it.
+    case "فتحة": return FATHA.test(e.marks) || (/[اى]$/.test(L) && /ً/.test(t)) || (last && /\u064E\u0651?ا$/.test(t.normalize("NFC")));
     case "كسرة": return KASRA.test(e.marks);
     case "سكون": {
       if (SUKUN.test(e.marks) || (last && e.marks === "")) return true;
@@ -298,100 +304,107 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
   if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
   if (!Array.isArray(sub.lines)) return reject("Send { task, lines: [{ n, sadr: [...], ajuz: [...] }] }.");
   const byN = new Map(sub.lines.map((l) => [l.n, l]));
-  const toks: Tok[] = [];
+  const toks: Tok[] = [], faults: string[] = [];
   for (const line of task.lines) {
     const got = byN.get(line.n);
-    if (!got) return reject(`line ${line.n} is missing`);
+    if (!got) { faults.push(`line ${line.n} is missing`); continue; }
     for (const half of ["sadr", "ajuz"] as const) {
       // A token with no letter (a pause sign of the Quran's text, «ۛ») is not a word to parse.
       const words = line[half].split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)), parsed = got[half];
-      if (!Array.isArray(parsed) || parsed.length !== words.length) return reject(`line ${line.n} ${half}: give one entry for each of its ${words.length} words`);
-      parsed.forEach((w, i) => {
+      if (!words.length && parsed == null) continue; // a verse of the Quran has no second half
+      if (!Array.isArray(parsed) || parsed.length !== words.length) { faults.push(`line ${line.n} ${half}: give one entry for each of its ${words.length} words`); continue; }
+      parsed.forEach((w, i) => { try {
         if (String(w?.w).normalize("NFC") !== words[i].normalize("NFC")) throw new Error(`line ${line.n} ${half} word ${i + 1}: «${w?.w}» is not «${words[i]}» as vowelled (copy the word with its vowels)`);
         const parts: IrabToken[] = w.parts?.length ? w.parts : [{ t: w.w, role: w.role!, case: w.case, sign: w.sign, place: w.place, of: w.of, root: w.root }];
         if (parts.map((p) => p.t).join("").normalize("NFC") !== w.w.normalize("NFC")) throw new Error(`line ${line.n} ${half} word ${i + 1}: its parts do not spell «${w.w}»`);
         const cut = opts.strict ? badCut(parts) : null;
         if (cut) throw new Error(`line ${line.n} ${half} word ${i + 1}, «${w.w}»: ${cut}`);
         parts.forEach((p, j) => toks.push({ ...p, line: line.n, half, idx: toks.length, last: i === words.length - 1 && j === parts.length - 1, inWord: j < parts.length - 1 }));
-      });
+      } catch (e) { faults.push((e as Error).message); } });
     }
   }
+  if (faults.length) return reject(tellFaults(faults));
   // "of" counts tokens from the start of the poem (0-based), in reading order.
   for (const k of toks) {
     const at = `line ${k.line} ${k.half}, «${k.t}»`;
     const r = ROLES[k.role];
-    if (!r) return reject(`${at}: unknown role «${k.role}» (one of: ${Object.keys(ROLES).join("، ")})`);
+    if (!r) { faults.push(`${at}: unknown role «${k.role}» (one of: ${Object.keys(ROLES).join("، ")})`); continue; }
     const c = k.case ?? (r.kind === "particle" ? "لا محل" : undefined);
     // Any noun may be built (a pronoun, a demonstrative, a relative): then its place is checked instead.
-    if (!c || !(r.cases.includes(c) || (r.kind === "noun" && c === "مبني"))) return reject(`${at}: a ${k.role} is ${r.cases.join(" or ")}, not ${c ?? "unstated"} (${r.chapter})`);
+    if (!c || !(r.cases.includes(c) || (r.kind === "noun" && c === "مبني"))) { faults.push(`${at}: a ${k.role} is ${r.cases.join(" or ")}, not ${c ?? "unstated"} (${r.chapter})`); continue; }
     if (r.kind === "particle") {
       const list = PARTICLES[k.role];
-      if (list && !asListed(list, k.t) && !mergedParticle(k, toks) && !joined(k)) return reject(`${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`);
+      if (list && !asListed(list, k.t) && !mergedParticle(k, toks) && !joined(k)) { faults.push(k.role === "حرف شرط" && /^[أإئ]?[أإائ]?[نن]$/.test(matchKey(k.t)) ? `${at}: «${k.t}» of a condition gives its verbs جزم: its role here is «حرف جزم»` : `${at}: «${k.t}» is not one of the book's ${k.role} (${r.chapter})`); continue; }
       if (opts.strict && k.role === "حرف") {
         const named = Object.keys(PARTICLES).filter((n) => PARTICLES[n].includes(matchKey(k.t)) || mergedParticle({ ...k, role: n }, toks));
-        if (named.length) return reject(`${at}: name what the particle does here instead of the bare «حرف»: one of ${named.join("، ")}`);
+        if (named.length) { faults.push(`${at}: name what the particle does here instead of the bare «حرف»: one of ${named.join("، ")}`); continue; }
       }
       continue;
     }
     if (c === "مبني") {
-      if (r.kind === "noun" && !k.place) return reject(`${at}: a built word needs its place ("place": رفع, نصب or خفض)`);
-      if (k.place && r.kind === "noun" && !r.cases.includes(k.place) && !r.follows && !(k.role === "منادى" || k.role === "اسم لا")) return reject(`${at}: a ${k.role} stands in ${r.cases.join(" or ")}, not ${k.place}`);
+      if (r.kind === "noun" && !k.place) { faults.push(`${at}: a built word needs its place ("place": رفع, نصب or خفض)`); continue; }
+      if (k.place && r.kind === "noun" && !r.cases.includes(k.place) && !r.follows && !(k.role === "منادى" || k.role === "اسم لا")) { faults.push(`${at}: a ${k.role} stands in ${r.cases.join(" or ")}, not ${k.place}`); continue; }
     } else {
-      if (c === "جزم" && r.kind === "noun") return reject(`${at}: a noun is never مجزوم (باب الإعراب)`);
-      if (c !== "لا محل" && (!k.sign || !SIGNS[c as "رفع"].includes(k.sign))) return reject(`${at}: ${c} shows one of ${SIGNS[c as "رفع"].join("، ")}, not ${k.sign ?? "nothing"} (باب معرفة علامات الإعراب)`);
+      if (c === "جزم" && r.kind === "noun") { faults.push(`${at}: a noun is never مجزوم (باب الإعراب)`); continue; }
+      if (c !== "لا محل" && (!k.sign || !SIGNS[c as "رفع"].includes(k.sign))) { faults.push(`${at}: ${c} shows one of ${SIGNS[c as "رفع"].join("، ")}, not ${k.sign ?? "nothing"} (باب معرفة علامات الإعراب)`); continue; }
       const after = toks[k.idx + 1], next = !k.inWord && after && after.line === k.line && after.half === k.half ? after.t : undefined;
       const shown = !k.sign || showsSign(k.t, k.sign, k.last, next)
         || (k.sign === "مقدرة" && (hiddenOnDropped(k, c, toks) || (afterExtra(k, toks) && c !== "خفض" && (showsSign(k.t, "كسرة", k.last) || showsSign(k.t, "ياء", k.last) || showsSign(k.t, "فتحة", k.last)))))
+        // Before the ya of the speaker («غَنَمِ» + «ي») the kasra is the ya's: the case is مقدرة.
+        || (k.sign === "مقدرة" && k.inWord && /^ي/.test(stripMarks(toks[k.idx + 1]?.t ?? "")) && showsSign(k.t, "كسرة", false))
+        // «تَكُ» for «تَكُنْ»: جزم by the sukun of the nun that was dropped.
+        || (c === "جزم" && k.sign === "سكون" && /^[تيأن]\u064Eكُ$/.test(k.t.normalize("NFC")))
         // واو الجماعة before a pronoun is written without its alif: «يَتَمَنَّوْهُ».
         || (k.sign === "حذف النون" && k.inWord && /و$/.test(ending(k.t).letters));
-      if (!shown && afterExtra(k, toks)) return reject(`${at}: after an extra preposition (حرف جر زائد) the word shows a kasra, so its sign is مقدرة, not ${k.sign}`);
+      if (!shown && afterExtra(k, toks)) { faults.push(`${at}: after an extra preposition (حرف جر زائد) the word shows a kasra, so its sign is مقدرة, not ${k.sign}`); continue; }
       const extra = toks[k.idx - 1]?.role === "حرف جر" && PARTICLES["حرف جر زائد"].includes(matchKey(toks[k.idx - 1].t)) && c !== "خفض" ? " (if the preposition before it is extra, as in «كَفَىٰ بِاللَّهِ», give the preposition the role حرف جر زائد and this word the sign مقدرة)" : "";
-      if (!shown) return reject(`${at}: its ending does not show a ${k.sign}; the proven vowelling is «${k.t}»${extra}`);
-      if (c === "نصب" && k.sign === "كسرة" && !/[اآ]ت$/.test(ending(k.t).letters)) return reject(`${at}: نصب by كسرة is only for a sound feminine plural (…ات)`);
-      if (c === "خفض" && k.sign === "فتحة" && (/^(ال|ٱل)/.test(stripMarks(k.t)) || /[ًٌٍ]/.test(k.t))) return reject(`${at}: خفض by فتحة is only for a diptote, without ال or tanween`);
+      if (!shown) { faults.push(`${at}: its ending does not show a ${k.sign}; the proven vowelling is «${k.t}»${extra}`); continue; }
+      if (c === "نصب" && k.sign === "كسرة" && !/[اآ]ت$/.test(ending(k.t).letters)) { faults.push(`${at}: نصب by كسرة is only for a sound feminine plural (…ات)`); continue; }
+      if (c === "خفض" && k.sign === "فتحة" && (/^(ال|ٱل)/.test(stripMarks(k.t)) || /[ًٌٍ]/.test(k.t))) { faults.push(`${at}: خفض by فتحة is only for a diptote, without ال or tanween`); continue; }
     }
     // The word it depends on may be in the verse before the task («وَاخْتِلَافِ» after «خَلْقِكُمْ»): "of": "before",
     // only in the task's first line. Its case cannot be compared then.
     const before = k.of === "before";
     // A verb of a later line may carry on a chain begun there, when no particle in the task could be the one meant: «حَتَّىٰ تَفْجُرَ … أَوْ تَكُونَ … أَوْ يَكُونَ … أَوْ تَرْقَىٰ».
     const chain = r.kind === "verb" && (c === "نصب" || c === "جزم") && toks[k.idx - 1]?.role === "حرف عطف" && !toks.some((x) => x.idx < k.idx && x.role === `حرف ${c}`);
-    if (before && k.line !== toks[0].line && !chain) return reject(`${at}: "of": "before" is only for a word in the first line whose word is in the verse before the task, or a منصوب or مجزوم verb joined by a حرف عطف to one there`);
+    if (before && k.line !== toks[0].line && !chain) { faults.push(`${at}: "of": "before" is only for a word in the first line whose word is in the verse before the task, or a منصوب or مجزوم verb joined by a حرف عطف to one there`); continue; }
     const head = typeof k.of === "number" ? toks[k.of] : undefined;
-    if (typeof k.of === "number" && (!head || k.of === k.idx)) return reject(`${at}: "of" points to no other word`);
-    if (k.of !== undefined && !before && typeof k.of !== "number") return reject(`${at}: "of" is a word's index, or "before"`);
+    if (typeof k.of === "number" && (!head || k.of === k.idx)) { faults.push(`${at}: "of" points to no other word`); continue; }
+    if (k.of !== undefined && !before && typeof k.of !== "number") { faults.push(`${at}: "of" is a word's index, or "before"`); continue; }
     // A call may leave its particle out («رَبَّنَا»), but one that is written is named.
     const called = k.role === "منادى" && k.of === undefined && toks[k.idx - 1]?.role !== "حرف نداء";
-    if (r.of && !head && !called && !before) return reject(`${at}: a ${k.role} needs "of": the word it depends on (${r.of.join(" / ")})`);
-    if (r.of && head && !r.of.includes(head.role) && !actsAsVerb(head, k.role, k, toks)) return reject(`${at}: a ${k.role} depends on a ${r.of.join(" / ")}, not a ${head.role}`);
+    if (r.of && !head && !called && !before) { faults.push(`${at}: a ${k.role} needs "of": the word it depends on (${r.of.join(" / ")})`); continue; }
+    if (r.of && head && !r.of.includes(head.role) && !actsAsVerb(head, k.role, k, toks)) { faults.push(`${at}: a ${k.role} depends on a ${r.of.join(" / ")}, not a ${head.role}${head.role === "فعل مقاربة" ? "; the noun of كاد وأخواتها is «اسم كاد»" : ""}`); continue; }
     if (r.follows && !before) {
-      if (!head) return reject(`${at}: a ${k.role} needs "of": the word it follows`);
+      if (!head) { faults.push(`${at}: a ${k.role} needs "of": the word it follows`); continue; }
       const hc = head.case === "مبني" ? head.place : head.case, mine = c === "مبني" ? k.place : c;
       // What follows a منادى built on a damma may take its wording (رفع) or its place (نصب): «يَا أَيُّهَا النَّبِيُّ».
       const byWording = head.role === "منادى" && head.case === "مبني" && mine === "رفع";
-      if (hc && mine && hc !== mine && !byWording) return reject(`${at}: a ${k.role} takes the case of «${head.t}» (${hc}), not ${mine}`);
+      if (hc && mine && hc !== mine && !byWording && !(head.role === "اسم لا" && mine === "رفع")) { faults.push(`${at}: a ${k.role} takes the case of «${head.t}» (${hc}), not ${mine}`); continue; }
     }
-    if (k.role === "اسم مجرور" && head && head.idx > k.idx) return reject(`${at}: the preposition comes before its noun`);
-    if (k.role === "مضاف إليه" && !before && (!head || ROLES[head.role]?.kind !== "noun" || head.idx >= k.idx)) return reject(`${at}: a مضاف إليه needs "of": the noun before it that it completes`);
+    if (k.role === "اسم مجرور" && head && head.idx > k.idx) { faults.push(`${at}: the preposition comes before its noun`); continue; }
+    if (k.role === "مضاف إليه" && !before && (!head || ROLES[head.role]?.kind !== "noun" || head.idx >= k.idx)) { faults.push(`${at}: a مضاف إليه needs "of": the noun before it that it completes`); continue; }
     if (k.role === "فعل مضارع" || k.role === "فعل ناقص") {
       const prev = toks[k.idx - 1];
-      if (c === "نصب" && !before && !(head && head.role === "حرف نصب")) return reject(`${at}: a منصوب present verb needs "of": its particle (حرف نصب)`);
+      if (c === "نصب" && !before && !(head && head.role === "حرف نصب")) { faults.push(`${at}: a منصوب present verb needs "of": its particle (حرف نصب)`); continue; }
       // مجزوم after a جازم, or in answer to a command (جواب الطلب: «قفا نبكِ»).
-      if (c === "جزم" && !before && !(head && (head.role === "حرف جزم" || head.role === "فعل أمر" || jazimNoun(head)))) return reject(`${at}: a مجزوم present verb needs "of": its particle (حرف جزم), a conditional noun («مَن»، «مَا»، «مَتَى»…), or the command it answers (فعل أمر)`);
-      if (c === "رفع" && prev && (prev.role === "حرف نصب" || prev.role === "حرف جزم") && k.of === undefined) return reject(`${at}: it follows a ${prev.role}, so it is not مرفوع`);
+      if (c === "جزم" && !before && !(head && (head.role === "حرف جزم" || head.role === "فعل أمر" || jazimNoun(head)))) { faults.push(`${at}: a مجزوم present verb needs "of": its particle (حرف جزم), a conditional noun («مَن»، «مَا»، «مَتَى»…), or the command it answers (فعل أمر)`); continue; }
+      if (c === "رفع" && prev && (prev.role === "حرف نصب" || prev.role === "حرف جزم") && k.of === undefined) { faults.push(`${at}: it follows a ${prev.role}, so it is not مرفوع`); continue; }
     }
-    if (k.role === "فعل ناقص" && !KANA_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of كان وأخواتها: ${KANA_ROOTS.join("، ")}`);
-    if (k.role === "فعل مقاربة" && !KADA_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of كاد وأخواتها: ${KADA_ROOTS.join("، ")} (الألفية: أفعال المقاربة)`);
-    if (k.role === "فعل مدح أو ذم" && !MADH_ROOTS.includes(matchKey(k.root ?? ""))) return reject(`${at}: give its root ("root"), one of نعم وبئس وأخواتهما: ${MADH_ROOTS.join("، ")}`);
-    if (k.role === "فعل مقاربة" && c === "نصب" && !before && !(head && head.role === "حرف نصب")) return reject(`${at}: a منصوب present verb needs "of": its particle (حرف نصب)`);
-    if (k.role === "فعل مقاربة" && c === "جزم" && !before && !(head && head.role === "حرف جزم")) return reject(`${at}: a مجزوم present verb needs "of": its particle (حرف جزم)`);
+    if (k.role === "فعل ناقص" && !KANA_ROOTS.includes(matchKey(k.root ?? ""))) { faults.push(KADA_ROOTS.includes(matchKey(k.root ?? "")) ? `${at}: كاد وأخواتها have a role of their own, «فعل مقاربة»` : `${at}: give its root ("root"), one of كان وأخواتها: ${KANA_ROOTS.join("، ")}`); continue; }
+    if (k.role === "فعل مقاربة" && !KADA_ROOTS.includes(matchKey(k.root ?? ""))) { faults.push(`${at}: give its root ("root"), one of كاد وأخواتها: ${KADA_ROOTS.join("، ")} (الألفية: أفعال المقاربة)`); continue; }
+    if (k.role === "فعل مدح أو ذم" && !MADH_ROOTS.includes(matchKey(k.root ?? ""))) { faults.push(`${at}: give its root ("root"), one of نعم وبئس وأخواتهما: ${MADH_ROOTS.join("، ")}`); continue; }
+    if (k.role === "فعل مقاربة" && c === "نصب" && !before && !(head && head.role === "حرف نصب")) { faults.push(`${at}: a منصوب present verb needs "of": its particle (حرف نصب)`); continue; }
+    if (k.role === "فعل مقاربة" && c === "جزم" && !before && !(head && head.role === "حرف جزم")) { faults.push(`${at}: a مجزوم present verb needs "of": its particle (حرف جزم)`); continue; }
   }
   // A noun right after a preposition is مخفوض.
   for (const k of toks) {
     if (k.role !== "حرف جر" || ownPronoun(k)) continue;
     const next = toks[k.idx + 1];
     if (next && ROLES[next.role]?.kind === "noun" && next.role !== "اسم مجرور" && (next.case === "مبني" ? next.place : next.case) !== "خفض")
-      return reject(`line ${next.line} ${next.half}, «${next.t}»: it follows the preposition «${k.t}», so it is مخفوض (اسم مجرور)`);
+      { faults.push(`line ${next.line} ${next.half}, «${next.t}»: it follows the preposition «${k.t}», so it is مخفوض (اسم مجرور)`); continue; }
   }
+  if (faults.length) return reject(tellFaults(faults));
   return { verdict: "ACCEPTED" as const, checker: IRAB_CHECKER_VERSION, output: { tokens: toks.length, roles: toks.map((k) => `${k.line}:${k.half}:${k.idx}:${k.role}:${k.case ?? ""}:${k.place ?? ""}`) } };
 }
 

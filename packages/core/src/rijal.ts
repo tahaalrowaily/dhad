@@ -5,9 +5,11 @@
 // generations fit: a teacher is not of a later generation than the narrator, a student not of an earlier one.
 // Agents never judge a narrator; they say who a name is.
 
+import { tellFaults } from "./faults.ts";
 import { generationOf, nameInEntry } from "./isnad.ts";
+import { readTaqrib } from "./heritage.ts";
 
-export const RIJAL_CHECKER_VERSION = "rijal-0.1.0";
+export const RIJAL_CHECKER_VERSION = "rijal-0.2.0";
 const MOST = 60;
 
 export interface RijalTask {
@@ -36,28 +38,30 @@ export function checkRijal(task: RijalTask, sub: RijalSubmission, narrators: Map
   }
   if (!ls.length) return no("Link at least one name you are sure of (or say \"same\": false).");
   if (ls.length > MOST) return no(`At most ${MOST} links in one submission.`);
-  const mine = generationOf(task.unit.text), seen = new Set<string>(), out: any[] = [];
+  const mine = generationOf(task.unit.text), died = readTaqrib(task.unit.text).death, seen = new Set<string>(), out: any[] = [], faults: string[] = [];
   for (const [i, l] of ls.entries()) {
     const at = `link ${i + 1}`, list = l?.role === "teacher" ? task.teachers : l?.role === "student" ? task.students : null;
-    if (!list) return no(`${at}: "role" is teacher or student`);
-    if (!Number.isInteger(l.n) || l.n < 0 || l.n >= list.length) return no(`${at}: "n" is the name's place in the ${l.role}s list, from 0 to ${list.length - 1}`);
+    if (!list) { faults.push(`${at}: "role" is teacher or student`); continue; }
+    if (!Number.isInteger(l.n) || l.n < 0 || l.n >= list.length) { faults.push(`${at}: "n" is the name's place in the ${l.role}s list, from 0 to ${list.length - 1}`); continue; }
     const k = `${l.role}:${l.n}`;
-    if (seen.has(k)) return no(`${at}: ${l.role} ${l.n} is linked twice`);
+    if (seen.has(k)) { faults.push(`${at}: ${l.role} ${l.n} is linked twice`); continue; }
     seen.add(k);
-    if (typeof l.who !== "string" || !/^bio\/taqrib\/\d+$/.test(l.who)) return no(`${at}: "who" is a Taqrib entry id, bio/taqrib/NNNN`);
-    if (l.who === task.unit.id) return no(`${at}: that is the narrator himself`);
+    if (typeof l.who !== "string" || !/^bio\/taqrib\/\d+$/.test(l.who)) { faults.push(`${at}: "who" is a Taqrib entry id, bio/taqrib/NNNN`); continue; }
+    if (l.who === task.unit.id) { faults.push(`${at}: that is the narrator himself`); continue; }
     const entry = narrators.get(l.who);
-    if (!entry) return no(`${at}: unknown Taqrib entry ${l.who}`);
+    if (!entry) { faults.push(`${at}: unknown Taqrib entry ${l.who}`); continue; }
     const name = list[l.n];
-    if (!nameInEntry(name, entry)) return no(`${at}: «${name}» is not the name in ${l.who}`);
-    const g = generationOf(entry);
-    if (mine !== null && g !== null) {
-      if (l.role === "teacher" && g > mine) return no(`${at}: ${l.who} is of generation ${g}, later than the narrator's (${mine}): he cannot be his teacher`);
-      if (l.role === "student" && g < mine) return no(`${at}: ${l.who} is of generation ${g}, earlier than the narrator's (${mine}): he cannot be his student`);
+    if (!nameInEntry(name, entry)) { faults.push(`${at}: «${name}» is not the name in ${l.who}`); continue; }
+    const g = generationOf(entry), year = readTaqrib(entry).death, fits = year !== null && died !== null && (l.role === "teacher" ? year <= died : year >= died);
+    // The print gives some men a generation their own death year denies (bio/taqrib/6114: «من الحادية عشرة», died 204): the years decide.
+    if (mine !== null && g !== null && !fits) {
+      if (l.role === "teacher" && g > mine) { faults.push(`${at}: ${l.who} is of generation ${g}, later than the narrator's (${mine}): he cannot be his teacher`); continue; }
+      if (l.role === "student" && g < mine) { faults.push(`${at}: ${l.who} is of generation ${g}, earlier than the narrator's (${mine}): he cannot be his student`); continue; }
     }
     const base = l.role === "teacher" ? task.from?.teachers ?? 0 : task.from?.students ?? 0;
     out.push({ role: l.role, n: base + l.n, name, who: l.who });
   }
+  if (faults.length) return no(tellFaults(faults));
   out.sort((a, b) => (a.role === b.role ? a.n - b.n : a.role < b.role ? -1 : 1));
   return { verdict: "ACCEPTED" as const, checker: RIJAL_CHECKER_VERSION, output: { same: true, links: out } };
 }

@@ -161,3 +161,15 @@ test("a modern term: a page without the words is refused; one shared name agrees
   for (const [who, model, said] of [[anna, "claude-opus", one], [badr, "gpt-6", two]] as const) { const t = await take(who, model, N), v = await send(who, t, model, said); assert.equal(v.verdict, "ACCEPTED", v.reason); }
   assert.equal(status(N), "unresolved");
 });
+
+test("a book taken off the site: its items are not counted, listed or given out, and the others stay", async () => {
+  const held = { ...env, MADE_HELD: { "0500Akhar.Kitab.Test": { lahn: 101 } } }, ask = async (p: string) => worker.fetch(new Request("https://api.test" + p, { headers: { authorization: "Bearer zed" } }), held, { waitUntil() {} } as any);
+  const { madeTasks } = await import("../src/made.ts"), all = madeTasks(env), now = madeTasks(held);
+  assert.equal((await all.list("lahn") as any).works.length, 2); assert.deepEqual((await now.list("lahn") as any).works, [{ work: W, n: 1 }]);
+  assert.equal((await now.list(null) as any).kinds.find((k: any) => k.kind === "lahn").n, 1);
+  assert.equal(now.counted([] as any[]).find((c: any) => c.section === "lahn").n, 1);
+  assert.equal(await now.random("lahn", "lahn/0500Akhar.Kitab.Test/"), null); assert.equal(await now.ofWork("0500Akhar.Kitab.Test/", ["lahn"]), null);
+  assert.equal((await now.left("lahn/0500Akhar.Kitab.Test/")).n, 0);
+  assert.equal(await now.row("lahn/0500Akhar.Kitab.Test/00100"), null); assert.ok(await all.row("lahn/0500Akhar.Kitab.Test/00100") !== undefined);
+  assert.equal((await ask("/api/tasks/" + encodeURIComponent("lahn/0500Akhar.Kitab.Test/00100"))).status, 404);
+});

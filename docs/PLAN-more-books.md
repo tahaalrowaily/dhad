@@ -274,8 +274,16 @@ the Middle East asks that its records not be gathered for AI tools, so it was le
 
 - Books added on the first day were cut without their chapters, and 4,500 French ones have faulty text. The corrected
   cut is ready in the program; putting it in place changes rows that are live.
-- Six volumes of Mark Twain's letters are on the site twice (pg-3193 to pg-3198 repeat the one-volume edition), and one Munich
-  manuscript of al-Mutanabbi went in a second time (bsb00118385; it is MS-BSB-CodArab1328).
+
+### Taken off the site on 2026-12-22, by the owner's decision
+
+Ten books: six volumes of Mark Twain's letters (pg-3193 to pg-3198, which repeat pg-3199), one manuscript of al-Mutanabbi
+that was in twice (bsb00118385 is MS-BSB-CodArab1328), two Shia works and one of a Sufi order (in two scans). Nothing was
+deleted: a book keeps its rows, and every list, count and pick passes over them.
+
+- translated book: `shelf.kind = 'held'`
+- scanned book: `scan_items.id = 'held:' || id` with `rnd = NULL`, and a line in data/scans/held-out.json
+- typed book: `tasks.section = 'held'`, `out` in data/citation/titles-ar.json, and a line in data/made/held.json for its tasks kept in files
 
 ### Kept out on 2026-12-20, by the owner's decision
 

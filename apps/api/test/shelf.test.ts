@@ -158,3 +158,13 @@ test("a book begun again opens its passages again, to the same hand too", async 
   assert.equal(v.verdict, "ACCEPTED", v.reason);
   const m = await anna("/api/desk/next?section=mend&prefix=mend/pg-1"); assert.equal(m.task.rewrite, true); assert.match(m.brief, /write it again from its meaning/);
 });
+
+test("a book taken off the site: not read, listed, found, counted or given out, by name either", async () => {
+  addBook("pg-9"); db.prepare("INSERT INTO shelf_words VALUES ('twice', 'pg-9')").run(); db.exec("UPDATE shelf SET find = 'twice' WHERE id = 'pg-9'");
+  const { shelfList, shelfCounts, shelfNext } = await import("../src/shelf.ts"), ids = async (q: string) => (await shelfList(env, new URL("https://x/?q=" + q)) as any).books.map((b: any) => b.id), n = async () => (await shelfCounts(env)).find((c) => c.section === "terms")?.n ?? 0;
+  assert.deepEqual(await ids("twice"), ["pg-9"]); assert.equal((await anna("/api/shelf/pg-9")).id, "pg-9"); const open = await n();
+  db.exec("UPDATE shelf SET kind = 'held' WHERE id = 'pg-9'");
+  assert.deepEqual(await ids("twice"), []); assert.ok(!(await ids("")).includes("pg-9")); assert.equal(await n(), open - 1);
+  assert.equal((await anna("/api/shelf/pg-9")).status, 404);
+  assert.equal(await shelfNext(env, "terms", "terms/pg-9", "zed", [], ""), null); assert.equal(await shelfNext(env, "translate", "translate/pg-9/", "zed", [], ""), null);
+});

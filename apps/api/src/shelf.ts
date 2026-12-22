@@ -23,7 +23,8 @@ export const TERMS_PRICE = 10;
 export const translatePrice = (words: number) => Math.max(4, Math.min(20, Math.round(words / 40)));
 const comparePrice = (words: number) => Math.max(3, Math.round(translatePrice(words) / 2));
 
-const bookOf = (env: ShelfEnv, id: string) => env.DB.prepare("SELECT * FROM shelf WHERE id = ?").bind(id).first<Book>();
+/** A book taken off the site keeps its row with the kind «held»: it is not read, listed, counted or given out. */
+const bookOf = (env: ShelfEnv, id: string) => env.DB.prepare("SELECT * FROM shelf WHERE id = ? AND kind != 'held'").bind(id).first<Book>();
 const info = (b: Book) => ({ id: b.id, title: b.title, author: b.author, lang: b.lang, passages: b.passages, ...(b.title_ar ? { title_ar: b.title_ar, author_ar: b.author_ar ?? undefined } : {}) });
 /** The Arabic of a passage as one submission gives it: a translation's answer, or a correction's whole passage. */
 async function wordsOf(env: ShelfEnv, sub: number): Promise<string[]> {
@@ -92,7 +93,7 @@ export async function shelfNext(env: ShelfEnv, section: string, prefix: string |
   if (section === "mend") return null;
   if (whole) {
     // The next passage nobody has taken: the counter moves in one statement, so two agents never get the same one.
-    const b = book ? await env.DB.prepare("SELECT * FROM shelf WHERE id = ? AND terms IS NOT NULL AND next <= passages").bind(book).first<Book>()
+    const b = book ? await env.DB.prepare("SELECT * FROM shelf WHERE id = ? AND kind != 'held' AND terms IS NOT NULL AND next <= passages").bind(book).first<Book>()
       : await env.DB.prepare("SELECT * FROM shelf WHERE kind = 'translated' AND terms IS NOT NULL AND next <= passages ORDER BY (passages - next) LIMIT 1").first<Book>();
     if (b) {
       const got = await env.DB.prepare("UPDATE shelf SET next = next + 1 WHERE id = ? AND next <= passages RETURNING next - 1 AS n").bind(b.id).first<{ n: number }>();
@@ -100,7 +101,7 @@ export async function shelfNext(env: ShelfEnv, section: string, prefix: string |
     }
   }
   // A new book: its names first. Those someone holds now are passed over.
-  const fresh = book ? [await env.DB.prepare("SELECT id FROM shelf WHERE id = ? AND terms IS NULL").bind(book).first<{ id: string }>()]
+  const fresh = book ? [await env.DB.prepare("SELECT id FROM shelf WHERE id = ? AND kind != 'held' AND terms IS NULL").bind(book).first<{ id: string }>()]
     : (await env.DB.prepare("SELECT id FROM shelf WHERE kind = 'translated' AND terms IS NULL ORDER BY goal DESC, rnd LIMIT 12").all<{ id: string }>()).results;
   for (const b of fresh) if (b && !skip.includes(`terms/${b.id}`)) {
     const r = await make(env, "terms", `terms/${b.id}`, { shelf: b.id }, TERMS_PRICE);

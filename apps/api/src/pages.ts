@@ -13,8 +13,9 @@ function make(task: string, n: number): PageRow {
   const { price, ...t } = scanTask(JSON.parse(task), n);
   return { id: t.id, section: "scan", payload: JSON.stringify(t), price, status: "open", created_at: null, untouched: true };
 }
+// A book taken off the site keeps its row under «held:<its id>» with no `rnd`: no address opens it and no pick reaches it.
 const bookOf = (env: PagesEnv, item: string): Promise<{ pages: number; task: string } | null> =>
-  env.DB.prepare("SELECT pages, task FROM scan_items WHERE id = ? AND task IS NOT NULL").bind(item).first();
+  env.DB.prepare("SELECT pages, task FROM scan_items WHERE id = ? AND id NOT LIKE 'held:%' AND task IS NOT NULL").bind(item).first();
 async function taken(env: PagesEnv, item: string): Promise<Set<number>> {
   const at = `scan/${item}/`;
   return new Set((await env.DB.prepare("SELECT id FROM tasks WHERE id >= ? AND id < ?").bind(at, past(at)).all()).results.map((r: { id: string }) => no(r.id)));
@@ -79,9 +80,9 @@ export async function untouchedTotal(env: PagesEnv): Promise<number> {
   // Rows are counted by section, less those of the few books without a record: looking up the book of every row
   // (millions at first) used up the database's budget, and the totals never came.
   const [all, rows, bare] = await Promise.all([
-    env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS n FROM scan_items WHERE task IS NOT NULL").first<{ n: number }>(),
+    env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS n FROM scan_items WHERE task IS NOT NULL AND id NOT LIKE 'held:%'").first<{ n: number }>(),
     env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = 'scan'").first<{ n: number }>(),
-    env.DB.prepare("SELECT COUNT(*) AS n FROM scan_items i JOIN tasks t ON t.id >= 'scan/' || i.id || '/' AND t.id < 'scan/' || i.id || '0' WHERE i.task IS NULL").first<{ n: number }>(),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM scan_items i JOIN tasks t ON t.id >= 'scan/' || i.id || '/' AND t.id < 'scan/' || i.id || '0' WHERE i.task IS NULL AND +t.section = 'scan'").first<{ n: number }>(),
   ]);
   return Math.max(0, (all?.n ?? 0) - (rows?.n ?? 0) + (bare?.n ?? 0));
 }

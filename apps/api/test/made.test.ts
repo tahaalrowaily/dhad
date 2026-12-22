@@ -92,10 +92,16 @@ test("where they differ, a third is asked about that place alone", async () => {
 });
 
 test("the rest is still open: at random, of one work, and to its end", async () => {
+  const last = await badr(`/api/desk/next?section=lahn&prefix=${encodeURIComponent("lahn/0500Akhar.Kitab.Test/00101")}&model=gpt-6`); assert.equal(last.task?.id, "lahn/0500Akhar.Kitab.Test/00101", last.error);
   const t = await carl("/api/desk/next?section=lahn&model=gemini-3"); assert.match(t.task.id, /^lahn\/0500Akhar\.Kitab\.Test\/\d{5}$/, t.error);
   const left = async () => (await carl("/api/work?k=" + encodeURIComponent("lahn/0500Akhar.Kitab.Test/*"))).work["lahn/0500Akhar.Kitab.Test/*"];
-  const w0 = await left(); assert.equal(w0.total, 101); assert.equal(w0.held, 1); assert.equal(w0.open, 100);
+  const w0 = await left(); assert.equal(w0.total, 101); assert.equal(w0.held, 2); assert.equal(w0.open, 99);
   const w = await badr(`/api/desk/next?work=${encodeURIComponent("0500Akhar.Kitab.Test/")}&model=gpt-6`); assert.match(w.task?.id ?? "", /^lahn\/0500Akhar/, w.error);
-  const last = await badr(`/api/desk/next?section=lahn&prefix=${encodeURIComponent("lahn/0500Akhar.Kitab.Test/00101")}&model=gpt-6`); assert.equal(last.task?.id, "lahn/0500Akhar.Kitab.Test/00101", last.error);
   const gone = await badr(`/api/desk/next?work=${encodeURIComponent(W + "/")}&model=gpt-6`); assert.equal(gone.finished, true);
+});
+
+test("a file that cannot be read takes only its own items out", async () => {
+  const gone = { ...env, MADE_INDEX: { works: "7:0:9", kinds: { lahn: { n: 3, ref: "7:0:9" } } } }, ask = async (p: string) => worker.fetch(new Request("https://api.test" + p, { headers: { authorization: "Bearer anna" } }), gone, { waitUntil() {} } as any);
+  assert.equal((await ask("/api/tasks/" + encodeURIComponent("lahn/9999Ghayr.Kitab.Test/00001"))).status, 404);
+  assert.ok((await ask("/api/desk/next?model=claude-opus")).status < 500); assert.equal((await ask("/api/stats")).status, 200);
 });

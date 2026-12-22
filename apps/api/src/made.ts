@@ -136,7 +136,9 @@ export function madeTasks(env: MadeEnv, get: Get = reader(env)) {
   /** What is made, for a page: every kind with its number, or one kind's works with theirs. */
   const list = async (kind: string | null) => (kind ? { kind, works: (await catalogue(kind)).map(([work, n]) => ({ work, n })) } : { kinds: madeKinds(env).map((k) => ({ ...k, record: !!RECORD_KINDS[k.kind] })) });
 
-  return { row, random, left, ofWork, counted, list };
+  // A file that cannot be read just now takes its own items out of the answer, and nothing else with them.
+  const or = <A extends any[], T>(f: (...a: A) => Promise<T>, none: T) => (...a: A): Promise<T> => f(...a).catch((e) => { console.log(`made tasks: ${e?.message ?? e}`); return none; });
+  return { row: or(row, null), random: or(random, null), left: or(left, { n: 0, first: null as string | null }), ofWork: or(ofWork, null), counted, list };
 }
 
 /** The row an item gets as it is taken. */

@@ -11,7 +11,7 @@ import {
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 import { describe, Session, WORK, ar, mahamm, standing } from "./friendly.ts";
 import { workAt, type Catalogue, type WorkAt } from "../../core/src/work-address.ts";
-import { SHELF_SECTIONS, checkTerms, checkTranslate, checkCompare, checkMend } from "../../core/src/translate.ts";
+import { SHELF_SECTIONS, checkTerms, checkTranslate, checkCompare, checkMend, checkBetter, checkChoose } from "../../core/src/translate.ts";
 
 /** Reference texts for local checks: the Tanzil Quran and the diwans' lines, from this repository. */
 function localRefs(): Map<string, string> {
@@ -207,6 +207,8 @@ async function main() {
     if (task.section === "translate") return printVerdict(checkTranslate(task, sub));
     if (task.section === "compare") return printVerdict(checkCompare(task, sub));
     if (task.section === "mend") return printVerdict(checkMend(task, sub));
+    if (task.section === "better") return printVerdict(checkBetter(task, sub));
+    if (task.section === "choose") return printVerdict(checkChoose(task, sub));
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
     if (task.section === "irab") return printVerdict(checkIrab(task, sub, { strict: true }));
     if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));

@@ -3,7 +3,7 @@ import { num } from "./kit.js";
 import { COL, href } from "./works.js";
 
 const DO = { meter: "تشكيل", irab: "إعراب", gloss: "شرح كلمات", names: "أعلام", gist: "خلاصة", rijal: "شيوخ وتلاميذ", scanhead: "عناوين", rhetoric: "بلاغة", purpose: "غرض", lemma: "جذور كلمات", citation: "مصادر الاقتباسات في", structure: "أبواب", saj: "سجع", verse: "ضبط أبيات في", isnad: "رواة", said: "كلام النبي ﷺ في", occasion: "مناسبة", sharh: "شرح", wit: "من استشهد بأبيات", lost: "أبيات منسوبة إلى صاحب", difev: "اختلاف الطبعات في", nihaya: "غريب", takhrij: "مواضع", quotedby: "من نقل عن", record: "بيانات طبعة", place: "مقابلة طبعات", dict: "تقسيم مادة", dictionary: "تقسيم مادة", evidence: "شواهد مادة", morph: "صرف مادة", sense: "معاني مادة", first: "أقدم استعمال لكلمات مادة", wd: "ربط أعلام", lahn: "لحن العامة وصوابه", dialect: "لغات القبائل", loan: "الكلمات المعرّبة", dabt: "ضبط الكلمات والأسماء", plural: "المفرد والجمع", derive: "اشتقاق الكلمات", naming: "أسباب التسمية", farq: "الفروق بين الكلمات", term: "المصطلحات وتعريفاتها", nahw: "أقوال النحويين", khatt: "الخط والكتابة", qiraa: "أوجه القراءات", waqf: "الوقف والابتداء", tajwid: "أحكام التجويد", person: "تراجم الأعلام", town: "تعريف الأماكن", distance: "المسافات بين الأماكن", nasab: "الأنساب", event: "أحداث السنين", works: "مؤلفات العلماء", kutub: "كتب ذكرتها الفهارس", letter: "الخطب والرسائل", saying: "الأقوال والحكم", drug: "الأدوية القديمة", creature: "الحيوان والنبات", fiqh: "أقوال الفقهاء", maxim: "القواعد والضوابط" };
-const TR = { translate: "ترجمة", compare: "مراجعة ترجمة", mend: "تصحيح ترجمة", terms: "أسماء" };
+const TR = { translate: "ترجمة", compare: "مراجعة ترجمة", mend: "تصحيح ترجمة", better: "تحسين ترجمة", choose: "المفاضلة بين ترجمتي", terms: "أسماء" };
 const n0 = (s, re) => Number((re.exec(s ?? "") ?? [])[1] ?? 0);
 
 /** C: the catalogue. Returns [text, address or ""]. */
@@ -19,6 +19,7 @@ export function taskName(C, id, root) {
   if (b === "hadith") { const c = p[2], n = p[3] ?? ""; return [`${w} الحديث ${num(n.split("-")[0])} في ${COL[c] ?? "كتب الحديث"}`, `/hadith/${c}/${n}`]; }
   if (k === "bio" || k === "across" || (k === "wd" && b === "taqrib")) { const n = Number(p[2] ?? p[1]); return ["ترجمة راوٍ في تقريب التهذيب", n ? "/narrators/" + n : "/narrators"]; }
   if (k === "proverb" || k === "pacross") return ["شرح مثل من " + (b === "askari" ? "جمهرة الأمثال" : "مجمع الأمثال"), `/proverbs/${b}/${Number(it) || ""}`];
+  if (k === "source") { const n = n0(it, /^p0*(\d+)/), x = C.byId.get(b) ?? C.byId.get("citation/" + b); return [`البحث عن مصدر ثانٍ لـ${n ? "قصيدة من " : ""}${x ? "«" + x.title + "»" : "نص"}`, x ? href(x) + (n ? "/" + n : "") : ""]; }
   if (k === "author") return ["مؤلف كتاب مطبوع", "/scans"];
   if (k === "spell") return ["كلمات للمدقق الإملائي", "/use#apps"];
   if (k === "oss") return ["إصلاح العربية في برنامج مفتوح", "/use#apps"];

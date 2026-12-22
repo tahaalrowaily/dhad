@@ -18,7 +18,7 @@ import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
 /** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation` and `morph`,
  *  whose readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
 export const SETTLED = new Set(["meter", "irab", "verse", "scan", "harakat", "lemma", "gloss", "dictionary", "proverb", "evidence", "saj", "gist", "spell", "bio", "rijal", "wd", "author", "titlepage", "scanhead", "takhrij", "lost", "pacross", "wit",
-  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", ...Object.keys(RECORD_KINDS)]);
+  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", ...Object.keys(RECORD_KINDS)]);
 
 export type State = "one" | "agreed" | "settled" | "both" | "open";
 export interface Reading { owner: string; family: string | null; result: any; output: any }
@@ -42,7 +42,7 @@ const PASSAGES = new Set(["occasion", "quotedby", "difev", "record", "place", "s
 const MARKED = new Set(["structure", "isnad", "names", "purpose", "rhetoric", "said"]);
 /** Kinds whose readers choose what to answer (which words are hard, which names they are sure of): what only one of them
  *  answered is no dispute, and does not keep the item waiting. */
-const CHOSEN = new Set(["gloss", "rijal", "titlepage"]);
+const CHOSEN = new Set(["gloss", "rijal", "titlepage", "source"]);
 /** A word's parts as one text: «letters=role|case|place» joined by «+», which `relate` can read back. */
 export const wordAnswer = (w: any) => (w?.parts?.length ? w.parts : [w]).map((p: any) => `${letters(p?.t ?? p?.w ?? w?.w)}=${irabKey(p)}`).join("+");
 export const letters = (s: unknown) => String(s ?? "").replace(/ٱ/g, "ا").replace(/[^ء-غف-ي]/g, "");
@@ -68,6 +68,7 @@ export function placesOf(section: string, result: any, output: any): Map<string,
     return m;
   }
   if (section === "gloss") { for (const g of output?.glosses ?? []) m.set(g.key, g.entry); return m; }
+  if (section === "source") { for (const f of output?.found ?? []) m.set(f.key, "yes"); if (!m.size) m.set("none", "yes"); return m; }
   if (section === "author") { m.set("died", output?.unknown ? "unknown" : String(output?.died_ce)); if (!output?.unknown) m.set("free", output?.free ? "yes" : "no"); return m; }
   if (section === "isnad" && !output?.none) { for (const k of output?.marks ?? []) m.set(`${k.start}-${k.end}:${k.pair ?? ""}`, k.who ? `${k.label}=${k.who}` : k.label); return m; }
   if (section === "rijal") m.set("same", output?.same === false ? "no" : "yes");

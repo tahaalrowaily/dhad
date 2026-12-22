@@ -23,8 +23,8 @@ export function backfill(subs: Sub[], missed: { task_id: string; owner: string }
     if (st.closed) { n.closed++; b.closed++; sql.push(`UPDATE tasks SET status = 'done' WHERE id = ${q(id)} AND section = ${q(section)} AND status = 'open';`); continue; }
     if (st.waiting) { n.waiting++; b.waiting++; sql.push(`UPDATE tasks SET rnd = CASE WHEN rnd < -1 THEN rnd + 1 WHEN rnd < 0 THEN rnd ELSE COALESCE(rnd, 0.5) - 1 END WHERE id = ${q(id)} AND section = ${q(section)} AND status = 'open';`); continue; }
     const t = thirdTask(id, section, st.places)!, { price, ...payload } = t; n.thirds++; b.thirds++; n.places += tally(st.places).open;
-    // The third's task only for an item still open; then the item itself steps aside for it.
-    sql.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, status) SELECT ${q(t.id)}, 'third', ${q(JSON.stringify(payload))}, ${price}, ${q("from " + id)}, 'open' WHERE EXISTS (SELECT 1 FROM tasks WHERE id = ${q(id)} AND status = 'open');`,
+    // The third's task, also for an item closed before places were compared; an open item then steps aside for it.
+    sql.push(`INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version, status) SELECT ${q(t.id)}, 'third', ${q(JSON.stringify(payload))}, ${price}, ${q("from " + id)}, 'open' WHERE EXISTS (SELECT 1 FROM tasks WHERE id = ${q(id)} AND status IN ('open', 'done'));`,
       `UPDATE tasks SET status = 'unresolved' WHERE id = ${q(id)} AND section = ${q(section)} AND status = 'open' AND EXISTS (SELECT 1 FROM tasks WHERE id = ${q(t.id)});`);
   }
   return { sql, n, by };

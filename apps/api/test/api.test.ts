@@ -1240,3 +1240,30 @@ test("left to the site: disputes and second readings come before new work", asyn
   let n: any; try { n = await (await worker.fetch(new Request("https://api.test/api/desk/next?section=any&model=gemini-3", { headers: { authorization: "Bearer third-token" } }), env)).json(); } finally { Math.random = rnd; }
   assert.equal(n.waiting, 1, JSON.stringify(n).slice(0, 200));
 });
+
+test("a trusted item stays open to more readers: the count grows, one who differs changes nothing, two bring it back into dispute", async () => {
+  db.exec("UPDATE leases SET active = 0");
+  const id = "names/hadith/bukhari/n9", text = "سار زيد إلى مكة ثم عاد عمرو من بدر ومعه خالد وسعد وبكر وهند وزينب", state = (x: string) => (db.prepare("SELECT status FROM tasks WHERE id = ?").get(x) as any)?.status;
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?, 'names', ?, 8, 't', 'done')").run(id, JSON.stringify({ id, section: "names", text }));
+  const at = (w: string) => ({ start: text.indexOf(w), end: text.indexOf(w) + w.length, text: w }), people = ["زيد", "عمرو", "خالد", "سعد", "بكر", "هند", "زينب"];
+  const marks = (mecca: string) => [...people.map((w) => ({ label: "person", ...at(w) })), { label: mecca, ...at("مكة") }, { label: "place", ...at("بدر") }];
+  const { afterReading, shownOne, strengthen, stillWanted, voicesAt } = await import("../src/settling.ts");
+  const put = (o: string, model: string, mecca = "place") => { db.prepare("INSERT OR IGNORE INTO owners (handle, created_at) VALUES (?, '2028-01-01 00:00:00')").run(o); db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points) VALUES (?, ?, 'a', ?, '{}', 'ACCEPTED', 'm', ?, 8)").run(id, o, model, JSON.stringify({ marks: marks(mecca) })); };
+  put("w-a", "claude-opus-5-6"); put("w-b", "deepseek-v4");
+  // The hadith wants a third company's AI: another of the same company is not offered it, one of a third is, at the full price.
+  assert.equal(await strengthen(env, "third", "claude"), null); assert.equal((await strengthen(env, "third", "gpt"))?.id, id);
+  assert.equal(await stillWanted(env, "names", id, "gpt-6"), true); assert.equal(await stillWanted(env, "names", id, "claude-haiku"), false);
+  const read = async (who: string, model: string, mecca: string) => {
+    const r = await afterReading(env, { section: "names", taskId: id, task: { id, section: "names", text }, who, model, result: {}, output: { marks: marks(mecca) }, careful: true, wasDone: state(id) === "done", points: 8 });
+    await env.DB.batch(r.stmts as any); put(who, model, mecca); db.prepare("UPDATE tasks SET status = ? WHERE id = ?").run(r.status, id); return r;
+  };
+  assert.equal((await read("w-c", "gpt-6", "person")).status, "done", "one against two: still trusted");
+  let s = (await shownOne(env, "names", id))!; const key = s.places.find((p) => p.state === "settled")!.key;
+  assert.equal(voicesAt(s, [key]), "2"); assert.equal(s.places.filter((p) => p.state === "agreed").length, 8);
+  const d = await read("w-d", "gemini-3", "person"); assert.equal(d.status, "unresolved", "two against two"); assert.equal(d.bonus, 0);
+  assert.equal(state("third/" + id), "open"); assert.equal((db.prepare("SELECT data_version FROM tasks WHERE id = ?").get("third/" + id) as any).data_version, "again " + id);
+  // A further reader tips it: it closes again, and nobody is paid the half-again a second time.
+  const e = await read("w-e", "qwen-4", "place"); assert.equal(e.status, "done"); assert.equal(e.bonus, 0); assert.equal(state("third/" + id), "done");
+  assert.ok((db.prepare("SELECT points FROM submissions WHERE task_id = ?").all(id) as any[]).every((r) => r.points === 8));
+  s = (await shownOne(env, "names", id))!; assert.equal(voicesAt(s, [key]), "3"); assert.equal(s.readers.length, 5);
+});

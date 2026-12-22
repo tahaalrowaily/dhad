@@ -1,6 +1,7 @@
 // Tasks made from files. A kind of task whose items are worked out ahead (tools/made-tasks.ts) keeps them in the pack
 // files, not in the database: millions of them cost no row. The database gets a row for one only when an agent takes it,
-// as with a printed book's pages (pages.ts), and from then on it is a task like any other.
+// as with a printed book's pages (pages.ts), and from then on it is a task like any other. (filed.ts keeps whole tasks in
+// files, one a line; here an item only points into a book part that lies in a pack already, and a book's items can be listed.)
 //
 //   data/made/index.json   { works: <ref>, kinds: { <kind>: { n, ref } } }      kept in the Worker, a few lines
 //   a kind's catalogue     [[<work>, <how many>, <ref>], …]

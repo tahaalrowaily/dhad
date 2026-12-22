@@ -9,6 +9,7 @@ import { METERS, meterKey } from "./meters.ts";
 import { matchKey } from "./normalize.ts";
 import { noSpaces } from "./transcribe.ts";
 import { RECORD_KINDS, recordPlaces } from "./records.ts";
+import { FORM_KINDS, formPlaces } from "./forms.ts";
 
 
 export interface Contribution { owner: string; section: string; result: any; output: any; independent: boolean }
@@ -89,6 +90,7 @@ const pieces = (segs: any[]): string[] => {
 export function partsOf(section: string, result: any, output: any): string[] {
   const ws = (s: string) => String(s ?? "").replace(/\s+/g, " ").trim();
   if (RECORD_KINDS[section]) return [...recordPlaces(section, output)].map(([k, v]) => `${k}:${v}`);
+  if (FORM_KINDS[section]) return [...formPlaces(section, output)].map(([k, v]) => `${k}:${v}`);
   switch (section) {
     case "meter":
       return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`))];
@@ -301,6 +303,7 @@ export function counted(n: number, one: string, two: string, few: string, many: 
 /** A short account of what a result did, for the history list. */
 export function summaryOf(section: string, result: any, output: any): string {
   if (RECORD_KINDS[section]) { const n = (output?.records ?? []).filter((r: any) => !r.no).length; return n ? `نقل من الكتاب ما قاله في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")}` : "قال إن الكتاب لا يذكر هناك شيئاً من ذلك"; }
+  if (FORM_KINDS[section]) { const n = Object.keys(output?.f ?? {}).length; return output?.f?.none ? ({ hand: "قال إن الصورة لا تحمل كتابة عربية بخط اليد", colophon: "لم يجد في الصور خاتمة للناسخ" }[section] ?? "بحث ولم يعرف الأصل") : `ملأ ${counted(n, "خانة واحدة", "خانتين", "خانات", "خانة")}`; }
   switch (section) {
     case "meter": {
       const lines = result?.lines ?? [], un = lines.filter((l: any) => l.unscannable).length, ok = lines.length - un;

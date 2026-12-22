@@ -21,9 +21,10 @@ const ws = (s: unknown) => matchKey(String(s ?? "")).split(" ").filter(Boolean);
  * copy    words of the passage     list    several of them, each copied     one    a choice from `of`
  * year    a Hijri year the passage writes, in words or digits (its hundreds may be left out there)
  * verse   a verse's address, "sura:verse"     vowels    the word in the field `like`, its letters unchanged, vowelled
+ * latin   words in Latin letters that stand in the passage
  */
 export interface Field {
-  t: "copy" | "list" | "one" | "year" | "verse" | "vowels";
+  t: "copy" | "list" | "one" | "year" | "verse" | "vowels" | "latin";
   need?: true;
   min?: number; max?: number;          // words (copy, and each of a list); a list holds up to `many`
   many?: number;
@@ -218,6 +219,104 @@ export const RECORD_KINDS: Record<string, RecordRule> = {
     no: "the place states no general rule",
     fields: { maxim: c(3, 70, "the rule", "القاعدة", need), example: c(3, 90, "a case the book gives under it", "المثال", soft) },
   },
+  // ---------- more of the language ----------
+  opposite: {
+    name: ["الأضداد والنقائض", "take down a word and its opposite"],
+    what: "The book says here that one word is the opposite of another («نقيض»، «ضد»).",
+    no: "no two opposite words are given there, or «ضد» has another meaning",
+    fields: { word: c(1, 4, "the word explained", "الكلمة", need), against: c(1, 4, "its opposite, as the book names it", "ضدها", need) },
+  },
+  wazn: {
+    name: ["أوزان الكلمات", "take down the pattern a word follows"],
+    what: "The book says here which pattern or which better known word a word sounds like («على وزن»، «مثال»).",
+    no: "the place speaks of no word's pattern (a poem's metre or a weight is meant)",
+    fields: { word: c(1, 4, "the word", "الكلمة", need), like: c(1, 4, "the pattern or word it is likened to", "وزنها", need) },
+  },
+  gender: {
+    name: ["المذكر والمؤنث", "take down whether a word is masculine or feminine"],
+    what: "The book says here whether a word is masculine, feminine or both (المذكر والمؤنث).",
+    no: "the place says this of no single word",
+    fields: { word: c(1, 4, "the word", "الكلمة", need), is: { t: "one", of: ["masculine", "feminine", "both"], need: true, say: "what the book calls it", ar: "حكمها" }, says: c(1, 30, "the book's words on it", "ما قاله الكتاب", soft) },
+  },
+  taadi: {
+    name: ["الأفعال وما تتعدى به", "take down how a verb takes its object"],
+    what: "The book says here how a verb reaches its object: by itself, by a preposition, or not at all (اللازم والمتعدي).",
+    no: "the place gives a rule of grammar and names no verb",
+    fields: { verb: c(1, 4, "the verb", "الفعل", need), how: { t: "one", of: ["بنفسه", "بحرف", "بنفسه وبحرف", "إلى مفعولين", "لازم", "لازم ومتعد"], need: true, say: "how it reaches its object", ar: "تعديته" }, with: c(1, 3, "the preposition the book names", "الحرف", {}), says: c(1, 30, "the book's words on it", "ما قاله الكتاب", soft) },
+  },
+  mathal: {
+    name: ["أمثال متفرقة في الكتب", "take down a proverb a book quotes"],
+    what: "The book quotes a proverb here (الأمثال).",
+    no: "no proverb is given there word for word",
+    fields: { proverb: c(2, 18, "the proverb", "المثل", need), means: c(2, 50, "what it means or whom it is said of, as the book has it", "معناه", soft), from: c(1, 8, "who said it first, if the book says", "قائله", soft) },
+  },
+  measure: {
+    name: ["المقادير والموازين", "take down how much an old measure is"],
+    what: "The book says here how much an old weight, coin, measure or length is («الرطل»، «الصاع»، «الفرسخ»).",
+    no: "the place counts things and measures no unit",
+    fields: { unit: c(1, 5, "the unit", "الوحدة", need), equals: c(1, 24, "how much it is", "مقدارها", need), where: c(1, 6, "the land, the time or the people it holds for, if said", "عند", soft) },
+  },
+  coined: {
+    name: ["مصطلحات حديثة وأصلها الأجنبي", "take down a modern term and the foreign word beside it"],
+    what: "A writer of modern times gives an Arabic word here with the foreign word beside it in Latin letters (المصطلحات الحديثة).",
+    no: "the Latin letters are a footnote, an address or a line in a foreign tongue, and no Arabic word stands for them",
+    fields: { term: c(1, 6, "the Arabic word or words", "المصطلح", need), foreign: { t: "latin", min: 1, max: 6, need: true, say: "the foreign word as the passage writes it", ar: "الأصل الأجنبي" }, kind: { t: "one", of: ["term", "person", "place", "work", "other"], need: true, say: "a term of science or life, a person, a place, a book or work, or another thing", ar: "النوع" }, means: c(3, 40, "what the writer says it is, if he says", "معناه", soft) },
+  },
+  // ---------- the Quran's commentators ----------
+  tafsir: {
+    name: ["أقوال المفسرين الأوائل", "take down what an early commentator said of a verse"],
+    what: "One of the early commentators is quoted here on the Quran (ابن عباس، مجاهد، قتادة …). Take down who he is and what he said.",
+    no: "the place gives no words of his on the verse, or he is handing down the Prophet's words",
+    near: [500, 1100],
+    fields: { who: c(1, 6, "the commentator", "المفسر", need), verse: { t: "verse", say: "the verse he explains, as sura:verse (\"2:255\"), when the passage tells which it is; its words are not copied", ar: "الآية" }, says: c(1, 60, "what he said", "قوله", need) },
+  },
+  wujuh: {
+    name: ["وجوه الكلمات في القرآن", "take down one of a Quranic word's meanings"],
+    what: "The book counts here the meanings one word has in the Quran (الوجوه والنظائر).",
+    no: "the place counts something other than a word's meanings",
+    near: [1400, 900],
+    fields: { word: c(1, 4, "the word whose meanings are counted", "الكلمة", need), means: c(1, 12, "the meaning given at this place", "معناها هنا", need) },
+  },
+  // ---------- poets, tales, firsts, buildings, stars ----------
+  sariqa: {
+    name: ["ما أخذه شاعر عن شاعر", "take down which poet took a thought from which"],
+    what: "The critic says here that a poet took a thought or a line from another (السرقات الشعرية).",
+    no: "the place names no two poets",
+    fields: { later: c(1, 8, "the poet who took it", "الآخذ", need), earlier: c(1, 8, "the poet he took it from", "المأخوذ منه", need), line: c(2, 12, "the first words of the later line", "أول بيته", soft) },
+  },
+  riddle: {
+    name: ["الألغاز والأحاجي", "take down a riddle and its answer"],
+    what: "The book has a riddle here (الألغاز والأحاجي).",
+    no: "no riddle is given there, only the word",
+    near: [500, 1500],
+    fields: { opens: c(3, 16, "the riddle's first words", "أول اللغز", need), answer: c(1, 8, "its answer, if the book gives it", "حلّه", {}), who: c(1, 10, "who made it", "صاحبه", soft) },
+  },
+  tale: {
+    name: ["الحكايات والقصص", "take down where a tale begins and ends"],
+    what: "The book tells a tale here (الحكايات). Say where it begins and ends and whom it is about; the site shows all that lies between, for the young to read too.",
+    no: "the place reports an opinion or a piece of news and tells no tale",
+    near: [200, 3600],
+    fields: { opens: c(3, 16, "its first words", "أولها", need), ends: c(3, 16, "its last words, when it ends inside the passage", "آخرها", {}), about: { t: "one", of: ["people", "kings", "animals", "jinn", "other"], need: true, say: "whom it is about", ar: "أبطالها" }, young: { t: "one", of: ["yes", "no"], need: true, say: "yes when a child of ten could read it with nothing unfit in it", ar: "تصلح للصغار" }, lesson: c(3, 40, "its lesson, if the book gives one", "العبرة", soft) },
+  },
+  awail: {
+    name: ["الأوائل", "take down who was the first to do a thing"],
+    what: "The book says here who was the first to do something (الأوائل).",
+    no: "«أول من» begins a list or a rule there, and nobody is named",
+    fields: { did: c(1, 24, "what was done for the first time", "ما فعله أولاً", need), who: c(1, 12, "who did it", "الأول", need), year: { t: "year", say: "the Hijri year, if given", ar: "السنة" } },
+  },
+  building: {
+    name: ["المباني ومن بناها", "take down a building and who built it"],
+    what: "The book says here who built a mosque, a school, a wall, a bath or a town (المباني والعمائر).",
+    no: "nothing was built there (a poem, or a family, is «بنى» too)",
+    near: [900, 900],
+    fields: { building: c(1, 12, "the building or town", "المبنى", need), who: c(1, 16, "who built, renewed or endowed it", "بانيه", need), where: c(1, 12, "where it stands", "موضعه", soft), year: { t: "year", say: "the Hijri year, if given", ar: "السنة" } },
+  },
+  star: {
+    name: ["النجوم والأنواء", "take down a star the book speaks of"],
+    what: "The book says here which star or which group of stars a name belongs to (النجوم والأنواء ومنازل القمر).",
+    no: "«نجم» or «كوكب» is said of something else there, or no star is named",
+    fields: { name: c(1, 6, "the star's name", "النجم", need), says: c(2, 40, "what the book says of it: its place, its light, its rising", "ما قاله الكتاب", { ...need, ...soft }) },
+  },
 };
 
 // ---------- the task ----------
@@ -310,6 +409,12 @@ export function checkRecords(task: RecordTask, sub: any) {
         for (const x of v) { const q = copy(x, k, spec); if (typeof q === "string") return reject(q); if (L.some((y) => matchKey(y.text) === matchKey(q.text))) return reject(`${at}: «${q.text}» is in "${k}" twice`); L.push(q); }
         f[k] = L;
       }
+      else if (spec.t === "latin") {
+        const s = String(v).replace(/\s+/g, " ").trim(), n = s.split(" ").length, i = window.replace(/\s/g, " ").toLowerCase().indexOf(s.toLowerCase());
+        if (!/[A-Za-zÀ-ɏ]{2}/.test(s) || n > (spec.max ?? 6)) return reject(`${at}: "${k}" is 1 to ${spec.max ?? 6} words in Latin letters`);
+        if (i < 0) return reject(`${at}: "${k}" («${s.slice(0, 60)}») does not stand in the passage near the place; copy it from there`);
+        f[k] = { start: from + i, end: from + i + s.length, text: window.slice(i, i + s.length) };
+      }
       else if (spec.t === "one") { if (!spec.of!.includes(String(v))) return reject(`${at}: "${k}" is one of ${spec.of!.join(", ")}`); f[k] = String(v); }
       else if (spec.t === "year") {
         const n = Number(v);
@@ -324,8 +429,8 @@ export function checkRecords(task: RecordTask, sub: any) {
       if (bad) return reject(`${at}: ${bad}`);
       f[k] = v;
     }
-    if (task.section === "saying" && PROPHET.test(matchKey((f.who as Copied).text))) return reject(`${at}: the Prophet's words ﷺ are not taken down here; answer "no" for them`);
-    if (task.section === "letter" && f.ends && (f.ends as Copied).end < (f.opens as Copied).start) return reject(`${at}: "ends" stands before "opens"`);
+    if ((task.section === "saying" || task.section === "tafsir") && PROPHET.test(matchKey((f.who as Copied).text))) return reject(`${at}: the Prophet's words ﷺ are not taken down here; answer "no" for them`);
+    if ((task.section === "letter" || task.section === "tale") && f.ends && (f.ends as Copied).end < (f.opens as Copied).start) return reject(`${at}: "ends" stands before "opens"`);
     if (task.section === "farq" && matchKey((f.one as Copied).text) === matchKey((f.two as Copied).text)) return reject(`${at}: "one" and "two" are the same words`);
     if (task.section === "lahn" && lettersMarked((f.right as Copied).text) === lettersMarked((f.wrong as Copied).text) && !f.why) return reject(`${at}: "right" and "wrong" are the same as the book writes them; copy in "why" the words that tell them apart`);
     out.set(p.n, { at: p.at, f });

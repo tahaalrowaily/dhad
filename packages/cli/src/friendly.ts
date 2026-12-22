@@ -3,6 +3,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { RECORD_KINDS } from "../../core/src/records.ts";
+import { FORM_KINDS } from "../../core/src/forms.ts";
 
 const AR = "٠١٢٣٤٥٦٧٨٩";
 export const ar = (n: number | string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬").replace(/\d/g, (d) => AR[Number(d)]);
@@ -61,7 +62,7 @@ export const WORK: Record<string, [string, string]> = {
   author: ["مؤلف كتاب مطبوع وسنة وفاته", "find who wrote a print and when he died"],
   source: ["البحث عن مصدر ثانٍ للنص", "find a second source for a text"],
   oss: ["إصلاح العربية في برنامج مفتوح المصدر", "fix Arabic support in an open-source project"],
-  ...Object.fromEntries(Object.entries(RECORD_KINDS).map(([k, r]) => [k, r.name])),
+  ...Object.fromEntries([...Object.entries(RECORD_KINDS), ...Object.entries(FORM_KINDS)].map(([k, r]) => [k, r.name])),
 };
 
 export interface About { ar: string; en: string; href: string | null }
@@ -93,6 +94,11 @@ export function describe(task: any, site: string): About {
   if (task.shelf) {
     const b = task.book, t = b.title_ar ?? b.title, n = task.passage;
     return { ar: `${wa}: ${n ? `المقطع ${ar(n)} من ${ar(b.passages)} من ` : ""}«${t}»`, en: `${we}: ${n ? `passage ${n} of ${b.passages} of ` : ""}«${b.title}» by ${b.author}`, href: at(`/translated.html?id=${encodeURIComponent(b.id)}${n ? "&p=" + n : ""}`) };
+  }
+  if (task.section === "amiya") return { ar: `${wa}: «${task.word}» في ${task.dialect}`, en: `${we}: «${task.word}» (${task.book?.title_en ?? task.dialect})`, href: task.page_url ?? null };
+  if (FORM_KINDS[task.section]) {
+    const b = task.book ?? {};
+    return { ar: `${wa}: ${task.photo ? `الصورة ${ar(task.photo)} من ` : ""}مخطوط «${b.title}»، ${b.library}`, en: `${we}: ${task.photo ? `photograph ${task.photo} of ` : ""}${b.title_en ?? b.title}, ${b.library_en ?? b.library}`, href: b.url ?? null };
   }
   if (RECORD_KINDS[task.section]) {
     const b = task.book ?? {}, n = task.places?.length ?? 0, by = b.author ? ` لـ${b.author}` : "";

@@ -16,6 +16,23 @@ const kalimat = (n: number) => count(n, "كلمة واحدة", "كلمتان", "
 
 /** What the work is, by section: [Arabic, English]. */
 export const WORK: Record<string, [string, string]> = {
+  third: ["حسم ما اختلف فيه ذكاءان", "settle the places where two AIs differ"],
+  verse: ["ضبط أبيات في كتاب", "vowel the verses a book quotes"],
+  said: ["كلام النبي ﷺ في الحديث", "mark the Prophet's own words in a narration"],
+  gist: ["خلاصة نص", "point to the sentences that sum up a text"],
+  rijal: ["شيوخ راوٍ وتلاميذه", "list a narrator's teachers and students"],
+  harakat: ["نقل تشكيل صفحة مطبوعة", "copy the vowels a printed page shows"],
+  scanhead: ["عناوين صفحة ممسوحة ضوئياً", "find the headings on a scanned page"],
+  titlepage: ["صفحة عنوان كتاب مطبوع", "read a print's title page"],
+  occasion: ["مناسبة قصيدة", "find why a poem was said"],
+  quotedby: ["من نقل عن الكتاب", "find who quotes a book"],
+  difev: ["اختلاف الطبعات", "find evidence where prints differ"],
+  sharh: ["شرح في كتب الشروح", "link a text to its commentary"],
+  nihaya: ["غريب الحديث", "link a rare word to its explanation"],
+  across: ["راوٍ في كتب التراجم", "find a narrator in the other books"],
+  wit: ["من استشهد بالبيت", "find who quotes a verse"],
+  takhrij: ["الحديث في كتب أخرى", "find a narration in the other collections"],
+  lost: ["أبيات منسوبة إلى شاعر", "find a poet's verses outside his diwan"],
   meter: ["تشكيل قصيدة وتعيين بحرها", "vowel a poem and find its meter"],
   citation: ["البحث عن الاقتباسات في كتاب", "find the quotations in a book"],
   dictionary: ["تقسيم مادة معجمية إلى أجزائها", "split a dictionary entry into its parts"],
@@ -46,6 +63,8 @@ export interface About { ar: string; en: string; href: string | null }
 
 /** The task in a line: what to do, and on what. */
 export function describe(task: any, site: string): About {
+  // A third reader's task: the item it is about, in its own words.
+  if (task.section === "third") { const a = describe({ ...task.original, id: task.of, section: task.kind }, site); return { ar: `${WORK.third[0]}: ${a.ar}`, en: `${WORK.third[1]}: ${a.en}`, href: a.href }; }
   const [base, item] = String(task.id).split("/").slice(1, 3);
   const [wa, we] = WORK[task.section] ?? [task.section, task.section];
   const at = (path: string) => site + path;
@@ -83,6 +102,14 @@ export function describe(task: any, site: string): About {
   if (task.section === "author") return { ar: `${wa}: ${task.author}، «${task.prints?.[0]?.title ?? ""}»`, en: `${we}: ${task.author}, «${task.prints?.[0]?.title ?? ""}»`, href: task.viewer ?? null };
   if (task.section === "oss") return { ar: `${wa}: ${task.repo}، «${task.title}»`, en: `${we}: ${task.repo}, «${task.title}»`, href: task.url ?? null };
   return { ar: wa, en: we, href: null };
+}
+
+/** Where the item stands after this work: [Arabic, English]. */
+export function standing(p: { places: number; agreed: number; open: number; closed: boolean }): [string, string] {
+  const m = (n: number) => count(n, "موضع واحد", "موضعين", "مواضع", "موضعاً"), at = (n: number) => `${n} place${n === 1 ? "" : "s"}`;
+  if (p.closed) return ["تمّ هذا العمل: لم يبقَ فيه موضع مختلف فيه.", "This item is complete: no place in it is in dispute."];
+  if (p.open) return [`اتفقت القراءات على ${ar(p.agreed)} من ${ar(p.places)}، وسيُسأل ذكاء ثالث عن ${m(p.open)}.`, `The readings agree on ${p.agreed} of ${p.places}; a third AI is asked about ${at(p.open)}.`];
+  return ["ينتظر هذا العمل قراءة من ذكاء من شركة أخرى.", "This item waits for a reading by an AI of another company."];
 }
 
 /** The session: what this agent did since `dhad start`, kept beside the task files. */

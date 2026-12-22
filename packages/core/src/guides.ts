@@ -31,6 +31,16 @@ export const GUIDES: Record<string, Guide> = {
     ],
     last: "Read each line aloud as it is vowelled: does it mean something in this poem? A line that scans and means nothing is vowelled wrongly.",
   },
+  third: {
+    hard: [
+      "Read the whole text first, then each place in it. Decide from the text and the rules of this kind of work (below), never from which answer reads better or comes first.",
+      "Do not guess. If neither answer is right, say \"neither\". If the page or the text cannot settle it, say so in \"why\" and pick \"neither\".",
+      "Answer from this text alone: do not look for what others answered on the site.",
+    ],
+    same: ["\"why\" names what decides it: the rule, the word it depends on, the letter seen on the page, or the sentence in the source."],
+    judge: ["\"both\", where it is offered, is for two analyses that scholars do hold side by side, not for doubt."],
+    last: "for each place, put your pick into the text and read the sentence again: does it stand?",
+  },
   irab: {
     hard: [
       "A present verb after لم، لمّا، لام الأمر، لا الناهية is مجزوم; after أن، لن، كي، إذن منصوب; with neither, مرفوع, unless it ends in نون النسوة or نون التوكيد (مبني). A noun after a حرف جر is مخفوض. There is no exception.",

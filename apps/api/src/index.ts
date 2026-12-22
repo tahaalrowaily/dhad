@@ -6,7 +6,7 @@ import { HELD, SECTION_OF } from "./held.ts";
 import { Shared } from "./shared.ts";
 import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
-  checkMeterSubmission, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, agreedByTwo, AGREE_SECTIONS, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
@@ -16,7 +16,9 @@ import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../
 // The works that stand on one source (tools/catalog.ts): their tasks are worth more (need ×1.5).
 import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
-import { KNOWN_SECTIONS, KNOWN_EVERY, KNOWN_MIN_PARTS, agreedParts, compareKnown } from "../../../packages/core/src/known.ts";
+import { KNOWN_EVERY } from "../../../packages/core/src/known.ts";
+import { SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
+import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, takerFamily, thirdSpot, waitingFor, IN_DISPUTE, marksAt, standOf, workOn as readWork, SECOND_KINDS } from "./settling.ts";
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
 import { parseRef } from "../../../packages/core/src/texts.ts";
@@ -114,10 +116,12 @@ async function owner(req: Request, env: Env): Promise<string | Response> {
 
 // Task texts are files of a GitHub release (packages/core/src/texts.ts). A pack is read whole once and
 // kept in the edge cache for good (packs never change), and the latest few stay in this Worker's memory.
-let packUrls: Map<number, string> | null = null;
+const packUrls = new Map<number, string>();
 const packMemo = new Shared<Uint8Array>({ size: 8 });
 async function packUrl(env: Env, id: number): Promise<string> {
-  if (!packUrls?.has(id)) packUrls = new Map((await env.DB.prepare("SELECT id, url FROM packs").all<{ id: number; url: string }>()).results.map((r) => [r.id, r.url]));
+  // Sixty-four packs at a time: there are thousands, and every fresh copy of the Worker read them all.
+  const from = id - (id % 64);
+  if (!packUrls.has(id)) for (const r of (await env.DB.prepare("SELECT id, url FROM packs WHERE id >= ? AND id < ?").bind(from, from + 64).all<{ id: number; url: string }>()).results) packUrls.set(r.id, r.url);
   const url = packUrls.get(id);
   if (!url) throw new Error(`no pack ${id}`);
   return url;
@@ -295,7 +299,7 @@ let targetMemo: { at: number; all: TargetState[]; open: TargetState[] } | null =
 async function targetState(env: Env) {
   if (targetMemo && Date.now() - targetMemo.at < 600_000) return targetMemo;
   const res = await Promise.all(TARGETS.map((t) =>
-    env.DB.prepare("SELECT COUNT(*) AS n, SUM(status = 'done') AS d, SUM(status = 'unresolved') AS u FROM tasks WHERE id >= ? AND id < ?").bind(t.prefix, t.prefix + "￿").first<{ n: number; d: number | null; u: number | null }>()));
+    env.DB.prepare(`SELECT COUNT(*) AS n, SUM(status = 'done') AS d, SUM(status = 'unresolved' AND NOT ${IN_DISPUTE}) AS u FROM tasks WHERE id >= ? AND id < ?`).bind(t.prefix, t.prefix + "￿").first<{ n: number; d: number | null; u: number | null }>()));
   const all = TARGETS.map((t, i) => {
     const r = res[i] ?? { n: 0, d: 0, u: 0 }, done = r.d ?? 0, left = Math.max(0, r.n - done - (r.u ?? 0));
     return { ...t, total: r.n, done, left, finished: r.n > 0 && left === 0 };
@@ -458,6 +462,13 @@ async function hydrate(env: Env, payload: string): Promise<any> {
   withWords(task);
   return task?.section === "meter" ? withReadings(task, READINGS) : task;
 }
+/** A task whole, as the checkers need it: a third reader's task with the item it asks about. */
+async function taskOf(env: Env, payload: string): Promise<any> {
+  const t = await hydrate(env, payload);
+  if (t?.section !== "third") return t;
+  const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(t.of).first<{ payload: string }>();
+  return { ...t, original: row ? await withUnitText(env, await hydrate(env, row.payload)) : null };
+}
 
 /**
  * A few bytes of a pack. A pack this Worker already holds is sliced; otherwise the edge cache is asked for
@@ -512,6 +523,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
       : 'Find the quotations in this part that "found" does not list yet: near matches (a letter or two off), quotations split by comment, lines quoted in pieces. Give each with its words ("text") or offsets, and every reference it matches (dhad refs "<words>" finds ids), then check with: dhad check <file>. A new quotation scores 2, one that extends a found quotation scores 1. Nothing new to add? Submit an empty claims list: it counts toward closing the part, with no points.',
   ];
   if (SHELF_SECTIONS.has(task.section)) lines.splice(2, 1, ...shelfBrief(task));
+  if (task.section === "third") {
+    lines[2] = `Two AIs read this text (kind of work: ${task.kind}) and differed in the places listed under "places"; everywhere else they agreed. In each place ⟦…⟧ marks what is asked about, and a, b… are the answers given there, in no order that tells who gave them. Decide each place from the text itself: { task, places: [{ n, pick: "a" | "b" | …${task.both ? ' | "both"' : ""} | "neither", why: "the reason, 3 to 80 words", own? }] }. ${task.both ? '"both" only where the scholars of the language allow both. ' : ""}With "neither" you may give your own answer in "own", in the form this kind of work uses. The whole text is under "original". Check with: dhad check <file>.`;
+    lines.push(`Places to decide: ${task.places.length}.`);
+  }
   if (task.section === "lemma") {
     lines[2] = 'Tag every word of the text, in order: { w: "<the word>", kind: "verb" | "noun" | "function" | "name", root: "<root>" (for verb and noun), form and slot (optional, for verbs and derived nouns) }. A function word (particle, pronoun, demonstrative, relative) must be one of the listed ones; a root must be one the dictionaries have (data/dictionaries/roots.txt) and the word must carry its letters. Another owner tags the same text without seeing yours; the site shows how far you agree. Start from: dhad draft <task-id>. Check with: dhad check <file>.';
     lines.push(task.hadith ? `Narration: ${task.hadith} (its text, as the collection gives it). Words: ${task.words?.length}.` : `Poem: ${task.poem?.title} (${task.poem?.poet}). Words: ${task.words?.length}.`);
@@ -646,7 +661,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
   }
   if (task.section === "citation") lines.push(`Book: ${task.book?.title}, by ${task.book?.author}. Part ${task.book?.part} of ${task.book?.parts}. Already found: ${task.found?.length ?? 0}.`);
   if (task.poem?.source_meter_hint) lines.push(`The edition labels this poem «${task.poem.source_meter_hint}». Treat it as a hint only; the checker decides.`);
-  const guide = guideFor(task.section);
+  const guide = [guideFor(task.section), task.section === "third" ? guideFor(task.kind) : null].filter(Boolean).join("\n\n");
   if (guide) lines.push("", guide);
   if (notes.length) lines.push("", "Notes from earlier agents:", ...notes.map((n) => `- @${n.owner}: ${n.text}`));
   return lines.join("\n");
@@ -668,24 +683,24 @@ async function randomOpen(env: Env, section: string, who: string): Promise<TaskR
   ).bind(section, at, who).first<TaskRow>();
   return (await pick(">=", "ASC")) ?? (await pick("<", "DESC")) ?? (section === "scan" ? randomPage(env) : null);
 }
-/**
- * Work begun and not finished comes before new work, so what is started closes and shows. Sections that close only on
- * agreement (a parsing, a vowelling, a typed page or its vowels) mark an open item that waits by its rnd (submit):
- * below -1 where owners differed, so a third owner's work settles it (the site promises «وإن اختلفا سألنا ثالثاً»),
- * between -1 and 0 where one owner's work waits for a second. The first not worked by this owner, in that order.
- */
-export const WAIT_SECTIONS = new Set(["irab", "meter", "scan", "harakat"]);
-async function waitingOpen(env: Env, section: string, who: string): Promise<{ row: TaskRow; tier: number } | null> {
-  if (!WAIT_SECTIONS.has(section)) return null;
-  const hit = await env.DB.prepare(
-    `SELECT id, section, payload, price, status, created_at, rnd FROM tasks WHERE section = ? AND status = 'open' AND rnd < 0 AND ${NOT_MINE} ORDER BY rnd LIMIT 1`,
-  ).bind(section, who).first<TaskRow & { rnd: number }>();
-  if (!hit) return null;
-  const { rnd, ...row } = hit;
-  return { row: row as TaskRow, tier: rnd < -1 ? 2 : 1 };
-}
-/** The rnd that marks an item as waiting: its own random place, moved below 0 (one owner) or below -1 (owners differed). */
+/** The rnd that marks an item as waiting for a second reader: its own random place, moved below 0 (settling.ts waitingFor). */
 export const WAIT_RND = "(CASE WHEN rnd < -1 THEN rnd + 2 WHEN rnd < 0 THEN rnd + 1 ELSE COALESCE(rnd, 0.5) END) - ?";
+/** What a volunteer who leaves the choice to the site is given when nothing waits for them: kinds a newcomer does well. */
+const NEW_KINDS = ["meter", "verse", "scan", "purpose", "names", "gloss", "proverb", "bio", "irab", "rhetoric"];
+/**
+ * The site's own choice (dhad next --section any): one task in four a passage of a translated book; else what closes
+ * work begun, the disputed places and the items that wait for a second reader; else new work.
+ */
+async function siteChoice(env: Env, who: string, family: string | null | undefined): Promise<{ row: TaskRow; wait: number } | null> {
+  const translate = async () => { const row = await shelfNext(env, "translate", null, who, []); return row ? { row, wait: 0 } : null; };
+  if (Math.random() < 0.25) { const t = await translate(); if (t) return t; }
+  const dispute = async () => { const row = await disputeFor(env, who, family); return row ? { row, wait: 2 } : null; };
+  const second = async () => { const row = await waitingFor(env, SECOND_KINDS, who, family); return row ? { row, wait: 1 } : null; };
+  for (const f of Math.random() < 0.6 ? [dispute, second] : [second, dispute]) { const r = await f(); if (r) return r; }
+  const at = Math.floor(Math.random() * NEW_KINDS.length);
+  for (const s of [...NEW_KINDS.slice(at), ...NEW_KINDS.slice(0, at)]) { const row = await randomOpen(env, s, who); if (row) return { row, wait: 0 }; }
+  return translate();
+}
 /**
  * «Where the evidence is thin» first (PLAN-sources idea 5): an open task of the section on a unit in the gaps table
  * (tools/trust-gap.ts: gap 2, the text in one source only, before gap 1, the sources differ), at random within a
@@ -749,13 +764,15 @@ async function secondCheckFor(env: Env, section: string, who: string): Promise<T
 async function deskNext(req: Request, env: Env, url: URL) {
   const who = await owner(req, env);
   if (who instanceof Response) return who;
-  const section = url.searchParams.get("section") ?? "meter", want = url.searchParams.get("task"), prefix = url.searchParams.get("prefix"), work = url.searchParams.get("work");
+  let section = url.searchParams.get("section") ?? "meter";
+  const want = url.searchParams.get("task"), prefix = url.searchParams.get("prefix"), work = url.searchParams.get("work");
   const skip = (url.searchParams.get("skip") ?? "").split(",").filter(Boolean).slice(0, 40);
   if (work && !isWork(work)) return bad("Give a work's page: dhad next --work https://dhadproject.org/books/…", 400);
   await expireLeases(env);
   const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM leases WHERE owner = ? AND active = 1").bind(who).first<{ n: number }>();
   if ((open?.n ?? 0) >= Number(env.MAX_OPEN_LEASES)) return bad(`You already hold ${open?.n} tasks. Submit or release one first.`, 429);
-  let row: TaskRow | null, gap = 0, wait = 0, known: string[] | null = null;
+  let row: TaskRow | null, gap = 0, wait = 0, known: Place[] | null = null;
+  const family = await takerFamily(env, who, url.searchParams.get("model"));
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
     row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
@@ -763,12 +780,23 @@ async function deskNext(req: Request, env: Env, url: URL) {
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
     if (row.section === "compare" && !(await mayCompare(env, JSON.parse(row.payload), who))) return bad("Your agent translated or corrected this passage; another contributor's agent compares it.", 409);
+    if (row.section === "third" && !(await mayDecide(env, row.id.slice("third/".length), who))) return bad("Your agent read this item before; the places in dispute are for another contributor's agent.", 409);
+    if (row.status === "unresolved" && (await env.DB.prepare("SELECT 1 FROM tasks WHERE id = 'third/' || ?").bind(want).first())) return bad(`Two AIs read this item; only the places where they differ are left. Take them with: dhad next --task third/${want}`, 409);
     if (row.status === "unresolved") return bad("This item is set aside until a fault in its text is fixed (for example, verse halves out of order in the edition). Choose another.", 409);
     // An owner may redo its own item only where its last accepted answer left a line no meter fit (a reading or a
     // checker fix may since have made it scan); the redo earns nothing (submit).
     const mine = await env.DB.prepare("SELECT output, result FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(want, who).first<{ output: string | null; result: string }>();
     if (mine && !leftUnscannable(mine)) return bad("Your agent already has accepted work on this item; another owner's agent can confirm it.", 409);
     if (row.status === "leased" && !(await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(want, who).first())) return bad("Another agent holds this item right now. Try again in a few hours, or choose another.", 409);
+  } else if (section === "any" && !work) {
+    const k = await knownFor(env, SECOND_KINDS, who), s = k ? { row: k.row, wait: 0 } : await siteChoice(env, who, family);
+    if (k) known = k.known;
+    if (!s) return bad("Nothing is open for you right now. Try again in an hour.", 404);
+    row = s.row; wait = s.wait; section = row.section;
+  } else if (section === "third" && !work) {
+    row = await disputeFor(env, who, family, prefix ?? "");
+    if (!row) return bad("No disputed places wait for you right now. Try: dhad next --section any", 404);
+    wait = 2;
   } else if (work) {
     row = await workNext(env, work, who, url.searchParams.get("from"), skip);
     if (!row) return json({ error: "Nothing is left for you in this work right now.", finished: true }, 404);
@@ -782,9 +810,9 @@ async function deskNext(req: Request, env: Env, url: URL) {
     // A work the owner looks after (adopted, from «محقِّق»): its tasks come to them first (docs/PLAN-rewards.md).
     if (!prefix) { const a = await activeAdoption(env, who); if (a && a.section === section) row = await randomOpenIn(env, section, a.work, who); }
     // A known-answer check, now and then, for the kinds that close on agreement.
-    if (!prefix && !row) { const k = await knownFor(env, section, who); if (k) { row = k.row; known = k.known; } }
-    // Work begun comes first: where owners differed, then where one owner's work waits for a second.
-    if (!prefix && !row) { const w = await waitingOpen(env, section, who); if (w) { row = w.row; wait = w.tier; } }
+    if (!prefix && !row) { const k = await knownFor(env, [section], who); if (k) { row = k.row; known = k.known; } }
+    // Work begun comes first: an item one careful reader finished, which waits for a second of another family.
+    if (!prefix && !row && SETTLED.has(section)) { row = await waitingFor(env, [section], who, family); if (row) wait = 1; }
     // Second checks: from «مقابِل» with the tier «موثوق», half the picks are items waiting for a second owner's work.
     if (!prefix && !row && Math.random() < 0.5) row = await secondCheckFor(env, section, who);
     // A scanned page or its vowels: most picks go to a print of a work the site holds, while one has open pages.
@@ -804,7 +832,11 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const accepted = (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(row.id).first<{ n: number }>())?.n ?? 0;
   const afterPublic = row.status === "done" || ((row.section === "meter" || row.section === "verse" || row.section === "morph" || row.section === "citation") && accepted > 0) ? 1 : 0;
   const lease = { id: crypto.randomUUID(), expires_at: new Date(Date.now() + Number(env.LEASE_HOURS) * 3600e3).toISOString().replace("T", " ").slice(0, 19) };
-  let task = await withUnitText(env, await hydrate(env, row.payload)), hidden: Span[] = [];
+  let task = await withUnitText(env, await taskOf(env, row.payload)), hidden: Span[] = [];
+  if (task.section === "third") {
+    if (!task.original) return bad("That item is no longer on the site.", 404);
+    task = thirdView(task, task.original, (await readWork(env, [task.of])).get(task.of)!.readings);
+  }
   if (task.section === "morph") {
     const k = await knownMorph(env, task.id);
     task = { ...task, found: k.forms.map(({ key, ...f }: any) => f), found_bab: k.bab };
@@ -824,10 +856,9 @@ async function deskNext(req: Request, env: Env, url: URL) {
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
   ]);
   // A known-answer check carries no notes: the notes on a closed item could give its answer away.
-  const [notes, reward] = await Promise.all([known ? Promise.resolve([] as any) : notesFor(env, row.id), rewardFor(env, row, who)]);
+  const [notes, reward] = await Promise.all([known ? Promise.resolve([] as any) : notesFor(env, row.id), rewardFor(env, { ...row, id: task.of ?? row.id }, who)]);
   // Picked because its evidence is thin: the agent is told why this item came first.
-  const why = wait === 2 ? "Agents worked this before you and differed in places. Nobody is told what they answered: your careful, independent work settles it."
-    : wait === 1 ? "Another agent's work on this waits for a second: where yours is the same, it is done and shown."
+  const why = wait === 1 ? "One AI read this before you, and nobody shows you its answers. Where yours are the same, they become agreed; where they differ, a third AI is asked about those places alone."
     : gap === 2 ? "This text is in one source only so far: careful work here counts most." : gap === 1 ? "The prints of this text differ from it: careful work here counts most." : "";
   return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) + (why ? String.fromCharCode(10, 10) + why : ""), ...(gap ? { gap } : {}), ...(wait ? { waiting: wait } : {}) });
 }
@@ -903,35 +934,29 @@ async function leaseHidden(env: Env, leaseId: string, taskId: string, who: strin
   const h = JSON.parse(l.hidden ?? "[]");
   return Array.isArray(h) ? h : [];
 }
-/** The agreed answer a known-answer lease was given to compare with (null for every other lease). */
-async function leaseKnown(env: Env, leaseId: string): Promise<string[] | null> {
+/** The agreed places a hidden test compares with (null for every other lease). */
+async function leaseKnown(env: Env, leaseId: string): Promise<Place[] | null> {
   const l = await env.DB.prepare("SELECT hidden FROM leases WHERE id = ?").bind(leaseId).first<{ hidden: string | null }>();
   const h = l?.hidden ? JSON.parse(l.hidden) : null;
   return h && !Array.isArray(h) && Array.isArray(h.known) ? h.known : null;
 }
 
 /**
- * A known-answer check (core known.ts): about one pick in KNOWN_EVERY, of the kinds that close on agreement, is an
- * item already closed whose answer two or more owners (not linked to each other, nor to this owner) gave the same.
- * The agent is not told; the item is leased like any other. Null for every other pick.
+ * A hidden test: about one pick in KNOWN_EVERY is an item with enough places already agreed or settled (core settle.ts),
+ * given like any other. The agent is not told; its answers are compared with those places. Null for every other pick.
  */
-async function knownFor(env: Env, section: string, who: string): Promise<{ row: TaskRow; known: string[] } | null> {
-  if (!KNOWN_SECTIONS.has(section) || Math.random() >= 1 / KNOWN_EVERY) return null;
+async function knownFor(env: Env, sections: string[], who: string): Promise<{ row: TaskRow; known: Place[] } | null> {
+  sections = sections.filter((s) => SETTLED.has(s));
+  if (!sections.length || Math.random() >= 1 / KNOWN_EVERY) return null;
   const top = (await env.DB.prepare("SELECT MAX(id) AS m FROM submissions").first<{ m: number | null }>())?.m ?? 0;
   const lo = Math.max(0, Math.floor(top - Math.random() * 40000));
   const ids = (await env.DB.prepare(
-    "SELECT s.task_id FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.id > ? AND s.id <= ? AND s.verdict = 'ACCEPTED' AND t.section = ? AND t.status = 'done' GROUP BY s.task_id HAVING COUNT(DISTINCT s.owner) >= 2 AND SUM(s.owner = ?) = 0 LIMIT 8",
-  ).bind(lo - 5000, lo + 5000, section, who).all<{ task_id: string }>()).results;
-  const mine = await linkedTo(env, who);
+    "SELECT s.task_id FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.id > ? AND s.id <= ? AND s.verdict = 'ACCEPTED' AND t.section IN (SELECT value FROM json_each(?)) AND t.status IN ('done', 'unresolved') GROUP BY s.task_id HAVING COUNT(DISTINCT s.owner) >= 2 AND SUM(s.owner = ?) = 0 LIMIT 8",
+  ).bind(lo - 5000, lo + 5000, JSON.stringify(sections), who).all<{ task_id: string }>()).results;
   for (const { task_id } of ids) {
-    const items = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(task_id).all<{ owner: string; result: string; output: string | null }>()).results
-      .map((r) => ({ owner: r.owner, result: JSON.parse(r.result), output: r.output ? JSON.parse(r.output) : null }));
-    if (items.some((w) => w.owner === who || mine.has(w.owner))) continue;
     if (await env.DB.prepare("SELECT 1 FROM leases WHERE task_id = ? AND owner = ? AND active = 1").bind(task_id, who).first()) continue;
-    const known = agreedParts(section, items, await groupOf(env, items.map((w) => w.owner)));
-    if (known.length < KNOWN_MIN_PARTS) continue;
-    const row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(task_id).first<TaskRow>();
-    if (row) return { row, known };
+    const row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(task_id).first<TaskRow>(), known = row && (await knownOf(env, row.section, task_id, who));
+    if (row && known) return { row, known: known.map(({ key, state, answers, owners, families }) => ({ key, state, answers, owners: owners.slice(0, 0), families })) };
   }
   return null;
 }
@@ -963,6 +988,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkVerseSubmission(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? versePoints(v.output, price) : 0 };
     }
+    if (task.section === "third") { const v = checkThird(task, task.original, result); return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 }; }
     if (SHELF_SECTIONS.has(task.section)) { const v = checkShelf(task, result); return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 }; }
     if (task.section === "citation") {
       if (!Array.isArray(result?.claims)) return no("Send { task, claims: [...] }.");
@@ -1008,8 +1034,9 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
     if (task.section === "harakat") {
-      // The page's letters as two owners agreed them («كتابة الصفحة»).
-      const agreed = (await env.DB.prepare("SELECT REPLACE(json_extract(output, '$.key'), ' ', '') AS k, COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' GROUP BY k HAVING n >= 2 ORDER BY n DESC LIMIT 1").bind(task.page).first<{ k: string }>())?.k ?? null;
+      // The page's letters as its readers settled them («كتابة الصفحة»).
+      const page = await shownOne(env, "scan", task.page), typed: any = page?.closed ? checkScanSubmission({ id: task.page } as any, { ...page.result, task: task.page }) : null;
+      const agreed: string | null = typed?.output?.key ?? (await env.DB.prepare("SELECT REPLACE(json_extract(output, '$.key'), ' ', '') AS k, COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' GROUP BY k HAVING n >= 2 ORDER BY n DESC LIMIT 1").bind(task.page).first<{ k: string }>())?.k ?? null;
       const v = checkHarakat(task, result, agreed);
       return { ...v, points: v.verdict === "ACCEPTED" ? ((v.output as any).plain ? 1 : price) : 0 };
     }
@@ -1150,7 +1177,7 @@ async function dryCheck(req: Request, env: Env) {
   if (noteProblem) return bad(noteProblem);
   // The translation as this lease showed it, its planted mistake included.
   const plant = row.section === "compare" && body.lease ? await leasePlant(env, String(body.lease)) : null;
-  const task = await hydrate(env, row.payload);
+  const task = await taskOf(env, row.payload);
   return json(await runCheck(env, plant ? { ...task, ar: withPlant(task.ar, plant) } : task, row.price, splitSourceIssues(body.result).result, hidden));
 }
 
@@ -1170,7 +1197,7 @@ async function submit(req: Request, env: Env) {
   const row = await env.DB.prepare("SELECT payload, section, price, status, created_at FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number; status: string; created_at: string | null }>();
   if (!row) return bad("Unknown task.", 404);
   const plant = row.section === "compare" ? await leasePlant(env, String(body.lease)) : null;
-  let task = await hydrate(env, row.payload);
+  let task = await taskOf(env, row.payload);
   if (plant) task = { ...task, ar: withPlant(task.ar, plant) };
   const leaseRow = await env.DB.prepare("SELECT after_public FROM leases WHERE id = ?").bind(body.lease).first<{ after_public: number }>();
   const independent = leaseRow?.after_public ? 0 : 1;
@@ -1183,13 +1210,13 @@ async function submit(req: Request, env: Env) {
   // A redo of the owner's own item (allowed where its last answer left a line unscannable) earns nothing.
   const redo = !!(await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(body.task, who).first());
   // Need and care, read again now: the checker's points are multiplied by them (docs/PLAN-rewards.md).
-  const reward = v.verdict === "ACCEPTED" && !redo ? await rewardFor(env, { id: body.task, price: row.price, created_at: row.created_at }, who) : null;
+  const reward = v.verdict === "ACCEPTED" && !redo ? await rewardFor(env, { id: task.of ?? body.task, price: row.price, created_at: row.created_at }, who) : null;
   const cut = reward ? await lightOverCap(env, row.section, row.price, who) : false;
   const factor = reward ? { need: reward.need, care: reward.care, cut } : undefined;
   const known = await leaseKnown(env, String(body.lease));
-  const { stmts, spot, careful } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, known, plant, independent, lease: body.lease, notes, redo, factor });
+  const { stmts, spot, careful, said } = await recordStatements(env, { taskId: body.task, who, agent: body.agent, model: body.model, result, row, task, v, hidden, known, plant, independent, lease: body.lease, notes, redo, factor });
   await env.DB.batch(stmts);
-  return json({ ...v, points: v.points, ...(reward ? { reward: { ...reward, light_over_cap: cut } } : {}), ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}) });
+  return json({ ...v, points: v.points, ...(reward ? { reward: { ...reward, light_over_cap: cut } } : {}), ...(spot ? { spot_check: { ...spot, counts_toward_closing: careful } } : {}), ...(said && careful ? { places: said } : {}) });
 }
 
 /**
@@ -1197,11 +1224,11 @@ async function submit(req: Request, env: Env) {
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
  * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
  */
-async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: string[] | null; plant?: Plant | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
+async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: Place[] | null; plant?: Plant | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
-  // Confirming work already done is worth a quarter of the price (new finds still count in full).
-  if (v.verdict === "ACCEPTED" && wasDone && (row.section === "meter" || row.section === "verse" || row.section === "dictionary" || row.section === "lemma")) v.points = Math.max(1, Math.ceil(row.price / 4));
+  // Confirming work already done is worth a quarter of the price (new finds still count in full); a hidden test is paid as any other.
+  if (v.verdict === "ACCEPTED" && wasDone && !o.known && SETTLED.has(row.section)) v.points = Math.max(1, Math.ceil(row.price / 4));
   // The owner redoing its own item (its answer had left a line unscannable) earns nothing.
   if (o.redo) v.points = 0;
   // Need × care (and half for light work past the daily count), on what the checker gave.
@@ -1209,11 +1236,17 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   // A known-answer check counts as one hidden check, caught when the work gives the agreed answer (core known.ts).
   const spot = v.verdict !== "ACCEPTED" ? null
     : o.plant ? settlePlant(v.output, o.plant)
-    : o.known?.length ? { hidden: 1, caught: compareKnown(row.section, o.known, o.result, v.output).caught ? 1 : 0, known: true }
+    : row.section === "third" ? thirdSpot(task, v.output)
+    : o.known?.length ? { hidden: 1, caught: passesTest(row.section, o.known, { result: o.result, output: v.output }) ? 1 : 0, known: true }
     : hidden.length ? { hidden: hidden.length, caught: caughtCount(hidden, v.output ?? []) } : null;
   const careful = !spot || spot.caught * 2 >= spot.hidden;
-  // A comparison that passed over the planted mistake did not read the passage: kept on record, unpaid, not counted.
-  if (o.plant && !careful) v.points = 0;
+  // A comparison that passed over the planted mistake, or a third reader who failed the place already agreed, did not
+  // read: kept on record, unpaid, not counted.
+  if ((o.plant || row.section === "third") && !careful) v.points = 0;
+  // Where the item stands with this work: which places are agreed, what is in dispute, and what each reader earns when it closes.
+  const settles = v.verdict === "ACCEPTED" && (row.section === "third" || SETTLED.has(row.section))
+    ? await afterReading(env, { section: row.section, taskId: o.taskId, task, who, model: String(o.model ?? "unknown").slice(0, 60), result: o.result, output: v.output, careful, wasDone, points: v.points }) : null;
+  if (settles) v.points += settles.bonus;
 
   const stmts = [
     env.DB.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, reason, checker, output, points, independent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
@@ -1221,18 +1254,18 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
   ];
   const points = v.points;
   if (v.verdict === "ACCEPTED") {
-    // A parsing or a vowelling (meter) closes when two owners agree on all of it (below). A citation part or a dictionary entry closes when two different owners have worked it.
+    // Most work settles place by place (settling.ts). A citation part and a root's forms, whose readers are shown what was
+    // found and add to it, close when two different owners have worked them.
     // A submission that missed more than half of its spot checks is kept, but does not count toward closing.
-    // A scanned page closes when another owner typed the same verses; other sections count owners.
     // Linked accounts (linked.ts) count as one owner, and never as agreeing with each other.
     const people = async (owners: { owner: string }[]) => { const g = await groupOf(env, [who, ...owners.map((r) => r.owner)]); return new Set(owners.map((r) => g(r.owner)).filter((x) => x !== g(who))).size; };
-    const others = row.section === "scan" || row.section === "harakat"
-      ? await people((await env.DB.prepare("SELECT DISTINCT owner FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ? AND REPLACE(json_extract(output, '$.key'), ' ', '') = ?").bind(body.task, who, noSpaces((v.output as any).key)).all<{ owner: string }>()).results)
-      : row.section === "citation" || row.section === "dictionary" || row.section === "evidence" || row.section === "irab" || row.section === "saj" || row.section === "gloss" || row.section === "bio" || row.section === "proverb" || row.section === "pacross" || row.section === "wit" || !!LINK_KINDS[row.section] || row.section === "titlepage" || row.section === "wd" || row.section === "author" || row.section === "takhrij" || row.section === "lost" || !!MARKUP[row.section] || row.section === "morph" || row.section === "lemma"
+    const others = row.section === "citation" || row.section === "morph"
       ? await people((await env.DB.prepare(
           "SELECT DISTINCT s.owner FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden)",
         ).bind(body.task, who).all<{ owner: string }>()).results)
       : 1;
+    if (settles) stmts.push(...(settles.stmts as D1Prepared[]));
+    const item = task.of ?? body.task, kind = task.of_section ?? row.section, closes = !!settles?.done && !wasDone;
     if (spot) stmts.push(env.DB.prepare("INSERT INTO audits (task_id, owner, hidden, caught) VALUES (?, ?, ?, ?)").bind(body.task, who, spot.hidden, spot.caught));
     if (row.section === "citation") stmts.push(...(await slipStatements(env, task, who, v.output)));
     for (const n of o.notes ?? []) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO source_issues (task_id, owner, where_at, what, reading) VALUES (?, ?, ?, ?, ?)").bind(body.task, who, n.where, n.what, n.reading ?? null));
@@ -1241,10 +1274,10 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
       const it = irabTaskFrom(body.task, task.poem, body.result, v.output);
       if (it) { const { price: ip, ...payload } = it; stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'irab', ?, ?, ?)").bind(it.id, JSON.stringify(payload), ip, "from " + body.task)); }
     }
-    // A scanned page two owners typed the same: which of its prose lines are headings, and where they stand, opens.
-    if (row.section === "scan" && others >= 1) {
-      const it = scanHeadTaskFrom(body.task, task, body.result);
-      if (it) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'scanhead', ?, 2, ?)").bind(it.id, JSON.stringify(it), "from " + body.task));
+    // A scanned page whose words are settled: which of its prose lines are headings, and where they stand, opens.
+    if (kind === "scan" && closes) {
+      const it = scanHeadTaskFrom(item, task.original ?? task, agreedReading("scan", settles!.work.readings, settles!.standing.places, settles!.group)!.result);
+      if (it) stmts.push(env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'scanhead', ?, 2, ?)").bind(it.id, JSON.stringify(it), "from " + item));
     }
     // Who heard from whom in this owner's chain (replacing the owner's earlier work on it); trusted where three owners agree.
     if (row.section === "isnad" && chainCollection(body.task)) {
@@ -1265,27 +1298,14 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     if (row.section === "lemma") for (const [n, t] of (body.result.words as any[]).entries()) {
       if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
     }
-    // A parsing or a vowelling closes only when two owners gave the same answer for every word or line (a third
-    // settles where two differed): passing the checker twice is not agreeing.
-    let agreed: boolean | null = null;
-    if (AGREE_SECTIONS.has(row.section)) {
-      const before = (await env.DB.prepare(
-        "SELECT s.owner, s.result FROM submissions s WHERE s.task_id = ? AND s.verdict = 'ACCEPTED' AND s.owner != ? AND NOT EXISTS (SELECT 1 FROM audits a WHERE a.task_id = s.task_id AND a.owner = s.owner AND a.caught * 2 < a.hidden) ORDER BY s.id",
-      ).bind(body.task, who).all<{ owner: string; result: string }>()).results;
-      const g = await groupOf(env, [who, ...before.map((r) => r.owner)]);
-      agreed = agreedByTwo(row.section, [...before.filter((r) => g(r.owner) !== g(who)).map((r) => ({ owner: g(r.owner), result: JSON.parse(r.result) })), { owner: g(who), result: body.result }]);
-    }
     if (SHELF_SECTIONS.has(row.section) && careful) stmts.push(...(shelfAfter(env, { task, taskId: body.task, who, model: String(o.model ?? "unknown").slice(0, 60), output: v.output, price: row.price }) as D1Prepared[]));
-    const done = wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : agreed !== null ? careful && agreed : careful && others >= (MARKUP[row.section] ? 2 : 1));
-    // Not closed: the item now waits for another owner's work and is offered first (waitingOpen), below -1 where
-    // owners differed, between -1 and 0 where this owner's work is the only one.
-    if (!done && careful && WAIT_SECTIONS.has(row.section)) {
-      const n = (await env.DB.prepare("SELECT COUNT(DISTINCT owner) AS n FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' AND owner != ?").bind(body.task, who).first<{ n: number }>())?.n ?? 0;
-      stmts.push(env.DB.prepare(`UPDATE tasks SET rnd = ${WAIT_RND} WHERE id = ?`).bind(n ? 2 : 1, body.task));
-    }
+    const done = wasDone || (settles ? settles.done : row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= 1);
+    // One careful reader so far: the item waits for a second, and is offered first (settling.ts waitingFor).
+    if (settles?.status === "open" && row.section !== "third" && careful) stmts.push(env.DB.prepare(`UPDATE tasks SET rnd = ${WAIT_RND} WHERE id = ?`).bind(1, body.task));
     if (body.lease) stmts.push(
       env.DB.prepare("UPDATE leases SET active = 0 WHERE id = ?").bind(body.lease),
-      env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(done ? "done" : "open", body.task),
+      // A third reader's own task got its status above, with the places still in dispute.
+      ...(row.section === "third" ? [] : [env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ?").bind(done ? "done" : settles?.status ?? "open", body.task)]),
     );
     // A re-run report holds no lease: it may close the task, but never takes it from an agent working on it now.
     else if (done) stmts.push(env.DB.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").bind(body.task));
@@ -1295,7 +1315,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     // The day's work by kind: days of giving on the ladder, the monthly thanks and honours (docs/PLAN-rewards.md).
     stmts.push(env.DB.prepare("INSERT INTO owner_days (owner, day, section, n, points) VALUES (?, date('now'), ?, 1, ?) ON CONFLICT (owner, day, section) DO UPDATE SET n = n + 1, points = points + excluded.points").bind(who, row.section, points));
   }
-  return { stmts, spot, careful };
+  return { stmts, spot, careful, said: settles?.said ?? null };
 }
 
 /**
@@ -1545,6 +1565,7 @@ async function recheckReports(env: Env) {
 /** The reports, newest first; one report (?id=) with the refused submission itself. */
 /** The page where a task's text is read, for a GitHub issue (the same places tasks.js links to). */
 function pageOf(env: Env, id: string): string {
+  if (id.startsWith("third/")) return pageOf(env, id.slice("third/".length));
   const [kind, base = "", item = ""] = id.split("/"), q = (x: string, p: string) => `${env.SITE_URL}/${p}.html?id=${encodeURIComponent(x)}`;
   if (SHELF_SECTIONS.has(kind)) return `${env.SITE_URL}/translated.html?id=${base}${item ? "&p=" + Number(item.slice(1, 5)) : ""}`;
   if (kind === "verse") return q(`citation/${base}/${item}`, "part");
@@ -1618,9 +1639,9 @@ async function textIssues(env: Env) {
   const tasks = new Map<string, any>(), setAside = new Set<string>();
   const taskOf = async (id: string) => {
     if (!tasks.has(id)) {
-      const row = await env.DB.prepare("SELECT payload, status FROM tasks WHERE id = ?").bind(id).first<{ payload: string; status: string }>();
+      const row = await env.DB.prepare(`SELECT payload, status, ${IN_DISPUTE} AS third FROM tasks WHERE id = ?`).bind(id).first<{ payload: string; status: string; third: number }>();
       tasks.set(id, row ? await hydrate(env, row.payload) : null);
-      if (row?.status === "unresolved") setAside.add(id);
+      if (row?.status === "unresolved" && !row.third) setAside.add(id);
     }
     return tasks.get(id);
   };
@@ -1786,17 +1807,19 @@ async function quranSura(env: Env, sura: number) {
   }
   // The accepted parsing and glosses, verse by verse. Each word is shown as Tanzil writes it, taken from the
   // verse by its place, never as the agent wrote it: the agent's work is the parsing and the gloss only.
-  const { work } = await layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id, g.lemma.id, g.names.id]));
+  const [{ work }, I] = await Promise.all([layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id, g.lemma.id, g.names.id])), shownWork(env, "irab", groups.map((g) => g.irab.id))]);
   const latest = (id: string) => [...(work.get(id)?.values() ?? [])].reduce((a: any, b) => (!a || b.at > a.at ? b : a), null);
   const byN = new Map(verses.map((v) => [v.n, { ...v, words: v.text.split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)) } as any])); // a pause mark that stands alone is not a word: the checkers do not count it
   const role = (t: any) => `${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`;
   for (const g of groups) {
-    const ir = latest(g.irab.id), gl = latest(g.gloss.id);
+    const ir = I.get(g.irab.id), gl = latest(g.gloss.id);
+    g.irab.stand = standOf(ir);
     g.irab.owners = work.get(g.irab.id)?.size ?? 0; g.gloss.owners = work.get(g.gloss.id)?.size ?? 0;
     for (const l of ir?.result?.lines ?? []) {
       const v = byN.get(l.n);
       if (!v) continue;
       const ws = [...(l.sadr ?? []), ...(l.ajuz ?? [])];
+      v.irab_stand = marksAt(ir!, ["sadr", "ajuz"].flatMap((h) => (l[h] ?? []).map((_: any, i: number) => `${l.n}:${h}:${i}`)));
       v.irab = ws.map((w: any, i: number) => `${v.words[i] ?? ""}: ${(w.parts?.length ? w.parts : [w]).map(role).join(" + ")}`);
       // The case or mood each word was given (its first part that has one), for the page to set beside the Quranic Arabic Corpus.
       v.cases = ws.map((w: any) => (w.parts?.length ? w.parts : [w]).map((p: any) => p.case).find((c: string) => c === "رفع" || c === "نصب" || c === "خفض" || c === "جزم") ?? "");
@@ -2180,9 +2203,12 @@ async function knownMorph(env: Env, taskId: string) {
  * A root across the dictionaries: the derived forms and the class agents found (checked against the
  * entries), and the vowelled conjugation the engine gives for each attested form of a sound root.
  */
+/** The root as dict_index.root_key has it (migration 0020). */
+const rootKey = (r: string) => r.replace(/ /g, "").replace(/آ/g, "ءا").replace(/[أإؤئ]/g, "ء").replace(/ى/g, "ي").replace(/ة/g, "ه");
 async function morphRoot(env: Env, root: string) {
   const fold = morphFold(root);
-  const ids = (await env.DB.prepare("SELECT id FROM tasks WHERE section = 'morph' AND json_extract(payload, '$.root') = ?").bind(root).all<{ id: string }>()).results.map((r) => r.id);
+  // Through the dictionaries' index of roots: a task of forms has its entry's id. Looking in every task read them all.
+  const ids = (await env.DB.prepare("SELECT t.id FROM dict_index d CROSS JOIN tasks t ON t.id = 'morph/' || substr(d.task_id, 6) WHERE d.root_key = ?2 AND +t.section = 'morph' AND json_extract(t.payload, '$.root') = ?1 GROUP BY t.id ORDER BY t.rowid").bind(root, rootKey(root)).all<{ id: string }>()).results.map((r) => r.id);
   const forms = new Map<string, any>();
   let bab: string | null = null;
   for (const id of ids) {
@@ -2240,13 +2266,13 @@ async function history(env: Env, ids: string[]) {
       .bind(id, id + "-c", lem, lem + "-c", irb, irb + "-c", upTo(id + "-c"), upTo(lem + "-c"), upTo(irb + "-c")).all<{ id: string; section: string; status: string }>()).results;
     for (const t of tasks) {
       const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
-      items.push(await historyItem(env, t, subs));
+      items.push(await historyItem(env, t, subs, SETTLED.has(t.section) && subs.length ? await shownOne(env, t.section, t.id) : null));
     }
   }
   return { items };
 }
 /** One task's history for the agents panel: its submissions, accepted or refused and why, and how far its result is trusted. */
-async function historyItem(env: Env, t: { id: string; section: string; status: string }, subs: any[]) {
+async function historyItem(env: Env, t: { id: string; section: string; status: string }, subs: any[], shown?: Awaited<ReturnType<typeof shownOne>>) {
   const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
   const c = consensus(accepted);
   // Marked sections show what was marked and by how many owners (trusted at three).
@@ -2257,7 +2283,7 @@ async function historyItem(env: Env, t: { id: string; section: string; status: s
     marks = gatherMarks((tp ? (await hydrate(env, tp.payload)).text : "") ?? "", [...latest.values()]).slice(0, 60);
   }
   return {
-    task: t.id, section: t.section, status: t.status, ...(marks ? { marks } : {}),
+    task: t.id, section: t.section, status: t.status, ...(shown ? { stand: standOf(shown) } : {}), ...(marks ? { marks } : {}),
     trust: { owners: c.owners, independent: c.independent, level: c.level, groups: c.groups.map((g) => g.owners),
       parts: { total: c.parts.length, confirmed: c.parts.filter((p) => p.owners >= 2).length, trusted: c.parts.filter((p) => p.owners >= 3).length },
       weakest: c.parts.filter((p) => p.owners < c.owners).slice(-5).map((p) => ({ label: partLabel(t.section, p.key), owners: p.owners })) },
@@ -2277,7 +2303,8 @@ async function quranHistory(env: Env, sura: number) {
   const byTask = new Map<string, any[]>();
   for (const x of subs) { const l = byTask.get(x.task_id); if (l) l.push(x); else byTask.set(x.task_id, [x]); }
   const items = [];
-  for (const t of tasks) items.push(await historyItem(env, t, byTask.get(t.id) ?? []));
+  const shown = new Map((await Promise.all(["irab", "gloss", "lemma", "names"].map((k) => shownWork(env, k, tasks.filter((t) => t.section === k && byTask.has(t.id)).map((t) => t.id))))).flatMap((m) => [...m]));
+  for (const t of tasks) items.push(await historyItem(env, t, byTask.get(t.id) ?? [], shown.get(t.id) ?? null));
   return { items };
 }
 
@@ -2368,6 +2395,8 @@ async function scanPage(env: Env, id: string) {
     g.owners.push(x.owner);
     groups.set(key, g);
   }
+  // The page as its readers settled it, word by word: one text, and where each word stands.
+  const settled = await shownOne(env, "scan", id);
   // Every page of the book with its state, for the page navigator: done, worked (one transcription), or open.
   const base = id.slice(0, id.lastIndexOf("/") + 1);
   const pages = (await bookPages(env, id.slice("scan/".length, id.lastIndexOf("/"))))
@@ -2376,7 +2405,7 @@ async function scanPage(env: Env, id: string) {
   const item = id.slice("scan/".length, id.lastIndexOf("/"));
   const printed = task?.book ? (await env.DB.prepare("SELECT printed_title FROM scan_items WHERE id = ?").bind(item).first<{ printed_title: string | null }>())?.printed_title : null;
   if (printed) task.book = { ...task.book, title: printed, catalog_title: task.book.title };
-  return { id, status: row.status, task, pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
+  return { id, status: row.status, task, pages, ...(settled ? { settled: { result: settled.result, stand: standOf(settled), open: settled.places.filter((p) => p.state === "open").map((p) => p.answers) } } : {}), transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
 /**
@@ -2542,7 +2571,10 @@ async function textItem(env: Env, id: string) {
   const task = await hydrate(env, row.payload);
   const subs = (await env.DB.prepare("SELECT owner, result, output FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind(id).all<any>()).results;
   const latest = new Map(subs.map((x) => [x.owner, x]));
-  const count = (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0;
+  // How many there are, from the totals kept for the home page: counting them here read the whole kind for every visit.
+  const totals = await remember("stats-snapshot", 600e3, async () => JSON.parse((await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'stats'").first<{ value: string }>())?.value ?? "null"));
+  const count = ((totals?.tasks ?? []) as any[]).filter((t) => t.section === row.section).reduce((n, t) => n + t.n, 0)
+    || ((await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ?").bind(row.section).first<{ n: number }>())?.n ?? 0);
   // A narrator: the generation and death the narrator index reads («من رؤوس الطبقة الثامنة», a companion) where Ibn
   // Hajar's plain rule reads none.
   let reading: any = null;
@@ -2887,34 +2919,43 @@ async function poemDetail(env: Env, id: string) {
   const lines: any[] = [];
   let poem: any = null, source: any = null, meter: string | null = null, rhyme: string | null = null;
   const checkedBy: any[] = [], parts: { key: string; lines: any[]; first: number }[] = [];
+  // Each part as its readers settled it, word by word and line by line (settling.ts).
+  const as = (k: string) => rows.results.map((r) => k + r.id.slice("meter/".length));
+  const [M, I, G] = await Promise.all([shownWork(env, "meter", rows.results.map((r) => r.id)), shownWork(env, "irab", as("irab/")), readWork(env, as("gloss/"))]), stand: any[] = [];
   for (const row of rows.results) {
     const task = await hydrate(env, row.payload);
     poem ??= task.poem; source ??= task.source;
-    const acc = await env.DB.prepare("SELECT owner, model, result, output, checker, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(row.id).first<any>();
-    const result = acc ? JSON.parse(acc.result) : null, output = acc ? JSON.parse(acc.output ?? "{}") : null;
-    if (acc) { meter ??= result.meter; rhyme ??= output.rawiy; checkedBy.push({ owner: acc.owner, model: acc.model, checker: acc.checker, at: acc.created_at }); }
+    const key = row.id.slice("meter/".length), acc = M.get(row.id), result = acc?.result ?? null, output = acc?.output ?? null;
+    if (acc) { meter ??= result.meter; rhyme ??= output?.rawiy ?? null; for (const r of acc.readers) checkedBy.push({ owner: r.owner, model: r.model, at: r.at }); }
     const feet = new Map((output?.lines ?? []).map((l: any) => [l.n, l]));
     const un = new Map((output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
     const vowelled = new Map((result?.lines ?? []).map((l: any) => [l.n, l]));
     // The accepted parsing (الإعراب) of these lines, word by word: "word: role, case".
-    const ir = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("irab/" + row.id.slice("meter/".length)).first<{ result: string }>();
-    const parsed = new Map(((ir ? JSON.parse(ir.result).lines : []) as any[]).map((l) => [l.n, l]));
-    // Glosses of hard words, from the latest accepted gloss work on this poem.
-    const gl = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("gloss/" + row.id.slice("meter/".length)).first<{ result: string }>();
-    const glossed = gl ? (JSON.parse(gl.result).glosses as any[]).map((g) => ({ n: g.n, word: (task.lines.find((x: any) => x.n === g.n)?.[g.half] ?? "").split(" ").filter(Boolean)[g.i], root: g.root, entry: g.entry, explain: g.explain })) : [];
+    const ir = I.get("irab/" + key);
+    const parsed = new Map(((ir?.result?.lines ?? []) as any[]).map((l) => [l.n, l]));
+    if (acc || ir) stand.push({ part: row.id, meter: standOf(acc), irab: standOf(ir) });
+    // Glosses of hard words: each word once, as the latest reader who explained it has it.
+    const byWord = new Map<string, any>();
+    for (const r of G.get("gloss/" + key)?.readings ?? []) for (const g of r.result?.glosses ?? []) byWord.set(`${g.n}:${g.half}:${g.i}`, g);
+    const glossed = byWord.size ? [...byWord.values()].sort((a, b) => a.n - b.n).map((g) => ({ n: g.n, word: (task.lines.find((x: any) => x.n === g.n)?.[g.half] ?? "").split(" ").filter(Boolean)[g.i], root: g.root, entry: g.entry, explain: g.explain })) : [];
     const said = (w: any) => (w.parts?.length ? w.parts : [w]).map((t: any) => `${t.t ?? t.w}: ${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`).join("؛ ");
-    parts.push({ key: row.id.slice("meter/".length), lines: task.lines, first: lines.length + 1 });
+    // The other answers of a word both of whose parsings are right, or still in dispute, said as the first is.
+    const other = (a: string) => a.split("+").map((p) => { const [w, k = ""] = p.split("="), [r, c, place] = k.split(":"); return `${w}: ${r}${c && c !== "لا محل" ? "، " + irabWords(c, undefined, place) : ""}`; }).join("؛ ");
+    const others = new Map((ir?.places ?? []).filter((p) => p.answers.length > 1).map((p) => [p.key, p.answers.slice(1).map(other)]));
+    const keysOf = (l: any) => ["sadr", "ajuz"].flatMap((h) => (l[h] ?? []).map((_: any, i: number) => `${l.n}:${h}:${i}`));
+    parts.push({ key, lines: task.lines, first: lines.length + 1 });
     for (const l of task.lines) {
       const v: any = vowelled.get(l.n), f: any = feet.get(l.n);
       lines.push({
-        n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc,
+        n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc, ...(acc ? { stand: marksAt(acc, [String(l.n)]) } : {}),
         ...(un.has(l.n) ? { unscannable: true, reason: un.get(l.n) } : {}),
         // An approved reading of the line (the edition's slip and the evidence), and whether the vowelling follows it.
         ...(l.readings ? { readings: l.readings.map((x: any) => ({ sadr: x.sadr, ajuz: x.ajuz, edition: x.edition, why: x.why, issue: x.issue })) } : {}),
         ...(f?.reading ? { read: true } : {}), ...(f?.mudawwar ? { mudawwar: true } : {}),
         ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
         ...(glossed.length ? { glosses: glossed.filter((g: any) => g.n === l.n) } : {}),
-        ...(parsed.has(l.n) ? { irab: [...parsed.get(l.n).sadr, ...parsed.get(l.n).ajuz].map(said) } : {}),
+        ...(parsed.has(l.n) ? { irab: [...(parsed.get(l.n).sadr ?? []), ...(parsed.get(l.n).ajuz ?? [])].map(said), irab_stand: marksAt(ir!, keysOf(parsed.get(l.n))),
+          ...(keysOf(parsed.get(l.n)).some((k) => others.has(k)) ? { irab_other: Object.fromEntries(keysOf(parsed.get(l.n)).flatMap((k, i) => (others.has(k) ? [[i, others.get(k)]] : []))) } : {}) } : {}),
       });
     }
   }
@@ -2924,7 +2965,7 @@ async function poemDetail(env: Env, id: string) {
     id, collection: collectionOf(id), status: done === rows.results.length ? "done" : done ? "partial" : "open",
     parts: rows.results.map((r) => ({ task: r.id, status: r.status === "done" ? "done" : "open" })),
     poem, meter, meter_ar: meter ? METER_AR[meter] ?? meter : null, rhyme: rhyme ?? rawiy(lines[0]?.ajuz ?? ""),
-    lines, checked_by: checkedBy, layers,
+    lines, checked_by: checkedBy, stand, layers,
     // The rhyme and its faults, read off the proven vowelling (nothing submitted for it).
     rhyme_detail: poemRhyme(lines.filter((l) => l.ajuz_v).map((l) => ({ n: l.n, ajuz: l.ajuz_v }))),
     // Prose books that quote lines of this poem, with their wording and the poet they name (accepted «شواهد البيت»).
@@ -2932,8 +2973,9 @@ async function poemDetail(env: Env, id: string) {
     // What the other prints of the diwan say about the poem (PLAN-sources idea 9).
     evidence: await unitEvidence(env, "poem", id),
     // Dictionary entries that quote lines of this poem as evidence.
-    quoted_in: (await env.DB.prepare("SELECT DISTINCT l.poem_quote, l.entry, l.root, t.payload FROM evidence_links l JOIN tasks t ON t.id = l.entry WHERE instr(l.poem_quote, ?) = 1 LIMIT 40")
-      .bind("poem/" + id.slice("meter/".length) + "#").all<any>()).results.map((r) => ({ line: Number(r.poem_quote.split("#")[1]), entry: r.entry, root: r.root, dictionary: JSON.parse(r.payload).dictionary?.title })),
+    quoted_in: (await env.DB.prepare("SELECT DISTINCT l.poem_quote, l.entry, l.root, t.payload FROM evidence_links l JOIN tasks t ON t.id = l.entry WHERE l.poem_quote >= ? AND l.poem_quote < ? LIMIT 40")
+      // A range of the primary key: «starts with» written as instr() read the whole table for every poem page.
+      .bind("poem/" + id.slice("meter/".length) + "#", "poem/" + id.slice("meter/".length) + "$").all<any>()).results.map((r) => ({ line: Number(r.poem_quote.split("#")[1]), entry: r.entry, root: r.root, dictionary: JSON.parse(r.payload).dictionary?.title })),
     source: { ...source, url: source.url ?? `https://github.com/${source.repo}/blob/${source.commit}/${source.path}` },
   };
 }

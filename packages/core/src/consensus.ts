@@ -90,6 +90,10 @@ export function partsOf(section: string, result: any, output: any): string[] {
   switch (section) {
     case "meter":
       return [`meter:${result?.meter}`, ...(result?.lines ?? []).map((l: any) => (l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`))];
+    case "verse":
+      return (result?.lines ?? []).map((l: any) => (l.not_verse ? `${l.n}:prose` : l.unscannable ? `${l.n}:unscannable` : `${l.n}:${sameReading(l.sadr)}|${sameReading(l.ajuz)}`));
+    case "spell":
+      return (result?.entries ?? []).map((e: unknown) => ws(String(e)));
     case "citation":
       return (Array.isArray(output) ? output : []).map((c: any) => `${c.start}-${c.end}:${[...c.refs].sort().join(",")}`);
     case "irab": {

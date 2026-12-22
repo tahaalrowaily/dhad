@@ -147,6 +147,13 @@ export function nearKeys(section: string, first: Iterable<string>, later: Iterab
   return out;
 }
 
+/** A title page's field as it is compared: vowels, hamza forms, capitals and a loose «و» aside; a year by its number, a town by its name. */
+const foldField = (field: string, s: string) => {
+  const t = s.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/(^|\s)و\s+(?=[ء-ي])/g, "$1و").replace(/\s+/g, " ").trim().toLowerCase();
+  if (field === "year") return (t.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).match(/\d{3,4}/g) ?? [t]).join(" ");
+  return field === "place" ? t.replace(/^(?:ب?(?:مدينه|بلده|محروسه) |ب(?=ال|مصر|بيروت|دمشق|بغداد|بولاق))/, "") : t;
+};
+
 /** The parts of one accepted result, each a short key; the same work gives the same keys. */
 export function partsOf(section: string, result: any, output: any): string[] {
   const ws = (s: string) => String(s ?? "").replace(/\s+/g, " ").trim();
@@ -190,7 +197,7 @@ export function partsOf(section: string, result: any, output: any): string[] {
       return output?.unknown ? ["unknown"] : [`died:${output?.died_ce}`, `free:${output?.free ? "yes" : "no"}`];
     case "titlepage": // the page's words, field for field, letters folded
       if (output?.absent) return ["absent"];
-      return (output?.links ?? []).map((l: any) => `${l.field}:${String(l.quote?.text ?? "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim()}`);
+      return (output?.links ?? []).map((l: any) => `${l.field}:${foldField(l.field, String(l.quote?.text ?? ""))}`);
     case "occasion": case "quotedby": case "difev": case "record": case "place": case "sense": case "first": case "across": case "nihaya": case "sharh": case "books": case "nuzul":
       return (output?.links ?? []).map((l: any) => `${l.id}:${l.yes ? "yes" : "no"}:${l.field ?? ""}:${l.reading ?? ""}:${l.quote?.start ?? ""}-${l.quote?.end ?? ""}`);
     case "wit":

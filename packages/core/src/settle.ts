@@ -115,6 +115,8 @@ export function relate(section: string, a: string, b: string): Relation {
   if (section === "meter" || section === "verse" || section === "harakat") return marksWithin(a, b) || marksWithin(b, a) ? "finer" : "conflict";
   // The same yes shown by another place of the passage is the same yes.
   if (PASSAGES.has(section)) { const bare = (s: string) => s.split(":").map((x) => (/^\d*-\d*$/.test(x) ? "" : x)).join(":"); return bare(a) === bare(b) ? "finer" : "conflict"; }
+  // A title page: one copied the field with more of what stands beside it (a rank, a quarter of the town, the volume). «شرح ديوان …» is another book than the diwan.
+  if (section === "titlepage") { const [s, l] = a.length < b.length ? [a, b] : [b, a]; return l.startsWith(s + " ") || (l.endsWith(" " + s) || l.endsWith(" ب" + s) ? !/(?:^| )(?:شرح|مختصر|حاشيه|تلخيص|تهذيب|ذيل|فهرس|نقد|مفتاح|تعليق|منتخب)/.test(l.slice(0, -s.length)) : false) ? "finer" : "conflict"; }
   // A name marked, and the same name marked and linked to its entry.
   if (section === "isnad") return a.split("=")[0] === b.split("=")[0] && (!a.includes("=") || !b.includes("=")) ? "finer" : "conflict";
   if (section !== "irab") return "conflict";

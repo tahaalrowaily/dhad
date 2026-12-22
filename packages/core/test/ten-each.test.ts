@@ -83,6 +83,13 @@ test("modern terms: «I found nothing» is no word against another's proven find
   assert.equal(standingOf("colophon", [none("x", "claude"), r("y", "gpt", { words: "تم الكتاب" })]).open.includes("none"), true);
 });
 
+test("a title page: the same field with a rank, a quarter or other capitals is the same; a commentary is another book", () => {
+  const L = (o: Record<string, string>) => ({ links: Object.entries(o).map(([field, text]) => ({ field, quote: { text } })) }), r = (owner: string, family: string, o: Record<string, string>) => ({ owner, family, result: {}, output: L(o) });
+  const st = (a: Record<string, string>, b: Record<string, string>) => Object.fromEntries(settle("titlepage", [r("x", "claude", a), r("y", "gpt", b)]).map((p) => [p.key, p.state]));
+  assert.deepEqual(st({ title: "مبادئ الحساب", author: "محمد قاسم و حسين حسني", place: "مجريط", year: "١٨٨٦", publisher: "E. J. BRILL" }, { title: "مبادئ الحساب الجزء الأول", author: "محمد قاسم وحسين حسني", place: "مدينة مجريط", year: "١٨٨٦ المسيحية", publisher: "E. J. Brill" }), { title: "agreed", author: "agreed", place: "agreed", year: "agreed", publisher: "agreed" });
+  assert.equal(st({ place: "مصر" }, { place: "الفجالة بمصر" }).place, "agreed"); assert.equal(st({ title: "ديوان المتنبي" }, { title: "شرح ديوان المتنبي" }).title, "open"); assert.equal(st({ year: "١٨٨٦" }, { year: "١٨٨٧" }).year, "open");
+});
+
 test("chains: one chain begun a word earlier is the same chain, and so are its men", () => {
   const r = (owner: string, family: string, marks: any[]) => ({ owner, family, result: {}, output: { marks } });
   const st = standingOf("isnad", [r("x", "claude", [{ label: "chain", start: 101, end: 160 }, { label: "narrator", start: 101, end: 105 }, { label: "narrator", start: 120, end: 130, who: "bio/taqrib/1" }]),

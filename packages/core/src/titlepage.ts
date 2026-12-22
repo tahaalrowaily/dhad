@@ -54,7 +54,7 @@ export function checkTitlePage(task: ReturnType<typeof titlePageTask>, sub: any)
     } else {
       // A press of Leiden or Paris prints its own name in Latin letters only.
       if (!words.length && (f === "title" || !/[A-Za-zÀ-ɏ]{2}/.test(v))) return reject(`"${f}" must be copied as printed${f === "title" ? ", in Arabic letters" : ""}`);
-      if (words.length > (f === "title" ? 40 : 25)) return reject(`"${f}" is too long: copy only that field`);
+      if (words.length > 40) return reject(`"${f}" is too long: copy only that field`);
     }
     links.push({ id: "p" + page + "/" + f, yes: true, field: f, quote: { start: 0, end: v.length, text: v.trim() }, source: { title: "صورة صفحة العنوان", ref: `scan/${task.item}/n${String(page).padStart(4, "0")}` } });
   }

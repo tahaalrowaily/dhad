@@ -53,10 +53,8 @@ export async function saidOf(env: SaidEnv, kind: string, n = 24, after = "") {
 
 /** Whatever was taken down in one part of a book, of every kind. An item has a row only once an agent has taken it. */
 export async function saidIn(env: SaidEnv, work: string, part: number) {
-  const kinds = madeKinds(env as any).map((k) => k.kind), rows: any[] = [];
-  for (let i = 0; i < kinds.length; i += 40) {
-    const L = kinds.slice(i, i + 40).map((k) => `${k}/${work}/`);
-    rows.push(...(await env.DB.prepare(`SELECT id, section, payload FROM tasks WHERE (${L.map(() => "(id >= ? AND id < ?)").join(" OR ")}) AND json_extract(payload, '$.book.part') = ? ORDER BY id LIMIT 200`).bind(...L.flatMap((p) => [p, past(p)]), part).all<any>()).results);
-  }
+  // Each kind's rows of this book are looked up by their ids; the same as one long OR reads the whole table (five million rows).
+  const at = JSON.stringify(madeKinds(env as any).map((k) => `${k.kind}/${work}/`));
+  const rows = (await env.DB.prepare("SELECT t.id, t.section, t.payload FROM json_each(?) r CROSS JOIN tasks t ON t.id >= r.value AND t.id < r.value || char(1114111) WHERE json_extract(t.payload, '$.book.part') = ? LIMIT 400").bind(at, part).all<any>()).results.sort((x, y) => (x.id < y.id ? -1 : 1));
   return { of: work, part, items: await items(env, rows) };
 }

@@ -64,3 +64,13 @@ test("a page kept in the cache is dropped once the page is gone", async () => {
   const gone = about.replace("/about", "/books/taken-off"); kept.set(gone, new Response("old", { headers: { "x-until": "1" } }));
   assert.equal(await open("/books/taken-off"), 200); assert.ok(!kept.has(gone)); assert.equal(await open("/books/taken-off"), 404); assert.ok(kept.has(about));
 });
+
+test("a book left out by hand is on no list of the site", () => {
+  const read = (p: string) => JSON.parse(readFileSync(new URL("../../" + p, import.meta.url), "utf8")), D = "apps/site/public/data/";
+  const out = new Set(Object.entries(read("data/citation/titles-ar.json").books).filter(([, b]: any) => b.out).map(([k]) => k)), held = new Set(Object.keys(read("data/scans/held-out.json").books));
+  assert.ok(out.size > 5 && held.size > 50);
+  const left = (id: string) => held.has(id) || out.has(id.split("/").pop()!.split(".").slice(0, 2).join("."));
+  for (const [name, ids] of [["catalog", read(D + "catalog.json").works.map((w: any) => w.id)], ["works", read(D + "site/works.json").rows.map((w: any) => w[0])], ["scans", Object.keys(read(D + "scans.json"))], ["cites", Object.keys(read(D + "cites.json"))]] as const) {
+    assert.ok(ids.length > 1000, name); assert.deepEqual(ids.filter(left), [], name);
+  }
+});

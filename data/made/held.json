@@ -7,6 +7,30 @@
    "laqab": 2,
    "letter": 2,
    "recited": 2
+  },
+  "0325IbnSahlRazi.AkhbarFakhkh.Shamela0117366BK1": {
+   "awail": 5,
+   "distance": 2,
+   "laqab": 4
+  },
+  "0840IbnCabdAllahJundariImamMurtada.TabaqatMuctazila.ShamAY0034646": {
+   "awail": 2,
+   "distance": 1,
+   "laqab": 7,
+   "letter": 11,
+   "naming": 4,
+   "nasab": 1,
+   "office": 4,
+   "recited": 4,
+   "teacher": 6,
+   "works": 20
+  },
+  "0957MuhammadIbnYahyaBahranZaydi.KafilBiNaylSul.Sham19Y0035182": {
+   "maxim": 1,
+   "term": 7
+  },
+  "1346LuisShikhuYasuci.Nasraniyya.Sham19Y0005414": {
+   "coined": 104
   }
  }
 }

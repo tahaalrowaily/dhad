@@ -13,7 +13,9 @@ const C = build(read(D + "site/works.json"), read(D + "site/extra.json"));
 test("every correction names a book or an author of the catalogue, and stands in it", () => {
   const books = new Map<string, any[]>(); for (const w of texts) books.set(bookOf(w), [...(books.get(bookOf(w)) ?? []), w]);
   const keys = new Set([...books.keys()].map((b) => b.split(".")[0]));
-  for (const k of Object.keys(fix.authors)) assert.ok(keys.has(k), k);
+  // A book left out by hand (titles-ar.json) keeps its correction, for the day it comes back.
+  const hand = JSON.parse(readFileSync(new URL("../../data/citation/titles-ar.json", import.meta.url), "utf8")).books, out = new Set(Object.keys(hand).filter((b) => hand[b].out).map((b) => b.split(".")[0]));
+  for (const k of Object.keys(fix.authors)) assert.ok(keys.has(k) || out.has(k), k);
   for (const [b, o] of Object.entries(fix.works) as [string, any][]) { assert.ok(books.has(b), b); for (const w of books.get(b)!) for (const f of ["author", "title", "died"]) if (o[f]) assert.equal(w[f], o[f], b); }
   const seen = new Set<string>();
   for (const [g, l] of Object.entries(fix.genres) as [string, string[]][]) for (const b of l) { assert.ok(!seen.has(b), b + " under two subjects"); seen.add(b); for (const w of books.get(b) ?? assert.fail(b)) if (w.kind === "book") assert.equal(w.genre, g, b); }

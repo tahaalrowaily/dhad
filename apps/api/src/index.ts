@@ -25,6 +25,7 @@ import { parseRef } from "../../../packages/core/src/texts.ts";
 import { shelfTask, checkShelf, shelfNext, mayCompare, mayChoose, chooseAfter, shelfVersions, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
 import { isMade, madeInsert, madeKinds, madeTasks, readWith } from "./made.ts";
+import { saidIn, saidOf } from "./said.ts";
 import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../packages/core/src/records.ts";
 import { FORM_KINDS, checkForm, formBrief, formPoints } from "../../../packages/core/src/forms.ts";
 import { filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
@@ -3311,6 +3312,16 @@ export default {
         return out ? json(out, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown book.", 404);
       }
       // The kinds kept in files, and one kind's works, with how many tasks each has.
+      if (p === "/api/said") {
+        const of = url.searchParams.get("of") ?? "", part = Number(url.searchParams.get("part"));
+        if (!/^[\w.\/-]{3,160}$/.test(of) || !Number.isInteger(part) || part < 1) return bad("Give ?of=<a book's id>&part=<its part's number>.", 400);
+        return edgeCached(`said-in/${encodeURIComponent(of)}/${part}`, 300, () => saidIn(env, of, part));
+      }
+      if (p === "/api/made" && url.searchParams.has("said")) {
+        const kind = url.searchParams.get("kind") ?? "", n = Number(url.searchParams.get("n") ?? 24), after = (url.searchParams.get("after") ?? "").slice(0, 200);
+        if (!isMade(env as any, kind)) return bad("Unknown kind; /api/made lists them.", 404);
+        return edgeCached(`said/${kind}/${n}/${encodeURIComponent(after)}`, 300, () => saidOf(env, kind, n, after));
+      }
       if (p === "/api/made") { const k = url.searchParams.get("kind"); return edgeCached("made/" + encodeURIComponent(k ?? ""), 600, () => made(env).list(k)); }
       if (p === "/api/targets") return edgeCached("targets2", 600, () => sharedTargets(env));
       if (p === "/api/stats") {

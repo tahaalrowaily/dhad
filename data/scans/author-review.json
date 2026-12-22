@@ -1,0 +1,31 @@
+{
+ "about": "The authors of 1901-1930 prints that wait for a death year, looked through by hand on 2026-12-22 (tools/print-authors.ts more). out: a print of an author not to be asked about: a religious book outside the site's rule or a quarrel between schools, an author of the past, or a book that does not fit the site. same: prints whose authors are one man under two spellings, one task for them all.",
+ "out": ["columbia_aco001108", "aub_aco000414", "aub_aco000347", "columbia_aco000025", "columbia_aco001341", "nyu_aco001002", "nyu_aco000557", "princeton_aco000281", "princeton_aco000867", "auc_aco000183", "columbia_aco001100", "princeton_aco001365", "AAlexandrina-144871", "columbia_aco000352", "AAlexandrina-028147", "AAlexandrina-061315", "aub_aco001250", "AAlexandrina-096051", "AAlexandrina-188007", "unset0000unse_p7r0", "aub_aco000667", "aub_aco001305", "aub_aco001338", "princeton_aco003111", "princeton_aco004760", "aub_aco001385", "princeton_aco003488", "McGillLibrary-rbsc_isl_istihdar-al-arwah_ISLM-OCTAVO-328-20611", "princeton_aco002736", "AAlexandrina-075891", "AAlexandrina-028121", "aub_aco003798", "columbia_aco000351", "princeton_aco003392", "nyu_aco000754", "aub_aco002479", "aub_aco003485", "princeton_aco002829", "princeton_aco004148", "princeton_aco004742", "princeton_aco004747", "princeton_aco004763", "aub_aco000821", "aub_aco002212", "aub_aco003134", "aub_aco002747", "auc_aco000762", "columbia_aco000256", "nyu_aco000993", "princeton_aco004415", "AAlexandrina-203066", "aub_aco003356", "columbia_aco002864", "princeton_aco000563", "AAlexandrina-134236", "aub_aco000475", "aub_aco001503", "aub_aco002295", "aub_aco002482", "princeton_aco001564", "AAlexandrina-086903", "aub_aco004381", "columbia_aco001217", "nyu_aco000642", "AAlexandrina-156542", "AAlexandrina-161365", "aub_aco000652", "aub_aco000722", "aub_aco001387", "aub_aco001434", "aub_aco001652", "aub_aco002292", "aub_aco002294", "columbia_aco001012", "columbia_aco003168", "princeton_aco002578", "princeton_aco004636", "aub_aco000494", "aub_aco002290", "auc_aco000065", "auc_aco000182", "columbia_aco002884", "princeton_aco002768", "AAlexandrina-151192", "AAlexandrina-153174", "aub_aco000478", "aub_aco000524", "aub_aco001634", "aub_aco002969", "auc_aco000608", "columbia_aco001683", "princeton_aco002655", "princeton_aco003114"],
+ "same": [
+  ["almanaheghseusyn0000dgab", "kitabalmanaheghs0000dgab"],
+  ["columbia_aco002714", "AAlexandrina-140122"],
+  ["unset0000auth_r3t1", "unset0000auth_t9i4"],
+  ["aub_aco000643", "nyu_aco001714"],
+  ["aub_aco001155", "aub_aco000027", "AAlexandrina-027849"],
+  ["aub_aco001380", "princeton_aco004271"],
+  ["auc_aco000763", "AAlexandrina-027872"],
+  ["AAlexandrina-027950", "columbia_aco002415"],
+  ["AAlexandrina-197466", "nyu_aco001171", "AAlexandrina-229376"],
+  ["AAlexandrina-027754", "AAlexandrina-008430"],
+  ["unset0000auth_n5i0", "unset0000unse_a3r3"],
+  ["AAlexandrina-118669", "columbia_aco001715"],
+  ["aub_aco001461", "princeton_aco000586"],
+  ["AAlexandrina-150349", "aub_aco001866"],
+  ["AAlexandrina-096551", "columbia_aco001080"],
+  ["auc_aco000440", "aub_aco001375"],
+  ["AAlexandrina-149190", "auc_aco000246"],
+  ["aub_aco001723", "princeton_aco003656"],
+  ["AAlexandrina-095253", "columbia_aco003407"],
+  ["AAlexandrina-161982", "aub_aco000758"],
+  ["aub_aco003553", "auc_aco000475"],
+  ["columbia_aco004209", "AAlexandrina-049617"],
+  ["aub_aco003230", "nyu_aco001423"],
+  ["auc_aco000825", "aub_aco001884"],
+  ["AAlexandrina-130859", "aub_aco004507", "princeton_aco002891"]
+ ]
+}

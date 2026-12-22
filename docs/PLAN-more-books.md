@@ -281,6 +281,10 @@ Ten books: six volumes of Mark Twain's letters (pg-3193 to pg-3198, which repeat
 that was in twice (bsb00118385 is MS-BSB-CodArab1328), two Shia works and one of a Sufi order (in two scans). Nothing was
 deleted: a book keeps its rows, and every list, count and pick passes over them.
 
+Twenty-three more entries the same day, found by a search of authors and titles for religious works outside the Sunni
+tradition: five typed books (four Zaydi, one on Christianity among the Arabs) and eighteen scanned ones (twelve Shia, three Ibadi,
+three Christian; three of them in two volumes, so twenty-one scans). Works on language, literature, mathematics and logic by such authors stay.
+
 - translated book: `shelf.kind = 'held'`
 - scanned book: `scan_items.id = 'held:' || id` with `rnd = NULL`, and a line in data/scans/held-out.json
 - typed book: `tasks.section = 'held'`, `out` in data/citation/titles-ar.json, and a line in data/made/held.json for its tasks kept in files

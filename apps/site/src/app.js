@@ -2,13 +2,14 @@
 import { CARD, page } from "./parts.js";
 import { loadWorks } from "./works.js";
 import { Busy } from "./data.js";
-import { none } from "./kit.js";
+import { HOST, none } from "./kit.js";
 import { V } from "./version.js";
 import { old } from "./old.js";
 import { route } from "./routes.js";
 import { seo } from "./seo.js";
 
 const HTML = { "content-type": "text/html; charset=utf-8", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" };
+const AWAY = new Set(["www.dhadproject.org", "dhad.pages.dev"]);
 const KEEP = 86400; // how long a page may stand in while a new one is written
 /** «ضاد» without its dot reads «صاد»: the dot comes back to its letter. */
 const lostDot = () => `<div class="l-d" role="img" aria-label="حرف الضاد، ونقطته تعود إلى مكانها"><span aria-hidden="true">ص</span><i></i></div>`;
@@ -28,7 +29,10 @@ async function draw(request, env, url) {
 export async function handle(request, env, { cache = null, waitUntil = (p) => p } = {}) {
   const url = new URL(request.url);
   if (request.method !== "GET" && request.method !== "HEAD") return null;
-  const gone = await old(url, env); if (gone) return new Response(null, { status: 301, headers: { location: gone, "cache-control": "public, max-age=3600" } });
+  // One address for the site: with «www», or at the address it was born with, a page was a second copy of itself to a search engine.
+  const away = AWAY.has(url.hostname); if (away) { url.protocol = "https:"; url.hostname = new URL(HOST).hostname; url.port = ""; }
+  const gone = (await old(url, env)) || (away ? url.pathname + url.search : ""); if (gone && away) return new Response(null, { status: 301, headers: { location: new URL(gone.replace(/^([^?]+?)\/+(?=\?|$)/, "$1"), HOST).href, "cache-control": "public, max-age=3600" } });
+  if (gone) return new Response(null, { status: 301, headers: { location: gone, "cache-control": "public, max-age=3600" } });
   if (/\.[a-z0-9]{2,11}$/i.test(url.pathname) && !/^\/(?:sitemap|robots|llms)[\w-]*\.(?:xml|txt)$/.test(url.pathname) && !/^\/scans\//.test(url.pathname)) return null;
   if (url.pathname.length > 1 && url.pathname.endsWith("/")) return new Response(null, { status: 301, headers: { location: url.pathname.replace(/\/+$/, "").replace(/^\/+/, "/") + url.search } });
   const e = { API: env.API, ASSETS: env.ASSETS, ip: request.headers.has("cf-connecting-ip") ? (request.headers.get("cf-connecting-ip") + url.pathname).slice(0, 300) : "" };

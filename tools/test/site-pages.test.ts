@@ -22,6 +22,15 @@ const ask = async (p: string) => { const r = (await handle(new Request("https://
 const LISTS = ["/log", "/translations"];
 const FIXED = ["/", "/about", "/trust", "/log", "/sources", "/library", "/search", "/quran", "/hadith", "/poetry", "/books", "/language", "/authors", "/meters", "/dictionaries", "/scans", "/narrators", "/proverbs", "/translations", "/give", "/agents", "/use", "/use/vowels", "/people", ...Object.keys(TOPICS).map((k) => "/topics/" + k)];
 
+test("the site has one address: with www, or at its first address, a page sends to the same page here in one step", async () => {
+  const go = async (u: string) => { const r = (await handle(new Request(u), env))!; return [r.status, r.headers.get("location")]; };
+  assert.deepEqual(await go("https://www.dhadproject.org/quran/2?v=irab"), [301, "https://dhadproject.org/quran/2?v=irab"]);
+  assert.deepEqual(await go("https://www.dhadproject.org/hadith.html?h=bukhari/7054"), [301, "https://dhadproject.org/hadith/bukhari/7054"]);
+  assert.deepEqual(await go("https://dhad.pages.dev/books/"), [301, "https://dhadproject.org/books"]);
+  assert.deepEqual(await go("https://www.dhadproject.org/"), [301, "https://dhadproject.org/"]);
+  assert.equal((await go("https://b9c90d5b.dhad.pages.dev/about"))[0], 200); // a copy made to be looked at stays where it is
+});
+
 test("every page of the site opens, with one heading, its own name, and no gap in its words", async () => {
   const names = new Map<string, string>();
   for (const p of LISTS) assert.equal((await ask(p)).s, 503, p);

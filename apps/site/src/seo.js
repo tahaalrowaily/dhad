@@ -15,6 +15,7 @@ User-agent: *
 Allow: /
 Disallow: /suggest
 Disallow: /*?*frag=1
+Disallow: /report
 
 Sitemap: ${HOST}/sitemap.xml
 `;

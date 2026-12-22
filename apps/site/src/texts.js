@@ -2,7 +2,7 @@
 // text side by side, and the names of those who worked on it.
 import { bare, count, crumbs, day, esc, num, pairs, part, stands } from "./kit.js";
 import { COL } from "./works.js";
-import { bq, prints, srcList } from "./parts.js";
+import { bq, srcList } from "./parts.js";
 import { asset, keep } from "./works.js";
 import { links, maybe, often } from "./data.js";
 
@@ -69,8 +69,7 @@ function tidy(x) { return String(x ?? "").replace(/~~|PageV\d+P\d+|\bms\d+\b|[#%
 /** The prints, then each difference as a pair: here, and there. */
 export function printsPart(P, title = "الطبعات") {
   if (!P.rows.length) return "";
-  const pair = ([a, b]) => `<tr><td>${a ? esc(a) : '<span class="nt">ليست هنا</span>'}</td><td>${b ? esc(b) : '<span class="nt">ليست فيها</span>'}</td></tr>`;
-  return part(title, prints(P.rows) + P.diffs.filter((x) => x[1].length).map(([n, d, k]) => `<table class="fmt dft"><thead><tr><th>هنا</th><th>${n}</th></tr></thead><tbody>${d.map(pair).join("")}</tbody></table>${k > d.length ? `<p class="nt">وهذه أول ${num(d.length)} من ${num(k)}.</p>` : ""}`).join(""));
+  return part(title, srcList(P.rows.map(([n, s, at]) => [n, [s, at].filter(Boolean).join("، "), !/^لم يجده/.test(s)])) + P.diffs.filter((x) => x[1].length).map(([n, d, k]) => `<h4>${n}</h4>${diffList(d)}${k > d.length ? `<p class="nt">وهذه أول ${num(d.length)} من ${num(k)}.</p>` : ""}`).join(""));
 }
 /** One difference: what is here, and what the other print has in its place. */
 const diffRow = ([a, b]) => `<li><span>${a ? esc(a) : '<i>ليست هنا</i>'}</span><b>${b ? esc(b) : '<i>ليست فيها</i>'}</b></li>`;

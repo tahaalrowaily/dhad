@@ -19,7 +19,7 @@
 .stg-n{border-inline-start:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:20px}
 .in .nn{animation:up .5s var(--ease) backwards}.in .nn:nth-child(1){animation-delay:.25s}.in .nn:nth-child(2){animation-delay:.55s}.in .nn:nth-child(3){animation-delay:.85s}.in .nn b .dt{animation:land .45s var(--ease) backwards}.in .nn:nth-child(1) .dt{animation-delay:.7s}.in .nn:nth-child(1) .dt+.dt{animation-delay:1s}.in .nn:nth-child(2) .dt{animation-delay:1.1s}.in .nn:nth-child(2) .dt+.dt{animation-delay:1.4s}.in .nn:nth-child(3) .dt{animation-delay:1.5s}.in .nn:nth-child(3) .dt+.dt{animation-delay:1.8s}
 .bayt{display:inline-grid;font:400 clamp(24px,2.9vw,37px)/1.85 var(--a)}.bayt p{text-align:justify;text-align-last:justify;white-space:nowrap}.bayt.sm{font-size:24px}
-.aya{font:400 clamp(24px,2.7vw,33px)/2.3 var(--q)}
+.hq{font:400 clamp(24px,2.7vw,33px)/2.3 var(--q)}
 .stg .key{display:flex;gap:16px;font:500 15px/1.6 var(--u)}.stg .key span{display:inline-flex;align-items:center;gap:7px}.stg .key span::before{content:"";width:18px;height:4px;background:var(--cc)}
 .kalima{display:flex;gap:.32em;font:700 clamp(84px,11vw,150px)/1.35 var(--a)}.kalima.nm{font-size:clamp(66px,8.5vw,118px)}
 

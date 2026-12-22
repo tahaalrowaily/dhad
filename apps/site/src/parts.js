@@ -148,5 +148,4 @@ export function oldWords(t, hit) {
 /** q: { t, b: book, a: author, d: year of death, h: address, hit } */
 export const bq = (q) => { const lg = String(q.t).length > 460; return `<figure class="bq${lg ? " lg" : ""}"><blockquote>${oldWords(q.t, q.hit)}</blockquote>${lg ? '<button type="button" class="lkb" data-whole aria-expanded="false">النص كاملاً</button>' : ""}${q.b ? `<figcaption><b>${q.h ? `<a href="${esc(q.h)}">${esc(q.b)}</a>` : esc(q.b)}</b><span>${esc([q.a, q.d > 1 ? `ت ${num(q.d)}\u00a0هـ` : ""].filter(Boolean).join("، "))}</span></figcaption>` : ""}</figure>`; };
 export const foldQ = (q, say = "") => fold(esc(q.b), bq({ ...q, b: "" }) + (q.h ? more(q.h, "افتح موضعه") : ""), esc([q.a, q.d > 1 ? `ت ${num(q.d)}\u00a0هـ` : ""].filter(Boolean).join("، ")) + (say ? `</span><span class="sy">${say}` : ""));
-export const prints = (L) => `<ul class="prn">${L.map((x) => `<li><b>${x[0]}</b><span>${x[1]}</span>${x[2] ? `<i>${x[2]}</i>` : ""}</li>`).join("")}</ul>`;
 export { GH };

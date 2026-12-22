@@ -19,6 +19,7 @@ export function taskName(C, id, root) {
   if (b === "hadith") { const c = p[2], n = p[3] ?? ""; return [`${w} الحديث ${num(n.split("-")[0])} في ${COL[c] ?? "كتب الحديث"}`, `/hadith/${c}/${n}`]; }
   if (k === "bio" || k === "across" || (k === "wd" && b === "taqrib")) { const n = Number(p[2] ?? p[1]); return ["ترجمة راوٍ في تقريب التهذيب", n ? "/narrators/" + n : "/narrators"]; }
   if (k === "proverb" || k === "pacross") return ["شرح مثل من " + (b === "askari" ? "جمهرة الأمثال" : "مجمع الأمثال"), `/proverbs/${b}/${Number(it) || ""}`];
+  if (k === "source") { const n = n0(it, /^p0*(\d+)/), x = C.byId.get(b) ?? C.byId.get("citation/" + b); return [`البحث عن مصدر ثانٍ لـ${n ? "قصيدة من " : ""}${x ? "«" + x.title + "»" : "نص"}`, x ? href(x) + (n ? "/" + n : "") : ""]; }
   if (k === "author") return ["مؤلف كتاب مطبوع", "/scans"];
   if (k === "spell") return ["كلمات للمدقق الإملائي", "/use#apps"];
   if (k === "oss") return ["إصلاح العربية في برنامج مفتوح", "/use#apps"];

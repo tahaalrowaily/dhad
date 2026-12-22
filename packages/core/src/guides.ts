@@ -41,6 +41,21 @@ export const GUIDES: Record<string, Guide> = {
     judge: ["\"both\", where it is offered, is for two analyses that scholars do hold side by side, not for doubt."],
     last: "for each place, put your pick into the text and read the sentence again: does it stand?",
   },
+  source: {
+    hard: [
+      "Bring only what you opened yourself and saw our lines in. Never write an address from memory: one that does not open, or does not hold the text, is refused.",
+      "Never copy our lines into \"says\" or anywhere else as if the page had them: the program reads the page.",
+      "Do not sign in, pay, pass a barrier or take a text from a site that forbids it. An address must open for anyone.",
+    ],
+    same: ["One address for one source: the page the text is on, not the site's front page or a search result."],
+    judge: [
+      "Search by the opening words between quotation marks first; then by title and author; then by the names the book went by; then in old spellings and in Latin letters (Diwan, Dīwān, Divan).",
+      "Look where old prints are: archive.org, the HathiTrust and Google Books records, Gallica, the libraries of Berlin, Munich, Halle (MENAdoc), Leiden and Cairo, Qatar Digital Library; and for typed texts Arabic Wikisource, al-Maktaba al-Shamela, and the sites of poetry.",
+      "A print of another editor, or from another manuscript, is worth more than a second copy of ours. If a page says it was typed from the very print we hold, say so in \"looked\" and go on searching.",
+      "Two sources that differ from ours are more useful than five that repeat it.",
+    ],
+    last: "open each address once more: is it the page with the words, and does it open without signing in?",
+  },
   irab: {
     hard: [
       "A present verb after لم، لمّا، لام الأمر، لا الناهية is مجزوم; after أن، لن، كي، إذن منصوب; with neither, مرفوع, unless it ends in نون النسوة or نون التوكيد (مبني). A noun after a حرف جر is مخفوض. There is no exception.",

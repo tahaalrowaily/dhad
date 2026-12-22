@@ -6,7 +6,7 @@ import { HELD, SECTION_OF } from "./held.ts";
 import { Shared } from "./shared.ts";
 import { WORK_ORDER, WHOLE_WORK, idStart, isWork } from "../../../packages/core/src/work-address.ts";
 import {
-  checkMeterSubmission, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
+  checkMeterSubmission, checkSource, sourcePoints, checkRijal, gatherRijal, checkScanHead, gatherScanHeads, scanHeadTaskFrom, checkVerseSubmission, versePoints, checkCitationSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkEvidenceSubmission, evidencePoints, poemRhyme, checkIrab, irabTaskFrom, irabWords, checkSajSubmission, checkGlossSubmission, withWords, prosePlace, samePoet, checkMarkup, gatherMarks, poemSpan, poemText, MARKUP, checkScanSubmission, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, agreedTitle, romanizedTitle, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, checkProverbSubmission, readTaqrib, checkOssSubmission, prOf, programFieldsProblem, fullTask, type PullRequest, lemmaAgreement, consensus, summaryOf, partLabel, morphFold, paradigm, isSound, rootKind, FORMS, type Form, type Bab, citationPoints, slipsIn, sourceInfo, arabicShare, scanHemistich, findMeters, feetArabic, matchKey, wordCount, METERS, rawiy, checkSpellSubmission,
   type MeterTask, type MeterSubmission, type CitationSubmission,
 } from "../../../packages/core/src/index.ts";
 import { HADITH_ORDER, around, findHadith } from "../../../packages/core/src/index.ts";
@@ -24,6 +24,8 @@ import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/sr
 import { parseRef } from "../../../packages/core/src/texts.ts";
 import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
+import { filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
+import { openPage } from "./open-page.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
@@ -176,6 +178,8 @@ async function statsTotals(env: Env) {
         // So are the pages of the printed books (pages.ts).
         const pages = await untouchedTotal(env), sc = counts.find((c: any) => c.section === "scan" && c.status === "open");
         if (sc) sc.n += pages; else if (pages) counts.push({ section: "scan", status: "open", n: pages });
+        // And the tasks kept in files (filed.ts).
+        for (const x of await filedOpen(env)) { const c = counts.find((c: any) => c.section === x.section && c.status === "open"); if (c) c.n += x.n; else counts.push({ section: x.section, status: "open", n: x.n }); }
         return counts.map((c: any) => { const l = lines.get(c.section + "|" + c.status); return l ? { ...c, lines: l.lines, found: l.found } : c; });
       })(),
       // The Quran's tasks belong to the parsing, rare-words, roots and names sections; counted apart for its own row.
@@ -575,6 +579,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines[2] = 'This narrator\'s entry in Taqrib al-Tahdhib ("unit.text") has Wikidata people whose Arabic name fits ("candidates", with their dates). Say which one the entry is about: { task, item: "Q…" }, or { task, item: null } when it is none of them. Judge by the whole entry (the name and lineage, kunya, nisba, generation, death year) against each candidate\'s label, description and dates; a namesake of another time or place is not him. The checker holds a pick to the dates: the entry\'s death year and Wikidata\'s may differ by three years at most. Two owners who pick the same agree.';
     lines.push(`Narrator: ${task.unit?.name}${task.unit?.died_ah != null ? " (died " + task.unit.died_ah + " AH)" : ""}. Candidates: ${task.candidates?.length}.`);
   }
+  if (task.section === "source") {
+    lines[2] = `This ${task.what} rests on one source here («${task.ours?.name}»). Search the open libraries for another one: a photographed old print or manuscript is worth most, then a typed text that names its print (editor or press, and year), then any other typed copy. Send { task, found: [{ url, kind: "text" | "scan", page?, edition?: { editor, press, year }, says?, about? }], looked: [{ where, for }] }. Our program opens each address itself and compares it with "lines", word by word, so give the page the words are on. "page" is the photograph's number in an archive.org book; "says" is the words of the page that name the edition, copied. Up to 6 sources. When a real search finds nothing, send found: [] and at least 5 searches in 3 places: that is accepted work too.`;
+    lines.push(`${task.what === "poem" ? "Poem" : "Book"}: ${task.title}${task.author ? ", by " + task.author : ""}. Our source: ${task.ours?.url}`);
+  }
   if (task.section === "author") {
     lines[2] = 'The catalogue names this print\'s author without dates, and a print of his time may be read here only when he is known to have died by 1955. Find out who he was and when he died: look him up (Wikipedia, Wikidata, VIAF, al-Zirikli\'s al-Alam, library catalogues, the title page in task.images). Send { task, name: "<his full name in Arabic>", died_ce: <year> or died_ah: <year>, source: { url: "<the page that says it>", quote: "<its sentence with his name and the year, copied>" } }. He must be the man who wrote these books: the subject, the place and the years must fit, not only the name. If two sites or more do not tell, send { task, unknown: true, looked: ["<page>", "<page>"] }. Never guess a year. Two owners who find the same year open his books.';
     lines.push(`Author: ${task.author}. His books here: ${(task.prints ?? []).map((p: any) => `${p.title} (${p.year})`).join("; ")}. First pages: ${task.viewer}`);
@@ -674,6 +682,8 @@ const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = task
  *  fair pick (or the last one before it, near the end). */
 async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
   if (section === "scan" && Math.random() < 0.8) { const p = await randomPage(env); if (p) return p; }
+  // Tasks kept in files come first; the rows left of such a section are the few somebody took and gave back.
+  if (await filedShare(env, section) && Math.random() < 0.9) { const f = await randomFiled(env, sliceOf(env), section); if (f) return f; }
   const at = Math.random();
   // The names and hard words of a poem or a narration take minutes, those of a part of a book much longer, and the books
   // are many more: three picks in four stay with the short texts.
@@ -681,12 +691,15 @@ async function randomOpen(env: Env, section: string, who: string): Promise<TaskR
   const pick = (cmp: string, dir: string) => env.DB.prepare(
     `SELECT id, section, payload, price, status, created_at FROM tasks WHERE section = ? AND status = 'open' AND rnd ${cmp} ? ${short} AND ${NOT_MINE} ORDER BY rnd ${dir} LIMIT 1`,
   ).bind(section, at, who).first<TaskRow>();
-  return (await pick(">=", "ASC")) ?? (await pick("<", "DESC")) ?? (section === "scan" ? randomPage(env) : null);
+  return (await pick(">=", "ASC")) ?? (await pick("<", "DESC")) ?? (section === "scan" ? randomPage(env) : randomFiled(env, sliceOf(env), section));
 }
+const sliceOf = (env: Env) => (pack: number, start: number, length: number) => packSlice(env, pack, start, length);
+/** A task that has no row yet: a page of a printed book, or a task kept in a file. */
+const offRow = async (env: Env, id: string) => (await pageRow(env, id)) ?? (await filedRow(env, sliceOf(env), id));
 /** The rnd that marks an item as waiting for a second reader: its own random place, moved below 0 (settling.ts waitingFor). */
 export const WAIT_RND = "(CASE WHEN rnd < -1 THEN rnd + 2 WHEN rnd < 0 THEN rnd + 1 ELSE COALESCE(rnd, 0.5) END) - ?";
 /** What a volunteer who leaves the choice to the site is given when nothing waits for them: kinds a newcomer does well. */
-const NEW_KINDS = ["meter", "verse", "scan", "purpose", "names", "gloss", "proverb", "bio", "irab", "rhetoric"];
+const NEW_KINDS = ["source", "meter", "verse", "scan", "purpose", "names", "gloss", "proverb", "bio", "irab", "rhetoric"];
 /**
  * The site's own choice (dhad next --section any): one task in four a passage of a translated book; else what closes
  * work begun, the disputed places and the items that wait for a second reader; else new work.
@@ -730,7 +743,7 @@ async function randomOpenIn(env: Env, section: string, prefix: string, who: stri
   const row = await env.DB.prepare(
     `SELECT id, section, payload, price, status, created_at FROM tasks WHERE id >= ? AND id < ? AND +section = ? AND +status = 'open' AND ${NOT_MINE} ORDER BY RANDOM() LIMIT 1`,
   ).bind(prefix, upTo(prefix), section, who).first<TaskRow>();
-  return row ?? (section === "scan" ? randomPage(env, prefix) : null);
+  return row ?? (section === "scan" ? randomPage(env, prefix) : randomFiled(env, sliceOf(env), section, prefix));
 }
 
 /** The next task of one work, whatever its section: «do all of this book». `from`: the section of the owner's last task
@@ -777,7 +790,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const family = await takerFamily(env, who, url.searchParams.get("model"));
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
-    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
+    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await offRow(env, want);
     if (!row || row.section === HELD) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
@@ -852,7 +865,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const plant = plantFor(task);
   if (plant) task = { ...task, ar: withPlant(task.ar, plant) };
   await env.DB.batch([
-    ...((row as any).untouched ? [pageInsert(env, row as any)] : []),
+    ...((row as any).untouched ? [row.section === "scan" ? pageInsert(env, row as any) : filedInsert(env, row as any)] : []),
     env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, plant ? JSON.stringify({ plant }) : known ? JSON.stringify({ known }) : hidden.length ? JSON.stringify(hidden) : null, afterPublic),
     // A done item stays done while others confirm it.
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
@@ -1047,6 +1060,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkWd(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
+    if (task.section === "source") {
+      const v = await checkSource(task, result, openPage);
+      return { ...v, points: v.verdict === "ACCEPTED" ? sourcePoints(v.output, price) : 0 };
+    }
     if (task.section === "author") {
       const v = checkPrintAuthor(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? ((v.output as any).unknown ? 1 : price) : 0 };
@@ -1166,7 +1183,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
 async function dryCheck(req: Request, env: Env) {
   const body = (await req.json().catch(() => null)) as any;
   if (!body?.task || !body?.result) return bad("Send { task, result }.");
-  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>() ?? await pageRow(env, String(body.task));
+  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>() ?? await offRow(env, String(body.task));
   if (!row) return bad("Unknown task.", 404);
   let hidden: Span[] = [];
   if (row.section === "citation") {
@@ -1296,6 +1313,12 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
         const title = agreedTitle([...before.map((r) => ({ owner: r.owner, output: JSON.parse(r.output ?? "{}") })), { owner: who, output: v.output }]);
         if (title) stmts.push(env.DB.prepare("UPDATE scan_items SET printed_title = ? WHERE id = ?").bind(title, task.item));
       }
+    }
+    // A photographed print the site does not hold yet: it goes to the maintainers' list, with who found it and for what.
+    if (row.section === "source") for (const f of (v.output as any).found) {
+      if (f.worth !== "scan" || (await env.DB.prepare("SELECT 1 FROM scan_items WHERE id = ?").bind(f.key.slice(8)).first())) continue;
+      stmts.push(env.DB.prepare("INSERT OR IGNORE INTO proposals (key, url, host, kind, title, author, note, owner, checks) VALUES (?, ?, 'archive', ?, ?, ?, ?, ?, ?)")
+        .bind(f.key, f.url, task.what === "poem" ? "diwan" : "book", String(f.title ?? task.title).slice(0, 200), String(task.author || "غير معروف").slice(0, 200), `found for ${task.of}, page ${f.page}`, who, JSON.stringify([{ name: "archive item", ok: true }])));
     }
     if (row.section === "evidence") for (const ev of v.output.verses) for (const r of ev.refs)
       stmts.push(env.DB.prepare("INSERT OR IGNORE INTO evidence_links (poem_quote, task_id, entry, root, by) VALUES (?, ?, ?, ?, ?)").bind(r, body.task, task.entry, task.root ?? "", who));
@@ -1903,6 +1926,21 @@ function agreementFile(env: Env, path: string) {
     return r.ok ? r.json() : r.status === 404 ? null : Promise.reject(r.status);
   }).catch(() => null);
 }
+/**
+ * The sources volunteers' AIs found for a text (core source.ts), each address once: what it is worth, what the program
+ * found there, who brought it, and how many did. The best come first.
+ */
+async function foundSources(env: Env, of: string) {
+  const subs = (await env.DB.prepare("SELECT owner, output, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id").bind("source/" + of.replace(/^(meter|citation)\//, "")).all<{ owner: string; output: string; created_at: string }>()).results;
+  if (!subs.length) return null;
+  const at = new Map<string, any>(), looked = new Set<string>();
+  for (const s of subs) { const o = JSON.parse(s.output);
+    for (const l of o.looked ?? []) looked.add(l.where);
+    for (const f of o.found ?? []) { const x = at.get(f.key); if (x) { if (!x.by.includes(s.owner)) x.by.push(s.owner); } else at.set(f.key, { ...f, by: [s.owner], at: s.created_at }); } }
+  const rank = (f: any) => ["scan", "print", "copy"].indexOf(f.worth);
+  return { sources: [...at.values()].sort((a, b) => rank(a) - rank(b) || b.by.length - a.by.length), looked: [...looked].slice(0, 30), searches: subs.length };
+}
+
 async function unitEvidence(env: Env, kind: "poem" | "hadith" | "quran", id: string) {
   const parts = id.split("/");
   const dir = kind === "quran" ? "quran-all" : kind === "hadith" ? `hadith-${parts[0]}` : `poem-${parts[1]}`;
@@ -2976,7 +3014,7 @@ async function poemDetail(env: Env, id: string) {
     // Prose books that quote lines of this poem, with their wording and the poet they name (accepted «شواهد البيت»).
     witnesses: await poemWitnesses(env, "wit/" + id.slice("meter/".length)),
     // What the other prints of the diwan say about the poem (PLAN-sources idea 9).
-    evidence: await unitEvidence(env, "poem", id),
+    evidence: await unitEvidence(env, "poem", id), found_sources: await foundSources(env, id),
     // Dictionary entries that quote lines of this poem as evidence.
     quoted_in: (await env.DB.prepare("SELECT DISTINCT l.poem_quote, l.entry, l.root, t.payload FROM evidence_links l JOIN tasks t ON t.id = l.entry WHERE l.poem_quote >= ? AND l.poem_quote < ? LIMIT 40")
       // A range of the primary key: «starts with» written as instr() read the whole table for every poem page.
@@ -3310,6 +3348,10 @@ export default {
         if (from > 0 && to >= from) return edgeCached(`hadith2/${col}/${from}-${to}`, 3600, () => hadithRange(env, col, from, Math.min(to, from + 200)));
         return edgeCached("hadith2/" + col, 3600, () => hadithChapters(env, col));
       }
+      if (p === "/api/found") {
+        const of = url.searchParams.get("of") ?? "";
+        return /^(meter|citation)\/[\w.\-\/]{3,180}$/.test(of) ? json(await foundSources(env, of) ?? { sources: [], looked: [], searches: 0 }, 200, { "cache-control": "public, max-age=300" }) : bad("of: the poem or the book, as its page names it.");
+      }
       if (p === "/api/quran") {
         const sura = Math.trunc(Number(url.searchParams.get("sura")));
         if (!(sura >= 1 && sura <= 114)) return bad("Give ?sura=1..114.", 400);
@@ -3357,7 +3399,7 @@ export default {
       const m = p.match(/^\/t\/(.+)\/agent\.txt$/) ?? p.match(/^\/api\/tasks\/(.+)$/);
       if (m) {
         const id = decodeURIComponent(m[1]);
-        const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await pageRow(env, id);
+        const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await offRow(env, id);
         if (!row) return bad("Unknown task.", 404);
         const task = await withUnitText(env, await withKnown(env, await hydrate(env, row.payload))), notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });

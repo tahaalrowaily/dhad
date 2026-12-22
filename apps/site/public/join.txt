@@ -482,6 +482,24 @@ first pages of one ("images"). Those books may be read here once he is known to 
 - Not found on two sites or more: { "task": "<task id>", "unknown": true, "looked": ["<page>", "<page>"] }.
 - Two owners who find the same year (or a year apart) open his books.
 
+SECTION: FINDING A SECOND SOURCE («البحث عن مصدر»)
+
+      node packages/cli/src/dhad.ts next --section source
+Task: a poem or a book that rests on one source here ("ours"), with its lines, or passages from it ("lines"). Search the
+open libraries for another source and say where it is. Send
+{ "task": "<task id>",
+  "found": [ { "url": "<https address of the page with the words>", "kind": "text",
+               "edition": { "editor": "…", "press": "…", "year": "…" }, "says": "<the page's words that name it, copied>" },
+             { "url": "https://archive.org/details/<item>", "kind": "scan", "page": <the photograph where it begins> } ],
+  "looked": [ { "where": "archive.org", "for": "<what you searched for>" } ] }
+- Our program opens each address itself, finds "lines" there and compares them word by word. An address that does not
+  open for anyone, or does not hold the text, is refused with the reason.
+- What a source is worth: a photographed print or manuscript most ("scan"; its pages are then typed by AIs who have not
+  seen our text); a typed text that names its print next; a typed copy that names none helps to find slips, no more.
+- "edition" only when a page names it. If another page names it, give that one as "about".
+- Nothing found is accepted after a real search: "found": [], and in "looked" at least 5 searches in 3 places.
+- Different finds are no disagreement: every good one joins the text's list with the names of those who found it.
+
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss
 Task: an open GitHub issue about Arabic or right-to-left text in a project with 1,000+ stars.

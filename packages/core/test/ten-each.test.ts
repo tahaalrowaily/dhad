@@ -2,7 +2,7 @@
 // answer that was right and refused, or wrong and taken.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, partsOf, poetBefore, proofProblem, sameLetters, settle, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
+import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, otherWording, partsOf, poetBefore, proofProblem, sameLetters, settle, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
 
 const ok = (v: any) => assert.equal(v.verdict, "ACCEPTED", v.reason), no = (v: any, re: RegExp) => { assert.equal(v.verdict, "REJECTED"); assert.match(v.reason, re); };
 const record = (section: string, text: string, words: string, r: any, more: any = {}) => {
@@ -51,6 +51,12 @@ test("places: the exact spelling first, a word without the particle written on t
   assert.equal(at("الشام"), "الشام");
   const saj = "قال له كتاب وجاء له كتاب وسار", r = fillOffsets({ runs: [{ clauses: [{ text: "له كتاب" }, { text: "له كتاب" }] }] }, saj).runs[0].clauses;
   assert.ok(r[1].start > r[0].start);
+});
+
+test("a verse a dictionary quotes in another narration is still the diwan's line", () => {
+  assert.ok(otherWording("ترجيها وقد وقعت بقر\nكما ترجوا أصاغرها عتيب", "تُرجّيها وَقَد صابَت بِقَرٍّ … كَما تَرجو أَصاغِرَها عَتيبُ"));
+  assert.ok(otherWording("ما من جفانا إذا حاجاتنا حضرت\nكمن له عندنا التكريم واللطف", "ما من جفانا إذا حاجاتنا نزلت … كمن لنا عنده التكريم واللطف"));
+  assert.ok(!otherWording("ألا ليت شعري هل أبيتن ليلة\nبواد وحولي إذخر وجليل", "ألا ليت شعري هل أبيتن ليلة … بجنب الغضا أزجي القلاص النواجيا"));
 });
 
 test("chains: each man is looked for inside the chain given before him", () => {

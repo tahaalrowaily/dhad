@@ -393,7 +393,7 @@ export const GUIDES: Record<string, Guide> = {
     same: [
       "A رجز line is a verse: where the lines all rhyme («… الحرقوص * … اللصوص * … المرصوص»), each is a verse of its own, in sadr, with no ajuz. Its last foot may be cut short, مفعولن or فعولن for مستفعلن: that is still رجز, not unscannable. «لابن مقبل»: the name is ابن مقبل. «قال الراجز», «أنشد ابن الأعرابي» name no poet: null. «قال ذو الرمة يصف…» is ذو الرمة.",
       "The poet's name is copied in the case the entry writes it («أبي ذؤيب»). It counts after قال، أنشد، قول، بيت، شعر («وبيت ابن أحمر:»), also with words between («وقال أبو ذؤيب يصف الكلاب:»).",
-      "\"refs\": the lines given in \"found\", and those /api/verify gives for the verse's words. Another reading of the verse quoted after it («ويروى: …») is a fragment.",
+      "\"refs\": the lines given in \"found\", and those /api/verify gives for the verse's words. A diwan often has the verse with a word or two changed: that is its line too, when most words and the rhyme are the same. Another reading of the verse quoted after it («ويروى: …») is a fragment.",
     ],
     judge: ["Half a verse or a few words cut by the dictionary is a fragment, not an unscannable verse."],
     last: "Count the words أنشد، قال، وقوله in the entry: has each been answered?",

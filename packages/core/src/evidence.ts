@@ -12,7 +12,21 @@ import { words } from "./baseline.ts";
 import { sameLetters, fitLine } from "./meter-check.ts";
 import { tellFaults } from "./faults.ts";
 
-export const EVIDENCE_CHECKER_VERSION = "evidence-0.3.0"; // 0.3.0: the poem checker's licences, «وبيت ابن أحمر», every fault at once; 0.2.0: "fragment", a quote shorter than a hemistich
+/**
+ * The dictionaries often quote a verse as another narrator gave it («وقعت بقر» for the diwan's «صابت بقر»). It is the
+ * same verse when at least four words and six in ten of the longer one stand in both, in order, and both end on one letter.
+ */
+export function otherWording(quoted: string, line: string): boolean {
+  const q = matchKey(quoted).split(" ").filter(Boolean), halves = line.split("…").map((h) => matchKey(h).split(" ").filter(Boolean)).filter((h) => h.length);
+  return (halves.length > 1 ? [halves.flat(), ...halves] : halves).some((w) => {
+    if (!q.length || q.at(-1)!.at(-1) !== w.at(-1)!.at(-1)) return false;
+    let row = new Array(w.length + 1).fill(0);
+    for (const a of q) { const next = [0]; for (let j = 0; j < w.length; j++) next.push(a === w[j] ? row[j] + 1 : Math.max(row[j + 1], next[j])); row = next; }
+    return row[w.length] >= 4 && row[w.length] >= 0.6 * Math.max(q.length, w.length);
+  });
+}
+
+export const EVIDENCE_CHECKER_VERSION = "evidence-0.3.0"; // 0.3.0: a diwan line in another wording («variant»); the poem checker's licences, «وبيت ابن أحمر», every fault at once; 0.2.0: "fragment", a quote shorter than a hemistich
 
 export interface EvidenceTask {
   id: string;
@@ -120,8 +134,9 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
     let label: string | null = null;
     if (v.refs?.length) {
       const c = checkClaim(task.text, { start: v.start, end: v.end, kind: "poem", refs: v.refs }, refs);
-      if (!c.ok) { faults.push(`${at}: ${c.reason}`); continue; }
-      label = c.label!;
+      const quoted = task.text.slice(v.start, v.end), varies = !c.ok && v.refs.every((r) => r.startsWith("poem/") && refs.has(r) && otherWording(quoted, refs.get(r)!));
+      if (!c.ok && !varies) { faults.push(`${at}: ${c.reason}`); continue; }
+      label = varies ? "variant" : c.label!;
     }
     out.push({ start: v.start, end: v.end, poet: v.poet ? task.text.slice(poet!.start, poet!.end).replace(/^لل/, "ال") : null, meter: v.unscannable || v.fragment ? null : v.meter, ...(scan ?? { unscannable: true }), refs: v.refs ?? [], label });
   }

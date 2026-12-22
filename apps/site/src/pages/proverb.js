@@ -27,7 +27,7 @@ export async function proverbBook(c, w) {
   const { env, C, q } = c, off = w.slug === "maydani" ? C.byId.get("proverb/askari")?.size ?? 0 : 0, per = 50, p = Math.min(Math.ceil(w.size / per), Math.max(1, +q.page || 1)), from = off + (p - 1) * per, a = Math.floor(from / per) + 1;
   // The API lists both books in one run: the pages of one book are cut out of it.
   const L = (await Promise.all([listPage(env, a), from % per ? listPage(env, a + 1) : null])).flatMap((d) => d?.items ?? []).filter((x) => { const [, b, n] = x.id.split("/"); return b === w.slug && +n > (p - 1) * per && +n <= p * per; });
-  const o = workPage(C, w, { act: `<a class="btn pri" href="${href(w)}/1">اقرأ</a>${giveBtn("تطوّع لشرحه", { at: href(w), cls: "btn" })}`, list: sect("أمثاله", rows(L.map(toRow)) + pager(w.size, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#list"), { id: "list", n: N(w.size) }) });
+  const o = workPage(C, w, { act: `<a class="btn pri" href="${href(w)}/1">اقرأ</a>${giveBtn("تطوّع لشرحه", { at: href(w), cls: "btn" })}`, list: sect("أمثاله", rows(L.map(toRow)) + pager(w.size, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#list"), { id: "list", n: count(w.size, ...ONE) }) });
   return { ...o, robots: p > 1 ? "noindex,follow" : "", desc: `${w.title}، ${first(w.author)}: ${count(w.size, ...ONE)} من أمثال العرب بنصها وقصصها.` };
 }
 export async function proverb(c, w, n) {

@@ -2,7 +2,7 @@
 // answer that was right and refused, or wrong and taken.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, otherWording, partsOf, poetBefore, proofProblem, sameLetters, settle, standingOf, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
+import { sameReading, SETTLED, RECORD_KINDS, checkCitationSubmission, checkEvidenceSubmission, checkForm, checkLemmaSubmission, checkMarkup, checkMorphSubmission, checkPrintAuthor, checkRecords, checkSajSubmission, checkScanSubmission, checkTakhrij, checkTitlePage, fillOffsets, fitLine, isFunctionWord, otherWording, partsOf, poetBefore, proofProblem, sameLetters, settle, standingOf, statedBabs, tellFaults, titleImages, titlePageTask } from "../src/index.ts";
 
 const ok = (v: any) => assert.equal(v.verdict, "ACCEPTED", v.reason), no = (v: any, re: RegExp) => { assert.equal(v.verdict, "REJECTED"); assert.match(v.reason, re); };
 const record = (section: string, text: string, words: string, r: any, more: any = {}) => {
@@ -88,6 +88,14 @@ test("a title page: the same field with a rank, a quarter or other capitals is t
   const st = (a: Record<string, string>, b: Record<string, string>) => Object.fromEntries(settle("titlepage", [r("x", "claude", a), r("y", "gpt", b)]).map((p) => [p.key, p.state]));
   assert.deepEqual(st({ title: "مبادئ الحساب", author: "محمد قاسم و حسين حسني", place: "مجريط", year: "١٨٨٦", publisher: "E. J. BRILL" }, { title: "مبادئ الحساب الجزء الأول", author: "محمد قاسم وحسين حسني", place: "مدينة مجريط", year: "١٨٨٦ المسيحية", publisher: "E. J. Brill" }), { title: "agreed", author: "agreed", place: "agreed", year: "agreed", publisher: "agreed" });
   assert.equal(st({ place: "مصر" }, { place: "الفجالة بمصر" }).place, "agreed"); assert.equal(st({ title: "ديوان المتنبي" }, { title: "شرح ديوان المتنبي" }).title, "open"); assert.equal(st({ year: "١٨٨٦" }, { year: "١٨٨٧" }).year, "open");
+});
+
+test("«عَلَىَّ» in a print without dots is «عَلَيَّ», and «هُدًى» keeps its alif", () => { assert.equal(sameReading("عَلَىَّ"), sameReading("عَلَيَّ")); assert.notEqual(sameReading("هُدًى"), sameReading("هُدًي")); });
+
+test("one metaphor ended at different words is one figure; two kinds of figure are two answers", () => {
+  const r = (owner: string, family: string, label: string, start: number, end: number) => ({ owner, family, result: {}, output: { marks: [{ label, start, end }] } });
+  assert.deepEqual(standingOf("rhetoric", [r("x", "claude", "metaphor", 10, 24), r("y", "gpt", "metaphor", 18, 40)]).places.map((p) => p.state), ["agreed"]);
+  assert.equal(standingOf("rhetoric", [r("x", "claude", "metaphor", 10, 24), r("y", "gpt", "metaphor", 25, 40)]).open.length, 2);
 });
 
 test("chains: one chain begun a word earlier is the same chain, and so are its men", () => {

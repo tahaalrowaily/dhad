@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkSource, sourcePoints, placeKey, pageWords, archiveRecord, type SourceTask, type Opened } from "../src/source.ts";
+import { names, checkSource, sourcePoints, placeKey, pageWords, archiveRecord, type SourceTask, type Opened } from "../src/source.ts";
 import { standingOf, type Reading } from "../src/settle.ts";
 import { taskFiles, holder, under, totalOf } from "../src/taskfile.ts";
 
@@ -78,4 +78,12 @@ test("task files: any task is found by its name, and a prefix by its blocks", ()
   assert.equal(n, 1000);
   assert.throws(() => taskFiles([all[0], all[0]], 1), /two tasks named/);
   assert.equal(placeKey("https://www.x.org/a/?utm_source=q&b=1"), "x.org/a?b=1");
+});
+
+test("a photographed print stands for a book by its title, not by its author alone; for a poem by its poet", () => {
+  const book = { what: "book" as const, title: "استحقاق الإمامة", author: "الجاحظ" };
+  assert.equal(names(book, "196367 - البيان والتبيين الجاحظ"), false); assert.equal(names(book, "رسالة في استحقاق الامامة للجاحظ"), true);
+  assert.equal(names({ what: "book", title: "حاشية الرملي على أسنى المطالب", author: "الرملي" }, "أسنى المطالب وبهامشه حاشية الرملي"), true);
+  assert.equal(names({ what: "book", title: "الأم", author: "الشافعي" }, "كتاب الأم"), true); assert.equal(names({ what: "book", title: "الأم", author: "الشافعي" }, "الرسالة للشافعي"), false);
+  assert.equal(names({ what: "poem", title: "ديوان جرير، القصيدة 3", author: "جرير" }, "شرح ديوان جرير"), true); assert.equal(names({ what: "poem", title: "ديوان جرير، القصيدة 3", author: "جرير" }, "ديوان الفرزدق"), false);
 });

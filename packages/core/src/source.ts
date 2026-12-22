@@ -50,7 +50,18 @@ const digits = (s: unknown) => String(s ?? "").replace(/[٠-٩]/g, (d) => String
 const words = (s: string) => s.replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ").split(/\s+/).map((w) => matchKey(w).replace(/^ال/, "")).filter((w) => w.length > 2);
 const COMMON = new Set(["ديوان", "كتاب", "شرح", "شعر", "ابن", "ابو", "ابي", "بن", "عبد", "الله", "لله", "محمد", "احمد", "علي", "رسالة"]);
 /** Do two names share a word that is not everyone's? */
-const shares = (a: string, b: string) => { const B = new Set(words(b)); return words(a).some((w) => B.has(w) && !COMMON.has(w)); };
+
+/**
+ * Does a photographed item's name (its record, or the words of its title page) stand for our text? A book by its title:
+ * most of the title's own words, for one author wrote many books. A poem by its poet, or by its diwan's title: poems
+ * are printed in many books, and which page it is on is given with it.
+ */
+export function names(task: Pick<SourceTask, "what" | "title" | "author">, said: string): boolean {
+  const list = (s: string) => s.replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ").split(/\s+/).map((w) => matchKey(w).replace(/^(وال|بال|لل|ال)/, "")).filter((w) => w.length > 1), has = new Set(list(said)), own = (s: string) => [...new Set(list(s).filter((w) => !COMMON.has(w)))];
+  if (task.what === "poem") return own(task.author).some((w) => has.has(w));
+  const t = own(task.title.split(/[=:،(]/)[0]); // the title before its explanation («… = حاشية …»)
+  return t.length > 0 && t.filter((w) => has.has(w)).length >= Math.max(Math.min(2, t.length), Math.ceil(t.length * 0.6));
+}
 
 export async function checkSource(task: SourceTask, sub: SourceSubmission, open: (url: string) => Promise<Opened>): Promise<CheckResult> {
   const no = (reason: string): CheckResult => ({ verdict: "REJECTED", reason, checker: SOURCE_CHECKER_VERSION });
@@ -81,7 +92,7 @@ export async function checkSource(task: SourceTask, sub: SourceSubmission, open:
       if (!r) return no(`${at}: photographed books are taken from archive.org for now, where the program can read the item's record. For another library, send its typed page, or say where it is under "looked".`);
       if (!r.book) return no(`${at}: that archive.org item is not a book.`);
       if (!Number.isInteger(f.page) || f.page! < 1 || (r.pages && f.page! > r.pages + 20)) return no(`${at}: "page" is the number of the photograph (as in …/page/n<number>) where the ${task.what === "poem" ? "poem" : "book's text"} begins${r.pages ? `, from 1 to ${r.pages}` : ""}.`);
-      if (!shares(`${task.title} ${task.author}`, `${r.title} ${r.author}`) && !(typeof f.says === "string" && shares(`${task.title} ${task.author}`, f.says))) return no(`${at}: the item's record («${r.title}»${r.author ? `, ${r.author}` : ""}) names neither this text nor its author. If the title page does, copy its words in "says".`);
+      if (!names(task, `${r.title} ${r.author}`) && !(typeof f.says === "string" && names(task, f.says))) return no(`${at}: the item's record («${r.title}»${r.author ? `, ${r.author}` : ""}) does not name ${task.what === "poem" ? "this poet" : "this book"}. If the title page does, copy its words in "says".`);
       out.push({ key, url: `https://archive.org/details/${r.id}/page/n${f.page}`, worth: "scan", title: r.title.slice(0, 200), edition: { ...(r.press ? { press: r.press.slice(0, 120) } : {}), ...(r.year ? { year: digits(r.year).slice(0, 12) } : {}) }, page: f.page });
       continue;
     }

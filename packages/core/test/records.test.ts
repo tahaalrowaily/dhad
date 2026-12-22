@@ -107,3 +107,11 @@ test("records: both instruction files name every kind with its fields", () => {
     for (const [k, r] of Object.entries(RECORD_KINDS)) { const at = s.search(new RegExp(`^  ${k} `, "m")); assert.ok(at >= 0, `${f}: ${k}`); for (const x of Object.keys(r.fields)) assert.ok(s.slice(at, at + 400).includes(x), `${f}: ${k}.${x}`); }
   }
 });
+
+test("a page mark of an unknown shape is taken out of the passage, its places move with the words, and a heading is a heading", () => {
+  const raw = "ثم عاد إلى إربل PageVXXP0243 وسكنها. وله إجازة من PageVW0P028A\nقاضي المارستان", cut = cutText(raw), at = (w: string): [number, number] => [cut.indexOf(w), cut.indexOf(w) + w.length];
+  const slim = { id: "office/x/00001", section: "office", book: { title: "ك" }, _cut: { ref: "", from: 0, to: raw.length }, places: [at("ثم عاد"), at("وله إجازة"), at("المارستان")] };
+  const task = recordTask({ ...slim, head: "AUTO باب القضاة" }, raw);
+  assert.equal(task.text, "ثم عاد إلى إربل وسكنها. وله إجازة من\nقاضي المارستان"); assert.deepEqual(task.places.map((p) => p.words), ["ثم عاد", "وله إجازة", "المارستان"]); assert.equal(task.head, "باب القضاة");
+  for (const [a, b] of [["[Table of contents]", undefined], ["[ربب]", "ربب"], ["? باب الآباء", "باب الآباء"], ["- (باب الجنة)", "(باب الجنة)"], ["AUTO حرف الميم # بسم الله", "حرف الميم بسم الله"], ["32", undefined], ["1732- الزبير بن العوام", "1732- الزبير بن العوام"]]) assert.equal(recordTask({ ...slim, head: a }, raw).head, b);
+});

@@ -22,7 +22,7 @@ test("a Latin play: the speaker stands before his lines, an act opens a chapter,
 });
 test("the numbers of the works do not meet", () => {
   assert.deepEqual(["004", "00401", "010x01", "abo011", "X01"].map(number), [4, 401, 10001, 11, 90001]);
-  const rows = readFileSync("data/translated/classics.tsv", "utf8").trim().split("\n").map((l) => l.split("\t")), who = new Set(readFileSync("data/translated/classics-authors.tsv", "utf8").trim().split("\n").map((l) => l.split("\t")[0]));
+  const rows = readFileSync("data/translated/classics.tsv", "utf8").trim().split(/\r?\n/).map((l) => l.split("\t")), who = new Set(readFileSync("data/translated/classics-authors.tsv", "utf8").trim().split("\n").map((l) => l.split("\t")[0]));
   assert.equal(new Set(rows.map(([g, w]) => g.replace(/\d+/g, "") + (+g.replace(/\D/g, "") * 100000 + number(w)))).size, rows.length);
   for (const [g, w, subject, ar] of rows) { assert.ok(who.has(g), g); assert.match(subject, /^(medicine|science|math|philosophy|language|history|biography|law|essays|drama|poetry|travel|myths|arts|society|stories|technology)$/, g + w); assert.match(ar, /^[\u0600-\u06ff «»؟:،]+$/, g + w); }
 });
@@ -36,7 +36,7 @@ test("a ZIP is read by its directory, and every Japanese title has an Arabic one
   const name = Buffer.from("a.txt"), body = deflateRawSync(Buffer.from("text")), l = Buffer.alloc(30), c = Buffer.alloc(46), e = Buffer.alloc(22);
   l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(5, 26); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(body.length, 20); c.writeUInt16LE(5, 28); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(1, 10); e.writeUInt32LE(35 + body.length, 16);
   assert.equal(unzipText(Buffer.concat([l, name, body, c, name, e])).toString(), "text");
-  const rows = readFileSync("data/translated/aozora.tsv", "utf8").trim().split("\n").map((x) => x.split("\t")); assert.equal(new Set(rows.map((r) => r[0])).size, rows.length); for (const [id, ar] of rows) assert.match(ar, /^[\u0600-\u06ff «»؟:،]+$/, id);
+  const rows = readFileSync("data/translated/aozora.tsv", "utf8").trim().split(/\r?\n/).map((x) => x.split("\t")); assert.equal(new Set(rows.map((r) => r[0])).size, rows.length); for (const [id, ar] of rows) assert.match(ar, /^[\u0600-\u06ff «»؟:،]+$/, id);
   assert.ok(existsSync("data/translated/aozora-authors.tsv"));
 });
 test("a novel of ELTeC: its name, its author's years as they were typed, and the rule on what is free", () => {
@@ -47,6 +47,6 @@ test("a novel of ELTeC: its name, its author's years as they were typed, and the
   assert.equal(eltec("SRP1919b_x.xml"), 201919);
   assert.equal(novel('<TEI><text><front><p>titul</p></front><body><div type="chapter"><head>I.</head><p>Rašau<note>x</note> , galvoju.</p><quote><l>Vienas</l><l>du</l></quote></div><div type="chapter"><p>II</p><p>Tris &amp; <gap/> keturi</p></div></body></text></TEI>').trim(), "\u2064I.\n\nRašau, galvoju.\n\n\u2063Vienas\n\u2063du\n\n\n\n\u2064II\n\nTris & … keturi");
   assert.match(novel("<body><p>egye-ne¬sen meg¬ bün¬-hődte</p><p>|s37 Rozloučiv se</p></body>"), /^egye-nesen megbünhődte\n\nRozloučiv se$/); assert.ok(spoiled("ör^i^m^c^l orra") && !spoiled("Rózsa & Társa, 3 °C"));
-  const rows = readFileSync("data/translated/eltec.tsv", "utf8").trim().split("\n").map((l) => l.split("\t")); assert.equal(new Set(rows.map(([s, f]) => LANG[s] + eltec(f))).size, rows.length, "two books with one number");
+  const rows = readFileSync("data/translated/eltec.tsv", "utf8").trim().split(/\r?\n/).map((l) => l.split("\t")); assert.equal(new Set(rows.map(([s, f]) => LANG[s] + eltec(f))).size, rows.length, "two books with one number");
   for (const [s, f, ar, by, subject] of rows) { assert.ok(LANG[s] && f); assert.match(ar, /^[\u0600-\u06ff «»؟!:،]+$/, f); assert.match(by, /^[\u0600-\u06ff .]+$/, f); assert.ok(!subject || /^[a-z]+$/.test(subject)); }
 });

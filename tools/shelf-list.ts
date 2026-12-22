@@ -52,26 +52,32 @@ export function shelfOf(locc: string, subj: string, shelves: string): string {
 /** The years after a person's name: «Curie, Marie, 1867-1934» → 1934; null when not known. */
 const death = (p: string): number | null => { const m = /(\d{3,4})\??(?: BCE?)?\s*-\s*(\d{3,4})\??(?! BCE?)/.exec(p) ?? null; return m ? Number(m[2]) : /BCE?\b|-(?:\d{1,3})\??(?:\s|$|\[)|\d(?:st|nd|rd|th) cent/.test(p) ? 0 : null; };
 
+/** A row of Gutenberg's catalogue as a book to translate (its shelf, and `check` when someone's death year is not known), or why it is not one. */
+export function gutenbergRule(o: Record<string, string>): { no: string } | { shelf: string; check: string; late: boolean } {
+  const [type, title, lang, authors, subj, locc, bs] = ["Type", "Title", "Language", "Authors", "Subjects", "LoCC", "Bookshelves"].map((k) => o[k] ?? "");
+  if (type !== "Text") return { no: "not a text" };
+  if (/(^|; )ar(;|$)/.test(lang)) return { no: "Arabic" };
+  if (RELIGION_CLASS.test(locc) || RELIGION.test(subj) || /Category: Religion/i.test(bs) && !/Philosoph|Histor|Mytholog/i.test(subj)) return { no: "religion" };
+  if (ADULT.test(subj)) return { no: "adult" };
+  if (/Periodicals|Indexes|Dictionaries|Bibliograph/i.test(subj) && /Punch|Index of|Project Gutenberg/i.test(title)) return { no: "an index or a magazine issue" };
+  const people = authors.split("; ").filter((p) => p && !/^(Various|Anonymous|Unknown)/i.test(p)), ds = people.map(death);
+  if (ds.some((d) => d !== null && d > 1975)) return { no: "someone died after 1975" };
+  return { shelf: shelfOf(locc, subj, bs), check: people.length > 0 && ds.some((d) => d === null) ? "check" : "", late: ds.some((d) => d !== null && d > 1955) };
+}
+
 if (import.meta.main) {
   const [file] = process.argv.slice(2), out = process.argv[process.argv.indexOf("--out") + 1];
-  const rows = csv(readFileSync(file, "utf8")), head = rows.shift()!, at = (n: string) => head.indexOf(n);
+  const rows = csv(readFileSync(file, "utf8")), head = rows.shift()!;
   const n: Record<string, number> = {}, add = (k: string) => { n[k] = (n[k] ?? 0) + 1; };
   const langs: Record<string, number> = {}, shelves: Record<string, number> = {}, lines: string[] = [];
   const q = (s: string | number) => (/[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s));
   for (const r of rows) {
     if (r.length < 8) continue;
-    const [id, type, title, lang, authors, subj, locc, bs] = ["Text#", "Type", "Title", "Language", "Authors", "Subjects", "LoCC", "Bookshelves"].map((k) => r[at(k)] ?? "");
-    if (type !== "Text") { add("not a text"); continue; }
-    if (/(^|; )ar(;|$)/.test(lang)) { add("Arabic"); continue; }
-    if (RELIGION_CLASS.test(locc) || RELIGION.test(subj) || /Category: Religion/i.test(bs) && !/Philosoph|Histor|Mytholog/i.test(subj)) { add("religion"); continue; }
-    if (ADULT.test(subj)) { add("adult"); continue; }
-    if (/Periodicals|Indexes|Dictionaries|Bibliograph/i.test(subj) && /Punch|Index of|Project Gutenberg/i.test(title)) { add("an index or a magazine issue"); continue; }
-    const people = authors.split("; ").filter((p) => p && !/^(Various|Anonymous|Unknown)/i.test(p)), ds = people.map(death);
-    if (ds.some((d) => d !== null && d > 1975)) { add("someone died after 1975"); continue; }
-    const check = people.length > 0 && ds.some((d) => d === null) ? "check" : "";
-    add(check ? "listed, to check" : "listed");
-    const late = ds.some((d) => d !== null && d > 1955); if (late) add("of these, someone died 1956-1975");
-    const s = shelfOf(locc, subj, bs); shelves[s] = (shelves[s] ?? 0) + 1; for (const l of lang.split("; ")) langs[l] = (langs[l] ?? 0) + 1;
+    const o = Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])) as Record<string, string>, v = gutenbergRule(o), { "Text#": id, Title: title, Authors: authors, Language: lang } = o;
+    if ("no" in v) { add(v.no); continue; }
+    const { shelf: s, check } = v;
+    add(check ? "listed, to check" : "listed"); if (v.late) add("of these, someone died 1956-1975");
+    shelves[s] = (shelves[s] ?? 0) + 1; for (const l of lang.split("; ")) langs[l] = (langs[l] ?? 0) + 1;
     lines.push([id, title.replace(/\s+/g, " "), authors.replace(/\s+/g, " "), lang, s, check].map(q).join(","));
   }
   writeFileSync(out, "gutenberg,title,people,language,shelf,check\n" + lines.join("\n") + "\n");

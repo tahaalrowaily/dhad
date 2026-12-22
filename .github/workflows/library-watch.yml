@@ -1,0 +1,37 @@
+name: library-watch
+
+# Weekly: the Arabic prints and manuscripts, and the books to translate, that the libraries put online since the last
+# look (archive.org's libraries, Project Gutenberg, Arabic Wikisource). Writes data/results/LIBRARY-WATCH.md and the
+# list behind it; adding a book stays a maintainer's step.
+on:
+  schedule:
+    - cron: "23 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Ask the libraries what is new
+        run: node tools/library-watch.ts
+      - name: Commit the list if it changed
+        run: |
+          git add data/results/LIBRARY-WATCH.md data/results/library-watch.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "dhad-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Library watch ($(date -u +%Y-%m-%d))"
+          git pull --rebase --quiet
+          git push

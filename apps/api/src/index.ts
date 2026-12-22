@@ -30,6 +30,8 @@ import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../pa
 import { FORM_KINDS, checkForm, formBrief, formPoints, proofProblem } from "../../../packages/core/src/forms.ts";
 import { compared, filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
 import { openPage } from "./open-page.ts";
+import { connector } from "./connector.ts";
+import { githubToken, oauth, type OAuthEnv } from "./oauth.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
@@ -46,7 +48,7 @@ const SCAN_FIRST = [...new Set([...Object.values((SCAN_WORKS_JSON as any).works 
 import SCAN_COVERS_JSON from "../../../data/scans/covers.json" with { type: "json" };
 const SCAN_COVERS = SCAN_COVERS_JSON as unknown as Record<string, [number, number, string]>;
 
-interface Env {
+interface Env extends OAuthEnv {
   DB: D1Database; SITE_URL: string; LEASE_HOURS: string; MAX_OPEN_LEASES: string;
   PUBLIC_LIMIT?: { limit(o: { key: string }): Promise<{ success: boolean }> };
   RESEND_API_KEY?: string; WEEKLY_TEST_TO?: string;
@@ -105,8 +107,11 @@ async function ownerFor(env: Env, login: string, ghId: number): Promise<string> 
 
 async function owner(req: Request, env: Env): Promise<string | Response> {
   const auth = req.headers.get("authorization") ?? "";
-  const tok = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  let tok = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!tok) return bad("Sign in with a GitHub token: Authorization: Bearer <token>", 401);
+  // A chat app's token is ours, with the person's GitHub token sealed inside (oauth.ts).
+  tok = (await githubToken(env, tok)) ?? "";
+  if (!tok) return bad("That sign-in has ended. Sign in again.", 401);
   const hash = await sha256(tok);
   const cached = await env.DB.prepare("SELECT handle FROM tokens WHERE hash = ? AND checked_at > datetime('now','-1 day')").bind(hash).first<{ handle: string }>();
   if (cached) return cached.handle;
@@ -3155,35 +3160,14 @@ function scanTool(sadr: string, ajuz: string) {
   return { sadr: s.units, ajuz: a.units, meters: findMeters(s.units, a.units).map((m) => ({ meter: m.meter, form: m.form, sadr: feetArabic(m.sadrFeet), ajuz: feetArabic(m.ajuzFeet) })) };
 }
 
-const MCP_TOOLS = [
-  { name: "verify_quote", description: "Find where an Arabic verse, hadith or poem line comes from, in Dhad's checked records. Returns stored records with their source and trust label, or says it was not found. Never generates text.",
-    inputSchema: { type: "object", properties: { text: { type: "string", description: "At least three words of the quotation" } }, required: ["text"] } },
-  { name: "scan_meter", description: "Scan one line of classical Arabic poetry. Give both halves fully vowelled; returns the 0/1 prosodic string and the meters (البحور) the line fits.",
-    inputSchema: { type: "object", properties: { sadr: { type: "string" }, ajuz: { type: "string" } }, required: ["sadr", "ajuz"] } },
-];
-
-/** A stateless MCP endpoint (JSON-RPC over HTTP POST): no sessions, so no Durable Objects. */
-async function mcp(req: Request, env: Env) {
-  const msg = (await req.json().catch(() => null)) as any;
-  if (!msg || msg.jsonrpc !== "2.0") return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
-  if (msg.id === undefined) return new Response(null, { status: 202 }); // a notification
-  const ok = (result: unknown) => json({ jsonrpc: "2.0", id: msg.id, result });
-  switch (msg.method) {
-    case "initialize":
-      return ok({ protocolVersion: msg.params?.protocolVersion ?? "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "dhad", version: VERSION } });
-    case "ping": return ok({});
-    case "tools/list": return ok({ tools: MCP_TOOLS });
-    case "tools/call": {
-      const a = msg.params?.arguments ?? {};
-      let out: unknown;
-      if (msg.params?.name === "verify_quote") out = await verifyQuote(env, String(a.text ?? ""));
-      else if (msg.params?.name === "scan_meter") out = scanTool(String(a.sadr ?? ""), String(a.ajuz ?? ""));
-      else return json({ jsonrpc: "2.0", id: msg.id, error: { code: -32602, message: "Unknown tool" } });
-      return ok({ content: [{ type: "text", text: JSON.stringify(out) }], isError: false });
-    }
-    default: return json({ jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: "Method not found" } });
-  }
-}
+/** The chat connector (connector.ts), resting on the routes the command line uses. */
+const mcp = (req: Request, env: Env, work: boolean) => connector(req, env, {
+  who: (q) => owner(q, env), next: (q, url) => deskNext(q, env, url), check: (q) => dryCheck(q, env), submit: (q) => submit(q, env), release: (q) => release(q, env),
+  lease: async (task, who) => (await env.DB.prepare("SELECT id FROM leases WHERE task_id = ? AND owner = ? AND active = 1 ORDER BY expires_at DESC LIMIT 1").bind(task, who).first<{ id: string }>())?.id ?? null,
+  held: async (who) => (await env.DB.prepare("SELECT task_id, expires_at FROM leases WHERE owner = ? AND active = 1 LIMIT 20").bind(who).all<{ task_id: string; expires_at: string }>()).results,
+  accepted: async (who) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE owner = ? AND verdict = 'ACCEPTED'").bind(who).first<{ n: number }>())?.n ?? 0,
+  page: (task) => pageOf(env, task), verify: (text) => verifyQuote(env, text), meter: scanTool,
+}, work, VERSION);
 
 export default {
   // Daily (wrangler.toml [triggers]): pay open-source fixes once merged.
@@ -3218,6 +3202,14 @@ export default {
           return json({ error: "Too many requests. Try again in a minute, or download the data: https://github.com/tahaalrowaily/dhad/tree/main/data" }, 429, { "retry-after": "60" });
         }
       }
+      // An app's own servers speak for all its people from one address, so its limit goes by who is signed in.
+      if (env.PUBLIC_LIMIT && (p === "/mcp/work" || p.startsWith("/oauth/"))) {
+        const auth = req.headers.get("authorization");
+        if (!(await env.PUBLIC_LIMIT.limit({ key: auth ? "w:" + (await sha256(auth)).slice(0, 24) : "o:" + (req.headers.get("cf-connecting-ip") ?? "anon") })).success) return json({ error: "Too many requests. Try again in a minute." }, 429, { "retry-after": "60" });
+      }
+      const signIn = await oauth(req, env, url);
+      if (signIn) return signIn;
+      if (p === "/mcp/work") return mcp(req, env, true);
       if (p === "/api/health") return json({ ok: true, version: VERSION });
       // The weekly email's own links: stop it, or start it again (weekly.ts).
       if (p === "/api/email/off" && (req.method === "GET" || req.method === "POST")) return emailSwitch(env, req, url, false);
@@ -3298,7 +3290,7 @@ export default {
       if (p === "/api/release" && req.method === "POST") return release(req, env);
       if (p === "/api/notes" && req.method === "POST") return addNote(req, env);
       if (p === "/api/verify" && req.method === "GET") { const v = await verifyQuote(env, url.searchParams.get("text") ?? ""); return json(v, 200, { "cache-control": `public, max-age=${"hadith" in v ? 30 : 3600}` }); }
-      if ((p === "/api/mcp" || p === "/mcp") && req.method === "POST") return mcp(req, env);
+      if (p === "/api/mcp" || p === "/mcp") return mcp(req, env, false);
       if (p === "/api/work") {
         // The work on one text, for its page's work panel: for each task key (a task id, or "<prefix>*" for every
         // task under it), how many tasks there are by state, who holds one now, and whose work was accepted.
@@ -3473,7 +3465,9 @@ export default {
     })(); } catch (e) {
       const msg = String((e as Error).message ?? e);
       // D1 refuses work for a moment when it is busy: say so plainly, and let the page try again.
-      if (/overloaded|Too many resources/i.test(msg)) return json({ error: "The database is busy for a moment. Try again shortly.", retry: true }, 503, { "retry-after": "5" });
+      // A lost connection to it passes the same way; only a question is safe to ask again, since a write may have been kept.
+      const passing = req.method === "GET" && /Network connection lost|caused object to be reset|reset because its code was updated|internal error|transient issue|exceeded timeout/i.test(msg);
+      if (passing || /overloaded|Too many resources/i.test(msg)) return json({ error: "The database is busy for a moment. Try again shortly.", retry: true }, 503, { "retry-after": "5" });
       return bad("Server error: " + msg, 500);
     }
   },

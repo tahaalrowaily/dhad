@@ -56,3 +56,11 @@ test("a book that was on the site twice leads to the copy that stayed", async ()
   assert.equal(await to("/translations/pg-3193"), "/translations/pg-3199"); assert.equal(await to("/translations/pg-3198/4"), "/translations/pg-3199"); assert.equal(await to("/scans/bsb00118385/12"), "/scans/MS-BSB-CodArab1328");
   assert.equal(await to("/translations/pg-3199"), ""); assert.equal(await to("/scans/bsb10249668"), "");
 });
+
+test("a page kept in the cache is dropped once the page is gone", async () => {
+  const kept = new Map<string, Response>(), cache = { match: async (r: Request) => kept.get(r.url)?.clone(), put: async (r: Request, x: Response) => void kept.set(r.url, x), delete: async (r: Request) => kept.delete(r.url) }, waits: Promise<unknown>[] = [];
+  const open = async (p: string) => { const r = (await handle(new Request("https://dhadproject.org" + p), env, { cache, waitUntil: (x: Promise<unknown>) => void waits.push(x) }))!; await Promise.all(waits); return r.status; };
+  assert.equal(await open("/about"), 200); const [about] = [...kept.keys()]; assert.ok(about);
+  const gone = about.replace("/about", "/books/taken-off"); kept.set(gone, new Response("old", { headers: { "x-until": "1" } }));
+  assert.equal(await open("/books/taken-off"), 200); assert.ok(!kept.has(gone)); assert.equal(await open("/books/taken-off"), 404); assert.ok(kept.has(about));
+});

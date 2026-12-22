@@ -213,12 +213,59 @@ const SNAPSHOTS: Record<string, { ms: number; fn: (env: Env) => Promise<unknown>
   showcase: { ms: 60 * 60e3, fn: (env) => showcase(env) },
   // Seven counts over every submission, asked for by most pages: 1,800 times an hour before it was kept.
   quality: { ms: 60 * 60e3, fn: (env) => quality(env) },
-  "books-summary": { ms: 60 * 60e3, fn: (env) => listBooks(env, null, true) },
+  "books-summary": { ms: 60 * 60e3, fn: booksSummary },
+  // What a book is (its title, its parts, the quotations found by the program) changes only when books are added or taken off.
+  "books-base": { ms: 12 * 3600e3, fn: booksBase },
   dictionaries: { ms: 6 * 3600e3, fn: (env) => listDictionaries(env) },
   poems: { ms: 6 * 3600e3, fn: (env) => listPoems(env, null) },
   // Lines and quotations per section and status: every meter and citation task's data is read, so once a day.
-  "stats-lines": { ms: 24 * 3600e3, fn: async (env) => (await env.DB.prepare("SELECT section, status, SUM(COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines'))) AS lines, SUM(COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))) AS found FROM tasks WHERE section IN ('meter', 'citation') GROUP BY section, status").all()).results },
+  "stats-lines": { ms: 24 * 3600e3, fn: lineTotals },
 };
+/**
+ * Every task whose id begins with `kind/`, a few thousand at a time. The database answers one question at a time, so one long
+ * read keeps every visitor waiting behind it (the books' list took twelve seconds an hour until 2026-12-22); many short
+ * ones let the others through.
+ */
+async function* taskRuns(env: Env, kind: string, columns: string, run = 4000): AsyncGenerator<any> {
+  for (let after = kind + "/"; ;) {
+    const rows = (await env.DB.prepare(`SELECT id, status, section, ${columns} FROM tasks WHERE id > ? AND id < ? ORDER BY id LIMIT ${run}`).bind(after, kind + "0").all<any>()).results;
+    for (const r of rows) if (r.section === kind) yield r; // one that is held keeps its id, and is passed over
+    if (rows.length < run) return;
+    after = rows[rows.length - 1].id;
+  }
+}
+const FOUND = "COALESCE(json_extract(payload, '$._n.found'), json_array_length(payload, '$.found'))";
+/** Lines and quotations of the meter and citation tasks, by status. */
+async function lineTotals(env: Env) {
+  const sums = new Map<string, any>(), plus = (a: number | null, b: number | null) => (b === null || b === undefined ? a : (a ?? 0) + b);
+  for (const kind of ["citation", "meter"]) for await (const r of taskRuns(env, kind, `COALESCE(json_extract(payload, '$._n.lines'), json_array_length(payload, '$.lines')) AS lines, ${FOUND} AS found`)) {
+    const k = kind + "|" + r.status, s = sums.get(k) ?? { section: kind, status: r.status, lines: null, found: null };
+    s.lines = plus(s.lines, r.lines); s.found = plus(s.found, r.found); sums.set(k, s);
+  }
+  return [...sums.values()];
+}
+/** Each typed book once: its title and author, its parts, its words and the quotations found in it. */
+async function booksBase(env: Env) {
+  const books = new Map<string, any>();
+  for await (const r of taskRuns(env, "citation", `json_extract(payload, '$.book') AS book, ${FOUND} AS baseline`)) {
+    const id = r.id.replace(/\/part\d+$/, ""), b = JSON.parse(r.book ?? "{}"), book = books.get(id) ?? { id, title: b.title, author: b.author, words: 0, baseline: 0, parts: 0 };
+    book.words += b.words ?? 0; book.baseline += r.baseline; book.parts++;
+    books.set(id, book);
+  }
+  return [...books.values()];
+}
+/** Every book with how many of its parts are begun and done: the books from their snapshot, the work from what was sent. */
+async function booksSummary(env: Env) {
+  const kept = await env.DB.prepare("SELECT value FROM snapshots WHERE key = 'books-base'").first<{ value: string }>();
+  const base = JSON.parse(kept?.value ?? await refreshSnapshot(env, "books-base")) as any[];
+  const [sent, done] = await Promise.all([
+    env.DB.prepare("SELECT DISTINCT s.task_id AS id FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.task_id > 'citation/' AND s.task_id < 'citation0' AND s.verdict = 'ACCEPTED' AND t.section = 'citation'").all<{ id: string }>(),
+    env.DB.prepare("SELECT id FROM tasks WHERE section = 'citation' AND status = 'done'").all<{ id: string }>(),
+  ]);
+  const count = (ids: Iterable<string>) => { const n = new Map<string, number>(); for (const id of ids) { const b = id.replace(/\/part\d+$/, ""); n.set(b, (n.get(b) ?? 0) + 1); } return n; };
+  const D = done.results.map((r) => r.id), closed = count(D), begun = count(new Set([...D, ...sent.results.map((r) => r.id)]));
+  return { books: base.map((b) => ({ id: b.id, title: b.title, author: b.author, words: b.words, baseline: b.baseline, done: closed.get(b.id) ?? 0, parts: b.parts, started: begun.get(b.id) ?? 0 })) };
+}
 const refreshing = new Set<string>();
 async function refreshSnapshot(env: Env, key: string): Promise<string> {
   const value = JSON.stringify(await SNAPSHOTS[key].fn(env));
@@ -2026,11 +2073,14 @@ async function unitEvidence(env: Env, kind: "poem" | "hadith" | "quran", id: str
 async function hadithOne(env: Env, id: string) {
   const r = await env.DB.prepare("SELECT id, col, n, k, ch, pos, book, chapter, payload FROM hadiths WHERE id = ?").bind(id).first<any>();
   if (!r) return { error: "Unknown hadith." };
-  const t = await hydrate(env, r.payload);
+  // Asked for together: one after another they took a page two seconds (2026-12-22).
+  const [t, links, chain, explained, work, evidence] = await Promise.all([hydrate(env, r.payload), hadithLinks(env, id), hadithChain(env, id), hadithExplained(env, id), hadithWork(env, id), unitEvidence(env, "hadith", id)]);
+  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain, explained, work, evidence };
+}
+/** The narrations closest to this one, the nearest first. */
+async function hadithLinks(env: Env, id: string) {
   const ls = (await env.DB.prepare("SELECT l.b, l.score, l.label, h.col, h.n, h.book, h.chapter, h.payload FROM hadith_links l JOIN hadiths h ON h.id = l.b WHERE l.a = ? ORDER BY l.score DESC LIMIT 40").bind(id).all<any>()).results;
-  const links = [];
-  for (const l of ls) { const lt = await hydrate(env, l.payload); links.push({ id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, isnad: lt.isnad, matn: lt.matn, score: l.score, label: l.label }); }
-  return { id: r.id, col: r.col, n: r.n, k: r.k, ch: r.ch, pos: r.pos, book: r.book, chapter: r.chapter, isnad: t.isnad, matn: t.matn, comment: t.comment ?? null, links, chain: await hadithChain(env, id), explained: await hadithExplained(env, id), work: await hadithWork(env, id), evidence: await unitEvidence(env, "hadith", id) };
+  return Promise.all(ls.map(async (l) => { const t = await hydrate(env, l.payload); return { id: l.b, col: l.col, n: l.n, book: l.book, chapter: l.chapter, isnad: t.isnad, matn: t.matn, score: l.score, label: l.label }; }));
 }
 
 /**
@@ -2789,7 +2839,10 @@ async function verifyQuote(env: Env, q: string) {
     const ev = p ? await unitEvidence(env, "poem", `meter/${p[1]}/${p[2]}`) : q ? await unitEvidence(env, "quran", `quran/${q[1]}/${q[2]}`) : null;
     return ev ? { ...m, sources: ev.sources, evidence: ev.detail } : m;
   }));
-  return { found: true, matches: [...matches, ...(had?.matches ?? [])], ...(had?.total ? { hadith_total: had.total } : {}), ...gap };
+  // The verse first; then the hadith that begins with these words, before a line of verse that borrows them; then the rest.
+  const begins = (m: any) => matchKey(m.display).startsWith(key), rank = (m: any) => (m.kind === "quran" ? 0 : !begins(m) ? 3 : m.kind === "hadith" && m.label === "listed" ? 1 : 2);
+  const all = [...matches, ...(had?.matches ?? [])].map((m, i) => ({ m, i, r: rank(m) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.m);
+  return { found: true, matches: all, ...(had?.total ? { hadith_total: had.total } : {}), ...gap };
 }
 
 // A poem is one task, or several tasks named <poem>-c1, -c2… when a long poem was cut into parts.
@@ -2859,13 +2912,13 @@ async function poemsOf(env: Env, chosen: string) {
 }
 
 /** The citation map's books: one entry per book, its parts with what is found so far. */
-/** `book`: only that book (its id, «citation/<name>»); `summary`: every book without its list of parts. */
-async function listBooks(env: Env, book: string | null = null, summary = false) {
+/** `book`: its id, «citation/<name>». The list of every book is booksSummary. */
+async function listBooks(env: Env, book: string) {
   const rows = await env.DB.prepare(
     `SELECT t.id, t.status, json_extract(t.payload, '$.book') AS book, COALESCE(json_extract(t.payload, '$._n.found'), json_array_length(t.payload, '$.found')) AS baseline,
             (SELECT COUNT(DISTINCT s.owner) FROM submissions s WHERE s.task_id = t.id AND s.verdict = 'ACCEPTED') AS agents
-     FROM tasks t WHERE ${book ? "t.id >= ? AND t.id < ? AND +t.section = 'citation'" : "t.section = 'citation'"} ORDER BY t.id`,
-  ).bind(...(book ? [book + "/", book + "0"] : [])).all<any>(); // one book: only its own range of ids is read («0» comes right after «/»)
+     FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'citation' ORDER BY t.id`,
+  ).bind(book + "/", book + "0").all<any>(); // one book: only its own range of ids is read («0» comes right after «/»)
   const books = new Map<string, any>();
   for (const r of rows.results) {
     const id = r.id.replace(/\/part\d+$/, ""), b = JSON.parse(r.book ?? "{}");
@@ -2874,7 +2927,7 @@ async function listBooks(env: Env, book: string | null = null, summary = false) 
     book.words += b.words ?? 0; book.baseline += r.baseline; if (r.status === "done") book.done++;
     books.set(id, book);
   }
-  return { books: summary ? [...books.values()].map(({ parts, ...b }) => ({ ...b, parts: parts.length, started: parts.filter((x: any) => x.status !== "open").length })) : [...books.values()] };
+  return { books: [...books.values()] };
 }
 
 /** One part of a book: its text and every quotation found in it, with the reference texts. */
@@ -2943,8 +2996,12 @@ async function layerWork(env: Env, ids: string[]) {
   const tasks = new Map<string, { section: string; status: string }>(), work = new Map<string, Map<string, { output: any; result: any; at: number }>>();
   for (let i = 0; i < ids.length; i += 90) {
     const chunk = ids.slice(i, i + 90), qs = chunk.map(() => "?").join(",");
-    for (const t of (await env.DB.prepare(`SELECT id, section, status FROM tasks WHERE id IN (${qs})`).bind(...chunk).all<any>()).results) tasks.set(t.id, { section: t.section, status: t.status });
-    for (const s of (await env.DB.prepare(`SELECT id, task_id, owner, output, result FROM submissions WHERE verdict = 'ACCEPTED' AND task_id IN (${qs}) ORDER BY id`).bind(...chunk).all<any>()).results) {
+    const [T, S] = await Promise.all([
+      env.DB.prepare(`SELECT id, section, status FROM tasks WHERE id IN (${qs})`).bind(...chunk).all<any>(),
+      env.DB.prepare(`SELECT id, task_id, owner, output, result FROM submissions WHERE verdict = 'ACCEPTED' AND task_id IN (${qs}) ORDER BY id`).bind(...chunk).all<any>(),
+    ]);
+    for (const t of T.results) tasks.set(t.id, { section: t.section, status: t.status });
+    for (const s of S.results) {
       if (!work.has(s.task_id)) work.set(s.task_id, new Map());
       work.get(s.task_id)!.set(s.owner, { output: JSON.parse(s.output ?? "null"), result: JSON.parse(s.result ?? "null"), at: s.id });
     }
@@ -3285,7 +3342,7 @@ export default {
       }
       // The whole list is 4,700 books of 190,000 parts (26 MB, and it held the database for seconds): always the summary; parts come with ?book=.
       if (p === "/api/books" && !url.searchParams.get("book")) return snapshotResponse(env, ctx, "books-summary", 300);
-      if (p === "/api/books") return json(await listBooks(env, url.searchParams.get("book"), url.searchParams.has("summary")), 200, { "cache-control": "public, max-age=60" });
+      if (p === "/api/books") return json(await listBooks(env, url.searchParams.get("book")!), 200, { "cache-control": "public, max-age=60" });
       if (p === "/api/slips") {
         // Possible slips in the books, paged by id (?after=) for the daily save.
         const after = Number(url.searchParams.get("after") ?? 0) || 0;
@@ -3447,7 +3504,7 @@ export default {
             const where = ["s.verdict = 'ACCEPTED'"], args: string[] = [];
             if (sec) { where.push("t.section = ?"); args.push(sec); }
             if (month) where.push("s.created_at >= datetime('now', 'start of month')");
-            const r = await env.DB.prepare(`SELECT s.owner AS handle, COUNT(*) AS accepted FROM submissions s ${sec ? "JOIN tasks t ON t.id = s.task_id " : ""}WHERE ${where.join(" AND ")} GROUP BY s.owner ORDER BY accepted DESC, MIN(s.id) LIMIT 50`).bind(...args).all<any>();
+            const r = await env.DB.prepare(`SELECT s.owner AS handle, COUNT(*) AS accepted FROM submissions s ${sec ? "CROSS JOIN tasks t ON t.id = s.task_id " : ""}WHERE ${where.join(" AND ")} GROUP BY s.owner ORDER BY accepted DESC, MIN(s.id) LIMIT 50`).bind(...args).all<any>();
             return { board: { section: sec || null, month }, owners: r.results };
           });
         }

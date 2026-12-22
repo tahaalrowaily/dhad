@@ -1159,9 +1159,24 @@ test("one book is listed from its own tasks, and not those of a book whose name 
   assert.deepEqual(one.books.map((b: any) => [b.id, b.parts.length, b.words]), [["citation/0002One.Book.X", 2, 10]]);
   const plan = (db.prepare("EXPLAIN QUERY PLAN SELECT t.id FROM tasks t WHERE t.id >= ? AND t.id < ? AND +t.section = 'citation' ORDER BY t.id").all("a", "b") as any[]).map((r) => r.detail).join();
   assert.match(plan, /SEARCH t .*id>\? AND id<\?/);
-  db.exec("DELETE FROM snapshots WHERE key = 'books-summary'");
-  const all = await (await call("/api/books?summary")).json() as any;
-  assert.equal(all.books.find((b: any) => b.id === "citation/0002One.Book.X").parts, 2);
+});
+
+test("the list of every book is read in short runs: a part begun and one done are counted, a held one is passed over", async () => {
+  const B = "citation/0004Runs.Book.X", add = (part: number, section = "citation", status = "open") => db.prepare("INSERT INTO tasks (id, section, status, payload, price, data_version) VALUES (?, ?, ?, ?, 10, 'test')").run(`${B}/part00${part}`, section, status, JSON.stringify({ book: { title: "كتاب", author: "م", part, parts: 4, words: 5 }, found: [1, 2] }));
+  add(1); add(2, "citation", "done"); add(3); add(4, "held");
+  db.prepare("INSERT INTO submissions (task_id, agent, owner, model, output, result, verdict, checker) VALUES (?, 'a', 'runs-owner', 'm', '{}', '{}', 'ACCEPTED', 't')").run(B + "/part001");
+  db.exec("DELETE FROM snapshots WHERE key IN ('books-summary', 'books-base', 'stats-lines')");
+  const all = await (await call("/api/books?summary")).json() as any, b = all.books.find((x: any) => x.id === B);
+  assert.deepEqual(b, { id: B, title: "كتاب", author: "م", words: 15, baseline: 6, done: 1, parts: 3, started: 2 });
+  assert.equal(all.books.find((x: any) => x.id === "citation/0002One.Book.X").parts, 2);
+  const count = (kind: string) => (db.prepare("SELECT COUNT(*) AS n FROM tasks WHERE section = ? AND NOT (id > ? AND id < ?)").get(kind, kind + "/", kind + "0") as any).n;
+  assert.equal(count("citation"), 0, "every task of a kind is under its name, or the runs would miss it"); assert.equal(count("meter"), 0);
+});
+
+test("a quotation: the hadith comes before a line of verse that borrows its words", async () => {
+  db.prepare("INSERT OR REPLACE INTO quotes (id, kind, text_key, display, source, label) VALUES ('poem/x/p1#1', 'poem', ?, 'إنما الأعمال بالنيات والمرء مسؤول', 'ديوان', 'listed')").run("انما الاعمال بالنيات والمرء مسوول");
+  const r = await (await call("/api/verify?text=" + encodeURIComponent("إنما الأعمال بالنيات") + "&order")).json() as any;
+  assert.equal(r.matches[0].id, "hadith/bukhari/1"); assert.ok(r.matches.some((m: any) => m.id === "poem/x/p1#1"));
 });
 
 test("one work: its tasks come one after another, whatever their kind, and never one the agent handed back", async () => {

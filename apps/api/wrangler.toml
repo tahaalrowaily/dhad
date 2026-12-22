@@ -10,6 +10,11 @@ database_name = "dhad"
 database_id = "f0009734-bc49-4c3e-8d6b-720cb468f032"
 migrations_dir = "migrations"
 
+# The Worker runs near the database rather than near the visitor: one page asks it several questions, and each crossed the
+# world and back. The pages themselves are kept at the visitor's edge (apps/site/src/app.js).
+[placement]
+mode = "smart"
+
 [triggers]
 crons = ["17 3 * * *", "*/10 * * * *", "0 9 * * 5"]   # daily: pay merged open-source fixes; every ten minutes: refresh the snapshots; Fridays 12:00 Mecca: the weekly email
 

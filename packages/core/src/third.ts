@@ -55,11 +55,13 @@ const meterName = (k: string) => { const m = METERS.find((x) => x.key === k); re
 const irabSays = (a: string) => a.split("+").map((p) => { const [w, k = ""] = p.split("="), [role, cs, place] = k.split(":"); return `«${w}»: ${role}${cs ? "، " + cs : ""}${place ? " (محله " + place + ")" : ""}`; }).join(" + ");
 const cut = (text: string, a: number, b: number) => `${a > 70 ? "…" : ""}${text.slice(Math.max(0, a - 70), a)}⟦${text.slice(a, b)}⟧${text.slice(b, b + 70)}${b + 70 < text.length ? "…" : ""}`.replace(/\s+/g, " ").trim();
 const ringed = (ws: string[], i: number) => ws.map((w, k) => (k === i ? `⟦${w}⟧` : w)).join(" ");
+/** The words of a line as the checkers number them: a pause mark that stands alone in a verse is not a word. */
+const wordsOf = (s: unknown) => String(s ?? "").split(/\s+/).filter((w) => /[ء-يٱ]/.test(w));
 const textOf = (task: any): string => (typeof task?.text === "string" ? task.text : (task?.lines ?? []).map((l: any) => `${l.sadr} ${l.ajuz ?? ""}`).join("\n"));
 
 function shown(section: string, task: any, readings: Reading[], key: string): { at: string; text: string; says: (a: string) => string } {
   const says = (a: string) => (a === "no" ? "nothing to mark here" : a === "yes" ? "yes, it stands" : a), line = (n: string) => (task?.lines ?? []).find((l: any) => String(l.n) === n);
-  if (section === "irab") { const [n, half, i] = key.split(":"), ws = String(line(n)?.[half] ?? "").split(/\s+/).filter(Boolean); return { at: `line ${n}, ${HALF[half]}, word ${+i + 1}`, text: ringed(ws, +i), says: irabSays }; }
+  if (section === "irab") { const [n, half, i] = key.split(":"), ws = wordsOf(line(n)?.[half]); return { at: `line ${n}, ${HALF[half]}, word ${+i + 1}`, text: ringed(ws, +i), says: irabSays }; }
   if (section === "meter" || section === "verse") {
     if (key === "meter") return { at: "the poem's meter", text: `${line("1")?.sadr ?? ""} | ${line("1")?.ajuz ?? ""}`, says: meterName };
     return { at: `line ${key}`, text: `${line(key)?.sadr ?? ""} | ${line(key)?.ajuz ?? ""}`, says: (a) => (a === "unscannable" ? "no meter fits it as it stands" : a === "prose" ? "prose, not a verse" : a.replace("|", " | ")) };
@@ -70,7 +72,7 @@ function shown(section: string, task: any, readings: Reading[], key: string): { 
   }
   if (section === "harakat") { const [l, w] = key.split(":").map(Number), ws = String(readings[0]?.output?.lines?.[l] ?? "").split(/[ |]+/).filter(Boolean).map(letters); return { at: `line ${l + 1}, word ${w + 1}`, text: ringed(ws, w), says: (a) => `«${a}»` }; }
   if (section === "lemma") { const ws = (task?.words ?? []) as string[], i = +key; return { at: `word ${i + 1}`, text: ringed(ws.slice(Math.max(0, i - 6), i + 7), Math.min(6, i)), says: (a) => a.split(":").filter(Boolean).join("، ") }; }
-  if (section === "gloss") { const [n, half, i] = key.split(":"); return { at: `line ${n}, word ${+i + 1}`, text: ringed(String(line(n)?.[half] ?? "").split(/\s+/).filter(Boolean), +i), says: (a) => `explained from the entry ${a}` }; }
+  if (section === "gloss") { const [n, half, i] = key.split(":"); return { at: `line ${n}, word ${+i + 1}`, text: ringed(wordsOf(line(n)?.[half]), +i), says: (a) => `explained from the entry ${a}` }; }
   if (section === "dictionary" || section === "proverb") {
     const m = /^(\w+)@(\d+)-(\d+)$/.exec(key), ws = String(task?.text ?? "").split(/\s+/).filter((w) => matchKey(w));
     if (m) return { at: `words ${+m[2] + 1} to ${m[3]}`, text: `${ws.slice(Math.max(0, +m[2] - 6), +m[2]).join(" ")} ⟦${ws.slice(+m[2], +m[3]).join(" ")}⟧ ${ws.slice(+m[3], +m[3] + 6).join(" ")}`.trim(), says: (a) => (a === "yes" ? `these words are one piece, of type «${m[1]}»` : `not so: they are not one piece of type «${m[1]}»`) };

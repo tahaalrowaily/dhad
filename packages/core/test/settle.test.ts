@@ -142,3 +142,17 @@ test("the reading shown takes each word from the reader whose word stood", () =>
   assert.equal(s.closed, true);
   assert.deepEqual(agreedReading("irab", [a, b], s.places)!.result.lines[0].sadr.map((w: any) => w.role), ["مبتدأ", "خبر"]);
 });
+
+test("the same parsing said another way is no dispute", () => {
+  const same = (a: string, b: string) => { assert.equal(relate("irab", a, b), "finer", `${a} / ${b}`); assert.equal(relate("irab", b, a), "finer", `${b} / ${a}`); };
+  same("أنفق=فعل ماض:مبني:+تم=فاعل:مبني:رفع", "أنفقت=فعل ماض:مبني:+م=فاعل:مبني:رفع"); // cut a letter later
+  same("كريم=خبر:رفع:", "كريم=خبر إن:رفع:");
+  same("سكنا=مفعول به:نصب:", "سكنا=مفعول ثان:نصب:");
+  same("مما=حرف::", "م=حرف جر::+ما=اسم مجرور:مبني:خفض");
+  same("لم=حرف نفي::", "لم=حرف جزم::");
+  for (const [a, b] of [["جميل=خبر:رفع:", "جميل=نعت:رفع:"], ["لا=حرف نفي::", "لا=حرف جزم::"], ["و=حرف عطف::", "و=حرف استئناف::"], ["زيد=مفعول ثان:نصب:", "زيد=حال:نصب:"], ["كريم=خبر:رفع:", "كريم=خبر كان:نصب:"], ["أنفق=فعل ماض:مبني:+تم=فاعل:مبني:رفع", "أنفق=فعل ماض:مبني:+تم=مفعول به:مبني:نصب"]]) assert.equal(relate("irab", a, b), "conflict", `${a} / ${b}`);
+  // Of two cuts the one before the pronoun is shown.
+  const w = (t: string, u: string) => ({ parts: [{ t, role: "فعل ماض", case: "مبني" }, { t: u, role: "فاعل", case: "مبني", place: "رفع" }] });
+  const s = standingOf("irab", [irab("a", "claude", [w("أَنْفَقْتُ", "مْ")]), irab("b", "gpt", [w("أَنْفَقْ", "تُمْ")])]);
+  assert.equal(s.closed, true); assert.match(s.places[0].answers[0], /\+تم=/);
+});

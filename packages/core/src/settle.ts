@@ -89,8 +89,14 @@ const finds = (section: string) => SETS.has(section) || MARKED.has(section) || s
 /** same: one answer. finer: `b` says more than `a` (or the other way) and nothing in them contradicts. */
 export type Relation = "same" | "finer" | "conflict";
 const PARTICLE = /^(حرف|أداة|هاء السكت)/;
-interface Tok { from: number; to: number; role: string; cs: string; place: string }
-const toks = (s: string): Tok[] => { let at = 0; return s.split("+").map((p) => { const [t, k = ""] = p.split("="), [role = "", cs = "", place = ""] = k.split(":"), from = at; at += t.length; return { from, to: at, role, cs, place }; }); };
+interface Tok { from: number; to: number; t: string; role: string; cs: string; place: string }
+const toks = (s: string): Tok[] => { let at = 0; return s.split("+").map((p) => { const [t, k = ""] = p.split("="), [role = "", cs = "", place = ""] = k.split(":"), from = at; at += t.length; return { from, to: at, t, role, cs, place }; }); };
+/** Particles the grammar books give two names at once («لم: حرف نفي وجزم»، «أن: حرف مصدري ونصب»): either name is right. */
+const NAMES: [RegExp, RegExp][] = [[/^(لم|لما)$/, /نفي|جزم/], [/^لن$/, /نفي|نصب/], [/^(أن|كي)$/, /مصدري|نصب/], [/^(إن|أن)$/, /ناسخ|توكيد/]];
+/** One role says what the other says and more: «خبر» and «خبر إن»; the second object is an object. */
+const within = (x: string, y: string) => (!PARTICLE.test(x) && (y.startsWith(x + " ") || x.startsWith(y + " "))) || (/^مفعول (به|ثان|ثالث)$/.test(x) && /^مفعول (به|ثان|ثالث)$/.test(y) && (x === "مفعول به" || y === "مفعول به"));
+/** The endings a word is cut before («أنفق+تم»، not «أنفقت+م»). */
+const ENDING = /^(تم|هم|كم|نا|ني|وا|ها|هما|كما|تما|هن|كن|تن)$/;
 
 export function relate(section: string, a: string, b: string): Relation {
   if (a === b) return "same";
@@ -100,15 +106,17 @@ export function relate(section: string, a: string, b: string): Relation {
   // A name marked, and the same name marked and linked to its entry.
   if (section === "isnad") return a.split("=")[0] === b.split("=")[0] && (!a.includes("=") || !b.includes("=")) ? "finer" : "conflict";
   if (section !== "irab") return "conflict";
-  const A = toks(a), B = toks(b);
+  const A = toks(a), B = toks(b), alike = (p: Tok, q: Tok) => (p.role === q.role || within(p.role, q.role)) && p.cs === q.cs && (p.place === q.place || !p.place || !q.place);
+  // The same parts with the same roles, cut a letter earlier or later («أنفق+تم»، «أنفقت+م»).
+  if (A.length === B.length && A.every((p, i) => alike(p, B[i]) || (p.role === "حرف" && PARTICLE.test(B[i].role)) || (B[i].role === "حرف" && PARTICLE.test(p.role)))) return "finer";
   for (const p of A) for (const q of B) {
     if (Math.min(p.to, q.to) <= Math.max(p.from, q.from)) continue;
-    if (p.role === q.role && p.cs === q.cs && (p.place === q.place || !p.place || !q.place)) continue;
+    if (alike(p, q)) continue;
     // One left the word whole and gave it its main part's role; the other cut it («قَالُوا»: the verb, and the pronoun).
     const [big, cut] = p.to - p.from > q.to - q.from ? [p, B] : q.to - q.from > p.to - p.from ? [q, A] : [null, A];
-    if (big) { const inside = cut.filter((x) => x.from >= big.from && x.to <= big.to); if (inside.length > 1 && inside.some((x) => x.role === big.role && (x.cs === big.cs || !x.cs || !big.cs))) continue; }
+    if (big) { const inside = cut.filter((x) => x.from >= big.from && x.to <= big.to); if (inside.length > 1 && inside.some((x) => (x.role === big.role && (x.cs === big.cs || !x.cs || !big.cs)) || (big.role === "حرف" && PARTICLE.test(x.role)))) continue; }
     // «حرف» says less than «حرف استئناف», and does not contradict it.
-    if (PARTICLE.test(p.role) && PARTICLE.test(q.role) && (p.role === "حرف" || q.role === "حرف")) continue;
+    if (PARTICLE.test(p.role) && PARTICLE.test(q.role) && (p.role === "حرف" || q.role === "حرف" || NAMES.some(([w, r]) => w.test(p.t) && r.test(p.role) && r.test(q.role)))) continue;
     return "conflict";
   }
   return "finer";
@@ -121,7 +129,7 @@ function marksWithin(a: string, b: string) {
 }
 /** Of answers that do not contradict, the one that says most. */
 const fullest = (L: string[]) => [...L].sort((x, y) => detail(y) - detail(x))[0];
-const detail = (s: string) => s.split("+").length * 40 + s.split("+").filter((p) => !/=حرف(:|$)/.test(p)).length * 20 + (s.match(/[ً-ْٰ]/g)?.length ?? 0) + Math.min(19, s.length / 20);
+const detail = (s: string) => s.split("+").filter((p, i) => i && ENDING.test(p.split("=")[0])).length * 5 + s.split("+").length * 40 + s.split("+").filter((p) => !/=حرف(:|$)/.test(p)).length * 20 + (s.match(/[ً-ْٰ]/g)?.length ?? 0) + Math.min(19, s.length / 20);
 
 // ---------- settling ----------
 

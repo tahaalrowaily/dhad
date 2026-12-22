@@ -64,3 +64,8 @@ test("every kind shows its place in words a reader can judge", () => {
   assert.match(see("lemma", { words: ["ملك", "جار"] }, "1", ["noun:جور", "verb:جور"]).b, /verb، جور/);
   assert.match(see("harakat", {}, "0:1", ["كَرِيمٌ", "كَرِيمٍ"], R(null, { lines: ["زَيْدٌ كَرِيمٌ"] })).text, /زيد ⟦كريم⟧/);
 });
+
+test("a pause mark that stands alone in a verse is not counted as a word", () => {
+  const v = thirdView({ id: "third/x", section: "third", of: "x", of_section: "irab", places: [{ key: "1:sadr:2", answers: ["كريم=خبر:رفع:", "كريم=نعت:رفع:"] }] }, { lines: [{ n: 1, sadr: "الرجل ۖ جار كريم", ajuz: "" }] }, []) as any;
+  assert.equal(v.places[0].text, "الرجل جار ⟦كريم⟧");
+});

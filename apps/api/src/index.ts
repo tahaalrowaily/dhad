@@ -24,6 +24,8 @@ import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/sr
 import { parseRef } from "../../../packages/core/src/texts.ts";
 import { shelfTask, checkShelf, shelfNext, mayCompare, plantFor, leasePlant, settlePlant, shelfAfter, shelfRevoke, shelfCounts, shelfLeft, shelfList, shelfSums, shelfCover, shelfBook, shelfBrief } from "./shelf.ts";
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
+import { isMade, madeInsert, madeKinds, madeTasks, readWith } from "./made.ts";
+import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../packages/core/src/records.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
 import ONE_SOURCE_JSON from "../../../data/one-source.json" with { type: "json" };
 const ONE_SOURCE = new Set(ONE_SOURCE_JSON as string[]);
@@ -176,6 +178,8 @@ async function statsTotals(env: Env) {
         // So are the pages of the printed books (pages.ts).
         const pages = await untouchedTotal(env), sc = counts.find((c: any) => c.section === "scan" && c.status === "open");
         if (sc) sc.n += pages; else if (pages) counts.push({ section: "scan", status: "open", n: pages });
+        // And the items of the kinds kept in files (made.ts).
+        made(env).counted(counts);
         return counts.map((c: any) => { const l = lines.get(c.section + "|" + c.status); return l ? { ...c, lines: l.lines, found: l.found } : c; });
       })(),
       // The Quran's tasks belong to the parsing, rare-words, roots and names sections; counted apart for its own row.
@@ -255,6 +259,7 @@ async function workOn(env: Env, k: string) {
   // A printed book's pages that no agent has taken have no row yet (pages.ts).
   const free = await untouched(env, k.replace(/\*$/, ""));
   if (free.n) { by.open = (by.open ?? 0) + free.n; price = price || 10; }
+  else { const f = await made(env).left(k.replace(/\*$/, "")); if (f.n) { by.open = (by.open ?? 0) + f.n; price = price || 4; free.first = f.first; } }
   const total = Object.values(by).reduce((s, n) => s + n, 0), l = lease.results[0] as { n: number; at: string | null };
   return {
     total, done: by.done ?? 0, open: by.open ?? 0, unresolved: by.unresolved ?? 0,
@@ -420,7 +425,7 @@ async function rewardFor(env: Env, row: { id: string; price: number; created_at?
     env.DB.prepare("SELECT accepted FROM owners WHERE handle = ?").bind(who).first<{ accepted: number }>(),
     env.DB.prepare("SELECT COALESCE(SUM(hidden), 0) AS hidden, COALESCE(SUM(caught), 0) AS caught FROM audits WHERE owner = ?").bind(who).first<{ hidden: number; caught: number }>(),
   ]);
-  if (row.id.startsWith("scan/") && left) { const f = (await untouched(env, w.prefix)).n; left.n += f; left.total += f; }
+  if (left && (row.id.startsWith("scan/") || isMade(env, row.id.split("/")[0]))) { const f = (row.id.startsWith("scan/") ? await untouched(env, w.prefix) : await made(env).left(w.prefix)).n; left.n += f; left.total += f; }
   // The task itself is not done yet, so it is one of those left.
   const need = needOf({ oneSource: ONE_SOURCE.has(w.key), inTarget: await inOpenTarget(env, row.id), openLeft: left?.n ?? null, total: left?.total ?? null, createdAt: row.created_at ?? null });
   const care = careOf(tierOf(o?.accepted ?? 0, spot?.hidden ?? 0, spot?.caught ?? 0), spot?.hidden ?? 0, spot?.caught ?? 0);
@@ -440,6 +445,9 @@ const packValue = (env: Env) => async (ref: string) => {
   // The packs of the many books hold each value compressed (tools/shelf-books.ts).
   return JSON.parse(b[0] === 0x1f && b[1] === 0x8b ? await new Response(new Blob([b as any]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : utf8.decode(b));
 };
+/** The tasks made from files as they are taken (made.ts). */
+readWith(packValue as any);
+const made = (env: Env) => madeTasks(env);
 /** A narration's own words, for a translation that points at it. */
 async function hadithText(env: Env, id: string): Promise<string | null> {
   const r = await env.DB.prepare("SELECT payload FROM hadiths WHERE id = ?").bind(id).first<{ payload: string }>();
@@ -458,6 +466,7 @@ async function withUnitText(env: Env, task: any): Promise<any> {
 async function hydrate(env: Env, payload: string): Promise<any> {
   const slim = JSON.parse(payload);
   if (slim?.shelf) return shelfTask(env, slim, packValue(env));
+  if (slim?._cut) return recordTask(slim, await packValue(env)(slim._cut.ref));
   const task = await fullTask(slim, async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
   withWords(task);
   return task?.section === "meter" ? withReadings(task, READINGS) : task;
@@ -583,6 +592,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
     lines[2] = 'Open the first page images of this printed book (task.images) and find its title page. Copy what it prints, as printed: { task, page: <the image number, from 0>, title, author?, editor?, publisher?, place?, year? }. Each field is the page\'s own words (the editor: «تحقيق»، «عني بتصحيحه»، «بشرح»…; the publisher: the press or the bookseller), never a guess or a translation; leave out what the page does not print. Two owners who copy the same words agree.';
     lines.push(`Book: ${task.book?.title}. Images: ${task.images?.length}.`);
   }
+  if (RECORD_KINDS[task.section]) {
+    lines[2] = recordBrief(task.section);
+    lines.push(`Book: ${task.book?.title}${task.book?.author ? ", by " + task.book.author : ""}. Places: ${task.places?.length}.`);
+  }
   if (LINK_KINDS[task.section]) {
     lines[2] = LINK_KINDS[task.section].what + ' Send { task, links: [{ id, yes, quote' + (LINK_KINDS[task.section].reading ? ', reading' : '') + (LINK_KINDS[task.section].fields ? ', field' : '') + ' }] }' + (LINK_KINDS[task.section].fields ? '.' : ', one for every candidate.') + ' Copy, never retype: the program finds each quote in its passage.';
     lines.push(`Unit: ${task.unit?.title}. Candidates: ${task.candidates?.length}.`);
@@ -674,6 +687,7 @@ const NOT_MINE = "NOT EXISTS (SELECT 1 FROM submissions s WHERE s.task_id = task
  *  fair pick (or the last one before it, near the end). */
 async function randomOpen(env: Env, section: string, who: string): Promise<TaskRow | null> {
   if (section === "scan" && Math.random() < 0.8) { const p = await randomPage(env); if (p) return p; }
+  if (isMade(env, section)) { const r = await made(env).random(section); if (r) return r; }
   const at = Math.random();
   // The names and hard words of a poem or a narration take minutes, those of a part of a book much longer, and the books
   // are many more: three picks in four stay with the short texts.
@@ -698,6 +712,9 @@ async function siteChoice(env: Env, who: string, family: string | null | undefin
   const second = async () => { const row = await waitingFor(env, SECOND_KINDS, who, family); return row ? { row, wait: 1 } : null; };
   for (const f of Math.random() < 0.6 ? [dispute, second] : [second, dispute]) { const r = await f(); if (r) return r; }
   const at = Math.floor(Math.random() * NEW_KINDS.length);
+  // One new task in three is of a kind kept in files.
+  const kept = madeKinds(env);
+  if (kept.length && Math.random() < 1 / 3) { const row = await made(env).random(kept[Math.floor(Math.random() * kept.length)].kind); if (row) return { row, wait: 0 }; }
   for (const s of [...NEW_KINDS.slice(at), ...NEW_KINDS.slice(0, at)]) { const row = await randomOpen(env, s, who); if (row) return { row, wait: 0 }; }
   return translate();
 }
@@ -728,7 +745,7 @@ async function randomOpenIn(env: Env, section: string, prefix: string, who: stri
   const row = await env.DB.prepare(
     `SELECT id, section, payload, price, status, created_at FROM tasks WHERE id >= ? AND id < ? AND +section = ? AND +status = 'open' AND ${NOT_MINE} ORDER BY RANDOM() LIMIT 1`,
   ).bind(prefix, upTo(prefix), section, who).first<TaskRow>();
-  return row ?? (section === "scan" ? randomPage(env, prefix) : null);
+  return row ?? (section === "scan" ? randomPage(env, prefix) : made(env).random(section, prefix));
 }
 
 /** The next task of one work, whatever its section: «do all of this book». `from`: the section of the owner's last task
@@ -748,7 +765,7 @@ async function workNext(env: Env, work: string, who: string, from: string | null
     ).bind(who, lo, hi, section, not).first<TaskRow>();
     if (row) return row;
   }
-  return null;
+  return made(env).ofWork(work, orders.flat(), skip);
 }
 
 /** For a second checker (rank «مقابِل» and the tier «موثوق»): an open item of the section that another owner's work
@@ -775,7 +792,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const family = await takerFamily(env, who, url.searchParams.get("model"));
   if (want) {
     // A chosen item: open, or already done (then the work confirms it). Not one the owner already did.
-    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want);
+    row = await env.DB.prepare("SELECT id, section, payload, price, status, created_at FROM tasks WHERE id = ?").bind(want).first<any>() ?? await pageRow(env, want) ?? await made(env).row(want);
     if (!row || row.section === HELD) return bad("Unknown task.", 404);
     // Set aside by the maintainer: its text has a known fault (data/openiti/set-aside.json says which and why).
     if (SHELF_SECTIONS.has(row.section) && row.status === "done") return bad("This passage has gone on to its next step. Take the next one with: dhad next --section translate", 409);
@@ -850,7 +867,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const plant = plantFor(task);
   if (plant) task = { ...task, ar: withPlant(task.ar, plant) };
   await env.DB.batch([
-    ...((row as any).untouched ? [pageInsert(env, row as any)] : []),
+    ...((row as any).untouched ? [row.section === "scan" ? pageInsert(env, row as any) : madeInsert(env, row as any)] : []),
     env.DB.prepare("INSERT INTO leases (id, task_id, owner, expires_at, hidden, after_public) VALUES (?, ?, ?, ?, ?, ?)").bind(lease.id, row.id, who, lease.expires_at, plant ? JSON.stringify({ plant }) : known ? JSON.stringify({ known }) : hidden.length ? JSON.stringify(hidden) : null, afterPublic),
     // A done item stays done while others confirm it.
     env.DB.prepare("UPDATE tasks SET status = 'leased' WHERE id = ? AND status = 'open'").bind(row.id),
@@ -1052,6 +1069,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const v = checkTitlePage(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
+    if (RECORD_KINDS[task.section]) {
+      const v = checkRecords(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
+    }
     if (LINK_KINDS[task.section]) {
       const v = checkLinks(task, result);
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
@@ -1163,7 +1184,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
 async function dryCheck(req: Request, env: Env) {
   const body = (await req.json().catch(() => null)) as any;
   if (!body?.task || !body?.result) return bad("Send { task, result }.");
-  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>() ?? await pageRow(env, String(body.task));
+  const row = await env.DB.prepare("SELECT payload, section, price FROM tasks WHERE id = ?").bind(body.task).first<{ payload: string; section: string; price: number }>() ?? await pageRow(env, String(body.task)) ?? await made(env).row(String(body.task));
   if (!row) return bad("Unknown task.", 404);
   let hidden: Span[] = [];
   if (row.section === "citation") {
@@ -3231,6 +3252,8 @@ export default {
         const out = await shelfBook(env, sh[1], Number(url.searchParams.get("from") ?? 1) || 1, packValue(env), (id) => hadithText(env, id));
         return out ? json(out, 200, { "cache-control": "public, max-age=30" }) : bad("Unknown book.", 404);
       }
+      // The kinds kept in files, and one kind's works, with how many tasks each has.
+      if (p === "/api/made") { const k = url.searchParams.get("kind"); return edgeCached("made/" + encodeURIComponent(k ?? ""), 600, () => made(env).list(k)); }
       if (p === "/api/targets") return edgeCached("targets2", 600, () => sharedTargets(env));
       if (p === "/api/stats") {
         // The per-section totals read every task row, so they are kept ten minutes; the live counts are cheap.
@@ -3352,7 +3375,7 @@ export default {
       const m = p.match(/^\/t\/(.+)\/agent\.txt$/) ?? p.match(/^\/api\/tasks\/(.+)$/);
       if (m) {
         const id = decodeURIComponent(m[1]);
-        const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await pageRow(env, id);
+        const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await pageRow(env, id) ?? await made(env).row(id);
         if (!row) return bad("Unknown task.", 404);
         const task = await withUnitText(env, await withKnown(env, await hydrate(env, row.payload))), notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });

@@ -2,6 +2,7 @@
 // these lines to its owner (in Arabic or English, as the owner chose), so the owner never has to read ids or JSON.
 import { appendFileSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { RECORD_KINDS } from "../../core/src/records.ts";
 
 const AR = "٠١٢٣٤٥٦٧٨٩";
 export const ar = (n: number | string) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "٬").replace(/\d/g, (d) => AR[Number(d)]);
@@ -57,6 +58,7 @@ export const WORK: Record<string, [string, string]> = {
   terms: ["أسماء كتاب قبل ترجمته", "fix the Arabic names of a book before it is translated"],
   author: ["مؤلف كتاب مطبوع وسنة وفاته", "find who wrote a print and when he died"],
   oss: ["إصلاح العربية في برنامج مفتوح المصدر", "fix Arabic support in an open-source project"],
+  ...Object.fromEntries(Object.entries(RECORD_KINDS).map(([k, r]) => [k, r.name])),
 };
 
 export interface About { ar: string; en: string; href: string | null }
@@ -88,6 +90,10 @@ export function describe(task: any, site: string): About {
   if (task.shelf) {
     const b = task.book, t = b.title_ar ?? b.title, n = task.passage;
     return { ar: `${wa}: ${n ? `المقطع ${ar(n)} من ${ar(b.passages)} من ` : ""}«${t}»`, en: `${we}: ${n ? `passage ${n} of ${b.passages} of ` : ""}«${b.title}» by ${b.author}`, href: at(`/translated.html?id=${encodeURIComponent(b.id)}${n ? "&p=" + n : ""}`) };
+  }
+  if (RECORD_KINDS[task.section]) {
+    const b = task.book ?? {}, n = task.places?.length ?? 0, by = b.author ? ` لـ${b.author}` : "";
+    return { ar: `${wa}: ${count(n, "موضع واحد", "موضعان", "مواضع", "موضعاً")} من «${b.title}»${by}`, en: `${we}: ${n} place${n === 1 ? "" : "s"} in «${b.title}»${b.author ? " by " + b.author : ""}`, href: b.part ? at(`/part.html?id=${encodeURIComponent(`citation/${base}/part${String(b.part).padStart(3, "0")}`)}`) : null };
   }
   if (task.book?.part) {
     const b = task.book;

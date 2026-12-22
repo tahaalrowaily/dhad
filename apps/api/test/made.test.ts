@@ -1,0 +1,101 @@
+// Tasks kept in files, through the Worker: open without rows, a row when one is taken, checked, agreed, disputed, settled.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import worker from "../src/index.ts";
+import { cutText } from "../../../packages/core/src/cut.ts";
+
+const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+const db = new DatabaseSync(":memory:");
+for (const m of readdirSync(here("../migrations/")).sort()) db.exec(readFileSync(here("../migrations/" + m), "utf8"));
+const prep = (sql: string, args: unknown[] = []): any => ({
+  bind: (...v: unknown[]) => prep(sql, v),
+  first: async () => (db.prepare(sql).get(...(args as any[])) as any) ?? null,
+  all: async () => ({ results: db.prepare(sql).all(...(args as any[])) }),
+  run: async () => db.prepare(sql).run(...(args as any[])),
+});
+
+// The pack: one part of a book as its file has it, and the two kinds' items that point into it.
+const lines: string[] = [];
+let at = 0;
+const put = (v: unknown) => { const j = JSON.stringify(v), n = Buffer.byteLength(j), ref = `1:${at}:${n}`; lines.push(j); at += n + 1; return ref; };
+const W = "0400Muallif.Kitab.Test", raw = "# وتقول: امتلأت بطنه، والعامة تقول PageV01P003 امتليت. وتقول: هو الجورب،\n~~ولا تقل الشراب.\n### | باب آخر\n# والقلت في لغة تميم نقرة في الجبل، وفي لغة أهل الحجاز البئر.";
+const cutAt = (from: number, to: number, ws: string[]) => { const t = cutText(raw, from, to); return ws.flatMap((w) => { const s = t.indexOf(w); assert.ok(s >= 0, w); return [s, s + w.length]; }); };
+const part = put(raw), mid = raw.indexOf("### |"), book = { title: "كتاب في اللغة", author: "مؤلف" };
+const lahn = put({ book, units: [[part, 0, mid, cutAt(0, mid, ["والعامة تقول", "ولا تقل"]), 1, "1/3"]] });
+const dialect = put({ book, units: [[part, mid, raw.length, cutAt(mid, raw.length, ["لغة تميم", "لغة أهل الحجاز"]), 1, "1/4", "باب آخر"]] });
+const many = put({ book, parts: [put(Array.from({ length: 100 }, () => [part, 0, mid, cutAt(0, mid, ["ولا تقل"]), 1, null])), put([[part, 0, mid, cutAt(0, mid, ["والعامة تقول"]), 1, null]])] });
+const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) } } };
+const pack = lines.join("\n") + "\n";
+db.exec("INSERT INTO packs (id, url, bytes, sha256) VALUES (1, 'https://packs.test/made', 1, 'x')");
+const env = { MADE_INDEX, DB: { prepare: (sql: string) => prep(sql), batch: async (st: any[]) => { db.exec("BEGIN"); try { for (const s of st) await s.run(); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } } }, SITE_URL: "https://x", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
+
+const real = globalThis.fetch;
+globalThis.fetch = (async (input: any, init?: any) => {
+  const u = String(input);
+  if (u === "https://packs.test/made") return new Response(pack);
+  if (u === "https://api.github.com/user") { const t = new Headers(init?.headers).get("authorization")?.slice(7) ?? ""; return new Response(JSON.stringify({ login: t, id: t.charCodeAt(0) * 100 + t.length })); }
+  return real(input, init);
+}) as typeof fetch;
+const as = (who: string) => async (path: string, body?: unknown) => {
+  const r = await worker.fetch(new Request("https://api.test" + path, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + who, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }), env, { waitUntil() {} } as any);
+  return { status: r.status, ...((await r.json()) as any) };
+};
+const anna = as("anna"), badr = as("badr"), carl = as("carl");
+const send = (who: typeof anna, t: any, model: string, result: any) => who("/api/submit", { task: t.task.id, lease: t.lease.id, agent: "x", model, result: { task: t.task.id, ...result } });
+const status = (id: string) => (db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any)?.status;
+const rows = () => (db.prepare("SELECT COUNT(*) AS n FROM tasks").get() as any).n;
+const L = `lahn/${W}/00001`, D = `dialect/${W}/00001`;
+const right = [{ n: 1, right: "امتلأت", wrong: "امتليت" }, { n: 2, right: "الجورب", wrong: "الشراب" }];
+
+test("items kept in files are open, counted and readable, with no rows", async () => {
+  const s = await anna("/api/stats");
+  assert.deepEqual(s.tasks.filter((t: any) => /lahn|dialect/.test(t.section)), [{ section: "lahn", status: "open", n: 102 }, { section: "dialect", status: "open", n: 1 }]);
+  const t = await anna("/api/tasks/" + encodeURIComponent(L));
+  assert.equal(t.task.text, "وتقول: امتلأت بطنه، والعامة تقول امتليت. وتقول: هو الجورب، ولا تقل الشراب."); assert.deepEqual(t.task.places.map((p: any) => p.words), ["والعامة تقول", "ولا تقل"]);
+  assert.equal(t.task.book.page, "1/3"); assert.equal((await anna(`/api/tasks/${encodeURIComponent(`lahn/${W}/00002`)}`)).status, 404);
+  const w = await anna(`/api/work?k=lahn/${W}/*`); assert.equal(w.work[`lahn/${W}/*`].open, 1); assert.equal(w.work[`lahn/${W}/*`].next, L);
+  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["lahn", 102], ["dialect", 1]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
+  assert.equal(rows(), 0);
+});
+
+test("one is taken: it gets a row; a wrong copy is refused, a right one accepted; a check needs no row", async () => {
+  const dry = await anna("/api/check", { task: L, result: { task: L, records: right } }); assert.equal(dry.verdict, "ACCEPTED", dry.reason); assert.equal(rows(), 0);
+  const t = await anna(`/api/desk/next?task=${encodeURIComponent(L)}&model=claude-opus`);
+  assert.equal(t.task.id, L, t.error); assert.equal(status(L), "leased"); assert.match(t.brief, /لحن العامة/); assert.match(t.brief, /HOW TO DO THIS WELL/); assert.equal(t.price, 4);
+  const no = await send(anna, t, "claude-opus", { records: [{ n: 1, right: "امتلأ", wrong: "امتليت" }, right[1]] }); assert.equal(no.verdict, "REJECTED"); assert.match(no.reason, /not word for word/);
+  const ok = await send(anna, t, "claude-opus", { records: right }); assert.equal(ok.verdict, "ACCEPTED", ok.reason); assert.equal(ok.points > 0, true);
+  assert.equal(status(L), "open");
+  assert.equal((await anna(`/api/desk/next?task=${encodeURIComponent(L)}`)).status, 409);
+});
+
+test("two of two companies who agree close it", async () => {
+  const t = await badr("/api/desk/next?section=lahn&model=gpt-6");
+  assert.equal(t.task.id, L, "what waits for a second reader comes first");
+  const v = await send(badr, t, "gpt-6", { records: right }); assert.equal(v.verdict, "ACCEPTED", v.reason); assert.equal(status(L), "done");
+});
+
+test("where they differ, a third is asked about that place alone", async () => {
+  const a = await anna("/api/desk/next?section=dialect&model=claude-opus"); assert.equal(a.task.id, D, a.error); assert.equal(a.task.head, "باب آخر");
+  const one = { n: 1, people: "تميم", word: "القلت", says: "نقرة في الجبل" };
+  const v1 = await send(anna, a, "claude-opus", { records: [one, { n: 2, people: "أهل الحجاز", word: "القلت", says: "البئر" }] }); assert.equal(v1.verdict, "ACCEPTED", v1.reason);
+  const b = await badr("/api/desk/next?section=dialect&model=gpt-6"); assert.equal(b.task.id, D, b.error);
+  const v2 = await send(badr, b, "gpt-6", { records: [one, { n: 2, no: true }] }); assert.equal(v2.verdict, "ACCEPTED", v2.reason);
+  assert.equal(status(D), "unresolved"); assert.equal(status("third/" + D), "open");
+  const c = await carl("/api/desk/next?section=third&model=gemini-3"); assert.equal(c.task.of, D, c.error); assert.equal(c.task.places.length, 1);
+  assert.match(c.task.places[0].text, /⟦لغة أهل الحجاز⟧/);
+  const pick = /people=/.test(c.task.places[0].a) ? "a" : "b";
+  const v = await carl("/api/submit", { task: c.task.id, lease: c.lease.id, agent: "x", model: "gemini-3", result: { task: c.task.id, places: [{ n: 1, pick, why: "the book says what the people of the Hijaz mean" }] } });
+  assert.equal(v.verdict, "ACCEPTED", v.reason); assert.equal(status(D), "done");
+});
+
+test("the rest is still open: at random, of one work, and to its end", async () => {
+  const t = await carl("/api/desk/next?section=lahn&model=gemini-3"); assert.match(t.task.id, /^lahn\/0500Akhar\.Kitab\.Test\/\d{5}$/, t.error);
+  const left = async () => (await carl("/api/work?k=" + encodeURIComponent("lahn/0500Akhar.Kitab.Test/*"))).work["lahn/0500Akhar.Kitab.Test/*"];
+  const w0 = await left(); assert.equal(w0.total, 101); assert.equal(w0.held, 1); assert.equal(w0.open, 100);
+  const w = await badr(`/api/desk/next?work=${encodeURIComponent("0500Akhar.Kitab.Test/")}&model=gpt-6`); assert.match(w.task?.id ?? "", /^lahn\/0500Akhar/, w.error);
+  const last = await badr(`/api/desk/next?section=lahn&prefix=${encodeURIComponent("lahn/0500Akhar.Kitab.Test/00101")}&model=gpt-6`); assert.equal(last.task?.id, "lahn/0500Akhar.Kitab.Test/00101", last.error);
+  const gone = await badr(`/api/desk/next?work=${encodeURIComponent(W + "/")}&model=gpt-6`); assert.equal(gone.finished, true);
+});

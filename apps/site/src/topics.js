@@ -50,7 +50,7 @@ export function reads(kind, f, about = {}) {
 
 /** say: what the branch holds, in a line. w: the work the example is from (as the catalogue knows it). t: the passage, with a … where words between are left out. f: what is taken down from it. */
 export const TOPICS = {
-  variant: { say: "كلمة تختلف فيها نسختان من كتاب واحد: أيهما أصح في موضعها، ولماذا", w: "0346Istakhri.MasalikWaMamalik.Shamela0011680", t: "بها مساجد، وأبنيتهم من خشب قد نسجت، وسطوحهم مسنمة، وملكهم من اليهود", f: { right: "مسنمة", other: "مسمنة", why: "السطح المسنّم ما ارتفع وسطه كسنام البعير، والمسمّنة لا معنى لها هنا" } },
+  variant: { say: "كلمة تختلف فيها نسختان من كتاب واحد: أيهما أصح في موضعها، ولماذا", w: "0346Istakhri.MasalikWaMamalik.Shamela0011680", t: "بها مساجد، وأبنيتهم من خشب قد نسجت، وسطوحهم مسنمة", f: { right: "مسنمة", other: "مسمنة", why: "السطح المسنّم ما ارتفع وسطه كسنام البعير، والمسمّنة لا معنى لها هنا" } },
   lahn: { say: "ما أخطأ الناس في نطقه أو معناه، وما قال العلماء إنه الصواب", w: "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235", t: "يقال في صدره على إحنة، أي حقد، ولا تقل حنة", f: { right: "إحنة", wrong: "حنة" } },
   dialect: { say: "كلمة لأهل بلد أو قبيلة، وما تقابلها عند غيرهم", w: "0748Dhahabi.TarikhIslam.Shamela0035100", t: "والرشك هو القسام بلغة أهل البصرة", f: { word: "الرشك", people: "بلغة أهل البصرة", says: "القسام" } },
   amiya: { say: "كلمة من كلام الناس اليوم: من أين جاءت، وما يقابلها في الفصحى" },

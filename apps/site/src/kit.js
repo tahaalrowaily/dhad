@@ -7,7 +7,7 @@ export const N = (n) => num(String(Math.round(Number(n) || 0)).replace(/\B(?=(\d
 export const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 export const MARKS = /[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g;
 /** Letters only, with the hamzas, the final yaa and the taa marbuta made one: for comparing and searching, never for showing. */
-export const bare = (s) => String(s ?? "").replace(MARKS, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
+export const bare = (s) => String(s ?? "").replace(MARKS, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
 export const bareWord = (w) => String(w).replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, "").replace(/ٱ/g, "ا");
 /** [one, two, few, many]: «قصيدتان»، «٣ قصائد»، «١٢ قصيدة»، «١٠٠ قصيدة». */
 export const count = (n, one, two, few, many, hund = one.replace(/ واحدة?$/, "")) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : hund));
@@ -27,7 +27,7 @@ export const link = (href, t) => `<a class="lk" href="${esc(href)}"${/^https?:/.
 /** Hand-drawn marks, one stroke weight. */
 export const I = {
   find: '<svg viewBox="0 0 24 24"><circle cx="13" cy="11" r="6.5"/><path d="m8 16-5 5"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  copy: '<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/></svg>', home: '<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>', doors: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>', sound: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>', mark: '<svg viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16l-5.5 4.5z"/></svg>', copy: '<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/></svg>', home: '<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>', doors: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
   shelf: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6h4v14M10 20V9h4v11M15 20 13.8 8l3.9-.6L19 20"/></svg>', plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   again: '<svg viewBox="0 0 24 24" class="i-go"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4"/></svg>', pause: '<svg viewBox="0 0 24 24" class="i-ps"><path d="M9 6v12M15 6v12"/></svg>',
   minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', ok: '<svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>', people: '<svg viewBox="0 0 24 24"><circle cx="15" cy="8" r="3.6"/><path d="M8.5 20c0-4 2.6-6.2 6.5-6.2s6.5 2.2 6.5 6.2M9 11.4A3.3 3.3 0 1 1 9.4 5M2.5 19c0-3 1.4-5 4-5.5"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
@@ -47,6 +47,8 @@ export const badge = (s, t = ST[s]) => `<span class="tr bdg s${s}">${s === 2 && 
 
 /** Names and their meanings, two columns. */
 export const pairs = (L) => `<dl class="wd">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
+/** A long list shows its first six lines, then a button that shows the rest. Without the script all of it is there. */
+export const few = (L, all, { tag = "div", cls = "" } = {}) => `<${tag} class="${[cls, L.length > 8 ? "few" : ""].filter(Boolean).join(" ")}">${L.join("")}</${tag}>${L.length > 8 ? `<button type="button" class="chip rst" data-rest>${all}، ${num(L.length)}</button>` : ""}`;
 export const factsBox = (L, cls = "") => `<dl class="fx${cls}">${L.filter(Boolean).map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>`;
 export const fold = (t, body, sub = "") => `<details class="od"><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>`;
 export const part = (t, body, say = "") => `<section class="bs">${t ? `<h2>${t}</h2>` : ""}${say ? `<p class="nt">${say}</p>` : ""}${body}</section>`;

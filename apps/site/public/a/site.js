@@ -35,6 +35,28 @@ function popComfort(btn) {
   const bw = w.offsetWidth; w.style.left = Math.max(12, Math.min(root.clientWidth - bw - 12, b.left + b.width / 2 - bw / 2)) + "px"; $("button", w).focus({ preventScroll: true });
 }
 
+/* ---------- the place where reading stopped: one for each work, kept by this browser and sent nowhere ---------- */
+const places = () => { try { const L = JSON.parse(store.get("places", "[]")); return Array.isArray(L) ? L.filter((x) => x && x.k && x.h) : []; } catch { return []; } };
+const keepPlaces = (L) => { store.set("places", JSON.stringify(L.slice(0, 24))); root.classList.toggle("kept", L.length > 0); };
+const digits = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]), safe = (s) => String(s).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+{
+  let me = null; try { me = JSON.parse(app.dataset.at ?? "null"); } catch { /* a page of no longer work */ }
+  if (me) {
+    const [k, t, p] = me, UNIT = { a: "الآية", v: "البيت", p: /^\/translations/.test(k) ? "المقطع" : "الفقرة" }; let tm = 0;
+    // The first line that is not yet above the top of the screen. A page only opened and left again keeps nothing.
+    const note = () => {
+      const u = $$(".rd [data-u][id]").find((x) => x.getBoundingClientRect().bottom > 130), n = u && /^([avp])(\d+)$/.exec(u.id), first = !n || n[2] === "1";
+      keepPlaces([{ k, t, p: p + (first ? "" : `، ${UNIT[n[1]]} ${digits(n[2])}`), h: location.pathname + (first ? "" : "#" + u.id) }, ...places().filter((x) => x.k !== k)]);
+    };
+    addEventListener("scroll", () => { if (scrollY < 160) return; clearTimeout(tm); tm = setTimeout(note, 600); }, { passive: true }); setTimeout(() => { if (!document.hidden) note(); }, 12000);
+  }
+  for (const a of $$("a[data-go]")) { const x = places().find((y) => y.k === a.dataset.go); if (x) { a.href = x.h; a.textContent = "تابع القراءة"; a.title = x.p; } }
+}
+const mine = () => {
+  const L = places();
+  return `<h2>ما كنت تقرؤه</h2>${L.length ? `<ul class="mine">${L.map((x) => `<li><a href="${safe(x.h)}"><b>${safe(x.t)}</b><span>${safe(x.p)}</span></a><button type="button" class="ib" data-forget="${safe(x.k)}" aria-label="أزل ${safe(x.t)}" title="أزله">${X}</button></li>`).join("")}</ul>` : '<p class="mine-0">افتح كتاباً أو سورة أو قصيدة، وتجد هنا الموضع الذي وقفت عنده.</p>'}<p class="nt">يُحفظ هذا في متصفحك وحده، ولا يُرسل إلى أحد.</p>`;
+};
+
 /* ---------- one sheet for details: from the foot on a phone, at the side on a wide screen ---------- */
 let back = null, pushed = false;
 function sheet(html, cls = "") {
@@ -294,11 +316,38 @@ function mapAt() {
 }
 let mapR = 0; addEventListener("scroll", () => { if (!mapR) mapR = requestAnimationFrame(() => { mapR = 0; mapAt(); }); }, { passive: true }); addEventListener("resize", mapAt); mapAt();
 let arcT; addEventListener("resize", () => { clearTimeout(arcT); arcT = setTimeout(arcs, 150); }); document.fonts?.ready.then(arcs);
+/* ---------- a book read aloud: one chapter after another, and the place is kept as the place in the text is ---------- */
+const mmss = (s) => { s = Math.max(0, Math.floor(s || 0)); return digits((s >= 3600 ? Math.floor(s / 3600) + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0") : Math.floor(s / 60)) + ":" + String(s % 60).padStart(2, "0")); };
+const RATES = [1, 1.25, 1.5, 2, 0.8]; let word = null;
+{
+  const box = $(".aud");
+  if (box) {
+    const L = $$("[data-ai]", box), b = $("[data-ap]", box), bar = $("input", box), au = new Audio(), k = box.dataset.aud; let i = 0, from = 0, slid = false, last = 0; au.preload = "none";
+    const heard = () => { try { return JSON.parse(store.get("heard", "{}")) || {}; } catch { return {}; } }, keep = () => store.set("heard", JSON.stringify({ ...heard(), [k]: [i, Math.floor(au.currentTime || from)] }));
+    const show = (t) => { const n = +bar.max || 1; bar.value = t; bar.style.setProperty("--at", (t / n) * 100 + "%"); $("[data-an]", box).textContent = mmss(t); };
+    const pick = (n, t = 0) => { i = n; from = t; L.forEach((a, j) => (j === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))); bar.max = L[n].dataset.s; $("[data-ac]", box).textContent = $("b", L[n]).textContent; $("[data-al]", box).textContent = mmss(+L[n].dataset.s); show(t); };
+    const play = () => {
+      if (word) word.pause(); if (au.dataset.i !== String(i)) { au.src = L[i].href; au.dataset.i = i; au.addEventListener("loadedmetadata", () => { if (from) au.currentTime = from; }, { once: true }); }
+      b.setAttribute("aria-busy", "true"); if (au.readyState < 3) $("[data-an]", box).textContent = "يُحمّل…"; au.playbackRate = +$("[data-ar]", box).dataset.ar; au.play().catch((e) => { b.removeAttribute("aria-busy"); if (e.name !== "AbortError") $("[data-an]", box).textContent = "تعذّر التشغيل الآن"; });
+      if ("mediaSession" in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: $("b", L[i]).textContent, album: box.dataset.title, artist: "ضاد" }); navigator.mediaSession.setActionHandler("nexttrack", () => i + 1 < L.length && (pick(i + 1), play())); navigator.mediaSession.setActionHandler("previoustrack", () => i && (pick(i - 1), play())); }
+    };
+    const was = heard()[k]; if (Array.isArray(was) && L[was[0]]) pick(was[0], Math.min(was[1], +L[was[0]].dataset.s));
+    au.onplaying = () => { b.removeAttribute("aria-busy"); b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", "أوقف"); }; au.onpause = () => { b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "شغّل"); keep(); };
+    au.ontimeupdate = () => { if (!slid) show(au.currentTime); if (Date.now() - last > 5000) { last = Date.now(); keep(); } }; au.onended = () => { if (i + 1 < L.length) { pick(i + 1); play(); } };
+    bar.oninput = () => { slid = true; show(+bar.value); }; bar.onchange = () => { slid = false; from = +bar.value; if (au.dataset.i === String(i)) au.currentTime = from; else keep(); };
+    b.onclick = () => (au.paused ? play() : au.pause());
+    $("[data-ar]", box).onclick = (e) => { const x = e.currentTarget, r = RATES[(RATES.indexOf(+x.dataset.ar) + 1) % RATES.length]; x.dataset.ar = r; $("b", x).textContent = digits(String(r).replace(".", "٫")); au.playbackRate = r; };
+    for (const [n, a] of L.entries()) a.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (n === i && !au.paused) return au.pause(); if (n !== i) pick(n); play(); };
+  }
+}
+const sayIt = (x) => { word?.pause(); $$(".sayw .on").forEach((y) => y.classList.remove("on")); word = new Audio(x.dataset.say); x.classList.add("on"); word.onended = word.onpause = () => x.classList.remove("on"); word.play().catch(() => { x.classList.remove("on"); x.title = "تعذّر التشغيل الآن"; }); };
+
 /* ---------- every click ---------- */
 const jump = (id) => { const u = document.getElementById(id); if (!u) return false; u.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); u.classList.add("fl"); setTimeout(() => u.classList.remove("fl"), 1500); return true; };
 addEventListener("click", (e) => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const t = e.target, at = (s) => t.closest?.(s); let x;
   if ((x = at("[data-aa]"))) return popComfort(x);
+  if ((x = at("[data-rest]"))) { const l = x.previousElementSibling, a = l.children[6]; l.classList.remove("few"); x.remove(); (a?.matches("a") ? a : $("a", a))?.focus({ preventScroll: true }); return; }
   if ((x = at("[data-cm]"))) { const k = x.dataset.cm.slice(0, -1); cm[k] = Math.max(0, Math.min(k === "size" ? 5 : 4, cm[k] + (x.dataset.cm.endsWith("+") ? 1 : -1))); comfort(); save(); refit(); return; }
   if ((x = at("button[data-tone]"))) { cm.tone = x.dataset.tone; comfort(); save(); $$("button[data-tone]").forEach((b) => b.setAttribute("aria-pressed", b === x)); return; }
   if (!at(".cmf-w")) shutComfort();
@@ -311,6 +360,9 @@ addEventListener("click", (e) => {
   if ((x = at("[data-case]"))) { const on = x.getAttribute("aria-pressed") !== "true", m = $(".mus"); x.setAttribute("aria-pressed", on); m.classList.toggle("cased", on); $(".key", m).hidden = !on; return; }
   if (at("[data-search]")) { e.preventDefault(); return openSearch(); }
   if (at("[data-menu]")) { e.preventDefault(); return void sheet(tpl("t-menu")); }
+  if ((x = at("[data-say]"))) return sayIt(x);
+  if (at("[data-mine]")) return void sheet(mine());
+  if ((x = at("[data-forget]"))) { keepPlaces(places().filter((y) => y.k !== x.dataset.forget)); $(".sheet-c").innerHTML = mine(); $(".sheet-p").focus({ preventScroll: true }); return; }
   if (at("[data-toc]")) return void sheet(tpl("t-toc")); if (at("[data-filter]")) return void sheet(tpl("t-filter"));
   if ((x = at("[data-copy]"))) return copyText(x.dataset.copy, x);
   if ((x = at("[data-askcopy]"))) return copyText($("code", x.closest(".ask")).textContent, x);

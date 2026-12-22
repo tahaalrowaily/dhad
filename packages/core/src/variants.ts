@@ -105,6 +105,12 @@ function skeletons(s: string): Set<string> {
 /** «إلى» and «إلا» end alike and are two words. */
 const ILA = /^[وف]?(?:إلى|إلا|الى|الا|ألا|علا|على)$/;
 const oneWord = (a: string, b: string) => { const A = a.replace(MARKS, ""), B = b.replace(MARKS, ""); if (ILA.test(A) && ILA.test(B)) return matchKey(A) === matchKey(B); const y = skeletons(b); return [...skeletons(a)].some((x) => y.has(x)); };
+/** The readings of a place, those that are one word spelled in two ways («ننتهى», «ننتهي») given once, with the copies of both. */
+export function asOne(L: Other[]): Other[] {
+  const out: Other[] = [];
+  for (const [w, from] of L) { const at = out.findIndex(([x]) => oneWord(x, w)); if (at < 0) out.push([w, from]); else out[at] = [out[at][0], [...new Set([...out[at][1], ...from])].sort((a, b) => a - b)]; }
+  return out;
+}
 /** Two ways to say one thing, which no passage decides. */
 const SAME = new Set(["ذاك ذلك", "الزاء الزاي", "هاهنا هنا"]);
 const TRANSMIT = /^(?:و|ف)?(?:قال|قالا|قالوا|حدثنا|حدثني|حدثناه|ثنا|ثني|ثناه|نا|انا|انبا|انبانا|انباني|انبا|اخبرنا|اخبرني|اخبرناه|ابنا|قثنا|سمعت|عن|انه|ان|ح)$/;

@@ -1,11 +1,11 @@
 // The frame of a work's own page: what it is, how much of it is open, the facts, and the author's other books.
-import { HOST, N, badge, count, crumbs, dot, esc, factsBox, more, num } from "../kit.js";
+import { HOST, N, badge, bare, count, crumbs, dot, esc, factsBox, few, more, num } from "../kit.js";
 import { atHead, KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, face, first, href, isText, kindKey, sameAuthor, sizeOf, stateOf, whoOf } from "../works.js";
 import { bookLine, readCrumbs, readTrail } from "../parts.js";
 import { doorOf } from "../doors.js";
 import { links } from "../data.js";
 
-export const workFacts = (C, w) => [w.press && !w.author ? 0 : ["المؤلف", whoOf(C, w) ? `<a href="${esc(authorHref(whoOf(C, w)))}">${esc(first(w.author))}</a>` : "غير معروف"], w.died > 1 ? ["وفاته", num(w.died) + " هـ"] : 0, w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0, ["النوع", w.press ? "صحيفة أو مجلة ممسوحة ضوئياً" : KIND_AR[w.kind]], w.size ? ["الحجم", sizeOf(w)] : 0, w.printed ? ["سنة الطبع", num(w.printed)] : 0, coverFact(C, w)];
+export const workFacts = (C, w) => [w.press && !w.author ? 0 : ["المؤلف", whoOf(C, w) ? `<a href="${esc(authorHref(whoOf(C, w)))}">${esc(first(w.author))}</a>` : "غير معروف"], w.died > 1 ? ["وفاته", num(w.died) + " هـ"] : 0, w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0, ["النوع", w.press ? "صحيفة أو مجلة ممسوحة ضوئياً" : KIND_AR[w.kind]], w.size ? ["الحجم", sizeOf(w)] : 0, w.printed ? ["سنة الطبع", num(w.printed)] : 0, C.extra.copy?.[w.id] ? ["النسخة", esc(C.extra.copy[w.id])] : 0, coverFact(C, w)];
 /** A typed book whose cover is the title page of one of its scanned prints: which print, linked. */
 const coverFact = (C, w) => { const p = w.cover?.[2] && C.byId.get(w.cover[2]); return p ? ["الغلاف", `<a href="${esc(href(p))}">صفحة العنوان من طبعة ${p.printed ? num(p.printed) : "قديمة"}</a>`] : 0; };
 const rawId = (w) => w.id.replace(/^citation\//, "");
@@ -17,7 +17,7 @@ export function printFacts(w, L) {
 }
 export const printOf = async (env, w) => printFacts(w, await links(env, "record/" + rawId(w)));
 export const copyList = (C, w) => { const P = C.extra.prints?.[w.id] ?? [], F = w.cover?.[2] && C.byId.get(w.cover[2]), L = [...copiesOf(C, w).filter((x) => !P.some((y) => y[0] === x.id)), ...P.map(([id, y]) => C.byId.get(id) ?? { kind: "scan", slug: id, id, printed: y, size: 0 })];
-  if (F && !L.includes(F)) L.push(F); return L.length ? `<div class="cpy"><h2>${L.every((x) => x.kind === "scan") ? "طبعاته الممسوحة ضوئياً" : "نسخ أخرى منه"}</h2>${L.slice(0, 8).map((x) => `<a href="${esc(href(x))}">${[KIND_AR[x.kind], x.printed ? num(x.printed) : "", sizeOf(x)].filter(Boolean).join("، ")}</a>`).join("")}</div>` : ""; };
+  if (F && !L.includes(F)) L.push(F); L.sort((a, b) => (a.kind === "scan") - (b.kind === "scan") || (a.printed || 9999) - (b.printed || 9999) || (a.title ?? "").localeCompare(b.title ?? "", "ar", { numeric: true })); return L.length ? `<div class="cpy"><h2>${L.every((x) => x.kind === "scan") ? "طبعاته الممسوحة ضوئياً" : "نسخ أخرى منه"}</h2>${few(L.map((x) => `<a href="${esc(href(x))}"><span>${x.kind === "scan" ? (x.printed ? `طبعة ${num(x.printed)}` : "طبعة بلا تاريخ") : "نسخة مكتوبة أخرى"}<small>${[x.title && bare(x.title) !== bare(w.title) ? esc(x.title) : "", sizeOf(x)].filter(Boolean).join("، ")}</small></span></a>`), "الطبعات كلها")}</div>` : ""; };
 export const cutName = (t, n = 30) => esc(t.length > n ? t.slice(0, n - 2).replace(/\s\S*$/, "") + "…" : t);
 /** A book as its pages: each cell is a page, or an equal share of a long book. states: one 0, 1 or 2 for each page. */
 export function cells(size, unit, states) {

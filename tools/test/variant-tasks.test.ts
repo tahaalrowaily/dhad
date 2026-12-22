@@ -1,6 +1,7 @@
 // Cutting the tasks: the places two copies differ in, and the passages they are asked about in.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { asOne } from "../../packages/core/src/variants.ts";
 import { differing, passages, quranRuns, PASSAGE, PLACES } from "../variant-tasks.ts";
 import { linesOf } from "../made-tasks.ts";
 import { openitiStream } from "../agreement.ts";
@@ -27,4 +28,9 @@ test("a passage holds a few places only", () => {
   const raw = Array.from({ length: 30 }, (_, i) => `# ${words.slice(0, 6).join(" ")} كلمة${"ابتثجحخدذرزسشصضطظعغفقكلمنهويا"[i]} ${words.slice(6, 9).join(" ")}`).join("\n"), clean = linesOf(raw).clean;
   const found = [...clean.matchAll(/كلمة\S/g)].map((m) => ({ at: [m.index, m.index + m[0].length] as [number, number], others: new Map([["كلمه", new Set([0])]]) }));
   const U = passages(raw, "1:0:9", 1, found); assert.equal(U.reduce((n, u) => n + u[7].length, 0), 30); assert.ok(U.every((u) => u[7].length <= PLACES));
+});
+
+test("two spellings of one reading are given once, with the copies of both", () => {
+  assert.deepEqual(asOne([["ننتهى", [0]], ["ننتهي", [2, 1]], ["تبتدئ", [3]]]), [["ننتهى", [0, 1, 2]], ["تبتدئ", [3]]]);
+  assert.deepEqual(asOne([["إلى", [0]], ["إلا", [1]]]), [["إلى", [0]], ["إلا", [1]]]);
 });

@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { cutText } from "../packages/core/src/cut.ts";
 import { unitAgreement } from "../packages/core/src/agreement.ts";
 import { matchKey } from "../packages/core/src/normalize.ts";
-import { worthAsking, type Other } from "../packages/core/src/variants.ts";
+import { asOne, worthAsking, type Other } from "../packages/core/src/variants.ts";
 import { fw, openitiStream, versionLabel } from "./agreement.ts";
 import { linesOf, pageAt, short } from "./made-tasks.ts";
 
@@ -76,7 +76,7 @@ export function passages(raw: string, ref: string, part: number, found: Found[],
     let j = i, last = reach(i, first);
     while (j + 1 < found.length && j + 1 - i < PLACES) { const z = reach(j + 1, last); if (L[z].end - from.at > PASSAGE) break; last = z; j++; }
     const text = cutText(raw, from.from, L[last].to), at: number[] = [], v: Other[][] = [];
-    for (const f of found.slice(i, j + 1)) if (text.slice(f.at[0] - from.at, f.at[1] - from.at) === clean.slice(...f.at)) { at.push(f.at[0] - from.at, f.at[1] - from.at); v.push([...f.others].map(([w, s]) => [w, [...s]])); }
+    for (const f of found.slice(i, j + 1)) if (text.slice(f.at[0] - from.at, f.at[1] - from.at) === clean.slice(...f.at)) { at.push(f.at[0] - from.at, f.at[1] - from.at); v.push(asOne([...f.others].map(([w, s]) => [w, [...s]]))); }
     if (at.length && text.length > 60) { const h = short(under(found[i].at[0])); out.push([ref, from.from, L[last].to, at, part, pageAt(raw, from.from), h || null, v]); }
     i = j + 1;
   }
@@ -123,6 +123,7 @@ if (!isMainThread) {
   })));
   const made = readFileSync(kept, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).sort((a, b) => a.work.localeCompare(b.work));
   const f = join(out, "units", "variant.jsonl"), has = made.filter((m) => m.units.length); rmSync(f, { force: true });
+  for (const m of has) for (const u of m.units) u[7] = u[7].map(asOne);
   for (const { work, book, prints, units } of has) appendFileSync(f, JSON.stringify({ work, book, prints, units }) + "\n");
   console.log(`${has.length} books, ${has.reduce((s, m) => s + m.units.length, 0)} tasks, ${has.reduce((s, m) => s + m.units.reduce((t: number, u: VariantUnit) => t + u[7].length, 0), 0)} places; ${made.reduce((s, m) => s + m.lost, 0)} parts are in no published pack; ${Math.round((Date.now() - began) / 1000)} s`);
 }

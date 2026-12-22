@@ -2,17 +2,28 @@
  "about": "Scanned prints of works the site holds as text (tools/scan-works.ts).",
  "works": {
   "0001NabighaDhubyani": [
-   "AAlexandrina-133756"
+   "AAlexandrina-133756",
+   "AAlexandrina-150685",
+   "bsb11330549",
+   "AAlexandrina-119468"
   ],
   "0001TarafaIbnCabd": [
    "AAlexandrina-171830",
-   "AAlexandrina-144691"
+   "AAlexandrina-144691",
+   "diwanibnalabdalb00arafuoft"
   ],
   "0117DhuRumma": [
-   "AAlexandrina-149959"
+   "AAlexandrina-149959",
+   "diwandhur00dhaluoft",
+   "dwnghailnibnuqb00macagoog",
+   "AAlexandrina-080217"
   ],
   "0296IbnMuctazz": [
-   "AAlexandrina-206566"
+   "AAlexandrina-206566",
+   "princeton_aco004633"
+  ],
+  "0208MuslimIbnWalid": [
+   "AAlexandrina-161954"
   ],
   "0001CamrIbnKulthum": [
    "AAlexandrina-071790"
@@ -21,16 +32,28 @@
    "AAlexandrina-203030"
   ],
   "0001CalqamaFahl": [
-   "AAlexandrina-142534"
+   "AAlexandrina-142534",
+   "bsb10249270",
+   "bsb11330546"
   ],
   "0428MihyarDaylami": [
-   "AAlexandrina-028579"
+   "AAlexandrina-028579",
+   "columbia_aco003491",
+   "mihyar-al-daylami-2"
   ],
   "0054HassanIbnThabit": [
-   "AAlexandrina-136357"
+   "AAlexandrina-136357",
+   "diwanofhassantha00hassuoft",
+   "AAlexandrina-028173",
+   "AAlexandrina-063586",
+   "aub_aco001360",
+   "AAlexandrina-028060"
   ],
   "0041LabidIbnRabica": [
-   "AAlexandrina-161463"
+   "AAlexandrina-161463",
+   "bsb11541297",
+   "bsb11541298",
+   "bsb11541299"
   ],
   "0283IbnRumi": [
    "AAlexandrina-161468"
@@ -47,64 +70,491 @@
   "0001CantaraIbnShaddad": [
    "AAlexandrina-027929"
   ],
+  "0685NasirDinBaydawi.AnwarTanzil": [
+   "AAlexandrina-071476",
+   "anwaraltanzilwa5v6bayw",
+   "anwaraltanzilwaa03baywuoft",
+   "beidhawiicommen00baygoog",
+   "commentaryonkora01bayduoft",
+   "commentaryonkora02bayduoft",
+   "commentaryonkora03bayduoft",
+   "commentaryonkora04bayduoft",
+   "AAlexandrina-123574",
+   "AAlexandrina-132763",
+   "AAlexandrina-081811"
+  ],
+  "1270ShihabDinAlusi.RuhMacani": [
+   "AAlexandrina-028122",
+   "AAlexandrina-191615"
+  ],
+  "0548Shahrastani.MilalWaNihal": [
+   "AAlexandrina-107742",
+   "AAlexandrina-144503",
+   "kitbalmilalwaal00curegoog",
+   "AAlexandrina-165098"
+  ],
   "0638IbnCarabi": [
-   "AAlexandrina-145878"
+   "AAlexandrina-145878",
+   "bsb10210853",
+   "AAlexandrina-080215"
   ],
   "0817MajdDinFiruzabadi.QamusMuhit": [
    "AAlexandrina-145794",
    "AAlexandrina-140896",
-   "AAlexandrina-140897"
+   "AAlexandrina-140897",
+   "alqamusalmuhit01firu",
+   "alqamusalmuhit02firu",
+   "alqamusalmuhit03firu",
+   "alqamusalmuhit04firu",
+   "columbia_aco001901",
+   "columbia_aco001902",
+   "columbia_aco001903",
+   "columbia_aco001904",
+   "bsb10210874",
+   "bsb10210875",
+   "bsb10210871"
   ],
   "0354Mutanabbi": [
    "AAlexandrina-053475",
    "AAlexandrina-224000",
-   "AAlexandrina-140558"
+   "AAlexandrina-140558",
+   "carminacumcommen00muta",
+   "AAlexandrina-156919",
+   "bsb10249668",
+   "bsb10934208",
+   "bsb10934207",
+   "AAlexandrina-142210",
+   "AAlexandrina-071458",
+   "AAlexandrina-028171",
+   "AAlexandrina-160770"
   ],
   "0198AbuNuwasShacir": [
    "AAlexandrina-111866",
    "AAlexandrina-027842",
    "AAlexandrina-029316",
-   "AAlexandrina-144698"
+   "AAlexandrina-144698",
+   "diwanasan00asanuoft",
+   "auc_aco001012"
+  ],
+  "0854IbnCarabshah.CajaibMaqdur": [
+   "AAlexandrina-150643",
+   "AAlexandrina-033432",
+   "McGillLibrary-rbsc_isl_aja_ib_al_maqdur_DS23I21868-2062",
+   "kitbajibalmaqdrf00ibna",
+   "bsb11208633",
+   "bsb10218938",
+   "bsb10218939",
+   "bsb10249311"
+  ],
+  "0300IbnKhurdadhbih.MasalikWaMamalik": [
+   "AAlexandrina-138188"
   ],
   "0357AbuFirasHamdani": [
    "AAlexandrina-167182",
-   "AAlexandrina-027858"
+   "AAlexandrina-027858",
+   "diwanabifiras00abufuoft"
   ],
   "0284Buhturi": [
    "AAlexandrina-209458",
-   "AAlexandrina-209456"
+   "AAlexandrina-209456",
+   "columbia_aco003076",
+   "AAlexandrina-027843",
+   "AAlexandrina-033460",
+   "columbia_aco000295"
+  ],
+  "0658IbnAbbar.MucjamAshab": [
+   "AAlexandrina-142832",
+   "AAlexandrina-142929"
+  ],
+  "1346LuisShikhuYasuci.MajaniAdab": [
+   "AAlexandrina-136183",
+   "AAlexandrina-203010",
+   "majnaladab01cheiuoft",
+   "majnaladab02cheiuoft",
+   "majnaladab03cheiuoft",
+   "majnaladab04cheiuoft",
+   "majnaladab05cheiuoft",
+   "majnaladab06cheiuoft",
+   "majnaladabfadiqa02cheiuoft",
+   "majnaladabfadiqa03cheiuoft",
+   "majnaladabfadiqa04cheiuoft",
+   "majnaladabfadiqa05cheiuoft",
+   "p1majnalad07cheiuoft",
+   "p3majnalad07cheiuoft",
+   "AAlexandrina-202990",
+   "columbia_aco003722",
+   "columbia_aco003723",
+   "columbia_aco003724",
+   "columbia_aco003725",
+   "columbia_aco003726",
+   "columbia_aco003727",
+   "columbia_aco003728",
+   "columbia_aco003729",
+   "columbia_aco003730",
+   "columbia_aco003731",
+   "columbia_aco003732",
+   "columbia_aco003733",
+   "columbia_aco003734"
   ],
   "0681IbnKhallikan.WafayatAcyan": [
    "AAlexandrina-224013",
    "AAlexandrina-224014",
-   "wafayatalayanwaa00ibnk"
+   "ldpd_10922557_000",
+   "ldpd_11899121_002",
+   "ldpd_11899121_003",
+   "ldpd_14567769_001",
+   "vitaeillustriumv01amad",
+   "vitaeillustriumv02amad",
+   "vitaeillustriumv03amad",
+   "vitaeillustriumv04amad",
+   "wafayatalayanwaa00ibnk",
+   "wafayatalayanwaa00ibnkuoft",
+   "wafayatalayanwaa01ibnkuoft",
+   "bsb10219131",
+   "bsb10219132",
+   "bsb10814539",
+   "bsb10219133",
+   "bsb10219134",
+   "bsb10219135",
+   "bsb10219136",
+   "bsb10219137"
+  ],
+  "1352AhmadZaki.B35947928": [
+   "AAlexandrina-027983",
+   "AAlexandrina-164237",
+   "columbia_aco003283",
+   "princeton_aco003695"
   ],
   "0770IbnMuhammadFayyumiHamawi.MisbahMunir": [
-   "AAlexandrina-145685"
+   "AAlexandrina-145685",
+   "almibalmunrfghar00fayyuoft",
+   "kitbalmibalmunrf00fayyuoft",
+   "bsb10982062",
+   "bsb11123032"
   ],
   "0637IbnAthirDiyaDin.MathalSair": [
-   "AAlexandrina-196396"
+   "AAlexandrina-196396",
+   "AAlexandrina-119132"
   ],
   "0256Bukhari.Sahih": [
    "AAlexandrina-199760",
    "AAlexandrina-143018",
-   "AAlexandrina-157009"
+   "AAlexandrina-157009",
+   "AAlexandrina-140515",
+   "AAlexandrina-140517",
+   "AAlexandrina-140518",
+   "bsb11856694",
+   "bsb11856695"
   ],
   "0180Sibawayhi.KitabSibawayhi": [
    "AAlexandrina-006012"
+  ],
+  "0429AbuMansurThacalibi.IcjazWaIjaz": [
+   "AAlexandrina-161332"
+  ],
+  "1331JurjiZaydan.ArmanusaMisriyya": [
+   "AAlexandrina-092114"
+  ],
+  "1331JurjiZaydan.CadhraQuraysh": [
+   "AAlexandrina-027945",
+   "in.ernet.dli.2015.488905"
+  ],
+  "0505Ghazali.TibrMasbuk": [
+   "AAlexandrina-143686",
+   "AAlexandrina-086202"
+  ],
+  "0502RaghibIsbahani.MuhadaratUdaba": [
+   "AAlexandrina-128022",
+   "AAlexandrina-187881",
+   "bsb10934214",
+   "bsb10934215"
+  ],
+  "1331JurjiZaydan.FatatGhassan": [
+   "AAlexandrina-114691",
+   "AAlexandrina-027893",
+   "AAlexandrina-147786"
   ],
   "0666IbnAbiBakrZaynDinRazi.MukhtarSihah": [
    "AAlexandrina-196401",
    "AAlexandrina-196421",
    "AAlexandrina-196420",
    "AAlexandrina-196404",
-   "AAlexandrina-196405"
+   "AAlexandrina-196405",
+   "AAlexandrina-084257",
+   "AAlexandrina-121272",
+   "AAlexandrina-150676"
   ],
   "0911Suyuti.SharhShawahidMughni": [
-   "AAlexandrina-142842"
+   "AAlexandrina-142842",
+   "sharshawhidalmug00suy1uoft"
+  ],
+  "1345YacqubSarruf.AmirLubnan": [
+   "AAlexandrina-144718",
+   "McGillLibrary-rbsc_isl_amir-lubnan_DS84S371906-16259"
+  ],
+  "1328ShahinMakarius.TarikhIsrailiyyin": [
+   "AAlexandrina-198332",
+   "columbia_aco003103"
+  ],
+  "1331JurjiZaydan.CarusFarghana": [
+   "AAlexandrina-045736",
+   "aub_aco001185"
+  ],
+  "1345IbnCafifiKhudari.NurYaqin": [
+   "AAlexandrina-193517",
+   "AAlexandrina-153154",
+   "auc_aco000629",
+   "columbia_aco001298",
+   "AAlexandrina-027875"
+  ],
+  "0626YaqutHamawi.MucjamUdaba": [
+   "AAlexandrina-068047",
+   "1_20200917_20200917_1903~04",
+   "1_20200917_20200917_1903~07"
+  ],
+  "0764Safadi.NaktHimyan": [
+   "AAlexandrina-099011"
+  ],
+  "0505Ghazali.MicyarCilm": [
+   "AAlexandrina-141230",
+   "ldpd_17688816_000",
+   "AAlexandrina-146869",
+   "auc_aco000078"
+  ],
+  "1326QasimAmin.B91575858": [
+   "AAlexandrina-197504",
+   "almarahaljaddah00qsimuoft",
+   "almarahaljadidah008800"
+  ],
+  "1349MuhammadMuwaylihi.HadithCisaIbnHisham": [
+   "AAlexandrina-210037",
+   "AAlexandrina-144721",
+   "AAlexandrina-145683"
   ],
   "0255Jahiz.BayanWaTabyin": [
-   "AAlexandrina-196367"
+   "AAlexandrina-196367",
+   "auc_aco001129",
+   "columbia_aco002893"
+  ],
+  "0255Jahiz.TajFiAkhlaq": [
+   "AAlexandrina-224220"
+  ],
+  "0458Bayhaqi.QiraaKhalfaImam": [
+   "AAlexandrina-134235"
+  ],
+  "1331JurjiZaydan.GhadatKarbala": [
+   "AAlexandrina-071798",
+   "aub_aco000417"
+  ],
+  "1364AhmadDayf.MuqaddimaLiDirasatBalaghatCarab": [
+   "AAlexandrina-090902"
+  ],
+  "1350MuhammadSibaci.AbtalMisr": [
+   "AAlexandrina-033448"
+  ],
+  "0335Suli.AdabKuttab": [
+   "AAlexandrina-224003",
+   "adabalkuttab00lmuauoft",
+   "columbia_aco000638"
+  ],
+  "1346IlyasAyyubi.MuhammadCali": [
+   "AAlexandrina-007902",
+   "AAlexandrina-027755",
+   "aub_aco000091"
+  ],
+  "1360MayZiyada.ZulumatWaAshicca": [
+   "AAlexandrina-027886",
+   "elshandawily12888"
+  ],
+  "1346IlyasAyyubi.MisrKhadiwiIsmacil": [
+   "AAlexandrina-072723",
+   "AAlexandrina-161983"
+  ],
+  "1352DawudBarakat.SudanMisri": [
+   "AAlexandrina-044182",
+   "AAlexandrina-144956"
+  ],
+  "1371ZakiMubarak.AkhlaqCindaGhazali": [
+   "AAlexandrina-156061"
+  ],
+  "0476AbuIshaqShirazi.LumacFiUsulFiqh": [
+   "AAlexandrina-193590"
+  ],
+  "1369AntonZikri.NilFiCahdFaracina": [
+   "AAlexandrina-047304"
+  ],
+  "1371ZakiMubarak.B37141640": [
+   "AAlexandrina-090809",
+   "AAlexandrina-172183",
+   "AAlexandrina-144686"
+  ],
+  "1041Maqqari.NafhTib": [
+   "101159023X1.nlm.nih.gov",
+   "101159023X2.nlm.nih.gov",
+   "101159023X3.nlm.nih.gov",
+   "101159023X4.nlm.nih.gov",
+   "in.ernet.dli.2015.322796",
+   "in.ernet.dli.2015.362013",
+   "in.ernet.dli.2015.362154"
+  ],
+  "0428IbnSina.QanunFiTibb": [
+   "4770531.med.yale.edu",
+   "bsb10141160",
+   "bsb11350628",
+   "bsb11350629",
+   "bsb11350630",
+   "bsb11852507",
+   "bsb10210817"
+  ],
+  "0505Ghazali.BidayatHidaya": [
+   "BULAC.RES.MON.8.61",
+   "bsb10996553"
+  ],
+  "0505Ghazali.IhyaCulumDin": [
+   "BULAC.RES.MON.Fol.27",
+   "BULAC.RES.MON.Fol.28",
+   "BULAC.RES.MON.Fol.30",
+   "ihyulmaldin00ghazuoft"
+  ],
+  "0986IbnCaliFattani.MajmacBihar": [
+   "McGillLibrary-rbsc_isl_hadha_kitab_mubarak_folio_BP133F3881867-2064",
+   "in.ernet.dli.2015.360919",
+   "in.ernet.dli.2015.360920",
+   "in.ernet.dli.2015.360926"
+  ],
+  "0255Jahiz.MahasinWaAddad": [
+   "almasiwaaladd00jid8uoft",
+   "princeton_aco000233",
+   "bsb11857204"
+  ],
+  "0405HakimNaysaburi.Mustadrak": [
+   "almustadrakalala01kimauoft",
+   "almustadrakalala02kimauoft",
+   "almustadrakalala03kimauoft",
+   "almustadrakalala04kimauoft"
+  ],
+  "0977KhatibShirbini.SirajMunir": [
+   "alsirjalmunrfala00shir",
+   "alsirjalmunrfala00shir_0",
+   "in.ernet.dli.2015.431286",
+   "columbia_aco001975",
+   "columbia_aco001976",
+   "columbia_aco001977",
+   "columbia_aco001978"
+  ],
+  "0279Baladhuri.AnsabAshraf": [
+   "anonymearabisch00berlgoog"
+  ],
+  "1358TantawiJawhari.AynaInsan": [
+   "aynaalinsn00jawh"
+  ],
+  "0676Nawawi.TahdhibAsma": [
+   "b30092966",
+   "biographicaldict00yayi",
+   "columbia_aco001451",
+   "columbia_aco001452",
+   "columbia_aco001453",
+   "bub_gb_N50_AAAAYAAJ",
+   "bsb10249815"
+  ],
+  "0808MuhammadDamiri.HayatHayawanKubra": [
+   "b30093843",
+   "McGillLibrary-rbsc_bw_hayat_BWLW5-17153",
+   "AAlexandrina-210491",
+   "AAlexandrina-210575",
+   "HayatAlHayawanAlKobra01",
+   "bsb10210831",
+   "bsb10625863",
+   "bsb12048096",
+   "bsb12048097"
+  ],
+  "0658IbnAbbar.TakmilaLiSila": [
+   "bibliothecaarab04unkngoog",
+   "complementumlibr06muam",
+   "complementumlibr07muam",
+   "complementumlibr09muam",
+   "princeton_aco000261",
+   "princeton_aco000263"
+  ],
+  "0874IbnTaghribirdi.NujumZahira": [
+   "bub_gb_BhgNAQAAIAAJ",
+   "alnogomalzahera02",
+   "ablmahsinibntag00poppgoog",
+   "bsb10249204",
+   "bsb10249205",
+   "bsb10249206"
+  ],
+  "0619IbnNabih": [
+   "diwanibn00ibnauoft",
+   "bsb10249964"
+  ],
+  "1087IbnMactuqShacir": [
+   "diwanibn00ibnmuoft",
+   "diwanmatuq00ibnmuoft",
+   "AAlexandrina-161474"
+  ],
+  "1287NasifNasraniYaziji": [
+   "diwannfalyzijall00yzijuoft",
+   "dwnnfalyzijallu00yzijuoft",
+   "dwnnfalyzijallub00yzijuoft"
+  ],
+  "0045JarwalIbnAwsHutaya": [
+   "dwnalhuayah00uayauoft",
+   "columbia_aco003278"
+  ],
+  "0093IbnAbiRabica": [
+   "dwnumaribnabraba00umaruoft",
+   "columbia_aco003500",
+   "derdiwandesumar00rabgoog",
+   "AAlexandrina-100307"
+  ],
+  "0709IbnTiqtaqa.FakhriFiAdab": [
+   "elfachrigeschich00muamuoft",
+   "AAlexandrina-142299",
+   "in.ernet.dli.2015.431872",
+   "AAlexandrina-096557"
+  ],
+  "0207Waqidi.FutuhSham": [
+   "futalshm00wqid",
+   "futalshm01wqid",
+   "bsb10210920",
+   "bsb10210921"
+  ],
+  "0626YaqutHamawi.MucjamBuldan": [
+   "geographischesw01ytib",
+   "g-z_20210612"
+  ],
+  "0800IbnCaliYamaniZabidi.JawharaNayyira": [
+   "jawharatalnayyir00addd",
+   "AAlexandrina-145451"
+  ],
+  "1365CumarFakhuri.B80486960": [
+   "kayfayanhaalarab00fkhr"
+  ],
+  "1338TahirJazairi.KafiFiLugha": [
+   "kitbalkffallugha00jaziuoft"
+  ],
+  "0429AbuMansurThacalibi.ManGhabaCanhuMutrib": [
+   "kitbmanghbanhual00abda"
+  ],
+  "0544QadiCiyad.MashariqAnwar": [
+   "kitbmashriqalanw00iyib"
+  ],
+  "1346LuisShikhuYasuci.ShucaraNasraniyya": [
+   "kitbshuaralnarny01cheiuoft",
+   "kitbshuaralnarny02cheiuoft",
+   "kitbshuaralnarny03cheiuoft",
+   "in.ernet.dli.2015.488820",
+   "in.ernet.dli.2015.488894"
+  ],
+  "0732AbuFida.TaqwimBuldan": [
+   "kitbtequoymalb00abal",
+   "bsb10210794"
+  ],
+  "0279Baladhuri.FutuhBuldan": [
+   "liberexpugnatio00goejgoog",
+   "liberexpugnation00bald",
+   "bsb10218949"
   ],
   "0711IbnManzurIfriqi.LisanCarab": [
    "lisanalara15v16ibnm",
@@ -116,9 +566,55 @@
    "lisanalarab11ibnmuoft",
    "lisanalarab13ibnmuoft",
    "lisanalarab17ibnmuoft",
-   "lisanalarab19ibnmuoft"
+   "lisanalarab19ibnmuoft",
+   "columbia_aco001719",
+   "uaena_aco000021",
+   "uaena_aco000022",
+   "uaena_aco000026",
+   "uaena_aco000027",
+   "uaena_aco000028",
+   "uaena_aco000040",
+   "uaena_aco000044",
+   "uaena_aco000045",
+   "uaena_aco000046",
+   "uaena_aco000047",
+   "uaena_aco000048",
+   "uaena_aco000049",
+   "uaena_aco000050",
+   "uaena_aco000051",
+   "uaena_aco000052",
+   "uaena_aco000053",
+   "uaena_aco000054",
+   "uaena_aco000055",
+   "uaena_aco000056",
+   "uaena_aco000057",
+   "uaena_aco000058",
+   "AAlexandrina-104489",
+   "AAlexandrina-104490",
+   "AAlexandrina-085862",
+   "AAlexandrina-140547",
+   "AAlexandrina-140548",
+   "AAlexandrina-140549",
+   "AAlexandrina-140550",
+   "AAlexandrina-140551"
+  ],
+  "0204AbuDawudTayalisi.Musnad": [
+   "musnadabddalayli00ayliuoft"
+  ],
+  "1343RafiqCazm.RisalaFiBayanKayfiyyatIntisharAdyan": [
+   "rislahfbaynkayfy00amra"
   ],
   "1205MurtadaZabidi.TajCarus": [
+   "sharhalqamus01murtuoft",
+   "sharhalqamus02murtuoft",
+   "sharhalqamus03murtuoft",
+   "sharhalqamus04murtuoft",
+   "sharhalqamus05murtuoft",
+   "sharhalqamus06murtuoft",
+   "sharhalqamus07murtuoft",
+   "sharhalqamus08murtuoft",
+   "sharhalqamus09murtuoft",
+   "sharhalqamus10murtuoft",
    "ZUB1888ARAR~01",
    "ZUB1888ARAR~02",
    "ZUB1888ARAR~03",
@@ -128,7 +624,904 @@
    "ZUB1888ARAR~07",
    "ZUB1888ARAR~08",
    "ZUB1888ARAR~09",
-   "ZUB1888ARAR~10"
+   "ZUB1888ARAR~10",
+   "in.ernet.dli.2015.362102",
+   "bsb10210900",
+   "bsb10210901",
+   "bsb10210902",
+   "bsb10625914",
+   "bsb10625915",
+   "bsb11467994",
+   "bsb11467995",
+   "bsb11467996",
+   "bsb11467997",
+   "bsb11467998",
+   "bsb11467999",
+   "bsb11468000",
+   "bsb11468001",
+   "bsb11468002",
+   "bsb11468003"
+  ],
+  "1252IbnCabidinDimashqi.RaddMukhtar": [
+   "shiyatmuammadamn01ibnbuoft",
+   "shiyatmuammadamn02ibnbuoft",
+   "shiyatmuammadamn03ibnbuoft",
+   "shiyatmuammadamn04ibnbuoft",
+   "shiyatmuammadamn05ibnbuoft"
+  ],
+  "0614IbnJubayr.Rihla": [
+   "travelsibnjubay00goejgoog",
+   "bsb10249376",
+   "bsb10249467"
+  ],
+  "0505Ghazali.MacarijQuds": [
+   "AAlexandrina-141454",
+   "AAlexandrina-153230"
+  ],
+  "1359AminRihani.TarikhNajdHadith": [
+   "AAlexandrina-150232",
+   "nyu_aco001440"
+  ],
+  "1363MahmudCakush.TarikhWaWasfJamicTuluni": [
+   "AAlexandrina-190319",
+   "nyu_aco001563"
+  ],
+  "0676Nawawi.RiyadSalihin": [
+   "AAlexandrina-191604"
+  ],
+  "0779IbnBattuta.Rihla": [
+   "AAlexandrina-027863",
+   "AAlexandrina-072725",
+   "princeton_aco004592",
+   "ldpd_5998008_001",
+   "ldpd_6017227_000",
+   "ldpd_5998008_002",
+   "ldpd_5998008_003",
+   "bsb11857210",
+   "bsb11857209",
+   "bsb11857211",
+   "bsb10219088"
+  ],
+  "1338AbuMuslimBahlani": [
+   "AAlexandrina-055797"
+  ],
+  "0597IbnJawzi.TalbisIblis": [
+   "AAlexandrina-142479"
+  ],
+  "1255Shawkani.QawlMufid": [
+   "AAlexandrina-142662",
+   "columbia_aco000615"
+  ],
+  "0643IbnSalahShahrazuri.Fatawa": [
+   "AAlexandrina-049217",
+   "AAlexandrina-064414"
+  ],
+  "1359AminRihani.B83158373": [
+   "AAlexandrina-198341",
+   "aub_aco000080",
+   "aub_aco000081"
+  ],
+  "1255Shawkani.BadrTalic": [
+   "AAlexandrina-224235",
+   "AAlexandrina-224236"
+  ],
+  "1351SalatinBasha.SayfWaNar": [
+   "AAlexandrina-027699"
+  ],
+  "0676Nawawi.MasailManthura": [
+   "AAlexandrina-028180"
+  ],
+  "0456IbnHazm.TawqHamama": [
+   "AAlexandrina-144708",
+   "in.ernet.dli.2015.323620"
+  ],
+  "0303Nasai.SunanSughra": [
+   "AAlexandrina-144993",
+   "AAlexandrina-144995",
+   "columbia_aco001620",
+   "columbia_aco001621",
+   "columbia_aco001622",
+   "columbia_aco001623",
+   "columbia_aco001624",
+   "columbia_aco001625",
+   "columbia_aco001626",
+   "columbia_aco001627",
+   "bsb11467977",
+   "bsb11467978"
+  ],
+  "0189MuhammadShaybani.MakharijFiHiyal": [
+   "AAlexandrina-186254"
+  ],
+  "0261Muslim.Sahih": [
+   "AAlexandrina-223599",
+   "aub_aco002246",
+   "aub_aco002247",
+   "aub_aco002248",
+   "aub_aco002249",
+   "aub_aco002250",
+   "aub_aco002251",
+   "aub_aco002252",
+   "aub_aco002253",
+   "aub_aco002254",
+   "AAlexandrina-100598",
+   "AAlexandrina-044186",
+   "bsb11850397"
+  ],
+  "1331JurjiZaydan.AhmadIbnTulun": [
+   "AAlexandrina-027933"
+  ],
+  "1331JurjiZaydan.FatatQayruwan": [
+   "AAlexandrina-027892"
+  ],
+  "1331JurjiZaydan.CabdRahmanNasir": [
+   "AAlexandrina-027953",
+   "aub_aco001254"
+  ],
+  "1363CumarTusun.Yulyu": [
+   "AAlexandrina-016099",
+   "AAlexandrina-099640"
+  ],
+  "1363CumarTusun.WadiNatrun": [
+   "AAlexandrina-190286"
+  ],
+  "1363CumarTusun.JayshMisriFiHarbRusiyyaMacrufaBiHarbQirim": [
+   "AAlexandrina-099644",
+   "columbia_aco001184"
+  ],
+  "1363CumarTusun.MasalaSudaniyya": [
+   "AAlexandrina-102199"
+  ],
+  "1348AhmadTaymurBasha.AbuCalaMacarri": [
+   "AAlexandrina-140010"
+  ],
+  "1348AhmadTaymurBasha.LacbCarab": [
+   "AAlexandrina-028062",
+   "AAlexandrina-146329",
+   "cornell_aco000469"
+  ],
+  "1331JurjiZaydan.AbuMuslimKhurasani": [
+   "AAlexandrina-223543",
+   "aub_aco001048"
+  ],
+  "1331JurjiZaydan.HajjajIbnYusuf": [
+   "AAlexandrina-224114",
+   "aub_aco003299"
+  ],
+  "1359AminRihani.SijillTawba": [
+   "AAlexandrina-137416"
+  ],
+  "1359AminRihani.AntumShucara": [
+   "AAlexandrina-223548",
+   "aub_aco000079"
+  ],
+  "1255Shawkani.FawaidMajmuca": [
+   "in.ernet.dli.2015.297238"
+  ],
+  "0189MuhammadShaybani.JamicSaghir": [
+   "in.ernet.dli.2015.297267"
+  ],
+  "0310Tabari.JamicBayan": [
+   "in.ernet.dli.2015.322705",
+   "in.ernet.dli.2015.322749",
+   "in.ernet.dli.2015.322838",
+   "in.ernet.dli.2015.322983",
+   "in.ernet.dli.2015.323357",
+   "in.ernet.dli.2015.323816",
+   "in.ernet.dli.2015.324193",
+   "in.ernet.dli.2015.360912",
+   "in.ernet.dli.2015.362048",
+   "in.ernet.dli.2015.362075",
+   "in.ernet.dli.2015.362083",
+   "in.ernet.dli.2015.362091",
+   "in.ernet.dli.2015.362109",
+   "in.ernet.dli.2015.362112",
+   "in.ernet.dli.2015.362126",
+   "in.ernet.dli.2015.362127",
+   "in.ernet.dli.2015.362158",
+   "in.ernet.dli.2015.362164",
+   "in.ernet.dli.2015.362193",
+   "in.ernet.dli.2015.362195",
+   "in.ernet.dli.2015.362199",
+   "in.ernet.dli.2015.362222",
+   "in.ernet.dli.2015.362226",
+   "in.ernet.dli.2015.362233",
+   "in.ernet.dli.2015.362247",
+   "in.ernet.dli.2015.362256"
+  ],
+  "1343YusufBustani.NawadirHarbCuzma": [
+   "in.ernet.dli.2015.322839",
+   "auc_aco000225"
+  ],
+  "1331JurjiZaydan.TarikhTamaddunIslami": [
+   "in.ernet.dli.2015.322849",
+   "in.ernet.dli.2015.322916",
+   "in.ernet.dli.2015.323060",
+   "in.ernet.dli.2015.324127"
+  ],
+  "0450AbuHasanMawardi.AdabDunyaWaDin": [
+   "in.ernet.dli.2015.322938"
+  ],
+  "0471CabdQahirJurjani.DalailIcjaz": [
+   "in.ernet.dli.2015.323260"
+  ],
+  "1331RuhiKhalidi.TarikhCilmAdab": [
+   "in.ernet.dli.2015.323303"
+  ],
+  "1206Muradi.SilkDurar": [
+   "in.ernet.dli.2015.323407",
+   "columbia_aco001494",
+   "columbia_aco001495"
+  ],
+  "0730NizamDinNaysaburi.GharaibQuran": [
+   "in.ernet.dli.2015.323751"
+  ],
+  "0923AhmadQastallani.IrshadSari": [
+   "in.ernet.dli.2015.323802",
+   "in.ernet.dli.2015.323803",
+   "in.ernet.dli.2015.323813",
+   "in.ernet.dli.2015.323814",
+   "in.ernet.dli.2015.323830",
+   "in.ernet.dli.2015.323832",
+   "in.ernet.dli.2015.323837",
+   "in.ernet.dli.2015.323839",
+   "in.ernet.dli.2015.323840",
+   "in.ernet.dli.2015.323842"
+  ],
+  "0458Bayhaqi.AsmaWaSifat": [
+   "in.ernet.dli.2015.323809"
+  ],
+  "1088IbnCaliHaskafi.DurrMukhtar": [
+   "in.ernet.dli.2015.323861",
+   "bsb10249428"
+  ],
+  "0450AbuHasanMawardi.AhkamSultaniyya": [
+   "in.ernet.dli.2015.324149"
+  ],
+  "0748Dhahabi.MizanIctidal": [
+   "in.ernet.dli.2015.360950"
+  ],
+  "0610Mutarrizi.MughribFiTartibMucrib": [
+   "in.ernet.dli.2015.362173"
+  ],
+  "0337QudamaIbnJacfar.NaqdShicr": [
+   "in.ernet.dli.2015.362213"
+  ],
+  "1343YusufBustani.AmthalSharqWaGharb": [
+   "in.ernet.dli.2015.430538",
+   "aub_aco003303"
+  ],
+  "0456IbnHazm.IhkamFiUsulAhkam": [
+   "in.ernet.dli.2015.431486",
+   "auc_aco000872",
+   "auc_aco000873",
+   "AAlexandrina-127702",
+   "AAlexandrina-132075",
+   "AAlexandrina-140842",
+   "columbia_aco003301",
+   "columbia_aco003876"
+  ],
+  "1255Shawkani.IrshadFuhul": [
+   "in.ernet.dli.2015.431522",
+   "columbia_aco000171"
+  ],
+  "1255Shawkani.NaylAwtar": [
+   "in.ernet.dli.2015.431617",
+   "in.ernet.dli.2015.431619",
+   "in.ernet.dli.2015.431911",
+   "in.ernet.dli.2015.432015",
+   "in.ernet.dli.2015.432465",
+   "aub_aco000933",
+   "aub_aco000934",
+   "aub_aco000935",
+   "aub_aco000936",
+   "aub_aco000937"
+  ],
+  "0458Bayhaqi.SunanKubra": [
+   "in.ernet.dli.2015.431630",
+   "in.ernet.dli.2015.431707"
+  ],
+  "0470IbnAjdabi.KifayatMutahaffiz": [
+   "in.ernet.dli.2015.432357"
+  ],
+  "0421Miskawayh.Tajarib": [
+   "in.ernet.dli.2015.432523"
+  ],
+  "0885IbnFaramurzMullaKhusraw.DurarHukkam": [
+   "in.ernet.dli.2015.432611"
+  ],
+  "0748Dhahabi.TadhkiratHuffaz": [
+   "in.ernet.dli.2015.488644",
+   "in.ernet.dli.2015.488645",
+   "AAlexandrina-224162"
+  ],
+  "0403AbuBakrBaqillani.IcjazQuran": [
+   "aub_aco000161"
+  ],
+  "1331JurjiZaydan.B18683951": [
+   "aub_aco000241",
+   "aub_aco000242",
+   "aub_aco000243"
+  ],
+  "1331JurjiZaydan.FathAndalus": [
+   "aub_aco000303",
+   "nyu_aco000582"
+  ],
+  "0450AbuHasanMawardi.AclamNubuwwa": [
+   "aub_aco000349"
+  ],
+  "1331JurjiZaydan.SharlWaCabdRahman": [
+   "aub_aco001049"
+  ],
+  "1331JurjiZaydan.CabbasaUkhtRashid": [
+   "aub_aco001147"
+  ],
+  "0732AbuFida.MukhtasarFiAkhbar": [
+   "aub_aco001186",
+   "aub_aco001187",
+   "bsb11716430",
+   "bsb11716431",
+   "bsb11716432",
+   "bsb10218872",
+   "bsb11716434"
+  ],
+  "1373AhmadAmin.FajrIslam": [
+   "aub_aco001426"
+  ],
+  "1345YacqubSarruf.B30848590": [
+   "aub_aco001576"
+  ],
+  "0676Nawawi.MinhajFiSharhMuslim": [
+   "aub_aco002246",
+   "aub_aco002247",
+   "aub_aco002248",
+   "aub_aco002249",
+   "aub_aco002250",
+   "aub_aco002251",
+   "aub_aco002252",
+   "aub_aco002253",
+   "aub_aco002254",
+   "bsb11850397"
+  ],
+  "0597IbnJawzi.SaydKhatir": [
+   "aub_aco002329"
+  ],
+  "1348AhmadTaymurBasha.AtharNabawiyya": [
+   "aub_aco002522"
+  ],
+  "1331RuhiKhalidi.B58627085": [
+   "aub_aco002784"
+  ],
+  "1351AhmadShawqi.AswaqDhahab": [
+   "aub_aco003072",
+   "AAlexandrina-007683",
+   "AAlexandrina-162939"
+  ],
+  "1362AhmadHashimi.JawahirBalagha": [
+   "aub_aco003128",
+   "aub_aco003129",
+   "columbia_aco000043"
+  ],
+  "0597IbnJawzi.AkhbarHamqaWaMughaffalin": [
+   "aub_aco003472"
+  ],
+  "1363CumarTusun.TarikhKhalijIskandariyya": [
+   "aub_aco003612"
+  ],
+  "0505Ghazali.JawahirQuran": [
+   "auc_aco000089"
+  ],
+  "0984BadrDinGhazzi.MurahFiMuzah": [
+   "auc_aco000174"
+  ],
+  "1373AhmadAmin.KitabAkhlaq": [
+   "auc_aco000205",
+   "columbia_aco000090"
+  ],
+  "1326MustafaKamil.MasalaSharqiyya": [
+   "auc_aco000255",
+   "AAlexandrina-200223",
+   "AAlexandrina-200224"
+  ],
+  "1363CumarTusun.ButulatUrtaSudaniyyaMisriyya": [
+   "auc_aco000570"
+  ],
+  "0505Ghazali.KimiyaSacada": [
+   "auc_aco000581"
+  ],
+  "1326QasimAmin.B96958241": [
+   "auc_aco000804",
+   "columbia_aco003336",
+   "princeton_aco004626"
+  ],
+  "0902Sakhawi.IclanBiTawbikh": [
+   "columbia_aco000147"
+  ],
+  "0168MufaddalDabbi.AmthalCarab": [
+   "columbia_aco000341",
+   "nyu_aco000607",
+   "aub_aco001168"
+  ],
+  "0597IbnJawzi.ManaqibImamAhmad": [
+   "columbia_aco000447"
+  ],
+  "1375MuradFaraj.ShucaraYahudCarab": [
+   "columbia_aco000571"
+  ],
+  "0311AbuBakrKhallal.HaththCalaTijara": [
+   "columbia_aco000575"
+  ],
+  "1359AminRihani.B49741819": [
+   "columbia_aco000893"
+  ],
+  "1352AhmadZaki.RiqqFiIslam": [
+   "columbia_aco001371"
+  ],
+  "0982IbnMuhammadAbuSucud.IrshadCaqlSalim": [
+   "columbia_aco001782",
+   "columbia_aco001783",
+   "columbia_aco001784"
+  ],
+  "0429AbuMansurThacalibi.YatimatDahr": [
+   "columbia_aco002084",
+   "columbia_aco002085",
+   "columbia_aco002086",
+   "columbia_aco003571",
+   "bsb11535244"
+  ],
+  "0024TumadirBinCamrKhansa": [
+   "columbia_aco002919",
+   "AAlexandrina-186158",
+   "AAlexandrina-149802",
+   "auc_aco001039",
+   "columbia_aco003484",
+   "ansaljulasfmulak00khan"
+  ],
+  "1093CabdQadirBaghdadi.KhizanatAdab": [
+   "columbia_aco003265",
+   "columbia_aco003266",
+   "columbia_aco003267",
+   "columbia_aco003268"
+  ],
+  "1304AhmadFarisShidyaq.JasusCalaQamus": [
+   "columbia_aco003717",
+   "princeton_aco004127"
+  ],
+  "0665AbuShama.IbrazMacani": [
+   "columbia_aco003822"
+  ],
+  "1331JurjiZaydan.InqilabCuthmani": [
+   "cornell_aco000018"
+  ],
+  "0240SahnunIbnSacid.MudawwanaKubra": [
+   "cornell_aco000200",
+   "cornell_aco000201",
+   "cornell_aco000202",
+   "cornell_aco000203",
+   "cornell_aco000204",
+   "cornell_aco000205",
+   "cornell_aco000206"
+  ],
+  "1359AminRihani.KharijHarim": [
+   "nyu_aco000553"
+  ],
+  "0231AbuTamam": [
+   "princeton_aco000213"
+  ],
+  "0505Ghazali.MaqasidFalasifa": [
+   "princeton_aco000626",
+   "bsb11541222"
+  ],
+  "0771TajDinSubki.TabaqatShaficiyyaKubra": [
+   "princeton_aco004435",
+   "princeton_aco004436",
+   "princeton_aco004437",
+   "princeton_aco004438",
+   "princeton_aco004439",
+   "princeton_aco004440"
+  ],
+  "1237Jabarti.CajaibAthar": [
+   "princeton_aco004445",
+   "princeton_aco004560",
+   "princeton_aco004561",
+   "princeton_aco004771",
+   "ajaibalathar01jabauoft",
+   "ajaibalathar02jabauoft",
+   "ajaibalathar03jabauoft",
+   "ajaibalathar04jabauoft",
+   "bsb11381439",
+   "bsb11381440",
+   "bsb11381441",
+   "bsb11381442"
+  ],
+  "1360MayZiyada.BahithatBadiya": [
+   "princeton_aco004765"
+  ],
+  "0538JarAllahZamakhshari.AsasBalagha": [
+   "uaena_aco000078",
+   "uaena_aco000092",
+   "AAlexandrina-068889",
+   "AAlexandrina-068917"
+  ],
+  "0428IbnSina.IsharatWaTanbihat": [
+   "AAlexandrina-089938"
+  ],
+  "1307Qannawji.AbjadCulum": [
+   "AAlexandrina-028729"
+  ],
+  "0192IbnAhnaf": [
+   "AAlexandrina-092262"
+  ],
+  "0643IbnSalahShahrazuri.MuqaddimatCulumHadith": [
+   "AAlexandrina-109485"
+  ],
+  "0676Nawawi.MinhajTalibin": [
+   "AAlexandrina-069219",
+   "AAlexandrina-161390"
+  ],
+  "1255Shawkani.TuhafFiMadhahibSalaf": [
+   "AAlexandrina-084863"
+  ],
+  "0750IbnTurkamani.JawharNaqi": [
+   "AAlexandrina-095387"
+  ],
+  "1298SalihMajdi.MaqalatAdabiyya": [
+   "AAlexandrina-115718"
+  ],
+  "0429AbuMansurThacalibi.NathrNazm": [
+   "AAlexandrina-081602"
+  ],
+  "0723IbnAjrum.Ajrumiyya": [
+   "AAlexandrina-141941",
+   "AAlexandrina-075087"
+  ],
+  "0502RaghibIsbahani.Mufradat": [
+   "AAlexandrina-152403"
+  ],
+  "0022ShammakhIbnDirar": [
+   "AAlexandrina-020969",
+   "AAlexandrina-055799"
+  ],
+  "0710IbnAhmadHafizDinNasafi.Tafsir": [
+   "AAlexandrina-058686",
+   "AAlexandrina-103025",
+   "AAlexandrina-128004"
+  ],
+  "0656IbnCabdQawiMundhiri.TarghibWaTarhib": [
+   "AAlexandrina-132511",
+   "AAlexandrina-160758",
+   "AAlexandrina-163608"
+  ],
+  "1182IbnIsmacilSancani.TathirIctiqad": [
+   "AAlexandrina-167372"
+  ],
+  "0685IbnCibri.TarikhMukhtasarDuwal": [
+   "AAlexandrina-044826"
+  ],
+  "0360KushajimShacir": [
+   "nyu_aco000351"
+  ],
+  "1339MuhammadDiyab.TarikhAdabLughaCarabiyya": [
+   "columbia_aco000663"
+  ],
+  "1241IbnMuhammadKhalwatiSawi.BulghatSalik": [
+   "AAlexandrina-058165",
+   "AAlexandrina-075456"
+  ],
+  "1241IbnMuhammadKhalwatiSawi.HashiyaCalaTafsirJalalayn": [
+   "AAlexandrina-141237",
+   "AAlexandrina-046856"
+  ],
+  "1324IbrahimYaziji.LughatJaraid": [
+   "aub_aco000397"
+  ],
+  "0244IbnSikkit.KanzLughawi": [
+   "alkanzallughawfa00ibnauoft"
+  ],
+  "1349IbrahimMarighani.DalilHayran": [
+   "columbia_aco003823"
+  ],
+  "1100MuhammadItlidi.IclamNas": [
+   "AAlexandrina-144917",
+   "bsb10218978"
+  ],
+  "0338AbuJacfarNahhas.NasikhWaMansukh": [
+   "alnsikhwaalmansk00nasa"
+  ],
+  "0768IbnNubataShacir": [
+   "columbia_aco000402"
+  ],
+  "0283SahlTustari.Tafsir": [
+   "aub_aco001154"
+  ],
+  "0395IbnFarisQazwini.Sahibi": [
+   "alibffiqhallugha00ibnf",
+   "columbia_aco000088"
+  ],
+  "0001SalamaIbnJandal": [
+   "aub_aco001252"
+  ],
+  "1333MuhammadSacidHabbubi": [
+   "aub_aco001359",
+   "dwnabbbm00abbbuoft"
+  ],
+  "0764Safadi.LawcatShaki": [
+   "lawatalshkwadamt00alaf",
+   "bsb10249843"
+  ],
+  "1351AhmadShawqi.MajnunLayla": [
+   "AAlexandrina-027951"
+  ],
+  "1351AhmadShawqi.MasracKliyubatra": [
+   "AAlexandrina-115734"
+  ],
+  "1368IbrahimRamzi.Hawari": [
+   "AAlexandrina-204296"
+  ],
+  "1360MayZiyada.SawanihFatat": [
+   "sawanihfatah00ziyduoft"
+  ],
+  "0413AbuIshaqHusri.ZahrAdab": [
+   "aub_aco003224",
+   "aub_aco003225",
+   "aub_aco003226",
+   "aub_aco003227"
+  ],
+  "0649IbnSahlAndalusi": [
+   "columbia_aco001026"
+  ],
+  "1277IbnDarwishHut.AsnaMatalib": [
+   "AAlexandrina-127626"
+  ],
+  "0505Ghazali.Tahafut": [
+   "aub_aco001470"
+  ],
+  "0515CumarKhayyam.Rubaciyyat": [
+   "princeton_aco000486"
+  ],
+  "0728IbnTaymiyya.MajmucatRasailWaMasail": [
+   "princeton_aco002242"
+  ],
+  "1351AhmadShawqi.AmiratAndalus": [
+   "AAlexandrina-224112"
+  ],
+  "0255Jahiz.HaninIlaAwtan": [
+   "columbia_aco003078"
+  ],
+  "0204IbnKalbi.NasabKhayl": [
+   "aub_aco004433"
+  ],
+  "1359AminRihani.MuhalafaThulathiyya": [
+   "almuhalifatalthl00riha"
+  ],
+  "0310Tabari.IkhtilafFuqaha": [
+   "KitabIkhtelafAlFoqahaa"
+  ],
+  "1348AhmadTaymurBasha.TarikhCilmCuthmani": [
+   "elshandawily10051"
+  ],
+  "0527IbnHamdis": [
+   "DiwanIbnHamdees"
+  ],
+  "1344SalimSarkis.GharaibMaktubji": [
+   "GharaebAlMaktoobgey"
+  ],
+  "0309IbnMarzuban.FadlKilab": [
+   "1341-1923_202307"
+  ],
+  "0460IbnButlan.DacwatAtibba": [
+   "dr.-bisara-bin-gabrabil-zalzal"
+  ],
+  "0421Miskawayh.TahdhibAkhlaq": [
+   "ibn-miskawayh-refinement-of-character-tahdhib-al-akhlaq_202209"
+  ],
+  "0516IbnCaliHariri.DurratGhawwas": [
+   "ThorbeckeAlHaririiSDurratAlGAwwawsa"
+  ],
+  "0926ZakariyyaAnsari.FathWahhab": [
+   "auc_p15795coll19_78978"
+  ],
+  "1243NiqulaTurki.TamallukFaransawiyyaAqtarMisriyya": [
+   "histoiredelexp00niku"
+  ],
+  "0346Mascudi.MurujDhahab": [
+   "lesprairiesdor01masduoft"
+  ],
+  "0390Muqaddasi.AhsanTaqasim": [
+   "bibliothecageogr03goej"
+  ],
+  "0656BahaDinZuhayr": [
+   "poeticalworksofb01zuha",
+   "AAlexandrina-210536",
+   "columbia_aco000688",
+   "auc_aco001176",
+   "AAlexandrina-027993"
+  ],
+  "0276IbnQutaybaDinawari.ShicrWaShucara": [
+   "liberpoesisetpoe00ibnq"
+  ],
+  "0001QaysIbnKhatim": [
+   "derdwnai00aisi"
+  ],
+  "0845Maqrizi.Bayan": [
+   "bsb10249609"
+  ],
+  "0786IbnMuhammadBabarti.CinayaSharhHidaya": [
+   "bsb10219059",
+   "bsb10219060",
+   "bsb10219058"
+  ],
+  "0456IbnHazm.FisalFiMilal": [
+   "bsb12018927"
+  ],
+  "0926ZakariyyaAnsari.MaqsidLiTalkhis": [
+   "bsb11540931"
+  ],
+  "0505Ghazali.Munqidh": [
+   "bsb10046931"
+  ],
+  "0879IbnQutlubugha.TajTarajim": [
+   "bsb10248639"
+  ],
+  "0808IbnKhaldun.Tarikh": [
+   "bsb10219116",
+   "bsb10219118",
+   "bsb10219119",
+   "bsb10219120",
+   "bsb10219121",
+   "bsb10219122",
+   "bsb10219123"
+  ],
+  "0001AwsIbnHajar": [
+   "bsb11836985"
+  ],
+  "0632SharafDinIbnFarid": [
+   "bsb10249469",
+   "columbia_aco000660",
+   "AAlexandrina-110528",
+   "AAlexandrina-138158",
+   "AAlexandrina-147778",
+   "AAlexandrina-223874",
+   "lediwantextearab00umar",
+   "bsb10219098",
+   "cornell_aco000025"
+  ],
+  "0533IbnKhafajaShacir": [
+   "bsb10249473",
+   "hadhadiwnndirata00ibnkuoft",
+   "AAlexandrina-056337",
+   "auc_aco001121"
+  ],
+  "0110Farazdaq": [
+   "bsb11851829",
+   "bsb11330547"
+  ],
+  "0001HatimTai": [
+   "bsb11798847",
+   "bsb11330548"
+  ],
+  "0001CurwaIbnWard": [
+   "bsb11330550",
+   "AAlexandrina-144692"
+  ],
+  "0273IbnMaja.Sunan": [
+   "bsb11453076"
+  ],
+  "0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya": [
+   "bsb10249491"
+  ],
+  "0761JamalDinIbnHisham.SharhQatrNada": [
+   "bsb10219107",
+   "bsb11541271"
+  ],
+  "0216IbnQuraybAsmaci.Sha": [
+   "bsb11798834"
+  ],
+  "0975MuttaqiHindi.KanzCummal": [
+   "bsb11851832",
+   "bsb11895366",
+   "bsb11851833",
+   "bsb11851834",
+   "bsb11851835",
+   "bsb11851836",
+   "bsb11788213",
+   "bsb11788214"
+  ],
+  "0510IbnMascudBaghawi.MasabihSunna": [
+   "bsb11350640",
+   "bsb11350641"
+  ],
+  "0911Suyuti.Maqamat": [
+   "bsb10249864"
+  ],
+  "0577AbuBarakatAnbari.NuzhatAlibba": [
+   "bsb11354266"
+  ],
+  "0001ImruQaysIbnHujr": [
+   "diwanofamruulqua00imru",
+   "aub_aco003476",
+   "bsb10621496"
+  ],
+  "0040CaliIbnAbiTalib": [
+   "princeton_aco000200",
+   "hdhkitbdwnashr00alib"
+  ],
+  "0068QaysMajnunLayla": [
+   "hdhdwnalshiqalmu00majnuoft"
+  ],
+  "0090AkhtalShacir": [
+   "dwndeahal00akha",
+   "dwnalahal01akha",
+   "dwnalahal03akha",
+   "dwnalahal04akha",
+   "AAlexandrina-028775",
+   "aub_aco001129",
+   "aktal1891"
+  ],
+  "0105KuthayyirCazza": [
+   "nyu_aco000100"
+  ],
+  "0110JarirShacir": [
+   "columbia_aco003184",
+   "AAlexandrina-045194",
+   "bsb11541206"
+  ],
+  "0204Shafici": [
+   "aub_aco001307"
+  ],
+  "0211AbuCatahiya": [
+   "auc_aco001119",
+   "columbia_aco000416",
+   "AAlexandrina-028593",
+   "AAlexandrina-161316"
+  ],
+  "0398BadicZamanHamadhani": [
+   "aub_aco000409"
+  ],
+  "0406SharifRadi": [
+   "auc_aco001138",
+   "AAlexandrina-052400",
+   "AAlexandrina-028153",
+   "AAlexandrina-065061"
+  ],
+  "0688ShabZarif": [
+   "AAlexandrina-140510",
+   "AAlexandrina-206568"
+  ],
+  "0750SafiDinHilli": [
+   "AAlexandrina-160435",
+   "AAlexandrina-120865"
+  ],
+  "0830BuraciYamaniShacir": [
+   "bsb11542916",
+   "diwanbura00burauoft"
+  ],
+  "1143CabdGhaniNabulusi": [
+   "bsb10210789",
+   "bsb11542948",
+   "AAlexandrina-046857"
+  ],
+  "1304HaydarIbnSulaymanHilli": [
+   "AAlexandrina-153200",
+   "AAlexandrina-094256"
+  ],
+  "1320CaishaTaymuriyya": [
+   "columbia_aco003528",
+   "AAlexandrina-149309"
+  ],
+  "1350MuhammadHafizIbrahim": [
+   "aub_aco003437",
+   "auc_aco001155",
+   "auc_p15795coll19_28769"
+  ],
+  "1356MustafaSadiqRafici": [
+   "AAlexandrina-154266",
+   "aub_aco000600"
+  ],
+  "1360IbrahimTuqan": [
+   "nyu_aco000577"
+  ],
+  "1349JibranKhalilJibran": [
+   "AAlexandrina-143009"
   ]
  }
 }

@@ -241,3 +241,13 @@ Each step stands alone, and can be stopped after.
 7. Collectors, the connector trial, open copies.
 
 **Needs the owner's yes each time:** any change to the database's shape, moving the 5.1 million rows, putting the new site live, a new library.
+
+## Added after the new site went live (22 December)
+
+- **Choosing the right word** (`variant`): the places where two copies of a book differ. The AI sees both words without being told which
+  is ours, chooses the one the sentence needs and says why; two must agree. 324,991 tasks in 1,179 books (`tools/variant-tasks.ts`, packs of `texts-55`).
+- **A kept place**: the reader puts a mark in a book, a diwan or a hadith collection and comes back to it. It stays in the browser, nothing is sent.
+- **Sound**: four whole books read aloud by the volunteers of LibriVox, and 4,717 words said by those of Wikimedia Commons (`tools/audio.ts`).
+  Only the addresses are kept here. The recordings were not listened to one by one. Quran recitation waits for a decision on its terms.
+- **Titles**: 3,600 titles in today’s spelling, without what their libraries wrote into them (`tidyTitle`, `spellTitle` in `tools/catalog.ts`).
+- **Prints**: 306 typed works name their scanned prints, 65 diwans among them (`tools/scan-works.ts`).

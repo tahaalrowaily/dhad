@@ -7,6 +7,7 @@ import { MARK, arabic, comparedFor, diffList, diffsIn, linksOf, printsFor, quote
 import { blocks, plain } from "../prose.js";
 import { refHref, refName } from "./library.js";
 import { printOf, workPage } from "./work.js";
+import { hearBook, hearChip } from "../hear.js";
 import { fork, saidAt, takenIn } from "./topic.js";
 
 const pad = (n) => "part" + String(n).padStart(3, "0"), QUO = ["موضع واحد", "موضعان", "مواضع", "موضعاً"], WORDS = ["كلمة واحدة", "كلمتان", "كلمات", "كلمة"];
@@ -15,7 +16,7 @@ const cutTo = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s\S*$/, "") + "�
 export async function book(c, w) {
   const { env, C, q } = c, b = (await often(env, "/api/books?book=" + encodeURIComponent(w.id), 3600e3))?.books?.[0], P = b?.parts ?? Array.from({ length: w.size || 1 }, (_, i) => ({ n: i + 1 })), per = 240, p = Math.min(Math.max(1, Math.ceil(P.length / per)), Math.max(1, +q.page || 1)), found = P.reduce((a, x) => a + (x.baseline ?? 0), 0), most = P.filter((x) => x.baseline).sort((a, b) => b.baseline - a.baseline).slice(0, 3);
   const list = P.length > 1 ? `<section class="wrap sec" id="parts"><header class="s-h"><h2>الأجزاء</h2><span class="nt">${count(P.length, "جزء واحد", "جزآن", "أجزاء", "جزءاً", "جزء")}</span></header><nav class="nmb" aria-label="أجزاء الكتاب">${P.slice((p - 1) * per, p * per).map((x) => `<a href="${href(w)}/${x.n}">${num(x.n)}</a>`).join("")}</nav>${most.length > 1 ? `<p class="qmt"><span>أكثر الأجزاء نقلاً للآيات والأبيات: ${most.map((x) => `<a class="lk" href="${href(w)}/${x.n}">الجزء ${num(x.n)}</a> (${count(x.baseline, ...QUO)})`).join("، ")}</span></p>` : ""}${pager(P.length, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#parts")}</section>` : "";
-  const o = workPage(C, w, { act: `<a class="btn pri" href="${href(w)}/1">اقرأ</a>${giveBtn("تطوّع له", { at: href(w), cls: "btn" })}`, list, facts: [b?.words ? ["الكلمات", N(b.words)] : 0, found ? ["آيات وأبيات فيه", N(found)] : 0, ...(await printOf(env, w))].filter(Boolean) });
+  const o = workPage(C, w, { act: `<a class="btn pri go" data-go="${href(w)}" href="${href(w)}/1">اقرأ</a>${giveBtn("تطوّع له", { at: href(w), cls: "btn" })}`, after: await hearBook(env, w), list, facts: [b?.words ? ["الكلمات", N(b.words)] : 0, found ? ["آيات وأبيات فيه", N(found)] : 0, ...(await printOf(env, w))].filter(Boolean) });
   return { ...o, robots: p > 1 ? "noindex,follow" : "", desc: `${w.title}، ${first(w.author)}${w.died > 1 ? ` (ت ${num(w.died)} هـ)` : ""}: النص الكامل${b?.words ? `، ${count(b.words, ...WORDS)}` : ""}، للقراءة على الشاشة والاستخدام بلا مقابل.` };
 }
 
@@ -75,7 +76,7 @@ export async function bookPart(c, w, n) {
     trail: readTrail("book", [[w.title, href(w)], [here]]), desc: `${heads[0] ? heads[0].text + ". " : ""}${plain(src, 0, 700)}`,
     ld: { "@context": "https://schema.org", "@type": "Chapter", name: `${w.title}، ${here}`, position: n, inLanguage: "ar", url: HOST + at, isPartOf: { "@type": "Book", name: w.title, author: { "@type": "Person", name: poet }, url: HOST + href(w) }, isAccessibleForFree: true },
     body: reading({
-      type: "prose", crumbs: crumbs([...back, [here]]), title: esc(w.title), sub: [poet ? esc(poet) : "", died(w)].filter(Boolean).join("، "), head: [["الجزء", `${num(n)} من ${N(b.parts)}`], w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0], src: stands(1 + prints.agree, prints.agree ? "النص من طبعته، ووافقته نسخة أخرى" : "النص من طبعته كما هو"), act: useBtn(at + "?use=1"),
+      type: "prose", crumbs: crumbs([...back, [here]]), title: esc(w.title), sub: [poet ? esc(poet) : "", died(w)].filter(Boolean).join("، "), head: [["الجزء", `${num(n)} من ${N(b.parts)}`], w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0], src: stands(1 + prints.agree, prints.agree ? "النص من طبعته، ووافقته نسخة أخرى" : "النص من طبعته كما هو"), act: useBtn(at + "?use=1"), tools: await hearChip(env, w),
       views: tabs.length > 1 ? seg(tabs, on) : "", note: view || on || !B.some((x) => x.n) ? "" : noteFor(B.find((x) => x.n)), rd, next: (on ? "" : taken) + beside(side(n - 1), side(n + 1), "أجزاء الكتاب"), credits, left: leftBox(waits, "هذا الجزء"),
       toc: !on && heads.length > 2 ? heads.slice(0, 120).map((h, i) => [`#h${h.s}`, num(i + 1), h.html]) : null,
       facts: factsBox([["الكتاب", `<a href="${href(w)}">${esc(w.title)}</a>`], b.words ? ["كلمات هذا الجزء", N(b.words)] : 0, sourceFact(view?.source ?? d.source)]), cite: `${cite}. ضاد، dhadproject.org`, err: errBtn(at, cite),

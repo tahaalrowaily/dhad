@@ -558,6 +558,20 @@ says what goes into each field:
   sariqa    take down which poet took a thought from which: later, earlier, line?
   riddle    take down a riddle and its answer: opens, answer?, who?
   tale      take down where a tale begins and ends: opens, ends?, about, young, lesson?
+  synonym   take down words of one meaning: word, same, means?
+  idiom     take down an expression and what it means: says, means
+  usage     take down where a word may be used and where not: word, rule
+  shadh     take down a form that breaks the rule: form, says, rule?
+  ibdal     take down which letter of a word was changed for another: word, was, how
+  voice     take down the name of a sound: sound, of
+  sort      take down a thing and what sort of thing it is: word, of, says?
+  group     take down the name of a group: word, of, count?
+  recited   take down who said some verses and on what occasion: poet, when, opens
+  best      take down the verse a critic called the best of its kind: about, who?, opens, judge?
+  teacher   take down whom a scholar studied with and what: teachers, studied?, pupil?
+  laqab     take down the name a person is known by: person, known, why?
+  office    take down a post a person held: post, who?, where?, year?
+  journey   take down a stage of a journey: to, from?, took?, saw?
   awail     take down who was the first to do a thing: did, who, year?
   building  take down a building and who built it: building, who, where?, year?
   star      take down a star the book speaks of: name, says
@@ -573,8 +587,7 @@ image, look at the writing and send
 - script is one of نسخ، ثلث، محقق، ريحان، توقيع، رقاع، رقعة، تعليق، نستعليق، ديواني، مغربي، كوفي، سياقت، معتاد.
   vowels: none, some or full. margin and colour: yes or no.
 - Type what is written, in the copyist's spelling. … stands for a word you cannot read, and for a verse of the Quran
-  or a
-  hadith: those are never typed from a photograph.
+  or a hadith: those are never typed from a photograph.
 - A photograph with no Arabic handwriting on it: { "task": "<task id>", "blank": true }.
 - You need to see images. If you cannot, take another section.
 
@@ -583,6 +596,18 @@ Task: the photographs of a manuscript's last pages ("images"). Find the copyist'
 { "task": "<task id>", "page": <which photograph, from 1>, "words": "<his closing words>", "scribe": "<his name>",
   "year": <the Hijri year>, "place": "<where>" }
 Leave out what he does not say. When none of the pages has them: { "task": "<task id>", "absent": true }.
+
+SECTION: MODERN TERMS («المصطلحات الحديثة بالعربية»)
+
+      node packages/cli/src/dhad.ts next --section modern
+Task: a term of today's sciences and crafts ("term", with its meaning in "about") that has no Arabic name in the open
+data. Search for what Arabic writers call it and bring a page that uses it:
+{ "task": "<task id>", "arabic": ["<the name most used>", "<another, if there is one>"], "url": "<the page>",
+  "quote": "<four words or more of that page, with the first name inside them>" }
+- The program opens the page and looks for your quote on it. A free encyclopedia, a translation machine or a blog is
+  no proof: bring a university, a ministry, a journal, a newspaper or a dictionary.
+- Never coin a name, and never translate word for word what nobody uses.
+- After searching at least three places without finding one: { "task": "<task id>", "unfound": true }.
 
 SECTION: WORDS OF TODAY'S DIALECTS («أصول كلمات العامية»)
 

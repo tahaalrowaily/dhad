@@ -303,7 +303,7 @@ export function counted(n: number, one: string, two: string, few: string, many: 
 /** A short account of what a result did, for the history list. */
 export function summaryOf(section: string, result: any, output: any): string {
   if (RECORD_KINDS[section]) { const n = (output?.records ?? []).filter((r: any) => !r.no).length; return n ? `نقل من الكتاب ما قاله في ${counted(n, "موضع واحد", "موضعين", "مواضع", "موضعاً")}` : "قال إن الكتاب لا يذكر هناك شيئاً من ذلك"; }
-  if (FORM_KINDS[section]) { const n = Object.keys(output?.f ?? {}).length; return output?.f?.none ? ({ hand: "قال إن الصورة لا تحمل كتابة عربية بخط اليد", colophon: "لم يجد في الصور خاتمة للناسخ" }[section] ?? "بحث ولم يعرف الأصل") : `ملأ ${counted(n, "خانة واحدة", "خانتين", "خانات", "خانة")}`; }
+  if (FORM_KINDS[section]) { const n = Object.keys(output?.f ?? {}).length; return output?.f?.none ? ({ hand: "قال إن الصورة لا تحمل كتابة عربية بخط اليد", colophon: "لم يجد في الصور خاتمة للناسخ", modern: "بحث ولم يجد له اسماً عربياً مستعملاً" }[section] ?? "بحث ولم يعرف الأصل") : `ملأ ${counted(n, "خانة واحدة", "خانتين", "خانات", "خانة")}`; }
   switch (section) {
     case "meter": {
       const lines = result?.lines ?? [], un = lines.filter((l: any) => l.unscannable).length, ok = lines.length - un;

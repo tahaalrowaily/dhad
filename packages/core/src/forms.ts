@@ -8,6 +8,7 @@
 
 import { matchKey } from "./normalize.ts";
 import { morphFold } from "./morph.ts";
+import { placeKey, type Opened } from "./source.ts";
 
 export const FORM_CHECKER_VERSION = "forms-0.1.0";
 const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: FORM_CHECKER_VERSION });
@@ -18,14 +19,17 @@ const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, chec
  * set     up to `many` answers of that sort, any of which may be right: two readers agree when they share one
  * root    a root the dictionaries have
  * free    an explanation in Arabic: kept and shown, never compared
+ * url     a page anyone can open: kept and shown, never compared
  */
-export interface FormField { t: "one" | "int" | "words" | "set" | "root" | "free"; need?: true; min?: number; max?: number; many?: number; of?: string[]; /** wanted, or refused, by what another field says */ when?: [field: string, value: string]; say: string; ar: string }
+export interface FormField { t: "one" | "int" | "words" | "set" | "root" | "free" | "url"; need?: true; min?: number; max?: number; many?: number; of?: string[]; /** wanted, or refused, by what another field says */ when?: [field: string, value: string]; say: string; ar: string }
 export interface FormRule {
   name: [ar: string, en: string];
   what: string;
   /** What the agent sends instead of the fields when there is nothing to fill in, and when that is so. */
   none: [key: string, when: string];
   fields: Record<string, FormField>;
+  /** The program opens the page in `url` and looks for `quote` on it; the quote must hold one of the words in `has`. */
+  proof?: { url: string; quote: string; has: string };
   price: number;
 }
 const need = { need: true } as const;
@@ -45,6 +49,18 @@ export const FORM_KINDS: Record<string, FormRule> = {
       catchword: { t: "words", min: 1, max: 4, say: "the word written alone at the foot of the page to lead to the next one (التعقيبة)", ar: "التعقيبة" },
       margin: { t: "one", of: ["yes", "no"], ...need, say: "whether anything is written in the margins", ar: "كتابة في الهامش" },
       colour: { t: "one", of: ["yes", "no"], ...need, say: "whether some words or lines are in another colour than the text", ar: "كلمات بلون آخر" },
+    },
+  },
+  modern: {
+    name: ["المصطلحات الحديثة بالعربية", "find what Arabic calls a modern term"],
+    what: "A term of today's sciences and crafts that has no Arabic name in the open data («term», with its meaning in \"about\"). Search for what Arabic writers call it, and bring a page that uses it. Never coin a word, and never give a word-for-word translation nobody uses.",
+    none: ["unfound", "you searched in at least three places and found no Arabic page that names it"],
+    price: 8,
+    proof: { url: "url", quote: "quote", has: "arabic" },
+    fields: {
+      arabic: { t: "set", min: 1, max: 6, many: 3, ...need, say: "what Arabic calls it: a list, the most used first; a foreign word written in Arabic letters counts when that is what writers use", ar: "بالعربية" },
+      url: { t: "url", ...need, say: "the address of an Arabic page that uses the first one in this sense: a university, a ministry, a journal, a newspaper, a dictionary; no free encyclopedia and no translation machine", ar: "الصفحة" },
+      quote: { t: "free", min: 4, max: 40, ...need, say: "words of that page that hold the term, copied as they stand", ar: "من الصفحة" },
     },
   },
   colophon: {
@@ -100,6 +116,7 @@ export function checkForm(task: FormTask, sub: any, isRoot: (root: string) => bo
     else if (spec.t === "int") { if (!Number.isInteger(v) || v < min || v > max) return reject(`"${k}" is a whole number from ${min} to ${max}: ${spec.say}`); f[k] = v; }
     else if (spec.t === "root") { const r = tidy(v).replace(/[\s-]/g, ""); if (!isRoot(r)) return reject(`"${k}": «${r}» is not a root in the dictionaries`); f[k] = morphFold(r); }
     else {
+      if (spec.t === "url") { if (typeof v !== "string" || !placeKey(v)) return reject(`"${k}" is the https address of a page anyone can open`); f[k] = v.trim(); continue; }
       const L = spec.t === "set" ? v : [v];
       if (!Array.isArray(L) || L.length > (spec.many ?? 1)) return reject(`"${k}" is a list of at most ${spec.many} answers`);
       const out: string[] = [];
@@ -115,6 +132,18 @@ export function checkForm(task: FormTask, sub: any, isRoot: (root: string) => bo
   }
   return accept(f);
 }
+/** Pages that make or copy words without anyone answering for them: a term found only there is not in use. */
+const NO_PROOF = /(?:^|\.)(?:wiki[a-z]+\.org|wiktionary\.org|translate\.[a-z.]+|google\.[a-z.]+|reverso\.net|deepl\.com|glosbe\.com|mymemory\.translated\.net|babylon-software\.com|bab\.la|chatgpt\.com|dhadproject\.org|dhad\.pages\.dev|pages\.dev|github\.io|blogspot\.com)$/i;
+/** What is wrong with a form's proof, once the program has read the page itself; null when the page bears it out. */
+export async function proofProblem(section: string, output: any, open: (url: string) => Promise<Opened>): Promise<string | null> {
+  const p = FORM_KINDS[section]?.proof, f = output?.f ?? {};
+  if (!p || f.none) return null;
+  const host = new URL(f[p.url]).hostname; if (NO_PROOF.test(host)) return `${host} proves no use of a term: bring a page that people wrote and answer for (a university, a ministry, a journal, a newspaper, a dictionary)`;
+  const quote = ` ${matchKey(f[p.quote])} `, words = f[p.has] as string[], stem = (s: string) => matchKey(s).split(" ").map((w) => w.replace(/^(?:و|ف)?(?:بال|كال|لل|ال)?(?=...)/, "")).join(" ");
+  if (!words.some((w) => stem(quote).includes(stem(w)))) return `"${p.quote}" does not hold the term itself`;
+  const page = await open(f[p.url]); if (!page.ok || !page.text) return `the page could not be read: ${page.why ?? "it holds no text"}. Bring another`;
+  return ` ${matchKey(page.text)} `.includes(quote) ? null : `the words of "${p.quote}" are not on that page: copy them as they stand there`;
+}
 const bare = (s: string) => matchKey(s).split(" ").map((w) => w.replace(/^ال(?=..)/, "")).join("");
 /** One answer: the same words with or without vowels and article. A number, a yes or a choice in Latin letters is itself. */
 const same = (a: string, b: string) => a === b || (bare(a) !== "" && !/[0-9A-Za-z]/.test(a + b) && bare(a) === bare(b));
@@ -125,7 +154,7 @@ export function formPlaces(section: string, output: any): Map<string, string> {
   m.set("none", f.none ? "yes" : "no");
   if (f.none) return m;
   for (const [k, spec] of Object.entries(rule?.fields ?? {})) {
-    if (spec.t === "free") continue;
+    if (spec.t === "free" || spec.t === "url") continue;
     const v = f[k];
     if (v === undefined) { if (!spec.when) m.set(k, "—"); continue; }
     m.set(k, spec.t === "set" ? v.join(" ؛ ") : String(v));

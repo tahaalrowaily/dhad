@@ -485,6 +485,20 @@ hadith، authority، gloss، text.
   sariqa    ما أخذه شاعر عن شاعر: later, earlier, line?
   riddle    الألغاز والأحاجي: opens, answer?, who?
   tale      الحكايات والقصص: opens, ends?, about, young, lesson?
+  synonym   المترادفات: word, same, means?
+  idiom     تعبيرات العرب: says, means
+  usage     قيود الاستعمال: word, rule
+  shadh     ما خرج عن القياس: form, says, rule?
+  ibdal     الإبدال والقلب: word, was, how
+  voice     أسماء الأصوات: sound, of
+  sort      ضروب الأشياء: word, of, says?
+  group     أسماء الجماعات: word, of, count?
+  recited   متى قيلت الأبيات: poet, when, opens
+  best      أحسن ما قيل: about, who?, opens, judge?
+  teacher   شيوخ العلماء: teachers, studied?, pupil?
+  laqab     الألقاب والكنى: person, known, why?
+  office    المناصب والولايات: post, who?, where?, year?
+  journey   مراحل الرحلات: to, from?, took?, saw?
   awail     الأوائل: did, who, year?
   building  المباني ومن بناها: building, who, where?, year?
   star      النجوم والأنواء: name, says
@@ -506,6 +520,18 @@ hadith، authority، gloss، text.
 { "task": "<رقم المهمة>", "page": <رقم الصورة من 1>, "words": "<كلامه>", "scribe": "<اسمه>", "year": <السنة الهجرية>,
   "place": "<المكان>" }
 واترك ما لم يذكره. فإن لم تجده في شيء منها: { "task": "<رقم المهمة>", "absent": true }.
+
+قسم المصطلحات الحديثة بالعربية
+
+      node packages/cli/src/dhad.ts next --section modern
+المهمة: مصطلح من علوم اليوم وصنائعه (term، ومعناه في about) لا اسم له بالعربية في البيانات المفتوحة. ابحث عما يسميه
+به الكتّاب العرب، وأحضر صفحة تستعمله:
+{ "task": "<رقم المهمة>", "arabic": ["<أشهر أسمائه>", "<اسم آخر إن وجد>"], "url": "<الصفحة>", "quote": "<أربع كلمات فأكثر
+  من الصفحة فيها الاسم الأول>" }
+- يفتح البرنامج الصفحة ويبحث فيها عن كلماتك. ولا تكفي موسوعة حرة ولا آلة ترجمة ولا مدونة، بل جامعة أو وزارة أو مجلة أو
+  صحيفة أو معجم.
+- لا تضع اسماً من عندك، ولا تترجم ترجمة حرفية لا يستعملها أحد.
+- فإن بحثت في ثلاثة مواضع على الأقل ولم تجد: { "task": "<رقم المهمة>", "unfound": true }.
 
 قسم أصول كلمات العامية
 

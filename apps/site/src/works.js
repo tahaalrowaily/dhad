@@ -72,13 +72,19 @@ export const colOf = (w) => { const b = w.id.replace(/^citation\//, ""); return 
 /** Where a work lives. One address for each, by the kind it is. */
 export const href = (w) => (w.kind === "quran" ? "/quran" : w.kind === "hadith" ? "/hadith/" + colOf(w) : w.kind === "diwan" ? "/poetry/" + w.slug : w.kind === "book" ? "/books/" + w.slug : w.kind === "dictionary" ? "/dictionaries/" + w.slug : w.kind === "proverbs" ? "/proverbs/" + w.slug : w.kind === "narrators" ? "/narrators" : "/scans/" + encodeURIComponent(w.slug));
 
-/** The sums and lists of the library. q: what is typed, k kind, h science, c century, a author, w state. */
+/** Branches of a science that the catalogue has no shelf for: the books are known by their titles. [the name, what a title holds, what it must not] */
+export const BRANCH = {
+  sira: ["السيرة النبوية", /سير[ةه] (?:النبي|ابن هشام|الرسول|المصطفى|الأمين|سيد المرسلين)|السيرة (?:النبوية|الحلبية)|المغاز[ىي]|دلائل النبوة|(?:شرف|أحوال|فضائل|حقوق) المصطفى|الروض ال[أا]نف|شمائل|زاد المعاد|المواهب اللدنية|السير ومولد/, /الجامع في السنن|المصابيح|مجلس في ختم/],
+  muwashshah: ["الموشحات والزجل", /موشح|زجل|دار الطراز|توشيع التوشيح|جيش التوشيح|سفينة الملك/, /الموشح في مآخذ/],
+};
+/** The sums and lists of the library. q: what is typed, k kind, h science, c century, a author, w state, b a branch above. */
 const FIELD = { k: (w) => w.kind, h: (w) => (w.hall < 0 ? "other" : w.hall), c: (w) => String(cent(w)) };
 export const SORT = { "": "المقترح", old: "الأقدم", new: "الأحدث", az: "العنوان" };
 export function pick(C, q) {
-  const by = C.who.get(q.a) ?? q.a, s = bare(q.q), on = ["k", "h", "c"].filter((f) => q[f]), n = { k: {}, h: {}, c: {} }, rows = [], st = [0, 0, 0];
+  const by = C.who.get(q.a) ?? q.a, s = bare(q.q), B = BRANCH[q.b], on = ["k", "h", "c"].filter((f) => q[f]), n = { k: {}, h: {}, c: {} }, rows = [], st = [0, 0, 0];
   const val = (f, w) => (f === "h" ? (w.hall < 0 ? "other" : C.halls[w.hall].id) : FIELD[f](w));
   for (const w of C.W) {
+    if (B && (!B[1].test(w.title) || B[2].test(w.title))) continue;
     if ((q.a && w.who !== by) || (s && !(C.key[w.i] + " " + C.au[w.i]).includes(s))) continue;
     const miss = on.filter((f) => val(f, w) !== q[f]), s0 = stateOf(w); if (!miss.length) st[s0]++;
     if (q.w && (q.w === "open") !== (s0 === 2)) continue;
@@ -106,7 +112,11 @@ export const authorNamed = (C, a, former = {}) => {
   return C.who.get(now) ?? findWorks(C, now).authors[0]?.name ?? findWorks(C, String(now).split("،")[0]).authors[0]?.name ?? now;
 };
 export const worksCount = (n) => count(n, "عمل", "عملان", "أعمال", "عملاً").replace(/^عمل$/, "عمل واحد");
-export const authorHref = (a) => url("/library", { a });
+/** The page of an author: /authors/ibn-sina is «ابن سينا» with a dash for each space, so the name can be read in the address itself. */
+const nameKey = (a) => String(a).replace(/[،,.;:()\[\]«»"'/?#%]/g, " ").trim().replace(/\s+/g, "-");
+export const authorHref = (a) => (nameKey(a) ? "/authors/" + encodeURIComponent(nameKey(a)) : "/authors");
+/** The author whose page has this address, as the catalogue writes the name. */
+export function authorAt(C, k) { if (!C.names) { C.names = new Map(); for (const w of C.W) if (w.who && !C.names.has(nameKey(w.who))) C.names.set(nameKey(w.who), w.who); } return C.names.get(k) ?? ""; }
 
 /** Other works of the author. Copies of one book count as one. */
 export const whoOf = (C, w) => w.who ?? C.who.get(w.author) ?? w.author;

@@ -1,6 +1,6 @@
 // The list of works, narrowed as the reader likes, and search.
 import { I, N, bare, count, crumbs, dot, esc, more, none, num, pager, url } from "../kit.js";
-import { COL, KIND_AR, KIND_MANY, SORT, authorHref, byLine, centName, findWorks, authorNamed, first, href, keep, pick, worksCount } from "../works.js";
+import { COL, KIND_AR, KIND_MANY, BRANCH, SORT, authorHref, byLine, centName, findWorks, authorNamed, first, href, keep, pick, worksCount } from "../works.js";
 import { trRow } from "./shelf.js";
 import { authorRow, bookLine, bookRow, field } from "../parts.js";
 import { DOOR, lt } from "../doors.js";
@@ -8,24 +8,24 @@ import { maybe } from "../data.js";
 import { map } from "./doors.js";
 export { wordForm } from "./doors.js";
 
-const isList = (q) => ["q", "a", "k", "h", "c", "w", "all", "page", "s"].some((k) => q[k]);
+const isList = (q) => ["q", "a", "b", "k", "h", "c", "w", "all", "page", "s"].some((k) => q[k]);
 export async function library({ env, C, q }) {
   if (!isList(q)) return map({ env, C, q });
   const per = 24, at = Math.max(1, Math.floor(+q.page) || 1);
   const former = q.a && !C.who.has(q.a) ? await keep(env, "/data/site/former.json").catch(() => ({})) : {};
-  const sel = { q: q.q ?? "", a: authorNamed(C, q.a, former), k: KIND_AR[q.k] ? q.k : "", h: q.h && (q.h === "other" || C.halls.some((h) => h.id === q.h)) ? q.h : "", c: q.c >= 1 && q.c <= 15 ? String(+q.c) : "", w: ["open", "wait"].includes(q.w) ? q.w : "", s: SORT[q.s] ? q.s : "" };
+  const sel = { q: q.q ?? "", b: BRANCH[q.b] ? q.b : "", a: authorNamed(C, q.a, former), k: KIND_AR[q.k] ? q.k : "", h: q.h && (q.h === "other" || C.halls.some((h) => h.id === q.h)) ? q.h : "", c: q.c >= 1 && q.c <= 15 ? String(+q.c) : "", w: ["open", "wait"].includes(q.w) ? q.w : "", s: SORT[q.s] ? q.s : "" };
   const { rows, n, st } = pick(C, sel), here = (o) => url("/library", { ...sel, all: Object.values({ ...sel, ...o }).some(Boolean) ? "" : 1, ...o }), p = Math.min(Math.max(1, Math.ceil(rows.length / per)), at);
-  const LABEL = { q: (v) => "«" + esc(v) + "»", a: (v) => esc(first(v)), k: (v) => KIND_MANY[v], h: (v) => (v === "other" ? "بلا تصنيف" : C.halls.find((h) => h.id === v).name), c: (v) => centName(+v) }, ASK = { k: "النوع", h: "العلم", c: "القرن" };
-  const opts = (f) => Object.entries(n[f]).sort((a, b) => (f === "c" ? a[0] - b[0] : b[1] - a[1])), flt = ["k", "h", "c"].filter((f) => sel[f]), on = ["q", "a", "k", "h", "c"].filter((f) => sel[f]);
+  const LABEL = { q: (v) => "«" + esc(v) + "»", b: (v) => BRANCH[v][0], a: (v) => esc(first(v)), k: (v) => KIND_MANY[v], h: (v) => (v === "other" ? "بلا تصنيف" : C.halls.find((h) => h.id === v).name), c: (v) => centName(+v) }, ASK = { k: "النوع", h: "العلم", c: "القرن" };
+  const opts = (f) => Object.entries(n[f]).sort((a, b) => (f === "c" ? a[0] - b[0] : b[1] - a[1])), flt = ["k", "h", "c"].filter((f) => sel[f]), on = ["q", "b", "a", "k", "h", "c"].filter((f) => sel[f]);
   const facets = ["k", "h", "c"].map((f) => `<details class="fc"${f !== "c" || sel.c ? " open" : ""}><summary>${ASK[f]}<i></i></summary><ul>${opts(f).map(([v, c]) => `<li><a href="${esc(here({ [f]: sel[f] === v ? "" : v }))}"${sel[f] === v ? ' aria-current="true"' : ""}><span>${LABEL[f](v)}</span><u>${N(c)}</u></a></li>`).join("")}</ul></details>`).join("");
   const selectOf = (f) => `<label class="sl${sel[f] ? " set" : ""}"><span class="vh">${ASK[f]}</span><select name="${f}" data-f="${f}"><option value="">${ASK[f]}</option>${opts(f).map(([v, c]) => `<option value="${v}"${sel[f] === v ? " selected" : ""}>${LABEL[f](v)} (${N(c)})</option>`).join("")}</select></label>`;
   const states = [["", "الكل", st[0] + st[1] + st[2]], ["open", "جاهز للقراءة", st[2]], ["wait", "ينتظر متطوّعاً", st[0] + st[1]]], mixed = (st[2] && st[0] + st[1]) || sel.w;
-  const title = sel.a ? "كتب " + first(sel.a) : sel.q ? `«${sel.q}» في الكتب` : flt.length ? flt.map((f) => LABEL[f](sel[f])).join("، ") : "كل الكتب";
+  const title = sel.b && on.length === 1 ? BRANCH[sel.b][0] : sel.a ? "كتب " + first(sel.a) : sel.q ? `«${sel.q}» في الكتب` : flt.length ? flt.map((f) => LABEL[f](sel[f])).join("، ") : "كل الكتب";
   // A page of the list is worth finding when it answers one question: an author, a science, a kind, a century.
   const robots = sel.q || sel.w || sel.s || on.length > 1 || p > 1 ? "noindex,follow" : "";
   return { view: "lib", path: here(p > 1 ? { page: p } : {}), robots, title, og: "website", ttl: 3600, trail: [["ضاد", "/"], ["أبواب العربية", "/library"], [title]], desc: `${title}: ${worksCount(rows.length)} في مكتبة ضاد، للقراءة والاستخدام بلا مقابل.`,
     body: `<div class="wrap page-h">${crumbs([["أبواب العربية", "/library"], ["كل الكتب", on.length ? "/library?all=1" : ""], on.length ? [esc(title)] : 0])}<h1>${esc(title)}</h1><p class="lede">${rows.length ? `${worksCount(rows.length)}${mixed ? "" : st[2] ? "، كلها جاهزة للقراءة" : "، صورها هنا ونصها ينتظر من يكتبه"}` : "لا شيء بهذا الوصف."}</p>${field("ql", { q: sel.q, action: "/library", hold: { all: 1 }, plain: true, ph: "عنوان الكتاب أو مؤلفه" })}</div><div class="wrap lib">${mixed ? `<nav class="sts" aria-label="حال النص">${states.map(([v, t, c]) => `<a href="${esc(here({ w: v }))}" data-keep${sel.w === v ? ' aria-current="page"' : ""}>${v ? dot(v === "open" ? 2 : 0) : ""}${t}<i>${N(c)}</i></a>`).join("")}</nav>` : ""}
-<form class="fl-r" action="/library" data-trim>${["q", "a", "w"].filter((f) => sel[f]).map((f) => `<input type="hidden" name="${f}" value="${esc(sel[f])}">`).join("")}<input type="hidden" name="all" value="1"><button type="button" class="btn fb" data-filter>تصفية${flt.length ? ` (${num(flt.length)})` : ""}</button>${["k", "h", "c"].map(selectOf).join("")}<label class="sl so"><span>الترتيب</span><select name="s" data-f="s">${Object.entries(SORT).map(([v, t]) => `<option value="${v}"${sel.s === v ? " selected" : ""}>${t}</option>`).join("")}</select></label><noscript><button class="btn">اعرض</button></noscript></form>
+<form class="fl-r" action="/library" data-trim>${["q", "a", "b", "w"].filter((f) => sel[f]).map((f) => `<input type="hidden" name="${f}" value="${esc(sel[f])}">`).join("")}<input type="hidden" name="all" value="1"><button type="button" class="btn fb" data-filter>تصفية${flt.length ? ` (${num(flt.length)})` : ""}</button>${["k", "h", "c"].map(selectOf).join("")}<label class="sl so"><span>الترتيب</span><select name="s" data-f="s">${Object.entries(SORT).map(([v, t]) => `<option value="${v}"${sel.s === v ? " selected" : ""}>${t}</option>`).join("")}</select></label><noscript><button class="btn">اعرض</button></noscript></form>
 ${on.length ? `<div class="cps">${on.map((f) => `<a href="${esc(here({ [f]: "" }))}" data-keep aria-label="أزل: ${esc(LABEL[f](sel[f]))}">${LABEL[f](sel[f])}${I.x}</a>`).join("")}${on.length > 1 ? `<a class="clr" href="${esc(url("/library", { all: 1, s: sel.s }))}">امسح الكل</a>` : ""}</div>` : ""}
 ${rows.length ? `<div class="bls">${rows.slice((p - 1) * per, p * per).map((w) => bookLine(w, mixed && !sel.w)).join("")}</div>${pager(rows.length, per, p, (x) => here({ page: x > 1 ? x : "" }))}` : none("لا شيء بهذا الوصف", "خفّف التصفية، أو ابحث بكلمة أقصر.", '<a class="btn" href="/library?all=1">كل الكتب</a>')}
 <template id="t-filter"><div class="flt"><h2>تصفية</h2>${facets}</div></template></div>` };

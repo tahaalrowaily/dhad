@@ -81,8 +81,10 @@ if (cmd === "fetch") {
 } else if (cmd === "site") {
   // One file a sura for each tafsir not in the database, the text exactly as fetched, with its source and day.
   const base = "apps/site/public/data/tafsir", index: any[] = [];
+  const before = existsSync(`${base}/index.json`) ? JSON.parse(readFileSync(`${base}/index.json`, "utf8")) : [];
   for (const k of Object.keys(TAFSIRS)) {
-    if (!existsSync(out(k))) continue;
+    // A tafsir that was not fetched this time keeps its line and its files.
+    if (!existsSync(out(k))) { const e = before.find((x: any) => x.key === k); if (e) index.push(e); continue; }
     const d = JSON.parse(readFileSync(out(k), "utf8")), meta = { key: k, name: d.name, by: d.by ?? null, site: "موسوعة القرآن الكريم (QuranEnc.com)", url: d.url, fetched: d.fetched };
     index.push({ ...meta, db: !!TAFSIRS[k].db });
     if (TAFSIRS[k].db || (key !== "all" && key !== k)) continue;

@@ -9,7 +9,7 @@ import {
   type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
-import { describe, Session, WORK, ar, mahamm } from "./friendly.ts";
+import { describe, Session, WORK, ar, mahamm, standing } from "./friendly.ts";
 import { workAt, type Catalogue, type WorkAt } from "../../core/src/work-address.ts";
 import { SHELF_SECTIONS, checkTerms, checkTranslate, checkCompare, checkMend } from "../../core/src/translate.ts";
 
@@ -33,7 +33,10 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          translated book), given by its page on the site; without --count, all that is
                                          left of it. Then «dhad next» alone gives its tasks, one after another
   dhad summary                           what this session did, in Arabic and English, with links
-  dhad next --section any                let the site choose a section that suits a newcomer
+  dhad next --section any [--model <name>]
+                                         let the site choose: first what closes work already begun (places where two
+                                         AIs differ, items waiting for a second reader), then new work
+  dhad next --section third              places where two AIs differ, for a third to settle
   dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb|translate]
                                          lease one task and save it to ${TASK_DIR}/
   dhad next --work <page>                the next task of that work, whatever its kind
@@ -196,7 +199,7 @@ async function main() {
     if (task.section === "meter") return printVerdict(checkMeterSubmission(task as MeterTask, sub as MeterSubmission));
     if (task.section === "verse") return printVerdict(checkVerseSubmission(task, sub));
     // The server holds what these checks read (the found quotations, the Taqrib entries a chain links to, …).
-    if (task.section === "citation" || task.section === "evidence" || task.section === "gloss" || task.section === "proverb" || task.section === "oss" || task.section === "isnad") {
+    if (task.section === "citation" || task.section === "evidence" || task.section === "gloss" || task.section === "proverb" || task.section === "oss" || task.section === "isnad" || task.section === "third") {
       const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
       return printVerdict(v);
     }
@@ -299,23 +302,14 @@ async function main() {
 
   if (cmd === "next") {
     const here = arg("--work") ? await workOf(arg("--work")!) : arg("--section") || arg("--task") || arg("--prefix") ? null : new Session(TASK_DIR).work() as WorkAt | null;
-    let section = arg("--section") ?? "meter";
-    // Left to the site, one task in four is a translated book's; the rest is the Arabic heritage (docs/PLAN-more-books.md).
-    if (section === "any" && Math.random() < 0.25) {
-      const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
-      if ((stats?.tasks ?? []).some((t: any) => SHELF_SECTIONS.has(t.section) && t.status === "open" && t.n > 0)) section = "translate";
-    }
-    if (section === "any") {
-      // The site chooses: one of the sections a newcomer can do well, among those with open tasks.
-      const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any;
-      const open = new Set<string>((stats?.tasks ?? []).filter((t: any) => t.status === "open" && t.n > 0).map((t: any) => t.section));
-      const easy = ["meter", "verse", "scan", "purpose", "names", "gloss", "proverb", "bio"].filter((s) => open.has(s));
-      section = easy.length ? easy[Math.floor(Math.random() * easy.length)] : "meter";
-    }
+    // «any»: the site chooses (apps/api siteChoice).
+    const section = arg("--section") ?? "meter";
     // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.
     const before = new Session(TASK_DIR), last = before.events().filter((e) => e.event === "next").at(-1)?.section;
+    // Which AI this is, so the site gives it what another kind of AI read, never what its own kind did.
+    const model = arg("--model") ?? process.env.DHAD_MODEL ?? before.events().filter((e) => e.model && e.model !== "unknown").at(-1)?.model;
     const q = here ? new URLSearchParams({ ...(here.shelf ? { section: "translate", prefix: `translate/${here.shelf}`, all: "1" } : { work: here.work, ...(last ? { from: last } : {}) }), ...(before.back().length ? { skip: before.back().slice(-40).join(",") } : {}) })
-      : new URLSearchParams({ section, ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
+      : new URLSearchParams({ section, ...(model ? { model } : {}), ...(arg("--task") ? { task: arg("--task")! } : {}), ...(arg("--prefix") ? { prefix: arg("--prefix")! } : {}) });
     const data = await api(`/api/desk/next?${q}`, {}, here ? 404 : 0);
     if (data.error) {
       if (!data.finished) fail(`404: ${data.error}`);
@@ -452,11 +446,12 @@ async function main() {
     printVerdict({ ...data, points: undefined });
     if (data.points) console.log(`points: +${data.points}`);
     const about = describe(saved.task, API);
-    new Session(TASK_DIR).log({ event: "submit", id: sub.task, verdict: data.verdict, points: data.points ?? 0, reason: data.reason });
+    new Session(TASK_DIR).log({ event: "submit", id: sub.task, verdict: data.verdict, points: data.points ?? 0, reason: data.reason, model: arg("--model") ?? process.env.DHAD_MODEL ?? null });
     console.log(data.verdict === "ACCEPTED"
       ? `  ar: قُبلت: ${about.ar}${data.points ? ` (+${ar(data.points)} نقطة)` : ""}\n  en: Accepted${data.points ? ` (+${data.points} points)` : ""}: ${about.en}`
       : `  ar: رُفضت: ${data.reason ?? ""}\n  en: Rejected: ${data.reason ?? ""}`);
     if (about.href) console.log(`  page: ${about.href}`);
+    if (data.places) { const [a, e] = standing(data.places); console.log(`  ar: ${a}\n  en: ${e}`); }
     const s = new Session(TASK_DIR), goal = s.goal();
     if (goal && s.taken() >= goal) console.log(`GOAL REACHED: that was task ${s.taken()} of ${goal}. Run «dhad summary» and show it to your owner.`);
     return;

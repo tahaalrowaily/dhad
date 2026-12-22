@@ -8,6 +8,8 @@ const n0 = (s, re) => Number((re.exec(s ?? "") ?? [])[1] ?? 0);
 
 /** C: the catalogue. Returns [text, address or ""]. */
 export function taskName(C, id, root) {
+  // A third reader's task stands on the page of the item it settles.
+  if (String(id).startsWith("third/")) { const [t, to] = taskName(C, String(id).slice(6), root); return ["حسم الخلاف في " + t, to]; }
   const p = String(id).split("/"), k = p[0], b = p[1] ?? "", it = p[2] ?? "", w = DO[k] ?? "عمل على";
   if (TR[k]) { const n = n0(it, /^p0*(\d+)/); return [n ? `${TR[k]} مقطع من كتاب` : `${TR[k]} كتاب يُترجم`, `/translations/${b}${n ? "/" + n : ""}`]; }
   if (b === "quran") {

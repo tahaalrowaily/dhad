@@ -18,7 +18,7 @@ import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
 import { KNOWN_EVERY } from "../../../packages/core/src/known.ts";
 import { SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
-import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, takerFamily, thirdSpot, waitingFor, IN_DISPUTE, workOn as readWork, SECOND_KINDS } from "./settling.ts";
+import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, takerFamily, thirdSpot, waitingFor, IN_DISPUTE, marksAt, standOf, workOn as readWork, SECOND_KINDS } from "./settling.ts";
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
 import { parseRef } from "../../../packages/core/src/texts.ts";
@@ -1807,17 +1807,19 @@ async function quranSura(env: Env, sura: number) {
   }
   // The accepted parsing and glosses, verse by verse. Each word is shown as Tanzil writes it, taken from the
   // verse by its place, never as the agent wrote it: the agent's work is the parsing and the gloss only.
-  const { work } = await layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id, g.lemma.id, g.names.id]));
+  const [{ work }, I] = await Promise.all([layerWork(env, groups.flatMap((g) => [g.irab.id, g.gloss.id, g.lemma.id, g.names.id])), shownWork(env, "irab", groups.map((g) => g.irab.id))]);
   const latest = (id: string) => [...(work.get(id)?.values() ?? [])].reduce((a: any, b) => (!a || b.at > a.at ? b : a), null);
   const byN = new Map(verses.map((v) => [v.n, { ...v, words: v.text.split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)) } as any])); // a pause mark that stands alone is not a word: the checkers do not count it
   const role = (t: any) => `${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`;
   for (const g of groups) {
-    const ir = latest(g.irab.id), gl = latest(g.gloss.id);
+    const ir = I.get(g.irab.id), gl = latest(g.gloss.id);
+    g.irab.stand = standOf(ir);
     g.irab.owners = work.get(g.irab.id)?.size ?? 0; g.gloss.owners = work.get(g.gloss.id)?.size ?? 0;
     for (const l of ir?.result?.lines ?? []) {
       const v = byN.get(l.n);
       if (!v) continue;
       const ws = [...(l.sadr ?? []), ...(l.ajuz ?? [])];
+      v.irab_stand = marksAt(ir!, ["sadr", "ajuz"].flatMap((h) => (l[h] ?? []).map((_: any, i: number) => `${l.n}:${h}:${i}`)));
       v.irab = ws.map((w: any, i: number) => `${v.words[i] ?? ""}: ${(w.parts?.length ? w.parts : [w]).map(role).join(" + ")}`);
       // The case or mood each word was given (its first part that has one), for the page to set beside the Quranic Arabic Corpus.
       v.cases = ws.map((w: any) => (w.parts?.length ? w.parts : [w]).map((p: any) => p.case).find((c: string) => c === "رفع" || c === "نصب" || c === "خفض" || c === "جزم") ?? "");
@@ -2264,13 +2266,13 @@ async function history(env: Env, ids: string[]) {
       .bind(id, id + "-c", lem, lem + "-c", irb, irb + "-c", upTo(id + "-c"), upTo(lem + "-c"), upTo(irb + "-c")).all<{ id: string; section: string; status: string }>()).results;
     for (const t of tasks) {
       const subs = (await env.DB.prepare("SELECT id, owner, agent, model, verdict, reason, created_at, points, independent, result, output FROM submissions WHERE task_id = ? ORDER BY id").bind(t.id).all<any>()).results;
-      items.push(await historyItem(env, t, subs));
+      items.push(await historyItem(env, t, subs, SETTLED.has(t.section) && subs.length ? await shownOne(env, t.section, t.id) : null));
     }
   }
   return { items };
 }
 /** One task's history for the agents panel: its submissions, accepted or refused and why, and how far its result is trusted. */
-async function historyItem(env: Env, t: { id: string; section: string; status: string }, subs: any[]) {
+async function historyItem(env: Env, t: { id: string; section: string; status: string }, subs: any[], shown?: Awaited<ReturnType<typeof shownOne>>) {
   const accepted = subs.filter((s) => s.verdict === "ACCEPTED").map((s) => ({ owner: s.owner, section: t.section, result: JSON.parse(s.result), output: JSON.parse(s.output ?? "null"), independent: !!s.independent }));
   const c = consensus(accepted);
   // Marked sections show what was marked and by how many owners (trusted at three).
@@ -2281,7 +2283,7 @@ async function historyItem(env: Env, t: { id: string; section: string; status: s
     marks = gatherMarks((tp ? (await hydrate(env, tp.payload)).text : "") ?? "", [...latest.values()]).slice(0, 60);
   }
   return {
-    task: t.id, section: t.section, status: t.status, ...(marks ? { marks } : {}),
+    task: t.id, section: t.section, status: t.status, ...(shown ? { stand: standOf(shown) } : {}), ...(marks ? { marks } : {}),
     trust: { owners: c.owners, independent: c.independent, level: c.level, groups: c.groups.map((g) => g.owners),
       parts: { total: c.parts.length, confirmed: c.parts.filter((p) => p.owners >= 2).length, trusted: c.parts.filter((p) => p.owners >= 3).length },
       weakest: c.parts.filter((p) => p.owners < c.owners).slice(-5).map((p) => ({ label: partLabel(t.section, p.key), owners: p.owners })) },
@@ -2301,7 +2303,8 @@ async function quranHistory(env: Env, sura: number) {
   const byTask = new Map<string, any[]>();
   for (const x of subs) { const l = byTask.get(x.task_id); if (l) l.push(x); else byTask.set(x.task_id, [x]); }
   const items = [];
-  for (const t of tasks) items.push(await historyItem(env, t, byTask.get(t.id) ?? []));
+  const shown = new Map((await Promise.all(["irab", "gloss", "lemma", "names"].map((k) => shownWork(env, k, tasks.filter((t) => t.section === k && byTask.has(t.id)).map((t) => t.id))))).flatMap((m) => [...m]));
+  for (const t of tasks) items.push(await historyItem(env, t, byTask.get(t.id) ?? [], shown.get(t.id) ?? null));
   return { items };
 }
 
@@ -2392,6 +2395,8 @@ async function scanPage(env: Env, id: string) {
     g.owners.push(x.owner);
     groups.set(key, g);
   }
+  // The page as its readers settled it, word by word: one text, and where each word stands.
+  const settled = await shownOne(env, "scan", id);
   // Every page of the book with its state, for the page navigator: done, worked (one transcription), or open.
   const base = id.slice(0, id.lastIndexOf("/") + 1);
   const pages = (await bookPages(env, id.slice("scan/".length, id.lastIndexOf("/"))))
@@ -2400,7 +2405,7 @@ async function scanPage(env: Env, id: string) {
   const item = id.slice("scan/".length, id.lastIndexOf("/"));
   const printed = task?.book ? (await env.DB.prepare("SELECT printed_title FROM scan_items WHERE id = ?").bind(item).first<{ printed_title: string | null }>())?.printed_title : null;
   if (printed) task.book = { ...task.book, title: printed, catalog_title: task.book.title };
-  return { id, status: row.status, task, pages, transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
+  return { id, status: row.status, task, pages, ...(settled ? { settled: { result: settled.result, stand: standOf(settled), open: settled.places.filter((p) => p.state === "open").map((p) => p.answers) } } : {}), transcriptions: [...groups.values()].sort((a, b) => b.owners.length - a.owners.length) };
 }
 
 /**
@@ -2914,34 +2919,43 @@ async function poemDetail(env: Env, id: string) {
   const lines: any[] = [];
   let poem: any = null, source: any = null, meter: string | null = null, rhyme: string | null = null;
   const checkedBy: any[] = [], parts: { key: string; lines: any[]; first: number }[] = [];
+  // Each part as its readers settled it, word by word and line by line (settling.ts).
+  const as = (k: string) => rows.results.map((r) => k + r.id.slice("meter/".length));
+  const [M, I, G] = await Promise.all([shownWork(env, "meter", rows.results.map((r) => r.id)), shownWork(env, "irab", as("irab/")), readWork(env, as("gloss/"))]), stand: any[] = [];
   for (const row of rows.results) {
     const task = await hydrate(env, row.payload);
     poem ??= task.poem; source ??= task.source;
-    const acc = await env.DB.prepare("SELECT owner, model, result, output, checker, created_at FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(row.id).first<any>();
-    const result = acc ? JSON.parse(acc.result) : null, output = acc ? JSON.parse(acc.output ?? "{}") : null;
-    if (acc) { meter ??= result.meter; rhyme ??= output.rawiy; checkedBy.push({ owner: acc.owner, model: acc.model, checker: acc.checker, at: acc.created_at }); }
+    const key = row.id.slice("meter/".length), acc = M.get(row.id), result = acc?.result ?? null, output = acc?.output ?? null;
+    if (acc) { meter ??= result.meter; rhyme ??= output?.rawiy ?? null; for (const r of acc.readers) checkedBy.push({ owner: r.owner, model: r.model, at: r.at }); }
     const feet = new Map((output?.lines ?? []).map((l: any) => [l.n, l]));
     const un = new Map((output?.unscannable ?? []).map((l: any) => [l.n, l.reason]));
     const vowelled = new Map((result?.lines ?? []).map((l: any) => [l.n, l]));
     // The accepted parsing (الإعراب) of these lines, word by word: "word: role, case".
-    const ir = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("irab/" + row.id.slice("meter/".length)).first<{ result: string }>();
-    const parsed = new Map(((ir ? JSON.parse(ir.result).lines : []) as any[]).map((l) => [l.n, l]));
-    // Glosses of hard words, from the latest accepted gloss work on this poem.
-    const gl = await env.DB.prepare("SELECT result FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind("gloss/" + row.id.slice("meter/".length)).first<{ result: string }>();
-    const glossed = gl ? (JSON.parse(gl.result).glosses as any[]).map((g) => ({ n: g.n, word: (task.lines.find((x: any) => x.n === g.n)?.[g.half] ?? "").split(" ").filter(Boolean)[g.i], root: g.root, entry: g.entry, explain: g.explain })) : [];
+    const ir = I.get("irab/" + key);
+    const parsed = new Map(((ir?.result?.lines ?? []) as any[]).map((l) => [l.n, l]));
+    if (acc || ir) stand.push({ part: row.id, meter: standOf(acc), irab: standOf(ir) });
+    // Glosses of hard words: each word once, as the latest reader who explained it has it.
+    const byWord = new Map<string, any>();
+    for (const r of G.get("gloss/" + key)?.readings ?? []) for (const g of r.result?.glosses ?? []) byWord.set(`${g.n}:${g.half}:${g.i}`, g);
+    const glossed = byWord.size ? [...byWord.values()].sort((a, b) => a.n - b.n).map((g) => ({ n: g.n, word: (task.lines.find((x: any) => x.n === g.n)?.[g.half] ?? "").split(" ").filter(Boolean)[g.i], root: g.root, entry: g.entry, explain: g.explain })) : [];
     const said = (w: any) => (w.parts?.length ? w.parts : [w]).map((t: any) => `${t.t ?? t.w}: ${t.role}${t.case && t.case !== "لا محل" ? "، " + irabWords(t.case, t.sign, t.place) : ""}`).join("؛ ");
-    parts.push({ key: row.id.slice("meter/".length), lines: task.lines, first: lines.length + 1 });
+    // The other answers of a word both of whose parsings are right, or still in dispute, said as the first is.
+    const other = (a: string) => a.split("+").map((p) => { const [w, k = ""] = p.split("="), [r, c, place] = k.split(":"); return `${w}: ${r}${c && c !== "لا محل" ? "، " + irabWords(c, undefined, place) : ""}`; }).join("؛ ");
+    const others = new Map((ir?.places ?? []).filter((p) => p.answers.length > 1).map((p) => [p.key, p.answers.slice(1).map(other)]));
+    const keysOf = (l: any) => ["sadr", "ajuz"].flatMap((h) => (l[h] ?? []).map((_: any, i: number) => `${l.n}:${h}:${i}`));
+    parts.push({ key, lines: task.lines, first: lines.length + 1 });
     for (const l of task.lines) {
       const v: any = vowelled.get(l.n), f: any = feet.get(l.n);
       lines.push({
-        n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc,
+        n: lines.length + 1, sadr: l.sadr, ajuz: l.ajuz, checked: !!acc, ...(acc ? { stand: marksAt(acc, [String(l.n)]) } : {}),
         ...(un.has(l.n) ? { unscannable: true, reason: un.get(l.n) } : {}),
         // An approved reading of the line (the edition's slip and the evidence), and whether the vowelling follows it.
         ...(l.readings ? { readings: l.readings.map((x: any) => ({ sadr: x.sadr, ajuz: x.ajuz, edition: x.edition, why: x.why, issue: x.issue })) } : {}),
         ...(f?.reading ? { read: true } : {}), ...(f?.mudawwar ? { mudawwar: true } : {}),
         ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
         ...(glossed.length ? { glosses: glossed.filter((g: any) => g.n === l.n) } : {}),
-        ...(parsed.has(l.n) ? { irab: [...parsed.get(l.n).sadr, ...parsed.get(l.n).ajuz].map(said) } : {}),
+        ...(parsed.has(l.n) ? { irab: [...(parsed.get(l.n).sadr ?? []), ...(parsed.get(l.n).ajuz ?? [])].map(said), irab_stand: marksAt(ir!, keysOf(parsed.get(l.n))),
+          ...(keysOf(parsed.get(l.n)).some((k) => others.has(k)) ? { irab_other: Object.fromEntries(keysOf(parsed.get(l.n)).flatMap((k, i) => (others.has(k) ? [[i, others.get(k)]] : []))) } : {}) } : {}),
       });
     }
   }
@@ -2951,7 +2965,7 @@ async function poemDetail(env: Env, id: string) {
     id, collection: collectionOf(id), status: done === rows.results.length ? "done" : done ? "partial" : "open",
     parts: rows.results.map((r) => ({ task: r.id, status: r.status === "done" ? "done" : "open" })),
     poem, meter, meter_ar: meter ? METER_AR[meter] ?? meter : null, rhyme: rhyme ?? rawiy(lines[0]?.ajuz ?? ""),
-    lines, checked_by: checkedBy, layers,
+    lines, checked_by: checkedBy, stand, layers,
     // The rhyme and its faults, read off the proven vowelling (nothing submitted for it).
     rhyme_detail: poemRhyme(lines.filter((l) => l.ajuz_v).map((l) => ({ n: l.n, ajuz: l.ajuz_v }))),
     // Prose books that quote lines of this poem, with their wording and the poet they name (accepted «شواهد البيت»).

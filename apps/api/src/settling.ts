@@ -50,6 +50,11 @@ export async function shownWork(env: SettleEnv, section: string, ids: string[]):
   }
   return out;
 }
+/** One letter a place, in the order asked for: 1 one AI, 2 agreed, 3 settled by a third, b both are right, o in dispute, - not answered. */
+export const MARK: Record<string, string> = { one: "1", agreed: "2", settled: "3", both: "b", open: "o" };
+export const marksAt = (w: Shown, keys: string[]) => { const at = new Map(w.places.map((p) => [p.key, p.state])); return keys.map((k) => MARK[at.get(k) ?? ""] ?? "-").join(""); };
+/** Where an item stands, for a page: how many readers, and how many places at each state. */
+export const standOf = (w: Shown | undefined | null) => (w ? { readers: w.readers.length, thirds: w.thirds, closed: w.closed, ...w.tally } : null);
 export const shownOne = async (env: SettleEnv, section: string, id: string) => (await shownWork(env, section, [id])).get(id) ?? null;
 
 // ---------- giving out ----------

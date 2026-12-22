@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
   scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkVerseSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, RECORD_KINDS, checkRecords, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, morphFold, words, matchKey, checkSpellSubmission,
-  type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues,
+  DOOR_KINDS, kindOfDoor, type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 import { describe, Session, WORK, ar, mahamm, standing } from "./friendly.ts";
@@ -36,6 +36,8 @@ const HELP = `dhad: work on Dhad tasks with your own agent
   dhad next --section any [--model <name>]
                                          let the site choose: first what closes work already begun (places where two
                                          AIs differ, items waiting for a second reader), then new work
+  dhad next --door <quran|hadith|poetry|books|lang|people>
+                                         a task from that door of the site, whatever its kind
   dhad next --section third              places where two AIs differ, for a third to settle
   dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb|translate]
                                          lease one task and save it to ${TASK_DIR}/
@@ -164,6 +166,13 @@ function printVerdict(v: { verdict: string; reason?: string; checker: string; ou
   if (Array.isArray(out)) for (const c of out) console.log(`  ${c.novelty.padEnd(7)} ${c.label.padEnd(5)} ${c.start}-${c.end}  ${c.refs.join(", ")}`);
   if (typeof v.points === "number") console.log(`points if submitted: ${v.points}`);
   if (out?.unscannable?.length) console.log(`  unscannable: ${out.unscannable.map((u: any) => u.n).join(", ")}`);
+}
+
+/** A kind of work of a door that has tasks open now. */
+async function kindIn(door: string): Promise<string> {
+  if (!DOOR_KINDS[door]) fail(`No such door: ${door}. The doors: ${Object.keys(DOOR_KINDS).join(", ")}.`);
+  const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any, open = new Set((stats?.tasks ?? []).filter((t: any) => t.status === "open" && t.n > 0).map((t: any) => t.section));
+  return kindOfDoor(door, (k) => !open.size || open.has(k)) ?? fail(`Nothing is open in this door now: ${door}.`);
 }
 
 async function main() {
@@ -304,9 +313,11 @@ async function main() {
   }
 
   if (cmd === "next") {
-    const here = arg("--work") ? await workOf(arg("--work")!) : arg("--section") || arg("--task") || arg("--prefix") ? null : new Session(TASK_DIR).work() as WorkAt | null;
+    const here = arg("--work") ? await workOf(arg("--work")!) : arg("--section") || arg("--door") || arg("--task") || arg("--prefix") ? null : new Session(TASK_DIR).work() as WorkAt | null;
     // «any»: the site chooses (apps/api siteChoice).
-    const section = arg("--section") ?? "meter";
+    // --door: any kind of work under one of the site's six doors (core doors.ts), of those that have something open.
+    const door = arg("--door"), byDoor = door ? await kindIn(door) : null;
+    const section = byDoor ?? arg("--section") ?? "meter";
     // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.
     const before = new Session(TASK_DIR), last = before.events().filter((e) => e.event === "next").at(-1)?.section;
     // Which AI this is, so the site gives it what another kind of AI read, never what its own kind did.
@@ -374,8 +385,10 @@ async function main() {
       return;
     }
     for (const [s, [wa, we]] of Object.entries(WORK)) console.log(`  ${s.padEnd(10)} ${String(open.get(s) ?? 0).padStart(7)} open   ${we}  |  ${wa}`);
+    console.log("  The site's six doors, for an owner who named one:");
+    for (const [d, x] of Object.entries(DOOR_KINDS)) console.log(`  --door ${d.padEnd(8)} ${x.name[1]}  |  باب ${x.name[0]}`);
     console.log("  For a first run: meter (poems) or scan (old printed pages) are the easiest to start with.");
-    console.log(`  Next: dhad next --section <name>`);
+    console.log(`  Next: dhad next --section <name>   (or --door <name>, or --section any)`);
     return;
   }
 

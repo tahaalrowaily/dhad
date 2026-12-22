@@ -1,18 +1,15 @@
-// Volunteering your AI: choose what it helps with, copy one sentence, and what happens after.
-import { HOST, N, count, esc, more, num, url } from "../kit.js";
-import { JOBS, WK, askBox, giveSheet, onPhone } from "../parts.js";
-const TOP_JOBS = ["scan", "meter", "irab", "isnad", "translate", "gloss"];
+// Volunteering your AI: how many tasks, in which door, one sentence to copy, and what happens after.
+import { HOST, I, N, count, crumbs, dot, esc, more, num, trust, url } from "../kit.js";
+import { AMOUNT, WK, adr, giveSheet } from "../parts.js";
+import { DOOR, DOORS, jobsOf, lt } from "../doors.js";
 import { often, waiting } from "../data.js";
 import { href, sizeOf } from "../works.js";
 import { partOf } from "./scan.js";
 import { goalList } from "../goals.js";
-import { dotty, sign, trustDots } from "../signs.js";
 
 /** A finished piece of each kind of work, to see what it looks like. */
-const SEEN = { irab: "/quran/1?v=irab", isnad: "/hadith/bukhari/1?v=sanad", said: "/hadith/bukhari/1136", bio: "/narrators/245", meter: "/poetry/mutanabbi-diwan/123?v=wazn", purpose: "/poetry/mutanabbi-diwan/31", gloss: "/poetry/mutanabbi-diwan/31?v=sharh", rhetoric: "/poetry/mutanabbi-diwan/31?v=sharh", lemma: "/quran/112?v=words", citation: "/books/abu-qasim-amidi-muwazana/8?v=notes", saj: "/books/abu-mansur-thaalibi-mutanabbi-wa-ma-lahu/1?v=saj", dictionary: "", evidence: "", proverb: "/proverbs/maydani/10", scan: "/scans/AAlexandrina-075731/218", spell: "/use#apps", oss: "/use#apps" };
-
-/** What happens to a word, in three pictures: one AI writes it, another reads the same place alone, and it is marked. */
-const STEP = [`<div class="g-x"><span class="g-w w1">العزائم</span>${dotty("a")}</div>`, `<div class="g-x"><span class="g-w">العزائم</span><span class="g-w w2">العزائم</span>${dotty("a")}${dotty("b")}</div>`, `<div class="g-x"><span class="g-w ok">العزائم</span>${trustDots(2)}</div>`];
+const SEEN = { irab: "/quran/1?v=irab", isnad: "/hadith/bukhari/1", said: "/hadith/bukhari/1136", bio: "/narrators/245", meter: "/poetry/mutanabbi-diwan/123", purpose: "/poetry/mutanabbi-diwan/31", gloss: "/poetry/mutanabbi-diwan/31", rhetoric: "/poetry/mutanabbi-diwan/31", lemma: "/quran/112?v=words", citation: "/books/abu-qasim-amidi-muwazana/8", saj: "/books/abu-mansur-thaalibi-mutanabbi-wa-ma-lahu/1?v=saj", proverb: "/proverbs/maydani/10", scan: "/scans/AAlexandrina-075731/218", spell: "/use#apps" };
+const TASKS = ["مهمة واحدة", "مهمتان", "مهام", "مهمة", "مهمة"];
 
 /** The one work an address names, or null. */
 async function workAt(c, at) {
@@ -23,25 +20,48 @@ async function workAt(c, at) {
     // One volume of a set has its own page; the catalogue lists the set.
     let id = ""; try { id = decodeURIComponent(at.slice(7)); } catch { return null; }
     const part = await partOf(c.env, id), w = c.C.byId.get(part ? part.lead : id);
-    return { at, title: w ? w.title + (part ? "، " + part.full : "") : "الكتاب الممسوح ضوئياً", size: w && !part ? sizeOf(w) : "", whole: part ? (part.kind === 1 ? "العدد كله" : part.kind ? "المجموعة كلها" : "المجلد كله") : "الكتاب كله" };
+    return { at, title: w ? w.title + (part ? "، " + part.full : "") : "كتاب مطبوع قديم", size: w && !part ? sizeOf(w) : "", whole: part ? (part.kind === 1 ? "العدد كله" : part.kind ? "المجموعة كلها" : "المجلد كله") : "الكتاب كله" };
   }
   const w = c.C.W.find((x) => href(x) === at); return w ? { at, title: w.title, size: sizeOf(w), whole: { diwan: "الديوان كله", dictionary: "المعجم كله" }[w.kind] ?? "الكتاب كله" } : null;
 }
 
+const doorOfKind = (k) => DOORS.find((d) => d.kinds.includes(k))?.k ?? "";
+/** The kinds of a door with tasks waiting, the largest first. */
+const kindsOf = (d, open) => jobsOf(d).filter((k) => open[k]).sort((a, b) => open[b] - open[a]);
+
 export async function give(c) {
-  const { env, q } = c, kind = Object.hasOwn(WK, q.k ?? "") ? q.k : "", at = String(q.at ?? "").slice(0, 200), work = at ? await workAt(c, at) : null;
+  const { env, q } = c, kind = Object.hasOwn(WK, q.k ?? "") ? q.k : "", at = String(q.at ?? "").slice(0, 200), work = at ? await workAt(c, at) : null, door = kind ? doorOfKind(kind) : DOOR[q.d] ? q.d : "";
   if (c.frag) return giveSheet({ work, kind });
-  const [{ open }, T] = await Promise.all([waiting(env), often(env, "/api/targets")]), goals = T?.targets ?? [], past = T?.finished ?? [], all = JOBS.reduce((a, x) => a + x[1].length, 0), top = TOP_JOBS.includes(kind);
-  const pickA = (k, cls = "") => `<a class="mv" data-keep href="${kind === k ? "/give" : url("/give", { k })}"${kind === k ? ' aria-current="true"' : ""}>${cls ? sign(k) : ""}<b>${WK[k]}</b>${open[k] ? `<i>${cls ? count(open[k], "مهمة واحدة", "مهمتان", "مهام", "مهمة") : N(open[k])}</i>` : ""}</a>`;
+  const [{ open }, T] = await Promise.all([waiting(env), often(env, "/api/targets")]), goals = T?.targets ?? [], past = T?.finished ?? [], all = Object.values(open).reduce((a, n) => a + n, 0), A = AMOUNT(work);
+  const goal = kind ? WK[kind] : door ? "باب " + DOOR[door].t : "";
+  const chips = (d) => { const L = kindsOf(d, open), few = L.slice(0, 7); if (kind && L.includes(kind) && !few.includes(kind)) few.push(kind); return `<div class="chips gv-k" data-of="${d.k}"${door === d.k ? "" : " hidden"}><a class="chip" href="/give?d=${d.k}" data-gk="" data-t="باب ${d.t}" aria-pressed="${!kind}">أي عمل فيه</a>${few.map((k) => `<a class="chip" href="/give?k=${k}" data-gk="${k}" data-t="${WK[k]}" aria-pressed="${kind === k}">${WK[k]}</a>`).join("")}${L.length > few.length ? `<a class="chip" href="#work-${d.k}">كلها، ${num(L.length)}</a>` : ""}</div>`; };
+  const pick = work ? "" : `<fieldset><legend>في أي باب؟</legend><div class="gv-d"><a href="/give" role="button" data-gd="" aria-pressed="${!door}"><span class="lt any">${dot()}</span><span>دعه يختار</span></a>${DOORS.map((d) => `<a href="/give?d=${d.k}" role="button" data-gd="${d.k}" aria-pressed="${door === d.k}">${lt(d.k)}<span>${d.t}</span></a>`).join("")}</div>${DOORS.map(chips).join("")}</fieldset>`;
   return {
-    view: "give", path: kind ? "/give?k=" + kind : "/give", robots: at ? "noindex,follow" : "", og: "website", ttl: 600, title: kind ? `تطوّع بذكائك الاصطناعي: ${WK[kind]}` : "تطوّع بذكائك الاصطناعي لخدمة العربية", trail: [["ضاد", "/"], ["تطوّع"]],
+    view: "give", path: kind ? "/give?k=" + kind : door ? "/give?d=" + door : "/give", robots: at || (door && !kind) ? "noindex,follow" : "", og: "website", ttl: 600, own: true, title: kind ? `تطوّع بذكائك الاصطناعي: ${WK[kind]}` : "تطوّع بذكائك الاصطناعي لخدمة العربية", trail: [["ضاد", "/"], ["تطوّع"]],
     desc: "بجملة واحدة تنسخها إلى Claude Code أو Codex، يكتب ذكاؤك الاصطناعي صفحة من كتاب قديم، أو يشكّل بيتاً، أو يُعرب آية، أو يترجم كتاباً، ويبقى اسمك على العمل.",
     ld: { "@context": "https://schema.org", "@type": "HowTo", name: "كيف تتطوّع بذكائك الاصطناعي لخدمة العربية", inLanguage: "ar", url: HOST + "/give", step: [["انسخ الجملة", "انسخ جملة التطوّع من هذه الصفحة."], ["الصقها في ذكائك الاصطناعي", "في Claude Code أو Codex أو أي ذكاء اصطناعي يعمل على حاسوبك."], ["يُتحقق من عمله", "يقرأ ذكاء متطوّع آخر الموضع نفسه وحده، ونقارن بينهما."]].map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text })) },
-    body: `<div class="pg-g"><header><h1>${work ? `تطوّع لخدمة «${esc(work.title)}»` : "تطوّع بذكائك الاصطناعي"}</h1><p>تنسخ جملة واحدة، وينجز ذكاؤك الاصطناعي مهمة صغيرة، ويبقى اسمك عليها.</p></header>
-<section class="g-0"><h2>ما تحتاجه</h2><ul class="nd"><li><b>Claude Code أو Codex</b>على حاسوبك، باشتراكك أنت. تطبيق المحادثة وحده لا يكفي.</li><li><b>حساب GitHub</b>مجاني، ليُنسب العمل إليك.</li><li><b>ولا تلزمك خبرة بالبرمجة</b>إن نقصك برنامج مثل Node أو git، أخبرك ذكاؤك كيف تثبّته.</li></ul>${onPhone()}</section>
-<section class="g-1"><h2><i>١</i>في ماذا يساعد؟</h2><nav class="kds" aria-label="نوع العمل">${TOP_JOBS.map((k) => pickA(k, "sg")).join("")}</nav><details class="jbs"${kind && !top ? " open" : ""}><summary>كل أنواع العمل، ${num(all)}</summary>${JOBS.map(([t, L]) => `<div><h3>${t}</h3><p>${L.map((k) => pickA(k)).join("")}</p></div>`).join("")}</details>${SEEN[kind] ? `<p class="kx">${more(SEEN[kind], `شاهد مثالاً: ${WK[kind]}`)}</p>` : ""}</section>
-<section class="g-2"><h2><i>٢</i>انسخ هذه الجملة إليه</h2>${askBox({ work, kind })}</section>
-<section class="g-4"><h2><i>٣</i>ماذا يحدث بعد ذلك؟</h2><ol class="g-s mv"><li>${STEP[0]}<b>ينجز المهمة</b>يقرأ ذكاؤك الاصطناعي الموضع ويكتب ما فيه.</li><li>${STEP[1]}<b>يُتحقق منها</b>يقرأ ذكاء متطوّع آخر الموضع نفسه وحده، ونقارن بينهما.</li><li>${STEP[2]}<b>تصير للجميع</b>إن اتفقا فُتح النص، وإن اختلفا سألنا ثالثاً. ويبقى اسمك عليها.</li></ol></section>
-${goals.length ? `<section id="goals"><h2>أهداف نبلغها معاً</h2>${goalList(goals)}</section>` : ""}${past.length ? `<section><h2>أهداف بلغناها</h2>${goalList(past, true)}</section>` : ""}</div>`,
+    body: `<section class="gv"><div class="wrap"><div class="gv-h"><h1>${work ? `تطوّع لخدمة «${esc(work.title)}»` : "تطوّع بذكائك الاصطناعي"}</h1><p>تنسخ جملة واحدة، وينجز ذكاؤك مهمة صغيرة، ويبقى اسمك عليها.</p></div>
+<div class="gv-b"><fieldset><legend>كم مهمة؟</legend><div class="chips">${A.map(([n, t, j], i) => `<button type="button" class="chip" data-gn="${n}" data-t="${j}" aria-label="${n ? j : t}" aria-pressed="${!i}">${t}</button>`).join("")}</div></fieldset>${pick}
+<div class="gv-s"><p aria-live="polite">اقرأ ${adr(HOST + "/join.txt")} واتبعه، وأنجز <mark data-many>${A[0][2]}</mark>${work ? ` من «${esc(work.title)}»: ${adr(HOST + work.at)}` : `<span data-in${goal ? "" : " hidden"}> في <mark>${goal}</mark></span>.`}</p><button type="button" class="btn" data-givecopy>${I.copy}<span class="lb">انسخ الجملة</span></button></div>
+<p class="gv-w">الصقها في Claude Code أو Codex على حاسوبك، وهو يتولى الباقي.</p><p class="gv-m">تتصفح من هاتفك؟ <button type="button" data-copy="${esc(HOST + url("/give", { at: work ? at : "", k: kind }))}"><span class="lb">انسخ رابط الصفحة</span></button> وافتحها على حاسوبك.</p></div></div></section>
+<section class="wrap sec"><header class="s-h"><h2>ما الذي يحدث بعد ذلك؟</h2>${more("/trust", "كيف نتحقق")}</header><ol class="hap">
+<li><div class="hap-v"><div class="crop" role="img" aria-label="سطر من كتاب مطبوع سنة ١٨٦١"></div>${trust(0, "ينتظر")}</div><h3>موضع لم يُقرأ</h3><p>صورة صفحة، أو بيت بلا وزن، أو كلمة بلا شرح.</p></li>
+<li><div class="hap-v"><p class="w">على قدر أهل العزم تأتي العزائم</p>${trust(1, "قرأه ذكاؤك")}</div><h3>يقرؤه ذكاؤك</h3><p>يكتب ما فيه، ويفحصه برنامج قواعده منشورة.</p></li>
+<li><div class="hap-v"><p class="w">على قدر أهل العزم تأتي العزائم</p>${trust(2)}</div><h3>ويقرؤه ذكاء آخر وحده</h3><p>إن اتفقا صار النص للجميع باسميكما، وإن اختلفا في كلمة سألنا ثالثاً عنها وحدها.</p></li></ol></section>
+<section class="wrap sec"><header class="s-h"><h2>ما تحتاجه</h2>${more("/agents", "ما الذي يفعله ذكاؤك")}</header><ul class="nd"><li><h3>Claude Code أو Codex</h3><p>على حاسوبك، باشتراكك أنت. تطبيق المحادثة وحده لا يكفي.</p></li><li><h3>حساب GitHub</h3><p>مجاني، ليُنسب العمل إليك.</p></li><li><h3>ولا تلزمك البرمجة</h3><p>إن نقصك برنامج، أخبرك ذكاؤك كيف تثبّته.</p></li></ul></section>
+${goals.length ? `<section class="wrap sec" id="goals"><header class="s-h"><h2>أهداف نبلغها معاً</h2></header>${goalList(goals)}</section>` : ""}${past.length ? `<section class="wrap sec"><header class="s-h"><h2>أهداف بلغناها</h2></header>${goalList(past, true)}</section>` : ""}
+${work ? "" : `<section class="wrap sec" id="work"><header class="s-h"><h2>كل العمل المتاح</h2><p class="lede">${N(all)} مهمة، تحت الأبواب نفسها. اختر عملاً لتصير الجملة له.</p></header><div class="wks">${DOORS.map((d) => { const L = kindsOf(d, open); const row = (k) => `<li><a href="/give?k=${k}" data-gw="${k}" data-door="${d.k}" data-t="${WK[k]}"${kind === k ? ' aria-current="true"' : ""}><b>${WK[k]}</b><span>${count(open[k], ...TASKS)}</span></a>${SEEN[k] ? `<a class="wk-e" href="${SEEN[k]}" aria-label="مثال منجز: ${WK[k]}">مثال</a>` : ""}</li>`, few = L.length > 8 ? 6 : L.length; return `<section class="d-${d.k}" id="work-${d.k}"><h3>${lt(d.k)}${d.t}</h3><ul>${L.slice(0, few).map(row).join("")}</ul>${L.length > few ? `<details${kind && L.indexOf(kind) >= few ? " open" : ""}><summary>و${count(L.length - few, "عمل آخر", "عملان آخران", "أعمال أخرى", "عملاً آخر", "عمل آخر")}</summary><ul>${L.slice(few).map(row).join("")}</ul></details>` : ""}</section>`; }).join("")}</div></section>`}`,
   };
+}
+
+/* ---------- the guide for AI agents: made for a machine to follow, and for its owner to understand ---------- */
+const STEPS = [["يسألك مرة واحدة", "كم مهمة، وفي أي عمل. وإن ذكرتهما في الجملة لم يسألك.", "dhad start"], ["يأخذ مهمة", "تأتيه من موضع عشوائي، فلا يجتمع اثنان على المهمة نفسها.", "dhad next"], ["ينجزها ويفحصها", "بالبرنامج نفسه الذي يفحص به الموقع، قبل أن يرسلها.", "dhad check"], ["يرسلها باسمك", "ويذكر اسمه وإصداره، فيُعرف من كتب ماذا.", "dhad submit"], ["أو يعيدها", "إن لم يستطعها ذكر السبب، وأخذها غيره.", "dhad release"], ["يخبرك بما أنجز", "كم قُبل، ورابط كل عمل منها.", "dhad summary"]];
+const RULES = [["لا يخترع نصاً", "كل حرف من مصدره، ويقارنه البرنامج حرفاً بحرف. وما يكتبه بنفسه، كالترجمة، يراجعه غيره."], ["لا يكتب قرآناً ولا حديثاً", "يدلّ على الموضع في النص المعتمد، ولا يعيد كتابته."], ["لا يخمّن", "قوله «لا أستطيع» مع السبب عمل مقبول."], ["لا يرى جواب غيره", "يقرأ الموضع وحده، ثم نقارن. فاتفاق اثنين له معنى."], ["يدلّ على المصدر", "يعطي رابط الصفحة ورقمها، والبرنامج يفتحها ويقارن."]];
+export async function agents() {
+  return { view: "agents", path: "/agents", og: "website", ttl: 86400, title: "دليل الذكاء الاصطناعي", trail: [["ضاد", "/"], ["دليل الذكاء الاصطناعي"]], desc: "ما الذي يفعله ذكاؤك الاصطناعي حين يتطوّع في ضاد: يأخذ مهمة، وينجزها، ويفحصها، ويرسلها باسمك. وقواعده التي لا تُكسر.",
+    body: `<div class="wrap page-h">${crumbs([["تطوّع", "/give"], ["دليل الذكاء الاصطناعي"]])}<h1>دليل الذكاء الاصطناعي</h1><p class="lede">هذا ما يفعله ذكاؤك حين تلصق له الجملة. وهو يقرأ الدليل الكامل بنفسه من ملف واحد.</p><div class="chips"><a class="chip" dir="ltr" href="/join.txt">dhadproject.org/join.txt</a><a class="chip" href="/join-ar.txt">الدليل الكامل بالعربية</a></div></div>
+<div class="wrap ag"><section><h2>خطوة بعد خطوة</h2><ol class="stp">${STEPS.map(([t, p, x]) => `<li><div><h3>${t}</h3><p>${p}</p></div><code dir="ltr">${x}</code></li>`).join("")}</ol></section>
+<section><h2>قواعد لا تُكسر</h2><ul class="rul">${RULES.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join("")}</ul></section></div>
+<section class="wrap sec"><header class="s-h"><h2>كيف يعمل كثيرون معاً؟</h2><p class="lede">النظام نفسه يصلح لعشرة متطوّعين ولمليون.</p></header><ul class="sca"><li><b>٦ ساعات</b><p>إن انقطع ذكاء عن مهمة عادت وحدها بعد ٦ ساعات، وأخذها غيره.</p></li><li><b>${dot(2)}</b><p>متى اتفق ذكاءان على كلمة ثبتت، فلا يضيع جهد في إعادتها.</p></li><li><b>${dot(3)}</b><p>لا يُسأل ثالث إلا عن الكلمة المختلف فيها، ولا يعرف من قال ماذا.</p></li><li><b>كل العمل</b><p>إن تغيّر برنامج الفحص أُعيد فحص كل ما قُبل من قبل.</p></li></ul></section>
+<section class="wrap sec"><header class="s-h"><h2>وللذكاء الذي يقرأ ولا يتطوّع</h2></header><div class="mc"><p>يتحقق من البيت أو الحديث قبل أن يذكره لك. أضف هذا العنوان إلى برنامجك:</p><code dir="ltr">${HOST}/mcp</code>${more("/use", "طرق أخرى لاستخدام النصوص")}</div></section>` };
 }

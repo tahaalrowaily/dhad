@@ -12,9 +12,9 @@ import { seo } from "./seo.js";
 const HTML = { "content-type": "text/html; charset=utf-8", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" };
 const KEEP = 86400; // how long a page may stand in while a new one is written
 /** «ضاد» without its dot reads «صاد»: the dot comes back to its letter. */
-const lostDot = () => `<div class="l-d mv" role="img" aria-label="كلمة ضاد، ونقطتها تعود إلى مكانها"><span aria-hidden="true">صاد</span>${dotty("m")}</div>`;
-const missing = (path) => ({ status: 404, view: "lib", path, robots: "noindex", title: "لا توجد صفحة هنا", desc: "", body: `<div class="pg-l">${lostDot()}${none("لا توجد صفحة بهذا العنوان", "ربما تغيّر العنوان، أو كُتب ناقصاً.", '<div class="acts"><a class="btn pri" href="/search">ابحث</a><a class="btn" href="/library">تصفّح الكتب</a></div>')}</div>` });
-const tired = (path) => ({ status: 503, view: "lib", path, robots: "noindex", title: "الموقع مشغول الآن", desc: "", body: `<div class="pg-l">${none("الموقع مشغول الآن", "الطلبات كثيرة في هذه اللحظة. أعد المحاولة بعد قليل.", '<a class="btn pri" href="">أعد المحاولة</a>')}</div>` });
+const lostDot = () => `<div class="l-d" role="img" aria-label="حرف الضاد، ونقطته تعود إلى مكانها"><span aria-hidden="true">ص</span><i></i></div>`;
+const missing = (path) => ({ status: 404, view: "lib", path, robots: "noindex", title: "لا توجد صفحة هنا", desc: "", body: `<div class="wrap lost">${lostDot()}${none("لا توجد صفحة بهذا العنوان", "ربما تغيّر العنوان، أو كُتب ناقصاً.", '<div class="acts"><a class="btn pri" href="/search">ابحث</a><a class="btn" href="/library">تصفّح الكتب</a></div>')}</div>` });
+const tired = (path) => ({ status: 503, view: "lib", path, robots: "noindex", title: "الموقع مشغول الآن", desc: "", body: `<div class="wrap lost">${none("الموقع مشغول الآن", "الطلبات كثيرة في هذه اللحظة. أعد المحاولة بعد قليل.", '<a class="btn pri" href="">أعد المحاولة</a>')}</div>` });
 
 async function draw(request, env, url) {
   let p; try { p = decodeURIComponent(url.pathname); } catch { p = "/?"; }

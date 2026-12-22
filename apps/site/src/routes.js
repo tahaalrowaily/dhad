@@ -12,13 +12,13 @@ import * as D from "./pages/dict.js";
 import * as P from "./pages/proverb.js";
 import { scan, scanPage } from "./pages/scan.js";
 import * as T from "./pages/shelf.js";
-import { give } from "./pages/give.js";
+import { agents, give } from "./pages/give.js";
 import { use, vowels } from "./pages/use.js";
 import { certificate, peoplePage, person } from "./pages/people.js";
 import { report } from "./pages/report.js";
 import { log } from "./pages/log.js";
 
-const R = { "/": home, "/about": about, "/trust": trust, "/trust/mistakes": mistakes, "/log": log, "/sources": sources, "/library": L.library, "/search": L.search, "/suggest": L.suggest, "/quran": G.quran, "/hadith": G.hadith, "/poetry": G.poetry, "/books": G.books, "/language": G.language, "/authors": G.people, "/meters": G.meters, "/dictionaries": G.dictionaries, "/scans": G.scans, "/narrators": H.narrators, "/proverbs": P.proverbs, "/word": D.wordAsk, "/translations": T.translations, "/give": give, "/use": use, "/use/vowels": vowels, "/people": peoplePage, "/certificate": certificate, "/report": report };
+const R = { "/": home, "/about": about, "/trust": trust, "/trust/mistakes": mistakes, "/log": log, "/sources": sources, "/library": L.library, "/search": L.search, "/suggest": L.suggest, "/quran": G.quran, "/hadith": G.hadith, "/poetry": G.poetry, "/books": G.books, "/language": G.language, "/authors": G.people, "/meters": G.meters, "/dictionaries": G.dictionaries, "/scans": G.scans, "/narrators": H.narrators, "/proverbs": P.proverbs, "/word": D.wordAsk, "/translations": T.translations, "/give": give, "/agents": agents, "/use": use, "/use/vowels": vowels, "/people": peoplePage, "/certificate": certificate, "/report": report };
 const n = (s) => (/^[1-9]\d{0,6}$/.test(s ?? "") ? Number(s) : 0);
 export async function route(c, p) {
   if (Object.hasOwn(R, p)) return R[p](c);

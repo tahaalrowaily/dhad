@@ -159,6 +159,18 @@ function narrow(f) {
 /* ---------- giving: the sentence to copy ---------- */
 function ask(a) { const b = $('[data-n][aria-pressed="true"]', a); $("[data-job]", a).textContent = b.dataset.j; $(".ask-h", a).textContent = b.dataset.l; }
 
+/* the page of volunteering: how many, which door, which work; the sentence and the address follow */
+function giving(x) {
+  const g = $(".gv"), one = (sel, b) => $$(sel, g).forEach((y) => y.setAttribute("aria-pressed", y === b)), d = x.dataset; let door = $('[data-gd][aria-pressed="true"]', g)?.dataset.gd ?? "", kind = "", name = "";
+  if ("gn" in d) { one("[data-gn]", x); $("[data-many]", g).textContent = d.t; return; }
+  if ("gd" in d) { door = d.gd; name = door ? "باب " + $("span:last-child", x).textContent : ""; }
+  else { door = d.door ?? x.parentNode.dataset.of; kind = d.gw ?? d.gk; name = d.t; }
+  $$("[data-gd]", g).forEach((b) => b.setAttribute("aria-pressed", b.dataset.gd === door));
+  for (const c of $$(".gv-k", g)) { c.hidden = c.dataset.of !== door; let on = null; $$("[data-gk]", c).forEach((b) => { if (b.dataset.gk === kind) on = b; }); if (!on && !c.hidden) { on = $("[data-gk]", c).cloneNode(); on.href = "/give?k=" + kind; on.dataset.gk = kind; on.dataset.t = on.textContent = name; c.insertBefore(on, $("[data-gk]", c).nextSibling); } $$("[data-gk]", c).forEach((b) => b.setAttribute("aria-pressed", b === on)); }
+  const w = $("[data-in]", g); w.hidden = !name; $("mark", w).textContent = name; const to = kind ? "/give?k=" + kind : door ? "/give?d=" + door : "/give"; history.replaceState(history.state, "", to); const m = $(".gv-m [data-copy]", g); if (m) m.dataset.copy = location.origin + to;
+  if ("gw" in d) $(".gv-s", g).scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+}
+
 /* ---------- forms that send something: the answer is shown in place ---------- */
 function shrink(file) {
   return new Promise((ok, no) => {
@@ -207,7 +219,7 @@ $$(".mv").forEach((x) => (view ? view.observe(x) : x.classList.add("in")));
     /** Drawn from the real numbers: the dots fill the space there is, however many they become. */
     const draw = (who = -1) => {
       const r = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return; cv.width = W * r; cv.height = H * r;
-      const x = cv.getContext("2d"), n = all + 1, C = Math.ceil(W / Math.sqrt((W * H) / n)), step = W / C, sy = Math.min(step * 1.02, H / Math.ceil(n / C)), d = step * 0.36; x.scale(r, r);
+      const x = cv.getContext("2d"), n = all + 1, C = Math.ceil(W / Math.min(30, Math.sqrt((W * H) / n))), step = W / C, sy = Math.min(step * 1.02, H / Math.ceil(n / C)), d = step * 0.36; x.scale(r, r);
       const at = (k) => [W - ((k % C) + 0.5) * step, (Math.floor(k / C) + 0.5) * sy], one = ([a, b], q = d) => { x.beginPath(); x.moveTo(a - q * 0.1, b - q); x.lineTo(a + q, b - q * 0.15); x.lineTo(a + q * 0.12, b + q); x.lineTo(a - q, b + q * 0.15); x.closePath(); };
       let i = 0; T.forEach(([k, c], t) => { x.fillStyle = c; x.globalAlpha = who < 0 || who === t ? 1 : 0.16; for (let j = 0; j < k; j++) { one(at(i++)); x.fill(); } });
       x.globalAlpha = 1; x.strokeStyle = "#f6f5f1"; x.lineWidth = 1.6; one(at(i), d * 1.5); x.stroke();
@@ -324,6 +336,9 @@ addEventListener("click", (e) => {
   if (at("[data-toc]")) return void sheet(tpl("t-toc")); if (at("[data-filter]")) return void sheet(tpl("t-filter"));
   if ((x = at("[data-copy]"))) return copyText(x.dataset.copy, x);
   if ((x = at("[data-askcopy]"))) return copyText($("code", x.closest(".ask")).textContent, x);
+  if ((x = at("[data-tryit]"))) { e.preventDefault(); const f = x.closest("form"); $("input", f).value = x.textContent; return void answer(f); }
+  if ((x = at("[data-gn],[data-gd],[data-gk],[data-gw]"))) { e.preventDefault(); return giving(x); }
+  if ((x = at("[data-givecopy]"))) return copyText($("p", x.parentNode).textContent.replace(/\s+/g, " ").trim(), x);
   if ((x = at("[data-tkcopy]"))) return copyText($("pre:not([hidden]) code", x.closest(".tk")).textContent, x);
   if ((x = at("[data-n]"))) { const a = x.closest(".ask"); $$("[data-n]", a).forEach((b) => b.setAttribute("aria-pressed", b === x)); ask(a); return; }
   if ((x = at("[data-way]"))) { const k = x.closest(".tk"); $$("[data-way]", k).forEach((b) => b.setAttribute("aria-pressed", b === x)); $$("pre", k).forEach((p) => { p.hidden = !p.classList.contains("w-" + x.dataset.way); }); return; }

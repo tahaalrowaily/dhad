@@ -33,7 +33,7 @@ const placeOf = (p) => {
   return ` data-at="${esc(JSON.stringify([up[1], up[1] === "/quran" ? "القرآن الكريم" : up[0], here[0]]))}"`;
 };
 const PILL_OFF = ["home", "give", "work"]; // a page with its own way to volunteer does not show a second one above it
-const TONE = 'try{var r=document.documentElement;r.classList.add("js");var g=function(k,d){return localStorage.getItem("dhad-"+k)||d};r.dataset.tone=g("tone","paper");r.style.setProperty("--rs",[.86,.93,1,1.12,1.26,1.42][g("size",2)]);r.style.setProperty("--rl",[.88,.94,1,1.1,1.2][g("lead",2)]);if(g("places","[]").length>2)r.classList.add("kept")}catch(e){}';
+const TONE = 'try{var r=document.documentElement;r.classList.add("js");var g=function(k,d){return localStorage.getItem("dhad-"+k)||d};var t=r.dataset.tone=g("tone","paper"),m=document.querySelector("meta[name=theme-color]");if(m&&t!="paper")m.content=t=="day"?"#ffffff":"#0f1115";r.style.setProperty("--rs",[.86,.93,1,1.12,1.26,1.42][g("size",2)]);r.style.setProperty("--rl",[.88,.94,1,1.1,1.2][g("lead",2)]);if(g("places","[]").length>2)r.classList.add("kept")}catch(e){}';
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 /** Changes when the preview pictures are drawn anew (apps/site/lib/card.ts): the apps that show links keep a picture by its address. */

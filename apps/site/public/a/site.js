@@ -234,7 +234,7 @@ $$(".mv").forEach((x) => (view ? view.observe(x) : x.classList.add("in")));
     const B = $$('[role="tab"]', st), panel = (b) => document.getElementById(b.getAttribute("aria-controls")); let near = false, tm = 0;
     const run = (p) => { p.classList.remove("in"); void p.offsetWidth; p.classList.add("in"); }, stop = () => clearInterval(tm);
     st.addEventListener("tabbed", () => run(panel($('[aria-selected="true"]', st)))); for (const e of ["pointerdown", "keydown"]) st.addEventListener(e, stop);
-    if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => { if (x.isIntersecting && !near) run(panel($('[aria-selected="true"]', st))); near = x.isIntersecting; }, { threshold: 0.35 }).observe(st);
+    if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => { if (x.isIntersecting && !near) run(panel($('[aria-selected="true"]', st))); near = x.isIntersecting; if (near) for (const i of $$('img[loading="lazy"]', st)) i.loading = "eager"; }, { threshold: 0.35 }).observe(st);
     if (!calm) tm = setInterval(() => { if (!near || document.hidden || st.matches(":hover,:focus-within")) return; const i = B.findIndex((b) => b.getAttribute("aria-selected") === "true"); tab(B[(i + 1) % B.length]); }, 7000);
   }
   const cv = $("canvas[data-dots]");

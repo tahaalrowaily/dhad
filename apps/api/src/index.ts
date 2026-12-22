@@ -1933,7 +1933,7 @@ async function quranSura(env: Env, sura: number) {
     delete g.lines;
   }
   // A partner's tafsir of each verse (QuranEnc.com), as the source gives it; the verse itself stays Tanzil's.
-  const tf = (await env.DB.prepare("SELECT source, aya, text, footnotes, fetched FROM quran_tafsir WHERE sura = ? ORDER BY source, aya").bind(sura).all<any>()).results;
+  const tf = (await env.DB.prepare("SELECT t.source, t.aya, t.text, t.footnotes, t.fetched FROM json_each(?) k CROSS JOIN quran_tafsir t ON t.source = k.value AND t.sura = ? ORDER BY t.source, t.aya").bind(JSON.stringify(Object.keys(TAFSIR_SOURCES)), sura).all<any>()).results;
   for (const r of tf) { const v = byN.get(r.aya); if (v) (v.tafsir ??= []).push({ source: r.source, text: r.text, footnotes: r.footnotes ?? null }); }
   const tafsirs = [...new Set(tf.map((r) => r.source))].map((k) => ({ key: k, ...TAFSIR_SOURCES[k], url: `https://quranenc.com/ar/browse/${k}/${sura}`, fetched: tf.find((r) => r.source === k)?.fetched ?? null }));
   return { sura, verses: verses.map((v) => { const { words, ...rest } = byN.get(v.n); return rest; }), groups, tafsirs, source: "Tanzil Project (tanzil.net), Quran text «Simple», verbatim" };

@@ -51,12 +51,15 @@ export const GUIDES: Record<string, Guide> = {
       "Never copy our lines into \"says\" or anywhere else as if the page had them: the program reads the page.",
       "Do not sign in, pay, pass a barrier or take a text from a site that forbids it. An address must open for anyone.",
     ],
-    same: ["One address for one source: the page the text is on, not the site's front page or a search result."],
+    same: ["One address for one source: the page the text is on, not the site's front page or a search result. Several scans of one print are one source: give the clearest, and name the others in \"looked\".",
+      "\"says\" holds the page's words that name the edition and the poet or the book; without his name or its title it is refused.",
+      "\"page\" counts the photographs from 0, as archive.org's own address does («/page/n268»), and is the one where the text begins, not the number printed on the leaf. An item that holds several volumes: details/<item>/<file name>."],
     judge: [
       "Search by the opening words between quotation marks first; then by title and author; then by the names the book went by; then in old spellings and in Latin letters (Diwan, Dīwān, Divan).",
       "Look where old prints are: archive.org, the HathiTrust and Google Books records, Gallica, the libraries of Berlin, Munich, Halle (MENAdoc), Leiden and Cairo, Qatar Digital Library; and for typed texts Arabic Wikisource, al-Maktaba al-Shamela, and the sites of poetry.",
       "A print of another editor, or from another manuscript, is worth more than a second copy of ours. If a page says it was typed from the very print we hold, say so in \"looked\" and go on searching.",
       "Two sources that differ from ours are more useful than five that repeat it.",
+      "A few verses may be cut from the middle of a longer poem: search by the rarest word in them, find how that poem opens, and look for the opening in the prints, which are ordered by rhyme.",
 ,
     ],
     last: "open each address once more: is it the page with the words, and does it open without signing in?",
@@ -680,8 +683,8 @@ const RECORD_SAME: Record<string, string[]> = {
     "When only a verb stands for the thing («ونعبت الناقة وهو ضرب من السير»), copy the verb.",
   ],
   group: [
-    "\"of\" is what the group is made of («الخيل»), without «جماعة» and «ونحوها».",
-    "Two names for one group: the first. \"count\" is the first number told.",
+    "\"of\" is what the group is made of («الخيل»), without «جماعة» and «ونحوها», with the words that set its members apart («الناس المختلطون»), not with what they do.",
+    "Two names for one group: the first. \"count\" is the first number told of it; a number after «وقيل» belongs to another opinion. «القليلة» is no number.",
   ],
   recited: [
     "\"opens\" is the first half line. \"when\" is the shortest run that tells what happened, nearest the verses; one word more than nothing is enough («وقد صلب»).",
@@ -720,7 +723,18 @@ const RECORD_SAME: Record<string, string[]> = {
 };
 for (const k of Object.keys(RECORD_KINDS)) GUIDES[k] = { ...RECORDS, same: [...RECORDS.same, ...(RECORD_SAME[k] ?? [])] };
 /** The kinds that share one guide. */
-for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "takhrij", "pacross", "wd"]) GUIDES[k] = GUIDES.links;
+GUIDES.wd = {
+  hard: ["One person or null. Never pick a candidate because he is the best known, or the only one offered."],
+  same: [
+    "Take what the passage says of him (his lineage, his town, whom he hears from or speaks to, his poem, the time it speaks of) and hold it against each candidate's label, description and dates. What you know of the candidate may be used to read his description; it does not take the place of a sign in the passage.",
+    "One candidate, whose name is the whole name given, whose time fits, and nothing in the passage against him: he is the answer. A short name (a first name, a kunya) that many men bear, with no other sign: null.",
+    "A tribe called by its forefather («بني مجاشع بن دارم») names the forefather: he is the answer when he is offered.",
+    "Two entries of Wikidata for one man: the one whose dates and description say more.",
+  ],
+  judge: ["Whether the signs in the passage are enough to tell him from a namesake."],
+  last: "Read the passage once more with his dates beside it: could he be there?",
+};
+for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "takhrij", "pacross"]) GUIDES[k] = GUIDES.links;
 /** What each link kind means by its quote, and its near cases: where two models had chosen differently. */
 const LINK_SAME: Record<string, string[]> = {
   occasion: ["Begin with the first words of the story and stop before the words that bring in the verse («فقال», «فأنشد»)."],

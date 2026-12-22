@@ -1,0 +1,37 @@
+[
+  { "door": "القرآن", "lines": [
+    {"title":"القراءات والتجويد","kinds":["qiraa","tajwid","waqf"]},
+    {"title":"التفسير ومعاني الألفاظ","kinds":["tafsir","wujuh"]}
+  ] },
+  { "door": "الحديث", "lines": [] },
+  { "door": "الشعر", "lines": [
+    {"title":"مناسبات الأبيات","kinds":["recited"]},
+    {"title":"نقد الشعر","kinds":["best","sariqa"]},
+    {"title":"الألغاز","kinds":["riddle"]}
+  ] },
+  { "door": "الكتب", "lines": [
+    {"title":"الخطب والرسائل","kinds":["letter"]},
+    {"title":"قصص الأطفال","shelf":{"subject":"children"}},
+    {"title":"الحكايات","kinds":["tale"]},
+    {"title":"الأقوال والحكم","kinds":["saying","maxim"]},
+    {"title":"المخطوطات","kinds":["colophon"]},
+    {"title":"الكتب ومؤلفوها","kinds":["works","kutub","awail"]},
+    {"title":"الفقه","kinds":["fiqh"]},
+    {"title":"الأدوية","kinds":["drug"]}
+  ] },
+  { "door": "اللغة", "lines": [
+    {"title":"اللهجات","kinds":["dialect","amiya"]},
+    {"title":"المصطلحات الحديثة","kinds":["modern","term","coined"]},
+    {"title":"الخط العربي","kinds":["khatt","hand"]},
+    {"title":"النحو والصرف","kinds":["nahw","derive","plural","wazn","gender","taadi","shadh","ibdal"]},
+    {"title":"الصواب والخطأ","kinds":["lahn","dabt","usage"]},
+    {"title":"معاني الكلمات","kinds":["naming","farq","synonym","opposite","idiom","voice","sort","group","loan"]},
+    {"title":"الحيوان والنجوم والمقادير","kinds":["creature","star","measure"]},
+    {"title":"الأمثال","kinds":["mathal"]}
+  ] },
+  { "door": "الناس والأماكن", "lines": [
+    {"title":"العلماء والأعلام","kinds":["person","teacher","laqab","office","nasab"]},
+    {"title":"الأحداث","kinds":["event"]},
+    {"title":"البلدان والرحلات","kinds":["town","distance","building","journey"]}
+  ] }
+]

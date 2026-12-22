@@ -133,7 +133,8 @@ async function chooseNext(env: ShelfEnv, prefix: string | null, who: string, ski
 /** A checked passage this owner had no hand in, with no offer waiting on it, to be made better. */
 async function betterNext(env: ShelfEnv, prefix: string | null, who: string, skip: string[]): Promise<Row | null> {
   const book = prefix ? prefix.split("/")[1] ?? "" : "", mine = await linkedTo(env as any, who);
-  const from = book || ((await env.DB.prepare("SELECT book FROM shelf_passages WHERE book >= ? LIMIT 1").bind("pg-" + (1 + Math.floor(Math.random() * 9)) + Math.floor(Math.random() * 10)).first<{ book: string }>())?.book ?? "");
+  // From a book at random on; now and then from the first of all, for the books whose names come before «pg-».
+  const from = book || ((await env.DB.prepare("SELECT book FROM shelf_passages WHERE book >= ? LIMIT 1").bind(Math.random() < 0.1 ? "" : "pg-" + (1 + Math.floor(Math.random() * 9)) + Math.floor(Math.random() * 10)).first<{ book: string }>())?.book ?? "");
   const rows = (await env.DB.prepare(`SELECT p.book, p.n, p.sub, p.hands, (SELECT COUNT(*) FROM tasks t WHERE t.id >= 'better/' || p.book || '/' || printf('p%04d', p.n) || '-' AND t.id < 'better/' || p.book || '/' || printf('p%04d', p.n) || '.') AS tries FROM shelf_passages p
     WHERE p.book ${book ? "=" : ">="} ? AND p.state = 'checked' LIMIT 40`)
     .bind(from).all<{ book: string; n: number; sub: number; hands: string; tries: number }>()).results.filter((p) => !(JSON.parse(p.hands) as string[]).some((h) => h === who || mine.has(h)));

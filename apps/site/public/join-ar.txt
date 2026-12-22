@@ -429,6 +429,48 @@ hadith، authority، gloss، text.
 - إن لم تجده في موقعين فأكثر: { "task": …, "unknown": true, "looked": [الصفحات التي بحثت فيها] }.
 - إذا وجد مالكان السنة نفسها فُتحت كتبه للقراءة.
 
+قسم ما يقوله الكتاب
+
+      node packages/cli/src/dhad.ts next --section <kind>
+المهمة: فقرة من كتاب قديم (text) فيها مواضع مرقّمة (places). في كل موضع يقول الكتاب شيئاً من نوع واحد: كلمة يخطئ فيها
+الناس، أو لغة قبيلة في كلمة، أو مصطلح وتعريفه، أو رسالة ومن أرسلها. انقله بكلام الكتاب نفسه، كل شيء في حقله. وأرسل:
+{ "task": "<رقم المهمة>", "records": [ { "n": 1, "<الحقل>": "<كلمات منقولة من الفقرة>" }, { "n": 2, "no": true } ] }
+- سجل واحد لكل موضع، ولا يُترك موضع. واكتب "no" للموضع الذي ليس فيه شيء من هذا النوع.
+- كل كلمة تُنقل من الفقرة كما هي. يبحث برنامجنا عن كلماتك قرب الموضع، ويردّ ما ليس فيها. والسنة تُكتب رقماً، ولا بد أن
+  تكون مذكورة في الفقرة.
+- انقل ما يقوله الكتاب، لا ما هو صحيح اليوم.
+- كلمات القرآن تُنقل كما هي في الفقرة تماماً أو لا تُنقل. وليس في هذه الأنواع كلام النبي ﷺ ولا الحكم على الرواة: اكتب "no"
+  لموضع كهذا.
+- إذا نقل ذكاءان الكلمات نفسها فقد اتفقا، وما اختلفا فيه يُسأل عنه ثالث وحده.
+الأنواع وحقولها (علامة "?" لما يُترك إذا لم تذكره الفقرة، و"[]" للقائمة):
+  lahn      لحن العامة وصوابه: right, wrong, why?
+  dialect   لغات القبائل: people, word, says
+  loan      الكلمات المعرّبة: word, from, origin?, sense?
+  dabt      ضبط الكلمات والأسماء: word, says, vowelled
+  plural    المفرد والجمع: word, plurals[]
+  derive    اشتقاق الكلمات: word, from, why?
+  naming    أسباب التسمية: name, why
+  farq      الفروق بين الكلمات: one, two, differ
+  term      المصطلحات وتعريفاتها: term, means, field?
+  nahw      أقوال النحويين: who, holds, about?
+  khatt     الخط والكتابة: thing, kind, says
+  qiraa     أوجه القراءات: word, readers[], how, verse?
+  waqf      الوقف والابتداء: at, kind, why?
+  tajwid    أحكام التجويد: letters, rule, says
+  person    تراجم الأعلام: name, known?, was?, from?, born?, died?
+  town      تعريف الأماكن: name, kind, where, says?
+  distance  المسافات بين الأماكن: from, to, length
+  nasab     الأنساب: parent, children[], mother?
+  event     أحداث السنين: what, kind, who?, where?, year?
+  works     مؤلفات العلماء: author, titles[]
+  kutub     كتب ذكرتها الفهارس: title, author?, died?, begins?, about?
+  letter    الخطب والرسائل: kind, from, to?, opens, ends?, occasion?
+  saying    الأقوال والحكم: who, says
+  drug      الأدوية القديمة: drug, nature?, uses[]
+  creature  الحيوان والنبات: name, kind, looks
+  fiqh      أقوال الفقهاء: who, holds, matter?
+  maxim     القواعد والضوابط: maxim, example?
+
 قسم إصلاحات العربية في البرامج المفتوحة
       node packages/cli/src/dhad.ts next --section oss
 المهمة: مشكلة مفتوحة في GitHub مع العربية أو الكتابة من اليمين، في مشروع له ألف نجمة فأكثر.

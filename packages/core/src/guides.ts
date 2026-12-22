@@ -9,6 +9,8 @@
 // Definitions with their borders and the near cases raise agreement most (docs/INSTRUCTIONS.md has the sources and
 // the measurements). Change a guide only with a measurement: tools/bench-guides.ts.
 
+import { RECORD_KINDS } from "./records.ts";
+
 export interface Guide { hard: string[]; same: string[]; judge: string[]; last: string }
 
 export const GUIDES: Record<string, Guide> = {
@@ -302,6 +304,38 @@ export const GUIDES: Record<string, Guide> = {
     last: "Give the quote alone to someone who has not seen the passage: is he convinced?",
   },
 };
+/** The kinds that take down what a book says, field by field (records.ts). */
+const RECORDS: Guide = {
+  hard: ["Copy from the passage alone, letter by letter as it stands. Add no vowel, letter or word the book does not have (only the field \"vowelled\" asks for vowels).", "Answer every place. \"no\" is for a place that holds nothing of the kind, not for a hard one."],
+  same: [
+    "A name or a word: that word alone, without «كلمة», «يقال», brackets or a comma; with its article when the book writes it so.",
+    "A sentence (a meaning, a reason, a view): from its first word to where it ends, and no more than a reader needs. A few words more or less at either end are not compared.",
+    "Where two things are told one after the other (two tribes, two readers), each place has its own: take the one its words belong to.",
+    "Leave out a field the passage does not give. Never fill it from what you know.",
+  ],
+  judge: ["What the book means where it says it shortly, and whether it says it at all."],
+  last: "Read each record alone, without the passage: does it say what the book says?",
+};
+const RECORD_SAME: Record<string, string[]> = {
+  lahn: ["\"right\" and \"wrong\" are the two forms alone («النبق» and «النبق»). When only the vowels differ and the passage has none, copy in \"why\" the words that tell them («بكسر الباء»)."],
+  dialect: ["\"people\" is the tribe or the land with «أهل» or «بني» («أهل الحجاز»), without «لغة»."],
+  dabt: ["«بفتح أوله» counts the letters without the article. Vowel the last letter only when the book does."],
+  plural: ["\"word\" is the singular also when the book gives the plural first («والواحد …»)."],
+  farq: ["\"differ\" runs over both sides: what the book says of the first and of the second."],
+  term: ["\"means\" begins after «هو» or «عبارة عن» and ends before the examples and the objections."],
+  nahw: ["\"who\" is the name with its «أبو» or «ابن», without «قال» or «مذهب»; several who hold one view are copied as one run."],
+  qiraa: ["\"readers\": each reader or group by itself («حمزة», «الكسائي», «الباقون»). \"how\": the words that tell the reading, not its reason or its meaning."],
+  waqf: ["\"at\" is the last word or words before the stop."],
+  person: ["\"name\" runs from the entry's first word to the end of his lineage or his last نسبة. \"known\" only where the entry says so («المعروف بـ», «الملقب», «ابن …»)."],
+  town: ["\"where\": the words that place it («من أعمال الري», «بين مكة والبصرة»), not its history."],
+  event: ["One place, one event: where a paragraph tells several, take the first after the place's words."],
+  works: ["Each title by itself, without «كتاب», «وله» or what the book says of it. The author may stand well before the place."],
+  letter: ["\"opens\" is the first words of the letter or speech itself, after «أما بعد» only when it begins there; «بسم الله» counts as its opening."],
+  saying: ["\"says\" is the saying alone, without «قال» and without what follows it. A verse of poetry is not a saying: no."],
+  drug: ["\"uses\": one ailment or effect in each («السعال», «وجع المفاصل»), without «ينفع من»."],
+  fiqh: ["\"who\" as the book names him, without «قال»; several named together are copied as one run. \"holds\" is the ruling, not its evidence."],
+};
+for (const k of Object.keys(RECORD_KINDS)) GUIDES[k] = { ...RECORDS, same: [...RECORDS.same, ...(RECORD_SAME[k] ?? [])] };
 /** The kinds that share one guide. */
 for (const k of ["occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "takhrij", "pacross", "wd"]) GUIDES[k] = GUIDES.links;
 /** What each link kind means by its quote, and its near cases: where two models had chosen differently. */

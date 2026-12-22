@@ -1,0 +1,445 @@
+// The record engine: one checker for every kind whose answer is «what the book says here», taken down field by field.
+// A task is a passage of a book we hold with a few places in it that the program found by their words («ولا تقل»، «لغة
+// تميم»، «وقرأ … بالياء»). For each place the agent copies the fields the kind asks for, word for word from the passage,
+// or says the place holds nothing of the kind. The program checks that every copied word stands in the passage near the
+// place, that a year is the one written there, and that a choice is from its list. Agents copy what the book says; they
+// never judge it, never correct it and never add to it, and no word of the Quran or of a hadith is ever written: what
+// the page shows is cut from the book itself.
+//
+// The passage is cut from a text the site already holds (cut.ts), so a task costs a line in a file, not a row in the
+// database (apps/api/src/made.ts). A kind joins by adding a rule here and its patterns in tools/made-cues.ts.
+
+import { matchKey, lettersKey } from "./normalize.ts";
+import { findQuote } from "./across.ts";
+import { cutText } from "./cut.ts";
+
+export const RECORD_CHECKER_VERSION = "records-0.1.0";
+const reject = (reason: string) => ({ verdict: "REJECTED" as const, reason, checker: RECORD_CHECKER_VERSION });
+const ws = (s: unknown) => matchKey(String(s ?? "")).split(" ").filter(Boolean);
+
+/**
+ * copy    words of the passage     list    several of them, each copied     one    a choice from `of`
+ * year    a Hijri year the passage writes, in words or digits (its hundreds may be left out there)
+ * verse   a verse's address, "sura:verse"     vowels    the word in the field `like`, its letters unchanged, vowelled
+ */
+export interface Field {
+  t: "copy" | "list" | "one" | "year" | "verse" | "vowels";
+  need?: true;
+  min?: number; max?: number;          // words (copy, and each of a list); a list holds up to `many`
+  many?: number;
+  of?: string[];
+  like?: string;                       // vowels: the field whose word it vowels
+  soft?: true;                         // two readers may copy other words here and both be right
+  say: string;                         // for the agent
+  ar: string;                          // the field's name on the site
+}
+export interface RecordRule {
+  name: [ar: string, en: string];      // the kind's name on the site, and what it asks for in plain English
+  fields: Record<string, Field>;
+  near?: [number, number];             // letters before and after the place the copied words may stand in
+  what: string;                        // the task in a line, for the agent
+  no: string;                          // when the answer is "no"
+}
+
+const c = (min: number, max: number, say: string, ar: string, more: Partial<Field> = {}): Field => ({ t: "copy", min, max, say, ar, ...more });
+const need = { need: true } as const, soft = { soft: true } as const;
+
+export const RECORD_KINDS: Record<string, RecordRule> = {
+  // ---------- the language ----------
+  lahn: {
+    name: ["لحن العامة وصوابه","take down a common mistake and its right form"],
+    what: "The book says here how people get a word wrong and what is right (لحن العامة).",
+    no: "the place gives no wrong form, or no right one, or the book is telling a story",
+    fields: { right: c(1, 8, "the form the book calls right", "الصواب", need), wrong: c(1, 8, "the form it calls wrong", "الخطأ", need), why: c(2, 40, "its reason, if it gives one", "السبب", soft) },
+  },
+  dialect: {
+    name: ["لغات القبائل","take down how a tribe says a word"],
+    what: "The book says here how a tribe or the people of a land say a word, or what they mean by it (لغات القبائل).",
+    no: "the place tells of no way of speaking (the tribe is named for another reason)",
+    fields: { people: c(1, 6, "whose speech it is, as the book names them", "أصحاب اللغة", need), word: c(1, 6, "the word as they say it", "الكلمة", need), says: c(1, 40, "what the book says of it: its meaning, its sounds, its grammar", "ما قاله الكتاب", { ...need, ...soft }) },
+  },
+  loan: {
+    name: ["الكلمات المعرّبة","take down a word taken from another tongue"],
+    what: "The book says here that a word came into Arabic from another tongue (المعرّب والدخيل).",
+    no: "the place speaks of no word taken from another tongue",
+    fields: { word: c(1, 4, "the word", "الكلمة", need), from: { t: "one", of: ["فارسي", "رومي", "يوناني", "سرياني", "نبطي", "عبراني", "حبشي", "هندي", "تركي", "قبطي", "بربري", "أعجمي"], need: true, say: "the tongue the book names (أعجمي when it says only that the word is foreign)", ar: "اللسان" }, origin: c(1, 6, "the word in its first tongue, if the book gives it", "أصلها", soft), sense: c(1, 24, "its meaning, if given", "المعنى", soft) },
+  },
+  dabt: {
+    name: ["ضبط الكلمات والأسماء","vowel a word as the book describes it"],
+    what: "The book spells out in words how a name or a word is vowelled («بفتح أوله وسكون ثانيه»).",
+    no: "the words describe no single word that stands in the passage",
+    fields: { word: c(1, 4, "the word described, as the passage writes it", "الكلمة", need), says: c(1, 40, "the book's description of its vowels", "وصف الضبط", { ...need, ...soft }), vowelled: { t: "vowels", like: "word", need: true, say: "the same word with the vowels the book describes, its letters unchanged; leave a letter bare where the book says nothing and the rules do not settle it", ar: "مضبوطة" } },
+  },
+  plural: {
+    name: ["المفرد والجمع","take down a word's plurals"],
+    what: "The book gives here the plural of a word, or the singular of a plural.",
+    no: "the place gives no singular with its plural",
+    fields: { word: c(1, 3, "the singular", "المفرد", need), plurals: { t: "list", min: 1, max: 3, many: 12, need: true, say: "its plurals, each copied by itself", ar: "الجمع" } },
+  },
+  derive: {
+    name: ["اشتقاق الكلمات","take down what a word is derived from"],
+    what: "The book says here what a word is derived from (الاشتقاق).",
+    no: "the place derives no word from another",
+    fields: { word: c(1, 4, "the word", "الكلمة", need), from: c(1, 8, "what the book derives it from", "مشتقة من", need), why: c(3, 60, "how the book ties the two, if it says", "الصلة بينهما", soft) },
+  },
+  naming: {
+    name: ["أسباب التسمية","take down why a thing has its name"],
+    what: "The book says here why a person, a place or a thing has its name (سبب التسمية).",
+    no: "the place gives no reason for a name",
+    fields: { name: c(1, 6, "the name", "الاسم", need), why: c(3, 60, "the reason the book gives", "سبب التسمية", need) },
+  },
+  farq: {
+    name: ["الفروق بين الكلمات","take down how two words differ"],
+    what: "The book tells here two words or two things apart (الفروق).",
+    no: "the place names no two things, or says nothing of how they differ",
+    fields: { one: c(1, 6, "the first", "الأول", need), two: c(1, 6, "the second", "الثاني", need), differ: c(4, 140, "how the book tells them apart", "الفرق", need) },
+  },
+  term: {
+    name: ["المصطلحات وتعريفاتها","take down a term and its definition"],
+    what: "The book defines here a term of a science or a craft (المصطلحات وحدودها).",
+    no: "the place defines nothing",
+    fields: { term: c(1, 6, "the term", "المصطلح", need), means: c(3, 110, "its definition", "الحدّ", need), field: c(1, 6, "whose term it is, if the book says («عند النحاة»)", "عند من", soft) },
+  },
+  nahw: {
+    name: ["أقوال النحويين","take down what a grammarian holds"],
+    what: "The book reports here what a grammarian or a school of grammar holds (أقوال النحويين).",
+    no: "the place names the grammarian and reports no view of his",
+    fields: { who: c(1, 8, "who holds it", "صاحب القول", need), holds: c(3, 100, "the view, as the book reports it", "القول", need), about: c(1, 24, "what it is about, if the passage says", "المسألة", soft) },
+  },
+  khatt: {
+    name: ["الخط والكتابة","take down what a book says of handwriting"],
+    what: "The book speaks here of handwriting: a script, the shape of a letter, the pen and its cutting, ink, paper, a master of the craft (الخط والكتابة).",
+    no: "the word stands there with another sense, or the book says nothing of the craft",
+    fields: { thing: c(1, 6, "what it speaks of", "الشيء", need), kind: { t: "one", of: ["script", "letter", "pen", "ink", "paper", "tool", "rule", "scribe"], need: true, say: "what sort of thing it is", ar: "النوع" }, says: c(4, 110, "what the book says of it", "ما قاله الكتاب", { ...need, ...soft }) },
+  },
+  // ---------- the Quran ----------
+  qiraa: {
+    name: ["أوجه القراءات","take down how the Quran's readers read a word"],
+    what: "The book reports here how a reader of the Quran reads a word (أوجه القراءات). Copy the book's own words only; never write a word of the Quran yourself.",
+    no: "the place reports no reading",
+    fields: { word: c(1, 10, "the word or words read, as the book writes them", "موضع القراءة", need), readers: { t: "list", min: 1, max: 8, many: 24, need: true, say: "who reads it so, each name copied by itself", ar: "القارئ" }, how: c(1, 40, "how, in the book's words («بالياء»، «بضم الميم»)", "وجه القراءة", need), verse: { t: "verse", say: 'the verse\'s address "sura:verse", when you are sure of it', ar: "الآية" } },
+  },
+  waqf: {
+    name: ["الوقف والابتداء","take down where a reciter may stop"],
+    what: "The book says here where a reader of the Quran may stop, and what kind of stop it is (الوقف والابتداء). Copy the book's own words only; never write a word of the Quran yourself.",
+    no: "the place names no stop",
+    fields: { at: c(1, 8, "the words the stop falls on, as the book writes them", "موضع الوقف", need), kind: c(1, 5, "what the book calls it («تام»، «كاف»، «حسن»…)", "نوعه", need), why: c(3, 60, "its reason, if given", "السبب", soft) },
+  },
+  tajwid: {
+    name: ["أحكام التجويد","take down a rule of recitation"],
+    what: "The book gives here a rule of reciting: where a letter comes from, what is merged, what is made clear, what is lengthened (التجويد).",
+    no: "the place states no rule",
+    fields: { letters: c(1, 14, "the letter or letters it is about", "الحروف", need), rule: { t: "one", of: ["مخرج", "صفة", "إدغام", "إظهار", "إخفاء", "إقلاب", "إمالة", "تفخيم", "ترقيق", "مد", "غنة", "همز", "روم أو إشمام"], need: true, say: "what the rule is of", ar: "الباب" }, says: c(4, 110, "the rule in the book's words", "القاعدة", { ...need, ...soft }) },
+  },
+  // ---------- people and places ----------
+  person: {
+    name: ["تراجم الأعلام","take down a person's entry"],
+    what: "Each place is the start of a person's entry in a book of lives. Take down who he or she was. No judgement of a narrator is asked for: leave out words like «ثقة» and «ضعيف».",
+    no: "the entry is not about one person",
+    near: [40, 3200],
+    fields: { name: c(2, 24, "the name as the entry gives it at its start", "الاسم", need), known: c(1, 10, "the name he is known by, if the entry gives one", "المعروف بـ", soft), was: c(1, 14, "what he was, in the entry's words («شاعر»، «قاضي دمشق»)", "صفته", soft), from: c(1, 8, "the town or land the entry ties him to", "بلده", soft), born: { t: "year", say: "the Hijri year of birth, if the entry gives it", ar: "المولد" }, died: { t: "year", say: "the Hijri year of death, if the entry gives it", ar: "الوفاة" } },
+  },
+  town: {
+    name: ["تعريف الأماكن","take down a place's entry"],
+    what: "Each place is the start of a place's entry in a book of lands. Take down what it is and where.",
+    no: "the entry is not about a place",
+    near: [40, 3200],
+    fields: { name: c(1, 6, "the place's name", "الموضع", need), kind: { t: "one", of: ["town", "village", "fortress", "region", "mountain", "valley", "water", "river", "sea", "island", "desert", "road", "building", "other"], need: true, say: "what the entry says it is", ar: "نوعه" }, where: c(1, 40, "the words that say where it lies", "مكانه", { ...need, ...soft }), says: c(1, 40, "how its name is vowelled, if the entry spells it out", "ضبط الاسم", soft) },
+  },
+  distance: {
+    name: ["المسافات بين الأماكن","take down how far two places are apart"],
+    what: "The book gives here how far one place is from another (المسافات).",
+    no: "the place gives no distance between two places",
+    fields: { from: c(1, 8, "the first place", "من", need), to: c(1, 8, "the second place", "إلى", need), length: c(1, 10, "how far, in the book's words", "المسافة", need) },
+  },
+  nasab: {
+    name: ["الأنساب","take down a parent and the children"],
+    what: "The book gives here a parent and the children (الأنساب).",
+    no: "the place names no parent with a child",
+    fields: { parent: c(1, 12, "the father, or the mother where only she is named", "الوالد", need), children: { t: "list", min: 1, max: 12, many: 40, need: true, say: "the children, each name copied by itself", ar: "الأولاد" }, mother: c(1, 14, "the children's mother, if named", "أمهم", soft) },
+  },
+  event: {
+    name: ["أحداث السنين","take down what happened in a year"],
+    what: "The book tells here what happened in a year (أحداث السنين).",
+    no: "the place tells of no event",
+    fields: { what: c(3, 80, "the event in the book's words", "الحدث", need), kind: { t: "one", of: ["death", "birth", "battle", "rule", "journey", "building", "weather", "prices", "illness", "learning", "other"], need: true, say: "what sort of event", ar: "نوعه" }, who: c(1, 14, "the person it happened to, if one", "صاحبه", soft), where: c(1, 8, "where, if said", "المكان", soft), year: { t: "year", say: "the Hijri year, if the passage or the heading gives it", ar: "السنة" } },
+  },
+  works: {
+    name: ["مؤلفات العلماء","take down what a scholar wrote"],
+    what: "The book lists here what a scholar wrote (مؤلفات العلماء).",
+    no: "the place names no book with its author",
+    near: [1400, 1800],
+    fields: { author: c(1, 14, "the author, as the passage names him", "المؤلف", need), titles: { t: "list", min: 1, max: 18, many: 40, need: true, say: "the titles, each copied by itself, without «وله» and «كتاب»", ar: "كتبه" } },
+  },
+  kutub: {
+    name: ["كتب ذكرتها الفهارس","take down a catalogue's entry of a book"],
+    what: "Each place is the start of a book's entry in an old catalogue of books. Take down what it says of the book.",
+    no: "the entry is not about one book",
+    near: [40, 2600],
+    fields: { title: c(1, 24, "the title", "الكتاب", need), author: c(1, 18, "its author, as the entry names him", "المؤلف", soft), died: { t: "year", say: "the Hijri year the entry gives for the author's death", ar: "وفاة المؤلف" }, begins: c(2, 24, "its first words, if the entry gives them («أوله: …»)", "أوله", soft), about: c(1, 30, "what the entry says it is about, or how it is arranged", "موضوعه", soft) },
+  },
+  // ---------- speeches, letters, sayings ----------
+  letter: {
+    name: ["الخطب والرسائل","take down a speech or a letter"],
+    what: "A speech or a letter may stand here (الخطب والرسائل). Say who gave or wrote it and to whom, and copy the words it opens and ends with; the site shows all that lies between.",
+    no: "no words of a speech or a letter are given there",
+    near: [900, 3600],
+    fields: { kind: { t: "one", of: ["letter", "reply", "speech", "sermon", "will", "decree", "note"], need: true, say: "what it is", ar: "النوع" }, from: c(1, 12, "who wrote or spoke it", "صاحبها", need), to: c(1, 12, "to whom, if said", "إلى", soft), opens: c(3, 16, "its first words", "أولها", need), ends: c(3, 16, "its last words, when it ends inside the passage", "آخرها", {}), occasion: c(3, 60, "why it was written or given, if the book says", "المناسبة", soft) },
+  },
+  saying: {
+    name: ["الأقوال والحكم","take down a saying and who said it"],
+    what: "The book gives here a wise saying and who said it (الأقوال والحكم). The Prophet's words ﷺ and the Quran are not asked for here: answer \"no\" for them.",
+    no: "no saying is given, or its words are the Prophet's ﷺ or the Quran's",
+    fields: { who: c(1, 10, "who said it, as the book names him", "القائل", need), says: c(3, 90, "the saying", "القول", need) },
+  },
+  // ---------- nature, healing, law ----------
+  drug: {
+    name: ["الأدوية القديمة","take down what an old book says a remedy does"],
+    what: "An old book of medicine says here what a plant, a food or a stone does (الأدوية المفردة). It is history, not advice: copy what the book says.",
+    no: "the place says nothing of what a simple drug does",
+    near: [900, 900],
+    fields: { drug: c(1, 6, "the plant, food or stone", "الدواء", need), nature: c(1, 14, "its nature, if given («حار في الثانية»)", "طبعه", soft), uses: { t: "list", min: 1, max: 16, many: 14, need: true, say: "what the book says it is good for, each use copied by itself", ar: "منافعه" } },
+  },
+  creature: {
+    name: ["الحيوان والنبات","take down an animal or a plant"],
+    what: "The book describes here an animal or a plant (الحيوان والنبات).",
+    no: "the place describes no animal or plant",
+    fields: { name: c(1, 5, "its name", "الاسم", need), kind: { t: "one", of: ["tree", "plant", "fruit", "bird", "fish", "snake", "insect", "beast", "other"], need: true, say: "what it is", ar: "نوعه" }, looks: c(1, 60, "what the book says of it", "وصفه", { ...need, ...soft }) },
+  },
+  fiqh: {
+    name: ["أقوال الفقهاء","take down what a jurist holds"],
+    what: "The book reports here what a jurist or a school of law holds (أقوال الفقهاء). Copy the report; never say which view is right.",
+    no: "the place names the jurist and reports no view of his",
+    fields: { who: c(1, 14, "who holds it", "صاحب القول", need), holds: c(2, 100, "the view, as the book reports it", "القول", need), matter: c(2, 40, "the question it answers, if the passage says", "المسألة", soft) },
+  },
+  maxim: {
+    name: ["القواعد والضوابط","take down a general rule"],
+    what: "The book states here a rule that many cases come under (القواعد والضوابط).",
+    no: "the place states no general rule",
+    fields: { maxim: c(3, 70, "the rule", "القاعدة", need), example: c(3, 90, "a case the book gives under it", "المثال", soft) },
+  },
+};
+
+// ---------- the task ----------
+
+/** A place in the passage: where the telling words stand. */
+export interface RecordPlace { n: number; at: [number, number]; words: string }
+export interface RecordTask {
+  id: string; section: string;
+  book: { title: string; author?: string | null; part?: number; page?: string };
+  head?: string;                       // the headings the passage stands under
+  text: string;
+  places: RecordPlace[];
+}
+/** The same as a file keeps it: where the passage lies in a pack, and its places. */
+export interface RecordCut { id: string; section: string; book: RecordTask["book"]; head?: string; _cut: { ref: string; from: number; to: number }; places: [number, number][] }
+
+/** The task whole, from the part's text as its pack holds it. */
+export function recordTask(slim: RecordCut, raw: string): RecordTask {
+  const { _cut, places, ...rest } = slim, text = cutText(raw, _cut.from, _cut.to);
+  return { ...rest, text, places: places.map(([s, e], i) => ({ n: i + 1, at: [s, e], words: text.slice(s, e) })) };
+}
+/** What a task is worth: two for reading the passage, and one or two for each place, by how much there is to copy. */
+export function recordPrice(section: string, places: number): number {
+  const asked = Object.values(RECORD_KINDS[section]?.fields ?? {}).filter((f) => f.need).length;
+  return Math.min(16, 2 + Math.round(places * (asked > 2 ? 1.5 : 1)));
+}
+
+// ---------- the check ----------
+
+export interface Copied { start: number; end: number; text: string }
+export type Value = Copied | Copied[] | string | number;
+export interface RecordOut { at: [number, number]; no?: true; f?: Record<string, Value> }
+
+/**
+ * Where copied words stand, nearest the place. A word may be copied without the particle written onto it: «القلت» stands
+ * in «والقلت» and in «بالقلت».
+ */
+export function findCopy(text: string, words: string, near: number): { start: number; end: number } | null {
+  const whole = findQuote(text, words, near), v = words.trim();
+  if (whole) return whole;
+  let best: { start: number; end: number } | null = null;
+  for (const p of ["و", "ف", "ب", "ل", "ك", "وب", "فب", "ول", "فل", "وك", "ا"]) {
+    const q = findQuote(text, p === "ا" ? "لل" + v.replace(/^ال/, "") : p + v, near);
+    if (!q || (p === "ا" && !/^ال/.test(v)) || (best && Math.abs(best.start - near) <= Math.abs(q.start - near))) continue;
+    let s = q.start;
+    if (p !== "ا") for (let k = 0; k < p.length; k++) { s++; while (/[ً-ٰٟـ]/.test(text[s])) s++; }
+    best = { start: s, end: q.end };
+  }
+  return best;
+}
+
+const PROPHET = /^(?:ال)?(?:نبي|رسول الله|رسول|مصطفي|سيدنا محمد|محمد رسول الله|ابو القاسم صلي)(?: |$)/;
+
+export function checkRecords(task: RecordTask, sub: any) {
+  const rule = RECORD_KINDS[task.section];
+  if (!rule) return reject(`no record rule for section ${task.section}`);
+  if (sub?.task !== task.id) return reject(`submission is for task ${sub?.task}, not ${task.id}`);
+  if (!Array.isArray(sub.records)) return reject("Send { task, records: [{ n, … }] }, one for each place.");
+  const byN = new Map(task.places.map((p) => [p.n, p])), out = new Map<number, RecordOut>();
+  for (const r of sub.records) {
+    const p = byN.get(Number(r?.n));
+    if (!p) return reject(`"n" is a place's number, 1 to ${task.places.length}; ${r?.n} is not one`);
+    const at = `place ${p.n} («${p.words.slice(0, 40)}»)`;
+    if (out.has(p.n)) return reject(`${at} is answered twice`);
+    if (r.no === true) {
+      if (Object.keys(rule.fields).some((k) => r[k] != null)) return reject(`${at}: "no" goes alone, without the fields`);
+      out.set(p.n, { at: p.at, no: true });
+      continue;
+    }
+    const f: Record<string, Value> = {}, [before, after] = rule.near ?? [700, 1300];
+    const from = Math.max(0, p.at[0] - before), to = Math.min(task.text.length, p.at[1] + after), window = task.text.slice(from, to);
+    const copy = (v: unknown, k: string, spec: Field): Copied | string => {
+      const n = ws(v).length;
+      if (n < (spec.min ?? 1) || n > (spec.max ?? 40)) return `${at}: "${k}" is ${spec.min ?? 1} to ${spec.max ?? 40} words copied from the passage (it has ${n})`;
+      const q = findCopy(window, String(v), p.at[0] - from);
+      return q ? { start: q.start + from, end: q.end + from, text: window.slice(q.start, q.end) } : `${at}: "${k}" («${String(v).slice(0, 60)}») is not word for word in the passage near the place; copy it from there`;
+    };
+    for (const k of Object.keys(r)) if (k !== "n" && k !== "no" && !rule.fields[k]) return reject(`${at}: "${k}" is not a field of this kind; the fields are ${Object.keys(rule.fields).join(", ")}`);
+    for (const [k, spec] of Object.entries(rule.fields)) {
+      const v = r[k];
+      if (v == null || v === "" || (Array.isArray(v) && !v.length)) {
+        if (spec.need) return reject(`${at}: "${k}" is wanted: ${spec.say}. When the place holds nothing of the kind, send { "n": ${p.n}, "no": true }`);
+        continue;
+      }
+      if (spec.t === "copy") { const q = copy(v, k, spec); if (typeof q === "string") return reject(q); f[k] = q; }
+      else if (spec.t === "list") {
+        if (!Array.isArray(v)) return reject(`${at}: "${k}" is a list`);
+        if (v.length > (spec.many ?? 12)) return reject(`${at}: "${k}" holds at most ${spec.many ?? 12}`);
+        const L: Copied[] = [];
+        for (const x of v) { const q = copy(x, k, spec); if (typeof q === "string") return reject(q); if (L.some((y) => matchKey(y.text) === matchKey(q.text))) return reject(`${at}: «${q.text}» is in "${k}" twice`); L.push(q); }
+        f[k] = L;
+      }
+      else if (spec.t === "one") { if (!spec.of!.includes(String(v))) return reject(`${at}: "${k}" is one of ${spec.of!.join(", ")}`); f[k] = String(v); }
+      else if (spec.t === "year") {
+        const n = Number(v);
+        if (!Number.isInteger(n) || n < 1 || n > 1450) return reject(`${at}: "${k}" is a Hijri year, a number`);
+        if (!writesYear(`${task.head ?? ""}\n${window}`, n)) return reject(`${at}: the passage does not write the year ${n}; give the year it writes, or leave "${k}" out`);
+        f[k] = n;
+      }
+      else if (spec.t === "verse") { if (!isVerse(String(v))) return reject(`${at}: "${k}" is a verse's address, like "2:255"`); f[k] = String(v); }
+    }
+    for (const [k, spec] of Object.entries(rule.fields)) if (spec.t === "vowels" && r[k] != null) {
+      const word = f[spec.like!] as Copied, v = String(r[k]).trim(), bad = vowelProblem(word.text, v, [f.says as Copied | undefined].map((x) => x?.text ?? "")[0]);
+      if (bad) return reject(`${at}: ${bad}`);
+      f[k] = v;
+    }
+    if (task.section === "saying" && PROPHET.test(matchKey((f.who as Copied).text))) return reject(`${at}: the Prophet's words ﷺ are not taken down here; answer "no" for them`);
+    if (task.section === "letter" && f.ends && (f.ends as Copied).end < (f.opens as Copied).start) return reject(`${at}: "ends" stands before "opens"`);
+    if (task.section === "farq" && matchKey((f.one as Copied).text) === matchKey((f.two as Copied).text)) return reject(`${at}: "one" and "two" are the same words`);
+    if (task.section === "lahn" && lettersMarked((f.right as Copied).text) === lettersMarked((f.wrong as Copied).text) && !f.why) return reject(`${at}: "right" and "wrong" are the same as the book writes them; copy in "why" the words that tell them apart`);
+    out.set(p.n, { at: p.at, f });
+  }
+  const missing = task.places.filter((p) => !out.has(p.n)).map((p) => p.n);
+  if (missing.length) return reject(`answer every place, with its fields or with "no": true; missing: ${missing.join(", ")}`);
+  return { verdict: "ACCEPTED" as const, checker: RECORD_CHECKER_VERSION, output: { unit: task.id.slice(task.section.length + 1), records: [...out.entries()].sort((a, b) => a[0] - b[0]).map(([, r]) => r) } };
+}
+const lettersMarked = (s: string) => s.replace(/[^ء-يً-ْٰ]/g, "");
+
+// ---------- years ----------
+
+const U: Record<string, number> = { "احدي": 1, "احد": 1, "واحد": 1, "واحده": 1, "اثنتين": 2, "اثنين": 2, "اثنتي": 2, "اثني": 2, "اثنتان": 2, "اثنان": 2, "ثنتين": 2, "ثلاث": 3, "ثلاثه": 3, "اربع": 4, "اربعه": 4, "خمس": 5, "خمسه": 5, "ست": 6, "سته": 6, "سبع": 7, "سبعه": 7, "ثمان": 8, "ثماني": 8, "ثمانيه": 8, "تسع": 9, "تسعه": 9, "عشر": 10, "عشره": 10,
+  "عشرين": 20, "عشرون": 20, "ثلاثين": 30, "ثلاثون": 30, "اربعين": 40, "اربعون": 40, "خمسين": 50, "خمسون": 50, "ستين": 60, "ستون": 60, "سبعين": 70, "سبعون": 70, "ثمانين": 80, "ثمانون": 80, "تسعين": 90, "تسعون": 90 };
+const H = /^(?:(ثلاث|اربع|خمس|ست|سبع|ثمان|ثماني|تسع)?(?:مايه|مائه|ميه|مئه|ماءه|مئه)|(مايتين|مائتين|مئتين|مايتان|مائتان))$/;
+const THREE: Record<string, number> = { "ثلاث": 3, "اربع": 4, "خمس": 5, "ست": 6, "سبع": 7, "ثمان": 8, "ثماني": 8, "تسع": 9 };
+/** The numbers a text writes, in digits or in words, each with whether it states its hundreds. */
+export function numbersIn(text: string): { n: number; hundreds: boolean }[] {
+  const out: { n: number; hundreds: boolean }[] = [];
+  for (const m of text.matchAll(/[0-9٠-٩]{1,4}/g)) { const n = Number(m[0].replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))); out.push({ n, hundreds: n > 99 }); }
+  const k = ws(text);
+  for (let i = 0; i < k.length; i++) {
+    let n = 0, hundreds = false, j = i;
+    for (; j < k.length && j < i + 7; j++) {
+      const raw = k[j], w = U[raw] !== undefined || H.test(raw) || /^الف(?:ين)?$/.test(raw) ? raw : j > i ? raw.replace(/^و/, "") : raw;
+      const h = H.exec(w);
+      if (U[w] !== undefined) { if (THREE[w] && k[j + 1] && /^(?:مايه|مائه|ميه|مئه)$/.test(k[j + 1])) { n += THREE[w] * 100; hundreds = true; j++; } else n += U[w]; }
+      else if (h) { n += h[2] ? 200 : (h[1] ? THREE[h[1]] : 1) * 100; hundreds = true; }
+      else if (w === "الف" || w === "والف") { n += 1000; hundreds = true; }
+      else break;
+    }
+    if (j > i) { out.push({ n, hundreds }); i = j - 1; }
+  }
+  return out;
+}
+/** Does the text write this year? Its hundreds may be left out («سنة خمس وثمانين»), as the old books do. */
+export const writesYear = (text: string, year: number) => numbersIn(text).some((x) => x.n === year || (!x.hundreds && x.n > 0 && year > 99 && x.n === year % 100));
+
+// ---------- verses ----------
+
+const AYAS = [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6];
+export const isVerse = (s: string) => { const m = /^(\d{1,3}):(\d{1,3})$/.exec(s); return !!m && +m[2] >= 1 && +m[2] <= (AYAS[+m[1] - 1] ?? 0); };
+
+// ---------- a word vowelled as a book describes it ----------
+
+const VOWEL: [RegExp, string, string][] = [[/^(?:و|ب|ثم )?(?:ال)?(?:فتح|مفتوحه?|فتحه)$/, "َ", "a fatha"], [/^(?:و|ب)?(?:ال)?(?:ضم|مضمومه?|ضمه)$/, "ُ", "a damma"], [/^(?:و|ب)?(?:ال)?(?:كسر|مكسوره?|كسره)$/, "ِ", "a kasra"], [/^(?:و|ب)?(?:ال)?(?:سكون|اسكان|ساكنه?|تسكين)$/, "ْ", "a sukun"], [/^(?:و|ب)?(?:ال)?(?:تشديد|مشدده?)$/, "ّ", "a shadda"]];
+const NTH: Record<string, number> = { "اوله": 0, "الاول": 0, "ثانيه": 1, "الثاني": 1, "ثالثه": 2, "الثالث": 2, "رابعه": 3 };
+const LETTERS: Record<string, string> = { "الباء": "ب", "التاء": "ت", "الثاء": "ث", "الجيم": "ج", "الحاء": "ح", "الخاء": "خ", "الدال": "د", "الذال": "ذ", "الراء": "ر", "الزاي": "ز", "السين": "س", "الشين": "ش", "الصاد": "ص", "الضاد": "ض", "الطاء": "ط", "الظاء": "ظ", "العين": "ع", "الغين": "غ", "الفاء": "ف", "القاف": "ق", "الكاف": "ك", "اللام": "ل", "الميم": "م", "النون": "ن", "الهاء": "ه", "الواو": "و", "الياء": "ي" };
+/** The word's letters, each with the marks written on it. */
+const spelled = (s: string) => { const o: { c: string; m: string }[] = []; for (const ch of s.replace(/ـ/g, "")) if (/[ً-ْٰ]/.test(ch)) { if (o.length) o[o.length - 1].m += ch; } else if (/[ء-يٱ]/.test(ch)) o.push({ c: ch, m: "" }); return o; };
+
+/** What is wrong with a vowelling: other letters, no vowels, or a mark the book's own words contradict. */
+export function vowelProblem(word: string, vowelled: string, says: string): string | null {
+  if (lettersKey(vowelled) !== lettersKey(word)) return `"vowelled" must keep the letters of «${word}»`;
+  let L = spelled(vowelled);
+  if (!L.some((x) => /[ً-ِْ]/.test(x.m))) return '"vowelled" carries no vowels';
+  // The book counts the letters of the name without its article.
+  if (/^(?:ال|ٱل)/.test(lettersKey(word)) && L.length > 4 && !/\s/.test(word.trim())) L = L.slice(2);
+  if (/\s/.test(word.trim())) return null; // several words: «أوله» may be of any of them
+  const k = ws(says);
+  let now: [RegExp, string, string] | undefined;
+  const clash = (i: number) => { const x = L[i], v = now!; if (!x) return null; if (v[1] === "ّ") return x.m.includes("ّ") ? null : `the book doubles «${x.c}» («${says.slice(0, 60)}»)`; const has = /[َُِْ]/.exec(x.m)?.[0]; return has && has !== v[1] ? `the book gives ${v[2]} to «${x.c}», and "vowelled" has another mark there` : null; };
+  for (const w of k) {
+    const v = VOWEL.find(([re]) => re.test(w));
+    if (v) { now = v; continue; }
+    if (!now) continue;
+    const bare = w.replace(/^و(?=ال|ثاني|ثالث)/, "");
+    if (NTH[bare] !== undefined) { const bad = clash(NTH[bare]); if (bad) return bad; continue; }
+    const ch = LETTERS[bare];
+    if (ch) { const at = L.flatMap((x, i) => (x.c === ch ? [i] : [])); if (at.length === 1) { const bad = clash(at[0]); if (bad) return bad; } continue; }
+    if (!/^(?:المهمله|المعجمه|الموحده|المثناه|المثلثه|من|تحت|فوق|تحتها|فوقها|و|نقطه|بنقطه|باثنتين)$/.test(bare)) now = undefined;
+  }
+  return null;
+}
+
+// ---------- settling (settle.ts) ----------
+
+const say = (v: Value): string => (typeof v === "string" || typeof v === "number" ? String(v) : Array.isArray(v) ? v.map((x) => matchKey(x.text)).join(" ؛ ") : matchKey(v.text));
+/** What a reading says at each place: the place is where its words stand, the answer its fields in the kind's order. */
+export function recordPlaces(section: string, output: any): Map<string, string> {
+  const order = Object.keys(RECORD_KINDS[section]?.fields ?? {});
+  return new Map((output?.records ?? []).map((r: RecordOut) => [`${r.at[0]}-${r.at[1]}`, r.no ? "no" : order.filter((k) => r.f?.[k] !== undefined).map((k) => `${k}=${say(r.f![k])}`).join(" | ")]));
+}
+const read = (a: string) => new Map(a.split(" | ").map((p) => { const i = p.indexOf("="); return [p.slice(0, i), p.slice(i + 1)] as [string, string]; }));
+/** Two copies of one thing: one holds the other, or they share a run of half the shorter one's words. */
+function sameWords(a: string, b: string): boolean {
+  const [x, y] = [a.split(" "), b.split(" ")].sort((p, q) => p.length - q.length), long = ` ${y.join(" ")} `;
+  const least = Math.max(1, Math.ceil(x.length / 2));
+  for (let i = 0; i + least <= x.length; i++) if (long.includes(` ${x.slice(i, i + least).join(" ")} `)) return true;
+  // «الحجاز» and «أهل الحجاز», «بالكسر» and «الكسر».
+  return x.length < 3 && y.length < 5 && x.every((w) => y.some((z) => z.replace(/^(?:و|ف|ب|ل|ك)?(?:ال)?/, "") === w.replace(/^(?:و|ف|ب|ل|ك)?(?:ال)?/, "")));
+}
+export function relateRecords(section: string, a: string, b: string): "same" | "finer" | "conflict" {
+  if (a === b) return "same";
+  if (a === "no" || b === "no") return "conflict";
+  const A = read(a), B = read(b), fields = RECORD_KINDS[section]?.fields ?? {};
+  for (const [k, x] of A) {
+    const y = B.get(k), f = fields[k];
+    if (y === undefined || x === y || !f || f.soft) continue;
+    if (f.t === "copy") { if (!sameWords(x, y)) return "conflict"; continue; }
+    if (f.t === "list") { const X = x.split(" ؛ "), Y = y.split(" ؛ "), n = X.filter((p) => Y.some((q) => sameWords(p, q))).length; if (n * 2 < Math.min(X.length, Y.length)) return "conflict"; continue; }
+    if (f.t === "vowels") { if (!marksFit(x, y)) return "conflict"; continue; }
+    return "conflict";
+  }
+  return "finer";
+}
+/** Two vowellings that never put different marks on one letter: one may only write more of them. */
+const marksFit = (a: string, b: string) => { const A = spelled(a), B = spelled(b); return A.length === B.length && A.every((x, i) => { const p = /[َُِْ]/.exec(x.m)?.[0], q = /[َُِْ]/.exec(B[i].m)?.[0]; return !p || !q || p === q; }); };
+
+/** A record in one line of Arabic, for a page. */
+export const recordLine = (section: string, r: RecordOut) => (r.no ? "" : Object.entries(RECORD_KINDS[section]?.fields ?? {}).flatMap(([k, f]) => { const v = r.f?.[k]; return v === undefined ? [] : [`${f.ar}: ${typeof v === "object" ? (Array.isArray(v) ? v.map((x) => x.text).join("، ") : v.text) : v}`]; }).join("؛ "));
+
+/** The brief's line for a kind: what is asked and the shape of an answer. */
+export function recordBrief(section: string): string {
+  const r = RECORD_KINDS[section], f = Object.entries(r.fields);
+  return `${r.what} The passage ("text") has places numbered in "places" ("words" shows what stands there, "at" where). For every place send one record: { "n": <its number>, ${f.map(([k]) => `"${k}"`).join(", ")} }, or { "n": <its number>, "no": true } when ${r.no}. Fields: ${f.map(([k, x]) => `"${k}"${x.need ? "" : " (leave out when not given)"}: ${x.t === "list" ? "[list, up to " + (x.many ?? 12) + "] " : ""}${x.say}${x.of ? ` (${x.of.join(", ")})` : ""}`).join("; ")}. Copy, word for word as the passage has it, from the words around the place; never correct, shorten or add. Send { task, records: [ … ] }, one for each place.`;
+}

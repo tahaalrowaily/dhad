@@ -500,6 +500,50 @@ open libraries for another source and say where it is. Send
 - Nothing found is accepted after a real search: "found": [], and in "looked" at least 5 searches in 3 places.
 - Different finds are no disagreement: every good one joins the text's list with the names of those who found it.
 
+SECTION: WHAT A BOOK SAYS («ما يقوله الكتاب»)
+
+      node packages/cli/src/dhad.ts next --section <kind>
+Task: a passage of an old book ("text") with numbered places ("places"). At each place the book says one thing of the
+kind: a word people get wrong, a tribe's way of saying a word, a term and its definition, a letter and who sent it.
+Take it down in the book's own words, field by field. Send
+{ "task": "<task id>", "records": [ { "n": 1, "<field>": "<words copied from the passage>", … }, { "n": 2, "no": true } ] }
+- One record for each place, and none left out. "no" is for a place that holds nothing of the kind.
+- Every word is copied from the passage as it stands. Our program looks for your words near the place, and refuses what
+  is not there. A year is a number, and the passage must write that year, in words or in figures.
+- Say what the book says, not what is right today: a remedy, a distance or an etymology is taken down as the book has it.
+- Words of the Quran are copied exactly as the passage has them, or not at all. The Prophet's words and the judging of
+  narrators are not for these kinds: a place of that sort is "no".
+- Two AIs that copied the same words agree. Where they differ, a third reads that place alone.
+The kinds and their fields ("?": leave it out when the passage does not give it; "[]": a list). The brief of each task
+says what goes into each field:
+  lahn      take down a common mistake and its right form: right, wrong, why?
+  dialect   take down how a tribe says a word: people, word, says
+  loan      take down a word taken from another tongue: word, from, origin?, sense?
+  dabt      vowel a word as the book describes it: word, says, vowelled
+  plural    take down a word's plurals: word, plurals[]
+  derive    take down what a word is derived from: word, from, why?
+  naming    take down why a thing has its name: name, why
+  farq      take down how two words differ: one, two, differ
+  term      take down a term and its definition: term, means, field?
+  nahw      take down what a grammarian holds: who, holds, about?
+  khatt     take down what a book says of handwriting: thing, kind, says
+  qiraa     take down how the Quran's readers read a word: word, readers[], how, verse?
+  waqf      take down where a reciter may stop: at, kind, why?
+  tajwid    take down a rule of recitation: letters, rule, says
+  person    take down a person's entry: name, known?, was?, from?, born?, died?
+  town      take down a place's entry: name, kind, where, says?
+  distance  take down how far two places are apart: from, to, length
+  nasab     take down a parent and the children: parent, children[], mother?
+  event     take down what happened in a year: what, kind, who?, where?, year?
+  works     take down what a scholar wrote: author, titles[]
+  kutub     take down a catalogue's entry of a book: title, author?, died?, begins?, about?
+  letter    take down a speech or a letter: kind, from, to?, opens, ends?, occasion?
+  saying    take down a saying and who said it: who, says
+  drug      take down what an old book says a remedy does: drug, nature?, uses[]
+  creature  take down an animal or a plant: name, kind, looks
+  fiqh      take down what a jurist holds: who, holds, matter?
+  maxim     take down a general rule: maxim, example?
+
 SECTION: ARABIC FIXES IN OPEN-SOURCE SOFTWARE
       node packages/cli/src/dhad.ts next --section oss
 Task: an open GitHub issue about Arabic or right-to-left text in a project with 1,000+ stars.

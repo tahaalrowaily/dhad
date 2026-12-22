@@ -8,6 +8,7 @@
 //   a work's items         { book, units: [ … ] }, or { book, parts: [<ref>, …] } where there are more than PART of them
 //   Where two copies differ (variants.ts) a line ends with what the others have, and the work's items name the copies ("prints").
 //   works                  { <work>: [<kind>, …] }                                which kinds a work has
+//   data/made/held.json    { works: { <work>: { <kind>: <how many> } } }          books taken off the site: their items stay in the files, unseen
 //
 // An item is a line [<ref of the part's text>, from, to, [start, end, …], part, page, heading] for the record kinds (core
 // records.ts), or a payload of its own. Its id is <kind>/<work>/<its number from 00001>, so a work's items, once
@@ -17,18 +18,23 @@ import { variantPrice } from "../../../packages/core/src/variants.ts";
 import type { PageRow } from "./pages.ts";
 import { Shared } from "./shared.ts";
 import INDEX_JSON from "../../../data/made/index.json" with { type: "json" };
+import HELD_JSON from "../../../data/made/held.json" with { type: "json" };
 
 export const PART = 100;
 export interface MadeIndex { works: string | null; kinds: Record<string, { n: number; ref: string }> }
 type Get = (ref: string) => Promise<any>;
 type Catalogue = [work: string, n: number, ref: string][];
 type Unit = [ref: string, from: number, to: number, places: number[], part: number | null, page: string | null, head?: string | null, v?: any[]] | Record<string, any>;
-interface MadeEnv { DB: any; MADE_INDEX?: MadeIndex }
+type Held = Record<string, Record<string, number>>;
+interface MadeEnv { DB: any; MADE_INDEX?: MadeIndex; MADE_HELD?: Held }
 
 const indexOf = (env: MadeEnv): MadeIndex => env.MADE_INDEX ?? (INDEX_JSON as unknown as MadeIndex);
 /** Is this a kind whose tasks are made from files? */
 export const isMade = (env: MadeEnv, section: string) => Object.hasOwn(indexOf(env).kinds, section);
-export const madeKinds = (env: MadeEnv) => Object.entries(indexOf(env).kinds).map(([k, v]) => ({ kind: k, n: v.n }));
+const heldOf = (env: MadeEnv): Held => env.MADE_HELD ?? (HELD_JSON.works as Held);
+/** How many items a kind has to give: all of them, less those of the books taken off the site. */
+const many = (env: MadeEnv, kind: string) => Object.values(heldOf(env)).reduce((n, w) => n - (w[kind] ?? 0), indexOf(env).kinds[kind].n);
+export const madeKinds = (env: MadeEnv) => Object.keys(indexOf(env).kinds).map((k) => ({ kind: k, n: many(env, k) }));
 
 const values = new Shared<any>({ size: 12 });
 const past = (p: string) => p + "\u{10FFFF}";
@@ -46,7 +52,7 @@ export const readWith = (f: (env: any) => Get) => { reader = f; };
 
 export function madeTasks(env: MadeEnv, get: Get = reader(env)) {
   const value = (ref: string) => values.get(ref, () => get(ref));
-  const catalogue = async (kind: string): Promise<Catalogue> => (isMade(env, kind) ? value(indexOf(env).kinds[kind].ref) : []);
+  const catalogue = async (kind: string): Promise<Catalogue> => (isMade(env, kind) ? (await value(indexOf(env).kinds[kind].ref)).filter((w: Catalogue[number]) => !Object.hasOwn(heldOf(env), w[0])) : []);
   const rowOf = (id: string) => env.DB.prepare("SELECT id, section, payload, price, status, created_at, rnd FROM tasks WHERE id = ?").bind(id).first();
   const taken = async (at: string) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks WHERE id >= ? AND id < ?").bind(at, past(at)).first()).n as number;
 
@@ -128,7 +134,7 @@ export function madeTasks(env: MadeEnv, get: Get = reader(env)) {
 
   /** The totals with the made kinds' items that have no row: each is open. */
   function counted<T extends { section: string; status: string; n: number }>(counts: T[]): T[] {
-    for (const [kind, { n }] of Object.entries(indexOf(env).kinds)) {
+    for (const { kind, n } of madeKinds(env)) {
       const free = Math.max(0, n - counts.filter((c) => c.section === kind).reduce((s, c) => s + c.n, 0)), open = counts.find((c) => c.section === kind && c.status === "open");
       if (open) open.n += free; else if (free) counts.push({ section: kind, status: "open", n: free } as T);
     }

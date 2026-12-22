@@ -1,0 +1,12 @@
+{
+ "about": "Books taken off the site whose tasks lie in the pack files (apps/api/src/made.ts): their items are not given out, listed or counted. A line taken out of here brings them back.",
+ "works": {
+  "0353AbuCabbasHasani.Masabih.Shamela0117366BK2": {
+   "awail": 1,
+   "distance": 2,
+   "laqab": 2,
+   "letter": 2,
+   "recited": 2
+  }
+ }
+}

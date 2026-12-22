@@ -4,11 +4,14 @@ import { url as to } from "./kit.js";
 import { taskName } from "./tasks.js";
 
 const PLAIN = { index: "/", partners: "/sources", data: "/use#data", programs: "/use/vowels", quality: "/trust", slips: "/trust/mistakes", review: "/give", reviewers: "/give", indexes: "/library", thanks: "/people#thanks" };
+/** Books that were on the site twice, taken off it on 2026-12-22: each address goes to the copy that stayed. */
+const TWICE = { "/scans/bsb00118385": "/scans/MS-BSB-CodArab1328", ...Object.fromEntries([3193, 3194, 3195, 3196, 3197, 3198].map((n) => [`/translations/pg-${n}`, "/translations/pg-3199"])) };
 const num = (s) => (/^\d{1,9}$/.test(s ?? "") ? Number(s) : 0);
 
 export async function old(url, env) {
   let m = /^\/(?:sources|partners)\/([\w.-]+\.(?:png|svg|webp|jpg))$/.exec(url.pathname); if (m) return "/a/logos/" + m[1];
   if (url.pathname === "/favicon.ico") return "/a/icon-180.png";
+  m = /^(\/(?:scans|translations)\/[\w-]+)(?:\/\d+)?$/.exec(url.pathname); if (m && Object.hasOwn(TWICE, m[1])) return TWICE[m[1]];
   const html = url.pathname.endsWith(".html"), name = url.pathname.slice(1).replace(/\.html$/, ""), g = (k) => (url.searchParams.get(k) ?? "").trim(), works = () => loadWorks(env), work = async (id) => { const C = await works(); return C.byId.get(id) ?? C.byId.get("citation/" + id); };
   if (!/^[a-z]{4,12}$/.test(name)) return "";
   if (Object.hasOwn(PLAIN, name)) return PLAIN[name];

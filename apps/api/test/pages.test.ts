@@ -70,3 +70,16 @@ test("a book whose pages still have rows counts each page once; dropping the unt
   assert.deepEqual(db.prepare("SELECT id FROM tasks WHERE id LIKE 'scan/AAlexandrina-2/%'").all().map((r: any) => r.id), ["scan/AAlexandrina-2/n0001"]);
   assert.equal(await openPages(), 3);
 });
+
+test("a book taken off the site: no page, no count, no place in the list; one line brings it back", async () => {
+  const third = { id: "AAlexandrina-3", title: "ثالث", author: "", year: "1880", pages: 4 }, before = await openPages(), list = async () => { clock += 61e3; return JSON.stringify(await anna("/api/scans")); };
+  addBook(third, 0.7); assert.equal(await openPages(), before + 4); assert.ok((await list()).includes("ثالث"));
+  db.exec("UPDATE scan_items SET id = 'held:' || id, rnd = NULL WHERE id = 'AAlexandrina-3'");
+  assert.equal(await openPages(), before); assert.ok(!(await list()).includes("ثالث"));
+  for (const id of ["AAlexandrina-3", "held:AAlexandrina-3"]) { assert.equal((await anna("/api/scans?item=" + encodeURIComponent(id))).status, 404); assert.equal((await anna("/api/tasks/scan/" + encodeURIComponent(id) + "/n0001")).status, 404); }
+  const { randomPage } = await import("../src/pages.ts");
+  for (let i = 0; i < 20; i++) assert.ok(!/AAlexandrina-3/.test((await randomPage(env))?.id ?? ""));
+  assert.equal(await randomPage(env, "scan/AAlexandrina-3/"), null);
+  db.exec("UPDATE scan_items SET id = substr(id, 6), rnd = 0.7 WHERE id = 'held:AAlexandrina-3'");
+  assert.equal(await openPages(), before + 4);
+});

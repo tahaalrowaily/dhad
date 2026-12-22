@@ -96,7 +96,7 @@ if (import.meta.main) {
   const state = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { at: "", list: [] }, since = arg("--since", lookFrom(state.at));
   const read = (f: string) => JSON.parse(readFileSync(f, "utf8")), items = read("data/scans/items.json").items, ids = (o: any): string[] => (Array.isArray(o) ? o.map((x) => (typeof x === "string" ? x : x.ia ?? x.id)) : Object.keys(o ?? {}));
   // On the site: for good. Looked at and left out: not asked about again.
-  const site = new Set<string>([...ids(items), ...ids(items).map((i) => i.replace(/~\d+$/, "")), ...ids(read("data/manuscripts/list.json").items)]), known = new Set([...site, ...ids(read("data/scans/held-out.json").items), ...ids(read("data/scans/left-out.json").items)]);
+  const site = new Set<string>([...ids(items), ...ids(items).map((i) => i.replace(/~\d+$/, "")), ...ids(read("data/manuscripts/list.json").items)]), known = new Set([...site, ...ids(read("data/scans/held-out.json").books), ...ids(read("data/scans/left-out.json").books)]);
   const failed: string[] = [], left: Record<string, Record<string, number>> = {}, found: New[] = [];
   for (const [name, ask] of [["archive.org", () => archive(since, known)], ["Project Gutenberg", () => gutenberg(since)], ["ويكي مصدر", () => wikisource(since)]] as [string, () => Promise<{ out: New[]; left: Record<string, number> }>][]) {
     try { const r = await ask(); found.push(...r.out); left[name] = r.left; console.log(name, r.out.length, "new", JSON.stringify(r.left)); } catch (e) { failed.push(`${name} (${(e as Error).message})`); console.log(name, "not reached:", (e as Error).message); }

@@ -50,3 +50,9 @@ test("the map of the site and the page for assistants name the doors, the branch
   for (const d of DOORS) for (const [t, a] of d.B) if (a.startsWith("/topics/")) assert.ok(llms.includes(t) && llms.includes(a), t); assert.doesNotMatch(llms, /undefined/);
 });
 test("an address that leads nowhere says so", async () => { for (const p of ["/nothing", "/topics/none", "/quran/115", "/poetry/none"]) { const r = await ask(p); assert.equal(r.s, 404, p); assert.match(r.h, /لا توجد صفحة/); } });
+
+test("a book that was on the site twice leads to the copy that stayed", async () => {
+  const { old } = await import("../../apps/site/src/old.js"), to = (p: string) => old(new URL("https://x" + p), {});
+  assert.equal(await to("/translations/pg-3193"), "/translations/pg-3199"); assert.equal(await to("/translations/pg-3198/4"), "/translations/pg-3199"); assert.equal(await to("/scans/bsb00118385/12"), "/scans/MS-BSB-CodArab1328");
+  assert.equal(await to("/translations/pg-3199"), ""); assert.equal(await to("/scans/bsb10249668"), "");
+});

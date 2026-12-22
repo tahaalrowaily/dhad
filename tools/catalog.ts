@@ -203,7 +203,9 @@ export function hadithParts(root = "."): Record<string, { c: string; n: (number 
 
 if (import.meta.main) {
   // --scans: only the prints changed, and the texts' task files are not in this checkout.
-  const works = process.argv.includes("--scans") ? withScans(read("apps/site/public/data/catalog.json").works) : catalog();
+  // A typed book taken off the site by the owner's decision (data/citation/titles-ar.json) leaves the list, whatever its task files say.
+  const hand = read("data/citation/titles-ar.json").books, gone = (w: any) => /owner's decision/.test(hand[String(w.id).split("/").pop()!.split(".").slice(0, 2).join(".")]?.out ?? "");
+  const works = (process.argv.includes("--scans") ? withScans(read("apps/site/public/data/catalog.json").works) : catalog()).filter((w: any) => !gone(w));
   writeFileSync("apps/site/public/data/catalog.json", JSON.stringify({ works }) + "\n");
   // The library's front and the names of its halls and shelves: small, so the page opens before the catalog (3 MB) is read.
   writeFileSync("apps/site/public/data/halls.json", JSON.stringify(halls(works)) + "\n");

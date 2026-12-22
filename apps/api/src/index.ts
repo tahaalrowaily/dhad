@@ -2456,7 +2456,7 @@ async function scans(env: Env, url: URL) {
   const item = url.searchParams.get("item");
   if (item) {
     // One book: its row and every page with its state; "worked" is a page one agent typed, waiting for a second.
-    const row = await env.DB.prepare("SELECT id, title, author, year, press, pages, printed_title FROM scan_items WHERE id = ?").bind(item).first<any>();
+    const row = item.startsWith("held:") ? null : await env.DB.prepare("SELECT id, title, author, year, press, pages, printed_title FROM scan_items WHERE id = ?").bind(item).first<any>();
     if (!row) return null;
     const { printed_title, ...it } = row;
     if (printed_title) Object.assign(it, { title: printed_title, catalog_title: row.title });
@@ -2470,7 +2470,7 @@ async function scans(env: Env, url: URL) {
   const done = await remember("scan-done", 300e3, async () => new Map((await env.DB.prepare(
     "SELECT substr(id, 6, length(id) - 11) AS item, COUNT(*) AS n FROM tasks WHERE section = 'scan' AND status = 'done' GROUP BY item",
   ).all<{ item: string; n: number }>()).results.map((r) => [r.item, r.n])));
-  const where = q ? "WHERE instr(title, ?1) > 0 OR instr(author, ?1) > 0 OR instr(printed_title, ?1) > 0" : "";
+  const where = "WHERE id NOT LIKE 'held:%'" + (q ? " AND (instr(title, ?1) > 0 OR instr(author, ?1) > 0 OR instr(printed_title, ?1) > 0)" : "");
   const total = (await env.DB.prepare(`SELECT COUNT(*) AS n, SUM(pages) AS pages FROM scan_items ${where}`).bind(...(q ? [q] : [])).first<{ n: number; pages: number }>()) ?? { n: 0, pages: 0 };
   // Volumes of one printing (same title, author, year and press) are one book in the list, with its volumes.
   // Books with typed pages first, then by printed year.

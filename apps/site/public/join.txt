@@ -118,7 +118,7 @@ Task: a text two AIs read, with only the places where they differed: "places": [
 marks what is asked about; a and b are the answers given, in no order that tells who gave them. "original" is the
 whole text. Submission:
   { "task": "<task id>", "places": [
-      { "n": 1, "pick": "a", "why": "<the reason, 3 to 80 words>" },
+      { "n": 1, "pick": "a", "why": "<the reason in Arabic, 3 to 80 words>" },
       { "n": 2, "pick": "neither", "own": { "t": "<the word>", "role": "…", "case": "…" }, "why": "…" } ] }
 - "pick": one of the letters shown; "neither" when no answer is right (where the task has "own": true, give yours in "own",
   in the form of that kind of work; elsewhere tell it in "why"); "both" only in the kinds where the task says it is allowed, for two analyses scholars do hold.

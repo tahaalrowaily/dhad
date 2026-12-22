@@ -24,7 +24,7 @@ export interface Contribution { owner: string; section: string; result: any; out
  * a different vowel (مُنْصِبُ, مُنْصِبِ) still differs.
  */
 export function sameReading(s: unknown): string {
-  return String(s ?? "").normalize("NFC").replace(/ٱ/g, "ا").replace(/[ٰۥۦْۡـ]/g, "").replace(/\s+/g, " ").trim();
+  return String(s ?? "").normalize("NFC").replace(/ٱ/g, "ا").replace(/ى(?=[َُِّ])/g, "ي").replace(/[ٰۥۦْۡـ]/g, "").replace(/\s+/g, " ").trim();
 }
 
 /**
@@ -42,7 +42,8 @@ export function irabKey(p: any): string {
  * Two marks of one label that cover the same words are one mark, even where one agent took a word more («بأبي المغيث»,
  * «أبي المغيث»; «شمس هوت», «شمس هوت من فلك»): one holds the other, or they share half of all their letters. Each later
  * mark takes the place of the first it equals, so it counts with it. So does a chain begun at «وحماد» by one and at
- * «حماد» by the other, or a word earlier, and each man in it.
+ * «حماد» by the other, or a word earlier, and each man in it. One figure of one kind on some of the same words
+ * («فما برح الوراد», «الوراد من كل منزع») is one figure, wherever each reader ended it.
  */
 const cover = (a: number[], b: number[]) => { const n = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); return n > 0 && (n === Math.min(a[1] - a[0], b[1] - b[0]) || n / (Math.max(a[1], b[1]) - Math.min(a[0], b[0])) >= 0.5); };
 /** A name as it may stand in a text: «وخالد»، «لخالد»، «للبيهقي», «أبي بكر» are خالد, البيهقي, أبو بكر. */
@@ -57,7 +58,7 @@ export function sameMarks<T extends { output?: any; section?: string }>(items: T
       if (!Number.isInteger(m.start) || (it.section !== "isnad" && (m.who || m.label === "chain" || m.label === "narrator"))) return m;
       const p = m.pair ? (m.pair[0] < m.start ? { ...m, start: m.pair[0], end: m.pair[1], pair: [m.start, m.end] } : m) : m;
       // A name is the same name wherever in the text each reader first marked it.
-      const f = (p.name ? seen.find((s) => !mine.has(s) && s.label === p.label && s.name && sameName(s.name, p.name)) : undefined) ?? seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));
+      const f = (p.name ? seen.find((s) => !mine.has(s) && s.label === p.label && s.name && sameName(s.name, p.name)) : undefined) ?? seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && (cover([s.start, s.end], [p.start, p.end]) || (it.section === "rhetoric" && !p.pair && Math.min(s.end, p.end) - Math.max(s.start, p.start) > 2)) && (!p.pair || cover(s.pair, p.pair)));
       if (f) { mine.add(f); return { ...p, start: f.start, end: f.end, ...(f.pair ? { pair: f.pair } : {}) }; }
       // One figure under two names («المنية أنشبت»: metaphor, metonymy) is one place with two answers, which a third can choose between.
       const other = (it.section === "rhetoric" || it.section === "names") && !p.pair ? seen.find((s) => !mine.has(s) && !s.pair && s.label !== p.label && cover([s.start, s.end], [p.start, p.end]) && !m0.some((x: any) => x.label === s.label && cover([s.start, s.end], [x.start, x.end]))) : undefined;

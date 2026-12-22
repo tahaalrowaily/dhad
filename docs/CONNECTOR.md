@@ -33,4 +33,7 @@ can read nothing private. Nothing is stored: codes and tokens are sealed boxes o
    - `npx wrangler secret put OAUTH_KEY` (any long random text; changing it later signs everyone out)
 3. In a chat app: add a custom connector with the address `https://dhadproject.org/mcp/work`.
 
+4. Tell people on the site: the page «تطوّع» (`apps/site/src/pages/give.js`) says that a chat app alone is not enough. Change that
+   line once a task has been done from Claude and from ChatGPT.
+
 To turn it off again: `npx wrangler secret delete OAUTH_KEY`.

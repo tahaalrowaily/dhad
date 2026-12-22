@@ -30,7 +30,8 @@ const many = put({ book, parts: [put(Array.from({ length: 100 }, () => [part, 0,
 // A kind of forms: its items carry their own payload.
 const amiya = put({ book: { title: "العامية المصرية" }, units: [{ word: "إيه", sound: "/ʔeː/", dialect: "العامية المصرية", meaning: ["what"], price: 4 }] });
 const hand = put({ book: { title: "كتاب في الطب", library: "مجموعة ويلكم في لندن", shelfmark: "MS Arabic 1" }, units: [{ photo: 3, folio: "right", image: "https://img.test/3.jpg", price: 4 }, { photo: 3, folio: "left", image: "https://img.test/3b.jpg", price: 4 }] });
-const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) }, amiya: { n: 1, ref: put([["wiktionary-misr", 1, amiya]]) }, hand: { n: 2, ref: put([["wellcome-b1", 2, hand]]) } } };
+const modern = put({ book: { title: "الحوسبة", title_en: "computing" }, units: [1, 2].map((n) => ({ term: "load balancing " + n, about: "distributing work over several computers", page_url: "https://www.wikidata.org/wiki/Q" + n, price: 8 })) });
+const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) }, amiya: { n: 1, ref: put([["wiktionary-misr", 1, amiya]]) }, hand: { n: 2, ref: put([["wellcome-b1", 2, hand]]) }, modern: { n: 2, ref: put([["wikidata-computing", 2, modern]]) } } };
 const pack = lines.join("\n") + "\n";
 db.exec("INSERT INTO packs (id, url, bytes, sha256) VALUES (1, 'https://packs.test/made', 1, 'x')");
 const env = { MADE_INDEX, DB: { prepare: (sql: string) => prep(sql), batch: async (st: any[]) => { db.exec("BEGIN"); try { for (const s of st) await s.run(); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } } }, SITE_URL: "https://x", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
@@ -39,6 +40,7 @@ const real = globalThis.fetch;
 globalThis.fetch = (async (input: any, init?: any) => {
   const u = String(input);
   if (u === "https://packs.test/made") return new Response(pack);
+  if (u === "https://uni.example.edu/ar/networks") return new Response("<html><body><p>تستعمل الشبكات مُوازنة الأحمال لتوزيع الطلبات على الخوادم، ويسمى هذا أيضاً تقاسم العبء بين الأجهزة.</p></body></html>", { headers: { "content-type": "text/html; charset=utf-8" } });
   if (u === "https://api.github.com/user") { const t = new Headers(init?.headers).get("authorization")?.slice(7) ?? ""; return new Response(JSON.stringify({ login: t, id: t.charCodeAt(0) * 100 + t.length })); }
   return real(input, init);
 }) as typeof fetch;
@@ -60,7 +62,7 @@ test("items kept in files are open, counted and readable, with no rows", async (
   assert.equal(t.task.text, "وتقول: امتلأت بطنه، والعامة تقول امتليت. وتقول: هو الجورب، ولا تقل الشراب."); assert.deepEqual(t.task.places.map((p: any) => p.words), ["والعامة تقول", "ولا تقل"]);
   assert.equal(t.task.book.page, "1/3"); assert.equal((await anna(`/api/tasks/${encodeURIComponent(`lahn/${W}/00002`)}`)).status, 404);
   const w = await anna(`/api/work?k=lahn/${W}/*`); assert.equal(w.work[`lahn/${W}/*`].open, 1); assert.equal(w.work[`lahn/${W}/*`].next, L);
-  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["lahn", 102], ["dialect", 1], ["amiya", 1], ["hand", 2]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
+  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["lahn", 102], ["dialect", 1], ["amiya", 1], ["hand", 2], ["modern", 2]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
   assert.equal(rows(), 0);
 });
 
@@ -129,4 +131,16 @@ test("a file that cannot be read takes only its own items out", async () => {
   const gone = { ...env, MADE_INDEX: { works: "7:0:9", kinds: { lahn: { n: 3, ref: "7:0:9" } } } }, ask = async (p: string) => worker.fetch(new Request("https://api.test" + p, { headers: { authorization: "Bearer anna" } }), gone, { waitUntil() {} } as any);
   assert.equal((await ask("/api/tasks/" + encodeURIComponent("lahn/9999Ghayr.Kitab.Test/00001"))).status, 404);
   assert.ok((await ask("/api/desk/next?model=claude-opus")).status < 500); assert.equal((await ask("/api/stats")).status, 200);
+});
+
+test("a modern term: a page without the words is refused; one shared name agrees, two names go to a third", async () => {
+  const take = async (who: typeof anna, model: string, id: string) => { const t = await who(`/api/desk/next?task=${encodeURIComponent(id)}&model=${model}`); assert.equal(t.task?.id, id, t.error); return t; };
+  const M = "modern/wikidata-computing/00001", N = "modern/wikidata-computing/00002", url = "https://uni.example.edu/ar/networks";
+  const one = { arabic: ["موازنة الأحمال", "توزيع الحمل"], url, quote: "تستعمل الشبكات موازنة الأحمال لتوزيع الطلبات" }, two = { arabic: ["تقاسم العبء"], url, quote: "ويسمى هذا أيضا تقاسم العبء بين الأجهزة" };
+  const a = await take(anna, "claude-opus", M); assert.match(a.brief, /Term: load balancing 1/); assert.equal(a.price, 8);
+  const no = await send(anna, a, "claude-opus", { ...one, quote: "كلمات ليست في الصفحة عن موازنة الأحمال" }); assert.equal(no.verdict, "REJECTED"); assert.match(no.reason, /not on that page/);
+  const ok = await send(anna, a, "claude-opus", one); assert.equal(ok.verdict, "ACCEPTED", ok.reason); assert.equal(ok.points, 8);
+  const b = await take(badr, "gpt-6", M); assert.equal((await send(badr, b, "gpt-6", { ...one, arabic: ["موازنة الأحمال"] })).verdict, "ACCEPTED"); assert.equal(status(M), "done");
+  for (const [who, model, said] of [[anna, "claude-opus", one], [badr, "gpt-6", two]] as const) { const t = await take(who, model, N), v = await send(who, t, model, said); assert.equal(v.verdict, "ACCEPTED", v.reason); }
+  assert.equal(status(N), "unresolved");
 });

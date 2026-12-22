@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FORM_KINDS, checkForm, formBrief, formLine, formPoints, guideFor, relate, settle, standingOf, wanted, wayOf } from "../src/index.ts";
+import { FORM_KINDS, checkForm, formBrief, formLine, formPlaces, formPoints, proofProblem, guideFor, relate, settle, standingOf, wanted, wayOf } from "../src/index.ts";
 
 const H: any = { id: "hand/wellcome-b1/00001", section: "hand", book: { title: "كتاب في الطب" }, image: "https://x/1.jpg" };
 const page = { task: H.id, script: "نسخ", lines: 21, vowels: "some", first: "المظلم ثم نخرج عن البيت", last: "فان انفتح الانف وسلكت فيه الرطوبه", margin: "yes", colour: "yes" };
@@ -64,4 +64,29 @@ test("forms: every kind has a brief, a guide and a place among the ways", () => 
     assert.ok(!/·/.test(JSON.stringify(r)));
   }
   assert.equal(formLine("hand", { f: { script: "نسخ", lines: 21 } }), "نوع الخط: نسخ؛ عدد الأسطر: 21");
+});
+
+const M: any = { id: "modern/wikidata-computing/00001", section: "modern", book: { title: "الحوسبة" }, term: "load balancing", about: "distributing work over several computers" };
+const found = { task: M.id, arabic: ["موازنة الأحمال", "توزيع الحمل"], url: "https://uni.example.edu/ar/networks", quote: "تستعمل الشبكات موازنة الأحمال لتوزيع الطلبات على الخوادم" };
+const page1 = "الدرس الثالث. تستعمل الشبكات مُوازنة الأحمال لتوزيع الطلبات على الخوادم، فلا يتعطل واحد منها.";
+const opens = (text?: string) => async () => (text ? { ok: true, text } : { ok: false, why: "answer 404" });
+
+test("forms: a modern term is one that a page people wrote uses, and the program reads the page itself", async () => {
+  const v: any = checkForm(M, found); assert.equal(v.verdict, "ACCEPTED", v.reason);
+  assert.equal(await proofProblem("modern", v.output, opens(page1)), null);
+  assert.match((await proofProblem("modern", v.output, opens("صفحة عن الطبخ وأدواته")))!, /not on that page/);
+  assert.match((await proofProblem("modern", v.output, opens()))!, /could not be read: answer 404/);
+  const at = async (sub: any) => { const x: any = checkForm(M, { ...found, ...sub }); assert.equal(x.verdict, "ACCEPTED", x.reason); return proofProblem("modern", x.output, opens(page1)); };
+  assert.match((await at({ url: "https://ar.wikipedia.org/wiki/x" }))!, /proves no use/); assert.match((await at({ url: "https://translate.google.com/x" }))!, /proves no use/);
+  assert.match((await at({ arabic: ["ميزان الحواسيب"] }))!, /does not hold the term/);
+  assert.equal(await at({ arabic: ["الموازنة"], quote: "الشبكات موازنة الأحمال لتوزيع الطلبات" }), null, "with the article or without it");
+  assert.equal(await proofProblem("modern", (checkForm(M, { task: M.id, unfound: true }) as any).output, opens()), null);
+  assert.match(no(checkForm(M, { ...found, url: "http://localhost/x" })), /https address/); assert.match(no(checkForm(M, { ...found, arabic: ["load balancing"] })), /Arabic letters/); assert.match(no(checkForm(M, { ...found, quote: "موازنة الأحمال" })), /4 to 40 words/);
+});
+
+test("forms: two readers agree on a term when they share one name, whatever pages they bring", () => {
+  const p = (o: any) => formPlaces("modern", (checkForm(M, { ...found, ...o }) as any).output);
+  assert.deepEqual([...p({}).keys()], ["none", "arabic"]);
+  assert.equal(relate("modern", p({}).get("arabic")!, p({ arabic: ["توزيع الحمل"], url: "https://b.example.org/", quote: "ويسمى توزيع الحمل بين الخوادم" }).get("arabic")!), "finer");
+  assert.equal(relate("modern", "موازنة الأحمال", "تقاسم العبء"), "conflict"); assert.equal(wanted("modern", M.id), 2);
 });

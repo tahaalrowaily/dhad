@@ -21,7 +21,7 @@ import { formatRef } from "../packages/core/src/texts.ts";
 import type { Candidate } from "../packages/core/src/translate.ts";
 import type { BookIndex } from "../apps/api/src/shelf.ts";
 
-export interface Listed { n: number; subject: string; title: string; author: string; lang: string; year?: number; people?: string[]; goal?: boolean; /** Text before this line is front matter. */ from?: string; /** Text from this line on is back matter. */ to?: string; /** Its title and author in Arabic. */ ar?: [string, string] }
+export interface Listed { /** a children's story: nothing before it or after it to trim */ short?: true; n: number; subject: string; title: string; author: string; lang: string; year?: number; people?: string[]; goal?: boolean; /** Text before this line is front matter. */ from?: string; /** Text from this line on is back matter. */ to?: string; /** Its title and author in Arabic. */ ar?: [string, string] }
 export interface Para { t: string; k: "p" | "h" | "v"; top?: boolean }
 /** A picture of the book: its file, its size, and the paragraph of the passage it follows (0: before the first). */
 export interface Pic { at: number; f: string; w: number; h: number }
@@ -228,7 +228,7 @@ export function makeBook(b: Listed, raw: string) {
   let text = bookText(raw);
   if (b.from) { const i = text.indexOf("\n" + b.from); if (i < 0) throw new Error(`${b.n}: no line «${b.from}»`); text = "\n\n\n\n" + text.slice(i + 1); }
   if (b.to) { const i = text.indexOf("\n" + b.to); if (i < 0) throw new Error(`${b.n}: no line «${b.to}»`); text = text.slice(0, i + 1); }
-  const whole = paragraphs(text), paras = b.from || b.to ? whole : trim(whole), { passages, chapters } = cut(paras, b.title);
+  const whole = paragraphs(text), paras = b.from || b.to || b.short ? whole : trim(whole), { passages, chapters } = cut(paras, b.title);
   return { paras, passages, chapters: chapters.length > 1 ? chapters : [{ title: b.title, from: 1 }], names: names(paras, b.lang), words: passages.reduce((a, p) => a + p.words, 0) };
 }
 

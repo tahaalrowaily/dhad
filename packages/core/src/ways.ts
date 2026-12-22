@@ -21,7 +21,7 @@ const KINDS: Record<Way, string> = {
   rule: "meter verse",
   judge: "irab lemma morph names isnad said purpose rhetoric structure gloss dictionary evidence bio rijal author record place wd sense across nuzul books nihaya sharh occasion takhrij difev amiya",
   write: "translate compare mend terms better choose gist proverb",
-  find: "citation saj wit quotedby lost first pacross source",
+  find: "citation saj wit quotedby lost first pacross source modern",
 };
 const WAY = new Map(Object.entries(KINDS).flatMap(([w, k]) => k.split(" ").map((x) => [x, w as Way] as const)));
 export const wayOf = (section: string): Way => WAY.get(section) ?? "judge";

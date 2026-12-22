@@ -26,7 +26,7 @@ import { shelfTask, checkShelf, shelfNext, mayCompare, mayChoose, chooseAfter, s
 import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal } from "./pages.ts";
 import { isMade, madeInsert, madeKinds, madeTasks, readWith } from "./made.ts";
 import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../packages/core/src/records.ts";
-import { FORM_KINDS, checkForm, formBrief, formPoints } from "../../../packages/core/src/forms.ts";
+import { FORM_KINDS, checkForm, formBrief, formPoints, proofProblem } from "../../../packages/core/src/forms.ts";
 import { filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
 import { openPage } from "./open-page.ts";
 import { ownerRank, shareLine, monthlyRewards, rerankAll, rerankRecent, thanksFor, honoursOf, activeAdoption, adopterOf, adopt, releaseAdoption, certificate, ROLE } from "./ladder.ts";
@@ -603,7 +603,7 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
   }
   if (FORM_KINDS[task.section]) {
     lines[2] = formBrief(task.section);
-    lines.push(task.section === "amiya" ? `Word: ${task.word}${task.sound ? ` (${task.sound})` : ""}, ${task.dialect}. Meaning: ${(task.meaning ?? []).join("; ")}.` : `Manuscript: ${task.book?.title}, ${task.book?.library}, ${task.book?.shelfmark}. ${task.image ? `Image: ${task.image}` : `Images: ${(task.images ?? []).join(" ")}`}`);
+    lines.push(task.section === "amiya" ? `Word: ${task.word}${task.sound ? ` (${task.sound})` : ""}, ${task.dialect}. Meaning: ${(task.meaning ?? []).join("; ")}.` : task.section === "modern" ? `Term: ${task.term}${task.others ? ` (${Object.entries(task.others).map(([l, x]) => `${l}: ${x}`).join("; ")})` : ""}. About: ${task.about}. ${task.page_url}` : `Manuscript: ${task.book?.title}, ${task.book?.library}, ${task.book?.shelfmark}. ${task.image ? `Image: ${task.image}` : `Images: ${(task.images ?? []).join(" ")}`}`);
   }
   if (RECORD_KINDS[task.section]) {
     lines[2] = recordBrief(task.section);
@@ -1097,6 +1097,8 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
     }
     if (FORM_KINDS[task.section]) {
       const roots = task.section === "amiya" ? await knownRoots(env) : null, v = checkForm(task, result, (r: string) => !roots || roots.has(morphFold(r)));
+      const bad = v.verdict === "ACCEPTED" ? await proofProblem(task.section, v.output, openPage) : null;
+      if (bad) return { verdict: "REJECTED" as const, reason: bad, checker: v.checker, points: 0 };
       return { ...v, points: v.verdict === "ACCEPTED" ? formPoints(v.output, price) : 0 };
     }
     if (RECORD_KINDS[task.section]) {

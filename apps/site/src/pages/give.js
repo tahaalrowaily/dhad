@@ -1,6 +1,7 @@
 // Volunteering your AI: choose what it helps with, copy one sentence, and what happens after.
 import { HOST, N, count, esc, more, num, url } from "../kit.js";
-import { JOBS, TOP_JOBS, WK, askBox, giveSheet, onPhone } from "../parts.js";
+import { JOBS, WK, askBox, giveSheet, onPhone } from "../parts.js";
+const TOP_JOBS = ["scan", "meter", "irab", "isnad", "translate", "gloss"];
 import { often, waiting } from "../data.js";
 import { href, sizeOf } from "../works.js";
 import { partOf } from "./scan.js";

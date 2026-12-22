@@ -51,7 +51,7 @@ export const sign = (k) => SIGNS[k] ?? SIGNS[OF[k]] ?? "";
  * no more. Two who differ stand apart, in two colours. n: how many agree; split: they differ.
  */
 export const WORD_OF = ["ينتظر متطوّعاً", "قرأه ذكاء واحد", "اتفق عليه ذكاءان", "اتفق عليه ثلاثة أو أكثر"];
-export const trustDots = (n, split = false, label = split ? "اختلف الذكاءان" : WORD_OF[Math.min(3, n)]) => `<svg class="td${split ? " df" : ""}" viewBox="0 0 30 26" role="img" aria-label="${label}">${[[23, 18.5], [7, 18.5], [15, 8]].map(([x, y], i) => D(x, y, 6, split ? (i === 2 ? "o" : "x" + i) : i < n ? "f" : "o")).join("")}</svg>`;
+export const trustDots = (n, split = false, label = split ? "اختلف الذكاءان" : WORD_OF[Math.min(3, n)]) => `<span class="td${split ? " df" : ""}" role="img" aria-label="${label}" title="${label}">${n ? '<i class="dt"></i>'.repeat(Math.min(3, n)) : '<i class="dt o"></i>'}</span>`;
 
 /** The reader: a letter's dot with eyes. «a» and «b» are the first and the second AI, «m» the one who looks on. */
 const NOT = [

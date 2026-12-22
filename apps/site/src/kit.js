@@ -1,4 +1,6 @@
 // Small helpers every page uses: text, numbers, counted nouns, marks, addresses.
+import { LETTERS } from "./letters.js";
+
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const num = (s) => String(s).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 export const N = (n) => num(String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, "٬"));
@@ -9,7 +11,7 @@ export const bare = (s) => String(s ?? "").replace(MARKS, "").replace(/[أإآٱ
 export const bareWord = (w) => String(w).replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g, "").replace(/ٱ/g, "ا");
 export const plainLine = (s) => String(s ?? "").replace(/[\u064b-\u0652\u0670\u0640]/g, "");
 /** [one, two, few, many]: «قصيدتان»، «٣ قصائد»، «١٢ قصيدة»، «١٠٠ قصيدة». */
-export const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : one.replace(/ واحدة?$/, "")));
+export const count = (n, one, two, few, many, hund = one.replace(/ واحدة?$/, "")) => (n === 1 ? one : n === 2 ? two : N(n) + " " + (n % 100 >= 3 && n % 100 <= 10 ? few : n % 100 > 10 ? many : hund));
 export const cutAt = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, "") + "…" : s);
 export const HOST = "https://dhadproject.org";
 export const GH = "https://github.com/tahaalrowaily/dhad";
@@ -27,16 +29,24 @@ export const link = (href, t) => `<a class="lk" href="${esc(href)}"${/^https?:/.
 
 /** Hand-drawn marks, one stroke weight. */
 export const I = {
-  find: '<svg viewBox="0 0 24 24"><circle cx="13.5" cy="10.5" r="6.5"/><path d="M8.8 15.2 4 20"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  copy: '<svg viewBox="0 0 24 24"><path d="M9 8h10v12H9zM5 16V4h10"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  find: '<svg viewBox="0 0 24 24"><circle cx="13" cy="11" r="6.5"/><path d="m8 16-5 5"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/></svg>', home: '<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/></svg>', doors: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>', play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', go: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', back: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
   shelf: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V6h4v14M10 20V9h4v11M15 20 13.8 8l3.9-.6L19 20"/></svg>', plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   again: '<svg viewBox="0 0 24 24" class="i-go"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4"/></svg>', pause: '<svg viewBox="0 0 24 24" class="i-ps"><path d="M9 6v12M15 6v12"/></svg>',
   minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>', ok: '<svg viewBox="0 0 24 24"><path d="m5 13 4.5 4.5L19 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>',
 };
-export const dot = (s) => `<i class="dot s${s}" aria-hidden="true"></i>`;
+/** One letter of the doors, or the ض whose dot is the project's mark. */
+export const letter = (k, c = "") => `<svg${c ? ` class="${c}"` : ""} viewBox="0 0 ${LETTERS[k].w} 1000" aria-hidden="true">${LETTERS[k].d.map((d, i) => `<path${i ? ' class="d"' : ""} d="${d}"/>`).join("")}</svg>`;
+/** One dot for each AI that read the same: none yet is a hollow one. Its words always stand beside it. */
+export const dot = (n = 1) => (n ? `<span class="dts" aria-hidden="true">${'<i class="dt"></i>'.repeat(Math.min(3, n))}</span>` : '<i class="dt o" aria-hidden="true"></i>');
+export const TRUST = ["ينتظر أول قراءة", "قرأه ذكاء واحد", "اتفق عليه ذكاءان", "حسمه ذكاء ثالث"];
+export const trust = (n, t) => `<span class="tr">${dot(n)}${t ?? TRUST[Math.min(3, n)]}</span>`;
+/** One spine for each source: solid when it counts, hollow when it waits or names no edition. */
+export const spine = (n = 1, open = 0) => `<span class="sps" aria-hidden="true">${Array.from({ length: Math.min(6, n) + open }, (_, i) => `<i class="sp1${i >= Math.min(6, n) ? " o" : ""}" style="--h:${[1, 0.82, 0.93, 0.76][i % 4]}"></i>`).join("")}</span>`;
+export const stands = (n, t) => `<span class="tr">${spine(Math.max(1, n))}${t}</span>`;
 /** 0 waits, 1 read by one AI, 2 open to everyone. */
 export const ST = ["ينتظر متطوّعاً", "كُتب، وينتظر التحقق", "جاهز للقراءة"];
-export const badge = (s, t = ST[s]) => `<span class="bdg s${s}">${dot(s)}${t}</span>`;
+export const badge = (s, t = ST[s]) => `<span class="tr bdg s${s}">${s === 2 && t === ST[2] ? spine(1) : dot(s)}${t}</span>`;
 
 /** Names and their meanings, two columns. */
 export const pairs = (L) => `<dl class="wd">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
@@ -135,5 +145,5 @@ export const foldOpen = (id, t, body, sub = "", open = false) => (body ? `<detai
 /** A chain of men as one line of circles, from the book's author to the last; above each the year he died, under it his name. */
 export const chainLine = (N) => (N.length < 2 ? "" : `<ol class="cl" style="--n:${N.length}">${N.map((m, i) => `<li${m.pb ? ' class="cl-p"' : ""}>${m.href ? `<a href="${esc(m.href)}">` : "<span>"}<small>${m.year ? num(m.year) : ""}</small><i>${m.pb ? "" : num(i + 1)}</i><b>${esc(m.name)}</b>${m.href ? "</a>" : "</span>"}</li>`).join("")}</ol>`);
 /** The beats of the feet of Arabic verse: a dot a moving letter alone, a bar a moving letter with a still one. */
-const BEATS = { "فعولن": "sll", "فعولُ": "sls", "فعو": "sl", "مفاعيلن": "slll", "مفاعلن": "slsl", "مفاعيلُ": "slls", "فاعلن": "lsl", "فعِلن": "ssl", "فعلن": "ssl", "فاعلاتن": "lsll", "فعلاتن": "ssll", "فاعلاتُ": "lsls", "فالاتن": "lll", "مستفعلن": "llsl", "متفعلن": "slsl", "مستعلن": "lssl", "مفاعلتن": "slssl", "متفاعلن": "sslsl", "مفعولات": "llls", "مفعولن": "lll", "فعْلن": "ll", "فاعلْ": "ls", "فعولْ": "sll" };
-export const foot = (f, odd) => { const p = BEATS[f] ?? BEATS[f.replace(/[\u064b-\u0652]/g, "")] ?? ""; return `<span class="ft${odd ? " odd" : ""}"${odd ? ' title="تغيّرت عن أكثر ما في القصيدة"' : ""}>${p ? `<span class="bt" aria-hidden="true">${[...p].map((c) => `<i class="${c}"></i>`).join("")}</span>` : ""}<small>${esc(f)}</small></span>`; };
+const BEATS = { "فعولن": "sll", "فعولُ": "sls", "فعو": "sl", "مفاعيلن": "slll", "مفاعلن": "slsl", "مفاعيلُ": "slls", "فاعلن": "lsl", "فعِلن": "ssl", "فعلن": "ssl", "فاعلاتن": "lsll", "فعلاتن": "ssll", "فاعلاتُ": "lsls", "فالاتن": "lll", "مستفعلن": "llsl", "متفعلن": "slsl", "مستعلن": "lssl", "مفتعلن": "lssl", "مفاعلتن": "slssl", "متفاعلن": "sslsl", "مفعولات": "llls", "مفعولن": "lll", "فعْلن": "ll", "فاعلْ": "ls", "فعولْ": "sll" };
+export const foot = (f, odd) => { const p = BEATS[f] ?? BEATS[f.replace(/[\u064b-\u0652]/g, "")] ?? ""; return `<span class="tf${odd ? " odd" : ""}"${odd ? ' title="تغيّرت عن أكثر ما في القصيدة"' : ""}>${p ? `<span class="bt" aria-hidden="true">${[...p].map((c) => `<i class="${c}"></i>`).join("")}</span>` : ""}<small>${esc(f)}</small></span>`; };

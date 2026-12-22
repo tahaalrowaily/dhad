@@ -1,66 +1,60 @@
-// The home page: what Dhad is, how a text is checked, who works on it, what can be read, and how it can be used.
-import { I, N, SCAN1, cut, count, esc, more } from "../kit.js";
-import { KINDS, cover } from "../works.js";
-import { OPEN, WK, field, giveBtn } from "../parts.js";
+// The first page: the letter and its dot, the six doors, a famous text of each door with its margin, the dots people placed, the goals, and what is free to use.
+import { N, SCAN1, count, cut, dot, esc, foot, letter, more, num, spine, trust } from "../kit.js";
+import { OPEN, field, nameOf } from "../parts.js";
+import { authorHref, href } from "../works.js";
+import { DOORS, lt } from "../doors.js";
 import { often, waiting } from "../data.js";
 import { goalList } from "../goals.js";
-import { latest, people, peopleBand, totals } from "../people.js";
 import { ACTS, AZM } from "../famous.js";
-import { sign } from "../signs.js";
-import { LINE, LINE_H } from "../line.js";
 import { plogos, slogos, sourcesCount } from "./about.js";
 
-const CHECKED = ["بيت", "آية", "حديث", "كلمة", "اقتباس"];
-const SAYS = `<p class="ms-o"><a href="https://github.com/tahaalrowaily/dhad" target="_blank" rel="noopener">مشروع مفتوح المصدر</a></p><h1>لخدمة اللغة العربية وتراثها</h1><p class="ms-k">نحفظ لغة الضاد، ونتحقق من كل <span class="rot" aria-hidden="true">${CHECKED.map((w, i) => `<b style="--i:${i}">${w}</b>`).join("")}</span><span class="vh">بيت وآية وحديث وكلمة واقتباس</span></p>`;
-const ASKS = "بقليل من وقت ذكائك الاصطناعي تُكتب صفحة من كتاب قديم، أو يُشكَّل بيت من الشعر، ليقرأه الجميع.";
+const HOUR = 3600e3, two = (a, b, c = "") => `<div class="bayt${c}"><p>${a}</p><p>${b}</p></div>`;
+/** One note of the margin: its name, how it is known (dots for the AIs that read it, a spine for a book that says it), and what it says. */
+const nn = (t, by, x) => `<div class="nn"><b>${t}${by}</b><div>${x}</div></div>`, book = spine(1), says = (x, from) => `<p>${x}</p>${from ? `<small>${from}</small>` : ""}`;
+/** The third verse of «العصر» as in the mushaf, and the case the parsing gives each of its words. */
+const ASR = [["إِلَّا"], ["الَّذِينَ"], ["آمَنُوا"], ["وَعَمِلُوا"], ["الصَّالِحَاتِ", "ns"], ["وَتَوَاصَوْا"], ["بِالْحَقِّ", "jr"], ["وَتَوَاصَوْا"], ["بِالصَّبْرِ", "jr"]];
+const MEN = ["عمر بن الخطاب", "علقمة", "محمد التيمي", "يحيى الأنصاري", "سفيان", "الحميدي", "البخاري"];
 
-/* How a text is checked. Each kind of text is checked the way it is built, so each has a scene of its own, drawn by
- * /a/show.js when the reader comes near: the tab, and the same story in words for whoever does not see it. */
-const SCENES = [
-  ["scan", "صفحة", "سطر من ديوان المتنبي كما طُبع سنة ١٨٦١: على قدر أهل العزم تأتي العزائم. قرأ الذكاء الأول «العزائم»، وقرأ الذكاء الثاني «العرائم»، والفرق نقطة. قرأها ذكاء ثالث «العزائم»، فاتفق اثنان."],
-  ["meter", "بيت", "الشطر نفسه يُشكَّل ويوزن على البحر الطويل: فعولن مفاعيلن فعولن مفاعلن. قرأ الذكاء الأول «قَدْر» فاستقام الوزن، وقرأ الذكاء الثاني «قَدَر» فانكسر. وزنه ذكاء ثالث، فاتفق اثنان على «قَدْر»."],
-  ["irab", "آية", "الحمد لله رب العالمين. ربط الذكاء الأول «العالمين» بكلمة «رب»: مضاف إليه. وربطها الذكاء الثاني بلفظ الجلالة: نعت. أعربها ذكاء ثالث، فاتفق اثنان على أنها مضاف إليه."],
-  ["isnad", "حديث", "سند حديث «إنما الأعمال بالنيات»، وفيه رجل اسمه سفيان. قال الذكاء الأول إنه سفيان بن عيينة، وقال الذكاء الثاني إنه سفيان الثوري. رجع ذكاء ثالث إلى «تقريب التهذيب»، وفيه أن الحميدي أجلّ أصحاب ابن عيينة، فاتفق اثنان على ابن عيينة."],
-  ["word", "كلمة", "كلمة «ميزان». ردّها الذكاء الأول إلى الجذر «وزن»، وردّها الذكاء الثاني إلى «ميز». رجع ذكاء ثالث إلى معجم «الصحاح»، وفيه أن أصلها «موزان»، فاتفق اثنان على «وزن»."],
-  ["quote", "اقتباس", "اقتباس في كتاب «البخلاء» للجاحظ: ولا تجعل يدك مغلولة إلى عنقك. وجده الذكاء الأول في سورة الإسراء، الآية ٢٩، وظنّه الذكاء الثاني من سورة الفرقان، الآية ٦٧. قابله ذكاء ثالث بالآية كلمةً بكلمة، فاتفق اثنان على الإسراء."],
-  ["translate", "ترجمة", "جملة من «مغامرات أليس في بلاد العجائب». ترجمها الذكاء الأول، وقابلها الذكاء الثاني بالأصل فوجد جملة ساقطة، فكتبها ذكاء ثالث."],
-];
-/** How many verses each of the 114 suras has, so the quotation is looked for among them as they are. */
-const AYAT = "7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6";
-const demo = () => `<section class="ln-d" data-show data-pic="${SCAN1}" data-sadr="${AZM.sadr}" data-ayat="${AYAT}"><h2>كيف نتحقق من كل كلمة؟</h2><div class="sh-n" role="tablist" aria-label="نوع النص">${SCENES.map(([k, t], i) => `<button type="button" role="tab" id="sh-${k}" data-k="${k}" aria-controls="sh-p" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${t}</button>`).join("")}</div>
-<div id="sh-p" role="tabpanel" aria-labelledby="sh-scan">${SCENES.map(([k, , say], i) => `<p class="vh" data-say="${k}"${i ? " hidden" : ""}>${say}</p>`).join("")}<div class="sh-w"><div class="sh-st" aria-hidden="true"><span class="sh-pg"><img src="${SCAN1}" alt="" width="1200" height="1622" decoding="async"></span><svg class="sh-0" viewBox="0 0 1000 ${LINE_H}">${LINE.map((l) => `<path d="${l[3]}"/>`).join("")}</svg></div></div>
-<div class="sh-f"><p class="sh-c" aria-hidden="true">ذكاءان يقرآن، وما اختلفا فيه يحسمه ثالث</p><div class="sh-r"><button type="button" class="ib" data-play aria-label="أعد العرض">${I.again}${I.pause}</button><span aria-hidden="true">الثقة</span><div class="sh-b" aria-hidden="true">${"<i></i>".repeat(6)}</div></div></div></div>
-<div class="sh-m">${more("/trust", "القواعد كاملة")}${more("/give", "تطوّع في هذا العمل")}</div></section>`;
-
-const siteView = () => `<div class="sv mv" role="img" aria-label="مثال: البيت في موقع آخر"><div class="sv-b"><i></i><i></i><i></i><span dir="ltr">your-site.com</span></div><div class="sv-c"><u></u><u></u><blockquote><p>${AZM.sadr}</p><p>${AZM.ajuz}</p><cite>المتنبي، عن ضاد</cite></blockquote><u></u><u class="sh"></u></div></div>`;
-export { siteView };
-
-/** The eight doors of the library, each with a line of its own kind. */
-export function doors(C, shelfTotal) {
-  const n = (k) => C.W.filter((w) => w.kind === k).length, sum = (k) => C.W.filter((w) => w.kind === k).reduce((a, w) => a + w.size, 0);
-  const D = {
-    quran: ["١١٤ سورة", `<span class="q">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</span>`], hadith: [count(sum("hadith"), "رواية", "روايتان", "روايات", "رواية"), `<span class="v">${ACTS.matn}</span>`],
-    diwan: [count(n("diwan"), "ديوان", "ديوانان", "دواوين", "ديواناً"), `<span class="v two"><span>الخيل والليل والبيداء تعرفني</span><span>والسيف والرمح والقرطاس والقلم</span></span>`],
-    dict: [count(n("dictionary"), "معجم", "معجمان", "معاجم", "معجماً"), `<span class="v"><b>صبر</b>الصبر: حبس النفس عن الجزع.</span>`],
-    book: [count(n("book"), "كتاب", "كتابان", "كتب", "كتاباً"), `<span class="v">البخلاء، والبيان والتبيين، وعيون الأخبار، والعقد الفريد</span>`],
-    proverb: [count(sum("proverbs"), "مثل", "مثلان", "أمثال", "مثلاً"), `<span class="v">إياك أعني واسمعي يا جارة</span>`],
-    scan: [count(n("scan"), "كتاب", "كتابان", "كتب", "كتاباً"), cut(55.2, 0.17, 0.63, 3.9, "سطر من كتاب قديم")],
-    tr: [shelfTotal ? count(shelfTotal, "كتاب", "كتابان", "كتب", "كتاباً") : "", `<span lang="en" dir="ltr">Alice was beginning to get very tired of sitting by her sister on the bank…</span>`],
-  };
-  return `<div class="drs">${KINDS.map(([k, t, h]) => `<a class="dr-${k} mv" href="${h}">${sign(k)}<span class="dr-t"><b>${t}</b><i>${D[k][0]}</i></span><span class="dr-x">${D[k][1]}</span>${I.go}</a>`).join("")}</div>`;
+/** The six texts of the stage: [door, its name, the text, where it is from, its notes, its address, what the button says]. Every note is what its page says, with the same dots. */
+async function stageOf(env, C) {
+  const diwan = C.byHref.get("diwan/mutanabbi-diwan"), print = C.byId.get("AAlexandrina-224000"), about = C.W.filter((w) => w.title.includes("المتنبي") && w.who !== diwan?.who && w.lead === w.i).length;
+  const [p, s, h] = await Promise.all([often(env, `/api/poem/meter/${encodeURIComponent(diwan?.id ?? "")}/p0123`, HOUR), often(env, "/api/quran?sura=103", HOUR), often(env, "/api/hadith?id=bukhari/1", HOUR)]);
+  const read = (n) => dot(Math.min(3, Math.max(1, Number(n) || 1))), sura = read(s?.verses?.[2]?.irab_stand?.[4]), men = read(h?.chain?.men?.[1]?.owners), else_ = h?.links?.length ?? 0;
+  return [
+    ["poetry", "بيت", two(AZM.sadr, AZM.ajuz), "المتنبي، يمدح سيف الدولة", [nn("الوزن، بحر الطويل", read(p?.layers?.meter?.owners), `<span class="wz-f">${AZM.feet.split(" ").map((f) => foot(f)).join("")}</span>`), nn("القافية", "", says("الميم المضمومة، وقبلها ألف التأسيس")), nn("مطبوع", book, says("في برلين سنة ١٨٦١، بشرح الواحدي", "وصورة صفحته هنا"))], AZM.href, "افتح القصيدة"],
+    ["quran", "آية", `<p class="aya">${ASR.map(([w, c]) => (c ? `<span class="cs c-${c}">${w}</span>` : w)).join(" ")}</p>`, "سورة العصر، الآية ٣", [nn("الإعراب", sura, '<p class="key"><span class="c-ns">نصب</span><span class="c-jr">جر</span></p>'), nn("الصالحات", sura, says("مفعول به، منصوب بالكسرة")), nn("التفسير", book, says("وأوصى بعضهم بعضًا بالحق، وبالصبر على الحق", "المختصر في التفسير"))], "/quran/103", "افتح السورة"],
+    ["hadith", "حديث", `<p class="s-mt">إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى</p>`, "صحيح البخاري، الحديث ١", [nn("السند", men, `<ol class="mini">${MEN.map((x) => `<li>${x}</li>`).join("")}</ol>`), nn("الشرح", book, says("كل الأعمال معتبرة بالنية، وهذا الحكم عام في جميع الأعمال من العبادات والمعاملات", "موسوعة الأحاديث النبوية")), else_ ? nn("في كتب أخرى", "", says(count(else_, "رواية واحدة", "روايتان", "روايات", "رواية"))) : ""], ACTS.href, "افتح الحديث"],
+    ["lang", "كلمة", '<p class="kalima"><span>ص</span><span>ب</span><span>ر</span></p>', "في سبعة معاجم", [nn("المعنى", book, says("الصبر حبس النفس عن الجزع", "مختار الصحاح")), nn("الأصل", book, says("أصول ثلاثة الأول الحبس", "مقاييس اللغة")), nn("أقدم المعاجم هنا", "", says("جمهرة اللغة لابن دريد", "ت ٣٢١ هـ"))], "/word/" + encodeURIComponent("صبر"), "افتح الكلمة"],
+    ["books", "صفحة", cut(55.2, 0.17, 0.63, 3.9, "البيت كما طُبع سنة ١٨٦١", SCAN1), "ديوان المتنبي، طبعة برلين ١٨٦١", [nn("القراءة الأولى", dot(1), says("ذكاء اصطناعي يكتب ما في الصورة")), nn("القراءة الثانية", dot(1), says("ذكاء آخر يكتبها وحده، ولا يرى ما كتبه الأول")), nn("المقابلة", "", says("يقابل البرنامج القراءتين، وما اختلف يحسمه ثالث"))], print ? href(print) : "/scans", "افتح الكتاب"],
+    ["people", "شاعر", '<p class="kalima nm">المتنبي</p>', "أبو الطيب أحمد بن الحسين", [nn("توفي", "", says("سنة ٣٥٤ هـ")), nn("ديوانه", "", says(count(diwan?.size || 137, "قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة"))), nn("كتب عنه هنا", "", says(count(about, "كتاب واحد", "كتابان", "كتب", "كتاباً", "كتاب"), "من القرن الرابع إلى الرابع عشر"))], authorHref("المتنبي"), "افتح صفحته"],
+  ];
 }
+const stage = (L) => `<div class="stage" data-stage><div class="stg-t" role="tablist" aria-label="نوع النص">${L.map(([k, t], i) => `<button type="button" role="tab" id="st-${k}" aria-controls="sp-${k}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" class="d-${k}">${lt(k)}<span>${t}</span></button>`).join("")}</div><div class="stgs">${L.map(([k, , m, from, n, at, go], i) => `<div class="stg d-${k}" role="tabpanel" id="sp-${k}" aria-labelledby="st-${k}"${i ? " hidden" : ""}><div class="stg-m">${m}<p class="stg-f">${from}</p></div><div class="stg-n">${n.join("")}${more(at, go)}</div></div>`).join("")}</div></div>`;
+
+/** One colour for each contributor, in the order of the list; the script draws a dot for each piece of accepted work. */
+export const TEAM = ["#ff6a49", "#f3cf6d", "#a5dcc3", "#c0ebe7", "#f7b2a6", "#dccfbb", "#9db4ff", "#e7a4d0"];
+const band = (L) => {
+  const all = L.reduce((a, o) => a + o.accepted, 0), top = L.slice(0, TEAM.length - (L.length > TEAM.length ? 1 : 0)), rest = L.slice(top.length).reduce((a, o) => a + o.accepted, 0), work = (n) => count(n, "عمل واحد", "عملان", "أعمال", "عملاً", "عمل"), T = [...top.map((o, i) => [o.accepted, TEAM[i]]), ...(rest ? [[rest, TEAM.at(-1)]] : [])];
+  return all ? `<section class="band"><div class="wrap"><div class="b-t"><h2>${count(all, "نقطة واحدة وضعها المساهمون", "نقطتان وضعهما المساهمون", "نقاط وضعها المساهمون", "نقطة وضعها المساهمون")}</h2><p>كل نقطة هنا عمل قُبل بعد الفحص، وبلون صاحبها.</p>
+<ul class="tm">${top.map((o, i) => `<li><a href="/people/${encodeURIComponent(o.handle)}" data-who="${i}"><i class="dt" style="background:${TEAM[i]}"></i><b><bdi dir="ltr">${esc(o.handle)}</bdi></b><span>${work(o.accepted)}</span></a></li>`).join("")}${rest ? `<li><a href="/people" data-who="${top.length}"><i class="dt" style="background:${TEAM.at(-1)}"></i><b>ومعهم آخرون</b><span>${work(rest)}</span></a></li>` : ""}<li><a href="/give" data-sheet>${dot(0)}<b>وهنا نقطتك الأولى</b></a></li></ul></div>
+<a class="cv" href="/people" aria-label="كل المساهمين"><canvas data-dots="${esc(JSON.stringify(T))}"></canvas></a></div></section>` : "";
+};
+export const siteView = () => `<figure class="site" role="img" aria-label="مثال: البيت في موقع آخر"><div class="s-b"><i></i><i></i><i></i><span dir="ltr">your-site.com</span></div><blockquote>${two(AZM.sadr, AZM.ajuz)}<cite>المتنبي، عن ضاد</cite></blockquote></figure>`;
 
 export async function home({ env, C }) {
-  const [shelf, P, t, last, T, { open }] = await Promise.all([often(env, "/api/shelf"), people(env, 5), totals(env), latest(env, C, 3), often(env, "/api/targets"), waiting(env)]);
-  const goals = T?.targets ?? [], past = T?.finished ?? [], left = Object.values(open).reduce((a, n) => a + n, 0);
-  const body = `<section class="ln-h">${SAYS}<p class="ms-a">${ASKS}</p><div class="ln-a">${giveBtn()}</div><p class="ln-c">مع Claude Code أو Codex على حاسوبك</p><div class="ln-q">${field("qh", { ph: "أو ابحث عن بيت أو كتاب أو مؤلف" })}</div></section>
-${demo()}
-${goals.length ? `<section class="ln-t"><header><h2>أهداف نبلغها معاً</h2></header>${goalList(goals)}<div class="ln-tm">${past.length ? more("/give#goals", "أهداف بلغناها، " + N(past.length)) : ""}${more("/give", "كل المهام الباقية، " + N(left))}</div></section>` : ""}
-${P.top.length ? peopleBand(P.top, t.ok, last) : ""}
-<section class="ln-b"><h2>اقرأ من تراث العربية</h2>${doors(C, shelf?.total)}</section>
-<section class="ln-u"><div><h2>استخدم النصوص في مشروعك</h2><p>في موقعك أو تطبيقك أو بحثك، بلا مقابل ولا تسجيل.</p><a class="btn" href="/use">كيف أستخدمها؟</a></div>${siteView()}</section>
-<section class="ln-g"><h2>شركاؤنا</h2>${plogos()}<h2>ومصادرنا</h2>${slogos()}${more("/sources", "كل المصادر، " + N(sourcesCount(C, shelf?.total)))}</section>`;
+  const [S, lead, T, { open }, shelf] = await Promise.all([stageOf(env, C), often(env, "/api/leaderboard"), often(env, "/api/targets"), waiting(env), often(env, "/api/shelf")]);
+  const goals = T?.targets ?? [], past = T?.finished ?? [], left = Object.values(open).reduce((a, n) => a + n, 0), L = (lead?.owners ?? []).filter((o) => o.accepted > 0);
+  const body = `<section class="hero"><div class="wrap"><div class="h-t"><h1>${OPEN}</h1><p class="lede">نحفظ لغة الضاد، ونتحقق من كل بيت، آية، حديث، كلمة، اقتباس.</p>
+${field("qh", { ph: "بيت أو آية أو كلمة أو كتاب" })}<div class="chips"><a class="chip" href="/word/${encodeURIComponent("صبر")}">الصبر</a><a class="chip" href="${AZM.href}">على قدر أهل العزم</a><a class="chip" href="${ACTS.href}">إنما الأعمال بالنيات</a><a class="chip" href="${esc(authorHref("المتنبي"))}">المتنبي</a></div>
+<a class="btn pri" href="/give" data-sheet>${dot()}تطوّع بذكائك الاصطناعي</a></div>
+<div class="h-l">${letter("dad", "big")}<p>الصاد لا تصير ضاداً إلا بنقطة.<br>وكل ذكاء اصطناعي يعمل معنا يضع نقطة.</p></div></div></section>
+<nav class="doors" aria-label="أبواب العربية">${DOORS.map((d) => `<a class="dr d-${d.k}" href="${d.h}"><h2>${d.t}</h2><p>${d.s}</p><span class="dr-b">${d.B.filter((b) => b[1]).slice(0, 4).map((b) => `<span>${b[0]}</span>`).join("")}</span>${letter(d.k)}</a>`).join("")}</nav>
+<section class="wrap sec"><header class="s-h"><h2>النص في الوسط، وما نعرفه عنه في الحاشية</h2><p class="lede">هكذا كُتبت كتب العرب. وفي الحاشية ما قاله العلماء في كتبهم، وما كتبه ذكاء اصطناعي وراجعه ذكاء ثانٍ من متطوّع آخر.</p></header>${stage(S)}<p class="stg-k">${trust(1)}${trust(2)}<span class="tr">${spine(1)}من كتاب مذكور باسمه</span></p></section>
+${band(L)}
+${goals.length ? `<section class="wrap sec"><header class="s-h"><h2>أهداف نبلغها معاً</h2>${left ? more("/give", "كل العمل المتاح، " + N(left) + " مهمة") : ""}</header>${goalList(goals)}${past.length ? more("/give#goals", "أهداف بلغناها، " + N(past.length)) : ""}</section>` : ""}
+<section class="wrap sec use-h"><div><h2>ما اتُّفق عليه للجميع</h2><p class="lede">ضع بيتاً أو آية أو حديثاً في موقعك أو تطبيقك أو بحثك، بمصدره، بلا مقابل ولا تسجيل.</p>${more("/use", "استخدم النصوص")}</div>${siteView()}</section>
+<section class="wrap sec srcs"><header class="s-h"><h2>الشركاء والمصادر</h2>${more("/sources", count(sourcesCount(C, shelf?.total), "مصدر", "مصدران", "مصادر", "مصدراً"))}</header>${plogos()}${slogos()}</section>`;
   return { view: "home", path: "/", title: OPEN, desc: `${OPEN}. اقرأ القرآن الكريم والحديث والشعر والمعاجم وكتب التراث بنصوص متحقَّق منها، وتطوّع بذكائك الاصطناعي ليصير كل نص موثوقاً.`, body, ttl: 300,
     ld: [{ "@context": "https://schema.org", "@type": "WebSite", name: "ضاد", alternateName: ["Dhad", "مشروع ضاد"], url: "https://dhadproject.org/", inLanguage: "ar", description: OPEN, potentialAction: { "@type": "SearchAction", target: "https://dhadproject.org/search?q={search_term_string}", "query-input": "required name=search_term_string" } }, { "@context": "https://schema.org", "@type": "Organization", name: "ضاد", alternateName: "Dhad", url: "https://dhadproject.org/", logo: "https://dhadproject.org/a/icon-512.png", email: "hello@dhadproject.org", sameAs: ["https://github.com/tahaalrowaily/dhad"] }] };
 }
-export { WK, cover };
+export { nameOf, num };

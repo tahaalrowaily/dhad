@@ -96,6 +96,7 @@ export function describe(task: any, site: string): About {
     return { ar: `${wa}: ${n ? `المقطع ${ar(n)} من ${ar(b.passages)} من ` : ""}«${t}»`, en: `${we}: ${n ? `passage ${n} of ${b.passages} of ` : ""}«${b.title}» by ${b.author}`, href: at(`/translated.html?id=${encodeURIComponent(b.id)}${n ? "&p=" + n : ""}`) };
   }
   if (task.section === "amiya") return { ar: `${wa}: «${task.word}» في ${task.dialect}`, en: `${we}: «${task.word}» (${task.book?.title_en ?? task.dialect})`, href: task.page_url ?? null };
+  if (task.section === "modern") return { ar: `${wa}: «${task.term}» في ${task.book?.title}`, en: `${we}: «${task.term}» (${task.book?.title_en})`, href: task.page_url ?? null };
   if (FORM_KINDS[task.section]) {
     const b = task.book ?? {};
     return { ar: `${wa}: ${task.photo ? `الصورة ${ar(task.photo)} من ` : ""}مخطوط «${b.title}»، ${b.library}`, en: `${we}: ${task.photo ? `photograph ${task.photo} of ` : ""}${b.title_en ?? b.title}, ${b.library_en ?? b.library}`, href: b.url ?? null };

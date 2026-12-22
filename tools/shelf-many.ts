@@ -99,7 +99,7 @@ function printed(raw: string): number | undefined {
 function cutBook(work: string, b: Book): Cut {
   try {
     const raw = readFileSync(join(work, b.file ?? join("txt", b.n + ".txt")), "utf8"), m = makeBook(b, raw);
-    if (m.words < 300) return { n: b.n, error: "under 300 words" };
+    if (m.words < (b.short ? 60 : 300)) return { n: b.n, error: `under ${b.short ? 60 : 300} words` };
     const cf = join(work, "covers", (b.src ? b.src.prefix + "-" : "") + b.n + ".jpg"), cover = existsSync(cf) && !/cover[^.\n]{0,80}\n?[^.\n]{0,80}(?:created|generated|made|produced|prepared|designed|modified)\s+by\s+(?:the\s+)?(?:transcriber|thiers)/i.test(raw) && !/(?:created|made)\s+(?:a|the)\s+(?:new\s+)?cover/i.test(raw) ? readFileSync(cf) : null;
     return { n: b.n, parts: m.passages.map((p) => gz({ paras: p.paras, kinds: p.kinds })), words: m.passages.map((p) => p.words), chapters: m.chapters, names: gz({ names: m.names, opening: m.passages.slice(0, 3).flatMap((p) => p.paras) }), cover, size: cover ? sizeOf(cover) : null, total: m.words, ...(b.year ? {} : { year: printed(raw) }) };
   } catch (e) { return { n: b.n, error: String((e as Error).message) }; }

@@ -2,7 +2,8 @@
 // Arabic manuscripts, their last pages, and the words of today's dialects from Wiktionary.
 //
 //   node tools/made-forms.ts --mss <dir with openn/*.xml, wellcome/*.json, wellcome.json> --dialects <dir of *.jsonl> --out <dir>
-//       writes <out>/units/hand.jsonl, colophon.jsonl and amiya.jsonl; then: node tools/made-tasks.ts pack --out <out> …
+//        --terms <wd.jsonl: Wikidata concepts with no Arabic name: {q, field, k: how many Wikipedias, en, d, fr?, de?}>
+//       writes <out>/units/hand.jsonl, colophon.jsonl, amiya.jsonl and modern.jsonl; then: node tools/made-tasks.ts pack --out <out> …
 //
 // Libraries: the Wellcome Collection (Public Domain Mark or CC BY) and OPenn, «Manuscripts of the Muslim World» (Public
 // Domain Mark). Left out, by title and subject: copies of the Quran, hadith, tafsir, creeds, prayers and devotions,
@@ -12,7 +13,7 @@ import { join } from "node:path";
 import { matchKey } from "../packages/core/src/normalize.ts";
 import { formPrice } from "../packages/core/src/forms.ts";
 
-const OUT_AR = /قران|سوره|سور |مصحف|^(?:ال)?(?:جزء|جزو|نصف|ربع|ثمن|سبع|حزب)|دعا|دعوه|دعوات|ادعيه|عزيمه|عزايم|صلاه|صلوات|صلاوات|وظيفه|وظيفه|(?:^| )(?:ال)?(?:ورد|اوراد|راتب|حزب|احزاب)(?: |$)|خيرات|برده|بردا|مولد|موالد|طلسم|طلاسم|اوفاق|توفيق الاسما|(?:ال)?وفق |حروف|(?:ال)?رمل(?: |$)|قرعه|خواص|طهاطيل|روحاني|ارواح|تعبير|عباره|رويا|رءيا|منام|طالع|طوالع|مواليد|احكام النجوم|علم النجوم|علم نجوم|بروج|ابراج|نامه|حديث|احاديث|صحيح|سنن|شمايل|شمائل|شفا بتعريف|مشكاه|مصابيح|اسماء الله|اسما الله|اهل البيت|معراج|نبي|رسول|تفسير|تفاسير|تاويل|كشاف|عقيده|عقايد|عقائد|توحيد|كلام في|تصوف|صوفي|صوفيه|طريقه|مشيش|شاذلي|قادري|نقشبند|انسان كامل|فصوص|فتوحات|حكم ابن عطا|احياء علوم|كبريت احمر|جفر|زايرجه|سيميا|سحر|جن(?: |$)|شياطين|ساعات والايام|زهريه|انجيل|زبور|مزامير|توراه|كنيسه|مسيح|قداس|نكاح|باه(?: |$)|جماع|عشق|اماميه|شيعه|جعفري|اسماعيلي|دروز|حزن|مقتل|زياره|زيارات|عرفان|عارف|سلوك|سالكين|مريد|كنز الاسرار|سر الاسرار|اسماء|نجاه|احراز|حرز|فضايل|فضائل|مناقب|نبوي|عبارات|رياحين|جنه الامان|بركه|عاقبه|شاه قاسم| در |متنوعه|خطب|مواعظ|وعظ/;
+const OUT_AR = /قران|سوره|سور |مصحف|^(?:ال)?(?:جزء|جزو|نصف|ربع|ثمن|سبع|حزب)|دعا|دعوه|دعوات|ادعيه|عزيمه|عزايم|صلاه|صلوات|صلاوات|وظيفه|وظيفه|(?:^| )(?:ال)?(?:ورد|اوراد|راتب|حزب|احزاب)(?: |$)|خيرات|برده|بردا|مولد|موالد|طلسم|طلاسم|اوفاق|توفيق الاسما|(?:ال)?وفق |حروف|(?:ال)?رمل(?: |$)|قرعه|خواص|طهاطيل|روحاني|ارواح|تعبير|عباره|رويا|رءيا|منام|طالع|طوالع|مواليد|احكام النجوم|علم النجوم|علم نجوم|بروج|ابراج|نامه|حديث|احاديث|صحيح|سنن|شمايل|شمائل|شفا بتعريف|مشكاه|مصابيح|اسماء الله|اسما الله|اهل البيت|معراج|نبي|رسول|تفسير|تفاسير|تاويل|كشاف|عقيده|عقايد|عقائد|توحيد|كلام في|تصوف|صوفي|صوفيه|طريقه|مشيش|شاذلي|قادري|نقشبند|انسان كامل|فصوص|فتوحات|حكم ابن عطا|احياء علوم|كبريت احمر|جفر|زايرجه|سيميا|سحر|جن(?: |$)|شياطين|ساعات والايام|زهريه|انجيل|زبور|مزامير|توراه|كنيسه|مسيح|قداس|نكاح|باه(?: |$)|جماع|عشق|اماميه|شيعه|جعفري|اسماعيلي|دروز|حزن|مقتل|زياره|زيارات|عرفان|عارف|سلوك|سالكين|مريد|كنز الاسرار|سر الاسرار|اسماء|نجاه|احراز|حرز|فضايل|فضائل|مناقب|نبوي|عبارات|رياحين|جنه الامان|بركه|عاقبه|شاه قاسم| در |متنوعه|خطب|مواعظ|وعظ|بولس|قديس|(?:^| )القس |قسيس|نصارى|نصراني|يهود|نهج البلاغه|كلام مولانا/;
 const OUT_EN = /qur|koran|prayer|invocation|incantation|magic|talisman|amulet|geomanc|divinat|occult|sufi|sufism|mystic|hadith|sermon|astrolog|exeges|prophet|devotion|jinn|demon|shi['’ʿʻ]?i|shiite|ismaili|twelver|zayd|druze|christian|bible|gospel|psalm|church|jew|hebrew|samarit|karait|syriac|coptic|bahai|babism|erotic|sexual|coitus|aphrodis|dream|numerolog|letter magic|names of god|doctrines|theolog|creed|litan|eulog|ode in praise|praise of|islam--customs|islam--anecdotes|islamic ethics|festival|nosair|nusayr|alawi|ghulat|esoteric/i;
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f\u02b0-\u02ff'’‘]/g, "");
 const args = process.argv.slice(2), arg = (n: string) => args[args.indexOf(n) + 1];
@@ -82,6 +83,27 @@ function dialects(dir: string): { work: string; book: any; units: any[] }[] {
   });
 }
 
+const FIELDS: Record<string, [ar: string, en: string]> = {
+  discipline: ["العلوم والتخصصات", "branches of science"], medicine: ["الطب", "medicine"], mathematics: ["الرياضيات", "mathematics"], physics: ["الفيزياء", "physics"], chemistry: ["الكيمياء", "chemistry"],
+  economy: ["الاقتصاد والإدارة", "economics and management"], computing: ["الحوسبة", "computing"], law: ["القانون", "law"], theory: ["المفاهيم والنظريات", "concepts and theories"], tools: ["الأدوات والمواد", "tools and materials"],
+  method: ["الطرائق", "methods"], work: ["المهن", "occupations"], sport: ["الرياضات والألعاب", "sports and games"], nature: ["الأرض والطبيعة", "earth and nature"], language: ["علم اللغة", "linguistics"], art: ["الفنون والعمارة", "arts and architecture"],
+};
+/** Classes filed under another field, and classes of names, not of terms: cases of courts, programming languages, products, minerals, volcanoes, roads, paintings, music. */
+const REFILE: Record<string, string> = { Q12812139: "theory", Q1799072: "method", Q2334719: "", Q83267: "", Q9143: "", Q1301371: "", Q207961: "", Q628523: "", Q189539: "", Q3695082: "", Q2424752: "", Q29048322: "", Q8072: "", Q271669: "", Q34442: "", Q43460564: "", Q7946: "", Q11629: "", Q11410: "", Q188451: "" };
+/** Terms no Arabic page is asked for: other religions' rites, magic, bodies' private matters, and names of things sold. */
+const NOT_ASKED = /theolog|religio|christ|cathol|church|bibl|judai|hebrew|hindu|buddh|jain\b|sikh|yog[ai]\b|deity|\bgods?\b|goddess|divin|astrolog|witch|occult|magic|tarot|homeopath|parapsych|spiritual|mystic|supersti|incarnat|shastra|bible|priest|monastic|liturg|ritual|islam|muslim|quran|prophet|cannabis|marijuana|alcohol|liquor|brew|casino|gambl|poker|betting|nazi|terror|ejacul|orgas|erotic|porn|fetish|bdsm|gender identity|transgender|queer|company|brand|trademark|video game|software (?:by|from)|developed by (?:google|microsoft|apple)/i;
+function terms(file: string): { work: string; book: any; units: any[] }[] {
+  const by = new Map<string, any[]>(), seen = new Set<string>();
+  for (const x of readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).sort((a, b) => b.k - a.k || +a.q.slice(1) - +b.q.slice(1))) {
+    const key = x.en.toLowerCase(), about = tidy(x.d), field = REFILE[x.class] ?? x.field; if (seen.has(key) || seen.has(x.q)) continue;
+    // Three Wikipedias have an article on it; its name is words, not a code; its meaning says more than «human disease».
+    if (x.k < 3 || !FIELDS[field] || !/^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ0-9 ,'’/()–-]{2,70}$/.test(x.en) || /\d{2}|[A-Z]{3}/.test(x.en) || about.split(" ").length < 3 || NOT_ASKED.test(x.en + " | " + about) || RUDE.test(x.en + " | " + about)) continue;
+    seen.add(key); seen.add(x.q); const others = Object.fromEntries((["fr", "de"] as const).filter((l) => x[l] && x[l].toLowerCase() !== key).map((l) => [l, x[l]]));
+    (by.get(field) ?? by.set(field, []).get(field)!).push({ term: x.en, ...(Object.keys(others).length ? { others } : {}), about, page_url: "https://www.wikidata.org/wiki/" + x.q, price: formPrice("modern") });
+  }
+  return [...by].map(([f, units]) => ({ work: "wikidata-" + f, book: { title: FIELDS[f][0], title_en: FIELDS[f][1], source: "Wikidata, CC0" }, units }));
+}
+
 const to = join(arg("--out"), "units"); mkdirSync(to, { recursive: true });
 const save = (kind: string, L: { work: string; book: any; units: any[] }[]) => { const M = L.filter((x) => x.units.length).sort((a, b) => a.work.localeCompare(b.work)); writeFileSync(join(to, kind + ".jsonl"), M.map((x) => JSON.stringify(x) + "\n").join("")); console.log(kind.padEnd(10), M.reduce((n, x) => n + x.units.length, 0), "tasks", M.length, "works"); };
 if (args.includes("--mss")) {
@@ -91,3 +113,4 @@ if (args.includes("--mss")) {
   console.log("left out:", left);
 }
 if (args.includes("--dialects")) save("amiya", dialects(arg("--dialects")));
+if (args.includes("--terms")) save("modern", terms(arg("--terms")));

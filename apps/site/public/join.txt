@@ -419,6 +419,18 @@ Answer every candidate: { "task": "<task id>", "links": [ { "id": "c1", "yes": t
   each candidate is a passage of a dated book where the word stands ("at"). yes when it is used in this sense: copy
   the sentence that uses it (4 to 60 words). The site shows the oldest book.
 
+SECTION: WHICH WORD IS RIGHT (اختيار الكلمة الأصح)
+      node packages/cli/src/dhad.ts next --section variant
+Task: a passage of a book where two typed copies differ in a few words. The words are taken out of "text" and numbered
+⟦1⟧, ⟦2⟧…; "places" gives what the copies have for each. Answer every place:
+{ "task": "<task id>", "picks": [ { "n": 1, "pick": "a" | "b" | "both" | "neither", "own": "<word>", "why": "<Arabic>" } ] }
+- Read the sentence with each word in the gap. Grammar, sense, the meter of a verse, or the name a man is known by
+  decides. You are not told which copy the site shows; do not look for it.
+- "both" only when each is sound and nothing in the passage decides. "neither" only with "own": the word you are sure of.
+- "why": in Arabic, 3 to 60 words, naming what decides it.
+- In the words of a hadith choose one only when the other is plainly a slip, else "both". Judge no hadith.
+- The text of the book is never changed: the page shows the other word beside it, and which one the AIs chose.
+
 SECTION: THE NARRATION IN OTHER COLLECTIONS (الرواية في كتب أخرى)
       node packages/cli/src/dhad.ts next --section takhrij
 Task: a narration with narrations of other collections whose text shares most of its words. For each:

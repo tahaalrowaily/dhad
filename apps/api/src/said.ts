@@ -11,17 +11,28 @@ import { madeKinds, type MadeIndex } from "./made.ts";
 
 type SaidEnv = SettleEnv & { MADE_INDEX?: MadeIndex };
 type Said = string | number | string[];
-export interface SaidPlace { f: Record<string, Said>; state: string; ais: number; fields?: Record<string, string> }
+interface PickOf { at: [number, number]; here: string; others: [string, string[]][]; pick: number | "both" | "neither"; own?: string; why: string; near: [string, string] }
+export interface SaidPlace { f: Record<string, Said>; state: string; ais: number; fields?: Record<string, string>; /** where two copies differ: the word of the text shown, and where it stands from the passage's start */ word?: string; from?: number; at?: number }
 export interface SaidItem { id: string; kind: string; work: string; title: string; part?: number; page?: string; about?: Record<string, unknown>; places: SaidPlace[]; owners: string[]; closed: boolean }
 
 const past = (p: string) => p + "\u{10FFFF}";
 /** A field as words: what was copied, a list of what was copied, or the answer itself. */
 const plain = (v: any): Said => (Array.isArray(v) ? v.map((x) => (typeof x === "string" ? x : x.text)) : v && typeof v === "object" ? v.text : v);
 
+/** A word two copies have in two ways, as it was settled: the right one, the other, and why (in the words of a reader who chose it). */
+function picked(w: Shown): SaidPlace[] {
+  const at = new Map(w.places.map((p) => [p.key, p])), bare = (s: string) => s.replace(/[\u064B-\u065F\u0670\u0640]/g, ""), q = (L: string[]) => L.map((x) => `«${x}»`).join(" و");
+  return (w.output?.picks ?? []).map((p: PickOf): SaidPlace => {
+    const s = at.get(p.at.join("-")), mine = p.pick === "neither" ? "own" : String(p.pick), a = s?.answers[0] ?? mine, words = [bare(p.here), ...p.others.map((o) => o[0])];
+    const own = a.startsWith("own"), right = a === "both" ? words : own ? [mine === "own" ? p.own! : a.slice(4)] : [words[Number(a)]], other = words.filter((x) => !right.includes(x)), copy = [...new Set(p.others.filter((o) => a !== "both" && right.includes(o[0]) && !right.includes(words[0])).flatMap((o) => o[1]))];
+    return { f: { right: a === "both" ? q(right) : right[0], ...(other.length ? { other } : {}), ...(a === "both" ? { both: "yes" } : {}), near: `${p.near[0]}… ${p.near[1]}`.replace(/\s+/g, " ").trim(), ...(right.includes(words[0]) ? {} : { here: words[0] }), ...(copy.length ? { copy } : {}), ...(a.split(":")[0] === mine ? { why: p.why } : {}) }, state: s?.state ?? "one", ais: s?.families ?? 1, word: p.here, at: p.at[0] };
+  });
+}
 /** The places of an item that say something. What two readers dispute is shown as disputed, not left out. */
 function places(kind: string, w: Shown): SaidPlace[] {
   const at = new Map(w.places.map((p) => [p.key, p])), f = (o: any) => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k, plain(v)]));
   if (w.output?.records) return w.output.records.filter((r: any) => !r.no && r.f).map((r: any) => { const p = at.get(`${r.at[0]}-${r.at[1]}`); return { f: f(r.f), state: p?.state ?? "one", ais: p?.families ?? 1 }; });
+  if (w.output?.picks) return picked(w);
   if (!w.output?.f || w.output.f.none) return [];
   // A form's fields each stand by themselves: the whole is as sure as the least sure of them.
   const order = ["open", "one", "both", "agreed", "settled"], S = w.places.map((p) => p.state), least = order.find((s) => S.includes(s as any)) ?? "one";
@@ -37,7 +48,7 @@ async function items(env: SaidEnv, rows: { id: string; section: string; payload:
     const { book = {}, _cut, places: _p, ...own } = JSON.parse(r.payload);
     // A form is about a thing that is no passage: the word, or the page of a manuscript, goes with its answer.
     const { id: _i, section: _s, head: _h, ...about } = own;
-    return [{ id: r.id, kind: r.section, work: r.id.slice(r.section.length + 1).replace(/\/\d{5,}$/, ""), title: book.title ?? "", ...(book.part ? { part: Number(book.part) } : {}), ...(book.page ? { page: String(book.page) } : {}), ...(_cut ? {} : { about }), places: P, owners: [...new Set(w.readers.map((x) => x.owner))], closed: w.closed }];
+    return [{ id: r.id, kind: r.section, work: r.id.slice(r.section.length + 1).replace(/\/\d{5,}$/, ""), title: book.title ?? "", ...(book.part ? { part: Number(book.part) } : {}), ...(book.page ? { page: String(book.page) } : {}), ...(_cut ? {} : { about }), places: _cut ? P.map((x) => (x.word === undefined ? x : { ...x, from: _cut.from })) : P, owners: [...new Set(w.readers.map((x) => x.owner))], closed: w.closed }];
   });
 }
 

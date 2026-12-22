@@ -53,3 +53,4 @@ export * from "./cut.ts";
 export * from "./offsets.ts";
 export * from "./records.ts";
 export * from "./forms.ts";
+export * from "./variants.ts";

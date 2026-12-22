@@ -6,12 +6,14 @@
 //   data/made/index.json   { works: <ref>, kinds: { <kind>: { n, ref } } }      kept in the Worker, a few lines
 //   a kind's catalogue     [[<work>, <how many>, <ref>], …]
 //   a work's items         { book, units: [ … ] }, or { book, parts: [<ref>, …] } where there are more than PART of them
+//   Where two copies differ (variants.ts) a line ends with what the others have, and the work's items name the copies ("prints").
 //   works                  { <work>: [<kind>, …] }                                which kinds a work has
 //
 // An item is a line [<ref of the part's text>, from, to, [start, end, …], part, page, heading] for the record kinds (core
 // records.ts), or a payload of its own. Its id is <kind>/<work>/<its number from 00001>, so a work's items, once
 // published, keep their order for good: more of them are added at the end.
 import { RECORD_KINDS, recordPrice, type RecordCut } from "../../../packages/core/src/records.ts";
+import { variantPrice } from "../../../packages/core/src/variants.ts";
 import type { PageRow } from "./pages.ts";
 import { Shared } from "./shared.ts";
 import INDEX_JSON from "../../../data/made/index.json" with { type: "json" };
@@ -20,7 +22,7 @@ export const PART = 100;
 export interface MadeIndex { works: string | null; kinds: Record<string, { n: number; ref: string }> }
 type Get = (ref: string) => Promise<any>;
 type Catalogue = [work: string, n: number, ref: string][];
-type Unit = [ref: string, from: number, to: number, places: number[], part: number | null, page: string | null, head?: string | null] | Record<string, any>;
+type Unit = [ref: string, from: number, to: number, places: number[], part: number | null, page: string | null, head?: string | null, v?: any[]] | Record<string, any>;
 interface MadeEnv { DB: any; MADE_INDEX?: MadeIndex }
 
 const indexOf = (env: MadeEnv): MadeIndex => env.MADE_INDEX ?? (INDEX_JSON as unknown as MadeIndex);
@@ -54,10 +56,10 @@ export function madeTasks(env: MadeEnv, get: Get = reader(env)) {
     if (!unit) return null;
     let payload: any, price: number;
     if (Array.isArray(unit)) {
-      const [text, from, to, at, part, page, head] = unit, places: [number, number][] = [];
+      const [text, from, to, at, part, page, head, v] = unit, places: [number, number][] = [];
       for (let k = 0; k + 1 < at.length; k += 2) places.push([at[k], at[k + 1]]);
-      payload = { id, section: kind, book: { ...w.book, ...(part ? { part } : {}), ...(page ? { page } : {}) }, ...(head ? { head } : {}), _cut: { ref: text, from, to }, places } satisfies RecordCut;
-      price = recordPrice(kind, places.length);
+      payload = { id, section: kind, book: { ...w.book, ...(part ? { part } : {}), ...(page ? { page } : {}) }, ...(head ? { head } : {}), _cut: { ref: text, from, to }, places, ...(v ? { v, prints: w.prints ?? [] } : {}) } satisfies RecordCut;
+      price = v ? variantPrice(places.length) : recordPrice(kind, places.length);
     } else { const { price: p, ...rest } = unit; payload = { id, section: kind, ...(w.book ? { book: w.book } : {}), ...rest }; price = p ?? 3; }
     return { id, section: kind, payload: JSON.stringify(payload), price, status: "open", created_at: null, untouched: true };
   }

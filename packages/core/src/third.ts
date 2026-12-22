@@ -12,6 +12,7 @@ import { sameReading } from "./consensus.ts";
 import { ROLES } from "./grammar.ts";
 import { METERS, findMeters } from "./meters.ts";
 import { scanHemistich } from "./prosody.ts";
+import { variantSays, variantView, type VariantTask } from "./variants.ts";
 
 export const THIRD_CHECKER_VERSION = "third-0.1.0";
 /** The most places in one task: more are asked about in the next one. */
@@ -77,6 +78,7 @@ function shown(section: string, task: any, readings: Reading[], key: string): { 
     const m = /^(\w+)@(\d+)-(\d+)$/.exec(key), ws = String(task?.text ?? "").split(/\s+/).filter((w) => matchKey(w));
     if (m) return { at: `words ${+m[2] + 1} to ${m[3]}`, text: `${ws.slice(Math.max(0, +m[2] - 6), +m[2]).join(" ")} ⟦${ws.slice(+m[2], +m[3]).join(" ")}⟧ ${ws.slice(+m[3], +m[3] + 6).join(" ")}`.trim(), says: (a) => (a === "yes" ? `these words are one piece, of type «${m[1]}»` : `not so: they are not one piece of type «${m[1]}»`) };
   }
+  if (section === "variant") { const p = (task as VariantTask)?.places?.find((x) => x.at.join("-") === key); return { at: "the gap in the passage", text: p ? cut(task.text.slice(0, p.at[0]) + "…" + task.text.slice(p.at[1]), p.at[0], p.at[0] + 1) : "", says: (a) => variantSays(p, a) }; }
   const span = /(\d+)-(\d+)/.exec(key), text = textOf(task);
   if (span && +span[2] <= text.length && !/^c\d/.test(key)) return { at: `characters ${span[0]}`, text: cut(text, +span[1], +span[2]), says };
   const cand = (task?.candidates ?? []).find?.((c: any) => String(c.id) === key);
@@ -96,7 +98,7 @@ export function thirdView(t: ThirdPayload, task: any, readings: Reading[]) {
   return {
     id: t.id, section: "third" as const, of: t.of, kind: t.of_section,
     places: asked(t).map((p, i) => { const v = shown(t.of_section, task, readings, p.key); return { n: i + 1, at: v.at, text: v.text, ...Object.fromEntries(p.answers.map((a, k) => [LETTER[k], v.says(a)])) }; }),
-    both: BOTH.has(t.of_section), original,
+    both: BOTH.has(t.of_section), original: t.of_section === "variant" && original.places ? variantView(original as VariantTask) : original,
   };
 }
 
@@ -141,6 +143,7 @@ function ownAnswer(section: string, p: { answers: string[] }, own: any): string 
     return a;
   }
   if (section === "scan") { const w = matchKey(String(own ?? "")); return w || own === "" ? w : { problem: '"own" is the word as the page prints it' }; }
+  if (section === "variant") { const w = matchKey(String(own ?? "")); return w && w.split(" ").length <= 6 ? `own:${w}` : { problem: '"own" is the word you hold to be right, one to six Arabic words' }; }
   if (section === "harakat") { const w = sameReading(own); return letters(w) === letters(p.answers[0]) ? w : { problem: '"own" is the same word with other marks' }; }
   return { problem: 'choose one of the answers, or "neither" without "own"' };
 }

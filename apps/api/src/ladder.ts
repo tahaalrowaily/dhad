@@ -2,6 +2,7 @@
 // honours, adopted works and contribution certificates. The rules themselves live in packages/core/src/ladder.ts.
 
 import { untouched } from "./pages.ts";
+import { madeTasks } from "./made.ts";
 import {
   rankOf, masteryOf, shareBand, ladderKey, ACTIVE_DAY_MIN, AGREE_MIN, CRAFT_KINDS, HONOUR_PLACES, HONOUR_TITLE, RANKS,
   type LadderStats, type KindStats, type RankResult,
@@ -213,7 +214,7 @@ async function settleAdoption(env: LadderEnv, a: { id: number; work: string; sec
     env.DB.prepare("SELECT COUNT(*) AS n, SUM(status != 'done' AND status != 'unresolved') AS open FROM tasks WHERE id >= ? AND id < ?").bind(a.work, hi).first<{ n: number; open: number | null }>(),
     env.DB.prepare("SELECT MAX(created_at) AS at FROM submissions WHERE owner = ? AND task_id >= ? AND task_id < ? AND verdict = 'ACCEPTED' AND created_at >= ?").bind(handle, a.work, hi, a.started_at).first<{ at: string | null }>(),
   ]);
-  const free = (await untouched(env, a.work)).n; // a printed book's pages without a row yet
+  const free = (await untouched(env, a.work)).n + (await madeTasks(env as any).left(a.work)).n; // a printed book's pages, or items kept in files, without a row yet
   if (left && free) { left.n += free; left.open = (left.open ?? 0) + free; }
   if ((left?.n ?? 0) > 0 && !(left?.open ?? 0)) {
     await env.DB.prepare("UPDATE adoptions SET ended_at = datetime('now'), closed_at = datetime('now') WHERE id = ?").bind(a.id).run();
@@ -243,7 +244,7 @@ export async function adopt(env: LadderEnv, handle: string, rank: RankResult, wo
   if (mine) return { error: `You already look after ${mine.work}. Hand it back first (POST /api/adopt with {"release": true}).`, status: 409 };
   if (await adopterOf(env, work)) return { error: "Another contributor looks after this work now.", status: 409 };
   const t = await env.DB.prepare("SELECT COUNT(*) AS n, SUM(status = 'open') AS open FROM tasks WHERE id >= ? AND id < ?").bind(work, work + "￿").first<{ n: number; open: number | null }>();
-  const free = (await untouched(env, work)).n;
+  const free = (await untouched(env, work)).n + (await madeTasks(env as any).left(work)).n;
   if (t && free) { t.n += free; t.open = (t.open ?? 0) + free; }
   if (!t?.n) return { error: "No tasks under that prefix.", status: 404 };
   if (!(t.open ?? 0)) return { error: "Nothing is left to do in this work.", status: 409 };

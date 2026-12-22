@@ -136,7 +136,7 @@ let spell: { phrases: [string, string][]; words: Record<string, string> } | null
 /** A title in today's spelling (data/openiti/title-words.json); a verse quoted in it is left as it stands. */
 export function spellTitle(title: string, root = "."): string {
   spell ??= existsSync(join(root, "data/openiti/title-words.json")) ? read(join(root, "data/openiti/title-words.json")) : { phrases: [], words: {} };
-  return title.split(/(\{[^}]*\}|﴿[^﴾]*﴾)/).map((x, i) => (i % 2 ? x : spell!.phrases.reduce((s, [a, b]) => s.replaceAll(a, b), x.replace(/[\u200b-\u200f]/g, "").replace(/ و (?=[ء-ي]{2}|\d)/g, " و").replace(/إلأ/g, "الأ")).replace(/[ء-يً-ْـ]+/g, (w) => { const k = w.replace(/[ً-ْـ]/g, ""); return k === w && Object.hasOwn(spell!.words, w) ? spell!.words[w] : w; }))).join("");
+  return title.split(/(\{[^}]*\}|﴿[^﴾]*﴾)/).map((x, i) => (i % 2 ? x : spell!.phrases.reduce((s, [a, b]) => s.replaceAll(a, b), x.replace(/[\u200b-\u200f]/g, "").replace(/ک/g, "ك").replace(/ی/g, "ي").replace(/ و (?=[ء-ي]{2}|\d)/g, " و").replace(/إلأ/g, "الأ")).replace(/[ء-يً-ْـ]+/g, (w) => { const k = w.replace(/[ً-ْـ]/g, ""); return k === w && Object.hasOwn(spell!.words, w) ? spell!.words[w] : w; }))).join("");
 }
 /** The number of a volume, which each library writes in its own way («مجلد- 1», « / 2», «لسان العرب 10»), as a reader says it. */
 export function volumeTitle(title: string): string {

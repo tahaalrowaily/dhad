@@ -58,6 +58,24 @@ test("rhymed prose one reader passed over is no dispute, and does not keep the p
   assert.equal(st.places.filter((p) => p.state === "agreed").length, 2); assert.equal(st.places.filter((p) => p.state === "one").length, 2); assert.ok(st.closed); assert.equal(st.open.length, 0);
 });
 
+test("one meaning out of two dictionaries is agreement; two meanings of one root are not", () => {
+  const g = (owner: string, family: string, L: [string, string, string][]) => ({ owner, family, result: { glosses: L.map(([root, entry, explain], i) => ({ n: 1, half: "sadr", i, root, entry, explain })) }, output: { glosses: L.map(([root, entry], i) => ({ key: `1:sadr:${i}`, root, entry })) } });
+  const st = standingOf("gloss", [
+    g("x", "claude", [["هدأ", "lisan/1", "الهدأة والهدوء: السكون عن الحركات"], ["طفي", "sihah/2", "وطفا الشيء فوق الماء علا ولم يرسب"], ["خرج", "sihah/3", "والخرج والخراج: الإتاوة"]]),
+    g("y", "gpt", [["هدأ", "sihah/1", "هدأ هدءا وهدوءا: سكن"], ["طفو", "misbah/2", "طفا الشيء فوق الماء إذا علا ولم يرسب"], ["خرج", "mukhtar/3", "والخراج: غلة العبد والأمة"]])]);
+  assert.deepEqual(st.places.map((p) => p.state), ["agreed", "agreed", "open"]);
+});
+
+test("chains: a man with a و written on to him is met inside his chain, not at a namesake after it", () => {
+  const text = "حدثنا زيد وزائدة عن عمرو. ثم إن زائدة خرج.", got = fillOffsets({ task: "x", marks: [{ label: "chain", text: "حدثنا زيد وزائدة عن عمرو" }, { label: "narrator", text: "زيد" }, { label: "narrator", text: "زائدة" }] }, text);
+  assert.equal(text.slice(got.marks[2].start, got.marks[2].end), "زائدة"); assert.ok(got.marks[2].start < got.marks[0].end);
+});
+
+test("evidence: a diwan line one reader found and the program matched is no dispute", () => {
+  const r = (owner: string, family: string, refs: string[]) => ({ owner, family, result: {}, output: { verses: [{ start: 0, end: 20, meter: "طويل", poet: "زهير", refs }] } }), st = standingOf("evidence", [r("x", "claude", []), r("y", "gpt", ["poem/a/p1#3"])]);
+  assert.equal(st.open.length, 0); assert.ok(st.closed); assert.equal(st.places.find((p) => p.key.startsWith("ref:"))!.state, "one");
+});
+
 test("a name is one name wherever each reader marked it first", () => {
   const text = "دخل دمشق وخرج خالد بن يزيد من دمشق ثم قيل لخالد بن يزيد أقم بها يوم حنين وللبيهقي فيه خبر عن أبي بكر، قال البيهقي", mark = (label: string, w: string, nth = 0) => { let i = -1; for (let k = 0; k <= nth; k++) i = text.indexOf(w, i + 1); return { label, start: i, end: i + w.length }; };
   const read = (marks: any[]) => { const v = checkMarkup("names", { id: "names/b/part001", section: "names", text } as any, { task: "names/b/part001", marks }); ok(v); return v.output; };
@@ -164,6 +182,6 @@ test("two who worked alone: a piece begun a word away is one piece, a clause is 
 
 test("a print's author may have died before Christ", () => {
   const t: any = { id: "author/x", section: "author", author: "أرسطو", prints: [] };
-  const v: any = checkPrintAuthor(t, { task: t.id, name: "أرسطوطاليس", died_ce: -322, source: { url: "https://ar.example.org/a", quote: "توفي أرسطوطاليس سنة 322 قبل الميلاد" } });
+  const v: any = checkPrintAuthor(t, { task: t.id, name: "أرسطوطاليس", died_ce: -322, translator: { unknown: true }, source: { url: "https://ar.example.org/a", quote: "توفي أرسطوطاليس سنة 322 قبل الميلاد" } });
   ok(v);
 });

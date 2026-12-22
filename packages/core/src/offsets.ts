@@ -31,7 +31,13 @@ export function fillOffsets(sub: any, text: string): any {
       let i = -1, start = -1;
       // A chain, then its men: they are looked for inside it, and the next chain after it.
       if (c.label === "chain" && chainEnd > after) after = chainEnd;
-      if (want.length) {
+      // A man with a و written on to him («وزائدة») is met inside his chain before a bare namesake after it.
+      if (want.length && c.label !== "chain" && chainEnd > after) {
+        const inside = (k: number) => (k >= 0 && k + want.length <= chainEnd ? k : -1);
+        i = raw.length === want.length ? inside(at(raws, raw, after)) : -1; if (i < 0) i = inside(at(keys, want, after));
+        if (i < 0 && (want.length > 1 || want[0].length > 2) && (i = inside(joined(want, after))) >= 0) start = past(i, keys[i].length - want[0].length);
+      }
+      if (want.length && i < 0) {
         for (const from of [after, 0]) { if (i < 0 && raw.length === want.length) i = at(raws, raw, from); if (i < 0) i = at(keys, want, from); }
         for (const from of [after, 0]) if (i < 0 && (want.length > 1 || want[0].length > 2) && (i = joined(want, from)) >= 0) start = past(i, keys[i].length - want[0].length);
       }

@@ -8,6 +8,8 @@ import { morphFold } from "./morph.ts";
 import { METERS, meterKey } from "./meters.ts";
 import { matchKey } from "./normalize.ts";
 import { noSpaces } from "./transcribe.ts";
+import { carriesRoot } from "./dictionary.ts";
+import { isFunctionWord } from "./lemma.ts";
 import { RECORD_KINDS, recordPlaces } from "./records.ts";
 import { FORM_KINDS, formPlaces } from "./forms.ts";
 import { variantPlaces } from "./variants.ts";
@@ -83,6 +85,36 @@ export function sameQuotes<T extends { output?: any; section?: string }>(items: 
       const k = `${l.source?.ref ?? ""}|${l.id}|${l.reading ?? ""}|${l.line ?? ""}`, at = seen.get(k) ?? [], f = at.find((q) => cover([q.start, q.end], [l.quote.start, l.quote.end]));
       if (f) return { ...l, quote: f };
       at.push(l.quote); seen.set(k, at); return l;
+    }) } };
+  });
+}
+
+const FILLER = new Set(["يقال", "قال", "قيل", "قوله", "قولك", "قولهم", "باب", "رجل", "شيء", "فلان", "جمع", "واحد", "معني", "غير", "كان"].map(matchKey));
+/** The words of an explanation that carry its meaning: not the word explained, not «يقال», not particles. */
+const meaningWords = (explain: string, root: string): Set<string> => {
+  const out = new Set<string>(), strong = matchKey(root).replace(/[اويىءؤئ ]/g, "").length > 1; // «ألا» is in half the words
+  for (const w of matchKey(explain).split(" ")) {
+    const b = w.replace(/^(و|ف)?(ال|بال|لل|كال)?(?=...)/, "").replace(/(?<=...)(ها|هم|ات|ون|ين|ه|ا)$/, "");
+    if (b.length > 1 && !isFunctionWord(w) && !FILLER.has(b) && !(strong && carriesRoot(w, root))) { out.add(b); const bones = b.replace(/^ت(?=...)/, "").replace(/(?<=...)ت$/, "").replace(/[اويىءؤئ]/g, ""); if (bones.length > 2) out.add("~" + bones); } // «السكون»، «سكن»
+  }
+  return out;
+};
+/**
+ * One meaning told by two dictionaries is one answer, and the better for it: a later reader's gloss of the same word from
+ * the same root, whose explanation shares a word of meaning with an earlier one, takes that one's entry in the
+ * comparison. What each reader quoted stays in the result. Measured on 2026-12-22: of 141 words two readers both
+ * explained, 61 were given the same entry and nearly all the rest the same meaning out of another dictionary.
+ */
+export function sameMeanings<T extends { result?: any; output?: any; section?: string }>(items: T[], section?: string): T[] {
+  const seen = new Map<string, { root: string; entry: string; words: Set<string> }[]>();
+  return items.map((it) => {
+    if ((section ?? it.section) !== "gloss" || !Array.isArray(it.output?.glosses)) return it;
+    const said = new Map((it.result?.glosses ?? []).map((g: any) => [`${g.n}:${g.half}:${g.i}`, String(g.explain ?? "")]));
+    return { ...it, output: { ...it.output, glosses: it.output.glosses.map((g: any) => {
+      const root = matchKey(g.root ?? "").replace(/ /g, "").replace(/[ويىءؤئ]/g, "ا"), words = meaningWords(said.get(g.key) as string ?? "", g.root ?? ""), at = seen.get(g.key) ?? [];
+      const f = at.find((x) => x.entry === g.entry || (x.root === root && [...words].some((w) => x.words.has(w))));
+      if (f) return { ...g, entry: f.entry };
+      seen.set(g.key, [...at, { root, entry: g.entry, words }]); return g;
     }) } };
   });
 }
@@ -249,7 +281,7 @@ export function agreedByTwo(section: string, items: { owner: string; result: any
  */
 export function agreementShare(section: string, mine: { result: any; output: any }, others: { owner: string; result: any; output: any }[]): number | null {
   const latest = new Map<string, { result: any; output: any }>();
-  const [me, ...rest] = sameQuotes(sameMarks([{ ...mine, section, owner: "" }, ...others.map((o) => ({ ...o, section }))]));
+  const [me, ...rest] = sameMeanings(sameQuotes(sameMarks([{ ...mine, section, owner: "" }, ...others.map((o) => ({ ...o, section }))])));
   mine = me;
   for (const o of rest) latest.set(o.owner, o);
   if (!latest.size) return null;
@@ -295,7 +327,7 @@ export interface Consensus {
  */
 export function consensus(items: Contribution[]): Consensus {
   const byOwner = new Map<string, Contribution>();
-  for (const c of sameQuotes(sameMarks(items))) byOwner.set(c.owner, c);
+  for (const c of sameMeanings(sameQuotes(sameMarks(items)))) byOwner.set(c.owner, c);
   const groups = new Map<string, string[]>();
   const parts = new Map<string, { owners: Set<string>; independent: Set<string> }>();
   for (const [owner, c] of byOwner) {

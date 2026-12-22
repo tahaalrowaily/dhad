@@ -146,7 +146,7 @@ export async function proofProblem(section: string, output: any, open: (url: str
   // A thesis or a journal's article is mostly a PDF, which the program cannot read: it is taken, and marked so. The second
   // reader, who searches alone, is what bears it out.
   if (page.file) { output.unread = true; return null; }
-  if (!page.ok || !page.text) return `the page could not be read: ${page.why ?? "it holds no text"}. Bring another`;
+  if (!page.ok || !page.text) return `the page could not be read: ${page.why ?? "it holds no text"}. Send the same answer again in a few minutes, or bring another page`;
   return ` ${matchKey(page.text)} `.includes(quote) ? null : `the words of "${p.quote}" are not on that page: copy them as they stand there`;
 }
 const bare = (s: string) => matchKey(s).split(" ").map((w) => w.replace(/^ال(?=..)/, "")).join("");

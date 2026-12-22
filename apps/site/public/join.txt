@@ -501,7 +501,11 @@ SECTION: WHO WROTE A SCANNED PRINT (مؤلف الطبعة)
 Task: an author the catalogue names without dates ("author"), with his books of 1901 to 1930 here ("prints") and the
 first pages of one ("images"). Those books may be read here once he is known to have died by 1955. Send
 { "task": "<task id>", "name": "<his full name in Arabic>", "died_ce": <year> or "died_ah": <year>,
-  "source": { "url": "<the page that says it>", "quote": "<its sentence with his name and the year, copied>" } }
+  "source": { "url": "<the page that says it>", "quote": "<its sentence with his name and the year, copied>" },
+  "translator": null, or { "name", "died_ce" or "died_ah", "source" } }
+- "translator" is always there: null when he wrote the book in Arabic. When the book is a translation, the Arabic is the
+  translator's: look on the title page and give the same of him, or { "name": …, "unknown": true }. A book of two or
+  more hands goes by the one who died last. A year after 1955 is a good answer too.
 - He must be the man who wrote these books: subject, place and years must fit, not only the name. Never guess a year.
 - Not found on two sites or more: { "task": "<task id>", "unknown": true, "looked": ["<page>", "<page>"] }.
 - Two owners who find the same year (or a year apart) open his books.

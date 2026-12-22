@@ -311,6 +311,7 @@ export function checkIrabSubmission(task: IrabTask, sub: IrabSubmission, opts: {
     for (const half of ["sadr", "ajuz"] as const) {
       // A token with no letter (a pause sign of the Quran's text, «ۛ») is not a word to parse.
       const words = line[half].split(/\s+/).filter((w) => /[ء-يٱ]/.test(w)), parsed = got[half];
+      if (!words.length && parsed == null) continue; // a verse of the Quran has no second half
       if (!Array.isArray(parsed) || parsed.length !== words.length) { faults.push(`line ${line.n} ${half}: give one entry for each of its ${words.length} words`); continue; }
       parsed.forEach((w, i) => { try {
         if (String(w?.w).normalize("NFC") !== words[i].normalize("NFC")) throw new Error(`line ${line.n} ${half} word ${i + 1}: «${w?.w}» is not «${words[i]}» as vowelled (copy the word with its vowels)`);

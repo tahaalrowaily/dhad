@@ -11,7 +11,7 @@
 // families. A vague answer («حرف») that fits both sides of a dispute backs neither. And «I cannot» is not an answer: it
 // neither agrees nor disputes, so a line one AI gave up on waits for a second reader, not for a judge.
 
-import { sameReading, irabKey, partsOf, sameMarks, sameQuotes, nearKeys } from "./consensus.ts";
+import { sameReading, irabKey, partsOf, sameMarks, sameMeanings, sameQuotes, nearKeys } from "./consensus.ts";
 import { matchKey } from "./normalize.ts";
 import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
 import { FORM_KINDS, formPlaces, relateForms } from "./forms.ts";
@@ -91,6 +91,9 @@ const passed = (a: string) => a === "unscannable" || a === "unknown" || a === "u
 /** Kinds where a reader finds things: what one found and another passed over is a difference to settle. */
 const finds = (section: string) => (SETS.has(section) && section !== "saj") || MARKED.has(section) || section === "scanhead"; // rhymed prose one reader passed over is not denied: the program proved its rhyme
 
+/** A line of a diwan the program itself matched to the quoted verse: one reader finding it and another not is no dispute. */
+const proven = (section: string, key: string) => section === "evidence" && key.startsWith("ref:");
+
 // ---------- how two answers for one place stand to each other ----------
 
 /** same: one answer. finer: `b` says more than `a` (or the other way) and nothing in them contradicts. */
@@ -145,7 +148,7 @@ const detail = (s: string) => s.split("+").filter((p, i) => i && ENDING.test(p.s
 /** Each person's latest reading, and what it says for each place. */
 function readAt(section: string, readings: Reading[], group: (owner: string) => string) {
   const latest = new Map<string, Reading>();
-  for (const r of sameQuotes(sameMarks(readings.map((r) => ({ ...r, section }))), section)) latest.set(group(r.owner), r);
+  for (const r of sameMeanings(sameQuotes(sameMarks(readings.map((r) => ({ ...r, section }))), section), section)) latest.set(group(r.owner), r);
   const L = [...latest], typed = section === "scan" ? typedPlaces(L.map(([, r]) => r)) : null;
   const read = L.map(([who, r], i) => ({ who, family: r.family, at: typed ? typed[i] : placesOf(section, r.result, r.output) }));
   for (const [i, r] of read.entries()) for (const e of read.slice(0, i)) for (const [k, to] of nearKeys(section, e.at.keys(), r.at.keys())) { r.at.set(to, r.at.get(k)!); r.at.delete(k); }
@@ -202,8 +205,8 @@ export function layOver(a: string[], b: string[], say: string[] = b): Map<number
 export interface Standing { places: Place[]; closed: boolean; waiting: number; open: string[]; readers: number }
 export function standingOf(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Standing {
   const places = settle(section, readings, thirds, group), readers = new Set(readings.map((r) => group(r.owner))).size;
-  const met = CHOSEN.has(section) && new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1;
-  const waiting = met ? 0 : places.filter((p) => p.state === "one").length, open = openPlaces(places);
+  const two = new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1, met = CHOSEN.has(section) && two;
+  const waiting = met ? 0 : places.filter((p) => p.state === "one" && !(two && proven(section, p.key))).length, open = openPlaces(places);
   // Two readers who both found nothing agree on it, when they are of two families.
   const nothing = !places.length && new Set(readings.map((r) => r.family).filter(Boolean)).size > 1 && readers > 1;
   return { places, closed: nothing || (places.length > 0 && !waiting && !open.length), waiting: places.length ? waiting : nothing ? 0 : 1, open, readers };
@@ -255,7 +258,7 @@ function agreedScan(latest: Reading[], places: Place[], at: Map<string, string>[
 export function settle(section: string, readings: Reading[], thirds: Third[] = [], group: (owner: string) => string = (o) => o): Place[] {
   const { read, keys } = readAt(section, readings, group);
   const places = keys.map((key): Place => {
-    const said = read.flatMap((r) => { const a = r.at.get(key); return a !== undefined ? [{ who: r.who, family: r.family, a }] : finds(section) ? [{ who: r.who, family: r.family, a: "no" }] : []; });
+    const said = read.flatMap((r) => { const a = r.at.get(key); return a !== undefined ? [{ who: r.who, family: r.family, a }] : finds(section) && !proven(section, key) ? [{ who: r.who, family: r.family, a: "no" }] : []; });
     const tried = said.filter((v) => !passed(v.a)), votes = tried.length ? tried : said;
     const later = thirds.filter((t) => t.answers[key]?.length && !votes.some((v) => v.who === group(t.owner)));
     const sides = sidesOf(section, votes), owners = votes.map((v) => v.who);

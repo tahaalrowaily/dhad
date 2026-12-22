@@ -56,8 +56,12 @@ const wordsIn = (ws: string[], head: string, nis: Set<string>) => {
 export function nameInEntry(words: string, entry: string): boolean {
   // «أبي وهو عبد الله بن المثنى», «أبيه علي»: the kin word before the name says who he is to the man before, not his name.
   const span = words.replace(/^\s*(?:و|ف)?(?:أبي|أبيه|أبوه|ابنه|ابنته|أخيه|أخوه|أخي|جده|جدي|عمه|عمي|خاله|مولاه|زوجته|امرأته)\s+(?:و?هو\s+|و?هي\s+|يعني\s+)?(?=\S)/, "");
-  const ws = named(span);
-  return !!ws.length && wordsIn(ws, " " + namePart(entry).join(" ") + " ", nisbasOf(span));
+  const ws = named(span), name = " " + namePart(entry).join(" ") + " ";
+  if (!ws.length) return false;
+  if (wordsIn(ws, name, nisbasOf(span))) return true;
+  // «وزائدة»: the و that joins him to the man before is no letter of his name.
+  const bare = span.trim().replace(/^[وف](?=\S{3})/, ""), bs = named(bare);
+  return bare !== span.trim() && !!bs.length && wordsIn(bs, name, nisbasOf(bare));
 }
 
 /** A first name from a run of words: one word, or two for عبد X / أبو X / ابن X. */

@@ -36,6 +36,12 @@ test("rijal: the name, the generations and the narrator himself are held", () =>
   assert.equal(checkRijal(task, { task: task.id, links: [] } as any, narrators).verdict, "REJECTED");
 });
 
+test("rijal: where the print's generation denies a man's own death year, the years decide", () => {
+  const N = new Map([["bio/taqrib/0004", "بكر بن عمر الكوفي ثقة من الحادية عشرة مات سنة أربع ومائتين"], ["bio/taqrib/0005", "بكر بن عمر الكوفي ثقة من الحادية عشرة مات سنة تسعين ومائتين"]]);
+  const t = { ...task, unit: { id: "bio/taqrib/0006", title: "سعد", text: "سعد بن زيد ثقة من العاشرة مات سنة سبع وخمسين ومائتين" }, teachers: ["بكر بن عمر"], students: [] }, with_ = (who: string) => checkRijal(t, { task: t.id, same: true, links: [{ role: "teacher", n: 0, who }] } as any, N).verdict;
+  assert.equal(with_("bio/taqrib/0004"), "ACCEPTED"); assert.equal(with_("bio/taqrib/0005"), "REJECTED");
+});
+
 test("rijal: the lists are cut from the entry; owners gathered", () => {
   const { teachers, students } = listsOf("فلان. روى عن: زيد بن عمرو (خ م) ، وخالد بن سعيد (د) . روى عنه: سالم بن نافع، وعلي. قال فلان");
   assert.deepEqual(teachers, ["زيد بن عمرو", "خالد بن سعيد"]);

@@ -7,6 +7,7 @@
 
 import { tellFaults } from "./faults.ts";
 import { generationOf, nameInEntry } from "./isnad.ts";
+import { readTaqrib } from "./heritage.ts";
 
 export const RIJAL_CHECKER_VERSION = "rijal-0.2.0";
 const MOST = 60;
@@ -37,7 +38,7 @@ export function checkRijal(task: RijalTask, sub: RijalSubmission, narrators: Map
   }
   if (!ls.length) return no("Link at least one name you are sure of (or say \"same\": false).");
   if (ls.length > MOST) return no(`At most ${MOST} links in one submission.`);
-  const mine = generationOf(task.unit.text), seen = new Set<string>(), out: any[] = [], faults: string[] = [];
+  const mine = generationOf(task.unit.text), died = readTaqrib(task.unit.text).death, seen = new Set<string>(), out: any[] = [], faults: string[] = [];
   for (const [i, l] of ls.entries()) {
     const at = `link ${i + 1}`, list = l?.role === "teacher" ? task.teachers : l?.role === "student" ? task.students : null;
     if (!list) { faults.push(`${at}: "role" is teacher or student`); continue; }
@@ -51,8 +52,9 @@ export function checkRijal(task: RijalTask, sub: RijalSubmission, narrators: Map
     if (!entry) { faults.push(`${at}: unknown Taqrib entry ${l.who}`); continue; }
     const name = list[l.n];
     if (!nameInEntry(name, entry)) { faults.push(`${at}: «${name}» is not the name in ${l.who}`); continue; }
-    const g = generationOf(entry);
-    if (mine !== null && g !== null) {
+    const g = generationOf(entry), year = readTaqrib(entry).death, fits = year !== null && died !== null && (l.role === "teacher" ? year <= died : year >= died);
+    // The print gives some men a generation their own death year denies (bio/taqrib/6114: «من الحادية عشرة», died 204): the years decide.
+    if (mine !== null && g !== null && !fits) {
       if (l.role === "teacher" && g > mine) { faults.push(`${at}: ${l.who} is of generation ${g}, later than the narrator's (${mine}): he cannot be his teacher`); continue; }
       if (l.role === "student" && g < mine) { faults.push(`${at}: ${l.who} is of generation ${g}, earlier than the narrator's (${mine}): he cannot be his student`); continue; }
     }

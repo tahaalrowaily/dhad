@@ -40,7 +40,10 @@ export async function openPage(url: string): Promise<Opened> {
     if (typeof got === "string") return { ok: false, why: got };
     try { return archiveRecord(key.slice(8), JSON.parse(new TextDecoder().decode(got.bytes))); } catch { return { ok: false, why: "its record could not be read" }; }
   }
-  const got = await read(url.trim(), "text/html,text/plain,application/json;q=0.8,*/*;q=0.1");
+  const kinds = "text/html,text/plain,application/json;q=0.8,*/*;q=0.1";
+  let got = await read(url.trim(), kinds);
+  // A small site that drops one call often answers the next.
+  if (got === "no answer" || (typeof got === "string" && /^answer 5/.test(got))) { await new Promise((r) => setTimeout(r, 1500)); got = await read(url.trim(), kinds); }
   if (typeof got === "string") return { ok: false, why: got };
   const type = got.res.headers.get("content-type") ?? "";
   if (!/^(text\/|application\/(xhtml|xml|json|tei))/i.test(type)) return { ok: false, ...(/^application\/pdf/i.test(type) ? { file: true as const } : {}), why: `it is a file (${type.split(";")[0] || "unknown"}), not a page of text` };

@@ -46,7 +46,8 @@ export function moreTasks(books: any[], old: AuthorTask[], review: { out: string
 /** The death years two different owners gave for one author, at most a year apart (a Hijri year straddles two). */
 export function agreedDeaths(rows: { task_id: string; owner: string; output: any }[]): Map<string, { died_ce: number; url: string }> {
   const by = new Map<string, Map<string, any>>(), out = new Map<string, { died_ce: number; url: string }>();
-  for (const r of rows) { const o = typeof r.output === "string" ? JSON.parse(r.output) : r.output; if (o?.died_ce == null) continue; if (!by.has(r.task_id)) by.set(r.task_id, new Map()); by.get(r.task_id)!.set(r.owner, o); }
+  for (const r of rows) { const o = typeof r.output === "string" ? JSON.parse(r.output) : r.output; if (o?.died_ce == null || o.last === null) continue; // a translator whose years nobody found keeps the print shut
+    if (!by.has(r.task_id)) by.set(r.task_id, new Map()); by.get(r.task_id)!.set(r.owner, { ...o, died_ce: o.last ?? o.died_ce }); } // the last to die of the author and his translator
   for (const [id, owners] of by) {
     const os = [...owners.values()];
     const pair = os.flatMap((a, i) => os.slice(i + 1).map((b) => [a, b])).find(([a, b]) => Math.abs(a.died_ce - b.died_ce) <= 1);

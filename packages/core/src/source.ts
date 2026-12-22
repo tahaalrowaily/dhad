@@ -59,7 +59,7 @@ const COMMON = new Set(["ديوان", "كتاب", "شرح", "شعر", "ابن", 
 export function names(task: Pick<SourceTask, "what" | "title" | "author">, said: string): boolean {
   const list = (s: string) => s.replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ").split(/\s+/).map((w) => matchKey(w).replace(/^(وال|بال|لل|ال)/, "")).filter((w) => w.length > 1), has = new Set(list(said)), own = (s: string) => [...new Set(list(s).filter((w) => !COMMON.has(w)))];
   if (task.what === "poem") return own(task.author).some((w) => has.has(w));
-  const t = own(task.title.split(/[=:،(]/)[0]); // the title before its explanation («… = حاشية …»)
+  const head = own(task.title.split(/[=:،(]/)[0]), t = head.length ? head : own(task.title); // the title before its explanation («… = حاشية …»)
   return t.length > 0 && t.filter((w) => has.has(w)).length >= Math.max(Math.min(2, t.length), Math.ceil(t.length * 0.6));
 }
 

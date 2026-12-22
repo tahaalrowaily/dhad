@@ -1,0 +1,40 @@
+// An agent copies the words it means; the place where they stand is the program's to find. Quotations, verses, rhymed
+// clauses and marks may come with "text" in place of "start" and "end": the first run of the same words (vowels and line
+// breaks aside) after the one before it, else anywhere in the text. Used by the CLI and by the server alike, so an agent
+// that sends its work straight to the API needs no counting either.
+import { matchKey } from "./normalize.ts";
+import { words } from "./baseline.ts";
+import { MARKUP } from "./markup.ts";
+
+/** Kinds whose answers name places in the task's text. */
+const PLACED = new Set(["citation", "evidence", "saj", ...Object.keys(MARKUP)]);
+
+/** The submission with every "text" turned into its place. Throws, in words for the agent, where the words are not there. */
+export function fillOffsets(sub: any, text: string): any {
+  const list = (L: any[]) => {
+    const ws = words(text), keys = ws.map((w) => w.key);
+    const find = (want: string[], from: number) => { for (let i = from; i + want.length <= keys.length; i++) if (want.every((k, j) => keys[i + j] === k)) return i; return -1; };
+    let after = 0;
+    return L.map((c: any) => {
+      if (!c || typeof c !== "object" || (typeof c.start === "number" && typeof c.end === "number")) return c;
+      if (!c.text) throw new Error('Each one needs its words in "text", copied from the task (or its start and end).');
+      const want = matchKey(String(c.text)).split(" ").filter(Boolean);
+      let i = want.length ? find(want, after) : -1;
+      if (i < 0 && want.length) i = find(want, 0);
+      if (i < 0) throw new Error(`These words are not in the text as written: «${String(c.text).slice(0, 120)}». Copy them from the task.`);
+      after = i + want.length;
+      const { text: _, ...rest } = c;
+      return { ...rest, start: ws[i].start, end: ws[i + want.length - 1].end };
+    });
+  };
+  if (Array.isArray(sub?.marks)) return { ...sub, marks: list(sub.marks).map((m: any, i: number) => (sub.marks[i]?.pair ? { ...m, pair: list([sub.marks[i].pair])[0] } : m)) };
+  if (Array.isArray(sub?.runs)) return { ...sub, runs: sub.runs.map((r: any) => (Array.isArray(r?.clauses) ? { ...r, clauses: list(r.clauses) } : r)) };
+  if (Array.isArray(sub?.claims)) return { ...sub, claims: list(sub.claims) };
+  if (Array.isArray(sub?.verses)) return { ...sub, verses: list(sub.verses) };
+  return sub;
+}
+/** The same for a task of any kind: a kind whose answers name no places is returned as it is. */
+export function withPlaces(task: { section: string; text?: string }, sub: any): { sub: any } | { problem: string } {
+  if (!PLACED.has(task.section) || typeof task.text !== "string") return { sub };
+  try { return { sub: fillOffsets(sub, task.text) }; } catch (e) { return { problem: (e as Error).message }; }
+}

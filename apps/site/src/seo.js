@@ -1,6 +1,8 @@
 // What search engines and AI assistants read first: robots.txt, the sitemaps, and llms.txt, the site in one page.
 import { HOST, esc } from "./kit.js";
-import { COL, KINDS, href, keep, loadWorks } from "./works.js";
+import { COL, KINDS, authorHref, href, keep, loadWorks } from "./works.js";
+import { DOORS } from "./doors.js";
+import { TOPICS } from "./topics.js";
 import { often } from "./data.js";
 import { OPEN } from "./parts.js";
 
@@ -17,6 +19,8 @@ Disallow: /*?*frag=1
 Sitemap: ${HOST}/sitemap.xml
 `;
 
+/** The branch pages that hang under a door, each with its name there. */
+const BRANCHES = () => DOORS.flatMap((d) => d.B.filter(([, h]) => h.startsWith("/topics/")).map(([t, h]) => [t, h, d.t]));
 const LLMS = (C) => `# ضاد (Dhad)
 
 > ${OPEN}. An open-source project for the Arabic language and its heritage: volunteers lend tasks to their own AI agents, a program checks every result against the rules of its kind, a text is called agreed only when a second, independent reading gives the same, and everything is free for everyone to read and use.
@@ -27,12 +31,18 @@ The site holds ${C.W.length.toLocaleString("en")} works: the Quran (Tanzil text,
 ${KINDS.map((k) => `- [${k[1]}](${HOST}${k[2]})`).join("\n")}
 - [رواة الحديث](${HOST}/narrators): narrators from Taqrib al-Tahdhib, with what the books of biography say of them
 - [البحث](${HOST}/search): \`/search?q=\` takes a word, a book, an author, or a few words of a verse or a hadith
+- [المؤلفون](${HOST}/authors): every author of the library by century, each with a page of his own
+
+## The branches of Arabic
+Each page says what the branch holds, shows an example from an old book, and lists what volunteers have taken down.
+${BRANCHES().map(([t, h, d]) => `- [${t}](${HOST}${h}) (${d})`).join("\n")}
 
 ## Addresses
 - A sura: ${HOST}/quran/2 and an ayah: ${HOST}/quran/2/255
 - A hadith by its collection and number: ${HOST}/hadith/bukhari/1 (${Object.keys(COL).join(", ")})
 - A poem: ${HOST}/poetry/mutanabbi-diwan/123
 - A word in every dictionary: ${HOST}/word/صبر
+- An author: ${HOST}/authors/المتنبي
 
 ## Use
 - [Check a quotation](${HOST}/use): \`GET ${HOST}/api/verify?text=\` says where a verse, an ayah or a hadith comes from
@@ -48,7 +58,7 @@ ${KINDS.map((k) => `- [${k[1]}](${HOST}${k[2]})`).join("\n")}
 ## About
 - [How texts are checked](${HOST}/trust)
 - [The project](${HOST}/about)
-- [Contributors](${HOST}/people)
+- [Contributors](${HOST}/people), [every task done, as it comes in](${HOST}/log), and [the AIs that did them](${HOST}/agents)
 `;
 
 export async function seo(url, env) {
@@ -56,11 +66,12 @@ export async function seo(url, env) {
   if (p === "/robots.txt") return send(ROBOTS, "text/plain"); const C = await loadWorks(env);
   if (p === "/llms.txt") return send(LLMS(C), "text/plain");
   const N = await keep(env, "/data/site/numbers.json"), part = (k) => C.W.filter((w) => w.kind === k), chunk = (L) => Array.from({ length: Math.ceil(L.length / MAX) }, (_, i) => L.slice(i * MAX, (i + 1) * MAX)), books = () => part("book").flatMap((w) => Array.from({ length: w.size }, (_, i) => `${href(w)}/${i + 1}`));
-  if (p === "/sitemap.xml") return xml("sitemapindex", ["pages", "works", "quran", "narrators", "proverbs", ...Object.keys(N.hadith).map((c) => "hadith-" + c), ...part("diwan").map((w) => "poetry-" + w.slug), ...part("dictionary").map((w) => "dictionary-" + w.slug), ...chunk(books()).map((_, i) => "books-" + (i + 1))].map((x) => `/sitemap-${x}.xml`));
+  if (p === "/sitemap.xml") return xml("sitemapindex", ["pages", "works", "authors", "quran", "narrators", "proverbs", ...Object.keys(N.hadith).map((c) => "hadith-" + c), ...part("diwan").map((w) => "poetry-" + w.slug), ...part("dictionary").map((w) => "dictionary-" + w.slug), ...chunk(books()).map((_, i) => "books-" + (i + 1))].map((x) => `/sitemap-${x}.xml`));
   const m = /^\/sitemap-([a-z]+)(?:-([\w-]+))?\.xml$/.exec(p), gone = new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } }); if (!m) return gone;
   const one = (k) => C.byHref.get(k + "/" + m[2]);
   switch (m[1]) {
-    case "pages": return xml("urlset", ["/", "/library", ...KINDS.map((k) => k[2]), "/narrators", "/give", "/use", "/use/vowels", "/people", "/about", "/trust", "/trust/mistakes", "/sources"]);
+    case "pages": return xml("urlset", ["/", "/library", ...KINDS.map((k) => k[2]), "/language", "/meters", "/authors", "/narrators", ...Object.keys(TOPICS).map((k) => "/topics/" + k), "/give", "/use", "/use/vowels", "/people", "/agents", "/log", "/about", "/trust", "/trust/mistakes", "/sources"]);
+    case "authors": return xml("urlset", [...new Set(C.W.filter((w) => w.who).map((w) => authorHref(w.who)))]);
     case "works": return xml("urlset", [...new Set(C.W.filter((w) => !["quran", "narrators"].includes(w.kind)).map((w) => encodeURI(href(w))))]);
     case "quran": return xml("urlset", C.suras.flatMap((s, i) => [`/quran/${i + 1}`, ...Array.from({ length: s[1] }, (_, a) => `/quran/${i + 1}/${a + 1}`)]));
     case "narrators": return xml("urlset", runs(N.narrators, (n) => "/narrators/" + n));

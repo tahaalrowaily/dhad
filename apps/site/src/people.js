@@ -1,6 +1,6 @@
 // The contributors: their names stand where the work stands.
-import { I, N, esc, num } from "./kit.js";
-import { WK, done, face, nameOf } from "./parts.js";
+import { esc, num } from "./kit.js";
+import { WK } from "./parts.js";
 import { enc, often } from "./data.js";
 import { taskName } from "./tasks.js";
 
@@ -23,6 +23,4 @@ export async function totals(env) {
   return { ok: sum("ACCEPTED"), no: sum("REJECTED") };
 }
 export const workLink = ([, t, h]) => (h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t));
-/** The block that carries them on the home page. */
-export const peopleBand = (L, ok, last) => `<section class="pb"><div><header><h2>المساهمون</h2>${ok ? `<p>قُبل لهم ${N(ok)} عمل حتى الآن، وكل عمل يبقى باسم صاحبه.</p>` : ""}</header><ol class="pb-l">${L.map((p) => `<li><a href="/people/${encodeURIComponent(p.h)}">${face(p.h, 72)}<bdi dir="ltr">${esc(p.h)}</bdi><span><b>${done(p.n)}</b><i>${serve(p)}</i></span></a></li>`).join("")}<li class="nx"><a href="/give"><span class="fc-i">${I.plus}</span><em>وهنا مكان اسمك</em></a></li></ol><div class="pb-f">${last.length ? `<h3>آخر ما قُبل</h3>${last.slice(0, 3).map((r) => `<p>${workLink(r)} ${nameOf(r[0])}</p>`).join("")}` : ""}<a class="more" href="/people">كل المساهمين${I.go}</a></div></div></section>`;
 export { enc, num };

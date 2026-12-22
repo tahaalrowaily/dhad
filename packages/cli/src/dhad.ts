@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import { join } from "node:path";
 import {
   scanHemistich, findMeters, feetArabic, checkMeterSubmission, checkVerseSubmission, checkEntrySubmission, checkMorphSubmission, checkLemmaSubmission, checkIrab, checkSajSubmission, checkMarkup, MARKUP, checkScanSubmission, RECORD_KINDS, FORM_KINDS, checkForm, checkRecords, checkBioSubmission, checkProverbAcross, checkWit, checkLinks, LINK_KINDS, checkTitlePage, checkWd, checkPrintAuthor, checkHarakat, checkTakhrij, checkLost, morphFold, words, matchKey, checkSpellSubmission,
-  type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues,
+  DOOR_KINDS, kindOfDoor, type MeterTask, type MeterSubmission, sourceIssuesProblem, splitSourceIssues, withPlaces,
 } from "../../core/src/index.ts";
 import { loadQuran, loadPoems } from "../../../tools/citation-tasks.ts";
 import { describe, Session, WORK, ar, mahamm, standing } from "./friendly.ts";
@@ -36,6 +36,8 @@ const HELP = `dhad: work on Dhad tasks with your own agent
   dhad next --section any [--model <name>]
                                          let the site choose: first what closes work already begun (places where two
                                          AIs differ, items waiting for a second reader), then new work
+  dhad next --door <quran|hadith|poetry|books|lang|people>
+                                         a task from that door of the site, whatever its kind
   dhad next --section third              places where two AIs differ, for a third to settle
   dhad next [--section meter|citation|dictionary|evidence|morph|lemma|irab|saj|gloss|structure|isnad|said|names|purpose|rhetoric|scan|bio|proverb|translate]
                                          lease one task and save it to ${TASK_DIR}/
@@ -123,36 +125,10 @@ async function api(path: string, init: RequestInit = {}, quiet = 0): Promise<any
   return data;
 }
 
-/**
- * Citation claims may give "text" (the quoted words, vowels and line breaks don't matter) instead of
- * offsets. The offsets are filled in from the part: the first run of matching words after the
- * previous claim, else anywhere in the part.
- */
-function fillOffsets(sub: any, partText: string) {
-  // Rhymed-prose clauses and evidence verses use the same filling: "text" becomes start and end.
-  // Marks (and a mark's pair) too.
-  if (Array.isArray(sub.marks)) return { ...sub, marks: fillOffsets({ claims: sub.marks.map((m: any) => ({ ...m, pair: undefined })) }, partText).claims.map((m: any, i: number) => ({ ...m, ...(sub.marks[i].pair ? { pair: fillOffsets({ claims: [sub.marks[i].pair] }, partText).claims[0] } : {}) })) };
-  if (Array.isArray(sub.runs)) return { ...sub, runs: sub.runs.map((r: any) => ({ ...r, clauses: fillOffsets({ claims: r.clauses }, partText).claims })) };
-  if (Array.isArray(sub.verses) && !Array.isArray(sub.claims)) { const r = fillOffsets({ claims: sub.verses }, partText); return { ...sub, verses: r.claims }; }
-  if (!Array.isArray(sub.claims)) return sub;
-  const ws = words(partText), keys = ws.map((w) => w.key);
-  const find = (want: string[], from: number) => {
-    for (let i = from; i + want.length <= keys.length; i++) if (want.every((k, j) => keys[i + j] === k)) return i;
-    return -1;
-  };
-  let after = 0;
-  sub.claims = sub.claims.map((c: any) => {
-    if (typeof c.start === "number" && typeof c.end === "number") return c;
-    if (!c.text) fail("Each claim needs start and end offsets, or the quoted words in \"text\".");
-    const want = matchKey(c.text).split(" ").filter(Boolean);
-    let i = find(want, after);
-    if (i < 0) i = find(want, 0);
-    if (i < 0) fail(`These words are not in the part as written: «${c.text}». Copy them from the task text.`);
-    after = i + want.length;
-    const { text, ...rest } = c;
-    return { ...rest, start: ws[i].start, end: ws[i + want.length - 1].end };
-  });
-  return sub;
+/** The answer with the words it copies turned into their places in the text (core offsets.ts, as the server does). */
+function placed(task: any, sub: any) {
+  const r = withPlaces(task, sub);
+  return "problem" in r ? fail(r.problem) : r.sub;
 }
 
 function printVerdict(v: { verdict: string; reason?: string; checker: string; output?: unknown; points?: number }) {
@@ -164,6 +140,13 @@ function printVerdict(v: { verdict: string; reason?: string; checker: string; ou
   if (Array.isArray(out)) for (const c of out) console.log(`  ${c.novelty.padEnd(7)} ${c.label.padEnd(5)} ${c.start}-${c.end}  ${c.refs.join(", ")}`);
   if (typeof v.points === "number") console.log(`points if submitted: ${v.points}`);
   if (out?.unscannable?.length) console.log(`  unscannable: ${out.unscannable.map((u: any) => u.n).join(", ")}`);
+}
+
+/** A kind of work of a door that has tasks open now. */
+async function kindIn(door: string): Promise<string> {
+  if (!DOOR_KINDS[door]) fail(`No such door: ${door}. The doors: ${Object.keys(DOOR_KINDS).join(", ")}.`);
+  const stats = await fetch(API + "/api/stats").then((r) => r.json()).catch(() => null) as any, open = new Set((stats?.tasks ?? []).filter((t: any) => t.status === "open" && t.n > 0).map((t: any) => t.section));
+  return kindOfDoor(door, (k) => !open.size || open.has(k)) ?? fail(`Nothing is open in this door now: ${door}.`);
 }
 
 async function main() {
@@ -200,7 +183,7 @@ async function main() {
     if (task.section === "verse") return printVerdict(checkVerseSubmission(task, sub));
     // The server holds what these checks read (the found quotations, the Taqrib entries a chain links to, …).
     if (task.section === "citation" || task.section === "evidence" || task.section === "gloss" || task.section === "proverb" || task.section === "oss" || task.section === "isnad" || task.section === "third") {
-      const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: fillOffsets(sub, task.text) }) });
+      const v = await api("/api/check", { method: "POST", body: JSON.stringify({ task: task.id, lease: readJson<any>(tfile).lease?.id, result: placed(task, sub) }) });
       return printVerdict(v);
     }
     if (task.section === "terms") return printVerdict(checkTerms(task, sub));
@@ -211,7 +194,7 @@ async function main() {
     if (task.section === "choose") return printVerdict(checkChoose(task, sub));
     if (task.section === "morph") return printVerdict(checkMorphSubmission(task, sub));
     if (task.section === "irab") return printVerdict(checkIrab(task, sub, { strict: true }));
-    if (task.section === "saj") return printVerdict(checkSajSubmission(task, fillOffsets(sub, task.text)));
+    if (task.section === "saj") return printVerdict(checkSajSubmission(task, placed(task, sub)));
     if (task.section === "scan") return printVerdict(checkScanSubmission(task, sub));
     if (task.section === "bio") return printVerdict(checkBioSubmission(task, sub));
     if (task.section === "pacross") return printVerdict(checkProverbAcross(task, sub));
@@ -227,7 +210,7 @@ async function main() {
     // Here the letters are held to your own copy: the server holds them to the page as two owners agreed it.
     if (task.section === "harakat") { const own: any = checkScanSubmission({ ...task, section: "scan" }, { ...sub, task: task.id }); return printVerdict(checkHarakat(task, sub, own.output?.key ?? null)); }
     if (task.section === "spell") return printVerdict(checkSpellSubmission(task, sub));
-    if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, fillOffsets(sub, task.text), undefined, { strict: true }));
+    if (MARKUP[task.section]) return printVerdict(checkMarkup(task.section, task, placed(task, sub), undefined, { strict: true }));
     if (task.section === "lemma") {
       // Roots the dictionaries have, from the list in this repository.
       const roots = new Set(readFileSync(new URL("../../../data/dictionaries/roots.txt", import.meta.url), "utf8").split(/\r?\n/).filter(Boolean));
@@ -305,9 +288,11 @@ async function main() {
   }
 
   if (cmd === "next") {
-    const here = arg("--work") ? await workOf(arg("--work")!) : arg("--section") || arg("--task") || arg("--prefix") ? null : new Session(TASK_DIR).work() as WorkAt | null;
+    const here = arg("--work") ? await workOf(arg("--work")!) : arg("--section") || arg("--door") || arg("--task") || arg("--prefix") ? null : new Session(TASK_DIR).work() as WorkAt | null;
     // «any»: the site chooses (apps/api siteChoice).
-    const section = arg("--section") ?? "meter";
+    // --door: any kind of work under one of the site's six doors (core doors.ts), of those that have something open.
+    const door = arg("--door"), byDoor = door ? await kindIn(door) : null;
+    const section = byDoor ?? arg("--section") ?? "meter";
     // --task <id>: one chosen item (an open one, or a done one to confirm); --prefix: one collection.
     const before = new Session(TASK_DIR), last = before.events().filter((e) => e.event === "next").at(-1)?.section;
     // Which AI this is, so the site gives it what another kind of AI read, never what its own kind did.
@@ -375,8 +360,10 @@ async function main() {
       return;
     }
     for (const [s, [wa, we]] of Object.entries(WORK)) console.log(`  ${s.padEnd(10)} ${String(open.get(s) ?? 0).padStart(7)} open   ${we}  |  ${wa}`);
+    console.log("  The site's six doors, for an owner who named one:");
+    for (const [d, x] of Object.entries(DOOR_KINDS)) console.log(`  --door ${d.padEnd(8)} ${x.name[1]}  |  باب ${x.name[0]}`);
     console.log("  For a first run: meter (poems) or scan (old printed pages) are the easiest to start with.");
-    console.log(`  Next: dhad next --section <name>`);
+    console.log(`  Next: dhad next --section <name>   (or --door <name>, or --section any)`);
     return;
   }
 
@@ -442,7 +429,7 @@ async function main() {
     let sub = readJson<any>(file);
     const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
     const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
-    if (saved.task.section === "citation" || saved.task.section === "evidence" || saved.task.section === "saj" || MARKUP[saved.task.section]) sub = fillOffsets(sub, saved.task.text);
+    sub = placed(saved.task, sub);
     const data = await api("/api/submit", { method: "POST", body: JSON.stringify({
       task: sub.task, lease, agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown",
       model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown", result: sub,
@@ -468,7 +455,7 @@ async function main() {
     let sub = readJson<any>(file);
     const saved = existsSync(taskPath(sub.task)) ? readJson<any>(taskPath(sub.task)) : undefined;
     const lease = saved?.lease?.id ?? fail(`No saved lease for ${sub.task}. Run dhad next first.`);
-    if (saved.task.section === "citation" || saved.task.section === "evidence" || saved.task.section === "saj" || MARKUP[saved.task.section]) sub = fillOffsets(sub, saved.task.text);
+    sub = placed(saved.task, sub);
     const data = await api("/api/checker-reports", { method: "POST", body: JSON.stringify({
       task: sub.task, lease, result: sub, note, evidence: arg("--evidence"),
       agent: arg("--agent") ?? process.env.DHAD_AGENT ?? "unknown", model: arg("--model") ?? process.env.DHAD_MODEL ?? "unknown",

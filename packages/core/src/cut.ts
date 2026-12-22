@@ -16,6 +16,19 @@ export function cutText(raw: string, from = 0, to = raw.length): string {
     .replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{2,}/g, "\n").trim();
 }
 
+/** Page marks of a shape cutText does not know («PageVXXP0010», «PageVW0P028A»), taken out of a passage; its places move back with the words. */
+export function dropMarks(text: string, places: [number, number][]): { text: string; places: [number, number][] } {
+  const mark = /[^\S\n]?PageV\w*(?=\n|$)|PageV\w*[^\S\n]?/g, gone: [number, number][] = [...text.matchAll(mark)].map((m) => [m.index, m[0].length]);
+  if (!gone.length) return { text, places };
+  const back = (i: number) => i - gone.reduce((n, [at, len]) => n + Math.max(0, Math.min(len, i - at)), 0);
+  return { text: text.replace(mark, ""), places: places.map(([s, e]) => [back(s), back(e)]) };
+}
+/** A heading as a reader should see it: without the marks of those who prepared the file («AUTO باب …», «[Table of contents]»). */
+export function headWords(head: string | null | undefined): string | undefined {
+  const h = String(head ?? "").replace(/PageV\w*/g, " ").replace(/^(?:\s|AUTO\b|CHECK\b|[-?#|$])+/, "").replace(/\s#\s/g, " ").replace(/^\[+([^\[\]]*)\]+$/, "$1").replace(/[\s-]+$/, "").replace(/\s+/g, " ").trim();
+  return /[ء-ي]/.test(h) ? h : undefined;
+}
+
 const MARK = /[ً-ٰٟۖ-ۭـ]/;
 const SAME: Record<string, string> = { "آ": "ا", "أ": "ا", "إ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه" };
 /** The text as a pattern reads it: no vowels, one form of alif, ya and ta marbuta; `at[i]` is where letter i stands in the text. */

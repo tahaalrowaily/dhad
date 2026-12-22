@@ -6,7 +6,7 @@
 
 import { lettersKey, matchKey } from "./normalize.ts";
 import { scanHemistich } from "./prosody.ts";
-import { matchLine, segment, METER_BY_KEY } from "./meters.ts";
+import { matchLine, meterKey, segment, METER_BY_KEY } from "./meters.ts";
 import { checkClaim } from "./citation.ts";
 import { words } from "./baseline.ts";
 import { sameLetters } from "./meter-check.ts";
@@ -97,7 +97,8 @@ export function checkEvidenceSubmission(task: EvidenceTask, sub: EvidenceSubmiss
     } else if (v.unscannable) {
       if (!v.reason || v.reason.trim().length < 5) return reject(`${at}: an unscannable verse needs a short reason`);
     } else {
-      if (!v.meter || !METER_BY_KEY[v.meter]) return reject(`${at}: name the meter (one of ${Object.keys(METER_BY_KEY).join(", ")})`);
+      v.meter = meterKey(v.meter) ?? undefined;
+      if (!v.meter) return reject(`${at}: name the meter (one of ${Object.keys(METER_BY_KEY).join(", ")})`);
       const s = scanHemistich(v.sadr), e1 = s.errors[0];
       if (e1) return reject(`${at}: ${e1.message} (letter «${e1.letter}» at ${e1.pos})`);
       if (v.ajuz) {

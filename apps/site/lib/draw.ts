@@ -3,7 +3,7 @@ import type { Measure } from "./card.ts";
 
 /** Resvg: the engine's class; fonts: the files' bytes. */
 export function drawer(Resvg: any, fonts: Uint8Array[]) {
-  const font = { fontBuffers: fonts, defaultFontFamily: "Alexandria", loadSystemFonts: false }, known = new Map<string, number>();
+  const font = { fontBuffers: fonts, defaultFontFamily: "IBM Plex Sans Arabic Medium", loadSystemFonts: false }, known = new Map<string, number>();
   const measure: Measure = (svg) => {
     let w = known.get(svg);
     if (w === undefined) { const r = new Resvg(svg, { font }), b = r.getBBox(); w = b?.width ?? 0; b?.free?.(); r.free?.(); if (known.size > 2000) known.clear(); known.set(svg, w!); }

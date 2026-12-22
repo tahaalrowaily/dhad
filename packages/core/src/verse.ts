@@ -4,6 +4,7 @@
 // is answered "not a verse"; a real verse the edition has garbled is "unscannable"; both with a reason.
 
 import { checkMeterSubmission, rawiy, type MeterTask } from "./meter-check.ts";
+import { meterKey } from "./meters.ts";
 
 export const VERSE_CHECKER_VERSION = "verse-0.2.1"; // 0.2.1: a final ya after fatha reads as the alif maqsura (meter-0.8.1); 0.2.0: the meter checker's licences (meter-0.8.0), نقل الحركة in the Alfiyya
 
@@ -29,7 +30,7 @@ export function checkVerseSubmission(task: VerseTask, sub: VerseSubmission) {
       (r.not_verse ? notVerse : unscannable).push({ n: line.n, reason: r.reason.trim() });
       continue;
     }
-    const meter = r.meter ?? sub.meter;
+    const named = r.meter ?? sub.meter, meter = named ? meterKey(named) ?? named : named;
     if (!meter) return reject(`line ${line.n} names no meter (give "meter" on the line or on the submission)`);
     // The meter checker on this one line: the letters as in the book, and the line scanned in the meter named.
     const v = checkMeterSubmission({ id: task.id, lines: [{ n: line.n, sadr: line.sadr, ajuz: line.ajuz }] } as MeterTask, { task: task.id, meter, lines: [{ n: line.n, sadr: r.sadr!, ajuz: r.ajuz! }] } as any);

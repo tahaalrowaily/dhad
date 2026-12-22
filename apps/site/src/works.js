@@ -1,6 +1,6 @@
 // The catalogue in memory: read once for each running copy of the site, then asked by every page.
 import { art } from "./art.js";
-import { N, bare, count, esc, num, url } from "./kit.js";
+import { N, bare, count, esc, num } from "./kit.js";
 
 export const KIND_AR = { scan: "كتاب ممسوح ضوئياً", book: "كتاب", diwan: "ديوان", dictionary: "معجم", hadith: "كتاب حديث", quran: "القرآن الكريم", proverbs: "أمثال", narrators: "رواة" };
 export const KIND_MANY = { scan: "الكتب الممسوحة ضوئياً", book: "كتب التراث", diwan: "الدواوين", dictionary: "المعاجم", hadith: "كتب الحديث", quran: "القرآن الكريم", proverbs: "الأمثال", narrators: "رواة الحديث" };
@@ -33,9 +33,13 @@ export const loadWorks = once(async (env) => {
  * are joined when they read the same and what is known of the deaths agrees; a long name of unknown death stays alone,
  * except the few known here. Gives each way of writing the one name it stands under. */
 const SAME = { "المتنبي، أبو الطيب أحمد بن الحسين": "المتنبي", "الثعالبي، أبو منصور عبد الملك بن محمد": "الثعالبي" };
+/** «سيالكوتي: عبد الحكيم» and «سيالكوتي، عبد الحكيم،» are one way of writing a name. */
+const spelled = (a) => a.replace(/\s*[,:;]\s+/g, "، ").replace(/[\s،,;:]+$/, "");
+/** «مؤلف مجهول» is nobody: his books stand without an author, and he has no page. */
+const NOBODY = /^\(?(?:مؤلف |مترجم )?مجهول\)?(?=$|،)/;
 export function oneAuthor(W) {
   const G = new Map(), who = new Map();
-  for (const w of W) if (w.author) { const a = SAME[w.author] ?? w.author, k = bare(first(a)); if (!G.has(k)) G.set(k, new Map()); const m = G.get(k), o = m.get(a) ?? { n: 0, d: [], cut: a.includes("،") && bare(first(a)).length < bare(a).length }; o.n++; if (w.died > 1) o.d.push(w.died); m.set(a, o); who.set(w.author, a); }
+  for (const w of W) if (w.author && !NOBODY.test(w.author)) { const a = SAME[w.author] ?? spelled(w.author), k = bare(first(a)); if (!G.has(k)) G.set(k, new Map()); const m = G.get(k), o = m.get(a) ?? { n: 0, d: [], cut: a.includes("،") && bare(first(a)).length < bare(a).length }; o.n++; if (w.died > 1) o.d.push(w.died); m.set(a, o); who.set(w.author, a); }
   const to = new Map();
   for (const m of G.values()) {
     const L = [...m].filter(([, o]) => o.d.length || !o.cut), D = L.flatMap(([, o]) => o.d); if (L.length < 2 || Math.max(...D) - Math.min(...D) > 12) continue;
@@ -47,7 +51,7 @@ export function oneAuthor(W) {
 
 export function build(d, extra) {
   const W = d.rows.map((r, i) => ({ i, id: r[0], slug: r[1] || r[0], title: r[2], author: r[3], died: r[4], kind: d.K[r[5]], hall: r[6], size: r[7], printed: r[8], weight: r[9], cover: extra.covers?.[r[0]], lead: r[10] ? r[10] - 1 : i, press: extra.halls[r[6]]?.id === "press" }));
-  const who = oneAuthor(W); for (const w of W) w.who = who.get(w.author) ?? "";
+  const who = oneAuthor(W); for (const w of W) { w.who = who.get(w.author) ?? ""; if (!w.who && !w.author?.includes("،")) w.author = ""; }
   const byId = new Map(W.map((w) => [w.id, w])), byHref = new Map(), copies = new Map(), key = W.map((w) => bare(w.title)), au = W.map((w) => bare(w.author));
   for (const w of W) { byHref.set(w.kind + "/" + w.slug, w); if (w.lead !== w.i) copies.set(w.lead, [...(copies.get(w.lead) ?? []), w.i]); }
   const cols = {}; for (const c in COL) cols[c] = W.find((w) => w.kind === "hadith" && w.title === (c === "malik" ? w.title : COL[c]) && (c !== "malik" || /موطأ/.test(w.title)));
@@ -72,13 +76,19 @@ export const colOf = (w) => { const b = w.id.replace(/^citation\//, ""); return 
 /** Where a work lives. One address for each, by the kind it is. */
 export const href = (w) => (w.kind === "quran" ? "/quran" : w.kind === "hadith" ? "/hadith/" + colOf(w) : w.kind === "diwan" ? "/poetry/" + w.slug : w.kind === "book" ? "/books/" + w.slug : w.kind === "dictionary" ? "/dictionaries/" + w.slug : w.kind === "proverbs" ? "/proverbs/" + w.slug : w.kind === "narrators" ? "/narrators" : "/scans/" + encodeURIComponent(w.slug));
 
-/** The sums and lists of the library. q: what is typed, k kind, h science, c century, a author, w state. */
+/** Branches of a science that the catalogue has no shelf for: the books are known by their titles. [the name, what a title holds, what it must not, its door] */
+export const BRANCH = {
+  sira: ["السيرة النبوية", /سير[ةه] (?:النبي|ابن هشام|الرسول|المصطفى|الأمين|سيد المرسلين)|السيرة (?:النبوية|الحلبية)|المغاز[ىي]|دلائل النبوة|(?:شرف|أحوال|فضائل|حقوق) المصطفى|الروض ال[أا]نف|شمائل|زاد المعاد|المواهب اللدنية|السير ومولد/, /الجامع في السنن|المصابيح|مجلس في ختم/, "hadith"],
+  muwashshah: ["الموشحات والزجل", /موشح|زجل|دار الطراز|توشيع التوشيح|جيش التوشيح|سفينة الملك/, /الموشح في مآخذ/, "poetry"],
+};
+/** The sums and lists of the library. q: what is typed, k kind, h science, c century, a author, w state, b a branch above. */
 const FIELD = { k: (w) => w.kind, h: (w) => (w.hall < 0 ? "other" : w.hall), c: (w) => String(cent(w)) };
 export const SORT = { "": "المقترح", old: "الأقدم", new: "الأحدث", az: "العنوان" };
 export function pick(C, q) {
-  const by = C.who.get(q.a) ?? q.a, s = bare(q.q), on = ["k", "h", "c"].filter((f) => q[f]), n = { k: {}, h: {}, c: {} }, rows = [], st = [0, 0, 0];
+  const by = C.who.get(q.a) ?? q.a, s = bare(q.q), B = BRANCH[q.b], on = ["k", "h", "c"].filter((f) => q[f]), n = { k: {}, h: {}, c: {} }, rows = [], st = [0, 0, 0];
   const val = (f, w) => (f === "h" ? (w.hall < 0 ? "other" : C.halls[w.hall].id) : FIELD[f](w));
   for (const w of C.W) {
+    if (B && (!B[1].test(w.title) || B[2].test(w.title))) continue;
     if ((q.a && w.who !== by) || (s && !(C.key[w.i] + " " + C.au[w.i]).includes(s))) continue;
     const miss = on.filter((f) => val(f, w) !== q[f]), s0 = stateOf(w); if (!miss.length) st[s0]++;
     if (q.w && (q.w === "open") !== (s0 === 2)) continue;
@@ -106,11 +116,15 @@ export const authorNamed = (C, a, former = {}) => {
   return C.who.get(now) ?? findWorks(C, now).authors[0]?.name ?? findWorks(C, String(now).split("،")[0]).authors[0]?.name ?? now;
 };
 export const worksCount = (n) => count(n, "عمل", "عملان", "أعمال", "عملاً").replace(/^عمل$/, "عمل واحد");
-export const authorHref = (a) => url("/library", { a });
+/** The page of an author: /authors/ibn-sina is «ابن سينا» with a dash for each space, so the name can be read in the address itself. */
+const nameKey = (a) => String(a).replace(/[،,.;:()\[\]«»"'/?#%]/g, " ").trim().replace(/\s+/g, "-");
+export const authorHref = (a) => (nameKey(a) ? "/authors/" + encodeURIComponent(nameKey(a)) : "/authors");
+/** The author whose page has this address, as the catalogue writes the name. */
+export function authorAt(C, k) { if (!C.names) { C.names = new Map(); for (const w of C.W) if (w.who && !C.names.has(nameKey(w.who))) C.names.set(nameKey(w.who), w.who); } return C.names.get(k) ?? ""; }
 
 /** Other works of the author. Copies of one book count as one. */
 export const whoOf = (C, w) => w.who ?? C.who.get(w.author) ?? w.author;
-export const sameAuthor = (C, w) => (w.author ? C.W.filter((x) => x.who === whoOf(C, w) && x.i !== w.i && x.lead !== w.lead && x.lead === x.i).sort((a, b) => b.weight - a.weight) : []);
+export const sameAuthor = (C, w) => (whoOf(C, w) ? C.W.filter((x) => x.who === whoOf(C, w) && x.i !== w.i && x.lead !== w.lead && x.lead === x.i).sort((a, b) => b.weight - a.weight) : []);
 export const copiesOf = (C, w) => [w.lead, ...(C.copies.get(w.lead) ?? [])].filter((i) => i !== w.i).map((i) => C.W[i]);
 
 /* ---------- covers: the old printed one where there is one, else a drawn one (art.js) ---------- */
@@ -139,6 +153,8 @@ export function cover(w) {
   const a = art(w.id, HALL_ART[w.hall] ?? "language"), [t, fs] = setTitle(w.title, 81, a.box[1] - 12, 0.52, 16);
   return `<span class="ck art ar" style="--fs:${fs}cqw;--c:${a.bg};--t:${a.ink};--y:${a.box[0].toFixed(0)}cqw;--h:${a.box[1]}cqw" aria-hidden="true">${a.svg}<span class="ck-x"><b>${t}</b><i>${esc(au)}</i></span></span>`;
 }
+/** The cover at the head of its own page: asked for at once, not when it is scrolled to. */
+export const atHead = (html) => html.replace('loading="lazy"', 'fetchpriority="high"');
 /** A picture of the book's own cover or title page, whole, standing on the shelf. */
 const photo = (id, [w, h]) => `<span class="ck-b" style="--r:${(w / h).toFixed(3)}"><span class="ck pic"><img src="/pics/${esc(encodeURIComponent(id))}/cover.jpg" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></span></span>`;
 /** A translated book: its own old cover where one is kept, else a card with its original title. In a row (`small`) the card has the title alone. */

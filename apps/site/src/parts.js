@@ -26,8 +26,14 @@ export const field = (id, { ph = "ابحث عن كتاب أو مؤلف أو بي
 /** Finds a name in the list the page already holds, as it is written (a/site.js); Enter asks the server where there is no script. */
 export const finder = (list, ph, action, q = "") => `<form class="sf fnd" role="search" action="${action}" data-find="${list}"><button class="sf-g" aria-label="ابحث">${I.find}</button><input name="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${ph}" placeholder="${ph}" value="${esc(q)}"></form><p class="nt fnd-n" role="status" hidden>لا شيء بهذا الاسم هنا.</p>`;
 
+/** What the browser is told about a page of a longer work, so that it can remember where reading stopped: the work's address, its name, and which part of it this is. */
+const placeOf = (p) => {
+  const T = p.trail ?? [], up = T.at(-2), here = T.at(-1);
+  if (p.view !== "read" || !up?.[1] || !/^\/(?:quran\/\d+|(?:hadith|poetry|books|translations|scans)\/[^/]+\/[^/]+)$/.test(p.path.split("?")[0])) return "";
+  return ` data-at="${esc(JSON.stringify([up[1], up[1] === "/quran" ? "القرآن الكريم" : up[0], here[0]]))}"`;
+};
 const PILL_OFF = ["home", "give", "work"]; // a page with its own way to volunteer does not show a second one above it
-const TONE = 'try{var r=document.documentElement,g=function(k,d){return localStorage.getItem("dhad-"+k)||d};r.dataset.tone=g("tone","paper");r.style.setProperty("--rs",[.86,.93,1,1.12,1.26,1.42][g("size",2)]);r.style.setProperty("--rl",[.88,.94,1,1.1,1.2][g("lead",2)])}catch(e){}';
+const TONE = 'try{var r=document.documentElement;r.classList.add("js");var g=function(k,d){return localStorage.getItem("dhad-"+k)||d};r.dataset.tone=g("tone","paper");r.style.setProperty("--rs",[.86,.93,1,1.12,1.26,1.42][g("size",2)]);r.style.setProperty("--rl",[.88,.94,1,1.1,1.2][g("lead",2)]);if(g("places","[]").length>2)r.classList.add("kept")}catch(e){}';
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
 /** Changes when the preview pictures are drawn anew (apps/site/lib/card.ts): the apps that show links keep a picture by its address. */
@@ -66,8 +72,8 @@ ${home ? `<meta name="google-site-verification" content="hE8AUBMUv8kSbXRYK7wGGc3
 ${data.map(ld).join("\n")}
 <noscript><style>.hsh{position:static!important;height:auto!important;transform:none!important;visibility:visible!important}.hsh-b [data-pane]{display:block!important}.hsh .tabs,.hsh-x,.hsh-o{display:none!important}</style></noscript>
 </head>
-<body><div id="app" class="v-${v}"><a class="skip" href="#main">إلى المحتوى</a>
-<header class="top"><div class="wrap">${logo()}<nav class="nav" aria-label="الموقع"><a href="/library" data-mega aria-expanded="false" aria-controls="mega"${cur(READS.includes(v))}>أبواب العربية</a>${LINKS(v).map(([t, h, on]) => `<a href="${h}"${cur(on)}>${t}</a>`).join("")}</nav><span class="sp"></span>${v === "search" ? "" : `<a class="q" href="/search" data-search>${I.find}<span>ابحث في ضاد</span></a>`}<button class="ib aa-b" data-aa aria-label="راحة القراءة" title="حجم الخط والإضاءة" aria-expanded="false">أأ</button>${PILL_OFF.includes(v) || /<a class="btn pri" href="\/give/.test(p.body) ? "" : `<a class="btn pri" href="/give">${dot()}تطوّع</a>`}</div>${mega()}</header>
+<body><div id="app" class="v-${v}"${placeOf(p)}><a class="skip" href="#main">إلى المحتوى</a>
+<header class="top"><div class="wrap">${logo()}<nav class="nav" aria-label="الموقع"><a href="/library" data-mega aria-expanded="false" aria-controls="mega"${cur(READS.includes(v))}>أبواب العربية</a>${LINKS(v).map(([t, h, on]) => `<a href="${h}"${cur(on)}>${t}</a>`).join("")}</nav><span class="sp"></span>${v === "search" ? "" : `<a class="q" href="/search" data-search>${I.find}<span>ابحث في ضاد</span></a>`}<button class="ib mk-b" data-mine aria-label="ما كنت تقرؤه" title="ما كنت تقرؤه">${I.mark}</button><button class="ib aa-b" data-aa aria-label="راحة القراءة" title="حجم الخط والإضاءة" aria-expanded="false">أأ</button>${PILL_OFF.includes(v) || /<a class="btn pri" href="\/give/.test(p.body) ? "" : `<a class="btn pri" href="/give">${dot()}تطوّع</a>`}</div>${mega()}</header>
 <main id="main" tabindex="-1">${/<h1/.test(p.body) ? p.body : p.body.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, "<h1$1>$2</h1>")}</main>
 ${foot()}${thumb(v)}
 <template id="t-menu"><nav class="mn" aria-label="القائمة"><h2>المزيد</h2>${LINKS(v).slice(1).map(([t, h, on]) => `<a href="${h}"${cur(on)}>${t}</a>`).join("")}<a href="/trust">كيف نتحقق</a><a href="/sources">الشركاء والمصادر</a><button type="button" data-aa aria-expanded="false">حجم الخط والإضاءة</button></nav></template>

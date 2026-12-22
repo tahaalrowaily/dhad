@@ -3,6 +3,7 @@ import { HOST, MONTHS, N, beside, lenses, count, crumbs, differing, esc, factsBo
 import { UNIT, byLine, face, first, href, keep } from "../works.js";
 import { errBtn, giveBtn, leftBox, readCrumbs, readTrail, reading, takeSheet, useBtn } from "../parts.js";
 import { api, enc, links } from "../data.js";
+import { hearBook } from "../hear.js";
 import { sheetOr } from "../texts.js";
 import { cells, cutName, printFacts, workPage } from "./work.js";
 
@@ -54,7 +55,7 @@ export async function scan(c, id) {
   const o = workPage(C, w, {
     state: all ? 2 : typed.length ? 1 : 0, act: `${all ? "" : giveBtn(typed.length ? "تطوّع لإكماله" : "تطوّع لكتابته", { at: root(id) })}<a class="btn${all ? " pri" : ""}" href="${at}/${start}">${part ? "تصفّح " + (part.kind === 1 ? "العدد" : part.kind ? "المجموعة" : "المجلد") : "تصفّح الكتاب"}</a>`,
     cells: P.length ? cells(P.length, "scan", S) : "",
-    sub: part ? part.full + (part.kind === 1 ? "" : " من " + num(part.l.length)) : "", after: part ? chooser(part, at, q) : "",
+    sub: part ? part.full + (part.kind === 1 ? "" : " من " + num(part.l.length)) : "", after: (part ? chooser(part, at, q) : "") + (await hearBook(env, w)),
     list: `<section class="wrap sec"><header class="s-h"><h2>افتح صفحة بعينها</h2></header><form class="wdf jm" action="${at}"><input name="n" aria-label="رقم الصفحة" inputmode="numeric" autocomplete="off" placeholder="رقم الصفحة، حتى ${num(hi)}"><button class="btn pri">افتحها</button></form></section>${typed.length ? `<section class="wrap sec" id="typed"><header class="s-h"><h2>صفحات كُتب نصها</h2><span class="nt">${N(typed.length)}</span></header><nav class="nmb" aria-label="صفحات كُتب نصها">${typed.slice((pg - 1) * per, pg * per).map((p) => `<a href="${at}/${p.n}">${num(p.n)}</a>`).join("")}</nav>${pager(typed.length, per, pg, (x) => at + (x > 1 ? "?page=" + x : "") + "#typed")}</section>` : ""}`,
     facts: [pressOf(d.item.press) ? ["الناشر", esc(pressOf(d.item.press))] : 0, ...printFacts({ kind: "scan", printed: w.printed }, await links(env, "titlepage/" + id)).filter((x) => !(pressOf(d.item.press) && x[0] === "الناشر")), lib ? ["صوّرته", lib] : 0].filter(Boolean),
   });

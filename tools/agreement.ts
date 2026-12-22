@@ -174,7 +174,7 @@ export function tafsirPre(text: string) {
 const H = "[\\u064B-\\u0652\\u0670]*";
 const AYA_AFTER = new RegExp("([﴾}\\]])\\s*ا" + H + "ل" + H + "[آا]" + H + "ي" + H + "(?:ة|ات|تين)" + H + "(?![ء-ي])", "g");
 // «ﷺ» is the words it stands for: one print writes the sign, another the words.
-const fw = (text: string) => { const f = spellNorm(foldedWords((PRE ? PRE(text) : text).replace(EDITOR, " ").replace(/ﷺ/g, " صلى الله عليه وسلم "))); return NORM ? NORM(f) : f; };
+export const fw = (text: string) => { const f = spellNorm(foldedWords((PRE ? PRE(text) : text).replace(EDITOR, " ").replace(/ﷺ/g, " صلى الله عليه وسلم "))); return NORM ? NORM(f) : f; };
 
 /** One source as a stream of folded words, with the token each came from and where it is. */
 export interface Stream { w: string[]; shown: string[]; place: (i: number) => { id?: string; v?: number; p?: number } | null }

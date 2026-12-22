@@ -36,6 +36,7 @@ export const WORK: Record<string, [string, string]> = {
   titlepage: ["صفحة عنوان كتاب مطبوع", "read a print's title page"],
   occasion: ["مناسبة قصيدة", "find why a poem was said"],
   quotedby: ["من نقل عن الكتاب", "find who quotes a book"],
+  variant: ["اختيار الكلمة الأصح", "choose the right word where two copies differ"],
   difev: ["اختلاف الطبعات", "find evidence where prints differ"],
   sharh: ["شرح في كتب الشروح", "link a text to its commentary"],
   nihaya: ["غريب الحديث", "link a rare word to its explanation"],
@@ -109,7 +110,7 @@ export function describe(task: any, site: string): About {
     const b = task.book ?? {};
     return { ar: `${wa}: ${task.photo ? `الصورة ${ar(task.photo)} من ` : ""}مخطوط «${b.title}»، ${b.library}`, en: `${we}: ${task.photo ? `photograph ${task.photo} of ` : ""}${b.title_en ?? b.title}, ${b.library_en ?? b.library}`, href: b.url ?? null };
   }
-  if (RECORD_KINDS[task.section]) {
+  if (RECORD_KINDS[task.section] || task.section === "variant") {
     const b = task.book ?? {}, n = task.places?.length ?? 0, by = b.author ? ` لـ${b.author}` : "";
     return { ar: `${wa}: ${count(n, "موضع واحد", "موضعان", "مواضع", "موضعاً")} من «${b.title}»${by}`, en: `${we}: ${n} place${n === 1 ? "" : "s"} in «${b.title}»${b.author ? " by " + b.author : ""}`, href: b.part ? at(`/part.html?id=${encodeURIComponent(`citation/${base}/part${String(b.part).padStart(3, "0")}`)}`) : null };
   }

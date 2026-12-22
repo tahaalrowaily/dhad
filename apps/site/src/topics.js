@@ -5,6 +5,7 @@ import { num } from "./kit.js";
 
 /** What a field is called on a page. */
 export const FIELD = {
+  variant: { right: "الأصح", other: "الأخرى", near: "موضعها", here: "في النص المعروض", copy: "كما في", why: "السبب" },
   lahn: { right: "الصواب", wrong: "الخطأ", why: "السبب" }, dialect: { people: "أصحاب اللغة", word: "الكلمة", says: "ما قاله الكتاب" }, loan: { word: "الكلمة", from: "اللسان", origin: "أصلها", sense: "المعنى" },
   dabt: { word: "الكلمة", says: "وصف الضبط", vowelled: "مضبوطة" }, plural: { word: "المفرد", plurals: "الجمع" }, derive: { word: "الكلمة", from: "مشتقة من", why: "الصلة بينهما" }, naming: { name: "الاسم", why: "سبب التسمية" },
   farq: { one: "الأول", two: "الثاني", differ: "الفرق" }, term: { term: "المصطلح", means: "الحدّ", field: "عند من" }, nahw: { who: "صاحب القول", holds: "القول", about: "المسألة" }, khatt: { thing: "الشيء", kind: "النوع", says: "ما قاله الكتاب" },
@@ -30,6 +31,7 @@ const SAY = {
 };
 /** The sentence a record makes: {field} stands for its words, the rest is said in the page's own voice. «q» is said by someone. */
 const LINE = {
+  variant: "{right} لا {other}",
   lahn: "{right} لا {wrong}", dialect: "{word} {people}", loan: "{word} من {from}", dabt: "{vowelled}", plural: "{word} جمعه {plurals}", derive: "{word} من {from}", naming: "{name}", farq: "{one} و {two}", term: "{term}", khatt: "{thing}", qiraa: "{word}", waqf: "{at} وقفه {kind}", tajwid: "{letters}",
   person: "{name}", town: "{name}", distance: "{from} إلى {to}", nasab: "{parent}", event: "{what}", works: "{author}", kutub: "{title}", drug: "{drug}", creature: "{name}", opposite: "{word} ضد {against}", wazn: "{word} على وزن {like}", gender: "{word}", taadi: "{verb}", measure: "{unit} يساوي {equals}", coined: "{term}",
   wujuh: "{word}", sariqa: "{later} أخذ من {earlier}", awail: "{who}", building: "{building}", star: "{name}", hand: "{script}", amiya: "{word}",
@@ -40,13 +42,15 @@ const LINE = {
 export const saidWord = (kind, v, k = "") => (Array.isArray(v) ? v.join("، ") : typeof v === "number" ? num(v) + (/^(born|died|year)$/.test(k) ? "\u00a0هـ" : "") : SAY[kind]?.[v] ?? (v === "other" ? "" : String(v ?? "")));
 /** A record as a page shows it: { quote, L: [[words, is it the book's own]], rest: [[label, words, field]] }. about: what a form is about. */
 export function reads(kind, f, about = {}) {
-  const line = LINE[kind], quote = line[0] === "q", used = new Set(), all = { ...about, ...f };
+  // Where both copies are sound there is no «not that one».
+  const line = kind === "variant" && f.both ? "{right} كلاهما صحيح هنا" : kind === "variant" && !f.other ? "{right}" : LINE[kind], quote = line[0] === "q", used = new Set(), all = { ...about, ...f };
   const L = (quote ? line.slice(1) : line).split(/(\{\w+\})/).filter((x) => x.trim()).map((x) => { const k = /^\{(\w+)\}$/.exec(x)?.[1]; if (!k) return [x.trim(), false]; used.add(k); return [saidWord(kind, all[k], k), true]; });
   return { quote, L, rest: Object.entries(FIELD[kind]).filter(([k]) => !used.has(k) && f[k] !== undefined && f[k] !== null && saidWord(kind, f[k], k)).map(([k, t]) => [t, saidWord(kind, f[k], k), k]) };
 }
 
 /** say: what the branch holds, in a line. w: the work the example is from (as the catalogue knows it). t: the passage, with a … where words between are left out. f: what is taken down from it. */
 export const TOPICS = {
+  variant: { say: "كلمة تختلف فيها نسختان من كتاب واحد: أيهما أصح في موضعها، ولماذا", w: "0346Istakhri.MasalikWaMamalik.Shamela0011680", t: "بها مساجد، وأبنيتهم من خشب قد نسجت، وسطوحهم مسنمة", f: { right: "مسنمة", other: "مسمنة", why: "السطح المسنّم ما ارتفع وسطه كسنام البعير، والمسمّنة لا معنى لها هنا" } },
   lahn: { say: "ما أخطأ الناس في نطقه أو معناه، وما قال العلماء إنه الصواب", w: "0393IbnHammadJawhari.SihahTajLugha.Shamela0023235", t: "يقال في صدره على إحنة، أي حقد، ولا تقل حنة", f: { right: "إحنة", wrong: "حنة" } },
   dialect: { say: "كلمة لأهل بلد أو قبيلة، وما تقابلها عند غيرهم", w: "0748Dhahabi.TarikhIslam.Shamela0035100", t: "والرشك هو القسام بلغة أهل البصرة", f: { word: "الرشك", people: "بلغة أهل البصرة", says: "القسام" } },
   amiya: { say: "كلمة من كلام الناس اليوم: من أين جاءت، وما يقابلها في الفصحى" },

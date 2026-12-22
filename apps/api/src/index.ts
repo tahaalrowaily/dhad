@@ -27,6 +27,7 @@ import { bookPages, pageInsert, pageRow, randomPage, untouched, untouchedTotal }
 import { isMade, madeInsert, madeKinds, madeTasks, readWith } from "./made.ts";
 import { saidIn, saidOf } from "./said.ts";
 import { RECORD_KINDS, checkRecords, recordBrief, recordTask } from "../../../packages/core/src/records.ts";
+import { checkVariants, variantBrief, variantTask, variantView } from "../../../packages/core/src/variants.ts";
 import { FORM_KINDS, checkForm, formBrief, formPoints, proofProblem } from "../../../packages/core/src/forms.ts";
 import { compared, filedInsert, filedOpen, filedRow, filedShare, randomFiled } from "./filed.ts";
 import { openPage } from "./open-page.ts";
@@ -477,6 +478,7 @@ async function withUnitText(env: Env, task: any): Promise<any> {
 async function hydrate(env: Env, payload: string): Promise<any> {
   const slim = JSON.parse(payload);
   if (slim?.shelf) return shelfTask(env, slim, packValue(env));
+  if (slim?._cut && slim.section === "variant") return variantTask(slim, await packValue(env)(slim._cut.ref));
   if (slim?._cut) return recordTask(slim, await packValue(env)(slim._cut.ref));
   const task = await fullTask(slim, async (r) => utf8.decode(await packSlice(env, r.pack, r.start, r.length)));
   withWords(task);
@@ -613,6 +615,10 @@ export function brief(task: any, notes: any[], env: Pick<Env, "SITE_URL">): stri
   if (FORM_KINDS[task.section]) {
     lines[2] = formBrief(task.section);
     lines.push(task.section === "amiya" ? `Word: ${task.word}${task.sound ? ` (${task.sound})` : ""}, ${task.dialect}. Meaning: ${(task.meaning ?? []).join("; ")}.` : task.section === "modern" ? `Term: ${task.term}${task.others ? ` (${Object.entries(task.others).map(([l, x]) => `${l}: ${x}`).join("; ")})` : ""}. About: ${task.about}. ${task.page_url}` : `Manuscript: ${task.book?.title}, ${task.book?.library}, ${task.book?.shelfmark}. ${task.image ? `Image: ${task.image}` : `Images: ${(task.images ?? []).join(" ")}`}`);
+  }
+  if (task.section === "variant") {
+    lines[2] = variantBrief();
+    lines.push(`Book: ${task.book?.title}${task.book?.author ? ", by " + task.book.author : ""}. Places: ${task.places?.length}.`);
   }
   if (RECORD_KINDS[task.section]) {
     lines[2] = recordBrief(task.section);
@@ -885,6 +891,8 @@ async function deskNext(req: Request, env: Env, url: URL) {
     if (!task.original) return bad("That item is no longer on the site.", 404);
     task = thirdView(task, task.original, (await readWork(env, [task.of])).get(task.of)!.readings);
   }
+  // What the copies have, in an order that says nothing of which one the site shows.
+  if (task.section === "variant") task = variantView(task);
   if (task.section === "morph") {
     const k = await knownMorph(env, task.id);
     task = { ...task, found: k.forms.map(({ key, ...f }: any) => f), found_bab: k.bab };
@@ -1110,6 +1118,10 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       const bad = v.verdict === "ACCEPTED" ? await proofProblem(task.section, v.output, openPage) : null;
       if (bad) return { verdict: "REJECTED" as const, reason: bad, checker: v.checker, points: 0 };
       return { ...v, points: v.verdict === "ACCEPTED" ? formPoints(v.output, price) : 0 };
+    }
+    if (task.section === "variant") {
+      const v = checkVariants(task, result);
+      return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
     if (RECORD_KINDS[task.section]) {
       const v = checkRecords(task, result);
@@ -3458,7 +3470,7 @@ export default {
         const id = decodeURIComponent(m[1]);
         const row = await env.DB.prepare("SELECT payload FROM tasks WHERE id = ?").bind(id).first<{ payload: string }>() ?? await offRow(env, id);
         if (!row) return bad("Unknown task.", 404);
-        const task = await withUnitText(env, await withKnown(env, await hydrate(env, row.payload))), notes = await notesFor(env, id);
+        const kept = await withUnitText(env, await withKnown(env, await hydrate(env, row.payload))), task = kept.section === "variant" ? variantView(kept) : kept, notes = await notesFor(env, id);
         return p.endsWith("agent.txt") ? text(brief(task, notes, env) + "\n\n" + JSON.stringify(task, null, 2)) : json({ task, notes });
       }
       return bad("Not found", 404);

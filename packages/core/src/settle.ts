@@ -15,11 +15,12 @@ import { sameReading, irabKey, partsOf, sameMarks, sameQuotes } from "./consensu
 import { matchKey } from "./normalize.ts";
 import { RECORD_KINDS, recordPlaces, relateRecords } from "./records.ts";
 import { FORM_KINDS, formPlaces, relateForms } from "./forms.ts";
+import { variantPlaces } from "./variants.ts";
 
 /** The kinds settled this way: their readers work without seeing what others answered. Not here: `citation` and `morph`,
  *  whose readers are shown what was already found and add to it, `oss` (a maintainer merges it) and the translated books. */
 export const SETTLED = new Set(["meter", "irab", "verse", "scan", "harakat", "lemma", "gloss", "dictionary", "proverb", "evidence", "saj", "gist", "spell", "bio", "rijal", "wd", "author", "titlepage", "scanhead", "takhrij", "lost", "pacross", "wit",
-  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
+  "structure", "isnad", "names", "purpose", "rhetoric", "said", "occasion", "quotedby", "difev", "record", "place", "sense", "first", "across", "nihaya", "sharh", "books", "nuzul", "source", "variant", ...Object.keys(RECORD_KINDS), ...Object.keys(FORM_KINDS)]);
 
 export type State = "one" | "agreed" | "settled" | "both" | "open";
 export interface Reading { owner: string; family: string | null; result: any; output: any }
@@ -52,6 +53,7 @@ export function placesOf(section: string, result: any, output: any): Map<string,
   const m = new Map<string, string>();
   if (RECORD_KINDS[section]) return recordPlaces(section, output);
   if (FORM_KINDS[section]) return formPlaces(section, output);
+  if (section === "variant") return variantPlaces(output);
   if (section === "irab" && Array.isArray(result?.lines)) {
     for (const l of result.lines) for (const half of ["sadr", "ajuz"]) (Array.isArray(l?.[half]) ? l[half] : []).forEach((w: any, i: number) => m.set(`${l.n}:${half}:${i}`, wordAnswer(w)));
     return m;

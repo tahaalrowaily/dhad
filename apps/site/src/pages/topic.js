@@ -28,9 +28,12 @@ export function marked(t, f) {
 }
 /** One thing taken down: the sentence, what else is known, and where it is from. */
 const entry = (kind, it, p, at) => { const r = line(kind, p.f, it.about); return `<li class="sd">${r.html}${r.rest.length ? `<dl class="dls">${r.rest.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}<p class="sd-f">${trust(p.state === "one" ? 1 : p.state === "settled" ? 3 : p.state === "open" ? 0 : 2, p.state === "open" ? "اختلف فيه ذكاءان" : undefined)}${at === null ? "" : at ? `<a href="${esc(at)}">${esc(it.title)}</a>` : `<span>${esc(it.title)}</span>`}</p></li>`; };
+/** Two words of two copies, one over the other: the one that was held right, and the other. */
+export const fork = (f) => { const [a, ...b] = f.both ? (String(f.right).match(/«[^»]+»/g) ?? [f.right]).map((x) => x.replace(/[«»]/g, "")) : [f.right, ...[f.other ?? []].flat()]; return `<span class="fk${f.both ? " bo" : ""}"><b>${esc(a)}</b>${b.map((x) => (f.both ? `<b>${esc(x)}</b>` : `<s>${esc(x)}</s>`)).join("")}</span>`; };
 /** What volunteers took down in one part of a book, under the text itself: kind after kind, each with the way to its page. */
-export async function takenIn(env, work, part) {
-  const I = (await maybe(env, `/api/said?of=${encodeURIComponent(work)}&part=${part}`))?.items ?? [], by = new Map(); for (const it of I) if (Object.hasOwn(TOPICS, it.kind)) (by.get(it.kind) ?? by.set(it.kind, []).get(it.kind)).push(it);
+export const saidAt = async (env, work, part) => (await maybe(env, `/api/said?of=${encodeURIComponent(work)}&part=${part}`))?.items ?? [];
+export function takenIn(I) {
+  const by = new Map(); for (const it of I) if (Object.hasOwn(TOPICS, it.kind) && it.kind !== "variant") (by.get(it.kind) ?? by.set(it.kind, []).get(it.kind)).push(it);
   return by.size ? `<section class="tkn"><h2>جمعه المتطوّعون من هذا الجزء</h2>${[...by].map(([k, L]) => `<h3><a href="${topicHref(k)}">${WK[k]}</a></h3><ol class="sds">${L.flatMap((it) => it.places.map((p) => entry(k, it, p, null))).join("")}</ol>`).join("")}</section>` : "";
 }
 /* The page of a manuscript that shows what is asked of a volunteer's AI. Its script and lines are as the library that keeps it describes them. */
@@ -40,6 +43,8 @@ const photo = () => `<section class="wrap sec"><header class="s-h"><h2>مثال 
 const example = (kind, C) => {
   if (kind === "hand") return photo();
   const x = TOPICS[kind], w = x.w && C.byId.get("citation/" + x.w); if (!x.t) return "";
+  if (kind === "variant") { const [a, b] = x.t.split(x.f.right); return `<section class="wrap sec"><header class="s-h"><h2>مثال من كتاب</h2><p class="lede">في كل نسخة كلمة. يختار الذكاء الاصطناعي ما يستقيم به الكلام، ويذكر السبب، ولا يُقال له أيهما في نصنا.</p></header>
+<div class="ex1"><div class="ex1-m"><p>${esc(a)}${fork(x.f)}${esc(b)}</p>${w ? `<p class="ex1-b">${esc(first(w.author))}، <a href="${esc(href(w))}">${esc(w.title)}</a>${w.died > 1 ? `، ${died(w)}` : ""}</p>` : ""}</div><div class="ex1-n">${line(kind, x.f).html}<dl class="dls"><div><dt>السبب</dt><dd>${esc(x.f.why)}</dd></div></dl></div></div></section>`; }
   const r = line(kind, x.f), rest = r.rest;
   return `<section class="wrap sec"><header class="s-h"><h2>مثال من كتاب</h2><p class="lede">يقرأ الذكاء الاصطناعي الكلام في موضعه، ويكتب في الحاشية ما قاله المؤلف بلفظه.</p></header>
 <div class="ex1"><div class="ex1-m"><p>${marked(x.t, x.f)}</p>${w ? `<p class="ex1-b">${esc(first(w.author))}، <a href="${esc(href(w))}">${esc(w.title)}</a>${w.died > 1 ? `، ${died(w)}` : ""}</p>` : ""}</div><div class="ex1-n">${r.html}${rest.length ? `<dl class="dls">${rest.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</div></div></section>`;

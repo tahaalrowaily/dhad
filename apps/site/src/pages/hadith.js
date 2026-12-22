@@ -34,7 +34,7 @@ export async function collection(c, w) {
   if (/^\d{1,5}(-\d{1,2})?$/.test(n)) return Response.redirect(`${new URL(c.request.url).origin}/hadith/${col}/${n}`, 302);
   const G = await chaptersOf(env, col), per = 60, p = Math.min(Math.max(1, Math.ceil(G.length / per)), Math.max(1, +q.page || 1));
   const list = sect(col === "ahmad" ? "المسانيد" : "الكتب", `${goForm(col)}${rows(G.slice((p - 1) * per, p * per).map((g) => [g.title, groupHref(col, g), g.count]))}${pager(G.length, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#kutub")}`, { id: "kutub", n: count(G.length, "كتاب واحد", "كتابان", "كتب", "كتاباً", "كتاب") });
-  const o = workPage(C, w, { act: `<a class="btn pri" href="${G[0] ? groupHref(col, G[0]) : href(w)}">اقرأ</a>`, list });
+  const o = workPage(C, w, { act: `<a class="btn pri go" data-go="${href(w)}" href="${G[0] ? groupHref(col, G[0]) : href(w)}">اقرأ</a>`, list });
   return { ...o, robots: p > 1 ? "noindex,follow" : "", desc: `${COL[col]}، ${first(w.author)}: ${count(w.size, ...R4)} بنصها من الطبعة، وكل رواية بسندها ورواتها وشرحها ومواضعها في الكتب الأخرى.` };
 }
 export async function group(c, w, i) {

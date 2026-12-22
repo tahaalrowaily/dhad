@@ -789,6 +789,14 @@
  "prints": {
   "0001CalqamaFahl.Diwan.JK007522": [
    [
+    "bsb10249270",
+    1867
+   ],
+   [
+    "bsb11330546",
+    1876
+   ],
+   [
     "AAlexandrina-142534",
     0
    ]
@@ -807,6 +815,10 @@
   ],
   "0001CurwaIbnWard.Diwan.JK007521": [
    [
+    "bsb11330550",
+    1876
+   ],
+   [
     "AAlexandrina-144692",
     1926
    ]
@@ -819,8 +831,20 @@
   ],
   "0001NabighaDhubyani.Diwan.JK007511": [
    [
+    "bsb11330549",
+    1876
+   ],
+   [
+    "AAlexandrina-119468",
+    1910
+   ],
+   [
     "AAlexandrina-133756",
     1911
+   ],
+   [
+    "AAlexandrina-150685",
+    1929
    ]
   ],
   "0001TarafaIbnCabd.Diwan.JK007518": [
@@ -831,18 +855,62 @@
    [
     "AAlexandrina-144691",
     1901
+   ],
+   [
+    "diwanibnalabdalb00arafuoft",
+    1901
    ]
   ],
   "0024TumadirBinCamrKhansa.Diwan.JK007532": [
    [
     "AAlexandrina-149802",
     1889
+   ],
+   [
+    "columbia_aco003484",
+    1895
+   ],
+   [
+    "ansaljulasfmulak00khan",
+    1895
+   ],
+   [
+    "auc_aco001039",
+    1896
+   ],
+   [
+    "AAlexandrina-186158",
+    1929
+   ],
+   [
+    "columbia_aco002919",
+    1930
    ]
   ],
   "0054HassanIbnThabit.Diwan.JK007534": [
    [
+    "AAlexandrina-028173",
+    1864
+   ],
+   [
+    "AAlexandrina-063586",
+    1864
+   ],
+   [
+    "diwanofhassantha00hassuoft",
+    1910
+   ],
+   [
+    "aub_aco001360",
+    1912
+   ],
+   [
     "AAlexandrina-136357",
     1913
+   ],
+   [
+    "AAlexandrina-028060",
+    1929
    ]
   ],
   "0090AkhtalShacir.Diwan.JK007544": [
@@ -857,6 +925,30 @@
    [
     "AAlexandrina-136595",
     1891
+   ],
+   [
+    "dwnalahal01akha",
+    1891
+   ],
+   [
+    "dwnalahal03akha",
+    1891
+   ],
+   [
+    "dwnalahal04akha",
+    1891
+   ],
+   [
+    "aktal1891",
+    1891
+   ],
+   [
+    "dwndeahal00akha",
+    1905
+   ],
+   [
+    "aub_aco001129",
+    1907
    ]
   ],
   "0117DhuRumma.Diwan.JK007551": [
@@ -866,6 +958,14 @@
    ],
    [
     "AAlexandrina-080217",
+    1919
+   ],
+   [
+    "diwandhur00dhaluoft",
+    1919
+   ],
+   [
+    "dwnghailnibnuqb00macagoog",
     1919
    ]
   ],
@@ -881,15 +981,31 @@
     1882
    ],
    [
+    "AAlexandrina-027843",
+    1883
+   ],
+   [
+    "columbia_aco000295",
+    1883
+   ],
+   [
     "AAlexandrina-033460",
     1911
    ],
    [
     "AAlexandrina-209456",
     1911
+   ],
+   [
+    "columbia_aco003076",
+    1911
    ]
   ],
   "0296IbnMuctazz.Diwan.JK007592": [
+   [
+    "princeton_aco004633",
+    1891
+   ],
    [
     "AAlexandrina-206566",
     1912
@@ -905,17 +1021,53 @@
     1861
    ],
    [
+    "carminacumcommen00muta",
+    1861
+   ],
+   [
+    "bsb10249668",
+    1867
+   ],
+   [
+    "bsb10934208",
+    1870
+   ],
+   [
+    "AAlexandrina-160770",
+    1885
+   ],
+   [
+    "AAlexandrina-156919",
+    1889
+   ],
+   [
+    "AAlexandrina-028171",
+    1890
+   ],
+   [
     "AAlexandrina-140558",
     1891
    ],
    [
     "AAlexandrina-071458",
     1898
+   ],
+   [
+    "AAlexandrina-142210",
+    1923
    ]
   ],
   "0428MihyarDaylami.Diwan.JK007630": [
    [
+    "columbia_aco003491",
+    1896
+   ],
+   [
     "AAlexandrina-028579",
+    1925
+   ],
+   [
+    "mihyar-al-daylami-2",
     1925
    ]
   ],
@@ -945,6 +1097,10 @@
     1853
    ],
    [
+    "lediwantextearab00umar",
+    1855
+   ],
+   [
     "AAlexandrina-028612",
     1861
    ],
@@ -953,16 +1109,40 @@
     1862
    ],
    [
+    "bsb10219098",
+    1862
+   ],
+   [
+    "bsb10249469",
+    1863
+   ],
+   [
     "AAlexandrina-141150",
     1872
+   ],
+   [
+    "AAlexandrina-110528",
+    1872
+   ],
+   [
+    "cornell_aco000025",
+    1879
    ],
    [
     "AAlexandrina-152026",
     1888
    ],
    [
+    "AAlexandrina-138158",
+    1889
+   ],
+   [
     "AAlexandrina-147778",
     1891
+   ],
+   [
+    "columbia_aco000660",
+    1893
    ],
    [
     "AAlexandrina-223874",
@@ -973,12 +1153,32 @@
    [
     "AAlexandrina-027859",
     1885
+   ],
+   [
+    "columbia_aco001026",
+    1926
    ]
   ],
   "0656BahaDinZuhayr.Diwan.ShamAY0037942": [
    [
+    "auc_aco001176",
+    1861
+   ],
+   [
     "AAlexandrina-027993",
     1875
+   ],
+   [
+    "poeticalworksofb01zuha",
+    1876
+   ],
+   [
+    "AAlexandrina-210536",
+    1904
+   ],
+   [
+    "columbia_aco000688",
+    1930
    ]
   ],
   "0725Anonymous.DiwanHudhaliyyin.Sham19Y0017904": [
@@ -989,6 +1189,14 @@
   ],
   "0830BuraciYamaniShacir.Diwan.JK007602": [
    [
+    "diwanbura00burauoft",
+    1869
+   ],
+   [
+    "bsb11542916",
+    1882
+   ],
+   [
     "AAlexandrina-210535",
     1894
    ]
@@ -997,6 +1205,18 @@
    [
     "AAlexandrina-163827",
     1885
+   ],
+   [
+    "diwanibn00ibnmuoft",
+    1885
+   ],
+   [
+    "AAlexandrina-161474",
+    1890
+   ],
+   [
+    "diwanmatuq00ibnmuoft",
+    1902
    ]
   ],
   "0817MajdDinFiruzabadi.QamusMuhit.JK001437": [
@@ -1063,12 +1283,24 @@
   ],
   "0770IbnMuhammadFayyumiHamawi.MisbahMunir.Shamela0012145": [
    [
+    "bsb10982062",
+    1872
+   ],
+   [
+    "kitbalmibalmunrf00fayyuoft",
+    1884
+   ],
+   [
     "AAlexandrina-145685",
     1894
    ],
    [
     "AAlexandrina-196403",
     1903
+   ],
+   [
+    "almibalmunrfghar00fayyuoft",
+    1904
    ],
    [
     "AAlexandrina-142401",
@@ -1082,7 +1314,3247 @@
     "AAlexandrina-210527",
     1925
    ]
+  ],
+  "0001MuhalhilIbnRabica.Diwan.JK007529": [
+   [
+    "AAlexandrina-028709",
+    1894
+   ]
+  ],
+  "0001ImruQaysIbnHujr.Diwan.JK007512": [
+   [
+    "bsb10621496",
+    1837
+   ],
+   [
+    "diwanofamruulqua00imru",
+    1906
+   ],
+   [
+    "aub_aco003476",
+    1930
+   ]
+  ],
+  "0001AwsIbnHajar.Diwan.JK007502": [
+   [
+    "bsb11836985",
+    1892
+   ]
+  ],
+  "0001HatimTai.Diwan.JK007514": [
+   [
+    "bsb11330548",
+    1876
+   ],
+   [
+    "bsb11798847",
+    1897
+   ]
+  ],
+  "0001SalamaIbnJandal.Diwan.JK007517": [
+   [
+    "aub_aco001252",
+    1910
+   ]
+  ],
+  "0001QaysIbnKhatim.Diwan.JK007527": [
+   [
+    "derdwnai00aisi",
+    1914
+   ]
+  ],
+  "0022ShammakhIbnDirar.Diwan.JK007533": [
+   [
+    "AAlexandrina-020969",
+    1909
+   ]
+  ],
+  "0040CaliIbnAbiTalib.Diwan.JK007540": [
+   [
+    "hdhkitbdwnashr00alib",
+    1890
+   ],
+   [
+    "princeton_aco000200",
+    1907
+   ]
+  ],
+  "0041LabidIbnRabica.Diwan.JK007538": [
+   [
+    "AAlexandrina-161463",
+    1880
+   ],
+   [
+    "bsb11541297",
+    1880
+   ],
+   [
+    "bsb11541298",
+    1891
+   ]
+  ],
+  "0045JarwalIbnAwsHutaya.Diwan.JK007531": [
+   [
+    "dwnalhuayah00uayauoft",
+    1905
+   ],
+   [
+    "columbia_aco003278",
+    1906
+   ]
+  ],
+  "0068QaysMajnunLayla.Diwan.JK007560": [
+   [
+    "hdhdwnalshiqalmu00majnuoft",
+    1877
+   ]
+  ],
+  "0093IbnAbiRabica.Diwan.JK007556": [
+   [
+    "columbia_aco003500",
+    1893
+   ],
+   [
+    "AAlexandrina-100307",
+    1894
+   ],
+   [
+    "derdiwandesumar00rabgoog",
+    1901
+   ],
+   [
+    "dwnumaribnabraba00umaruoft",
+    1911
+   ]
+  ],
+  "0105KuthayyirCazza.Diwan.JK007558": [
+   [
+    "nyu_aco000100",
+    1930
+   ]
+  ],
+  "0110Farazdaq.Diwan.JK007547": [
+   [
+    "bsb11851829",
+    1875
+   ],
+   [
+    "bsb11330547",
+    1876
+   ]
+  ],
+  "0110JarirShacir.Diwan.JK007549": [
+   [
+    "columbia_aco003184",
+    1895
+   ],
+   [
+    "AAlexandrina-045194",
+    1895
+   ],
+   [
+    "bsb11541206",
+    1895
+   ]
+  ],
+  "citation/0168MufaddalDabbi.AmthalCarab.JK011034": [
+   [
+    "columbia_aco000341",
+    1882
+   ],
+   [
+    "nyu_aco000607",
+    1883
+   ],
+   [
+    "aub_aco001168",
+    1909
+   ]
+  ],
+  "citation/0180Sibawayhi.KitabSibawayhi.Shamela0023018": [
+   [
+    "AAlexandrina-006012",
+    1896
+   ]
+  ],
+  "citation/0189MuhammadShaybani.JamicSaghir.Shamela0006160": [
+   [
+    "in.ernet.dli.2015.297267",
+    1874
+   ]
+  ],
+  "citation/0189MuhammadShaybani.MakharijFiHiyal.Sham19Y0018264": [
+   [
+    "AAlexandrina-186254",
+    1930
+   ]
+  ],
+  "0192IbnAhnaf.Diwan.JK007582": [
+   [
+    "AAlexandrina-092262",
+    1881
+   ]
+  ],
+  "0198AbuNuwasShacir.Diwan.JK007586": [
+   [
+    "AAlexandrina-111866",
+    1861
+   ],
+   [
+    "diwanasan00asanuoft",
+    1861
+   ],
+   [
+    "AAlexandrina-027842",
+    1884
+   ],
+   [
+    "AAlexandrina-029316",
+    1898
+   ],
+   [
+    "AAlexandrina-144698",
+    1898
+   ],
+   [
+    "auc_aco001012",
+    1905
+   ]
+  ],
+  "citation/0204IbnKalbi.NasabKhayl.Shamela0009249": [
+   [
+    "aub_aco004433",
+    1946
+   ]
+  ],
+  "0204Shafici.Diwan.JK007599": [
+   [
+    "aub_aco001307",
+    1911
+   ]
+  ],
+  "citation/0204AbuDawudTayalisi.Musnad.JK000470": [
+   [
+    "musnadabddalayli00ayliuoft",
+    1904
+   ]
+  ],
+  "citation/0207Waqidi.FutuhSham.Shamela0012045": [
+   [
+    "bsb10210920",
+    1865
+   ],
+   [
+    "futalshm00wqid",
+    1903
+   ]
+  ],
+  "0208MuslimIbnWalid.Diwan.WikisourceAr": [
+   [
+    "AAlexandrina-161954",
+    0
+   ]
+  ],
+  "0211AbuCatahiya.Diwan.JK007579": [
+   [
+    "AAlexandrina-028593",
+    1886
+   ],
+   [
+    "columbia_aco000416",
+    1887
+   ],
+   [
+    "AAlexandrina-161316",
+    1888
+   ],
+   [
+    "auc_aco001119",
+    1914
+   ]
+  ],
+  "citation/0216IbnQuraybAsmaci.Sha.JK009217": [
+   [
+    "bsb11798834",
+    1896
+   ]
+  ],
+  "0231AbuTamam.Diwan.JK007583": [
+   [
+    "princeton_aco000213",
+    1905
+   ]
+  ],
+  "citation/0240SahnunIbnSacid.MudawwanaKubra.JK000227": [
+   [
+    "cornell_aco000200",
+    1905
+   ]
+  ],
+  "citation/0244IbnSikkit.KanzLughawi.JK010885": [
+   [
+    "alkanzallughawfa00ibnauoft",
+    1903
+   ]
+  ],
+  "citation/0255Jahiz.BayanWaTabyin.Shamela0010614": [
+   [
+    "AAlexandrina-196367",
+    1913
+   ],
+   [
+    "auc_aco001129",
+    1915
+   ],
+   [
+    "columbia_aco002893",
+    1927
+   ]
+  ],
+  "citation/0255Jahiz.HaninIlaAwtan.Shamela0010428BK19": [
+   [
+    "columbia_aco003078",
+    1932
+   ]
+  ],
+  "citation/0255Jahiz.MahasinWaAddad.JK009364": [
+   [
+    "bsb11857204",
+    1898
+   ],
+   [
+    "almasiwaaladd00jid8uoft",
+    1906
+   ],
+   [
+    "princeton_aco000233",
+    1914
+   ]
+  ],
+  "citation/0255Jahiz.TajFiAkhlaq.Shamela0022623": [
+   [
+    "AAlexandrina-224220",
+    1914
+   ]
+  ],
+  "citation/0256Bukhari.Sahih.JK000110": [
+   [
+    "bsb11856694",
+    1863
+   ],
+   [
+    "AAlexandrina-199760",
+    1894
+   ],
+   [
+    "AAlexandrina-143018",
+    1896
+   ],
+   [
+    "AAlexandrina-140515",
+    1929
+   ]
+  ],
+  "citation/0261Muslim.Sahih.JK000109": [
+   [
+    "bsb11850397",
+    1890
+   ],
+   [
+    "AAlexandrina-100598",
+    1914
+   ],
+   [
+    "AAlexandrina-044186",
+    1916
+   ],
+   [
+    "AAlexandrina-223599",
+    1930
+   ],
+   [
+    "aub_aco002246",
+    1930
+   ]
+  ],
+  "citation/0273IbnMaja.Sunan.JK000141": [
+   [
+    "bsb11453076",
+    1889
+   ]
+  ],
+  "citation/0276IbnQutaybaDinawari.ShicrWaShucara.Shamela0023785": [
+   [
+    "liberpoesisetpoe00ibnq",
+    1904
+   ]
+  ],
+  "citation/0279Baladhuri.AnsabAshraf.Shamela0009773": [
+   [
+    "anonymearabisch00berlgoog",
+    1883
+   ]
+  ],
+  "citation/0279Baladhuri.FutuhBuldan.Shamela0012221": [
+   [
+    "bsb10218949",
+    1863
+   ],
+   [
+    "liberexpugnatio00goejgoog",
+    1866
+   ],
+   [
+    "liberexpugnation00bald",
+    1866
+   ]
+  ],
+  "citation/0283SahlTustari.Tafsir.Tafsir03029": [
+   [
+    "aub_aco001154",
+    1908
+   ]
+  ],
+  "citation/0300IbnKhurdadhbih.MasalikWaMamalik.Shamela0011800BK1": [
+   [
+    "AAlexandrina-138188",
+    1873
+   ]
+  ],
+  "citation/0303Nasai.SunanSughra.JK000130": [
+   [
+    "bsb11467977",
+    1894
+   ],
+   [
+    "AAlexandrina-144993",
+    1930
+   ],
+   [
+    "AAlexandrina-144995",
+    1930
+   ],
+   [
+    "columbia_aco001620",
+    1930
+   ]
+  ],
+  "citation/0309IbnMarzuban.FadlKilab.Shamela0011342": [
+   [
+    "1341-1923_202307",
+    1923
+   ]
+  ],
+  "citation/0310Tabari.IkhtilafFuqaha.JK000300": [
+   [
+    "KitabIkhtelafAlFoqahaa",
+    1902
+   ]
+  ],
+  "citation/0310Tabari.JamicBayan.Shamela0007798": [
+   [
+    "in.ernet.dli.2015.362091",
+    1825
+   ],
+   [
+    "in.ernet.dli.2015.362075",
+    1830
+   ],
+   [
+    "in.ernet.dli.2015.362048",
+    1835
+   ],
+   [
+    "in.ernet.dli.2015.362083",
+    1836
+   ],
+   [
+    "in.ernet.dli.2015.362109",
+    1837
+   ],
+   [
+    "in.ernet.dli.2015.360912",
+    1905
+   ],
+   [
+    "in.ernet.dli.2015.323357",
+    1906
+   ],
+   [
+    "in.ernet.dli.2015.362193",
+    1907
+   ],
+   [
+    "in.ernet.dli.2015.362256",
+    1907
+   ],
+   [
+    "in.ernet.dli.2015.322749",
+    1908
+   ],
+   [
+    "in.ernet.dli.2015.362164",
+    1909
+   ],
+   [
+    "in.ernet.dli.2015.362247",
+    1909
+   ],
+   [
+    "in.ernet.dli.2015.324193",
+    1910
+   ],
+   [
+    "in.ernet.dli.2015.362158",
+    1910
+   ],
+   [
+    "in.ernet.dli.2015.322705",
+    1911
+   ],
+   [
+    "in.ernet.dli.2015.323816",
+    1911
+   ],
+   [
+    "in.ernet.dli.2015.362233",
+    1911
+   ]
+  ],
+  "citation/0311AbuBakrKhallal.HaththCalaTijara.JK011339": [
+   [
+    "columbia_aco000575",
+    1929
+   ]
+  ],
+  "citation/0335Suli.AdabKuttab.Shamela0001601": [
+   [
+    "AAlexandrina-224003",
+    1922
+   ],
+   [
+    "adabalkuttab00lmuauoft",
+    1922
+   ],
+   [
+    "columbia_aco000638",
+    1923
+   ]
+  ],
+  "citation/0337QudamaIbnJacfar.NaqdShicr.Shamela0028181": [
+   [
+    "in.ernet.dli.2015.362213",
+    1885
+   ]
+  ],
+  "citation/0338AbuJacfarNahhas.NasikhWaMansukh.JK000460": [
+   [
+    "alnsikhwaalmansk00nasa",
+    1905
+   ]
+  ],
+  "citation/0346Mascudi.MurujDhahab.JK010344": [
+   [
+    "lesprairiesdor01masduoft",
+    1861
+   ]
+  ],
+  "0357AbuFirasHamdani.Diwan.JK007584": [
+   [
+    "AAlexandrina-167182",
+    1873
+   ],
+   [
+    "AAlexandrina-027858",
+    1910
+   ],
+   [
+    "diwanabifiras00abufuoft",
+    1910
+   ]
+  ],
+  "0360KushajimShacir.Diwan.JK007626": [
+   [
+    "nyu_aco000351",
+    1896
+   ]
+  ],
+  "citation/0390Muqaddasi.AhsanTaqasim.Shamela0023696": [
+   [
+    "bibliothecageogr03goej",
+    1870
+   ]
+  ],
+  "citation/0395IbnFarisQazwini.Sahibi.JK010092": [
+   [
+    "alibffiqhallugha00ibnf",
+    1910
+   ],
+   [
+    "columbia_aco000088",
+    1910
+   ]
+  ],
+  "0398BadicZamanHamadhani.Diwan.JK007612": [
+   [
+    "aub_aco000409",
+    1903
+   ]
+  ],
+  "citation/0403AbuBakrBaqillani.IcjazQuran.JK001020": [
+   [
+    "aub_aco000161",
+    1930
+   ]
+  ],
+  "citation/0405HakimNaysaburi.Mustadrak.JK000467": [
+   [
+    "almustadrakalala01kimauoft",
+    1917
+   ]
+  ],
+  "0406SharifRadi.Diwan.JK007608": [
+   [
+    "auc_aco001138",
+    1889
+   ],
+   [
+    "AAlexandrina-065061",
+    1889
+   ],
+   [
+    "AAlexandrina-052400",
+    1892
+   ],
+   [
+    "AAlexandrina-028153",
+    1892
+   ]
+  ],
+  "citation/0413AbuIshaqHusri.ZahrAdab.JK009230": [
+   [
+    "aub_aco003224",
+    1925
+   ]
+  ],
+  "0416CaliIbnMuhammadTihami.Diwan.JK007623": [
+   [
+    "AAlexandrina-152023",
+    1893
+   ]
+  ],
+  "citation/0421Miskawayh.Tajarib.Shamela0012396BK1": [
+   [
+    "in.ernet.dli.2015.432523",
+    1871
+   ]
+  ],
+  "citation/0421Miskawayh.TahdhibAkhlaq.Shamela0012720": [
+   [
+    "ibn-miskawayh-refinement-of-character-tahdhib-al-akhlaq_202209",
+    1899
+   ]
+  ],
+  "citation/0428IbnSina.IsharatWaTanbihat.Shamela0006534BK1": [
+   [
+    "AAlexandrina-089938",
+    1844
+   ]
+  ],
+  "citation/0428IbnSina.QanunFiTibb.Shamela0010706": [
+   [
+    "bsb10141160",
+    1593
+   ],
+   [
+    "bsb10210817",
+    1609
+   ],
+   [
+    "4770531.med.yale.edu",
+    1867
+   ],
+   [
+    "bsb11350628",
+    1877
+   ],
+   [
+    "bsb11852507",
+    1879
+   ]
+  ],
+  "citation/0429AbuMansurThacalibi.IcjazWaIjaz.Shamela0023741": [
+   [
+    "AAlexandrina-161332",
+    1897
+   ]
+  ],
+  "citation/0429AbuMansurThacalibi.NathrNazm.Shamela0000623BK1": [
+   [
+    "AAlexandrina-081602",
+    1899
+   ]
+  ],
+  "citation/0429AbuMansurThacalibi.ManGhabaCanhuMutrib.Shamela0028115": [
+   [
+    "kitbmanghbanhual00abda",
+    1892
+   ]
+  ],
+  "citation/0429AbuMansurThacalibi.YatimatDahr.Shamela0006743": [
+   [
+    "columbia_aco002084",
+    1885
+   ],
+   [
+    "bsb11535244",
+    1886
+   ]
+  ],
+  "citation/0450AbuHasanMawardi.AdabDunyaWaDin.JK011658": [
+   [
+    "in.ernet.dli.2015.322938",
+    1859
+   ]
+  ],
+  "citation/0450AbuHasanMawardi.AclamNubuwwa.JK000545": [
+   [
+    "aub_aco000349",
+    1901
+   ]
+  ],
+  "citation/0450AbuHasanMawardi.AhkamSultaniyya.Shamela0022881": [
+   [
+    "in.ernet.dli.2015.324149",
+    1909
+   ]
+  ],
+  "citation/0456IbnHazm.IhkamFiUsulAhkam.JK000122": [
+   [
+    "in.ernet.dli.2015.431486",
+    1927
+   ],
+   [
+    "auc_aco000872",
+    1929
+   ],
+   [
+    "AAlexandrina-127702",
+    1929
+   ],
+   [
+    "columbia_aco003301",
+    1930
+   ]
+  ],
+  "citation/0456IbnHazm.FisalFiMilal.JK000343": [
+   [
+    "bsb12018927",
+    1899
+   ]
+  ],
+  "citation/0456IbnHazm.TawqHamama.Shamela0010518": [
+   [
+    "in.ernet.dli.2015.323620",
+    1922
+   ],
+   [
+    "AAlexandrina-144708",
+    1930
+   ]
+  ],
+  "citation/0458Bayhaqi.AsmaWaSifat.Shamela0009270": [
+   [
+    "in.ernet.dli.2015.323809",
+    1895
+   ]
+  ],
+  "citation/0458Bayhaqi.SunanKubra.JK000484": [
+   [
+    "in.ernet.dli.2015.431630",
+    1927
+   ]
+  ],
+  "citation/0458Bayhaqi.QiraaKhalfaImam.JK000631": [
+   [
+    "AAlexandrina-134235",
+    1915
+   ]
+  ],
+  "citation/0460IbnButlan.DacwatAtibba.LAL2023020101": [
+   [
+    "dr.-bisara-bin-gabrabil-zalzal",
+    1901
+   ]
+  ],
+  "citation/0470IbnAjdabi.KifayatMutahaffiz.JK001193": [
+   [
+    "in.ernet.dli.2015.432357",
+    1888
+   ]
+  ],
+  "citation/0471CabdQahirJurjani.DalailIcjaz.Shamela0012055": [
+   [
+    "in.ernet.dli.2015.323260",
+    1913
+   ]
+  ],
+  "citation/0476AbuIshaqShirazi.LumacFiUsulFiqh.JK000427": [
+   [
+    "AAlexandrina-193590",
+    1924
+   ]
+  ],
+  "citation/0502RaghibIsbahani.Mufradat.JK001150": [
+   [
+    "AAlexandrina-152403",
+    1906
+   ]
+  ],
+  "citation/0502RaghibIsbahani.MuhadaratUdaba.JK006919": [
+   [
+    "bsb10934214",
+    1870
+   ],
+   [
+    "AAlexandrina-128022",
+    1902
+   ],
+   [
+    "AAlexandrina-187881",
+    1908
+   ]
+  ],
+  "citation/0505Ghazali.IhyaCulumDin.JK000001": [
+   [
+    "BULAC.RES.MON.Fol.27",
+    1861
+   ],
+   [
+    "BULAC.RES.MON.Fol.28",
+    1861
+   ],
+   [
+    "ihyulmaldin00ghazuoft",
+    1894
+   ]
+  ],
+  "citation/0505Ghazali.TibrMasbuk.Shamela0004129": [
+   [
+    "AAlexandrina-086202",
+    1861
+   ],
+   [
+    "AAlexandrina-143686",
+    1899
+   ]
+  ],
+  "citation/0505Ghazali.Munqidh.JK009330": [
+   [
+    "bsb10046931",
+    1842
+   ]
+  ],
+  "citation/0505Ghazali.BidayatHidaya.Shamela0012718": [
+   [
+    "BULAC.RES.MON.8.61",
+    1861
+   ],
+   [
+    "bsb10996553",
+    1870
+   ]
+  ],
+  "citation/0505Ghazali.Tahafut.Shamela0011055": [
+   [
+    "aub_aco001470",
+    1927
+   ]
+  ],
+  "citation/0505Ghazali.JawahirQuran.JK001110": [
+   [
+    "auc_aco000089",
+    1911
+   ]
+  ],
+  "citation/0505Ghazali.KimiyaSacada.Shamela0009261": [
+   [
+    "auc_aco000581",
+    1924
+   ]
+  ],
+  "citation/0505Ghazali.MacarijQuds.JK000061": [
+   [
+    "AAlexandrina-141454",
+    1927
+   ]
+  ],
+  "citation/0505Ghazali.MicyarCilm.JK010716": [
+   [
+    "AAlexandrina-141230",
+    1911
+   ],
+   [
+    "ldpd_17688816_000",
+    1911
+   ],
+   [
+    "AAlexandrina-146869",
+    1927
+   ],
+   [
+    "auc_aco000078",
+    1927
+   ]
+  ],
+  "citation/0505Ghazali.MaqasidFalasifa.ALCorpus00027": [
+   [
+    "bsb11541222",
+    1888
+   ],
+   [
+    "princeton_aco000626",
+    1913
+   ]
+  ],
+  "citation/0510IbnMascudBaghawi.MasabihSunna.Sham19Y0014119": [
+   [
+    "bsb11350640",
+    1877
+   ]
+  ],
+  "citation/0515CumarKhayyam.Rubaciyyat.JK010581": [
+   [
+    "princeton_aco000486",
+    1928
+   ]
+  ],
+  "citation/0516IbnCaliHariri.DurratGhawwas.JK001016": [
+   [
+    "ThorbeckeAlHaririiSDurratAlGAwwawsa",
+    1871
+   ]
+  ],
+  "0527IbnHamdis.Diwan.JK007576": [
+   [
+    "DiwanIbnHamdees",
+    1897
+   ]
+  ],
+  "0533IbnKhafajaShacir.Diwan.JK007565": [
+   [
+    "bsb10249473",
+    1869
+   ],
+   [
+    "hadhadiwnndirata00ibnkuoft",
+    1869
+   ],
+   [
+    "AAlexandrina-056337",
+    1869
+   ],
+   [
+    "auc_aco001121",
+    1869
+   ]
+  ],
+  "citation/0538JarAllahZamakhshari.AsasBalagha.JK007032": [
+   [
+    "uaena_aco000078",
+    1922
+   ],
+   [
+    "AAlexandrina-068889",
+    1923
+   ]
+  ],
+  "citation/0544QadiCiyad.MashariqAnwar.Shamela0010527": [
+   [
+    "kitbmashriqalanw00iyib",
+    1910
+   ]
+  ],
+  "citation/0548Shahrastani.MilalWaNihal.Shamela0011812": [
+   [
+    "AAlexandrina-107742",
+    1846
+   ],
+   [
+    "AAlexandrina-144503",
+    1846
+   ],
+   [
+    "kitbalmilalwaal00curegoog",
+    1846
+   ],
+   [
+    "AAlexandrina-165098",
+    1847
+   ]
+  ],
+  "citation/0577AbuBarakatAnbari.NuzhatAlibba.Shamela0003583": [
+   [
+    "bsb11354266",
+    1877
+   ]
+  ],
+  "citation/0597IbnJawzi.AkhbarHamqaWaMughaffalin.JK000004": [
+   [
+    "aub_aco003472",
+    1926
+   ]
+  ],
+  "citation/0597IbnJawzi.TalbisIblis.Shamela0011438": [
+   [
+    "AAlexandrina-142479",
+    1928
+   ]
+  ],
+  "citation/0597IbnJawzi.SaydKhatir.JK010547": [
+   [
+    "aub_aco002329",
+    1927
+   ]
+  ],
+  "citation/0597IbnJawzi.ManaqibImamAhmad.Sham19Y0013250": [
+   [
+    "columbia_aco000447",
+    1930
+   ]
+  ],
+  "citation/0610Mutarrizi.MughribFiTartibMucrib.JK001174": [
+   [
+    "in.ernet.dli.2015.362173",
+    1910
+   ]
+  ],
+  "citation/0614IbnJubayr.Rihla.JK000416": [
+   [
+    "bsb10249467",
+    1846
+   ],
+   [
+    "bsb10249376",
+    1852
+   ],
+   [
+    "travelsibnjubay00goejgoog",
+    1907
+   ]
+  ],
+  "0619IbnNabih.Diwan.JK007593": [
+   [
+    "bsb10249964",
+    1863
+   ],
+   [
+    "diwanibn00ibnauoft",
+    1881
+   ]
+  ],
+  "citation/0626YaqutHamawi.MucjamUdaba.Shamela0009788": [
+   [
+    "1_20200917_20200917_1903~04",
+    1907
+   ],
+   [
+    "1_20200917_20200917_1903~07",
+    1907
+   ],
+   [
+    "AAlexandrina-068047",
+    1911
+   ]
+  ],
+  "citation/0626YaqutHamawi.MucjamBuldan.Shamela0023735": [
+   [
+    "geographischesw01ytib",
+    1866
+   ],
+   [
+    "g-z_20210612",
+    1867
+   ]
+  ],
+  "citation/0637IbnAthirDiyaDin.MathalSair.Shamela0010551": [
+   [
+    "AAlexandrina-119132",
+    1865
+   ],
+   [
+    "AAlexandrina-196396",
+    1894
+   ]
+  ],
+  "0638IbnCarabi.Diwan.JK007629": [
+   [
+    "AAlexandrina-080215",
+    1819
+   ],
+   [
+    "AAlexandrina-145878",
+    1854
+   ],
+   [
+    "bsb10210853",
+    1855
+   ]
+  ],
+  "citation/0643IbnSalahShahrazuri.Fatawa.JK006986": [
+   [
+    "AAlexandrina-049217",
+    1929
+   ],
+   [
+    "AAlexandrina-064414",
+    1929
+   ]
+  ],
+  "citation/0643IbnSalahShahrazuri.MuqaddimatCulumHadith.JK000537": [
+   [
+    "AAlexandrina-109485",
+    1887
+   ]
+  ],
+  "citation/0656IbnCabdQawiMundhiri.TarghibWaTarhib.JK000080": [
+   [
+    "AAlexandrina-132511",
+    1927
+   ]
+  ],
+  "citation/0658IbnAbbar.TakmilaLiSila.JK001319": [
+   [
+    "complementumlibr06muam",
+    1877
+   ],
+   [
+    "bibliothecaarab04unkngoog",
+    1883
+   ],
+   [
+    "princeton_aco000261",
+    1919
+   ]
+  ],
+  "citation/0658IbnAbbar.MucjamAshab.JK009189": [
+   [
+    "AAlexandrina-142832",
+    1885
+   ],
+   [
+    "AAlexandrina-142929",
+    1885
+   ]
+  ],
+  "citation/0665AbuShama.IbrazMacani.JK001292": [
+   [
+    "columbia_aco003822",
+    1930
+   ]
+  ],
+  "citation/0666IbnAbiBakrZaynDinRazi.MukhtarSihah.JK000107": [
+   [
+    "AAlexandrina-084257",
+    1884
+   ],
+   [
+    "AAlexandrina-121272",
+    1885
+   ],
+   [
+    "AAlexandrina-150676",
+    1891
+   ],
+   [
+    "AAlexandrina-196401",
+    1903
+   ],
+   [
+    "AAlexandrina-196421",
+    1918
+   ],
+   [
+    "AAlexandrina-196420",
+    1919
+   ],
+   [
+    "AAlexandrina-196404",
+    1920
+   ],
+   [
+    "AAlexandrina-196405",
+    1926
+   ]
+  ],
+  "citation/0676Nawawi.TahdhibAsma.Shamela0009702": [
+   [
+    "bub_gb_N50_AAAAYAAJ",
+    1832
+   ],
+   [
+    "b30092966",
+    1842
+   ],
+   [
+    "biographicaldict00yayi",
+    1842
+   ],
+   [
+    "bsb10249815",
+    1847
+   ],
+   [
+    "columbia_aco001451",
+    1927
+   ]
+  ],
+  "citation/0676Nawawi.RiyadSalihin.Shamela0012014": [
+   [
+    "AAlexandrina-191604",
+    1927
+   ]
+  ],
+  "citation/0676Nawawi.MinhajFiSharhMuslim.JK000137": [
+   [
+    "bsb11850397",
+    1890
+   ],
+   [
+    "aub_aco002246",
+    1930
+   ]
+  ],
+  "citation/0676Nawawi.MasailManthura.Shamela0000497": [
+   [
+    "AAlexandrina-028180",
+    1930
+   ]
+  ],
+  "citation/0676Nawawi.MinhajTalibin.JK001168": [
+   [
+    "AAlexandrina-069219",
+    1891
+   ]
+  ],
+  "citation/0681IbnKhallikan.WafayatAcyan.Shamela0001000": [
+   [
+    "vitaeillustriumv01amad",
+    1835
+   ],
+   [
+    "bsb10219136",
+    1837
+   ],
+   [
+    "wafayatalayanwaa00ibnkuoft",
+    1838
+   ],
+   [
+    "bsb10219131",
+    1840
+   ],
+   [
+    "bsb10219132",
+    1841
+   ],
+   [
+    "bsb10814539",
+    1842
+   ],
+   [
+    "bsb10219133",
+    1842
+   ],
+   [
+    "bsb10219134",
+    1843
+   ],
+   [
+    "bsb10219135",
+    1850
+   ],
+   [
+    "wafayatalayanwaa00ibnk",
+    1852
+   ],
+   [
+    "ldpd_11899121_002",
+    1881
+   ],
+   [
+    "ldpd_14567769_001",
+    1881
+   ],
+   [
+    "wafayatalayanwaa01ibnkuoft",
+    1882
+   ],
+   [
+    "AAlexandrina-224013",
+    1892
+   ],
+   [
+    "ldpd_10922557_000",
+    1892
+   ]
+  ],
+  "citation/0685NasirDinBaydawi.AnwarTanzil.Tafsir01006": [
+   [
+    "AAlexandrina-071476",
+    1840
+   ],
+   [
+    "beidhawiicommen00baygoog",
+    1846
+   ],
+   [
+    "AAlexandrina-123574",
+    1848
+   ],
+   [
+    "AAlexandrina-132763",
+    1888
+   ],
+   [
+    "anwaraltanzilwa5v6bayw",
+    1899
+   ],
+   [
+    "AAlexandrina-081811",
+    1901
+   ],
+   [
+    "commentaryonkora01bayduoft",
+    1911
+   ]
+  ],
+  "citation/0685IbnCibri.TarikhMukhtasarDuwal.Shamela0012348": [
+   [
+    "AAlexandrina-044826",
+    1890
+   ]
+  ],
+  "0688ShabZarif.Diwan.JK007607": [
+   [
+    "AAlexandrina-206568",
+    1885
+   ],
+   [
+    "AAlexandrina-140510",
+    1892
+   ]
+  ],
+  "citation/0709IbnTiqtaqa.FakhriFiAdab.JK010372": [
+   [
+    "elfachrigeschich00muamuoft",
+    1860
+   ],
+   [
+    "in.ernet.dli.2015.431872",
+    1894
+   ],
+   [
+    "AAlexandrina-096557",
+    1921
+   ],
+   [
+    "AAlexandrina-142299",
+    1927
+   ]
+  ],
+  "citation/0710IbnAhmadHafizDinNasafi.Tafsir.JK000876": [
+   [
+    "AAlexandrina-058686",
+    1927
+   ]
+  ],
+  "citation/0711IbnManzurIfriqi.LisanCarab.Shamela0001687": [
+   [
+    "uaena_aco000021",
+    1882
+   ],
+   [
+    "uaena_aco000022",
+    1882
+   ],
+   [
+    "uaena_aco000026",
+    1882
+   ],
+   [
+    "uaena_aco000027",
+    1882
+   ],
+   [
+    "uaena_aco000040",
+    1882
+   ],
+   [
+    "uaena_aco000044",
+    1882
+   ],
+   [
+    "uaena_aco000045",
+    1882
+   ],
+   [
+    "uaena_aco000046",
+    1882
+   ],
+   [
+    "uaena_aco000047",
+    1882
+   ],
+   [
+    "uaena_aco000048",
+    1882
+   ],
+   [
+    "uaena_aco000049",
+    1882
+   ],
+   [
+    "uaena_aco000050",
+    1882
+   ],
+   [
+    "uaena_aco000051",
+    1882
+   ],
+   [
+    "uaena_aco000052",
+    1882
+   ],
+   [
+    "uaena_aco000053",
+    1882
+   ],
+   [
+    "uaena_aco000054",
+    1882
+   ],
+   [
+    "uaena_aco000055",
+    1882
+   ],
+   [
+    "uaena_aco000056",
+    1882
+   ],
+   [
+    "uaena_aco000057",
+    1882
+   ],
+   [
+    "uaena_aco000058",
+    1882
+   ],
+   [
+    "lisanalara15v16ibnm",
+    1883
+   ],
+   [
+    "AAlexandrina-104489",
+    1883
+   ],
+   [
+    "AAlexandrina-085862",
+    1889
+   ],
+   [
+    "columbia_aco001719",
+    1929
+   ]
+  ],
+  "citation/0723IbnAjrum.Ajrumiyya.Shamela0011371": [
+   [
+    "AAlexandrina-141941",
+    1906
+   ],
+   [
+    "AAlexandrina-075087",
+    1925
+   ]
+  ],
+  "citation/0728IbnTaymiyya.MajmucatRasailWaMasail.Shamela0011730": [
+   [
+    "princeton_aco002242",
+    1930
+   ]
+  ],
+  "citation/0730NizamDinNaysaburi.GharaibQuran.JK009268": [
+   [
+    "in.ernet.dli.2015.323751",
+    1863
+   ]
+  ],
+  "citation/0732AbuFida.MukhtasarFiAkhbar.Shamela0012715": [
+   [
+    "bsb11716430",
+    1789
+   ],
+   [
+    "bsb11716431",
+    1790
+   ],
+   [
+    "bsb11716432",
+    1791
+   ],
+   [
+    "bsb10218872",
+    1792
+   ],
+   [
+    "bsb11716434",
+    1794
+   ],
+   [
+    "aub_aco001186",
+    1907
+   ]
+  ],
+  "citation/0732AbuFida.TaqwimBuldan.ShamDhahabiyya0056999": [
+   [
+    "kitbtequoymalb00abal",
+    1829
+   ],
+   [
+    "bsb10210794",
+    1846
+   ]
+  ],
+  "citation/0748Dhahabi.TadhkiratHuffaz.JK000532": [
+   [
+    "in.ernet.dli.2015.488644",
+    1915
+   ],
+   [
+    "AAlexandrina-224162",
+    1915
+   ],
+   [
+    "in.ernet.dli.2015.488645",
+    1916
+   ]
+  ],
+  "citation/0748Dhahabi.MizanIctidal.JK001293BK1": [
+   [
+    "in.ernet.dli.2015.360950",
+    1883
+   ]
+  ],
+  "citation/0750IbnTurkamani.JawharNaqi.JK011184": [
+   [
+    "AAlexandrina-095387",
+    1898
+   ]
+  ],
+  "0750SafiDinHilli.Diwan.JK007639": [
+   [
+    "AAlexandrina-160435",
+    1880
+   ],
+   [
+    "AAlexandrina-120865",
+    1880
+   ]
+  ],
+  "citation/0761JamalDinIbnHisham.SharhQatrNada.JK000007": [
+   [
+    "bsb10219107",
+    1838
+   ],
+   [
+    "bsb11541271",
+    1887
+   ]
+  ],
+  "citation/0764Safadi.LawcatShaki.Shamela0037494": [
+   [
+    "bsb10249843",
+    1864
+   ],
+   [
+    "lawatalshkwadamt00alaf",
+    1912
+   ]
+  ],
+  "citation/0764Safadi.NaktHimyan.JK010550": [
+   [
+    "AAlexandrina-099011",
+    1911
+   ]
+  ],
+  "0768IbnNubataShacir.Diwan.JK007636": [
+   [
+    "columbia_aco000402",
+    1905
+   ]
+  ],
+  "citation/0769IbnCaqilBahaDinMisri.SharhCalaAlfiyya.Shamela0009904": [
+   [
+    "bsb10249491",
+    1837
+   ]
+  ],
+  "citation/0771TajDinSubki.TabaqatShaficiyyaKubra.Shamela0006739": [
+   [
+    "princeton_aco004435",
+    1906
+   ]
+  ],
+  "citation/0779IbnBattuta.Rihla.Shamela0011769": [
+   [
+    "bsb10219088",
+    1818
+   ],
+   [
+    "ldpd_5998008_001",
+    1874
+   ],
+   [
+    "bsb11857210",
+    1877
+   ],
+   [
+    "bsb11857209",
+    1877
+   ],
+   [
+    "bsb11857211",
+    1879
+   ],
+   [
+    "princeton_aco004592",
+    1904
+   ],
+   [
+    "ldpd_6017227_000",
+    1926
+   ],
+   [
+    "AAlexandrina-027863",
+    1928
+   ],
+   [
+    "AAlexandrina-072725",
+    1928
+   ]
+  ],
+  "citation/0786IbnMuhammadBabarti.CinayaSharhHidaya.JK011690BK2": [
+   [
+    "bsb10219059",
+    1830
+   ],
+   [
+    "bsb10219060",
+    1831
+   ],
+   [
+    "bsb10219058",
+    1837
+   ]
+  ],
+  "citation/0800IbnCaliYamaniZabidi.JawharaNayyira.JK011696": [
+   [
+    "jawharatalnayyir00addd",
+    1884
+   ],
+   [
+    "AAlexandrina-145451",
+    1896
+   ]
+  ],
+  "citation/0808IbnKhaldun.Tarikh.Shamela0012320": [
+   [
+    "bsb10219116",
+    1867
+   ]
+  ],
+  "citation/0808MuhammadDamiri.HayatHayawanKubra.JK009229": [
+   [
+    "bsb10210831",
+    1867
+   ],
+   [
+    "HayatAlHayawanAlKobra01",
+    1889
+   ],
+   [
+    "McGillLibrary-rbsc_bw_hayat_BWLW5-17153",
+    1891
+   ],
+   [
+    "b30093843",
+    1893
+   ],
+   [
+    "bsb12048096",
+    1901
+   ],
+   [
+    "AAlexandrina-210491",
+    1911
+   ]
+  ],
+  "citation/0817MajdDinFiruzabadi.QamusMuhit.JK001437": [
+   [
+    "bsb10210874",
+    1817
+   ],
+   [
+    "bsb10210871",
+    1843
+   ],
+   [
+    "AAlexandrina-145794",
+    1856
+   ],
+   [
+    "AAlexandrina-140896",
+    1883
+   ],
+   [
+    "columbia_aco001901",
+    1902
+   ],
+   [
+    "alqamusalmuhit01firu",
+    1911
+   ]
+  ],
+  "citation/0845Maqrizi.Bayan.JK010319": [
+   [
+    "bsb10249609",
+    1847
+   ]
+  ],
+  "citation/0854IbnCarabshah.CajaibMaqdur.JK010338": [
+   [
+    "bsb11208633",
+    1636
+   ],
+   [
+    "bsb10218938",
+    1767
+   ],
+   [
+    "bsb10218939",
+    1772
+   ],
+   [
+    "bsb10249311",
+    1866
+   ],
+   [
+    "AAlexandrina-150643",
+    1868
+   ],
+   [
+    "McGillLibrary-rbsc_isl_aja_ib_al_maqdur_DS23I21868-2062",
+    1868
+   ],
+   [
+    "kitbajibalmaqdrf00ibna",
+    1868
+   ],
+   [
+    "AAlexandrina-033432",
+    1882
+   ]
+  ],
+  "citation/0874IbnTaghribirdi.NujumZahira.JK001330": [
+   [
+    "bub_gb_BhgNAQAAIAAJ",
+    1852
+   ],
+   [
+    "bsb10249204",
+    1855
+   ],
+   [
+    "bsb10249205",
+    1857
+   ],
+   [
+    "bsb10249206",
+    1861
+   ],
+   [
+    "alnogomalzahera02",
+    1909
+   ],
+   [
+    "ablmahsinibntag00poppgoog",
+    1913
+   ]
+  ],
+  "citation/0879IbnQutlubugha.TajTarajim.Shamela0010925": [
+   [
+    "bsb10248639",
+    1862
+   ]
+  ],
+  "citation/0885IbnFaramurzMullaKhusraw.DurarHukkam.JK011703": [
+   [
+    "in.ernet.dli.2015.432611",
+    1901
+   ]
+  ],
+  "citation/0902Sakhawi.IclanBiTawbikh.ShamAY0037134": [
+   [
+    "columbia_aco000147",
+    1930
+   ]
+  ],
+  "citation/0911Suyuti.SharhShawahidMughni.Sham19Y0017724": [
+   [
+    "AAlexandrina-142842",
+    1904
+   ],
+   [
+    "sharshawhidalmug00suy1uoft",
+    1904
+   ]
+  ],
+  "citation/0911Suyuti.Maqamat.Shamela0028112": [
+   [
+    "bsb10249864",
+    1858
+   ]
+  ],
+  "citation/0923AhmadQastallani.IrshadSari.Shamela0021715": [
+   [
+    "in.ernet.dli.2015.323802",
+    1859
+   ]
+  ],
+  "citation/0926ZakariyyaAnsari.MaqsidLiTalkhis.JK009295": [
+   [
+    "bsb11540931",
+    1887
+   ]
+  ],
+  "citation/0926ZakariyyaAnsari.FathWahhab.JK000204": [
+   [
+    "auc_p15795coll19_78978",
+    1925
+   ]
+  ],
+  "citation/0975MuttaqiHindi.KanzCummal.JK008001": [
+   [
+    "bsb11851832",
+    1894
+   ],
+   [
+    "bsb11851833",
+    1895
+   ],
+   [
+    "bsb11788213",
+    1896
+   ]
+  ],
+  "citation/0977KhatibShirbini.SirajMunir.Shamela0001466": [
+   [
+    "alsirjalmunrfala00shir",
+    1868
+   ],
+   [
+    "in.ernet.dli.2015.431286",
+    1876
+   ],
+   [
+    "columbia_aco001975",
+    1881
+   ]
+  ],
+  "citation/0982IbnMuhammadAbuSucud.IrshadCaqlSalim.JK000458": [
+   [
+    "columbia_aco001782",
+    1928
+   ]
+  ],
+  "citation/0984BadrDinGhazzi.MurahFiMuzah.JK009317": [
+   [
+    "auc_aco000174",
+    1930
+   ]
+  ],
+  "citation/0986IbnCaliFattani.MajmacBihar.Sham19Y0013631": [
+   [
+    "in.ernet.dli.2015.360919",
+    1866
+   ],
+   [
+    "McGillLibrary-rbsc_isl_hadha_kitab_mubarak_folio_BP133F3881867-2064",
+    1867
+   ]
+  ],
+  "citation/1041Maqqari.NafhTib.Shamela0001002": [
+   [
+    "in.ernet.dli.2015.362154",
+    1840
+   ],
+   [
+    "in.ernet.dli.2015.362013",
+    1850
+   ],
+   [
+    "in.ernet.dli.2015.322796",
+    1862
+   ],
+   [
+    "101159023X1.nlm.nih.gov",
+    1884
+   ]
+  ],
+  "citation/1088IbnCaliHaskafi.DurrMukhtar.JK000176": [
+   [
+    "bsb10249428",
+    1827
+   ],
+   [
+    "in.ernet.dli.2015.323861",
+    1863
+   ]
+  ],
+  "citation/1093CabdQadirBaghdadi.KhizanatAdab.Shamela0012732": [
+   [
+    "columbia_aco003265",
+    1882
+   ]
+  ],
+  "citation/1100MuhammadItlidi.IclamNas.JK009306": [
+   [
+    "bsb10218978",
+    1861
+   ],
+   [
+    "AAlexandrina-144917",
+    1905
+   ]
+  ],
+  "1143CabdGhaniNabulusi.Diwan.JK007641": [
+   [
+    "bsb10210789",
+    1854
+   ],
+   [
+    "AAlexandrina-046857",
+    1854
+   ],
+   [
+    "bsb11542948",
+    1888
+   ]
+  ],
+  "citation/1182IbnIsmacilSancani.TathirIctiqad.JK011796": [
+   [
+    "AAlexandrina-167372",
+    1929
+   ]
+  ],
+  "citation/1205MurtadaZabidi.TajCarus.JK007140": [
+   [
+    "in.ernet.dli.2015.362102",
+    1830
+   ],
+   [
+    "bsb10210900",
+    1869
+   ],
+   [
+    "bsb10625914",
+    1870
+   ],
+   [
+    "sharhalqamus01murtuoft",
+    1888
+   ],
+   [
+    "ZUB1888ARAR~01",
+    1888
+   ],
+   [
+    "bsb11467994",
+    1890
+   ]
+  ],
+  "citation/1206Muradi.SilkDurar.Shamela0009607": [
+   [
+    "columbia_aco001494",
+    1883
+   ],
+   [
+    "in.ernet.dli.2015.323407",
+    1884
+   ]
+  ],
+  "citation/1237Jabarti.CajaibAthar.JK000394": [
+   [
+    "bsb11381439",
+    1879
+   ],
+   [
+    "princeton_aco004445",
+    1904
+   ],
+   [
+    "ajaibalathar01jabauoft",
+    1904
+   ],
+   [
+    "ajaibalathar02jabauoft",
+    1904
+   ],
+   [
+    "ajaibalathar03jabauoft",
+    1904
+   ],
+   [
+    "ajaibalathar04jabauoft",
+    1904
+   ]
+  ],
+  "citation/1241IbnMuhammadKhalwatiSawi.BulghatSalik.JK007085": [
+   [
+    "AAlexandrina-058165",
+    1893
+   ]
+  ],
+  "citation/1241IbnMuhammadKhalwatiSawi.HashiyaCalaTafsirJalalayn.Tafsir02096": [
+   [
+    "AAlexandrina-141237",
+    1901
+   ],
+   [
+    "AAlexandrina-046856",
+    1926
+   ]
+  ],
+  "citation/1243NiqulaTurki.TamallukFaransawiyyaAqtarMisriyya.HindawiCC": [
+   [
+    "histoiredelexp00niku",
+    1839
+   ]
+  ],
+  "citation/1252IbnCabidinDimashqi.RaddMukhtar.JK000170": [
+   [
+    "shiyatmuammadamn01ibnbuoft",
+    1906
+   ]
+  ],
+  "citation/1255Shawkani.IrshadFuhul.JK000152": [
+   [
+    "in.ernet.dli.2015.431522",
+    1909
+   ],
+   [
+    "columbia_aco000171",
+    1928
+   ]
+  ],
+  "citation/1255Shawkani.BadrTalic.JK000998": [
+   [
+    "AAlexandrina-224235",
+    1929
+   ]
+  ],
+  "citation/1255Shawkani.TuhafFiMadhahibSalaf.JK000870": [
+   [
+    "AAlexandrina-084863",
+    1893
+   ]
+  ],
+  "citation/1255Shawkani.FawaidMajmuca.JK001091": [
+   [
+    "in.ernet.dli.2015.297238",
+    1856
+   ]
+  ],
+  "citation/1255Shawkani.QawlMufid.JK000187": [
+   [
+    "columbia_aco000615",
+    1924
+   ],
+   [
+    "AAlexandrina-142662",
+    1928
+   ]
+  ],
+  "citation/1255Shawkani.NaylAwtar.JK000165": [
+   [
+    "in.ernet.dli.2015.431617",
+    1880
+   ],
+   [
+    "in.ernet.dli.2015.431911",
+    1880
+   ],
+   [
+    "aub_aco000933",
+    1925
+   ]
+  ],
+  "citation/1270ShihabDinAlusi.RuhMacani.JK000906": [
+   [
+    "AAlexandrina-028122",
+    1845
+   ],
+   [
+    "AAlexandrina-191615",
+    1926
+   ]
+  ],
+  "citation/1277IbnDarwishHut.AsnaMatalib.JK005014": [
+   [
+    "AAlexandrina-127626",
+    1927
+   ]
+  ],
+  "citation/1298SalihMajdi.MaqalatAdabiyya.HindawiCC": [
+   [
+    "AAlexandrina-115718",
+    1898
+   ]
+  ],
+  "citation/1304AhmadFarisShidyaq.JasusCalaQamus.Sham19Y0003742": [
+   [
+    "columbia_aco003717",
+    1882
+   ]
+  ],
+  "1304HaydarIbnSulaymanHilli.Diwan.JK007638": [
+   [
+    "AAlexandrina-153200",
+    1895
+   ],
+   [
+    "AAlexandrina-094256",
+    1895
+   ]
+  ],
+  "citation/1307Qannawji.AbjadCulum.JK000676": [
+   [
+    "AAlexandrina-028729",
+    1879
+   ]
+  ],
+  "1320CaishaTaymuriyya.Diwan.WikisourceAr": [
+   [
+    "columbia_aco003528",
+    1884
+   ],
+   [
+    "AAlexandrina-149309",
+    1886
+   ]
+  ],
+  "citation/1324IbrahimYaziji.LughatJaraid.HindawiCC": [
+   [
+    "aub_aco000397",
+    1901
+   ]
+  ],
+  "citation/1326QasimAmin.B91575858.HindawiCC": [
+   [
+    "AAlexandrina-197504",
+    1911
+   ],
+   [
+    "almarahaljaddah00qsimuoft",
+    1911
+   ],
+   [
+    "almarahaljadidah008800",
+    1911
+   ]
+  ],
+  "citation/1326MustafaKamil.MasalaSharqiyya.HindawiCC": [
+   [
+    "auc_aco000255",
+    1909
+   ]
+  ],
+  "citation/1326QasimAmin.B96958241.HindawiCC": [
+   [
+    "auc_aco000804",
+    1899
+   ],
+   [
+    "columbia_aco003336",
+    1899
+   ],
+   [
+    "princeton_aco004626",
+    1929
+   ]
+  ],
+  "citation/1328ShahinMakarius.TarikhIsrailiyyin.HindawiCC": [
+   [
+    "columbia_aco003103",
+    1904
+   ],
+   [
+    "AAlexandrina-198332",
+    1909
+   ]
+  ],
+  "citation/1331JurjiZaydan.AbuMuslimKhurasani.HindawiCC": [
+   [
+    "aub_aco001048",
+    1905
+   ],
+   [
+    "AAlexandrina-223543",
+    1949
+   ]
+  ],
+  "citation/1331JurjiZaydan.AhmadIbnTulun.HindawiCC": [
+   [
+    "AAlexandrina-027933",
+    1931
+   ]
+  ],
+  "citation/1331JurjiZaydan.ArmanusaMisriyya.HindawiCC": [
+   [
+    "AAlexandrina-092114",
+    1898
+   ]
+  ],
+  "citation/1331JurjiZaydan.InqilabCuthmani.HindawiCC": [
+   [
+    "cornell_aco000018",
+    1911
+   ]
+  ],
+  "citation/1331JurjiZaydan.HajjajIbnYusuf.HindawiCC": [
+   [
+    "aub_aco003299",
+    1902
+   ],
+   [
+    "AAlexandrina-224114",
+    1949
+   ]
+  ],
+  "citation/1331JurjiZaydan.CabbasaUkhtRashid.HindawiCC": [
+   [
+    "aub_aco001147",
+    1906
+   ]
+  ],
+  "citation/1331RuhiKhalidi.B58627085.HindawiCC": [
+   [
+    "aub_aco002784",
+    1953
+   ]
+  ],
+  "citation/1331JurjiZaydan.B18683951.HindawiCC": [
+   [
+    "aub_aco000241",
+    1937
+   ]
+  ],
+  "citation/1331JurjiZaydan.TarikhTamaddunIslami.HindawiCC": [
+   [
+    "in.ernet.dli.2015.324127",
+    1903
+   ],
+   [
+    "in.ernet.dli.2015.323060",
+    1904
+   ],
+   [
+    "in.ernet.dli.2015.322849",
+    1905
+   ],
+   [
+    "in.ernet.dli.2015.322916",
+    1906
+   ]
+  ],
+  "citation/1331RuhiKhalidi.TarikhCilmAdab.HindawiCC": [
+   [
+    "in.ernet.dli.2015.323303",
+    1912
+   ]
+  ],
+  "citation/1331JurjiZaydan.SharlWaCabdRahman.HindawiCC": [
+   [
+    "aub_aco001049",
+    1904
+   ]
+  ],
+  "citation/1331JurjiZaydan.CabdRahmanNasir.HindawiCC": [
+   [
+    "aub_aco001254",
+    1910
+   ],
+   [
+    "AAlexandrina-027953",
+    1933
+   ]
+  ],
+  "citation/1331JurjiZaydan.CadhraQuraysh.HindawiCC": [
+   [
+    "AAlexandrina-027945",
+    1899
+   ],
+   [
+    "in.ernet.dli.2015.488905",
+    1899
+   ]
+  ],
+  "citation/1331JurjiZaydan.CarusFarghana.HindawiCC": [
+   [
+    "aub_aco001185",
+    1908
+   ],
+   [
+    "AAlexandrina-045736",
+    1910
+   ]
+  ],
+  "citation/1331JurjiZaydan.GhadatKarbala.HindawiCC": [
+   [
+    "aub_aco000417",
+    1901
+   ],
+   [
+    "AAlexandrina-071798",
+    1921
+   ]
+  ],
+  "citation/1331JurjiZaydan.FatatQayruwan.HindawiCC": [
+   [
+    "AAlexandrina-027892",
+    1932
+   ]
+  ],
+  "citation/1331JurjiZaydan.FatatGhassan.HindawiCC": [
+   [
+    "AAlexandrina-027893",
+    1898
+   ],
+   [
+    "AAlexandrina-147786",
+    1898
+   ],
+   [
+    "AAlexandrina-114691",
+    1903
+   ]
+  ],
+  "citation/1331JurjiZaydan.FathAndalus.HindawiCC": [
+   [
+    "nyu_aco000582",
+    1903
+   ],
+   [
+    "aub_aco000303",
+    1949
+   ]
+  ],
+  "1333MuhammadSacidHabbubi.Diwan.WikisourceAr": [
+   [
+    "aub_aco001359",
+    1912
+   ],
+   [
+    "dwnabbbm00abbbuoft",
+    1913
+   ]
+  ],
+  "citation/1338TahirJazairi.KafiFiLugha.HindawiCC": [
+   [
+    "kitbalkffallugha00jaziuoft",
+    1908
+   ]
+  ],
+  "1338AbuMuslimBahlani.Diwan.ShamIbadiyya0000653": [
+   [
+    "AAlexandrina-055797",
+    1928
+   ]
+  ],
+  "citation/1339MuhammadDiyab.TarikhAdabLughaCarabiyya.HindawiCC": [
+   [
+    "columbia_aco000663",
+    1900
+   ]
+  ],
+  "citation/1343YusufBustani.AmthalSharqWaGharb.HindawiCC": [
+   [
+    "in.ernet.dli.2015.430538",
+    1912
+   ],
+   [
+    "aub_aco003303",
+    1917
+   ]
+  ],
+  "citation/1343RafiqCazm.RisalaFiBayanKayfiyyatIntisharAdyan.HindawiCC": [
+   [
+    "rislahfbaynkayfy00amra",
+    1895
+   ]
+  ],
+  "citation/1343YusufBustani.NawadirHarbCuzma.HindawiCC": [
+   [
+    "in.ernet.dli.2015.322839",
+    1921
+   ],
+   [
+    "auc_aco000225",
+    1921
+   ]
+  ],
+  "citation/1344SalimSarkis.GharaibMaktubji.HindawiCC": [
+   [
+    "GharaebAlMaktoobgey",
+    1896
+   ]
+  ],
+  "citation/1345YacqubSarruf.AmirLubnan.HindawiCC": [
+   [
+    "McGillLibrary-rbsc_isl_amir-lubnan_DS84S371906-16259",
+    1906
+   ],
+   [
+    "AAlexandrina-144718",
+    1907
+   ]
+  ],
+  "citation/1345YacqubSarruf.B30848590.HindawiCC": [
+   [
+    "aub_aco001576",
+    1923
+   ]
+  ],
+  "citation/1345IbnCafifiKhudari.NurYaqin.JK009247": [
+   [
+    "AAlexandrina-027875",
+    1897
+   ],
+   [
+    "AAlexandrina-193517",
+    1910
+   ],
+   [
+    "auc_aco000629",
+    1920
+   ],
+   [
+    "columbia_aco001298",
+    1921
+   ],
+   [
+    "AAlexandrina-153154",
+    1930
+   ]
+  ],
+  "citation/1346IlyasAyyubi.MisrKhadiwiIsmacil.HindawiCC": [
+   [
+    "AAlexandrina-072723",
+    1923
+   ],
+   [
+    "AAlexandrina-161983",
+    1923
+   ]
+  ],
+  "citation/1346LuisShikhuYasuci.ShucaraNasraniyya.Shamela0021525": [
+   [
+    "kitbshuaralnarny01cheiuoft",
+    1890
+   ],
+   [
+    "in.ernet.dli.2015.488820",
+    1924
+   ],
+   [
+    "in.ernet.dli.2015.488894",
+    1926
+   ]
+  ],
+  "citation/1346LuisShikhuYasuci.MajaniAdab.Sham19Y0000259": [
+   [
+    "majnaladabfadiqa02cheiuoft",
+    1881
+   ],
+   [
+    "AAlexandrina-136183",
+    1889
+   ],
+   [
+    "columbia_aco003722",
+    1910
+   ],
+   [
+    "majnaladab01cheiuoft",
+    1913
+   ],
+   [
+    "AAlexandrina-203010",
+    1918
+   ],
+   [
+    "AAlexandrina-202990",
+    1936
+   ],
+   [
+    "columbia_aco003732",
+    1939
+   ]
+  ],
+  "citation/1346IlyasAyyubi.MuhammadCali.HindawiCC": [
+   [
+    "AAlexandrina-007902",
+    1923
+   ],
+   [
+    "AAlexandrina-027755",
+    1923
+   ],
+   [
+    "aub_aco000091",
+    1923
+   ]
+  ],
+  "citation/1348AhmadTaymurBasha.AbuCalaMacarri.HindawiCC": [
+   [
+    "AAlexandrina-140010",
+    1940
+   ]
+  ],
+  "citation/1348AhmadTaymurBasha.AtharNabawiyya.HindawiCC": [
+   [
+    "aub_aco002522",
+    1955
+   ]
+  ],
+  "citation/1348AhmadTaymurBasha.TarikhCilmCuthmani.HindawiCC": [
+   [
+    "elshandawily10051",
+    1926
+   ]
+  ],
+  "citation/1348AhmadTaymurBasha.LacbCarab.HindawiCC": [
+   [
+    "AAlexandrina-028062",
+    1948
+   ],
+   [
+    "cornell_aco000469",
+    1948
+   ]
+  ],
+  "citation/1349MuhammadMuwaylihi.HadithCisaIbnHisham.HindawiCC": [
+   [
+    "AAlexandrina-210037",
+    1911
+   ],
+   [
+    "AAlexandrina-144721",
+    1923
+   ],
+   [
+    "AAlexandrina-145683",
+    1935
+   ]
+  ],
+  "citation/1349IbrahimMarighani.DalilHayran.Sham19Y0001484": [
+   [
+    "columbia_aco003823",
+    1903
+   ]
+  ],
+  "citation/1350MuhammadSibaci.AbtalMisr.HindawiCC": [
+   [
+    "AAlexandrina-033448",
+    1922
+   ]
+  ],
+  "citation/1351AhmadShawqi.AswaqDhahab.HindawiCC": [
+   [
+    "AAlexandrina-007683",
+    1932
+   ],
+   [
+    "aub_aco003072",
+    1951
+   ]
+  ],
+  "citation/1351SalatinBasha.SayfWaNar.HindawiCC": [
+   [
+    "AAlexandrina-027699",
+    1930
+   ]
+  ],
+  "citation/1351AhmadShawqi.AmiratAndalus.HindawiCC": [
+   [
+    "AAlexandrina-224112",
+    1932
+   ]
+  ],
+  "1350MuhammadHafizIbrahim.MuallafatKamila.Hindawi063795362": [
+   [
+    "auc_p15795coll19_28769",
+    1901
+   ],
+   [
+    "aub_aco003437",
+    1922
+   ],
+   [
+    "auc_aco001155",
+    1935
+   ]
+  ],
+  "citation/1351AhmadShawqi.MajnunLayla.HindawiCC": [
+   [
+    "AAlexandrina-027951",
+    1916
+   ]
+  ],
+  "citation/1351AhmadShawqi.MasracKliyubatra.HindawiCC": [
+   [
+    "AAlexandrina-115734",
+    1917
+   ]
+  ],
+  "citation/1352AhmadZaki.RiqqFiIslam.HindawiCC": [
+   [
+    "columbia_aco001371",
+    1892
+   ]
+  ],
+  "citation/1352AhmadZaki.B35947928.HindawiCC": [
+   [
+    "columbia_aco003283",
+    1893
+   ],
+   [
+    "AAlexandrina-027983",
+    1894
+   ],
+   [
+    "princeton_aco003695",
+    1894
+   ]
+  ],
+  "citation/1352DawudBarakat.SudanMisri.HindawiCC": [
+   [
+    "AAlexandrina-044182",
+    1924
+   ],
+   [
+    "AAlexandrina-144956",
+    1924
+   ]
+  ],
+  "1356MustafaSadiqRafici.Diwan.WikisourceAr": [
+   [
+    "AAlexandrina-154266",
+    1904
+   ],
+   [
+    "aub_aco000600",
+    1904
+   ]
+  ],
+  "citation/1358TantawiJawhari.AynaInsan.HindawiCC": [
+   [
+    "aynaalinsn00jawh",
+    1913
+   ]
+  ],
+  "citation/1359AminRihani.MuhalafaThulathiyya.HindawiCC": [
+   [
+    "almuhalifatalthl00riha",
+    1903
+   ]
+  ],
+  "citation/1359AminRihani.B49741819.HindawiCC": [
+   [
+    "columbia_aco000893",
+    1952
+   ]
+  ],
+  "citation/1359AminRihani.AntumShucara.HindawiCC": [
+   [
+    "aub_aco000079",
+    1933
+   ],
+   [
+    "AAlexandrina-223548",
+    1953
+   ]
+  ],
+  "citation/1359AminRihani.TarikhNajdHadith.HindawiCC": [
+   [
+    "AAlexandrina-150232",
+    1927
+   ],
+   [
+    "nyu_aco001440",
+    1954
+   ]
+  ],
+  "citation/1359AminRihani.KharijHarim.HindawiCC": [
+   [
+    "nyu_aco000553",
+    1948
+   ]
+  ],
+  "citation/1359AminRihani.SijillTawba.HindawiCC": [
+   [
+    "AAlexandrina-137416",
+    1952
+   ]
+  ],
+  "citation/1359AminRihani.B83158373.HindawiCC": [
+   [
+    "AAlexandrina-198341",
+    1929
+   ],
+   [
+    "aub_aco000080",
+    1929
+   ]
+  ],
+  "citation/1360MayZiyada.BahithatBadiya.HindawiCC": [
+   [
+    "princeton_aco004765",
+    1920
+   ]
+  ],
+  "1360IbrahimTuqan.AcmalShicriyyaKamila.Hindawi025090535": [
+   [
+    "nyu_aco000577",
+    1955
+   ]
+  ],
+  "citation/1360MayZiyada.SawanihFatat.HindawiCC": [
+   [
+    "sawanihfatah00ziyduoft",
+    1922
+   ]
+  ],
+  "citation/1360MayZiyada.ZulumatWaAshicca.HindawiCC": [
+   [
+    "AAlexandrina-027886",
+    1923
+   ],
+   [
+    "elshandawily12888",
+    1923
+   ]
+  ],
+  "citation/1362AhmadHashimi.JawahirBalagha.HindawiCC": [
+   [
+    "columbia_aco000043",
+    1905
+   ],
+   [
+    "aub_aco003128",
+    1940
+   ],
+   [
+    "aub_aco003129",
+    1954
+   ]
+  ],
+  "citation/1363CumarTusun.JayshMisriFiHarbRusiyyaMacrufaBiHarbQirim.HindawiCC": [
+   [
+    "AAlexandrina-099644",
+    1936
+   ],
+   [
+    "columbia_aco001184",
+    1936
+   ]
+  ],
+  "citation/1363CumarTusun.MasalaSudaniyya.HindawiCC": [
+   [
+    "AAlexandrina-102199",
+    1936
+   ]
+  ],
+  "citation/1363CumarTusun.ButulatUrtaSudaniyyaMisriyya.HindawiCC": [
+   [
+    "auc_aco000570",
+    1933
+   ]
+  ],
+  "citation/1363CumarTusun.TarikhKhalijIskandariyya.HindawiCC": [
+   [
+    "aub_aco003612",
+    1942
+   ]
+  ],
+  "citation/1363MahmudCakush.TarikhWaWasfJamicTuluni.HindawiCC": [
+   [
+    "AAlexandrina-190319",
+    1927
+   ],
+   [
+    "nyu_aco001563",
+    1928
+   ]
+  ],
+  "citation/1363CumarTusun.WadiNatrun.HindawiCC": [
+   [
+    "AAlexandrina-190286",
+    1935
+   ]
+  ],
+  "citation/1363CumarTusun.Yulyu.HindawiCC": [
+   [
+    "AAlexandrina-016099",
+    1934
+   ]
+  ],
+  "citation/1364AhmadDayf.MuqaddimaLiDirasatBalaghatCarab.HindawiCC": [
+   [
+    "AAlexandrina-090902",
+    1921
+   ]
+  ],
+  "citation/1365CumarFakhuri.B80486960.HindawiCC": [
+   [
+    "kayfayanhaalarab00fkhr",
+    1912
+   ]
+  ],
+  "citation/1368IbrahimRamzi.Hawari.HindawiCC": [
+   [
+    "AAlexandrina-204296",
+    1922
+   ]
+  ],
+  "1349JibranKhalilJibran.Diwan.ShamAY0037946": [
+   [
+    "AAlexandrina-143009",
+    1928
+   ]
+  ],
+  "citation/1369AntonZikri.NilFiCahdFaracina.HindawiCC": [
+   [
+    "AAlexandrina-047304",
+    1926
+   ]
+  ],
+  "citation/1371ZakiMubarak.AkhlaqCindaGhazali.HindawiCC": [
+   [
+    "AAlexandrina-156061",
+    1924
+   ]
+  ],
+  "citation/1371ZakiMubarak.B37141640.HindawiCC": [
+   [
+    "AAlexandrina-144686",
+    1925
+   ],
+   [
+    "AAlexandrina-090809",
+    1926
+   ],
+   [
+    "AAlexandrina-172183",
+    1926
+   ]
+  ],
+  "citation/1373AhmadAmin.FajrIslam.HindawiCC": [
+   [
+    "aub_aco001426",
+    1928
+   ]
+  ],
+  "citation/1373AhmadAmin.KitabAkhlaq.HindawiCC": [
+   [
+    "columbia_aco000090",
+    1921
+   ],
+   [
+    "auc_aco000205",
+    1925
+   ]
+  ],
+  "citation/1375MuradFaraj.ShucaraYahudCarab.HindawiCC": [
+   [
+    "columbia_aco000571",
+    1929
+   ]
   ]
+ },
+ "copy": {
+  "citation/0175LaythIbnSacd.CasharatAhadith.Shamela0009556": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0184AbuIshaqZuhri.JuzMinNuskha.Shamela0009412": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0201CaliIbnCasim.Hadith.ShamAY0032820": "مخطوط",
+  "citation/0206IshaqIbnBishrQurashi.Mubtada.ShamAY0032756": "مخطوط",
+  "citation/0207IbnBakkarQaysi.Juz.Shamela0011475": "مطبوع ضمن جمهرة الأجزاء الحديثية",
+  "citation/0223IbnSalihKatibLayth.Nuskha.Shamela0009633": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0230YaclaIbnCibad.Juz.Shamela0009413": "ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0240AbuHafsIbnZuraraTarsusi.Nuskha.ShamAY0032875": "مخطوط",
+  "citation/0249AbuBishrTamimi.Tarikh.ShamAY0032915": "مخطوط",
+  "citation/0249CabdIbnHamid.MinCawaliMusnad.Shamela0021676": "مخطوط",
+  "citation/0250IbnCatiyyaShami.Ahadith.ShamAY0032745": "مخطوط",
+  "citation/0258IbnYahyaNaysaburi.Juz.Shamela0021684": "مخطوط",
+  "citation/0265CaliIbnHarbTai.Juz.ShamAY0032940": "مخطوط",
+  "citation/0271IbnSinanQazzaz.JuzMinHadith.Shamela0009399": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0275AbuCaliShacrani.Hadith.ShamAY0032776": "مخطوط",
+  "citation/0275AbuDawudSijistani.SualatAjurri.ShamAY0034622": "طبعة الريان",
+  "citation/0281IbnAbiDunya.IkhlasWaNiyya.ShamAY0038073": "طبعة أطلس الخضراء",
+  "citation/0281AbuCamrHilalRaqqi.HadithZaydIbnAbiAnisa.ShamAY0032851": "مخطوط",
+  "citation/0281IbnAbiDunya.DhikrMawt.ShamAY0038152": "تحقيق آل سمان، طبعة الفرقان",
+  "citation/0281IbnAbiDunya.DhammDunya.ShamAY0038174": "طبعة أطلس الخضراء",
+  "citation/0284YazidIbnHaythamDaqqaq.MinKalamIbnMacinFiRijal.ShamAY0034170": "طبعة الفاروق",
+  "citation/0286AbuHasanMakki.MinHadithAbiCubyad.ShamAY0032892": "مخطوط",
+  "citation/0290IbnCaliKhuyutiAbbar.JuzMinHadithZuhri.ShamAY0038636": "مخطوط",
+  "citation/0235IbnAbiShayba.KhalqAdamWaWiladatNabi.ShamAY0032908": "مخطوط",
+  "citation/0298IbnCalawayhQattan.Fawaid.ShamAY0032938": "مخطوط",
+  "citation/0301IbnIdrisAnsari.HadithAbiDhawala.ShamAY0032810": "مخطوط",
+  "citation/0311IbnBajirBajiri.JamicMusnad.ShamAY0038638": "مخطوط",
+  "citation/0312BaghandiSaghir.HadithShaybanIbnFarrukh.ShamAY0032818": "مخطوط",
+  "citation/0316AbuCawana.Mustakhraj.Sham19Y0018144": "طبعة الجامعة الإسلامية",
+  "citation/0316IbnKhuraym.Hadith.ShamAY0032896": "مخطوط",
+  "citation/0316IbnAbiDawudSijistani.MuntaqaMinKitabWaswasa.ShamAY0032914": "مخطوط",
+  "citation/0317AbuQasimBaghawi.MusnadCuthman.Shamela0009922": "مطبوع ضمن كتاب الفوائد",
+  "citation/0318IbnMuhammadHashimi.HadithIbnMascud.ShamAY0032850": "مخطوط",
+  "citation/0318IbnMuhammadHashimi.Hadith.ShamAY0032877": "مخطوط",
+  "citation/0319AbuCabbasTahirTamimi.Nuskha.ShamAY0032874": "مخطوط",
+  "citation/0320IbnJawsaDimashqi.Hadith.ShamAY0032868": "مخطوط",
+  "citation/0324IbnMuhammadNaysaburi.Fawaid.ShamAY0032904": "مخطوط",
+  "citation/0327AbuCaliKawkabi.Akhbar.ShamAY0032845": "مخطوط",
+  "citation/0329AbuBakrIbnBahlul.Amali.ShamAY0032779": "مخطوط",
+  "citation/0329IbnAhmadRabaci.Hadith.ShamAY0032923": "مخطوط",
+  "citation/0335AbuBakrSayrafiMatiri.Hadith.ShamAY0032816": "مخطوط",
+  "citation/0336IbnAhmadTusi.Juz.Shamela0010498": "مخطوط",
+  "citation/0338AbuIshaqIbnAbiThabit.Hadith.ShamAY0032844": "مخطوط",
+  "citation/0341AbuHasanIbnMaqabiri.Hadith.ShamAY0032800": "مخطوط",
+  "citation/0354IbnCabdAllahBazzaz.Hadith.ShamAY0032840": "مخطوط",
+  "citation/0345IbnCabbasBazzaz.HadithShucba.Shamela0021638": "مخطوط",
+  "citation/0345IbnMuhammadSamarqandi.Hadith.ShamAY0032926": "مخطوط",
+  "citation/0346IbnQasimDimashqi.Hadith.Shamela0010279": "مخطوط",
+  "citation/0348IbnSalmanNajjad.Amali.ShamAY0032890": "مخطوط",
+  "citation/0348IbnSalmanNajjad.Hadith.ShamAY0032891": "مخطوط",
+  "citation/0348IbnSalmanNajjad.DhikrManLahuAyat.Shamela0011757": "مخطوط",
+  "citation/0350AbuSahlJawaliqi.AhadithIbnDirrisWaAyyami.ShamAY0032957": "مخطوط",
+  "citation/0350IsmacilKhutabi.Hadith.ShamAY0032932": "مخطوط",
+  "citation/0350MuhammadIbnIbrahim.Fawaid.ShamAY0032784": "مخطوط",
+  "citation/0350AhmadIbnKamilIbnKhalaf.Fawaid.ShamAY0032785": "مخطوط",
+  "citation/0350IbnAbiJarrah.Hadith.ShamAY0032812": "مخطوط",
+  "citation/0350AbuBakrAzdiQadiMawsili.Hadith.ShamAY0032815": "مخطوط",
+  "citation/0353IbnAbiCaqabHamadani.Fawaid.ShamAY0032749": "مخطوط",
+  "citation/0354IbnHasanCattar.Juz.Shamela0000040": "مطبوع ضمن كتاب الفوائد",
+  "citation/0354IbnCabdAllahBazzaz.Majlisan.ShamAY0032913": "مخطوط",
+  "citation/0355BakrIbnAhmadShirazi.Hadith.ShamAY0032873": "مخطوط",
+  "citation/0359AbuHasanIkhmimi.Fawaid.ShamAY0032839": "مخطوط",
+  "citation/0359AbuBakrNasibi.Fawaid.ShamAY0032824": "مخطوط",
+  "citation/0360AbuBakrAjurri.FawaidMuntakhaba.ShamAY0032929": "مخطوط",
+  "citation/0365AbuBakrKhutuli.Hadith.ShamAY0032930": "مخطوط",
+  "citation/0365IbnMufassir.HadithCubaydAllahIbnCumar.ShamAY0032819": "مخطوط",
+  "citation/0365AbuAhmadMudari.Fawaid.ShamAY0032821": "مخطوط",
+  "citation/0366IbnNajidNaysaburi.Juz.Shamela0009397": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0367IbnAhmadDhuhli.Juz.Shamela0010485": "مخطوط",
+  "citation/0368IbnJacfarQatici.Hadith.ShamAY0032883": "مخطوط",
+  "citation/0369AbuBakrNaqqash.Hadith.ShamAY0032952": "مخطوط",
+  "citation/0372AbuBakrDaqqaq.Hadith.ShamAY0032754": "مخطوط",
+  "citation/0374IbnHusaynAzdi.Mawaciz.ShamAY0032941": "مخطوط",
+  "citation/0375IbnJacfarJabari.Ahadith.ShamAY0032772": "مخطوط",
+  "citation/0375AbuHafsZayyat.Juz.ShamAY0032808": "مخطوط",
+  "citation/0376AbuCamrHiri.Fawaid.ShamAY0032919": "مخطوط",
+  "citation/0379IbnMuzaffarBazzaz.Hadith.ShamAY0032751": "مخطوط",
+  "citation/0379IbnMuzaffarBazzaz.Fawaid.ShamAY0032753": "مخطوط",
+  "citation/0379Zubaydi.TabaqatNahwiyyinWaLughawiyyin.Sham19Y0013235": "ضمن سلسلة ذخائر العرب ٥٠",
+  "citation/0379IbnMuzaffarBazzaz.MuntaqaMinHadithIbnCammar.ShamAY0032955": "مخطوط",
+  "citation/0380AbuHusaynKuhayli.Hadith.ShamAY0032802": "مخطوط",
+  "citation/0381IbnYusufCallaf.Amali.Shamela0012818": "مخطوط",
+  "citation/0381IbnMuqriIsbahani.Arbacuna.Shamela0021473": "مطبوع ضمن جمهرة الأجزاء الحديثية",
+  "citation/0381IbnMacrufBaghdadi.Fawaid.ShamAY0032880": "مخطوط",
+  "citation/0381IbnMuqriIsbahani.MinHadith.Shamela0021482": "مطبوع ضمن جمهرة الأجزاء الحديثية",
+  "citation/0384AbuQasimIbnYumn.Hadith.ShamAY0032935": "مخطوط",
+  "citation/0384AbuHasanRummani.SharhKitabSibawayhi.Sham19Y0018282": "جزء من الكتاب، من باب الندبة إلى نهاية باب الأفعال",
+  "citation/0385Daraqutni.FawaidAfrad.Shamela0008338": "ضمن مجموع طبع باسم «الفوائد» لابن منده",
+  "citation/0385IbnMuhandis.HadithAbiQasimCafiya.Shamela0011433": "مخطوط",
+  "citation/0385IbnShahin.AhadithArbacRijal.ShamAY0032909": "مخطوط",
+  "citation/0386IbnCumarHarbi.Harbiyyat.ShamAY0032748": "مخطوط",
+  "citation/0386IbnCumarHarbi.Fawaid.ShamAY0032911": "مخطوط",
+  "citation/0386IbnCumarHarbi.Hadith.ShamAY0032931": "مخطوط",
+  "citation/0388AbuHasanIbnShah.Hadith.ShamAY0032814": "مخطوط",
+  "citation/0389Makhladi.Fawaid.ShamAY0032921": "مخطوط",
+  "citation/0390IbnGhawri.Imla.ShamAY0032796": "مخطوط",
+  "citation/0390AbuFarajCukbari.Hadith.ShamAY0032805": "مخطوط",
+  "citation/0390AbuHafsKattani.Hadith.ShamAY0032809": "مخطوط",
+  "citation/0395IbnMandaMuhammad.Juz.ShamAY0032747": "مخطوط",
+  "citation/0396IbnJundi.Fawaid.ShamAY0032763": "مخطوط",
+  "citation/0396IbnCumarWarraq.Hadith.Shamela0021483": "مطبوع ضمن جمهرة الأجزاء الحديثية",
+  "citation/0398IbnCaliHamadhani.AhadithMusaIbnHarun.ShamAY0032924": "مخطوط",
+  "citation/0398IbnHarunDabbi.Amali.ShamAY0032899": "مخطوط",
+  "citation/0398IbnCaliHamadhani.Hadith.Shamela0021685": "مخطوط",
+  "citation/0399AbuMuslimBaghdadi.Hadith.ShamAY0032951": "مخطوط",
+  "citation/0399AbuMuslimBaghdadi.Amali.ShamAY0032795": "مخطوط",
+  "citation/0400Anonymous.HadithAbiShaykhIsbahani.ShamAY0032942": "مخطوط",
+  "citation/0400IbnMuhammadLihyani.Hadith.Shamela0021672": "مخطوط",
+  "citation/0404IbnRawhNahrawani.Hadith.ShamAY0032806": "مخطوط",
+  "citation/0405AbuCabbasCasmi.Juz.Shamela0026563": "مطبوع ضمن مجموع فيه ثلاثة من الأجزاء الحديثية",
+  "citation/0405HakimNaysaburi.MacrifatCulumHadith.ShamAY0034041": "طبعة إحياء العلوم",
+  "citation/0406IbnMuhammadSaqati.FadailMucawiya.Shamela0021647": "مخطوط",
+  "citation/0408IbnCabdCazizTaymi.JuzHadith.Shamela0012852": "ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0408IbnIbrahimJurjani.Amali.ShamAY0032781": "مخطوط",
+  "citation/0410IbnBalawayh.Majlis.ShamAY0032790": "مخطوط",
+  "citation/0411AbuBakrAzdi.Amali.ShamAY0032793": "مخطوط",
+  "citation/0414AbuZakariyaMuzakki.Fawaid.ShamAY0032925": "مخطوط",
+  "citation/0415CaliIbnBishranUmawi.Fawaid.ShamAY0032879": "مخطوط",
+  "citation/0415CaliIbnBishranUmawi.Amali.ShamAY0038034": "مخطوط",
+  "citation/0417AbuBakrCadawi.Hadith.ShamAY0032807": "مخطوط",
+  "citation/0418AbuMansurIsfahani.Arbacuna.ShamAY0032757": "مخطوط",
+  "citation/0418HibatAllahLalikai.Majlis.ShamAY0032917": "مخطوط",
+  "citation/0419IbnCaliHamadani.Amali.ShamAY0032927": "مخطوط",
+  "citation/0421IbnIbrahimJammal.Fawaid.ShamAY0032783": "مخطوط",
+  "citation/0425MuaddibSirjani.Ahadith.ShamAY0032830": "مخطوط",
+  "citation/0427Sahmi.Sualat.ShamAY0034166": "طبعة الفاروق",
+  "citation/0427IbnCaliShahrazuri.Hadith.Shamela0021691": "مخطوط",
+  "citation/0428AbuHusaynQuduri.Juz.ShamAY0032801": "مخطوط",
+  "citation/0428IbnAbiCaliIsfahani.Fawaid.ShamAY0038127": "مخطوط",
+  "citation/0430AbuNucaymIsbahani.AhadithMusnada.Shamela0009853": "مخطوط",
+  "citation/0430AbuNucaymIsbahani.MustakhrajCalaSahihBukhari.ShamAY0038083": "مخطوط",
+  "citation/0433AbuSacdNasruyi.Amali.ShamAY0032799": "مخطوط",
+  "citation/0434IbnAhmadHarawi.Masmucat.Shamela0009855": "مطبوع ضمن كتاب الفوائد",
+  "citation/0439IbnMuhammadKhallal.KaramatAwliya.Shamela0021650": "مخطوط",
+  "citation/0440IbnMuhammadSawwaq.Hadith.Shamela0021690": "مخطوط",
+  "citation/0441BishrawayhMacqili.Hadith.ShamAY0032901": "مخطوط",
+  "citation/0442AbuHasanQazwini.Amali.ShamAY0032789": "مخطوط",
+  "citation/0443IbnCabdSalamJudhami.Hadith.ShamAY0032817": "مخطوط",
+  "citation/0443IbnCaliBasri.HadithMalik.Shamela0021696": "مخطوط",
+  "citation/0444AbuCamrDani.TaysirFiQiraatSabc.Sham19Y0147812": "تحقيق الشغدلي",
+  "citation/0444AbuCamrDani.Naqt.Shamela0010920": "مطبوع مع كتاب المقنع في رسم مصاحف الأمصار",
+  "citation/0444AbuQasimAzaji.Hadith.ShamAY0032871": "مخطوط",
+  "citation/0445AbuIshaqBarmaki.AslSunna.ShamAY0032966": "مخطوط",
+  "citation/0448IbnCabdWahidDarimi.AkhbarWaHikayat.ShamAY0032937": "مخطوط",
+  "citation/0450AbuHasanShirazi.Ahadith.ShamAY0032831": "مخطوط",
+  "citation/0450IbnAbiNasrBalkhi.Ahadith.ShamAY0032832": "مخطوط",
+  "citation/0450IbnYacqubDibaji.MinFawaid.ShamAY0032822": "مخطوط",
+  "citation/0450AbuCaliSaffar.MinFawaid.ShamAY0032823": "مخطوط",
+  "citation/0454AbuMuhammadJawhari.Amali.ShamAY0032885": "مخطوط",
+  "citation/0454AbuMuhammadJawhari.FawaidMinHadithIbnAbiSabir.ShamAY0032787": "مخطوط",
+  "citation/0457AbuCuthmanIbnAbiSacidCayyar.Fawaid.ShamAY0032853": "مخطوط",
+  "citation/0458AbuYaclaIbnFarra.FawaidSihah.ShamAY0032912": "مخطوط",
+  "citation/0460IbnFadlIsbahani.Amali.Shamela0021664": "مخطوط",
+  "citation/0460AbuHasanHanifiZahid.Hadith.ShamAY0032869": "مخطوط",
+  "citation/0461MuzaffarIbnHasan.Fawaid.ShamAY0032767": "مخطوط",
+  "citation/0463CaishaBintHasanWarkaniyya.HadithIbnMandahWaShirazi.ShamAY0032897": "مخطوط",
+  "citation/0465IbnMuhtadi.Mashyakha.ShamAY0032750": "مخطوط",
+  "citation/0465IbnMuhtadi.Fawaid.ShamAY0032765": "مخطوط",
+  "citation/0467AbuQasimFarisi.SharhHamasa.Sham19Y0016435": "مطبوع مع: شروح حماسة أبي تمام دراسة موازنة في مناهجها وتطبيقها",
+  "citation/0468AbuFathJawbariRazi.HadithQassar.ShamAY0032969": "مخطوط",
+  "citation/0468IbnCabdRahmanNaysaburi.Fawaid.Shamela0021678": "مخطوط",
+  "citation/0471CabdQahirJurjani.DarjDurar.Sham19Y0122173": "طبعة الحكمة",
+  "citation/0474IbnKhalafBaji.HududFiUsul.Sham19Y0017872": "مطبوع مع: الإشارة في أصول الفقه",
+  "citation/0476IbnAbiSaqrAnbari.Hadith.ShamAY0032933": "مخطوط",
+  "citation/0482AbuHamidShujaciSarakhsi.Amali.ShamAY0032936": "مخطوط",
+  "citation/0487IbnCaliShirazi.Amali.Shamela0012287": "مخطوط",
+  "citation/0487AbuQasimMasisi.HadithSabuni.ShamAY0032870": "مخطوط",
+  "citation/0488IbnFutuhHumaydi.AkhbarWaAshcar.Shamela0009357": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0488IbnFutuhHumaydi.Tadhkira.Shamela0010025": "مطبوع ضمن كتاب الفوائد",
+  "citation/0488AbuFadlIbnKhayrun.FawaidCawali.ShamAY0032946": "مخطوط",
+  "citation/0489IbnFadlIsbahani.FawaidCawali.ShamAY0032848": "مخطوط",
+  "citation/0491AbuCabbasIbnBishrawayh.Ahadith.ShamAY0032867": "مخطوط",
+  "citation/0492AbuHasanKhulci.Fawaid.Shamela0010835": "مخطوط",
+  "citation/0496IbnBahijAndalusi.QasidaWadahiyya.Sham19Y0017861": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٣٣)",
+  "citation/0497HasanIbnCabdMalik.Amali.ShamAY0038074": "مخطوط",
+  "citation/0497AbuMuticMisri.Amali.ShamAY0032775": "مخطوط",
+  "citation/0497IbnIbnZahraTuraythithi.Hadith.Shamela0011441": "مخطوط",
+  "citation/0500LahiqIbnMuhammad.Hadith.ShamAY0032858": "مخطوط",
+  "citation/0503AbuTahirNahawandi.Amali.ShamAY0032794": "مخطوط",
+  "citation/0507IbnQaysarani.AhadithMia.ShamAY0038135": "مخطوط",
+  "citation/0508NasibAbuQasim.Fawaid.ShamAY0032970": "مخطوط",
+  "citation/0510AbuBakrShirazi.MacaliSihah.ShamAY0032842": "مخطوط",
+  "citation/0510AbuGhanaimNarsi.Hadith.ShamAY0032944": "مخطوط",
+  "citation/0511IbnNabhan.AhadithMuntaqah.ShamAY0038064": "مخطوط",
+  "citation/0514HibatAllahSajzi.MuntakhabMinSabciyyat.ShamAY0032843": "مخطوط",
+  "citation/0515AbuCaliHaddad.Mucjam.ShamAY0032841": "مخطوط",
+  "citation/0522IbnKhusrawBalkhi.MusnadAbiHanifa.ShamAY0033943": "طبعة الإمدادية",
+  "citation/0523IbnCabdWahidThaqafi.Masmucat.ShamAY0032967": "مخطوط",
+  "citation/0524IbnAkfani.Hadith.Shamela0021673": "مخطوط",
+  "citation/0525AbuQasimIbnHusayn.Amali.ShamAY0032849": "مخطوط",
+  "citation/0525IbnAhmadIbnHattabRazi.Sudasiyyat.ShamAY0032759": "مخطوط",
+  "citation/0527AbuGhalibIbnBanna.Mashyaka.ShamAY0032852": "مخطوط",
+  "citation/0530FurawiSacidi.Arbacun.ShamAY0032902": "مخطوط",
+  "citation/0533IbnTahirAbuQasimShahhami.AhadithSubaciyyat.Shamela0010444": "مخطوط",
+  "citation/0533IbnTahirAbuQasimShahhami.Ahadith.ShamAY0032798": "مخطوط",
+  "citation/0533IbnTahirAbuQasimShahhami.SudasiyyatWaKhumasiyyat.ShamAY0032760": "مخطوط",
+  "citation/0535QawwamSunna.Amali.ShamAY0032916": "مخطوط",
+  "citation/0535QawwamSunna.Musalsalat.Shamela0021680": "مخطوط",
+  "citation/0536IbnAhmadAbuQasimSamarqandi.FawaidCawali.ShamAY0032928": "مخطوط",
+  "citation/0536SadrShahid.SharhAdabQadi.Sham19Y0150967": "تحقيق سرحان",
+  "citation/0536IbnAhmadAbuQasimSamarqandi.MinFadailCabbas.ShamAY0032889": "مخطوط",
+  "citation/0538IbnQasimShafici.Majlisan.ShamAY0032943": "مخطوط",
+  "citation/0540AbuMansurJawaliqi.TakmilaCalaDurratGhawass.Sham19Y0029604": "مطبوع ضمن «درة الغواص وشرحها وحواشيها وتكملتها»",
+  "citation/0550IbnCamrSamani.SahaifIthnaCashar.ShamAY0032761": "مخطوط",
+  "citation/0550IbnCamrSamani.SahaifTisac.ShamAY0032762": "مخطوط",
+  "citation/0550IbnBahramHarami.Fawaid.ShamAY0032764": "مخطوط",
+  "citation/0575AbuHusaynIbnCabdKhaliq.Ahadith.ShamAY0032833": "مخطوط",
+  "citation/0576AbuTahirSilafi.ArbacunaFiHaqqFuqara.Shamela0012883": "مخطوط",
+  "citation/0576AbuTahirSilafi.HadithCanHakimKufa.Shamela0009448": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0576AbuTahirSilafi.HadithMusahafa.Shamela0009452": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0576AbuTahirSilafi.Hadith.ShamAY0038063": "مخطوط",
+  "citation/0576AbuTahirSilafi.MuqaddimatImlaIstidhkar.Sham19Y0017857": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٣١)",
+  "citation/0577IbnHammuyaCumar.MuntakhabMinArbacinSaffar.ShamAY0032825": "مخطوط",
+  "citation/0578IbnBashkuwal.MaRuwiyaFiHawd.Shamela0006753": "مطبوع مع كتاب الحوض والكوثر لبقي بن مخلد",
+  "citation/0579AbuFathKhiraqi.Fawaid.ShamAY0032766": "مخطوط",
+  "citation/0581AbuMusaMadini.KalamCalaHadithIstilqa.Shamela0021633": "مخطوط",
+  "citation/0581AbuMusaMadini.TiwalatAkhbar.Shamela0021646": "مخطوط",
+  "citation/0582IbnBarri.HawashiCalaDurratGhawass.Sham19Y0029601": "مطبوع ضمن «درة الغواص وشرحها وحواشيها وتكملتها»",
+  "citation/0590AbuMuzaffarJawhari.Cawali.ShamAY0032971": "مخطوط",
+  "citation/0590AbuKhayrQazwini.MukhtarMinAhadith.ShamAY0032945": "مخطوط",
+  "citation/0590AbuKhayrQazwini.SardWaFard.ShamAY0032963": "مخطوط",
+  "citation/0590AbuKhayrQazwini.MukhtasarSiwak.ShamAY0038070": "مخطوط",
+  "citation/0590AbuKhayrQazwini.HidyatDhawiAlbab.ShamAY0032964": "مخطوط",
+  "citation/0596IbnKulaybHarrani.Ahadith.ShamAY0032898": "مخطوط",
+  "citation/0596IbnKulaybHarrani.Mashyakha.ShamAY0032834": "مخطوط",
+  "citation/0597IbnJawzi.Musalsalat.Shamela0012131": "مخطوط",
+  "citation/0599IbnMuhammadBaghbanIsbahani.Fawaid.Shamela0009592": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0599IbnTufaylDimashqi.MaQarubaSanadhu.ShamAY0032788": "مخطوط",
+  "citation/0600CabdGhaniMaqdisi.Tawakkul.Shamela0010482": "مخطوط",
+  "citation/0607IbnTabarzad.Ahadith.Shamela0009354": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0609AbuMacaliGhaznawi.AhadithKhumasiyyaWaSudasiyya.ShamAY0038161": "مخطوط",
+  "citation/0611IbnMufaddalMuqaddasi.Arbacuna.Shamela0010441": "مخطوط",
+  "citation/0612AbuMuhammadRuhawiHanbali.ArbacunCalaBuldan.ShamAY0038072": "مخطوط",
+  "citation/0616IbnSunaynaSamarri.Furuq.Sham19Y0018562": "طبعة الصميعي",
+  "citation/0617AbuBarakatIbnMulacib.Subaciyyat.ShamAY0032961": "مخطوط",
+  "citation/0620IbnQudamaMaqdisi.Fawaid.ShamAY0032887": "مخطوط",
+  "citation/0620IbnQudamaMaqdisi.BulghatTalibHathith.Shamela0011417": "مخطوط",
+  "citation/0621IbnSirma.Arbacun.ShamAY0032837": "مخطوط",
+  "citation/0622IbnBadrDiyaDinMawsili.MughniCanHifzWaKitab.Shamela0006065": "مطبوع مع جنة المرتاب بنقد المغني عن الحفظ والكتاب لأبي إسحاق الحويني",
+  "citation/0624IbnIbrahimBahaDinMaqdisi.Juz.ShamAY0032744": "مخطوط",
+  "citation/0624IbnIbrahimBahaDinMaqdisi.HadithCisaIbnMaryam.Shamela0011492": "مخطوط",
+  "citation/0633IbnIbrahimIrbili.Mashyakha.ShamAY0032865": "مخطوط",
+  "citation/0638JahmaBintMufarrij.Musafahat.ShamAY0032797": "مخطوط",
+  "citation/0642TajDinIbnHammuyaJuwayni.Musalsalat.ShamAY0032769": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.JuzAhadithMashayikhBaghdad.ShamAY0032950": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.AhadithMusalsalat.ShamAY0032886": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.RuwatArbacatCashar.Shamela0021626": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.MuntaqaMinMasmucatMarw.Shamela0021635": "مخطوط",
+  "citation/0643IbnCumarMaqdisi.Juz.ShamAY0032774": "مخطوط",
+  "citation/0643IbnMuqayyar.Juz.Shamela0009398": "مطبوع ضمن مجموع باسم الفوائد لابن منده",
+  "citation/0643DiyaDinMaqdisi.Juz.ShamAY0038056": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.JuzMuntaqaMinHadithMakki.ShamAY0032922": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.DhikrCaqabatayn.ShamAY0032778": "مخطوط",
+  "citation/0643IbnCisaMaqdisi.SiratJarir.ShamAY0032780": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.TuruqHadithNabi.Shamela0011771": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.CawaliAsanid.ShamAY0032903": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.MinHadithAbiDihdahWaTamimiWaShucayb.ShamAY0032803": "مخطوط",
+  "citation/0643DiyaDinMaqdisi.MinHadithShiraziWaIbnJacfar.ShamAY0032893": "مخطوط",
+  "citation/0648IbnKhalilHalabi.AhadithSubaciyyat.ShamAY0032956": "مخطوط",
+  "citation/0649AbuHasanShafici.FawaidMadaniyya.ShamAY0032768": "مخطوط",
+  "citation/0655CabdMuncimTaqiDinShafici.Fawaid.Shamela0011026": "مخطوط",
+  "citation/0656IbnAbiHadid.FalakDair.Shamela0010550": "مطبوع بآخر الجزء الرابع من المثل السائر",
+  "citation/0656IbnCabdQawiMundhiri.JuzFiCikrima.Sham19Y0017794": "ضمن لقاء العشر الأواخر بالمسجد الحرام (١٢)",
+  "citation/0656IbnCabdQawiMundhiri.MukhtasarSahihMuslim.Sham19Y0017616": "تحقيق الألباني",
+  "citation/0668IbnCabdDaimZaynDinMuqaddasi.MuntaqaMinHadithJassas.Shamela0021703": "مخطوط",
+  "citation/0671AbuCabdAllahQurtubi.TadhkarFiAfdalAdhkar.ShamAY0033729": "طبعة العلمية",
+  "citation/0675AbuCabdAllahWarraq.Fawaid.ShamAY0032786": "مخطوط",
+  "citation/0678IbnAbiMansurIbnSayrafiHarrani.Hadith.ShamAY0032811": "مخطوط",
+  "citation/0680IbnSabuni.AhadithMuntaqatArbacun.ShamAY0032746": "مخطوط",
+  "citation/0681IbnDahhan.Mashyakha.ShamAY0032920": "مخطوط",
+  "citation/0682CabdRahmanIbnQudama.FawaidIkhwan.ShamAY0032960": "مخطوط",
+  "citation/0682IbnCabdakKunji.MashyakhatDiyaDinTurkumani.Shamela0021681": "مخطوط",
+  "citation/0690IbnBukhari.AsnaMaqasid.ShamAY0032854": "مخطوط",
+  "citation/0690IbnBukhari.Mashyakha.ShamAY0032864": "مخطوط",
+  "citation/0693IbnGhannam.TacbirRuya.JK006855": "مخطوط",
+  "citation/0695AbuBarakatIbnMunajja.MumticFiSharhMuqnic.Sham19Y0020699": "تحقيق ابن دهيش، الطبعة ٣",
+  "citation/0697CaishaBintCisa.CasharaAhadith.ShamAY0032965": "مخطوط",
+  "citation/0698SunqurMughani.JuzMashyakhatIbnSasra.Shamela0010076": "مخطوط",
+  "citation/0699AbuMuhammadLakhmiShafici.NuhzatKhatir.ShamAY0032876": "مخطوط",
+  "citation/0705SharafDinDimyati.ArbacunaAbdal.Shamela0010447": "مخطوط",
+  "citation/0707RashidDinBaghdadi.Subaciyyat.ShamAY0032962": "مخطوط",
+  "citation/0713ShihabDinDashti.TarjamatIbnTaymiyya.ShamAY0032771": "مخطوط",
+  "citation/0720IbnNashwDimashqi.CawaliWaFawaid.ShamAY0032918": "مخطوط",
+  "citation/0722AbuMajamicIbnHammuya.Arbacun.ShamAY0038078": "مخطوط",
+  "citation/0722AbuMajamicIbnHammuya.MuntaqaMinArbacin.ShamAY0038147": "مخطوط",
+  "citation/0729IbnUkhuwwa.AhadithWaHikayat.ShamAY0038109": "مخطوط",
+  "citation/0729AbuNunDabusi.Mucjam.ShamAY0032838": "مخطوط",
+  "citation/0734IbnCaliTajDinFakihani.MawridFiCamalMawlid.Shamela0036626": "مطبوع ضمن: رسائل في حكم الإحتفال بالمولد النبوي",
+  "citation/0738IbnCabdRahimSharafDinHamawi.MasailTahlilHaid.Sham19Y0017261": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٢١)",
+  "citation/0738TaqiDinUshnuhi.Mashyakha.ShamAY0032866": "مخطوط",
+  "citation/0741IbnAhmadGharnatiKalbi.TaqribWusul.Sham19Y0017874": "مطبوع مع: الإشارة في أصول الفقه",
+  "citation/0744IbnCabdHadi.Ikhtiyarat.Sham19Y0147673": "مطبوع في مجلد يجمع ٣ كتب من اختيارات شيخ الإسلام - سلسلة آثار شيخ الإسلام ابن تيمية وما لحقها من أعمال «١١»",
+  "citation/0744IbnCabdHadi.FadailSahaba.ShamAY0032857": "مخطوط",
+  "citation/0745AbuHayyanGharnati.HadithShuyukhBaghdad.ShamAY0032770": "مخطوط",
+  "citation/0748Dhahabi.DhikrFiJarh.Shamela0026112": "مطبوع ضمن كتاب «أربع رسائل في علوم الحديث»",
+  "citation/0749AbuBakrRahbi.IctiqadAhlSunna.ShamAY0035900": "مخطوط",
+  "citation/0749AbuFathIbnMuhibb.Juz.ShamAY0032856": "مخطوط",
+  "citation/0749IbnDimyati.Hadith.ShamAY0032872": "مخطوط",
+  "citation/0751IbnQayyimJawziyya.FutyaFiSighatHamd.ShamAY0038346": "تحقيق البطاطي، طبعة عالم الفوائد",
+  "citation/0758NajmDinTarsusi.AhadithMuwafaqat.ShamAY0038086": "مخطوط",
+  "citation/0768IbnMuhammadTaqiDinBaclabakki.Hadith.Shamela0009426": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0771TajDinSubki.QacidaFiJarh.Shamela0026113": "مطبوع مع كتاب «أربع رسائل في علوم الحديث»",
+  "citation/0771TajDinSubki.QacidaFiMuarrikhin.Shamela0026114": "مطبوع مع كتاب «أربع رسائل في علوم الحديث»",
+  "citation/0775IbnAbiWafa.Juz.ShamAY0032773": "مخطوط",
+  "citation/0778BadrDinBacli.MukhtasarSarim.ShamAY0038465": "تحقيق العمران، طبعة عالم الفوائد",
+  "citation/0795IbnRajabHanbali.Tawhid.ShamAY0035260": "تحقيق شاهين",
+  "citation/0795IbnRajabHanbali.KashfKurba.Shamela0010782": "مطبوع ضمن مجموع رسائل الحافظ ابن رجب الحنبلي",
+  "citation/0795IbnRajabHanbali.NurIqtibas.ShamAY0034320": "تحقيق العجمي، طبعة البشائر",
+  "citation/0800IbnAhmadAbuCabdAllahSalimi.IsharaIlaCilmCibara.JK006857": "مخطوط",
+  "citation/0800CabdHaqqMaghribiSabti.HusamMamdud.Shamela0037541": "مطبوع ضمن كتاب رسالتين في الرد على اليهود",
+  "citation/0806IbnHusaynZaynDinCiraqi.KhamsatAhadith.Shamela0009484": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0806IbnHusaynZaynDinCiraqi.HadithAsmaAllah.ShamAY0038148": "مخطوط",
+  "citation/0817MajdDinFiruzabadi.RisalaFiBayan.Shamela0011760": "مخطوط",
+  "citation/0833IbnJazari.Cawali.Shamela0010831": "مخطوط",
+  "citation/0842IbnNasirDinDimashqi.AhadithSitta.Shamela0009353": "مطبوع ضمن مجموع رسائل لابن ناصر الدين",
+  "citation/0842IbnNasirDinDimashqi.ImlaAnfus.Shamela0009652": "مطبوع ضمن مجموع رسائل لابن ناصر الدين",
+  "citation/0842IbnNasirDinDimashqi.TanwirFikra.Shamela0009393": "مطبوع ضمن مجموع رسائل لابن ناصر الدين",
+  "citation/0842IbnNasirDinDimashqi.CarfCanbar.Shamela0009539": "مطبوع ضمن مجموع رسائل لابن ناصر الدين",
+  "citation/0844IbnRassamHamawi.ArbacunaMinAhadithNabawiyya.Shamela0013129": "مخطوط",
+  "citation/0852IbnHajarCasqalani.GharaibMinMusannadFirdaws.ShamAY0032826": "مخطوط",
+  "citation/0852IbnHajarCasqalani.MuntakhabMinAmali.Shamela0011118": "مخطوط",
+  "citation/0852AbuNucaymMustamli.ArabacinMutabayina.ShamAY0032859": "مخطوط",
+  "citation/0854IbnDiyaMakki.MukhtasarTanzihMasjid.Sham19Y0017740": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٤)",
+  "citation/0902Sakhawi.Intihad.Sham19Y0017908": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٣٢)",
+  "citation/0902Sakhawi.MutakallimunFiRijal.Shamela0026111": "مطبوع ضمن مجموعة «أربع رسائل في علوم الحديث»",
+  "citation/0909IbnMabrid.ArbacunaMusalsala.Shamela0010469": "مخطوط",
+  "citation/0909IbnMabrid.IsticanaCalaFatiha.Shamela0009378": "مطبوع ضمن كتاب جمهرة الأجزاء الحديثية",
+  "citation/0909IbnMabrid.Hisba.Sham19Y0132425": "ضمن بحوث الخزانة الشرقية المنشورة في مجلة المشرق",
+  "citation/0909IbnMabrid.MacarifIncam.Sham19Y0017529": "مطبوع ضمن مجموع رسائل ابن عبد الهادي",
+  "citation/0911Suyuti.Iqtirah.Sham19Y0014246": "طبعة القلم",
+  "citation/0911Suyuti.JuhdQariha.Sham19Y0151020": "مطبوع مع: صون المنطق والكلام عن فني المنطق والكلام",
+  "citation/0911Suyuti.SawnMantiq.Sham19Y0151019": "مطبوع معه: جهد القريحة في تجريد النصيحة",
+  "citation/0914IbnYahyaWansharisi.IdahMasalik.Sham19Y0132374": "تحقيق بو طاهر",
+  "citation/0928IbnQadiCajlun.KanzAkbar.Sham19Y0132427": "ضمن سلسلة لقاءات العشر برقم (٢٥٢)",
+  "citation/0936IbnAhmadShammacHalabi.Thabt.ShamAY0032855": "مخطوط",
+  "citation/1033MarciKarmi.QawlMacruf.Sham19Y0017451": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (١٩)",
+  "citation/1069ShihabDinKhafaji.SharhDurratGhawwas.Sham19Y0029600": "مطبوع ضمن «درة الغواص وشرحها وحواشيها وتكملتها»",
+  "citation/1090IbnCabdWahidAndalusiFasi.TanbihKhillan.Shamela0010011": "مطبوع ضمن كتاب دليل الحيران على مورد الظمآن",
+  "citation/1127IsmacilHaqqiBurusawi.RuhBayan.ShamAY0034059": "طبعة إحياء التراث",
+  "citation/1140IbnMuhammadDimyatiShafici.JawahirGhawali.Shamela0010632": "مخطوط",
+  "citation/1182IbnIsmacilSancani.RisalaLatifa.Sham19Y0017848": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٢٨)",
+  "citation/1205MurtadaZabidi.Amali.Shamela0010479": "مخطوط",
+  "citation/1206IbnCabdWahhab.AhkamSalat.Shamela0007488": "مطبوع ضمن مؤلفات الشيخ محمد بن عبد الوهاب، الجزء الثالث",
+  "citation/1225IbnNasirNajdi.RasailWaFatawa.Shamela0011210": "مطبوع ضمن مجموعة الرسائل والمسائل النجدية، الجزء الثاني",
+  "citation/1225IbnNasirNajdi.RasailFiqhiyya.Shamela0011276": "مطبوع ضمن مجموعة الرسائل والمسائل النجدية، الجزء الثاني",
+  "citation/1226AhmadBarbir.Mufakhara.Shamela0036079": "مطبوع ضمن كتاب المفاخرات والمناظرات",
+  "citation/1241IbnMuhammadKhalwatiSawi.FaIclam.ShamAY0035562": "طبعة الصاوي",
+  "citation/1242IbnMuhammadIbnCabdWahhabNajdi.JawabAhlSunna.Shamela0011146": "مطبوع ضمن الرسائل والمسائل النجدية، الجزء الرابع، القسم الأول",
+  "citation/1252IbnCabidinDimashqi.AjwibaMuhaqqaqa.Shamela0036573": "مطبوع ضمن رسائل ابن عابدين",
+  "citation/1282Ababutayn.RasailWaFatawa.Shamela0011212": "مطبوع ضمن مجموعة الرسائل والمسائل النجدية، الجزء الثاني",
+  "citation/1285IbnHasanAlShaykh.Iman.Shamela0009841": "مطبوع ضمن مجموعة الرسائل والمسائل النجدية لبعض علماء نجد الأعلام، الجزء الثاني",
+  "citation/1285IbnHasanAlShaykh.MawridCadhbZulal.Shamela0008571": "مطبوع ضمن الرسائل والمسائل النجدية، الجزء الرابع، القسم الأول",
+  "citation/1285IbnHasanAlShaykh.BayanMahabba.Shamela0011073": "مطبوع ضمن الرسائل والمسائل النجدية، الجزء الرابع، القسم الأول",
+  "citation/1285IbnHasanAlShaykh.BayanKalimatTawhid.Shamela0011074": "مطبوع ضمن الرسائل والمسائل النجدية، الجزء الرابع، القسم الأول",
+  "citation/1285IbnHasanAlShaykh.RasailWaFatawa.Shamela0011211": "مطبوع ضمن مجموعة الرسائل والمسائل النجدية، الجزء الثاني",
+  "citation/1285IbnHasanAlShaykh.MasailWaFatawaNajdiyya.Shamela0011573": "مطبوع ضمن الرسائل والمسائل النجدية، الجزء الرابع، القسم الأول",
+  "citation/1304Dahlan.RisalaFiKayfiyyatMunazara.Shamela0036527": "مطبوع مع الحجج القطعية للسويدي",
+  "citation/1322HasanTawfiqCadl.RasailBushra.Shamela0037007": "مطبوع ضمن كتاب رحلة حسن أفندي توفيق العدل ١٨٨٧ - ١٨٩٢",
+  "citation/1330IbnMuhammadJazairiDimashqi.NadratBahar.Shamela0037633": "مطبوع ضمن كتاب المفاخرات والمناظرات",
+  "citation/1332IbnMuhammadJamalDinQasimi.SirrIstighfar.Sham19Y0014014": "ضمن سلسلة لقاء العشر الأواخر بالمسجد الحرام (٨)",
+  "citation/1342MahmudShukriAlusi.FaslKhitab.Shamela0009637": "مطبوع مع رسالة قطف الثمر لصديق حسن خان",
+  "citation/0649ibnCabdAllahMuzaffariShafici.Juz.Shamela0012855": "ضمن مجموع باسم الفوائد لابن منده"
  },
  "covers": {
   "20230708_20230708_1051": [

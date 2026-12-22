@@ -19,7 +19,7 @@ export type Way = "copy" | "rule" | "judge" | "write" | "find";
 const KINDS: Record<Way, string> = {
   copy: "scan harakat titlepage scanhead spell hand colophon " + Object.keys(RECORD_KINDS).join(" "),
   rule: "meter verse",
-  judge: "irab lemma morph names isnad said purpose rhetoric structure gloss dictionary evidence bio rijal author record place wd sense across nuzul books nihaya sharh occasion takhrij difev amiya",
+  judge: "irab lemma morph names isnad said purpose rhetoric structure gloss dictionary evidence bio rijal author record place wd sense across nuzul books nihaya sharh occasion takhrij difev amiya variant",
   write: "translate compare mend terms better choose gist proverb",
   find: "citation saj wit quotedby lost first pacross source modern",
 };

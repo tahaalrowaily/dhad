@@ -31,7 +31,9 @@ const many = put({ book, parts: [put(Array.from({ length: 100 }, () => [part, 0,
 const amiya = put({ book: { title: "العامية المصرية" }, units: [{ word: "إيه", sound: "/ʔeː/", dialect: "العامية المصرية", meaning: ["what"], price: 4 }] });
 const hand = put({ book: { title: "كتاب في الطب", library: "مجموعة ويلكم في لندن", shelfmark: "MS Arabic 1" }, units: [{ photo: 3, folio: "right", image: "https://img.test/3.jpg", price: 4 }, { photo: 3, folio: "left", image: "https://img.test/3b.jpg", price: 4 }] });
 const modern = put({ book: { title: "الحوسبة", title_en: "computing" }, units: [1, 2].map((n) => ({ term: "load balancing " + n, about: "distributing work over several computers", page_url: "https://www.wikidata.org/wiki/Q" + n, price: 8 })) });
-const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) }, amiya: { n: 1, ref: put([["wiktionary-misr", 1, amiya]]) }, hand: { n: 2, ref: put([["wellcome-b1", 2, hand]]) }, modern: { n: 2, ref: put([["wikidata-computing", 2, modern]]) } } };
+// Where two copies differ: the text's own word, and what another print has there.
+const vcut = cutAt(0, mid, ["الجورب", "الشراب"]), variant = put({ book, prints: ["طبعة القاهرة"], units: [[part, 0, mid, vcut, 1, "1/3", null, [[["الحورب", [0]]], [["السراب", [0]]]]]] });
+const MADE_INDEX = { works: put({ [W]: ["lahn", "dialect"], "0500Akhar.Kitab.Test": ["lahn"] }), kinds: { variant: { n: 1, ref: put([[W, 1, variant]]) }, lahn: { n: 102, ref: put([[W, 1, lahn], ["0500Akhar.Kitab.Test", 101, many]]) }, dialect: { n: 1, ref: put([[W, 1, dialect]]) }, amiya: { n: 1, ref: put([["wiktionary-misr", 1, amiya]]) }, hand: { n: 2, ref: put([["wellcome-b1", 2, hand]]) }, modern: { n: 2, ref: put([["wikidata-computing", 2, modern]]) } } };
 const pack = lines.join("\n") + "\n";
 db.exec("INSERT INTO packs (id, url, bytes, sha256) VALUES (1, 'https://packs.test/made', 1, 'x')");
 const env = { MADE_INDEX, DB: { prepare: (sql: string) => prep(sql), batch: async (st: any[]) => { db.exec("BEGIN"); try { for (const s of st) await s.run(); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } } }, SITE_URL: "https://x", LEASE_HOURS: "6", MAX_OPEN_LEASES: "5" } as any;
@@ -62,7 +64,7 @@ test("items kept in files are open, counted and readable, with no rows", async (
   assert.equal(t.task.text, "وتقول: امتلأت بطنه، والعامة تقول امتليت. وتقول: هو الجورب، ولا تقل الشراب."); assert.deepEqual(t.task.places.map((p: any) => p.words), ["والعامة تقول", "ولا تقل"]);
   assert.equal(t.task.book.page, "1/3"); assert.equal((await anna(`/api/tasks/${encodeURIComponent(`lahn/${W}/00002`)}`)).status, 404);
   const w = await anna(`/api/work?k=lahn/${W}/*`); assert.equal(w.work[`lahn/${W}/*`].open, 1); assert.equal(w.work[`lahn/${W}/*`].next, L);
-  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["lahn", 102], ["dialect", 1], ["amiya", 1], ["hand", 2], ["modern", 2]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
+  assert.deepEqual((await anna("/api/made")).kinds.map((k: any) => [k.kind, k.n]), [["variant", 1], ["lahn", 102], ["dialect", 1], ["amiya", 1], ["hand", 2], ["modern", 2]]); assert.equal((await anna("/api/made?kind=lahn")).works.length, 2);
   assert.equal(rows(), 0);
 });
 
@@ -125,6 +127,21 @@ test("a form that asks the dictionaries: a root they do not have is refused", as
   const bad = await send(anna, t, "claude-opus", { from: "عربي", root: "قلفط", fusha: ["ما"], why: "من أي شيء هو وسقط آخرها" }); assert.equal(bad.verdict, "REJECTED"); assert.match(bad.reason, /not a root/);
   const ok = await send(anna, t, "claude-opus", { from: "عربي", root: "شيء", fusha: ["ما", "ماذا"], why: "من أي شيء هو وسقط آخرها" }); assert.equal(ok.verdict, "ACCEPTED", ok.reason);
   assert.equal(status("amiya/wiktionary-misr/00001"), "open", "three companies read a word's origin");
+});
+
+test("the word two copies differ in: asked blind, checked, agreed, and a third asked where two differ", async () => {
+  const V = `variant/${W}/00001`, get = async (who: typeof anna, model: string) => { const t = await who(`/api/desk/next?task=${encodeURIComponent(V)}&model=${model}`); assert.equal(t.task?.id, V, t.error); return t; };
+  const a = await get(anna, "claude-opus"); assert.match(a.task.text, /هو ⟦1⟧، ولا تقل ⟦2⟧/); assert.ok(!/القاهرة|readings|"at"/.test(JSON.stringify(a.task))); assert.match(a.brief, /HOW TO DO THIS WELL/); assert.equal(a.price, 4);
+  const say = (t: any, w1: string, w2: string) => ({ picks: [w1, w2].map((w, i) => ({ n: i + 1, pick: ["a", "b"].find((k) => t.task.places[i][k] === w) ?? w, why: "هو المعروف عند أهل اللغة" })) });
+  const open = await carl("/api/tasks/" + encodeURIComponent(V)); assert.ok(!/القاهرة|readings/.test(JSON.stringify(open.task)), "the open task does not say which copy has which word");
+  const dry = await anna("/api/check", { task: V, result: { task: V, ...say(a, "الجورب", "الشراب") } }); assert.equal(dry.verdict, "ACCEPTED", dry.reason);
+  const no = await send(anna, a, "claude-opus", { picks: say(a, "الجورب", "الشراب").picks.slice(1) }); assert.equal(no.verdict, "REJECTED"); assert.match(no.reason, /every place once/);
+  const one = await send(anna, a, "claude-opus", say(a, "الجورب", "الشراب")); assert.equal(one.verdict, "ACCEPTED", one.reason); assert.equal(status(V), "open");
+  const b = await get(badr, "gpt-6"); const two = await send(badr, b, "gpt-6", say(b, "الجورب", "السراب")); assert.equal(two.verdict, "ACCEPTED", two.reason); assert.equal(status(V), "unresolved");
+  const c = await carl("/api/desk/next?section=third&model=gemini-3"); assert.equal(c.task.of, V, c.error); assert.equal(c.task.places.length, 1); assert.deepEqual([c.task.places[0].a, c.task.places[0].b].sort(), ["«السراب»", "«الشراب»"]); assert.ok(!/القاهرة|readings/.test(JSON.stringify(c.task)));
+  const pick = c.task.places[0].a === "«الشراب»" ? "a" : "b", v = await carl("/api/submit", { task: c.task.id, lease: c.lease.id, agent: "x", model: "gemini-3", result: { task: c.task.id, places: [{ n: 1, pick, why: "the passage names what is worn, not a mirage" }] } });
+  assert.equal(v.verdict, "ACCEPTED", v.reason); assert.equal(status(V), "done");
+  const s = (await anna(`/api/said?of=${encodeURIComponent(W)}&part=1`)).items.find((x: any) => x.kind === "variant"); assert.deepEqual(s.places.map((p: any) => [p.f.right, p.f.other, p.state, p.word]), [["الجورب", ["الحورب"], "agreed", "الجورب"], ["الشراب", ["السراب"], "settled", "الشراب"]]); assert.equal(s.places[0].from, 0); assert.ok(s.places[0].f.why);
 });
 
 test("a file that cannot be read takes only its own items out", async () => {

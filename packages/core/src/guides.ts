@@ -301,6 +301,21 @@ export const GUIDES: Record<string, Guide> = {
     judge: ["A likeness to an Arabic root is no proof when the meaning does not follow: weigh the loan first for tools, foods, clothes and offices."],
     last: "Would someone from that land recognise the word in your explanation?",
   },
+  variant: {
+    hard: [
+      "Decide each place from its own sentence: read it with one word in the gap, then with the other. Never answer all of them one way.",
+      "Do not look for which copy is the better print, and do not guess which one the site shows: each place stands by itself.",
+    ],
+    same: [
+      "One letter: the word that is no word («وتسمعائة»), or breaks the grammar, the meter or the sense, is the misprint. Pick the other.",
+      "Names of men and places: the name the man is known by, with his dates and his teachers in the passage («ابن جريج», not «ابن جريح»). When both are real names and the passage does not tell, both.",
+      "both: only when each gives a sound sentence with nothing in the passage against it, or when they are two spellings of one word. A word that merely can be explained is not sound: ask which one a writer would write there.",
+      "neither: two misprints, and you are sure of the word. \"own\" is that word alone.",
+      "why, in Arabic and short: what decides it («المفعول منصوب»، «يستقيم به الوزن»، «هو المعروف بالرواية عن عطاء»), not «أنسب للسياق» alone.",
+    ],
+    judge: ["In the words of a hadith two copies may keep two wordings that were both handed down: pick one only when the other is plainly a slip of the pen, else both. You choose a word of the copy; you never judge the hadith."],
+    last: "Read the whole passage once with your words in the gaps: does every sentence stand?",
+  },
   bio: {
     hard: ["name, kunya, nisbas and grade are the entry's own words. The generation and the death year are read by the rule, not from what you know of the man."],
     same: ["name: from the first word to before the first nisba, kunya or judgement. nisbas: each alone, in order, with ال, not «مولاهم» and not a trade he is not named by. grade: the whole judgement («صدوق يهم», «ثقة حافظ فقيه»), not its first word. books: every code at the end, in order; «تمييز» and «سي» are codes."],

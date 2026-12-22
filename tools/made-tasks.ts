@@ -28,7 +28,7 @@ type Lines = ReturnType<typeof linesOf> & { f: ReturnType<typeof foldAt> };
 const read = (p: Part): Lines => { if (!p.lines) { const l = linesOf(p.text); p.lines = { ...l, f: foldAt(l.clean) }; } return p.lines; };
 
 /** A part's text line by line: where each line lies in the file and in the cleaned text. */
-function linesOf(raw: string) {
+export function linesOf(raw: string) {
   const L: { from: number; to: number; at: number; end: number; head: boolean }[] = [];
   let clean = "", from = 0;
   for (const m of raw.matchAll(/[^\n]*(?:\n|$)/g)) {
@@ -39,8 +39,8 @@ function linesOf(raw: string) {
   }
   return { L, clean };
 }
-const pageAt = (raw: string, from: number) => { const m = /PageV(\d+)P(\d+)/.exec(raw.slice(from, from + 12000)); return m ? `${Number(m[1])}/${Number(m[2])}` : null; };
-const short = (s: string) => (s.length > 90 ? s.slice(0, s.lastIndexOf(" ", 90)) + "…" : s);
+export const pageAt = (raw: string, from: number) => { const m = /PageV(\d+)P(\d+)/.exec(raw.slice(from, from + 12000)); return m ? `${Number(m[1])}/${Number(m[2])}` : null; };
+export const short = (s: string) => (s.length > 90 ? s.slice(0, s.lastIndexOf(" ", 90)) + "…" : s);
 
 /** Every unit of one kind in a book, in the book's order. */
 export function unitsOf(kind: string, b: BookAt, parts: Part[]): Unit[] {
@@ -118,7 +118,7 @@ export function booksIn(dirs: string[], root = "."): Job[] {
   return works.filter((w) => w.kind === "book").flatMap((w) => { const id = w.id.replace(/^citation\//, ""), file = dirs.map((d) => join(d, id + ".citation-tasks.json")).find(existsSync); return file ? [{ id, file, genre: w.genre ?? "", died: w.died ?? 0, title: w.title, author: w.author ?? "" }] : []; });
 }
 
-if (!isMainThread) {
+if (!isMainThread && workerData && "kinds" in workerData) {
   const { shared, keys, kinds } = workerData as { shared: string; keys: string; kinds: string[] | null };
   void keys;
   const index = JSON.parse(readFileSync(shared, "utf8")) as Record<string, string>;
@@ -177,10 +177,10 @@ async function pack(out: string, tag: string, first: number, add: boolean) {
     const cat: [string, number, string][] = index.kinds[kind] ? await published(index.kinds[kind].ref) : [], had = new Set(cat.map((c) => c[0])), before = cat.length;
     for (const line of readFileSync(join(out, "units", f), "utf8").split("\n")) {
       if (!line) continue;
-      const { work, book, units } = JSON.parse(line);
+      const { work, book, prints, units } = JSON.parse(line), of = { book, ...(prints ? { prints } : {}) };
       if (had.has(work)) continue;
       const parts = []; for (let i = 0; i < units.length; i += PART) parts.push(units.slice(i, i + PART));
-      cat.push([work, units.length, put(parts.length > 1 ? { book, parts: parts.map(put) } : { book, units })]);
+      cat.push([work, units.length, put(parts.length > 1 ? { ...of, parts: parts.map(put) } : { ...of, units })]);
       works[work] = [...new Set([...(works[work] ?? []), kind])].sort();
     }
     if (cat.length === before) { console.log(kind, "has nothing new"); continue; }

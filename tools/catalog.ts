@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { genreOf } from "./scan-genre.ts";
 import { halls } from "./halls.ts";
 
-export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; src?: number; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string; genre?: string; volumes?: number }
+export interface Work { id: string; kind: string; title: string; author: string; died: number | null; wikidata?: string; src?: number; printed?: number; size: number; unit: string; lines?: number; words?: number; href: string; genre?: string; volumes?: number; copy?: string }
 
 const read = (f: string) => JSON.parse(readFileSync(f, "utf8"));
 /** OpenITI names start with the author's death year (AH): «0354Mutanabbi…». */
@@ -118,18 +118,46 @@ export function catalog(root = "."): Work[] {
   for (const w of out) w.genre ??= ({ quran: "quran", hadith: "hadith", narrators: "hadith", diwan: "poetry", dictionary: "dictionary", proverbs: "adab" } as Record<string, string>)[w.kind] ?? "other";
   return inOrder(corrected(out, root));
 }
+/** A title without what its library wrote into it: the print a text was typed from («- ط الفاروق»), what it was printed with, the author's
+ *  death, code for a quotation mark. What says something of the copy is returned beside it. */
+export function tidyTitle(title: string): { title: string; copy?: string } {
+  let t = title.replace(/&quot;([^&]*)&quot;/g, "«$1»").replace(/\(\((.*?)\)\)/g, "«$1»").replace(/^" (.*?) "(?=$| \()/, "$1").replace(/\s+/g, " ").trim(), copy = "";
+  const take = (re: RegExp, say: (m: RegExpExecArray) => string) => { const m = re.exec(t); if (!m || !t.slice(0, m.index).trim()) return; copy ||= say(m).replace(/^وهو /, "").replace(/!/g, "").replace(/\s+/g, " ").trim(); t = t.slice(0, m.index).trim(); };
+  take(/\s*(?:-\s*|\()(مخطوط)(?: \(ن\)|\))?$/, (m) => m[1]);
+  take(/\s+-\s+((?:سلسلة )?لقاء العشر.*)$/, (m) => "ضمن " + m[1]); take(/\s*\[(ضمن .*)\]$/, (m) => m[1]); take(/\s*\((سلسلة .*)\)$/, (m) => "ضمن " + m[1]);
+  take(/\s*[(«]((?:وهو )?(?:مطبوع|طبع|ضمن مجموع).*)[)»]$/, (m) => m[1].replace(/^(?:مطبوع|طبعت?):? /, "مطبوع ").replace(/ مطبوع باسم/, " باسم")); take(/\s+-\s+(مطبوع ضمن .*)$/, (m) => m[1]);
+  // «ت» is the editor and «ط» the publisher, letters that stand alone nowhere else
+  take(/\s(?:-\s*)?(?=[تط] \S)([تط] .*)$/, (m) => m[1].replace(/\s*[-=]\s*/g, " ").replace(/ مقابل$/, "").replace(/(^|\s)ت /, "$1تحقيق ").replace(/\s?(^|\s)ط (\d+)$/, "، الطبعة $2").replace(/(^|\s)ط /, (_, a) => (a ? "، " : "") + "طبعة ")); take(/\s+-\s+(الريان|إحياء العلوم|إحياء التراث|الصاوي)$/, (m) => "طبعة " + m[1]);
+  t = t.replace(/ - محققا$/, "").replace(/ المؤلف: .*$/, "").replace(/\s*\((?:المتوفى|ت):? ?(?:سنة )?\d+ ?هـ?\s*\)?(?=[»\s]|$)/, "").replace(/\s+المتوفى:? (?:سنة )?\S?\d+ ?هـ?(?=\s|$)/, "");
+  t = /^\[[^\]]*\]$/.test(t) ? t.slice(1, -1) : t.replace(/\s*\[[^\]]*\]/g, ""); t = t.replace(/\s+\/\s+/g, " ").replace(/[\s.،]+$/, "").trim();
+  return copy ? { title: t, copy } : { title: t };
+}
+let spell: { phrases: [string, string][]; words: Record<string, string> } | null = null;
+/** A title in today's spelling (data/openiti/title-words.json); a verse quoted in it is left as it stands. */
+export function spellTitle(title: string, root = "."): string {
+  spell ??= existsSync(join(root, "data/openiti/title-words.json")) ? read(join(root, "data/openiti/title-words.json")) : { phrases: [], words: {} };
+  return title.split(/(\{[^}]*\}|﴿[^﴾]*﴾)/).map((x, i) => (i % 2 ? x : spell!.phrases.reduce((s, [a, b]) => s.replaceAll(a, b), x.replace(/[\u200b-\u200f]/g, "").replace(/ک/g, "ك").replace(/ی/g, "ي").replace(/ و (?=[ء-ي]{2}|\d)/g, " و").replace(/إلأ/g, "الأ")).replace(/[ء-يً-ْـ]+/g, (w) => { const k = w.replace(/[ً-ْـ]/g, ""); return k === w && Object.hasOwn(spell!.words, w) ? spell!.words[w] : w; }))).join("");
+}
+/** The number of a volume, which each library writes in its own way («مجلد- 1», « / 2», «لسان العرب 10»), as a reader says it. */
+export function volumeTitle(title: string): string {
+  return title.replace(/[\s،/-]+م?جلد\s*-?\s*\(?\s*(\d+)(?:\s*و\s*(\d+))?\s*\)?$/, (_, a, b) => (b ? `، المجلدان ${a} و${b}` : `، المجلد ${a}`)).replace(/\s*\/\s*(\d{1,2})$/, "، الجزء $1").replace(/\s+-\s+الجزء\s*(\d+)$/, "، الجزء $1")
+    .replace(/([ء-ي]) (\d{1,2})$/, (m, a, n, at, all) => (/(?:رقم|إلى|سنة|عام|عدد|الأعداد|نمرة|يوم|الجزء|المجلد|المجلدان)$/.test(all.slice(0, at + 1)) ? m : `${a}، الجزء ${n}`));
+}
+/** The digits of a title as the site writes them. */
+const arabicDigits = (s: string) => (/[A-Za-z]/.test(s) ? s : s.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]));
 /** The names, attributions and subjects put right by hand (data/openiti/corrections-catalogue.json) over what the source
  *  libraries say: one name for each author, a commentary under its own author, a book on the shelf of its subject. */
 export function corrected(out: Work[], root = "."): Work[] {
   const file = join(root, "data/openiti/corrections-catalogue.json");
   if (!existsSync(file)) return out;
-  const fix = read(file) as { authors: Record<string, string>; works: Record<string, { author?: string; died?: number; title?: string }>; scans: Record<string, string | { author: string; died: number }>; genres: Record<string, string[]> };
+  const fix = read(file) as { authors: Record<string, string>; works: Record<string, { author?: string; died?: number; title?: string; copy?: string }>; scans: Record<string, string | { author: string; died: number }>; genres: Record<string, string[]> };
   const shelf = new Map(Object.entries(fix.genres).flatMap(([g, l]) => l.map((b) => [b, g] as const)));
   for (const w of out) {
     if (w.kind === "quran") continue;
     if (w.kind === "scan") { // its library's own spelling («الجاحظ، عمرو بن بحر»): the name the author has here
       const as = fix.scans[`#${w.id}`] ?? fix.scans[`${w.author}|${w.died}`] ?? fix.scans[w.author];
       if (typeof as === "string") w.author = as; else if (as) Object.assign(w, as);
+      w.title = arabicDigits(volumeTitle(spellTitle(w.title.replace(/ = [^ء-ي]*$/, "").replace(/ = /g, ": "), root)));
       continue;
     }
     const book = String(w.id).replace(/^[a-z]+\//, "").split(".").slice(0, 2).join("."), own = fix.works[book] ?? {};
@@ -137,6 +165,9 @@ export function corrected(out: Work[], root = "."): Work[] {
     if (name) w.author = name;
     if (own.died) w.died = own.died;
     if (own.title) w.title = own.title;
+    else if (w.title) { const t = tidyTitle(w.title); w.title = arabicDigits(volumeTitle(spellTitle(t.title, root))); if (t.copy) w.copy = t.copy; }
+    if (own.copy) w.copy = own.copy;
+    if (w.copy) w.copy = arabicDigits(spellTitle(w.copy, root));
     if (w.kind === "book" && shelf.has(book)) w.genre = shelf.get(book);
   }
   return out;

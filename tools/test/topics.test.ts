@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DOOR_KINDS } from "../../packages/core/src/doors.ts";
 import { RECORD_KINDS } from "../../packages/core/src/records.ts";
+import { VARIANT_FIELDS } from "../../packages/core/src/variants.ts";
 import { FORM_KINDS } from "../../packages/core/src/forms.ts";
 import { WORK } from "../../packages/cli/src/friendly.ts";
 // @ts-ignore: plain JavaScript
@@ -14,7 +15,7 @@ import { FIELD, TOPICS, reads } from "../../apps/site/src/topics.js";
 // @ts-ignore: plain JavaScript
 import { WK } from "../../apps/site/src/work-names.js";
 
-const made = Object.keys(JSON.parse(readFileSync(new URL("../../data/made/index.json", import.meta.url), "utf8")).kinds), rules: Record<string, { fields: Record<string, { ar: string }> }> = { ...RECORD_KINDS, ...FORM_KINDS } as any;
+const made = Object.keys(JSON.parse(readFileSync(new URL("../../data/made/index.json", import.meta.url), "utf8")).kinds), rules: Record<string, { fields: Record<string, { ar: string }> }> = { ...RECORD_KINDS, ...FORM_KINDS, variant: { fields: VARIANT_FIELDS } } as any;
 
 test("the doors of the site and the doors a volunteer may ask for are the same, kind for kind", () => {
   for (const d of DOORS) { assert.deepEqual([...d.kinds].sort(), [...DOOR_KINDS[d.k].kinds].sort(), d.k); assert.equal(d.t, DOOR_KINDS[d.k].name[0]); }

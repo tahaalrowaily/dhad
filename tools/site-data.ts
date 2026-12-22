@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), pub = path.join(root, "apps/site/public/data");
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(pub, f), "utf8"));
 const works = read("catalog.json").works as any[], halls = read("halls.json").halls as any[];
-const bare = (s: string) => String(s).replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
+const bare = (s: string) => String(s).replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632)).replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
 
 /** «0354Mutanabbi.Diwan.JK007610» → «mutanabbi-diwan»: OpenITI writes ع as c, which an address does without. */
 export const slugOf = (id: string) => {
@@ -19,6 +19,17 @@ export const slugOf = (id: string) => {
   if (!m) return id.replace(/^(proverb|bio)\//, "");
   const k = (s: string) => s.replace(/C([a-z])/g, (_, x) => x.toUpperCase()).replace(/c/g, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
   return k(m[1]) + "-" + k(m[2]);
+};
+
+/** The printed editions of each typed work, with those of data/scans/works.json added: a diwan is keyed there by its poet, a book by its author and title. */
+export const withPrints = (works: any[], prints: Record<string, [string, number][]>, map: Record<string, string[]> = JSON.parse(fs.readFileSync(path.join(root, "data/scans/works.json"), "utf8")).works) => {
+  const at = new Map(works.map((w) => [w.id, w])), seen = new Set<string>(), out = { ...prints };
+  for (const w of works) {
+    const p = w.id.replace(/^citation\//, "").split("."), k = w.kind === "diwan" ? (/^ديوان/.test(w.title) ? p[0] : "") : w.kind === "scan" ? "" : p.slice(0, 2).join("."); if (!map[k] || seen.has(k)) continue; seen.add(k);
+    const have = out[w.id] ?? [], more = map[k].filter((x) => at.has(x) && !have.some((y) => y[0] === x)).map((x): [string, number] => [x, at.get(x).printed ?? 0]);
+    if (more.length) out[w.id] = [...have, ...more].sort((a, b) => (a[1] || 9999) - (b[1] || 9999));
+  }
+  return out;
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -62,8 +73,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     letters: Object.fromEntries(ix.dictionaries.map((d: any) => { const n: Record<string, number> = {}; for (const c in d.cells) n[c[0]] = (n[c[0]] ?? 0) + d.cells[c][0]; return [d.id, n]; })),
     roots: Object.fromEntries(ix.dictionaries.map((d: any) => [d.id, d.roots])),
     libs: Object.entries(libs).sort((a, b) => b[1] - a[1]),
-    // The scanned editions of a typed work that the site holds: [id, year].
-    prints: Object.fromEntries(Object.entries(read("sources.json") as Record<string, any>).filter(([k, v]) => v.s?.length && byId.has(k)).map(([k, v]) => [k, v.s.map((x: any) => [x[0], Number(String(x[2]).slice(0, 4)) || 0]).sort((a: any, b: any) => a[1] - b[1])])),
+    // The scanned editions of a typed work that the site holds: [id, year]; those of data/scans/works.json too (tools/scan-works.ts).
+    prints: withPrints(works, Object.fromEntries(Object.entries(read("sources.json") as Record<string, any>).filter(([k, v]) => v.s?.length && byId.has(k)).map(([k, v]) => [k, v.s.map((x: any) => [x[0], Number(String(x[2]).slice(0, 4)) || 0]).sort((a: any, b: any) => a[1] - b[1])]))),
+    // What the library says of the copy it typed: «مخطوط», «مطبوع ضمن مجموع…».
+    copy: Object.fromEntries(works.filter((w) => w.copy).map((w) => [w.id, w.copy])),
     // The scanned books whose title page is kept as a picture: its width and height. A typed book whose scanned print
     // has one (data/scans/print-covers.json, looked over by eye) shows that print's: its width, height and the print.
     covers: Object.fromEntries([

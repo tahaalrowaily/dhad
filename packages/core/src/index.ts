@@ -45,3 +45,4 @@ export * from "./lost.ts";
 export * from "./settle.ts";
 export * from "./witness.ts";
 export * from "./third.ts";
+export * from "./ways.ts";

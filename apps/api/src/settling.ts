@@ -7,7 +7,7 @@
 // unresolved item with no such task was set aside by the maintainers for a fault in its text.
 
 import { SETTLED, standingOf, agreedReading, knownPlaces, testReading, familyOf, tally, TEST_PLACES, type Reading, type Third, type Place, type Standing } from "../../../packages/core/src/settle.ts";
-import { thirdTask, thirdTest, THIRD_READERS, type ThirdPayload } from "../../../packages/core/src/third.ts";
+import { thirdTask, thirdTest, THIRD_READERS, type ThirdPayload, wanted } from "../../../packages/core/src/third.ts";
 import { groupOf, linkedTo } from "./linked.ts";
 
 interface D1Prepared { bind(...v: unknown[]): D1Prepared; first<T = any>(): Promise<T | null>; all<T = any>(): Promise<{ results: T[] }>; run(): Promise<unknown> }
@@ -53,6 +53,8 @@ export async function shownWork(env: SettleEnv, section: string, ids: string[]):
 /** One letter a place, in the order asked for: 1 one AI, 2 agreed, 3 settled by a third, b both are right, o in dispute, - not answered. */
 export const MARK: Record<string, string> = { one: "1", agreed: "2", settled: "3", both: "b", open: "o" };
 export const marksAt = (w: Shown, keys: string[]) => { const at = new Map(w.places.map((p) => [p.key, p.state])); return keys.map((k) => MARK[at.get(k) ?? ""] ?? "-").join(""); };
+/** How many companies' AIs give each place its answer (0 where they are in dispute), one digit a place. */
+export const voicesAt = (w: Shown, keys: string[]) => { const at = new Map(w.places.map((p) => [p.key, p])); return keys.map((k) => { const p = at.get(k); return p && p.state !== "open" ? Math.min(9, Math.max(1, p.families)) : 0; }).join(""); };
 /** Where an item stands, for a page: how many readers, and how many places at each state. */
 export const standOf = (w: Shown | undefined | null) => (w ? { readers: w.readers.length, thirds: w.thirds, closed: w.closed, ...w.tally } : null);
 export const shownOne = async (env: SettleEnv, section: string, id: string) => (await shownWork(env, section, [id])).get(id) ?? null;
@@ -113,11 +115,38 @@ export async function knownOf(env: SettleEnv, section: string, id: string, who: 
 export const TEST_PASS = 0.8;
 export const passesTest = (section: string, known: Place[], r: { result: any; output: any }) => { const t = testReading(section, known, r); return t.asked > 0 && t.right / t.asked >= TEST_PASS; };
 
+/**
+ * A trusted item of the Quran or the hadith that fewer companies' AIs have read than are wanted (core ways.ts), for one
+ * of another company. The reader is told nothing of the answers. Looks among a window of the record at a random place.
+ */
+export async function strengthen(env: SettleEnv, who: string, family: string | null | undefined): Promise<Row | null> {
+  if (!family) return null;
+  const top = (await env.DB.prepare("SELECT MAX(id) AS m FROM submissions").first<{ m: number | null }>())?.m ?? 0, at = Math.floor(Math.random() * top), mine = JSON.stringify([who, ...(await linkedTo(env as any, who))]);
+  const rows = (await env.DB.prepare(
+    "SELECT s.task_id AS id, json_group_array(s.model) AS models FROM submissions s CROSS JOIN tasks t ON t.id = s.task_id WHERE s.id > ?1 AND s.id <= ?1 + 4000 AND s.verdict = 'ACCEPTED' AND t.status = 'done' AND (s.task_id GLOB '*/quran/*' OR s.task_id GLOB '*/hadith/*') AND NOT EXISTS (SELECT 1 FROM submissions m WHERE m.task_id = s.task_id AND m.owner IN (SELECT value FROM json_each(?2))) GROUP BY s.task_id LIMIT 40",
+  ).bind(Math.max(0, at - 2000), mine).all<{ id: string; models: string }>()).results;
+  for (const r of shuffle(rows)) {
+    const has = new Set((JSON.parse(r.models) as string[]).map(familyOf).filter(Boolean)), section = r.id.split("/")[0];
+    if (!SETTLED.has(section) || has.has(family) || has.size >= wanted(section, r.id)) continue;
+    const row = await env.DB.prepare(`SELECT ${COLS} FROM tasks WHERE id = ? AND status = 'done'`).bind(r.id).first<Row>();
+    if (row) return row;
+  }
+  return null;
+}
+/** Is one more reading of a trusted item, by this family of AI, still wanted? Then it is paid in full. */
+export async function stillWanted(env: SettleEnv, section: string, id: string, model: string): Promise<boolean> {
+  const f = familyOf(model); if (!f) return false;
+  const has = new Set((await env.DB.prepare("SELECT DISTINCT model FROM submissions WHERE task_id = ? AND verdict = 'ACCEPTED'").bind(id).all<{ model: string }>()).results.map((r) => familyOf(r.model)).filter(Boolean));
+  return !has.has(f) && has.size < wanted(section, id);
+}
+
 // ---------- after a submission ----------
 
 export interface Settled { done: boolean; status: string; stmts: D1Prepared[]; bonus: number; said: { places: number; agreed: number; open: number; closed: boolean } | null; standing: Standing; work: Work; group: (o: string) => string }
 /** The share of an item's settled places a reading must have right to share in the reward for closing it. */
 const STOOD = 0.8;
+/** What a third's task says of an item that was trusted and came into dispute again. */
+const AGAIN = "again ";
 const half = (p: number) => Math.ceil(p / 2);
 
 /**
@@ -131,15 +160,19 @@ export async function afterReading(env: SettleEnv, o: { section: string; taskId:
   if (o.careful && !isThird) w.readings.push({ id: 0, owner: o.who, family, model: o.model, points: o.points, at: "", result: o.result, output: o.output });
   const group = await groupOf(env as any, [...w.readings, ...w.thirds].map((r) => r.owner)), st = standingOf(section, w.readings, w.thirds, group);
   const was = isThird ? (await env.DB.prepare("SELECT status FROM tasks WHERE id = ?").bind(item).first<{ status: string }>())?.status === "done" : o.wasDone;
-  const status = was || st.closed ? "done" : st.waiting ? "open" : "unresolved", stmts: D1Prepared[] = [], third = "third/" + item;
+  // Trusted before, and now as many say otherwise: it is in dispute again, and a further AI is asked about those places.
+  const again = was && !isThird && o.careful && st.open.length > 0 && standingOf(section, before, w.thirds, group).closed;
+  const status = (was && !again) || st.closed ? "done" : st.waiting ? "open" : "unresolved", stmts: D1Prepared[] = [], third = "third/" + item;
   if (status === "unresolved") {
-    const n = thirdTask(item, section, st.places)!, { price, ...payload } = n, spent = w.thirds.length >= THIRD_READERS;
-    stmts.push(env.DB.prepare(`INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?1, 'third', ?2, ?3, ?4, ?5) ON CONFLICT (id) DO UPDATE SET payload = excluded.payload, price = excluded.price, status = CASE WHEN tasks.status = 'leased' AND ?6 = 0 THEN 'leased' ELSE excluded.status END`)
-      .bind(third, JSON.stringify(payload), price, "from " + item, spent ? "unresolved" : "open", isThird ? 1 : 0));
+    const n = thirdTask(item, section, st.places)!, { price, ...payload } = n, spent = w.thirds.length >= THIRD_READERS && !again;
+    stmts.push(env.DB.prepare(`INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?1, 'third', ?2, ?3, ?4, ?5) ON CONFLICT (id) DO UPDATE SET payload = excluded.payload, price = excluded.price, data_version = CASE WHEN ?7 = 1 THEN excluded.data_version ELSE tasks.data_version END, status = CASE WHEN tasks.status = 'leased' AND ?6 = 0 THEN 'leased' ELSE excluded.status END`)
+      .bind(third, JSON.stringify(payload), price, (again ? AGAIN : "from ") + item, spent ? "unresolved" : "open", isThird ? 1 : 0, again ? 1 : 0));
   } else stmts.push(env.DB.prepare(`UPDATE tasks SET status = 'done' WHERE id = ? AND section = 'third'${isThird ? "" : " AND status != 'leased'"}`).bind(third));
   if (isThird && !was) stmts.push(env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ? AND status != 'leased'").bind(status, item));
   let bonus = 0;
-  if (status === "done" && !was) {
+  // The half-again is for the first time an item closes: one that was disputed again paid it already.
+  const paid = async () => (await env.DB.prepare("SELECT data_version AS v FROM tasks WHERE id = ?").bind(third).first<{ v: string }>())?.v?.startsWith(AGAIN);
+  if (status === "done" && !was && !(await paid())) {
     const known = knownPlaces(st.places), latest = new Map(w.readings.map((r) => [group(r.owner), r]));
     for (const r of latest.values()) {
       const s = testReading(section, known, r);

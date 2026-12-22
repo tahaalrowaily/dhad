@@ -18,7 +18,7 @@ import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
 import { KNOWN_EVERY } from "../../../packages/core/src/known.ts";
 import { SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
-import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, takerFamily, thirdSpot, waitingFor, IN_DISPUTE, marksAt, standOf, workOn as readWork, SECOND_KINDS } from "./settling.ts";
+import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, stillWanted, strengthen, takerFamily, thirdSpot, voicesAt, waitingFor, IN_DISPUTE, marksAt, standOf, workOn as readWork, SECOND_KINDS } from "./settling.ts";
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
 import { parseRef } from "../../../packages/core/src/texts.ts";
@@ -694,6 +694,8 @@ const NEW_KINDS = ["meter", "verse", "scan", "purpose", "names", "gloss", "prove
 async function siteChoice(env: Env, who: string, family: string | null | undefined): Promise<{ row: TaskRow; wait: number } | null> {
   const translate = async () => { const row = await shelfNext(env, "translate", null, who, []); return row ? { row, wait: 0 } : null; };
   if (Math.random() < 0.25) { const t = await translate(); if (t) return t; }
+  // A little of the time goes to making what is trusted surer, the Quran and the hadith alone (core ways.ts).
+  if (Math.random() < 1 / 12) { const row = await strengthen(env, who, family); if (row) return { row, wait: 3 }; }
   const dispute = async () => { const row = await disputeFor(env, who, family); return row ? { row, wait: 2 } : null; };
   const second = async () => { const row = await waitingFor(env, SECOND_KINDS, who, family); return row ? { row, wait: 1 } : null; };
   for (const f of Math.random() < 0.6 ? [dispute, second] : [second, dispute]) { const r = await f(); if (r) return r; }
@@ -859,6 +861,7 @@ async function deskNext(req: Request, env: Env, url: URL) {
   const [notes, reward] = await Promise.all([known ? Promise.resolve([] as any) : notesFor(env, row.id), rewardFor(env, { ...row, id: task.of ?? row.id }, who)]);
   // Picked because its evidence is thin: the agent is told why this item came first.
   const why = wait === 1 ? "One AI read this before you, and nobody shows you its answers. Where yours are the same, they become agreed; where they differ, a third AI is asked about those places alone."
+    : wait === 3 ? "This text is trusted already, and one more reading by another company's AI makes it surer. Read it for yourself: nobody shows you the earlier answers."
     : gap === 2 ? "This text is in one source only so far: careful work here counts most." : gap === 1 ? "The prints of this text differ from it: careful work here counts most." : "";
   return json({ task, price: row.price, reward, lease, notes, brief: brief(task, notes, env) + (why ? String.fromCharCode(10, 10) + why : ""), ...(gap ? { gap } : {}), ...(wait ? { waiting: wait } : {}) });
 }
@@ -1227,8 +1230,9 @@ async function submit(req: Request, env: Env) {
 async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: Place[] | null; plant?: Plant | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
   const wasDone = row.status === "done";
-  // Confirming work already done is worth a quarter of the price (new finds still count in full); a hidden test is paid as any other.
-  if (v.verdict === "ACCEPTED" && wasDone && !o.known && SETTLED.has(row.section)) v.points = Math.max(1, Math.ceil(row.price / 4));
+  // One more reading of a trusted item is worth a quarter of the price once enough companies' AIs read it (core ways.ts;
+  // new finds still count in full); a hidden test is paid as any other.
+  if (v.verdict === "ACCEPTED" && wasDone && !o.known && SETTLED.has(row.section) && !(await stillWanted(env, row.section, o.taskId, String(o.model ?? "")))) v.points = Math.max(1, Math.ceil(row.price / 4));
   // The owner redoing its own item (its answer had left a line unscannable) earns nothing.
   if (o.redo) v.points = 0;
   // Need × care (and half for light work past the daily count), on what the checker gave.
@@ -1299,7 +1303,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
       if (t.kind === "verb" || t.kind === "noun") stmts.push(env.DB.prepare("INSERT OR REPLACE INTO lemma_index (task_id, owner, n, word, root, kind) VALUES (?, ?, ?, ?, ?, ?)").bind(body.task, who, n, String(t.w), morphFold(String(t.root)), t.kind));
     }
     if (SHELF_SECTIONS.has(row.section) && careful) stmts.push(...(shelfAfter(env, { task, taskId: body.task, who, model: String(o.model ?? "unknown").slice(0, 60), output: v.output, price: row.price }) as D1Prepared[]));
-    const done = wasDone || (settles ? settles.done : row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= 1);
+    const done = settles ? settles.done : wasDone || (row.section === "oss" ? !!(v.output as any)?.merged : careful && others >= 1);
     // One careful reader so far: the item waits for a second, and is offered first (settling.ts waitingFor).
     if (settles?.status === "open" && row.section !== "third" && careful) stmts.push(env.DB.prepare(`UPDATE tasks SET rnd = ${WAIT_RND} WHERE id = ?`).bind(1, body.task));
     if (body.lease) stmts.push(
@@ -1819,7 +1823,8 @@ async function quranSura(env: Env, sura: number) {
       const v = byN.get(l.n);
       if (!v) continue;
       const ws = [...(l.sadr ?? []), ...(l.ajuz ?? [])];
-      v.irab_stand = marksAt(ir!, ["sadr", "ajuz"].flatMap((h) => (l[h] ?? []).map((_: any, i: number) => `${l.n}:${h}:${i}`)));
+      const at = ["sadr", "ajuz"].flatMap((h) => (l[h] ?? []).map((_: any, i: number) => `${l.n}:${h}:${i}`));
+      v.irab_stand = marksAt(ir!, at); if (ir!.readers.length > 2) v.irab_voices = voicesAt(ir!, at);
       v.irab = ws.map((w: any, i: number) => `${v.words[i] ?? ""}: ${(w.parts?.length ? w.parts : [w]).map(role).join(" + ")}`);
       // The case or mood each word was given (its first part that has one), for the page to set beside the Quranic Arabic Corpus.
       v.cases = ws.map((w: any) => (w.parts?.length ? w.parts : [w]).map((p: any) => p.case).find((c: string) => c === "رفع" || c === "نصب" || c === "خفض" || c === "جزم") ?? "");
@@ -2954,7 +2959,7 @@ async function poemDetail(env: Env, id: string) {
         ...(f?.reading ? { read: true } : {}), ...(f?.mudawwar ? { mudawwar: true } : {}),
         ...(v && f ? { sadr_v: v.sadr, ajuz_v: v.ajuz, sadr_feet: feetArabic(f.sadrFeet), ajuz_feet: feetArabic(f.ajuzFeet) } : {}),
         ...(glossed.length ? { glosses: glossed.filter((g: any) => g.n === l.n) } : {}),
-        ...(parsed.has(l.n) ? { irab: [...(parsed.get(l.n).sadr ?? []), ...(parsed.get(l.n).ajuz ?? [])].map(said), irab_stand: marksAt(ir!, keysOf(parsed.get(l.n))),
+        ...(parsed.has(l.n) ? { irab: [...(parsed.get(l.n).sadr ?? []), ...(parsed.get(l.n).ajuz ?? [])].map(said), irab_stand: marksAt(ir!, keysOf(parsed.get(l.n))), ...(ir!.readers.length > 2 ? { irab_voices: voicesAt(ir!, keysOf(parsed.get(l.n))) } : {}),
           ...(keysOf(parsed.get(l.n)).some((k) => others.has(k)) ? { irab_other: Object.fromEntries(keysOf(parsed.get(l.n)).flatMap((k, i) => (others.has(k) ? [[i, others.get(k)]] : []))) } : {}) } : {}),
       });
     }

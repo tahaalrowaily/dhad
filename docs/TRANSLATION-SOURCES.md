@@ -24,9 +24,10 @@ People have already typed and checked these, so they come first.
 | Wikisource, Spanish, Portuguese, Swedish, Dutch, Czech, Armenian, Japanese, Korean, Greek, Latin | Their classics | 12,000 to 90,000 pages each ✓ | Same |
 | Text Creation Partnership | Early English books, 1473–1800, typed by hand | about 61,000 texts | CC0 or no restriction |
 | Standard Ebooks | Gutenberg's best, corrected again | about 1,500 ✓ | CC0 |
-| Aozora Bunko | Japanese literature | over 17,700 | Free to copy and adapt ✓; a few works are still protected |
+| Aozora Bunko | Japanese literature | over 17,700; **1,057 works taken** (`tools/shelf-aozora.ts`) | Free to copy and adapt ✓; taken only where everyone who made the work died by 1955 |
 | Project Runeberg | Nordic literature and encyclopedias | 6,000 works, 3.5 million pages ✓ | Public domain, mostly |
-| Perseus and First1KGreek | Greek and Latin: science, medicine, history, philosophy | about 41 million words | CC BY-SA 4.0 ✓ |
+| Perseus and First1KGreek | Greek and Latin: science, medicine, history, philosophy | about 41 million words; **764 works taken** (`tools/shelf-classics.ts`) | CC BY-SA 4.0 ✓ |
+| European Literary Text Collection (ELTeC) | Novels of 1840–1920 in 20 languages | 22 collections; **513 novels taken** (`tools/shelf-eltec.ts`) | Texts in the public domain, files CC BY 4.0 ✓ |
 | Kanripo | Chinese classics | 9,355 texts ✓ | To check for each text |
 | Ganjoor | Persian poetry and prose | To count | Calls itself public domain; to check |
 | SARIT, GRETIL | Sanskrit: grammar, science, stories | To count | Creative Commons or scholarly use; to check for each text |
@@ -47,7 +48,8 @@ The answer to "newer books too". CC BY and CC BY-SA allow a translation to be sh
 | Open Textbook Library | University textbooks | 1,932 ✓ | Each book says |
 | OpenStax, LibreTexts | School and university textbooks | To count | Each book says |
 | StoryWeaver | Children's stories in 370 languages | about 60,000 | CC BY 4.0 |
-| African Storybook | Children's stories | To count | CC BY 4.0 ✓ |
+| African Storybook | Children's stories | **215 taken** | CC BY 4.0 ✓ |
+| Global Digital Library | Children's stories | **788 taken** | CC BY 4.0 ✓; the closer licences left out |
 | UNESCO | Education, science, culture | "thousands" ✓ | CC BY-SA and others; each says |
 | NASA | Space history and science | over 200 in the history series | US government work, mostly free |
 | US government documents on the Internet Archive | Farming, health, geology, law | 9,980,589 ✓ | US government work, mostly free |

@@ -228,7 +228,7 @@ publisher keeps programs away from its files, and books with no readable text.
 | Source | Added |
 | --- | --- |
 | Arabic prints on archive.org, dated to 1930 | 1,415 prints |
-| Who wrote this print, and when did they die (the author task) | 463 tasks |
+| Who wrote this print, and when did they die (the author task) | 463 tasks, and 357 more on 2026-12-22 (638 prints, 153,315 pages that open once a death year is agreed) |
 | Old newspapers and magazines | 8,222 issues, 131,175 pages |
 | American University in Cairo, and European editions that set the Arabic beside a translation | 503 items, 51,156 pages |
 | Bavarian State Library, Munich | 1,016 prints, 335,842 pages |
@@ -262,6 +262,9 @@ site's search does not read it yet.
 | American University in Cairo | Magazines its record marks «to inquire about permissions», such as al-Nahda al-Nisaiyya, al-Kashkul, al-Lataif al-Musawwara | Leave for those titles |
 | East View / Center for Research Libraries | Arabic newspapers | Leave to list and link the open issues: its rules shut out programs |
 | British Library, Endangered Archives (EAP119) | Newspapers of Palestine | The same |
+| Berlin State Library, e-rara (Switzerland) | Arabic prints and manuscripts; old European prints | The same: the server of Berlin's page images and e-rara turn programs away in their robots.txt (read on 2026-12-22) |
+| German Text Archive (Deutsches Textarchiv) | German books typed by hand | The same: its robots.txt turns AI crawlers away by name |
+| StoryWeaver, 3Asafeer, Let's Read | Children's stories in Arabic | StoryWeaver's files need an account; the others allow no commercial use |
 | OAPEN, Springer, IntechOpen, OpenStax | Open-licence books | Their files in bulk: the licence allows it, their sites turn programs away |
 
 Not answering when tried on 2026-12-20: Qatar National Library, the National Library of Morocco. The Digital Library of
@@ -301,5 +304,6 @@ queries, and wait when it is slow. Deleting rows of `tasks` is very costly; neve
 
 ### Sources not in this plan that fit its rules
 
-Aozora Bunko (Japanese), the Text Creation Partnership's early English books, Perseus (Greek and Latin), Kanripo (Chinese),
-Ganjoor (Persian), Project Runeberg (Nordic), Wolne Lektury (Polish), the open books of NCBI Bookshelf, Wikibooks.
+Kanripo (Chinese), Ganjoor (Persian, its licence not read yet), Project Runeberg (Nordic), Wolne Lektury (Polish), TextGrid
+(German), the open books of NCBI Bookshelf, Wikibooks. Taken on 2026-12-22: Aozora Bunko, the Text Creation Partnership's early
+English books, Perseus and First1KGreek, ELTeC, DraCor, the Global Digital Library and African Storybook (docs/TRANSLATION-SOURCES.md).

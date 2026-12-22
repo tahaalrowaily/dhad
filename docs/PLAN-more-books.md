@@ -285,6 +285,9 @@ Twenty-three more entries the same day, found by a search of authors and titles 
 tradition: five typed books (four Zaydi, one on Christianity among the Arabs) and eighteen scanned ones (twelve Shia, three Ibadi,
 three Christian; three of them in two volumes, so twenty-one scans). Works on language, literature, mathematics and logic by such authors stay.
 
+One more typed book the same evening: `1225IbnNasirNajdi.FawakihCidhab`, listed as «الفواكه العذاب», whose file really holds «أضواء البيان» by
+al-Shinqiti (died 1974, under copyright). The test of every job found it: the answers did not fit the title.
+
 - translated book: `shelf.kind = 'held'`
 - scanned book: `scan_items.id = 'held:' || id` with `rnd = NULL`, and a line in data/scans/held-out.json
 - typed book: `tasks.section = 'held'`, `out` in data/citation/titles-ar.json, and a line in data/made/held.json for its tasks kept in files

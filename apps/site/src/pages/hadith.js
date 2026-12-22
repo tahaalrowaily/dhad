@@ -6,7 +6,7 @@ import { bq, errBtn, leftBox, note, readCrumbs, readTrail, reading, sourceFact, 
 import { api, enc, often } from "../data.js";
 import { MARK, arabic, linkQ, linksOf, printsFor, refAt, rootName, sheetOr, sourcesOf, standsOn, workers } from "../texts.js";
 import { doorHead } from "../doors.js";
-import { workPage } from "./work.js";
+import { sect, workPage } from "./work.js";
 
 const R4 = ["رواية واحدة", "روايتان", "روايات", "رواية"], PER = 20;
 /** The book's words without the marks of its digital file; the Quran between its brackets. */
@@ -33,7 +33,7 @@ export async function collection(c, w) {
   const { env, C, q } = c, col = colOf(w), n = String(q.n ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
   if (/^\d{1,5}(-\d{1,2})?$/.test(n)) return Response.redirect(`${new URL(c.request.url).origin}/hadith/${col}/${n}`, 302);
   const G = await chaptersOf(env, col), per = 60, p = Math.min(Math.max(1, Math.ceil(G.length / per)), Math.max(1, +q.page || 1));
-  const list = `<section id="kutub"><h2>${col === "ahmad" ? "المسانيد" : "الكتب"}<i>${N(G.length)}</i></h2>${goForm(col)}${rows(G.slice((p - 1) * per, p * per).map((g) => [g.title, groupHref(col, g), g.count]))}${pager(G.length, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#kutub")}</section>`;
+  const list = sect(col === "ahmad" ? "المسانيد" : "الكتب", `${goForm(col)}${rows(G.slice((p - 1) * per, p * per).map((g) => [g.title, groupHref(col, g), g.count]))}${pager(G.length, per, p, (x) => url(href(w), { page: x > 1 ? x : "" }) + "#kutub")}`, { id: "kutub", n: N(G.length) });
   const o = workPage(C, w, { act: `<a class="btn pri" href="${G[0] ? groupHref(col, G[0]) : href(w)}">اقرأ</a>`, list });
   return { ...o, robots: p > 1 ? "noindex,follow" : "", desc: `${COL[col]}، ${first(w.author)}: ${count(w.size, ...R4)} بنصها من الطبعة، وكل رواية بسندها ورواتها وشرحها ومواضعها في الكتب الأخرى.` };
 }

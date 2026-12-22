@@ -4,7 +4,7 @@ import { died, first, href } from "../works.js";
 import { CARD, bq, errBtn, foldQ, giveBtn, leftBox, note, readCrumbs, readTrail, reading, sourceFact, takeBox, takeSheet, useBtn, v2 } from "../parts.js";
 import { api, enc, often } from "../data.js";
 import { MARK, arabic, irabOf, irabRow, linkQ, linksOf, printsFor, printsPart, quotes, refAt, rootName, sheetOr, sourcesOf, standsOn, workers } from "../texts.js";
-import { printOf, workPage } from "./work.js";
+import { printOf, sect, workPage } from "./work.js";
 
 const P = (n) => "p" + String(n).padStart(4, "0"), VERSES = ["بيت واحد", "بيتان", "أبيات", "بيتاً"];
 const rawOf = (id) => { const m = /\/p0*(\d+)$/.exec(id); return m ? +m[1] : 0; };
@@ -19,7 +19,7 @@ export async function diwan(c, w) {
   const tally = (f) => { const n = {}; for (const p of L) if (p[f]) n[p[f]] = (n[p[f]] ?? 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1]); }, meters = tally("meter_ar"), rhymes = tally("rhyme").sort((a, b) => a[0].localeCompare(b[0], "ar"));
   const R = L.filter((p) => (!s || bare(p.opening).includes(s)) && (!m || p.meter_ar === m) && (!r || p.rhyme === r)), p = Math.min(Math.max(1, Math.ceil(R.length / per)), Math.max(1, +q.page || 1)), at = (o) => url(href(w), { q: q.q, m, r, ...o });
   const pickOf = (f, v, t, O) => (O.length > 1 ? `<label class="sl${v ? " set" : ""}"><span class="vh">${t}</span><select name="${f}" data-f="${f}"><option value="">${t}</option>${O.map(([x, n]) => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(x)} (${N(n)})</option>`).join("")}</select></label>` : "");
-  const list = `<section id="poems"><h2>القصائد<i>${N(L.length)}</i></h2>${L.length > 12 ? `<form class="fl-r in" action="${href(w)}" data-trim><label class="sq"><span class="vh">مطلع القصيدة</span><input type="search" name="q" placeholder="ابحث في المطالع" value="${esc(q.q ?? "")}"></label>${pickOf("m", m, "البحر", meters)}${pickOf("r", r, "القافية", rhymes)}<noscript><button class="btn">اعرض</button></noscript></form>` : ""}${R.length ? `<div class="pls">${R.slice((p - 1) * per, p * per).map((x) => poemRow(w, x)).join("")}</div>${pager(R.length, per, p, (x) => at({ page: x > 1 ? x : "" }) + "#poems")}` : `<p class="nt">لا قصيدة بهذا الوصف في هذا الديوان.</p>`}</section>`;
+  const list = sect("القصائد", `${L.length > 12 ? `<form class="fl-r in" action="${href(w)}" data-trim><label class="sq"><span class="vh">مطلع القصيدة</span><input type="search" name="q" placeholder="ابحث في المطالع" value="${esc(q.q ?? "")}"></label>${pickOf("m", m, "البحر", meters)}${pickOf("r", r, "القافية", rhymes)}<noscript><button class="btn">اعرض</button></noscript></form>` : ""}${R.length ? `<div class="pls">${R.slice((p - 1) * per, p * per).map((x) => poemRow(w, x)).join("")}</div>${pager(R.length, per, p, (x) => at({ page: x > 1 ? x : "" }) + "#poems")}` : `<p class="nt">لا قصيدة بهذا الوصف في هذا الديوان.</p>`}`, { id: "poems", n: count(R.length, "قصيدة واحدة", "قصيدتان", "قصائد", "قصيدة") });
   const firstOne = L[0] && rawOf(L[0].id), verses = L.reduce((a, x) => a + x.lines, 0), o = workPage(C, w, { act: firstOne ? `<a class="btn pri" href="${href(w)}/${firstOne}">اقرأ</a>${giveBtn("تطوّع لشرحه", { at: href(w), cls: "btn" })}` : "", list, facts: [["الأبيات", N(verses)], ...(await printOf(env, w))] });
   return { ...o, robots: s || m || r || p > 1 ? "noindex,follow" : "", desc: `${w.title}${w.author ? "، " + first(w.author) : ""}: ${count(L.length, "قصيدة", "قصيدتان", "قصائد", "قصيدة")} في ${count(verses, "بيت", "بيتين", "أبيات", "بيتاً")}، بنصها ووزنها ومصادرها.` };
 }

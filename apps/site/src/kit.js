@@ -53,7 +53,7 @@ export const pairs = (L) => `<dl class="wd">${L.map(([w, m]) => `<div><dt>${w}</
 export const irabList = (L) => `<dl class="irb">${L.map(([w, m]) => `<div><dt>${w}</dt><dd>${m}</dd></div>`).join("")}</dl>`;
 export const factsBox = (L, cls = "") => `<dl class="fx${cls}">${L.filter(Boolean).map((f) => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>`;
 export const fold = (t, body, sub = "") => `<details class="od"><summary><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</summary><div>${body}</div></details>`;
-export const part = (t, body, say = "") => `<section class="bs"><h2>${t}</h2>${say ? `<p class="nt">${say}</p>` : ""}${body}</section>`;
+export const part = (t, body, say = "") => `<section class="bs">${t ? `<h2>${t}</h2>` : ""}${say ? `<p class="nt">${say}</p>` : ""}${body}</section>`;
 export const none = (t, p = "", a = "") => `<div class="none"><h2>${t}</h2>${p ? `<p>${p}</p>` : ""}${a}</div>`;
 export const rootChips = (L) => { const u = [...new Map(L.filter((x) => x && x[1]).map((x) => [x[1], x[0]]))]; return u.length ? `<p class="rts"><span>الجذور</span>${u.map(([r, w]) => `<a href="/word/${encodeURIComponent(r)}" title="${esc(w)}">${r.split("").join(" ")}</a>`).join("")}</p>` : ""; };
 

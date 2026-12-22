@@ -1,7 +1,8 @@
 // The frame of a work's own page: what it is, how much of it is open, the facts, and the author's other books.
 import { HOST, N, badge, count, crumbs, dot, esc, factsBox, more, num } from "../kit.js";
-import { KINDS, KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, face, first, href, isText, kindKey, sameAuthor, sizeOf, stateOf, whoOf } from "../works.js";
-import { bookLine, readCrumbs } from "../parts.js";
+import { KIND_AR, UNIT, authorHref, byLine, copiesOf, cover, died, face, first, href, isText, kindKey, sameAuthor, sizeOf, stateOf, whoOf } from "../works.js";
+import { bookLine, readCrumbs, readTrail } from "../parts.js";
+import { doorOf } from "../doors.js";
 import { links } from "../data.js";
 
 export const workFacts = (C, w) => [w.press && !w.author ? 0 : ["المؤلف", w.author ? `<a href="${esc(authorHref(whoOf(C, w)))}">${esc(first(w.author))}</a>` : "غير معروف"], w.died > 1 ? ["وفاته", num(w.died) + " هـ"] : 0, w.hall >= 0 ? ["العلم", `<a href="/library?h=${C.halls[w.hall].id}">${C.halls[w.hall].name}</a>`] : 0, ["النوع", w.press ? "صحيفة أو مجلة ممسوحة ضوئياً" : KIND_AR[w.kind]], w.size ? ["الحجم", sizeOf(w)] : 0, w.printed ? ["سنة الطبع", num(w.printed)] : 0, coverFact(C, w)];
@@ -27,13 +28,14 @@ export function cells(size, unit, states) {
 /** A year of the hijra as the Christian year it began in. */
 export const ce = (h) => String(Math.floor(h * 0.970229 + 621.5643)).padStart(4, "0");
 export const bookLd = (w) => ({ "@context": "https://schema.org", "@type": "Book", name: w.title, inLanguage: "ar", url: HOST + href(w), ...(w.author ? { author: { "@type": "Person", name: first(w.author), ...(w.died > 1 ? { deathDate: ce(w.died) } : {}) } } : {}), ...(w.printed ? { datePublished: String(w.printed) } : {}), ...(w.kind === "scan" && w.size ? { numberOfPages: w.size } : {}), isAccessibleForFree: true, publisher: { "@type": "Organization", name: "ضاد", url: HOST } });
-/** o: { state, act, cells, list, facts, side } */
+export const sect = (t, h, { go = "", id = "", n = "" } = {}) => `<section class="wrap sec"${id ? ` id="${id}"` : ""}><header class="s-h"><h2>${t}</h2>${n ? `<span class="nt">${n}</span>` : ""}${go}</header>${h}</section>`;
+/** o: { state, act, cells, list, facts, side, sub, after }. Its head stands in the colour of its door with its cover on it. */
 export function workPage(C, w, o = {}) {
-  const k = kindKey(w), same = sameAuthor(C, w), s = o.state ?? stateOf(w), K = KINDS.find((x) => x[0] === k), by = byLine(w), title = w.author && !w.title.includes(first(w.author)) ? `${w.title}، ${first(w.author)}` : w.title;
-  return { view: "work", path: href(w), title, card: { t: w.title, b: [by, died(w)].filter(Boolean).join("، "), ...face(w) }, og: "book", ttl: 3600, ld: bookLd(w), trail: [["ضاد", "/"], ["اقرأ", "/library"], [K[1], K[2]], [w.title]],
+  const k = kindKey(w), same = sameAuthor(C, w), s = o.state ?? stateOf(w), by = byLine(w), title = w.author && !w.title.includes(first(w.author)) ? `${w.title}، ${first(w.author)}` : w.title, d = doorOf(k), sec = (t, h, go) => sect(t, h, { go }), facts = [...workFacts(C, w), ...(o.facts ?? [])], copies = copyList(C, w);
+  return { view: "work", path: href(w), title, card: { t: w.title, b: [by, died(w)].filter(Boolean).join("، "), ...face(w) }, og: "book", ttl: 3600, ld: bookLd(w), trail: readTrail(k, [[w.title]]),
     desc: `${w.title}${w.author ? "، " + first(w.author) : ""}${w.died > 1 ? ` (ت ${num(w.died)} هـ)` : ""}: ${isText(w) ? `النص الكامل، ${sizeOf(w)}، للقراءة والاستخدام بلا مقابل.` : `كتاب ممسوح ضوئياً${w.printed ? ` طُبع سنة ${num(w.printed)}` : ""}، ${sizeOf(w)}.`}`,
-    body: `<div class="pg-w s${s}">${crumbs([...readCrumbs(k), w.title.length > 30 ? 0 : [esc(w.title)]])}<header>${cover(w)}<div>${badge(s, o.state === 2 ? "موثوق" : undefined)}<h1>${esc(w.title)}</h1>${by ? `<p class="by-l">${esc(by)}${died(w) ? "، " + died(w) : ""}</p>` : ""}${o.sub ? `<p class="by-l">${esc(o.sub)}</p>` : ""}${o.act ? `<div class="acts">${o.act}</div>` : ""}</div></header>${o.after ?? ""}
-${o.cells ? `<section class="w-c"><h2>${o.cellsTitle ?? "ما كُتب منه وما بقي"}</h2>${o.cells}</section>` : ""}${o.list ?? ""}
-<div class="w-2"><section><h2>${w.press ? "عنها" : "عن الكتاب"}</h2>${factsBox([...workFacts(C, w), ...(o.facts ?? [])])}${copyList(C, w)}</section>${o.side ?? ""}</div>
-${same.length ? `<section><h2>للمؤلف نفسه</h2><div class="bls">${same.slice(0, 4).map((x, i, L) => bookLine(x, L.some((y) => stateOf(y) !== 2))).join("")}</div>${same.length > 4 ? more(authorHref(whoOf(C, w)), `كل أعماله، ${N(C.W.filter((x) => x.who === whoOf(C, w)).length)}`) : ""}</section>` : ""}</div>` };
+    body: `<article class="d-${d}"><header class="wk"><div class="wrap"><div>${crumbs([...readCrumbs(k), [cutName(w.title, 44)]])}<h1${w.title.length > 40 ? ' class="lg"' : ""}>${esc(w.title)}</h1>${by ? `<p>${w.author ? `<a class="lk" href="${esc(authorHref(whoOf(C, w)))}">${esc(by)}</a>` : esc(by)}${died(w) ? "، " + died(w) : ""}${o.sub ? "، " + esc(o.sub) : ""}</p>` : o.sub ? `<p>${esc(o.sub)}</p>` : ""}${badge(s, o.state === 2 ? "موثوق" : undefined)}${o.act ? `<div class="acts">${o.act}</div>` : ""}</div>${cover(w)}</div></header>
+${o.after ?? ""}${o.cells ? sec(o.cellsTitle ?? "ما كُتب منه وما بقي", o.cells) : ""}${o.list ?? ""}
+${facts.filter(Boolean).length || copies || o.side ? `<section class="wrap sec w-2"><div><h2>${w.press ? "عنها" : "عن الكتاب"}</h2>${factsBox(facts)}</div>${copies || o.side ? `<div>${o.side ?? ""}${copies}</div>` : ""}</section>` : ""}
+${same.length ? sec("للمؤلف نفسه", `<div class="bls">${same.slice(0, 4).map((x, i, L) => bookLine(x, L.some((y) => stateOf(y) !== 2))).join("")}</div>`, same.length > 4 ? more(authorHref(whoOf(C, w)), `كل أعماله، ${N(C.W.filter((x) => x.who === whoOf(C, w)).length)}`) : "") : ""}</article>` };
 }

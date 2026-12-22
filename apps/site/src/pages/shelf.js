@@ -3,7 +3,7 @@ import { HOST, N, badge, beside, count, crumbs, day, dot, esc, factsBox, link, n
 import { UNIT, trCover, trFace } from "../works.js";
 import { credit, errBtn, giveBtn, leftBox, note, readCrumbs, readTrail, reading, srcList, takeSheet, useBtn } from "../parts.js";
 import { doorHead } from "../doors.js";
-import { api, often } from "../data.js";
+import { Busy, api, often } from "../data.js";
 import { sheetOr } from "../texts.js";
 import { cells, cutName, sect } from "./work.js";
 
@@ -20,7 +20,7 @@ export const trRow = (b, under = LANG[b.lang] ?? "") => `<a class="r-b" href="/t
 
 export async function translations(c) {
   const { env, q } = c, s = SUBJECT[q.s] ? q.s : "", l = /^[a-z]{2,3}$/.test(q.l ?? "") ? q.l : "", w = String(q.q ?? "").trim().slice(0, 80), p = Math.max(1, Math.floor(+q.page) || 1), path = url("/api/shelf", { subject: s, lang: l, q: w, page: p > 1 ? p - 1 : "" });
-  const d = w ? await api(env, path) : await often(env, path, 1800e3); if (!d) return null;
+  const d = w ? await api(env, path) : await often(env, path, 1800e3); if (!d) throw new Busy(path);
   const by = {}, langs = {}; let all = 0; for (const x of d.shelves ?? []) { if (!l || x.lang === l) { by[x.subject] = (by[x.subject] ?? 0) + x.books; all += x.books; } if (!s || x.subject === s) langs[x.lang] = (langs[x.lang] ?? 0) + x.books; }
   const here = (o) => url("/translations", { q: w, s, l, ...o }), opt = (L, names, on) => Object.entries(L).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<option value="${k}"${on === k ? " selected" : ""}>${names[k] ?? k} (${N(n)})</option>`).join(""), plain = !w && !s && !l && p === 1;
   const t = [s ? SUBJECT[s] : "", l ? "من " + langName(l) : ""].filter(Boolean).join("، ") || (w ? `«${w}» في الكتب التي تُترجم` : "كتب تُترجم إلى العربية"); // the last step of the path: a later page of the whole list says which page, not the list's name again

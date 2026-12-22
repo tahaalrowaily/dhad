@@ -30,9 +30,31 @@ const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; 
 export function thirdTask(of: string, section: string, places: Place[]): (ThirdPayload & { price: number }) | null {
   const open = places.filter((p) => p.state === "open").slice(0, THIRD_MAX);
   if (!open.length) return null;
-  const test = section === "irab" ? testPlace(of, places, open.length) : undefined;
-  return { id: "third/" + of, section: "third", of, of_section: section, places: open.map((p) => ({ key: p.key, answers: [...new Set(p.answers)].sort() })), ...(test ? { test } : {}), price: Math.min(24, Math.max(3, 2 * open.length)) };
+  const test = section === "irab" ? testPlace(of, places, open.length) : undefined, ask = CUT.has(section) ? cuttings(open) : open.map((p) => ({ key: p.key, answers: [...new Set(p.answers)].sort() }));
+  return { id: "third/" + of, section: "third", of, of_section: section, places: ask, ...(test ? { test } : {}), price: Math.min(24, Math.max(3, 2 * ask.length)) };
 }
+/** Kinds that cut a text into pieces: «headword@0-3». */
+const CUT = new Set(["dictionary", "proverb"]), PIECE = /^(\w+)@(\d+)-(\d+)$/;
+/**
+ * Where two AIs cut the same words differently, the pieces of both overlap: they are one question (this cutting or that
+ * one), not a yes or no for each piece, which would ask the same thing several times and let the answers contradict each
+ * other. Pieces that overlap are from different AIs, so they fall into two cuttings; what does not is asked by itself.
+ */
+function cuttings(open: Place[]): { key: string; answers: string[] }[] {
+  const at = open.map((p) => PIECE.exec(p.key)), side = new Map<number, number>(), out: { key: string; answers: string[] }[] = [];
+  const meet = (i: number, j: number) => { const a = at[i], b = at[j]; return !!a && !!b && i !== j && Math.max(+a[2], +b[2]) < Math.min(+a[3], +b[3]); };
+  for (const i of open.keys()) {
+    if (side.has(i)) continue;
+    const group = [i]; side.set(i, 0); let two = true;
+    for (const x of group) for (const y of open.keys()) if (meet(x, y)) { if (!side.has(y)) { side.set(y, 1 - side.get(x)!); group.push(y); } else if (side.get(y) === side.get(x)) two = false; }
+    if (group.length < 2 || !two) { for (const x of group) out.push({ key: open[x].key, answers: [...new Set(open[x].answers)].sort() }); continue; }
+    const cut = (n: number) => group.filter((x) => side.get(x) === n).sort((x, y) => +at[x]![2] - +at[y]![2]).map((x) => open[x].key).join(" + "), answers = [cut(0), cut(1)].sort();
+    out.push({ key: "cut:" + answers.join(" | "), answers });
+  }
+  return out;
+}
+/** What a reader chose between two cuttings says of each piece in them. */
+const piecesOf = (p: { key: string; answers: string[] }) => (p.key.startsWith("cut:") ? p.answers.flatMap((a) => a.split(" + ")) : null);
 /** A place already agreed, whose false answer is the role another word of the text has. */
 function testPlace(of: string, places: Place[], n: number) {
   const known = knownPlaces(places).filter((p) => !p.answers[0].includes("+")), split = (a: string) => a.split("=");
@@ -75,7 +97,11 @@ function shown(section: string, task: any, readings: Reading[], key: string): { 
   if (section === "lemma") { const ws = (task?.words ?? []) as string[], i = +key; return { at: `word ${i + 1}`, text: ringed(ws.slice(Math.max(0, i - 6), i + 7), Math.min(6, i)), says: (a) => a.split(":").filter(Boolean).join("، ") }; }
   if (section === "gloss") { const [n, half, i] = key.split(":"); return { at: `line ${n}, word ${+i + 1}`, text: ringed(wordsOf(line(n)?.[half]), +i), says: (a) => `explained from the entry ${a}` }; }
   if (section === "dictionary" || section === "proverb") {
-    const m = /^(\w+)@(\d+)-(\d+)$/.exec(key), ws = String(task?.text ?? "").split(/\s+/).filter((w) => matchKey(w));
+    const m = PIECE.exec(key), ws = String(task?.text ?? "").split(/\s+/).filter((w) => matchKey(w));
+    if (key.startsWith("cut:")) {
+      const all = key.slice(4).split(/ \+ | \| /).map((k) => PIECE.exec(k)!), from = Math.min(...all.map((x) => +x[2])), to = Math.max(...all.map((x) => +x[3]));
+      return { at: `words ${from + 1} to ${to}`, text: `${ws.slice(Math.max(0, from - 6), from).join(" ")} ⟦${ws.slice(from, to).join(" ")}⟧ ${ws.slice(to, to + 6).join(" ")}`.trim(), says: (a) => "cut so: " + a.split(" + ").map((k) => { const x = PIECE.exec(k)!; return `${x[1]} «${ws.slice(+x[2], +x[3]).join(" ")}»`; }).join(" then ") };
+    }
     if (m) return { at: `words ${+m[2] + 1} to ${m[3]}`, text: `${ws.slice(Math.max(0, +m[2] - 6), +m[2]).join(" ")} ⟦${ws.slice(+m[2], +m[3]).join(" ")}⟧ ${ws.slice(+m[3], +m[3] + 6).join(" ")}`.trim(), says: (a) => (a === "yes" ? `these words are one piece, of type «${m[1]}»` : `not so: they are not one piece of type «${m[1]}»`) };
   }
   if (section === "variant") { const p = (task as VariantTask)?.places?.find((x) => x.at.join("-") === key); return { at: "the gap in the passage", text: p ? cut(task.text.slice(0, p.at[0]) + "…" + task.text.slice(p.at[1]), p.at[0], p.at[0] + 1) : "", says: (a) => variantSays(p, a) }; }
@@ -113,16 +139,16 @@ export function checkThird(t: ThirdPayload, task: any, sub: any) {
   for (const [i, p] of L.entries()) {
     const g = given.get(i + 1), at = `place ${i + 1}`, n = String(g.why ?? "").trim().split(/\s+/).filter(Boolean).length;
     if (n < 3 || n > 80) return no(`${at}: say why in 3 to 80 words ("why")`);
-    why[p.key] = String(g.why).trim().slice(0, 600);
+    const parts = piecesOf(p); for (const k of parts ?? [p.key]) why[k] = String(g.why).trim().slice(0, 600);
     if (g.pick === "both") { if (!BOTH.has(t.of_section)) return no(`${at}: here only one answer can be right`); answers[p.key] = p.answers; continue; }
     if (g.pick === "neither") {
-      if (g.own === undefined) { neither.push(p.key); continue; }
+      if (g.own === undefined) { neither.push(...(parts ?? [p.key])); continue; }
       const own = ownAnswer(t.of_section, p, g.own); if (typeof own !== "string") return no(`${at}: ${own.problem}`);
       answers[p.key] = [own]; continue;
     }
     const k = LETTER.indexOf(String(g.pick ?? "?"));
     if (k < 0 || k >= p.answers.length) return no(`${at}: "pick" is one of ${[...LETTER.slice(0, p.answers.length)].join(", ")}${BOTH.has(t.of_section) ? ", both" : ""}, neither`);
-    answers[p.key] = [p.answers[k]];
+    if (parts) { const mine = p.answers[k].split(" + "); for (const x of parts) answers[x] = [mine.includes(x) ? "yes" : "no"]; } else answers[p.key] = [p.answers[k]];
   }
   return { verdict: "ACCEPTED" as const, checker: THIRD_CHECKER_VERSION, output: { answers, why, neither } };
 }

@@ -83,6 +83,13 @@ test("modern terms: «I found nothing» is no word against another's proven find
   assert.equal(standingOf("colophon", [none("x", "claude"), r("y", "gpt", { words: "تم الكتاب" })]).open.includes("none"), true);
 });
 
+test("chains: one chain begun a word earlier is the same chain, and so are its men", () => {
+  const r = (owner: string, family: string, marks: any[]) => ({ owner, family, result: {}, output: { marks } });
+  const st = standingOf("isnad", [r("x", "claude", [{ label: "chain", start: 101, end: 160 }, { label: "narrator", start: 101, end: 105 }, { label: "narrator", start: 120, end: 130, who: "bio/taqrib/1" }]),
+    r("y", "gpt", [{ label: "chain", start: 100, end: 160 }, { label: "narrator", start: 100, end: 105, who: "bio/taqrib/9" }, { label: "narrator", start: 120, end: 130, who: "bio/taqrib/2" }])]);
+  assert.deepEqual(st.places.map((p) => p.state), ["agreed", "agreed", "open"]); // two entries for one man are still two answers
+});
+
 test("a name is one name wherever each reader marked it first", () => {
   const text = "دخل دمشق وخرج خالد بن يزيد من دمشق ثم قيل لخالد بن يزيد أقم بها يوم حنين وللبيهقي فيه خبر عن أبي بكر، قال البيهقي", mark = (label: string, w: string, nth = 0) => { let i = -1; for (let k = 0; k <= nth; k++) i = text.indexOf(w, i + 1); return { label, start: i, end: i + w.length }; };
   const read = (marks: any[]) => { const v = checkMarkup("names", { id: "names/b/part001", section: "names", text } as any, { task: "names/b/part001", marks }); ok(v); return v.output; };

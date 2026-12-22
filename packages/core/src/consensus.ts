@@ -41,7 +41,8 @@ export function irabKey(p: any): string {
 /**
  * Two marks of one label that cover the same words are one mark, even where one agent took a word more («بأبي المغيث»,
  * «أبي المغيث»; «شمس هوت», «شمس هوت من فلك»): one holds the other, or they share half of all their letters. Each later
- * mark takes the place of the first it equals, so it counts with it.
+ * mark takes the place of the first it equals, so it counts with it. So does a chain begun at «وحماد» by one and at
+ * «حماد» by the other, or a word earlier, and each man in it.
  */
 const cover = (a: number[], b: number[]) => { const n = Math.min(a[1], b[1]) - Math.max(a[0], b[0]); return n > 0 && (n === Math.min(a[1] - a[0], b[1] - b[0]) || n / (Math.max(a[1], b[1]) - Math.min(a[0], b[0])) >= 0.5); };
 /** A name as it may stand in a text: «وخالد»، «لخالد»، «للبيهقي», «أبي بكر» are خالد, البيهقي, أبو بكر. */
@@ -50,10 +51,10 @@ export const sameName = (a: string, b: string) => { const B = nameForms(b); retu
 export function sameMarks<T extends { output?: any; section?: string }>(items: T[]): T[] {
   const seen: any[] = [];
   return items.map((it) => {
-    if (!Array.isArray(it.output?.marks) || it.section === "isnad" || it.section === "said") return it;
+    if (!Array.isArray(it.output?.marks) || it.section === "said") return it;
     const mine = new Set<any>();
     const m0: any[] = it.output.marks, marks = m0.map((m: any) => {
-      if (!Number.isInteger(m.start) || m.who || m.label === "chain" || m.label === "narrator") return m;
+      if (!Number.isInteger(m.start) || (it.section !== "isnad" && (m.who || m.label === "chain" || m.label === "narrator"))) return m;
       const p = m.pair ? (m.pair[0] < m.start ? { ...m, start: m.pair[0], end: m.pair[1], pair: [m.start, m.end] } : m) : m;
       // A name is the same name wherever in the text each reader first marked it.
       const f = (p.name ? seen.find((s) => !mine.has(s) && s.label === p.label && s.name && sameName(s.name, p.name)) : undefined) ?? seen.find((s) => !mine.has(s) && s.label === p.label && !!s.pair === !!p.pair && cover([s.start, s.end], [p.start, p.end]) && (!p.pair || cover(s.pair, p.pair)));

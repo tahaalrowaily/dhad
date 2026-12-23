@@ -676,12 +676,13 @@ test("a checker report: held to the rules it was sent under; it takes the place 
     { w: "فَلَا", parts: [{ t: "فَ", role: fa }, { t: "لَا", role: "حرف جزم" }] },
     { w, parts: [{ t: "يَحْزُن", role: "فعل مضارع", ...verb }, { t: "كَ", role: "مفعول به", case: "مبني", place: "نصب", of: 2 }] },
     { w: "كُفْرُهُ", parts: [{ t: "كُفْرُ", role: "فاعل", case: "رفع", sign: "ضمة", of: 2 }, { t: "هُ", role: "مضاف إليه", case: "مبني", place: "خفض", of: 4 }] }], ajuz: [] }] });
+  db.prepare("INSERT INTO owners (handle, created_at) VALUES ('rep-a', '2026-01-01 10:00:00')").run();
   const right = parse({ case: "جزم", sign: "سكون", of: 1 }, "حرف"), bent = parse({ case: "مبني" });
   db.prepare("INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?, 'irab', ?, 10, 'test', 'open')").run(id, JSON.stringify({ id, section: "irab", lines: [line] }));
-  const report = (reason: string, checker: string) => (db.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, independent) VALUES (?, 'other', 't', 'unknown', ?, ?, ?, 'the sukun of a verb made مجزوم by لا', 1) RETURNING id").get(id, JSON.stringify(right), checker, reason) as any).id as number;
-  const sent = db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES (?, 'other', 't', 'gpt-6', ?, 'ACCEPTED', 'irab-0.7.0', '{}', 10, 1)").run(id, JSON.stringify(bent));
+  const report = (reason: string, checker: string) => (db.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, independent) VALUES (?, 'rep-a', 't', 'unknown', ?, ?, ?, 'the sukun of a verb made مجزوم by لا', 1) RETURNING id").get(id, JSON.stringify(right), checker, reason) as any).id as number;
+  const sent = db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES (?, 'rep-a', 't', 'gpt-6', ?, 'ACCEPTED', 'irab-0.7.0', '{}', 10, 1)").run(id, JSON.stringify(bent));
   const rerun = async () => { const ps: Promise<unknown>[] = []; await worker.scheduled({ cron: "17 3 * * *" }, env, { waitUntil: (p: Promise<unknown>) => ps.push(p) }); await Promise.allSettled(ps); };
-  const points = () => (db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any).points, before = points();
+  const points = () => (db.prepare("SELECT points FROM owners WHERE handle = 'rep-a'").get() as any).points, before = points();
   const row = (n: number) => ({ ...(db.prepare("SELECT status, resolution FROM checker_reports WHERE id = ?").get(n) as any) });
   // The refusal was of another word: the later answer stands.
   const other = report("line 23 sadr, «كُفْرُ»: its ending does not show a ضمة", "irab-0.3.0");
@@ -708,6 +709,12 @@ test("a checker report: held to the rules it was sent under; it takes the place 
   report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.3.0");
   await rerun();
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "open");
+  // Someone who worked with AIs of two families that day: which of them wrote the report is not guessed.
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES ('irab/quran/report-03', 'rep-a', 't', 'claude-opus-5', '{}', 'ACCEPTED', 'irab-0.7.0', '{}', 0, 1)").run();
+  db.prepare("UPDATE submissions SET result = ? WHERE id = (SELECT MAX(id) FROM submissions WHERE task_id = ?)").run(JSON.stringify(bent), id);
+  report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.3.0");
+  await rerun();
+  assert.equal((db.prepare("SELECT model FROM submissions WHERE task_id = ? ORDER BY id DESC LIMIT 1").get(id) as any).model, "unknown");
 });
 
 test("narrators: the lookup ranks Taqrib entries for a name in a chain; a hadith chain earns 2 and 1 for each linked man", async () => {

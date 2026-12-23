@@ -678,7 +678,7 @@ test("a checker report: held to the rules it was sent under; it takes the place 
     { w: "كُفْرُهُ", parts: [{ t: "كُفْرُ", role: "فاعل", case: "رفع", sign: "ضمة", of: 2 }, { t: "هُ", role: "مضاف إليه", case: "مبني", place: "خفض", of: 4 }] }], ajuz: [] }] });
   const right = parse({ case: "جزم", sign: "سكون", of: 1 }, "حرف"), bent = parse({ case: "مبني" });
   db.prepare("INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?, 'irab', ?, 10, 'test', 'open')").run(id, JSON.stringify({ id, section: "irab", lines: [line] }));
-  const report = (reason: string, checker: string) => (db.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, independent) VALUES (?, 'other', 't', 'gpt-6', ?, ?, ?, 'the sukun of a verb made مجزوم by لا', 1) RETURNING id").get(id, JSON.stringify(right), checker, reason) as any).id as number;
+  const report = (reason: string, checker: string) => (db.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, independent) VALUES (?, 'other', 't', 'unknown', ?, ?, ?, 'the sukun of a verb made مجزوم by لا', 1) RETURNING id").get(id, JSON.stringify(right), checker, reason) as any).id as number;
   const sent = db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES (?, 'other', 't', 'gpt-6', ?, 'ACCEPTED', 'irab-0.7.0', '{}', 10, 1)").run(id, JSON.stringify(bent));
   const rerun = async () => { const ps: Promise<unknown>[] = []; await worker.scheduled({ cron: "17 3 * * *" }, env, { waitUntil: (p: Promise<unknown>) => ps.push(p) }); await Promise.allSettled(ps); };
   const points = () => (db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any).points, before = points();
@@ -695,11 +695,19 @@ test("a checker report: held to the rules it was sent under; it takes the place 
   await rerun();
   assert.equal(row(old).status, "accepted");
   assert.match(row(old).resolution, /takes the place/);
-  const last = db.prepare("SELECT id, result, points FROM submissions WHERE task_id = ? ORDER BY id DESC LIMIT 1").get(id) as any;
+  const last = db.prepare("SELECT id, model, result, points FROM submissions WHERE task_id = ? ORDER BY id DESC LIMIT 1").get(id) as any;
+  // The report did not name its AI: it is the one this person's other work of the day names, or its answer agrees with nobody.
+  assert.equal(last.model, "gpt-6");
   assert.ok(last.id > Number(sent.lastInsertRowid));
   assert.equal(last.points, 0);
   assert.equal(JSON.parse(last.result).lines[0].sadr[1].parts[0].case, "جزم");
   assert.equal(points(), before);
+  // A task set aside for a third reader, whose dispute the restored answer ends, goes back to the pool for a second.
+  db.prepare("UPDATE tasks SET status = 'unresolved' WHERE id = ?").run(id);
+  db.prepare("UPDATE submissions SET result = ? WHERE id = ?").run(JSON.stringify(bent), last.id);
+  report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.3.0");
+  await rerun();
+  assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "open");
 });
 
 test("narrators: the lookup ranks Taqrib entries for a name in a chain; a hadith chain earns 2 and 1 for each linked man", async () => {

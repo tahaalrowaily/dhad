@@ -1677,12 +1677,14 @@ export function bentAnswer(section: string, reason: string | null, reported: { r
 
 /**
  * The AI a report came from. Many are sent without its name, and an answer whose AI is unknown agrees with nobody: then it
- * is the one the same person's other work of that day names, if all of it is of one family.
+ * is the one the same person's other work of that day names, if all of it is of one family (the family alone, where that
+ * work names several versions of it).
  */
 async function reporterModel(env: Env, rep: { owner: string; model: string | null; created_at: string }): Promise<string> {
   if (familyOf(rep.model)) return rep.model!;
-  const near = (await env.DB.prepare("SELECT model FROM submissions WHERE owner = ?1 AND verdict = 'ACCEPTED' AND created_at BETWEEN datetime(?2, '-1 day') AND datetime(?2, '+1 day') GROUP BY model ORDER BY MAX(id) DESC LIMIT 20").bind(rep.owner, rep.created_at).all<{ model: string }>()).results.filter((r) => familyOf(r.model));
-  return new Set(near.map((r) => familyOf(r.model))).size === 1 ? near[0].model : rep.model ?? "unknown";
+  const near = (await env.DB.prepare("SELECT model FROM submissions WHERE owner = ?1 AND verdict = 'ACCEPTED' AND created_at BETWEEN datetime(?2, '-1 day') AND datetime(?2, '+1 day') GROUP BY model LIMIT 20").bind(rep.owner, rep.created_at).all<{ model: string }>()).results.filter((r) => familyOf(r.model));
+  if (new Set(near.map((r) => familyOf(r.model))).size !== 1) return rep.model ?? "unknown";
+  return near.length === 1 ? near[0].model : familyOf(near[0].model)!;
 }
 
 /**

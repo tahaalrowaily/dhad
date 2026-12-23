@@ -17,7 +17,7 @@ import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../
 import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
 import { KNOWN_EVERY } from "../../../packages/core/src/known.ts";
-import { SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
+import { settle, SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
 import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, stillWanted, strengthen, takerFamily, thirdSpot, voicesAt, waitingFor, IN_DISPUTE, marksAt, standOf, workOn as readWork, SECOND_KINDS } from "./settling.ts";
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
@@ -1078,7 +1078,8 @@ const withKnown = async (env: Env, task: any) => (task.section === "citation" ? 
 type Verdict = { verdict: "ACCEPTED" | "REJECTED" | "FAULT"; reason?: string; checker: string; output?: any; points: number };
 
 /** The one check behind both /api/check (a dry run) and /api/submit. */
-async function runCheck(env: Env, task: any, price: number, result: any, hidden: Span[] = [], who = ""): Promise<Verdict> {
+/** as: the checker that refused a report (recheckReports): rules for new work made after it are not held against it. */
+async function runCheck(env: Env, task: any, price: number, result: any, hidden: Span[] = [], who = "", as?: string): Promise<Verdict> {
   const no = (reason: string): Verdict => ({ verdict: "REJECTED", reason, checker: "api-" + VERSION, points: 0 });
   try {
     if (task.section === "meter") {
@@ -1235,7 +1236,7 @@ async function runCheck(env: Env, task: any, price: number, result: any, hidden:
       return { ...v, points: v.verdict === "ACCEPTED" ? Math.min(price, v.output.glosses.length) : 0 };
     }
     if (task.section === "irab") {
-      const v = checkIrab(task, result, { strict: true });
+      const v = checkIrab(task, result, { strict: true, as });
       return { ...v, points: v.verdict === "ACCEPTED" ? price : 0 };
     }
     if (task.section === "evidence") {
@@ -1344,7 +1345,7 @@ async function submit(req: Request, env: Env) {
 /**
  * What recording one checked submission writes: the submission itself and, when it is accepted, everything an
  * acceptance changes (spot checks, slips, the parsing task it opens, the task's status, the owner's points).
- * Used by submit, and by the daily re-run of checker reports (then there is no lease to close).
+ * Used by submit, and by the hourly re-run of checker reports (then there is no lease to close).
  */
 async function recordStatements(env: Env, o: { taskId: string; who: string; agent: unknown; model: unknown; result: any; row: { section: string; price: number; status: string }; task: any; v: Verdict; hidden: Span[]; known?: Place[] | null; plant?: Plant | null; independent: number; lease: string | null; notes?: SourceIssue[]; redo?: boolean; factor?: { need: number; care: number; cut: boolean } }) {
   const { row, task, v, hidden, who } = o, body = { task: o.taskId, result: o.result, lease: o.lease };
@@ -1628,7 +1629,7 @@ async function dispute(req: Request, env: Env) {
  * A report that the checker refused right work. The agent sends the refused submission with why it is right;
  * it must hold the task (proof it did the work). Today's checker runs first: if it accepts, the agent is told
  * to submit. Otherwise the report is kept, the task goes back to the pool with a note, and the report waits:
- * re-run every day by today's checker (recheckReports), and opened as a GitHub issue for the maintainer.
+ * re-run every hour by today's checker (recheckReports), and listed for the maintainer (tools/reports.ts).
  */
 async function reportChecker(req: Request, env: Env) {
   const who = await owner(req, env);
@@ -1662,12 +1663,20 @@ async function reportChecker(req: Request, env: Env) {
     env.DB.prepare("INSERT OR IGNORE INTO tasks (id, section, payload, price, data_version) VALUES (?, 'oss', ?, 50, ?)").bind(fix.id, JSON.stringify(fix), `checker report ${r!.id}`),
   ]);
   return json({ id: r!.id, status: "open", checker: v.checker, reason: v.reason ?? null,
-    note: `Kept as report ${r!.id}. Each day today's checker runs on it again; if a fixed checker accepts it, it is accepted and paid as sent today. Reports: ${env.SITE_URL}/api/checker-reports` });
+    note: `Kept as report ${r!.id}. Every hour today's checker runs on it again; if a fixed checker accepts it, it is accepted and paid as sent today. Do not send another answer in its place. Reports: ${env.SITE_URL}/api/checker-reports` });
+}
+
+/** Did the answer sent after a refusal give the refused word («…» in the checker's reason) another answer than the reported one? */
+export function bentAnswer(section: string, reason: string | null, reported: { result: any; output: any }, later: { result: any; output: any }): boolean {
+  if (!SETTLED.has(section)) return false;
+  const refused = [...String(reason ?? "").matchAll(/«([^»]+)»/g)].map((m) => matchKey(m[1])).filter(Boolean);
+  const as = (owner: string, x: { result: any; output: any }) => ({ id: 0, owner, family: owner, model: owner, points: 0, at: "", ...x });
+  return settle(section, [as("reported", reported), as("later", later)]).some((p) => p.state === "open" && p.answers.some((a) => refused.some((w) => a.split("+").some((x) => matchKey(x.split("=")[0]) === w))));
 }
 
 /**
  * Every open report through today's checker. One that now passes becomes an accepted submission, recorded the
- * way submit records one; its report closes as accepted. Run daily, and after a checker changes.
+ * way submit records one; its report closes as accepted. Run every hour, so a mended checker answers its reports soon.
  */
 async function recheckReports(env: Env) {
   const open = (await env.DB.prepare("SELECT * FROM checker_reports WHERE status = 'open' ORDER BY id LIMIT 50").all<any>()).results;
@@ -1680,16 +1689,17 @@ async function recheckReports(env: Env) {
       env.DB.prepare("UPDATE checker_reports SET status = ?, resolution = ?, resolved_at = datetime('now') WHERE id = ?").bind(status, why, rep.id),
       env.DB.prepare("UPDATE tasks SET status = 'unresolved' WHERE id = ? AND status = 'open'").bind(`oss/checker/${rep.id}`),
     ];
-    if (await env.DB.prepare("SELECT 1 FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED'").bind(rep.task_id, rep.owner).first()) {
-      await env.DB.batch(close("accepted", "The same owner's later submission on this task was accepted."));
-      continue;
-    }
+    const later = await env.DB.prepare("SELECT result, output FROM submissions WHERE task_id = ? AND owner = ? AND verdict = 'ACCEPTED' ORDER BY id DESC LIMIT 1").bind(rep.task_id, rep.owner).first<{ result: string; output: string | null }>();
     const task = await hydrate(env, row.payload), hidden: Span[] = rep.hidden ? JSON.parse(rep.hidden) : [];
     const { result, notes } = splitSourceIssues(JSON.parse(rep.result));
-    const v = await runCheck(env, task, row.price, result, hidden, rep.owner);
+    const v = await runCheck(env, task, row.price, result, hidden, rep.owner, rep.checker);
+    // Some change a right answer until it passes. Where the word that was refused was answered otherwise afterwards, the
+    // reported work takes the place of the later answer (the later one was paid, so this one is not).
+    const bent = !!later && v.verdict === "ACCEPTED" && bentAnswer(row.section, rep.reason, { result, output: v.output }, { result: JSON.parse(later.result), output: JSON.parse(later.output ?? "null") });
+    if (later && !bent) { await env.DB.batch(close("accepted", "The same owner's later submission on this task was accepted.")); continue; }
     if (v.verdict !== "ACCEPTED") continue;
-    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null, notes: sourceIssuesProblem(rep.task_id, notes) ? [] : notes });
-    stmts.push(...close("accepted", `Accepted on re-run by ${v.checker} (+${v.points}).`));
+    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null, notes: sourceIssuesProblem(rep.task_id, notes) ? [] : notes, redo: bent });
+    stmts.push(...close("accepted", bent ? `Accepted on re-run by ${v.checker}. It takes the place of the answer sent after the refusal, which gave the refused word otherwise.` : `Accepted on re-run by ${v.checker} (+${v.points}).`));
     await env.DB.batch(stmts);
     accepted++;
   }
@@ -1697,7 +1707,7 @@ async function recheckReports(env: Env) {
 }
 
 /** The reports, newest first; one report (?id=) with the refused submission itself. */
-/** The page where a task's text is read, for a GitHub issue (the same places tasks.js links to). */
+/** The page where a task's text is read, for the list of reports (the same places tasks.js links to). */
 function pageOf(env: Env, id: string): string {
   if (id.startsWith("third/")) return pageOf(env, id.slice("third/".length));
   const [kind, base = "", item = ""] = id.split("/"), q = (x: string, p: string) => `${env.SITE_URL}/${p}.html?id=${encodeURIComponent(x)}`;
@@ -1734,12 +1744,12 @@ function pageOf(env: Env, id: string): string {
 }
 
 /**
- * Places where a source text may be wrong, one entry per task, for the daily GitHub issues (tools/text-issues.ts):
+ * Places where a source text may be wrong, one entry per task, for the maintainers' list (tools/reports.ts):
  * - lines agents could not scan as the edition has them (poems, verses quoted in books, verses in dictionary
  *   entries), from the latest accepted work on each task;
  * - letters a book has where its source (or another edition) has others, found while matching quotations;
  * - the source problems agents noted with any accepted answer, in any section.
- * An issue closes once nothing is left on its task: a reading approved (data/openiti/readings.json), the checker
+ * A task leaves the list once nothing is left on it: a reading approved (data/openiti/readings.json), the checker
  * fixed, or the notes settled (source_issues.status).
  */
 /**
@@ -3251,6 +3261,8 @@ export default {
       const at = new Map((await env.DB.prepare("SELECT key, at FROM snapshots").all<{ key: string; at: number }>()).results.map((r) => [r.key, r.at]));
       const due = Object.keys(SNAPSHOTS).map((k) => ({ k, late: (Date.now() - (at.get(k) ?? 0)) / SNAPSHOTS[k].ms })).filter((x) => x.late > 0.9).sort((a, b) => b.late - a.late)[0];
       if (due) await refreshSnapshot(env, due.k).catch(() => {});
+      // Once an hour, the open reports through the newest checker.
+      if (new Date().getUTCMinutes() < 10) await recheckReports(env).catch(() => null);
       // Ranks of those just at work, so the boards show a new rank within minutes rather than the next day.
       await rerankRecent(env, (h) => ladderExtra(env, h)).catch(() => {});
     })());

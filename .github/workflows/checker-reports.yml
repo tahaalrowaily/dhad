@@ -1,40 +1,36 @@
 name: checker-reports
 
-# Daily, after the Worker re-runs the open reports (03:17 UTC): one issue per report that a checker refused
-# right work, labelled "checker" and assigned to the maintainer (GitHub sends an email); an issue closes with
-# the outcome once its report is accepted (a fixed checker passed it) or declined (the checker was right).
+# Daily: what the volunteers' AIs report (right work a checker refused, places where a book's text may be wrong), written
+# to one file, data/results/REPORTS.md. It opens no issue and emails nobody.
 on:
   schedule:
     - cron: "41 3 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
-  issues: write
+  contents: write
 
 concurrency:
-  group: checker-reports
+  group: data-commit
   cancel-in-progress: false
 
 jobs:
-  issues:
+  reports:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: tools
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Open or close the report issues
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node tools/checker-reports.ts issues
-      # Lines agents could not scan as the edition has them (most are slips of the edition): one issue per task,
-      # labelled "text", closed once no line of the task is left unscannable (tools/text-issues.ts).
-      - name: Open or close the text issues
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node tools/text-issues.ts issues
+      - name: Write the list
+        run: node tools/reports.ts --out data/results/REPORTS.md
+      - name: Commit the list if it changed
+        run: |
+          git add data/results/REPORTS.md
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "dhad-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Volunteers' reports ($(date -u +%Y-%m-%d))"
+          git pull --rebase --quiet
+          git push

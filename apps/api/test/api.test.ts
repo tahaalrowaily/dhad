@@ -670,6 +670,38 @@ test("a checker report: refused while the checker accepts, kept while it refuses
   assert.equal(list.reports[0].status, "accepted");
 });
 
+test("a checker report: held to the rules it was sent under; it takes the place of an answer changed to get past the refusal", async () => {
+  const id = "irab/quran/report-02", w = "يَحْزُنكَ", line = { n: 23, sadr: `فَلَا ${w} كُفْرُهُ`, ajuz: "" };
+  const parse = (verb: object, fa = "حرف استئناف") => ({ task: id, lines: [{ n: 23, sadr: [
+    { w: "فَلَا", parts: [{ t: "فَ", role: fa }, { t: "لَا", role: "حرف جزم" }] },
+    { w, parts: [{ t: "يَحْزُن", role: "فعل مضارع", ...verb }, { t: "كَ", role: "مفعول به", case: "مبني", place: "نصب", of: 2 }] },
+    { w: "كُفْرُهُ", parts: [{ t: "كُفْرُ", role: "فاعل", case: "رفع", sign: "ضمة", of: 2 }, { t: "هُ", role: "مضاف إليه", case: "مبني", place: "خفض", of: 4 }] }], ajuz: [] }] });
+  const right = parse({ case: "جزم", sign: "سكون", of: 1 }, "حرف"), bent = parse({ case: "مبني" });
+  db.prepare("INSERT INTO tasks (id, section, payload, price, data_version, status) VALUES (?, 'irab', ?, 10, 'test', 'open')").run(id, JSON.stringify({ id, section: "irab", lines: [line] }));
+  const report = (reason: string, checker: string) => (db.prepare("INSERT INTO checker_reports (task_id, owner, agent, model, result, checker, reason, note, independent) VALUES (?, 'other', 't', 'gpt-6', ?, ?, ?, 'the sukun of a verb made مجزوم by لا', 1) RETURNING id").get(id, JSON.stringify(right), checker, reason) as any).id as number;
+  const sent = db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES (?, 'other', 't', 'gpt-6', ?, 'ACCEPTED', 'irab-0.7.0', '{}', 10, 1)").run(id, JSON.stringify(bent));
+  const rerun = async () => { const ps: Promise<unknown>[] = []; await worker.scheduled({ cron: "17 3 * * *" }, env, { waitUntil: (p: Promise<unknown>) => ps.push(p) }); await Promise.allSettled(ps); };
+  const points = () => (db.prepare("SELECT points FROM owners WHERE handle = 'other'").get() as any).points, before = points();
+  const row = (n: number) => ({ ...(db.prepare("SELECT status, resolution FROM checker_reports WHERE id = ?").get(n) as any) });
+  // The refusal was of another word: the later answer stands.
+  const other = report("line 23 sadr, «كُفْرُ»: its ending does not show a ضمة", "irab-0.3.0");
+  await rerun();
+  assert.match(row(other).resolution, /later submission/);
+  // A report sent today with a bare «حرف» is still refused; one sent before that rule is not, and gives the word back its answer, unpaid.
+  const today = report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.8.0");
+  await rerun();
+  assert.match(row(today).resolution, /later submission/);
+  const old = report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.3.0");
+  await rerun();
+  assert.equal(row(old).status, "accepted");
+  assert.match(row(old).resolution, /takes the place/);
+  const last = db.prepare("SELECT id, result, points FROM submissions WHERE task_id = ? ORDER BY id DESC LIMIT 1").get(id) as any;
+  assert.ok(last.id > Number(sent.lastInsertRowid));
+  assert.equal(last.points, 0);
+  assert.equal(JSON.parse(last.result).lines[0].sadr[1].parts[0].case, "جزم");
+  assert.equal(points(), before);
+});
+
 test("narrators: the lookup ranks Taqrib entries for a name in a chain; a hadith chain earns 2 and 1 for each linked man", async () => {
   const { narratorSql } = await import("../../../tools/narrator-index.ts");
   const fx = JSON.parse(readFileSync(here("../../../packages/core/test/fixtures/bukhari-chains.json"), "utf8"));

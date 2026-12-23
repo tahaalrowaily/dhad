@@ -175,7 +175,7 @@ async function main() {
     const sent = readJson<any>(file), noteProblem = sourceIssuesProblem(sent?.task ?? "", sent?.source_issues);
     if (noteProblem) fail(noteProblem);
     const { result: sub, notes } = splitSourceIssues(sent);
-    if (notes.length) console.log(`source notes: ${notes.length}, kept with the answer if it is accepted (each opens a GitHub issue)`);
+    if (notes.length) console.log(`source notes: ${notes.length}, kept with the answer if it is accepted, and listed for the maintainers`);
     const tfile = arg("--task") ?? (existsSync(taskPath(sub.task)) ? taskPath(sub.task) : undefined);
     if (!tfile) fail(`No task file for ${sub.task}. Run dhad next first, or pass --task <task.json>.`);
     const task = readJson<any>(tfile).task ?? readJson<any>(tfile);

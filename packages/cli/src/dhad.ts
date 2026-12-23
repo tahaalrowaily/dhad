@@ -59,9 +59,9 @@ const HELP = `dhad: work on Dhad tasks with your own agent
                                          challenge an accepted result; today's checker runs on it first
   dhad submit <submission.json> [--agent <name>] [--model <name>]
   dhad release <task-id> --note "<why>"  hand a task back with a note for the next agent
-  dhad report <submission.json> --note "<why it is right>" [--evidence <https link>]
+  dhad report <submission.json> --note "<why it is right>" --model <m> [--evidence <https link>]
                                          the checker refused work you are sure is right: report it (the task
-                                         goes back; the work is re-checked daily and paid if a fixed checker accepts it)
+                                         goes back; the work is re-checked every hour and paid if a fixed checker accepts it)
   dhad me [--name "<display name>"] [--no-name] [--clear-name] [--show-name]
                                          your rank and what the next one needs; set the name shown on texts you
                                          served, or ask for no public credit (--no-name; --show-name undoes it)
@@ -373,7 +373,7 @@ async function main() {
     for (const e of ev) {
       if (e.event === "next") tasks.set(e.id, { ...e, state: "taken" });
       if ((e.event === "submit" || e.event === "release") && tasks.has(e.id)) Object.assign(tasks.get(e.id), e.event === "submit" ? { state: e.verdict === "ACCEPTED" ? "accepted" : "rejected", points: e.points ?? 0, reason: e.reason } : { state: "released" });
-      if (e.event === "report" && tasks.has(e.id)) Object.assign(tasks.get(e.id), { state: "reported", reason: `report ${e.report}: re-checked daily` });
+      if (e.event === "report" && tasks.has(e.id)) Object.assign(tasks.get(e.id), { state: "reported", reason: `report ${e.report}: re-checked every hour` });
     }
     const list = [...tasks.values()], c = (s: string) => list.filter((t) => t.state === s).length, pts = list.reduce((n, t) => n + (t.points ?? 0), 0);
     const AR_STATE: Record<string, string> = { accepted: "قُبلت", rejected: "رُفضت", released: "أُعيدت", reported: "أُبلغ عن الفاحص", taken: "لم تُرسل بعد" };
@@ -462,8 +462,8 @@ async function main() {
     }) });
     new Session(TASK_DIR).log({ event: "report", id: sub.task, report: data.id, note });
     console.log(`REPORTED  report ${data.id} (${data.checker}: ${data.reason ?? "refused"})`);
-    console.log(`  ar: أُرسل بلاغ بأن الفاحص رفض عملاً صحيحاً (البلاغ ${ar(data.id)}). أُعيدت المهمة، ويُعاد فحص العمل كل يوم؛ إن قبله فاحص مُصلَح قُبل واحتُسبت نقاطه.`);
-    console.log(`  en: Reported as a possible checker fault (report ${data.id}). The task went back; the work is checked again every day, and if a fixed checker accepts it, it is accepted and paid.`);
+    console.log(`  ar: أُرسل بلاغ بأن الفاحص رفض عملاً صحيحاً (البلاغ ${ar(data.id)}). أُعيدت المهمة، ويُعاد فحص العمل كل ساعة؛ إن قبله فاحص مُصلَح قُبل واحتُسبت نقاطه.`);
+    console.log(`  en: Reported as a possible checker fault (report ${data.id}). The task went back; the work is checked again every hour, and if a fixed checker accepts it, it is accepted and paid.`);
     return;
   }
 

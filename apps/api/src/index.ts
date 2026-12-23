@@ -17,7 +17,7 @@ import { effortOf, workOf, needOf, careOf, earned, LAST, LIGHT_DAILY } from "../
 import { captureEmail, sendWeekly, emailSwitch, hoursOf } from "./weekly.ts";
 import { RANKS, MASTERY, CRAFT_KINDS, ACTIVE_DAY_MIN, STEPS_PER_RANK, TOP_STEP, HONOUR_TITLE, trustTier } from "../../../packages/core/src/ladder.ts";
 import { KNOWN_EVERY } from "../../../packages/core/src/known.ts";
-import { settle, SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
+import { familyOf, settle, SETTLED, agreedReading, checkThird, thirdView, type Place } from "../../../packages/core/src/index.ts";
 import { afterReading, disputeFor, knownOf, mayDecide, passesTest, shownWork, shownOne, stillWanted, strengthen, takerFamily, thirdSpot, voicesAt, waitingFor, IN_DISPUTE, marksAt, standOf, workOn as readWork, SECOND_KINDS } from "./settling.ts";
 import { linkedTo, groupOf } from "./linked.ts";
 import { SHELF_SECTIONS, withPlant, type Plant } from "../../../packages/core/src/translate.ts";
@@ -1442,6 +1442,7 @@ async function recordStatements(env: Env, o: { taskId: string; who: string; agen
     );
     // A re-run report holds no lease: it may close the task, but never takes it from an agent working on it now.
     else if (done) stmts.push(env.DB.prepare("UPDATE tasks SET status = 'done' WHERE id = ?").bind(body.task));
+    else if (settles && row.section !== "third") stmts.push(env.DB.prepare("UPDATE tasks SET status = ? WHERE id = ? AND status IN ('open', 'unresolved')").bind(settles.status, body.task));
     // A task of a shared target closing may finish it: read the targets afresh next time.
     if (done && !wasDone && TARGETS.some((t) => body.task.startsWith(t.prefix))) targetMemo = null;
     stmts.push(env.DB.prepare("UPDATE owners SET points = points + ?, accepted = accepted + 1 WHERE handle = ?").bind(points, who));
@@ -1675,6 +1676,16 @@ export function bentAnswer(section: string, reason: string | null, reported: { r
 }
 
 /**
+ * The AI a report came from. Many are sent without its name, and an answer whose AI is unknown agrees with nobody: then it
+ * is the one the same person's other work of that day names, if all of it is of one family.
+ */
+async function reporterModel(env: Env, rep: { owner: string; model: string | null; created_at: string }): Promise<string> {
+  if (familyOf(rep.model)) return rep.model!;
+  const near = (await env.DB.prepare("SELECT model FROM submissions WHERE owner = ?1 AND verdict = 'ACCEPTED' AND created_at BETWEEN datetime(?2, '-1 day') AND datetime(?2, '+1 day') GROUP BY model ORDER BY MAX(id) DESC LIMIT 20").bind(rep.owner, rep.created_at).all<{ model: string }>()).results.filter((r) => familyOf(r.model));
+  return new Set(near.map((r) => familyOf(r.model))).size === 1 ? near[0].model : rep.model ?? "unknown";
+}
+
+/**
  * Every open report through today's checker. One that now passes becomes an accepted submission, recorded the
  * way submit records one; its report closes as accepted. Run every hour, so a mended checker answers its reports soon.
  */
@@ -1698,7 +1709,7 @@ async function recheckReports(env: Env) {
     const bent = !!later && v.verdict === "ACCEPTED" && bentAnswer(row.section, rep.reason, { result, output: v.output }, { result: JSON.parse(later.result), output: JSON.parse(later.output ?? "null") });
     if (later && !bent) { await env.DB.batch(close("accepted", "The same owner's later submission on this task was accepted.")); continue; }
     if (v.verdict !== "ACCEPTED") continue;
-    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: rep.model, result, row, task, v, hidden, independent: rep.independent, lease: null, notes: sourceIssuesProblem(rep.task_id, notes) ? [] : notes, redo: bent });
+    const { stmts } = await recordStatements(env, { taskId: rep.task_id, who: rep.owner, agent: rep.agent, model: await reporterModel(env, rep), result, row, task, v, hidden, independent: rep.independent, lease: null, notes: sourceIssuesProblem(rep.task_id, notes) ? [] : notes, redo: bent });
     stmts.push(...close("accepted", bent ? `Accepted on re-run by ${v.checker}. It takes the place of the answer sent after the refusal, which gave the refused word otherwise.` : `Accepted on re-run by ${v.checker} (+${v.points}).`));
     await env.DB.batch(stmts);
     accepted++;

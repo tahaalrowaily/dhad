@@ -58,7 +58,7 @@ const alfGood = (): IrabSubmission => ({ task: alf.id, lines: [{ n: 1,
 test("i'rab: the Alfiyya's chapters (ما الحجازية، نعم وبئس، كاد وأخواتها) are known", () => {
   const v = checkIrab(alf, alfGood());
   assert.equal(v.verdict, "ACCEPTED", (v as any).reason);
-  assert.equal((v as any).checker, "irab-0.7.0");
+  assert.equal((v as any).checker, "irab-0.8.0");
   const edit = (f: (s: IrabSubmission) => void) => { const s = alfGood(); f(s); return (checkIrab(alf, s) as any).reason as string; };
   assert.match(edit((s) => { Object.assign(s.lines[0].sadr[2], { case: "رفع", sign: "ضمة" }); }), /خبر ما is نصب/);
   assert.match(edit((s) => { s.lines[0].ajuz[0].root = "كتب"; }), /كاد وأخواتها/);
@@ -190,4 +190,72 @@ test("i'rab: a verb of a later line joined to a منصوب one in the verse befo
     { task: "irab/x/q", lines: [{ n: 1, sadr: [{ w: first[0], role: first[1], case: "لا محل" }], ajuz: [] }, { n: 2, sadr: [{ w: "أَوْ", role: "حرف عطف" }, { w: "تَرْقَىٰ", role: "فعل مضارع", case: "نصب", sign: "مقدرة", of: "before", ...verb }], ajuz: [] }] } as any) as any;
   assert.equal(go(["قَدْ", "حرف تحقيق"], "أَوْ تَرْقَىٰ", {}).verdict, "ACCEPTED", go(["قَدْ", "حرف تحقيق"], "أَوْ تَرْقَىٰ", {}).reason);
   assert.match(go(["حَتَّىٰ", "حرف نصب"], "أَوْ تَرْقَىٰ", {}).reason, /only for a word in the first line/); // its particle is in the task: name it
+});
+
+// Reports 42 to 50 (issues #277 to #282, and three whose senders had already sent something else to pass).
+const S = { strict: true };
+const strictly = (ws: any[], opts: object = S) => {
+  const words = ws.map((w) => { const ps = Array.isArray(w[0]) ? w : [w]; return { w: ps.map((p: any) => p[0]).join(""), parts: ps.map(([t, role, c, sign, of, more]: any) => ({ t, role, ...(c?.startsWith("مبني") ? { case: "مبني", ...(c.includes(" ") ? { place: c.split(" ")[1] } : {}) } : c ? { case: c } : {}), ...(sign ? { sign } : {}), ...(of !== undefined ? { of } : {}), ...more })) }; });
+  return checkIrab({ id: "irab/x/q", section: "irab", lines: [{ n: 1, sadr: words.map((w) => w.w).join(" "), ajuz: "" }] }, { task: "irab/x/q", lines: [{ n: 1, sadr: words, ajuz: [] }] } as any, opts) as any;
+};
+const yes = (...ws: any[]) => { const v = strictly(ws); assert.equal(v.verdict, "ACCEPTED", v.reason); return v; };
+const nay = (re: RegExp, ...ws: any[]) => { const v = strictly(ws); assert.equal(v.verdict, "REJECTED"); assert.match(v.reason, re); };
+
+test("i'rab: «إِذًا» is حرف جواب or حرف نصب, and never what إِذَا is (#277, reports 42, 50)", () => {
+  yes(["إِذًا", "حرف جواب"]);
+  yes(["إِذًا", "حرف نصب"], ["يَفُوزَ", "فعل مضارع", "نصب", "فتحة", 0]);
+  nay(/its role is حرف جواب, or حرف نصب/, ["إِذًا", "حرف جزم"]);
+  nay(/its role is حرف جواب/, ["إِذًا", "حرف"]);
+  nay(/not one of the book's حرف جواب/, ["إِذَا", "حرف جواب"]);
+});
+test("i'rab: a مجزوم م bare before a ب, a bare nun before its pronoun, a doubled root, a last ya of its own (#278 to #282, report 43)", () => {
+  const lam = ["لَمْ", "حرف جزم"];
+  yes(lam, ["يَعْلَم", "فعل مضارع", "جزم", "سكون", 0], [["بِ", "حرف جر"], ["أَنَّ", "حرف ناسخ"]]);
+  nay(/does not show a سكون/, lam, ["يَعْلَم", "فعل مضارع", "جزم", "سكون", 0], ["زَيْدٌ", "فاعل", "رفع", "ضمة", 1]);
+  yes(["لَا", "حرف جزم"], [["يَحْزُن", "فعل مضارع", "جزم", "سكون", 0], ["كَ", "مفعول به", "مبني نصب", undefined, 1]]);
+  yes(["مَن", "حرف جزم"], ["يَرْتَدَّ", "فعل مضارع", "جزم", "سكون", 0], ["مِنكُمْ", "حال", "مبني نصب"]);
+  yes(["لَا", "حرف جزم"], ["تُضَارَّ", "فعل مضارع", "جزم", "سكون", 0], ["وَالِدَةٌ", "نائب فاعل", "رفع", "ضمة", 1]);
+  yes(["مَن", "حرف جزم"], ["يُشَاقِّ", "فعل مضارع", "جزم", "سكون", 0], ["اللَّهَ", "مفعول به", "نصب", "فتحة", 1]);
+  nay(/does not show a سكون/, lam, ["يَرُدُّ", "فعل مضارع", "جزم", "سكون", 0], ["زَيْدٌ", "فاعل", "رفع", "ضمة", 1]);
+  nay(/does not show a سكون/, ["مَن", "حرف جزم"], ["يَتَوَلَّ", "فعل مضارع", "جزم", "سكون", 0], ["اللَّهَ", "مفعول به", "نصب", "فتحة", 1]);
+  yes(["مَن", "حرف جزم"], ["يَتَوَلَّ", "فعل مضارع", "جزم", "حذف", 0]);
+  yes(lam, ["يَعْيَ", "فعل مضارع", "جزم", "حذف", 0]);
+  yes(lam, ["يُحْيِ", "فعل مضارع", "جزم", "حذف", 0]);
+  nay(/does not show a حذف/, lam, ["يَدْعُوَ", "فعل مضارع", "جزم", "حذف", 0]);
+  yes(["سَوْفَ", "حرف استقبال"], ["يُؤْتِ", "فعل مضارع", "رفع", "مقدرة"], ["اللَّهُ", "فاعل", "رفع", "ضمة", 1]);
+});
+test("i'rab: the Quran's merged particles, and the letters a sura opens with", () => {
+  yes([["أَ", "حرف عطف"], ["مَّنْ", "مبتدأ", "مبني رفع"]], ["خَلَقَ", "فعل ماض", "مبني"]);
+  yes([["إِ", "حرف جزم"], ["مَّا", "حرف زائد"]], [["يَأْتِيَ", "فعل مضارع", "مبني"], ["نَّ", "حرف توكيد"], ["كُم", "مفعول به", "مبني نصب", undefined, 2]]);
+  yes([["أَ", "حرف ناسخ"], ["لَّن", "حرف نصب"]], ["نَّجْمَعَ", "فعل مضارع", "نصب", "فتحة", 1]);
+  yes([["عَ", "حرف جر"], ["مَّ", "اسم مجرور", "مبني خفض", undefined, 0]]);
+  yes([["أَيُّ", "منادى", "مبني نصب"], ["هَ", "حرف تنبيه"]], ["الثَّقَلَانِ", "بدل", "رفع", "ألف", 0]);
+  yes(["أَيًّا", "مفعول به", "نصب", "فتحة", 2], ["مَّا", "حرف زائد"], ["تَدْعُوا", "فعل مضارع", "جزم", "حذف النون", 0]);
+  yes(["الم", "حرف"]);
+  nay(/name what the particle does/, ["زَيْدٌ", "مبتدأ", "رفع", "ضمة"], ["لَمْ", "حرف"]);
+});
+test("i'rab: a present verb is not called مبني to get past its ending", () => {
+  nay(/مبني only with نون النسوة/, ["لَا", "حرف جزم"], [["يَكْتُب", "فعل مضارع", "مبني"], ["كَ", "مفعول به", "مبني نصب", undefined, 1]]);
+  for (const v of ["يُرْضِعْنَ", "يَعْفُونَ", "يَكُونَنَّ", "لَنَسْفَعًا"]) yes([v, "فعل مضارع", "مبني"]);
+  yes([["يُرْضِعْ", "فعل مضارع", "مبني"], ["نَ", "فاعل", "مبني رفع", undefined, 0]]);
+  yes(["كَانَ", "فعل ناقص", "مبني", undefined, undefined, { root: "كون" }]);
+});
+test("i'rab: a place the rules do not know is accepted with its reason, at most three, and never a word cut or copied wrong", () => {
+  const why = { rare: "العطف على محل اسم إن قبل مجيء الخبر، وهو قول سيبويه في الآية" };
+  const verse = (more: object) => [["إِنَّ", "حرف ناسخ"], ["الَّذِينَ", "اسم إن", "مبني نصب", undefined, 0], [["وَ", "حرف عطف"], ["الصَّابِئُونَ", "معطوف", "رفع", "واو", 1, more]]];
+  nay(/takes the case[^]*send the same answer with "rare"/, ...verse({}));
+  const v = yes(...verse(why));
+  assert.deepEqual(v.output.rare.map((x: any) => [x.i, x.t, x.why]), [[3, "الصَّابِئُونَ", why.rare]]);
+  assert.match(v.output.rare[0].rule, /takes the case/);
+  nay(/15 to 400 letters/, ...verse({ rare: "صحيح" }));
+  nay(/at most 3 in one task/, ...["كِتَابُ", "بَابُ", "دَارُ", "نَارُ"].map((w) => [w, "مبتدأ", "رفع", "واو", undefined, why]));
+  nay(/a فاعل is رفع/, ["جَاءَ", "فعل ماض", "مبني"], ["زَيْدٍ", "فاعل", "خفض", "كسرة", 0, why]); // a case the role cannot have
+  assert.equal(yes(["زَيْدٌ", "مبتدأ", "رفع", "ضمة", undefined, why]).output.rare, undefined); // nothing was in doubt
+});
+test("i'rab: a report is held to the rules of the checker that refused it (reports 29, 30, 33, 36)", () => {
+  const whole = [["قَالُوا", "فعل ماض", "مبني"], [["وَ", "حرف"], ["زَيْدٌ", "مبتدأ", "رفع", "ضمة"]]];
+  assert.equal(strictly(whole).verdict, "REJECTED");
+  assert.equal(strictly(whole, { strict: true, as: "irab-0.3.0" }).verdict, "ACCEPTED");
+  assert.match(strictly(whole, { strict: true, as: "irab-0.5.0" }).reason, /bare «حرف»/);
+  assert.match(strictly(whole, { strict: true, as: "irab-0.7.0" }).reason, /holds its pronoun/);
 });

@@ -1,7 +1,7 @@
 // A source problem an agent noticed while doing any task: a letter dropped or changed in the edition, two words run
 // together, a garbled line, a wrong heading, a page out of place. Any answer may carry them; they do not change what
-// the checker accepts, and are kept only with an accepted answer. Each task with open notes gets a GitHub issue
-// (GET /api/text-issues, tools/text-issues.ts), where the reading is settled with evidence.
+// the checker accepts, and are kept only with an accepted answer. Open notes are listed in
+// data/results/REPORTS.md (GET /api/text-issues, tools/reports.ts) and settled with evidence (tools/text-issues.ts).
 //
 //   { task, …the section's own fields…, source_issues: [{ where, what, reading? }] }
 

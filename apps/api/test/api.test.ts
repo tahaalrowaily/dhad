@@ -709,6 +709,12 @@ test("a checker report: held to the rules it was sent under; it takes the place 
   report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.3.0");
   await rerun();
   assert.equal((db.prepare("SELECT status FROM tasks WHERE id = ?").get(id) as any).status, "open");
+  // Two versions of one family that day: the family is known, the version is not.
+  db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES ('irab/quran/report-04', 'rep-a', 't', 'gpt-6.3', '{}', 'ACCEPTED', 'irab-0.7.0', '{}', 0, 1)").run();
+  db.prepare("UPDATE submissions SET result = ? WHERE id = (SELECT MAX(id) FROM submissions WHERE task_id = ?)").run(JSON.stringify(bent), id);
+  report("line 23 sadr, «يَحْزُن»: its ending does not show a سكون", "irab-0.3.0");
+  await rerun();
+  assert.equal((db.prepare("SELECT model FROM submissions WHERE task_id = ? ORDER BY id DESC LIMIT 1").get(id) as any).model, "gpt");
   // Someone who worked with AIs of two families that day: which of them wrote the report is not guessed.
   db.prepare("INSERT INTO submissions (task_id, owner, agent, model, result, verdict, checker, output, points, independent) VALUES ('irab/quran/report-03', 'rep-a', 't', 'claude-opus-5', '{}', 'ACCEPTED', 'irab-0.7.0', '{}', 0, 1)").run();
   db.prepare("UPDATE submissions SET result = ? WHERE id = (SELECT MAX(id) FROM submissions WHERE task_id = ?)").run(JSON.stringify(bent), id);

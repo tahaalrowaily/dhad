@@ -162,6 +162,7 @@ Each record names its contributor in `by`: the name they chose on the site, else
 | lemma | `0656BahaDinZuhayr.Diwan.ShamAY0037942` | 1 | 35 |
 | lemma | `1349JibranKhalilJibran.Diwan.ShamAY0037946` | 1 | 17 |
 | lemma | `1368IbrahimCabdQadirMazini.DiwanMazini.Hindawi052936026` | 1 | 9 |
+| lemma | `quran` | 1709 | 58801 |
 | meter | `0001AbuTalibCabdManaf.Diwan.JK007501` | 76 | 445 |
 | meter | `0001CantaraIbnShaddad.Diwan.JK007526` | 1 | 6 |
 | meter | `0068QaysMajnunLayla.Diwan.JK007560` | 1 | 10 |

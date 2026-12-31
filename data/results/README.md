@@ -204,8 +204,8 @@ Each record names its contributor in `by`: the name they chose on the site, else
 | names | `hadith/tirmidhi` | 1 | 0 |
 | names | `quran` | 2409 | 0 |
 | nuzul | `quran` | 413 | 0 |
-| proverb | `askari` | 6 | 0 |
-| proverb | `maydani` | 22 | 0 |
+| proverb | `askari` | 8 | 0 |
+| proverb | `maydani` | 26 | 0 |
 | purpose | `0007MaymunIbnQaysAcsha.Diwan.JK007503` | 1 | 0 |
 | purpose | `0110Farazdaq.Diwan.JK007547` | 1 | 0 |
 | purpose | `0167BashsharIbnBurdShacir.Diwan.JK007613` | 1 | 0 |
@@ -216,7 +216,7 @@ Each record names its contributor in `by`: the name they chose on the site, else
 | purpose | `0362IbnHaniAndalusi.Diwan.JK007572` | 1 | 0 |
 | purpose | `0421IbnDarrajQastali.Diwan.JK007566` | 2 | 0 |
 | purpose | `0428MihyarDaylami.Diwan.JK007630` | 2 | 0 |
-| purpose | `0449AbuCalaMacarri.Diwan.JK007580` | 4 | 0 |
+| purpose | `0449AbuCalaMacarri.Diwan.JK007580` | 6 | 0 |
 | purpose | `0463IbnZaydun.Diwan.JK007568` | 1 | 0 |
 | purpose | `0619IbnNabih.Diwan.JK007593` | 1 | 0 |
 | purpose | `0638IbnCarabi.Diwan.JK007629` | 1 | 0 |
